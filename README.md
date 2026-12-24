@@ -4,15 +4,11 @@
 
 **A workshop that builds workshops.** Assembler is an open design for a small factory that makes parts for local jobs and then helps to equip the workshop next door.
 
-![Simulation: parts leave the workshop, people assemble 87 machines, the machines go into the line and start to work](docs/media/build.webp)
+[![Simulation: parts leave the workshop, people assemble 87 machines, the machines go into the line and start to work](docs/media/build.webp)](https://rekursion-co.github.io/assembler/)
 
-**▶ The live simulation** runs in your browser: stop it on any day, fly through the line, click a machine. Download this repository with **Code › Download ZIP**, unpack it and double click `simulation/index.html`. No installation.
+**[▶ Open the live simulation](https://rekursion-co.github.io/assembler/)** in your browser: stop it on any day, fly through the line, click a machine. No installation. It also starts from your copy with a double click on `simulation/index.html`.
 
 > **Nothing here has been built yet.** The film is a simulation of our plan, made from the CAD files and the schedule in this repository. Assembler exists as drawings, programs and calculations. Our own reviews found faults, and they are all on the [board](planning/README.md). Do not order parts, run the milling programs or wire anything from these files.
-
-<!-- private -->
-This repository is private while we prepare it. Please keep its files within the team for now. The live simulation gets its own web page when the repository opens.
-<!-- /private -->
 
 ### Turn it with your mouse
 
@@ -32178,10 +32174,10 @@ endsolid assembler
 
 | Day 3 | Day 6 | Day 13 | Day 18 | Day 22 |
 |---|---|---|---|---|
-| ![Parts pile up on the benches](docs/media/parts.jpg) | ![Two people put up the frame](docs/media/frame.jpg) | ![People assemble and test machines](docs/media/machines.jpg) | ![Machines go into the line](docs/media/line.jpg) | ![The whole line runs](docs/media/run.jpg) |
+| [![Parts pile up on the benches](docs/media/parts.jpg)](https://rekursion-co.github.io/assembler/?day=2.6&view=all) | [![Two people put up the frame](docs/media/frame.jpg)](https://rekursion-co.github.io/assembler/?day=6.4&view=all) | [![People assemble and test machines](docs/media/machines.jpg)](https://rekursion-co.github.io/assembler/?day=13&view=floor) | [![Machines go into the line](docs/media/line.jpg)](https://rekursion-co.github.io/assembler/?day=17.6&view=all) | [![The whole line runs](docs/media/run.jpg)](https://rekursion-co.github.io/assembler/?day=21.8&view=line) |
 | The workshop makes the parts | The frame goes up. [3D model](docs/media/frame.stl) | Machines are built and tested. [3D model](docs/media/machines.stl) | They move into the line | All run together. [3D model](docs/media/finished.stl) |
 
-Click a picture to see it large. A 3D model opens in the viewer of GitHub. [What is real in the simulation, and what is made up](simulation/README.md).
+A picture opens that day in the live simulation. A 3D model opens in the viewer of GitHub. [What is real in the simulation, and what is made up](simulation/README.md).
 
 ## Where it stands
 
@@ -32197,7 +32193,7 @@ Click a picture to see it large. A 3D model opens in the viewer of GitHub. [What
 
 | You are | First step | Time |
 |---|---|---|
-| Curious | Watch the [simulation](simulation/README.md), read the [vision](VISION.md) and the [guide to the 56 machines](docs/machines.md) | 15 min |
+| Curious | Watch the [simulation](https://rekursion-co.github.io/assembler/), read the [vision](VISION.md) and the [guide to the 56 machines](docs/machines.md) | 15 min |
 | New to the project | Do a [first task](docs/getting-started.md) that needs no equipment | 1 h |
 | An engineer or machinist | Pick a [finding](planning/README.md#findings) in your field and check our numbers | an evening |
 | A programmer | Run `python tools/preflight.py`, then read the [map of the code](docs/architecture.md) | 30 min |
