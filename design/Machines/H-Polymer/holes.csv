@@ -1,0 +1,253 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,H-Polymer-E001,1,frame,962.5,2221.25,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-E001,1,frame,962.5,2258.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-E001,1,frame,1037.5,2221.25,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-E001,1,frame,1037.5,2258.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K01-1,1,frame,861.667,2514.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K01-1,1,frame,876.667,2514.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K02-1,1,frame,1123.333,2514.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K02-1,1,frame,1138.333,2514.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K03-1,1,frame,807.0,2007.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K03-1,1,frame,807.0,2022.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K04-1,1,frame,807.0,2457.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K04-1,1,frame,807.0,2472.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K05-1,1,frame,1167.0,2007.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K05-1,1,frame,1167.0,2022.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K06-1,1,frame,1167.0,2457.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-K06-1,1,frame,1167.0,2472.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,H-Polymer-B001-1,1,frame,701.25,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,701.25,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,786.607,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,786.607,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,871.964,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,871.964,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,957.321,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,957.321,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1042.679,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1042.679,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1128.036,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1128.036,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1213.393,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1213.393,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1298.75,1956.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-B001-1,1,frame,1298.75,2523.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,H-Polymer-SL01,1,frame,1209.0,2142.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL02,1,frame,1209.0,2338.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL03,1,frame,1283.0,2142.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL04,1,frame,1283.0,2338.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL05,1,frame,1229.0,2441.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,H-Polymer-SL06,1,frame,1263.0,2441.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+002,H-Polymer-E002,2,scale pedestal,962.5,2202.5,558.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+002,H-Polymer-E002,2,scale pedestal,1037.5,2277.5,558.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+002,H-Polymer-E001,2,scale pedestal,962.5,2221.25,558.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+002,H-Polymer-E001,2,scale pedestal,962.5,2258.75,558.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+002,H-Polymer-E001,2,scale pedestal,1037.5,2221.25,558.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+002,H-Polymer-E001,2,scale pedestal,1037.5,2258.75,558.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+004,H-Polymer-E002,3,heated chuck,962.5,2202.5,576.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+004,H-Polymer-E002,3,heated chuck,1037.5,2277.5,576.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+006,H-Polymer-E028,15,flux clamp-1,902.0,2370.0,596.4,z,1,4.5,1.6,clearance,4,pan head,0,0.0,0
+006,H-Polymer-E028,15,flux clamp-1,902.0,2420.0,596.4,z,1,4.5,1.6,clearance,4,pan head,0,0.0,0
+007,H-Polymer-E039,26,flux clamp1,1098.0,2370.0,596.4,z,1,4.5,1.6,clearance,4,pan head,0,0.0,0
+007,H-Polymer-E039,26,flux clamp1,1098.0,2420.0,596.4,z,1,4.5,1.6,clearance,4,pan head,0,0.0,0
+008,H-Polymer-A3-shutter,32,shutter,1002.45,1958.0,590.5,y,1,2.9,4.0,clearance,2.5,pan head,0,0.0,0
+008,H-Polymer-A3-shutter,32,shutter,1037.55,1958.0,590.5,y,1,2.9,4.0,clearance,2.5,pan head,0,0.0,0
+010,H-Polymer-E028,14,stem-1,902.0,2370.0,598.0,z,1,3.3,6.4,tapped,4,,0,0,4.4
+010,H-Polymer-E028,14,stem-1,902.0,2420.0,598.0,z,1,3.3,6.4,tapped,4,,0,0,4.4
+011,H-Polymer-E039,25,stem1,1098.0,2370.0,598.0,z,1,3.3,6.4,tapped,4,,0,0,4.4
+011,H-Polymer-E039,25,stem1,1098.0,2420.0,598.0,z,1,3.3,6.4,tapped,4,,0,0,4.4
+012,H-Polymer-E026,40,nozzle,1000.0,2240.0,658.0,z,1,2.5,3.75,stud,2.5,,0,0,0
+013,H-Polymer-BR009,11,braked lift-1 wall 1,890.9,2350.0,632.9,y,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+013,H-Polymer-BR010,11,braked lift-1 wall 1,890.9,2350.0,640.9,y,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+019,H-Polymer-E024,38,sliding barrel,1000.0,2240.0,680.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+019,H-Polymer-BR035,38,sliding barrel,991.0,2242.9,788.8,x,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+019,H-Polymer-BR036,38,sliding barrel,991.0,2245.9,778.8,x,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+019,H-Polymer-BR037,38,sliding barrel,993.9,2249.0,730.8,y,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+019,H-Polymer-BR038,38,sliding barrel,1000.9,2249.0,738.8,y,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+022,H-Polymer-E017,8,truck-1,830.0,2226.0,822.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+022,H-Polymer-E017,8,truck-1,848.0,2254.0,822.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+022,H-Polymer-E016,8,truck-1,830.0,2231.5,810.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+022,H-Polymer-E016,8,truck-1,830.0,2248.5,810.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+022,H-Polymer-E016,8,truck-1,848.0,2231.5,810.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+022,H-Polymer-E016,8,truck-1,848.0,2248.5,810.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+023,H-Polymer-E018,19,truck1,1152.0,2226.0,822.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,H-Polymer-E018,19,truck1,1170.0,2254.0,822.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Polymer-K07-6,6,wall-1,823.0,2007.5,848.0,x,-1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K07-6,6,wall-1,823.0,2022.5,848.0,x,-1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K08-6,6,wall-1,823.0,2457.5,848.0,x,-1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K08-6,6,wall-1,823.0,2472.5,848.0,x,-1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-E009,6,wall-1,817.0,1980.0,655.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,1980.0,673.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2060.0,655.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2060.0,673.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2140.0,655.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2140.0,673.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2220.0,655.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2220.0,673.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2300.0,655.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2300.0,673.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2380.0,655.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2380.0,673.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2460.0,655.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E009,6,wall-1,817.0,2460.0,673.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2075.0,791.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2075.0,805.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2157.5,791.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2157.5,805.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2240.0,791.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2240.0,805.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2322.5,791.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2322.5,805.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2405.0,791.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E010,6,wall-1,817.0,2405.0,805.0,x,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-K03-6,6,wall-1,817.0,2000.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K03-6,6,wall-1,817.0,2030.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K04-6,6,wall-1,817.0,2450.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K04-6,6,wall-1,817.0,2480.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-BR001,6,wall-1,823.0,2060.0,633.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR002,6,wall-1,823.0,2060.0,663.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR003,6,wall-1,823.0,2160.0,633.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR004,6,wall-1,823.0,2160.0,663.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR005,6,wall-1,823.0,2260.0,633.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR006,6,wall-1,823.0,2260.0,663.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR007,6,wall-1,823.0,2360.0,633.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR008,6,wall-1,823.0,2360.0,663.0,x,-1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR019,6,wall-1,823.0,2104.0,728.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR020,6,wall-1,823.0,2144.0,749.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR021,6,wall-1,823.0,2104.0,749.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR022,6,wall-1,823.0,2144.0,728.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR023,6,wall-1,823.0,2266.0,728.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR024,6,wall-1,823.0,2306.0,749.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR025,6,wall-1,823.0,2266.0,749.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR026,6,wall-1,823.0,2306.0,728.05,x,-1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-K09-17,17,wall1,1183.0,2007.5,848.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-K09-17,17,wall1,1183.0,2022.5,848.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-K10-17,17,wall1,1177.0,2457.5,848.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K10-17,17,wall1,1177.0,2472.5,848.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-E032,17,wall1,1183.0,2075.0,791.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2075.0,805.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2157.5,791.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2157.5,805.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2240.0,791.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2240.0,805.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2322.5,791.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2322.5,805.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2405.0,791.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E032,17,wall1,1183.0,2405.0,805.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,1980.0,655.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,1980.0,673.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2060.0,655.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2060.0,673.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2140.0,655.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2140.0,673.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2220.0,655.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2220.0,673.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2300.0,655.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2300.0,673.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2380.0,655.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2380.0,673.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2460.0,655.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-E031,17,wall1,1183.0,2460.0,673.0,x,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,H-Polymer-K05-17,17,wall1,1177.0,2000.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K05-17,17,wall1,1177.0,2030.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K06-17,17,wall1,1177.0,2450.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-K06-17,17,wall1,1177.0,2480.0,478.0,x,1,3.3,6.0,tapped,4,,0,0,5.0
+001,H-Polymer-BR011,17,wall1,1177.0,2060.0,633.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR012,17,wall1,1177.0,2060.0,663.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR013,17,wall1,1177.0,2160.0,633.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR014,17,wall1,1177.0,2160.0,663.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR015,17,wall1,1177.0,2260.0,633.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR016,17,wall1,1177.0,2260.0,663.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR017,17,wall1,1177.0,2360.0,633.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR018,17,wall1,1177.0,2360.0,663.0,x,1,4.2,6.0,tapped,5,,0.0,0.0,6.0
+001,H-Polymer-BR027,17,wall1,1177.0,2104.0,728.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR028,17,wall1,1177.0,2144.0,749.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR029,17,wall1,1177.0,2104.0,749.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR030,17,wall1,1177.0,2144.0,728.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR031,17,wall1,1177.0,2266.0,728.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR032,17,wall1,1177.0,2306.0,749.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR033,17,wall1,1177.0,2266.0,749.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+001,H-Polymer-BR034,17,wall1,1177.0,2306.0,728.05,x,1,3.3,6.0,tapped,4,,0.0,0.0,6.0
+025,H-Polymer-K01-28,28,back,854.167,2530.0,478.0,y,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+025,H-Polymer-K01-28,28,back,884.167,2530.0,478.0,y,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+025,H-Polymer-K02-28,28,back,1115.833,2530.0,478.0,y,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+025,H-Polymer-K02-28,28,back,1145.833,2530.0,478.0,y,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+026,H-Polymer-K11-30,30,header,860.5,1951.0,852.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+026,H-Polymer-K11-30,30,header,874.5,1951.0,852.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+026,H-Polymer-K12-30,30,header,1125.5,1951.0,852.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+026,H-Polymer-K12-30,30,header,1139.5,1951.0,852.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K11-29,29,lid,867.5,1961.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K12-29,29,lid,1132.5,1961.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K07-29,29,lid,833.0,2000.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K07-29,29,lid,833.0,2030.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K09-29,29,lid,1167.0,2000.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K09-29,29,lid,1167.0,2030.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-A1-lid,29,lid,1045.0,1973.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-A1-lid,29,lid,1095.0,2003.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K08-29,29,lid,833.0,2450.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K08-29,29,lid,833.0,2480.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K10-29,29,lid,1167.0,2450.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+027,H-Polymer-K10-29,29,lid,1167.0,2480.0,864.0,z,-1,4.5,6.0,clearance,4,pan head,0,0.0,0
+028,H-Polymer-B001-1,B001,Sole plate,701.25,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,701.25,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,786.607,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,786.607,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,871.964,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,871.964,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,957.321,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,957.321,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1042.679,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1042.679,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1128.036,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1128.036,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1213.393,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1213.393,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1298.75,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,H-Polymer-B001-1,B001,Sole plate,1298.75,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+030,H-Polymer-A3-shutter,A3,Shutter tape clamp,1002.45,1962.0,590.5,y,1,2.05,2.0,tapped,2.5,,0,0,2.0
+030,H-Polymer-A3-shutter,A3,Shutter tape clamp,1037.55,1962.0,590.5,y,1,2.05,2.0,tapped,2.5,,0,0,2.0
+031,H-Polymer-K01-28,K01,Corner block back frame 1,854.167,2524.0,478.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+031,H-Polymer-K01-28,K01,Corner block back frame 1,884.167,2524.0,478.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+031,H-Polymer-K01-1,K01,Corner block back frame 1,861.667,2514.0,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+031,H-Polymer-K01-1,K01,Corner block back frame 1,876.667,2514.0,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+032,H-Polymer-K02-28,K02,Corner block back frame 2,1115.833,2524.0,478.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+032,H-Polymer-K02-28,K02,Corner block back frame 2,1145.833,2524.0,478.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+032,H-Polymer-K02-1,K02,Corner block back frame 2,1123.333,2514.0,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+032,H-Polymer-K02-1,K02,Corner block back frame 2,1138.333,2514.0,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+033,H-Polymer-K03-6,K03,Corner block wall-1 frame 1,797.0,2000.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+033,H-Polymer-K03-6,K03,Corner block wall-1 frame 1,797.0,2030.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+033,H-Polymer-K03-1,K03,Corner block wall-1 frame 1,807.0,2007.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+033,H-Polymer-K03-1,K03,Corner block wall-1 frame 1,807.0,2022.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+034,H-Polymer-K04-6,K04,Corner block wall-1 frame 2,797.0,2450.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+034,H-Polymer-K04-6,K04,Corner block wall-1 frame 2,797.0,2480.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+034,H-Polymer-K04-1,K04,Corner block wall-1 frame 2,807.0,2457.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+034,H-Polymer-K04-1,K04,Corner block wall-1 frame 2,807.0,2472.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,H-Polymer-K05-17,K05,Corner block wall1 frame 1,1157.0,2000.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+035,H-Polymer-K05-17,K05,Corner block wall1 frame 1,1157.0,2030.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+035,H-Polymer-K05-1,K05,Corner block wall1 frame 1,1167.0,2007.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,H-Polymer-K05-1,K05,Corner block wall1 frame 1,1167.0,2022.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+036,H-Polymer-K06-17,K06,Corner block wall1 frame 2,1157.0,2450.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+036,H-Polymer-K06-17,K06,Corner block wall1 frame 2,1157.0,2480.0,478.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+036,H-Polymer-K06-1,K06,Corner block wall1 frame 2,1167.0,2457.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+036,H-Polymer-K06-1,K06,Corner block wall1 frame 2,1167.0,2472.5,488.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+037,H-Polymer-K07-29,K07,Corner block lid wall-1 1,833.0,2000.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+037,H-Polymer-K07-29,K07,Corner block lid wall-1 1,833.0,2030.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+037,H-Polymer-K07-6,K07,Corner block lid wall-1 1,843.0,2007.5,848.0,x,-1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+037,H-Polymer-K07-6,K07,Corner block lid wall-1 1,843.0,2022.5,848.0,x,-1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+038,H-Polymer-K08-29,K08,Corner block lid wall-1 2,833.0,2450.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+038,H-Polymer-K08-29,K08,Corner block lid wall-1 2,833.0,2480.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+038,H-Polymer-K08-6,K08,Corner block lid wall-1 2,843.0,2457.5,848.0,x,-1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+038,H-Polymer-K08-6,K08,Corner block lid wall-1 2,843.0,2472.5,848.0,x,-1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+039,H-Polymer-K09-29,K09,Corner block lid wall1 1,1167.0,2000.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+039,H-Polymer-K09-29,K09,Corner block lid wall1 1,1167.0,2030.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+039,H-Polymer-K09-17,K09,Corner block lid wall1 1,1177.0,2007.5,848.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+039,H-Polymer-K09-17,K09,Corner block lid wall1 1,1177.0,2022.5,848.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+040,H-Polymer-K10-29,K10,Corner block lid wall1 2,1167.0,2450.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+040,H-Polymer-K10-29,K10,Corner block lid wall1 2,1167.0,2480.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+040,H-Polymer-K10-17,K10,Corner block lid wall1 2,1157.0,2457.5,848.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+040,H-Polymer-K10-17,K10,Corner block lid wall1 2,1157.0,2472.5,848.0,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+041,H-Polymer-K11-30,K11,Corner block header lid 1,860.5,1955.0,852.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+041,H-Polymer-K11-30,K11,Corner block header lid 1,874.5,1955.0,852.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+041,H-Polymer-K11-29,K11,Corner block header lid 1,867.5,1961.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+042,H-Polymer-K12-30,K12,Corner block header lid 2,1125.5,1955.0,852.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+042,H-Polymer-K12-30,K12,Corner block header lid 2,1139.5,1955.0,852.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+042,H-Polymer-K12-29,K12,Corner block header lid 2,1132.5,1961.0,858.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0

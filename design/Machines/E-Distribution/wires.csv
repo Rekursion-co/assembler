@@ -1,0 +1,9 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,E-Distribution/Y1a Servo guide -135,4,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-07.1,motor cable,2,,3.0,48,2.5,
+W002,E-Distribution/Y1b Servo guide 105,9,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-07.2,motor cable,2,,5.0,48,2.5,
+W003,E-Distribution/Z2 Braked guided ram,13,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-07.3,motor cable,2,,5.0,48,2.5,
+W004,Disconnect A,17,"sensor or switch, 24 V PNP, three wires",DIO8,2,1,signal,3,0.25,0.74,24,0.02,0.01
+W005,Disconnect B,18,"sensor or switch, 24 V PNP, three wires",DIO8,2,2,signal,3,0.25,0.75,24,0.02,0.01
+W006,Matrix meter,16,each wire goes to a pair of relay contacts on the rail,AI8,3,1,signal,36,0.25,0.85,24,0.1,0.06
+W007,Code reader,14,"camera on its USB or ribbon cable, with its own small lamp",DIO8,2,9,signal,2,0.25,1.08,24,0.1,0.07
+W008,Seat laser,15,"transmitter, 4 to 20 mA",AI8,3,3,shielded signal,4,0.25,1.07,24,0.05,0.03

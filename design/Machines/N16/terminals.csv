@@ -1,0 +1,21 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Web and residue scanner
+1,BUS,3,Registration scope
+1,BUS,4,SPI camera
+2,AO8,1,N16/Z5 Backup jack setpoint
+2,AO8,2,N16/R7 Theta table setpoint
+2,AO8,3,N16/F8a Pressure servo setpoint
+2,AO8,4,N16/F8b Pressure servo setpoint
+3,AI8,1,N16/Z5 Backup jack position
+3,AI8,2,N16/R7 Theta table position
+3,AI8,3,N16/F8a Pressure servo position
+3,AI8,4,N16/F8b Pressure servo position
+3,AI8,5,Vacuum level
+4,DIO8,1,Vacuum pump
+4,DIO8,2,Vacuum valve
+4,DIO8,9,SPI projector
+4,DIO8,10,Vacuum valve
+5,RL8,1,Vacuum pump

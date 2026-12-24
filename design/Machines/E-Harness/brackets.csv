@@ -1,0 +1,32 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screws of the machine parts,Sole plate,Land 7 slot insert,,,,,see joints.csv and screws.csv
+2,screw on,-1runner with J100,carriage of -1telescopic servo,4 x M3x12,1.0,from below,"(832.5, 2446.0, 636.0) (847.5, 2446.0, 636.0) (832.5, 2456.0, 636.0) (847.5, 2456.0, 636.0)",threads of the bought part
+3,screw on,J101,nut of -1telescopic servo,2 x M4x16,2.4,from below,"(860.0, 2433.0, 637.0) (877.0, 2441.0, 637.0)",
+4,screw on,J101,-1runner,"1 x M4x12, 1 x M4x16",2.4,from the right (towards -x),"(855.0, 2417.0, 613.0) (855.0, 2426.0, 631.0)",
+5,screw on,rail of -1telescopic servo,bridge,2 x M5x20,4.8,from below,"(835.5, 2367.0, 668.0) (844.5, 2378.0, 668.0)",
+6,screw on,fixed block of -1telescopic servo,rail of -1telescopic servo,2 x M3x12,1.0,from the right (towards -x),"(850.0, 2117.9, 664.9) (850.0, 2131.9, 662.9)",
+7,screw on,rail of -1telescopic servo,free block of -1telescopic servo,2 x M4x16,2.4,from the left (towards +x),"(850.0, 2455.0, 651.0) (850.0, 2457.0, 663.0)",
+8,screw on,1runner with J102,carriage of 1telescopic servo,4 x M3x12,1.0,from below,"(1152.5, 2446.0, 636.0) (1167.5, 2446.0, 636.0) (1152.5, 2456.0, 636.0) (1167.5, 2456.0, 636.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of E-Harness/Y1"
+9,screw on,J103,nut of 1telescopic servo,2 x M4x16,2.4,from below,"(1123.0, 2433.0, 637.0) (1140.0, 2441.0, 637.0)","finger tight only: torque comes with ""tighten the second rail"" of E-Harness/Y1"
+10,screw on,J103,1runner,2 x M4x12,2.4,from the left (towards +x),"(1145.0, 2417.0, 613.0) (1145.0, 2417.0, 631.0)",
+11,screw on,rail of 1telescopic servo,bridge,2 x M5x20,4.8,from below,"(1155.5, 2367.0, 668.0) (1164.5, 2378.0, 668.0)","finger tight only: torque comes with ""tighten the second rail"" of E-Harness/Y1"
+12,screw on,fixed block of 1telescopic servo,rail of 1telescopic servo,2 x M3x12,1.0,from the left (towards +x),"(1150.0, 2117.9, 664.9) (1150.0, 2131.9, 662.9)","finger tight only: torque comes with ""tighten the second rail"" of E-Harness/Y1"
+13,screw on,rail of 1telescopic servo,free block of 1telescopic servo,2 x M4x16,2.4,from the right (towards -x),"(1150.0, 2455.0, 651.0) (1150.0, 2457.0, 663.0)","finger tight only: torque comes with ""tighten the second rail"" of E-Harness/Y1"
+14,fix the first rail,1telescopic servo,-1telescopic servo,,,,,pair E-Harness/Y1: only -1telescopic servo: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+15,run the travel,1telescopic servo,-1telescopic servo,,,,,"pair E-Harness/Y1: drives without power, a lift held from below. 1telescopic servo is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. 1telescopic servo finds its own place"
+16,tighten the second rail,1telescopic servo,-1telescopic servo,,,,,"pair E-Harness/Y1: stop the driven part at each screw place of 1telescopic servo and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+17,shim,1telescopic servo,-1telescopic servo,,,,,"pair E-Harness/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under 1telescopic servo with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of -1telescopic servo"
+18,glue,1telescopic servo,-1telescopic servo,,,,,"pair E-Harness/Y1: last of all: a bead of toughened epoxy along the edges of 1telescopic servo and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+19,screw on,J104,carriage of mast,2 x M5x16 with washers 1 mm,4.8,from the front (towards +y),"(975.0, 2412.5, 595.0) (1005.0, 2412.5, 595.0)",threads of the bought part
+20,screw on,unit of mast,J105,2 x M5x10,4.8,from the front (towards +y),"(975.0, 2457.0, 555.0) (1005.0, 2457.0, 555.0)",threads of the bought part
+21,screw on,J105,base,4 x M4x12,2.4,from above,"(970.0, 2469.0, 470.0) (1010.0, 2487.0, 470.0) (970.0, 2487.0, 470.0) (1010.0, 2469.0, 470.0)",
+22,screws of the machine parts,Sole plate,base,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Land 7 slot insert,slot insert,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,1runner,1ear,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,-1runner,-1ear,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,beam web 4,1ear,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,beam web 0,-1ear,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,slot insert,1land,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,slot insert,-1land,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,slot insert,1sense pad,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,slot insert,-1sense pad,,,,,see joints.csv and screws.csv

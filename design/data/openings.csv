@@ -1,0 +1,54 @@
+machine,side,piece,kg,size,x0,x1,z0,z1,pose,lift,own,frame,neighbour,reach_mm,above_floor_mm,by_hand
+A-Datum-press,south,stock,1.51,100x120x28,3392,3492,1979,2007,0,0,Brake servo press cover | Draw arm | J002 Linear motor nut | Latching magnet,,,210,1057,"stand, turn or tilt it past Brake servo press cover"
+A-Lead-comb,north,lead,0.01,256x4x4,2898,3154,2454,2458,0,8,,,,152,1524,stand
+A-Regrip-cradle,north,work,0.18,80x80x20,2796,2876,2007,2027,0,0,,,,57,1085,stand
+A-Service-holder,north,new-1,0.02,14x18x38,4107,4121,1581,1619,28,0,,,,100,659,stand
+C-Board-production,south,work,0.76,190x145x31,1720,1910,1056,1087,0,15,Brake lift stage1 motor,,,735,119,"kneel, with tongs or a hand-held suction cup, turn or tilt it past Brake lift stage1 motor"
+C-Dry-pattern-bench,north,foil,1.26,200x60x60,3333,3533,2652,2712,0,200,,,,330,1530,stand
+C-Forge-verification,south,none,,,,,,,,,,,,,,
+C-Offline-controls,north,card,0.35,80x60x40,3218,3298,1987,2027,4,8,Braked vertical guide cover,,,700,1057,"stand, with tongs or a hand-held suction cup, turn or tilt it past Braked vertical guide cover"
+C-Passive-scanner,north,load,0.76,190x145x29,281,471,1525,1554,0,15,,,,750,588,"stand in the 460 mm gap beside the tunnel, with tongs or a hand-held suction cup"
+C-Receiver-adapter,north,none,,,,,,,,,,,,,,
+E-Conversion,north,insert,0.17,128x94x40,3722,3850,2448,2488,0,0,,,,62,1526,stand
+E-Distribution,north,sample,0.46,180x80x29,3532,3712,1053,1082,0,0,,,,55,131,kneel
+E-Drive,north,none,,,,,,,,,,,,,,
+E-Harness,south,lead,0.01,256x4x4,2671,2927,1047,1051,8,8,mast unit,,,435,117,"kneel, turn or tilt it past mast unit"
+E-Linear,north,none,,,,,,,,,,,,,,
+E-Metrology,south,rotor,1.27,122x122x62,3868,3990,1265,1327,0,200,J114 Y servo rail unit | J115 Y servo rail unit | Y servo rail carriage | Y servo rail motor | Y servo rail unit,,,575,143,"kneel, turn or tilt it past J114 Y servo rail unit"
+E-Rotary,north,rotor,1.94,122x122x62,4002,4124,2472,2534,0,0,,,,76,1550,stand
+E-Storage,south,cassette,1.3,150x100x83,2945,3095,1994,2077,0,15,,,,680,1057,"stand, with tongs or a hand-held suction cup"
+E-Winder,north,pay,5.63,100x100x80,2289,2389,2003,2083,0,0,,,,120,1081,stand
+H-Assembly-jig,north,sample,1.66,80x480x16,2167,2247,1429,1445,0,15,,,,335,492,stand in the 460 mm gap beside the tunnel
+H-Datum-fixture,south,work,2.48,150x420x16,2797,2947,2448,2464,0,0,,,,270,1526,stand
+H-Finger-jig,south,none,,,,,,,,,,,,,,
+H-Finishing,south,P,0.89,204x166x20,3134,3338,1031,1051,0,0,,,,685,109,"kneel, with tongs or a hand-held suction cup"
+H-Form-press,north,web,0.06,150x140x1,3081,3231,1710,1711,0,200,Brake cylinder motor | Land 39 Web | Z drive motor,,,745,588,"stand, with tongs or a hand-held suction cup, turn or tilt it past Brake cylinder motor"
+H-Mill-drill,north,pallet,1.03,200x150x20,1572,1772,1961,1981,1,8,Braked servo Z motor | Clamp drive rail | Clamp drive screw line | Column face | Column web-1 | Column web1 | X servo way1 fixed block | X servo way1 motor | X servo way1 nut | X servo way1 screw line,,,305,1031,"stand in the 460 mm gap beside the tunnel, turn or tilt it past Braked servo Z motor"
+H-Polymer,north,nest,0.68,80x100x60,1655,1735,1041,1101,0,0,,,,320,119,kneel
+H-Stock-saw,north,bar,0.47,20x440x20,229,249,1069,1089,0,0,Encoded stop,,,323,147,"kneel, turn or tilt it past Encoded stop"
+H-Turning,south,bar,0.02,20x20x42,3779,3799,2001,2043,0,0,Guided electric lift rail | Optical gauge | Shield -169,,,185,1079,"stand, turn or tilt it past Guided electric lift rail"
+L-Dispatch-station,north,cargo,1.32,174x160x118,4079,4253,1979,2097,0,0,,,,95,1057,stand
+L-Issue-rack,north,kit2,0.56,100x100x40,1846,1946,1101,1141,3,0,,,,395,179,kneel
+L-Lot-gate,south,none,,,,,,,,,,,,,,
+L-Recovery-bench,north,work,0.52,72x72x74,1417,1489,1522,1596,0,0,,,,360,600,stand in the 460 mm gap beside the tunnel
+N03,north,pick,0.07,180x140x1,2594,2774,1564,1565,2,0,,,,160,642,stand
+N04,south,work,0.07,140x180x1,920,1060,1516,1517,2,0,,,,391,594,kneel
+N05,south,stock,0.04,126x26x50,4093,4219,2113,2163,0,120,,,,125,1071,stand
+N06,south,work,0.52,160x120x10,2241,2401,1639,1649,4,0,,,,745,717,"stand, with tongs or a hand-held suction cup"
+N07,north,wire,0.01,240x2x2,1812,2052,2448,2450,26,0,,,,0,1526,stand in the 460 mm gap beside the tunnel
+N08,south,frame,0.76,190x145x29,401,591,1071,1100,0,30,,,,745,119,"kneel, with tongs or a hand-held suction cup"
+N09,north,load,0.76,190x145x30,785,975,1982,2012,0,3,,,,82,1057,stand in the 460 mm gap beside the tunnel
+N10,north,nest,0.68,100x80x60,4373,4473,1510,1570,0,0,,,,108,588,"stand, reach 61 mm sideways past the end of the floor"
+N11,south,tray,1.98,130x236x60,3392,3522,2412,2472,0,0,,,,220,1490,stand
+N12,south,none,,,,,,,,,,,,,,
+N13,north,rail,2.44,480x110x40,780,1260,2342,2382,0,0,,,,74,1420,stand in the 460 mm gap beside the tunnel
+N14,north,left,0.83,240x80x16,4514,4754,2448,2464,0,0,,,,765,1526,"stand, with tongs or a hand-held suction cup, reach 272 mm sideways past the end of the floor"
+N15,north,pack,5.52,190x154x110,3145,3335,1045,1155,0,0,,,,0,123,kneel
+N16,south,load,0.76,190x145x29,556,746,1555,1584,13,30,J427 Y linear motor R rack,,,305,603,"kneel, turn or tilt it past J427 Y linear motor R rack"
+N18,south,load,4.68,200x480x65,2001,2201,2090,2155,0,30,,,,0,1138,stand in the 460 mm gap beside the tunnel
+N19,south,outer,0.18,98x233x6,1443,1541,1159,1165,0,0,,,,362,237,kneel
+N20,south,none,,,,,,,,,,,,,,
+S-Dry-exchange,south,carrier,2.32,144x120x73,2636,2780,1525,1598,4,15,,,,300,588,stand
+S-Reference-witness,north,none,,,,,,,,,,,,,,
+S-Service-cassette,south,kit,1.93,150x124x88,3166,3316,1542,1630,2,0,,,,515,620,stand
+S-Utility-witness,north,work,2.66,170x140x80,2238,2408,1041,1121,0,0,,,,135,119,kneel

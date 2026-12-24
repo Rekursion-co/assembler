@@ -1,0 +1,2 @@
+S-Utility-reader: 130 x 36 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 1 fitted, order 5.
+Glued into a slot of the 19 mm glass-epoxy block. The four probe sleeves are soldered into the lower holes. The ID pin reads a resistor in the reference unit through 10 kohm from the 10 V reference.

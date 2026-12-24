@@ -1,0 +1,33 @@
+sequence,step,axis,start,target,seconds
+nominal,2,L-Issue-rack/X1,0.0,-120.0,1.177
+nominal,4,L-Issue-rack/Z3,0.0,-60.0,0.832
+nominal,5,L-Issue-rack/Z3,-60.0,0.0,0.832
+nominal,6,L-Issue-rack/Y2,0.0,-300.0,1.862
+nominal,7,L-Issue-rack/Z3,0.0,-60.0,0.832
+nominal,9,L-Issue-rack/Z3,-60.0,0.0,0.832
+nominal,10,L-Issue-rack/Y2,-300.0,0.0,1.862
+nominal,11,L-Issue-rack/X1,-120.0,0.0,1.177
+mirror,2,L-Issue-rack/X1,0.0,-120.0,1.177
+mirror (way back),3,L-Issue-rack/X1,-120.0,0.0,1.177
+extra,2,L-Issue-rack/X1,0.0,-120.0,1.177
+extra (way back),3,L-Issue-rack/X1,-120.0,0.0,1.177
+count,2,L-Issue-rack/X1,0.0,-120.0,1.177
+count (way back),3,L-Issue-rack/X1,-120.0,0.0,1.177
+expired,2,L-Issue-rack/X1,0.0,-120.0,1.177
+expired (way back),3,L-Issue-rack/X1,-120.0,0.0,1.177
+wet,2,L-Issue-rack/X1,0.0,-120.0,1.177
+wet (way back),3,L-Issue-rack/X1,-120.0,0.0,1.177
+vacuum,2,L-Issue-rack/X1,0.0,-120.0,1.177
+vacuum,4,L-Issue-rack/Z3,0.0,-60.0,0.832
+vacuum (way back),5,L-Issue-rack/Z3,-60.0,0.0,0.832
+vacuum (way back),6,L-Issue-rack/X1,-120.0,0.0,1.177
+power,2,L-Issue-rack/X1,0.0,-120.0,1.177
+power,4,L-Issue-rack/Z3,0.0,-60.0,0.832
+power,5,L-Issue-rack/Z3,-60.0,0.0,0.832
+power,6,L-Issue-rack/Y2,0.0,-300.0,1.862
+power,7,L-Issue-rack/Z3,0.0,-60.0,0.832
+power (way back),8,L-Issue-rack/Z3,-60.0,0.0,0.832
+power (way back),9,L-Issue-rack/Y2,-300.0,0.0,1.862
+power (way back),10,L-Issue-rack/Z3,0.0,-60.0,0.832
+power (way back),11,L-Issue-rack/Z3,-60.0,0.0,0.832
+power (way back),12,L-Issue-rack/X1,-120.0,0.0,1.177

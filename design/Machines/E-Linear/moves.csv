@@ -1,0 +1,87 @@
+sequence,step,axis,start,target,seconds
+nominal,2,E-Linear/Y2,0.0,-230.0,2.156
+nominal,3,E-Linear/X1,0.0,60.0,0.832
+nominal,4,E-Linear/Z3,0.0,-61.0,0.839
+nominal,7,E-Linear/Z3,-61.0,-61.75,0.093
+nominal,8,E-Linear/Z3,-61.75,-62.5,0.093
+nominal,9,E-Linear/Z3,-62.5,-61.75,0.093
+nominal,10,E-Linear/Z3,-61.75,-61.0,0.093
+nominal,11,E-Linear/Z3,-61.0,0.0,0.839
+nominal,12,E-Linear/Z3,0.0,-61.0,0.839
+nominal,14,E-Linear/Z3,-61.0,-61.75,0.093
+nominal,15,E-Linear/Z3,-61.75,-62.5,0.093
+nominal,16,E-Linear/Z3,-62.5,-61.75,0.093
+nominal,17,E-Linear/Z3,-61.75,-61.0,0.093
+nominal,18,E-Linear/Z3,-61.0,0.0,0.839
+nominal,19,E-Linear/Z3,0.0,-61.0,0.839
+nominal,21,E-Linear/Z3,-61.0,-61.75,0.093
+nominal,22,E-Linear/Z3,-61.75,-62.5,0.093
+nominal,23,E-Linear/Z3,-62.5,-61.75,0.093
+nominal,24,E-Linear/Z3,-61.75,-61.0,0.093
+nominal,25,E-Linear/Z3,-61.0,0.0,0.839
+nominal,26,E-Linear/X1,60.0,0.0,0.832
+nominal,27,E-Linear/Y2,-230.0,0.0,2.156
+reverse,2,E-Linear/Y2,0.0,-230.0,2.156
+reverse (way back),3,E-Linear/Y2,-230.0,0.0,2.156
+bias,2,E-Linear/Y2,0.0,-230.0,2.156
+bias,3,E-Linear/X1,0.0,60.0,0.832
+bias (way back),4,E-Linear/Y2,-230.0,0.0,2.156
+bias (way back),4,E-Linear/X1,60.0,0.0,0.832
+power,2,E-Linear/Y2,0.0,-230.0,2.156
+power,3,E-Linear/X1,0.0,60.0,0.832
+power,4,E-Linear/Z3,0.0,-61.0,0.839
+power (way back),5,E-Linear/Z3,-61.0,0.0,0.839
+power (way back),6,E-Linear/X1,60.0,0.0,0.832
+power (way back),7,E-Linear/Y2,-230.0,0.0,2.156
+bind,2,E-Linear/Y2,0.0,-230.0,2.156
+bind,3,E-Linear/X1,0.0,60.0,0.832
+bind,4,E-Linear/Z3,0.0,-61.0,0.839
+bind (way back),5,E-Linear/Z3,-61.0,0.0,0.839
+bind (way back),6,E-Linear/X1,60.0,0.0,0.832
+bind (way back),7,E-Linear/Y2,-230.0,0.0,2.156
+wear,2,E-Linear/Y2,0.0,-230.0,2.156
+wear,3,E-Linear/X1,0.0,60.0,0.832
+wear,4,E-Linear/Z3,0.0,-61.0,0.839
+wear,7,E-Linear/Z3,-61.0,-61.75,0.093
+wear,8,E-Linear/Z3,-61.75,-62.5,0.093
+wear,9,E-Linear/Z3,-62.5,-61.75,0.093
+wear,10,E-Linear/Z3,-61.75,-61.0,0.093
+wear,11,E-Linear/Z3,-61.0,0.0,0.839
+wear,12,E-Linear/Z3,0.0,-61.0,0.839
+wear,14,E-Linear/Z3,-61.0,-61.75,0.093
+wear,15,E-Linear/Z3,-61.75,-62.5,0.093
+wear,16,E-Linear/Z3,-62.5,-61.75,0.093
+wear,17,E-Linear/Z3,-61.75,-61.0,0.093
+wear,18,E-Linear/Z3,-61.0,0.0,0.839
+wear,19,E-Linear/Z3,0.0,-61.0,0.839
+wear,21,E-Linear/Z3,-61.0,-61.75,0.093
+wear,22,E-Linear/Z3,-61.75,-62.5,0.093
+wear,23,E-Linear/Z3,-62.5,-61.75,0.093
+wear,24,E-Linear/Z3,-61.75,-61.0,0.093
+wear,25,E-Linear/Z3,-61.0,0.0,0.839
+wear,26,E-Linear/X1,60.0,0.0,0.832
+wear,27,E-Linear/Y2,-230.0,0.0,2.156
+fatigue,2,E-Linear/Y2,0.0,-230.0,2.156
+fatigue,3,E-Linear/X1,0.0,60.0,0.832
+fatigue,4,E-Linear/Z3,0.0,-61.0,0.839
+fatigue,7,E-Linear/Z3,-61.0,-61.75,0.093
+fatigue,8,E-Linear/Z3,-61.75,-62.5,0.093
+fatigue,9,E-Linear/Z3,-62.5,-61.75,0.093
+fatigue,10,E-Linear/Z3,-61.75,-61.0,0.093
+fatigue,11,E-Linear/Z3,-61.0,0.0,0.839
+fatigue,12,E-Linear/Z3,0.0,-61.0,0.839
+fatigue,14,E-Linear/Z3,-61.0,-61.75,0.093
+fatigue,15,E-Linear/Z3,-61.75,-62.5,0.093
+fatigue,16,E-Linear/Z3,-62.5,-61.75,0.093
+fatigue,17,E-Linear/Z3,-61.75,-61.0,0.093
+fatigue,18,E-Linear/Z3,-61.0,0.0,0.839
+fatigue,19,E-Linear/Z3,0.0,-61.0,0.839
+fatigue,21,E-Linear/Z3,-61.0,-61.75,0.093
+fatigue,22,E-Linear/Z3,-61.75,-62.5,0.093
+fatigue,23,E-Linear/Z3,-62.5,-61.75,0.093
+fatigue,24,E-Linear/Z3,-61.75,-61.0,0.093
+fatigue,25,E-Linear/Z3,-61.0,0.0,0.839
+fatigue,26,E-Linear/X1,60.0,0.0,0.832
+fatigue,27,E-Linear/Y2,-230.0,0.0,2.156
+gap,2,E-Linear/Y2,0.0,-230.0,2.156
+gap (way back),3,E-Linear/Y2,-230.0,0.0,2.156

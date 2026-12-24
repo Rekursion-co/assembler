@@ -1,0 +1,11 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,exhaust watch,pressure switch 20-200 Pa,"on this rail, 6 mm hose to the tap in the pipe",DIO8,2,1,signal,2,0.25,0.68,24,0.02,0.01
+W002,H-Stock-saw/X1 Index motor,20,"setpoint, position, 12 V, 0 V",AO8,3,1,shielded signal,5,0.25,1.01,12,0.25,0.33
+W003,H-Stock-saw/Y2a Lock screw-177,16,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-06.4,motor cable,2,,5.0,48,2.5,
+W004,H-Stock-saw/Y2b Lock screw-234,12,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-07.1,motor cable,2,,5.0,48,2.5,
+W005,H-Stock-saw/Y3 Linear motor guide,4,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-07.2,motor cable,2,,5.0,48,2.5,
+W006,H-Stock-saw/Z5 Z screw column,24,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",57 mm 2 Nm with brake,central,D1-07.3,motor cable,2,,5.0,48,5.0,
+W007,H-Stock-saw/R6 Head,25,motor and encoder cable,A6-EC400H2A1-M17,central,D1-25,motor cable,2,,5.0,230,3.0,
+W008,EPM coupler,6,"electropermanent magnet, pulsed on and off, holds without power",RL8,5,1,power,5,0.75,0.98,24,0.5,0.11
+W009,Encoded stop,18,"sensor or switch, 24 V PNP, three wires",DIO8,2,3,signal,3,0.25,1.17,24,0.02,0.02
+W010,Lot and length camera,30,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.85,24,0.02,0.01

@@ -1,0 +1,2 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N02,N02/Y1,y,bolt,solenoid,Spring return push solenoid,1,8.0,mm,0.09,0,,24 V spring-return solenoid,,"24 V relay module, switched group",,,,,,,,0.8,,19,spring return,

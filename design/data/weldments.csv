@@ -1,0 +1,208 @@
+machine,part,face,piece,axis,side,at,datum,way,can_move_mm,to_spare_mm,from,carries,blank
+A-Regrip-cradle,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,420 x 580 x 11.5
+A-Regrip-cradle,001,2,6,x,-,370,0,shim,2.98,0.0,length class A 1 + 20 minutes over 340 mm,bracket,30 x 30 x 341.5
+A-Regrip-cradle,001,3,3,z,+,350,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Runner-190,30 x 30 x 341.5
+A-Regrip-cradle,001,4,2,z,+,350,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Runner-190,30 x 30 x 341.5
+A-Regrip-cradle,001,5,7,z,+,350,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Runner160,30 x 30 x 341.5
+A-Regrip-cradle,001,6,6,z,+,350,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Runner160,30 x 30 x 341.5
+A-Service-holder,009,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,220 x 440 x 11.5
+A-Service-holder,009,2,2,x,-,60,0,mill,2.7,3.0,length class A 1 + 20 minutes over 292 mm,bracket,103 x 120 x 293.5
+A-Service-holder,009,3,2,z,+,302,0,mill,1.35,1.5,length class A 1 + 20 minutes over 60 mm,braked Y feed,103 x 120 x 293.5
+C-Board-production,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,500 x 580 x 11.5
+C-Board-production,001,2,20,x,-,425,0,shim,2.6,0.0,length class A 1 + 20 minutes over 275 mm,bracket,40 x 50 x 276.5
+C-Board-production,001,3,10,y,+,205,0,mill,2.6,3.0,length class A 1 + 20 minutes over 275 mm,bracket,40 x 53 x 276.5
+C-Board-production,001,4,1,z,+,10,0,shim,1.5,0.0,flatness class E,Brake lift stage-1; Brake lift stage1,500 x 580 x 11.5
+C-Board-production,001,5,10,z,+,285,0,mill,1.15,1.5,length class A 1 + 20 minutes over 25 mm,X guide motor,40 x 53 x 276.5
+C-Board-production,001,6,20,z,+,285,0,mill,1.15,1.5,length class A 1 + 20 minutes over 25 mm,X guide motor,40 x 50 x 276.5
+C-Board-production,007,1,22,z,-,0,1,mill,1.0,1.0,flatness class E,Encoder shoe-1,232 x 30.5 x 13
+C-Board-production,007,2,22,y,-,326,0,mill,0.5,0.5,"edge of the base, sawn",Blade-1,232 x 30.5 x 13
+C-Board-production,007,3,15,z,-,0,0,mill,2.9,3.0,length class A 1 + 20 minutes over 326 mm,Seat optical switch1; bracket,16 x 326 x 15
+C-Dry-pattern-bench,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,350 x 440 x 9.5
+C-Dry-pattern-bench,001,2,2,x,+,75,0,shim,2.28,0.0,length class A 1 + 20 minutes over 220 mm,linear stage,10 x 50 x 220
+C-Dry-pattern-bench,001,3,4,x,+,75,0,shim,2.22,0.0,length class A 1 + 20 minutes over 210 mm,drive journal-100; preload journal-100,12.5 x 205 x 210
+C-Dry-pattern-bench,001,4,7,x,+,285,0,mill,2.22,2.5,length class A 1 + 20 minutes over 210 mm,bracket; joint SL01; joint SL02; joint SL03; joint SL04; joint SL05; servo reducer,12.5 x 205 x 210
+C-Dry-pattern-bench,001,5,4,x,-,65,0,mill,2.22,2.5,length class A 1 + 20 minutes over 210 mm,bracket,12.5 x 205 x 210
+C-Dry-pattern-bench,001,6,5,x,-,275,0,shim,2.28,0.0,length class A 1 + 20 minutes over 220 mm,linear stage,10 x 50 x 220
+C-Dry-pattern-bench,001,7,7,x,-,275,0,shim,2.22,0.0,length class A 1 + 20 minutes over 210 mm,drive journal80; preload journal80,12.5 x 205 x 210
+C-Dry-pattern-bench,001,8,1,z,+,8,0,shim,1.5,0.0,flatness class E,clamp slide-110; clamp slide100; table stem; web encoder,350 x 440 x 9.5
+C-Offline-controls,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,380 x 520 x 11
+C-Offline-controls,001,2,9,x,+,288,0,mill,2.7,3.0,length class A 1 + 20 minutes over 292 mm,bracket,27 x 40 x 293.5
+C-Offline-controls,001,3,2,x,-,92,0,mill,2.7,3.0,length class A 1 + 20 minutes over 292 mm,bracket,27 x 40 x 293.5
+C-Offline-controls,001,4,3,y,-,456,0,shim,2.7,0.0,length class A 1 + 20 minutes over 292 mm,bracket,24 x 40 x 293.5
+C-Offline-controls,001,5,1,z,+,8,0,mill,1.5,1.5,flatness class E,Controller0; Controller1; Pedestal; Pedestal 26 Key-49; Pedestal 27 Key41,380 x 520 x 11
+C-Offline-controls,001,6,2,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Brake belt axis0,27 x 40 x 293.5
+C-Offline-controls,001,7,3,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Brake belt axis0,24 x 40 x 293.5
+C-Offline-controls,001,8,10,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Brake belt axis1,24 x 40 x 293.5
+C-Offline-controls,001,9,9,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Brake belt axis1,27 x 40 x 293.5
+C-Passive-scanner,004,1,28,z,+,12,1,mill,1.0,1.0,flatness class E,bracket,232 x 30 x 14
+C-Passive-scanner,004,2,28,z,-,0,0,mill,1.0,1.0,flatness class E,Encoder shoeL,232 x 30 x 14
+C-Passive-scanner,004,3,5,z,-,0,0,mill,2.9,3.0,length class A 1 + 20 minutes over 326 mm,Encoder shoeL,16 x 326 x 15
+C-Receiver-adapter,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate,280 x 270 x 11
+C-Receiver-adapter,001,2,2,x,+,49,0,shim,2.51,0.0,length class A 1 + 20 minutes over 260 mm,reader,28 x 73 x 261.5
+C-Receiver-adapter,001,3,2,y,+,208,0,mill,2.51,3.0,length class A 1 + 20 minutes over 260 mm,bracket,28 x 73 x 261.5
+C-Receiver-adapter,001,4,1,z,+,10,0,shim,1.0,0.0,flatness class E,linear motor-1; linear motor1,280 x 270 x 11
+C-Receiver-adapter,001,5,2,z,+,270,0,mill,1.2,1.5,length class A 1 + 20 minutes over 35 mm,crosshead,28 x 73 x 261.5
+C-Receiver-adapter,001,6,6,z,+,270,0,mill,1.2,1.5,length class A 1 + 20 minutes over 35 mm,crosshead,28 x 70 x 261.5
+E-Conversion,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate,270 x 385 x 13
+E-Conversion,001,2,4,x,-,46,0,mill,1.07,1.5,length class A 1 + 20 minutes over 12 mm,Front wing,221.5 x 60 x 14
+E-Conversion,001,3,4,z,+,329,0,mill,1.64,2.0,length class A 1 + 20 minutes over 110 mm,Servo belt stage; joint SL04; joint SL05,221.5 x 60 x 14
+E-Conversion,001,4,6,z,+,329,0,mill,1.64,2.0,length class A 1 + 20 minutes over 110 mm,Servo belt stage; joint SL06,220 x 12 x 14
+E-Conversion,001,5,8,z,+,329,0,mill,1.27,1.5,length class A 1 + 20 minutes over 46 mm,Servo belt stage; joint SL03,46 x 12 x 13.5
+E-Distribution,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,320 x 530 x 11.5
+E-Distribution,001,2,7,x,+,295,0,mill,2.83,3.0,length class A 1 + 20 minutes over 315 mm,bracket,33 x 55 x 316.5
+E-Distribution,001,3,8,x,+,295,0,mill,2.83,3.0,length class A 1 + 20 minutes over 315 mm,bracket,33 x 55 x 316.5
+E-Distribution,001,4,2,x,-,25,0,mill,2.83,3.0,length class A 1 + 20 minutes over 315 mm,bracket,33 x 55 x 316.5
+E-Distribution,001,5,3,x,-,25,0,mill,2.83,3.0,length class A 1 + 20 minutes over 315 mm,bracket,33 x 55 x 316.5
+E-Distribution,001,6,1,z,+,10,0,shim,1.5,0.0,flatness class E,Disconnect A; Disconnect B; Matrix meter,320 x 530 x 11.5
+E-Distribution,001,7,2,z,+,325,0,mill,1.16,1.5,length class A 1 + 20 minutes over 28 mm,Servo guide -135,33 x 55 x 316.5
+E-Distribution,001,8,3,z,+,325,0,mill,1.16,1.5,length class A 1 + 20 minutes over 28 mm,Servo guide -135,33 x 55 x 316.5
+E-Distribution,001,9,8,z,+,325,0,mill,1.16,1.5,length class A 1 + 20 minutes over 28 mm,Servo guide 105,33 x 55 x 316.5
+E-Distribution,001,10,7,z,+,325,0,mill,1.16,1.5,length class A 1 + 20 minutes over 28 mm,Servo guide 105,33 x 55 x 316.5
+E-Linear,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate,300 x 280 x 11
+E-Linear,001,2,2,y,+,210,0,mill,2.75,3.0,length class A 1 + 20 minutes over 300 mm,bracket,120 x 63 x 301.5
+E-Linear,001,3,2,z,+,310,0,mill,1.35,1.5,length class A 1 + 20 minutes over 60 mm,Y servo guide,120 x 63 x 301.5
+E-Metrology,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,248 x 440 x 15.5
+E-Metrology,001,2,2,z,+,340,0,mill,1.27,1.5,length class A 1 + 20 minutes over 46 mm,Y servo rail,30 x 92 x 327.5
+E-Metrology,001,3,3,z,+,340,0,mill,1.27,1.5,length class A 1 + 20 minutes over 46 mm,Y servo rail,30 x 92 x 327.5
+E-Rotary,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,240 x 480 x 15.5
+E-Rotary,001,2,2,z,+,340,0,mill,1.26,1.5,length class A 1 + 20 minutes over 45 mm,bracket; guided belt module,32 x 90 x 327.5
+E-Rotary,001,3,3,z,+,340,0,mill,1.26,1.5,length class A 1 + 20 minutes over 45 mm,guided belt module,32 x 90 x 327.5
+E-Storage,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,420 x 530 x 13
+E-Storage,001,2,6,x,+,400,0,mill,2.85,3.0,length class A 1 + 20 minutes over 318 mm,bracket,53 x 50 x 319.5
+E-Storage,001,3,1,z,+,10,0,mill,1.5,1.5,flatness class E,Nest riser; Pedestal 5 Stop-1; Pedestal 8 Stop1; Slide pedestal,420 x 530 x 13
+E-Storage,001,4,6,z,+,328,0,mill,1.15,1.5,length class A 1 + 20 minutes over 25 mm,Servo Y,53 x 50 x 319.5
+E-Storage,001,5,9,z,+,328,0,mill,1.15,1.5,length class A 1 + 20 minutes over 25 mm,Servo Y,50 x 50 x 319.5
+H-Datum-fixture,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,520 x 450 x 17.5
+H-Datum-fixture,001,2,2,x,+,45,0,shim,3.97,0.0,length class A 2 + 20 minutes over 339 mm,Pin pedestal-1,30 x 100 x 340.5
+H-Datum-fixture,001,3,3,x,-,475,0,shim,3.97,0.0,length class A 2 + 20 minutes over 339 mm,Pin pedestal1,30 x 100 x 340.5
+H-Datum-fixture,001,4,1,z,+,16,0,shim,1.5,0.0,flatness class E,Load cell0; Load cell1; Load cell2; Pin pedestal-1; Pin pedestal1,520 x 450 x 17.5
+H-Datum-fixture,001,5,2,z,+,355,0,mill,1.29,1.5,length class A 1 + 20 minutes over 50 mm,Bridge,30 x 100 x 340.5
+H-Datum-fixture,001,6,3,z,+,355,0,mill,1.29,1.5,length class A 1 + 20 minutes over 50 mm,Bridge,30 x 100 x 340.5
+H-Finishing,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,390 x 540 x 11.5
+H-Finishing,001,2,2,x,-,31,0,mill,2.08,2.5,length class A 1 + 20 minutes over 185 mm,bracket,20.5 x 485 x 187.5
+H-Finishing,001,3,6,x,-,341,0,shim,2.08,0.0,length class A 1 + 20 minutes over 185 mm,bracket,18 x 485 x 187.5
+H-Finishing,001,4,2,z,+,195,0,mill,2.41,2.5,length class A 1 + 20 minutes over 242 mm,Servo way-1,20.5 x 485 x 187.5
+H-Finishing,001,5,6,z,+,195,0,mill,2.41,2.5,length class A 1 + 20 minutes over 242 mm,Servo way1,18 x 485 x 187.5
+H-Form-press,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,410 x 600 x 13
+H-Form-press,001,2,21,x,-,345,0,mill,2.54,3.0,length class A 1 + 20 minutes over 265 mm,Angle camera,53 x 140 x 266.5
+H-Form-press,001,3,1,z,+,10,0,mill,1.5,1.5,flatness class E,Anvil spine; Axis pedestal; Gear stand,410 x 600 x 13
+H-Form-press,001,4,21,z,+,275,0,mill,1.41,1.5,length class A 1 + 20 minutes over 70 mm,Crown,53 x 140 x 266.5
+H-Mill-drill,002,1,2,z,-,0,1,mill,1.5,1.5,flatness class E,Bed,490 x 375 x 5
+H-Mill-drill,002,2,3,x,-,0,0,mill,2.16,2.5,length class A 2 + 20 minutes over 28 mm,bracket,6.5 x 375 x 28
+H-Mill-drill,002,3,2,z,+,2,0,mill,1.5,1.5,flatness class E,Y servo way-1; Y servo way1,490 x 375 x 5
+H-Polymer,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,610 x 580 x 9.5
+H-Polymer,001,2,6,x,+,128,0,shim,3.27,0.0,length class A 1 + 20 minutes over 390 mm,Corner block lid wall-1 1; Corner block lid wall-1 2; Y linear motor-1; back; transfer drive-1,6 x 580 x 393
+H-Polymer,001,3,16,x,+,134,0,shim,3.25,0.0,length class A 1 + 20 minutes over 386 mm,header; middle,6 x 12 x 386
+H-Polymer,001,4,17,x,+,488,0,mill,3.27,3.5,length class A 1 + 20 minutes over 390 mm,bracket,9.5 x 580 x 393
+H-Polymer,001,5,6,x,-,122,0,shim,3.27,0.0,length class A 1 + 20 minutes over 390 mm,Corner block wall-1 frame 1; Corner block wall-1 frame 2; bracket,6 x 580 x 393
+H-Polymer,001,6,27,x,-,476,0,shim,3.25,0.0,length class A 1 + 20 minutes over 386 mm,header,6 x 12 x 386
+H-Polymer,001,7,17,x,-,482,0,shim,3.27,0.0,length class A 1 + 20 minutes over 390 mm,Corner block lid wall1 1; Corner block lid wall1 2; Corner block wall1 frame 1; Corner block wall1 frame 2; Y linear motor1; back; transfer drive1,9.5 x 580 x 393
+H-Polymer,001,8,1,z,+,8,0,shim,1.5,0.0,flatness class E,Corner block back frame 1; Corner block back frame 2; Corner block wall-1 frame 1; Corner block wall-1 frame 2; Corner block wall1 frame 1; Corner block wall1 frame 2; back; dry feed encoder; joint SL01; joint SL02; joint SL03; joint SL04; joint SL05; joint SL06; scale pedestal; sealed PLA cartridge; shutter,610 x 580 x 9.5
+H-Polymer,001,9,17,z,+,398,0,mill,2.69,3.0,length class A 1 + 20 minutes over 290 mm,lid,9.5 x 580 x 393
+H-Polymer,001,10,6,z,+,398,0,mill,2.69,3.0,length class A 1 + 20 minutes over 290 mm,lid,6 x 580 x 393
+H-Stock-saw,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,700 x 510 x 11.5
+H-Stock-saw,001,2,29,x,-,645,0,mill,3.4,3.5,length class A 2 + 20 minutes over 240 mm,Lot and length camera,31.5 x 30 x 240
+H-Stock-saw,001,3,1,z,+,10,0,shim,1.5,0.0,flatness class E,Linear motor guide; Way160; Z screw column,700 x 510 x 11.5
+H-Turning,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate; bracket,350 x 270 x 16
+H-Turning,001,2,2,y,+,252,0,mill,3.04,3.5,length class A 1 + 20 minutes over 350 mm,Rear,100 x 48.5 x 351.5
+H-Turning,001,3,1,z,+,15,0,shim,1.0,0.0,flatness class E,Corner block Door Bed 1; Corner block Door Bed 2; Corner block Shield -169 Bed 1; Corner block Shield -169 Bed 2; Corner block Shield 164 Bed 1; Corner block Shield 164 Bed 2; Door; Guided electric lift; Optical gauge; Rear; Shield -169; Shield 164; Slide riser,350 x 270 x 16
+H-Turning,001,4,2,z,+,365,0,mill,1.29,1.5,length class A 1 + 20 minutes over 50 mm,Head,100 x 48.5 x 351.5
+L-Dispatch-station,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate,184 x 338 x 9
+L-Dispatch-station,001,2,1,z,+,8,0,shim,1.0,0.0,flatness class E,Journal controller,184 x 338 x 9
+L-Dispatch-station,001,3,3,z,+,246,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,Beam -80,20 x 28 x 239.5
+L-Dispatch-station,001,4,5,z,+,246,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,Beam 60,20 x 28 x 239.5
+L-Dispatch-station,001,5,6,z,+,246,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,Beam 60,20 x 28 x 239.5
+L-Dispatch-station,001,6,2,z,+,246,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,Beam -80,20 x 28 x 239.5
+L-Issue-rack,020,1,11,z,-,0,1,mill,1.0,1.0,flatness class E,braked Z track,45 x 231 x 41
+L-Issue-rack,020,2,10,z,-,40,0,mill,3.04,3.5,length class A 1 + 20 minutes over 350 mm,Y mover-350; bracket,700 x 70 x 25.5
+L-Lot-gate,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate,220 x 400 x 9
+L-Lot-gate,001,2,1,z,+,8,0,shim,1.0,0.0,flatness class E,Receipt controller,220 x 400 x 9
+L-Lot-gate,001,3,3,z,+,248,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Top rail -90,20 x 30 x 241.5
+L-Lot-gate,001,4,5,z,+,248,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Top rail 70,20 x 30 x 241.5
+L-Lot-gate,001,5,6,z,+,248,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Top rail 70,20 x 30 x 241.5
+L-Lot-gate,001,6,2,z,+,248,0,mill,1.09,1.5,length class A 1 + 20 minutes over 15 mm,Top rail -90,20 x 30 x 241.5
+L-Recovery-bench,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,690 x 600 x 11
+L-Recovery-bench,001,2,1,z,+,8,0,mill,1.5,1.5,flatness class E,6061 scale; Code and witness camera; Grade scale; Reuse scale,690 x 600 x 11
+L-Recovery-bench,001,3,3,z,+,377,0,mill,1.2,1.5,length class A 1 + 20 minutes over 35 mm,X belt axis,30 x 70 x 370.5
+L-Recovery-bench,001,4,2,z,+,377,0,mill,1.2,1.5,length class A 1 + 20 minutes over 35 mm,X belt axis; bracket,30 x 70 x 370.5
+N03,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,450 x 600 x 13
+N03,001,2,7,x,+,60,0,shim,2.76,0.0,length class A 1 + 20 minutes over 302 mm,bracket,40 x 40 x 303.5
+N03,001,3,8,x,+,60,0,shim,2.76,0.0,length class A 1 + 20 minutes over 302 mm,bracket,40 x 40 x 303.5
+N03,001,4,15,x,-,390,0,shim,2.76,0.0,length class A 1 + 20 minutes over 302 mm,bracket,40 x 40 x 303.5
+N03,001,5,16,x,-,390,0,shim,2.76,0.0,length class A 1 + 20 minutes over 302 mm,bracket,40 x 40 x 303.5
+N03,001,6,1,z,+,10,0,mill,1.5,1.5,flatness class E,riser,450 x 600 x 13
+N03,001,7,8,z,+,312,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,beltGuide-1,40 x 40 x 303.5
+N03,001,8,7,z,+,312,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,beltGuide-1,40 x 40 x 303.5
+N03,001,9,16,z,+,312,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,beltGuide1,40 x 40 x 303.5
+N03,001,10,15,z,+,312,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,beltGuide1,40 x 40 x 303.5
+N06,004,1,13,z,-,0,1,mill,0.5,0.5,flatness class E,Load cell-1,99 x 120 x 2.5
+N06,005,1,29,z,-,0,1,mill,0.5,0.5,flatness class E,Load cell1,99 x 120 x 2.5
+N09,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate; bracket,640 x 600 x 9.5
+N09,001,2,9,x,+,166,0,mill,2.43,2.5,length class A 1 + 20 minutes over 245 mm,Shutter,20.5 x 30 x 246.5
+N09,001,3,9,y,+,195,0,mill,2.43,2.5,length class A 1 + 20 minutes over 245 mm,joint SL10; joint SL11,20.5 x 30 x 246.5
+N09,001,4,9,y,-,170,0,mill,2.43,2.5,length class A 1 + 20 minutes over 245 mm,joint SL06; joint SL07; joint SL08; joint SL09,20.5 x 30 x 246.5
+N09,001,5,1,z,+,8,0,shim,1.5,0.0,flatness class E,Floor pedestal; Jamb supportL; Jamb supportR; Part eye; Servo wedge liftL; Servo wedge liftR; bracket,640 x 600 x 9.5
+N09,001,6,9,z,+,339,0,mill,1.07,1.5,length class A 1 + 20 minutes over 12 mm,Header,20.5 x 30 x 246.5
+N09,010,1,26,z,-,0,1,mill,1.0,1.0,flatness class E,Encoder shoeL,232 x 30 x 13
+N09,010,2,5,x,-,14,0,mill,2.9,3.0,length class A 1 + 20 minutes over 326 mm,bracket,19 x 326 x 18
+N09,010,3,5,z,+,12,0,mill,2.9,3.0,length class A 1 + 20 minutes over 326 mm,Rear baffle,19 x 326 x 18
+N09,010,4,17,z,+,12,0,mill,2.9,3.0,length class A 1 + 20 minutes over 326 mm,bracket,16 x 326 x 18
+N09,010,5,5,z,-,0,0,mill,2.9,3.0,length class A 1 + 20 minutes over 326 mm,Encoder shoeL,19 x 326 x 18
+N09,010,6,17,z,-,0,0,mill,2.9,3.0,length class A 1 + 20 minutes over 326 mm,Fork post,16 x 326 x 18
+N10,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,340 x 550 x 13
+N10,001,2,3,y,-,497,0,mill,2.49,2.5,length class A 2 + 20 minutes over 85 mm,bracket; camera mount; servo rail-1; servo rail0; servo rail1,270 x 32.5 x 85
+N10,001,3,2,y,-,497,0,mill,3.8,4.0,length class A 2 + 20 minutes over 310 mm,Part eye,270 x 34 x 310
+N10,001,4,1,z,+,10,0,mill,1.5,1.5,flatness class E,braked shoe cylinder,340 x 550 x 13
+N11,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,420 x 360 x 13.5
+N11,001,2,2,x,+,75,0,shim,2.62,0.0,length class A 1 + 20 minutes over 278 mm,bracket,40 x 110 x 279.5
+N11,001,3,1,z,+,12,0,shim,1.5,0.0,flatness class E,datum; edge guide-1; edge guide1; joint SL10; joint SL11; joint SL12; joint SL13; plinth-1; plinth1,420 x 360 x 13.5
+N11,001,4,6,z,+,290,0,mill,1.32,1.5,length class A 1 + 20 minutes over 55 mm,X servo rail,40 x 110 x 279.5
+N11,001,5,2,z,+,290,0,mill,1.32,1.5,length class A 1 + 20 minutes over 55 mm,X servo rail,40 x 110 x 279.5
+N15,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,400 x 560 x 13
+N15,001,2,1,z,+,10,0,mill,1.5,1.5,flatness class E,feed NC valve; guided cam drive; leak tape; load button; return NC valve,400 x 560 x 13
+N15,001,3,8,z,+,375,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,"lintel(1, 185)",28 x 28 x 366.5
+N15,001,4,4,z,+,375,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,"lintel(-1, 185)",28 x 28 x 366.5
+N15,001,5,6,z,+,375,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,"lintel(1, -260)",28 x 28 x 366.5
+N15,001,6,2,z,+,375,0,mill,1.08,1.5,length class A 1 + 20 minutes over 14 mm,"lintel(-1, -260)",28 x 28 x 366.5
+N16,027,1,1a,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate; bracket,578 x 590 x 8.5
+N16,027,2,1a,z,+,7,0,shim,1.5,0.0,flatness class E,X drive L; X drive R; bracket,578 x 590 x 8.5
+N16,027,3,14,z,+,350,0,mill,1.13,1.5,length class A 1 + 20 minutes over 22 mm,Bridge,36 x 45 x 344.5
+N16,027,4,3,z,+,350,0,mill,1.13,1.5,length class A 1 + 20 minutes over 22 mm,Bridge,36 x 45 x 344.5
+N19,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate,40 x 350 x 9
+N19,001,2,2,y,+,45,0,shim,2.94,0.0,length class A 1 + 20 minutes over 334 mm,bracket,40 x 40 x 335.5
+N19,001,3,2,z,+,342,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Servo rail-355,40 x 40 x 335.5
+N19,001,4,3,z,+,342,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Servo rail-355,40 x 40 x 335.5
+N19,002,1,6,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate,40 x 350 x 9
+N19,002,2,7,y,+,45,0,shim,2.94,0.0,length class A 1 + 20 minutes over 334 mm,bracket,40 x 40 x 335.5
+N19,002,3,7,z,+,342,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Servo rail315,40 x 40 x 335.5
+N19,002,4,8,z,+,342,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,Servo rail315,40 x 40 x 335.5
+N20,003,1,30,z,-,0,1,mill,0.5,0.5,flatness class E,Sole plate,44 x 52 x 13
+N20,003,2,29,y,-,49,0,mill,1.25,1.5,length class A 1 + 20 minutes over 43 mm,Covered drag belt-1; Covered drag belt1; Scoop,420 x 3.5 x 43
+N20,003,3,30,z,+,12,0,mill,0.5,0.5,flatness class E,Scoop; Suction pipe,44 x 52 x 13
+S-Dry-exchange,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,440 x 580 x 9
+S-Dry-exchange,001,2,18,x,+,32,0,shim,2.36,0.0,length class A 1 + 20 minutes over 234 mm,entry switch,12 x 12 x 235.5
+S-Dry-exchange,001,3,26,x,+,32,0,shim,2.36,0.0,length class A 1 + 20 minutes over 234 mm,exit switch,12 x 12 x 235.5
+S-Dry-exchange,001,4,19,x,+,430,0,mill,3.22,3.5,length class A 2 + 20 minutes over 209 mm,bracket,15.5 x 12 x 210.5
+S-Dry-exchange,001,5,27,x,+,430,0,mill,3.22,3.5,length class A 2 + 20 minutes over 209 mm,bracket,15.5 x 12 x 210.5
+S-Dry-exchange,001,6,1,z,+,6,0,mill,1.5,1.5,flatness class E,Brake linear motor Y,440 x 580 x 9
+S-Dry-exchange,001,7,4,z,+,112,0,shim,2.69,0.0,length class A 1 + 20 minutes over 290 mm,Continuous slip sheet,10 x 580 x 106
+S-Dry-exchange,001,8,8,z,+,112,0,mill,2.69,3.0,length class A 1 + 20 minutes over 290 mm,Continuous slip sheet,10 x 580 x 109
+S-Dry-exchange,001,9,19,z,+,215,0,mill,1.03,1.5,length class A 1 + 20 minutes over 6 mm,entry slide,15.5 x 12 x 210.5
+S-Dry-exchange,001,10,27,z,+,215,0,mill,1.03,1.5,length class A 1 + 20 minutes over 6 mm,exit slide,15.5 x 12 x 210.5
+S-Dry-exchange,001,11,18,z,+,240,0,mill,1.03,1.5,length class A 1 + 20 minutes over 6 mm,bracket,12 x 12 x 235.5
+S-Dry-exchange,001,12,26,z,+,240,0,mill,1.03,1.5,length class A 1 + 20 minutes over 6 mm,bracket,12 x 12 x 235.5
+S-Reference-witness,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,480 x 260 x 13.5
+S-Reference-witness,001,2,21,x,+,265,0,mill,2.38,2.5,length class A 1 + 20 minutes over 238 mm,Climate recorder,52.5 x 30 x 239.5
+S-Reference-witness,001,3,20,x,-,215,0,mill,2.38,2.5,length class A 1 + 20 minutes over 238 mm,bracket,52.5 x 30 x 239.5
+S-Reference-witness,001,4,21,y,-,225,0,shim,2.38,0.0,length class A 1 + 20 minutes over 238 mm,Vibration pickup,52.5 x 30 x 239.5
+S-Reference-witness,001,5,1,z,+,12,0,shim,1.5,0.0,flatness class E,Corner block Screen-130 Bed 1; Corner block Screen-130 Bed 2; Corner block Screen126 Bed 1; Corner block Screen126 Bed 2; Corner block Side-210 Bed 1; Corner block Side-210 Bed 2; Corner block Side206 Bed 1; Corner block Side206 Bed 2; Encoder scale; Linear motor track; Rail-50; Rail34; Screen-130; Screen126; Side-210; Side206; Vibration pickup; bracket,480 x 260 x 13.5
+S-Reference-witness,001,6,21,z,+,250,0,mill,1.15,1.5,length class A 1 + 20 minutes over 25 mm,Bridge,52.5 x 30 x 239.5
+S-Reference-witness,001,7,20,z,+,250,0,mill,1.15,1.5,length class A 1 + 20 minutes over 25 mm,Bridge,52.5 x 30 x 239.5
+S-Service-cassette,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,420 x 600 x 11
+S-Service-cassette,001,2,9,x,+,390,0,mill,2.7,3.0,length class A 1 + 20 minutes over 292 mm,bracket,33 x 40 x 293.5
+S-Service-cassette,001,3,10,x,-,360,0,shim,2.7,0.0,length class A 1 + 20 minutes over 292 mm,bracket,30 x 40 x 293.5
+S-Service-cassette,001,4,1,z,+,8,0,mill,1.5,1.5,flatness class E,LPad; PlugDrive wall 1; RPad; bracket,420 x 600 x 11
+S-Service-cassette,001,5,3,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,LGuide,30 x 40 x 293.5
+S-Service-cassette,001,6,2,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,LGuide,30 x 40 x 293.5
+S-Service-cassette,001,7,10,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,RGuide; joint SL01; joint SL02,30 x 40 x 293.5
+S-Service-cassette,001,8,9,z,+,300,0,mill,1.12,1.5,length class A 1 + 20 minutes over 20 mm,RGuide,33 x 40 x 293.5

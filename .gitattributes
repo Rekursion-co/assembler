@@ -1,0 +1,12 @@
+* text=auto eol=lf
+roller/* -text
+roller/README.md text eol=lf
+roller/roller.stl binary
+# design files are checked by fingerprint, so git must not change a byte
+design/** -text
+design/**/*.pdf binary
+design/**/*.py -text diff=python
+# keep generated tables and drawings out of the language statistics and folded in reviews
+design/data/** linguist-generated
+design/Machines/** linguist-generated
+design/study/** linguist-vendored

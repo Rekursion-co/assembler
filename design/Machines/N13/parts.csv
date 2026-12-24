@@ -1,0 +1,35 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Adapter insert,1,MAKE,EN AW-6082-T651,920x620x10,15.4008,"clear anodise 10 um, mask bores",mechanical,524.5,62
+002,Cassette,2,MAKE,EN AW-6082-T651,280x140x6,0.635,"clear anodise 10 um, mask bores",mechanical,133.7,16
+003,right heel,10,MAKE,EN AW-6082-T651,230x80x5,0.2484,"clear anodise 10 um, mask bores",loose tool or test piece,24.5,8
+004,right web,9,MAKE,EN AW-6082-T651,260x80x11,0.6178,"clear anodise 10 um, mask bores",loose tool or test piece,24.5,8
+005,left heel,8,MAKE,EN AW-6082-T651,230x80x5,0.2484,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,8
+006,Master,5,MAKE,EN AW-6082-T651,520x120x30,5.0544,"clear anodise 10 um, mask bores",mechanical,191.8,28
+007,Rail,21,MAKE,EN AW-6082-T651,480x50x32,2.0736,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,4
+008,Foot-195,23,MAKE,EN AW-6082-T651,32x60x32,0.1659,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,3
+009,Foot175,26,MAKE,EN AW-6082-T651,32x60x32,0.1659,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,3
+010,Splice,6,MAKE,S275JR,60x80x5,0.1884,zinc phosphate and oil,mechanical,110.0,2
+011,left web,7,MAKE,EN AW-6082-T651,260x80x11,0.6178,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,8
+012,Captive stud-195,22,MAKE,"C45 ground, h6",20x20x8,0.0197,zinc phosphate and oil,loose tool or test piece,10.0,1
+013,Captive stud175,25,MAKE,"C45 ground, h6",20x20x8,0.0197,zinc phosphate and oil,loose tool or test piece,10.0,1
+014,Anchor-195,24,MAKE,S275JR,32x21x46,0.2427,zinc phosphate and oil,mechanical,110.0,4
+015,Anchor175,27,MAKE,S275JR,32x21x46,0.2427,zinc phosphate and oil,mechanical,110.0,4
+016,Cheek-140,3,MAKE,POM-C natural,8x140x50,0.079,none,mechanical,35.0,2
+017,Cheek132,4,MAKE,POM-C natural,8x140x50,0.079,none,mechanical,35.0,2
+018,Gap eye0,12,BUY,purchased,20x16x32,0.0102,none,switch,10.0,0
+019,Gap eye1,16,BUY,purchased,20x16x32,0.0102,none,switch,10.0,0
+020,Ram0 (drawn in Units/),14,UNIT,S275JR,14x98x14,0.1508,,mechanical,35.0,0
+021,Ram1 (drawn in Units/),18,UNIT,S275JR,14x98x14,0.1508,,mechanical,35.0,0
+022,Toggle0,13,BUY,purchased,30x14x65,0.0273,none,axis N13/Y2,35.6,0
+023,Toggle1,17,BUY,purchased,30x14x65,0.0273,none,axis N13/Y2,35.6,0
+024,Round,11,MAKE,"C45 ground, h6",12x12x38,0.0337,zinc phosphate and oil,mechanical,35.0,1
+025,Relieved blank,15,MAKE,"C45 ground, h6",12x12x38,0.0337,zinc phosphate and oil,mechanical,35.0,1
+026,Index pillar,19,MAKE,EN AW-6082-T651,40x70x76,0.5746,"clear anodise 10 um, mask bores",mechanical,110.9,7
+027,Index pad,20,MAKE,S275JR,20x40x26,0.1633,zinc phosphate and oil,mechanical,110.0,1
+028,Cup-78,30,BUY,vacuum cup,36x36x22,0.0269,none,loose tool or test piece,95.5,0
+029,Cup42,31,BUY,vacuum cup,36x36x22,0.0269,none,loose tool or test piece,35.0,0
+030,Vacuum beam,29,MAKE,EN AW-6082-T651,192x36x18,0.3359,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,6
+031,Vacuum switch,32,BUY,purchased,18x20x20,0.0072,none,loose tool or test piece,10.0,0
+032,Gantry wrist,28,BUY,purchased,50x50x92,0.1806,none,loose tool or test piece,110.0,0
+033,Sole plate,B001,MAKE,EN AW-6082-T651,932x632x10,15.9036,"clear anodise 10 um, mask bores",mechanical,524.5,24
+034,Index actuator,A1,BUY,micro linear actuator,56x20x40,0.1344,none,axis N13/X1,35.0,0

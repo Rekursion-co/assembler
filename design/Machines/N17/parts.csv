@@ -1,0 +1,29 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Pan,1,MAKE,EN AW-6082-T651,850x250x5,2.8687,"clear anodise 10 um, mask bores",mechanical,1018.0,40
+002,Scale,5,BUY,purchased,520x192x30,2.9952,none,bridge,637.9,6
+003,Powered belt -86,6,BUY,purchased,520x56x45,1.3104,none,axis N17/F5,637.9,0
+004,Powered belt 30,7,BUY,purchased,520x56x45,1.3104,none,axis N17/F5,43.1,0
+005,outer leaf 0,25 26 27 28 29 23,BUY,telescopic screen leaf,30x231x370,1.3586,none,mechanical,67.8,0
+006,inner leaf 0,32 33 34 35 36 30,BUY,telescopic screen leaf,30x231x370,1.3586,none,mechanical,67.4,0
+007,Beam -120,8,BUY,purchased,14x14x20,0.0039,none,switch,10.0,0
+008,Beam 106,9,BUY,purchased,14x14x20,0.0039,none,switch,10.0,0
+009,Locked F240,22,MAKE,POM-C natural,240x200x160,10.8288,none,loose tool or test piece,0,0
+010,Cup -720 -48,18,BUY,vacuum cup,60x60x10,0.0339,none,mechanical,58.0,0
+011,Cup -720 48,19,BUY,vacuum cup,60x60x10,0.0339,none,mechanical,35.0,0
+012,Cup -580 -48,20,BUY,vacuum cup,60x60x10,0.0339,none,mechanical,35.0,0
+013,Cup -580 48,21,BUY,vacuum cup,60x60x10,0.0339,none,mechanical,35.0,0
+014,Vacuum manifold,17,MAKE,EN AW-6082-T651,200x156x8,0.6739,"clear anodise 10 um, mask bores",mechanical,58.0,8
+015,Short slide ram,16,MAKE,S275JR,28x40x13,0.1143,zinc phosphate and oil,mechanical,10.0,2
+016,Intermediate lift shoe,15,MAKE,S275JR,12x40x13,0.049,zinc phosphate and oil,mechanical,35.0,2
+017,Guided lift,14,BUY,purchased,36x90x13,0.0421,none,axis N17/Z4,35.0,0
+018,Seal reader,10,BUY,purchased,30x35x30,0.0315,none,camera_lamp,10.0,0
+019,outer cable guide 111,24,BUY,purchased,30x9x370,0.0999,none,mechanical,60.7,0
+020,inner cable guide 111,31,BUY,purchased,30x9x370,0.0999,none,mechanical,60.3,0
+021,Guard -125,2,MAKE,polycarbonate sheet,850x5x370,3.9312,none,mechanical,471.3,13
+022,Guard 120,3,MAKE,polycarbonate sheet,850x5x370,3.9312,none,mechanical,524.8,15
+023,Roof servo guide,11 12b 12aa 12ab,BUY,purchased,765x140x64,5.8217,none,axis N17/X1,424.1,0
+024,Sole plate,B001,MAKE,EN AW-6082-T651,862x262x10,6.0978,"clear anodise 10 um, mask bores",mechanical,1018.0,30
+025,Roof body 2,4a 4b 4c 4d,MAKE,EN AW-6082-T651,850x250x5,2.7613,"clear anodise 10 um, mask bores",mechanical,471.3,55
+026,Synchronous extension body 2,13a 13b 13c 13d 13e,MAKE,S275JR,740x120x26,17.1951,zinc phosphate and oil,mechanical,237.3,32
+027,Outer leaf winch,A1,BUY,braked gearmotor with tape drum,120x38x34,0.4651,none,axis N17/Z2,110.0,0
+028,Inner leaf winch,A2,BUY,braked gearmotor with tape drum,120x38x34,0.4651,none,axis N17/Z3,110.0,0

@@ -1,0 +1,344 @@
+{
+ "N16|J426|fixed block of Print rail": [
+  "Cassette hanger L"
+ ],
+ "N16|J426|Cassette hanger L": [
+  "fixed block of Print rail"
+ ],
+ "C-Passive-scanner|J066|rail of Servo wedge liftL": [
+  "ColumnR"
+ ],
+ "C-Passive-scanner|J066|Bed": [
+  "J067"
+ ],
+ "C-Passive-scanner|J067|fixed block of Servo wedge liftL": [
+  "J066"
+ ],
+ "C-Passive-scanner|J066|J067": [
+  "ColumnR"
+ ],
+ "N12|Bed|LFoot": [
+  "LAnchor",
+  "LPin14"
+ ],
+ "N12|LAnchor|LFoot": [
+  "LPin14"
+ ],
+ "A-Service-holder|J022|rail of Z electric slide": [
+  "ram"
+ ],
+ "A-Service-holder|J022|ram": [
+  "J023"
+ ],
+ "A-Service-holder|J023|fixed block of Z electric slide": [
+  "J022",
+  "rail of Z electric slide"
+ ],
+ "A-Service-holder|J023|J022": [
+  "fixed block of Z electric slide"
+ ],
+ "E-Rotary|J113|carriage of braked Z guide-40": [
+  "carriage of braked Z guide16"
+ ],
+ "E-Rotary|J113|carriage of braked Z guide16": [
+  "carriage of braked Z guide-40"
+ ],
+ "L-Issue-rack|J236|carriage of braked Z track": [
+  "nut of braked Z track"
+ ],
+ "L-Issue-rack|J236|nut of braked Z track": [
+  "carriage of braked Z track"
+ ],
+ "N19|J458|carriage of Cascade 1 0": [
+  "nut of Cascade 1 0"
+ ],
+ "N19|J458|nut of Cascade 1 0": [
+  "carriage of Cascade 1 0"
+ ],
+ "A-Datum-press|Dowel anvil|J003": [
+  "Bolster",
+  "Runner-1",
+  "Runner1"
+ ],
+ "A-Datum-press|Sole plate|Foot": [
+  "Bolster",
+  "Runner-1",
+  "Runner1"
+ ],
+ "A-Datum-press|Foot|Bolster": [
+  "Dowel anvil"
+ ],
+ "A-Datum-press|Bolster|Dowel anvil": [
+  "J003"
+ ],
+ "N16|J425|fixed block of Print rail": [
+  "Cassette hanger L"
+ ],
+ "N16|J425|Cassette hanger L": [
+  "fixed block of Print rail"
+ ],
+ "L-Issue-rack|J235|carriage of braked Z track": [
+  "nut of braked Z track"
+ ],
+ "L-Issue-rack|J235|nut of braked Z track": [
+  "carriage of braked Z track"
+ ],
+ "N19|J456|carriage of Cascade 1 0": [
+  "nut of Cascade 1 0"
+ ],
+ "N19|J456|nut of Cascade 1 0": [
+  "carriage of Cascade 1 0"
+ ],
+ "N18|J453|Origin guide1": [
+  "fixed block of Origin wedge1"
+ ],
+ "N18|J454|fixed block of Origin wedge1": [
+  "Origin guide1"
+ ],
+ "C-Offline-controls|J060|rail of Braked vertical guide": [
+  "Nose"
+ ],
+ "C-Offline-controls|J060|Nose": [
+  "J061"
+ ],
+ "C-Offline-controls|J060|J061": [
+  "Nose"
+ ],
+ "A-Regrip-cradle|Lift saddle foot|carriage of Z braked screw": [
+  "Index arm"
+ ],
+ "A-Regrip-cradle|Lift saddle|Index arm": [
+  "carriage of Z braked screw"
+ ],
+ "H-Finishing|J140|carriage of X screw stage": [
+  "J152"
+ ],
+ "H-Finishing|J140|J152": [
+  "carriage of X screw stage"
+ ],
+ "H-Assembly-jig|J126|carriage of linear motor": [
+  "J132"
+ ],
+ "H-Assembly-jig|J126|J132": [
+  "carriage of linear motor"
+ ],
+ "N18|J451|Origin guide1": [
+  "fixed block of Origin wedge1"
+ ],
+ "N18|J452|fixed block of Origin wedge1": [
+  "Origin guide1"
+ ],
+ "N16|J423|fixed block of Print rail": [
+  "Cassette hanger L"
+ ],
+ "N16|J423|Cassette hanger L": [
+  "fixed block of Print rail"
+ ],
+ "H-Polymer|J190|carriage of Y linear motor-1": [
+  "truck-1"
+ ],
+ "H-Polymer|J193|carriage of Y linear motor1": [
+  "truck1"
+ ],
+ "C-Offline-controls|J059|carriage of Braked vertical guide": [
+  "Offset"
+ ],
+ "N05|J291|carriage of linear drive": [
+  "magazine"
+ ],
+ "N14|unit of X motor|J380": [
+  "arm 22"
+ ],
+ "C-Board-production|J029|nut of Brake lift stage-1": [
+  "unit of Y motor guide-1"
+ ],
+ "C-Board-production|J033|nut of Brake lift stage1": [
+  "unit of Y motor guide1"
+ ],
+ "S-Dry-exchange|J461|carriage of entry slide": [
+  "entry hanger",
+  "entry shutter"
+ ],
+ "S-Dry-exchange|entry shutter|entry hanger": [
+  "J461",
+  "carriage of entry slide"
+ ],
+ "N04|J289|carriage of probe slide": [
+  "platen"
+ ],
+ "N04|platen|nut of probe slide": [
+  "J289",
+  "carriage of probe slide"
+ ],
+ "N19|J454|carriage of Cascade 1 0": [
+  "nut of Cascade 1 0"
+ ],
+ "N19|J454|nut of Cascade 1 0": [
+  "carriage of Cascade 1 0"
+ ],
+ "E-Linear|J102|carriage of braked Z slide": [
+  "nut of braked Z slide"
+ ],
+ "L-Issue-rack|J234|carriage of braked Z track": [
+  "nut of braked Z track"
+ ],
+ "L-Issue-rack|J234|nut of braked Z track": [
+  "carriage of braked Z track"
+ ],
+ "H-Finishing|J139|carriage of X screw stage": [
+  "J151"
+ ],
+ "H-Finishing|J139|J151": [
+  "carriage of X screw stage"
+ ],
+ "N11|J377|carriage of Z servo guide": [
+  "Z slide body 1",
+  "Z slide body 2",
+  "Z slide body 3"
+ ],
+ "N18|J457|Origin guide1": [
+  "fixed block of Origin wedge1"
+ ],
+ "N18|J458|fixed block of Origin wedge1": [
+  "Origin guide1"
+ ],
+ "N16|J429|fixed block of Print rail": [
+  "Cassette hanger L"
+ ],
+ "N16|J429|Cassette hanger L": [
+  "fixed block of Print rail"
+ ],
+ "C-Offline-controls|J061|rail of Braked vertical guide": [
+  "Nose"
+ ],
+ "C-Offline-controls|J061|Nose": [
+  "J062"
+ ],
+ "C-Offline-controls|J061|J062": [
+  "Nose"
+ ],
+ "H-Assembly-jig|J130|carriage of linear motor": [
+  "J136"
+ ],
+ "H-Assembly-jig|J130|J136": [
+  "carriage of linear motor"
+ ],
+ "L-Issue-rack|J239|carriage of braked Z track": [
+  "nut of braked Z track"
+ ],
+ "L-Issue-rack|J239|nut of braked Z track": [
+  "carriage of braked Z track"
+ ],
+ "N19|J461|carriage of Cascade 1 0": [
+  "nut of Cascade 1 0"
+ ],
+ "N19|J461|nut of Cascade 1 0": [
+  "carriage of Cascade 1 0"
+ ],
+ "H-Finishing|J143|carriage of X screw stage": [
+  "J155"
+ ],
+ "H-Finishing|J143|J155": [
+  "carriage of X screw stage"
+ ],
+ "N18|J456|Origin guide1": [
+  "fixed block of Origin wedge1"
+ ],
+ "N18|J457|fixed block of Origin wedge1": [
+  "Origin guide1"
+ ],
+ "N16|J428|fixed block of Print rail": [
+  "Cassette hanger L"
+ ],
+ "N16|J428|Cassette hanger L": [
+  "fixed block of Print rail"
+ ],
+ "H-Assembly-jig|J129|carriage of linear motor": [
+  "J135"
+ ],
+ "H-Assembly-jig|J129|J135": [
+  "carriage of linear motor"
+ ],
+ "N19|J460|carriage of Cascade 1 0": [
+  "nut of Cascade 1 0"
+ ],
+ "N19|J460|nut of Cascade 1 0": [
+  "carriage of Cascade 1 0"
+ ],
+ "L-Issue-rack|J238|carriage of braked Z track": [
+  "nut of braked Z track"
+ ],
+ "L-Issue-rack|J238|nut of braked Z track": [
+  "carriage of braked Z track"
+ ],
+ "H-Finishing|J142|carriage of X screw stage": [
+  "J154"
+ ],
+ "H-Finishing|J142|J154": [
+  "carriage of X screw stage"
+ ],
+ "E-Storage|J125|rail of Braked screw Z": [
+  "Reach"
+ ],
+ "E-Storage|J125|Reach": [
+  "rail of Braked screw Z"
+ ],
+ "N18|J460|Origin guide1": [
+  "J461",
+  "fixed block of Origin wedge1"
+ ],
+ "N18|J461|fixed block of Origin wedge1": [
+  "J460",
+  "Origin guide1"
+ ],
+ "N18|J460|J461": [
+  "Origin guide1"
+ ],
+ "C-Offline-controls|J063|rail of Braked vertical guide": [
+  "Nose"
+ ],
+ "C-Offline-controls|J063|Nose": [
+  "J064",
+  "J065"
+ ],
+ "C-Offline-controls|J063|J064": [
+  "Nose"
+ ],
+ "H-Assembly-jig|J133|carriage of linear motor": [
+  "J139"
+ ],
+ "H-Assembly-jig|J133|J139": [
+  "carriage of linear motor"
+ ],
+ "A-Service-holder|J024|rail of Z electric slide": [
+  "ram"
+ ],
+ "A-Service-holder|J024|ram": [
+  "J025"
+ ],
+ "A-Service-holder|J025|fixed block of Z electric slide": [
+  "J024",
+  "rail of Z electric slide"
+ ],
+ "A-Service-holder|J025|J024": [
+  "fixed block of Z electric slide"
+ ],
+ "N19|J464|carriage of Cascade 1 0": [
+  "nut of Cascade 1 0"
+ ],
+ "N19|J464|nut of Cascade 1 0": [
+  "carriage of Cascade 1 0"
+ ],
+ "L-Issue-rack|J243|carriage of braked Z track": [
+  "nut of braked Z track"
+ ],
+ "L-Issue-rack|J243|nut of braked Z track": [
+  "carriage of braked Z track"
+ ],
+ "H-Finishing|J146|carriage of X screw stage": [
+  "J158"
+ ],
+ "H-Finishing|J146|J158": [
+  "carriage of X screw stage"
+ ]
+}

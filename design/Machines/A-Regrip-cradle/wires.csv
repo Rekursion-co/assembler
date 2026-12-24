@@ -1,0 +1,13 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,A-Regrip-cradle/X1 Hook actuator-1,A5,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,0.93,12,0.25,0.3
+W002,A-Regrip-cradle/X2 Hook actuator1,A6,"setpoint, position, 12 V, 0 V",AO8,2,2,shielded signal,5,0.25,0.88,12,0.25,0.29
+W003,A-Regrip-cradle/X3a Dock screwnest-1,21,"setpoint, position, 12 V, 0 V",AO8,2,3,shielded signal,5,0.25,0.98,12,0.25,0.32
+W004,A-Regrip-cradle/X3b Dock screwnest1,31,"setpoint, position, 12 V, 0 V",AO8,2,4,shielded signal,5,0.25,0.89,12,0.25,0.29
+W005,A-Regrip-cradle/Y4 Y belt servo,10,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-02.3,motor cable,2,,3.0,48,2.5,
+W006,A-Regrip-cradle/Z6 Z braked screw,13,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-02.4,motor cable,2,,5.0,48,2.5,
+W007,A-Regrip-cradle/R7 Quarter stop rotary drive,16,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-02.2,motor cable,2,,5.0,48,2.0,
+W008,nest-1 sense,26,"sensor or switch, 24 V PNP, three wires",DIO8,4,1,signal,3,0.25,1.02,24,0.02,0.01
+W009,nest1 sense,36,"sensor or switch, 24 V PNP, three wires",DIO8,4,2,signal,3,0.25,0.93,24,0.02,0.01
+W010,hook-1 probe,30,"sensor or switch, 24 V PNP, three wires",DIO8,4,3,signal,3,0.25,0.93,24,0.02,0.01
+W011,hook1 probe,40,"sensor or switch, 24 V PNP, three wires",DIO8,4,4,signal,3,0.25,0.95,24,0.02,0.01
+W012,Profile camera,41,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,1.02,24,0.02,0.01

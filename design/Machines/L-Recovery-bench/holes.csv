@@ -1,0 +1,195 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,L-Recovery-bench-E022,1,Deck,983.0,2391.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E022,1,Deck,1017.0,2411.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,953.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,953.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,953.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,1000.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,1000.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,1000.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,1047.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,1047.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E001,1,Deck,1047.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,763.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,763.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,763.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,810.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,810.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,810.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,857.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,857.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E002,1,Deck,857.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1143.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1143.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1143.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1190.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1190.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1190.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1237.0,2245.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1237.0,2292.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-E003,1,Deck,1237.0,2339.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Recovery-bench-B001-1,1,Deck,661.25,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,661.25,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,745.938,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,745.938,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,830.625,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,830.625,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,915.312,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,915.312,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1000.0,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1000.0,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1084.688,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1084.688,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1169.375,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1169.375,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1254.062,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1254.062,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1338.75,1948.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,L-Recovery-bench-B001-1,1,Deck,1338.75,2536.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+005,L-Recovery-bench-E010,18,Grade liner,956.0,2246.25,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E010,18,Grade liner,956.0,2292.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E010,18,Grade liner,956.0,2338.75,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E011,18,Grade liner,963.75,2248.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E011,18,Grade liner,1036.25,2248.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E012,18,Grade liner,1044.0,2246.25,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E012,18,Grade liner,1044.0,2292.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E012,18,Grade liner,1044.0,2338.75,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E013,18,Grade liner,963.75,2336.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E013,18,Grade liner,1036.25,2336.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Recovery-bench-E004,18,Grade liner,953.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+005,L-Recovery-bench-E004,18,Grade liner,953.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+005,L-Recovery-bench-E004,18,Grade liner,1000.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+005,L-Recovery-bench-E004,18,Grade liner,1000.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+005,L-Recovery-bench-E004,18,Grade liner,1047.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+005,L-Recovery-bench-E004,18,Grade liner,1047.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+006,L-Recovery-bench-E014,25,Reuse liner,766.0,2246.25,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E014,25,Reuse liner,766.0,2292.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E014,25,Reuse liner,766.0,2338.75,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E017,25,Reuse liner,773.75,2336.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E017,25,Reuse liner,846.25,2336.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E016,25,Reuse liner,854.0,2246.25,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E016,25,Reuse liner,854.0,2292.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E016,25,Reuse liner,854.0,2338.75,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E015,25,Reuse liner,773.75,2248.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E015,25,Reuse liner,846.25,2248.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+006,L-Recovery-bench-E005,25,Reuse liner,763.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+006,L-Recovery-bench-E005,25,Reuse liner,763.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+006,L-Recovery-bench-E005,25,Reuse liner,810.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+006,L-Recovery-bench-E005,25,Reuse liner,810.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+006,L-Recovery-bench-E005,25,Reuse liner,857.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+006,L-Recovery-bench-E005,25,Reuse liner,857.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+007,L-Recovery-bench-E020,32,6061 liner,1234.0,2246.25,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E020,32,6061 liner,1234.0,2292.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E020,32,6061 liner,1234.0,2338.75,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E021,32,6061 liner,1153.75,2336.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E021,32,6061 liner,1226.25,2336.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E018,32,6061 liner,1146.0,2246.25,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E018,32,6061 liner,1146.0,2292.5,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E018,32,6061 liner,1146.0,2338.75,576.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+007,L-Recovery-bench-E006,32,6061 liner,1143.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+007,L-Recovery-bench-E006,32,6061 liner,1143.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+007,L-Recovery-bench-E006,32,6061 liner,1190.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+007,L-Recovery-bench-E006,32,6061 liner,1190.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+007,L-Recovery-bench-E006,32,6061 liner,1237.0,2269.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+007,L-Recovery-bench-E006,32,6061 liner,1237.0,2316.0,576.0,z,-1,4.5,8.0,clearance,4,countersunk,8,2.48,0
+008,L-Recovery-bench-E010,19,Grade cheek-1,956.0,2246.25,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+008,L-Recovery-bench-E010,19,Grade cheek-1,956.0,2292.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+008,L-Recovery-bench-E010,19,Grade cheek-1,956.0,2338.75,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+008,L-Recovery-bench-E011,20,Grade end-1,963.75,2248.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+008,L-Recovery-bench-E011,20,Grade end-1,1036.25,2248.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+009,L-Recovery-bench-E012,21,Grade cheek1,1044.0,2246.25,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+009,L-Recovery-bench-E012,21,Grade cheek1,1044.0,2292.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+009,L-Recovery-bench-E012,21,Grade cheek1,1044.0,2338.75,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+009,L-Recovery-bench-E013,22,Grade end1,963.75,2336.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+009,L-Recovery-bench-E013,22,Grade end1,1036.25,2336.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+010,L-Recovery-bench-E014,26,Reuse cheek-1,766.0,2246.25,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+010,L-Recovery-bench-E014,26,Reuse cheek-1,766.0,2292.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+010,L-Recovery-bench-E014,26,Reuse cheek-1,766.0,2338.75,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+011,L-Recovery-bench-E015,27,Reuse end-1,773.75,2248.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+011,L-Recovery-bench-E015,27,Reuse end-1,846.25,2248.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+011,L-Recovery-bench-E016,28,Reuse cheek1,854.0,2246.25,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+011,L-Recovery-bench-E016,28,Reuse cheek1,854.0,2292.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+011,L-Recovery-bench-E016,28,Reuse cheek1,854.0,2338.75,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+010,L-Recovery-bench-E017,29,Reuse end1,773.75,2336.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+010,L-Recovery-bench-E017,29,Reuse end1,846.25,2336.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+012,L-Recovery-bench-E018,33,6061 cheek-1,1146.0,2246.25,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+012,L-Recovery-bench-E018,33,6061 cheek-1,1146.0,2292.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+012,L-Recovery-bench-E018,33,6061 cheek-1,1146.0,2338.75,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+013,L-Recovery-bench-E020,35,6061 cheek1,1234.0,2246.25,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+013,L-Recovery-bench-E020,35,6061 cheek1,1234.0,2292.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+013,L-Recovery-bench-E020,35,6061 cheek1,1234.0,2338.75,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+013,L-Recovery-bench-E021,36,6061 end1,1153.75,2336.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+013,L-Recovery-bench-E021,36,6061 end1,1226.25,2336.5,590.0,z,-1,3.4,14.0,clearance,3,counterbore,6.5,5.0,0
+015,L-Recovery-bench-E024,15,Sealed vial,980.959,2273.459,646.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+015,L-Recovery-bench-E024,15,Sealed vial,1019.041,2311.541,646.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+016,L-Recovery-bench-E024,16,Armature,980.959,2273.459,650.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+016,L-Recovery-bench-E024,16,Armature,1019.041,2311.541,650.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+019,L-Recovery-bench-E037,12,Head bracket,1028.0,2292.5,669.0,z,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+019,L-Recovery-bench-E036,12,Head bracket,981.0,2273.5,669.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+019,L-Recovery-bench-E036,12,Head bracket,1019.0,2311.5,669.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+019,L-Recovery-bench-E035,12,Head bracket,1056.0,2275.5,657.0,z,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+019,L-Recovery-bench-E035,12,Head bracket,1056.0,2309.5,657.0,z,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+020,L-Recovery-bench-E032,8,Reach,972.0,2258.5,746.0,x,1,4.5,56.0,clearance,4,counterbore,8.0,44.0,0
+020,L-Recovery-bench-E031,8,Reach,978.25,2430.75,736.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+020,L-Recovery-bench-E031,8,Reach,1021.75,2490.25,736.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+020,L-Recovery-bench-BR005,8,Reach,1028.0,2413.0,741.0,x,-1,4.5,56.0,clearance,4,counterbore,8.0,46.0,0
+020,L-Recovery-bench-BR006,8,Reach,1028.0,2478.0,751.0,x,-1,4.5,56.0,clearance,4,counterbore,8.0,46.0,0
+020,L-Recovery-bench-BR007,8,Reach,1028.0,2413.0,751.0,x,-1,4.5,56.0,clearance,4,counterbore,8.0,46.0,0
+020,L-Recovery-bench-BR008,8,Reach,1028.0,2478.0,741.0,x,-1,4.5,56.0,clearance,4,counterbore,8.0,46.0,0
+021,L-Recovery-bench-E033,9,Drive bridge,1071.0,2264.5,746.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,L-Recovery-bench-E033,9,Drive bridge,1095.0,2264.5,746.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,L-Recovery-bench-E032,9,Drive bridge,1028.0,2258.5,746.0,x,1,3.3,10.0,tapped,4,,0,0,8.0
+021,L-Recovery-bench-BR013,9,Drive bridge,1088.0,2261.4,736.0,z,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+021,L-Recovery-bench-BR014,9,Drive bridge,1097.0,2255.4,736.0,z,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+023,L-Recovery-bench-E031,7,Y saddle,978.25,2430.75,756.0,z,1,4.2,7.8,tapped,5,,0,0,5.3
+023,L-Recovery-bench-E031,7,Y saddle,1021.75,2490.25,756.0,z,1,4.2,7.8,tapped,5,,0,0,5.3
+023,L-Recovery-bench-E030,7,Y saddle,971.25,2446.625,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+023,L-Recovery-bench-E030,7,Y saddle,971.25,2478.375,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+023,L-Recovery-bench-E030,7,Y saddle,1028.75,2446.625,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+023,L-Recovery-bench-E030,7,Y saddle,1028.75,2478.375,756.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+024,L-Recovery-bench-E035,11,Vertical rack,1056.0,2275.5,669.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+024,L-Recovery-bench-E035,11,Vertical rack,1056.0,2309.5,669.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2275.5,694.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2275.5,732.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2309.5,694.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,L-Recovery-bench-E034,11,Vertical rack,1046.0,2309.5,732.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,L-Recovery-bench-BR009,11,Vertical rack,1046.0,2279.5,713.0,x,1,5.5,20.0,clearance,5,counterbore,10.0,10.3,0
+024,L-Recovery-bench-BR010,11,Vertical rack,1046.0,2309.5,713.0,x,1,5.5,20.0,clearance,5,counterbore,10.0,10.3,0
+024,L-Recovery-bench-BR011,11,Vertical rack,1046.0,2279.5,743.0,x,1,5.5,20.0,clearance,5,counterbore,10.0,10.3,0
+024,L-Recovery-bench-BR012,11,Vertical rack,1046.0,2309.5,743.0,x,1,5.5,20.0,clearance,5,counterbore,10.0,10.3,0
+001,L-Recovery-bench-E026,2,Post-1,681.25,2433.75,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,L-Recovery-bench-E026,2,Post-1,698.75,2491.25,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,L-Recovery-bench-BR003,2,Post-1,689.9,2488.4,837.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+001,L-Recovery-bench-BR004,2,Post-1,701.9,2494.4,837.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+001,L-Recovery-bench-E027,3,Post1,1301.25,2433.75,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,L-Recovery-bench-E027,3,Post1,1318.75,2491.25,837.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+026,L-Recovery-bench-E029,5,X saddle,968.25,2448.625,812.0,z,1,4.2,7.5,tapped,5,,0,0,5.0
+026,L-Recovery-bench-E029,5,X saddle,968.25,2480.375,812.0,z,1,4.2,7.5,tapped,5,,0,0,5.0
+026,L-Recovery-bench-E029,5,X saddle,1031.75,2448.625,812.0,z,1,4.2,7.5,tapped,5,,0,0,5.0
+026,L-Recovery-bench-E029,5,X saddle,1031.75,2480.375,812.0,z,1,4.2,7.5,tapped,5,,0,0,5.0
+026,L-Recovery-bench-E028,5,X saddle,951.25,2432.75,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,951.25,2496.25,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1000.0,2432.75,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1000.0,2496.25,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1048.75,2432.75,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-E028,5,X saddle,1048.75,2496.25,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,L-Recovery-bench-BR001,5,X saddle,970.0,2439.5,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,12.7,0
+026,L-Recovery-bench-BR002,5,X saddle,970.0,2469.5,812.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,12.7,0
+028,L-Recovery-bench-B001-1,B001,Sole plate,661.25,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,661.25,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,745.938,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,745.938,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,830.625,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,830.625,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,915.312,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,915.312,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1000.0,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1000.0,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1084.688,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1084.688,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1169.375,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1169.375,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1254.062,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1254.062,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1338.75,1948.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+028,L-Recovery-bench-B001-1,B001,Sole plate,1338.75,2536.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0

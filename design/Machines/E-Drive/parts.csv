@@ -1,0 +1,38 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1,MAKE,EN AW-6082-T651,460x500x10,6.21,"clear anodise 10 um, mask bores",mechanical,401.6,52
+002,Rail-92,2,MAKE,S275JR,20x360x24,1.3565,zinc phosphate and oil,mechanical,121.2,5
+003,Rail72,4,MAKE,S275JR,20x360x24,1.3565,zinc phosphate and oil,mechanical,120.3,5
+004,Brake screw stage,6 7,BUY,purchased,50x360x38,0.7209,none,axis E-Drive/Y1,174.9,0
+005,Runner-92,3,MAKE,S275JR,20x112x14,0.2462,zinc phosphate and oil,mechanical,10.0,3
+006,Runner72,5,MAKE,S275JR,20x112x14,0.2462,zinc phosphate and oil,mechanical,10.0,2
+007,Seat sensor,22,BUY,purchased,18x20x46,0.0166,none,switch,10.0,0
+008,Park sensor,23,BUY,purchased,18x9x46,0.0075,none,switch,10.0,0
+009,Keyed pallet,8,MAKE,EN AW-6082-T651,216x160x10,0.9331,"clear anodise 10 um, mask bores",mechanical,50.4,18
+010,Spring array,19,BUY,purchased,60x21x15,0.0189,none,mechanical,35.0,0
+011,Polarizing rib,16,MAKE,POM-C natural,6x12x15,0.0015,none,mechanical,10.0,2
+012,Pad bank,17,MAKE,CW004A half hard,60x4x15,0.0323,none,mechanical,10.0,2
+013,Key cheek31,20,MAKE,G10/FR-4 glass laminate,3x23x19,0.0024,none,mechanical,35.0,0
+014,Key cheek43,21,MAKE,G10/FR-4 glass laminate,3x23x19,0.0024,none,mechanical,35.0,0
+015,Motor plug,15,MAKE,POM-C natural,104x30x35,0.154,none,mechanical,10.0,10
+016,M017 servo,9,BUY,purchased,70x70x82,1.1,none,axis E-Drive/R2,35.0,0
+017,Spindle (drawn in Units/),10,UNIT,"C45 ground, h6",12x12x20,0.0178,,mechanical,35.0,0
+018,Inertia reference,11,MAKE,"C45 ground, h6",90x90x12,0.5993,zinc phosphate and oil,mechanical,35.0,1
+019,Optical stripe,12,MAKE,POM-C natural,35x6x0.2,0.0001,none,mechanical,10.0,0
+020,Tach post,13,MAKE,EN AW-6082-T651,14x20x132,0.0998,"clear anodise 10 um, mask bores",mechanical,35.0,3
+021,Index head,14,BUY,purchased,44x18x10,0.0079,none,switch,35.0,0
+022,Shield wall-143,32,MAKE,polycarbonate sheet,6x400x212,1.272,none,mechanical,30.9,8
+023,Shield37,33,MAKE,polycarbonate sheet,6x400x212,1.272,none,mechanical,30.8,8
+024,Front,35,MAKE,polycarbonate sheet,274x6x212,0.8713,none,mechanical,111.8,4
+025,Lid,34,MAKE,polycarbonate sheet,286x400x6,1.716,none,mechanical,13.8,4
+026,Sole plate,B001,MAKE,EN AW-6082-T651,472x512x10,6.5249,"clear anodise 10 um, mask bores",mechanical,401.6,12
+027,Header support body 1,18a 18b 18c,MAKE,EN AW-6082-T651,130x42x88,1.1245,"clear anodise 10 um, mask bores",mechanical,118.9,9
+028,Corner block Shield wall-143 Bed 1,K01,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+029,Corner block Shield wall-143 Bed 2,K02,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+030,Corner block Shield37 Bed 1,K03,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+031,Corner block Shield37 Bed 2,K04,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+032,Corner block Front Bed 1,K05,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,7
+033,Corner block Front Bed 2,K06,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+034,Corner block Lid Shield wall-143 1,K07,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+035,Corner block Lid Shield wall-143 2,K08,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+036,Corner block Lid Shield37 1,K09,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,6
+037,Corner block Lid Shield37 2,K10,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,2

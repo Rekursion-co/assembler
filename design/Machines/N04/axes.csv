@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N04,N04/X1,x,head,servo,cross guide,1,200.0,mm,1.17,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.029,10.6,8.3,1.0,0.5,0.08,0.1,16.9,none,
+N04,N04/X2,x,camX,micro,X cam box,1,8.0,mm,0.03,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+N04,N04/Y3,y,long,servo,encoded belt brake,1,418.0,mm,0.46,50,"calculated 21 N: slides 2.92 kg and passes the detent, 50 N fitted",CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,2120,0.128,0.137,1.7,1.9,1.1,0.4,0.53,0.6,46.5,brake,
+N04,N04/Y4,y,drive,passive,,0,410.0,mm,0.78,0,,,,,,,,,,,,,,,,the same belt with the tray released
+N04,N04/Y5,y,camY,micro,Y cam box,1,8.0,mm,0.45,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+N04,N04/Y6,y,tray,passive,,0,410.0,mm,0.0,0,,,,,,,,,,,,,,,,carried by the belt
+N04,N04/Z7,z,head,servo,probe slide,1,25.0,mm,1.13,0,,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2400,0.012,0.028,17.1,8.5,1.0,0.1,0.05,0.1,14.7,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"

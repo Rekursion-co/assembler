@@ -1,0 +1,34 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,carriage of X linear motor,encoder shoe,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 35x36 mm. Leave it overnight"
+2,glue on the bench,J046,riser -145,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 23x29 mm. Leave it overnight"
+3,glue on the bench,nut of Y servo -145,riser -145,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x20 mm. Leave it overnight"
+4,glue on the bench,nut of Y servo 115,riser 115,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x30 mm. Leave it overnight"
+5,glue on the bench,fixed block of Y servo 115,rail of Y servo 115,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 8x9 mm. Leave it overnight"
+6,screw on,J048,rail of Y servo -145,"2 x M4x12, 2 x M4x16",2.4,from below,"(879.0, 2255.27, 493.0) (890.0, 2295.27, 493.0) (891.0, 2255.27, 493.0) (880.0, 2295.27, 493.0)",
+7,screw on,unit of X linear motor,J045,2 x M5x10,4.8,from below,"(1113.1, 2215.0, 636.5) (1113.1, 2245.0, 636.5)",threads of the bought part
+8,screw on,bed,J048,4 x M5x16,4.8,from below,"(865.5, 2265.77, 472.0) (890.5, 2304.77, 472.0) (890.5, 2265.77, 472.0) (865.5, 2304.77, 472.0)",
+9,screw on,J050,carriage of Y servo 115,4 x M3x12,1.0,from above,"(1097.5, 2235.06, 511.0) (1112.5, 2235.06, 511.0) (1097.5, 2245.06, 511.0) (1112.5, 2245.06, 511.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Forge-verification/Y2"
+10,screws of the machine parts,bed,F240 service insert,,,,,see joints.csv and screws.csv
+11,screw on,unit of X linear motor,J044,2 x M5x10,4.8,from below,"(913.1, 2215.0, 636.5) (913.1, 2245.0, 636.5)",threads of the bought part
+12,screw on,J044,riser -145,"2 x M5x12, 1 x M5x16",4.8,from the front (towards +y),"(864.1, 2220.0, 563.0) (880.1, 2220.0, 586.0) (880.1, 2220.0, 563.0)",
+13,screw on,J045,riser 115,2 x M4x12,2.4,from the back (towards -y),"(1119.0, 2260.0, 580.5) (1140.0, 2260.0, 580.5)",
+14,screw on,J046,carriage of Y servo -145,2 x M3x12,1.0,from above,"(892.5, 2235.06, 511.0) (892.5, 2245.06, 511.0)",threads of the bought part
+15,screw on,J047,rail of Y servo -145,2 x M4x16,2.4,from the front (towards +y),"(880.0, 2164.55, 497.0) (891.0, 2164.55, 497.0)",
+16,screw on,J047,bed,4 x M4x12,2.4,from above,"(869.0, 2118.55, 472.0) (909.0, 2150.55, 472.0) (909.0, 2118.55, 472.0) (869.0, 2148.55, 472.0)",
+17,screw on,fixed block of Y servo -145,bed with J049,2 x M5x20,4.8,from above,"(849.5, 2320.5, 472.0) (869.5, 2320.5, 472.0)",
+18,screw on,J047,free block of Y servo -145,2 x M4x16,2.4,from the right (towards -x),"(875.0, 2158.0, 506.0) (875.0, 2160.0, 490.0)",
+19,screw on,J050,riser 115,2 x M5x16,4.8,from the left (towards +x),"(1115.0, 2224.56, 540.5) (1115.0, 2253.56, 542.5)",
+20,screw on,J051,rail of Y servo 115,2 x M4x16,2.4,from the front (towards +y),"(1099.0, 2164.55, 497.0) (1110.0, 2164.55, 497.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Forge-verification/Y2"
+21,screw on,J051,bed,4 x M4x12,2.4,from above,"(1081.0, 2150.55, 472.0) (1121.0, 2118.55, 472.0) (1081.0, 2118.55, 472.0) (1121.0, 2148.55, 472.0)",
+22,screw on,J052,rail of Y servo 115,2 x M4x16,2.4,from the back (towards -y),"(1099.0, 2315.45, 497.0) (1110.0, 2315.45, 497.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Forge-verification/Y2"
+23,screw on,J052,bed,2 x M3x12,1.0,from above,"(1081.9, 2328.35, 472.0) (1083.9, 2336.35, 472.0)",
+24,screw on,J051,free block of Y servo 115,2 x M4x16,2.4,from the left (towards +x),"(1115.0, 2158.0, 506.0) (1115.0, 2160.0, 490.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Forge-verification/Y2"
+25,fix the first rail,Y servo 115,Y servo -145,,,,,pair C-Forge-verification/Y2: only Y servo -145: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+26,run the travel,Y servo 115,Y servo -145,,,,,"pair C-Forge-verification/Y2: drives without power, a lift held from below. Y servo 115 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y servo 115 finds its own place"
+27,tighten the second rail,Y servo 115,Y servo -145,,,,,"pair C-Forge-verification/Y2: stop the driven part at each screw place of Y servo 115 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+28,shim,Y servo 115,Y servo -145,,,,,"pair C-Forge-verification/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y servo 115 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y servo -145"
+29,glue,Y servo 115,Y servo -145,,,,,"pair C-Forge-verification/Y2: last of all: a bead of toughened epoxy along the edges of Y servo 115 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+30,screws of the machine parts,Sole plate,bed,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,F240 service insert,golden bridge,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,F240 service insert,leaf X,,,,,see joints.csv and screws.csv
+33,screws of the machine parts,F240 service insert,leaf Y,,,,,see joints.csv and screws.csv

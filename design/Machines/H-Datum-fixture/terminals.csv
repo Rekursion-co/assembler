@@ -1,0 +1,19 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Fiducial camera-1
+1,BUS,3,Fiducial camera1
+2,AI8,1,Load cell0
+2,AI8,2,Load cell1
+2,AI8,3,Load cell2
+2,AI8,4,Comparator0
+2,AI8,5,Comparator1
+2,AI8,6,Comparator2
+2,AI8,7,Vacuum level
+3,RL8,1,Vacuum pump
+3,RL8,2,Vacuum pump 2
+3,RL8,9,Vacuum pump
+3,RL8,10,Vacuum pump 2
+3,RL8,11,Vacuum valve
+4,DIO8,9,Vacuum valve

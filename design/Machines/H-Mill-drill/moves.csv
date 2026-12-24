@@ -1,0 +1,58 @@
+sequence,step,axis,start,target,seconds
+nominal,2,H-Mill-drill/X2,0.0,8.0,0.304
+nominal,3,H-Mill-drill/X2,8.0,0.0,0.304
+nominal,5,H-Mill-drill/X1,0.0,-42.0,0.696
+nominal,5,H-Mill-drill/Y3,0.0,-35.0,0.91
+nominal,6,H-Mill-drill/Z4,0.0,-20.0,0.691
+nominal,6,H-Mill-drill/R5,0.0,3600.0,4.259
+nominal,7,H-Mill-drill/Z4,-20.0,-35.0,0.519
+nominal,7,H-Mill-drill/R5,3600.0,138600.0,26.08
+nominal,8,H-Mill-drill/Z4,-35.0,0.0,1.21
+nominal,9,H-Mill-drill/X1,-42.0,42.0,1.312
+nominal,9,H-Mill-drill/Y3,-35.0,35.0,1.82
+nominal,10,H-Mill-drill/Z4,0.0,-20.0,0.691
+nominal,10,H-Mill-drill/R5,138600.0,142200.0,4.259
+nominal,11,H-Mill-drill/Z4,-20.0,-35.0,0.519
+nominal,11,H-Mill-drill/R5,142200.0,277200.0,26.08
+nominal,12,H-Mill-drill/Z4,-35.0,0.0,1.21
+nominal,13,H-Mill-drill/X1,42.0,0.0,0.696
+nominal,13,H-Mill-drill/Y3,35.0,0.0,0.91
+nominal,14,H-Mill-drill/X2,0.0,8.0,0.304
+nominal (way back),15,H-Mill-drill/X2,8.0,0.0,0.304
+purge,2,H-Mill-drill/X2,0.0,8.0,0.304
+purge,3,H-Mill-drill/X2,8.0,0.0,0.304
+blunt,2,H-Mill-drill/X2,0.0,8.0,0.304
+blunt,3,H-Mill-drill/X2,8.0,0.0,0.304
+blunt,5,H-Mill-drill/X1,0.0,-42.0,0.696
+blunt,5,H-Mill-drill/Y3,0.0,-35.0,0.91
+blunt,6,H-Mill-drill/Z4,0.0,-20.0,0.691
+blunt,6,H-Mill-drill/R5,0.0,3600.0,4.259
+blunt (way back),7,H-Mill-drill/Z4,-20.0,0.0,0.691
+blunt (way back),8,H-Mill-drill/X1,-42.0,0.0,0.696
+blunt (way back),8,H-Mill-drill/Y3,-35.0,0.0,0.91
+blackout,2,H-Mill-drill/X2,0.0,8.0,0.304
+blackout,3,H-Mill-drill/X2,8.0,0.0,0.304
+plug,2,H-Mill-drill/X2,0.0,8.0,0.304
+plug,3,H-Mill-drill/X2,8.0,0.0,0.304
+plug,5,H-Mill-drill/X1,0.0,-42.0,0.696
+plug,5,H-Mill-drill/Y3,0.0,-35.0,0.91
+plug,6,H-Mill-drill/Z4,0.0,-20.0,0.691
+plug,6,H-Mill-drill/R5,0.0,3600.0,4.259
+plug,7,H-Mill-drill/Z4,-20.0,-35.0,0.519
+plug,7,H-Mill-drill/R5,3600.0,138600.0,26.08
+plug,8,H-Mill-drill/Z4,-35.0,0.0,1.21
+plug,9,H-Mill-drill/X1,-42.0,42.0,1.312
+plug,9,H-Mill-drill/Y3,-35.0,35.0,1.82
+plug,10,H-Mill-drill/Z4,0.0,-20.0,0.691
+plug,10,H-Mill-drill/R5,138600.0,142200.0,4.259
+plug,11,H-Mill-drill/Z4,-20.0,-35.0,0.519
+plug,11,H-Mill-drill/R5,142200.0,277200.0,26.08
+plug,12,H-Mill-drill/Z4,-35.0,0.0,1.21
+plug,13,H-Mill-drill/X1,42.0,0.0,0.696
+plug,13,H-Mill-drill/Y3,35.0,0.0,0.91
+scale,2,H-Mill-drill/X2,0.0,8.0,0.304
+scale,3,H-Mill-drill/X2,8.0,0.0,0.304
+scale,5,H-Mill-drill/X1,0.0,-42.0,0.696
+scale,5,H-Mill-drill/Y3,0.0,-35.0,0.91
+scale (way back),6,H-Mill-drill/X1,-42.0,0.0,0.696
+scale (way back),6,H-Mill-drill/Y3,-35.0,0.0,0.91

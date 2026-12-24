@@ -1,0 +1,81 @@
+# How the design is generated
+
+Everything in `design/` follows from three things: the frozen **study**, the **inputs** that people write, and the **scripts**. Nobody edits a drawing.
+
+```mermaid
+flowchart TD
+  study[study/ frozen geometry and motion] --> amend
+  inputs[inputs/ and Parts/ choices of people] --> amend
+  amend[amend.py] --> source[(data/source.json)]
+  source --> drives[drives.py, stages.py, mechs.py<br/>motors, screws, rails]
+  source --> units[units.py, feeds.py, slides.py<br/>made drives and guides]
+  drives --> joins[joins.py, fixings.py<br/>brackets and every screw]
+  units --> joins
+  joins --> release[release.py, frame.py<br/>parts, holes, drawings]
+  release --> elec[electrical.py<br/>wires, rails, cabinets]
+  release --> mill[outlines.py, programs.py<br/>milling programs]
+  elec --> plant[build_plant.py<br/>control plan]
+  source --> plant
+  plant --> run[Control/run.py<br/>runs the line]
+  release --> plan[schedule.py, cost.py, buying.py, papers.py]
+  elec --> plan
+  mill --> plan
+```
+
+`design/rebuild.sh` runs them in this order, `design/chain.sh` runs the part that follows from a choice of bought parts.
+
+## Who does what
+
+| Question | Script in `design/src` |
+|---|---|
+| What did we change against the study, and why? | `amend.py` with `inputs/changes.json` |
+| How does a machine move? | `trace.py`. Every other script reads motion from here |
+| Which part does each drive move, and when does a magnet or valve hold? | `inputs/carriages.csv` and `inputs/holds.csv`, tested by `bolted.py` and `Control/test_process.py` |
+| How does a machine go home without undoing its work? | `returns.py` with `inputs/turning.csv` |
+| How hot, how long, how fast? | `inputs/recipes.csv`, `feeds.csv`, `spindles.csv` |
+| Which motor and screw? | `drives.py`, `stages.py`, `mechs.py`, `forces.py` |
+| Which bought part, and does it fit? | `fit.py` with `inputs/choice.txt` |
+| Where does each camera stand, and is its target in the picture? | `sight.py` with `inputs/sights.csv` |
+| Which signal shows that a part is held, that air flows, that the energy is off? | `watches.py` with `inputs/watches.csv` |
+| Which stencil, and what holds it? | `stencil.py`, a product is added with its paste layer |
+| Where do brackets and screws go? | `joins.py`, `fixings.py`, `brackets.py` |
+| How are small guides made? | `slides.py`, `slideown.py` |
+| How are rotary heads and feeds made? | `units.py`, `feeds.py`, `unitplace.py` |
+| Can it be put together? | `undo.py` takes each machine apart on paper |
+| How are drawings made? | `release.py`, `frame.py`, `lightdraw.py`. Brackets, drive parts, holders, units, feeds and small mechanisms: `sheets.py`, read back by `sheetcheck.py` |
+| Welded parts and their route? | `weldments.py` |
+| What is measured, and with what? | `inspection.py` |
+| Wires, terminals, cabinets? | `electrical.py`, `devices.py`, `rails.py` |
+| Milling? | `outlines.py`, `programs.py`, `clamping.py` |
+| Days and money? | `schedule.py`, `crew.py`, `cost.py` |
+| What to order, where and when? | `buying.py` with `inputs/buy_as.csv` and `inputs/suppliers.csv` |
+| Papers for people who sign? | `papers.py`, `safety.py` |
+
+## Control program
+
+| File in `design/Control` | Job |
+|---|---|
+| [`START.md`](../design/Control/START.md) | From an empty computer to the first job |
+| `run.py` | Starts the line on real hardware |
+| `runtime.py` | Moves, waits, stops, asks a person |
+| `actions.py`, `recipes.py` | When every output switches. Heating, cooling and waiting |
+| `ethercat.py`, `modbus.py`, `bus.py` | Motor drives and sensor modules |
+| `camera.py`, `vision.py`, `aims.py` | Pictures, their judgement and correction of position |
+| `bench.py` | Start-up test of one machine |
+| `screen.py` | Page for the operator |
+| `sim.py`, `simhw.py`, `eyes.py` | Simulated machines, drives and pictures |
+| `standin.py` | Stand-ins for the packages that talk to real drives and modules. They keep to the makers' manuals |
+
+The simulated drive was written by the author of the driver, and both made the same mistakes (finding F34). `standin.py` was therefore written from the manual, with the values from the factory. One real drive, one actuator and one module still have to prove both.
+
+**After any stop in the middle of a job nothing goes on by itself.** The program names each axis whose place it cannot know, and a person looks. Keep that rule when you change `runtime.py`. `test_recovery.py` watches it.
+
+## Checks and models
+
+`evals/registry.csv` lists every check with its question and its blind spot. `models/` calculates from the tables in `design/` and never imports from `design/src`. See [evals](../evals/README.md).
+
+## Good to know
+
+- The scripts are dense and grew fast. `black` made them longer but not simpler. A clear rewrite of one script, with the same result, is a welcome contribution.
+- Generated tables are compared after each run. If one changes by itself, a script is not repeatable. That is a fault.
+- Text files in `design/study` are pinned by fingerprint in `design/data/inputs.json`.

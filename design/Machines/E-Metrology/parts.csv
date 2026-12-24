@@ -1,0 +1,29 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,bed,1 2 3,MAKE,EN AW-6082-T651,248x440x340,8.9834,"clear anodise 10 um, mask bores",mechanical,609.2,36
+002,lower centre and braked bearings,22,BUY,purchased,104x104x24,0.2039,none,mechanical,110.0,0
+003,pitch plate,23,MAKE,"C45 ground, h6",122x122x8,0.7341,zinc phosphate and oil,loose tool or test piece,35.0,4
+004,nest,24,MAKE,EN AW-6082-T651,90x90x6,0.1031,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,6
+005,lower pack,25,BUY,purchased,108x108x18,0.1649,none,loose tool or test piece,35.0,0
+006,shaft journal,26,MAKE,"C45 ground, h6",24x24x6,0.0213,zinc phosphate and oil,loose tool or test piece,35.0,3
+007,upper pack,27,BUY,purchased,108x108x18,0.1649,none,loose tool or test piece,35.0,0
+008,radial laser-80,16,BUY,purchased,20x16x13,0.0042,none,analog,10.0,0
+009,radial laser60,19,BUY,purchased,20x16x13,0.0042,none,analog,10.0,0
+010,centred shaft flange,28,MAKE,"C45 ground, h6",46x46x6,0.0783,zinc phosphate and oil,loose tool or test piece,35.0,2
+011,live centre tip (drawn in Units/),11,UNIT,"C45 ground, h6",8x8x5,0.002,,mechanical,35.0,0
+012,traction ring,12,MAKE,NBR 70 Shore A,40x40x5,0.0048,none,mechanical,10.0,0
+013,index camera,21,BUY,purchased,12x14x28,0.0047,none,camera,10.0,0
+014,face laser,20,BUY,purchased,19x16x28,0.0085,none,analog,10.0,0
+015,hollow servo,10,BUY,purchased,58x58x38,0.55,none,axis E-Metrology/R3,110.0,0
+016,outrigger-80,15 14,MAKE,EN AW-6082-T651,20x58x82,0.1272,"clear anodise 10 um, mask bores",mechanical,35.0,8
+017,stalk60,18,MAKE,EN AW-6082-T651,20x18x60,0.0583,"clear anodise 10 um, mask bores",mechanical,35.0,3
+018,outrigger60,17,MAKE,EN AW-6082-T651,20x58x22,0.0689,"clear anodise 10 um, mask bores",mechanical,35.0,4
+019,guided Z drive-46,7,BUY,purchased,28x60x40,0.0672,none,axis E-Metrology/Z2,35.0,0
+020,guided Z drive18,8,BUY,purchased,28x60x40,0.0672,none,axis E-Metrology/Z2,35.0,0
+021,quill,9,MAKE,"C45 ground, h6",32x32x31,0.2715,zinc phosphate and oil,mechanical,110.0,2
+022,gauge spine,13,MAKE,S275JR,164x12x34,0.5253,zinc phosphate and oil,mechanical,10.0,8
+023,boom,6,MAKE,EN AW-6082-T651,144x332x20,2.5816,"clear anodise 10 um, mask bores",mechanical,228.7,11
+024,Y servo rail,5 4,BUY,purchased,200x420x66,6.6517,none,axis E-Metrology/Y1,528.6,0
+025,Sole plate,B001,MAKE,EN AW-6082-T651,260x638x10,4.4788,"clear anodise 10 um, mask bores",mechanical,502.2,28
+026,Land 22 lower centre and braked bearings,B002,MAKE,EN AW-6082-T651,50x50x116,0.783,"clear anodise 10 um, mask bores",mechanical,111.8,6
+027,Corner block gauge spine boom 1,K01,MAKE,EN AW-6082-T651,30x16x16,0.0207,"clear anodise 10 um, mask bores",mechanical,10.0,3
+028,Corner block gauge spine boom 2,K02,MAKE,EN AW-6082-T651,30x16x16,0.0207,"clear anodise 10 um, mask bores",mechanical,10.0,3

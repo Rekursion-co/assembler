@@ -1,0 +1,36 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+S-Service-cassette-B001-1,024,001,B001,1,Sole plate,Bed,screw,M5x16,12,countersunk,,5.5,3834,86.17,530.8,13.0,
+S-Service-cassette-E001,001,002,1,7,Bed,LPad,screw,M6x25,2,counterbore,,9.5,4618,47.027,335.1,4.13,
+S-Service-cassette-E003,002,004,7,8,LPad,LLoad,screw,M4x10,3,vendor flange,,2.8,2371,45.436,252.2,4.23,
+S-Service-cassette-E027,016,021,5,6,LShoe,LRib,plain slide,,0,,,,,32.471,187.4,9,"joint of LShoe, drawn in Units/"
+S-Service-cassette-E028,019,021,18,6,Cross,LRib,screw,M4x20,3,counterbore,,2.8,2371,26.131,230.7,4.62,
+S-Service-cassette-E021,001,016,3,4,L250,LGuide,plain slide,,0,,,,,19.942,199.7,9,"joint of LGuide, drawn in Units/"
+S-Service-cassette-E022,001,016,2,4,L-295,LGuide,plain slide,,0,,,,,19.088,195.4,9,"joint of LGuide, drawn in Units/"
+S-Service-cassette-E023,001,017,10,11,R250,RGuide,plain slide,,0,,,,,11.311,156.6,9,"joint of RGuide, drawn in Units/"
+S-Service-cassette-E033,019,022,18,13,Cross,RRib,screw,M4x20,2,counterbore,,2.8,2371,10.958,154.8,4.59,
+S-Service-cassette-E024,001,017,9,11,R-295,RGuide,plain slide,,0,,,,,10.417,152.1,9,"joint of RGuide, drawn in Units/"
+S-Service-cassette-E034,018,022,12,13,RShoe,RRib,plain slide,,0,,,,,6.624,58.1,9,"joint of RShoe, drawn in Units/"
+S-Service-cassette-E002,001,003,1,14,Bed,RPad,screw,M4x20,2,counterbore,,2.8,2371,4.93,124.7,5.71,
+S-Service-cassette-E035,022,023,13,17,RRib,Rack,bond,,0,,,,,4.929,124.6,79.6,
+S-Service-cassette-E011,009,010,29,27,ContactBoard,ServicePack,screw,M4x8,2,countersunk,,2.8,988,4.388,21.9,29.17,
+S-Service-cassette-E015,010,012,27,26,ServicePack,Keeper,screw,M4x10,6,countersunk,,2.8,1759,4.348,21.7,72.83,
+S-Service-cassette-E026,017,020,11,16,RGuide,DrivePinion,plain slide,,0,,,,,3.899,44.5,9,"joint of RGuide, drawn in Units/"
+S-Service-cassette-E004,003,005,14,15,RPad,RLoad,screw,M4x10,3,vendor flange,,2.8,2371,3.169,40.8,26.12,
+S-Service-cassette-E005,001,006,1,32,Bed,PlugDrive wall 1,bond,,0,,,,,3.142,15.7,1692.9,
+S-Service-cassette-E018,013,015,24,23,FluxLatch,Ram,screw,M4x8,2,vendor flange,,2.8,1759,2.767,113.8,4.64,
+S-Service-cassette-E013,006,008,31,30,PlugStem,Pogo,screw,M4x16,1,counterbore,,2.8,1759,2.13,10.6,24.78,
+S-Service-cassette-E030,015,019,19,18,BrakeLift wall 1,Cross,screw,M4x16,2,counterbore,,2.8,1759,0.45,35.0,15.08,
+S-Service-cassette-L21-18,015,019,21,18,BrakeLift wall 3,Cross,screw,M4x16,2,counterbore,,2.8,1759,0.376,35.0,15.08,
+S-Service-cassette-E029,015,019,20,18,BrakeLift wall 2,Cross,contact land,,0,,,,,0.365,35.0,,
+S-Service-cassette-L22-18,015,019,22,18,BrakeLift wall 4,Cross,contact land,,0,,,,,0.208,35.0,,
+S-Service-cassette-L36-35,007,006,36,35,DatumEye,PlugDrive wall 4,screw,M4x8,2,vendor flange,,2.8,1759,0.131,10.0,52.78,
+S-Service-cassette-E006,006,007,32,36,PlugDrive wall 1,DatumEye,screw,M4x8,2,vendor flange,,2.8,1759,0.103,10.0,52.78,
+S-Service-cassette-E017,013,014,24,25,FluxLatch,Reader,screw,M4x8,2,vendor flange,,2.8,1759,0.044,10.0,52.78,
+S-Service-cassette-E014,010,011,27,28,ServicePack,Tag,screw,M2.5x5,2,countersunk,,0.7,376,0.002,10.0,20.0,
+S-Service-cassette-E020,001,001,1,10,Bed,R250,one piece,,0,,,,,32.048,260.2,99,
+S-Service-cassette-L1-9,001,001,1,9,Bed,R-295,one piece,,0,,,,,30.496,252.5,99,
+S-Service-cassette-E019,001,001,1,3,Bed,L250,one piece,,0,,,,,27.667,238.3,99,
+S-Service-cassette-L1-2,001,001,1,2,Bed,L-295,one piece,,0,,,,,25.81,229.1,99,
+free-0,004,010,8,27,LLoad,ServicePack,work rests here,,,,,,,,,,
+free-1,009,008,29,30,ContactBoard,Pogo,work rests here,,,,,,,,,,
+free-2,012,013,26,24,Keeper,FluxLatch,work rests here,,,,,,,,,,

@@ -1,0 +1,1128 @@
+{
+ "key": "L-Lot-gate",
+ "parts": [
+  [
+   "Foot",
+   "box",
+   -110,
+   -300,
+   0,
+   220,
+   400,
+   8,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column -90 -285",
+   "box",
+   -90,
+   -285,
+   8,
+   20,
+   30,
+   240,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column -90 45",
+   "box",
+   -90,
+   45,
+   8,
+   20,
+   30,
+   240,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Top rail -90",
+   "box",
+   -90,
+   -290,
+   248,
+   20,
+   380,
+   24,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column 70 -285",
+   "box",
+   70,
+   -285,
+   8,
+   20,
+   30,
+   240,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column 70 45",
+   "box",
+   70,
+   45,
+   8,
+   20,
+   30,
+   240,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Top rail 70",
+   "box",
+   70,
+   -290,
+   248,
+   20,
+   380,
+   24,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Tie",
+   "box",
+   -70,
+   40,
+   248,
+   140,
+   50,
+   6,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Guide support",
+   "box",
+   -35,
+   -290,
+   248,
+   105,
+   330,
+   6,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo linear guide",
+   "box",
+   -35,
+   -285,
+   254,
+   70,
+   370,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Driven shoe",
+   "box",
+   -30,
+   -90,
+   278,
+   60,
+   70,
+   6,
+   "bought",
+   "scan"
+  ],
+  [
+   "Scanner boom",
+   "box",
+   -26,
+   -285,
+   284,
+   52,
+   300,
+   6,
+   "aluminium",
+   "scan"
+  ],
+  [
+   "Camera bracket",
+   "box",
+   -65,
+   -285,
+   278,
+   51,
+   32,
+   6,
+   "aluminium",
+   "scan"
+  ],
+  [
+   "Reader",
+   "box",
+   -64,
+   -284,
+   254,
+   28,
+   30,
+   24,
+   "bought",
+   "scan"
+  ],
+  [
+   "Lens",
+   "box",
+   -60,
+   -279,
+   249,
+   20,
+   20,
+   5,
+   "glass",
+   "scan"
+  ],
+  [
+   "Light",
+   "box",
+   -65,
+   -284,
+   249,
+   5,
+   30,
+   5,
+   "bought",
+   "scan"
+  ],
+  [
+   "Bridge ADC",
+   "box",
+   10,
+   -210,
+   8,
+   42,
+   100,
+   32,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Receipt controller",
+   "box",
+   -58,
+   -210,
+   8,
+   64,
+   140,
+   65,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Strain bridge -112 -520",
+   "box",
+   -112,
+   -520,
+   22,
+   1,
+   18,
+   22,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Strain bridge -112 -390",
+   "box",
+   -112,
+   -390,
+   22,
+   1,
+   18,
+   22,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Strain bridge 111 -520",
+   "box",
+   111,
+   -520,
+   22,
+   1,
+   18,
+   22,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Strain bridge 111 -390",
+   "box",
+   111,
+   -390,
+   22,
+   1,
+   18,
+   22,
+   "bought",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "N17 places onto N02 three seats and bolts then retracts",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   },
+   {
+    "event": "Read sealed lid at X minus 50",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      -166,
+      0
+     ]
+    },
+    "seconds": 23,
+    "dock_g": 2212
+   },
+   {
+    "event": "Withdraw before granting N19",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Persist intent before single issue",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "N19 acknowledges lot receipt",
+    "state": "PASS",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 26,
+    "issues": 1
+   }
+  ],
+  "parent": [
+   {
+    "event": "No exclusive intake and recovery reservation",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   }
+  ],
+  "supply": [
+   {
+    "event": "No exclusive intake and recovery reservation",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   }
+  ],
+  "unreadable": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "N17 places onto N02 three seats and bolts then retracts",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   },
+   {
+    "event": "Read sealed lid at X minus 50",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      -166,
+      0
+     ]
+    },
+    "seconds": 23,
+    "dock_g": 2212
+   },
+   {
+    "event": "Withdraw before granting N19",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Quarantine code or supplier tail inspection failure",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   }
+  ],
+  "clone": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "N17 places onto N02 three seats and bolts then retracts",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   },
+   {
+    "event": "Read sealed lid at X minus 50",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      -166,
+      0
+     ]
+    },
+    "seconds": 23,
+    "dock_g": 2212
+   },
+   {
+    "event": "Withdraw before granting N19",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Quarantine code or supplier tail inspection failure",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   }
+  ],
+  "tare": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1280,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "Isolate scale or carrier",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3
+   }
+  ],
+  "drift": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1008
+   },
+   {
+    "event": "Isolate scale or carrier",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3
+   }
+  ],
+  "expired": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "Supplier hold pending clean seal and current approved certificate",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3
+   }
+  ],
+  "alternate": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "Supplier hold pending clean seal and current approved certificate",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3
+   }
+  ],
+  "tail": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "N17 places onto N02 three seats and bolts then retracts",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   },
+   {
+    "event": "Read sealed lid at X minus 50",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      -166,
+      0
+     ]
+    },
+    "seconds": 23,
+    "dock_g": 2212
+   },
+   {
+    "event": "Withdraw before granting N19",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Quarantine code or supplier tail inspection failure",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   }
+  ],
+  "seal": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "Supplier hold pending clean seal and current approved certificate",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3
+   }
+  ],
+  "short": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2091,
+    "reference_g": 1001
+   },
+   {
+    "event": "Count mismatch",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3
+   }
+  ],
+  "busy": [
+   {
+    "event": "No exclusive intake and recovery reservation",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   }
+  ],
+  "blackout": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "N17 places onto N02 three seats and bolts then retracts",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   },
+   {
+    "event": "Read sealed lid at X minus 50",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      -166,
+      0
+     ]
+    },
+    "seconds": 23,
+    "dock_g": 2212
+   },
+   {
+    "event": "Withdraw before granting N19",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Persist intent before single issue",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Restart or replay with unresolved receipt, retain bolt",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25,
+    "issues": 1
+   }
+  ],
+  "replay": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "N17 places onto N02 three seats and bolts then retracts",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   },
+   {
+    "event": "Read sealed lid at X minus 50",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      -166,
+      0
+     ]
+    },
+    "seconds": 23,
+    "dock_g": 2212
+   },
+   {
+    "event": "Withdraw before granting N19",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Persist intent before single issue",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25
+   },
+   {
+    "event": "Restart or replay with unresolved receipt, retain bolt",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 25,
+    "issues": 1
+   }
+  ],
+  "discrepancy": [
+   {
+    "event": "Reserve N17 N02 and quarantine for R1",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "N17 empty return record and sealed chamber reading",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 3,
+    "tare_g": 1250,
+    "gross_g": 2211,
+    "reference_g": 1001
+   },
+   {
+    "event": "N17 places onto N02 three seats and bolts then retracts",
+    "state": "RUN",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   },
+   {
+    "event": "Independent mass mismatch",
+    "state": "HOLD",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 21
+   }
+  ]
+ },
+ "poses": [
+  [
+   575,
+   490,
+   220,
+   180
+  ]
+ ],
+ "extra": []
+}

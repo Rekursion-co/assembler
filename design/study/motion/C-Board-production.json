@@ -1,0 +1,3563 @@
+{
+ "key": "C-Board-production",
+ "parts": [
+  [
+   "Bed",
+   "box",
+   -250,
+   -290,
+   0,
+   500,
+   580,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Brake lift stage-1",
+   "box",
+   -124.0,
+   -265,
+   10,
+   48,
+   540,
+   40,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Y motor guide-1",
+   "box",
+   -119.0,
+   -265,
+   50,
+   38,
+   540,
+   26,
+   "bought",
+   "lift"
+  ],
+  [
+   "Encoder shoe-1",
+   "box",
+   -116.0,
+   200,
+   76,
+   32,
+   68,
+   42,
+   "bought",
+   "fork"
+  ],
+  [
+   "Blade-1",
+   "box",
+   -102.0,
+   -88,
+   118,
+   16,
+   326,
+   12,
+   "steel",
+   "fork"
+  ],
+  [
+   "Skid-1",
+   "box",
+   -78.0,
+   -507.5,
+   116,
+   12,
+   145,
+   27,
+   "aluminium",
+   "work"
+  ],
+  [
+   "Lug-1",
+   "box",
+   -95.0,
+   -493,
+   132,
+   17,
+   116,
+   9,
+   "steel",
+   "work"
+  ],
+  [
+   "Brace-1",
+   "box",
+   -66.0,
+   -507,
+   119,
+   132,
+   12,
+   18,
+   "aluminium",
+   "work"
+  ],
+  [
+   "Register pin-1",
+   "z",
+   -55.0,
+   -499,
+   137,
+   4,
+   4,
+   10,
+   "steel",
+   "work"
+  ],
+  [
+   "Column-1",
+   "box",
+   -215.0,
+   -135,
+   10,
+   40,
+   50,
+   275,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Seat optical switch-1",
+   "box",
+   -91.0,
+   -15,
+   105,
+   5,
+   30,
+   13,
+   "bought",
+   "fork"
+  ],
+  [
+   "Brake lift stage1",
+   "box",
+   76.0,
+   -265,
+   10,
+   48,
+   540,
+   40,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Y motor guide1",
+   "box",
+   81.0,
+   -265,
+   50,
+   38,
+   540,
+   26,
+   "bought",
+   "lift"
+  ],
+  [
+   "Encoder shoe1",
+   "box",
+   84.0,
+   200,
+   76,
+   32,
+   68,
+   42,
+   "bought",
+   "fork"
+  ],
+  [
+   "Blade1",
+   "box",
+   86.0,
+   -88,
+   118,
+   16,
+   326,
+   12,
+   "steel",
+   "fork"
+  ],
+  [
+   "Skid1",
+   "box",
+   66.0,
+   -507.5,
+   116,
+   12,
+   145,
+   27,
+   "aluminium",
+   "work"
+  ],
+  [
+   "Lug1",
+   "box",
+   78.0,
+   -493,
+   132,
+   17,
+   116,
+   9,
+   "steel",
+   "work"
+  ],
+  [
+   "Brace1",
+   "box",
+   -66.0,
+   -375,
+   119,
+   132,
+   12,
+   18,
+   "aluminium",
+   "work"
+  ],
+  [
+   "Register pin1",
+   "z",
+   51.0,
+   -375,
+   137,
+   4,
+   4,
+   10,
+   "steel",
+   "work"
+  ],
+  [
+   "Column1",
+   "box",
+   175.0,
+   -135,
+   10,
+   40,
+   50,
+   275,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Seat optical switch1",
+   "box",
+   86.0,
+   -15,
+   105,
+   5,
+   30,
+   13,
+   "bought",
+   "fork"
+  ],
+  [
+   "Tie",
+   "box",
+   -116,
+   238,
+   118,
+   232,
+   30,
+   12,
+   "steel",
+   "fork"
+  ],
+  [
+   "Coupon",
+   "box",
+   -80,
+   -495,
+   143,
+   160,
+   120,
+   2,
+   "pcb",
+   "work"
+  ],
+  [
+   "R1",
+   "box",
+   19.375,
+   -426,
+   145,
+   1.25,
+   2,
+   1,
+   "bought",
+   "work"
+  ],
+  [
+   "X guide motor",
+   "box",
+   -215,
+   -135,
+   285,
+   430,
+   50,
+   36,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Reader carriage",
+   "box",
+   -30,
+   -135,
+   255,
+   60,
+   50,
+   30,
+   "steel",
+   "eye"
+  ],
+  [
+   "Camera",
+   "box",
+   -18,
+   -128,
+   220,
+   36,
+   36,
+   35,
+   "bought",
+   "eye"
+  ],
+  [
+   "Objective",
+   "z",
+   -11,
+   -121,
+   196,
+   22,
+   22,
+   24,
+   "glass",
+   "eye"
+  ],
+  [
+   "Strobe",
+   "ring",
+   -20,
+   -130,
+   204,
+   40,
+   40,
+   8,
+   "bought",
+   "eye"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit accepted destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 25000,
+    "error_mm": 0.03,
+    "external_ohms": 1001,
+    "failed": [],
+    "paste_minutes": 90
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Confirm tray owns carrier",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.95
+   },
+   {
+    "event": "Clear fork for N02 accepted",
+    "state": "PASS",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 22.3
+   }
+  ],
+  "parent": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "No transfer authority",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   }
+  ],
+  "supply": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "No transfer authority",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   }
+  ],
+  "expired": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit rework destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 25000,
+    "error_mm": 0.03,
+    "external_ohms": 1001,
+    "failed": [
+     "paste"
+    ],
+    "paste_minutes": 270
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Confirm tray owns carrier",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.95
+   },
+   {
+    "event": "Clear fork for N02 rework",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 22.3
+   }
+  ],
+  "seat": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Brake",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   }
+  ],
+  "offset": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit rework destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 25000,
+    "error_mm": 0.32,
+    "external_ohms": 1001,
+    "failed": [
+     "AOI"
+    ],
+    "paste_minutes": 90
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Confirm tray owns carrier",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.95
+   },
+   {
+    "event": "Clear fork for N02 rework",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 22.3
+   }
+  ],
+  "missing": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit rework destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 0,
+    "error_mm": 0.03,
+    "external_ohms": 1001,
+    "failed": [
+     "AOI"
+    ],
+    "paste_minutes": 90
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Confirm tray owns carrier",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.95
+   },
+   {
+    "event": "Clear fork for N02 rework",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 22.3
+   }
+  ],
+  "short": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit rework destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 25000,
+    "error_mm": 0.03,
+    "external_ohms": 0.1,
+    "failed": [
+     "net"
+    ],
+    "paste_minutes": 90
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Confirm tray owns carrier",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.95
+   },
+   {
+    "event": "Clear fork for N02 rework",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 22.3
+   }
+  ],
+  "open": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit rework destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 25000,
+    "error_mm": 0.03,
+    "external_ohms": 1000000000.0,
+    "failed": [
+     "net"
+    ],
+    "paste_minutes": 90
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Confirm tray owns carrier",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.95
+   },
+   {
+    "event": "Clear fork for N02 rework",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 22.3
+   }
+  ],
+  "power": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit accepted destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 25000,
+    "error_mm": 0.03,
+    "external_ohms": 1001,
+    "failed": [],
+    "paste_minutes": 90
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Brake and inhibit replay pending custody reconciliation",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   }
+  ],
+  "uncalibrated": [
+   {
+    "event": "Verify N02 clear, N09 cooled, ID and rework reservation",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Enter below lugs",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.35
+   },
+   {
+    "event": "Read both seat sensors",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4.55
+   },
+   {
+    "event": "Lift free",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 6.05
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      -70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 9.9,
+    "site": [
+     -70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -60,
+      17
+     ],
+     "work": [
+      0,
+      375,
+      15
+     ]
+    },
+    "seconds": 11.4,
+    "site": [
+     70,
+     -50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      70,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -160,
+      17
+     ],
+     "work": [
+      0,
+      275,
+      15
+     ]
+    },
+    "seconds": 12.5,
+    "site": [
+     70,
+     50
+    ]
+   },
+   {
+    "event": "Image registered site",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "site": [
+     20,
+     10
+    ]
+   },
+   {
+    "event": "Commit rework destination",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      20,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -120,
+      17
+     ],
+     "work": [
+      0,
+      315,
+      15
+     ]
+    },
+    "seconds": 13.1,
+    "area_px": 25000,
+    "error_mm": 0.03,
+    "external_ohms": 1001,
+    "failed": [
+     "AOI"
+    ],
+    "paste_minutes": 90
+   },
+   {
+    "event": "Return to reserved P480",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "fork": [
+      0,
+      -435,
+      17
+     ],
+     "work": [
+      0,
+      0,
+      15
+     ]
+    },
+    "seconds": 16.25
+   },
+   {
+    "event": "Persist release intent before unloading",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "fork": [
+      0,
+      -435,
+      2
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.75
+   },
+   {
+    "event": "Confirm tray owns carrier",
+    "state": "RUN",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      -435,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 17.95
+   },
+   {
+    "event": "Clear fork for N02 rework",
+    "state": "HOLD",
+    "move": {
+     "eye": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "fork": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 22.3
+   }
+  ]
+ },
+ "poses": [
+  [
+   4455,
+   2510,
+   2020,
+   0
+  ]
+ ],
+ "extra": []
+}

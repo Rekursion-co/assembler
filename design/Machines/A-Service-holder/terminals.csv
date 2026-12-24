@@ -1,0 +1,12 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,camera-1
+1,BUS,3,camera1
+2,AO8,1,A-Service-holder/X1 parallel servo setpoint
+3,AI8,1,A-Service-holder/X1 parallel servo position
+4,DIO8,1,load stopold-1
+4,DIO8,2,load stopnew-1
+4,DIO8,3,load stopold1
+4,DIO8,4,load stopnew1

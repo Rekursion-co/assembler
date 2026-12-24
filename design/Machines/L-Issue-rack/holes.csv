@@ -1,0 +1,130 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,L-Issue-rack-E001,1,plate,704.25,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E001,1,plate,788.75,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E001,1,plate,873.25,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E001,1,plate,957.75,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E001,1,plate,1042.25,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E001,1,plate,1126.75,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E001,1,plate,1211.25,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E001,1,plate,1295.75,2120.0,467.0,z,-1,4.2,7.0,tapped,5,,0,0,7.0
+001,L-Issue-rack-E002,1,plate,703.0,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-E002,1,plate,787.857,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-E002,1,plate,872.714,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-E002,1,plate,957.571,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-E002,1,plate,1042.429,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-E002,1,plate,1127.286,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-E002,1,plate,1212.143,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-E002,1,plate,1297.0,2200.0,467.0,z,-1,3.3,7.0,tapped,4,,0,0,6.0
+001,L-Issue-rack-B001-1,1,plate,626.25,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,626.25,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,709.306,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,709.306,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,792.361,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,792.361,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,875.417,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,875.417,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,958.472,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,958.472,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1041.528,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1041.528,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1124.583,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1124.583,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1207.639,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1207.639,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1290.694,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1290.694,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1373.75,1996.25,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-B001-1,1,plate,1373.75,2483.75,467.0,z,-1,5.5,7.0,clearance,5,countersunk,10,3.1,0
+001,L-Issue-rack-L1-3,1,plate,655.0,2455.0,460.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+001,L-Issue-rack-L1-3,1,plate,685.0,2485.0,460.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+001,L-Issue-rack-E021,1,plate,1315.0,1995.0,460.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+001,L-Issue-rack-E021,1,plate,1345.0,2025.0,460.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+001,L-Issue-rack-L1-7,1,plate,1315.0,2455.0,460.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+001,L-Issue-rack-L1-7,1,plate,1345.0,2485.0,460.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+001,L-Issue-rack-BR003,1,plate,783.0,2165.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR004,1,plate,783.0,2195.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR005,1,plate,883.0,2165.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR006,1,plate,883.0,2195.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR007,1,plate,983.0,2165.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR008,1,plate,983.0,2195.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR009,1,plate,752.5,2052.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR010,1,plate,791.5,2052.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR011,1,plate,761.5,2072.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR012,1,plate,974.5,2052.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR013,1,plate,1013.5,2052.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+001,L-Issue-rack-BR014,1,plate,992.5,2072.0,467.0,z,-1,4.2,7.0,tapped,5,,0.0,0.0,7.0
+005,L-Issue-rack-E006,23,pan,825.0,2105.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,825.0,2160.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,825.0,2215.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,912.5,2105.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,912.5,2160.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,912.5,2215.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1000.0,2105.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1000.0,2160.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1000.0,2215.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1087.5,2105.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1087.5,2160.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1087.5,2215.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1175.0,2105.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1175.0,2160.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-E006,23,pan,1175.0,2215.0,570.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+005,L-Issue-rack-BR001,23,pan,921.9,2220.0,572.9,y,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+005,L-Issue-rack-BR002,23,pan,963.9,2220.0,572.9,y,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+010,L-Issue-rack-E035,14,vacuum manifold,984.0,2140.0,704.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+010,L-Issue-rack-E032,14,vacuum manifold,1035.0,2145.0,704.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+010,L-Issue-rack-E032,14,vacuum manifold,1035.0,2175.0,704.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+014,L-Issue-rack-E022,2,post-350_-305,655.0,1995.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+014,L-Issue-rack-E022,2,post-350_-305,685.0,2025.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+014,L-Issue-rack-BR015,2,post-350_-305,690.0,2010.5,756.8,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+014,L-Issue-rack-BR016,2,post-350_-305,690.0,2025.5,773.8,x,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+014,L-Issue-rack-BR017,2,post-350_-305,690.0,2025.5,756.8,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+015,L-Issue-rack-E023,3,post-350_155,655.0,2455.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+015,L-Issue-rack-E023,3,post-350_155,685.0,2485.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+015,L-Issue-rack-L1-3,3,post-350_155,655.0,2455.0,467.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+015,L-Issue-rack-L1-3,3,post-350_155,685.0,2485.0,467.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+015,L-Issue-rack-BR018,3,post-350_155,670.5,2450.0,758.8,y,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+015,L-Issue-rack-BR019,3,post-350_155,670.5,2450.0,797.8,y,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+015,L-Issue-rack-BR020,3,post-350_155,685.5,2450.0,767.8,y,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+016,L-Issue-rack-E024,6,post310_-305,1315.0,1995.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+016,L-Issue-rack-E024,6,post310_-305,1345.0,2025.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+016,L-Issue-rack-E021,6,post310_-305,1315.0,1995.0,467.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+016,L-Issue-rack-E021,6,post310_-305,1345.0,2025.0,467.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+016,L-Issue-rack-BR024,6,post310_-305,1310.0,2008.5,742.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+016,L-Issue-rack-BR025,6,post310_-305,1310.0,2025.5,766.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+016,L-Issue-rack-BR026,6,post310_-305,1310.0,2025.5,742.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+017,L-Issue-rack-E025,7,post310_155,1315.0,2455.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+017,L-Issue-rack-E025,7,post310_155,1345.0,2485.0,805.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+017,L-Issue-rack-L1-7,7,post310_155,1315.0,2455.0,467.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+017,L-Issue-rack-L1-7,7,post310_155,1345.0,2485.0,467.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+017,L-Issue-rack-BR027,7,post310_155,1310.0,2465.0,801.0,x,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+017,L-Issue-rack-BR028,7,post310_155,1310.0,2486.0,782.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+017,L-Issue-rack-BR029,7,post310_155,1310.0,2486.0,801.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+020,L-Issue-rack-E030,11,overhang,1060.0,2135.0,850.0,z,-1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0
+020,L-Issue-rack-E030,11,overhang,1086.0,2185.0,850.0,z,-1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0
+020,L-Issue-rack-E027,10,bridge,655.0,2296.0,872.0,z,-1,4.5,22.0,clearance,4,counterbore,8.0,10.0,0
+020,L-Issue-rack-E027,10,bridge,655.0,2356.0,872.0,z,-1,4.5,22.0,clearance,4,counterbore,8.0,10.0,0
+020,L-Issue-rack-E027,10,bridge,685.0,2296.0,872.0,z,-1,4.5,22.0,clearance,4,counterbore,8.0,10.0,0
+020,L-Issue-rack-E027,10,bridge,685.0,2356.0,872.0,z,-1,4.5,22.0,clearance,4,counterbore,8.0,10.0,0
+020,L-Issue-rack-BR021,10,bridge,1325.5,2348.5,850.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+020,L-Issue-rack-BR022,10,bridge,1343.5,2339.5,850.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+020,L-Issue-rack-BR023,10,bridge,1343.5,2356.5,850.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+021,L-Issue-rack-B001-1,B001,Sole plate,626.25,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,626.25,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,709.306,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,709.306,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,792.361,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,792.361,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,875.417,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,875.417,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,958.472,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,958.472,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1041.528,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1041.528,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1124.583,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1124.583,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1207.639,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1207.639,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1290.694,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1290.694,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1373.75,1996.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0
+021,L-Issue-rack-B001-1,B001,Sole plate,1373.75,2483.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.0

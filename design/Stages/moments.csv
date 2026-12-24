@@ -1,0 +1,153 @@
+machine,axis,item,unit,rail,rails_sharing,load_kg,centre_from_carriage_mm,pitch_Nm,yaw_Nm,roll_Nm,side_force_N,use,safety
+A-Datum-press,A-Datum-press/Y2,Linear motor,rail and screw,MGN9C,1,1.87,-59 -142 15,2.61,0.0,1.08,18,0.454,2.2
+A-Lead-comb,A-Lead-comb/Y1,-1 Y drive,rail and screw,MGN9C,2,4.34,160 -133 -16,2.83,0.0,0.0,21,0.394,2.5
+A-Lead-comb,A-Lead-comb/Y1,1 Y drive,rail and screw,MGN9C,2,4.34,-160 -133 -16,2.83,0.0,0.0,21,0.394,2.5
+A-Lead-comb,A-Lead-comb/Z3,braked Z servo,KK60 lead 5,,1,5.88,10 -294 55,16.97,0.58,0.0,0,0.115,8.7
+A-Regrip-cradle,A-Regrip-cradle/Y4,Y belt servo,KK60 lead 5,,1,6.03,-157 -192 -11,4.69,12.23,9.27,59,0.136,7.3
+A-Regrip-cradle,A-Regrip-cradle/Z6,Z braked screw,rail and screw,MGN9C pair,1,2.98,10 -90 -2,31.21,3.61,0.0,0,0.273,3.7
+A-Service-holder,A-Service-holder/Y2,braked Y feed,KK60 lead 5,,1,6.36,63 -51 8,0.0,3.21,3.93,62,0.033,30.0
+A-Service-holder,A-Service-holder/Z5,Z electric slide,rail and screw,MGN9C,1,2.49,43 -10 7,0.25,1.05,0.0,0,0.177,5.7
+C-Board-production,C-Board-production/X1,X guide motor,KK60 lead 5,,1,0.78,30 5 -22,0.23,0.0,0.04,8,0.002,510.0
+C-Board-production,C-Board-production/Y2,Y motor guide-1,KK60 lead 10,,2,2.49,107 30 29,0.21,0.01,0.1,14,0.002,431.2
+C-Board-production,C-Board-production/Y2,Y motor guide1,KK60 lead 10,,2,2.49,-126 -80 36,0.01,0.21,0.1,14,0.002,431.2
+C-Board-production,C-Board-production/Z3,Brake lift stage-1,rail and screw,MGN9C,2,2.8,68 73 36,1.0,0.0,0.0,1,0.136,7.3
+C-Board-production,C-Board-production/Z3,Brake lift stage1,rail and screw,MGN9C,2,2.8,-74 73 36,1.0,0.0,0.0,1,0.136,7.3
+C-Dry-pattern-bench,C-Dry-pattern-bench/X1,linear stage,rail and screw,MGN9C,1,0.46,0 14 -20,0.0,0.0,0.06,5,0.007,142.9
+C-Forge-verification,C-Forge-verification/X1,X linear motor,KK60 lead 5,,1,0.22,-24 6 -28,0.05,0.0,0.01,2,0.0,2107.7
+C-Forge-verification,C-Forge-verification/Y2,Y servo -145,rail and screw,MGN9C,2,1.09,129 -1 65,0.0,0.0,0.0,6,0.003,320.2
+C-Forge-verification,C-Forge-verification/Y2,Y servo 115,rail and screw,MGN9C,2,1.09,-91 -1 65,0.0,0.0,0.0,6,0.003,320.2
+C-Offline-controls,C-Offline-controls/Y1,Brake belt axis0,KK60 lead 5,,2,2.81,127 -44 1,0.86,0.06,0.13,14,0.007,142.6
+C-Offline-controls,C-Offline-controls/Y1,Brake belt axis1,rail and screw,MGN9C,2,2.81,-109 -81 -15,0.86,0.06,0.13,14,0.142,7.1
+C-Offline-controls,C-Offline-controls/Z2,Braked vertical guide,rail and screw,MGN9C,1,0.79,34 -25 -29,0.19,0.26,0.0,0,0.062,16.1
+C-Passive-scanner,C-Passive-scanner/Y1,Linear motor trackL,KK60 lead 10,,2,2.49,87 -111 22,1.4,0.0,0.07,14,0.01,99.7
+C-Passive-scanner,C-Passive-scanner/Y1,Linear motor trackR,KK60 lead 10,,2,2.49,-55 -118 22,1.4,0.0,0.07,14,0.01,99.7
+C-Passive-scanner,C-Passive-scanner/Z2,Servo wedge liftL,rail and screw,MGN9C,2,3.56,128 172 44,3.18,0.29,0.0,3,0.474,2.1
+C-Passive-scanner,C-Passive-scanner/Z2,Servo wedge liftR,rail and screw,MGN9C,2,3.56,-132 196 44,3.18,0.29,0.0,3,0.474,2.1
+C-Receiver-adapter,C-Receiver-adapter/Y1,linear motor-1,KK60 lead 10,,2,0.96,57 1 20,0.06,0.0,0.02,5,0.001,1441.9
+C-Receiver-adapter,C-Receiver-adapter/Y1,linear motor1,KK60 lead 10,,2,0.96,-54 -29 20,0.06,0.0,0.02,5,0.001,1441.9
+C-Receiver-adapter,C-Receiver-adapter/Z2,linear forcer,rail and screw,MGN9C,1,10.04,9 17 -158,1.12,2.04,0.0,0,0.429,2.3
+E-Distribution,E-Distribution/Y1,Servo guide -135,KK60 lead 5,,2,2.74,138 -161 20,0.02,2.17,0.0,14,0.015,66.5
+E-Distribution,E-Distribution/Y1,Servo guide 105,KK60 lead 5,,2,2.74,-138 -161 23,0.02,2.17,0.0,14,0.015,66.5
+E-Distribution,E-Distribution/Z2,Braked guided ram,rail and rack,MGN9C rail travels,1,0.41,24 -12 -30,0.05,0.1,0.0,0,0.02,50.5
+E-Drive,E-Drive/Y1,Brake screw stage,rail and screw,MGN9C,1,3.62,27 80 42,2.85,0.0,0.97,36,0.485,2.1
+E-Harness,E-Harness/Y1,-1telescopic servo,rail and screw,MGN9C,2,3.58,160 -99 -16,1.73,0.0,0.0,18,0.243,4.1
+E-Harness,E-Harness/Y1,1telescopic servo,rail and screw,MGN9C,2,3.58,-160 -99 -16,1.73,0.0,0.0,18,0.243,4.1
+E-Harness,E-Harness/Z3,mast,KK60 lead 5,,1,5.12,10 -262 57,13.18,0.5,0.0,0,0.09,11.1
+E-Linear,E-Linear/X1,F240 X motor rail,KK60 lead 5,,1,0.21,-9 -34 49,0.0,0.02,0.07,2,0.0,2596.2
+E-Linear,E-Linear/Y2,Y servo guide,KK60 lead 5,,1,5.24,40 -54 -3,2.78,0.0,2.07,51,0.026,39.0
+E-Linear,E-Linear/Z3,braked Z slide,rail and screw,MGN9C,1,0.26,-37 16 11,0.04,0.09,0.0,0,0.018,55.5
+E-Metrology,E-Metrology/Y1,Y servo rail,KK60 lead 5,,1,7.68,52 -94 -34,7.09,0.0,3.92,75,0.059,16.8
+E-Metrology,E-Metrology/Z2,guided Z drive-46,rail and screw,MGN9C,2,0.83,39 16 13,0.08,0.01,0.0,0,0.012,82.3
+E-Metrology,E-Metrology/Z2,guided Z drive18,rail only,MGN9C,2,0.83,-39 24 13,0.08,0.01,0.0,0,0.012,82.3
+E-Rotary,E-Rotary/Y1,feed motor,KK60 lead 5,,1,7.54,70 -59 -33,4.34,0.0,5.21,74,0.044,22.5
+E-Rotary,E-Rotary/Z2,braked Z guide-40,rail and screw,MGN9H,2,0.81,6 -40 13,0.0,0.16,0.0,0,0.009,117.0
+E-Rotary,E-Rotary/Z2,braked Z guide16,rail only,MGN9H,2,0.81,-6 -40 13,0.0,0.16,0.0,0,0.009,117.0
+E-Storage,E-Storage/Y2,Servo Y,KK60 lead 10,,1,4.17,-149 -82 -57,3.35,0.0,6.1,41,0.039,25.9
+E-Storage,E-Storage/Z3,Braked screw Z,rail and screw,MGN9C,1,2.32,-93 6 -20,0.14,2.12,0.0,0,0.307,3.3
+E-Winder,E-Winder/Y2,Linear motor,KK60 lead 5,,1,2.57,-12 -89 58,0.0,2.24,0.29,25,0.017,60.3
+H-Assembly-jig,H-Assembly-jig/Y2,linear motor,rail and rack,MGN9C,1,2.15,44 74 64,1.55,0.0,0.93,21,0.299,3.3
+H-Assembly-jig,H-Assembly-jig/Z5,Z servo,rail and rack,MGN9H,1,1.59,42 50 0,3.81,3.17,0.0,0,0.375,2.7
+H-Datum-fixture,H-Datum-fixture/Y1,Servo rail,KK60 lead 10,,1,5.73,-40 -46 -87,1.29,2.75,2.24,56,0.035,29.0
+H-Datum-fixture,H-Datum-fixture/Z2,Brake ram,rail and rack,MGN9H rail travels,1,4.74,46 38 -90,3.62,2.94,0.0,0,0.353,2.8
+H-Finishing,H-Finishing/X1,X screw stage,rail and screw,MGN9H,1,0.33,33 29 -27,3.22,5.6,0.1,3,0.48,2.1
+H-Finishing,H-Finishing/Y2,Servo way-1,KK60 lead 5,,2,4.16,185 -5 44,0.36,3.95,2.74,45,0.037,27.0
+H-Finishing,H-Finishing/Y2,Servo way1,KK60 lead 5,,2,4.16,-108 -208 17,3.95,0.36,2.74,45,0.037,27.0
+H-Finishing,H-Finishing/Z3,Braked plunge,rail and screw,MGN9C,1,0.07,20 7 -8,0.75,2.01,0.0,0,0.376,2.7
+H-Form-press,H-Form-press/Y1,Servo track,KK60 lead 10,,1,2.14,81 -84 -3,0.0,1.76,1.7,21,0.017,60.3
+H-Mill-drill,H-Mill-drill/X1,X servo way-1,rail and screw,MGN9C,2,3.74,1 71 20,1.88,0.0,1.9,73,0.446,2.2
+H-Mill-drill,H-Mill-drill/X1,X servo way1,rail and screw,MGN9C,2,3.74,106 -33 20,1.88,0.0,1.9,73,0.446,2.2
+H-Mill-drill,H-Mill-drill/X2,Clamp drive,rail and screw,MGN9H,1,0.14,-16 10 -15,3.55,5.35,0.01,1,0.479,2.1
+H-Mill-drill,H-Mill-drill/Y3,Y servo way-1,rail and screw,MGN9C,2,6.43,148 0 35,2.86,0.0,0.63,46,0.46,2.2
+H-Mill-drill,H-Mill-drill/Y3,Y servo way1,rail only,MGN9C,2,6.43,-80 50 35,2.86,0.0,0.63,46,0.46,2.2
+H-Mill-drill,H-Mill-drill/Z4,Braked servo Z,rail and screw,MGN9C pair,1,3.95,16 -145 44,57.06,6.15,0.0,0,0.496,2.0
+H-Polymer,H-Polymer/X1,X stage,rail and rack,MGN15H rail travels,1,0.53,76 35 -97,0.4,0.0,0.18,5,0.01,101.2
+H-Polymer,H-Polymer/Y2,transfer drive-1,KK60 lead 10,,2,4.68,135 -173 3,0.0,3.98,0.0,23,0.027,36.7
+H-Polymer,H-Polymer/Y2,transfer drive1,KK60 lead 10,,2,4.68,-136 -173 3,0.0,3.98,0.0,23,0.027,36.7
+H-Polymer,H-Polymer/Y2,transfer drive-1 second stage,rail and belt loop,MGN9C,2,1.52,121 22 8,0.0,0.17,0.0,7,0.026,38.9
+H-Polymer,H-Polymer/Y2,transfer drive1 second stage,rail and belt loop,MGN9C,2,1.52,-121 22 8,0.0,0.17,0.0,7,0.026,38.9
+H-Polymer,H-Polymer/Y3,Y linear motor-1,KK60 lead 5,,2,0.93,191 35 -21,0.16,0.0,0.0,6,0.001,756.8
+H-Polymer,H-Polymer/Y3,Y linear motor1,KK60 lead 5,,2,0.93,-103 35 -21,0.16,0.0,0.0,6,0.001,756.8
+H-Polymer,H-Polymer/Z5,Z screw module,rail and screw,MGN9C,1,0.33,18 4 -66,0.01,0.06,0.0,0,0.01,101.9
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,rail and screw,MGN12H,2,0.03,-20 26 -22,0.13,4.0,0.0,0,0.114,8.8
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,rail and screw,MGN12H,2,0.03,19 26 -22,0.13,4.0,0.0,0,0.114,8.8
+H-Stock-saw,H-Stock-saw/Y3,Linear motor guide,KK60 lead 5,,1,6.01,-26 -147 46,0.0,8.69,1.55,59,0.064,15.7
+H-Stock-saw,H-Stock-saw/Z5,Z screw column,KK60 lead 5,,1,4.57,57 0 52,20.11,0.0,0.0,0,0.132,7.6
+H-Turning,H-Turning/Z4,Guided electric lift,rail and screw,MGN9C pair,1,0.77,35 10 8,6.08,21.26,0.0,0,0.214,4.7
+L-Dispatch-station,L-Dispatch-station/Y1,Belt servo axis,KK60 lead 5,,1,0.6,69 -73 6,0.43,0.0,0.41,6,0.004,245.0
+L-Issue-rack,L-Issue-rack/X1,X motor guide-105,KK60 lead 5,,2,3.52,57 -22 64,0.88,0.3,0.0,29,0.009,109.3
+L-Issue-rack,L-Issue-rack/X1,X motor guide-185,KK60 lead 5,,2,3.52,57 31 83,0.3,0.88,0.0,29,0.009,109.3
+L-Issue-rack,L-Issue-rack/Y2,Y linear motor guide-350,KK60 lead 10,,2,5.23,299 -49 -17,1.94,0.1,0.18,26,0.015,66.4
+L-Issue-rack,L-Issue-rack/Y2,Y linear motor guide310,KK60 lead 10,,2,5.23,-288 -103 13,0.1,1.94,0.18,26,0.015,66.4
+L-Issue-rack,L-Issue-rack/Z3,braked Z track,rail and screw,MGN9C,1,0.75,-58 16 -36,0.12,0.43,0.0,0,0.074,13.5
+L-Lot-gate,L-Lot-gate/Y1,Servo linear guide,KK60 lead 5,,1,0.33,-72 -15 3,0.05,0.0,0.23,3,0.001,969.8
+L-Recovery-bench,L-Recovery-bench/X1,X belt axis,KK60 lead 5,,1,6.55,55 -102 -61,3.53,0.0,6.56,64,0.042,23.9
+L-Recovery-bench,L-Recovery-bench/Y2,Y guided belt,KK60 lead 10,,1,3.27,61 -96 3,0.0,3.08,1.95,32,0.026,37.9
+L-Recovery-bench,L-Recovery-bench/Z3,Braked rack drive,KK60 lead 5,,1,1.49,-39 -2 -45,0.57,0.03,0.0,0,0.004,254.4
+N01,N01/X2,jaw drive-1,rail and screw,MGN9H,1,0.22,-3 -38 12,1.16,3.8,0.08,2,0.271,3.7
+N01,N01/X3,jaw drive1,rail and screw,MGN9H,1,0.22,8 -38 12,1.17,3.8,0.08,2,0.272,3.7
+N01,N01/Y5,linear motor-1,rail and screw,MGN9H,2,11.64,89 104 25,2.05,0.27,1.25,89,0.211,4.8
+N01,N01/Y5,linear motor1,rail and screw,MGN9C,2,11.64,-53 17 44,2.05,0.27,1.25,89,0.457,2.2
+N03,N03/Y1,beltGuide-1,KK60 lead 10,,2,7.87,135 -30 24,1.15,0.01,0.0,39,0.009,106.1
+N03,N03/Y1,beltGuide1,KK60 lead 10,,2,7.87,-135 -30 25,1.15,0.01,0.0,39,0.009,106.1
+N03,N03/Z2,brakedZ second stage,rail and belt loop,MGN9C,1,1.0,24 21 -62,0.2,0.24,0.0,0,0.06,16.8
+N04,N04/X1,cross guide,KK60 lead 5,,1,1.17,25 70 -37,0.29,0.0,0.81,12,0.004,229.6
+N04,N04/Y3,encoded belt brake,rail and screw,MGN9C,1,1.23,8 -55 24,0.4,1.81,0.1,12,0.313,3.2
+N04,N04/Z7,probe slide,rail and screw,MGN9C,1,1.13,89 51 2,0.98,0.56,0.0,0,0.21,4.8
+N05,N05/X2,linear drive,KK60 lead 5,,1,0.33,30 -31 -10,0.0,0.1,0.1,3,0.001,961.4
+N05,N05/Y3,Y servo way,KK60 lead 10,,1,2.2,-119 -16 69,0.34,0.0,2.56,22,0.009,106.9
+N06,N06/Y2,Y belt way-1,rail and rack,MGN15H,2,5.97,180 21 121,0.0,0.61,0.0,30,0.014,72.7
+N06,N06/Y2,Y belt way1,rail and rack,MGN15H,2,5.97,-172 21 121,0.0,0.61,0.0,30,0.014,72.7
+N06,N06/Z3,Lift screw-1,rail and screw,MGN9C,2,2.56,155 -18 8,0.23,0.0,0.0,0,0.031,32.5
+N06,N06/Z3,Lift screw1,rail and screw,MGN9C,2,2.56,-155 -18 8,0.23,0.0,0.0,0,0.031,32.5
+N07,N07/Y2,Y servo rail,KK60 lead 5,,1,0.51,8 -139 -4,0.69,0.0,0.04,5,0.005,205.2
+N07,N07/Y2,Y servo rail second stage,rail and belt loop,MGN9C,1,0.39,28 21 -67,0.08,0.0,0.11,4,0.021,46.9
+N07,N07/Z8,shear drive,KK60 lead 5,,1,0.01,10 38 0,5.08,18.8,0.0,0,0.157,6.4
+N08,N08/X1,X linear motor,KK60 lead 10,,1,0.54,111 0 -84,0.58,0.0,0.0,5,0.004,245.1
+N08,N08/Y2,draw servo,KK60 lead 10,,1,2.66,19 -84 54,0.0,2.18,0.5,26,0.017,59.7
+N08,N08/Y3,Y linear motor-1,KK60 lead 5,,2,2.41,297 80 2,0.95,0.0,0.0,14,0.007,145.3
+N08,N08/Y3,Y linear motor1,KK60 lead 5,,2,2.41,-443 80 2,0.95,0.0,0.0,14,0.007,145.3
+N09,N09/Y1,Linear motor trackL,rail and rack,MGN9C,2,2.56,90 -81 51,1.18,0.0,0.22,15,0.186,5.4
+N09,N09/Y1,Linear motor trackR,rail and rack,MGN9C,2,2.56,-91 -115 51,1.18,0.0,0.22,15,0.186,5.4
+N09,N09/Z3,Servo wedge liftL,rail and rack,MGN9C pair,2,8.3,106 -384 7,0.47,0.15,0.02,15,0.008,118.2
+N09,N09/Z3,Servo wedge liftR,rail and rack,MGN5C,2,8.3,-66 174 27,0.47,0.15,0.02,15,0.501,2.0
+N10,N10/Y3,servo rail-1,KK60 lead 10,,2,1.38,81 -62 -114,0.42,0.0,0.0,7,0.003,327.6
+N10,N10/Y3,servo rail1,KK60 lead 10,,2,1.38,-80 -62 -114,0.42,0.0,0.0,7,0.003,327.6
+N10,N10/Y4,servo rail0,KK60 lead 10,,1,1.32,18 -61 -118,0.79,0.0,0.23,13,0.006,156.6
+N10,N10/Z5,nest lift,rail and rack,MGN9C rail travels,1,1.44,-23 -2 -97,0.04,0.33,0.0,0,0.049,20.4
+N10,N10/Z6,guided lift-1,KK60 lead 5,,2,1.18,137 28 23,0.16,0.0,0.01,0,0.001,900.0
+N10,N10/Z6,guided lift1,KK60 lead 5,,2,1.18,-137 29 0,0.16,0.0,0.01,0,0.001,900.0
+N11,N11/X1,X servo rail,KK60 lead 5,,1,1.52,23 -57 -82,0.34,0.0,0.85,15,0.005,201.4
+N11,N11/Z3,Z servo guide,rail and screw,MGN9C,1,1.31,32 -6 -92,0.07,0.41,0.0,0,0.065,15.3
+N14,N14/X1,X motor,KK60 lead 5,,1,35.49,35 -278 -275,12.19,0.0,96.71,348,0.327,3.1
+N14,N14/Y2,-408 linear motor,rail and rack,MGN12H pair rail travels,2,33.79,425 -349 -261,57.92,0.14,0.0,175,0.156,6.4
+N14,N14/Y2,408 linear motor,rail and rack,MGN9C pair rail travels,2,33.79,-382 -349 -259,57.92,0.14,0.0,175,0.49,2.0
+N14,N14/Z3,brake drive,rail and rack,MGN9C rail travels,1,1.27,-54 -25 -159,0.67,0.31,0.0,0,0.134,7.5
+N15,N15/Y2,belt axis,rail and screw,MGN12H,1,10.22,45 -122 -99,12.23,0.0,4.48,100,0.471,2.1
+N15,N15/Y3,guided cam drive,KK60 lead 5,,1,0.37,45 -89 -33,0.33,0.0,0.16,4,0.003,369.9
+N15,N15/Z4,lift drive,rail and rack,MGN9C,1,6.23,0 35 -68,0.0,2.14,0.0,0,0.292,3.4
+N16,N16/X1,X drive L,rail and screw,MGN9C,2,15.69,0 223 54,0.0,0.0,0.0,90,0.035,28.3
+N16,N16/X1,X drive R,rail and screw,MGN9C,2,15.69,0 -157 54,0.0,0.0,0.0,90,0.035,28.3
+N16,N16/X2,Wipe drive,KK60 lead 5,,1,0.06,-18 102 -34,0.0,0.01,0.06,1,0.0,4197.4
+N16,N16/Y3,Y linear motor L,rail only,MGN9C,2,2.09,111 -142 43,0.18,0.01,0.41,14,0.067,15.0
+N16,N16/Y3,Y linear motor R,rail and rack,MGN15H rail travels,2,2.09,-104 -90 57,0.54,0.04,1.23,22,0.029,34.3
+N16,N16/Y4,Print rail,rail and screw,MGN9C,1,0.39,34 19 -69,0.07,0.0,0.13,4,0.023,44.2
+N16,N16/Z6,Lift stage L,rail and rack,MGN9H,2,8.18,124 80 5,0.0,6.26,0.0,0,0.336,3.0
+N16,N16/Z6,Lift stage R,rail and rack,MGN9H,2,8.18,-123 80 5,0.0,6.26,0.0,0,0.336,3.0
+N18,N18/Z2,Lift drive inner,KK60 lead 5,,1,4.69,-334 -2 -49,0.11,15.37,0.0,0,0.102,9.8
+N18,N18/Z3,Lift drive outer,KK60 lead 5,,1,4.69,-334 -2 -49,0.11,15.37,0.0,0,0.102,9.8
+N18,N18/Z4,Cross wedge-1,rail and screw,MGN5C,2,6.46,160 16 32,0.6,0.01,0.0,0,0.471,2.1
+N18,N18/Z4,Cross wedge1,rail and screw,MGN5C,2,6.46,-160 22 32,0.6,0.01,0.0,0,0.471,2.1
+N18,N18/Z5,Origin wedge-1,rail and screw,MGN9H,2,5.98,156 -118 22,3.34,0.09,0.0,2,0.185,5.4
+N18,N18/Z5,Origin wedge1,rail and screw,MGN9C,2,5.98,-181 -109 22,0.09,3.34,0.0,2,0.467,2.1
+N19,N19/Y2,Servo rail-355,KK60 lead 5,,2,16.14,362 -78 -11,6.2,0.0,0.0,88,0.045,22.3
+N19,N19/Y2,Servo rail315,KK60 lead 5,,2,16.14,-288 -78 -11,6.2,0.0,0.0,88,0.045,22.3
+N19,N19/Z3,Cascade 1 0,rail and screw,MGN9C,1,0.17,75 -19 20,0.03,0.12,0.0,0,0.021,47.4
+N19,N19/Z4,Cascade 0 0,rail and screw,MGN9C,1,4.05,-28 16 8,0.64,1.13,0.0,0,0.241,4.2
+S-Dry-exchange,S-Dry-exchange/X1,entry slide,KK60 lead 5,,1,0.57,-15 24 -53,0.08,0.0,0.13,6,0.001,883.4
+S-Dry-exchange,S-Dry-exchange/X2,exit slide,KK60 lead 5,,1,0.57,-15 24 -53,0.08,0.0,0.13,6,0.001,883.4
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,KK60 lead 10,,1,2.47,10 5 44,0.12,0.0,0.24,24,0.003,398.9
+S-Reference-witness,S-Reference-witness/X1,Linear motor track,rail and screw,MGN9C,1,3.36,36 21 52,1.17,0.0,0.69,33,0.231,4.3
+S-Service-cassette,S-Service-cassette/Y1,DrivePinion,KK60 lead 10,,1,7.72,-199 -108 -47,8.21,0.0,15.11,76,0.094,10.7
+S-Service-cassette,S-Service-cassette/Y2,PlugDrive,KK60 lead 5,,1,0.71,19 -73 58,0.0,0.51,0.13,7,0.004,249.4
+S-Service-cassette,S-Service-cassette/Z3,BrakeLift,rail and screw,MGN9C,1,3.1,-6 30 -91,0.18,0.92,0.0,0,0.151,6.6
+S-Utility-witness,S-Utility-witness/Y1,Encoder belt axis,KK60 lead 5,,1,1.24,-17 -60 55,0.0,0.73,0.21,12,0.006,169.9

@@ -1,0 +1,302 @@
+# machine
+# axis:group | type | drive item(s), one motor each unless joined with + (one motor, several bodies) | brake | note
+# spindle = purchased 48 V spindle with its own controller and safe torque off input
+# types: servo (AM8100 class on an EtherCAT servo terminal), micro (24 V linear actuator), gear (24 V braked gearmotor), solenoid, vendor (motion inside a purchased unit that takes a digital command), hand, passive (no drive needed, with the reason)
+A-Datum-press
+x:left | micro | Linear servo-1, Linear servo1 | self-locking
+y:draw | servo | Linear motor | brake
+z:ram | servo | Brake servo press | brake
+A-Lead-comb
+y:head | servo | -1 Y drive, 1 Y drive | brake | ganged pair
+y:jaw1 | vendor | Electric gripper L, Electric gripper R | self-locking | finger motion
+z:tip | servo | braked Z servo | brake
+z:head | passive | | | 1 mm yield of the spring plungers
+A-Regrip-cradle
+x:hook-1 | micro | Hook actuator-1 | self-locking
+x:hook1 | micro | Hook actuator1 | self-locking
+x:nest-1 | micro | Dock screwnest-1, Dock screwnest1 | self-locking
+y:hook-1 | servo | Y belt servo | brake
+y:hook1 | passive | | | same hook stroke seen after the quarter turn
+z:hook-1 | servo | Z braked screw | brake
+r:head | servo | Quarter stop rotary drive | none
+A-Service-holder
+x:jaw-1 | micro | parallel servo | self-locking
+y:jaw-1 | servo | braked Y feed | brake
+y:lockold-1 | passive | | | spring plunger, released by the Y feed
+y:locknew-1 | passive | | | spring plunger, released by the Y feed
+z:spin-1 | servo | Z electric slide | brake
+z:jaw-1 | passive | | | spindle float while the screw runs in
+r:spin-1 | servo | nutrunner-1, nutrunner1 | none
+C-Board-production
+x:eye | servo | X guide motor | none
+y:fork | servo | Y motor guide-1, Y motor guide1 | brake | ganged pair
+z:lift | servo | Brake lift stage-1, Brake lift stage1 | brake | ganged pair
+C-Dry-pattern-bench
+x:Z | servo | linear stage | none
+z:jaw | micro | clamp slide-110, clamp slide100 | self-locking
+z:Z | micro | depth servo | self-locking
+r:drive | servo | servo reducer | none
+r:preload | passive | | | idler roller pressed on the driven roller
+C-Forge-verification
+x:tips | servo | X linear motor | none
+y:tips | servo | Y servo -145, Y servo 115 | none | ganged pair
+z:Z | micro | Z guided drive | self-locking
+z:tips | passive | | | spring probe yield
+C-Offline-controls
+y:head | servo | Brake belt axis0, Brake belt axis1 | brake | ganged pair
+z:head | servo | Braked vertical guide | brake
+C-Passive-scanner
+y:slide | servo | Linear motor trackL, Linear motor trackR | brake | ganged pair
+z:lift | servo | Servo wedge liftL, Servo wedge liftR | brake | ganged pair
+z:key0 | micro | Load servo0 | self-locking
+z:key1 | micro | Load servo1 | self-locking
+z:key2 | micro | Load servo2 | self-locking
+z:key3 | micro | Load servo3 | self-locking
+z:pins | passive | | | spring probe yield
+C-Receiver-adapter
+y:feed | servo | linear motor-1, linear motor1 | brake | ganged pair
+z:ram | servo | linear forcer | brake
+z:tips | passive | | | spring contact yield
+E-Conversion
+y:scan | servo | Drive | brake
+E-Distribution
+y:press | servo | Servo guide -135, Servo guide 105 | none | ganged pair
+z:press | servo | Braked guided ram | brake
+E-Drive
+y:drawer | servo | Brake screw stage | none
+r:spin | servo | M017 servo | none
+E-Harness
+y:head | servo | -1telescopic servo, 1telescopic servo | brake | ganged pair
+y:jaw1 | vendor | Electric gripper L, Electric gripper R | self-locking | finger motion
+z:jaw-1 | servo | mast | brake
+E-Linear
+x:field | servo | F240 X motor rail | none
+y:head | servo | Y servo guide | none
+z:ram | servo | braked Z slide | brake
+E-Metrology
+y:feed | servo | Y servo rail | none
+z:spin | servo | guided Z drive-46, guided Z drive18 | brake | ganged pair
+r:spin | servo | hollow servo | none
+E-Rotary
+y:reach | servo | feed motor | none
+z:shoe | servo | braked Z guide-40, braked Z guide16 | brake | ganged pair
+r:shoe | servo | encoder servo | none
+E-Storage
+x:guard | micro | Insulation slide | self-locking
+y:head | servo | Servo Y | none
+z:head | servo | Braked screw Z | brake
+E-Winder
+x:clip | passive | | | sprung keeper, opened by the wire as it is pressed in
+y:clip | servo | Linear motor | none
+y:tow | passive | | | towed by the coupler on the linear motor
+y:cart | passive | | | winding traverse of the same linear motor
+y:knife | micro | Shear body | self-locking
+z:feed | micro | Servo Z rail | self-locking
+r:spin | servo | Servo bearing pair | none
+r:clip | passive | | | turns with the bobbin
+r:roller | servo | Capstan drive | none
+r:idler | passive | | | pressed on the capstan
+H-Assembly-jig
+x:end | micro | end guide | self-locking
+y:advance | servo | linear motor | none
+y:jaw-120 | micro | servo guide-120 | self-locking
+y:jaw120 | micro | servo guide120 | self-locking
+z:feed-25 | servo | Z servo | brake
+z:plunge | passive | | | screw feed follows the spindle turn
+r:feed-25 | servo | feed spindle-25, feed spindle25 | none
+H-Datum-fixture
+y:lift | servo | Servo rail | none
+z:lift | servo | Brake ram | brake
+H-Finger-jig
+x:hook-1 | micro | return actuator-1 | self-locking
+x:hook1 | micro | return actuator1 | self-locking
+x:shoe-1 | passive | | | opened by the tapered expander as the stem is pulled
+y:pull | micro | servo rail | self-locking
+H-Finishing
+x:Z | servo | X screw stage | none
+y:Z | servo | Servo way-1, Servo way1 | none | ganged pair
+z:Z | micro | Braked plunge | self-locking
+H-Form-press
+y:pick | servo | Servo track | none
+z:die | servo | Brake cylinder | brake
+z:pick | micro | Z drive | self-locking
+r:fold | servo | Brake servo | none
+H-Mill-drill
+x:table | servo | X servo way-1, X servo way1 | none | ganged pair
+x:jaw | micro | Clamp drive | self-locking
+y:saddle | servo | Y servo way-1, Y servo way1 | none | ganged pair
+z:bit | servo | Braked servo Z | brake
+r:bit | servo | Spring draw spindle | none | 5 mm drill in an ER11 collet, new drill 0.23 Nm, trip at 0.35 Nm
+H-Polymer
+x:head | servo | X stage | none
+y:lift | servo | transfer drive-1, transfer drive1 | none | ganged pair
+y:head | servo | Y linear motor-1, Y linear motor1 | none | ganged pair
+z:door | gear | Shutter hoist motor | self-locking | worm gear: stays where it is on power loss
+z:head | servo | Z screw module | brake
+z:lift | micro | braked lift-1, braked lift1 | self-locking | ganged pair, each pushes a wedge that rises 1 for 1
+H-Stock-saw
+x:feed | micro | Index motor | self-locking
+y:jaw | servo | Lock screw-177, Lock screw-234 | brake | ganged pair
+y:tow | servo | Linear motor guide | none
+y:tray | passive | | | towed through the magnetic coupler
+z:spin | servo | Z screw column | brake
+r:spin | servo | Head | none | 80 mm/min feed: 2.3 Nm with a sharp blade, trip at 3.4 Nm
+H-Turning
+x:tool | servo | Feed motor | none
+x:-1 | passive | | | spring-closed chuck, opened by the catch ram with the spindle stopped
+y:-1 | passive | | | same chuck stroke seen after the spindle turns
+z:lift | servo | Guided electric lift | brake
+r:spin | servo | Servo spindle | brake | parting cut 1.25 Nm with a sharp insert, trip at 1.9 Nm
+r:-1 | passive | | | turns with the spindle
+r:1 | passive | | | turns with the spindle
+L-Dispatch-station
+y:scan | servo | Belt servo axis | none
+L-Issue-rack
+x:rack | servo | X motor guide-185, X motor guide-105 | brake | ganged pair
+y:head | servo | Y linear motor guide-350, Y linear motor guide310 | none | ganged pair
+z:head | servo | braked Z track | brake
+L-Lot-gate
+y:scan | servo | Servo linear guide | none
+L-Recovery-bench
+x:Z | servo | X belt axis | none
+y:Z | servo | Y guided belt | none
+z:Z | servo | Braked rack drive | brake
+N01
+x:cart | servo | travel servo | brake
+x:jaw-1 | servo | jaw drive-1 | brake | 120 mm of the stroke is for the narrow 240 mm tray
+x:jaw1 | servo | jaw drive1 | brake | 120 mm of the stroke is for the narrow 240 mm tray
++N01 | servo | transfer belt-1, transfer belt1 | none | one motor straight on the roller of each fork belt
+y:fork | servo | linear motor-1, linear motor1 | brake | ganged pair
+z:lift | servo | braked servo | brake
+N02
+y:bolt | solenoid | Spring return push solenoid | spring return
+N03
+y:cups | servo | beltGuide-1, beltGuide1 | none | ganged pair
+z:cups | servo | brakedZ | brake
+r:cups | passive | | | cup bellows flex during the peel
+N04
+x:head | servo | cross guide | none
+x:camX | micro | X cam box | self-locking
+y:long | servo | encoded belt brake | brake
+y:drive | passive | | | the same belt with the tray released
+y:camY | micro | Y cam box | self-locking
+y:tray | passive | | | carried by the belt
+z:head | micro | probe slide | self-locking
+N05
+x:N05r5 | servo | Feed servo | none | pinion on the rack of the feed ram
+x:stock | servo | linear drive | none
+y:N05r0 | servo | Y servo way | brake
+N06
+x:jaw-1 | micro | Closing slide-1, Closing slide1 | self-locking
+y:boom | servo | Y belt way-1, Y belt way1 | none | ganged pair
+z:jaw-1 | servo | Lift screw-1, Lift screw1 | brake | ganged pair
+r:turn-1 | servo | Braked rotary-1, Braked rotary1 | none
+N07
+x:strip-1 | micro | -1strip slide, 1strip slide | self-locking
+y:jaw-1 | servo | Y servo rail | none
+y:jaw1 | micro | grip beam | self-locking | finger motion
+y:slide | passive | | | half-speed stage of the same rail
+z:ram-1 | servo | -1servo | none
+z:ram1 | servo | 1servo | none
+z:jaw-1 | micro | lift servo-1, lift servo1 | self-locking
+z:cut | servo | shear drive | brake
+r:roll-1 | passive | | | encoder rolls turned by the wire
+r:roll1 | passive | | | encoder rolls turned by the wire
+r:payoff | servo | payoff cartridge | none
+N08
+x:theta | servo | X linear motor | none
+y:draw | servo | draw servo | none
+y:theta | servo | Y linear motor-1, Y linear motor1 | none | ganged pair
+z:theta | micro | Z servo | self-locking
+r:theta | servo | theta drive | none
+N09
+y:slide | servo | Linear motor trackL, Linear motor trackR | brake | ganged pair
+z:gate | servo | Gate servo | brake
+z:lift | servo | Servo wedge liftL, Servo wedge liftR | brake | ganged pair
+N10
+x:jaw-1 | micro | force gripper | self-locking
+x:z-1 | passive | | | side float of the latching magnets
+y:z-1 | servo | servo rail-1, servo rail1 | none | ganged pair
+y:jaw-1 | servo | servo rail0 | none
+z:jaw-1 | servo | nest lift | brake
+z:z-1 | servo | guided lift-1, guided lift1 | brake | ganged pair
+z:ram | micro | braked shoe cylinder | self-locking
+N11
+x:bit | servo | X servo rail | none
+y:tray | servo | powered conveyor-1, powered conveyor1 | none | ganged pair
+z:bit | servo | Z servo guide | brake
+r:bit | servo | torque spindle | none
+N12
+z:L | hand | LWorm, RWorm | self-locking | hand lever through two worm gearboxes on one shaft
+r:drive | hand | | | the lever itself
+N13
+x:stop | micro | Index actuator | self-locking
+y:clamp | hand | Toggle0, Toggle1 | self-locking | small toggle clamps, closed by hand
+x:pick | passive | | | tool carried by the frame gantry
+y:pick | passive | | | tool carried by the frame gantry
+z:pick | passive | | | tool carried by the frame gantry
+N14
+x:head | servo | X motor | brake
+y:head | servo | -408 linear motor, 408 linear motor | brake | ganged pair
+z:head | servo | brake drive | brake
+N15
+x:feed | micro | locking gripper | self-locking | the hooks carry the load, the actuator only slides them under the lips
+y:feed | servo | belt axis | brake
+y:plug | servo | guided cam drive | brake
+z:feed | micro | lift drive | self-locking
+N16
+x:x | servo | X drive L, X drive R | brake | ganged pair
+x:wipe | servo | Wipe drive | none
+y:fork | servo | Y linear motor L, Y linear motor R | none | ganged pair
+y:head | servo | Print rail | none
+z:pins | micro | Backup jack | self-locking
+z:lift | servo | Lift stage L, Lift stage R | brake | ganged pair
+r:turn | micro | Theta table | self-locking
+N17
+x:head | servo | Roof servo guide | brake
+z:outer4 | gear | Outer leaf winch | self-locking | worm gear: stays where it is on power loss
+z:inner4 | gear | Inner leaf winch | self-locking | worm gear: stays where it is on power loss
+z:head | micro | Guided lift | self-locking
+N18
+x:cart | servo | Motor guide-1, Motor guide1 | brake | ganged pair
+z:inner | servo | Lift drive inner | brake
+z:outer | servo | Lift drive outer | brake
+z:down | servo | Cross wedge-1, Cross wedge1 | brake | ganged pair
+z:up | servo | Origin wedge-1, Origin wedge1 | brake | ganged pair
+N19
+x:camkey | passive | | | stroke removed, the key now enters an open slot from above
+y:down | servo | Servo rail-355, Servo rail315 | brake | ganged pair
+z:seal | micro | Cascade 1 0 | self-locking | first of three belt-coupled stages
+z:down | micro | Cascade 0 0 | self-locking | first of two belt-coupled stages
+r:camkey | servo | cam brake servo | none
+r:outerkey | servo | outer brake servo | none
+r:innerkey | servo | inner brake servo | none
+N20
+x:belt-1 | servo | Covered drag belt-1, Covered drag belt1 | none | ganged pair
+y:travel | servo | Belt way-1, Belt way1 | none | ganged pair
+z:blade | micro | Lift slide-1, Lift slide1 | self-locking
+S-Dry-exchange
+x:entry | micro | entry slide | self-locking
+x:exit | micro | exit slide | self-locking
+y:drive | servo | Brake linear motor Y | brake
+S-Reference-witness
+x:index | micro | Linear motor track | self-locking | position from the encoder scale
+S-Service-cassette
+y:lift | servo | DrivePinion | none
+y:plug | servo | PlugDrive | brake
+z:lift | servo | BrakeLift | brake
+S-Utility-witness
+y:slide | servo | Encoder belt axis | brake
+# drives that turn or feed without a recorded motion
++N07 | servo | -1strip indexer, 1strip indexer | none | terminal strip feed
++N07 | servo | drive base | none | wire feed
++N08 | gear | index peel and waste cassette 7 | none | one worm gearmotor winds up the cover film of all eight tapes over slipping rings; the tip itself pulls the tape on
++N17 | servo | Powered belt -86, Powered belt 30 | none | ganged pair
++N18 | servo | Powered track0-1, Powered track01, Powered track1-1, Powered track11, Powered track2-1, Powered track21 | none | roller tracks, one motor a zone
++N18 | servo | Receiver belt-1, Receiver belt1, Pickup belt-1, Pickup belt1 | none | transfer belts
++N09 | oven fan | Heater fan | none | mains oven fan with its impeller on a long shaft, switched by a relay
++E-Winder | servo | Payoff brake | none | holds back the wire reel at a set torque, and holds it still without power
++H-Polymer | servo | dry feed encoder | none | filament feed
++N16 | vendor | Pressure servo | self-locking | squeegee force
++N19 | vendor | Peel and print cassette | none | label printer and peel
++L-Issue-rack | vendor | pressure sensor | none | vacuum pickup check

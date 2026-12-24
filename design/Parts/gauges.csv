@@ -1,0 +1,13 @@
+tool,smallest,largest,places,can_be_off_mm
+"bore gauge set with a ring, Ø17 H6",17,17,72,0.0025
+depth micrometer,11.95,14.2,86,0.004
+dial indicator on the surface plate,,,184,0.005
+feeler gauges,,,42,0.01
+ground rod through both bores,,,1,0.0
+height gauge on the surface plate,0,645,165,0.03
+inner micrometer with three points,6,55,267,0.004
+outside micrometer,2.4,30,234,0.002
+"plug gauge, go and no-go, Ø2.4 H7",2.4,2.4,2,0.0
+"plug gauge, go and no-go, Ø3 H7",3,3,7,0.0
+"plug gauge, go and no-go, Ø4 H7",4,4,39,0.0
+"plug gauge, go and no-go, Ø5 H7",5,5,37,0.0

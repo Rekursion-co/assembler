@@ -1,0 +1,29 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Deck,1 2 3 9 10,MAKE,EN AW-6082-T651,380x520x300,7.2956,"clear anodise 10 um, mask bores",mechanical,283.9,50
+002,Controller0,7,BUY,FR-4 assembly,45x160x4,0.0547,none,computer,10.0,6
+003,Controller1,14,BUY,FR-4 assembly,45x160x4,0.0547,none,computer,10.0,6
+004,Pedestal,24,MAKE,EN AW-6082-T651,80x70x100,1.512,"clear anodise 10 um, mask bores",mechanical,133.9,6
+005,Spring connector,25,BUY,purchased,80x70x8,0.0448,none,mechanical,15.3,0
+006,Seat detector,28,BUY,purchased,30x12x15,0.0054,none,switch,10.0,0
+007,Key-49,26,MAKE,POM-C natural,8x40x20,0.009,none,mechanical,35.0,2
+008,Key41,27,MAKE,POM-C natural,8x40x20,0.009,none,mechanical,35.0,2
+009,Card case,29,MAKE,POM-C natural,80x60x36,0.2436,none,loose tool or test piece,12.8,2
+010,Keeper,30,MAKE,S275JR,70x50x4,0.1099,zinc phosphate and oil,loose tool or test piece,12.8,2
+011,Flux probe,22,BUY,purchased,8x12x16,0.0015,none,analog,10.0,0
+012,Reader,23,BUY,FR-4 assembly,20x25x20,0.019,none,camera_lamp,10.0,2
+013,Switch magnet,21,BUY,purchased,50x40x34,0.068,none,magnet,11.7,0
+014,Offset,20,MAKE,EN AW-6082-T651,50x40x20,0.108,"clear anodise 10 um, mask bores",mechanical,35.0,6
+015,Z truck,19,MAKE,S275JR,50x20x30,0.2355,zinc phosphate and oil,mechanical,110.0,8
+016,Bracket,32,MAKE,EN AW-6082-T651,3x16x20,0.0026,"clear anodise 10 um, mask bores",mechanical,35.0,5
+017,Brake belt axis0,4,BUY,purchased,24x472x30,0.3398,none,axis C-Offline-controls/Y1,277.9,0
+018,Brake belt axis1,11,BUY,purchased,24x472x30,0.3398,none,axis C-Offline-controls/Y1,116.2,0
+019,Braked vertical guide,18,BUY,purchased,50x40x150,0.3,none,axis C-Offline-controls/Z2,110.0,0
+020,Runner0,5,MAKE,S275JR,24x80x12,0.1809,zinc phosphate and oil,mechanical,277.9,6
+021,Runner1,12,MAKE,S275JR,24x80x12,0.1809,zinc phosphate and oil,mechanical,10.0,4
+022,Cross slide,16,MAKE,EN AW-6082-T651,196x80x8,0.3387,"clear anodise 10 um, mask bores",mechanical,185.5,19
+023,Nose,17,MAKE,EN AW-6082-T651,196x50x10,0.2646,"clear anodise 10 um, mask bores",mechanical,110.0,8
+024,Web0,6,MAKE,EN AW-6082-T651,18x260x30,0.3791,"clear anodise 10 um, mask bores",mechanical,110.0,8
+025,Web1,13,MAKE,EN AW-6082-T651,18x260x30,0.3791,"clear anodise 10 um, mask bores",mechanical,110.0,8
+026,Sole plate,B001,MAKE,EN AW-6082-T651,392x532x10,5.6307,"clear anodise 10 um, mask bores",mechanical,283.9,12
+027,Pedestal 26 Key-49,B002,MAKE,EN AW-6082-T651,8x40x100,0.0864,"clear anodise 10 um, mask bores",mechanical,35.0,4
+028,Pedestal 27 Key41,B003,MAKE,EN AW-6082-T651,8x40x100,0.0864,"clear anodise 10 um, mask bores",mechanical,35.0,4

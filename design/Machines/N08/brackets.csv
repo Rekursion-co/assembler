@@ -1,0 +1,42 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J340,unit of X linear motor,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 37x39 mm. Leave it overnight"
+2,glue on the bench,J343,unit of X linear motor,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 15x37 mm. Leave it overnight"
+3,screws of the machine parts,ground plate,column-1185,,,,,see joints.csv and screws.csv
+4,screws of the machine parts,ground plate,column1-215,,,,,see joints.csv and screws.csv
+5,screws of the machine parts,ground plate,column1185,,,,,see joints.csv and screws.csv
+6,screws of the machine parts,Sole plate,ground plate,,,,,see joints.csv and screws.csv
+7,screws of the machine parts,ground plate,runner base1,,,,,see joints.csv and screws.csv
+8,screws of the machine parts,ground plate,runner base-1,,,,,see joints.csv and screws.csv
+9,screw on,J336,carriage of X linear motor,2 x M5x16 with washers 1 mm,4.8,from below,"(911.0, 2328.75, 810.0) (911.0, 2358.75, 810.0)",threads of the bought part
+10,screw on,J336,Z servo,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(970.0, 2324.25, 776.5) (970.0, 2363.25, 776.5) (970.0, 2333.25, 796.5)",
+11,screw on,J337,carriage of draw servo,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the left (towards +x),"(977.75, 2281.2, 512.0) (977.75, 2281.2, 542.0) (977.75, 2311.2, 512.0) (977.75, 2311.2, 542.0)",threads of the bought part
+12,screw on,J337,draw carriage,"2 x M4x12, 1 x M4x16",2.4,from the left (towards +x),"(976.0, 2276.2, 571.0) (976.0, 2307.2, 561.0) (976.0, 2276.2, 561.0)",
+13,screw on,unit of draw servo,J338,2 x M5x10,4.8,from the left (towards +x),"(1022.25, 2196.2, 512.0) (1022.25, 2196.2, 542.0)",threads of the bought part
+14,screw on,unit of draw servo,J339,2 x M5x10,4.8,from the left (towards +x),"(1022.25, 2596.2, 512.0) (1022.25, 2596.2, 542.0)",threads of the bought part
+15,screw on,J339,ground plate,"2 x M4x16, 2 x M4x12",2.4,from above,"(1035.25, 2639.2, 468.0) (1056.25, 2625.2, 468.0) (1056.25, 2639.2, 468.0) (1035.25, 2626.2, 468.0)",
+16,screw on,J340,carriage of Y linear motor-1,2 x M5x16 with washers 1 mm,4.8,from above,"(665.0, 2278.7, 808.6) (695.0, 2278.7, 808.6)",threads of the bought part
+17,screw on,unit of Y linear motor-1,J341,"1 x M5x12, 1 x M5x10",4.8,from above,"(665.0, 2126.2, 764.1) (695.0, 2126.2, 764.1)",threads of the bought part
+18,screw on,J341,column-1-215,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(650.0, 2134.25, 750.6) (650.0, 2150.25, 730.6) (650.0, 2133.25, 730.6)",
+19,screw on,unit of Y linear motor-1,J342,2 x M5x12,4.8,from above,"(665.0, 2226.2, 764.1) (695.0, 2226.2, 764.1)",threads of the bought part
+20,screw on,J341,J342,2 x M3x12,1.0,from the front (towards +y),"(655.9, 2165.2, 760.0) (703.9, 2165.2, 760.0)",
+21,screw on,J343,carriage of Y linear motor1,2 x M5x16 with washers 1 mm,4.8,from above,"(1405.0, 2278.7, 808.6) (1435.0, 2278.7, 808.6)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+22,screw on,unit of Y linear motor1,J344,"1 x M5x12, 1 x M5x10",4.8,from above,"(1405.0, 2126.2, 764.1) (1435.0, 2126.2, 764.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+23,screw on,J344,column1-215,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(1390.0, 2134.25, 750.6) (1390.0, 2150.25, 730.6) (1390.0, 2133.25, 730.6)",
+24,screw on,unit of Y linear motor1,J345,2 x M5x12,4.8,from above,"(1405.0, 2226.2, 764.1) (1435.0, 2226.2, 764.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N08/Y3"
+25,fix the first rail,Y linear motor1,Y linear motor-1,,,,,pair N08/Y3: only Y linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+26,run the travel,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: drives without power, a lift held from below. Y linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor1 finds its own place"
+27,tighten the second rail,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: stop the driven part at each screw place of Y linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+28,shim,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor-1"
+29,glue,Y linear motor1,Y linear motor-1,,,,,"pair N08/Y3: last of all: a bead of toughened epoxy along the edges of Y linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+30,screw on,J344,J345,2 x M3x12,1.0,from the front (towards +y),"(1395.9, 2165.2, 760.0) (1443.9, 2165.2, 760.0)",
+31,screws of the machine parts,Sole plate,Land 16 skid-1,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,Sole plate,Land 19 skid1,,,,,see joints.csv and screws.csv
+33,screws of the machine parts,Sole plate,Land 18 brace-1,,,,,see joints.csv and screws.csv
+34,screws of the machine parts,Sole plate,Land 21 brace1,,,,,see joints.csv and screws.csv
+35,screws of the machine parts,ground plate,feeder shelf,,,,,see joints.csv and screws.csv
+36,screws of the machine parts,ground plate,reel rack,,,,,see joints.csv and screws.csv
+37,screws of the machine parts,draw carriage,cantilever,,,,,see joints.csv and screws.csv
+38,screws of the machine parts,reel rack,feeder shelf,,,,,see joints.csv and screws.csv
+39,screws of the machine parts,ground plate,uplook mount,,,,,see joints.csv and screws.csv
+40,screws of the machine parts,runner base1,slide1,,,,,see joints.csv and screws.csv
+41,screws of the machine parts,runner base-1,slide-1,,,,,see joints.csv and screws.csv

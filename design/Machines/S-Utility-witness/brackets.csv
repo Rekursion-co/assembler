@@ -1,0 +1,18 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,Belt dog,Bridge,4 x M4x16,2.4,from below,"(989.0, 2322.5, 585.0) (1011.0, 2284.5, 585.0) (996.0, 2284.5, 585.0) (1004.0, 2322.5, 585.0)",
+2,screws of the machine parts,Sole plate,Footplate,,,,,see joints.csv and screws.csv
+3,screws of the machine parts,Footplate,Riser 45,,,,,see joints.csv and screws.csv
+4,screws of the machine parts,Footplate,Riser -61,,,,,see joints.csv and screws.csv
+5,screw on,J495,carriage of Encoder belt axis,4 x M5x16 with washers 1 mm,4.8,from the right (towards -x),"(1020.5, 2302.5, 524.0) (1020.5, 2302.5, 554.0) (1020.5, 2332.5, 524.0) (1020.5, 2332.5, 554.0)",threads of the bought part
+6,screw on,J495,Bridge,2 x M5x20,4.8,from below,"(1034.0, 2307.0, 585.0) (1037.0, 2328.0, 585.0)",
+7,screw on,unit of Encoder belt axis,J496,2 x M5x10,4.8,from the right (towards -x),"(976.0, 2227.5, 524.0) (976.0, 2227.5, 554.0)",threads of the bought part
+8,screw on,J496,Riser -61,2 x M5x20,4.8,from the front (towards +y),"(945.5, 2172.5, 529.5) (950.5, 2172.5, 542.5)",
+9,screw on,unit of Encoder belt axis,J497,2 x M5x10,4.8,from the right (towards -x),"(976.0, 2327.5, 524.0) (976.0, 2327.5, 554.0)",threads of the bought part
+10,screw on,Riser -61,J497,4 x M5x16,4.8,from the left (towards +x),"(955.0, 2339.0, 519.5) (955.0, 2378.0, 550.5) (955.0, 2339.0, 550.5) (955.0, 2378.0, 519.5)",
+11,screws of the machine parts,Sole plate,Land 24 F240 clamped reference U01,,,,,see joints.csv and screws.csv
+12,screws of the machine parts,Footplate,Telemetry manifold,,,,,see joints.csv and screws.csv
+13,screws of the machine parts,Bridge,Reader,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Riser 45,Guide 45,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,Riser -61,Guide -61,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Truck 45,Bridge,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Truck -61,Bridge,,,,,see joints.csv and screws.csv

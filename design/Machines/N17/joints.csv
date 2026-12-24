@@ -1,0 +1,37 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N17-B001-1,024,001,B001,1,Sole plate,Pan,screw,M5x12,22,countersunk,,5.5,3834,183.596,1018.0,12.43,
+N17-E002,002,003,5,6,Scale,Powered belt -86,plain slide,,0,,,,,127.58,637.9,9,"joint of Scale, drawn in Units/"
+N17-E026,001,022,1,3,Pan,Guard 120,contact land,,0,,,,,104.959,524.8,,
+N17-E031,025,021,4a,2,Roof body 1,Guard -125,contact land,,0,,,,,94.251,471.3,,
+N17-E012,001,021,1,2,Pan,Guard -125,contact land,,0,,,,,89.166,445.8,,
+N17-L3-4,025,022,4b,3,Roof body 2,Guard 120,contact land,,0,,,,,77.391,387.0,,
+N17-E032,025,023,4b,11,Roof body 2,Roof servo guide,plain slide,,0,,,,,64.829,424.1,9,"joint of Roof servo guide, drawn in Units/"
+N17-E001,001,002,1,5,Pan,Scale,plain slide,,0,,,,,62.79,313.9,9,"joint of Scale, drawn in Units/"
+N17-L1-23,001,005,1,23,Pan,outer cable guide -120,plain slide,,0,,,,,13.566,67.8,9,"joint of outer cable guide -120, drawn in Units/"
+N17-L1-30,001,006,1,30,Pan,inner cable guide -120,plain slide,,0,,,,,13.474,67.4,9,"joint of inner cable guide -120, drawn in Units/"
+N17-L24-4,025,019,4b,24,Roof body 2,outer cable guide 111,plain slide,,0,,,,,12.144,60.7,9,"joint of outer cable guide 111, drawn in Units/"
+N17-L31-4,025,020,4b,31,Roof body 2,inner cable guide 111,plain slide,,0,,,,,12.051,60.3,9,"joint of inner cable guide 111, drawn in Units/"
+N17-L30-4,025,006,4a,30,Roof body 1,inner cable guide -120,plain slide,,0,,,,,9.37,46.8,9,"joint of inner cable guide -120, drawn in Units/"
+N17-L23-4,025,005,4a,23,Roof body 1,outer cable guide -120,plain slide,,0,,,,,9.273,46.4,9,"joint of outer cable guide -120, drawn in Units/"
+N17-E027,020,022,31,3,inner cable guide 111,Guard 120,plain slide,,0,,,,,8.844,44.2,9,"joint of inner cable guide 111, drawn in Units/"
+N17-E028,019,022,24,3,outer cable guide 111,Guard 120,plain slide,,0,,,,,8.838,44.2,9,"joint of outer cable guide 111, drawn in Units/"
+N17-E003,002,004,5,7,Scale,Powered belt 30,plain slide,,0,,,,,8.628,43.1,9,"joint of Scale, drawn in Units/"
+N17-E014,005,021,23,2,outer cable guide -120,Guard -125,plain slide,,0,,,,,8.086,40.4,9,"joint of outer cable guide -120, drawn in Units/"
+N17-E013,006,021,30,2,inner cable guide -120,Guard -125,plain slide,,0,,,,,8.08,40.4,9,"joint of inner cable guide -120, drawn in Units/"
+N17-L1-31,001,020,1,31,Pan,inner cable guide 111,plain slide,,0,,,,,7.934,39.7,9,"joint of inner cable guide 111, drawn in Units/"
+N17-L1-24,001,019,1,24,Pan,outer cable guide 111,plain slide,,0,,,,,7.857,39.3,9,"joint of outer cable guide 111, drawn in Units/"
+N17-E006,010,014,18,17,Cup -720 -48,Vacuum manifold,plain slide,,0,,,,,6.597,58.0,9,no screw goes through this part: glued
+N17-E009,013,014,21,17,Cup -580 48,Vacuum manifold,plain slide,,0,,,,,1.446,35.0,9,no screw goes through this part: glued
+N17-E008,012,014,20,17,Cup -580 -48,Vacuum manifold,plain slide,,0,,,,,1.267,35.0,9,no screw goes through this part: glued
+N17-E007,011,014,19,17,Cup -720 48,Vacuum manifold,plain slide,,0,,,,,0.845,35.0,9,no screw goes through this part: glued
+N17-E010,014,015,17,16,Vacuum manifold,Short slide ram,screw,M4x8,2,counterbore,,2.8,2371,0.709,10.0,71.12,
+N17-E029,018,022,10,3,Seal reader,Guard 120,screw,M4x10,2,pan head,,2.8,593,0.171,10.0,80.0,
+N17-E035,026,017,13a,14,Synchronous extension body 1,Guided lift,screw,M4x8,2,vendor flange,,2.8,2371,0.108,35.0,20.32,
+N17-E015,007,021,8,2,Beam -120,Guard -125,screw,M4x10,1,pan head,,2.8,593,0.015,10.0,40.0,
+N17-E030,008,022,9,3,Beam 106,Guard 120,screw,M4x10,1,pan head,,2.8,593,0.015,10.0,40.0,
+N17-A1-Roof_body_1,027,025,A1,4a,Outer leaf winch,Roof body 1,screw,M4x10,6,countersunk,,2.8,2199,0.0,110.0,17.99,
+N17-A2-Roof_body_1,028,025,A2,4a,Inner leaf winch,Roof body 1,screw,M4x10,6,countersunk,,2.8,2199,0.0,110.0,17.99,
+N17-L15-14,016,017,15,14,Intermediate lift shoe,Guided lift,screw,M2.5x8,2,vendor flange,,0.7,915,0.0,35.0,7.85,
+N17-E034,023,026,12aa,13b,Driven intermediate slide body 1 body 1,Synchronous extension body 2,plain slide,,0,,,,,47.461,237.3,9,"joint of Driven intermediate slide body 1 body 1, drawn in Units/"
+free-0,003,009,6,22,Powered belt -86,Locked F240,work rests here,,,,,,,,,,
+free-1,009,010,22,18,Locked F240,Cup -720 -48,work rests here,,,,,,,,,,

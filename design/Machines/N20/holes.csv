@@ -1,0 +1,101 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,N20-B001-9,9,Tray mount-1,815.0,2183.5,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,N20-B001-19,19,Tray mount1,1185.0,2183.5,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+003,N20-E005,30,Elevator foot,985.0,2184.3,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+003,N20-E005,30,Elevator foot,1015.0,2184.3,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+003,N20-B001-30,30,Elevator foot,983.0,2151.0,460.0,z,1,3.3,8.3,tapped,4,,0,0,6.3
+003,N20-B001-30,30,Elevator foot,1017.0,2193.0,460.0,z,1,3.3,8.3,tapped,4,,0,0,6.3
+004,N20-A1-Scoop,32,Scoop,985.0,2166.0,477.0,y,1,3.3,10.0,tapped,4,,0,0,8.0
+004,N20-A1-Scoop,32,Scoop,1015.0,2166.0,489.0,y,1,3.3,10.0,tapped,4,,0,0,8.0
+004,N20-E005,32,Scoop,985.0,2184.3,494.0,z,-1,4.5,22.0,clearance,4,counterbore,8.0,10.0,0
+004,N20-E005,32,Scoop,1015.0,2184.3,494.0,z,-1,4.5,22.0,clearance,4,counterbore,8.0,10.0,0
+004,N20-E004,32,Scoop,991.225,2195.0,478.725,y,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+004,N20-E004,32,Scoop,1008.775,2195.0,487.275,y,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+003,N20-E004,29,Rear curb,991.225,2197.0,478.725,y,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+003,N20-E004,29,Rear curb,1008.775,2197.0,487.275,y,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+007,N20-A1-Front_curb,28,Front curb,980.45,2124.0,484.725,y,1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+007,N20-A1-Front_curb,28,Front curb,980.45,2124.0,505.275,y,1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+007,N20-A1-Front_curb,28,Front curb,1019.55,2124.0,484.725,y,1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+007,N20-A1-Front_curb,28,Front curb,1019.55,2124.0,505.275,y,1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+009,N20-B014-26,26,Fall1,977.2,2202.5,526.0,z,-1,2.4,2.0,clearance,2,countersunk,4,1.24,0
+009,N20-B014-26,26,Fall1,1022.8,2202.5,526.0,z,-1,2.4,2.0,clearance,2,countersunk,4,1.24,0
+010,N20-B015-25,25,Fall0,977.2,2207.5,532.0,z,-1,2.4,2.0,clearance,2,countersunk,4,1.24,0
+010,N20-B015-25,25,Fall0,1022.8,2207.5,532.0,z,-1,2.4,2.0,clearance,2,countersunk,4,1.24,0
+011,N20-E022,10,Apron bracket-1,840.0,2253.45,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+011,N20-E022,10,Apron bracket-1,840.0,2278.55,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+012,N20-E023,20,Apron bracket1,1160.0,2253.45,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+012,N20-E023,20,Apron bracket1,1160.0,2278.55,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+013,N20-E022,24,Bridge,840.0,2253.45,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,N20-E022,24,Bridge,840.0,2278.55,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,N20-E023,24,Bridge,1160.0,2253.45,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,N20-E023,24,Bridge,1160.0,2278.55,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,N20-B009-24,24,Bridge,1066.2,2226.45,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,N20-B009-24,24,Bridge,1109.3,2269.55,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,N20-B008-24,24,Bridge,890.7,2226.45,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,N20-B008-24,24,Bridge,933.8,2269.55,538.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+020,N20-SL05,21,Crossbar,782.0,2219.0,565.0,z,-1,3.4,4.0,clearance,3,countersunk,6,0,0
+020,N20-SL06,21,Crossbar,804.0,2219.0,565.0,z,-1,3.4,4.0,clearance,3,countersunk,6,0,0
+020,N20-SL11,21,Crossbar,1218.0,2219.0,565.0,z,-1,3.4,4.0,clearance,3,countersunk,6,0,0
+020,N20-SL12,21,Crossbar,1196.0,2219.0,565.0,z,-1,3.4,4.0,clearance,3,countersunk,6,0,0
+023,N20-B001-B008,B001,Sole plate,893.25,2238.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B008,B001,Sole plate,893.25,2257.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B008,B001,Sole plate,931.25,2238.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B008,B001,Sole plate,931.25,2257.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B009,B001,Sole plate,1068.75,2238.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B009,B001,Sole plate,1068.75,2257.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B009,B001,Sole plate,1106.75,2238.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B009,B001,Sole plate,1106.75,2257.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,N20-B001-B015,B001,Sole plate,977.45,2207.5,450.0,z,1,2.9,10.0,clearance,2.5,counterbore,5.0,2.8,0
+023,N20-B001-B015,B001,Sole plate,1022.55,2207.5,450.0,z,1,2.9,10.0,clearance,2.5,counterbore,5.0,2.8,0
+023,N20-B001-B014,B001,Sole plate,977.45,2202.5,450.0,z,1,2.9,10.0,clearance,2.5,counterbore,5.0,2.8,0
+023,N20-B001-B014,B001,Sole plate,1022.55,2202.5,450.0,z,1,2.9,10.0,clearance,2.5,counterbore,5.0,2.8,0
+023,N20-B001-30,B001,Sole plate,983.0,2151.0,450.0,z,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+023,N20-B001-30,B001,Sole plate,1017.0,2193.0,450.0,z,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+023,N20-B001-19,B001,Sole plate,1185.0,2183.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+023,N20-B001-9,B001,Sole plate,815.0,2183.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+023,N20-B001-B006,B001,Sole plate,855.0,2125.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+023,N20-B001-B006,B001,Sole plate,893.0,2125.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+023,N20-B001-B007,B001,Sole plate,1107.0,2125.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+023,N20-B001-B007,B001,Sole plate,1145.0,2125.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+023,N20-SL01,B001,Sole plate,744.0,2200.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL02,B001,Sole plate,744.0,2310.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL03,B001,Sole plate,744.0,2420.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL04,B001,Sole plate,744.0,2530.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL07,B001,Sole plate,1256.0,2200.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL08,B001,Sole plate,1256.0,2310.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL09,B001,Sole plate,1256.0,2420.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL10,B001,Sole plate,1256.0,2530.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL13,B001,Sole plate,848.0,2176.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL14,B001,Sole plate,925.0,2176.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL15,B001,Sole plate,1075.0,2176.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+023,N20-SL16,B001,Sole plate,1152.0,2176.0,460.0,z,-1,5.5,10.0,clearance,5,countersunk,10,0,0
+028,N20-B001-B006,B006,Land 28 Front curb,855.0,2125.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+028,N20-B001-B006,B006,Land 28 Front curb,893.0,2125.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+029,N20-B001-B007,B007,Land 28 Front curb,1107.0,2125.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+029,N20-B001-B007,B007,Land 28 Front curb,1145.0,2125.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+030,N20-B008-24,B008,Land 24 Bridge,890.7,2226.45,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+030,N20-B008-24,B008,Land 24 Bridge,933.8,2269.55,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+030,N20-B001-B008,B008,Land 24 Bridge,893.25,2238.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+030,N20-B001-B008,B008,Land 24 Bridge,893.25,2257.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+030,N20-B001-B008,B008,Land 24 Bridge,931.25,2238.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+030,N20-B001-B008,B008,Land 24 Bridge,931.25,2257.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+031,N20-B009-24,B009,Land 24 Bridge,1066.2,2226.45,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+031,N20-B009-24,B009,Land 24 Bridge,1109.3,2269.55,536.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+031,N20-B001-B009,B009,Land 24 Bridge,1068.75,2238.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+031,N20-B001-B009,B009,Land 24 Bridge,1068.75,2257.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+031,N20-B001-B009,B009,Land 24 Bridge,1106.75,2238.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+031,N20-B001-B009,B009,Land 24 Bridge,1106.75,2257.5,536.0,z,-1,4.5,76.0,clearance,4,counterbore,8.0,64.0,0
+008,N20-B014-26,B014,Land 26 Fall1,977.2,2202.5,524.0,z,-1,1.6,4.0,tapped,2,,0,0,3.0
+008,N20-B014-26,B014,Land 26 Fall1,1022.8,2202.5,524.0,z,-1,1.6,4.0,tapped,2,,0,0,3.0
+008,N20-B001-B014,B014,Land 26 Fall1,977.45,2202.5,460.0,z,1,2.05,6.05,tapped,2.5,,0,0,4.8
+008,N20-B001-B014,B014,Land 26 Fall1,1022.55,2202.5,460.0,z,1,2.05,6.05,tapped,2.5,,0,0,4.8
+032,N20-B015-25,B015,Land 25 Fall0,977.2,2207.5,530.0,z,-1,1.6,4.0,tapped,2,,0,0,3.0
+032,N20-B015-25,B015,Land 25 Fall0,1022.8,2207.5,530.0,z,-1,1.6,4.0,tapped,2,,0,0,3.0
+032,N20-B001-B015,B015,Land 25 Fall0,977.45,2207.5,460.0,z,1,2.05,6.05,tapped,2.5,,0,0,4.8
+032,N20-B001-B015,B015,Land 25 Fall0,1022.55,2207.5,460.0,z,1,2.05,6.05,tapped,2.5,,0,0,4.8
+033,N20-A1-Front_curb,A1,Suction pipe,980.45,2126.0,484.725,y,1,2.05,7.25,tapped,2.5,,0,0,6.0
+033,N20-A1-Front_curb,A1,Suction pipe,980.45,2126.0,505.275,y,1,2.05,7.25,tapped,2.5,,0,0,6.0
+033,N20-A1-Front_curb,A1,Suction pipe,1019.55,2126.0,484.725,y,1,2.05,7.25,tapped,2.5,,0,0,6.0
+033,N20-A1-Front_curb,A1,Suction pipe,1019.55,2126.0,505.275,y,1,2.05,7.25,tapped,2.5,,0,0,6.0
+033,N20-A1-Scoop,A1,Suction pipe,985.0,2126.0,477.0,y,1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0
+033,N20-A1-Scoop,A1,Suction pipe,1015.0,2126.0,489.0,y,1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0

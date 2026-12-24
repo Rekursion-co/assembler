@@ -1,0 +1,27 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1 2 29,MAKE,EN AW-6082-T651,700x510x250,13.3086,"clear anodise 10 um, mask bores",mechanical,792.9,44
+002,Linear motor guide,4 7,BUY,purchased,42x470x106,2.0807,none,axis H-Stock-saw/Y3,428.3,0
+003,Way160,3,MAKE,EN AW-6082-T651,42x260x106,3.1253,"clear anodise 10 um, mask bores",mechanical,683.8,8
+004,Cassette,8,MAKE,EN AW-6082-T651,478x150x14,2.7103,"clear anodise 10 um, mask bores",mechanical,614.0,23
+005,Tow beam,5,MAKE,S275JR,30x320x22,1.6579,zinc phosphate and oil,mechanical,176.4,6
+006,EPM coupler,6,BUY,purchased,50x20x22,0.022,none,magnet,98.6,0
+007,Strike,9,MAKE,S275JR,50x8x10,0.0314,zinc phosphate and oil,mechanical,98.6,2
+008,Insert-234,10,MAKE,POM-C natural,49x38x14,0.0368,none,mechanical,98.6,8
+009,Insert-177,14,MAKE,POM-C natural,397x38x14,0.2978,none,mechanical,375.9,15
+010,Jaw-234,13,MAKE,S275JR,20x5x18,0.0141,zinc phosphate and oil,mechanical,98.6,1
+011,Jaw-177,17,MAKE,S275JR,20x5x18,0.0141,zinc phosphate and oil,mechanical,98.6,1
+012,Fence-234,11,MAKE,S275JR,49x8x19,0.0585,zinc phosphate and oil,mechanical,98.6,4
+013,Fence-177,15,MAKE,S275JR,397x8x19,0.4737,zinc phosphate and oil,mechanical,364.5,11
+014,Lock screw-234,12,BUY,purchased,20x43x34,0.0292,none,axis H-Stock-saw/Y2,98.6,0
+015,Lock screw-177,16,BUY,purchased,20x43x34,0.0292,none,axis H-Stock-saw/Y2,98.6,0
+016,Blank,22,MAKE,EN AW-6082-T651,400x20x20,0.432,"clear anodise 10 um, mask bores",loose tool or test piece,0,0
+017,Tail,23,MAKE,EN AW-6082-T651,38x20x20,0.041,"clear anodise 10 um, mask bores",loose tool or test piece,0,0
+018,Index bracket,19,MAKE,S275JR,20x19x34,0.1014,zinc phosphate and oil,mechanical,98.6,2
+019,Index finger,21,MAKE,S275JR,6x18x20,0.017,zinc phosphate and oil,mechanical,98.6,2
+020,Encoded stop,18,BUY,purchased,15x29x38,0.0165,none,switch,10.0,0
+021,Index motor,20,BUY,purchased,20x78x14,0.0218,none,axis H-Stock-saw/X1,98.6,2
+022,Lot and length camera,30,BUY,purchased,87x28x24,0.0585,none,camera,10.0,0
+023,Arbor (drawn in Units/),26,UNIT,"C45 ground, h6",51x20x20,0.1258,,mechanical,134.7,0
+024,Head,25 24,BUY,purchased,137x70x350,5.3025,none,axis H-Stock-saw/R6,456.7,0
+025,Slitting blade,27,BUY,saw blade,2x140x140,0.2417,none,mechanical,98.6,0
+026,Sole plate,B001,MAKE,EN AW-6082-T651,712x602x10,11.5728,"clear anodise 10 um, mask bores",mechanical,792.9,18

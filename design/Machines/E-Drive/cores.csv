@@ -1,0 +1,21 @@
+wire,device,core,colour,device_terminal,rail_terminal,use
+W003,Seat sensor,1,brown,+,24L+,supply
+W003,Seat sensor,2,blue,-,0V,supply
+W003,Seat sensor,3,black,out,M2:DI1,signal
+W004,Park sensor,1,brown,+,24L+,supply
+W004,Park sensor,2,blue,-,0V,supply
+W004,Park sensor,3,black,out,M2:DI2,signal
+W005,Index head,1,brown,+,24L+,supply
+W005,Index head,2,blue,-,0V,supply
+W005,Index head,3,black,out,M2:DI3,signal
+rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
+rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
+rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
+rail,on the rail,4,white-blue,X1:4,0V,"zero of the loads, joined here and nowhere else on this rail"
+rail,on the rail,5,green-yellow,X:PE,mounting rail,"earth, 2.5 mm2, end clamp with earth foot"
+rail,on the rail,6,blue,24L+,M2:+,supply of the module
+rail,on the rail,7,white-blue,0V,M2:-,supply of the module
+rail,on the rail,8,white,X:A,M2:A,"RS485, twisted pair from module to module"
+rail,on the rail,9,brown,X:B,M2:B,"RS485, twisted pair from module to module"
+rail,on the rail,10,white-blue,0V,M2:COM,"common of the inputs, so that 24 V counts as on"
+rail,on the rail,11,white-blue,0V,M2:GND,zero of the outputs

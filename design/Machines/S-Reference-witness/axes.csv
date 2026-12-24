@@ -1,0 +1,2 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+S-Reference-witness,S-Reference-witness/X1,x,index,servo,Linear motor track,1,60.0,mm,3.36,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1622,0.019,0.029,13.6,10.9,1.5,1.2,0.08,0.1,15.1,,"step motor and rail: too much weight off centre, or too exact, for a small actuator"

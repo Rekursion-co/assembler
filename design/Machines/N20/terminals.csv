@@ -1,0 +1,11 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,DIO8,1,exhaust watch
+2,DIO8,9,Raking light-1
+2,DIO8,10,Raking light1
+3,AO8,1,N20/Z3a Lift slide-1 setpoint
+3,AO8,2,N20/Z3b Lift slide1 setpoint
+4,AI8,1,N20/Z3a Lift slide-1 position
+4,AI8,2,N20/Z3b Lift slide1 position

@@ -1,0 +1,41 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,sole,1 2 4 6 8,MAKE,EN AW-6082-T651,400x560x375,9.1385,"clear anodise 10 um, mask bores",mechanical,494.3,28
+002,leak tape,23,BUY,purchased,150x45x2,0.0135,none,switch,35.0,0
+003,load button,19,BUY,purchased,90x90x92,0.7452,none,analog3,236.3,0
+004,scale,20,MAKE,EN AW-6082-T651,194x150x18,1.4143,"clear anodise 10 um, mask bores",mechanical,114.7,2
+005,feed hose,35,MAKE,NBR 70 Shore A,10x161x10,0.0152,none,mechanical,10.0,0
+006,return hose,43,MAKE,NBR 70 Shore A,10x161x10,0.0152,none,mechanical,10.0,0
+007,feed flexible tail,32,MAKE,NBR 70 Shore A,10x80.5x10,0.0076,none,mechanical,10.0,0
+008,return flexible tail,40,MAKE,NBR 70 Shore A,10x80.5x10,0.0076,none,mechanical,10.0,0
+009,feedsocket,31,BUY,purchased,18x9x18,0.0023,none,mechanical,35.0,0
+010,feedseal,30,BUY,purchased,18x9x18,0.0023,none,loose tool or test piece,10.0,0
+011,follower,25,MAKE,S275JR,20x4.5x20,0.0141,zinc phosphate and oil,mechanical,36.6,3
+012,seat prox,27,BUY,purchased,10x18x20,0.0036,none,switch,35.0,0
+013,feed pressure,34,BUY,purchased,20x32x20,0.0101,none,analog,35.0,0
+014,return pressure,42,BUY,purchased,20x32x20,0.0101,none,analog,35.0,0
+015,returnsocket,39,BUY,purchased,24x9x24,0.0041,none,mechanical,35.0,0
+016,returnseal,38,BUY,purchased,24x9x24,0.0041,none,loose tool or test piece,10.0,0
+017,feed NC valve,33,BUY,purchased,28x48x180,0.2419,none,valve,110.0,0
+018,return NC valve,41,BUY,purchased,28x48x180,0.2419,none,valve,110.0,0
+019,floating plate,26,MAKE,EN AW-6082-T651,130x20x50,0.351,"clear anodise 10 um, mask bores",mechanical,35.0,3
+020,guided cam drive,24,BUY,purchased,30x90x190,0.513,none,axis N15/Y3,123.4,0
+021,sealed twin pouch,21,MAKE,POM-C natural,164x145x100,3.353,none,loose tool or test piece,38.8,11
+022,feed hook,29,MAKE,S275JR,12x38x12,0.043,zinc phosphate and oil,mechanical,247.7,2
+023,return hook,37,MAKE,S275JR,12x38x12,0.043,zinc phosphate and oil,mechanical,35.0,2
+024,lifting rim,22,MAKE,S275JR,190x145x10,2.1627,zinc phosphate and oil,loose tool or test piece,38.8,9
+025,feed jaw,28,MAKE,S275JR,14x38x27,0.1128,zinc phosphate and oil,mechanical,247.7,4
+026,return jaw,36,MAKE,S275JR,14x38x27,0.1128,zinc phosphate and oil,mechanical,35.0,4
+027,locking gripper,18,BUY,purchased,258x50x20,0.258,none,axis N15/X1,231.9,5
+028,lift ram,17,MAKE,S275JR,30x30x20,0.1413,zinc phosphate and oil,mechanical,35.0,4
+029,guide-1,15,MAKE,S275JR,20x80x52.5,0.6594,zinc phosphate and oil,mechanical,110.0,6
+030,guide1,16,MAKE,S275JR,20x70x24,0.2638,zinc phosphate and oil,mechanical,110.0,2
+031,lift drive,14,BUY,purchased,70x70x14,0.0686,none,axis N15/Z4,35.0,0
+032,box boom,13,MAKE,EN AW-6082-T651,56x310x30,1.4062,"clear anodise 10 um, mask bores",mechanical,199.3,16
+033,guided truck,12,MAKE,S275JR,104x121.5x16,1.5871,zinc phosphate and oil,mechanical,206.9,14
+034,belt axis,10,BUY,purchased,80x535x30,1.284,none,axis N15/Y2,221.3,0
+035,"lintel(-1, -260)",3,MAKE,EN AW-6082-T651,175x28x18,0.2381,"clear anodise 10 um, mask bores",mechanical,192.7,7
+036,"lintel(-1, 185)",5,MAKE,EN AW-6082-T651,175x28x18,0.2381,"clear anodise 10 um, mask bores",mechanical,221.3,4
+037,"lintel(1, -260)",7,MAKE,EN AW-6082-T651,175x28x18,0.2381,"clear anodise 10 um, mask bores",mechanical,192.7,4
+038,"lintel(1, 185)",9,MAKE,EN AW-6082-T651,175x28x18,0.2381,"clear anodise 10 um, mask bores",mechanical,221.3,4
+039,Sole plate,B001,MAKE,EN AW-6082-T651,412x609x10,6.7745,"clear anodise 10 um, mask bores",mechanical,494.3,12
+S01,Spacer N15-L17-14,,MAKE,aluminium,30x30x10,0,none,spacer,,match drill

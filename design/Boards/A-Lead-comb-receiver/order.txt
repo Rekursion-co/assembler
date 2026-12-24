@@ -1,0 +1,2 @@
+A-Lead-comb-receiver: 270 x 44 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 1 fitted, order 5.
+Glue to a 4.4 mm glass-epoxy plate to make the 6 mm card. Each terminal lies on a force pad and a sense pad, so the test leads drop out of the reading. Solder the four leads from below.

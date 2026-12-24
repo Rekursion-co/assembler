@@ -1,0 +1,97 @@
+station,module,needs,parts,supplied,part_kg,final_trip,trial,state
+Site,Site,,0,0,0.0,0,external resource witness,HOLD
+Independent-gauges,Independent-gauges,Site,0,0,0.0,0,external resource witness,HOLD
+External-holder,External-holder,Site,0,0,0.0,0,external resource witness,HOLD
+Ledger,Ledger,Site,0,0,0.0,0,external resource witness,HOLD
+Commercial-source,Commercial-source,Site,0,0,0.0,0,external resource witness,HOLD
+Local-frames,Local-frames,External-holder Independent-gauges Site,0,0,0.0,0,external resource witness,HOLD
+Offline-controls,Offline-controls,Commercial-source Ledger,0,0,0.0,0,external resource witness,HOLD
+Bench,Bench,Ledger Local-frames,86,55,7.819,2,independent L resets and external reference,HOLD
+L-Lot-gate,L-Lot-gate,Bench Local-frames Offline-controls,28,17,6.795,16,duplicate serial and interrupted transfer,HOLD
+N12,N12,Bench Local-frames Offline-controls,39,17,70.011,18,retrieve inert stranded load while main lift disabled,HOLD
+S-Reference-witness,S-Reference-witness,Bench Local-frames Offline-controls,35,24,16.938,17,loss of utility and independent inhibit,HOLD
+S-Utility-witness,S-Utility-witness,Bench Local-frames Offline-controls,34,18,13.626,16,loss of utility and independent inhibit,HOLD
+L-Issue-rack,L-Issue-rack,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,36,14,23.697,17,duplicate serial and interrupted transfer,HOLD
+L-Recovery-bench,L-Recovery-bench,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,38,12,25.881,17,duplicate serial and interrupted transfer,HOLD
+N02-10,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-11,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-12,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-15,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-16,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-17,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-18,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-21,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-22,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-23,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-24,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-27,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-28,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-29,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-3,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-30,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-33,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-34,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-35,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-36,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-39,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-4,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-40,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-41,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-42,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-45,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-46,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-47,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-48,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-5,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-6,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N02-9,N02,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,40,15,4.285,7,"positive capture, misalignment and jam challenge before lift arrives",HOLD
+N05,N05,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,51,12,15.557,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N06,N06,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,38,15,16.241,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N07,N07,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,52,30,29.424,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N08,N08,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,62,32,44.384,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N09,N09,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,43,27,24.817,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N10,N10,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,63,20,19.826,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N16,N16,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,43,23,46.674,16,"dry motion, interrupted cycle and observed recovery",HOLD
+N20,N20,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,52,18,4.164,18,"dry motion, interrupted cycle and observed recovery",HOLD
+S-Dry-exchange,S-Dry-exchange,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,39,10,19.813,16,loss of utility and independent inhibit,HOLD
+S-Service-cassette,S-Service-cassette,L-Lot-gate Local-frames N12 Offline-controls S-Reference-witness S-Utility-witness,44,27,28.572,17,loss of utility and independent inhibit,HOLD
+N01,N01,L-Lot-gate Local-frames N02-10 N02-11 N02-12 N02-15 N02-16 N02-17 N02-18 N02-21 N02-22 N02-23 N02-24 N02-27 N02-28 N02-29 N02-3 N02-30 N02-33 N02-34 N02-35 N02-36 N02-39 N02-4 N02-40 N02-41 N02-42 N02-45 N02-46 N02-47 N02-48 N02-5 N02-6 N02-9 N12 Offline-controls S-Reference-witness S-Utility-witness,72,40,216.874,18,"independent props, empty then representative load and stranded release",HOLD
+N03,N03,L-Lot-gate Local-frames N01 N12 Offline-controls S-Reference-witness S-Utility-witness,35,8,27.715,18,"dry motion, interrupted cycle and observed recovery",HOLD
+N04,N04,L-Lot-gate Local-frames N01 N12 Offline-controls S-Reference-witness S-Utility-witness,35,14,22.525,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N14,N14,L-Lot-gate Local-frames N01 N12 Offline-controls S-Reference-witness S-Utility-witness,39,14,8.708,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N15,N15,L-Lot-gate Local-frames N01 N12 Offline-controls S-Reference-witness S-Utility-witness,53,26,24.133,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N17,N17,L-Lot-gate Local-frames N01 N12 Offline-controls S-Reference-witness S-Utility-witness,36,21,58.735,18,door mutual exclusion and blocked transfer,HOLD
+A-Datum-press,A-Datum-press,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,31,10,32.823,18,independent seat and support proof,HOLD
+A-Lead-comb,A-Lead-comb,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,49,14,11.465,17,independent seat and support proof,HOLD
+A-Regrip-cradle,A-Regrip-cradle,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,45,18,16.209,18,independent seat and support proof,HOLD
+A-Service-holder,A-Service-holder,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,53,25,17.723,17,independent seat and support proof,HOLD
+C-Board-production,C-Board-production,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,29,14,18.08,18,open/short and reversed interface challenge,HOLD
+C-Dry-pattern-bench,C-Dry-pattern-bench,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,35,13,13.592,18,open/short and reversed interface challenge,HOLD
+C-Forge-verification,C-Forge-verification,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,53,10,6.448,17,open/short and reversed interface challenge,HOLD
+C-Offline-controls,C-Offline-controls,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,40,21,12.527,18,reconcile missing record from paper ledger,HOLD
+C-Passive-scanner,C-Passive-scanner,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,79,26,18.526,17,open/short and reversed interface challenge,HOLD
+C-Receiver-adapter,C-Receiver-adapter,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,90,19,8.883,16,open/short and reversed interface challenge,HOLD
+E-Conversion,E-Conversion,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,44,23,12.454,16,isolated service test and independent measurement,HOLD
+E-Distribution,E-Distribution,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,66,18,15.759,18,isolated service test and independent measurement,HOLD
+E-Drive,E-Drive,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,35,18,19.325,17,isolated service test and independent measurement,HOLD
+E-Harness,E-Harness,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,39,9,10.543,17,isolated service test and independent measurement,HOLD
+E-Linear,E-Linear,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,32,11,14.838,17,isolated service test and independent measurement,HOLD
+E-Metrology,E-Metrology,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,28,13,20.97,18,isolated service test and independent measurement,HOLD
+E-Rotary,E-Rotary,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,41,28,22.282,18,isolated service test and independent measurement,HOLD
+E-Storage,E-Storage,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,31,11,21.034,18,isolated service test and independent measurement,HOLD
+E-Winder,E-Winder,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,36,15,25.107,18,reserve original winder isolated until functional comparison,HOLD
+H-Assembly-jig,H-Assembly-jig,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,45,19,13.727,15,"tool clearance, waste capture and measured coupon",HOLD
+H-Datum-fixture,H-Datum-fixture,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,47,25,27.426,18,"tool clearance, waste capture and measured coupon",HOLD
+H-Finger-jig,H-Finger-jig,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,44,19,2.463,17,"tool clearance, waste capture and measured coupon",HOLD
+H-Finishing,H-Finishing,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,27,10,20.695,18,"tool clearance, waste capture and measured coupon",HOLD
+H-Form-press,H-Form-press,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,52,16,42.503,17,"tool clearance, waste capture and measured coupon",HOLD
+H-Mill-drill,H-Mill-drill,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,39,12,29.626,18,"tool clearance, waste capture and measured coupon",HOLD
+H-Polymer,H-Polymer,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,43,28,32.94,16,"tool clearance, waste capture and measured coupon",HOLD
+H-Stock-saw,H-Stock-saw,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,32,12,26.425,18,"tool clearance, waste capture and measured coupon",HOLD
+H-Turning,H-Turning,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,32,16,20.291,17,"tool clearance, waste capture and measured coupon",HOLD
+N11,N11,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,31,8,17.628,15,missing screw and short seat with independent restraint,HOLD
+N13,N13,L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,38,14,27.743,17,"dry motion, interrupted cycle and observed recovery",HOLD
+N18,N18,L-Lot-gate Local-frames N01 N08 N09 N12 N14 N16 Offline-controls S-Reference-witness S-Utility-witness,64,43,239.43,18,"dry motion, interrupted cycle and observed recovery",HOLD
+N19,N19,L-Lot-gate Local-frames N01 N12 N17 Offline-controls S-Reference-witness S-Utility-witness,59,25,20.016,18,lid obstruction and loss of closing evidence,HOLD
+Winding,Winding,E-Harness E-Metrology L-Lot-gate Local-frames N01 N12 N14 Offline-controls S-Reference-witness S-Utility-witness,106,61,29.37,2,"retained cartridge, wrong phase and interrupted winding",HOLD
+L-Dispatch-station,L-Dispatch-station,L-Lot-gate Local-frames N01 N12 N17 N19 Offline-controls S-Reference-witness S-Utility-witness,31,9,6.978,15,duplicate serial and interrupted transfer,HOLD

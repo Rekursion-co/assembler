@@ -1,0 +1,7 @@
+product,part,step,limit_Mohm,value_Mohm,good,name,date
+,lead LD1 number 1,HV1,20,,,,
+,lead LD1 number 2,HV1,20,,,,
+,lead LD1 number 3,HV1,20,,,,
+,lead LD1 number 4,HV1,20,,,,
+,lead LD1 number 5,HV1,20,,,,
+,"wiring, circuit",HV2,0.5,,,,

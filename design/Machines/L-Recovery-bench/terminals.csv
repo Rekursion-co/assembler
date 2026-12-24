@@ -1,0 +1,18 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Code and witness camera
+2,AI8,1,Grade scale 1
+2,AI8,2,Grade scale 2
+2,AI8,3,Grade scale 3
+2,AI8,4,Reuse scale 1
+2,AI8,5,Reuse scale 2
+2,AI8,6,Reuse scale 3
+2,AI8,7,6061 scale 1
+2,AI8,8,6061 scale 2
+3,AI8,1,6061 scale 3
+3,AI8,2,Flux sensor
+4,RL8,1,Latching magnet 1
+4,RL8,2,Latching magnet 2
+4,RL8,9,Latching magnet

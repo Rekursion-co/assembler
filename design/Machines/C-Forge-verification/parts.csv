@@ -1,0 +1,30 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,bed,1,MAKE,EN AW-6082-T651,330x340x12,3.6353,"clear anodise 10 um, mask bores",mechanical,190.2,58
+002,F240 service insert,2,MAKE,POM-C natural,210x170x12,0.604,none,mechanical,110.1,19
+003,west,4,MAKE,EN AW-6082-T651,4x120x3,0.0039,"clear anodise 10 um, mask bores",mechanical,35.0,0
+004,south,5,MAKE,EN AW-6082-T651,160x4x3,0.0052,"clear anodise 10 um, mask bores",mechanical,35.0,0
+005,leaf X,6,MAKE,S275JR,8x30x3,0.0057,zinc phosphate and oil,mechanical,35.0,2
+006,leaf Y,7,MAKE,S275JR,30x8x3,0.0057,zinc phosphate and oil,mechanical,35.0,2
+007,golden bridge,3,BUY,FR-4 assembly,160x120x3,0.1094,none,mechanical,10.0,3
+008,spring 0,44,BUY,spring contact probe,1x1x5,0.0,none,mechanical,35.0,0
+009,spring 1,45,BUY,spring contact probe,1x1x5,0.0,none,mechanical,35.0,0
+010,spring 2,46,BUY,spring contact probe,1x1x5,0.0,none,mechanical,35.0,0
+011,force cell,47 18,BUY,purchased,18x28x15,0.0026,none,bridge,35.0,0
+012,spring 4,48,BUY,spring contact probe,1x1x5,0.0,none,mechanical,35.0,0
+013,spring 5,49,BUY,spring contact probe,1x1x5,0.0,none,mechanical,35.0,0
+014,spring 6,50,BUY,spring contact probe,1x1x5,0.0,none,mechanical,35.0,0
+015,spring 7,51,BUY,spring contact probe,1x1x5,0.0,none,mechanical,35.0,0
+016,pattern driver,52,BUY,purchased,90x48x40,0.1728,none,instrument,110.0,0
+017,independent recorder,53,BUY,purchased,90x48x40,0.1728,none,instrument,110.0,0
+018,Y servo -145,8,BUY,purchased,30x270x40,0.324,none,axis C-Forge-verification/Y2,153.0,0
+019,Y servo 115,10,BUY,purchased,30x270x40,0.324,none,axis C-Forge-verification/Y2,110.6,0
+020,socket plate web 1,19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43,MAKE,G10/FR-4 glass laminate,16x12x5,0.0017,none,mechanical,35.0,0
+021,slide,17,MAKE,S275JR,20x12x30,0.0565,zinc phosphate and oil,mechanical,10.0,1
+022,vision,15,BUY,purchased,12x12x36,0.0052,none,camera,10.0,0
+023,depth gauge,16,BUY,purchased,10x10x36,0.0036,none,analog,10.0,0
+024,Z guided drive,14,BUY,purchased,22x20x46,0.0202,none,axis C-Forge-verification/Z3,10.0,0
+025,riser -145,9,MAKE,EN AW-6082-T651,30x40x80,0.2592,"clear anodise 10 um, mask bores",mechanical,147.3,9
+026,riser 115,11,MAKE,EN AW-6082-T651,30x40x80,0.2592,"clear anodise 10 um, mask bores",mechanical,110.0,6
+027,encoder shoe,13,MAKE,S275JR,36x36x13,0.1323,zinc phosphate and oil,mechanical,10.0,2
+028,X linear motor,12,BUY,purchased,290x40x30,0.348,none,axis C-Forge-verification/X1,146.7,0
+029,Sole plate,B001,MAKE,EN AW-6082-T651,342x352x10,3.2504,"clear anodise 10 um, mask bores",mechanical,190.2,10

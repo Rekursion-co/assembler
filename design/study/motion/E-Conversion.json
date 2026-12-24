@@ -1,0 +1,1516 @@
+{
+ "key": "E-Conversion",
+ "parts": [
+  [
+   "Foot",
+   "box",
+   -135,
+   -295,
+   0,
+   270,
+   385,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post-110",
+   "box",
+   -110,
+   -220,
+   12,
+   30,
+   60,
+   305,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post80",
+   "box",
+   80,
+   -220,
+   12,
+   30,
+   60,
+   305,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Bridge",
+   "box",
+   -110,
+   -220,
+   317,
+   220,
+   60,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rear brace",
+   "box",
+   -110,
+   -50,
+   12,
+   220,
+   12,
+   305,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rear seat",
+   "box",
+   -110,
+   -50,
+   317,
+   220,
+   12,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Front wing",
+   "box",
+   -156,
+   -220,
+   317,
+   46,
+   60,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rear wing",
+   "box",
+   -156,
+   -50,
+   317,
+   46,
+   12,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo belt stage",
+   "box",
+   -155,
+   -300,
+   329,
+   90,
+   310,
+   35,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Drive",
+   "box",
+   -143,
+   10,
+   329,
+   66,
+   55,
+   55,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Track-1",
+   "box",
+   -141,
+   -296,
+   364,
+   12,
+   300,
+   9,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Limit-1",
+   "box",
+   -65,
+   -277,
+   351,
+   10,
+   14,
+   12,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Track1",
+   "box",
+   -91,
+   -296,
+   364,
+   12,
+   300,
+   9,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Limit1",
+   "box",
+   -65,
+   -37,
+   351,
+   10,
+   14,
+   12,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guided truck",
+   "box",
+   -150,
+   -110,
+   373,
+   160,
+   100,
+   14,
+   "bought",
+   "scan"
+  ],
+  [
+   "Extension beam",
+   "box",
+   -30,
+   -288,
+   387,
+   60,
+   272,
+   20,
+   "aluminium",
+   "scan"
+  ],
+  [
+   "Drop bracket",
+   "box",
+   -30,
+   -288,
+   313,
+   60,
+   12,
+   74,
+   "aluminium",
+   "scan"
+  ],
+  [
+   "RGB depth camera",
+   "box",
+   -23,
+   -276,
+   312,
+   46,
+   50,
+   58,
+   "bought",
+   "scan"
+  ],
+  [
+   "Objective",
+   "z",
+   -15,
+   -266,
+   285,
+   30,
+   30,
+   27,
+   "glass",
+   "scan"
+  ],
+  [
+   "Darkfield-1",
+   "box",
+   -42,
+   -276,
+   313,
+   16,
+   50,
+   18,
+   "bought",
+   "scan"
+  ],
+  [
+   "Darkfield1",
+   "box",
+   26,
+   -276,
+   313,
+   16,
+   50,
+   18,
+   "bought",
+   "scan"
+  ],
+  [
+   "Keyed pallet",
+   "box",
+   -64,
+   -478,
+   116,
+   128,
+   86,
+   6,
+   "acetal",
+   "insert"
+  ],
+  [
+   "Asymmetric key",
+   "box",
+   -64,
+   -392,
+   116,
+   10,
+   8,
+   6,
+   "acetal",
+   "insert"
+  ],
+  [
+   "Terminal strip-1",
+   "box",
+   -59,
+   -456,
+   122,
+   14,
+   42,
+   14,
+   "bought",
+   "insert"
+  ],
+  [
+   "Seat(-1, -1)",
+   "z",
+   -44,
+   -464,
+   122,
+   6,
+   6,
+   8,
+   "steel",
+   "insert"
+  ],
+  [
+   "Seat(-1, 1)",
+   "z",
+   -44,
+   -412,
+   122,
+   6,
+   6,
+   8,
+   "steel",
+   "insert"
+  ],
+  [
+   "Terminal strip1",
+   "box",
+   45,
+   -456,
+   122,
+   14,
+   42,
+   14,
+   "bought",
+   "insert"
+  ],
+  [
+   "Seat(1, -1)",
+   "z",
+   38,
+   -464,
+   122,
+   6,
+   6,
+   8,
+   "steel",
+   "insert"
+  ],
+  [
+   "Seat(1, 1)",
+   "z",
+   38,
+   -412,
+   122,
+   6,
+   6,
+   8,
+   "steel",
+   "insert"
+  ],
+  [
+   "Board",
+   "box",
+   -45,
+   -465,
+   130,
+   90,
+   60,
+   1.6,
+   "pcb",
+   "insert"
+  ],
+  [
+   "Common bobbin",
+   "box",
+   -21,
+   -447,
+   131.6,
+   48,
+   42,
+   4,
+   "acetal",
+   "insert"
+  ],
+  [
+   "Ferrite0",
+   "box",
+   -14,
+   -434,
+   135.6,
+   34,
+   22,
+   10,
+   "bought",
+   "insert"
+  ],
+  [
+   "Insulated exit0",
+   "y",
+   -11,
+   -446,
+   135.6,
+   5,
+   12,
+   5,
+   "rubber",
+   "insert"
+  ],
+  [
+   "Ferrite1",
+   "box",
+   -14,
+   -434,
+   145.6,
+   34,
+   22,
+   10,
+   "bought",
+   "insert"
+  ],
+  [
+   "Insulated exit1",
+   "y",
+   13,
+   -446,
+   135.6,
+   5,
+   12,
+   5,
+   "rubber",
+   "insert"
+  ],
+  [
+   "C1",
+   "z",
+   -36,
+   -461,
+   131.6,
+   12,
+   12,
+   21,
+   "bought",
+   "insert"
+  ],
+  [
+   "C2",
+   "z",
+   -19,
+   -461,
+   131.6,
+   12,
+   12,
+   21,
+   "bought",
+   "insert"
+  ],
+  [
+   "C4",
+   "z",
+   6,
+   -461,
+   131.6,
+   12,
+   12,
+   21,
+   "bought",
+   "insert"
+  ],
+  [
+   "C5",
+   "z",
+   24,
+   -461,
+   131.6,
+   12,
+   12,
+   21,
+   "bought",
+   "insert"
+  ],
+  [
+   "C3 witness",
+   "box",
+   -5,
+   -459,
+   131.6,
+   8,
+   6,
+   4,
+   "bought",
+   "insert"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Return token once",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "PASS",
+    "cap_ratio": 1.02,
+    "token_count": 1,
+    "energized": false
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Missing custody or controlled lot",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Missing custody or controlled lot",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "capacitance": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 10,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "pinch": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 0.2
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 1.02,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "polarity": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 1.02,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "thermal": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 1.02,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "core": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 1.02,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "missing": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 1.02,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 1.02,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Reserve dock and read pallet key",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Core seam and polarity",
+    "move": {
+     "scan": [
+      0,
+      -170,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Sleeve and capacitor scan",
+    "move": {
+     "scan": [
+      0,
+      -200,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "gap_lower_mm": 1.1
+   },
+   {
+    "event": "Park and reconcile external records",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Freeze custody",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "cap_ratio": 1.02,
+    "token_count": 0,
+    "energized": false
+   }
+  ],
+  "ruling": [
+   {
+    "event": "N02 seated F240 retained",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY"
+   },
+   {
+    "event": "Missing custody or controlled lot",
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ],
+     "insert": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ]
+ },
+ "poses": [
+  [
+   2515,
+   2510,
+   2020,
+   0
+  ]
+ ],
+ "extra": []
+}

@@ -1,0 +1,31 @@
+step,fit,units,members,route,path,joints,minutes
+0,030 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,001 base,1,1,"[[2, 1, 0]]",-z,H-Finger-jig-B001-1:screw 12xM4x12 2.8 Nm,5.2
+2,003 riser48,1,3,"[[2, 1, 0]]",-z,H-Finger-jig-E002:screw 2xM4x20 2.8 Nm,1.7
+3,002 riser-68,1,2,"[[2, 1, 0]]",-z,H-Finger-jig-E001:screw 2xM4x20 2.8 Nm,1.7
+4,004 cassette,1,4,"[[2, 1, 0]]",-z,H-Finger-jig-E003:screw 2xM4x20 2.8 Nm; H-Finger-jig-L3-4:screw 2xM4x20 2.8 Nm,2.4
+5,012 pad-1,1,6,"[[2, 1, 0]]",-z,H-Finger-jig-L4-6:bond,5
+6,010 shoe-1,1,41,"[[2, 1, 0]]",-z,H-Finger-jig-E019:plain slide,3
+7,009 expander,1,40,"[[2, 1, 0]]",-z,H-Finger-jig-E020:plain slide,3
+8,008 pull stem,1,39,"[[2, 1, 0]]",-z,H-Finger-jig-E021:screw 1xM2.5x8 0.7 Nm,1.5
+9,011 shoe1,1,42,"[[2, 1, 0]]",-z,H-Finger-jig-E022:plain slide,3
+10,013 pad1,1,21,"[[2, 1, 0]]",-z,H-Finger-jig-L4-21:bond,5
+11,017 end91,1,27,"[[2, 1, 0]]",-z,H-Finger-jig-L4-27:bond,5
+12,016 end-131,1,26,"[[2, 1, 0]]",-z,H-Finger-jig-L4-26:bond,5
+13,015 end9-1,1,12,"[[2, 1, 0]]",-z,H-Finger-jig-L4-12:bond,5
+14,014 end-13-1,1,11,"[[2, 1, 0]]",-z,H-Finger-jig-L4-11:bond,5
+15,005 servo rail,1,35 37 38 36,"[[2, 1, 0]]",-z,H-Finger-jig-E004:bond,5
+16,007 reaction fence1,1,22 25 24,"[[2, 1, 0]]",-z,H-Finger-jig-L4-25:bond,5
+17,006 reaction fence-1,1,7 10 9,"[[2, 1, 0]]",-z,H-Finger-jig-L4-10:bond,5
+18,019 lock sensor1,1,33,"[[2, 1, 0]]",-z,H-Finger-jig-L4-33:screw 1xM2.5x8 0.7 Nm,1.5
+19,018 lock sensor-1,1,18,"[[2, 1, 0]]",-z,H-Finger-jig-L4-18:screw 1xM2.5x8 0.7 Nm,1.5
+20,022 blank-1,1,5,"[[2, 1, 0]]",-z,H-Finger-jig-E012:screw 1xM4x20 2.8 Nm; H-Finger-jig-E016:bond,5.3
+21,023 blank1,1,20,"[[2, 1, 0]]",-z,H-Finger-jig-E023:screw 1xM4x20 2.8 Nm; H-Finger-jig-E027:bond,5.3
+22,027 hook1,1,32,"[[2, 1, 0]]",-z,H-Finger-jig-E033:plain slide,3
+23,026 hook-1,1,17,"[[2, 1, 0]]",-z,H-Finger-jig-E032:plain slide,3
+24,024 mount stud-1,1,8,"[[2, 1, 0]]",-z,H-Finger-jig-E030:press spigot,5
+25,025 mount stud1,1,23,"[[2, 1, 0]]",-z,H-Finger-jig-E031:press spigot,5
+26,021 return actuator1,1,30 28 29 31,"[[2, 1, 0]]",-z,H-Finger-jig-E010:bond; H-Finger-jig-L4-29:screw 2xM2x8 0.35 Nm,6.0
+27,020 return actuator-1,1,15 13 14 16,"[[2, 1, 0]]",-z,H-Finger-jig-E008:bond; H-Finger-jig-L4-13:screw 2xM2x8 0.35 Nm,6.0
+28,029 profile camera1,1,34,"[[2, 1, 0]]",-z,H-Finger-jig-E041:screw 1xM4x10 2.8 Nm,1.4
+29,028 profile camera-1,1,19,"[[2, 1, 0]]",-z,H-Finger-jig-E040:screw 1xM4x10 2.8 Nm,1.4

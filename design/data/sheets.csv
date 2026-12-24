@@ -1,0 +1,1716 @@
+part,file,page,kind,material,quantity,lines,holes,threads,fits,lathe_steps
+J001_A-Datum-press_Linear_motor,Stages/brackets.pdf,1,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J002_A-Datum-press_Linear_motor,Stages/brackets.pdf,2,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J003_A-Datum-press_Linear_motor,Stages/brackets.pdf,3,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J004_A-Datum-press_Linear_motor,Stages/brackets.pdf,4,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J005_A-Datum-press_Brake_servo_press,Stages/brackets.pdf,5,bracket,EN AW-6082-T6,1,11,11,0,0,0
+J006_A-Datum-press_Brake_servo_press,Stages/brackets.pdf,6,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J007_A-Lead-comb_-1_Y_drive,Stages/brackets.pdf,7,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J008_A-Lead-comb_-1_Y_drive,Stages/brackets.pdf,8,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J009_A-Lead-comb_1_Y_drive,Stages/brackets.pdf,9,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J010_A-Lead-comb_1_Y_drive,Stages/brackets.pdf,10,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J011_A-Lead-comb_braked_Z_servo,Stages/brackets.pdf,11,bracket,EN AW-6082-T6,1,6,6,4,0,0
+J012_A-Lead-comb_braked_Z_servo,Stages/brackets.pdf,12,bracket,EN AW-6082-T6,1,7,7,2,0,0
+J013_A-Regrip-cradle_Y_belt_servo,Stages/brackets.pdf,13,bracket,EN AW-6082-T6,1,7,7,3,0,0
+J014_A-Regrip-cradle_Y_belt_servo,Stages/brackets.pdf,14,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J015_A-Regrip-cradle_Y_belt_servo,Stages/brackets.pdf,15,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J016_A-Regrip-cradle_Z_braked_screw,Stages/brackets.pdf,16,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J017_A-Regrip-cradle_Z_braked_screw,Stages/brackets.pdf,17,bracket,EN AW-6082-T6,1,14,14,2,0,0
+J018_A-Regrip-cradle_Z_braked_screw,Stages/brackets.pdf,18,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J019_A-Regrip-cradle_Z_braked_screw,Stages/brackets.pdf,19,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J020_A-Service-holder_braked_Y_feed,Stages/brackets.pdf,20,bracket,EN AW-6082-T6,1,12,12,6,0,0
+J021_A-Service-holder_braked_Y_feed,Stages/brackets.pdf,21,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J022_A-Service-holder_braked_Y_feed,Stages/brackets.pdf,22,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J023_A-Service-holder_Z_electric_slide,Stages/brackets.pdf,23,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J024_A-Service-holder_Z_electric_slide,Stages/brackets.pdf,24,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J025_A-Service-holder_Z_electric_slide,Stages/brackets.pdf,25,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J026_C-Board-production_X_guide_motor,Stages/brackets.pdf,26,bracket,EN AW-6082-T6,1,9,9,3,0,0
+J027_C-Board-production_X_guide_motor,Stages/brackets.pdf,27,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J028_C-Board-production_X_guide_motor,Stages/brackets.pdf,28,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J029_C-Board-production_Y_motor_guide-1,Stages/brackets.pdf,29,bracket,EN AW-6082-T6,1,8,6,0,0,0
+J030_C-Board-production_Y_motor_guide1,Stages/brackets.pdf,30,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J031_C-Board-production_Brake_lift_stage-1,Stages/brackets.pdf,31,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J032_C-Board-production_Brake_lift_stage-1,Stages/brackets.pdf,32,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J033_C-Board-production_Brake_lift_stage-1,Stages/brackets.pdf,33,bracket,EN AW-6082-T6,1,34,34,2,0,0
+J034_C-Board-production_Brake_lift_stage-1,Stages/brackets.pdf,34,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J035_C-Board-production_Brake_lift_stage1,Stages/brackets.pdf,35,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J036_C-Board-production_Brake_lift_stage1,Stages/brackets.pdf,36,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J037_C-Board-production_Brake_lift_stage1,Stages/brackets.pdf,37,bracket,EN AW-6082-T6,1,32,32,4,0,0
+J038_C-Board-production_Brake_lift_stage1,Stages/brackets.pdf,38,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J039_C-Dry-pattern-bench_linear_stage,Stages/brackets.pdf,39,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J040_C-Dry-pattern-bench_linear_stage,Stages/brackets.pdf,40,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J041_C-Dry-pattern-bench_linear_stage,Stages/brackets.pdf,41,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J042_C-Dry-pattern-bench_linear_stage,Stages/brackets.pdf,42,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J043_C-Dry-pattern-bench_linear_stage,Stages/brackets.pdf,43,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J044_C-Forge-verification_X_linear_motor,Stages/brackets.pdf,44,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J045_C-Forge-verification_X_linear_motor,Stages/brackets.pdf,45,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J046_C-Forge-verification_Y_servo_-145,Stages/brackets.pdf,46,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J047_C-Forge-verification_Y_servo_-145,Stages/brackets.pdf,47,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J048_C-Forge-verification_Y_servo_-145,Stages/brackets.pdf,48,bracket,EN AW-6082-T6,1,10,10,4,0,0
+J049_C-Forge-verification_Y_servo_-145,Stages/brackets.pdf,49,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J050_C-Forge-verification_Y_servo_115,Stages/brackets.pdf,50,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J051_C-Forge-verification_Y_servo_115,Stages/brackets.pdf,51,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J052_C-Forge-verification_Y_servo_115,Stages/brackets.pdf,52,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J053_C-Offline-controls_Brake_belt_axis0,Stages/brackets.pdf,53,bracket,EN AW-6082-T6,1,10,9,0,0,0
+J054_C-Offline-controls_Brake_belt_axis0,Stages/brackets.pdf,54,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J055_C-Offline-controls_Brake_belt_axis0,Stages/brackets.pdf,55,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J056_C-Offline-controls_Brake_belt_axis1,Stages/brackets.pdf,56,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J057_C-Offline-controls_Brake_belt_axis1,Stages/brackets.pdf,57,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J058_C-Offline-controls_Brake_belt_axis1,Stages/brackets.pdf,58,bracket,EN AW-6082-T6,1,14,14,0,0,0
+J059_C-Offline-controls_Brake_belt_axis1,Stages/brackets.pdf,59,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J060_C-Offline-controls_Brake_belt_axis1,Stages/brackets.pdf,60,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J061_C-Offline-controls_Brake_belt_axis1,Stages/brackets.pdf,61,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J062_C-Offline-controls_Braked_vertical_guide,Stages/brackets.pdf,62,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J063_C-Offline-controls_Braked_vertical_guide,Stages/brackets.pdf,63,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J064_C-Offline-controls_Braked_vertical_guide,Stages/brackets.pdf,64,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J065_C-Offline-controls_Braked_vertical_guide,Stages/brackets.pdf,65,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J066_C-Offline-controls_Braked_vertical_guide,Stages/brackets.pdf,66,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J067_C-Passive-scanner_Linear_motor_trackL,Stages/brackets.pdf,67,bracket,EN AW-6082-T6,1,6,6,4,0,0
+J068_C-Passive-scanner_Linear_motor_trackR,Stages/brackets.pdf,68,bracket,EN AW-6082-T6,1,8,6,4,0,0
+J069_C-Passive-scanner_Servo_wedge_liftL,Stages/brackets.pdf,69,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J070_C-Passive-scanner_Servo_wedge_liftL,Stages/brackets.pdf,70,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J071_C-Passive-scanner_Servo_wedge_liftL,Stages/brackets.pdf,71,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J072_C-Passive-scanner_Servo_wedge_liftR,Stages/brackets.pdf,72,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J073_C-Passive-scanner_Servo_wedge_liftR,Stages/brackets.pdf,73,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J074_C-Passive-scanner_Servo_wedge_liftR,Stages/brackets.pdf,74,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J075_C-Passive-scanner_Servo_wedge_liftR,Stages/brackets.pdf,75,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J076_C-Receiver-adapter_linear_motor-1,Stages/brackets.pdf,76,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J077_C-Receiver-adapter_linear_motor-1,Stages/brackets.pdf,77,bracket,EN AW-6082-T6,1,20,20,2,0,0
+J078_C-Receiver-adapter_linear_motor-1,Stages/brackets.pdf,78,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J079_C-Receiver-adapter_linear_motor1,Stages/brackets.pdf,79,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J080_C-Receiver-adapter_linear_motor1,Stages/brackets.pdf,80,bracket,EN AW-6082-T6,1,22,22,2,0,0
+J081_C-Receiver-adapter_linear_motor1,Stages/brackets.pdf,81,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J082_C-Receiver-adapter_linear_forcer,Stages/brackets.pdf,82,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J083_C-Receiver-adapter_linear_forcer,Stages/brackets.pdf,83,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J084_C-Receiver-adapter_linear_forcer,Stages/brackets.pdf,84,bracket,EN AW-6082-T6,1,10,9,0,0,0
+J085_E-Distribution_Servo_guide_-135,Stages/brackets.pdf,85,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J086_E-Distribution_Servo_guide_-135,Stages/brackets.pdf,86,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J087_E-Distribution_Servo_guide_-135,Stages/brackets.pdf,87,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J088_E-Distribution_Servo_guide_105,Stages/brackets.pdf,88,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J089_E-Distribution_Servo_guide_105,Stages/brackets.pdf,89,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J090_E-Distribution_Servo_guide_105,Stages/brackets.pdf,90,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J091_E-Distribution_Braked_guided_ram,Stages/brackets.pdf,91,bracket,EN AW-6082-T6,1,7,7,4,0,0
+J092_E-Distribution_Braked_guided_ram,Stages/brackets.pdf,92,bracket,EN AW-6082-T6,1,9,9,2,0,0
+J093_E-Distribution_Braked_guided_ram,Stages/brackets.pdf,93,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J094_E-Distribution_Braked_guided_ram,Stages/brackets.pdf,94,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J095_E-Drive_Brake_screw_stage,Stages/brackets.pdf,95,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J096_E-Drive_Brake_screw_stage,Stages/brackets.pdf,96,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J097_E-Drive_Brake_screw_stage,Stages/brackets.pdf,97,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J098_E-Drive_Brake_screw_stage,Stages/brackets.pdf,98,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J099_E-Drive_Brake_screw_stage,Stages/brackets.pdf,99,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J100_E-Harness_-1telescopic_servo,Stages/brackets.pdf,100,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J101_E-Harness_-1telescopic_servo,Stages/brackets.pdf,101,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J102_E-Harness_1telescopic_servo,Stages/brackets.pdf,102,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J103_E-Harness_1telescopic_servo,Stages/brackets.pdf,103,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J104_E-Harness_mast,Stages/brackets.pdf,104,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J105_E-Harness_mast,Stages/brackets.pdf,105,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J106_E-Linear_F240_X_motor_rail,Stages/brackets.pdf,106,bracket,EN AW-6082-T6,1,5,4,2,0,0
+J107_E-Linear_F240_X_motor_rail,Stages/brackets.pdf,107,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J108_E-Linear_F240_X_motor_rail,Stages/brackets.pdf,108,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J109_E-Linear_Y_servo_guide,Stages/brackets.pdf,109,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J498_E-Linear_Y_servo_guide,Stages/brackets.pdf,110,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J110_E-Linear_braked_Z_slide,Stages/brackets.pdf,111,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J111_E-Linear_braked_Z_slide,Stages/brackets.pdf,112,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J112_E-Linear_braked_Z_slide,Stages/brackets.pdf,113,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J113_E-Metrology_Y_servo_rail,Stages/brackets.pdf,114,bracket,EN AW-6082-T6,1,28,28,0,0,0
+J114_E-Metrology_Y_servo_rail,Stages/brackets.pdf,115,bracket,EN AW-6082-T6,1,16,15,2,0,0
+J115_E-Metrology_Y_servo_rail,Stages/brackets.pdf,116,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J116_E-Metrology_guided_Z_drive-46,Stages/brackets.pdf,117,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J117_E-Metrology_guided_Z_drive-46,Stages/brackets.pdf,118,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J118_E-Metrology_guided_Z_drive-46,Stages/brackets.pdf,119,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J119_E-Metrology_guided_Z_drive18,Stages/brackets.pdf,120,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J120_E-Rotary_feed_motor,Stages/brackets.pdf,121,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J121_E-Rotary_braked_Z_guide-40,Stages/brackets.pdf,122,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J122_E-Rotary_braked_Z_guide-40,Stages/brackets.pdf,123,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J123_E-Rotary_braked_Z_guide-40,Stages/brackets.pdf,124,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J124_E-Rotary_braked_Z_guide16,Stages/brackets.pdf,125,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J125_E-Storage_Servo_Y,Stages/brackets.pdf,126,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J126_E-Storage_Servo_Y,Stages/brackets.pdf,127,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J127_E-Storage_Servo_Y,Stages/brackets.pdf,128,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J128_E-Storage_Braked_screw_Z,Stages/brackets.pdf,129,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J129_E-Storage_Braked_screw_Z,Stages/brackets.pdf,130,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J130_E-Storage_Braked_screw_Z,Stages/brackets.pdf,131,bracket,EN AW-6082-T6,1,4,3,0,0,0
+J131_E-Winder_Linear_motor,Stages/brackets.pdf,132,bracket,EN AW-6082-T6,1,10,9,0,0,0
+J132_E-Winder_Linear_motor,Stages/brackets.pdf,133,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J133_H-Assembly-jig_linear_motor,Stages/brackets.pdf,134,bracket,EN AW-6082-T6,1,11,11,0,0,0
+J134_H-Assembly-jig_linear_motor,Stages/brackets.pdf,135,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J135_H-Assembly-jig_linear_motor,Stages/brackets.pdf,136,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J136_H-Assembly-jig_linear_motor,Stages/brackets.pdf,137,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J137_H-Assembly-jig_Z_servo,Stages/brackets.pdf,138,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J138_H-Assembly-jig_Z_servo,Stages/brackets.pdf,139,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J139_H-Assembly-jig_Z_servo,Stages/brackets.pdf,140,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J140_H-Datum-fixture_Servo_rail,Stages/brackets.pdf,141,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J141_H-Datum-fixture_Servo_rail,Stages/brackets.pdf,142,bracket,EN AW-6082-T6,1,10,10,6,0,0
+J142_H-Datum-fixture_Servo_rail,Stages/brackets.pdf,143,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J143_H-Datum-fixture_Brake_ram,Stages/brackets.pdf,144,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J144_H-Datum-fixture_Brake_ram,Stages/brackets.pdf,145,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J145_H-Datum-fixture_Brake_ram,Stages/brackets.pdf,146,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J146_H-Finishing_X_screw_stage,Stages/brackets.pdf,147,bracket,EN AW-6082-T6,1,12,12,2,0,0
+J147_H-Finishing_X_screw_stage,Stages/brackets.pdf,148,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J148_H-Finishing_X_screw_stage,Stages/brackets.pdf,149,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J149_H-Finishing_X_screw_stage,Stages/brackets.pdf,150,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J150_H-Finishing_X_screw_stage,Stages/brackets.pdf,151,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J151_H-Finishing_Servo_way-1,Stages/brackets.pdf,152,bracket,EN AW-6082-T6,1,20,20,14,0,0
+J152_H-Finishing_Servo_way-1,Stages/brackets.pdf,153,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J153_H-Finishing_Servo_way-1,Stages/brackets.pdf,154,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J499_H-Finishing_Servo_way1,Stages/brackets.pdf,155,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J154_H-Finishing_Servo_way1,Stages/brackets.pdf,156,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J155_H-Finishing_Servo_way1,Stages/brackets.pdf,157,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J156_H-Finishing_Braked_plunge,Stages/brackets.pdf,158,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J157_H-Finishing_Braked_plunge,Stages/brackets.pdf,159,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J158_H-Finishing_Braked_plunge,Stages/brackets.pdf,160,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J159_H-Finishing_Braked_plunge,Stages/brackets.pdf,161,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J160_H-Form-press_Servo_track,Stages/brackets.pdf,162,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J161_H-Form-press_Servo_track,Stages/brackets.pdf,163,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J162_H-Form-press_Servo_track,Stages/brackets.pdf,164,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J163_H-Form-press_Brake_cylinder,Stages/brackets.pdf,165,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J164_H-Form-press_Brake_cylinder,Stages/brackets.pdf,166,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J165_H-Mill-drill_X_servo_way-1,Stages/brackets.pdf,167,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J166_H-Mill-drill_X_servo_way-1,Stages/brackets.pdf,168,bracket,EN AW-6082-T6,1,11,11,0,0,0
+J167_H-Mill-drill_X_servo_way-1,Stages/brackets.pdf,169,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J168_H-Mill-drill_X_servo_way1,Stages/brackets.pdf,170,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J169_H-Mill-drill_X_servo_way1,Stages/brackets.pdf,171,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J170_H-Mill-drill_X_servo_way1,Stages/brackets.pdf,172,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J171_H-Mill-drill_X_servo_way1,Stages/brackets.pdf,173,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J172_H-Mill-drill_Clamp_drive,Stages/brackets.pdf,174,bracket,EN AW-6082-T6,1,10,10,4,0,0
+J173_H-Mill-drill_Clamp_drive,Stages/brackets.pdf,175,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J174_H-Mill-drill_Clamp_drive,Stages/brackets.pdf,176,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J175_H-Mill-drill_Clamp_drive,Stages/brackets.pdf,177,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J176_H-Mill-drill_Y_servo_way-1,Stages/brackets.pdf,178,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J177_H-Mill-drill_Y_servo_way-1,Stages/brackets.pdf,179,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J178_H-Mill-drill_Y_servo_way-1,Stages/brackets.pdf,180,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J179_H-Mill-drill_Y_servo_way1,Stages/brackets.pdf,181,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J180_H-Mill-drill_Braked_servo_Z,Stages/brackets.pdf,182,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J181_H-Mill-drill_Braked_servo_Z,Stages/brackets.pdf,183,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J182_H-Mill-drill_Braked_servo_Z,Stages/brackets.pdf,184,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J183_H-Polymer_X_stage,Stages/brackets.pdf,185,bracket,EN AW-6082-T6,1,6,4,0,0,0
+J184_H-Polymer_X_stage,Stages/brackets.pdf,186,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J185_H-Polymer_X_stage,Stages/brackets.pdf,187,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J186_H-Polymer_X_stage,Stages/brackets.pdf,188,bracket,EN AW-6082-T6,1,0,0,0,0,0
+J187_H-Polymer_transfer_drive-1,Stages/brackets.pdf,189,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J188_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,190,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J189_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,191,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J190_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,192,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J191_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,193,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J192_H-Polymer_transfer_drive-1_second_stage,Stages/brackets.pdf,194,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J193_H-Polymer_transfer_drive1,Stages/brackets.pdf,195,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J194_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,196,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J195_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,197,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J196_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,198,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J197_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,199,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J198_H-Polymer_transfer_drive1_second_stage,Stages/brackets.pdf,200,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J199_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,201,bracket,EN AW-6082-T6,1,3,2,0,0,0
+J200_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,202,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J201_H-Polymer_Y_linear_motor-1,Stages/brackets.pdf,203,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J202_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,204,bracket,EN AW-6082-T6,1,3,2,0,0,0
+J203_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,205,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J204_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,206,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J205_H-Polymer_Y_linear_motor1,Stages/brackets.pdf,207,bracket,EN AW-6082-T6,1,0,0,0,0,0
+J206_H-Polymer_Z_screw_module,Stages/brackets.pdf,208,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J207_H-Polymer_Z_screw_module,Stages/brackets.pdf,209,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J208_H-Polymer_Z_screw_module,Stages/brackets.pdf,210,bracket,EN AW-6082-T6,1,16,16,2,0,0
+J209_H-Polymer_Z_screw_module,Stages/brackets.pdf,211,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J210_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,212,bracket,EN AW-6082-T6,1,8,8,3,0,0
+J211_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,213,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J212_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,214,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J213_H-Stock-saw_Lock_screw-177,Stages/brackets.pdf,215,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J214_H-Stock-saw_Lock_screw-234,Stages/brackets.pdf,216,bracket,EN AW-6082-T6,1,5,4,1,0,0
+J215_H-Stock-saw_Lock_screw-234,Stages/brackets.pdf,217,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J216_H-Stock-saw_Lock_screw-234,Stages/brackets.pdf,218,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J217_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,219,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J218_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,220,bracket,EN AW-6082-T6,1,32,32,2,0,0
+J219_H-Stock-saw_Linear_motor_guide,Stages/brackets.pdf,221,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J500_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,222,bracket,EN AW-6082-T6,1,7,7,2,0,0
+J220_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,223,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J221_H-Stock-saw_Z_screw_column,Stages/brackets.pdf,224,bracket,EN AW-6082-T6,1,8,8,8,0,0
+J222_H-Turning_Feed_motor,Stages/brackets.pdf,225,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J223_H-Turning_Guided_electric_lift,Stages/brackets.pdf,226,bracket,EN AW-6082-T6,1,12,12,4,0,0
+J224_H-Turning_Guided_electric_lift,Stages/brackets.pdf,227,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J225_H-Turning_Guided_electric_lift,Stages/brackets.pdf,228,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J226_H-Turning_Guided_electric_lift,Stages/brackets.pdf,229,bracket,EN AW-6082-T6,1,7,7,7,0,0
+J227_H-Turning_Guided_electric_lift,Stages/brackets.pdf,230,bracket,S275JR,1,4,4,0,0,0
+J228_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,231,bracket,EN AW-6082-T6,1,8,6,4,0,0
+J229_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,232,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J230_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,233,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J231_L-Dispatch-station_Belt_servo_axis,Stages/brackets.pdf,234,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J232_L-Issue-rack_X_motor_guide-105,Stages/brackets.pdf,235,bracket,EN AW-6082-T6,1,8,6,0,0,0
+J233_L-Issue-rack_X_motor_guide-105,Stages/brackets.pdf,236,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J234_L-Issue-rack_X_motor_guide-185,Stages/brackets.pdf,237,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J235_L-Issue-rack_X_motor_guide-185,Stages/brackets.pdf,238,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J236_L-Issue-rack_X_motor_guide-185,Stages/brackets.pdf,239,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J237_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,240,bracket,EN AW-6082-T6,1,6,6,4,0,0
+J238_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,241,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J239_L-Issue-rack_Y_linear_motor_guide-350,Stages/brackets.pdf,242,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J240_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,243,bracket,EN AW-6082-T6,1,7,6,0,0,0
+J241_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,244,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J242_L-Issue-rack_Y_linear_motor_guide310,Stages/brackets.pdf,245,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J243_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,246,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J244_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,247,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J245_L-Issue-rack_braked_Z_track,Stages/brackets.pdf,248,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J246_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,249,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J247_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,250,bracket,EN AW-6082-T6,1,11,11,2,0,0
+J248_L-Lot-gate_Servo_linear_guide,Stages/brackets.pdf,251,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J249_L-Recovery-bench_X_belt_axis,Stages/brackets.pdf,252,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J250_L-Recovery-bench_Y_guided_belt,Stages/brackets.pdf,253,bracket,EN AW-6082-T6,1,6,6,4,0,0
+J251_L-Recovery-bench_Y_guided_belt,Stages/brackets.pdf,254,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J252_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,255,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J253_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,256,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J254_L-Recovery-bench_Braked_rack_drive,Stages/brackets.pdf,257,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J255_N01_jaw_drive-1,Stages/brackets.pdf,258,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J256_N01_jaw_drive-1,Stages/brackets.pdf,259,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J258_N01_jaw_drive-1,Stages/brackets.pdf,260,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J259_N01_jaw_drive-1,Stages/brackets.pdf,261,bracket,S275JR,1,8,8,2,0,0
+J260_N01_jaw_drive-1,Stages/brackets.pdf,262,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J261_N01_jaw_drive1,Stages/brackets.pdf,263,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J262_N01_jaw_drive1,Stages/brackets.pdf,264,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J263_N01_jaw_drive1,Stages/brackets.pdf,265,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J264_N01_jaw_drive1,Stages/brackets.pdf,266,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J265_N01_jaw_drive1,Stages/brackets.pdf,267,bracket,S275JR,1,4,4,0,0,0
+J266_N01_jaw_drive1,Stages/brackets.pdf,268,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J267_N01_linear_motor-1,Stages/brackets.pdf,269,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J268_N01_linear_motor-1,Stages/brackets.pdf,270,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J269_N01_linear_motor-1,Stages/brackets.pdf,271,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J270_N01_linear_motor-1,Stages/brackets.pdf,272,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J271_N01_linear_motor-1,Stages/brackets.pdf,273,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J272_N01_linear_motor-1,Stages/brackets.pdf,274,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J273_N01_linear_motor1,Stages/brackets.pdf,275,bracket,EN AW-6082-T6,1,12,12,4,0,0
+J274_N01_linear_motor1,Stages/brackets.pdf,276,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J275_N01_linear_motor1,Stages/brackets.pdf,277,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J276_N01_linear_motor1,Stages/brackets.pdf,278,bracket,EN AW-6082-T6,1,20,20,4,0,0
+J277_N01_linear_motor1,Stages/brackets.pdf,279,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J278_N01_linear_motor1,Stages/brackets.pdf,280,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J279_N03_beltGuide-1,Stages/brackets.pdf,281,bracket,EN AW-6082-T6,1,10,10,4,0,0
+J280_N03_beltGuide-1,Stages/brackets.pdf,282,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J281_N03_beltGuide-1,Stages/brackets.pdf,283,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J282_N03_beltGuide1,Stages/brackets.pdf,284,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J283_N03_beltGuide1,Stages/brackets.pdf,285,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J284_N03_beltGuide1,Stages/brackets.pdf,286,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J285_N03_brakedZ,Stages/brackets.pdf,287,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J286_N03_brakedZ_second_stage,Stages/brackets.pdf,288,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J287_N03_brakedZ_second_stage,Stages/brackets.pdf,289,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J288_N03_brakedZ_second_stage,Stages/brackets.pdf,290,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J289_N03_brakedZ_second_stage,Stages/brackets.pdf,291,bracket,EN AW-6082-T6,1,4,4,0,1,0
+J290_N03_brakedZ_second_stage,Stages/brackets.pdf,292,bracket,EN AW-6082-T6,1,3,3,2,1,0
+J291_N04_cross_guide,Stages/brackets.pdf,293,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J292_N04_cross_guide,Stages/brackets.pdf,294,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J293_N04_encoded_belt_brake,Stages/brackets.pdf,295,bracket,EN AW-6082-T6,1,13,13,0,0,0
+J294_N04_encoded_belt_brake,Stages/brackets.pdf,296,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J295_N04_encoded_belt_brake,Stages/brackets.pdf,297,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J296_N04_encoded_belt_brake,Stages/brackets.pdf,298,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J297_N04_encoded_belt_brake,Stages/brackets.pdf,299,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J298_N04_probe_slide,Stages/brackets.pdf,300,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J299_N04_probe_slide,Stages/brackets.pdf,301,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J300_N05_linear_drive,Stages/brackets.pdf,302,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J301_N05_linear_drive,Stages/brackets.pdf,303,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J302_N05_linear_drive,Stages/brackets.pdf,304,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J303_N05_Y_servo_way,Stages/brackets.pdf,305,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J304_N05_Y_servo_way,Stages/brackets.pdf,306,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J305_N05_Y_servo_way,Stages/brackets.pdf,307,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J306_N06_Y_belt_way-1,Stages/brackets.pdf,308,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J307_N06_Y_belt_way-1,Stages/brackets.pdf,309,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J308_N06_Y_belt_way-1,Stages/brackets.pdf,310,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J309_N06_Y_belt_way-1,Stages/brackets.pdf,311,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J310_N06_Y_belt_way-1,Stages/brackets.pdf,312,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J311_N06_Y_belt_way-1,Stages/brackets.pdf,313,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J312_N06_Y_belt_way1,Stages/brackets.pdf,314,bracket,EN AW-6082-T6,1,12,10,0,0,0
+J313_N06_Y_belt_way1,Stages/brackets.pdf,315,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J314_N06_Y_belt_way1,Stages/brackets.pdf,316,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J315_N06_Y_belt_way1,Stages/brackets.pdf,317,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J316_N06_Y_belt_way1,Stages/brackets.pdf,318,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J317_N06_Y_belt_way1,Stages/brackets.pdf,319,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J318_N06_Lift_screw-1,Stages/brackets.pdf,320,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J319_N06_Lift_screw-1,Stages/brackets.pdf,321,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J320_N06_Lift_screw-1,Stages/brackets.pdf,322,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J321_N06_Lift_screw-1,Stages/brackets.pdf,323,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J322_N06_Lift_screw-1,Stages/brackets.pdf,324,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J323_N06_Lift_screw1,Stages/brackets.pdf,325,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J324_N06_Lift_screw1,Stages/brackets.pdf,326,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J325_N06_Lift_screw1,Stages/brackets.pdf,327,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J326_N06_Lift_screw1,Stages/brackets.pdf,328,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J327_N06_Lift_screw1,Stages/brackets.pdf,329,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J501_N07_Y_servo_rail,Stages/brackets.pdf,330,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J328_N07_Y_servo_rail,Stages/brackets.pdf,331,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J329_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,332,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J330_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,333,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J331_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,334,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J332_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,335,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J333_N07_Y_servo_rail_second_stage,Stages/brackets.pdf,336,bracket,EN AW-6082-T6,1,5,5,0,1,0
+J334_N07_shear_drive,Stages/brackets.pdf,337,bracket,S275JR,1,4,4,0,0,0
+J335_N07_shear_drive,Stages/brackets.pdf,338,bracket,EN AW-6082-T6,1,7,7,7,0,0
+J336_N08_X_linear_motor,Stages/brackets.pdf,339,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J337_N08_draw_servo,Stages/brackets.pdf,340,bracket,EN AW-6082-T6,1,10,10,0,0,0
+J338_N08_draw_servo,Stages/brackets.pdf,341,bracket,EN AW-6082-T6,1,34,34,2,0,0
+J339_N08_draw_servo,Stages/brackets.pdf,342,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J340_N08_Y_linear_motor-1,Stages/brackets.pdf,343,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J341_N08_Y_linear_motor-1,Stages/brackets.pdf,344,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J342_N08_Y_linear_motor-1,Stages/brackets.pdf,345,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J343_N08_Y_linear_motor1,Stages/brackets.pdf,346,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J344_N08_Y_linear_motor1,Stages/brackets.pdf,347,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J345_N08_Y_linear_motor1,Stages/brackets.pdf,348,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J346_N09_Linear_motor_trackL,Stages/brackets.pdf,349,bracket,EN AW-6082-T6,1,12,12,4,0,0
+J347_N09_Linear_motor_trackL,Stages/brackets.pdf,350,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J348_N09_Linear_motor_trackL,Stages/brackets.pdf,351,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J349_N09_Linear_motor_trackL,Stages/brackets.pdf,352,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J350_N09_Linear_motor_trackL,Stages/brackets.pdf,353,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J351_N09_Linear_motor_trackR,Stages/brackets.pdf,354,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J352_N09_Linear_motor_trackR,Stages/brackets.pdf,355,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J353_N09_Linear_motor_trackR,Stages/brackets.pdf,356,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J354_N09_Linear_motor_trackR,Stages/brackets.pdf,357,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J355_N09_Gate_servo,Stages/brackets.pdf,358,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J356_N09_Gate_servo,Stages/brackets.pdf,359,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J357_N09_Gate_servo,Stages/brackets.pdf,360,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J358_N09_Servo_wedge_liftL,Stages/brackets.pdf,361,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J359_N09_Servo_wedge_liftL,Stages/brackets.pdf,362,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J360_N09_Servo_wedge_liftL,Stages/brackets.pdf,363,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J361_N09_Servo_wedge_liftL,Stages/brackets.pdf,364,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J362_N09_Servo_wedge_liftR,Stages/brackets.pdf,365,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J363_N09_Servo_wedge_liftR,Stages/brackets.pdf,366,bracket,EN AW-6082-T6,1,28,28,0,0,0
+J364_N09_Servo_wedge_liftR,Stages/brackets.pdf,367,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J365_N09_Servo_wedge_liftR,Stages/brackets.pdf,368,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J366_N10_servo_rail-1,Stages/brackets.pdf,369,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J367_N10_servo_rail-1,Stages/brackets.pdf,370,bracket,EN AW-6082-T6,1,10,10,6,0,0
+J368_N10_servo_rail1,Stages/brackets.pdf,371,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J369_N10_servo_rail1,Stages/brackets.pdf,372,bracket,EN AW-6082-T6,1,2,2,2,0,0
+J370_N10_servo_rail1,Stages/brackets.pdf,373,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J371_N10_servo_rail0,Stages/brackets.pdf,374,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J372_N10_servo_rail0,Stages/brackets.pdf,375,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J373_N10_servo_rail0,Stages/brackets.pdf,376,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J374_N10_nest_lift,Stages/brackets.pdf,377,bracket,EN AW-6082-T6,1,12,12,2,0,0
+J375_N10_nest_lift,Stages/brackets.pdf,378,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J376_N10_nest_lift,Stages/brackets.pdf,379,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J377_N10_guided_lift-1,Stages/brackets.pdf,380,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J378_N10_guided_lift-1,Stages/brackets.pdf,381,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J379_N10_guided_lift1,Stages/brackets.pdf,382,bracket,EN AW-6082-T6,1,9,9,0,0,0
+J380_N10_guided_lift1,Stages/brackets.pdf,383,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J381_N11_X_servo_rail,Stages/brackets.pdf,384,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J502_N11_X_servo_rail,Stages/brackets.pdf,385,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J382_N11_Z_servo_guide,Stages/brackets.pdf,386,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J383_N11_Z_servo_guide,Stages/brackets.pdf,387,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J384_N11_Z_servo_guide,Stages/brackets.pdf,388,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J385_N11_Z_servo_guide,Stages/brackets.pdf,389,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J386_N14_X_motor,Stages/brackets.pdf,390,bracket,EN AW-6082-T6,1,17,16,12,0,0
+J387_N14_X_motor,Stages/brackets.pdf,391,bracket,EN AW-6082-T6,1,11,11,2,0,0
+J388_N14_X_motor,Stages/brackets.pdf,392,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J389_N14_X_motor,Stages/brackets.pdf,393,bracket,EN AW-6082-T6,1,0,0,0,0,0
+J390_N14_-408_linear_motor,Stages/brackets.pdf,394,bracket,EN AW-6082-T6,1,18,18,6,0,0
+J391_N14_-408_linear_motor,Stages/brackets.pdf,395,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J392_N14_408_linear_motor,Stages/brackets.pdf,396,bracket,EN AW-6082-T6,1,23,23,2,0,0
+J393_N14_408_linear_motor,Stages/brackets.pdf,397,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J394_N14_408_linear_motor,Stages/brackets.pdf,398,bracket,EN AW-6082-T6,1,9,9,4,0,0
+J395_N14_408_linear_motor,Stages/brackets.pdf,399,bracket,EN AW-6082-T6,1,8,8,8,0,0
+J396_N14_brake_drive,Stages/brackets.pdf,400,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J397_N14_brake_drive,Stages/brackets.pdf,401,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J398_N14_brake_drive,Stages/brackets.pdf,402,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J399_N14_brake_drive,Stages/brackets.pdf,403,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J400_N14_brake_drive,Stages/brackets.pdf,404,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J401_N14_brake_drive,Stages/brackets.pdf,405,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J402_N14_brake_drive,Stages/brackets.pdf,406,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J403_N15_belt_axis,Stages/brackets.pdf,407,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J404_N15_belt_axis,Stages/brackets.pdf,408,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J405_N15_belt_axis,Stages/brackets.pdf,409,bracket,EN AW-6082-T6,1,12,12,8,0,0
+J406_N15_belt_axis,Stages/brackets.pdf,410,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J407_N15_belt_axis,Stages/brackets.pdf,411,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J408_N15_guided_cam_drive,Stages/brackets.pdf,412,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J409_N15_guided_cam_drive,Stages/brackets.pdf,413,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J410_N15_guided_cam_drive,Stages/brackets.pdf,414,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J411_N15_lift_drive,Stages/brackets.pdf,415,bracket,EN AW-6082-T6,1,9,8,0,0,0
+J412_N15_lift_drive,Stages/brackets.pdf,416,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J413_N15_lift_drive,Stages/brackets.pdf,417,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J414_N16_X_drive_L,Stages/brackets.pdf,418,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J415_N16_X_drive_L,Stages/brackets.pdf,419,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J416_N16_X_drive_L,Stages/brackets.pdf,420,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J417_N16_X_drive_R,Stages/brackets.pdf,421,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J418_N16_X_drive_R,Stages/brackets.pdf,422,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J419_N16_X_drive_R,Stages/brackets.pdf,423,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J420_N16_Wipe_drive,Stages/brackets.pdf,424,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J421_N16_Wipe_drive,Stages/brackets.pdf,425,bracket,EN AW-6082-T6,1,7,7,4,0,0
+J422_N16_Wipe_drive,Stages/brackets.pdf,426,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J423_N16_Y_linear_motor_L,Stages/brackets.pdf,427,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J424_N16_Y_linear_motor_L,Stages/brackets.pdf,428,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J425_N16_Y_linear_motor_L,Stages/brackets.pdf,429,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J503_N16_Y_linear_motor_R,Stages/brackets.pdf,430,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J426_N16_Y_linear_motor_R,Stages/brackets.pdf,431,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J427_N16_Y_linear_motor_R,Stages/brackets.pdf,432,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J428_N16_Y_linear_motor_R,Stages/brackets.pdf,433,bracket,S275JR,1,2,2,0,0,0
+J429_N16_Y_linear_motor_R,Stages/brackets.pdf,434,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J430_N16_Y_linear_motor_R,Stages/brackets.pdf,435,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J431_N16_Print_rail,Stages/brackets.pdf,436,bracket,EN AW-6082-T6,1,13,13,0,0,0
+J432_N16_Print_rail,Stages/brackets.pdf,437,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J433_N16_Print_rail,Stages/brackets.pdf,438,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J434_N16_Print_rail,Stages/brackets.pdf,439,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J504_N16_Lift_stage_L,Stages/brackets.pdf,440,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J435_N16_Lift_stage_L,Stages/brackets.pdf,441,bracket,EN AW-6082-T6,1,4,4,2,0,0
+J436_N16_Lift_stage_L,Stages/brackets.pdf,442,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J437_N16_Lift_stage_L,Stages/brackets.pdf,443,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J438_N16_Lift_stage_R,Stages/brackets.pdf,444,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J439_N16_Lift_stage_R,Stages/brackets.pdf,445,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J440_N16_Lift_stage_R,Stages/brackets.pdf,446,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J441_N16_Lift_stage_R,Stages/brackets.pdf,447,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J442_N18_Lift_drive_inner,Stages/brackets.pdf,448,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J443_N18_Lift_drive_inner,Stages/brackets.pdf,449,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J444_N18_Lift_drive_inner,Stages/brackets.pdf,450,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J445_N18_Lift_drive_outer,Stages/brackets.pdf,451,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J446_N18_Lift_drive_outer,Stages/brackets.pdf,452,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J447_N18_Lift_drive_outer,Stages/brackets.pdf,453,bracket,EN AW-6082-T6,1,8,8,2,0,0
+J448_N18_Cross_wedge-1,Stages/brackets.pdf,454,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J449_N18_Cross_wedge-1,Stages/brackets.pdf,455,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J450_N18_Cross_wedge-1,Stages/brackets.pdf,456,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J451_N18_Cross_wedge-1,Stages/brackets.pdf,457,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J452_N18_Cross_wedge1,Stages/brackets.pdf,458,bracket,EN AW-6082-T6,1,5,5,0,0,0
+J453_N18_Cross_wedge1,Stages/brackets.pdf,459,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J454_N18_Cross_wedge1,Stages/brackets.pdf,460,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J455_N18_Cross_wedge1,Stages/brackets.pdf,461,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J456_N18_Origin_wedge-1,Stages/brackets.pdf,462,bracket,EN AW-6082-T6,1,9,9,2,0,0
+J457_N18_Origin_wedge-1,Stages/brackets.pdf,463,bracket,EN AW-6082-T6,1,9,9,3,0,0
+J458_N18_Origin_wedge-1,Stages/brackets.pdf,464,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J459_N18_Origin_wedge1,Stages/brackets.pdf,465,bracket,EN AW-6082-T6,1,3,3,0,0,0
+J460_N18_Origin_wedge1,Stages/brackets.pdf,466,bracket,EN AW-6082-T6,1,11,11,2,0,0
+J461_N18_Origin_wedge1,Stages/brackets.pdf,467,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J462_N19_Servo_rail-355,Stages/brackets.pdf,468,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J505_N19_Servo_rail-355,Stages/brackets.pdf,469,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J463_N19_Servo_rail315,Stages/brackets.pdf,470,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J506_N19_Servo_rail315,Stages/brackets.pdf,471,bracket,EN AW-6082-T6,1,4,4,4,0,0
+J464_N19_Cascade_1_0,Stages/brackets.pdf,472,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J465_N19_Cascade_1_0,Stages/brackets.pdf,473,bracket,EN AW-6082-T6,1,10,10,2,0,0
+J466_N19_Cascade_1_0,Stages/brackets.pdf,474,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J467_N19_Cascade_1_0,Stages/brackets.pdf,475,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J468_N19_Cascade_1_0,Stages/brackets.pdf,476,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J469_N19_Cascade_0_0,Stages/brackets.pdf,477,bracket,EN AW-6082-T6,1,11,11,0,0,0
+J470_N19_Cascade_0_0,Stages/brackets.pdf,478,bracket,EN AW-6082-T6,1,8,8,4,0,0
+J471_N19_Cascade_0_0,Stages/brackets.pdf,479,bracket,EN AW-6082-T6,1,12,12,0,0,0
+J472_N19_Cascade_0_0,Stages/brackets.pdf,480,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J473_S-Dry-exchange_entry_slide,Stages/brackets.pdf,481,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J474_S-Dry-exchange_entry_slide,Stages/brackets.pdf,482,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J475_S-Dry-exchange_entry_slide,Stages/brackets.pdf,483,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J476_S-Dry-exchange_exit_slide,Stages/brackets.pdf,484,bracket,EN AW-6082-T6,1,0,0,0,0,0
+J477_S-Dry-exchange_exit_slide,Stages/brackets.pdf,485,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J478_S-Dry-exchange_exit_slide,Stages/brackets.pdf,486,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J479_S-Dry-exchange_Brake_linear_motor_Y,Stages/brackets.pdf,487,bracket,EN AW-6082-T6,1,22,22,18,0,0
+J480_S-Dry-exchange_Brake_linear_motor_Y,Stages/brackets.pdf,488,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J481_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,489,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J482_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,490,bracket,EN AW-6082-T6,1,6,6,0,0,0
+J483_S-Reference-witness_Linear_motor_track,Stages/brackets.pdf,491,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J484_S-Service-cassette_DrivePinion,Stages/brackets.pdf,492,bracket,EN AW-6082-T6,1,5,5,2,0,0
+J485_S-Service-cassette_DrivePinion,Stages/brackets.pdf,493,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J486_S-Service-cassette_DrivePinion,Stages/brackets.pdf,494,bracket,EN AW-6082-T6,1,6,6,6,0,0
+J487_S-Service-cassette_PlugDrive,Stages/brackets.pdf,495,bracket,EN AW-6082-T6,1,3,3,1,0,0
+J488_S-Service-cassette_PlugDrive,Stages/brackets.pdf,496,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J489_S-Service-cassette_PlugDrive,Stages/brackets.pdf,497,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J490_S-Service-cassette_PlugDrive,Stages/brackets.pdf,498,bracket,EN AW-6082-T6,1,4,4,0,0,0
+J491_S-Service-cassette_BrakeLift,Stages/brackets.pdf,499,bracket,EN AW-6082-T6,1,9,9,2,0,0
+J492_S-Service-cassette_BrakeLift,Stages/brackets.pdf,500,bracket,EN AW-6082-T6,1,7,7,0,0,0
+J493_S-Service-cassette_BrakeLift,Stages/brackets.pdf,501,bracket,EN AW-6082-T6,1,2,2,0,0,0
+J494_S-Service-cassette_BrakeLift,Stages/brackets.pdf,502,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J495_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,503,bracket,EN AW-6082-T6,1,8,8,0,0,0
+J496_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,504,bracket,EN AW-6082-T6,1,6,6,2,0,0
+J497_S-Utility-witness_Encoder_belt_axis,Stages/brackets.pdf,505,bracket,EN AW-6082-T6,1,6,6,6,0,0
+A-Datum-press_Y2_Linear_motor_belt_cover,Stages/drives.pdf,1,belt cover,"PETG, printed",1,3,1,0,0,0
+A-Datum-press_Y2_Linear_motor_fixed_block,Stages/drives.pdf,2,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+A-Datum-press_Y2_Linear_motor_free_block,Stages/drives.pdf,3,free block,EN AW-6082-T6,1,4,4,2,1,0
+A-Datum-press_Y2_Linear_motor_motor_plate,Stages/drives.pdf,4,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+A-Datum-press_Y2_Linear_motor_nut,Stages/drives.pdf,5,nut,EN AW-7075-T6,1,7,7,6,0,0
+A-Datum-press_Y2_Linear_motor_rail,Stages/drives.pdf,6,rail,S235 bright flat,1,32,32,26,0,0
+A-Datum-press_Z3_Brake_servo_press_belt_cover,Stages/drives.pdf,7,belt cover,"PETG, printed",1,3,1,0,0,0
+A-Datum-press_Z3_Brake_servo_press_fixed_block,Stages/drives.pdf,8,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+A-Datum-press_Z3_Brake_servo_press_motor_plate,Stages/drives.pdf,9,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+A-Datum-press_Z3_Brake_servo_press_nut,Stages/drives.pdf,10,nut,EN AW-7075-T6,1,9,9,8,0,0
+A-Lead-comb_Y1_-1_Y_drive_belt_cover,Stages/drives.pdf,11,belt cover,"PETG, printed",1,3,1,0,0,0
+A-Lead-comb_Y1_-1_Y_drive_fixed_block,Stages/drives.pdf,12,fixed block,EN AW-6082-T6,1,9,9,5,1,0
+A-Lead-comb_Y1_-1_Y_drive_free_block,Stages/drives.pdf,13,free block,EN AW-6082-T6,1,4,4,2,1,0
+A-Lead-comb_Y1_-1_Y_drive_motor_plate,Stages/drives.pdf,14,motor plate,"EN AW-6082-T6, plate 8 mm",1,13,8,1,0,0
+A-Lead-comb_Y1_-1_Y_drive_nut,Stages/drives.pdf,15,nut,EN AW-7075-T6,1,7,7,6,0,0
+A-Lead-comb_Y1_-1_Y_drive_rail,Stages/drives.pdf,16,rail,S235 bright flat,1,26,26,18,0,0
+A-Lead-comb_Y1_1_Y_drive_belt_cover,Stages/drives.pdf,17,belt cover,"PETG, printed",1,3,1,0,0,0
+A-Lead-comb_Y1_1_Y_drive_fixed_block,Stages/drives.pdf,18,fixed block,EN AW-6082-T6,1,9,9,5,1,0
+A-Lead-comb_Y1_1_Y_drive_free_block,Stages/drives.pdf,19,free block,EN AW-6082-T6,1,4,4,2,1,0
+A-Lead-comb_Y1_1_Y_drive_motor_plate,Stages/drives.pdf,20,motor plate,"EN AW-6082-T6, plate 8 mm",1,13,8,1,0,0
+A-Lead-comb_Y1_1_Y_drive_nut,Stages/drives.pdf,21,nut,EN AW-7075-T6,1,7,7,6,0,0
+A-Lead-comb_Y1_1_Y_drive_rail,Stages/drives.pdf,22,rail,S235 bright flat,1,26,26,18,0,0
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,Stages/drives.pdf,23,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+A-Lead-comb_Z3_braked_Z_servo_belt_cover,Stages/drives.pdf,24,belt cover,"PETG, printed",1,3,1,0,0,0
+A-Lead-comb_Z3_braked_Z_servo_motor_plate,Stages/drives.pdf,25,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+A-Lead-comb_Z3_braked_Z_servo_pulley_shaft,Stages/drives.pdf,26,pulley shaft,steel,1,1,0,0,1,4
+A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,Stages/drives.pdf,27,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+A-Regrip-cradle_Z6_Z_braked_screw_coupling_housing,Stages/drives.pdf,28,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+A-Regrip-cradle_Z6_Z_braked_screw_fixed_block,Stages/drives.pdf,29,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+A-Regrip-cradle_Z6_Z_braked_screw_nut,Stages/drives.pdf,30,nut,EN AW-7075-T6,1,7,7,6,0,0
+A-Regrip-cradle_Z6_Z_braked_screw_rail,Stages/drives.pdf,31,rail,EN AW-6082-T6,1,23,23,7,0,0
+A-Service-holder_Z5_Z_electric_slide_belt_cover,Stages/drives.pdf,32,belt cover,"PETG, printed",1,3,1,0,0,0
+A-Service-holder_Z5_Z_electric_slide_fixed_block,Stages/drives.pdf,33,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+A-Service-holder_Z5_Z_electric_slide_motor_plate,Stages/drives.pdf,34,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+A-Service-holder_Z5_Z_electric_slide_nut,Stages/drives.pdf,35,nut,EN AW-7075-T6,1,5,5,4,0,0
+A-Service-holder_Z5_Z_electric_slide_rail,Stages/drives.pdf,36,rail,EN AW-6082-T6,1,6,6,6,0,0
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,Stages/drives.pdf,37,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+C-Board-production_Y2_Y_motor_guide-1_belt_cover,Stages/drives.pdf,38,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Board-production_Y2_Y_motor_guide-1_motor_plate,Stages/drives.pdf,39,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+C-Board-production_Y2_Y_motor_guide-1_pulley_shaft,Stages/drives.pdf,40,pulley shaft,steel,1,1,0,0,1,4
+C-Board-production_Z3_Brake_lift_stage-1_centring_ring,Stages/drives.pdf,41,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+C-Board-production_Z3_Brake_lift_stage-1_coupling_housing,Stages/drives.pdf,42,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+C-Board-production_Z3_Brake_lift_stage-1_fixed_block,Stages/drives.pdf,43,fixed block,EN AW-6082-T6,1,12,12,6,1,0
+C-Board-production_Z3_Brake_lift_stage-1_nut,Stages/drives.pdf,44,nut,EN AW-7075-T6,1,7,7,6,0,0
+C-Board-production_Z3_Brake_lift_stage-1_rail,Stages/drives.pdf,45,rail,EN AW-6082-T6,1,6,6,2,0,0
+C-Board-production_Z3_Brake_lift_stage1_belt_cover,Stages/drives.pdf,46,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Board-production_Z3_Brake_lift_stage1_fixed_block,Stages/drives.pdf,47,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+C-Board-production_Z3_Brake_lift_stage1_motor_plate,Stages/drives.pdf,48,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Board-production_Z3_Brake_lift_stage1_nut,Stages/drives.pdf,49,nut,EN AW-7075-T6,1,7,7,6,0,0
+C-Board-production_Z3_Brake_lift_stage1_rail,Stages/drives.pdf,50,rail,EN AW-6082-T6,1,6,6,2,0,0
+C-Dry-pattern-bench_X1_linear_stage_belt_cover,Stages/drives.pdf,51,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Dry-pattern-bench_X1_linear_stage_fixed_block,Stages/drives.pdf,52,fixed block,EN AW-6082-T6,1,10,10,8,1,0
+C-Dry-pattern-bench_X1_linear_stage_free_block,Stages/drives.pdf,53,free block,EN AW-6082-T6,1,4,4,2,1,0
+C-Dry-pattern-bench_X1_linear_stage_motor_plate,Stages/drives.pdf,54,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Dry-pattern-bench_X1_linear_stage_nut,Stages/drives.pdf,55,nut,EN AW-7075-T6,1,7,7,6,0,0
+C-Dry-pattern-bench_X1_linear_stage_rail,Stages/drives.pdf,56,rail,EN AW-6082-T6,1,11,11,11,0,0
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,Stages/drives.pdf,57,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+C-Forge-verification_X1_X_linear_motor_belt_cover,Stages/drives.pdf,58,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Forge-verification_X1_X_linear_motor_motor_plate,Stages/drives.pdf,59,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+C-Forge-verification_X1_X_linear_motor_pulley_shaft,Stages/drives.pdf,60,pulley shaft,steel,1,1,0,0,1,4
+C-Forge-verification_Y2_Y_servo_-145_belt_cover,Stages/drives.pdf,61,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Forge-verification_Y2_Y_servo_-145_fixed_block,Stages/drives.pdf,62,fixed block,EN AW-6082-T6,1,6,6,4,1,0
+C-Forge-verification_Y2_Y_servo_-145_free_block,Stages/drives.pdf,63,free block,EN AW-6082-T6,1,4,4,2,1,0
+C-Forge-verification_Y2_Y_servo_-145_motor_plate,Stages/drives.pdf,64,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Forge-verification_Y2_Y_servo_-145_nut,Stages/drives.pdf,65,nut,EN AW-7075-T6,1,5,5,4,0,0
+C-Forge-verification_Y2_Y_servo_-145_rail,Stages/drives.pdf,66,rail,EN AW-6082-T6,1,14,14,14,0,0
+C-Forge-verification_Y2_Y_servo_115_belt_cover,Stages/drives.pdf,67,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Forge-verification_Y2_Y_servo_115_fixed_block,Stages/drives.pdf,68,fixed block,EN AW-6082-T6,1,6,6,4,1,0
+C-Forge-verification_Y2_Y_servo_115_free_block,Stages/drives.pdf,69,free block,EN AW-6082-T6,1,4,4,2,1,0
+C-Forge-verification_Y2_Y_servo_115_motor_plate,Stages/drives.pdf,70,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Forge-verification_Y2_Y_servo_115_nut,Stages/drives.pdf,71,nut,EN AW-7075-T6,1,5,5,4,0,0
+C-Forge-verification_Y2_Y_servo_115_rail,Stages/drives.pdf,72,rail,EN AW-6082-T6,1,12,12,12,0,0
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,Stages/drives.pdf,73,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+C-Offline-controls_Y1_Brake_belt_axis0_belt_cover,Stages/drives.pdf,74,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Offline-controls_Y1_Brake_belt_axis0_motor_plate,Stages/drives.pdf,75,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+C-Offline-controls_Y1_Brake_belt_axis0_pulley_shaft,Stages/drives.pdf,76,pulley shaft,steel,1,1,0,0,1,4
+C-Offline-controls_Y1_Brake_belt_axis1_centring_ring,Stages/drives.pdf,77,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+C-Offline-controls_Y1_Brake_belt_axis1_coupling_housing,Stages/drives.pdf,78,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+C-Offline-controls_Y1_Brake_belt_axis1_fixed_block,Stages/drives.pdf,79,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+C-Offline-controls_Y1_Brake_belt_axis1_free_block,Stages/drives.pdf,80,free block,EN AW-6082-T6,1,4,4,2,1,0
+C-Offline-controls_Y1_Brake_belt_axis1_nut,Stages/drives.pdf,81,nut,EN AW-7075-T6,1,7,7,6,0,0
+C-Offline-controls_Y1_Brake_belt_axis1_rail,Stages/drives.pdf,82,rail,S235 bright flat,1,26,26,26,0,0
+C-Offline-controls_Z2_Braked_vertical_guide_belt_cover,Stages/drives.pdf,83,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Offline-controls_Z2_Braked_vertical_guide_fixed_block,Stages/drives.pdf,84,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+C-Offline-controls_Z2_Braked_vertical_guide_free_block,Stages/drives.pdf,85,free block,EN AW-6082-T6,1,4,4,2,1,0
+C-Offline-controls_Z2_Braked_vertical_guide_motor_plate,Stages/drives.pdf,86,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Offline-controls_Z2_Braked_vertical_guide_nut,Stages/drives.pdf,87,nut,EN AW-7075-T6,1,7,7,6,0,0
+C-Offline-controls_Z2_Braked_vertical_guide_rail,Stages/drives.pdf,88,rail,EN AW-6082-T6,1,11,11,11,0,0
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,Stages/drives.pdf,89,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+C-Passive-scanner_Y1_Linear_motor_trackL_belt_cover,Stages/drives.pdf,90,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Passive-scanner_Y1_Linear_motor_trackL_motor_plate,Stages/drives.pdf,91,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+C-Passive-scanner_Y1_Linear_motor_trackL_pulley_shaft,Stages/drives.pdf,92,pulley shaft,steel,1,1,0,0,1,4
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,Stages/drives.pdf,93,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+C-Passive-scanner_Y1_Linear_motor_trackR_belt_cover,Stages/drives.pdf,94,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Passive-scanner_Y1_Linear_motor_trackR_motor_plate,Stages/drives.pdf,95,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+C-Passive-scanner_Y1_Linear_motor_trackR_pulley_shaft,Stages/drives.pdf,96,pulley shaft,steel,1,1,0,0,1,4
+C-Passive-scanner_Z2_Servo_wedge_liftL_belt_cover,Stages/drives.pdf,97,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Passive-scanner_Z2_Servo_wedge_liftL_fixed_block,Stages/drives.pdf,98,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+C-Passive-scanner_Z2_Servo_wedge_liftL_motor_plate,Stages/drives.pdf,99,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Passive-scanner_Z2_Servo_wedge_liftL_nut,Stages/drives.pdf,100,nut,EN AW-7075-T6,1,5,5,4,0,0
+C-Passive-scanner_Z2_Servo_wedge_liftL_rail,Stages/drives.pdf,101,rail,EN AW-6082-T6,1,5,5,5,0,0
+C-Passive-scanner_Z2_Servo_wedge_liftR_belt_cover,Stages/drives.pdf,102,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Passive-scanner_Z2_Servo_wedge_liftR_fixed_block,Stages/drives.pdf,103,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+C-Passive-scanner_Z2_Servo_wedge_liftR_motor_plate,Stages/drives.pdf,104,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Passive-scanner_Z2_Servo_wedge_liftR_nut,Stages/drives.pdf,105,nut,EN AW-7075-T6,1,7,7,6,0,0
+C-Passive-scanner_Z2_Servo_wedge_liftR_rail,Stages/drives.pdf,106,rail,EN AW-6082-T6,1,5,5,5,0,0
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,Stages/drives.pdf,107,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+C-Receiver-adapter_Y1_linear_motor-1_belt_cover,Stages/drives.pdf,108,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Receiver-adapter_Y1_linear_motor-1_motor_plate,Stages/drives.pdf,109,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+C-Receiver-adapter_Y1_linear_motor-1_pulley_shaft,Stages/drives.pdf,110,pulley shaft,steel,1,1,0,0,1,4
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,Stages/drives.pdf,111,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+C-Receiver-adapter_Y1_linear_motor1_belt_cover,Stages/drives.pdf,112,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Receiver-adapter_Y1_linear_motor1_motor_plate,Stages/drives.pdf,113,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+C-Receiver-adapter_Y1_linear_motor1_pulley_shaft,Stages/drives.pdf,114,pulley shaft,steel,1,1,0,0,1,4
+C-Receiver-adapter_Z2_linear_forcer_belt_cover,Stages/drives.pdf,115,belt cover,"PETG, printed",1,3,1,0,0,0
+C-Receiver-adapter_Z2_linear_forcer_fixed_block,Stages/drives.pdf,116,fixed block,EN AW-6082-T6,1,9,9,7,1,0
+C-Receiver-adapter_Z2_linear_forcer_motor_plate,Stages/drives.pdf,117,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+C-Receiver-adapter_Z2_linear_forcer_nut,Stages/drives.pdf,118,nut,EN AW-7075-T6,1,7,7,6,0,0
+C-Receiver-adapter_Z2_linear_forcer_rail,Stages/drives.pdf,119,rail,EN AW-6082-T6,1,7,7,7,0,0
+E-Distribution_Z2_Braked_guided_ram_rack,Stages/drives.pdf,120,rack,module 1 rack,1,2,2,2,0,0
+E-Distribution_Z2_Braked_guided_ram_rail,Stages/drives.pdf,121,rail,EN AW-6082-T6,1,7,7,7,0,0
+E-Distribution_Z2_Braked_guided_ram_reducing_bush_0,Stages/drives.pdf,122,reducing bush,steel,1,2,1,0,0,5
+E-Drive_Y1_Brake_screw_stage_centring_ring,Stages/drives.pdf,123,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+E-Drive_Y1_Brake_screw_stage_coupling_housing,Stages/drives.pdf,124,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+E-Drive_Y1_Brake_screw_stage_fixed_block,Stages/drives.pdf,125,fixed block,EN AW-6082-T6,1,14,10,8,1,0
+E-Drive_Y1_Brake_screw_stage_free_block,Stages/drives.pdf,126,free block,EN AW-6082-T6,1,4,4,2,1,0
+E-Drive_Y1_Brake_screw_stage_nut,Stages/drives.pdf,127,nut,EN AW-7075-T6,1,7,7,6,0,0
+E-Drive_Y1_Brake_screw_stage_rail,Stages/drives.pdf,128,rail,EN AW-6082-T6,1,14,14,14,0,0
+E-Harness_Y1_-1telescopic_servo_belt_cover,Stages/drives.pdf,129,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Harness_Y1_-1telescopic_servo_fixed_block,Stages/drives.pdf,130,fixed block,EN AW-6082-T6,1,9,9,5,1,0
+E-Harness_Y1_-1telescopic_servo_free_block,Stages/drives.pdf,131,free block,EN AW-6082-T6,1,4,4,2,1,0
+E-Harness_Y1_-1telescopic_servo_motor_plate,Stages/drives.pdf,132,motor plate,"EN AW-6082-T6, plate 8 mm",1,13,8,1,0,0
+E-Harness_Y1_-1telescopic_servo_nut,Stages/drives.pdf,133,nut,EN AW-7075-T6,1,7,7,6,0,0
+E-Harness_Y1_-1telescopic_servo_rail,Stages/drives.pdf,134,rail,S235 bright flat,1,27,27,19,0,0
+E-Harness_Y1_1telescopic_servo_belt_cover,Stages/drives.pdf,135,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Harness_Y1_1telescopic_servo_fixed_block,Stages/drives.pdf,136,fixed block,EN AW-6082-T6,1,9,9,5,1,0
+E-Harness_Y1_1telescopic_servo_free_block,Stages/drives.pdf,137,free block,EN AW-6082-T6,1,4,4,2,1,0
+E-Harness_Y1_1telescopic_servo_motor_plate,Stages/drives.pdf,138,motor plate,"EN AW-6082-T6, plate 8 mm",1,13,8,1,0,0
+E-Harness_Y1_1telescopic_servo_nut,Stages/drives.pdf,139,nut,EN AW-7075-T6,1,7,7,6,0,0
+E-Harness_Y1_1telescopic_servo_rail,Stages/drives.pdf,140,rail,S235 bright flat,1,27,27,19,0,0
+E-Harness_Z3_mast_bearing_sleeve,Stages/drives.pdf,141,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+E-Harness_Z3_mast_belt_cover,Stages/drives.pdf,142,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Harness_Z3_mast_motor_plate,Stages/drives.pdf,143,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+E-Harness_Z3_mast_pulley_shaft,Stages/drives.pdf,144,pulley shaft,steel,1,1,0,0,1,4
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,Stages/drives.pdf,145,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+E-Linear_X1_F240_X_motor_rail_belt_cover,Stages/drives.pdf,146,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Linear_X1_F240_X_motor_rail_motor_plate,Stages/drives.pdf,147,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+E-Linear_X1_F240_X_motor_rail_pulley_shaft,Stages/drives.pdf,148,pulley shaft,steel,1,1,0,0,1,4
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,Stages/drives.pdf,149,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+E-Linear_Y2_Y_servo_guide_belt_cover,Stages/drives.pdf,150,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Linear_Y2_Y_servo_guide_motor_plate,Stages/drives.pdf,151,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+E-Linear_Y2_Y_servo_guide_pulley_shaft,Stages/drives.pdf,152,pulley shaft,steel,1,1,0,0,1,4
+E-Linear_Z3_braked_Z_slide_belt_cover,Stages/drives.pdf,153,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Linear_Z3_braked_Z_slide_fixed_block,Stages/drives.pdf,154,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+E-Linear_Z3_braked_Z_slide_motor_plate,Stages/drives.pdf,155,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+E-Linear_Z3_braked_Z_slide_nut,Stages/drives.pdf,156,nut,EN AW-7075-T6,1,5,5,4,0,0
+E-Linear_Z3_braked_Z_slide_rail,Stages/drives.pdf,157,rail,EN AW-6082-T6,1,5,5,5,0,0
+E-Metrology_Z2_guided_Z_drive-46_belt_cover,Stages/drives.pdf,158,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Metrology_Z2_guided_Z_drive-46_fixed_block,Stages/drives.pdf,159,fixed block,EN AW-6082-T6,1,10,10,8,1,0
+E-Metrology_Z2_guided_Z_drive-46_motor_plate,Stages/drives.pdf,160,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+E-Metrology_Z2_guided_Z_drive-46_nut,Stages/drives.pdf,161,nut,EN AW-7075-T6,1,7,7,6,0,0
+E-Metrology_Z2_guided_Z_drive-46_rail,Stages/drives.pdf,162,rail,EN AW-6082-T6,1,5,5,5,0,0
+E-Metrology_Z2_guided_Z_drive18_rail,Stages/drives.pdf,163,rail,EN AW-6082-T6,1,5,5,5,0,0
+E-Rotary_Z2_braked_Z_guide-40_belt_cover,Stages/drives.pdf,164,belt cover,"PETG, printed",1,3,1,0,0,0
+E-Rotary_Z2_braked_Z_guide-40_fixed_block,Stages/drives.pdf,165,fixed block,EN AW-6082-T6,1,10,10,8,1,0
+E-Rotary_Z2_braked_Z_guide-40_motor_plate,Stages/drives.pdf,166,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+E-Rotary_Z2_braked_Z_guide-40_nut,Stages/drives.pdf,167,nut,EN AW-7075-T6,1,7,7,6,0,0
+E-Rotary_Z2_braked_Z_guide-40_rail,Stages/drives.pdf,168,rail,EN AW-6082-T6,1,5,5,5,0,0
+E-Rotary_Z2_braked_Z_guide16_rail,Stages/drives.pdf,169,rail,EN AW-6082-T6,1,5,5,5,0,0
+E-Storage_Z3_Braked_screw_Z_centring_ring,Stages/drives.pdf,170,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+E-Storage_Z3_Braked_screw_Z_coupling_housing,Stages/drives.pdf,171,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+E-Storage_Z3_Braked_screw_Z_fixed_block,Stages/drives.pdf,172,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+E-Storage_Z3_Braked_screw_Z_nut,Stages/drives.pdf,173,nut,EN AW-7075-T6,1,7,7,6,0,0
+E-Storage_Z3_Braked_screw_Z_rail,Stages/drives.pdf,174,rail,EN AW-6082-T6,1,7,7,7,0,0
+H-Assembly-jig_Y2_linear_motor_rack,Stages/drives.pdf,175,rack,module 1 rack,1,0,0,0,0,0
+H-Assembly-jig_Y2_linear_motor_rail,Stages/drives.pdf,176,rail,EN AW-6082-T6,1,7,7,7,0,0
+H-Assembly-jig_Y2_linear_motor_reducing_bush_1,Stages/drives.pdf,177,reducing bush,steel,1,2,1,0,0,5
+H-Assembly-jig_Z5_Z_servo_rack,Stages/drives.pdf,178,rack,module 1 rack,1,0,0,0,0,0
+H-Assembly-jig_Z5_Z_servo_rail,Stages/drives.pdf,179,rail,EN AW-6082-T6,1,7,7,7,0,0
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,Stages/drives.pdf,180,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+H-Datum-fixture_Y1_Servo_rail_belt_cover,Stages/drives.pdf,181,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Datum-fixture_Y1_Servo_rail_motor_plate,Stages/drives.pdf,182,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+H-Datum-fixture_Y1_Servo_rail_pulley_shaft,Stages/drives.pdf,183,pulley shaft,steel,1,1,0,0,1,4
+H-Datum-fixture_Z2_Brake_ram_gearhead_ring_2,Stages/drives.pdf,184,gearhead ring,EN AW-6082-T6,1,1,1,0,0,0
+H-Datum-fixture_Z2_Brake_ram_rack,Stages/drives.pdf,185,rack,module 1 rack,1,2,2,2,0,0
+H-Datum-fixture_Z2_Brake_ram_rail,Stages/drives.pdf,186,rail,EN AW-6082-T6,1,7,7,7,0,0
+H-Finishing_X1_X_screw_stage_belt_cover,Stages/drives.pdf,187,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Finishing_X1_X_screw_stage_fixed_block,Stages/drives.pdf,188,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Finishing_X1_X_screw_stage_free_block,Stages/drives.pdf,189,free block,EN AW-6082-T6,1,2,2,0,1,0
+H-Finishing_X1_X_screw_stage_motor_plate,Stages/drives.pdf,190,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+H-Finishing_X1_X_screw_stage_nut,Stages/drives.pdf,191,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Finishing_X1_X_screw_stage_rail,Stages/drives.pdf,192,rail,EN AW-6082-T6,1,17,17,17,0,0
+H-Finishing_Z3_Braked_plunge_belt_cover,Stages/drives.pdf,193,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Finishing_Z3_Braked_plunge_fixed_block,Stages/drives.pdf,194,fixed block,EN AW-6082-T6,1,10,10,8,1,0
+H-Finishing_Z3_Braked_plunge_motor_plate,Stages/drives.pdf,195,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+H-Finishing_Z3_Braked_plunge_nut,Stages/drives.pdf,196,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Finishing_Z3_Braked_plunge_rail,Stages/drives.pdf,197,rail,EN AW-6082-T6,1,7,7,7,0,0
+H-Form-press_Z2_Brake_cylinder_belt_cover,Stages/drives.pdf,198,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Form-press_Z2_Brake_cylinder_fixed_block,Stages/drives.pdf,199,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Form-press_Z2_Brake_cylinder_motor_plate,Stages/drives.pdf,200,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+H-Form-press_Z2_Brake_cylinder_nut,Stages/drives.pdf,201,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Mill-drill_X1_X_servo_way-1_centring_ring,Stages/drives.pdf,202,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+H-Mill-drill_X1_X_servo_way-1_coupling_housing,Stages/drives.pdf,203,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+H-Mill-drill_X1_X_servo_way-1_fixed_block,Stages/drives.pdf,204,fixed block,EN AW-6082-T6,1,14,10,8,1,0
+H-Mill-drill_X1_X_servo_way-1_free_block,Stages/drives.pdf,205,free block,EN AW-6082-T6,1,4,4,2,1,0
+H-Mill-drill_X1_X_servo_way-1_nut,Stages/drives.pdf,206,nut,EN AW-7075-T6,1,5,5,4,0,0
+H-Mill-drill_X1_X_servo_way-1_rail,Stages/drives.pdf,207,rail,EN AW-6082-T6,1,6,6,6,0,0
+H-Mill-drill_X1_X_servo_way1_centring_ring,Stages/drives.pdf,208,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+H-Mill-drill_X1_X_servo_way1_coupling_housing,Stages/drives.pdf,209,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+H-Mill-drill_X1_X_servo_way1_fixed_block,Stages/drives.pdf,210,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+H-Mill-drill_X1_X_servo_way1_free_block,Stages/drives.pdf,211,free block,EN AW-6082-T6,1,4,4,2,1,0
+H-Mill-drill_X1_X_servo_way1_nut,Stages/drives.pdf,212,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Mill-drill_X1_X_servo_way1_rail,Stages/drives.pdf,213,rail,EN AW-6082-T6,1,6,6,6,0,0
+H-Mill-drill_X2_Clamp_drive_centring_ring,Stages/drives.pdf,214,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+H-Mill-drill_X2_Clamp_drive_coupling_housing,Stages/drives.pdf,215,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+H-Mill-drill_X2_Clamp_drive_fixed_block,Stages/drives.pdf,216,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Mill-drill_X2_Clamp_drive_nut,Stages/drives.pdf,217,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Mill-drill_X2_Clamp_drive_rail,Stages/drives.pdf,218,rail,EN AW-6082-T6,1,11,11,3,0,0
+H-Mill-drill_Y3_Y_servo_way-1_centring_ring,Stages/drives.pdf,219,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+H-Mill-drill_Y3_Y_servo_way-1_coupling_housing,Stages/drives.pdf,220,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+H-Mill-drill_Y3_Y_servo_way-1_fixed_block,Stages/drives.pdf,221,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Mill-drill_Y3_Y_servo_way-1_nut,Stages/drives.pdf,222,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Mill-drill_Y3_Y_servo_way-1_rail,Stages/drives.pdf,223,rail,EN AW-6082-T6,1,9,9,5,0,0
+H-Mill-drill_Y3_Y_servo_way1_rail,Stages/drives.pdf,224,rail,EN AW-6082-T6,1,9,9,5,0,0
+H-Mill-drill_Z4_Braked_servo_Z_centring_ring,Stages/drives.pdf,225,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+H-Mill-drill_Z4_Braked_servo_Z_coupling_housing,Stages/drives.pdf,226,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+H-Mill-drill_Z4_Braked_servo_Z_fixed_block,Stages/drives.pdf,227,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Mill-drill_Z4_Braked_servo_Z_nut,Stages/drives.pdf,228,nut,EN AW-7075-T6,1,5,5,4,0,0
+H-Mill-drill_Z4_Braked_servo_Z_rail,Stages/drives.pdf,229,rail,EN AW-6082-T6,1,6,6,6,0,0
+H-Polymer_X1_X_stage_rack,Stages/drives.pdf,230,rack,module 1 rack,1,4,4,4,0,0
+H-Polymer_X1_X_stage_rail,Stages/drives.pdf,231,rail,EN AW-6082-T6,1,9,9,9,0,0
+H-Polymer_X1_X_stage_reducing_bush_3,Stages/drives.pdf,232,reducing bush,steel,1,2,1,0,0,5
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,Stages/drives.pdf,233,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+H-Polymer_Y2_transfer_drive-1_belt_cover,Stages/drives.pdf,234,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Polymer_Y2_transfer_drive-1_motor_plate,Stages/drives.pdf,235,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+H-Polymer_Y2_transfer_drive-1_pulley_shaft,Stages/drives.pdf,236,pulley shaft,steel,1,1,0,0,1,4
+H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp,Stages/drives.pdf,237,belt clamp,EN AW-6082-T6,1,8,2,0,0,0
+H-Polymer_Y2_transfer_drive-1_second_stage_belt_clamp_2,Stages/drives.pdf,238,belt clamp,EN AW-6082-T6,1,8,2,2,0,0
+H-Polymer_Y2_transfer_drive-1_second_stage_rail,Stages/drives.pdf,239,rail,S235 bright flat,1,21,21,21,0,0
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,Stages/drives.pdf,240,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+H-Polymer_Y2_transfer_drive1_belt_cover,Stages/drives.pdf,241,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Polymer_Y2_transfer_drive1_motor_plate,Stages/drives.pdf,242,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+H-Polymer_Y2_transfer_drive1_pulley_shaft,Stages/drives.pdf,243,pulley shaft,steel,1,1,0,0,1,4
+H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp,Stages/drives.pdf,244,belt clamp,EN AW-6082-T6,1,8,2,0,0,0
+H-Polymer_Y2_transfer_drive1_second_stage_belt_clamp_2,Stages/drives.pdf,245,belt clamp,EN AW-6082-T6,1,8,2,2,0,0
+H-Polymer_Y2_transfer_drive1_second_stage_rail,Stages/drives.pdf,246,rail,S235 bright flat,1,21,21,21,0,0
+H-Polymer_Z5_Z_screw_module_belt_cover,Stages/drives.pdf,247,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Polymer_Z5_Z_screw_module_fixed_block,Stages/drives.pdf,248,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Polymer_Z5_Z_screw_module_motor_plate,Stages/drives.pdf,249,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+H-Polymer_Z5_Z_screw_module_nut,Stages/drives.pdf,250,nut,EN AW-7075-T6,1,5,5,4,0,0
+H-Polymer_Z5_Z_screw_module_rail,Stages/drives.pdf,251,rail,EN AW-6082-T6,1,9,9,9,0,0
+H-Stock-saw_Y2_Lock_screw-177_centring_ring,Stages/drives.pdf,252,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+H-Stock-saw_Y2_Lock_screw-177_coupling_housing,Stages/drives.pdf,253,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+H-Stock-saw_Y2_Lock_screw-177_fixed_block,Stages/drives.pdf,254,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+H-Stock-saw_Y2_Lock_screw-177_nut,Stages/drives.pdf,255,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Stock-saw_Y2_Lock_screw-177_rail,Stages/drives.pdf,256,rail,EN AW-6082-T6,1,4,4,4,0,0
+H-Stock-saw_Y2_Lock_screw-234_centring_ring,Stages/drives.pdf,257,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+H-Stock-saw_Y2_Lock_screw-234_coupling_housing,Stages/drives.pdf,258,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+H-Stock-saw_Y2_Lock_screw-234_fixed_block,Stages/drives.pdf,259,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+H-Stock-saw_Y2_Lock_screw-234_nut,Stages/drives.pdf,260,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Stock-saw_Y2_Lock_screw-234_rail,Stages/drives.pdf,261,rail,EN AW-6082-T6,1,4,4,2,0,0
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,Stages/drives.pdf,262,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+H-Stock-saw_Z5_Z_screw_column_belt_cover,Stages/drives.pdf,263,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Stock-saw_Z5_Z_screw_column_motor_plate,Stages/drives.pdf,264,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+H-Stock-saw_Z5_Z_screw_column_pulley_shaft,Stages/drives.pdf,265,pulley shaft,steel,1,1,0,0,1,4
+H-Turning_X1_Feed_motor_belt_cover,Stages/drives.pdf,266,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Turning_X1_Feed_motor_fixed_block,Stages/drives.pdf,267,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Turning_X1_Feed_motor_motor_plate,Stages/drives.pdf,268,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+H-Turning_X1_Feed_motor_nut,Stages/drives.pdf,269,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Turning_Z4_Guided_electric_lift_belt_cover,Stages/drives.pdf,270,belt cover,"PETG, printed",1,3,1,0,0,0
+H-Turning_Z4_Guided_electric_lift_fixed_block,Stages/drives.pdf,271,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+H-Turning_Z4_Guided_electric_lift_motor_plate,Stages/drives.pdf,272,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+H-Turning_Z4_Guided_electric_lift_nut,Stages/drives.pdf,273,nut,EN AW-7075-T6,1,7,7,6,0,0
+H-Turning_Z4_Guided_electric_lift_rail,Stages/drives.pdf,274,rail,EN AW-6082-T6,1,19,19,10,0,0
+L-Issue-rack_Z3_braked_Z_track_belt_cover,Stages/drives.pdf,275,belt cover,"PETG, printed",1,3,1,0,0,0
+L-Issue-rack_Z3_braked_Z_track_fixed_block,Stages/drives.pdf,276,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+L-Issue-rack_Z3_braked_Z_track_motor_plate,Stages/drives.pdf,277,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+L-Issue-rack_Z3_braked_Z_track_nut,Stages/drives.pdf,278,nut,EN AW-7075-T6,1,5,5,4,0,0
+L-Issue-rack_Z3_braked_Z_track_rail,Stages/drives.pdf,279,rail,EN AW-6082-T6,1,5,5,5,0,0
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,Stages/drives.pdf,280,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+L-Recovery-bench_Z3_Braked_rack_drive_belt_cover,Stages/drives.pdf,281,belt cover,"PETG, printed",1,3,1,0,0,0
+L-Recovery-bench_Z3_Braked_rack_drive_motor_plate,Stages/drives.pdf,282,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+L-Recovery-bench_Z3_Braked_rack_drive_pulley_shaft,Stages/drives.pdf,283,pulley shaft,steel,1,1,0,0,1,4
+N01_X2_jaw_drive-1_belt_cover,Stages/drives.pdf,284,belt cover,"PETG, printed",1,3,1,0,0,0
+N01_X2_jaw_drive-1_fixed_block,Stages/drives.pdf,285,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+N01_X2_jaw_drive-1_free_block,Stages/drives.pdf,286,free block,EN AW-6082-T6,1,4,4,2,1,0
+N01_X2_jaw_drive-1_motor_plate,Stages/drives.pdf,287,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N01_X2_jaw_drive-1_nut,Stages/drives.pdf,288,nut,EN AW-7075-T6,1,7,7,6,0,0
+N01_X2_jaw_drive-1_rail,Stages/drives.pdf,289,rail,EN AW-6082-T6,1,12,12,12,0,0
+N01_X3_jaw_drive1_centring_ring,Stages/drives.pdf,290,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N01_X3_jaw_drive1_coupling_housing,Stages/drives.pdf,291,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N01_X3_jaw_drive1_fixed_block,Stages/drives.pdf,292,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+N01_X3_jaw_drive1_free_block,Stages/drives.pdf,293,free block,EN AW-6082-T6,1,4,4,2,1,0
+N01_X3_jaw_drive1_nut,Stages/drives.pdf,294,nut,EN AW-7075-T6,1,5,5,4,0,0
+N01_X3_jaw_drive1_rail,Stages/drives.pdf,295,rail,EN AW-6082-T6,1,12,12,12,0,0
+N01_Y5_linear_motor-1_centring_ring,Stages/drives.pdf,296,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N01_Y5_linear_motor-1_coupling_housing,Stages/drives.pdf,297,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N01_Y5_linear_motor-1_fixed_block,Stages/drives.pdf,298,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+N01_Y5_linear_motor-1_free_block,Stages/drives.pdf,299,free block,EN AW-6082-T6,1,4,4,2,1,0
+N01_Y5_linear_motor-1_nut,Stages/drives.pdf,300,nut,EN AW-7075-T6,1,7,7,6,0,0
+N01_Y5_linear_motor-1_rail,Stages/drives.pdf,301,rail,S235 bright flat,1,22,22,22,0,0
+N01_Y5_linear_motor1_centring_ring,Stages/drives.pdf,302,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N01_Y5_linear_motor1_coupling_housing,Stages/drives.pdf,303,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N01_Y5_linear_motor1_fixed_block,Stages/drives.pdf,304,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+N01_Y5_linear_motor1_free_block,Stages/drives.pdf,305,free block,EN AW-6082-T6,1,4,4,2,1,0
+N01_Y5_linear_motor1_nut,Stages/drives.pdf,306,nut,EN AW-7075-T6,1,7,7,6,0,0
+N01_Y5_linear_motor1_rail,Stages/drives.pdf,307,rail,S235 bright flat,1,25,25,25,0,0
+N01_Z6_braked_servo_line_shaft_4,Stages/drives.pdf,308,line shaft,ground steel C45,1,1,0,0,1,1
+N03_Z2_brakedZ_rack,Stages/drives.pdf,309,rack,module 1 rack,1,2,2,0,0,0
+N03_Z2_brakedZ_second_stage_belt_clamp,Stages/drives.pdf,310,belt clamp,EN AW-6082-T6,1,8,2,2,0,0
+N03_Z2_brakedZ_second_stage_belt_clamp_2,Stages/drives.pdf,311,belt clamp,EN AW-6082-T6,1,8,2,2,0,0
+N03_Z2_brakedZ_second_stage_rail,Stages/drives.pdf,312,rail,EN AW-6082-T6,1,9,9,7,0,0
+N04_Y3_encoded_belt_brake_belt_cover,Stages/drives.pdf,313,belt cover,"PETG, printed",1,3,1,0,0,0
+N04_Y3_encoded_belt_brake_fixed_block,Stages/drives.pdf,314,fixed block,EN AW-6082-T6,1,6,6,4,1,0
+N04_Y3_encoded_belt_brake_free_block,Stages/drives.pdf,315,free block,EN AW-6082-T6,1,4,4,2,1,0
+N04_Y3_encoded_belt_brake_motor_plate,Stages/drives.pdf,316,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N04_Y3_encoded_belt_brake_nut,Stages/drives.pdf,317,nut,EN AW-7075-T6,1,7,7,6,0,0
+N04_Y3_encoded_belt_brake_rail,Stages/drives.pdf,318,rail,S235 bright flat,1,22,22,22,0,0
+N04_Z7_probe_slide_centring_ring,Stages/drives.pdf,319,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N04_Z7_probe_slide_coupling_housing,Stages/drives.pdf,320,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N04_Z7_probe_slide_fixed_block,Stages/drives.pdf,321,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+N04_Z7_probe_slide_nut,Stages/drives.pdf,322,nut,EN AW-7075-T6,1,5,5,4,0,0
+N04_Z7_probe_slide_rail,Stages/drives.pdf,323,rail,EN AW-6082-T6,1,5,5,5,0,0
+N05_X1_Feed_servo_reducing_bush_5,Stages/drives.pdf,324,reducing bush,steel,1,2,1,0,0,5
+N05_Y3_Y_servo_way_bearing_sleeve,Stages/drives.pdf,325,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+N05_Y3_Y_servo_way_belt_cover,Stages/drives.pdf,326,belt cover,"PETG, printed",1,3,1,0,0,0
+N05_Y3_Y_servo_way_motor_plate,Stages/drives.pdf,327,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+N05_Y3_Y_servo_way_pulley_shaft,Stages/drives.pdf,328,pulley shaft,steel,1,1,0,0,1,4
+N06_Y2_Y_belt_way-1_rack,Stages/drives.pdf,329,rack,module 1 rack,1,4,4,4,0,0
+N06_Y2_Y_belt_way-1_rail,Stages/drives.pdf,330,rail,S235 bright flat,1,22,22,20,0,0
+N06_Y2_Y_belt_way-1_reducing_bush_6,Stages/drives.pdf,331,reducing bush,steel,1,2,1,0,0,5
+N06_Y2_Y_belt_way1_rack,Stages/drives.pdf,332,rack,module 1 rack,1,4,4,4,0,0
+N06_Y2_Y_belt_way1_rail,Stages/drives.pdf,333,rail,S235 bright flat,1,20,20,20,0,0
+N06_Y2_Y_belt_way1_reducing_bush_7,Stages/drives.pdf,334,reducing bush,steel,1,2,1,0,0,5
+N06_Z3_Lift_screw-1_belt_cover,Stages/drives.pdf,335,belt cover,"PETG, printed",1,3,1,0,0,0
+N06_Z3_Lift_screw-1_fixed_block,Stages/drives.pdf,336,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+N06_Z3_Lift_screw-1_free_block,Stages/drives.pdf,337,free block,EN AW-6082-T6,1,4,4,2,1,0
+N06_Z3_Lift_screw-1_motor_plate,Stages/drives.pdf,338,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N06_Z3_Lift_screw-1_nut,Stages/drives.pdf,339,nut,EN AW-7075-T6,1,7,7,6,0,0
+N06_Z3_Lift_screw-1_rail,Stages/drives.pdf,340,rail,EN AW-6082-T6,1,14,14,14,0,0
+N06_Z3_Lift_screw1_belt_cover,Stages/drives.pdf,341,belt cover,"PETG, printed",1,3,1,0,0,0
+N06_Z3_Lift_screw1_fixed_block,Stages/drives.pdf,342,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+N06_Z3_Lift_screw1_free_block,Stages/drives.pdf,343,free block,EN AW-6082-T6,1,4,4,2,1,0
+N06_Z3_Lift_screw1_motor_plate,Stages/drives.pdf,344,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N06_Z3_Lift_screw1_nut,Stages/drives.pdf,345,nut,EN AW-7075-T6,1,7,7,6,0,0
+N06_Z3_Lift_screw1_rail,Stages/drives.pdf,346,rail,EN AW-6082-T6,1,12,12,12,0,0
+N07_Y2_Y_servo_rail_second_stage_belt_clamp,Stages/drives.pdf,347,belt clamp,EN AW-6082-T6,1,8,2,2,0,0
+N07_Y2_Y_servo_rail_second_stage_belt_clamp_2,Stages/drives.pdf,348,belt clamp,EN AW-6082-T6,1,8,2,2,0,0
+N07_Y2_Y_servo_rail_second_stage_rail,Stages/drives.pdf,349,rail,S235 bright flat,1,19,19,19,0,0
+N08_Y2_draw_servo_bearing_sleeve,Stages/drives.pdf,350,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+N08_Y2_draw_servo_belt_cover,Stages/drives.pdf,351,belt cover,"PETG, printed",1,3,1,0,0,0
+N08_Y2_draw_servo_motor_plate,Stages/drives.pdf,352,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+N08_Y2_draw_servo_pulley_shaft,Stages/drives.pdf,353,pulley shaft,steel,1,1,0,0,1,4
+N09_Y1_Linear_motor_trackL_rack,Stages/drives.pdf,354,rack,module 1 rack,1,7,7,0,0,0
+N09_Y1_Linear_motor_trackL_rail,Stages/drives.pdf,355,rail,S235 bright flat,1,24,24,24,0,0
+N09_Y1_Linear_motor_trackL_reducing_bush_8,Stages/drives.pdf,356,reducing bush,steel,1,2,1,0,0,5
+N09_Y1_Linear_motor_trackR_rack,Stages/drives.pdf,357,rack,module 1 rack,1,7,7,0,0,0
+N09_Y1_Linear_motor_trackR_rail,Stages/drives.pdf,358,rail,S235 bright flat,1,24,24,24,0,0
+N09_Y1_Linear_motor_trackR_reducing_bush_9,Stages/drives.pdf,359,reducing bush,steel,1,2,1,0,0,5
+N09_Z2_Gate_servo_rack,Stages/drives.pdf,360,rack,module 1 rack,1,2,2,2,0,0
+N09_Z2_Gate_servo_reducing_bush_10,Stages/drives.pdf,361,reducing bush,steel,1,2,1,0,0,5
+N09_Z3_Servo_wedge_liftL_rack,Stages/drives.pdf,362,rack,module 1 rack,1,2,2,2,0,0
+N09_Z3_Servo_wedge_liftL_rail,Stages/drives.pdf,363,rail,EN AW-6082-T6,1,7,7,7,0,0
+N09_Z3_Servo_wedge_liftR_rack,Stages/drives.pdf,364,rack,module 1 rack,1,0,0,0,0,0
+N09_Z3_Servo_wedge_liftR_rail,Stages/drives.pdf,365,rail,EN AW-6082-T6,1,4,4,2,0,0
+N10_Y3_servo_rail1_bearing_sleeve,Stages/drives.pdf,366,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+N10_Y3_servo_rail1_belt_cover,Stages/drives.pdf,367,belt cover,"PETG, printed",1,3,1,0,0,0
+N10_Y3_servo_rail1_motor_plate,Stages/drives.pdf,368,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+N10_Y3_servo_rail1_pulley_shaft,Stages/drives.pdf,369,pulley shaft,steel,1,1,0,0,1,4
+N10_Z5_nest_lift_rack,Stages/drives.pdf,370,rack,module 1 rack,1,2,2,2,0,0
+N10_Z5_nest_lift_rail,Stages/drives.pdf,371,rail,EN AW-6082-T6,1,6,6,6,0,0
+N10_Z6_guided_lift1_bearing_sleeve,Stages/drives.pdf,372,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+N10_Z6_guided_lift1_belt_cover,Stages/drives.pdf,373,belt cover,"PETG, printed",1,3,1,0,0,0
+N10_Z6_guided_lift1_motor_plate,Stages/drives.pdf,374,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+N10_Z6_guided_lift1_pulley_shaft,Stages/drives.pdf,375,pulley shaft,steel,1,1,0,0,1,4
+N11_X1_X_servo_rail_bearing_sleeve,Stages/drives.pdf,376,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+N11_X1_X_servo_rail_belt_cover,Stages/drives.pdf,377,belt cover,"PETG, printed",1,3,1,0,0,0
+N11_X1_X_servo_rail_motor_plate,Stages/drives.pdf,378,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+N11_X1_X_servo_rail_pulley_shaft,Stages/drives.pdf,379,pulley shaft,steel,1,1,0,0,1,4
+N11_Z3_Z_servo_guide_belt_cover,Stages/drives.pdf,380,belt cover,"PETG, printed",1,3,1,0,0,0
+N11_Z3_Z_servo_guide_fixed_block,Stages/drives.pdf,381,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+N11_Z3_Z_servo_guide_motor_plate,Stages/drives.pdf,382,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N11_Z3_Z_servo_guide_nut,Stages/drives.pdf,383,nut,EN AW-7075-T6,1,7,7,6,0,0
+N11_Z3_Z_servo_guide_rail,Stages/drives.pdf,384,rail,EN AW-6082-T6,1,5,5,5,0,0
+N14_X1_X_motor_bearing_sleeve,Stages/drives.pdf,385,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+N14_X1_X_motor_belt_cover,Stages/drives.pdf,386,belt cover,"PETG, printed",1,3,1,0,0,0
+N14_X1_X_motor_motor_plate,Stages/drives.pdf,387,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+N14_X1_X_motor_pulley_shaft,Stages/drives.pdf,388,pulley shaft,steel,1,1,0,0,1,4
+N14_Y2_-408_linear_motor_rack,Stages/drives.pdf,389,rack,module 1 rack,1,6,6,0,0,0
+N14_Y2_-408_linear_motor_rail,Stages/drives.pdf,390,rail,S235 bright flat,1,29,29,25,0,0
+N14_Y2_-408_linear_motor_reducing_bush_11,Stages/drives.pdf,391,reducing bush,steel,1,2,1,0,0,5
+N14_Y2_408_linear_motor_rack,Stages/drives.pdf,392,rack,module 1 rack,1,6,6,0,0,0
+N14_Y2_408_linear_motor_rail,Stages/drives.pdf,393,rail,S235 bright flat,1,43,43,30,0,0
+N14_Y2_408_linear_motor_reducing_bush_12,Stages/drives.pdf,394,reducing bush,steel,1,2,1,0,0,5
+N14_Z3_brake_drive_rack,Stages/drives.pdf,395,rack,module 1 rack,1,4,4,4,0,0
+N14_Z3_brake_drive_rail,Stages/drives.pdf,396,rail,EN AW-6082-T6,1,20,20,20,0,0
+N15_Y2_belt_axis_centring_ring,Stages/drives.pdf,397,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N15_Y2_belt_axis_coupling_housing,Stages/drives.pdf,398,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N15_Y2_belt_axis_fixed_block,Stages/drives.pdf,399,fixed block,EN AW-6082-T6,1,12,12,6,1,0
+N15_Y2_belt_axis_free_block,Stages/drives.pdf,400,free block,EN AW-6082-T6,1,4,4,2,1,0
+N15_Y2_belt_axis_nut,Stages/drives.pdf,401,nut,EN AW-7075-T6,1,5,5,4,0,0
+N15_Y2_belt_axis_rail,Stages/drives.pdf,402,rail,S235 bright flat,1,19,19,19,0,0
+N15_Y3_guided_cam_drive_bearing_sleeve,Stages/drives.pdf,403,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+N15_Y3_guided_cam_drive_belt_cover,Stages/drives.pdf,404,belt cover,"PETG, printed",1,3,1,0,0,0
+N15_Y3_guided_cam_drive_motor_plate,Stages/drives.pdf,405,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+N15_Y3_guided_cam_drive_pulley_shaft,Stages/drives.pdf,406,pulley shaft,steel,1,1,0,0,1,4
+N15_Z4_lift_drive_rack,Stages/drives.pdf,407,rack,module 1 rack,1,2,2,2,0,0
+N15_Z4_lift_drive_rail,Stages/drives.pdf,408,rail,EN AW-6082-T6,1,4,4,2,0,0
+N16_X1_X_drive_L_centring_ring,Stages/drives.pdf,409,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N16_X1_X_drive_L_coupling_housing,Stages/drives.pdf,410,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N16_X1_X_drive_L_fixed_block,Stages/drives.pdf,411,fixed block,EN AW-6082-T6,1,16,16,6,1,0
+N16_X1_X_drive_L_free_block,Stages/drives.pdf,412,free block,EN AW-6082-T6,1,4,4,2,1,0
+N16_X1_X_drive_L_nut,Stages/drives.pdf,413,nut,EN AW-7075-T6,1,7,7,6,0,0
+N16_X1_X_drive_L_rail,Stages/drives.pdf,414,rail,S235 bright flat,1,19,19,19,0,0
+N16_X1_X_drive_R_belt_cover,Stages/drives.pdf,415,belt cover,"PETG, printed",1,3,1,0,0,0
+N16_X1_X_drive_R_fixed_block,Stages/drives.pdf,416,fixed block,EN AW-6082-T6,1,10,10,6,1,0
+N16_X1_X_drive_R_free_block,Stages/drives.pdf,417,free block,EN AW-6082-T6,1,4,4,2,1,0
+N16_X1_X_drive_R_motor_plate,Stages/drives.pdf,418,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N16_X1_X_drive_R_nut,Stages/drives.pdf,419,nut,EN AW-7075-T6,1,7,7,6,0,0
+N16_X1_X_drive_R_rail,Stages/drives.pdf,420,rail,S235 bright flat,1,19,19,19,0,0
+N16_Y3_Y_linear_motor_L_rail,Stages/drives.pdf,421,rail,S235 bright flat,1,26,26,26,0,0
+N16_Y3_Y_linear_motor_R_rack,Stages/drives.pdf,422,rack,module 1 rack,1,4,4,4,0,0
+N16_Y3_Y_linear_motor_R_rail,Stages/drives.pdf,423,rail,S235 bright flat,1,17,17,17,0,0
+N16_Y4_Print_rail_centring_ring,Stages/drives.pdf,424,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N16_Y4_Print_rail_coupling_housing,Stages/drives.pdf,425,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N16_Y4_Print_rail_fixed_block,Stages/drives.pdf,426,fixed block,EN AW-6082-T6,1,14,10,8,1,0
+N16_Y4_Print_rail_free_block,Stages/drives.pdf,427,free block,EN AW-6082-T6,1,4,4,2,1,0
+N16_Y4_Print_rail_nut,Stages/drives.pdf,428,nut,EN AW-7075-T6,1,7,7,6,0,0
+N16_Y4_Print_rail_rail,Stages/drives.pdf,429,rail,EN AW-6082-T6,1,11,11,9,0,0
+N16_Z6_Lift_stage_L_gearhead_ring_13,Stages/drives.pdf,430,gearhead ring,EN AW-6082-T6,1,1,1,0,0,0
+N16_Z6_Lift_stage_L_rack,Stages/drives.pdf,431,rack,module 1 rack,1,2,2,2,0,0
+N16_Z6_Lift_stage_L_rail,Stages/drives.pdf,432,rail,EN AW-6082-T6,1,4,4,4,0,0
+N16_Z6_Lift_stage_R_gearhead_ring_14,Stages/drives.pdf,433,gearhead ring,EN AW-6082-T6,1,1,1,0,0,0
+N16_Z6_Lift_stage_R_rack,Stages/drives.pdf,434,rack,module 1 rack,1,2,2,2,0,0
+N16_Z6_Lift_stage_R_rail,Stages/drives.pdf,435,rail,EN AW-6082-T6,1,4,4,4,0,0
+N18_Z4_Cross_wedge-1_centring_ring,Stages/drives.pdf,436,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N18_Z4_Cross_wedge-1_coupling_housing,Stages/drives.pdf,437,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N18_Z4_Cross_wedge-1_fixed_block,Stages/drives.pdf,438,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+N18_Z4_Cross_wedge-1_nut,Stages/drives.pdf,439,nut,EN AW-7075-T6,1,5,5,4,0,0
+N18_Z4_Cross_wedge-1_rail,Stages/drives.pdf,440,rail,EN AW-6082-T6,1,5,5,5,0,0
+N18_Z4_Cross_wedge1_centring_ring,Stages/drives.pdf,441,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N18_Z4_Cross_wedge1_coupling_housing,Stages/drives.pdf,442,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N18_Z4_Cross_wedge1_fixed_block,Stages/drives.pdf,443,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+N18_Z4_Cross_wedge1_nut,Stages/drives.pdf,444,nut,EN AW-7075-T6,1,5,5,4,0,0
+N18_Z4_Cross_wedge1_rail,Stages/drives.pdf,445,rail,EN AW-6082-T6,1,5,5,5,0,0
+N18_Z5_Origin_wedge-1_belt_cover,Stages/drives.pdf,446,belt cover,"PETG, printed",1,3,1,0,0,0
+N18_Z5_Origin_wedge-1_fixed_block,Stages/drives.pdf,447,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+N18_Z5_Origin_wedge-1_motor_plate,Stages/drives.pdf,448,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N18_Z5_Origin_wedge-1_nut,Stages/drives.pdf,449,nut,EN AW-7075-T6,1,9,9,8,0,0
+N18_Z5_Origin_wedge-1_rail,Stages/drives.pdf,450,rail,EN AW-6082-T6,1,6,6,6,0,0
+N18_Z5_Origin_wedge1_belt_cover,Stages/drives.pdf,451,belt cover,"PETG, printed",1,3,1,0,0,0
+N18_Z5_Origin_wedge1_fixed_block,Stages/drives.pdf,452,fixed block,EN AW-6082-T6,1,8,8,6,1,0
+N18_Z5_Origin_wedge1_motor_plate,Stages/drives.pdf,453,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,0,0
+N18_Z5_Origin_wedge1_nut,Stages/drives.pdf,454,nut,EN AW-7075-T6,1,5,5,4,0,0
+N18_Z5_Origin_wedge1_rail,Stages/drives.pdf,455,rail,EN AW-6082-T6,1,7,7,3,0,0
+N19_Z3_Cascade_1_0_centring_ring,Stages/drives.pdf,456,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N19_Z3_Cascade_1_0_coupling_housing,Stages/drives.pdf,457,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N19_Z3_Cascade_1_0_fixed_block,Stages/drives.pdf,458,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+N19_Z3_Cascade_1_0_free_block,Stages/drives.pdf,459,free block,EN AW-6082-T6,1,4,4,2,1,0
+N19_Z3_Cascade_1_0_nut,Stages/drives.pdf,460,nut,EN AW-7075-T6,1,5,5,4,0,0
+N19_Z3_Cascade_1_0_rail,Stages/drives.pdf,461,rail,EN AW-6082-T6,1,11,11,11,0,0
+N19_Z4_Cascade_0_0_centring_ring,Stages/drives.pdf,462,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+N19_Z4_Cascade_0_0_coupling_housing,Stages/drives.pdf,463,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+N19_Z4_Cascade_0_0_fixed_block,Stages/drives.pdf,464,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+N19_Z4_Cascade_0_0_free_block,Stages/drives.pdf,465,free block,EN AW-6082-T6,1,4,4,2,1,0
+N19_Z4_Cascade_0_0_nut,Stages/drives.pdf,466,nut,EN AW-7075-T6,1,7,7,6,0,0
+N19_Z4_Cascade_0_0_rail,Stages/drives.pdf,467,rail,EN AW-6082-T6,1,8,8,8,0,0
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,Stages/drives.pdf,468,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+S-Dry-exchange_X1_entry_slide_belt_cover,Stages/drives.pdf,469,belt cover,"PETG, printed",1,3,1,0,0,0
+S-Dry-exchange_X1_entry_slide_motor_plate,Stages/drives.pdf,470,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+S-Dry-exchange_X1_entry_slide_pulley_shaft,Stages/drives.pdf,471,pulley shaft,steel,1,1,0,0,1,4
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,Stages/drives.pdf,472,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+S-Dry-exchange_X2_exit_slide_belt_cover,Stages/drives.pdf,473,belt cover,"PETG, printed",1,3,1,0,0,0
+S-Dry-exchange_X2_exit_slide_motor_plate,Stages/drives.pdf,474,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+S-Dry-exchange_X2_exit_slide_pulley_shaft,Stages/drives.pdf,475,pulley shaft,steel,1,1,0,0,1,4
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,Stages/drives.pdf,476,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+S-Dry-exchange_Y3_Brake_linear_motor_Y_belt_cover,Stages/drives.pdf,477,belt cover,"PETG, printed",1,3,1,0,0,0
+S-Dry-exchange_Y3_Brake_linear_motor_Y_motor_plate,Stages/drives.pdf,478,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+S-Dry-exchange_Y3_Brake_linear_motor_Y_pulley_shaft,Stages/drives.pdf,479,pulley shaft,steel,1,1,0,0,1,4
+S-Reference-witness_X1_Linear_motor_track_centring_ring,Stages/drives.pdf,480,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+S-Reference-witness_X1_Linear_motor_track_coupling_housing,Stages/drives.pdf,481,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+S-Reference-witness_X1_Linear_motor_track_fixed_block,Stages/drives.pdf,482,fixed block,EN AW-6082-T6,1,12,8,6,1,0
+S-Reference-witness_X1_Linear_motor_track_nut,Stages/drives.pdf,483,nut,EN AW-7075-T6,1,7,7,6,0,0
+S-Reference-witness_X1_Linear_motor_track_rail,Stages/drives.pdf,484,rail,EN AW-6082-T6,1,9,9,5,0,0
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,Stages/drives.pdf,485,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+S-Service-cassette_Y1_DrivePinion_belt_cover,Stages/drives.pdf,486,belt cover,"PETG, printed",1,3,1,0,0,0
+S-Service-cassette_Y1_DrivePinion_motor_plate,Stages/drives.pdf,487,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+S-Service-cassette_Y1_DrivePinion_pulley_shaft,Stages/drives.pdf,488,pulley shaft,steel,1,1,0,0,1,4
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,Stages/drives.pdf,489,bearing sleeve,EN AW-6082-T6,1,4,2,0,3,7
+S-Service-cassette_Y2_PlugDrive_belt_cover,Stages/drives.pdf,490,belt cover,"PETG, printed",1,3,1,0,0,0
+S-Service-cassette_Y2_PlugDrive_motor_plate,Stages/drives.pdf,491,motor plate,"EN AW-6082-T6, plate 8 mm",1,15,10,1,1,0
+S-Service-cassette_Y2_PlugDrive_pulley_shaft,Stages/drives.pdf,492,pulley shaft,steel,1,1,0,0,1,4
+S-Service-cassette_Z3_BrakeLift_centring_ring,Stages/drives.pdf,493,centring ring,"EN AW-6082-T6, turned",1,2,1,0,1,5
+S-Service-cassette_Z3_BrakeLift_coupling_housing,Stages/drives.pdf,494,coupling housing,EN AW-6082-T6,1,19,15,0,0,0
+S-Service-cassette_Z3_BrakeLift_fixed_block,Stages/drives.pdf,495,fixed block,EN AW-6082-T6,1,12,12,6,1,0
+S-Service-cassette_Z3_BrakeLift_nut,Stages/drives.pdf,496,nut,EN AW-7075-T6,1,7,7,6,0,0
+S-Service-cassette_Z3_BrakeLift_rail,Stages/drives.pdf,497,rail,EN AW-6082-T6,1,3,3,3,0,0
+H003_A-Datum-press_Load_cell,Holders/holders.pdf,1,holder,EN AW-6082-T6,1,0,0,0,0,0
+H005_A-Lead-comb_Electric_gripper_L,Holders/holders.pdf,2,holder,EN AW-6082-T6,1,0,0,0,0,0
+H006_A-Lead-comb_Electric_gripper_R,Holders/holders.pdf,3,holder,EN AW-6082-T6,1,0,0,0,0,0
+H011_A-Regrip-cradle_nest-1_sense,Holders/holders.pdf,4,holder,EN AW-6082-T6,1,0,0,0,0,0
+H012_A-Regrip-cradle_nest1_sense,Holders/holders.pdf,5,holder,EN AW-6082-T6,1,0,0,0,0,0
+H019_A-Service-holder_spring_locknew-1,Holders/holders.pdf,6,holder,EN AW-6082-T6,1,1,1,1,0,0
+H020_A-Service-holder_spring_locknew1,Holders/holders.pdf,7,holder,EN AW-6082-T6,1,1,1,1,0,0
+H021_A-Service-holder_spring_lockold-1,Holders/holders.pdf,8,holder,EN AW-6082-T6,1,1,1,1,0,0
+H022_A-Service-holder_spring_lockold1,Holders/holders.pdf,9,holder,EN AW-6082-T6,1,1,1,1,0,0
+H032_C-Forge-verification_force_cell,Holders/holders.pdf,10,holder,EN AW-6082-T6,1,0,0,0,0,0
+H033_C-Forge-verification_independent_recorder,Holders/holders.pdf,11,holder,EN AW-6082-T6,1,4,4,0,0,0
+H034_C-Forge-verification_pattern_driver,Holders/holders.pdf,12,holder,EN AW-6082-T6,1,4,4,0,0,0
+H043_C-Receiver-adapter_force_cell,Holders/holders.pdf,13,holder,EN AW-6082-T6,1,0,0,0,0,0
+H051_E-Distribution_Disconnect_A,Holders/holders.pdf,14,holder,EN AW-6082-T6,1,4,4,0,0,0
+H052_E-Distribution_Disconnect_B,Holders/holders.pdf,15,holder,EN AW-6082-T6,1,4,4,0,0,0
+H057_E-Harness_Electric_gripper_L,Holders/holders.pdf,16,holder,EN AW-6082-T6,1,0,0,0,0,0
+H058_E-Harness_Electric_gripper_R,Holders/holders.pdf,17,holder,EN AW-6082-T6,1,0,0,0,0,0
+H060_E-Linear_force_bridge,Holders/holders.pdf,18,holder,EN AW-6082-T6,1,2,2,0,0,0
+H064_E-Metrology_lower_centre_and_braked_bearings,Holders/holders.pdf,19,holder,EN AW-6082-T6,1,4,4,0,0,0
+H067_E-Rotary_braked_bearing_cassette,Holders/holders.pdf,20,holder,EN AW-6082-T6,1,4,4,0,0,0
+H078_H-Assembly-jig_load_cell-120,Holders/holders.pdf,21,holder,EN AW-6082-T6,1,4,4,0,0,0
+H079_H-Assembly-jig_load_cell120,Holders/holders.pdf,22,holder,EN AW-6082-T6,1,4,4,0,0,0
+H087_H-Datum-fixture_Load_cell0,Holders/holders.pdf,23,holder,EN AW-6082-T6,1,5,5,1,0,0
+H088_H-Datum-fixture_Load_cell1,Holders/holders.pdf,24,holder,EN AW-6082-T6,1,5,5,1,0,0
+H089_H-Datum-fixture_Load_cell2,Holders/holders.pdf,25,holder,EN AW-6082-T6,1,5,5,1,0,0
+H097_H-Form-press_Load_cell,Holders/holders.pdf,26,holder,EN AW-6082-T6,1,0,0,0,0,0
+H103_H-Stock-saw_EPM_coupler,Holders/holders.pdf,27,holder,EN AW-6082-T6,1,0,0,0,0,0
+H109_L-Dispatch-station_Journal_controller,Holders/holders.pdf,28,holder,EN AW-6082-T6,1,12,12,0,0,0
+H112_L-Issue-rack_scale,Holders/holders.pdf,29,holder,EN AW-6082-T6,1,30,30,0,0,0
+H114_L-Lot-gate_Receipt_controller,Holders/holders.pdf,30,holder,EN AW-6082-T6,1,12,12,0,0,0
+H115_L-Recovery-bench_6061_scale,Holders/holders.pdf,31,holder,EN AW-6082-T6,1,24,24,6,0,0
+H118_L-Recovery-bench_Grade_scale,Holders/holders.pdf,32,holder,EN AW-6082-T6,1,24,24,6,0,0
+H120_L-Recovery-bench_Reuse_scale,Holders/holders.pdf,33,holder,EN AW-6082-T6,1,24,24,6,0,0
+H134_N03_loadCell,Holders/holders.pdf,34,holder,EN AW-6082-T6,1,3,3,3,0,0
+H145_N06_Load_cell-1,Holders/holders.pdf,35,holder,EN AW-6082-T6,1,16,16,4,0,0
+H146_N06_Load_cell1,Holders/holders.pdf,36,holder,EN AW-6082-T6,1,16,16,4,0,0
+H152_N09_Filtered_cooling_inlet,Holders/holders.pdf,37,holder,EN AW-6082-T6,1,0,0,0,0,0
+H169_N14_force_cell,Holders/holders.pdf,38,holder,EN AW-6082-T6,1,2,2,2,0,0
+H170_N15_feed_NC_valve,Holders/holders.pdf,39,holder,EN AW-6082-T6,1,4,4,0,0,0
+H171_N15_load_button,Holders/holders.pdf,40,holder,EN AW-6082-T6,1,4,4,0,0,0
+H172_N15_return_NC_valve,Holders/holders.pdf,41,holder,EN AW-6082-T6,1,4,4,0,0,0
+H178_N17_Inner_leaf_winch,Holders/holders.pdf,42,holder,EN AW-6082-T6,1,6,6,6,0,0
+H179_N17_Outer_leaf_winch,Holders/holders.pdf,43,holder,EN AW-6082-T6,1,6,6,6,0,0
+H194_S-Reference-witness_Balance-100,Holders/holders.pdf,44,holder,EN AW-6082-T6,1,2,2,0,0,0
+H195_S-Reference-witness_Balance0,Holders/holders.pdf,45,holder,EN AW-6082-T6,1,2,2,0,0,0
+H196_S-Reference-witness_Balance100,Holders/holders.pdf,46,holder,EN AW-6082-T6,1,2,2,0,0,0
+H202_S-Service-cassette_FluxLatch,Holders/holders.pdf,47,holder,EN AW-6082-T6,1,0,0,0,0,0
+H203_S-Service-cassette_LLoad,Holders/holders.pdf,48,holder,EN AW-6082-T6,1,6,6,0,0,0
+H204_S-Service-cassette_RLoad,Holders/holders.pdf,49,holder,EN AW-6082-T6,1,6,6,0,0,0
+H206_S-Utility-witness_Base_peak_integrator,Holders/holders.pdf,50,holder,EN AW-6082-T6,1,4,4,0,0,0
+H207_S-Utility-witness_Dry_state_recorder,Holders/holders.pdf,51,holder,EN AW-6082-T6,1,4,4,0,0,0
+H208_S-Utility-witness_Journal_RTC,Holders/holders.pdf,52,holder,EN AW-6082-T6,1,4,4,0,0,0
+H210_S-Utility-witness_Process_peak_integrator,Holders/holders.pdf,53,holder,EN AW-6082-T6,1,4,4,0,0,0
+H211_S-Utility-witness_Service_peak_integrator,Holders/holders.pdf,54,holder,EN AW-6082-T6,1,4,4,0,0,0
+units_E-Drive_R2_end_washer,Units/units.pdf,1,unit,steel 2.5 mm,1,2,1,0,0,5
+units_E-Drive_R2_plate,Units/units.pdf,2,unit,"EN AW-6082, plate 8 mm",1,29,17,0,1,0
+units_E-Drive_R2_tube,Units/units.pdf,3,unit,"EN AW-6082, turned",1,8,7,4,2,8
+units_E-Drive_R2_sleeve_1,Units/units.pdf,4,unit,"steel, turned",1,2,1,0,1,5
+units_E-Drive_R2_sleeve_2,Units/units.pdf,5,unit,"steel, turned",1,2,1,0,1,5
+units_E-Drive_R2_spindle,Units/units.pdf,6,unit,"steel C45, turned and ground 12h6",1,5,2,2,2,5
+units_E-Winder_R7_end_washer,Units/units.pdf,7,unit,steel 2.5 mm,1,2,1,0,0,5
+units_E-Winder_R7_plate,Units/units.pdf,8,unit,"EN AW-6082, plate 8 mm",1,31,18,0,1,0
+units_E-Winder_R7_tube,Units/units.pdf,9,unit,"EN AW-6082, turned",1,8,7,4,2,8
+units_E-Winder_R7_sleeve_1,Units/units.pdf,10,unit,"steel, turned",1,2,1,0,1,5
+units_E-Winder_R7_sleeve_2,Units/units.pdf,11,unit,"steel, turned",1,2,1,0,1,5
+units_E-Winder_R7_shaft,Units/units.pdf,12,unit,"steel C45, turned",1,7,4,4,1,8
+units_E-Winder_R9_block,Units/units.pdf,13,unit,EN AW-6082,1,17,17,5,3,0
+units_E-Winder_R9_capstan,Units/units.pdf,14,unit,"steel, turned, 8h6",1,3,0,0,1,3
+units_E-Winder_R9_tyre,Units/units.pdf,15,unit,polyurethane tube 14x20,1,2,1,0,0,1
+units_E-Winder_R9_pinch_pin,Units/units.pdf,16,unit,"steel, turned",1,2,0,0,2,5
+units_E-Winder_R9_pinch_roll,Units/units.pdf,17,unit,polyurethane tube 13x18,1,2,1,0,1,1
+units_E-Winder_F11_plate,Units/units.pdf,18,unit,"EN AW-6082, plate 8 mm",1,14,10,0,1,0
+units_E-Winder_F11_turntable,Units/units.pdf,19,unit,"EN AW-6082, turned",1,4,2,1,1,7
+units_C-Dry-pattern-bench_R4_journal,Units/units.pdf,20,unit,"steel C45, turned 12h6",1,4,1,1,2,4
+units_C-Dry-pattern-bench_R4_end_washer,Units/units.pdf,21,unit,steel 2.5 mm,1,2,1,0,0,5
+units_C-Dry-pattern-bench_R4_plate,Units/units.pdf,22,unit,"EN AW-6082, plate 8 mm",1,24,17,0,0,0
+units_A-Regrip-cradle_R7_hub,Units/units.pdf,23,unit,"steel C45, turned",1,8,5,5,2,8
+units_A-Regrip-cradle_R7_cap,Units/units.pdf,24,unit,steel 1.5 mm,1,4,3,0,0,5
+units_A-Regrip-cradle_R7_plate,Units/units.pdf,25,unit,"EN AW-6082, plate 12 mm",1,26,19,4,1,0
+units_A-Regrip-cradle_R7_shim,Units/units.pdf,26,unit,shim steel,1,2,1,0,0,5
+units_A-Regrip-cradle_R7_shim_inner,Units/units.pdf,27,unit,shim steel,1,2,1,0,1,5
+units_E-Metrology_R3_housing,Units/units.pdf,28,unit,"EN AW-6082, one block",1,22,22,0,1,0
+units_E-Metrology_R3_tip,Units/units.pdf,29,unit,"steel C45, turned",1,4,1,0,2,7
+units_E-Rotary_R3_housing,Units/units.pdf,30,unit,"EN AW-6082, one block",1,22,22,8,1,0
+units_E-Rotary_R3_shoe,Units/units.pdf,31,unit,"steel C45, turned",1,4,1,0,2,7
+units_E-Rotary_R3_pad,Units/units.pdf,32,unit,"rubber, NBR 2 mm",1,1,0,0,0,0
+units_E-Rotary_R3_angle_left,Units/units.pdf,33,unit,"steel, milled from flat bar 30x40",1,14,7,0,0,0
+units_E-Rotary_R3_angle_right,Units/units.pdf,34,unit,"steel, milled from flat bar 30x40",1,14,7,0,0,0
+units_A-Service-holder_R7_jaw-1_body,Units/units.pdf,35,unit,EN AW-6082,1,6,6,2,2,0
+units_A-Service-holder_R7_jaw-1_spindle,Units/units.pdf,36,unit,"steel, 6h6",1,3,1,0,1,3
+units_A-Service-holder_R7_jaw-1_hanger,Units/units.pdf,37,unit,"steel S235, 6 and 4 mm sheet, welded",1,33,18,0,2,0
+units_A-Service-holder_R7_jaw1_body,Units/units.pdf,38,unit,EN AW-6082,1,6,6,2,2,0
+units_A-Service-holder_R7_jaw1_spindle,Units/units.pdf,39,unit,"steel, 6h6",1,3,1,0,1,3
+units_H-Assembly-jig_R7_-25_body,Units/units.pdf,40,unit,EN AW-6082,1,6,6,4,1,0
+units_H-Assembly-jig_R7_-25_spacer,Units/units.pdf,41,unit,aluminium tube,1,2,1,0,0,1
+units_H-Assembly-jig_R7_-25_sleeve,Units/units.pdf,42,unit,"steel, turned",1,2,1,0,1,5
+units_H-Assembly-jig_R7_-25_spindle,Units/units.pdf,43,unit,"steel, 8h6",1,6,2,1,2,6
+units_H-Assembly-jig_R7_-25_sleeve_2,Units/units.pdf,44,unit,steel tube 9x8,1,2,1,0,1,1
+units_H-Assembly-jig_R7_-25_end_washer,Units/units.pdf,45,unit,steel 1.5 mm,1,2,1,0,0,5
+units_H-Assembly-jig_R7_-25_plate,Units/units.pdf,46,unit,"EN AW-6082, plate 8 mm",1,34,15,0,0,0
+units_H-Assembly-jig_R7_25_body,Units/units.pdf,47,unit,EN AW-6082,1,6,6,4,1,0
+units_H-Assembly-jig_R7_25_spacer,Units/units.pdf,48,unit,aluminium tube,1,2,1,0,0,1
+units_H-Assembly-jig_R7_25_sleeve,Units/units.pdf,49,unit,"steel, turned",1,2,1,0,1,5
+units_H-Assembly-jig_R7_25_spindle,Units/units.pdf,50,unit,"steel, 8h6",1,6,2,1,2,6
+units_H-Assembly-jig_R7_25_sleeve_2,Units/units.pdf,51,unit,steel tube 9x8,1,2,1,0,1,1
+units_H-Assembly-jig_R7_25_end_washer,Units/units.pdf,52,unit,steel 1.5 mm,1,2,1,0,0,5
+units_H-Form-press_R4_hub,Units/units.pdf,53,unit,steel C45,1,2,1,0,1,5
+units_H-Form-press_R4_plate,Units/units.pdf,54,unit,"steel S235, 8 mm",1,5,5,0,0,0
+units_H-Mill-drill_R5_sleeve_1,Units/units.pdf,55,unit,"steel, turned",1,2,1,0,1,5
+units_H-Mill-drill_R5_sleeve_2,Units/units.pdf,56,unit,"steel, turned",1,2,1,0,1,5
+units_H-Mill-drill_R5_plate,Units/units.pdf,57,unit,"EN AW-6082, plate 8 mm",1,22,6,0,0,0
+units_H-Mill-drill_R5_lug,Units/units.pdf,58,unit,EN AW-6082,1,4,4,2,0,0
+units_H-Stock-saw_R6_housing,Units/units.pdf,59,unit,"EN AW-6082, one block",1,9,9,2,2,0
+units_H-Stock-saw_R6_arbor,Units/units.pdf,60,unit,"steel C45, turned and ground",1,8,2,2,4,12
+units_H-Stock-saw_R6_flange,Units/units.pdf,61,unit,"steel C45, turned",1,5,3,0,0,8
+units_H-Stock-saw_R6_sleeve,Units/units.pdf,62,unit,"steel, turned",1,2,1,0,1,5
+units_H-Stock-saw_R6_sleeve_2,Units/units.pdf,63,unit,"steel, turned",1,3,2,0,2,6
+units_H-Stock-saw_R6_end_washer,Units/units.pdf,64,unit,steel 3 mm,1,2,1,0,0,5
+units_H-Stock-saw_R6_plate,Units/units.pdf,65,unit,"steel S235, 8 mm",1,6,5,2,0,0
+units_H-Turning_R5_housing,Units/units.pdf,66,unit,"EN AW-6082, one block",1,8,8,4,2,0
+units_H-Turning_R5_spindle,Units/units.pdf,67,unit,"steel C45, turned and ground",1,6,3,3,1,8
+units_H-Turning_R5_sleeve,Units/units.pdf,68,unit,"steel, turned",1,2,1,0,1,5
+units_H-Turning_R5_sleeve_2,Units/units.pdf,69,unit,"steel, turned",1,2,1,0,1,5
+units_H-Turning_R5_end_washer,Units/units.pdf,70,unit,steel 2.5 mm,1,2,1,0,0,5
+units_H-Turning_R5_plate,Units/units.pdf,71,unit,"steel S235, 8 mm",1,20,5,0,0,0
+units_N06_R4_jaw-1_block,Units/units.pdf,72,unit,"EN AW-6082, plate 15 mm milled to 13.5",1,10,10,3,1,0
+units_N06_R4_jaw-1_spacer,Units/units.pdf,73,unit,"steel, turned",1,2,1,0,0,5
+units_N06_R4_jaw-1_sleeve,Units/units.pdf,74,unit,"steel, turned",1,2,1,0,1,5
+units_N06_R4_jaw-1_sleeve_2,Units/units.pdf,75,unit,shim steel,1,2,1,0,1,5
+units_N06_R4_jaw-1_shaft,Units/units.pdf,76,unit,"steel C45, turned 15h6",1,5,3,1,1,4
+units_N06_R4_jaw-1_end_washer,Units/units.pdf,77,unit,steel 1.5 mm,1,2,1,0,0,5
+units_N06_R4_jaw1_block,Units/units.pdf,78,unit,"EN AW-6082, plate 15 mm milled to 13.5",1,20,20,3,1,0
+units_N06_R4_jaw1_spacer,Units/units.pdf,79,unit,"steel, turned",1,2,1,0,0,5
+units_N06_R4_jaw1_sleeve,Units/units.pdf,80,unit,"steel, turned",1,2,1,0,1,5
+units_N06_R4_jaw1_sleeve_2,Units/units.pdf,81,unit,shim steel,1,2,1,0,1,5
+units_N06_R4_jaw1_shaft,Units/units.pdf,82,unit,"steel C45, turned 15h6",1,5,3,1,1,4
+units_N06_R4_jaw1_end_washer,Units/units.pdf,83,unit,steel 1.5 mm,1,2,1,0,0,5
+units_N07_R11_mandrel_hub,Units/units.pdf,84,unit,"steel C45, turned",1,6,3,1,1,9
+units_N08_R5_bracket,Units/units.pdf,85,unit,"steel sheet 1.8 mm, bent and closed by a weld",1,6,6,0,0,0
+units_N08_R5_elbow,Units/units.pdf,86,unit,"PETG, printed",1,2,2,0,0,0
+units_N11_R4_nose,Units/units.pdf,87,unit,"steel S235, 20x20",1,9,9,6,2,0
+units_N11_R4_spindle,Units/units.pdf,88,unit,"steel, 8h6",1,5,2,1,2,5
+units_N11_R4_hexagon,Units/units.pdf,89,unit,hexagon key 2.5 mm,1,4,0,0,0,0
+units_N11_R4_sleeve_1,Units/units.pdf,90,unit,steel tube,1,2,1,0,1,1
+units_N11_R4_sleeve_2,Units/units.pdf,91,unit,"steel, turned",1,2,1,0,1,5
+units_N11_R4_end_washer,Units/units.pdf,92,unit,steel 1.5 mm,1,2,1,0,0,5
+units_N11_R4_angle,Units/units.pdf,93,unit,"steel S235, 8 mm, welded",1,13,9,0,1,0
+units_N19_outerkey_key,Units/units.pdf,94,unit,"steel C45, turned",1,4,2,1,1,7
+units_N19_innerkey_key,Units/units.pdf,95,unit,"steel C45, turned",1,4,2,1,1,7
+units_N19_camkey_key,Units/units.pdf,96,unit,"steel C45, turned 5h6",1,4,1,1,1,4
+units_N19_camkey_bush,Units/units.pdf,97,unit,bronze bush 5x8x12,1,2,1,0,1,1
+units_N19_camkey_washer,Units/units.pdf,98,unit,steel 1.2 mm,1,2,1,0,0,5
+feeds_A-Regrip-cradle_Y4_bar,Units/feeds.pdf,1,unit,"steel, bright flat 30x15",1,31,31,23,0,0
+feeds_S-Service-cassette_Y1_bar_L,Units/feeds.pdf,2,unit,"steel, bright flat 30x20",1,32,32,24,0,0
+feeds_S-Service-cassette_Y1_shoe_L,Units/feeds.pdf,3,unit,"EN AW-6082, flat bar 30x12",1,20,20,4,0,0
+feeds_S-Service-cassette_Y1_bar_R,Units/feeds.pdf,4,unit,"steel, bright flat 30x20",1,32,32,24,0,0
+feeds_S-Service-cassette_Y1_shoe_R,Units/feeds.pdf,5,unit,"EN AW-6082, flat bar 30x12",1,26,26,10,0,0
+feeds_S-Reference-witness_X1_bar_front,Units/feeds.pdf,6,unit,"EN AW-6082, flat bar 20x16",1,27,27,15,0,0
+feeds_S-Reference-witness_X1_plate_front1,Units/feeds.pdf,7,unit,steel 4 mm,1,14,10,2,0,0
+feeds_S-Reference-witness_X1_plate_front2,Units/feeds.pdf,8,unit,steel 4 mm,1,14,10,2,0,0
+feeds_S-Reference-witness_X1_bar_rear,Units/feeds.pdf,9,unit,"EN AW-6082, flat bar 20x16",1,27,27,15,0,0
+feeds_S-Reference-witness_X1_plate_rear1,Units/feeds.pdf,10,unit,steel 4 mm,1,14,10,2,0,0
+feeds_S-Reference-witness_X1_plate_rear2,Units/feeds.pdf,11,unit,steel 4 mm,1,14,10,2,0,0
+feeds_A-Datum-press_guide_back_plate,Units/feeds.pdf,12,unit,"steel, bright flat 45x15",1,14,14,10,0,0
+feeds_H-Turning_holder_holder,Units/feeds.pdf,13,unit,"steel C45, bright flat 40x16",1,7,7,1,0,0
+feeds_N01_brake_plate_flange,Units/feeds.pdf,14,unit,steel plate 8 mm,1,9,5,0,0,0
+feeds_N12_jacks_tube_L,Units/feeds.pdf,15,unit,"EN AW-6082, square bar 50",1,5,5,4,0,0
+feeds_N12_jacks_tube_R,Units/feeds.pdf,16,unit,"EN AW-6082, square bar 50",1,5,5,4,0,0
+feeds_N12_jacks_rod,Units/feeds.pdf,17,unit,"steel, ground rod 12h6",1,1,0,0,1,1
+feeds_N12_jacks_hub,Units/feeds.pdf,18,unit,"steel, turned",1,5,4,2,0,7
+feeds_N17_X1_bar_front,Units/feeds.pdf,19,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,25,25,25,0,0
+feeds_N17_X1_bar_rear,Units/feeds.pdf,20,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,25,25,25,0,0
+feeds_N17_X1_post_front_1,Units/feeds.pdf,21,unit,"steel, bright flat 30x10",1,7,7,7,0,0
+feeds_N17_X1_post_rear_1,Units/feeds.pdf,22,unit,"steel, bright flat 30x10",1,7,7,7,0,0
+feeds_N17_X1_post_front_2,Units/feeds.pdf,23,unit,"steel, bright flat 30x10",1,7,7,7,0,0
+feeds_N17_X1_post_rear_2,Units/feeds.pdf,24,unit,"steel, bright flat 30x10",1,7,7,7,0,0
+feeds_N17_X1_cross_beam,Units/feeds.pdf,25,unit,"steel, bright flat 25x20",1,12,12,0,0,0
+feeds_N17_X1_slide,Units/feeds.pdf,26,unit,"EN AW-6082, plate 30 mm",1,84,84,44,0,0
+feeds_N17_X1_roller_1,Units/feeds.pdf,28,unit,"POM, turned",1,6,3,0,2,9
+feeds_N17_X1_roller_1_spacer_1,Units/feeds.pdf,29,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N17_X1_roller_1_spacer_2,Units/feeds.pdf,30,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N17_X1_roller_1_pin,Units/feeds.pdf,31,unit,"steel, ground pin 5h6",1,1,0,0,1,1
+feeds_N17_X1_roller_2,Units/feeds.pdf,32,unit,"POM, turned",1,6,3,0,2,9
+feeds_N17_X1_roller_2_spacer_1,Units/feeds.pdf,33,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N17_X1_roller_2_spacer_2,Units/feeds.pdf,34,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N17_X1_roller_2_pin,Units/feeds.pdf,35,unit,"steel, ground pin 5h6",1,1,0,0,1,1
+feeds_N17_X1_roof_arm,Units/feeds.pdf,36,unit,EN AW-6082,1,6,6,6,0,0
+feeds_N17_X1_roof_clamp,Units/feeds.pdf,37,unit,"EN AW-6082, flat bar 25x8",1,8,4,0,0,0
+feeds_N17_X1_lug,Units/feeds.pdf,38,unit,"EN AW-6082, flat bar 25x8",1,6,6,6,0,0
+feeds_N17_X1_lug_clamp,Units/feeds.pdf,39,unit,"EN AW-6082, flat bar 25x6",1,8,4,0,0,0
+feeds_N17_X1_idler_bracket,Units/feeds.pdf,40,unit,"EN AW-6082, angle 50x40x6",1,5,4,0,0,0
+feeds_N17_X1_motor_bracket,Units/feeds.pdf,41,unit,"EN AW-6082, angle 50x50x6",1,13,6,0,1,0
+feeds_N17_X1_idler,Units/feeds.pdf,42,unit,"POM, turned",1,6,3,0,2,9
+feeds_N17_X1_idler_spacer,Units/feeds.pdf,43,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N17_X1_arm,Units/feeds.pdf,44,unit,EN AW-6082,1,6,6,2,0,0
+feeds_N17_X1_head,Units/feeds.pdf,45,unit,"EN AW-6082, flat bar 25x6",1,8,6,4,0,0
+feeds_N17_X1_belt_clamp,Units/feeds.pdf,46,unit,"EN AW-6082, flat bar 25x6",1,8,4,0,0,0
+feeds_N17_X1_cover,Units/feeds.pdf,47,unit,"EN AW-6082, sheet 1.5 mm, folded",1,7,7,0,0,0
+feeds_E-Conversion_Y1_bar_left,Units/feeds.pdf,48,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
+feeds_E-Conversion_Y1_bar_right,Units/feeds.pdf,49,unit,"EN AW-6082, bar 35x28",1,22,22,16,0,0
+feeds_E-Conversion_Y1_truck,Units/feeds.pdf,50,unit,"EN AW-6082, plate 10 mm",1,22,20,2,0,0
+feeds_E-Conversion_Y1_arm,Units/feeds.pdf,51,unit,EN AW-6082,1,4,4,4,0,0
+feeds_E-Conversion_Y1_belt_clamp,Units/feeds.pdf,52,unit,"EN AW-6082, flat bar 5 mm",1,4,2,0,0,0
+feeds_E-Conversion_Y1_motor_plate,Units/feeds.pdf,53,unit,"EN AW-6082, plate 6 mm",1,18,17,0,0,0
+feeds_E-Conversion_Y1_idler_plate,Units/feeds.pdf,54,unit,"EN AW-6082, plate 6 mm",1,6,5,0,0,0
+feeds_E-Conversion_Y1_idler,Units/feeds.pdf,55,unit,"POM, turned",1,6,3,0,2,9
+feeds_E-Conversion_Y1_idler_spacer,Units/feeds.pdf,56,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N18_X1_bar_front_1,Units/feeds.pdf,57,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_bar_front_2,Units/feeds.pdf,58,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_bar_rear_1,Units/feeds.pdf,59,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_bar_rear_2,Units/feeds.pdf,60,unit,"EN AW-6082, flat bar 25x20, milled to 19",1,19,19,19,0,0
+feeds_N18_X1_motor_plate,Units/feeds.pdf,61,unit,"EN AW-6082, plate 8 mm",1,13,5,0,1,0
+feeds_N18_X1_idler,Units/feeds.pdf,62,unit,"POM, turned",1,6,3,0,2,9
+feeds_N18_X1_idler_spacer,Units/feeds.pdf,63,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N18_X1_arm,Units/feeds.pdf,64,unit,EN AW-6082,1,4,4,4,0,0
+feeds_N18_X1_belt_clamp,Units/feeds.pdf,65,unit,"EN AW-6082, flat bar 6 mm",1,4,2,0,0,0
+feeds_N20_Y2_a_wall,Units/feeds.pdf,66,unit,"EN AW-6082, plate 12 mm",1,31,30,21,0,0
+feeds_N20_Y2_a_plate,Units/feeds.pdf,67,unit,"EN AW-6082, plate 6 mm",1,20,10,0,0,0
+feeds_N20_Y2_a_arm,Units/feeds.pdf,68,unit,EN AW-6082,1,5,5,5,0,0
+feeds_N20_Y2_a_belt_clamp,Units/feeds.pdf,69,unit,EN AW-6082,1,4,2,0,0,0
+feeds_N20_Y2_a_cradle,Units/feeds.pdf,70,unit,EN AW-6082,1,4,4,4,0,0
+feeds_N20_Y2_a_strap,Units/feeds.pdf,71,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
+feeds_N20_Y2_a_guide_post,Units/feeds.pdf,72,unit,"steel, 6h6 rod, hardened",1,2,1,1,1,2
+feeds_N20_Y2_a_lift_block,Units/feeds.pdf,73,unit,EN AW-6082,1,5,4,2,1,0
+feeds_N20_Y2_a_motor_plate,Units/feeds.pdf,74,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
+feeds_N20_Y2_a_idler,Units/feeds.pdf,75,unit,"POM, turned",1,6,3,0,2,9
+feeds_N20_Y2_a_idler_spacer,Units/feeds.pdf,76,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N20_Y2_b_wall,Units/feeds.pdf,77,unit,"EN AW-6082, plate 12 mm",1,31,30,21,0,0
+feeds_N20_Y2_b_plate,Units/feeds.pdf,78,unit,"EN AW-6082, plate 6 mm",1,20,10,0,0,0
+feeds_N20_Y2_b_arm,Units/feeds.pdf,79,unit,EN AW-6082,1,5,5,5,0,0
+feeds_N20_Y2_b_belt_clamp,Units/feeds.pdf,80,unit,EN AW-6082,1,4,2,0,0,0
+feeds_N20_Y2_b_cradle,Units/feeds.pdf,81,unit,EN AW-6082,1,4,4,4,0,0
+feeds_N20_Y2_b_strap,Units/feeds.pdf,82,unit,"steel, bright flat 3 mm",1,4,2,0,0,0
+feeds_N20_Y2_b_guide_post,Units/feeds.pdf,83,unit,"steel, 6h6 rod, hardened",1,2,1,1,1,2
+feeds_N20_Y2_b_lift_block,Units/feeds.pdf,84,unit,EN AW-6082,1,5,4,2,1,0
+feeds_N20_Y2_b_motor_plate,Units/feeds.pdf,85,unit,"EN AW-6082, plate 8 mm",1,18,17,4,0,0
+feeds_N20_Y2_b_idler,Units/feeds.pdf,86,unit,"POM, turned",1,6,3,0,2,9
+feeds_N20_Y2_b_idler_spacer,Units/feeds.pdf,87,unit,"steel or brass, turned",1,2,1,0,0,5
+feeds_N17_F5_a_bed,Units/feeds.pdf,88,unit,"EN AW-6082, flat bar",1,9,6,6,0,0
+feeds_N17_F5_a_side_motor,Units/feeds.pdf,89,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N17_F5_a_side_free,Units/feeds.pdf,90,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N17_F5_a_foot_1,Units/feeds.pdf,91,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_a_foot_2,Units/feeds.pdf,92,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_a_foot_3,Units/feeds.pdf,93,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_a_tail_roller,Units/feeds.pdf,94,unit,"POM, turned",1,2,1,0,1,5
+feeds_N17_F5_a_tail_axle,Units/feeds.pdf,95,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N17_F5_b_bed,Units/feeds.pdf,96,unit,"EN AW-6082, flat bar",1,9,6,6,0,0
+feeds_N17_F5_b_side_free,Units/feeds.pdf,97,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N17_F5_b_side_motor,Units/feeds.pdf,98,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N17_F5_b_foot_1,Units/feeds.pdf,99,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_b_foot_2,Units/feeds.pdf,100,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_b_foot_3,Units/feeds.pdf,101,unit,"EN AW-6082, bar",1,4,4,2,0,0
+feeds_N17_F5_b_tail_roller,Units/feeds.pdf,102,unit,"POM, turned",1,2,1,0,1,5
+feeds_N17_F5_b_tail_axle,Units/feeds.pdf,103,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_0a_bed,Units/feeds.pdf,104,unit,"EN AW-6082, flat bar",1,13,10,10,0,0
+feeds_N18_F6_0a_side_free,Units/feeds.pdf,105,unit,"EN AW-6082, plate 5 mm",1,15,12,0,1,0
+feeds_N18_F6_0a_side_motor,Units/feeds.pdf,106,unit,"EN AW-6082, plate 5 mm",1,19,16,0,0,0
+feeds_N18_F6_0a_leg_1,Units/feeds.pdf,107,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0a_leg_2,Units/feeds.pdf,108,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0a_leg_3,Units/feeds.pdf,109,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0a_tail_roller,Units/feeds.pdf,110,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_0a_tail_axle,Units/feeds.pdf,111,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_0b_bed,Units/feeds.pdf,112,unit,"EN AW-6082, flat bar",1,13,10,10,0,0
+feeds_N18_F6_0b_side_motor,Units/feeds.pdf,113,unit,"EN AW-6082, plate 5 mm",1,19,16,0,0,0
+feeds_N18_F6_0b_side_free,Units/feeds.pdf,114,unit,"EN AW-6082, plate 5 mm",1,15,12,0,1,0
+feeds_N18_F6_0b_leg_1,Units/feeds.pdf,115,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0b_leg_2,Units/feeds.pdf,116,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0b_leg_3,Units/feeds.pdf,117,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_0b_tail_roller,Units/feeds.pdf,118,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_0b_tail_axle,Units/feeds.pdf,119,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_1a_bed,Units/feeds.pdf,120,unit,"EN AW-6082, flat bar",1,11,8,8,0,0
+feeds_N18_F6_1a_side_free,Units/feeds.pdf,121,unit,"EN AW-6082, plate 5 mm",1,12,9,0,1,0
+feeds_N18_F6_1a_side_motor,Units/feeds.pdf,122,unit,"EN AW-6082, plate 5 mm",1,16,13,0,0,0
+feeds_N18_F6_1a_leg_1,Units/feeds.pdf,123,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1a_leg_2,Units/feeds.pdf,124,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1a_tail_roller,Units/feeds.pdf,125,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_1a_tail_axle,Units/feeds.pdf,126,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_1b_bed,Units/feeds.pdf,127,unit,"EN AW-6082, flat bar",1,11,8,8,0,0
+feeds_N18_F6_1b_side_motor,Units/feeds.pdf,128,unit,"EN AW-6082, plate 5 mm",1,16,13,0,0,0
+feeds_N18_F6_1b_side_free,Units/feeds.pdf,129,unit,"EN AW-6082, plate 5 mm",1,12,9,0,1,0
+feeds_N18_F6_1b_leg_1,Units/feeds.pdf,130,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1b_leg_2,Units/feeds.pdf,131,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_1b_tail_roller,Units/feeds.pdf,132,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_1b_tail_axle,Units/feeds.pdf,133,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_2a_bed,Units/feeds.pdf,134,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F6_2a_side_free,Units/feeds.pdf,135,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N18_F6_2a_side_motor,Units/feeds.pdf,136,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N18_F6_2a_leg_1,Units/feeds.pdf,137,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2a_leg_2,Units/feeds.pdf,138,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2a_tail_roller,Units/feeds.pdf,139,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_2a_tail_axle,Units/feeds.pdf,140,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F6_2b_bed,Units/feeds.pdf,141,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F6_2b_side_motor,Units/feeds.pdf,142,unit,"EN AW-6082, plate 5 mm",1,14,11,0,0,0
+feeds_N18_F6_2b_side_free,Units/feeds.pdf,143,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N18_F6_2b_leg_1,Units/feeds.pdf,144,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2b_leg_2,Units/feeds.pdf,145,unit,"EN AW-6082, bar",1,6,6,6,0,0
+feeds_N18_F6_2b_tail_roller,Units/feeds.pdf,146,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F6_2b_tail_axle,Units/feeds.pdf,147,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_a_bed,Units/feeds.pdf,148,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_a_side_motor,Units/feeds.pdf,149,unit,"EN AW-6082, plate 5 mm",1,14,11,4,0,0
+feeds_N18_F7_a_side_free,Units/feeds.pdf,150,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_a_tail_roller,Units/feeds.pdf,151,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_a_tail_axle,Units/feeds.pdf,152,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_c_bed,Units/feeds.pdf,153,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_c_side_free,Units/feeds.pdf,154,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_c_side_motor,Units/feeds.pdf,155,unit,"EN AW-6082, plate 5 mm",1,10,7,0,0,0
+feeds_N18_F7_c_tail_roller,Units/feeds.pdf,156,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_c_tail_axle,Units/feeds.pdf,157,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_b_bed,Units/feeds.pdf,158,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_b_side_free,Units/feeds.pdf,159,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_b_side_motor,Units/feeds.pdf,160,unit,"EN AW-6082, plate 5 mm",1,14,11,4,0,0
+feeds_N18_F7_b_tail_roller,Units/feeds.pdf,161,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_b_tail_axle,Units/feeds.pdf,162,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_d_bed,Units/feeds.pdf,163,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N18_F7_d_side_motor,Units/feeds.pdf,164,unit,"EN AW-6082, plate 5 mm",1,12,9,2,0,0
+feeds_N18_F7_d_side_free,Units/feeds.pdf,165,unit,"EN AW-6082, plate 5 mm",1,9,6,3,1,0
+feeds_N18_F7_d_tail_roller,Units/feeds.pdf,166,unit,"POM, turned",1,2,1,0,1,5
+feeds_N18_F7_d_tail_axle,Units/feeds.pdf,167,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N18_F7_d_lift_arm,Units/feeds.pdf,168,unit,"EN AW-6082, one piece",1,15,13,3,0,0
+feeds_N11_Y2_a_bed,Units/feeds.pdf,169,unit,"EN AW-6082, flat bar",1,5,2,2,0,0
+feeds_N11_Y2_a_side_motor,Units/feeds.pdf,170,unit,"EN AW-6082, plate 4 mm",1,14,11,0,0,0
+feeds_N11_Y2_a_side_free,Units/feeds.pdf,171,unit,"EN AW-6082, plate 4 mm",1,10,7,0,1,0
+feeds_N11_Y2_a_leg_1,Units/feeds.pdf,172,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_a_leg_2,Units/feeds.pdf,173,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_a_tail_roller,Units/feeds.pdf,174,unit,"POM, turned",1,2,1,0,1,5
+feeds_N11_Y2_a_tail_axle,Units/feeds.pdf,175,unit,"steel, 6h6 pin, M4 thread at both ends",1,2,1,1,1,2
+feeds_N11_Y2_b_bed,Units/feeds.pdf,176,unit,"EN AW-6082, flat bar",1,5,2,2,0,0
+feeds_N11_Y2_b_side_free,Units/feeds.pdf,177,unit,"EN AW-6082, plate 4 mm",1,10,7,0,1,0
+feeds_N11_Y2_b_side_motor,Units/feeds.pdf,178,unit,"EN AW-6082, plate 4 mm",1,14,11,0,0,0
+feeds_N11_Y2_b_leg_1,Units/feeds.pdf,179,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_b_leg_2,Units/feeds.pdf,180,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N11_Y2_b_tail_roller,Units/feeds.pdf,181,unit,"POM, turned",1,2,1,0,1,5
+feeds_N11_Y2_b_tail_axle,Units/feeds.pdf,182,unit,"steel, 6h6 pin, M4 thread at both ends",1,2,1,1,1,2
+feeds_N20_X1_a_bed,Units/feeds.pdf,183,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N20_X1_a_side_free,Units/feeds.pdf,184,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N20_X1_a_side_motor,Units/feeds.pdf,185,unit,"EN AW-6082, plate 5 mm",1,13,10,0,0,0
+feeds_N20_X1_a_leg_1,Units/feeds.pdf,186,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_a_leg_2,Units/feeds.pdf,187,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_a_tail_roller,Units/feeds.pdf,188,unit,"POM, turned",1,2,1,0,1,5
+feeds_N20_X1_a_tail_axle,Units/feeds.pdf,189,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N20_X1_b_bed,Units/feeds.pdf,190,unit,"EN AW-6082, flat bar",1,7,4,4,0,0
+feeds_N20_X1_b_side_free,Units/feeds.pdf,191,unit,"EN AW-6082, plate 5 mm",1,10,7,0,1,0
+feeds_N20_X1_b_side_motor,Units/feeds.pdf,192,unit,"EN AW-6082, plate 5 mm",1,13,10,0,0,0
+feeds_N20_X1_b_leg_1,Units/feeds.pdf,193,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_b_leg_2,Units/feeds.pdf,194,unit,"EN AW-6082, bar",1,5,5,5,0,0
+feeds_N20_X1_b_tail_roller,Units/feeds.pdf,195,unit,"POM, turned",1,2,1,0,1,5
+feeds_N20_X1_b_tail_axle,Units/feeds.pdf,196,unit,"steel, 6h6 pin, M4 thread at both ends",1,3,2,2,1,3
+feeds_N01_F4_a_plate_inner,Units/feeds.pdf,197,unit,"EN AW-6082, plate 6 mm",1,8,6,0,0,0
+feeds_N01_F4_a_plate_outer,Units/feeds.pdf,198,unit,"EN AW-6082, plate 6 mm",1,4,2,0,1,0
+feeds_N01_F4_a_drive_roller,Units/feeds.pdf,199,unit,"steel, turned, with 2 mm rubber vulcanised or glued on",1,4,3,2,1,7
+feeds_N01_F4_a_tip_roller,Units/feeds.pdf,200,unit,"steel, turned",1,2,1,0,1,5
+feeds_N01_F4_a_snub_roller,Units/feeds.pdf,201,unit,"POM, turned",1,2,1,0,0,5
+feeds_N01_F4_b_plate_inner,Units/feeds.pdf,202,unit,"EN AW-6082, plate 6 mm",1,8,6,0,0,0
+feeds_N01_F4_b_plate_outer,Units/feeds.pdf,203,unit,"EN AW-6082, plate 6 mm",1,4,2,0,1,0
+feeds_N01_F4_b_drive_roller,Units/feeds.pdf,204,unit,"steel, turned, with 2 mm rubber vulcanised or glued on",1,4,3,2,1,7
+feeds_N01_F4_b_tip_roller,Units/feeds.pdf,205,unit,"steel, turned",1,2,1,0,1,5
+feeds_N01_F4_b_snub_roller,Units/feeds.pdf,206,unit,"POM, turned",1,2,1,0,0,5
+feeds_N17_scale_deck,Units/feeds.pdf,207,unit,"EN AW-6082, plate 10 mm",1,6,6,4,2,0
+feeds_N17_scale_puck_1,Units/feeds.pdf,208,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_puck_2,Units/feeds.pdf,209,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_puck_3,Units/feeds.pdf,210,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_puck_4,Units/feeds.pdf,211,unit,"EN AW-6082, turned",1,4,3,0,0,7
+feeds_N17_scale_guide_pin_1,Units/feeds.pdf,212,unit,"steel, turned",1,3,1,1,0,6
+feeds_N17_scale_guide_pin_2,Units/feeds.pdf,213,unit,"steel, turned",1,3,1,1,0,6
+feeds_N09_F4_plate,Units/feeds.pdf,214,unit,stainless steel 1.5 mm,1,7,7,0,0,0
+feeds_N09_F4_well,Units/feeds.pdf,215,unit,"stainless steel 1 mm, rolled",1,2,1,0,0,5
+feeds_N09_F4_washer_frame,Units/feeds.pdf,216,unit,steel 1.5 mm,1,5,5,0,0,0
+feeds_N09_F4_coil_frame,Units/feeds.pdf,217,unit,"stainless steel 1 mm, folded",1,13,13,0,0,0
+feeds_N08_F6_riser_1,Units/feeds.pdf,218,unit,"EN AW-6082, flat bar 50x16",1,3,3,0,0,0
+feeds_N08_F6_riser_2,Units/feeds.pdf,219,unit,"EN AW-6082, flat bar 50x16",1,3,3,0,0,0
+feeds_N08_F6_grooved_plate,Units/feeds.pdf,220,unit,"EN AW-6082, plate 15 mm",1,22,16,10,0,0
+feeds_N08_F6_cover_plate,Units/feeds.pdf,221,unit,"stainless steel 0.8 mm, laser cut",1,6,6,0,0,0
+feeds_N08_F6_shaft,Units/feeds.pdf,222,unit,"steel, 8h6 rod",1,1,0,0,1,1
+feeds_N08_F6_spool_0,Units/feeds.pdf,223,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_1,Units/feeds.pdf,224,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_2,Units/feeds.pdf,225,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_3,Units/feeds.pdf,226,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_4,Units/feeds.pdf,227,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_5,Units/feeds.pdf,228,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_6,Units/feeds.pdf,229,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_spool_7,Units/feeds.pdf,230,unit,"PETG, printed",1,4,1,0,0,0
+feeds_N08_F6_cheek_left,Units/feeds.pdf,231,unit,"EN AW-6082, plate 6 mm",1,5,3,0,1,0
+feeds_N08_F6_cheek_right,Units/feeds.pdf,232,unit,"EN AW-6082, plate 6 mm",1,5,3,0,1,0
+feeds_N08_F6_motor_bracket,Units/feeds.pdf,233,unit,"steel 3 mm, bent",1,7,7,0,0,0
+feeds_H-Datum-fixture_strap_strap,Units/feeds.pdf,234,unit,"steel 2 mm, bent",1,4,4,2,0,0
+feeds_H-Polymer_F7_dry_box,Units/feeds.pdf,235,unit,"acrylic 4 mm, laser cut and glued",1,7,7,0,0,0
+feeds_H-Polymer_F7_lid,Units/feeds.pdf,236,unit,"acrylic 4 mm, laser cut",1,6,6,0,0,0
+feeds_H-Polymer_F7_axle_-1,Units/feeds.pdf,237,unit,"steel, 8 mm rod",1,1,0,0,0,4
+feeds_H-Polymer_F7_axle_1,Units/feeds.pdf,238,unit,"steel, 8 mm rod",1,1,0,0,0,4
+feeds_H-Polymer_F7_bracket,Units/feeds.pdf,239,unit,"steel 4 mm, bent",1,7,7,0,0,0
+feeds_N07_press_a_column,Units/feeds.pdf,240,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
+feeds_N07_press_a_head,Units/feeds.pdf,241,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
+feeds_N07_press_a_ram,Units/feeds.pdf,242,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
+feeds_N07_press_a_ram_plate,Units/feeds.pdf,243,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
+feeds_N07_press_a_motor_plate,Units/feeds.pdf,244,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
+feeds_N07_press_a_die_holder,Units/feeds.pdf,245,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
+feeds_N07_press_b_column,Units/feeds.pdf,246,unit,"steel S235, flat bar 40x45",1,4,4,0,0,0
+feeds_N07_press_b_head,Units/feeds.pdf,247,unit,"steel S235, flat bar 60x25",1,11,11,4,1,0
+feeds_N07_press_b_ram,Units/feeds.pdf,248,unit,"steel C45, turned, 25h6 ground",1,11,9,7,2,5
+feeds_N07_press_b_ram_plate,Units/feeds.pdf,249,unit,"steel 6 mm, laser cut",1,8,7,0,0,0
+feeds_N07_press_b_motor_plate,Units/feeds.pdf,250,unit,"EN AW-6082, plate 10 mm",1,9,9,0,0,0
+feeds_N07_press_b_die_holder,Units/feeds.pdf,251,unit,"steel S235, flat bar 40x40",1,5,5,1,0,0
+feeds_N07_F12_a_cheek,Units/feeds.pdf,252,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
+feeds_N07_F12_a_foot,Units/feeds.pdf,253,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
+feeds_N07_F12_a_table,Units/feeds.pdf,254,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
+feeds_N07_F12_a_pin_wheel,Units/feeds.pdf,255,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
+feeds_N07_F12_a_cover,Units/feeds.pdf,256,unit,"PETG, printed",1,4,4,0,0,0
+feeds_N07_F12_b_cheek,Units/feeds.pdf,257,unit,"EN AW-6082, plate 5 mm",1,9,9,0,0,0
+feeds_N07_F12_b_foot,Units/feeds.pdf,258,unit,"EN AW-6082, flat bar",1,6,6,2,0,0
+feeds_N07_F12_b_table,Units/feeds.pdf,259,unit,"EN AW-6082, flat bar",1,7,7,6,0,0
+feeds_N07_F12_b_pin_wheel,Units/feeds.pdf,260,unit,"steel, turned, with ten pins 1.4 mm",1,14,2,1,1,8
+feeds_N07_F12_b_cover,Units/feeds.pdf,261,unit,"PETG, printed",1,4,4,0,0,0
+feeds_N07_F13_plate,Units/feeds.pdf,262,unit,"EN AW-6082, plate 6 mm",1,12,12,3,0,0
+feeds_N07_F13_hub,Units/feeds.pdf,263,unit,"steel, turned",1,3,2,1,1,6
+feeds_N07_F13_tyre,Units/feeds.pdf,264,unit,polyurethane tube 20x30,1,2,1,0,0,1
+feeds_N07_F13_lever,Units/feeds.pdf,265,unit,"steel S235, plate 6 mm",1,11,2,1,0,0
+feeds_N07_F13_roll_pin,Units/feeds.pdf,266,unit,"steel, turned, 8h6",1,3,0,0,1,3
+feeds_N07_F13_idle_roll,Units/feeds.pdf,267,unit,"POM, turned",1,2,1,0,1,5
+feeds_N07_F13_spring_block,Units/feeds.pdf,268,unit,"EN AW-6082, bar",1,3,3,1,0,0
+feeds_N07_scorer_a_body,Units/feeds.pdf,269,unit,"EN AW-6082, bar",1,8,8,2,4,0
+feeds_N07_scorer_a_lever_left,Units/feeds.pdf,270,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_a_blade_left,Units/feeds.pdf,271,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_lever_right,Units/feeds.pdf,272,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_a_blade_right,Units/feeds.pdf,273,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_a_cam_bar,Units/feeds.pdf,274,unit,"steel, bright flat 9x4",1,5,1,1,0,0
+feeds_N07_scorer_a_bridge,Units/feeds.pdf,275,unit,"steel, bright flat",1,3,3,0,0,0
+feeds_N07_scorer_a_funnel,Units/feeds.pdf,276,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N07_scorer_b_body,Units/feeds.pdf,277,unit,"EN AW-6082, bar",1,8,8,2,4,0
+feeds_N07_scorer_b_lever_left,Units/feeds.pdf,278,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_b_blade_left,Units/feeds.pdf,279,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_lever_right,Units/feeds.pdf,280,unit,"steel C45, milled",1,9,4,3,1,0
+feeds_N07_scorer_b_blade_right,Units/feeds.pdf,281,unit,"tool steel 1 mm, hardened",1,6,2,0,0,0
+feeds_N07_scorer_b_cam_bar,Units/feeds.pdf,282,unit,"steel, bright flat 9x4",1,5,1,1,0,0
+feeds_N07_scorer_b_bridge,Units/feeds.pdf,283,unit,"steel, bright flat",1,3,3,0,0,0
+feeds_N07_scorer_b_funnel,Units/feeds.pdf,284,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N19_F8_block,Units/feeds.pdf,285,unit,"EN AW-6082, bar",1,8,8,6,0,0
+feeds_N19_F8_cheek_left,Units/feeds.pdf,286,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
+feeds_N19_F8_cheek_right,Units/feeds.pdf,287,unit,"steel 2 mm, laser cut",1,5,5,0,0,0
+feeds_N19_F8_peel_edge,Units/feeds.pdf,288,unit,steel 1.6 mm,1,0,0,0,0,0
+feeds_N19_F8_roll_pin,Units/feeds.pdf,289,unit,"steel, 5h9 rod",1,1,0,0,1,1
+feeds_N19_F8_drive_roller,Units/feeds.pdf,290,unit,steel with 1.5 mm rubber,1,2,1,0,0,0
+feeds_N19_F8_press_roller,Units/feeds.pdf,291,unit,"POM, turned",1,1,0,0,0,4
+feeds_N09_gate_packer_L,Units/feeds.pdf,292,unit,steel 1 mm,1,4,4,0,0,0
+feeds_N09_gate_front_L,Units/feeds.pdf,293,unit,steel 2 mm,1,8,4,0,0,0
+feeds_N09_gate_back_L,Units/feeds.pdf,294,unit,steel 2 mm,1,4,2,0,0,0
+feeds_N09_gate_packer_R,Units/feeds.pdf,295,unit,steel 1 mm,1,4,4,0,0,0
+feeds_N09_gate_front_R,Units/feeds.pdf,296,unit,steel 2 mm,1,8,4,0,0,0
+feeds_N09_gate_back_R,Units/feeds.pdf,297,unit,steel 2 mm,1,4,2,0,0,0
+feeds_C-Receiver_matrix_plate,Units/feeds.pdf,298,unit,"glass-epoxy G10, 5 mm",1,88,88,0,0,0
+feeds_C-Receiver_matrix_angle_1,Units/feeds.pdf,300,unit,steel angle 2 mm,1,2,2,0,0,0
+feeds_C-Receiver_matrix_angle_2,Units/feeds.pdf,301,unit,steel angle 2 mm,1,2,2,0,0,0
+feeds_E-Linear_foot_foot,Units/feeds.pdf,302,unit,"glass-epoxy G10, 15 mm",1,6,6,1,0,0
+feeds_E-Winder_coupler_sleeve,Units/feeds.pdf,303,unit,"steel, bright flat bar 12x10 mm",1,7,7,4,1,0
+feeds_N13_toggle_0_body,Units/feeds.pdf,304,unit,"steel, bright flat 30x50",1,15,13,4,2,0
+feeds_N13_toggle_0_cover,Units/feeds.pdf,305,unit,steel 5 mm,1,4,4,0,0,0
+feeds_N13_toggle_0_pin,Units/feeds.pdf,306,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
+feeds_N13_toggle_0_cam,Units/feeds.pdf,307,unit,"silver steel, turned",1,3,2,1,1,5
+feeds_N13_toggle_0_ram,Units/feeds.pdf,308,unit,"steel, bright 14x14",1,1,1,1,0,0
+feeds_N13_toggle_0_stop_pin,Units/feeds.pdf,309,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
+feeds_N13_toggle_1_body,Units/feeds.pdf,310,unit,"steel, bright flat 30x50",1,15,13,4,2,0
+feeds_N13_toggle_1_cover,Units/feeds.pdf,311,unit,steel 5 mm,1,4,4,0,0,0
+feeds_N13_toggle_1_pin,Units/feeds.pdf,312,unit,"steel, dowel pin 6x30",1,1,0,0,0,4
+feeds_N13_toggle_1_cam,Units/feeds.pdf,313,unit,"silver steel, turned",1,3,2,1,1,5
+feeds_N13_toggle_1_ram,Units/feeds.pdf,314,unit,"steel, bright 14x14",1,1,1,1,0,0
+feeds_N13_toggle_1_stop_pin,Units/feeds.pdf,315,unit,"steel, dowel pin 3x12",1,1,0,0,0,4
+feeds_N15_feedsocket_face,Units/feeds.pdf,316,unit,"EN AW-6082, turned",1,5,2,0,0,8
+feeds_N15_returnsocket_face,Units/feeds.pdf,317,unit,"EN AW-6082, turned",1,5,2,0,0,8
+feeds_N16_wiper_bar,Units/feeds.pdf,318,unit,"EN AW-6082, flat bar 30x10",1,2,2,2,0,0
+feeds_N16_print_bar_bar,Units/feeds.pdf,319,unit,"EN AW-6082, bar",1,11,4,7,0,0
+feeds_N16_print_bar_blade,Units/feeds.pdf,320,unit,"spring steel strip 0.2 mm, 28x172",1,3,0,0,0,0
+feeds_N16_print_bar_clamp_strip,Units/feeds.pdf,321,unit,"steel, bright flat 15x3",1,4,0,0,0,0
+feeds_N16_print_bar_end_left,Units/feeds.pdf,322,unit,POM 3 mm,1,2,1,0,0,0
+feeds_N16_print_bar_end_right,Units/feeds.pdf,323,unit,POM 3 mm,1,2,1,0,0,0
+feeds_N16_projector_housing,Units/feeds.pdf,324,unit,"PETG, printed black",1,7,7,0,0,0
+feeds_N16_projector_film_frame,Units/feeds.pdf,325,unit,"PETG, printed",1,1,1,0,0,0
+feeds_N16_projector_lid,Units/feeds.pdf,326,unit,"EN AW-6082, plate 4 mm",1,8,8,0,0,0
+feeds_N17_outer_guide_0_channel,Units/feeds.pdf,327,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_outer_guide_1_channel,Units/feeds.pdf,328,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_0_channel,Units/feeds.pdf,329,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_inner_guide_1_channel,Units/feeds.pdf,330,unit,"EN AW-6082, sheet 1.5 mm, folded",1,3,3,0,0,0
+feeds_N17_leaf_leaf,Units/feeds.pdf,331,unit,"EN AW-6082, sheet 1 mm, folded",10,0,0,0,0,0
+feeds_N17_cup_pad,Units/feeds.pdf,332,unit,"closed-cell sponge rubber EPDM, 10 mm",4,2,1,0,0,0
+feeds_E-Drive_spring_array_block,Units/feeds.pdf,333,unit,glass-epoxy G10,1,12,12,0,0,0
+feeds_E-Harness_test_block_block,Units/feeds.pdf,334,unit,POM,1,6,6,0,0,0
+feeds_N01_stub_shaft_stub_shaft,Units/feeds.pdf,335,unit,"steel C45, turned, 20h6",1,5,3,1,2,4
+feeds_A-Lead_finger_finger,Units/feeds.pdf,336,unit,"steel 2 mm, hardened",8,3,2,0,0,0
+feeds_belt_clamp_toothed_plate,Units/feeds.pdf,337,unit,EN AW-6082,14,2,2,0,0,0
+feeds_belt_clamp_flat_plate,Units/feeds.pdf,338,unit,steel 4 mm,14,2,2,2,0,0
+feeds_reducing_bush_bush,Units/feeds.pdf,339,unit,steel tube 5x0.5,2,2,1,0,0,1
+A-Datum-press_X1_Linear_servo-1_housing,Slides/drawings.pdf,1,unit,"EN AW-6060, sawn block",1,10,10,6,0,0
+A-Datum-press_X1_Linear_servo-1_keeper_left_1,Slides/drawings.pdf,2,unit,steel 3 mm,1,6,4,0,0,0
+A-Datum-press_X1_Linear_servo-1_keeper_left_2,Slides/drawings.pdf,3,unit,steel 3 mm,1,6,4,0,0,0
+A-Datum-press_X1_Linear_servo-1_slider_left,Slides/drawings.pdf,4,unit,"steel, bright flat",1,3,3,2,0,0
+A-Datum-press_X1_Linear_servo-1_saddle,Slides/drawings.pdf,5,unit,"PETG, printed",1,3,3,1,0,0
+C-Passive-scanner_Z6_Load_servo3_housing,Slides/drawings.pdf,6,unit,"EN AW-6060, sawn block",1,10,10,2,0,0
+C-Passive-scanner_Z6_Load_servo3_lug,Slides/drawings.pdf,7,unit,"steel, bright flat",1,1,1,0,0,0
+C-Passive-scanner_Z6_Load_servo3_saddle,Slides/drawings.pdf,8,unit,"PETG, printed",1,3,3,1,0,0
+N06_X1_Closing_slide-1_housing,Slides/drawings.pdf,9,unit,"EN AW-6060, sawn block",1,6,6,6,0,0
+N06_X1_Closing_slide-1_arm,Slides/drawings.pdf,10,unit,EN AW-6082,1,12,12,0,0,0
+N06_X1_Closing_slide-1_slider_jaw-1,Slides/drawings.pdf,11,unit,"steel, bright flat",1,6,4,1,0,0
+N06_X1_Closing_slide-1_saddle,Slides/drawings.pdf,12,unit,"PETG, printed",1,4,3,1,0,0
+A-Datum-press_X1_Linear_servo1_housing,Slides/drawings.pdf,13,unit,"EN AW-6060, sawn block",1,10,10,6,0,0
+A-Datum-press_X1_Linear_servo1_keeper_right_1,Slides/drawings.pdf,14,unit,steel 3 mm,1,6,4,0,0,0
+A-Datum-press_X1_Linear_servo1_keeper_right_2,Slides/drawings.pdf,15,unit,steel 3 mm,1,6,4,0,0,0
+A-Datum-press_X1_Linear_servo1_slider_right,Slides/drawings.pdf,16,unit,"steel, bright flat",1,3,3,2,0,0
+A-Datum-press_X1_Linear_servo1_saddle,Slides/drawings.pdf,17,unit,"PETG, printed",1,3,3,1,0,0
+E-Storage_X1_Insulation_slide_housing,Slides/drawings.pdf,18,unit,"EN AW-6060, sawn block",1,10,10,5,0,0
+E-Storage_X1_Insulation_slide_keeper_guard_1,Slides/drawings.pdf,19,unit,steel 3 mm,1,6,4,0,0,0
+E-Storage_X1_Insulation_slide_keeper_guard_2,Slides/drawings.pdf,20,unit,steel 3 mm,1,6,4,0,0,0
+E-Storage_X1_Insulation_slide_slider_guard,Slides/drawings.pdf,21,unit,"steel, bright flat",1,3,3,2,0,0
+N06_X1_Closing_slide1_housing,Slides/drawings.pdf,22,unit,"EN AW-6060, sawn block",1,6,6,6,0,0
+N06_X1_Closing_slide1_arm,Slides/drawings.pdf,23,unit,EN AW-6082,1,12,12,0,0,0
+N06_X1_Closing_slide1_slider_jaw1,Slides/drawings.pdf,24,unit,"steel, bright flat",1,6,4,1,0,0
+N06_X1_Closing_slide1_saddle,Slides/drawings.pdf,25,unit,"PETG, printed",1,4,4,1,0,0
+A-Regrip-cradle_X1_Hook_actuator-1_housing,Slides/drawings.pdf,26,unit,"EN AW-6060, sawn block",1,6,6,2,0,0
+A-Regrip-cradle_X1_Hook_actuator-1_lug,Slides/drawings.pdf,27,unit,"steel, bright flat",1,1,1,0,0,0
+A-Regrip-cradle_X1_Hook_actuator-1_saddle,Slides/drawings.pdf,28,unit,"PETG, printed",1,4,3,1,0,0
+E-Winder_Y5_Shear_body_housing,Slides/drawings.pdf,29,unit,"EN AW-6060, sawn block",1,6,6,2,0,0
+E-Winder_Y5_Shear_body_lug,Slides/drawings.pdf,30,unit,"steel, bright flat",1,1,1,0,0,0
+E-Winder_Y5_Shear_body_saddle,Slides/drawings.pdf,31,unit,"PETG, printed",1,5,5,1,0,0
+N07_X1_-1strip_slide_housing,Slides/drawings.pdf,32,unit,"EN AW-6060, sawn block",1,12,12,7,0,0
+N07_X1_-1strip_slide_keeper_strip-1_1,Slides/drawings.pdf,33,unit,steel 3 mm,1,6,4,0,0,0
+N07_X1_-1strip_slide_keeper_strip-1_2,Slides/drawings.pdf,34,unit,steel 3 mm,1,6,4,0,0,0
+N07_X1_-1strip_slide_slider_strip-1,Slides/drawings.pdf,35,unit,"steel, bright flat",1,3,3,2,0,0
+A-Regrip-cradle_X2_Hook_actuator1_housing,Slides/drawings.pdf,36,unit,"EN AW-6060, sawn block",1,4,4,4,0,0
+A-Regrip-cradle_X2_Hook_actuator1_lug,Slides/drawings.pdf,37,unit,"steel, bright flat",1,1,1,0,0,0
+A-Regrip-cradle_X2_Hook_actuator1_saddle,Slides/drawings.pdf,38,unit,"PETG, printed",1,4,3,1,0,0
+E-Winder_Z6_Servo_Z_rail_housing,Slides/drawings.pdf,39,unit,"EN AW-6060, sawn block",1,8,8,8,0,0
+E-Winder_Z6_Servo_Z_rail_keeper_feed_1,Slides/drawings.pdf,40,unit,steel 3 mm,1,6,4,0,0,0
+E-Winder_Z6_Servo_Z_rail_keeper_feed_2,Slides/drawings.pdf,41,unit,steel 3 mm,1,6,4,0,0,0
+E-Winder_Z6_Servo_Z_rail_slider_feed,Slides/drawings.pdf,42,unit,"steel, bright flat",1,5,5,4,0,0
+E-Winder_Z6_Servo_Z_rail_saddle,Slides/drawings.pdf,43,unit,"PETG, printed",1,3,3,1,0,0
+N07_X1_1strip_slide_housing,Slides/drawings.pdf,44,unit,"EN AW-6060, sawn block",1,13,13,7,0,0
+N07_X1_1strip_slide_keeper_strip1_1,Slides/drawings.pdf,45,unit,steel 3 mm,1,6,4,0,0,0
+N07_X1_1strip_slide_keeper_strip1_2,Slides/drawings.pdf,46,unit,steel 3 mm,1,6,4,0,0,0
+N07_X1_1strip_slide_slider_strip1,Slides/drawings.pdf,47,unit,"steel, bright flat",1,3,3,2,0,0
+A-Regrip-cradle_X3_Dock_screwnest-1_housing,Slides/drawings.pdf,48,unit,"EN AW-6060, sawn block",1,16,16,8,0,0
+A-Regrip-cradle_X3_Dock_screwnest-1_keeper_nest-1_1,Slides/drawings.pdf,49,unit,steel 3 mm,1,6,4,0,0,0
+A-Regrip-cradle_X3_Dock_screwnest-1_keeper_nest-1_2,Slides/drawings.pdf,50,unit,steel 3 mm,1,6,4,0,0,0
+A-Regrip-cradle_X3_Dock_screwnest-1_slider_nest-1,Slides/drawings.pdf,51,unit,"steel, bright flat",1,3,3,2,0,0
+A-Regrip-cradle_X3_Dock_screwnest-1_saddle,Slides/drawings.pdf,52,unit,"PETG, printed",1,3,3,1,0,0
+H-Assembly-jig_X1_end_guide_housing,Slides/drawings.pdf,53,unit,"EN AW-6060, sawn block",1,10,10,4,0,0
+H-Assembly-jig_X1_end_guide_keeper_end_2,Slides/drawings.pdf,54,unit,steel 3 mm,1,6,4,0,0,0
+H-Assembly-jig_X1_end_guide_slider_end,Slides/drawings.pdf,55,unit,"steel, bright flat",1,3,3,2,0,0
+H-Assembly-jig_X1_end_guide_saddle,Slides/drawings.pdf,56,unit,"PETG, printed",1,4,3,1,0,0
+N07_Z7_lift_servo-1_housing,Slides/drawings.pdf,57,unit,"EN AW-6060, sawn block",1,6,6,6,0,0
+N07_Z7_lift_servo-1_keeper_lift_1,Slides/drawings.pdf,58,unit,steel 3 mm,1,6,4,0,0,0
+N07_Z7_lift_servo-1_keeper_lift_2,Slides/drawings.pdf,59,unit,steel 3 mm,1,6,4,0,0,0
+N07_Z7_lift_servo-1_slider_lift,Slides/drawings.pdf,60,unit,"steel, bright flat",1,3,3,2,0,0
+N07_Z7_lift_servo-1_saddle,Slides/drawings.pdf,61,unit,"PETG, printed",1,3,3,1,0,0
+A-Regrip-cradle_X3_Dock_screwnest1_housing,Slides/drawings.pdf,62,unit,"EN AW-6060, sawn block",1,16,16,8,0,0
+A-Regrip-cradle_X3_Dock_screwnest1_keeper_nest1_1,Slides/drawings.pdf,63,unit,steel 3 mm,1,6,4,0,0,0
+A-Regrip-cradle_X3_Dock_screwnest1_keeper_nest1_2,Slides/drawings.pdf,64,unit,steel 3 mm,1,6,4,0,0,0
+A-Regrip-cradle_X3_Dock_screwnest1_slider_nest1,Slides/drawings.pdf,65,unit,"steel, bright flat",1,3,3,2,0,0
+A-Regrip-cradle_X3_Dock_screwnest1_saddle,Slides/drawings.pdf,66,unit,"PETG, printed",1,3,3,1,0,0
+H-Assembly-jig_Y3_servo_guide-120_housing,Slides/drawings.pdf,67,unit,"EN AW-6060, sawn block",1,6,5,2,0,0
+H-Assembly-jig_Y3_servo_guide-120_slider_jaw-120,Slides/drawings.pdf,68,unit,"steel, bright flat",1,5,5,4,0,0
+H-Assembly-jig_Y3_servo_guide-120_saddle,Slides/drawings.pdf,69,unit,"PETG, printed",1,4,3,1,0,0
+N07_Z7_lift_servo1_housing,Slides/drawings.pdf,70,unit,"EN AW-6060, sawn block",1,6,6,6,0,0
+N07_Z7_lift_servo1_keeper_lift_1,Slides/drawings.pdf,71,unit,steel 3 mm,1,6,4,0,0,0
+N07_Z7_lift_servo1_keeper_lift_2,Slides/drawings.pdf,72,unit,steel 3 mm,1,6,4,0,0,0
+N07_Z7_lift_servo1_slider_lift,Slides/drawings.pdf,73,unit,"steel, bright flat",1,3,3,2,0,0
+N07_Z7_lift_servo1_saddle,Slides/drawings.pdf,74,unit,"PETG, printed",1,5,5,1,0,0
+A-Service-holder_X1_parallel_servo_housing,Slides/drawings.pdf,75,unit,"EN AW-6060, sawn block",1,11,11,2,0,0
+A-Service-holder_X1_parallel_servo_slider_jaw-1,Slides/drawings.pdf,76,unit,"steel, bright flat",1,3,3,1,0,0
+A-Service-holder_X1_parallel_servo_slider_jaw1,Slides/drawings.pdf,77,unit,"steel, bright flat",1,3,3,1,0,0
+A-Service-holder_X1_parallel_servo_saddle,Slides/drawings.pdf,78,unit,"PETG, printed",1,7,7,1,0,0
+H-Assembly-jig_Y4_servo_guide120_housing,Slides/drawings.pdf,79,unit,"EN AW-6060, sawn block",1,6,5,2,0,0
+H-Assembly-jig_Y4_servo_guide120_slider_jaw120,Slides/drawings.pdf,80,unit,"steel, bright flat",1,5,5,4,0,0
+H-Assembly-jig_Y4_servo_guide120_saddle,Slides/drawings.pdf,81,unit,"PETG, printed",1,4,3,1,0,0
+N08_Z4_Z_servo_housing,Slides/drawings.pdf,82,unit,"EN AW-6060, sawn block",1,10,10,2,0,0
+N08_Z4_Z_servo_slider_z,Slides/drawings.pdf,83,unit,"steel, bright flat",1,4,4,1,0,0
+N08_Z4_Z_servo_saddle,Slides/drawings.pdf,84,unit,"PETG, printed",1,4,3,1,0,0
+C-Dry-pattern-bench_Z2_clamp_slide-110_housing,Slides/drawings.pdf,85,unit,"EN AW-6060, sawn block",1,5,5,2,0,0
+C-Dry-pattern-bench_Z2_clamp_slide-110_lug,Slides/drawings.pdf,86,unit,"steel, bright flat",1,1,1,0,0,0
+C-Dry-pattern-bench_Z2_clamp_slide-110_saddle,Slides/drawings.pdf,87,unit,"PETG, printed",1,3,3,1,0,0
+H-Finger-jig_X1_return_actuator-1_housing,Slides/drawings.pdf,88,unit,"EN AW-6060, sawn block",1,6,6,2,0,0
+H-Finger-jig_X1_return_actuator-1_lug,Slides/drawings.pdf,89,unit,"steel, bright flat",1,1,1,0,0,0
+H-Finger-jig_X1_return_actuator-1_saddle,Slides/drawings.pdf,90,unit,"PETG, printed",1,3,3,1,0,0
+N10_X1_force_gripper_housing,Slides/drawings.pdf,91,unit,"EN AW-6060, sawn block",1,10,10,9,0,0
+N10_X1_force_gripper_keeper_jaw-1_2,Slides/drawings.pdf,92,unit,steel 3 mm,1,6,4,0,0,0
+N10_X1_force_gripper_slider_jaw-1,Slides/drawings.pdf,93,unit,"steel, bright flat",1,4,3,2,0,0
+N10_X1_force_gripper_keeper_jaw1_2,Slides/drawings.pdf,94,unit,steel 3 mm,1,6,4,0,0,0
+N10_X1_force_gripper_slider_jaw1,Slides/drawings.pdf,95,unit,"steel, bright flat",1,3,2,2,0,0
+N10_X1_force_gripper_lever,Slides/drawings.pdf,96,unit,steel 3 mm,1,1,1,0,1,0
+N10_X1_force_gripper_saddle,Slides/drawings.pdf,97,unit,"PETG, printed",1,4,3,1,0,0
+C-Dry-pattern-bench_Z2_clamp_slide100_housing,Slides/drawings.pdf,98,unit,"EN AW-6060, sawn block",1,5,5,2,0,0
+C-Dry-pattern-bench_Z2_clamp_slide100_lug,Slides/drawings.pdf,99,unit,"steel, bright flat",1,1,1,0,0,0
+C-Dry-pattern-bench_Z2_clamp_slide100_saddle,Slides/drawings.pdf,100,unit,"PETG, printed",1,3,3,1,0,0
+H-Finger-jig_X2_return_actuator1_housing,Slides/drawings.pdf,101,unit,"EN AW-6060, sawn block",1,6,6,2,0,0
+H-Finger-jig_X2_return_actuator1_lug,Slides/drawings.pdf,102,unit,"steel, bright flat",1,1,1,0,0,0
+H-Finger-jig_X2_return_actuator1_saddle,Slides/drawings.pdf,103,unit,"PETG, printed",1,3,3,1,0,0
+N10_Z7_braked_shoe_cylinder_housing,Slides/drawings.pdf,104,unit,"EN AW-6060, sawn block",1,18,18,2,0,0
+N10_Z7_braked_shoe_cylinder_slider_ram,Slides/drawings.pdf,105,unit,"steel, bright flat",1,6,6,2,0,0
+N10_Z7_braked_shoe_cylinder_strap,Slides/drawings.pdf,106,unit,steel 2 mm,1,2,2,0,0,0
+C-Dry-pattern-bench_Z3_depth_servo_housing,Slides/drawings.pdf,107,unit,"EN AW-6060, sawn block",1,10,10,6,0,0
+C-Dry-pattern-bench_Z3_depth_servo_keeper_Z_1,Slides/drawings.pdf,108,unit,steel 3 mm,1,6,4,0,0,0
+C-Dry-pattern-bench_Z3_depth_servo_keeper_Z_2,Slides/drawings.pdf,109,unit,steel 3 mm,1,6,4,0,0,0
+C-Dry-pattern-bench_Z3_depth_servo_slider_Z,Slides/drawings.pdf,110,unit,"steel, bright flat",1,3,3,2,0,0
+C-Dry-pattern-bench_Z3_depth_servo_saddle,Slides/drawings.pdf,111,unit,"PETG, printed",1,6,6,1,0,0
+H-Finger-jig_Y4_servo_rail_housing,Slides/drawings.pdf,112,unit,"EN AW-6060, sawn block",1,2,2,2,0,0
+H-Finger-jig_Y4_servo_rail_lug,Slides/drawings.pdf,113,unit,"steel, bright flat",1,1,1,0,0,0
+H-Finger-jig_Y4_servo_rail_saddle,Slides/drawings.pdf,114,unit,"PETG, printed",1,1,1,1,0,0
+N13_X1_Index_actuator_housing,Slides/drawings.pdf,115,unit,"EN AW-6060, sawn block",1,5,5,5,0,0
+N13_X1_Index_actuator_keeper_stop_1,Slides/drawings.pdf,116,unit,steel 3 mm,1,6,4,0,0,0
+N13_X1_Index_actuator_keeper_stop_2,Slides/drawings.pdf,117,unit,steel 3 mm,1,6,4,0,0,0
+N13_X1_Index_actuator_slider_stop,Slides/drawings.pdf,118,unit,"steel, bright flat",1,2,2,1,0,0
+C-Forge-verification_Z3_Z_guided_drive_housing,Slides/drawings.pdf,119,unit,"EN AW-6060, sawn block",1,8,8,6,0,0
+C-Forge-verification_Z3_Z_guided_drive_keeper_Z_1,Slides/drawings.pdf,120,unit,steel 3 mm,1,6,4,0,0,0
+C-Forge-verification_Z3_Z_guided_drive_keeper_Z_2,Slides/drawings.pdf,121,unit,steel 3 mm,1,6,4,0,0,0
+C-Forge-verification_Z3_Z_guided_drive_slider_Z,Slides/drawings.pdf,122,unit,"steel, bright flat",1,3,3,1,0,0
+C-Forge-verification_Z3_Z_guided_drive_saddle,Slides/drawings.pdf,123,unit,"PETG, printed",1,5,5,1,0,0
+H-Form-press_Z3_Z_drive_housing,Slides/drawings.pdf,124,unit,"EN AW-6060, sawn block",1,8,8,0,0,0
+H-Form-press_Z3_Z_drive_slider_pick,Slides/drawings.pdf,125,unit,"steel, bright flat",1,5,5,2,0,0
+N15_X1_locking_gripper_housing,Slides/drawings.pdf,126,unit,"EN AW-6060, sawn block",1,24,24,19,1,0
+N15_X1_locking_gripper_keeper_feed_1,Slides/drawings.pdf,127,unit,steel 3 mm,1,12,8,0,0,0
+N15_X1_locking_gripper_keeper_feed_2,Slides/drawings.pdf,128,unit,steel 3 mm,1,12,8,0,0,0
+N15_X1_locking_gripper_slider_feed,Slides/drawings.pdf,129,unit,"steel, bright flat",1,4,3,2,0,0
+N15_X1_locking_gripper_keeper_return_1,Slides/drawings.pdf,130,unit,steel 3 mm,1,12,8,0,0,0
+N15_X1_locking_gripper_keeper_return_2,Slides/drawings.pdf,131,unit,steel 3 mm,1,12,8,0,0,0
+N15_X1_locking_gripper_slider_return,Slides/drawings.pdf,132,unit,"steel, bright flat",1,3,2,2,0,0
+N15_X1_locking_gripper_lever,Slides/drawings.pdf,133,unit,steel 3 mm,1,1,1,0,1,0
+N15_X1_locking_gripper_saddle,Slides/drawings.pdf,134,unit,"PETG, printed",1,4,3,1,0,0
+C-Passive-scanner_Z3_Load_servo0_housing,Slides/drawings.pdf,135,unit,"EN AW-6060, sawn block",1,10,10,2,0,0
+C-Passive-scanner_Z3_Load_servo0_lug,Slides/drawings.pdf,136,unit,"steel, bright flat",1,1,1,0,0,0
+C-Passive-scanner_Z3_Load_servo0_saddle,Slides/drawings.pdf,137,unit,"PETG, printed",1,3,3,1,0,0
+H-Stock-saw_X1_Index_motor_housing,Slides/drawings.pdf,138,unit,"EN AW-6060, sawn block",1,8,8,6,0,0
+H-Stock-saw_X1_Index_motor_keeper_feed_1,Slides/drawings.pdf,139,unit,steel 3 mm,1,6,4,0,0,0
+H-Stock-saw_X1_Index_motor_keeper_feed_2,Slides/drawings.pdf,140,unit,steel 3 mm,1,6,4,0,0,0
+H-Stock-saw_X1_Index_motor_slider_feed,Slides/drawings.pdf,141,unit,"steel, bright flat",1,3,3,2,0,0
+H-Stock-saw_X1_Index_motor_saddle,Slides/drawings.pdf,142,unit,"PETG, printed",1,5,5,1,0,0
+N16_F8_Pressure_servo_housing,Slides/drawings.pdf,143,unit,"EN AW-6060, sawn block",1,9,9,1,0,0
+N16_F8_Pressure_servo_slider_head,Slides/drawings.pdf,144,unit,"steel, bright flat",1,6,6,2,0,0
+C-Passive-scanner_Z4_Load_servo1_housing,Slides/drawings.pdf,145,unit,"EN AW-6060, sawn block",1,10,10,2,0,0
+C-Passive-scanner_Z4_Load_servo1_lug,Slides/drawings.pdf,146,unit,"steel, bright flat",1,1,1,0,0,0
+C-Passive-scanner_Z4_Load_servo1_saddle,Slides/drawings.pdf,147,unit,"PETG, printed",1,3,3,1,0,0
+N04_X2_X_cam_box_housing,Slides/drawings.pdf,148,unit,"EN AW-6060, sawn block",1,8,8,4,0,0
+N04_X2_X_cam_box_keeper_camX_1,Slides/drawings.pdf,149,unit,steel 3 mm,1,6,4,0,0,0
+N04_X2_X_cam_box_keeper_camX_2,Slides/drawings.pdf,150,unit,steel 3 mm,1,6,4,0,0,0
+N04_X2_X_cam_box_slider_camX,Slides/drawings.pdf,151,unit,"steel, bright flat",1,2,2,1,0,0
+N20_Z3_Lift_slide-1_housing,Slides/drawings.pdf,152,unit,"EN AW-6060, sawn block",1,2,2,2,0,0
+N20_Z3_Lift_slide-1_lug,Slides/drawings.pdf,153,unit,"steel, bright flat",1,1,1,0,0,0
+N20_Z3_Lift_slide-1_saddle,Slides/drawings.pdf,154,unit,"PETG, printed",1,6,6,1,0,0
+C-Passive-scanner_Z5_Load_servo2_housing,Slides/drawings.pdf,155,unit,"EN AW-6060, sawn block",1,10,10,2,0,0
+C-Passive-scanner_Z5_Load_servo2_lug,Slides/drawings.pdf,156,unit,"steel, bright flat",1,1,1,0,0,0
+C-Passive-scanner_Z5_Load_servo2_saddle,Slides/drawings.pdf,157,unit,"PETG, printed",1,3,3,1,0,0
+N04_Y5_Y_cam_box_housing,Slides/drawings.pdf,158,unit,"EN AW-6060, sawn block",1,7,6,2,0,0
+N04_Y5_Y_cam_box_keeper_camY_2,Slides/drawings.pdf,159,unit,steel 3 mm,1,6,4,0,0,0
+N04_Y5_Y_cam_box_slider_camY,Slides/drawings.pdf,160,unit,"steel, bright flat",1,2,2,1,0,0
+N20_Z3_Lift_slide1_housing,Slides/drawings.pdf,161,unit,"EN AW-6060, sawn block",1,2,2,2,0,0
+N20_Z3_Lift_slide1_lug,Slides/drawings.pdf,162,unit,"steel, bright flat",1,1,1,0,0,0
+N20_Z3_Lift_slide1_saddle,Slides/drawings.pdf,163,unit,"PETG, printed",1,4,3,1,0,0
+own_N17_Z4_spacer,Slides/drawings.pdf,164,unit,EN AW-6060,1,6,6,0,0,0
+own_N17_Z4_saddle_R,Slides/drawings.pdf,165,unit,"PETG, printed",1,5,5,1,0,0
+own_N17_Z4_belt_end_R,Slides/drawings.pdf,166,unit,"steel, bright flat",1,1,1,1,0,0
+own_N17_Z4_hanger_R,Slides/drawings.pdf,167,unit,"steel, bright flat",1,3,3,1,0,0
+own_N17_Z4_anchor_R,Slides/drawings.pdf,168,unit,EN AW-6060,1,2,2,0,0,0
+own_N17_Z4_pin_R,Slides/drawings.pdf,169,unit,"steel, h6 pin",1,2,1,1,0,2
+own_N17_Z4_bush_R,Slides/drawings.pdf,170,unit,bronze bush 8x11x26,1,2,1,0,1,1
+own_N17_Z4_saddle_L,Slides/drawings.pdf,171,unit,"PETG, printed",1,5,5,1,0,0
+own_N17_Z4_belt_end_L,Slides/drawings.pdf,172,unit,"steel, bright flat",1,1,1,1,0,0
+own_N17_Z4_hanger_L,Slides/drawings.pdf,173,unit,"steel, bright flat",1,3,3,1,0,0
+own_N17_Z4_anchor_L,Slides/drawings.pdf,174,unit,EN AW-6060,1,2,2,0,0,0
+own_N17_Z4_pin_L,Slides/drawings.pdf,175,unit,"steel, h6 pin",1,2,1,1,0,2
+own_N17_Z4_bush_L,Slides/drawings.pdf,176,unit,bronze bush 8x11x26,1,2,1,0,1,1
+own_H-Polymer_Z6_1_housing,Slides/drawings.pdf,177,unit,"EN AW-6060, sawn block",1,9,9,9,0,0
+own_H-Polymer_Z6_1_stem,Slides/drawings.pdf,178,unit,"steel, bright flat 60x10",1,4,4,2,0,0
+own_H-Polymer_Z6_1_keeper_1,Slides/drawings.pdf,179,unit,steel 2.5 mm,1,2,2,0,0,0
+own_H-Polymer_Z6_1_keeper_2,Slides/drawings.pdf,180,unit,steel 2.5 mm,1,2,2,0,0,0
+own_H-Polymer_Z6_1_saddle,Slides/drawings.pdf,181,unit,"PETG, printed",1,3,3,1,0,0
+own_H-Polymer_Z6_1_spring_plate,Slides/drawings.pdf,182,unit,steel 3 mm,1,1,1,0,0,0
+own_H-Polymer_Z6_1_arm,Slides/drawings.pdf,183,unit,"steel, bright flat",1,2,2,1,0,0
+own_H-Polymer_Z6_-1_housing,Slides/drawings.pdf,184,unit,"EN AW-6060, sawn block",1,11,11,11,0,0
+own_H-Polymer_Z6_-1_stem,Slides/drawings.pdf,185,unit,"steel, bright flat 60x10",1,4,4,2,0,0
+own_H-Polymer_Z6_-1_keeper_1,Slides/drawings.pdf,186,unit,steel 2.5 mm,1,2,2,0,0,0
+own_H-Polymer_Z6_-1_keeper_2,Slides/drawings.pdf,187,unit,steel 2.5 mm,1,2,2,0,0,0
+own_H-Polymer_Z6_-1_saddle,Slides/drawings.pdf,188,unit,"PETG, printed",1,3,3,1,0,0
+own_H-Polymer_Z6_-1_spring_plate,Slides/drawings.pdf,189,unit,steel 3 mm,1,1,1,0,0,0
+own_H-Polymer_Z6_-1_arm,Slides/drawings.pdf,190,unit,"steel, bright flat",1,2,2,1,0,0
+own_N07_Y3_beam,Slides/drawings.pdf,191,unit,"EN AW-6060, sawn block",1,13,13,7,6,0
+own_N07_Y3_bar_front,Slides/drawings.pdf,192,unit,EN AW-6060,1,4,4,0,0,0
+own_N07_Y3_bar_back,Slides/drawings.pdf,193,unit,EN AW-6060,1,4,4,0,0,0
+own_N07_Y3_rod_945,Slides/drawings.pdf,194,unit,steel 5h6,1,1,0,0,1,1
+own_N07_Y3_rod_1105,Slides/drawings.pdf,195,unit,steel 5h6,1,1,0,0,1,1
+own_N07_Y3_lever_970,Slides/drawings.pdf,196,unit,steel 3 mm,1,2,2,0,1,0
+own_N07_Y3_lever_1080,Slides/drawings.pdf,197,unit,steel 3 mm,1,2,2,0,1,0
+own_N07_Y3_link,Slides/drawings.pdf,198,unit,"steel 3 mm, lug welded on",1,2,2,0,2,0
+own_N07_Y3_saddle,Slides/drawings.pdf,199,unit,"PETG, printed",1,5,3,1,0,0
+own_N16_Z5_housing,Slides/drawings.pdf,200,unit,"EN AW-6060, sawn block 125x110x40",1,17,13,0,0,0
+own_N16_Z5_bush_-6,Slides/drawings.pdf,201,unit,bronze bush 8x10x36,1,2,1,0,1,1
+own_N16_Z5_post_-6,Slides/drawings.pdf,202,unit,"steel, h6 pin",1,2,1,1,0,2
+own_N16_Z5_bush_32,Slides/drawings.pdf,203,unit,bronze bush 8x10x36,1,2,1,0,1,1
+own_N16_Z5_post_32,Slides/drawings.pdf,204,unit,"steel, h6 pin",1,2,1,1,0,2
+own_N16_Z5_shaft_a,Slides/drawings.pdf,205,unit,steel 6h6,1,1,0,0,1,1
+own_N16_Z5_bearing_a0,Slides/drawings.pdf,206,unit,bronze bush 6x8x5.5,1,2,1,0,1,1
+own_N16_Z5_bearing_a1,Slides/drawings.pdf,207,unit,bronze bush 6x8x5.5,1,2,1,0,1,1
+own_N16_Z5_arm_aL,Slides/drawings.pdf,208,unit,steel 4 mm,1,6,2,0,0,0
+own_N16_Z5_arm_aR,Slides/drawings.pdf,209,unit,steel 4 mm,1,6,2,0,0,0
+own_N16_Z5_shaft_b,Slides/drawings.pdf,210,unit,steel 6h6,1,1,0,0,1,1
+own_N16_Z5_bearing_b0,Slides/drawings.pdf,211,unit,bronze bush 6x8x5.5,1,2,1,0,1,1
+own_N16_Z5_bearing_b1,Slides/drawings.pdf,212,unit,bronze bush 6x8x5.5,1,2,1,0,1,1
+own_N16_Z5_arm_bL,Slides/drawings.pdf,213,unit,steel 4 mm,1,6,2,0,0,0
+own_N16_Z5_arm_bR,Slides/drawings.pdf,214,unit,steel 4 mm,1,6,2,0,0,0
+own_N16_Z5_coupling_L,Slides/drawings.pdf,215,unit,steel 1.5 mm,1,4,2,0,2,0
+own_N16_Z5_coupling_R,Slides/drawings.pdf,216,unit,steel 1.5 mm,1,4,2,0,2,0
+own_N16_Z5_crank_L,Slides/drawings.pdf,217,unit,steel 3 mm,1,6,2,0,0,0
+own_N16_Z5_crank_R,Slides/drawings.pdf,218,unit,steel 3 mm,1,6,2,0,0,0
+own_N16_R7_plate,Slides/drawings.pdf,219,unit,"EN AW-5083, milled plate 13 mm",1,36,36,10,1,0
+own_N16_R7_wedge,Slides/drawings.pdf,220,unit,"steel, bright flat",1,2,1,1,0,0
+own_N16_R7_strap_1,Slides/drawings.pdf,221,unit,steel 2 mm with a 2.2 mm packer,1,2,2,0,0,0
+own_N16_R7_strap_2,Slides/drawings.pdf,222,unit,steel 2 mm with a 2.2 mm packer,1,2,2,0,0,0
+own_N16_R7_pivot,Slides/drawings.pdf,223,unit,"steel, h6 pin",1,1,0,0,0,1
+own_N16_R7_pivot_bush,Slides/drawings.pdf,224,unit,bronze bush 8x10x8,1,2,1,0,0,1

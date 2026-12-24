@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+E-Metrology,E-Metrology/Y1,y,feed,servo,Y servo rail,1,205.0,mm,7.68,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.036,9.9,6.7,1.0,2.6,0.08,0.1,17.3,none,
+E-Metrology,E-Metrology/Z2,z,spin,servo,"guided Z drive-46, guided Z drive18",1,18.0,mm,0.83,0,,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2221,0.011,0.027,19.9,9.4,1.1,0.1,0.04,0.1,14.1,brake,ganged pair
+E-Metrology,E-Metrology/R3,r,spin,servo,hollow servo,1,360.0,deg,0.01,0.04,Nm at the driven shaft,CS-42P,direct,4-axis EtherCAT step drive,37,0.04,0.052,3.3,3.0,40.2,2000.0,0.25,0.3,0.3,none,

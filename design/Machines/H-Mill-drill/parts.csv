@@ -1,0 +1,35 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1,MAKE,EN AW-6082-T651,900x580x12,16.9128,"clear anodise 10 um, mask bores",mechanical,784.5,40
+002,Captive pan,2 3 6,MAKE,EN AW-6082-T651,490x375x30,1.2191,"clear anodise 10 um, mask bores",mechanical,631.1,48
+003,Y servo way-1,4,BUY,purchased,24x310x24,0.1786,none,axis H-Mill-drill/Y3,631.1,0
+004,Y servo way1,7,BUY,purchased,24x310x24,0.1786,none,axis H-Mill-drill/Y3,387.5,0
+005,Saddle,10,MAKE,EN AW-6082-T651,430x168x12,2.3406,"clear anodise 10 um, mask bores",mechanical,617.2,42
+006,X servo way-1,5,BUY,purchased,430x20x20,0.172,none,axis H-Mill-drill/X1,545.3,0
+007,X servo way1,8,BUY,purchased,430x20x20,0.172,none,axis H-Mill-drill/X1,370.8,0
+008,Table,12,MAKE,EN AW-6082-T651,266x168x20,2.4132,"clear anodise 10 um, mask bores",mechanical,534.6,30
+009,Rear key,14,MAKE,S275JR,35x7x9,0.0173,zinc phosphate and oil,mechanical,98.6,2
+010,Datum,13,MAKE,S275JR,10x130x10,0.1021,zinc phosphate and oil,mechanical,98.6,3
+011,Spring clamp,15,MAKE,S275JR,12x148x10,0.1394,zinc phosphate and oil,mechanical,98.6,2
+012,Clamp drive,16,BUY,purchased,13x148x10,0.0192,none,axis H-Mill-drill/X2,98.6,0
+013,Coupon,17 23 28,MAKE,EN AW-6082-T651,180x130x20,0.6026,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,29
+014,Pallet rib1,18,MAKE,EN AW-6082-T651,12x130x10,0.0421,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,4
+015,Pallet rib2,19,MAKE,EN AW-6082-T651,12x130x10,0.0421,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,4
+016,Pallet rib3,20,MAKE,EN AW-6082-T651,12x130x10,0.0421,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,4
+017,Pallet rib4,21,MAKE,EN AW-6082-T651,12x130x10,0.0421,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,4
+018,Pallet rib5,22,MAKE,EN AW-6082-T651,12x130x10,0.0421,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,4
+019,Keyed edge-1,24,MAKE,EN AW-6082-T651,200x10x10,0.054,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,7
+020,Keyed edge1,26,MAKE,EN AW-6082-T651,200x10x10,0.054,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,2
+021,Edge clip-1,25,MAKE,S275JR,8x100x9,0.0565,zinc phosphate and oil,loose tool or test piece,10.0,5
+022,Edge clip1,27,MAKE,S275JR,8x100x9,0.0565,zinc phosphate and oil,loose tool or test piece,10.0,5
+023,Drill,36,MAKE,"C45 ground, h6",5x5x50,0.0077,zinc phosphate and oil,mechanical,98.6,0
+024,Mist free air jet,37,MAKE,CW004A half hard,10x10x20,0.0179,none,mechanical,10.0,1
+025,Spring draw spindle,35,BUY,purchased,40x40x132,2.3,none,axis H-Mill-drill/R5,364.5,0
+026,Braked servo Z,32,BUY,purchased,60x20x225,0.27,none,axis H-Mill-drill/Z4,488.0,0
+027,Column web-1,29,MAKE,EN AW-6082-T651,8x70x388,0.5867,"clear anodise 10 um, mask bores",mechanical,404.2,8
+028,Column web1,30,MAKE,EN AW-6082-T651,8x70x388,0.5867,"clear anodise 10 um, mask bores",mechanical,403.9,6
+029,Column face,31,MAKE,EN AW-6082-T651,100x10x388,1.0476,"clear anodise 10 um, mask bores",mechanical,437.3,24
+030,Sole plate,B001,MAKE,EN AW-6082-T651,912x592x10,14.5774,"clear anodise 10 um, mask bores",mechanical,784.5,22
+031,Ram,34 34g,MAKE,EN AW-6082-T651,72x152x101,1.478,"clear anodise 10 um, mask bores",mechanical,488.0,11
+032,Drill spindle housing,A1,MAKE,EN AW-6082-T651,40x40x33,0.1426,"clear anodise 10 um, mask bores",mechanical,98.6,6
+033,Part eye,W1,BUY,purchased,15x24x16,0.0173,none,switch,10.0,0
+S01,Spacer H-Mill-drill-E033,,MAKE,aluminium,60x46x8,0,none,spacer,,match drill

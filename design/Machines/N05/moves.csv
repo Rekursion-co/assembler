@@ -1,0 +1,53 @@
+sequence,step,axis,start,target,seconds
+nominal,2,N05/X2,0.0,50.0,0.76
+nominal,3,N05/X2,50.0,0.0,0.76
+nominal,4,N05/X2,0.0,-50.0,0.76
+nominal,5,N05/X2,-50.0,0.0,0.76
+nominal,6,N05/X1,0.0,-260.0,1.733
+nominal,7,N05/X1,-260.0,-300.0,0.68
+nominal,10,N05/Y3,0.0,-50.0,0.76
+nominal,12,N05/X1,-300.0,-260.0,0.68
+nominal,13,N05/X1,-260.0,0.0,1.733
+nominal,14,N05/Y3,-50.0,0.0,0.76
+blocked fork,2,N05/X2,0.0,50.0,0.76
+blocked fork,3,N05/X2,50.0,0.0,0.76
+blocked fork,4,N05/X2,0.0,-50.0,0.76
+blocked fork,5,N05/X2,-50.0,0.0,0.76
+blocked fork,6,N05/X1,0.0,-260.0,1.733
+blocked fork (way back),7,N05/X1,-260.0,0.0,1.733
+wrong ID,2,N05/X2,0.0,50.0,0.76
+wrong ID,3,N05/X2,50.0,0.0,0.76
+wrong ID,4,N05/X2,0.0,-50.0,0.76
+wrong ID,5,N05/X2,-50.0,0.0,0.76
+wrong ID,6,N05/X1,0.0,-260.0,1.733
+wrong ID,7,N05/X1,-260.0,-300.0,0.68
+wrong ID,10,N05/Y3,0.0,-50.0,0.76
+wrong ID (way back),11,N05/Y3,-50.0,0.0,0.76
+wrong ID (way back),12,N05/X1,-300.0,-260.0,0.68
+wrong ID (way back),13,N05/X1,-260.0,0.0,1.733
+air loss,2,N05/X2,0.0,50.0,0.76
+air loss,3,N05/X2,50.0,0.0,0.76
+air loss,4,N05/X2,0.0,-50.0,0.76
+air loss,5,N05/X2,-50.0,0.0,0.76
+air loss,6,N05/X1,0.0,-260.0,1.733
+air loss,7,N05/X1,-260.0,-300.0,0.68
+air loss (way back),8,N05/X1,-300.0,0.0,1.861
+blackout,2,N05/X2,0.0,50.0,0.76
+blackout,3,N05/X2,50.0,0.0,0.76
+blackout,4,N05/X2,0.0,-50.0,0.76
+blackout,5,N05/X2,-50.0,0.0,0.76
+blackout,6,N05/X1,0.0,-260.0,1.733
+blackout,7,N05/X1,-260.0,-300.0,0.68
+blackout (way back),8,N05/X1,-300.0,0.0,1.861
+length,2,N05/X2,0.0,50.0,0.76
+length (way back),3,N05/X2,50.0,0.0,0.76
+unknown clamp,2,N05/X2,0.0,50.0,0.76
+unknown clamp,3,N05/X2,50.0,0.0,0.76
+unknown clamp,4,N05/X2,0.0,-50.0,0.76
+unknown clamp,5,N05/X2,-50.0,0.0,0.76
+unknown clamp,6,N05/X1,0.0,-260.0,1.733
+unknown clamp,7,N05/X1,-260.0,-300.0,0.68
+unknown clamp,10,N05/Y3,0.0,-50.0,0.76
+unknown clamp (way back),11,N05/Y3,-50.0,0.0,0.76
+unknown clamp (way back),12,N05/X1,-300.0,-260.0,0.68
+unknown clamp (way back),13,N05/X1,-260.0,0.0,1.733

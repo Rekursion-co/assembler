@@ -1,0 +1,57 @@
+sequence,step,axis,start,target,seconds
+nominal,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+nominal,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+nominal,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+nominal,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+nominal,5,C-Receiver-adapter/Z2,-20.0,-24.0,0.215
+nominal,6,C-Receiver-adapter/Z2,-24.0,-26.0,0.152
+nominal,8,C-Receiver-adapter/Z2,-26.0,0.0,0.609
+nominal,9,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+nominal (way back),10,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+parent,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+parent (way back),2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+supply,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+supply (way back),2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+reverse,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+reverse,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+common,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+common,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+common,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+common,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+common (way back),5,C-Receiver-adapter/Z2,-20.0,0.0,0.481
+short,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+short,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+short,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+short,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+short (way back),5,C-Receiver-adapter/Z2,-20.0,0.0,0.481
+polarity,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+polarity,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+polarity,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+polarity,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+polarity (way back),5,C-Receiver-adapter/Z2,-20.0,0.0,0.481
+wear,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+wear,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+wear,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+wear,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+wear,5,C-Receiver-adapter/Z2,-20.0,-24.0,0.215
+wear,6,C-Receiver-adapter/Z2,-24.0,-26.0,0.152
+wear (way back),7,C-Receiver-adapter/Z2,-26.0,0.0,0.609
+loss,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+loss,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+loss,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+loss,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+loss,5,C-Receiver-adapter/Z2,-20.0,-24.0,0.215
+loss,6,C-Receiver-adapter/Z2,-24.0,-26.0,0.152
+loss (way back),7,C-Receiver-adapter/Z2,-26.0,0.0,0.609
+pull,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+pull,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+pull,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+pull,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+pull,5,C-Receiver-adapter/Z2,-20.0,-24.0,0.215
+pull,6,C-Receiver-adapter/Z2,-24.0,-26.0,0.152
+pull (way back),7,C-Receiver-adapter/Z2,-26.0,0.0,0.609
+approval,1,C-Receiver-adapter/Y1,0.0,-300.0,1.862
+approval,2,C-Receiver-adapter/Y1,-300.0,0.0,1.862
+approval,3,C-Receiver-adapter/Z2,0.0,-14.0,0.402
+approval,4,C-Receiver-adapter/Z2,-14.0,-20.0,0.263
+approval (way back),5,C-Receiver-adapter/Z2,-20.0,0.0,0.481

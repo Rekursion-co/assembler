@@ -1,0 +1,26 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,J163,nut of Brake cylinder,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from the back (towards -y),"(1008.5, 2270.0, 714.5) (1027.5, 2270.0, 721.5)",
+2,screws of the machine parts,Foot,Axis pedestal,,,,,see joints.csv and screws.csv
+3,screws of the machine parts,Foot,Anvil spine,,,,,see joints.csv and screws.csv
+4,screw on,Reach with J160,carriage of Servo track,2 x M5x20,4.8,from the right (towards -x),"(823.95, 2485.0, 675.0) (823.95, 2515.0, 675.0)",threads of the bought part
+5,screw on,unit of Servo track,J161,2 x M5x10,4.8,from the right (towards -x),"(779.45, 2132.5, 645.0) (779.45, 2132.5, 675.0)",threads of the bought part
+6,screw on,J161,Axis pedestal,"1 x M5x20, 2 x M5x16",4.8,from the left (towards +x),"(815.0, 2094.5, 624.5) (815.0, 2104.5, 600.5) (815.0, 2089.5, 600.5)",
+7,screw on,unit of Servo track,J162,2 x M5x10,4.8,from the right (towards -x),"(779.45, 2532.5, 645.0) (779.45, 2532.5, 675.0)",threads of the bought part
+8,screw on,J162,Axis pedestal,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(815.0, 2464.0, 600.5) (815.0, 2503.0, 601.5) (815.0, 2473.0, 624.5)",
+9,screw on,J163,Piston,2 x M5x20,4.8,from the front (towards +y),"(1037.5, 2305.0, 707.5) (1038.5, 2305.0, 727.5)",
+10,screw on,J164,fixed block of Brake cylinder,"1 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1032.0, 2246.5, 670.5) (1032.0, 2264.5, 674.5)",
+11,screw on,J164,Crown,"2 x M4x16, 2 x M4x12",2.4,from the front (towards +y),"(1052.0, 2275.0, 741.0) (1064.0, 2275.0, 761.0) (1064.0, 2275.0, 741.0) (1052.0, 2275.0, 760.0)",
+12,screws of the machine parts,Sole plate,Foot,,,,,see joints.csv and screws.csv
+13,screws of the machine parts,Sole plate,Land 39 Web,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Column,Crown,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,Reach,Bridge,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Guide 16,Crown,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Anvil spine,Die bed,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Ram,Piston,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Foot,Gear stand,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Angle camera,Column,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Folding leaf,Cheek,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Guide 55,Crown,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Die bed,Side datum,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Rear fence,Vacuum platen,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Z guide,Bridge,,,,,see joints.csv and screws.csv

@@ -1,0 +1,31 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,base,1,MAKE,EN AW-6082-T651,220x170x10,1.0098,"clear anodise 10 um, mask bores",mechanical,132.9,16
+002,riser-68,2,MAKE,EN AW-6082-T651,20x70x106,0.4007,"clear anodise 10 um, mask bores",mechanical,110.0,4
+003,riser48,3,MAKE,EN AW-6082-T651,20x70x106,0.4007,"clear anodise 10 um, mask bores",mechanical,110.0,4
+004,cassette,4,MAKE,EN AW-6082-T651,144x72x16,0.4479,"clear anodise 10 um, mask bores",mechanical,110.0,14
+005,servo rail,35 37 38 36,BUY,purchased,10x20x22,0.0031,none,axis H-Finger-jig/Y4,35.0,0
+006,reaction fence-1,7 10 9,MAKE,S275JR,5x18x27,0.0149,zinc phosphate and oil,mechanical,35.0,0
+007,reaction fence1,22 25 24,MAKE,S275JR,5x18x27,0.0149,zinc phosphate and oil,mechanical,35.0,0
+008,pull stem,39,MAKE,S275JR,6x12x10,0.0057,zinc phosphate and oil,mechanical,35.0,1
+009,expander,40,MAKE,S275JR,8x8x10,0.005,zinc phosphate and oil,mechanical,35.0,1
+010,shoe-1,41,MAKE,S275JR,1x8x10,0.0006,zinc phosphate and oil,mechanical,35.0,0
+011,shoe1,42,MAKE,S275JR,1x8x10,0.0006,zinc phosphate and oil,mechanical,35.0,0
+012,pad-1,6,MAKE,NBR 70 Shore A,4x18x14,0.0012,none,mechanical,10.0,0
+013,pad1,21,MAKE,NBR 70 Shore A,4x18x14,0.0012,none,mechanical,10.0,0
+014,end-13-1,11,MAKE,S275JR,10x4x22,0.0069,zinc phosphate and oil,mechanical,35.0,0
+015,end9-1,12,MAKE,S275JR,10x4x22,0.0069,zinc phosphate and oil,mechanical,35.0,0
+016,end-131,26,MAKE,S275JR,10x4x22,0.0069,zinc phosphate and oil,mechanical,35.0,0
+017,end91,27,MAKE,S275JR,10x4x22,0.0069,zinc phosphate and oil,mechanical,35.0,0
+018,lock sensor-1,18,BUY,purchased,6x6x37,0.0013,none,switch,10.0,0
+019,lock sensor1,33,BUY,purchased,6x6x37,0.0013,none,switch,10.0,0
+020,return actuator-1,15 13 14 16,BUY,purchased,34x18x45,0.026,none,axis H-Finger-jig/X1,35.0,0
+021,return actuator1,30 28 29 31,BUY,purchased,34x18x45,0.026,none,axis H-Finger-jig/X2,35.0,0
+022,blank-1,5,MAKE,EN AW-6082-T651,10x18x38,0.0185,"clear anodise 10 um, mask bores",mechanical,35.0,2
+023,blank1,20,MAKE,EN AW-6082-T651,10x18x38,0.0185,"clear anodise 10 um, mask bores",mechanical,35.0,2
+024,mount stud-1,8,MAKE,"C45 ground, h6",4x4x5,0.0005,zinc phosphate and oil,mechanical,35.0,0
+025,mount stud1,23,MAKE,"C45 ground, h6",4x4x5,0.0005,zinc phosphate and oil,mechanical,35.0,0
+026,hook-1,17,MAKE,S275JR,15x8x5,0.0047,zinc phosphate and oil,mechanical,10.0,0
+027,hook1,32,MAKE,S275JR,15x8x5,0.0047,zinc phosphate and oil,mechanical,10.0,0
+028,profile camera-1,19,BUY,purchased,17x14x52,0.0124,none,camera,10.0,0
+029,profile camera1,34,BUY,purchased,17x14x52,0.0124,none,camera,10.0,0
+030,Sole plate,B001,MAKE,EN AW-6082-T651,232x182x10,1.14,"clear anodise 10 um, mask bores",mechanical,132.9,12

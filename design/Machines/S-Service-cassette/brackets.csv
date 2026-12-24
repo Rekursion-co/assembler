@@ -1,0 +1,26 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J488,unit of PlugDrive,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 28x48 mm. Leave it overnight"
+2,glue on the bench,J489,unit of PlugDrive,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 8x68 mm. Leave it overnight"
+3,glue on the bench,J490,unit of PlugDrive,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 28x32 mm. Leave it overnight"
+4,screw on,J492,nut of BrakeLift,"1 x M5x12, 1 x M5x16",4.8,from the left (towards +x),"(1076.0, 2209.5, 677.5) (1076.0, 2220.5, 684.5)",
+5,screw on,J484,carriage of DrivePinion,"1 x M5x16, 1 x M5x12",4.8,from above,"(1198.0, 2360.0, 813.8) (1228.0, 2360.0, 813.8)",threads of the bought part
+6,screw on,Rack,J484,2 x M5x20,4.8,from above,"(1187.5, 2338.5, 826.0) (1187.5, 2411.5, 826.0)",
+7,screw on,unit of DrivePinion,J485,2 x M5x10,4.8,from above,"(1198.0, 1907.5, 769.3) (1228.0, 1907.5, 769.3)",threads of the bought part
+8,screw on,J485,R-295,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(1180.0, 1949.5, 754.8) (1180.0, 1975.5, 735.8) (1180.0, 1949.5, 735.8)",
+9,screw on,unit of DrivePinion,J486,2 x M5x10,4.8,from above,"(1198.0, 2407.5, 769.3) (1228.0, 2407.5, 769.3)",threads of the bought part
+10,screw on,R250,J486,"3 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1180.0, 2494.5, 735.8) (1180.0, 2509.5, 754.8) (1180.0, 2494.5, 754.8) (1180.0, 2509.5, 735.8)",
+11,screw on,J487,carriage of PlugDrive,2 x M5x16 with washers 1 mm,4.8,from the left (towards +x),"(977.75, 2384.5, 541.0) (977.75, 2384.5, 571.0)",threads of the bought part
+12,screw on,J488,RPad,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(1050.0, 2284.0, 545.5) (1050.0, 2289.0, 559.5)",
+13,screw on,J489,Bed,4 x M5x12,4.8,from above,"(1014.75, 2459.0, 468.0) (1051.75, 2498.0, 468.0) (1014.75, 2498.0, 468.0) (1051.75, 2459.0, 468.0)",
+14,screw on,J490,DatumEye,2 x M5x20,4.8,from below,"(1039.5, 2369.5, 586.0) (1044.5, 2385.5, 586.0)",
+15,screw on,J491,carriage of BrakeLift,2 x M3x12,1.0,from the right (towards -x),"(1009.2, 2202.5, 745.0) (1009.2, 2217.5, 745.0)",threads of the bought part
+16,screw on,J491,FluxLatch,3 x M5x16,4.8,from above,"(1003.7, 2229.5, 688.0) (1042.7, 2204.5, 688.0) (1042.7, 2229.5, 688.0)",
+17,screw on,J492,J491,2 x M3x12,1.0,from the front (towards +y),"(1035.9, 2194.0, 690.9) (1043.9, 2194.0, 692.9)",
+18,screw on,rail of BrakeLift,Cross with J493,2 x M3x16,1.0,from below,"(995.1, 2203.9, 805.0) (995.1, 2215.9, 805.0)",
+19,screw on,J494,fixed block of BrakeLift,2 x M5x20,4.8,from the right (towards -x),"(1116.0, 2194.5, 657.5) (1116.0, 2215.5, 661.5)",
+20,screw on,J494,Cross,4 x M4x12,2.4,from below,"(1110.0, 2185.0, 805.0) (1146.0, 2225.0, 805.0) (1110.0, 2225.0, 805.0) (1146.0, 2185.0, 805.0)",
+21,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Bed,LPad,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Cross,LRib,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Cross,RRib,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Bed,RPad,,,,,see joints.csv and screws.csv

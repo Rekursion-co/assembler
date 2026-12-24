@@ -1,0 +1,2 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+L-Dispatch-station,L-Dispatch-station/Y1,y,scan,servo,Belt servo axis,1,195.0,mm,0.6,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.016,0.022,12.4,11.1,1.0,0.3,0.07,0.1,16.1,none,

@@ -1,0 +1,48 @@
+sequence,step,axis,start,target,seconds
+nominal,2,A-Datum-press/Y2,0.0,-435.0,2.241
+nominal,3,A-Datum-press/Y2,-435.0,0.0,2.241
+nominal,4,A-Datum-press/X1,0.0,24.0,0.526
+nominal,5,A-Datum-press/Z3,0.0,-7.0,0.284
+nominal,6,A-Datum-press/Z3,-7.0,-8.0,0.107
+nominal,7,A-Datum-press/Z3,-8.0,-9.0,0.107
+nominal,8,A-Datum-press/Z3,-9.0,-10.0,0.107
+nominal,9,A-Datum-press/Z3,-10.0,-11.0,0.107
+nominal,10,A-Datum-press/Z3,-11.0,0.0,0.356
+nominal,11,A-Datum-press/X1,24.0,0.0,0.526
+nominal,12,A-Datum-press/Y2,0.0,-435.0,2.241
+nominal (way back),13,A-Datum-press/Y2,-435.0,0.0,2.241
+tilt,2,A-Datum-press/Y2,0.0,-435.0,2.241
+tilt,3,A-Datum-press/Y2,-435.0,0.0,2.241
+tilt,4,A-Datum-press/X1,0.0,24.0,0.526
+tilt,5,A-Datum-press/Z3,0.0,-7.0,0.284
+tilt,6,A-Datum-press/Z3,-7.0,-8.0,0.107
+tilt (way back),7,A-Datum-press/X1,24.0,0.0,0.526
+tilt (way back),7,A-Datum-press/Z3,-8.0,0.0,0.304
+power,2,A-Datum-press/Y2,0.0,-435.0,2.241
+power,3,A-Datum-press/Y2,-435.0,0.0,2.241
+power,4,A-Datum-press/X1,0.0,24.0,0.526
+power,5,A-Datum-press/Z3,0.0,-7.0,0.284
+power,6,A-Datum-press/Z3,-7.0,-8.0,0.107
+power,7,A-Datum-press/Z3,-8.0,-9.0,0.107
+power (way back),8,A-Datum-press/X1,24.0,0.0,0.526
+power (way back),8,A-Datum-press/Z3,-9.0,0.0,0.322
+handoff,2,A-Datum-press/Y2,0.0,-435.0,2.241
+handoff (way back),3,A-Datum-press/Y2,-435.0,0.0,2.241
+datum,2,A-Datum-press/Y2,0.0,-435.0,2.241
+datum,3,A-Datum-press/Y2,-435.0,0.0,2.241
+datum,4,A-Datum-press/X1,0.0,24.0,0.526
+datum (way back),5,A-Datum-press/X1,24.0,0.0,0.526
+wear,2,A-Datum-press/Y2,0.0,-435.0,2.241
+wear,3,A-Datum-press/Y2,-435.0,0.0,2.241
+wear,4,A-Datum-press/X1,0.0,24.0,0.526
+wear (way back),5,A-Datum-press/X1,24.0,0.0,0.526
+short,2,A-Datum-press/Y2,0.0,-435.0,2.241
+short,3,A-Datum-press/Y2,-435.0,0.0,2.241
+short,4,A-Datum-press/X1,0.0,24.0,0.526
+short,5,A-Datum-press/Z3,0.0,-7.0,0.284
+short,6,A-Datum-press/Z3,-7.0,-8.0,0.107
+short,7,A-Datum-press/Z3,-8.0,-9.0,0.107
+short,8,A-Datum-press/Z3,-9.0,-10.0,0.107
+short,9,A-Datum-press/Z3,-10.0,-10.7,0.09
+short (way back),10,A-Datum-press/X1,24.0,0.0,0.526
+short (way back),10,A-Datum-press/Z3,-10.7,0.0,0.352

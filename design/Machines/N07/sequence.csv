@@ -1,0 +1,42 @@
+step,fit,units,members,route,path,joints,minutes
+0,041 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,001 bed (start a bench sub-assembly),1,1,,place in bench vice or on datum plate,,2
+2,042 payoff pedestal body 1,1,2a 2b 2c 2d,"[[2, 1, 0]]",-z,N07-E013:screw 2xM4x10 2.8 Nm,1.7
+3,039 tower,1,35,"[[2, 1, 0]]",-z,N07-E038:screw 4xM6x20 9.5 Nm,2.4
+4,001 bed (sub-assembly of 3),3,1 2a 2b 2c 2d 35,"[[2, 1, 0]]",-z,N07-B001-1:screw 20xM5x16 5.5 Nm,10.0
+5,003 1lower arm,1,27,"[[2, 1, 0]]",-z,N07-E002:screw 2xM4x20 2.8 Nm,1.7
+6,002 -1lower arm,1,16,"[[2, 1, 0]]",-z,N07-E001:screw 2xM4x20 2.8 Nm,1.7
+7,006 shear drive,1,8,"[[2, 1, 0]]",-z,N07-E005:screw 2xM4x10 2.8 Nm,1.7
+8,007 drive base,1,5,"[[2, 1, 0]]",-z,N07-E006:screw 2xM4x10 2.8 Nm,1.7
+9,008 trough base,1,10,"[[2, 1, 0]]",-z,N07-E007:screw 8xM4x20 2.8 Nm,3.8
+10,009 guillotine,1,9,"[[2, 1, 0]]",-z,N07-E008:clamp bar,3
+11,013 1strip indexer,1,34,"[[2, 1, 0]]",-z,N07-E012:screw 2xM4x10 2.8 Nm; N07-L27-34:screw 4xM4x16 2.8 Nm,3.1
+12,011 -1strip indexer,1,23,"[[2, 1, 0]]",-z,N07-E010:screw 2xM4x10 2.8 Nm; N07-L16-23:screw 4xM4x16 2.8 Nm,3.1
+13,012 1applicator,1,32,"[[2, 1, 0]]",-z,N07-E011:screw 2xM4x10 2.8 Nm,1.7
+14,010 -1applicator,1,21,"[[2, 1, 0]]",-z,N07-E009:screw 2xM4x10 2.8 Nm,1.7
+15,005 1strip slide,1,24 25,"[[2, 1, 0]]",-z,N07-E004:screw 2xM4x10 2.8 Nm,1.7
+16,004 -1strip slide,1,13 14,"[[2, 1, 0]]",-z,N07-E003:screw 2xM4x10 2.8 Nm,1.7
+17,014 feed trough,1,11,"[[2, 1, 0]]",-z,N07-E014:bond,5
+18,"021 finger(1, 1)",1,46,"[[2, 1, 0]]",-z,N07-E024:plain slide,3
+19,"020 finger(1, -1)",1,45,"[[2, 1, 0]]",-z,N07-E023:plain slide,3
+20,"019 finger(-1, 1)",1,44,"[[2, 1, 0]]",-z,N07-E022:plain slide,3
+21,"018 finger(-1, -1)",1,43,"[[2, 1, 0]]",-z,N07-E021:plain slide,3
+22,023 encoder roll 1 (drawn in Units/),1,7,"[[2, 1, 0]]",-z,N07-E026:threaded stud,3
+23,022 encoder roll -1 (drawn in Units/),1,6,"[[2, 1, 0]]",-z,N07-E025:threaded stud,3
+24,043 mandrel body 1,1,3a 3b 3c 3d,"[[2, 1, 0]]",-z,N07-E020:screw 1xM4x8 2.8 Nm,1.4
+25,025 1vision,1,26,"[[2, 1, 0]]",-z,N07-E028:screw 2xM4x8 2.8 Nm,1.7
+26,024 -1vision,1,15,"[[2, 1, 0]]",-z,N07-E027:screw 2xM4x8 2.8 Nm,1.7
+27,040 cross support,1,36,"[[2, 1, 0]]",-z,N07-E039:screw 4xM6x30 9.5 Nm,2.4
+28,035 Y servo rail,1,39 38 37,"[[1, -1, 0]]",+y,N07-E040:screw 2xM5x20 5.5 Nm,1.7
+29,034 quill,1,41,"[[1, -1, 0]]",+y,N07-E043:screw 2xM3x12 1.2 Nm,1.7
+30,026 grip beam,1,42,"[[1, -1, 0]]",+y,N07-E044:screw 1xM4x80 2.8 Nm,1.4
+31,029 1spine,1,28,"[[2, 1, 0]]",-z,N07-E030:screw 2xM4x35 2.8 Nm,1.7
+32,027 -1spine,1,17,"[[2, 1, 0]]",-z,N07-E029:screw 2xM4x35 2.8 Nm,1.7
+33,033 1upper arm,1,29,"[[2, 1, 0]]",-z,N07-E034:screw 2xM4x16 2.8 Nm,1.7
+34,030 1press ram (drawn in Units/),1,31,"[[1, -1, 0]]",+y,N07-E035:plain slide,3
+35,032 -1upper arm,1,18,"[[2, 1, 0]]",-z,N07-E032:screw 2xM4x16 2.8 Nm,1.7
+36,028 -1press ram (drawn in Units/),1,20,"[[1, -1, 0]]",+y,N07-E033:plain slide,3
+37,031 payoff cartridge,1,4,"[[2, 1, 0]]",-z,N07-E031:screw 4xM2x6 0.35 Nm,3.1
+38,036 lift servo1,1,40,"[[1, -1, 0]]",+y,N07-E045:screw 2xM4x8 2.8 Nm,1.7
+39,038 1servo,1,30,"[[2, 1, 0]]",-z,N07-E037:screw 2xM4x8 2.8 Nm,1.7
+40,037 -1servo,1,19,"[[2, 1, 0]]",-z,N07-E036:screw 2xM4x8 2.8 Nm,1.7

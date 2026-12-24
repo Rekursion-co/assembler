@@ -1,0 +1,5 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N15,N15/X1,x,feed,micro,locking gripper,1,16.0,mm,0.31,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,"the hooks carry the load, the actuator only slides them under the lips"
+N15,N15/Y2,y,feed,servo,belt axis,1,320.0,mm,10.07,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,1873,0.041,0.062,5.8,4.6,1.3,3.5,0.17,0.3,21.0,brake,
+N15,N15/Y3,y,plug,servo,guided cam drive,1,9.0,mm,0.37,0,,CS-42,ball screw 2 mm lead,4-axis EtherCAT step drive,1570,0.008,0.024,35.6,13.5,1.5,0.2,0.03,0.1,12.5,brake,
+N15,N15/Z4,z,feed,servo,lift drive,1,10.0,mm,6.23,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,263,0.194,0.214,2.3,2.5,9.1,0.1,0.81,0.9,17.7,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"

@@ -1,0 +1,3 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+E-Distribution,E-Distribution/Y1,y,press,servo,"Servo guide -135, Servo guide 105",2,210.0,mm,2.74,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.016,0.022,12.8,11.1,1.0,0.6,0.07,0.1,15.9,none,ganged pair
+E-Distribution,E-Distribution/Z2,z,press,servo,Braked guided ram,1,60.0,mm,0.41,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,645,0.058,0.059,6.4,7.5,3.7,0.1,0.24,0.2,15.9,brake,

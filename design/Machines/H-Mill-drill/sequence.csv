@@ -1,0 +1,36 @@
+step,fit,units,members,route,path,joints,minutes
+0,030 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,013 Coupon (start a bench sub-assembly),1,17 23 28,,place in bench vice or on datum plate,,2
+2,020 Keyed edge1,1,26,"[[2, 1, 0]]",-z,H-Mill-drill-L23-26:screw 1xM4x12 2.8 Nm; H-Mill-drill-L17-26:screw 1xM4x12 2.8 Nm,1.7
+3,019 Keyed edge-1,1,24,"[[2, 1, 0]]",-z,H-Mill-drill-L17-24:screw 1xM4x12 2.8 Nm; H-Mill-drill-L23-24:screw 1xM4x12 2.8 Nm,1.7
+4,018 Pallet rib5,1,22,"[[2, -1, 0]]",+z,H-Mill-drill-E023:screw 3xM4x12 2.8 Nm; H-Mill-drill-L22-24:screw 1xM2.5x12 0.7 Nm,2.6
+5,017 Pallet rib4,1,21,"[[2, -1, 0]]",+z,H-Mill-drill-E021:screw 3xM4x12 2.8 Nm; H-Mill-drill-L21-24:screw 1xM2.5x12 0.7 Nm,2.6
+6,016 Pallet rib3,1,20,"[[2, -1, 0]]",+z,H-Mill-drill-E019:screw 3xM4x12 2.8 Nm; H-Mill-drill-E017:screw 1xM2.5x12 0.7 Nm,2.6
+7,015 Pallet rib2,1,19,"[[2, -1, 0]]",+z,H-Mill-drill-E020:screw 3xM4x12 2.8 Nm; H-Mill-drill-L19-24:screw 1xM2.5x12 0.7 Nm,2.6
+8,014 Pallet rib1,1,18,"[[2, -1, 0]]",+z,H-Mill-drill-E022:screw 3xM4x12 2.8 Nm; H-Mill-drill-L18-24:screw 1xM2.5x12 0.7 Nm,2.6
+9,022 Edge clip1,1,27,"[[2, 1, 0]]",-z,H-Mill-drill-E027:screw 3xM3x12 1.2 Nm; H-Mill-drill-E025:screw 2xM3x10 1.2 Nm,2.8
+10,021 Edge clip-1,1,25,"[[2, 1, 0]]",-z,H-Mill-drill-E026:screw 3xM3x12 1.2 Nm; H-Mill-drill-E024:screw 2xM3x10 1.2 Nm,2.8
+11,013 Coupon (start a bench sub-assembly),1,17 23 28,,place in bench vice or on datum plate,,2
+12,001 Bed (start a bench sub-assembly),1,1,,place in bench vice or on datum plate,,2
+13,029 Column face,1,31,"[[2, 1, 0]]",-z,H-Mill-drill-E028:bond,5
+14,002 Captive pan,1,2 3 6,"[[2, 1, 0]]",-z,H-Mill-drill-E001:screw 18xM2x8 0.35 Nm,10.4
+15,001 Bed (sub-assembly of 3),3,1 2 3 6 31,"[[2, 1, 0]]",-z,H-Mill-drill-B001-1:screw 22xM5x16 5.5 Nm,10.7
+16,004 Y servo way1,1,7,"[[2, 1, 0]]",-z,H-Mill-drill-E003:screw 10xM2.5x6 0.7 Nm,6.2
+17,003 Y servo way-1,1,4,"[[2, 1, 0]]",-z,H-Mill-drill-E002:screw 18xM2.5x6 0.7 Nm,10.4
+18,005 Saddle,1,10,"[[2, 1, 0]]",-z,H-Mill-drill-E007:screw 3xM5x12 5.5 Nm,2.0
+19,007 X servo way1,1,8,"[[2, 1, 0]]",-z,H-Mill-drill-E009:screw 6xM5x16 5.5 Nm,3.1
+20,006 X servo way-1,1,5,"[[2, 1, 0]]",-z,H-Mill-drill-E008:screw 6xM5x16 5.5 Nm,3.1
+21,008 Table,1,12,"[[2, 1, 0]]",-z,H-Mill-drill-E011:screw 4xM5x20 5.5 Nm,2.4
+22,009 Rear key,1,14,"[[2, 1, 0]]",-z,H-Mill-drill-E012:screw 2xM2.5x10 0.7 Nm,2.0
+23,011 Spring clamp,1,15,"[[2, 1, 0]]",-z,H-Mill-drill-E014:plain slide,3
+24,010 Datum,1,13,"[[2, 1, 0]]",-z,H-Mill-drill-E013:screw 3xM4x12 2.8 Nm,2.0
+25,012 Clamp drive,1,16,"[[2, 1, 0]]",-z,H-Mill-drill-E015:screw 3xM4x10 2.8 Nm,2.0
+26,033 Part eye,1,W1,"[[2, 1, 0]]",-z,H-Mill-drill-W1-Table:screw 2xM4x10 2.8 Nm,1.7
+27,026 Braked servo Z,1,32,"[[2, 1, 0]]",-z,H-Mill-drill-E029:screw 8xM5x10 5.5 Nm,3.8
+28,031 Ram,1,34 34g,"[[2, 1, 0]]",-z,H-Mill-drill-E033:screw 4xM5x55 5.5 Nm,2.4
+29,025 Spring draw spindle,1,35,"[[2, 1, 0]]",-z,H-Mill-drill-E034:screw 2xM5x16 5.5 Nm,1.7
+30,023 Drill,1,36,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,H-Mill-drill-E036:actuator rod,3
+31,032 Drill spindle housing,1,A1,"[[1, -1, 0]]",+y,H-Mill-drill-A1-Spring_draw_spindle:screw 2xM4x10 2.8 Nm,1.7
+32,024 Mist free air jet,1,37,"[[2, 1, 0]]",-z,H-Mill-drill-E035:screw 1xM4x12 2.8 Nm,1.4
+33,028 Column web1,1,30,"[[2, 1, 0]]",-z,H-Mill-drill-E032:screw 6xM3x16 1.2 Nm,3.1
+34,027 Column web-1,1,29,"[[2, 1, 0]]",-z,H-Mill-drill-E031:screw 6xM3x16 1.2 Nm,3.1

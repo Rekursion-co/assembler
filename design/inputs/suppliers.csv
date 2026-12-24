@@ -1,0 +1,19 @@
+name,match,part,origin,make_days,ship_days,all_at_once,basis
+made here,made here|printed here,,here,0,0,,
+Panasonic laser sensor from stock,Panasonic,HG-C1030-P,unknown,2,21,yes,assumed: one seller shows 10 pieces. The maker needs 12 to 22 weeks
+TE load cells from the maker,TE Connectivity,,Europe,252,7,yes,maker lead time 36 weeks on the page of the dealer
+"miniballscrew or KGG, screws to drawing",miniballscrew.com or Shanghai KGG Robots,,China,25,10,,10 to 18 working days on the page of the maker
+JLCMC,"JLCMC|any, for example JLCMC BCTA|any to this standard, for example JLCMC or SKF",,China,12,10,,"assumed, ask in the quote"
+Actuonix,Actuonix,,Canada,3,10,,in stock on 24 December 2026; transport assumed
+StepperOnline and OYO,StepperOnline.*|ASLONG,,China,7,12,,"assumed, ask in the quote"
+Leadshine and Lichuan,Leadshine|Shenzhen Xinlichuan,,China,10,10,,"assumed, ask in the quote"
+Waveshare,Waveshare,,China,5,10,,"assumed, ask in the quote"
+"Rails, HIWIN or equal",HIWIN.*|IKO|THK or equal in size,,China,14,14,,"assumed, ask in the quote"
+Boards and stencils,JLCPCB or any board maker,,China,10,7,,"assumed, ask in the quote"
+Shops in China,"as in the listing|generic|.*makers, one type|SINO or .*|KSD301.*|Zhaoli|Wayjun|Elecbee|Daysensor|Xingyu|RobotDigg|Korloy.*|Radxa|Capricorn|Zhejiang.*|ReeR China",,China,5,16,,"assumed, ask in the quote"
+Makers in Europe,Kendrion|Micro-Epsilon|Schmalz|Schaffner|Nanotec|Leipole|icotek|Electro A\.D\.|IDEM|ReeR|E\+E Elektronik|Trafag|S\+S Regeltechnik|supermagnete|Seneca|ebm-papst|Kelston Actuation|Burkert|Bosch|HBK|Kipp|Halder|Hansford Sensors|Intertec|Optris|CHINT|Chint or equal|Morsettitalia or equal|Kanthal|Slice Engineering|Autonics|Sensata Crydom,,Europe,21,10,,"assumed, ask in the quote"
+Dealers in the USA and Canada,KHK|Commonlands|Edmund Optics|Cree LED|VXB|iGaging|Grizzly|Pololu|Omega|Carling.*|Mill-Max|Melexis|Texas Instruments|Intel RealSense|MISUMI|Orion Fans|Matrix|Arducam|CCS|Lee Spring|any spring maker.*,,USA,7,10,,"assumed, ask in the quote"
+Used machines and tools,used|local firms,,Australia,28,5,,"assumed, ask in the quote"
+"Steel, aluminium and plastic",steel merchant|aluminium merchant|merchant for this material|any timber merchant,,Australia,14,2,,"assumed, ask in the quote"
+Local work,"local anodiser|any paint shop|film plotting service|any belt shop, joined there|belt supplier|maker of the chosen terminal, or made here|made here or .*",,Australia,14,2,,"assumed, ask in the quote"
+Shops in Australia,.*,,Australia,5,3,,"assumed, ask in the quote"

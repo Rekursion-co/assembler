@@ -1,0 +1,54 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+E-Conversion-B001-1,034,001,B001,1,Sole plate,Foot,screw,M5x16,24,counterbore,,5.5,3834,46.32,331.6,41.62,
+E-Conversion-B001-B003,034,036,B001,B003,Sole plate,Land 22 Keyed pallet,screw,M4x20,2,counterbore,,2.8,2371,2.749,13.7,51.73,
+E-Conversion-B001-B002,034,035,B001,B002,Sole plate,Land 22 Keyed pallet,screw,M4x20,2,counterbore,,2.8,2371,1.925,10.0,71.12,
+E-Conversion-B001-B005,034,038,B001,B005,Sole plate,Land 22 Keyed pallet,screw,M4x20,2,counterbore,,2.8,2371,1.639,10.0,71.12,
+E-Conversion-B001-B004,034,037,B001,B004,Sole plate,Land 22 Keyed pallet,screw,M4x20,2,counterbore,,2.8,2371,1.364,10.0,71.12,
+E-Conversion-E031,027,030,9,13,Servo belt stage,Track1,plain slide,,0,,,,,91.701,558.5,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E034,030,033,15,16,Guided truck,Extension beam,plain slide,,0,,,,,21.74,208.7,9,"joint of Guided truck, drawn in Units/"
+E-Conversion-E025,001,027,4,9,Bridge,Servo belt stage,plain slide,,0,,,,,19.456,197.3,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E035,032,033,17,16,Drop bracket,Extension beam,screw,M4x20,2,counterbore,,2.8,2371,6.298,56.5,12.59,
+E-Conversion-L6-9,001,027,6,9,Rear seat,Servo belt stage,plain slide,,0,,,,,6.015,55.1,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E026,022,027,7,9,Front wing,Servo belt stage,plain slide,,0,,,,,1.842,35.0,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-L4-7,001,022,4,7,Bridge,Front wing,screw,M4x20,2,counterbore,,2.8,2371,1.702,35.0,20.32,
+E-Conversion-E032,027,031,9,10,Servo belt stage,Drive,plain slide,,0,,,,,1.421,110.0,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E036,028,032,18,17,RGB depth camera,Drop bracket,screw,M4x12,2,counterbore,,2.8,1891,0.964,10.0,56.74,
+E-Conversion-E030,027,029,9,11,Servo belt stage,Track-1,plain slide,,0,,,,,0.683,110.0,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E027,001,027,8,9,Rear wing,Servo belt stage,plain slide,,0,,,,,0.338,35.0,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E002,002,003,22,23,Keyed pallet,Asymmetric key,screw,M2.5x12,1,counterbore,,0.7,376,0.299,10.0,26.0,
+E-Conversion-E039,024,032,21,17,Darkfield1,Drop bracket,bond,,0,,,,,0.249,35.0,8.2,
+E-Conversion-E038,023,032,20,17,Darkfield-1,Drop bracket,bond,,0,,,,,0.234,35.0,8.2,
+E-Conversion-E037,021,028,19,18,Objective,RGB depth camera,screw,M4x8,1,vendor flange,,2.8,1759,0.17,10.0,26.39,
+E-Conversion-L22-26,002,005,22,26,Keyed pallet,"Seat(-1, 1)",press spigot,,0,,,,,0.111,10.0,11.3,press spigot
+E-Conversion-E008,005,008,26,30,"Seat(-1, 1)",Board,soldered,,0,,,,,0.106,10.0,5.0,
+E-Conversion-E011,002,012,22,27,Keyed pallet,Terminal strip1,screw,M4x10,2,countersunk,,2.8,988,0.095,10.0,64.0,
+E-Conversion-E003,002,011,22,24,Keyed pallet,Terminal strip-1,screw,M4x10,2,countersunk,,2.8,988,0.088,10.0,64.0,
+E-Conversion-L22-25,002,004,22,25,Keyed pallet,"Seat(-1, -1)",press spigot,,0,,,,,0.083,10.0,11.3,press spigot
+E-Conversion-E005,008,009,30,31,Board,Common bobbin,bond,,0,,,,,0.079,10.0,121.0,
+E-Conversion-E007,004,008,25,30,"Seat(-1, -1)",Board,soldered,,0,,,,,0.079,10.0,5.0,
+E-Conversion-L22-28,002,006,22,28,Keyed pallet,"Seat(1, -1)",press spigot,,0,,,,,0.07,10.0,11.3,press spigot
+E-Conversion-E009,006,008,28,30,"Seat(1, -1)",Board,contact land,,0,,,,,0.066,10.0,,
+E-Conversion-L22-29,002,007,22,29,Keyed pallet,"Seat(1, 1)",press spigot,,0,,,,,0.056,10.0,11.3,press spigot
+E-Conversion-E010,007,008,29,30,"Seat(1, 1)",Board,contact land,,0,,,,,0.053,10.0,,
+E-Conversion-L30-27,008,012,30,27,Board,Terminal strip1,bond,,0,,,,,0.052,10.0,26.9,
+E-Conversion-E004,008,011,30,24,Board,Terminal strip-1,bond,,0,,,,,0.047,10.0,26.9,
+E-Conversion-E014,009,015,31,32,Common bobbin,Ferrite0,screw,M2x8,2,vendor flange,,0.35,220,0.041,10.0,32.0,
+E-Conversion-E019,015,020,32,34,Ferrite0,Ferrite1,screw,M4x8,2,vendor flange,,2.8,1759,0.022,10.0,52.78,
+E-Conversion-E017,008,018,30,38,Board,C4,soldered,,0,,,,,0.009,10.0,5.0,
+E-Conversion-E015,008,016,30,36,Board,C1,soldered,,0,,,,,0.008,10.0,5.0,
+E-Conversion-E018,008,019,30,39,Board,C5,soldered,,0,,,,,0.007,10.0,5.0,
+E-Conversion-E028,026,027,14,9,Limit1,Servo belt stage,plain slide,,0,,,,,0.007,35.0,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E029,025,027,12,9,Limit-1,Servo belt stage,plain slide,,0,,,,,0.007,35.0,9,"joint of Servo belt stage, drawn in Units/"
+E-Conversion-E016,008,017,30,37,Board,C2,soldered,,0,,,,,0.007,10.0,5.0,
+E-Conversion-L35-32,014,015,35,32,Insulated exit1,Ferrite0,threaded stud,,0,,,,,0.003,10.0,103.1,
+E-Conversion-E013,009,014,31,35,Common bobbin,Insulated exit1,contact land,,0,,,,,0.003,10.0,,
+E-Conversion-E012,009,013,31,33,Common bobbin,Insulated exit0,contact land,,0,,,,,0.002,10.0,,
+E-Conversion-L33-32,013,015,33,32,Insulated exit0,Ferrite0,threaded stud,,0,,,,,0.001,10.0,103.1,
+E-Conversion-E006,008,010,30,40,Board,C3 witness,bond,,0,,,,,0.001,10.0,19.2,
+E-Conversion-E021,001,001,1,5,Foot,Rear brace,one piece,,0,,,,,11.142,155.7,99,
+E-Conversion-E020,001,001,1,2,Foot,Post-110,one piece,,0,,,,,10.845,154.2,99,
+E-Conversion-E022,001,001,2,4,Post-110,Bridge,one piece,,0,,,,,6.961,134.8,99,
+E-Conversion-L1-3,001,001,1,3,Foot,Post80,one piece,,0,,,,,6.853,134.3,99,
+E-Conversion-E024,001,001,5,6,Rear brace,Rear seat,one piece,,0,,,,,5.314,51.6,99,
+E-Conversion-E023,001,001,3,4,Post80,Bridge,contact land,,0,,,,,2.814,114.1,99,
+free-0,001,003,1,23,Foot,Asymmetric key,work rests here,,,,,,,,,,

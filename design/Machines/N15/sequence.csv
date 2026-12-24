@@ -1,0 +1,41 @@
+step,fit,units,members,route,path,joints,minutes
+0,039 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,021 sealed twin pouch (start a bench sub-assembly),1,21,,place in bench vice or on datum plate,,2
+2,010 feedseal,1,30,"[[2, 1, 0]]",-z,N15-E020:screw 1xM4x12 2.8 Nm,1.4
+3,016 returnseal,1,38,"[[2, 1, 0]]",-z,N15-E019:screw 1xM4x12 2.8 Nm,1.4
+4,024 lifting rim,1,22,"[[2, 1, 0]]",-z,N15-E021:screw 9xM4x16 2.8 Nm,4.2
+5,021 sealed twin pouch (start a bench sub-assembly),1,21,,place in bench vice or on datum plate,,2
+6,001 sole,1,1 2 4 6 8,"[[2, 1, 0]]",-z,N15-B001-1:screw 12xM5x12 5.5 Nm,7.2
+7,002 leak tape,1,23,"[[2, 1, 0]]",-z,N15-E001:screw 6xM4x8 2.8 Nm,3.1
+8,003 load button,1,19,"[[2, 1, 0]]",-z,N15-E002:screw 2xM4x10 2.8 Nm,1.7
+9,004 scale,1,20,"[[2, 1, 0]]",-z,N15-E003:screw 2xM4x16 2.8 Nm,1.7
+10,018 return NC valve,1,41,"[[2, 1, 0]]",-z,N15-E008:screw 2xM4x10 2.8 Nm,1.7
+11,006 return hose,1,43,"[[1, 1, 0]]",-y,N15-E010:threaded stud,3
+12,017 feed NC valve,1,33,"[[2, 1, 0]]",-z,N15-E004:screw 2xM4x10 2.8 Nm,1.7
+13,005 feed hose,1,35,"[[1, 1, 0]]",-y,N15-E007:threaded stud,3
+14,008 return flexible tail,1,40,"[[1, -1, 0]]",+y,N15-L40-41:threaded stud,3
+15,007 feed flexible tail,1,32,"[[1, -1, 0]]",+y,N15-E006:threaded stud,3
+16,020 guided cam drive,1,24,"[[2, 1, 0]]",-z,N15-E011:screw 2xM4x10 2.8 Nm,1.7
+17,011 follower,1,25,"[[2, 1, 0]]",-z,N15-E014:screw 2xM3x8 1.2 Nm,1.7
+18,019 floating plate,1,26,"[[2, 1, 0]]",-z,N15-E015:screw 1xM4x16 2.8 Nm,1.4
+19,009 feedsocket,1,31,"[[2, 1, 0]]",-z,N15-E017:screw 1xM4x10 2.8 Nm,1.4
+20,014 return pressure,1,42,"[[2, 1, 0]]",-z,N15-E009:screw 1xM4x8 2.8 Nm,1.4
+21,013 feed pressure,1,34,"[[2, 1, 0]]",-z,N15-E005:screw 1xM4x8 2.8 Nm,1.4
+22,012 seat prox,1,27,"[[2, 1, 0]]",-z,N15-E012:screw 2xM2x6 0.35 Nm; N15-E013:bond,6.0
+23,015 returnsocket,1,39,"[[2, 1, 0]]",-z,N15-E016:screw 1xM4x10 2.8 Nm,1.4
+24,"038 lintel(1, 185)",1,9,"[[2, 1, 0]]",-z,N15-E042:screw 2xM4x20 2.8 Nm,1.7
+25,034 belt axis,1,10,"[[1, -1, 0]]",+y,N15-E041:screw 2xM4x16 2.8 Nm,1.7
+26,033 guided truck,1,12,"[[1, -1, 0]]",+y,N15-E034:screw 4xM4x16 2.8 Nm,2.4
+27,032 box boom,1,13,"[[1, -1, 0]]",+y,N15-E035:screw 6xM4x16 2.8 Nm,3.1
+28,031 lift drive,1,14,"[[1, -1, 0]]",+y,N15-E036:screw 4xM4x10 2.8 Nm,2.4
+29,028 lift ram,1,17,"[[1, -1, 0]]",+y,N15-L17-14:screw 2xM4x30 2.8 Nm,1.7
+30,027 locking gripper,1,18,"[[1, -1, 0]]",+y,N15-E027:screw 2xM4x8 2.8 Nm,1.7
+31,026 return jaw,1,36,"[[1, -1, 0]]",+y,N15-E025:screw 2xM4x8 2.8 Nm,1.7
+32,023 return hook,1,37,"[[1, -1, 0]]",+y,N15-E026:screw 2xM4x16 2.8 Nm,1.7
+33,025 feed jaw,1,28,"[[1, -1, 0]]",+y,N15-E024:screw 2xM4x8 2.8 Nm,1.7
+34,022 feed hook,1,29,"[[1, -1, 0]]",+y,N15-E023:screw 2xM4x16 2.8 Nm,1.7
+35,029 guide-1,1,15,"[[1, -1, 0]]",+y,N15-L15-13:screw 2xM4x20 2.8 Nm; N15-E037:bond,5.7
+36,030 guide1,1,16,"[[1, -1, 0]]",+y,N15-L16-13:screw 2xM4x20 2.8 Nm; N15-E038:bond,5.7
+37,"037 lintel(1, -260)",1,7,"[[2, 1, 0]]",-z,N15-E039:screw 2xM4x16 2.8 Nm; N15-E040:screw 2xM4x20 2.8 Nm,2.4
+38,"036 lintel(-1, 185)",1,5,"[[2, 1, 0]]",-z,N15-E030:screw 2xM4x16 2.8 Nm; N15-E029:screw 2xM4x20 2.8 Nm,2.4
+39,"035 lintel(-1, -260)",1,3,"[[2, 1, 0]]",-z,N15-E032:screw 2xM4x16 2.8 Nm; N15-E033:screw 2xM4x20 2.8 Nm,2.4

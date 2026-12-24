@@ -1,0 +1,28 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,join on the bench,J135,motor of linear motor,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+2,glue on the bench,rack of Z servo,H-Assembly-jig_R7_25 body,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x32 mm. Leave it overnight"
+3,join on the bench,J138,motor of Z servo,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+4,screw on,J133,carriage of linear motor,4 x M3x12,1.0,from above,"(948.5, 2050.0, 494.0) (963.5, 2050.0, 494.0) (948.5, 2060.0, 494.0) (963.5, 2060.0, 494.0)",threads of the bought part
+5,screw on,bed,J135,4 x M5x16,4.8,from below,"(1047.5, 2085.5, 470.0) (1086.5, 2124.5, 470.0) (1047.5, 2124.5, 470.0) (1086.5, 2085.5, 470.0)",
+6,screw on,J137,carriage of Z servo,"3 x M3x10, 1 x M3x12",1.0,from the back (towards -y),"(950.5, 2101.0, 551.0) (965.5, 2101.0, 551.0) (950.5, 2101.0, 567.0) (965.5, 2101.0, 567.0)",threads of the bought part
+7,screw on,J133,truck,2 x M3x12,1.0,from the left (towards +x),"(966.0, 2043.9, 497.9) (966.0, 2075.9, 504.9)",
+8,screw on,rack of linear motor,truck with J134,2 x M4x16,2.4,from the right (towards -x),"(1034.0, 2043.0, 504.0) (1034.0, 2092.0, 504.0)",
+9,screw on,rail of linear motor,bed with J136,4 x M5x20,4.8,from above,"(950.5, 2041.05, 470.0) (961.5, 2168.05, 470.0) (950.5, 2168.05, 470.0) (961.5, 2041.05, 470.0)",
+10,screw on,J137,beam,"1 x M5x20, 1 x M5x12",4.8,from the left (towards +x),"(962.0, 2117.5, 584.5) (962.0, 2134.5, 590.5)",
+11,screw on,J138,truck,2 x M5x16,4.8,from the back (towards -y),"(982.35, 2103.0, 499.5) (1021.35, 2103.0, 503.5)",
+12,screw on,J139,rail of Z servo,"2 x M4x16, 2 x M4x12",2.4,from the front (towards +y),"(952.0, 2083.0, 528.0) (964.0, 2083.0, 565.0) (952.0, 2083.0, 565.0) (964.0, 2083.0, 528.0)",
+13,screws of the machine parts,Sole plate,bed,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,sole body 1,bed,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,beam,lift carriage,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,bed,kit ledge110,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,bed,kit ledge-140,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,magnetic holder-25,beam,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,sole body 1,end stop,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,magnetic holder25,beam,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,sole body 1,datum-180,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,sole body 1,datum60,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,sole body 1,datum-60,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,sole body 1,datum180,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,servo guide-120,jaw-120,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,servo guide120,jaw120,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,end guide,end ram,,,,,see joints.csv and screws.csv

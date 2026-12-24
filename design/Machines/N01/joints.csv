@@ -1,0 +1,111 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N01-B001-B008,035,038,B001,B008,Sole plate,Land 39 keeper toe11,screw,M4x12,2,counterbore,,2.8,2371,47.709,338.5,2.1,
+N01-B001-B009,035,039,B001,B009,Sole plate,Land 39 keeper toe11,screw,M4x12,2,counterbore,,2.8,2371,33.639,268.2,2.65,
+N01-B001-B006,035,036,B001,B006,Sole plate,Land 34 keeper toe-11,screw,M4x12,2,counterbore,,2.8,2371,22.954,214.8,3.31,
+N01-B001-B007,035,037,B001,B007,Sole plate,Land 34 keeper toe-11,screw,M4x12,2,counterbore,,2.8,2371,19.449,197.2,3.61,
+N01-E005,040,005,1a,15,truck body 1,mast-1,screw,M6x30,4,counterbore,2x6,9.5,5427,1170.527,5952.6,2.9,
+N01-E007,040,007,1b,41,truck body 2,mast1,screw,M6x30,4,counterbore,2x6,9.5,5427,761.323,3906.6,4.42,
+N01-E016,011,012,5,26,crosshead,linear motor-1,screw,M6x16,6,vendor flange,,9.5,5427,245.865,1329.3,3.67,
+N01-L5-18,011,015,5,18,crosshead,jaw drive-1,screw,M5x16,3,vendor flange,,5.5,3834,100.203,526.0,3.28,
+N01-E013,015,033,18,17,jaw drive-1,guided catch-1,contact land,,0,,,,,83.882,444.4,,
+N01-E002,040,002,1b,12,truck body 2,rail shoe1-1,plain slide,,0,,,,,82.459,512.3,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-E001,040,001,1a,9,truck body 1,rail shoe-1-1,plain slide,,0,,,,,80.877,504.4,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-E004,040,004,1b,36,truck body 2,rail shoe11,plain slide,,0,,,,,79.25,496.3,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-E038,020,023,39,8,keeper toe11,kept foot,screw,M3x10,7,counterbore,,1.2,1358,74.937,399.7,3.57,
+N01-E003,040,003,1a,31,truck body 1,rail shoe-11,plain slide,,0,,,,,74.741,473.7,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-E017,011,013,5,52,crosshead,linear motor1,screw,M4x10,6,vendor flange,,2.8,2371,13.587,167.9,12.7,
+N01-L5-44,011,016,5,44,crosshead,jaw drive1,screw,M4x10,3,vendor flange,,2.8,2371,12.34,86.7,12.3,
+N01-E048,016,034,44,43,jaw drive1,guided catch1,screw,M4x10,1,vendor flange,,2.8,2371,9.301,71.5,4.97,
+N01-E039,023,032,8,7,kept foot,deck,screw,M4x10,4,counterbore,,2.8,2371,7.172,135.9,10.47,
+N01-E046,019,023,34,8,keeper toe-11,kept foot,screw,M3x10,2,counterbore,,1.2,1358,2.973,39.9,10.22,
+N01-E011,040,010,1c,2,truck body 3,travel servo,plain slide,,0,,,,,2.649,113.2,9,its holes are not published: mark them from the delivered part
+N01-E043,028,032,37,7,locator cheek11,deck,screw,M4x10,2,counterbore,,2.8,2371,0.413,110.0,6.47,
+N01-E041,025,032,13,7,locator cheek1-1,deck,screw,M4x10,2,counterbore,,2.8,2371,0.413,110.0,6.47,
+N01-E042,026,032,32,7,locator cheek-11,deck,screw,M4x10,2,counterbore,,2.8,2371,0.412,110.0,6.47,
+N01-E040,024,032,10,7,locator cheek-1-1,deck,screw,M4x10,2,counterbore,,2.8,2371,0.412,110.0,6.47,
+N01-E044,023,027,8,33,kept foot,keeper lip-11,screw,M4x10,2,counterbore,,2.8,2371,0.357,35.0,20.32,
+N01-E045,023,029,8,38,kept foot,keeper lip11,screw,M4x10,2,counterbore,,2.8,2371,0.355,35.0,20.32,
+N01-L33-7,027,032,33,7,keeper lip-11,deck,screw,M3x8,2,counterbore,,1.2,1358,0.29,35.0,11.64,
+N01-L38-7,029,032,38,7,keeper lip11,deck,screw,M3x8,2,counterbore,,1.2,1358,0.228,35.0,11.64,
+N01-E021,041,021,29c,30,blade-1 body 3,transfer belt-1,plain slide,,0,,,,,0.204,10.0,9,"joint of transfer belt-1, drawn in Units/"
+N01-E027,042,022,55c,56,blade1 body 3,transfer belt1,plain slide,,0,,,,,0.181,10.0,9,"joint of transfer belt1, drawn in Units/"
+N01-L29-27,041,017,29a,27,blade-1 body 1,load shoe-1,screw,M3x16,2,counterbore,,1.2,1358,0.0,110.0,3.7,
+N01-L55-53,042,018,55a,53,blade1 body 1,load shoe1,screw,M3x16,2,counterbore,,1.2,1358,0.0,110.0,3.7,
+N01-A1-Rail_bar_1,043,045,A1,A17,Floor rail 1,Rail bar 1,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A2-Rail_bar_2,044,046,A2,A18,Floor rail 2,Rail bar 2,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A17-Sole_plate,045,035,A17,B001,Rail bar 1,Sole plate,screw,M4x12,4,counterbore,,2.8,2371,0.0,110.0,12.93,
+N01-A18-Sole_plate,046,035,A18,B001,Rail bar 2,Sole plate,screw,M4x12,4,counterbore,,2.8,2371,0.0,110.0,12.93,
+N01-A3-Sole_plate,047,035,A3,B001,Travel rack,Sole plate,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A4-truck_body_1,048,040,A4,1a,Stop lug,truck body 1,screw,M4x16,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A20-fork_drive,049,014,A20,6,Fork drive plate,fork drive,plain slide,,0,,,,,0.0,110.0,9,"joint of fork drive, drawn in Units/"
+N01-A22-mast-1,089,005,A22c,15,Head beam body 3,mast-1,screw,M4x16,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A22-mast1,089,007,A22bc,41,Head beam body 2 body 3,mast1,screw,M4x16,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A35-Head_beam,089,050,A22ba,A35,Head beam body 2 body 1,Gearbox pad,screw,M4x12,2,countersunk,,2.8,2371,0.0,35.0,20.32,
+N01-A36-Gearbox_pad,051,050,A36,A35,Lift worm gearbox,Gearbox pad,plain slide,,0,,,,,0.0,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A37-Lift_worm_gearbox,052,051,A37,A36,Lift motor adapter,Lift worm gearbox,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A37-braked_servo,052,009,A37,4,Lift motor adapter,braked servo,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A21-Bearing_cheek-1_inner,053,055,A21,A39,Second lift brake,Bearing cheek-1 inner,plain slide,,0,,,,,0.0,110.0,9,its holes are not published: mark them from the delivered part
+N01-A38-Head_beam,089,054,A22a,A38,Head beam body 1,Bearing cheek-1 outer,screw,M4x20,1,counterbore,,2.8,2371,0.0,35.0,10.16,
+N01-A39-Head_beam,089,055,A22ba,A39,Head beam body 2 body 1,Bearing cheek-1 inner,screw,M4x20,1,counterbore,,2.8,2371,0.0,110.0,3.23,
+N01-A44-truck_body_1,057,040,A44,1a,Idler cheek-1 outer,truck body 1,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A45-truck_body_1,058,040,A45,1a,Idler cheek-1 inner,truck body 1,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A46-mast-1,059,005,A46,15,Mast rail-1,mast-1,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A47-guided_catch-1,059,033,A47,17,Lift carriages-1,guided catch-1,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A49-crosshead,061,011,A49,5,Clamp packer-1,crosshead,screw,M4x55,4,counterbore,,2.8,2199,0.0,35.0,37.7,
+N01-A49-Belt_clamp-1,061,060,A49,A48,Clamp packer-1,Belt clamp-1,screw,M4x16,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A50-Head_beam,089,062,A22bb,A50,Head beam body 2 body 2,Bearing cheek1 outer,screw,M4x20,1,counterbore,,2.8,2371,0.0,35.0,10.16,
+N01-A51-Head_beam,089,063,A22ba,A51,Head beam body 2 body 1,Bearing cheek1 inner,screw,M4x20,1,counterbore,,2.8,2371,0.0,110.0,3.23,
+N01-A56-truck_body_2,065,040,A56,1b,Idler cheek1 outer,truck body 2,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A57-truck_body_2,066,040,A57,1b,Idler cheek1 inner,truck body 2,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A58-mast1,067,007,A58,41,Mast rail1,mast1,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A59-guided_catch1,067,034,A59,43,Lift carriages1,guided catch1,plain slide,,0,,,,,0.0,110.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A61-crosshead,069,011,A61,5,Clamp packer1,crosshead,screw,M4x55,4,counterbore,,2.8,2199,0.0,35.0,37.7,
+N01-A61-Belt_clamp1,069,068,A61,A60,Clamp packer1,Belt clamp1,screw,M4x16,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A23-crosshead,070,011,A23,5,Jaw rail-1,crosshead,plain slide,,0,,,,,0.0,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A29-Jaw_carriage-1,071,070,A29,A24,Jaw arm foot-1,Jaw carriage-1,plain slide,,0,,,,,0.0,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A30-Jaw_arm_foot-1,072,071,A30,A29,Jaw arm-1,Jaw arm foot-1,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A27-crosshead,073,011,A27,5,Jaw rail1,crosshead,plain slide,,0,,,,,0.0,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A33-Jaw_carriage1,074,073,A33,A28,Jaw arm foot1,Jaw carriage1,plain slide,,0,,,,,0.0,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N01-A34-Jaw_arm_foot1,075,074,A34,A33,Jaw arm1,Jaw arm foot1,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N01-A5-Sole_plate,076,035,A5,B001,Travel stop 1,Sole plate,screw,M4x10,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A6-Sole_plate,077,035,A6,B001,Travel stop 2,Sole plate,screw,M4x10,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A7-Sole_plate,078,035,A7,B001,Floor packer 1,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A8-Sole_plate,079,035,A8,B001,Floor packer 2,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A9-Sole_plate,080,035,A9,B001,Floor packer 3,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A10-Sole_plate,081,035,A10,B001,Floor packer 4,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A11-Sole_plate,082,035,A11,B001,Floor packer 5,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A12-Sole_plate,083,035,A12,B001,Floor packer 6,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A13-Sole_plate,084,035,A13,B001,Floor packer 7,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A14-Sole_plate,085,035,A14,B001,Floor packer 8,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A15-Sole_plate,086,035,A15,B001,Floor packer 9,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-A16-Sole_plate,087,035,A16,B001,Floor packer 10,Sole plate,screw,M4x12,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-W1-guided_catch1,088,034,W1,43,Part eye,guided catch1,screw,M4x10,2,vendor flange,,2.8,2371,0.0,10.0,71.12,
+N01-LA40-A38,056,054,A40,A38,Line shaft-1,Bearing cheek-1 outer,ball bearing,,0,,,,,2.0,110.0,5,6002-2RS
+N01-LA40-A39,056,055,A40,A39,Line shaft-1,Bearing cheek-1 inner,ball bearing,,0,,,,,2.0,110.0,5,6002-2RS
+N01-L5-17,011,033,5,17,crosshead,guided catch-1,screw,M4x50,3,counterbore,,2.8,2371,0.0,110.0,9.7,
+N01-LA52-A50,064,062,A52,A50,Line shaft1,Bearing cheek1 outer,ball bearing,,0,,,,,2.0,110.0,5,6002-2RS
+N01-LA52-A51,064,063,A52,A51,Line shaft1,Bearing cheek1 inner,ball bearing,,0,,,,,2.0,110.0,5,6002-2RS
+N01-L5-43,011,034,5,43,crosshead,guided catch1,screw,M4x50,1,counterbore,,2.8,2371,0.0,110.0,3.23,
+N01-L2-1a,010,040,2,1a,travel servo,truck body 1,plain slide,,0,,,,,0.0,110.0,9,its holes are not published: mark them from the delivered part
+N01-LA20-27,049,017,A20,27,Fork drive plate,load shoe-1,screw,M4x20,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-LA20-53,049,018,A20,53,Fork drive plate,load shoe1,screw,M4x20,2,counterbore,,2.8,2371,0.0,110.0,6.47,
+N01-L19-A30,030,072,19,A30,grip-1,Jaw arm-1,bond,,0,,,,,0.0,10.0,48.0,
+N01-L45-A34,031,075,45,A34,grip1,Jaw arm1,bond,,0,,,,,0.0,10.0,48.0,
+N01-E018,012,017,26,27,linear motor-1,load shoe-1,screw,M4x16,4,counterbore,,2.8,1759,9.22,146.1,7.23,
+N01-E024,013,018,52,53,linear motor1,load shoe1,screw,M4x16,4,counterbore,,2.8,1759,9.232,146.2,7.22,
+N01-LA40-A41,056,006,A40,A41,Line shaft-1,Lift pulley-1,screw,M3x8,2,vendor flange,,1.2,1358,0.0,35.0,11.64,
+N01-LA43-A44,006,057,A43,A44,Idler pulley-1,Idler cheek-1 outer,contact land,,0,,,,,0.0,35.0,,
+N01-LA52-A53,064,008,A52,A53,Line shaft1,Lift pulley1,screw,M3x8,2,vendor flange,,1.2,1358,0.0,35.0,11.64,
+N01-LA55-A56,008,065,A55,A56,Idler pulley1,Idler cheek1 outer,contact land,,0,,,,,0.0,35.0,,
+N01-LA21-A40,053,056,A21,A40,Second lift brake,Line shaft-1,contact land,,0,,,,,0.0,110.0,,
+N01-LA29-18,071,015,A29,18,Jaw arm foot-1,jaw drive-1,screw,M2.5x8,2,vendor flange,,0.7,915,0.0,35.0,7.85,
+N01-LA33-44,074,016,A33,44,Jaw arm foot1,jaw drive1,screw,M2.5x8,2,vendor flange,,0.7,915,0.0,35.0,7.85,
+free-0,038,020,B008,39,Land 39 keeper toe11,keeper toe11,work rests here,,,,,,,,,,
+free-1,039,020,B009,39,Land 39 keeper toe11,keeper toe11,work rests here,,,,,,,,,,
+free-2,038,023,B008,8,Land 39 keeper toe11,kept foot,work rests here,,,,,,,,,,
+free-3,039,023,B009,8,Land 39 keeper toe11,kept foot,work rests here,,,,,,,,,,
+free-4,036,023,B006,8,Land 34 keeper toe-11,kept foot,work rests here,,,,,,,,,,
+free-5,037,023,B007,8,Land 34 keeper toe-11,kept foot,work rests here,,,,,,,,,,
+free-6,036,019,B006,34,Land 34 keeper toe-11,keeper toe-11,work rests here,,,,,,,,,,
+free-7,037,019,B007,34,Land 34 keeper toe-11,keeper toe-11,work rests here,,,,,,,,,,
+free-8,012,020,26,39,linear motor-1,keeper toe11,work rests here,,,,,,,,,,

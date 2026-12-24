@@ -1,0 +1,14 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,N10/X1 force gripper,45,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,0.99,12,0.25,0.32
+W002,N10/Y3a servo rail-1,9,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-21.2,motor cable,2,,5.0,48,2.5,
+W003,N10/Y3b servo rail1,46,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-21.3,motor cable,2,,5.0,48,2.5,
+W004,N10/Y4 servo rail0,25,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-21.4,motor cable,2,,5.0,48,2.5,
+W005,N10/Z5 nest lift,28,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-22.1,motor cable,2,,5.0,48,2.5,
+W006,N10/Z6a guided lift-1,12,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-22.2,motor cable,2,,5.0,48,2.5,
+W007,N10/Z6b guided lift1,49,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-22.3,motor cable,2,,5.0,48,2.5,
+W008,N10/Z7a braked shoe cylinder,4,"setpoint, position, 12 V, 0 V",AO8,2,2,shielded signal,5,0.25,0.86,12,0.25,0.28
+W009,N10/Z7b braked shoe cylinder,4,"setpoint, position, 12 V, 0 V",AO8,2,3,shielded signal,5,0.25,0.86,12,0.25,0.28
+W010,latching magnet-1,21,"electropermanent magnet, pulsed on and off, holds without power",RL8,4,1,power,5,0.75,1.14,24,0.5,0.12
+W011,latching magnet1,58,"electropermanent magnet, pulsed on and off, holds without power",RL8,4,3,power,5,0.75,1.14,24,0.5,0.12
+W012,vision IR,7,"transmitter, 4 to 20 mA",AI8,3,4,shielded signal,4,0.25,0.88,24,0.05,0.03
+W013,Part eye,W1,"sensor or switch, 24 V PNP, three wires",RL8,4,11,signal,3,0.25,0.62,24,0.02,0.01

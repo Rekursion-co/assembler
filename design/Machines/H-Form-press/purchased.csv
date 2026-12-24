@@ -1,0 +1,13 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+008,Datum probe,switch,"sensor or switch, 24 V PNP, three wires",14x30x3,10.0,D2MQ-1,Omron,,inside the space,Only 3 mm thick here. Pressed by the sheet edge
+011,Brake servo,axis H-Form-press/R4,"CS-57S, 20:1 gearbox",60x110x60,110.0,23HS30-5004-ME1K,Leadshine or StepperOnline,,,
+014,Thickness laser,analog,"transmitter, 4 to 20 mA",15x20x19,10.0,HG-C1030-P,Panasonic,Edmund Optics 54015,"beside the item, looks from 30 mm through a mirror",Resolves 2.5 micrometres. Repeatability to be tried on the first one. Looks at Web; slotted holes give 8 mm of adjustment. Mirror at 995.5 2345.0 591.0
+015,Cup-80_-56,mechanical,no wiring,24x24x42,35.0,10.01.06.00089,Schmalz,,"reaches 0 mm lower, clear",
+016,Cup-80_32,mechanical,no wiring,24x24x42,35.0,10.01.06.00089,Schmalz,,"reaches 0 mm lower, clear",
+017,Cup-35_-56,mechanical,no wiring,24x24x42,35.0,10.01.06.00089,Schmalz,,"reaches 0 mm lower, clear",
+018,Cup-35_32,mechanical,no wiring,24x24x42,35.0,10.01.06.00089,Schmalz,,"reaches 0 mm lower, clear",
+021,Load cell,analog,"transmitter, 4 to 20 mA",38x122x10,39.6,FX293X-100A-0200-L,TE Connectivity,,inside the space,
+022,Servo track,axis H-Form-press/Y1,"CS-42, ball screw 10 mm lead",45x550x35,596.6,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+025,Angle camera,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",30x50x40,10.0,IMX335-USB,Waveshare,,"beside the item, looks from 62 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at Lip; slotted holes give 8 mm of adjustment"
+034,Z drive,axis H-Form-press/Z3,"Actuonix L12-30-100-12-I, built-in screw",55x40x45,35.0,Actuonix L12-30-100-12-I,Actuonix,,,
+036,Brake cylinder,axis H-Form-press/Z2,"CS-57, ball screw 2 mm lead, 8 mm screw",44x88x85,110.0,"57 mm closed-loop step motor 2 Nm, 1000 lines, 8 mm shaft",Leadshine or StepperOnline,,,

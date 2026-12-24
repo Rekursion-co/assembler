@@ -1,0 +1,64 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+A-Regrip-cradle-B001-1,032,001,B001,1,Sole plate,Bed,screw,M5x12,12,counterbore,,5.5,3834,39.582,552.2,12.5,
+A-Regrip-cradle-B001-B006,032,037,B001,B006,Sole plate,Land 19 Raised seat,screw,M5x25,4,counterbore,,5.5,3834,20.1,454.8,5.06,
+A-Regrip-cradle-B006-19,037,006,B006,19,Land 19 Raised seat,Raised seat,screw,M4x20,4,counterbore,,2.8,988,18.37,180.4,3.28,
+A-Regrip-cradle-B001-B004,032,035,B001,B004,Sole plate,Land 31 Dock screwnest1,screw,M5x25,2,counterbore,,5.5,3834,7.817,393.4,2.92,
+A-Regrip-cradle-B002-21,033,002,B002,21,Land 21 Dock screwnest-1,Dock screwnest-1,screw,M4x10,2,vendor flange,,2.8,2371,6.809,122.6,5.8,
+A-Regrip-cradle-B001-B005,032,036,B001,B005,Sole plate,Land 31 Dock screwnest1,screw,M5x25,2,counterbore,,5.5,3834,6.437,386.5,2.98,
+A-Regrip-cradle-B004-31,035,003,B004,31,Land 31 Dock screwnest1,Dock screwnest1,screw,M4x10,2,vendor flange,,2.8,2371,6.365,120.4,5.91,
+A-Regrip-cradle-B001-B002,032,033,B001,B002,Sole plate,Land 21 Dock screwnest-1,screw,M5x25,2,counterbore,,5.5,3834,4.717,377.9,3.04,
+A-Regrip-cradle-B003-21,034,002,B003,21,Land 21 Dock screwnest-1,Dock screwnest-1,screw,M4x10,2,vendor flange,,2.8,2371,3.828,107.7,6.6,
+A-Regrip-cradle-B005-31,036,003,B005,31,Land 31 Dock screwnest1,Dock screwnest1,screw,M4x10,2,vendor flange,,2.8,2371,3.447,105.8,6.72,
+A-Regrip-cradle-B001-B003,032,034,B001,B003,Sole plate,Land 21 Dock screwnest-1,screw,M5x25,2,counterbore,,5.5,3834,3.147,370.1,3.11,
+A-Regrip-cradle-E010,028,031,12,11,Boom,Bridge,screw,M5x20,4,counterbore,,5.5,3834,52.098,614.8,3.74,
+A-Regrip-cradle-E009,026,031,5,11,Block-190,Bridge,screw,M5x16,4,counterbore,,5.5,3834,48.718,597.9,3.85,
+A-Regrip-cradle-E004,001,024,3,4,Post-190_210,Runner-190,plain slide,,0,,,,,20.348,456.1,9,"joint of Runner-190, drawn in Units/"
+A-Regrip-cradle-E016,020,022,16,15,Quarter stop rotary drive,Index arm,plain slide,,0,,,,,17.313,440.9,9,"joint of Quarter stop rotary drive, drawn in Units/"
+A-Regrip-cradle-E003,001,024,2,4,Post-190_-260,Runner-190,plain slide,,0,,,,,17.187,440.3,9,"joint of Runner-190, drawn in Units/"
+A-Regrip-cradle-E011,023,028,13,12,Z braked screw,Boom,screw,M5x16,2,vendor flange,,5.5,3834,16.558,437.1,2.63,
+A-Regrip-cradle-E015,021,022,14,15,Lift saddle,Index arm,screw,M5x20,2,counterbore,,5.5,3834,11.675,412.7,2.79,
+A-Regrip-cradle-E012,027,031,9,11,Block160,Bridge,screw,M5x16,2,counterbore,,5.5,3834,3.71,372.9,3.08,
+A-Regrip-cradle-E006,001,025,7,8,Post160_210,Runner160,screw,M5x16,2,vendor flange,,5.5,3834,3.093,369.8,3.11,
+A-Regrip-cradle-E005,001,025,6,8,Post160_-260,Runner160,screw,M5x16,2,vendor flange,,5.5,3834,2.835,368.5,3.12,
+A-Regrip-cradle-E008,025,030,8,10,Runner160,Y belt servo,screw,M4x8,2,vendor flange,,2.8,1759,0.214,98.6,5.35,
+A-Regrip-cradle-E030,009,014,22,23,nest-1-1,nest-1 lip-1,screw,M4x10,1,countersunk,,2.8,2371,0.176,98.6,3.61,
+A-Regrip-cradle-E013,028,029,12,41,Boom,Profile camera,screw,M4x10,2,vendor flange,,2.8,2371,0.171,10.0,71.12,
+A-Regrip-cradle-E034,011,016,32,33,nest1-1,nest1 lip-1,screw,M4x10,1,countersunk,,2.8,2371,0.103,98.6,3.61,
+A-Regrip-cradle-E032,010,015,24,25,nest-11,nest-1 lip1,screw,M4x10,1,countersunk,,2.8,2371,0.086,98.6,3.61,
+A-Regrip-cradle-E036,012,017,34,35,nest11,nest1 lip1,screw,M4x10,1,countersunk,,2.8,2371,0.074,98.6,3.61,
+A-Regrip-cradle-E040,003,008,31,36,Dock screwnest1,nest1 sense,screw,M4x8,2,vendor flange,,2.8,1759,0.006,98.6,5.35,
+A-Regrip-cradle-E038,002,007,21,26,Dock screwnest-1,nest-1 sense,screw,M4x8,2,vendor flange,,2.8,1759,0.006,98.6,5.35,
+A-Regrip-cradle-A2-Hook_beam,039,038,A2,A1,Hook rail,Hook beam,plain slide,,0,,,,,0.0,98.6,9,"screws in the pattern of the maker, feeds.bolted()"
+A-Regrip-cradle-A3-hook-1,039,004,A3,27,Hook carriage-1,hook-1,plain slide,,0,,,,,0.0,98.6,9,"screws in the pattern of the maker, feeds.bolted()"
+A-Regrip-cradle-A4-hook1,039,005,A4,37,Hook carriage1,hook1,plain slide,,0,,,,,0.0,98.6,9,"screws in the pattern of the maker, feeds.bolted()"
+A-Regrip-cradle-A5-Hook_beam,040,038,A5,A1,Hook actuator-1,Hook beam,screw,M4x10,2,vendor flange,,2.8,2371,0.0,98.6,7.21,
+A-Regrip-cradle-A6-Hook_beam,041,038,A6,A1,Hook actuator1,Hook beam,screw,M4x25,2,countersunk,,2.8,2199,0.0,98.6,6.69,
+A-Regrip-cradle-A7-hook-1,042,004,A7,27,Hook tab-1,hook-1,bond,,0,,,,,0.0,98.6,9.1,
+A-Regrip-cradle-A8-hook1,043,005,A8,37,Hook tab1,hook1,bond,,0,,,,,0.0,98.6,9.1,
+A-Regrip-cradle-A9-Hook_beam,044,038,A9,A1,Probe arm-1,Hook beam,screw,M2.5x12,1,counterbore,,0.7,915,0.0,10.0,13.73,
+A-Regrip-cradle-A9-hook-1_probe,044,018,A9,30,Probe arm-1,hook-1 probe,screw,M4x10,1,vendor flange,,2.8,2371,0.0,10.0,35.56,
+A-Regrip-cradle-A10-Hook_beam,045,038,A10,A1,Probe arm1,Hook beam,screw,M2.5x12,1,counterbore,,0.7,915,0.0,10.0,13.73,
+A-Regrip-cradle-A10-hook1_probe,045,019,A10,40,Probe arm1,hook1 probe,screw,M4x10,1,vendor flange,,2.8,2371,0.0,10.0,35.56,
+A-Regrip-cradle-L24-21,010,002,24,21,nest-11,Dock screwnest-1,screw,M4x8,1,vendor flange,,2.8,2371,0.0,98.6,3.61,
+A-Regrip-cradle-L34-31,012,003,34,31,nest11,Dock screwnest1,screw,M4x8,1,vendor flange,,2.8,2371,0.0,98.6,3.61,
+A-Regrip-cradle-E007,024,026,4,5,Runner-190,Block-190,plain slide,,0,,,,,46.993,589.3,9,"joint of Runner-190, drawn in Units/"
+A-Regrip-cradle-E014,023,021,13,14,Z braked screw,Lift saddle,screw,M5x20,2,counterbore,,5.5,3834,9.386,401.3,2.87,
+A-Regrip-cradle-E037,009,002,22,21,nest-1-1,Dock screwnest-1,screw,M4x8,1,vendor flange,,2.8,2371,4.513,111.1,3.2,
+A-Regrip-cradle-E039,011,003,32,31,nest1-1,Dock screwnest1,screw,M4x8,1,vendor flange,,2.8,2371,5.09,114.0,3.12,
+A-Regrip-cradle-LA1-16,038,020,A1,16,Hook beam,Quarter stop rotary drive,plain slide,,0,,,,,0.0,98.6,9,"joint of Quarter stop rotary drive, drawn in Units/"
+A-Regrip-cradle-LA7-A5,042,040,A7,A5,Hook tab-1,Hook actuator-1,screw,M4x30,1,counterbore,,2.8,1891,0.0,98.6,2.88,
+A-Regrip-cradle-LA8-A6,043,041,A8,A6,Hook tab1,Hook actuator1,screw,M5x35,1,vendor flange,,5.5,3834,0.0,98.6,5.83,
+A-Regrip-cradle-E001,001,001,1,2,Bed,Post-190_-260,one piece,,0,,,,,40.607,557.4,99,
+A-Regrip-cradle-L1-3,001,001,1,3,Bed,Post-190_210,one piece,,0,,,,,27.094,489.8,99,
+A-Regrip-cradle-L1-7,001,001,1,7,Bed,Post160_210,one piece,,0,,,,,6.665,387.7,99,
+A-Regrip-cradle-E002,001,001,1,6,Bed,Post160_-260,one piece,,0,,,,,6.344,386.0,99,
+A-Regrip-cradle-E022,004,004,29,27,hook-1 cap,hook-1,plain slide,,0,,,,,0.161,98.6,9,"screws in the pattern of the maker, feeds.bolted()"
+A-Regrip-cradle-E026,005,005,38,37,hook1 toe,hook1,plain slide,,0,,,,,0.161,98.6,9,"screws in the pattern of the maker, feeds.bolted()"
+A-Regrip-cradle-E025,005,005,39,37,hook1 cap,hook1,plain slide,,0,,,,,0.161,98.6,9,"screws in the pattern of the maker, feeds.bolted()"
+A-Regrip-cradle-E023,004,004,28,27,hook-1 toe,hook-1,plain slide,,0,,,,,0.161,98.6,9,"screws in the pattern of the maker, feeds.bolted()"
+free-0,004,013,27,20,hook-1,Keyed square pallet,work rests here,,,,,,,,,,
+free-1,013,006,20,19,Keyed square pallet,Raised seat,work rests here,,,,,,,,,,
+free-2,013,009,20,22,Keyed square pallet,nest-1-1,work rests here,,,,,,,,,,
+free-3,013,010,20,24,Keyed square pallet,nest-11,work rests here,,,,,,,,,,
+free-4,013,011,20,32,Keyed square pallet,nest1-1,work rests here,,,,,,,,,,
+free-5,013,012,20,34,Keyed square pallet,nest11,work rests here,,,,,,,,,,

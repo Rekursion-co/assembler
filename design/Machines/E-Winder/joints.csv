@@ -1,0 +1,34 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+E-Winder-B001-1,031,001,B001,1,Sole plate,Bed,screw,M5x12,16,counterbore,,5.5,3834,80.149,500.7,18.38,
+E-Winder-E009,001,010,1,20,Bed,Payoff brake,plain slide,,0,,,,,22.625,213.1,9,"joint of Payoff brake, drawn in Units/"
+E-Winder-E001,001,002,1,2,Bed,Riser-56,screw,M4x20,2,counterbore,,2.8,2371,15.929,179.6,3.96,
+E-Winder-E004,002,005,2,3,Riser-56,Way-56,screw,M4x20,5,counterbore,,2.8,2371,11.76,158.8,11.2,
+E-Winder-E003,001,004,1,6,Bed,Linear motor,screw,M4x10,10,vendor flange,,2.8,2371,10.785,153.9,23.1,
+E-Winder-E021,001,030,1,22,Bed,Column,screw,M5x120,2,counterbore,,5.5,3834,10.042,150.2,7.66,
+E-Winder-E002,001,003,1,4,Bed,Riser36,screw,M4x20,2,counterbore,,2.8,2371,8.99,144.9,4.91,
+E-Winder-E005,003,006,4,5,Riser36,Way36,screw,M4x20,5,counterbore,,2.8,2371,3.194,116.0,15.33,
+E-Winder-E025,013,027,26,24,Capstan drive,Slide,plain slide,,0,,,,,3.139,15.7,9,"joint of Capstan drive, drawn in Units/"
+E-Winder-E022,028,030,23,22,Servo Z rail,Column,screw,M4x16,2,counterbore,,2.8,1759,1.578,35.0,15.08,
+E-Winder-E018,018,025,14,15,Lower cheek,Sleeve,screw,M4x16,4,countersunk,,2.8,503,1.257,35.0,36.57,
+E-Winder-E010,008,011,9,10,Cassette,Servo bearing pair,plain slide,,0,,,,,1.2,110.0,9,"joint of Servo bearing pair, drawn in Units/"
+E-Winder-E026,013,014,26,29,Capstan drive,Nozzle bracket,plain slide,,0,,,,,0.947,35.0,9,"joint of Capstan drive, drawn in Units/"
+E-Winder-E013,012,016,12,13,Arbor,Key chuck,plain slide,,0,,,,,0.889,35.0,9,"joint of Arbor, drawn in Units/"
+E-Winder-E019,025,026,15,16,Sleeve,Cap,screw,M4x12,4,countersunk,,2.8,880,0.323,35.0,36.57,
+E-Winder-E014,016,018,13,14,Key chuck,Lower cheek,screw,M4x8,2,countersunk,,2.8,988,0.295,35.0,18.29,
+E-Winder-E024,024,027,25,24,Load eye,Slide,screw,M4x10,1,vendor flange,,2.8,2371,0.056,10.0,35.56,
+E-Winder-E028,014,019,29,30,Nozzle bracket,Ceramic tube,bond,,0,,,,,0.017,10.0,46.8,
+E-Winder-E027,014,023,29,31,Nozzle bracket,Shear body,screw,M4x10,2,vendor flange,,2.8,2371,0.017,35.0,20.32,
+E-Winder-E008,007,009,7,8,Tow shoe,Coupler,plain slide,,0,,,,,0.011,35.0,9,"joint of Coupler, drawn in Units/"
+E-Winder-L30-31,019,023,30,31,Ceramic tube,Shear body,bond,,0,,,,,0.001,10.0,46.0,
+E-Winder-L17-14,017,018,17,14,Clip actuator,Lower cheek,bond,,0,,,,,0.0,35.0,11.0,
+E-Winder-E006,004,007,6,7,Linear motor,Tow shoe,screw,M4x12,4,counterbore,,2.8,1891,4.338,121.7,9.32,
+E-Winder-E007,005,008,3,9,Way-56,Cassette,plain slide,,0,,,,,8.986,144.9,33.1,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+E-Winder-E012,011,012,10,12,Servo bearing pair,Arbor,plain slide,,0,,,,,0.785,35.0,9,"joint of Servo bearing pair, drawn in Units/"
+E-Winder-E017,018,015,14,19,Lower cheek,Lead keeper,plain slide,,0,,,,,0.002,35.0,1.7,runs directly
+E-Winder-E023,028,027,23,24,Servo Z rail,Slide,screw,M4x16,4,counterbore,,2.8,1759,1.712,10.0,105.56,
+E-Winder-E029,013,021,26,27,Capstan drive,Feed roll,plain slide,,0,,,,,0.015,10.0,9,"joint of Capstan drive, drawn in Units/"
+E-Winder-E030,013,022,26,28,Capstan drive,Pinch roll,plain slide,,0,,,,,0.015,10.0,9,"joint of Capstan drive, drawn in Units/"
+E-Winder-E031,023,020,31,32,Shear body,Knife,plain slide,,0,,,,,0.001,35.0,1.7,runs directly
+E-Winder-E016,018,018,18,14,Clip anvil,Lower cheek,one piece,,0,,,,,0.002,35.0,99,
+free-0,015,017,19,17,Lead keeper,Clip actuator,moving contact,,,,,,,,,,
+free-1,010,029,20,21,Payoff brake,Copper reel,work rests here,,,,,,,,,,

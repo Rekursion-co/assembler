@@ -1,0 +1,127 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,S-Dry-exchange-B001-1,1,Mount,786.25,1956.25,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,786.25,2523.75,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,871.75,1956.25,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,871.75,2523.75,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,957.25,1956.25,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,957.25,2523.75,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,1042.75,1956.25,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,1042.75,2523.75,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,1128.25,1956.25,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,1128.25,2523.75,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,1213.75,1956.25,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-B001-1,1,Mount,1213.75,2523.75,466.0,z,-1,5.5,6.0,clearance,5,countersunk,10,3.1,0
+001,S-Dry-exchange-E001,1,Mount,875.0,1967.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,875.0,2045.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,875.0,2123.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,875.0,2201.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,875.0,2279.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,875.0,2357.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,875.0,2435.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,875.0,2513.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,1967.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,2045.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,2123.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,2201.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,2279.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,2357.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,2435.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E001,1,Mount,945.0,2513.0,460.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+003,S-Dry-exchange-BR009,3,Magnet carriage,885.0,2020.0,572.0,z,-1,5.5,10.0,clearance,5,,0.0,0.0,0
+003,S-Dry-exchange-BR010,3,Magnet carriage,915.0,2020.0,572.0,z,-1,5.5,10.0,clearance,5,,0.0,0.0,0
+003,S-Dry-exchange-BR011,3,Magnet carriage,885.0,2050.0,572.0,z,-1,5.5,10.0,clearance,5,,0.0,0.0,0
+003,S-Dry-exchange-BR012,3,Magnet carriage,915.0,2050.0,572.0,z,-1,5.5,10.0,clearance,5,,0.0,0.0,0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,1955.0,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,2036.429,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,2117.857,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,2199.286,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,2280.714,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,2362.143,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,2443.571,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-E003,8,Deck beam 75,990.0,2525.0,572.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,1955.0,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,2036.429,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,2117.857,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,2199.286,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,2280.714,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,2362.143,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,2443.571,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E003,12,Continuous slip sheet,990.0,2525.0,576.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E018,12,Continuous slip sheet,830.0,2153.0,572.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E018,12,Continuous slip sheet,830.0,2240.0,572.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,S-Dry-exchange-E018,12,Continuous slip sheet,830.0,2327.0,572.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+005,S-Dry-exchange-E007,31,Keeper,883.6,2011.1,576.0,z,1,2.4,4.0,clearance,2,counterbore,4.4,2.3,0
+005,S-Dry-exchange-E007,31,Keeper,936.4,2068.9,576.0,z,1,2.4,4.0,clearance,2,counterbore,4.4,2.3,0
+006,S-Dry-exchange-E007,32,Dedicated liner bottom,883.6,2011.1,580.0,z,1,1.6,4.0,tapped,2,,0,0,3.3
+006,S-Dry-exchange-E007,32,Dedicated liner bottom,936.4,2068.9,580.0,z,1,1.6,4.0,tapped,2,,0,0,3.3
+006,S-Dry-exchange-E010,32,Dedicated liner bottom,860.0,1997.0,580.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+006,S-Dry-exchange-E010,32,Dedicated liner bottom,860.0,2083.0,580.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+006,S-Dry-exchange-E010,32,Dedicated liner bottom,910.0,1997.0,580.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+006,S-Dry-exchange-E010,32,Dedicated liner bottom,910.0,2083.0,580.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+006,S-Dry-exchange-E010,32,Dedicated liner bottom,960.0,1997.0,580.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+006,S-Dry-exchange-E010,32,Dedicated liner bottom,960.0,2083.0,580.0,z,1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+011,S-Dry-exchange-E010,37,Sealed return,860.0,1997.0,584.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+011,S-Dry-exchange-E010,37,Sealed return,860.0,2083.0,584.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+011,S-Dry-exchange-E010,37,Sealed return,910.0,1997.0,584.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+011,S-Dry-exchange-E010,37,Sealed return,910.0,2083.0,584.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+011,S-Dry-exchange-E010,37,Sealed return,960.0,1997.0,584.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+011,S-Dry-exchange-E010,37,Sealed return,960.0,2083.0,584.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+017,S-Dry-exchange-E027,6,"Fence (-85, -92)",830.0,2153.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+017,S-Dry-exchange-E027,6,"Fence (-85, -92)",830.0,2240.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+017,S-Dry-exchange-E027,6,"Fence (-85, -92)",830.0,2327.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+017,S-Dry-exchange-E018,6,"Fence (-85, -92)",830.0,2153.0,576.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+017,S-Dry-exchange-E018,6,"Fence (-85, -92)",830.0,2240.0,576.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+017,S-Dry-exchange-E018,6,"Fence (-85, -92)",830.0,2327.0,576.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+019,S-Dry-exchange-E021,9,"Fence (75, -290)",985.0,2030.0,600.0,x,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+019,S-Dry-exchange-E021,9,"Fence (75, -290)",985.0,2050.0,624.0,x,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+020,S-Dry-exchange-L10-13,10,"Fence (75, -92)",990.0,2153.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+020,S-Dry-exchange-L10-13,10,"Fence (75, -92)",990.0,2240.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+020,S-Dry-exchange-L10-13,10,"Fence (75, -92)",990.0,2327.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+021,S-Dry-exchange-E024,11,"Fence (75, 108)",985.0,2430.0,600.0,x,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+021,S-Dry-exchange-E024,11,"Fence (75, 108)",985.0,2450.0,624.0,x,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+022,S-Dry-exchange-E030,16,entry shutter,872.0,2140.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+022,S-Dry-exchange-E030,16,entry shutter,948.0,2140.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+023,S-Dry-exchange-E035,24,exit shutter,872.0,2340.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+023,S-Dry-exchange-E035,24,exit shutter,948.0,2340.0,670.0,z,-1,3.3,9.0,tapped,4,,0,0,7.0
+024,S-Dry-exchange-E029,15,entry hanger,834.0,2140.0,675.0,z,-1,3.3,5.0,tapped,4,,0,0,4.0
+024,S-Dry-exchange-E029,15,entry hanger,910.0,2140.0,675.0,z,-1,3.3,5.0,tapped,4,,0,0,4.0
+024,S-Dry-exchange-E029,15,entry hanger,986.0,2140.0,675.0,z,-1,3.3,5.0,tapped,4,,0,0,4.0
+024,S-Dry-exchange-E030,15,entry hanger,872.0,2140.0,675.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+024,S-Dry-exchange-E030,15,entry hanger,948.0,2140.0,675.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E028,19,entry leg,1204.0,2140.0,675.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-BR003,19,entry leg,1210.0,2138.0,649.65,x,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,S-Dry-exchange-BR004,19,entry leg,1210.0,2142.0,663.65,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+025,S-Dry-exchange-E034,23,exit hanger,834.0,2340.0,675.0,z,-1,3.3,5.0,tapped,4,,0,0,4.0
+025,S-Dry-exchange-E034,23,exit hanger,910.0,2340.0,675.0,z,-1,3.3,5.0,tapped,4,,0,0,4.0
+025,S-Dry-exchange-E034,23,exit hanger,986.0,2340.0,675.0,z,-1,3.3,5.0,tapped,4,,0,0,4.0
+025,S-Dry-exchange-E035,23,exit hanger,872.0,2340.0,675.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,S-Dry-exchange-E035,23,exit hanger,948.0,2340.0,675.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+001,S-Dry-exchange-E033,27,exit leg,1204.0,2340.0,675.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Dry-exchange-BR007,27,exit leg,1210.0,2338.0,649.65,x,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,S-Dry-exchange-BR008,27,exit leg,1210.0,2342.0,663.65,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+026,S-Dry-exchange-E038,13,Lid bridge,879.0,2210.0,670.0,z,1,4.5,5.0,clearance,4,pan head,0,0.0,0
+026,S-Dry-exchange-E038,13,Lid bridge,941.0,2270.0,670.0,z,1,4.5,5.0,clearance,4,pan head,0,0.0,0
+026,S-Dry-exchange-E027,13,Lid bridge,830.0,2153.0,675.0,z,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+026,S-Dry-exchange-E027,13,Lid bridge,830.0,2240.0,675.0,z,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+026,S-Dry-exchange-E027,13,Lid bridge,830.0,2327.0,675.0,z,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+026,S-Dry-exchange-L10-13,13,Lid bridge,990.0,2153.0,675.0,z,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+026,S-Dry-exchange-L10-13,13,Lid bridge,990.0,2240.0,675.0,z,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+026,S-Dry-exchange-L10-13,13,Lid bridge,990.0,2327.0,675.0,z,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+001,S-Dry-exchange-E032,18,entry post,800.0,2140.0,652.5,x,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,S-Dry-exchange-BR001,18,entry post,802.9,2136.9,700.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+001,S-Dry-exchange-BR002,18,entry post,808.9,2142.9,700.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+001,S-Dry-exchange-E037,26,exit post,800.0,2340.0,652.5,x,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,S-Dry-exchange-BR005,26,exit post,802.9,2336.9,700.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+001,S-Dry-exchange-BR006,26,exit post,808.9,2342.9,700.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,786.25,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,786.25,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,871.75,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,871.75,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,957.25,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,957.25,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,1042.75,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,1042.75,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,1128.25,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,1128.25,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,1213.75,1956.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+030,S-Dry-exchange-B001-1,B001,Sole plate,1213.75,2523.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0

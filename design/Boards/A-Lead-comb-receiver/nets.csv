@@ -1,0 +1,17 @@
+net,layer,shape,x,y
+left force,F,rect,-125.15,0
+left force,F,line,-125.15,0
+left force,F,disc,-131,-14
+left force,B,disc,-131,-14
+left sense,F,rect,-118.85,0
+left sense,F,line,-118.85,0
+left sense,F,disc,-131,14
+left sense,B,disc,-131,14
+right force,F,rect,118.85,0
+right force,F,line,118.85,0
+right force,F,disc,131,-14
+right force,B,disc,131,-14
+right sense,F,rect,125.15,0
+right sense,F,line,125.15,0
+right sense,F,disc,131,14
+right sense,B,disc,131,14

@@ -1,0 +1,19 @@
+no,name,quantity,ids,material,size,kg_each,holes,note
+1,Bridge post,6,J005 J010 J015 J020 J025 J030,aluminium,36x36x138,0.478,2,
+2,Bench base,1,J037,aluminium,560x460x12,8.3012,40,
+3,Driver disc,1,J043,steel,40x40x6,0.0592,0,
+4,Face receiver,3,J047 J067 J087,steel,40x40x10,0.0954,2,
+5,Spindle,3,J048 J068 J088,steel,8x8x60,0.0237,0,
+6,Brake disc,3,J049 J069 J089,steel,44x44x10,0.1154,1,
+7,Mandrel lock,3,J050 J070 J090,steel,30x30x10,0.0515,1,
+8,Park shoe,3,J052 J072 J092,steel,12x13x6,0.0073,0,
+9,Flange A,3,J053 J073 J093,acetal,40x40x3,0.0054,0,
+10,Winding surface,1,J054,acetal,21.5x21.5x9.65,0.005,0,
+11,Flange B,3,J055 J075 J095,acetal,40x40x3,0.0054,0,
+12,Eye,3,J058 J078 J098,ceramic,12x28x6,0.0071,1,"ready-made ceramic eyelet 4 mm in a printed block, 3 AUD"
+13,Grip shoe,3,J060 J080 J100,steel,7.2x14x6,0.0047,0,
+14,Reel stem,3,J063 J083 J103,steel,10x10x60,0.037,0,
+15,Stock reel,3,J064 J084 J104,copper,80x80x48,1.1385,1,"wire of the product, not part of the station"
+16,Winding surface,1,J074,acetal,10x10x3.5,0.0004,0,
+17,Winding surface,1,J094,acetal,12.6x12.6x8.4,0.0019,0,
+18,Bridge deck,1,J106,aluminium,560x460x14,9.6152,27,

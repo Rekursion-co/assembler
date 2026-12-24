@@ -1,0 +1,32 @@
+step,fit,units,members,route,path,joints,minutes
+0,024 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,026 Belt carrier plate (start a bench sub-assembly),1,A1,,place in bench vice or on datum plate,,2
+2,030 Carrier riser 4,1,A5,"[[2, 1, 0]]",-z,N11-A1-Carrier_riser_4:screw 1xM4x20 2.8 Nm,1.4
+3,029 Carrier riser 3,1,A4,"[[2, 1, 0]]",-z,N11-A1-Carrier_riser_3:screw 1xM4x20 2.8 Nm,1.4
+4,028 Carrier riser 2,1,A3,"[[2, 1, 0]]",-z,N11-A1-Carrier_riser_2:screw 2xM3x16 1.2 Nm,1.7
+5,027 Carrier riser 1,1,A2,"[[2, 1, 0]]",-z,N11-A1-Carrier_riser_1:screw 2xM3x16 1.2 Nm,1.7
+6,010 fixture,1,23,"[[2, 1, 0]]",-z,N11-A2-fixture:screw 1xM4x16 2.8 Nm; N11-A3-fixture:screw 1xM4x16 2.8 Nm,1.7
+7,014 jaw1,1,27,"[[2, 1, 0]]",-z,N11-E011:screw 1xM4x16 2.8 Nm,1.4
+8,012 jaw-1,1,25 28,"[[2, 1, 0]]",-z,N11-E012:screw 1xM4x16 2.8 Nm; N11-L23-28:bond,5.3
+9,013 slot1,1,26,"[[2, 1, 0]]",-z,N11-E015:screw 1xM2x16 0.35 Nm,1.5
+10,011 slot-1,1,24,"[[2, 1, 0]]",-z,N11-E014:screw 1xM2x16 0.35 Nm,1.5
+11,015 M3 root envelope,1,29 30 31,"[[2, 1, 0]]",-z,N11-E016:workpiece,1
+12,026 Belt carrier plate (start a bench sub-assembly),1,A1,,place in bench vice or on datum plate,,2
+13,001 bed,1,1 2 6,"[[2, 1, 0]]",-z,N11-B001-1:screw 12xM5x16 5.5 Nm,7.2
+14,003 plinth1 (drawn in Units/),1,7,"[[2, 1, 0]]",-z,N11-E002:screw 2xM4x20 2.8 Nm,1.7
+15,002 plinth-1 (drawn in Units/),1,3,"[[2, 1, 0]]",-z,N11-E001:screw 2xM4x20 2.8 Nm,1.7
+16,005 powered conveyor1,1,8,"[[2, 1, 0]]",-z,N11-E004:screw 2xM4x10 2.8 Nm,1.7
+17,004 powered conveyor-1,1,4,"[[2, 1, 0]]",-z,N11-E003:screw 2xM4x10 2.8 Nm,1.7
+18,009 datum,1,10,"[[2, 1, 0]]",-z,N11-E007:screw 2xM4x20 2.8 Nm,1.7
+19,006 tray sensor,1,11,"[[2, 1, 0]]",-z,N11-E008:screw 2xM4x12 2.8 Nm,1.7
+20,008 edge guide1,1,9,"[[2, 1, 0]]",-z,N11-E006:screw 2xM4x20 2.8 Nm,1.7
+21,007 edge guide-1,1,5,"[[2, 1, 0]]",-z,N11-E005:screw 2xM4x20 2.8 Nm,1.7
+22,021 X servo rail,1,12,"[[2, 1, 0]]",-z,N11-L6-12:screw 2xM4x10 2.8 Nm; N11-E020:screw 2xM4x10 2.8 Nm,2.4
+23,022 X truck,1,13,"[[2, 1, 0]]",-z,N11-E021:screw 4xM4x8 2.8 Nm,2.4
+24,023 Z servo guide,1,14,"[[2, 1, 0]]",-z,N11-E022:screw 2xM4x10 2.8 Nm,1.7
+25,025 Z slide body 3,1,15a 15b 15c,"[[2, 1, 0]]",-z,N11-E023:screw 2xM4x16 2.8 Nm,1.7
+26,018 torque spindle,1,16,"[[1, -1, 0]]",+y,N11-E024:screw 1xM4x10 2.8 Nm,1.4
+27,017 rotor (drawn in Units/),1,22 20 19,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,N11-E027:actuator rod,3
+28,016 vacuum seal,1,21,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,N11-E028:threaded stud; N11-E029:stretch fit,5
+29,019 camera,1,17,"[[1, -1, 0]]",+y,N11-E026:screw 2xM2x8 0.35 Nm,2.0
+30,020 vacuum switch,1,18,"[[1, -1, 0]]",+y,N11-E025:bond,5

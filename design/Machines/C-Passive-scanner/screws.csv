@@ -1,0 +1,123 @@
+joint,head_item,head_part,thread_item,thread_part,x,y,z,axis,driver_side,M,L,head_dia,style,slides
+C-Passive-scanner-B001-1,001,1,036,B001,686.25,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,686.25,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,775.893,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,775.893,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,865.536,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,865.536,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,955.179,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,955.179,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1044.821,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1044.821,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1134.464,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1134.464,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1224.107,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1224.107,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1313.75,2050.0,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-1,001,1,036,B001,1313.75,2637.5,468.0,z,1,5,16,8.5,countersunk,
+C-Passive-scanner-B001-B004,039,B004,036,B001,1072.0,1846.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B004,039,B004,036,B001,1072.0,1884.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B002,037,B002,036,B001,928.0,1846.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B002,037,B002,036,B001,928.0,1884.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B008,043,B008,036,B001,962.493,1974.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B008,043,B008,036,B001,983.243,1974.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B005,040,B005,036,B001,1072.0,1933.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B005,040,B005,036,B001,1072.0,1971.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B007,042,B007,036,B001,1016.757,1842.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B007,042,B007,036,B001,1037.507,1842.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B009,044,B009,036,B001,1016.757,1974.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B009,044,B009,036,B001,1037.507,1974.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B006,041,B006,036,B001,962.493,1842.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B006,041,B006,036,B001,983.243,1842.75,579.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B003,038,B003,036,B001,928.0,1933.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-B001-B003,038,B003,036,B001,928.0,1971.25,576.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E001,002,2,001,1,879.75,2082.5,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,879.75,2171.25,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,879.75,2260.0,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,879.75,2348.75,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,879.75,2437.5,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,879.75,2526.25,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,879.75,2615.0,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,920.25,2082.5,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,920.25,2171.25,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,920.25,2260.0,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,920.25,2348.75,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,920.25,2437.5,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,920.25,2526.25,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E001,002,2,001,1,920.25,2615.0,510.0,z,1,3,10,5.5,vendor flange,3
+C-Passive-scanner-E007,004,28,002,4,889.0,2586.75,590.0,z,1,4,12,7.0,counterbore,
+C-Passive-scanner-E007,004,28,002,4,911.0,2606.75,590.0,z,1,4,12,7.0,counterbore,
+C-Passive-scanner-E006,004,5,002,4,906.0,2548.75,590.0,z,1,4,12,7.0,counterbore,
+C-Passive-scanner-E006,004,5,002,4,906.0,2576.75,590.0,z,1,4,12,7.0,counterbore,
+C-Passive-scanner-E019,024,30,012,9,845.0,2293.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E019,024,30,012,9,845.0,2343.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E019,024,30,012,9,845.0,2393.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E019,024,30,012,9,865.0,2293.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E019,024,30,012,9,865.0,2343.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E019,024,30,012,9,865.0,2393.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E020,024,44,013,22,1135.0,2293.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E020,024,44,013,22,1135.0,2343.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E020,024,44,013,22,1135.0,2393.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E020,024,44,013,22,1155.0,2293.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E020,024,44,013,22,1155.0,2343.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E020,024,44,013,22,1155.0,2393.75,656.0,z,1,4,20,7.0,counterbore,
+C-Passive-scanner-E017,012,9,001,1,845.0,2318.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E017,012,9,001,1,845.0,2368.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E017,012,9,001,1,865.0,2318.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E017,012,9,001,1,865.0,2368.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E018,013,22,001,1,1135.0,2318.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E018,013,22,001,1,1135.0,2368.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E018,013,22,001,1,1155.0,2318.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E018,013,22,001,1,1155.0,2368.75,638.0,z,1,4,65,7.0,counterbore,
+C-Passive-scanner-E002,003,15,001,1,1081.0,2083.75,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1081.0,2172.083,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1081.0,2260.417,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1081.0,2348.75,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1081.0,2437.083,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1081.0,2525.417,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1081.0,2613.75,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1119.0,2083.75,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1119.0,2172.083,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1119.0,2260.417,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1119.0,2348.75,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1119.0,2437.083,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1119.0,2525.417,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E002,003,15,001,1,1119.0,2613.75,510.0,z,1,4,10,7.0,vendor flange,16
+C-Passive-scanner-E021,029,59,024,44,1064.1,2306.75,681.0,z,1,4,12,7.0,vendor flange,
+C-Passive-scanner-E021,029,59,024,44,1105.0,2380.75,681.0,z,1,4,12,7.0,vendor flange,
+C-Passive-scanner-E013,009,6,006,21,922.0,1974.75,588.0,x,-1,4,16,7.0,counterbore,
+C-Passive-scanner-E012,009,6,005,8,922.0,1842.75,588.0,x,-1,4,16,7.0,counterbore,
+C-Passive-scanner-E022,029,59,024,35,1052.45,2305.5,681.0,z,1,3,10,5.5,vendor flange,
+C-Passive-scanner-E022,029,59,024,35,1052.45,2382.0,681.0,z,1,3,10,5.5,vendor flange,
+C-Passive-scanner-E014,011,29,009,6,928.0,1879.975,605.0,z,1,2.5,6,4.5,countersunk,
+C-Passive-scanner-E014,011,29,009,6,928.0,1937.525,605.0,z,1,2.5,6,4.5,countersunk,
+C-Passive-scanner-E016,010,19,008,20,1066.0,1854.5,596.5,x,-1,3,12,5.5,counterbore,
+C-Passive-scanner-E016,010,19,008,20,1066.0,1908.75,596.5,x,-1,3,12,5.5,counterbore,
+C-Passive-scanner-E016,010,19,008,20,1066.0,1963.0,596.5,x,-1,3,12,5.5,counterbore,
+C-Passive-scanner-E011,009,6,007,7,934.0,1854.5,596.5,x,1,3,12,5.5,counterbore,
+C-Passive-scanner-E011,009,6,007,7,934.0,1908.75,596.5,x,1,3,12,5.5,counterbore,
+C-Passive-scanner-E011,009,6,007,7,934.0,1963.0,596.5,x,1,3,12,5.5,counterbore,
+C-Passive-scanner-E015,011,29,010,19,1072.0,1879.975,605.0,z,1,2.5,6,4.5,countersunk,
+C-Passive-scanner-E015,011,29,010,19,1072.0,1937.525,605.0,z,1,2.5,6,4.5,countersunk,
+C-Passive-scanner-L21-19,010,19,006,21,1078.0,1974.75,588.0,x,1,4,16,7.0,counterbore,
+C-Passive-scanner-L8-19,010,19,005,8,1078.0,1842.75,588.0,x,1,4,16,7.0,counterbore,
+C-Passive-scanner-L32-57,030,57,024,32,982.95,2294.2,686.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L32-57,030,57,024,32,982.95,2313.3,686.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L34-57,030,57,024,34,1017.05,2294.2,686.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L34-57,030,57,024,34,1017.05,2313.3,686.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E063,032,61,024,32,973.1,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E063,032,61,024,32,973.1,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E075,035,75,024,34,1026.9,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E075,035,75,024,34,1026.9,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E067,033,65,024,32,982.9,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E067,033,65,024,32,982.9,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L34-71,034,71,024,34,1017.1,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L34-71,034,71,024,34,1017.1,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E071,034,70,024,33,1004.9,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-E071,034,70,024,33,1004.9,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L33-66,033,66,024,33,995.1,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L33-66,033,66,024,33,995.1,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L35-76,035,76,024,35,1039.1,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L35-76,035,76,024,35,1039.1,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L31-60,032,60,024,31,960.9,2337.2,714.0,z,1,2.5,10,4.5,vendor flange,
+C-Passive-scanner-L31-60,032,60,024,31,960.9,2350.3,714.0,z,1,2.5,10,4.5,vendor flange,

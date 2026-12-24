@@ -1,0 +1,2294 @@
+{
+ "key": "C-Receiver-adapter",
+ "parts": [
+  [
+   "foot",
+   "box",
+   -140,
+   -308,
+   0,
+   280,
+   270,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "tower-1",
+   "box",
+   -119,
+   -170,
+   10,
+   28,
+   70,
+   260,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "linear motor-1",
+   "box",
+   -84,
+   -308,
+   10,
+   22,
+   240,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "extension-1",
+   "box",
+   -84,
+   -305,
+   92,
+   22,
+   222,
+   12,
+   "bought",
+   "mid"
+  ],
+  [
+   "magnetic runner-1",
+   "box",
+   -83,
+   -235,
+   104,
+   20,
+   152,
+   12,
+   "steel",
+   "feed"
+  ],
+  [
+   "tower1",
+   "box",
+   91,
+   -170,
+   10,
+   28,
+   70,
+   260,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "linear motor1",
+   "box",
+   62,
+   -308,
+   10,
+   22,
+   240,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "extension1",
+   "box",
+   62,
+   -305,
+   92,
+   22,
+   222,
+   12,
+   "bought",
+   "mid"
+  ],
+  [
+   "magnetic runner1",
+   "box",
+   63,
+   -235,
+   104,
+   20,
+   152,
+   12,
+   "steel",
+   "feed"
+  ],
+  [
+   "cassette",
+   "box",
+   -86,
+   -189,
+   116,
+   172,
+   108,
+   10,
+   "acetal",
+   "feed"
+  ],
+  [
+   "datum",
+   "box",
+   -57,
+   -177,
+   126,
+   114,
+   84,
+   6,
+   "acetal",
+   "feed"
+  ],
+  [
+   "crosshead",
+   "box",
+   -120,
+   -165,
+   270,
+   240,
+   60,
+   14,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "braked press",
+   "box",
+   -30,
+   -160,
+   284,
+   60,
+   50,
+   88,
+   "bought",
+   "fixed"
+  ],
+  [
+   "vertical guide-1",
+   "box",
+   -58,
+   -150,
+   211,
+   16,
+   30,
+   59,
+   "steel",
+   "fixed"
+  ],
+  [
+   "slide-1",
+   "box",
+   -58,
+   -120,
+   211,
+   16,
+   10,
+   58,
+   "bought",
+   "ram"
+  ],
+  [
+   "vertical guide1",
+   "box",
+   42,
+   -150,
+   211,
+   16,
+   30,
+   59,
+   "steel",
+   "fixed"
+  ],
+  [
+   "slide1",
+   "box",
+   42,
+   -120,
+   211,
+   16,
+   10,
+   58,
+   "bought",
+   "ram"
+  ],
+  [
+   "ram",
+   "box",
+   -64,
+   -174,
+   191,
+   128,
+   78,
+   20,
+   "aluminium",
+   "ram"
+  ],
+  [
+   "linear forcer",
+   "box",
+   -24,
+   -155,
+   211,
+   48,
+   40,
+   48,
+   "bought",
+   "ram"
+  ],
+  [
+   "stator",
+   "box",
+   -24,
+   -165,
+   211,
+   48,
+   10,
+   59,
+   "bought",
+   "fixed"
+  ],
+  [
+   "force cell",
+   "box",
+   -35,
+   -160,
+   181,
+   70,
+   50,
+   10,
+   "bought",
+   "ram"
+  ],
+  [
+   "interposer",
+   "box",
+   -56,
+   -172,
+   177,
+   112,
+   74,
+   4,
+   "pcb",
+   "ram"
+  ],
+  [
+   "socket0",
+   "box",
+   -48,
+   -164,
+   132,
+   96,
+   18,
+   8,
+   "acetal",
+   "feed"
+  ],
+  [
+   "guide0 web 0",
+   "box",
+   -49,
+   -165,
+   169,
+   12.399999999999999,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 1",
+   "box",
+   -35.4,
+   -165,
+   169,
+   16.799999999999997,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 2",
+   "box",
+   -17.4,
+   -165,
+   169,
+   16.799999999999997,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 3",
+   "box",
+   0.6,
+   -165,
+   169,
+   16.799999999999997,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 4",
+   "box",
+   18.6,
+   -165,
+   169,
+   16.799999999999997,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 5",
+   "box",
+   36.6,
+   -165,
+   169,
+   12.400000000000006,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 6",
+   "box",
+   35.4,
+   -165,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 7",
+   "box",
+   35.4,
+   -153.9,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 8",
+   "box",
+   17.4,
+   -165,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 9",
+   "box",
+   17.4,
+   -153.9,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 10",
+   "box",
+   -0.6,
+   -165,
+   169,
+   1.2,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 11",
+   "box",
+   -0.6,
+   -153.9,
+   169,
+   1.2,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 12",
+   "box",
+   -18.6,
+   -165,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 13",
+   "box",
+   -18.6,
+   -153.9,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 14",
+   "box",
+   -36.6,
+   -165,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide0 web 15",
+   "box",
+   -36.6,
+   -153.9,
+   169,
+   1.2000000000000028,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "index0",
+   "box",
+   -54,
+   -158,
+   159,
+   5,
+   6,
+   18,
+   "acetal",
+   "ram"
+  ],
+  [
+   "pad00",
+   "box",
+   -36.75,
+   -157,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring00",
+   "box",
+   -36.5,
+   -156,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad01",
+   "box",
+   -18.75,
+   -157,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring01",
+   "box",
+   -18.5,
+   -156,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad02",
+   "box",
+   -0.75,
+   -157,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring02",
+   "box",
+   -0.5,
+   -156,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad03",
+   "box",
+   17.25,
+   -157,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring03",
+   "box",
+   17.5,
+   -156,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad04",
+   "box",
+   35.25,
+   -157,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring04",
+   "box",
+   35.5,
+   -156,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "key cheek0-1",
+   "box",
+   -54,
+   -161,
+   132,
+   5,
+   2,
+   18,
+   "acetal",
+   "feed"
+  ],
+  [
+   "key cheek01",
+   "box",
+   -54,
+   -151,
+   132,
+   5,
+   2,
+   18,
+   "acetal",
+   "feed"
+  ],
+  [
+   "socket1",
+   "box",
+   -48,
+   -124,
+   132,
+   96,
+   18,
+   8,
+   "acetal",
+   "feed"
+  ],
+  [
+   "guide1 web 0",
+   "box",
+   -49,
+   -125,
+   169,
+   43.32,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 1",
+   "box",
+   -4.48,
+   -125,
+   169,
+   1.3400000000000003,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 2",
+   "box",
+   -1.94,
+   -125,
+   169,
+   1.3399999999999999,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 3",
+   "box",
+   0.6,
+   -125,
+   169,
+   1.3399999999999999,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 4",
+   "box",
+   3.14,
+   -125,
+   169,
+   1.3400000000000003,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 5",
+   "box",
+   5.68,
+   -125,
+   169,
+   43.32,
+   20,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 6",
+   "box",
+   4.48,
+   -125,
+   169,
+   1.1999999999999993,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 7",
+   "box",
+   4.48,
+   -113.9,
+   169,
+   1.1999999999999993,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 8",
+   "box",
+   1.94,
+   -125,
+   169,
+   1.2000000000000002,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 9",
+   "box",
+   1.94,
+   -113.9,
+   169,
+   1.2000000000000002,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 10",
+   "box",
+   -0.6,
+   -125,
+   169,
+   1.2,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 11",
+   "box",
+   -0.6,
+   -113.9,
+   169,
+   1.2,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 12",
+   "box",
+   -3.14,
+   -125,
+   169,
+   1.2000000000000002,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 13",
+   "box",
+   -3.14,
+   -113.9,
+   169,
+   1.2000000000000002,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 14",
+   "box",
+   -5.68,
+   -125,
+   169,
+   1.1999999999999993,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "guide1 web 15",
+   "box",
+   -5.68,
+   -113.9,
+   169,
+   1.1999999999999993,
+   8.900000000000006,
+   8,
+   "acetal",
+   "ram"
+  ],
+  [
+   "index1",
+   "box",
+   49,
+   -118,
+   159,
+   5,
+   6,
+   18,
+   "acetal",
+   "ram"
+  ],
+  [
+   "pad10",
+   "box",
+   -5.83,
+   -117,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring10",
+   "box",
+   -5.58,
+   -116,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad11",
+   "box",
+   -3.29,
+   -117,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring11",
+   "box",
+   -3.04,
+   -116,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad12",
+   "box",
+   -0.75,
+   -117,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring12",
+   "box",
+   -0.5,
+   -116,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad13",
+   "box",
+   1.79,
+   -117,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring13",
+   "box",
+   2.04,
+   -116,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "pad14",
+   "box",
+   4.33,
+   -117,
+   140,
+   1.5,
+   4,
+   1,
+   "copper",
+   "feed"
+  ],
+  [
+   "spring14",
+   "box",
+   4.58,
+   -116,
+   165,
+   1,
+   2,
+   4,
+   "copper",
+   "tips"
+  ],
+  [
+   "key cheek1-1",
+   "box",
+   49,
+   -121,
+   132,
+   5,
+   2,
+   18,
+   "acetal",
+   "feed"
+  ],
+  [
+   "key cheek11",
+   "box",
+   49,
+   -111,
+   132,
+   5,
+   2,
+   18,
+   "acetal",
+   "feed"
+  ],
+  [
+   "reader",
+   "box",
+   -91,
+   -170,
+   153,
+   24,
+   28,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "matrix",
+   "box",
+   -48,
+   -111,
+   284,
+   96,
+   5,
+   50,
+   "pcb",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "First contact",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -24
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Brake holds single cycle token, 11 N",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -26
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Proof load from cassette retainer",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -26
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Disconnect",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Return to dock once",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "PASS"
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "reverse": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "common": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "short": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "polarity": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "wear": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "First contact",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -24
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Brake holds single cycle token, 4 N",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -26
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "loss": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "First contact",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -24
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Brake holds single cycle token, 11 N",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -26
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "pull": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "First contact",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -24
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Brake holds single cycle token, 11 N",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -26
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Proof load from cassette retainer",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -26
+     ],
+     "tips": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "approval": [
+   {
+    "event": "N02 seated, cassette capture",
+    "move": {
+     "mid": [
+      0,
+      -150.0,
+      0
+     ],
+     "feed": [
+      0,
+      -300,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Read two orientation marks",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "tips": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Enter offset slots",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -14
+     ],
+     "tips": [
+      0,
+      0,
+      -14
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Passive harness and interposer check via test tails",
+    "move": {
+     "mid": [
+      0,
+      0.0,
+      0
+     ],
+     "feed": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -20
+     ],
+     "tips": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "state": "HOLD"
+   }
+  ]
+ },
+ "poses": [
+  [
+   2515,
+   490,
+   2020,
+   180
+  ]
+ ],
+ "extra": []
+}

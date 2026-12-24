@@ -1,0 +1,13 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+007,braked shoe cylinder,axis N10/Z7,"Actuonix L12-30-210-12-I, built-in screw",36x120x130,111.4,Actuonix L12-30-210-12-I,Actuonix,,,
+011,latching magnet-1,magnet,"electropermanent magnet, pulsed on and off, holds without power",12x70x17.6,35.0,1266205 x5,Kendrion,,inside the space,
+012,latching magnet1,magnet,"electropermanent magnet, pulsed on and off, holds without power",12x70x17.6,35.0,1266205 x5,Kendrion,,inside the space,
+015,floating plunger-1,axis N10/Z6,"CS-42, ball screw 5 mm lead",18x50x122,35.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+016,floating plunger1,axis N10/Z6,"CS-42, ball screw 5 mm lead",18x50x122,35.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+017,force gripper,axis N10/X1,"Actuonix L12-30-210-12-I, built-in screw",138x55x20,35.0,Actuonix L12-30-210-12-I,Actuonix,,,
+018,sleeve2,axis N10/Z5,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",42x50x100,35.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+019,vision IR,analog,"transmitter, 4 to 20 mA",20x36x20,10.0,OPTCSMALT15SF0505,Optris,,inside the space,Head only. Its electronics hang in the cable
+022,extension-1,axis N10/Y3,"CS-42, ball screw 10 mm lead",24x522x34,708.9,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+023,extension1,axis N10/Y3,"CS-42, ball screw 10 mm lead",24x522x34,709.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+026,extension0,axis N10/Y4,"CS-42, ball screw 10 mm lead",24x522x34,826.6,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+034,Part eye,switch,"sensor or switch, 24 V PNP, three wires",40x12x24,10.0,EX-14A-PN,Panasonic,,"beside the item, looks from 12 mm","Sees the rear side of the nest from 12 mm. Two M2 screws, 0.2 Nm at most. Looks at printed nest; slotted holes give 8 mm of adjustment"

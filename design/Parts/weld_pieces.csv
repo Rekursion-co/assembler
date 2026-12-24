@@ -1,0 +1,152 @@
+machine,part,piece,letter,name,finished,blank
+A-Regrip-cradle,001,1,A,Bed,420 x 580 x 10,420 x 580 x 11.5
+A-Regrip-cradle,001,2,B,Post-190_-260,30 x 30 x 340,30 x 30 x 341.5
+A-Regrip-cradle,001,3,C,Post-190_210,30 x 30 x 340,30 x 30 x 341.5
+A-Regrip-cradle,001,6,D,Post160_-260,30 x 30 x 340,30 x 30 x 341.5
+A-Regrip-cradle,001,7,E,Post160_210,30 x 30 x 340,30 x 30 x 341.5
+A-Service-holder,009,1,A,foot,220 x 440 x 10,220 x 440 x 11.5
+A-Service-holder,009,2,B,column,100 x 120 x 292,103 x 120 x 293.5
+C-Board-production,001,1,A,Bed,500 x 580 x 10,500 x 580 x 11.5
+C-Board-production,001,10,B,Column-1,40 x 50 x 275,40 x 53 x 276.5
+C-Board-production,001,20,C,Column1,40 x 50 x 275,40 x 50 x 276.5
+C-Board-production,007,15,A,Blade1,16 x 326 x 12,16 x 326 x 15
+C-Board-production,007,22,B,Tie,232 x 30 x 12,232 x 30.5 x 13
+C-Dry-pattern-bench,001,1,A,tool plate,350 x 440 x 8,350 x 440 x 9.5
+C-Dry-pattern-bench,001,4,B,journal wall-110,10 x 205 x 210,12.5 x 205 x 210
+C-Dry-pattern-bench,001,7,C,journal wall100,10 x 205 x 210,12.5 x 205 x 210
+C-Dry-pattern-bench,001,2,D,bridge upright-110,10 x 50 x 220,10 x 50 x 220
+C-Dry-pattern-bench,001,5,E,bridge upright100,10 x 50 x 220,10 x 50 x 220
+C-Offline-controls,001,1,A,Deck,380 x 520 x 8,380 x 520 x 11
+C-Offline-controls,001,2,B,Post0_-246,24 x 40 x 292,27 x 40 x 293.5
+C-Offline-controls,001,3,C,Post0_186,24 x 40 x 292,24 x 40 x 293.5
+C-Offline-controls,001,9,D,Post1_-246,24 x 40 x 292,27 x 40 x 293.5
+C-Offline-controls,001,10,E,Post1_186,24 x 40 x 292,24 x 40 x 293.5
+C-Passive-scanner,004,5,A,BladeL,16 x 326 x 12,16 x 326 x 15
+C-Passive-scanner,004,18,B,BladeR,16 x 326 x 12,16 x 326 x 12
+C-Passive-scanner,004,28,C,Tie,232 x 30 x 12,232 x 30 x 14
+C-Receiver-adapter,001,1,A,foot,280 x 270 x 10,280 x 270 x 11
+C-Receiver-adapter,001,2,B,tower-1,28 x 70 x 260,28 x 73 x 261.5
+C-Receiver-adapter,001,6,C,tower1,28 x 70 x 260,28 x 70 x 261.5
+E-Conversion,001,1,A,Foot,270 x 385 x 12,270 x 385 x 13
+E-Conversion,001,2,B,Post-110,30 x 60 x 305,30 x 60 x 305
+E-Conversion,001,3,C,Post80,30 x 60 x 305,30 x 60 x 305
+E-Conversion,001,5,D,Rear brace,220 x 12 x 305,220 x 12 x 305
+E-Conversion,001,4,E,Bridge,220 x 60 x 12,221.5 x 60 x 14
+E-Conversion,001,6,F,Rear seat,220 x 12 x 12,220 x 12 x 14
+E-Conversion,001,8,G,Rear wing,46 x 12 x 12,46 x 12 x 13.5
+E-Distribution,001,1,A,Adapter,320 x 530 x 10,320 x 530 x 11.5
+E-Distribution,001,2,B,Pier -135,30 x 55 x 315,33 x 55 x 316.5
+E-Distribution,001,3,C,Rear pier -135,30 x 55 x 315,33 x 55 x 316.5
+E-Distribution,001,7,D,Pier 105,30 x 55 x 315,33 x 55 x 316.5
+E-Distribution,001,8,E,Rear pier 105,30 x 55 x 315,33 x 55 x 316.5
+E-Linear,001,1,A,sole,300 x 280 x 10,300 x 280 x 11
+E-Linear,001,2,B,mast,120 x 60 x 300,120 x 63 x 301.5
+E-Metrology,001,1,A,bed,248 x 440 x 14,248 x 440 x 15.5
+E-Metrology,001,2,B,column-120,30 x 92 x 326,30 x 92 x 327.5
+E-Metrology,001,3,C,column90,30 x 92 x 326,30 x 92 x 327.5
+E-Rotary,001,1,A,foot,240 x 480 x 14,240 x 480 x 15.5
+E-Rotary,001,2,B,post-118,32 x 90 x 326,32 x 90 x 327.5
+E-Rotary,001,3,C,post86,32 x 90 x 326,32 x 90 x 327.5
+E-Storage,001,1,A,Bed,420 x 530 x 10,420 x 530 x 13
+E-Storage,001,6,B,Tower-1,50 x 50 x 318,53 x 50 x 319.5
+E-Storage,001,9,C,Tower1,50 x 50 x 318,50 x 50 x 319.5
+H-Datum-fixture,001,1,A,Master,520 x 450 x 16,520 x 450 x 17.5
+H-Datum-fixture,001,2,B,Column-245,30 x 100 x 339,30 x 100 x 340.5
+H-Datum-fixture,001,3,C,Column215,30 x 100 x 339,30 x 100 x 340.5
+H-Finishing,001,1,A,Base,390 x 540 x 10,390 x 540 x 11.5
+H-Finishing,001,2,B,Web-1,18 x 485 x 185,20.5 x 485 x 187.5
+H-Finishing,001,6,C,Web1,18 x 485 x 185,18 x 485 x 187.5
+H-Form-press,001,1,A,Foot,410 x 600 x 10,410 x 600 x 13
+H-Form-press,001,21,B,Column,50 x 140 x 265,53 x 140 x 266.5
+H-Mill-drill,002,2,A,Captive pan,490 x 375 x 2,490 x 375 x 5
+H-Mill-drill,002,3,B,Pan lip-1,4 x 375 x 28,6.5 x 375 x 28
+H-Mill-drill,002,6,C,Pan lip1,4 x 375 x 28,4 x 375 x 28
+H-Polymer,001,1,A,frame,610 x 580 x 8,610 x 580 x 9.5
+H-Polymer,001,16,B,shutter guide-1,6 x 12 x 386,6 x 12 x 386
+H-Polymer,001,27,C,shutter guide1,6 x 12 x 386,6 x 12 x 386
+H-Polymer,001,6,D,wall-1,6 x 580 x 390,6 x 580 x 393
+H-Polymer,001,17,E,wall1,6 x 580 x 390,9.5 x 580 x 393
+H-Stock-saw,001,1,A,Bed,700 x 510 x 10,700 x 510 x 11.5
+H-Stock-saw,001,2,B,Way-212,42 x 260 x 106,42 x 260 x 106
+H-Stock-saw,001,29,C,Gauge mast,28 x 30 x 240,31.5 x 30 x 240
+H-Turning,001,1,A,Bed,350 x 270 x 15,350 x 270 x 16
+H-Turning,001,2,B,Column,100 x 45 x 350,100 x 48.5 x 351.5
+L-Dispatch-station,001,1,A,Base,184 x 338 x 8,184 x 338 x 9
+L-Dispatch-station,001,2,B,Post -80 -295,20 x 28 x 238,20 x 28 x 239.5
+L-Dispatch-station,001,3,C,Post -80 -14,20 x 28 x 238,20 x 28 x 239.5
+L-Dispatch-station,001,5,D,Post 60 -295,20 x 28 x 238,20 x 28 x 239.5
+L-Dispatch-station,001,6,E,Post 60 -14,20 x 28 x 238,20 x 28 x 239.5
+L-Issue-rack,020,11,A,overhang,45 x 231 x 40,45 x 231 x 41
+L-Issue-rack,020,10,B,bridge,700 x 70 x 22,700 x 70 x 25.5
+L-Lot-gate,001,1,A,Foot,220 x 400 x 8,220 x 400 x 9
+L-Lot-gate,001,2,B,Column -90 -285,20 x 30 x 240,20 x 30 x 241.5
+L-Lot-gate,001,3,C,Column -90 45,20 x 30 x 240,20 x 30 x 241.5
+L-Lot-gate,001,5,D,Column 70 -285,20 x 30 x 240,20 x 30 x 241.5
+L-Lot-gate,001,6,E,Column 70 45,20 x 30 x 240,20 x 30 x 241.5
+L-Recovery-bench,001,1,A,Deck,690 x 600 x 8,690 x 600 x 11
+L-Recovery-bench,001,2,B,Post-1,30 x 70 x 369,30 x 70 x 370.5
+L-Recovery-bench,001,3,C,Post1,30 x 70 x 369,30 x 70 x 370.5
+N03,001,1,A,bed,450 x 600 x 10,450 x 600 x 13
+N03,001,7,B,post-1-245,40 x 40 x 302,40 x 40 x 303.5
+N03,001,8,C,post-1-30,40 x 40 x 302,40 x 40 x 303.5
+N03,001,15,D,post1-245,40 x 40 x 302,40 x 40 x 303.5
+N03,001,16,E,post1-30,40 x 40 x 302,40 x 40 x 303.5
+N06,004,13,A,Bin floor-1,99 x 120 x 2,99 x 120 x 2.5
+N06,004,14,B,Wall1-1,2 x 120 x 98,2 x 120 x 98
+N06,004,15,C,Wall98-1,2 x 120 x 98,2 x 120 x 98
+N06,004,16,D,End0-1,95 x 2 x 98,95 x 2 x 98
+N06,004,17,E,End118-1,95 x 2 x 98,95 x 2 x 98
+N06,005,29,A,Bin floor1,99 x 120 x 2,99 x 120 x 2.5
+N06,005,30,B,Wall11,2 x 120 x 98,2 x 120 x 98
+N06,005,31,C,Wall981,2 x 120 x 98,2 x 120 x 98
+N06,005,32,D,End01,95 x 2 x 98,95 x 2 x 98
+N06,005,33,E,End1181,95 x 2 x 98,95 x 2 x 98
+N09,001,1,A,Bed,640 x 600 x 8,640 x 600 x 9.5
+N09,001,9,B,Gate guideL,18 x 25 x 245,20.5 x 30 x 246.5
+N09,001,B012,C,Pedestal 9 Gate guideL,18 x 25 x 86,18 x 25 x 86
+N09,010,5,A,BladeL,16 x 326 x 12,19 x 326 x 18
+N09,010,17,B,BladeR,16 x 326 x 12,16 x 326 x 18
+N09,010,26,C,Tie,232 x 30 x 12,232 x 30 x 13
+N10,001,1,A,bed,340 x 550 x 10,340 x 550 x 13
+N10,001,2,B,rear column,270 x 30 x 310,270 x 34 x 310
+N10,001,3,C,lintel,270 x 30 x 85,270 x 32.5 x 85
+N11,001,1,A,bed,420 x 360 x 12,420 x 360 x 13.5
+N11,001,2,B,column-1,40 x 110 x 278,40 x 110 x 279.5
+N11,001,6,C,column1,40 x 110 x 278,40 x 110 x 279.5
+N15,001,1,A,sole,400 x 560 x 10,400 x 560 x 13
+N15,001,2,B,"column(-1, -260)",28 x 28 x 365,28 x 28 x 366.5
+N15,001,4,C,"column(-1, 185)",28 x 28 x 365,28 x 28 x 366.5
+N15,001,6,D,"column(1, -260)",28 x 28 x 365,28 x 28 x 366.5
+N15,001,8,E,"column(1, 185)",28 x 28 x 365,28 x 28 x 366.5
+N16,027,3,A,Rear column L,36 x 45 x 343,36 x 45 x 344.5
+N16,027,14,B,Rear column R,36 x 45 x 343,36 x 45 x 344.5
+N16,027,1a,C,Skid body 1,578 x 590 x 7,578 x 590 x 8.5
+N16,027,1b,D,Skid body 2,89 x 590 x 7,89 x 590 x 7
+N16,027,1c,E,Skid body 3,173 x 572.25 x 7,173 x 572.25 x 7
+N16,027,A20,F,Column plate L,10 x 130 x 200,10 x 130 x 200
+N16,027,A21,G,Column rib L,10 x 70 x 200,10 x 70 x 200
+N16,027,A22,H,Column plate R,10 x 130 x 200,10 x 130 x 200
+N16,027,A23,I,Column rib R,10 x 70 x 200,10 x 70 x 200
+N19,001,1,A,Foot-355,40 x 350 x 8,40 x 350 x 9
+N19,001,2,B,Upright-355-295,40 x 40 x 334,40 x 40 x 335.5
+N19,001,3,C,Upright-3555,40 x 40 x 334,40 x 40 x 335.5
+N19,002,6,A,Foot315,40 x 350 x 8,40 x 350 x 9
+N19,002,7,B,Upright315-295,40 x 40 x 334,40 x 40 x 335.5
+N19,002,8,C,Upright3155,40 x 40 x 334,40 x 40 x 335.5
+N20,003,30,A,Elevator foot,44 x 52 x 12,44 x 52 x 13
+N20,003,29,B,Rear curb,420 x 2 x 43,420 x 3.5 x 43
+S-Dry-exchange,001,1,A,Mount,440 x 580 x 6,440 x 580 x 9
+S-Dry-exchange,001,4,B,Deck beam -85,10 x 580 x 106,10 x 580 x 106
+S-Dry-exchange,001,8,C,Deck beam 75,10 x 580 x 106,10 x 580 x 109
+S-Dry-exchange,001,19,D,entry leg,12 x 12 x 209,15.5 x 12 x 210.5
+S-Dry-exchange,001,27,E,exit leg,12 x 12 x 209,15.5 x 12 x 210.5
+S-Dry-exchange,001,18,F,entry post,12 x 12 x 234,12 x 12 x 235.5
+S-Dry-exchange,001,26,G,exit post,12 x 12 x 234,12 x 12 x 235.5
+S-Reference-witness,001,1,A,Bed,480 x 260 x 12,480 x 260 x 13.5
+S-Reference-witness,001,20,B,Post-125,50 x 30 x 238,52.5 x 30 x 239.5
+S-Reference-witness,001,21,C,Post95,50 x 30 x 238,52.5 x 30 x 239.5
+S-Service-cassette,001,1,A,Bed,420 x 600 x 8,420 x 600 x 11
+S-Service-cassette,001,2,B,L-295,30 x 40 x 292,30 x 40 x 293.5
+S-Service-cassette,001,3,C,L250,30 x 40 x 292,30 x 40 x 293.5
+S-Service-cassette,001,9,D,R-295,30 x 40 x 292,33 x 40 x 293.5
+S-Service-cassette,001,10,E,R250,30 x 40 x 292,30 x 40 x 293.5

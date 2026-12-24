@@ -1,0 +1,16 @@
+item,quantity,replaces,requirement,sets_days,status
+"Enclosed automatic band saw for steel, bar and block",1,H-Stock-saw custom reciprocating cutter,"Section 250 x 250 mm, bars to 3.1 m, automatic feed, guarded, interlocked, CE or AS/NZS conformity papers",yes,UNQUOTED
+Enclosed plate saw for aluminium and plastics,1,H-Stock-saw custom reciprocating cutter,"Plate to 850 mm wide and 35 mm thick (three aluminium plates are 30 to 32 mm), dust and chip extraction. Foil and thin rubber are knife cut",yes,UNQUOTED
+CNC mill with pallet change,2,H-Mill-drill,"Parts to 880 x 600 mm in one setting, frame bars and panels to 1.7 m by indexing, rigid tapping M2 to M8, probe",yes,UNQUOTED
+CNC lathe with bar feed,1,H-Turning,"Study turning times are kept, all turned parts",no,UNQUOTED
+Finishing cell with its own part handler,2,H-Finishing and shared bridge,"Edge break all round, chip capture, part handler belongs to the cell",yes,UNQUOTED
+Transfer lane,3,Single shared transfer,"Independent inbound and outbound lanes, 92 kg single item, each lane can serve every station at reduced rate. Small bought parts travel in one tray per ten",critical,UNQUOTED
+Incoming inspection point,1,Shared S-Reference-witness,All purchased items inspected in the first days so replacements can arrive,no,UNQUOTED
+In-process inspection point,1,S-Reference-witness,"Lot mass balance, dimensions, thread gauges",no,UNQUOTED
+Sealed chip bin on load cell,15,Per-job waste tickets,"Five stations by three streams (steel, aluminium, polymer), swapped on a round once a shift",critical,UNQUOTED
+Hoist over the erection place with a load-tested four-point lifting set,1,Loose lift cables and vacuum spreader,"Machines go in from above before the roof ties, as in the erection plan of the study (hook above 6.37 m). Heaviest machine 340 kg (N18). One certificate for hoist, slings and spreader",no,UNQUOTED
+Solid flat bar S355 100 x 40 x 2928 mm,16,Paired-channel deck beams,"Mill certificate, sawn square, drilled to Frame/holes.csv, two bars per beam",yes,UNQUOTED
+Steel plate bought cut to size,3,"Sawing Bed39/04, N18/48 and JoinDock/3749","854 x 840 x 16, 620 x 580 x 8 and 600 x 420 x 16 mm. Too wide for either saw",no,UNQUOTED
+Access steps with handrails to a floor 923 mm above the slab,1,Nothing in the study: nobody could enter the aisle,"At the west end of the aisle, clear width 600 mm or more where the shelves allow it. Behind the locked door",no,UNQUOTED
+"Self-closing safety gate or guard rail, 1,100 mm high",1,Nothing in the study,"Across the east end of the floor at x 4,362 mm, where it drops 830 mm towards the crane. Fixed to the deck beam, clear of the travel of N01",no,UNQUOTED
+Hand-held suction lifter and long tongs,1,Vacuum cassettes and spreader of the suspended lift,"For the work pieces marked in openings.csv, reach up to 770 mm past the shelf edge, up to 1.3 kg",no,UNQUOTED

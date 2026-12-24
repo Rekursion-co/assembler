@@ -1,0 +1,80 @@
+{
+ "A-Datum-press_30": {
+  "kind": "bore",
+  "dia": 18.1
+ },
+ "A-Service-holder_18": {
+  "kind": "pocket",
+  "at": [
+   981.0,
+   2112.5,
+   654.0
+  ],
+  "dia": 5.24,
+  "depth": 2,
+  "sign": -1
+ },
+ "A-Service-holder_25": {
+  "kind": "pocket",
+  "at": [
+   981.0,
+   1952.5,
+   599.0
+  ],
+  "dia": 5.24,
+  "depth": 2,
+  "sign": -1
+ },
+ "A-Service-holder_40": {
+  "kind": "pocket",
+  "at": [
+   1019.0,
+   2112.5,
+   654.0
+  ],
+  "dia": 5.24,
+  "depth": 2,
+  "sign": 1
+ },
+ "A-Service-holder_47": {
+  "kind": "pocket",
+  "at": [
+   1019.0,
+   1952.5,
+   599.0
+  ],
+  "dia": 5.24,
+  "depth": 2,
+  "sign": 1
+ },
+ "H-Datum-fixture_15": {
+  "kind": "bore",
+  "dia": 12.08
+ },
+ "H-Datum-fixture_22": {
+  "kind": "bore",
+  "dia": 12.086725991695982
+ },
+ "N12_4": {
+  "kind": "pocket",
+  "at": [
+   623.0,
+   2289.0,
+   502.0
+  ],
+  "dia": 14.24,
+  "depth": 36,
+  "sign": 1
+ },
+ "N12_16": {
+  "kind": "pocket",
+  "at": [
+   1303.0,
+   2289.0,
+   502.0
+  ],
+  "dia": 14.24,
+  "depth": 36,
+  "sign": 1
+ }
+}

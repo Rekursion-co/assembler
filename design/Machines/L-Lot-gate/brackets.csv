@@ -1,0 +1,20 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,unit of Servo linear guide,J248,2 x M5x12,4.8,from below,"(1050.0, 2232.0, 782.5) (1080.0, 2232.0, 782.5)",threads of the bought part
+2,screws of the machine parts,Column 70 -285,Top rail 70,,,,,see joints.csv and screws.csv
+3,screw on,J246,carriage of Servo linear guide,"1 x M5x16 with washers 1 mm, 1 x M5x12",4.8,from below,"(1050.0, 2330.0, 738.0) (1080.0, 2330.0, 738.0)",threads of the bought part
+4,screw on,unit of Servo linear guide,J247,2 x M5x10,4.8,from below,"(1050.0, 2132.0, 782.5) (1080.0, 2132.0, 782.5)",threads of the bought part
+5,screw on,J247,Top rail 70,4 x M3x12,1.0,from the right (towards -x),"(1090.0, 2162.9, 711.4) (1090.0, 2179.9, 728.4) (1090.0, 2179.9, 711.4) (1090.0, 2162.9, 723.4)",
+6,screw on,J247,J248,2 x M3x12,1.0,from the front (towards +y),"(1042.4, 2195.5, 786.4) (1091.4, 2195.5, 786.4)",
+7,screws of the machine parts,Sole plate,Foot,,,,,see joints.csv and screws.csv
+8,screws of the machine parts,Sole plate,Land 20 Strain bridge -112 -390,,,,,see joints.csv and screws.csv
+9,screws of the machine parts,Sole plate,Land 22 Strain bridge 111 -390,,,,,see joints.csv and screws.csv
+10,screws of the machine parts,Sole plate,Land 21 Strain bridge 111 -520,,,,,see joints.csv and screws.csv
+11,screws of the machine parts,Sole plate,Land 19 Strain bridge -112 -520,,,,,see joints.csv and screws.csv
+12,screws of the machine parts,Column -90 45,Top rail -90,,,,,see joints.csv and screws.csv
+13,screws of the machine parts,Guide support,Top rail 70,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Column 70 45,Top rail 70,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,Tie,Guide support,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Column -90 -285,Top rail -90,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Tie,Top rail 70,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Camera bracket,Scanner boom,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Reader,Camera bracket,,,,,see joints.csv and screws.csv

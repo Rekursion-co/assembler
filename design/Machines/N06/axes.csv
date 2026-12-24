@@ -1,0 +1,5 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N06,N06/X1,x,jaw-1,micro,"Closing slide-1, Closing slide1",2,10.0,mm,1.97,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+N06,N06/Y2,y,boom,servo,"Y belt way-1, Y belt way1",2,570.0,mm,6.5,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,1948,0.049,0.059,4.7,4.7,1.2,2.4,0.2,0.2,23.5,none,ganged pair
+N06,N06/Z3,z,jaw-1,servo,"Lift screw-1, Lift screw1",2,129.0,mm,2.56,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2378,0.031,0.039,6.5,6.2,1.0,0.2,0.13,0.2,20.6,brake,ganged pair
+N06,N06/R4,r,turn-1,servo,"Braked rotary-1, Braked rotary1",2,180.0,deg,0.04,0.5,Nm at the driven shaft,CS-42S,2:1 S3M belt,4-axis EtherCAT step drive,65,0.263,0.343,1.7,1.6,37.1,766.7,0.94,1.2,3.0,none,

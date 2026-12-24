@@ -1,0 +1,31 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,Block160,J013,3 x M5x16,4.8,from above,"(1164.5, 2359.0, 838.0) (1185.5, 2348.0, 838.0) (1164.5, 2348.0, 838.0)",
+2,screws of the machine parts,Sole plate,Land 19 Raised seat,,,,,see joints.csv and screws.csv
+3,screw on,J013,carriage of Y belt servo,4 x M5x16 with washers 1 mm,4.8,from the right (towards -x),"(1160.0, 2398.5, 786.6) (1160.0, 2398.5, 816.6) (1160.0, 2428.5, 786.6) (1160.0, 2428.5, 816.6)",threads of the bought part
+4,screw on,unit of Y belt servo,J014,2 x M5x10,4.8,from the right (towards -x),"(1115.5, 2133.5, 786.6) (1115.5, 2133.5, 816.6)",threads of the bought part
+5,screw on,J014,Post160_-260,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1160.0, 2071.0, 742.1) (1160.0, 2089.0, 766.1) (1160.0, 2089.0, 742.1)",
+6,screw on,unit of Y belt servo,J015,2 x M5x10,4.8,from the right (towards -x),"(1115.5, 2433.5, 786.6) (1115.5, 2433.5, 816.6)",threads of the bought part
+7,screw on,Lift saddle foot,carriage of Z braked screw,6 x M3x12,1.0,from the front (towards +y),"(982.5, 2251.5, 650.0) (997.5, 2251.5, 650.0) (982.5, 2251.5, 660.0) (997.5, 2251.5, 660.0) (982.5, 2251.5, 700.0) (997.5, 2251.5, 700.0)",threads of the bought part
+8,screw on,J016,nut of Z braked screw,2 x M4x16,2.4,from the front (towards +y),"(952.0, 2253.5, 696.0) (967.0, 2253.5, 703.0)",
+9,screw on,J016,Lift saddle,2 x M4x12,2.4,from the left (towards +x),"(972.0, 2237.5, 727.0) (972.0, 2247.5, 727.0)",
+10,screw on,J017,fixed block of Z braked screw,"1 x M5x12, 1 x M5x20",4.8,from the back (towards -y),"(948.5, 2281.5, 680.5) (967.5, 2281.5, 685.5)",
+11,screw on,rail of Z braked screw,J018,4 x M5x12,4.8,from the front (towards +y),"(984.5, 2269.5, 642.83) (995.5, 2269.5, 689.83) (984.5, 2269.5, 689.83) (995.5, 2269.5, 642.83)",
+12,screw on,J018,J017,2 x M5x20,4.8,from below,"(980.5, 2294.0, 676.0) (981.5, 2305.0, 676.0)",
+13,screw on,rail of Z braked screw,J019,4 x M5x12,4.8,from the front (towards +y),"(984.5, 2269.5, 734.17) (995.5, 2269.5, 789.17) (984.5, 2269.5, 789.17) (995.5, 2269.5, 734.17)",
+14,screw on,J017,J019,2 x M5x20,4.8,from the left (towards +x),"(986.0, 2286.0, 752.17) (986.0, 2289.0, 775.17)",
+15,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Land 19 Raised seat,Raised seat,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Sole plate,Land 31 Dock screwnest1,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Sole plate,Land 21 Dock screwnest-1,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Boom,Bridge,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Block-190,Bridge,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Lift saddle,Index arm,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Block160,Bridge,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,nest-1-1,nest-1 lip-1,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,nest1-1,nest1 lip-1,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,nest-11,nest-1 lip1,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,nest11,nest1 lip1,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,Hook actuator1,Hook beam,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,Probe arm-1,Hook beam,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,Probe arm1,Hook beam,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,Hook tab-1,Hook actuator-1,,,,,see joints.csv and screws.csv

@@ -1,0 +1,18 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J231,unit of Belt servo axis,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 21x28 mm. Leave it overnight"
+2,screw on,unit of Belt servo axis,J229,2 x M5x10,4.8,from below,"(929.0, 2221.5, 778.5) (959.0, 2221.5, 778.5)",threads of the bought part
+3,screw on,unit of Belt servo axis,J230,2 x M5x10,4.8,from below,"(929.0, 2421.5, 778.5) (959.0, 2421.5, 778.5)",threads of the bought part
+4,screws of the machine parts,Post -80 -14,Beam -80,,,,,see joints.csv and screws.csv
+5,screws of the machine parts,Post -80 -295,Beam -80,,,,,see joints.csv and screws.csv
+6,screw on,J228,carriage of Belt servo axis,2 x M5x20,4.8,from below,"(959.0, 2404.0, 734.0) (959.0, 2434.0, 734.0)",threads of the bought part
+7,screw on,J229,Beam -80,"1 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(920.0, 2199.5, 713.5) (920.0, 2230.5, 721.5) (920.0, 2230.5, 710.5)",
+8,screw on,J230,Beam -80,2 x M3x12,1.0,from above,"(927.9, 2510.4, 726.0) (936.9, 2510.4, 726.0)",
+9,screw on,J231,Home switch,2 x M4x16,2.4,from the back (towards -y),"(984.0, 2478.5, 738.0) (995.0, 2478.5, 740.0)",
+10,screws of the machine parts,Sole plate,Base,,,,,see joints.csv and screws.csv
+11,screws of the machine parts,Sole plate,Land 17 Raised insert,,,,,see joints.csv and screws.csv
+12,screws of the machine parts,Truck,Arm,,,,,see joints.csv and screws.csv
+13,screws of the machine parts,Post 60 -295,Beam 60,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Post 60 -14,Beam 60,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,Rail bed,Beam 60,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Imager,Arm,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Strobe,Arm,,,,,see joints.csv and screws.csv

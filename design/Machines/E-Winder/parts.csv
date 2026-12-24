@@ -1,0 +1,32 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1,MAKE,EN AW-6082-T651,560x460x10,6.9552,"clear anodise 10 um, mask bores",mechanical,500.7,36
+002,Riser-56,2,MAKE,EN AW-6082-T651,20x360x90,1.7496,"clear anodise 10 um, mask bores",mechanical,179.6,13
+003,Riser36,4,MAKE,EN AW-6082-T651,20x360x90,1.7496,"clear anodise 10 um, mask bores",mechanical,144.9,7
+004,Linear motor,6,BUY,purchased,60x360x94,2.0304,none,axis E-Winder/Y2,153.9,0
+005,Way-56,3,MAKE,S275JR,20x360x16,0.9043,zinc phosphate and oil,mechanical,158.8,5
+006,Way36,5,MAKE,S275JR,20x360x16,0.9043,zinc phosphate and oil,mechanical,116.0,5
+007,Tow shoe,7,MAKE,S275JR,50x205x12,0.9655,zinc phosphate and oil,mechanical,121.7,8
+008,Cassette,9,MAKE,EN AW-6082-T651,120x120x8,0.311,"clear anodise 10 um, mask bores",mechanical,144.9,4
+009,Coupler,8,BUY,purchased,40x10x10,0.004,none,mechanical,35.0,0
+010,Payoff brake,20,BUY,purchased,110x110x130,1.573,none,axis E-Winder/F11,213.1,0
+011,Servo bearing pair,10,BUY,purchased,80x80x38,1.1,none,axis E-Winder/R7,110.0,0
+012,Arbor (drawn in Units/),12,UNIT,"C45 ground, h6",8x8x8,0.0032,,mechanical,35.0,0
+013,Capstan drive,26,BUY,purchased,40x40x15,0.85,none,axis E-Winder/R9,35.0,0
+014,Nozzle bracket,29,MAKE,EN AW-6082-T651,41x40x15,0.0664,"clear anodise 10 um, mask bores",mechanical,35.0,4
+015,Lead keeper,19,BUY,clip actuator with keeper,10x3x2,0.0001,none,mechanical,35.0,0
+016,Key chuck,13,MAKE,"C45 ground, h6",48x48x6,0.0852,zinc phosphate and oil,mechanical,35.0,5
+017,Clip actuator,17,MAKE,S275JR,12x4x6,0.0023,zinc phosphate and oil,mechanical,35.0,0
+018,Lower cheek,18 14,MAKE,G10/FR-4 glass laminate,88x88x9,0.0347,none,mechanical,35.0,6
+019,Ceramic tube,30,MAKE,"borosilicate, ground edge",39x6x10,0.0058,none,mechanical,10.0,0
+020,Knife,32,MAKE,S275JR,1x6x5,0.0002,zinc phosphate and oil,mechanical,35.0,0
+021,Feed roll (drawn in Units/),27,UNIT,NBR 70 Shore A,20x20x14,0.0053,,mechanical,10.0,0
+022,Pinch roll (drawn in Units/),28,UNIT,NBR 70 Shore A,20x20x14,0.0053,,mechanical,10.0,0
+023,Shear body,31,BUY,purchased,24x15x16,0.0058,none,axis E-Winder/Y5,35.0,0
+024,Load eye,25,BUY,purchased,24x20x20,0.0096,none,analog,10.0,0
+025,Sleeve,15,MAKE,POM-C natural,60x60x12,0.0306,none,mechanical,35.0,8
+026,Cap,16,MAKE,POM-C natural,84x84x4,0.0313,none,mechanical,35.0,4
+027,Slide,24,MAKE,EN AW-6082-T651,45x30x40,0.1458,"clear anodise 10 um, mask bores",mechanical,15.7,7
+028,Servo Z rail,23,BUY,purchased,45x15x80,0.054,none,axis E-Winder/Z6,35.0,0
+029,Copper reel,21,MAKE,CW004A half hard,100x100x80,5.6297,none,loose tool or test piece,0,0
+030,Column,22,MAKE,EN AW-6082-T651,45x60x220,1.6038,"clear anodise 10 um, mask bores",mechanical,150.2,4
+031,Sole plate,B001,MAKE,EN AW-6082-T651,572x472x10,7.2896,"clear anodise 10 um, mask bores",mechanical,500.7,16

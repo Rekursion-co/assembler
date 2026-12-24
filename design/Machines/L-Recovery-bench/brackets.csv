@@ -1,0 +1,32 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J253,unit of Braked rack drive,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 20x22 mm. Leave it overnight"
+2,screws of the machine parts,Grade scale,Grade liner,,,,,see joints.csv and screws.csv
+3,screws of the machine parts,6061 scale,6061 liner,,,,,see joints.csv and screws.csv
+4,screws of the machine parts,Reuse scale,Reuse liner,,,,,see joints.csv and screws.csv
+5,screw on,X saddle,carriage of X belt axis,2 x M5x20,4.8,from below,"(970.0, 2439.5, 837.0) (970.0, 2469.5, 837.0)",threads of the bought part
+6,screw on,unit of X belt axis,J249,2 x M5x10,4.8,from below,"(760.0, 2439.5, 881.5) (760.0, 2469.5, 881.5)",threads of the bought part
+7,screw on,J249,Post-1,2 x M3x12,1.0,from above,"(689.9, 2488.4, 837.0) (701.9, 2494.4, 837.0)",
+8,screw on,J250,carriage of Y guided belt,2 x M5x16 with washers 1 mm,4.8,from the right (towards -x),"(962.0, 2435.0, 731.0) (962.0, 2465.0, 731.0)",threads of the bought part
+9,screw on,Reach,J250,4 x M4x16,2.4,from the right (towards -x),"(972.0, 2413.0, 741.0) (972.0, 2478.0, 751.0) (972.0, 2413.0, 751.0) (972.0, 2478.0, 741.0)",
+10,screw on,unit of Y guided belt,J251,2 x M5x10,4.8,from the right (towards -x),"(917.5, 2457.5, 731.0) (917.5, 2457.5, 761.0)",threads of the bought part
+11,screw on,Vertical rack with J252,carriage of Braked rack drive,4 x M5x20,4.8,from the left (towards +x),"(1068.6, 2279.5, 713.0) (1068.6, 2309.5, 713.0) (1068.6, 2279.5, 743.0) (1068.6, 2309.5, 743.0)",threads of the bought part
+12,screw on,J253,Drive bridge,2 x M3x12,1.0,from below,"(1088.0, 2261.4, 736.0) (1097.0, 2255.4, 736.0)",
+13,screw on,unit of Braked rack drive,J254,2 x M5x10,4.8,from the left (towards +x),"(1113.1, 2279.5, 809.0) (1113.1, 2309.5, 809.0)",threads of the bought part
+14,screw on,J254,J253,2 x M4x16,2.4,from the right (towards -x),"(1121.1, 2256.5, 757.0) (1121.1, 2267.5, 760.0)",
+15,screws of the machine parts,Sole plate,Deck,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Reach,Y saddle,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Reach,Drive bridge,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Head bracket,Vertical rack,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Latching magnet,Head bracket,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Flux sensor,Head bracket,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Grade liner,Grade cheek1,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Grade liner,Grade cheek-1,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Reuse liner,Reuse cheek1,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Reuse liner,Reuse cheek-1,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,6061 liner,6061 cheek1,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,6061 liner,6061 cheek-1,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,Grade liner,Grade end-1,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,Grade liner,Grade end1,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,Reuse liner,Reuse end-1,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,Reuse liner,Reuse end1,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,6061 liner,6061 end1,,,,,see joints.csv and screws.csv

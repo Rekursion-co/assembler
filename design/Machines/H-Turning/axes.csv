@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Turning,H-Turning/X1,x,tool,servo,Feed motor,1,14.1,mm,0.41,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1966,0.143,0.152,1.6,1.8,1.2,0.0,0.59,0.6,47.7,none,
+H-Turning,H-Turning/X2,x,-1,passive,,0,4.0,mm,0.11,0,,,,,,,,,,,,,,,,"spring-closed chuck, opened by the catch ram with the spindle stopped"
+H-Turning,H-Turning/Y3,y,-1,passive,,0,4.0,mm,0.11,0,,,,,,,,,,,,,,,,same chuck stroke seen after the spindle turns
+H-Turning,H-Turning/Z4,z,lift,servo,Guided electric lift,1,60.0,mm,0.61,600,calculated: opens a spring chuck that holds the parting torque twice over,CS-57,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2339,0.19,0.243,1.6,1.5,1.0,0.1,0.5,0.6,80.2,brake,"full force only while the chuck is held open, under a third of the cycle"
+H-Turning,H-Turning/R5,r,spin,servo,Servo spindle,1,1440.0,deg,0.94,1.25,Nm at the driven shaft,A6-400W,3:1 toothed belt,A6-EC drive,2700,0.439,0.447,2.7,9.2,1.5,4.1,0.35,0.1,155.1,brake,"parting cut 1.25 Nm with a sharp insert, trip at 1.9 Nm"
+H-Turning,H-Turning/R6,r,-1,passive,,0,1440.0,deg,0.05,0,,,,,,,,,,,,,,,,turns with the spindle
+H-Turning,H-Turning/R7,r,1,passive,,0,1440.0,deg,0.05,0,,,,,,,,,,,,,,,,turns with the spindle

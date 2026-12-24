@@ -1,0 +1,26 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,mast,1 2,MAKE,EN AW-6082-T651,300x280x310,8.1,"clear anodise 10 um, mask bores",mechanical,542.1,28
+002,F240 X motor rail,20,BUY,purchased,192x62x14,0.1667,none,axis E-Linear/X1,110.0,0
+003,keyed sled,21,MAKE,POM-C natural,56x46x8,0.0291,none,mechanical,10.0,4
+004,back iron,22,MAKE,S275JR,40x32x5,0.0502,zinc phosphate and oil,mechanical,35.0,6
+005,N42,23,BUY,purchased,20x20x10,0.0031,none,mechanical,35.0,0
+006,comb0,26,MAKE,G10/FR-4 glass laminate,2x20x10,0.0007,none,mechanical,35.0,2
+007,comb1,28,MAKE,G10/FR-4 glass laminate,2x20x10,0.0007,none,mechanical,35.0,2
+008,pole,24,MAKE,S275JR,20x20x12,0.0377,zinc phosphate and oil,mechanical,35.0,0
+009,return0,25,MAKE,S275JR,8x32x22,0.0442,zinc phosphate and oil,mechanical,35.0,4
+010,return1,27,MAKE,S275JR,8x32x22,0.0442,zinc phosphate and oil,mechanical,35.0,4
+011,probe foot,19,BUY,FR-4 assembly,33x20x12,0.0151,none,mechanical,10.0,0
+012,end turn-218.5,13 14 15 16,MAKE,CW004A half hard,23x27x8,0.0129,none,mechanical,10.0,0
+013,insulating shoe,12,MAKE,G10/FR-4 glass laminate,28x26x3.73,0.005,none,mechanical,10.0,2
+014,pinned dummy,11,MAKE,S275JR,20x24x13.27,0.05,zinc phosphate and oil,mechanical,10.0,3
+015,force bridge,10,BUY,purchased,20x20x20,0.008,none,analog,35.0,0
+016,crossarm,9,MAKE,EN AW-6082-T651,71x30x15,0.0863,"clear anodise 10 um, mask bores",mechanical,35.0,6
+017,braked Z slide,8 7,BUY,purchased,60x60x160,0.5742,none,axis E-Linear/Z3,23.8,0
+018,Y shoe,3 4,BUY,linear guide,120x260x50,3.1644,none,axis E-Linear/Y2,421.7,0
+019,optical gap and Hall head,18,BUY,purchased,17x40x181,0.1231,none,analog,10.0,0
+020,offset bracket,6,MAKE,EN AW-6082-T651,65x80x25,0.351,"clear anodise 10 um, mask bores",mechanical,139.8,4
+021,inspection arm,17,MAKE,EN AW-6082-T651,50x60x25,0.2025,"clear anodise 10 um, mask bores",mechanical,116.7,4
+022,reach,5,MAKE,EN AW-6082-T651,110x195x30,1.7374,"clear anodise 10 um, mask bores",mechanical,178.8,14
+023,Sole plate,B001,MAKE,EN AW-6082-T651,312x468x10,3.9424,"clear anodise 10 um, mask bores",mechanical,340.5,32
+024,Land 20 F240 X motor rail,B002,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,113.5,6
+025,Land 20 F240 X motor rail,B003,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,111.2,6

@@ -1,0 +1,9 @@
+place,work,kind,substance,limit_mg_m3,limit_from,made_mg_h,made_from,caught,opening_m2,distance_m,air_speed_m_s,air_m3_h,person_at_it,damper
+Solder bench,"wires and probes by hand, 5 g of solder wire an hour",hood,rosin fume counted wholly as formaldehyde,0.1,"rosin core solder pyrolysis products, WEL list page 40",150,"assumption: 3 % flux in the wire, all of it turns to fume",0.9,0.0201,0.12,0.5,225,yes,benches
+N09,"oven, 5 g of paste a run, four runs in eight hours",box,rosin fume counted wholly as formaldehyde,0.1,"rosin core solder pyrolysis products, WEL list page 40",275,"assumption: 11 % flux in the paste, all of it turns to fume",0.98,0.025,,0.4,40,no,
+H-Polymer,"printing ASA, 110 micrograms a minute",box,styrene,85,"styrene, monomer, WEL list page 42",6.6,"highest styrene rate for ABS and HIPS in Azimi 2016, doi 10.1021/acs.est.5b04983. ASA was not in that test, it is a relative of ABS",0.8,0.04,,0.4,60,no,
+Glue bench,"degreasing with isopropyl alcohol, 100 ml an hour",hood,isopropyl alcohol,491,"isopropyl alcohol, WEL list page 29",78500,"all of it evaporates, 785 g a litre",0.9,0.0201,0.12,0.5,225,yes,benches
+Glue bench epoxy,"toughened epoxy, 50 g an hour, on the same bench under the same hood",hood,epichlorohydrin,1.9,"epichlorohydrin, WEL list page 24",0.5,assumption: 10 mg left in each kg of resin. Take the figure from the safety data sheet of the glue,0.9,0.0201,0.12,0.5,0,yes,benches
+C-Board-production,"hood at the machine, no person near it",box,none,,,0,,1,0.02,,0.4,40,no,
+N06,"hood at the machine, no person near it",box,none,,,0,,1,0.02,,0.4,40,no,
+N18,"lock 0.196 m3, air change of the study 70 m3/h",box,none,,,0,,1,0.03,,0.4,70,no,

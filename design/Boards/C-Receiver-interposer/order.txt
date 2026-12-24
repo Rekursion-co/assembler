@@ -1,0 +1,2 @@
+C-Receiver-interposer: 112 x 74 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 1 fitted, order 5.
+Glue to a 2.4 mm glass-epoxy plate to make the 4 mm height. The ten probe sleeves are soldered into the inner holes, the wires to the test terminals into the outer ones. Row A is the 18 mm socket, row B the 2.54 mm socket. Check the outside diameter of the sleeve before ordering: the holes are 1.5 mm.

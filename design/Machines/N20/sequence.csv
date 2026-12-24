@@ -1,0 +1,34 @@
+step,fit,units,members,route,path,joints,minutes
+0,023 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,027 Land 15 Covered drag belt1 (drawn in Units/),1,B005,"[[2, 1, 0]]",-z,N20-B001-B005:screw 1xM4x16 2.8 Nm,1.4
+2,026 Land 15 Covered drag belt1 (drawn in Units/),1,B004,"[[2, 1, 0]]",-z,N20-B001-B004:screw 1xM4x16 2.8 Nm,1.4
+3,025 Land 5 Covered drag belt-1 (drawn in Units/),1,B003,"[[2, 1, 0]]",-z,N20-B001-B003:screw 1xM4x16 2.8 Nm,1.4
+4,024 Land 5 Covered drag belt-1 (drawn in Units/),1,B002,"[[2, 1, 0]]",-z,N20-B001-B002:screw 1xM4x16 2.8 Nm,1.4
+5,029 Land 28 Front curb,1,B007,"[[2, 1, 0]]",-z,N20-B001-B007:screw 2xM4x16 2.8 Nm,1.7
+6,028 Land 28 Front curb,1,B006,"[[2, 1, 0]]",-z,N20-B001-B006:screw 2xM4x16 2.8 Nm,1.7
+7,001 Tray mount-1,1,9,"[[2, 1, 0]]",-z,N20-B001-9:screw 1xM4x16 2.8 Nm,1.4
+8,002 Tray mount1,1,19,"[[2, 1, 0]]",-z,N20-B001-19:screw 1xM4x16 2.8 Nm,1.4
+9,003 Rear curb,1,30 29,"[[2, 1, 0]]",-z,N20-B001-30:screw 2xM4x12 2.8 Nm,1.7
+10,004 Scoop,1,32,"[[2, 1, 0]]",-z,N20-E005:screw 2xM4x20 2.8 Nm; N20-E004:screw 2xM2.5x8 0.7 Nm,2.8
+11,005 Covered drag belt-1,1,5 6 7 8,"[[2, 1, 0]]",-z,N20-B002-5:screw 2xM4x10 2.8 Nm; N20-B003-5:screw 2xM4x10 2.8 Nm,2.4
+12,006 Covered drag belt1,1,15 16 17 18,"[[2, 1, 0]]",-z,N20-B004-15:screw 2xM4x10 2.8 Nm; N20-B005-15:screw 2xM4x10 2.8 Nm,2.4
+13,033 Suction pipe,1,A1,"[[2, 1, 0]]",-z,N20-A1-Scoop:screw 2xM4x20 2.8 Nm; N20-A1-Elevator_foot:bond,5.7
+14,007 Front curb,1,28,"[[2, 1, 0]]",-z,N20-A1-Front_curb:screw 4xM2.5x8 0.7 Nm,3.1
+15,008 Land 26 Fall1,1,27 B014,"[[2, 1, 0]]",-z,N20-B001-B014:screw 2xM2.5x12 0.7 Nm,2.0
+16,009 Fall1,1,26,"[[2, 1, 0]]",-z,N20-B014-26:screw 2xM2x5 0.35 Nm,2.0
+17,032 Land 25 Fall0,1,B015,"[[2, 1, 0]]",-z,N20-B001-B015:screw 2xM2.5x12 0.7 Nm,2.0
+18,010 Fall0,1,25,"[[2, 1, 0]]",-z,N20-B015-25:screw 2xM2x5 0.35 Nm,2.0
+19,031 Land 24 Bridge,1,B009,"[[2, 1, 0]]",-z,N20-B001-B009:screw 4xM4x20 2.8 Nm,2.4
+20,030 Land 24 Bridge,1,B008,"[[2, 1, 0]]",-z,N20-B001-B008:screw 4xM4x20 2.8 Nm,2.4
+21,013 Bridge,1,24,"[[2, 1, 0]]",-z,N20-B009-24:screw 2xM2.5x6 0.7 Nm; N20-B008-24:screw 2xM2.5x6 0.7 Nm,3.1
+22,012 Apron bracket1,1,20,"[[1, 1, 0]]",-y,N20-E023:screw 2xM2.5x6 0.7 Nm,2.0
+23,011 Apron bracket-1,1,10,"[[1, 1, 0]]",-y,N20-E022:screw 2xM2.5x6 0.7 Nm,2.0
+24,016 Centre lip,1,23,"[[2, 1, 0]]",-z,N20-E021:plain slide,3
+25,015 Belt way1,1,11 12,"[[2, 1, 0]]",-z,N20-B001-11:screw 5xM4x10 2.8 Nm,2.8
+26,014 Belt way-1,1,1 2,"[[2, 1, 0]]",-z,N20-B001-1:screw 5xM4x10 2.8 Nm,2.8
+27,017 Wings,1,22,"[[2, 1, 0]]",-z,N20-E020:bond,5
+28,018 Raking light-1,1,4,"[[2, 1, 0]]",-z,N20-E016:screw 1xM4x8 2.8 Nm,1.4
+29,019 Raking light1,1,14,"[[2, 1, 0]]",-z,N20-E027:screw 1xM4x8 2.8 Nm,1.4
+30,020 Crossbar,1,21,"[[2, 1, 0]]",-z,N20-E019:bond,5
+31,021 Lift rod-1 (drawn in Units/),1,3,"[[2, 1, 0]]",-z,N20-E018:plain slide; N20-E017:screw 1xM2.5x10 0.7 Nm,3.5
+32,022 Lift rod1 (drawn in Units/),1,13,"[[2, 1, 0]]",-z,N20-E024:plain slide; N20-E025:screw 1xM2.5x10 0.7 Nm,3.5

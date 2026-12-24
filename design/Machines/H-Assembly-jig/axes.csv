@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Assembly-jig,H-Assembly-jig/X1,x,end,micro,end guide,1,6.0,mm,0.1,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+H-Assembly-jig,H-Assembly-jig/Y2,y,advance,servo,linear motor,1,100.0,mm,2.15,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,833,0.048,0.055,7.1,7.4,2.9,0.8,0.2,0.2,16.2,none,
+H-Assembly-jig,H-Assembly-jig/Y3,y,jaw-120,micro,servo guide-120,1,6.0,mm,0.14,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+H-Assembly-jig,H-Assembly-jig/Y4,y,jaw120,micro,servo guide120,1,6.0,mm,0.12,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+H-Assembly-jig,H-Assembly-jig/Z5,z,feed-25,servo,Z servo,1,17.0,mm,0.03,60,study: 60 N through the holders,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,344,0.186,0.19,2.3,2.7,7.0,0.0,0.78,0.8,19.4,brake,
+H-Assembly-jig,H-Assembly-jig/Z6,z,plunge,passive,,0,12.0,mm,1.5,0,,,,,,,,,,,,,,,,screw feed follows the spindle turn
+H-Assembly-jig,H-Assembly-jig/R7,r,feed-25,servo,"feed spindle-25, feed spindle25",2,3600.0,deg,0.01,0.3,Nm at the driven shaft,CS-42S,2:1 S3M belt,4-axis EtherCAT step drive,1000,0.158,0.159,1.9,2.2,2.4,1.0,0.56,0.6,21.0,none,

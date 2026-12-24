@@ -1,0 +1,42 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,DIO8,1,Disconnect A
+2,DIO8,2,Disconnect B
+2,DIO8,9,Code reader
+3,AI8,1,Matrix meter 1
+3,AI8,2,Matrix meter 2
+3,AI8,3,Seat laser
+4,RL16,1,Matrix meter contact 1
+4,RL16,2,Matrix meter contact 2
+4,RL16,3,Matrix meter contact 3
+4,RL16,4,Matrix meter contact 4
+4,RL16,5,Matrix meter contact 5
+4,RL16,6,Matrix meter contact 6
+4,RL16,7,Matrix meter contact 7
+4,RL16,8,Matrix meter contact 8
+4,RL16,9,Matrix meter contact 9
+4,RL16,10,Matrix meter contact 10
+4,RL16,11,Matrix meter contact 11
+4,RL16,12,Matrix meter contact 12
+4,RL16,13,Matrix meter contact 13
+4,RL16,14,Matrix meter contact 14
+4,RL16,15,Matrix meter contact 15
+4,RL16,16,Matrix meter contact 16
+5,RL16,1,Matrix meter contact 17
+5,RL16,2,Matrix meter contact 18
+5,RL16,3,Matrix meter contact 19
+5,RL16,4,Matrix meter contact 20
+5,RL16,5,Matrix meter contact 21
+5,RL16,6,Matrix meter contact 22
+5,RL16,7,Matrix meter contact 23
+5,RL16,8,Matrix meter contact 24
+5,RL16,9,Matrix meter contact 25
+5,RL16,10,Matrix meter contact 26
+5,RL16,11,Matrix meter contact 27
+5,RL16,12,Matrix meter contact 28
+5,RL16,13,Matrix meter contact 29
+5,RL16,14,Matrix meter contact 30
+5,RL16,15,Matrix meter contact 31
+5,RL16,16,Matrix meter contact 32

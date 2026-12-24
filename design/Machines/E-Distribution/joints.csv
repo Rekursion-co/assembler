@@ -1,0 +1,63 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+E-Distribution-B001-1,054,001,B001,1,Sole plate,Adapter,screw,M5x12,10,counterbore,,5.5,3834,46.744,333.7,17.23,
+E-Distribution-B001-B003,054,056,B001,B003,Sole plate,Land 21 Panel,screw,M4x20,2,counterbore,,2.8,2371,3.775,18.9,37.68,
+E-Distribution-B001-B002,054,055,B001,B002,Sole plate,Land 21 Panel,screw,M4x20,2,counterbore,,2.8,2371,2.508,12.5,56.72,
+E-Distribution-B001-B005,054,058,B001,B005,Sole plate,Land 21 Panel,screw,M4x20,2,counterbore,,2.8,2371,2.449,12.2,58.08,
+E-Distribution-B001-B004,054,057,B001,B004,Sole plate,Land 21 Panel,screw,M4x20,2,counterbore,,2.8,2371,1.828,10.0,71.12,
+E-Distribution-E033,049,052,5,6,Truck -135,Arm -135,screw,M5x20,2,counterbore,,5.5,3834,46.858,334.3,3.44,
+E-Distribution-E034,051,052,12,6,Crossbeam,Arm -135,screw,M4x20,2,counterbore,,2.8,2371,35.177,275.9,2.58,
+E-Distribution-E056,051,053,12,11,Crossbeam,Arm 105,screw,M4x20,2,counterbore,,2.8,2371,15.606,178.0,3.99,
+E-Distribution-E007,001,045,2,4,Pier -135,Servo guide -135,screw,M4x10,2,vendor flange,,2.8,2371,14.019,170.1,4.18,
+E-Distribution-E006,001,045,3,4,Rear pier -135,Servo guide -135,screw,M4x10,2,vendor flange,,2.8,2371,11.36,156.8,4.54,
+E-Distribution-E003,001,004,1,16,Adapter,Matrix meter,plain slide,,0,,,,,2.681,113.4,9,"one of the two hangs in the cabinet or on a pipe, not here"
+E-Distribution-E057,050,053,10,11,Truck 105,Arm 105,screw,M4x16,2,counterbore,,2.8,2371,2.528,112.6,6.31,
+E-Distribution-E030,001,046,8,9,Rear pier 105,Servo guide 105,screw,M4x10,2,vendor flange,,2.8,2371,2.506,112.5,6.32,
+E-Distribution-E031,001,046,7,9,Pier 105,Servo guide 105,contact land,,0,,,,,2.214,111.1,,
+E-Distribution-E035,044,051,13,12,Braked guided ram,Crossbeam,screw,M4x12,2,counterbore,,2.8,1891,1.859,110.0,5.16,
+E-Distribution-E039,043,044,20,19,Die,Slide,screw,M4x12,2,vendor flange,,2.8,880,0.66,10.0,128.0,
+E-Distribution-E002,001,003,1,18,Adapter,Disconnect B,screw,M4x10,2,vendor flange,,2.8,2371,0.609,110.0,6.47,
+E-Distribution-E001,001,002,1,17,Adapter,Disconnect A,screw,M4x10,2,vendor flange,,2.8,2371,0.609,110.0,6.47,
+E-Distribution-E012,005,009,21,50,Panel,Key block 3,screw,M4x16,4,countersunk,,2.8,988,0.185,10.0,224.0,
+E-Distribution-E010,005,008,21,41,Panel,Key block 2,screw,M4x16,4,countersunk,,2.8,988,0.185,10.0,224.0,
+E-Distribution-E009,005,007,21,32,Panel,Key block 1,screw,M4x16,4,countersunk,,2.8,988,0.18,10.0,224.0,
+E-Distribution-E011,005,006,21,23,Panel,Key block 0,screw,M4x16,4,countersunk,,2.8,988,0.18,10.0,224.0,
+E-Distribution-E037,047,051,14,12,Code reader,Crossbeam,screw,M4x12,2,counterbore,,2.8,1891,0.094,10.0,56.74,
+E-Distribution-E036,048,051,15,12,Seat laser,Crossbeam,screw,M4x12,2,counterbore,,2.8,1891,0.094,10.0,56.74,
+E-Distribution-E014,006,011,23,24,Key block 0,Pad 0,screw,M2.5x8,1,countersunk,,0.7,376,0.006,10.0,10.0,
+E-Distribution-E029,009,026,50,57,Key block 3,Pad 15,screw,M2.5x8,1,countersunk,,0.7,376,0.006,10.0,10.0,
+E-Distribution-E015,006,012,23,26,Key block 0,Pad 2,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E028,009,025,50,55,Key block 3,Pad 13,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E018,008,019,41,42,Key block 2,Pad 8,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E019,008,020,41,44,Key block 2,Pad 10,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E020,009,023,50,51,Key block 3,Pad 12,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E052,027,043,25,20,Spring 0,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E048,028,043,27,20,Spring 2,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E044,031,043,34,20,Spring 4,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E040,032,043,36,20,Spring 6,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E041,035,043,43,20,Spring 8,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E045,036,043,45,20,Spring 10,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E049,039,043,52,20,Spring 12,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E053,040,043,54,20,Spring 14,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E021,009,024,50,53,Key block 3,Pad 14,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E054,029,043,29,20,Spring 1,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E050,030,043,31,20,Spring 3,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E046,033,043,38,20,Spring 5,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E042,034,043,40,20,Spring 7,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E043,037,043,47,20,Spring 9,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E047,038,043,49,20,Spring 11,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E027,008,022,41,48,Key block 2,Pad 11,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E051,041,043,56,20,Spring 13,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E055,042,043,58,20,Spring 15,Die,plain slide,,0,,,,,0.005,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+E-Distribution-E024,007,017,32,37,Key block 1,Pad 5,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E023,006,014,23,30,Key block 0,Pad 3,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E025,007,018,32,39,Key block 1,Pad 7,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E026,008,021,41,46,Key block 2,Pad 9,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E022,006,013,23,28,Key block 0,Pad 1,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E017,007,016,32,35,Key block 1,Pad 6,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E016,007,015,32,33,Key block 1,Pad 4,screw,M2.5x8,1,countersunk,,0.7,376,0.005,10.0,10.0,
+E-Distribution-E013,009,010,50,22,Key block 3,Revision tag,bond,,0,,,,,0.003,10.0,30.2,
+E-Distribution-L1-2,001,001,1,2,Adapter,Pier -135,one piece,,0,,,,,20.769,203.8,99,
+E-Distribution-E004,001,001,1,3,Adapter,Rear pier -135,one piece,,0,,,,,16.82,184.1,99,
+E-Distribution-E005,001,001,1,8,Adapter,Rear pier 105,one piece,,0,,,,,7.126,135.6,99,
+E-Distribution-L1-7,001,001,1,7,Adapter,Pier 105,one piece,,0,,,,,6.854,134.3,99,
+free-0,001,005,2,21,Pier -135,Panel,work rests here,,,,,,,,,,

@@ -1,0 +1,563 @@
+fault,dangerous,other_effect,noticed
+"K1 does not drop out, all contacts",no,door stays locked,at the next start
+K1 does not pull in,no,,at the next start
+"K2 does not drop out, all contacts",no,door stays locked,at the next start
+K2 does not pull in,no,,at the next start
+"K3 does not drop out, all contacts",no,,at the next start
+K3 does not pull in,no,door stays locked,when this part is used next
+"K5 does not drop out, all contacts",no,,only by the yearly test of every contact
+K5 does not pull in,no,,only by the yearly test of every contact
+"K6 does not drop out, all contacts",no,the line does not stop: smoke; door stays locked; the line does not stop: open,when this part is used next
+K6 does not pull in,no,,at the next start
+output on terminal 5 stays at 24 V,no,door stays locked,at the next start
+output on terminal 6 stays at 24 V,no,door stays locked,at the next start
+output on terminal 9 stays at 24 V,no,,at the next start
+output on terminal 10 stays at 24 V,no,,only by the yearly test of every contact
+S1 contact 11-12 always closed,no,,when this part is used next
+S1 contact 11-12 always open,no,,at the next start
+S1 contact 21-22 always closed,no,,when this part is used next
+S1 contact 21-22 always open,no,,at the next start
+S2 contact 11-12 always closed,no,,when this part is used next
+S2 contact 11-12 always open,no,,at the next start
+S2 contact 21-22 always closed,no,,when this part is used next
+S2 contact 21-22 always open,no,,at the next start
+S3 contact 11-12 always closed,no,,when this part is used next
+S3 contact 11-12 always open,no,,at the next start
+S3 contact 21-22 always closed,no,,when this part is used next
+S3 contact 21-22 always open,no,,at the next start
+S4 contact 11-12 always closed,no,,when this part is used next
+S4 contact 11-12 always open,no,,at the next start
+S4 contact 21-22 always closed,no,,when this part is used next
+S4 contact 21-22 always open,no,,at the next start
+S5 contact 11-12 always closed,no,,when this part is used next
+S5 contact 11-12 always open,no,,at the next start
+S5 contact 21-22 always closed,no,,when this part is used next
+S5 contact 21-22 always open,no,,at the next start
+S6 contact 11-12 always closed,no,,when this part is used next
+S6 contact 11-12 always open,no,,at the next start
+S6 contact 21-22 always closed,no,,when this part is used next
+S6 contact 21-22 always open,no,,at the next start
+B1 contact 11-12 always closed,no,,when this part is used next
+B1 contact 11-12 always open,no,,at the next start
+B1 contact 21-22 always closed,no,,when this part is used next
+B1 contact 21-22 always open,no,,at the next start
+R1 contact 13-14 always closed,no,,when this part is used next
+R1 contact 13-14 always open,no,,when this part is used next
+OA1 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
+OA1 contact 11-12 always open,no,,at the next start
+OA1 contact 13-14 always closed,no,,only by the yearly test of every contact
+OA1 contact 13-14 always open,no,door stays locked,when this part is used next
+OI1 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
+OI1 contact 11-12 always open,no,,at the next start
+OI1 contact 13-14 always closed,no,,only by the yearly test of every contact
+OI1 contact 13-14 always open,no,door stays locked,when this part is used next
+B2 contact 11-12 always closed,no,,when this part is used next
+B2 contact 11-12 always open,no,,at the next start
+B2 contact 21-22 always closed,no,,when this part is used next
+B2 contact 21-22 always open,no,,at the next start
+R2 contact 13-14 always closed,no,,when this part is used next
+R2 contact 13-14 always open,no,,when this part is used next
+OA2 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
+OA2 contact 11-12 always open,no,,at the next start
+OA2 contact 13-14 always closed,no,,only by the yearly test of every contact
+OA2 contact 13-14 always open,no,door stays locked,when this part is used next
+OI2 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
+OI2 contact 11-12 always open,no,,at the next start
+OI2 contact 13-14 always closed,no,,only by the yearly test of every contact
+OI2 contact 13-14 always open,no,door stays locked,when this part is used next
+B3 contact 11-12 always closed,no,,when this part is used next
+B3 contact 11-12 always open,no,,at the next start
+B3 contact 21-22 always closed,no,,when this part is used next
+B3 contact 21-22 always open,no,,at the next start
+R3 contact 13-14 always closed,no,,when this part is used next
+R3 contact 13-14 always open,no,,when this part is used next
+OA3 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
+OA3 contact 11-12 always open,no,,at the next start
+OA3 contact 13-14 always closed,no,,only by the yearly test of every contact
+OA3 contact 13-14 always open,no,door stays locked,when this part is used next
+OI3 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
+OI3 contact 11-12 always open,no,,at the next start
+OI3 contact 13-14 always closed,no,,only by the yearly test of every contact
+OI3 contact 13-14 always open,no,door stays locked,when this part is used next
+F1 contact 11-12 always closed,no,the line does not stop: smoke,when this part is used next
+F1 contact 11-12 always open,no,,at the next start
+F2 contact 11-12 always closed,no,the line does not stop: smoke,when this part is used next
+F2 contact 11-12 always open,no,,at the next start
+F3 contact 11-12 always closed,no,the line does not stop: smoke,when this part is used next
+F3 contact 11-12 always open,no,,at the next start
+F4 contact 11-12 always closed,no,the line does not stop: smoke,when this part is used next
+F4 contact 11-12 always open,no,,at the next start
+K1 contact 13-14 always closed,no,,only by the yearly test of every contact
+K1 contact 13-14 always open,no,,only by the yearly test of every contact
+K1 contact 21-22 always closed,no,,only by the yearly test of every contact
+K1 contact 21-22 always open,no,door stays locked,at the next start
+K2 contact 13-14 always closed,no,,only by the yearly test of every contact
+K2 contact 13-14 always open,no,,only by the yearly test of every contact
+K2 contact 21-22 always closed,no,,only by the yearly test of every contact
+K2 contact 21-22 always open,no,door stays locked,at the next start
+K3 contact 11-14 always closed,no,,only by the yearly test of every contact
+K3 contact 11-14 always open,no,,only by the yearly test of every contact
+K3 contact 11-12 always closed,no,,only by the yearly test of every contact
+K3 contact 11-12 always open,no,,at the next start
+K3 contact 21-24 always closed,no,,only by the yearly test of every contact
+K3 contact 21-24 always open,no,door stays locked,when this part is used next
+K3 contact 21-22 always closed,no,,only by the yearly test of every contact
+K3 contact 21-22 always open,no,,only by the yearly test of every contact
+K3 contact 31-34 always closed,no,,only by the yearly test of every contact
+K3 contact 31-34 always open,no,door stays locked,when this part is used next
+K3 contact 31-32 always closed,no,,only by the yearly test of every contact
+K3 contact 31-32 always open,no,,only by the yearly test of every contact
+K3 contact 41-44 always closed,no,,only by the yearly test of every contact
+K3 contact 41-44 always open,no,,only by the yearly test of every contact
+K3 contact 41-42 always closed,no,,only by the yearly test of every contact
+K3 contact 41-42 always open,no,,only by the yearly test of every contact
+K5 contact 11-14 always closed,no,,only by the yearly test of every contact
+K5 contact 11-14 always open,no,,only by the yearly test of every contact
+K5 contact 11-12 always closed,no,,only by the yearly test of every contact
+K5 contact 11-12 always open,no,,only by the yearly test of every contact
+K5 contact 21-24 always closed,no,,only by the yearly test of every contact
+K5 contact 21-24 always open,no,,only by the yearly test of every contact
+K5 contact 21-22 always closed,no,,only by the yearly test of every contact
+K5 contact 21-22 always open,no,,only by the yearly test of every contact
+K5 contact 31-34 always closed,no,,only by the yearly test of every contact
+K5 contact 31-34 always open,no,,only by the yearly test of every contact
+K5 contact 31-32 always closed,no,,only by the yearly test of every contact
+K5 contact 31-32 always open,no,,only by the yearly test of every contact
+K5 contact 41-44 always closed,no,,only by the yearly test of every contact
+K5 contact 41-44 always open,no,,only by the yearly test of every contact
+K5 contact 41-42 always closed,no,,only by the yearly test of every contact
+K5 contact 41-42 always open,no,,only by the yearly test of every contact
+K6 contact 11-14 always closed,no,,when this part is used next
+K6 contact 11-14 always open,no,,at the next start
+K6 contact 11-12 always closed,no,,only by the yearly test of every contact
+K6 contact 11-12 always open,no,,only by the yearly test of every contact
+K6 contact 21-24 always closed,no,,when this part is used next
+K6 contact 21-24 always open,no,,at the next start
+K6 contact 21-22 always closed,no,,only by the yearly test of every contact
+K6 contact 21-22 always open,no,,only by the yearly test of every contact
+K6 contact 31-34 always closed,no,,only by the yearly test of every contact
+K6 contact 31-34 always open,no,,only by the yearly test of every contact
+K6 contact 31-32 always closed,no,,only by the yearly test of every contact
+K6 contact 31-32 always open,no,,only by the yearly test of every contact
+K6 contact 41-44 always closed,no,,only by the yearly test of every contact
+K6 contact 41-44 always open,no,,only by the yearly test of every contact
+K6 contact 41-42 always closed,no,,only by the yearly test of every contact
+K6 contact 41-42 always open,no,,only by the yearly test of every contact
+"wire 1 broken, X24S:+ to A1:1",no,door stays locked,at the next start
+"wire 2 broken, A1:4 to X0:0",no,door stays locked,at the next start
+"wire 3 broken, A1:13 to XS:1",no,,at the next start
+"wire 4 broken, XS:1 to S1:11",no,,at the next start
+"wire 5 broken, S1:12 to XS:2",no,,at the next start
+"wire 6 broken, XS:2 to S2:11",no,,at the next start
+"wire 7 broken, S2:12 to XS:3",no,,at the next start
+"wire 8 broken, XS:3 to S3:11",no,,at the next start
+"wire 9 broken, S3:12 to XS:4",no,,at the next start
+"wire 10 broken, XS:4 to S4:11",no,,at the next start
+"wire 11 broken, S4:12 to XS:5",no,,at the next start
+"wire 12 broken, XS:5 to S5:11",no,,at the next start
+"wire 13 broken, S5:12 to XS:6",no,,at the next start
+"wire 14 broken, XS:6 to S6:11",no,,at the next start
+"wire 15 broken, S6:12 to XS:7",no,,at the next start
+"wire 16 broken, XS:7 to K6:11",no,,at the next start
+"wire 17 broken, K6:14 to A1:17",no,,at the next start
+"wire 18 broken, A1:14 to XS:8",no,,at the next start
+"wire 19 broken, XS:8 to S1:21",no,,at the next start
+"wire 20 broken, S1:22 to XS:9",no,,at the next start
+"wire 21 broken, XS:9 to S2:21",no,,at the next start
+"wire 22 broken, S2:22 to XS:10",no,,at the next start
+"wire 23 broken, XS:10 to S3:21",no,,at the next start
+"wire 24 broken, S3:22 to XS:11",no,,at the next start
+"wire 25 broken, XS:11 to S4:21",no,,at the next start
+"wire 26 broken, S4:22 to XS:12",no,,at the next start
+"wire 27 broken, XS:12 to S5:21",no,,at the next start
+"wire 28 broken, S5:22 to XS:13",no,,at the next start
+"wire 29 broken, XS:13 to S6:21",no,,at the next start
+"wire 30 broken, S6:22 to XS:14",no,,at the next start
+"wire 31 broken, XS:14 to K6:21",no,,at the next start
+"wire 32 broken, K6:24 to A1:18",no,,at the next start
+"wire 33 broken, A1:15 to XS:15",no,,at the next start
+"wire 34 broken, XS:15 to B1:11",no,,at the next start
+"wire 35 broken, B1:12 to XS:16",no,,at the next start
+"wire 36 broken, XS:16 to A1:19",no,,at the next start
+"wire 37 broken, A1:16 to XS:17",no,,at the next start
+"wire 38 broken, XS:17 to B1:21",no,,at the next start
+"wire 39 broken, B1:22 to XS:18",no,,at the next start
+"wire 40 broken, XS:18 to A1:20",no,,at the next start
+"wire 41 broken, A1:13 to XS:19",no,,at the next start
+"wire 42 broken, XS:19 to B2:11",no,,at the next start
+"wire 43 broken, B2:12 to XS:20",no,,at the next start
+"wire 44 broken, XS:20 to A1:21",no,,at the next start
+"wire 45 broken, A1:14 to XS:21",no,,at the next start
+"wire 46 broken, XS:21 to B2:21",no,,at the next start
+"wire 47 broken, B2:22 to XS:22",no,,at the next start
+"wire 48 broken, XS:22 to A1:22",no,,at the next start
+"wire 49 broken, A1:15 to XS:23",no,,at the next start
+"wire 50 broken, XS:23 to B3:11",no,,at the next start
+"wire 51 broken, B3:12 to XS:24",no,,at the next start
+"wire 52 broken, XS:24 to A1:23",no,,at the next start
+"wire 53 broken, A1:16 to XS:25",no,,at the next start
+"wire 54 broken, XS:25 to B3:21",no,,at the next start
+"wire 55 broken, B3:22 to XS:26",no,,at the next start
+"wire 56 broken, XS:26 to A1:24",no,,at the next start
+"wire 57 broken, X24S:+ to K1:21",no,door stays locked,at the next start
+"wire 58 broken, K1:22 to K2:21",no,door stays locked,at the next start
+"wire 59 broken, K2:22 to A1:7",no,door stays locked,at the next start
+"wire 60 broken, A1:5 to K1:A1",no,,at the next start
+"wire 61 broken, K1:A2 to X0:0",no,,at the next start
+"wire 62 broken, A1:6 to K2:A1",no,,at the next start
+"wire 63 broken, K2:A2 to X0:0",no,,at the next start
+"wire 64 broken, A1:9 to K3:A1",no,door stays locked,when this part is used next
+"wire 65 broken, K3:A2 to X0:0",no,door stays locked,when this part is used next
+"wire 66 broken, A1:10 to K5:A1",no,,only by the yearly test of every contact
+"wire 67 broken, K5:A2 to X0:0",no,,only by the yearly test of every contact
+"wire 68 broken, X24S:+ to XS:27",no,,at the next start
+"wire 69 broken, XS:27 to F1:11",no,,at the next start
+"wire 70 broken, F1:12 to XS:28",no,,at the next start
+"wire 71 broken, XS:28 to F2:11",no,,at the next start
+"wire 72 broken, F2:12 to XS:29",no,,at the next start
+"wire 73 broken, XS:29 to F3:11",no,,at the next start
+"wire 74 broken, F3:12 to XS:30",no,,at the next start
+"wire 75 broken, XS:30 to F4:11",no,,at the next start
+"wire 76 broken, F4:12 to XS:31",no,,at the next start
+"wire 77 broken, XS:31 to OA1:11",no,,at the next start
+"wire 78 broken, OA1:12 to XS:32",no,,at the next start
+"wire 79 broken, XS:32 to OI1:11",no,,at the next start
+"wire 80 broken, OI1:12 to XS:33",no,,at the next start
+"wire 81 broken, XS:33 to OA2:11",no,,at the next start
+"wire 82 broken, OA2:12 to XS:34",no,,at the next start
+"wire 83 broken, XS:34 to OI2:11",no,,at the next start
+"wire 84 broken, OI2:12 to XS:35",no,,at the next start
+"wire 85 broken, XS:35 to OA3:11",no,,at the next start
+"wire 86 broken, OA3:12 to XS:36",no,,at the next start
+"wire 87 broken, XS:36 to OI3:11",no,,at the next start
+"wire 88 broken, OI3:12 to XS:37",no,,at the next start
+"wire 89 broken, XS:37 to K6:A1",no,,at the next start
+"wire 90 broken, K6:A2 to X0:0",no,,at the next start
+"wire 91 broken, X24S:+ to K3:11",no,,at the next start
+"wire 92 broken, K3:12 to XS:38",no,,when this part is used next
+"wire 93 broken, XS:38 to R1:13",no,,when this part is used next
+"wire 94 broken, R1:14 to XS:39",no,,when this part is used next
+"wire 95 broken, XS:39 to A1:8",no,,when this part is used next
+"wire 96 broken, K3:12 to XS:40",no,,when this part is used next
+"wire 97 broken, XS:40 to R2:13",no,,when this part is used next
+"wire 98 broken, R2:14 to XS:41",no,,when this part is used next
+"wire 99 broken, XS:41 to A1:11",no,,only by the yearly test of every contact
+"wire 100 broken, K3:12 to XS:42",no,,when this part is used next
+"wire 101 broken, XS:42 to R3:13",no,,when this part is used next
+"wire 102 broken, R3:14 to XS:43",no,,when this part is used next
+"wire 103 broken, XS:43 to A1:12",no,,when this part is used next
+"wire 104 broken, K1:22 to K3:21",no,door stays locked,when this part is used next
+"wire 105 broken, K3:24 to XS:44",no,door stays locked,when this part is used next
+"wire 106 broken, XS:44 to OA1:13",no,door stays locked,when this part is used next
+"wire 107 broken, OA1:14 to XS:45",no,door stays locked,when this part is used next
+"wire 108 broken, XS:44 to OI1:13",no,door stays locked,when this part is used next
+"wire 109 broken, OI1:14 to XS:45",no,door stays locked,when this part is used next
+"wire 110 broken, XS:45 to B1:A1",no,door stays locked,when this part is used next
+"wire 111 broken, B1:A2 to XS:46",no,door stays locked,when this part is used next
+"wire 112 broken, XS:46 to K3:31",no,door stays locked,when this part is used next
+"wire 113 broken, K3:24 to XS:47",no,,only by the yearly test of every contact
+"wire 114 broken, XS:47 to OA2:13",no,door stays locked,when this part is used next
+"wire 115 broken, OA2:14 to XS:48",no,door stays locked,when this part is used next
+"wire 116 broken, XS:47 to OI2:13",no,door stays locked,when this part is used next
+"wire 117 broken, OI2:14 to XS:48",no,door stays locked,when this part is used next
+"wire 118 broken, XS:48 to B2:A1",no,,only by the yearly test of every contact
+"wire 119 broken, B2:A2 to XS:49",no,,only by the yearly test of every contact
+"wire 120 broken, XS:49 to K3:31",no,,only by the yearly test of every contact
+"wire 121 broken, K3:24 to XS:50",no,,only by the yearly test of every contact
+"wire 122 broken, XS:50 to OA3:13",no,door stays locked,when this part is used next
+"wire 123 broken, OA3:14 to XS:51",no,door stays locked,when this part is used next
+"wire 124 broken, XS:50 to OI3:13",no,door stays locked,when this part is used next
+"wire 125 broken, OI3:14 to XS:51",no,door stays locked,when this part is used next
+"wire 126 broken, XS:51 to B3:A1",no,,only by the yearly test of every contact
+"wire 127 broken, B3:A2 to XS:52",no,,only by the yearly test of every contact
+"wire 128 broken, XS:52 to K3:31",no,,only by the yearly test of every contact
+"wire 129 broken, K3:34 to X0:0",no,door stays locked,when this part is used next
+"wire 130 broken, X24L:+ to K1:13",no,,only by the yearly test of every contact
+"wire 131 broken, K1:14 to K2:13",no,,only by the yearly test of every contact
+"wire 132 broken, K2:14 to K5:11",no,,only by the yearly test of every contact
+"wire 133 broken, K5:14 to A2:DI1",no,,only by the yearly test of every contact
+"wire 134 broken, K3:21 to K5:21",no,,only by the yearly test of every contact
+"wire 135 broken, X24L:+ to K5:31",no,,only by the yearly test of every contact
+"wire 136 broken, X24L:+ to K6:31",no,,only by the yearly test of every contact
+"wire 137 broken, K6:34 to A2:DI2",no,,only by the yearly test of every contact
+"wire 138 broken, X24C:+ to A2:+",no,,only by the yearly test of every contact
+"wire 139 broken, A2:- to X0:0",no,,only by the yearly test of every contact
+"wire 140 broken, A2:COM to X0:0",no,,only by the yearly test of every contact
+"wire 141 broken, K2:14 to XS:53",no,,only by the yearly test of every contact
+"wire 142 broken, XS:53 to H1:green",no,,only by the yearly test of every contact
+"wire 143 broken, K5:24 to XS:54",no,,only by the yearly test of every contact
+"wire 144 broken, XS:54 to H1:horn",no,,only by the yearly test of every contact
+"wire 145 broken, K5:32 to XS:55",no,,only by the yearly test of every contact
+"wire 146 broken, XS:55 to H1:red",no,,only by the yearly test of every contact
+"wire 147 broken, H1:0 to XS:56",no,,only by the yearly test of every contact
+"wire 148 broken, XS:56 to X0:0",no,,only by the yearly test of every contact
+"wire 149 broken, K2:14 to XS:57",no,,only by the yearly test of every contact
+"wire 150 broken, XS:57 to H2:green",no,,only by the yearly test of every contact
+"wire 151 broken, K5:24 to XS:58",no,,only by the yearly test of every contact
+"wire 152 broken, XS:58 to H2:horn",no,,only by the yearly test of every contact
+"wire 153 broken, K5:32 to XS:59",no,,only by the yearly test of every contact
+"wire 154 broken, XS:59 to H2:red",no,,only by the yearly test of every contact
+"wire 155 broken, H2:0 to XS:60",no,,only by the yearly test of every contact
+"wire 156 broken, XS:60 to X0:0",no,,only by the yearly test of every contact
+"wire 157 broken, K2:14 to XS:61",no,,only by the yearly test of every contact
+"wire 158 broken, XS:61 to H3:green",no,,only by the yearly test of every contact
+"wire 159 broken, K5:24 to XS:62",no,,only by the yearly test of every contact
+"wire 160 broken, XS:62 to H3:horn",no,,only by the yearly test of every contact
+"wire 161 broken, K5:32 to XS:63",no,,only by the yearly test of every contact
+"wire 162 broken, XS:63 to H3:red",no,,only by the yearly test of every contact
+"wire 163 broken, H3:0 to XS:64",no,,only by the yearly test of every contact
+"wire 164 broken, XS:64 to X0:0",no,,only by the yearly test of every contact
+"wire 165 broken, X24L:+ to XS:65",no,,only by the yearly test of every contact
+"wire 166 broken, XS:65 to F1:+",no,,only by the yearly test of every contact
+"wire 167 broken, F1:- to XS:66",no,,only by the yearly test of every contact
+"wire 168 broken, XS:66 to X0:0",no,,only by the yearly test of every contact
+"wire 169 broken, X24L:+ to XS:67",no,,only by the yearly test of every contact
+"wire 170 broken, XS:67 to F2:+",no,,only by the yearly test of every contact
+"wire 171 broken, F2:- to XS:68",no,,only by the yearly test of every contact
+"wire 172 broken, XS:68 to X0:0",no,,only by the yearly test of every contact
+"wire 173 broken, X24L:+ to XS:69",no,,only by the yearly test of every contact
+"wire 174 broken, XS:69 to F3:+",no,,only by the yearly test of every contact
+"wire 175 broken, F3:- to XS:70",no,,only by the yearly test of every contact
+"wire 176 broken, XS:70 to X0:0",no,,only by the yearly test of every contact
+"wire 177 broken, X24L:+ to XS:71",no,,only by the yearly test of every contact
+"wire 178 broken, XS:71 to F4:+",no,,only by the yearly test of every contact
+"wire 179 broken, F4:- to XS:72",no,,only by the yearly test of every contact
+"wire 180 broken, XS:72 to X0:0",no,,only by the yearly test of every contact
+XS:1 touches X24S:+ (24 V),no,,at the next start
+S1:12 touches X24S:+ (24 V),no,,at the next start
+XS:2 touches X24S:+ (24 V),no,,at the next start
+S2:12 touches X24S:+ (24 V),no,,at the next start
+XS:3 touches X24S:+ (24 V),no,,at the next start
+S3:12 touches X24S:+ (24 V),no,,at the next start
+XS:4 touches X24S:+ (24 V),no,,at the next start
+S4:12 touches X24S:+ (24 V),no,,at the next start
+XS:5 touches X24S:+ (24 V),no,,at the next start
+S5:12 touches X24S:+ (24 V),no,,at the next start
+XS:6 touches X24S:+ (24 V),no,,at the next start
+S6:12 touches X24S:+ (24 V),no,,at the next start
+XS:8 touches X24S:+ (24 V),no,,at the next start
+S1:22 touches X24S:+ (24 V),no,,at the next start
+XS:9 touches X24S:+ (24 V),no,,at the next start
+S2:22 touches X24S:+ (24 V),no,,at the next start
+XS:10 touches X24S:+ (24 V),no,,at the next start
+S3:22 touches X24S:+ (24 V),no,,at the next start
+XS:11 touches X24S:+ (24 V),no,,at the next start
+S4:22 touches X24S:+ (24 V),no,,at the next start
+XS:12 touches X24S:+ (24 V),no,,at the next start
+S5:22 touches X24S:+ (24 V),no,,at the next start
+XS:13 touches X24S:+ (24 V),no,,at the next start
+S6:22 touches X24S:+ (24 V),no,,at the next start
+XS:15 touches X24S:+ (24 V),no,,at the next start
+B1:12 touches X24S:+ (24 V),no,,at the next start
+XS:17 touches X24S:+ (24 V),no,,at the next start
+B1:22 touches X24S:+ (24 V),no,,at the next start
+XS:19 touches X24S:+ (24 V),no,,at the next start
+B2:12 touches X24S:+ (24 V),no,,at the next start
+XS:21 touches X24S:+ (24 V),no,,at the next start
+B2:22 touches X24S:+ (24 V),no,,at the next start
+XS:23 touches X24S:+ (24 V),no,,at the next start
+B3:12 touches X24S:+ (24 V),no,,at the next start
+XS:25 touches X24S:+ (24 V),no,,at the next start
+B3:22 touches X24S:+ (24 V),no,,at the next start
+XS:27 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F1:12 touches X24S:+ (24 V),no,the line does not stop: smoke,when this part is used next
+XS:28 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F2:12 touches X24S:+ (24 V),no,the line does not stop: smoke,when this part is used next
+XS:29 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F3:12 touches X24S:+ (24 V),no,the line does not stop: smoke,when this part is used next
+XS:30 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F4:12 touches X24S:+ (24 V),no,the line does not stop: smoke,when this part is used next
+XS:31 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+OA1:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+XS:32 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+OI1:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+XS:33 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+OA2:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+XS:34 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+OI2:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+XS:35 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+OA3:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+XS:36 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+OI3:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
+XS:38 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+R1:14 touches X24S:+ (24 V),no,,when this part is used next
+XS:40 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+R2:14 touches X24S:+ (24 V),no,,when this part is used next
+XS:42 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+R3:14 touches X24S:+ (24 V),no,,when this part is used next
+XS:44 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+OA1:14 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:44 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+OI1:14 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:45 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+B1:A2 touches X24S:+ (24 V),no,door stays locked,when this part is used next
+XS:47 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+OA2:14 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:47 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+OI2:14 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:48 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+B2:A2 touches X24S:+ (24 V),no,door stays locked,when this part is used next
+XS:50 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+OA3:14 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:50 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+OI3:14 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:51 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+B3:A2 touches X24S:+ (24 V),no,door stays locked,when this part is used next
+XS:53 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:54 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:55 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+H1:0 touches X24S:+ (24 V),no,door stays locked,at the next start
+XS:57 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:58 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:59 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+H2:0 touches X24S:+ (24 V),no,door stays locked,at the next start
+XS:61 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:62 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+XS:63 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+H3:0 touches X24S:+ (24 V),no,door stays locked,at the next start
+XS:65 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F1:- touches X24S:+ (24 V),no,door stays locked,at the next start
+XS:67 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F2:- touches X24S:+ (24 V),no,door stays locked,at the next start
+XS:69 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F3:- touches X24S:+ (24 V),no,door stays locked,at the next start
+XS:71 touches X24S:+ (24 V),no,,only by the yearly test of every contact
+F4:- touches X24S:+ (24 V),no,door stays locked,at the next start
+B1:11 touches B1:12,no,,when this part is used next
+B1:11 touches B1:21,no,,at the next start
+B1:11 touches B1:22,no,,at the next start
+B1:12 touches B1:21,no,,at the next start
+B1:12 touches B1:22,no,,at the next start
+B1:21 touches B1:22,no,,when this part is used next
+B2:11 touches B2:12,no,,when this part is used next
+B2:11 touches B2:21,no,,at the next start
+B2:11 touches B2:22,no,,at the next start
+B2:12 touches B2:21,no,,at the next start
+B2:12 touches B2:22,no,,at the next start
+B2:21 touches B2:22,no,,when this part is used next
+B3:11 touches B3:12,no,,when this part is used next
+B3:11 touches B3:21,no,,at the next start
+B3:11 touches B3:22,no,,at the next start
+B3:12 touches B3:21,no,,at the next start
+B3:12 touches B3:22,no,,at the next start
+B3:21 touches B3:22,no,,when this part is used next
+F1:11 touches F1:12,no,the line does not stop: smoke,when this part is used next
+F1:11 touches F1:+,no,,only by the yearly test of every contact
+F1:11 touches F1:-,no,door stays locked,at the next start
+F1:12 touches F1:+,no,the line does not stop: smoke,when this part is used next
+F1:12 touches F1:-,no,door stays locked,at the next start
+F1:+ touches F1:-,no,,only by the yearly test of every contact
+F2:11 touches F2:12,no,the line does not stop: smoke,when this part is used next
+F2:11 touches F2:+,no,,only by the yearly test of every contact
+F2:11 touches F2:-,no,door stays locked,at the next start
+F2:12 touches F2:+,no,the line does not stop: smoke,when this part is used next
+F2:12 touches F2:-,no,door stays locked,at the next start
+F2:+ touches F2:-,no,,only by the yearly test of every contact
+F3:11 touches F3:12,no,the line does not stop: smoke,when this part is used next
+F3:11 touches F3:+,no,,only by the yearly test of every contact
+F3:11 touches F3:-,no,door stays locked,at the next start
+F3:12 touches F3:+,no,the line does not stop: smoke,when this part is used next
+F3:12 touches F3:-,no,door stays locked,at the next start
+F3:+ touches F3:-,no,,only by the yearly test of every contact
+F4:11 touches F4:12,no,the line does not stop: smoke,when this part is used next
+F4:11 touches F4:+,no,,only by the yearly test of every contact
+F4:11 touches F4:-,no,door stays locked,at the next start
+F4:12 touches F4:+,no,the line does not stop: smoke,when this part is used next
+F4:12 touches F4:-,no,door stays locked,at the next start
+F4:+ touches F4:-,no,,only by the yearly test of every contact
+H1:green touches H1:horn,no,,only by the yearly test of every contact
+H1:green touches H1:red,no,,only by the yearly test of every contact
+H1:green touches H1:0,no,,only by the yearly test of every contact
+H1:horn touches H1:red,no,,only by the yearly test of every contact
+H1:horn touches H1:0,no,,at the next start
+H1:red touches H1:0,no,,only by the yearly test of every contact
+H2:green touches H2:horn,no,,only by the yearly test of every contact
+H2:green touches H2:red,no,,only by the yearly test of every contact
+H2:green touches H2:0,no,,only by the yearly test of every contact
+H2:horn touches H2:red,no,,only by the yearly test of every contact
+H2:horn touches H2:0,no,,at the next start
+H2:red touches H2:0,no,,only by the yearly test of every contact
+H3:green touches H3:horn,no,,only by the yearly test of every contact
+H3:green touches H3:red,no,,only by the yearly test of every contact
+H3:green touches H3:0,no,,only by the yearly test of every contact
+H3:horn touches H3:red,no,,only by the yearly test of every contact
+H3:horn touches H3:0,no,,at the next start
+H3:red touches H3:0,no,,only by the yearly test of every contact
+OA1:11 touches OA1:12,no,door stays locked; the line does not stop: open,when this part is used next
+OA1:11 touches OA1:13,no,,only by the yearly test of every contact
+OA1:11 touches OA1:14,no,,only by the yearly test of every contact
+OA1:12 touches OA1:13,no,,only by the yearly test of every contact
+OA1:12 touches OA1:14,no,,only by the yearly test of every contact
+OA1:13 touches OA1:14,no,,only by the yearly test of every contact
+OA2:11 touches OA2:12,no,door stays locked; the line does not stop: open,when this part is used next
+OA2:11 touches OA2:13,no,,only by the yearly test of every contact
+OA2:11 touches OA2:14,no,,only by the yearly test of every contact
+OA2:12 touches OA2:13,no,,only by the yearly test of every contact
+OA2:12 touches OA2:14,no,,only by the yearly test of every contact
+OA2:13 touches OA2:14,no,,only by the yearly test of every contact
+OA3:11 touches OA3:12,no,door stays locked; the line does not stop: open,when this part is used next
+OA3:11 touches OA3:13,no,,only by the yearly test of every contact
+OA3:11 touches OA3:14,no,,only by the yearly test of every contact
+OA3:12 touches OA3:13,no,,only by the yearly test of every contact
+OA3:12 touches OA3:14,no,,only by the yearly test of every contact
+OA3:13 touches OA3:14,no,,only by the yearly test of every contact
+OI1:11 touches OI1:12,no,door stays locked; the line does not stop: open,when this part is used next
+OI1:11 touches OI1:13,no,,only by the yearly test of every contact
+OI1:11 touches OI1:14,no,,only by the yearly test of every contact
+OI1:12 touches OI1:13,no,,only by the yearly test of every contact
+OI1:12 touches OI1:14,no,,only by the yearly test of every contact
+OI1:13 touches OI1:14,no,,only by the yearly test of every contact
+OI2:11 touches OI2:12,no,door stays locked; the line does not stop: open,when this part is used next
+OI2:11 touches OI2:13,no,,only by the yearly test of every contact
+OI2:11 touches OI2:14,no,,only by the yearly test of every contact
+OI2:12 touches OI2:13,no,,only by the yearly test of every contact
+OI2:12 touches OI2:14,no,,only by the yearly test of every contact
+OI2:13 touches OI2:14,no,,only by the yearly test of every contact
+OI3:11 touches OI3:12,no,door stays locked; the line does not stop: open,when this part is used next
+OI3:11 touches OI3:13,no,,only by the yearly test of every contact
+OI3:11 touches OI3:14,no,,only by the yearly test of every contact
+OI3:12 touches OI3:13,no,,only by the yearly test of every contact
+OI3:12 touches OI3:14,no,,only by the yearly test of every contact
+OI3:13 touches OI3:14,no,,only by the yearly test of every contact
+R1:13 touches R1:14,no,,when this part is used next
+R2:13 touches R2:14,no,,when this part is used next
+R3:13 touches R3:14,no,,when this part is used next
+S1:11 touches S1:12,no,,when this part is used next
+S1:11 touches S1:21,no,,at the next start
+S1:11 touches S1:22,no,,at the next start
+S1:12 touches S1:21,no,,at the next start
+S1:12 touches S1:22,no,,at the next start
+S1:21 touches S1:22,no,,when this part is used next
+S2:11 touches S2:12,no,,when this part is used next
+S2:11 touches S2:21,no,,at the next start
+S2:11 touches S2:22,no,,at the next start
+S2:12 touches S2:21,no,,at the next start
+S2:12 touches S2:22,no,,at the next start
+S2:21 touches S2:22,no,,when this part is used next
+S3:11 touches S3:12,no,,when this part is used next
+S3:11 touches S3:21,no,,at the next start
+S3:11 touches S3:22,no,,at the next start
+S3:12 touches S3:21,no,,at the next start
+S3:12 touches S3:22,no,,at the next start
+S3:21 touches S3:22,no,,when this part is used next
+S4:11 touches S4:12,no,,when this part is used next
+S4:11 touches S4:21,no,,at the next start
+S4:11 touches S4:22,no,,at the next start
+S4:12 touches S4:21,no,,at the next start
+S4:12 touches S4:22,no,,at the next start
+S4:21 touches S4:22,no,,when this part is used next
+S5:11 touches S5:12,no,,when this part is used next
+S5:11 touches S5:21,no,,at the next start
+S5:11 touches S5:22,no,,at the next start
+S5:12 touches S5:21,no,,at the next start
+S5:12 touches S5:22,no,,at the next start
+S5:21 touches S5:22,no,,when this part is used next
+S6:11 touches S6:12,no,,when this part is used next
+S6:11 touches S6:21,no,,at the next start
+S6:11 touches S6:22,no,,at the next start
+S6:12 touches S6:21,no,,at the next start
+S6:12 touches S6:22,no,,at the next start
+S6:21 touches S6:22,no,,when this part is used next
+B1:A1 touches B1:A2,no,door stays locked,when this part is used next
+B2:A1 touches B2:A2,no,,only by the yearly test of every contact
+B3:A1 touches B3:A2,no,,only by the yearly test of every contact

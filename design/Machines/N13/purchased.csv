@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+018,Gap eye0,switch,"sensor or switch, 24 V PNP, three wires",20x16x32,10.0,EX-19B-PN x0.5,Panasonic,,inside the space,"One set is a sender and a receiver, so half a set per head"
+019,Gap eye1,switch,"sensor or switch, 24 V PNP, three wires",20x16x32,10.0,EX-19B-PN x0.5,Panasonic,,inside the space,"One set is a sender and a receiver, so half a set per head"
+022,Toggle0,axis N13/Y2,,30x14x65,35.6,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+023,Toggle1,axis N13/Y2,,30x14x65,35.6,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+028,Cup-78,loose tool or test piece,no wiring,36x36x22,95.5,10.01.01.00159,Schmalz,,"reaches 0 mm lower, clear",
+029,Cup42,loose tool or test piece,no wiring,36x36x22,35.0,10.01.01.00159,Schmalz,,"reaches 0 mm lower, clear",
+031,Vacuum switch,loose tool or test piece,no wiring,18x20x20,10.0,DPS-301,Xingyu,,in the cabinet or on the pipe,"Sits on the vacuum pipe next to its valve on the machine's rail, not on the tool. One type everywhere"
+032,Gantry wrist,loose tool or test piece,no wiring,50x50x92,110.0,PART OF ANOTHER ITEM,,,part of another item,Wrist of the frame gantry
+034,Index actuator,axis N13/X1,"Actuonix L12-30-50-12-I, built-in screw",56x20x40,35.0,Actuonix L12-30-50-12-I,Actuonix,,,

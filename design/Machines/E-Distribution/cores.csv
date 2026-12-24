@@ -1,0 +1,72 @@
+wire,device,core,colour,device_terminal,rail_terminal,use
+W004,Disconnect A,1,brown,+,24L+,supply
+W004,Disconnect A,2,blue,-,0V,supply
+W004,Disconnect A,3,black,out,M2:DI1,signal
+W005,Disconnect B,1,brown,+,24L+,supply
+W005,Disconnect B,2,blue,-,0V,supply
+W005,Disconnect B,3,black,out,M2:DI2,signal
+W006,Matrix meter,1,white,point 1,M4:RX1,test point
+W006,Matrix meter,2,brown,point 2,M4:RX2,test point
+W006,Matrix meter,3,green,point 3,M4:RX3,test point
+W006,Matrix meter,4,yellow,point 4,M4:RX4,test point
+W006,Matrix meter,5,grey,point 5,M4:RX5,test point
+W006,Matrix meter,6,pink,point 6,M4:RX6,test point
+W006,Matrix meter,7,blue,point 7,M4:RX7,test point
+W006,Matrix meter,8,red,point 8,M4:RX8,test point
+W006,Matrix meter,9,black,point 9,M4:RX9,test point
+W006,Matrix meter,10,violet,point 10,M4:RX10,test point
+W006,Matrix meter,11,grey-pink,point 11,M4:RX11,test point
+W006,Matrix meter,12,red-blue,point 12,M4:RX12,test point
+W006,Matrix meter,13,white-green,point 13,M4:RX13,test point
+W006,Matrix meter,14,brown-green,point 14,M4:RX14,test point
+W006,Matrix meter,15,white-yellow,point 15,M4:RX15,test point
+W006,Matrix meter,16,yellow-brown,point 16,M4:RX16,test point
+W006,Matrix meter,17,white-grey,point 17,M5:RX1,test point
+W006,Matrix meter,18,grey-brown,point 18,M5:RX2,test point
+W006,Matrix meter,19,white-pink,point 19,M5:RX3,test point
+W006,Matrix meter,20,pink-brown,point 20,M5:RX4,test point
+W006,Matrix meter,21,white-blue,point 21,M5:RX5,test point
+W006,Matrix meter,22,brown-blue,point 22,M5:RX6,test point
+W006,Matrix meter,23,white-red,point 23,M5:RX7,test point
+W006,Matrix meter,24,brown-red,point 24,M5:RX8,test point
+W006,Matrix meter,25,white-black,point 25,M5:RX9,test point
+W006,Matrix meter,26,brown-black,point 26,M5:RX10,test point
+W006,Matrix meter,27,grey-green,point 27,M5:RX11,test point
+W006,Matrix meter,28,yellow-grey,point 28,M5:RX12,test point
+W006,Matrix meter,29,pink-green,point 29,M5:RX13,test point
+W006,Matrix meter,30,yellow-pink,point 30,M5:RX14,test point
+W006,Matrix meter,31,green-blue,point 31,M5:RX15,test point
+W006,Matrix meter,32,yellow-blue,point 32,M5:RX16,test point
+W006,Matrix meter,33,green-red,meter 1+,M3:AI1+,meter
+W006,Matrix meter,34,yellow-red,meter 1-,M3:AI1-,meter
+W006,Matrix meter,35,green-black,meter 2+,M3:AI2+,meter
+W006,Matrix meter,36,yellow-black,meter 2-,M3:AI2-,meter
+W007,Code reader,1,brown,+,24L+,load
+W007,Code reader,2,white,-,M2:DO9,"load, zero from the output"
+W008,Seat laser,1,brown,+,24L+,supply
+W008,Seat laser,2,blue,-,0V,supply
+W008,Seat laser,3,white,signal +,M3:AI3+,4 to 20 mA
+W008,Seat laser,4,green,signal -,M3:AI3-,4 to 20 mA
+rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
+rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
+rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
+rail,on the rail,4,white-blue,X1:4,0V,"zero of the loads, joined here and nowhere else on this rail"
+rail,on the rail,5,green-yellow,X:PE,mounting rail,"earth, 2.5 mm2, end clamp with earth foot"
+rail,on the rail,6,blue,24L+,M2:+,supply of the module
+rail,on the rail,7,white-blue,0V,M2:-,supply of the module
+rail,on the rail,8,white,X:A,M2:A,"RS485, twisted pair from module to module"
+rail,on the rail,9,brown,X:B,M2:B,"RS485, twisted pair from module to module"
+rail,on the rail,10,white-blue,0V,M2:COM,"common of the inputs, so that 24 V counts as on"
+rail,on the rail,11,white-blue,0V,M2:GND,zero of the outputs
+rail,on the rail,12,blue,24L+,M3:+,supply of the module
+rail,on the rail,13,white-blue,0V,M3:-,supply of the module
+rail,on the rail,14,white,M2:A,M3:A,"RS485, twisted pair from module to module"
+rail,on the rail,15,brown,M2:B,M3:B,"RS485, twisted pair from module to module"
+rail,on the rail,16,blue,24L+,M4:+,supply of the module
+rail,on the rail,17,white-blue,0V,M4:-,supply of the module
+rail,on the rail,18,white,M3:A,M4:A,"RS485, twisted pair from module to module"
+rail,on the rail,19,brown,M3:B,M4:B,"RS485, twisted pair from module to module"
+rail,on the rail,20,blue,24L+,M5:+,supply of the module
+rail,on the rail,21,white-blue,0V,M5:-,supply of the module
+rail,on the rail,22,white,M4:A,M5:A,"RS485, twisted pair from module to module"
+rail,on the rail,23,brown,M4:B,M5:B,"RS485, twisted pair from module to module"

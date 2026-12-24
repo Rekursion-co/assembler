@@ -1,0 +1,32 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,base,1,MAKE,EN AW-6082-T651,760x600x8,9.8496,"clear anodise 10 um, mask bores",mechanical,470.4,42
+002,drive pedestal,4,MAKE,EN AW-6082-T651,50x530x62,4.4361,"clear anodise 10 um, mask bores",mechanical,165.7,22
+003,Y cam box,19,BUY,purchased,40x28x94,0.1053,none,axis N04/Y5,35.0,0
+004,X cam box,21,BUY,purchased,24x30x94,0.0677,none,axis N04/X2,35.0,0
+005,encoded belt brake,5,BUY,purchased,50x530x34,0.901,none,axis N04/Y3,33.8,0
+006,Y magnetic follower,20,MAKE,S275JR,12x12x13,0.0147,zinc phosphate and oil,mechanical,35.0,1
+007,X magnetic follower,22,MAKE,S275JR,12x12x13,0.0147,zinc phosphate and oil,mechanical,35.0,1
+008,track-85,2,MAKE,POM-C natural,10x370x108,0.5634,none,mechanical,133.1,5
+009,track75,3,MAKE,POM-C natural,10x370x108,0.5634,none,mechanical,125.7,5
+010,truck,6,MAKE,S275JR,44x70x12,0.2901,zinc phosphate and oil,mechanical,116.6,13
+011,insert,9,MAKE,POM-C natural,230x183x6,0.3619,none,mechanical,124.5,5
+012,sheet,18,MAKE,EN AW-6082-T651,180x140x1,0.068,"clear anodise 10 um, mask bores",loose tool or test piece,0,0
+013,long shoe,15 14,MAKE,POM-C natural,70x14x4,0.005,none,mechanical,35.0,0
+014,short shoe,17 16,MAKE,POM-C natural,15x40x4,0.0031,none,mechanical,35.0,0
+015,drawbar,7,MAKE,S275JR,40x155x10,0.4867,zinc phosphate and oil,mechanical,116.6,8
+016,switch magnet,8,BUY,purchased,36x4x10,0.0014,none,magnet,10.0,0
+017,keeper,10,MAKE,S275JR,36x3x10,0.0085,zinc phosphate and oil,mechanical,35.0,2
+018,datum-70,11,MAKE,S275JR,8x6x4,0.0015,zinc phosphate and oil,mechanical,35.0,1
+019,datum70,12,MAKE,S275JR,8x6x4,0.0015,zinc phosphate and oil,mechanical,35.0,1
+020,short datum,13,MAKE,S275JR,6x10x4,0.0019,zinc phosphate and oil,mechanical,35.0,1
+021,probe0,31,BUY,purchased,8x8x12,0.0006,none,switch,10.0,0
+022,probe1,32,BUY,purchased,8x8x12,0.0006,none,switch,10.0,0
+023,probe2,33,BUY,purchased,8x8x12,0.0006,none,switch,10.0,0
+024,platen,30,MAKE,EN AW-6082-T651,225x84x20,1.0206,"clear anodise 10 um, mask bores",mechanical,196.6,5
+025,cross guide,29 28 27,BUY,purchased,450x59x66,0.5271,none,axis N04/X1,349.4,0
+026,column,26,MAKE,EN AW-6082-T651,35x100x240,2.268,"clear anodise 10 um, mask bores",mechanical,450.1,8
+027,tower,23,MAKE,EN AW-6082-T651,60x40x390,2.5272,"clear anodise 10 um, mask bores",mechanical,274.7,4
+028,strobed camera,25,BUY,optical unit,40x40x45,0.18,none,camera,10.0,0
+029,arm,24,MAKE,EN AW-6082-T651,40x290x12,0.3758,"clear anodise 10 um, mask bores",mechanical,332.5,4
+030,Sole plate,B001,MAKE,EN AW-6082-T651,772x612x10,12.7565,"clear anodise 10 um, mask bores",mechanical,470.4,20
+031,Camera arm return,B002,MAKE,EN AW-6082-T651,40x30x12,0.0389,"clear anodise 10 um, mask bores",mechanical,332.5,4

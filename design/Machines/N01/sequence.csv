@@ -1,0 +1,93 @@
+step,fit,units,members,route,path,joints,minutes
+0,040 truck body 1,1,1a 1b 1c 1d,,"place on levelled granite, datum corner to stops",,5
+1,032 deck (start a bench sub-assembly),1,7,,place in bench vice or on datum plate,,2
+2,023 kept foot,1,8,"[[1, -1, 0]]",+y,N01-E039:screw 4xM4x10 2.8 Nm,2.4
+3,020 keeper toe11,1,39,"[[1, 1, 0]]",-y,N01-E038:screw 7xM3x10 1.2 Nm,3.4
+4,019 keeper toe-11,1,34,"[[1, -1, 0]]",+y,N01-E046:screw 2xM3x10 1.2 Nm,1.7
+5,028 locator cheek11,1,37,"[[1, -1, 0]]",+y,N01-E043:screw 2xM4x10 2.8 Nm,1.7
+6,026 locator cheek-11,1,32,"[[1, -1, 0]]",+y,N01-E042:screw 2xM4x10 2.8 Nm,1.7
+7,025 locator cheek1-1,1,13,"[[1, -1, 0]]",+y,N01-E041:screw 2xM4x10 2.8 Nm,1.7
+8,024 locator cheek-1-1,1,10,"[[1, -1, 0]]",+y,N01-E040:screw 2xM4x10 2.8 Nm,1.7
+9,029 keeper lip11,1,38,"[[1, 1, 0]]",-y,N01-E045:screw 2xM4x10 2.8 Nm; N01-L38-7:screw 2xM3x8 1.2 Nm,2.4
+10,027 keeper lip-11,1,33,"[[1, -1, 0]]",+y,N01-E044:screw 2xM4x10 2.8 Nm; N01-L33-7:screw 2xM3x8 1.2 Nm,2.4
+11,032 deck (start a bench sub-assembly),1,7,,place in bench vice or on datum plate,,2
+12,035 Sole plate (start a bench sub-assembly),1,B001,,place in bench vice or on datum plate,,2
+13,080 Floor packer 3,1,A9,"[[1, -1, 0]]",+y,N01-A9-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+14,079 Floor packer 2,1,A8,"[[1, -1, 0]]",+y,N01-A8-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+15,078 Floor packer 1,1,A7,"[[1, -1, 0]]",+y,N01-A7-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+16,087 Floor packer 10,1,A16,"[[1, -1, 0]]",+y,N01-A16-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+17,086 Floor packer 9,1,A15,"[[1, -1, 0]]",+y,N01-A15-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+18,085 Floor packer 8,1,A14,"[[1, 1, 0]]",-y,N01-A14-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+19,084 Floor packer 7,1,A13,"[[1, 1, 0]]",-y,N01-A13-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+20,083 Floor packer 6,1,A12,"[[1, 1, 0]]",-y,N01-A12-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+21,082 Floor packer 5,1,A11,"[[1, -1, 0]]",+y,N01-A11-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+22,081 Floor packer 4,1,A10,"[[1, -1, 0]]",+y,N01-A10-Sole_plate:screw 2xM4x12 2.8 Nm,1.7
+23,046 Rail bar 2,1,A18,"[[2, 1, 0]]",-z,N01-A18-Sole_plate:screw 4xM4x12 2.8 Nm,2.4
+24,045 Rail bar 1,1,A17,"[[2, 1, 0]]",-z,N01-A17-Sole_plate:screw 4xM4x12 2.8 Nm,2.4
+25,044 Floor rail 2,1,A2,"[[2, 1, 0]]",-z,N01-A2-Rail_bar_2:screw 4xM4x8 2.8 Nm,2.4
+26,043 Floor rail 1,1,A1,"[[2, 1, 0]]",-z,N01-A1-Rail_bar_1:screw 4xM4x8 2.8 Nm,2.4
+27,047 Travel rack,1,A3,"[[2, 1, 0]]",-z,N01-A3-Sole_plate:screw 13xM4x10 2.8 Nm,5.5
+28,077 Travel stop 2,1,A6,"[[2, 1, 0]]",-z,N01-A6-Sole_plate:screw 2xM4x10 2.8 Nm,1.7
+29,076 Travel stop 1,1,A5,"[[2, 1, 0]]",-z,N01-A5-Sole_plate:screw 2xM4x10 2.8 Nm,1.7
+30,039 Land 39 keeper toe11,1,B009,"[[2, 1, 0]]",-z,N01-B001-B009:screw 2xM4x12 2.8 Nm,1.7
+31,038 Land 39 keeper toe11,1,B008,"[[2, 1, 0]]",-z,N01-B001-B008:screw 2xM4x12 2.8 Nm,1.7
+32,037 Land 34 keeper toe-11,1,B007,"[[2, 1, 0]]",-z,N01-B001-B007:screw 2xM4x12 2.8 Nm,1.7
+33,036 Land 34 keeper toe-11,1,B006,"[[2, 1, 0]]",-z,N01-B001-B006:screw 2xM4x12 2.8 Nm,1.7
+34,035 Sole plate (start a bench sub-assembly),1,B001,,place in bench vice or on datum plate,,2
+35,007 mast1,1,41,"[[2, 1, 0]]",-z,N01-E007:screw 4xM6x30 9.5 Nm,14.4
+36,089 Head beam body 2 body 1,1,A22a A22c A22ba A22bb A22bc,"[[2, 1, 0]]",-z,N01-A22-mast1:screw 2xM4x16 2.8 Nm,1.7
+37,050 Gearbox pad,1,A35,"[[2, 1, 0]]",-z,N01-A35-Head_beam:screw 2xM4x12 2.8 Nm,1.7
+38,051 Lift worm gearbox,1,A36,"[[2, 1, 0]]",-z,N01-A36-Gearbox_pad:screw 2xM4x8 2.8 Nm,1.7
+39,009 braked servo (start a bench sub-assembly),1,4,,place in bench vice or on datum plate,,2
+40,052 Lift motor adapter,1,A37,"[[2, 1, 0]]",-z,N01-A37-braked_servo:screw 4xM4x10 2.8 Nm,2.4
+41,009 braked servo (sub-assembly of 2),2,4 A37,"[[2, 1, 0]]",-z,N01-A37-Lift_worm_gearbox:screw 4xM4x10 2.8 Nm,2.4
+42,048 Stop lug,1,A4,"[[1, -1, 0]]",+y,N01-A4-truck_body_1:screw 2xM4x16 2.8 Nm,1.7
+43,001 rail shoe-1-1,1,9,"[[1, -1, 0]]",+y,N01-E001:screw 4xM5x16 5.5 Nm,2.4
+44,004 rail shoe11,1,36,"[[1, -1, 0]]",+y,N01-E004:screw 4xM5x20 5.5 Nm,2.4
+45,003 rail shoe-11,1,31,"[[1, 1, 0]]",-y,N01-E003:screw 4xM5x20 5.5 Nm,2.4
+46,002 rail shoe1-1,1,12,"[[1, -1, 0]]",+y,N01-E002:screw 4xM5x16 5.5 Nm,2.4
+47,066 Idler cheek1 inner,1,A57,"[[1, 1, 0]]",-y,N01-A57-truck_body_2:screw 2xM4x20 2.8 Nm,1.7
+48,065 Idler cheek1 outer,1,A56,"[[1, 1, 0]]",-y,N01-A56-truck_body_2:screw 2xM4x20 2.8 Nm,1.7
+49,058 Idler cheek-1 inner,1,A45,"[[1, -1, 0]]",+y,N01-A45-truck_body_1:screw 2xM4x20 2.8 Nm,1.7
+50,057 Idler cheek-1 outer,1,A44,"[[1, -1, 0]]",+y,N01-A44-truck_body_1:screw 2xM4x20 2.8 Nm,1.7
+51,067 Mast rail1,1,A58 A59,"[[1, -1, 0]]",+y,N01-A58-mast1:screw 2xM4x16 2.8 Nm,1.7
+52,034 guided catch1,1,43,"[[1, -1, 0]]",+y,N01-A59-guided_catch1:screw 6xM4x12 2.8 Nm,3.1
+53,011 crosshead,1,5,"[[1, -1, 0]]",+y,N01-L5-43:screw 1xM4x50 2.8 Nm,3.4
+54,069 Clamp packer1,1,A61,"[[1, -1, 0]]",+y,N01-A61-crosshead:screw 4xM4x55 2.8 Nm,2.4
+55,068 Belt clamp1,1,A60,"[[1, 1, 0]]",-y,N01-A61-Belt_clamp1:screw 2xM4x16 2.8 Nm,1.7
+56,061 Clamp packer-1,1,A49,"[[1, -1, 0]]",+y,N01-A49-crosshead:screw 4xM4x55 2.8 Nm,2.4
+57,060 Belt clamp-1,1,A48,"[[1, 1, 0]]",-y,N01-A49-Belt_clamp-1:screw 2xM4x16 2.8 Nm,1.7
+58,073 Jaw rail1,1,A27 A28,"[[1, -1, 0]]",+y,N01-A27-crosshead:screw 2xM4x10 2.8 Nm,1.7
+59,070 Jaw rail-1,1,A23 A24,"[[1, -1, 0]]",+y,N01-A23-crosshead:screw 2xM4x10 2.8 Nm,1.7
+60,016 jaw drive1,1,44,"[[1, 1, 0]]",-y,N01-L5-44:screw 3xM4x10 2.8 Nm; N01-E048:screw 1xM4x10 2.8 Nm,2.4
+61,015 jaw drive-1,1,18,"[[1, 1, 0]]",-y,N01-L5-18:screw 3xM5x16 5.5 Nm,2.0
+62,074 Jaw arm foot1,1,A33,"[[1, -1, 0]]",+y,N01-A33-Jaw_carriage1:screw 2xM4x8 2.8 Nm; N01-LA33-44:screw 2xM2.5x8 0.7 Nm,2.8
+63,071 Jaw arm foot-1,1,A29,"[[1, -1, 0]]",+y,N01-A29-Jaw_carriage-1:screw 2xM4x8 2.8 Nm; N01-LA29-18:screw 2xM2.5x8 0.7 Nm,2.8
+64,013 linear motor1,1,52,"[[1, -1, 0]]",+y,N01-E017:screw 6xM4x10 2.8 Nm,3.1
+65,012 linear motor-1,1,26,"[[1, -1, 0]]",+y,N01-E016:screw 6xM6x16 9.5 Nm,3.1
+66,018 load shoe1,1,53,"[[1, -1, 0]]",+y,N01-E024:screw 4xM4x16 2.8 Nm,2.4
+67,049 Fork drive plate,1,A20,"[[1, -1, 0]]",+y,N01-LA20-53:screw 2xM4x20 2.8 Nm,1.7
+68,014 fork drive,1,6,"[[1, -1, 0]]",+y,N01-A20-fork_drive:screw 2xM4x10 2.8 Nm,1.7
+69,017 load shoe-1,1,27,"[[1, -1, 0]]",+y,N01-E018:screw 4xM4x16 2.8 Nm; N01-LA20-27:screw 2xM4x20 2.8 Nm,3.1
+70,041 blade-1 body 3,1,29a 29b 29c,"[[1, -1, 0]]",+y,N01-L29-27:screw 2xM3x16 1.2 Nm,1.7
+71,042 blade1 body 3,1,55a 55b 55c,"[[1, -1, 0]]",+y,N01-L55-53:screw 2xM3x16 1.2 Nm,1.7
+72,022 transfer belt1 (drawn in Units/),1,56,"[[1, -1, 0]]",+y,N01-E027:bond,5
+73,021 transfer belt-1 (drawn in Units/),1,30,"[[1, -1, 0]]",+y,N01-E021:bond,5
+74,075 Jaw arm1,1,A34,"[[1, -1, 0]]",+y,N01-A34-Jaw_arm_foot1:screw 2xM4x20 2.8 Nm,1.7
+75,072 Jaw arm-1,1,A30,"[[1, -1, 0]]",+y,N01-A30-Jaw_arm_foot-1:screw 2xM4x20 2.8 Nm,1.7
+76,031 grip1,1,45,"[[1, -1, 0]]",+y,N01-L45-A34:bond,5
+77,030 grip-1,1,19,"[[1, -1, 0]]",+y,N01-L19-A30:bond,5
+78,088 Part eye,1,W1,"[[1, -1, 0]]",+y,N01-W1-guided_catch1:screw 2xM4x10 2.8 Nm,1.7
+79,033 guided catch-1,1,17,"[[1, -1, 0]]",+y,N01-L5-17:screw 3xM4x50 2.8 Nm,2.0
+80,010 travel servo,1,2 A19,"[[2, 1, 0]]",-z,N01-E011:screw 2xM4x10 2.8 Nm; N01-L2-1a:screw 2xM4x16 2.8 Nm,2.4
+81,059 Mast rail-1,1,A46 A47,"[[1, -1, 0]]",+y,N01-A47-guided_catch-1:screw 6xM4x10 2.8 Nm,3.1
+82,005 mast-1,1,15,"[[1, -1, 0]]",+y,N01-E005:screw 4xM6x30 9.5 Nm; N01-A46-mast-1:screw 2xM4x16 2.8 Nm; N01-A22-mast-1:screw 2xM4x16 2.8 Nm,15.8
+83,063 Bearing cheek1 inner,1,A51,"[[2, 1, 0]]",-z,N01-A51-Head_beam:screw 1xM4x20 2.8 Nm,1.4
+84,064 Line shaft1,1,A52,"[[0, -1, 12], [2, 1, 0]]",-z then +x last 12 mm,N01-LA52-A51:ball bearing,5
+85,055 Bearing cheek-1 inner,1,A39,"[[2, 1, 0]]",-z,N01-A39-Head_beam:screw 1xM4x20 2.8 Nm,1.4
+86,056 Line shaft-1,1,A40,"[[0, 1, 12], [2, 1, 0]]",-z then -x last 12 mm,N01-LA40-A39:ball bearing,5
+87,008 belt column1,1,42 A53 A54 A55,"[[2, 1, 0]]",-z,N01-LA52-A53:screw 2xM3x8 1.2 Nm,1.7
+88,006 belt column-1,1,16 A41 A42 A43,"[[2, 1, 0]]",-z,N01-LA40-A41:screw 2xM3x8 1.2 Nm,1.7
+89,062 Bearing cheek1 outer,1,A50,"[[0, 1, 0]]",-x,N01-LA52-A50:ball bearing; N01-A50-Head_beam:screw 1xM4x20 2.8 Nm,5.3
+90,054 Bearing cheek-1 outer,1,A38,"[[0, -1, 0]]",+x,N01-LA40-A38:ball bearing; N01-A38-Head_beam:screw 1xM4x20 2.8 Nm,5.3
+91,053 Second lift brake,1,A21,"[[2, 1, 0]]",-z,N01-A21-Bearing_cheek-1_inner:screw 2xM4x20 2.8 Nm,1.7

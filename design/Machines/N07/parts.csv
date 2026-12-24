@@ -1,0 +1,44 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,bed,1,MAKE,EN AW-6082-T651,810x570x8,9.9727,"clear anodise 10 um, mask bores",mechanical,1105.0,56
+002,-1lower arm,16,MAKE,EN AW-6082-T651,86x44x44,0.4495,"clear anodise 10 um, mask bores",mechanical,182.2,8
+003,1lower arm,27,MAKE,EN AW-6082-T651,86x44x44,0.4495,"clear anodise 10 um, mask bores",mechanical,184.7,8
+004,-1strip slide,13 14,BUY,purchased,85x50x116,0.3293,none,axis N07/X1,10.0,0
+005,1strip slide,24 25,BUY,purchased,85x50x116,0.3293,none,axis N07/X1,10.0,0
+006,shear drive,8,BUY,purchased,14x34x90,0.0428,none,axis N07/Z8,35.0,0
+007,drive base,5,BUY,purchased,68x52x93,0.3288,none,axis N07/F13,110.0,0
+008,trough base,10,MAKE,EN AW-6082-T651,230x28x100,1.7388,"clear anodise 10 um, mask bores",mechanical,123.4,8
+009,guillotine,9,MAKE,S275JR,2x16x20,0.005,zinc phosphate and oil,mechanical,35.0,0
+010,-1applicator,21,BUY,purchased,38x40x70,0.1064,none,mechanical,35.0,0
+011,-1strip indexer,23,BUY,purchased,32x81x114,0.2955,none,axis N07/F12,123.2,0
+012,1applicator,32,BUY,purchased,38x40x70,0.1064,none,mechanical,35.0,0
+013,1strip indexer,34,BUY,purchased,32x81x114,0.2955,none,axis N07/F12,124.0,0
+014,feed trough,11,MAKE,POM-C natural,230x2x16,0.0104,none,mechanical,35.0,0
+015,-1contact,22,MAKE,CW004A half hard,12x4x2,0.0009,none,loose tool or test piece,0,0
+016,1contact,33,MAKE,CW004A half hard,12x4x2,0.0009,none,loose tool or test piece,0,0
+017,lead,12,MAKE,CW004A half hard,240x2x2,0.0068,none,loose tool or test piece,0,0
+018,"finger(-1, -1)",43,MAKE,NBR 70 Shore A,12x2x23,0.0007,none,mechanical,10.0,0
+019,"finger(-1, 1)",44,MAKE,NBR 70 Shore A,12x2x23,0.0007,none,mechanical,10.0,0
+020,"finger(1, -1)",45,MAKE,NBR 70 Shore A,12x2x23,0.0007,none,mechanical,10.0,0
+021,"finger(1, 1)",46,MAKE,NBR 70 Shore A,12x2x23,0.0007,none,mechanical,10.0,0
+022,encoder roll -1 (drawn in Units/),6,UNIT,NBR 70 Shore A,30x30x45,0.0382,,mechanical,10.0,0
+023,encoder roll 1 (drawn in Units/),7,UNIT,NBR 70 Shore A,30x30x45,0.0382,,mechanical,10.0,0
+024,-1vision,15,BUY,purchased,20x32x80,0.0512,none,camera,10.0,0
+025,1vision,26,BUY,purchased,20x32x80,0.0512,none,camera,10.0,0
+026,grip beam,42,BUY,purchased,188x36x15,0.1015,none,axis N07/Y3,35.0,0
+027,-1spine,17,MAKE,S275JR,36x44x137,1.7035,zinc phosphate and oil,mechanical,182.2,4
+028,-1press ram (drawn in Units/),20,UNIT,S275JR,16x20x20,0.0502,,mechanical,35.0,0
+029,1spine,28,MAKE,S275JR,36x44x137,1.7035,zinc phosphate and oil,mechanical,184.7,4
+030,1press ram (drawn in Units/),31,UNIT,S275JR,16x20x20,0.0502,,mechanical,35.0,0
+031,payoff cartridge,4,BUY,purchased,180x78x180,1.9849,none,axis N07/R11,99.4,0
+032,-1upper arm,18,MAKE,S275JR,92x44x36,1.144,zinc phosphate and oil,mechanical,154.0,5
+033,1upper arm,29,MAKE,S275JR,92x44x36,1.144,zinc phosphate and oil,mechanical,154.6,5
+034,quill,41,MAKE,S275JR,20x20x70,0.2198,zinc phosphate and oil,mechanical,35.0,5
+035,Y servo rail,39 38 37,BUY,purchased,44x556x152,1.2695,none,axis N07/Y2,354.1,2
+036,lift servo1,40,BUY,purchased,8x38x92,0.028,none,axis N07/Z7,35.0,0
+037,-1servo,19,BUY,purchased,40x36x82,0.1181,none,axis N07/Z5,35.0,0
+038,1servo,30,BUY,purchased,40x36x82,0.1181,none,axis N07/Z6,35.0,0
+039,tower,35,MAKE,EN AW-6082-T651,46x70x342,2.9733,"clear anodise 10 um, mask bores",mechanical,1105.0,8
+040,cross support,36,MAKE,EN AW-6082-T651,316x70x38,2.2695,"clear anodise 10 um, mask bores",mechanical,1019.1,8
+041,Sole plate,B001,MAKE,EN AW-6082-T651,822x585x10,12.9835,"clear anodise 10 um, mask bores",mechanical,526.3,20
+042,payoff pedestal body 1,2a 2b 2c 2d,MAKE,EN AW-6082-T651,60x30x148,0.6726,"clear anodise 10 um, mask bores",mechanical,295.3,3
+043,mandrel body 1,3a 3b 3c 3d,MAKE,"C45 ground, h6",54x2x54,0.0289,zinc phosphate and oil,mechanical,102.8,1

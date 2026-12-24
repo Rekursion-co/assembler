@@ -1,0 +1,23 @@
+joint,number,type,screws,how,largest_N,lowest_SF
+Bed sill + Floor slab,132,floor anchor,2 x anchor,"nut on the lower wall, spanner through the hole above. Two M10 levelling screws below",4025,2.98
+Bed sill + Nest plate,132,screw,3 x M5x16,into rivet nuts,400,16.5
+Deck beam + Deck foot,16,screw,4 x M6x20,"into the thread of the wall, head inside the tube, driver through the hole on the other side",4100,3.22
+Deck beam + Edge standard,16,screw,4 x M6x10,"into the thread of the wall, head inside the tube, driver through the hole on the other side",4100,3.22
+Deck beam + Shelf panel,18,screw,4 x M4x25,into the thread of the wall,300,17.33
+Deck beam + Sill,56,screw,2 x M8x16,"angle 50x50x5 welded to the end of the sill, thread through the wall of the beam",4100,2.93
+Deck foot + Edge standard,16,screw,4 x M6x10,"into the thread of the wall, head inside the tube, driver through the hole on the other side",4100,3.22
+Deck foot + Floor slab,16,floor anchor,2 x anchor,"foot plate 180x50x8, 40 mm longer than the tube on both sides",4025,4.47
+Edge standard + Floor slab,4,floor anchor,2 x anchor,foot plate 120x30x8 welded to the lower end,4025,4.47
+Edge standard + Rear anchor,4,screw,6 x M5x16,into rivet nuts,400,33.0
+Edge standard + Roof tie,18,screw,4 x M5x12,"into the thread of the wall, head inside the tube, driver through the hole on the other side",4100,2.15
+Edge standard + Shelf panel,64,screw,1 or 2 x M4x10,"into the thread of the wall, head inside the tube, driver through the hole on the other side",300,4.33
+Edge standard + Shelf tie,2,screw,6 x M5x16,into rivet nuts,400,33.0
+Edge standard + Sill,2,screw,4 x M6x10,"into the thread of the wall, head inside the tube, driver through the hole on the other side",4100,3.22
+Edge standard + Tunnel bearer,4,screw,4 x M6x12,"into the thread of the wall, head inside the tube, driver through the hole on the other side",4100,3.22
+Edge standard + Tunnel riser,4,screw,6 x M5x16,into rivet nuts,4100,3.22
+Interface: sole plate of lock unit under nest + Shelf panel,8,screw,4 x M4x16,into blocks 40x40x20 welded under the sheet,300,17.33
+Nose web + Shelf panel,2,screw,1 x M2.5x10,into the thread of the wall,50,8.0
+Nose web + Shelf panel,1,screw,1 x M2x8,into the thread of the wall,50,5.0
+Nose web + Shelf panel,137,screw,1 or 2 x M4x12,into the thread of the wall,50,26.0
+Shelf panel + Shelf panel,67,splice plate,4 x M5x12,"steel plate 80x40x4 under both edges, in the end bars, 2x M5 each side, match drilled",300,29.33
+Shelf panel + Sill,40,screw,4 x M4x25,into the thread of the wall,300,17.33

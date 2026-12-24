@@ -1,0 +1,88 @@
+sequence,step,axis,start,target,seconds
+nominal,1,E-Harness/Z3,0.0,150.0,1.406
+nominal,2,E-Harness/Y1,0.0,-285.0,1.815
+nominal,3,E-Harness/Z3,150.0,0.0,1.406
+nominal,4,E-Harness/Y2,0.0,-3.0,0.186
+nominal,5,E-Harness/Z3,0.0,40.0,0.68
+nominal,6,E-Harness/Y1,-285.0,-225.0,0.832
+nominal,7,E-Harness/Z3,40.0,0.0,0.68
+nominal,8,E-Harness/Y2,-3.0,0.0,0.186
+nominal,9,E-Harness/Z3,0.0,150.0,1.406
+nominal,10,E-Harness/Y1,-225.0,0.0,1.612
+nominal (way back),11,E-Harness/Z3,150.0,0.0,1.406
+parent,1,E-Harness/Z3,0.0,150.0,1.406
+parent (way back),2,E-Harness/Z3,150.0,0.0,1.406
+supply,1,E-Harness/Z3,0.0,150.0,1.406
+supply (way back),2,E-Harness/Z3,150.0,0.0,1.406
+cross,1,E-Harness/Z3,0.0,150.0,1.406
+cross,2,E-Harness/Y1,0.0,-285.0,1.815
+cross,3,E-Harness/Z3,150.0,0.0,1.406
+cross (way back),4,E-Harness/Y1,-285.0,0.0,1.815
+clip,1,E-Harness/Z3,0.0,150.0,1.406
+clip,2,E-Harness/Y1,0.0,-285.0,1.815
+clip,3,E-Harness/Z3,150.0,0.0,1.406
+clip,4,E-Harness/Y2,0.0,-3.0,0.186
+clip,5,E-Harness/Z3,0.0,40.0,0.68
+clip,6,E-Harness/Y1,-285.0,-225.0,0.832
+clip,7,E-Harness/Z3,40.0,0.0,0.68
+clip (way back),8,E-Harness/Y1,-225.0,0.0,1.612
+clip (way back),8,E-Harness/Y2,-3.0,0.0,0.186
+power,1,E-Harness/Z3,0.0,150.0,1.406
+power,2,E-Harness/Y1,0.0,-285.0,1.815
+power,3,E-Harness/Z3,150.0,0.0,1.406
+power,4,E-Harness/Y2,0.0,-3.0,0.186
+power,5,E-Harness/Z3,0.0,40.0,0.68
+power,6,E-Harness/Y1,-285.0,-225.0,0.832
+power,7,E-Harness/Z3,40.0,0.0,0.68
+power (way back),8,E-Harness/Y1,-225.0,0.0,1.612
+power (way back),8,E-Harness/Y2,-3.0,0.0,0.186
+open,1,E-Harness/Z3,0.0,150.0,1.406
+open,2,E-Harness/Y1,0.0,-285.0,1.815
+open,3,E-Harness/Z3,150.0,0.0,1.406
+open,4,E-Harness/Y2,0.0,-3.0,0.186
+open,5,E-Harness/Z3,0.0,40.0,0.68
+open,6,E-Harness/Y1,-285.0,-225.0,0.832
+open,7,E-Harness/Z3,40.0,0.0,0.68
+open,8,E-Harness/Y2,-3.0,0.0,0.186
+open,9,E-Harness/Z3,0.0,150.0,1.406
+open,10,E-Harness/Y1,-225.0,0.0,1.612
+open (way back),11,E-Harness/Z3,150.0,0.0,1.406
+insulation,1,E-Harness/Z3,0.0,150.0,1.406
+insulation,2,E-Harness/Y1,0.0,-285.0,1.815
+insulation,3,E-Harness/Z3,150.0,0.0,1.406
+insulation,4,E-Harness/Y2,0.0,-3.0,0.186
+insulation,5,E-Harness/Z3,0.0,40.0,0.68
+insulation,6,E-Harness/Y1,-285.0,-225.0,0.832
+insulation,7,E-Harness/Z3,40.0,0.0,0.68
+insulation,8,E-Harness/Y2,-3.0,0.0,0.186
+insulation,9,E-Harness/Z3,0.0,150.0,1.406
+insulation,10,E-Harness/Y1,-225.0,0.0,1.612
+insulation (way back),11,E-Harness/Z3,150.0,0.0,1.406
+bend,1,E-Harness/Z3,0.0,150.0,1.406
+bend,2,E-Harness/Y1,0.0,-285.0,1.815
+bend,3,E-Harness/Z3,150.0,0.0,1.406
+bend,4,E-Harness/Y2,0.0,-3.0,0.186
+bend,5,E-Harness/Z3,0.0,40.0,0.68
+bend,6,E-Harness/Y1,-285.0,-225.0,0.832
+bend,7,E-Harness/Z3,40.0,0.0,0.68
+bend,8,E-Harness/Y2,-3.0,0.0,0.186
+bend,9,E-Harness/Z3,0.0,150.0,1.406
+bend,10,E-Harness/Y1,-225.0,0.0,1.612
+bend (way back),11,E-Harness/Z3,150.0,0.0,1.406
+slip,1,E-Harness/Z3,0.0,150.0,1.406
+slip,2,E-Harness/Y1,0.0,-285.0,1.815
+slip,3,E-Harness/Z3,150.0,0.0,1.406
+slip,4,E-Harness/Y2,0.0,-3.0,0.186
+slip (way back),5,E-Harness/Y1,-285.0,0.0,1.815
+slip (way back),5,E-Harness/Y2,-3.0,0.0,0.186
+drop,1,E-Harness/Z3,0.0,150.0,1.406
+drop,2,E-Harness/Y1,0.0,-285.0,1.815
+drop,3,E-Harness/Z3,150.0,0.0,1.406
+drop,4,E-Harness/Y2,0.0,-3.0,0.186
+drop,5,E-Harness/Z3,0.0,40.0,0.68
+drop,6,E-Harness/Y1,-285.0,-225.0,0.832
+drop,7,E-Harness/Z3,40.0,0.0,0.68
+drop,8,E-Harness/Y2,-3.0,0.0,0.186
+drop,9,E-Harness/Z3,0.0,150.0,1.406
+drop,10,E-Harness/Y1,-225.0,0.0,1.612
+drop (way back),11,E-Harness/Z3,150.0,0.0,1.406

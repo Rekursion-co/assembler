@@ -1,0 +1,40 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N12-B001-1,032,005,B001,1,Sole plate,Bed,screw,M6x16,20,countersunk,,9.5,5427,197.078,1085.4,15.0,
+N12-E015,014,016,7,8,LWorm,LScrew,plain slide,,0,,,,,436.153,2205.8,9,"joint of LWorm, drawn in Units/"
+N12-E023,022,024,26,23,Bridge,RGuideShoe,screw,M6x25,2,counterbore,2x6,9.5,5427,408.433,2067.2,8.36,
+N12-L1-14,005,031,1,14,Bed,RRail,contact land,,0,,,,,272.688,1463.4,,
+N12-E019,018,020,9,10,LNutSleeve,LForcePad,plain slide,,0,,,,,271.261,1456.3,9,"joint of LNutSleeve, drawn in Units/"
+N12-E001,005,006,1,3,Bed,LFoot,screw,M5x16,5,counterbore,,5.5,2914,194.533,1072.7,2.04,
+N12-E009,006,014,3,7,LFoot,LWorm,plain slide,,0,,,,,165.13,850.6,9,"joint of LWorm, drawn in Units/"
+N12-E026,022,027,26,27,Bridge,Ballast,screw,M5x25,24,counterbore,,5.5,3834,146.929,834.6,16.54,
+N12-E029,004,031,16,14,RAnchor,RRail,screw,M5x20,4,counterbore,,5.5,3834,113.05,665.2,3.46,
+N12-E004,005,007,1,15,Bed,RFoot,screw,M5x16,4,counterbore,,5.5,2914,107.838,639.2,2.74,
+N12-L1-2,005,030,1,2,Bed,LRail,contact land,,0,,,,,105.526,627.6,,
+N12-L4-7,002,014,4,7,LAnchor,LWorm,plain slide,,0,,,,,71.286,381.4,9,"joint of LWorm, drawn in Units/"
+N12-L15-14,007,031,15,14,RFoot,RRail,contact land,,0,,,,,54.208,371.0,,
+N12-E005,004,007,16,15,RAnchor,RFoot,screw,M5x25,2,counterbore,,5.5,3834,52.916,364.6,3.15,
+N12-E011,007,015,15,19,RFoot,RWorm,plain slide,,0,,,,,38.054,215.3,9,"joint of RWorm, drawn in Units/"
+N12-E027,002,030,4,2,LAnchor,LRail,screw,M4x20,2,counterbore,,2.8,2371,33.793,269.0,2.64,
+N12-E016,015,017,19,20,RWorm,RScrew,plain slide,,0,,,,,32.276,186.4,9,"joint of RWorm, drawn in Units/"
+N12-E002,002,006,4,3,LAnchor,LFoot,screw,M4x20,2,counterbore,,2.8,2371,23.13,215.7,3.3,
+N12-L16-19,004,015,16,19,RAnchor,RWorm,plain slide,,0,,,,,20.63,128.2,9,"joint of RWorm, drawn in Units/"
+N12-L3-2,006,030,3,2,LFoot,LRail,screw,M4x20,2,counterbore,,2.8,2371,19.715,198.6,3.58,
+N12-E020,019,021,21,22,RNutSleeve,RForcePad,plain slide,,0,,,,,18.839,194.2,9,"joint of RNutSleeve, drawn in Units/"
+N12-E013,008,012,30,29,Lever,Input,plain slide,,0,,,,,0.421,35.0,9,"joint of Input, drawn in Units/"
+N12-E022,022,023,26,11,Bridge,LGuideShoe,screw,M4x20,2,counterbore,,2.8,2371,0.409,35.0,20.32,
+N12-E030,029,031,25,14,RStop,RRail,screw,M4x20,2,counterbore,,2.8,2371,0.209,35.0,20.32,
+N12-E028,028,030,13,2,LStop,LRail,screw,M4x20,2,counterbore,,2.8,2371,0.208,35.0,20.32,
+N12-E006,003,004,17,16,RPin14,RAnchor,screw,M3x12,2,counterbore,,1.2,1358,0.193,35.0,11.64,
+N12-E003,001,002,5,4,LPin14,LAnchor,screw,M3x12,2,counterbore,,1.2,1358,0.192,35.0,11.64,
+N12-E014,008,013,30,31,Lever,Grip,bond,,0,,,,,0.126,10.0,11.0,
+N12-E024,023,025,11,12,LGuideShoe,LScaleHead,screw,M4x10,2,vendor flange,,2.8,2371,0.014,10.0,71.12,
+N12-E025,024,026,23,24,RGuideShoe,RScaleHead,screw,M4x10,2,vendor flange,,2.8,2371,0.014,10.0,71.12,
+N12-E008,003,010,17,18,RPin14,RPinSwitch,screw,M3x8,1,vendor flange,,1.2,1358,0.011,10.0,20.37,
+N12-E007,001,009,5,6,LPin14,LPinSwitch,screw,M3x8,1,vendor flange,,1.2,1358,0.011,10.0,20.37,
+N12-L28-7,011,014,28,7,Link,LWorm,plain slide,,0,,,,,2.0,35.0,9,"joint of Link, drawn in Units/"
+N12-L28-19,011,015,28,19,Link,RWorm,plain slide,,0,,,,,2.0,35.0,9,"joint of Link, drawn in Units/"
+N12-L29-19,012,015,29,19,Input,RWorm,plain slide,,0,,,,,2.0,35.0,9,"joint of Input, drawn in Units/"
+N12-E017,016,018,8,9,LScrew,LNutSleeve,plain slide,,0,,,,,293.43,1567.2,9,"joint of LScrew, drawn in Units/"
+N12-E018,017,019,20,21,RScrew,RNutSleeve,plain slide,,0,,,,,21.321,206.6,9,"joint of RScrew, drawn in Units/"
+N12-E021,020,022,10,26,LForcePad,Bridge,plain slide,,0,,,,,205.727,1128.6,4.8,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+N12-E031,031,024,14,23,RRail,RGuideShoe,plain slide,,0,,,,,293.128,1490.6,1.9,0.5 mm UHMW-PE slide tape in a 0.5 mm recess

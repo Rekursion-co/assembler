@@ -1,0 +1,113 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,L-Lot-gate-E006,1,Foot,947.0,2245.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Lot-gate-E006,1,Foot,947.0,2310.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Lot-gate-E006,1,Foot,947.0,2375.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Lot-gate-E006,1,Foot,1001.0,2245.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Lot-gate-E006,1,Foot,1001.0,2310.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Lot-gate-E006,1,Foot,1001.0,2375.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Lot-gate-B001-1,1,Foot,895.0,2155.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,895.0,2233.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,895.0,2311.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,895.0,2389.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,895.0,2467.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,895.0,2545.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,965.0,2155.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,965.0,2233.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,965.0,2311.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,965.0,2389.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,965.0,2467.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,965.0,2545.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1035.0,2155.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1035.0,2233.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1035.0,2311.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1035.0,2389.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1035.0,2467.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1035.0,2545.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1105.0,2155.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1105.0,2233.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1105.0,2311.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1105.0,2389.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1105.0,2467.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-B001-1,1,Foot,1105.0,2545.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Lot-gate-E010,2,Column -90 -285,920.0,2170.0,708.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Lot-gate-E010,2,Column -90 -285,920.0,2190.0,708.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Lot-gate-E009,3,Column -90 45,920.0,2500.0,708.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Lot-gate-E009,3,Column -90 45,920.0,2520.0,708.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Lot-gate-E013,5,Column 70 -285,1080.0,2170.0,708.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Lot-gate-E013,5,Column 70 -285,1080.0,2190.0,708.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Lot-gate-E011,6,Column 70 45,1080.0,2510.0,708.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+007,L-Lot-gate-E015,8,Tie,970.0,2495.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+007,L-Lot-gate-E015,8,Tie,1030.0,2530.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+007,L-Lot-gate-L8-9,8,Tie,992.475,2540.0,711.0,y,-1,2.9,50.0,clearance,2.5,counterbore,5.0,42.5,0
+007,L-Lot-gate-L8-9,8,Tie,1042.525,2540.0,711.0,y,-1,2.9,50.0,clearance,2.5,counterbore,5.0,42.5,0
+007,L-Lot-gate-L8-7,8,Tie,1070.0,2503.725,711.0,x,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+007,L-Lot-gate-L8-7,8,Tie,1070.0,2526.275,711.0,x,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+008,L-Lot-gate-E014,9,Guide support,970.0,2170.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2248.75,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2327.5,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2406.25,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,970.0,2485.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2170.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2248.75,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2327.5,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2406.25,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-E014,9,Guide support,1030.0,2485.0,714.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+008,L-Lot-gate-L8-9,9,Guide support,992.475,2490.0,711.0,y,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+008,L-Lot-gate-L8-9,9,Guide support,1042.525,2490.0,711.0,y,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+008,L-Lot-gate-E012,9,Guide support,1070.0,2243.725,711.0,x,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+008,L-Lot-gate-E012,9,Guide support,1070.0,2406.275,711.0,x,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+011,L-Lot-gate-E009,4,Top rail -90,920.0,2500.0,732.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+011,L-Lot-gate-E009,4,Top rail -90,920.0,2520.0,732.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+011,L-Lot-gate-E010,4,Top rail -90,920.0,2170.0,732.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+011,L-Lot-gate-E010,4,Top rail -90,920.0,2190.0,732.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+012,L-Lot-gate-L8-7,7,Top rail 70,1090.0,2503.725,711.0,x,-1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+012,L-Lot-gate-L8-7,7,Top rail 70,1090.0,2526.275,711.0,x,-1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+012,L-Lot-gate-E012,7,Top rail 70,1090.0,2243.725,711.0,x,-1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+012,L-Lot-gate-E012,7,Top rail 70,1090.0,2406.275,711.0,x,-1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+012,L-Lot-gate-E013,7,Top rail 70,1080.0,2170.0,732.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+012,L-Lot-gate-E013,7,Top rail 70,1080.0,2190.0,732.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+012,L-Lot-gate-E011,7,Top rail 70,1080.0,2510.0,732.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+012,L-Lot-gate-BR001,7,Top rail 70,1090.0,2162.9,711.4,x,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+012,L-Lot-gate-BR002,7,Top rail 70,1090.0,2179.9,728.4,x,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+012,L-Lot-gate-BR003,7,Top rail 70,1090.0,2179.9,711.4,x,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+012,L-Lot-gate-BR004,7,Top rail 70,1090.0,2162.9,723.4,x,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+015,L-Lot-gate-E019,13,Camera bracket,941.0,2171.0,744.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+015,L-Lot-gate-E019,13,Camera bracket,959.0,2191.0,744.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+015,L-Lot-gate-E018,13,Camera bracket,980.0,2170.0,744.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+015,L-Lot-gate-E018,13,Camera bracket,980.0,2192.0,744.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+016,L-Lot-gate-E018,12,Scanner boom,980.0,2170.0,750.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+016,L-Lot-gate-E018,12,Scanner boom,980.0,2192.0,750.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+016,L-Lot-gate-E017,12,Scanner boom,979.0,2365.0,750.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+016,L-Lot-gate-E017,12,Scanner boom,1021.0,2425.0,750.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+017,L-Lot-gate-B001-1,B001,Sole plate,895.0,2155.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,895.0,2233.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,895.0,2311.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,895.0,2389.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,895.0,2467.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,895.0,2545.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,965.0,2155.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,965.0,2233.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,965.0,2311.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,965.0,2389.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,965.0,2467.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,965.0,2545.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1035.0,2155.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1035.0,2233.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1035.0,2311.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1035.0,2389.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1035.0,2467.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1035.0,2545.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1105.0,2155.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1105.0,2233.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1105.0,2311.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1105.0,2389.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1105.0,2467.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-1,B001,Sole plate,1105.0,2545.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+017,L-Lot-gate-B001-B002,B001,Sole plate,888.5,1939.0,450.0,z,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+017,L-Lot-gate-B001-B003,B001,Sole plate,888.5,2069.0,450.0,z,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+017,L-Lot-gate-B001-B004,B001,Sole plate,1111.5,1939.0,450.0,z,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+017,L-Lot-gate-B001-B005,B001,Sole plate,1111.5,2069.0,450.0,z,1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+018,L-Lot-gate-B001-B002,B002,Land 19 Strain bridge -112 -520,888.5,1939.0,460.0,z,1,3.3,8.3,tapped,4,,0,0,6.3
+019,L-Lot-gate-B001-B003,B003,Land 20 Strain bridge -112 -390,888.5,2069.0,460.0,z,1,3.3,8.3,tapped,4,,0,0,6.3
+020,L-Lot-gate-B001-B004,B004,Land 21 Strain bridge 111 -520,1111.5,1939.0,460.0,z,1,3.3,8.3,tapped,4,,0,0,6.3
+021,L-Lot-gate-B001-B005,B005,Land 22 Strain bridge 111 -390,1111.5,2069.0,460.0,z,1,3.3,8.3,tapped,4,,0,0,6.3

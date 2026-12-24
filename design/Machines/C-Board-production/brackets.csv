@@ -1,0 +1,43 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J035,unit of Y motor guide1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 16x38 mm. Leave it overnight"
+2,screw on,J036,nut of Brake lift stage1,2 x M5x16,4.8,from the right (towards -x),"(1081.0, 2599.75, 528.0) (1081.0, 2619.75, 535.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Board-production/Z3"
+3,glue in the machine,J036,unit of Y motor guide1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 37x48 mm. Leave it overnight"
+4,screw on,J032,nut of Brake lift stage-1,"1 x M5x20, 1 x M5x16",4.8,from the front (towards +y),"(845.5, 2579.75, 515.0) (876.5, 2579.75, 522.0)",
+5,glue in the machine,J032,unit of Y motor guide-1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 15x28 mm. Leave it overnight"
+6,screw on,J026,carriage of X guide motor,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from below,"(955.0, 2218.75, 745.0) (955.0, 2248.75, 745.0) (985.0, 2218.75, 745.0) (985.0, 2248.75, 745.0)",threads of the bought part
+7,screw on,J029,carriage of Y motor guide-1,"2 x M5x20, 2 x M5x16 with washers 1 mm",4.8,from above,"(874.0, 2408.7, 559.35) (904.0, 2408.7, 559.35) (874.0, 2438.7, 559.35) (904.0, 2438.7, 559.35)",threads of the bought part
+8,screw on,J031,carriage of Brake lift stage-1,4 x M3x12,1.0,from the back (towards -y),"(921.5, 2104.75, 518.5) (936.5, 2104.75, 518.5) (921.5, 2104.75, 528.5) (936.5, 2104.75, 528.5)",threads of the bought part
+9,screw on,Camera,J026,"1 x M5x20, 2 x M5x16",4.8,from below,"(987.5, 2227.25, 715.0) (1001.5, 2251.25, 715.0) (1001.5, 2227.25, 715.0)",
+10,screw on,unit of X guide motor,J027,2 x M5x10,4.8,from below,"(870.0, 2218.75, 789.5) (870.0, 2248.75, 789.5)",threads of the bought part
+11,screw on,J027,Column-1,2 x M4x12,2.4,from the back (towards -y),"(803.0, 2263.75, 740.5) (821.0, 2263.75, 733.5)",
+12,screw on,unit of X guide motor,J028,2 x M5x10,4.8,from below,"(1070.0, 2218.75, 789.5) (1070.0, 2248.75, 789.5)",threads of the bought part
+13,screw on,J028,Column1,3 x M5x16,4.8,from the left (towards +x),"(1175.0, 2245.25, 739.0) (1175.0, 2259.25, 716.0) (1175.0, 2245.25, 716.0)",
+14,screw on,J029,Blade-1,2 x M4x12,2.4,from the left (towards +x),"(898.0, 2403.7, 582.0) (898.0, 2443.7, 586.0)",
+15,screw on,J030,carriage of Y motor guide1,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the left (towards +x),"(1119.0, 2518.7, 533.8) (1119.0, 2518.7, 563.8) (1119.0, 2548.7, 533.8) (1119.0, 2548.7, 563.8)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Board-production/Y2"
+16,screw on,J030,Blade1,2 x M4x12,2.4,from below,"(1091.0, 2513.7, 578.0) (1098.0, 2553.7, 578.0)",
+17,screw on,unit of Y motor guide-1,J031,2 x M5x10,4.8,from above,"(874.0, 2156.2, 514.85) (904.0, 2156.2, 514.85)",threads of the bought part
+18,fix the first rail,Y motor guide1,Y motor guide-1,,,,,pair C-Board-production/Y2: only Y motor guide-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+19,run the travel,Y motor guide1,Y motor guide-1,,,,,"pair C-Board-production/Y2: drives without power, a lift held from below. Y motor guide1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y motor guide1 finds its own place"
+20,tighten the second rail,Y motor guide1,Y motor guide-1,,,,,"pair C-Board-production/Y2: stop the driven part at each screw place of Y motor guide1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+21,shim,Y motor guide1,Y motor guide-1,,,,,"pair C-Board-production/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y motor guide1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y motor guide-1"
+22,glue,Y motor guide1,Y motor guide-1,,,,,"pair C-Board-production/Y2: last of all: a bead of toughened epoxy along the edges of Y motor guide1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+23,screw on,rail of Brake lift stage-1,J033,2 x M4x16,2.4,from above,"(925.0, 2090.75, 505.05) (935.0, 2090.75, 505.05)",
+24,screw on,J034,fixed block of Brake lift stage-1,2 x M5x20,4.8,from the right (towards -x),"(881.0, 2589.25, 555.0) (881.0, 2610.25, 559.0)",
+25,screw on,J033,J034,4 x M5x16,4.8,from below,"(885.5, 2588.25, 478.0) (904.5, 2611.25, 478.0) (885.5, 2611.25, 478.0) (904.5, 2588.25, 478.0)",
+26,screw on,J035,carriage of Brake lift stage1,"2 x M3x12, 2 x M3x10",1.0,from the back (towards -y),"(1063.5, 2104.75, 518.5) (1078.5, 2104.75, 518.5) (1063.5, 2104.75, 528.5) (1078.5, 2104.75, 528.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Board-production/Z3"
+27,screw on,rail of Brake lift stage1,J037,2 x M4x16,2.4,from above,"(1065.0, 2090.75, 505.05) (1075.0, 2090.75, 505.05)","finger tight only: torque comes with ""tighten the second rail"" of C-Board-production/Z3"
+28,screw on,J038,fixed block of Brake lift stage1,"1 x M5x16 with washers 1 mm, 1 x M5x20",4.8,from the front (towards +y),"(1056.0, 2594.25, 511.0) (1076.0, 2594.25, 504.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Board-production/Z3"
+29,fix the first rail,Brake lift stage1,Brake lift stage-1,,,,,pair C-Board-production/Z3: only Brake lift stage-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+30,run the travel,Brake lift stage1,Brake lift stage-1,,,,,"pair C-Board-production/Z3: drives without power, a lift held from below. Brake lift stage1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Brake lift stage1 finds its own place"
+31,tighten the second rail,Brake lift stage1,Brake lift stage-1,,,,,"pair C-Board-production/Z3: stop the driven part at each screw place of Brake lift stage1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+32,shim,Brake lift stage1,Brake lift stage-1,,,,,"pair C-Board-production/Z3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Brake lift stage1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Brake lift stage-1"
+33,glue,Brake lift stage1,Brake lift stage-1,,,,,"pair C-Board-production/Z3: last of all: a bead of toughened epoxy along the edges of Brake lift stage1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+34,screw on,J038,J037,2 x M4x16,2.4,from above,"(1086.0, 2571.25, 478.0) (1089.0, 2582.25, 478.0)",
+35,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+36,screws of the machine parts,Sole plate,Land 16 Skid1,,,,,see joints.csv and screws.csv
+37,screws of the machine parts,Sole plate,Land 6 Skid-1,,,,,see joints.csv and screws.csv
+38,screws of the machine parts,Sole plate,Land 8 Brace-1,,,,,see joints.csv and screws.csv
+39,screws of the machine parts,Sole plate,Land 18 Brace1,,,,,see joints.csv and screws.csv
+40,screws of the machine parts,Blade-1,Tie,,,,,see joints.csv and screws.csv
+41,screws of the machine parts,Seat optical switch1,Blade1,,,,,see joints.csv and screws.csv
+42,screws of the machine parts,Seat optical switch-1,Blade-1,,,,,see joints.csv and screws.csv

@@ -1,0 +1,167 @@
+part,to,mm2,how
+mounting plate of cabinet power,bar in power,6,toothed washer on bare metal
+door of cabinet power,bar in power,6,toothed washer on bare metal
+housing of cabinet power,bar in power,6,toothed washer on bare metal
+mounting plate of cabinet D1,bar in D1,6,toothed washer on bare metal
+door of cabinet D1,bar in D1,6,toothed washer on bare metal
+housing of cabinet D1,bar in D1,6,toothed washer on bare metal
+mounting plate of cabinet D2,bar in D2,6,toothed washer on bare metal
+door of cabinet D2,bar in D2,6,toothed washer on bare metal
+housing of cabinet D2,bar in D2,6,toothed washer on bare metal
+bar in D1,bar in power,10,
+bar in D2,bar in power,10,
+frame bar 1,bar in power,10,main bond of the frame of the line
+frame bar 2,bar in power,10,main bond of the frame of the line
+frame bar 3,bar in power,10,main bond of the frame of the line
+frame bar 4,bar in power,10,main bond of the frame of the line
+machine A-Datum-press,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine A-Lead-comb,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine A-Regrip-cradle,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine A-Service-holder,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine C-Board-production,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine C-Dry-pattern-bench,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine C-Forge-verification,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine C-Offline-controls,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine C-Passive-scanner,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine C-Receiver-adapter,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Conversion,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Distribution,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Drive,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Harness,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Linear,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Metrology,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Rotary,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Storage,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine E-Winder,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Assembly-jig,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Datum-fixture,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Finger-jig,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Finishing,frame bar 1,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Form-press,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Mill-drill,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Polymer,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Stock-saw,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine H-Turning,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine L-Dispatch-station,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine L-Issue-rack,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine L-Lot-gate,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine L-Recovery-bench,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N01,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-41,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-40,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-4,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-39,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-9,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-6,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-36,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-35,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-34,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-33,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-47,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-46,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-5,frame bar 2,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-48,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-45,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-42,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-21,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-18,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-17,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-16,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-30,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-3,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-15,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-12,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-11,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-10,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-27,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-24,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-29,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-28,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-23,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N02-22,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N03,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N04,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N05,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N06,frame bar 3,6,"ring lug M6, toothed washer, paint taken off"
+machine N07,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N08,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N09,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N10,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N11,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N12,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N13,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N14,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N15,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N16,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N17,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N18,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N19,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine N20,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine S-Dry-exchange,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine S-Reference-witness,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine S-Service-cassette,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+machine S-Utility-witness,frame bar 4,6,"ring lug M6, toothed washer, paint taken off"
+"mat and wrist strap, solder bench",frame bar 4,1,"1 Mohm in the cord, plug that fits nothing else"
+"mat and wrist strap, board test bench",frame bar 4,1,"1 Mohm in the cord, plug that fits nothing else"
+door frame front,frame bar 4,6,the door itself over a flat strap
+door frame back,frame bar 4,6,the door itself over a flat strap
+door frame left end,frame bar 4,6,the door itself over a flat strap
+mounting rail A-Datum-press,machine A-Datum-press,2.5,end clamp with earth foot
+mounting rail A-Lead-comb,machine A-Lead-comb,2.5,end clamp with earth foot
+mounting rail A-Regrip-cradle,machine A-Regrip-cradle,2.5,end clamp with earth foot
+mounting rail A-Service-holder,machine A-Service-holder,2.5,end clamp with earth foot
+mounting rail C-Board-production,machine C-Board-production,2.5,end clamp with earth foot
+mounting rail C-Dry-pattern-bench,machine C-Dry-pattern-bench,2.5,end clamp with earth foot
+mounting rail C-Forge-verification,machine C-Forge-verification,2.5,end clamp with earth foot
+mounting rail C-Offline-controls,machine C-Offline-controls,2.5,end clamp with earth foot
+mounting rail C-Passive-scanner,machine C-Passive-scanner,2.5,end clamp with earth foot
+mounting rail C-Receiver-adapter,machine C-Receiver-adapter,2.5,end clamp with earth foot
+mounting rail E-Conversion,machine E-Conversion,2.5,end clamp with earth foot
+mounting rail E-Distribution,machine E-Distribution,2.5,end clamp with earth foot
+mounting rail E-Drive,machine E-Drive,2.5,end clamp with earth foot
+mounting rail E-Harness,machine E-Harness,2.5,end clamp with earth foot
+mounting rail E-Linear,machine E-Linear,2.5,end clamp with earth foot
+mounting rail E-Metrology,machine E-Metrology,2.5,end clamp with earth foot
+mounting rail E-Rotary,machine E-Rotary,2.5,end clamp with earth foot
+mounting rail E-Storage,machine E-Storage,2.5,end clamp with earth foot
+mounting rail E-Winder,machine E-Winder,2.5,end clamp with earth foot
+mounting rail H-Assembly-jig,machine H-Assembly-jig,2.5,end clamp with earth foot
+mounting rail H-Datum-fixture,machine H-Datum-fixture,2.5,end clamp with earth foot
+mounting rail H-Finger-jig,machine H-Finger-jig,2.5,end clamp with earth foot
+mounting rail H-Finishing,machine H-Finishing,2.5,end clamp with earth foot
+mounting rail H-Form-press,machine H-Form-press,2.5,end clamp with earth foot
+mounting rail H-Mill-drill,machine H-Mill-drill,2.5,end clamp with earth foot
+mounting rail H-Polymer,machine H-Polymer,2.5,end clamp with earth foot
+mounting rail H-Stock-saw,machine H-Stock-saw,2.5,end clamp with earth foot
+mounting rail H-Turning,machine H-Turning,2.5,end clamp with earth foot
+mounting rail L-Dispatch-station,machine L-Dispatch-station,2.5,end clamp with earth foot
+mounting rail L-Issue-rack,machine L-Issue-rack,2.5,end clamp with earth foot
+mounting rail L-Lot-gate,machine L-Lot-gate,2.5,end clamp with earth foot
+mounting rail L-Recovery-bench,machine L-Recovery-bench,2.5,end clamp with earth foot
+mounting rail N01,machine N01,2.5,end clamp with earth foot
+mounting rail N02-A,machine N02-41,2.5,end clamp with earth foot
+mounting rail N02-B,machine N02-34,2.5,end clamp with earth foot
+mounting rail N02-C,machine N02-21,2.5,end clamp with earth foot
+mounting rail N02-D,machine N02-11,2.5,end clamp with earth foot
+mounting rail N03,machine N03,2.5,end clamp with earth foot
+mounting rail N04,machine N04,2.5,end clamp with earth foot
+mounting rail N05,machine N05,2.5,end clamp with earth foot
+mounting rail N06,machine N06,2.5,end clamp with earth foot
+mounting rail N07,machine N07,2.5,end clamp with earth foot
+mounting rail N08,machine N08,2.5,end clamp with earth foot
+mounting rail N09,machine N09,2.5,end clamp with earth foot
+mounting rail N10,machine N10,2.5,end clamp with earth foot
+mounting rail N11,machine N11,2.5,end clamp with earth foot
+mounting rail N12,machine N12,2.5,end clamp with earth foot
+mounting rail N13,machine N13,2.5,end clamp with earth foot
+mounting rail N14,machine N14,2.5,end clamp with earth foot
+mounting rail N15,machine N15,2.5,end clamp with earth foot
+mounting rail N16,machine N16,2.5,end clamp with earth foot
+mounting rail N17,machine N17,2.5,end clamp with earth foot
+mounting rail N18,machine N18,2.5,end clamp with earth foot
+mounting rail N19,machine N19,2.5,end clamp with earth foot
+mounting rail N20,machine N20,2.5,end clamp with earth foot
+mounting rail S-Dry-exchange,machine S-Dry-exchange,2.5,end clamp with earth foot
+mounting rail S-Reference-witness,machine S-Reference-witness,2.5,end clamp with earth foot
+mounting rail S-Service-cassette,machine S-Service-cassette,2.5,end clamp with earth foot
+mounting rail S-Utility-witness,machine S-Utility-witness,2.5,end clamp with earth foot

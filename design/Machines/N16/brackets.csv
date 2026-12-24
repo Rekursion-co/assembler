@@ -1,0 +1,88 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J425,Fork clamp L,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 12x26 mm. Leave it overnight"
+2,join on the bench,J426,motor of Y linear motor R,,,,,"2 stainless ball lock ties 7.9 mm, at least 236 mm long, pulled with the tension tool, round the gearhead and through the slots of the bracket"
+3,glue on the bench,J428,Fork clamp L,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 6x12 mm. Leave it overnight"
+4,join on the bench,J436,motor of Lift stage L,,,,,"worm drive band clamp 12 mm, for 73 to 89 mm diameter, round the gearhead and through the slots of the bracket"
+5,join on the bench,J440,motor of Lift stage R,,,,,"worm drive band clamp 12 mm, for 73 to 89 mm diameter, round the gearhead and through the slots of the bracket"
+6,join on the bench,J504,carriage of Lift stage L,,,,,"two M3 carry the load. The turning moment goes into two ears that hold the carriage on both sides: a pair of forces 29 mm apart on 6 x 12 mm of aluminium at 60 MPa allowed. Mill the pocket 0.02 mm wider than the carriage, set it with paste"
+7,join on the bench,J438,carriage of Lift stage R,,,,,"two M3 carry the load. The turning moment goes into two ears that hold the carriage on both sides: a pair of forces 29 mm apart on 6 x 12 mm of aluminium at 60 MPa allowed. Mill the pocket 0.02 mm wider than the carriage, set it with paste"
+8,screw on,J415,nut of X drive L,2 x M4x12,2.4,from the back (towards -y),"(946.0, 2066.25, 491.0) (954.0, 2066.25, 495.0)",
+9,screw on,Skid body 1,free block of X drive L,2 x M3x12,1.0,from below,"(752.9, 2054.15, 467.0) (756.9, 2063.15, 467.0)",
+10,screw on,J418,nut of X drive R,"1 x M4x16, 1 x M4x12",2.4,from the front (towards +y),"(946.0, 2626.25, 474.0) (954.0, 2626.25, 495.0)","finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+11,screw on,Skid body 1,free block of X drive R,2 x M3x12,1.0,from below,"(752.9, 2629.15, 467.0) (756.9, 2638.15, 467.0)","finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+12,screw on,unit of Wipe drive,J422,2 x M5x10,4.8,from the back (towards -y),"(955.0, 2171.75, 645.0) (955.0, 2171.75, 675.0)",threads of the bought part
+13,screw on,J431,carriage of Print rail,4 x M3x12,1.0,from below,"(783.5, 2249.5, 762.0) (798.5, 2249.5, 762.0) (783.5, 2259.5, 762.0) (798.5, 2259.5, 762.0)",threads of the bought part
+14,screw on,J432,fixed block of Print rail,4 x M4x16,2.4,from the left (towards +x),"(770.0, 2431.5, 686.5) (770.0, 2442.5, 706.5) (770.0, 2442.5, 686.5) (770.0, 2431.5, 706.5)",
+15,screw on,J433,free block of Print rail,2 x M4x16,2.4,from the left (towards +x),"(770.0, 2248.5, 696.5) (770.0, 2250.5, 706.5)",
+16,screws of the machine parts,Rear column R,Bridge,,,,,see joints.csv and screws.csv
+17,screw on,Theta table with J414,carriage of X drive L,4 x M3x12,1.0,from above,"(995.0, 2126.75, 486.0) (995.0, 2141.75, 486.0) (1005.0, 2126.75, 486.0) (1005.0, 2141.75, 486.0)",threads of the bought part
+18,screw on,J415,Theta table,4 x M4x12,2.4,from below,"(930.0, 2081.25, 487.0) (970.0, 2096.25, 487.0) (930.0, 2096.25, 487.0) (970.0, 2081.25, 487.0)",
+19,screw on,rail of X drive L,Skid body 1 with J416,4 x M5x12,4.8,from above,"(811.05, 2128.75, 467.0) (1153.05, 2139.75, 467.0) (811.05, 2139.75, 467.0) (1153.05, 2128.75, 467.0)",
+20,screw on,fixed block of X drive L,Skid body 1,2 x M3x16,1.0,from above,"(1143.9, 2061.15, 467.0) (1154.9, 2062.15, 467.0)",
+21,screw on,Theta table with J417,carriage of X drive R,4 x M3x12,1.0,from above,"(995.0, 2506.75, 486.0) (995.0, 2521.75, 486.0) (1005.0, 2506.75, 486.0) (1005.0, 2521.75, 486.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+22,screw on,J418,Theta table,"2 x M5x16, 1 x M5x20",4.8,from below,"(930.5, 2596.75, 487.0) (969.5, 2600.75, 487.0) (958.5, 2612.75, 487.0)",
+23,screw on,rail of X drive R,Skid body 1 with J419,4 x M5x12,4.8,from above,"(811.05, 2508.75, 467.0) (1153.05, 2519.75, 467.0) (811.05, 2519.75, 467.0) (1153.05, 2508.75, 467.0)","finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+24,screw on,fixed block of X drive R,Skid body 1,2 x M3x12,1.0,from above,"(1143.9, 2630.15, 467.0) (1154.9, 2631.15, 467.0)","finger tight only: torque comes with ""tighten the second rail"" of N16/X1"
+25,fix the first rail,X drive R,X drive L,,,,,pair N16/X1: only X drive L: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+26,run the travel,X drive R,X drive L,,,,,"pair N16/X1: drives without power, a lift held from below. X drive R is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. X drive R finds its own place"
+27,tighten the second rail,X drive R,X drive L,,,,,"pair N16/X1: stop the driven part at each screw place of X drive R and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+28,shim,X drive R,X drive L,,,,,"pair N16/X1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under X drive R with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of X drive L"
+29,glue,X drive R,X drive L,,,,,"pair N16/X1: last of all: a bead of toughened epoxy along the edges of X drive R and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+30,screw on,J420,carriage of Wipe drive,4 x M5x16 with washers 1 mm,4.8,from the back (towards -y),"(652.5, 2216.25, 645.0) (652.5, 2216.25, 675.0) (682.5, 2216.25, 645.0) (682.5, 2216.25, 675.0)",threads of the bought part
+31,screw on,J420,N16_wiper bar,2 x M3x12,1.0,from above,"(637.9, 2220.15, 630.0) (661.9, 2220.15, 630.0)",
+32,screw on,unit of Wipe drive,J421,2 x M5x10,4.8,from the back (towards -y),"(655.0, 2171.75, 645.0) (655.0, 2171.75, 675.0)",threads of the bought part
+33,screw on,J421,Cassette hanger L,"1 x M5x20, 1 x M5x16",4.8,from the front (towards +y),"(692.5, 2226.25, 695.5) (703.5, 2226.25, 719.5)",
+34,screw on,J422,Cassette hanger R,"2 x M4x16, 2 x M4x12",2.4,from the front (towards +y),"(946.0, 2226.25, 696.0) (958.0, 2226.25, 720.0) (946.0, 2226.25, 720.0) (957.0, 2226.25, 696.0)",
+35,screw on,J423,carriage of Y linear motor L,2 x M3x12,1.0,from above,"(896.5, 2559.5, 545.0) (896.5, 2569.5, 545.0)",threads of the bought part
+36,screw on,rail of Y linear motor L,Lift plate body 1 with J424,2 x M5x16,4.8,from above,"(889.5, 2115.55, 525.0) (894.5, 2577.55, 525.0)",
+37,screw on,J425,Fork tie,2 x M5x20,4.8,from the front (towards +y),"(919.5, 2586.0, 582.5) (934.5, 2586.0, 585.5)",
+38,screw on,J503,carriage of Y linear motor R,2 x M3x10 with washers 0.5 mm,1.0,from below,"(1091.4, 2065.0, 525.0) (1116.4, 2065.0, 525.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+39,screw on,J503,Lift plate body 2,2 x M3x12,1.0,from the front (towards +y),"(1102.8, 2077.2, 521.9) (1111.8, 2077.2, 513.9)",
+40,screw on,J426,Lift plate body 2,"1 x M4x16, 1 x M4x12",2.4,from the right (towards -x),"(1115.0, 2094.25, 515.0) (1115.0, 2123.25, 521.0)",
+41,screw on,J427,rack of Y linear motor R,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(1102.0, 2478.95, 595.5) (1102.0, 2517.95, 594.5)","finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+42,screw on,J427,Fork clamp R,"1 x M5x16, 1 x M5x20",4.8,from above,"(1090.5, 2468.95, 590.0) (1096.5, 2494.95, 590.0)",
+43,screw on,J428,rack of Y linear motor R,2 x M5x12,4.8,from the left (towards +x),"(1102.0, 2116.55, 594.5) (1102.0, 2155.55, 595.5)","finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+44,screw on,J429,rail of Y linear motor R,"1 x M5x12, 1 x M5x16",4.8,from above,"(1092.4, 2100.96, 549.0) (1096.4, 2137.96, 549.0)","finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+45,screw on,J430,rail of Y linear motor R,2 x M4x16,2.4,from the back (towards -y),"(1091.9, 2545.9, 545.0) (1104.9, 2545.9, 545.0)","finger tight only: torque comes with ""tighten the second rail"" of N16/Y3"
+46,screw on,Fork clamp R,J430,2 x M5x20,4.8,from above,"(1090.5, 2558.4, 578.0) (1097.5, 2571.4, 578.0)",
+47,screw on,J431,Pressure servo,4 x M3x12,1.0,from the left (towards +x),"(801.0, 2265.65, 726.9) (801.0, 2274.65, 758.9) (801.0, 2274.65, 726.9) (801.0, 2265.65, 756.9)",
+48,screw on,Pressure servo,nut of Print rail,"1 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(801.0, 2265.0, 685.5) (801.0, 2272.0, 706.5)",
+49,screw on,rail of Print rail,Scope arm,2 x M5x16,4.8,from below,"(785.5, 2331.75, 780.0) (790.5, 2360.75, 780.0)",
+50,screw on,J432,Cassette hanger L,4 x M4x12,2.4,from the right (towards -x),"(708.0, 2413.5, 677.5) (708.0, 2442.5, 715.5) (708.0, 2413.5, 715.5) (708.0, 2442.5, 677.5)",
+51,screw on,J433,J421+J422,2 x M4x16,2.4,from the right (towards -x),"(708.0, 2222.25, 696.5) (708.0, 2222.25, 713.5)",
+52,screw on,J434,Registration scope,2 x M5x20,4.8,from the back (towards -y),"(724.5, 2370.25, 722.0) (729.5, 2370.25, 743.0)",
+53,screw on,J434,Cassette hanger L,2 x M3x12,1.0,from the right (towards -x),"(708.0, 2374.15, 736.4) (708.0, 2394.15, 731.4)",
+54,screw on,J504,Lift plate body 1,3 x M3x16,1.0,from the left (towards +x),"(885.0, 2269.1, 520.9) (885.0, 2303.1, 513.9) (885.0, 2269.1, 513.9)",
+55,screw on,rack of Lift stage L,J435,2 x M3x16,1.0,from the front (towards +y),"(881.9, 2487.2, 555.23) (881.9, 2487.2, 569.23)",
+56,screw on,J435,rail of Y linear motor L,2 x M4x12,2.4,from the left (towards +x),"(879.0, 2491.2, 531.0) (879.0, 2517.2, 531.0)",
+57,fix the first rail,Y linear motor R,Y linear motor L,,,,,pair N16/Y3: only Y linear motor L: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+58,run the travel,Y linear motor R,Y linear motor L,,,,,"pair N16/Y3: drives without power, a lift held from below. Y linear motor R is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor R finds its own place"
+59,tighten the second rail,Y linear motor R,Y linear motor L,,,,,"pair N16/Y3: stop the driven part at each screw place of Y linear motor R and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+60,shim,Y linear motor R,Y linear motor L,,,,,"pair N16/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor R with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor L"
+61,glue,Y linear motor R,Y linear motor L,,,,,"pair N16/Y3: last of all: a bead of toughened epoxy along the edges of Y linear motor R and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+62,screw on,J436,Turn plate,2 x M4x12,2.4,from above,"(877.0, 2446.2, 508.0) (877.0, 2470.2, 508.0)",
+63,screw on,rail of Lift stage L,Turn plate with J437,2 x M4x16,2.4,from above,"(864.9, 2280.2, 508.0) (864.9, 2292.2, 508.0)",
+64,screw on,J438,Lift plate body 2,3 x M3x16,1.0,from the right (towards -x),"(1115.0, 2269.1, 520.9) (1115.0, 2303.1, 513.9) (1115.0, 2269.1, 513.9)",
+65,screw on,J439,rack of Lift stage R,2 x M3x12,1.0,from the back (towards -y),"(1123.9, 2487.2, 555.23) (1123.9, 2487.2, 567.23)","finger tight only: torque comes with ""tighten the second rail"" of N16/Z6"
+66,screw on,J439,Lift plate body 2,2 x M5x20,4.8,from the right (towards -x),"(1115.0, 2479.7, 515.5) (1115.0, 2508.7, 519.5)",
+67,screw on,Turn plate,J440,4 x M5x12,4.8,from below,"(1133.5, 2446.7, 508.0) (1155.5, 2485.7, 508.0) (1133.5, 2485.7, 508.0) (1155.5, 2446.7, 508.0)",
+68,screw on,rail of Lift stage R,Turn plate with J441,2 x M4x16,2.4,from above,"(1133.9, 2280.2, 508.0) (1133.9, 2292.2, 508.0)","finger tight only: torque comes with ""tighten the second rail"" of N16/Z6"
+69,fix the first rail,Lift stage R,Lift stage L,,,,,pair N16/Z6: only Lift stage L: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+70,run the travel,Lift stage R,Lift stage L,,,,,"pair N16/Z6: drives without power, a lift held from below. Lift stage R is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Lift stage R finds its own place"
+71,tighten the second rail,Lift stage R,Lift stage L,,,,,"pair N16/Z6: stop the driven part at each screw place of Lift stage R and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+72,shim,Lift stage R,Lift stage L,,,,,"pair N16/Z6: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Lift stage R with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Lift stage L"
+73,glue,Lift stage R,Lift stage L,,,,,"pair N16/Z6: last of all: a bead of toughened epoxy along the edges of Lift stage R and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+74,screws of the machine parts,Skid body 1,Sole plate,,,,,see joints.csv and screws.csv
+75,screws of the machine parts,Sole plate,Land 7 Skid L,,,,,see joints.csv and screws.csv
+76,screws of the machine parts,Sole plate,Land 20 Brace R,,,,,see joints.csv and screws.csv
+77,screws of the machine parts,Sole plate,Land 18 Skid R,,,,,see joints.csv and screws.csv
+78,screws of the machine parts,Sole plate,Land 9 Brace L,,,,,see joints.csv and screws.csv
+79,screws of the machine parts,Rear column L,Bridge,,,,,see joints.csv and screws.csv
+80,screws of the machine parts,Cassette hanger R,Bridge,,,,,see joints.csv and screws.csv
+81,screws of the machine parts,Cassette hanger L,Bridge,,,,,see joints.csv and screws.csv
+82,screws of the machine parts,SPI camera,Bridge,,,,,see joints.csv and screws.csv
+83,screws of the machine parts,Bridge,Service block,,,,,see joints.csv and screws.csv
+84,screws of the machine parts,Pin plate,Support R-1,,,,,see joints.csv and screws.csv
+85,screws of the machine parts,Pin plate,Support R1,,,,,see joints.csv and screws.csv
+86,screws of the machine parts,Pin plate,Support L1,,,,,see joints.csv and screws.csv
+87,screws of the machine parts,Pin plate,Support L-1,,,,,see joints.csv and screws.csv

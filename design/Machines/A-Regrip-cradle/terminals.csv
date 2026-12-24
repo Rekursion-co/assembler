@@ -1,0 +1,17 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Profile camera
+2,AO8,1,A-Regrip-cradle/X1 Hook actuator-1 setpoint
+2,AO8,2,A-Regrip-cradle/X2 Hook actuator1 setpoint
+2,AO8,3,A-Regrip-cradle/X3a Dock screwnest-1 setpoint
+2,AO8,4,A-Regrip-cradle/X3b Dock screwnest1 setpoint
+3,AI8,1,A-Regrip-cradle/X1 Hook actuator-1 position
+3,AI8,2,A-Regrip-cradle/X2 Hook actuator1 position
+3,AI8,3,A-Regrip-cradle/X3a Dock screwnest-1 position
+3,AI8,4,A-Regrip-cradle/X3b Dock screwnest1 position
+4,DIO8,1,nest-1 sense
+4,DIO8,2,nest1 sense
+4,DIO8,3,hook-1 probe
+4,DIO8,4,hook1 probe

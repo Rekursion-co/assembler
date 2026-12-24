@@ -1,0 +1,22 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Foot,1 2 3 5 6,MAKE,EN AW-6082-T651,220x400x248,3.456,"clear anodise 10 um, mask bores",mechanical,193.0,37
+002,Strain bridge -112 -520,19,BUY,purchased,1x18x22,0.0004,none,bridge,10.0,0
+003,Strain bridge -112 -390,20,BUY,purchased,1x18x22,0.0004,none,bridge,10.0,0
+004,Strain bridge 111 -520,21,BUY,purchased,1x18x22,0.0004,none,bridge,10.0,0
+005,Strain bridge 111 -390,22,BUY,purchased,1x18x22,0.0004,none,bridge,10.0,0
+006,Receipt controller,18,BUY,purchased,64x140x65,0.5824,none,computer,110.0,0
+007,Tie,8,MAKE,EN AW-6082-T651,140x50x6,0.1134,"clear anodise 10 um, mask bores",mechanical,41.2,6
+008,Guide support,9,MAKE,EN AW-6082-T651,105x330x6,0.5613,"clear anodise 10 um, mask bores",mechanical,126.8,14
+009,Lens,15,BUY,optical unit,20x20x5,0.005,none,mechanical,10.0,0
+010,Light,16,BUY,purchased,5x30x5,0.0008,none,light,10.0,0
+011,Top rail -90,4,MAKE,EN AW-6082-T651,20x380x24,0.4925,"clear anodise 10 um, mask bores",mechanical,126.9,4
+012,Top rail 70,7,MAKE,EN AW-6082-T651,20x380x24,0.4925,"clear anodise 10 um, mask bores",mechanical,126.8,11
+013,Servo linear guide,10 11,BUY,purchased,70x370x30,0.6468,none,axis L-Lot-gate/Y1,122.8,0
+014,Reader,14,BUY,purchased,28x30x24,0.0202,none,camera_lamp,10.0,0
+015,Camera bracket,13,MAKE,EN AW-6082-T651,51x32x6,0.0264,"clear anodise 10 um, mask bores",mechanical,10.0,4
+016,Scanner boom,12,MAKE,EN AW-6082-T651,52x300x6,0.2527,"clear anodise 10 um, mask bores",mechanical,42.3,4
+017,Sole plate,B001,MAKE,EN AW-6082-T651,236x632x10,4.0271,"clear anodise 10 um, mask bores",mechanical,193.0,28
+018,Land 19 Strain bridge -112 -520,B002,MAKE,EN AW-6082-T651,12x18x22,0.0128,"clear anodise 10 um, mask bores",mechanical,35.0,1
+019,Land 20 Strain bridge -112 -390,B003,MAKE,EN AW-6082-T651,12x18x22,0.0128,"clear anodise 10 um, mask bores",mechanical,35.0,1
+020,Land 21 Strain bridge 111 -520,B004,MAKE,EN AW-6082-T651,12x18x22,0.0128,"clear anodise 10 um, mask bores",mechanical,35.0,1
+021,Land 22 Strain bridge 111 -390,B005,MAKE,EN AW-6082-T651,12x18x22,0.0128,"clear anodise 10 um, mask bores",mechanical,35.0,1

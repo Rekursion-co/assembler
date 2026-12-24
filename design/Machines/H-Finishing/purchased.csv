@@ -1,0 +1,8 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+003,Fill switch,loose tool or test piece,no wiring,8x8x6,10.0,DPS-301,Xingyu,,in the cabinet or on the pipe,"Sits on the vacuum pipe next to its valve on the machine's rail, not on the tool. One type everywhere"
+004,Vacuum switch,loose tool or test piece,no wiring,8x5x6,10.0,DPS-301,Xingyu,,in the cabinet or on the pipe,"Sits on the vacuum pipe next to its valve on the machine's rail, not on the tool. One type everywhere"
+009,Braked plunge,axis H-Finishing/Z3,"CS-42, ball screw 2 mm lead, 8 mm screw",30x30x36,98.6,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+010,Witness optics,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",22x24x35,10.0,IMX335-USB,Waveshare,Arducam M2508ZH02,"beside the item, looks from 32 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at Coupon; slotted holes give 8 mm of adjustment"
+012,Servo way-1,axis H-Finishing/Y2,"CS-42, ball screw 5 mm lead",40x520x30,522.4,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+013,Servo way1,axis H-Finishing/Y2,"CS-42, ball screw 5 mm lead",40x520x30,397.2,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+015,X screw stage,axis H-Finishing/X1,"CS-57, ball screw 5 mm lead, 8 mm screw",274x40x30,438.8,"57 mm closed-loop step motor 2 Nm, 1000 lines, 8 mm shaft",Leadshine or StepperOnline,,,

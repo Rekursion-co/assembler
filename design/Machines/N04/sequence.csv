@@ -1,0 +1,32 @@
+step,fit,units,members,route,path,joints,minutes
+0,030 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,001 base (start a bench sub-assembly),1,1,,place in bench vice or on datum plate,,2
+2,026 column,1,26,"[[2, 1, 0]]",-z,N04-E022:screw 2xM5x16 5.5 Nm,1.7
+3,027 tower,1,23,"[[2, 1, 0]]",-z,N04-E030:screw 2xM4x10 2.8 Nm,1.7
+4,001 base (sub-assembly of 3),3,1 23 26,"[[2, 1, 0]]",-z,N04-B001-1:screw 20xM5x16 5.5 Nm,10.0
+5,002 drive pedestal,1,4,"[[2, 1, 0]]",-z,N04-E001:screw 4xM4x20 2.8 Nm,2.4
+6,003 Y cam box,1,19,"[[2, 1, 0]]",-z,N04-E002:screw 2xM4x10 2.8 Nm,1.7
+7,004 X cam box,1,21,"[[2, 1, 0]]",-z,N04-E003:screw 2xM4x10 2.8 Nm,1.7
+8,005 encoded belt brake,1,5,"[[2, 1, 0]]",-z,N04-E004:screw 14xM4x10 2.8 Nm,5.9
+9,007 X magnetic follower,1,22,"[[2, 1, 0]]",-z,N04-E006:screw 1xM4x16 2.8 Nm,1.4
+10,006 Y magnetic follower,1,20,"[[2, 1, 0]]",-z,N04-E005:screw 1xM4x16 2.8 Nm,1.4
+11,009 track75,1,3,"[[2, 1, 0]]",-z,N04-E008:screw 5xM4x20 2.8 Nm,2.8
+12,008 track-85,1,2,"[[2, 1, 0]]",-z,N04-E007:screw 5xM4x20 2.8 Nm,2.8
+13,010 truck,1,6,"[[2, 1, 0]]",-z,N04-E009:screw 4xM4x12 2.8 Nm,2.4
+14,011 insert,1,9,"[[2, 1, 0]]",-z,N04-E010:plain slide,3
+15,017 keeper,1,10,"[[2, 1, 0]]",-z,N04-E014:screw 2xM2.5x8 0.7 Nm,2.0
+16,015 drawbar,1,7,"[[2, 1, 0]]",-z,N04-E012:screw 2xM4x10 2.8 Nm,1.7
+17,020 short datum,1,13,"[[2, 1, 0]]",-z,N04-E017:screw 1xM2.5x10 0.7 Nm,1.5
+18,019 datum70,1,12,"[[2, 1, 0]]",-z,N04-E016:screw 1xM2.5x10 0.7 Nm,1.5
+19,018 datum-70,1,11,"[[2, 1, 0]]",-z,N04-E015:screw 1xM2.5x10 0.7 Nm,1.5
+20,016 switch magnet,1,8,"[[2, 1, 0]]",-z,N04-E013:bond,5
+21,013 long shoe,1,15 14,"[[2, 1, 0]]",-z,N04-E018:plain slide,3
+22,014 short shoe,1,17 16,"[[2, 1, 0]]",-z,N04-E020:plain slide,3
+23,025 cross guide,1,29 28 27,"[[2, 1, 0]]",-z,N04-E023:screw 2xM5x20 5.5 Nm,9.7
+24,024 platen,1,30,"[[1, -1, 0]]",+y,N04-E026:screw 2xM4x10 2.8 Nm,1.7
+25,023 probe2,1,33,"[[1, -1, 0]]",+y,N04-E028:screw 1xM2.5x10 0.7 Nm,1.5
+26,022 probe1,1,32,"[[1, -1, 0]]",+y,N04-E029:screw 1xM2.5x10 0.7 Nm,1.5
+27,021 probe0,1,31,"[[1, -1, 0]]",+y,N04-E027:screw 1xM2.5x10 0.7 Nm,1.5
+28,031 Camera arm return,1,B002,"[[2, 1, 0]]",-z,N04-23-B002:screw 2xM4x16 2.8 Nm,1.7
+29,029 arm,1,24,"[[2, 1, 0]]",-z,N04-24-B002:screw 2xM4x20 2.8 Nm,1.7
+30,028 strobed camera,1,25,"[[1, -1, 0]]",+y,N04-E032:screw 2xM4x12 2.8 Nm,1.7

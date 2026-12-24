@@ -1,0 +1,1046 @@
+{
+ "key": "L-Dispatch-station",
+ "parts": [
+  [
+   "Base",
+   "box",
+   -92,
+   -300,
+   0,
+   184,
+   338,
+   8,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post -80 -295",
+   "box",
+   -80,
+   -295,
+   8,
+   20,
+   28,
+   238,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post -80 -14",
+   "box",
+   -80,
+   -14,
+   8,
+   20,
+   28,
+   238,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Beam -80",
+   "box",
+   -80,
+   -300,
+   246,
+   20,
+   335,
+   20,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post 60 -295",
+   "box",
+   60,
+   -295,
+   8,
+   20,
+   28,
+   238,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post 60 -14",
+   "box",
+   60,
+   -14,
+   8,
+   20,
+   28,
+   238,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Beam 60",
+   "box",
+   60,
+   -300,
+   246,
+   20,
+   335,
+   20,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rail bed",
+   "box",
+   -60,
+   -300,
+   246,
+   120,
+   335,
+   6,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Belt servo axis",
+   "box",
+   -26,
+   -295,
+   252,
+   52,
+   325,
+   22,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Truck",
+   "box",
+   -24,
+   -82,
+   274,
+   48,
+   60,
+   8,
+   "steel",
+   "scan"
+  ],
+  [
+   "Arm",
+   "box",
+   -16,
+   -300,
+   282,
+   66,
+   280,
+   8,
+   "aluminium",
+   "scan"
+  ],
+  [
+   "Imager",
+   "box",
+   28,
+   -299,
+   258,
+   22,
+   28,
+   24,
+   "bought",
+   "scan"
+  ],
+  [
+   "Macro lens",
+   "box",
+   30,
+   -295,
+   254,
+   18,
+   20,
+   4,
+   "glass",
+   "scan"
+  ],
+  [
+   "Strobe",
+   "box",
+   28,
+   -271,
+   254,
+   22,
+   8,
+   28,
+   "bought",
+   "scan"
+  ],
+  [
+   "Home switch",
+   "box",
+   -20,
+   -15,
+   274,
+   40,
+   15,
+   10,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Journal controller",
+   "box",
+   -45,
+   -245,
+   8,
+   90,
+   134,
+   44,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Raised insert",
+   "box",
+   -87,
+   -515,
+   116,
+   174,
+   160,
+   6,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Web -72",
+   "box",
+   -68,
+   -510,
+   122,
+   6,
+   150,
+   80,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Side -72",
+   "box",
+   -72,
+   -510,
+   202,
+   8,
+   150,
+   28,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Web 58",
+   "box",
+   62,
+   -510,
+   122,
+   6,
+   150,
+   80,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Side 58",
+   "box",
+   64,
+   -510,
+   202,
+   8,
+   150,
+   28,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Shelf",
+   "box",
+   -64,
+   -510,
+   202,
+   128,
+   150,
+   8,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Stop -510",
+   "box",
+   -64,
+   -510,
+   210,
+   128,
+   8,
+   20,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Stop -368",
+   "box",
+   -64,
+   -368,
+   210,
+   128,
+   8,
+   20,
+   "acetal",
+   "cargo"
+  ],
+  [
+   "Serial unit",
+   "box",
+   -63,
+   -501,
+   210,
+   126,
+   132,
+   16,
+   "pcb",
+   "cargo"
+  ],
+  [
+   "Captive pad -58 -496",
+   "box",
+   -58,
+   -496,
+   226,
+   12,
+   16,
+   8,
+   "rubber",
+   "cargo"
+  ],
+  [
+   "Captive pad -58 -391",
+   "box",
+   -58,
+   -391,
+   226,
+   12,
+   16,
+   8,
+   "rubber",
+   "cargo"
+  ],
+  [
+   "Captive pad 46 -496",
+   "box",
+   46,
+   -496,
+   226,
+   12,
+   16,
+   8,
+   "rubber",
+   "cargo"
+  ],
+  [
+   "Captive pad 46 -391",
+   "box",
+   46,
+   -391,
+   226,
+   12,
+   16,
+   8,
+   "rubber",
+   "cargo"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": 3.3900000000000006
+   },
+   {
+    "event": "Read direct mark and pack code through clear outer leaf",
+    "state": "RUN",
+    "seconds": 14,
+    "move": {
+     "scan": [
+      0,
+      -195,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Home proved",
+    "state": "RUN",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Persist S1 A T7 seal 28 before single N17 grant",
+    "state": "RUN",
+    "seconds": 17,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 1,
+    "receipts": 0
+   },
+   {
+    "event": "N17 collector confirms pair and vacant lane",
+    "state": "PASS",
+    "seconds": 35,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 1,
+    "receipts": 1
+   }
+  ],
+  "parent": [
+   {
+    "event": "Require approved clean insert and live authority",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "supply": [
+   {
+    "event": "Require approved clean insert and live authority",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "dirty": [
+   {
+    "event": "Require approved clean insert and live authority",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "recall": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Freeze lot",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "affected": [
+     "S1",
+     "S2"
+    ]
+   }
+  ],
+  "missing": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "No independent acceptance S1",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "occupied": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": 3.3900000000000006
+   },
+   {
+    "event": "Read direct mark and pack code through clear outer leaf",
+    "state": "RUN",
+    "seconds": 14,
+    "move": {
+     "scan": [
+      0,
+      -195,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Home proved",
+    "state": "RUN",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Block mismatch or occupied exit",
+    "state": "HOLD",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "slip": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": -23.01
+   },
+   {
+    "event": "Restraint or seal failed",
+    "state": "HOLD",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "swap": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": 3.3900000000000006
+   },
+   {
+    "event": "Read direct mark and pack code through clear outer leaf",
+    "state": "RUN",
+    "seconds": 14,
+    "move": {
+     "scan": [
+      0,
+      -195,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Home proved",
+    "state": "RUN",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Block mismatch or occupied exit",
+    "state": "HOLD",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": 3.3900000000000006
+   },
+   {
+    "event": "Read direct mark and pack code through clear outer leaf",
+    "state": "RUN",
+    "seconds": 14,
+    "move": {
+     "scan": [
+      0,
+      -195,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Home proved",
+    "state": "RUN",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Already shipped",
+    "state": "HOLD",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 1
+   }
+  ],
+  "seal": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": 3.3900000000000006
+   },
+   {
+    "event": "Restraint or seal failed",
+    "state": "HOLD",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   }
+  ],
+  "blackout": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": 3.3900000000000006
+   },
+   {
+    "event": "Read direct mark and pack code through clear outer leaf",
+    "state": "RUN",
+    "seconds": 14,
+    "move": {
+     "scan": [
+      0,
+      -195,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Home proved",
+    "state": "RUN",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Persist S1 A T7 seal 28 before single N17 grant",
+    "state": "RUN",
+    "seconds": 17,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 1,
+    "receipts": 0
+   },
+   {
+    "event": "Restart sees outstanding grant. Inhibit replay",
+    "state": "HOLD",
+    "seconds": 17,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 1,
+    "receipts": 0
+   }
+  ],
+  "ack": [
+   {
+    "event": "N02 locked and N19 open. Confirm loaded nest",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "N19 closes on pads and seals then parks",
+    "state": "RUN",
+    "seconds": 12,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0,
+    "margin_N": 3.3900000000000006
+   },
+   {
+    "event": "Read direct mark and pack code through clear outer leaf",
+    "state": "RUN",
+    "seconds": 14,
+    "move": {
+     "scan": [
+      0,
+      -195,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Home proved",
+    "state": "RUN",
+    "seconds": 16,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 0,
+    "receipts": 0
+   },
+   {
+    "event": "Persist S1 A T7 seal 28 before single N17 grant",
+    "state": "RUN",
+    "seconds": 17,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 1,
+    "receipts": 0
+   },
+   {
+    "event": "Missing collector or vacancy proof",
+    "state": "HOLD",
+    "seconds": 17,
+    "move": {
+     "scan": [
+      0,
+      0,
+      0
+     ]
+    },
+    "issues": 1,
+    "receipts": 0
+   }
+  ]
+ },
+ "poses": [
+  [
+   575,
+   2510,
+   220,
+   0
+  ]
+ ],
+ "extra": []
+}

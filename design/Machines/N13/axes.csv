@@ -1,0 +1,6 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N13,N13/X1,x,stop,micro,Index actuator,1,20.0,mm,0.16,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+N13,N13/Y2,y,clamp,hand,"Toggle0, Toggle1",0,44.0,mm,0.3,0,,,,,,,,,,,,,,,self-locking,"small toggle clamps, closed by hand"
+N13,N13/X3,x,pick,passive,,0,260.0,mm,2.31,0,,,,,,,,,,,,,,,,tool carried by the frame gantry
+N13,N13/Y4,y,pick,passive,,0,361.0,mm,4.75,0,,,,,,,,,,,,,,,,tool carried by the frame gantry
+N13,N13/Z5,z,pick,passive,,0,178.0,mm,4.75,0,,,,,,,,,,,,,,,,tool carried by the frame gantry

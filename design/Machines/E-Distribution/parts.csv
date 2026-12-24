@@ -1,0 +1,59 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Adapter,1 2 3 7 8,MAKE,EN AW-6082-T651,320x530x325,10.1925,"clear anodise 10 um, mask bores",mechanical,333.7,32
+002,Disconnect A,17,BUY,purchased,50x70x65,0.2275,none,switch,110.0,0
+003,Disconnect B,18,BUY,purchased,50x70x65,0.2275,none,switch,110.0,0
+004,Matrix meter,16,BUY,purchased,130x110x70,1.001,none,relays32,113.4,0
+005,Panel,21,BUY,FR-4 assembly,180x80x7,0.1915,none,loose tool or test piece,10.0,16
+006,Key block 0,23,MAKE,POM-C natural,32x66x20,0.0596,none,loose tool or test piece,10.0,8
+007,Key block 1,32,MAKE,POM-C natural,32x66x20,0.0596,none,loose tool or test piece,10.0,8
+008,Key block 2,41,MAKE,POM-C natural,32x66x20,0.0596,none,loose tool or test piece,10.0,8
+009,Key block 3,50,MAKE,POM-C natural,32x66x20,0.0596,none,loose tool or test piece,10.0,8
+010,Revision tag,22,MAKE,"borosilicate, ground edge",21x24x1,0.0013,none,loose tool or test piece,10.0,0
+011,Pad 0,24,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+012,Pad 2,26,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+013,Pad 1,28,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+014,Pad 3,30,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+015,Pad 4,33,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+016,Pad 6,35,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+017,Pad 5,37,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+018,Pad 7,39,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+019,Pad 8,42,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+020,Pad 10,44,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+021,Pad 9,46,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+022,Pad 11,48,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+023,Pad 12,51,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+024,Pad 14,53,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+025,Pad 13,55,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+026,Pad 15,57,MAKE,CW004A half hard,10x10x2,0.0018,none,loose tool or test piece,10.0,1
+027,Spring 0,25,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+028,Spring 2,27,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+029,Spring 1,29,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+030,Spring 3,31,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+031,Spring 4,34,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+032,Spring 6,36,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+033,Spring 5,38,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+034,Spring 7,40,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+035,Spring 8,43,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+036,Spring 10,45,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+037,Spring 9,47,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+038,Spring 11,49,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+039,Spring 12,52,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+040,Spring 14,54,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+041,Spring 13,56,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+042,Spring 15,58,BUY,spring contact probe,4x4x15,0.0017,none,mechanical,35.0,0
+043,Die,20,MAKE,POM-C natural,188x66x12,0.2099,none,mechanical,35.0,21
+044,Braked guided ram,19 13,BUY,purchased,64x40x126,0.4091,none,axis E-Distribution/Z2,110.0,0
+045,Servo guide -135,4,BUY,purchased,30x490x30,0.441,none,axis E-Distribution/Y1,170.1,0
+046,Servo guide 105,9,BUY,purchased,30x490x30,0.441,none,axis E-Distribution/Y1,112.5,0
+047,Code reader,14,BUY,purchased,25x30x46,0.0345,none,camera_lamp,10.0,0
+048,Seat laser,15,BUY,purchased,25x30x46,0.0345,none,analog,10.0,0
+049,Truck -135,5,MAKE,S275JR,30x90x15,0.3179,zinc phosphate and oil,mechanical,334.3,2
+050,Truck 105,10,MAKE,S275JR,30x90x15,0.3179,zinc phosphate and oil,mechanical,112.6,5
+051,Crossbeam,12,MAKE,EN AW-6082-T651,270x50x12,0.4374,"clear anodise 10 um, mask bores",mechanical,275.9,10
+052,Arm -135,6,MAKE,EN AW-6082-T651,30x245x24,0.4763,"clear anodise 10 um, mask bores",mechanical,334.3,4
+053,Arm 105,11,MAKE,EN AW-6082-T651,30x245x24,0.4763,"clear anodise 10 um, mask bores",mechanical,178.0,4
+054,Sole plate,B001,MAKE,EN AW-6082-T651,332x712x10,6.3824,"clear anodise 10 um, mask bores",mechanical,333.7,18
+055,Land 21 Panel,B002,MAKE,EN AW-6082-T651,48x27.2x116,0.4089,"clear anodise 10 um, mask bores",mechanical,12.5,2
+056,Land 21 Panel,B003,MAKE,EN AW-6082-T651,48x27.2x116,0.4089,"clear anodise 10 um, mask bores",mechanical,18.9,2
+057,Land 21 Panel,B004,MAKE,EN AW-6082-T651,48x27.2x116,0.4089,"clear anodise 10 um, mask bores",mechanical,10.0,2
+058,Land 21 Panel,B005,MAKE,EN AW-6082-T651,48x27.2x116,0.4089,"clear anodise 10 um, mask bores",mechanical,12.2,2

@@ -1,0 +1,171 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,C-Offline-controls-1-B002,1,Deck,955.0,2126.875,468.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+001,C-Offline-controls-1-B002,1,Deck,955.0,2143.125,468.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+001,C-Offline-controls-1-B003,1,Deck,1045.0,2126.875,468.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+001,C-Offline-controls-1-B003,1,Deck,1045.0,2143.125,468.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+001,C-Offline-controls-E005,1,Deck,965.0,2120.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,C-Offline-controls-E005,1,Deck,965.0,2150.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,C-Offline-controls-E005,1,Deck,1035.0,2120.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,C-Offline-controls-E005,1,Deck,1035.0,2150.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,C-Offline-controls-E002,1,Deck,1123.4,2195.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E002,1,Deck,1123.4,2270.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E002,1,Deck,1123.4,2345.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E002,1,Deck,1158.4,2195.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E002,1,Deck,1158.4,2270.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E002,1,Deck,1158.4,2345.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E001,1,Deck,848.2,2195.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E001,1,Deck,848.2,2270.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E001,1,Deck,848.2,2345.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E001,1,Deck,883.2,2195.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E001,1,Deck,883.2,2270.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E001,1,Deck,883.2,2345.0,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-B001-1,1,Deck,815.0,1985.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,815.0,2495.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,889.0,1985.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,889.0,2495.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,963.0,1985.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,963.0,2495.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,1037.0,1985.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,1037.0,2495.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,1111.0,1985.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,1111.0,2495.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,1185.0,1985.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Offline-controls-B001-1,1,Deck,1185.0,2495.0,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Offline-controls-E001,7,Controller0,848.2,2195.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+002,C-Offline-controls-E001,7,Controller0,848.2,2270.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+002,C-Offline-controls-E001,7,Controller0,848.2,2345.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+002,C-Offline-controls-E001,7,Controller0,883.2,2195.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+002,C-Offline-controls-E001,7,Controller0,883.2,2270.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+002,C-Offline-controls-E001,7,Controller0,883.2,2345.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+003,C-Offline-controls-E002,14,Controller1,1123.4,2195.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+003,C-Offline-controls-E002,14,Controller1,1123.4,2270.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+003,C-Offline-controls-E002,14,Controller1,1123.4,2345.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+003,C-Offline-controls-E002,14,Controller1,1158.4,2195.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+003,C-Offline-controls-E002,14,Controller1,1158.4,2270.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+003,C-Offline-controls-E002,14,Controller1,1158.4,2345.0,472.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+004,C-Offline-controls-E006,24,Pedestal,965.0,2105.0,568.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+004,C-Offline-controls-E006,24,Pedestal,1035.0,2165.0,568.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+004,C-Offline-controls-E005,24,Pedestal,965.0,2120.0,568.0,z,-1,4.5,100.0,clearance,4,counterbore,8.0,88.0,0
+004,C-Offline-controls-E005,24,Pedestal,965.0,2150.0,568.0,z,-1,4.5,100.0,clearance,4,counterbore,8.0,88.0,0
+004,C-Offline-controls-E005,24,Pedestal,1035.0,2120.0,568.0,z,-1,4.5,100.0,clearance,4,counterbore,8.0,88.0,0
+004,C-Offline-controls-E005,24,Pedestal,1035.0,2150.0,568.0,z,-1,4.5,100.0,clearance,4,counterbore,8.0,88.0,0
+007,C-Offline-controls-B002-26,26,Key-49,955.0,2118.75,588.0,z,-1,3.4,20.0,clearance,3,counterbore,6.5,11.0,0
+007,C-Offline-controls-B002-26,26,Key-49,955.0,2151.25,588.0,z,-1,3.4,20.0,clearance,3,counterbore,6.5,11.0,0
+008,C-Offline-controls-B003-27,27,Key41,1045.0,2118.75,588.0,z,-1,3.4,20.0,clearance,3,counterbore,6.5,11.0,0
+008,C-Offline-controls-B003-27,27,Key41,1045.0,2151.25,588.0,z,-1,3.4,20.0,clearance,3,counterbore,6.5,11.0,0
+009,C-Offline-controls-E011,29,Card case,970.0,2115.0,612.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+009,C-Offline-controls-E011,29,Card case,1030.0,2155.0,612.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+010,C-Offline-controls-E011,30,Keeper,970.0,2115.0,616.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+010,C-Offline-controls-E011,30,Keeper,1030.0,2155.0,616.0,z,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+012,C-Offline-controls-E013,23,Reader,955.0,2125.0,628.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+012,C-Offline-controls-E013,23,Reader,955.0,2140.0,628.0,x,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+014,C-Offline-controls-E015,20,Offset,980.0,2120.0,670.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+014,C-Offline-controls-E015,20,Offset,1020.0,2150.0,670.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+014,C-Offline-controls-E016,20,Offset,990.0,2115.0,660.0,y,1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0
+014,C-Offline-controls-E016,20,Offset,1010.0,2115.0,660.0,y,1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0
+014,C-Offline-controls-BR034,20,Offset,995.9,2115.0,665.9,y,1,3.4,40.0,clearance,3,counterbore,6.5,32.5,0
+014,C-Offline-controls-BR036,20,Offset,1003.9,2115.0,665.9,y,1,3.4,40.0,clearance,3,counterbore,6.5,32.5,0
+015,C-Offline-controls-E016,19,Z truck,990.0,2155.0,660.0,y,1,3.3,6.0,tapped,4,,0,0,4.0
+015,C-Offline-controls-E016,19,Z truck,1010.0,2155.0,660.0,y,1,3.3,6.0,tapped,4,,0,0,4.0
+015,C-Offline-controls-L19-18,19,Z truck,980.0,2175.0,655.0,y,-1,3.3,6.0,tapped,4,,0,0,4.0
+015,C-Offline-controls-L19-18,19,Z truck,1020.0,2175.0,675.0,y,-1,3.3,6.0,tapped,4,,0,0,4.0
+015,C-Offline-controls-BR030,19,Z truck,980.5,2155.0,663.5,y,1,5.5,20.0,clearance,5,counterbore,10.0,9.0,0
+015,C-Offline-controls-BR031,19,Z truck,1001.5,2155.0,656.5,y,1,5.5,20.0,clearance,5,counterbore,10.0,9.0,0
+015,C-Offline-controls-BR035,19,Z truck,995.9,2155.0,665.9,y,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+015,C-Offline-controls-BR037,19,Z truck,1003.9,2155.0,665.9,y,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+001,C-Offline-controls-E019,2,Post0_-246,907.0,2009.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E019,2,Post0_-246,921.0,2039.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-BR003,2,Post0_-246,902.0,2008.5,724.35,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,C-Offline-controls-BR004,2,Post0_-246,902.0,2025.5,704.35,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,C-Offline-controls-BR005,2,Post0_-246,902.0,2008.5,704.35,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,C-Offline-controls-E020,3,Post0_186,907.0,2441.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E020,3,Post0_186,921.0,2471.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-BR006,3,Post0_186,906.0,2436.0,711.85,y,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Offline-controls-BR007,3,Post0_186,922.0,2436.0,751.85,y,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Offline-controls-BR008,3,Post0_186,922.0,2436.0,711.85,y,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Offline-controls-BR009,3,Post0_186,907.0,2436.0,742.85,y,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+001,C-Offline-controls-E021,9,Post1_-246,1079.0,2009.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E021,9,Post1_-246,1093.0,2039.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-BR019,9,Post1_-246,1098.0,2022.93,756.0,x,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Offline-controls-BR020,9,Post1_-246,1098.0,2039.93,744.0,x,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Offline-controls-BR021,9,Post1_-246,1098.0,2022.93,744.0,x,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Offline-controls-E022,10,Post1_186,1079.0,2441.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Offline-controls-E022,10,Post1_186,1093.0,2471.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+016,C-Offline-controls-E023,32,Bracket,1101.0,2278.0,770.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+016,C-Offline-controls-BR022,32,Bracket,1098.0,2272.9,762.9,x,1,3.4,3.0,clearance,3,,0.0,0.0,0
+016,C-Offline-controls-BR023,32,Bracket,1098.0,2282.9,776.9,x,1,3.4,3.0,clearance,3,,0.0,0.0,0
+016,C-Offline-controls-BR024,32,Bracket,1098.0,2272.9,776.9,x,1,3.4,3.0,clearance,3,,0.0,0.0,0
+016,C-Offline-controls-BR025,32,Bracket,1098.0,2282.9,762.9,x,1,3.4,3.0,clearance,3,,0.0,0.0,0
+020,C-Offline-controls-E026,5,Runner0,907.0,2377.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+020,C-Offline-controls-E026,5,Runner0,907.0,2412.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+020,C-Offline-controls-E026,5,Runner0,921.0,2377.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+020,C-Offline-controls-E026,5,Runner0,921.0,2412.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+020,C-Offline-controls-E025,5,Runner0,907.0,2360.0,802.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+020,C-Offline-controls-E025,5,Runner0,921.0,2430.0,802.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+021,C-Offline-controls-E027,12,Runner1,1079.0,2377.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+021,C-Offline-controls-E027,12,Runner1,1079.0,2412.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+021,C-Offline-controls-E027,12,Runner1,1093.0,2377.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+021,C-Offline-controls-E027,12,Runner1,1093.0,2412.5,802.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+022,C-Offline-controls-E029,16,Cross slide,1083.0,2360.0,810.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+022,C-Offline-controls-E029,16,Cross slide,1083.0,2430.0,810.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+022,C-Offline-controls-E027,16,Cross slide,1079.0,2377.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-E027,16,Cross slide,1079.0,2412.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-E027,16,Cross slide,1093.0,2377.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-E027,16,Cross slide,1093.0,2412.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-E028,16,Cross slide,911.0,2360.0,810.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+022,C-Offline-controls-E028,16,Cross slide,911.0,2430.0,810.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+022,C-Offline-controls-E026,16,Cross slide,907.0,2377.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-E026,16,Cross slide,907.0,2412.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-E026,16,Cross slide,921.0,2377.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-E026,16,Cross slide,921.0,2412.5,810.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,C-Offline-controls-BR011,16,Cross slide,911.5,2372.5,810.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+022,C-Offline-controls-BR013,16,Cross slide,914.5,2417.5,810.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+022,C-Offline-controls-BR016,16,Cross slide,1009.5,2374.5,802.0,z,1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+022,C-Offline-controls-BR017,16,Cross slide,1027.5,2361.5,802.0,z,1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+022,C-Offline-controls-BR018,16,Cross slide,1009.5,2359.5,802.0,z,1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+022,C-Offline-controls-BR027,16,Cross slide,1083.5,2372.5,810.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+022,C-Offline-controls-BR029,16,Cross slide,1086.5,2417.5,810.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+023,C-Offline-controls-E030,17,Nose,1083.0,2180.0,810.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,C-Offline-controls-E030,17,Nose,1083.0,2220.0,810.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,C-Offline-controls-E031,17,Nose,980.0,2180.0,810.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Offline-controls-E031,17,Nose,1020.0,2210.0,810.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Offline-controls-L17-6,17,Nose,911.0,2180.0,810.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,C-Offline-controls-L17-6,17,Nose,911.0,2220.0,810.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+023,C-Offline-controls-BR032,17,Nose,941.0,2200.0,800.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+023,C-Offline-controls-BR033,17,Nose,943.0,2179.0,800.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+024,C-Offline-controls-L17-6,6,Web0,911.0,2180.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+024,C-Offline-controls-L17-6,6,Web0,911.0,2220.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+024,C-Offline-controls-E028,6,Web0,911.0,2360.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+024,C-Offline-controls-E028,6,Web0,911.0,2430.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+024,C-Offline-controls-BR001,6,Web0,907.5,2294.5,810.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+024,C-Offline-controls-BR002,6,Web0,910.5,2315.5,810.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+024,C-Offline-controls-BR010,6,Web0,911.5,2372.5,840.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+024,C-Offline-controls-BR012,6,Web0,914.5,2417.5,840.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+025,C-Offline-controls-E030,13,Web1,1083.0,2180.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+025,C-Offline-controls-E030,13,Web1,1083.0,2220.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+025,C-Offline-controls-E029,13,Web1,1083.0,2360.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+025,C-Offline-controls-E029,13,Web1,1083.0,2430.0,840.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+025,C-Offline-controls-BR014,13,Web1,1092.0,2320.5,814.5,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+025,C-Offline-controls-BR015,13,Web1,1092.0,2329.5,831.5,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+025,C-Offline-controls-BR026,13,Web1,1083.5,2372.5,840.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+025,C-Offline-controls-BR028,13,Web1,1086.5,2417.5,840.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+026,C-Offline-controls-B001-1,B001,Sole plate,815.0,1985.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,815.0,2495.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,889.0,1985.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,889.0,2495.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,963.0,1985.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,963.0,2495.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,1037.0,1985.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,1037.0,2495.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,1111.0,1985.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,1111.0,2495.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,1185.0,1985.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Offline-controls-B001-1,B001,Sole plate,1185.0,2495.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+027,C-Offline-controls-B002-26,B002,Pedestal 26 Key-49,955.0,2118.75,568.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+027,C-Offline-controls-B002-26,B002,Pedestal 26 Key-49,955.0,2151.25,568.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+027,C-Offline-controls-1-B002,B002,Pedestal 26 Key-49,955.0,2126.875,568.0,z,-1,3.4,100.0,clearance,3,counterbore,6.5,91.0,0
+027,C-Offline-controls-1-B002,B002,Pedestal 26 Key-49,955.0,2143.125,568.0,z,-1,3.4,100.0,clearance,3,counterbore,6.5,91.0,0
+028,C-Offline-controls-B003-27,B003,Pedestal 27 Key41,1045.0,2118.75,568.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+028,C-Offline-controls-B003-27,B003,Pedestal 27 Key41,1045.0,2151.25,568.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+028,C-Offline-controls-1-B003,B003,Pedestal 27 Key41,1045.0,2126.875,568.0,z,-1,3.4,100.0,clearance,3,counterbore,6.5,91.0,0
+028,C-Offline-controls-1-B003,B003,Pedestal 27 Key41,1045.0,2143.125,568.0,z,-1,3.4,100.0,clearance,3,counterbore,6.5,91.0,0

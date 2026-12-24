@@ -1,0 +1,1276 @@
+part,step,what
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,2,Clamp with the end z = 0 outwards. Face it
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+A-Lead-comb_Z3_braked_Z_servo_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+A-Lead-comb_Z3_braked_Z_servo_pulley_shaft,2,Clamp with the end z = 51 outwards. Face it
+A-Lead-comb_Z3_braked_Z_servo_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+A-Lead-comb_Z3_braked_Z_servo_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+C-Board-production_Y2_Y_motor_guide-1_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+C-Board-production_Y2_Y_motor_guide-1_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+C-Board-production_Y2_Y_motor_guide-1_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+C-Board-production_Y2_Y_motor_guide-1_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+C-Board-production_Z3_Brake_lift_stage-1_centring_ring,1,"Saw round bar Ø36, 6 long. EN AW-6082-T6"
+C-Board-production_Z3_Brake_lift_stage-1_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+C-Board-production_Z3_Brake_lift_stage-1_centring_ring,3,"Turn line 1: Ø35.4 from 0 to 3, about 1800 rpm"
+C-Board-production_Z3_Brake_lift_stage-1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+C-Board-production_Z3_Brake_lift_stage-1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,2,Clamp with the end x = 16 outwards. Face it
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+C-Forge-verification_X1_X_linear_motor_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+C-Forge-verification_X1_X_linear_motor_pulley_shaft,2,Clamp with the end x = 51 outwards. Face it
+C-Forge-verification_X1_X_linear_motor_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+C-Forge-verification_X1_X_linear_motor_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+C-Offline-controls_Y1_Brake_belt_axis0_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+C-Offline-controls_Y1_Brake_belt_axis0_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+C-Offline-controls_Y1_Brake_belt_axis0_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+C-Offline-controls_Y1_Brake_belt_axis0_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+C-Offline-controls_Y1_Brake_belt_axis1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+C-Offline-controls_Y1_Brake_belt_axis1_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+C-Offline-controls_Y1_Brake_belt_axis1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+C-Offline-controls_Y1_Brake_belt_axis1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+C-Offline-controls_Y1_Brake_belt_axis1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,2,Clamp with the end y = 16 outwards. Face it
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+C-Passive-scanner_Y1_Linear_motor_trackL_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+C-Passive-scanner_Y1_Linear_motor_trackL_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+C-Passive-scanner_Y1_Linear_motor_trackL_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+C-Passive-scanner_Y1_Linear_motor_trackL_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,2,Clamp with the end y = 16 outwards. Face it
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+C-Passive-scanner_Y1_Linear_motor_trackR_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+C-Passive-scanner_Y1_Linear_motor_trackR_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+C-Passive-scanner_Y1_Linear_motor_trackR_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+C-Passive-scanner_Y1_Linear_motor_trackR_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+C-Receiver-adapter_Y1_linear_motor-1_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+C-Receiver-adapter_Y1_linear_motor-1_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+C-Receiver-adapter_Y1_linear_motor-1_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+C-Receiver-adapter_Y1_linear_motor-1_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,2,Clamp with the end y = 16 outwards. Face it
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+C-Receiver-adapter_Y1_linear_motor1_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+C-Receiver-adapter_Y1_linear_motor1_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+C-Receiver-adapter_Y1_linear_motor1_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+C-Receiver-adapter_Y1_linear_motor1_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+E-Distribution_Z2_Braked_guided_ram_reducing_bush_0,1,"Saw round bar Ø10, 15 long. steel"
+E-Distribution_Z2_Braked_guided_ram_reducing_bush_0,2,Clamp with the end z = 12 outwards. Face it
+E-Distribution_Z2_Braked_guided_ram_reducing_bush_0,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+E-Distribution_Z2_Braked_guided_ram_reducing_bush_0,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+E-Distribution_Z2_Braked_guided_ram_reducing_bush_0,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+E-Drive_Y1_Brake_screw_stage_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+E-Drive_Y1_Brake_screw_stage_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+E-Drive_Y1_Brake_screw_stage_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+E-Drive_Y1_Brake_screw_stage_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+E-Drive_Y1_Brake_screw_stage_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+E-Harness_Z3_mast_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+E-Harness_Z3_mast_bearing_sleeve,2,Clamp with the end z = 0 outwards. Face it
+E-Harness_Z3_mast_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+E-Harness_Z3_mast_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+E-Harness_Z3_mast_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+E-Harness_Z3_mast_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+E-Harness_Z3_mast_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+E-Harness_Z3_mast_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+E-Harness_Z3_mast_pulley_shaft,2,Clamp with the end z = 51 outwards. Face it
+E-Harness_Z3_mast_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+E-Harness_Z3_mast_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,2,Clamp with the end x = 0 outwards. Face it
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+E-Linear_X1_F240_X_motor_rail_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+E-Linear_X1_F240_X_motor_rail_pulley_shaft,2,Clamp with the end x = 51 outwards. Face it
+E-Linear_X1_F240_X_motor_rail_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+E-Linear_X1_F240_X_motor_rail_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,2,Clamp with the end y = 16 outwards. Face it
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+E-Linear_Y2_Y_servo_guide_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+E-Linear_Y2_Y_servo_guide_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+E-Linear_Y2_Y_servo_guide_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+E-Linear_Y2_Y_servo_guide_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+E-Storage_Z3_Braked_screw_Z_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+E-Storage_Z3_Braked_screw_Z_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+E-Storage_Z3_Braked_screw_Z_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+E-Storage_Z3_Braked_screw_Z_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+E-Storage_Z3_Braked_screw_Z_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Assembly-jig_Y2_linear_motor_reducing_bush_1,1,"Saw round bar Ø10, 15 long. steel"
+H-Assembly-jig_Y2_linear_motor_reducing_bush_1,2,Clamp with the end z = 12 outwards. Face it
+H-Assembly-jig_Y2_linear_motor_reducing_bush_1,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+H-Assembly-jig_Y2_linear_motor_reducing_bush_1,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+H-Assembly-jig_Y2_linear_motor_reducing_bush_1,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+H-Datum-fixture_Y1_Servo_rail_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+H-Datum-fixture_Y1_Servo_rail_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+H-Datum-fixture_Y1_Servo_rail_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+H-Datum-fixture_Y1_Servo_rail_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+H-Mill-drill_X1_X_servo_way-1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+H-Mill-drill_X1_X_servo_way-1_centring_ring,2,Clamp with the end x = 3 outwards. Face it
+H-Mill-drill_X1_X_servo_way-1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+H-Mill-drill_X1_X_servo_way-1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+H-Mill-drill_X1_X_servo_way-1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Mill-drill_X1_X_servo_way1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+H-Mill-drill_X1_X_servo_way1_centring_ring,2,Clamp with the end x = 3 outwards. Face it
+H-Mill-drill_X1_X_servo_way1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+H-Mill-drill_X1_X_servo_way1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+H-Mill-drill_X1_X_servo_way1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Mill-drill_X2_Clamp_drive_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+H-Mill-drill_X2_Clamp_drive_centring_ring,2,Clamp with the end x = 3 outwards. Face it
+H-Mill-drill_X2_Clamp_drive_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+H-Mill-drill_X2_Clamp_drive_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+H-Mill-drill_X2_Clamp_drive_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Mill-drill_Y3_Y_servo_way-1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+H-Mill-drill_Y3_Y_servo_way-1_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+H-Mill-drill_Y3_Y_servo_way-1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+H-Mill-drill_Y3_Y_servo_way-1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+H-Mill-drill_Y3_Y_servo_way-1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Mill-drill_Z4_Braked_servo_Z_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+H-Mill-drill_Z4_Braked_servo_Z_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+H-Mill-drill_Z4_Braked_servo_Z_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+H-Mill-drill_Z4_Braked_servo_Z_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+H-Mill-drill_Z4_Braked_servo_Z_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Polymer_X1_X_stage_reducing_bush_3,1,"Saw round bar Ø10, 15 long. steel"
+H-Polymer_X1_X_stage_reducing_bush_3,2,Clamp with the end z = 12 outwards. Face it
+H-Polymer_X1_X_stage_reducing_bush_3,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+H-Polymer_X1_X_stage_reducing_bush_3,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+H-Polymer_X1_X_stage_reducing_bush_3,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+H-Polymer_Y2_transfer_drive-1_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+H-Polymer_Y2_transfer_drive-1_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+H-Polymer_Y2_transfer_drive-1_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+H-Polymer_Y2_transfer_drive-1_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+H-Polymer_Y2_transfer_drive1_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+H-Polymer_Y2_transfer_drive1_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+H-Polymer_Y2_transfer_drive1_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+H-Polymer_Y2_transfer_drive1_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+H-Stock-saw_Y2_Lock_screw-177_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+H-Stock-saw_Y2_Lock_screw-177_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+H-Stock-saw_Y2_Lock_screw-177_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+H-Stock-saw_Y2_Lock_screw-177_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+H-Stock-saw_Y2_Lock_screw-177_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Stock-saw_Y2_Lock_screw-234_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+H-Stock-saw_Y2_Lock_screw-234_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+H-Stock-saw_Y2_Lock_screw-234_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+H-Stock-saw_Y2_Lock_screw-234_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+H-Stock-saw_Y2_Lock_screw-234_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,2,Clamp with the end z = 16 outwards. Face it
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+H-Stock-saw_Z5_Z_screw_column_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+H-Stock-saw_Z5_Z_screw_column_pulley_shaft,2,Clamp with the end z = 51 outwards. Face it
+H-Stock-saw_Z5_Z_screw_column_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+H-Stock-saw_Z5_Z_screw_column_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,2,Clamp with the end z = 16 outwards. Face it
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+L-Recovery-bench_Z3_Braked_rack_drive_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+L-Recovery-bench_Z3_Braked_rack_drive_pulley_shaft,2,Clamp with the end z = 51 outwards. Face it
+L-Recovery-bench_Z3_Braked_rack_drive_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+L-Recovery-bench_Z3_Braked_rack_drive_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N01_X3_jaw_drive1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N01_X3_jaw_drive1_centring_ring,2,Clamp with the end x = 3 outwards. Face it
+N01_X3_jaw_drive1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N01_X3_jaw_drive1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N01_X3_jaw_drive1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N01_Y5_linear_motor-1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N01_Y5_linear_motor-1_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+N01_Y5_linear_motor-1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N01_Y5_linear_motor-1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N01_Y5_linear_motor-1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N01_Y5_linear_motor1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N01_Y5_linear_motor1_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+N01_Y5_linear_motor1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N01_Y5_linear_motor1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N01_Y5_linear_motor1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N01_Z6_braked_servo_line_shaft_4,1,"Ground rod Ø15. Cut 191 long, face both ends to 190, chamfer 0.5. Do not turn the outside: line 1"
+N04_Z7_probe_slide_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N04_Z7_probe_slide_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+N04_Z7_probe_slide_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N04_Z7_probe_slide_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N04_Z7_probe_slide_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N05_X1_Feed_servo_reducing_bush_5,1,"Saw round bar Ø10, 15 long. steel"
+N05_X1_Feed_servo_reducing_bush_5,2,Clamp with the end z = 12 outwards. Face it
+N05_X1_Feed_servo_reducing_bush_5,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N05_X1_Feed_servo_reducing_bush_5,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N05_X1_Feed_servo_reducing_bush_5,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N05_Y3_Y_servo_way_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+N05_Y3_Y_servo_way_bearing_sleeve,2,Clamp with the end y = 16 outwards. Face it
+N05_Y3_Y_servo_way_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+N05_Y3_Y_servo_way_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+N05_Y3_Y_servo_way_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+N05_Y3_Y_servo_way_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+N05_Y3_Y_servo_way_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+N05_Y3_Y_servo_way_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+N05_Y3_Y_servo_way_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+N05_Y3_Y_servo_way_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+N05_Y3_Y_servo_way_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N06_Y2_Y_belt_way-1_reducing_bush_6,1,"Saw round bar Ø10, 15 long. steel"
+N06_Y2_Y_belt_way-1_reducing_bush_6,2,Clamp with the end z = 12 outwards. Face it
+N06_Y2_Y_belt_way-1_reducing_bush_6,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N06_Y2_Y_belt_way-1_reducing_bush_6,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N06_Y2_Y_belt_way-1_reducing_bush_6,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N06_Y2_Y_belt_way1_reducing_bush_7,1,"Saw round bar Ø10, 15 long. steel"
+N06_Y2_Y_belt_way1_reducing_bush_7,2,Clamp with the end z = 12 outwards. Face it
+N06_Y2_Y_belt_way1_reducing_bush_7,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N06_Y2_Y_belt_way1_reducing_bush_7,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N06_Y2_Y_belt_way1_reducing_bush_7,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N08_Y2_draw_servo_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+N08_Y2_draw_servo_bearing_sleeve,2,Clamp with the end y = 16 outwards. Face it
+N08_Y2_draw_servo_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+N08_Y2_draw_servo_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+N08_Y2_draw_servo_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+N08_Y2_draw_servo_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+N08_Y2_draw_servo_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+N08_Y2_draw_servo_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+N08_Y2_draw_servo_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+N08_Y2_draw_servo_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+N08_Y2_draw_servo_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N09_Y1_Linear_motor_trackL_reducing_bush_8,1,"Saw round bar Ø10, 15 long. steel"
+N09_Y1_Linear_motor_trackL_reducing_bush_8,2,Clamp with the end z = 12 outwards. Face it
+N09_Y1_Linear_motor_trackL_reducing_bush_8,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N09_Y1_Linear_motor_trackL_reducing_bush_8,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N09_Y1_Linear_motor_trackL_reducing_bush_8,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N09_Y1_Linear_motor_trackR_reducing_bush_9,1,"Saw round bar Ø10, 15 long. steel"
+N09_Y1_Linear_motor_trackR_reducing_bush_9,2,Clamp with the end z = 12 outwards. Face it
+N09_Y1_Linear_motor_trackR_reducing_bush_9,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N09_Y1_Linear_motor_trackR_reducing_bush_9,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N09_Y1_Linear_motor_trackR_reducing_bush_9,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N09_Z2_Gate_servo_reducing_bush_10,1,"Saw round bar Ø10, 15 long. steel"
+N09_Z2_Gate_servo_reducing_bush_10,2,Clamp with the end z = 12 outwards. Face it
+N09_Z2_Gate_servo_reducing_bush_10,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N09_Z2_Gate_servo_reducing_bush_10,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N09_Z2_Gate_servo_reducing_bush_10,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N10_Y3_servo_rail1_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+N10_Y3_servo_rail1_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+N10_Y3_servo_rail1_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+N10_Y3_servo_rail1_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+N10_Y3_servo_rail1_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+N10_Y3_servo_rail1_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+N10_Y3_servo_rail1_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+N10_Y3_servo_rail1_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+N10_Y3_servo_rail1_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+N10_Y3_servo_rail1_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+N10_Y3_servo_rail1_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N10_Z6_guided_lift1_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+N10_Z6_guided_lift1_bearing_sleeve,2,Clamp with the end z = 16 outwards. Face it
+N10_Z6_guided_lift1_bearing_sleeve,3,Line 1: Ø28 h6 (0/-0.013) from 0 to 8 stays as the bar comes
+N10_Z6_guided_lift1_bearing_sleeve,4,"Turn line 2: Ø28 g6 (-0.007/-0.020) from 8 to 16, about 2000 rpm"
+N10_Z6_guided_lift1_bearing_sleeve,5,Drill line 3: Ø13 from 14.2 to 16
+N10_Z6_guided_lift1_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+N10_Z6_guided_lift1_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 0 to 14.2
+N10_Z6_guided_lift1_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+N10_Z6_guided_lift1_pulley_shaft,2,Clamp with the end z = 51 outwards. Face it
+N10_Z6_guided_lift1_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+N10_Z6_guided_lift1_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N11_X1_X_servo_rail_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+N11_X1_X_servo_rail_bearing_sleeve,2,Clamp with the end x = 0 outwards. Face it
+N11_X1_X_servo_rail_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+N11_X1_X_servo_rail_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+N11_X1_X_servo_rail_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+N11_X1_X_servo_rail_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+N11_X1_X_servo_rail_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+N11_X1_X_servo_rail_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+N11_X1_X_servo_rail_pulley_shaft,2,Clamp with the end x = 51 outwards. Face it
+N11_X1_X_servo_rail_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+N11_X1_X_servo_rail_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N14_X1_X_motor_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+N14_X1_X_motor_bearing_sleeve,2,Clamp with the end x = 0 outwards. Face it
+N14_X1_X_motor_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+N14_X1_X_motor_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+N14_X1_X_motor_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+N14_X1_X_motor_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+N14_X1_X_motor_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+N14_X1_X_motor_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+N14_X1_X_motor_pulley_shaft,2,Clamp with the end x = 51 outwards. Face it
+N14_X1_X_motor_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+N14_X1_X_motor_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N14_Y2_-408_linear_motor_reducing_bush_11,1,"Saw round bar Ø10, 15 long. steel"
+N14_Y2_-408_linear_motor_reducing_bush_11,2,Clamp with the end z = 12 outwards. Face it
+N14_Y2_-408_linear_motor_reducing_bush_11,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N14_Y2_-408_linear_motor_reducing_bush_11,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N14_Y2_-408_linear_motor_reducing_bush_11,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N14_Y2_408_linear_motor_reducing_bush_12,1,"Saw round bar Ø10, 15 long. steel"
+N14_Y2_408_linear_motor_reducing_bush_12,2,Clamp with the end z = 12 outwards. Face it
+N14_Y2_408_linear_motor_reducing_bush_12,3,"Line 1: Ø10, with a slit from 0 to 12 stays as the bar comes"
+N14_Y2_408_linear_motor_reducing_bush_12,4,"Drill line 2: Ø8, open at the side from 0 to 12"
+N14_Y2_408_linear_motor_reducing_bush_12,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+N15_Y2_belt_axis_centring_ring,1,"Saw round bar Ø36, 6 long. EN AW-6082-T6"
+N15_Y2_belt_axis_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+N15_Y2_belt_axis_centring_ring,3,"Turn line 1: Ø35.4 from 0 to 3, about 1800 rpm"
+N15_Y2_belt_axis_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N15_Y2_belt_axis_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N15_Y3_guided_cam_drive_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+N15_Y3_guided_cam_drive_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+N15_Y3_guided_cam_drive_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+N15_Y3_guided_cam_drive_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+N15_Y3_guided_cam_drive_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+N15_Y3_guided_cam_drive_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+N15_Y3_guided_cam_drive_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+N15_Y3_guided_cam_drive_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+N15_Y3_guided_cam_drive_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+N15_Y3_guided_cam_drive_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+N15_Y3_guided_cam_drive_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+N16_X1_X_drive_L_centring_ring,1,"Saw round bar Ø36, 6 long. EN AW-6082-T6"
+N16_X1_X_drive_L_centring_ring,2,Clamp with the end x = 3 outwards. Face it
+N16_X1_X_drive_L_centring_ring,3,"Turn line 1: Ø35.4 from 0 to 3, about 1800 rpm"
+N16_X1_X_drive_L_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N16_X1_X_drive_L_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N16_Y4_Print_rail_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N16_Y4_Print_rail_centring_ring,2,Clamp with the end y = 3 outwards. Face it
+N16_Y4_Print_rail_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N16_Y4_Print_rail_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N16_Y4_Print_rail_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N18_Z4_Cross_wedge-1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N18_Z4_Cross_wedge-1_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+N18_Z4_Cross_wedge-1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N18_Z4_Cross_wedge-1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N18_Z4_Cross_wedge-1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N18_Z4_Cross_wedge1_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N18_Z4_Cross_wedge1_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+N18_Z4_Cross_wedge1_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N18_Z4_Cross_wedge1_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N18_Z4_Cross_wedge1_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N19_Z3_Cascade_1_0_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N19_Z3_Cascade_1_0_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+N19_Z3_Cascade_1_0_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N19_Z3_Cascade_1_0_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N19_Z3_Cascade_1_0_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+N19_Z4_Cascade_0_0_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+N19_Z4_Cascade_0_0_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+N19_Z4_Cascade_0_0_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+N19_Z4_Cascade_0_0_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+N19_Z4_Cascade_0_0_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,2,Clamp with the end x = 0 outwards. Face it
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+S-Dry-exchange_X1_entry_slide_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+S-Dry-exchange_X1_entry_slide_pulley_shaft,2,Clamp with the end x = 51 outwards. Face it
+S-Dry-exchange_X1_entry_slide_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+S-Dry-exchange_X1_entry_slide_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,2,Clamp with the end x = 0 outwards. Face it
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+S-Dry-exchange_X2_exit_slide_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+S-Dry-exchange_X2_exit_slide_pulley_shaft,2,Clamp with the end x = 51 outwards. Face it
+S-Dry-exchange_X2_exit_slide_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+S-Dry-exchange_X2_exit_slide_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+S-Dry-exchange_Y3_Brake_linear_motor_Y_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+S-Dry-exchange_Y3_Brake_linear_motor_Y_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+S-Dry-exchange_Y3_Brake_linear_motor_Y_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+S-Dry-exchange_Y3_Brake_linear_motor_Y_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+S-Reference-witness_X1_Linear_motor_track_centring_ring,1,"Saw round bar Ø30, 6 long. EN AW-6082-T6"
+S-Reference-witness_X1_Linear_motor_track_centring_ring,2,Clamp with the end x = 3 outwards. Face it
+S-Reference-witness_X1_Linear_motor_track_centring_ring,3,"Turn line 1: Ø29.9 from 0 to 3, about 2000 rpm"
+S-Reference-witness_X1_Linear_motor_track_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+S-Reference-witness_X1_Linear_motor_track_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+S-Service-cassette_Y1_DrivePinion_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+S-Service-cassette_Y1_DrivePinion_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+S-Service-cassette_Y1_DrivePinion_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+S-Service-cassette_Y1_DrivePinion_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,1,"Saw round bar Ø28, 19 long. EN AW-6082-T6"
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,2,Clamp with the end y = 0 outwards. Face it
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,3,Line 2: Ø28 h6 (0/-0.013) from 8 to 16 stays as the bar comes
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,4,"Turn line 1: Ø28 g6 (-0.007/-0.020) from 0 to 8, about 2000 rpm"
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,5,Drill line 3: Ø13 from 0 to 1.8
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,6,"Turn the part round, soft jaws on Ø28 g6, run-out 0.02 at most. Face to 16"
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,7,Drill and bore line 4: Ø16 H7 (+0.018/0) from 1.8 to 16
+S-Service-cassette_Y2_PlugDrive_pulley_shaft,1,"Saw round bar Ø8, 54 long. steel"
+S-Service-cassette_Y2_PlugDrive_pulley_shaft,2,Clamp with the end y = 51 outwards. Face it
+S-Service-cassette_Y2_PlugDrive_pulley_shaft,3,Line 1: Ø8 h6 (0/-0.009) from 0 to 51 stays as the bar comes
+S-Service-cassette_Y2_PlugDrive_pulley_shaft,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 51"
+S-Service-cassette_Z3_BrakeLift_centring_ring,1,"Saw round bar Ø36, 6 long. EN AW-6082-T6"
+S-Service-cassette_Z3_BrakeLift_centring_ring,2,Clamp with the end z = 3 outwards. Face it
+S-Service-cassette_Z3_BrakeLift_centring_ring,3,"Turn line 1: Ø35.4 from 0 to 3, about 1800 rpm"
+S-Service-cassette_Z3_BrakeLift_centring_ring,4,Drill and bore line 2: Ø22 H7 (+0.021/0) from 0 to 3
+S-Service-cassette_Z3_BrakeLift_centring_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+units_E-Drive_R2_end_washer,1,"Saw round bar Ø20, 5.3 long. steel 2.5 mm"
+units_E-Drive_R2_end_washer,2,Clamp with the end z = 2.3 outwards. Face it
+units_E-Drive_R2_end_washer,3,Line 1: Ø20 from 0 to 2.3 stays as the bar comes
+units_E-Drive_R2_end_washer,4,Drill line 2: Ø5.2 from 0 to 2.3
+units_E-Drive_R2_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.3"
+units_E-Drive_R2_tube,1,"Saw round bar Ø36, 59 long. EN AW-6082"
+units_E-Drive_R2_tube,2,Clamp with the end z = 56 outwards. Face it
+units_E-Drive_R2_tube,3,Line 1: Ø36 from 0 to 56 stays as the bar comes
+units_E-Drive_R2_tube,4,Drill and bore line 4: Ø18 from 5 to 51
+units_E-Drive_R2_tube,5,"Drill and bore line 5: Ø21 H7 (+0.021/0) from 0 to 5, from the same side with a boring bar, so that both seats line up"
+units_E-Drive_R2_tube,6,Drill and bore line 6: Ø21 H7 (+0.021/0) from 51 to 56
+units_E-Drive_R2_tube,7,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 56"
+units_E-Drive_R2_tube,8,"Then at the mill: line 2, 3, 7, 8"
+units_E-Drive_R2_sleeve_1,1,"Saw round bar Ø16, 9 long. steel"
+units_E-Drive_R2_sleeve_1,2,Clamp with the end z = 6 outwards. Face it
+units_E-Drive_R2_sleeve_1,3,Line 1: Ø16 from 0 to 6 stays as the bar comes
+units_E-Drive_R2_sleeve_1,4,Drill and bore line 2: Ø12 H7 (+0.018/0) from 0 to 6
+units_E-Drive_R2_sleeve_1,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 6"
+units_E-Drive_R2_sleeve_2,1,"Saw round bar Ø16, 49 long. steel"
+units_E-Drive_R2_sleeve_2,2,Clamp with the end z = 46 outwards. Face it
+units_E-Drive_R2_sleeve_2,3,Line 1: Ø16 from 0 to 46 stays as the bar comes
+units_E-Drive_R2_sleeve_2,4,Drill and bore line 2: Ø12 H7 (+0.018/0) from 0 to 46
+units_E-Drive_R2_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 46"
+units_E-Drive_R2_spindle,1,"Ground rod Ø15. Cut 100 long, face both ends to 99, chamfer 0.5. Do not turn the outside: line 2"
+units_E-Drive_R2_spindle,2,Turn line 1: Ø12 h6 (0/-0.011) from 0 to 73
+units_E-Drive_R2_spindle,3,Turn line 3: Ø12 h6 (0/-0.011) from 76 to 99
+units_E-Drive_R2_spindle,4,"Centre, then line 5: M5-6H, thread 13.5 long, drill 4.2 from 0 to 14"
+units_E-Drive_R2_spindle,5,"Centre, then line 4: M3-6H, thread 11.5 long, drill 2.5 from 87 to 99"
+units_E-Winder_R7_end_washer,1,"Saw round bar Ø20, 5.3 long. steel 2.5 mm"
+units_E-Winder_R7_end_washer,2,Clamp with the end z = 2.3 outwards. Face it
+units_E-Winder_R7_end_washer,3,Line 1: Ø20 from 0 to 2.3 stays as the bar comes
+units_E-Winder_R7_end_washer,4,Drill line 2: Ø5.2 from 0 to 2.3
+units_E-Winder_R7_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.3"
+units_E-Winder_R7_tube,1,"Saw round bar Ø36, 24.8 long. EN AW-6082"
+units_E-Winder_R7_tube,2,Clamp with the end z = 21.8 outwards. Face it
+units_E-Winder_R7_tube,3,Line 1: Ø36 from 0 to 21.8 stays as the bar comes
+units_E-Winder_R7_tube,4,Drill and bore line 4: Ø18 from 5 to 16.8
+units_E-Winder_R7_tube,5,"Drill and bore line 5: Ø21 H7 (+0.021/0) from 0 to 5, from the same side with a boring bar, so that both seats line up"
+units_E-Winder_R7_tube,6,Drill and bore line 6: Ø21 H7 (+0.021/0) from 16.8 to 21.8
+units_E-Winder_R7_tube,7,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 21.8"
+units_E-Winder_R7_tube,8,"Then at the mill: line 2, 3, 7, 8"
+units_E-Winder_R7_sleeve_1,1,"Saw round bar Ø16, 9.1 long. steel"
+units_E-Winder_R7_sleeve_1,2,Clamp with the end z = 6.1 outwards. Face it
+units_E-Winder_R7_sleeve_1,3,Line 1: Ø16 from 0 to 6.1 stays as the bar comes
+units_E-Winder_R7_sleeve_1,4,Drill and bore line 2: Ø12 H7 (+0.018/0) from 0 to 6.1
+units_E-Winder_R7_sleeve_1,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 6.1"
+units_E-Winder_R7_sleeve_2,1,"Saw round bar Ø16, 14.8 long. steel"
+units_E-Winder_R7_sleeve_2,2,Clamp with the end z = 11.8 outwards. Face it
+units_E-Winder_R7_sleeve_2,3,Line 1: Ø16 from 0 to 11.8 stays as the bar comes
+units_E-Winder_R7_sleeve_2,4,Drill and bore line 2: Ø12 H7 (+0.018/0) from 0 to 11.8
+units_E-Winder_R7_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 11.8"
+units_E-Winder_R7_shaft,1,"Saw round bar Ø24, 46.1 long. steel C45"
+units_E-Winder_R7_shaft,2,Clamp with the end z = 0 outwards. Face it
+units_E-Winder_R7_shaft,3,Line 3: Ø24 from 39.5 to 43.1 stays as the bar comes
+units_E-Winder_R7_shaft,4,"Turn line 2: Ø15 from 38.9 to 39.5, about 2000 rpm"
+units_E-Winder_R7_shaft,5,"Turn line 1: Ø12 h6 (0/-0.011) from 0 to 38.9, about 2000 rpm"
+units_E-Winder_R7_shaft,6,"Drill and tap line 5: M5-6H, thread 12.6 long, drill 4.2 from 0 to 13.1"
+units_E-Winder_R7_shaft,7,"Turn the part round, soft jaws on Ø15, run-out 0.02 at most. Face to 43.1"
+units_E-Winder_R7_shaft,8,"Then at the mill: line 4, 6, 7"
+units_E-Winder_R9_capstan,1,"Ground rod Ø14. Cut 44.5 long, face both ends to 43.5, chamfer 0.5. Do not turn the outside: line 3"
+units_E-Winder_R9_capstan,2,Turn line 1: Ø8 h6 (0/-0.009) from 0 to 29.6
+units_E-Winder_R9_capstan,3,Turn line 2: Ø9.5 from 29.6 to 30.2
+units_E-Winder_R9_tyre,1,"Take polyurethane tube 14x20, cut 13.8 long. Face both ends to 12.8. Break the edges. line 1: Ø20 from 0 to 12.8; line 2: Ø14 from 0 to 12.8"
+units_E-Winder_R9_pinch_pin,1,"Saw round bar Ø10, 32 long. steel"
+units_E-Winder_R9_pinch_pin,2,Clamp with the end z = 29 outwards. Face it
+units_E-Winder_R9_pinch_pin,3,Line 2: Ø10 h7 (0/-0.015) from 0 to 15 stays as the bar comes
+units_E-Winder_R9_pinch_pin,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 29"
+units_E-Winder_R9_pinch_pin,5,Then at the mill: line 1
+units_E-Winder_R9_pinch_roll,1,"Take polyurethane tube 13x18, cut 13.8 long. Face both ends to 12.8. Break the edges. line 1: Ø18 from 0 to 12.8; line 2: Ø13 H7 (+0.018/0) from 0 to 12.8"
+units_E-Winder_F11_turntable,1,"Saw round bar Ø100, 20.5 long. EN AW-6082"
+units_E-Winder_F11_turntable,2,Clamp with the end z = 0 outwards. Face it
+units_E-Winder_F11_turntable,3,"Turn line 2: Ø98 from 9.5 to 17.5, about 650 rpm"
+units_E-Winder_F11_turntable,4,"Turn line 1: Ø25 from 0 to 9.5, about 2000 rpm"
+units_E-Winder_F11_turntable,5,Drill and bore line 3: Ø8 H7 (+0.015/0) from 0 to 16.5
+units_E-Winder_F11_turntable,6,"Turn the part round, soft jaws on Ø25, run-out 0.02 at most. Face to 17.5"
+units_E-Winder_F11_turntable,7,Then at the mill: line 4
+units_C-Dry-pattern-bench_R4_journal,1,"Ground rod Ø14.5. Cut 43.5 long, face both ends to 42.5, chamfer 0.5. Do not turn the outside: line 2"
+units_C-Dry-pattern-bench_R4_journal,2,Turn line 1: Ø12 h6 (0/-0.011) from 0 to 26
+units_C-Dry-pattern-bench_R4_journal,3,Turn line 3: Ø12 h6 (0/-0.011) from 31.4 to 42.5
+units_C-Dry-pattern-bench_R4_journal,4,"Centre, then line 4: M5-6H, thread 12 long, drill 4.2 from 30 to 42.5"
+units_C-Dry-pattern-bench_R4_end_washer,1,"Saw round bar Ø20, 5.3 long. steel 2.5 mm"
+units_C-Dry-pattern-bench_R4_end_washer,2,Clamp with the end x = 2.3 outwards. Face it
+units_C-Dry-pattern-bench_R4_end_washer,3,Line 1: Ø20 from 0 to 2.3 stays as the bar comes
+units_C-Dry-pattern-bench_R4_end_washer,4,Drill line 2: Ø5.2 from 0 to 2.3
+units_C-Dry-pattern-bench_R4_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.3"
+units_A-Regrip-cradle_R7_hub,1,"Saw round bar Ø35, 25.2 long. steel C45"
+units_A-Regrip-cradle_R7_hub,2,"Clamp with the end z = 22.2 outwards. Face it, centre drill"
+units_A-Regrip-cradle_R7_hub,3,"Turn line 2: Ø32.6 from 11 to 13.3, about 1170 rpm, as far as the jaws allow"
+units_A-Regrip-cradle_R7_hub,4,"Turn line 3 to 0.5 mm over: Ø30 h6 (0/-0.013) from 13.3 to 22.2, about 1270 rpm"
+units_A-Regrip-cradle_R7_hub,5,"Turn the part round, soft jaws on Ø30 h6, run-out 0.02 at most. Face to 22.2, centre drill"
+units_A-Regrip-cradle_R7_hub,6,Turn line 1 to 0.5 mm over: Ø30 h6 (0/-0.013) from 0 to 11
+units_A-Regrip-cradle_R7_hub,7,"Between centres, in one go, finish line 3: Ø30 h6 (0/-0.013) from 13.3 to 22.2; line 1: Ø30 h6 (0/-0.013) from 0 to 11. Measure warm parts only after they have cooled"
+units_A-Regrip-cradle_R7_hub,8,"Then at the mill: line 4, 5, 6, 7, 8"
+units_A-Regrip-cradle_R7_cap,1,"Saw round bar Ø35, 4.4 long. steel 1.5 mm"
+units_A-Regrip-cradle_R7_cap,2,Clamp with the end z = 1.4 outwards. Face it
+units_A-Regrip-cradle_R7_cap,3,"Turn line 1: Ø32.8 from 0 to 1.4, about 1160 rpm"
+units_A-Regrip-cradle_R7_cap,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.4"
+units_A-Regrip-cradle_R7_cap,5,"Then at the mill: line 2, 3, 4"
+units_A-Regrip-cradle_R7_shim,1,"Saw round bar Ø40, 3.9 long. shim steel"
+units_A-Regrip-cradle_R7_shim,2,Clamp with the end z = 0.9 outwards. Face it
+units_A-Regrip-cradle_R7_shim,3,"Turn line 1: Ø36.9 from 0 to 0.9, about 1040 rpm"
+units_A-Regrip-cradle_R7_shim,4,Drill and bore line 2: Ø34 from 0 to 0.9
+units_A-Regrip-cradle_R7_shim,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 0.9"
+units_A-Regrip-cradle_R7_shim_inner,1,"Saw round bar Ø35, 3.9 long. shim steel"
+units_A-Regrip-cradle_R7_shim_inner,2,Clamp with the end z = 0.9 outwards. Face it
+units_A-Regrip-cradle_R7_shim_inner,3,"Turn line 1: Ø32.6 from 0 to 0.9, about 1170 rpm"
+units_A-Regrip-cradle_R7_shim_inner,4,Drill and bore line 2: Ø30 H7 (+0.021/0) from 0 to 0.9
+units_A-Regrip-cradle_R7_shim_inner,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 0.9"
+units_E-Metrology_R3_tip,1,"Saw round bar Ø14, 13.1 long. steel C45"
+units_E-Metrology_R3_tip,2,Clamp with the end z = 10.1 outwards. Face it
+units_E-Metrology_R3_tip,3,"Turn line 2: Ø12.5 from 4.6 to 5.2, about 2000 rpm, as far as the jaws allow"
+units_E-Metrology_R3_tip,4,"Turn line 3: Ø10 h6 (0/-0.009) from 5.2 to 10.1, about 2000 rpm"
+units_E-Metrology_R3_tip,5,Drill and bore line 4: Ø5 H7 (+0.012/0) from 2 to 10.1
+units_E-Metrology_R3_tip,6,"Turn the part round, soft jaws on Ø10 h6, run-out 0.02 at most. Face to 10.1"
+units_E-Metrology_R3_tip,7,Turn line 1: Ø8 from 0 to 4.6
+units_E-Rotary_R3_shoe,1,"Saw round bar Ø45, 11.1 long. steel C45"
+units_E-Rotary_R3_shoe,2,Clamp with the end z = 8.1 outwards. Face it
+units_E-Rotary_R3_shoe,3,"Turn line 1: Ø42 from 0 to 2.7, about 910 rpm"
+units_E-Rotary_R3_shoe,4,"Turn line 2: Ø12.5 from 2.7 to 3.2, about 2000 rpm"
+units_E-Rotary_R3_shoe,5,"Turn line 3: Ø10 h6 (0/-0.009) from 3.2 to 8.1, about 2000 rpm"
+units_E-Rotary_R3_shoe,6,Drill and bore line 4: Ø5 H7 (+0.012/0) from 0.4 to 8.1
+units_E-Rotary_R3_shoe,7,"Turn the part round, soft jaws on Ø12.5, run-out 0.02 at most. Face to 8.1"
+units_A-Service-holder_R7_jaw-1_spindle,1,"Ground rod Ø8. Cut 81 long, face both ends to 80, chamfer 0.5. Do not turn the outside: line 1"
+units_A-Service-holder_R7_jaw-1_spindle,2,Turn line 2: Ø6 h6 (0/-0.008) from 8.2 to 80
+units_A-Service-holder_R7_jaw-1_spindle,3,"Centre, then line 3: Ø4.1 from 0 to 6"
+units_A-Service-holder_R7_jaw1_spindle,1,"Ground rod Ø8. Cut 81 long, face both ends to 80, chamfer 0.5. Do not turn the outside: line 1"
+units_A-Service-holder_R7_jaw1_spindle,2,Turn line 2: Ø6 h6 (0/-0.008) from 8.2 to 80
+units_A-Service-holder_R7_jaw1_spindle,3,"Centre, then line 3: Ø4.1 from 0 to 6"
+units_H-Assembly-jig_R7_-25_spacer,1,"Take aluminium tube, cut 14.1 long. Face both ends to 13.1. Break the edges. line 1: Ø11.9 from 0 to 13.1; line 2: Ø10.6 from 0 to 13.1"
+units_H-Assembly-jig_R7_-25_sleeve,1,"Saw round bar Ø10, 16.1 long. steel"
+units_H-Assembly-jig_R7_-25_sleeve,2,Clamp with the end z = 13.1 outwards. Face it
+units_H-Assembly-jig_R7_-25_sleeve,3,"Turn line 1: Ø9.6 from 0 to 13.1, about 2000 rpm"
+units_H-Assembly-jig_R7_-25_sleeve,4,Drill and bore line 2: Ø8 H7 (+0.015/0) from 0 to 13.1
+units_H-Assembly-jig_R7_-25_sleeve,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 13.1"
+units_H-Assembly-jig_R7_-25_spindle,1,"Ground rod Ø9.6. Cut 90.3 long, face both ends to 89.3, chamfer 0.5. Do not turn the outside: line 3"
+units_H-Assembly-jig_R7_-25_spindle,2,Turn line 1: Ø6 from 0 to 7
+units_H-Assembly-jig_R7_-25_spindle,3,Turn line 2: Ø8 h6 (0/-0.009) from 7 to 17.4
+units_H-Assembly-jig_R7_-25_spindle,4,Turn line 4: Ø8 h6 (0/-0.009) from 18.4 to 89.3
+units_H-Assembly-jig_R7_-25_spindle,5,"Centre, then line 5: Ø2.6 from 0 to 20"
+units_H-Assembly-jig_R7_-25_spindle,6,"Centre, then line 6: M4-6H, thread 11.8 long, drill 3.3 from 77 to 89.3"
+units_H-Assembly-jig_R7_-25_sleeve_2,1,"Take steel tube 9x8, cut 40.9 long. Face both ends to 39.9. Break the edges. line 1: Ø9 from 0 to 39.9; line 2: Ø8 H7 (+0.015/0) from 0 to 39.9"
+units_H-Assembly-jig_R7_-25_end_washer,1,"Saw round bar Ø14, 4.6 long. steel 1.5 mm"
+units_H-Assembly-jig_R7_-25_end_washer,2,Clamp with the end z = 1.6 outwards. Face it
+units_H-Assembly-jig_R7_-25_end_washer,3,Line 1: Ø14 from 0 to 1.6 stays as the bar comes
+units_H-Assembly-jig_R7_-25_end_washer,4,Drill line 2: Ø4.2 from 0 to 1.6
+units_H-Assembly-jig_R7_-25_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.6"
+units_H-Assembly-jig_R7_25_spacer,1,"Take aluminium tube, cut 14.1 long. Face both ends to 13.1. Break the edges. line 1: Ø11.9 from 0 to 13.1; line 2: Ø10.6 from 0 to 13.1"
+units_H-Assembly-jig_R7_25_sleeve,1,"Saw round bar Ø10, 16.1 long. steel"
+units_H-Assembly-jig_R7_25_sleeve,2,Clamp with the end z = 13.1 outwards. Face it
+units_H-Assembly-jig_R7_25_sleeve,3,"Turn line 1: Ø9.6 from 0 to 13.1, about 2000 rpm"
+units_H-Assembly-jig_R7_25_sleeve,4,Drill and bore line 2: Ø8 H7 (+0.015/0) from 0 to 13.1
+units_H-Assembly-jig_R7_25_sleeve,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 13.1"
+units_H-Assembly-jig_R7_25_spindle,1,"Ground rod Ø9.6. Cut 90.3 long, face both ends to 89.3, chamfer 0.5. Do not turn the outside: line 3"
+units_H-Assembly-jig_R7_25_spindle,2,Turn line 1: Ø6 from 0 to 7
+units_H-Assembly-jig_R7_25_spindle,3,Turn line 2: Ø8 h6 (0/-0.009) from 7 to 17.4
+units_H-Assembly-jig_R7_25_spindle,4,Turn line 4: Ø8 h6 (0/-0.009) from 18.4 to 89.3
+units_H-Assembly-jig_R7_25_spindle,5,"Centre, then line 5: Ø2.6 from 0 to 20"
+units_H-Assembly-jig_R7_25_spindle,6,"Centre, then line 6: M4-6H, thread 11.8 long, drill 3.3 from 77 to 89.3"
+units_H-Assembly-jig_R7_25_sleeve_2,1,"Take steel tube 9x8, cut 40.9 long. Face both ends to 39.9. Break the edges. line 1: Ø9 from 0 to 39.9; line 2: Ø8 H7 (+0.015/0) from 0 to 39.9"
+units_H-Assembly-jig_R7_25_end_washer,1,"Saw round bar Ø14, 4.6 long. steel 1.5 mm"
+units_H-Assembly-jig_R7_25_end_washer,2,Clamp with the end z = 1.6 outwards. Face it
+units_H-Assembly-jig_R7_25_end_washer,3,Line 1: Ø14 from 0 to 1.6 stays as the bar comes
+units_H-Assembly-jig_R7_25_end_washer,4,Drill line 2: Ø4.2 from 0 to 1.6
+units_H-Assembly-jig_R7_25_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.6"
+units_H-Form-press_R4_hub,1,"Saw round bar Ø30, 15.3 long. steel C45"
+units_H-Form-press_R4_hub,2,Clamp with the end y = 12.3 outwards. Face it
+units_H-Form-press_R4_hub,3,Line 1: Ø30 from 0 to 12.3 stays as the bar comes
+units_H-Form-press_R4_hub,4,"Drill and bore line 2: Ø14 H7 (+0.018/0), open at the side from 0 to 12.3"
+units_H-Form-press_R4_hub,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12.3"
+units_H-Mill-drill_R5_sleeve_1,1,"Saw round bar Ø14, 22 long. steel"
+units_H-Mill-drill_R5_sleeve_1,2,Clamp with the end z = 19 outwards. Face it
+units_H-Mill-drill_R5_sleeve_1,3,"Turn line 1: Ø13 from 0 to 19, about 2000 rpm"
+units_H-Mill-drill_R5_sleeve_1,4,Drill and bore line 2: Ø10 H7 (+0.015/0) from 0 to 19
+units_H-Mill-drill_R5_sleeve_1,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 19"
+units_H-Mill-drill_R5_sleeve_2,1,"Saw round bar Ø14, 6.5 long. steel"
+units_H-Mill-drill_R5_sleeve_2,2,Clamp with the end z = 3.5 outwards. Face it
+units_H-Mill-drill_R5_sleeve_2,3,"Turn line 1: Ø13 from 0 to 3.5, about 2000 rpm"
+units_H-Mill-drill_R5_sleeve_2,4,Drill and bore line 2: Ø10 H7 (+0.015/0) from 0 to 3.5
+units_H-Mill-drill_R5_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3.5"
+units_H-Stock-saw_R6_arbor,1,"Saw round bar Ø45, 123.5 long. steel C45"
+units_H-Stock-saw_R6_arbor,2,"Clamp with the end x = 0 outwards. Face it, centre drill"
+units_H-Stock-saw_R6_arbor,3,"Turn line 5: Ø44 from 113.1 to 119.1, about 870 rpm, as far as the jaws allow"
+units_H-Stock-saw_R6_arbor,4,"Turn line 3: Ø24 from 64.3 to 68.1, about 1590 rpm"
+units_H-Stock-saw_R6_arbor,5,"Turn line 4 to 0.5 mm over: Ø20 h6 (0/-0.013) from 68.1 to 113.1, about 1910 rpm"
+units_H-Stock-saw_R6_arbor,6,"Turn line 2 to 0.5 mm over: Ø17 h6 (0/-0.011) from 21.6 to 64.3, about 2000 rpm"
+units_H-Stock-saw_R6_arbor,7,"Turn line 1 to 0.5 mm over: Ø15 h6 (0/-0.011) from 0 to 21.6, about 2000 rpm"
+units_H-Stock-saw_R6_arbor,8,"Drill and tap line 7: M6-6H, thread 15.6 long, drill 5 from 0 to 16.1"
+units_H-Stock-saw_R6_arbor,9,"Turn the part round, soft jaws on Ø24, run-out 0.02 at most. Face to 120.5, centre drill"
+units_H-Stock-saw_R6_arbor,10,Turn line 6 to 0.5 mm over: Ø20 h6 (0/-0.013) from 119.1 to 120.5
+units_H-Stock-saw_R6_arbor,11,"Drill and tap line 8: M8-6H, thread 22.9 long, drill 6.8 from 97.1 to 120.5"
+units_H-Stock-saw_R6_arbor,12,"Between centres, in one go, finish line 4: Ø20 h6 (0/-0.013) from 68.1 to 113.1; line 2: Ø17 h6 (0/-0.011) from 21.6 to 64.3; line 1: Ø15 h6 (0/-0.011) from 0 to 21.6; line 6: Ø20 h6 (0/-0.013) from 119.1 to 120.5. Measure warm parts only after they have cooled"
+units_H-Stock-saw_R6_flange,1,"Saw round bar Ø45, 9 long. steel C45"
+units_H-Stock-saw_R6_flange,2,Clamp with the end x = 6 outwards. Face it
+units_H-Stock-saw_R6_flange,3,"Turn line 1: Ø44 from 0 to 6, about 870 rpm"
+units_H-Stock-saw_R6_flange,4,"Countersink line 5: countersink Ø8.4 to Ø16.3, 90 degrees from 2.05 to 6"
+units_H-Stock-saw_R6_flange,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 6"
+units_H-Stock-saw_R6_flange,6,Drill line 2: Ø8.4 from 0.6 to 2.05
+units_H-Stock-saw_R6_flange,7,Drill and bore line 3: Ø20.4 from 0.3 to 0.6
+units_H-Stock-saw_R6_flange,8,Drill and bore line 4: Ø30 from 0 to 0.3
+units_H-Stock-saw_R6_sleeve,1,"Saw round bar Ø22, 25 long. steel"
+units_H-Stock-saw_R6_sleeve,2,Clamp with the end x = 22 outwards. Face it
+units_H-Stock-saw_R6_sleeve,3,"Turn line 1: Ø21 from 0 to 22, about 1820 rpm"
+units_H-Stock-saw_R6_sleeve,4,Drill and bore line 2: Ø17 H7 (+0.018/0) from 0 to 22
+units_H-Stock-saw_R6_sleeve,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 22"
+units_H-Stock-saw_R6_sleeve_2,1,"Saw round bar Ø20, 8.2 long. steel"
+units_H-Stock-saw_R6_sleeve_2,2,Clamp with the end x = 5.2 outwards. Face it
+units_H-Stock-saw_R6_sleeve_2,3,Line 1: Ø20 from 0 to 5.2 stays as the bar comes
+units_H-Stock-saw_R6_sleeve_2,4,Drill and bore line 3: Ø17 H7 (+0.018/0) from 4.5 to 5.2
+units_H-Stock-saw_R6_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 5.2"
+units_H-Stock-saw_R6_sleeve_2,6,Drill and bore line 2: Ø15 H7 (+0.018/0) from 0 to 4.5
+units_H-Stock-saw_R6_end_washer,1,"Saw round bar Ø22, 5.8 long. steel 3 mm"
+units_H-Stock-saw_R6_end_washer,2,Clamp with the end x = 2.8 outwards. Face it
+units_H-Stock-saw_R6_end_washer,3,Line 1: Ø22 from 0 to 2.8 stays as the bar comes
+units_H-Stock-saw_R6_end_washer,4,Drill line 2: Ø6.2 from 0 to 2.8
+units_H-Stock-saw_R6_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.8"
+units_H-Turning_R5_spindle,1,"Saw round bar Ø75, 99.8 long. steel C45"
+units_H-Turning_R5_spindle,2,Clamp with the end z = 96.8 outwards. Face it
+units_H-Turning_R5_spindle,3,"Turn line 1: Ø74 from 0 to 11, about 520 rpm"
+units_H-Turning_R5_spindle,4,"Turn line 2: Ø37 from 11 to 13.4, about 1030 rpm"
+units_H-Turning_R5_spindle,5,"Turn line 3: Ø30 h6 (0/-0.013) from 13.4 to 96.8, about 1270 rpm"
+units_H-Turning_R5_spindle,6,"Drill and tap line 5: M8-6H, thread 21.3 long, drill 6.8 from 75 to 96.8"
+units_H-Turning_R5_spindle,7,"Turn the part round, soft jaws on Ø37, run-out 0.02 at most. Face to 96.8"
+units_H-Turning_R5_spindle,8,"Then at the mill: line 4, 6"
+units_H-Turning_R5_sleeve,1,"Saw round bar Ø40, 38.6 long. steel"
+units_H-Turning_R5_sleeve,2,Clamp with the end z = 35.6 outwards. Face it
+units_H-Turning_R5_sleeve,3,"Turn line 1: Ø37 from 0 to 35.6, about 1030 rpm"
+units_H-Turning_R5_sleeve,4,Drill and bore line 2: Ø30 H7 (+0.021/0) from 0 to 35.6
+units_H-Turning_R5_sleeve,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 35.6"
+units_H-Turning_R5_sleeve_2,1,"Saw round bar Ø40, 14 long. steel"
+units_H-Turning_R5_sleeve_2,2,Clamp with the end z = 11 outwards. Face it
+units_H-Turning_R5_sleeve_2,3,"Turn line 1: Ø37 from 0 to 11, about 1030 rpm"
+units_H-Turning_R5_sleeve_2,4,Drill and bore line 2: Ø30 H7 (+0.021/0) from 0 to 11
+units_H-Turning_R5_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 11"
+units_H-Turning_R5_end_washer,1,"Saw round bar Ø45, 5.4 long. steel 2.5 mm"
+units_H-Turning_R5_end_washer,2,Clamp with the end z = 2.4 outwards. Face it
+units_H-Turning_R5_end_washer,3,"Turn line 1: Ø44 from 0 to 2.4, about 870 rpm"
+units_H-Turning_R5_end_washer,4,Drill line 2: Ø8.2 from 0 to 2.4
+units_H-Turning_R5_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.4"
+units_N06_R4_jaw-1_spacer,1,"Saw round bar Ø24, 5.5 long. steel"
+units_N06_R4_jaw-1_spacer,2,Clamp with the end x = 2.5 outwards. Face it
+units_N06_R4_jaw-1_spacer,3,"Turn line 1: Ø23.9 from 0 to 2.5, about 1600 rpm"
+units_N06_R4_jaw-1_spacer,4,Drill and bore line 2: Ø21 from 0 to 2.5
+units_N06_R4_jaw-1_spacer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.5"
+units_N06_R4_jaw-1_sleeve,1,"Saw round bar Ø18, 5.5 long. steel"
+units_N06_R4_jaw-1_sleeve,2,Clamp with the end x = 2.5 outwards. Face it
+units_N06_R4_jaw-1_sleeve,3,Line 1: Ø18 from 0 to 2.5 stays as the bar comes
+units_N06_R4_jaw-1_sleeve,4,Drill and bore line 2: Ø15 H7 (+0.018/0) from 0 to 2.5
+units_N06_R4_jaw-1_sleeve,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.5"
+units_N06_R4_jaw-1_sleeve_2,1,"Saw round bar Ø18, 3.6 long. shim steel"
+units_N06_R4_jaw-1_sleeve_2,2,Clamp with the end x = 0.6 outwards. Face it
+units_N06_R4_jaw-1_sleeve_2,3,Line 1: Ø18 from 0 to 0.6 stays as the bar comes
+units_N06_R4_jaw-1_sleeve_2,4,Drill and bore line 2: Ø15 H7 (+0.018/0) from 0 to 0.6
+units_N06_R4_jaw-1_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 0.6"
+units_N06_R4_jaw-1_shaft,1,"Ground rod Ø34. Cut 27 long, face both ends to 26, chamfer 0.5. Do not turn the outside: line 2"
+units_N06_R4_jaw-1_shaft,2,Turn line 1: Ø15 h6 (0/-0.011) from 0 to 24
+units_N06_R4_jaw-1_shaft,3,"Centre, then line 4: M6-6H, thread 15.5 long, drill 5 from 0 to 16"
+units_N06_R4_jaw-1_shaft,4,"Then at the mill: line 3, 5"
+units_N06_R4_jaw-1_end_washer,1,"Saw round bar Ø20, 4.5 long. steel 1.5 mm"
+units_N06_R4_jaw-1_end_washer,2,Clamp with the end x = 1.5 outwards. Face it
+units_N06_R4_jaw-1_end_washer,3,"Turn line 1: Ø19 from 0 to 1.5, about 2000 rpm"
+units_N06_R4_jaw-1_end_washer,4,Drill line 2: Ø6.2 from 0 to 1.5
+units_N06_R4_jaw-1_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.5"
+units_N06_R4_jaw1_spacer,1,"Saw round bar Ø24, 5.5 long. steel"
+units_N06_R4_jaw1_spacer,2,Clamp with the end x = 2.5 outwards. Face it
+units_N06_R4_jaw1_spacer,3,"Turn line 1: Ø23.9 from 0 to 2.5, about 1600 rpm"
+units_N06_R4_jaw1_spacer,4,Drill and bore line 2: Ø21 from 0 to 2.5
+units_N06_R4_jaw1_spacer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.5"
+units_N06_R4_jaw1_sleeve,1,"Saw round bar Ø18, 5.5 long. steel"
+units_N06_R4_jaw1_sleeve,2,Clamp with the end x = 2.5 outwards. Face it
+units_N06_R4_jaw1_sleeve,3,Line 1: Ø18 from 0 to 2.5 stays as the bar comes
+units_N06_R4_jaw1_sleeve,4,Drill and bore line 2: Ø15 H7 (+0.018/0) from 0 to 2.5
+units_N06_R4_jaw1_sleeve,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 2.5"
+units_N06_R4_jaw1_sleeve_2,1,"Saw round bar Ø18, 3.6 long. shim steel"
+units_N06_R4_jaw1_sleeve_2,2,Clamp with the end x = 0.6 outwards. Face it
+units_N06_R4_jaw1_sleeve_2,3,Line 1: Ø18 from 0 to 0.6 stays as the bar comes
+units_N06_R4_jaw1_sleeve_2,4,Drill and bore line 2: Ø15 H7 (+0.018/0) from 0 to 0.6
+units_N06_R4_jaw1_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 0.6"
+units_N06_R4_jaw1_shaft,1,"Ground rod Ø34. Cut 27 long, face both ends to 26, chamfer 0.5. Do not turn the outside: line 1"
+units_N06_R4_jaw1_shaft,2,Turn line 2: Ø15 h6 (0/-0.011) from 2 to 26
+units_N06_R4_jaw1_shaft,3,"Centre, then line 4: M6-6H, thread 15.5 long, drill 5 from 10 to 26"
+units_N06_R4_jaw1_shaft,4,"Then at the mill: line 3, 5"
+units_N06_R4_jaw1_end_washer,1,"Saw round bar Ø20, 4.5 long. steel 1.5 mm"
+units_N06_R4_jaw1_end_washer,2,Clamp with the end x = 1.5 outwards. Face it
+units_N06_R4_jaw1_end_washer,3,"Turn line 1: Ø19 from 0 to 1.5, about 2000 rpm"
+units_N06_R4_jaw1_end_washer,4,Drill line 2: Ø6.2 from 0 to 1.5
+units_N06_R4_jaw1_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.5"
+units_N07_R11_mandrel_hub,1,"Saw round bar Ø70, 117 long. steel C45"
+units_N07_R11_mandrel_hub,2,Clamp with the end y = 114 outwards. Face it
+units_N07_R11_mandrel_hub,3,Line 2: Ø70 from 30 to 36 stays as the bar comes
+units_N07_R11_mandrel_hub,4,"Turn line 3: Ø20 from 36 to 114, about 1910 rpm"
+units_N07_R11_mandrel_hub,5,"Drill and tap line 4: M8-6H, thread 21.5 long, drill 6.8 from 92 to 114"
+units_N07_R11_mandrel_hub,6,"Turn the part round, soft jaws on Ø20, run-out 0.02 at most. Face to 114"
+units_N07_R11_mandrel_hub,7,Turn line 1: Ø23 from 0 to 30
+units_N07_R11_mandrel_hub,8,"Drill and bore line 6: Ø14 H7 (+0.018/0), open at the side from 0 to 34"
+units_N07_R11_mandrel_hub,9,Then at the mill: line 5
+units_N11_R4_spindle,1,"Ground rod Ø9.6. Cut 82.8 long, face both ends to 81.8, chamfer 0.5. Do not turn the outside: line 2"
+units_N11_R4_spindle,2,Turn line 1: Ø8 h6 (0/-0.009) from 0 to 10.8
+units_N11_R4_spindle,3,Turn line 3: Ø8 h6 (0/-0.009) from 12 to 81.8
+units_N11_R4_spindle,4,"Centre, then line 4: Ø2.6 from 0 to 20"
+units_N11_R4_spindle,5,"Centre, then line 5: M4-6H, thread 11.3 long, drill 3.3 from 70 to 81.8"
+units_N11_R4_sleeve_1,1,"Take steel tube, cut 25 long. Face both ends to 24. Break the edges. line 1: Ø9.4 from 0 to 24; line 2: Ø8 H7 (+0.015/0) from 0 to 24"
+units_N11_R4_sleeve_2,1,"Saw round bar Ø12, 28 long. steel"
+units_N11_R4_sleeve_2,2,Clamp with the end z = 25 outwards. Face it
+units_N11_R4_sleeve_2,3,"Turn line 1: Ø11 from 0 to 25, about 2000 rpm"
+units_N11_R4_sleeve_2,4,Drill and bore line 2: Ø8 H7 (+0.015/0) from 0 to 25
+units_N11_R4_sleeve_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 25"
+units_N11_R4_end_washer,1,"Saw round bar Ø12, 4.6 long. steel 1.5 mm"
+units_N11_R4_end_washer,2,Clamp with the end z = 1.6 outwards. Face it
+units_N11_R4_end_washer,3,Line 1: Ø12 from 0 to 1.6 stays as the bar comes
+units_N11_R4_end_washer,4,Drill line 2: Ø4.2 from 0 to 1.6
+units_N11_R4_end_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.6"
+units_N19_outerkey_key,1,"Saw round bar Ø14, 43 long. steel C45"
+units_N19_outerkey_key,2,Clamp with the end x = 40 outwards. Face it
+units_N19_outerkey_key,3,Line 2: Ø14 from 20 to 40 stays as the bar comes
+units_N19_outerkey_key,4,Drill and bore line 3: Ø8 H7 (+0.015/0) from 24 to 40
+units_N19_outerkey_key,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 40"
+units_N19_outerkey_key,6,Turn line 1: Ø4 from 0 to 20
+units_N19_outerkey_key,7,Then at the mill: line 4
+units_N19_innerkey_key,1,"Saw round bar Ø14, 43 long. steel C45"
+units_N19_innerkey_key,2,Clamp with the end x = 40 outwards. Face it
+units_N19_innerkey_key,3,Line 2: Ø14 from 20 to 40 stays as the bar comes
+units_N19_innerkey_key,4,Drill and bore line 3: Ø8 H7 (+0.015/0) from 24 to 40
+units_N19_innerkey_key,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 40"
+units_N19_innerkey_key,6,Turn line 1: Ø4 from 0 to 20
+units_N19_innerkey_key,7,Then at the mill: line 4
+units_N19_camkey_key,1,"Ground rod Ø8. Cut 44.2 long, face both ends to 43.2, chamfer 0.5. Do not turn the outside: line 2"
+units_N19_camkey_key,2,Turn line 1: Ø4 from 0 to 14
+units_N19_camkey_key,3,Turn line 3: Ø5 h6 (0/-0.008) from 17.4 to 43.2
+units_N19_camkey_key,4,"Centre, then line 4: M3-6H, thread 9.7 long, drill 2.5 from 33 to 43.2"
+units_N19_camkey_bush,1,"Take bronze bush 5x8x12, cut 13.1 long. Face both ends to 12.1. Break the edges. line 1: Ø8 from 0 to 12.1; line 2: Ø5 H7 (+0.012/0) from 0 to 12.1"
+units_N19_camkey_washer,1,"Saw round bar Ø10, 4.2 long. steel 1.2 mm"
+units_N19_camkey_washer,2,Clamp with the end x = 1.2 outwards. Face it
+units_N19_camkey_washer,3,"Turn line 1: Ø9 from 0 to 1.2, about 2000 rpm"
+units_N19_camkey_washer,4,Drill line 2: Ø3.2 for M3 from 0 to 1.2
+units_N19_camkey_washer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 1.2"
+feeds_N12_jacks_rod,1,"Ground rod Ø12. Cut 585 long, face both ends to 584, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N12_jacks_hub,1,"Saw round bar Ø24, 38 long. steel"
+feeds_N12_jacks_hub,2,Clamp with the end x = 35 outwards. Face it
+feeds_N12_jacks_hub,3,Line 1: Ø24 from 0 to 35 stays as the bar comes
+feeds_N12_jacks_hub,4,"Drill and tap line 2: M5-6H, thread 12.5 long, drill 4.2 from 22 to 35"
+feeds_N12_jacks_hub,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 35"
+feeds_N12_jacks_hub,6,Drill line 3: Ø9 for M8 from 0 to 22
+feeds_N12_jacks_hub,7,"Then at the mill: line 4, 5"
+feeds_N17_X1_roller_1,1,"Saw round bar Ø24, 14 long. POM"
+feeds_N17_X1_roller_1,2,Clamp with the end y = 11 outwards. Face it
+feeds_N17_X1_roller_1,3,"Turn line 1: Ø23 from 0 to 1, about 2000 rpm"
+feeds_N17_X1_roller_1,4,"Turn line 3: Ø23 from 10 to 11, about 2000 rpm"
+feeds_N17_X1_roller_1,5,"Turn line 2: Ø18.3 from 1 to 10, about 2000 rpm"
+feeds_N17_X1_roller_1,6,Drill line 4: Ø9 for M8 from 4 to 7
+feeds_N17_X1_roller_1,7,"Drill and bore line 5: Ø11 H7 (+0.018/0) from 0 to 4, from the same side with a boring bar, so that both seats line up"
+feeds_N17_X1_roller_1,8,Drill and bore line 6: Ø11 H7 (+0.018/0) from 7 to 11
+feeds_N17_X1_roller_1,9,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 11"
+feeds_N17_X1_roller_1_spacer_1,1,"Saw round bar Ø8, 11.2 long. steel or brass"
+feeds_N17_X1_roller_1_spacer_1,2,Clamp with the end y = 8.2 outwards. Face it
+feeds_N17_X1_roller_1_spacer_1,3,Line 1: Ø8 from 0 to 8.2 stays as the bar comes
+feeds_N17_X1_roller_1_spacer_1,4,Drill line 2: Ø5.2 from 0 to 8.2
+feeds_N17_X1_roller_1_spacer_1,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 8.2"
+feeds_N17_X1_roller_1_spacer_2,1,"Saw round bar Ø8, 11.2 long. steel or brass"
+feeds_N17_X1_roller_1_spacer_2,2,Clamp with the end y = 8.2 outwards. Face it
+feeds_N17_X1_roller_1_spacer_2,3,Line 1: Ø8 from 0 to 8.2 stays as the bar comes
+feeds_N17_X1_roller_1_spacer_2,4,Drill line 2: Ø5.2 from 0 to 8.2
+feeds_N17_X1_roller_1_spacer_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 8.2"
+feeds_N17_X1_roller_1_pin,1,"Ground rod Ø5. Cut 48.6 long, face both ends to 47.6, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N17_X1_roller_2,1,"Saw round bar Ø24, 14 long. POM"
+feeds_N17_X1_roller_2,2,Clamp with the end y = 11 outwards. Face it
+feeds_N17_X1_roller_2,3,"Turn line 1: Ø23 from 0 to 1, about 2000 rpm"
+feeds_N17_X1_roller_2,4,"Turn line 3: Ø23 from 10 to 11, about 2000 rpm"
+feeds_N17_X1_roller_2,5,"Turn line 2: Ø18.3 from 1 to 10, about 2000 rpm"
+feeds_N17_X1_roller_2,6,Drill line 4: Ø9 for M8 from 4 to 7
+feeds_N17_X1_roller_2,7,"Drill and bore line 5: Ø11 H7 (+0.018/0) from 0 to 4, from the same side with a boring bar, so that both seats line up"
+feeds_N17_X1_roller_2,8,Drill and bore line 6: Ø11 H7 (+0.018/0) from 7 to 11
+feeds_N17_X1_roller_2,9,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 11"
+feeds_N17_X1_roller_2_spacer_1,1,"Saw round bar Ø8, 11.2 long. steel or brass"
+feeds_N17_X1_roller_2_spacer_1,2,Clamp with the end y = 8.2 outwards. Face it
+feeds_N17_X1_roller_2_spacer_1,3,Line 1: Ø8 from 0 to 8.2 stays as the bar comes
+feeds_N17_X1_roller_2_spacer_1,4,Drill line 2: Ø5.2 from 0 to 8.2
+feeds_N17_X1_roller_2_spacer_1,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 8.2"
+feeds_N17_X1_roller_2_spacer_2,1,"Saw round bar Ø8, 11.2 long. steel or brass"
+feeds_N17_X1_roller_2_spacer_2,2,Clamp with the end y = 8.2 outwards. Face it
+feeds_N17_X1_roller_2_spacer_2,3,Line 1: Ø8 from 0 to 8.2 stays as the bar comes
+feeds_N17_X1_roller_2_spacer_2,4,Drill line 2: Ø5.2 from 0 to 8.2
+feeds_N17_X1_roller_2_spacer_2,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 8.2"
+feeds_N17_X1_roller_2_pin,1,"Ground rod Ø5. Cut 48.6 long, face both ends to 47.6, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N17_X1_idler,1,"Saw round bar Ø24, 14 long. POM"
+feeds_N17_X1_idler,2,Clamp with the end y = 11 outwards. Face it
+feeds_N17_X1_idler,3,"Turn line 1: Ø23 from 0 to 1, about 2000 rpm"
+feeds_N17_X1_idler,4,"Turn line 3: Ø23 from 10 to 11, about 2000 rpm"
+feeds_N17_X1_idler,5,"Turn line 2: Ø18.3 from 1 to 10, about 2000 rpm"
+feeds_N17_X1_idler,6,Drill line 4: Ø9 for M8 from 4 to 7
+feeds_N17_X1_idler,7,"Drill and bore line 5: Ø11 H7 (+0.018/0) from 0 to 4, from the same side with a boring bar, so that both seats line up"
+feeds_N17_X1_idler,8,Drill and bore line 6: Ø11 H7 (+0.018/0) from 7 to 11
+feeds_N17_X1_idler,9,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 11"
+feeds_N17_X1_idler_spacer,1,"Saw round bar Ø8, 10.5 long. steel or brass"
+feeds_N17_X1_idler_spacer,2,Clamp with the end y = 7.5 outwards. Face it
+feeds_N17_X1_idler_spacer,3,Line 1: Ø8 from 0 to 7.5 stays as the bar comes
+feeds_N17_X1_idler_spacer,4,Drill line 2: Ø5.2 from 0 to 7.5
+feeds_N17_X1_idler_spacer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 7.5"
+feeds_E-Conversion_Y1_idler,1,"Saw round bar Ø24, 14 long. POM"
+feeds_E-Conversion_Y1_idler,2,Clamp with the end z = 11 outwards. Face it
+feeds_E-Conversion_Y1_idler,3,"Turn line 1: Ø23 from 0 to 1, about 2000 rpm"
+feeds_E-Conversion_Y1_idler,4,"Turn line 3: Ø23 from 10 to 11, about 2000 rpm"
+feeds_E-Conversion_Y1_idler,5,"Turn line 2: Ø18.3 from 1 to 10, about 2000 rpm"
+feeds_E-Conversion_Y1_idler,6,Drill line 4: Ø9 for M8 from 4 to 7
+feeds_E-Conversion_Y1_idler,7,"Drill and bore line 5: Ø11 H7 (+0.018/0) from 0 to 4, from the same side with a boring bar, so that both seats line up"
+feeds_E-Conversion_Y1_idler,8,Drill and bore line 6: Ø11 H7 (+0.018/0) from 7 to 11
+feeds_E-Conversion_Y1_idler,9,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 11"
+feeds_E-Conversion_Y1_idler_spacer,1,"Saw round bar Ø8, 6 long. steel or brass"
+feeds_E-Conversion_Y1_idler_spacer,2,Clamp with the end z = 3 outwards. Face it
+feeds_E-Conversion_Y1_idler_spacer,3,Line 1: Ø8 from 0 to 3 stays as the bar comes
+feeds_E-Conversion_Y1_idler_spacer,4,Drill line 2: Ø5.2 from 0 to 3
+feeds_E-Conversion_Y1_idler_spacer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3"
+feeds_N18_X1_idler,1,"Saw round bar Ø24, 14 long. POM"
+feeds_N18_X1_idler,2,Clamp with the end z = 11 outwards. Face it
+feeds_N18_X1_idler,3,"Turn line 1: Ø23 from 0 to 1, about 2000 rpm"
+feeds_N18_X1_idler,4,"Turn line 3: Ø23 from 10 to 11, about 2000 rpm"
+feeds_N18_X1_idler,5,"Turn line 2: Ø18.3 from 1 to 10, about 2000 rpm"
+feeds_N18_X1_idler,6,Drill line 4: Ø9 for M8 from 4 to 7
+feeds_N18_X1_idler,7,"Drill and bore line 5: Ø11 H7 (+0.018/0) from 0 to 4, from the same side with a boring bar, so that both seats line up"
+feeds_N18_X1_idler,8,Drill and bore line 6: Ø11 H7 (+0.018/0) from 7 to 11
+feeds_N18_X1_idler,9,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 11"
+feeds_N18_X1_idler_spacer,1,"Saw round bar Ø8, 9.5 long. steel or brass"
+feeds_N18_X1_idler_spacer,2,Clamp with the end z = 6.5 outwards. Face it
+feeds_N18_X1_idler_spacer,3,Line 1: Ø8 from 0 to 6.5 stays as the bar comes
+feeds_N18_X1_idler_spacer,4,Drill line 2: Ø5.2 from 0 to 6.5
+feeds_N18_X1_idler_spacer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 6.5"
+feeds_N20_Y2_a_guide_post,1,"Ground rod Ø6. Cut 39 long, face both ends to 38, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N20_Y2_a_guide_post,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N20_Y2_a_idler,1,"Saw round bar Ø24, 14 long. POM"
+feeds_N20_Y2_a_idler,2,Clamp with the end x = 11 outwards. Face it
+feeds_N20_Y2_a_idler,3,"Turn line 1: Ø23 from 0 to 1, about 2000 rpm"
+feeds_N20_Y2_a_idler,4,"Turn line 3: Ø23 from 10 to 11, about 2000 rpm"
+feeds_N20_Y2_a_idler,5,"Turn line 2: Ø18.3 from 1 to 10, about 2000 rpm"
+feeds_N20_Y2_a_idler,6,Drill line 4: Ø9 for M8 from 4 to 7
+feeds_N20_Y2_a_idler,7,"Drill and bore line 5: Ø11 H7 (+0.018/0) from 0 to 4, from the same side with a boring bar, so that both seats line up"
+feeds_N20_Y2_a_idler,8,Drill and bore line 6: Ø11 H7 (+0.018/0) from 7 to 11
+feeds_N20_Y2_a_idler,9,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 11"
+feeds_N20_Y2_a_idler_spacer,1,"Saw round bar Ø8, 6.5 long. steel or brass"
+feeds_N20_Y2_a_idler_spacer,2,Clamp with the end x = 3.5 outwards. Face it
+feeds_N20_Y2_a_idler_spacer,3,Line 1: Ø8 from 0 to 3.5 stays as the bar comes
+feeds_N20_Y2_a_idler_spacer,4,Drill line 2: Ø5.2 from 0 to 3.5
+feeds_N20_Y2_a_idler_spacer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3.5"
+feeds_N20_Y2_b_guide_post,1,"Ground rod Ø6. Cut 39 long, face both ends to 38, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N20_Y2_b_guide_post,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N20_Y2_b_idler,1,"Saw round bar Ø24, 14 long. POM"
+feeds_N20_Y2_b_idler,2,Clamp with the end x = 11 outwards. Face it
+feeds_N20_Y2_b_idler,3,"Turn line 1: Ø23 from 0 to 1, about 2000 rpm"
+feeds_N20_Y2_b_idler,4,"Turn line 3: Ø23 from 10 to 11, about 2000 rpm"
+feeds_N20_Y2_b_idler,5,"Turn line 2: Ø18.3 from 1 to 10, about 2000 rpm"
+feeds_N20_Y2_b_idler,6,Drill line 4: Ø9 for M8 from 4 to 7
+feeds_N20_Y2_b_idler,7,"Drill and bore line 5: Ø11 H7 (+0.018/0) from 0 to 4, from the same side with a boring bar, so that both seats line up"
+feeds_N20_Y2_b_idler,8,Drill and bore line 6: Ø11 H7 (+0.018/0) from 7 to 11
+feeds_N20_Y2_b_idler,9,"Turn the part round, soft jaws on Ø23, run-out 0.02 at most. Face to 11"
+feeds_N20_Y2_b_idler_spacer,1,"Saw round bar Ø8, 6.5 long. steel or brass"
+feeds_N20_Y2_b_idler_spacer,2,Clamp with the end x = 3.5 outwards. Face it
+feeds_N20_Y2_b_idler_spacer,3,Line 1: Ø8 from 0 to 3.5 stays as the bar comes
+feeds_N20_Y2_b_idler_spacer,4,Drill line 2: Ø5.2 from 0 to 3.5
+feeds_N20_Y2_b_idler_spacer,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 3.5"
+feeds_N17_F5_a_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N17_F5_a_tail_roller,2,Clamp with the end y = 26 outwards. Face it
+feeds_N17_F5_a_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N17_F5_a_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N17_F5_a_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N17_F5_a_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N17_F5_a_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N17_F5_a_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N17_F5_b_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N17_F5_b_tail_roller,2,Clamp with the end y = 26 outwards. Face it
+feeds_N17_F5_b_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N17_F5_b_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N17_F5_b_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N17_F5_b_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N17_F5_b_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N17_F5_b_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F6_0a_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F6_0a_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F6_0a_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F6_0a_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F6_0a_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F6_0a_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F6_0a_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F6_0a_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F6_0b_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F6_0b_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F6_0b_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F6_0b_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F6_0b_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F6_0b_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F6_0b_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F6_0b_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F6_1a_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F6_1a_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F6_1a_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F6_1a_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F6_1a_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F6_1a_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F6_1a_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F6_1a_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F6_1b_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F6_1b_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F6_1b_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F6_1b_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F6_1b_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F6_1b_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F6_1b_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F6_1b_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F6_2a_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F6_2a_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F6_2a_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F6_2a_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F6_2a_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F6_2a_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F6_2a_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F6_2a_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F6_2b_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F6_2b_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F6_2b_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F6_2b_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F6_2b_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F6_2b_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F6_2b_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F6_2b_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F7_a_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F7_a_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F7_a_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F7_a_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F7_a_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F7_a_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F7_a_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F7_a_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F7_c_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F7_c_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F7_c_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F7_c_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F7_c_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F7_c_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F7_c_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F7_c_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F7_b_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F7_b_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F7_b_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F7_b_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F7_b_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F7_b_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F7_b_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F7_b_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N18_F7_d_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N18_F7_d_tail_roller,2,Clamp with the end x = 26 outwards. Face it
+feeds_N18_F7_d_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N18_F7_d_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N18_F7_d_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N18_F7_d_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N18_F7_d_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N18_F7_d_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N11_Y2_a_tail_roller,1,"Saw round bar Ø14, 20 long. POM"
+feeds_N11_Y2_a_tail_roller,2,Clamp with the end x = 17 outwards. Face it
+feeds_N11_Y2_a_tail_roller,3,"Turn line 1: Ø12.65 from 0 to 17, about 2000 rpm"
+feeds_N11_Y2_a_tail_roller,4,Drill and bore line 2: Ø10 H7 (+0.015/0) from 0 to 17
+feeds_N11_Y2_a_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 17"
+feeds_N11_Y2_a_tail_axle,1,"Ground rod Ø6. Cut 20 long, face both ends to 19, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N11_Y2_a_tail_axle,2,"Centre, then line 2: M4-6H, thread 19 long, drill 3.3 from 0 to 19"
+feeds_N11_Y2_b_tail_roller,1,"Saw round bar Ø14, 20 long. POM"
+feeds_N11_Y2_b_tail_roller,2,Clamp with the end x = 17 outwards. Face it
+feeds_N11_Y2_b_tail_roller,3,"Turn line 1: Ø12.65 from 0 to 17, about 2000 rpm"
+feeds_N11_Y2_b_tail_roller,4,Drill and bore line 2: Ø10 H7 (+0.015/0) from 0 to 17
+feeds_N11_Y2_b_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 17"
+feeds_N11_Y2_b_tail_axle,1,"Ground rod Ø6. Cut 20 long, face both ends to 19, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N11_Y2_b_tail_axle,2,"Centre, then line 2: M4-6H, thread 19 long, drill 3.3 from 0 to 19"
+feeds_N20_X1_a_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N20_X1_a_tail_roller,2,Clamp with the end y = 26 outwards. Face it
+feeds_N20_X1_a_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N20_X1_a_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N20_X1_a_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N20_X1_a_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N20_X1_a_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N20_X1_a_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N20_X1_b_tail_roller,1,"Saw round bar Ø16, 29 long. POM"
+feeds_N20_X1_b_tail_roller,2,Clamp with the end y = 26 outwards. Face it
+feeds_N20_X1_b_tail_roller,3,"Turn line 1: Ø15.85 from 0 to 26, about 2000 rpm"
+feeds_N20_X1_b_tail_roller,4,Drill and bore line 2: Ø13 H7 (+0.018/0) from 0 to 26
+feeds_N20_X1_b_tail_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N20_X1_b_tail_axle,1,"Ground rod Ø6. Cut 29 long, face both ends to 28, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N20_X1_b_tail_axle,2,"Centre, then line 2: M4-6H, thread 10.5 long, drill 3.3 from 0 to 11"
+feeds_N20_X1_b_tail_axle,3,"Centre, then line 3: M4-6H, thread 10.5 long, drill 3.3 from 17 to 28"
+feeds_N01_F4_a_drive_roller,1,"Saw round bar Ø20, 31 long. steel"
+feeds_N01_F4_a_drive_roller,2,Clamp with the end x = 28 outwards. Face it
+feeds_N01_F4_a_drive_roller,3,"Turn the core to Ø15.1, rough, from 0 to 28. The rubber makes up the rest"
+feeds_N01_F4_a_drive_roller,4,Drill and bore line 2: Ø5 H7 (+0.012/0) from 0 to 28
+feeds_N01_F4_a_drive_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 28"
+feeds_N01_F4_a_drive_roller,6,"Degrease the core, put on the rubber, 2 mm all round, let it cure. Then grind it on an arbor, line 1: Ø19.1 from 0 to 28"
+feeds_N01_F4_a_drive_roller,7,"Then at the mill: line 3, 4"
+feeds_N01_F4_a_tip_roller,1,"Saw round bar Ø14, 26.2 long. steel"
+feeds_N01_F4_a_tip_roller,2,Clamp with the end x = 23.2 outwards. Face it
+feeds_N01_F4_a_tip_roller,3,"Turn line 1: Ø13.2 from 0 to 23.2, about 2000 rpm"
+feeds_N01_F4_a_tip_roller,4,Drill and bore line 2: Ø8 H7 (+0.015/0) from 0 to 23.2
+feeds_N01_F4_a_tip_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 23.2"
+feeds_N01_F4_a_snub_roller,1,"Saw round bar Ø10, 27 long. POM"
+feeds_N01_F4_a_snub_roller,2,Clamp with the end x = 24 outwards. Face it
+feeds_N01_F4_a_snub_roller,3,Line 1: Ø10 from 0 to 24 stays as the bar comes
+feeds_N01_F4_a_snub_roller,4,Drill line 2: Ø4.1 from 0 to 24
+feeds_N01_F4_a_snub_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 24"
+feeds_N01_F4_b_drive_roller,1,"Saw round bar Ø20, 31 long. steel"
+feeds_N01_F4_b_drive_roller,2,Clamp with the end x = 28 outwards. Face it
+feeds_N01_F4_b_drive_roller,3,"Turn the core to Ø15.1, rough, from 0 to 28. The rubber makes up the rest"
+feeds_N01_F4_b_drive_roller,4,Drill and bore line 2: Ø5 H7 (+0.012/0) from 0 to 28
+feeds_N01_F4_b_drive_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 28"
+feeds_N01_F4_b_drive_roller,6,"Degrease the core, put on the rubber, 2 mm all round, let it cure. Then grind it on an arbor, line 1: Ø19.1 from 0 to 28"
+feeds_N01_F4_b_drive_roller,7,"Then at the mill: line 3, 4"
+feeds_N01_F4_b_tip_roller,1,"Saw round bar Ø14, 26.2 long. steel"
+feeds_N01_F4_b_tip_roller,2,Clamp with the end x = 23.2 outwards. Face it
+feeds_N01_F4_b_tip_roller,3,"Turn line 1: Ø13.2 from 0 to 23.2, about 2000 rpm"
+feeds_N01_F4_b_tip_roller,4,Drill and bore line 2: Ø8 H7 (+0.015/0) from 0 to 23.2
+feeds_N01_F4_b_tip_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 23.2"
+feeds_N01_F4_b_snub_roller,1,"Saw round bar Ø10, 27 long. POM"
+feeds_N01_F4_b_snub_roller,2,Clamp with the end x = 24 outwards. Face it
+feeds_N01_F4_b_snub_roller,3,Line 1: Ø10 from 0 to 24 stays as the bar comes
+feeds_N01_F4_b_snub_roller,4,Drill line 2: Ø4.1 from 0 to 24
+feeds_N01_F4_b_snub_roller,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 24"
+feeds_N17_scale_puck_1,1,"Saw round bar Ø35, 15 long. EN AW-6082"
+feeds_N17_scale_puck_1,2,Clamp with the end z = 12 outwards. Face it
+feeds_N17_scale_puck_1,3,"Turn line 1: Ø34 from 0 to 12, about 1870 rpm"
+feeds_N17_scale_puck_1,4,Drill line 3: Ø8.2 for the head from 4.5 to 9
+feeds_N17_scale_puck_1,5,"Drill and bore line 4: Ø19.9, open at the side from 9 to 12"
+feeds_N17_scale_puck_1,6,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+feeds_N17_scale_puck_1,7,Drill line 2: Ø4.5 for M4 from 0 to 4.5
+feeds_N17_scale_puck_2,1,"Saw round bar Ø35, 15 long. EN AW-6082"
+feeds_N17_scale_puck_2,2,Clamp with the end z = 12 outwards. Face it
+feeds_N17_scale_puck_2,3,"Turn line 1: Ø34 from 0 to 12, about 1870 rpm"
+feeds_N17_scale_puck_2,4,Drill line 3: Ø8.2 for the head from 4.5 to 9
+feeds_N17_scale_puck_2,5,"Drill and bore line 4: Ø19.9, open at the side from 9 to 12"
+feeds_N17_scale_puck_2,6,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+feeds_N17_scale_puck_2,7,Drill line 2: Ø4.5 for M4 from 0 to 4.5
+feeds_N17_scale_puck_3,1,"Saw round bar Ø35, 15 long. EN AW-6082"
+feeds_N17_scale_puck_3,2,Clamp with the end z = 12 outwards. Face it
+feeds_N17_scale_puck_3,3,"Turn line 1: Ø34 from 0 to 12, about 1870 rpm"
+feeds_N17_scale_puck_3,4,Drill line 3: Ø8.2 for the head from 4.5 to 9
+feeds_N17_scale_puck_3,5,"Drill and bore line 4: Ø19.9, open at the side from 9 to 12"
+feeds_N17_scale_puck_3,6,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+feeds_N17_scale_puck_3,7,Drill line 2: Ø4.5 for M4 from 0 to 4.5
+feeds_N17_scale_puck_4,1,"Saw round bar Ø35, 15 long. EN AW-6082"
+feeds_N17_scale_puck_4,2,Clamp with the end z = 12 outwards. Face it
+feeds_N17_scale_puck_4,3,"Turn line 1: Ø34 from 0 to 12, about 1870 rpm"
+feeds_N17_scale_puck_4,4,Drill line 3: Ø8.2 for the head from 4.5 to 9
+feeds_N17_scale_puck_4,5,"Drill and bore line 4: Ø19.9, open at the side from 9 to 12"
+feeds_N17_scale_puck_4,6,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12"
+feeds_N17_scale_puck_4,7,Drill line 2: Ø4.5 for M4 from 0 to 4.5
+feeds_N17_scale_guide_pin_1,1,"Saw round bar Ø14, 31 long. steel"
+feeds_N17_scale_guide_pin_1,2,Clamp with the end z = 28 outwards. Face it
+feeds_N17_scale_guide_pin_1,3,Line 1: Ø14 from 0 to 5 stays as the bar comes
+feeds_N17_scale_guide_pin_1,4,"Turn line 2: Ø5.9 from 5 to 28, about 2000 rpm"
+feeds_N17_scale_guide_pin_1,5,"Turn the part round, soft jaws on Ø5.9, run-out 0.02 at most. Face to 28"
+feeds_N17_scale_guide_pin_1,6,"Drill and tap line 3: M4-6H, thread 7.5 long, drill 3.3 from 0 to 8"
+feeds_N17_scale_guide_pin_2,1,"Saw round bar Ø14, 31 long. steel"
+feeds_N17_scale_guide_pin_2,2,Clamp with the end z = 28 outwards. Face it
+feeds_N17_scale_guide_pin_2,3,Line 1: Ø14 from 0 to 5 stays as the bar comes
+feeds_N17_scale_guide_pin_2,4,"Turn line 2: Ø5.9 from 5 to 28, about 2000 rpm"
+feeds_N17_scale_guide_pin_2,5,"Turn the part round, soft jaws on Ø5.9, run-out 0.02 at most. Face to 28"
+feeds_N17_scale_guide_pin_2,6,"Drill and tap line 3: M4-6H, thread 7.5 long, drill 3.3 from 0 to 8"
+feeds_N09_F4_well,1,"Saw round bar Ø80, 29 long. stainless steel 1 mm"
+feeds_N09_F4_well,2,Clamp with the end z = 26 outwards. Face it
+feeds_N09_F4_well,3,Line 1: Ø80 from 0 to 26 stays as the bar comes
+feeds_N09_F4_well,4,Drill and bore line 2: Ø78 from 0 to 26
+feeds_N09_F4_well,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 26"
+feeds_N08_F6_shaft,1,"Ground rod Ø8. Cut 216 long, face both ends to 215, chamfer 0.5. Do not turn the outside: line 1"
+feeds_H-Polymer_F7_axle_-1,1,"Saw round bar Ø8, 101 long. steel"
+feeds_H-Polymer_F7_axle_-1,2,Clamp with the end x = 98 outwards. Face it
+feeds_H-Polymer_F7_axle_-1,3,Line 1: Ø8 from 0 to 98 stays as the bar comes
+feeds_H-Polymer_F7_axle_-1,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 98"
+feeds_H-Polymer_F7_axle_1,1,"Saw round bar Ø8, 101 long. steel"
+feeds_H-Polymer_F7_axle_1,2,Clamp with the end x = 98 outwards. Face it
+feeds_H-Polymer_F7_axle_1,3,Line 1: Ø8 from 0 to 98 stays as the bar comes
+feeds_H-Polymer_F7_axle_1,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 98"
+feeds_N07_press_a_ram,1,"Ground rod Ø48. Cut 110 long, face both ends to 109, chamfer 0.5. Do not turn the outside: line 2"
+feeds_N07_press_a_ram,2,Turn line 1: Ø25 h6 (0/-0.013) from 0 to 101
+feeds_N07_press_a_ram,3,"Centre, then line 7: Ø10 H7 (+0.015/0) from 0 to 16"
+feeds_N07_press_a_ram,4,"Centre, then line 8: Ø17 from 55 to 109"
+feeds_N07_press_a_ram,5,"Then at the mill: line 3, 4, 5, 6, 9, 10, 11"
+feeds_N07_press_b_ram,1,"Ground rod Ø48. Cut 110 long, face both ends to 109, chamfer 0.5. Do not turn the outside: line 2"
+feeds_N07_press_b_ram,2,Turn line 1: Ø25 h6 (0/-0.013) from 0 to 101
+feeds_N07_press_b_ram,3,"Centre, then line 7: Ø10 H7 (+0.015/0) from 0 to 16"
+feeds_N07_press_b_ram,4,"Centre, then line 8: Ø17 from 55 to 109"
+feeds_N07_press_b_ram,5,"Then at the mill: line 3, 4, 5, 6, 9, 10, 11"
+feeds_N07_F12_a_pin_wheel,1,"Saw round bar Ø14, 11.5 long. steel"
+feeds_N07_F12_a_pin_wheel,2,Clamp with the end x = 8.5 outwards. Face it
+feeds_N07_F12_a_pin_wheel,3,"Turn line 1: Ø12.4 from 0 to 4.5, about 2000 rpm"
+feeds_N07_F12_a_pin_wheel,4,"Turn line 2: Ø12 from 4.5 to 8.5, about 2000 rpm"
+feeds_N07_F12_a_pin_wheel,5,Drill and bore line 5: Ø5 H7 (+0.012/0) from 0 to 8.5
+feeds_N07_F12_a_pin_wheel,6,"Turn the part round, soft jaws on Ø12, run-out 0.02 at most. Face to 8.5"
+feeds_N07_F12_a_pin_wheel,7,"Drill for the pins and press them in: line 3, 4, 7, 8, 9, 10, 11, 12, 13, 14"
+feeds_N07_F12_a_pin_wheel,8,Then at the mill: line 6
+feeds_N07_F12_b_pin_wheel,1,"Saw round bar Ø14, 11.5 long. steel"
+feeds_N07_F12_b_pin_wheel,2,Clamp with the end x = 0 outwards. Face it
+feeds_N07_F12_b_pin_wheel,3,"Turn line 2: Ø12.4 from 4 to 8.5, about 2000 rpm"
+feeds_N07_F12_b_pin_wheel,4,"Turn line 1: Ø12 from 0 to 4, about 2000 rpm"
+feeds_N07_F12_b_pin_wheel,5,Drill and bore line 5: Ø5 H7 (+0.012/0) from 0 to 8.5
+feeds_N07_F12_b_pin_wheel,6,"Turn the part round, soft jaws on Ø12, run-out 0.02 at most. Face to 8.5"
+feeds_N07_F12_b_pin_wheel,7,"Drill for the pins and press them in: line 3, 4, 7, 8, 9, 10, 11, 12, 13, 14"
+feeds_N07_F12_b_pin_wheel,8,Then at the mill: line 6
+feeds_N07_F13_hub,1,"Saw round bar Ø20, 44 long. steel"
+feeds_N07_F13_hub,2,Clamp with the end z = 0 outwards. Face it
+feeds_N07_F13_hub,3,Line 1: Ø20 from 0 to 41 stays as the bar comes
+feeds_N07_F13_hub,4,Drill and bore line 3: Ø8 H7 (+0.015/0) from 0 to 16.5
+feeds_N07_F13_hub,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 41"
+feeds_N07_F13_hub,6,Then at the mill: line 2
+feeds_N07_F13_tyre,1,"Take polyurethane tube 20x30, cut 35 long. Face both ends to 34. Break the edges. line 1: Ø30 from 0 to 34; line 2: Ø20 from 0 to 34"
+feeds_N07_F13_roll_pin,1,"Ground rod Ø12. Cut 39.5 long, face both ends to 38.5, chamfer 0.5. Do not turn the outside: line 2"
+feeds_N07_F13_roll_pin,2,"Turn line 1: M8-6g, thread outside, 5.7 long from 0 to 5.7"
+feeds_N07_F13_roll_pin,3,Turn line 3: Ø8 h6 (0/-0.009) from 6.7 to 38.5
+feeds_N07_F13_idle_roll,1,"Saw round bar Ø30, 33 long. POM"
+feeds_N07_F13_idle_roll,2,Clamp with the end z = 30 outwards. Face it
+feeds_N07_F13_idle_roll,3,Line 1: Ø30 from 0 to 30 stays as the bar comes
+feeds_N07_F13_idle_roll,4,Drill and bore line 2: Ø16 H7 (+0.018/0) from 0 to 30
+feeds_N07_F13_idle_roll,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 30"
+feeds_N19_F8_roll_pin,1,"Ground rod Ø5. Cut 41 long, face both ends to 40, chamfer 0.5. Do not turn the outside: line 1"
+feeds_N19_F8_press_roller,1,"Saw round bar Ø10, 26 long. POM"
+feeds_N19_F8_press_roller,2,Clamp with the end x = 23 outwards. Face it
+feeds_N19_F8_press_roller,3,"Turn line 1: Ø9.4 from 0 to 23, about 2000 rpm"
+feeds_N19_F8_press_roller,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 23"
+feeds_N13_toggle_0_pin,1,"Saw round bar Ø6, 33 long. steel"
+feeds_N13_toggle_0_pin,2,Clamp with the end x = 30 outwards. Face it
+feeds_N13_toggle_0_pin,3,Line 1: Ø6 from 0 to 30 stays as the bar comes
+feeds_N13_toggle_0_pin,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 30"
+feeds_N13_toggle_0_cam,1,"Saw round bar Ø14, 21 long. silver steel"
+feeds_N13_toggle_0_cam,2,Clamp with the end x = 18 outwards. Face it
+feeds_N13_toggle_0_cam,3,Line 1: Ø14 from 0 to 18 stays as the bar comes
+feeds_N13_toggle_0_cam,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 18"
+feeds_N13_toggle_0_cam,5,"Then at the mill: line 2, 3"
+feeds_N13_toggle_0_stop_pin,1,"Saw round bar Ø3, 15.1 long. steel"
+feeds_N13_toggle_0_stop_pin,2,Clamp with the end z = 12.1 outwards. Face it
+feeds_N13_toggle_0_stop_pin,3,Line 1: Ø3 from 0 to 12.1 stays as the bar comes
+feeds_N13_toggle_0_stop_pin,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12.1"
+feeds_N13_toggle_1_pin,1,"Saw round bar Ø6, 33 long. steel"
+feeds_N13_toggle_1_pin,2,Clamp with the end x = 30 outwards. Face it
+feeds_N13_toggle_1_pin,3,Line 1: Ø6 from 0 to 30 stays as the bar comes
+feeds_N13_toggle_1_pin,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 30"
+feeds_N13_toggle_1_cam,1,"Saw round bar Ø14, 21 long. silver steel"
+feeds_N13_toggle_1_cam,2,Clamp with the end x = 18 outwards. Face it
+feeds_N13_toggle_1_cam,3,Line 1: Ø14 from 0 to 18 stays as the bar comes
+feeds_N13_toggle_1_cam,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 18"
+feeds_N13_toggle_1_cam,5,"Then at the mill: line 2, 3"
+feeds_N13_toggle_1_stop_pin,1,"Saw round bar Ø3, 15.1 long. steel"
+feeds_N13_toggle_1_stop_pin,2,Clamp with the end z = 12.1 outwards. Face it
+feeds_N13_toggle_1_stop_pin,3,Line 1: Ø3 from 0 to 12.1 stays as the bar comes
+feeds_N13_toggle_1_stop_pin,4,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 12.1"
+feeds_N15_feedsocket_face,1,"Saw round bar Ø18, 38 long. EN AW-6082"
+feeds_N15_feedsocket_face,2,Clamp with the end y = 35 outwards. Face it
+feeds_N15_feedsocket_face,3,Line 2: Ø18 from 0 to 9 stays as the bar comes
+feeds_N15_feedsocket_face,4,"Turn line 3: M12x1-6g, thread outside, 26 long from 9 to 35, about 2000 rpm"
+feeds_N15_feedsocket_face,5,Drill line 4: Ø5 from 0 to 35
+feeds_N15_feedsocket_face,6,"Turn the part round, soft jaws on M12x1-6g, thread outside, 26 long, run-out 0.02 at most. Face to 35"
+feeds_N15_feedsocket_face,7,Turn line 1: Ø9.6 from 0 to 1.5
+feeds_N15_feedsocket_face,8,Drill and bore line 5: Ø14.4 from 0 to 1.5
+feeds_N15_returnsocket_face,1,"Saw round bar Ø24, 38 long. EN AW-6082"
+feeds_N15_returnsocket_face,2,Clamp with the end y = 35 outwards. Face it
+feeds_N15_returnsocket_face,3,Line 2: Ø24 from 0 to 9 stays as the bar comes
+feeds_N15_returnsocket_face,4,"Turn line 3: M12x1-6g, thread outside, 26 long from 9 to 35, about 2000 rpm"
+feeds_N15_returnsocket_face,5,Drill line 4: Ø8 from 0 to 35
+feeds_N15_returnsocket_face,6,"Turn the part round, soft jaws on M12x1-6g, thread outside, 26 long, run-out 0.02 at most. Face to 35"
+feeds_N15_returnsocket_face,7,Turn line 1: Ø13.6 from 0 to 1.5
+feeds_N15_returnsocket_face,8,Drill and bore line 5: Ø18.4 from 0 to 1.5
+feeds_N01_stub_shaft_stub_shaft,1,"Ground rod Ø32. Cut 99 long, face both ends to 98, chamfer 0.5. Do not turn the outside: line 2"
+feeds_N01_stub_shaft_stub_shaft,2,Turn line 1: Ø20 h6 (0/-0.013) from 0 to 68
+feeds_N01_stub_shaft_stub_shaft,3,"Centre, then line 5: Ø14 H7 (+0.018/0), open at the side from 62 to 98"
+feeds_N01_stub_shaft_stub_shaft,4,"Then at the mill: line 3, 4"
+feeds_reducing_bush_bush,1,"Take steel tube 5x0.5, cut 13 long. Face both ends to 12. Break the edges. line 1: Ø5, with a slit from 0 to 12; line 2: Ø4, open at the side from 0 to 12"
+own_N17_Z4_pin_R,1,"Ground rod Ø8. Cut 45 long, face both ends to 44, chamfer 0.5. Do not turn the outside: line 1"
+own_N17_Z4_pin_R,2,"Centre, then line 2: M4-6H, thread 9.5 long, drill 3.3 from 0 to 10"
+own_N17_Z4_bush_R,1,"Take bronze bush 8x11x26, cut 27 long. Face both ends to 26. Break the edges. line 1: Ø11 from 0 to 26; line 2: Ø8 H7 (+0.015/0) from 0 to 26"
+own_N17_Z4_pin_L,1,"Ground rod Ø8. Cut 45 long, face both ends to 44, chamfer 0.5. Do not turn the outside: line 1"
+own_N17_Z4_pin_L,2,"Centre, then line 2: M4-6H, thread 9.5 long, drill 3.3 from 0 to 10"
+own_N17_Z4_bush_L,1,"Take bronze bush 8x11x26, cut 27 long. Face both ends to 26. Break the edges. line 1: Ø11 from 0 to 26; line 2: Ø8 H7 (+0.015/0) from 0 to 26"
+own_N07_Y3_rod_945,1,"Ground rod Ø5. Cut 37 long, face both ends to 36, chamfer 0.5. Do not turn the outside: line 1"
+own_N07_Y3_rod_1105,1,"Ground rod Ø5. Cut 37 long, face both ends to 36, chamfer 0.5. Do not turn the outside: line 1"
+own_N16_Z5_bush_-6,1,"Take bronze bush 8x10x36, cut 37.3 long. Face both ends to 36.3. Break the edges. line 1: Ø10 from 0 to 36.3; line 2: Ø8 H7 (+0.015/0) from 0 to 36.3"
+own_N16_Z5_post_-6,1,"Ground rod Ø8. Cut 40 long, face both ends to 39, chamfer 0.5. Do not turn the outside: line 1"
+own_N16_Z5_post_-6,2,"Centre, then line 2: M5-6H, thread 11.5 long, drill 4.2 from 27 to 39"
+own_N16_Z5_bush_32,1,"Take bronze bush 8x10x36, cut 37.3 long. Face both ends to 36.3. Break the edges. line 1: Ø10 from 0 to 36.3; line 2: Ø8 H7 (+0.015/0) from 0 to 36.3"
+own_N16_Z5_post_32,1,"Ground rod Ø8. Cut 40 long, face both ends to 39, chamfer 0.5. Do not turn the outside: line 1"
+own_N16_Z5_post_32,2,"Centre, then line 2: M5-6H, thread 11.5 long, drill 4.2 from 27 to 39"
+own_N16_Z5_shaft_a,1,"Ground rod Ø6. Cut 104 long, face both ends to 103, chamfer 0.5. Do not turn the outside: line 1"
+own_N16_Z5_bearing_a0,1,"Take bronze bush 6x8x5.5, cut 6.8 long. Face both ends to 5.8. Break the edges. line 1: Ø8 from 0 to 5.8; line 2: Ø6 H7 (+0.012/0) from 0 to 5.8"
+own_N16_Z5_bearing_a1,1,"Take bronze bush 6x8x5.5, cut 6.8 long. Face both ends to 5.8. Break the edges. line 1: Ø8 from 0 to 5.8; line 2: Ø6 H7 (+0.012/0) from 0 to 5.8"
+own_N16_Z5_shaft_b,1,"Ground rod Ø6. Cut 104 long, face both ends to 103, chamfer 0.5. Do not turn the outside: line 1"
+own_N16_Z5_bearing_b0,1,"Take bronze bush 6x8x5.5, cut 6.8 long. Face both ends to 5.8. Break the edges. line 1: Ø8 from 0 to 5.8; line 2: Ø6 H7 (+0.012/0) from 0 to 5.8"
+own_N16_Z5_bearing_b1,1,"Take bronze bush 6x8x5.5, cut 6.8 long. Face both ends to 5.8. Break the edges. line 1: Ø8 from 0 to 5.8; line 2: Ø6 H7 (+0.012/0) from 0 to 5.8"
+own_N16_R7_pivot,1,"Ground rod Ø8. Cut 21.8 long, face both ends to 20.8, chamfer 0.5. Do not turn the outside: line 1"
+own_N16_R7_pivot_bush,1,"Take bronze bush 8x10x8, cut 8.8 long. Face both ends to 7.8. Break the edges. line 1: Ø10 from 0 to 7.8; line 2: Ø8.01 from 0 to 7.8"

@@ -1,0 +1,27 @@
+net,layer,shape,x,y
+5 V,F,rect,-1.905,-2.7
+3.3 V,F,rect,-0.635,-2.7
+OUT,F,rect,0.635,-2.7
+0 V,F,rect,1.905,-2.7
+PGO,F,rect,1.905,2.7
+SDA,F,rect,0.635,2.7
+SCL,F,rect,-0.635,2.7
+0 V,F,rect,-1.905,2.7
+5 V,F,rect,-4.6,-1.4
+0 V,F,rect,-4.6,0.2
+3.3 V,F,rect,-2.9,-1.1
+0 V,F,rect,-2.9,0.5
+5 V,F,line,-1.905,-2.7
+5 V,F,line,-4.6,-1.4
+5 V,F,disc,-4.6,-5.0
+5 V,B,disc,-4.6,-5.0
+3.3 V,F,line,-0.635,-2.7
+0 V,F,line,-4.6,0.2
+0 V,F,line,-2.9,0.5
+0 V,F,line,1.905,-2.7
+0 V,F,line,3.6,-2.7
+0 V,F,disc,3.6,-5.0
+0 V,B,disc,3.6,-5.0
+OUT,F,line,0.635,-2.7
+OUT,F,disc,0.4,-5.2
+OUT,B,disc,0.4,-5.2

@@ -1,0 +1,52 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J054,unit of Brake belt axis0,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 60x68 mm. Leave it overnight"
+2,glue on the bench,J055,unit of Brake belt axis0,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 8x46 mm. Leave it overnight"
+3,screw on,J062,carriage of Braked vertical guide,4 x M3x12,1.0,from the front (towards +y),"(957.5, 2166.0, 655.0) (972.5, 2166.0, 655.0) (957.5, 2166.0, 665.0) (972.5, 2166.0, 665.0)",threads of the bought part
+4,glue in the machine,J062,Offset,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 20x27 mm. Leave it overnight"
+5,screw on,J060,fixed block of Brake belt axis1,2 x M5x16,4.8,from the right (towards -x),"(1074.0, 2000.5, 766.0) (1074.0, 2008.5, 774.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Offline-controls/Y1"
+6,screw on,Z truck,nut of Braked vertical guide,"1 x M5x16, 1 x M5x20",4.8,from the front (towards +y),"(980.5, 2175.0, 663.5) (1001.5, 2175.0, 656.5)",
+7,screw on,J063,rail of Braked vertical guide,2 x M4x16,2.4,from above,"(959.0, 2180.0, 778.45) (968.0, 2180.0, 778.45)",
+8,screw on,J064,rail of Braked vertical guide,"1 x M5x12, 1 x M5x16",4.8,from the back (towards -y),"(959.5, 2184.0, 735.57) (963.5, 2184.0, 771.57)",
+9,screws of the machine parts,Deck,Pedestal 27 Key41,,,,,see joints.csv and screws.csv
+10,screws of the machine parts,Deck,Pedestal 26 Key-49,,,,,see joints.csv and screws.csv
+11,screws of the machine parts,Runner0,Cross slide,,,,,see joints.csv and screws.csv
+12,screws of the machine parts,Runner1,Cross slide,,,,,see joints.csv and screws.csv
+13,screw on,J053,carriage of Brake belt axis0,"2 x M5x16 with washers 1 mm, 2 x M5x16",4.8,from above,"(857.0, 2290.0, 782.35) (887.0, 2290.0, 782.35) (857.0, 2320.0, 782.35) (887.0, 2320.0, 782.35)",threads of the bought part
+14,screw on,J053,Web0,2 x M5x20,4.8,from below,"(907.5, 2294.5, 810.0) (910.5, 2315.5, 810.0)",
+15,screw on,J054,Post0_-246,"1 x M5x20, 2 x M5x16",4.8,from the left (towards +x),"(902.0, 2008.5, 724.35) (902.0, 2025.5, 704.35) (902.0, 2008.5, 704.35)",
+16,screw on,J055,Post0_186,"3 x M4x12, 1 x M4x16",2.4,from the front (towards +y),"(906.0, 2436.0, 711.85) (922.0, 2436.0, 751.85) (922.0, 2436.0, 711.85) (907.0, 2436.0, 742.85)",
+17,screw on,Web0,Cross slide,2 x M5x16,4.8,from above,"(911.5, 2372.5, 810.0) (914.5, 2417.5, 810.0)",
+18,screw on,J056,carriage of Brake belt axis1,4 x M3x12,1.0,from above,"(1100.5, 2337.0, 798.0) (1115.5, 2337.0, 798.0) (1100.5, 2347.0, 798.0) (1115.5, 2347.0, 798.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Offline-controls/Y1"
+19,screw on,J056,Web1,2 x M5x16,4.8,from the right (towards -x),"(1092.0, 2320.5, 814.5) (1092.0, 2329.5, 831.5)",
+20,screw on,J057,nut of Brake belt axis1,"1 x M5x12, 1 x M5x20",4.8,from the left (towards +x),"(1043.0, 2343.5, 765.0) (1043.0, 2350.5, 785.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Offline-controls/Y1"
+21,screw on,J057,Cross slide,"2 x M5x12, 1 x M5x16",4.8,from below,"(1009.5, 2374.5, 802.0) (1027.5, 2361.5, 802.0) (1009.5, 2359.5, 802.0)",
+22,screw on,J058,rail of Brake belt axis1,4 x M5x12,4.8,from below,"(1102.5, 2013.43, 780.0) (1113.5, 2072.43, 780.0) (1113.5, 2013.43, 780.0) (1102.5, 2072.43, 780.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Offline-controls/Y1"
+23,screw on,J058,Post1_-246,3 x M4x12,2.4,from the right (towards -x),"(1098.0, 2022.93, 756.0) (1098.0, 2039.93, 744.0) (1098.0, 2022.93, 744.0)",
+24,screw on,J059,rail of Brake belt axis1,4 x M4x12,2.4,from below,"(1105.0, 2255.07, 780.0) (1114.0, 2315.07, 780.0) (1105.0, 2315.07, 780.0) (1114.0, 2255.07, 780.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Offline-controls/Y1"
+25,screw on,Bracket,J059,4 x M3x8,1.0,from the left (towards +x),"(1101.0, 2272.9, 762.9) (1101.0, 2282.9, 776.9) (1101.0, 2272.9, 776.9) (1101.0, 2282.9, 762.9)",
+26,screw on,J058+J059,J060,2 x M3x12,1.0,from the right (towards -x),"(1098.0, 2021.83, 763.4) (1098.0, 2023.83, 776.4)",
+27,screw on,J061,free block of Brake belt axis1,"1 x M5x20, 1 x M5x16 with washers 1 mm",4.8,from the right (towards -x),"(1074.0, 2365.5, 763.5) (1074.0, 2366.5, 783.5)","finger tight only: torque comes with ""tighten the second rail"" of C-Offline-controls/Y1"
+28,fix the first rail,Brake belt axis1,Brake belt axis0,,,,,pair C-Offline-controls/Y1: only Brake belt axis0: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+29,run the travel,Brake belt axis1,Brake belt axis0,,,,,"pair C-Offline-controls/Y1: drives without power, a lift held from below. Brake belt axis1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Brake belt axis1 finds its own place"
+30,tighten the second rail,Brake belt axis1,Brake belt axis0,,,,,"pair C-Offline-controls/Y1: stop the driven part at each screw place of Brake belt axis1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+31,shim,Brake belt axis1,Brake belt axis0,,,,,"pair C-Offline-controls/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Brake belt axis1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Brake belt axis0"
+32,glue,Brake belt axis1,Brake belt axis0,,,,,"pair C-Offline-controls/Y1: last of all: a bead of toughened epoxy along the edges of Brake belt axis1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+33,screw on,Web1,Cross slide,2 x M5x16,4.8,from above,"(1083.5, 2372.5, 810.0) (1086.5, 2417.5, 810.0)",
+34,screw on,J063,Nose,2 x M4x12,2.4,from below,"(941.0, 2200.0, 800.0) (943.0, 2179.0, 800.0)",
+35,screw on,J064,J063,2 x M3x12,1.0,from below,"(951.9, 2186.9, 778.45) (969.9, 2191.9, 778.45)",
+36,screw on,J065,fixed block of Braked vertical guide,2 x M4x16,2.4,from the left (towards +x),"(975.0, 2190.5, 637.0) (975.0, 2200.5, 642.0)",
+37,screw on,J066,free block of Braked vertical guide,2 x M4x16,2.4,from the back (towards -y),"(980.5, 2206.0, 778.0) (997.5, 2206.0, 780.0)",
+38,screw on,J066,J063+J064,2 x M4x16,2.4,from the back (towards -y),"(967.5, 2210.0, 764.0) (970.5, 2210.0, 774.0)",
+39,screw on,Offset,Z truck,2 x M3x12,1.0,from the front (towards +y),"(995.9, 2155.0, 665.9) (1003.9, 2155.0, 665.9)",
+40,screws of the machine parts,Sole plate,Deck,,,,,see joints.csv and screws.csv
+41,screws of the machine parts,Pedestal 27 Key41,Key41,,,,,see joints.csv and screws.csv
+42,screws of the machine parts,Pedestal 26 Key-49,Key-49,,,,,see joints.csv and screws.csv
+43,screws of the machine parts,Cross slide,Web1,,,,,see joints.csv and screws.csv
+44,screws of the machine parts,Cross slide,Web0,,,,,see joints.csv and screws.csv
+45,screws of the machine parts,Deck,Pedestal,,,,,see joints.csv and screws.csv
+46,screws of the machine parts,Switch magnet,Offset,,,,,see joints.csv and screws.csv
+47,screws of the machine parts,Nose,Web0,,,,,see joints.csv and screws.csv
+48,screws of the machine parts,Nose,Web1,,,,,see joints.csv and screws.csv
+49,screws of the machine parts,Deck,Controller1,,,,,see joints.csv and screws.csv
+50,screws of the machine parts,Deck,Controller0,,,,,see joints.csv and screws.csv
+51,screws of the machine parts,Reader,Switch magnet,,,,,see joints.csv and screws.csv

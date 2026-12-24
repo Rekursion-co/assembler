@@ -1,0 +1,16 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,leak tape,switch,"sensor or switch, 24 V PNP, three wires",150x45x2,35.0,F03-16PE,Omron,Omron K7L-AT50 + Omron P2RFZ-08-E,in the cabinet or on the pipe,"The band lies in the drip tray, the amplifier sits in the cabinet"
+003,load button,analog3,"three load buttons, 0.5 to 4.5 V each",90x90x92,236.3,FX293X-100A-0050-L x3,TE Connectivity,,inside the space,Three under one plate share 236 N
+009,feedsocket,mechanical,no wiring,18x9x18,35.0,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+010,feedseal,loose tool or test piece,no wiring,18x9x18,10.0,WORK PIECE,,,work piece,
+012,seat prox,switch,"sensor or switch, 24 V PNP, three wires",10x18x20,35.0,E2S-W15 1M,Omron,,inside the space,
+013,feed pressure,analog,"transmitter, 4 to 20 mA",20x32x20,35.0,NAT6.0AM,Trafag,,in the cabinet or on the pipe,"Screwed into the pipe on the rail side of N15. 21 mm across, length not published"
+014,return pressure,analog,"transmitter, 4 to 20 mA",20x32x20,35.0,NAT6.0AM,Trafag,,in the cabinet or on the pipe,"Screwed into the pipe on the rail side of N15. 21 mm across, length not published"
+015,returnsocket,mechanical,no wiring,24x9x24,35.0,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+016,returnseal,loose tool or test piece,no wiring,24x9x24,10.0,WORK PIECE,,,work piece,
+017,feed NC valve,valve,valve with position switch,28x48x180,110.0,20060310,Burkert,,inside the space,"Body 25 x 20 mm. Its height was not on the page, 180 mm is free. Good for 2 bar: set the relief valve to 1.5 bar"
+018,return NC valve,valve,valve with position switch,28x48x180,110.0,20060310,Burkert,,inside the space,"Body 25 x 20 mm. Its height was not on the page, 180 mm is free. Good for 2 bar: set the relief valve to 1.5 bar"
+020,guided cam drive,axis N15/Y3,"CS-42, ball screw 2 mm lead",30x90x190,123.4,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+027,locking gripper,axis N15/X1,"Actuonix L12-30-50-12-I, built-in screw",258x50x20,231.9,Actuonix L12-30-50-12-I,Actuonix,,,
+031,lift drive,axis N15/Z4,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",70x70x14,35.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+034,belt axis,axis N15/Y2,"CS-42, ball screw 10 mm lead, 10 mm screw",80x535x30,221.3,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

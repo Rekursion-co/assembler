@@ -1,0 +1,58 @@
+machine,camera,check,list,target,looks,at,distance_mm,found_mm,sharp_mm,field_mm,must_see_mm,sees_mm,result
+A-Lead-comb,inspection line camera,wire order,work,wire,8,A-Lead-comb/Y1=-136 A-Lead-comb/Z3=60,74.5,74.5 to 74.5,0.66,30.0 x 22.5,8x20,30.00,in the picture
+A-Lead-comb,inspection line camera,wire order,work,wire,3,A-Lead-comb/Y1=-251 A-Lead-comb/Z3=63,74.5,74.5 to 74.5,0.66,30.0 x 22.5,8x20,30.00,in the picture
+A-Lead-comb,inspection line camera,terminal width,work,-1 terminal,8,A-Lead-comb/Y1=-136 A-Lead-comb/Z3=58,74.5,74.5 to 74.5,0.66,30.0 x 22.5,8x6,30.00,in the picture
+A-Regrip-cradle,Profile camera,pallet edge,work,Keyed square pallet,5,A-Regrip-cradle/Y4=-168,59.0,59.0 to 59.0,5.65,100.0 x 75.1,84x20,100.01,in the picture
+A-Service-holder,camera-1,finger bore,work,M3 flushold-1,11,,52.2,52.2 to 52.2,0.17,14.0 x 10.5,6x6,13.99,in the picture
+A-Service-holder,camera1,finger bore,work,M3 flushold1,11,,23.7,23.7 to 23.7,0.18,14.7 x 11.0,6x6,14.70,in the picture
+H-Datum-fixture,Fiducial camera-1,fiducial,work,Pallet,7,,46.1,46.0 to 46.0,0.13,12.0 x 9.0,5x5,12.01,in the picture
+H-Datum-fixture,Fiducial camera1,fiducial,work,Pallet,7,,46.1,46.0 to 46.0,0.13,12.0 x 9.0,5x5,12.01,in the picture
+H-Finger-jig,profile camera-1,finger width,work,blank-1,10,,52.2,52.2 to 52.2,0.17,14.0 x 10.5,12x6,13.99,in the picture
+H-Finger-jig,profile camera1,finger width,work,blank1,10,,52.2,52.2 to 52.2,0.17,14.0 x 10.5,12x6,13.99,in the picture
+C-Board-production,Camera,board mark,work,Coupon,24,,53.6,53.6 to 53.6,0.34,21.0 x 15.8,3x3,20.98,in the picture
+C-Passive-scanner,Camera,board mark,work,PCB,10,,108.2,108.2 to 108.2,17.58,178.4 x 134.0,162x122,178.43,in the picture
+C-Passive-scanner,Camera,parts present,work,PCB,10,,108.2,108.2 to 108.2,17.58,178.4 x 134.0,162x122,178.43,in the picture
+C-Dry-pattern-bench,telecentric,strip width,work,strip,28,,46.1,46.0 to 46.0,0.13,12.0 x 9.0,8x8,12.01,in the picture
+C-Dry-pattern-bench,edge reader,edge place,work,strip,7,,19.5,19.5 to 19.5,0.13,12.0 x 9.0,10x4,11.98,in the picture
+C-Dry-pattern-bench,vision,surface,work,strip,9,,33.9,33.9 to 33.9,2.10,60.0 x 45.1,50x35,60.01,in the picture
+C-Forge-verification,vision,centre mark,work,golden bridge,8,,70.8,70.9 to 70.9,0.32,20.0 x 15.0,5x5,20.01,in the picture
+C-Offline-controls,Reader,code,work,Card case,1,,27.6,27.6 to 27.6,1.48,50.0 x 37.5,12x12,49.97,in the picture
+C-Receiver-adapter,reader,code,work,cassette,9,,85.9,85.9 to 85.9,2.07,55.0 x 41.3,12x12,54.97,in the picture
+E-Distribution,Code reader,code,work,Die,7,,27.6,27.6 to 27.6,1.48,50.0 x 37.5,12x12,49.97,in the picture
+E-Storage,Telemetry imager,code,work,ID and optical telemetry,8,,70.5,70.5 to 70.5,1.41,45.0 x 33.8,12x12,45.00,in the picture
+H-Stock-saw,Lot and length camera,code,work,Blank,4,,24.5,24.5 to 24.5,1.21,45.0 x 33.8,24x16,45.03,in the picture
+H-Stock-saw,Lot and length camera,cut length,work,Blank,4,,24.5,24.5 to 24.5,1.21,45.0 x 33.8,24x16,45.03,in the picture
+L-Dispatch-station,Imager,code,work,Serial unit,6,,32.0,32.0 to 32.0,1.90,57.0 x 42.8,12x12,56.98,in the picture
+L-Issue-rack,code imager,code,work,sealed kit2,3,,120.8,120.8 to 120.8,1.73,50.0 x 37.5,12x12,49.99,in the picture
+L-Lot-gate,Reader,code,work,=880 1904 540 1120 2104 700,6,,27.6,27.6 to 27.6,1.48,50.0 x 37.5,12x12,49.97,in the picture
+L-Recovery-bench,Code and witness camera,code,work,Sealed vial,10,,33.9,33.9 to 33.9,2.10,60.0 x 45.1,40x30,60.01,in the picture
+L-Recovery-bench,Code and witness camera,witness,work,Sealed vial,10,,33.9,33.9 to 33.9,2.10,60.0 x 45.1,40x30,60.01,in the picture
+N17,Seal reader,code,work,Locked F240,5,,78.2,78.2 to 78.2,1.73,50.0 x 37.5,16x16,49.99,in the picture
+N17,Seal reader,seal,work,Locked F240,5,,78.2,78.2 to 78.2,1.73,50.0 x 37.5,16x16,49.99,in the picture
+N19,Corner imager,code,work,=912 2037.5 699 952 2057.5 700,4,,129.2,126.2 to 126.2,4.58,83.0 x 62.3,12x12,83.01,in the picture
+N19,Corner imager,seal corner,work,Seat gasket-120,5,,129.2,132.2 to 132.2,4.58,83.0 x 62.3,4x10,83.01,in the picture
+S-Dry-exchange,IR and coupon reader,code,work,Witness,4,,62.8,62.8 to 62.8,1.13,40.0 x 30.1,12x12,40.02,in the picture
+S-Dry-exchange,IR and coupon reader,moisture card,work,Witness,6,,62.8,62.8 to 62.8,1.13,40.0 x 30.1,12x12,40.02,in the picture
+S-Service-cassette,Reader,code,work,Tag,8,,78.2,78.2 to 78.2,1.73,50.0 x 37.5,10x10,49.99,in the picture
+E-Harness,line camera,wire order,work,wire,9,E-Harness/Y1=-256 E-Harness/Z3=60,74.5,74.5 to 74.5,0.66,30.0 x 22.5,8x20,30.00,in the picture
+E-Metrology,index camera,index mark,work,upper pack,8,,46.1,46.0 to 46.0,0.13,12.0 x 9.0,6x6,12.01,in the picture
+H-Finishing,Witness optics,edge,work,Coupon,4,,31.9,31.9 to 31.9,0.32,20.0 x 15.0,14x10,20.01,in the picture
+H-Form-press,Angle camera,bend,work,Lip,4,,62.1,62.1 to 62.1,6.20,105.0 x 78.8,16x20,104.95,in the picture
+N04,strobed camera,sheet edge,work,sheet,2,,21.3,21.3 to 21.3,0.97,39.9 x 30.0,24x20,39.93,in the picture
+N05,laser-55,bit length,work,.*bit,18,,20.8,20.8 to 20.8,0.14,16.0 x 9.0,6x10,15.96,in the picture
+N05,code reader,tool number,work,N05newcollet,7,,38.1,38.1 to 38.1,0.44,24.0 x 18.0,14x9,24.02,in the picture
+N06,Grazing inspection,surface,work,Coupon,2,,144.0,144.0 to 144.0,2.45,60.0 x 45.1,50x40,60.00,in the picture
+N07,-1vision,stripped end,work,lead,5,,52.2,52.2 to 52.2,0.17,14.0 x 10.5,4x2,13.99,in the picture
+N07,1vision,stripped end,work,lead,5,,52.2,52.2 to 52.2,0.17,14.0 x 10.5,4x2,13.99,in the picture
+N08,uplook,part turn,work,R1,4,,33.7,33.7 to 33.7,0.07,8.0 x 6.0,3x3,8.00,in the picture
+N08,fiducial camera,board mark,work,pasted PCB,21,,46.1,46.0 to 46.0,0.13,12.0 x 9.0,3x3,12.01,in the picture
+N08,fiducial camera,board mark,teach,pasted PCB,1,N08/Y3=10,46.1,46.0 to 46.0,0.13,12.0 x 9.0,3x3,12.01,in the picture
+N09,Inspection objectiveL,solder fillet,work,PCB,3,,54.9,54.9 to 54.9,0.13,18.5 x 10.4,12x8,18.50,in the picture
+N09,Inspection objectiveR,solder fillet,work,PCB,3,,54.9,54.9 to 54.9,0.13,18.5 x 10.4,12x8,18.50,in the picture
+N11,camera,thread hole,work,thread coupon,4,N11/X1=-110 N11/Y2=-57.5,60.6,60.6 to 60.6,0.44,24.0 x 18.0,5x5,24.00,in the picture
+N11,camera,thread hole,teach,thread coupon,1,N11/X1=-110 N11/Y2=-57.5,60.6,60.6 to 60.6,0.44,24.0 x 18.0,5x5,24.00,in the picture
+N14,camera,panel corner,work,left|right,2,N14/Z3=-96,155.5,155.5 to 155.5,0.60,28.5 x 21.4,6x6,28.49,in the picture
+N14,camera,panel corner,work,left|right,8,,155.5,155.5 to 155.5,0.60,28.5 x 21.4,6x6,28.49,in the picture
+N14,camera,panel corner,teach,left|right,1,N14/Z3=-96,155.5,155.5 to 155.5,0.60,28.5 x 21.4,6x6,28.49,in the picture
+N16,Registration scope,board mark,work,Board,18,N16/X1=-143 N16/Z6=26.5;N16/X1=-3 N16/Z6=26.5,46.1,46.0 to 46.0,0.13,12.0 x 9.0,6x6,12.01,in the picture
+N16,SPI camera,paste,work,Board,7,,50.6,50.6 to 50.6,0.75,40.0 x 22.5,34x20,39.99,in the picture

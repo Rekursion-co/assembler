@@ -1,0 +1,104 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N18-B001-44,056,002,B001,44,Sole plate,Tunnel floor,screw,M6x16,16,countersunk,,9.5,5278,578.328,2991.6,4.23,
+N18-B001-43,056,001,B001,43,Sole plate,Shelf,screw,M5x16,14,countersunk,,5.5,3834,145.171,825.9,9.75,
+N18-B001-22,056,003,B001,22,Sole plate,Motor guide-1,plain slide,,0,,,,,26.261,231.3,9,"joint of Motor guide-1, drawn in Units/"
+N18-B001-41,056,004,B001,41,Sole plate,Motor guide1,plain slide,,0,,,,,22.513,212.6,9,"joint of Motor guide1, drawn in Units/"
+N18-B001-9,056,012,B001,9,Sole plate,Lift base-1,screw,M4x10,8,counterbore,,2.8,2371,11.191,156.0,18.24,
+N18-B001-28,056,013,B001,28,Sole plate,Lift base1,screw,M4x10,8,counterbore,,2.8,2371,11.165,155.8,18.26,
+N18-B001-B007,056,062,B001,B007,Sole plate,Land 2 Foot,screw,M4x20,2,counterbore,,2.8,2371,4.057,120.3,5.91,
+N18-B001-B014,056,069,B001,B014,Sole plate,Land 27 Cheek11,screw,M4x20,2,counterbore,,2.8,2371,3.887,119.4,5.95,
+N18-B001-B006,056,061,B001,B006,Sole plate,Land 2 Foot,screw,M4x20,2,counterbore,,2.8,2371,3.062,115.3,6.17,
+N18-B001-B009,056,064,B001,B009,Sole plate,Land 7 Cheek-1-1,screw,M4x20,2,counterbore,,2.8,2371,2.732,113.7,6.26,
+N18-B001-B004,056,059,B001,B004,Sole plate,Land 2 Foot,screw,M4x20,2,counterbore,,2.8,2371,2.49,112.5,6.32,
+N18-B001-B008,056,063,B001,B008,Sole plate,Land 7 Cheek-1-1,screw,M4x20,2,counterbore,,2.8,2371,2.063,110.3,6.45,
+N18-B001-B005,056,060,B001,B005,Sole plate,Land 2 Foot,screw,M4x20,2,counterbore,,2.8,2371,2.057,110.3,6.45,
+N18-B001-B011,056,066,B001,B011,Sole plate,Land 8 Cheek1-1,screw,M4x20,2,counterbore,,2.8,2371,1.563,110.0,6.47,
+N18-B001-B012,056,067,B001,B012,Sole plate,Land 26 Cheek-11,screw,M4x20,2,counterbore,,2.8,2371,1.558,110.0,6.47,
+N18-B001-B010,056,065,B001,B010,Sole plate,Land 8 Cheek1-1,screw,M4x20,2,counterbore,,2.8,2371,1.426,110.0,6.47,
+N18-B001-B015,056,070,B001,B015,Sole plate,Land 27 Cheek11,screw,M4x20,2,counterbore,,2.8,2371,1.409,110.0,6.47,
+N18-B001-B013,056,068,B001,B013,Sole plate,Land 26 Cheek-11,screw,M4x20,2,counterbore,,2.8,2371,0.801,110.0,6.47,
+N18-B001-B003,056,058,B001,B003,Sole plate,Land 57 Lift drive outer,screw,M4x12,2,counterbore,,2.8,2371,0.619,35.0,20.32,
+N18-B003-57,058,055,B003,57,Land 57 Lift drive outer,Lift drive outer,screw,M4x10,2,vendor flange,,2.8,2371,0.574,35.0,20.32,
+N18-B001-B002,056,057,B001,B002,Sole plate,Land 53 Lift drive inner,screw,M4x12,2,counterbore,,2.8,2371,0.543,35.0,20.32,
+N18-B002-53,057,054,B002,53,Land 53 Lift drive inner,Lift drive inner,screw,M4x10,2,vendor flange,,2.8,2371,0.501,35.0,20.32,
+N18-E018,002,033,44,46,Tunnel floor,Wall1,contact land,,0,,,,,218.855,1194.3,,
+N18-E016,002,032,44,45,Tunnel floor,Wall-1,contact land,,0,,,,,201.673,1108.4,,
+N18-L46-48,033,052,46,48,Wall1,Ceiling520,screw,M5x16,2,countersunk,,5.5,3834,53.866,369.3,3.11,
+N18-E054,032,052,45,48,Wall-1,Ceiling520,screw,M5x16,8,countersunk,,5.5,3834,51.421,357.1,12.88,
+N18-L43-44,001,002,43,44,Shelf,Tunnel floor,contact land,,0,,,,,37.975,289.9,,
+N18-E042,002,040,44,34,Tunnel floor,Powered track11,plain slide,,0,,,,,27.808,239.0,9,"joint of Powered track11, drawn in Units/"
+N18-E040,002,038,44,15,Tunnel floor,Powered track1-1,plain slide,,0,,,,,27.553,237.8,9,"joint of Powered track1-1, drawn in Units/"
+N18-L46-49,033,035,46,49,Wall1,Ceiling1120,screw,M4x8,2,counterbore,,2.8,2371,25.251,226.3,3.14,
+N18-E009,005,009,42,38,Cross saddle,Lift guide1,screw,M4x20,3,counterbore,,2.8,2371,25.059,225.3,4.74,
+N18-E020,032,035,45,49,Wall-1,Ceiling1120,screw,M4x8,2,counterbore,,2.8,2371,24.11,220.5,3.22,
+N18-L44-14,002,037,44,14,Tunnel floor,Powered track0-1,plain slide,,0,,,,,20.151,200.8,9,"joint of Powered track0-1, drawn in Units/"
+N18-L46-47,033,051,46,47,Wall1,Ceiling310,screw,M4x8,2,counterbore,,2.8,2371,19.961,199.8,3.56,
+N18-L44-33,002,039,44,33,Tunnel floor,Powered track01,plain slide,,0,,,,,19.83,199.1,9,"joint of Powered track01, drawn in Units/"
+N18-E041,001,039,43,33,Shelf,Powered track01,plain slide,,0,,,,,19.715,198.6,9,"joint of Powered track01, drawn in Units/"
+N18-E053,032,051,45,47,Wall-1,Ceiling310,screw,M4x8,3,counterbore,,2.8,2371,18.843,194.2,5.49,
+N18-E023,001,037,43,14,Shelf,Powered track0-1,plain slide,,0,,,,,17.411,187.1,9,"joint of Powered track0-1, drawn in Units/"
+N18-E001,002,026,44,16,Tunnel floor,Powered track2-1,plain slide,,0,,,,,16.151,180.8,9,"joint of Powered track2-1, drawn in Units/"
+N18-E002,002,027,44,35,Tunnel floor,Powered track21,plain slide,,0,,,,,15.363,176.8,9,"joint of Powered track21, drawn in Units/"
+N18-E019,002,034,44,55,Tunnel floor,Sill outer,screw,M4x20,2,counterbore,,2.8,2371,15.272,176.4,4.03,
+N18-E021,002,036,44,51,Tunnel floor,Sill inner,screw,M4x20,2,counterbore,,2.8,2371,13.224,166.1,4.28,
+N18-E038,013,015,28,29,Lift base1,Origin wedge1,screw,M4x10,8,vendor flange,,2.8,2371,9.84,149.2,19.07,
+N18-E025,012,014,9,10,Lift base-1,Origin wedge-1,screw,M4x10,8,vendor flange,,2.8,2371,9.769,148.8,19.11,
+N18-L45-51,032,036,45,51,Wall-1,Sill inner,screw,M4x20,2,counterbore,,2.8,2371,9.135,145.7,4.88,
+N18-L46-51,033,036,46,51,Wall1,Sill inner,screw,M4x20,2,counterbore,,2.8,2371,8.759,143.8,4.95,
+N18-L46-55,033,034,46,55,Wall1,Sill outer,screw,M4x20,2,counterbore,,2.8,2371,8.366,141.8,5.01,
+N18-L45-55,032,034,45,55,Wall-1,Sill outer,screw,M4x20,2,counterbore,,2.8,2371,8.262,141.3,5.03,
+N18-L55-15,034,038,55,15,Sill outer,Powered track1-1,plain slide,,0,,,,,7.694,138.5,9,"joint of Powered track1-1, drawn in Units/"
+N18-E022,036,037,51,14,Sill inner,Powered track0-1,plain slide,,0,,,,,7.684,138.4,9,"joint of Powered track0-1, drawn in Units/"
+N18-L55-34,034,040,55,34,Sill outer,Powered track11,plain slide,,0,,,,,7.668,138.3,9,"joint of Powered track11, drawn in Units/"
+N18-L51-33,036,039,51,33,Sill inner,Powered track01,plain slide,,0,,,,,7.591,138.0,9,"joint of Powered track01, drawn in Units/"
+N18-L51-15,036,038,51,15,Sill inner,Powered track1-1,plain slide,,0,,,,,7.116,135.6,9,"joint of Powered track1-1, drawn in Units/"
+N18-L51-34,036,040,51,34,Sill inner,Powered track11,plain slide,,0,,,,,7.027,135.1,9,"joint of Powered track11, drawn in Units/"
+N18-E013,011,028,39,37,Side slide1,Receiver belt1,plain slide,,0,,,,,6.654,33.3,9,"joint of Receiver belt1, drawn in Units/"
+N18-L16-55,026,034,16,55,Powered track2-1,Sill outer,plain slide,,0,,,,,5.507,127.5,9,"joint of Powered track2-1, drawn in Units/"
+N18-L35-55,027,034,35,55,Powered track21,Sill outer,plain slide,,0,,,,,4.751,123.8,9,"joint of Powered track21, drawn in Units/"
+N18-E030,020,025,2,1,Foot,P480,screw,M4x10,6,counterbore,,2.8,2371,3.733,18.7,114.3,
+N18-E006,005,008,42,19,Cross saddle,Lift guide-1,screw,M4x20,3,counterbore,,2.8,2371,2.706,113.5,9.4,
+N18-E034,024,025,27,1,Cheek11,P480,screw,M4x10,2,counterbore,,2.8,2371,2.467,12.3,57.65,
+N18-E004,010,026,20,18,Side slide-1,Receiver belt-1,plain slide,,0,,,,,1.912,10.0,9,"joint of Receiver belt-1, drawn in Units/"
+N18-E031,021,025,7,1,Cheek-1-1,P480,screw,M4x10,2,counterbore,,2.8,2371,1.634,10.0,71.12,
+N18-E056,033,054,46,53,Wall1,Lift drive inner,screw,M4x8,10,vendor flange,,2.8,2371,1.27,110.0,32.33,
+N18-E057,033,055,46,57,Wall1,Lift drive outer,screw,M4x8,10,vendor flange,,2.8,2371,1.256,110.0,32.33,
+N18-E048,044,046,24,23,Lug1,Skid1,screw,M3x12,3,counterbore,,1.2,1358,1.11,10.0,61.11,
+N18-E044,043,045,5,4,Lug-1,Skid-1,screw,M3x12,3,counterbore,,1.2,1358,1.096,10.0,61.11,
+N18-E047,025,046,1,23,P480,Skid1,contact land,,0,,,,,1.052,10.0,,
+N18-E043,025,045,1,4,P480,Skid-1,screw,M4x35,2,countersunk,,2.8,2371,1.017,10.0,71.12,
+N18-E032,022,025,8,1,Cheek1-1,P480,screw,M4x10,2,counterbore,,2.8,2371,0.883,10.0,71.12,
+N18-E008,005,007,42,36,Cross saddle,Cross wedge1,screw,M4x10,8,vendor flange,,2.8,2371,0.695,110.0,25.86,
+N18-E007,005,006,42,17,Cross saddle,Cross wedge-1,screw,M4x10,8,vendor flange,,2.8,2371,0.674,110.0,25.86,
+N18-L44-58,002,031,44,58,Tunnel floor,Clear beam outer,screw,M4x10,2,vendor flange,,2.8,2371,0.653,35.0,20.32,
+N18-L47-53,051,054,47,53,Ceiling310,Lift drive inner,contact land,,0,,,,,0.639,110.0,,
+N18-L44-54,002,048,44,54,Tunnel floor,Clear beam inner,screw,M4x10,2,vendor flange,,2.8,2371,0.635,35.0,20.32,
+N18-E033,023,025,26,1,Cheek-11,P480,screw,M4x10,2,counterbore,,2.8,2371,0.633,10.0,71.12,
+N18-L49-57,035,055,49,57,Ceiling1120,Lift drive outer,contact land,,0,,,,,0.628,110.0,,
+N18-L48-53,052,054,48,53,Ceiling520,Lift drive inner,contact land,,0,,,,,0.561,110.0,,
+N18-L48-57,052,055,48,57,Ceiling520,Lift drive outer,contact land,,0,,,,,0.547,110.0,,
+N18-E017,031,032,58,45,Clear beam outer,Wall-1,screw,M4x16,3,counterbore,,2.8,1759,0.464,35.0,22.62,
+N18-E050,032,048,45,54,Wall-1,Clear beam inner,contact land,,0,,,,,0.449,35.0,,
+N18-E039,013,017,28,30,Lift base1,Origin guide1,screw,M2.5x12,2,counterbore,,0.7,915,0.3,110.0,2.5,
+N18-E026,012,016,9,11,Lift base-1,Origin guide-1,screw,M2.5x12,2,counterbore,,0.7,915,0.294,110.0,2.5,
+N18-E055,052,053,48,50,Ceiling520,Pressure switch,screw,M4x8,2,vendor flange,,2.8,2371,0.197,10.0,71.12,
+N18-L23-3,046,047,23,3,Skid1,PCB,screw,M2.5x6,2,countersunk,,0.7,376,0.158,10.0,20.0,
+N18-E049,045,047,4,3,Skid-1,PCB,screw,M2.5x6,2,countersunk,,0.7,376,0.152,10.0,20.0,
+N18-E015,005,030,42,40,Cross saddle,End sensor1,screw,M4x10,2,vendor flange,,2.8,2371,0.124,10.0,71.12,
+N18-E014,005,029,42,21,Cross saddle,End sensor-1,screw,M4x10,2,vendor flange,,2.8,2371,0.119,10.0,71.12,
+N18-L6-23,041,046,6,23,Brace-1,Skid1,screw,M4x16,1,counterbore,,2.8,2371,0.117,35.0,10.16,
+N18-L25-23,042,046,25,23,Brace1,Skid1,screw,M4x16,1,counterbore,,2.8,2371,0.117,35.0,10.16,
+N18-E046,042,045,25,4,Brace1,Skid-1,screw,M4x16,1,counterbore,,2.8,2371,0.111,10.0,35.56,
+N18-E045,041,045,6,4,Brace-1,Skid-1,screw,M4x16,1,counterbore,,2.8,2371,0.111,10.0,35.56,
+N18-E036,019,015,31,32,Origin slide1,Pickup belt1,plain slide,,0,,,,,0.057,10.0,9,"joint of Pickup belt1, drawn in Units/"
+N18-E028,018,014,12,13,Origin slide-1,Pickup belt-1,plain slide,,0,,,,,0.055,10.0,9,"joint of Pickup belt-1, drawn in Units/"
+N18-A1-Door_inner,071,049,A1,52,Door hanger inner,Door inner,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N18-A2-Door_outer,072,050,A2,56,Door hanger outer,Door outer,screw,M4x20,2,counterbore,,2.8,2371,0.0,35.0,20.32,
+N18-E005,010,008,20,19,Side slide-1,Lift guide-1,plain slide,,0,,,,,2.591,13.0,629.8,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+N18-E010,009,011,38,39,Lift guide1,Side slide1,plain slide,,0,,,,,7.064,35.3,231.0,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+N18-E011,005,003,42,22,Cross saddle,Motor guide-1,plain slide,,0,,,,,10.482,152.4,9,"joint of Motor guide-1, drawn in Units/"
+N18-E012,005,004,42,41,Cross saddle,Motor guide1,plain slide,,0,,,,,8.96,144.8,9,"joint of Motor guide1, drawn in Units/"
+N18-E051,036,049,51,52,Sill inner,Door inner,plain slide,,0,,,,,48.446,342.2,40.7,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+N18-E052,034,050,55,56,Sill outer,Door outer,plain slide,,0,,,,,48.684,343.4,40.5,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+free-0,014,025,13,1,Pickup belt-1,P480,work rests here,,,,,,,,,,
+free-1,025,015,1,32,P480,Pickup belt1,work rests here,,,,,,,,,,

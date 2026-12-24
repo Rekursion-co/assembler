@@ -1,0 +1,2154 @@
+{
+ "key": "A-Datum-press",
+ "parts": [
+  [
+   "Foot",
+   "box",
+   -190,
+   -305,
+   0,
+   380,
+   505,
+   14,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Bolster",
+   "box",
+   -50,
+   -75,
+   14,
+   100,
+   150,
+   82,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Dowel anvil",
+   "box",
+   -50,
+   -75,
+   96,
+   100,
+   150,
+   20,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Post-1",
+   "z",
+   -183,
+   -18,
+   14,
+   36,
+   36,
+   236,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Runner-1",
+   "box",
+   -46,
+   -305,
+   14,
+   20,
+   230,
+   102,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Clamp riser-1",
+   "box",
+   -142,
+   -15,
+   14,
+   64,
+   30,
+   104,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Linear servo-1",
+   "box",
+   -142,
+   -15,
+   118,
+   64,
+   30,
+   16,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Stop-1",
+   "box",
+   -78,
+   -12,
+   118,
+   4,
+   24,
+   16,
+   "steel",
+   "left"
+  ],
+  [
+   "Jaw carriage-1",
+   "box",
+   -114,
+   -12,
+   134,
+   40,
+   24,
+   8,
+   "steel",
+   "left"
+  ],
+  [
+   "Post1",
+   "z",
+   147,
+   -18,
+   14,
+   36,
+   36,
+   236,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Runner1",
+   "box",
+   26,
+   -305,
+   14,
+   20,
+   230,
+   102,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Clamp riser1",
+   "box",
+   78,
+   -15,
+   14,
+   64,
+   30,
+   104,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Linear servo1",
+   "box",
+   78,
+   -15,
+   118,
+   64,
+   30,
+   16,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Stop1",
+   "box",
+   74,
+   -12,
+   118,
+   4,
+   24,
+   16,
+   "steel",
+   "right"
+  ],
+  [
+   "Jaw carriage1",
+   "box",
+   74,
+   -12,
+   134,
+   40,
+   24,
+   8,
+   "steel",
+   "right"
+  ],
+  [
+   "Bridge",
+   "box",
+   -185,
+   -38,
+   250,
+   370,
+   76,
+   32,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Brake servo press",
+   "box",
+   -36,
+   -34,
+   282,
+   72,
+   68,
+   130,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guide",
+   "box",
+   -22,
+   20,
+   166,
+   44,
+   18,
+   84,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Driven slide",
+   "box",
+   -18,
+   -16,
+   188,
+   36,
+   36,
+   30,
+   "steel",
+   "ram"
+  ],
+  [
+   "Load cell",
+   "z",
+   -14,
+   -14,
+   175,
+   28,
+   28,
+   13,
+   "bought",
+   "ram"
+  ],
+  [
+   "Exchange nose",
+   "z",
+   -7,
+   -7,
+   159,
+   14,
+   14,
+   16,
+   "steel",
+   "ram"
+  ],
+  [
+   "Depth readhead",
+   "box",
+   22,
+   20,
+   182,
+   12,
+   18,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Y spine",
+   "box",
+   52,
+   -305,
+   14,
+   20,
+   501,
+   80,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Linear motor",
+   "box",
+   52,
+   -305,
+   94,
+   20,
+   501,
+   16,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Y truck",
+   "box",
+   52,
+   135,
+   110,
+   20,
+   55,
+   22,
+   "bought",
+   "draw"
+  ],
+  [
+   "Draw arm",
+   "box",
+   -24,
+   76,
+   116,
+   76,
+   86,
+   16,
+   "aluminium",
+   "draw"
+  ],
+  [
+   "Latching magnet",
+   "box",
+   -24,
+   60,
+   116,
+   48,
+   16,
+   16,
+   "bought",
+   "draw"
+  ],
+  [
+   "Seat switch",
+   "box",
+   72,
+   140,
+   95,
+   12,
+   24,
+   26,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Sled",
+   "box",
+   -50,
+   -60,
+   116,
+   100,
+   120,
+   16,
+   "steel",
+   "stock"
+  ],
+  [
+   "Socket",
+   "ring",
+   -15,
+   -15,
+   132,
+   30,
+   30,
+   12,
+   "acetal",
+   "stock"
+  ],
+  [
+   "Insert",
+   "z",
+   -9,
+   -9,
+   136,
+   18,
+   18,
+   16,
+   "steel",
+   "pin"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Staged cassette and dock reservation",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Present cassette to dedicated dock rails",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Draw retained cassette to Y encoder zero",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index opposing X stops",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Touch off",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -7
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 155,
+    "depth_mm": 1,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -1
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -8
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 200,
+    "depth_mm": 2,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -2
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -9
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 245,
+    "depth_mm": 3,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -3
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -10
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 290,
+    "depth_mm": 4,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -4
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -11
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 4,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -4
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open nest",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 4,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -4
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Return to retained dock",
+    "state": "PASS",
+    "force_N": 0,
+    "depth_mm": 4,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      -4
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "parent latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "supply latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "tilt": [
+   {
+    "event": "Staged cassette and dock reservation",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Present cassette to dedicated dock rails",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Draw retained cassette to Y encoder zero",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index opposing X stops",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Touch off",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -7
+     ]
+    }
+   },
+   {
+    "event": "tilt latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 365,
+    "depth_mm": 1,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -1
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -8
+     ]
+    }
+   }
+  ],
+  "power": [
+   {
+    "event": "Staged cassette and dock reservation",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Present cassette to dedicated dock rails",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Draw retained cassette to Y encoder zero",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index opposing X stops",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Touch off",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -7
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 155,
+    "depth_mm": 1,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -1
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -8
+     ]
+    }
+   },
+   {
+    "event": "power latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 200,
+    "depth_mm": 2,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -2
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -9
+     ]
+    }
+   }
+  ],
+  "handoff": [
+   {
+    "event": "Staged cassette and dock reservation",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "handoff latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "datum": [
+   {
+    "event": "Staged cassette and dock reservation",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Present cassette to dedicated dock rails",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Draw retained cassette to Y encoder zero",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "datum latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "wear": [
+   {
+    "event": "Staged cassette and dock reservation",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Present cassette to dedicated dock rails",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Draw retained cassette to Y encoder zero",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "wear latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "short": [
+   {
+    "event": "Staged cassette and dock reservation",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Present cassette to dedicated dock rails",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      -435,
+      0
+     ],
+     "stock": [
+      0,
+      -435,
+      0
+     ],
+     "pin": [
+      0,
+      -435,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Draw retained cassette to Y encoder zero",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      0.0,
+      0,
+      0
+     ],
+     "right": [
+      -0.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index opposing X stops",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Touch off",
+    "state": "RUN",
+    "force_N": 0,
+    "depth_mm": 0,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      0
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -7
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 155,
+    "depth_mm": 1,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -1
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -8
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 200,
+    "depth_mm": 2,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -2
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -9
+     ]
+    }
+   },
+   {
+    "event": "Sample press curve",
+    "state": "RUN",
+    "force_N": 245,
+    "depth_mm": 3,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -3
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -10
+     ]
+    }
+   },
+   {
+    "event": "short latched, inspect before reset",
+    "state": "HOLD",
+    "force_N": 276.5,
+    "depth_mm": 3.7,
+    "move": {
+     "draw": [
+      0,
+      0,
+      0
+     ],
+     "stock": [
+      0,
+      0,
+      0
+     ],
+     "pin": [
+      0,
+      0,
+      -3.7
+     ],
+     "left": [
+      24.0,
+      0,
+      0
+     ],
+     "right": [
+      -24.0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      -10.7
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   4455,
+   2510,
+   820,
+   0
+  ]
+ ],
+ "extra": []
+}

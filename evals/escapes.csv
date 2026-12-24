@@ -1,0 +1,84 @@
+finding,missed_by,why_it_was_missed,noticed_now_by
+F01,stages bolts,The check looked for collisions and holes in machine parts. Parts of the drives were never compared with each other,"check motorends, model tolerance.motor_ends"
+F03,milling drawings,Nobody asked whether a bore reaches its fit,model making.bores
+F04,milling,The check asked whether holes are right. It never asked what holds the block,model making.grip
+F05,drawings,The check read the sheets that exist. It did not ask which sheets are missing,model making.undrawn_parts
+F06,milling,Solids and programs came from the same wrong number and agreed,model making.thread_size_drills
+F14,places mechanics,Room and strength were tested. Length left in the guide was not,model tolerance.guide_engagement
+F15,places mechanics,The check compared length with width and not with the distance of the push,model tolerance.guide_sticking
+F19,vision aims,The simulated camera is always shown its target,not yet
+F21,aims,Pick-up was tested. The error after putting down was not,not yet
+F25,papers,The list was complete against the design. The design had left the breakers out,models electrical.supply_breakers and electrical.rail_fuses
+F27,papers,Loads were listed. They were not compared with the supply,models electrical.group_supply and electrical.group_breaker
+F30,safety,The function had a part. Its rating was not compared with the oven,models heat.cutout_current and heat.cutout_temperature
+F34,drivers,The simulated drive was written from the same assumption as the driver,check realpath
+F37,control plant,Axes in the plan were tested. Axes missing from the plan were not,model process.axes_commanded
+F38,program,A machine without vacuum still makes all its moves,model process.nozzle_vacuum
+F39,program,The program lasts as long as its moves. Nobody asked what the board needs,"models heat.oven_program and heat.solder_curve, check process"
+F40,control,The end position is right. The feed per turn was never calculated,models process.saw_feed and process.lathe_feed
+F41,control,The way back ends at the start. The work is undone on the way,check returns and check process
+F47,papers,Sizes agree in the tables. The drawing of the maker was never read,not yet
+F50,papers,Every part had a line. Nobody tried to order from it,not yet
+F57,bench,The simulated person answered at once,check realpath
+F58,drivers,The simulated line held exactly the drives of the test,check realpath
+F59,realtime,The test handed the safety state to the program directly and went around the module,check realpath
+F60,bench,Program and simulator shared the same wrong number,check bench
+F61,program,The power was cut only while every axis stood at home,check recovery
+F62,program,The test gave the restarted program the true positions,check recovery
+F63,realtime,The last line of the test was always true,check realtime check realpath
+F64,drivers,The simulator marked a lost drive in a way real hardware does not,check realpath
+F69,electrical.py cost.py and models/electrical.py,"Two programs looked for files with the name wires.csv. N02 has four files with other names, and nobody compared the sums",model cost.cables_counted
+F70,control sweep program,The program followed the tool at the end of the chain and every check compared it with the same tool. Nobody asked which part the drive is bolted to,check bolted
+F71,program,When a magnet holds was guessed from the drawing. The guess was never compared with the way of the piece,"check process, cases holds and half"
+F72,control plant,"The outputs without an order were printed, and nobody counted them",model process.orders_open
+F73,drivers bench recovery,"The simulated flag passed once and never came back, because program and simulation were written from the same idea of a sliding axis","check recovery, part restart"
+F74,electrical,The switch was chosen for its force and price. Nobody compared how often it works with its data sheet,not yet
+F75,stages review,"The bore of the pulley and the size of the shaft were compared, but not how deep the shaft sits in its housing",model tolerance.motor_ends
+F50,src/papers.py,"It asked whether the packs are complete, not whether a line can be ordered",eval buying
+F52,src/papers.py,Days before the start hid that the holiday lies inside the order time,eval buying
+F35,Control/test_hardware.py,The simulated drive accepts every setting,eval stepdrive
+F43,models/process.py,"N07 bared 2.4 mm of wire, and no terminal was named to compare it with","src/product.py, process.crimp_rule"
+F44,process.consumables,It only searched for words like 'crimp terminal' on the buying list and passed without any product,"process.consumables, now against Product/SB8/parts.csv"
+F28,electrical.rail_fuses,"It compared the load of each feed with its fuse, but not whether a load hangs on the feed that a stop switches off","electrical.stop_feed, safetylogic"
+F26,papers,It counted circuits and never asked for a drawing,"electrical.cabinet_layout, cabinets"
+F74,electrical.unnamed_sensors,"It asked only whether a sensor has a name, not how often it may switch",electrical.home_switch_speed
+F54,safety.parts_bought,"It asked for an extractor, not for the air it gives","safety.fumes, safety.fume_air"
+F78,"joins, motion","The hub of the wire drive in N07 carried a bracket of another drive. Two 10 mm screw heads cut through its 8H7 bore. The search for joints took every solid as a place to screw to, also parts that turn",sheets
+F08,"drawings, solids","Set screws were named in the notes and counted, 43 solids had no hole for them. Notes were never compared with the solid",sheets
+F10,welds,All holes of the welded parts were drilled before the welding. The check looks at strength only,structure.weld_distortion
+F10,drawings,"Machine sheets of welded parts did not say that they are welded first. It compares sizes, not the order of work",weldroute
+F76,"motion, feeds",Drawing and program were each right in themselves. Nobody compared the height of the pickup in the one with the height in the other,eval product
+F78,fixings,"A screw head of N16 sat over the hole for the motor key and touched 4 mm of metal only. The planner knew screws and walls, but not the holes that a key goes through","fixings, stageparts"
+F90,python checks,outlines.py and steps.py could not run after the folders were moved. They import the scripts but do not start the long ones. Only the full rebuild does,rebuild.sh before each version
+F07,check,The check compared the frame tables with each other. All came from the same old calculation,"check frameparts, model making.frame_lists"
+F11,milling,The check asked whether holes are right. It never asked whether the table gets there,"model making.travel, check milling"
+F12,grip stages,Length and grip were tested for each joint alone. The plate between the parts was a joint of its own,models making.double_threads and making.held_parts
+F16,moments,The check assumes that rail pairs are parallel,model tolerance.rail_pairs
+F55,loading,"Shelves were tested for strength, nobody asked how the frame moves","check framesway, model structure.frame_modes"
+F19,vision aims,The simulated camera was always shown its target,"sight, sighttest, vision.targets"
+F20,vision aims,The test gave the camera no offset error,aims (cameras tilted by one degree)
+F21,vision aims,"The test compared the axes with the shift, not the place where the panel ends",aims
+F22,check,The check of the working distance let cameras stand from 30 to 300 mm with any lens,"vision.lens_picture, vision.sharp"
+F46,verdicts,The stand-in camera had no share of the hub,verdicts (seven cameras on one hub)
+F18,bodies and sweep,A foil without openings is a correct solid,stencil
+F77,grip stages,The test used the same wrong body as the script that places the screws,models making.plate_screws (the made plate from its own drawing list)
+F78,bodies and grip stages,"Holes were checked against their own joint and against bores, not against other holes in the same finished solid",threadwall (measures each thread on the finished solids)
+F14,src/slidein.py,"It asked whether the actuator has room, not whether the slider stays in its guide",model tolerance.guide_engagement
+F15,model tolerance.guide_sticking,"It took the whole length of the slider as guide, also the part that has left the housing","the same model, now with the length left at the end of the way"
+F23,src/mechs.py,It compared the load with the strength of the tooth root and only wrote the lower rating of the flank into a note,model motion.pinion_load
+F75,src/fixings.py and src/motorend.py,The circle of the cap screws knew the shank of a mounting screw but not the deep pocket for its head,eval motorends
+F17,model electrical.material,"It counted metres of wrap, nobody asked whether a loop has room","model electrical.cable_room, eval cables"
+F48,src/stagecheck.py,It tests stages and brackets but leaves the turning units out. A new stage on N19 stood in the path of a key motor. src/units.py found it,"eval units, and the three places in design/inputs/reserve.txt"
+F79,undo,"It looked past everything that is still attached, but not at the own part of the screw",models making.way_in (from the head outwards through the own part)
+F79,grip stages,Joints without a solution went on a list and the script ended without a fault,models making.open_joints
+F80,grip stages,It took the outside size of a fork for solid metal,models making.idlers and threadwall
+F81,grip stages,It added up all screws on the part that carries a bracket,models making.twist
+F82,grip stages,"It judged the moment with one safe length for all directions, not with the real places of the screws",models making.twist
+F33,electrical.unnamed_sensors,"The check only asked whether a wire has a product name, not whether the product can see anything or has a place",electrical.watches_placed
+F83,"build_plant, runtime test",The simulated bus gives numbers without a range,found by reading the data sheet; Control/bus.py now sets the range. No test asks for the range of each module yet
+F84,eval recovery,It draws the place of the switch once for each machine. That one place happened to work,"test_recovery.py: slow, 100 places of the switch, and the planted fault that puts the old way back"
+F85,eval stageparts,"Pieces of one drive count as one body, so it never compared them with each other. The eval bracketsteps did find the hidden screw",model making.pieces_apart
+F86,"milling, the step that writes the programs","The program was compared with the list of holes, and the list itself was wrong. Nobody compared the list with the solid",outlines.py measures the metal inside every hole and stops
+F87,milling,The reader looked at the widest circle of a bore and not at what stays inside it,"check milling: a core, a bore that starts under metal, and a planted core"
+F88,buying,"The list of drives was corrected in one table, the other table kept the old name",model cost.unpriced
+F89,threadwall,It measured the brackets and the made parts and left out the parts of the machines,"check threadwall: all threads of the machine parts too, and the list of holes refuses one that begins in the air"

@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+A-Datum-press,A-Datum-press/X1,x,left,micro,"Linear servo-1, Linear servo1",2,24.0,mm,0.14,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+A-Datum-press,A-Datum-press/Y2,y,draw,servo,Linear motor,1,435.0,mm,1.87,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,2184,0.038,0.044,5.6,5.8,1.1,0.8,0.16,0.2,21.9,brake,
+A-Datum-press,A-Datum-press/Z3,z,ram,servo,Brake servo press,1,11.0,mm,0.36,350,study: 290 N at seat plus 30 N to the limit,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1736,0.14,0.151,1.8,2.0,1.4,0.0,0.58,0.6,42.7,brake,

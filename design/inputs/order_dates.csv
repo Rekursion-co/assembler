@@ -1,0 +1,9 @@
+name,value,source
+first_order,2027-01-04,first Monday after the New Year; assumption: the money for the trial pieces is there
+second_order,2027-01-11,one week for the answers of the makers about lengths and stock; assumption
+china_stops,2027-01-30,"earliest day in two planning guides for 2027: https://www.gdwecent.com/ordering-chargers-before-chinese-new-year-2027/ and https://www.epicsourcing.co/epic-guide/chinese-new-year-supply-chain-planning-guide-2027"
+new_year,2027-02-06,"public holiday 5 to 13 February 2027: https://www.china-briefing.com/news/china-public-holiday-schedule-2027-official-calendar-working-days/"
+china_works_again,2027-02-25,"latest end of the closed time in the same guides, which differ from 14 to 25 February; ask each maker"
+china_note,"30 January to 25 February taken; the guides differ, ask each maker",as above
+trial_days,14,Papers/trials.csv: two people for two weeks
+goods_in_days,7,count and measure the first piece of each kind

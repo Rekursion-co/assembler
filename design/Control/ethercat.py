@@ -1,0 +1,513 @@
+"""The motor drives on one EtherCAT line, after the public standard CiA 402: cyclic synchronous position (mode 8), one new target every 4 ms.
+Two kinds: the step drive CL57E-4A for four motors (names D1-03.1 to D1-03.4) and the A6-EC servo (one motor, name without a point).
+The step drive follows its maker's manual (Xin Lichuan, OL57E-4A/CL57E-4A, https://en.xlichuan.com/product-xq/202.html): the objects of motor n lie 0x800 x n higher; two groups of process data each way with 12 entries at most;
+the home switch is input 1 and shows as bit 2 of 60FDh; pulses per turn, current and brake output have to be set, because their values from the factory do not fit.
+The manual contradicts itself about the pulses per turn from the factory (10000 or 4000) and names the brake as a use of the output only in the table of its PC program. So: to be confirmed on the first drive.
+The manual of the servo could not be read. To be confirmed on the first servo: that it takes the same process data and a 4 ms cycle, and works its brake output by itself.
+
+Step motors have an encoder that only counts, and a stop takes the 48 V away from the drives too. So the program remembers where each axis stood, takes that as its place when the power returns,
+and before the next job drives slowly over the home switch of the axis to correct it (runtime.py, reference). Each later pass over the switch is a free check that no step was lost.
+"""
+
+import csv, struct, math, pathlib, threading, time
+
+CYCLE = 0.004
+RX, TX = (
+    '<Hi',
+    '<HiHI',
+)  # for one motor. To the drive: control word, target. From it: status word, position, error, inputs
+BOOT = (
+    4.0  # s from power to the first try to set the line up, assumed. Drives that need longer are asked again every 2 s
+)
+AGAIN = 2.0
+MAP = {0x1600: (0x60400010, 0x607A0020), 0x1A00: (0x60410010, 0x60640020, 0x603F0010, 0x60FD0020)}
+ENTRIES = 12  # most entries in one group of process data
+HOME = 4  # bit 2 of 60FDh
+TURN = 4000  # counts of the encoder and pulses for one turn of a step motor
+AMP = {'CS-42': 2500, 'CS-42S': 2000, 'CS-42P': 1000, 'CS-57': 5000, 'CS-57S': 5000, 'CS-20H': 600}  # mA, src/drives.py
+BLIND = {'CS-20H'}  # no encoder: runs in open loop
+STEP_DRIVE = (
+    'CL57E-4A'  # what stands in the cabinets. 'EST60X2' (two motors) is the second source, see Papers/Step_drive.md
+)
+PLACES = {'CL57E-4A': 4, 'EST60X2': 2}  # motors on one step drive
+SLIP = 0.5  # mm or degrees: a home switch met further from its place than this means lost steps
+
+
+def layout(names, places=None):
+    """Names in the order of the line, one list for every drive. A step drive always has all its places, None where no motor is connected.
+    With the drive for two motors, places 1 and 2 of a group are one drive, 3 and 4 the next. A drive without any motor is not fitted.
+    """
+    places = places or PLACES[STEP_DRIVE]
+    G = {}
+    for n in sorted(names):
+        u, _, k = n.partition('.')
+        g = G.setdefault(u, [None] * (4 if k else 1))
+        g[int(k) - 1 if k else 0] = n
+    return [
+        g[i : i + places] for g in G.values() for i in range(0, len(g), places) if len(g) == 1 or any(g[i : i + places])
+    ]
+
+
+def listed():
+    """All drives of the factory by name, from the drive list."""
+    f = pathlib.Path(__file__).resolve().parents[1] / 'Electrical/drives.csv'
+    return {r['drive']: r for r in csv.DictReader(open(f, encoding='utf-8-sig', newline=''))}
+
+
+def step_cl57e(must, may, o, r):
+    """One motor of the first source, after the manual of Xin Lichuan."""
+    must(0x2301 + o, 0, 1 if r['motor'] in BLIND else 2, 2)  # open or closed loop
+    must(0x2302 + o, 0, TURN, 2)
+    must(0x2303 + o, 0, AMP[r['motor']], 2)
+    may(0x230D + o, 0, TURN // 2, 2)  # largest lag: half a turn
+    [must(0x2510 + i + o, 0, 1 if i == 0 else 0, 2) for i in range(4)]  # input 1 is the home switch, no other
+    must(0x2403 + o, 0, int(r['brake'] == 'yes'), 2)
+    if r['brake'] == 'yes':
+        may(0x2520 + o, 0, 4, 2)  # output 1 is the brake: code 4 stands only in the table of the PC program
+
+
+def step_est60x2(must, may, o, r):
+    """One motor of the second source, after the Rtelligent manual V2.02. The brake has its own terminal, which the drive works by itself."""
+    must(0x2011 + o, 0, 0 if r['motor'] in BLIND else 1, 2)  # open or closed loop
+    must(0x2057 + o, 0, 1, 2)  # take the pulses per turn from the next object, also in closed loop
+    must(0x2001 + o, 0, TURN, 2)
+    must(0x2000 + o, 0, AMP[r['motor']], 2)
+    may(0x2022 + o, 0, TURN // 2, 2)  # largest lag: half a turn
+    [must(0x2007 + o, i, 3 if i == 1 else 0, 2) for i in (1, 2, 3, 4)]  # input 1 is the home switch, no other
+
+
+STEP = {'CL57E-4A': step_cl57e, 'EST60X2': step_est60x2}
+
+
+def setup(must, may, unit, facts, make=None):
+    """Orders for one drive before it may run. must and may(index, sub, value, bytes): the second may be refused, it only makes things better.
+    unit: names of its motors. facts: rows of the drive list."""
+    n = len(unit)
+    for sm, pdo in ((0x1C12, 0x1600), (0x1C13, 0x1A00)):
+        must(sm, 0, 0, 1)
+        E = [v + 0x8000000 * k for k in range(n) for v in MAP[pdo]]
+        size = ENTRIES // len(MAP[pdo]) * len(MAP[pdo])  # whole motors only
+        if len(E) <= ENTRIES:
+            G = [E]
+        else:
+            half = -(-n // 2) * len(MAP[pdo])
+            G = [E[:half], E[half:]]
+        assert all(len(g) <= size for g in G)
+        for i, g in enumerate(G):
+            must(pdo + i, 0, 0, 1)
+            [must(pdo + i, k + 1, v, 4) for k, v in enumerate(g)]
+            must(pdo + i, 0, len(g), 1)
+            must(sm, i + 1, pdo + i, 2)
+        must(sm, 0, len(G), 1)
+    for k, name in enumerate(unit):
+        o = 0x800 * k
+        must(0x6060 + o, 0, 8, 1)
+        may(0x60C2 + o, 1, 4, 1)
+        may(0x60C2 + o, 2, -3, 1)  # cycle 4 ms, where the drive wants to be told
+        r = facts.get(name)
+        if n == 1:
+            may(0x6072, 0, 1000, 2)  # servo: largest torque in 0.1 % of rated
+            may(0x6065, 0, 20000, 4)
+        elif r:
+            STEP[make or STEP_DRIVE](must, may, o, r)
+
+
+def state(w):
+    for mask, v, n in (
+        (0x4F, 0x08, 'fault'),
+        (0x4F, 0x0F, 'fault'),
+        (0x4F, 0x40, 'off'),
+        (0x6F, 0x21, 'ready'),
+        (0x6F, 0x23, 'on'),
+        (0x6F, 0x27, 'enabled'),
+        (0x6F, 0x07, 'stopping'),
+    ):
+        if w & mask == v:
+            return n
+    return 'starting'
+
+
+class Drive:
+    def __init__(s, name):
+        s.name = name
+        s.want = False
+        s.status = 0
+        s.raw = 0
+        s.err = 0
+        s.torque = 0
+        s.home = 0
+        s.target = 0.0
+        s.plan = None
+        s.ok = False
+        s.end = 0.0
+        s.v = 0.0
+        s.clear = False
+        s.quiet = 0
+        s.off_at = 0.0
+        s.opened = False
+        s.shut = False
+        s.edge = None
+        s.per = 1.0
+        s.di = None
+        s.at = 0.0
+        s.sure = '.' not in name
+        s.met = None
+        s.back = (
+            False  # the way of the last order. Two readings in a row are often equal in a slow move and show no way
+        )
+        s.slip = 0.0
+        s.free = ''  # feed: belts and reels count from zero after each move. free: a roller, only the record knows its angle. whole: a spindle whose encoder knows the angle, but not the number of turns
+        s.turn = 1  # -1: the motor sits the other way round, set in site.json
+        s.cold = True  # edge: counts from home where its switch changes. at: last known place. sure: place confirmed since the power came back
+
+    def out(s, now):
+        st = state(s.status)
+        c = (
+            {'off': 6, 'ready': 7, 'on': 15, 'enabled': 15}.get(st, 0) if s.want else 6 if st == 'enabled' else 0
+        )  # a fault stays until somebody presses reset
+        if st == 'fault' and s.clear:
+            c = 0x80 if s.quiet % 8 < 4 else 0
+            s.quiet += 1  # the reset works on the rising edge
+        if st != 'enabled':
+            s.plan = None
+            s.target = float(s.raw)
+            s.v = 0.0  # no jump when it is switched on
+        elif s.plan:
+            k, a, z, t0, T = s.plan
+            s.back = z < a if k == 'go' else z < 0
+            u = min(max((now - t0) / T, 0.0), 1.0)
+            old = s.target
+            s.target = a + (z - a) * (10 * u**3 - 15 * u**4 + 6 * u**5) if k == 'go' else a + z * T * (u - u * u / 2)
+            s.v = (s.target - old) / CYCLE
+            if u >= 1.0:
+                s.plan = None
+                s.end = now
+                s.v = 0.0
+        return struct.pack(RX, c, s.turn * int(round(s.target)))
+
+    def whole(s):
+        """Keeps the angle and takes the number of turns from the record."""
+        s.home += 360 * s.per * round((s.raw - s.home - s.at) / (360 * s.per))
+
+    def into(s, b, now):
+        was, old = s.status, s.raw
+        s.status, raw, s.err, x = struct.unpack(TX, b)
+        s.raw = raw * s.turn
+        if not s.ok and s.edge is not None:
+            if s.cold:
+                s.home = s.raw - s.at
+                s.target = float(s.raw)
+                s.slip = 0.0  # power is back: the counter starts anew, the axis stands where it stood
+            s.sure = s.cold = False
+            s.di = None
+        if not s.ok and s.free and s.edge is None:
+            if s.free == 'feed':
+                s.home = s.raw
+            elif s.free == 'whole':
+                s.whole()
+            elif s.cold:
+                s.home = s.raw - s.at
+            s.cold = False
+            s.target = float(s.raw)
+        s.ok = True
+        on = bool(x & HOME)
+        s.at = s.raw - s.home
+        if s.di is not None and on != s.di and s.edge is not None:
+            met = (s.raw + old) / 2 - s.home
+            off = met - s.edge
+            if s.free == 'whole':  # the flag comes by at every turn, and its other end does not count
+                off = math.remainder(off, 360 * s.per)
+                met = s.edge + off
+            if s.free != 'whole' or on == (s.back == (s.edge > 0)):
+                s.met = met
+                if s.sure and abs(off) > SLIP * s.per + abs(s.raw - old):
+                    s.slip = off / s.per
+        s.di = on
+        if state(was) == 'enabled' != state(s.status):
+            s.off_at = now
+        if state(s.status) != 'fault':
+            s.clear = False
+
+
+class Chain:
+    """All drives. master.exchange(list of bytes) gives (list of bytes, working counter); a full round counts 3 for each drive. None instead of bytes: this drive did not take part.
+    names: the drives this program works with. line: every drive on the wire, when there are more; those that are not used get empty orders and stay off.
+    """
+
+    def __init__(s, master, names, line=None, turn=()):
+        s.master = master
+        master.quiet = lambda: not any(d.ok and state(d.status) == 'enabled' for d in s.d.values())
+        s.d = {n: Drive(n) for n in names}
+        [setattr(s.d[n], 'turn', -1) for n in turn if n in s.d]
+        s.units = [[n if n in s.d else None for n in u] for u in layout(line or names)]
+        assert {n for u in s.units for n in u if n} == set(s.d), 'a drive is not on the line'
+        s.bad = 0
+        s.power = True
+        s.back = 0.0
+        s.why = ''
+        s.blank = struct.pack(RX, 0, 0), struct.calcsize(TX)
+        s.now = 0.0
+        s.rounds = 0
+
+    def cycle(s, now):
+        s.now = now
+        if s.power and s.back:  # the drives have power again: wait until they answer, then set the line up anew
+            if now < s.back + BOOT:
+                return
+            try:
+                getattr(s.master, 'restart', lambda: None)()
+            except Exception as e:  # not all there yet: ask again until they are
+                s.why = str(e)
+                s.back = now - BOOT + AGAIN
+                return
+            s.back = 0.0
+            s.why = ''
+            return  # setting up took time: the next round starts with a fresh clock
+        R, wkc = s.master.exchange([b''.join(s.d[n].out(now) if n else s.blank[0] for n in u) for u in s.units])
+        s.rounds += 1
+        s.bad = 0 if wkc == 3 * len(s.units) else s.bad + 1
+        k = s.blank[1]
+        for u, r in zip(s.units, R):
+            for i, n in enumerate(u):
+                if not n:
+                    continue
+                d = s.d[n]
+                if r is not None:
+                    d.into(r[i * k : i * k + k], now)
+                elif s.bad >= 3 and d.ok:
+                    d.ok = False
+                    d.off_at = now + 0.2
+                    d.plan = None  # its own watchdog (0.1 s) switches it off and shuts the brake
+
+    def supply(s, on):
+        """Told by the safety input. The contactors take the power from all drives, the program does not count that as a fault of the drives."""
+        if on and not s.power:
+            s.back = s.now + 1e-9
+            for d in s.d.values():  # none counts as ready before the line is set up anew
+                d.ok = False
+                d.cold = True
+        if s.power and not on:
+            for d in s.d.values():
+                d.cold = True
+        s.power = on
+
+    def place(s, k, at, edge=None, per=1.0):
+        d = s.d[k]
+        d.at = at
+        d.edge = edge
+        d.per = per
+        d.home = d.raw - at if d.ok and (edge is not None or d.free == 'free') else d.home
+        if d.ok and edge is None and d.free == 'whole':
+            d.whole()
+        d.sure = edge is None
+
+    def shift(s, k, by):
+        d = s.d[k]
+        d.home += by
+        d.at -= by
+        d.sure = True
+        d.slip = 0.0
+
+    def met(s, k, new=False):
+        d = s.d[k]
+        if new:
+            d.met = None
+        return d.met
+
+    # --- what runtime.py asks for, positions in counts from home ---
+    def torque(s, k, on):
+        d = s.d[k]
+        d.shut &= on
+        d.opened &= on
+        new = on and not d.shut
+        d.want = new
+
+    def clear(s, k):
+        s.d[k].clear = state(s.d[k].status) == 'fault'
+
+    def enabled(s, k):
+        return s.d[k].ok and state(s.d[k].status) == 'enabled'
+
+    def brake(s, k, open_):
+        """The drive works its brake by itself: open once it holds, shut before it lets go. So 'shut the brake' means 'switch off'."""
+        d = s.d[k]
+        if open_:
+            d.opened = True
+        elif d.opened:
+            d.shut = True
+            d.want = False
+
+    def brake_set(s, k):
+        return not s.enabled(k) and s.now - s.d[k].off_at > 0.1
+
+    def move(s, k, z, sec, dist):
+        d = s.d[k]
+        d.plan = 'go', d.target, z + d.home, s.now, max(sec, 0.02)
+
+    def halt(s, k):
+        d = s.d[k]
+        if d.plan and d.plan[0] == 'go':
+            d.plan = 'stop', d.target, d.v, s.now, 0.15  # even braking within 0.15 s
+
+    def moving(s, k):
+        return bool(s.d[k].plan)
+
+    def position(s, k):
+        return s.d[k].raw - s.d[k].home
+
+    def demand(s, k):
+        return s.d[k].target - s.d[k].home
+
+    def error(s, k):
+        d = s.d[k]
+        return (
+            ''
+            if not s.power
+            else (
+                (f'waiting for the drives: {s.why}' if s.why else '')
+                if s.back
+                else (
+                    f'lost its place by {d.slip:.1f}'
+                    if d.slip
+                    else (
+                        ''
+                        if d.ok and state(d.status) != 'fault'
+                        else (
+                            f'fault {d.err:04X}h'
+                            if d.ok
+                            else 'lost from the bus. It comes back when all machines are stopped'
+                        )
+                    )
+                )
+            )
+        )
+
+
+class Soem:
+    """The real master: pysoem on Linux with a real-time kernel. units: every drive on the wire in its order.
+    Each drive has to carry its place on the line, 1 for the first, as its second address in its memory. SOEM's eepromtool writes it. So two swapped cables are found before anything moves.
+    """
+
+    def __init__(s, card, units, facts=None, numbered=True, read_back=False):
+        import pysoem as p
+
+        s.p = p
+        s.m = p.Master()
+        try:
+            s.m.always_release_gil = True  # the other threads go on while a round is on the wire
+        except AttributeError:
+            pass  # before pysoem 1.1.10
+        s.quiet = lambda: True
+        s.m.open(card)
+        s.units, s.facts, s.numbered = units, facts if facts is not None else listed(), numbered
+        s.read_back = read_back  # for the first test of a drive: costs some seconds at each start
+        s.notes = []
+        s.lost = set()
+        s.busy = None
+        s.t = 0.0
+        s.restart()
+
+    def _setup(s, i):
+        x = s.m.slaves[i]
+
+        sent = {}
+
+        def must(a, b, v, k):
+            z = int(v).to_bytes(k, 'little', signed=v < 0)
+            x.sdo_write(a, b, z)
+            sent[a, b] = z
+
+        def may(a, b, v, k):
+            try:
+                must(a, b, v, k)
+            except Exception as e:
+                s.notes.append(f'drive {i + 1} does not take {a:04X}h: {e}')
+
+        setup(must, may, s.units[i], s.facts)
+        if s.read_back:
+            odd = [f'{a:04X}h:{b:02d}' for (a, b), z in sent.items() if bytes(x.sdo_read(a, b))[: len(z)] != z]
+            if odd:
+                raise RuntimeError(f'drive {i + 1} did not keep ' + ', '.join(odd))
+
+    def restart(s):
+        """Sets the whole line up: at the start and each time the drives got their power back."""
+        p = s.p
+        if s.busy:
+            s.busy.join(5.0)
+        s.lost = set()
+        s.notes = []
+        s.m.state = p.INIT_STATE
+        s.m.write_state()
+        n = s.m.config_init()
+        s.n = n
+        if n != len(s.units):
+            raise RuntimeError(f'{max(n, 0)} drives answer, {len(s.units)} are on the line')
+        if s.numbered:
+            wrong = {}
+            for i, x in enumerate(s.m.slaves):
+                a = int.from_bytes(x.eeprom_read(4)[:2], 'little')
+                if a != i + 1:
+                    wrong[i + 1] = a
+            if wrong:
+                raise RuntimeError(
+                    'drives in the wrong place or without a number (place: number): '
+                    + ', '.join(f'{k}: {v}' for k, v in list(wrong.items())[:8])
+                )
+        for i, x in enumerate(s.m.slaves):
+            x.config_func = lambda pos, i=i: s._setup(i)
+        s.m.config_map()
+        s.m.config_dc()
+        [x.dc_sync(True, int(CYCLE * 1e9)) for x in s.m.slaves]
+        s.m.state_check(p.SAFEOP_STATE, 50000 * max(1, n))
+        s.m.state = p.OP_STATE
+        s.m.send_processdata()
+        s.m.receive_processdata(2000)
+        s.m.write_state()
+        for _ in range(200):  # the drives go into operation only while data flow
+            s.m.send_processdata()
+            s.m.receive_processdata(2000)
+            if s.m.state_check(p.OP_STATE, 20000) == p.OP_STATE:
+                return
+        s.m.read_state()
+        raise RuntimeError(
+            'not every drive went into operation: '
+            + ', '.join(str(i + 1) for i, x in enumerate(s.m.slaves) if x.state != p.OP_STATE)
+        )
+
+    def exchange(s, B):
+        for x, b in zip(s.m.slaves, B):
+            x.output = b
+        s.m.send_processdata()
+        w = s.m.receive_processdata(2000)
+        if w <= 0:
+            return [None] * len(B), 0
+        if w == 3 * len(B):
+            s.lost = set()
+        else:  # the bytes of a drive that did not take part are old ones: find out which
+            s.m.read_state()
+            s.lost = {i for i, x in enumerate(s.m.slaves) if x.state != s.p.OP_STATE}
+            if s.lost and not (s.busy and s.busy.is_alive()) and time.monotonic() - s.t > 1.0:
+                s.t = time.monotonic()
+                s.busy = threading.Thread(target=s._fetch, args=(sorted(s.lost),), daemon=True)
+                s.busy.start()
+        return [None if i in s.lost else bytes(x.input) for i, x in enumerate(s.m.slaves)], w
+
+    def _fetch(s, L):
+        """Brings drives back that fell out of operation. A drive that has lost its set-up comes back only when all machines are switched off. Whether they may move is decided by the program: their fault stays until a person resets it."""
+        p = s.p
+        for i in L:
+            x = s.m.slaves[i]
+            try:
+                if x.state == p.SAFEOP_STATE + p.STATE_ERROR:
+                    x.state = p.SAFEOP_STATE + p.STATE_ACK
+                    x.write_state()
+                elif x.state == p.SAFEOP_STATE:
+                    x.state = p.OP_STATE
+                    x.write_state()
+                elif x.state == p.NONE_STATE:
+                    x.is_lost = not x.recover(500)
+                elif s.quiet():  # this holds up the whole program for a moment, so only while no motor is under power
+                    x.reconfig(500)
+            except Exception as e:
+                s.notes.append(f'drive {i + 1} does not come back: {e}')
+                del s.notes[:-50]

@@ -1,0 +1,77 @@
+joint,head_item,head_part,thread_item,thread_part,x,y,z,axis,driver_side,M,L,head_dia,style,slides
+E-Metrology-B001-1,025,B001,001,1,882.25,2119.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,882.25,2204.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,882.25,2290.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,882.25,2375.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,882.25,2461.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,882.25,2546.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,960.75,2119.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,960.75,2204.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,960.75,2290.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,960.75,2375.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,960.75,2461.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,960.75,2546.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1039.25,2119.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1039.25,2204.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1039.25,2290.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1039.25,2375.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1039.25,2461.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1039.25,2546.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1117.75,2119.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1117.75,2204.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1117.75,2290.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1117.75,2375.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1117.75,2461.25,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-1,025,B001,001,1,1117.75,2546.75,450.0,z,-1,5,16,8.5,counterbore,
+E-Metrology-B001-B002,026,B002,025,B001,980.0,1978.0,576.0,z,1,4,20,7.0,counterbore,
+E-Metrology-B001-B002,026,B002,025,B001,980.0,1998.0,576.0,z,1,4,20,7.0,counterbore,
+E-Metrology-B001-B002,026,B002,025,B001,1020.0,1978.0,576.0,z,1,4,20,7.0,counterbore,
+E-Metrology-B001-B002,026,B002,025,B001,1020.0,1998.0,576.0,z,1,4,20,7.0,counterbore,
+E-Metrology-E010,024,4,001,2,905.0,2140.0,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-E010,024,4,001,2,905.0,2156.4,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-E010,024,4,001,2,905.0,2172.8,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-E010,024,4,001,2,905.0,2189.2,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-E010,024,4,001,2,905.0,2205.6,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-E010,024,4,001,2,905.0,2222.0,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-L3-4,024,4,001,3,1095.0,2140.0,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-L3-4,024,4,001,3,1095.0,2156.4,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-L3-4,024,4,001,3,1095.0,2172.8,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-L3-4,024,4,001,3,1095.0,2189.2,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-L3-4,024,4,001,3,1095.0,2205.6,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-L3-4,024,4,001,3,1095.0,2222.0,840.0,z,1,4,10,7.0,vendor flange,5
+E-Metrology-E012,024,5,023,6,933.0,2323.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,933.0,2374.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,933.0,2425.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,1000.0,2323.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,1000.0,2374.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,1000.0,2425.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,1067.0,2323.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,1067.0,2374.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E012,024,5,023,6,1067.0,2425.0,800.0,z,1,4,10,7.0,vendor flange,4
+E-Metrology-E020,022,13,016,14,930.0,2134.0,725.0,y,-1,4,16,7.0,counterbore,
+E-Metrology-E020,022,13,016,14,930.0,2134.0,737.0,y,-1,4,16,7.0,counterbore,
+E-Metrology-E021,022,13,018,17,1070.0,2134.0,725.0,y,-1,4,16,7.0,counterbore,
+E-Metrology-E021,022,13,018,17,1070.0,2134.0,737.0,y,-1,4,16,7.0,counterbore,
+E-Metrology-E003,004,24,003,23,973.181,1974.59,614.0,z,1,4,10,7.0,countersunk,
+E-Metrology-E003,004,24,003,23,973.181,2001.41,614.0,z,1,4,10,7.0,countersunk,
+E-Metrology-E003,004,24,003,23,1026.82,1974.59,614.0,z,1,4,10,7.0,countersunk,
+E-Metrology-E003,004,24,003,23,1026.82,2001.41,614.0,z,1,4,10,7.0,countersunk,
+E-Metrology-E004,005,25,004,24,973.181,1961.18,632.0,z,1,4,10,7.0,vendor flange,
+E-Metrology-E004,005,25,004,24,1026.82,2014.82,632.0,z,1,4,10,7.0,vendor flange,
+E-Metrology-E005,006,26,005,25,995.265,1983.265,638.0,z,1,3,6,5.5,counterbore,
+E-Metrology-E005,006,26,005,25,1004.735,1992.735,638.0,z,1,3,6,5.5,counterbore,
+E-Metrology-E006,007,27,006,26,1000.0,1988.0,656.0,z,1,4,8,7.0,vendor flange,
+E-Metrology-E024,017,18,018,17,1063.75,2187.75,660.0,z,-1,3,16,5.5,counterbore,
+E-Metrology-E024,017,18,018,17,1076.25,2198.25,660.0,z,-1,3,16,5.5,counterbore,
+E-Metrology-E026,008,16,016,15,930.0,2193.0,647.0,z,-1,4,10,7.0,vendor flange,
+E-Metrology-E027,009,19,017,18,1070.0,2193.0,647.0,z,-1,4,10,7.0,vendor flange,
+E-Metrology-E007,010,28,007,27,988.737,1976.737,662.0,z,1,4,10,7.0,countersunk,
+E-Metrology-E007,010,28,007,27,1011.263,1999.263,662.0,z,1,4,10,7.0,countersunk,
+E-Metrology-L22-B002,002,22,026,B002,980.0,1968.0,600.0,z,1,4,10,7.0,vendor flange,
+E-Metrology-L22-B002,002,22,026,B002,1020.0,2008.0,600.0,z,1,4,10,7.0,vendor flange,
+E-Metrology-K01-13,022,13,027,K01,947.25,2134.0,746.0,y,-1,4,16,7.0,counterbore,
+E-Metrology-K01-13,022,13,027,K01,967.25,2134.0,746.0,y,-1,4,16,7.0,counterbore,
+E-Metrology-K01-6,027,K01,023,6,957.25,2154.0,738.0,z,-1,4,20,7.0,counterbore,
+E-Metrology-K02-13,028,K02,022,13,1032.75,2162.0,746.0,y,1,4,16,7.0,counterbore,
+E-Metrology-K02-13,028,K02,022,13,1052.75,2162.0,746.0,y,1,4,16,7.0,counterbore,
+E-Metrology-K02-6,028,K02,023,6,1042.75,2154.0,738.0,z,-1,4,20,7.0,counterbore,

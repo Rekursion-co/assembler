@@ -1,0 +1,1333 @@
+{
+ "key": "S-Reference-witness",
+ "parts": [
+  [
+   "Bed",
+   "box",
+   -240,
+   -130,
+   0,
+   480,
+   260,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Linear motor track",
+   "box",
+   -190,
+   -18,
+   12,
+   380,
+   36,
+   18,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Encoder scale",
+   "box",
+   -190,
+   70,
+   12,
+   380,
+   10,
+   18,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Rail-50",
+   "box",
+   -190,
+   -50,
+   12,
+   380,
+   16,
+   20,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Runner-92_-50",
+   "box",
+   -92,
+   -50,
+   32,
+   30,
+   16,
+   14,
+   "bought",
+   "index"
+  ],
+  [
+   "Runner62_-50",
+   "box",
+   62,
+   -50,
+   32,
+   30,
+   16,
+   14,
+   "bought",
+   "index"
+  ],
+  [
+   "Rail34",
+   "box",
+   -190,
+   34,
+   12,
+   380,
+   16,
+   20,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Runner-92_34",
+   "box",
+   -92,
+   34,
+   32,
+   30,
+   16,
+   14,
+   "bought",
+   "index"
+  ],
+  [
+   "Runner62_34",
+   "box",
+   62,
+   34,
+   32,
+   30,
+   16,
+   14,
+   "bought",
+   "index"
+  ],
+  [
+   "Readhead",
+   "box",
+   -10,
+   70,
+   31,
+   20,
+   10,
+   15,
+   "bought",
+   "index"
+  ],
+  [
+   "Forcer",
+   "box",
+   -40,
+   -18,
+   31,
+   80,
+   36,
+   15,
+   "bought",
+   "index"
+  ],
+  [
+   "Saddle",
+   "box",
+   -120,
+   -80,
+   46,
+   240,
+   160,
+   10,
+   "aluminium",
+   "index"
+  ],
+  [
+   "Balance-100",
+   "box",
+   -110,
+   -55,
+   56,
+   20,
+   20,
+   20,
+   "bought",
+   "index"
+  ],
+  [
+   "Balance100",
+   "box",
+   90,
+   -55,
+   56,
+   20,
+   20,
+   20,
+   "bought",
+   "index"
+  ],
+  [
+   "Balance0",
+   "box",
+   -10,
+   45,
+   56,
+   20,
+   20,
+   20,
+   "bought",
+   "index"
+  ],
+  [
+   "Master pallet",
+   "box",
+   -120,
+   -70,
+   76,
+   240,
+   140,
+   12,
+   "aluminium",
+   "index"
+  ],
+  [
+   "Step20",
+   "box",
+   -75,
+   -20,
+   88,
+   30,
+   40,
+   20,
+   "steel",
+   "index"
+  ],
+  [
+   "Step40",
+   "box",
+   -15,
+   -20,
+   88,
+   30,
+   40,
+   40,
+   "steel",
+   "index"
+  ],
+  [
+   "Check mass",
+   "z",
+   40,
+   -20,
+   88,
+   40,
+   40,
+   50.68,
+   "steel",
+   "index"
+  ],
+  [
+   "Post-125",
+   "box",
+   -25,
+   -125,
+   12,
+   50,
+   30,
+   238,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post95",
+   "box",
+   -25,
+   95,
+   12,
+   50,
+   30,
+   238,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Bridge",
+   "box",
+   -25,
+   -125,
+   250,
+   50,
+   250,
+   20,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Optical comparator",
+   "box",
+   -15,
+   -15,
+   205,
+   30,
+   30,
+   45,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Objective",
+   "z",
+   -10,
+   -10,
+   195,
+   20,
+   20,
+   10,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Climate recorder",
+   "box",
+   25,
+   95,
+   160,
+   36,
+   26,
+   60,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Vibration pickup",
+   "box",
+   -25,
+   80,
+   12,
+   25,
+   15,
+   16,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Screen-130",
+   "box",
+   -210,
+   -130,
+   12,
+   420,
+   4,
+   258,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Screen126",
+   "box",
+   -210,
+   126,
+   12,
+   420,
+   4,
+   258,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Dust lid",
+   "box",
+   -210,
+   -130,
+   270,
+   420,
+   260,
+   4,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Side-210",
+   "box",
+   -210,
+   -126,
+   12,
+   4,
+   252,
+   258,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Side206",
+   "box",
+   206,
+   -126,
+   12,
+   4,
+   252,
+   258,
+   "glass",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Independent set A17 / revisions 3 and 4",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 2,
+    "RH": 44,
+    "temp_C": 20.1,
+    "esd": "clear"
+   },
+   {
+    "event": "Check net load and support moment",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4,
+    "g": 500.0,
+    "x": 60.0,
+    "y": 0.0
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 6
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 8
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 9,
+    "gap": 87
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 10
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 12
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 13,
+    "gap": 66.999
+   },
+   {
+    "event": "Journal pending W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 14,
+    "margin_um": 5.394448724531236
+   },
+   {
+    "event": "Commit W42 once",
+    "state": "PASS",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 15,
+    "commits": 1
+   }
+  ],
+  "parent": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / parent",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "supply": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / supply",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "mill": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / mill",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "wind": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / wind",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "bias": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Independent set A17 / revisions 3 and 4",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 2,
+    "RH": 44,
+    "temp_C": 20.1,
+    "esd": "clear"
+   },
+   {
+    "event": "Check net load and support moment",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4,
+    "g": 500.0,
+    "x": 60.0,
+    "y": 0.0
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 6
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 8
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 9,
+    "gap": 87
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 10
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 12
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 13,
+    "gap": 66.98
+   },
+   {
+    "event": "Journal pending W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 14,
+    "margin_um": -13.60555127546001
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / bias",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 15,
+    "commits": 0
+   }
+  ],
+  "power": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Independent set A17 / revisions 3 and 4",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 2,
+    "RH": 44,
+    "temp_C": 20.1,
+    "esd": "clear"
+   },
+   {
+    "event": "Check net load and support moment",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4,
+    "g": 500.0,
+    "x": 60.0,
+    "y": 0.0
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 6
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 8
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 9,
+    "gap": 87
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 10
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 12
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 13,
+    "gap": 66.999
+   },
+   {
+    "event": "Journal pending W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 14,
+    "margin_um": 5.394448724531236
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / power",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 15,
+    "commits": 0
+   }
+  ],
+  "stale": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / stale",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "self": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / self",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "humidity": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / humidity",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "esd": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / esd",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "tare": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Independent set A17 / revisions 3 and 4",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 2,
+    "RH": 44,
+    "temp_C": 20.1,
+    "esd": "clear"
+   },
+   {
+    "event": "Check net load and support moment",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4,
+    "g": 520.0,
+    "x": 53.84615384615385,
+    "y": -1.7307692307692335
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / tare",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4,
+    "commits": 0
+   }
+  ],
+  "wear": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / wear",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 1,
+    "commits": 0
+   }
+  ],
+  "replay": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Independent set A17 / revisions 3 and 4",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 2,
+    "RH": 44,
+    "temp_C": 20.1,
+    "esd": "clear"
+   },
+   {
+    "event": "Check net load and support moment",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4,
+    "g": 500.0,
+    "x": 60.0,
+    "y": 0.0
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 6
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 8
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seconds": 9,
+    "gap": 87
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 10
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 12
+   },
+   {
+    "event": "Read optical gap",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 13,
+    "gap": 66.999
+   },
+   {
+    "event": "Journal pending W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 14,
+    "margin_um": 5.394448724531236
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / replay",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 15,
+    "commits": 0
+   }
+  ],
+  "encoder": [
+   {
+    "event": "Reserve exclusive quiet interval W42",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 0
+   },
+   {
+    "event": "Independent set A17 / revisions 3 and 4",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 2,
+    "RH": 44,
+    "temp_C": 20.1,
+    "esd": "clear"
+   },
+   {
+    "event": "Check net load and support moment",
+    "state": "RUN",
+    "move": {
+     "index": [
+      0,
+      0,
+      0
+     ]
+    },
+    "seconds": 4,
+    "g": 500.0,
+    "x": 60.0,
+    "y": 0.0
+   },
+   {
+    "event": "Index and settle",
+    "state": "RUN",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 6
+   },
+   {
+    "event": "Freeze W42 and quarantine all after W41 / encoder",
+    "state": "HOLD",
+    "move": {
+     "index": [
+      30,
+      0,
+      0
+     ]
+    },
+    "seconds": 6,
+    "commits": 0
+   }
+  ]
+ },
+ "poses": [
+  [
+   5425,
+   2510,
+   1420,
+   0
+  ]
+ ],
+ "extra": []
+}

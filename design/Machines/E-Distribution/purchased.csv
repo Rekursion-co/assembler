@@ -1,0 +1,26 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,Disconnect A,switch,"sensor or switch, 24 V PNP, three wires",50x70x65,110.0,CA2-B0-34-650-322-C,Carling Technologies (Littelfuse),Omron D2MQ-1,inside the space,"The version with a built-in contact takes 6 weeks, so a small switch on the handle reports the position. Its size comes from a search result, so check it against the maker's drawing first"
+003,Disconnect B,switch,"sensor or switch, 24 V PNP, three wires",50x70x65,110.0,CA2-B0-34-650-322-C,Carling Technologies (Littelfuse),Omron D2MQ-1,inside the space,"The version with a built-in contact takes 6 weeks, so a small switch on the handle reports the position. Its size comes from a search result, so check it against the maker's drawing first"
+004,Matrix meter,relays32,each wire goes to a pair of relay contacts on the rail,130x110x70,113.4,Modbus RTU Relay 16CH x2,Waveshare,,in the cabinet or on the pipe,32 relay contacts connect any two of the 16 probes to a 100 mA source and an analogue input on the machine's own rail
+005,Panel,loose tool or test piece,no wiring,180x80x7,10.0,WORK PIECE,,,work piece,
+027,Spring 0,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+028,Spring 2,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+029,Spring 1,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+030,Spring 3,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+031,Spring 4,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+032,Spring 6,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+033,Spring 5,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+034,Spring 7,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+035,Spring 8,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+036,Spring 10,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+037,Spring 9,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+038,Spring 11,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+039,Spring 12,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+040,Spring 14,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+041,Spring 13,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+042,Spring 15,mechanical,no wiring,4x4x15,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"A dry continuity test needs milliamps, not 10 A"
+044,Braked guided ram,axis E-Distribution/Z2,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",64x40x126,110.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+045,Servo guide -135,axis E-Distribution/Y1,"CS-42, ball screw 5 mm lead",30x490x30,170.1,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+046,Servo guide 105,axis E-Distribution/Y1,"CS-42, ball screw 5 mm lead",30x490x30,112.5,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+047,Code reader,camera_lamp,"camera on its USB or ribbon cable, with its own small lamp",25x30x46,10.0,IMX335-USB,Waveshare,made here LED-BAR-28,"beside the item, looks from 28 mm",The same camera and lamp read the printed code. Looks at Die; slotted holes give 8 mm of adjustment
+048,Seat laser,analog,"transmitter, 4 to 20 mA",25x30x46,10.0,HG-C1100-P,Panasonic,,"beside the item, looks from 85 mm","Works at 65 to 135 mm. Body size as published for the 30 and 50 mm versions, confirm. Looks at Die; slotted holes give 8 mm of adjustment"

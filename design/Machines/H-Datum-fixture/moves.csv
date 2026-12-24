@@ -1,0 +1,101 @@
+sequence,step,axis,start,target,seconds
+nominal,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+nominal,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+nominal,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+nominal,4,H-Datum-fixture/Z2,16.0,60.0,0.713
+nominal,5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+nominal,6,H-Datum-fixture/Z2,60.0,0.0,0.833
+nominal,7,H-Datum-fixture/Z2,0.0,8.0,0.304
+nominal,10,H-Datum-fixture/Z2,8.0,0.0,0.304
+nominal,11,H-Datum-fixture/Z2,0.0,60.0,0.833
+nominal,12,H-Datum-fixture/Z2,60.0,0.0,0.833
+nominal,13,H-Datum-fixture/Z2,0.0,8.0,0.304
+nominal,16,H-Datum-fixture/Z2,8.0,0.0,0.304
+nominal,17,H-Datum-fixture/Z2,0.0,60.0,0.833
+nominal,18,H-Datum-fixture/Z2,60.0,0.0,0.833
+nominal,19,H-Datum-fixture/Z2,0.0,8.0,0.304
+nominal,22,H-Datum-fixture/Z2,8.0,0.0,0.304
+nominal,23,H-Datum-fixture/Z2,0.0,60.0,0.833
+nominal,24,H-Datum-fixture/Y1,0.0,-435.0,2.241
+nominal,25,H-Datum-fixture/Z2,60.0,16.0,0.713
+nominal,26,H-Datum-fixture/Z2,16.0,60.0,0.713
+nominal,27,H-Datum-fixture/Y1,-435.0,0.0,2.241
+nominal (way back),28,H-Datum-fixture/Z2,60.0,0.0,0.833
+parent,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+parent (way back),2,H-Datum-fixture/Z2,60.0,0.0,0.833
+supply,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+supply (way back),2,H-Datum-fixture/Z2,60.0,0.0,0.833
+chip,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+chip,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+chip,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+chip,4,H-Datum-fixture/Z2,16.0,60.0,0.713
+chip,5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+chip,6,H-Datum-fixture/Z2,60.0,0.0,0.833
+chip,7,H-Datum-fixture/Z2,0.0,8.0,0.304
+chip (way back),8,H-Datum-fixture/Z2,8.0,0.0,0.304
+drift,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+drift,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+drift,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+drift,4,H-Datum-fixture/Z2,16.0,60.0,0.713
+drift,5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+drift,6,H-Datum-fixture/Z2,60.0,0.0,0.833
+drift,7,H-Datum-fixture/Z2,0.0,8.0,0.304
+drift (way back),8,H-Datum-fixture/Z2,8.0,0.0,0.304
+expired,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+expired (way back),2,H-Datum-fixture/Z2,60.0,0.0,0.833
+reversed,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+reversed (way back),2,H-Datum-fixture/Z2,60.0,0.0,0.833
+offaxis,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+offaxis (way back),2,H-Datum-fixture/Z2,60.0,0.0,0.833
+uncertain,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+uncertain,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+uncertain,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+uncertain,4,H-Datum-fixture/Z2,16.0,60.0,0.713
+uncertain,5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+uncertain,6,H-Datum-fixture/Z2,60.0,0.0,0.833
+uncertain,7,H-Datum-fixture/Z2,0.0,8.0,0.304
+uncertain (way back),8,H-Datum-fixture/Z2,8.0,0.0,0.304
+unknown,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+unknown (way back),2,H-Datum-fixture/Z2,60.0,0.0,0.833
+overweight,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+overweight,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+overweight,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+overweight,4,H-Datum-fixture/Z2,16.0,60.0,0.713
+overweight,5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+overweight,6,H-Datum-fixture/Z2,60.0,0.0,0.833
+overweight,7,H-Datum-fixture/Z2,0.0,8.0,0.304
+overweight (way back),8,H-Datum-fixture/Z2,8.0,0.0,0.304
+eccentric,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+eccentric,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+eccentric,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+eccentric,4,H-Datum-fixture/Z2,16.0,60.0,0.713
+eccentric,5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+eccentric,6,H-Datum-fixture/Z2,60.0,0.0,0.833
+eccentric,7,H-Datum-fixture/Z2,0.0,8.0,0.304
+eccentric (way back),8,H-Datum-fixture/Z2,8.0,0.0,0.304
+vacuum,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+vacuum,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+vacuum,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+vacuum (way back),4,H-Datum-fixture/Z2,16.0,60.0,0.713
+vacuum (way back),5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+vacuum (way back),6,H-Datum-fixture/Z2,60.0,0.0,0.833
+power,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+power,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+power,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+power (way back),4,H-Datum-fixture/Z2,16.0,60.0,0.713
+power (way back),5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+power (way back),6,H-Datum-fixture/Z2,60.0,0.0,0.833
+duplicate,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+duplicate (way back),2,H-Datum-fixture/Z2,60.0,0.0,0.833
+spread,1,H-Datum-fixture/Z2,0.0,60.0,0.833
+spread,2,H-Datum-fixture/Y1,0.0,-435.0,2.241
+spread,3,H-Datum-fixture/Z2,60.0,16.0,0.713
+spread,4,H-Datum-fixture/Z2,16.0,60.0,0.713
+spread,5,H-Datum-fixture/Y1,-435.0,0.0,2.241
+spread,6,H-Datum-fixture/Z2,60.0,0.0,0.833
+spread,7,H-Datum-fixture/Z2,0.0,8.0,0.304
+spread,10,H-Datum-fixture/Z2,8.0,0.0,0.304
+spread,11,H-Datum-fixture/Z2,0.0,60.0,0.833
+spread,12,H-Datum-fixture/Z2,60.0,0.0,0.833
+spread,13,H-Datum-fixture/Z2,0.0,8.0,0.304
+spread (way back),14,H-Datum-fixture/Z2,8.0,0.0,0.304

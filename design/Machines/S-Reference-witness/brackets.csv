@@ -1,0 +1,37 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,J482,Step40,2 x M5x16,4.8,from the left (towards +x),"(985.0, 2253.5, 568.0) (985.0, 2253.5, 583.0)",
+2,screw on,J483,fixed block of Linear motor track,2 x M5x20,4.8,from the front (towards +y),"(952.5, 2189.0, 581.5) (956.5, 2189.0, 601.5)",
+3,screws of the machine parts,Post95,Bridge,,,,,see joints.csv and screws.csv
+4,screws of the machine parts,Post-125,Bridge,,,,,see joints.csv and screws.csv
+5,screws of the machine parts,Optical comparator,Bridge,,,,,see joints.csv and screws.csv
+6,screws of the machine parts,Vibration pickup,Post95,,,,,see joints.csv and screws.csv
+7,screw on,Forcer with J481,carriage of Linear motor track,2 x M3x12,1.0,from above,"(965.0, 2226.5, 490.0) (975.0, 2226.5, 490.0)",threads of the bought part
+8,screw on,J482,nut of Linear motor track,2 x M4x16,2.4,from the back (towards -y),"(971.0, 2220.0, 580.0) (973.0, 2220.0, 599.0)",
+9,screw on,rail of Linear motor track,Bed,4 x M5x16,4.8,from above,"(956.05, 2213.5, 472.0) (1043.05, 2224.5, 472.0) (956.05, 2224.5, 472.0) (1043.05, 2213.5, 472.0)",
+10,screw on,J483,Post-125,4 x M4x12,2.4,from the left (towards +x),"(975.0, 2125.0, 571.5) (975.0, 2141.0, 611.5) (975.0, 2141.0, 571.5) (975.0, 2125.0, 611.5)",
+11,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+12,screws of the machine parts,Balance0,Master pallet,,,,,see joints.csv and screws.csv
+13,screws of the machine parts,Balance100,Master pallet,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Master pallet,Check mass,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,Master pallet,Step40,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Master pallet,Step20,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Bridge,Dust lid,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Climate recorder,Post95,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Forcer,Saddle,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Readhead,Saddle,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Screen-130,Corner block Screen-130 Bed 1,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Bed,Corner block Screen-130 Bed 1,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Screen-130,Corner block Screen-130 Bed 2,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Bed,Corner block Screen-130 Bed 2,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Screen126,Corner block Screen126 Bed 1,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,Bed,Corner block Screen126 Bed 1,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,Screen126,Corner block Screen126 Bed 2,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,Bed,Corner block Screen126 Bed 2,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,Side-210,Corner block Side-210 Bed 1,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,Bed,Corner block Side-210 Bed 1,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,Side-210,Corner block Side-210 Bed 2,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,Bed,Corner block Side-210 Bed 2,,,,,see joints.csv and screws.csv
+33,screws of the machine parts,Side206,Corner block Side206 Bed 1,,,,,see joints.csv and screws.csv
+34,screws of the machine parts,Bed,Corner block Side206 Bed 1,,,,,see joints.csv and screws.csv
+35,screws of the machine parts,Side206,Corner block Side206 Bed 2,,,,,see joints.csv and screws.csv
+36,screws of the machine parts,Bed,Corner block Side206 Bed 2,,,,,see joints.csv and screws.csv

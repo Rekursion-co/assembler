@@ -1,0 +1,4053 @@
+{
+ "key": "L-Recovery-bench",
+ "parts": [
+  [
+   "Deck",
+   "box",
+   -345,
+   -300,
+   0,
+   690,
+   600,
+   8,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post-1",
+   "box",
+   -325,
+   185,
+   8,
+   30,
+   70,
+   369,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post1",
+   "box",
+   295,
+   185,
+   8,
+   30,
+   70,
+   369,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "X belt axis",
+   "box",
+   -325,
+   182,
+   377,
+   650,
+   80,
+   40,
+   "bought",
+   "fixed"
+  ],
+  [
+   "X saddle",
+   "box",
+   -55,
+   184,
+   352,
+   110,
+   76,
+   25,
+   "steel",
+   "X"
+  ],
+  [
+   "Y guided belt",
+   "box",
+   -38,
+   -305,
+   316,
+   76,
+   600,
+   36,
+   "bought",
+   "X"
+  ],
+  [
+   "Y saddle",
+   "box",
+   -35,
+   182,
+   296,
+   70,
+   76,
+   20,
+   "steel",
+   "Y"
+  ],
+  [
+   "Reach",
+   "box",
+   -28,
+   10,
+   276,
+   56,
+   244,
+   20,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "Drive bridge",
+   "box",
+   28,
+   10,
+   276,
+   72,
+   12,
+   20,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "Braked rack drive",
+   "box",
+   66,
+   22,
+   210,
+   34,
+   55,
+   86,
+   "bought",
+   "Y"
+  ],
+  [
+   "Vertical rack",
+   "box",
+   46,
+   28,
+   197,
+   20,
+   44,
+   130,
+   "steel",
+   "Z"
+  ],
+  [
+   "Head bracket",
+   "box",
+   -24,
+   26,
+   197,
+   90,
+   48,
+   12,
+   "aluminium",
+   "Z"
+  ],
+  [
+   "Latching magnet",
+   "box",
+   -24,
+   26,
+   190,
+   48,
+   48,
+   7,
+   "bought",
+   "Z"
+  ],
+  [
+   "Flux sensor",
+   "box",
+   24,
+   42,
+   190,
+   8,
+   16,
+   7,
+   "bought",
+   "Z"
+  ],
+  [
+   "Sealed vial",
+   "z",
+   -36,
+   14,
+   116,
+   72,
+   72,
+   70,
+   "acetal",
+   "work"
+  ],
+  [
+   "Armature",
+   "z",
+   -34,
+   16,
+   186,
+   68,
+   68,
+   4,
+   "steel",
+   "work"
+  ],
+  [
+   "Grade scale",
+   "box",
+   -52,
+   -2,
+   8,
+   104,
+   104,
+   100,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Grade liner",
+   "box",
+   -60,
+   -10,
+   108,
+   120,
+   120,
+   8,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Grade cheek-1",
+   "box",
+   -48,
+   0,
+   116,
+   8,
+   100,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Grade end-1",
+   "box",
+   -40,
+   2,
+   116,
+   80,
+   8,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Grade cheek1",
+   "box",
+   40,
+   0,
+   116,
+   8,
+   100,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Grade end1",
+   "box",
+   -40,
+   90,
+   116,
+   80,
+   8,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Grade keyed RFID",
+   "box",
+   -5.0,
+   100,
+   116,
+   10,
+   10,
+   8,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Reuse scale",
+   "box",
+   -242,
+   -2,
+   8,
+   104,
+   104,
+   100,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Reuse liner",
+   "box",
+   -250,
+   -10,
+   108,
+   120,
+   120,
+   8,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Reuse cheek-1",
+   "box",
+   -238,
+   0,
+   116,
+   8,
+   100,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Reuse end-1",
+   "box",
+   -230,
+   2,
+   116,
+   80,
+   8,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Reuse cheek1",
+   "box",
+   -150,
+   0,
+   116,
+   8,
+   100,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Reuse end1",
+   "box",
+   -230,
+   90,
+   116,
+   80,
+   8,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Reuse keyed RFID",
+   "box",
+   -214.0,
+   100,
+   116,
+   10,
+   10,
+   8,
+   "bought",
+   "fixed"
+  ],
+  [
+   "6061 scale",
+   "box",
+   138,
+   -2,
+   8,
+   104,
+   104,
+   100,
+   "bought",
+   "fixed"
+  ],
+  [
+   "6061 liner",
+   "box",
+   130,
+   -10,
+   108,
+   120,
+   120,
+   8,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "6061 cheek-1",
+   "box",
+   142,
+   0,
+   116,
+   8,
+   100,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "6061 end-1",
+   "box",
+   150,
+   2,
+   116,
+   80,
+   8,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "6061 cheek1",
+   "box",
+   230,
+   0,
+   116,
+   8,
+   100,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "6061 end1",
+   "box",
+   150,
+   90,
+   116,
+   80,
+   8,
+   14,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "6061 keyed RFID",
+   "box",
+   204.0,
+   100,
+   116,
+   10,
+   10,
+   8,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Code and witness camera",
+   "box",
+   -22,
+   144,
+   8,
+   44,
+   30,
+   165,
+   "bought",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Verify liner and relatch",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Index",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      62
+     ],
+     "work": [
+      -190,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Support at destination",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      0
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Unlatch once",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      62
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Commit reuse",
+    "state": "PASS",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    },
+    "received_g": 500
+   }
+  ],
+  "parent": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Isolate sealed vial on scale",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "Reservation inhibited",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   }
+  ],
+  "mixed": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Isolate sealed vial on scale",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "residue": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Isolate sealed vial on scale",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "wear": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.08
+   },
+   {
+    "event": "Isolate sealed vial on scale",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "reference": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Isolate sealed vial on scale",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "negative": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 508,
+    "loss_g": -3,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Isolate sealed vial on scale",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "power": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Verify liner and relatch",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Index",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      62
+     ],
+     "work": [
+      -190,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Support at destination",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      0
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch retained pending reconciliation",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      0
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "blocked": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "Reservation inhibited",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   }
+  ],
+  "stale": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "Reservation inhibited",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   }
+  ],
+  "seat": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Retain forks",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "Reservation inhibited",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   }
+  ],
+  "balance": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Verify liner and relatch",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Index",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      62
+     ],
+     "work": [
+      -190,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Support at destination",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      0
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Unlatch once",
+    "state": "RUN",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      62
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Freeze bin",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      -190,
+      0,
+      0
+     ],
+     "Y": [
+      -190,
+      0,
+      0
+     ],
+     "Z": [
+      -190,
+      0,
+      62
+     ],
+     "work": [
+      -190,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "unknown": [
+   {
+    "event": "Reserve F240 R17 and both keyed pockets",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      12
+     ]
+    }
+   },
+   {
+    "event": "N02 lower on forks",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Bolt proved and forks clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reach",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Latch and prove flux",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      0
+     ],
+     "work": [
+      0,
+      -485,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Raise",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      -485,
+      0
+     ],
+     "Z": [
+      0,
+      -485,
+      62
+     ],
+     "work": [
+      0,
+      -485,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Retract",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      62
+     ]
+    }
+   },
+   {
+    "event": "Seat on tare pan",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release and clear",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read signed gauge record and settled grams",
+    "state": "RUN",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "net_g": 500,
+    "loss_g": 5,
+    "diameter_mm": 32.01,
+    "wear_mm": 0.02
+   },
+   {
+    "event": "Isolate sealed vial on scale",
+    "state": "HOLD",
+    "move": {
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      62
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   2515,
+   2510,
+   220,
+   0
+  ]
+ ],
+ "extra": []
+}

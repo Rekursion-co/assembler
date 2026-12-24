@@ -1,0 +1,40 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,M3 flushnew-1,27,MAKE,"C45 ground, h6",2x5x5,0.0003,zinc phosphate and oil,loose tool or test piece,10.0,0
+002,fingernew-1,25,MAKE,EN AW-6082-T651,10x18x38,0.0184,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,1
+003,M3 flushnew1,49,MAKE,"C45 ground, h6",2x5x5,0.0003,zinc phosphate and oil,loose tool or test piece,10.0,0
+004,fingernew1,47,MAKE,EN AW-6082-T651,10x18x38,0.0184,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,1
+005,M3 flushold-1,20,MAKE,"C45 ground, h6",2x5x5,0.0003,zinc phosphate and oil,loose tool or test piece,10.0,0
+006,fingerold-1,18,MAKE,EN AW-6082-T651,10x18x38,0.0184,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,1
+007,M3 flushold1,42,MAKE,"C45 ground, h6",2x5x5,0.0003,zinc phosphate and oil,loose tool or test piece,10.0,0
+008,fingerold1,40,MAKE,EN AW-6082-T651,10x18x38,0.0184,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,1
+009,column,1 2,MAKE,EN AW-6082-T651,220x440x302,12.0744,"clear anodise 10 um, mask bores",mechanical,445.9,33
+010,tray insert,8,MAKE,EN AW-6082-T651,110x170x16,0.8078,"clear anodise 10 um, mask bores",mechanical,110.0,13
+011,shoeold-1,22 24 23,BUY,spring plunger with nose,10x15x26,0.0135,none,mechanical,35.0,0
+012,shoenew-1,29 31 30,BUY,spring plunger with nose,10x15x26,0.0135,none,mechanical,35.0,0
+013,shoeold1,44 46 45,BUY,spring plunger with nose,10x15x26,0.0135,none,mechanical,35.0,0
+014,shoenew1,51 53 52,BUY,spring plunger with nose,10x15x26,0.0135,none,mechanical,35.0,0
+015,force master,9,MAKE,S275JR,10x20x14,0.022,zinc phosphate and oil,mechanical,35.0,1
+016,padnew-1,26,MAKE,NBR 70 Shore A,4x18x14,0.0012,none,loose tool or test piece,10.0,0
+017,padnew1,48,MAKE,NBR 70 Shore A,4x18x14,0.0012,none,loose tool or test piece,10.0,0
+018,load stopold-1,21,BUY,purchased,10x6x26,0.0016,none,switch,35.0,0
+019,load stopnew-1,28,BUY,purchased,10x6x26,0.0016,none,switch,35.0,0
+020,load stopold1,43,BUY,purchased,10x6x26,0.0016,none,switch,35.0,0
+021,load stopnew1,50,BUY,purchased,10x6x26,0.0016,none,switch,35.0,0
+022,padold-1,19,MAKE,NBR 70 Shore A,4x18x14,0.0012,none,loose tool or test piece,10.0,0
+023,padold1,41,MAKE,NBR 70 Shore A,4x18x14,0.0012,none,loose tool or test piece,10.0,0
+024,jaw-1,10,MAKE,EN AW-6082-T651,10x29x10,0.0078,"clear anodise 10 um, mask bores",mechanical,35.0,3
+025,jaw1,32,MAKE,EN AW-6082-T651,10x29x10,0.0078,"clear anodise 10 um, mask bores",mechanical,35.0,3
+026,floating bit-1,16 15,MAKE,"C45 ground, h6",7x7x18,0.0026,zinc phosphate and oil,mechanical,35.0,0
+027,floating bit1,38 37,MAKE,"C45 ground, h6",7x7x18,0.0026,zinc phosphate and oil,mechanical,35.0,0
+028,camera-1,17,BUY,purchased,12x24x16,0.0046,none,camera,10.0,0
+029,camera1,39,BUY,purchased,12x24x16,0.0046,none,camera,10.0,0
+030,nutrunner-1,7 11 12 13 14 33 34 35 36,BUY,purchased,62x27x51,0.1811,none,axis A-Service-holder/R7,35.0,0
+031,receiver,6,MAKE,EN AW-6082-T651,86x10x58,2.2347,"clear anodise 10 um, mask bores",mechanical,35.0,14
+032,braked Y feed,3,BUY,purchased,120x180x28,0.6048,none,axis A-Service-holder/Y2,319.5,0
+033,Z electric slide,5,BUY,purchased,72x26x124,0.2321,none,axis A-Service-holder/Z5,16.5,0
+034,ram,4,MAKE,EN AW-6082-T651,90x500x30,3.645,"clear anodise 10 um, mask bores",mechanical,222.2,10
+035,Sole plate,B001,MAKE,EN AW-6082-T651,232x757x10,4.7418,"clear anodise 10 um, mask bores",mechanical,382.4,36
+036,Land 8 tray insert,B002,MAKE,EN AW-6082-T651,37.4x48x116,0.5623,"clear anodise 10 um, mask bores",mechanical,110.8,6
+037,Land 8 tray insert,B003,MAKE,EN AW-6082-T651,37.4x48x116,0.5623,"clear anodise 10 um, mask bores",mechanical,110.6,2
+038,Land 8 tray insert,B004,MAKE,EN AW-6082-T651,37.4x48x116,0.5623,"clear anodise 10 um, mask bores",mechanical,110.8,6
+039,Land 8 tray insert,B005,MAKE,EN AW-6082-T651,37.4x48x116,0.5623,"clear anodise 10 um, mask bores",mechanical,110.6,2

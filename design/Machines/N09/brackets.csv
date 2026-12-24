@@ -1,0 +1,59 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J349,motor of Linear motor trackL,,,,,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 28x29 mm. Leave it overnight"
+2,glue on the bench,J353,motor of Linear motor trackR,,,,,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 28x29 mm. Leave it overnight"
+3,glue on the bench,J355,rack of Gate servo,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x11 mm. Leave it overnight"
+4,join on the bench,J357,motor of Gate servo,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+5,glue on the bench,J358,Lift frame body 1,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x38 mm. Leave it overnight"
+6,join on the bench,J360,motor of Servo wedge liftL,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+7,glue on the bench,J362,carriage of Servo wedge liftR,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 12x16 mm. Leave it overnight"
+8,glue on the bench,J363,rack of Servo wedge liftR,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x10 mm. Leave it overnight"
+9,join on the bench,J364,motor of Servo wedge liftR,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+10,screw on,J346,carriage of Linear motor trackL,"2 x M3x10, 2 x M3x12",1.0,from above,"(901.5, 2527.5, 536.0) (916.5, 2527.5, 536.0) (901.5, 2537.5, 536.0) (916.5, 2537.5, 536.0)",threads of the bought part
+11,screw on,Fork post,carriage of Linear motor trackR,4 x M3x12,1.0,from above,"(1082.5, 2561.5, 536.0) (1097.5, 2561.5, 536.0) (1082.5, 2571.5, 536.0) (1097.5, 2571.5, 536.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+12,screw on,J362,Lift frame body 2,2 x M5x20,4.8,from the front (towards +y),"(1044.5, 2079.0, 500.5) (1057.5, 2079.0, 505.5)",
+13,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+14,screw on,rack of Linear motor trackL,J347,2 x M5x16,4.8,from the left (towards +x),"(884.0, 2494.45, 530.5) (884.0, 2553.45, 531.5)",
+15,screw on,J347,J346,2 x M4x16,2.4,from below,"(893.0, 2522.5, 536.0) (893.0, 2535.5, 536.0)",
+16,screw on,rack of Linear motor trackL,J348,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(884.0, 2244.55, 530.5) (884.0, 2286.55, 531.5)",
+17,screw on,J348,BladeL,2 x M5x20,4.8,from the left (towards +x),"(898.0, 2260.25, 582.5) (898.0, 2270.25, 582.5)",
+18,screw on,J349,Lift frame body 1,2 x M5x20,4.8,from the left (towards +x),"(876.0, 2125.1, 503.5) (876.0, 2142.1, 505.5)",
+19,screw on,rail of Linear motor trackL,Lift frame body 1 with J350,4 x M4x20,2.4,from above,"(904.0, 2110.05, 510.0) (914.0, 2546.05, 510.0) (904.0, 2546.05, 510.0) (914.0, 2110.05, 510.0)",
+20,screw on,rack of Linear motor trackR,J351,2 x M5x16,4.8,from the right (towards -x),"(1116.0, 2526.45, 530.5) (1116.0, 2585.45, 531.5)","finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+21,screw on,J351,Fork post,2 x M4x16,2.4,from the right (towards -x),"(1100.0, 2556.0, 540.0) (1100.0, 2567.0, 542.0)",
+22,screw on,rack of Linear motor trackR,J352,"1 x M5x20, 1 x M5x16",4.8,from the right (towards -x),"(1116.0, 2245.05, 530.5) (1116.0, 2286.05, 531.5)","finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+23,screw on,BladeR,J352,2 x M5x16,4.8,from above,"(1090.5, 2260.25, 578.0) (1097.5, 2275.25, 578.0)",
+24,screw on,J353,Lift frame body 2,2 x M5x20,4.8,from the right (towards -x),"(1124.0, 2125.1, 503.5) (1124.0, 2142.1, 505.5)",
+25,screw on,rail of Linear motor trackR,Lift frame body 2 with J354,4 x M4x20,2.4,from above,"(1085.0, 2144.05, 510.0) (1095.0, 2580.05, 510.0) (1085.0, 2580.05, 510.0) (1095.0, 2144.05, 510.0)","finger tight only: torque comes with ""tighten the second rail"" of N09/Y1"
+26,fix the first rail,Linear motor trackR,Linear motor trackL,,,,,pair N09/Y1: only Linear motor trackL: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+27,run the travel,Linear motor trackR,Linear motor trackL,,,,,"pair N09/Y1: drives without power, a lift held from below. Linear motor trackR is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Linear motor trackR finds its own place"
+28,tighten the second rail,Linear motor trackR,Linear motor trackL,,,,,"pair N09/Y1: stop the driven part at each screw place of Linear motor trackR and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+29,shim,Linear motor trackR,Linear motor trackL,,,,,"pair N09/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Linear motor trackR with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Linear motor trackL"
+30,glue,Linear motor trackR,Linear motor trackL,,,,,"pair N09/Y1: last of all: a bead of toughened epoxy along the edges of Linear motor trackR and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+31,screw on,J355,Header,"3 x M5x16, 1 x M5x12",4.8,from below,"(946.5, 2218.25, 799.0) (985.5, 2234.25, 799.0) (946.5, 2234.25, 799.0) (985.5, 2218.25, 799.0)",
+32,screw on,J356,rack of Gate servo,2 x M5x20,4.8,from the left (towards +x),"(967.85, 2203.25, 700.8) (967.85, 2203.25, 760.8)",
+33,screw on,J357,Shutter,"1 x M5x20, 2 x M5x16",4.8,from the front (towards +y),"(1027.65, 2213.75, 755.5) (1043.65, 2213.75, 740.5) (1043.65, 2213.75, 755.5)",
+34,screw on,J358,carriage of Servo wedge liftL,"4 x M3x12, 4 x M3x10",1.0,from the right (towards -x),"(897.0, 2623.25, 493.5) (897.0, 2623.25, 543.5) (897.0, 2638.25, 493.5) (897.0, 2638.25, 543.5) (897.0, 2623.25, 503.5) (897.0, 2623.25, 553.5) (897.0, 2638.25, 503.5) (897.0, 2638.25, 553.5)",threads of the bought part
+35,screw on,J359,rack of Servo wedge liftL,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(865.0, 2068.25, 488.5) (865.0, 2069.25, 511.5)",
+36,screw on,J359,Bed,"2 x M5x12, 1 x M5x16",4.8,from above,"(831.5, 2053.25, 468.0) (831.5, 2092.25, 468.0) (851.5, 2081.25, 468.0)",
+37,screw on,J360,Lift frame body 1,"1 x M5x20, 1 x M5x16",4.8,from the front (towards +y),"(924.65, 2079.0, 500.5) (940.65, 2079.0, 505.5)",
+38,screw on,Bed with J361,rail of Servo wedge liftL,2 x M4x25,2.4,from below,"(883.0, 2624.75, 480.05) (883.0, 2636.75, 480.05)",
+39,screw on,J364,J362,2 x M3x12,1.0,from the front (towards +y),"(1053.75, 2060.75, 490.4) (1059.75, 2060.75, 498.4)",
+40,screw on,rail of Servo wedge liftR,J365,2 x M4x12,2.4,from the left (towards +x),"(1077.0, 2070.75, 495.5) (1077.0, 2074.75, 503.5)","finger tight only: torque comes with ""tighten the second rail"" of N09/Z3"
+41,fix the first rail,Servo wedge liftR,Servo wedge liftL,,,,,pair N09/Z3: only Servo wedge liftL: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+42,run the travel,Servo wedge liftR,Servo wedge liftL,,,,,"pair N09/Z3: drives without power, a lift held from below. Servo wedge liftR is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo wedge liftR finds its own place"
+43,tighten the second rail,Servo wedge liftR,Servo wedge liftL,,,,,"pair N09/Z3: stop the driven part at each screw place of Servo wedge liftR and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+44,shim,Servo wedge liftR,Servo wedge liftL,,,,,"pair N09/Z3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo wedge liftR with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo wedge liftL"
+45,glue,Servo wedge liftR,Servo wedge liftL,,,,,"pair N09/Z3: last of all: a bead of toughened epoxy along the edges of Servo wedge liftR and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+46,screw on,J365,Bed,2 x M4x12,2.4,from above,"(1055.0, 2064.75, 468.0) (1057.0, 2072.75, 468.0)",
+47,screws of the machine parts,Sole plate,Land 6 SkidL,,,,,see joints.csv and screws.csv
+48,screws of the machine parts,Sole plate,Land 18 SkidR,,,,,see joints.csv and screws.csv
+49,screws of the machine parts,Sole plate,Land 13 End braceL,,,,,see joints.csv and screws.csv
+50,screws of the machine parts,Sole plate,Land 25 End braceR,,,,,see joints.csv and screws.csv
+51,screws of the machine parts,Gate guideL,Header,,,,,see joints.csv and screws.csv
+52,screws of the machine parts,Gate guideR,Header,,,,,see joints.csv and screws.csv
+53,screws of the machine parts,Bed,Jamb supportR,,,,,see joints.csv and screws.csv
+54,screws of the machine parts,Bed,Jamb supportL,,,,,see joints.csv and screws.csv
+55,screws of the machine parts,Bed,Floor pedestal,,,,,see joints.csv and screws.csv
+56,screws of the machine parts,Fork post,BladeR,,,,,see joints.csv and screws.csv
+57,screws of the machine parts,Rear baffle,Corner block Rear baffle Roof1 1,,,,,see joints.csv and screws.csv
+58,screws of the machine parts,Rear baffle,Corner block Rear baffle Roof1 2,,,,,see joints.csv and screws.csv

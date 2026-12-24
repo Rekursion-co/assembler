@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+A-Service-holder,A-Service-holder/X1,x,jaw-1,micro,parallel servo,1,1.0,mm,0.22,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+A-Service-holder,A-Service-holder/Y2,y,jaw-1,servo,braked Y feed,1,220.0,mm,6.4,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.035,10.1,6.9,1.0,2.2,0.08,0.1,17.2,brake,
+A-Service-holder,A-Service-holder/Y3,y,lockold-1,passive,,0,4.0,mm,0.03,0,,,,,,,,,,,,,,,,"spring plunger, released by the Y feed"
+A-Service-holder,A-Service-holder/Y4,y,locknew-1,passive,,0,4.0,mm,0.03,0,,,,,,,,,,,,,,,,"spring plunger, released by the Y feed"
+A-Service-holder,A-Service-holder/Z5,z,spin-1,servo,Z electric slide,1,62.0,mm,1.05,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,776,0.057,0.063,6.1,6.7,3.1,0.1,0.24,0.3,16.8,brake,
+A-Service-holder,A-Service-holder/Z6,z,jaw-1,passive,,0,55.0,mm,1.6,0,,,,,,,,,,,,,,,,spindle float while the screw runs in
+A-Service-holder,A-Service-holder/R7,r,spin-1,servo,"nutrunner-1, nutrunner1",2,3600.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,10:1 gearbox and belt,4-axis EtherCAT step drive,1600,0.136,0.138,1.8,2.2,1.5,0.0,0.49,0.5,28.8,none,

@@ -1,0 +1,33 @@
+step,fit,units,members,route,path,joints,minutes
+0,032 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,005 Bed,1,1,"[[2, 1, 0]]",-z,N12-B001-1:screw 20xM6x16 9.5 Nm,8.0
+2,006 LFoot,1,3,"[[2, 1, 0]]",-z,N12-E001:screw 5xM5x16 5.5 Nm,2.8
+3,007 RFoot,1,15,"[[2, 1, 0]]",-z,N12-E004:screw 4xM5x16 5.5 Nm,2.4
+4,002 LAnchor,1,4,"[[2, 1, 0]]",-z,N12-E002:screw 2xM4x20 2.8 Nm,1.7
+5,001 LPin14,1,5,"[[2, 1, 0]]",-z,N12-E003:screw 2xM3x12 1.2 Nm,1.7
+6,004 RAnchor,1,16,"[[2, 1, 0]]",-z,N12-E005:screw 2xM5x25 5.5 Nm,1.7
+7,003 RPin14,1,17,"[[2, 1, 0]]",-z,N12-E006:screw 2xM3x12 1.2 Nm,1.7
+8,015 RWorm,1,19,"[[2, 1, 0]]",-z,N12-E011:screw 2xM4x10 2.8 Nm; N12-L16-19:screw 2xM4x10 2.8 Nm,2.4
+9,012 Input (drawn in Units/),1,29,"[[0, 1, 0]]",-x,N12-L29-19:keyed shaft end,5
+10,008 Lever,1,30,"[[2, 1, 0]]",-z,N12-E013:screw 1xM4x10 2.8 Nm,1.4
+11,011 Link (drawn in Units/),1,28,"[[0, -1, 0]]",+x,N12-L28-19:keyed shaft end,5
+12,013 Grip,1,31,"[[2, 1, 0]]",-z,N12-E014:bond,5
+13,009 LPinSwitch,1,6,"[[2, 1, 0]]",-z,N12-E007:screw 1xM3x8 1.2 Nm,1.4
+14,010 RPinSwitch,1,18,"[[2, 1, 0]]",-z,N12-E008:screw 1xM3x8 1.2 Nm,1.4
+15,014 LWorm,1,7,"[[2, 1, 0]]",-z,N12-E009:screw 4xM5x16 5.5 Nm; N12-L4-7:screw 2xM5x16 5.5 Nm,3.1
+16,016 LScrew (drawn in Units/),1,8,"[[2, 1, 0]]",-z,N12-E015:threaded stud,3
+17,017 RScrew (drawn in Units/),1,20,"[[2, 1, 0]]",-z,N12-E016:screw 4xM3x12 1.2 Nm,2.4
+18,018 LNutSleeve (drawn in Units/),1,9,"[[2, 1, 0]]",-z,N12-E017:plain slide,3
+19,019 RNutSleeve (drawn in Units/),1,21,"[[2, 1, 0]]",-z,N12-E018:plain slide,3
+20,021 RForcePad,1,22,"[[2, 1, 0]]",-z,N12-E020:screw 4xM4x10 2.8 Nm,2.4
+21,020 LForcePad,1,10,"[[2, 1, 0]]",-z,N12-E019:screw 4xM6x16 9.5 Nm,2.4
+22,022 Bridge,1,26,"[[2, 1, 0]]",-z,N12-E021:plain slide,3
+23,024 RGuideShoe,1,23,"[[2, 1, 0]]",-z,N12-E023:screw 2xM6x25 9.5 Nm,4.7
+24,023 LGuideShoe,1,11,"[[2, 1, 0]]",-z,N12-E022:screw 2xM4x20 2.8 Nm,1.7
+25,026 RScaleHead,1,24,"[[2, 1, 0]]",-z,N12-E025:screw 2xM4x10 2.8 Nm,1.7
+26,025 LScaleHead,1,12,"[[2, 1, 0]]",-z,N12-E024:screw 2xM4x10 2.8 Nm,1.7
+27,027 Ballast,1,27,"[[2, 1, 0]]",-z,N12-E026:screw 24xM5x25 5.5 Nm,18.4
+28,031 RRail,1,14,"[[2, 1, 0]]",-z,N12-E031:plain slide; N12-E029:screw 4xM5x20 5.5 Nm,4.4
+29,029 RStop,1,25,"[[2, 1, 0]]",-z,N12-E030:screw 2xM4x20 2.8 Nm,1.7
+30,030 LRail,1,2,"[[2, 1, 0]]",-z,N12-E027:screw 2xM4x20 2.8 Nm; N12-L3-2:screw 2xM4x20 2.8 Nm,2.4
+31,028 LStop,1,13,"[[2, 1, 0]]",-z,N12-E028:screw 2xM4x20 2.8 Nm,1.7

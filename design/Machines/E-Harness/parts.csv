@@ -1,0 +1,36 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,base,1,MAKE,EN AW-6082-T651,440x340x10,4.0392,"clear anodise 10 um, mask bores",mechanical,457.5,18
+002,slot insert,7 16 19 30 33,MAKE,G10/FR-4 glass laminate,270x100x6,0.1005,none,mechanical,36.7,18
+003,-1sense pad,14,MAKE,CW004A half hard,10x6x2,0.0011,none,mechanical,10.0,1
+004,-1land,15,MAKE,G10/FR-4 glass laminate,10x6x2,0.0002,none,mechanical,35.0,1
+005,1sense pad,28,MAKE,CW004A half hard,10x6x2,0.0011,none,mechanical,10.0,1
+006,1land,29,MAKE,G10/FR-4 glass laminate,10x6x2,0.0002,none,mechanical,35.0,1
+007,-1terminal,13,MAKE,CW004A half hard,12x4x2,0.0009,none,loose tool or test piece,0,0
+008,1terminal,27,MAKE,CW004A half hard,12x4x2,0.0009,none,loose tool or test piece,0,0
+009,wire,8,MAKE,CW004A half hard,240x2x2,0.0068,none,loose tool or test piece,0,0
+010,"(-1, -1, -435)spring peg",17,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+011,"(-1, 1, -435)spring peg",18,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+012,"(-1, -1, -375)spring peg",20,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+013,"(-1, 1, -375)spring peg",21,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+014,"(1, -1, -435)spring peg",31,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+015,"(1, 1, -435)spring peg",32,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+016,"(1, -1, -375)spring peg",34,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+017,"(1, 1, -375)spring peg",35,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+018,test module,9,BUY,purchased,15x30x14,0.0063,none,ohm,36.7,0
+019,Electric gripper L,22 23 A1,BUY,electric gripper,35x32x113,0.2697,none,axis E-Harness/Y2,35.0,0
+020,Electric gripper R,36 37 A2,BUY,electric gripper,35x32x113,0.2697,none,axis E-Harness/Y2,35.9,0
+021,line camera,6,BUY,optical unit,28x18x12,0.0151,none,camera,10.0,0
+022,-1runner,11,MAKE,S275JR,30x210x27,1.3353,zinc phosphate and oil,mechanical,121.4,16
+023,1runner,25,MAKE,S275JR,30x210x27,1.3353,zinc phosphate and oil,mechanical,122.3,16
+024,-1ear,12,MAKE,EN AW-6082-T651,3x32x41,0.0106,"clear anodise 10 um, mask bores",mechanical,35.3,4
+025,1ear,26,MAKE,EN AW-6082-T651,3x32x41,0.0106,"clear anodise 10 um, mask bores",mechanical,45.6,4
+026,-1telescopic servo,10,BUY,purchased,30x330x33,0.3267,none,axis E-Harness/Y1,177.1,0
+027,1telescopic servo,24,BUY,purchased,30x330x33,0.3267,none,axis E-Harness/Y1,170.3,0
+028,bridge,4,MAKE,EN AW-6082-T651,380x20x34,0.6977,"clear anodise 10 um, mask bores",mechanical,229.3,10
+029,mast,3 2,BUY,purchased,80x95x390,2.22,none,axis E-Harness/Z3,457.5,0
+030,Sole plate,B001,MAKE,EN AW-6082-T651,452x517x10,6.3095,"clear anodise 10 um, mask bores",mechanical,297.2,24
+031,Land 7 slot insert,B002,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,122.7,2
+032,Land 7 slot insert,B003,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,123.3,2
+033,Land 7 slot insert,B004,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,146.3,6
+034,Land 7 slot insert,B005,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,146.9,6
+035,beam web 3,50 51L 52L 53 51R 52R 54,MAKE,EN AW-6082-T651,284x32x14,0.3213,"clear anodise 10 um, mask bores",mechanical,35.9,10

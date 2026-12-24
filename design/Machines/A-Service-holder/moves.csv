@@ -1,0 +1,110 @@
+sequence,step,axis,start,target,seconds
+nominal,2,A-Service-holder/Y2,0.0,-220.0,2.062
+nominal,3,A-Service-holder/Z5,0.0,-55.0,0.797
+nominal,5,A-Service-holder/R7,0.0,360.0,1.347
+nominal,6,A-Service-holder/R7,360.0,720.0,1.347
+nominal,7,A-Service-holder/R7,720.0,1080.0,1.347
+nominal,8,A-Service-holder/R7,1080.0,1440.0,1.347
+nominal,9,A-Service-holder/R7,1440.0,1800.0,1.347
+nominal,10,A-Service-holder/R7,1800.0,2160.0,1.347
+nominal,11,A-Service-holder/R7,2160.0,2520.0,1.347
+nominal,12,A-Service-holder/R7,2520.0,2880.0,1.347
+nominal,13,A-Service-holder/R7,2880.0,3240.0,1.347
+nominal,14,A-Service-holder/R7,3240.0,3600.0,1.347
+nominal,15,A-Service-holder/Z5,-55.0,0.0,0.797
+nominal,16,A-Service-holder/Y2,-220.0,-160.0,0.832
+nominal,17,A-Service-holder/Z5,0.0,-55.0,0.797
+nominal,18,A-Service-holder/R7,3600.0,3240.0,1.347
+nominal,19,A-Service-holder/R7,3240.0,2880.0,1.347
+nominal,20,A-Service-holder/R7,2880.0,2520.0,1.347
+nominal,21,A-Service-holder/R7,2520.0,2160.0,1.347
+nominal,22,A-Service-holder/R7,2160.0,1800.0,1.347
+nominal,23,A-Service-holder/R7,1800.0,1440.0,1.347
+nominal,24,A-Service-holder/R7,1440.0,1080.0,1.347
+nominal,25,A-Service-holder/R7,1080.0,720.0,1.347
+nominal,26,A-Service-holder/R7,720.0,360.0,1.347
+nominal,27,A-Service-holder/R7,360.0,0.0,1.347
+nominal,30,A-Service-holder/Z5,-55.0,0.0,0.797
+nominal,31,A-Service-holder/Y2,-160.0,-100.0,0.832
+nominal,32,A-Service-holder/Z5,0.0,-55.0,0.797
+nominal,33,A-Service-holder/X1,0.0,1.0,0.107
+nominal,34,A-Service-holder/X1,1.0,0.0,0.107
+nominal,35,A-Service-holder/Z5,-55.0,0.0,0.797
+nominal,36,A-Service-holder/Y2,-100.0,0.0,1.075
+jam,2,A-Service-holder/Y2,0.0,-220.0,2.062
+jam,3,A-Service-holder/Z5,0.0,-55.0,0.797
+jam (way back),4,A-Service-holder/Y2,-220.0,0.0,2.062
+jam (way back),4,A-Service-holder/Z5,-55.0,0.0,0.797
+presence,2,A-Service-holder/Y2,0.0,-220.0,2.062
+presence,3,A-Service-holder/Z5,0.0,-55.0,0.797
+presence (way back),4,A-Service-holder/Y2,-220.0,0.0,2.062
+presence (way back),4,A-Service-holder/Z5,-55.0,0.0,0.797
+blackout,2,A-Service-holder/Y2,0.0,-220.0,2.062
+blackout,3,A-Service-holder/Z5,0.0,-55.0,0.797
+blackout,5,A-Service-holder/R7,0.0,360.0,1.347
+blackout,6,A-Service-holder/R7,360.0,720.0,1.347
+blackout,7,A-Service-holder/R7,720.0,1080.0,1.347
+blackout,8,A-Service-holder/R7,1080.0,1440.0,1.347
+blackout,9,A-Service-holder/R7,1440.0,1800.0,1.347
+blackout (way back),10,A-Service-holder/Y2,-220.0,0.0,2.062
+blackout (way back),10,A-Service-holder/Z5,-55.0,0.0,0.797
+blackout (way back),10,A-Service-holder/R7,1800.0,0.0,3.516
+torque,2,A-Service-holder/Y2,0.0,-220.0,2.062
+torque,3,A-Service-holder/Z5,0.0,-55.0,0.797
+torque,5,A-Service-holder/R7,0.0,360.0,1.347
+torque,6,A-Service-holder/R7,360.0,720.0,1.347
+torque,7,A-Service-holder/R7,720.0,1080.0,1.347
+torque,8,A-Service-holder/R7,1080.0,1440.0,1.347
+torque,9,A-Service-holder/R7,1440.0,1800.0,1.347
+torque,10,A-Service-holder/R7,1800.0,2160.0,1.347
+torque,11,A-Service-holder/R7,2160.0,2520.0,1.347
+torque,12,A-Service-holder/R7,2520.0,2880.0,1.347
+torque,13,A-Service-holder/R7,2880.0,3240.0,1.347
+torque,14,A-Service-holder/R7,3240.0,3600.0,1.347
+torque,15,A-Service-holder/Z5,-55.0,0.0,0.797
+torque,16,A-Service-holder/Y2,-220.0,-160.0,0.832
+torque,17,A-Service-holder/Z5,0.0,-55.0,0.797
+torque,18,A-Service-holder/R7,3600.0,3240.0,1.347
+torque,19,A-Service-holder/R7,3240.0,2880.0,1.347
+torque,20,A-Service-holder/R7,2880.0,2520.0,1.347
+torque,21,A-Service-holder/R7,2520.0,2160.0,1.347
+torque,22,A-Service-holder/R7,2160.0,1800.0,1.347
+torque,23,A-Service-holder/R7,1800.0,1440.0,1.347
+torque,24,A-Service-holder/R7,1440.0,1080.0,1.347
+torque,25,A-Service-holder/R7,1080.0,720.0,1.347
+torque,26,A-Service-holder/R7,720.0,360.0,1.347
+torque,27,A-Service-holder/R7,360.0,0.0,1.347
+torque (way back),28,A-Service-holder/Y2,-160.0,0.0,1.5
+torque (way back),28,A-Service-holder/Z5,-55.0,0.0,0.797
+drift,2,A-Service-holder/Y2,0.0,-220.0,2.062
+drift,3,A-Service-holder/Z5,0.0,-55.0,0.797
+drift,5,A-Service-holder/R7,0.0,360.0,1.347
+drift,6,A-Service-holder/R7,360.0,720.0,1.347
+drift,7,A-Service-holder/R7,720.0,1080.0,1.347
+drift,8,A-Service-holder/R7,1080.0,1440.0,1.347
+drift,9,A-Service-holder/R7,1440.0,1800.0,1.347
+drift,10,A-Service-holder/R7,1800.0,2160.0,1.347
+drift,11,A-Service-holder/R7,2160.0,2520.0,1.347
+drift,12,A-Service-holder/R7,2520.0,2880.0,1.347
+drift,13,A-Service-holder/R7,2880.0,3240.0,1.347
+drift,14,A-Service-holder/R7,3240.0,3600.0,1.347
+drift,15,A-Service-holder/Z5,-55.0,0.0,0.797
+drift,16,A-Service-holder/Y2,-220.0,-160.0,0.832
+drift,17,A-Service-holder/Z5,0.0,-55.0,0.797
+drift,18,A-Service-holder/R7,3600.0,3240.0,1.347
+drift,19,A-Service-holder/R7,3240.0,2880.0,1.347
+drift,20,A-Service-holder/R7,2880.0,2520.0,1.347
+drift,21,A-Service-holder/R7,2520.0,2160.0,1.347
+drift,22,A-Service-holder/R7,2160.0,1800.0,1.347
+drift,23,A-Service-holder/R7,1800.0,1440.0,1.347
+drift,24,A-Service-holder/R7,1440.0,1080.0,1.347
+drift,25,A-Service-holder/R7,1080.0,720.0,1.347
+drift,26,A-Service-holder/R7,720.0,360.0,1.347
+drift,27,A-Service-holder/R7,360.0,0.0,1.347
+drift,30,A-Service-holder/Z5,-55.0,0.0,0.797
+drift,31,A-Service-holder/Y2,-160.0,-100.0,0.832
+drift,32,A-Service-holder/Z5,0.0,-55.0,0.797
+drift,33,A-Service-holder/X1,0.0,1.0,0.107
+drift (way back),34,A-Service-holder/Y2,-100.0,0.0,1.075
+drift (way back),34,A-Service-holder/Z5,-55.0,0.0,0.797
+drift (way back),34,A-Service-holder/X1,1.0,0.0,0.107

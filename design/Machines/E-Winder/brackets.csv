@@ -1,0 +1,15 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screws of the machine parts,Key chuck,Lower cheek,,,,,see joints.csv and screws.csv
+2,screws of the machine parts,Bed,Riser-56,,,,,see joints.csv and screws.csv
+3,screws of the machine parts,Bed,Riser36,,,,,see joints.csv and screws.csv
+4,screws of the machine parts,Lower cheek,Sleeve,,,,,see joints.csv and screws.csv
+5,screw on,J131,carriage of Linear motor,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the right (towards -x),"(884.5, 2310.0, 517.4) (884.5, 2310.0, 547.4) (884.5, 2340.0, 517.4) (884.5, 2340.0, 547.4)",threads of the bought part
+6,screw on,J131,Tow shoe,2 x M3x12,1.0,from below,"(888.4, 2297.9, 564.0) (888.4, 2351.9, 564.0)",
+7,screw on,unit of Linear motor,Riser-56 with J132,6 x M5x20,4.8,from the right (towards -x),"(834.0, 2030.0, 517.4) (834.0, 2030.0, 547.4) (834.0, 2130.0, 517.4) (834.0, 2130.0, 547.4) (834.0, 2330.0, 517.4) (834.0, 2330.0, 547.4)",threads of the bought part
+8,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+9,screws of the machine parts,Riser-56,Way-56,,,,,see joints.csv and screws.csv
+10,screws of the machine parts,Bed,Column,,,,,see joints.csv and screws.csv
+11,screws of the machine parts,Riser36,Way36,,,,,see joints.csv and screws.csv
+12,screws of the machine parts,Servo Z rail,Column,,,,,see joints.csv and screws.csv
+13,screws of the machine parts,Sleeve,Cap,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Servo Z rail,Slide,,,,,see joints.csv and screws.csv

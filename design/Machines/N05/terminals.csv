@@ -1,0 +1,9 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,laser-55
+2,DIO8,1,Part eye
+2,DIO8,9,laser15
+2,DIO8,10,code reader
+3,NET8,1,Vision computer

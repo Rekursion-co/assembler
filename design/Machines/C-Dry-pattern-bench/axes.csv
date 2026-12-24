@@ -1,0 +1,6 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+C-Dry-pattern-bench,C-Dry-pattern-bench/X1,x,Z,servo,linear stage,1,100.0,mm,0.46,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2094,0.019,0.023,11.6,11.5,1.1,0.2,0.08,0.1,16.2,none,
+C-Dry-pattern-bench,C-Dry-pattern-bench/Z2,z,jaw,micro,"clamp slide-110, clamp slide100",2,6.0,mm,0.3,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,1.7,,,,0.25,,3,self-locking,
+C-Dry-pattern-bench,C-Dry-pattern-bench/Z3,z,Z,micro,depth servo,1,4.8,mm,0.06,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+C-Dry-pattern-bench,C-Dry-pattern-bench/R4,r,drive,servo,servo reducer,1,171.9,deg,0.28,0.1,Nm at the driven shaft,CS-42S,3:1 S3M belt,4-axis EtherCAT step drive,173,0.035,0.036,12.3,14.4,13.9,0.9,0.13,0.1,0.8,none,
+C-Dry-pattern-bench,C-Dry-pattern-bench/R5,r,preload,passive,,0,171.9,deg,0.28,0,,,,,,,,,,,,,,,,idler roller pressed on the driven roller

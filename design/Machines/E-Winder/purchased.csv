@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+004,Linear motor,axis E-Winder/Y2,"CS-42, ball screw 5 mm lead",60x360x94,153.9,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+009,Coupler,mechanical,no wiring,40x10x10,35.0,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+010,Payoff brake,axis E-Winder/F11,"CS-42S, 5:1 gearbox to the 100 mm reel",110x110x130,213.1,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+011,Servo bearing pair,axis E-Winder/R7,"CS-42S, 3:1 S3M belt",80x80x38,110.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+013,Capstan drive,axis E-Winder/R9,"CS-42S, direct",40x40x15,35.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+015,Lead keeper,mechanical,no wiring,10x3x2,35.0,PART OF ANOTHER ITEM,,,part of another item,
+023,Shear body,axis E-Winder/Y5,"Actuonix L12-30-210-12-I, built-in screw",24x15x16,35.0,Actuonix L12-30-210-12-I,Actuonix,,,
+024,Load eye,analog,"transmitter, 4 to 20 mA",24x20x20,10.0,FX293X-040B-0010-L,TE Connectivity,,inside the space,A small pulley on a pivoted arm presses on the button
+028,Servo Z rail,axis E-Winder/Z6,"Actuonix L12-30-100-12-I, built-in screw",45x15x80,35.0,Actuonix L12-30-100-12-I,Actuonix,,,

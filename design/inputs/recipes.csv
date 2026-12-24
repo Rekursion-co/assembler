@@ -1,0 +1,15 @@
+machine,start,at,do,what,value,rate_K_s,hold_s,most_s,source
+N09,Coupon ramp,acceptance / open,on,N09/F4 Heater fan,,,,,"moves the air in the oven, so both sides of the board get the same heat"
+N09,Coupon ramp,acceptance / open,heat,Oven heater,150,1.5,0,240,"usual window for SAC305 paste: at most 3 K/s, 60 to 120 s between 150 and 180 C, 40 to 90 s above 217 C, peak 235 to 250 C. The data sheet of the paste that is bought decides"
+N09,Coupon ramp,acceptance / open,heat,Oven heater,180,0.4,0,180,"usual window for SAC305 paste: at most 3 K/s, 60 to 120 s between 150 and 180 C, 40 to 90 s above 217 C, peak 235 to 250 C. The data sheet of the paste that is bought decides"
+N09,Coupon ramp,acceptance / open,heat,Oven heater,240,1.2,30,150,"usual window for SAC305 paste: at most 3 K/s, 60 to 120 s between 150 and 180 C, 40 to 90 s above 217 C, peak 235 to 250 C. The data sheet of the paste that is bought decides"
+N09,Coupon ramp,acceptance / open,on,Filtered cooling inlet,,,,,cold air only after the peak
+N09,Coupon ramp,acceptance / open,cool,Oven heater,180,,0,240,the solder is hard below 217 C. Before that the board must not move
+N09,Coupon ramp,^Return,cool,Oven heater,60,,0,900,hot board: 60 C is the limit for the tray and for the next machine
+N09,Coupon ramp,^Return,off,Filtered cooling inlet,,,,,
+N09,Coupon ramp,^Return,off,N09/F4 Heater fan,,,,,
+H-Polymer,perimeter 1$,perimeter 1$,heat,Heated chuck strips,80,0.5,60,1200,usual value for PETG. ASA needs 100 C
+H-Polymer,perimeter 1$,perimeter 1$,heat,heater,240,4,20,400,usual value for PETG. ASA needs 260 C
+H-Polymer,perimeter 1$,cold coupon,cool,heater,170,,0,600,no more plastic runs out
+H-Polymer,perimeter 1$,open shutter,cool,Heated chuck strips,45,,0,3600,the part lets go of the chuck when it is cold
+N18,six exchanges,*six exchanges,wait,air of the lock,60,,,,"0.196 m3 of air, six times, at 70 m3/h. The flow has to be measured"

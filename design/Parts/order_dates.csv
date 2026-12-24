@@ -1,0 +1,16 @@
+date,what,needs
+2026-12-28,Ask for quotes with Papers/Quotes,permission to send them
+2027-01-04,"Order the trial pieces of Papers/trials.csv by air, and the lines with a long delivery time",13 suppliers for the trials; 1 with a long time: TE load cells from the maker
+2027-01-11,Order everything that waits for no trial,"690 lines, about US$93,491, and used machines and tools for about US$63,988"
+2027-01-16,"Last day for the lines from China that wait for no trial: ordered later, they leave after the holiday",column before_the_holiday of Parts/order_plan.csv gives the day of each supplier
+2027-01-30,Factories in China stop,"30 January to 25 February taken; the guides differ, ask each maker"
+2027-02-06,Chinese New Year,public holiday 5 to 13 February 2027
+2027-02-09,"Trials start, every quick trial piece is here","a bench, two people for two weeks"
+2027-02-22,Consultant starts on Papers/hazards.csv and the safety concept,contract
+2027-02-23,Main order of everything that waited for a trial,"160 lines, about US$37,728"
+2027-02-25,Factories in China work again,orders of the weeks between wait in line until now
+2027-03-01,Electrician checks Papers/Electrician and the building supply,licence
+2027-04-05,"Goods-in: count, measure the first piece of each kind",all deliveries
+2027-04-09,"Workshop machines tested, one part each",machines in place and connected
+2027-04-12,Earliest start of the 30 days,if the lines with a long time are bought from the stock of a dealer
+2027-09-27,Start of the 30 days if the maker has to make those lines,TE load cells from the maker 2027-09-20

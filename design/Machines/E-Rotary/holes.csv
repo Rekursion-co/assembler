@@ -1,0 +1,131 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,E-Rotary-B001-1,1,foot,886.25,2099.25,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Rotary-B001-1,1,foot,886.25,2566.75,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Rotary-B001-1,1,foot,962.083,2099.25,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Rotary-B001-1,1,foot,962.083,2566.75,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Rotary-B001-1,1,foot,1037.917,2099.25,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Rotary-B001-1,1,foot,1037.917,2566.75,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Rotary-B001-1,1,foot,1113.75,2099.25,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Rotary-B001-1,1,foot,1113.75,2566.75,474.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+003,E-Rotary-E003,18,indexed pitch plate,973.181,1941.18,608.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+003,E-Rotary-E003,18,indexed pitch plate,1026.82,1994.82,608.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+004,E-Rotary-E004,19,removable keyed nest,973.181,1954.59,614.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+004,E-Rotary-E004,19,removable keyed nest,973.181,1981.41,614.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+004,E-Rotary-E004,19,removable keyed nest,1026.82,1954.59,614.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+004,E-Rotary-E004,19,removable keyed nest,1026.82,1981.41,614.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+004,E-Rotary-E003,19,removable keyed nest,973.181,1941.18,614.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+004,E-Rotary-E003,19,removable keyed nest,1026.82,1994.82,614.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+005,E-Rotary-E005,20,back iron0,1035.556,1963.379,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-E005,20,back iron0,1035.556,1972.621,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-L20-22,20,back iron0,1028.284,1996.284,620.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+005,E-Rotary-L20-23,20,back iron0,995.379,2003.556,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-L20-23,20,back iron0,1004.621,2003.556,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-L20-24,20,back iron0,971.716,1996.284,620.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+005,E-Rotary-L20-25,20,back iron0,964.444,1963.379,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-L20-25,20,back iron0,964.444,1972.621,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-L20-26,20,back iron0,971.716,1939.716,620.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+005,E-Rotary-L20-27,20,back iron0,995.379,1932.444,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-L20-27,20,back iron0,1004.621,1932.444,620.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+005,E-Rotary-L20-28,20,back iron0,1028.284,1939.716,620.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+005,E-Rotary-E004,20,back iron0,973.181,1954.59,620.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+005,E-Rotary-E004,20,back iron0,973.181,1981.41,620.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+005,E-Rotary-E004,20,back iron0,1026.82,1954.59,620.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+005,E-Rotary-E004,20,back iron0,1026.82,1981.41,620.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+014,E-Rotary-E007,29,G10 skin0,993.965,1968.0,632.0,z,-1,2.05,2.0,tapped,2.5,,0,0,1.8
+014,E-Rotary-E007,29,G10 skin0,1006.035,1968.0,632.0,z,-1,2.05,2.0,tapped,2.5,,0,0,1.8
+014,E-Rotary-E006,29,G10 skin0,1035.556,1963.379,632.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+014,E-Rotary-E006,29,G10 skin0,1035.556,1972.621,632.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+014,E-Rotary-E009,29,G10 skin0,1023.663,1991.663,632.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+014,E-Rotary-E009,29,G10 skin0,1032.905,2000.905,632.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+015,E-Rotary-E008,40,keyed spacer,993.965,1961.965,638.0,z,-1,2.05,4.25,tapped,2.5,,0,0,3.0
+015,E-Rotary-E008,40,keyed spacer,1006.035,1974.035,638.0,z,-1,2.05,4.25,tapped,2.5,,0,0,3.0
+015,E-Rotary-E007,40,keyed spacer,993.965,1968.0,638.0,z,-1,2.9,6.0,clearance,2.5,counterbore,5.0,2.8,0
+015,E-Rotary-E007,40,keyed spacer,1006.035,1968.0,638.0,z,-1,2.9,6.0,clearance,2.5,counterbore,5.0,2.8,0
+016,E-Rotary-E016,39,G10 skin1,1035.556,1963.379,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E016,39,G10 skin1,1035.556,1972.621,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E017,39,G10 skin1,1023.663,1991.663,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E017,39,G10 skin1,1032.905,2000.905,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E018,39,G10 skin1,995.379,2003.556,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E018,39,G10 skin1,1004.621,2003.556,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E019,39,G10 skin1,967.095,1991.663,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E019,39,G10 skin1,976.337,2000.905,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E020,39,G10 skin1,964.444,1963.379,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E020,39,G10 skin1,964.444,1972.621,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E021,39,G10 skin1,967.095,1935.095,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E021,39,G10 skin1,976.337,1944.337,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E022,39,G10 skin1,995.379,1932.444,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E022,39,G10 skin1,1004.621,1932.444,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E023,39,G10 skin1,1023.663,1935.095,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E023,39,G10 skin1,1032.905,1944.337,640.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+016,E-Rotary-E008,39,G10 skin1,993.965,1961.965,640.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+016,E-Rotary-E008,39,G10 skin1,1006.035,1974.035,640.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+025,E-Rotary-E025,30,back iron1,988.737,1956.737,656.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+025,E-Rotary-E025,30,back iron1,1011.263,1979.263,656.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+025,E-Rotary-L33-30,30,back iron1,995.379,2003.556,656.0,z,-1,2.9,6.0,clearance,2.5,counterbore,5.0,2.8,0
+025,E-Rotary-L33-30,30,back iron1,1004.621,2003.556,656.0,z,-1,2.9,6.0,clearance,2.5,counterbore,5.0,2.8,0
+025,E-Rotary-E024,30,back iron1,1035.556,1963.379,656.0,z,-1,2.9,6.0,clearance,2.5,counterbore,5.0,2.8,0
+025,E-Rotary-E024,30,back iron1,1035.556,1972.621,656.0,z,-1,2.9,6.0,clearance,2.5,counterbore,5.0,2.8,0
+026,E-Rotary-E025,41,retaining flange,988.737,1956.737,662.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+026,E-Rotary-E025,41,retaining flange,1011.263,1979.263,662.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+028,E-Rotary-E039,12,friction shoe,1000.0,2173.0,685.0,z,1,12,18.0,stud,12,,0,0,0
+029,E-Rotary-E036,15,radial Hall pair,1063.0,2179.0,654.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+030,E-Rotary-E034,13,probe arm,1063.0,2173.0,700.0,z,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+034,E-Rotary-E037,10,guided quill,1000.0,2173.0,755.0,z,-1,6.8,16,tapped,8,,0,0,12.0
+034,E-Rotary-OH01,10,guided quill,993.686,2166.686,723.0,z,1,3.3,7.0,tapped,4,,0.0,0.0,5.0
+034,E-Rotary-OH02,10,guided quill,1006.314,2179.314,723.0,z,1,3.3,7.0,tapped,4,,0.0,0.0,5.0
+035,E-Rotary-E034,14,probe drop,1063.0,2173.0,712.0,z,1,3.3,10.3,tapped,4,,0,0,8.3
+035,E-Rotary-E031,7,cantilever,965.0,2148.0,755.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+035,E-Rotary-E031,7,cantilever,979.0,2204.0,755.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+035,E-Rotary-E030,7,cantilever,931.0,2308.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,931.0,2363.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,931.0,2418.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,1000.0,2308.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,1000.0,2363.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,1000.0,2418.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,1069.0,2308.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,1069.0,2363.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-E030,7,cantilever,1069.0,2418.0,755.0,z,1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,E-Rotary-BR005,7,cantilever,1008.5,2195.5,755.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+035,E-Rotary-BR006,7,cantilever,1008.5,2232.5,755.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+035,E-Rotary-BR007,7,cantilever,930.5,2196.5,755.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+035,E-Rotary-BR008,7,cantilever,947.5,2169.5,755.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+035,E-Rotary-BR009,7,cantilever,947.5,2196.5,755.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Rotary-E028,2,post-118,907.0,2119.25,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,E-Rotary-E028,2,post-118,907.0,2145.083,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,E-Rotary-E028,2,post-118,907.0,2170.917,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,E-Rotary-E028,2,post-118,907.0,2196.75,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,E-Rotary-BR003,2,post-118,893.5,2156.5,800.0,z,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,E-Rotary-BR004,2,post-118,894.5,2177.5,800.0,z,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,E-Rotary-L3-4,3,post86,1093.0,2119.25,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,E-Rotary-L3-4,3,post86,1093.0,2145.083,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,E-Rotary-L3-4,3,post86,1093.0,2170.917,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,E-Rotary-L3-4,3,post86,1093.0,2196.75,800.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+036,E-Rotary-E030,6,saddle,931.0,2308.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,931.0,2363.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,931.0,2418.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,1000.0,2308.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,1000.0,2363.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,1000.0,2418.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,1069.0,2308.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,1069.0,2363.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-E030,6,saddle,1069.0,2418.0,775.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+036,E-Rotary-BR001,6,saddle,945.0,2365.5,775.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,12.7,0
+036,E-Rotary-BR002,6,saddle,945.0,2395.5,775.0,z,1,5.5,25.0,clearance,5,counterbore,10.0,12.7,0
+039,E-Rotary-B001-1,B001,Sole plate,886.25,2099.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-1,B001,Sole plate,886.25,2566.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-1,B001,Sole plate,962.083,2099.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-1,B001,Sole plate,962.083,2566.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-1,B001,Sole plate,1037.917,2099.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-1,B001,Sole plate,1037.917,2566.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-1,B001,Sole plate,1113.75,2099.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-1,B001,Sole plate,1113.75,2566.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+039,E-Rotary-B001-B002,B001,Sole plate,980.0,1958.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+039,E-Rotary-B001-B002,B001,Sole plate,980.0,1978.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+039,E-Rotary-B001-B002,B001,Sole plate,1020.0,1958.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+039,E-Rotary-B001-B002,B001,Sole plate,1020.0,1978.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+040,E-Rotary-L17-B002,B002,Land 17 braked bearing cassette,980.0,1948.0,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+040,E-Rotary-L17-B002,B002,Land 17 braked bearing cassette,1020.0,1988.0,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+040,E-Rotary-B001-B002,B002,Land 17 braked bearing cassette,980.0,1958.0,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+040,E-Rotary-B001-B002,B002,Land 17 braked bearing cassette,980.0,1978.0,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+040,E-Rotary-B001-B002,B002,Land 17 braked bearing cassette,1020.0,1958.0,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+040,E-Rotary-B001-B002,B002,Land 17 braked bearing cassette,1020.0,1978.0,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0

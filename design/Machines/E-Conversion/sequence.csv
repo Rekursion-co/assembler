@@ -1,0 +1,40 @@
+step,fit,units,members,route,path,joints,minutes
+0,034 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,002 Keyed pallet (start a bench sub-assembly),1,22,,place in bench vice or on datum plate,,2
+2,003 Asymmetric key,1,23,"[[2, 1, 0]]",-z,E-Conversion-E002:screw 1xM2.5x12 0.7 Nm,1.5
+3,"007 Seat(1, 1)",1,29,"[[2, 1, 0]]",-z,E-Conversion-L22-29:press spigot,5
+4,"006 Seat(1, -1)",1,28,"[[2, 1, 0]]",-z,E-Conversion-L22-28:press spigot,5
+5,"005 Seat(-1, 1)",1,26,"[[2, 1, 0]]",-z,E-Conversion-L22-26:press spigot,5
+6,"004 Seat(-1, -1)",1,25,"[[2, 1, 0]]",-z,E-Conversion-L22-25:press spigot,5
+7,008 Board,1,30,"[[2, 1, 0]]",-z,E-Conversion-E008:soldered; E-Conversion-E007:soldered,9
+8,009 Common bobbin,1,31,"[[2, 1, 0]]",-z,E-Conversion-E005:bond,5
+9,010 C3 witness,1,40,"[[2, 1, 0]]",-z,E-Conversion-E006:bond,5
+10,012 Terminal strip1,1,27,"[[2, 1, 0]]",-z,E-Conversion-E011:screw 2xM4x10 2.8 Nm; E-Conversion-L30-27:bond,5.7
+11,011 Terminal strip-1,1,24,"[[2, 1, 0]]",-z,E-Conversion-E003:screw 2xM4x10 2.8 Nm; E-Conversion-E004:bond,5.7
+12,015 Ferrite0,1,32,"[[2, 1, 0]]",-z,E-Conversion-E014:screw 2xM2x8 0.35 Nm,2.0
+13,014 Insulated exit1,1,35,"[[1, -1, 0]]",+y,E-Conversion-L35-32:threaded stud,3
+14,013 Insulated exit0,1,33,"[[1, -1, 0]]",+y,E-Conversion-L33-32:threaded stud,3
+15,019 C5,1,39,"[[2, 1, 0]]",-z,E-Conversion-E018:soldered,5
+16,018 C4,1,38,"[[2, 1, 0]]",-z,E-Conversion-E017:soldered,5
+17,017 C2,1,37,"[[2, 1, 0]]",-z,E-Conversion-E016:soldered,5
+18,016 C1,1,36,"[[2, 1, 0]]",-z,E-Conversion-E015:soldered,5
+19,020 Ferrite1,1,34,"[[2, 1, 0]]",-z,E-Conversion-E019:screw 2xM4x8 2.8 Nm,1.7
+20,002 Keyed pallet (start a bench sub-assembly),1,22,,place in bench vice or on datum plate,,2
+21,038 Land 22 Keyed pallet,1,B005,"[[2, 1, 0]]",-z,E-Conversion-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+22,037 Land 22 Keyed pallet,1,B004,"[[2, 1, 0]]",-z,E-Conversion-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+23,036 Land 22 Keyed pallet,1,B003,"[[2, 1, 0]]",-z,E-Conversion-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+24,035 Land 22 Keyed pallet,1,B002,"[[2, 1, 0]]",-z,E-Conversion-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+25,001 Foot,1,1 2 3 5 4 6 8,"[[2, 1, 0]]",-z,E-Conversion-B001-1:screw 24xM5x16 5.5 Nm,11.4
+26,027 Servo belt stage,1,9,"[[2, 1, 0]]",-z,E-Conversion-E025:screw 2xM4x10 2.8 Nm; E-Conversion-L6-9:screw 2xM4x10 2.8 Nm,2.4
+27,030 Track1,1,13 15,"[[2, 1, 0]]",-z,E-Conversion-E031:screw 5xM4x8 2.8 Nm,10.8
+28,033 Extension beam,1,16,"[[2, 1, 0]]",-z,E-Conversion-E034:screw 2xM4x16 2.8 Nm,1.7
+29,032 Drop bracket,1,17,"[[1, -1, 0]]",+y,E-Conversion-E035:screw 2xM4x20 2.8 Nm,1.7
+30,028 RGB depth camera,1,18,"[[0, 1, 0]]",-x,E-Conversion-E036:screw 2xM4x12 2.8 Nm,1.7
+31,021 Objective,1,19,"[[1, -1, 0]]",+y,E-Conversion-E037:screw 1xM4x8 2.8 Nm,1.4
+32,029 Track-1,1,11,"[[1, -1, 0]]",+y,E-Conversion-E030:screw 5xM4x8 2.8 Nm,10.8
+33,022 Front wing,1,7,"[[1, -1, 0]]",+y,E-Conversion-E026:screw 2xM4x10 2.8 Nm; E-Conversion-L4-7:screw 2xM4x20 2.8 Nm,2.4
+34,024 Darkfield1,1,21,"[[0, 1, 0]]",-x,E-Conversion-E039:bond,5
+35,023 Darkfield-1,1,20,"[[2, 1, 30], [1, 1, 0]]",-y then -z last 30 mm,E-Conversion-E038:bond,5
+36,026 Limit1,1,14,"[[1, -1, 0]]",+y,E-Conversion-E028:screw 1xM4x8 2.8 Nm,1.4
+37,025 Limit-1,1,12,"[[2, 1, 0]]",-z,E-Conversion-E029:screw 1xM4x8 2.8 Nm,1.4
+38,031 Drive,1,10,"[[2, 1, 0]]",-z,E-Conversion-E032:screw 2xM4x8 2.8 Nm,1.7

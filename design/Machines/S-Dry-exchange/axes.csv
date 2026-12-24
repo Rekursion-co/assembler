@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+S-Dry-exchange,S-Dry-exchange/X1,x,entry,servo,entry slide,1,170.0,mm,0.57,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.017,0.023,11.6,10.4,1.0,0.3,0.07,0.1,16.4,brake,force or stroke too large for a small actuator
+S-Dry-exchange,S-Dry-exchange/X2,x,exit,servo,exit slide,1,170.0,mm,0.57,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.017,0.023,11.6,10.4,1.0,0.3,0.07,0.1,16.4,brake,force or stroke too large for a small actuator
+S-Dry-exchange,S-Dry-exchange/Y3,y,drive,servo,Brake linear motor Y,1,400.0,mm,2.47,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2094,0.038,0.047,5.7,5.6,1.1,1.0,0.16,0.2,21.5,brake,

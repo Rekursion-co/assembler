@@ -1,0 +1,4 @@
+part_number,maker,module,teeth,bore_mm,length_mm,bending_Nm,flank_Nm,price_note,source_url,note
+CCLD-S1W-DF-1.0-20-B10-B10,JLCMC,1,20,10,16,5.75,0.33,,https://jlcmc.com/product/s/C06/CCLD,Soft teeth. The flank value is for continuous running
+SSG1-20,KHK,1,20,6,18,4.6,1.94,No price on the page. The same gear as SSG1-20J6 was shown at US$72.40 for one and US$63.10 in the next price step in a search result: ask for a quote,https://www.khkgears.us/catalog/product/SSG1-20,"Teeth hardened to 50 to 60 HRC and ground, face 8 mm, hub 17 x 10 mm. Only the teeth are hard. Worked here: bore 8H7, hub cut from 10 to 5 mm, thread M3 in the middle of the hub"
+SSG2-25E20,KHK,2,25,20,,52.7,27.0,,https://www.khkgears.us/catalog/product/SSG2-25,Travel of the cart of N01. Teeth hardened to 50 to 60 HRC and ground

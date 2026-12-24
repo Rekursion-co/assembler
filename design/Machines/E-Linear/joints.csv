@@ -1,0 +1,38 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+E-Linear-B001-1,023,001,B001,1,Sole plate,sole,screw,M5x12,20,counterbore,,5.5,3834,48.091,340.5,33.78,
+E-Linear-B001-B002,023,024,B001,B002,Sole plate,Land 20 F240 X motor rail,screw,M4x20,4,counterbore,,2.8,2371,2.705,113.5,12.53,
+E-Linear-B001-B003,023,025,B001,B003,Sole plate,Land 20 F240 X motor rail,screw,M4x20,4,counterbore,,2.8,2371,2.244,111.2,12.79,
+E-Linear-B002-20,024,002,B002,20,Land 20 F240 X motor rail,F240 X motor rail,screw,M4x10,2,vendor flange,,2.8,2371,0.765,110.0,6.47,
+E-Linear-B003-20,025,002,B003,20,Land 20 F240 X motor rail,F240 X motor rail,screw,M4x10,2,vendor flange,,2.8,2371,0.333,110.0,6.47,
+E-Linear-E011,001,018,2,3,mast,Y servo guide,screw,M5x16,6,vendor flange,,5.5,3834,64.339,421.7,8.18,
+E-Linear-E013,018,022,4,5,Y shoe,reach,screw,M4x16,6,counterbore,,2.8,1759,15.766,178.8,8.85,
+E-Linear-E014,020,022,6,5,offset bracket,reach,screw,M4x20,2,counterbore,,2.8,2371,7.962,139.8,5.09,
+E-Linear-E015,017,020,7,6,braked Z slide,offset bracket,screw,M4x16,2,counterbore,,2.8,1759,4.77,23.8,22.13,
+E-Linear-E020,016,017,9,8,crossarm,encoder runner,screw,M4x10,2,vendor flange,,2.8,2371,3.978,19.9,35.75,
+E-Linear-E016,021,022,17,5,inspection arm,reach,screw,M4x20,2,counterbore,,2.8,2371,3.34,116.7,6.09,
+E-Linear-E017,019,021,18,17,optical gap and Hall head,inspection arm,screw,M4x16,2,counterbore,,2.8,1759,0.631,10.0,52.78,
+E-Linear-E004,003,004,21,22,keyed sled,back iron,screw,M4x12,2,countersunk,,2.8,770,0.469,10.0,80.0,
+E-Linear-E021,015,016,10,9,force bridge,crossarm,screw,M4x10,1,vendor flange,,2.8,2371,0.225,35.0,10.16,
+E-Linear-E022,014,015,11,10,pinned dummy,force bridge,screw,M4x16,1,counterbore,,2.8,2371,0.183,10.0,35.56,
+E-Linear-E018,011,019,19,18,probe foot,optical gap and Hall head,plain slide,,0,,,,,0.171,10.0,9,"joint of probe foot, drawn in Units/"
+E-Linear-E006,005,008,23,24,N42,pole,plain slide,,0,,,,,0.148,35.0,9,no screw goes through this part: glued
+E-Linear-E008,004,010,22,27,back iron,return1,screw,M3x12,2,counterbore,,1.2,1358,0.132,35.0,11.64,
+E-Linear-E007,004,009,22,25,back iron,return0,screw,M3x12,2,counterbore,,1.2,1358,0.131,35.0,11.64,
+E-Linear-E005,004,005,22,23,back iron,N42,plain slide,,0,,,,,0.089,35.0,9,no screw goes through this part: glued
+E-Linear-E023,013,014,12,11,insulating shoe,pinned dummy,screw,M4x8,2,countersunk,,2.8,988,0.047,10.0,59.68,
+E-Linear-E025,012,013,16,12,end turn-194.5,insulating shoe,bond,,0,,,,,0.033,10.0,23.0,
+E-Linear-E027,012,013,14,12,winding leg1,insulating shoe,bond,,0,,,,,0.026,10.0,8.4,
+E-Linear-E024,012,013,15,12,end turn-218.5,insulating shoe,contact land,,0,,,,,0.023,10.0,,
+E-Linear-E010,007,010,28,27,comb1,return1,screw,M2.5x10,2,countersunk,,0.7,157,0.016,35.0,5.71,
+E-Linear-E026,012,013,13,12,winding leg0,insulating shoe,contact land,,0,,,,,0.015,10.0,,
+E-Linear-L23-28,005,007,23,28,N42,comb1,plain slide,,0,,,,,0.014,35.0,9,no screw goes through this part: glued
+E-Linear-L22-28,004,007,22,28,back iron,comb1,bond,,0,,,,,0.014,35.0,9.1,
+E-Linear-L23-26,005,006,23,26,N42,comb0,plain slide,,0,,,,,0.012,35.0,9,no screw goes through this part: glued
+E-Linear-L22-26,004,006,22,26,back iron,comb0,bond,,0,,,,,0.009,35.0,9.1,
+E-Linear-E009,006,009,26,25,comb0,return0,screw,M2.5x10,2,countersunk,,0.7,157,0.008,35.0,5.71,
+E-Linear-E003,002,003,20,21,F240 X motor rail,keyed sled,screw,M4x12,2,countersunk,,2.8,988,0.543,10.0,64.0,
+E-Linear-E001,001,001,1,2,sole,mast,one piece,,0,,,,,88.421,542.1,99,
+E-Linear-L14-16,012,012,14,16,winding leg1,end turn-194.5,one piece,,0,,,,,0.022,10.0,99,
+E-Linear-L13-15,012,012,13,15,winding leg0,end turn-218.5,one piece,,0,,,,,0.021,10.0,99,
+E-Linear-L14-15,012,012,14,15,winding leg1,end turn-218.5,one piece,,0,,,,,0.02,10.0,99,
+E-Linear-L13-16,012,012,13,16,winding leg0,end turn-194.5,contact land,,0,,,,,0.013,10.0,99,

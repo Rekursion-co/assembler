@@ -1,0 +1,18 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,DIO8,1,L-Issue-rack/F4 pressure sensor ready
+2,DIO8,2,L-Issue-rack/F4 pressure sensor in position
+2,DIO8,3,Vacuum pump
+2,DIO8,4,Vacuum valve
+2,DIO8,9,L-Issue-rack/F4 pressure sensor start
+2,DIO8,10,L-Issue-rack/F4 pressure sensor direction
+2,DIO8,11,code imager
+2,DIO8,12,Vacuum valve
+3,AI8,1,scale 1
+3,AI8,2,scale 2
+3,AI8,3,scale 3
+3,AI8,4,scale 4
+3,AI8,5,Vacuum level
+4,RL8,1,Vacuum pump

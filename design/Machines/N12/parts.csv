@@ -1,0 +1,33 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,LPin14,5,MAKE,"C45 ground, h6",56x14x14,0.0677,zinc phosphate and oil,mechanical,35.0,3
+002,LAnchor,4,MAKE,EN AW-6082-T651,36x55x40,0.2138,"clear anodise 10 um, mask bores",mechanical,381.4,6
+003,RPin14,17,MAKE,"C45 ground, h6",56x14x14,0.0677,zinc phosphate and oil,mechanical,35.0,3
+004,RAnchor,16,MAKE,EN AW-6082-T651,36x55x40,0.2138,"clear anodise 10 um, mask bores",mechanical,665.2,8
+005,Bed,1,MAKE,EN AW-6082-T651,760x300x6,3.6936,"clear anodise 10 um, mask bores",mechanical,1463.4,29
+006,LFoot,3,MAKE,EN AW-6082-T651,56x105x16,0.254,"clear anodise 10 um, mask bores",mechanical,1072.7,9
+007,RFoot,15,MAKE,EN AW-6082-T651,56x105x16,0.254,"clear anodise 10 um, mask bores",mechanical,639.2,6
+008,Lever,30,MAKE,S275JR,10x35x10,0.0275,zinc phosphate and oil,mechanical,35.0,2
+009,LPinSwitch,6,BUY,purchased,10x14x16,0.0022,none,switch,10.0,0
+010,RPinSwitch,18,BUY,purchased,10x14x16,0.0022,none,switch,10.0,0
+011,Link (drawn in Units/),28,UNIT,S275JR,630x12x12,0.7122,,mechanical,35.0,0
+012,Input (drawn in Units/),29,UNIT,S275JR,36x12x12,0.0407,,mechanical,35.0,0
+013,Grip,31,MAKE,NBR 70 Shore A,43x12x12,0.0058,none,mechanical,10.0,0
+014,LWorm,7,BUY,purchased,50x50x44,0.11,none,axis N12/Z1,2205.8,0
+015,RWorm,19,BUY,purchased,50x50x44,0.11,none,axis N12/Z1,215.3,0
+016,LScrew (drawn in Units/),8,UNIT,"C45 ground, h6",28x28x104,0.5027,,mechanical,2205.8,0
+017,RScrew (drawn in Units/),20,UNIT,"C45 ground, h6",28x28x104,0.5027,,mechanical,206.6,0
+018,LNutSleeve (drawn in Units/),9,UNIT,S275JR,50x50x110,1.0851,,mechanical,1567.2,0
+019,RNutSleeve (drawn in Units/),21,UNIT,S275JR,50x50x110,1.0851,,mechanical,206.6,0
+020,LForcePad,10,MAKE,S275JR,52x52x10,0.2123,zinc phosphate and oil,mechanical,1456.3,5
+021,RForcePad,22,MAKE,S275JR,52x52x10,0.2123,zinc phosphate and oil,mechanical,194.2,5
+022,Bridge,26,MAKE,EN AW-6082-T651,740x120x15,3.5964,"clear anodise 10 um, mask bores",mechanical,2067.2,28
+023,LGuideShoe,11,MAKE,EN AW-6082-T651,50x20x40,0.0564,"clear anodise 10 um, mask bores",mechanical,35.0,4
+024,RGuideShoe,23,MAKE,EN AW-6082-T651,50x20x40,0.0564,"clear anodise 10 um, mask bores",mechanical,2067.2,4
+025,LScaleHead,12,BUY,purchased,28x15x12,0.005,none,mechanical,10.0,0
+026,RScaleHead,24,BUY,purchased,28x15x12,0.005,none,mechanical,10.0,0
+027,Ballast,27,MAKE,S275JR,600x150x77,54.4005,zinc phosphate and oil,mechanical,834.6,24
+028,LStop,13,MAKE,EN AW-6082-T651,40x21x12,0.0272,"clear anodise 10 um, mask bores",mechanical,35.0,2
+029,RStop,25,MAKE,EN AW-6082-T651,40x21x12,0.0272,"clear anodise 10 um, mask bores",mechanical,35.0,2
+030,LRail,2,MAKE,S275JR,36x15x335,1.4201,zinc phosphate and oil,mechanical,627.6,6
+031,RRail,14,MAKE,S275JR,36x15x335,1.4201,zinc phosphate and oil,mechanical,1490.6,6
+032,Sole plate,B001,MAKE,EN AW-6082-T651,846x312x10,7.1267,"clear anodise 10 um, mask bores",mechanical,1085.4,20

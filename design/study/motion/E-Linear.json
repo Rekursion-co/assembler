@@ -1,0 +1,2831 @@
+{
+ "key": "E-Linear",
+ "parts": [
+  [
+   "sole",
+   "box",
+   -150,
+   -290,
+   0,
+   300,
+   280,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "mast",
+   "box",
+   -60,
+   -140,
+   10,
+   120,
+   60,
+   300,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Y servo guide",
+   "box",
+   -60,
+   -290,
+   310,
+   120,
+   260,
+   35,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Y shoe",
+   "box",
+   -55,
+   -230,
+   345,
+   110,
+   160,
+   15,
+   "steel",
+   "head"
+  ],
+  [
+   "reach",
+   "box",
+   -55,
+   -245,
+   360,
+   110,
+   195,
+   30,
+   "aluminium",
+   "head"
+  ],
+  [
+   "offset bracket",
+   "box",
+   55,
+   -245,
+   360,
+   65,
+   80,
+   25,
+   "aluminium",
+   "head"
+  ],
+  [
+   "braked Z slide",
+   "box",
+   66,
+   -235,
+   200,
+   50,
+   60,
+   160,
+   "bought",
+   "head"
+  ],
+  [
+   "encoder runner",
+   "box",
+   56,
+   -220,
+   267,
+   10,
+   30,
+   40,
+   "steel",
+   "ram"
+  ],
+  [
+   "crossarm",
+   "box",
+   -15,
+   -220,
+   267,
+   71,
+   30,
+   15,
+   "aluminium",
+   "ram"
+  ],
+  [
+   "force bridge",
+   "box",
+   -10,
+   -215,
+   247,
+   20,
+   20,
+   20,
+   "bought",
+   "ram"
+  ],
+  [
+   "pinned dummy",
+   "box",
+   -10,
+   -217,
+   233.73,
+   20,
+   24,
+   13.27,
+   "steel",
+   "ram"
+  ],
+  [
+   "insulating shoe",
+   "box",
+   -14,
+   -218,
+   230,
+   28,
+   26,
+   3.73,
+   "acetal",
+   "ram"
+  ],
+  [
+   "winding leg0",
+   "box",
+   -11.5,
+   -215.5,
+   222,
+   1,
+   21,
+   8,
+   "copper",
+   "ram"
+  ],
+  [
+   "winding leg1",
+   "box",
+   10.5,
+   -215.5,
+   222,
+   1,
+   21,
+   8,
+   "copper",
+   "ram"
+  ],
+  [
+   "end turn-218.5",
+   "box",
+   -11.5,
+   -218.5,
+   222,
+   23,
+   3,
+   8,
+   "copper",
+   "ram"
+  ],
+  [
+   "end turn-194.5",
+   "box",
+   -11.5,
+   -194.5,
+   222,
+   23,
+   3,
+   8,
+   "copper",
+   "ram"
+  ],
+  [
+   "inspection arm",
+   "box",
+   -105,
+   -235,
+   360,
+   50,
+   60,
+   25,
+   "aluminium",
+   "head"
+  ],
+  [
+   "optical gap and Hall head",
+   "box",
+   -100,
+   -225,
+   179,
+   34,
+   40,
+   181,
+   "bought",
+   "head"
+  ],
+  [
+   "probe foot",
+   "box",
+   -83,
+   -215,
+   179,
+   33,
+   20,
+   12,
+   "pcb",
+   "head"
+  ],
+  [
+   "F240 X motor rail",
+   "box",
+   -105,
+   -466,
+   116,
+   192,
+   62,
+   14,
+   "bought",
+   "fixed"
+  ],
+  [
+   "keyed sled",
+   "box",
+   -88,
+   -458,
+   130,
+   56,
+   46,
+   8,
+   "acetal",
+   "field"
+  ],
+  [
+   "back iron",
+   "box",
+   -80,
+   -451,
+   138,
+   40,
+   32,
+   5,
+   "steel",
+   "field"
+  ],
+  [
+   "N42",
+   "z",
+   -70,
+   -445,
+   143,
+   20,
+   20,
+   10,
+   "bought",
+   "field"
+  ],
+  [
+   "pole",
+   "box",
+   -70,
+   -445,
+   153,
+   20,
+   20,
+   12,
+   "steel",
+   "field"
+  ],
+  [
+   "return0",
+   "box",
+   -80,
+   -451,
+   143,
+   8,
+   32,
+   22,
+   "steel",
+   "field"
+  ],
+  [
+   "comb0",
+   "box",
+   -72,
+   -445,
+   143,
+   2,
+   20,
+   10,
+   "acetal",
+   "field"
+  ],
+  [
+   "return1",
+   "box",
+   -48,
+   -451,
+   143,
+   8,
+   32,
+   22,
+   "steel",
+   "field"
+  ],
+  [
+   "comb1",
+   "box",
+   -50,
+   -445,
+   143,
+   2,
+   20,
+   10,
+   "acetal",
+   "field"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": 0.992,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     2
+    ]
+   },
+   {
+    "event": "index to spindle",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "side_mm": 0.475
+   },
+   {
+    "event": "insert captive winding",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": 0
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": 0.009
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": -0.006
+   },
+   {
+    "event": "return carrier",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "park and grade",
+    "state": "PASS",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "residual": 0.007
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "identity or lot unavailable",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "identity or lot unavailable",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "reverse": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": -1,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     2
+    ]
+   },
+   {
+    "event": "quarantine dock",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "bias": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": 0.992,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     2
+    ]
+   },
+   {
+    "event": "index to spindle",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "side_mm": 0.33499999999999996
+   },
+   {
+    "event": "guide error",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": 0.992,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     2
+    ]
+   },
+   {
+    "event": "index to spindle",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "side_mm": 0.475
+   },
+   {
+    "event": "insert captive winding",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "brake set, reconcile dock manually",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "bind": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": 0.992,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     2
+    ]
+   },
+   {
+    "event": "index to spindle",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "side_mm": 0.475
+   },
+   {
+    "event": "insert captive winding",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 3.4905,
+    "end_mm": 4
+   },
+   {
+    "event": "binding",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "wear": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": 0.992,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     2
+    ]
+   },
+   {
+    "event": "index to spindle",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "side_mm": 0.475
+   },
+   {
+    "event": "insert captive winding",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": 0
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": 0.009
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": 0.05
+   },
+   {
+    "event": "return carrier",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "park and grade",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "residual": 0.007
+   }
+  ],
+  "fatigue": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": 0.992,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     2
+    ]
+   },
+   {
+    "event": "index to spindle",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "side_mm": 0.475
+   },
+   {
+    "event": "insert captive winding",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": 0
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": 0.009
+   },
+   {
+    "event": "seat reference",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -62.5
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 1.5,
+    "N": 2.426796296296297,
+    "end_mm": 2.5
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61.75
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0.75,
+    "N": 1.4786481481481486,
+    "end_mm": 3.25
+   },
+   {
+    "event": "loaded traverse",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      -61
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "stroke": 0,
+    "N": 0.5305000000000001,
+    "end_mm": 4
+   },
+   {
+    "event": "withdraw and reread",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      60,
+      0,
+      0
+     ]
+    },
+    "seat": -0.006
+   },
+   {
+    "event": "return carrier",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "park and grade",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "residual": 0.04
+   }
+  ],
+  "gap": [
+   {
+    "event": "N02 seated F240, retain dock lock",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "ram": [
+      0,
+      0,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "read field",
+    "state": "RUN",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    },
+    "ratio": 0.992,
+    "gaps": [
+     2.01,
+     2,
+     1.99,
+     1.91
+    ]
+   },
+   {
+    "event": "quarantine dock",
+    "state": "HOLD",
+    "move": {
+     "head": [
+      0,
+      -230,
+      0
+     ],
+     "ram": [
+      0,
+      -230,
+      0
+     ],
+     "field": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   5425,
+   490,
+   1420,
+   180
+  ]
+ ],
+ "extra": []
+}

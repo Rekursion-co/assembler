@@ -1,0 +1,3 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Datum-fixture,H-Datum-fixture/Y1,y,lift,servo,Servo rail,1,435.0,mm,6.1,30,study: 29.5 N static,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.097,0.111,2.2,2.3,1.1,2.2,0.4,0.5,38.7,none,
+H-Datum-fixture,H-Datum-fixture/Z2,z,lift,servo,Brake ram,1,60.0,mm,4.81,30,study: 29.5 N static,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,645,0.23,0.246,1.6,1.8,3.7,0.5,0.96,1.0,30.4,brake,

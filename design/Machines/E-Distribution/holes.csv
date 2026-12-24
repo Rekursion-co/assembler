@@ -1,0 +1,169 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,E-Distribution-E001,1,Adapter,940.0,2310.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-E001,1,Adapter,980.0,2370.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-E002,1,Adapter,1020.0,2310.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-E002,1,Adapter,1060.0,2370.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-B001-1,1,Adapter,846.25,2066.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,846.25,2583.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,923.125,2066.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,923.125,2583.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,1000.0,2066.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,1000.0,2583.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,1076.875,2066.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,1076.875,2583.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,1153.75,2066.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Distribution-B001-1,1,Adapter,1153.75,2583.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+005,E-Distribution-E011,21,Panel,929.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E011,21,Panel,929.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E011,21,Panel,951.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E011,21,Panel,951.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E009,21,Panel,969.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E009,21,Panel,969.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E009,21,Panel,991.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E009,21,Panel,991.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E010,21,Panel,1009.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E010,21,Panel,1009.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E010,21,Panel,1031.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E010,21,Panel,1031.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E012,21,Panel,1049.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E012,21,Panel,1049.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E012,21,Panel,1071.0,1916.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+005,E-Distribution-E012,21,Panel,1071.0,1944.0,576.0,z,1,4.5,7.0,clearance,4,countersunk,8,2.48,0
+006,E-Distribution-E014,23,Key block 0,932.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+006,E-Distribution-E015,23,Key block 0,948.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+006,E-Distribution-E022,23,Key block 0,932.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+006,E-Distribution-E023,23,Key block 0,948.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+006,E-Distribution-E011,23,Key block 0,929.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+006,E-Distribution-E011,23,Key block 0,929.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+006,E-Distribution-E011,23,Key block 0,951.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+006,E-Distribution-E011,23,Key block 0,951.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+007,E-Distribution-E016,32,Key block 1,972.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+007,E-Distribution-E017,32,Key block 1,988.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+007,E-Distribution-E024,32,Key block 1,972.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+007,E-Distribution-E025,32,Key block 1,988.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+007,E-Distribution-E009,32,Key block 1,969.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+007,E-Distribution-E009,32,Key block 1,969.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+007,E-Distribution-E009,32,Key block 1,991.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+007,E-Distribution-E009,32,Key block 1,991.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+008,E-Distribution-E018,41,Key block 2,1012.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+008,E-Distribution-E019,41,Key block 2,1028.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+008,E-Distribution-E026,41,Key block 2,1012.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+008,E-Distribution-E027,41,Key block 2,1028.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+008,E-Distribution-E010,41,Key block 2,1009.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+008,E-Distribution-E010,41,Key block 2,1009.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+008,E-Distribution-E010,41,Key block 2,1031.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+008,E-Distribution-E010,41,Key block 2,1031.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+009,E-Distribution-E020,50,Key block 3,1052.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+009,E-Distribution-E021,50,Key block 3,1068.0,1907.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+009,E-Distribution-E028,50,Key block 3,1052.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+009,E-Distribution-E029,50,Key block 3,1068.0,1957.0,603.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+009,E-Distribution-E012,50,Key block 3,1049.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+009,E-Distribution-E012,50,Key block 3,1049.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+009,E-Distribution-E012,50,Key block 3,1071.0,1916.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+009,E-Distribution-E012,50,Key block 3,1071.0,1944.0,583.0,z,1,3.3,11.0,tapped,4,,0,0,9.0
+011,E-Distribution-E014,24,Pad 0,932.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+012,E-Distribution-E015,26,Pad 2,948.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+013,E-Distribution-E022,28,Pad 1,932.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+014,E-Distribution-E023,30,Pad 3,948.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+015,E-Distribution-E016,33,Pad 4,972.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+016,E-Distribution-E017,35,Pad 6,988.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+017,E-Distribution-E024,37,Pad 5,972.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+018,E-Distribution-E025,39,Pad 7,988.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+019,E-Distribution-E018,42,Pad 8,1012.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+020,E-Distribution-E019,44,Pad 10,1028.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+021,E-Distribution-E026,46,Pad 9,1012.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+022,E-Distribution-E027,48,Pad 11,1028.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+023,E-Distribution-E020,51,Pad 12,1052.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+024,E-Distribution-E021,53,Pad 14,1068.0,1907.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+025,E-Distribution-E028,55,Pad 13,1052.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+026,E-Distribution-E029,57,Pad 15,1068.0,1957.0,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+043,E-Distribution-E039,20,Die,990.0,2134.0,692.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+043,E-Distribution-E039,20,Die,1010.0,2146.0,692.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+043,E-Distribution-SL01,20,Die,932.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL02,20,Die,948.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL03,20,Die,932.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL04,20,Die,948.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL05,20,Die,972.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL06,20,Die,988.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL07,20,Die,972.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL08,20,Die,988.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL09,20,Die,1012.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL10,20,Die,1028.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL11,20,Die,1012.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL12,20,Die,1028.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL13,20,Die,1052.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL14,20,Die,1068.0,2117.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL15,20,Die,1052.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-SL16,20,Die,1068.0,2167.0,680.0,z,1,1.05,12.0,clearance,0,,0.0,0.0,0
+043,E-Distribution-BR016,20,Die,952.5,2137.5,692.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+043,E-Distribution-BR017,20,Die,970.5,2111.5,692.0,z,-1,4.2,12.0,tapped,5,,0.0,0.0,12.0
+043,E-Distribution-BR018,20,Die,952.5,2111.5,692.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-E007,2,Pier -135,870.0,2070.0,785.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-E007,2,Pier -135,890.0,2115.0,785.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-BR001,2,Pier -135,865.0,2097.5,725.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-BR002,2,Pier -135,865.0,2115.5,749.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,E-Distribution-BR003,2,Pier -135,865.0,2115.5,725.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-E006,3,Rear pier -135,870.0,2480.0,785.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-E006,3,Rear pier -135,890.0,2525.0,785.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-BR004,3,Rear pier -135,865.0,2479.5,749.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,E-Distribution-BR005,3,Rear pier -135,865.0,2494.5,725.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-BR006,3,Rear pier -135,865.0,2479.5,725.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-BR010,7,Pier 105,1135.0,2093.5,722.5,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-BR011,7,Pier 105,1135.0,2115.5,746.5,x,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,E-Distribution-BR012,7,Pier 105,1135.0,2115.5,722.5,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-E030,8,Rear pier 105,1110.0,2480.0,785.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-E030,8,Rear pier 105,1130.0,2525.0,785.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,E-Distribution-BR013,8,Rear pier 105,1135.0,2479.5,746.5,x,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,E-Distribution-BR014,8,Rear pier 105,1135.0,2494.5,722.5,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,E-Distribution-BR015,8,Rear pier 105,1135.0,2479.5,722.5,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+049,E-Distribution-E033,5,Truck -135,871.25,2273.25,830.0,z,-1,4.2,7.5,tapped,5,,0,0,5.0
+049,E-Distribution-E033,5,Truck -135,888.75,2350.75,830.0,z,-1,4.2,7.5,tapped,5,,0,0,5.0
+050,E-Distribution-E057,10,Truck 105,1110.0,2272.0,830.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+050,E-Distribution-E057,10,Truck 105,1130.0,2352.0,830.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+050,E-Distribution-BR007,10,Truck 105,1109.0,2335.0,815.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+050,E-Distribution-BR008,10,Truck 105,1123.0,2350.0,815.0,z,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+050,E-Distribution-BR009,10,Truck 105,1123.0,2335.0,815.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+051,E-Distribution-E056,12,Crossbeam,1110.0,2120.0,830.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+051,E-Distribution-E056,12,Crossbeam,1130.0,2160.0,830.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+051,E-Distribution-E037,12,Crossbeam,1060.0,2130.0,830.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+051,E-Distribution-E037,12,Crossbeam,1075.0,2150.0,830.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+051,E-Distribution-E036,12,Crossbeam,926.0,2130.0,830.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+051,E-Distribution-E036,12,Crossbeam,941.0,2150.0,830.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+051,E-Distribution-E035,12,Crossbeam,973.0,2125.0,830.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+051,E-Distribution-E035,12,Crossbeam,1027.0,2155.0,830.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+051,E-Distribution-E034,12,Crossbeam,870.0,2120.0,830.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+051,E-Distribution-E034,12,Crossbeam,890.0,2160.0,830.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+052,E-Distribution-E034,6,Arm -135,870.0,2120.0,854.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+052,E-Distribution-E034,6,Arm -135,890.0,2160.0,854.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+052,E-Distribution-E033,6,Arm -135,871.25,2273.25,854.0,z,-1,5.5,24.0,clearance,5,counterbore,10.0,9.0,0
+052,E-Distribution-E033,6,Arm -135,888.75,2350.75,854.0,z,-1,5.5,24.0,clearance,5,counterbore,10.0,9.0,0
+053,E-Distribution-E057,11,Arm 105,1110.0,2272.0,854.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+053,E-Distribution-E057,11,Arm 105,1130.0,2352.0,854.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+053,E-Distribution-E056,11,Arm 105,1110.0,2120.0,854.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+053,E-Distribution-E056,11,Arm 105,1130.0,2160.0,854.0,z,-1,4.5,24.0,clearance,4,counterbore,8.0,12.0,0
+054,E-Distribution-B001-B002,B001,Sole plate,927.0,1897.4,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-B002,B001,Sole plate,965.0,1914.6,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-B003,B001,Sole plate,927.0,1945.4,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-B003,B001,Sole plate,965.0,1962.6,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-B004,B001,Sole plate,1035.0,1897.4,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-B004,B001,Sole plate,1073.0,1914.6,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-B005,B001,Sole plate,1035.0,1945.4,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-B005,B001,Sole plate,1073.0,1962.6,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+054,E-Distribution-B001-1,B001,Sole plate,846.25,2066.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,846.25,2583.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,923.125,2066.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,923.125,2583.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,1000.0,2066.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,1000.0,2583.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,1076.875,2066.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,1076.875,2583.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,1153.75,2066.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+054,E-Distribution-B001-1,B001,Sole plate,1153.75,2583.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+055,E-Distribution-B001-B002,B002,Land 21 Panel,927.0,1897.4,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+055,E-Distribution-B001-B002,B002,Land 21 Panel,965.0,1914.6,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+056,E-Distribution-B001-B003,B003,Land 21 Panel,927.0,1945.4,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+056,E-Distribution-B001-B003,B003,Land 21 Panel,965.0,1962.6,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+057,E-Distribution-B001-B004,B004,Land 21 Panel,1035.0,1897.4,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+057,E-Distribution-B001-B004,B004,Land 21 Panel,1073.0,1914.6,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+058,E-Distribution-B001-B005,B005,Land 21 Panel,1035.0,1945.4,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+058,E-Distribution-B001-B005,B005,Land 21 Panel,1073.0,1962.6,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0

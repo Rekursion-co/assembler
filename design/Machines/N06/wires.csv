@@ -1,0 +1,13 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,exhaust watch,pressure switch 20-200 Pa,"on this rail, 6 mm hose to the tap in the pipe",DIO8,2,1,signal,2,0.25,0.74,24,0.02,0.01
+W002,N06/X1a Closing slide-1,6,"setpoint, position, 12 V, 0 V",AO8,3,1,shielded signal,5,0.25,1.64,12,0.25,0.53
+W003,N06/X1b Closing slide1,22,"setpoint, position, 12 V, 0 V",AO8,3,2,shielded signal,5,0.25,1.64,12,0.25,0.53
+W004,N06/Y2a Y belt way-1,2,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-20.2,motor cable,2,,10.0,48,2.5,
+W005,N06/Y2b Y belt way1,18,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-20.3,motor cable,2,,5.0,48,2.5,
+W006,N06/Z3a Lift screw-1,5,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-20.4,motor cable,2,,10.0,48,2.5,
+W007,N06/Z3b Lift screw1,21,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-21.1,motor cable,2,,10.0,48,2.5,
+W008,N06/R4a Braked rotary-1,8,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-19.4,motor cable,2,,10.0,48,2.0,
+W009,N06/R4b Braked rotary1,24,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-20.1,motor cable,2,,10.0,48,2.0,
+W010,Load cell-1,12,"transmitter, 4 to 20 mA",AI8,4,3,shielded signal,4,0.25,0.89,24,0.05,0.03
+W011,Load cell1,28,"transmitter, 4 to 20 mA",AI8,4,4,shielded signal,4,0.25,0.88,24,0.05,0.03
+W012,Grazing inspection,37,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.72,24,0.02,0.01

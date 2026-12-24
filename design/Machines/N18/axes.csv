@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N18,N18/X1,x,cart,servo,"Motor guide-1, Motor guide1",1,970.0,mm,12.63,0,,CS-42,belt 60 mm/rev with 5:1 gearbox,4-axis EtherCAT step drive,1900,0.051,0.067,3.9,3.6,1.3,6.0,0.21,0.3,16.2,brake,ganged pair
+N18,N18/Z2,z,inner,servo,Lift drive inner,1,250.0,mm,4.69,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2110,0.07,0.088,3.1,3.0,1.1,1.2,0.29,0.4,25.0,brake,
+N18,N18/Z3,z,outer,servo,Lift drive outer,1,250.0,mm,4.69,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2110,0.07,0.088,3.1,3.0,1.1,1.2,0.29,0.4,25.0,brake,
+N18,N18/Z4,z,down,servo,"Cross wedge-1, Cross wedge1",2,24.0,mm,6.46,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1026,0.047,0.056,6.7,6.8,2.3,0.3,0.2,0.2,17.3,brake,ganged pair
+N18,N18/Z5,z,up,servo,"Origin wedge-1, Origin wedge1",2,24.0,mm,5.98,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1026,0.047,0.056,6.7,6.8,2.3,0.3,0.2,0.2,17.3,brake,ganged pair
+N18,N18/F6,feed,,servo,"Powered track0-1, Powered track01, Powered track1-1, Powered track11, Powered track2-1, Powered track21",6,0.0,mm,0.5,24,"calculated, see forces.csv",CS-42S,belt 60 mm/rev,4-axis EtherCAT step drive,150,0.289,0.321,1.5,1.6,16.0,66.7,1.03,1.1,6.6,none,"roller tracks, one motor a zone"
+N18,N18/F7,feed,,servo,"Receiver belt-1, Receiver belt1, Pickup belt-1, Pickup belt1",4,0.0,mm,0.5,24,"calculated, see forces.csv",CS-42S,belt 60 mm/rev,4-axis EtherCAT step drive,150,0.289,0.321,1.5,1.6,16.0,66.7,1.03,1.1,6.6,none,transfer belts

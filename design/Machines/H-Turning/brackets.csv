@@ -1,0 +1,33 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,clamp on the bench,Parting insert,H-Turning_holder,,,,,with the unit drawn in Units/
+2,glue on the bench,J224,Cassette seat,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x38 mm. Leave it overnight"
+3,screw on,Bed,J226,4 x M5x16,4.8,from below,"(945.5, 2181.5, 475.0) (984.5, 2210.5, 475.0) (945.5, 2210.5, 475.0) (984.5, 2181.5, 475.0)",
+4,screws of the machine parts,Ram,Cassette seat,,,,,see joints.csv and screws.csv
+5,screw on,Bed with J225,rail of Guided electric lift,2 x M4x25,2.4,from below,"(959.0, 2219.0, 486.55) (971.0, 2219.0, 486.55)",
+6,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+7,screws of the machine parts,Cassette seat,Catch cup,,,,,see joints.csv and screws.csv
+8,screw on,Carriage,nut of Feed motor,2 x M5x16,4.8,from the back (towards -y),"(1071.5, 2220.0, 634.5) (1076.5, 2220.0, 653.5)",
+9,screw on,J222,fixed block of Feed motor,2 x M4x16,2.4,from below,"(1086.05, 2200.0, 630.0) (1097.05, 2196.0, 630.0)",
+10,screw on,J222,Slide riser,"1 x M4x12, 1 x M4x16",2.4,from the front (towards +y),"(1070.05, 2212.0, 592.0) (1077.05, 2212.0, 599.0)",
+11,screw on,J223,carriage of Guided electric lift,8 x M3x10,1.0,from the back (towards -y),"(957.5, 2233.0, 500.0) (957.5, 2233.0, 550.0) (972.5, 2233.0, 500.0) (972.5, 2233.0, 550.0) (957.5, 2233.0, 510.0) (957.5, 2233.0, 560.0) (972.5, 2233.0, 510.0) (972.5, 2233.0, 560.0)",threads of the bought part
+12,screw on,Ram,J223,4 x M5x16,4.8,from the right (towards -x),"(984.0, 2229.5, 510.5) (984.0, 2250.5, 549.5) (984.0, 2229.5, 549.5) (984.0, 2250.5, 510.5)",
+13,screw on,J224,nut of Guided electric lift,2 x M5x16,4.8,from the right (towards -x),"(975.0, 2191.5, 576.5) (975.0, 2210.5, 583.5)",
+14,screw on,rail of Guided electric lift,J226,"2 x M5x12, 1 x M5x16",4.8,from the back (towards -y),"(959.5, 2215.0, 517.05) (965.5, 2215.0, 491.05) (970.5, 2215.0, 517.05)",
+15,screw on,J227,rail of Guided electric lift,2 x M4x16,2.4,from the left (towards +x),"(955.0, 2219.0, 525.07) (955.0, 2219.0, 578.07)",
+16,screw on,rail of Guided electric lift,fixed block of Guided electric lift,2 x M5x12,4.8,from the back (towards -y),"(959.5, 2215.0, 566.5) (970.5, 2215.0, 555.5)",
+17,screws of the machine parts,Column,Head,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Bed,Slide riser,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Rear,Column,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Catch cup,Photogate collar,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Door,Corner block Door Bed 1,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Bed,Corner block Door Bed 1,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Door,Corner block Door Bed 2,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Bed,Corner block Door Bed 2,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Shield -169,Corner block Shield -169 Bed 1,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,Bed,Corner block Shield -169 Bed 1,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,Shield -169,Corner block Shield -169 Bed 2,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,Bed,Corner block Shield -169 Bed 2,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,Shield 164,Corner block Shield 164 Bed 1,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,Bed,Corner block Shield 164 Bed 1,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,Shield 164,Corner block Shield 164 Bed 2,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,Bed,Corner block Shield 164 Bed 2,,,,,see joints.csv and screws.csv

@@ -1,0 +1,15 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Telemetry imager
+2,AO8,1,E-Storage/X1 Insulation slide setpoint
+3,AI8,1,E-Storage/X1 Insulation slide position
+4,DIO8,1,Seat sensor plate
+4,DIO8,2,Flag reader
+4,DIO8,3,Latching magnet-1
+4,DIO8,4,Latching magnet1
+5,RL8,1,Latching magnet-1 1
+5,RL8,2,Latching magnet-1 2
+5,RL8,3,Latching magnet1 1
+5,RL8,4,Latching magnet1 2

@@ -1,0 +1,2276 @@
+{
+ "key": "H-Finger-jig",
+ "parts": [
+  [
+   "base",
+   "box",
+   -110,
+   -85,
+   0,
+   220,
+   170,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "riser-68",
+   "box",
+   -68,
+   -35,
+   10,
+   20,
+   70,
+   106,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "riser48",
+   "box",
+   48,
+   -35,
+   10,
+   20,
+   70,
+   106,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "cassette",
+   "box",
+   -72,
+   -36,
+   116,
+   144,
+   72,
+   16,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "blank-1",
+   "box",
+   -20,
+   -9,
+   132,
+   10,
+   18,
+   38,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "pad-1",
+   "box",
+   -10,
+   -9,
+   132,
+   4,
+   18,
+   14,
+   "rubber",
+   "fixed"
+  ],
+  [
+   "M3 head-1",
+   "x",
+   -22,
+   -2.5,
+   136.5,
+   2,
+   5,
+   5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "mount stud-1",
+   "z",
+   -17,
+   -2,
+   170,
+   4,
+   4,
+   5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "reaction fence-1",
+   "box",
+   -25,
+   -9,
+   148,
+   5,
+   18,
+   11,
+   "steel",
+   "fixed"
+  ],
+  [
+   "fence foot-1",
+   "box",
+   -25,
+   -9,
+   132,
+   3,
+   18,
+   16,
+   "steel",
+   "fixed"
+  ],
+  [
+   "end-13-1",
+   "box",
+   -20,
+   -13,
+   132,
+   10,
+   4,
+   22,
+   "steel",
+   "fixed"
+  ],
+  [
+   "end9-1",
+   "box",
+   -20,
+   9,
+   132,
+   10,
+   4,
+   22,
+   "steel",
+   "fixed"
+  ],
+  [
+   "return actuator-1 wall 1",
+   "box",
+   -66,
+   -9,
+   132,
+   34,
+   4.8,
+   45,
+   "bought",
+   "fixed"
+  ],
+  [
+   "return actuator-1 wall 2",
+   "box",
+   -66,
+   4.2,
+   132,
+   34,
+   4.8,
+   45,
+   "bought",
+   "fixed"
+  ],
+  [
+   "return actuator-1 wall 3",
+   "box",
+   -66,
+   -4.2,
+   132,
+   34,
+   8.4,
+   37.80000000000001,
+   "bought",
+   "fixed"
+  ],
+  [
+   "return actuator-1 wall 4",
+   "box",
+   -66,
+   -4.2,
+   175.2,
+   34,
+   8.4,
+   1.8000000000000114,
+   "bought",
+   "fixed"
+  ],
+  [
+   "hook-1",
+   "box",
+   -32,
+   -4,
+   170,
+   15,
+   8,
+   5,
+   "steel",
+   "hook-1"
+  ],
+  [
+   "lock sensor-1",
+   "box",
+   -32,
+   -3,
+   132,
+   6,
+   6,
+   37,
+   "bought",
+   "fixed"
+  ],
+  [
+   "profile camera-1",
+   "box",
+   -25,
+   19,
+   132,
+   17,
+   14,
+   52,
+   "bought",
+   "fixed"
+  ],
+  [
+   "blank1",
+   "box",
+   10,
+   -9,
+   132,
+   10,
+   18,
+   38,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "pad1",
+   "box",
+   6,
+   -9,
+   132,
+   4,
+   18,
+   14,
+   "rubber",
+   "fixed"
+  ],
+  [
+   "M3 head1",
+   "x",
+   20,
+   -2.5,
+   136.5,
+   2,
+   5,
+   5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "mount stud1",
+   "z",
+   13,
+   -2,
+   170,
+   4,
+   4,
+   5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "reaction fence1",
+   "box",
+   20,
+   -9,
+   148,
+   5,
+   18,
+   11,
+   "steel",
+   "fixed"
+  ],
+  [
+   "fence foot1",
+   "box",
+   22,
+   -9,
+   132,
+   3,
+   18,
+   16,
+   "steel",
+   "fixed"
+  ],
+  [
+   "end-131",
+   "box",
+   10,
+   -13,
+   132,
+   10,
+   4,
+   22,
+   "steel",
+   "fixed"
+  ],
+  [
+   "end91",
+   "box",
+   10,
+   9,
+   132,
+   10,
+   4,
+   22,
+   "steel",
+   "fixed"
+  ],
+  [
+   "return actuator1 wall 1",
+   "box",
+   32,
+   -9,
+   132,
+   34,
+   4.8,
+   45,
+   "bought",
+   "fixed"
+  ],
+  [
+   "return actuator1 wall 2",
+   "box",
+   32,
+   4.2,
+   132,
+   34,
+   4.8,
+   45,
+   "bought",
+   "fixed"
+  ],
+  [
+   "return actuator1 wall 3",
+   "box",
+   32,
+   -4.2,
+   132,
+   34,
+   8.4,
+   37.80000000000001,
+   "bought",
+   "fixed"
+  ],
+  [
+   "return actuator1 wall 4",
+   "box",
+   32,
+   -4.2,
+   175.2,
+   34,
+   8.4,
+   1.8000000000000114,
+   "bought",
+   "fixed"
+  ],
+  [
+   "hook1",
+   "box",
+   17,
+   -4,
+   170,
+   15,
+   8,
+   5,
+   "steel",
+   "hook1"
+  ],
+  [
+   "lock sensor1",
+   "box",
+   26,
+   -3,
+   132,
+   6,
+   6,
+   37,
+   "bought",
+   "fixed"
+  ],
+  [
+   "profile camera1",
+   "box",
+   8,
+   19,
+   132,
+   17,
+   14,
+   52,
+   "bought",
+   "fixed"
+  ],
+  [
+   "servo rail wall 1",
+   "box",
+   -5,
+   -36,
+   132,
+   10,
+   20,
+   1.8000000000000114,
+   "bought",
+   "fixed"
+  ],
+  [
+   "servo rail wall 2",
+   "box",
+   -5,
+   -36,
+   144.2,
+   10,
+   20,
+   9.800000000000011,
+   "bought",
+   "fixed"
+  ],
+  [
+   "servo rail wall 3",
+   "box",
+   -5,
+   -36,
+   133.8,
+   1.7999999999999998,
+   20,
+   10.399999999999977,
+   "bought",
+   "fixed"
+  ],
+  [
+   "servo rail wall 4",
+   "box",
+   3.2,
+   -36,
+   133.8,
+   1.7999999999999998,
+   20,
+   10.399999999999977,
+   "bought",
+   "fixed"
+  ],
+  [
+   "pull stem",
+   "box",
+   -3,
+   -16,
+   134,
+   6,
+   12,
+   10,
+   "steel",
+   "pull"
+  ],
+  [
+   "expander",
+   "box",
+   -4,
+   -4,
+   134,
+   8,
+   8,
+   10,
+   "bought",
+   "pull"
+  ],
+  [
+   "shoe-1",
+   "box",
+   -5,
+   -4,
+   134,
+   1,
+   8,
+   10,
+   "steel",
+   "shoe-1"
+  ],
+  [
+   "shoe1",
+   "box",
+   4,
+   -4,
+   134,
+   1,
+   8,
+   10,
+   "steel",
+   "shoe1"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": 3
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      5,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": 3
+   },
+   {
+    "event": "Contact both faces",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Force control to 5 percent strain",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    },
+    "normal_N": 20.0
+   },
+   {
+    "event": "Apply 12 N tangential proof",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      -0.06,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      -0.06,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      -0.06,
+      0
+     ]
+    },
+    "reserve_N": 8.0
+   },
+   {
+    "event": "Unload shear",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Require second qualified serial before exchange",
+    "state": "PASS",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "predicted_seconds": 9
+   }
+  ],
+  "parent": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "swapped": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   }
+  ],
+  "peel": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   }
+  ],
+  "latch": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -4,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": -1
+   }
+  ],
+  "power": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate with one hook open",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "pair": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.16
+   }
+  ],
+  "slip": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": 3
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      5,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": 3
+   },
+   {
+    "event": "Contact both faces",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Force control to 5 percent strain",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    },
+    "normal_N": 20.0
+   },
+   {
+    "event": "Apply 12 N tangential proof",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      -0.9,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      -0.9,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      -0.9,
+      0
+     ]
+    },
+    "reserve_N": -5.6
+   }
+  ],
+  "return": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -4,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": -1
+   }
+  ],
+  "second": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": 3
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      5,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": 3
+   },
+   {
+    "event": "Contact both faces",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Force control to 5 percent strain",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    },
+    "normal_N": 20.0
+   },
+   {
+    "event": "Apply 12 N tangential proof",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      -0.06,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      -0.06,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      -0.06,
+      0
+     ]
+    },
+    "reserve_N": 8.0
+   },
+   {
+    "event": "Unload shear",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      -1,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      1,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Require second qualified serial before exchange",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "predicted_seconds": 9
+   }
+  ],
+  "signal": [
+   {
+    "event": "Cassette seated and powered",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare both top planes and pad codes",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "delta_mm": 0.03
+   },
+   {
+    "event": "Cycle spring hook under independent support",
+    "state": "RUN",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      -5,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove engagement",
+    "state": "HOLD",
+    "move": {
+     "pull": [
+      0,
+      0,
+      0
+     ],
+     "hook-1": [
+      0,
+      0,
+      0
+     ],
+     "shoe-1": [
+      0,
+      0,
+      0
+     ],
+     "hook1": [
+      0,
+      0,
+      0
+     ],
+     "shoe1": [
+      0,
+      0,
+      0
+     ]
+    },
+    "overlap_mm": 3
+   }
+  ]
+ },
+ "poses": [
+  [
+   2515,
+   490,
+   820,
+   180
+  ]
+ ],
+ "extra": []
+}

@@ -1,0 +1,13 @@
+sequence,step,axis,start,target,seconds
+nominal,4,L-Lot-gate/Y1,0.0,-166.0,1.556
+nominal,5,L-Lot-gate/Y1,-166.0,0.0,1.556
+unreadable,4,L-Lot-gate/Y1,0.0,-166.0,1.556
+unreadable,5,L-Lot-gate/Y1,-166.0,0.0,1.556
+clone,4,L-Lot-gate/Y1,0.0,-166.0,1.556
+clone,5,L-Lot-gate/Y1,-166.0,0.0,1.556
+tail,4,L-Lot-gate/Y1,0.0,-166.0,1.556
+tail,5,L-Lot-gate/Y1,-166.0,0.0,1.556
+blackout,4,L-Lot-gate/Y1,0.0,-166.0,1.556
+blackout,5,L-Lot-gate/Y1,-166.0,0.0,1.556
+replay,4,L-Lot-gate/Y1,0.0,-166.0,1.556
+replay,5,L-Lot-gate/Y1,-166.0,0.0,1.556

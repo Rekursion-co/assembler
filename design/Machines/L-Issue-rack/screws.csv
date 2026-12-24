@@ -1,0 +1,80 @@
+joint,head_item,head_part,thread_item,thread_part,x,y,z,axis,driver_side,M,L,head_dia,style,slides
+L-Issue-rack-B001-1,001,1,021,B001,626.25,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,626.25,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,709.306,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,709.306,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,792.361,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,792.361,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,875.417,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,875.417,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,958.472,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,958.472,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1041.528,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1041.528,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1124.583,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1124.583,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1207.639,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1207.639,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1290.694,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1290.694,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1373.75,1996.25,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-B001-1,001,1,021,B001,1373.75,2483.75,467.0,z,1,5,16,8.5,countersunk,
+L-Issue-rack-E027,020,10,018,5,655.0,2296.0,872.0,z,1,4,16,7.0,counterbore,
+L-Issue-rack-E027,020,10,018,5,655.0,2356.0,872.0,z,1,4,16,7.0,counterbore,
+L-Issue-rack-E027,020,10,018,5,685.0,2296.0,872.0,z,1,4,16,7.0,counterbore,
+L-Issue-rack-E027,020,10,018,5,685.0,2356.0,872.0,z,1,4,16,7.0,counterbore,
+L-Issue-rack-E001,002,18,001,1,704.25,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E001,002,18,001,1,788.75,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E001,002,18,001,1,873.25,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E001,002,18,001,1,957.75,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E001,002,18,001,1,1042.25,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E001,002,18,001,1,1126.75,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E001,002,18,001,1,1211.25,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E001,002,18,001,1,1295.75,2120.0,525.0,z,1,5,12,8.5,vendor flange,19
+L-Issue-rack-E004,004,22,002,19,845.0,2120.0,570.0,z,1,4,8,7.0,vendor flange,
+L-Issue-rack-E004,004,22,002,19,922.5,2120.0,570.0,z,1,4,8,7.0,vendor flange,
+L-Issue-rack-E004,004,22,002,19,1000.0,2120.0,570.0,z,1,4,8,7.0,vendor flange,
+L-Issue-rack-E004,004,22,002,19,1077.5,2120.0,570.0,z,1,4,8,7.0,vendor flange,
+L-Issue-rack-E004,004,22,002,19,1155.0,2120.0,570.0,z,1,4,8,7.0,vendor flange,
+L-Issue-rack-L1-3,001,1,015,3,655.0,2455.0,460.0,z,-1,4,16,7.0,countersunk,
+L-Issue-rack-L1-3,001,1,015,3,685.0,2485.0,460.0,z,-1,4,16,7.0,countersunk,
+L-Issue-rack-E022,018,4,014,2,655.0,1995.0,835.0,z,1,4,10,7.0,vendor flange,5
+L-Issue-rack-E022,018,4,014,2,685.0,2025.0,835.0,z,1,4,10,7.0,vendor flange,5
+L-Issue-rack-E023,018,4,015,3,655.0,2455.0,835.0,z,1,4,10,7.0,vendor flange,5
+L-Issue-rack-E023,018,4,015,3,685.0,2485.0,835.0,z,1,4,10,7.0,vendor flange,5
+L-Issue-rack-L1-7,001,1,017,7,1315.0,2455.0,460.0,z,-1,4,16,7.0,countersunk,
+L-Issue-rack-L1-7,001,1,017,7,1345.0,2485.0,460.0,z,-1,4,16,7.0,countersunk,
+L-Issue-rack-E021,001,1,016,6,1315.0,1995.0,460.0,z,-1,4,16,7.0,countersunk,
+L-Issue-rack-E021,001,1,016,6,1345.0,2025.0,460.0,z,-1,4,16,7.0,countersunk,
+L-Issue-rack-E006,004,22,005,23,825.0,2105.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,825.0,2160.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,825.0,2215.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,912.5,2105.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,912.5,2160.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,912.5,2215.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1000.0,2105.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1000.0,2160.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1000.0,2215.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1087.5,2105.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1087.5,2160.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1087.5,2215.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1175.0,2105.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1175.0,2160.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E006,004,22,005,23,1175.0,2215.0,550.0,z,-1,4,10,7.0,vendor flange,
+L-Issue-rack-E025,019,8,017,7,1315.0,2455.0,835.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E025,019,8,017,7,1345.0,2485.0,835.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E030,020,11,013,12,1060.0,2135.0,850.0,z,1,4,16,7.0,counterbore,
+L-Issue-rack-E030,020,11,013,12,1086.0,2185.0,850.0,z,1,4,16,7.0,counterbore,
+L-Issue-rack-E002,003,20,001,1,703.0,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E002,003,20,001,1,787.857,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E002,003,20,001,1,872.714,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E002,003,20,001,1,957.571,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E002,003,20,001,1,1042.429,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E002,003,20,001,1,1127.286,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E002,003,20,001,1,1212.143,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E002,003,20,001,1,1297.0,2200.0,525.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E024,019,8,016,6,1315.0,1995.0,835.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E024,019,8,016,6,1345.0,2025.0,835.0,z,1,4,10,7.0,vendor flange,
+L-Issue-rack-E032,013,13,010,14,1055.0,2145.0,704.0,x,1,4,10,7.0,vendor flange,12
+L-Issue-rack-E032,013,13,010,14,1055.0,2175.0,704.0,x,1,4,10,7.0,vendor flange,12
+L-Issue-rack-E035,011,16,010,14,984.0,2120.0,704.0,y,-1,4,10,7.0,vendor flange,

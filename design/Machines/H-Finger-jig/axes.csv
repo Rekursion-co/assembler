@@ -1,0 +1,5 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Finger-jig,H-Finger-jig/X1,x,hook-1,micro,return actuator-1,1,5.0,mm,0.0,20,study,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.7,,,,0.25,,3,self-locking,
+H-Finger-jig,H-Finger-jig/X2,x,hook1,micro,return actuator1,1,5.0,mm,0.0,20,study,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.7,,,,0.25,,3,self-locking,
+H-Finger-jig,H-Finger-jig/X3,x,shoe-1,passive,,0,1.0,mm,0.0,0,,,,,,,,,,,,,,,,opened by the tapered expander as the stem is pulled
+H-Finger-jig,H-Finger-jig/Y4,y,pull,micro,servo rail,1,0.9,mm,0.01,12,study,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,1.9,,,,0.25,,3,self-locking,

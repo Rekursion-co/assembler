@@ -1,0 +1,29 @@
+name: Join the team
+description: Choose a first task or ask for help starting.
+title: "[Join] "
+body:
+  - type: markdown
+    attributes:
+      value: This introduction is public. Use your GitHub handle and keep personal and confidential details out. Contributions are free.
+  - type: dropdown
+    id: task
+    attributes:
+      label: Where would you like to start?
+      options:
+        - Review a drawing or instructions
+        - Make a roller sample
+        - Repeat a test independently
+        - Review a report
+        - Confirm a reported finding
+        - Look after one machine
+        - Improve a model or check
+        - Suggest another Assembler task
+    validations:
+      required: true
+  - type: textarea
+    id: next
+    attributes:
+      label: What can you try, or what help would you like?
+      placeholder: I can compare the drawing with the instructions. Which revision should I use?
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,-1vision
+1,BUS,3,1vision
+2,AO8,1,N07/X1a -1strip slide setpoint
+2,AO8,2,N07/X1b 1strip slide setpoint
+2,AO8,3,N07/Y3 grip beam setpoint
+2,AO8,4,N07/Z7a lift servo-1 setpoint
+2,AO8,5,N07/Z7b lift servo1 setpoint
+3,AI8,1,N07/X1a -1strip slide position
+3,AI8,2,N07/X1b 1strip slide position
+3,AI8,3,N07/Y3 grip beam position
+3,AI8,4,N07/Z7a lift servo-1 position
+3,AI8,5,N07/Z7b lift servo1 position
+4,DIO8,1,-1vacuum scorer
+4,DIO8,2,1vacuum scorer
+4,DIO8,9,-1vacuum scorer
+4,DIO8,10,1vacuum scorer

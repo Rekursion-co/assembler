@@ -1,0 +1,28 @@
+step,fit,units,members,route,path,joints,minutes
+0,027 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,011 Sled (start a bench sub-assembly),1,29,,place in bench vice or on datum plate,,2
+2,016 Socket,1,30,"[[2, 1, 0]]",-z,A-Datum-press-E020:screw 4xM4x20 2.8 Nm,2.4
+3,017 Insert,1,31,"[[2, 1, 0]]",-z,A-Datum-press-E021:workpiece,1
+4,011 Sled (start a bench sub-assembly),1,29,,place in bench vice or on datum plate,,2
+5,001 Foot,1,1,"[[2, 1, 0]]",-z,A-Datum-press-B001-1:screw 12xM5x16 5.5 Nm,7.2
+6,002 Y spine,1,23,"[[2, 1, 0]]",-z,A-Datum-press-E001:screw 2xM4x20 2.8 Nm,1.7
+7,003 Bolster,1,2 5 11,"[[2, 1, 0]]",-z,A-Datum-press-E002:screw 4xM4x20 2.8 Nm; A-Datum-press-E005:screw 2xM4x20 2.8 Nm; A-Datum-press-E006:screw 2xM4x20 2.8 Nm,5.8
+8,005 Dowel anvil,1,3,"[[2, 1, 0]]",-z,A-Datum-press-E004:screw 6xM4x20 2.8 Nm; A-Datum-press-L3-5:screw 1xM4x50 2.8 Nm,3.4
+9,006 Clamp riser-1,1,6,"[[2, 1, 0]]",-z,A-Datum-press-E007:screw 2xM4x20 2.8 Nm,1.7
+10,007 Clamp riser1,1,12,"[[2, 1, 0]]",-z,A-Datum-press-E008:screw 2xM4x20 2.8 Nm,1.7
+11,004 Linear motor,1,24 25,"[[2, 1, 0]]",-z,A-Datum-press-E003:screw 7xM4x10 2.8 Nm,3.4
+12,008 Seat switch,1,28,"[[2, 1, 0]]",-z,A-Datum-press-E009:screw 2xM4x8 2.8 Nm,1.7
+13,009 Draw arm,1,26,"[[2, 1, 0]]",-z,A-Datum-press-E011:screw 2xM4x16 2.8 Nm,1.7
+14,010 Latching magnet,1,27,"[[2, 1, 0]]",-z,A-Datum-press-E012:screw 2xM4x10 2.8 Nm,1.7
+15,012 Linear servo-1,1,7,"[[2, 1, 0]]",-z,A-Datum-press-E014:screw 2xM4x10 2.8 Nm,1.7
+16,014 Linear servo1,1,13,"[[2, 1, 0]]",-z,A-Datum-press-E015:screw 2xM4x10 2.8 Nm,1.7
+17,013 Jaw carriage-1,1,8 9,"[[2, 1, 0]]",-z,A-Datum-press-E016:screw 2xM4x8 2.8 Nm,1.7
+18,015 Jaw carriage1,1,14 15,"[[2, 1, 0]]",-z,A-Datum-press-E018:screw 2xM4x8 2.8 Nm,1.7
+19,022 Post-1,1,4,"[[2, 1, 0]]",-z,A-Datum-press-E022:screw 1xM6x140 9.5 Nm,1.4
+20,025 Bridge,1,16,"[[2, 1, 0]]",-z,A-Datum-press-E023:screw 2xM4x16 2.8 Nm,3.7
+21,024 Guide,1,19 18,"[[1, -1, 0]]",+y,A-Datum-press-E025:screw 2xM4x16 2.8 Nm,1.7
+22,019 Load cell,1,20,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,A-Datum-press-E028:threaded stud,3
+23,018 Exchange nose,1,21,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,A-Datum-press-E029:threaded stud,3
+24,020 Depth readhead,1,22,"[[1, -1, 0]]",+y,A-Datum-press-E026:screw 2xM4x8 2.8 Nm,1.7
+25,023 Post1,1,10,"[[1, -1, 0]]",+y,A-Datum-press-E024:screw 2xM4x16 2.8 Nm,1.7
+26,026 Brake servo press,1,17,"[[2, 1, 0]]",-z,A-Datum-press-E030:screw 2xM4x8 2.8 Nm,1.7

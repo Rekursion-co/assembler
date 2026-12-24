@@ -1,0 +1,27 @@
+step,fit,units,members,route,path,joints,minutes
+0,024 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,001 Pan,1,1,"[[2, 1, 0]]",-z,N17-B001-1:screw 22xM5x12 5.5 Nm,8.7
+2,002 Scale,1,5,"[[2, 1, 0]]",-z,N17-E001:screw 21xM5x10 5.5 Nm,8.3
+3,004 Powered belt 30,1,7,"[[2, 1, 0]]",-z,N17-E003:screw 14xM4x8 2.8 Nm,5.9
+4,003 Powered belt -86,1,6,"[[2, 1, 0]]",-z,N17-E002:screw 14xM5x10 5.5 Nm,5.9
+5,020 inner cable guide 111,1,31,"[[2, 1, 0]]",-z,N17-L1-31:screw 2xM3x8 1.2 Nm,1.7
+6,022 Guard 120,1,3,"[[2, 1, 0]]",-z,N17-E027:screw 10xM4x10 2.8 Nm,4.5
+7,008 Beam 106,1,9,"[[2, 1, 0]]",-z,N17-E030:screw 1xM4x10 2.8 Nm,1.4
+8,006 inner leaf 0,1,32 33 34 35 36 30,"[[2, 1, 0]]",-z,N17-L1-30:screw 2xM3x8 1.2 Nm,1.7
+9,021 Guard -125,1,2,"[[2, 1, 0]]",-z,N17-E013:screw 10xM4x10 2.8 Nm,4.5
+10,007 Beam -120,1,8,"[[2, 1, 0]]",-z,N17-E015:screw 1xM4x10 2.8 Nm,1.4
+11,025 Roof body 2,1,4a 4b 4c 4d,"[[2, 1, 0]]",-z,N17-L31-4:screw 2xM3x8 1.2 Nm; N17-L30-4:screw 2xM3x8 1.2 Nm,2.4
+12,023 Roof servo guide,1,11 12b 12aa 12ab,"[[0, 1, 0]]",-x,N17-E032:screw 20xM5x10 5.5 Nm,10.0
+13,026 Synchronous extension body 2,1,13a 13b 13c 13d 13e,"[[0, 1, 0]]",-x,N17-E034:screw 14xM4x16 2.8 Nm,7.9
+14,017 Guided lift,1,14,"[[0, 1, 0]]",-x,N17-E035:screw 2xM4x8 2.8 Nm,1.7
+15,016 Intermediate lift shoe,1,16 15,"[[0, 1, 0]]",-x,N17-L15-14:screw 2xM2.5x8 0.7 Nm,2.0
+16,014 Vacuum manifold,1,17,"[[0, 1, 0]]",-x,N17-E010:screw 2xM4x8 2.8 Nm,1.7
+17,013 Cup -580 48,1,21,"[[0, 1, 0]]",-x,N17-E009:screw 2xM4x10 2.8 Nm,1.7
+18,012 Cup -580 -48,1,20,"[[0, 1, 0]]",-x,N17-E008:screw 2xM4x10 2.8 Nm,1.7
+19,011 Cup -720 48,1,19,"[[0, -1, 0]]",+x,N17-E007:screw 2xM4x10 2.8 Nm,1.7
+20,010 Cup -720 -48,1,18,"[[0, -1, 0]]",+x,N17-E006:screw 2xM4x10 2.8 Nm,1.7
+21,018 Seal reader,1,10,"[[0, -1, 0]]",+x,N17-E029:screw 2xM4x10 2.8 Nm,1.7
+22,028 Inner leaf winch,1,A2,"[[0, 1, 0]]",-x,N17-A2-Roof_body_1:screw 6xM4x10 2.8 Nm,3.1
+23,027 Outer leaf winch,1,A1,"[[0, -1, 0]]",+x,N17-A1-Roof_body_1:screw 6xM4x10 2.8 Nm,3.1
+24,019 outer cable guide 111,1,24,"[[0, -1, 0]]",+x,N17-L24-4:screw 2xM3x8 1.2 Nm; N17-E028:screw 10xM4x10 2.8 Nm,5.2
+25,005 outer leaf 0,1,25 26 27 28 29 23,"[[0, -1, 0]]",+x,N17-L1-23:bond; N17-L23-4:screw 2xM3x8 1.2 Nm,5.7

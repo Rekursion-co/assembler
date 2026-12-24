@@ -1,0 +1,9 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AO8,1,E-Winder/Y5 Shear body setpoint
+2,AO8,2,E-Winder/Z6 Servo Z rail setpoint
+3,AI8,1,E-Winder/Y5 Shear body position
+3,AI8,2,E-Winder/Z6 Servo Z rail position
+3,AI8,3,Load eye

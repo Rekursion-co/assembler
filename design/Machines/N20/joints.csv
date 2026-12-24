@@ -1,0 +1,46 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N20-B001-30,023,003,B001,30,Sole plate,Elevator foot,screw,M4x12,2,counterbore,,2.8,2371,6.478,57.4,12.39,
+N20-B001-B009,023,031,B001,B009,Sole plate,Land 24 Bridge,screw,M4x20,4,counterbore,,2.8,2371,1.813,110.0,12.93,
+N20-B001-B008,023,030,B001,B008,Sole plate,Land 24 Bridge,screw,M4x20,4,counterbore,,2.8,2371,1.774,110.0,12.93,
+N20-B001-11,023,015,B001,11,Sole plate,Belt way1,plain slide,,0,,,,,1.378,110.0,9,"joint of Belt way1, drawn in Units/"
+N20-B001-1,023,014,B001,1,Sole plate,Belt way-1,plain slide,,0,,,,,1.374,110.0,9,"joint of Belt way-1, drawn in Units/"
+N20-B001-B004,023,026,B001,B004,Sole plate,Land 15 Covered drag belt1,plain slide,,0,,,,,0.936,10.0,9,"joint of Land 15 Covered drag belt1, drawn in Units/"
+N20-B001-B005,023,027,B001,B005,Sole plate,Land 15 Covered drag belt1,plain slide,,0,,,,,0.923,10.0,9,"joint of Land 15 Covered drag belt1, drawn in Units/"
+N20-B004-15,026,006,B004,15,Land 15 Covered drag belt1,Covered drag belt1,plain slide,,0,,,,,0.814,10.0,9,"joint of Land 15 Covered drag belt1, drawn in Units/"
+N20-B005-15,027,006,B005,15,Land 15 Covered drag belt1,Covered drag belt1,plain slide,,0,,,,,0.805,10.0,9,"joint of Land 15 Covered drag belt1, drawn in Units/"
+N20-B001-B002,023,024,B001,B002,Sole plate,Land 5 Covered drag belt-1,plain slide,,0,,,,,0.691,10.0,9,"joint of Land 5 Covered drag belt-1, drawn in Units/"
+N20-B001-B003,023,025,B001,B003,Sole plate,Land 5 Covered drag belt-1,plain slide,,0,,,,,0.64,10.0,9,"joint of Land 5 Covered drag belt-1, drawn in Units/"
+N20-B009-24,031,013,B009,24,Land 24 Bridge,Bridge,screw,M2.5x6,2,countersunk,,0.7,915,0.558,35.0,7.85,
+N20-B002-5,024,005,B002,5,Land 5 Covered drag belt-1,Covered drag belt-1,plain slide,,0,,,,,0.557,10.0,9,"joint of Land 5 Covered drag belt-1, drawn in Units/"
+N20-B008-24,030,013,B008,24,Land 24 Bridge,Bridge,screw,M2.5x6,2,countersunk,,0.7,915,0.509,35.0,7.85,
+N20-B003-5,025,005,B003,5,Land 5 Covered drag belt-1,Covered drag belt-1,plain slide,,0,,,,,0.456,10.0,9,"joint of Land 5 Covered drag belt-1, drawn in Units/"
+N20-B001-B014,023,008,B001,B014,Sole plate,Land 26 Fall1,screw,M2.5x12,2,counterbore,,0.7,915,0.247,35.0,7.85,
+N20-B001-B015,023,032,B001,B015,Sole plate,Land 25 Fall0,screw,M2.5x12,2,counterbore,,0.7,915,0.153,35.0,7.85,
+N20-B001-B007,023,029,B001,B007,Sole plate,Land 28 Front curb,screw,M4x16,2,counterbore,,2.8,2371,0.119,35.0,20.32,
+N20-B001-19,023,002,B001,19,Sole plate,Tray mount1,screw,M4x16,1,counterbore,,2.8,2371,0.097,35.0,10.16,
+N20-B001-9,023,001,B001,9,Sole plate,Tray mount-1,screw,M4x16,1,counterbore,,2.8,2371,0.071,35.0,10.16,
+N20-B001-B006,023,028,B001,B006,Sole plate,Land 28 Front curb,screw,M4x16,2,counterbore,,2.8,2371,0.059,35.0,20.32,
+N20-B014-26,008,009,B014,26,Land 26 Fall1,Fall1,screw,M2x5,2,countersunk,,0.35,559,0.025,35.0,4.79,
+N20-B015-25,032,010,B015,25,Land 25 Fall0,Fall0,screw,M2x5,2,countersunk,,0.35,559,0.025,35.0,4.79,
+N20-E002,005,003,5,29,Covered drag belt-1,Rear curb,plain slide,,0,,,,,1.147,10.0,9,"joint of Covered drag belt-1, drawn in Units/"
+N20-E003,006,003,15,29,Covered drag belt1,Rear curb,plain slide,,0,,,,,0.778,10.0,9,"joint of Covered drag belt1, drawn in Units/"
+N20-E005,003,004,30,32,Elevator foot,Scoop,screw,M4x20,2,counterbore,,2.8,988,0.485,35.0,36.57,
+N20-E004,004,003,32,29,Scoop,Rear curb,screw,M2.5x8,2,countersunk,,0.7,376,0.338,35.0,5.71,
+N20-E020,016,017,23,22,Centre lip,Wings,bond,,0,,,,,0.258,10.0,84.6,
+N20-E019,017,020,22,21,Wings,Crossbar,bond,,0,,,,,0.207,10.0,210.0,
+N20-E023,012,013,20,24,Apron bracket1,Bridge,screw,M2.5x6,2,countersunk,,0.7,915,0.128,35.0,7.85,
+N20-E022,011,013,10,24,Apron bracket-1,Bridge,screw,M2.5x6,2,countersunk,,0.7,915,0.128,35.0,7.85,
+N20-E007,002,006,19,15,Tray mount1,Covered drag belt1,plain slide,,0,,,,,0.085,10.0,9,"joint of Covered drag belt1, drawn in Units/"
+N20-E006,001,005,9,5,Tray mount-1,Covered drag belt-1,plain slide,,0,,,,,0.067,10.0,9,"joint of Covered drag belt-1, drawn in Units/"
+N20-E017,014,021,2,3,Lift slide-1,Lift rod-1,plain slide,,0,,,,,0.054,10.0,9,"joint of Lift slide-1, drawn in Units/"
+N20-E027,015,019,11,14,Belt way1,Raking light1,plain slide,,0,,,,,0.043,10.0,9,"joint of Belt way1, drawn in Units/"
+N20-E016,014,018,1,4,Belt way-1,Raking light-1,plain slide,,0,,,,,0.043,10.0,9,"joint of Belt way-1, drawn in Units/"
+N20-E025,015,022,12,13,Lift slide1,Lift rod1,plain slide,,0,,,,,0.033,10.0,9,"joint of Lift slide1, drawn in Units/"
+N20-A1-Scoop,033,004,A1,32,Suction pipe,Scoop,screw,M4x20,2,counterbore,,2.8,880,0.0,35.0,36.57,
+N20-A1-Elevator_foot,033,003,A1,30,Suction pipe,Elevator foot,bond,,0,,,,,0.0,35.0,15.1,
+N20-A1-Front_curb,033,007,A1,28,Suction pipe,Front curb,screw,M2.5x8,4,countersunk,,0.7,376,0.0,35.0,11.43,
+N20-E018,021,020,3,21,Lift rod-1,Crossbar,plain slide,,0,,,,,0.017,35.0,9,"joint of Lift rod-1, drawn in Units/"
+N20-E021,016,013,23,24,Centre lip,Bridge,plain slide,,0,,,,,0.275,10.0,169.2,runs directly
+N20-E024,020,022,21,13,Crossbar,Lift rod1,plain slide,,0,,,,,0.007,35.0,9,"joint of Lift rod1, drawn in Units/"
+N20-L30-29,003,003,30,29,Elevator foot,Rear curb,one piece,,0,,,,,0.832,35.0,99,
+N20-PARK-B014-27,008,008,B014,27,Land 26 Fall1,Fall2,one piece,,0,,,,,0.102,10.0,99,

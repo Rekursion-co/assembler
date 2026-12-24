@@ -1,0 +1,110 @@
+module,chain,action,tests,single_weld_miss,shared_false_safe_miss,feedback,release
+H-Stock-saw,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+H-Stock-saw,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+H-Stock-saw,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+H-Mill-drill,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+H-Mill-drill,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+H-Mill-drill,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+H-Turning,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+H-Turning,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+H-Turning,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+H-Form-press,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+H-Form-press,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+H-Finger-jig,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+H-Finger-jig,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+H-Finishing,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+H-Finishing,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+H-Polymer,heat,Inhibit heating and isolate process supply while preserving required cooling,24,0,1,independent high limit and temperature decay proof,HOLD
+H-Polymer,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+H-Datum-fixture,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+H-Datum-fixture,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+H-Assembly-jig,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+H-Assembly-jig,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+E-Winder,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+E-Winder,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+E-Winder,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+E-Linear,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+E-Linear,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+E-Rotary,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+E-Rotary,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+E-Rotary,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+E-Drive,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+E-Drive,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+E-Metrology,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+E-Metrology,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+E-Metrology,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+E-Conversion,heat,Inhibit heating and isolate process supply while preserving required cooling,24,0,1,independent high limit and temperature decay proof,HOLD
+E-Conversion,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+E-Distribution,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+E-Harness,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+E-Harness,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+E-Storage,heat,Inhibit heating and isolate process supply while preserving required cooling,24,0,1,independent high limit and temperature decay proof,HOLD
+E-Storage,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+C-Dry-pattern-bench,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+C-Dry-pattern-bench,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+C-Passive-scanner,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+C-Passive-scanner,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+C-Receiver-adapter,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+C-Receiver-adapter,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+C-Board-production,heat,Inhibit heating and isolate process supply while preserving required cooling,24,0,1,independent high limit and temperature decay proof,HOLD
+C-Board-production,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+C-Board-production,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+C-Offline-controls,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+C-Forge-verification,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+C-Forge-verification,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+A-Datum-press,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+A-Datum-press,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+A-Lead-comb,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+A-Regrip-cradle,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+A-Service-holder,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+L-Lot-gate,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+L-Lot-gate,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+L-Issue-rack,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+L-Recovery-bench,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+L-Recovery-bench,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+L-Dispatch-station,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+L-Dispatch-station,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+S-Utility-witness,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+S-Utility-witness,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+S-Utility-witness,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+S-Dry-exchange,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+S-Reference-witness,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+S-Service-cassette,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+S-Service-cassette,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+N01,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N02,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N03,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N04,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N04,integrity,Freeze output and quarantine transaction,24,0,1,"independent reference, provenance and persistent sequence challenge",HOLD
+N05,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+N05,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N06,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N06,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+N07,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N07,energy,"Inhibit energy requests, isolate both directions and hold access",24,0,1,independent absence-of-energy and welded-output feedback test,HOLD
+N07,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+N08,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N09,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N09,heat,Inhibit heating and isolate process supply while preserving required cooling,24,0,1,independent high limit and temperature decay proof,HOLD
+N09,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+N10,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N10,heat,Inhibit heating and isolate process supply while preserving required cooling,24,0,1,independent high limit and temperature decay proof,HOLD
+N11,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N11,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+N12,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N13,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N13,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+N14,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N15,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N16,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N16,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+N16,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+N17,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N18,coast,"Inhibit feed and torque demand, retain workpiece and lock access",24,0,1,"independent zero speed, measured rundown and retention proof",HOLD
+N18,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N18,heat,Inhibit heating and isolate process supply while preserving required cooling,24,0,1,independent high limit and temperature decay proof,HOLD
+N18,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD
+N19,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N19,pinch,"Arrest stroke, retain tooling, forbid automatic reversal",24,0,1,restraint force and worst-case stop travel measurement,HOLD
+N20,capture,"Retain independent support, freeze ownership transfer",24,0,1,"power-off load retention, clamp feedback and single custodian proof",HOLD
+N20,exhaust,"Stop generation, preserve containment and required extraction",24,0,1,"differential pressure, seal and loaded-filter failure test",HOLD

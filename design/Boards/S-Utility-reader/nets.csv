@@ -1,0 +1,27 @@
+net,layer,shape,x,y
+Return,F,disc,-48,-8
+Return,B,disc,-48,-8
+Return,F,line,-48,-8
+Return,F,disc,-48,12
+Return,B,disc,-48,12
+Sense,F,disc,-24,-8
+Sense,B,disc,-24,-8
+Sense,F,line,-24,-8
+Sense,F,disc,-24,12
+Sense,B,disc,-24,12
+Data,F,disc,24,-8
+Data,B,disc,24,-8
+Data,F,line,24,-8
+Data,F,disc,24,12
+Data,B,disc,24,12
+ID,F,disc,48,-8
+ID,B,disc,48,-8
+ID,F,line,48,-8
+ID,F,disc,48,12
+ID,B,disc,48,12
+ID,F,rect,50.4,4
+10 V,F,rect,53.6,4
+ID,F,line,48,4
+10 V,F,line,53.6,4
+10 V,F,disc,58,12
+10 V,B,disc,58,12

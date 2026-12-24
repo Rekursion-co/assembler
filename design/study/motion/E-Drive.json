@@ -1,0 +1,2062 @@
+{
+ "key": "E-Drive",
+ "parts": [
+  [
+   "Bed",
+   "box",
+   -230,
+   -250,
+   0,
+   460,
+   500,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rail-92",
+   "box",
+   -92,
+   -220,
+   10,
+   20,
+   360,
+   24,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Runner-92",
+   "box",
+   -92,
+   -182,
+   34,
+   20,
+   112,
+   14,
+   "steel",
+   "drawer"
+  ],
+  [
+   "Rail72",
+   "box",
+   72,
+   -220,
+   10,
+   20,
+   360,
+   24,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Runner72",
+   "box",
+   72,
+   -182,
+   34,
+   20,
+   112,
+   14,
+   "steel",
+   "drawer"
+  ],
+  [
+   "Brake screw stage",
+   "box",
+   -25,
+   -220,
+   10,
+   50,
+   360,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Drive shoe",
+   "box",
+   -24,
+   -155,
+   40,
+   48,
+   60,
+   8,
+   "steel",
+   "drawer"
+  ],
+  [
+   "Keyed pallet",
+   "box",
+   -108,
+   -205,
+   48,
+   216,
+   160,
+   10,
+   "aluminium",
+   "drawer"
+  ],
+  [
+   "M017 servo",
+   "box",
+   -35,
+   -160,
+   58,
+   70,
+   70,
+   82,
+   "bought",
+   "drawer"
+  ],
+  [
+   "Spindle",
+   "z",
+   -6,
+   -131,
+   140,
+   12,
+   12,
+   20,
+   "steel",
+   "spin"
+  ],
+  [
+   "Inertia reference",
+   "z",
+   -45,
+   -170,
+   160,
+   90,
+   90,
+   12,
+   "steel",
+   "spin"
+  ],
+  [
+   "Optical stripe",
+   "box",
+   6,
+   -128,
+   172,
+   35,
+   6,
+   0.2,
+   "acetal",
+   "spin"
+  ],
+  [
+   "Tach post",
+   "box",
+   72,
+   -135,
+   58,
+   14,
+   20,
+   132,
+   "aluminium",
+   "drawer"
+  ],
+  [
+   "Index head",
+   "box",
+   28,
+   -134,
+   180,
+   44,
+   18,
+   10,
+   "bought",
+   "drawer"
+  ],
+  [
+   "Motor plug",
+   "box",
+   -52,
+   -75,
+   58,
+   104,
+   30,
+   35,
+   "acetal",
+   "drawer"
+  ],
+  [
+   "Polarizing rib",
+   "box",
+   35,
+   -45,
+   66,
+   6,
+   12,
+   15,
+   "acetal",
+   "drawer"
+  ],
+  [
+   "Pad bank",
+   "box",
+   -30,
+   -45,
+   66,
+   60,
+   4,
+   15,
+   "copper",
+   "drawer"
+  ],
+  [
+   "Header support",
+   "box",
+   -65,
+   140,
+   10,
+   130,
+   42,
+   88,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Spring array",
+   "box",
+   -30,
+   119,
+   66,
+   60,
+   21,
+   15,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Key cheek31",
+   "box",
+   31,
+   117,
+   64,
+   3,
+   23,
+   19,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Key cheek43",
+   "box",
+   43,
+   117,
+   64,
+   3,
+   23,
+   19,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Seat sensor",
+   "box",
+   85,
+   118,
+   10,
+   18,
+   20,
+   46,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Park sensor",
+   "box",
+   -103,
+   -229,
+   10,
+   18,
+   9,
+   46,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Backplane",
+   "box",
+   -210,
+   182,
+   10,
+   420,
+   60,
+   4,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "CPU",
+   "box",
+   -205,
+   188,
+   14,
+   50,
+   48,
+   9,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Bridge A",
+   "box",
+   -145,
+   188,
+   14,
+   50,
+   48,
+   9,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Bridge B",
+   "box",
+   -85,
+   188,
+   14,
+   50,
+   48,
+   9,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Bridge C",
+   "box",
+   -25,
+   188,
+   14,
+   50,
+   48,
+   9,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Kelvin feedback",
+   "box",
+   35,
+   188,
+   14,
+   50,
+   48,
+   9,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Loopback",
+   "box",
+   95,
+   188,
+   14,
+   50,
+   48,
+   9,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Trip matrix",
+   "box",
+   155,
+   188,
+   14,
+   50,
+   48,
+   9,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Shield wall-143",
+   "box",
+   -143,
+   -230,
+   10,
+   6,
+   400,
+   212,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Shield wall137",
+   "box",
+   137,
+   -230,
+   10,
+   6,
+   400,
+   212,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Lid",
+   "box",
+   -143,
+   -230,
+   222,
+   286,
+   400,
+   6,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Front",
+   "box",
+   -137,
+   -240,
+   10,
+   274,
+   6,
+   212,
+   "glass",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Read serial M017 and loopback",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "gain": 0.998
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      6.133351267967704,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 70,
+    "load_Nm": 0.018172481320145213
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.166666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      24.115427318801032,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 274,
+    "load_Nm": 0.016293001020074326
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.25,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      52.720779386421434,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 600,
+    "load_Nm": 0.01330317962594264
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.333333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      89.99999999999999,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 1024,
+    "load_Nm": 0.009406768524846761
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.416666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      133.41257188154626,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 1518,
+    "load_Nm": 0.004869301694202572
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.5,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      179.99999999999997,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 2048,
+    "load_Nm": 1.1519968964273653e-18
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.583333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      226.58742811845374,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 2578,
+    "load_Nm": -0.00486930169420257
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.666666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      269.99999999999994,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 3072,
+    "load_Nm": -0.009406768524846756
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.75,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      307.27922061357856,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 3496,
+    "load_Nm": -0.013303179625942638
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.833333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      335.88457268119896,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 3822,
+    "load_Nm": -0.016293001020074326
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.916666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      353.8666487320323,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 4026,
+    "load_Nm": -0.01817248132014521
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 5.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 4096,
+    "load_Nm": -0.01881353704969352
+   },
+   {
+    "event": "Zero speed and isolate",
+    "state": "RUN",
+    "seconds": 5.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Park and commit M017 once",
+    "state": "RUN",
+    "seconds": 9,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "releases": 1
+   },
+   {
+    "event": "Verified",
+    "state": "PASS",
+    "seconds": 9,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "releases": 1
+   }
+  ],
+  "parent": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Isolation latched parent",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "supply": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Isolation latched supply",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "revision": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Isolation latched revision",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "seat": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 3.9,
+    "move": {
+     "drawer": [
+      0,
+      156,
+      0
+     ],
+     "spin": [
+      0,
+      156,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Isolation latched seat",
+    "state": "HOLD",
+    "seconds": 3.9,
+    "move": {
+     "drawer": [
+      0,
+      156,
+      0
+     ],
+     "spin": [
+      0,
+      156,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "feedback": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Read serial M017 and loopback",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "gain": 0.998
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      6.133351267967704,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 70,
+    "load_Nm": 0.018172481320145213
+   },
+   {
+    "event": "Isolation latched feedback",
+    "state": "HOLD",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      6.133351267967704,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "watchdog": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Read serial M017 and loopback",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "gain": 0.998
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      6.133351267967704,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 70,
+    "load_Nm": 0.018172481320145213
+   },
+   {
+    "event": "Isolation latched watchdog",
+    "state": "HOLD",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      6.133351267967704,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "power": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Isolation latched power",
+    "state": "HOLD",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Read serial M017 and loopback",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "gain": 0.998
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      6.133351267967704,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 70,
+    "load_Nm": 0.018172481320145213
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.166666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      24.115427318801032,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 274,
+    "load_Nm": 0.016293001020074326
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.25,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      52.720779386421434,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 600,
+    "load_Nm": 0.01330317962594264
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.333333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      89.99999999999999,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 1024,
+    "load_Nm": 0.009406768524846761
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.416666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      133.41257188154626,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 1518,
+    "load_Nm": 0.004869301694202572
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.5,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      179.99999999999997,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 2048,
+    "load_Nm": 1.1519968964273653e-18
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.583333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      226.58742811845374,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 2578,
+    "load_Nm": -0.00486930169420257
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.666666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      269.99999999999994,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 3072,
+    "load_Nm": -0.009406768524846756
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.75,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      307.27922061357856,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 3496,
+    "load_Nm": -0.013303179625942638
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.833333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      335.88457268119896,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 3822,
+    "load_Nm": -0.016293001020074326
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.916666666666667,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      353.8666487320323,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 4026,
+    "load_Nm": -0.01817248132014521
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 5.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 4096,
+    "load_Nm": -0.01881353704969352
+   },
+   {
+    "event": "Zero speed and isolate",
+    "state": "RUN",
+    "seconds": 5.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Park and commit M017 once",
+    "state": "RUN",
+    "seconds": 9,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "releases": 1
+   },
+   {
+    "event": "Repeated token ignored",
+    "state": "HOLD",
+    "seconds": 9,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      360.0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "releases": 1
+   }
+  ],
+  "gain": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Read serial M017 and loopback",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "gain": 0.94
+   },
+   {
+    "event": "Isolation latched gain",
+    "state": "HOLD",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "stall": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Brake and check seat",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Read serial M017 and loopback",
+    "state": "RUN",
+    "seconds": 4.0,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "gain": 0.998
+   },
+   {
+    "event": "Encoder check",
+    "state": "RUN",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "counts": 0,
+    "load_Nm": 0.018172481320145213
+   },
+   {
+    "event": "Isolation latched stall",
+    "state": "HOLD",
+    "seconds": 4.083333333333333,
+    "move": {
+     "drawer": [
+      0,
+      160,
+      0
+     ],
+     "spin": [
+      0,
+      160,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ],
+  "protection": [
+   {
+    "event": "Reserve M017 / CPU R3 / image 07",
+    "state": "RUN",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    }
+   },
+   {
+    "event": "Isolation latched protection",
+    "state": "HOLD",
+    "seconds": 0,
+    "move": {
+     "drawer": [
+      0,
+      0,
+      0
+     ],
+     "spin": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      -125,
+      160
+     ]
+    },
+    "restart": false,
+    "releases": 0
+   }
+  ]
+ },
+ "poses": [
+  [
+   3485,
+   2510,
+   1420,
+   0
+  ]
+ ],
+ "extra": []
+}

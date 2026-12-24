@@ -1,0 +1,8 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,index camera
+2,AI8,1,radial laser-80
+2,AI8,2,radial laser60
+2,AI8,3,face laser

@@ -1,0 +1,2 @@
+C-Passive-reference-bank: 58 x 80 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 1 fitted, order 5.
+Two references for each decision limit of the study: 97.6 and 100 ohm around 98 ohm, 10 and 12 megohm around 11 megohm. Four wires to each. Keep it clean: finger marks upset the megohm readings.

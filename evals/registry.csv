@@ -1,0 +1,69 @@
+id,tier,needs,command,area,question,blind_spot
+plant,quick,python,Control/build_plant.py,control,Can the control plan be built from the design tables?,Axes missing from the plan were not reported. Model process.axes_commanded now does that
+sweep,quick,python,src/sweep.py,motion,Does anything collide during the recorded moves?,Tests boxes around parts. Cables and hoses are not in the model
+guard,quick,python,src/guard.py,safety,Is the guard complete and stiff enough?,Does not test the door switches
+places,quick,python,src/slidein.py,mechanical,Does every small actuator have a mechanism with room for it?,Did not test whether the slide stays in its guide. Model tolerance.guide_engagement now does
+forces,quick,python,src/forces.py,motion,Is each process force within what its drive can give?,Process forces are calculated and not measured
+safety,quick,python,src/safety.py,safety,"Do stop times, brakes and failure rates meet their targets?",Uses published figures. safetylogic plays the circuit itself
+mechanics,quick,python,src/mechs.py,mechanical,Do hand-designed mechanisms carry 1.5 times their load?,Only the listed mechanisms
+welds,quick,python,src/welds.py,structure,Are the welds of the machine parts strong enough?,"Strength only. Movement is in the model structure.weld_distortion, the route in the check weldroute"
+control,quick,python,src/control.py,control,Do recorded moves stay inside the travel and come back to the start?,A target may belong to the wrong part. Check bolted now looks at that
+moments,quick,python,src/moments.py,mechanical,Do the rails carry the moments of their loads?,Assumes that rail pairs are parallel. Model tolerance.rail_pairs now asks for the steps that make them so
+homing,quick,python,src/homing.py,control,Can every axis find its zero without a crash?,Wrong bit of the real drive (finding F34) is not visible here
+boards,quick,python,src/boards.py,electrical,Do the circuit board files agree with their net lists?,The boards have not been made
+stages,quick,python,src/stagecheck.py,mechanical,Do bodies and brackets of the drives collide?,Did not compare the hole patterns of mating parts (finding F01)
+grip,quick,python,src/gripcheck.py,mechanical,Has every screw the right length and grip?,Strength is in joints.csv
+jointmove,quick,python,src/jointmove.py,mechanical,Is anything fixed that has to move?,
+held,quick,python,src/held.py,mechanical,Is every part held by something?,
+bolts,quick,python,src/boltcheck.py,mechanical,Do holes in neighbouring parts line up?,Drives own parts were left out (finding F01)
+apart,quick,python,src/undo.py,service,Can every screw be reached to take the machine apart?,
+bracketholes,quick,python,src/bracketholes.py,making,Do bracket holes exist in the machine parts?,
+bracketsteps,quick,python,src/bracketsteps.py,assembly,Is every bracket joint in the assembly list?,
+papers,quick,python,src/papers.py,safety,"Are hazard list, circuits and buying packs complete against the design?",Complete does not mean correct. The check buying says whether each line can be ordered
+buying,quick,python,src/buying.py,cost,"Can every line be ordered by somebody who does not know the project, and in time around the Chinese New Year?","Opens no link again without --links. Whether the part fits and is in stock, only the maker or a trial can say. Most delivery times are assumed"
+stepdrive,quick,python,Control/test_drive_setup.py,control,Are both makes of the step drive set up with the objects of their own manuals?,The stand-in knows only what the manuals say. Trial T1 needs a real drive
+screen,quick,python,Control/screen.py --test,control,Does the operator page work?,
+check,standard,python,src/check.py,whole design,Do all tables agree with each other? Plants 17 faults of its own,Only the relations somebody thought of
+neighbours,standard,python,src/neighbours.py,motion,Can neighbouring machines collide or lock each other out?,
+drawings,standard,release,src/drawcheck.py,making,Do 1016 drawing sheets agree with the solids?,"Machine parts and frame only. Brackets, drive parts, holders, slides, units and feeds are in the check sheets"
+sheets,full,release,src/sheetcheck.py --dry,making,"Does every line of the 1715 sheets of brackets, drive parts, holders, slides, units and feeds agree with the solid, and is every bore, step, fit and thread on them?",Whether a size needs a limit where the tables name none
+sheetfaults,full,release,src/sheetcheck.py --test,making,Does the check of those sheets notice 11 kinds of planted faults?,Same author as the sheets. The two share no code
+weldroute,quick,release,src/weldments.py --check,making,"Is every welded part cut with metal to spare, welded, rested, then milled and drilled, and do the face programs reach every face?",How far a real part moves. Trial T16 measures the first one
+weldfaults,quick,release,src/weldments.py --test,making,Does the check of the welded parts notice 9 planted faults?,
+inspection,quick,python,src/inspection.py --check,making,"Does the inspection plan cover every fit with limits, a tool that is good enough, how many, and what to do with a wrong part?",Not reviewed by a machinist (finding F13)
+inspectfaults,quick,python,src/inspection.py --test,making,Does the check of the inspection plan notice 6 planted faults?,
+frameparts,quick,python,src/lightparts.py --check,making,"Do the tubes and ribbed sheets of the shared frame fit together: is every part in the model, does every screw meet its holes, can every head be reached?",Boxes and walls. The welds are drawn and not calculated one by one
+framesway,standard,python,src/framemodes.py --check,structure,"Does the beam model of the shared frame belong to the frame of today, and does its solver meet a textbook case?",Joint stiffness and damping are assumed until the bump test on the real frame
+loading,standard,python,src/openings.py --check,structure,Can machines be brought in and do the shelves hold?,
+milling,standard,release,src/programs.py --check,making,Do drilling programs drill every hole and nothing else?,Clamping was not tested. Model making.grip now does that
+stencil,quick,python,src/stencil.py --test,process,"Are the openings of the stencil printable, is its window where the camera looks and does its frame fit into the printer?",Nobody has printed yet (trial P03)
+sight,standard,python,src/sight.py,vision,Is the target of each of the 52 camera checks in the picture at every step? Is it sharp and in free sight?,Boxes around parts. Lens distances are assumed to 1 mm
+sighttest,standard,python,src/sight.py --test,vision,"Does the check of the cameras notice 200 planted faults, among them the old places?",
+verdicts,standard,python,Control/test_verdicts.py,control,Do gauges and cameras lead to the right decision? Do seven cameras on one USB hub lose a picture?,Pictures and signals are simulated. The hub is a stand-in: seven real cameras still have to run for an hour
+registers,standard,python,Control/registers.py --test,control,Can unknown sensor modules be read and recognised?,
+aims,standard,python,Control/aims.py --test,vision,Does the camera correction bring the work into place when cameras are tilted by one degree and work and tools lie 0.5 mm away?,Straight axes at right angles. Trial T13 measures the real ones
+program,standard,python,Control/test_runtime.py,control,Does the program run all machines and stop at 1141 planted faults?,"Moves only. Heat, holding and feeds are in the check process. Force and torque are missing (finding F36)"
+process,standard,python,Control/test_process.py,process,"Do heating, cooling, waiting, holding, feeding and turning happen when the job needs them? Can every job run three times in a row?",The simulated oven is one mass with one loss. The real curve needs 30 coupons
+motors,quick,python,src/rails.py --motors,mechanical,Has every motor room at every position?,Room only. Cables of the motors are not in the model
+bolted,quick,python,src/bolted.py --test,motion,Does each target belong to the part that the drive is bolted to?,15 axes have no bracket table. They are listed in its output
+returns,quick,python,src/returns.py,motion,Does the way back after a job leave the finished work alone?,Boxes around parts. The next work piece is not in the model yet
+slides,full,freecad,src/slideown.py --check,mechanical,Are the solids of the small slides correct?,
+units,full,freecad,src/units.py --check,mechanical,Are the solids of the rotary units correct?,
+feeds,full,freecad,src/feeds.py --check,mechanical,Are the solids of the feeds correct?,
+threadwall,full,freecad,src/threadwall.py,mechanical,Does every thread have metal all round? Measured on the finished solids of all brackets and made parts,The frame is not in it. Threads of brackets that are closed on a short length only are listed and not refused
+motorends,full,freecad,src/motorend.py --check,mechanical,"Can every motor end be bolted together? Tries screws, nut, shaft, pulley and motor in the finished solids",The faces of the bought units come from the drawing of the maker. All bought units are size 60
+cables,full,python,src/cables.py --seed,electrical,Is a body found that stands in the place of a cable loop?,Tests boxes round the parts. Says nothing about how a real bundle hangs
+drivers,full,python,Control/test_hardware.py,control,Does the program work through simulated bus drives?,The simulated drive accepts everything. The check realpath is stricter
+bench,full,python,Control/bench.py --test,control,Does the start-up test notice 151 planted machine faults?,Same author as the program
+realtime,full,python,Control/run.py --test,control,Does the program keep its time on this computer?,Not measured on the real controller
+vision,full,python,Control/test_vision.py,vision,Do the camera checks tell good from bad in 776 made-up pictures?,No real picture yet
+recovery,full,python,Control/test_recovery.py,control,"After a crash, a cut record or a pushed axis: does nothing move until a person has looked?",The simulated person always answers correctly
+realpath,full,python,Control/test_realpath.py,control,Does the way to real drives and modules work against stand-ins that keep to the manuals?,"Shows only what the manuals say. One real drive, one actuator and one module still have to prove it"
+simulation,quick,python,../simulation/check.py,whole design,"Does the 3D simulation show the machines, places and days of the design?",It proves that picture and plan agree and not that the plan works
+product,quick,python,src/product.py --all,process,"Is the board of the first product connected as its circuit says, with room between all lines, and does the tip of N08 reach every part in the tape and on the board?",No board house has accepted the files yet
+productfaults,quick,python,src/product.py --faults,process,Does the check of the board find seven planted mistakes?,Same author as the board
+line,standard,python,Control/test_line.py,control,"Does one product run through all machines in the right order, and does a bad verdict, a dropped job or a restart stop it?","The simulated person confirms every hand-over. Cameras and meters only say yes or no, and the printer runs a short list"
+safetylogic,standard,python,../evals/safetylogic.py,safety,Does the safety circuit stay safe with every single fault in a wire or contact?,Plays the lists only. Nothing is wired yet and faults inside the controller are taken from its certificate
+safetylogic_bad,standard,python,../evals/safetylogic.py --bad,safety,Does the simulation of the safety circuit notice nine wrong circuits?,Only the nine kinds of mistakes that we thought of
+cabinets,standard,python,src/cabinets.py --check,electrical,"Are all devices, wires and numbers of the lists in the cabinet drawings?",Sizes marked as assumption are not measured on real parts
+fumes,quick,python,src/fumes.py,safety,Is there enough air at every place with fumes?,Amounts of fume are assumed. Only test V10 measures them

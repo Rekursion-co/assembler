@@ -1,0 +1,13 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AO8,1,N13/X1 Index actuator setpoint
+3,AI8,1,N13/X1 Index actuator position
+3,AI8,2,Vacuum level
+4,DIO8,1,Gap eye0
+4,DIO8,2,Gap eye1
+4,DIO8,3,Vacuum pump
+4,DIO8,4,Vacuum valve
+4,DIO8,9,Vacuum valve
+5,RL8,1,Vacuum pump

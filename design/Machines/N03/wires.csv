@@ -1,0 +1,10 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,N03/Y1a beltGuide-1,9,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-18.2,motor cable,2,,5.0,48,2.5,
+W002,N03/Y1b beltGuide1,17,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-18.3,motor cable,2,,3.0,48,2.5,
+W003,N03/Z2 brakedZ,21,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-18.4,motor cable,2,,5.0,48,2.5,
+W004,loadCell,24,"transmitter, 4 to 20 mA",AI8,2,1,shielded signal,4,0.25,1.18,24,0.05,0.04
+W005,stackProbe,30,"sensor or switch, 24 V PNP, three wires",DIO8,3,1,signal,3,0.25,1.23,24,0.02,0.02
+W006,Vacuum pump,,vacuum pump,RL8,4,1,power,4,0.75,0.79,24,1.2,0.21
+W007,Vacuum pump 2,,vacuum pump,RL8,4,2,power,4,0.75,0.79,24,1.2,0.21
+W008,Vacuum valve,,valve with position switch,DIO8,3,9,signal,5,0.25,0.79,24,0.25,0.13
+W009,Vacuum level,,"transmitter, 4 to 20 mA",AI8,2,2,shielded signal,4,0.25,0.79,24,0.05,0.03

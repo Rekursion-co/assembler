@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N20,N20/X1,x,belt-1,servo,"Covered drag belt-1, Covered drag belt1",2,20.0,mm,0.02,0,,CS-42S,belt 60 mm/rev,4-axis EtherCAT step drive,78,0.208,0.208,2.2,2.6,30.8,0.1,0.74,0.7,2.6,none,ganged pair
+N20,N20/Y2,y,travel,servo,"Belt way-1, Belt way1",2,260.0,mm,0.12,0,,CS-42,belt 60 mm/rev,4-axis EtherCAT step drive,281,0.212,0.213,2.1,2.5,8.5,0.7,0.88,0.9,8.5,none,ganged pair
+N20,N20/Z3,z,blade,micro,"Lift slide-1, Lift slide1",2,12.0,mm,0.1,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,

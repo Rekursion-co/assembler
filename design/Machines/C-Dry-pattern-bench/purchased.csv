@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+012,servo reducer,axis C-Dry-pattern-bench/R4,"CS-42S, 3:1 S3M belt",50x44x44,110.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+016,telecentric,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",18x18x10,10.0,IMX335-USB,Waveshare,Arducam M2016ZH01,"beside the item, looks from 46 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at strip; slotted holes give 8 mm of adjustment"
+019,web encoder,analog,"transmitter, 4 to 20 mA",10x18x140,10.0,AS5600-14,made here,,inside the space,"Own board of 14 mm with a magnetic angle chip, a 6 mm magnet on the end of the shaft, 0.09 degrees"
+020,edge reader,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",20x18x16,10.0,IMX335-USB,Waveshare,Arducam M2508ZH02,"beside the item, looks from 20 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at strip; slotted holes give 8 mm of adjustment"
+024,clamp slide-110,axis C-Dry-pattern-bench/Z2,"Actuonix L12-30-50-12-I, built-in screw",10x18x150,10.0,Actuonix L12-30-50-12-I,Actuonix,,,
+025,clamp slide100,axis C-Dry-pattern-bench/Z2,"Actuonix L12-30-50-12-I, built-in screw",10x18x150,10.0,Actuonix L12-30-50-12-I,Actuonix,,,
+028,depth servo,axis C-Dry-pattern-bench/Z3,"Actuonix L12-30-50-12-I, built-in screw",30x26x36,35.0,Actuonix L12-30-50-12-I,Actuonix,,,
+029,vision,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",24x22x41,10.0,IMX335-USB,Waveshare,,"beside the item, looks from 34 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at strip; slotted holes give 8 mm of adjustment"
+031,linear stage,axis C-Dry-pattern-bench/X1,"CS-42, ball screw 5 mm lead, 8 mm screw",200x50x28,110.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

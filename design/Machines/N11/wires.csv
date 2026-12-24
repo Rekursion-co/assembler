@@ -1,0 +1,12 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,N11/X1 X servo rail,12,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-23.1,motor cable,2,,10.0,48,2.5,
+W002,N11/Y2a powered conveyor-1,4,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-23.2,motor cable,2,,10.0,48,2.0,
+W003,N11/Y2b powered conveyor1,8,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-23.3,motor cable,2,,10.0,48,2.0,
+W004,N11/Z3 Z servo guide,14,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-23.4,motor cable,2,,10.0,48,2.5,
+W005,N11/R4 torque spindle,16,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-22.4,motor cable,2,,10.0,48,2.0,
+W006,tray sensor,11,"sensor or switch, 24 V PNP, three wires",DIO8,2,1,signal,3,0.25,0.67,24,0.02,0.01
+W007,camera,17,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.84,24,0.02,0.01
+W008,vacuum switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,2,2,signal,3,0.25,0.88,24,0.02,0.01
+W009,Vacuum pump,,vacuum pump,RL8,3,1,power,4,0.75,0.72,24,1.2,0.19
+W010,Vacuum valve,,valve with position switch,DIO8,2,9,signal,5,0.25,0.72,24,0.25,0.12
+W011,Vacuum level,,"transmitter, 4 to 20 mA",AI8,4,1,shielded signal,4,0.25,0.72,24,0.05,0.02

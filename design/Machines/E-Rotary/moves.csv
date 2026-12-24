@@ -1,0 +1,52 @@
+sequence,step,axis,start,target,seconds
+nominal,2,E-Rotary/Y1,0.0,-205.0,1.922
+nominal,3,E-Rotary/Z2,0.0,-18.0,0.456
+nominal,5,E-Rotary/R3,0.0,45.0,0.476
+nominal,6,E-Rotary/R3,45.0,90.0,0.476
+nominal,7,E-Rotary/R3,90.0,135.0,0.476
+nominal,8,E-Rotary/R3,135.0,180.0,0.476
+nominal,9,E-Rotary/R3,180.0,225.0,0.476
+nominal,10,E-Rotary/R3,225.0,270.0,0.476
+nominal,11,E-Rotary/R3,270.0,315.0,0.476
+nominal,12,E-Rotary/R3,315.0,360.0,0.476
+nominal,14,E-Rotary/Z2,-18.0,0.0,0.456
+nominal,15,E-Rotary/Y1,-205.0,0.0,1.922
+nominal (way back),16,E-Rotary/R3,360.0,0.0,2.446
+runout,2,E-Rotary/Y1,0.0,-205.0,1.922
+runout,3,E-Rotary/Z2,0.0,-18.0,0.456
+runout,5,E-Rotary/R3,0.0,45.0,0.476
+runout,6,E-Rotary/R3,45.0,90.0,0.476
+runout,7,E-Rotary/R3,90.0,135.0,0.476
+runout (way back),8,E-Rotary/Y1,-205.0,0.0,1.922
+runout (way back),8,E-Rotary/Z2,-18.0,0.0,0.456
+runout (way back),8,E-Rotary/R3,135.0,0.0,0.917
+power,2,E-Rotary/Y1,0.0,-205.0,1.922
+power,3,E-Rotary/Z2,0.0,-18.0,0.456
+power,5,E-Rotary/R3,0.0,45.0,0.476
+power,6,E-Rotary/R3,45.0,90.0,0.476
+power,7,E-Rotary/R3,90.0,135.0,0.476
+power,8,E-Rotary/R3,135.0,180.0,0.476
+power (way back),9,E-Rotary/Y1,-205.0,0.0,1.922
+power (way back),9,E-Rotary/Z2,-18.0,0.0,0.456
+power (way back),9,E-Rotary/R3,180.0,0.0,1.223
+brake,2,E-Rotary/Y1,0.0,-205.0,1.922
+brake,3,E-Rotary/Z2,0.0,-18.0,0.456
+brake,5,E-Rotary/R3,0.0,45.0,0.476
+brake,6,E-Rotary/R3,45.0,90.0,0.476
+brake,7,E-Rotary/R3,90.0,135.0,0.476
+brake,8,E-Rotary/R3,135.0,180.0,0.476
+brake,9,E-Rotary/R3,180.0,225.0,0.476
+brake,10,E-Rotary/R3,225.0,270.0,0.476
+brake,11,E-Rotary/R3,270.0,315.0,0.476
+brake,12,E-Rotary/R3,315.0,360.0,0.476
+brake (way back),13,E-Rotary/Y1,-205.0,0.0,1.922
+brake (way back),13,E-Rotary/Z2,-18.0,0.0,0.456
+brake (way back),13,E-Rotary/R3,360.0,0.0,2.446
+phase,2,E-Rotary/Y1,0.0,-205.0,1.922
+phase,3,E-Rotary/Z2,0.0,-18.0,0.456
+phase,5,E-Rotary/R3,0.0,45.0,0.476
+phase,6,E-Rotary/R3,45.0,90.0,0.476
+phase,7,E-Rotary/R3,90.0,135.0,0.476
+phase (way back),8,E-Rotary/Y1,-205.0,0.0,1.922
+phase (way back),8,E-Rotary/Z2,-18.0,0.0,0.456
+phase (way back),8,E-Rotary/R3,135.0,0.0,0.917

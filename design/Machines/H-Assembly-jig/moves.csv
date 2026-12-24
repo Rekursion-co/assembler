@@ -1,0 +1,647 @@
+sequence,step,axis,start,target,seconds
+nominal,2,H-Assembly-jig/X1,0.0,-6.0,0.263
+nominal,2,H-Assembly-jig/Y3,0.0,6.0,0.263
+nominal,2,H-Assembly-jig/Y4,0.0,6.0,0.263
+nominal,3,H-Assembly-jig/Y2,0.0,100.0,1.075
+nominal,4,H-Assembly-jig/Z5,0.0,-12.0,0.372
+nominal,5,H-Assembly-jig/R7,0.0,-90.0,0.673
+nominal,6,H-Assembly-jig/R7,-90.0,-180.0,0.673
+nominal,7,H-Assembly-jig/R7,-180.0,-270.0,0.673
+nominal,8,H-Assembly-jig/R7,-270.0,-360.0,0.673
+nominal,9,H-Assembly-jig/R7,-360.0,-450.0,0.673
+nominal,10,H-Assembly-jig/R7,-450.0,-540.0,0.673
+nominal,11,H-Assembly-jig/R7,-540.0,-630.0,0.673
+nominal,12,H-Assembly-jig/R7,-630.0,-720.0,0.673
+nominal,13,H-Assembly-jig/R7,-720.0,-810.0,0.673
+nominal,14,H-Assembly-jig/R7,-810.0,-900.0,0.673
+nominal,15,H-Assembly-jig/R7,-900.0,-990.0,0.673
+nominal,16,H-Assembly-jig/R7,-990.0,-1080.0,0.673
+nominal,17,H-Assembly-jig/R7,-1080.0,-1170.0,0.673
+nominal,18,H-Assembly-jig/R7,-1170.0,-1260.0,0.673
+nominal,19,H-Assembly-jig/R7,-1260.0,-1350.0,0.673
+nominal,20,H-Assembly-jig/R7,-1350.0,-1440.0,0.673
+nominal,21,H-Assembly-jig/R7,-1440.0,-1530.0,0.673
+nominal,22,H-Assembly-jig/R7,-1530.0,-1620.0,0.673
+nominal,23,H-Assembly-jig/R7,-1620.0,-1710.0,0.673
+nominal,24,H-Assembly-jig/R7,-1710.0,-1800.0,0.673
+nominal,25,H-Assembly-jig/R7,-1800.0,-1890.0,0.673
+nominal,26,H-Assembly-jig/R7,-1890.0,-1980.0,0.673
+nominal,27,H-Assembly-jig/R7,-1980.0,-2070.0,0.673
+nominal,28,H-Assembly-jig/R7,-2070.0,-2160.0,0.673
+nominal,29,H-Assembly-jig/R7,-2160.0,-2250.0,0.673
+nominal,30,H-Assembly-jig/R7,-2250.0,-2340.0,0.673
+nominal,31,H-Assembly-jig/R7,-2340.0,-2430.0,0.673
+nominal,32,H-Assembly-jig/R7,-2430.0,-2520.0,0.673
+nominal,33,H-Assembly-jig/R7,-2520.0,-2610.0,0.673
+nominal,34,H-Assembly-jig/R7,-2610.0,-2700.0,0.673
+nominal,35,H-Assembly-jig/R7,-2700.0,-2790.0,0.673
+nominal,36,H-Assembly-jig/R7,-2790.0,-2880.0,0.673
+nominal,37,H-Assembly-jig/R7,-2880.0,-2970.0,0.673
+nominal,38,H-Assembly-jig/R7,-2970.0,-3060.0,0.673
+nominal,39,H-Assembly-jig/R7,-3060.0,-3150.0,0.673
+nominal,40,H-Assembly-jig/R7,-3150.0,-3240.0,0.673
+nominal,41,H-Assembly-jig/R7,-3240.0,-3330.0,0.673
+nominal,42,H-Assembly-jig/R7,-3330.0,-3420.0,0.673
+nominal,43,H-Assembly-jig/R7,-3420.0,-3510.0,0.673
+nominal,44,H-Assembly-jig/R7,-3510.0,-3600.0,0.673
+nominal,45,H-Assembly-jig/X1,-6.0,0.0,0.263
+nominal,46,H-Assembly-jig/Y4,6.0,0.0,0.263
+nominal,47,H-Assembly-jig/X1,0.0,-6.0,0.263
+nominal,47,H-Assembly-jig/Y4,0.0,6.0,0.263
+nominal,48,H-Assembly-jig/R7,-3600.0,-3510.0,0.673
+nominal,49,H-Assembly-jig/R7,-3510.0,-3420.0,0.673
+nominal,50,H-Assembly-jig/R7,-3420.0,-3330.0,0.673
+nominal,51,H-Assembly-jig/R7,-3330.0,-3240.0,0.673
+nominal,52,H-Assembly-jig/R7,-3240.0,-3150.0,0.673
+nominal,53,H-Assembly-jig/R7,-3150.0,-3060.0,0.673
+nominal,54,H-Assembly-jig/R7,-3060.0,-2970.0,0.673
+nominal,55,H-Assembly-jig/R7,-2970.0,-2880.0,0.673
+nominal,56,H-Assembly-jig/R7,-2880.0,-2790.0,0.673
+nominal,57,H-Assembly-jig/R7,-2790.0,-2700.0,0.673
+nominal,58,H-Assembly-jig/R7,-2700.0,-2610.0,0.673
+nominal,59,H-Assembly-jig/R7,-2610.0,-2520.0,0.673
+nominal,60,H-Assembly-jig/R7,-2520.0,-2430.0,0.673
+nominal,61,H-Assembly-jig/R7,-2430.0,-2340.0,0.673
+nominal,62,H-Assembly-jig/R7,-2340.0,-2250.0,0.673
+nominal,63,H-Assembly-jig/R7,-2250.0,-2160.0,0.673
+nominal,64,H-Assembly-jig/R7,-2160.0,-2070.0,0.673
+nominal,65,H-Assembly-jig/R7,-2070.0,-1980.0,0.673
+nominal,66,H-Assembly-jig/R7,-1980.0,-1890.0,0.673
+nominal,67,H-Assembly-jig/R7,-1890.0,-1800.0,0.673
+nominal,68,H-Assembly-jig/R7,-1800.0,-1710.0,0.673
+nominal,69,H-Assembly-jig/R7,-1710.0,-1620.0,0.673
+nominal,70,H-Assembly-jig/R7,-1620.0,-1530.0,0.673
+nominal,71,H-Assembly-jig/R7,-1530.0,-1440.0,0.673
+nominal,72,H-Assembly-jig/R7,-1440.0,-1350.0,0.673
+nominal,73,H-Assembly-jig/R7,-1350.0,-1260.0,0.673
+nominal,74,H-Assembly-jig/R7,-1260.0,-1170.0,0.673
+nominal,75,H-Assembly-jig/R7,-1170.0,-1080.0,0.673
+nominal,76,H-Assembly-jig/R7,-1080.0,-990.0,0.673
+nominal,77,H-Assembly-jig/R7,-990.0,-900.0,0.673
+nominal,78,H-Assembly-jig/R7,-900.0,-810.0,0.673
+nominal,79,H-Assembly-jig/R7,-810.0,-720.0,0.673
+nominal,80,H-Assembly-jig/R7,-720.0,-630.0,0.673
+nominal,81,H-Assembly-jig/R7,-630.0,-540.0,0.673
+nominal,82,H-Assembly-jig/R7,-540.0,-450.0,0.673
+nominal,83,H-Assembly-jig/R7,-450.0,-360.0,0.673
+nominal,84,H-Assembly-jig/R7,-360.0,-270.0,0.673
+nominal,85,H-Assembly-jig/R7,-270.0,-180.0,0.673
+nominal,86,H-Assembly-jig/R7,-180.0,-90.0,0.673
+nominal,87,H-Assembly-jig/R7,-90.0,0.0,0.673
+nominal,88,H-Assembly-jig/Z5,-12.0,0.0,0.372
+nominal,89,H-Assembly-jig/Y2,100.0,0.0,1.075
+nominal,90,H-Assembly-jig/X1,-6.0,0.0,0.263
+nominal,90,H-Assembly-jig/Y3,6.0,0.0,0.263
+nominal,90,H-Assembly-jig/Y4,6.0,0.0,0.263
+gap,2,H-Assembly-jig/X1,0.0,-6.0,0.263
+gap,2,H-Assembly-jig/Y3,0.0,6.0,0.263
+gap,2,H-Assembly-jig/Y4,0.0,6.0,0.263
+gap (way back),3,H-Assembly-jig/X1,-6.0,0.0,0.263
+gap (way back),3,H-Assembly-jig/Y3,6.0,0.0,0.263
+gap (way back),3,H-Assembly-jig/Y4,6.0,0.0,0.263
+torque,2,H-Assembly-jig/X1,0.0,-6.0,0.263
+torque,2,H-Assembly-jig/Y3,0.0,6.0,0.263
+torque,2,H-Assembly-jig/Y4,0.0,6.0,0.263
+torque,3,H-Assembly-jig/Y2,0.0,100.0,1.075
+torque,4,H-Assembly-jig/Z5,0.0,-12.0,0.372
+torque,5,H-Assembly-jig/R7,0.0,-90.0,0.673
+torque,6,H-Assembly-jig/R7,-90.0,-180.0,0.673
+torque,7,H-Assembly-jig/R7,-180.0,-270.0,0.673
+torque,8,H-Assembly-jig/R7,-270.0,-360.0,0.673
+torque,9,H-Assembly-jig/R7,-360.0,-450.0,0.673
+torque,10,H-Assembly-jig/R7,-450.0,-540.0,0.673
+torque,11,H-Assembly-jig/R7,-540.0,-630.0,0.673
+torque,12,H-Assembly-jig/R7,-630.0,-720.0,0.673
+torque,13,H-Assembly-jig/R7,-720.0,-810.0,0.673
+torque,14,H-Assembly-jig/R7,-810.0,-900.0,0.673
+torque,15,H-Assembly-jig/R7,-900.0,-990.0,0.673
+torque,16,H-Assembly-jig/R7,-990.0,-1080.0,0.673
+torque,17,H-Assembly-jig/R7,-1080.0,-1170.0,0.673
+torque,18,H-Assembly-jig/R7,-1170.0,-1260.0,0.673
+torque,19,H-Assembly-jig/R7,-1260.0,-1350.0,0.673
+torque,20,H-Assembly-jig/R7,-1350.0,-1440.0,0.673
+torque,21,H-Assembly-jig/R7,-1440.0,-1530.0,0.673
+torque,22,H-Assembly-jig/R7,-1530.0,-1620.0,0.673
+torque,23,H-Assembly-jig/R7,-1620.0,-1710.0,0.673
+torque,24,H-Assembly-jig/R7,-1710.0,-1800.0,0.673
+torque,25,H-Assembly-jig/R7,-1800.0,-1890.0,0.673
+torque,26,H-Assembly-jig/R7,-1890.0,-1980.0,0.673
+torque,27,H-Assembly-jig/R7,-1980.0,-2070.0,0.673
+torque,28,H-Assembly-jig/R7,-2070.0,-2160.0,0.673
+torque,29,H-Assembly-jig/R7,-2160.0,-2250.0,0.673
+torque,30,H-Assembly-jig/R7,-2250.0,-2340.0,0.673
+torque,31,H-Assembly-jig/R7,-2340.0,-2430.0,0.673
+torque,32,H-Assembly-jig/R7,-2430.0,-2520.0,0.673
+torque,33,H-Assembly-jig/R7,-2520.0,-2610.0,0.673
+torque,34,H-Assembly-jig/R7,-2610.0,-2700.0,0.673
+torque,35,H-Assembly-jig/R7,-2700.0,-2790.0,0.673
+torque,36,H-Assembly-jig/R7,-2790.0,-2880.0,0.673
+torque,37,H-Assembly-jig/R7,-2880.0,-2970.0,0.673
+torque,38,H-Assembly-jig/R7,-2970.0,-3060.0,0.673
+torque,39,H-Assembly-jig/R7,-3060.0,-3150.0,0.673
+torque,40,H-Assembly-jig/R7,-3150.0,-3240.0,0.673
+torque,41,H-Assembly-jig/R7,-3240.0,-3330.0,0.673
+torque,42,H-Assembly-jig/R7,-3330.0,-3420.0,0.673
+torque,43,H-Assembly-jig/R7,-3420.0,-3510.0,0.673
+torque,44,H-Assembly-jig/R7,-3510.0,-3600.0,0.673
+torque (way back),45,H-Assembly-jig/R7,-3600.0,-3510.0,0.673
+torque (way back),46,H-Assembly-jig/R7,-3510.0,-3420.0,0.673
+torque (way back),47,H-Assembly-jig/R7,-3420.0,-3330.0,0.673
+torque (way back),48,H-Assembly-jig/R7,-3330.0,-3240.0,0.673
+torque (way back),49,H-Assembly-jig/R7,-3240.0,-3150.0,0.673
+torque (way back),50,H-Assembly-jig/R7,-3150.0,-3060.0,0.673
+torque (way back),51,H-Assembly-jig/R7,-3060.0,-2970.0,0.673
+torque (way back),52,H-Assembly-jig/R7,-2970.0,-2880.0,0.673
+torque (way back),53,H-Assembly-jig/R7,-2880.0,-2790.0,0.673
+torque (way back),54,H-Assembly-jig/R7,-2790.0,-2700.0,0.673
+torque (way back),55,H-Assembly-jig/R7,-2700.0,-2610.0,0.673
+torque (way back),56,H-Assembly-jig/R7,-2610.0,-2520.0,0.673
+torque (way back),57,H-Assembly-jig/R7,-2520.0,-2430.0,0.673
+torque (way back),58,H-Assembly-jig/R7,-2430.0,-2340.0,0.673
+torque (way back),59,H-Assembly-jig/R7,-2340.0,-2250.0,0.673
+torque (way back),60,H-Assembly-jig/R7,-2250.0,-2160.0,0.673
+torque (way back),61,H-Assembly-jig/R7,-2160.0,-2070.0,0.673
+torque (way back),62,H-Assembly-jig/R7,-2070.0,-1980.0,0.673
+torque (way back),63,H-Assembly-jig/R7,-1980.0,-1890.0,0.673
+torque (way back),64,H-Assembly-jig/R7,-1890.0,-1800.0,0.673
+torque (way back),65,H-Assembly-jig/R7,-1800.0,-1710.0,0.673
+torque (way back),66,H-Assembly-jig/R7,-1710.0,-1620.0,0.673
+torque (way back),67,H-Assembly-jig/R7,-1620.0,-1530.0,0.673
+torque (way back),68,H-Assembly-jig/R7,-1530.0,-1440.0,0.673
+torque (way back),69,H-Assembly-jig/R7,-1440.0,-1350.0,0.673
+torque (way back),70,H-Assembly-jig/R7,-1350.0,-1260.0,0.673
+torque (way back),71,H-Assembly-jig/R7,-1260.0,-1170.0,0.673
+torque (way back),72,H-Assembly-jig/R7,-1170.0,-1080.0,0.673
+torque (way back),73,H-Assembly-jig/R7,-1080.0,-990.0,0.673
+torque (way back),74,H-Assembly-jig/R7,-990.0,-900.0,0.673
+torque (way back),75,H-Assembly-jig/R7,-900.0,-810.0,0.673
+torque (way back),76,H-Assembly-jig/R7,-810.0,-720.0,0.673
+torque (way back),77,H-Assembly-jig/R7,-720.0,-630.0,0.673
+torque (way back),78,H-Assembly-jig/R7,-630.0,-540.0,0.673
+torque (way back),79,H-Assembly-jig/R7,-540.0,-450.0,0.673
+torque (way back),80,H-Assembly-jig/R7,-450.0,-360.0,0.673
+torque (way back),81,H-Assembly-jig/R7,-360.0,-270.0,0.673
+torque (way back),82,H-Assembly-jig/R7,-270.0,-180.0,0.673
+torque (way back),83,H-Assembly-jig/R7,-180.0,-90.0,0.673
+torque (way back),84,H-Assembly-jig/R7,-90.0,0.0,0.673
+torque (way back),85,H-Assembly-jig/Z5,-12.0,0.0,0.372
+torque (way back),86,H-Assembly-jig/Y2,100.0,0.0,1.075
+torque (way back),87,H-Assembly-jig/X1,-6.0,0.0,0.263
+torque (way back),87,H-Assembly-jig/Y3,6.0,0.0,0.263
+torque (way back),87,H-Assembly-jig/Y4,6.0,0.0,0.263
+power,2,H-Assembly-jig/X1,0.0,-6.0,0.263
+power,2,H-Assembly-jig/Y3,0.0,6.0,0.263
+power,2,H-Assembly-jig/Y4,0.0,6.0,0.263
+power,3,H-Assembly-jig/Y2,0.0,100.0,1.075
+power,4,H-Assembly-jig/Z5,0.0,-12.0,0.372
+power,5,H-Assembly-jig/R7,0.0,-90.0,0.673
+power,6,H-Assembly-jig/R7,-90.0,-180.0,0.673
+power,7,H-Assembly-jig/R7,-180.0,-270.0,0.673
+power,8,H-Assembly-jig/R7,-270.0,-360.0,0.673
+power,9,H-Assembly-jig/R7,-360.0,-450.0,0.673
+power,10,H-Assembly-jig/R7,-450.0,-540.0,0.673
+power,11,H-Assembly-jig/R7,-540.0,-630.0,0.673
+power,12,H-Assembly-jig/R7,-630.0,-720.0,0.673
+power,13,H-Assembly-jig/R7,-720.0,-810.0,0.673
+power,14,H-Assembly-jig/R7,-810.0,-900.0,0.673
+power,15,H-Assembly-jig/R7,-900.0,-990.0,0.673
+power,16,H-Assembly-jig/R7,-990.0,-1080.0,0.673
+power,17,H-Assembly-jig/R7,-1080.0,-1170.0,0.673
+power,18,H-Assembly-jig/R7,-1170.0,-1260.0,0.673
+power,19,H-Assembly-jig/R7,-1260.0,-1350.0,0.673
+power,20,H-Assembly-jig/R7,-1350.0,-1440.0,0.673
+power,21,H-Assembly-jig/R7,-1440.0,-1530.0,0.673
+power,22,H-Assembly-jig/R7,-1530.0,-1620.0,0.673
+power,23,H-Assembly-jig/R7,-1620.0,-1710.0,0.673
+power,24,H-Assembly-jig/R7,-1710.0,-1800.0,0.673
+power,25,H-Assembly-jig/R7,-1800.0,-1890.0,0.673
+power,26,H-Assembly-jig/R7,-1890.0,-1980.0,0.673
+power,27,H-Assembly-jig/R7,-1980.0,-2070.0,0.673
+power,28,H-Assembly-jig/R7,-2070.0,-2160.0,0.673
+power,29,H-Assembly-jig/R7,-2160.0,-2250.0,0.673
+power,30,H-Assembly-jig/R7,-2250.0,-2340.0,0.673
+power,31,H-Assembly-jig/R7,-2340.0,-2430.0,0.673
+power,32,H-Assembly-jig/R7,-2430.0,-2520.0,0.673
+power,33,H-Assembly-jig/R7,-2520.0,-2610.0,0.673
+power,34,H-Assembly-jig/R7,-2610.0,-2700.0,0.673
+power,35,H-Assembly-jig/R7,-2700.0,-2790.0,0.673
+power,36,H-Assembly-jig/R7,-2790.0,-2880.0,0.673
+power,37,H-Assembly-jig/R7,-2880.0,-2970.0,0.673
+power,38,H-Assembly-jig/R7,-2970.0,-3060.0,0.673
+power,39,H-Assembly-jig/R7,-3060.0,-3150.0,0.673
+power,40,H-Assembly-jig/R7,-3150.0,-3240.0,0.673
+power,41,H-Assembly-jig/R7,-3240.0,-3330.0,0.673
+power,42,H-Assembly-jig/R7,-3330.0,-3420.0,0.673
+power,43,H-Assembly-jig/R7,-3420.0,-3510.0,0.673
+power,44,H-Assembly-jig/R7,-3510.0,-3600.0,0.673
+power (way back),45,H-Assembly-jig/R7,-3600.0,-3510.0,0.673
+power (way back),46,H-Assembly-jig/R7,-3510.0,-3420.0,0.673
+power (way back),47,H-Assembly-jig/R7,-3420.0,-3330.0,0.673
+power (way back),48,H-Assembly-jig/R7,-3330.0,-3240.0,0.673
+power (way back),49,H-Assembly-jig/R7,-3240.0,-3150.0,0.673
+power (way back),50,H-Assembly-jig/R7,-3150.0,-3060.0,0.673
+power (way back),51,H-Assembly-jig/R7,-3060.0,-2970.0,0.673
+power (way back),52,H-Assembly-jig/R7,-2970.0,-2880.0,0.673
+power (way back),53,H-Assembly-jig/R7,-2880.0,-2790.0,0.673
+power (way back),54,H-Assembly-jig/R7,-2790.0,-2700.0,0.673
+power (way back),55,H-Assembly-jig/R7,-2700.0,-2610.0,0.673
+power (way back),56,H-Assembly-jig/R7,-2610.0,-2520.0,0.673
+power (way back),57,H-Assembly-jig/R7,-2520.0,-2430.0,0.673
+power (way back),58,H-Assembly-jig/R7,-2430.0,-2340.0,0.673
+power (way back),59,H-Assembly-jig/R7,-2340.0,-2250.0,0.673
+power (way back),60,H-Assembly-jig/R7,-2250.0,-2160.0,0.673
+power (way back),61,H-Assembly-jig/R7,-2160.0,-2070.0,0.673
+power (way back),62,H-Assembly-jig/R7,-2070.0,-1980.0,0.673
+power (way back),63,H-Assembly-jig/R7,-1980.0,-1890.0,0.673
+power (way back),64,H-Assembly-jig/R7,-1890.0,-1800.0,0.673
+power (way back),65,H-Assembly-jig/R7,-1800.0,-1710.0,0.673
+power (way back),66,H-Assembly-jig/R7,-1710.0,-1620.0,0.673
+power (way back),67,H-Assembly-jig/R7,-1620.0,-1530.0,0.673
+power (way back),68,H-Assembly-jig/R7,-1530.0,-1440.0,0.673
+power (way back),69,H-Assembly-jig/R7,-1440.0,-1350.0,0.673
+power (way back),70,H-Assembly-jig/R7,-1350.0,-1260.0,0.673
+power (way back),71,H-Assembly-jig/R7,-1260.0,-1170.0,0.673
+power (way back),72,H-Assembly-jig/R7,-1170.0,-1080.0,0.673
+power (way back),73,H-Assembly-jig/R7,-1080.0,-990.0,0.673
+power (way back),74,H-Assembly-jig/R7,-990.0,-900.0,0.673
+power (way back),75,H-Assembly-jig/R7,-900.0,-810.0,0.673
+power (way back),76,H-Assembly-jig/R7,-810.0,-720.0,0.673
+power (way back),77,H-Assembly-jig/R7,-720.0,-630.0,0.673
+power (way back),78,H-Assembly-jig/R7,-630.0,-540.0,0.673
+power (way back),79,H-Assembly-jig/R7,-540.0,-450.0,0.673
+power (way back),80,H-Assembly-jig/R7,-450.0,-360.0,0.673
+power (way back),81,H-Assembly-jig/R7,-360.0,-270.0,0.673
+power (way back),82,H-Assembly-jig/R7,-270.0,-180.0,0.673
+power (way back),83,H-Assembly-jig/R7,-180.0,-90.0,0.673
+power (way back),84,H-Assembly-jig/R7,-90.0,0.0,0.673
+power (way back),85,H-Assembly-jig/Z5,-12.0,0.0,0.372
+power (way back),86,H-Assembly-jig/Y2,100.0,0.0,1.075
+power (way back),87,H-Assembly-jig/X1,-6.0,0.0,0.263
+power (way back),87,H-Assembly-jig/Y3,6.0,0.0,0.263
+power (way back),87,H-Assembly-jig/Y4,6.0,0.0,0.263
+slip,2,H-Assembly-jig/X1,0.0,-6.0,0.263
+slip,2,H-Assembly-jig/Y3,0.0,6.0,0.263
+slip,2,H-Assembly-jig/Y4,0.0,6.0,0.263
+slip,3,H-Assembly-jig/Y2,0.0,100.0,1.075
+slip,4,H-Assembly-jig/Z5,0.0,-12.0,0.372
+slip,5,H-Assembly-jig/R7,0.0,-90.0,0.673
+slip,6,H-Assembly-jig/R7,-90.0,-180.0,0.673
+slip,7,H-Assembly-jig/R7,-180.0,-270.0,0.673
+slip,8,H-Assembly-jig/R7,-270.0,-360.0,0.673
+slip,9,H-Assembly-jig/R7,-360.0,-450.0,0.673
+slip,10,H-Assembly-jig/R7,-450.0,-540.0,0.673
+slip,11,H-Assembly-jig/R7,-540.0,-630.0,0.673
+slip,12,H-Assembly-jig/R7,-630.0,-720.0,0.673
+slip,13,H-Assembly-jig/R7,-720.0,-810.0,0.673
+slip,14,H-Assembly-jig/R7,-810.0,-900.0,0.673
+slip,15,H-Assembly-jig/R7,-900.0,-990.0,0.673
+slip,16,H-Assembly-jig/R7,-990.0,-1080.0,0.673
+slip,17,H-Assembly-jig/R7,-1080.0,-1170.0,0.673
+slip,18,H-Assembly-jig/R7,-1170.0,-1260.0,0.673
+slip,19,H-Assembly-jig/R7,-1260.0,-1350.0,0.673
+slip,20,H-Assembly-jig/R7,-1350.0,-1440.0,0.673
+slip,21,H-Assembly-jig/R7,-1440.0,-1530.0,0.673
+slip,22,H-Assembly-jig/R7,-1530.0,-1620.0,0.673
+slip,23,H-Assembly-jig/R7,-1620.0,-1710.0,0.673
+slip,24,H-Assembly-jig/R7,-1710.0,-1800.0,0.673
+slip,25,H-Assembly-jig/R7,-1800.0,-1890.0,0.673
+slip,26,H-Assembly-jig/R7,-1890.0,-1980.0,0.673
+slip,27,H-Assembly-jig/R7,-1980.0,-2070.0,0.673
+slip,28,H-Assembly-jig/R7,-2070.0,-2160.0,0.673
+slip,29,H-Assembly-jig/R7,-2160.0,-2250.0,0.673
+slip,30,H-Assembly-jig/R7,-2250.0,-2340.0,0.673
+slip,31,H-Assembly-jig/R7,-2340.0,-2430.0,0.673
+slip,32,H-Assembly-jig/R7,-2430.0,-2520.0,0.673
+slip,33,H-Assembly-jig/R7,-2520.0,-2610.0,0.673
+slip,34,H-Assembly-jig/R7,-2610.0,-2700.0,0.673
+slip,35,H-Assembly-jig/R7,-2700.0,-2790.0,0.673
+slip,36,H-Assembly-jig/R7,-2790.0,-2880.0,0.673
+slip,37,H-Assembly-jig/R7,-2880.0,-2970.0,0.673
+slip,38,H-Assembly-jig/R7,-2970.0,-3060.0,0.673
+slip,39,H-Assembly-jig/R7,-3060.0,-3150.0,0.673
+slip,40,H-Assembly-jig/R7,-3150.0,-3240.0,0.673
+slip,41,H-Assembly-jig/R7,-3240.0,-3330.0,0.673
+slip,42,H-Assembly-jig/R7,-3330.0,-3420.0,0.673
+slip,43,H-Assembly-jig/R7,-3420.0,-3510.0,0.673
+slip,44,H-Assembly-jig/R7,-3510.0,-3600.0,0.673
+slip,45,H-Assembly-jig/X1,-6.0,0.0,0.263
+slip,46,H-Assembly-jig/Y4,6.0,0.0,0.263
+slip (way back),47,H-Assembly-jig/Y4,0.0,6.0,0.263
+slip (way back),48,H-Assembly-jig/X1,0.0,-6.0,0.263
+slip (way back),49,H-Assembly-jig/R7,-3600.0,-3510.0,0.673
+slip (way back),50,H-Assembly-jig/R7,-3510.0,-3420.0,0.673
+slip (way back),51,H-Assembly-jig/R7,-3420.0,-3330.0,0.673
+slip (way back),52,H-Assembly-jig/R7,-3330.0,-3240.0,0.673
+slip (way back),53,H-Assembly-jig/R7,-3240.0,-3150.0,0.673
+slip (way back),54,H-Assembly-jig/R7,-3150.0,-3060.0,0.673
+slip (way back),55,H-Assembly-jig/R7,-3060.0,-2970.0,0.673
+slip (way back),56,H-Assembly-jig/R7,-2970.0,-2880.0,0.673
+slip (way back),57,H-Assembly-jig/R7,-2880.0,-2790.0,0.673
+slip (way back),58,H-Assembly-jig/R7,-2790.0,-2700.0,0.673
+slip (way back),59,H-Assembly-jig/R7,-2700.0,-2610.0,0.673
+slip (way back),60,H-Assembly-jig/R7,-2610.0,-2520.0,0.673
+slip (way back),61,H-Assembly-jig/R7,-2520.0,-2430.0,0.673
+slip (way back),62,H-Assembly-jig/R7,-2430.0,-2340.0,0.673
+slip (way back),63,H-Assembly-jig/R7,-2340.0,-2250.0,0.673
+slip (way back),64,H-Assembly-jig/R7,-2250.0,-2160.0,0.673
+slip (way back),65,H-Assembly-jig/R7,-2160.0,-2070.0,0.673
+slip (way back),66,H-Assembly-jig/R7,-2070.0,-1980.0,0.673
+slip (way back),67,H-Assembly-jig/R7,-1980.0,-1890.0,0.673
+slip (way back),68,H-Assembly-jig/R7,-1890.0,-1800.0,0.673
+slip (way back),69,H-Assembly-jig/R7,-1800.0,-1710.0,0.673
+slip (way back),70,H-Assembly-jig/R7,-1710.0,-1620.0,0.673
+slip (way back),71,H-Assembly-jig/R7,-1620.0,-1530.0,0.673
+slip (way back),72,H-Assembly-jig/R7,-1530.0,-1440.0,0.673
+slip (way back),73,H-Assembly-jig/R7,-1440.0,-1350.0,0.673
+slip (way back),74,H-Assembly-jig/R7,-1350.0,-1260.0,0.673
+slip (way back),75,H-Assembly-jig/R7,-1260.0,-1170.0,0.673
+slip (way back),76,H-Assembly-jig/R7,-1170.0,-1080.0,0.673
+slip (way back),77,H-Assembly-jig/R7,-1080.0,-990.0,0.673
+slip (way back),78,H-Assembly-jig/R7,-990.0,-900.0,0.673
+slip (way back),79,H-Assembly-jig/R7,-900.0,-810.0,0.673
+slip (way back),80,H-Assembly-jig/R7,-810.0,-720.0,0.673
+slip (way back),81,H-Assembly-jig/R7,-720.0,-630.0,0.673
+slip (way back),82,H-Assembly-jig/R7,-630.0,-540.0,0.673
+slip (way back),83,H-Assembly-jig/R7,-540.0,-450.0,0.673
+slip (way back),84,H-Assembly-jig/R7,-450.0,-360.0,0.673
+slip (way back),85,H-Assembly-jig/R7,-360.0,-270.0,0.673
+slip (way back),86,H-Assembly-jig/R7,-270.0,-180.0,0.673
+slip (way back),87,H-Assembly-jig/R7,-180.0,-90.0,0.673
+slip (way back),88,H-Assembly-jig/R7,-90.0,0.0,0.673
+slip (way back),89,H-Assembly-jig/Z5,-12.0,0.0,0.372
+slip (way back),90,H-Assembly-jig/Y2,100.0,0.0,1.075
+slip (way back),91,H-Assembly-jig/X1,-6.0,0.0,0.263
+slip (way back),91,H-Assembly-jig/Y3,6.0,0.0,0.263
+slip (way back),91,H-Assembly-jig/Y4,6.0,0.0,0.263
+loose,2,H-Assembly-jig/X1,0.0,-6.0,0.263
+loose,2,H-Assembly-jig/Y3,0.0,6.0,0.263
+loose,2,H-Assembly-jig/Y4,0.0,6.0,0.263
+loose,3,H-Assembly-jig/Y2,0.0,100.0,1.075
+loose,4,H-Assembly-jig/Z5,0.0,-12.0,0.372
+loose,5,H-Assembly-jig/R7,0.0,-90.0,0.673
+loose,6,H-Assembly-jig/R7,-90.0,-180.0,0.673
+loose,7,H-Assembly-jig/R7,-180.0,-270.0,0.673
+loose,8,H-Assembly-jig/R7,-270.0,-360.0,0.673
+loose,9,H-Assembly-jig/R7,-360.0,-450.0,0.673
+loose,10,H-Assembly-jig/R7,-450.0,-540.0,0.673
+loose,11,H-Assembly-jig/R7,-540.0,-630.0,0.673
+loose,12,H-Assembly-jig/R7,-630.0,-720.0,0.673
+loose,13,H-Assembly-jig/R7,-720.0,-810.0,0.673
+loose,14,H-Assembly-jig/R7,-810.0,-900.0,0.673
+loose,15,H-Assembly-jig/R7,-900.0,-990.0,0.673
+loose,16,H-Assembly-jig/R7,-990.0,-1080.0,0.673
+loose,17,H-Assembly-jig/R7,-1080.0,-1170.0,0.673
+loose,18,H-Assembly-jig/R7,-1170.0,-1260.0,0.673
+loose,19,H-Assembly-jig/R7,-1260.0,-1350.0,0.673
+loose,20,H-Assembly-jig/R7,-1350.0,-1440.0,0.673
+loose,21,H-Assembly-jig/R7,-1440.0,-1530.0,0.673
+loose,22,H-Assembly-jig/R7,-1530.0,-1620.0,0.673
+loose,23,H-Assembly-jig/R7,-1620.0,-1710.0,0.673
+loose,24,H-Assembly-jig/R7,-1710.0,-1800.0,0.673
+loose,25,H-Assembly-jig/R7,-1800.0,-1890.0,0.673
+loose,26,H-Assembly-jig/R7,-1890.0,-1980.0,0.673
+loose,27,H-Assembly-jig/R7,-1980.0,-2070.0,0.673
+loose,28,H-Assembly-jig/R7,-2070.0,-2160.0,0.673
+loose,29,H-Assembly-jig/R7,-2160.0,-2250.0,0.673
+loose,30,H-Assembly-jig/R7,-2250.0,-2340.0,0.673
+loose,31,H-Assembly-jig/R7,-2340.0,-2430.0,0.673
+loose,32,H-Assembly-jig/R7,-2430.0,-2520.0,0.673
+loose,33,H-Assembly-jig/R7,-2520.0,-2610.0,0.673
+loose,34,H-Assembly-jig/R7,-2610.0,-2700.0,0.673
+loose,35,H-Assembly-jig/R7,-2700.0,-2790.0,0.673
+loose,36,H-Assembly-jig/R7,-2790.0,-2880.0,0.673
+loose,37,H-Assembly-jig/R7,-2880.0,-2970.0,0.673
+loose,38,H-Assembly-jig/R7,-2970.0,-3060.0,0.673
+loose,39,H-Assembly-jig/R7,-3060.0,-3150.0,0.673
+loose,40,H-Assembly-jig/R7,-3150.0,-3240.0,0.673
+loose,41,H-Assembly-jig/R7,-3240.0,-3330.0,0.673
+loose,42,H-Assembly-jig/R7,-3330.0,-3420.0,0.673
+loose,43,H-Assembly-jig/R7,-3420.0,-3510.0,0.673
+loose,44,H-Assembly-jig/R7,-3510.0,-3600.0,0.673
+loose,45,H-Assembly-jig/X1,-6.0,0.0,0.263
+loose,46,H-Assembly-jig/Y4,6.0,0.0,0.263
+loose,47,H-Assembly-jig/X1,0.0,-6.0,0.263
+loose,47,H-Assembly-jig/Y4,0.0,6.0,0.263
+loose,48,H-Assembly-jig/R7,-3600.0,-3510.0,0.673
+loose,49,H-Assembly-jig/R7,-3510.0,-3420.0,0.673
+loose,50,H-Assembly-jig/R7,-3420.0,-3330.0,0.673
+loose,51,H-Assembly-jig/R7,-3330.0,-3240.0,0.673
+loose,52,H-Assembly-jig/R7,-3240.0,-3150.0,0.673
+loose,53,H-Assembly-jig/R7,-3150.0,-3060.0,0.673
+loose,54,H-Assembly-jig/R7,-3060.0,-2970.0,0.673
+loose,55,H-Assembly-jig/R7,-2970.0,-2880.0,0.673
+loose,56,H-Assembly-jig/R7,-2880.0,-2790.0,0.673
+loose,57,H-Assembly-jig/R7,-2790.0,-2700.0,0.673
+loose,58,H-Assembly-jig/R7,-2700.0,-2610.0,0.673
+loose,59,H-Assembly-jig/R7,-2610.0,-2520.0,0.673
+loose,60,H-Assembly-jig/R7,-2520.0,-2430.0,0.673
+loose,61,H-Assembly-jig/R7,-2430.0,-2340.0,0.673
+loose,62,H-Assembly-jig/R7,-2340.0,-2250.0,0.673
+loose,63,H-Assembly-jig/R7,-2250.0,-2160.0,0.673
+loose,64,H-Assembly-jig/R7,-2160.0,-2070.0,0.673
+loose,65,H-Assembly-jig/R7,-2070.0,-1980.0,0.673
+loose,66,H-Assembly-jig/R7,-1980.0,-1890.0,0.673
+loose,67,H-Assembly-jig/R7,-1890.0,-1800.0,0.673
+loose,68,H-Assembly-jig/R7,-1800.0,-1710.0,0.673
+loose,69,H-Assembly-jig/R7,-1710.0,-1620.0,0.673
+loose,70,H-Assembly-jig/R7,-1620.0,-1530.0,0.673
+loose,71,H-Assembly-jig/R7,-1530.0,-1440.0,0.673
+loose,72,H-Assembly-jig/R7,-1440.0,-1350.0,0.673
+loose,73,H-Assembly-jig/R7,-1350.0,-1260.0,0.673
+loose,74,H-Assembly-jig/R7,-1260.0,-1170.0,0.673
+loose,75,H-Assembly-jig/R7,-1170.0,-1080.0,0.673
+loose,76,H-Assembly-jig/R7,-1080.0,-990.0,0.673
+loose,77,H-Assembly-jig/R7,-990.0,-900.0,0.673
+loose,78,H-Assembly-jig/R7,-900.0,-810.0,0.673
+loose,79,H-Assembly-jig/R7,-810.0,-720.0,0.673
+loose,80,H-Assembly-jig/R7,-720.0,-630.0,0.673
+loose,81,H-Assembly-jig/R7,-630.0,-540.0,0.673
+loose,82,H-Assembly-jig/R7,-540.0,-450.0,0.673
+loose,83,H-Assembly-jig/R7,-450.0,-360.0,0.673
+loose,84,H-Assembly-jig/R7,-360.0,-270.0,0.673
+loose,85,H-Assembly-jig/R7,-270.0,-180.0,0.673
+loose,86,H-Assembly-jig/R7,-180.0,-90.0,0.673
+loose,87,H-Assembly-jig/R7,-90.0,0.0,0.673
+loose (way back),88,H-Assembly-jig/R7,0.0,-90.0,0.673
+loose (way back),89,H-Assembly-jig/R7,-90.0,-180.0,0.673
+loose (way back),90,H-Assembly-jig/R7,-180.0,-270.0,0.673
+loose (way back),91,H-Assembly-jig/R7,-270.0,-360.0,0.673
+loose (way back),92,H-Assembly-jig/R7,-360.0,-450.0,0.673
+loose (way back),93,H-Assembly-jig/R7,-450.0,-540.0,0.673
+loose (way back),94,H-Assembly-jig/R7,-540.0,-630.0,0.673
+loose (way back),95,H-Assembly-jig/R7,-630.0,-720.0,0.673
+loose (way back),96,H-Assembly-jig/R7,-720.0,-810.0,0.673
+loose (way back),97,H-Assembly-jig/R7,-810.0,-900.0,0.673
+loose (way back),98,H-Assembly-jig/R7,-900.0,-990.0,0.673
+loose (way back),99,H-Assembly-jig/R7,-990.0,-1080.0,0.673
+loose (way back),100,H-Assembly-jig/R7,-1080.0,-1170.0,0.673
+loose (way back),101,H-Assembly-jig/R7,-1170.0,-1260.0,0.673
+loose (way back),102,H-Assembly-jig/R7,-1260.0,-1350.0,0.673
+loose (way back),103,H-Assembly-jig/R7,-1350.0,-1440.0,0.673
+loose (way back),104,H-Assembly-jig/R7,-1440.0,-1530.0,0.673
+loose (way back),105,H-Assembly-jig/R7,-1530.0,-1620.0,0.673
+loose (way back),106,H-Assembly-jig/R7,-1620.0,-1710.0,0.673
+loose (way back),107,H-Assembly-jig/R7,-1710.0,-1800.0,0.673
+loose (way back),108,H-Assembly-jig/R7,-1800.0,-1890.0,0.673
+loose (way back),109,H-Assembly-jig/R7,-1890.0,-1980.0,0.673
+loose (way back),110,H-Assembly-jig/R7,-1980.0,-2070.0,0.673
+loose (way back),111,H-Assembly-jig/R7,-2070.0,-2160.0,0.673
+loose (way back),112,H-Assembly-jig/R7,-2160.0,-2250.0,0.673
+loose (way back),113,H-Assembly-jig/R7,-2250.0,-2340.0,0.673
+loose (way back),114,H-Assembly-jig/R7,-2340.0,-2430.0,0.673
+loose (way back),115,H-Assembly-jig/R7,-2430.0,-2520.0,0.673
+loose (way back),116,H-Assembly-jig/R7,-2520.0,-2610.0,0.673
+loose (way back),117,H-Assembly-jig/R7,-2610.0,-2700.0,0.673
+loose (way back),118,H-Assembly-jig/R7,-2700.0,-2790.0,0.673
+loose (way back),119,H-Assembly-jig/R7,-2790.0,-2880.0,0.673
+loose (way back),120,H-Assembly-jig/R7,-2880.0,-2970.0,0.673
+loose (way back),121,H-Assembly-jig/R7,-2970.0,-3060.0,0.673
+loose (way back),122,H-Assembly-jig/R7,-3060.0,-3150.0,0.673
+loose (way back),123,H-Assembly-jig/R7,-3150.0,-3240.0,0.673
+loose (way back),124,H-Assembly-jig/R7,-3240.0,-3330.0,0.673
+loose (way back),125,H-Assembly-jig/R7,-3330.0,-3420.0,0.673
+loose (way back),126,H-Assembly-jig/R7,-3420.0,-3510.0,0.673
+loose (way back),127,H-Assembly-jig/R7,-3510.0,-3600.0,0.673
+loose (way back),128,H-Assembly-jig/X1,-6.0,0.0,0.263
+loose (way back),128,H-Assembly-jig/Y4,6.0,0.0,0.263
+loose (way back),129,H-Assembly-jig/Y4,0.0,6.0,0.263
+loose (way back),130,H-Assembly-jig/X1,0.0,-6.0,0.263
+loose (way back),131,H-Assembly-jig/R7,-3600.0,-3510.0,0.673
+loose (way back),132,H-Assembly-jig/R7,-3510.0,-3420.0,0.673
+loose (way back),133,H-Assembly-jig/R7,-3420.0,-3330.0,0.673
+loose (way back),134,H-Assembly-jig/R7,-3330.0,-3240.0,0.673
+loose (way back),135,H-Assembly-jig/R7,-3240.0,-3150.0,0.673
+loose (way back),136,H-Assembly-jig/R7,-3150.0,-3060.0,0.673
+loose (way back),137,H-Assembly-jig/R7,-3060.0,-2970.0,0.673
+loose (way back),138,H-Assembly-jig/R7,-2970.0,-2880.0,0.673
+loose (way back),139,H-Assembly-jig/R7,-2880.0,-2790.0,0.673
+loose (way back),140,H-Assembly-jig/R7,-2790.0,-2700.0,0.673
+loose (way back),141,H-Assembly-jig/R7,-2700.0,-2610.0,0.673
+loose (way back),142,H-Assembly-jig/R7,-2610.0,-2520.0,0.673
+loose (way back),143,H-Assembly-jig/R7,-2520.0,-2430.0,0.673
+loose (way back),144,H-Assembly-jig/R7,-2430.0,-2340.0,0.673
+loose (way back),145,H-Assembly-jig/R7,-2340.0,-2250.0,0.673
+loose (way back),146,H-Assembly-jig/R7,-2250.0,-2160.0,0.673
+loose (way back),147,H-Assembly-jig/R7,-2160.0,-2070.0,0.673
+loose (way back),148,H-Assembly-jig/R7,-2070.0,-1980.0,0.673
+loose (way back),149,H-Assembly-jig/R7,-1980.0,-1890.0,0.673
+loose (way back),150,H-Assembly-jig/R7,-1890.0,-1800.0,0.673
+loose (way back),151,H-Assembly-jig/R7,-1800.0,-1710.0,0.673
+loose (way back),152,H-Assembly-jig/R7,-1710.0,-1620.0,0.673
+loose (way back),153,H-Assembly-jig/R7,-1620.0,-1530.0,0.673
+loose (way back),154,H-Assembly-jig/R7,-1530.0,-1440.0,0.673
+loose (way back),155,H-Assembly-jig/R7,-1440.0,-1350.0,0.673
+loose (way back),156,H-Assembly-jig/R7,-1350.0,-1260.0,0.673
+loose (way back),157,H-Assembly-jig/R7,-1260.0,-1170.0,0.673
+loose (way back),158,H-Assembly-jig/R7,-1170.0,-1080.0,0.673
+loose (way back),159,H-Assembly-jig/R7,-1080.0,-990.0,0.673
+loose (way back),160,H-Assembly-jig/R7,-990.0,-900.0,0.673
+loose (way back),161,H-Assembly-jig/R7,-900.0,-810.0,0.673
+loose (way back),162,H-Assembly-jig/R7,-810.0,-720.0,0.673
+loose (way back),163,H-Assembly-jig/R7,-720.0,-630.0,0.673
+loose (way back),164,H-Assembly-jig/R7,-630.0,-540.0,0.673
+loose (way back),165,H-Assembly-jig/R7,-540.0,-450.0,0.673
+loose (way back),166,H-Assembly-jig/R7,-450.0,-360.0,0.673
+loose (way back),167,H-Assembly-jig/R7,-360.0,-270.0,0.673
+loose (way back),168,H-Assembly-jig/R7,-270.0,-180.0,0.673
+loose (way back),169,H-Assembly-jig/R7,-180.0,-90.0,0.673
+loose (way back),170,H-Assembly-jig/R7,-90.0,0.0,0.673
+loose (way back),171,H-Assembly-jig/Z5,-12.0,0.0,0.372
+loose (way back),172,H-Assembly-jig/Y2,100.0,0.0,1.075
+loose (way back),173,H-Assembly-jig/X1,-6.0,0.0,0.263
+loose (way back),173,H-Assembly-jig/Y3,6.0,0.0,0.263
+loose (way back),173,H-Assembly-jig/Y4,6.0,0.0,0.263
+survey,2,H-Assembly-jig/X1,0.0,-6.0,0.263
+survey,2,H-Assembly-jig/Y3,0.0,6.0,0.263
+survey,2,H-Assembly-jig/Y4,0.0,6.0,0.263
+survey,3,H-Assembly-jig/Y2,0.0,100.0,1.075
+survey,4,H-Assembly-jig/Z5,0.0,-12.0,0.372
+survey,5,H-Assembly-jig/R7,0.0,-90.0,0.673
+survey,6,H-Assembly-jig/R7,-90.0,-180.0,0.673
+survey,7,H-Assembly-jig/R7,-180.0,-270.0,0.673
+survey,8,H-Assembly-jig/R7,-270.0,-360.0,0.673
+survey,9,H-Assembly-jig/R7,-360.0,-450.0,0.673
+survey,10,H-Assembly-jig/R7,-450.0,-540.0,0.673
+survey,11,H-Assembly-jig/R7,-540.0,-630.0,0.673
+survey,12,H-Assembly-jig/R7,-630.0,-720.0,0.673
+survey,13,H-Assembly-jig/R7,-720.0,-810.0,0.673
+survey,14,H-Assembly-jig/R7,-810.0,-900.0,0.673
+survey,15,H-Assembly-jig/R7,-900.0,-990.0,0.673
+survey,16,H-Assembly-jig/R7,-990.0,-1080.0,0.673
+survey,17,H-Assembly-jig/R7,-1080.0,-1170.0,0.673
+survey,18,H-Assembly-jig/R7,-1170.0,-1260.0,0.673
+survey,19,H-Assembly-jig/R7,-1260.0,-1350.0,0.673
+survey,20,H-Assembly-jig/R7,-1350.0,-1440.0,0.673
+survey,21,H-Assembly-jig/R7,-1440.0,-1530.0,0.673
+survey,22,H-Assembly-jig/R7,-1530.0,-1620.0,0.673
+survey,23,H-Assembly-jig/R7,-1620.0,-1710.0,0.673
+survey,24,H-Assembly-jig/R7,-1710.0,-1800.0,0.673
+survey,25,H-Assembly-jig/R7,-1800.0,-1890.0,0.673
+survey,26,H-Assembly-jig/R7,-1890.0,-1980.0,0.673
+survey,27,H-Assembly-jig/R7,-1980.0,-2070.0,0.673
+survey,28,H-Assembly-jig/R7,-2070.0,-2160.0,0.673
+survey,29,H-Assembly-jig/R7,-2160.0,-2250.0,0.673
+survey,30,H-Assembly-jig/R7,-2250.0,-2340.0,0.673
+survey,31,H-Assembly-jig/R7,-2340.0,-2430.0,0.673
+survey,32,H-Assembly-jig/R7,-2430.0,-2520.0,0.673
+survey,33,H-Assembly-jig/R7,-2520.0,-2610.0,0.673
+survey,34,H-Assembly-jig/R7,-2610.0,-2700.0,0.673
+survey,35,H-Assembly-jig/R7,-2700.0,-2790.0,0.673
+survey,36,H-Assembly-jig/R7,-2790.0,-2880.0,0.673
+survey,37,H-Assembly-jig/R7,-2880.0,-2970.0,0.673
+survey,38,H-Assembly-jig/R7,-2970.0,-3060.0,0.673
+survey,39,H-Assembly-jig/R7,-3060.0,-3150.0,0.673
+survey,40,H-Assembly-jig/R7,-3150.0,-3240.0,0.673
+survey,41,H-Assembly-jig/R7,-3240.0,-3330.0,0.673
+survey,42,H-Assembly-jig/R7,-3330.0,-3420.0,0.673
+survey,43,H-Assembly-jig/R7,-3420.0,-3510.0,0.673
+survey,44,H-Assembly-jig/R7,-3510.0,-3600.0,0.673
+survey,45,H-Assembly-jig/X1,-6.0,0.0,0.263
+survey,46,H-Assembly-jig/Y4,6.0,0.0,0.263
+survey (way back),47,H-Assembly-jig/Y4,0.0,6.0,0.263
+survey (way back),48,H-Assembly-jig/X1,0.0,-6.0,0.263
+survey (way back),49,H-Assembly-jig/R7,-3600.0,-3510.0,0.673
+survey (way back),50,H-Assembly-jig/R7,-3510.0,-3420.0,0.673
+survey (way back),51,H-Assembly-jig/R7,-3420.0,-3330.0,0.673
+survey (way back),52,H-Assembly-jig/R7,-3330.0,-3240.0,0.673
+survey (way back),53,H-Assembly-jig/R7,-3240.0,-3150.0,0.673
+survey (way back),54,H-Assembly-jig/R7,-3150.0,-3060.0,0.673
+survey (way back),55,H-Assembly-jig/R7,-3060.0,-2970.0,0.673
+survey (way back),56,H-Assembly-jig/R7,-2970.0,-2880.0,0.673
+survey (way back),57,H-Assembly-jig/R7,-2880.0,-2790.0,0.673
+survey (way back),58,H-Assembly-jig/R7,-2790.0,-2700.0,0.673
+survey (way back),59,H-Assembly-jig/R7,-2700.0,-2610.0,0.673
+survey (way back),60,H-Assembly-jig/R7,-2610.0,-2520.0,0.673
+survey (way back),61,H-Assembly-jig/R7,-2520.0,-2430.0,0.673
+survey (way back),62,H-Assembly-jig/R7,-2430.0,-2340.0,0.673
+survey (way back),63,H-Assembly-jig/R7,-2340.0,-2250.0,0.673
+survey (way back),64,H-Assembly-jig/R7,-2250.0,-2160.0,0.673
+survey (way back),65,H-Assembly-jig/R7,-2160.0,-2070.0,0.673
+survey (way back),66,H-Assembly-jig/R7,-2070.0,-1980.0,0.673
+survey (way back),67,H-Assembly-jig/R7,-1980.0,-1890.0,0.673
+survey (way back),68,H-Assembly-jig/R7,-1890.0,-1800.0,0.673
+survey (way back),69,H-Assembly-jig/R7,-1800.0,-1710.0,0.673
+survey (way back),70,H-Assembly-jig/R7,-1710.0,-1620.0,0.673
+survey (way back),71,H-Assembly-jig/R7,-1620.0,-1530.0,0.673
+survey (way back),72,H-Assembly-jig/R7,-1530.0,-1440.0,0.673
+survey (way back),73,H-Assembly-jig/R7,-1440.0,-1350.0,0.673
+survey (way back),74,H-Assembly-jig/R7,-1350.0,-1260.0,0.673
+survey (way back),75,H-Assembly-jig/R7,-1260.0,-1170.0,0.673
+survey (way back),76,H-Assembly-jig/R7,-1170.0,-1080.0,0.673
+survey (way back),77,H-Assembly-jig/R7,-1080.0,-990.0,0.673
+survey (way back),78,H-Assembly-jig/R7,-990.0,-900.0,0.673
+survey (way back),79,H-Assembly-jig/R7,-900.0,-810.0,0.673
+survey (way back),80,H-Assembly-jig/R7,-810.0,-720.0,0.673
+survey (way back),81,H-Assembly-jig/R7,-720.0,-630.0,0.673
+survey (way back),82,H-Assembly-jig/R7,-630.0,-540.0,0.673
+survey (way back),83,H-Assembly-jig/R7,-540.0,-450.0,0.673
+survey (way back),84,H-Assembly-jig/R7,-450.0,-360.0,0.673
+survey (way back),85,H-Assembly-jig/R7,-360.0,-270.0,0.673
+survey (way back),86,H-Assembly-jig/R7,-270.0,-180.0,0.673
+survey (way back),87,H-Assembly-jig/R7,-180.0,-90.0,0.673
+survey (way back),88,H-Assembly-jig/R7,-90.0,0.0,0.673
+survey (way back),89,H-Assembly-jig/Z5,-12.0,0.0,0.372
+survey (way back),90,H-Assembly-jig/Y2,100.0,0.0,1.075
+survey (way back),91,H-Assembly-jig/X1,-6.0,0.0,0.263
+survey (way back),91,H-Assembly-jig/Y3,6.0,0.0,0.263
+survey (way back),91,H-Assembly-jig/Y4,6.0,0.0,0.263

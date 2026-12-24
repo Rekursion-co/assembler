@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Write to us
+    url: mailto:contact@rekursion.co
+    about: For private matters, or without a GitHub account.

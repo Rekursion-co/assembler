@@ -1,0 +1,284 @@
+{
+"machines": [
+{
+"machine": "E-Winder",
+"minutes": 22.3,
+"questions": 24
+},
+{
+"machine": "C-Forge-verification",
+"minutes": 28.5,
+"questions": 19
+},
+{
+"machine": "H-Assembly-jig",
+"minutes": 5.4,
+"questions": 19
+},
+{
+"machine": "H-Polymer",
+"minutes": 17.4,
+"questions": 33
+},
+{
+"machine": "N18",
+"minutes": 32.2,
+"questions": 32
+},
+{
+"machine": "N16",
+"minutes": 14.0,
+"questions": 30
+},
+{
+"machine": "N01",
+"minutes": 18.2,
+"questions": 24
+},
+{
+"machine": "N17",
+"minutes": 11.5,
+"questions": 27
+},
+{
+"machine": "N08",
+"minutes": 6.5,
+"questions": 15
+},
+{
+"machine": "N11",
+"minutes": 8.1,
+"questions": 21
+},
+{
+"machine": "N07",
+"minutes": 12.4,
+"questions": 36
+},
+{
+"machine": "N19",
+"minutes": 8.9,
+"questions": 21
+},
+{
+"machine": "C-Passive-scanner",
+"minutes": 9.3,
+"questions": 31
+},
+{
+"machine": "N10",
+"minutes": 8.7,
+"questions": 23
+},
+{
+"machine": "A-Regrip-cradle",
+"minutes": 7.8,
+"questions": 27
+},
+{
+"machine": "H-Mill-drill",
+"minutes": 6.8,
+"questions": 17
+},
+{
+"machine": "H-Form-press",
+"minutes": 4.5,
+"questions": 14
+},
+{
+"machine": "L-Recovery-bench",
+"minutes": 7.1,
+"questions": 22
+},
+{
+"machine": "A-Service-holder",
+"minutes": 6.8,
+"questions": 18
+},
+{
+"machine": "H-Stock-saw",
+"minutes": 5.4,
+"questions": 17
+},
+{
+"machine": "N12",
+"minutes": 1.4,
+"questions": 15
+},
+{
+"machine": "N14",
+"minutes": 6.4,
+"questions": 12
+},
+{
+"machine": "N15",
+"minutes": 6.0,
+"questions": 24
+},
+{
+"machine": "C-Board-production",
+"minutes": 6.4,
+"questions": 19
+},
+{
+"machine": "H-Datum-fixture",
+"minutes": 6.4,
+"questions": 25
+},
+{
+"machine": "E-Harness",
+"minutes": 5.8,
+"questions": 21
+},
+{
+"machine": "E-Storage",
+"minutes": 4.7,
+"questions": 20
+},
+{
+"machine": "E-Metrology",
+"minutes": 5.5,
+"questions": 16
+},
+{
+"machine": "N04",
+"minutes": 6.2,
+"questions": 24
+},
+{
+"machine": "N06",
+"minutes": 7.5,
+"questions": 23
+},
+{
+"machine": "A-Lead-comb",
+"minutes": 5.5,
+"questions": 20
+},
+{
+"machine": "S-Service-cassette",
+"minutes": 3.6,
+"questions": 11
+},
+{
+"machine": "H-Turning",
+"minutes": 4.4,
+"questions": 14
+},
+{
+"machine": "N09",
+"minutes": 7.3,
+"questions": 21
+},
+{
+"machine": "S-Dry-exchange",
+"minutes": 6.2,
+"questions": 20
+},
+{
+"machine": "E-Linear",
+"minutes": 4.4,
+"questions": 16
+},
+{
+"machine": "C-Dry-pattern-bench",
+"minutes": 4.8,
+"questions": 23
+},
+{
+"machine": "A-Datum-press",
+"minutes": 5.1,
+"questions": 20
+},
+{
+"machine": "C-Receiver-adapter",
+"minutes": 4.4,
+"questions": 19
+},
+{
+"machine": "N03",
+"minutes": 3.6,
+"questions": 13
+},
+{
+"machine": "N05",
+"minutes": 4.4,
+"questions": 15
+},
+{
+"machine": "N20",
+"minutes": 4.9,
+"questions": 24
+},
+{
+"machine": "H-Finishing",
+"minutes": 4.3,
+"questions": 15
+},
+{
+"machine": "E-Drive",
+"minutes": 4.5,
+"questions": 19
+},
+{
+"machine": "E-Rotary",
+"minutes": 4.4,
+"questions": 13
+},
+{
+"machine": "E-Distribution",
+"minutes": 3.5,
+"questions": 15
+},
+{
+"machine": "L-Issue-rack",
+"minutes": 4.5,
+"questions": 17
+},
+{
+"machine": "H-Finger-jig",
+"minutes": 3.0,
+"questions": 21
+},
+{
+"machine": "E-Conversion",
+"minutes": 2.9,
+"questions": 15
+},
+{
+"machine": "S-Utility-witness",
+"minutes": 2.6,
+"questions": 18
+},
+{
+"machine": "C-Offline-controls",
+"minutes": 3.0,
+"questions": 9
+},
+{
+"machine": "L-Dispatch-station",
+"minutes": 2.5,
+"questions": 12
+},
+{
+"machine": "L-Lot-gate",
+"minutes": 2.3,
+"questions": 12
+},
+{
+"machine": "N13",
+"minutes": 1.7,
+"questions": 13
+},
+{
+"machine": "S-Reference-witness",
+"minutes": 1.7,
+"questions": 11
+},
+{
+"machine": "N02",
+"minutes": 4.6,
+"questions": 50
+}
+]
+}

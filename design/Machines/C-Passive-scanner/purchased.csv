@@ -1,0 +1,21 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,Servo wedge liftL,axis C-Passive-scanner/Z2,"CS-42, ball screw 2 mm lead, 8 mm screw",48x540x110,224.9,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+003,Servo wedge liftR,axis C-Passive-scanner/Z2,"CS-42, ball screw 2 mm lead, 8 mm screw",48x540x68,138.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+011,PCB,loose tool or test piece,no wiring,160x120x2,10.0,WORK PIECE,,,work piece,
+014,Contact0L,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+015,Contact1L,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+016,Contact2L,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+017,Contact3L,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+018,Contact4L,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+019,Contact0R,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+020,Contact1R,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+021,Contact2R,mechanical,no wiring,2x2x13,50.8,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+022,Contact3R,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+023,Contact4R,mechanical,no wiring,2x2x13,35.0,P19-0121,Harwin,Harwin S19-501,beside the item,"The tip stands 3.4 mm out of the space, it is the contact"
+029,Passive reference bank,mechanical,no wiring,62x84x25,36.9,Boards/,,,ordered to our data,"Boards/, with a backing plate cut here where the drawing is thicker"
+030,Camera,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",40x24x30,10.0,IMX335-USB,Waveshare,,"beside the item, looks from 108 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at PCB; slotted holes give 8 mm of adjustment"
+031,Battery ohmmeter and relay bank,relays14,each wire goes to a pair of relay contacts on the rail,62x84x45,113.7,Modbus RTU Relay 16CH,Waveshare,,in the cabinet or on the pipe,14 relay contacts on the machine's own rail do the switching. A plain bracket takes the space
+032,Load servo0,axis C-Passive-scanner/Z3,"Actuonix L12-30-100-12-I, built-in screw",18x18x58,35.0,Actuonix L12-30-100-12-I,Actuonix,,,
+033,Load servo1,axis C-Passive-scanner/Z4,"Actuonix L12-30-100-12-I, built-in screw",18x18x58,35.0,Actuonix L12-30-100-12-I,Actuonix,,,
+034,Load servo2,axis C-Passive-scanner/Z5,"Actuonix L12-30-100-12-I, built-in screw",18x18x58,35.0,Actuonix L12-30-100-12-I,Actuonix,,,
+035,Load servo3,axis C-Passive-scanner/Z6,"Actuonix L12-30-100-12-I, built-in screw",18x18x58,35.0,Actuonix L12-30-100-12-I,Actuonix,,,

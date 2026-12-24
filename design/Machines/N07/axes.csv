@@ -1,0 +1,14 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N07,N07/X1,x,strip-1,micro,"-1strip slide, 1strip slide",2,6.0,mm,0.08,35,calculated 31 N: closes two blades over a 1:4 ramp and draws the insulation off,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,1.8,,,,0.25,,3,self-locking,
+N07,N07/Y2,y,jaw-1,servo,Y servo rail,1,641.0,mm,0.38,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.029,10.6,8.2,1.0,1.2,0.08,0.1,16.9,none,
+N07,N07/Y3,y,jaw1,micro,grip beam,1,10.0,mm,0.01,20,light grip on one wire,Actuonix L12-10-210-12-P,built-in screw,24 V output with position feedback,,,,2.7,,,,0.25,,3,self-locking,finger motion
+N07,N07/Y4,y,slide,passive,,0,250.0,mm,0.51,0,,,,,,,,,,,,,,,,half-speed stage of the same rail
+N07,N07/Z5,z,ram-1,servo,-1servo,1,43.0,mm,0.05,5000,study: 5 kN over 3 mm,CS-57S,"ball screw 5 mm lead with 5:1 gearbox, 16 mm screw",4-axis EtherCAT step drive,1200,0.982,0.982,1.4,1.7,2.0,0.1,2.5,3.0,40.0,none,"5 kN at 5 mm/s over the last 3 mm, 20 mm/s on the way"
+N07,N07/Z6,z,ram1,servo,1servo,1,43.0,mm,0.05,5000,study: 5 kN over 3 mm,CS-57S,"ball screw 5 mm lead with 5:1 gearbox, 16 mm screw",4-axis EtherCAT step drive,1200,0.982,0.982,1.4,1.7,2.0,0.1,2.5,3.0,40.0,none,"5 kN at 5 mm/s over the last 3 mm, 20 mm/s on the way"
+N07,N07/Z7,z,jaw-1,micro,"lift servo-1, lift servo1",2,37.0,mm,0.33,0,,Actuonix L12-50-50-12-I,built-in screw,24 V output with position feedback,,,,1.6,,,,0.25,,3,self-locking,
+N07,N07/Z8,z,cut,servo,shear drive,1,29.0,mm,0.01,500,"calculated 200 N for 0.5 mm2 stranded wire, 500 N fitted",CS-57,ball screw 2 mm lead,4-axis EtherCAT step drive,2005,0.197,0.299,1.9,1.5,1.2,0.0,0.52,0.8,73.7,brake,
+N07,N07/R9,r,roll-1,passive,,0,916.7,deg,0.04,0,,,,,,,,,,,,,,,,encoder rolls turned by the wire
+N07,N07/R10,r,roll1,passive,,0,916.7,deg,0.04,0,,,,,,,,,,,,,,,,encoder rolls turned by the wire
+N07,N07/R11,r,payoff,servo,payoff cartridge,1,152.8,deg,1.98,0.2,Nm at the driven shaft,CS-57S,5:1 gearbox,4-axis EtherCAT step drive,1500,0.047,0.095,11.4,6.9,1.6,8.9,0.12,0.2,9.3,none,
+N07,N07/F12,feed,,servo,"-1strip indexer, 1strip indexer",2,0.0,mm,0.5,30,"calculated, see forces.csv",CS-42S,"sprocket wheel, 40 mm lead",4-axis EtherCAT step drive,150,0.215,0.218,2.0,2.4,16.0,2.5,0.77,0.8,4.8,none,terminal strip feed
+N07,N07/F13,feed,,servo,drive base,1,0.0,mm,0.5,40,"calculated, see forces.csv",CS-57S,"rubber roll, 94.25 mm lead",4-axis EtherCAT step drive,318,0.666,0.676,2.0,2.4,7.5,4.7,1.75,1.8,30.5,none,wire feed

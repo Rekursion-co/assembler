@@ -1,0 +1,26 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J107,unit of F240 X motor rail,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 60x68 mm. Leave it overnight"
+2,glue on the bench,J108,unit of F240 X motor rail,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 60x84 mm. Leave it overnight"
+3,glue on the bench,J111,rail of braked Z slide,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 8x20 mm. Leave it overnight"
+4,screw on,J110,carriage of braked Z slide,2 x M3x12,1.0,from the back (towards -y),"(1058.5, 2260.0, 712.25) (1058.5, 2260.0, 722.25)",threads of the bought part
+5,glue in the machine,nut of braked Z slide,J110,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x22 mm. Leave it overnight"
+6,screws of the machine parts,inspection arm,reach,,,,,see joints.csv and screws.csv
+7,screws of the machine parts,keyed sled,back iron,,,,,see joints.csv and screws.csv
+8,screws of the machine parts,pinned dummy,force bridge,,,,,see joints.csv and screws.csv
+9,screw on,J106,carriage of F240 X motor rail,2 x M5x12,4.8,from the front (towards +y),"(934.0, 2074.0, 575.0) (964.0, 2074.0, 575.0)",threads of the bought part
+10,screw on,J107,Sole plate,4 x M5x16,4.8,from above,"(878.5, 2113.0, 460.0) (917.5, 2152.0, 460.0) (878.5, 2152.0, 460.0) (917.5, 2113.0, 460.0)",
+11,screw on,J107,J108,2 x M3x12,1.0,from the left (towards +x),"(932.0, 2122.4, 532.9) (932.0, 2122.4, 583.9)",
+12,screw on,reach with J109,carriage of Y servo guide,"1 x M5x40, 3 x M5x20",4.8,from above,"(955.0, 2353.0, 814.5) (985.0, 2353.0, 814.5) (955.0, 2383.0, 814.5) (985.0, 2383.0, 814.5)",threads of the bought part
+13,screw on,unit of Y servo guide,J498,2 x M5x10,4.8,from above,"(955.0, 2403.0, 770.0) (985.0, 2403.0, 770.0)",threads of the bought part
+14,screw on,J498,mast,2 x M4x20,2.4,from the back (towards -y),"(962.0, 2398.0, 766.0) (990.0, 2398.0, 766.0)",
+15,screw on,J110,crossarm,"2 x M5x16, 1 x M5x20",4.8,from below,"(1031.5, 2283.5, 727.0) (1049.5, 2267.5, 727.0) (1031.5, 2264.5, 727.0)",
+16,screw on,J112,fixed block of braked Z slide,2 x M4x16,2.4,from the front (towards +y),"(1087.0, 2266.0, 730.25) (1088.0, 2266.0, 741.25)",
+17,screws of the machine parts,Sole plate,sole,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Sole plate,Land 20 F240 X motor rail,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,offset bracket,reach,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,optical gap and Hall head,inspection arm,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,back iron,return1,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,back iron,return0,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,insulating shoe,pinned dummy,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,comb1,return1,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,comb0,return0,,,,,see joints.csv and screws.csv

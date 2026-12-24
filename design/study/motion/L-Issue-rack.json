@@ -1,0 +1,2324 @@
+{
+ "key": "L-Issue-rack",
+ "parts": [
+  [
+   "plate",
+   "box",
+   -380,
+   -305,
+   0,
+   760,
+   500,
+   7,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "post-350_-305",
+   "box",
+   -350,
+   -305,
+   7,
+   40,
+   40,
+   338,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "post-350_155",
+   "box",
+   -350,
+   155,
+   7,
+   40,
+   40,
+   338,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Y linear motor guide-350",
+   "box",
+   -350,
+   -305,
+   345,
+   40,
+   500,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Y mover-350",
+   "box",
+   -350,
+   -4,
+   375,
+   40,
+   70,
+   15,
+   "bought",
+   "boom"
+  ],
+  [
+   "post310_-305",
+   "box",
+   310,
+   -305,
+   7,
+   40,
+   40,
+   338,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "post310_155",
+   "box",
+   310,
+   155,
+   7,
+   40,
+   40,
+   338,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Y linear motor guide310",
+   "box",
+   310,
+   -305,
+   345,
+   40,
+   500,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Y mover310",
+   "box",
+   310,
+   -4,
+   375,
+   40,
+   70,
+   15,
+   "bought",
+   "boom"
+  ],
+  [
+   "bridge",
+   "box",
+   -350,
+   -4,
+   390,
+   700,
+   70,
+   22,
+   "aluminium",
+   "boom"
+  ],
+  [
+   "overhang",
+   "box",
+   50,
+   -165,
+   350,
+   45,
+   165,
+   40,
+   "aluminium",
+   "boom"
+  ],
+  [
+   "braked Z track",
+   "box",
+   55,
+   -165,
+   162,
+   36,
+   60,
+   188,
+   "bought",
+   "boom"
+  ],
+  [
+   "Z mover",
+   "box",
+   35,
+   -155,
+   235,
+   20,
+   40,
+   45,
+   "bought",
+   "head"
+  ],
+  [
+   "vacuum manifold",
+   "box",
+   -25,
+   -155,
+   235,
+   60,
+   40,
+   18,
+   "aluminium",
+   "head"
+  ],
+  [
+   "pressure sensor",
+   "box",
+   -20,
+   -145,
+   253,
+   20,
+   20,
+   16,
+   "bought",
+   "head"
+  ],
+  [
+   "code imager",
+   "box",
+   -25,
+   -175,
+   235,
+   18,
+   20,
+   18,
+   "bought",
+   "head"
+  ],
+  [
+   "check valve cup",
+   "z",
+   -17,
+   -152,
+   216,
+   34,
+   34,
+   19,
+   "rubber",
+   "head"
+  ],
+  [
+   "X motor guide-185",
+   "box",
+   -302,
+   -185,
+   7,
+   604,
+   20,
+   58,
+   "bought",
+   "fixed"
+  ],
+  [
+   "X slider-185",
+   "box",
+   -160,
+   -185,
+   65,
+   320,
+   20,
+   25,
+   "bought",
+   "rack"
+  ],
+  [
+   "X motor guide-105",
+   "box",
+   -302,
+   -105,
+   7,
+   604,
+   20,
+   58,
+   "bought",
+   "fixed"
+  ],
+  [
+   "X slider-105",
+   "box",
+   -160,
+   -105,
+   65,
+   320,
+   20,
+   25,
+   "bought",
+   "rack"
+  ],
+  [
+   "scale",
+   "box",
+   -180,
+   -195,
+   90,
+   360,
+   120,
+   20,
+   "bought",
+   "rack"
+  ],
+  [
+   "pan",
+   "box",
+   -180,
+   -195,
+   110,
+   360,
+   120,
+   6,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "fin-179",
+   "box",
+   -179,
+   -195,
+   116,
+   2,
+   120,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "fin-61",
+   "box",
+   -61,
+   -195,
+   116,
+   2,
+   120,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "fin59",
+   "box",
+   59,
+   -195,
+   116,
+   2,
+   120,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "fin177",
+   "box",
+   177,
+   -195,
+   116,
+   2,
+   120,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "stop-189",
+   "box",
+   -177,
+   -189,
+   116,
+   116,
+   2,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "stop-189_0",
+   "box",
+   -59,
+   -189,
+   116,
+   118,
+   2,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "stop-189_1",
+   "box",
+   61,
+   -189,
+   116,
+   116,
+   2,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "stop-83",
+   "box",
+   -177,
+   -83,
+   116,
+   116,
+   2,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "stop-83_0",
+   "box",
+   -59,
+   -83,
+   116,
+   118,
+   2,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "stop-83_1",
+   "box",
+   61,
+   -83,
+   116,
+   116,
+   2,
+   17,
+   "aluminium",
+   "rack"
+  ],
+  [
+   "sealed kit0",
+   "box",
+   -170,
+   -185,
+   116,
+   100,
+   100,
+   40,
+   "acetal",
+   "kit0"
+  ],
+  [
+   "sealed kit1",
+   "box",
+   -50,
+   -185,
+   116,
+   100,
+   100,
+   40,
+   "acetal",
+   "kit1"
+  ],
+  [
+   "sealed kit2",
+   "box",
+   70,
+   -185,
+   116,
+   100,
+   100,
+   40,
+   "acetal",
+   "kit2"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "persist transfer intent and scan source",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "seal",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "lift 60",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      60
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "traverse",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      60
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "seat",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "vent",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "read back kit and scale",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "withdraw from dock",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "commit and unlock N02",
+    "state": "PASS",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "call off and block daughter parent",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "call off and block daughter supply",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "short": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "call off and block daughter short",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "destination": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "call off and block daughter destination",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "mirror": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "freeze lot for blind recount mirror",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "extra": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "freeze lot for blind recount extra",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "count": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "freeze lot for blind recount count",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "expired": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "freeze lot for blind recount expired",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "wet": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "freeze lot for blind recount wet",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ],
+  "vacuum": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "persist transfer intent and scan source",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "seal",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "pressure inhibit",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": true
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "index pocket and verify tare",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "persist transfer intent and scan source",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "seal",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "lift 60",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      0,
+      60
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "traverse",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      60
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "seat",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "vent",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": true
+   },
+   {
+    "event": "restart locked pending physical reconciliation",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      -120,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -60
+     ],
+     "kit0": [
+      -120,
+      0,
+      0
+     ],
+     "kit1": [
+      -120,
+      0,
+      0
+     ],
+     "kit2": [
+      -120,
+      -300,
+      0
+     ]
+    },
+    "pending": true
+   }
+  ],
+  "last": [
+   {
+    "event": "N02 seated and withdrawn",
+    "state": "RUN",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   },
+   {
+    "event": "call off and block daughter last",
+    "state": "HOLD",
+    "move": {
+     "rack": [
+      0,
+      0,
+      0
+     ],
+     "boom": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "kit0": [
+      0,
+      0,
+      0
+     ],
+     "kit1": [
+      0,
+      0,
+      0
+     ],
+     "kit2": [
+      0,
+      0,
+      0
+     ]
+    },
+    "pending": false
+   }
+  ]
+ },
+ "poses": [
+  [
+   575,
+   490,
+   820,
+   180
+  ]
+ ],
+ "extra": []
+}

@@ -1,0 +1,9 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,E-Storage/X1 Insulation slide,26,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,0.71,12,0.25,0.23
+W002,E-Storage/Y2 Servo Y,10,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-11.2,motor cable,2,,10.0,48,2.5,
+W003,E-Storage/Z3 Braked screw Z,14,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-11.3,motor cable,2,,10.0,48,2.5,
+W004,Seat sensor plate,3,"sensor or switch, 24 V PNP, three wires",DIO8,4,1,signal,3,0.25,0.89,24,0.02,0.01
+W005,Flag reader,28,"sensor or switch, 24 V PNP, three wires",DIO8,4,2,signal,3,0.25,0.67,24,0.02,0.01
+W006,Latching magnet-1,17,"electropermanent magnet, pulsed on and off, holds without power",RL8,5,1,power,5,0.75,0.92,24,0.5,0.1
+W007,Latching magnet1,19,"electropermanent magnet, pulsed on and off, holds without power",RL8,5,3,power,5,0.75,1.04,24,0.5,0.11
+W008,Telemetry imager,21,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.99,24,0.02,0.01

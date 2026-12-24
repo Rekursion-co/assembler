@@ -1,0 +1,16 @@
+{
+ "Bench": {
+  "bought_AUD": 222.1,
+  "aluminium_kg": 4.63,
+  "steel_kg": 0.11,
+  "drawings": 23,
+  "made": 31
+ },
+ "Winding": {
+  "bought_AUD": 631.3,
+  "aluminium_kg": 20.78,
+  "steel_kg": 1.06,
+  "drawings": 18,
+  "made": 45
+ }
+}

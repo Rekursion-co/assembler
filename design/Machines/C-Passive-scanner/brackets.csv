@@ -1,0 +1,38 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,nut of Servo wedge liftL,unit of Linear motor trackL,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 14x28 mm. Leave it overnight"
+2,screw on,J073,nut of Servo wedge liftR,2 x M5x12,4.8,from the left (towards +x),"(1088.0, 2055.25, 526.4) (1088.0, 2074.25, 530.4)","finger tight only: torque comes with ""tighten the second rail"" of C-Passive-scanner/Z2"
+3,glue in the machine,J073,unit of Linear motor trackR,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 14x28 mm. Leave it overnight"
+4,screw on,J067,carriage of Linear motor trackL,2 x M5x16 with washers 1 mm,4.8,from above,"(894.8, 2574.3, 566.4) (924.8, 2574.3, 566.4)",threads of the bought part
+5,screw on,J068,carriage of Linear motor trackR,2 x M5x16,4.8,from above,"(1036.0, 2581.3, 566.4) (1066.0, 2581.3, 566.4)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Passive-scanner/Y1"
+6,screw on,J069,carriage of Servo wedge liftL,4 x M3x12,1.0,from the back (towards -y),"(862.3, 2249.75, 517.5) (877.3, 2249.75, 517.5) (862.3, 2249.75, 527.5) (877.3, 2249.75, 527.5)",threads of the bought part
+7,screw on,J070,rail of Servo wedge liftL,2 x M4x16,2.4,from below,"(863.8, 2235.75, 504.05) (875.8, 2235.75, 504.05)",
+8,screw on,J074,rail of Servo wedge liftR,2 x M4x16,2.4,from below,"(1123.0, 2211.75, 504.05) (1135.0, 2211.75, 504.05)","finger tight only: torque comes with ""tighten the second rail"" of C-Passive-scanner/Z2"
+9,screws of the machine parts,Bed,ColumnL,,,,,see joints.csv and screws.csv
+10,screws of the machine parts,Bed,ColumnR,,,,,see joints.csv and screws.csv
+11,screw on,Tie,J067,4 x M4x16,2.4,from above,"(888.0, 2595.75, 578.0) (935.0, 2585.75, 578.0) (935.0, 2595.75, 578.0) (896.0, 2585.75, 578.0)",
+12,screw on,Tie,J068,4 x M5x20,4.8,from above,"(1025.5, 2586.25, 578.0) (1076.5, 2602.25, 578.0) (1025.5, 2602.25, 578.0) (1076.5, 2586.25, 578.0)",
+13,screw on,unit of Linear motor trackL,J069,2 x M5x10,4.8,from above,"(894.8, 2291.8, 521.9) (924.8, 2291.8, 521.9)",threads of the bought part
+14,screw on,J070,Bed,4 x M4x12,2.4,from above,"(849.8, 2215.75, 468.0) (889.8, 2255.75, 468.0) (849.8, 2255.75, 468.0) (889.8, 2215.75, 468.0)",
+15,screw on,J071,fixed block of Servo wedge liftL,2 x M4x16,2.4,from the back (towards -y),"(855.8, 2178.75, 502.5) (855.8, 2178.75, 511.5)",
+16,screw on,J072,carriage of Servo wedge liftR,"2 x M3x12, 2 x M3x10",1.0,from the back (towards -y),"(1121.5, 2225.75, 517.5) (1136.5, 2225.75, 517.5) (1121.5, 2225.75, 527.5) (1136.5, 2225.75, 527.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Passive-scanner/Z2"
+17,screw on,unit of Linear motor trackR,J072,2 x M5x12,4.8,from above,"(1036.0, 2198.8, 521.9) (1066.0, 2198.8, 521.9)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of C-Passive-scanner/Y1"
+18,fix the first rail,Linear motor trackR,Linear motor trackL,,,,,pair C-Passive-scanner/Y1: only Linear motor trackL: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+19,run the travel,Linear motor trackR,Linear motor trackL,,,,,"pair C-Passive-scanner/Y1: drives without power, a lift held from below. Linear motor trackR is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Linear motor trackR finds its own place"
+20,tighten the second rail,Linear motor trackR,Linear motor trackL,,,,,"pair C-Passive-scanner/Y1: stop the driven part at each screw place of Linear motor trackR and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+21,shim,Linear motor trackR,Linear motor trackL,,,,,"pair C-Passive-scanner/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Linear motor trackR with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Linear motor trackL"
+22,glue,Linear motor trackR,Linear motor trackL,,,,,"pair C-Passive-scanner/Y1: last of all: a bead of toughened epoxy along the edges of Linear motor trackR and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+23,screw on,J074,Bed,4 x M4x12,2.4,from above,"(1109.0, 2191.75, 468.0) (1149.0, 2231.75, 468.0) (1109.0, 2231.75, 468.0) (1149.0, 2191.75, 468.0)",
+24,screw on,J075,fixed block of Servo wedge liftR,2 x M5x16,4.8,from the left (towards +x),"(1088.0, 2055.25, 503.0) (1088.0, 2074.25, 507.0)","finger tight only: torque comes with ""tighten the second rail"" of C-Passive-scanner/Z2"
+25,fix the first rail,Servo wedge liftR,Servo wedge liftL,,,,,pair C-Passive-scanner/Z2: only Servo wedge liftL: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+26,run the travel,Servo wedge liftR,Servo wedge liftL,,,,,"pair C-Passive-scanner/Z2: drives without power, a lift held from below. Servo wedge liftR is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo wedge liftR finds its own place"
+27,tighten the second rail,Servo wedge liftR,Servo wedge liftL,,,,,"pair C-Passive-scanner/Z2: stop the driven part at each screw place of Servo wedge liftR and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+28,shim,Servo wedge liftR,Servo wedge liftL,,,,,"pair C-Passive-scanner/Z2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo wedge liftR with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo wedge liftL"
+29,glue,Servo wedge liftR,Servo wedge liftL,,,,,"pair C-Passive-scanner/Z2: last of all: a bead of toughened epoxy along the edges of Servo wedge liftR and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+30,screw on,J075,Bed,2 x M5x12,4.8,from above,"(1054.5, 2049.25, 468.0) (1054.5, 2084.25, 468.0)",
+31,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,Sole plate,Land 19 SkidR,,,,,see joints.csv and screws.csv
+33,screws of the machine parts,Sole plate,Land 6 SkidL,,,,,see joints.csv and screws.csv
+34,screws of the machine parts,Sole plate,Land 21 End braceR,,,,,see joints.csv and screws.csv
+35,screws of the machine parts,Sole plate,Land 8 End braceL,,,,,see joints.csv and screws.csv
+36,screws of the machine parts,ColumnL,Guide web 0,,,,,see joints.csv and screws.csv
+37,screws of the machine parts,ColumnR,Guide web 14,,,,,see joints.csv and screws.csv

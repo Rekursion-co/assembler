@@ -1,0 +1,17 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+004,-1strip slide,axis N07/X1,"Actuonix L12-30-210-12-I, built-in screw",85x50x116,10.0,Actuonix L12-30-210-12-I,Actuonix,,,
+005,1strip slide,axis N07/X1,"Actuonix L12-30-210-12-I, built-in screw",85x50x116,10.0,Actuonix L12-30-210-12-I,Actuonix,,,
+006,shear drive,axis N07/Z8,"CS-57, ball screw 2 mm lead",14x34x90,35.0,"57 mm closed-loop step motor 2 Nm, 1000 lines, 8 mm shaft",Leadshine or StepperOnline,,,
+007,drive base,axis N07/F13,"CS-57S, rubber roll, 94.25 mm lead",68x52x93,110.0,23HS30-5004-ME1K,Leadshine or StepperOnline,,,
+010,-1applicator,mechanical,no wiring,38x40x70,35.0,MADE HERE,made here,"drawings and parts: Units/units.pdf, Units/feeds.csv",,
+011,-1strip indexer,axis N07/F12,"CS-42S, sprocket wheel, 40 mm lead",32x81x114,123.2,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+012,1applicator,mechanical,no wiring,38x40x70,35.0,MADE HERE,made here,"drawings and parts: Units/units.pdf, Units/feeds.csv",,
+013,1strip indexer,axis N07/F12,"CS-42S, sprocket wheel, 40 mm lead",32x81x114,124.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+024,-1vision,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",20x32x80,10.0,IMX335-USB,Waveshare,Arducam M2016ZH01,"beside the item, looks from 52 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at lead; slotted holes give 8 mm of adjustment"
+025,1vision,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",20x32x80,10.0,IMX335-USB,Waveshare,Arducam M2016ZH01,"beside the item, looks from 52 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at lead; slotted holes give 8 mm of adjustment"
+026,grip beam,axis N07/Y3,"Actuonix L12-10-210-12-P, built-in screw",188x36x15,35.0,Actuonix L12-10-210-12-P,Actuonix,,,
+031,payoff cartridge,axis N07/R11,"CS-57S, 5:1 gearbox",180x78x180,99.4,23HS30-5004-ME1K,Leadshine or StepperOnline,,,
+035,Y servo rail,axis N07/Y2,"CS-42, ball screw 5 mm lead",44x556x152,354.1,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+036,lift servo1,axis N07/Z7,"Actuonix L12-50-50-12-I, built-in screw",8x38x92,35.0,Actuonix L12-50-50-12-I,Actuonix,,,
+037,-1servo,axis N07/Z5,"CS-57S, ball screw 5 mm lead with 5:1 gearbox, 16 mm screw",40x36x82,35.0,23HS30-5004-ME1K,Leadshine or StepperOnline,,,
+038,1servo,axis N07/Z6,"CS-57S, ball screw 5 mm lead with 5:1 gearbox, 16 mm screw",40x36x82,35.0,23HS30-5004-ME1K,Leadshine or StepperOnline,,,

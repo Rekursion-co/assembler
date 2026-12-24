@@ -1,0 +1,85 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N08-B001-1,055,001,B001,1,Sole plate,ground plate,screw,M5x16,22,countersunk,,5.5,3834,143.401,817.0,15.49,
+N08-B001-B003,055,057,B001,B003,Sole plate,Land 16 skid-1,screw,M4x20,2,counterbore,,2.8,2371,2.202,111.0,6.41,
+N08-B001-B002,055,056,B001,B002,Sole plate,Land 16 skid-1,screw,M4x20,2,counterbore,,2.8,2371,2.035,110.2,6.45,
+N08-B001-B004,055,058,B001,B004,Sole plate,Land 19 skid1,screw,M4x20,2,counterbore,,2.8,2371,1.817,110.0,6.47,
+N08-B001-B005,055,059,B001,B005,Sole plate,Land 19 skid1,screw,M4x20,2,counterbore,,2.8,2371,1.609,110.0,6.47,
+N08-B001-B007,055,061,B001,B007,Sole plate,Land 18 brace-1,screw,M4x20,2,counterbore,,2.8,2371,1.569,35.0,20.32,
+N08-B001-B008,055,062,B001,B008,Sole plate,Land 21 brace1,screw,M4x20,2,counterbore,,2.8,2371,1.292,35.0,20.32,
+N08-B001-B009,055,063,B001,B009,Sole plate,Land 21 brace1,screw,M4x20,2,counterbore,,2.8,2371,1.133,35.0,20.32,
+N08-B001-B006,055,060,B001,B006,Sole plate,Land 18 brace-1,screw,M4x20,2,counterbore,,2.8,2371,1.059,35.0,20.32,
+N08-E002,001,003,1,32,ground plate,feeder shelf,screw,M4x20,8,counterbore,,2.8,2371,26.083,230.4,12.35,
+N08-E046,001,049,1,4,ground plate,column-1-215,contact land,,0,,,,,25.605,228.0,,
+N08-L1-5,001,050,1,5,ground plate,column-1185,screw,M4x10,2,counterbore,,2.8,2371,20.148,200.7,3.54,
+N08-E001,001,002,1,33,ground plate,reel rack,screw,M4x16,16,counterbore,,2.8,2331,15.501,177.5,31.52,
+N08-E049,050,053,5,6,column-1185,Y linear motor-1,screw,M4x10,2,vendor flange,,2.8,2371,14.282,171.4,4.15,
+N08-E047,001,051,1,9,ground plate,column1-215,screw,M4x10,2,counterbore,,2.8,2371,13.17,165.8,4.29,
+N08-E003,001,004,1,12,ground plate,draw servo,screw,M4x10,16,vendor flange,,2.8,2371,13.158,165.8,34.32,
+N08-L1-10,001,052,1,10,ground plate,column1185,screw,M4x10,2,counterbore,,2.8,2371,12.947,164.7,4.32,
+N08-E048,049,053,4,6,column-1-215,Y linear motor-1,screw,M4x10,2,vendor flange,,2.8,2371,12.303,161.5,4.4,
+N08-E007,001,008,1,7,ground plate,runner base1,screw,M4x20,2,counterbore,,2.8,2371,5.781,128.9,5.52,
+N08-E006,001,007,1,2,ground plate,runner base-1,screw,M4x20,2,counterbore,,2.8,2371,5.559,127.8,5.56,
+N08-E050,051,054,9,11,column1-215,Y linear motor1,screw,M4x10,2,vendor flange,,2.8,2371,5.132,125.7,5.66,
+N08-E051,052,054,10,11,column1185,Y linear motor1,screw,M4x10,2,vendor flange,,2.8,2371,5.103,125.5,5.67,
+N08-E008,006,017,13,14,draw carriage,cantilever,screw,M4x10,6,counterbore,,2.8,2371,4.354,121.8,17.52,
+N08-L33-32,002,003,33,32,reel rack,feeder shelf,screw,M4x80,2,counterbore,,2.8,2371,1.403,110.0,6.47,
+N08-E030,002,039,33,36,reel rack,supply reel 0,screw,M4x10,3,vendor flange,,2.8,2371,1.171,110.0,9.7,
+N08-E032,002,040,33,39,reel rack,supply reel 1,screw,M4x10,3,vendor flange,,2.8,2371,1.154,110.0,9.7,
+N08-E016,023,026,17,16,lug-1,skid-1,screw,M3x12,3,counterbore,,1.2,1358,1.152,35.0,17.46,
+N08-E029,024,027,20,19,lug1,skid1,screw,M3x12,3,counterbore,,1.2,1358,1.151,35.0,17.46,
+N08-E044,002,046,33,57,reel rack,supply reel 7,screw,M4x10,3,vendor flange,,2.8,2371,1.135,110.0,9.7,
+N08-E034,002,041,33,42,reel rack,supply reel 2,screw,M4x10,3,vendor flange,,2.8,2371,1.132,110.0,9.7,
+N08-E042,002,045,33,54,reel rack,supply reel 6,screw,M4x10,3,vendor flange,,2.8,2371,1.126,110.0,9.7,
+N08-E036,002,042,33,45,reel rack,supply reel 3,screw,M4x10,3,vendor flange,,2.8,2371,1.125,110.0,9.7,
+N08-E038,002,043,33,48,reel rack,supply reel 4,screw,M4x10,3,vendor flange,,2.8,2371,1.125,110.0,9.7,
+N08-E040,002,044,33,51,reel rack,supply reel 5,screw,M4x10,3,vendor flange,,2.8,2371,1.125,110.0,9.7,
+N08-E018,003,029,32,34,feeder shelf,index peel and waste cassette 0,plain slide,,0,,,,,0.751,110.0,9,"joint of index peel and waste cassette 0, drawn in Units/"
+N08-E019,003,030,32,37,feeder shelf,index peel and waste cassette 1,plain slide,,0,,,,,0.749,110.0,9,"joint of index peel and waste cassette 1, drawn in Units/"
+N08-E020,003,031,32,40,feeder shelf,index peel and waste cassette 2,plain slide,,0,,,,,0.748,110.0,9,"joint of index peel and waste cassette 2, drawn in Units/"
+N08-E021,003,032,32,43,feeder shelf,index peel and waste cassette 3,plain slide,,0,,,,,0.747,110.0,9,"joint of index peel and waste cassette 3, drawn in Units/"
+N08-E022,003,033,32,46,feeder shelf,index peel and waste cassette 4,plain slide,,0,,,,,0.745,110.0,9,"joint of index peel and waste cassette 4, drawn in Units/"
+N08-E025,003,036,32,55,feeder shelf,index peel and waste cassette 7,plain slide,,0,,,,,0.744,110.0,9,"joint of index peel and waste cassette 7, drawn in Units/"
+N08-E023,003,034,32,49,feeder shelf,index peel and waste cassette 5,plain slide,,0,,,,,0.743,110.0,9,"joint of index peel and waste cassette 5, drawn in Units/"
+N08-E024,003,035,32,52,feeder shelf,index peel and waste cassette 6,plain slide,,0,,,,,0.742,110.0,9,"joint of index peel and waste cassette 6, drawn in Units/"
+N08-E004,001,005,1,30,ground plate,uplook mount,screw,M4x20,2,counterbore,,2.8,2371,0.726,110.0,6.47,
+N08-E012,017,025,14,15,cantilever,electropermanent coupler with seat sensor,screw,M4x8,2,vendor flange,,2.8,2371,0.724,10.0,71.12,
+N08-E028,027,038,19,23,skid1,pasted PCB,screw,M2.5x6,2,countersunk,,0.7,376,0.436,10.0,20.0,
+N08-E027,026,038,16,23,skid-1,pasted PCB,screw,M2.5x6,2,countersunk,,0.7,376,0.432,10.0,20.0,
+N08-E055,048,053,26,25,fiducial camera,Z servo,screw,M4x8,2,vendor flange,,2.8,1759,0.387,10.0,52.78,
+N08-L18-19,021,027,18,19,brace-1,skid1,screw,M4x16,1,counterbore,,2.8,2371,0.368,35.0,10.16,
+N08-E015,022,026,21,16,brace1,skid-1,screw,M4x16,1,counterbore,,2.8,2371,0.359,35.0,10.16,
+N08-E014,022,028,21,22,brace1,steel target,bond,,0,,,,,0.34,10.0,268.8,
+N08-L21-19,022,027,21,19,brace1,skid1,screw,M4x16,1,counterbore,,2.8,2371,0.339,35.0,10.16,
+N08-E017,021,026,18,16,brace-1,skid-1,screw,M4x16,1,counterbore,,2.8,2371,0.32,35.0,10.16,
+N08-E011,008,020,7,8,runner base1,slide1,screw,M4x12,6,counterbore,,2.8,988,0.252,10.0,273.6,
+N08-E010,007,019,2,3,runner base-1,slide-1,screw,M4x12,6,counterbore,,2.8,988,0.247,10.0,273.6,
+N08-L33-56,002,016,33,56,reel rack,reel stand 7,bond,,0,,,,,0.141,35.0,14.6,
+N08-L33-53,002,015,33,53,reel rack,reel stand 6,bond,,0,,,,,0.141,35.0,14.6,
+N08-L33-50,002,014,33,50,reel rack,reel stand 5,bond,,0,,,,,0.141,35.0,14.6,
+N08-L33-47,002,013,33,47,reel rack,reel stand 4,bond,,0,,,,,0.141,35.0,14.6,
+N08-L33-44,002,012,33,44,reel rack,reel stand 3,bond,,0,,,,,0.14,35.0,14.6,
+N08-L33-41,002,011,33,41,reel rack,reel stand 2,bond,,0,,,,,0.14,35.0,14.6,
+N08-L33-38,002,010,33,38,reel rack,reel stand 1,bond,,0,,,,,0.14,35.0,14.6,
+N08-L33-35,002,009,33,35,reel rack,reel stand 0,bond,,0,,,,,0.14,35.0,14.6,
+N08-E009,005,018,30,31,uplook mount,uplook,screw,M4x10,1,vendor flange,,2.8,2371,0.092,35.0,10.16,
+N08-L34-36,029,039,34,36,index peel and waste cassette 0,supply reel 0,plain slide,,0,,,,,0.078,110.0,9,"joint of index peel and waste cassette 0, drawn in Units/"
+N08-L55-57,036,046,55,57,index peel and waste cassette 7,supply reel 7,plain slide,,0,,,,,0.077,110.0,9,"joint of index peel and waste cassette 7, drawn in Units/"
+N08-L52-54,035,045,52,54,index peel and waste cassette 6,supply reel 6,plain slide,,0,,,,,0.074,110.0,9,"joint of index peel and waste cassette 6, drawn in Units/"
+N08-L49-51,034,044,49,51,index peel and waste cassette 5,supply reel 5,plain slide,,0,,,,,0.07,110.0,9,"joint of index peel and waste cassette 5, drawn in Units/"
+N08-L46-48,033,043,46,48,index peel and waste cassette 4,supply reel 4,plain slide,,0,,,,,0.067,110.0,9,"joint of index peel and waste cassette 4, drawn in Units/"
+N08-L43-45,032,042,43,45,index peel and waste cassette 3,supply reel 3,plain slide,,0,,,,,0.066,110.0,9,"joint of index peel and waste cassette 3, drawn in Units/"
+N08-L37-39,030,040,37,39,index peel and waste cassette 1,supply reel 1,plain slide,,0,,,,,0.065,110.0,9,"joint of index peel and waste cassette 1, drawn in Units/"
+N08-L40-42,031,041,40,42,index peel and waste cassette 2,supply reel 2,plain slide,,0,,,,,0.061,110.0,9,"joint of index peel and waste cassette 2, drawn in Units/"
+N08-E041,014,044,50,51,reel stand 5,supply reel 5,contact land,,0,,,,,0.054,35.0,,
+N08-E031,009,039,35,36,reel stand 0,supply reel 0,contact land,,0,,,,,0.043,35.0,,
+N08-E033,010,040,38,39,reel stand 1,supply reel 1,contact land,,0,,,,,0.038,35.0,,
+N08-E045,016,046,56,57,reel stand 7,supply reel 7,contact land,,0,,,,,0.033,35.0,,
+N08-E035,011,041,41,42,reel stand 2,supply reel 2,contact land,,0,,,,,0.032,35.0,,
+N08-E043,015,045,53,54,reel stand 6,supply reel 6,contact land,,0,,,,,0.031,35.0,,
+N08-E037,012,042,44,45,reel stand 3,supply reel 3,contact land,,0,,,,,0.03,35.0,,
+N08-E039,013,043,47,48,reel stand 4,supply reel 4,contact land,,0,,,,,0.025,35.0,,
+N08-A9-Z_servo,064,053,A9,25,theta drive,Z servo,plain slide,,0,,,,,0.0,35.0,9,"joint of theta drive, drawn in Units/"
+N08-A9-vacuum_tip,064,047,A9,29,theta drive,vacuum tip,plain slide,,0,,,,,0.0,35.0,9,"joint of theta drive, drawn in Units/"
+N08-E005,004,006,12,13,draw servo,draw carriage,screw,M4x16,4,counterbore,,2.8,1759,7.106,135.5,7.79,
+free-0,029,037,34,58,index peel and waste cassette 0,R1,work rests here,,,,,,,,,,
+free-1,025,028,15,22,electropermanent coupler with seat sensor,steel target,work rests here,,,,,,,,,,

@@ -1,0 +1,65 @@
+joint,head_item,head_part,thread_item,thread_part,x,y,z,axis,driver_side,M,L,head_dia,style,slides
+C-Receiver-adapter-B001-1,001,1,025,B001,865.0,2110.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,865.0,2196.667,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,865.0,2283.333,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,865.0,2370.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,955.0,2110.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,955.0,2196.667,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,955.0,2283.333,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,955.0,2370.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1045.0,2110.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1045.0,2196.667,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1045.0,2283.333,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1045.0,2370.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1135.0,2110.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1135.0,2196.667,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1135.0,2283.333,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-B001-1,001,1,025,B001,1135.0,2370.0,470.0,z,1,4,12,7.0,counterbore,
+C-Receiver-adapter-E029,023,12,020,20,981.0,2253.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E029,023,12,020,20,1019.0,2253.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E001,002,3,001,1,921.0,2110.0,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E001,002,3,001,1,921.0,2186.667,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E001,002,3,001,1,921.0,2263.333,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E001,002,3,001,1,921.0,2340.0,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E001,002,3,001,1,933.0,2110.0,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E001,002,3,001,1,933.0,2186.667,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E001,002,3,001,1,933.0,2263.333,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E001,002,3,001,1,933.0,2340.0,552.0,z,1,4,10,7.0,vendor flange,4
+C-Receiver-adapter-E006,006,10,004,5,920.75,2227.75,586.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-E006,006,10,004,5,920.75,2326.25,586.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-E006,006,10,004,5,933.25,2227.75,586.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-E006,006,10,004,5,933.25,2326.25,586.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-E002,003,7,001,1,1067.0,2110.0,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E002,003,7,001,1,1067.0,2186.667,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E002,003,7,001,1,1067.0,2263.333,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E002,003,7,001,1,1067.0,2340.0,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E002,003,7,001,1,1079.0,2110.0,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E002,003,7,001,1,1079.0,2186.667,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E002,003,7,001,1,1079.0,2263.333,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E002,003,7,001,1,1079.0,2340.0,552.0,z,1,4,10,7.0,vendor flange,8
+C-Receiver-adapter-E028,023,12,001,2,886.0,2253.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E028,023,12,001,2,904.0,2303.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-L6-12,023,12,001,6,1096.0,2253.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-L6-12,023,12,001,6,1114.0,2303.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E030,023,12,021,14,950.0,2268.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E030,023,12,021,14,950.0,2288.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E031,023,12,022,16,1050.0,2268.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E031,023,12,022,16,1050.0,2288.0,744.0,z,1,4,16,7.0,counterbore,
+C-Receiver-adapter-E007,006,10,005,9,1073.0,2229.0,586.0,z,1,4,10,7.0,counterbore,
+C-Receiver-adapter-E007,006,10,005,9,1073.0,2325.0,586.0,z,1,4,10,7.0,counterbore,
+C-Receiver-adapter-E008,007,11,006,10,948.0,2241.0,592.0,z,1,4,16,7.0,countersunk,
+C-Receiver-adapter-E008,007,11,006,10,948.0,2315.0,592.0,z,1,4,16,7.0,countersunk,
+C-Receiver-adapter-E008,007,11,006,10,1000.0,2241.0,592.0,z,1,4,16,7.0,countersunk,
+C-Receiver-adapter-E008,007,11,006,10,1000.0,2315.0,592.0,z,1,4,16,7.0,countersunk,
+C-Receiver-adapter-E008,007,11,006,10,1052.0,2241.0,592.0,z,1,4,16,7.0,countersunk,
+C-Receiver-adapter-E008,007,11,006,10,1052.0,2315.0,592.0,z,1,4,16,7.0,countersunk,
+C-Receiver-adapter-E026,001,2,017,83,881.0,2248.0,618.0,x,-1,4,16,7.0,counterbore,
+C-Receiver-adapter-E026,001,2,017,83,881.0,2266.0,638.0,x,-1,4,16,7.0,counterbore,
+C-Receiver-adapter-E010,009,53,007,11,955.75,2292.75,600.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-E010,009,53,007,11,1044.25,2303.25,600.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-E009,008,23,007,11,955.75,2252.75,600.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-E009,008,23,007,11,1044.25,2263.25,600.0,z,1,3,10,5.5,counterbore,
+C-Receiver-adapter-A1-socket0,026,A1,008,23,970.93,2258.0,601.0,z,1,3,8,5.5,pan head,
+C-Receiver-adapter-A1-socket0,026,A1,008,23,1009.18,2258.0,601.0,z,1,3,8,5.5,pan head,
+C-Receiver-adapter-A2-socket1,027,A2,009,53,961.75,2298.0,601.0,z,1,3,8,5.5,pan head,
+C-Receiver-adapter-A2-socket1,027,A2,009,53,1038.25,2298.0,601.0,z,1,3,8,5.5,pan head,

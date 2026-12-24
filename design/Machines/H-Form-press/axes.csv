@@ -1,0 +1,5 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Form-press,H-Form-press/Y1,y,pick,servo,Servo track,1,435.0,mm,2.14,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.038,0.046,5.6,5.6,1.1,0.9,0.16,0.2,21.9,none,
+H-Form-press,H-Form-press/Z2,z,die,servo,Brake cylinder,1,30.0,mm,3.32,700,study bending moment 4.2 Nm over a 6 mm lip,CS-57,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1999,0.25,0.3,1.5,1.5,1.2,0.1,0.66,0.8,87.5,brake,
+H-Form-press,H-Form-press/Z3,z,pick,micro,Z drive,1,4.0,mm,0.75,0,,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.4,,,,0.25,,3,self-locking,
+H-Form-press,H-Form-press/R4,r,fold,servo,Brake servo,1,93.0,deg,0.5,8.4,Nm at the driven shaft,CS-57S,20:1 gearbox,4-axis EtherCAT step drive,849,0.467,0.486,2.1,2.4,2.8,0.0,1.23,1.3,53.2,none,

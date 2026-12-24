@@ -1,0 +1,55 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+H-Form-press-B001-1,037,001,B001,1,Sole plate,Foot,screw,M5x12,12,counterbore,,5.5,3834,135.622,778.1,8.87,
+H-Form-press-B001-B003,037,039,B001,B003,Sole plate,Land 39 Web,screw,M4x20,2,counterbore,,2.8,2371,3.421,117.1,6.07,
+H-Form-press-B001-B004,037,040,B001,B004,Sole plate,Land 39 Web,screw,M4x20,2,counterbore,,2.8,2371,3.351,116.8,6.09,
+H-Form-press-B001-B005,037,041,B001,B005,Sole plate,Land 39 Web,screw,M4x20,2,counterbore,,2.8,2371,3.338,116.7,6.09,
+H-Form-press-B001-B002,037,038,B001,B002,Sole plate,Land 39 Web,screw,M4x20,2,counterbore,,2.8,2371,1.934,110.0,6.47,
+H-Form-press-E034,001,035,21,22,Column,Crown,screw,M5x25,6,counterbore,,5.5,3834,118.297,691.5,4.99,
+H-Form-press-E021,022,026,8,9,Truck,Reach,screw,M5x20,2,counterbore,2x5,5.5,2749,99.322,596.6,20.11,
+H-Form-press-E038,032,035,27,22,Barrel,Crown,bond,,0,,,,,78.541,417.7,6.4,
+H-Form-press-E010,001,019,1,6,Foot,Axis pedestal,screw,M5x60,4,counterbore,,5.5,3834,59.384,396.9,5.8,
+H-Form-press-E022,026,027,9,10,Reach,Bridge,screw,M4x25,2,counterbore,,2.8,2371,31.401,257.0,2.77,
+H-Form-press-E019,019,022,6,7,Axis pedestal,Servo track,screw,M4x10,14,vendor flange,,2.8,2371,29.261,246.3,20.21,
+H-Form-press-E002,001,003,1,2,Foot,Anvil spine,screw,M4x20,6,counterbore,,2.8,2371,27.649,238.2,8.96,
+H-Form-press-E036,029,035,24,22,Guide 16,Crown,screw,M2x10,9,counterbore,,0.35,220,20.233,126.2,2.35,
+H-Form-press-E003,003,004,2,3,Anvil spine,Die bed,screw,M4x20,9,counterbore,,2.8,2371,12.92,164.6,19.44,
+H-Form-press-E040,028,031,29,26,Ram,Piston,screw,M4x16,2,counterbore,,2.8,2371,8.808,144.0,4.94,
+H-Form-press-E001,001,002,1,34,Foot,Gear stand,screw,M4x20,4,counterbore,,2.8,2371,4.215,121.1,11.75,
+H-Form-press-E041,021,028,30,29,Load cell,Ram,bond,,0,,,,,2.921,39.6,388.8,
+H-Form-press-E042,012,021,31,30,Clamp,Load cell,bond,,0,,,,,2.642,38.2,485.3,
+H-Form-press-E025,020,024,14,13,Vacuum platen,Z slide,bond,,0,,,,,2.425,12.1,554.2,
+H-Form-press-E045,035,036,22,23,Crown,Brake cylinder,screw,M4x10,2,vendor flange,,2.8,2371,0.935,110.0,6.47,
+H-Form-press-E009,002,011,34,35,Gear stand,Brake servo,plain slide,,0,,,,,0.81,110.0,9,"joint of Brake servo, drawn in Units/"
+H-Form-press-E032,025,001,33,21,Angle camera,Column,screw,M4x16,2,counterbore,,2.8,1759,0.591,10.0,52.78,
+H-Form-press-E007,005,010,38,37,Folding leaf,Cheek,screw,M4x8,2,counterbore,,2.8,2371,0.51,35.0,20.32,
+H-Form-press-E037,033,035,28,22,Barrel right,Crown,bond,,0,,,,,0.376,35.0,76.8,
+H-Form-press-E033,027,034,10,11,Bridge,Z drive,screw,M4x10,2,vendor flange,,2.8,2371,0.268,35.0,20.32,
+H-Form-press-E008,009,010,36,37,Shaft,Cheek,plain slide,,0,,,,,0.208,35.0,9,"joint of Shaft, drawn in Units/"
+H-Form-press-E035,030,035,25,22,Guide 55,Crown,screw,M4x20,3,counterbore,,2.8,880,0.168,35.0,54.86,
+H-Form-press-E005,004,007,3,4,Die bed,Side datum,screw,M2.5x6,2,countersunk,,0.7,915,0.071,35.0,7.85,
+H-Form-press-E029,017,020,19,14,Cup-35_-56,Vacuum platen,plain slide,,0,,,,,0.066,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+H-Form-press-E028,015,020,17,14,Cup-80_-56,Vacuum platen,plain slide,,0,,,,,0.066,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+H-Form-press-E027,018,020,20,14,Cup-35_32,Vacuum platen,plain slide,,0,,,,,0.065,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+H-Form-press-E026,016,020,18,14,Cup-80_32,Vacuum platen,plain slide,,0,,,,,0.065,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+H-Form-press-E030,013,020,15,14,Rear fence,Vacuum platen,screw,M2.5x16,2,counterbore,,0.7,376,0.064,35.0,21.43,
+H-Form-press-E023,023,027,12,10,Z guide,Bridge,screw,M2.5x10,2,counterbore,,0.7,915,0.057,35.0,7.85,
+H-Form-press-E006,004,008,3,5,Die bed,Datum probe,bond,,0,,,,,0.01,10.0,48.0,
+H-Form-press-L4-5,007,008,4,5,Side datum,Datum probe,bond,,0,,,,,0.006,10.0,36.0,
+H-Form-press-A1-Thickness_laser,020,014,A1,16,Laser bracket,Thickness laser,screw,M4x10,1,vendor flange,,2.8,2371,0.0,10.0,35.56,
+H-Form-press-E004,004,005,3,38,Die bed,Folding leaf,plain slide,,0,,,,,6.551,132.8,22.3,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+H-Form-press-E012,006,006,39,40,Web,Bend0,workpiece,,0,,,,,0.048,35.0,99,"work held together, not a joint of the machine"
+H-Form-press-E013,006,006,40,41,Bend0,Bend1,workpiece,,0,,,,,0.03,35.0,99,"work held together, not a joint of the machine"
+H-Form-press-E014,006,006,41,42,Bend1,Bend2,workpiece,,0,,,,,0.019,35.0,99,"work held together, not a joint of the machine"
+H-Form-press-E015,006,006,42,43,Bend2,Bend3,workpiece,,0,,,,,0.017,35.0,99,"work held together, not a joint of the machine"
+H-Form-press-E016,006,006,43,44,Bend3,Bend4,workpiece,,0,,,,,0.026,35.0,99,"work held together, not a joint of the machine"
+H-Form-press-E017,006,006,44,45,Bend4,Bend5,workpiece,,0,,,,,0.024,35.0,99,"work held together, not a joint of the machine"
+H-Form-press-E018,006,006,45,46,Bend5,Lip,workpiece,,0,,,,,0.039,35.0,99,"work held together, not a joint of the machine"
+H-Form-press-E024,027,024,10,13,Bridge,Z slide,plain slide,,0,,,,,2.987,14.9,112.5,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+H-Form-press-E039,032,031,27,26,Barrel,Piston,plain slide,,0,,,,,10.519,77.6,82.5,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+H-Form-press-E044,012,014,31,16,Clamp,Thickness laser,contact land,,0,,,,,0.094,10.0,,
+H-Form-press-E031,001,001,1,21,Foot,Column,one piece,,0,,,,,137.375,786.9,99,
+H-Form-press-E043,012,012,32,31,R2 nose,Clamp,one piece,,0,,,,,0.091,35.0,99,
+H-Form-press-A2-Vacuum_platen,020,020,A2,14,Laser bracket foot,Vacuum platen,one piece,,0,,,,,0.0,10.0,99,
+H-Form-press-LA1-A2,020,020,A1,A2,Laser bracket,Laser bracket foot,one piece,,0,,,,,0.0,10.0,99,
+H-Form-press-LA1-14,020,020,A1,14,Laser bracket,Vacuum platen,one piece,,0,,,,,0.0,10.0,99,
+free-0,019,006,6,39,Axis pedestal,Web,work rests here,,,,,,,,,,

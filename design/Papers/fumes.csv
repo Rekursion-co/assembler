@@ -1,0 +1,9 @@
+place,work,substance,limit_mg_m3,air_needed_m3_h,air_planned_m3_h,in_the_breath_mg_m3,share_of_limit,share_without_hood
+Solder bench,"wires and probes by hand, 5 g of solder wire an hour",rosin fume counted wholly as formaldehyde,0.1,222,225,0.0816,0.82,8.2
+N09,"oven, 5 g of paste a run, four runs in eight hours",rosin fume counted wholly as formaldehyde,0.1,36,40,0.0116,0.12,5.8
+H-Polymer,"printing ASA, 110 micrograms a minute",styrene,85,58,60,0.00278,3.3e-05,0.00016
+Glue bench,"degreasing with isopropyl alcohol, 100 ml an hour",isopropyl alcohol,491,222,225,42.7,0.087,0.87
+Glue bench epoxy,"toughened epoxy, 50 g an hour, on the same bench under the same hood",epichlorohydrin,1.9,222,225,0.000272,0.00014,0.0014
+C-Board-production,"hood at the machine, no person near it",none,,29,40,,,
+N06,"hood at the machine, no person near it",none,,29,40,,,
+N18,"lock 0.196 m3, air change of the study 70 m3/h",none,,43,70,,,

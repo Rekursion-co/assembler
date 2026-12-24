@@ -1,0 +1,3174 @@
+{
+ "key": "N09",
+ "parts": [
+  [
+   "Bed",
+   "box",
+   -320,
+   -300,
+   0,
+   640,
+   600,
+   8,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo wedge liftL",
+   "box",
+   -124.0,
+   -265,
+   8,
+   48,
+   540,
+   42,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Linear motor trackL",
+   "box",
+   -119.0,
+   -265,
+   50,
+   38,
+   540,
+   26,
+   "bought",
+   "lift"
+  ],
+  [
+   "Encoder shoeL",
+   "box",
+   -116.0,
+   200,
+   76,
+   32,
+   68,
+   42,
+   "bought",
+   "slide"
+  ],
+  [
+   "BladeL",
+   "box",
+   -102.0,
+   -88,
+   118,
+   16,
+   326,
+   12,
+   "steel",
+   "slide"
+  ],
+  [
+   "SkidL",
+   "box",
+   -78.0,
+   -507.5,
+   116,
+   12,
+   145,
+   27,
+   "aluminium",
+   "load"
+  ],
+  [
+   "LugL",
+   "box",
+   -95.0,
+   -493,
+   132,
+   17,
+   116,
+   9,
+   "steel",
+   "load"
+  ],
+  [
+   "Insulated wallL",
+   "box",
+   -154.0,
+   -105,
+   100,
+   24,
+   210,
+   90,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Gate guideL",
+   "box",
+   -172.0,
+   -130,
+   94,
+   18,
+   25,
+   245,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Jamb supportL",
+   "box",
+   -154.0,
+   -105,
+   8,
+   24,
+   210,
+   92,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Inspection objectiveL",
+   "box",
+   -77.0,
+   -15,
+   214,
+   30,
+   30,
+   38,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Quartz windowL",
+   "box",
+   -77.0,
+   -15,
+   190,
+   30,
+   30,
+   24,
+   "glass",
+   "fixed"
+  ],
+  [
+   "End braceL",
+   "box",
+   -66.0,
+   -507,
+   119,
+   132,
+   12,
+   18,
+   "aluminium",
+   "load"
+  ],
+  [
+   "Servo wedge liftR",
+   "box",
+   76.0,
+   -265,
+   8,
+   48,
+   540,
+   42,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Linear motor trackR",
+   "box",
+   81.0,
+   -265,
+   50,
+   38,
+   540,
+   26,
+   "bought",
+   "lift"
+  ],
+  [
+   "Encoder shoeR",
+   "box",
+   84.0,
+   200,
+   76,
+   32,
+   68,
+   42,
+   "bought",
+   "slide"
+  ],
+  [
+   "BladeR",
+   "box",
+   86.0,
+   -88,
+   118,
+   16,
+   326,
+   12,
+   "steel",
+   "slide"
+  ],
+  [
+   "SkidR",
+   "box",
+   66.0,
+   -507.5,
+   116,
+   12,
+   145,
+   27,
+   "aluminium",
+   "load"
+  ],
+  [
+   "LugR",
+   "box",
+   78.0,
+   -493,
+   132,
+   17,
+   116,
+   9,
+   "steel",
+   "load"
+  ],
+  [
+   "Insulated wallR",
+   "box",
+   130.0,
+   -105,
+   100,
+   24,
+   210,
+   90,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Gate guideR",
+   "box",
+   154.0,
+   -130,
+   94,
+   18,
+   25,
+   245,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Jamb supportR",
+   "box",
+   130.0,
+   -105,
+   8,
+   24,
+   210,
+   92,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Inspection objectiveR",
+   "box",
+   47.0,
+   -15,
+   214,
+   30,
+   30,
+   38,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Quartz windowR",
+   "box",
+   47.0,
+   -15,
+   190,
+   30,
+   30,
+   24,
+   "glass",
+   "fixed"
+  ],
+  [
+   "End braceR",
+   "box",
+   -66.0,
+   -375,
+   119,
+   132,
+   12,
+   18,
+   "aluminium",
+   "load"
+  ],
+  [
+   "Tie",
+   "box",
+   -116,
+   238,
+   118,
+   232,
+   30,
+   12,
+   "steel",
+   "slide"
+  ],
+  [
+   "PCB",
+   "box",
+   -80,
+   -495,
+   143,
+   160,
+   120,
+   2,
+   "pcb",
+   "load"
+  ],
+  [
+   "Centre witness",
+   "box",
+   -2,
+   -437,
+   145,
+   4,
+   4,
+   1,
+   "copper",
+   "load"
+  ],
+  [
+   "Edge witness",
+   "box",
+   73,
+   -437,
+   145,
+   4,
+   4,
+   1,
+   "copper",
+   "load"
+  ],
+  [
+   "Shutter",
+   "box",
+   -154,
+   -130,
+   195,
+   308,
+   24,
+   105,
+   "bought",
+   "gate"
+  ],
+  [
+   "Header",
+   "box",
+   -172,
+   -130,
+   339,
+   344,
+   25,
+   15,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Gate servo",
+   "box",
+   -21,
+   -130,
+   354,
+   42,
+   25,
+   48,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Rear baffle",
+   "box",
+   -130,
+   105,
+   151,
+   260,
+   20,
+   39,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Roof0",
+   "box",
+   -154,
+   -105,
+   190,
+   308,
+   90,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Roof1",
+   "box",
+   -154,
+   15,
+   190,
+   308,
+   90,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Web0",
+   "box",
+   -154,
+   -15,
+   190,
+   77,
+   30,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Web1",
+   "box",
+   -47,
+   -15,
+   190,
+   94,
+   30,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Web2",
+   "box",
+   77,
+   -15,
+   190,
+   77,
+   30,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Heater fan",
+   "box",
+   -65,
+   21,
+   214,
+   130,
+   78,
+   70,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Extract flow monitor",
+   "box",
+   -90,
+   -91,
+   214,
+   60,
+   60,
+   64,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Filtered cooling inlet",
+   "box",
+   30,
+   -91,
+   214,
+   60,
+   60,
+   64,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Floor pedestal",
+   "box",
+   -25,
+   -80,
+   8,
+   50,
+   160,
+   82,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Insulated hearth",
+   "box",
+   -79,
+   -105,
+   90,
+   158,
+   210,
+   12,
+   "bought",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Confirm rear datum",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 30,
+    "centre": 80.306252763255,
+    "edge": 83.306252763255
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 60,
+    "centre": 129.78625486991373,
+    "edge": 132.78625486991373
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 90,
+    "centre": 174.0537741132634,
+    "edge": 177.0537741132634
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 120,
+    "centre": 213.65792076904174,
+    "edge": 216.65792076904174
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 130,
+    "centre": 225.90945356921998,
+    "edge": 228.90945356921998
+   },
+   {
+    "event": "Peak dwell",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 10,
+    "watts": 574.0270101977713
+   },
+   {
+    "event": "Fillet inspection",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "cool_s": 151,
+    "edge": 39.94535191915412
+   },
+   {
+    "event": "Electrical and ionic acceptance / open",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Return",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Nest",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Withdraw",
+    "state": "PASS",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Input unverified / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Input unverified / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "stall": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Transport exception / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "flow": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Confirm rear datum",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   },
+   {
+    "event": "Airflow / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   }
+  ],
+  "probe": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Confirm rear datum",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   },
+   {
+    "event": "Interrupted profile / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   }
+  ],
+  "power": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Confirm rear datum",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 30,
+    "centre": 80.306252763255,
+    "edge": 83.306252763255
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 60,
+    "centre": 129.78625486991373,
+    "edge": 132.78625486991373
+   },
+   {
+    "event": "Interrupted profile / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   }
+  ],
+  "shift": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 1.6
+   },
+   {
+    "event": "Transport exception / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "gate": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Confirm rear datum",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Gate obstruction / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "open": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Confirm rear datum",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 30,
+    "centre": 80.306252763255,
+    "edge": 83.306252763255
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 60,
+    "centre": 129.78625486991373,
+    "edge": 132.78625486991373
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 90,
+    "centre": 174.0537741132634,
+    "edge": 177.0537741132634
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 120,
+    "centre": 213.65792076904174,
+    "edge": 216.65792076904174
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 130,
+    "centre": 225.90945356921998,
+    "edge": 228.90945356921998
+   },
+   {
+    "event": "Peak dwell",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 10,
+    "watts": 574.0270101977713
+   },
+   {
+    "event": "Fillet inspection",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "cool_s": 151,
+    "edge": 39.94535191915412
+   },
+   {
+    "event": "External disposition / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   }
+  ],
+  "residue": [
+   {
+    "event": "Verify N18 custody and N08 paste record",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Under lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat lugs",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      2
+     ],
+     "lift": [
+      0,
+      0,
+      2
+     ],
+     "load": [
+      0,
+      0,
+      0
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Pin clearance",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -435,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      0,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      -220,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      215,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    },
+    "shift_mm": 0.0
+   },
+   {
+    "event": "Confirm rear datum",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 30,
+    "centre": 80.306252763255,
+    "edge": 83.306252763255
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 60,
+    "centre": 129.78625486991373,
+    "edge": 132.78625486991373
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 90,
+    "centre": 174.0537741132634,
+    "edge": 177.0537741132634
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 120,
+    "centre": 213.65792076904174,
+    "edge": 216.65792076904174
+   },
+   {
+    "event": "Coupon ramp",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 130,
+    "centre": 225.90945356921998,
+    "edge": 228.90945356921998
+   },
+   {
+    "event": "Peak dwell",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "seconds": 10,
+    "watts": 574.0270101977713
+   },
+   {
+    "event": "Fillet inspection",
+    "state": "RUN",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    },
+    "cool_s": 151,
+    "edge": 39.94535191915412
+   },
+   {
+    "event": "External disposition / inhibit heat, brake, backup extraction",
+    "state": "HOLD",
+    "move": {
+     "slide": [
+      0,
+      0,
+      17
+     ],
+     "lift": [
+      0,
+      0,
+      17
+     ],
+     "load": [
+      0,
+      435,
+      15
+     ],
+     "gate": [
+      0,
+      0,
+      -100
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   5425,
+   4435,
+   2020,
+   0
+  ]
+ ],
+ "extra": []
+}

@@ -1,0 +1,43 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,-408 post -272,7 8,MAKE,EN AW-6082-T651,60x56x294,0.8633,"clear anodise 10 um, mask bores",mechanical,110.0,4
+002,-408 post 252,9 10,MAKE,EN AW-6082-T651,60x56x294,0.8633,"clear anodise 10 um, mask bores",mechanical,110.0,2
+003,408 post -272,13 14,MAKE,EN AW-6082-T651,60x56x294,0.8633,"clear anodise 10 um, mask bores",mechanical,110.5,10
+004,408 post 252,15 16,MAKE,EN AW-6082-T651,60x56x294,0.8633,"clear anodise 10 um, mask bores",mechanical,110.0,6
+005,left pocket -1,2,MAKE,POM-C natural,6x65x16,0.0088,none,mechanical,35.0,2
+006,left pocket 1,3,MAKE,POM-C natural,6x65x16,0.0088,none,mechanical,35.0,2
+007,right pocket -1,5,MAKE,POM-C natural,6x65x16,0.0088,none,mechanical,35.0,2
+008,right pocket 1,6,MAKE,POM-C natural,6x65x16,0.0088,none,mechanical,35.0,2
+009,left,1,MAKE,EN AW-6082-T651,240x80x16,0.8294,"clear anodise 10 um, mask bores",loose tool or test piece,0,0
+010,right,4,MAKE,EN AW-6082-T651,240x80x16,0.8294,"clear anodise 10 um, mask bores",loose tool or test piece,0,0
+011,cup -74 -20,35,BUY,vacuum cup,25x25x14,0.0082,none,mechanical,35.0,0
+012,cup -74 20,36,BUY,vacuum cup,25x25x14,0.0082,none,mechanical,35.0,0
+013,cup 74 -20,38,BUY,vacuum cup,25x25x14,0.0082,none,mechanical,35.0,0
+014,cup 74 20,39,BUY,vacuum cup,25x25x14,0.0082,none,mechanical,35.0,0
+015,plenum,31,MAKE,EN AW-6082-T651,186x68x6,0.2049,"clear anodise 10 um, mask bores",mechanical,48.5,12
+016,force cell,30,BUY,purchased,40x28x10,0.0112,none,analog,53.8,0
+017,pressure switch -74,34,BUY,purchased,22x28x20,0.0123,none,switch,10.0,0
+018,pressure switch 74,37,BUY,purchased,22x28x20,0.0123,none,switch,10.0,0
+019,-408 Y track,11 12,BUY,purchased,46x580x42,0.4117,none,axis N14/Y2,124.7,0
+020,408 Y track,17 18,BUY,purchased,46x580x42,0.4117,none,axis N14/Y2,124.8,0
+021,camera,33,BUY,purchased,23x24x40,0.0221,none,camera,10.0,0
+022,camera bracket,32,MAKE,EN AW-6082-T651,92x18x5,0.0224,"clear anodise 10 um, mask bores",mechanical,25.0,4
+023,cap 336,19,MAKE,EN AW-6082-T651,860x40x5,0.4644,"clear anodise 10 um, mask bores",mechanical,416.7,6
+024,X track,22 23,BUY,purchased,380x28x48,0.1747,none,axis N14/X1,73.8,0
+025,arm -22,24,MAKE,EN AW-6082-T651,10x106x40,0.1145,"clear anodise 10 um, mask bores",mechanical,39.3,4
+026,arm 22,25,MAKE,EN AW-6082-T651,10x106x40,0.1145,"clear anodise 10 um, mask bores",mechanical,40.4,2
+027,web,21,MAKE,EN AW-6082-T651,860x5x50,0.5805,"clear anodise 10 um, mask bores",mechanical,416.7,21
+028,cap 391,20,MAKE,EN AW-6082-T651,860x40x5,0.4644,"clear anodise 10 um, mask bores",mechanical,174.0,9
+029,brake drive,26 27 28 29,BUY,purchased,60x90x114,0.5062,none,axis N14/Z3,53.8,0
+030,Sole plate,B001,MAKE,EN AW-6082-T651,888x812x10,19.4685,"clear anodise 10 um, mask bores",mechanical,142.3,32
+031,Land 2 left pocket -1,B002,MAKE,EN AW-6082-T651,12x48x108,0.168,"clear anodise 10 um, mask bores",mechanical,113.9,4
+032,Land 3 left pocket 1,B003,MAKE,EN AW-6082-T651,12x48x108,0.168,"clear anodise 10 um, mask bores",mechanical,113.8,4
+033,Land 5 right pocket -1,B004,MAKE,EN AW-6082-T651,12x48x108,0.168,"clear anodise 10 um, mask bores",mechanical,114.1,4
+034,Land 6 right pocket 1,B005,MAKE,EN AW-6082-T651,12x48x108,0.168,"clear anodise 10 um, mask bores",mechanical,114.4,4
+035,Land 1 left,B006,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,114.3,2
+036,Land 1 left,B007,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,116.8,2
+037,Land 4 right,B008,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,117.0,2
+038,Land 4 right,B009,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,117.7,2
+039,Land 11 -408 Y track,B012,MAKE,EN AW-6082-T651,32x48x294,1.2193,"clear anodise 10 um, mask bores",mechanical,127.3,8
+040,Land 11 -408 Y track,B013,MAKE,EN AW-6082-T651,32x48x294,1.2193,"clear anodise 10 um, mask bores",mechanical,142.2,8
+041,Land 17 408 Y track,B014,MAKE,EN AW-6082-T651,32x48x294,1.2193,"clear anodise 10 um, mask bores",mechanical,127.3,6
+042,Land 17 408 Y track,B015,MAKE,EN AW-6082-T651,32x48x294,1.2193,"clear anodise 10 um, mask bores",mechanical,142.3,6

@@ -1,0 +1,47 @@
+sequence,step,axis,start,target,seconds
+nominal,2,E-Drive/Y1,0.0,160.0,1.5
+nominal,4,E-Drive/R2,0.0,6.133,0.4
+nominal,5,E-Drive/R2,6.133,24.115,0.4
+nominal,6,E-Drive/R2,24.115,52.721,0.4
+nominal,7,E-Drive/R2,52.721,90.0,0.433
+nominal,8,E-Drive/R2,90.0,133.413,0.468
+nominal,9,E-Drive/R2,133.413,180.0,0.484
+nominal,10,E-Drive/R2,180.0,226.587,0.484
+nominal,11,E-Drive/R2,226.587,270.0,0.468
+nominal,12,E-Drive/R2,270.0,307.279,0.433
+nominal,13,E-Drive/R2,307.279,335.885,0.4
+nominal,14,E-Drive/R2,335.885,353.867,0.4
+nominal,15,E-Drive/R2,353.867,360.0,0.4
+nominal,17,E-Drive/Y1,160.0,0.0,1.5
+nominal (way back),18,E-Drive/R2,360.0,0.0,1.347
+seat,2,E-Drive/Y1,0.0,156.0,1.462
+seat (way back),3,E-Drive/Y1,156.0,0.0,1.462
+feedback,2,E-Drive/Y1,0.0,160.0,1.5
+feedback,4,E-Drive/R2,0.0,6.133,0.4
+feedback (way back),5,E-Drive/Y1,160.0,0.0,1.5
+feedback (way back),5,E-Drive/R2,6.133,0.0,0.4
+watchdog,2,E-Drive/Y1,0.0,160.0,1.5
+watchdog,4,E-Drive/R2,0.0,6.133,0.4
+watchdog (way back),5,E-Drive/Y1,160.0,0.0,1.5
+watchdog (way back),5,E-Drive/R2,6.133,0.0,0.4
+power,2,E-Drive/Y1,0.0,160.0,1.5
+power (way back),3,E-Drive/Y1,160.0,0.0,1.5
+duplicate,2,E-Drive/Y1,0.0,160.0,1.5
+duplicate,4,E-Drive/R2,0.0,6.133,0.4
+duplicate,5,E-Drive/R2,6.133,24.115,0.4
+duplicate,6,E-Drive/R2,24.115,52.721,0.4
+duplicate,7,E-Drive/R2,52.721,90.0,0.433
+duplicate,8,E-Drive/R2,90.0,133.413,0.468
+duplicate,9,E-Drive/R2,133.413,180.0,0.484
+duplicate,10,E-Drive/R2,180.0,226.587,0.484
+duplicate,11,E-Drive/R2,226.587,270.0,0.468
+duplicate,12,E-Drive/R2,270.0,307.279,0.433
+duplicate,13,E-Drive/R2,307.279,335.885,0.4
+duplicate,14,E-Drive/R2,335.885,353.867,0.4
+duplicate,15,E-Drive/R2,353.867,360.0,0.4
+duplicate,17,E-Drive/Y1,160.0,0.0,1.5
+duplicate (way back),18,E-Drive/R2,360.0,0.0,1.347
+gain,2,E-Drive/Y1,0.0,160.0,1.5
+gain (way back),3,E-Drive/Y1,160.0,0.0,1.5
+stall,2,E-Drive/Y1,0.0,160.0,1.5
+stall (way back),3,E-Drive/Y1,160.0,0.0,1.5

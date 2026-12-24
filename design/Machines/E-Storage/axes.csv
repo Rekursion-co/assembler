@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+E-Storage,E-Storage/X1,x,guard,micro,Insulation slide,1,27.0,mm,0.17,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+E-Storage,E-Storage/Y2,y,head,servo,Servo Y,1,300.0,mm,4.26,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1813,0.039,0.05,6.2,5.8,1.3,1.6,0.16,0.2,20.3,none,
+E-Storage,E-Storage/Z3,z,head,servo,Braked screw Z,1,70.0,mm,2.32,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1752,0.04,0.046,6.2,6.5,1.4,0.3,0.17,0.2,20.2,brake,

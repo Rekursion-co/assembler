@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+E-Linear,E-Linear/X1,x,field,servo,F240 X motor rail,1,60.0,mm,0.21,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1622,0.019,0.024,14.0,13.3,1.5,0.1,0.08,0.1,15.0,none,
+E-Linear,E-Linear/Y2,y,head,servo,Y servo guide,1,230.0,mm,5.24,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.016,0.024,12.9,10.0,1.0,1.9,0.06,0.1,15.9,none,
+E-Linear,E-Linear/Z3,z,ram,servo,braked Z slide,1,62.5,mm,0.26,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1655,0.021,0.025,12.2,12.5,1.5,0.1,0.09,0.1,15.6,brake,

@@ -1,0 +1,38 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1 20 21,MAKE,EN AW-6082-T651,480x260x250,5.9713,"clear anodise 10 um, mask bores",mechanical,332.6,60
+002,Vibration pickup,26,BUY,purchased,25x15x16,0.006,none,analog,35.0,0
+003,Linear motor track,2,BUY,purchased,380x36x18,0.2462,none,axis S-Reference-witness/X1,110.0,0
+004,Encoder scale,3,BUY,linear encoder scale,380x10x18,0.171,none,mechanical,10.0,0
+005,Rail-50,4 5,BUY,linear guide,380x16x34,0.9613,none,mechanical,205.1,0
+006,Rail34,7,BUY,linear guide,380x16x20,0.9546,none,mechanical,138.4,0
+007,Runner62_-50,6,BUY,purchased,30x16x14,0.0067,none,mechanical,35.0,0
+008,Runner-92_34,8,BUY,purchased,30x16x14,0.0067,none,mechanical,35.0,0
+009,Runner62_34,9,BUY,purchased,30x16x14,0.0067,none,mechanical,41.7,0
+010,Readhead,10,BUY,purchased,20x10x15,0.003,none,encoder,35.0,0
+011,Forcer,11,MAKE,EN AW-6082-T651,80x36x15,0.1166,"clear anodise 10 um, mask bores",mechanical,35.0,6
+012,Saddle,12,MAKE,EN AW-6082-T651,240x160x10,1.0368,"clear anodise 10 um, mask bores",mechanical,183.5,8
+013,Balance-100,13,BUY,purchased,20x20x20,0.008,none,analog,35.0,0
+014,Balance100,14,BUY,purchased,20x20x20,0.008,none,analog,35.0,0
+015,Balance0,15,BUY,purchased,20x20x20,0.008,none,analog,38.4,0
+016,Master pallet,16,MAKE,EN AW-6082-T651,240x140x12,1.0886,"clear anodise 10 um, mask bores",mechanical,110.0,8
+017,Step20,17,MAKE,S275JR,30x40x20,0.1884,zinc phosphate and oil,mechanical,110.0,2
+018,Step40,18,MAKE,S275JR,30x40x40,0.3768,zinc phosphate and oil,mechanical,110.0,4
+019,Check mass,19,MAKE,"C45 ground, h6",40x40x50.68,0.4999,zinc phosphate and oil,mechanical,110.0,2
+020,Objective,24,BUY,optical unit,20x20x10,0.0079,none,mechanical,10.0,0
+021,Climate recorder,25,BUY,purchased,36x26x60,0.0562,none,serial,35.0,0
+022,Optical comparator,23,BUY,purchased,30x30x45,0.0405,none,analog,10.0,0
+023,Bridge,22,MAKE,EN AW-6082-T651,50x250x20,0.675,"clear anodise 10 um, mask bores",mechanical,110.0,14
+024,Screen-130,27,MAKE,polycarbonate sheet,420x4x258,1.0836,none,mechanical,119.0,4
+025,Screen126,28,MAKE,polycarbonate sheet,420x4x258,1.0836,none,mechanical,119.1,4
+026,Side-210,30,MAKE,polycarbonate sheet,4x252x258,0.6502,none,mechanical,112.3,4
+027,Side206,31,MAKE,polycarbonate sheet,4x252x258,0.6502,none,mechanical,112.4,4
+028,Dust lid,29,MAKE,polycarbonate sheet,420x260x4,1.092,none,mechanical,10.0,8
+029,Sole plate,B001,MAKE,EN AW-6082-T651,492x272x10,3.6132,"clear anodise 10 um, mask bores",mechanical,332.6,14
+030,Corner block Screen-130 Bed 1,K01,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+031,Corner block Screen-130 Bed 2,K02,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+032,Corner block Screen126 Bed 1,K03,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+033,Corner block Screen126 Bed 2,K04,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+034,Corner block Side-210 Bed 1,K05,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+035,Corner block Side-210 Bed 2,K06,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+036,Corner block Side206 Bed 1,K07,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+037,Corner block Side206 Bed 2,K08,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4

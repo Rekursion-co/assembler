@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+022,cam brake servo,axis N19/R5,"CS-42S, 20:1 gearbox and belt",16x20x20,110.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+023,outer brake servo,axis N19/R6,"CS-42S, 20:1 gearbox",16x20x20,110.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+024,inner brake servo,axis N19/R7,"CS-42S, 20:1 gearbox",16x20x20,110.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+029,Runner-355,axis N19/Y2,"CS-42, ball screw 5 mm lead",40x350x48,208.6,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+030,Runner315,axis N19/Y2,"CS-42, ball screw 5 mm lead",40x350x48,210.5,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+031,Cascade 0 1,axis N19/Z4,"CS-42, ball screw 2 mm lead",45x60x72,66.3,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+032,Peel and print cassette,axis N19/F8,inside the purchased unit,40x46x40,10.0,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+033,Corner imager,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",40x38x40,10.0,IMX335-USB,Waveshare,Arducam M2508ZH02,"beside the item, looks from 129 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at 912 2037.5 699 952 2057.5 700; slotted holes give 8 mm of adjustment"
+034,Cascade 1 0,axis N19/Z3,"CS-42, ball screw 5 mm lead, 8 mm screw",15x60x45,52.4,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

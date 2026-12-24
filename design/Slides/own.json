@@ -1,0 +1,185 @@
+[
+ {
+  "name": "N17_Z4",
+  "machine": "N17",
+  "axis": "N17/Z4",
+  "item": "Guided lift",
+  "group": "arm",
+  "motor": "Actuonix L12-30-210-12-I",
+  "stroke": 28.0,
+  "ratio": 0.5,
+  "why": "the head with the box (11.8 kg) hangs on two moving rollers: each actuator pulls 29 N over 28 mm for 14 mm of lift, can do 80 N and holds 45 N without current",
+  "act": [
+   [
+    [
+     626.0,
+     2300.2,
+     754.0
+    ],
+    [
+     708.0,
+     2315.2,
+     772.0
+    ]
+   ],
+   [
+    [
+     626.0,
+     2164.8,
+     754.0
+    ],
+    [
+     708.0,
+     2179.8,
+     772.0
+    ]
+   ]
+  ],
+  "replaces": [
+   "Guided lift"
+  ]
+ },
+ {
+  "name": "H-Polymer_Z6_1",
+  "machine": "H-Polymer",
+  "axis": "H-Polymer/Z6",
+  "item": "braked lift1",
+  "group": "sled",
+  "motor": "Actuonix L12-30-50-12-I",
+  "stroke": 20.0,
+  "ratio": 1.0,
+  "why": "belt over a roller, 1 to 1. A spring of 1 to 3 N and the weight of 6.5 N press down, the actuator lifts and holds (12 N without current)",
+  "act": [
+   [
+    [
+     1104.0,
+     2332.0,
+     663.2
+    ],
+    [
+     1119.0,
+     2414.0,
+     681.2
+    ]
+   ]
+  ],
+  "replaces": [
+   "braked lift1",
+   "stem1"
+  ]
+ },
+ {
+  "name": "H-Polymer_Z6_-1",
+  "machine": "H-Polymer",
+  "axis": "H-Polymer/Z6",
+  "item": "braked lift-1",
+  "group": "sled",
+  "motor": "Actuonix L12-30-50-12-I",
+  "stroke": 20.0,
+  "ratio": 1.0,
+  "why": "belt over a roller, 1 to 1. A spring of 1 to 3 N and the weight of 6.5 N press down, the actuator lifts and holds (12 N without current)",
+  "act": [
+   [
+    [
+     881.0,
+     2332.0,
+     663.2
+    ],
+    [
+     896.0,
+     2414.0,
+     681.2
+    ]
+   ]
+  ],
+  "replaces": [
+   "braked lift-1",
+   "stem-1"
+  ]
+ },
+ {
+  "name": "N07_Y3",
+  "machine": "N07",
+  "axis": "N07/Y3",
+  "item": "grip beam",
+  "group": "lift",
+  "motor": "Actuonix L12-10-210-12-P",
+  "stroke": 9.25,
+  "ratio": 0.6472,
+  "why": "two levers with a link: both bars move by the same amount in opposite directions, and neither can stand askew",
+  "act": [
+   [
+    [
+     961.875,
+     2390.0,
+     617.2
+    ],
+    [
+     1023.875,
+     2405.0,
+     635.2
+    ]
+   ]
+  ],
+  "replaces": [
+   "grip beam"
+  ]
+ },
+ {
+  "name": "N16_Z5",
+  "machine": "N16",
+  "axis": "N16/Z5",
+  "item": "Backup jack",
+  "group": "lift",
+  "motor": "Actuonix L12-10-210-12-P",
+  "stroke": 9.5,
+  "ratio": 2.5263,
+  "why": "arms 28 mm long that stand upright at the top: the blade force of 90 N goes through them into the housing, not into the actuator",
+  "act": [
+   [
+    [
+     994.75,
+     2338.7,
+     526.2
+    ],
+    [
+     1045.25,
+     2353.7,
+     544.2
+    ]
+   ]
+  ],
+  "replaces": [
+   "Backup jack",
+   "Backup jack well"
+  ]
+ },
+ {
+  "name": "N16_R7",
+  "machine": "N16",
+  "axis": "N16/R7",
+  "item": "Theta table",
+  "group": "x",
+  "motor": "Actuonix L12-30-210-12-I",
+  "stroke": 28.0,
+  "ratio": 0.0288,
+  "why": "wedge 1 to 10 at 199 mm from the pin: 28 mm of the actuator turn the plate by 0.8 degrees, 0.3 mm of play become 0.009 degrees",
+  "act": [
+   [
+    [
+     889.0,
+     2186.0,
+     484.8
+    ],
+    [
+     907.0,
+     2268.0,
+     499.8
+    ]
+   ]
+  ],
+  "replaces": [
+   "Theta table"
+  ]
+ }
+]

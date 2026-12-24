@@ -1,0 +1,59 @@
+step,fit,units,members,route,path,joints,minutes
+0,054 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,005 Panel (start a bench sub-assembly),1,21,,place in bench vice or on datum plate,,2
+2,009 Key block 3,1,50,"[[2, 1, 0]]",-z,E-Distribution-E012:screw 4xM4x16 2.8 Nm,2.4
+3,008 Key block 2,1,41,"[[2, 1, 0]]",-z,E-Distribution-E010:screw 4xM4x16 2.8 Nm,2.4
+4,007 Key block 1,1,32,"[[2, 1, 0]]",-z,E-Distribution-E009:screw 4xM4x16 2.8 Nm,2.4
+5,006 Key block 0,1,23,"[[2, 1, 0]]",-z,E-Distribution-E011:screw 4xM4x16 2.8 Nm,2.4
+6,010 Revision tag,1,22,"[[2, 1, 0]]",-z,E-Distribution-E013:bond,5
+7,026 Pad 15,1,57,"[[2, 1, 0]]",-z,E-Distribution-E029:screw 1xM2.5x8 0.7 Nm,1.5
+8,025 Pad 13,1,55,"[[2, 1, 0]]",-z,E-Distribution-E028:screw 1xM2.5x8 0.7 Nm,1.5
+9,024 Pad 14,1,53,"[[2, 1, 0]]",-z,E-Distribution-E021:screw 1xM2.5x8 0.7 Nm,1.5
+10,023 Pad 12,1,51,"[[2, 1, 0]]",-z,E-Distribution-E020:screw 1xM2.5x8 0.7 Nm,1.5
+11,022 Pad 11,1,48,"[[2, 1, 0]]",-z,E-Distribution-E027:screw 1xM2.5x8 0.7 Nm,1.5
+12,021 Pad 9,1,46,"[[2, 1, 0]]",-z,E-Distribution-E026:screw 1xM2.5x8 0.7 Nm,1.5
+13,020 Pad 10,1,44,"[[2, 1, 0]]",-z,E-Distribution-E019:screw 1xM2.5x8 0.7 Nm,1.5
+14,019 Pad 8,1,42,"[[2, 1, 0]]",-z,E-Distribution-E018:screw 1xM2.5x8 0.7 Nm,1.5
+15,018 Pad 7,1,39,"[[2, 1, 0]]",-z,E-Distribution-E025:screw 1xM2.5x8 0.7 Nm,1.5
+16,017 Pad 5,1,37,"[[2, 1, 0]]",-z,E-Distribution-E024:screw 1xM2.5x8 0.7 Nm,1.5
+17,016 Pad 6,1,35,"[[2, 1, 0]]",-z,E-Distribution-E017:screw 1xM2.5x8 0.7 Nm,1.5
+18,015 Pad 4,1,33,"[[2, 1, 0]]",-z,E-Distribution-E016:screw 1xM2.5x8 0.7 Nm,1.5
+19,014 Pad 3,1,30,"[[2, 1, 0]]",-z,E-Distribution-E023:screw 1xM2.5x8 0.7 Nm,1.5
+20,013 Pad 1,1,28,"[[2, 1, 0]]",-z,E-Distribution-E022:screw 1xM2.5x8 0.7 Nm,1.5
+21,012 Pad 2,1,26,"[[2, 1, 0]]",-z,E-Distribution-E015:screw 1xM2.5x8 0.7 Nm,1.5
+22,011 Pad 0,1,24,"[[2, 1, 0]]",-z,E-Distribution-E014:screw 1xM2.5x8 0.7 Nm,1.5
+23,005 Panel (start a bench sub-assembly),1,21,,place in bench vice or on datum plate,,2
+24,001 Adapter,1,1 2 3 7 8,"[[2, 1, 0]]",-z,E-Distribution-B001-1:screw 10xM5x12 5.5 Nm,6.5
+25,003 Disconnect B,1,18,"[[2, 1, 0]]",-z,E-Distribution-E002:screw 2xM4x10 2.8 Nm,1.7
+26,002 Disconnect A,1,17,"[[2, 1, 0]]",-z,E-Distribution-E001:screw 2xM4x10 2.8 Nm,1.7
+27,004 Matrix meter,1,16,"[[2, 1, 0]]",-z,E-Distribution-E003:screw 9xM4x10 2.8 Nm,4.2
+28,058 Land 21 Panel,1,B005,"[[2, 1, 0]]",-z,E-Distribution-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+29,057 Land 21 Panel,1,B004,"[[2, 1, 0]]",-z,E-Distribution-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+30,056 Land 21 Panel,1,B003,"[[2, 1, 0]]",-z,E-Distribution-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+31,055 Land 21 Panel,1,B002,"[[2, 1, 0]]",-z,E-Distribution-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+32,045 Servo guide -135,1,4 5,"[[2, 1, 0]]",-z,E-Distribution-E007:screw 2xM4x10 2.8 Nm; E-Distribution-E006:screw 2xM4x10 2.8 Nm,2.4
+33,052 Arm -135,1,6,"[[2, 1, 0]]",-z,E-Distribution-E033:screw 2xM5x20 5.5 Nm,1.7
+34,051 Crossbeam,1,12,"[[1, -1, 0]]",+y,E-Distribution-E034:screw 2xM4x20 2.8 Nm,1.7
+35,044 Braked guided ram,1,19 13,"[[1, -1, 0]]",+y,E-Distribution-E035:screw 2xM4x12 2.8 Nm,9.7
+36,043 Die,1,20,"[[1, -1, 0]]",+y,E-Distribution-E039:screw 2xM4x12 2.8 Nm,1.7
+37,042 Spring 15,1,58,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E055:threaded stud,3
+38,041 Spring 13,1,56,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E051:threaded stud,3
+39,040 Spring 14,1,54,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E053:threaded stud,3
+40,039 Spring 12,1,52,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E049:threaded stud,3
+41,038 Spring 11,1,49,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E047:threaded stud,3
+42,037 Spring 9,1,47,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E043:threaded stud,3
+43,036 Spring 10,1,45,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E045:threaded stud,3
+44,035 Spring 8,1,43,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E041:threaded stud,3
+45,034 Spring 7,1,40,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E042:threaded stud,3
+46,033 Spring 5,1,38,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E046:threaded stud,3
+47,032 Spring 6,1,36,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E040:threaded stud,3
+48,031 Spring 4,1,34,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E044:threaded stud,3
+49,030 Spring 3,1,31,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E050:threaded stud,3
+50,029 Spring 1,1,29,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E054:threaded stud,3
+51,028 Spring 2,1,27,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E048:threaded stud,3
+52,027 Spring 0,1,25,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Distribution-E052:threaded stud,3
+53,046 Servo guide 105,1,9,"[[1, -1, 0]]",+y,E-Distribution-E030:screw 2xM4x10 2.8 Nm,1.7
+54,048 Seat laser,1,15,"[[1, -1, 0]]",+y,E-Distribution-E036:screw 2xM4x12 2.8 Nm,1.7
+55,047 Code reader,1,14,"[[1, -1, 0]]",+y,E-Distribution-E037:screw 2xM4x12 2.8 Nm,1.7
+56,053 Arm 105,1,11,"[[2, 1, 0]]",-z,E-Distribution-E056:screw 2xM4x20 2.8 Nm,1.7
+57,050 Truck 105,1,10,"[[1, 1, 0]]",-y,E-Distribution-E057:screw 2xM4x16 2.8 Nm,1.7

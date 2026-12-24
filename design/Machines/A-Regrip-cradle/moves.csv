@@ -1,0 +1,106 @@
+sequence,step,axis,start,target,seconds
+nominal,2,A-Regrip-cradle/Z6,0.0,72.0,2.061
+nominal,3,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+nominal,4,A-Regrip-cradle/Z6,72.0,0.0,2.061
+nominal,5,A-Regrip-cradle/X1,0.0,-20.0,0.481
+nominal,5,A-Regrip-cradle/X2,0.0,20.0,0.481
+nominal,6,A-Regrip-cradle/X3,0.0,-18.0,0.456
+nominal,7,A-Regrip-cradle/Z6,0.0,72.0,2.061
+nominal,8,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+nominal,9,A-Regrip-cradle/R7,0.0,15.0,0.4
+nominal,10,A-Regrip-cradle/R7,15.0,30.0,0.4
+nominal,11,A-Regrip-cradle/R7,30.0,45.0,0.4
+nominal,12,A-Regrip-cradle/R7,45.0,60.0,0.4
+nominal,13,A-Regrip-cradle/R7,60.0,75.0,0.4
+nominal,14,A-Regrip-cradle/R7,75.0,90.0,0.4
+nominal,15,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+nominal,16,A-Regrip-cradle/Z6,72.0,0.0,2.061
+nominal,17,A-Regrip-cradle/X3,-18.0,0.0,0.456
+nominal,18,A-Regrip-cradle/X1,-20.0,-0.0,0.481
+nominal,18,A-Regrip-cradle/X2,20.0,0.0,0.481
+nominal,19,A-Regrip-cradle/Z6,0.0,72.0,2.061
+nominal,20,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+nominal,21,A-Regrip-cradle/Z6,72.0,0.0,2.061
+nominal (way back),22,A-Regrip-cradle/R7,90.0,0.0,0.675
+missing,2,A-Regrip-cradle/Z6,0.0,72.0,2.061
+missing,3,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+missing,4,A-Regrip-cradle/Z6,72.0,0.0,2.061
+missing,5,A-Regrip-cradle/X1,0.0,-20.0,0.481
+missing,5,A-Regrip-cradle/X2,0.0,20.0,0.481
+missing (way back),6,A-Regrip-cradle/X1,-20.0,0.0,0.481
+missing (way back),6,A-Regrip-cradle/X2,20.0,0.0,0.481
+missing (way back),7,A-Regrip-cradle/Z6,0.0,72.0,2.061
+missing (way back),8,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+missing (way back),9,A-Regrip-cradle/Z6,72.0,0.0,2.061
+blackout,2,A-Regrip-cradle/Z6,0.0,72.0,2.061
+blackout,3,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+blackout,4,A-Regrip-cradle/Z6,72.0,0.0,2.061
+blackout,5,A-Regrip-cradle/X1,0.0,-20.0,0.481
+blackout,5,A-Regrip-cradle/X2,0.0,20.0,0.481
+blackout (way back),6,A-Regrip-cradle/X1,-20.0,0.0,0.481
+blackout (way back),6,A-Regrip-cradle/X2,20.0,0.0,0.481
+blackout (way back),7,A-Regrip-cradle/Z6,0.0,72.0,2.061
+blackout (way back),8,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+blackout (way back),9,A-Regrip-cradle/Z6,72.0,0.0,2.061
+index,2,A-Regrip-cradle/Z6,0.0,72.0,2.061
+index,3,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+index,4,A-Regrip-cradle/Z6,72.0,0.0,2.061
+index,5,A-Regrip-cradle/X1,0.0,-20.0,0.481
+index,5,A-Regrip-cradle/X2,0.0,20.0,0.481
+index,6,A-Regrip-cradle/X3,0.0,-18.0,0.456
+index,7,A-Regrip-cradle/Z6,0.0,72.0,2.061
+index,8,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+index,9,A-Regrip-cradle/R7,0.0,15.0,0.4
+index,10,A-Regrip-cradle/R7,15.0,30.0,0.4
+index,11,A-Regrip-cradle/R7,30.0,45.0,0.4
+index,12,A-Regrip-cradle/R7,45.0,60.0,0.4
+index,13,A-Regrip-cradle/R7,60.0,75.0,0.4
+index,14,A-Regrip-cradle/R7,75.0,90.0,0.4
+index (way back),15,A-Regrip-cradle/R7,90.0,75.0,0.4
+index (way back),16,A-Regrip-cradle/R7,75.0,60.0,0.4
+index (way back),17,A-Regrip-cradle/R7,60.0,45.0,0.4
+index (way back),18,A-Regrip-cradle/R7,45.0,30.0,0.4
+index (way back),19,A-Regrip-cradle/R7,30.0,15.0,0.4
+index (way back),20,A-Regrip-cradle/R7,15.0,0.0,0.4
+index (way back),21,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+index (way back),22,A-Regrip-cradle/Z6,72.0,0.0,2.061
+index (way back),23,A-Regrip-cradle/X3,-18.0,0.0,0.456
+index (way back),24,A-Regrip-cradle/X1,-20.0,0.0,0.481
+index (way back),24,A-Regrip-cradle/X2,20.0,0.0,0.481
+index (way back),25,A-Regrip-cradle/Z6,0.0,72.0,2.061
+index (way back),26,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+index (way back),27,A-Regrip-cradle/Z6,72.0,0.0,2.061
+return,2,A-Regrip-cradle/Z6,0.0,72.0,2.061
+return,3,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+return,4,A-Regrip-cradle/Z6,72.0,0.0,2.061
+return,5,A-Regrip-cradle/X1,0.0,-20.0,0.481
+return,5,A-Regrip-cradle/X2,0.0,20.0,0.481
+return,6,A-Regrip-cradle/X3,0.0,-18.0,0.456
+return,7,A-Regrip-cradle/Z6,0.0,72.0,2.061
+return,8,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+return,9,A-Regrip-cradle/R7,0.0,15.0,0.4
+return,10,A-Regrip-cradle/R7,15.0,30.0,0.4
+return,11,A-Regrip-cradle/R7,30.0,45.0,0.4
+return,12,A-Regrip-cradle/R7,45.0,60.0,0.4
+return,13,A-Regrip-cradle/R7,60.0,75.0,0.4
+return,14,A-Regrip-cradle/R7,75.0,90.0,0.4
+return,15,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+return,16,A-Regrip-cradle/Z6,72.0,0.0,2.061
+return,17,A-Regrip-cradle/X3,-18.0,0.0,0.456
+return (way back),18,A-Regrip-cradle/X3,0.0,-18.0,0.456
+return (way back),19,A-Regrip-cradle/Z6,0.0,72.0,2.061
+return (way back),20,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+return (way back),21,A-Regrip-cradle/R7,90.0,75.0,0.4
+return (way back),22,A-Regrip-cradle/R7,75.0,60.0,0.4
+return (way back),23,A-Regrip-cradle/R7,60.0,45.0,0.4
+return (way back),24,A-Regrip-cradle/R7,45.0,30.0,0.4
+return (way back),25,A-Regrip-cradle/R7,30.0,15.0,0.4
+return (way back),26,A-Regrip-cradle/R7,15.0,0.0,0.4
+return (way back),27,A-Regrip-cradle/Y4,0.0,-260.0,2.438
+return (way back),28,A-Regrip-cradle/Z6,72.0,0.0,2.061
+return (way back),29,A-Regrip-cradle/X3,-18.0,0.0,0.456
+return (way back),30,A-Regrip-cradle/X1,-20.0,0.0,0.481
+return (way back),30,A-Regrip-cradle/X2,20.0,0.0,0.481
+return (way back),31,A-Regrip-cradle/Z6,0.0,72.0,2.061
+return (way back),32,A-Regrip-cradle/Y4,-260.0,0.0,2.438
+return (way back),33,A-Regrip-cradle/Z6,72.0,0.0,2.061

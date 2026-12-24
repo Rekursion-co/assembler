@@ -1,0 +1,2 @@
+C-Forge-golden-bridge: 160 x 120 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 1 fitted, order 5.
+On a 1.4 mm backing sheet to make the 3 mm height. 64 groups of eight contacts, 2 mm apart. 1 and 8 are ground, 2, 3, 4 go in and 7, 6, 5 come out through 100 ohm. Contact 5 has 1 kohm to ground. The loads on 6 and 7 stand for the row and the column, so the tester knows which group it stands on.

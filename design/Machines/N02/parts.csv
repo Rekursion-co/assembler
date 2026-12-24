@@ -1,0 +1,30 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Foot plate,1,MAKE,EN AW-6082-T651,490x230x8,2.4343,"clear anodise 10 um, mask bores",mechanical,159.9,30
+002,Latch mount,24,MAKE,EN AW-6082-T651,32x44x12,0.0456,"clear anodise 10 um, mask bores",mechanical,35.0,6
+003,Guide foot,30,MAKE,EN AW-6082-T651,24x14x12,0.0109,"clear anodise 10 um, mask bores",mechanical,35.0,3
+004,Guide base,26 27 28,MAKE,POM-C natural,24x14x18,0.0066,none,mechanical,35.0,3
+005,Dock code,36,BUY,purchased,28x6x24,0.004,none,code4,10.0,0
+006,Plunger,33,MAKE,"C45 ground, h6",10x41x10,0.0253,zinc phosphate and oil,mechanical,35.0,1
+007,Lock prox,31,BUY,purchased,10x6x30,0.0018,none,switch,35.0,0
+008,Release prox,32,BUY,purchased,10x6x30,0.0018,none,switch,35.0,0
+009,Spring return push solenoid,25,BUY,purchased,32x44x26,0.0366,none,axis N02/Y1,35.0,0
+010,Guide cap,29,MAKE,POM-C natural,24x14x8,0.0038,none,mechanical,35.0,2
+011,West rib,2,MAKE,EN AW-6082-T651,18x200x52,0.5054,"clear anodise 10 um, mask bores",mechanical,111.6,7
+012,East rib,9,MAKE,EN AW-6082-T651,18x200x52,0.5054,"clear anodise 10 um, mask bores",mechanical,111.5,7
+013,Rear bridge,16,MAKE,EN AW-6082-T651,186x28x12,0.1687,"clear anodise 10 um, mask bores",mechanical,110.0,6
+014,West wing,3,MAKE,EN AW-6082-T651,40x145x12,0.1879,"clear anodise 10 um, mask bores",mechanical,110.0,5
+015,East wing,10,MAKE,EN AW-6082-T651,40x145x12,0.1879,"clear anodise 10 um, mask bores",mechanical,110.0,5
+016,Rear pad,17,MAKE,EN AW-6082-T651,36x28x12,0.0327,"clear anodise 10 um, mask bores",mechanical,35.0,3
+017,Left seat switch,18,BUY,purchased,16x16x5,0.001,none,switch,10.0,0
+018,Right seat switch,20,BUY,purchased,16x16x5,0.001,none,switch,10.0,0
+019,Rear seat switch,22,BUY,purchased,16x16x5,0.001,none,switch,10.0,0
+020,West socket,4 5 6 7 8,MAKE,"C45 ground, h6",16x16x16,0.0156,zinc phosphate and oil,mechanical,35.0,0
+021,East socket,11 12 13 14 15,MAKE,"C45 ground, h6",16x16x16,0.0151,zinc phosphate and oil,mechanical,35.0,0
+022,Left button,19,MAKE,"C45 ground, h6",14x14x3,0.0036,zinc phosphate and oil,mechanical,10.0,1
+023,Right button,21,MAKE,"C45 ground, h6",14x14x3,0.0036,zinc phosphate and oil,mechanical,10.0,1
+024,Rear button,23,MAKE,"C45 ground, h6",14x14x3,0.0036,zinc phosphate and oil,mechanical,10.0,1
+025,Beam sender,37,BUY,purchased,12x10x86,0.0103,none,switch,35.0,0
+026,Beam receiver,38,BUY,purchased,12x10x86,0.0103,none,switch,35.0,0
+027,Latch arm,34,MAKE,S275JR,16x6x73,0.055,zinc phosphate and oil,mechanical,35.0,2
+028,Keeper tongue,35,MAKE,S275JR,16x7x6,0.0053,zinc phosphate and oil,mechanical,35.0,1
+029,Sole plate,B001,MAKE,EN AW-6082-T651,502x242x10,3.2801,"clear anodise 10 um, mask bores",mechanical,159.9,14

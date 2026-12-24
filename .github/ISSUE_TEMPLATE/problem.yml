@@ -1,0 +1,36 @@
+name: Report a design problem
+description: Something in the files is wrong, missing or impossible to build.
+title: "[Problem] "
+labels: ["type: finding"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File, machine or part. Add the commit if you know it.
+      placeholder: design/Machines/N11/drawings.pdf, sheet 004
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and how did you notice?
+      description: A calculation, a measurement or a data sheet helps most. Name the source.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: What would happen?
+      options:
+        - It could not be bought, made or assembled
+        - It would not do its job
+        - It would work worse, later or dearer
+        - I am not sure
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea for a fix
+      description: Leave it empty if you have none. The report alone is useful.

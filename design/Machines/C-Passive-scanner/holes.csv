@@ -1,0 +1,207 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,C-Passive-scanner-E018,1,Bed,1135.0,2318.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E018,1,Bed,1135.0,2368.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E018,1,Bed,1155.0,2318.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E018,1,Bed,1155.0,2368.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E017,1,Bed,845.0,2318.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E017,1,Bed,845.0,2368.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E017,1,Bed,865.0,2318.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E017,1,Bed,865.0,2368.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,5.0
+001,C-Passive-scanner-E001,1,Bed,879.75,2082.5,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,879.75,2171.25,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,879.75,2260.0,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,879.75,2348.75,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,879.75,2437.5,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,879.75,2526.25,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,879.75,2615.0,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,920.25,2082.5,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,920.25,2171.25,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,920.25,2260.0,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,920.25,2348.75,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,920.25,2437.5,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,920.25,2526.25,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E001,1,Bed,920.25,2615.0,468.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1081.0,2083.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1081.0,2172.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1081.0,2260.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1081.0,2348.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1081.0,2437.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1081.0,2525.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1081.0,2613.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1119.0,2083.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1119.0,2172.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1119.0,2260.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1119.0,2348.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1119.0,2437.083,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1119.0,2525.417,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-E002,1,Bed,1119.0,2613.75,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Passive-scanner-B001-1,1,Bed,686.25,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,686.25,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,775.893,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,775.893,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,865.536,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,865.536,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,955.179,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,955.179,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1044.821,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1044.821,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1134.464,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1134.464,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1224.107,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1224.107,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1313.75,2050.0,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-B001-1,1,Bed,1313.75,2637.5,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,C-Passive-scanner-BR009,1,Bed,849.8,2215.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR010,1,Bed,889.8,2255.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR011,1,Bed,849.8,2255.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR012,1,Bed,889.8,2215.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR013,1,Bed,1109.0,2191.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR014,1,Bed,1149.0,2231.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR015,1,Bed,1109.0,2231.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR016,1,Bed,1149.0,2191.75,468.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Passive-scanner-BR017,1,Bed,1054.5,2049.25,468.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+001,C-Passive-scanner-BR018,1,Bed,1054.5,2084.25,468.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+004,C-Passive-scanner-E006,5,BladeL,906.0,2548.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+004,C-Passive-scanner-E006,5,BladeL,906.0,2576.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+004,C-Passive-scanner-E007,28,Tie,889.0,2586.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+004,C-Passive-scanner-E007,28,Tie,911.0,2606.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+004,C-Passive-scanner-BR001,28,Tie,888.0,2595.75,590.0,z,-1,4.5,12.0,clearance,4,,0.0,0.0,0
+004,C-Passive-scanner-BR002,28,Tie,935.0,2585.75,590.0,z,-1,4.5,12.0,clearance,4,,0.0,0.0,0
+004,C-Passive-scanner-BR003,28,Tie,935.0,2595.75,590.0,z,-1,4.5,12.0,clearance,4,,0.0,0.0,0
+004,C-Passive-scanner-BR004,28,Tie,896.0,2585.75,590.0,z,-1,4.5,12.0,clearance,4,,0.0,0.0,0
+004,C-Passive-scanner-BR005,28,Tie,1025.5,2586.25,590.0,z,-1,5.5,12.0,clearance,5,,0.0,0.0,0
+004,C-Passive-scanner-BR006,28,Tie,1076.5,2602.25,590.0,z,-1,5.5,12.0,clearance,5,,0.0,0.0,0
+004,C-Passive-scanner-BR007,28,Tie,1025.5,2602.25,590.0,z,-1,5.5,12.0,clearance,5,,0.0,0.0,0
+004,C-Passive-scanner-BR008,28,Tie,1076.5,2586.25,590.0,z,-1,5.5,12.0,clearance,5,,0.0,0.0,0
+005,C-Passive-scanner-E012,8,End braceL,934.0,1842.75,588.0,x,1,3.3,10.3,tapped,4,,0,0,8.3
+005,C-Passive-scanner-L8-19,8,End braceL,1066.0,1842.75,588.0,x,-1,3.3,10.3,tapped,4,,0,0,8.3
+006,C-Passive-scanner-E013,21,End braceR,934.0,1974.75,588.0,x,1,3.3,10.3,tapped,4,,0,0,8.3
+006,C-Passive-scanner-L21-19,21,End braceR,1066.0,1974.75,588.0,x,-1,3.3,10.3,tapped,4,,0,0,8.3
+007,C-Passive-scanner-E011,7,LugL,922.0,1854.5,596.5,x,-1,2.5,4.8,tapped,3,,0,0,3.3
+007,C-Passive-scanner-E011,7,LugL,922.0,1908.75,596.5,x,-1,2.5,4.8,tapped,3,,0,0,3.3
+007,C-Passive-scanner-E011,7,LugL,922.0,1963.0,596.5,x,-1,2.5,4.8,tapped,3,,0,0,3.3
+008,C-Passive-scanner-E016,20,LugR,1078.0,1854.5,596.5,x,1,2.5,4.8,tapped,3,,0,0,3.3
+008,C-Passive-scanner-E016,20,LugR,1078.0,1908.75,596.5,x,1,2.5,4.8,tapped,3,,0,0,3.3
+008,C-Passive-scanner-E016,20,LugR,1078.0,1963.0,596.5,x,1,2.5,4.8,tapped,3,,0,0,3.3
+009,C-Passive-scanner-E014,6,SkidL,928.0,1879.975,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+009,C-Passive-scanner-E014,6,SkidL,928.0,1937.525,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+009,C-Passive-scanner-E011,6,SkidL,934.0,1854.5,596.5,x,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+009,C-Passive-scanner-E011,6,SkidL,934.0,1908.75,596.5,x,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+009,C-Passive-scanner-E011,6,SkidL,934.0,1963.0,596.5,x,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+009,C-Passive-scanner-E013,6,SkidL,922.0,1974.75,588.0,x,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+009,C-Passive-scanner-E012,6,SkidL,922.0,1842.75,588.0,x,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+010,C-Passive-scanner-E015,19,SkidR,1072.0,1879.975,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+010,C-Passive-scanner-E015,19,SkidR,1072.0,1937.525,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+010,C-Passive-scanner-L21-19,19,SkidR,1078.0,1974.75,588.0,x,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+010,C-Passive-scanner-L8-19,19,SkidR,1078.0,1842.75,588.0,x,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+010,C-Passive-scanner-E016,19,SkidR,1066.0,1854.5,596.5,x,1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+010,C-Passive-scanner-E016,19,SkidR,1066.0,1908.75,596.5,x,1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+010,C-Passive-scanner-E016,19,SkidR,1066.0,1963.0,596.5,x,1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+011,C-Passive-scanner-E014,29,PCB,928.0,1879.975,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+011,C-Passive-scanner-E014,29,PCB,928.0,1937.525,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+011,C-Passive-scanner-E015,29,PCB,1072.0,1879.975,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+011,C-Passive-scanner-E015,29,PCB,1072.0,1937.525,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+012,C-Passive-scanner-E019,9,ColumnL,845.0,2293.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+012,C-Passive-scanner-E019,9,ColumnL,845.0,2343.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+012,C-Passive-scanner-E019,9,ColumnL,845.0,2393.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+012,C-Passive-scanner-E019,9,ColumnL,865.0,2293.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+012,C-Passive-scanner-E019,9,ColumnL,865.0,2343.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+012,C-Passive-scanner-E019,9,ColumnL,865.0,2393.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+012,C-Passive-scanner-E017,9,ColumnL,845.0,2318.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+012,C-Passive-scanner-E017,9,ColumnL,845.0,2368.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+012,C-Passive-scanner-E017,9,ColumnL,865.0,2318.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+012,C-Passive-scanner-E017,9,ColumnL,865.0,2368.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+013,C-Passive-scanner-E020,22,ColumnR,1135.0,2293.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+013,C-Passive-scanner-E020,22,ColumnR,1135.0,2343.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+013,C-Passive-scanner-E020,22,ColumnR,1135.0,2393.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+013,C-Passive-scanner-E020,22,ColumnR,1155.0,2293.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+013,C-Passive-scanner-E020,22,ColumnR,1155.0,2343.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+013,C-Passive-scanner-E020,22,ColumnR,1155.0,2393.75,638.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+013,C-Passive-scanner-E018,22,ColumnR,1135.0,2318.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+013,C-Passive-scanner-E018,22,ColumnR,1135.0,2368.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+013,C-Passive-scanner-E018,22,ColumnR,1155.0,2318.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+013,C-Passive-scanner-E018,22,ColumnR,1155.0,2368.75,638.0,z,-1,4.5,170.0,clearance,4,counterbore,8.0,110,0
+024,C-Passive-scanner-E019,30,Guide web 0,845.0,2293.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E019,30,Guide web 0,845.0,2343.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E019,30,Guide web 0,845.0,2393.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E019,30,Guide web 0,865.0,2293.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E019,30,Guide web 0,865.0,2343.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E019,30,Guide web 0,865.0,2393.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-L31-60,31,Guide web 1,960.9,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L31-60,31,Guide web 1,960.9,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E067,32,Guide web 2,982.9,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E067,32,Guide web 2,982.9,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E063,32,Guide web 2,973.1,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E063,32,Guide web 2,973.1,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L32-57,32,Guide web 2,982.95,2294.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L32-57,32,Guide web 2,982.95,2313.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L33-66,33,Guide web 3,995.1,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L33-66,33,Guide web 3,995.1,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E071,33,Guide web 3,1004.9,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E071,33,Guide web 3,1004.9,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L34-71,34,Guide web 4,1017.1,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L34-71,34,Guide web 4,1017.1,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E075,34,Guide web 4,1026.9,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E075,34,Guide web 4,1026.9,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L34-57,34,Guide web 4,1017.05,2294.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L34-57,34,Guide web 4,1017.05,2313.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L35-76,35,Guide web 5,1039.1,2337.2,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-L35-76,35,Guide web 5,1039.1,2350.3,656.0,z,-1,2.05,7.25,tapped,2.5,,0,0,6.0
+024,C-Passive-scanner-E022,35,Guide web 5,1052.45,2305.5,656.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+024,C-Passive-scanner-E022,35,Guide web 5,1052.45,2382.0,656.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+024,C-Passive-scanner-E021,44,Guide web 14,1064.1,2306.75,656.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+024,C-Passive-scanner-E021,44,Guide web 14,1105.0,2380.75,656.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+024,C-Passive-scanner-E020,44,Guide web 14,1135.0,2293.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E020,44,Guide web 14,1135.0,2343.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E020,44,Guide web 14,1135.0,2393.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E020,44,Guide web 14,1155.0,2293.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E020,44,Guide web 14,1155.0,2343.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+024,C-Passive-scanner-E020,44,Guide web 14,1155.0,2393.75,656.0,z,-1,4.5,18.0,clearance,4,counterbore,8.0,6.0,0
+036,C-Passive-scanner-B001-B006,B001,Sole plate,962.493,1842.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B006,B001,Sole plate,983.243,1842.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B007,B001,Sole plate,1016.757,1842.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B007,B001,Sole plate,1037.507,1842.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B008,B001,Sole plate,962.493,1974.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B008,B001,Sole plate,983.243,1974.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B009,B001,Sole plate,1016.757,1974.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B009,B001,Sole plate,1037.507,1974.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B002,B001,Sole plate,928.0,1846.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B002,B001,Sole plate,928.0,1884.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B003,B001,Sole plate,928.0,1933.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B003,B001,Sole plate,928.0,1971.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B004,B001,Sole plate,1072.0,1846.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B004,B001,Sole plate,1072.0,1884.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B005,B001,Sole plate,1072.0,1933.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-B005,B001,Sole plate,1072.0,1971.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,686.25,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,686.25,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,775.893,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,775.893,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,865.536,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,865.536,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,955.179,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,955.179,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1044.821,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1044.821,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1134.464,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1134.464,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1224.107,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1224.107,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1313.75,2050.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+036,C-Passive-scanner-B001-1,B001,Sole plate,1313.75,2637.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+037,C-Passive-scanner-B001-B002,B002,Land 6 SkidL,928.0,1846.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+037,C-Passive-scanner-B001-B002,B002,Land 6 SkidL,928.0,1884.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+038,C-Passive-scanner-B001-B003,B003,Land 6 SkidL,928.0,1933.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+038,C-Passive-scanner-B001-B003,B003,Land 6 SkidL,928.0,1971.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+039,C-Passive-scanner-B001-B004,B004,Land 19 SkidR,1072.0,1846.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+039,C-Passive-scanner-B001-B004,B004,Land 19 SkidR,1072.0,1884.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+040,C-Passive-scanner-B001-B005,B005,Land 19 SkidR,1072.0,1933.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+040,C-Passive-scanner-B001-B005,B005,Land 19 SkidR,1072.0,1971.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+041,C-Passive-scanner-B001-B006,B006,Land 8 End braceL,962.493,1842.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+041,C-Passive-scanner-B001-B006,B006,Land 8 End braceL,983.243,1842.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+042,C-Passive-scanner-B001-B007,B007,Land 8 End braceL,1016.757,1842.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+042,C-Passive-scanner-B001-B007,B007,Land 8 End braceL,1037.507,1842.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+043,C-Passive-scanner-B001-B008,B008,Land 21 End braceR,962.493,1974.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+043,C-Passive-scanner-B001-B008,B008,Land 21 End braceR,983.243,1974.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+044,C-Passive-scanner-B001-B009,B009,Land 21 End braceR,1016.757,1974.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+044,C-Passive-scanner-B001-B009,B009,Land 21 End braceR,1037.507,1974.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0

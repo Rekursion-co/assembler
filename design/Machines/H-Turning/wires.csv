@@ -1,0 +1,6 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,exhaust watch,pressure switch 20-200 Pa,"on this rail, 6 mm hose to the tap in the pipe",DIO8,2,1,signal,2,0.25,0.76,24,0.02,0.01
+W002,H-Turning/X1 Feed motor,20,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-15.3,motor cable,2,,10.0,48,2.5,
+W003,H-Turning/Z4 Guided electric lift,9,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",57 mm 2 Nm with brake,central,D2-15.4,motor cable,2,,10.0,48,5.0,
+W004,H-Turning/R5 Servo spindle,4,"motor and encoder cable, with brake wires",A6-EC400H2B1-M17,central,D2-29,motor cable,2,,10.0,230,3.0,
+W005,Optical gauge,26,"transmitter, 4 to 20 mA",AI8,3,1,shielded signal,4,0.25,0.91,24,0.05,0.03

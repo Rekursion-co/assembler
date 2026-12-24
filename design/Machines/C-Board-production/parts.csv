@@ -1,0 +1,31 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1 10 20,MAKE,EN AW-6082-T651,500x580x285,10.8,"clear anodise 10 um, mask bores",mechanical,354.2,51
+002,Brake lift stage-1,2 3 4,BUY,purchased,48x540x108,1.6617,none,axis C-Board-production/Z3,214.6,0
+003,Brake lift stage1,12 13,BUY,purchased,48x540x66,1.5703,none,axis C-Board-production/Z3,136.8,0
+004,Seat optical switch-1,11,BUY,purchased,5x30x13,0.0019,none,switch,10.0,0
+005,Seat optical switch1,21,BUY,purchased,5x30x13,0.0019,none,switch,10.0,0
+006,Blade-1,5,MAKE,S275JR,16x326x12,0.4913,zinc phosphate and oil,mechanical,164.9,7
+007,Tie,15 22,MAKE,S275JR,232x356x12,1.147,zinc phosphate and oil,mechanical,238.8,7
+008,Brace-1,8,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,3
+009,Brace1,18,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,3
+010,Lug-1,7,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3
+011,Lug1,17,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3
+012,Skid-1,6,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,7
+013,Skid1,16,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,7
+014,Coupon,23,BUY,FR-4 assembly,160x120x2,0.073,none,loose tool or test piece,10.0,4
+015,R1,24,BUY,purchased,1.25x2x1,0.0,none,loose tool or test piece,10.0,0
+016,Register pin-1,9,MAKE,"C45 ground, h6",4x4x10,0.001,zinc phosphate and oil,loose tool or test piece,10.0,0
+017,Register pin1,19,MAKE,"C45 ground, h6",4x4x10,0.001,zinc phosphate and oil,loose tool or test piece,10.0,0
+018,Strobe,29,BUY,purchased,40x40x8,0.0064,none,light,10.0,0
+019,Objective,28,BUY,optical unit,22x22x24,0.0228,none,mechanical,10.0,0
+020,Camera,27,BUY,purchased,36x36x35,0.0454,none,camera,10.0,3
+021,X guide motor,26 25,BUY,purchased,430x50x66,1.4805,none,axis C-Board-production/X1,112.8,0
+022,Sole plate,B001,MAKE,EN AW-6082-T651,512x809.5x10,11.1905,"clear anodise 10 um, mask bores",mechanical,354.2,30
+023,Land 6 Skid-1,B002,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+024,Land 6 Skid-1,B003,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.1,2
+025,Land 16 Skid1,B004,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.1,2
+026,Land 16 Skid1,B005,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+027,Land 8 Brace-1,B006,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+028,Land 8 Brace-1,B007,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+029,Land 18 Brace1,B008,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+030,Land 18 Brace1,B009,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2

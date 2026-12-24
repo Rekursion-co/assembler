@@ -1,0 +1,172 @@
+{
+  "spec": "0.1.0-rc.1",
+  "origin": "sample-yard",
+  "design": "wire-planning",
+  "revision": "R1",
+  "released": "2026-12-21",
+  "source": "SYNTHETIC exercise 1",
+  "rights": "CC BY 4.0. Made-up example data.",
+  "contact": "Return to sender on the same medium",
+  "capabilities": [
+    {
+      "id": "inspect",
+      "operation": "issue 14 m for L",
+      "input": "identified lot",
+      "output": "inspection decision",
+      "material": "cold sample only",
+      "tolerance": "see item criteria",
+      "quantity": 1,
+      "unit": "ea",
+      "duty": "one job per shift",
+      "skills": [
+        "inspect"
+      ],
+      "acceptance": "hold on any unmet criterion"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "wire",
+      "operation": "L wire issue",
+      "perJob": 14,
+      "unit": "m",
+      "reusable": false,
+      "life": "consumed per job",
+      "critical": true,
+      "criteria": "5 samples plus L pair duty",
+      "needs": [],
+      "waste": 0,
+      "replaceable": true,
+      "cost": 1260,
+      "external": true
+    }
+  ],
+  "sites": [
+    {
+      "id": "A",
+      "date": "2026-12-10",
+      "boundary": "SYNTHETIC bench and stores within one workshop",
+      "tools": [],
+      "skills": [
+        "inspect"
+      ],
+      "capacity": 1,
+      "maintenance": [],
+      "calibration": "simulated gauge record A",
+      "stock": [
+        {
+          "lot": "assumed42",
+          "item": "wire",
+          "amount": 42,
+          "unit": "m",
+          "reserved": 0,
+          "qualified": true
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "seller1",
+      "item": "wire",
+      "kind": "buy",
+      "needs": [],
+      "origin": "mill",
+      "local": false,
+      "leadDays": 0,
+      "qualificationHours": 0,
+      "limit": "one shift, daily cap",
+      "daily": 14,
+      "observedHours": "unknown",
+      "evidence": "simulated acceptance seller1",
+      "status": "qualified"
+    },
+    {
+      "id": "seller2",
+      "item": "wire",
+      "kind": "buy",
+      "needs": [],
+      "origin": "mill",
+      "local": false,
+      "leadDays": 0,
+      "qualificationHours": 0,
+      "limit": "one shift, daily cap",
+      "daily": 14,
+      "observedHours": "unknown",
+      "evidence": "simulated acceptance seller2",
+      "status": "qualified"
+    },
+    {
+      "id": "local",
+      "item": "wire",
+      "kind": "make",
+      "needs": [],
+      "origin": "unknown",
+      "local": true,
+      "leadDays": 0,
+      "qualificationHours": 8,
+      "limit": "one shift, daily cap",
+      "daily": 14,
+      "observedHours": "unknown",
+      "evidence": "unknown",
+      "status": "proposed"
+    }
+  ],
+  "job": {
+    "site": "A",
+    "capability": "inspect",
+    "inputs": [
+      "wire"
+    ],
+    "quantity": 90,
+    "horizon": 90,
+    "perDay": 1,
+    "assumptions": "Single daily shift. Qualified supply at start of day. No further waste or maintenance.",
+    "basis": "synthetic",
+    "currency": "USD",
+    "priced": "2026-12-21",
+    "excluded": "Labour, energy and capital",
+    "losses": [
+      "mill"
+    ],
+    "interventions": [
+      {
+        "action": "Restore common mill and both channels",
+        "restore": [
+          "mill"
+        ],
+        "cost": 420,
+        "hours": 8
+      },
+      {
+        "action": "Reopen seller two only",
+        "restore": [
+          "seller2"
+        ],
+        "cost": 90,
+        "hours": 2
+      },
+      {
+        "action": "Reopen seller one only",
+        "restore": [
+          "seller1"
+        ],
+        "cost": "unknown",
+        "hours": 1
+      }
+    ],
+    "reproduction": {
+      "made": "none",
+      "transferred": "files only",
+      "purchased": "starting parts assumed",
+      "retained": "unknown",
+      "overlap": "unknown"
+    }
+  },
+  "files": [
+    {
+      "path": "L-source.csv",
+      "sha256": "0ef7595461ec1f5a582d6866639a83054b9fa5f2aa6efaea1941016df5c3dddb"
+    }
+  ]
+}

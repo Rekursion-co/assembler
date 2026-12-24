@@ -1,0 +1,892 @@
+machine,part,change,reason
+A-Lead-comb,comb backplate,pockets cut,"The gripping jaws had no drive. Purchased electric two-finger gripper, 3 mm travel per finger, fingers pass through a pocket in the plate."
+A-Lead-comb,Electric gripper L,added,"The gripping jaws had no drive. Purchased electric two-finger gripper, 3 mm travel per finger, fingers pass through a pocket in the plate."
+A-Lead-comb,Electric gripper R,added,"The gripping jaws had no drive. Purchased electric two-finger gripper, 3 mm travel per finger, fingers pass through a pocket in the plate."
+A-Lead-comb,harness insert,acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,-1 saddle,rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,1 saddle,rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,-1 plunger,steel to bought,Pin of the purchased spring plunger.
+A-Lead-comb,1 plunger,steel to bought,Pin of the purchased spring plunger.
+A-Lead-comb,"(-1, -1) source peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+A-Lead-comb,"(-1, 1) source peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+A-Lead-comb,"(1, -1) source peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+A-Lead-comb,"(1, 1) source peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+A-Lead-comb,"(-1, -1) keyed cheek",acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(-1, -1) relief clip",rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(-1, 1) keyed cheek",acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(-1, 1) relief clip",rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(1, -1) relief clip",rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(1, 1) relief clip",rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(1, -1) keyed cheek",acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(1, 1) keyed cheek",acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+A-Lead-comb,"(-1, -1) locking gripper",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+A-Lead-comb,"(-1, 1) locking gripper",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+A-Lead-comb,"(1, -1) locking gripper",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+A-Lead-comb,"(1, 1) locking gripper",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+A-Lead-comb,inspection line camera,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+A-Lead-comb,"(-1, -1) locking gripper",resized on z,Finger lengthened to reach the new gripper.
+A-Lead-comb,"(-1, 1) locking gripper",resized on z,Finger lengthened to reach the new gripper.
+A-Lead-comb,"(1, -1) locking gripper",resized on z,Finger lengthened to reach the new gripper.
+A-Lead-comb,"(1, 1) locking gripper",resized on z,Finger lengthened to reach the new gripper.
+A-Lead-comb,-1 plunger + -1 load cell spring sleeve wall 1,load path added,Pin of the purchased spring plunger.
+A-Lead-comb,1 plunger + 1 load cell spring sleeve wall 1,load path added,Pin of the purchased spring plunger.
+A-Lead-comb,"(-1, -1) locking gripper + Electric gripper L",load path added,Fingers ride in the purchased gripper.
+A-Lead-comb,"(-1, 1) locking gripper + Electric gripper L",load path added,Fingers ride in the purchased gripper.
+A-Lead-comb,"(1, -1) locking gripper + Electric gripper R",load path added,Fingers ride in the purchased gripper.
+A-Lead-comb,"(1, 1) locking gripper + Electric gripper R",load path added,Fingers ride in the purchased gripper.
+A-Lead-comb,-1 load cell spring sleeve wall 1 + comb backplate web 0,load path added,Purchased M6 spring plunger body with load pin.
+A-Lead-comb,1 load cell spring sleeve wall 1 + comb backplate web 4,load path added,Purchased M6 spring plunger body with load pin.
+A-Regrip-cradle,Self locking cross screw,removed,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Encoder,removed,"The motor has its own encoder, and the axis has a home switch."
+A-Regrip-cradle,Lift saddle,enlarged,Rib down to the lower of the two carriages. The saddle was screwed to the upper one only.
+A-Regrip-cradle,Hook beam,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Hook rail,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Hook carriage-1,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Hook carriage1,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Hook actuator-1,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Hook actuator1,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Hook tab-1,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Hook tab1,added,The self-locking cross screw that closes both hooks was a drawn block that nobody sells. Two small self-locking actuators close the hooks on one 9 mm rail.
+A-Regrip-cradle,Probe arm-1,added,Held the probe on the block that is gone.
+A-Regrip-cradle,Probe arm1,added,Held the probe on the block that is gone.
+A-Regrip-cradle,Hook beam + Quarter stop rotary drive,load path added,Turntable under the rotary drive.
+A-Regrip-cradle,Hook carriage-1 + Hook rail,load path added,Carriage on its rail along y.
+A-Regrip-cradle,Hook tab-1 + Hook actuator-1,load path added,Rod of the small actuator along y.
+A-Regrip-cradle,Hook carriage1 + Hook rail,load path added,Carriage on its rail along y.
+A-Regrip-cradle,Hook tab1 + Hook actuator1,load path added,Rod of the small actuator along y.
+A-Regrip-cradle,nest-11 + Dock screwnest-1,load path added,Second nest jaw had no fixing to its screw.
+A-Regrip-cradle,nest11 + Dock screwnest1,load path added,Second nest jaw had no fixing to its screw.
+A-Service-holder,Lock back web,removed,The spring plunger struck this web 3 mm before the end of its stroke. The purchased plunger has its own body.
+C-Board-production,Land 23 Coupon,removed,"A fixed post stood where the tray cross-brace travels, 9 to 12 mm into it. The board is carried by its tray."
+C-Board-production,Encoder shoe1,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
+C-Board-production,Objective,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+C-Dry-pattern-bench,scribe-72,steel to bought,"Purchased 0.2 mm scoring blade, clamped in the cartridge."
+C-Dry-pattern-bench,scribe-67,steel to bought,"Purchased 0.2 mm scoring blade, clamped in the cartridge."
+C-Dry-pattern-bench,telecentric,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+C-Dry-pattern-bench,edge reader,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+C-Dry-pattern-bench,scribe-72,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+C-Dry-pattern-bench,scribe-67,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+C-Dry-pattern-bench,drive journal-100 + journal wall-110,load path added,Roller bearing.
+C-Dry-pattern-bench,drive journal80 + journal wall100,load path added,Roller bearing.
+C-Dry-pattern-bench,preload journal-100 + journal wall-110,load path added,Roller bearing.
+C-Dry-pattern-bench,preload journal80 + journal wall100,load path added,Roller bearing.
+C-Forge-verification,spring 0,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,spring 1,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,spring 2,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,spring 3,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,spring 4,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,spring 5,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,spring 6,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,spring 7,copper to bought,Purchased probe in a pressed receptacle.
+C-Forge-verification,socket plate web 0,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 1,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 2,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 3,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 4,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 5,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 6,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 7,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 8,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 9,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 10,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 11,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 12,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 13,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 14,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 15,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 16,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 17,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 18,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 19,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 20,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 21,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 22,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 23,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,socket plate web 24,acetal to g10,"One drilled glass-epoxy plate, bonded to the force cell."
+C-Forge-verification,spring 0 + socket plate web 0,load path added,Probe seat.
+C-Forge-verification,spring 1 + socket plate web 1,load path added,Probe seat.
+C-Forge-verification,spring 2 + socket plate web 2,load path added,Probe seat.
+C-Forge-verification,spring 3 + socket plate web 3,load path added,Probe seat.
+C-Forge-verification,spring 4 + socket plate web 4,load path added,Probe seat.
+C-Forge-verification,spring 5 + socket plate web 5,load path added,Probe seat.
+C-Forge-verification,spring 6 + socket plate web 6,load path added,Probe seat.
+C-Forge-verification,spring 7 + socket plate web 7,load path added,Probe seat.
+C-Offline-controls,Flash0,removed,Not needed: the two computers have their own storage.
+C-Offline-controls,Flash1,removed,Not needed: the two computers have their own storage.
+C-Offline-controls,Home encoder,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
+C-Offline-controls,Z truck + Braked vertical guide,load path added,The reader head was not attached to its lift.
+C-Passive-scanner,Land 29 PCB,removed,"A fixed post stood where the tray cross-brace travels, 9 to 12 mm into it. The board is carried by its tray."
+C-Passive-scanner,Encoder shoeR,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
+C-Passive-scanner,Contact0L,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact1L,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact2L,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact3L,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact4L,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact0R,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact1R,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact2R,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact3R,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,Contact4R,copper to bought,Purchased probe in a pressed receptacle.
+C-Passive-scanner,BladeL + Tie,load path added,Welded on.
+C-Passive-scanner,Contact0L + Guide web 1,load path added,Probe seat.
+C-Passive-scanner,Contact0R + Guide web 5,load path added,Probe seat.
+C-Passive-scanner,Contact1L + Guide web 1,load path added,Probe seat.
+C-Passive-scanner,Contact1R + Guide web 5,load path added,Probe seat.
+C-Passive-scanner,Contact2L + Guide web 1,load path added,Probe seat.
+C-Passive-scanner,Contact2R + Guide web 5,load path added,Probe seat.
+C-Passive-scanner,Contact3L + Guide web 1,load path added,Probe seat.
+C-Passive-scanner,Contact3R + Guide web 5,load path added,Probe seat.
+C-Passive-scanner,Contact4L + Guide web 1,load path added,Probe seat.
+C-Passive-scanner,Contact4R + Guide web 5,load path added,Probe seat.
+C-Receiver-adapter,slide-1,removed,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+C-Receiver-adapter,slide1,removed,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+C-Receiver-adapter,pad00,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad01,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad02,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad03,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad04,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad10,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad11,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad12,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad13,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,pad14,removed,Ten loose copper pads become gold-plated lands on two screwed FR-4 contact boards.
+C-Receiver-adapter,braked press,removed,"This was the brake motor of the ram. The ram now has a complete drive with its own motor, beside the tower."
+C-Receiver-adapter,Contact board 0,added,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+C-Receiver-adapter,Contact board 1,added,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+C-Receiver-adapter,index0,acetal to g10,Bonds to the FR-4 interposer.
+C-Receiver-adapter,index1,acetal to g10,Bonds to the FR-4 interposer.
+C-Receiver-adapter,spring00 + guide0 web 1,load path added,Probe seat.
+C-Receiver-adapter,spring10 + guide1 web 1,load path added,Probe seat.
+E-Conversion,Objective,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+E-Conversion,Rear wing + Rear seat,load path added,Moulded as one pad.
+E-Distribution,Spring 0,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 2,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 1,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 3,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 4,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 6,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 5,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 7,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 8,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 10,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 9,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 11,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 12,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 14,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 13,copper to bought,Purchased probe in a pressed receptacle.
+E-Distribution,Spring 15,copper to bought,Purchased probe in a pressed receptacle.
+E-Drive,Backplane,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,CPU,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,Bridge A,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,Bridge B,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,Bridge C,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,Kelvin feedback,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,Loopback,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,Trip matrix,removed,Not needed: eight cards of a home-made motor drive. The motor runs from a bought drive.
+E-Drive,Header support,recess cut,"Slot for the toothed belt from the drawer screw to its motor, which sits beside the header."
+E-Drive,Key cheek31,acetal to g10,Bonds to the header support.
+E-Drive,Key cheek43,acetal to g10,Bonds to the header support.
+E-Drive,Shield wall-143,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+E-Drive,Shield wall137,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+E-Drive,Front,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+E-Drive,Lid,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+E-Harness,beam,pockets cut,"The gripping jaws had no drive. Purchased electric two-finger gripper, 3 mm travel per finger, fingers pass through a pocket in the plate."
+E-Harness,Electric gripper L,added,"The gripping jaws had no drive. Purchased electric two-finger gripper, 3 mm travel per finger, fingers pass through a pocket in the plate."
+E-Harness,Electric gripper R,added,"The gripping jaws had no drive. Purchased electric two-finger gripper, 3 mm travel per finger, fingers pass through a pocket in the plate."
+E-Harness,slot insert,acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+E-Harness,-1land,acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+E-Harness,1land,acetal to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+E-Harness,-1saddle-435,rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+E-Harness,-1saddle-375,rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+E-Harness,1saddle-435,rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+E-Harness,1saddle-375,rubber to g10,Glass-epoxy can be bonded at full strength. Acetal and rubber cannot. Wire contact faces get a 0.5 mm NBR lining.
+E-Harness,"(-1, -1, -435)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(-1, 1, -435)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(-1, -1, -375)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(-1, 1, -375)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(1, -1, -435)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(1, 1, -435)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(1, -1, -375)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(1, 1, -375)spring peg",rubber to steel,Steel pin with a silicone sleeve. A rubber peg cannot be held in 2 mm plate.
+E-Harness,"(-1, -1)force jaw",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+E-Harness,"(-1, 1)force jaw",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+E-Harness,"(1, -1)force jaw",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+E-Harness,"(1, 1)force jaw",rubber to bought,Finger of the purchased gripper with a bonded 0.5 mm NBR face.
+E-Harness,line camera,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+E-Harness,"(-1, -1)force jaw",resized on z,Finger lengthened to reach the new gripper.
+E-Harness,"(-1, 1)force jaw",resized on z,Finger lengthened to reach the new gripper.
+E-Harness,"(1, -1)force jaw",resized on z,Finger lengthened to reach the new gripper.
+E-Harness,"(1, 1)force jaw",resized on z,Finger lengthened to reach the new gripper.
+E-Harness,"(-1, -1)force jaw + Electric gripper L",load path added,Fingers ride in the purchased gripper.
+E-Harness,"(-1, 1)force jaw + Electric gripper L",load path added,Fingers ride in the purchased gripper.
+E-Harness,"(1, -1)force jaw + Electric gripper R",load path added,Fingers ride in the purchased gripper.
+E-Harness,"(1, 1)force jaw + Electric gripper R",load path added,Fingers ride in the purchased gripper.
+E-Linear,comb0,acetal to g10,Slot insulation bonded into the core.
+E-Linear,comb1,acetal to g10,Slot insulation bonded into the core.
+E-Linear,insulating shoe,acetal to g10,Slot insulation bonded into the core.
+E-Metrology,Pedestal 16 radial laser-80,removed,This post rubbed on the moving laser. The laser is carried by its own arm.
+E-Metrology,hollow servo,resized on z,"The flat motor with its encoder is 26 mm long, with 1 mm to spare. The bearing plate goes below it and the plate for the quill above it."
+E-Metrology,quill,resized on z,"The flat motor with its encoder is 26 mm long, with 1 mm to spare. The bearing plate goes below it and the plate for the quill above it."
+E-Metrology,gauge spine + boom,load path added,The laser gauge frame was not attached to the boom.
+E-Metrology,lower centre and braked bearings + Land 22 lower centre and braked bearings,load path added,The lower bearing only rested on its post.
+E-Metrology,live centre tip + hollow servo,load path added,Tip had no seat in the spindle.
+E-Rotary,G10 skin0,glass to g10,"Glass-epoxy laminate, bonded with structural epoxy."
+E-Rotary,G10 skin1,glass to g10,"Glass-epoxy laminate, bonded with structural epoxy."
+E-Rotary,encoder servo,resized on z,"The flat motor with its encoder is 26 mm long, with 1 mm to spare. The bearing plate goes below it and the plate for the quill above it."
+E-Rotary,guided quill,resized on z,"The flat motor with its encoder is 26 mm long, with 1 mm to spare. The bearing plate goes below it and the plate for the quill above it."
+E-Rotary,braked bearing cassette + Land 17 braked bearing cassette,load path added,The bearing only rested on its post.
+E-Storage,Guide,removed,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+E-Storage,Brake truck,removed,"The carriage of the bought Y axis carries the arm itself, and its motor has the brake."
+E-Winder,Encoder,removed,"The motor has its own encoder, and the axis has a home switch."
+E-Winder,Lead keeper,rubber to bought,Part of the purchased clip.
+E-Winder,Clip anvil,acetal to g10,Bonds to the clip actuator and anvil.
+E-Winder,Lower cheek,acetal to g10,Bonds to the clip actuator and anvil.
+E-Winder,Clip actuator,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+E-Winder,Clip actuator + Lower cheek,load path added,Clip actuator had no fixing.
+H-Assembly-jig,sole,recess cut,"Notch for the end slider, which moves 6 mm inwards."
+H-Assembly-jig,index-25,copper to steel,"Sensor flag milled on the shaft, not a separate copper chip."
+H-Assembly-jig,index25,copper to steel,"Sensor flag milled on the shaft, not a separate copper chip."
+H-Assembly-jig,magnetic holder-25,resized on y,Holder widened so it overlaps the splice plate by 8 mm. It only met it at an edge.
+H-Assembly-jig,magnetic holder25,resized on y,Holder widened so it overlaps the splice plate by 8 mm. It only met it at an edge.
+H-Assembly-jig,keyed splice + magnetic holder-25,load path added,Splice plate had no fixing.
+H-Assembly-jig,keyed splice + magnetic holder25,load path added,Splice plate had no fixing.
+H-Datum-fixture,Stylus0,removed,Sprung pins under the comparators. A laser that repeats to 1 micrometre measures the pallet directly.
+H-Datum-fixture,Stylus1,removed,Sprung pins under the comparators. A laser that repeats to 1 micrometre measures the pallet directly.
+H-Datum-fixture,Stylus2,removed,Sprung pins under the comparators. A laser that repeats to 1 micrometre measures the pallet directly.
+H-Datum-fixture,Relieved,steel to bought,Purchased ground pin.
+H-Datum-fixture,Cup-1-1,rubber to bought,Purchased cup with a threaded fitting.
+H-Datum-fixture,Cup-11,rubber to bought,Purchased cup with a threaded fitting.
+H-Datum-fixture,Cup1-1,rubber to bought,Purchased cup with a threaded fitting.
+H-Datum-fixture,Cup11,rubber to bought,Purchased cup with a threaded fitting.
+H-Datum-fixture,Guided quill,steel to bought,Square rod of the purchased actuator.
+H-Datum-fixture,Vacuum reserve,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+H-Datum-fixture,Vacuum reserve,resized on y,Room for the hose fittings of the two cups beside it.
+H-Datum-fixture,Guided quill + Brake ram wall 1,load path added,Rod of the purchased actuator.
+H-Datum-fixture,Relieved + Pin pedestal1,load path added,Relieved locating pin with an 8 mm shank.
+H-Finger-jig,expander,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+H-Finishing,Encoder-1,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
+H-Finishing,Encoder1,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
+H-Finishing,Profile scraper,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+H-Finishing,Radial flexure,resized on y,"A lug of 20 mm at the back. It lies on the bracket of the slide and takes four screws from below, there was a face of 8 x 7 mm only."
+H-Form-press,Laser bracket,added,The laser head sat 1 mm clear of the platen with no fixing.
+H-Form-press,Laser bracket foot,added,Second screw position for the laser bracket.
+H-Form-press,Thickness laser,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+H-Form-press,Cup-80_-56,rubber to bought,Purchased cup with a threaded fitting.
+H-Form-press,Cup-80_32,rubber to bought,Purchased cup with a threaded fitting.
+H-Form-press,Cup-35_-56,rubber to bought,Purchased cup with a threaded fitting.
+H-Form-press,Cup-35_32,rubber to bought,Purchased cup with a threaded fitting.
+H-Form-press,Angle camera,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+H-Form-press,Guide 16,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+H-Form-press,Guide 55,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+H-Form-press,Guide 16,resized on x,"Plain acetal guide, thick enough to screw into."
+H-Form-press,Guide 55,resized on x,"Plain acetal guide, thick enough to screw into."
+H-Form-press,Laser bracket + Laser bracket foot,load path added,One milled bracket.
+H-Form-press,Laser bracket + Vacuum platen,load path added,The laser head sat 1 mm clear of the platen with no fixing.
+H-Mill-drill,Y absolute scale,removed,Not needed: no read head was ever drawn for it. The screw and the encoder of the motor hold 0.02 mm.
+H-Mill-drill,X absolute scale,removed,Not needed: no read head was ever drawn for it. The screw and the encoder of the motor hold 0.02 mm.
+H-Mill-drill,Z scale,removed,Not needed: no read head was ever drawn for it. The screw and the encoder of the motor hold 0.02 mm.
+H-Mill-drill,Ram,recess cut,Room for a plate of 8 mm on the two carriages. The ram is 160 mm deep: no key reached the screws of the carriages through it.
+H-Mill-drill,Ram,enlarged,Foot in front of the lower of the two carriages. The ram was screwed to the upper one only.
+H-Mill-drill,Drill spindle housing,added,"No 40 mm spindle with a drawbar is sold for this torque. Two 7001 bearings carry a 12 mm ER11 collet shaft, turned by an ordinary servo."
+H-Mill-drill,Part eye,added,"Monitoring sensor with a place of its own, see inputs/watches.csv. Sees the end of the rear edge of the pallet. Off: no pallet, or it does not lie against the datum. The spindle never starts then."
+H-Mill-drill,Spring draw spindle,resized on z,"The motor itself, 117 mm long, with its coupling. The drill turns in its own bearings below."
+H-Mill-drill,Drill + Drill spindle housing,load path added,ER11 collet of the spindle shaft.
+H-Polymer,Shutter hoist motor,added,The 230 mm shutter lift had no drive. A worm gearmotor winds a steel tape. The shutter stays where it is if power is lost.
+H-Polymer,Shutter tape drum,added,Part of the shutter hoist.
+H-Polymer,Shutter tape clamp,added,Fixes the hoist tape to the shutter.
+H-Polymer,shutter,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,extension-1,steel to bought,Stage of a purchased telescopic drive.
+H-Polymer,extension1,steel to bought,Stage of a purchased telescopic drive.
+H-Polymer,middle,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,wall-1,glass to aluminium,"The two walls carry the drives of the sheet, polycarbonate would creep and bend."
+H-Polymer,wall1,glass to aluminium,"The two walls carry the drives of the sheet, polycarbonate would creep and bend."
+H-Polymer,back,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,header,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,lid,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Polymer,scale pedestal,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+H-Polymer,heated chuck,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+H-Polymer,sliding barrel,square bar instead of round,"Its guide is a bought rail now, so it need not be round. A bracket lies flat on it, against the round side it had touched along a line only."
+H-Polymer,Shutter tape drum + Shutter hoist motor,load path added,Drum on the hoist motor shaft.
+H-Stock-saw,Phase mark,removed,"Etched on the blade, not a part."
+H-Stock-saw,Slitting blade,steel to bought,"A saw blade is bought. It is clamped between two flanges on a 20 mm nose, the two small screws would have needed holes in the hard blade."
+H-Turning,Encoder,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
+H-Turning,Screw,removed,"The feed is the ball screw beside the tool block, screwed to it by its nut. The rod that the study had drawn here does nothing."
+H-Turning,Carriage,enlarged,Foot beside the tool block for the four screws into the roller table.
+H-Turning,Cross guide,steel to bought,Bought roller table VRU2110.
+H-Turning,Shield -169,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Turning,Shield 164,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Turning,Rear,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Turning,Door,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+H-Turning,Photogate collar,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+H-Turning,Optical gauge,resized on x,"Moved 8 mm away from the lift. The upper support of the lift rail needs the room, it was 10 mm thin and bent by a quarter of a millimetre."
+H-Turning,Slide riser,resized on z,"Room for the whole roller table, which is 21 mm high."
+H-Turning,Cross guide,resized on z,"Room for the whole roller table, which is 21 mm high."
+H-Turning,Cross guide,resized on y,"Room for the whole roller table, which is 21 mm high."
+H-Turning,Cross guide,resized on x,"Room for the whole roller table, which is 21 mm high."
+H-Turning,Ram,square bar instead of round,"Its guide is a bought rail now, so it need not be round. A bracket lies flat on it, against the round side it had touched along a line only."
+H-Turning,Cassette seat,square bar instead of round,"Its guide is a bought rail now, so it need not be round. A bracket lies flat on it, against the round side it had touched along a line only."
+L-Dispatch-station,Macro lens,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+L-Issue-rack,X slider-105,removed,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+L-Issue-rack,Y mover310,removed,"A second bought rail beside the hardened rail that already guides this axis. Its place was a closed holder, it could guide nothing."
+L-Issue-rack,overhang,resized on y,The overhang met the bridge on 4 mm only. It now runs under the full width of the bridge.
+L-Lot-gate,Bridge ADC,removed,Not needed: a terminal on the rail of the machine reads the bridge.
+L-Lot-gate,Lens,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+L-Recovery-bench,Grade keyed RFID,removed,Not needed: the camera over the bins reads a printed code on each bin.
+L-Recovery-bench,Reuse keyed RFID,removed,Not needed: the camera over the bins reads a printed code on each bin.
+L-Recovery-bench,6061 keyed RFID,removed,Not needed: the camera over the bins reads a printed code on each bin.
+N01,lift shaft,removed,"One 40 mm shaft screwed to both masts, 62 mm beside the belts. It could not turn. Two line shafts in bearings take its place."
+N01,jaw extension 0-1,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 01,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 1-1,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 11,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 2-1,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 21,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 3-1,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 31,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 4-1,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 41,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 5-1,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,jaw extension 51,removed,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Land 1 truck,removed,The truck stood on four posts and could not move. It now stands on its rails.
+N01,tip beam-1-1,removed,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,tip beam1-1,removed,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,spine-1,removed,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,tip beam-11,removed,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,tip beam11,removed,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,spine1,removed,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,blade-1,new outline,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,blade1,new outline,"Blade and spine are one steel bar 40x14 now, with a groove for the belt in its lower side."
+N01,truck,recess cut,Hole for the shaft of the travel pinion.
+N01,blade-1,recess cut,Groove for the return run of the belt. The spine under the blade had closed its way.
+N01,blade-1 body 3,recess cut,Slot for the roller at the tip.
+N01,blade1,recess cut,Groove for the return run of the belt. The spine under the blade had closed its way.
+N01,blade1 body 3,recess cut,Slot for the roller at the tip.
+N01,Floor rail 1,added,"The aisle lift had no rails and nothing to push against. It now runs 480 mm on two floor rails with a rack, because the deck beams, N18 and the shelves leave no longer run."
+N01,Floor rail 2,added,"The aisle lift had no rails and nothing to push against. It now runs 480 mm on two floor rails with a rack, because the deck beams, N18 and the shelves leave no longer run."
+N01,Rail bar 1,added,Lifts the 40 mm high carriage of the size 25 rail to the truck.
+N01,Rail bar 2,added,Lifts the 40 mm high carriage of the size 25 rail to the truck.
+N01,Travel rack,added,"The aisle lift had no rails and nothing to push against. It now runs 480 mm on two floor rails with a rack, because the deck beams, N18 and the shelves leave no longer run."
+N01,Stop lug,added,"The aisle lift had no rails and nothing to push against. It now runs 480 mm on two floor rails with a rack, because the deck beams, N18 and the shelves leave no longer run."
+N01,Travel pinion,added,"The aisle lift had no rails and nothing to push against. It now runs 480 mm on two floor rails with a rack, because the deck beams, N18 and the shelves leave no longer run."
+N01,Fork drive plate,added,The belt drive had no motor of its own and stood on the wrong side of a sliding joint.
+N01,Head beam,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Gearbox pad,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Lift worm gearbox,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Lift motor adapter,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Second lift brake,added,"Takes the place of the two guided catches, which nobody sells in this size. Two belts, the motor brake and this brake hold the load."
+N01,Bearing cheek-1 outer,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Bearing cheek-1 inner,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Line shaft-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Lift pulley-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Belt back strand-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Idler pulley-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Idler cheek-1 outer,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Idler cheek-1 inner,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Mast rail-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Lift carriages-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Belt clamp-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Clamp packer-1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Bearing cheek1 outer,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Bearing cheek1 inner,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Line shaft1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Lift pulley1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Belt back strand1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Idler pulley1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Idler cheek1 outer,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Idler cheek1 inner,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Mast rail1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Lift carriages1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Belt clamp1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Clamp packer1,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N01,Jaw rail-1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Jaw carriage-1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Jaw arm foot-1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Jaw arm-1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Jaw rail1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Jaw carriage1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Jaw arm foot1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Jaw arm1,added,The six-stage telescopic jaw slide is not sold by anyone and had no motor. One arm on a 12 mm rail gives the same 122 mm.
+N01,Travel stop 1,added,"The aisle lift had no rails and nothing to push against. It now runs 480 mm on two floor rails with a rack, because the deck beams, N18 and the shelves leave no longer run."
+N01,Travel stop 2,added,"The aisle lift had no rails and nothing to push against. It now runs 480 mm on two floor rails with a rack, because the deck beams, N18 and the shelves leave no longer run."
+N01,Floor packer 1,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 2,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 3,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 4,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 5,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 6,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 7,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 8,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 9,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Floor packer 10,added,"Carries the rail between the two dock bars, so the 10 mm plate does not bend."
+N01,Part eye,added,"Monitoring sensor with a place of its own, see inputs/watches.csv. Sees the edge of the deck when it lies on the forks between the guided catches. Off after the pick: the deck stayed in the rack or slid off."
+N01,Head beam,recess cut,Slot for the belt.
+N01,Head beam body 2,recess cut,Slot for the belt.
+N01,load shoe-1,bought to aluminium,"Nobody had chosen a load cell for it. It is a plain block now, and strain gauges on the root of each steel blade measure the load."
+N01,load shoe1,bought to aluminium,"Nobody had chosen a load cell for it. It is a plain block now, and strain gauges on the root of each steel blade measure the load."
+N01,guided catch-1,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N01,guided catch1,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N01,Second lift brake,resized on x,Room for the flange plate that the brake is screwed to.
+N01,braked servo,resized on x,Real size and place in the new lift head.
+N01,braked servo,resized on y,Real size and place in the new lift head.
+N01,braked servo,resized on z,Real size and place in the new lift head.
+N01,belt column-1,resized on x,Real size and place in the new lift head.
+N01,belt column-1,resized on y,Real size and place in the new lift head.
+N01,belt column-1,resized on z,Real size and place in the new lift head.
+N01,belt column1,resized on x,Real size and place in the new lift head.
+N01,belt column1,resized on y,Real size and place in the new lift head.
+N01,belt column1,resized on z,Real size and place in the new lift head.
+N01,crosshead,resized on x,Real size and place in the new lift head.
+N01,guided catch-1,resized on x,Real size and place in the new lift head.
+N01,guided catch1,resized on x,Real size and place in the new lift head.
+N01,Sole plate,resized on x,Lengthened to carry the whole rail.
+N01,rail shoe-1-1,resized on x,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe-1-1,resized on y,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe-1-1,resized on z,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe-11,resized on x,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe-11,resized on y,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe-11,resized on z,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe1-1,resized on x,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe1-1,resized on y,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe1-1,resized on z,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe11,resized on x,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe11,resized on y,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,rail shoe11,resized on z,"Real size of the HGH25CA carriage, 40 mm high over the rail base."
+N01,travel servo,resized on x,"Real size of the motor and gearbox, standing on the truck with its pinion below."
+N01,travel servo,resized on y,"Real size of the motor and gearbox, standing on the truck with its pinion below."
+N01,travel servo,resized on z,"Real size of the motor and gearbox, standing on the truck with its pinion below."
+N01,fork drive,resized on y,"Rides with the forks, because it turns the belts on them."
+N01,fork drive,resized on z,"Rides with the forks, because it turns the belts on them."
+N01,jaw drive-1,resized on x,Screw beside the jaw rail.
+N01,jaw drive-1,resized on y,Screw beside the jaw rail.
+N01,jaw drive-1,resized on z,Screw beside the jaw rail.
+N01,jaw drive1,resized on x,Screw beside the jaw rail.
+N01,jaw drive1,resized on y,Screw beside the jaw rail.
+N01,jaw drive1,resized on z,Screw beside the jaw rail.
+N01,braked servo,resized on y,Bolted to the head beam.
+N01,fork drive,moves with fork,It drives parts that move with that group.
+N01,Line shaft-1 + Bearing cheek-1 outer,load path added,Roller bearing.
+N01,Line shaft-1 + Bearing cheek-1 inner,load path added,Roller bearing.
+N01,Line shaft-1 + Lift pulley-1,load path added,Turned 14 mm end in the pulley.
+N01,belt column-1 + Lift pulley-1,load path added,Belt on its pulley.
+N01,Belt back strand-1 + Lift pulley-1,load path added,Belt on its pulley.
+N01,Belt back strand-1 + Idler pulley-1,load path added,Belt on its pulley.
+N01,Idler pulley-1 + Idler cheek-1 outer,load path added,Ground pin of the idler in its cheek.
+N01,Lift carriages-1 + Mast rail-1,load path added,Carriage on its rail along z.
+N01,crosshead + guided catch-1,load path added,The guide plate carries the crosshead.
+N01,Line shaft1 + Bearing cheek1 outer,load path added,Roller bearing.
+N01,Line shaft1 + Bearing cheek1 inner,load path added,Roller bearing.
+N01,Line shaft1 + Lift pulley1,load path added,Turned 14 mm end in the pulley.
+N01,belt column1 + Lift pulley1,load path added,Belt on its pulley.
+N01,Belt back strand1 + Lift pulley1,load path added,Belt on its pulley.
+N01,Belt back strand1 + Idler pulley1,load path added,Belt on its pulley.
+N01,Idler pulley1 + Idler cheek1 outer,load path added,Ground pin of the idler in its cheek.
+N01,Lift carriages1 + Mast rail1,load path added,Carriage on its rail along z.
+N01,crosshead + guided catch1,load path added,The guide plate carries the crosshead.
+N01,Travel pinion + travel servo,load path added,Pinion on the gearbox shaft.
+N01,travel servo + truck body 1,load path added,The travel motor stands on the truck.
+N01,Second lift brake + Line shaft-1,load path added,Brake rotor on the shaft.
+N01,Fork drive plate + load shoe-1,load path added,The belt drive rides with the forks.
+N01,Fork drive plate + load shoe1,load path added,The belt drive rides with the forks.
+N01,Jaw carriage-1 + Jaw rail-1,load path added,Carriage on its rail.
+N01,Jaw arm foot-1 + jaw drive-1,load path added,Nut of the jaw screw.
+N01,grip-1 + Jaw arm-1,load path added,The grip pad had lost its slide.
+N01,Jaw carriage1 + Jaw rail1,load path added,Carriage on its rail.
+N01,Jaw arm foot1 + jaw drive1,load path added,Nut of the jaw screw.
+N01,grip1 + Jaw arm1,load path added,The grip pad had lost its slide.
+N02,Guide base,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N02,Guide left,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N02,Guide right,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N02,Guide cap,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N03,bridge,recess cut,Notch for the roller table that guides the first stage of the lift.
+N03,cup-1-1,rubber to bought,Purchased cup with a threaded fitting.
+N03,cup-11,rubber to bought,Purchased cup with a threaded fitting.
+N03,cup1-1,rubber to bought,Purchased cup with a threaded fitting.
+N03,cup11,rubber to bought,Purchased cup with a threaded fitting.
+N03,stackProbe,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+N03,airKnife,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N03,cup-1-1,resized on z,"Threaded fitting added, the cup sat 5 mm below its plate."
+N03,cup-11,resized on z,"Threaded fitting added, the cup sat 5 mm below its plate."
+N03,cup1-1,resized on z,"Threaded fitting added, the cup sat 5 mm below its plate."
+N03,cup11,resized on z,"Threaded fitting added, the cup sat 5 mm below its plate."
+N04,drive pedestal,acetal to aluminium,"It carries the rail of the long stage, which must stay straight."
+N04,long lip,acetal to bought,Bought as one cam shoe.
+N04,short lip,acetal to bought,Bought as one cam shoe.
+N04,strobed camera,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+N04,long lip,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N04,short lip,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N04,long shoe,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N04,short shoe,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+N04,insert,resized on y,Shortened 3 mm so the steel keeper bolts to its end face.
+N04,keeper,resized on z,Deepened so it can be bolted to the end face of the insert.
+N04,short lip + short shoe,load path added,Moulded as one pad.
+N05,feed0,removed,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,feed1,removed,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,feed2,removed,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,feed3,removed,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,feed4,removed,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,feed5,removed,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,code reader,removed,The reader rode on the fork and looked at a telescopic segment that is gone. It now stands still beside the home position of the fork and reads the neck of the tool that goes in next.
+N05,Feed slide,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed carriage 1,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed carriage 2,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed rail,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed ram,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed rack,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed post,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed motor plate,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,Feed servo,added,"The six-stage telescopic feed of 4 mm thick stages is not sold by anyone. One 390 mm ram on a 9 mm rail, driven by a rack, gives the same 300 mm and stands in free space behind the machine."
+N05,code reader,added,"The lift could not turn or be guided. New head: belt loops over 20 tooth pulleys on two line shafts in ball bearings, one 15:1 worm gearbox with a double output shaft between them, a second brake on the load side, and a size 15 rail on each mast."
+N05,Part eye,added,"Monitoring sensor with a place of its own, see inputs/watches.csv. Looks down on the pocket for the used tool. On at the end of the change: the used tool lies there and not in the spindle. Off at the start: the pocket is free."
+N05,Feed carriage 1 + Feed rail,load path added,Carriage on its rail.
+N05,Feed carriage 2 + Feed rail,load path added,Carriage on its rail.
+N06,Slide tongue-1,removed,"The jaws run on their own small guided slides now, a tongue would only jam."
+N06,Slide tongue1,removed,"The jaws run on their own small guided slides now, a tongue would only jam."
+N06,Bin floor-1,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N06,Bin floor1,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N07,payoff pedestal,recess cut,Bore for the shaft of the motor that brakes the reel.
+N07,mandrel,recess cut,Bore for the same shaft.
+N07,-1lower arm,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N07,1lower arm,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N07,-1upper arm,resized on x,"Wall of 10 mm beside the bush of the crimp ram, it had 4 mm."
+N07,1upper arm,resized on x,As the other side.
+N07,extension,moves at half the speed of the cart,A plain 2:1 belt loop drives the second stage.
+N08,Land 23 pasted PCB,removed,"A fixed post stood where the tray cross-brace travels, 9 to 12 mm into it. The board is carried by its tray."
+N08,quill,removed,The tip turns on a small hollow-shaft motor that moves up and down with it. The drawn drive stood beside the lift with nothing between it and the tip.
+N08,theta drive,removed,The tip turns on a small hollow-shaft motor that moves up and down with it. The drawn drive stood beside the lift with nothing between it and the tip.
+N08,theta drive,added,The tip turns on a small hollow-shaft motor that moves up and down with it. The drawn drive stood beside the lift with nothing between it and the tip.
+N08,uplook,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+N08,fiducial camera,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+N09,Land 27 PCB,removed,"A fixed post stood where the tray cross-brace travels, 9 mm into it. The board is carried by its tray."
+N09,Pedestal 33 Rear baffle,removed,This post stood 12 mm into the path of the slide tie bar. The baffle now hangs from the side walls.
+N09,Encoder shoeR,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
+N09,Lift frame,added,"The two fork tracks were joined by nothing, and the wedges under them had no guide. One frame now carries both tracks, and two small vertical stages lift it."
+N09,Fork post,added,The right blade hung 42 mm above its carriage with nothing between them.
+N09,Part eye,added,"Monitoring sensor with a place of its own, see inputs/watches.csv. Looks up at the underside of the board carrier when it stands on the blades before the oven. Off: the carrier was not taken or has slid back."
+N09,Lift frame,recess cut,Window for the pedestal of the hearth.
+N09,Gate guideL,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N09,Gate guideR,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N09,Servo wedge liftL,resized on z,Room for the frame that carries the fork tracks.
+N09,Servo wedge liftR,resized on z,Room for the frame that carries the fork tracks.
+N09,Servo wedge liftL + Lift frame body 1,load path added,Carriage on its rail along z.
+N09,Servo wedge liftR + Lift frame body 2,load path added,Carriage on its rail along z.
+N10,Part eye,added,"Monitoring sensor with a place of its own, see inputs/watches.csv. Looks at the rear side of the nest that comes with the sheet. On: the slide has brought it. Off after the lift: the grip has really taken it."
+N10,finger-1,rubber to aluminium,Aluminium finger with a bonded 1 mm NBR face.
+N10,finger1,rubber to aluminium,Aluminium finger with a bonded 1 mm NBR face.
+N10,floating plunger-1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,floating plunger1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,telescopic quill,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve-1 wall 1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve-1 wall 2,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve-1 wall 3,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve-1 wall 4,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve1 wall 1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve1 wall 2,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve1 wall 3,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,lift sleeve1 wall 4,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve0 wall 1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve0 wall 2,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve0 wall 3,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve0 wall 4,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve1 wall 1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve1 wall 2,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve1 wall 3,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve1 wall 4,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,extension-1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,extension1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve2 wall 1,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve2 wall 2,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve2 wall 3,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,sleeve2 wall 4,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N10,extension0,steel to bought,Stage of a purchased telescopic drive. 1.8 mm walls are not a machined part.
+N11,Pedestal 23 fixture,removed,This post stood in the middle of the tray path. A carrier now rides on the two belts.
+N11,Z slide,recess cut,Pocket for the pulley on the spindle and its belt.
+N11,Belt carrier plate,added,The tray floated 36 mm above the belts that move it.
+N11,Carrier riser 1,added,The tray floated 36 mm above the belts that move it.
+N11,Carrier riser 2,added,The tray floated 36 mm above the belts that move it.
+N11,Carrier riser 3,added,The tray floated 36 mm above the belts that move it.
+N11,Carrier riser 4,added,The tray floated 36 mm above the belts that move it.
+N11,vacuum seal,rubber to bought,Purchased O-ring stretched over the bit.
+N11,encoder index,copper to steel,"Sensor flag milled on the shaft, not a separate copper chip."
+N12,LForcePad,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+N12,RForcePad,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+N12,Link + LWorm,load path added,Turned 8 mm end in the hollow gearbox shaft.
+N12,Link + RWorm,load path added,Turned 8 mm end in the hollow gearbox shaft.
+N12,Input + RWorm,load path added,Turned 8 mm end in the hollow gearbox shaft.
+N13,Index actuator,added,The 20 mm index stop had no drive.
+N13,Cup-78,rubber to bought,Purchased cup with a threaded fitting.
+N13,Cup42,rubber to bought,Purchased cup with a threaded fitting.
+N13,Ram0,resized on y,"Long enough to need 2 mm of stroke only. The drawn ram had to go 44 mm, which no lever of this size can do."
+N13,Ram1,resized on y,"Long enough to need 2 mm of stroke only. The drawn ram had to go 44 mm, which no lever of this size can do."
+N14,Land 35 cup -74 -20,removed,These posts stood 16 mm into the path of the panels and the vacuum head. The cups hang from the head.
+N14,Land 38 cup 74 -20,removed,These posts stood 16 mm into the path of the panels and the vacuum head. The cups hang from the head.
+N14,Land 19 cap 336,removed,This post rubbed on the moving gantry beam.
+N14,cup -74 -20,rubber to bought,Purchased cup with a threaded fitting.
+N14,cup -74 20,rubber to bought,Purchased cup with a threaded fitting.
+N14,cup 74 -20,rubber to bought,Purchased cup with a threaded fitting.
+N14,cup 74 20,rubber to bought,Purchased cup with a threaded fitting.
+N15,brake servo,removed,The belt axis is now one bought unit with its own braked motor on the end.
+N15,guide-1,resized on z,"Deeper and longer, so that the rail of the lift drive lies on it over its whole width and takes two rows of screws."
+N15,guide-1,resized on y,"Deeper and longer, so that the rail of the lift drive lies on it over its whole width and takes two rows of screws."
+N15,guided truck,resized on x,"Wider on the left, so that the carriage of the belt axis lies on it with all four screws."
+N15,guided truck,resized on y,Longer at the back as well: it ended 4.5 mm short of two of these four screws.
+N15,guide1,resized on z,"Reaches up to the boom, which carries it now that the bought lift is gone."
+N15,guide-1 + box boom,load path added,The guides hung from the bought lift. They are screwed to the boom now.
+N15,guide1 + box boom,load path added,The guides hung from the bought lift. They are screwed to the boom now.
+N15,lift ram + lift drive,load path added,The lift head was guided but not driven.
+N16,Land 24 Board,removed,"A fixed post stood where the tray cross-brace travels, 9 to 12 mm into it. The board is carried by its tray."
+N16,Guided wedge,removed,"The 25 mm high wedge could not raise the table 27 mm, and the four support pins had no drive of their own."
+N16,Skid,recess cut,"Notch in the edge for the X motor, which is 2 mm wider than the servo it replaces."
+N16,Column plate L,added,"The printing bridge hangs 0.25 m in front of two slim columns that stand on a 7 mm plate. Welded on, takes the bending moment."
+N16,Column rib L,added,"The printing bridge hangs 0.25 m in front of two slim columns that stand on a 7 mm plate. Welded on, takes the bending moment."
+N16,Column plate R,added,"The printing bridge hangs 0.25 m in front of two slim columns that stand on a 7 mm plate. Welded on, takes the bending moment."
+N16,Column rib R,added,"The printing bridge hangs 0.25 m in front of two slim columns that stand on a 7 mm plate. Welded on, takes the bending moment."
+N16,Turn plate,added,"The 25 mm high wedge could not raise the table 27 mm, and the four support pins had no drive of their own."
+N16,Lift plate,added,"The 25 mm high wedge could not raise the table 27 mm, and the four support pins had no drive of their own."
+N16,Lift stage L,added,"The 25 mm high wedge could not raise the table 27 mm, and the four support pins had no drive of their own."
+N16,Lift stage R,added,"The 25 mm high wedge could not raise the table 27 mm, and the four support pins had no drive of their own."
+N16,Backup jack well,added,"The jack is 37 mm high, so that its wedge can raise the pins 24 mm. Its lower part hangs through a window in the lift plate."
+N16,Fork tie,added,"The two forks were joined only by the tray they carry. Tied together, one drive moves both, and the left side has no room for a second motor."
+N16,Lift plate,recess cut,Window for the lower part of the support pin jack.
+N16,Registration scope,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+N16,Scope arm,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N16,Service block,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N16,Column plate L + Rear column L,load path added,Welded on.
+N16,Column plate L + Skid body 1,load path added,Welded on.
+N16,Column rib L + Rear column L,load path added,Welded on.
+N16,Column rib L + Skid body 1,load path added,Welded on.
+N16,Column plate R + Rear column R,load path added,Welded on.
+N16,Column plate R + Skid body 2,load path added,Welded on.
+N16,Column rib R + Rear column R,load path added,Welded on.
+N16,Column rib R + Skid body 2,load path added,Welded on.
+N16,Turn plate + Theta table,load path added,Turntable under the rotary drive.
+N16,Lift stage L + Lift plate body 1,load path added,Carriage on its rail along z.
+N16,Lift stage R + Lift plate body 2,load path added,Carriage on its rail along z.
+N17,Roof,recess cut,"Slot for the arm of the belt drive, which stands on the roof under a cover."
+N17,Synchronous extension,recess cut,The tote lift had no motor and no space for one. Its two small actuators and wedge now sit in a recess in the extension.
+N17,Driven intermediate slide,recess cut,Groove for the first rail under the slide.
+N17,Driven intermediate slide body 1,recess cut,Groove for the second rail under the slide.
+N17,Outer leaf winch,added,"The telescopic screens had no drive. One worm geared winch each, the screens stay where they are if power is lost."
+N17,Inner leaf winch,added,"The telescopic screens had no drive. One worm geared winch each, the screens stay where they are if power is lost."
+N17,outer leaf 0,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,outer leaf 1,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,outer leaf 2,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,outer leaf 3,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,outer leaf 4,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,inner leaf 0,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,inner leaf 1,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,inner leaf 2,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,inner leaf 3,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,inner leaf 4,aluminium to bought,Leaf of a purchased telescopic screen.
+N17,Cup -720 -48,rubber to bought,Purchased cup with a threaded fitting.
+N17,Cup -720 48,rubber to bought,Purchased cup with a threaded fitting.
+N17,Cup -580 -48,rubber to bought,Purchased cup with a threaded fitting.
+N17,Cup -580 48,rubber to bought,Purchased cup with a threaded fitting.
+N17,Guard -125,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+N17,Guard 120,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+N17,Intermediate lift shoe + Guided lift,load path added,The pickup head was not attached to its lift.
+N18,Door hanger inner,added,"The tunnel wall stands between the door and its lift, and the study left the coupling open. This hanger rises from the top edge of the door through the ceiling slot to the lift carriage outside the wall."
+N18,Door hanger outer,added,"The tunnel wall stands between the door and its lift, and the study left the coupling open. This hanger rises from the top edge of the door through the ceiling slot to the lift carriage outside the wall."
+N18,Side slide-1,bought to aluminium,The lift screw has its own rails. A second guide on the same path would only jam: this is a plain plate between lift and belt.
+N18,Side slide1,bought to aluminium,The lift screw has its own rails. A second guide on the same path would only jam: this is a plain plate between lift and belt.
+N18,Door inner,steel to aluminium,"The door hangs 340 mm beside its lift. In steel it weighed 13 kg and turned the four screws of the lift. In aluminium it weighs a third, and less falls if a belt or screw breaks."
+N18,Door outer,steel to aluminium,"The door hangs 340 mm beside its lift. In steel it weighed 13 kg and turned the four screws of the lift. In aluminium it weighs a third, and less falls if a belt or screw breaks."
+N18,Lift guide-1,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N18,Lift guide1,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N18,Origin guide-1,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+N18,Origin guide1,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+N18,Origin slide-1,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+N18,Origin slide1,bought to steel,"Plain hardened or ground steel part, machined. There is no catalogue part to buy for it."
+N18,Sill outer,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N18,Sill inner,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+N19,Cascade 1 1,removed,Three belt-coupled stages that nobody sells. One plain guided stage with a plate in front carries the label head.
+N19,Cascade 1 2,removed,Three belt-coupled stages that nobody sells. One plain guided stage with a plate in front carries the label head.
+N19,Cascade 1 3,removed,Three belt-coupled stages that nobody sells. One plain guided stage with a plate in front carries the label head.
+N19,Land 41 cam brake servo wall 3,removed,This post touched a moving head that is already carried by its own slide.
+N19,Land 22 Vacuum shoe,removed,This post touched a moving head that is already carried by its own slide.
+N19,Key beam,recess cut,Room for the carriage plate.
+N19,Label head plate,added,"Arm from the stage beside the tote to the label head, past the corner camera."
+N19,Cascade 1 0,resized on x,"The stage of the label head stands left of the tote, where a plain one has room for the whole 105 mm. Above the tote the flaps swing up to 10 mm below the old one."
+N19,Cascade 1 0,resized on y,"The stage of the label head stands left of the tote, where a plain one has room for the whole 105 mm. Above the tote the flaps swing up to 10 mm below the old one."
+N19,Key beam body 1,resized on y,Plate instead of a bar: the three key motors are bolted to its back.
+N19,Key beam body 2,resized on y,Plate instead of a bar: the three key motors are bolted to its back.
+N19,Key beam body 1,resized on z,Plate instead of a bar: the three key motors are bolted to its back.
+N19,Key beam body 2,resized on z,Plate instead of a bar: the three key motors are bolted to its back.
+N19,Key beam body 3,resized on z,Plate instead of a bar: the three key motors are bolted to its back.
+N19,outer clutch,resized on x,"Key made 12 mm longer and fixed. It enters an open slot from above, so the undriven 12 mm engage stroke is gone."
+N19,inner clutch,resized on x,As the outer key.
+N19,cam clutch,resized on x,As the outer key.
+N20,Bin floor,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Level eye,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Wall-1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,End-1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Wall1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,End1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Sliding lid,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Shoulder-1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Header-1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Shoulder1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Header1,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Dock seal,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Bellows guide,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Bucket drive,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Spring gate,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Transfer screw,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Rotary feeder,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Land 38 Bin floor,removed,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Suction pipe,added,"The scoop is emptied by the extractor through one pipe. Bucket conveyor, swivel arm, screw conveyor, gate, seal and bin are left out: three drives fewer, and the gate never had one."
+N20,Cleat-10,acetal to bought,Bought with its conveyor or bellows.
+N20,Cleat-11,acetal to bought,Bought with its conveyor or bellows.
+N20,Cleat-12,acetal to bought,Bought with its conveyor or bellows.
+N20,Cleat10,acetal to bought,Bought with its conveyor or bellows.
+N20,Cleat11,acetal to bought,Bought with its conveyor or bellows.
+N20,Cleat12,acetal to bought,Bought with its conveyor or bellows.
+N20,Raking light-1,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+N20,Raking light1,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+N20,Front curb,resized on x,Room at both ends for the motors of the two belts.
+N20,Cleat-10,resized on y,"Narrower than the belt, so that it passes between the side plates."
+N20,Cleat-11,resized on y,"Narrower than the belt, so that it passes between the side plates."
+N20,Cleat-12,resized on y,"Narrower than the belt, so that it passes between the side plates."
+N20,Cleat10,resized on y,"Narrower than the belt, so that it passes between the side plates."
+N20,Cleat11,resized on y,"Narrower than the belt, so that it passes between the side plates."
+N20,Cleat12,resized on y,"Narrower than the belt, so that it passes between the side plates."
+N20,Elevator foot,resized on y,The rear curb stood on 1 mm of the foot. It now stands on its full thickness.
+S-Dry-exchange,Lid bridge,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+S-Dry-exchange,Magnet carriage,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+S-Reference-witness,Encoder scale,glass to bought,Purchased scale with its own mounting holes.
+S-Reference-witness,Objective,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+S-Reference-witness,Screen-130,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+S-Reference-witness,Screen126,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+S-Reference-witness,Side-210,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+S-Reference-witness,Side206,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+S-Reference-witness,Dust lid,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
+S-Reference-witness,Forcer,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+S-Service-cassette,PlugStem,steel to bought,Rod of the purchased actuator.
+S-Service-cassette,Ram,steel to bought,Rod of the purchased actuator.
+S-Service-cassette,Ram + BrakeLift wall 1,load path added,Rod of the purchased actuator.
+S-Service-cassette,PlugStem + PlugDrive wall 1,load path added,Rod of the purchased actuator.
+S-Utility-witness,Luminance eye,glass to bought,"A camera, lens or optical sensor is a purchased unit, not a block of glass."
+S-Utility-witness,Return probe,copper to bought,Purchased probe soldered to the reader board.
+S-Utility-witness,Sense probe,copper to bought,Purchased probe soldered to the reader board.
+S-Utility-witness,Data probe,copper to bought,Purchased probe soldered to the reader board.
+S-Utility-witness,ID probe,copper to bought,Purchased probe soldered to the reader board.
+S-Utility-witness,Telemetry manifold,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
+S-Utility-witness,Truck -61,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+S-Utility-witness,Truck 45,bought to acetal,"Plain slide shoe or guide, machined. There is no catalogue part to buy for it."
+E-Drive,Corner block Shield wall-143 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+E-Drive,Corner block Shield wall-143 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+E-Drive,Corner block Shield wall137 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+E-Drive,Corner block Shield wall137 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+E-Drive,Corner block Front Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+E-Drive,Corner block Front Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+E-Drive,Corner block Lid Shield wall-143 1,bracket added,Two guard panels met only at a corner.
+E-Drive,Corner block Lid Shield wall-143 2,bracket added,Two guard panels met only at a corner.
+E-Drive,Corner block Lid Shield wall137 1,bracket added,Two guard panels met only at a corner.
+E-Drive,Corner block Lid Shield wall137 2,bracket added,Two guard panels met only at a corner.
+H-Polymer,Corner block back frame 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Polymer,Corner block back frame 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Polymer,Corner block wall-1 frame 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Polymer,Corner block wall-1 frame 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Polymer,Corner block wall1 frame 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Polymer,Corner block wall1 frame 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Polymer,Corner block lid wall-1 1,bracket added,Two guard panels met only at a corner.
+H-Polymer,Corner block lid wall-1 2,bracket added,Two guard panels met only at a corner.
+H-Polymer,Corner block lid wall1 1,bracket added,Two guard panels met only at a corner.
+H-Polymer,Corner block lid wall1 2,bracket added,Two guard panels met only at a corner.
+H-Polymer,Corner block header lid 1,bracket added,Two guard panels met only at a corner.
+H-Polymer,Corner block header lid 2,bracket added,Two guard panels met only at a corner.
+H-Turning,Corner block Door Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Turning,Corner block Door Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Turning,Corner block Shield -169 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Turning,Corner block Shield -169 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Turning,Corner block Shield 164 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+H-Turning,Corner block Shield 164 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Screen-130 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Screen-130 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Screen126 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Screen126 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Side-210 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Side-210 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Side206 Bed 1,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+S-Reference-witness,Corner block Side206 Bed 2,bracket added,Guard panel met the base only on its 4 to 6 mm edge.
+N09,Corner block Rear baffle Roof1 1,bracket added,"The rear baffle lost its post, which stood in the slide path."
+N09,Corner block Rear baffle Roof1 2,bracket added,"The rear baffle lost its post, which stood in the slide path."
+E-Metrology,Corner block gauge spine boom 1,bracket added,The laser gauge frame met the boom only along an edge.
+E-Metrology,Corner block gauge spine boom 2,bracket added,The laser gauge frame met the boom only along an edge.
+H-Datum-fixture,Vacuum reserve,weight 0.10 to 0.21 kg,"Its size or material had changed, its weight had not."
+H-Form-press,Guide 16,weight 0.04 to 0.13 kg,"Its size or material had changed, its weight had not."
+H-Form-press,Guide 55,weight 0.04 to 0.13 kg,"Its size or material had changed, its weight had not."
+H-Polymer,scale pedestal,weight 0.65 to 1.76 kg,"Its size or material had changed, its weight had not."
+H-Polymer,heated chuck,weight 0.62 to 1.66 kg,"Its size or material had changed, its weight had not."
+H-Polymer,sliding barrel,weight 0.24 to 0.31 kg,"Its size or material had changed, its weight had not."
+H-Polymer,wall-1,weight 3.39 to 3.66 kg,"Its size or material had changed, its weight had not."
+H-Polymer,wall1,weight 3.39 to 3.66 kg,"Its size or material had changed, its weight had not."
+H-Turning,Ram,weight 0.51 to 0.65 kg,"Its size or material had changed, its weight had not."
+H-Turning,Slide riser,weight 2.25 to 2.13 kg,"Its size or material had changed, its weight had not."
+L-Issue-rack,overhang,weight 0.80 to 1.12 kg,"Its size or material had changed, its weight had not."
+N01,crosshead,weight 10.71 to 10.13 kg,"Its size or material had changed, its weight had not."
+N01,load shoe-1,weight 0.29 to 0.78 kg,"Its size or material had changed, its weight had not."
+N01,load shoe1,weight 0.29 to 0.78 kg,"Its size or material had changed, its weight had not."
+N01,guided catch-1,weight 0.89 to 0.72 kg,"Its size or material had changed, its weight had not."
+N01,guided catch1,weight 0.89 to 0.72 kg,"Its size or material had changed, its weight had not."
+N01,Sole plate,weight 24.05 to 36.02 kg,"Its size or material had changed, its weight had not."
+N01,blade-1 body 1,weight 0.46 to 0.63 kg,"Its size or material had changed, its weight had not."
+N01,blade-1 body 2,weight 0.46 to 0.63 kg,"Its size or material had changed, its weight had not."
+N01,blade-1 body 3,weight 0.98 to 1.33 kg,"Its size or material had changed, its weight had not."
+N01,blade1 body 1,weight 0.46 to 0.59 kg,"Its size or material had changed, its weight had not."
+N01,blade1 body 2,weight 0.46 to 0.59 kg,"Its size or material had changed, its weight had not."
+N01,blade1 body 3,weight 0.98 to 1.23 kg,"Its size or material had changed, its weight had not."
+N04,drive pedestal,weight 2.32 to 4.44 kg,"Its size or material had changed, its weight had not."
+N07,-1lower arm,weight 0.17 to 0.45 kg,"Its size or material had changed, its weight had not."
+N07,1lower arm,weight 0.17 to 0.45 kg,"Its size or material had changed, its weight had not."
+N07,-1upper arm,weight 1.07 to 1.14 kg,"Its size or material had changed, its weight had not."
+N07,1upper arm,weight 1.07 to 1.14 kg,"Its size or material had changed, its weight had not."
+N09,Gate guideL,weight 0.11 to 0.30 kg,"Its size or material had changed, its weight had not."
+N09,Gate guideR,weight 0.11 to 0.30 kg,"Its size or material had changed, its weight had not."
+N12,LForcePad,weight 0.03 to 0.21 kg,"Its size or material had changed, its weight had not."
+N12,RForcePad,weight 0.03 to 0.21 kg,"Its size or material had changed, its weight had not."
+N13,Ram0,weight 0.09 to 0.15 kg,"Its size or material had changed, its weight had not."
+N13,Ram1,weight 0.09 to 0.15 kg,"Its size or material had changed, its weight had not."
+N15,guide-1,weight 0.11 to 0.66 kg,"Its size or material had changed, its weight had not."
+N15,guide1,weight 0.11 to 0.26 kg,"Its size or material had changed, its weight had not."
+N15,guided truck,weight 1.11 to 1.59 kg,"Its size or material had changed, its weight had not."
+N16,Scope arm,weight 0.05 to 0.15 kg,"Its size or material had changed, its weight had not."
+N16,Service block,weight 0.26 to 0.69 kg,"Its size or material had changed, its weight had not."
+N18,Lift guide-1,weight 0.08 to 0.23 kg,"Its size or material had changed, its weight had not."
+N18,Lift guide1,weight 0.08 to 0.23 kg,"Its size or material had changed, its weight had not."
+N18,Side slide-1,weight 0.14 to 0.38 kg,"Its size or material had changed, its weight had not."
+N18,Side slide1,weight 0.14 to 0.38 kg,"Its size or material had changed, its weight had not."
+N18,Origin guide-1,weight 0.10 to 0.80 kg,"Its size or material had changed, its weight had not."
+N18,Origin guide1,weight 0.10 to 0.80 kg,"Its size or material had changed, its weight had not."
+N18,Origin slide-1,weight 0.02 to 0.16 kg,"Its size or material had changed, its weight had not."
+N18,Origin slide1,weight 0.02 to 0.16 kg,"Its size or material had changed, its weight had not."
+N18,Sill outer,weight 0.88 to 2.38 kg,"Its size or material had changed, its weight had not."
+N18,Sill inner,weight 0.88 to 2.38 kg,"Its size or material had changed, its weight had not."
+N18,Door inner,weight 13.33 to 4.59 kg,"Its size or material had changed, its weight had not."
+N18,Door outer,weight 13.33 to 4.59 kg,"Its size or material had changed, its weight had not."
+N19,Key beam body 1,weight 0.10 to 0.46 kg,"Its size or material had changed, its weight had not."
+N19,Key beam body 2,weight 0.10 to 0.46 kg,"Its size or material had changed, its weight had not."
+N19,Key beam body 3,weight 0.09 to 0.22 kg,"Its size or material had changed, its weight had not."
+S-Dry-exchange,Magnet carriage,weight 0.06 to 0.16 kg,"Its size or material had changed, its weight had not."
+S-Reference-witness,Forcer,weight 0.04 to 0.12 kg,"Its size or material had changed, its weight had not."
+S-Utility-witness,Telemetry manifold,weight 0.86 to 2.31 kg,"Its size or material had changed, its weight had not."
+A-Regrip-cradle,Quarter stop rotary drive,weight 0.07 to 1.00 kg,"Real weight of motor, gearhead and housing."
+A-Service-holder,nutrunner-1,weight 0.01 to 0.08 kg,"Real weight of motor, gearhead and housing."
+A-Service-holder,nutrunner1,weight 0.01 to 0.08 kg,"Real weight of motor, gearhead and housing."
+C-Dry-pattern-bench,servo reducer,weight 0.10 to 0.90 kg,"Real weight of motor, gearhead and housing."
+E-Drive,M017 servo,weight 0.40 to 1.10 kg,"Real weight of motor, gearhead and housing."
+E-Metrology,hollow servo,weight 0.07 to 0.55 kg,"Real weight of motor, gearhead and housing."
+E-Rotary,encoder servo,weight 0.08 to 0.55 kg,"Real weight of motor, gearhead and housing."
+E-Winder,Servo bearing pair,weight 0.19 to 1.10 kg,"Real weight of motor, gearhead and housing."
+E-Winder,Capstan drive,weight 0.02 to 0.85 kg,"Real weight of motor, gearhead and housing."
+H-Assembly-jig,feed spindle-25,weight 0.01 to 0.55 kg,"Real weight of motor, gearhead and housing."
+H-Assembly-jig,feed spindle25,weight 0.01 to 0.55 kg,"Real weight of motor, gearhead and housing."
+H-Mill-drill,Spring draw spindle,weight 0.21 to 2.30 kg,"Real weight of motor, gearhead and housing."
+H-Stock-saw,Head,weight 0.38 to 4.20 kg,"Real weight of motor, gearhead and housing."
+N06,Braked rotary-1,weight 0.04 to 0.95 kg,"Real weight of motor, gearhead and housing."
+N06,Braked rotary1,weight 0.04 to 0.95 kg,"Real weight of motor, gearhead and housing."
+N08,theta drive,weight 0.06 to 0.12 kg,"Real weight of motor, gearhead and housing."
+N11,torque spindle,weight 0.01 to 1.15 kg,"Real weight of motor, gearhead and housing."
+N19,cam brake servo,weight 0.01 to 0.95 kg,"Real weight of motor, gearhead and housing."
+N19,outer brake servo,weight 0.01 to 0.95 kg,"Real weight of motor, gearhead and housing."
+N19,inner brake servo,weight 0.01 to 0.95 kg,"Real weight of motor, gearhead and housing."
+A-Service-holder,receiver,weight +2.1 kg,Carries the motors of the nutrunners.

@@ -1,0 +1,31 @@
+step,fit,units,members,route,path,joints,minutes
+0,031 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,001 Bed,1,1,"[[2, 1, 0]]",-z,E-Winder-B001-1:screw 16xM5x12 5.5 Nm,8.6
+2,003 Riser36,1,4,"[[2, 1, 0]]",-z,E-Winder-E002:screw 2xM4x20 2.8 Nm,1.7
+3,002 Riser-56,1,2,"[[2, 1, 0]]",-z,E-Winder-E001:screw 2xM4x20 2.8 Nm,1.7
+4,004 Linear motor,1,6,"[[2, 1, 0]]",-z,E-Winder-E003:screw 10xM4x10 2.8 Nm,4.5
+5,007 Tow shoe,1,7,"[[2, 1, 0]]",-z,E-Winder-E006:screw 4xM4x12 2.8 Nm,2.4
+6,006 Way36,1,5,"[[2, 1, 0]]",-z,E-Winder-E005:screw 5xM4x20 2.8 Nm,2.8
+7,005 Way-56,1,3,"[[2, 1, 0]]",-z,E-Winder-E004:screw 5xM4x20 2.8 Nm,2.8
+8,008 Cassette,1,9,"[[2, 1, 0]]",-z,E-Winder-E007:plain slide,3
+9,009 Coupler,1,8,"[[2, 1, 0]]",-z,E-Winder-E008:screw 2xM4x8 2.8 Nm,1.7
+10,010 Payoff brake,1,20,"[[2, 1, 0]]",-z,E-Winder-E009:screw 9xM4x10 2.8 Nm,4.2
+11,011 Servo bearing pair,1,10,"[[2, 1, 0]]",-z,E-Winder-E010:screw 2xM4x10 2.8 Nm,1.7
+12,012 Arbor (drawn in Units/),1,12,"[[2, 1, 0]]",-z,E-Winder-E012:threaded stud,3
+13,030 Column,1,22,"[[2, 1, 0]]",-z,E-Winder-E021:screw 2xM5x120 5.5 Nm,1.7
+14,028 Servo Z rail,1,23,"[[2, 1, 0]]",-z,E-Winder-E022:screw 2xM4x16 2.8 Nm,1.7
+15,027 Slide,1,24,"[[2, 1, 0]]",-z,E-Winder-E023:screw 4xM4x16 2.8 Nm,2.4
+16,013 Capstan drive,1,26,"[[2, 1, 0]]",-z,E-Winder-E025:screw 2xM4x16 2.8 Nm,1.7
+17,014 Nozzle bracket,1,29,"[[2, 1, 0]]",-z,E-Winder-E026:screw 2xM3x12 1.2 Nm,1.7
+18,016 Key chuck,1,13,"[[2, 1, 0]]",-z,E-Winder-E013:screw 1xM2.5x6 0.7 Nm,1.5
+19,018 Lower cheek,1,18 14,"[[2, 1, 0]]",-z,E-Winder-E014:screw 2xM4x8 2.8 Nm,1.7
+20,015 Lead keeper,1,19,"[[1, 1, 0]]",-y,E-Winder-E017:plain slide,3
+21,017 Clip actuator,1,17,"[[1, 1, 0]]",-y,E-Winder-L17-14:bond,5
+22,019 Ceramic tube,1,30,"[[2, 1, 0]]",-z,E-Winder-E028:bond,5
+23,023 Shear body,1,31,"[[2, 1, 0]]",-z,E-Winder-E027:screw 2xM4x10 2.8 Nm; E-Winder-L30-31:bond,5.7
+24,020 Knife,1,32,"[[2, 1, 0]]",-z,E-Winder-E031:plain slide,3
+25,022 Pinch roll (drawn in Units/),1,28,"[[2, 1, 0]]",-z,E-Winder-E030:threaded stud,3
+26,021 Feed roll (drawn in Units/),1,27,"[[2, 1, 0]]",-z,E-Winder-E029:threaded stud,3
+27,024 Load eye,1,25,"[[2, 1, 0]]",-z,E-Winder-E024:screw 1xM4x10 2.8 Nm,1.4
+28,025 Sleeve,1,15,"[[2, 1, 0]]",-z,E-Winder-E018:screw 4xM4x16 2.8 Nm,2.4
+29,026 Cap,1,16,"[[2, 1, 0]]",-z,E-Winder-E019:screw 4xM4x12 2.8 Nm,2.4

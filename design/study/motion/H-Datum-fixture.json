@@ -1,0 +1,3833 @@
+{
+ "key": "H-Datum-fixture",
+ "parts": [
+  [
+   "Master",
+   "box",
+   -260,
+   -225,
+   0,
+   520,
+   450,
+   16,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column-245",
+   "box",
+   -245,
+   -50,
+   16,
+   30,
+   100,
+   339,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column215",
+   "box",
+   215,
+   -50,
+   16,
+   30,
+   100,
+   339,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Bridge",
+   "box",
+   -245,
+   -50,
+   355,
+   490,
+   100,
+   30,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo rail",
+   "box",
+   -40,
+   -245,
+   330,
+   80,
+   400,
+   25,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Transfer rail",
+   "box",
+   -38,
+   -245,
+   310,
+   76,
+   400,
+   20,
+   "bought",
+   "rail"
+  ],
+  [
+   "Driven extension",
+   "box",
+   -36,
+   -100,
+   290,
+   72,
+   220,
+   20,
+   "aluminium",
+   "slide"
+  ],
+  [
+   "Brake ram wall 1",
+   "box",
+   -30,
+   -30,
+   226,
+   9.8,
+   60,
+   64,
+   "bought",
+   "slide"
+  ],
+  [
+   "Brake ram wall 2",
+   "box",
+   20.2,
+   -30,
+   226,
+   9.8,
+   60,
+   64,
+   "bought",
+   "slide"
+  ],
+  [
+   "Brake ram wall 3",
+   "box",
+   -20.2,
+   -30,
+   226,
+   40.4,
+   9.8,
+   64,
+   "bought",
+   "slide"
+  ],
+  [
+   "Brake ram wall 4",
+   "box",
+   -20.2,
+   20.2,
+   226,
+   40.4,
+   9.8,
+   64,
+   "bought",
+   "slide"
+  ],
+  [
+   "Guided quill",
+   "box",
+   -20,
+   -20,
+   156,
+   40,
+   40,
+   70,
+   "steel",
+   "lift"
+  ],
+  [
+   "Gripper",
+   "box",
+   -195,
+   -50,
+   146,
+   390,
+   100,
+   10,
+   "aluminium",
+   "lift"
+  ],
+  [
+   "Pallet",
+   "box",
+   -190,
+   -75,
+   100,
+   380,
+   150,
+   16,
+   "aluminium",
+   "work"
+  ],
+  [
+   "Seat lug-1",
+   "ring",
+   -210,
+   -10,
+   100,
+   20,
+   20,
+   16,
+   "steel",
+   "work"
+  ],
+  [
+   "Weld land-1",
+   "box",
+   -193,
+   -7,
+   100,
+   3,
+   14,
+   16,
+   "steel",
+   "work"
+  ],
+  [
+   "Pin pedestal-1",
+   "box",
+   -215,
+   -15,
+   16,
+   30,
+   30,
+   80,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Round",
+   "z",
+   -205.99,
+   -5.99,
+   96,
+   11.98,
+   11.98,
+   17,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Cup-1-1",
+   "z",
+   -105,
+   -40,
+   116,
+   30,
+   30,
+   30,
+   "rubber",
+   "lift"
+  ],
+  [
+   "Cup-11",
+   "z",
+   -105,
+   10,
+   116,
+   30,
+   30,
+   30,
+   "rubber",
+   "lift"
+  ],
+  [
+   "Fiducial camera-1",
+   "box",
+   -183,
+   -8,
+   126,
+   16,
+   16,
+   20,
+   "bought",
+   "lift"
+  ],
+  [
+   "Seat lug1",
+   "ring",
+   190,
+   -10,
+   100,
+   20,
+   20,
+   16,
+   "steel",
+   "work"
+  ],
+  [
+   "Weld land1",
+   "box",
+   190,
+   -7,
+   100,
+   3,
+   14,
+   16,
+   "steel",
+   "work"
+  ],
+  [
+   "Pin pedestal1",
+   "box",
+   185,
+   -15,
+   16,
+   30,
+   30,
+   80,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Relieved",
+   "box",
+   199.6,
+   -5.98,
+   96,
+   0.8,
+   11.96,
+   17,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Cup1-1",
+   "z",
+   75,
+   -40,
+   116,
+   30,
+   30,
+   30,
+   "rubber",
+   "lift"
+  ],
+  [
+   "Cup11",
+   "z",
+   75,
+   10,
+   116,
+   30,
+   30,
+   30,
+   "rubber",
+   "lift"
+  ],
+  [
+   "Fiducial camera1",
+   "box",
+   167,
+   -8,
+   126,
+   16,
+   16,
+   20,
+   "bought",
+   "lift"
+  ],
+  [
+   "Vacuum reserve",
+   "box",
+   45,
+   -20,
+   156,
+   80,
+   40,
+   32,
+   "bought",
+   "lift"
+  ],
+  [
+   "Load cell0",
+   "box",
+   -174,
+   -58,
+   16,
+   36,
+   36,
+   68,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Gauge pad0",
+   "z",
+   -166,
+   -50,
+   84,
+   20,
+   20,
+   16,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Comparator0",
+   "box",
+   -164,
+   -48,
+   136,
+   16,
+   16,
+   10,
+   "bought",
+   "lift"
+  ],
+  [
+   "Stylus0",
+   "z",
+   -158,
+   -42,
+   126,
+   4,
+   4,
+   10,
+   "steel",
+   "probe"
+  ],
+  [
+   "Load cell1",
+   "box",
+   138,
+   -58,
+   16,
+   36,
+   36,
+   68,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Gauge pad1",
+   "z",
+   146,
+   -50,
+   84,
+   20,
+   20,
+   16,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Comparator1",
+   "box",
+   148,
+   -48,
+   136,
+   16,
+   16,
+   10,
+   "bought",
+   "lift"
+  ],
+  [
+   "Stylus1",
+   "z",
+   154,
+   -42,
+   126,
+   4,
+   4,
+   10,
+   "steel",
+   "probe"
+  ],
+  [
+   "Load cell2",
+   "box",
+   -18,
+   22,
+   16,
+   36,
+   36,
+   68,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Gauge pad2",
+   "z",
+   -10,
+   30,
+   84,
+   20,
+   20,
+   16,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Comparator2",
+   "box",
+   -8,
+   32,
+   136,
+   16,
+   16,
+   10,
+   "bought",
+   "lift"
+  ],
+  [
+   "Stylus2",
+   "z",
+   -2,
+   38,
+   126,
+   4,
+   4,
+   10,
+   "steel",
+   "probe"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Align",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 0,
+    "x_um": 2,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   },
+   {
+    "event": "Withdraw",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reseal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Clear pins",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 1,
+    "x_um": 3,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   },
+   {
+    "event": "Withdraw",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reseal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Clear pins",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 2,
+    "x_um": 4,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   },
+   {
+    "event": "Withdraw",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reseal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Clear pins",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Return",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Support and vent",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Commit once",
+    "state": "PASS",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "parent",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "supply",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "chip": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Align",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 0,
+    "x_um": 2,
+    "z_um": [
+     60,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   }
+  ],
+  "drift": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Align",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 0,
+    "x_um": 42,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   }
+  ],
+  "expired": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "expired",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "reversed": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "reversed",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "offaxis": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "offaxis",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "uncertain": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Align",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 0,
+    "x_um": 2,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 22.561028345356956
+   }
+  ],
+  "unknown": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "unknown",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "overweight": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Align",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 4,
+    "cg_mm": 0.0,
+    "spread_um": 0,
+    "x_um": 2,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   }
+  ],
+  "eccentric": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Align",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 46.800000000000004,
+    "spread_um": 0,
+    "x_um": 2,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   }
+  ],
+  "vacuum": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Inhibit replay, reconcile tray and cup",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Inhibit replay, reconcile tray and cup",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "duplicate",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   }
+  ],
+  "spread": [
+   {
+    "event": "N02 seated P480, reserve return and quarantine",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Extend",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      16
+     ],
+     "probe": [
+      0,
+      -435,
+      16
+     ],
+     "work": [
+      0,
+      -435,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      -217.5,
+      0
+     ],
+     "slide": [
+      0,
+      -435,
+      0
+     ],
+     "lift": [
+      0,
+      -435,
+      60
+     ],
+     "probe": [
+      0,
+      -435,
+      60
+     ],
+     "work": [
+      0,
+      -435,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Align",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 0,
+    "x_um": 2,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   },
+   {
+    "event": "Withdraw",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reseal",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Clear pins",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      60
+     ],
+     "probe": [
+      0,
+      0,
+      60
+     ],
+     "work": [
+      0,
+      0,
+      60
+     ]
+    }
+   },
+   {
+    "event": "Locate",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "probe": [
+      0,
+      0,
+      0
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Vent and clear",
+    "state": "RUN",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      8
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Compare S witness",
+    "state": "HOLD",
+    "move": {
+     "rail": [
+      0,
+      0.0,
+      0
+     ],
+     "slide": [
+      0,
+      0,
+      0
+     ],
+     "lift": [
+      0,
+      0,
+      8
+     ],
+     "probe": [
+      0,
+      0,
+      -10
+     ],
+     "work": [
+      0,
+      0,
+      0
+     ]
+    },
+    "kg": 2.58,
+    "cg_mm": 0.0,
+    "spread_um": 12,
+    "x_um": 14,
+    "z_um": [
+     2,
+     -1,
+     1
+    ],
+    "U_um": 7.0710678118654755
+   }
+  ]
+ },
+ "poses": [
+  [
+   4455,
+   490,
+   820,
+   180
+  ]
+ ],
+ "extra": []
+}

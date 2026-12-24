@@ -1,0 +1,12 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AI8,1,Base peak integrator
+2,AI8,2,Process peak integrator
+2,AI8,3,Service peak integrator
+2,AI8,4,Vacuum gauge and flow meter 1
+2,AI8,5,Vacuum gauge and flow meter 2
+2,AI8,6,Luminance eye
+3,NET8,1,Dry state recorder
+3,NET8,2,Journal RTC

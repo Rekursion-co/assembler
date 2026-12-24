@@ -1,0 +1,106 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,H-Finishing-B001-1,1,Base,811.25,2085.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,811.25,2612.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,886.75,2085.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,886.75,2612.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,962.25,2085.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,962.25,2612.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,1037.75,2085.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,1037.75,2612.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,1113.25,2085.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,1113.25,2612.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,1188.75,2085.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Finishing-B001-1,1,Base,1188.75,2612.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+008,H-Finishing-BR021,14,Radial flexure,1010.0,2138.9,610.9,x,-1,3.4,20.0,clearance,3,counterbore,6.5,12.5,0
+008,H-Finishing-BR022,14,Radial flexure,1010.0,2154.9,611.9,x,-1,3.4,20.0,clearance,3,counterbore,6.5,12.5,0
+008,H-Finishing-E021,13,Quill,1000.0,2134.0,633.0,z,-1,5.0,12,tapped,6,,0,0,9.0
+001,H-Finishing-E012,2,Web-1,845.0,2085.25,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E012,2,Web-1,845.0,2164.0,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E012,2,Web-1,845.0,2242.75,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E012,2,Web-1,845.0,2321.5,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E012,2,Web-1,845.0,2400.25,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E012,2,Web-1,845.0,2479.0,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E012,2,Web-1,845.0,2557.75,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-BR005,2,Web-1,836.0,2083.5,619.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,H-Finishing-BR006,2,Web-1,836.0,2099.5,595.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR007,2,Web-1,836.0,2083.5,595.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR008,2,Web-1,836.0,2310.5,595.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR009,2,Web-1,836.0,2349.5,596.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR010,2,Web-1,836.0,2319.5,619.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,H-Finishing-E013,6,Web1,1155.0,2085.25,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E013,6,Web1,1155.0,2164.0,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E013,6,Web1,1155.0,2242.75,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E013,6,Web1,1155.0,2321.5,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E013,6,Web1,1155.0,2400.25,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E013,6,Web1,1155.0,2479.0,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-E013,6,Web1,1155.0,2557.75,655.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,H-Finishing-BR015,6,Web1,1146.0,2232.0,607.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR016,6,Web1,1146.0,2271.0,607.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR017,6,Web1,1146.0,2253.0,627.0,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,H-Finishing-BR018,6,Web1,1146.0,2514.0,607.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR019,6,Web1,1146.0,2553.0,607.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,H-Finishing-BR020,6,Web1,1146.0,2523.0,627.0,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+011,H-Finishing-E020,18,Camera mount,1024.0,2127.0,669.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+011,H-Finishing-E020,18,Camera mount,1036.0,2141.0,669.0,z,1,3.3,8.0,tapped,4,,0,0,6.0
+011,H-Finishing-E019,18,Camera mount,1018.0,2134.0,673.0,x,1,2.5,8.5,tapped,3,,0,0,7.0
+014,H-Finishing-E019,11,Saddle,982.0,2134.0,673.0,x,1,3.4,36.0,clearance,3,counterbore,6.5,27.0,0
+014,H-Finishing-E018,11,Saddle,990.0,2124.0,669.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+014,H-Finishing-E018,11,Saddle,1010.0,2144.0,669.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+014,H-Finishing-E017,11,Saddle,1000.0,2122.25,669.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+014,H-Finishing-E017,11,Saddle,1000.0,2145.75,669.0,z,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+014,H-Finishing-BR001,11,Saddle,986.0,2116.0,673.0,y,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+014,H-Finishing-BR002,11,Saddle,992.0,2116.0,681.0,y,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+016,H-Finishing-E015,4,Beam-1,827.0,2120.25,695.25,x,1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E015,4,Beam-1,827.0,2120.25,712.75,x,1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E015,4,Beam-1,827.0,2147.75,695.25,x,1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E015,4,Beam-1,827.0,2147.75,712.75,x,1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,833.25,2100.25,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,833.25,2181.5,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,833.25,2262.75,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,833.25,2344.0,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,833.25,2425.25,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,833.25,2506.5,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,833.25,2587.75,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,856.75,2100.25,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,856.75,2181.5,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,856.75,2262.75,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,856.75,2344.0,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,856.75,2425.25,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,856.75,2506.5,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-E014,4,Beam-1,856.75,2587.75,721.0,z,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+016,H-Finishing-BR003,4,Beam-1,851.9,2105.9,721.0,z,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+016,H-Finishing-BR004,4,Beam-1,859.9,2112.9,721.0,z,-1,2.5,6.5,tapped,3,,0.0,0.0,5.5
+017,H-Finishing-E025,8,Beam1,1173.0,2120.25,695.25,x,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+017,H-Finishing-E025,8,Beam1,1173.0,2147.75,712.75,x,-1,5.5,36.0,clearance,5,counterbore,10.0,21.0,0
+017,H-Finishing-BR011,8,Beam1,1137.0,2484.0,697.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+017,H-Finishing-BR012,8,Beam1,1137.0,2494.0,716.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+017,H-Finishing-BR013,8,Beam1,1137.0,2484.0,716.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+017,H-Finishing-BR014,8,Beam1,1137.0,2494.0,697.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+018,H-Finishing-B001-1,B001,Sole plate,811.25,2085.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,811.25,2612.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,886.75,2085.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,886.75,2612.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,962.25,2085.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,962.25,2612.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,1037.75,2085.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,1037.75,2612.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,1113.25,2085.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,1113.25,2612.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,1188.75,2085.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-1,B001,Sole plate,1188.75,2612.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+018,H-Finishing-B001-B002,B001,Sole plate,921.05,1876.45,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+018,H-Finishing-B001-B002,B001,Sole plate,956.55,1911.95,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+018,H-Finishing-B001-B003,B001,Sole plate,921.05,1976.05,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+018,H-Finishing-B001-B003,B001,Sole plate,956.55,2011.55,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+018,H-Finishing-B001-B004,B001,Sole plate,1043.45,1876.45,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+018,H-Finishing-B001-B004,B001,Sole plate,1078.95,1911.95,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+018,H-Finishing-B001-B005,B001,Sole plate,1043.45,1976.05,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+018,H-Finishing-B001-B005,B001,Sole plate,1078.95,2011.55,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+019,H-Finishing-B001-B002,B002,Land 19 Catcher liner,921.05,1876.45,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0
+019,H-Finishing-B001-B002,B002,Land 19 Catcher liner,956.55,1911.95,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0
+020,H-Finishing-B001-B003,B003,Land 19 Catcher liner,921.05,1976.05,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0
+020,H-Finishing-B001-B003,B003,Land 19 Catcher liner,956.55,2011.55,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0
+021,H-Finishing-B001-B004,B004,Land 19 Catcher liner,1043.45,1876.45,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0
+021,H-Finishing-B001-B004,B004,Land 19 Catcher liner,1078.95,1911.95,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0
+022,H-Finishing-B001-B005,B005,Land 19 Catcher liner,1043.45,1976.05,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0
+022,H-Finishing-B001-B005,B005,Land 19 Catcher liner,1078.95,2011.55,566.0,z,-1,5.5,106.0,clearance,5,counterbore,10.0,91.0,0

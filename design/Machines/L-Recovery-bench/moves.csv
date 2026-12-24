@@ -1,0 +1,117 @@
+sequence,step,axis,start,target,seconds
+nominal,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+nominal,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+nominal,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+nominal,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+nominal,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+nominal,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+nominal,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+nominal,11,L-Recovery-bench/Z3,62.0,0.0,0.846
+nominal,12,L-Recovery-bench/Z3,0.0,62.0,0.846
+nominal,13,L-Recovery-bench/X1,0.0,-190.0,1.781
+nominal,14,L-Recovery-bench/Z3,62.0,0.0,0.846
+nominal,15,L-Recovery-bench/Z3,0.0,62.0,0.846
+nominal,16,L-Recovery-bench/X1,-190.0,0.0,1.781
+nominal (way back),17,L-Recovery-bench/Z3,62.0,0.0,0.846
+parent,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+parent,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+parent,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+parent,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+parent,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+parent,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+parent,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+parent (way back),10,L-Recovery-bench/Z3,62.0,0.0,0.846
+supply,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+supply (way back),2,L-Recovery-bench/Z3,62.0,0.0,0.846
+mixed,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+mixed,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+mixed,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+mixed,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+mixed,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+mixed,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+mixed,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+mixed (way back),10,L-Recovery-bench/Z3,62.0,0.0,0.846
+residue,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+residue,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+residue,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+residue,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+residue,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+residue,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+residue,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+residue (way back),10,L-Recovery-bench/Z3,62.0,0.0,0.846
+wear,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+wear,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+wear,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+wear,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+wear,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+wear,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+wear,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+wear (way back),10,L-Recovery-bench/Z3,62.0,0.0,0.846
+reference,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+reference,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+reference,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+reference,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+reference,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+reference,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+reference,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+reference (way back),10,L-Recovery-bench/Z3,62.0,0.0,0.846
+negative,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+negative,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+negative,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+negative,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+negative,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+negative,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+negative,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+negative (way back),10,L-Recovery-bench/Z3,62.0,0.0,0.846
+power,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+power,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+power,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+power,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+power,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+power,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+power,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+power,11,L-Recovery-bench/Z3,62.0,0.0,0.846
+power,12,L-Recovery-bench/Z3,0.0,62.0,0.846
+power,13,L-Recovery-bench/X1,0.0,-190.0,1.781
+power,14,L-Recovery-bench/Z3,62.0,0.0,0.846
+power (way back),15,L-Recovery-bench/Z3,0.0,62.0,0.846
+power (way back),16,L-Recovery-bench/X1,-190.0,0.0,1.781
+power (way back),17,L-Recovery-bench/Z3,62.0,0.0,0.846
+power (way back),18,L-Recovery-bench/Z3,0.0,62.0,0.846
+power (way back),19,L-Recovery-bench/Z3,62.0,0.0,0.846
+power (way back),20,L-Recovery-bench/Z3,0.0,62.0,0.846
+power (way back),21,L-Recovery-bench/Y2,0.0,-485.0,2.366
+power (way back),22,L-Recovery-bench/Z3,62.0,0.0,0.846
+power (way back),23,L-Recovery-bench/Z3,0.0,62.0,0.846
+power (way back),24,L-Recovery-bench/Y2,-485.0,0.0,2.366
+power (way back),25,L-Recovery-bench/Z3,62.0,0.0,0.846
+blocked,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+blocked (way back),2,L-Recovery-bench/Z3,62.0,0.0,0.846
+stale,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+stale (way back),2,L-Recovery-bench/Z3,62.0,0.0,0.846
+seat,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+seat (way back),2,L-Recovery-bench/Z3,62.0,0.0,0.846
+duplicate,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+duplicate (way back),2,L-Recovery-bench/Z3,62.0,0.0,0.846
+balance,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+balance,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+balance,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+balance,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+balance,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+balance,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+balance,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+balance,11,L-Recovery-bench/Z3,62.0,0.0,0.846
+balance,12,L-Recovery-bench/Z3,0.0,62.0,0.846
+balance,13,L-Recovery-bench/X1,0.0,-190.0,1.781
+balance,14,L-Recovery-bench/Z3,62.0,0.0,0.846
+balance,15,L-Recovery-bench/Z3,0.0,62.0,0.846
+balance (way back),16,L-Recovery-bench/Z3,62.0,0.0,0.846
+balance (way back),16,L-Recovery-bench/X1,-190.0,0.0,1.781
+unknown,1,L-Recovery-bench/Z3,0.0,62.0,0.846
+unknown,4,L-Recovery-bench/Y2,0.0,-485.0,2.366
+unknown,5,L-Recovery-bench/Z3,62.0,0.0,0.846
+unknown,6,L-Recovery-bench/Z3,0.0,62.0,0.846
+unknown,7,L-Recovery-bench/Y2,-485.0,0.0,2.366
+unknown,8,L-Recovery-bench/Z3,62.0,0.0,0.846
+unknown,9,L-Recovery-bench/Z3,0.0,62.0,0.846
+unknown (way back),10,L-Recovery-bench/Z3,62.0,0.0,0.846

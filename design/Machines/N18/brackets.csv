@@ -1,0 +1,80 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J448,carriage of Cross wedge-1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 12x16 mm. Leave it overnight"
+2,glue on the bench,J452,carriage of Cross wedge1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 12x16 mm. Leave it overnight"
+3,screw on,J457,nut of Origin wedge-1,4 x M3x12,1.0,from the right (towards -x),"(1236.5, 1376.4, 530.9) (1236.5, 1399.4, 540.9) (1236.5, 1376.4, 540.9) (1236.5, 1399.4, 530.9)",
+4,screw on,J456,J457,3 x M5x16,4.8,from the right (towards -x),"(1285.5, 1372.0, 547.5) (1285.5, 1390.0, 531.5) (1285.5, 1390.0, 547.5)",
+5,screw on,J458,fixed block of Origin wedge-1,2 x M4x16,2.4,from the right (towards -x),"(1236.5, 1377.5, 506.0) (1236.5, 1396.5, 511.0)",
+6,screws of the machine parts,Sole plate,Tunnel floor,,,,,see joints.csv and screws.csv
+7,screws of the machine parts,Sole plate,Lift base-1,,,,,see joints.csv and screws.csv
+8,screws of the machine parts,Sole plate,Lift base1,,,,,see joints.csv and screws.csv
+9,screws of the machine parts,Wall1,Ceiling310,,,,,see joints.csv and screws.csv
+10,screw on,J442,carriage of Lift drive inner,4 x M5x12,4.8,from the back (towards -y),"(1785.5, 2222.85, 703.0) (1815.5, 2222.85, 703.0) (1785.5, 2222.85, 733.0) (1815.5, 2222.85, 733.0)",threads of the bought part
+11,screw on,J442,Door hanger inner,4 x M5x16,4.8,from the back (towards -y),"(1704.5, 2224.0, 801.5) (1763.5, 2224.0, 823.5) (1704.5, 2224.0, 823.5) (1753.5, 2224.0, 801.5)",
+12,screw on,unit of Lift drive inner,J443,"1 x M5x12, 1 x M5x10",4.8,from the back (towards -y),"(1785.5, 2178.35, 693.0) (1815.5, 2178.35, 693.0)",threads of the bought part
+13,screw on,J443,Wall1,"2 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1770.5, 2144.85, 682.5) (1770.5, 2144.85, 721.5) (1770.5, 2164.85, 703.5)",
+14,screw on,unit of Lift drive inner,J444,"1 x M5x12, 1 x M5x10",4.8,from the back (towards -y),"(1785.5, 2178.35, 893.0) (1815.5, 2178.35, 893.0)",threads of the bought part
+15,screw on,J444,Ceiling310,3 x M5x12,4.8,from above,"(1751.0, 2173.85, 796.0) (1766.0, 2144.85, 796.0) (1751.0, 2144.85, 796.0)",
+16,screw on,J445,carriage of Lift drive outer,4 x M5x12,4.8,from the back (towards -y),"(1785.5, 2822.85, 703.0) (1815.5, 2822.85, 703.0) (1785.5, 2822.85, 733.0) (1815.5, 2822.85, 733.0)",threads of the bought part
+17,screw on,J445,Door hanger outer,4 x M5x16,4.8,from the back (towards -y),"(1704.5, 2824.0, 801.5) (1763.5, 2824.0, 823.5) (1704.5, 2824.0, 823.5) (1753.5, 2824.0, 801.5)",
+18,screw on,unit of Lift drive outer,J446,"1 x M5x12, 1 x M5x10",4.8,from the back (towards -y),"(1785.5, 2778.35, 693.0) (1815.5, 2778.35, 693.0)",threads of the bought part
+19,screw on,J446,Wall1,"2 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1770.5, 2744.85, 682.5) (1770.5, 2744.85, 721.5) (1770.5, 2764.85, 703.5)",
+20,screw on,unit of Lift drive outer,J447,"1 x M5x12, 1 x M5x10",4.8,from the back (towards -y),"(1785.5, 2778.35, 893.0) (1815.5, 2778.35, 893.0)",threads of the bought part
+21,screw on,J447,Ceiling520,3 x M5x12,4.8,from above,"(1751.0, 2773.85, 796.0) (1766.0, 2744.85, 796.0) (1751.0, 2744.85, 796.0)",
+22,screw on,J448,N18_F7_a side_motor,4 x M3x12,1.0,from the right (towards -x),"(1274.5, 3177.4, 572.9) (1274.5, 3219.4, 549.9) (1274.5, 3219.4, 572.9) (1274.5, 3189.4, 549.9)",
+23,screw on,nut of Cross wedge-1,Side slide-1 with J449,2 x M5x20,4.8,from the left (towards +x),"(1220.5, 3263.5, 564.5) (1220.5, 3283.5, 567.5)",
+24,screw on,J450,rail of Cross wedge-1,"1 x M5x16, 1 x M5x12",4.8,from the front (towards +y),"(1299.0, 3170.5, 522.5) (1302.0, 3170.5, 551.5)",
+25,screw on,J450,Cross saddle,4 x M5x16,4.8,from above,"(1281.0, 3137.0, 508.0) (1320.0, 3170.0, 508.0) (1281.0, 3170.0, 508.0) (1320.0, 3137.0, 508.0)",
+26,screw on,J451,fixed block of Cross wedge-1,"1 x M5x20, 1 x M5x16",4.8,from the back (towards -y),"(1194.0, 3289.0, 585.5) (1212.0, 3289.0, 589.5)",
+27,screw on,Cross saddle,J451,"2 x M5x16, 2 x M5x20",4.8,from below,"(1196.0, 3283.5, 508.0) (1213.0, 3301.5, 508.0) (1196.0, 3301.5, 508.0) (1213.0, 3283.5, 508.0)",
+28,screw on,J452,N18_F7_b side_motor,4 x M3x12,1.0,from the left (towards +x),"(1646.5, 3171.4, 572.9) (1646.5, 3213.4, 549.9) (1646.5, 3213.4, 572.9) (1646.5, 3183.4, 549.9)",
+29,screw on,nut of Cross wedge1,Side slide1 with J453,2 x M5x20,4.8,from the right (towards -x),"(1700.5, 3263.5, 564.5) (1700.5, 3283.5, 567.5)","finger tight only: torque comes with ""tighten the second rail"" of N18/Z4"
+30,screw on,J454,rail of Cross wedge1,"1 x M5x16, 1 x M5x12",4.8,from the front (towards +y),"(1619.0, 3164.5, 522.5) (1622.0, 3164.5, 551.5)","finger tight only: torque comes with ""tighten the second rail"" of N18/Z4"
+31,screw on,J454,Cross saddle,4 x M5x16,4.8,from above,"(1601.0, 3131.0, 508.0) (1640.0, 3164.0, 508.0) (1601.0, 3164.0, 508.0) (1640.0, 3131.0, 508.0)",
+32,screw on,J455,fixed block of Cross wedge1,2 x M5x20,4.8,from the back (towards -y),"(1708.5, 3289.0, 585.5) (1727.5, 3289.0, 589.5)","finger tight only: torque comes with ""tighten the second rail"" of N18/Z4"
+33,fix the first rail,Cross wedge1,Cross wedge-1,,,,,pair N18/Z4: only Cross wedge-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+34,run the travel,Cross wedge1,Cross wedge-1,,,,,"pair N18/Z4: drives without power, a lift held from below. Cross wedge1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Cross wedge1 finds its own place"
+35,tighten the second rail,Cross wedge1,Cross wedge-1,,,,,"pair N18/Z4: stop the driven part at each screw place of Cross wedge1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+36,shim,Cross wedge1,Cross wedge-1,,,,,"pair N18/Z4: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Cross wedge1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Cross wedge-1"
+37,glue,Cross wedge1,Cross wedge-1,,,,,"pair N18/Z4: last of all: a bead of toughened epoxy along the edges of Cross wedge1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+38,screw on,Cross saddle,J455,"2 x M5x16, 2 x M5x20",4.8,from below,"(1707.5, 3283.5, 508.0) (1724.5, 3301.5, 508.0) (1707.5, 3301.5, 508.0) (1724.5, 3283.5, 508.0)",
+39,screw on,J456,carriage of Origin wedge-1,2 x M3x12,1.0,from the back (towards -y),"(1297.0, 1395.5, 534.0) (1297.0, 1395.5, 550.0)",threads of the bought part
+40,screw on,Origin slide-1,J456,"1 x M5x8, 1 x M5x10",4.8,from the right (towards -x),"(1294.5, 1366.0, 529.5) (1294.5, 1373.0, 554.5)",
+41,screw on,rail of Origin wedge-1,Origin guide-1,2 x M3x12,1.0,from the back (towards -y),"(1303.4, 1377.5, 520.95) (1303.4, 1377.5, 549.95)",
+42,screw on,J458,Lift base-1,2 x M5x12,4.8,from above,"(1270.0, 1365.5, 468.0) (1270.0, 1382.5, 468.0)",
+43,screw on,N18_F7_d lift_arm,carriage of Origin wedge1,4 x M3x12,1.0,from the right (towards -x),"(1644.5, 1376.0, 537.0) (1644.5, 1391.0, 537.0) (1644.5, 1376.0, 547.0) (1644.5, 1391.0, 547.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N18/Z5"
+44,screw on,nut of Origin wedge1,N18_F7_d lift_arm with J459,3 x M3x25,1.0,from the right (towards -x),"(1670.5, 1377.4, 531.9) (1670.5, 1390.4, 531.9) (1670.5, 1380.4, 539.9)","finger tight only: torque comes with ""tighten the second rail"" of N18/Z5"
+45,screw on,rail of Origin wedge1,J460,2 x M4x16,2.4,from above,"(1630.5, 1377.5, 523.55) (1630.5, 1389.5, 523.55)","finger tight only: torque comes with ""tighten the second rail"" of N18/Z5"
+46,screw on,J460,Origin guide1,"3 x M4x12, 1 x M4x16",2.4,from the right (towards -x),"(1620.5, 1355.5, 519.55) (1620.5, 1373.5, 489.55) (1620.5, 1355.5, 489.55) (1620.5, 1368.5, 517.55)",
+47,screw on,J461,fixed block of Origin wedge1,"1 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1684.5, 1397.0, 506.5) (1684.5, 1399.0, 517.5)","finger tight only: torque comes with ""tighten the second rail"" of N18/Z5"
+48,fix the first rail,Origin wedge1,Origin wedge-1,,,,,pair N18/Z5: only Origin wedge-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+49,run the travel,Origin wedge1,Origin wedge-1,,,,,"pair N18/Z5: drives without power, a lift held from below. Origin wedge1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Origin wedge1 finds its own place"
+50,tighten the second rail,Origin wedge1,Origin wedge-1,,,,,"pair N18/Z5: stop the driven part at each screw place of Origin wedge1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+51,shim,Origin wedge1,Origin wedge-1,,,,,"pair N18/Z5: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Origin wedge1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Origin wedge-1"
+52,glue,Origin wedge1,Origin wedge-1,,,,,"pair N18/Z5: last of all: a bead of toughened epoxy along the edges of Origin wedge1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+53,screw on,J460,J461,2 x M4x16,2.4,from the left (towards +x),"(1646.5, 1382.0, 500.0) (1646.5, 1387.0, 511.0)",
+54,screws of the machine parts,Sole plate,Shelf,,,,,see joints.csv and screws.csv
+55,screws of the machine parts,Sole plate,Land 2 Foot,,,,,see joints.csv and screws.csv
+56,screws of the machine parts,Sole plate,Land 27 Cheek11,,,,,see joints.csv and screws.csv
+57,screws of the machine parts,Sole plate,Land 7 Cheek-1-1,,,,,see joints.csv and screws.csv
+58,screws of the machine parts,Sole plate,Land 8 Cheek1-1,,,,,see joints.csv and screws.csv
+59,screws of the machine parts,Sole plate,Land 26 Cheek-11,,,,,see joints.csv and screws.csv
+60,screws of the machine parts,Sole plate,Land 57 Lift drive outer,,,,,see joints.csv and screws.csv
+61,screws of the machine parts,Sole plate,Land 53 Lift drive inner,,,,,see joints.csv and screws.csv
+62,screws of the machine parts,Wall1,Ceiling520,,,,,see joints.csv and screws.csv
+63,screws of the machine parts,Wall-1,Ceiling520,,,,,see joints.csv and screws.csv
+64,screws of the machine parts,Wall1,Ceiling1120,,,,,see joints.csv and screws.csv
+65,screws of the machine parts,Cross saddle,Lift guide1,,,,,see joints.csv and screws.csv
+66,screws of the machine parts,Wall-1,Ceiling1120,,,,,see joints.csv and screws.csv
+67,screws of the machine parts,Wall-1,Ceiling310,,,,,see joints.csv and screws.csv
+68,screws of the machine parts,Tunnel floor,Sill outer,,,,,see joints.csv and screws.csv
+69,screws of the machine parts,Tunnel floor,Sill inner,,,,,see joints.csv and screws.csv
+70,screws of the machine parts,Wall-1,Sill inner,,,,,see joints.csv and screws.csv
+71,screws of the machine parts,Wall1,Sill inner,,,,,see joints.csv and screws.csv
+72,screws of the machine parts,Wall1,Sill outer,,,,,see joints.csv and screws.csv
+73,screws of the machine parts,Wall-1,Sill outer,,,,,see joints.csv and screws.csv
+74,screws of the machine parts,Cross saddle,Lift guide-1,,,,,see joints.csv and screws.csv
+75,screws of the machine parts,Clear beam outer,Wall-1,,,,,see joints.csv and screws.csv
+76,screws of the machine parts,Lift base1,Origin guide1,,,,,see joints.csv and screws.csv
+77,screws of the machine parts,Lift base-1,Origin guide-1,,,,,see joints.csv and screws.csv
+78,screws of the machine parts,Door hanger inner,Door inner,,,,,see joints.csv and screws.csv
+79,screws of the machine parts,Door hanger outer,Door outer,,,,,see joints.csv and screws.csv

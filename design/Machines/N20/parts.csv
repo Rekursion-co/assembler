@@ -1,0 +1,34 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Tray mount-1,9,MAKE,EN AW-6082-T651,10x15x12,0.0049,"clear anodise 10 um, mask bores",mechanical,35.0,1
+002,Tray mount1,19,MAKE,EN AW-6082-T651,10x15x12,0.0049,"clear anodise 10 um, mask bores",mechanical,35.0,1
+003,Rear curb,30 29,MAKE,EN AW-6082-T651,420x52x55,0.1717,"clear anodise 10 um, mask bores",mechanical,57.4,6
+004,Scoop,32,MAKE,POM-C natural,40x29x22,0.036,none,mechanical,35.0,6
+005,Covered drag belt-1,5 6 7 8,BUY,purchased,188x38x39,0.1937,none,axis N20/X1,10.0,0
+006,Covered drag belt1,15 16 17 18,BUY,purchased,188x38x39,0.1937,none,axis N20/X1,10.0,0
+007,Front curb,28,MAKE,EN AW-6082-T651,332x2x46,0.0825,"clear anodise 10 um, mask bores",mechanical,35.0,4
+008,Land 26 Fall1,27 B014,MAKE,EN AW-6082-T651,350x10x64,0.0527,"clear anodise 10 um, mask bores",mechanical,35.0,4
+009,Fall1,26,MAKE,EN AW-6082-T651,350x5x2,0.0095,"clear anodise 10 um, mask bores",mechanical,35.0,2
+010,Fall0,25,MAKE,EN AW-6082-T651,350x5x2,0.0095,"clear anodise 10 um, mask bores",mechanical,35.0,2
+011,Apron bracket-1,10,MAKE,EN AW-6082-T651,8x30x74,0.048,"clear anodise 10 um, mask bores",mechanical,35.0,2
+012,Apron bracket1,20,MAKE,EN AW-6082-T651,8x30x74,0.048,"clear anodise 10 um, mask bores",mechanical,35.0,2
+013,Bridge,24,MAKE,EN AW-6082-T651,350x76x2,0.1436,"clear anodise 10 um, mask bores",mechanical,35.0,8
+014,Belt way-1,1 2,BUY,purchased,16x365x89,0.4811,none,axis N20/Y2,110.0,0
+015,Belt way1,11 12,BUY,purchased,16x365x89,0.4811,none,axis N20/Y2,110.0,0
+016,Centre lip,23,MAKE,NBR 70 Shore A,141x6x11,0.0112,none,mechanical,10.0,0
+017,Wings,22,MAKE,NBR 70 Shore A,350x6x12,0.0302,none,mechanical,10.0,0
+018,Raking light-1,4,BUY,optical unit,16x20x20,0.016,none,light,10.0,0
+019,Raking light1,14,BUY,optical unit,16x20x20,0.016,none,light,10.0,0
+020,Crossbar,21,MAKE,EN AW-6082-T651,524x10x4,0.0566,"clear anodise 10 um, mask bores",mechanical,35.0,4
+021,Lift rod-1 (drawn in Units/),3,UNIT,S275JR,6x6x28,0.0079,,mechanical,35.0,0
+022,Lift rod1 (drawn in Units/),13,UNIT,S275JR,6x6x28,0.0079,,mechanical,35.0,0
+023,Sole plate,B001,MAKE,EN AW-6082-T651,536x618x10,8.9437,"clear anodise 10 um, mask bores",mechanical,110.0,32
+024,Land 5 Covered drag belt-1 (drawn in Units/),B002,UNIT,EN AW-6082-T651,32.64x21x12,0.0222,,mechanical,10.0,0
+025,Land 5 Covered drag belt-1 (drawn in Units/),B003,UNIT,EN AW-6082-T651,32.64x21x12,0.0222,,mechanical,10.0,0
+026,Land 15 Covered drag belt1 (drawn in Units/),B004,UNIT,EN AW-6082-T651,32.64x21x12,0.0222,,mechanical,10.0,0
+027,Land 15 Covered drag belt1 (drawn in Units/),B005,UNIT,EN AW-6082-T651,32.64x21x12,0.0222,,mechanical,10.0,0
+028,Land 28 Front curb,B006,MAKE,EN AW-6082-T651,48x12x12,0.0187,"clear anodise 10 um, mask bores",mechanical,35.0,2
+029,Land 28 Front curb,B007,MAKE,EN AW-6082-T651,48x12x12,0.0187,"clear anodise 10 um, mask bores",mechanical,35.0,2
+030,Land 24 Bridge,B008,MAKE,EN AW-6082-T651,48x48x76,0.4728,"clear anodise 10 um, mask bores",mechanical,110.0,6
+031,Land 24 Bridge,B009,MAKE,EN AW-6082-T651,48x48x76,0.4728,"clear anodise 10 um, mask bores",mechanical,110.0,6
+032,Land 25 Fall0,B015,MAKE,EN AW-6082-T651,50x5x70,0.0473,"clear anodise 10 um, mask bores",mechanical,35.0,4
+033,Suction pipe,A1,MAKE,POM-C natural,44x40x266,0.6648,none,mechanical,35.0,6

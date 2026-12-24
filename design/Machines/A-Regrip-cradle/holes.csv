@@ -1,0 +1,173 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,A-Regrip-cradle-B001-1,1,Bed,796.25,2029.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,796.25,2597.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,877.75,2029.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,877.75,2597.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,959.25,2029.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,959.25,2597.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,1040.75,2029.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,1040.75,2597.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,1122.25,2029.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,1122.25,2597.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,1203.75,2029.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,A-Regrip-cradle-B001-1,1,Bed,1203.75,2597.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+004,A-Regrip-cradle-SL17,28,hook-1 toe,983.0,2088.5,601.0,y,1,2.05,7.5,tapped,2.5,,0,0,5.5
+004,A-Regrip-cradle-SL18,28,hook-1 toe,1017.0,2088.5,601.0,y,1,2.05,7.5,tapped,2.5,,0,0,5.5
+005,A-Regrip-cradle-SL27,38,hook1 toe,983.0,2208.5,601.0,y,-1,2.05,7.5,tapped,2.5,,0,0,5.5
+005,A-Regrip-cradle-SL28,38,hook1 toe,1017.0,2208.5,601.0,y,-1,2.05,7.5,tapped,2.5,,0,0,5.5
+006,A-Regrip-cradle-B006-19,19,Raised seat,983.0,1871.5,604.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0
+006,A-Regrip-cradle-B006-19,19,Raised seat,983.0,1905.5,604.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0
+006,A-Regrip-cradle-B006-19,19,Raised seat,1017.0,1871.5,604.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0
+006,A-Regrip-cradle-B006-19,19,Raised seat,1017.0,1905.5,604.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0
+009,A-Regrip-cradle-E030,22,nest-1-1,954.0,1854.5,624.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+009,A-Regrip-cradle-E037,22,nest-1-1,953.0,1854.5,596.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+010,A-Regrip-cradle-E032,24,nest-11,954.0,1922.5,624.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+010,A-Regrip-cradle-L24-21,24,nest-11,953.0,1922.5,596.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+011,A-Regrip-cradle-E034,32,nest1-1,1046.0,1854.5,624.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+011,A-Regrip-cradle-E039,32,nest1-1,1047.0,1854.5,596.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+012,A-Regrip-cradle-E036,34,nest11,1046.0,1922.5,624.0,z,-1,3.3,6.0,tapped,4,,0,0,4.0
+012,A-Regrip-cradle-L34-31,34,nest11,1047.0,1922.5,596.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+004,A-Regrip-cradle-SL21,29,hook-1 cap,983.0,2088.5,627.0,y,1,2.05,7.5,tapped,2.5,,0,0,5.5
+004,A-Regrip-cradle-SL22,29,hook-1 cap,1017.0,2088.5,627.0,y,1,2.05,7.5,tapped,2.5,,0,0,5.5
+005,A-Regrip-cradle-SL31,39,hook1 cap,983.0,2208.5,627.0,y,-1,2.05,7.5,tapped,2.5,,0,0,5.5
+005,A-Regrip-cradle-SL32,39,hook1 cap,1017.0,2208.5,627.0,y,-1,2.05,7.5,tapped,2.5,,0,0,5.5
+014,A-Regrip-cradle-E030,23,nest-1 lip-1,954.0,1854.5,630.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+015,A-Regrip-cradle-E032,25,nest-1 lip1,954.0,1922.5,630.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+016,A-Regrip-cradle-E034,33,nest1 lip-1,1046.0,1854.5,630.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+017,A-Regrip-cradle-E036,35,nest1 lip1,1046.0,1922.5,630.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+004,A-Regrip-cradle-SL13,27,hook-1,992.5,2083.0,598.0,z,1,3.4,58.0,clearance,3,counterbore,6.2,50.8,0
+004,A-Regrip-cradle-SL14,27,hook-1,1007.5,2083.0,598.0,z,1,3.4,58.0,clearance,3,counterbore,6.2,50.8,0
+004,A-Regrip-cradle-SL15,27,hook-1,983.0,2076.5,601.0,y,1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+004,A-Regrip-cradle-SL16,27,hook-1,1017.0,2076.5,601.0,y,1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+004,A-Regrip-cradle-SL19,27,hook-1,983.0,2076.5,627.0,y,1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+004,A-Regrip-cradle-SL20,27,hook-1,1017.0,2076.5,627.0,y,1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+005,A-Regrip-cradle-SL23,37,hook1,992.5,2214.0,598.0,z,1,3.4,58.0,clearance,3,counterbore,6.2,50.8,0
+005,A-Regrip-cradle-SL24,37,hook1,1007.5,2214.0,598.0,z,1,3.4,58.0,clearance,3,counterbore,6.2,50.8,0
+005,A-Regrip-cradle-SL25,37,hook1,983.0,2220.5,601.0,y,-1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+005,A-Regrip-cradle-SL26,37,hook1,1017.0,2220.5,601.0,y,-1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+005,A-Regrip-cradle-SL29,37,hook1,983.0,2220.5,627.0,y,-1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+005,A-Regrip-cradle-SL30,37,hook1,1017.0,2220.5,627.0,y,-1,2.9,12.0,clearance,2.5,counterbore,5.0,2.8,0
+021,A-Regrip-cradle-E015,14,Lift saddle,1000.0,2233.5,712.25,y,1,4.2,7.5,tapped,5,,0,0,5.0
+021,A-Regrip-cradle-E015,14,Lift saddle,1000.0,2233.5,727.75,y,1,4.2,7.5,tapped,5,,0,0,5.0
+021,A-Regrip-cradle-E014,14,Lift saddle,978.25,2233.5,712.25,y,1,5.5,18.0,clearance,5,counterbore,10.0,5.3,0
+021,A-Regrip-cradle-E014,14,Lift saddle,1021.75,2233.5,727.75,y,1,5.5,18.0,clearance,5,counterbore,10.0,5.3,0
+021,A-Regrip-cradle-BR013,14,Lift saddle,972.0,2237.5,727.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+021,A-Regrip-cradle-BR014,14,Lift saddle,972.0,2247.5,727.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+022,A-Regrip-cradle-E015,15,Index arm,1000.0,2116.5,712.25,y,1,5.5,117.0,clearance,5,counterbore,10.0,102.0,0
+022,A-Regrip-cradle-E015,15,Index arm,1000.0,2116.5,727.75,y,1,5.5,117.0,clearance,5,counterbore,10.0,102.0,0
+022,A-Regrip-cradle-SL01,15,Index arm,983.79,2164.71,734.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,4.0,0
+022,A-Regrip-cradle-SL02,15,Index arm,1016.21,2132.29,734.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,4.0,0
+022,A-Regrip-cradle-OH01,15,Index arm,983.787,2132.287,734.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0.0
+022,A-Regrip-cradle-OH02,15,Index arm,1016.213,2164.713,734.0,z,-1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0.0
+001,A-Regrip-cradle-E005,6,Post160_-260,1166.25,2069.75,810.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,A-Regrip-cradle-E005,6,Post160_-260,1183.75,2087.25,810.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,A-Regrip-cradle-BR004,6,Post160_-260,1160.0,2071.0,742.1,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,A-Regrip-cradle-BR005,6,Post160_-260,1160.0,2089.0,766.1,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,A-Regrip-cradle-BR006,6,Post160_-260,1160.0,2089.0,742.1,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,A-Regrip-cradle-E006,7,Post160_210,1166.25,2539.75,810.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+001,A-Regrip-cradle-E006,7,Post160_210,1183.75,2557.25,810.0,z,-1,4.2,13.5,tapped,5,,0,0,11.0
+026,A-Regrip-cradle-E009,5,Block-190,816.25,2289.75,848.0,z,-1,4.2,9.8,tapped,5,,0,0,7.3
+026,A-Regrip-cradle-E009,5,Block-190,816.25,2357.25,848.0,z,-1,4.2,9.8,tapped,5,,0,0,7.3
+026,A-Regrip-cradle-E009,5,Block-190,833.75,2289.75,848.0,z,-1,4.2,9.8,tapped,5,,0,0,7.3
+026,A-Regrip-cradle-E009,5,Block-190,833.75,2357.25,848.0,z,-1,4.2,9.8,tapped,5,,0,0,7.3
+026,A-Regrip-cradle-SL03,5,Block-190,815.0,2313.5,848.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.2,0
+026,A-Regrip-cradle-SL04,5,Block-190,815.0,2333.5,848.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.2,0
+026,A-Regrip-cradle-SL05,5,Block-190,835.0,2313.5,848.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.2,0
+026,A-Regrip-cradle-SL06,5,Block-190,835.0,2333.5,848.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.2,0
+027,A-Regrip-cradle-E012,9,Block160,1166.25,2289.75,848.0,z,-1,4.2,9.8,tapped,5,,0,0,7.3
+027,A-Regrip-cradle-E012,9,Block160,1183.75,2357.25,848.0,z,-1,4.2,9.8,tapped,5,,0,0,7.3
+027,A-Regrip-cradle-BR001,9,Block160,1164.5,2359.0,848.0,z,-1,5.5,10.0,clearance,5,,0.0,0.0,0
+027,A-Regrip-cradle-BR002,9,Block160,1185.5,2348.0,848.0,z,-1,5.5,10.0,clearance,5,,0.0,0.0,0
+027,A-Regrip-cradle-BR003,9,Block160,1164.5,2348.0,848.0,z,-1,5.5,10.0,clearance,5,,0.0,0.0,0
+028,A-Regrip-cradle-E013,12,Boom,1035.0,2130.5,823.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+028,A-Regrip-cradle-E013,12,Boom,1035.0,2156.5,843.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+028,A-Regrip-cradle-E011,12,Boom,978.25,2257.75,818.0,z,1,4.2,13.5,tapped,5,,0,0,11.0
+028,A-Regrip-cradle-E011,12,Boom,1021.75,2289.25,818.0,z,1,4.2,13.5,tapped,5,,0,0,11.0
+028,A-Regrip-cradle-E010,12,Boom,971.25,2289.75,848.0,z,-1,4.2,13.8,tapped,5,,0,0,11.3
+028,A-Regrip-cradle-E010,12,Boom,971.25,2309.25,848.0,z,-1,4.2,13.8,tapped,5,,0,0,11.3
+028,A-Regrip-cradle-E010,12,Boom,1028.75,2289.75,848.0,z,-1,4.2,13.8,tapped,5,,0,0,11.3
+028,A-Regrip-cradle-E010,12,Boom,1028.75,2309.25,848.0,z,-1,4.2,13.8,tapped,5,,0,0,11.3
+031,A-Regrip-cradle-E012,11,Bridge,1166.25,2289.75,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E012,11,Bridge,1183.75,2357.25,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E010,11,Bridge,971.25,2289.75,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E010,11,Bridge,971.25,2309.25,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E010,11,Bridge,1028.75,2289.75,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E010,11,Bridge,1028.75,2309.25,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E009,11,Bridge,816.25,2289.75,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E009,11,Bridge,816.25,2357.25,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E009,11,Bridge,833.75,2289.75,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+031,A-Regrip-cradle-E009,11,Bridge,833.75,2357.25,862.0,z,-1,5.5,14.0,clearance,5,counterbore,10.0,5.3,0
+032,A-Regrip-cradle-B001-1,B001,Sole plate,796.25,2029.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,796.25,2597.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,877.75,2029.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,877.75,2597.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,959.25,2029.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,959.25,2597.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,1040.75,2029.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,1040.75,2597.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,1122.25,2029.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,1122.25,2597.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,1203.75,2029.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-1,B001,Sole plate,1203.75,2597.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+032,A-Regrip-cradle-B001-B002,B001,Sole plate,904.25,1863.3,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B002,B001,Sole plate,939.75,1863.3,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B003,B001,Sole plate,904.25,1913.7,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B003,B001,Sole plate,939.75,1913.7,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B004,B001,Sole plate,1060.25,1863.3,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B004,B001,Sole plate,1095.75,1863.3,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B005,B001,Sole plate,1060.25,1913.7,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B005,B001,Sole plate,1095.75,1913.7,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B006,B001,Sole plate,984.25,1880.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B006,B001,Sole plate,984.25,1896.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B006,B001,Sole plate,1015.75,1880.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+032,A-Regrip-cradle-B001-B006,B001,Sole plate,1015.75,1896.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+033,A-Regrip-cradle-B002-21,B002,Land 21 Dock screwnest-1,903.0,1854.02,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+033,A-Regrip-cradle-B002-21,B002,Land 21 Dock screwnest-1,941.0,1872.58,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+033,A-Regrip-cradle-B001-B002,B002,Land 21 Dock screwnest-1,904.25,1863.3,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+033,A-Regrip-cradle-B001-B002,B002,Land 21 Dock screwnest-1,939.75,1863.3,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+034,A-Regrip-cradle-B003-21,B003,Land 21 Dock screwnest-1,903.0,1904.42,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+034,A-Regrip-cradle-B003-21,B003,Land 21 Dock screwnest-1,941.0,1922.98,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+034,A-Regrip-cradle-B001-B003,B003,Land 21 Dock screwnest-1,904.25,1913.7,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+034,A-Regrip-cradle-B001-B003,B003,Land 21 Dock screwnest-1,939.75,1913.7,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+035,A-Regrip-cradle-B004-31,B004,Land 31 Dock screwnest1,1059.0,1854.02,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+035,A-Regrip-cradle-B004-31,B004,Land 31 Dock screwnest1,1097.0,1872.58,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+035,A-Regrip-cradle-B001-B004,B004,Land 31 Dock screwnest1,1060.25,1863.3,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+035,A-Regrip-cradle-B001-B004,B004,Land 31 Dock screwnest1,1095.75,1863.3,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+036,A-Regrip-cradle-B005-31,B005,Land 31 Dock screwnest1,1059.0,1904.42,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+036,A-Regrip-cradle-B005-31,B005,Land 31 Dock screwnest1,1097.0,1922.98,576.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+036,A-Regrip-cradle-B001-B005,B005,Land 31 Dock screwnest1,1060.25,1913.7,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+036,A-Regrip-cradle-B001-B005,B005,Land 31 Dock screwnest1,1095.75,1913.7,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+037,A-Regrip-cradle-B006-19,B006,Land 19 Raised seat,983.0,1871.5,576.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,A-Regrip-cradle-B006-19,B006,Land 19 Raised seat,983.0,1905.5,576.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,A-Regrip-cradle-B006-19,B006,Land 19 Raised seat,1017.0,1871.5,576.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,A-Regrip-cradle-B006-19,B006,Land 19 Raised seat,1017.0,1905.5,576.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,A-Regrip-cradle-B001-B006,B006,Land 19 Raised seat,984.25,1880.625,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+037,A-Regrip-cradle-B001-B006,B006,Land 19 Raised seat,984.25,1896.375,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+037,A-Regrip-cradle-B001-B006,B006,Land 19 Raised seat,1015.75,1880.625,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+037,A-Regrip-cradle-B001-B006,B006,Land 19 Raised seat,1015.75,1896.375,576.0,z,-1,5.5,116.0,clearance,5,counterbore,10.0,101.0,0
+021,A-Regrip-cradle-BR007,14g,Lift saddle foot,982.5,2240.0,650.0,y,1,3.4,11.5,clearance,3,counterbore,6.5,2.2,0
+021,A-Regrip-cradle-BR008,14g,Lift saddle foot,997.5,2240.0,650.0,y,1,3.4,11.5,clearance,3,counterbore,6.5,2.2,0
+021,A-Regrip-cradle-BR009,14g,Lift saddle foot,982.5,2240.0,660.0,y,1,3.4,11.5,clearance,3,counterbore,6.5,2.2,0
+021,A-Regrip-cradle-BR010,14g,Lift saddle foot,997.5,2240.0,660.0,y,1,3.4,11.5,clearance,3,counterbore,6.5,2.2,0
+021,A-Regrip-cradle-BR011,14g,Lift saddle foot,982.5,2240.0,700.0,y,1,3.4,11.5,clearance,3,counterbore,6.5,2.2,0
+021,A-Regrip-cradle-BR012,14g,Lift saddle foot,997.5,2240.0,700.0,y,1,3.4,11.5,clearance,3,counterbore,6.5,2.2,0
+038,A-Regrip-cradle-A5-Hook_beam,A1,Hook beam,990.0,2115.0,672.5,x,1,3.3,8.0,tapped,4,,0,0,6.0
+038,A-Regrip-cradle-A5-Hook_beam,A1,Hook beam,990.0,2187.0,672.5,x,1,3.3,8.0,tapped,4,,0,0,6.0
+038,A-Regrip-cradle-A6-Hook_beam,A1,Hook beam,990.0,2128.0,672.5,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+038,A-Regrip-cradle-A6-Hook_beam,A1,Hook beam,990.0,2164.0,672.5,x,1,4.5,20.0,clearance,4,countersunk,8,2.48,0
+038,A-Regrip-cradle-A9-Hook_beam,A1,Hook beam,990.0,2082.5,679.0,x,1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+038,A-Regrip-cradle-A10-Hook_beam,A1,Hook beam,990.0,2214.5,679.0,x,1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+038,A-Regrip-cradle-SL07,A1,Hook beam,1000.0,2079.5,666.0,z,1,2.5,9.0,tapped,3,,0,0,6.6
+038,A-Regrip-cradle-SL08,A1,Hook beam,1000.0,2099.5,666.0,z,1,2.5,9.0,tapped,3,,0,0,6.6
+038,A-Regrip-cradle-SL09,A1,Hook beam,1000.0,2119.5,666.0,z,1,2.5,9.0,tapped,3,,0,0,6.6
+038,A-Regrip-cradle-SL10,A1,Hook beam,1000.0,2179.5,666.0,z,1,2.5,9.0,tapped,3,,0,0,6.6
+038,A-Regrip-cradle-SL11,A1,Hook beam,1000.0,2199.5,666.0,z,1,2.5,9.0,tapped,3,,0,0,6.6
+038,A-Regrip-cradle-SL12,A1,Hook beam,1000.0,2219.5,666.0,z,1,2.5,9.0,tapped,3,,0,0,6.6
+038,A-Regrip-cradle-OH03,A1,Hook beam,1000.0,2140.394,666.0,z,1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0.0
+038,A-Regrip-cradle-OH04,A1,Hook beam,1000.0,2156.606,666.0,z,1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0.0
+042,A-Regrip-cradle-LA7-A5,A7,Hook tab-1,983.0,2080.0,668.0,y,1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+043,A-Regrip-cradle-LA8-A6,A8,Hook tab1,1017.0,2209.0,668.0,y,1,4.2,8.0,tapped,5,,0,0,8.0
+044,A-Regrip-cradle-A9-hook-1_probe,A9,Probe arm-1,1029.0,2082.5,676.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+044,A-Regrip-cradle-A9-Hook_beam,A9,Probe arm-1,1010.0,2082.5,679.0,x,1,2.05,5.75,tapped,2.5,,0,0,4.5
+045,A-Regrip-cradle-A10-hook1_probe,A10,Probe arm1,1029.0,2214.5,676.0,z,1,3.3,6.0,tapped,4,,0,0,6.0
+045,A-Regrip-cradle-A10-Hook_beam,A10,Probe arm1,1010.0,2214.5,679.0,x,1,2.05,5.75,tapped,2.5,,0,0,4.5

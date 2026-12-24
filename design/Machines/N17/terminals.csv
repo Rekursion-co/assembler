@@ -1,0 +1,29 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,RL8,1,N17/Z2 Outer leaf winch up
+2,RL8,2,N17/Z2 Outer leaf winch down
+2,RL8,3,N17/Z2 Outer leaf winch brake
+2,RL8,4,N17/Z3 Inner leaf winch up
+2,RL8,5,N17/Z3 Inner leaf winch down
+2,RL8,6,N17/Z3 Inner leaf winch brake
+2,RL8,7,Vacuum pump
+2,RL8,8,Vacuum pump 2
+2,RL8,9,N17/Z2 Outer leaf winch at top
+2,RL8,10,N17/Z2 Outer leaf winch at bottom
+2,RL8,11,N17/Z3 Inner leaf winch at top
+2,RL8,12,N17/Z3 Inner leaf winch at bottom
+2,RL8,13,Beam -120
+2,RL8,14,Beam 106
+2,RL8,15,Vacuum pump
+2,RL8,16,Vacuum pump 2
+3,AO8,1,N17/Z4a Guided lift setpoint
+3,AO8,2,N17/Z4b Guided lift setpoint
+4,AI8,1,N17/Z4a Guided lift position
+4,AI8,2,N17/Z4b Guided lift position
+4,AI8,3,Vacuum level
+5,LC3,1,Scale
+6,DIO8,1,Vacuum valve
+6,DIO8,9,Seal reader
+6,DIO8,10,Vacuum valve

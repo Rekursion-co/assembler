@@ -1,0 +1,9 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,S-Reference-witness/X1 Linear motor track,2,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-27.2,motor cable,2,,5.0,48,2.5,
+W002,Vibration pickup,26,"transmitter, 4 to 20 mA",AI8,2,1,shielded signal,4,0.25,0.72,24,0.05,0.02
+W003,Readhead,10,"magnetic read head, TTL pulses",ENC2,3,1,shielded signal,8,0.25,0.75,24,0.1,0.05
+W004,Balance-100,13,"transmitter, 4 to 20 mA",AI8,2,2,shielded signal,4,0.25,0.96,24,0.05,0.03
+W005,Balance100,14,"transmitter, 4 to 20 mA",AI8,2,3,shielded signal,4,0.25,0.94,24,0.05,0.03
+W006,Balance0,15,"transmitter, 4 to 20 mA",AI8,2,4,shielded signal,4,0.25,0.76,24,0.05,0.02
+W007,Climate recorder,25,probe on an RS485 port,BUS,1,2,signal,4,0.25,0.95,24,0.05,0.03
+W008,Optical comparator,23,"transmitter, 4 to 20 mA",AI8,2,5,shielded signal,4,0.25,0.94,24,0.05,0.03

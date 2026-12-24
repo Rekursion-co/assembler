@@ -1,0 +1,9 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,L-Lot-gate/Y1 Servo linear guide,10,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-16.2,motor cable,2,,10.0,48,2.5,
+W002,Strain bridge -112 -520,19,"load cell, full bridge, six wires",LC3,2,1,shielded signal,6,0.25,1.07,24,0.02,0.01
+W003,Strain bridge -112 -390,20,"load cell, full bridge, six wires",LC3,2,2,shielded signal,6,0.25,0.92,24,0.02,0.01
+W004,Strain bridge 111 -520,21,"load cell, full bridge, six wires",LC3,2,3,shielded signal,6,0.25,1.08,24,0.02,0.01
+W005,Strain bridge 111 -390,22,"load cell, full bridge, six wires",LC3,2,4,shielded signal,6,0.25,0.93,24,0.02,0.01
+W006,Receipt controller,18,"small computer, 24 V and Ethernet",NET8,3,1,Ethernet and signal,4,0.25,0.76,24,0.8,0.4
+W007,Light,16,strobe or lamp,DIO8,4,9,signal,2,0.25,0.82,24,0.4,0.21
+W008,Reader,14,"camera on its USB or ribbon cable, with its own small lamp",DIO8,4,10,signal,2,0.25,0.82,24,0.1,0.05

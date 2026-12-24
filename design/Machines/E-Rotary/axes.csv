@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+E-Rotary,E-Rotary/Y1,y,reach,servo,feed motor,1,205.0,mm,7.54,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.036,9.9,6.7,1.0,2.6,0.08,0.1,17.3,none,
+E-Rotary,E-Rotary/Z2,z,shoe,servo,"braked Z guide-40, braked Z guide16",1,18.0,mm,0.81,0,,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2221,0.011,0.027,20.1,9.4,1.1,0.1,0.04,0.1,14.1,brake,ganged pair
+E-Rotary,E-Rotary/R3,r,shoe,servo,encoder servo,1,360.0,deg,0.01,0.04,Nm at the driven shaft,CS-42P,direct,4-axis EtherCAT step drive,46,0.04,0.066,3.3,2.4,32.8,2854.1,0.25,0.4,0.3,none,

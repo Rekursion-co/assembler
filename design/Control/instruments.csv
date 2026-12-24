@@ -1,0 +1,12 @@
+machine,part,quantity,why
+C-Passive-scanner,"resistor 220 ohm 1 W 1 %",1,source rail
+C-Passive-scanner,"resistor 10 ohm 1 W 1 %",2,return rail and reference
+C-Passive-scanner,"resistor 10 k 1 %",1,source rail to 0 V
+C-Passive-scanner,"resistor 1 k 0.1 %",1,reference
+C-Passive-scanner,"resistor 20 k 0.1 %",1,reference
+C-Passive-scanner,"24 to 5 V converter 5 W",1,supply of the test circuit
+E-Distribution,"resistor 220 ohm 1 W 1 %",1,source rail
+E-Distribution,"resistor 10 ohm 1 W 1 %",1,return rail
+E-Distribution,"resistor 10 k 1 %",1,source rail to 0 V
+E-Distribution,"24 to 5 V converter 5 W",1,supply of the test circuit
+E-Harness,"resistor 10 milliohm 1 % four-wire",1,bench test of the loop

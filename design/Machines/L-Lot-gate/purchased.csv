@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,Strain bridge -112 -520,bridge,"load cell, full bridge, six wires",1x18x22,10.0,1-VY41-3/350,HBK,,inside the space,Bonded to the machined beam
+003,Strain bridge -112 -390,bridge,"load cell, full bridge, six wires",1x18x22,10.0,1-VY41-3/350,HBK,,inside the space,Bonded to the machined beam
+004,Strain bridge 111 -520,bridge,"load cell, full bridge, six wires",1x18x22,10.0,1-VY41-3/350,HBK,,inside the space,Bonded to the machined beam
+005,Strain bridge 111 -390,bridge,"load cell, full bridge, six wires",1x18x22,10.0,1-VY41-3/350,HBK,,inside the space,Bonded to the machined beam
+006,Receipt controller,computer,"small computer, 24 V and Ethernet",64x140x65,110.0,SC1176,Raspberry Pi,,inside the space,"A small computer with network card and memory card, on a plate with its 24 V converter"
+009,Lens,mechanical,no wiring,20x20x5,10.0,PART OF ANOTHER ITEM,,,part of another item,The lens belongs to the camera chosen for this machine
+010,Light,light,strobe or lamp,5x30x5,10.0,PART OF ANOTHER ITEM,,,part of another item,The lamp comes with the camera chosen for the reader
+013,Servo linear guide,axis L-Lot-gate/Y1,"CS-42, ball screw 5 mm lead",70x370x30,122.8,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+014,Reader,camera_lamp,"camera on its USB or ribbon cable, with its own small lamp",28x30x24,10.0,IMX335-USB,Waveshare,made here LED-BAR-28 + Edmund Optics 54015,"beside the item, looks from 28 mm through a mirror","Reads a printed code with the same camera as everywhere, and one small lamp. Looks at 880 1904 540 1120 2104 700; slotted holes give 8 mm of adjustment. Mirror at 950.0 2181.0 712.0"

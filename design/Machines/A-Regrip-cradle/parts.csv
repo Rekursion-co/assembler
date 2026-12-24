@@ -1,0 +1,48 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1 2 3 6 7,MAKE,EN AW-6082-T651,420x580x350,9.882,"clear anodise 10 um, mask bores",mechanical,557.4,19
+002,Dock screwnest-1,21,BUY,purchased,72x84x20,0.121,none,axis A-Regrip-cradle/X3,122.6,0
+003,Dock screwnest1,31,BUY,purchased,72x84x20,0.121,none,axis A-Regrip-cradle/X3,120.4,0
+004,hook-1,28 29 27,MAKE,S275JR,48x22x58,0.3075,zinc phosphate and oil,mechanical,98.6,10
+005,hook1,38 39 37,MAKE,S275JR,48x22x58,0.3075,zinc phosphate and oil,mechanical,98.6,10
+006,Raised seat,19,MAKE,POM-C natural,44x44x28,0.0764,none,mechanical,180.4,4
+007,nest-1 sense,26,BUY,purchased,12x24x8,0.0023,none,switch,98.6,0
+008,nest1 sense,36,BUY,purchased,12x24x8,0.0023,none,switch,98.6,0
+009,nest-1-1,22,MAKE,S275JR,12x10x28,0.0264,zinc phosphate and oil,mechanical,111.1,2
+010,nest-11,24,MAKE,S275JR,12x10x28,0.0264,zinc phosphate and oil,mechanical,98.6,2
+011,nest1-1,32,MAKE,S275JR,12x10x28,0.0264,zinc phosphate and oil,mechanical,114.0,2
+012,nest11,34,MAKE,S275JR,12x10x28,0.0264,zinc phosphate and oil,mechanical,98.6,2
+013,Keyed square pallet,20,MAKE,POM-C natural,80x80x20,0.1805,none,loose tool or test piece,0,0
+014,nest-1 lip-1,23,MAKE,S275JR,22x10x6,0.0104,zinc phosphate and oil,mechanical,98.6,1
+015,nest-1 lip1,25,MAKE,S275JR,22x10x6,0.0104,zinc phosphate and oil,mechanical,98.6,1
+016,nest1 lip-1,33,MAKE,S275JR,22x10x6,0.0104,zinc phosphate and oil,mechanical,98.6,1
+017,nest1 lip1,35,MAKE,S275JR,22x10x6,0.0104,zinc phosphate and oil,mechanical,98.6,1
+018,hook-1 probe,30,BUY,purchased,10x10x20,0.002,none,switch,10.0,0
+019,hook1 probe,40,BUY,purchased,10x10x20,0.002,none,switch,10.0,0
+020,Quarter stop rotary drive,16,BUY,purchased,60x60x24,1.0,none,axis A-Regrip-cradle/R7,440.9,0
+021,Lift saddle,14 14g,MAKE,S275JR,56x18x94,0.3586,zinc phosphate and oil,mechanical,412.7,12
+022,Index arm,15,MAKE,EN AW-6082-T651,56x117x28,0.4953,"clear anodise 10 um, mask bores",mechanical,440.9,6
+023,Z braked screw,13,BUY,purchased,56x44x156,0.3844,none,axis A-Regrip-cradle/Z6,437.1,0
+024,Runner-190,4,BUY,purchased,30x580x28,0.4872,none,mechanical,589.3,0
+025,Runner160,8,BUY,purchased,30x580x28,0.4872,none,mechanical,369.8,0
+026,Block-190,5,MAKE,S275JR,30x80x10,0.1884,zinc phosphate and oil,mechanical,597.9,8
+027,Block160,9,MAKE,S275JR,30x80x10,0.1884,zinc phosphate and oil,mechanical,372.9,5
+028,Boom,12,MAKE,EN AW-6082-T651,70x195x30,1.1057,"clear anodise 10 um, mask bores",mechanical,614.8,8
+029,Profile camera,41,BUY,purchased,32x36x30,0.0346,none,camera,10.0,0
+030,Y belt servo,10,BUY,purchased,30x30x48,0.0432,none,axis A-Regrip-cradle/Y4,98.6,0
+031,Bridge,11,MAKE,EN AW-6082-T651,380x80x14,1.1491,"clear anodise 10 um, mask bores",mechanical,614.8,10
+032,Sole plate,B001,MAKE,EN AW-6082-T651,432x799x10,9.3195,"clear anodise 10 um, mask bores",mechanical,552.2,24
+033,Land 21 Dock screwnest-1,B002,MAKE,EN AW-6082-T651,48x28.56x116,0.4294,"clear anodise 10 um, mask bores",mechanical,377.9,4
+034,Land 21 Dock screwnest-1,B003,MAKE,EN AW-6082-T651,48x28.56x116,0.4294,"clear anodise 10 um, mask bores",mechanical,370.1,4
+035,Land 31 Dock screwnest1,B004,MAKE,EN AW-6082-T651,48x28.56x116,0.4294,"clear anodise 10 um, mask bores",mechanical,393.4,4
+036,Land 31 Dock screwnest1,B005,MAKE,EN AW-6082-T651,48x28.56x116,0.4294,"clear anodise 10 um, mask bores",mechanical,386.5,4
+037,Land 19 Raised seat,B006,MAKE,EN AW-6082-T651,44x44x116,0.6064,"clear anodise 10 um, mask bores",mechanical,454.8,8
+038,Hook beam,A1,MAKE,EN AW-6082-T651,20x152x16,0.1313,"clear anodise 10 um, mask bores",mechanical,98.6,14
+039,Hook rail,A2 A3 A4,BUY,profile rail,20x152x10,0.0388,none,mechanical,98.6,0
+040,Hook actuator-1,A5,BUY,micro linear actuator,15x82x18,0.0664,none,axis A-Regrip-cradle/X1,98.6,0
+041,Hook actuator1,A6,BUY,micro linear actuator,15x82x18,0.0664,none,axis A-Regrip-cradle/X2,98.6,0
+042,Hook tab-1,A7,MAKE,EN AW-6082-T651,14x8x19,0.0057,"clear anodise 10 um, mask bores",mechanical,98.6,1
+043,Hook tab1,A8,MAKE,EN AW-6082-T651,14x8x19,0.0057,"clear anodise 10 um, mask bores",mechanical,98.6,1
+044,Probe arm-1,A9,MAKE,EN AW-6082-T651,24x10x6,0.0039,"clear anodise 10 um, mask bores",mechanical,10.0,2
+045,Probe arm1,A10,MAKE,EN AW-6082-T651,24x10x6,0.0039,"clear anodise 10 um, mask bores",mechanical,10.0,2
+S01,Spacer A-Regrip-cradle-LA7-A5,,MAKE,aluminium,14x14x22,0,none,spacer,,match drill
+S02,Spacer A-Regrip-cradle-LA8-A6,,MAKE,aluminium,14x14x22,0,none,spacer,,match drill

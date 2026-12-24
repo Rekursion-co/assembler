@@ -1,0 +1,34 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,tool plate,1 4 7 2 5,MAKE,EN AW-6082-T651,350x440x228,6.2451,"clear anodise 10 um, mask bores",mechanical,324.9,37
+002,PET journal-100,11,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,loose tool or test piece,35.0,1
+003,PET journal80,12,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,loose tool or test piece,35.0,1
+004,drive journal-100,17,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,mechanical,35.0,0
+005,drive journal80 (drawn in Units/),18,UNIT,"C45 ground, h6",20x12x12,0.0178,,mechanical,35.0,0
+006,table stem,8,MAKE,POM-C natural,100x160x102,2.3011,none,mechanical,324.9,12
+007,vacuum platen,9,MAKE,EN AW-6082-T651,190x210x10,1.0773,"clear anodise 10 um, mask bores",mechanical,295.2,7
+008,PET,10,MAKE,POM-C natural,160x70x70,0.8682,none,loose tool or test piece,38.3,2
+009,drive,16,MAKE,NBR 70 Shore A,160x40x40,0.2413,none,mechanical,10.0,0
+010,liner,23,MAKE,POM-C natural,160x275x0.25,0.0155,none,loose tool or test piece,74.9,0
+011,strip,24,MAKE,EN AW-6082-T651,160x205x0.05,0.0044,"clear anodise 10 um, mask bores",loose tool or test piece,74.9,0
+012,servo reducer,22,BUY,purchased,50x44x44,0.9,none,axis C-Dry-pattern-bench/R4,110.0,0
+013,scribe-72,30,MAKE,scoring blade,0.2x0.2x7,0.0,zinc phosphate and oil,mechanical,35.0,0
+014,scribe-67,31,MAKE,scoring blade,0.2x0.2x7,0.0,zinc phosphate and oil,mechanical,35.0,0
+015,datum beam,25,MAKE,S275JR,200x16x12,0.3014,zinc phosphate and oil,mechanical,10.0,0
+016,telecentric,33,BUY,optical unit,18x18x10,0.0064,none,camera,10.0,0
+017,preload journal-100,20,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,mechanical,35.0,0
+018,preload journal80,21,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,mechanical,35.0,0
+019,web encoder,34,BUY,purchased,10x18x140,0.0252,none,analog,10.0,0
+020,edge reader,35,BUY,optical unit,20x18x16,0.0144,none,camera,10.0,0
+021,blade cartridge,29,MAKE,S275JR,20x20x19,0.0597,zinc phosphate and oil,mechanical,35.0,1
+022,foil journal-100,14,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,loose tool or test piece,35.0,1
+023,foil journal80,15,MAKE,"C45 ground, h6",20x12x12,0.0178,zinc phosphate and oil,loose tool or test piece,35.0,1
+024,clamp slide-110,3,BUY,purchased,10x18x150,0.027,none,axis C-Dry-pattern-bench/Z2,10.0,0
+025,clamp slide100,6,BUY,purchased,10x18x150,0.027,none,axis C-Dry-pattern-bench/Z2,10.0,0
+026,preload,19,MAKE,NBR 70 Shore A,160x40x40,0.2413,none,mechanical,10.0,0
+027,foil,13,MAKE,EN AW-6082-T651,160x60x60,1.2215,"clear anodise 10 um, mask bores",loose tool or test piece,43.1,2
+028,depth servo,28,BUY,purchased,30x26x36,0.0281,none,axis C-Dry-pattern-bench/Z3,35.0,0
+029,vision,32,BUY,purchased,24x22x41,0.0216,none,camera,10.0,0
+030,X saddle,27,MAKE,S275JR,68x50x13,0.347,zinc phosphate and oil,mechanical,110.0,10
+031,linear stage,26,BUY,purchased,200x50x28,0.28,none,axis C-Dry-pattern-bench/X1,110.0,0
+032,Sole plate,B001,MAKE,EN AW-6082-T651,362x452x10,4.4178,"clear anodise 10 um, mask bores",mechanical,286.1,10
+033,Reader standoff,B002,MAKE,EN AW-6082-T651,7x18x16,0.0054,"clear anodise 10 um, mask bores",mechanical,10.0,3

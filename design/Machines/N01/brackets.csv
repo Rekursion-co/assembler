@@ -1,0 +1,67 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,J255,carriage of jaw drive-1,4 x M3x12,1.0,from above,"(748.0, 2405.0, 681.0) (748.0, 2420.0, 681.0) (764.0, 2405.0, 681.0) (764.0, 2420.0, 681.0)",threads of the bought part
+2,screw on,J258,rail of jaw drive-1,2 x M4x12,2.4,from the back (towards -y),"(835.97, 2422.5, 667.0) (893.97, 2422.5, 667.0)",
+3,screw on,J258,crosshead,4 x M4x12,2.4,from above,"(845.97, 2435.5, 642.0) (885.97, 2448.5, 642.0) (845.97, 2448.5, 642.0) (885.97, 2435.5, 642.0)",
+4,screw on,J261,carriage of jaw drive1,4 x M3x12,1.0,from above,"(1231.0, 2405.0, 681.0) (1231.0, 2420.0, 681.0) (1247.0, 2405.0, 681.0) (1247.0, 2420.0, 681.0)",threads of the bought part
+5,screw on,J269,rail of linear motor-1,"1 x M5x16, 1 x M5x12",4.8,from below,"(904.0, 2437.0, 681.0) (914.0, 2472.0, 681.0)",
+6,screws of the machine parts,Jaw arm-1,Jaw arm foot-1,,,,,see joints.csv and screws.csv
+7,screw on,J255,Jaw arm-1,2 x M3x10,1.0,from the right (towards -x),"(758.0, 2391.4, 694.9) (758.0, 2391.4, 704.9)",
+8,screw on,J256,nut of jaw drive-1,"1 x M5x16, 1 x M5x20",4.8,from the back (towards -y),"(770.5, 2342.5, 750.0) (772.5, 2342.5, 769.0)",
+9,screw on,J256,Jaw arm-1,"1 x M5x20, 1 x M5x16",4.8,from above,"(750.5, 2349.0, 742.0) (753.5, 2376.0, 742.0)",
+10,screw on,guided catch-1,rail of jaw drive-1,2 x M4x16,2.4,from the left (towards +x),"(730.0, 2406.5, 667.0) (730.0, 2418.5, 667.0)",
+11,screw on,J259,fixed block of jaw drive-1,2 x M4x16,2.4,from the front (towards +y),"(920.0, 2311.5, 749.5) (921.0, 2311.5, 761.5)",
+12,screw on,J259,crosshead,2 x M4x12,2.4,from above,"(874.0, 2296.5, 642.0) (909.0, 2303.5, 642.0)",
+13,screw on,J260,free block of jaw drive-1,"1 x M5x16, 1 x M5x20",4.8,from the front (towards +y),"(752.5, 2311.5, 750.0) (753.5, 2311.5, 769.0)",
+14,screw on,J260,guided catch-1,4 x M3x12,1.0,from the right (towards -x),"(730.0, 2309.4, 739.4) (730.0, 2318.4, 779.4) (730.0, 2309.4, 779.4) (730.0, 2318.4, 739.4)",
+15,screw on,J261,Jaw arm1,2 x M3x10,1.0,from the left (towards +x),"(1242.0, 2391.4, 677.9) (1242.0, 2391.4, 701.9)",
+16,screw on,nut of jaw drive1,Jaw arm1 with J262,2 x M4x16,2.4,from above,"(1246.0, 2370.5, 742.0) (1247.0, 2381.5, 742.0)",
+17,screw on,J263,rail of jaw drive1,2 x M4x12,2.4,from the back (towards -y),"(1101.03, 2422.5, 667.0) (1159.03, 2422.5, 667.0)",
+18,screw on,J263,crosshead,4 x M4x12,2.4,from above,"(1109.03, 2435.5, 642.0) (1149.03, 2448.5, 642.0) (1109.03, 2448.5, 642.0) (1149.03, 2435.5, 642.0)",
+19,screw on,J264,rail of jaw drive1,"1 x M4x12, 1 x M4x16",2.4,from the back (towards -y),"(1226.97, 2422.5, 667.0) (1259.97, 2422.5, 667.0)",
+20,screw on,J264,guided catch1,4 x M4x12,2.4,from the left (towards +x),"(1270.0, 2426.5, 647.0) (1270.0, 2442.5, 685.0) (1270.0, 2426.5, 685.0) (1270.0, 2442.5, 647.0)",
+21,screw on,J265,fixed block of jaw drive1,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from the front (towards +y),"(1094.5, 2355.5, 772.5) (1105.5, 2355.5, 772.5)",
+22,screw on,J265,crosshead,2 x M4x12,2.4,from above,"(1098.0, 2303.5, 642.0) (1126.0, 2296.5, 642.0)",
+23,screw on,J266,free block of jaw drive1,2 x M3x12,1.0,from the back (towards -y),"(1265.9, 2386.5, 750.9) (1265.9, 2386.5, 775.9)",
+24,screw on,J266,guided catch1,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1270.0, 2416.0, 744.0) (1270.0, 2418.0, 783.0) (1270.0, 2393.0, 769.0)",
+25,screw on,J267,carriage of linear motor-1,2 x M3x12,1.0,from above,"(917.0, 2364.5, 699.0) (917.0, 2380.5, 699.0)",threads of the bought part
+26,screw on,J268,nut of linear motor-1,2 x M4x16,2.4,from above,"(929.0, 2271.5, 682.0) (944.0, 2274.5, 682.0)",
+27,screw on,J269,J258,2 x M3x12,1.0,from the back (towards -y),"(889.4, 2430.5, 656.9) (894.4, 2430.5, 676.9)",
+28,screw on,J270,rail of linear motor-1,2 x M4x16,2.4,from the left (towards +x),"(899.5, 2486.13, 685.0) (899.5, 2570.13, 685.0)",
+29,screw on,J271,fixed block of linear motor-1,"1 x M5x20, 1 x M5x16",4.8,from below,"(924.0, 2250.0, 651.0) (940.0, 2254.0, 651.0)",
+30,screw on,J271,J259,2 x M3x12,1.0,from below,"(906.9, 2262.4, 642.0) (911.9, 2272.4, 642.0)",
+31,screw on,J272,free block of linear motor-1,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(919.5, 2592.0, 656.5) (919.5, 2593.0, 674.5)",
+32,screw on,J273,carriage of linear motor1,4 x M3x12,1.0,from above,"(1044.5, 2454.5, 680.0) (1059.5, 2454.5, 680.0) (1044.5, 2464.5, 680.0) (1059.5, 2464.5, 680.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+33,screw on,J274,nut of linear motor1,"1 x M5x20, 1 x M5x12",4.8,from above,"(1066.5, 2267.0, 682.0) (1086.5, 2274.0, 682.0)","finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+34,screw on,J274,J273,2 x M3x12,1.0,from below,"(1051.9, 2279.15, 709.5) (1055.9, 2286.15, 709.5)",
+35,screw on,J275,fixed block of linear motor1,"1 x M5x20, 1 x M5x16",4.8,from below,"(1066.5, 2250.0, 651.0) (1078.5, 2254.0, 651.0)","finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+36,screw on,J276,free block of linear motor1,2 x M5x20,4.8,from below,"(1067.5, 2592.0, 651.0) (1087.5, 2593.0, 651.0)","finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+37,screw on,J277,rail of linear motor1,4 x M4x12,2.4,from below,"(1046.0, 2479.43, 662.0) (1057.0, 2539.43, 662.0) (1046.0, 2539.43, 662.0) (1057.0, 2479.43, 662.0)","finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+38,screw on,J277,J276,2 x M5x20,4.8,from the left (towards +x),"(1061.5, 2498.93, 639.5) (1061.5, 2519.93, 646.5)",
+39,screw on,J278,rail of linear motor1,4 x M4x16,2.4,from below,"(1049.0, 2605.57, 662.0) (1058.0, 2653.57, 662.0) (1049.0, 2653.57, 662.0) (1058.0, 2605.57, 662.0)","finger tight only: torque comes with ""tighten the second rail"" of N01/Y5"
+40,fix the first rail,linear motor1,linear motor-1,,,,,pair N01/Y5: only linear motor-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+41,run the travel,linear motor1,linear motor-1,,,,,"pair N01/Y5: drives without power, a lift held from below. linear motor1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. linear motor1 finds its own place"
+42,tighten the second rail,linear motor1,linear motor-1,,,,,"pair N01/Y5: stop the driven part at each screw place of linear motor1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+43,shim,linear motor1,linear motor-1,,,,,"pair N01/Y5: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under linear motor1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of linear motor-1"
+44,glue,linear motor1,linear motor-1,,,,,"pair N01/Y5: last of all: a bead of toughened epoxy along the edges of linear motor1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+45,screw on,J278,J276,2 x M3x12,1.0,from the back (towards -y),"(1066.4, 2600.5, 641.9) (1072.4, 2600.5, 647.9)",
+46,screws of the machine parts,truck body 1,mast-1,,,,,see joints.csv and screws.csv
+47,screws of the machine parts,truck body 2,mast1,,,,,see joints.csv and screws.csv
+48,screws of the machine parts,Stop lug,truck body 1,,,,,see joints.csv and screws.csv
+49,screws of the machine parts,Head beam body 3,mast-1,,,,,see joints.csv and screws.csv
+50,screws of the machine parts,Head beam body 2 body 3,mast1,,,,,see joints.csv and screws.csv
+51,screws of the machine parts,Head beam body 2 body 1,Gearbox pad,,,,,see joints.csv and screws.csv
+52,screws of the machine parts,Head beam body 1,Bearing cheek-1 outer,,,,,see joints.csv and screws.csv
+53,screws of the machine parts,Head beam body 2 body 1,Bearing cheek-1 inner,,,,,see joints.csv and screws.csv
+54,screws of the machine parts,Idler cheek-1 outer,truck body 1,,,,,see joints.csv and screws.csv
+55,screws of the machine parts,Idler cheek-1 inner,truck body 1,,,,,see joints.csv and screws.csv
+56,screws of the machine parts,Clamp packer-1,crosshead,,,,,see joints.csv and screws.csv
+57,screws of the machine parts,Clamp packer-1,Belt clamp-1,,,,,see joints.csv and screws.csv
+58,screws of the machine parts,Head beam body 2 body 2,Bearing cheek1 outer,,,,,see joints.csv and screws.csv
+59,screws of the machine parts,Head beam body 2 body 1,Bearing cheek1 inner,,,,,see joints.csv and screws.csv
+60,screws of the machine parts,Idler cheek1 outer,truck body 2,,,,,see joints.csv and screws.csv
+61,screws of the machine parts,Idler cheek1 inner,truck body 2,,,,,see joints.csv and screws.csv
+62,screws of the machine parts,Clamp packer1,crosshead,,,,,see joints.csv and screws.csv
+63,screws of the machine parts,Clamp packer1,Belt clamp1,,,,,see joints.csv and screws.csv
+64,screws of the machine parts,Jaw arm1,Jaw arm foot1,,,,,see joints.csv and screws.csv
+65,screws of the machine parts,crosshead,guided catch-1,,,,,see joints.csv and screws.csv
+66,screws of the machine parts,crosshead,guided catch1,,,,,see joints.csv and screws.csv

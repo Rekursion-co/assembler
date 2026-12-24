@@ -1,0 +1,2 @@
+Trial board for P03: 160 x 120 x 2.0 mm, one copper layer, matt solder mask, HASL free of lead or better ENIG, no holes, 5 pieces.
+The openings of the mask at the three marks are 3 mm wide, so nothing but the mark itself is bright in the window.

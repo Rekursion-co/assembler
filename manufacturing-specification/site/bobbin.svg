@@ -1,0 +1,14 @@
+<svg viewBox="0 0 460 360" role="img" aria-label="Trial bobbin, shaft and end washers separated along a common axis" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="s" x2="0" y2="1"><stop stop-color="#7faba2"/><stop offset=".24" stop-color="#f7f3e9"/><stop offset=".5" stop-color="#c4d9cc"/><stop offset="1" stop-color="#507d75"/></linearGradient>
+<g id="disc"><path d="M0 -110h15a48 110 0 0 1 0 220H0Z" fill="url(#s)"/><ellipse rx="48" ry="110" fill="#b5cfc1"/><ellipse rx="44" ry="105" fill="none" stroke="#e9eee3"/><ellipse rx="13" ry="29" fill="#0a2824"/><ellipse cy="-81" rx="3.2" ry="7" fill="#0a2824"/></g>
+<g id="ring"><path d="M0 -61h19a27 61 0 0 1 0 122H0Z" fill="#bc724c"/><ellipse rx="27" ry="61" fill="#ffb07e"/><ellipse rx="13" ry="29" fill="#091f1c"/></g></defs>
+<g transform="translate(232 176) skewY(-16)" stroke="#092d26">
+<path d="M-214 0H214" stroke="#bbd7c9" stroke-dasharray="5 6"/>
+<path d="M147 -25h62a11 25 0 0 1 0 50h-62Z" fill="url(#s)"/>
+<use href="#ring" x="139"/><use href="#disc" x="49"/>
+<path d="M-55 -68H50a30 68 0 0 1 0 136H-55Z" fill="url(#s)"/>
+<use href="#disc" x="-68"/><use href="#ring" x="-162"/>
+<path d="M-219 -25h57a11 25 0 0 1 0 50h-57Z" fill="url(#s)"/><ellipse cx="-219" rx="11" ry="25" fill="#b5cfc1"/></g>
+<path d="M70 290v26h77M325 53V25h-70" stroke="#8db1a8" fill="none"/>
+<text x="156" y="320" font-size="12" fill="#f7f3e9">Ø18 mm washer</text><text x="165" y="29" font-size="12" fill="#f7f3e9">Ø32 mm flange</text></svg>

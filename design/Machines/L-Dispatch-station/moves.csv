@@ -1,0 +1,13 @@
+sequence,step,axis,start,target,seconds
+nominal,3,L-Dispatch-station/Y1,0.0,-195.0,1.828
+nominal,4,L-Dispatch-station/Y1,-195.0,0.0,1.828
+occupied,3,L-Dispatch-station/Y1,0.0,-195.0,1.828
+occupied,4,L-Dispatch-station/Y1,-195.0,0.0,1.828
+swap,3,L-Dispatch-station/Y1,0.0,-195.0,1.828
+swap,4,L-Dispatch-station/Y1,-195.0,0.0,1.828
+duplicate,3,L-Dispatch-station/Y1,0.0,-195.0,1.828
+duplicate,4,L-Dispatch-station/Y1,-195.0,0.0,1.828
+blackout,3,L-Dispatch-station/Y1,0.0,-195.0,1.828
+blackout,4,L-Dispatch-station/Y1,-195.0,0.0,1.828
+ack,3,L-Dispatch-station/Y1,0.0,-195.0,1.828
+ack,4,L-Dispatch-station/Y1,-195.0,0.0,1.828

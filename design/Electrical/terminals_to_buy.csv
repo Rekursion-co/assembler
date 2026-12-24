@@ -1,0 +1,120 @@
+item,quantity,maker,part_number,what,where
+24 to 12 V converter 60 W,23,Mean Well,DDR-60G-12,"DIN rail converter, 12 V 5 A",machine rails
+24 to 5 V converter 5 W,17,Mean Well,DDR-15G-5,"DIN rail converter, 5 V 3 A",machine rails
+AI8,42,Waveshare,25821,"RS485 module, 8 inputs 4 to 20 mA or 0 to 5 V, 12 bit",machine rails
+AO8,23,Waveshare,26211,"RS485 module, 8 outputs 0 to 20 mA",machine rails
+BUS,59,any,RS485 terminal block,joins the RS485 line,machine rails
+Contactor pair for the heater,6,ABB,AF09-30-01-11,"Contactor, 3 poles, coil 20-500 V DC, closed contact is a mirror contact",machine rails
+DIO8,82,Waveshare,26244,"RS485 module, 8 inputs and 8 switched outputs of 0.5 A",machine rails
+ENC2,2,any,"2-channel pulse counter, RS485",RS485 counter for two TTL read heads,machine rails
+Electronic relay for the heater,3,Sensata Crydom,D1D40,"Electronic relay, direct current 100 V 40 A, input 3.5 to 32 V. On an aluminium plate of 2 mm, 100 x 100 mm. Sets the heat, the contactors only stop it",machine rails
+FEED2,59,any,"feed terminal pair, 24 V lamp","two 24 V feeds: logic, and loads that a stop switches off. Their fuses stand in the power cabinet",machine rails
+LC3,5,any,"4-channel load cell transmitter, RS485","RS485 load cell transmitter, 4 channels",machine rails
+NET8,6,any,"unmanaged 8 port switch, 24 V",Ethernet,machine rails
+RL16,3,Waveshare,Modbus RTU Relay 16CH,"RS485 module, 16 relay contacts",machine rails
+RL8,28,Waveshare,Modbus RTU Relay (D),"RS485 module, 8 relay contacts of 10 A and 8 inputs",machine rails
+TC1,3,any,"temperature controller 48x48, RS485","temperature controller with its own limit, two sensors",machine rails
+Vacuum check valve,11,SMC,AKH06-00,"Check valve, 6 mm tube, usable to -100 kPa",machine rails
+Vacuum level sensor,11,SMC,PSE541-M5,Compact vacuum sensor head,machine rails
+Vacuum pump,16,Boden,24 V vacuum pump 3-6 L/min,"Diaphragm pump, 24 V, 3 to 6 L/min",machine rails
+Vacuum tank,11,made here,drawing in README,"Square aluminium tube 60 x 60 x 3 mm, 110 mm long, two bonded caps, 0.3 L",machine rails
+Vacuum valve,11,SMC,VT307V-5G1-01,"3-port solenoid valve, vacuum type to -101.2 kPa",machine rails
+17HS08-1004-ME1K,2,StepperOnline,17HS08-1004-ME1K,"servo motor, EtherCAT drive and 3 m cables",machines and central cabinets
+17HS19-2004-ME1K,37,StepperOnline,17HS19-2004-ME1K,"servo motor, EtherCAT drive and 3 m cables",machines and central cabinets
+23HS30-5004-ME1K,5,StepperOnline,23HS30-5004-ME1K,"servo motor, EtherCAT drive and 3 m cables",machines and central cabinets
+42CME06,56,Leadshine,42CME06,"step motor 42 mm, 0.6 Nm, 1000-line encoder",machines
+42CME08-BZ,93,Leadshine,42CME08-BZ,"step motor 42 mm, 0.8 Nm, 1000-line encoder, 24 V brake",machines
+57 mm 2 Nm,1,StepperOnline,57 mm 2 Nm,"step motor 57 mm, 2 Nm, 1000-line encoder, 8 mm shaft",machines
+57 mm 2 Nm with brake,5,StepperOnline,57 mm 2 Nm with brake,"step motor 57 mm, 2 Nm, 1000-line encoder, 2.0 Nm brake, 8 mm shaft",machines
+A6-EC100L2A1-M17,1,StepperOnline,A6-EC100L2A1-M17,"servo motor, EtherCAT drive and 3 m cables",machines and central cabinets
+A6-EC400H2A1-M17,2,StepperOnline,A6-EC400H2A1-M17,"servo motor, EtherCAT drive and 3 m cables",machines and central cabinets
+A6-EC400H2B1-M17,2,StepperOnline,A6-EC400H2B1-M17,"servo motor, EtherCAT drive and 3 m cables",machines and central cabinets
+NEMA 8 hollow shaft,1,StepperOnline,NEMA 8 hollow shaft,"servo motor, EtherCAT drive and 3 m cables",machines and central cabinets
+3 m step motor cable,10,Leadshine,CS-3M,motor and encoder cable,central cabinets to machines
+3 m step motor cable with brake wires,4,Leadshine,CS-3MB,motor and encoder cable,central cabinets to machines
+5 m servo cable,2,StepperOnline,A6-5M,motor and encoder cable,central cabinets to machines
+5 m step motor cable,50,Leadshine,CS-5M,motor and encoder cable,central cabinets to machines
+5 m step motor cable with brake wires,55,Leadshine,CS-5MB,motor and encoder cable,central cabinets to machines
+10 m servo cable,1,StepperOnline,A6-10M,motor and encoder cable,central cabinets to machines
+10 m step motor cable,42,made here,CS-10M,motor and encoder cable,central cabinets to machines
+10 m servo cable with brake wires,2,StepperOnline,A6-10MB,motor and encoder cable,central cabinets to machines
+10 m step motor cable with brake wires,39,made here,CS-10MB,motor and encoder cable,central cabinets to machines
+4-axis EtherCAT step drive,51,Lichuan,CL57E-4A,"24 to 50 V, 5.6 A, closed loop, 3 inputs and 2 outputs for each motor",cabinets D1 and D2
+Home sensor without contact,7,Autonics,PR08-2DP,"inductive, M8, PNP, normally open, 10 to 30 V, 2 mm, 1 kHz. For the axes in Electrical/home_sensors.csv, which turn too fast for a lever switch",machines
+Home switch,193,Omron type,SS-01GL micro switch,"one on every step motor axis, wired to the input of its own drive",machines
+Wall cabinet,3,RS PRO,775-5381,1200 x 800 x 300 mm,"two for drives, one for power and safety"
+Cabinet fan with filter,6,any,"filter fan 120 mm, 24 V",two each,all cabinets
+"Brake relay board, 16 relays",7,any,"16 channel relay board, 24 V",each brake output of a drive works one relay,cabinets D1 and D2
+"RS485 port, 8 lines",1,any,"USB to 8 x RS485, isolated",about eight rails on each line,power cabinet
+Line switch 16 ports,1,any,16 port gigabit switch,computers and instruments,power cabinet
+"USB hub, 7 ports, own supply",7,any,"USB hub 7 ports, 12 V",six cameras each,"on the frame, in the middle of six cameras"
+"USB cable 5 m, active",7,any,USB active extension 5 m,hub to the vision computer,cable trays
+USB cable 3 m,41,any,"USB cable 3 m, thin",camera to hub,machines
+"Line controller, fanless PC with two network ports",3,any,"fanless N100, 2 x i226-V","one runs the line, one all USB cameras, one is the spare for both",power cabinet
+Uninterruptible supply 24 V 10 A,1,any,DC UPS module with battery,controller keeps its records in a power cut,power cabinet
+Monitoring sensor,9,any,pressure switch 20-200 Pa,"on the rail of the machine, hose to the pipe behind its gate",machines
+Hose for a monitoring sensor,9,any,"hose 6 x 4 mm, 1 m, with hose end M5",from the switch on the rail to the tap in the pipe,machines
+48 V motor supply 480 W,9,Mean Well,NDR-480-48,"one for each motor group, see circuits.csv",cabinets D1 and D2
+Braking clamp 52 V with resistor,3,any,"brake chopper 48 V, 100 W resistor","one for each motor supply with a load that gives energy back, see stopping.csv",cabinets D1 and D2
+Drive fuse 48 V 16 A,9,any,DC breaker 16 A,one for each motor group,cabinets D1 and D2
+24 V supply 480 W,7,Mean Well,NDR-480-24,"electronics and switched loads apart, see circuits.csv",power cabinet
+48 V supply 1000 W,1,Mean Well,RSP-1000-48,heaters,power cabinet
+"Supply breaker C10, 1 pole + N",18,any,MCB C10 1P+N,one before each supply and one for the oven fan,power cabinet
+"Servo breaker C16, 1 pole + N",2,any,MCB C16 1P+N,the few 230 V servos,power cabinet
+"Main breaker C50, 3 pole + N",1,any,MCB C50 3P+N,"main breaker, behind the main switch",power cabinet
+"Main switch, lockable, 63 A 3 pole + N",1,any,isolator 63 A,one place to lock everything off,power cabinet
+Mains filter 3 phase 50 A,1,any,EMC filter 50 A,,power cabinet
+"Residual current breaker, type A, 30 mA",6,Chint or equal,RCD 40 A 2P type A 30 mA,"for at most five supplies each, behind the contactors",power cabinet
+Main contactor,2,Schneider,LC1D25BD,"in series before everything that a stop switches off: 48 V, heaters, servos and the switched 24 V supplies. Mirror contacts are read back",power cabinet
+"Fuse block for 12 blade fuses, with lamps and zero bar",13,Jaycar,SZ2032,"130 cables start here, see Electrical/Cabinets/terminals.csv. Each supply has blocks of its own",power cabinet
+Blade fuses ATO,196,any,blade fuse ATO,"120 x 1 A, 24 x 2 A, 23 x 3 A, 9 x 4 A, 12 x 5 A, 2 x 7.5 A, 6 x 10 A, one spare for two",power cabinet
+"Heater breaker, DC",2,any,DC breaker 16 A,"where the 48 V heater cables start, 16 A and 6 A",power cabinet
+"Temperature limit relay, third one",1,Omron,K8AK-TH11S,each heater has its own. Two are in Parts/order.csv,machine rails
+Thermocouple type K with ring,3,any,"thermocouple K, ring M4, 2 m",for the limit relays only,at the heaters
+power cable 2 x 0.75 mm2,90,any,power cable 2 x 0.75 mm2,"metres, 10 % spare, 38 runs",machines and cable trays
+power cable 2 x 1 mm2,28,any,power cable 2 x 1 mm2,"metres, 10 % spare, 5 runs",machines and cable trays
+power cable 2 x 2.5 mm2,49,any,power cable 2 x 2.5 mm2,"metres, 10 % spare, 6 runs",machines and cable trays
+power cable 3 x 0.75 mm2,2,any,power cable 3 x 0.75 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
+power cable 4 x 0.75 mm2,353,any,power cable 4 x 0.75 mm2,"metres, 10 % spare, 71 runs",machines and cable trays
+power cable 4 x 1 mm2,14,any,power cable 4 x 1 mm2,"metres, 10 % spare, 2 runs",machines and cable trays
+power cable 5 x 0.75 mm2,21,any,power cable 5 x 0.75 mm2,"metres, 10 % spare, 17 runs",machines and cable trays
+power cable 6 x 0.75 mm2,2,any,power cable 6 x 0.75 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
+shielded signal cable 4 x 0.25 mm2,57,any,shielded signal cable 4 x 0.25 mm2,"metres, 10 % spare, 55 runs",machines and cable trays
+shielded signal cable 5 x 0.25 mm2,59,any,shielded signal cable 5 x 0.25 mm2,"metres, 10 % spare, 51 runs",machines and cable trays
+shielded signal cable 6 x 0.25 mm2,9,any,shielded signal cable 6 x 0.25 mm2,"metres, 10 % spare, 8 runs",machines and cable trays
+shielded signal cable 8 x 0.25 mm2,2,any,shielded signal cable 8 x 0.25 mm2,"metres, 10 % spare, 2 runs",machines and cable trays
+shielded signal cable 8 x 0.34 mm2,2,any,shielded signal cable 8 x 0.34 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
+shielded signal cable 8 x 0.5 mm2,1,any,shielded signal cable 8 x 0.5 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
+shielded signal cable 8 x 1.5 mm2,1,any,shielded signal cable 8 x 1.5 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
+signal cable 12 x 0.25 mm2,6,any,signal cable 12 x 0.25 mm2,"metres, 10 % spare, 5 runs",machines and cable trays
+signal cable 18 x 0.25 mm2,3,any,signal cable 18 x 0.25 mm2,"metres, 10 % spare, 3 runs",machines and cable trays
+signal cable 2 x 0.25 mm2,27,any,signal cable 2 x 0.25 mm2,"metres, 10 % spare, 27 runs",machines and cable trays
+signal cable 3 x 0.25 mm2,387,any,signal cable 3 x 0.25 mm2,"metres, 10 % spare, 281 runs",machines and cable trays
+signal cable 4 x 0.25 mm2,14,any,signal cable 4 x 0.25 mm2,"metres, 10 % spare, 12 runs",machines and cable trays
+signal cable 5 x 0.25 mm2,61,any,signal cable 5 x 0.25 mm2,"metres, 10 % spare, 47 runs",machines and cable trays
+signal cable 6 x 0.25 mm2,5,any,signal cable 6 x 0.25 mm2,"metres, 10 % spare, 5 runs",machines and cable trays
+signal cable 8 x 0.25 mm2,8,any,signal cable 8 x 0.25 mm2,"metres, 10 % spare, 6 runs",machines and cable trays
+Feed cable 5 x 10 mm2 from the building,15,any,mains cable 5 x 10 mm2,metres. The electrician decides by the way to the board,to the power cabinet
+Mains cable 3 x 1.5 mm2,69,any,mains cable 3 x 1.5 mm2,"metres, 10 % spare","power cabinet to D1 and D2, and to the oven fan"
+Wire 6 mm2 for the cabinets,50,any,single wire 6 mm2,"metres, for 4 and 6 mm2, colours in Electrical/Cabinets",cabinets
+Wire 2.5 mm2 for the cabinets,200,any,single wire 2.5 mm2,"metres, colours in Electrical/Cabinets",cabinets
+Wire 1 mm2 for the cabinets,200,any,single wire 1 mm2,"metres, colours in Electrical/Cabinets",cabinets
+"Cable for home switches and the safety circuit, 4 x 0.22 mm2",1300,any,control cable 4 x 0.22 mm2,"metres in rolls of 100 m, 193 runs beside the motor cables and 28 runs of the safety circuit","cabinets to the machines, buttons and doors"
+Earthed mat with wrist strap,2,any,mat 1000 x 500 mm with wrist strap,solder bench and the bench where boards are tested,benches
+Small fridge for solder paste,1,any,bar fridge 43 l,"solder paste only, no food, thermometer inside",beside the solder bench
+"Cable for home sensors without contact, 4 x 0.44 mm2",100,any,control cable 4 x 0.44 mm2,"metres in a roll of 100 m, 7 runs. The maker of the sensor asks for at least AWG 22",cabinets to the machines
+Relay with 4 contacts and socket,3,any,relay 4 changeover 24 V DC with socket and diode,"K3 door lock, K5 permission, K6 smoke and opening, see Electrical/Safety",power cabinet
+"Earth wire 6 mm2, green and yellow",524,any,earth wire 6 mm2,"metres, every machine frame, rail and cabinet to the main earth bar",machines
+Earth bar with 24 screws,10,any,earth bar 24 screws,"two in each cabinet, 4 on the frame, see Electrical/Cabinets/earth.csv",cabinets and frame
+Ring lugs M6 for 6 mm2,348,any,ring lug M6 6 mm2,with toothed washers,machines
+"Bus cable, 2 x 2 x 0.25 mm2 shielded",140,any,bus cable 2 x 2 x 0.25 mm2,"metres, RS485 from rail to rail",machines
+Network lead 5 m,25,any,network lead Cat 6 5 m,,cabinets and machines
+Cable tray 100 mm,12,any,cable tray 100 mm,metres,over the line
+"Ferrules, 0.25 to 6 mm2",5800,any,ferrule,"4200 x 0.25 mm2, 100 x 0.34 mm2, 100 x 0.5 mm2, 1100 x 0.75 mm2, 100 x 1 mm2, 100 x 1.5 mm2, 100 x 2.5 mm2, one on each wire end",everywhere
+"Oven fan, 230 V",1,Zhaoli or equal in size,YJ61-16,"shaded pole motor with shaft 6 mm and fan wheel, hangs in the roof of the oven N09, see Units/feeds.pdf",N09
+Cable gland M20 with nut,40,any,cable gland M20,mains and heater cables,cabinets
+Cable entry with brush and clamping comb,6,any,brush entry with comb,two in each cabinet for the motor and 24 V cables,cabinets
+Spiral wrap 12 mm,38,any,spiral wrap 12 mm,"metres, one bundle for each moving group, lengths in data/cable_loops.csv",moving groups
+Flat cable 10 cores,8,any,"flat cable FFC 10 x 1 mm, 254 mm","one for each actuator, probe or scanner on a loop with flat cable, data/cable_loops.csv",moving groups
+Adapter from flat cable to terminals,16,any,adapter FFC 1 mm to pins,"one at each end of a flat cable, on the clamp block",moving groups
+"Cable clamp with rubber, M4",232,any,P-clip 12 mm,"one before and one behind each loop, sized to the bundle (8 to 20 mm), places in data/cable_loops.csv",moving groups

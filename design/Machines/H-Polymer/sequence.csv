@@ -1,0 +1,44 @@
+step,fit,units,members,route,path,joints,minutes
+0,028 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,009 nest envelope (start a bench sub-assembly),1,43,,place in bench vice or on datum plate,,2
+2,005 tagged sheet,1,42,"[[1, -1, 0]]",+y,H-Polymer-E005:bond,5
+3,009 nest envelope (start a bench sub-assembly),1,43,,place in bench vice or on datum plate,,2
+4,001 frame,1,1 16 27 6 17,"[[2, 1, 0]]",-z,H-Polymer-B001-1:screw 16xM5x16 5.5 Nm,8.6
+5,036 Corner block frame 2,1,K06,"[[2, 1, 0]]",-z,H-Polymer-K06-17:screw 2xM4x25 2.8 Nm; H-Polymer-K06-1:screw 2xM4x20 2.8 Nm,2.4
+6,035 Corner block frame 1,1,K05,"[[2, 1, 0]]",-z,H-Polymer-K05-17:screw 2xM4x25 2.8 Nm; H-Polymer-K05-1:screw 2xM4x20 2.8 Nm,2.4
+7,034 Corner block wall-1 frame 2,1,K04,"[[2, 1, 0]]",-z,H-Polymer-K04-6:screw 2xM4x25 2.8 Nm; H-Polymer-K04-1:screw 2xM4x20 2.8 Nm,2.4
+8,033 Corner block wall-1 frame 1,1,K03,"[[2, 1, 0]]",-z,H-Polymer-K03-6:screw 2xM4x25 2.8 Nm; H-Polymer-K03-1:screw 2xM4x20 2.8 Nm,2.4
+9,032 Corner block back frame 2,1,K02,"[[2, 1, 0]]",-z,H-Polymer-K02-1:screw 2xM4x20 2.8 Nm,1.7
+10,031 Corner block back frame 1,1,K01,"[[2, 1, 0]]",-z,H-Polymer-K01-1:screw 2xM4x20 2.8 Nm,1.7
+11,020 Y linear motor-1,1,7,"[[2, 1, 0]]",-z,H-Polymer-E010:screw 10xM4x10 2.8 Nm,4.5
+12,022 truck-1,1,8,"[[2, 1, 0]]",-z,H-Polymer-E016:screw 4xM4x10 2.8 Nm,2.4
+13,024 X stage,1,34 35 36 37 33,"[[2, 1, 0]]",-z,H-Polymer-E017:screw 2xM4x10 2.8 Nm,1.7
+14,019 sliding barrel,1,38,"[[2, -1, 160], [1, -1, 0]]",+y then +z last 160 mm,H-Polymer-E023:plain slide,3
+15,002 scale pedestal,1,2,"[[1, -1, 0]]",+y,H-Polymer-E001:screw 4xM4x20 2.8 Nm,2.4
+16,003 dry feed encoder,1,5,"[[2, 1, 0]]",-z,H-Polymer-L1-5:screw 2xM4x10 2.8 Nm,1.7
+17,004 heated chuck,1,3,"[[1, -1, 0]]",+y,H-Polymer-E002:screw 2xM4x20 2.8 Nm,1.7
+18,014 extension1,1,21 22 23 24 20,"[[1, 1, 0]]",-y,H-Polymer-E031:screw 14xM4x10 2.8 Nm,5.9
+19,011 stem1,1,25,"[[2, 1, 0]]",-z,H-Polymer-E038:plain slide,3
+20,007 flux clamp1,1,26,"[[1, -1, 0]]",+y,H-Polymer-E039:screw 2xM4x6 2.8 Nm,1.7
+21,013 extension-1,1,10 11 12 13 9,"[[1, 1, 0]]",-y,H-Polymer-E009:screw 14xM4x10 2.8 Nm,5.9
+22,010 stem-1,1,14,"[[2, 1, 0]]",-z,H-Polymer-E027:plain slide,3
+23,006 flux clamp-1,1,15,"[[1, -1, 0]]",+y,H-Polymer-E028:screw 2xM4x6 2.8 Nm,1.7
+24,008 shutter,1,32,"[[2, 1, 0]]",-z,H-Polymer-E004:plain slide,3
+25,030 Shutter tape clamp,1,A3,"[[2, 1, 0]]",-z,H-Polymer-A3-shutter:screw 2xM2.5x6 0.7 Nm,2.0
+26,015 heater,1,39,"[[1, -1, 0]]",+y,H-Polymer-E024:screw 1xM4x8 2.8 Nm,1.4
+27,012 nozzle,1,40,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,H-Polymer-E026:threaded stud,3
+28,016 IR and profile,1,41,"[[1, -1, 0]]",+y,H-Polymer-E025:screw 2xM4x8 2.8 Nm,1.7
+29,017 sealed PLA cartridge,1,4,"[[2, 1, 0]]",-z,H-Polymer-E006:screw 6xM4x10 2.8 Nm; H-Polymer-E007:screw 2xM4x8 2.8 Nm,3.8
+30,018 middle,1,31,"[[2, 1, 0]]",-z,H-Polymer-E029:plain slide,3
+31,021 Y linear motor1,1,18,"[[1, 1, 0]]",-y,H-Polymer-E032:screw 10xM4x10 2.8 Nm,4.5
+32,023 truck1,1,19,"[[1, 1, 0]]",-y,H-Polymer-E018:screw 2xM4x10 2.8 Nm,1.7
+33,025 back,1,28,"[[2, 1, 0]]",-z,H-Polymer-K01-28:screw 2xM4x12 2.8 Nm; H-Polymer-K02-28:screw 2xM4x12 2.8 Nm,2.4
+34,040 Corner block lid 2,1,K10,"[[2, 1, 0]]",-z,H-Polymer-K10-17:screw 2xM4x25 2.8 Nm,1.7
+35,038 Corner block lid wall-1 2,1,K08,"[[2, 1, 0]]",-z,H-Polymer-K08-6:screw 2xM4x25 2.8 Nm,1.7
+36,027 lid,1,29,"[[2, 1, 0]]",-z,H-Polymer-K08-29:screw 2xM4x12 2.8 Nm; H-Polymer-K10-29:screw 2xM4x12 2.8 Nm,2.4
+37,029 Shutter hoist motor,1,A1 A2,"[[1, -1, 0]]",+y,H-Polymer-A1-lid:screw 2xM4x10 2.8 Nm,1.7
+38,039 Corner block lid 1,1,K09,"[[0, -1, 12], [1, -1, 0]]",+y then +x last 12 mm,H-Polymer-K09-29:screw 2xM4x12 2.8 Nm; H-Polymer-K09-17:screw 2xM4x12 2.8 Nm,2.4
+39,037 Corner block lid wall-1 1,1,K07,"[[0, 1, 12], [1, -1, 0]]",+y then -x last 12 mm,H-Polymer-K07-29:screw 2xM4x12 2.8 Nm; H-Polymer-K07-6:screw 2xM4x25 2.8 Nm,2.4
+40,042 Corner block header lid 2,1,K12,"[[1, -1, 0]]",+y,H-Polymer-K12-29:screw 1xM4x12 2.8 Nm,1.4
+41,041 Corner block header lid 1,1,K11,"[[1, -1, 0]]",+y,H-Polymer-K11-29:screw 1xM4x12 2.8 Nm,1.4
+42,026 header,1,30,"[[1, -1, 0]]",+y,H-Polymer-K11-30:screw 2xM4x10 2.8 Nm; H-Polymer-K12-30:screw 2xM4x10 2.8 Nm,2.4

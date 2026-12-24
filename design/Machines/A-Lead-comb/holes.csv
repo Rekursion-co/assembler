@@ -1,0 +1,165 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,A-Lead-comb-E001,1,foot,966.25,2447.25,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,A-Lead-comb-E001,1,foot,966.25,2499.75,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,A-Lead-comb-E001,1,foot,1033.75,2447.25,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,A-Lead-comb-E001,1,foot,1033.75,2499.75,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,A-Lead-comb-B001-1,1,foot,795.0,2186.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,795.0,2516.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,877.0,2186.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,877.0,2516.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,959.0,2186.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,959.0,2516.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,1041.0,2186.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,1041.0,2516.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,1123.0,2186.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,1123.0,2516.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,1205.0,2186.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-B001-1,1,foot,1205.0,2516.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,A-Lead-comb-BR017,1,foot,970.0,2515.5,470.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,A-Lead-comb-BR018,1,foot,1010.0,2497.5,470.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,A-Lead-comb-BR019,1,foot,1010.0,2515.5,470.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,A-Lead-comb-BR020,1,foot,979.0,2497.5,470.0,z,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+002,A-Lead-comb-L7-22,7,harness insert,940.0,2093.0,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,A-Lead-comb-L7-26,7,harness insert,940.0,2099.0,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,A-Lead-comb-L7-42,7,harness insert,1060.0,2093.0,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,A-Lead-comb-L7-46,7,harness insert,1060.0,2099.0,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,A-Lead-comb-E028,7,harness insert,878.0,2096.0,572.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+002,A-Lead-comb-E029,7,harness insert,1122.0,2096.0,572.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+002,A-Lead-comb-B003-7,7,harness insert,897.45,2081.45,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+002,A-Lead-comb-B003-7,7,harness insert,940.55,2110.55,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+002,A-Lead-comb-B005-7,7,harness insert,1059.45,2081.45,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+002,A-Lead-comb-B005-7,7,harness insert,1102.55,2110.55,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+003,A-Lead-comb-E028,14,-1 source land,878.0,2096.0,574.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+004,A-Lead-comb-E029,34,1 source land,1122.0,2096.0,574.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+005,A-Lead-comb-B006-8,8,receiver card,900.0,1964.0,576.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+005,A-Lead-comb-B006-8,8,receiver card,938.0,1998.0,576.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+005,A-Lead-comb-B007-8,8,receiver card,1062.0,1964.0,576.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+005,A-Lead-comb-B007-8,8,receiver card,1100.0,1998.0,576.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+013,A-Lead-comb-L7-22,22,"(-1, -1) source peg",940.0,2093.0,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+014,A-Lead-comb-L7-26,26,"(-1, 1) source peg",940.0,2099.0,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+015,A-Lead-comb-L7-42,42,"(1, -1) source peg",1060.0,2093.0,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+016,A-Lead-comb-L7-46,46,"(1, 1) source peg",1060.0,2099.0,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,830.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E006,11,-1 runner,850.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+028,A-Lead-comb-E007,11,-1 runner,855.0,2250.0,613.0,x,-1,3.3,7.0,tapped,4,,0,0,5.0
+028,A-Lead-comb-E007,11,-1 runner,855.0,2272.0,630.0,x,-1,3.3,7.0,tapped,4,,0,0,5.0
+028,A-Lead-comb-BR001,11,-1 runner,832.5,2476.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+028,A-Lead-comb-BR002,11,-1 runner,847.5,2476.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+028,A-Lead-comb-BR003,11,-1 runner,832.5,2486.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+028,A-Lead-comb-BR004,11,-1 runner,847.5,2486.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+028,A-Lead-comb-BR005,11,-1 runner,855.0,2447.0,613.0,x,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+028,A-Lead-comb-BR006,11,-1 runner,855.0,2456.0,631.0,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+029,A-Lead-comb-E010,31,1 runner,1145.0,2250.0,613.0,x,1,3.3,7.0,tapped,4,,0,0,5.0
+029,A-Lead-comb-E010,31,1 runner,1145.0,2272.0,630.0,x,1,3.3,7.0,tapped,4,,0,0,5.0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1150.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2241.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2327.667,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2414.333,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-mirror,31,1 runner,1170.0,2501.0,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+029,A-Lead-comb-BR009,31,1 runner,1152.5,2476.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+029,A-Lead-comb-BR010,31,1 runner,1167.5,2476.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+029,A-Lead-comb-BR011,31,1 runner,1152.5,2486.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+029,A-Lead-comb-BR012,31,1 runner,1167.5,2486.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+029,A-Lead-comb-BR013,31,1 runner,1145.0,2447.0,613.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+029,A-Lead-comb-BR014,31,1 runner,1145.0,2447.0,631.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+030,A-Lead-comb-E007,12,-1 ear,858.0,2250.0,613.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+030,A-Lead-comb-E007,12,-1 ear,858.0,2272.0,630.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+030,A-Lead-comb-E008,12,-1 ear,855.0,2250.0,601.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+030,A-Lead-comb-E008,12,-1 ear,855.0,2272.0,601.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+031,A-Lead-comb-E009,32,1 ear,1145.0,2250.0,601.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+031,A-Lead-comb-E009,32,1 ear,1145.0,2272.0,601.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+031,A-Lead-comb-E010,32,1 ear,1142.0,2250.0,613.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+031,A-Lead-comb-E010,32,1 ear,1142.0,2272.0,630.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+034,A-Lead-comb-E004,4,bridge,831.25,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0
+034,A-Lead-comb-E004,4,bridge,848.75,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0
+034,A-Lead-comb-E005,4,bridge,1151.25,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0
+034,A-Lead-comb-E005,4,bridge,1168.75,2401.0,702.0,z,-1,5.5,34.0,clearance,5,counterbore,10.0,19.0,0
+034,A-Lead-comb-E003,4,bridge,966.25,2391.0,674.25,y,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+034,A-Lead-comb-E003,4,bridge,966.25,2391.0,695.75,y,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+034,A-Lead-comb-E003,4,bridge,1033.75,2391.0,674.25,y,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+034,A-Lead-comb-E003,4,bridge,1033.75,2391.0,695.75,y,1,5.5,20.0,clearance,5,counterbore,10.0,5.3,0
+034,A-Lead-comb-BR007,4,bridge,837.5,2395.5,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+034,A-Lead-comb-BR008,4,bridge,842.5,2406.5,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+034,A-Lead-comb-BR015,4,bridge,1157.5,2395.5,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+034,A-Lead-comb-BR016,4,bridge,1162.5,2406.5,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+036,A-Lead-comb-B001-B002,B001,Sole plate,900.0,2024.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B002,B001,Sole plate,938.0,2048.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B003,B001,Sole plate,900.0,2090.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B003,B001,Sole plate,900.0,2102.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B003,B001,Sole plate,938.0,2090.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B003,B001,Sole plate,938.0,2102.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B004,B001,Sole plate,1062.0,2024.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B004,B001,Sole plate,1100.0,2048.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B005,B001,Sole plate,1062.0,2090.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B005,B001,Sole plate,1062.0,2102.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B005,B001,Sole plate,1100.0,2090.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B005,B001,Sole plate,1100.0,2102.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B006,B001,Sole plate,900.0,1972.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B006,B001,Sole plate,900.0,1989.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B006,B001,Sole plate,938.0,1972.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B006,B001,Sole plate,938.0,1989.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B007,B001,Sole plate,1062.0,1972.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B007,B001,Sole plate,1062.0,1989.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B007,B001,Sole plate,1100.0,1972.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-B007,B001,Sole plate,1100.0,1989.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+036,A-Lead-comb-B001-1,B001,Sole plate,795.0,2186.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,795.0,2516.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,877.0,2186.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,877.0,2516.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,959.0,2186.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,959.0,2516.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,1041.0,2186.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,1041.0,2516.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,1123.0,2186.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,1123.0,2516.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,1205.0,2186.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+036,A-Lead-comb-B001-1,B001,Sole plate,1205.0,2516.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+037,A-Lead-comb-B001-B002,B002,Land 7 harness insert,900.0,2024.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+037,A-Lead-comb-B001-B002,B002,Land 7 harness insert,938.0,2048.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+038,A-Lead-comb-B003-7,B003,Land 7 harness insert,897.45,2081.45,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+038,A-Lead-comb-B003-7,B003,Land 7 harness insert,940.55,2110.55,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+038,A-Lead-comb-B001-B003,B003,Land 7 harness insert,900.0,2090.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+038,A-Lead-comb-B001-B003,B003,Land 7 harness insert,900.0,2102.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+038,A-Lead-comb-B001-B003,B003,Land 7 harness insert,938.0,2090.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+038,A-Lead-comb-B001-B003,B003,Land 7 harness insert,938.0,2102.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+039,A-Lead-comb-B001-B004,B004,Land 7 harness insert,1062.0,2024.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+039,A-Lead-comb-B001-B004,B004,Land 7 harness insert,1100.0,2048.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+040,A-Lead-comb-B005-7,B005,Land 7 harness insert,1059.45,2081.45,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+040,A-Lead-comb-B005-7,B005,Land 7 harness insert,1102.55,2110.55,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+040,A-Lead-comb-B001-B005,B005,Land 7 harness insert,1062.0,2090.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+040,A-Lead-comb-B001-B005,B005,Land 7 harness insert,1062.0,2102.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+040,A-Lead-comb-B001-B005,B005,Land 7 harness insert,1100.0,2090.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+040,A-Lead-comb-B001-B005,B005,Land 7 harness insert,1100.0,2102.0,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+041,A-Lead-comb-B006-8,B006,Land 8 receiver card,900.0,1964.0,570.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+041,A-Lead-comb-B006-8,B006,Land 8 receiver card,938.0,1998.0,570.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+041,A-Lead-comb-B001-B006,B006,Land 8 receiver card,900.0,1972.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+041,A-Lead-comb-B001-B006,B006,Land 8 receiver card,900.0,1989.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+041,A-Lead-comb-B001-B006,B006,Land 8 receiver card,938.0,1972.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+041,A-Lead-comb-B001-B006,B006,Land 8 receiver card,938.0,1989.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+042,A-Lead-comb-B007-8,B007,Land 8 receiver card,1062.0,1964.0,570.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+042,A-Lead-comb-B007-8,B007,Land 8 receiver card,1100.0,1998.0,570.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+042,A-Lead-comb-B001-B007,B007,Land 8 receiver card,1062.0,1972.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+042,A-Lead-comb-B001-B007,B007,Land 8 receiver card,1062.0,1989.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+042,A-Lead-comb-B001-B007,B007,Land 8 receiver card,1100.0,1972.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+042,A-Lead-comb-B001-B007,B007,Land 8 receiver card,1100.0,1989.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+043,A-Lead-comb-E008,50,comb backplate web 0,858.0,2250.0,601.0,x,1,3.3,9.0,tapped,4,,0,0,7.0
+043,A-Lead-comb-E008,50,comb backplate web 0,858.0,2272.0,601.0,x,1,3.3,9.0,tapped,4,,0,0,7.0
+043,A-Lead-comb-L17-50,50,comb backplate web 0,876.0,2261.0,594.0,z,1,5.0,12.0,tapped,6,,0,0,12.0
+043,A-Lead-comb-A1-comb_backplate_web_1_L,51L,comb backplate web 1 L,905.45,2247.75,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+043,A-Lead-comb-A1-comb_backplate_web_1_L,51L,comb backplate web 1 L,914.55,2247.75,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+043,A-Lead-comb-E011,53,comb backplate web 3,991.0,2245.0,602.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+043,A-Lead-comb-E011,53,comb backplate web 3,1009.0,2245.0,602.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+043,A-Lead-comb-A2-comb_backplate_web_1_R,51R,comb backplate web 1 R,1085.45,2247.75,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+043,A-Lead-comb-A2-comb_backplate_web_1_R,51R,comb backplate web 1 R,1094.55,2247.75,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+043,A-Lead-comb-L37-54,54,comb backplate web 4,1124.0,2261.0,594.0,z,1,5.0,12.0,tapped,6,,0,0,12.0
+043,A-Lead-comb-E009,54,comb backplate web 4,1142.0,2250.0,601.0,x,-1,3.3,9.0,tapped,4,,0,0,7.0
+043,A-Lead-comb-E009,54,comb backplate web 4,1142.0,2272.0,601.0,x,-1,3.3,9.0,tapped,4,,0,0,7.0

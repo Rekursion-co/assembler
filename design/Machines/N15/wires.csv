@@ -1,0 +1,12 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,N15/X1 locking gripper,18,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,1.1,12,0.25,0.36
+W002,N15/Y2 belt axis,10,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-25.1,motor cable,2,,3.0,48,2.5,
+W003,N15/Y3 guided cam drive,24,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-25.2,motor cable,2,,5.0,48,2.5,
+W004,N15/Z4 lift drive,14,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-25.3,motor cable,2,,5.0,48,2.5,
+W005,leak tape,23,"sensor or switch, 24 V PNP, three wires",DIO8,4,1,signal,3,0.25,0.96,24,0.02,0.01
+W006,load button,19,"three load buttons, 0.5 to 4.5 V each",AI8,3,2,signal,9,0.25,1.02,24,0.05,0.03
+W007,seat prox,27,"sensor or switch, 24 V PNP, three wires",DIO8,4,2,signal,3,0.25,0.84,24,0.02,0.01
+W008,feed pressure,34,"transmitter, 4 to 20 mA",AI8,3,5,shielded signal,4,0.25,0.93,24,0.05,0.03
+W009,return pressure,42,"transmitter, 4 to 20 mA",AI8,3,6,shielded signal,4,0.25,1.0,24,0.05,0.03
+W010,feed NC valve,33,valve with position switch,DIO8,4,9,signal,5,0.25,0.96,24,0.25,0.16
+W011,return NC valve,41,valve with position switch,DIO8,4,10,signal,5,0.25,1.03,24,0.25,0.17

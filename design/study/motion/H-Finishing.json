@@ -1,0 +1,1767 @@
+{
+ "key": "H-Finishing",
+ "parts": [
+  [
+   "Base",
+   "box",
+   -195,
+   -300,
+   0,
+   390,
+   540,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Web-1",
+   "box",
+   -164,
+   -300,
+   10,
+   18,
+   485,
+   185,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo way-1",
+   "box",
+   -175,
+   -300,
+   195,
+   40,
+   520,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Beam-1",
+   "box",
+   -173,
+   -285,
+   225,
+   36,
+   500,
+   36,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "Encoder-1",
+   "box",
+   -137,
+   -285,
+   228,
+   8,
+   30,
+   16,
+   "bought",
+   "Y"
+  ],
+  [
+   "Web1",
+   "box",
+   146,
+   -300,
+   10,
+   18,
+   485,
+   185,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo way1",
+   "box",
+   135,
+   -300,
+   195,
+   40,
+   520,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Beam1",
+   "box",
+   137,
+   -285,
+   225,
+   36,
+   500,
+   36,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "Encoder1",
+   "box",
+   173,
+   -285,
+   228,
+   8,
+   30,
+   16,
+   "bought",
+   "Y"
+  ],
+  [
+   "X screw stage",
+   "box",
+   -137,
+   -265,
+   229,
+   274,
+   40,
+   30,
+   "bought",
+   "Y"
+  ],
+  [
+   "Saddle",
+   "box",
+   -18,
+   -263,
+   209,
+   36,
+   36,
+   20,
+   "steel",
+   "X"
+  ],
+  [
+   "Braked plunge",
+   "box",
+   -15,
+   -260,
+   173,
+   30,
+   30,
+   36,
+   "bought",
+   "X"
+  ],
+  [
+   "Quill",
+   "z",
+   -7,
+   -252,
+   155,
+   14,
+   14,
+   18,
+   "steel",
+   "Z"
+  ],
+  [
+   "Radial flexure",
+   "box",
+   -10,
+   -255,
+   148,
+   20,
+   20,
+   7,
+   "steel",
+   "Z"
+  ],
+  [
+   "Insert seat",
+   "z",
+   -4,
+   -249,
+   142,
+   8,
+   8,
+   6,
+   "steel",
+   "Z"
+  ],
+  [
+   "Profile scraper",
+   "z",
+   -3,
+   -248,
+   130,
+   6,
+   6,
+   12,
+   "bought",
+   "Z"
+  ],
+  [
+   "Witness optics",
+   "box",
+   19,
+   -257,
+   174,
+   22,
+   24,
+   35,
+   "bought",
+   "X"
+  ],
+  [
+   "Camera mount",
+   "box",
+   18,
+   -257,
+   209,
+   23,
+   24,
+   8,
+   "aluminium",
+   "X"
+  ],
+  [
+   "Catcher liner",
+   "box",
+   -102,
+   -518,
+   106,
+   204,
+   166,
+   2,
+   "aluminium",
+   "P"
+  ],
+  [
+   "Vacuum land",
+   "box",
+   -70,
+   -485,
+   108,
+   140,
+   100,
+   8,
+   "rubber",
+   "P"
+  ],
+  [
+   "Coupon",
+   "box",
+   -80,
+   -495,
+   116,
+   160,
+   120,
+   10,
+   "aluminium",
+   "P"
+  ],
+  [
+   "Lip X-1",
+   "box",
+   -101,
+   -518,
+   108,
+   4,
+   166,
+   7,
+   "aluminium",
+   "P"
+  ],
+  [
+   "Lip Y-1",
+   "box",
+   -97,
+   -517,
+   108,
+   194,
+   4,
+   7,
+   "aluminium",
+   "P"
+  ],
+  [
+   "Lip X1",
+   "box",
+   97,
+   -518,
+   108,
+   4,
+   166,
+   7,
+   "aluminium",
+   "P"
+  ],
+  [
+   "Lip Y1",
+   "box",
+   -97,
+   -357,
+   108,
+   194,
+   4,
+   7,
+   "aluminium",
+   "P"
+  ],
+  [
+   "Fill switch",
+   "box",
+   87,
+   -511,
+   108,
+   8,
+   8,
+   6,
+   "bought",
+   "P"
+  ],
+  [
+   "Vacuum switch",
+   "box",
+   -94,
+   -363,
+   108,
+   8,
+   5,
+   6,
+   "bought",
+   "P"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Local vacuum takeover, clips recessed, dry hood sealed",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Approach outside stock",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Set double lip at both faces",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      83,
+      -253,
+      0
+     ],
+     "Z": [
+      83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 166
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      83,
+      -127,
+      0
+     ],
+     "Z": [
+      83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 292
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      -83,
+      -127,
+      0
+     ],
+     "Z": [
+      -83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 458
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Withdraw and inspect edge witnesses",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Park, restore clips, retain transaction",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Check two face records, leak, fill, loss and clip proof",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Release once to N02 for N06",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "PASS",
+    "travel_mm": 584,
+    "feed_s": 29.2
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 0
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 0
+   }
+  ],
+  "hidden burr": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Local vacuum takeover, clips recessed, dry hood sealed",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Approach outside stock",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Set double lip at both faces",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      83,
+      -253,
+      0
+     ],
+     "Z": [
+      83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 166
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      83,
+      -127,
+      0
+     ],
+     "Z": [
+      83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 292
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      -83,
+      -127,
+      0
+     ],
+     "Z": [
+      -83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 458
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Withdraw and inspect edge witnesses",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Park, restore clips, retain transaction",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Check two face records, leak, fill, loss and clip proof",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 584
+   }
+  ],
+  "full": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 0
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Local vacuum takeover, clips recessed, dry hood sealed",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Approach outside stock",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Set double lip at both faces",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      83,
+      -253,
+      0
+     ],
+     "Z": [
+      83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 166
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      83,
+      -127,
+      0
+     ],
+     "Z": [
+      83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 292
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      -83,
+      -127,
+      0
+     ],
+     "Z": [
+      -83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 458
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Withdraw and inspect edge witnesses",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Park, restore clips, retain transaction",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Check two face records, leak, fill, loss and clip proof",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 584
+   }
+  ],
+  "vacuum": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 0
+   }
+  ],
+  "leak": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 0
+   }
+  ],
+  "wear": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 0
+   }
+  ],
+  "clip": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 0
+   }
+  ],
+  "loss": [
+   {
+    "event": "N02 seats keyed F240, forks clear, dock locked",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Local vacuum takeover, clips recessed, dry hood sealed",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Approach outside stock",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Set double lip at both faces",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 0
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      83,
+      -253,
+      0
+     ],
+     "Z": [
+      83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 166
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      83,
+      -127,
+      0
+     ],
+     "Z": [
+      83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 292
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -127,
+      0
+     ],
+     "X": [
+      -83,
+      -127,
+      0
+     ],
+     "Z": [
+      -83,
+      -127,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 458
+   },
+   {
+    "event": "Scrape to corner",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      -15
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Withdraw and inspect edge witnesses",
+    "move": {
+     "Y": [
+      0,
+      -253,
+      0
+     ],
+     "X": [
+      -83,
+      -253,
+      0
+     ],
+     "Z": [
+      -83,
+      -253,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Park, restore clips, retain transaction",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN",
+    "travel_mm": 584
+   },
+   {
+    "event": "Check two face records, leak, fill, loss and clip proof",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "X": [
+      0,
+      0,
+      0
+     ],
+     "Z": [
+      0,
+      0,
+      0
+     ],
+     "P": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "travel_mm": 584
+   }
+  ]
+ },
+ "poses": [
+  [
+   4455,
+   2510,
+   220,
+   0
+  ]
+ ],
+ "extra": []
+}

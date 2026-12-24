@@ -1,0 +1,45 @@
+step,fit,units,members,route,path,joints,minutes
+0,032 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,037 Land 19 Raised seat,1,B006,"[[2, 1, 0]]",-z,A-Regrip-cradle-B001-B006:screw 4xM5x25 5.5 Nm,2.4
+2,036 Land 31 Dock screwnest1,1,B005,"[[2, 1, 0]]",-z,A-Regrip-cradle-B001-B005:screw 2xM5x25 5.5 Nm,1.7
+3,035 Land 31 Dock screwnest1,1,B004,"[[2, 1, 0]]",-z,A-Regrip-cradle-B001-B004:screw 2xM5x25 5.5 Nm,1.7
+4,034 Land 21 Dock screwnest-1,1,B003,"[[2, 1, 0]]",-z,A-Regrip-cradle-B001-B003:screw 2xM5x25 5.5 Nm,1.7
+5,033 Land 21 Dock screwnest-1,1,B002,"[[2, 1, 0]]",-z,A-Regrip-cradle-B001-B002:screw 2xM5x25 5.5 Nm,1.7
+6,003 Dock screwnest1,1,31,"[[2, 1, 0]]",-z,A-Regrip-cradle-B004-31:screw 2xM4x10 2.8 Nm; A-Regrip-cradle-B005-31:screw 2xM4x10 2.8 Nm,2.4
+7,002 Dock screwnest-1,1,21,"[[2, 1, 0]]",-z,A-Regrip-cradle-B002-21:screw 2xM4x10 2.8 Nm; A-Regrip-cradle-B003-21:screw 2xM4x10 2.8 Nm,2.4
+8,006 Raised seat,1,19,"[[2, 1, 0]]",-z,A-Regrip-cradle-B006-19:screw 4xM4x20 2.8 Nm,2.4
+9,008 nest1 sense,1,36,"[[2, 1, 0]]",-z,A-Regrip-cradle-E040:screw 2xM4x8 2.8 Nm,1.7
+10,007 nest-1 sense,1,26,"[[2, 1, 0]]",-z,A-Regrip-cradle-E038:screw 2xM4x8 2.8 Nm,1.7
+11,012 nest11,1,34,"[[2, 1, 0]]",-z,A-Regrip-cradle-L34-31:screw 1xM4x8 2.8 Nm,1.4
+12,011 nest1-1,1,32,"[[2, 1, 0]]",-z,A-Regrip-cradle-E039:screw 1xM4x8 2.8 Nm,1.4
+13,010 nest-11,1,24,"[[2, 1, 0]]",-z,A-Regrip-cradle-L24-21:screw 1xM4x8 2.8 Nm,1.4
+14,009 nest-1-1,1,22,"[[2, 1, 0]]",-z,A-Regrip-cradle-E037:screw 1xM4x8 2.8 Nm,1.4
+15,017 nest1 lip1,1,35,"[[2, 1, 0]]",-z,A-Regrip-cradle-E036:screw 1xM4x10 2.8 Nm,1.4
+16,016 nest1 lip-1,1,33,"[[2, 1, 0]]",-z,A-Regrip-cradle-E034:screw 1xM4x10 2.8 Nm,1.4
+17,015 nest-1 lip1,1,25,"[[2, 1, 0]]",-z,A-Regrip-cradle-E032:screw 1xM4x10 2.8 Nm,1.4
+18,014 nest-1 lip-1,1,23,"[[2, 1, 0]]",-z,A-Regrip-cradle-E030:screw 1xM4x10 2.8 Nm,1.4
+19,001 Bed,1,1 2 3 6 7,"[[2, 1, 0]]",-z,A-Regrip-cradle-B001-1:screw 12xM5x12 5.5 Nm,7.2
+20,024 Runner-190,1,4,"[[2, 1, 0]]",-z,A-Regrip-cradle-E004:screw 2xM5x16 5.5 Nm; A-Regrip-cradle-E003:screw 2xM5x16 5.5 Nm,2.4
+21,026 Block-190,1,5,"[[2, 1, 0]]",-z,A-Regrip-cradle-E007:screw 4xM5x10 5.5 Nm,2.4
+22,031 Bridge,1,11,"[[2, 1, 0]]",-z,A-Regrip-cradle-E009:screw 4xM5x16 5.5 Nm,2.4
+23,028 Boom,1,12,"[[1, -1, 0]]",+y,A-Regrip-cradle-E010:screw 4xM5x20 5.5 Nm,2.4
+24,023 Z braked screw,1,13,"[[1, -1, 0]]",+y,A-Regrip-cradle-E011:screw 2xM5x16 5.5 Nm,1.7
+25,021 Lift saddle,1,14 14g,"[[1, -1, 0]]",+y,A-Regrip-cradle-E014:screw 2xM5x20 5.5 Nm,1.7
+26,022 Index arm,1,15,"[[1, -1, 0]]",+y,A-Regrip-cradle-E015:screw 2xM5x20 5.5 Nm,1.7
+27,020 Quarter stop rotary drive,1,16,"[[1, -1, 0]]",+y,A-Regrip-cradle-E016:screw 4xM5x20 5.5 Nm,2.4
+28,038 Hook beam,1,A1,"[[1, -1, 0]]",+y,A-Regrip-cradle-LA1-16:screw 2xM4x16 2.8 Nm,1.7
+29,039 Hook rail,1,A2 A3 A4,"[[1, -1, 0]]",+y,A-Regrip-cradle-A2-Hook_beam:screw 1xM3x10 1.2 Nm,1.4
+30,005 hook1,1,38 39 37,"[[0, 1, 0]]",-x,A-Regrip-cradle-A4-hook1:bond,5
+31,004 hook-1,1,28 29 27,"[[1, -1, 30], [2, 1, 0]]",-z then +y last 30 mm,A-Regrip-cradle-A3-hook-1:bond,5
+32,043 Hook tab1,1,A8,"[[1, -1, 0]]",+y,A-Regrip-cradle-A8-hook1:bond,5
+33,042 Hook tab-1,1,A7,"[[2, 1, 0]]",-z,A-Regrip-cradle-A7-hook-1:bond,5
+34,045 Probe arm1,1,A10,"[[1, -1, 0]]",+y,A-Regrip-cradle-A10-Hook_beam:screw 1xM2.5x12 0.7 Nm,1.5
+35,019 hook1 probe,1,40,"[[1, -1, 0]]",+y,A-Regrip-cradle-A10-hook1_probe:screw 1xM4x10 2.8 Nm,1.4
+36,044 Probe arm-1,1,A9,"[[2, 1, 0]]",-z,A-Regrip-cradle-A9-Hook_beam:screw 1xM2.5x12 0.7 Nm,1.5
+37,018 hook-1 probe,1,30,"[[1, -1, 0]]",+y,A-Regrip-cradle-A9-hook-1_probe:screw 1xM4x10 2.8 Nm,1.4
+38,041 Hook actuator1,1,A6,"[[0, 1, 0]]",-x,A-Regrip-cradle-A6-Hook_beam:screw 2xM4x25 2.8 Nm; A-Regrip-cradle-LA8-A6:screw 1xM5x35 5.5 Nm,2.0
+39,040 Hook actuator-1,1,A5,"[[0, -1, 0]]",+x,A-Regrip-cradle-A5-Hook_beam:screw 2xM4x10 2.8 Nm; A-Regrip-cradle-LA7-A5:screw 1xM4x30 2.8 Nm,2.0
+40,025 Runner160,1,8,"[[1, -1, 0]]",+y,A-Regrip-cradle-E006:screw 2xM5x16 5.5 Nm; A-Regrip-cradle-E005:screw 2xM5x16 5.5 Nm,2.4
+41,027 Block160,1,9,"[[1, -1, 0]]",+y,A-Regrip-cradle-E012:screw 2xM5x16 5.5 Nm,1.7
+42,029 Profile camera,1,41,"[[2, 1, 0]]",-z,A-Regrip-cradle-E013:screw 2xM4x10 2.8 Nm,1.7
+43,030 Y belt servo,1,10,"[[2, 1, 0]]",-z,A-Regrip-cradle-E008:screw 2xM4x8 2.8 Nm,1.7

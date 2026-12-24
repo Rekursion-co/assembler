@@ -1,0 +1,25 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,DIO8,1,exhaust watch
+2,DIO8,2,H-Polymer/Z4 Shutter hoist motor at top
+2,DIO8,3,H-Polymer/Z4 Shutter hoist motor at bottom
+2,DIO8,4,heater
+2,DIO8,5,Heated chuck strips
+2,DIO8,9,heater power switch
+2,DIO8,10,Heated chuck strips power switch
+3,RL8,1,H-Polymer/Z4 Shutter hoist motor up
+3,RL8,2,H-Polymer/Z4 Shutter hoist motor down
+3,RL8,3,H-Polymer/Z4 Shutter hoist motor brake
+3,RL8,4,heater
+3,RL8,5,Heated chuck strips
+4,AO8,1,H-Polymer/Z6a braked lift-1 setpoint
+4,AO8,2,H-Polymer/Z6b braked lift1 setpoint
+5,AI8,1,H-Polymer/Z6a braked lift-1 position
+5,AI8,2,H-Polymer/Z6b braked lift1 position
+5,AI8,3,IR and profile
+6,TC1,1,heater 1
+6,TC1,2,heater 2
+7,TC1,1,Heated chuck strips 1
+7,TC1,2,Heated chuck strips 2

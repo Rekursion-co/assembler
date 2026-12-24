@@ -1,0 +1,31 @@
+step,fit,units,members,route,path,joints,minutes
+0,022 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,011 Lug1 (start a bench sub-assembly),1,17,,place in bench vice or on datum plate,,2
+2,013 Skid1,1,16,"[[2, 1, 0]]",-z,C-Board-production-E018:screw 3xM3x12 1.2 Nm,2.0
+3,008 Brace-1,1,8,"[[2, 1, 0]]",-z,C-Board-production-L8-16:screw 1xM4x16 2.8 Nm,1.4
+4,009 Brace1,1,18,"[[2, 1, 0]]",-z,C-Board-production-L18-16:screw 1xM4x16 2.8 Nm,1.4
+5,012 Skid-1,1,6,"[[2, 1, 0]]",-z,C-Board-production-E014:screw 1xM4x16 2.8 Nm; C-Board-production-E015:screw 1xM4x16 2.8 Nm,1.7
+6,010 Lug-1,1,7,"[[2, 1, 0]]",-z,C-Board-production-E013:screw 3xM3x12 1.2 Nm,2.0
+7,014 Coupon,1,23,"[[2, 1, 0]]",-z,C-Board-production-E016:screw 2xM2.5x6 0.7 Nm; C-Board-production-E017:screw 2xM2.5x6 0.7 Nm,3.1
+8,016 Register pin-1,1,9,"[[2, 1, 0]]",-z,C-Board-production-E020:press spigot,5
+9,017 Register pin1,1,19,"[[2, 1, 0]]",-z,C-Board-production-E021:press spigot,5
+10,011 Lug1 (start a bench sub-assembly),1,17,,place in bench vice or on datum plate,,2
+11,001 Bed,1,1 10 20,"[[2, 1, 0]]",-z,C-Board-production-B001-1:screw 14xM5x12 5.5 Nm,7.9
+12,003 Brake lift stage1,1,12 13,"[[2, 1, 0]]",-z,C-Board-production-E002:screw 14xM4x10 2.8 Nm,5.9
+13,026 Land 16 Skid1,1,B005,"[[2, 1, 0]]",-z,C-Board-production-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+14,025 Land 16 Skid1,1,B004,"[[2, 1, 0]]",-z,C-Board-production-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+15,024 Land 6 Skid-1,1,B003,"[[2, 1, 0]]",-z,C-Board-production-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+16,023 Land 6 Skid-1,1,B002,"[[2, 1, 0]]",-z,C-Board-production-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+17,002 Brake lift stage-1,1,2 3 4,"[[2, 1, 0]]",-z,C-Board-production-E001:screw 14xM3x10 1.2 Nm,5.9
+18,007 Tie,1,15 22,"[[2, 1, 0]]",-z,C-Board-production-E008:screw 2xM4x12 2.8 Nm,1.7
+19,005 Seat optical switch1,1,21,"[[1, -1, 0]]",+y,C-Board-production-E011:screw 2xM2x8 0.35 Nm,2.0
+20,006 Blade-1,1,5,"[[2, 1, 0]]",-z,C-Board-production-L5-22:screw 1xM4x16 2.8 Nm; C-Board-production-E006:screw 2xM4x12 2.8 Nm,2.0
+21,004 Seat optical switch-1,1,11,"[[1, -1, 0]]",+y,C-Board-production-E007:screw 2xM2x8 0.35 Nm,2.0
+22,030 Land 18 Brace1,1,B009,"[[2, 1, 0]]",-z,C-Board-production-B001-B009:screw 2xM4x20 2.8 Nm,1.7
+23,029 Land 18 Brace1,1,B008,"[[2, 1, 0]]",-z,C-Board-production-B001-B008:screw 2xM4x20 2.8 Nm,1.7
+24,028 Land 8 Brace-1,1,B007,"[[2, 1, 0]]",-z,C-Board-production-B001-B007:screw 2xM4x20 2.8 Nm,1.7
+25,027 Land 8 Brace-1,1,B006,"[[2, 1, 0]]",-z,C-Board-production-B001-B006:screw 2xM4x20 2.8 Nm,1.7
+26,021 X guide motor,1,26 25,"[[2, 1, 0]]",-z,C-Board-production-E023:screw 2xM4x10 2.8 Nm; C-Board-production-E024:screw 2xM4x10 2.8 Nm,10.4
+27,020 Camera,1,27,"[[1, -1, 0]]",+y,C-Board-production-E026:screw 2xM4x8 2.8 Nm,1.7
+28,019 Objective,1,28,"[[1, -1, 0]]",+y,C-Board-production-E027:screw 1xM4x8 2.8 Nm,1.4
+29,018 Strobe,1,29,"[[1, -1, 0]]",+y,C-Board-production-E028:stretch fit,3

@@ -1,0 +1,21 @@
+name,block,inputs,value,unit,meaning
+ES,E-STOP,17 18,3,ms filter,"no emergency stop pressed, no smoke, no open button pressed. Double NC, test 13 and 14"
+D1,E-GATE,19 20,3,ms filter,"door 1 closed and locked. Double NC, test 15 and 16"
+D2,E-GATE,21 22,3,ms filter,"door 2 closed and locked. Double NC, test 13 and 14"
+D3,E-GATE,23 24,3,ms filter,"door 3 closed and locked. Double NC, test 15 and 16"
+P1,USER RESTART MONITORED,D1 8,,,door 1 was closed and then its own button outside was pressed and let go
+P2,USER RESTART MONITORED,D2 11,,,the same for door 2
+P3,USER RESTART MONITORED,D3 12,,,the same for door 3
+BUTTON,OR,8 11 12,,,any of the three reset buttons
+PE,USER RESTART MONITORED,ES BUTTON,,,after an emergency stop any of the three buttons
+RUN,AND,P1 P2 P3 PE,,,the line may run
+ON,DELAY rising edge,RUN,5.0,s,"horn first, then power"
+POWER,DELAY falling edge,ON,1.5,s,the drives brake under control before power goes
+KFAULT,OSSD DOUBLE,5 6 POWER 7,0.3,s external K delay,"outputs of K1 and K2, their mirror contacts on terminal 7. The value KFAULT is its ERROR OUT"
+OFF,NOT,POWER,,,
+STILL,DELAY rising edge,OFF,17.0,s,nothing can move any more
+ASK,NOT,ES,,,"an open button is pressed, or an emergency stop"
+GOOD,NOT,KFAULT,,,both main contactors have really opened
+UNLOCK,AND,STILL ASK GOOD,,,the locks may get power
+Q3,OSSD SINGLE,9 UNLOCK,,,"output of K3, automatic"
+Q5,OSSD SINGLE,10 RUN,,,"output of K5, automatic. It drops at once, so the computer stops the axes while power is still on"

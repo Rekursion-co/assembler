@@ -1,0 +1,44 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+H-Turning-B001-1,025,001,B001,1,Sole plate,Bed,screw,M5x16,20,counterbore,,5.5,3464,71.919,714.1,14.55,
+H-Turning-E024,001,024,2,3,Column,Head,screw,M5x25,4,counterbore,,5.5,3834,50.027,604.6,3.8,
+H-Turning-E007,001,008,1,16,Bed,Slide riser,screw,M4x25,6,counterbore,,2.8,2371,9.329,46.6,45.74,
+H-Turning-E020,021,001,30,2,Rear,Column,screw,M5x16,10,pan head,,5.5,942,5.796,383.5,3.69,
+H-Turning-L1-27,001,022,1,27,Bed,Door,contact land,,0,,,,,5.369,381.4,,
+H-Turning-E025,023,024,4,3,Servo spindle,Head,plain slide,,0,,,,,5.005,379.5,9,"joint of Servo spindle, drawn in Units/"
+H-Turning-L1-28,001,019,1,28,Bed,Shield -169,contact land,,0,,,,,4.809,24.0,,
+H-Turning-L1-29,001,020,1,29,Bed,Shield 164,contact land,,0,,,,,4.492,22.5,,
+H-Turning-L1-30,001,021,1,30,Bed,Rear,contact land,,0,,,,,4.122,375.1,,
+H-Turning-E008,008,009,16,17,Slide riser,Cross guide,plain slide,,0,,,,,3.331,16.7,9,"joint of Cross guide, drawn in Units/"
+H-Turning-E021,019,021,28,30,Shield -169,Rear,contact land,,0,,,,,2.97,14.9,,
+H-Turning-E023,020,021,29,30,Shield 164,Rear,contact land,,0,,,,,2.833,14.2,,
+H-Turning-E001,001,002,1,9,Bed,Guided electric lift,screw,M5x16,4,vendor flange,,5.5,3834,2.389,366.5,6.28,
+H-Turning-L29-27,020,022,29,27,Shield 164,Door,contact land,,0,,,,,0.969,10.0,,
+H-Turning-E022,019,022,28,27,Shield -169,Door,contact land,,0,,,,,0.902,10.0,,
+H-Turning-E010,001,012,1,26,Bed,Optical gauge,screw,M4x10,2,vendor flange,,2.8,2371,0.841,10.0,71.12,
+H-Turning-E017,014,015,23,24,Carriage,Blade clamp,plain slide,,0,,,,,0.534,98.6,9,"joint of Blade clamp, drawn in Units/"
+H-Turning-E004,004,005,11,12,Cassette seat,Catch cup,screw,M4x16,4,countersunk,,2.8,988,0.476,98.6,6.01,
+H-Turning-E005,005,006,12,13,Catch cup,Photogate collar,screw,M2.5x8,4,countersunk,,0.7,376,0.377,98.6,2.29,
+H-Turning-E003,003,004,10,11,Ram,Cassette seat,screw,M4x10,2,counterbore,,2.8,2371,0.284,98.6,7.21,
+H-Turning-L17-19,009,010,17,19,Cross guide,Feed motor wall 2,plain slide,,0,,,,,0.05,98.6,9,"joint of Cross guide, drawn in Units/"
+H-Turning-E011,009,010,17,18,Cross guide,Feed motor wall 1,plain slide,,0,,,,,0.05,98.6,9,"joint of Cross guide, drawn in Units/"
+H-Turning-L17-20,009,010,17,20,Cross guide,Feed motor wall 3,plain slide,,0,,,,,0.009,98.6,9,"joint of Cross guide, drawn in Units/"
+H-Turning-E018,013,015,25,24,Parting insert,Blade clamp,plain slide,,0,,,,,0.004,98.6,9,"joint of Blade clamp, drawn in Units/"
+H-Turning-K01-27,022,026,27,K01,Door,Corner block Door Bed 1,screw,M3x10,4,pan head,,1.2,331,0.0,98.6,2.02,
+H-Turning-K01-1,001,026,1,K01,Bed,Corner block Door Bed 1,screw,M4x20,2,counterbore,,2.8,2371,0.0,98.6,7.21,
+H-Turning-K02-27,022,027,27,K02,Door,Corner block Door Bed 2,screw,M3x10,4,pan head,,1.2,331,0.0,98.6,2.02,
+H-Turning-K02-1,001,027,1,K02,Bed,Corner block Door Bed 2,screw,M4x20,2,counterbore,,2.8,2371,0.0,98.6,7.21,
+H-Turning-K03-28,019,028,28,K03,Shield -169,Corner block Shield -169 Bed 1,screw,M4x12,2,pan head,,2.8,593,0.0,10.0,80.0,
+H-Turning-K03-1,001,028,1,K03,Bed,Corner block Shield -169 Bed 1,screw,M4x20,2,counterbore,,2.8,2371,0.0,10.0,71.12,
+H-Turning-K04-28,019,029,28,K04,Shield -169,Corner block Shield -169 Bed 2,screw,M4x12,2,pan head,,2.8,593,0.0,10.0,80.0,
+H-Turning-K04-1,001,029,1,K04,Bed,Corner block Shield -169 Bed 2,screw,M4x20,2,counterbore,,2.8,2371,0.0,10.0,71.12,
+H-Turning-K05-29,020,030,29,K05,Shield 164,Corner block Shield 164 Bed 1,screw,M4x12,2,pan head,,2.8,593,0.0,10.0,80.0,
+H-Turning-K05-1,001,030,1,K05,Bed,Corner block Shield 164 Bed 1,screw,M4x20,2,counterbore,,2.8,2371,0.0,10.0,71.12,
+H-Turning-K06-29,020,031,29,K06,Shield 164,Corner block Shield 164 Bed 2,screw,M4x12,2,pan head,,2.8,593,0.0,10.0,80.0,
+H-Turning-K06-1,001,031,1,K06,Bed,Corner block Shield 164 Bed 2,screw,M4x20,2,counterbore,,2.8,2371,0.0,10.0,71.12,
+H-Turning-E002,002,003,9,10,Guided electric lift,Ram,actuator rod,,0,,,,,1.567,364.5,43.4,actuator rod
+H-Turning-E009,007,011,14,15,Spacer,Tubular remnant,workpiece,,0,,,,,0.087,98.6,99,"work held together, not a joint of the machine"
+H-Turning-E027,023,018,4,5,Servo spindle,Draw chuck,plain slide,,0,,,,,2.713,368.1,9,"joint of Servo spindle, drawn in Units/"
+H-Turning-E028,018,016,5,7,Draw chuck,Split shoe -1,plain slide,,0,,,,,0.147,98.6,4.0,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+H-Turning-E029,018,017,5,8,Draw chuck,Split shoe 1,plain slide,,0,,,,,0.147,98.6,4.0,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+H-Turning-E019,001,001,1,2,Bed,Column,one piece,,0,,,,,17.623,442.6,99,
+free-0,006,007,13,14,Photogate collar,Spacer,work rests here,,,,,,,,,,

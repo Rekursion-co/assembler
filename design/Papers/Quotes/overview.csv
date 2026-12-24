@@ -1,0 +1,8 @@
+pack,lines,expected_USD,of_it_guessed_USD,first_ten
+Workshop machines,20,89156,34249,"First used mill, 1,050 mm ta; Second used mill, smaller; Third used mill, smaller; Used lathe; Connecting them, coolant, ai; Moving and setting up the ma; Surface plate, height gauge,; Tool holders BT40 with colle; Vices, 6 inch precision; Tumbler, belt grinder, hand "
+Drives and motion,285,32408,3672,42CME08-BZ; Actuonix L12-30-50-12-I; 42CME06; Actuonix L12-30-210-12-I; JKK60-5-C-400-A1-F5; 8 x 10 ball screw to drawing; Actuonix L12-30-100-12-I; DDR-60G-12; JKK60-5-C-300-A1-F5; EG17-G5
+Metal and stock,119,25838,1021,aluminium cut to size; aluminium bar; S275JR; aluminium bar; frame: SHS 100x100x9; frame: sheet 2; frame: flat 40x20; frame: sheet 5; POM-C natural; frame: RHS 100x50x6
+Other bought parts,293,19894,1989,CL57E-4A; Closed guard round the line; NDR-480-48; 775-5381; 24 V vacuum pump 3-6 L/min; D2MQ-1; SSG1-20; NDR-480-24; ITS-LS2924B-D-24VDC; VT307V-5G1-01
+Sensors and cameras,52,14835,593,"HG-C1030-P; IMX335-USB; ILD1220-10; CS-5MB; PSE541-M5; fanless N100, 2 x i226-V; CS-5M; E2S-W15 1M; ILD1220-50; K8AK-TH11S 24VAC/DC"
+Control and power,85,13298,3845,"26244; 25821; EX-19B-PN; Modbus RTU Relay (D); power cable 4 x 0.75 mm2; 26211; brake chopper 48 V, 100 W re; SRFD2-1000HJ; SC1176; D1D40"
+Contract work,4,2452,0,"Clear anodising; Paint and oil for the steel; Circuit boards; Bench and Winding stations, "

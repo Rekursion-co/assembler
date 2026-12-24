@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Polymer,H-Polymer/X1,x,head,servo,X stage,1,126.0,mm,0.46,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,935,0.047,0.05,6.9,7.9,2.6,0.2,0.2,0.2,16.8,none,
+H-Polymer,H-Polymer/Y2,y,lift,servo,"transfer drive-1, transfer drive1",2,590.0,mm,3.1,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1798,0.038,0.045,6.4,6.6,1.3,2.2,0.16,0.2,20.0,none,ganged pair
+H-Polymer,H-Polymer/Y3,y,head,servo,"Y linear motor-1, Y linear motor1",2,78.0,mm,0.86,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1849,0.019,0.024,12.8,12.0,1.3,0.2,0.08,0.1,15.5,none,ganged pair
+H-Polymer,H-Polymer/Z4,z,door,gear,Shutter hoist motor,1,230.0,mm,0.57,0,,24 V worm gearmotor,built in,"24 V relay module, switched group",,,,,,,,1.0,,24,self-locking,worm gear: stays where it is on power loss
+H-Polymer,H-Polymer/Z5,z,head,servo,Z screw module,1,71.8,mm,0.27,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1774,0.021,0.025,11.7,11.9,1.4,0.1,0.09,0.1,15.9,brake,
+H-Polymer,H-Polymer/Z6,z,lift,micro,"braked lift-1, braked lift1",2,20.0,mm,1.32,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,1.9,,,,0.25,,3,self-locking,"ganged pair, each pushes a wedge that rises 1 for 1"
+H-Polymer,H-Polymer/F7,feed,,servo,dry feed encoder,1,0.0,mm,0.5,40,"calculated, see forces.csv",CS-42S,"geared extruder, 7.5 mm lead",4-axis EtherCAT step drive,480,0.09,0.095,4.2,4.7,5.0,0.1,0.32,0.3,5.7,none,filament feed

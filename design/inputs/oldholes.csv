@@ -1,0 +1,44 @@
+machine,part,axis,x,y,z,diameter,depth,into,kind,M,style,cbore,cbore_depth,thread,joint,old,unit
+A-Regrip-cradle,Index arm,z,983.787,2132.287,734.0,4.5,28.0,-1,clearance,4,counterbore,8.0,16.0,0,A-Regrip-cradle-E016,Quarter stop rotary drive,units_A-Regrip-cradle_R7_plate
+A-Regrip-cradle,Index arm,z,1016.213,2164.713,734.0,4.5,28.0,-1,clearance,4,counterbore,8.0,16.0,0,A-Regrip-cradle-E016,Quarter stop rotary drive,units_A-Regrip-cradle_R7_plate
+A-Regrip-cradle,Hook beam,z,1000.0,2140.394,666.0,4.5,16.0,1,clearance,4,counterbore,8.0,4.3,0,A-Regrip-cradle-LA1-16,Quarter stop rotary drive,units_A-Regrip-cradle_R7_hub
+A-Regrip-cradle,Hook beam,z,1000.0,2156.606,666.0,4.5,16.0,1,clearance,4,counterbore,8.0,4.3,0,A-Regrip-cradle-LA1-16,Quarter stop rotary drive,units_A-Regrip-cradle_R7_hub
+E-Drive,Inertia reference,z,1000.0,2115.0,632.0,3.4,12.0,-1,clearance,3,counterbore,6.5,3.3,0,E-Drive-E027,Spindle,units_E-Drive_R2_spindle
+E-Metrology,quill,z,993.686,2186.686,723.0,3.3,7.0,1,tapped,4,,0,0,5.0,E-Metrology-E016,hollow servo,units_E-Metrology_R3_housing
+E-Metrology,quill,z,1006.314,2199.314,723.0,3.3,7.0,1,tapped,4,,0,0,5.0,E-Metrology-E016,hollow servo,units_E-Metrology_R3_housing
+E-Rotary,guided quill,z,993.686,2166.686,723.0,3.3,7.0,1,tapped,4,,0,0,5.0,E-Rotary-E038,encoder servo,units_E-Rotary_R3_housing
+E-Rotary,guided quill,z,1006.314,2179.314,723.0,3.3,7.0,1,tapped,4,,0,0,5.0,E-Rotary-E038,encoder servo,units_E-Rotary_R3_housing
+E-Winder,Nozzle bracket,x,924.0,2192.65,625.5,3.4,41.0,1,clearance,3,counterbore,6.5,32.0,0,E-Winder-E026,Capstan drive,units_E-Winder_R9_block
+E-Winder,Nozzle bracket,x,924.0,2208.9,625.5,3.4,41.0,1,clearance,3,counterbore,6.5,32.0,0,E-Winder-E026,Capstan drive,units_E-Winder_R9_block
+E-Winder,Slide,x,1050.0,2190.0,625.5,4.5,45.0,-1,clearance,4,counterbore,8.0,33.0,0,E-Winder-E025,Capstan drive,units_E-Winder_R9_block
+E-Winder,Slide,x,1050.0,2205.0,625.5,4.5,45.0,-1,clearance,4,counterbore,8.0,33.0,0,E-Winder-E025,Capstan drive,units_E-Winder_R9_block
+H-Mill-drill,Ram,y,1000.0,2260.0,706.25,4.2,13.5,1,tapped,5,,0,0,11.0,H-Mill-drill-E034,Spring draw spindle,units_H-Mill-drill_R5_lug
+H-Mill-drill,Ram,y,1000.0,2260.0,739.75,4.2,13.5,1,tapped,5,,0,0,11.0,H-Mill-drill-E034,Spring draw spindle,units_H-Mill-drill_R5_lug
+H-Turning,Draw chuck,z,978.673,2218.673,700.0,5.5,25.0,1,clearance,5,counterbore,10.0,10.0,0,H-Turning-E027,Servo spindle,units_H-Turning_R5_spindle
+H-Turning,Draw chuck,z,1021.327,2261.327,700.0,5.5,25.0,1,clearance,5,counterbore,10.0,10.0,0,H-Turning-E027,Servo spindle,units_H-Turning_R5_spindle
+N17,Pan,z,1396.75,2124.5,465.0,2.5,5.0,-1,tapped,3,,0,0,4.0,N17-L1-30,inner cable guide -120,feeds_N17_inner_guide_0_channel
+N17,Pan,z,1419.25,2124.5,465.0,2.5,5.0,-1,tapped,3,,0,0,4.0,N17-L1-30,inner cable guide -120,feeds_N17_inner_guide_0_channel
+N17,Pan,z,1396.75,2355.5,465.0,2.5,5.0,-1,tapped,3,,0,0,4.0,N17-L1-31,inner cable guide 111,feeds_N17_inner_guide_1_channel
+N17,Pan,z,1419.25,2355.5,465.0,2.5,5.0,-1,tapped,3,,0,0,4.0,N17-L1-31,inner cable guide 111,feeds_N17_inner_guide_1_channel
+N17,Roof body 1,z,579.75,2124.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L23-4,outer cable guide -120,feeds_N17_outer_guide_0_channel
+N17,Roof body 1,z,602.25,2124.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L23-4,outer cable guide -120,feeds_N17_outer_guide_0_channel
+N17,Roof body 2,z,579.75,2355.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L24-4,outer cable guide 111,feeds_N17_outer_guide_1_channel
+N17,Roof body 2,z,602.25,2355.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L24-4,outer cable guide 111,feeds_N17_outer_guide_1_channel
+N17,Roof body 2,z,1396.75,2355.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L31-4,inner cable guide 111,feeds_N17_inner_guide_1_channel
+N17,Roof body 2,z,1419.25,2355.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L31-4,inner cable guide 111,feeds_N17_inner_guide_1_channel
+N17,Roof body 1,z,1396.75,2124.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L30-4,inner cable guide -120,feeds_N17_inner_guide_0_channel
+N17,Roof body 1,z,1419.25,2124.5,840.0,3.4,5.0,-1,clearance,3,countersunk,6,1.86,0,N17-L30-4,inner cable guide -120,feeds_N17_inner_guide_0_channel
+E-Conversion,Extension beam,z,985.5,2329.0,867.0,4.5,20.0,-1,clearance,4,counterbore,8.0,8.0,0,E-Conversion-E034,Guided truck,feeds_E-Conversion_Y1_truck
+E-Conversion,Extension beam,z,1015.5,2413.0,867.0,4.5,20.0,-1,clearance,4,counterbore,8.0,8.0,0,E-Conversion-E034,Guided truck,feeds_E-Conversion_Y1_truck
+N16,Cassette hanger L,x,688.0,2256.25,640.2,4.2,15.0,1,tapped,5,,0,0,12.0,stencil frame,Foil,
+N16,Cassette hanger L,x,688.0,2316.25,640.2,4.2,15.0,1,tapped,5,,0,0,12.0,stencil frame,Foil,
+N16,Cassette hanger L,x,688.0,2376.25,640.2,4.2,15.0,1,tapped,5,,0,0,12.0,stencil frame,Foil,
+N16,Cassette hanger L,x,688.0,2436.25,640.2,4.2,15.0,1,tapped,5,,0,0,12.0,stencil frame,Foil,
+N16,Cassette hanger R,x,962.0,2256.25,640.2,4.2,20.0,-1,tapped,5,,0,0,17.0,stencil frame,Foil,
+N16,Cassette hanger R,x,962.0,2321.25,640.2,4.2,20.0,-1,tapped,5,,0,0,17.0,stencil frame,Foil,
+N16,Cassette hanger R,x,962.0,2371.25,640.2,4.2,20.0,-1,tapped,5,,0,0,17.0,stencil frame,Foil,
+N16,Cassette hanger R,x,962.0,2436.25,640.2,4.2,20.0,-1,tapped,5,,0,0,17.0,stencil frame,Foil,
+N16,Cassette hanger L,x,688.0,2233.75,640.2,5.5,20.0,1,clearance,5,countersunk,10.4,3.1,0,stencil frame,Foil,
+N16,Cassette hanger L,x,688.0,2458.75,640.2,5.5,20.0,1,clearance,5,countersunk,10.4,3.1,0,stencil frame,Foil,
+N16,Cassette hanger R,x,962.0,2233.75,640.2,5.5,20.0,-1,clearance,5,countersunk,10.4,3.1,0,stencil frame,Foil,
+N16,Cassette hanger R,x,962.0,2458.75,640.2,5.5,20.0,-1,clearance,5,countersunk,10.4,3.1,0,stencil frame,Foil,

@@ -1,0 +1,11 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,C-Passive-scanner/Y1a Linear motor trackL,3,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-02.2,motor cable,2,,5.0,48,2.5,
+W002,C-Passive-scanner/Y1b Linear motor trackR,16,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-02.3,motor cable,2,,5.0,48,2.5,
+W003,C-Passive-scanner/Z2a Servo wedge liftL,2,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-02.4,motor cable,2,,5.0,48,2.5,
+W004,C-Passive-scanner/Z2b Servo wedge liftR,15,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-03.1,motor cable,2,,5.0,48,2.5,
+W005,C-Passive-scanner/Z3 Load servo0,60,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,0.72,12,0.25,0.23
+W006,C-Passive-scanner/Z4 Load servo1,65,"setpoint, position, 12 V, 0 V",AO8,2,2,shielded signal,5,0.25,0.69,12,0.25,0.22
+W007,C-Passive-scanner/Z5 Load servo2,70,"setpoint, position, 12 V, 0 V",AO8,2,3,shielded signal,5,0.25,0.68,12,0.25,0.22
+W008,C-Passive-scanner/Z6 Load servo3,75,"setpoint, position, 12 V, 0 V",AO8,2,4,shielded signal,5,0.25,0.7,12,0.25,0.23
+W009,Camera,57,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.64,24,0.02,0.01
+W010,Battery ohmmeter and relay bank,58,each wire goes to a pair of relay contacts on the rail,AI8,3,5,signal,18,0.25,0.77,24,0.1,0.05

@@ -1,0 +1,35 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,rear column,1 2 3,MAKE,EN AW-6082-T651,340x550x405,13.6877,"clear anodise 10 um, mask bores",mechanical,2025.3,35
+002,tab-1,22,MAKE,EN 1.4310 spring strip,15x155x0.4,0.0073,zinc phosphate and oil,loose tool or test piece,0,0
+003,flex-1,23,MAKE,EN 1.4310 spring strip,70x155x0.4,0.0341,zinc phosphate and oil,loose tool or test piece,0,0
+004,tab1,59,MAKE,EN 1.4310 spring strip,15x155x0.4,0.0073,zinc phosphate and oil,loose tool or test piece,0,0
+005,flex1,60,MAKE,EN 1.4310 spring strip,70x155x0.4,0.0341,zinc phosphate and oil,loose tool or test piece,0,0
+006,sheet centre,62,MAKE,EN 1.4310 spring strip,40x155x0.4,0.0195,zinc phosphate and oil,loose tool or test piece,0,0
+007,braked shoe cylinder,4,BUY,purchased,36x120x130,0.5616,none,axis N10/Z7,111.4,0
+008,crown ram,5,MAKE,S275JR,16x100x20,0.2512,zinc phosphate and oil,mechanical,110.0,4
+009,radius insert,6,MAKE,POM-C natural,26x120x5,0.022,none,mechanical,35.0,2
+010,printed nest,63,MAKE,POM-C natural,100x80x60,0.6768,none,loose tool or test piece,0,0
+011,latching magnet-1,21,BUY,purchased,12x70x17.6,0.0148,none,magnet,35.0,2
+012,latching magnet1,58,BUY,purchased,12x70x17.6,0.0148,none,magnet,35.0,2
+013,finger-1,24,MAKE,EN AW-6082-T651,10x50x55,0.0742,"clear anodise 10 um, mask bores",mechanical,35.0,2
+014,finger1,61,MAKE,EN AW-6082-T651,10x50x55,0.0742,"clear anodise 10 um, mask bores",mechanical,35.0,2
+015,floating plunger-1,20 16 17 18 19 12 13 14 15,BUY,telescopic drive stage,18x50x122,0.2653,none,axis N10/Z6,35.0,0
+016,floating plunger1,57 53 54 55 56 49 50 51 52,BUY,telescopic drive stage,18x50x122,0.2653,none,axis N10/Z6,35.0,0
+017,force gripper,45,BUY,purchased,138x55x20,0.1518,none,axis N10/X1,35.0,2
+018,sleeve2,44 32 33 34 35 36 37 38 39 40 41 42 43 28 29 30 31,BUY,telescopic drive stage,42x50x100,0.3276,none,axis N10/Z5,35.0,0
+019,vision IR,7,BUY,purchased,20x36x20,0.0144,none,analog,10.0,0
+020,sled-1,11,MAKE,EN AW-6082-T651,22x64x5,0.019,"clear anodise 10 um, mask bores",mechanical,35.0,5
+021,sled1,48,MAKE,EN AW-6082-T651,22x64x5,0.019,"clear anodise 10 um, mask bores",mechanical,35.0,4
+022,extension-1,10 9,BUY,telescopic drive stage,24x522x34,1.0433,none,axis N10/Y3,708.9,0
+023,extension1,47 46,BUY,telescopic drive stage,24x522x34,1.0433,none,axis N10/Y3,709.0,0
+024,camera mount,8,MAKE,EN AW-6082-T651,20x224x18,0.2177,"clear anodise 10 um, mask bores",mechanical,63.4,2
+025,sled0,27,MAKE,EN AW-6082-T651,22x64x5,0.019,"clear anodise 10 um, mask bores",mechanical,37.8,6
+026,extension0,26 25,BUY,telescopic drive stage,24x522x34,1.0433,none,axis N10/Y4,826.6,0
+027,Sole plate,B001,MAKE,EN AW-6082-T651,352x799.5x10,7.5984,"clear anodise 10 um, mask bores",mechanical,521.5,22
+028,Land 22 tab-1,B002,MAKE,EN AW-6082-T651,15x48x116,0.2255,"clear anodise 10 um, mask bores",mechanical,110.6,2
+029,Land 22 tab-1,B003,MAKE,EN AW-6082-T651,15x48x116,0.2255,"clear anodise 10 um, mask bores",mechanical,110.0,2
+030,Land 59 tab1,B004,MAKE,EN AW-6082-T651,15x48x116,0.2255,"clear anodise 10 um, mask bores",mechanical,110.3,2
+031,Land 59 tab1,B005,MAKE,EN AW-6082-T651,15x48x116,0.2255,"clear anodise 10 um, mask bores",mechanical,110.0,2
+032,Land 62 sheet centre,B006,MAKE,EN AW-6082-T651,40x48x116,0.6013,"clear anodise 10 um, mask bores",mechanical,115.2,2
+033,Land 62 sheet centre,B007,MAKE,EN AW-6082-T651,40x48x116,0.6013,"clear anodise 10 um, mask bores",mechanical,114.9,2
+034,Part eye,W1,BUY,purchased,40x12x24,0.0346,none,switch,10.0,0

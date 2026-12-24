@@ -1,0 +1,204 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,N17-B001-1,1,Pan,581.25,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,581.25,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,665.0,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,665.0,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,748.75,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,748.75,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,832.5,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,832.5,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,916.25,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,916.25,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1000.0,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1000.0,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1083.75,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1083.75,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1167.5,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1167.5,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1251.25,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1251.25,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1335.0,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1335.0,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1418.75,2180.625,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-B001-1,1,Pan,1418.75,2299.375,465.0,z,-1,5.5,5.0,clearance,5,countersunk,10,3.1,0
+001,N17-SL46,1,Pan,708.0,2125.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL49,1,Pan,722.0,2125.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL55,1,Pan,708.0,2355.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL58,1,Pan,722.0,2355.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL64,1,Pan,1349.0,2125.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL67,1,Pan,1363.0,2125.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL73,1,Pan,1349.0,2355.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL76,1,Pan,1363.0,2355.0,465.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+001,N17-SL106,1,Pan,645.0,2164.0,465.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+001,N17-SL107,1,Pan,1105.0,2164.0,465.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+001,N17-SL108,1,Pan,645.0,2316.0,465.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+001,N17-SL109,1,Pan,1105.0,2316.0,465.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+001,N17-SL110,1,Pan,875.0,2164.0,465.0,z,-1,4.5,5.0,clearance,4,countersunk,8,0,0
+001,N17-SL111,1,Pan,875.0,2316.0,465.0,z,-1,4.5,5.0,clearance,4,countersunk,8,0,0
+001,N17-OH01,1,Pan,1396.75,2124.5,465.0,z,-1,2.5,5.0,tapped,3,,0.0,0.0,4.0
+001,N17-OH02,1,Pan,1419.25,2124.5,465.0,z,-1,2.5,5.0,tapped,3,,0.0,0.0,4.0
+001,N17-OH03,1,Pan,1396.75,2355.5,465.0,z,-1,2.5,5.0,tapped,3,,0.0,0.0,4.0
+001,N17-OH04,1,Pan,1419.25,2355.5,465.0,z,-1,2.5,5.0,tapped,3,,0.0,0.0,4.0
+002,N17-SL100,5,Scale,660.0,2189.0,495.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+002,N17-SL101,5,Scale,860.0,2189.0,495.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+002,N17-SL102,5,Scale,1040.0,2189.0,495.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+002,N17-SL103,5,Scale,710.0,2291.0,495.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+002,N17-SL104,5,Scale,890.0,2291.0,495.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+002,N17-SL105,5,Scale,1090.0,2291.0,495.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+014,N17-E010,17,Vacuum manifold,772.0,2225.0,710.0,z,1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+014,N17-E010,17,Vacuum manifold,790.0,2255.0,710.0,z,1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+014,N17-SL04,17,Vacuum manifold,761.0,2308.0,718.0,z,-1,3.3,7.0,tapped,4,,0,0,6.6
+014,N17-SL05,17,Vacuum manifold,799.0,2308.0,718.0,z,-1,3.3,7.0,tapped,4,,0,0,6.6
+014,N17-SL09,17,Vacuum manifold,810.0,2291.5,710.0,z,1,4.5,8.0,clearance,4,counterbore,8.0,4.0,0
+014,N17-SL13,17,Vacuum manifold,761.0,2172.0,718.0,z,-1,3.3,7.0,tapped,4,,0,0,6.6
+014,N17-SL14,17,Vacuum manifold,799.0,2172.0,718.0,z,-1,3.3,7.0,tapped,4,,0,0,6.6
+014,N17-SL18,17,Vacuum manifold,810.0,2188.5,710.0,z,1,4.5,8.0,clearance,4,counterbore,8.0,4.0,0
+015,N17-E010,16,Short slide ram,772.0,2225.0,718.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+015,N17-E010,16,Short slide ram,790.0,2255.0,718.0,z,1,3.3,6.3,tapped,4,,0,0,4.3
+016,N17-L15-14,15,Intermediate lift shoe,755.0,2222.45,735.0,x,1,2.05,5.25,tapped,2.5,,0,0,4.0
+016,N17-L15-14,15,Intermediate lift shoe,755.0,2257.55,735.0,x,1,2.05,5.25,tapped,2.5,,0,0,4.0
+021,N17-E015,2,Guard -125,632.0,2115.0,635.0,y,1,4.5,5.0,clearance,4,pan head,0,0.0,0
+021,N17-SL51,2,Guard -125,715.0,2115.0,500.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL52,2,Guard -125,715.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL53,2,Guard -125,715.0,2115.0,790.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL69,2,Guard -125,1356.0,2115.0,500.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL70,2,Guard -125,1356.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL71,2,Guard -125,1356.0,2115.0,790.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL112,2,Guard -125,591.0,2115.0,485.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL113,2,Guard -125,591.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL114,2,Guard -125,591.0,2115.0,815.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL118,2,Guard -125,1408.0,2115.0,485.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL119,2,Guard -125,1408.0,2115.0,650.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+021,N17-SL120,2,Guard -125,1408.0,2115.0,815.0,y,1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-E029,3,Guard 120,895.0,2365.0,730.0,y,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+022,N17-E029,3,Guard 120,915.0,2365.0,750.0,y,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+022,N17-E030,3,Guard 120,632.0,2365.0,635.0,y,-1,4.5,5.0,clearance,4,pan head,0,0.0,0
+022,N17-SL60,3,Guard 120,715.0,2365.0,500.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL61,3,Guard 120,715.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL62,3,Guard 120,715.0,2365.0,790.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL78,3,Guard 120,1356.0,2365.0,500.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL79,3,Guard 120,1356.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL80,3,Guard 120,1356.0,2365.0,790.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL115,3,Guard 120,591.0,2365.0,485.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL116,3,Guard 120,591.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL117,3,Guard 120,591.0,2365.0,815.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL121,3,Guard 120,1408.0,2365.0,485.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL122,3,Guard 120,1408.0,2365.0,650.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+022,N17-SL123,3,Guard 120,1408.0,2365.0,815.0,y,-1,4.5,5.0,clearance,0,,0.0,0.0,0
+024,N17-B001-1,B001,Sole plate,581.25,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,581.25,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,665.0,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,665.0,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,748.75,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,748.75,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,832.5,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,832.5,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,916.25,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,916.25,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1000.0,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1000.0,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1083.75,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1083.75,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1167.5,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1167.5,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1251.25,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1251.25,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1335.0,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1335.0,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1418.75,2180.625,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-B001-1,B001,Sole plate,1418.75,2299.375,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+024,N17-SL45,B001,Sole plate,708.0,2125.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+024,N17-SL48,B001,Sole plate,722.0,2125.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+024,N17-SL54,B001,Sole plate,708.0,2355.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+024,N17-SL57,B001,Sole plate,722.0,2355.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+024,N17-SL63,B001,Sole plate,1349.0,2125.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+024,N17-SL66,B001,Sole plate,1363.0,2125.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+024,N17-SL72,B001,Sole plate,1349.0,2355.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+024,N17-SL75,B001,Sole plate,1363.0,2355.0,450.0,z,1,5.5,10.0,clearance,5,countersunk,10,0,0
+025,N17-A1-Roof_body_1,4a,Roof body 1,613.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A1-Roof_body_1,4a,Roof body 1,613.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A1-Roof_body_1,4a,Roof body 1,668.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A1-Roof_body_1,4a,Roof body 1,668.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A1-Roof_body_1,4a,Roof body 1,723.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A1-Roof_body_1,4a,Roof body 1,723.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A2-Roof_body_1,4a,Roof body 1,1277.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A2-Roof_body_1,4a,Roof body 1,1277.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A2-Roof_body_1,4a,Roof body 1,1332.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A2-Roof_body_1,4a,Roof body 1,1332.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A2-Roof_body_1,4a,Roof body 1,1387.0,2136.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-A2-Roof_body_1,4a,Roof body 1,1387.0,2164.0,840.0,z,-1,4.5,5.0,clearance,4,countersunk,8,2.48,0
+025,N17-SL19,4a,Roof body 1,652.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL20,4a,Roof body 1,812.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL21,4a,Roof body 1,972.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL22,4a,Roof body 1,1132.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL23,4a,Roof body 1,1332.5,2190.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL47,4a,Roof body 1,708.0,2125.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL50,4a,Roof body 1,722.0,2125.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL65,4a,Roof body 1,1349.0,2125.0,840.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL68,4a,Roof body 1,1363.0,2125.0,840.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL81,4a,Roof body 1,1355.5,2190.0,840.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL83,4a,Roof body 1,1319.0,2221.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL87,4a,Roof body 1,592.0,2212.0,840.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+025,N17-SL88,4a,Roof body 1,616.0,2212.0,840.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+025,N17-SL90,4a,Roof body 1,1300.0,2212.0,840.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+025,N17-SL91,4a,Roof body 1,1326.0,2212.0,840.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+025,N17-SL93,4a,Roof body 1,700.0,2199.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-SL94,4a,Roof body 1,900.0,2199.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-SL95,4a,Roof body 1,1100.0,2199.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-SL96,4a,Roof body 1,1250.0,2199.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-OH05,4a,Roof body 1,579.75,2124.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-OH06,4a,Roof body 1,602.25,2124.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-OH11,4a,Roof body 1,1396.75,2124.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-OH12,4a,Roof body 1,1419.25,2124.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-SL32,4b,Roof body 2,652.5,2290.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL33,4b,Roof body 2,812.5,2290.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL34,4b,Roof body 2,972.5,2290.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL35,4b,Roof body 2,1132.5,2290.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL36,4b,Roof body 2,1332.5,2290.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL56,4b,Roof body 2,708.0,2355.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL59,4b,Roof body 2,722.0,2355.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL74,4b,Roof body 2,1349.0,2355.0,840.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL77,4b,Roof body 2,1363.0,2355.0,840.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL82,4b,Roof body 2,1355.5,2290.0,840.0,z,-1,5.5,5.0,clearance,0,,0.0,0.0,0
+025,N17-SL84,4b,Roof body 2,1319.0,2259.0,840.0,z,-1,5.5,5.0,clearance,5,countersunk,10,0,0
+025,N17-SL97,4b,Roof body 2,700.0,2259.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-SL98,4b,Roof body 2,900.0,2259.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-SL99,4b,Roof body 2,1100.0,2259.0,840.0,z,-1,2.5,5.0,tapped,3,,0,0,4.6
+025,N17-OH07,4b,Roof body 2,579.75,2355.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-OH08,4b,Roof body 2,602.25,2355.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-OH09,4b,Roof body 2,1396.75,2355.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-OH10,4b,Roof body 2,1419.25,2355.5,840.0,z,-1,3.4,5.0,clearance,3,countersunk,6.0,1.86,0.0
+025,N17-SL89,4c,Roof body 3,592.0,2233.0,840.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+025,N17-SL92,4d,Roof body 4,1326.0,2233.0,840.0,z,-1,3.3,5.0,tapped,4,,0,0,4.6
+026,N17-E035,13a,Synchronous extension body 1,724.0,2200.0,745.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+026,N17-E035,13a,Synchronous extension body 1,750.0,2280.0,745.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+026,N17-SL01,13a,Synchronous extension body 1,657.0,2300.0,748.8,y,-1,2.5,7.0,tapped,3,,0,0,6.6
+026,N17-SL02,13a,Synchronous extension body 1,675.0,2300.0,748.8,y,-1,2.5,7.0,tapped,3,,0,0,6.6
+026,N17-SL10,13a,Synchronous extension body 1,657.0,2180.0,748.8,y,1,2.5,7.0,tapped,3,,0,0,6.6
+026,N17-SL11,13a,Synchronous extension body 1,675.0,2180.0,748.8,y,1,2.5,7.0,tapped,3,,0,0,6.6
+026,N17-SL24,13a,Synchronous extension body 1,640.0,2184.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL25,13a,Synchronous extension body 1,640.0,2209.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL26,13a,Synchronous extension body 1,665.0,2184.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL27,13a,Synchronous extension body 1,665.0,2209.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL28,13a,Synchronous extension body 1,715.0,2184.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL29,13a,Synchronous extension body 1,715.0,2209.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL30,13a,Synchronous extension body 1,740.0,2184.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL31,13a,Synchronous extension body 1,740.0,2209.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL37,13a,Synchronous extension body 1,640.0,2270.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL38,13a,Synchronous extension body 1,640.0,2295.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL39,13a,Synchronous extension body 1,665.0,2270.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL40,13a,Synchronous extension body 1,665.0,2295.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL41,13a,Synchronous extension body 1,715.0,2270.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL42,13a,Synchronous extension body 1,715.0,2295.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL43,13a,Synchronous extension body 1,740.0,2270.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL44,13a,Synchronous extension body 1,740.0,2295.5,745.0,z,1,3.4,26.0,clearance,3,counterbore,6.5,20.0,0
+026,N17-SL85,13a,Synchronous extension body 1,667.0,2240.0,745.0,z,1,4.5,26.0,clearance,4,counterbore,8.0,16.0,0
+026,N17-SL86,13a,Synchronous extension body 1,683.0,2240.0,745.0,z,1,4.5,26.0,clearance,4,counterbore,8.0,16.0,0
+026,N17-SL12,13c,Synchronous extension body 3,770.0,2180.0,758.0,y,1,3.3,10.0,tapped,4,,0,0,8.8
+026,N17-SL15,13c,Synchronous extension body 3,793.0,2180.0,754.5,y,1,3.3,10.0,tapped,4,,0,0,8.8
+026,N17-SL16,13c,Synchronous extension body 3,793.0,2180.0,763.5,y,1,3.3,10.0,tapped,4,,0,0,8.8
+026,N17-SL17,13c,Synchronous extension body 3,810.0,2188.5,745.0,z,1,11.0,26.0,reamed,0,,0,0,0
+026,N17-SL03,13d,Synchronous extension body 4,770.0,2300.0,758.0,y,-1,3.3,10.0,tapped,4,,0,0,8.8
+026,N17-SL06,13d,Synchronous extension body 4,793.0,2300.0,754.5,y,-1,3.3,10.0,tapped,4,,0,0,8.8
+026,N17-SL07,13d,Synchronous extension body 4,793.0,2300.0,763.5,y,-1,3.3,10.0,tapped,4,,0,0,8.8
+026,N17-SL08,13d,Synchronous extension body 4,810.0,2291.5,745.0,z,1,11.0,26.0,reamed,0,,0,0,0

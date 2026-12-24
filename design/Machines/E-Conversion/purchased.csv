@@ -1,0 +1,21 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+008,Board,loose tool or test piece,no wiring,90x60x1.6,10.0,WORK PIECE,,,work piece,
+010,C3 witness,loose tool or test piece,no wiring,8x6x4,10.0,WORK PIECE,,,work piece,
+011,Terminal strip-1,loose tool or test piece,no wiring,14x42x14,10.0,WORK PIECE,,,work piece,
+012,Terminal strip1,loose tool or test piece,no wiring,14x42x14,10.0,WORK PIECE,,,work piece,
+015,Ferrite0,loose tool or test piece,no wiring,34x22x10,10.0,WORK PIECE,,,work piece,
+016,C1,loose tool or test piece,no wiring,12x12x21,10.0,WORK PIECE,,,work piece,
+017,C2,loose tool or test piece,no wiring,12x12x21,10.0,WORK PIECE,,,work piece,
+018,C4,loose tool or test piece,no wiring,12x12x21,10.0,WORK PIECE,,,work piece,
+019,C5,loose tool or test piece,no wiring,12x12x21,10.0,WORK PIECE,,,work piece,
+020,Ferrite1,loose tool or test piece,no wiring,34x22x10,10.0,WORK PIECE,,,work piece,
+021,Objective,mechanical,no wiring,30x30x27,10.0,PART OF ANOTHER ITEM,,,part of another item,The lens belongs to the camera chosen for this machine
+023,Darkfield-1,light,strobe or lamp,16x50x18,35.0,LED-BAR-45,made here,,inside the space,
+024,Darkfield1,light,strobe or lamp,16x50x18,35.0,LED-BAR-45,made here,,inside the space,
+025,Limit-1,switch,"sensor or switch, 24 V PNP, three wires",10x14x12,35.0,D2MQ-1,Omron,,inside the space,End switch pressed by the stage
+026,Limit1,switch,"sensor or switch, 24 V PNP, three wires",10x14x12,35.0,D2MQ-1,Omron,,inside the space,End switch pressed by the stage
+027,Servo belt stage,mechanical,no wiring,90x310x35,558.5,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+028,RGB depth camera,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",46x50x58,10.0,82635DSD405,Intel RealSense,,inside the space,
+029,Track-1,mechanical,no wiring,12x300x9,110.0,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+030,Track1,mechanical,no wiring,160x300x23,558.5,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+031,Drive,axis E-Conversion/Y1,"CS-42, belt 60 mm/rev",66x55x55,110.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

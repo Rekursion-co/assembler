@@ -1,0 +1,17 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AO8,1,N15/X1 locking gripper setpoint
+3,AI8,1,N15/X1 locking gripper position
+3,AI8,2,load button 1
+3,AI8,3,load button 2
+3,AI8,4,load button 3
+3,AI8,5,feed pressure
+3,AI8,6,return pressure
+4,DIO8,1,leak tape
+4,DIO8,2,seat prox
+4,DIO8,3,feed NC valve
+4,DIO8,4,return NC valve
+4,DIO8,9,feed NC valve
+4,DIO8,10,return NC valve

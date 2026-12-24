@@ -1,0 +1,119 @@
+T,kind,dia_mm,length
+1,spot,6.0,
+2,drill,3.3,normal
+3,drill,5.0,normal
+4,drill,5.5,normal
+5,mill,6.0,
+6,tap,4.0,
+7,tap,6.0,
+8,spot,12.0,
+9,drill,4.2,normal
+10,drill,8.0,normal
+11,flat drill,8.0,normal
+12,drill,4.5,long
+13,tap,5.0,
+14,drill,3.3,extra long 210
+15,drill,8.0,long
+16,flat drill,8.0,long
+17,drill,4.5,extra long
+18,drill,8.0,extra long
+19,flat drill,8.0,extra long
+20,drill,4.5,normal
+21,drill,2.5,normal
+22,drill,6.5,normal
+23,flat drill,6.5,normal
+24,drill,3.4,normal
+25,tap,3.0,
+26,drill,6.8,normal
+27,tap,8.0,
+28,drill,11.0,long
+29,flat drill,11.0,long
+30,drill,6.6,extra long 275
+31,drill,2.05,normal
+32,drill,2.9,normal
+33,drill,3.7,normal
+34,countersink,90.0,
+35,tap,2.5,
+36,reamer,4.0,
+37,drill,10.0,normal
+38,flat drill,10.0,normal
+39,drill,10.0,long
+40,flat drill,10.0,long
+41,drill,5.5,extra long
+42,mill,4.0,
+43,drill,6.2,normal
+44,flat drill,6.2,normal
+45,drill,3.4,long
+46,flat drill,4.2,normal
+47,flat drill,5.0,normal
+48,drill,4.7,normal
+49,reamer,5.0,
+50,drill,2.4,normal
+51,mill,3.0,
+52,drill,2.1,normal
+53,reamer,2.4,
+54,mill,10.0,
+55,bore,21.0,
+56,drill,6.5,long
+57,flat drill,6.5,long
+58,drill,3.4,extra long
+59,flat drill,2.5,normal
+60,drill,4.5,extra long 235
+61,drill,3.3,long
+62,drill,5.7,normal
+63,reamer,6.0,
+64,drill,1.6,normal
+65,tap,2.0,
+66,drill,1.05,normal
+67,drill,6.5,extra long
+68,flat drill,6.5,extra long
+69,drill,2.5,long
+70,flat drill,2.05,normal
+71,drill,5.5,extra long 260
+72,flat drill,3.3,normal
+73,drill,7.7,normal
+74,reamer,8.0,
+75,drill,5.5,long
+76,drill,9.0,normal
+77,drill,4.4,normal
+78,flat drill,4.4,normal
+79,drill,2.4,long
+80,bore,22.0,
+81,drill,3.3,extra long 265
+82,drill,4.2,long
+83,drill,6.6,normal
+84,drill,2.9,long
+85,drill,11.0,normal
+86,flat drill,11.0,normal
+87,bore,50.0,
+88,bore,32.0,
+89,drill,9.3,normal
+90,reamer,9.6,
+91,drill,2.9,extra long
+92,drill,5.0,extra long
+93,flat drill,5.0,extra long
+94,drill,2.9,extra long 190
+95,drill,9.0,extra long
+96,bore,28.0,
+97,drill,3.3,extra long
+98,drill,4.4,long
+99,flat drill,4.4,long
+100,drill,2.4,extra long
+101,drill,12.5,normal
+102,drill,2.7,normal
+103,reamer,3.0,
+104,drill,10.0,extra long
+105,flat drill,10.0,extra long
+106,drill,12.2,normal
+107,drill,4.2,extra long
+108,drill,9.7,normal
+109,flat drill,3.7,normal
+110,flat drill,4.7,normal
+111,reamer,10.0,
+112,drill,10.7,normal
+113,reamer,11.0,
+114,drill,5.0,long
+115,flat drill,5.0,long
+116,bore,25.0,
+117,drill,6.0,normal
+118,drill,6.6,long

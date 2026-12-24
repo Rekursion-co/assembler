@@ -1,0 +1,10 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,DIO8,1,exhaust watch
+2,DIO8,2,End sensor-1
+2,DIO8,3,End sensor1
+2,DIO8,4,Clear beam outer
+2,DIO8,5,Clear beam inner
+2,DIO8,6,Pressure switch

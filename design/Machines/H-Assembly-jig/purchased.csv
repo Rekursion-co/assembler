@@ -1,0 +1,14 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,servo guide-120,axis H-Assembly-jig/Y3,"Actuonix L12-30-50-12-I, built-in screw",40x82x11,35.0,Actuonix L12-30-50-12-I,Actuonix,,,
+003,servo guide120,axis H-Assembly-jig/Y4,"Actuonix L12-30-50-12-I, built-in screw",40x82x11,35.0,Actuonix L12-30-50-12-I,Actuonix,,,
+004,end guide,axis H-Assembly-jig/X1,"Actuonix L12-30-50-12-I, built-in screw",56x40x11,35.0,Actuonix L12-30-50-12-I,Actuonix,,,
+007,gap sensor-120,analog,"transmitter, 4 to 20 mA",12x15x23,10.0,HG-C1030-P,Panasonic,Edmund Optics 54015,"beside the item, looks from 30 mm through a mirror",Resolves 2.5 micrometres. Repeatability to be tried on the first one. Looks at coupon-120; slotted holes give 8 mm of adjustment. Mirror at 880.0 2308.0 482.0
+008,gap sensor120,analog,"transmitter, 4 to 20 mA",12x15x23,10.0,HG-C1030-P,Panasonic,Edmund Optics 54015,"beside the item, looks from 30 mm through a mirror",Resolves 2.5 micrometres. Repeatability to be tried on the first one. Looks at coupon120; slotted holes give 8 mm of adjustment. Mirror at 1120.0 2308.0 482.0
+010,load cell-120,bridge,"load cell, full bridge, six wires",28x6x12,35.0,DYHW-108-H3.5-20kg,Daysensor,,inside the space,A button between two plates does the work of the drawn beam
+012,load cell120,bridge,"load cell, full bridge, six wires",28x6x12,35.0,DYHW-108-H3.5-20kg,Daysensor,,inside the space,A button between two plates does the work of the drawn beam
+019,linear motor,axis H-Assembly-jig/Y2,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",72x208x24,134.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+027,magnetic holder-25,magnet,"electropermanent magnet, pulsed on and off, holds without power",20x22x68,35.0,1266240,Kendrion,,inside the space,
+028,feed spindle-25,axis H-Assembly-jig/R7,"CS-42S, 2:1 S3M belt",18x18x42,110.6,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+029,magnetic holder25,magnet,"electropermanent magnet, pulsed on and off, holds without power",20x22x68,35.0,1266240,Kendrion,,inside the space,
+030,feed spindle25,axis H-Assembly-jig/R7,"CS-42S, 2:1 S3M belt",18x18x42,110.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+033,Z servo,axis H-Assembly-jig/Z5,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",68x56x105,134.7,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

@@ -1,0 +1,65 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N19-B001-1,036,001,B001,1,Sole plate,Foot-355,screw,M5x12,10,counterbore,,5.5,3834,42.63,313.2,18.36,
+N19-B001-6,036,002,B001,6,Sole plate,Foot315,screw,M5x12,10,counterbore,,5.5,3834,42.034,310.2,18.54,
+N19-B001-B007,036,042,B001,B007,Sole plate,Land 28 outer panel,screw,M4x12,2,counterbore,,2.8,2371,3.904,19.5,36.43,
+N19-B001-B009,036,044,B001,B009,Sole plate,Land 28 outer panel,screw,M4x12,2,counterbore,,2.8,2371,3.466,17.3,41.04,
+N19-B001-B006,036,041,B001,B006,Sole plate,Land 28 outer panel,screw,M4x12,2,counterbore,,2.8,2371,2.833,14.2,50.2,
+N19-B001-B008,036,043,B001,B008,Sole plate,Land 28 outer panel,screw,M4x12,2,counterbore,,2.8,2371,2.637,13.2,53.93,
+N19-B001-B005,036,040,B001,B005,Sole plate,Land 52 Rim113,screw,M4x12,2,counterbore,,2.8,2371,1.853,110.0,6.47,
+N19-B001-B004,036,039,B001,B004,Sole plate,Land 52 Rim113,screw,M4x12,2,counterbore,,2.8,2371,1.571,110.0,6.47,
+N19-B001-B002,036,037,B001,B002,Sole plate,Land 45 Rim-120,screw,M4x12,2,counterbore,,2.8,2371,1.436,110.0,6.47,
+N19-B001-B003,036,038,B001,B003,Sole plate,Land 45 Rim-120,screw,M4x12,2,counterbore,,2.8,2371,1.375,110.0,6.47,
+N19-E011,002,030,7,9,Upright315-295,Servo rail315,contact land,,0,,,,,22.107,210.5,,
+N19-E003,001,029,2,4,Upright-355-295,Servo rail-355,screw,M4x10,2,vendor flange,,2.8,2371,21.725,208.6,3.41,
+N19-E005,029,035,5,11,Runner-355,Bridge,screw,M4x16,8,counterbore,,2.8,1759,20.691,203.5,10.38,
+N19-E006,030,035,10,11,Runner315,Bridge,screw,M4x16,8,counterbore,,2.8,1759,20.326,201.6,10.47,
+N19-L8-9,002,030,8,9,Upright3155,Servo rail315,screw,M4x10,2,vendor flange,,2.8,2371,15.628,178.1,3.99,
+N19-L3-4,001,029,3,4,Upright-3555,Servo rail-355,screw,M4x10,2,vendor flange,,2.8,2371,15.248,176.2,4.04,
+N19-E009,031,035,13,11,Cascade 0 0,Bridge,screw,M4x16,2,counterbore,,2.8,1759,8.255,66.3,7.96,
+N19-E008,034,035,16,11,Cascade 1 0,Bridge,screw,M4x16,2,counterbore,,2.8,1759,5.474,52.4,10.08,
+N19-E016,045,031,20c,15,Key beam body 3,Cascade 0 2,contact land,,0,,,,,1.341,35.0,,
+N19-E040,004,007,52,55,Rim113,Seat gasket113,bond,,0,,,,,1.003,10.0,19.2,
+N19-L20-23,045,023,20a,23,Key beam body 1,outer brake servo wall 1,plain slide,,0,,,,,0.745,110.0,9,"joint of outer brake servo wall 1, drawn in Units/"
+N19-E046,013,016,30,28,outer seal,outer panel,bond,,0,,,,,0.51,10.0,40.7,
+N19-E048,014,018,38,36,inner seal,inner panel,bond,,0,,,,,0.499,10.0,40.7,
+N19-E039,004,012,52,54,Rim113,"Pivot plinth(113, -339)",screw,M2.5x16,1,counterbore,,0.7,376,0.403,10.0,36.0,
+N19-E051,003,006,45,51,Rim-120,Seat return-120,bond,,0,,,,,0.31,10.0,19.2,
+N19-L36-37,018,019,36,37,inner panel,inner journal,rests,,0,,,,,0.253,10.0,,
+N19-E020,045,023,20a,24,Key beam body 1,outer brake servo wall 2,plain slide,,0,,,,,0.243,110.0,9,"joint of outer brake servo wall 2, drawn in Units/"
+N19-E050,003,005,45,50,Rim-120,Seat gasket-120,bond,,0,,,,,0.229,10.0,19.2,
+N19-E052,003,009,45,46,Rim-120,"Pivot plinth(-120, -531)",screw,M2.5x16,1,counterbore,,0.7,376,0.183,10.0,36.0,
+N19-E007,033,035,12,11,Corner imager,Bridge,screw,M4x16,2,counterbore,,2.8,1759,0.181,10.0,52.78,
+N19-E053,003,010,45,48,Rim-120,"Pivot plinth(-120, -339)",screw,M2.5x16,1,counterbore,,0.7,376,0.149,10.0,36.0,
+N19-E054,009,020,46,47,"Pivot plinth(-120, -531)",Blind bearing-531,rests,,0,,,,,0.14,10.0,,
+N19-E055,010,021,48,49,"Pivot plinth(-120, -339)",Blind bearing-339,rests,,0,,,,,0.12,10.0,,
+N19-E041,004,008,52,56,Rim113,Seat return113,bond,,0,,,,,0.106,10.0,19.2,
+N19-L25-20,045,023,20a,25,Key beam body 1,outer brake servo wall 3,plain slide,,0,,,,,0.077,35.0,9,"joint of outer brake servo wall 3, drawn in Units/"
+N19-E044,004,011,52,53,Rim113,"Pivot plinth(113, -531)",screw,M2.5x16,1,counterbore,,0.7,376,0.053,10.0,36.0,
+N19-E017,045,022,20c,39,Key beam body 3,cam brake servo wall 1,plain slide,,0,,,,,0.044,110.0,9,"joint of cam brake servo wall 1, drawn in Units/"
+N19-L20-40,045,022,20c,40,Key beam body 3,cam brake servo wall 2,plain slide,,0,,,,,0.044,110.0,9,"joint of cam brake servo wall 2, drawn in Units/"
+N19-L39-15,022,031,39,15,cam brake servo wall 1,Cascade 0 2,plain slide,,0,,,,,0.043,35.0,9,"joint of cam brake servo wall 1, drawn in Units/"
+N19-L40-15,022,031,40,15,cam brake servo wall 2,Cascade 0 2,plain slide,,0,,,,,0.039,35.0,9,"joint of cam brake servo wall 2, drawn in Units/"
+N19-L28-29,016,017,28,29,outer panel,outer journal,contact land,,0,,,,,0.036,10.0,,
+N19-E024,045,024,20b,31,Key beam body 2,inner brake servo wall 1,plain slide,,0,,,,,0.026,110.0,9,"joint of inner brake servo wall 1, drawn in Units/"
+N19-L20-32,045,024,20b,32,Key beam body 2,inner brake servo wall 2,plain slide,,0,,,,,0.024,110.0,9,"joint of inner brake servo wall 2, drawn in Units/"
+N19-E033,028,032,22,21,Vacuum shoe,Peel and print cassette,plain slide,,0,,,,,0.02,10.0,9,"joint of Peel and print cassette, drawn in Units/"
+N19-L42-15,022,031,42,15,cam brake servo wall 4,Cascade 0 2,plain slide,,0,,,,,0.012,35.0,9,"joint of cam brake servo wall 4, drawn in Units/"
+N19-L20-42,045,022,20c,42,Key beam body 3,cam brake servo wall 4,plain slide,,0,,,,,0.011,35.0,9,"joint of cam brake servo wall 4, drawn in Units/"
+N19-E043,004,015,57,44,Cam pedestal,Eccentric socket,screw,M2x12,1,countersunk,,0.35,220,0.008,10.0,16.0,
+N19-L33-20,045,024,20b,33,Key beam body 2,inner brake servo wall 3,plain slide,,0,,,,,0.005,35.0,9,"joint of inner brake servo wall 3, drawn in Units/"
+N19-L41-20,045,022,20c,41,Key beam body 3,cam brake servo wall 3,plain slide,,0,,,,,0.005,35.0,9,"joint of cam brake servo wall 3, drawn in Units/"
+N19-A9-Peel_and_print_cassette,046,032,A9,21,Label head plate,Peel and print cassette,plain slide,,0,,,,,0.0,10.0,9,"joint of Peel and print cassette, drawn in Units/"
+N19-E034,022,025,41,43,cam brake servo wall 3,cam clutch,plain slide,,0,,,,,0.004,35.0,9,"joint of cam brake servo wall 3, drawn in Units/"
+N19-E035,023,026,23,27,outer brake servo wall 1,outer clutch,plain slide,,0,,,,,0.004,35.0,9,"joint of outer brake servo wall 1, drawn in Units/"
+N19-E036,024,027,31,35,inner brake servo wall 1,inner clutch,plain slide,,0,,,,,0.004,35.0,9,"joint of inner brake servo wall 1, drawn in Units/"
+N19-E045,007,016,55,28,Seat gasket113,outer panel,workpiece,,0,,,,,1.216,10.0,99,"work held together, not a joint of the machine"
+N19-E047,013,014,30,38,outer seal,inner seal,workpiece,,0,,,,,0.429,10.0,99,"work held together, not a joint of the machine"
+N19-E049,016,005,28,50,outer panel,Seat gasket-120,workpiece,,0,,,,,0.288,10.0,99,"work held together, not a joint of the machine"
+N19-E056,011,017,53,29,"Pivot plinth(113, -531)",outer journal,workpiece,,0,,,,,0.055,35.0,99,"work held together, not a joint of the machine"
+N19-E012,002,002,6,7,Foot315,Upright315-295,one piece,,0,,,,,25.365,226.8,99,
+N19-E001,001,001,1,2,Foot-355,Upright-355-295,one piece,,0,,,,,25.187,225.9,99,
+N19-E013,002,002,6,8,Foot315,Upright3155,one piece,,0,,,,,18.812,194.1,99,
+N19-E002,001,001,1,3,Foot-355,Upright-3555,one piece,,0,,,,,18.635,193.2,99,
+N19-E042,004,004,52,57,Rim113,Cam pedestal,one piece,,0,,,,,0.009,10.0,99,
+free-0,019,012,37,54,inner journal,"Pivot plinth(113, -339)",work rests here,,,,,,,,,,
+free-1,023,019,23,37,outer brake servo wall 1,inner journal,work rests here,,,,,,,,,,

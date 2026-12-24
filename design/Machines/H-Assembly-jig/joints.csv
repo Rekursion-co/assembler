@@ -1,0 +1,45 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+H-Assembly-jig-B001-1,034,001,B001,1,Sole plate,bed,screw,M4x12,16,counterbore,,2.8,2371,38.723,293.6,19.38,
+H-Assembly-jig-E001,035,001,2a,1,sole body 1,bed,screw,M4x12,14,counterbore,,2.8,2371,8.324,141.6,35.15,
+H-Assembly-jig-E023,021,033,23,24,truck,Z servo,screw,M4x10,2,vendor flange,,2.8,2371,6.946,134.7,5.28,
+H-Assembly-jig-E025,031,032,26,25,beam,lift carriage,screw,M4x65,2,countersunk,,2.8,2371,6.065,55.3,12.85,
+H-Assembly-jig-E019,001,019,1,22,bed,linear motor,screw,M4x10,8,vendor flange,,2.8,2371,3.975,119.9,23.73,
+H-Assembly-jig-E026,028,031,29,26,feed spindle-25,beam,plain slide,,0,,,,,2.126,110.6,9,"joint of feed spindle-25, drawn in Units/"
+H-Assembly-jig-E003,001,003,1,15,bed,servo guide120,screw,M4x10,2,vendor flange,,2.8,2371,0.679,35.0,20.32,
+H-Assembly-jig-E002,001,002,1,8,bed,servo guide-120,screw,M4x10,2,vendor flange,,2.8,2371,0.679,35.0,20.32,
+H-Assembly-jig-E006,001,006,1,4,bed,kit ledge110,screw,M4x20,6,counterbore,,2.8,2371,0.454,110.0,19.4,
+H-Assembly-jig-E005,001,005,1,3,bed,kit ledge-140,screw,M4x20,6,counterbore,,2.8,2371,0.453,110.0,19.4,
+H-Assembly-jig-E004,001,004,1,20,bed,end guide,screw,M4x10,2,vendor flange,,2.8,2371,0.276,35.0,20.32,
+H-Assembly-jig-E028,027,031,28,26,magnetic holder-25,beam,screw,M4x16,1,counterbore,,2.8,1891,0.148,35.0,8.11,
+H-Assembly-jig-L2-20,035,004,2b,20,sole body 2,end guide,screw,M3x10,1,vendor flange,,1.2,1358,0.138,35.0,5.82,
+H-Assembly-jig-E018,035,018,2a,19,sole body 1,end stop,screw,M4x16,2,counterbore,,2.8,2371,0.132,35.0,20.32,
+H-Assembly-jig-E029,029,031,34,26,magnetic holder25,beam,screw,M4x16,1,counterbore,,2.8,1891,0.072,35.0,8.11,
+H-Assembly-jig-E014,035,014,2a,6,sole body 1,datum-180,screw,M2x10,2,counterbore,,0.35,559,0.068,35.0,4.79,
+H-Assembly-jig-E027,030,031,35,26,feed spindle25,beam,plain slide,,0,,,,,0.054,110.0,9,"joint of feed spindle25, drawn in Units/"
+H-Assembly-jig-E016,035,016,2a,13,sole body 1,datum60,screw,M2x10,2,counterbore,,0.35,559,0.039,35.0,4.79,
+H-Assembly-jig-E015,035,015,2a,7,sole body 1,datum-60,screw,M2x10,2,counterbore,,0.35,559,0.038,35.0,4.79,
+H-Assembly-jig-E017,035,017,2a,14,sole body 1,datum180,screw,M2x10,2,counterbore,,0.35,559,0.032,35.0,4.79,
+H-Assembly-jig-E008,001,008,1,18,bed,gap sensor120,screw,M4x10,1,vendor flange,,2.8,2371,0.023,10.0,35.56,
+H-Assembly-jig-E007,001,007,1,11,bed,gap sensor-120,screw,M4x10,1,vendor flange,,2.8,2371,0.023,10.0,35.56,
+H-Assembly-jig-L2-18,035,008,2a,18,sole body 1,gap sensor120,bond,,0,,,,,0.009,10.0,48.0,
+H-Assembly-jig-L2-11,035,007,2a,11,sole body 1,gap sensor-120,bond,,0,,,,,0.009,10.0,48.0,
+H-Assembly-jig-E012,011,012,16,17,jaw120,load cell120,screw,M4x8,2,vendor flange,,2.8,2371,0.007,35.0,20.32,
+H-Assembly-jig-E010,009,010,9,10,jaw-120,load cell-120,screw,M4x8,2,vendor flange,,2.8,2371,0.007,35.0,20.32,
+H-Assembly-jig-E009,002,009,8,9,servo guide-120,jaw-120,screw,M4x12,4,counterbore,,2.8,1891,0.352,35.0,32.42,
+H-Assembly-jig-E011,003,011,15,16,servo guide120,jaw120,screw,M4x12,4,counterbore,,2.8,1891,0.352,35.0,32.42,
+H-Assembly-jig-E013,004,013,20,21,end guide,end ram,screw,M4x12,2,counterbore,,2.8,1891,0.447,35.0,16.21,
+H-Assembly-jig-E022,019,021,22,23,linear motor,truck,screw,M4x16,4,counterbore,,2.8,2371,6.802,134.0,10.61,
+H-Assembly-jig-E024,033,032,24,25,Z servo,lift carriage,screw,M4x12,2,counterbore,,2.8,1891,2.338,36.7,15.46,
+H-Assembly-jig-E030,028,025,29,30,feed spindle-25,quill-25,plain slide,,0,,,,,2.209,36.0,9,"joint of feed spindle-25, drawn in Units/"
+H-Assembly-jig-E033,030,026,35,36,feed spindle25,quill25,plain slide,,0,,,,,0.036,35.0,9,"joint of feed spindle25, drawn in Units/"
+H-Assembly-jig-E036,023,022,33,27,captive M3 head-25,keyed splice,workpiece,,0,,,,,1.99,10.0,99,"work held together, not a joint of the machine"
+H-Assembly-jig-E021,020,020,5,12,coupon-120,coupon120,one piece,,0,,,,,13.085,65.4,99,
+H-Assembly-jig-E031,025,025,32,30,socket-25,quill-25,plain slide,,0,,,,,4.819,49.1,9,"joint of socket-25, drawn in Units/"
+H-Assembly-jig-E037,025,025,31,30,index-25,quill-25,plain slide,,0,,,,,0.006,35.0,9,"joint of index-25, drawn in Units/"
+H-Assembly-jig-E034,026,026,38,36,socket25,quill25,plain slide,,0,,,,,0.006,35.0,9,"joint of socket25, drawn in Units/"
+H-Assembly-jig-E038,026,026,37,36,index25,quill25,plain slide,,0,,,,,0.001,35.0,9,"joint of index25, drawn in Units/"
+free-0,035,020,2a,5,sole body 1,coupon-120,work rests here,,,,,,,,,,
+free-1,023,025,33,32,captive M3 head-25,socket-25,work rests here,,,,,,,,,,
+free-2,024,026,39,38,captive M3 head25,socket25,work rests here,,,,,,,,,,
+free-3,022,027,27,28,keyed splice,magnetic holder-25,work rests here,,,,,,,,,,
+free-4,022,029,27,34,keyed splice,magnetic holder25,work rests here,,,,,,,,,,

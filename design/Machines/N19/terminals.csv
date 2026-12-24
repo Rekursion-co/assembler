@@ -1,0 +1,9 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Corner imager
+2,DIO8,1,N19/F8 Peel and print cassette ready
+2,DIO8,2,N19/F8 Peel and print cassette in position
+2,DIO8,9,N19/F8 Peel and print cassette start
+2,DIO8,10,N19/F8 Peel and print cassette direction

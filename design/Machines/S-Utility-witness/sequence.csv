@@ -1,0 +1,39 @@
+step,fit,units,members,route,path,joints,minutes
+0,033 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,032 F240 clamped reference U01 (start a bench sub-assembly),1,24,,place in bench vice or on datum plate,,2
+2,029 ID land,1,31,"[[2, 1, 0]]",-z,S-Utility-witness-E031:screw 1xM2.5x8 0.7 Nm,1.5
+3,028 Data land,1,29,"[[2, 1, 0]]",-z,S-Utility-witness-E029:screw 1xM2.5x8 0.7 Nm,1.5
+4,027 Sense land,1,27,"[[2, 1, 0]]",-z,S-Utility-witness-E028:screw 1xM2.5x8 0.7 Nm,1.5
+5,026 Return land,1,25,"[[2, 1, 0]]",-z,S-Utility-witness-E030:screw 1xM2.5x8 0.7 Nm,1.5
+6,032 F240 clamped reference U01 (start a bench sub-assembly),1,24,,place in bench vice or on datum plate,,2
+7,001 Footplate,1,1,"[[2, 1, 0]]",-z,S-Utility-witness-B001-1:screw 12xM4x16 2.8 Nm,5.2
+8,002 Telemetry manifold,1,2,"[[2, 1, 0]]",-z,S-Utility-witness-E001:screw 12xM4x30 2.8 Nm,5.2
+9,004 Riser 45,1,16,"[[2, 1, 0]]",-z,S-Utility-witness-E003:screw 2xM3x16 1.2 Nm,1.7
+10,003 Riser -61,1,13,"[[2, 1, 0]]",-z,S-Utility-witness-E002:screw 2xM3x16 1.2 Nm,1.7
+11,005 Encoder belt axis,1,19,"[[2, 1, 0]]",-z,S-Utility-witness-E004:screw 8xM4x10 2.8 Nm,3.8
+12,007 Guide 45,1,17,"[[2, 1, 0]]",-z,S-Utility-witness-E006:screw 2xM4x16 2.8 Nm,1.7
+13,006 Guide -61,1,14,"[[2, 1, 0]]",-z,S-Utility-witness-E005:screw 2xM4x16 2.8 Nm,1.7
+14,011 Vacuum gauge and flow meter,1,9,"[[2, 1, 0]]",-z,S-Utility-witness-E010:screw 2xM4x10 2.8 Nm,1.7
+15,010 Service peak integrator,1,7,"[[2, 1, 0]]",-z,S-Utility-witness-E009:screw 2xM4x10 2.8 Nm,1.7
+16,009 Process peak integrator,1,5,"[[2, 1, 0]]",-z,S-Utility-witness-E008:screw 2xM4x10 2.8 Nm,1.7
+17,008 Base peak integrator,1,3,"[[2, 1, 0]]",-z,S-Utility-witness-E007:screw 2xM4x10 2.8 Nm,1.7
+18,013 Journal RTC,1,11,"[[2, 1, 0]]",-z,S-Utility-witness-E012:screw 2xM4x10 2.8 Nm,1.7
+19,012 Dry state recorder,1,10,"[[2, 1, 0]]",-z,S-Utility-witness-E011:screw 2xM4x10 2.8 Nm,1.7
+20,037 Land 24 F240 clamped reference U01,1,B005,"[[2, 1, 0]]",-z,S-Utility-witness-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+21,036 Land 24 F240 clamped reference U01,1,B004,"[[2, 1, 0]]",-z,S-Utility-witness-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+22,035 Land 24 F240 clamped reference U01,1,B003,"[[2, 1, 0]]",-z,S-Utility-witness-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+23,034 Land 24 F240 clamped reference U01,1,B002,"[[2, 1, 0]]",-z,S-Utility-witness-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+24,014 Belt dog,1,20,"[[2, 1, 0]]",-z,S-Utility-witness-E013:screw 4xM4x16 2.8 Nm,2.4
+25,021 Bridge,1,21,"[[2, 1, 0]]",-z,S-Utility-witness-E018:screw 2xM4x12 2.8 Nm,1.7
+26,016 Truck 45,1,18,"[[0, 1, 0]]",-x,S-Utility-witness-E020:screw 2xM4x16 2.8 Nm,1.7
+27,015 Truck -61,1,15,"[[0, -1, 0]]",+x,S-Utility-witness-E019:screw 2xM4x16 2.8 Nm,1.7
+28,019 Service optical link,1,8,"[[2, 1, 0]]",-z,S-Utility-witness-E016:bond,5
+29,018 Process optical link,1,6,"[[2, 1, 0]]",-z,S-Utility-witness-E015:bond,5
+30,017 Base optical link,1,4,"[[2, 1, 0]]",-z,S-Utility-witness-E014:bond,5
+31,020 Luminance eye,1,12,"[[2, 1, 0]]",-z,S-Utility-witness-E017:screw 2xM4x8 2.8 Nm,1.7
+32,031 Reader,1,22,"[[2, 1, 0]]",-z,S-Utility-witness-E021:screw 3xM4x20 2.8 Nm,2.0
+33,025 ID probe,1,32,"[[2, 1, 0]]",-z,S-Utility-witness-E026:soldered,5
+34,024 Data probe,1,30,"[[2, 1, 0]]",-z,S-Utility-witness-E024:soldered,5
+35,023 Sense probe,1,28,"[[2, 1, 0]]",-z,S-Utility-witness-E023:soldered,5
+36,022 Return probe,1,26,"[[2, 1, 0]]",-z,S-Utility-witness-E025:soldered,5
+37,030 Optical seat,1,23,"[[2, 1, 0]]",-z,S-Utility-witness-E022:bond,5

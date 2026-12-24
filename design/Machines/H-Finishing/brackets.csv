@@ -1,0 +1,35 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,free block of X screw stage,J148,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x16 mm. Leave it overnight"
+2,screw on,J146,carriage of X screw stage,"2 x M3x10, 2 x M3x12",1.0,from below,"(962.0, 2098.5, 686.0) (962.0, 2113.5, 686.0) (978.0, 2098.5, 686.0) (978.0, 2113.5, 686.0)",threads of the bought part
+3,screw on,J147,nut of X screw stage,2 x M4x16,2.4,from below,"(971.0, 2121.0, 689.0) (976.0, 2139.0, 689.0)",
+4,screws of the machine parts,Camera mount,Saddle,,,,,see joints.csv and screws.csv
+5,screw on,J146,Saddle,2 x M4x16,2.4,from the front (towards +y),"(986.0, 2116.0, 673.0) (992.0, 2116.0, 681.0)",
+6,screw on,J147,J146,2 x M3x12,1.0,from the back (towards -y),"(954.9, 2116.0, 681.9) (965.9, 2116.0, 682.9)",
+7,screw on,J148,rail of X screw stage,"2 x M4x16, 2 x M4x12",2.4,from above,"(869.05, 2100.0, 704.0) (905.05, 2112.0, 704.0) (905.05, 2100.0, 704.0) (869.05, 2111.0, 704.0)",
+8,screw on,J148,Beam-1,"1 x M3x10, 1 x M3x16",1.0,from above,"(851.9, 2105.9, 721.0) (859.9, 2112.9, 721.0)",
+9,screw on,rail of X screw stage,J149,2 x M3x12,1.0,from below,"(1073.85, 2098.9, 704.0) (1073.85, 2110.9, 704.0)",
+10,screw on,J150,fixed block of X screw stage,"1 x M5x16, 1 x M5x20",4.8,from the back (towards -y),"(1085.5, 2147.0, 696.0) (1086.5, 2147.0, 715.0)",
+11,screw on,J150,J148+J149,2 x M3x12,1.0,from the back (towards -y),"(1131.9, 2154.75, 691.4) (1131.9, 2154.75, 716.4)",
+12,screw on,J151,carriage of Servo way-1,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the right (towards -x),"(825.0, 2300.5, 640.0) (825.0, 2300.5, 670.0) (825.0, 2330.5, 640.0) (825.0, 2330.5, 670.0)",threads of the bought part
+13,screw on,unit of Servo way-1,J152,2 x M5x10,4.8,from the right (towards -x),"(780.5, 2039.0, 640.0) (780.5, 2039.0, 670.0)",threads of the bought part
+14,screw on,J152,Web-1,"1 x M5x20, 2 x M5x16",4.8,from the left (towards +x),"(836.0, 2083.5, 619.5) (836.0, 2099.5, 595.5) (836.0, 2083.5, 595.5)",
+15,screw on,unit of Servo way-1,J153,2 x M5x10,4.8,from the right (towards -x),"(780.5, 2339.0, 640.0) (780.5, 2339.0, 670.0)",threads of the bought part
+16,screw on,J153,Web-1,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(836.0, 2310.5, 595.5) (836.0, 2349.5, 596.5) (836.0, 2319.5, 619.5)",
+17,screw on,J499,carriage of Servo way1,4 x M5x16 with washers 1 mm,4.8,from above,"(1100.0, 2504.0, 685.0) (1130.0, 2504.0, 685.0) (1100.0, 2534.0, 685.0) (1130.0, 2534.0, 685.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of H-Finishing/Y2"
+18,screw on,J499,Beam1,4 x M4x16,2.4,from the left (towards +x),"(1137.0, 2484.0, 697.0) (1137.0, 2494.0, 716.0) (1137.0, 2484.0, 716.0) (1137.0, 2494.0, 697.0)",
+19,screw on,unit of Servo way1,J154,"1 x M5x10, 1 x M5x12",4.8,from above,"(1100.0, 2242.5, 640.5) (1130.0, 2242.5, 640.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of H-Finishing/Y2"
+20,screw on,J154,Web1,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1146.0, 2232.0, 607.0) (1146.0, 2271.0, 607.0) (1146.0, 2253.0, 627.0)",
+21,screw on,unit of Servo way1,J155,"1 x M5x10, 1 x M5x12",4.8,from above,"(1100.0, 2542.5, 640.5) (1130.0, 2542.5, 640.5)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of H-Finishing/Y2"
+22,fix the first rail,Servo way1,Servo way-1,,,,,pair H-Finishing/Y2: only Servo way-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+23,run the travel,Servo way1,Servo way-1,,,,,"pair H-Finishing/Y2: drives without power, a lift held from below. Servo way1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo way1 finds its own place"
+24,tighten the second rail,Servo way1,Servo way-1,,,,,"pair H-Finishing/Y2: stop the driven part at each screw place of Servo way1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+25,shim,Servo way1,Servo way-1,,,,,"pair H-Finishing/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo way1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo way-1"
+26,glue,Servo way1,Servo way-1,,,,,"pair H-Finishing/Y2: last of all: a bead of toughened epoxy along the edges of Servo way1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+27,screw on,J155,Web1,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1146.0, 2514.0, 607.0) (1146.0, 2553.0, 607.0) (1146.0, 2523.0, 627.0)",
+28,screw on,J156,carriage of Braked plunge,"2 x M3x12, 2 x M3x10",1.0,from the back (towards -y),"(972.5, 2136.0, 618.5) (987.5, 2136.0, 618.5) (972.5, 2136.0, 628.5) (987.5, 2136.0, 628.5)",threads of the bought part
+29,screw on,Radial flexure,J156,2 x M3x12,1.0,from the right (towards -x),"(990.0, 2138.9, 610.9) (990.0, 2154.9, 611.9)",
+30,screw on,J157,nut of Braked plunge,"1 x M5x16, 1 x M5x16 with washers 1 mm",4.8,from the left (towards +x),"(965.0, 2183.5, 660.0) (965.0, 2202.5, 667.0)",
+31,screw on,J158,rail of Braked plunge,"2 x M4x12, 2 x M4x16",2.4,from the front (towards +y),"(974.0, 2118.0, 612.0) (986.0, 2118.0, 637.0) (974.0, 2118.0, 637.0) (986.0, 2118.0, 612.0)",
+32,screw on,J159,fixed block of Braked plunge,"3 x M4x12, 1 x M4x16",2.4,from the right (towards -x),"(993.0, 2183.0, 623.5) (993.0, 2203.0, 635.5) (993.0, 2183.0, 635.5) (993.0, 2203.0, 623.5)",
+33,screws of the machine parts,Sole plate,Base,,,,,see joints.csv and screws.csv
+34,screws of the machine parts,Sole plate,Land 19 Catcher liner,,,,,see joints.csv and screws.csv

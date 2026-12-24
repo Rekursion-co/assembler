@@ -1,0 +1,9 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,A-Datum-press/X1a Linear servo-1,7,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,1.09,12,0.25,0.35
+W002,A-Datum-press/X1b Linear servo1,13,"setpoint, position, 12 V, 0 V",AO8,2,2,shielded signal,5,0.25,0.88,12,0.25,0.29
+W003,A-Datum-press/Y2 Linear motor,24,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-01.1,motor cable,2,,10.0,48,2.5,
+W004,A-Datum-press/Z3 Brake servo press,17,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-01.2,motor cable,2,,10.0,48,2.5,
+W005,Seat switch,28,"sensor or switch, 24 V PNP, three wires",DIO8,4,1,signal,3,0.25,1.07,24,0.02,0.01
+W006,Latching magnet,27,"electropermanent magnet, pulsed on and off, holds without power",RL8,5,1,power,5,0.75,1.31,24,0.5,0.14
+W007,Load cell,20,"transmitter, 4 to 20 mA",AI8,3,3,shielded signal,4,0.25,0.91,24,0.05,0.03
+W008,Depth readhead,22,"magnetic read head, TTL pulses",ENC2,6,1,shielded signal,8,0.25,0.89,24,0.1,0.06

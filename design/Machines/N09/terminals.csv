@@ -1,0 +1,16 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Inspection objectiveL
+1,BUS,3,Inspection objectiveR
+2,RL8,1,N09/F4 Heater fan
+2,RL8,2,Filtered cooling inlet
+2,RL8,3,Oven heater
+2,RL8,9,Filtered cooling inlet
+2,RL8,10,Part eye
+2,RL8,11,Oven heater
+3,AI8,1,Extract flow monitor
+4,TC1,1,Oven heater 1
+4,TC1,2,Oven heater 2
+5,DIO8,9,Oven heater power switch

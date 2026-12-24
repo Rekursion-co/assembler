@@ -1,0 +1,13 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,inspection line camera
+2,DIO8,1,A-Lead-comb/Y2a Electric gripper L ready
+2,DIO8,2,A-Lead-comb/Y2a Electric gripper L in position
+2,DIO8,3,A-Lead-comb/Y2b Electric gripper R ready
+2,DIO8,4,A-Lead-comb/Y2b Electric gripper R in position
+2,DIO8,9,A-Lead-comb/Y2a Electric gripper L start
+2,DIO8,10,A-Lead-comb/Y2a Electric gripper L direction
+2,DIO8,11,A-Lead-comb/Y2b Electric gripper R start
+2,DIO8,12,A-Lead-comb/Y2b Electric gripper R direction

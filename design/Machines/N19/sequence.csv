@@ -1,0 +1,42 @@
+step,fit,units,members,route,path,joints,minutes
+0,036 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,016 outer panel (start a bench sub-assembly),1,28,,place in bench vice or on datum plate,,2
+2,005 Seat gasket-120,1,50,"[[1, -1, 0]]",+y,N19-E049:workpiece,1
+3,003 Rim-120,1,45,"[[1, -1, 0]]",+y,N19-E050:bond,5
+4,007 Seat gasket113,1,55,"[[1, -1, 0]]",+y,N19-E045:workpiece,1
+5,004 Rim113,1,52 57,"[[1, 1, 0]]",-y,N19-E040:bond,5
+6,008 Seat return113,1,56,"[[2, 1, 0]]",-z,N19-E041:bond,5
+7,006 Seat return-120,1,51,"[[2, 1, 0]]",-z,N19-E051:bond,5
+8,"012 Pivot plinth(113, -339)",1,54,"[[2, 1, 0]]",-z,N19-E039:screw 1xM2.5x16 0.7 Nm,1.5
+9,"011 Pivot plinth(113, -531)",1,53,"[[2, 1, 0]]",-z,N19-E044:screw 1xM2.5x16 0.7 Nm,1.5
+10,"010 Pivot plinth(-120, -339)",1,48,"[[2, 1, 0]]",-z,N19-E053:screw 1xM2.5x16 0.7 Nm,1.5
+11,"009 Pivot plinth(-120, -531)",1,46,"[[2, 1, 0]]",-z,N19-E052:screw 1xM2.5x16 0.7 Nm,1.5
+12,015 Eccentric socket,1,44,"[[2, 1, 0]]",-z,N19-E043:screw 1xM2x12 0.35 Nm,1.5
+13,013 outer seal,1,30,"[[2, 1, 0]]",-z,N19-E046:bond,5
+14,014 inner seal,1,38,"[[2, 1, 0]]",-z,N19-E047:workpiece,1
+15,018 inner panel,1,36,"[[2, 1, 0]]",-z,N19-E048:bond,5
+16,017 outer journal,1,29,"[[2, 1, 0]]",-z,N19-E056:workpiece,1
+17,016 outer panel (start a bench sub-assembly),1,28,,place in bench vice or on datum plate,,2
+18,040 Land 52 Rim113,1,B005,"[[2, 1, 0]]",-z,N19-B001-B005:screw 2xM4x12 2.8 Nm,1.7
+19,039 Land 52 Rim113,1,B004,"[[2, 1, 0]]",-z,N19-B001-B004:screw 2xM4x12 2.8 Nm,1.7
+20,038 Land 45 Rim-120,1,B003,"[[2, 1, 0]]",-z,N19-B001-B003:screw 2xM4x12 2.8 Nm,1.7
+21,037 Land 45 Rim-120,1,B002,"[[2, 1, 0]]",-z,N19-B001-B002:screw 2xM4x12 2.8 Nm,1.7
+22,044 Land 28 outer panel,1,B009,"[[2, 1, 0]]",-z,N19-B001-B009:screw 2xM4x12 2.8 Nm,1.7
+23,043 Land 28 outer panel,1,B008,"[[2, 1, 0]]",-z,N19-B001-B008:screw 2xM4x12 2.8 Nm,1.7
+24,042 Land 28 outer panel,1,B007,"[[2, 1, 0]]",-z,N19-B001-B007:screw 2xM4x12 2.8 Nm,1.7
+25,041 Land 28 outer panel,1,B006,"[[2, 1, 0]]",-z,N19-B001-B006:screw 2xM4x12 2.8 Nm,1.7
+26,001 Upright-355-295,1,1 2 3,"[[2, 1, 0]]",-z,N19-B001-1:screw 10xM5x12 5.5 Nm,4.5
+27,029 Runner-355,1,4 5,"[[2, 1, 0]]",-z,N19-E003:screw 2xM4x10 2.8 Nm; N19-L3-4:screw 2xM4x10 2.8 Nm,10.4
+28,035 Bridge,1,11,"[[2, 1, 0]]",-z,N19-E005:screw 8xM4x16 2.8 Nm,5.8
+29,031 Cascade 0 1,1,15 14 13,"[[1, -1, 0]]",+y,N19-E009:screw 2xM4x16 2.8 Nm,1.7
+30,022 cam brake servo,1,41 39 40 42,"[[1, -1, 0]]",+y,N19-L39-15:screw 1xM2.5x8 0.7 Nm; N19-L40-15:screw 1xM2.5x8 0.7 Nm,2.0
+31,025 cam clutch (drawn in Units/),1,43,"[[0, -1, 0]]",+x,N19-E034:actuator rod,3
+32,045 Key beam body 2,1,20a 20b 20c,"[[2, -1, 12], [0, 1, 0]]",-x then +z last 12 mm,N19-E017:screw 2xM2.5x8 0.7 Nm; N19-L20-40:screw 2xM2.5x8 0.7 Nm,3.1
+33,024 inner brake servo,1,33 31 32 34,"[[1, 1, 0]]",-y,N19-E024:screw 2xM3x8 1.2 Nm; N19-L20-32:screw 2xM3x8 1.2 Nm,2.4
+34,027 inner clutch (drawn in Units/),1,35,"[[0, -1, 0]]",+x,N19-E036:actuator rod,3
+35,023 outer brake servo,1,25 23 24 26,"[[1, -1, 0]]",+y,N19-L20-23:screw 2xM3x8 1.2 Nm; N19-E020:screw 2xM3x8 1.2 Nm,2.4
+36,026 outer clutch (drawn in Units/),1,27,"[[0, -1, 12], [1, -1, 0]]",+y then +x last 12 mm,N19-E035:actuator rod,3
+37,002 Upright315-295,1,6 7 8,"[[1, -1, 0]]",+y,N19-B001-6:screw 10xM5x12 5.5 Nm,4.5
+38,030 Runner315,1,9 10,"[[1, -1, 0]]",+y,N19-E006:screw 8xM4x16 2.8 Nm; N19-L8-9:screw 2xM4x10 2.8 Nm,12.5
+39,033 Corner imager,1,12,"[[1, -1, 0]]",+y,N19-E007:screw 2xM4x16 2.8 Nm,1.7
+40,034 Cascade 1 0,1,16,"[[1, -1, 0]]",+y,N19-E008:screw 2xM4x16 2.8 Nm,1.7

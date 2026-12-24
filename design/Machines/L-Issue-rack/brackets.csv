@@ -1,0 +1,39 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J244,rail of braked Z track,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 8x20 mm. Leave it overnight"
+2,screw on,J243,carriage of braked Z track,4 x M3x10,1.0,from the back (towards -y),"(1053.5, 2147.0, 699.0) (1068.5, 2147.0, 699.0) (1053.5, 2147.0, 709.0) (1068.5, 2147.0, 709.0)",threads of the bought part
+3,glue in the machine,nut of braked Z track,J243,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 15x20 mm. Leave it overnight"
+4,screw on,J234,carriage of X motor guide-185,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the back (towards -y),"(928.0, 2130.0, 482.0) (928.0, 2130.0, 512.0) (958.0, 2130.0, 482.0) (958.0, 2130.0, 512.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of L-Issue-rack/X1"
+5,screw on,J232,carriage of X motor guide-105,"2 x M5x16 with washers 1 mm, 2 x M5x16",4.8,from above,"(928.0, 2165.0, 518.25) (928.0, 2195.0, 518.25) (958.0, 2165.0, 518.25) (958.0, 2195.0, 518.25)",threads of the bought part
+6,screws of the machine parts,plate,post-350_155,,,,,see joints.csv and screws.csv
+7,screws of the machine parts,plate,post310_155,,,,,see joints.csv and screws.csv
+8,screws of the machine parts,plate,post310_-305,,,,,see joints.csv and screws.csv
+9,screw on,J232,pan,2 x M3x12,1.0,from the back (towards -y),"(921.9, 2220.0, 572.9) (963.9, 2220.0, 572.9)",
+10,screw on,unit of X motor guide-105,plate with J233,6 x M5x16,4.8,from above,"(783.0, 2165.0, 467.0) (783.0, 2195.0, 467.0) (883.0, 2165.0, 467.0) (883.0, 2195.0, 467.0) (983.0, 2165.0, 467.0) (983.0, 2195.0, 467.0)",threads of the bought part
+11,screw on,unit of X motor guide-185,J235,"1 x M5x12, 1 x M5x10",4.8,from the back (towards -y),"(783.0, 2085.5, 482.0) (783.0, 2085.5, 512.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of L-Issue-rack/X1"
+12,screw on,J235,plate,"2 x M5x12, 1 x M5x16",4.8,from above,"(752.5, 2052.0, 467.0) (791.5, 2052.0, 467.0) (761.5, 2072.0, 467.0)",
+13,screw on,unit of X motor guide-185,J236,"1 x M5x12, 1 x M5x10",4.8,from the back (towards -y),"(983.0, 2085.5, 482.0) (983.0, 2085.5, 512.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of L-Issue-rack/X1"
+14,fix the first rail,X motor guide-185,X motor guide-105,,,,,pair L-Issue-rack/X1: only X motor guide-105: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+15,run the travel,X motor guide-185,X motor guide-105,,,,,"pair L-Issue-rack/X1: drives without power, a lift held from below. X motor guide-185 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. X motor guide-185 finds its own place"
+16,tighten the second rail,X motor guide-185,X motor guide-105,,,,,"pair L-Issue-rack/X1: stop the driven part at each screw place of X motor guide-185 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+17,shim,X motor guide-185,X motor guide-105,,,,,"pair L-Issue-rack/X1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under X motor guide-185 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of X motor guide-105"
+18,glue,X motor guide-185,X motor guide-105,,,,,"pair L-Issue-rack/X1: last of all: a bead of toughened epoxy along the edges of X motor guide-185 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+19,screw on,J236,plate,"2 x M5x12, 1 x M5x16",4.8,from above,"(974.5, 2052.0, 467.0) (1013.5, 2052.0, 467.0) (992.5, 2072.0, 467.0)",
+20,screw on,J237,carriage of Y linear motor guide-350,2 x M5x16 with washers 1 mm,4.8,from above,"(705.0, 2306.0, 834.8) (735.0, 2306.0, 834.8)",threads of the bought part
+21,screw on,unit of Y linear motor guide-350,J238,"1 x M5x12, 1 x M5x10",4.8,from above,"(705.0, 2021.0, 790.3) (735.0, 2021.0, 790.3)",threads of the bought part
+22,screw on,J238,post-350_-305,"2 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(690.0, 2010.5, 756.8) (690.0, 2025.5, 773.8) (690.0, 2025.5, 756.8)",
+23,screw on,unit of Y linear motor guide-350,J239,2 x M5x10,4.8,from above,"(705.0, 2321.0, 790.3) (735.0, 2321.0, 790.3)",threads of the bought part
+24,screw on,J239,post-350_155,"2 x M5x16, 1 x M5x20",4.8,from the front (towards +y),"(670.5, 2450.0, 758.8) (670.5, 2450.0, 797.8) (685.5, 2450.0, 767.8)",
+25,screw on,J240,carriage of Y linear motor guide310,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from the right (towards -x),"(1310.0, 2360.0, 787.0) (1310.0, 2360.0, 817.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of L-Issue-rack/Y2"
+26,screw on,J240,bridge,"1 x M5x20, 2 x M5x16",4.8,from below,"(1325.5, 2348.5, 850.0) (1343.5, 2339.5, 850.0) (1343.5, 2356.5, 850.0)",
+27,screw on,unit of Y linear motor guide310,J241,2 x M5x10,4.8,from the right (towards -x),"(1265.5, 2075.0, 787.0) (1265.5, 2075.0, 817.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of L-Issue-rack/Y2"
+28,screw on,J241,post310_-305,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1310.0, 2008.5, 742.5) (1310.0, 2025.5, 766.5) (1310.0, 2025.5, 742.5)",
+29,screw on,unit of Y linear motor guide310,J242,2 x M5x10,4.8,from the right (towards -x),"(1265.5, 2375.0, 787.0) (1265.5, 2375.0, 817.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of L-Issue-rack/Y2"
+30,fix the first rail,Y linear motor guide310,Y linear motor guide-350,,,,,pair L-Issue-rack/Y2: only Y linear motor guide-350: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+31,run the travel,Y linear motor guide310,Y linear motor guide-350,,,,,"pair L-Issue-rack/Y2: drives without power, a lift held from below. Y linear motor guide310 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y linear motor guide310 finds its own place"
+32,tighten the second rail,Y linear motor guide310,Y linear motor guide-350,,,,,"pair L-Issue-rack/Y2: stop the driven part at each screw place of Y linear motor guide310 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+33,shim,Y linear motor guide310,Y linear motor guide-350,,,,,"pair L-Issue-rack/Y2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y linear motor guide310 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y linear motor guide-350"
+34,glue,Y linear motor guide310,Y linear motor guide-350,,,,,"pair L-Issue-rack/Y2: last of all: a bead of toughened epoxy along the edges of Y linear motor guide310 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+35,screw on,J242,post310_155,"1 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(1310.0, 2465.0, 801.0) (1310.0, 2486.0, 782.0) (1310.0, 2486.0, 801.0)",
+36,screw on,J245,fixed block of braked Z track,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(1051.0, 2159.5, 742.5) (1051.0, 2168.5, 731.5)",
+37,screw on,J245,J244,2 x M5x20,4.8,from the left (towards +x),"(1045.0, 2140.0, 726.95) (1045.0, 2144.0, 746.95)",
+38,screws of the machine parts,Sole plate,plate,,,,,see joints.csv and screws.csv

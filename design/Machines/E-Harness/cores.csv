@@ -1,0 +1,44 @@
+wire,device,core,colour,device_terminal,rail_terminal,use
+W003,E-Harness/Y2a Electric gripper L,1,brown,+,24L+,supply
+W003,E-Harness/Y2a Electric gripper L,2,blue,-,0V,supply
+W003,E-Harness/Y2a Electric gripper L,3,white,in 1,M2:DO9,"order, zero from the output"
+W003,E-Harness/Y2a Electric gripper L,4,green,in 2,M2:DO10,"order, zero from the output"
+W003,E-Harness/Y2a Electric gripper L,5,yellow,out 1,M2:DI1,signal
+W003,E-Harness/Y2a Electric gripper L,6,grey,out 2,M2:DI2,signal
+W003,E-Harness/Y2a Electric gripper L,7,pink,cut off,X:PE,"spare, at the rail on earth"
+W003,E-Harness/Y2a Electric gripper L,8,red,cut off,X:PE,"spare, at the rail on earth"
+W004,E-Harness/Y2b Electric gripper R,1,brown,+,24L+,supply
+W004,E-Harness/Y2b Electric gripper R,2,blue,-,0V,supply
+W004,E-Harness/Y2b Electric gripper R,3,white,in 1,M2:DO11,"order, zero from the output"
+W004,E-Harness/Y2b Electric gripper R,4,green,in 2,M2:DO12,"order, zero from the output"
+W004,E-Harness/Y2b Electric gripper R,5,yellow,out 1,M2:DI3,signal
+W004,E-Harness/Y2b Electric gripper R,6,grey,out 2,M2:DI4,signal
+W004,E-Harness/Y2b Electric gripper R,7,pink,cut off,X:PE,"spare, at the rail on earth"
+W004,E-Harness/Y2b Electric gripper R,8,red,cut off,X:PE,"spare, at the rail on earth"
+W006,test module,1,white,I+,M3:RL1,test current
+W006,test module,2,blue,I-,0V,test current
+W006,test module,3,brown,E+,M4:CH1 E+,voltage across part and reference
+W006,test module,4,green,E-,M4:CH1 E-,voltage across part and reference
+W006,test module,5,yellow,S+,M4:CH1 S+,voltage across part and reference
+W006,test module,6,grey,S-,M4:CH1 S-,voltage across part and reference
+rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
+rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
+rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
+rail,on the rail,4,white-blue,X1:4,0V,"zero of the loads, joined here and nowhere else on this rail"
+rail,on the rail,5,green-yellow,X:PE,mounting rail,"earth, 2.5 mm2, end clamp with earth foot"
+rail,on the rail,6,blue,24L+,M2:+,supply of the module
+rail,on the rail,7,white-blue,0V,M2:-,supply of the module
+rail,on the rail,8,white,X:A,M2:A,"RS485, twisted pair from module to module"
+rail,on the rail,9,brown,X:B,M2:B,"RS485, twisted pair from module to module"
+rail,on the rail,10,white-blue,0V,M2:COM,"common of the inputs, so that 24 V counts as on"
+rail,on the rail,11,white-blue,0V,M2:GND,zero of the outputs
+rail,on the rail,12,blue,24L+,M3:+,supply of the module
+rail,on the rail,13,white-blue,0V,M3:-,supply of the module
+rail,on the rail,14,white,M2:A,M3:A,"RS485, twisted pair from module to module"
+rail,on the rail,15,brown,M2:B,M3:B,"RS485, twisted pair from module to module"
+rail,on the rail,16,white-blue,0V,M3:COM,"common of the inputs, so that 24 V counts as on"
+rail,on the rail,17,blue,24L+,M4:+,supply of the module
+rail,on the rail,18,white-blue,0V,M4:-,supply of the module
+rail,on the rail,19,white,M3:A,M4:A,"RS485, twisted pair from module to module"
+rail,on the rail,20,brown,M3:B,M4:B,"RS485, twisted pair from module to module"
+rail,on the rail,21,blue,24L+,M3:COM1,common contact for test module

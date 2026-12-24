@@ -1,0 +1,200 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,H-Form-press-E010,1,Foot,821.25,2225.625,470.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+001,H-Form-press-E010,1,Foot,821.25,2494.375,470.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+001,H-Form-press-E010,1,Foot,853.75,2225.625,470.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+001,H-Form-press-E010,1,Foot,853.75,2494.375,470.0,z,-1,4.2,10.0,tapped,5,,0,0,10.0
+001,H-Form-press-E002,1,Foot,915.0,2291.25,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E002,1,Foot,915.0,2373.75,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E002,1,Foot,977.5,2291.25,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E002,1,Foot,977.5,2373.75,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E002,1,Foot,1040.0,2291.25,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E002,1,Foot,1040.0,2373.75,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E001,1,Foot,1035.0,2484.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E001,1,Foot,1035.0,2534.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E001,1,Foot,1080.0,2484.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-E001,1,Foot,1080.0,2534.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Form-press-B001-1,1,Foot,801.25,2046.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,801.25,2633.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,880.75,2046.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,880.75,2633.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,960.25,2046.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,960.25,2633.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,1039.75,2046.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,1039.75,2633.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,1119.25,2046.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,1119.25,2633.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,1198.75,2046.25,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,H-Form-press-B001-1,1,Foot,1198.75,2633.75,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+002,H-Form-press-E001,34,Gear stand,1035.0,2484.0,549.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+002,H-Form-press-E001,34,Gear stand,1035.0,2534.0,549.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+002,H-Form-press-E001,34,Gear stand,1080.0,2484.0,549.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+002,H-Form-press-E001,34,Gear stand,1080.0,2534.0,549.0,z,-1,4.5,79.0,clearance,4,counterbore,8.0,67.0,0
+002,H-Form-press-SL01,34,Gear stand,1040.0,2454.0,534.0,y,1,4.2,15.0,tapped,5,,0,0,11.0
+002,H-Form-press-SL02,34,Gear stand,1040.0,2454.0,514.0,y,1,4.2,15.0,tapped,5,,0,0,11.0
+002,H-Form-press-SL03,34,Gear stand,1075.0,2454.0,534.0,y,1,4.2,15.0,tapped,5,,0,0,11.0
+002,H-Form-press-SL04,34,Gear stand,1075.0,2454.0,514.0,y,1,4.2,15.0,tapped,5,,0,0,11.0
+003,H-Form-press-E003,2,Anvil spine,915.0,2250.0,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,915.0,2332.5,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,915.0,2415.0,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,977.5,2250.0,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,977.5,2332.5,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,977.5,2415.0,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,1040.0,2250.0,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,1040.0,2332.5,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E003,2,Anvil spine,1040.0,2415.0,560.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Form-press-E002,2,Anvil spine,915.0,2291.25,560.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+003,H-Form-press-E002,2,Anvil spine,915.0,2373.75,560.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+003,H-Form-press-E002,2,Anvil spine,977.5,2291.25,560.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+003,H-Form-press-E002,2,Anvil spine,977.5,2373.75,560.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+003,H-Form-press-E002,2,Anvil spine,1040.0,2291.25,560.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+003,H-Form-press-E002,2,Anvil spine,1040.0,2373.75,560.0,z,-1,4.5,90.0,clearance,4,counterbore,8.0,78.0,0
+004,H-Form-press-E005,3,Die bed,902.0,2297.475,576.0,z,-1,2.05,4.25,tapped,2.5,,0,0,3.0
+004,H-Form-press-E005,3,Die bed,902.0,2377.525,576.0,z,-1,2.05,4.25,tapped,2.5,,0,0,3.0
+004,H-Form-press-E003,3,Die bed,915.0,2250.0,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,915.0,2332.5,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,915.0,2415.0,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,977.5,2250.0,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,977.5,2332.5,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,977.5,2415.0,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,1040.0,2250.0,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,1040.0,2332.5,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Form-press-E003,3,Die bed,1040.0,2415.0,576.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+005,H-Form-press-E007,38,Folding leaf,1060.0,2425.0,571.0,y,-1,3.3,6.3,tapped,4,,0,0,4.3
+005,H-Form-press-E007,38,Folding leaf,1086.0,2425.0,571.0,y,-1,3.3,6.3,tapped,4,,0,0,4.3
+007,H-Form-press-E005,4,Side datum,902.0,2297.475,579.0,z,-1,2.9,3.0,clearance,2.5,countersunk,5.0,1.55,0
+007,H-Form-press-E005,4,Side datum,902.0,2377.525,579.0,z,-1,2.9,3.0,clearance,2.5,countersunk,5.0,1.55,0
+010,H-Form-press-E007,37,Cheek,1060.0,2433.0,571.0,y,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+010,H-Form-press-E007,37,Cheek,1086.0,2433.0,571.0,y,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+013,H-Form-press-E030,15,Rear fence,917.45,2418.0,623.0,z,-1,2.05,9.75,tapped,2.5,,0,0,8.5
+013,H-Form-press-E030,15,Rear fence,977.55,2418.0,623.0,z,-1,2.05,9.75,tapped,2.5,,0,0,8.5
+019,H-Form-press-E019,6,Axis pedestal,820.0,2090.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,820.0,2180.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,820.0,2270.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,820.0,2360.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,820.0,2450.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,820.0,2540.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,820.0,2630.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,855.0,2090.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,855.0,2180.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,855.0,2270.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,855.0,2360.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,855.0,2450.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,855.0,2540.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E019,6,Axis pedestal,855.0,2630.0,630.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+019,H-Form-press-E010,6,Axis pedestal,821.25,2225.625,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
+019,H-Form-press-E010,6,Axis pedestal,821.25,2494.375,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
+019,H-Form-press-E010,6,Axis pedestal,853.75,2225.625,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
+019,H-Form-press-E010,6,Axis pedestal,853.75,2494.375,630.0,z,-1,5.5,160.0,clearance,5,counterbore,10.0,110,0
+019,H-Form-press-BR003,6,Axis pedestal,815.0,2094.5,624.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+019,H-Form-press-BR004,6,Axis pedestal,815.0,2104.5,600.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,H-Form-press-BR005,6,Axis pedestal,815.0,2089.5,600.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,H-Form-press-BR006,6,Axis pedestal,815.0,2464.0,600.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,H-Form-press-BR007,6,Axis pedestal,815.0,2503.0,601.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,H-Form-press-BR008,6,Axis pedestal,815.0,2473.0,624.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+020,H-Form-press-E030,14,Vacuum platen,917.45,2418.0,634.0,z,-1,2.9,11.0,clearance,2.5,counterbore,5.0,3.5,0
+020,H-Form-press-E030,14,Vacuum platen,977.55,2418.0,634.0,z,-1,2.9,11.0,clearance,2.5,counterbore,5.0,3.5,0
+020,H-Form-press-SL05,14,Vacuum platen,927.0,2301.0,634.0,z,-1,10.0,11.0,clearance,0,,0.0,0.0,0
+020,H-Form-press-SL06,14,Vacuum platen,927.0,2301.0,634.0,z,-1,22.0,7.5,clearance,0,,0.0,0.0,0
+020,H-Form-press-SL07,14,Vacuum platen,927.0,2389.0,634.0,z,-1,10.0,11.0,clearance,0,,0.0,0.0,0
+020,H-Form-press-SL08,14,Vacuum platen,927.0,2389.0,634.0,z,-1,22.0,7.5,clearance,0,,0.0,0.0,0
+020,H-Form-press-SL09,14,Vacuum platen,972.0,2301.0,634.0,z,-1,10.0,11.0,clearance,0,,0.0,0.0,0
+020,H-Form-press-SL10,14,Vacuum platen,972.0,2301.0,634.0,z,-1,22.0,7.5,clearance,0,,0.0,0.0,0
+020,H-Form-press-SL11,14,Vacuum platen,972.0,2389.0,634.0,z,-1,10.0,11.0,clearance,0,,0.0,0.0,0
+020,H-Form-press-SL12,14,Vacuum platen,972.0,2389.0,634.0,z,-1,22.0,7.5,clearance,0,,0.0,0.0,0
+023,H-Form-press-E023,12,Z guide,927.5,2338.725,665.0,z,-1,2.05,3.75,tapped,2.5,,0,0,2.5
+023,H-Form-press-E023,12,Z guide,927.5,2351.275,665.0,z,-1,2.05,3.75,tapped,2.5,,0,0,2.5
+024,H-Form-press-SL13,13,Z slide,936.4,2345.0,665.0,z,-1,3.3,11.0,tapped,4,,0,0,8.8
+024,H-Form-press-SL15,13,Z slide,958.6,2345.0,665.0,z,-1,3.3,11.0,tapped,4,,0,0,8.8
+026,H-Form-press-E022,9,Reach,855.0,2325.0,674.5,x,-1,3.3,12.0,tapped,4,,0,0,10.0
+026,H-Form-press-E022,9,Reach,855.0,2365.0,674.5,x,-1,3.3,12.0,tapped,4,,0,0,10.0
+026,H-Form-press-E021,9,Reach,842.5,2566.25,690.0,z,-1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,H-Form-press-E021,9,Reach,842.5,2598.75,690.0,z,-1,5.5,25.0,clearance,5,counterbore,10.0,10.0,0
+026,H-Form-press-BR001,9,Reach,855.0,2485.0,675.0,x,-1,5.5,25.0,clearance,5,counterbore,10.0,18.8,0
+026,H-Form-press-BR002,9,Reach,855.0,2515.0,675.0,x,-1,5.5,25.0,clearance,5,counterbore,10.0,18.8,0
+027,H-Form-press-E033,10,Bridge,925.0,2330.0,690.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+027,H-Form-press-E033,10,Bridge,970.0,2360.0,690.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+027,H-Form-press-E023,10,Bridge,927.5,2338.725,690.0,z,-1,2.9,25.0,clearance,2.5,counterbore,5.0,17.5,0
+027,H-Form-press-E023,10,Bridge,927.5,2351.275,690.0,z,-1,2.9,25.0,clearance,2.5,counterbore,5.0,17.5,0
+027,H-Form-press-E022,10,Bridge,980.0,2325.0,674.5,x,-1,4.5,125.0,clearance,4,counterbore,8.0,110,0
+027,H-Form-press-E022,10,Bridge,980.0,2365.0,674.5,x,-1,4.5,125.0,clearance,4,counterbore,8.0,110,0
+027,H-Form-press-SL14,10,Bridge,936.4,2345.0,690.0,z,-1,9.0,25.0,clearance,0,,0.0,0.0,0
+027,H-Form-press-SL16,10,Bridge,958.6,2345.0,690.0,z,-1,9.0,25.0,clearance,0,,0.0,0.0,0
+028,H-Form-press-E040,29,Ram,1026.0,2310.0,638.0,z,1,4.5,53.0,clearance,4,counterbore,8.0,41.0,0
+028,H-Form-press-E040,29,Ram,1040.0,2380.0,638.0,z,1,4.5,53.0,clearance,4,counterbore,8.0,41.0,0
+001,H-Form-press-E032,21,Column,1190.0,2325.0,646.0,x,-1,4.5,50.0,clearance,4,counterbore,8.0,38.0,0
+001,H-Form-press-E032,21,Column,1190.0,2365.0,676.0,x,-1,4.5,50.0,clearance,4,counterbore,8.0,38.0,0
+001,H-Form-press-E034,21,Column,1146.25,2281.25,735.0,z,-1,4.2,12.5,tapped,5,,0,0,10.0
+001,H-Form-press-E034,21,Column,1146.25,2345.0,735.0,z,-1,4.2,12.5,tapped,5,,0,0,10.0
+001,H-Form-press-E034,21,Column,1146.25,2408.75,735.0,z,-1,4.2,12.5,tapped,5,,0,0,10.0
+001,H-Form-press-E034,21,Column,1183.75,2281.25,735.0,z,-1,4.2,12.5,tapped,5,,0,0,10.0
+001,H-Form-press-E034,21,Column,1183.75,2345.0,735.0,z,-1,4.2,12.5,tapped,5,,0,0,10.0
+001,H-Form-press-E034,21,Column,1183.75,2408.75,735.0,z,-1,4.2,12.5,tapped,5,,0,0,10.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2287.2,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2301.65,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2316.1,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2330.55,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2345.0,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2359.45,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2373.9,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2388.35,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+029,H-Form-press-E036,24,Guide 16,1012.5,2402.8,735.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+030,H-Form-press-E035,25,Guide 55,1055.0,2290.0,735.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,H-Form-press-E035,25,Guide 55,1055.0,2345.0,735.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,H-Form-press-E035,25,Guide 55,1055.0,2400.0,735.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+031,H-Form-press-E040,26,Piston,1026.0,2310.0,691.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+031,H-Form-press-E040,26,Piston,1040.0,2380.0,691.0,z,1,3.3,6.0,tapped,4,,0,0,4.0
+031,H-Form-press-BR009,26,Piston,1037.5,2305.0,707.5,y,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+031,H-Form-press-BR010,26,Piston,1038.5,2305.0,727.5,y,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+035,H-Form-press-E045,22,Crown,1018.0,2306.0,765.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+035,H-Form-press-E045,22,Crown,1052.0,2384.0,765.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+035,H-Form-press-E036,22,Crown,1012.5,2287.2,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2301.65,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2316.1,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2330.55,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2345.0,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2359.45,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2373.9,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2388.35,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E036,22,Crown,1012.5,2402.8,765.0,z,-1,2.4,30.0,clearance,2,counterbore,4.4,24.0,0
+035,H-Form-press-E035,22,Crown,1055.0,2290.0,765.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+035,H-Form-press-E035,22,Crown,1055.0,2345.0,765.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+035,H-Form-press-E035,22,Crown,1055.0,2400.0,765.0,z,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+035,H-Form-press-E034,22,Crown,1146.25,2281.25,765.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,15.0,0
+035,H-Form-press-E034,22,Crown,1146.25,2345.0,765.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,15.0,0
+035,H-Form-press-E034,22,Crown,1146.25,2408.75,765.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,15.0,0
+035,H-Form-press-E034,22,Crown,1183.75,2281.25,765.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,15.0,0
+035,H-Form-press-E034,22,Crown,1183.75,2345.0,765.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,15.0,0
+035,H-Form-press-E034,22,Crown,1183.75,2408.75,765.0,z,-1,5.5,30.0,clearance,5,counterbore,10.0,15.0,0
+035,H-Form-press-BR011,22,Crown,1052.0,2275.0,741.0,y,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+035,H-Form-press-BR012,22,Crown,1064.0,2275.0,761.0,y,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+035,H-Form-press-BR013,22,Crown,1064.0,2275.0,741.0,y,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+035,H-Form-press-BR014,22,Crown,1052.0,2275.0,760.0,y,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+037,H-Form-press-B001-B002,B001,Sole plate,916.0,1849.2,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-B002,B001,Sole plate,954.0,1886.8,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-B003,B001,Sole plate,916.0,1933.2,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-B003,B001,Sole plate,954.0,1970.8,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-B004,B001,Sole plate,1006.0,1849.2,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-B004,B001,Sole plate,1080.0,1886.8,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-B005,B001,Sole plate,1006.0,1933.2,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-B005,B001,Sole plate,1080.0,1970.8,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+037,H-Form-press-B001-1,B001,Sole plate,801.25,2046.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,801.25,2633.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,880.75,2046.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,880.75,2633.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,960.25,2046.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,960.25,2633.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,1039.75,2046.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,1039.75,2633.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,1119.25,2046.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,1119.25,2633.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,1198.75,2046.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+037,H-Form-press-B001-1,B001,Sole plate,1198.75,2633.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+038,H-Form-press-B001-B002,B002,Land 39 Web,916.0,1849.2,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+038,H-Form-press-B001-B002,B002,Land 39 Web,954.0,1886.8,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+039,H-Form-press-B001-B003,B003,Land 39 Web,916.0,1933.2,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+039,H-Form-press-B001-B003,B003,Land 39 Web,954.0,1970.8,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+040,H-Form-press-B001-B004,B004,Land 39 Web,1006.0,1849.2,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+040,H-Form-press-B001-B004,B004,Land 39 Web,1080.0,1886.8,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+041,H-Form-press-B001-B005,B005,Land 39 Web,1006.0,1933.2,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+041,H-Form-press-B001-B005,B005,Land 39 Web,1080.0,1970.8,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+020,H-Form-press-A1-Thickness_laser,A1,Laser bracket,995.5,2355.0,613.5,y,1,3.3,8.0,tapped,4,,0,0,6.0

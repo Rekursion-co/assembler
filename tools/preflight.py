@@ -1,0 +1,270 @@
+"""Everything that must be true before a push. The git hook runs this for you.
+
+python tools/preflight.py            files, format, models, planted faults and quick checks. About a minute
+python tools/preflight.py --files    only the file rules, a few seconds
+python tools/preflight.py --full     also the slow checks and FreeCAD, about ten minutes. Use it before a release
+
+One-time set-up:  git config core.hooksPath .githooks
+"""
+
+import argparse
+import csv
+import hashlib
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+MAX_MB = 6
+RELEASE_ONLY = {'.step', '.stl', '.nc', '.zip', '.fcstd'}
+RELEASE_ALLOWED = ('roller/', 'tooling/', 'docs/media/')  # small test pieces and the models of the first page
+CONTACT = {'contact@rekursion.co'}
+SECRET = re.compile(
+    r'ghp_[A-Za-z0-9]{20}|github_pat_\w{20}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{24}|xox[abp]-\w+|-----BEGIN [A-Z ]*PRIVATE KEY'  # keys
+)
+MAIL = re.compile(r'[\w.+-]+@[\w-]+\.[a-z]{2,}(?:\.[a-z]{2,})?', re.I)
+HOME = re.compile(r'[A-Z]:[\\/]Users[\\/](?!Public)\w+|/home/(?!runner|user\b)\w+/|/Users/(?!Shared)\w+/')
+TEXT = {
+    '.py',
+    '.md',
+    '.csv',
+    '.json',
+    '.yml',
+    '.yaml',
+    '.txt',
+    '.sh',
+    '.svg',
+    '.scad',
+    '.patch',
+    '.html',
+    '.css',
+    '.js',
+    '',
+}
+PRIVATE = (
+    ROOT / '.private_words'
+)  # optional and never committed: one word per line that must not appear in the repository
+GENERATED = [
+    'design/data',
+    'design/Control',
+    'design/Electrical',
+    'design/Papers',
+    'design/Stages',
+    'evals/selfbuild.csv',
+    'models/results.csv',
+    'docs/machines.md',
+    'README.md',
+]
+
+
+def files():
+    out = subprocess.run(
+        ['git', 'ls-files', '-co', '--exclude-standard', '-z'],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding='utf-8',
+    ).stdout
+    return [f for f in out.split('\0') if f and (ROOT / f).is_file()]
+
+
+def file_rules():
+    bad = []
+    words = (
+        [w.strip().lower() for w in PRIVATE.read_text(encoding='utf-8').splitlines() if w.strip()]
+        if PRIVATE.exists()
+        else []
+    )
+    for f in files():
+        p, ext = ROOT / f, pathlib.Path(f).suffix.lower()
+        size = p.stat().st_size / 1e6
+        if size > MAX_MB:
+            bad.append(f'{f}: {size:.1f} MB, the limit is {MAX_MB} MB')
+        if ext in RELEASE_ONLY and not f.startswith(RELEASE_ALLOWED):
+            bad.append(f'{f}: belongs in the release pack and not in git')
+        if ext not in TEXT:
+            continue
+        t = p.read_text(encoding='utf-8-sig', errors='replace')
+        if SECRET.search(t):
+            bad.append(f'{f}: looks like it holds a key or password')
+        bad += [
+            f'{f}: e-mail address {m}'
+            for m in sorted(
+                {
+                    m
+                    for m in MAIL.findall(t)
+                    if m.lower() not in CONTACT and not m.lower().endswith(('example.com', 'example.org'))
+                }
+            )
+        ]
+        if HOME.search(t):
+            bad.append(f'{f}: path of a personal computer: {HOME.search(t)[0]}')
+        low = t.lower()
+        bad += [f'{f}: private word (see .private_words)' for w in words if w in low][:1]
+        if ext == '.json':
+            try:
+                json.loads(t)
+            except ValueError as e:
+                bad.append(f'{f}: not valid JSON, {e}')
+        if ext == '.csv' and not f.startswith('design/study/'):
+            try:
+                n = {len(r) for r in csv.reader(t.splitlines(keepends=True)) if r}
+                if len(n) > 1:
+                    bad.append(f'{f}: rows have different numbers of columns {sorted(n)}')
+            except csv.Error as e:
+                bad.append(f'{f}: not a valid table, {e}')
+    return bad
+
+
+def links():
+    """Every link inside the repository leads somewhere."""
+    bad = []
+    for f in files():
+        if not f.endswith('.md') or f.startswith(('design/study/', 'manufacturing-specification/')):
+            continue
+        t = re.sub(r'```.*?```', '', (ROOT / f).read_text(encoding='utf-8'), flags=re.S)
+        for url in re.findall(r'\]\(([^)\s]+)\)', t):
+            if re.match(r'https?:|mailto:|#', url):
+                continue
+            goal = (ROOT / f).parent / url.split('#')[0]
+            if not goal.exists() and pathlib.Path(url.split('#')[0]).suffix.lower() not in RELEASE_ONLY:
+                bad.append(f'{f}: broken link {url}')
+    return bad
+
+
+def planning():
+    """Machines, findings, missed faults and evidence must fit together."""
+    read = lambda p: list(csv.DictReader(open(ROOT / p, encoding='utf-8-sig')))
+    bad = []
+    machines = {r['id'] for r in read('planning/machines.csv')}
+    design = {r['module'] for r in read('design/data/machines.csv')}
+    bad += [f'planning/machines.csv: {m} is missing or unknown' for m in sorted(machines ^ design)]
+    finding = {r['id'] for r in read('planning/findings.csv')}
+    known = {r['id'] for r in read('evals/baseline.csv')}
+    for r in read('planning/findings.csv'):
+        if r['state'] not in ('open', 'proof', 'fixed'):
+            bad.append(f"findings.csv {r['id']}: state is open, proof or fixed, not {r['state']}")
+        bad += [f"findings.csv {r['id']}: unknown machine {m}" for m in r['machines'].split() if m not in machines]
+        bad += [f"findings.csv {r['id']}: unknown check {c}" for c in r['check'].split() if c not in known]
+    bad += [
+        f"escapes.csv: unknown finding {r['finding']}" for r in read('evals/escapes.csv') if r['finding'] not in finding
+    ]
+    for r in read('evals/evidence.csv'):
+        if r['machine'] not in machines:
+            bad.append(f"evidence.csv: unknown machine {r['machine']}")
+        if r['level'] not in ('E0', 'E1', 'E2', 'E3', 'E4', 'E5'):
+            bad.append(f"evidence.csv {r['machine']}: unknown level {r['level']}")
+        if r['level'] in ('E3', 'E4', 'E5') and not r['evidence'].startswith(('attempts/', 'https://github.com/')):
+            bad.append(f"evidence.csv {r['machine']}: level {r['level']} needs a link to a recorded attempt")
+    if not bad:
+        import board  # the cards of the project board are made from these tables
+
+        board.cards()
+    return bad
+
+
+def code():
+    """Code compiles, and is formatted when black is installed."""
+    bad = []
+    py = [f for f in files() if f.endswith('.py')]
+    for f in py:
+        try:
+            compile((ROOT / f).read_text(encoding='utf-8-sig'), f, 'exec')
+        except SyntaxError as e:
+            bad.append(f'{f}: line {e.lineno}: {e.msg}')
+    ours = [f for f in py if f.startswith(('design/src/', 'design/Control/', 'models/', 'evals/', 'tools/'))]
+    try:
+        import black  # noqa: F401
+    except ImportError:
+        print('        black is not installed, format not checked (pip install -r requirements.txt)')
+        return bad
+    p = subprocess.run(
+        [sys.executable, '-m', 'black', '-q', '--check', *ours], cwd=ROOT, capture_output=True, text=True
+    )
+    if p.returncode:
+        bad.append('code is not formatted, run: python -m black design/src design/Control models evals tools')
+    return bad
+
+
+def command(*args, cwd=ROOT):
+    def run():
+        p = subprocess.run(
+            [sys.executable, *args], cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace'
+        )
+        return [] if p.returncode == 0 else (p.stdout + p.stderr).splitlines()[-40:]
+
+    return run
+
+
+def state():
+    """Fingerprint of all generated files, without the difference between Windows and Linux line ends."""
+    out = {}
+    for f in files():
+        if f.startswith(tuple(GENERATED)):
+            out[f] = hashlib.sha256((ROOT / f).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
+    return out
+
+
+def step(name, f):
+    t = time.time()
+    bad = f()
+    print(f"{'FAIL' if bad else 'ok':8}{name} ({time.time() - t:.0f} s)")
+    for b in bad[:40]:
+        print('        ' + b)
+    if len(bad) > 40:
+        print(f'        and {len(bad) - 40} more')
+    return not bad
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--files', action='store_true')
+    ap.add_argument('--full', action='store_true')
+    a = ap.parse_args()
+    sys.stdout.reconfigure(encoding='utf-8')
+    jobs = [
+        ('files: size, type, keys, personal data, tables', file_rules),
+        ('links', links),
+        ('planning tables', planning),
+        ('code', code),
+    ]
+    if not a.files:
+        kit = 'manufacturing-specification/'
+        jobs += [
+            ('planted faults are noticed by the models', command('-B', 'evals/faults.py')),
+            ('self-build measure', command('-B', 'evals/selfbuild.py')),
+        ]
+        if (ROOT / kit).exists():  # not part of every copy
+            jobs += [
+                (f'workshop record checker, {x} example', command('-I', '-B', kit + 'check.py', kit + 'examples/' + x))
+                for x in ('third-party', 'wire')
+            ]
+    before = state()
+    with ThreadPoolExecutor(4) as pool:
+        good = list(pool.map(lambda j: step(*j), jobs))
+    if not a.files:
+        good.append(
+            step(
+                'models and checks against the accepted state',
+                command('-B', 'evals/run.py', '--tier', 'full' if a.full else 'quick'),
+            )
+        )
+        good.append(step('models/results.csv', command('-B', 'models/run.py')))
+        after = state()
+        stale = sorted(f for f in before.keys() | after.keys() if before.get(f) != after.get(f))
+        good.append(
+            step(
+                'generated files are up to date',
+                lambda: [f'{f}: changed when it was generated again, commit the new version' for f in stale],
+            )
+        )
+    print('\nReady to push.' if all(good) else '\nNot ready. Fix the lines marked FAIL.')
+    return 0 if all(good) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

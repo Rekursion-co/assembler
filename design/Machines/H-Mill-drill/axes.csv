@@ -1,0 +1,6 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Mill-drill,H-Mill-drill/X1,x,table,servo,"X servo way-1, X servo way1",2,84.0,mm,3.59,355,same,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1440,0.187,0.198,1.5,1.7,1.7,0.2,0.78,0.8,46.2,none,ganged pair
+H-Mill-drill,H-Mill-drill/X2,x,jaw,servo,Clamp drive,1,8.0,mm,0.14,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1481,0.138,0.158,2.0,2.1,1.6,0.0,0.58,0.7,37.8,brake,force or stroke too large for a small actuator
+H-Mill-drill,H-Mill-drill/Y3,y,saddle,servo,"Y servo way-1, Y servo way1",1,70.0,mm,6.41,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2164,0.143,0.161,1.5,1.6,1.1,0.3,0.6,0.7,51.6,none,ganged pair
+H-Mill-drill,H-Mill-drill/Z4,z,bit,servo,Braked servo Z,1,35.0,mm,3.97,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1627,0.154,0.175,1.7,1.8,1.5,0.1,0.64,0.7,43.9,brake,
+H-Mill-drill,H-Mill-drill/R5,r,bit,servo,Spring draw spindle,1,277200.0,deg,0.01,0.233,Nm at the driven shaft,A6-400W,direct,A6-EC drive,3000,0.233,0.234,4.5,15.9,1.3,0.0,0.18,0.1,91.5,none,"5 mm drill in an ER11 collet, new drill 0.23 Nm, trip at 0.35 Nm"

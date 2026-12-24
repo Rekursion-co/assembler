@@ -1,0 +1,23 @@
+wire,device,core,colour,device_terminal,rail_terminal,use
+W002,Journal controller,1,brown,+,24L+,supply
+W002,Journal controller,2,blue,-,0V,supply
+W002,Journal controller,3,white,cut off,X:PE,"spare, at the rail on earth"
+W002,Journal controller,4,green,cut off,X:PE,"spare, at the rail on earth"
+W004,Strobe,1,brown,+,24S+,load
+W004,Strobe,2,white,-,M3:DO9,"load, zero from the output"
+W005,Home switch,1,brown,+,24L+,supply
+W005,Home switch,2,blue,-,0V,supply
+W005,Home switch,3,black,out,M3:DI1,signal
+rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
+rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
+rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
+rail,on the rail,4,white-blue,X1:4,0V,"zero of the loads, joined here and nowhere else on this rail"
+rail,on the rail,5,green-yellow,X:PE,mounting rail,"earth, 2.5 mm2, end clamp with earth foot"
+rail,on the rail,6,blue,24L+,M2:+,supply of the module
+rail,on the rail,7,white-blue,0V,M2:-,supply of the module
+rail,on the rail,8,blue,24L+,M3:+,supply of the module
+rail,on the rail,9,white-blue,0V,M3:-,supply of the module
+rail,on the rail,10,white,X:A,M3:A,"RS485, twisted pair from module to module"
+rail,on the rail,11,brown,X:B,M3:B,"RS485, twisted pair from module to module"
+rail,on the rail,12,white-blue,0V,M3:COM,"common of the inputs, so that 24 V counts as on"
+rail,on the rail,13,white-blue,0V,M3:GND,zero of the outputs

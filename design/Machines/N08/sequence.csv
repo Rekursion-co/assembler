@@ -1,0 +1,66 @@
+step,fit,units,members,route,path,joints,minutes
+0,055 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,023 lug-1 (start a bench sub-assembly),1,17,,place in bench vice or on datum plate,,2
+2,026 skid-1,1,16,"[[2, 1, 0]]",-z,N08-E016:screw 3xM3x12 1.2 Nm,2.0
+3,022 brace1,1,21,"[[2, 1, 0]]",-z,N08-E015:screw 1xM4x16 2.8 Nm,1.4
+4,021 brace-1,1,18,"[[2, 1, 0]]",-z,N08-E017:screw 1xM4x16 2.8 Nm,1.4
+5,027 skid1,1,19,"[[2, 1, 0]]",-z,N08-L18-19:screw 1xM4x16 2.8 Nm; N08-L21-19:screw 1xM4x16 2.8 Nm,1.7
+6,024 lug1,1,20,"[[2, 1, 0]]",-z,N08-E029:screw 3xM3x12 1.2 Nm,2.0
+7,028 steel target,1,22,"[[2, 1, 0]]",-z,N08-E014:bond,5
+8,038 pasted PCB,1,23,"[[2, 1, 0]]",-z,N08-E028:screw 2xM2.5x6 0.7 Nm; N08-E027:screw 2xM2.5x6 0.7 Nm,3.1
+9,023 lug-1 (start a bench sub-assembly),1,17,,place in bench vice or on datum plate,,2
+10,001 ground plate (start a bench sub-assembly),1,1,,place in bench vice or on datum plate,,2
+11,051 column1-215,1,9,"[[2, 1, 0]]",-z,N08-E047:screw 2xM4x10 2.8 Nm,1.7
+12,050 column-1185,1,5,"[[2, 1, 0]]",-z,N08-L1-5:screw 2xM4x10 2.8 Nm,1.7
+13,052 column1185,1,10,"[[2, 1, 0]]",-z,N08-L1-10:screw 2xM4x10 2.8 Nm,1.7
+14,001 ground plate (sub-assembly of 4),4,1 10 5 9,"[[2, 1, 0]]",-z,N08-B001-1:screw 22xM5x16 5.5 Nm,10.7
+15,002 reel rack,1,33,"[[2, 1, 0]]",-z,N08-E001:screw 16xM4x16 2.8 Nm,6.6
+16,003 feeder shelf,1,32,"[[2, 1, 0]]",-z,N08-E002:screw 8xM4x20 2.8 Nm; N08-L33-32:screw 2xM4x80 2.8 Nm,6.5
+17,004 draw servo,1,12,"[[2, 1, 0]]",-z,N08-E003:screw 16xM4x10 2.8 Nm,6.6
+18,005 uplook mount,1,30,"[[2, 1, 0]]",-z,N08-E004:screw 2xM4x20 2.8 Nm,1.7
+19,059 Land 19 skid1,1,B005,"[[2, 1, 0]]",-z,N08-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+20,058 Land 19 skid1,1,B004,"[[2, 1, 0]]",-z,N08-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+21,057 Land 16 skid-1,1,B003,"[[2, 1, 0]]",-z,N08-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+22,056 Land 16 skid-1,1,B002,"[[2, 1, 0]]",-z,N08-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+23,063 Land 21 brace1,1,B009,"[[2, 1, 0]]",-z,N08-B001-B009:screw 2xM4x20 2.8 Nm,1.7
+24,062 Land 21 brace1,1,B008,"[[2, 1, 0]]",-z,N08-B001-B008:screw 2xM4x20 2.8 Nm,1.7
+25,061 Land 18 brace-1,1,B007,"[[2, 1, 0]]",-z,N08-B001-B007:screw 2xM4x20 2.8 Nm,1.7
+26,060 Land 18 brace-1,1,B006,"[[2, 1, 0]]",-z,N08-B001-B006:screw 2xM4x20 2.8 Nm,1.7
+27,006 draw carriage,1,13,"[[2, 1, 0]]",-z,N08-E005:screw 4xM4x16 2.8 Nm,2.4
+28,008 runner base1,1,7,"[[2, 1, 0]]",-z,N08-E007:screw 2xM4x20 2.8 Nm,1.7
+29,007 runner base-1,1,2,"[[2, 1, 0]]",-z,N08-E006:screw 2xM4x20 2.8 Nm,1.7
+30,016 reel stand 7,1,56,"[[2, 1, 0]]",-z,N08-L33-56:bond,5
+31,015 reel stand 6,1,53,"[[2, 1, 0]]",-z,N08-L33-53:bond,5
+32,014 reel stand 5,1,50,"[[2, 1, 0]]",-z,N08-L33-50:bond,5
+33,013 reel stand 4,1,47,"[[2, 1, 0]]",-z,N08-L33-47:bond,5
+34,012 reel stand 3,1,44,"[[2, 1, 0]]",-z,N08-L33-44:bond,5
+35,011 reel stand 2,1,41,"[[2, 1, 0]]",-z,N08-L33-41:bond,5
+36,010 reel stand 1,1,38,"[[2, 1, 0]]",-z,N08-L33-38:bond,5
+37,009 reel stand 0,1,35,"[[2, 1, 0]]",-z,N08-L33-35:bond,5
+38,017 cantilever,1,14,"[[2, 1, 0]]",-z,N08-E008:screw 6xM4x10 2.8 Nm,3.1
+39,018 uplook,1,31,"[[2, 1, 0]]",-z,N08-E009:screw 1xM4x10 2.8 Nm,1.4
+40,020 slide1,1,8,"[[2, 1, 0]]",-z,N08-E011:screw 6xM4x12 2.8 Nm,3.1
+41,019 slide-1,1,3,"[[2, 1, 0]]",-z,N08-E010:screw 6xM4x12 2.8 Nm,3.1
+42,025 electropermanent coupler with seat sensor,1,15,"[[2, 1, 0]]",-z,N08-E012:screw 2xM4x8 2.8 Nm,1.7
+43,036 index peel and waste cassette 7,1,55,"[[2, 1, 0]]",-z,N08-E025:screw 3xM4x10 2.8 Nm,2.0
+44,035 index peel and waste cassette 6,1,52,"[[2, 1, 0]]",-z,N08-E024:screw 3xM4x10 2.8 Nm,2.0
+45,034 index peel and waste cassette 5,1,49,"[[2, 1, 0]]",-z,N08-E023:screw 3xM4x10 2.8 Nm,2.0
+46,033 index peel and waste cassette 4,1,46,"[[2, 1, 0]]",-z,N08-E022:screw 3xM4x10 2.8 Nm,2.0
+47,032 index peel and waste cassette 3,1,43,"[[2, 1, 0]]",-z,N08-E021:screw 3xM4x10 2.8 Nm,2.0
+48,031 index peel and waste cassette 2,1,40,"[[2, 1, 0]]",-z,N08-E020:screw 3xM4x10 2.8 Nm,2.0
+49,030 index peel and waste cassette 1,1,37,"[[2, 1, 0]]",-z,N08-E019:screw 3xM4x10 2.8 Nm,2.0
+50,029 index peel and waste cassette 0,1,34,"[[2, 1, 0]]",-z,N08-E018:screw 3xM4x10 2.8 Nm,2.0
+51,046 supply reel 7,1,57,"[[2, 1, 0]]",-z,N08-E044:screw 3xM4x10 2.8 Nm; N08-L55-57:screw 2xM4x8 2.8 Nm,2.8
+52,045 supply reel 6,1,54,"[[2, 1, 0]]",-z,N08-E042:screw 3xM4x10 2.8 Nm; N08-L52-54:screw 2xM4x8 2.8 Nm,2.8
+53,044 supply reel 5,1,51,"[[2, 1, 0]]",-z,N08-E040:screw 3xM4x10 2.8 Nm; N08-L49-51:screw 2xM4x8 2.8 Nm,2.8
+54,043 supply reel 4,1,48,"[[2, 1, 0]]",-z,N08-E038:screw 3xM4x10 2.8 Nm; N08-L46-48:screw 2xM4x8 2.8 Nm,2.8
+55,042 supply reel 3,1,45,"[[2, 1, 0]]",-z,N08-E036:screw 3xM4x10 2.8 Nm; N08-L43-45:screw 2xM4x8 2.8 Nm,2.8
+56,041 supply reel 2,1,42,"[[2, 1, 0]]",-z,N08-E034:screw 3xM4x10 2.8 Nm; N08-L40-42:screw 2xM4x8 2.8 Nm,2.8
+57,040 supply reel 1,1,39,"[[2, 1, 0]]",-z,N08-E032:screw 3xM4x10 2.8 Nm; N08-L37-39:screw 2xM4x8 2.8 Nm,2.8
+58,039 supply reel 0,1,36,"[[2, 1, 0]]",-z,N08-E030:screw 3xM4x10 2.8 Nm; N08-L34-36:screw 2xM4x8 2.8 Nm,2.8
+59,053 X linear motor,1,6 25 24,"[[2, 1, 0]]",-z,N08-E049:screw 2xM4x10 2.8 Nm,1.7
+60,064 theta drive,1,A9,"[[1, -1, 0]]",+y,N08-A9-Z_servo:screw 2xM4x8 2.8 Nm,1.7
+61,047 vacuum tip (drawn in Units/),1,29,"[[2, -1, 3], [1, -1, 0]]",+y then +z last 3 mm,N08-A9-vacuum_tip:threaded stud,3
+62,048 fiducial camera,1,26,"[[1, -1, 0]]",+y,N08-E055:screw 2xM4x8 2.8 Nm,1.7
+63,049 column-1-215,1,4,"[[1, -1, 0]]",+y,N08-E048:screw 2xM4x10 2.8 Nm,1.7
+64,054 Y linear motor1,1,11,"[[1, -1, 0]]",+y,N08-E050:screw 2xM4x10 2.8 Nm; N08-E051:screw 2xM4x10 2.8 Nm,2.4

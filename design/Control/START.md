@@ -1,0 +1,109 @@
+# The first start
+
+From an empty computer to the first job. Nobody has done this on real hardware yet. If a step is wrong or missing, open an issue with the form *Report a problem*.
+
+**Before you begin:** the safety circuit is wired, tested without power on the motors, and signed by an electrician. The program is not a safety device. See [SECURITY.md](../../SECURITY.md) and the open findings with severity *danger*.
+
+## 1. Try it without hardware
+
+```sh
+python -m pip install -r ../../requirements.txt
+python run.py --test
+python test_realpath.py
+```
+
+Both must end with `wrong 0`.
+
+## 2. The control computer
+
+| Step | How |
+|---|---|
+| Operating system | Linux with a real-time kernel (PREEMPT_RT). Two network cards: one only for the drives, one for everything else |
+| Packages | `python -m pip install pysoem==1.1.12 pyserial==3.5` and the ones from `requirements.txt` |
+| Right to use the network card | Run as root, or `sudo setcap cap_net_raw,cap_net_admin=ep $(readlink -f $(which python))` |
+| Settings | `python run.py --templates`, then fill in `site.json` and `cameras.csv` |
+| Start by itself | Copy `factory.service` to `/etc/systemd/system/`, set the folder and the user in it, `systemctl enable factory` |
+
+A program that starts by itself does not move anything. Every machine waits for *Reset* and *Start* from a person.
+
+## 3. Give every module its address
+
+All modules come with address 1 and 9600 baud. Connect one module alone, then:
+
+```sh
+python modbus.py --number /dev/ttyUSB0 N04 1        # rail and slot as in address.csv
+python modbus.py --number /dev/ttyUSB0 safety 1     # the module of the safety input
+```
+
+Write rail and slot on the module. The load cell and temperature modules (LC3, TC1) need `python registers.py` instead.
+
+## 4. Give every drive its place
+
+The drives carry their place on the cable in their memory, 1 for the first. SOEM comes with a tool for that:
+
+```sh
+eepromtool eth1 1 -walias 1      # first drive on the cable gets number 1
+```
+
+Switch the drives off and on again afterwards. `run.py` refuses to start if two drives are swapped, and names the places. The order is that of the drive names in `../Electrical/drives.csv`: D1-01, D1-02 and so on.
+
+## 5. One machine on the bench
+
+```sh
+python bench.py N04 eth1 /dev/ttyUSB0
+```
+
+The program asks for voltages, for the emergency stop and for a few measurements. Take your time, the drives wait. It writes `bench_N04.json`. The machine may only run on the line if this file says `passed`.
+
+- **A motor turns the wrong way:** add the name of its drive to `turned` in `site.json` and start again.
+- **A drive does not take an order:** the text names the object. Compare it with the manual that came with your drive. The set-up is in `ethercat.py`, function `setup`.
+
+- **A machine with a heater** (N09, H-Polymer): the test warms each heater by 8 °C, alone and with full power. Both of its sensors have to follow, no other heater may get warm, and nothing may go on once it is off. Teach the thermocouple module first with `python registers.py TC1 /dev/ttyUSB0 1`. It asks for ice water, and for water of 40 °C and of 80 °C next to a good thermometer.
+
+**Confirm on the very first step drive**, because its manual leaves it open: 4,000 pulses give one turn, the home switch on input 1 is seen, and the brake opens and shuts with the motor.
+
+- **A machine with a row in `../inputs/watches.csv`:** the program treats a level between its limits like a switch that is on, and compares it with the taught picture at each standstill. The limits are calculated or assumed. Read each level once with the part and once without it, and put the limit in the middle. Set an eye EX-14A to 12 mm. An air switch is set once with the gate open as in `../Papers/Fumes.md`: pull the hose off, and the job has to stop.
+
+## 6. Teach the cameras and the places
+
+No camera looks exactly where the drawing says, and no tool stands exactly there. Do this for each machine after its bench test, with good light and the guard closed.
+
+| What | How |
+|---|---|
+| Which camera is which | `python camera.py --find` on the vision computer. Write the names it shows into `cameras.csv`. They belong to the socket of the hub, so do not swap plugs afterwards |
+| Focus | Screw the lens until the target is sharp at the distance in `../Parts/lenses.csv`. Lock it with the ring or a drop of varnish |
+| Width of the picture | Lay a printed grid of dots where the target lies: `python vision.py --grid N08 "fiducial camera" picture.png 2.0`. Refused if the camera is tilted too far or the lens is wrong |
+| Right place of a tool | Let the job run to the step and press *Stop*. *Hand mode*, *One step back* until the tool is above the place, then move it by 0.1 mm until it is right. *The tool stands right here: keep this place*. Every later job goes there. More than 2 mm: set the part straight instead |
+| Offset of a camera (N08, N11, N14) | *Teach the camera with the test piece*, three times. The machine finds out which way round the camera is, works on the test piece without any correction and then looks where the piece lies. The three runs must agree. N08 needs a chip 0.1 mm thick with a round mark of 1 mm in its middle, N11 a coupon without a thread and a sticker that takes the print of the driver, N14 a good panel that you push against the stops of its seat when the page asks for it |
+| Marks that are only checked | Ten good parts that somebody has measured: `eyes.store_mark(machine, camera, check, pictures)` |
+
+A place that is taught again deletes the offset of the camera on that machine, because the two belong together. N16 needs no offset: it sees the mark of the board and the window of the stencil in one picture. Set its turntable so that home is the middle of the way of its actuator.
+
+`python run.py --check` lists what is still missing.
+
+## 7. The line
+
+```sh
+python run.py --check            # what is still missing, machine by machine
+python run.py N04                # one machine on the finished line
+python run.py                    # all that are ready
+```
+
+The page is at `http://<control computer>:8080`. It offers *nominal* and the way home after it for each machine, and four machines also have a list for a real piece of work: *SB8* in N08, N11 and H-Polymer, *rail* in N13. The other lists in the design are faults that the computer plays through. A real machine refuses them. Put a fresh work piece where the job begins before each job. The way home does not undo the job, so the finished piece stays where the job left it. The bench test asks you for the piece too.
+
+**One product through the whole line:** the first product is the sensor board SB8, see `../Product/SB8/README.md`. *New product* at the top of the page starts its list of jobs (`../inputs/line.csv`, 18 steps). The program starts each machine when the step before is finished and good. Between two machines the page says what to carry, and waits for *Done*. N18 stands still at N16, N08 and N09 until each has finished. After a bad verdict, a dropped job or a new start of the program the step stops with *Do it again* or *A person has finished it*. Machines still need *Reset* and *Start* once. `python test_line.py` plays it through without hardware.
+
+**The first hot run of the oven:** no board, a person beside it, a fire blanket at hand. Then one bare board with a thermocouple on it. Compare the curve with the data sheet of your paste and change `../inputs/recipes.csv`. The curve in the file is the usual window for SAC305 paste and has been tried in the simulation only.
+
+## After a stop
+
+| What you see | What you do |
+|---|---|
+| *The power was cut in the middle of this job* | Look at the part and the machine. *Go on*, or *Drop this job* |
+| *Does it stand at 120.5 mm?* | Measure. *Yes*, or put the axis on its home mark and press *It stands on its home mark* |
+| The machine is jammed | *Drop this job*, *Hand mode*, *Reset*, *Start*. Then *One step back* until everything is home, or move one axis by 0.1, 1 or 10 mm. *End hand mode* |
+| The machine holds a piece | Put a hand or a support under it. *Hand mode*, *Let go of the piece* |
+
+## Backup
+
+The knowledge that cannot be bought again is in `bench_*.json`, `learned/`, `site.json`, `cameras.csv` and `records/`. `python run.py --backup FOLDER` copies them. Do it after every bench test and once a day.

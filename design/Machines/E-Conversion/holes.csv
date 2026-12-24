@@ -1,0 +1,101 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,E-Conversion-B001-1,1,Foot,881.75,2145.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,881.75,2219.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,881.75,2294.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,881.75,2368.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,881.75,2443.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,881.75,2517.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,967.583,2145.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,967.583,2219.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,967.583,2294.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,967.583,2368.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,967.583,2443.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,967.583,2517.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1053.417,2145.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1053.417,2219.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1053.417,2294.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1053.417,2368.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1053.417,2443.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1053.417,2517.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1139.25,2145.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1139.25,2219.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1139.25,2294.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1139.25,2368.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1139.25,2443.25,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+001,E-Conversion-B001-1,1,Foot,1139.25,2517.75,472.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.3,0
+002,E-Conversion-E003,22,Keyed pallet,958.5,1983.0,576.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+002,E-Conversion-E003,22,Keyed pallet,958.5,2015.0,576.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+002,E-Conversion-E011,22,Keyed pallet,1062.5,1983.0,576.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+002,E-Conversion-E011,22,Keyed pallet,1062.5,2015.0,576.0,z,1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+002,E-Conversion-L22-25,22,Keyed pallet,969.5,1973.0,582.0,z,-1,6.0,6.0,reamed,0,,0,0,0
+002,E-Conversion-L22-26,22,Keyed pallet,969.5,2025.0,582.0,z,-1,6.0,6.0,reamed,0,,0,0,0
+002,E-Conversion-L22-28,22,Keyed pallet,1051.5,1973.0,582.0,z,-1,6.0,6.0,reamed,0,,0,0,0
+002,E-Conversion-L22-29,22,Keyed pallet,1051.5,2025.0,582.0,z,-1,6.0,6.0,reamed,0,,0,0,0
+002,E-Conversion-E002,22,Keyed pallet,951.5,2042.0,579.0,y,-1,2.05,8.05,tapped,2.5,,0,0,6.8
+003,E-Conversion-E002,23,Asymmetric key,951.5,2050.0,579.0,y,-1,2.9,8.0,clearance,2.5,counterbore,5.0,2.8,0
+004,E-Conversion-L22-25,25,"Seat(-1, -1)",969.5,1973.0,582.0,z,-1,6.0,6.0,spigot,0,,0,0,0
+005,E-Conversion-L22-26,26,"Seat(-1, 1)",969.5,2025.0,582.0,z,-1,6.0,6.0,spigot,0,,0,0,0
+006,E-Conversion-L22-28,28,"Seat(1, -1)",1051.5,1973.0,582.0,z,-1,6.0,6.0,spigot,0,,0,0,0
+007,E-Conversion-L22-29,29,"Seat(1, 1)",1051.5,2025.0,582.0,z,-1,6.0,6.0,spigot,0,,0,0,0
+009,E-Conversion-E014,31,Common bobbin,998.7,2002.2,595.6,z,-1,1.6,4.0,tapped,2,,0,0,4.0
+009,E-Conversion-E014,31,Common bobbin,1028.3,2019.8,595.6,z,-1,1.6,4.0,tapped,2,,0,0,4.0
+013,E-Conversion-L33-32,33,Insulated exit0,1002.0,2000.0,598.1,y,1,2.5,3.75,stud,2.5,,0,0,0
+014,E-Conversion-L35-32,35,Insulated exit1,1026.0,2000.0,598.1,y,1,2.5,3.75,stud,2.5,,0,0,0
+001,E-Conversion-L4-7,4,Bridge,900.5,2231.5,783.0,x,1,3.3,10.0,tapped,4,,0,0,8.0
+001,E-Conversion-L4-7,4,Bridge,900.5,2256.5,783.0,x,1,3.3,10.0,tapped,4,,0,0,8.0
+001,E-Conversion-SL04,4,Bridge,939.0,2224.0,789.0,z,-1,3.3,12.0,tapped,4,,0,0,8.8
+001,E-Conversion-SL05,4,Bridge,939.0,2264.0,789.0,z,-1,3.3,12.0,tapped,4,,0,0,8.8
+001,E-Conversion-SL06,6,Rear seat,939.0,2390.0,789.0,z,-1,3.3,12.0,tapped,4,,0,0,8.8
+022,E-Conversion-L4-7,7,Front wing,854.5,2231.5,783.0,x,1,4.5,46.0,clearance,4,counterbore,8.0,34.0,0
+022,E-Conversion-L4-7,7,Front wing,854.5,2256.5,783.0,x,1,4.5,46.0,clearance,4,counterbore,8.0,34.0,0
+022,E-Conversion-SL01,7,Front wing,861.5,2224.0,789.0,z,-1,3.3,12.0,tapped,4,,0,0,8.8
+022,E-Conversion-SL02,7,Front wing,861.5,2264.0,789.0,z,-1,3.3,12.0,tapped,4,,0,0,8.8
+001,E-Conversion-SL03,8,Rear wing,861.5,2390.0,789.0,z,-1,3.3,12.0,tapped,4,,0,0,8.8
+032,E-Conversion-E036,17,Drop bracket,992.5,2146.0,778.0,y,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+032,E-Conversion-E036,17,Drop bracket,1028.5,2146.0,825.0,y,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+032,E-Conversion-E035,17,Drop bracket,985.5,2152.0,847.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+032,E-Conversion-E035,17,Drop bracket,1035.5,2152.0,847.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+033,E-Conversion-E035,16,Extension beam,985.5,2152.0,867.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+033,E-Conversion-E035,16,Extension beam,1035.5,2152.0,867.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+033,E-Conversion-OH01,16,Extension beam,985.5,2329.0,867.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0.0
+033,E-Conversion-OH02,16,Extension beam,1015.5,2413.0,867.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0.0
+034,E-Conversion-B001-1,B001,Sole plate,881.75,2145.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,881.75,2219.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,881.75,2294.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,881.75,2368.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,881.75,2443.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,881.75,2517.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,967.583,2145.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,967.583,2219.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,967.583,2294.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,967.583,2368.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,967.583,2443.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,967.583,2517.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1053.417,2145.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1053.417,2219.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1053.417,2294.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1053.417,2368.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1053.417,2443.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1053.417,2517.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1139.25,2145.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1139.25,2219.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1139.25,2294.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1139.25,2368.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1139.25,2443.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-1,B001,Sole plate,1139.25,2517.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,9.3
+034,E-Conversion-B001-B002,B001,Sole plate,955.34,1963.58,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+034,E-Conversion-B001-B002,B001,Sole plate,988.86,1982.82,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+034,E-Conversion-B001-B003,B001,Sole plate,955.34,2015.18,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+034,E-Conversion-B001-B003,B001,Sole plate,988.86,2034.42,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+034,E-Conversion-B001-B004,B001,Sole plate,1032.14,1963.58,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+034,E-Conversion-B001-B004,B001,Sole plate,1065.66,1982.82,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+034,E-Conversion-B001-B005,B001,Sole plate,1032.14,2015.18,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+034,E-Conversion-B001-B005,B001,Sole plate,1065.66,2034.42,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+035,E-Conversion-B001-B002,B002,Land 22 Keyed pallet,955.34,1963.58,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+035,E-Conversion-B001-B002,B002,Land 22 Keyed pallet,988.86,1982.82,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+036,E-Conversion-B001-B003,B003,Land 22 Keyed pallet,955.34,2015.18,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+036,E-Conversion-B001-B003,B003,Land 22 Keyed pallet,988.86,2034.42,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+037,E-Conversion-B001-B004,B004,Land 22 Keyed pallet,1032.14,1963.58,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+037,E-Conversion-B001-B004,B004,Land 22 Keyed pallet,1065.66,1982.82,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+038,E-Conversion-B001-B005,B005,Land 22 Keyed pallet,1032.14,2015.18,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+038,E-Conversion-B001-B005,B005,Land 22 Keyed pallet,1065.66,2034.42,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0

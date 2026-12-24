@@ -1,0 +1,30 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,bed,1 7 8 15 16,MAKE,EN AW-6082-T651,450x600x312,12.5086,"clear anodise 10 um, mask bores",mechanical,598.7,40
+002,riser,2,MAKE,POM-C natural,200x160x100,4.512,none,mechanical,184.4,20
+003,cassette,3,MAKE,EN AW-6082-T651,212x170x6,0.5838,"clear anodise 10 um, mask bores",mechanical,126.1,31
+004,remaining19,32,MAKE,EN AW-6082-T651,180x140x19,1.2928,"clear anodise 10 um, mask bores",mechanical,118.3,9
+005,sheet,33,MAKE,EN AW-6082-T651,180x140x1,0.068,"clear anodise 10 um, mask bores",loose tool or test piece,0,0
+006,airKnife,31,MAKE,EN AW-6082-T651,44x5x25,0.0149,"clear anodise 10 um, mask bores",mechanical,35.0,2
+007,stop-1-1,4,MAKE,POM-C natural,8x12x26,0.0035,none,mechanical,35.0,1
+008,stop-11,5,MAKE,POM-C natural,8x12x26,0.0035,none,mechanical,35.0,1
+009,end-1,6,MAKE,POM-C natural,32x8x26,0.0094,none,mechanical,35.0,2
+010,stop1-1,12,MAKE,POM-C natural,8x12x26,0.0035,none,mechanical,35.0,1
+011,stop11,13,MAKE,POM-C natural,8x12x26,0.0035,none,mechanical,35.0,1
+012,end1,14,MAKE,POM-C natural,32x8x26,0.0094,none,mechanical,35.0,2
+013,cup-1-1,26,BUY,vacuum cup,20x20x14,0.0034,none,mechanical,35.0,0
+014,cup-11,27,BUY,vacuum cup,20x20x14,0.0034,none,mechanical,35.0,0
+015,cup1-1,28,BUY,vacuum cup,20x20x14,0.0034,none,mechanical,35.0,0
+016,cup11,29,BUY,vacuum cup,20x20x14,0.0034,none,mechanical,35.0,0
+017,platen,25,MAKE,EN AW-6082-T651,140x114x8,0.3447,"clear anodise 10 um, mask bores",mechanical,42.3,10
+018,loadCell,24,BUY,purchased,28x36x8,0.0081,none,analog,42.3,0
+019,beltGuide-1,9 10,BUY,purchased,40x310x44,0.5174,none,axis N03/Y1,869.1,0
+020,beltGuide1,17,BUY,purchased,40x310x32,0.3968,none,axis N03/Y1,155.5,0
+021,shoe1,18,MAKE,S275JR,40x32x12,0.1206,zinc phosphate and oil,mechanical,74.9,4
+022,brakedZ,21,BUY,purchased,48x42x69,0.1391,none,axis N03/Z2,126.7,0
+023,stackProbe,30,BUY,optical unit,18x18x8,0.0065,none,switch,10.0,0
+024,boom-1,11,MAKE,EN AW-6082-T651,36x470x45,2.0558,"clear anodise 10 um, mask bores",mechanical,869.1,6
+025,boom1,19,MAKE,EN AW-6082-T651,36x470x45,2.0558,"clear anodise 10 um, mask bores",mechanical,135.6,4
+026,secondSlide,23,MAKE,S275JR,28x22x117,0.5658,zinc phosphate and oil,mechanical,30.1,4
+027,firstSlide,22,MAKE,S275JR,36x28x118,0.9337,zinc phosphate and oil,mechanical,31.5,10
+028,Sole plate,B001,MAKE,EN AW-6082-T651,462x612x10,7.6341,"clear anodise 10 um, mask bores",mechanical,598.7,12
+029,bridge body 2,20a 20b 20c,MAKE,EN AW-6082-T651,334x38x45,1.4349,"clear anodise 10 um, mask bores",mechanical,369.8,19

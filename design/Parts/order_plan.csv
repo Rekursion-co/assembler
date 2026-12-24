@@ -1,0 +1,26 @@
+order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,waits_for,trial_pieces_on,lines,about_USD,make_days,ship_days,times_are,biggest
+2027-01-04,2026-07-20,,2027-09-20,-168,TE load cells from the maker,Europe,,2027-01-04,3,762,252,7,maker lead time 36 weeks on the page of the dealer,FX293X-100A-0050-L; FX293X-040B-0010-L; FX293X-100A-0200-L
+2027-01-04,2027-03-13,,2027-01-27,68,Panasonic laser sensor from stock,unknown,,2027-01-04,1,2011,2,21,assumed: one seller shows 10 pieces. The maker needs 12 to 22 weeks,HG-C1030-P
+2027-01-11,2027-03-03,,2027-02-13,51,Used machines and tools,Australia,,,8,63988,28,5,"assumed, ask in the quote","First used mill, 1,050 mm table; Second used mill, smaller; Third used mill, smaller"
+2027-01-11,2027-03-05,,2027-02-11,53,Makers in Europe,Europe,,,43,5320,21,10,"assumed, ask in the quote","24 V vacuum pump 3-6 L/min; brake chopper 48 V, 100 W resistor; ITS-LS2924B-D-24VDC"
+2027-01-11,2027-03-08,2027-01-16,2027-02-08,56,"Rails, HIWIN or equal",China,,,23,1706,14,14,"assumed, ask in the quote",HGR-25-R1260-C; HGH25CA; roller table VRU2110
+2027-01-11,2027-03-14,2027-01-18,2027-02-02,62,JLCMC,China,,,75,2067,12,10,"assumed, ask in the quote",EPG02; CBTH-AH1-S3M100-20-d5; CXJH-C-D25-d5-e8
+2027-01-11,2027-03-15,2027-01-25,2027-02-01,63,Shops in China,China,,,10,1391,5,16,"assumed, ask in the quote","fanless N100, 2 x i226-V; pressure switch 20-200 Pa; DPS-301"
+2027-01-11,2027-03-17,2027-01-23,2027-01-30,65,StepperOnline and OYO,China,,,4,273,7,12,"assumed, ask in the quote",NMRV040-15-B14; AB60-G5-D14; NEMA 8 hollow shaft
+2027-01-11,2027-03-19,,2027-01-28,67,Dealers in the USA and Canada,USA,,,34,5953,7,10,"assumed, ask in the quote","Vices, 6 inch precision; SSG1-20; SRFD2-1000HJ"
+2027-01-11,2027-03-19,2027-01-20,2027-01-28,67,Boards and stencils,China,,,4,699,10,7,"assumed, ask in the quote","Circuit boards; First fill: bare boards SB8, 160 x 120 x; First fill: stencil for board SB8"
+2027-01-11,2027-03-20,,2027-01-27,68,"Steel, aluminium and plastic",Australia,,,32,25160,14,2,"assumed, ask in the quote",aluminium cut to size; aluminium bar; S275JR
+2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,12,1705,14,2,"assumed, ask in the quote","Clear anodising; Paint and oil for the steel; crimp die and punch for the terminal, on"
+2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,7,4487,5,10,"assumed, ask in the quote",26244; 25821; Modbus RTU Relay (D)
+2027-01-11,2027-03-28,,2027-01-19,76,Shops in Australia,Australia,,,446,44730,5,3,"assumed, ask in the quote","Surface plate, height gauge, indicators,; Tool holders BT40 with collets; Tumbler, belt grinder, hand tools"
+2027-02-23,2027-03-01,2027-01-05,2027-04-01,6,"miniballscrew or KGG, screws to drawing",China,T10,2027-01-04,3,1650,25,10,10 to 18 working days on the page of the maker,8 x 10 ball screw to drawing; 10 x 10 ball screw to drawing; 8 x 5 ball screw to drawing
+2027-02-23,2027-03-05,,2027-03-26,10,Makers in Europe,Europe,T12 T18,2027-01-04,6,2009,21,10,"assumed, ask in the quote",ILD1220-10; ILD1220-50; Safety controller with cable and memory 
+2027-02-23,2027-03-08,2027-01-16,2027-03-25,13,"Rails, HIWIN or equal",China,T10,2027-01-04,59,1755,14,14,"assumed, ask in the quote",MGN9C carriage; MGN9H carriage; MGN9 rail 472 mm
+2027-02-23,2027-03-14,2027-01-18,2027-03-19,19,JLCMC,China,T10 T19,2027-01-04,48,7236,12,10,"assumed, ask in the quote",JKK60-5-C-400-A1-F5; JKK60-5-C-300-A1-F5; JKK60-10-C-600-A1-F0
+2027-02-23,2027-03-15,2027-01-25,2027-03-18,20,Shops in China,China,T11 T14,2027-01-04,6,860,5,16,"assumed, ask in the quote","4-channel load cell transmitter, RS485; DYHW-108-H3.5-20kg; DYHW-108-H3.5-10kg"
+2027-02-23,2027-03-16,2027-01-20,2027-03-17,21,Leadshine and Lichuan,China,T1,2027-01-04,7,13704,10,10,"assumed, ask in the quote",CL57E-4A; 42CME08-BZ; 42CME06
+2027-02-23,2027-03-17,2027-01-23,2027-03-16,22,StepperOnline and OYO,China,T2 T3 T4 T5 T6 T20,2027-01-04,17,3216,7,12,"assumed, ask in the quote",EG17-G5; 17HS19-2004-ME1K; 57 mm 2 Nm with brake
+2027-02-23,2027-03-19,,2027-03-12,24,Dealers in the USA and Canada,USA,T13,2027-01-04,3,419,7,10,"assumed, ask in the quote",IMX708-M12; CIL162-F2.0-M12A650; CIL083-F2.8-M12A650
+2027-02-23,2027-03-21,2027-01-25,2027-03-12,26,Waveshare,China,T13,2027-01-04,1,2008,5,10,"assumed, ask in the quote",IMX335-USB
+2027-02-23,2027-03-23,,2027-03-08,28,Actuonix,Canada,T7,2027-01-04,6,4170,3,10,in stock on 24 December 2026; transport assumed,Actuonix L12-30-50-12-I; Actuonix L12-30-210-12-I; Actuonix L12-30-100-12-I
+2027-02-23,2027-03-28,,2027-03-03,33,Shops in Australia,Australia,T12 T18,2027-01-04,4,701,5,3,"assumed, ask in the quote",LC1D25BD; AF09-30-01-11; HG-C1100-P

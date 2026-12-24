@@ -1,0 +1,52 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J369,unit of servo rail1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 14x60 mm. Leave it overnight"
+2,glue on the bench,J369,unit of servo rail-1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 24x34 mm. Leave it overnight"
+3,glue on the bench,J370,unit of servo rail1,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 20x60 mm. Leave it overnight"
+4,join on the bench,J376,motor of nest lift,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+5,glue on the bench,rail of nest lift,J375,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 6x43 mm. Leave it overnight"
+6,screw on,sled1,J368,2 x M4x10,2.4,from below,"(1091.0, 2383.3, 785.0) (1105.0, 2386.3, 785.0)",
+7,screw on,sled0,J371,2 x M4x10,2.4,from below,"(993.0, 2382.9, 830.0) (1007.0, 2385.9, 830.0)",
+8,screw on,J374,carriage of nest lift,2 x M3x12,1.0,from the back (towards -y),"(1015.5, 2364.25, 773.0) (1030.5, 2364.25, 773.0)",threads of the bought part
+9,screws of the machine parts,braked shoe cylinder,crown ram,,,,,see joints.csv and screws.csv
+10,screw on,J366,carriage of servo rail-1,2 x M5x12,4.8,from below,"(903.8, 2405.3, 791.6) (933.8, 2405.3, 791.6)",threads of the bought part
+11,screw on,sled-1,J366,2 x M4x10,2.4,from below,"(895.0, 2383.3, 785.0) (909.0, 2386.3, 785.0)",
+12,screw on,unit of servo rail-1,J367,2 x M5x10,4.8,from below,"(903.8, 2452.8, 836.1) (933.8, 2452.8, 836.1)",threads of the bought part
+13,screw on,J368,carriage of servo rail1,2 x M5x12,4.8,from below,"(1095.0, 2405.3, 791.6) (1095.0, 2435.3, 791.6)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N10/Y3"
+14,fix the first rail,servo rail1,servo rail-1,,,,,pair N10/Y3: only servo rail-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+15,run the travel,servo rail1,servo rail-1,,,,,"pair N10/Y3: drives without power, a lift held from below. servo rail1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. servo rail1 finds its own place"
+16,tighten the second rail,servo rail1,servo rail-1,,,,,"pair N10/Y3: stop the driven part at each screw place of servo rail1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+17,shim,servo rail1,servo rail-1,,,,,"pair N10/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under servo rail1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of servo rail-1"
+18,glue,servo rail1,servo rail-1,,,,,"pair N10/Y3: last of all: a bead of toughened epoxy along the edges of servo rail1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+19,screw on,J370,lintel,4 x M4x12,2.4,from the front (towards +y),"(1060.0, 2580.75, 848.1) (1100.0, 2580.75, 860.1) (1060.0, 2580.75, 860.1) (1100.0, 2580.75, 848.1)",
+20,screw on,J371,carriage of servo rail0,2 x M5x12,4.8,from below,"(967.0, 2404.9, 836.6) (997.0, 2404.9, 836.6)",threads of the bought part
+21,screw on,unit of servo rail0,J372,2 x M5x10,4.8,from below,"(967.0, 1952.4, 881.1) (997.0, 1952.4, 881.1)",threads of the bought part
+22,screw on,J372,J369+J370,2 x M3x12,1.0,from above,"(1026.9, 1869.3, 854.1) (1030.9, 1878.3, 854.1)",
+23,screw on,unit of servo rail0,J373,2 x M5x10,4.8,from below,"(967.0, 2452.4, 881.1) (997.0, 2452.4, 881.1)",threads of the bought part
+24,screw on,J367,J373,2 x M4x16,2.4,from the left (towards +x),"(930.8, 2528.8, 857.1) (930.8, 2538.8, 859.1)",
+25,screw on,J374,sled0,4 x M3x12,1.0,from below,"(991.9, 2387.15, 825.0) (1007.9, 2368.15, 825.0) (991.9, 2367.15, 825.0) (1002.9, 2387.15, 825.0)",
+26,screw on,J375,rack of nest lift,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(1019.0, 2321.3, 738.5) (1019.0, 2322.3, 768.5)",
+27,screw on,J375,force gripper,"1 x M5x16, 1 x M5x20",4.8,from above,"(985.5, 2340.75, 725.0) (1005.5, 2335.75, 725.0)",
+28,screw on,J376,J374,2 x M4x16,2.4,from the right (towards -x),"(1033.0, 2368.25, 777.15) (1033.0, 2368.25, 786.15)",
+29,screw on,J377,carriage of guided lift-1,"1 x M5x16 with washers 1 mm, 1 x M5x20",4.8,from the back (towards -y),"(848.0, 2333.75, 664.2) (878.0, 2333.75, 664.2)",threads of the bought part
+30,screw on,J377,latching magnet-1,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(896.0, 2347.25, 652.7) (896.0, 2367.25, 647.7)",
+31,screw on,unit of guided lift-1,J378,2 x M5x10,4.8,from the back (towards -y),"(848.0, 2289.25, 667.2) (878.0, 2289.25, 667.2)",threads of the bought part
+32,screw on,J378,sled-1,3 x M3x12,1.0,from below,"(893.9, 2337.65, 780.0) (909.9, 2336.65, 780.0) (896.9, 2329.65, 780.0)",
+33,screw on,J379,carriage of guided lift1,"1 x M5x20, 3 x M5x16 with washers 1 mm",4.8,from the front (towards +y),"(1122.0, 2327.05, 657.2) (1152.0, 2327.05, 657.2) (1122.0, 2327.05, 687.2) (1152.0, 2327.05, 687.2)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N10/Z6"
+34,screw on,J379,latching magnet1,2 x M3x12,1.0,from the front (towards +y),"(1096.9, 2323.75, 646.1) (1100.9, 2323.75, 655.1)",
+35,screw on,unit of guided lift1,J380,2 x M5x10,4.8,from the front (towards +y),"(1122.0, 2371.55, 690.2) (1152.0, 2371.55, 690.2)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N10/Z6"
+36,fix the first rail,guided lift1,guided lift-1,,,,,pair N10/Z6: only guided lift-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+37,run the travel,guided lift1,guided lift-1,,,,,"pair N10/Z6: drives without power, a lift held from below. guided lift1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. guided lift1 finds its own place"
+38,tighten the second rail,guided lift1,guided lift-1,,,,,"pair N10/Z6: stop the driven part at each screw place of guided lift1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+39,shim,guided lift1,guided lift-1,,,,,"pair N10/Z6: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under guided lift1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of guided lift-1"
+40,glue,guided lift1,guided lift-1,,,,,"pair N10/Z6: last of all: a bead of toughened epoxy along the edges of guided lift1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+41,screw on,J380,sled1,2 x M3x12,1.0,from below,"(1096.9, 2387.45, 780.0) (1105.9, 2375.45, 780.0)",
+42,screws of the machine parts,Sole plate,bed,,,,,see joints.csv and screws.csv
+43,screws of the machine parts,Sole plate,Land 62 sheet centre,,,,,see joints.csv and screws.csv
+44,screws of the machine parts,Sole plate,Land 22 tab-1,,,,,see joints.csv and screws.csv
+45,screws of the machine parts,Sole plate,Land 59 tab1,,,,,see joints.csv and screws.csv
+46,screws of the machine parts,camera mount,lintel,,,,,see joints.csv and screws.csv
+47,screws of the machine parts,vision IR,camera mount,,,,,see joints.csv and screws.csv
+48,screws of the machine parts,crown ram,radius insert,,,,,see joints.csv and screws.csv
+49,screws of the machine parts,Part eye,rear column,,,,,see joints.csv and screws.csv
+50,screws of the machine parts,force gripper,finger-1,,,,,see joints.csv and screws.csv
+51,screws of the machine parts,force gripper,finger1,,,,,see joints.csv and screws.csv

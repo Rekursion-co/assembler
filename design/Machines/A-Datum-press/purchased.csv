@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+004,Linear motor,axis A-Datum-press/Y2,"CS-42, ball screw 10 mm lead, 10 mm screw",20x501x38,131.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+008,Seat switch,switch,"sensor or switch, 24 V PNP, three wires",12x24x26,10.0,E2S-W15 1M,Omron,,inside the space,
+010,Latching magnet,magnet,"electropermanent magnet, pulsed on and off, holds without power",48x16x16,35.0,1266215 x2,Kendrion,,inside the space,
+012,Linear servo-1,axis A-Datum-press/X1,"Actuonix L12-30-50-12-I, built-in screw",64x30x16,35.0,Actuonix L12-30-50-12-I,Actuonix,,,
+014,Linear servo1,axis A-Datum-press/X1,"Actuonix L12-30-50-12-I, built-in screw",64x30x16,35.0,Actuonix L12-30-50-12-I,Actuonix,,,
+019,Load cell,analog,"transmitter, 4 to 20 mA",28x28x13,35.0,FX293X-040B-0010-L,TE Connectivity,,inside the space,Button between two guided plates
+020,Depth readhead,encoder,"magnetic read head, TTL pulses",12x18x30,35.0,KA800MC,SINO or similar,,beside the item,Reads the ram directly on a 60 mm magnetic tape in steps of 5 micrometres. It only counts: its zero is taken on the home switch of the ram and checked with the gauge block
+024,Guide,mechanical,no wiring,44x18x84,51.6,MADE HERE,made here,"drawings and parts: Units/units.pdf, Units/feeds.csv",,
+026,Brake servo press,axis A-Datum-press/Z3,"CS-42, ball screw 2 mm lead, 8 mm screw",72x68x130,110.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

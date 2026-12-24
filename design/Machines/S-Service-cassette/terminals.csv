@@ -1,0 +1,13 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AI8,1,LLoad 1
+2,AI8,2,LLoad 2
+2,AI8,3,RLoad 1
+2,AI8,4,RLoad 2
+3,DIO8,1,DatumEye
+3,DIO8,2,FluxLatch
+3,DIO8,9,Reader
+4,RL8,1,FluxLatch 1
+4,RL8,2,FluxLatch 2

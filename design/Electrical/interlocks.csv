@@ -1,0 +1,2 @@
+machine_a,machine_b,overlap_mm,clear_positions_a,clear_positions_b,wait_a,wait_b,rule
+N16,N04,6.0,18 of 20,9 of 13,13 14,0 1 8 9,"one machine at a time: the site controller gives one permission, dropped on any stop. A machine may only enter its listed positions (numbered as in source.json) with the permission, and the other must stand in a clear one"

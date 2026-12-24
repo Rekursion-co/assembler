@@ -1,0 +1,131 @@
+block,number,feed,fuse_A,in_from,out_to,cable_mm2
+F1,1,A-Datum-press logic,1.0,P-L1,rail A-Datum-press,0.75
+F1,2,A-Regrip-cradle logic,1.0,P-L1,rail A-Regrip-cradle,0.75
+F1,3,C-Forge-verification logic,2.0,P-L1,rail C-Forge-verification,0.75
+F1,4,C-Offline-controls logic,3.0,P-L1,rail C-Offline-controls,0.75
+F1,5,E-Conversion logic,1.0,P-L1,rail E-Conversion,0.75
+F1,6,E-Distribution logic,2.0,P-L1,rail E-Distribution,0.75
+F1,7,E-Linear logic,1.0,P-L1,rail E-Linear,0.75
+F1,8,E-Rotary logic,1.0,P-L1,rail E-Rotary,0.75
+F1,9,E-Winder logic,1.0,P-L1,rail E-Winder,0.75
+F1,10,H-Assembly-jig logic,1.0,P-L1,rail H-Assembly-jig,0.75
+F1,11,H-Finger-jig logic,1.0,P-L1,rail H-Finger-jig,0.75
+F1,12,L-Lot-gate logic,2.0,P-L1,rail L-Lot-gate,0.75
+F2,1,N02-D logic,3.0,P-L1,rail N02-D,0.75
+F2,2,N03 logic,4.0,P-L1,rail N03,0.75
+F2,3,N06 logic,1.0,P-L1,rail N06,0.75
+F2,4,N09 logic,1.0,P-L1,rail N09,0.75
+F2,5,N16 logic,3.0,P-L1,rail N16,0.75
+F2,6,S-Service-cassette logic,1.0,P-L1,rail S-Service-cassette,0.75
+F2,7,Battery unit,7.5,P-L1,power cabinet,2.5
+F3,1,A-Service-holder logic,1.0,P-L2,rail A-Service-holder,0.75
+F3,2,C-Board-production logic,1.0,P-L2,rail C-Board-production,0.75
+F3,3,E-Drive logic,1.0,P-L2,rail E-Drive,0.75
+F3,4,E-Metrology logic,1.0,P-L2,rail E-Metrology,0.75
+F3,5,H-Finishing logic,3.0,P-L2,rail H-Finishing,0.75
+F3,6,H-Mill-drill logic,1.0,P-L2,rail H-Mill-drill,0.75
+F3,7,H-Stock-saw logic,1.0,P-L2,rail H-Stock-saw,0.75
+F3,8,L-Issue-rack logic,4.0,P-L2,rail L-Issue-rack,0.75
+F3,9,L-Recovery-bench logic,1.0,P-L2,rail L-Recovery-bench,0.75
+F3,10,N01 logic,1.0,P-L2,rail N01,0.75
+F3,11,N02-A logic,3.0,P-L2,rail N02-A,0.75
+F3,12,N02-B logic,3.0,P-L2,rail N02-B,0.75
+F4,1,N04 logic,1.0,P-L2,rail N04,0.75
+F4,2,N05 logic,2.0,P-L2,rail N05,0.75
+F4,3,N07 logic,1.0,P-L2,rail N07,0.75
+F4,4,N13 logic,3.0,P-L2,rail N13,0.75
+F4,5,N14 logic,4.0,P-L2,rail N14,0.75
+F4,6,N15 logic,2.0,P-L2,rail N15,0.75
+F4,7,N17 logic,5.0,P-L2,rail N17,0.75
+F4,8,N20 logic,1.0,P-L2,rail N20,0.75
+F4,9,S-Reference-witness logic,1.0,P-L2,rail S-Reference-witness,0.75
+F5,1,A-Lead-comb logic,2.0,P-L3,rail A-Lead-comb,0.75
+F5,2,C-Dry-pattern-bench logic,1.0,P-L3,rail C-Dry-pattern-bench,0.75
+F5,3,C-Passive-scanner logic,1.0,P-L3,rail C-Passive-scanner,0.75
+F5,4,C-Receiver-adapter logic,1.0,P-L3,rail C-Receiver-adapter,0.75
+F5,5,E-Harness logic,3.0,P-L3,rail E-Harness,0.75
+F5,6,E-Storage logic,1.0,P-L3,rail E-Storage,0.75
+F5,7,H-Datum-fixture logic,5.0,P-L3,rail H-Datum-fixture,1.0
+F5,8,H-Form-press logic,4.0,P-L3,rail H-Form-press,0.75
+F5,9,H-Polymer logic,1.0,P-L3,rail H-Polymer,0.75
+F5,10,H-Turning logic,1.0,P-L3,rail H-Turning,0.75
+F5,11,L-Dispatch-station logic,2.0,P-L3,rail L-Dispatch-station,0.75
+F5,12,N02-C logic,3.0,P-L3,rail N02-C,0.75
+F6,1,N08 logic,3.0,P-L3,rail N08,0.75
+F6,2,N10 logic,1.0,P-L3,rail N10,0.75
+F6,3,N11 logic,3.0,P-L3,rail N11,0.75
+F6,4,N12 logic,1.0,P-L3,rail N12,0.75
+F6,5,N18 logic,1.0,P-L3,rail N18,0.75
+F6,6,N19 logic,1.0,P-L3,rail N19,0.75
+F6,7,S-Dry-exchange logic,1.0,P-L3,rail S-Dry-exchange,0.75
+F6,8,S-Utility-witness logic,3.0,P-L3,rail S-Utility-witness,0.75
+F7,1,A-Service-holder switched,1.0,P-S1,rail A-Service-holder,0.75
+F7,2,C-Dry-pattern-bench switched,1.0,P-S1,rail C-Dry-pattern-bench,0.75
+F7,3,C-Offline-controls switched,1.0,P-S1,rail C-Offline-controls,0.75
+F7,4,L-Lot-gate switched,1.0,P-S1,rail L-Lot-gate,0.75
+F7,5,N02-A switched,10.0,P-S1,rail N02-A,2.5
+F7,6,N07 switched,1.0,P-S1,rail N07,0.75
+F7,7,N10 switched,2.0,P-S1,rail N10,0.75
+F7,8,N15 switched,1.0,P-S1,rail N15,0.75
+F7,9,N16 switched,2.0,P-S1,rail N16,0.75
+F7,10,D1 brakes 1,5.0,P-S1,relay board 1 in D1,1.0
+F7,11,D2 brakes 3,5.0,P-S1,relay board 3 in D2,1.0
+F8,1,A-Datum-press switched,1.0,P-S2,rail A-Datum-press,0.75
+F8,2,A-Regrip-cradle switched,1.0,P-S2,rail A-Regrip-cradle,0.75
+F8,3,C-Board-production switched,1.0,P-S2,rail C-Board-production,0.75
+F8,4,E-Storage switched,2.0,P-S2,rail E-Storage,0.75
+F8,5,E-Winder switched,1.0,P-S2,rail E-Winder,0.75
+F8,6,H-Assembly-jig switched,2.0,P-S2,rail H-Assembly-jig,0.75
+F8,7,H-Form-press switched,1.0,P-S2,rail H-Form-press,0.75
+F8,8,H-Polymer switched,5.0,P-S2,rail H-Polymer,1.0
+F8,9,L-Recovery-bench switched,1.0,P-S2,rail L-Recovery-bench,0.75
+F8,10,N02-B switched,10.0,P-S2,rail N02-B,2.5
+F8,11,D1 brakes 2,5.0,P-S2,relay board 2 in D1,1.0
+F9,1,H-Stock-saw switched,1.0,P-S3,rail H-Stock-saw,0.75
+F9,2,L-Dispatch-station switched,1.0,P-S3,rail L-Dispatch-station,0.75
+F9,3,N02-C switched,10.0,P-S3,rail N02-C,2.5
+F9,4,N06 switched,1.0,P-S3,rail N06,0.75
+F9,5,N09 switched,1.0,P-S3,rail N09,0.75
+F9,6,N13 switched,1.0,P-S3,rail N13,0.75
+F9,7,N17 switched,3.0,P-S3,rail N17,0.75
+F9,8,N20 switched,2.0,P-S3,rail N20,0.75
+F9,9,S-Service-cassette switched,1.0,P-S3,rail S-Service-cassette,0.75
+F9,10,D1 brakes 3,4.0,P-S3,relay board 3 in D1,0.75
+F9,11,D2 brakes 1,5.0,P-S3,relay board 1 in D2,1.0
+F10,1,A-Lead-comb switched,1.0,P-S4,rail A-Lead-comb,0.75
+F10,2,C-Forge-verification switched,1.0,P-S4,rail C-Forge-verification,0.75
+F10,3,C-Passive-scanner switched,1.0,P-S4,rail C-Passive-scanner,0.75
+F10,4,C-Receiver-adapter switched,1.0,P-S4,rail C-Receiver-adapter,0.75
+F10,5,E-Conversion switched,1.0,P-S4,rail E-Conversion,0.75
+F10,6,E-Distribution switched,1.0,P-S4,rail E-Distribution,0.75
+F10,7,E-Drive switched,1.0,P-S4,rail E-Drive,0.75
+F10,8,E-Harness switched,1.0,P-S4,rail E-Harness,0.75
+F10,9,E-Linear switched,1.0,P-S4,rail E-Linear,0.75
+F10,10,E-Metrology switched,1.0,P-S4,rail E-Metrology,0.75
+F10,11,E-Rotary switched,1.0,P-S4,rail E-Rotary,0.75
+F10,12,H-Datum-fixture switched,1.0,P-S4,rail H-Datum-fixture,0.75
+F11,1,H-Finger-jig switched,1.0,P-S4,rail H-Finger-jig,0.75
+F11,2,H-Finishing switched,1.0,P-S4,rail H-Finishing,0.75
+F11,3,H-Mill-drill switched,1.0,P-S4,rail H-Mill-drill,0.75
+F11,4,H-Turning switched,1.0,P-S4,rail H-Turning,0.75
+F11,5,L-Issue-rack switched,1.0,P-S4,rail L-Issue-rack,0.75
+F11,6,N01 switched,2.0,P-S4,rail N01,0.75
+F11,7,N02-D switched,10.0,P-S4,rail N02-D,2.5
+F11,8,N03 switched,1.0,P-S4,rail N03,0.75
+F11,9,N04 switched,1.0,P-S4,rail N04,0.75
+F11,10,N05 switched,1.0,P-S4,rail N05,0.75
+F11,11,N08 switched,3.0,P-S4,rail N08,0.75
+F11,12,N11 switched,1.0,P-S4,rail N11,0.75
+F12,1,N12 switched,1.0,P-S4,rail N12,0.75
+F12,2,N14 switched,1.0,P-S4,rail N14,0.75
+F12,3,N18 switched,1.0,P-S4,rail N18,0.75
+F12,4,N19 switched,1.0,P-S4,rail N19,0.75
+F12,5,S-Dry-exchange switched,1.0,P-S4,rail S-Dry-exchange,0.75
+F12,6,S-Reference-witness switched,1.0,P-S4,rail S-Reference-witness,0.75
+F12,7,S-Utility-witness switched,1.0,P-S4,rail S-Utility-witness,0.75
+F12,8,D2 brakes 2,5.0,P-S4,relay board 2 in D2,1.0
+F12,9,D2 brakes 4,4.0,P-S4,relay board 4 in D2,0.75
+F13,1,Safety circuit,2.0,battery unit,power cabinet,0.75
+F13,2,Door locks and lamps,2.0,battery unit,power cabinet,0.75
+F13,3,Computers and network,3.0,battery unit,power cabinet,0.75
+F13,4,Cabinet fans,2.0,battery unit,power cabinet,0.75

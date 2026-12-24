@@ -1,0 +1,6 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,L-Dispatch-station/Y1 Belt servo axis,9,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-16.1,motor cable,2,,5.0,48,2.5,
+W002,Journal controller,16,"small computer, 24 V and Ethernet",NET8,2,1,Ethernet and signal,4,0.25,0.72,24,0.8,0.37
+W003,Imager,12,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.85,24,0.02,0.01
+W004,Strobe,14,strobe or lamp,DIO8,3,9,signal,2,0.25,0.83,24,0.4,0.22
+W005,Home switch,15,"sensor or switch, 24 V PNP, three wires",DIO8,3,1,signal,3,0.25,0.86,24,0.02,0.01

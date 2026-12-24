@@ -1,0 +1,23 @@
+part,quantity,material_or_kind,size_mm,place_x0_y0_z0_x1_y1_z1,what
+Clamp bar left,1,EN AW-6082 flat 20 x 8,238 x 20 x 8,679.9 2227.25 630.2 687.9 2465.25 650.2,4 holes 5.5 through along x. Lower inner edge broken 0.3.
+Tension bar right,1,EN AW-6082 flat 20 x 12,238 x 20 x 11.9,966.5 2227.25 630.2 978.4 2465.25 650.2,"4 holes 5.5 through along x, each with a pocket 13 x 9 deep from the side of the hanger. 4 threads M4 through. Lower outer edge rounded 0.5."
+Clamp strip right,1,EN AW-6082 flat 20 x 4,238 x 20 x 4,978.6 2227.25 630.2 982.6 2465.25 650.2,4 holes 4.5 and 4 holes 11 through along x.
+Strut front,1,EN AW-6082 flat 15 x 12,234 x 15 x 12,708 2227.75 632.7 942 2239.75 647.7,"Length 234.0 +0/-0.1, ends square. Thread M5, 12 deep, in the middle of each end."
+Strut rear,1,EN AW-6082 flat 15 x 12,234 x 15 x 12,708 2452.75 632.7 942 2464.75 647.7,Like the front strut.
+M5x16 ISO 4762,4,bought,,,clamp bar left into the hanger
+M5x30 ISO 4762,4,bought,,,"tension bar right into the hanger, through the springs. Tightened by 2 mm they pull the bar back and the foil comes free. At work they are 1 mm loose: only the springs pull"
+M4x10 ISO 7380,4,bought,,,clamp strip right into the tension bar
+M5x30 countersunk ISO 10642,4,bought,,,"hangers to the ends of the struts, from outside, heads flush"
+"compression spring 2.0 x 12 x 18, 4 coils at work, 40 N/mm",4,bought,,,"any maker, rate within 10 %"
+Cassette hanger L,1,extra hole,,y 2256.25 z 640.2,"M5, 12 deep, from outside"
+Cassette hanger L,1,extra hole,,y 2316.25 z 640.2,"M5, 12 deep, from outside"
+Cassette hanger L,1,extra hole,,y 2376.25 z 640.2,"M5, 12 deep, from outside"
+Cassette hanger L,1,extra hole,,y 2436.25 z 640.2,"M5, 12 deep, from outside"
+Cassette hanger R,1,extra hole,,y 2256.25 z 640.2,"M5, 17 deep, from outside"
+Cassette hanger R,1,extra hole,,y 2321.25 z 640.2,"M5, 17 deep, from outside"
+Cassette hanger R,1,extra hole,,y 2371.25 z 640.2,"M5, 17 deep, from outside"
+Cassette hanger R,1,extra hole,,y 2436.25 z 640.2,"M5, 17 deep, from outside"
+Cassette hanger L,1,extra hole,,y 2233.75 z 640.2,"through 5.5, countersunk 90 degrees to 10.4 from outside"
+Cassette hanger L,1,extra hole,,y 2458.75 z 640.2,"through 5.5, countersunk 90 degrees to 10.4 from outside"
+Cassette hanger R,1,extra hole,,y 2233.75 z 640.2,"through 5.5, countersunk 90 degrees to 10.4 from outside"
+Cassette hanger R,1,extra hole,,y 2458.75 z 640.2,"through 5.5, countersunk 90 degrees to 10.4 from outside"

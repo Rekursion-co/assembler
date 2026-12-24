@@ -1,0 +1,28 @@
+part,quantity
+M3x10,12
+M3x10 countersunk,2
+M3x8 countersunk,10
+M4x10,6
+M4x25,4
+M5x16 countersunk,2
+bearing 3x8x3 (MR83),8
+bearing 4x10x4 (MR104),12
+bearing 4x13x5 (624),1
+"belt GT2 6 mm, 0.12 m",2
+"belt GT2 6 mm, 0.2 m",2
+"compression spring 5.5x0.45x50, about 0.1 N/mm",2
+"compression spring 7x0.9x45, about 2 N/mm",1
+dowel pin 3x12,4
+dowel pin 3x14,4
+dowel pin 3x8 with clip,2
+dowel pin 3x9,2
+dowel pin 4x16,7
+dowel pin 5x16,1
+extension spring 4x0.4x20,2
+grub screw M3x4,11
+nut M4,3
+"shoulder screw 4x10 M3, or M4 stud with nut",4
+"shoulder screw 4x8 M3, or M4 stud with nut",2
+shoulder screw 5x4 M4,2
+"shoulder screw 6x10 M5, low head, with wave washer",4
+spring pin 2x10,6

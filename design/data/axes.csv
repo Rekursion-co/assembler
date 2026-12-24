@@ -1,0 +1,242 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+A-Datum-press,A-Datum-press/X1,x,left,micro,"Linear servo-1, Linear servo1",2,24.0,mm,0.14,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+A-Datum-press,A-Datum-press/Y2,y,draw,servo,Linear motor,1,435.0,mm,1.87,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,2184,0.038,0.044,5.6,5.8,1.1,0.8,0.16,0.2,21.9,brake,
+A-Datum-press,A-Datum-press/Z3,z,ram,servo,Brake servo press,1,11.0,mm,0.36,350,study: 290 N at seat plus 30 N to the limit,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1736,0.14,0.151,1.8,2.0,1.4,0.0,0.58,0.6,42.7,brake,
+A-Lead-comb,A-Lead-comb/Y1,y,head,servo,"-1 Y drive, 1 Y drive",2,280.0,mm,4.34,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1752,0.038,0.044,6.6,6.8,1.4,0.9,0.16,0.2,19.7,brake,ganged pair
+A-Lead-comb,A-Lead-comb/Y2,y,jaw1,vendor,"Electric gripper L, Electric gripper R",2,3.0,mm,0.01,0,,inside the purchased unit,,24 V and data,,,,,,,,0.5,,12,self-locking,finger motion
+A-Lead-comb,A-Lead-comb/Z3,z,tip,servo,braked Z servo,1,150.0,mm,5.88,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.071,0.083,2.8,2.9,1.0,0.6,0.3,0.3,33.4,brake,
+A-Lead-comb,A-Lead-comb/Z4,z,head,passive,,0,150.0,mm,0.01,0,,,,,,,,,,,,,,,,1 mm yield of the spring plungers
+A-Regrip-cradle,A-Regrip-cradle/X1,x,hook-1,micro,Hook actuator-1,1,20.0,mm,0.64,10,"hook on a ball rail, holds by its lip and not by squeezing",Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+A-Regrip-cradle,A-Regrip-cradle/X2,x,hook1,micro,Hook actuator1,1,20.0,mm,0.0,10,"hook on a ball rail, holds by its lip and not by squeezing",Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+A-Regrip-cradle,A-Regrip-cradle/X3,x,nest-1,micro,"Dock screwnest-1, Dock screwnest1",2,18.0,mm,0.15,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+A-Regrip-cradle,A-Regrip-cradle/Y4,y,hook-1,servo,Y belt servo,1,280.0,mm,3.11,30,"carries the tray, no process force: rail seals and cable",CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.048,0.06,4.2,4.0,1.0,0.7,0.2,0.2,26.0,brake,
+A-Regrip-cradle,A-Regrip-cradle/Y5,y,hook1,passive,,0,280.0,mm,3.09,0,,,,,,,,,,,,,,,,same hook stroke seen after the quarter turn
+A-Regrip-cradle,A-Regrip-cradle/Z6,z,hook-1,servo,Z braked screw,1,72.0,mm,2.98,355,highest recorded handling force,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1965,0.152,0.171,1.5,1.6,1.2,0.2,0.63,0.7,50.2,brake,
+A-Regrip-cradle,A-Regrip-cradle/R7,r,head,servo,Quarter stop rotary drive,1,90.0,deg,0.3,0.1,Nm at the driven shaft,CS-42S,3:1 S3M belt,4-axis EtherCAT step drive,125,0.073,0.145,6.1,3.6,19.2,212.2,0.26,0.5,1.3,none,
+A-Service-holder,A-Service-holder/X1,x,jaw-1,micro,parallel servo,1,1.0,mm,0.22,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+A-Service-holder,A-Service-holder/Y2,y,jaw-1,servo,braked Y feed,1,220.0,mm,6.4,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.035,10.1,6.9,1.0,2.2,0.08,0.1,17.2,brake,
+A-Service-holder,A-Service-holder/Y3,y,lockold-1,passive,,0,4.0,mm,0.03,0,,,,,,,,,,,,,,,,"spring plunger, released by the Y feed"
+A-Service-holder,A-Service-holder/Y4,y,locknew-1,passive,,0,4.0,mm,0.03,0,,,,,,,,,,,,,,,,"spring plunger, released by the Y feed"
+A-Service-holder,A-Service-holder/Z5,z,spin-1,servo,Z electric slide,1,62.0,mm,1.05,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,776,0.057,0.063,6.1,6.7,3.1,0.1,0.24,0.3,16.8,brake,
+A-Service-holder,A-Service-holder/Z6,z,jaw-1,passive,,0,55.0,mm,1.6,0,,,,,,,,,,,,,,,,spindle float while the screw runs in
+A-Service-holder,A-Service-holder/R7,r,spin-1,servo,"nutrunner-1, nutrunner1",2,3600.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,10:1 gearbox and belt,4-axis EtherCAT step drive,1600,0.136,0.138,1.8,2.2,1.5,0.0,0.49,0.5,28.8,none,
+C-Board-production,C-Board-production/X1,x,eye,servo,X guide motor,1,140.0,mm,0.78,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.028,10.6,8.6,1.0,0.3,0.08,0.1,16.9,none,
+C-Board-production,C-Board-production/Y2,y,fork,servo,"Y motor guide-1, Y motor guide1",2,435.0,mm,2.49,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.038,0.046,5.6,5.6,1.1,0.6,0.16,0.2,21.9,brake,ganged pair
+C-Board-production,C-Board-production/Z3,z,lift,servo,"Brake lift stage-1, Brake lift stage1",2,17.0,mm,3.47,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,432,0.071,0.077,5.8,6.4,5.6,0.2,0.29,0.3,15.0,brake,ganged pair
+C-Dry-pattern-bench,C-Dry-pattern-bench/X1,x,Z,servo,linear stage,1,100.0,mm,0.46,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2094,0.019,0.023,11.6,11.5,1.1,0.2,0.08,0.1,16.2,none,
+C-Dry-pattern-bench,C-Dry-pattern-bench/Z2,z,jaw,micro,"clamp slide-110, clamp slide100",2,6.0,mm,0.3,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,1.7,,,,0.25,,3,self-locking,
+C-Dry-pattern-bench,C-Dry-pattern-bench/Z3,z,Z,micro,depth servo,1,4.8,mm,0.06,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+C-Dry-pattern-bench,C-Dry-pattern-bench/R4,r,drive,servo,servo reducer,1,171.9,deg,0.28,0.1,Nm at the driven shaft,CS-42S,3:1 S3M belt,4-axis EtherCAT step drive,173,0.035,0.036,12.3,14.4,13.9,0.9,0.13,0.1,0.8,none,
+C-Dry-pattern-bench,C-Dry-pattern-bench/R5,r,preload,passive,,0,171.9,deg,0.28,0,,,,,,,,,,,,,,,,idler roller pressed on the driven roller
+C-Forge-verification,C-Forge-verification/X1,x,tips,servo,X linear motor,1,162.0,mm,0.22,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.028,10.7,8.7,1.0,0.2,0.08,0.1,16.9,none,
+C-Forge-verification,C-Forge-verification/Y2,y,tips,servo,"Y servo -145, Y servo 115",2,114.0,mm,1.09,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2236,0.019,0.026,11.2,9.7,1.1,0.3,0.08,0.1,16.5,none,ganged pair
+C-Forge-verification,C-Forge-verification/Z3,z,Z,micro,Z guided drive,1,18.6,mm,0.06,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+C-Forge-verification,C-Forge-verification/Z4,z,tips,passive,,0,18.0,mm,0.0,0,,,,,,,,,,,,,,,,spring probe yield
+C-Offline-controls,C-Offline-controls/Y1,y,head,servo,"Brake belt axis0, Brake belt axis1",2,320.0,mm,2.81,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.03,10.5,7.9,1.0,0.6,0.08,0.1,17.0,brake,ganged pair
+C-Offline-controls,C-Offline-controls/Z2,z,head,servo,Braked vertical guide,1,100.0,mm,0.79,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2094,0.026,0.033,8.4,7.9,1.1,0.3,0.11,0.1,18.2,brake,
+C-Passive-scanner,C-Passive-scanner/Y1,y,slide,servo,"Linear motor trackL, Linear motor trackR",2,435.0,mm,2.49,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.038,0.044,5.6,5.8,1.1,0.6,0.16,0.2,21.9,brake,ganged pair
+C-Passive-scanner,C-Passive-scanner/Z2,z,lift,servo,"Servo wedge liftL, Servo wedge liftR",2,23.0,mm,3.47,0,,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2400,0.014,0.023,14.2,10.3,1.0,0.2,0.06,0.1,15.4,brake,ganged pair
+C-Passive-scanner,C-Passive-scanner/Z3,z,key0,micro,Load servo0,1,3.0,mm,0.01,9,study: 8.5 N,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+C-Passive-scanner,C-Passive-scanner/Z4,z,key1,micro,Load servo1,1,3.0,mm,0.01,9,study,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+C-Passive-scanner,C-Passive-scanner/Z5,z,key2,micro,Load servo2,1,3.0,mm,0.01,9,study,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+C-Passive-scanner,C-Passive-scanner/Z6,z,key3,micro,Load servo3,1,3.0,mm,0.01,9,study,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+C-Passive-scanner,C-Passive-scanner/Z7,z,pins,passive,,0,1.0,mm,0.37,0,,,,,,,,,,,,,,,,spring probe yield
+C-Receiver-adapter,C-Receiver-adapter/Y1,y,feed,servo,"linear motor-1, linear motor1",2,300.0,mm,1.02,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1813,0.037,0.042,6.5,6.9,1.3,0.3,0.16,0.2,19.9,brake,ganged pair
+C-Receiver-adapter,C-Receiver-adapter/Z2,z,ram,servo,linear forcer,1,26.0,mm,0.79,20,study: 11 N proof,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2400,0.017,0.025,11.9,9.5,1.0,0.1,0.07,0.1,16.3,brake,
+C-Receiver-adapter,C-Receiver-adapter/Z3,z,tips,passive,,0,24.0,mm,0.0,0,,,,,,,,,,,,,,,,spring contact yield
+E-Conversion,E-Conversion/Y1,y,scan,servo,Drive,1,200.0,mm,1.46,0,,CS-42,belt 60 mm/rev,4-axis EtherCAT step drive,247,0.215,0.224,2.1,2.4,9.7,17.3,0.9,0.9,7.7,brake,
+E-Distribution,E-Distribution/Y1,y,press,servo,"Servo guide -135, Servo guide 105",2,210.0,mm,2.74,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.016,0.022,12.8,11.1,1.0,0.6,0.07,0.1,15.9,none,ganged pair
+E-Distribution,E-Distribution/Z2,z,press,servo,Braked guided ram,1,60.0,mm,0.41,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,645,0.058,0.059,6.4,7.5,3.7,0.1,0.24,0.2,15.9,brake,
+E-Drive,E-Drive/Y1,y,drawer,servo,Brake screw stage,1,160.0,mm,3.62,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2400,0.019,0.029,10.3,8.2,1.0,1.3,0.08,0.1,17.1,none,
+E-Drive,E-Drive/R2,r,spin,servo,M017 servo,1,360.0,deg,0.62,0.1,Nm at the driven shaft,CS-42S,3:1 S3M belt,4-axis EtherCAT step drive,251,0.035,0.041,11.9,12.2,9.6,11.0,0.13,0.1,1.2,none,
+E-Harness,E-Harness/Y1,y,head,servo,"-1telescopic servo, 1telescopic servo",2,285.0,mm,3.58,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1767,0.038,0.043,6.5,6.9,1.4,0.7,0.16,0.2,19.8,brake,ganged pair
+E-Harness,E-Harness/Y2,y,jaw1,vendor,"Electric gripper L, Electric gripper R",2,3.0,mm,0.01,0,,inside the purchased unit,,24 V and data,,,,,,,,0.5,,12,self-locking,finger motion
+E-Harness,E-Harness/Z3,z,jaw-1,servo,mast,1,150.0,mm,5.12,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.065,0.075,3.1,3.2,1.0,0.5,0.27,0.3,31.3,brake,
+E-Linear,E-Linear/X1,x,field,servo,F240 X motor rail,1,60.0,mm,0.21,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1622,0.019,0.024,14.0,13.3,1.5,0.1,0.08,0.1,15.0,none,
+E-Linear,E-Linear/Y2,y,head,servo,Y servo guide,1,230.0,mm,5.24,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.016,0.024,12.9,10.0,1.0,1.9,0.06,0.1,15.9,none,
+E-Linear,E-Linear/Z3,z,ram,servo,braked Z slide,1,62.5,mm,0.26,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1655,0.021,0.025,12.2,12.5,1.5,0.1,0.09,0.1,15.6,brake,
+E-Metrology,E-Metrology/Y1,y,feed,servo,Y servo rail,1,205.0,mm,7.68,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.036,9.9,6.7,1.0,2.6,0.08,0.1,17.3,none,
+E-Metrology,E-Metrology/Z2,z,spin,servo,"guided Z drive-46, guided Z drive18",1,18.0,mm,0.83,0,,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2221,0.011,0.027,19.9,9.4,1.1,0.1,0.04,0.1,14.1,brake,ganged pair
+E-Metrology,E-Metrology/R3,r,spin,servo,hollow servo,1,360.0,deg,0.01,0.04,Nm at the driven shaft,CS-42P,direct,4-axis EtherCAT step drive,37,0.04,0.052,3.3,3.0,40.2,2000.0,0.25,0.3,0.3,none,
+E-Rotary,E-Rotary/Y1,y,reach,servo,feed motor,1,205.0,mm,7.54,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.036,9.9,6.7,1.0,2.6,0.08,0.1,17.3,none,
+E-Rotary,E-Rotary/Z2,z,shoe,servo,"braked Z guide-40, braked Z guide16",1,18.0,mm,0.81,0,,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2221,0.011,0.027,20.1,9.4,1.1,0.1,0.04,0.1,14.1,brake,ganged pair
+E-Rotary,E-Rotary/R3,r,shoe,servo,encoder servo,1,360.0,deg,0.01,0.04,Nm at the driven shaft,CS-42P,direct,4-axis EtherCAT step drive,46,0.04,0.066,3.3,2.4,32.8,2854.1,0.25,0.4,0.3,none,
+E-Storage,E-Storage/X1,x,guard,micro,Insulation slide,1,27.0,mm,0.17,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+E-Storage,E-Storage/Y2,y,head,servo,Servo Y,1,300.0,mm,4.26,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1813,0.039,0.05,6.2,5.8,1.3,1.6,0.16,0.2,20.3,none,
+E-Storage,E-Storage/Z3,z,head,servo,Braked screw Z,1,70.0,mm,2.32,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1752,0.04,0.046,6.2,6.5,1.4,0.3,0.17,0.2,20.2,brake,
+E-Winder,E-Winder/X1,x,clip,passive,,0,9.6,mm,0.0,0,,,,,,,,,,,,,,,,"sprung keeper, opened by the wire as it is pressed in"
+E-Winder,E-Winder/Y2,y,clip,servo,Linear motor,1,299.6,mm,0.0,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.029,10.7,8.3,1.0,0.2,0.08,0.1,16.9,none,
+E-Winder,E-Winder/Y3,y,tow,passive,,0,290.0,mm,0.97,0,,,,,,,,,,,,,,,,towed by the coupler on the linear motor
+E-Winder,E-Winder/Y4,y,cart,passive,,0,290.0,mm,1.59,0,,,,,,,,,,,,,,,,winding traverse of the same linear motor
+E-Winder,E-Winder/Y5,y,knife,micro,Shear body,1,5.0,mm,0.0,40,calculated 39 N: 0.5 mm copper wire at 200 N/mm2,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,1.6,,,,0.25,,3,self-locking,
+E-Winder,E-Winder/Z6,z,feed,micro,Servo Z rail,1,17.7,mm,1.09,0,,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+E-Winder,E-Winder/R7,r,spin,servo,Servo bearing pair,1,14400.0,deg,0.19,0.1,Nm at the driven shaft,CS-42S,3:1 S3M belt,4-axis EtherCAT step drive,1585,0.035,0.037,7.1,8.2,1.5,1.8,0.13,0.1,7.3,none,
+E-Winder,E-Winder/R8,r,clip,passive,,0,14400.0,deg,0.0,0,,,,,,,,,,,,,,,,turns with the bobbin
+E-Winder,E-Winder/R9,r,roller,servo,Capstan drive,1,44436.6,deg,0.01,0.1,Nm at the driven shaft,CS-42S,direct,4-axis EtherCAT step drive,600,0.1,0.1,3.5,4.2,4.0,0.0,0.36,0.4,8.0,none,
+E-Winder,E-Winder/R10,r,idler,passive,,0,44436.6,deg,0.01,0,,,,,,,,,,,,,,,,pressed on the capstan
+E-Winder,E-Winder/F11,feed,,servo,Payoff brake,1,0.0,mm,0.5,4,"calculated, see forces.csv",CS-42S,5:1 gearbox to the 100 mm reel,4-axis EtherCAT step drive,96,0.066,0.069,6.8,7.7,25.1,6.1,0.24,0.2,0.9,none,"holds back the wire reel at a set torque, and holds it still without power"
+H-Assembly-jig,H-Assembly-jig/X1,x,end,micro,end guide,1,6.0,mm,0.1,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+H-Assembly-jig,H-Assembly-jig/Y2,y,advance,servo,linear motor,1,100.0,mm,2.15,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,833,0.048,0.055,7.1,7.4,2.9,0.8,0.2,0.2,16.2,none,
+H-Assembly-jig,H-Assembly-jig/Y3,y,jaw-120,micro,servo guide-120,1,6.0,mm,0.14,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+H-Assembly-jig,H-Assembly-jig/Y4,y,jaw120,micro,servo guide120,1,6.0,mm,0.12,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+H-Assembly-jig,H-Assembly-jig/Z5,z,feed-25,servo,Z servo,1,17.0,mm,0.03,60,study: 60 N through the holders,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,344,0.186,0.19,2.3,2.7,7.0,0.0,0.78,0.8,19.4,brake,
+H-Assembly-jig,H-Assembly-jig/Z6,z,plunge,passive,,0,12.0,mm,1.5,0,,,,,,,,,,,,,,,,screw feed follows the spindle turn
+H-Assembly-jig,H-Assembly-jig/R7,r,feed-25,servo,"feed spindle-25, feed spindle25",2,3600.0,deg,0.01,0.3,Nm at the driven shaft,CS-42S,2:1 S3M belt,4-axis EtherCAT step drive,1000,0.158,0.159,1.9,2.2,2.4,1.0,0.56,0.6,21.0,none,
+H-Datum-fixture,H-Datum-fixture/Y1,y,lift,servo,Servo rail,1,435.0,mm,6.1,30,study: 29.5 N static,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.097,0.111,2.2,2.3,1.1,2.2,0.4,0.5,38.7,none,
+H-Datum-fixture,H-Datum-fixture/Z2,z,lift,servo,Brake ram,1,60.0,mm,4.81,30,study: 29.5 N static,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,645,0.23,0.246,1.6,1.8,3.7,0.5,0.96,1.0,30.4,brake,
+H-Finger-jig,H-Finger-jig/X1,x,hook-1,micro,return actuator-1,1,5.0,mm,0.0,20,study,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.7,,,,0.25,,3,self-locking,
+H-Finger-jig,H-Finger-jig/X2,x,hook1,micro,return actuator1,1,5.0,mm,0.0,20,study,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.7,,,,0.25,,3,self-locking,
+H-Finger-jig,H-Finger-jig/X3,x,shoe-1,passive,,0,1.0,mm,0.0,0,,,,,,,,,,,,,,,,opened by the tapered expander as the stem is pulled
+H-Finger-jig,H-Finger-jig/Y4,y,pull,micro,servo rail,1,0.9,mm,0.01,12,study,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,1.9,,,,0.25,,3,self-locking,
+H-Finishing,H-Finishing/X1,x,Z,servo,X screw stage,1,166.0,mm,0.31,200,"calculated: 0.3 mm edge break in steel, worn cutter",CS-57,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2292,0.209,0.251,1.5,1.5,1.0,0.0,0.55,0.7,84.8,none,
+H-Finishing,H-Finishing/Y2,y,Z,servo,"Servo way-1, Servo way1",2,253.0,mm,4.14,200,"calculated: 0.3 mm edge break in steel, worn cutter",CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.111,0.126,1.8,1.9,1.0,0.3,0.46,0.5,45.9,none,ganged pair
+H-Finishing,H-Finishing/Z3,z,Z,servo,Braked plunge,1,15.0,mm,0.05,100,calculated: presses the edge cutter in,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2027,0.046,0.061,4.9,4.4,1.2,0.0,0.19,0.3,23.1,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+H-Form-press,H-Form-press/Y1,y,pick,servo,Servo track,1,435.0,mm,2.14,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.038,0.046,5.6,5.6,1.1,0.9,0.16,0.2,21.9,none,
+H-Form-press,H-Form-press/Z2,z,die,servo,Brake cylinder,1,30.0,mm,3.32,700,study bending moment 4.2 Nm over a 6 mm lip,CS-57,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1999,0.25,0.3,1.5,1.5,1.2,0.1,0.66,0.8,87.5,brake,
+H-Form-press,H-Form-press/Z3,z,pick,micro,Z drive,1,4.0,mm,0.75,0,,Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.4,,,,0.25,,3,self-locking,
+H-Form-press,H-Form-press/R4,r,fold,servo,Brake servo,1,93.0,deg,0.5,8.4,Nm at the driven shaft,CS-57S,20:1 gearbox,4-axis EtherCAT step drive,849,0.467,0.486,2.1,2.4,2.8,0.0,1.23,1.3,53.2,none,
+H-Mill-drill,H-Mill-drill/X1,x,table,servo,"X servo way-1, X servo way1",2,84.0,mm,3.59,355,same,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1440,0.187,0.198,1.5,1.7,1.7,0.2,0.78,0.8,46.2,none,ganged pair
+H-Mill-drill,H-Mill-drill/X2,x,jaw,servo,Clamp drive,1,8.0,mm,0.14,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1481,0.138,0.158,2.0,2.1,1.6,0.0,0.58,0.7,37.8,brake,force or stroke too large for a small actuator
+H-Mill-drill,H-Mill-drill/Y3,y,saddle,servo,"Y servo way-1, Y servo way1",1,70.0,mm,6.41,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2164,0.143,0.161,1.5,1.6,1.1,0.3,0.6,0.7,51.6,none,ganged pair
+H-Mill-drill,H-Mill-drill/Z4,z,bit,servo,Braked servo Z,1,35.0,mm,3.97,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1627,0.154,0.175,1.7,1.8,1.5,0.1,0.64,0.7,43.9,brake,
+H-Mill-drill,H-Mill-drill/R5,r,bit,servo,Spring draw spindle,1,277200.0,deg,0.01,0.233,Nm at the driven shaft,A6-400W,direct,A6-EC drive,3000,0.233,0.234,4.5,15.9,1.3,0.0,0.18,0.1,91.5,none,"5 mm drill in an ER11 collet, new drill 0.23 Nm, trip at 0.35 Nm"
+H-Polymer,H-Polymer/X1,x,head,servo,X stage,1,126.0,mm,0.46,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,935,0.047,0.05,6.9,7.9,2.6,0.2,0.2,0.2,16.8,none,
+H-Polymer,H-Polymer/Y2,y,lift,servo,"transfer drive-1, transfer drive1",2,590.0,mm,3.1,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1798,0.038,0.045,6.4,6.6,1.3,2.2,0.16,0.2,20.0,none,ganged pair
+H-Polymer,H-Polymer/Y3,y,head,servo,"Y linear motor-1, Y linear motor1",2,78.0,mm,0.86,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1849,0.019,0.024,12.8,12.0,1.3,0.2,0.08,0.1,15.5,none,ganged pair
+H-Polymer,H-Polymer/Z4,z,door,gear,Shutter hoist motor,1,230.0,mm,0.57,0,,24 V worm gearmotor,built in,"24 V relay module, switched group",,,,,,,,1.0,,24,self-locking,worm gear: stays where it is on power loss
+H-Polymer,H-Polymer/Z5,z,head,servo,Z screw module,1,71.8,mm,0.27,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1774,0.021,0.025,11.7,11.9,1.4,0.1,0.09,0.1,15.9,brake,
+H-Polymer,H-Polymer/Z6,z,lift,micro,"braked lift-1, braked lift1",2,20.0,mm,1.32,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,1.9,,,,0.25,,3,self-locking,"ganged pair, each pushes a wedge that rises 1 for 1"
+H-Polymer,H-Polymer/F7,feed,,servo,dry feed encoder,1,0.0,mm,0.5,40,"calculated, see forces.csv",CS-42S,"geared extruder, 7.5 mm lead",4-axis EtherCAT step drive,480,0.09,0.095,4.2,4.7,5.0,0.1,0.32,0.3,5.7,none,filament feed
+H-Stock-saw,H-Stock-saw/X1,x,feed,micro,Index motor,1,8.0,mm,0.49,10,"slides a 1.3 kg bar 8 mm: 4 N at friction 0.3, doubled",Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+H-Stock-saw,H-Stock-saw/Y2,y,jaw,servo,"Lock screw-177, Lock screw-234",2,4.0,mm,4.23,355,same,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,419,0.188,0.19,2.2,2.6,5.7,0.1,0.78,0.8,21.3,brake,ganged pair
+H-Stock-saw,H-Stock-saw/Y3,y,tow,servo,Linear motor guide,1,300.0,mm,1.69,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.031,10.5,7.8,1.0,0.7,0.08,0.1,17.0,none,
+H-Stock-saw,H-Stock-saw/Y4,y,tray,passive,,0,300.0,mm,0.0,0,,,,,,,,,,,,,,,,towed through the magnetic coupler
+H-Stock-saw,H-Stock-saw/Z5,z,spin,servo,Z screw column,1,56.0,mm,4.57,355,highest recorded cutting or handling force,CS-57,ball screw 5 mm lead,4-axis EtherCAT step drive,1342,0.396,0.447,1.6,1.7,1.8,0.2,1.04,1.2,91.6,brake,
+H-Stock-saw,H-Stock-saw/R6,r,spin,servo,Head,1,720.0,deg,0.37,2.3,Nm at the driven shaft,A6-400W,5:1 gearbox,A6-EC drive,3000,0.5,0.506,2.1,7.3,1.3,1.2,0.39,0.1,196.5,none,"80 mm/min feed: 2.3 Nm with a sharp blade, trip at 3.4 Nm"
+H-Turning,H-Turning/X1,x,tool,servo,Feed motor,1,14.1,mm,0.41,355,same,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1966,0.143,0.152,1.6,1.8,1.2,0.0,0.59,0.6,47.7,none,
+H-Turning,H-Turning/X2,x,-1,passive,,0,4.0,mm,0.11,0,,,,,,,,,,,,,,,,"spring-closed chuck, opened by the catch ram with the spindle stopped"
+H-Turning,H-Turning/Y3,y,-1,passive,,0,4.0,mm,0.11,0,,,,,,,,,,,,,,,,same chuck stroke seen after the spindle turns
+H-Turning,H-Turning/Z4,z,lift,servo,Guided electric lift,1,60.0,mm,0.61,600,calculated: opens a spring chuck that holds the parting torque twice over,CS-57,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2339,0.19,0.243,1.6,1.5,1.0,0.1,0.5,0.6,80.2,brake,"full force only while the chuck is held open, under a third of the cycle"
+H-Turning,H-Turning/R5,r,spin,servo,Servo spindle,1,1440.0,deg,0.94,1.25,Nm at the driven shaft,A6-400W,3:1 toothed belt,A6-EC drive,2700,0.439,0.447,2.7,9.2,1.5,4.1,0.35,0.1,155.1,brake,"parting cut 1.25 Nm with a sharp insert, trip at 1.9 Nm"
+H-Turning,H-Turning/R6,r,-1,passive,,0,1440.0,deg,0.05,0,,,,,,,,,,,,,,,,turns with the spindle
+H-Turning,H-Turning/R7,r,1,passive,,0,1440.0,deg,0.05,0,,,,,,,,,,,,,,,,turns with the spindle
+L-Dispatch-station,L-Dispatch-station/Y1,y,scan,servo,Belt servo axis,1,195.0,mm,0.6,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.016,0.022,12.4,11.1,1.0,0.3,0.07,0.1,16.1,none,
+L-Issue-rack,L-Issue-rack/X1,x,rack,servo,"X motor guide-185, X motor guide-105",2,120.0,mm,3.68,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2294,0.019,0.026,10.8,9.6,1.0,0.7,0.08,0.1,16.7,brake,ganged pair
+L-Issue-rack,L-Issue-rack/Y2,y,head,servo,"Y linear motor guide-350, Y linear motor guide310",2,300.0,mm,5.27,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1813,0.039,0.046,6.3,6.3,1.3,1.0,0.16,0.2,20.2,none,ganged pair
+L-Issue-rack,L-Issue-rack/Z3,z,head,servo,braked Z track,1,60.0,mm,0.75,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1622,0.026,0.03,10.2,10.5,1.5,0.1,0.11,0.1,16.5,brake,
+L-Issue-rack,L-Issue-rack/F4,feed,,vendor,pressure sensor,1,0.0,mm,0.5,0,,inside the purchased unit,,24 V and data,,,,,,,,0.5,,12,none,vacuum pickup check
+L-Lot-gate,L-Lot-gate/Y1,y,scan,servo,Servo linear guide,1,166.0,mm,0.33,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.017,0.023,11.5,10.4,1.0,0.2,0.07,0.1,16.5,none,
+L-Recovery-bench,L-Recovery-bench/X1,x,Z,servo,X belt axis,1,190.0,mm,6.55,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.017,0.027,11.6,8.8,1.0,2.3,0.07,0.1,16.4,none,
+L-Recovery-bench,L-Recovery-bench/Y2,y,Z,servo,Y guided belt,1,485.0,mm,3.27,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2306,0.039,0.048,5.3,5.1,1.0,1.3,0.16,0.2,22.7,none,
+L-Recovery-bench,L-Recovery-bench/Z3,z,Z,servo,Braked rack drive,1,62.0,mm,1.49,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1649,0.033,0.039,8.0,8.1,1.5,0.2,0.14,0.2,18.0,brake,
+N01,N01/X1,x,cart,servo,travel servo,1,480.0,mm,226.79,0,,CS-57,rack module 2 with 25 tooth pinion and 20:1 gearbox,4-axis EtherCAT step drive,1528,0.137,0.278,3.9,2.3,1.6,7.4,0.36,0.7,27.5,brake,"limited to 200 mm/s, so the 5 mm bumpers stop it from full speed at 2.2 kN"
+N01,N01/X2,x,jaw-1,servo,jaw drive-1,1,122.0,mm,4.27,100,"calculated 60 N: 12 kg stopped at 5 m/s2 between two rubber faces at friction 0.5, 100 N fitted",CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2313,0.114,0.123,1.8,2.0,1.0,0.4,0.48,0.5,45.6,brake,120 mm of the stroke is for the narrow 240 mm tray
+N01,N01/X3,x,jaw1,servo,jaw drive1,1,122.0,mm,4.34,100,"calculated 60 N, as the other jaw",CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2313,0.114,0.123,1.8,2.0,1.0,0.4,0.48,0.5,45.6,brake,120 mm of the stroke is for the narrow 240 mm tray
+N01,N01/F4,feed,,servo,"transfer belt-1, transfer belt1",2,0.0,mm,0.5,24,"calculated, see forces.csv",CS-42S,flat belt 60 mm/rev,4-axis EtherCAT step drive,100,0.289,0.321,1.5,1.7,24.0,66.7,1.03,1.1,4.7,none,one motor straight on the roller of each fork belt
+N01,N01/Y5,y,fork,servo,"linear motor-1, linear motor1",2,305.0,mm,11.64,0,,CS-42,"ball screw 10 mm lead, 8 mm screw",4-axis EtherCAT step drive,1828,0.04,0.052,6.1,5.6,1.3,2.1,0.17,0.2,20.5,brake,ganged pair
+N01,N01/Z6,z,lift,servo,braked servo,1,1816.0,mm,60.0,0,"study: 60 kg. 0.275 m/s instead of 0.35, so that the 400 W motor does it: 2 s more per lift",A6-400W,belt 100 mm/rev with 15:1 worm gearbox,A6-EC drive,2475,0.823,0.879,1.5,5.1,1.6,2.5,0.65,0.2,267.1,brake,
+N02,N02/Y1,y,bolt,solenoid,Spring return push solenoid,1,8.0,mm,0.09,0,,24 V spring-return solenoid,,"24 V relay module, switched group",,,,,,,,0.8,,19,spring return,
+N03,N03/Y1,y,cups,servo,"beltGuide-1, beltGuide1",2,280.0,mm,7.97,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1752,0.039,0.049,6.4,6.1,1.4,1.5,0.16,0.2,20.0,none,ganged pair
+N03,N03/Z2,z,cups,servo,brakedZ,1,133.0,mm,1.47,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,679,0.083,0.086,4.4,5.1,3.5,0.2,0.34,0.4,18.3,brake,
+N03,N03/R3,r,cups,passive,,0,1.6,deg,0.01,0,,,,,,,,,,,,,,,,cup bellows flex during the peel
+N04,N04/X1,x,head,servo,cross guide,1,200.0,mm,1.17,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.029,10.6,8.3,1.0,0.5,0.08,0.1,16.9,none,
+N04,N04/X2,x,camX,micro,X cam box,1,8.0,mm,0.03,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+N04,N04/Y3,y,long,servo,encoded belt brake,1,418.0,mm,0.46,50,"calculated 21 N: slides 2.92 kg and passes the detent, 50 N fitted",CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,2120,0.128,0.137,1.7,1.9,1.1,0.4,0.53,0.6,46.5,brake,
+N04,N04/Y4,y,drive,passive,,0,410.0,mm,0.78,0,,,,,,,,,,,,,,,,the same belt with the tray released
+N04,N04/Y5,y,camY,micro,Y cam box,1,8.0,mm,0.45,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+N04,N04/Y6,y,tray,passive,,0,410.0,mm,0.0,0,,,,,,,,,,,,,,,,carried by the belt
+N04,N04/Z7,z,head,servo,probe slide,1,25.0,mm,1.13,0,,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,2400,0.012,0.028,17.1,8.5,1.0,0.1,0.05,0.1,14.7,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+N05,N05/X1,x,N05r5,servo,Feed servo,1,300.0,mm,0.99,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,1443,0.046,0.05,6.1,6.8,1.7,0.5,0.19,0.2,8.7,none,pinion on the rack of the feed ram
+N05,N05/X2,x,stock,servo,linear drive,1,100.0,mm,0.33,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2094,0.019,0.024,11.6,10.9,1.1,0.2,0.08,0.1,16.2,none,
+N05,N05/Y3,y,N05r0,servo,Y servo way,1,50.0,mm,2.2,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,740,0.038,0.044,9.3,9.6,3.2,0.8,0.16,0.2,14.7,brake,
+N06,N06/X1,x,jaw-1,micro,"Closing slide-1, Closing slide1",2,10.0,mm,1.97,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+N06,N06/Y2,y,boom,servo,"Y belt way-1, Y belt way1",2,570.0,mm,6.5,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,1948,0.049,0.059,4.7,4.7,1.2,2.4,0.2,0.2,23.5,none,ganged pair
+N06,N06/Z3,z,jaw-1,servo,"Lift screw-1, Lift screw1",2,129.0,mm,2.56,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2378,0.031,0.039,6.5,6.2,1.0,0.2,0.13,0.2,20.6,brake,ganged pair
+N06,N06/R4,r,turn-1,servo,"Braked rotary-1, Braked rotary1",2,180.0,deg,0.04,0.5,Nm at the driven shaft,CS-42S,2:1 S3M belt,4-axis EtherCAT step drive,65,0.263,0.343,1.7,1.6,37.1,766.7,0.94,1.2,3.0,none,
+N07,N07/X1,x,strip-1,micro,"-1strip slide, 1strip slide",2,6.0,mm,0.08,35,calculated 31 N: closes two blades over a 1:4 ramp and draws the insulation off,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,1.8,,,,0.25,,3,self-locking,
+N07,N07/Y2,y,jaw-1,servo,Y servo rail,1,641.0,mm,0.38,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.029,10.6,8.2,1.0,1.2,0.08,0.1,16.9,none,
+N07,N07/Y3,y,jaw1,micro,grip beam,1,10.0,mm,0.01,20,light grip on one wire,Actuonix L12-10-210-12-P,built-in screw,24 V output with position feedback,,,,2.7,,,,0.25,,3,self-locking,finger motion
+N07,N07/Y4,y,slide,passive,,0,250.0,mm,0.51,0,,,,,,,,,,,,,,,,half-speed stage of the same rail
+N07,N07/Z5,z,ram-1,servo,-1servo,1,43.0,mm,0.05,5000,study: 5 kN over 3 mm,CS-57S,"ball screw 5 mm lead with 5:1 gearbox, 16 mm screw",4-axis EtherCAT step drive,1200,0.982,0.982,1.4,1.7,2.0,0.1,2.5,3.0,40.0,none,"5 kN at 5 mm/s over the last 3 mm, 20 mm/s on the way"
+N07,N07/Z6,z,ram1,servo,1servo,1,43.0,mm,0.05,5000,study: 5 kN over 3 mm,CS-57S,"ball screw 5 mm lead with 5:1 gearbox, 16 mm screw",4-axis EtherCAT step drive,1200,0.982,0.982,1.4,1.7,2.0,0.1,2.5,3.0,40.0,none,"5 kN at 5 mm/s over the last 3 mm, 20 mm/s on the way"
+N07,N07/Z7,z,jaw-1,micro,"lift servo-1, lift servo1",2,37.0,mm,0.33,0,,Actuonix L12-50-50-12-I,built-in screw,24 V output with position feedback,,,,1.6,,,,0.25,,3,self-locking,
+N07,N07/Z8,z,cut,servo,shear drive,1,29.0,mm,0.01,500,"calculated 200 N for 0.5 mm2 stranded wire, 500 N fitted",CS-57,ball screw 2 mm lead,4-axis EtherCAT step drive,2005,0.197,0.299,1.9,1.5,1.2,0.0,0.52,0.8,73.7,brake,
+N07,N07/R9,r,roll-1,passive,,0,916.7,deg,0.04,0,,,,,,,,,,,,,,,,encoder rolls turned by the wire
+N07,N07/R10,r,roll1,passive,,0,916.7,deg,0.04,0,,,,,,,,,,,,,,,,encoder rolls turned by the wire
+N07,N07/R11,r,payoff,servo,payoff cartridge,1,152.8,deg,1.98,0.2,Nm at the driven shaft,CS-57S,5:1 gearbox,4-axis EtherCAT step drive,1500,0.047,0.095,11.4,6.9,1.6,8.9,0.12,0.2,9.3,none,
+N07,N07/F12,feed,,servo,"-1strip indexer, 1strip indexer",2,0.0,mm,0.5,30,"calculated, see forces.csv",CS-42S,"sprocket wheel, 40 mm lead",4-axis EtherCAT step drive,150,0.215,0.218,2.0,2.4,16.0,2.5,0.77,0.8,4.8,none,terminal strip feed
+N07,N07/F13,feed,,servo,drive base,1,0.0,mm,0.5,40,"calculated, see forces.csv",CS-57S,"rubber roll, 94.25 mm lead",4-axis EtherCAT step drive,318,0.666,0.676,2.0,2.4,7.5,4.7,1.75,1.8,30.5,none,wire feed
+N08,N08/X1,x,theta,servo,X linear motor,1,432.0,mm,0.54,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2176,0.038,0.044,5.7,5.8,1.1,0.4,0.16,0.2,21.7,none,
+N08,N08/Y2,y,draw,servo,draw servo,1,410.0,mm,2.66,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2120,0.038,0.048,5.7,5.4,1.1,1.1,0.16,0.2,21.6,none,
+N08,N08/Y3,y,theta,servo,"Y linear motor-1, Y linear motor1",2,125.0,mm,2.41,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2341,0.019,0.028,10.8,8.6,1.0,0.5,0.08,0.1,16.8,none,ganged pair
+N08,N08/Z4,z,theta,micro,Z servo,1,36.0,mm,0.12,0,,Actuonix L12-50-50-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+N08,N08/R5,r,theta,servo,theta drive,1,90.0,deg,0.0,0.005,Nm at the driven shaft,CS-20H,direct,4-axis EtherCAT step drive,42,0.005,0.005,2.9,3.5,14.4,0.0,0.17,0.2,0.1,none,
+N08,N08/F6,feed,,gear,index peel and waste cassette 7,1,0.0,mm,0.5,0,,24 V worm gearmotor,built in,"24 V relay module, switched group",,,,,,,,1.0,,24,none,one worm gearmotor winds up the cover film of all eight tapes over slipping rings; the tip itself pulls the tape on
+N09,N09/Y1,y,slide,servo,"Linear motor trackL, Linear motor trackR",2,435.0,mm,2.56,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,1738,0.047,0.054,5.3,5.6,1.4,0.6,0.2,0.2,21.8,brake,ganged pair
+N09,N09/Z2,z,gate,servo,Gate servo,1,100.0,mm,0.78,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,833,0.066,0.069,5.2,5.9,2.9,0.3,0.27,0.3,18.2,brake,
+N09,N09/Z3,z,lift,servo,"Servo wedge liftL, Servo wedge liftR",2,17.0,mm,8.21,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,344,0.143,0.156,3.0,3.3,7.0,0.4,0.59,0.6,17.4,brake,ganged pair
+N09,N09/F4,feed,,oven fan,Heater fan,1,0.0,mm,0.5,0,,230 V oven fan,direct,"24 V relay module, switched group",,,,,,,,0.2,,30,none,"mains oven fan with its impeller on a long shaft, switched by a relay"
+N10,N10/X1,x,jaw-1,micro,force gripper,1,7.0,mm,0.15,30,calculated 20 N: 1 kg nest at friction 0.5,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+N10,N10/X2,x,z-1,passive,,0,1.0,mm,0.41,0,,,,,,,,,,,,,,,,side float of the latching magnets
+N10,N10/Y3,y,z-1,servo,"servo rail-1, servo rail1",2,435.0,mm,2.12,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.037,0.044,5.7,5.8,1.1,0.5,0.16,0.2,21.7,none,ganged pair
+N10,N10/Y4,y,jaw-1,servo,servo rail0,1,435.0,mm,1.7,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.038,0.045,5.6,5.7,1.1,0.7,0.16,0.2,21.9,none,
+N10,N10/Z5,z,jaw-1,servo,nest lift,1,84.0,mm,1.26,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,764,0.076,0.081,4.6,5.2,3.1,0.2,0.32,0.3,18.6,brake,
+N10,N10/Z6,z,z-1,servo,"guided lift-1, guided lift1",2,64.0,mm,1.24,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1675,0.025,0.03,10.5,10.4,1.4,0.1,0.1,0.1,16.4,brake,ganged pair
+N10,N10/Z7,z,ram,micro,braked shoe cylinder,2,27.0,mm,1.04,60,calculated 60 N: bends the 0.4 mm sheet and peels the part,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,two actuators side by side under the crown ram
+N11,N11/X1,x,bit,servo,X servo rail,1,146.0,mm,1.52,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.029,10.5,8.3,1.0,0.6,0.08,0.1,17.0,none,
+N11,N11/Y2,y,tray,servo,"powered conveyor-1, powered conveyor1",2,290.0,mm,1.98,0,,CS-42S,belt 50 mm/rev,4-axis EtherCAT step drive,357,0.175,0.18,2.3,2.7,6.7,7.7,0.62,0.6,8.5,none,ganged pair
+N11,N11/Z3,z,bit,servo,Z servo guide,1,57.0,mm,1.31,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1581,0.031,0.039,8.6,8.3,1.5,0.2,0.13,0.2,17.4,brake,
+N11,N11/R4,r,bit,servo,torque spindle,1,6120.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,10:1 gearbox and belt,4-axis EtherCAT step drive,1600,0.136,0.138,1.8,2.2,1.5,0.0,0.49,0.5,28.8,none,
+N12,N12/Z1,z,L,hand,"LWorm, RWorm",0,80.0,mm,60.71,0,,,,,,,,,,,,,,,self-locking,hand lever through two worm gearboxes on one shaft
+N12,N12/R2,r,drive,hand,,0,3600.0,deg,0.79,0,,,,,,,,,,,,,,,,the lever itself
+N13,N13/X1,x,stop,micro,Index actuator,1,20.0,mm,0.16,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+N13,N13/Y2,y,clamp,hand,"Toggle0, Toggle1",0,44.0,mm,0.3,0,,,,,,,,,,,,,,,self-locking,"small toggle clamps, closed by hand"
+N13,N13/X3,x,pick,passive,,0,260.0,mm,2.31,0,,,,,,,,,,,,,,,,tool carried by the frame gantry
+N13,N13/Y4,y,pick,passive,,0,361.0,mm,4.75,0,,,,,,,,,,,,,,,,tool carried by the frame gantry
+N13,N13/Z5,z,pick,passive,,0,178.0,mm,4.75,0,,,,,,,,,,,,,,,,tool carried by the frame gantry
+N14,N14/X1,x,head,servo,X motor,1,240.0,mm,2.78,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.015,0.022,13.5,11.1,1.0,1.0,0.06,0.1,15.7,brake,
+N14,N14/Y2,y,head,servo,"-408 linear motor, 408 linear motor",2,510.0,mm,4.48,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,1882,0.047,0.055,5.0,5.2,1.3,1.3,0.2,0.2,22.7,brake,ganged pair
+N14,N14/Z3,z,head,servo,brake drive,1,234.0,mm,2.22,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,1274,0.101,0.107,2.9,3.3,1.9,0.8,0.42,0.4,27.9,brake,
+N15,N15/X1,x,feed,micro,locking gripper,1,16.0,mm,0.31,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,"the hooks carry the load, the actuator only slides them under the lips"
+N15,N15/Y2,y,feed,servo,belt axis,1,320.0,mm,10.07,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,1873,0.041,0.062,5.8,4.6,1.3,3.5,0.17,0.3,21.0,brake,
+N15,N15/Y3,y,plug,servo,guided cam drive,1,9.0,mm,0.37,0,,CS-42,ball screw 2 mm lead,4-axis EtherCAT step drive,1570,0.008,0.024,35.6,13.5,1.5,0.2,0.03,0.1,12.5,brake,
+N15,N15/Z4,z,feed,servo,lift drive,1,10.0,mm,6.23,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,263,0.194,0.214,2.3,2.5,9.1,0.1,0.81,0.9,17.7,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+N16,N16/X1,x,x,servo,"X drive L, X drive R",2,350.0,mm,15.69,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,1959,0.04,0.056,5.7,4.9,1.2,2.8,0.17,0.2,21.3,brake,ganged pair
+N16,N16/X2,x,wipe,servo,Wipe drive,1,275.0,mm,0.06,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,1736,0.038,0.04,6.7,7.6,1.4,0.2,0.16,0.2,19.5,none,
+N16,N16/Y3,y,fork,servo,"Y linear motor L, Y linear motor R",1,435.0,mm,2.09,0,,A6-100W,rack module 1 with 20 tooth pinion and 5:1 gearbox,A6-EC drive,1738,0.048,0.054,6.7,20.6,2.3,0.6,0.15,0.0,10.9,none,ganged pair
+N16,N16/Y4,y,head,servo,Print rail,1,145.0,mm,0.39,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2400,0.019,0.023,10.7,10.6,1.0,0.2,0.08,0.1,16.9,none,
+N16,N16/Z5,z,pins,micro,Backup jack,1,26.0,mm,0.34,20,"calculated: presses the four pins against the board. The blade force of 90 N stands on the flat end of the wedge, not on the actuator",Actuonix L12-10-210-12-P,built-in screw,24 V output with position feedback,,,,2.4,,,,0.25,,3,self-locking,"one actuator turns two shafts whose 28 mm arms stand upright at the top, so the blade force does not reach it"
+N16,N16/Z6,z,lift,servo,"Lift stage L, Lift stage R",2,27.0,mm,7.73,100,calculated 90 N: 180 mm blade at 0.5 N/mm,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,433,0.256,0.273,1.6,1.8,5.5,0.4,1.07,1.1,25.5,brake,ganged pair
+N16,N16/R7,r,turn,micro,Theta table,1,0.1,deg,5.89,27,"calculated 13 N: friction of the 9 kg table, doubled",Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,1.8,,,,0.25,,3,self-locking,pushes the table 200 mm from its centre over 2.0 degrees; the camera closes the loop and a spring takes up the play
+N16,N16/F8,feed,,vendor,Pressure servo,2,0.0,mm,0.5,0,,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,,,,,0.25,,3,self-locking,"squeegee force: two side by side give 160 N, 90 N is needed"
+N17,N17/X1,x,head,servo,Roof servo guide,1,1225.0,mm,30.08,0,,CS-42,belt 60 mm/rev with 5:1 gearbox,4-axis EtherCAT step drive,1650,0.061,0.094,4.2,3.3,1.5,14.0,0.25,0.4,13.3,brake,"limited to 330 mm/s so that a 40 mm motor does it, the 60 mm one has no room"
+N17,N17/Z2,z,outer4,gear,Outer leaf winch,1,295.0,mm,0.76,0,,24 V worm gearmotor,built in,"24 V relay module, switched group",,,,,,,,1.0,,24,self-locking,worm gear: stays where it is on power loss
+N17,N17/Z3,z,inner4,gear,Inner leaf winch,1,295.0,mm,0.76,0,,24 V worm gearmotor,built in,"24 V relay module, switched group",,,,,,,,1.0,,24,self-locking,worm gear: stays where it is on power loss
+N17,N17/Z4,z,head,micro,Guided lift,2,14.0,mm,11.78,0,,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.3,,,,0.25,,3,self-locking,"two actuators, the head hangs on moving rollers in two toothed belts, 2 to 1. Two 8 mm pins in bronze bushes guide it"
+N17,N17/F5,feed,,servo,"Powered belt -86, Powered belt 30",2,0.0,mm,0.5,48,"calculated, see forces.csv",CS-42S,belt 60 mm/rev,4-axis EtherCAT step drive,150,0.289,0.321,1.5,1.6,16.0,66.7,1.03,1.1,6.6,none,ganged pair
+N18,N18/X1,x,cart,servo,"Motor guide-1, Motor guide1",1,970.0,mm,12.63,0,,CS-42,belt 60 mm/rev with 5:1 gearbox,4-axis EtherCAT step drive,1900,0.051,0.067,3.9,3.6,1.3,6.0,0.21,0.3,16.2,brake,ganged pair
+N18,N18/Z2,z,inner,servo,Lift drive inner,1,250.0,mm,4.69,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2110,0.07,0.088,3.1,3.0,1.1,1.2,0.29,0.4,25.0,brake,
+N18,N18/Z3,z,outer,servo,Lift drive outer,1,250.0,mm,4.69,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2110,0.07,0.088,3.1,3.0,1.1,1.2,0.29,0.4,25.0,brake,
+N18,N18/Z4,z,down,servo,"Cross wedge-1, Cross wedge1",2,24.0,mm,6.46,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1026,0.047,0.056,6.7,6.8,2.3,0.3,0.2,0.2,17.3,brake,ganged pair
+N18,N18/Z5,z,up,servo,"Origin wedge-1, Origin wedge1",2,24.0,mm,5.98,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1026,0.047,0.056,6.7,6.8,2.3,0.3,0.2,0.2,17.3,brake,ganged pair
+N18,N18/F6,feed,,servo,"Powered track0-1, Powered track01, Powered track1-1, Powered track11, Powered track2-1, Powered track21",6,0.0,mm,0.5,24,"calculated, see forces.csv",CS-42S,belt 60 mm/rev,4-axis EtherCAT step drive,150,0.289,0.321,1.5,1.6,16.0,66.7,1.03,1.1,6.6,none,"roller tracks, one motor a zone"
+N18,N18/F7,feed,,servo,"Receiver belt-1, Receiver belt1, Pickup belt-1, Pickup belt1",4,0.0,mm,0.5,24,"calculated, see forces.csv",CS-42S,belt 60 mm/rev,4-axis EtherCAT step drive,150,0.289,0.321,1.5,1.6,16.0,66.7,1.03,1.1,6.6,none,transfer belts
+N19,N19/X1,x,camkey,passive,,0,12.0,mm,0.0,0,,,,,,,,,,,,,,,,"stroke removed, the key now enters an open slot from above"
+N19,N19/Y2,y,down,servo,"Servo rail-355, Servo rail315",2,243.0,mm,16.14,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.037,9.9,6.5,1.0,2.8,0.08,0.2,17.3,brake,ganged pair
+N19,N19/Z3,z,seal,servo,Cascade 1 0,1,105.0,mm,0.17,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2146,0.02,0.027,10.6,9.6,1.1,0.1,0.08,0.1,16.7,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+N19,N19/Z4,z,down,servo,Cascade 0 0,1,84.0,mm,4.08,0,,CS-42,ball screw 2 mm lead,4-axis EtherCAT step drive,2400,0.023,0.041,8.8,5.9,1.0,0.4,0.09,0.2,18.1,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+N19,N19/R5,r,camkey,servo,cam brake servo,1,90.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,20:1 gearbox and belt,4-axis EtherCAT step drive,835,0.07,0.073,4.6,5.2,2.9,0.0,0.25,0.3,7.7,none,
+N19,N19/R6,r,outerkey,servo,outer brake servo,1,90.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,20:1 gearbox,4-axis EtherCAT step drive,835,0.067,0.079,4.8,4.8,2.9,2.6,0.24,0.3,7.3,none,
+N19,N19/R7,r,innerkey,servo,inner brake servo,1,90.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,20:1 gearbox,4-axis EtherCAT step drive,835,0.067,0.089,4.8,4.3,2.9,5.2,0.24,0.3,7.3,none,
+N19,N19/F8,feed,,vendor,Peel and print cassette,1,0.0,mm,0.5,0,,inside the purchased unit,,24 V and data,,,,,,,,0.5,,12,none,label printer and peel
+N20,N20/X1,x,belt-1,servo,"Covered drag belt-1, Covered drag belt1",2,20.0,mm,0.02,0,,CS-42S,belt 60 mm/rev,4-axis EtherCAT step drive,78,0.208,0.208,2.2,2.6,30.8,0.1,0.74,0.7,2.6,none,ganged pair
+N20,N20/Y2,y,travel,servo,"Belt way-1, Belt way1",2,260.0,mm,0.12,0,,CS-42,belt 60 mm/rev,4-axis EtherCAT step drive,281,0.212,0.213,2.1,2.5,8.5,0.7,0.88,0.9,8.5,none,ganged pair
+N20,N20/Z3,z,blade,micro,"Lift slide-1, Lift slide1",2,12.0,mm,0.1,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+S-Dry-exchange,S-Dry-exchange/X1,x,entry,servo,entry slide,1,170.0,mm,0.57,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.017,0.023,11.6,10.4,1.0,0.3,0.07,0.1,16.4,brake,force or stroke too large for a small actuator
+S-Dry-exchange,S-Dry-exchange/X2,x,exit,servo,exit slide,1,170.0,mm,0.57,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.017,0.023,11.6,10.4,1.0,0.3,0.07,0.1,16.4,brake,force or stroke too large for a small actuator
+S-Dry-exchange,S-Dry-exchange/Y3,y,drive,servo,Brake linear motor Y,1,400.0,mm,2.47,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2094,0.038,0.047,5.7,5.6,1.1,1.0,0.16,0.2,21.5,brake,
+S-Reference-witness,S-Reference-witness/X1,x,index,servo,Linear motor track,1,60.0,mm,3.36,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1622,0.019,0.029,13.6,10.9,1.5,1.2,0.08,0.1,15.1,,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+S-Service-cassette,S-Service-cassette/Y1,y,lift,servo,DrivePinion,1,435.0,mm,7.72,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.04,0.058,5.3,4.4,1.1,2.8,0.17,0.2,22.5,none,
+S-Service-cassette,S-Service-cassette/Y2,y,plug,servo,PlugDrive,1,26.0,mm,0.71,0,,CS-42,ball screw 2 mm lead,4-axis EtherCAT step drive,2400,0.007,0.015,28.3,15.6,1.0,0.3,0.03,0.1,13.2,brake,
+S-Service-cassette,S-Service-cassette/Z3,z,lift,servo,BrakeLift,1,32.0,mm,3.1,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,592,0.097,0.103,3.9,4.4,4.1,0.3,0.4,0.4,18.5,brake,
+S-Utility-witness,S-Utility-witness/Y1,y,slide,servo,Encoder belt axis,1,80.0,mm,1.24,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1873,0.019,0.025,12.6,11.5,1.3,0.5,0.08,0.1,15.6,brake,

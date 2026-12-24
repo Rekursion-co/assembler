@@ -1,0 +1,58 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,nut of X servo way-1,Table,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x19 mm. Leave it overnight"
+2,glue on the bench,J177,Captive pan,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 20x107 mm. Leave it overnight"
+3,glue on the bench,J179,Captive pan,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 20x107 mm. Leave it overnight"
+4,glue on the bench,nut of Braked servo Z,Ram,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x17 mm. Leave it overnight"
+5,glue on the bench,J175,Table,,,,,"glue under the screws of the list, which press the joint together while it cures. Face 11x18 mm. Leave it overnight"
+6,screw on,Table,carriage of X servo way1,4 x M3x12,1.0,from above,"(890.0, 2266.5, 530.0) (890.0, 2281.5, 530.0) (900.0, 2266.5, 530.0) (900.0, 2281.5, 530.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of H-Mill-drill/X1"
+7,screw on,J172,carriage of Clamp drive,"2 x M3x12, 2 x M3x10",1.0,from the back (towards -y),"(1114.0, 2233.0, 562.5) (1114.0, 2233.0, 577.5) (1130.0, 2233.0, 562.5) (1130.0, 2233.0, 577.5)",threads of the bought part
+8,screw on,J178,fixed block of Y servo way-1,2 x M5x16,4.8,from below,"(769.5, 2338.5, 530.0) (788.5, 2328.5, 530.0)",
+9,screw on,J180,carriage of Braked servo Z,8 x M3x10,1.0,from the front (towards +y),"(976.5, 2420.0, 654.5) (976.5, 2420.0, 704.5) (991.5, 2420.0, 654.5) (991.5, 2420.0, 704.5) (976.5, 2420.0, 664.5) (976.5, 2420.0, 714.5) (991.5, 2420.0, 664.5) (991.5, 2420.0, 714.5)",threads of the bought part
+10,screw on,J182,fixed block of Braked servo Z,2 x M5x12,4.8,from the back (towards -y),"(955.5, 2423.0, 672.0) (959.5, 2423.0, 661.0)",
+11,screws of the machine parts,Bed,Captive pan,,,,,see joints.csv and screws.csv
+12,screw on,Table,carriage of X servo way-1,4 x M3x12,1.0,from above,"(995.0, 2162.5, 530.0) (995.0, 2177.5, 530.0) (1005.0, 2162.5, 530.0) (1005.0, 2177.5, 530.0)",threads of the bought part
+13,screw on,rail of X servo way-1,Saddle with J165,4 x M5x16,4.8,from above,"(944.05, 2164.5, 510.0) (1055.05, 2175.5, 510.0) (944.05, 2175.5, 510.0) (1055.05, 2164.5, 510.0)",
+14,screw on,J166,fixed block of X servo way-1,4 x M4x16,2.4,from below,"(1181.0, 2134.5, 518.0) (1192.0, 2151.5, 518.0) (1181.0, 2151.5, 518.0) (1192.0, 2134.5, 518.0)",
+15,screw on,J166,Saddle,"1 x M4x12, 1 x M4x16",2.4,from the front (towards +y),"(1163.0, 2156.0, 502.0) (1172.0, 2156.0, 506.0)",
+16,screw on,J167,free block of X servo way-1,2 x M4x16,2.4,from below,"(1059.0, 2134.5, 518.0) (1061.0, 2151.5, 518.0)",
+17,screw on,J167,Saddle,2 x M4x12,2.4,from the front (towards +y),"(1040.0, 2156.0, 502.0) (1080.0, 2156.0, 506.0)",
+18,screw on,J168,nut of X servo way1,2 x M4x16,2.4,from below,"(921.0, 2330.0, 558.0) (929.0, 2345.0, 558.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Mill-drill/X1"
+19,screw on,J168,Table,4 x M4x12,2.4,from the back (towards -y),"(905.0, 2324.0, 534.0) (945.0, 2324.0, 546.0) (905.0, 2324.0, 546.0) (945.0, 2324.0, 534.0)",
+20,screw on,rail of X servo way1,Saddle with J169,4 x M5x16,4.8,from above,"(839.05, 2268.5, 510.0) (950.05, 2279.5, 510.0) (839.05, 2279.5, 510.0) (950.05, 2268.5, 510.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Mill-drill/X1"
+21,screw on,J170,fixed block of X servo way1,2 x M4x16,2.4,from below,"(988.0, 2338.5, 558.0) (996.0, 2344.5, 558.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Mill-drill/X1"
+22,screw on,J170,Saddle,2 x M4x12,2.4,from the back (towards -y),"(971.0, 2324.0, 502.0) (1011.0, 2324.0, 506.0)",
+23,screw on,J171,free block of X servo way1,"1 x M5x20, 1 x M5x16 with washers 1 mm",4.8,from the back (towards -y),"(863.5, 2353.0, 562.5) (864.5, 2353.0, 582.5)","finger tight only: torque comes with ""tighten the second rail"" of H-Mill-drill/X1"
+24,fix the first rail,X servo way1,X servo way-1,,,,,pair H-Mill-drill/X1: only X servo way-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+25,run the travel,X servo way1,X servo way-1,,,,,"pair H-Mill-drill/X1: drives without power, a lift held from below. X servo way1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. X servo way1 finds its own place"
+26,tighten the second rail,X servo way1,X servo way-1,,,,,"pair H-Mill-drill/X1: stop the driven part at each screw place of X servo way1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+27,shim,X servo way1,X servo way-1,,,,,"pair H-Mill-drill/X1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under X servo way1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of X servo way-1"
+28,glue,X servo way1,X servo way-1,,,,,"pair H-Mill-drill/X1: last of all: a bead of toughened epoxy along the edges of X servo way1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+29,screw on,J171,Saddle,2 x M4x12,2.4,from the back (towards -y),"(844.0, 2324.0, 503.5) (884.0, 2324.0, 505.5)",
+30,screw on,Spring clamp,J172,2 x M5x16,4.8,from below,"(1104.5, 2237.5, 560.0) (1107.5, 2266.5, 560.0)",
+31,screw on,J173,nut of Clamp drive,"1 x M5x16 with washers 1 mm, 1 x M5x16",4.8,from above,"(1113.5, 2178.0, 588.0) (1120.5, 2197.0, 588.0)",
+32,screw on,J173,J172,2 x M5x20,4.8,from above,"(1106.5, 2237.5, 586.0) (1121.5, 2241.5, 586.0)",
+33,screw on,rail of Clamp drive,J174,4 x M5x12,4.8,from the back (towards -y),"(1117.5, 2215.0, 564.5) (1148.5, 2215.0, 575.5) (1117.5, 2215.0, 575.5) (1148.5, 2215.0, 564.5)",
+34,screw on,Table,J174,2 x M5x20,4.8,from below,"(1128.5, 2200.5, 550.0) (1128.5, 2218.5, 550.0)",
+35,screw on,J175,fixed block of Clamp drive,"1 x M5x20, 1 x M5x12",4.8,from the front (towards +y),"(1138.5, 2173.5, 564.5) (1149.5, 2173.5, 583.5)",
+36,screw on,J175,Table,2 x M3x12,1.0,from above,"(1124.9, 2158.9, 550.0) (1129.9, 2169.9, 550.0)",
+37,screw on,Saddle,carriage of Y servo way-1,4 x M3x12,1.0,from above,"(869.5, 2235.0, 498.0) (884.5, 2235.0, 498.0) (869.5, 2245.0, 498.0) (884.5, 2245.0, 498.0)",threads of the bought part
+38,screw on,J176,nut of Y servo way-1,"1 x M5x16, 1 x M5x16 with washers 1 mm",4.8,from the right (towards -x),"(793.0, 2276.5, 534.5) (793.0, 2283.5, 553.5)",
+39,screw on,J176,Saddle,"2 x M5x16, 1 x M5x20",4.8,from above,"(826.5, 2260.5, 510.0) (826.5, 2299.5, 510.0) (806.5, 2288.5, 510.0)",
+40,screw on,rail of Y servo way-1,J177,4 x M4x12,2.4,from above,"(871.0, 2190.55, 480.0) (883.0, 2288.55, 480.0) (871.0, 2288.55, 480.0) (883.0, 2190.55, 480.0)",
+41,screw on,Pan lip-1,J178,"1 x M4x8, 1 x M4x10",2.4,from the left (towards +x),"(759.0, 2310.0, 490.0) (759.0, 2322.0, 498.0)",
+42,screw on,Saddle,carriage of Y servo way1,4 x M3x12,1.0,from above,"(1097.5, 2185.0, 498.0) (1112.5, 2185.0, 498.0) (1097.5, 2195.0, 498.0) (1112.5, 2195.0, 498.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of H-Mill-drill/Y3"
+43,screw on,rail of Y servo way1,J179,4 x M4x12,2.4,from above,"(1099.0, 2140.55, 480.0) (1111.0, 2238.55, 480.0) (1099.0, 2238.55, 480.0) (1111.0, 2140.55, 480.0)","finger tight only: torque comes with ""tighten the second rail"" of H-Mill-drill/Y3"
+44,fix the first rail,Y servo way1,Y servo way-1,,,,,pair H-Mill-drill/Y3: only Y servo way-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+45,run the travel,Y servo way1,Y servo way-1,,,,,"pair H-Mill-drill/Y3: drives without power, a lift held from below. Y servo way1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Y servo way1 finds its own place"
+46,tighten the second rail,Y servo way1,Y servo way-1,,,,,"pair H-Mill-drill/Y3: stop the driven part at each screw place of Y servo way1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+47,shim,Y servo way1,Y servo way-1,,,,,"pair H-Mill-drill/Y3: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Y servo way1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Y servo way-1"
+48,glue,Y servo way1,Y servo way-1,,,,,"pair H-Mill-drill/Y3: last of all: a bead of toughened epoxy along the edges of Y servo way1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+49,screw on,J180,Ram foot,4 x M5x16,4.8,from the back (towards -y),"(969.5, 2412.0, 741.5) (1015.5, 2412.0, 704.5) (1015.5, 2412.0, 741.5) (999.5, 2412.0, 704.5)",
+50,screw on,rail of Braked servo Z,Column face with J181,4 x M5x16,4.8,from the front (towards +y),"(978.5, 2440.0, 610.55) (989.5, 2440.0, 722.55) (978.5, 2440.0, 722.55) (989.5, 2440.0, 610.55)",
+51,screw on,J182,Column web-1,2 x M5x12,4.8,from the left (towards +x),"(950.0, 2460.5, 661.0) (950.0, 2460.5, 690.0)",
+52,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+53,screws of the machine parts,Column web-1,Column face,,,,,see joints.csv and screws.csv
+54,screws of the machine parts,Column web1,Column face,,,,,see joints.csv and screws.csv
+55,screws of the machine parts,Table,Datum,,,,,see joints.csv and screws.csv
+56,screws of the machine parts,Table,Rear key,,,,,see joints.csv and screws.csv
+57,screws of the machine parts,Ram,Mist free air jet,,,,,see joints.csv and screws.csv

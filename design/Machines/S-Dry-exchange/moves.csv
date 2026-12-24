@@ -1,0 +1,49 @@
+sequence,step,axis,start,target,seconds
+nominal,3,S-Dry-exchange/X1,0.0,170.0,1.594
+nominal,4,S-Dry-exchange/Y3,0.0,200.0,1.52
+nominal,5,S-Dry-exchange/X1,170.0,0.0,1.594
+nominal,7,S-Dry-exchange/X2,0.0,170.0,1.594
+nominal,8,S-Dry-exchange/Y3,200.0,300.0,1.075
+nominal,9,S-Dry-exchange/Y3,300.0,400.0,1.075
+nominal,10,S-Dry-exchange/X2,170.0,0.0,1.594
+nominal (way back),11,S-Dry-exchange/Y3,400.0,0.0,2.149
+hot,3,S-Dry-exchange/X1,0.0,170.0,1.594
+hot,4,S-Dry-exchange/Y3,0.0,200.0,1.52
+hot,5,S-Dry-exchange/X1,170.0,0.0,1.594
+hot (way back),6,S-Dry-exchange/Y3,200.0,0.0,1.52
+broken,3,S-Dry-exchange/X1,0.0,170.0,1.594
+broken,4,S-Dry-exchange/Y3,0.0,200.0,1.52
+broken,5,S-Dry-exchange/X1,170.0,0.0,1.594
+broken (way back),6,S-Dry-exchange/Y3,200.0,0.0,1.52
+carryover,3,S-Dry-exchange/X1,0.0,170.0,1.594
+carryover,4,S-Dry-exchange/Y3,0.0,200.0,1.52
+carryover,5,S-Dry-exchange/X1,170.0,0.0,1.594
+carryover (way back),6,S-Dry-exchange/Y3,200.0,0.0,1.52
+power,3,S-Dry-exchange/X1,0.0,170.0,1.594
+power,4,S-Dry-exchange/Y3,0.0,200.0,1.52
+power,5,S-Dry-exchange/X1,170.0,0.0,1.594
+power,7,S-Dry-exchange/X2,0.0,170.0,1.594
+power,8,S-Dry-exchange/Y3,200.0,300.0,1.075
+power (way back),9,S-Dry-exchange/Y3,300.0,200.0,1.075
+power (way back),10,S-Dry-exchange/X2,170.0,0.0,1.594
+power (way back),11,S-Dry-exchange/X1,0.0,170.0,1.594
+power (way back),12,S-Dry-exchange/Y3,200.0,0.0,1.52
+power (way back),13,S-Dry-exchange/X1,170.0,0.0,1.594
+duplicate,3,S-Dry-exchange/X1,0.0,170.0,1.594
+duplicate,4,S-Dry-exchange/Y3,0.0,200.0,1.52
+duplicate,5,S-Dry-exchange/X1,170.0,0.0,1.594
+duplicate,7,S-Dry-exchange/X2,0.0,170.0,1.594
+duplicate,8,S-Dry-exchange/Y3,200.0,300.0,1.075
+duplicate,9,S-Dry-exchange/Y3,300.0,400.0,1.075
+duplicate,10,S-Dry-exchange/X2,170.0,0.0,1.594
+duplicate (way back),11,S-Dry-exchange/Y3,400.0,0.0,2.149
+stuck,3,S-Dry-exchange/X1,0.0,170.0,1.594
+stuck (way back),4,S-Dry-exchange/X1,170.0,0.0,1.594
+mismatch,3,S-Dry-exchange/X1,0.0,170.0,1.594
+mismatch,4,S-Dry-exchange/Y3,0.0,200.0,1.52
+mismatch,5,S-Dry-exchange/X1,170.0,0.0,1.594
+mismatch,7,S-Dry-exchange/X2,0.0,170.0,1.594
+mismatch,8,S-Dry-exchange/Y3,200.0,300.0,1.075
+mismatch,9,S-Dry-exchange/Y3,300.0,400.0,1.075
+mismatch (way back),10,S-Dry-exchange/Y3,400.0,0.0,2.149
+mismatch (way back),10,S-Dry-exchange/X2,170.0,0.0,1.594

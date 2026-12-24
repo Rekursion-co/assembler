@@ -1,0 +1,26 @@
+step,fit,units,members,route,path,joints,minutes
+0,023 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,025 Land 20 F240 X motor rail,1,B003,"[[2, 1, 0]]",-z,E-Linear-B001-B003:screw 4xM4x20 2.8 Nm,2.4
+2,024 Land 20 F240 X motor rail,1,B002,"[[2, 1, 0]]",-z,E-Linear-B001-B002:screw 4xM4x20 2.8 Nm,2.4
+3,002 F240 X motor rail,1,20,"[[2, 1, 0]]",-z,E-Linear-B002-20:screw 2xM4x10 2.8 Nm; E-Linear-B003-20:screw 2xM4x10 2.8 Nm,2.4
+4,003 keyed sled,1,21,"[[2, 1, 0]]",-z,E-Linear-E003:screw 2xM4x12 2.8 Nm,1.7
+5,004 back iron,1,22,"[[2, 1, 0]]",-z,E-Linear-E004:screw 2xM4x12 2.8 Nm,1.7
+6,005 N42,1,23,"[[2, 1, 0]]",-z,E-Linear-E005:screw 1xM4x8 2.8 Nm,1.4
+7,007 comb1,1,28,"[[2, 1, 0]]",-z,E-Linear-L23-28:screw 1xM2.5x5 0.7 Nm; E-Linear-L22-28:bond,5.5
+8,006 comb0,1,26,"[[2, 1, 0]]",-z,E-Linear-L23-26:screw 1xM2.5x5 0.7 Nm; E-Linear-L22-26:bond,5.5
+9,010 return1,1,27,"[[2, 1, 0]]",-z,E-Linear-E008:screw 2xM3x12 1.2 Nm; E-Linear-E010:screw 2xM2.5x10 0.7 Nm,2.8
+10,009 return0,1,25,"[[2, 1, 0]]",-z,E-Linear-E007:screw 2xM3x12 1.2 Nm; E-Linear-E009:screw 2xM2.5x10 0.7 Nm,2.8
+11,008 pole,1,24,"[[2, 1, 0]]",-z,E-Linear-E006:screw 1xM4x12 2.8 Nm,1.4
+12,001 mast,1,1 2,"[[2, 1, 0]]",-z,E-Linear-B001-1:screw 20xM5x12 5.5 Nm,10.0
+13,018 Y shoe,1,3 4,"[[2, 1, 0]]",-z,E-Linear-E011:screw 6xM5x16 5.5 Nm,11.1
+14,022 reach,1,5,"[[2, 1, 0]]",-z,E-Linear-E013:screw 6xM4x16 2.8 Nm,3.1
+15,021 inspection arm,1,17,"[[2, 1, 0]]",-z,E-Linear-E016:screw 2xM4x20 2.8 Nm,1.7
+16,019 optical gap and Hall head,1,18,"[[1, -1, 0]]",+y,E-Linear-E017:screw 2xM4x16 2.8 Nm,1.7
+17,011 probe foot,1,19,"[[1, -1, 0]]",+y,E-Linear-E018:screw 1xM4x16 2.8 Nm,1.4
+18,020 offset bracket,1,6,"[[2, 1, 0]]",-z,E-Linear-E014:screw 2xM4x20 2.8 Nm,1.7
+19,017 braked Z slide,1,8 7,"[[1, -1, 0]]",+y,E-Linear-E015:screw 2xM4x16 2.8 Nm,9.7
+20,016 crossarm,1,9,"[[1, -1, 0]]",+y,E-Linear-E020:screw 2xM4x10 2.8 Nm,1.7
+21,015 force bridge,1,10,"[[1, -1, 0]]",+y,E-Linear-E021:screw 1xM4x10 2.8 Nm,1.4
+22,014 pinned dummy,1,11,"[[1, -1, 0]]",+y,E-Linear-E022:screw 1xM4x16 2.8 Nm,1.4
+23,013 insulating shoe,1,12,"[[1, -1, 0]]",+y,E-Linear-E023:screw 2xM4x8 2.8 Nm,1.7
+24,012 end turn-218.5,1,13 14 15 16,"[[1, -1, 0]]",+y,E-Linear-E025:bond; E-Linear-E027:bond,9

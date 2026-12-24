@@ -1,0 +1,24 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+001,rail shoe-1-1,mechanical,no wiring,84x48x34.5,504.4,HGH25CA,HIWIN,,beside the item,
+002,rail shoe1-1,mechanical,no wiring,84x48x34.5,512.3,HGH25CA,HIWIN,,beside the item,
+003,rail shoe-11,mechanical,no wiring,84x48x34.5,473.7,HGH25CA,HIWIN,,beside the item,
+004,rail shoe11,mechanical,no wiring,84x48x34.5,496.3,HGH25CA,HIWIN,,beside the item,
+006,belt column-1,mechanical,no wiring,36x36x2519,35.0,HTD5M-25 x5.1,Ooznest,,size not published on the page read,"Metres of belt, one closed loop"
+008,belt column1,mechanical,no wiring,36x36x2519,35.0,HTD5M-25 x5.1,Ooznest,,size not published on the page read,"Metres of belt, one closed loop"
+009,braked servo,axis N01/Z6,"A6-400W, belt 100 mm/rev with 15:1 worm gearbox",60x105x60,110.0,A6-400W,StepperOnline,,,
+010,travel servo,axis N01/X1,"CS-57, rack module 2 with 25 tooth pinion and 20:1 gearbox",82x82x414,113.2,"57 mm closed-loop step motor 2 Nm, 1000 lines, 8 mm shaft",Leadshine or StepperOnline,,,
+012,linear motor-1,axis N01/Y5,"CS-42, ball screw 10 mm lead, 8 mm screw",48x820x40,1329.3,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+013,linear motor1,axis N01/Y5,"CS-42, ball screw 10 mm lead, 8 mm screw",48x820x40,167.9,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+014,fork drive,mechanical,no wiring,84x160x52,110.0,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+015,jaw drive-1,axis N01/X2,"CS-42, ball screw 5 mm lead, 8 mm screw",175x20x20,526.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+016,jaw drive1,axis N01/X3,"CS-42, ball screw 5 mm lead, 8 mm screw",175x20x20,86.7,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+043,Floor rail 1,loose tool or test piece,no wiring,1210x23x5.5,110.0,HGR-25-R1260-C,HIWIN,,inside the space,Cut to 1210 mm. The size given is the part that shows below the carriages
+044,Floor rail 2,loose tool or test piece,no wiring,1210x23x5.5,110.0,HGR-25-R1260-C,HIWIN,,inside the space,Cut to 1210 mm. The size given is the part that shows below the carriages
+047,Travel rack,loose tool or test piece,no wiring,1005x25x20,110.0,SRFD2-1000HJ,KHK,,inside the space,
+051,Lift worm gearbox,mechanical,no wiring,78x123x121.5,110.0,NMRV040-15-B14,StepperOnline,,inside the space,Feet up under the gearbox pad
+053,Second lift brake,brake,"spring-applied brake on the safe 24 V group, with release switch",50x102x102,110.0,RS 194-6347,Matrix,,inside the space,Sits on the second end of the gearbox shaft and holds the load alone when power is off
+059,Mast rail-1,mechanical,no wiring,28x34x2100,110.0,HGR15 rail 2100 mm,"any, HIWIN size",,inside the space,
+067,Mast rail1,mechanical,no wiring,28x34x2100,110.0,HGR15 rail 2100 mm,"any, HIWIN size",,inside the space,
+070,Jaw rail-1,mechanical,no wiring,172x27x13,35.0,MGN-R12-R300-HM,HIWIN,,inside the space,Cut to 172 mm
+073,Jaw rail1,mechanical,no wiring,172x27x13,35.0,MGN-R12-R300-HM,HIWIN,,inside the space,Cut to 172 mm
+088,Part eye,switch,"sensor or switch, 24 V PNP, three wires",12x36x20,10.0,EX-14A-PN,Panasonic,,"beside the item, looks from 12 mm","Sees the edge of the deck from 12 mm. Two M2 screws, 0.2 Nm at most. Looks at deck; slotted holes give 8 mm of adjustment"

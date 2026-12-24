@@ -1,0 +1,29 @@
+sequence,step,axis,start,target,seconds
+nominal,3,H-Finger-jig/X1,0.0,-5.0,0.24
+nominal,4,H-Finger-jig/X1,-5.0,0.0,0.24
+nominal,5,H-Finger-jig/X2,0.0,5.0,0.24
+nominal,6,H-Finger-jig/X2,5.0,0.0,0.24
+nominal,9,H-Finger-jig/Y4,0.0,-0.06,0.026
+nominal,10,H-Finger-jig/Y4,-0.06,0.0,0.026
+latch,3,H-Finger-jig/X1,0.0,-5.0,0.24
+latch,4,H-Finger-jig/X1,-5.0,-4.0,0.107
+latch (way back),5,H-Finger-jig/X1,-4.0,0.0,0.215
+power,3,H-Finger-jig/X1,0.0,-5.0,0.24
+power (way back),4,H-Finger-jig/X1,-5.0,0.0,0.24
+slip,3,H-Finger-jig/X1,0.0,-5.0,0.24
+slip,4,H-Finger-jig/X1,-5.0,0.0,0.24
+slip,5,H-Finger-jig/X2,0.0,5.0,0.24
+slip,6,H-Finger-jig/X2,5.0,0.0,0.24
+slip,9,H-Finger-jig/Y4,0.0,-0.9,0.102
+slip (way back),10,H-Finger-jig/Y4,-0.9,0.0,0.102
+return,3,H-Finger-jig/X1,0.0,-5.0,0.24
+return,4,H-Finger-jig/X1,-5.0,-4.0,0.107
+return (way back),5,H-Finger-jig/X1,-4.0,0.0,0.215
+second,3,H-Finger-jig/X1,0.0,-5.0,0.24
+second,4,H-Finger-jig/X1,-5.0,0.0,0.24
+second,5,H-Finger-jig/X2,0.0,5.0,0.24
+second,6,H-Finger-jig/X2,5.0,0.0,0.24
+second,9,H-Finger-jig/Y4,0.0,-0.06,0.026
+second,10,H-Finger-jig/Y4,-0.06,0.0,0.026
+signal,3,H-Finger-jig/X1,0.0,-5.0,0.24
+signal,4,H-Finger-jig/X1,-5.0,0.0,0.24

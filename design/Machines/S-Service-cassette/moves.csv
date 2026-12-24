@@ -1,0 +1,73 @@
+sequence,step,axis,start,target,seconds
+nominal,3,S-Service-cassette/Y2,0.0,26.0,0.609
+nominal,5,S-Service-cassette/Z3,0.0,32.0,0.608
+nominal,6,S-Service-cassette/Y1,0.0,-435.0,2.241
+nominal,7,S-Service-cassette/Z3,32.0,0.0,0.608
+nominal,10,S-Service-cassette/Z3,0.0,32.0,0.608
+nominal,11,S-Service-cassette/Y1,-435.0,0.0,2.241
+nominal,14,S-Service-cassette/Y1,0.0,-435.0,2.241
+nominal,15,S-Service-cassette/Z3,32.0,0.0,0.608
+nominal,16,S-Service-cassette/Z3,0.0,32.0,0.608
+nominal,17,S-Service-cassette/Y1,-435.0,0.0,2.241
+nominal,18,S-Service-cassette/Z3,32.0,0.0,0.608
+nominal,19,S-Service-cassette/Y2,26.0,0.0,0.609
+parent,3,S-Service-cassette/Y2,0.0,26.0,0.609
+parent,5,S-Service-cassette/Z3,0.0,32.0,0.608
+parent,6,S-Service-cassette/Y1,0.0,-435.0,2.241
+parent,7,S-Service-cassette/Z3,32.0,0.0,0.608
+parent (way back),8,S-Service-cassette/Z3,0.0,32.0,0.608
+parent (way back),9,S-Service-cassette/Y1,-435.0,0.0,2.241
+parent (way back),10,S-Service-cassette/Z3,32.0,0.0,0.608
+parent (way back),11,S-Service-cassette/Y2,26.0,0.0,0.609
+jam,3,S-Service-cassette/Y2,0.0,26.0,0.609
+jam (way back),4,S-Service-cassette/Y2,26.0,0.0,0.609
+power,3,S-Service-cassette/Y2,0.0,26.0,0.609
+power,5,S-Service-cassette/Z3,0.0,32.0,0.608
+power,6,S-Service-cassette/Y1,0.0,-435.0,2.241
+power,7,S-Service-cassette/Z3,32.0,0.0,0.608
+power (way back),8,S-Service-cassette/Z3,0.0,32.0,0.608
+power (way back),9,S-Service-cassette/Y1,-435.0,0.0,2.241
+power (way back),10,S-Service-cassette/Z3,32.0,0.0,0.608
+power (way back),11,S-Service-cassette/Y2,26.0,0.0,0.609
+pulse_loss,3,S-Service-cassette/Y2,0.0,26.0,0.609
+pulse_loss,5,S-Service-cassette/Z3,0.0,32.0,0.608
+pulse_loss,6,S-Service-cassette/Y1,0.0,-435.0,2.241
+pulse_loss,7,S-Service-cassette/Z3,32.0,0.0,0.608
+pulse_loss (way back),8,S-Service-cassette/Z3,0.0,32.0,0.608
+pulse_loss (way back),9,S-Service-cassette/Y1,-435.0,0.0,2.241
+pulse_loss (way back),10,S-Service-cassette/Z3,32.0,0.0,0.608
+pulse_loss (way back),11,S-Service-cassette/Y2,26.0,0.0,0.609
+seat,3,S-Service-cassette/Y2,0.0,26.0,0.609
+seat,5,S-Service-cassette/Z3,0.0,32.0,0.608
+seat,6,S-Service-cassette/Y1,0.0,-435.0,2.241
+seat,7,S-Service-cassette/Z3,32.0,0.0,0.608
+seat (way back),8,S-Service-cassette/Z3,0.0,32.0,0.608
+seat (way back),9,S-Service-cassette/Y1,-435.0,0.0,2.241
+seat (way back),10,S-Service-cassette/Z3,32.0,0.0,0.608
+seat (way back),11,S-Service-cassette/Y2,26.0,0.0,0.609
+reference,3,S-Service-cassette/Y2,0.0,26.0,0.609
+reference,5,S-Service-cassette/Z3,0.0,32.0,0.608
+reference,6,S-Service-cassette/Y1,0.0,-435.0,2.241
+reference,7,S-Service-cassette/Z3,32.0,0.0,0.608
+reference,10,S-Service-cassette/Z3,0.0,32.0,0.608
+reference,11,S-Service-cassette/Y1,-435.0,0.0,2.241
+reference,14,S-Service-cassette/Y1,0.0,-435.0,2.241
+reference,15,S-Service-cassette/Z3,32.0,0.0,0.608
+reference,16,S-Service-cassette/Z3,0.0,32.0,0.608
+reference,17,S-Service-cassette/Y1,-435.0,0.0,2.241
+reference,18,S-Service-cassette/Z3,32.0,0.0,0.608
+reference,19,S-Service-cassette/Y2,26.0,0.0,0.609
+reference (way back),20,S-Service-cassette/Y2,0.0,26.0,0.609
+reference (way back),21,S-Service-cassette/Z3,0.0,32.0,0.608
+reference (way back),22,S-Service-cassette/Y1,0.0,-435.0,2.241
+reference (way back),23,S-Service-cassette/Z3,32.0,0.0,0.608
+reference (way back),24,S-Service-cassette/Z3,0.0,32.0,0.608
+reference (way back),25,S-Service-cassette/Y1,-435.0,0.0,2.241
+reference (way back),26,S-Service-cassette/Y1,0.0,-435.0,2.241
+reference (way back),27,S-Service-cassette/Z3,32.0,0.0,0.608
+reference (way back),28,S-Service-cassette/Z3,0.0,32.0,0.608
+reference (way back),29,S-Service-cassette/Y1,-435.0,0.0,2.241
+reference (way back),30,S-Service-cassette/Z3,32.0,0.0,0.608
+reference (way back),31,S-Service-cassette/Y2,26.0,0.0,0.609
+flux,3,S-Service-cassette/Y2,0.0,26.0,0.609
+flux (way back),4,S-Service-cassette/Y2,26.0,0.0,0.609

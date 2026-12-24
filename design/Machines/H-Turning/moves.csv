@@ -1,0 +1,39 @@
+sequence,step,axis,start,target,seconds
+nominal,2,H-Turning/Z4,0.0,60.0,1.443
+nominal,4,H-Turning/Z4,60.0,58.0,0.152
+nominal,6,H-Turning/X1,0.0,-10.0,0.34
+nominal,21,H-Turning/X1,-10.0,-14.1,10.25
+nominal,21,H-Turning/R5,0.0,29520.0,10.25
+nominal,23,H-Turning/X1,-14.1,0.0,0.404
+nominal,24,H-Turning/Z4,58.0,0.0,1.395
+slip,2,H-Turning/Z4,0.0,60.0,1.443
+slip,4,H-Turning/Z4,60.0,58.0,0.152
+slip (way back),5,H-Turning/Z4,58.0,0.0,1.395
+blackout,2,H-Turning/Z4,0.0,60.0,1.443
+blackout,4,H-Turning/Z4,60.0,58.0,0.152
+blackout,6,H-Turning/X1,0.0,-10.0,0.34
+blackout,21,H-Turning/X1,-10.0,-14.1,10.25
+blackout,21,H-Turning/R5,0.0,29520.0,10.25
+blackout (way back),22,H-Turning/Z4,58.0,0.0,1.395
+blackout (way back),22,H-Turning/X1,-14.1,0.0,0.404
+runout,2,H-Turning/Z4,0.0,60.0,1.443
+runout,4,H-Turning/Z4,60.0,58.0,0.152
+runout,6,H-Turning/X1,0.0,-10.0,0.34
+runout,21,H-Turning/X1,-10.0,-14.1,10.25
+runout,21,H-Turning/R5,0.0,29520.0,10.25
+runout,23,H-Turning/X1,-14.1,0.0,0.404
+runout,24,H-Turning/Z4,58.0,0.0,1.395
+bore,2,H-Turning/Z4,0.0,60.0,1.443
+bore,4,H-Turning/Z4,60.0,58.0,0.152
+bore,6,H-Turning/X1,0.0,-10.0,0.34
+bore,21,H-Turning/X1,-10.0,-14.1,10.25
+bore,21,H-Turning/R5,0.0,29520.0,10.25
+bore,23,H-Turning/X1,-14.1,0.0,0.404
+bore,24,H-Turning/Z4,58.0,0.0,1.395
+length,2,H-Turning/Z4,0.0,60.0,1.443
+length,4,H-Turning/Z4,60.0,58.0,0.152
+length,6,H-Turning/X1,0.0,-10.0,0.34
+length,21,H-Turning/X1,-10.0,-14.1,10.25
+length,21,H-Turning/R5,0.0,29520.0,10.25
+length,23,H-Turning/X1,-14.1,0.0,0.404
+length,24,H-Turning/Z4,58.0,0.0,1.395

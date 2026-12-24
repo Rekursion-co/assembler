@@ -1,0 +1,35 @@
+step,fit,units,members,route,path,joints,minutes
+0,034 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,022 keyed splice (start a bench sub-assembly),1,27,,place in bench vice or on datum plate,,2
+2,023 captive M3 head-25,1,33,"[[2, 1, 0]]",-z,H-Assembly-jig-E036:workpiece,1
+3,022 keyed splice (start a bench sub-assembly),1,27,,place in bench vice or on datum plate,,2
+4,001 bed,1,1,"[[2, 1, 0]]",-z,H-Assembly-jig-B001-1:screw 16xM4x12 2.8 Nm,8.6
+5,035 sole body 1,1,2a 2b 2c 2d,"[[2, 1, 0]]",-z,H-Assembly-jig-E001:screw 14xM4x12 2.8 Nm,5.9
+6,002 servo guide-120,1,8,"[[2, 1, 0]]",-z,H-Assembly-jig-E002:screw 2xM4x10 2.8 Nm,1.7
+7,003 servo guide120,1,15,"[[2, 1, 0]]",-z,H-Assembly-jig-E003:screw 2xM4x10 2.8 Nm,1.7
+8,004 end guide,1,20,"[[2, 1, 0]]",-z,H-Assembly-jig-E004:screw 2xM4x10 2.8 Nm; H-Assembly-jig-L2-20:screw 1xM3x10 1.2 Nm,2.0
+9,006 kit ledge110,1,4,"[[2, 1, 0]]",-z,H-Assembly-jig-E006:screw 6xM4x20 2.8 Nm,3.1
+10,005 kit ledge-140,1,3,"[[2, 1, 0]]",-z,H-Assembly-jig-E005:screw 6xM4x20 2.8 Nm,3.1
+11,009 jaw-120,1,9,"[[2, 1, 0]]",-z,H-Assembly-jig-E009:screw 4xM4x12 2.8 Nm,2.4
+12,011 jaw120,1,16,"[[2, 1, 0]]",-z,H-Assembly-jig-E011:screw 4xM4x12 2.8 Nm,2.4
+13,013 end ram,1,21,"[[2, 1, 0]]",-z,H-Assembly-jig-E013:screw 2xM4x12 2.8 Nm,1.7
+14,008 gap sensor120,1,18,"[[2, 1, 0]]",-z,H-Assembly-jig-E008:screw 1xM4x10 2.8 Nm; H-Assembly-jig-L2-18:bond,5.3
+15,007 gap sensor-120,1,11,"[[2, 1, 0]]",-z,H-Assembly-jig-E007:screw 1xM4x10 2.8 Nm; H-Assembly-jig-L2-11:bond,5.3
+16,012 load cell120,1,17,"[[2, 1, 0]]",-z,H-Assembly-jig-E012:screw 2xM4x8 2.8 Nm,1.7
+17,010 load cell-120,1,10,"[[2, 1, 0]]",-z,H-Assembly-jig-E010:screw 2xM4x8 2.8 Nm,1.7
+18,019 linear motor,1,22,"[[2, 1, 0]]",-z,H-Assembly-jig-E019:screw 8xM4x10 2.8 Nm,3.8
+19,018 end stop,1,19,"[[2, 1, 0]]",-z,H-Assembly-jig-E018:screw 2xM4x16 2.8 Nm,1.7
+20,015 datum-60,1,7,"[[2, 1, 0]]",-z,H-Assembly-jig-E015:screw 2xM2x10 0.35 Nm,2.0
+21,014 datum-180,1,6,"[[2, 1, 0]]",-z,H-Assembly-jig-E014:screw 2xM2x10 0.35 Nm,2.0
+22,017 datum180,1,14,"[[2, 1, 0]]",-z,H-Assembly-jig-E017:screw 2xM2x10 0.35 Nm,2.0
+23,016 datum60,1,13,"[[2, 1, 0]]",-z,H-Assembly-jig-E016:screw 2xM2x10 0.35 Nm,2.0
+24,021 truck,1,23,"[[2, 1, 0]]",-z,H-Assembly-jig-E022:screw 4xM4x16 2.8 Nm,2.4
+25,033 Z servo,1,24,"[[2, 1, 0]]",-z,H-Assembly-jig-E023:screw 2xM4x10 2.8 Nm,1.7
+26,032 lift carriage,1,25,"[[2, 1, 0]]",-z,H-Assembly-jig-E024:screw 2xM4x12 2.8 Nm,1.7
+27,031 beam,1,26,"[[2, 1, 0]]",-z,H-Assembly-jig-E025:screw 2xM4x65 2.8 Nm,1.7
+28,030 feed spindle25,1,35,"[[1, 1, 0]]",-y,H-Assembly-jig-E027:screw 4xM2x8 0.35 Nm,3.1
+29,026 quill25 (drawn in Units/),1,38 37 36,"[[2, -1, 12], [1, 1, 0]]",-y then +z last 12 mm,H-Assembly-jig-E033:actuator rod,3
+30,028 feed spindle-25,1,29,"[[1, 1, 0]]",-y,H-Assembly-jig-E026:screw 4xM2x8 0.35 Nm,3.1
+31,025 quill-25 (drawn in Units/),1,32 31 30,"[[2, -1, 12], [1, 1, 0]]",-y then +z last 12 mm,H-Assembly-jig-E030:actuator rod,3
+32,029 magnetic holder25,1,34,"[[0, 1, 0]]",-x,H-Assembly-jig-E029:screw 1xM4x16 2.8 Nm,1.4
+33,027 magnetic holder-25,1,28,"[[0, -1, 0]]",+x,H-Assembly-jig-E028:screw 1xM4x16 2.8 Nm,1.4

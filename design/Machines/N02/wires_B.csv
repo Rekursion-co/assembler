@@ -1,0 +1,73 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,N02-34 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,1,power,2,0.75,1.46,24,0.8,0.25
+W002,N02-34 Dock code,36,"four small switches, common 24 V",RL8,2,9,signal,5,0.25,1.37,24,0.02,0.02
+W003,N02-34 Lock prox,31,"sensor or switch, 24 V PNP, three wires",RL8,2,13,signal,3,0.25,1.52,24,0.02,0.02
+W004,N02-34 Release prox,32,"sensor or switch, 24 V PNP, three wires",RL8,2,14,signal,3,0.25,1.53,24,0.02,0.02
+W005,N02-34 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",RL8,2,15,signal,3,0.25,1.4,24,0.02,0.02
+W006,N02-34 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",RL8,2,16,signal,3,0.25,1.16,24,0.02,0.02
+W007,N02-34 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,3,1,signal,3,0.25,1.45,24,0.02,0.02
+W008,N02-34 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,3,2,signal,3,0.25,1.44,24,0.02,0.02
+W009,N02-34 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,3,3,signal,3,0.25,1.11,24,0.02,0.01
+W010,N02-33 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,2,power,2,0.75,1.33,24,0.8,0.23
+W011,N02-33 Dock code,36,"four small switches, common 24 V",DIO8,3,4,signal,5,0.25,1.24,24,0.02,0.02
+W012,N02-33 Lock prox,31,"sensor or switch, 24 V PNP, three wires",DIO8,3,8,signal,3,0.25,1.4,24,0.02,0.02
+W013,N02-33 Release prox,32,"sensor or switch, 24 V PNP, three wires",DIO8,4,1,signal,3,0.25,1.41,24,0.02,0.02
+W014,N02-33 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,4,2,signal,3,0.25,1.27,24,0.02,0.02
+W015,N02-33 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",DIO8,4,3,signal,3,0.25,1.03,24,0.02,0.01
+W016,N02-33 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,4,4,signal,3,0.25,1.32,24,0.02,0.02
+W017,N02-33 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,4,5,signal,3,0.25,1.31,24,0.02,0.02
+W018,N02-33 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,4,6,signal,3,0.25,0.98,24,0.02,0.01
+W019,N02-47 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,3,power,2,0.75,1.17,24,0.8,0.2
+W020,N02-47 Dock code,36,"four small switches, common 24 V",DIO8,4,7,signal,5,0.25,1.08,24,0.02,0.01
+W021,N02-47 Lock prox,31,"sensor or switch, 24 V PNP, three wires",DIO8,5,3,signal,3,0.25,1.24,24,0.02,0.02
+W022,N02-47 Release prox,32,"sensor or switch, 24 V PNP, three wires",DIO8,5,4,signal,3,0.25,1.25,24,0.02,0.02
+W023,N02-47 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,5,5,signal,3,0.25,1.11,24,0.02,0.01
+W024,N02-47 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",DIO8,5,6,signal,3,0.25,0.87,24,0.02,0.01
+W025,N02-47 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,5,7,signal,3,0.25,1.16,24,0.02,0.02
+W026,N02-47 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,5,8,signal,3,0.25,1.15,24,0.02,0.01
+W027,N02-47 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,6,1,signal,3,0.25,0.82,24,0.02,0.01
+W028,N02-46 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,4,power,2,0.75,1.04,24,0.8,0.18
+W029,N02-46 Dock code,36,"four small switches, common 24 V",DIO8,6,2,signal,5,0.25,0.96,24,0.02,0.01
+W030,N02-46 Lock prox,31,"sensor or switch, 24 V PNP, three wires",DIO8,6,6,signal,3,0.25,1.11,24,0.02,0.01
+W031,N02-46 Release prox,32,"sensor or switch, 24 V PNP, three wires",DIO8,6,7,signal,3,0.25,1.12,24,0.02,0.01
+W032,N02-46 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,6,8,signal,3,0.25,1.07,24,0.02,0.01
+W033,N02-46 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",DIO8,7,1,signal,3,0.25,0.83,24,0.02,0.01
+W034,N02-46 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,7,2,signal,3,0.25,1.12,24,0.02,0.01
+W035,N02-46 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,7,3,signal,3,0.25,1.06,24,0.02,0.01
+W036,N02-46 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,7,4,signal,3,0.25,0.73,24,0.02,0.01
+W037,N02-5 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,5,power,2,0.75,1.36,24,0.8,0.24
+W038,N02-5 Dock code,36,"four small switches, common 24 V",DIO8,7,5,signal,5,0.25,1.45,24,0.02,0.02
+W039,N02-5 Lock prox,31,"sensor or switch, 24 V PNP, three wires",DIO8,8,1,signal,3,0.25,1.29,24,0.02,0.02
+W040,N02-5 Release prox,32,"sensor or switch, 24 V PNP, three wires",DIO8,8,2,signal,3,0.25,1.28,24,0.02,0.02
+W041,N02-5 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,8,3,signal,3,0.25,1.42,24,0.02,0.02
+W042,N02-5 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",DIO8,8,4,signal,3,0.25,1.66,24,0.02,0.02
+W043,N02-5 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,8,5,signal,3,0.25,1.37,24,0.02,0.02
+W044,N02-5 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,8,6,signal,3,0.25,1.38,24,0.02,0.02
+W045,N02-5 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,8,7,signal,3,0.25,1.71,24,0.02,0.02
+W046,N02-48 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,6,power,2,0.75,1.57,24,0.8,0.27
+W047,N02-48 Dock code,36,"four small switches, common 24 V",DIO8,8,8,signal,5,0.25,1.45,24,0.02,0.02
+W048,N02-48 Lock prox,31,"sensor or switch, 24 V PNP, three wires",DIO8,9,4,signal,3,0.25,1.62,24,0.02,0.02
+W049,N02-48 Release prox,32,"sensor or switch, 24 V PNP, three wires",DIO8,9,5,signal,3,0.25,1.63,24,0.02,0.02
+W050,N02-48 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,9,6,signal,3,0.25,1.61,24,0.02,0.02
+W051,N02-48 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",DIO8,9,7,signal,3,0.25,1.37,24,0.02,0.02
+W052,N02-48 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,9,8,signal,3,0.25,1.66,24,0.02,0.02
+W053,N02-48 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,10,1,signal,3,0.25,1.59,24,0.02,0.02
+W054,N02-48 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,10,2,signal,3,0.25,1.26,24,0.02,0.02
+W055,N02-45 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,7,power,2,0.75,1.16,24,0.8,0.2
+W056,N02-45 Dock code,36,"four small switches, common 24 V",DIO8,10,3,signal,5,0.25,1.04,24,0.02,0.01
+W057,N02-45 Lock prox,31,"sensor or switch, 24 V PNP, three wires",DIO8,10,7,signal,3,0.25,1.2,24,0.02,0.02
+W058,N02-45 Release prox,32,"sensor or switch, 24 V PNP, three wires",DIO8,10,8,signal,3,0.25,1.21,24,0.02,0.02
+W059,N02-45 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,11,1,signal,3,0.25,1.19,24,0.02,0.02
+W060,N02-45 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",DIO8,11,2,signal,3,0.25,0.96,24,0.02,0.01
+W061,N02-45 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,11,3,signal,3,0.25,1.25,24,0.02,0.02
+W062,N02-45 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,11,4,signal,3,0.25,1.18,24,0.02,0.02
+W063,N02-45 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,11,5,signal,3,0.25,0.85,24,0.02,0.01
+W064,N02-42 N02/Y1 Spring return push solenoid,25,relay contact,RL8,2,8,power,2,0.75,1.2,24,0.8,0.21
+W065,N02-42 Dock code,36,"four small switches, common 24 V",DIO8,11,6,signal,5,0.25,1.29,24,0.02,0.02
+W066,N02-42 Lock prox,31,"sensor or switch, 24 V PNP, three wires",DIO8,12,2,signal,3,0.25,1.13,24,0.02,0.01
+W067,N02-42 Release prox,32,"sensor or switch, 24 V PNP, three wires",DIO8,12,3,signal,3,0.25,1.13,24,0.02,0.01
+W068,N02-42 Left seat switch,18,"sensor or switch, 24 V PNP, three wires",DIO8,12,4,signal,3,0.25,1.26,24,0.02,0.02
+W069,N02-42 Right seat switch,20,"sensor or switch, 24 V PNP, three wires",DIO8,12,5,signal,3,0.25,1.49,24,0.02,0.02
+W070,N02-42 Rear seat switch,22,"sensor or switch, 24 V PNP, three wires",DIO8,12,6,signal,3,0.25,1.2,24,0.02,0.02
+W071,N02-42 Beam sender,37,"sensor or switch, 24 V PNP, three wires",DIO8,12,7,signal,3,0.25,1.22,24,0.02,0.02
+W072,N02-42 Beam receiver,38,"sensor or switch, 24 V PNP, three wires",DIO8,12,8,signal,3,0.25,1.55,24,0.02,0.02

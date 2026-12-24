@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+C-Board-production,C-Board-production/X1,x,eye,servo,X guide motor,1,140.0,mm,0.78,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.028,10.6,8.6,1.0,0.3,0.08,0.1,16.9,none,
+C-Board-production,C-Board-production/Y2,y,fork,servo,"Y motor guide-1, Y motor guide1",2,435.0,mm,2.49,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.038,0.046,5.6,5.6,1.1,0.6,0.16,0.2,21.9,brake,ganged pair
+C-Board-production,C-Board-production/Z3,z,lift,servo,"Brake lift stage-1, Brake lift stage1",2,17.0,mm,3.47,0,,CS-42,"ball screw 10 mm lead, 10 mm screw",4-axis EtherCAT step drive,432,0.071,0.077,5.8,6.4,5.6,0.2,0.29,0.3,15.0,brake,ganged pair

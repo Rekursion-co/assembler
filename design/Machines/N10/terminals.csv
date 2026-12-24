@@ -1,0 +1,18 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AO8,1,N10/X1 force gripper setpoint
+2,AO8,2,N10/Z7a braked shoe cylinder setpoint
+2,AO8,3,N10/Z7b braked shoe cylinder setpoint
+3,AI8,1,N10/X1 force gripper position
+3,AI8,2,N10/Z7a braked shoe cylinder position
+3,AI8,3,N10/Z7b braked shoe cylinder position
+3,AI8,4,vision IR
+4,RL8,1,latching magnet-1 1
+4,RL8,2,latching magnet-1 2
+4,RL8,3,latching magnet1 1
+4,RL8,4,latching magnet1 2
+4,RL8,9,latching magnet-1
+4,RL8,10,latching magnet1
+4,RL8,11,Part eye

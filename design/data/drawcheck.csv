@@ -1,0 +1,1017 @@
+machine,sheet,name,quantity,holes,result
+A-Datum-press,001,Foot,1,27,agrees
+A-Datum-press,002,Y spine,1,13,agrees
+A-Datum-press,003,Bolster,1,17,agrees
+A-Datum-press,005,Dowel anvil,1,7,agrees
+A-Datum-press,006,Clamp riser-1,2,4,agrees
+A-Datum-press,009,Draw arm,1,8,agrees
+A-Datum-press,011,Sled,1,4,agrees
+A-Datum-press,013,Jaw carriage-1,1,2,agrees
+A-Datum-press,015,Jaw carriage1,1,2,agrees
+A-Datum-press,016,Socket,1,4,agrees
+A-Datum-press,017,Insert,1,0,agrees
+A-Datum-press,018,Exchange nose,1,1,agrees
+A-Datum-press,021,Driven slide,1,7,agrees
+A-Datum-press,022,Post-1,1,3,agrees
+A-Datum-press,023,Post1,1,2,agrees
+A-Datum-press,025,Bridge,1,11,agrees
+A-Datum-press,027,Sole plate,1,12,agrees
+A-Lead-comb,001,foot,1,20,agrees
+A-Lead-comb,002,harness insert,1,10,agrees
+A-Lead-comb,003,-1 source land,2,1,agrees
+A-Lead-comb,006,-1 terminal,2,0,agrees
+A-Lead-comb,008,-1 pad,2,0,agrees
+A-Lead-comb,010,wire,1,0,agrees
+A-Lead-comb,013,"(-1, -1) source peg",4,1,agrees
+A-Lead-comb,017,"(-1, -1) keyed cheek",2,0,agrees
+A-Lead-comb,018,"(-1, -1) relief clip",4,0,agrees
+A-Lead-comb,023,"(1, -1) keyed cheek",2,0,agrees
+A-Lead-comb,028,-1 runner,1,16,agrees
+A-Lead-comb,029,1 runner,1,16,agrees
+A-Lead-comb,030,-1 ear,1,4,agrees
+A-Lead-comb,031,1 ear,1,4,agrees
+A-Lead-comb,034,bridge,1,12,agrees
+A-Lead-comb,036,Sole plate,1,32,agrees
+A-Lead-comb,037,Land 7 harness insert,2,2,agrees
+A-Lead-comb,038,Land 7 harness insert,2,6,agrees
+A-Lead-comb,041,Land 8 receiver card,2,6,agrees
+A-Lead-comb,043,comb backplate web 3,1,12,agrees
+A-Regrip-cradle,001,Bed,1,19,agrees
+A-Regrip-cradle,004,hook-1,1,10,agrees
+A-Regrip-cradle,005,hook1,1,10,agrees
+A-Regrip-cradle,006,Raised seat,1,4,agrees
+A-Regrip-cradle,009,nest-1-1,2,2,agrees
+A-Regrip-cradle,011,nest1-1,2,2,agrees
+A-Regrip-cradle,013,Keyed square pallet,1,0,agrees
+A-Regrip-cradle,014,nest-1 lip-1,2,1,agrees
+A-Regrip-cradle,016,nest1 lip-1,2,1,agrees
+A-Regrip-cradle,021,Lift saddle,1,12,agrees
+A-Regrip-cradle,022,Index arm,1,6,agrees
+A-Regrip-cradle,026,Block-190,1,8,agrees
+A-Regrip-cradle,027,Block160,1,5,agrees
+A-Regrip-cradle,028,Boom,1,8,agrees
+A-Regrip-cradle,031,Bridge,1,10,agrees
+A-Regrip-cradle,032,Sole plate,1,24,agrees
+A-Regrip-cradle,033,Land 21 Dock screwnest-1,4,4,agrees
+A-Regrip-cradle,037,Land 19 Raised seat,1,8,agrees
+A-Regrip-cradle,038,Hook beam,1,14,agrees
+A-Regrip-cradle,042,Hook tab-1,1,1,agrees
+A-Regrip-cradle,043,Hook tab1,1,1,agrees
+A-Regrip-cradle,044,Probe arm-1,2,2,agrees
+A-Service-holder,001,M3 flushnew-1,4,0,agrees
+A-Service-holder,002,fingernew-1,2,1,agrees
+A-Service-holder,004,fingernew1,2,1,agrees
+A-Service-holder,009,column,1,33,agrees
+A-Service-holder,010,tray insert,1,13,agrees
+A-Service-holder,015,force master,1,1,agrees
+A-Service-holder,016,padnew-1,4,0,agrees
+A-Service-holder,024,jaw-1,2,3,agrees
+A-Service-holder,026,floating bit-1,2,0,agrees
+A-Service-holder,031,receiver,1,14,agrees
+A-Service-holder,034,ram,1,10,agrees
+A-Service-holder,035,Sole plate,1,36,agrees
+A-Service-holder,036,Land 8 tray insert,2,6,agrees
+A-Service-holder,037,Land 8 tray insert,2,2,agrees
+C-Board-production,001,Bed,1,51,agrees
+C-Board-production,006,Blade-1,1,7,agrees
+C-Board-production,007,Tie,1,7,agrees
+C-Board-production,008,Brace-1,1,3,agrees
+C-Board-production,009,Brace1,1,3,agrees
+C-Board-production,010,Lug-1,1,3,agrees
+C-Board-production,011,Lug1,1,3,agrees
+C-Board-production,012,Skid-1,1,7,agrees
+C-Board-production,013,Skid1,1,7,agrees
+C-Board-production,016,Register pin-1,2,1,agrees
+C-Board-production,022,Sole plate,1,30,agrees
+C-Board-production,023,Land 6 Skid-1,4,2,agrees
+C-Board-production,027,Land 8 Brace-1,4,2,agrees
+C-Dry-pattern-bench,001,tool plate,1,37,agrees
+C-Dry-pattern-bench,002,PET journal-100,2,1,agrees
+C-Dry-pattern-bench,003,PET journal80,2,1,agrees
+C-Dry-pattern-bench,004,drive journal-100,3,1,agrees
+C-Dry-pattern-bench,006,table stem,1,12,agrees
+C-Dry-pattern-bench,007,vacuum platen,1,7,agrees
+C-Dry-pattern-bench,008,PET,1,2,agrees
+C-Dry-pattern-bench,009,drive,2,0,agrees
+C-Dry-pattern-bench,010,liner,1,0,agrees
+C-Dry-pattern-bench,011,strip,1,0,agrees
+C-Dry-pattern-bench,013,scribe-72,2,0,agrees
+C-Dry-pattern-bench,015,datum beam,1,0,agrees
+C-Dry-pattern-bench,021,blade cartridge,1,1,agrees
+C-Dry-pattern-bench,027,foil,1,2,agrees
+C-Dry-pattern-bench,030,X saddle,1,10,agrees
+C-Dry-pattern-bench,032,Sole plate,1,10,agrees
+C-Dry-pattern-bench,033,Reader standoff,1,3,agrees
+C-Forge-verification,001,bed,1,58,agrees
+C-Forge-verification,002,F240 service insert,1,19,agrees
+C-Forge-verification,003,west,1,0,agrees
+C-Forge-verification,004,south,1,0,agrees
+C-Forge-verification,005,leaf X,1,2,agrees
+C-Forge-verification,006,leaf Y,1,2,agrees
+C-Forge-verification,020,socket plate web 1,1,0,agrees
+C-Forge-verification,021,slide,1,1,agrees
+C-Forge-verification,025,riser -145,1,9,agrees
+C-Forge-verification,026,riser 115,1,6,agrees
+C-Forge-verification,027,encoder shoe,1,2,agrees
+C-Forge-verification,029,Sole plate,1,10,agrees
+C-Offline-controls,001,Deck,1,50,agrees
+C-Offline-controls,004,Pedestal,1,6,agrees
+C-Offline-controls,007,Key-49,2,2,agrees
+C-Offline-controls,009,Card case,1,2,agrees
+C-Offline-controls,010,Keeper,1,2,agrees
+C-Offline-controls,014,Offset,1,6,agrees
+C-Offline-controls,015,Z truck,1,8,agrees
+C-Offline-controls,016,Bracket,1,5,agrees
+C-Offline-controls,020,Runner0,1,6,agrees
+C-Offline-controls,021,Runner1,1,4,agrees
+C-Offline-controls,022,Cross slide,1,19,agrees
+C-Offline-controls,023,Nose,1,8,agrees
+C-Offline-controls,024,Web0,1,8,agrees
+C-Offline-controls,025,Web1,1,8,agrees
+C-Offline-controls,026,Sole plate,1,12,agrees
+C-Offline-controls,027,Pedestal 26 Key-49,2,4,agrees
+C-Passive-scanner,001,Bed,1,62,agrees
+C-Passive-scanner,004,Tie,1,12,agrees
+C-Passive-scanner,005,End braceL,2,2,agrees
+C-Passive-scanner,007,LugL,1,3,agrees
+C-Passive-scanner,008,LugR,1,3,agrees
+C-Passive-scanner,009,SkidL,1,7,agrees
+C-Passive-scanner,010,SkidR,1,7,agrees
+C-Passive-scanner,012,ColumnL,2,10,agrees
+C-Passive-scanner,024,Guide web 0,1,36,agrees
+C-Passive-scanner,025,Ram0,4,0,agrees
+C-Passive-scanner,036,Sole plate,1,32,agrees
+C-Passive-scanner,037,Land 6 SkidL,4,2,agrees
+C-Passive-scanner,041,Land 8 End braceL,4,2,agrees
+C-Receiver-adapter,001,foot,1,40,agrees
+C-Receiver-adapter,004,magnetic runner-1,1,6,agrees
+C-Receiver-adapter,005,magnetic runner1,1,4,agrees
+C-Receiver-adapter,006,cassette,1,12,agrees
+C-Receiver-adapter,007,datum,1,10,agrees
+C-Receiver-adapter,008,socket0,1,4,agrees
+C-Receiver-adapter,009,socket1,1,4,agrees
+C-Receiver-adapter,012,guide0 web 1,1,0,agrees
+C-Receiver-adapter,013,index0,2,0,agrees
+C-Receiver-adapter,014,guide1 web 0,1,0,agrees
+C-Receiver-adapter,019,ram,1,5,agrees
+C-Receiver-adapter,021,vertical guide-1,2,2,agrees
+C-Receiver-adapter,023,crosshead,1,15,agrees
+C-Receiver-adapter,025,Sole plate,1,16,agrees
+E-Conversion,001,Foot,1,30,agrees
+E-Conversion,002,Keyed pallet,1,9,agrees
+E-Conversion,003,Asymmetric key,1,1,agrees
+E-Conversion,004,"Seat(-1, -1)",4,1,agrees
+E-Conversion,009,Common bobbin,1,2,agrees
+E-Conversion,013,Insulated exit0,2,1,agrees
+E-Conversion,022,Front wing,1,4,agrees
+E-Conversion,032,Drop bracket,1,4,agrees
+E-Conversion,033,Extension beam,1,4,agrees
+E-Conversion,034,Sole plate,1,32,agrees
+E-Conversion,035,Land 22 Keyed pallet,4,2,agrees
+E-Distribution,001,Adapter,1,32,agrees
+E-Distribution,006,Key block 0,4,8,agrees
+E-Distribution,010,Revision tag,1,0,agrees
+E-Distribution,011,Pad 0,16,1,agrees
+E-Distribution,043,Die,1,21,agrees
+E-Distribution,049,Truck -135,1,2,agrees
+E-Distribution,050,Truck 105,1,5,agrees
+E-Distribution,051,Crossbeam,1,10,agrees
+E-Distribution,052,Arm -135,1,4,agrees
+E-Distribution,053,Arm 105,1,4,agrees
+E-Distribution,054,Sole plate,1,18,agrees
+E-Distribution,055,Land 21 Panel,4,2,agrees
+E-Drive,001,Bed,1,52,agrees
+E-Drive,002,Rail-92,2,5,agrees
+E-Drive,005,Runner-92,1,3,agrees
+E-Drive,006,Runner72,1,2,agrees
+E-Drive,009,Keyed pallet,1,18,agrees
+E-Drive,011,Polarizing rib,1,2,agrees
+E-Drive,012,Pad bank,1,2,agrees
+E-Drive,013,Key cheek31,2,0,agrees
+E-Drive,015,Motor plug,1,10,agrees
+E-Drive,018,Inertia reference,1,1,agrees
+E-Drive,019,Optical stripe,1,0,agrees
+E-Drive,020,Tach post,1,3,agrees
+E-Drive,022,Shield wall-143,1,8,agrees
+E-Drive,023,Shield37,1,8,agrees
+E-Drive,024,Front,1,4,agrees
+E-Drive,025,Lid,1,4,agrees
+E-Drive,026,Sole plate,1,12,agrees
+E-Drive,027,Header support body 1,1,9,agrees
+E-Drive,028,Corner block Shield wall-143 Bed 1,4,4,agrees
+E-Drive,032,Corner block Front Bed 1,1,7,agrees
+E-Drive,033,Corner block Front Bed 2,1,4,agrees
+E-Drive,034,Corner block Lid Shield wall-143 1,2,4,agrees
+E-Drive,036,Corner block Lid Shield37 1,1,6,agrees
+E-Drive,037,Corner block Lid Shield37 2,1,2,agrees
+E-Harness,001,base,1,18,agrees
+E-Harness,002,slot insert,1,18,agrees
+E-Harness,003,-1sense pad,2,1,agrees
+E-Harness,004,-1land,2,1,agrees
+E-Harness,007,-1terminal,2,0,agrees
+E-Harness,009,wire,1,0,agrees
+E-Harness,010,"(-1, -1, -435)spring peg",8,1,agrees
+E-Harness,022,-1runner,1,16,agrees
+E-Harness,023,1runner,1,16,agrees
+E-Harness,024,-1ear,1,4,agrees
+E-Harness,025,1ear,1,4,agrees
+E-Harness,028,bridge,1,10,agrees
+E-Harness,030,Sole plate,1,24,agrees
+E-Harness,031,Land 7 slot insert,2,2,agrees
+E-Harness,033,Land 7 slot insert,2,6,agrees
+E-Harness,035,beam web 3,1,10,agrees
+E-Linear,001,mast,1,28,agrees
+E-Linear,003,keyed sled,1,4,agrees
+E-Linear,004,back iron,1,6,agrees
+E-Linear,006,comb0,1,2,agrees
+E-Linear,007,comb1,1,2,agrees
+E-Linear,008,pole,1,0,agrees
+E-Linear,009,return0,1,4,agrees
+E-Linear,010,return1,1,4,agrees
+E-Linear,012,end turn-218.5,1,0,agrees
+E-Linear,013,insulating shoe,1,2,agrees
+E-Linear,014,pinned dummy,1,3,agrees
+E-Linear,016,crossarm,1,6,agrees
+E-Linear,020,offset bracket,1,4,agrees
+E-Linear,021,inspection arm,1,4,agrees
+E-Linear,022,reach,1,14,agrees
+E-Linear,023,Sole plate,1,32,agrees
+E-Linear,024,Land 20 F240 X motor rail,2,6,agrees
+E-Metrology,001,bed,1,36,agrees
+E-Metrology,003,pitch plate,1,4,agrees
+E-Metrology,004,nest,1,6,agrees
+E-Metrology,006,shaft journal,1,3,agrees
+E-Metrology,010,centred shaft flange,1,2,agrees
+E-Metrology,012,traction ring,1,0,agrees
+E-Metrology,016,outrigger-80,1,8,agrees
+E-Metrology,017,stalk60,1,3,agrees
+E-Metrology,018,outrigger60,1,4,agrees
+E-Metrology,021,quill,1,2,agrees
+E-Metrology,022,gauge spine,1,8,agrees
+E-Metrology,023,boom,1,11,agrees
+E-Metrology,025,Sole plate,1,28,agrees
+E-Metrology,026,Land 22 lower centre and braked bearings,1,6,agrees
+E-Metrology,027,Corner block gauge spine boom 1,1,3,agrees
+E-Metrology,028,Corner block gauge spine boom 2,1,3,agrees
+E-Rotary,001,foot,1,18,agrees
+E-Rotary,003,indexed pitch plate,1,2,agrees
+E-Rotary,004,removable keyed nest,1,6,agrees
+E-Rotary,005,back iron0,1,16,agrees
+E-Rotary,014,G10 skin0,1,6,agrees
+E-Rotary,015,keyed spacer,1,4,agrees
+E-Rotary,016,G10 skin1,1,18,agrees
+E-Rotary,025,back iron1,1,6,agrees
+E-Rotary,026,retaining flange,1,2,agrees
+E-Rotary,030,probe arm,1,1,agrees
+E-Rotary,034,guided quill,1,3,agrees
+E-Rotary,035,cantilever,1,17,agrees
+E-Rotary,036,saddle,1,11,agrees
+E-Rotary,039,Sole plate,1,12,agrees
+E-Rotary,040,Land 17 braked bearing cassette,1,6,agrees
+E-Storage,001,Bed,1,33,agrees
+E-Storage,002,Nest riser,1,12,agrees
+E-Storage,004,Carrier,1,6,agrees
+E-Storage,005,Cheek-1,2,0,agrees
+E-Storage,006,Stop-1,2,2,agrees
+E-Storage,009,Slide pedestal,1,6,agrees
+E-Storage,010,Sealed port,1,2,agrees
+E-Storage,011,Port barrier,1,2,agrees
+E-Storage,013,Moving rail,1,3,agrees
+E-Storage,014,Rail cleat,1,3,agrees
+E-Storage,017,ID and optical telemetry,1,0,agrees
+E-Storage,018,Keeper-1,2,2,agrees
+E-Storage,023,Yoke,1,6,agrees
+E-Storage,024,Z carriage,1,6,agrees
+E-Storage,027,Reach,1,7,agrees
+E-Storage,028,Sole plate,1,20,agrees
+E-Storage,029,Land 22 Carrier,4,2,agrees
+E-Storage,033,Pedestal 5 Stop-1,2,4,agrees
+E-Winder,001,Bed,1,36,agrees
+E-Winder,002,Riser-56,1,13,agrees
+E-Winder,003,Riser36,1,7,agrees
+E-Winder,005,Way-56,2,5,agrees
+E-Winder,007,Tow shoe,1,8,agrees
+E-Winder,008,Cassette,1,4,agrees
+E-Winder,014,Nozzle bracket,1,4,agrees
+E-Winder,016,Key chuck,1,5,agrees
+E-Winder,017,Clip actuator,1,0,agrees
+E-Winder,018,Lower cheek,1,6,agrees
+E-Winder,019,Ceramic tube,1,0,agrees
+E-Winder,020,Knife,1,0,agrees
+E-Winder,025,Sleeve,1,8,agrees
+E-Winder,026,Cap,1,4,agrees
+E-Winder,027,Slide,1,7,agrees
+E-Winder,029,Copper reel,1,0,agrees
+E-Winder,030,Column,1,4,agrees
+E-Winder,031,Sole plate,1,16,agrees
+H-Assembly-jig,001,bed,1,66,agrees
+H-Assembly-jig,005,kit ledge-140,2,6,agrees
+H-Assembly-jig,009,jaw-120,2,6,agrees
+H-Assembly-jig,013,end ram,1,2,agrees
+H-Assembly-jig,014,datum-180,4,2,agrees
+H-Assembly-jig,018,end stop,1,2,agrees
+H-Assembly-jig,020,coupon-120,1,0,agrees
+H-Assembly-jig,021,truck,1,12,agrees
+H-Assembly-jig,022,keyed splice,1,0,agrees
+H-Assembly-jig,023,captive M3 head-25,2,0,agrees
+H-Assembly-jig,031,beam,1,12,agrees
+H-Assembly-jig,032,lift carriage,1,4,agrees
+H-Assembly-jig,034,Sole plate,1,16,agrees
+H-Assembly-jig,035,sole body 1,1,25,agrees
+H-Datum-fixture,001,Master,1,32,agrees
+H-Datum-fixture,005,Pin pedestal-1,1,5,agrees
+H-Datum-fixture,006,Pin pedestal1,1,5,agrees
+H-Datum-fixture,007,Gauge pad0,2,1,agrees
+H-Datum-fixture,009,Gauge pad2,1,1,agrees
+H-Datum-fixture,010,Round,1,1,agrees
+H-Datum-fixture,012,Pallet,1,0,agrees
+H-Datum-fixture,013,Seat lug-1,1,0,agrees
+H-Datum-fixture,014,Seat lug1,1,0,agrees
+H-Datum-fixture,024,Gripper,1,23,agrees
+H-Datum-fixture,025,Vacuum reserve,1,2,agrees
+H-Datum-fixture,027,Driven extension,1,8,agrees
+H-Datum-fixture,029,Bridge,1,10,agrees
+H-Datum-fixture,030,Sole plate,1,14,agrees
+H-Finger-jig,001,base,1,16,agrees
+H-Finger-jig,002,riser-68,2,4,agrees
+H-Finger-jig,004,cassette,1,14,agrees
+H-Finger-jig,006,reaction fence-1,1,0,agrees
+H-Finger-jig,007,reaction fence1,1,0,agrees
+H-Finger-jig,008,pull stem,1,1,agrees
+H-Finger-jig,009,expander,1,1,agrees
+H-Finger-jig,010,shoe-1,2,0,agrees
+H-Finger-jig,012,pad-1,2,0,agrees
+H-Finger-jig,014,end-13-1,4,0,agrees
+H-Finger-jig,022,blank-1,2,2,agrees
+H-Finger-jig,024,mount stud-1,2,1,agrees
+H-Finger-jig,026,hook-1,2,0,agrees
+H-Finger-jig,030,Sole plate,1,12,agrees
+H-Finishing,001,Base,1,38,agrees
+H-Finishing,002,Catcher liner,1,0,agrees
+H-Finishing,005,Vacuum land,1,0,agrees
+H-Finishing,006,Coupon,1,0,agrees
+H-Finishing,007,Profile scraper,1,0,agrees
+H-Finishing,008,Radial flexure,1,3,agrees
+H-Finishing,011,Camera mount,1,3,agrees
+H-Finishing,014,Saddle,1,7,agrees
+H-Finishing,016,Beam-1,1,20,agrees
+H-Finishing,017,Beam1,1,6,agrees
+H-Finishing,018,Sole plate,1,20,agrees
+H-Finishing,019,Land 19 Catcher liner,4,2,agrees
+H-Form-press,001,Foot,1,34,agrees
+H-Form-press,002,Gear stand,1,8,agrees
+H-Form-press,003,Anvil spine,1,15,agrees
+H-Form-press,004,Die bed,1,11,agrees
+H-Form-press,005,Folding leaf,1,2,agrees
+H-Form-press,006,Web,1,0,agrees
+H-Form-press,007,Side datum,1,2,agrees
+H-Form-press,010,Cheek,1,2,agrees
+H-Form-press,012,Clamp,1,0,agrees
+H-Form-press,013,Rear fence,1,2,agrees
+H-Form-press,019,Axis pedestal,1,24,agrees
+H-Form-press,020,Vacuum platen,1,11,agrees
+H-Form-press,023,Z guide,1,2,agrees
+H-Form-press,024,Z slide,1,2,agrees
+H-Form-press,026,Reach,1,6,agrees
+H-Form-press,027,Bridge,1,8,agrees
+H-Form-press,028,Ram,1,2,agrees
+H-Form-press,029,Guide 16,1,9,agrees
+H-Form-press,030,Guide 55,1,3,agrees
+H-Form-press,031,Piston,1,4,agrees
+H-Form-press,032,Barrel,2,0,agrees
+H-Form-press,035,Crown,1,24,agrees
+H-Form-press,037,Sole plate,1,20,agrees
+H-Form-press,038,Land 39 Web,2,2,agrees
+H-Form-press,040,Land 39 Web,2,2,agrees
+H-Mill-drill,001,Bed,1,40,agrees
+H-Mill-drill,002,Captive pan,1,48,agrees
+H-Mill-drill,005,Saddle,1,42,agrees
+H-Mill-drill,008,Table,1,30,agrees
+H-Mill-drill,009,Rear key,1,2,agrees
+H-Mill-drill,010,Datum,1,3,agrees
+H-Mill-drill,011,Spring clamp,1,2,agrees
+H-Mill-drill,013,Coupon,1,29,agrees
+H-Mill-drill,014,Pallet rib1,5,4,agrees
+H-Mill-drill,019,Keyed edge-1,1,7,agrees
+H-Mill-drill,020,Keyed edge1,1,2,agrees
+H-Mill-drill,021,Edge clip-1,1,5,agrees
+H-Mill-drill,022,Edge clip1,1,5,agrees
+H-Mill-drill,023,Drill,1,0,agrees
+H-Mill-drill,024,Mist free air jet,1,1,agrees
+H-Mill-drill,027,Column web-1,1,8,agrees
+H-Mill-drill,028,Column web1,1,6,agrees
+H-Mill-drill,029,Column face,1,24,agrees
+H-Mill-drill,030,Sole plate,1,22,agrees
+H-Mill-drill,031,Ram,1,11,agrees
+H-Mill-drill,032,Drill spindle housing,1,6,agrees
+H-Polymer,001,frame,1,134,agrees
+H-Polymer,002,scale pedestal,1,6,agrees
+H-Polymer,004,heated chuck,1,2,agrees
+H-Polymer,005,tagged sheet,1,0,agrees
+H-Polymer,006,flux clamp-1,2,2,agrees
+H-Polymer,008,shutter,1,2,agrees
+H-Polymer,009,nest envelope,1,0,agrees
+H-Polymer,010,stem-1,2,2,agrees
+H-Polymer,012,nozzle,1,1,agrees
+H-Polymer,018,middle,1,0,agrees
+H-Polymer,019,sliding barrel,1,5,agrees
+H-Polymer,022,truck-1,1,6,agrees
+H-Polymer,023,truck1,1,2,agrees
+H-Polymer,025,back,1,4,agrees
+H-Polymer,026,header,1,4,agrees
+H-Polymer,027,lid,1,12,agrees
+H-Polymer,028,Sole plate,1,16,agrees
+H-Polymer,030,Shutter tape clamp,1,2,agrees
+H-Polymer,031,Corner block back frame 1,2,4,agrees
+H-Polymer,033,Corner block wall-1 frame 1,4,4,agrees
+H-Polymer,037,Corner block lid wall-1 1,2,4,agrees
+H-Polymer,039,Corner block lid 1,1,4,agrees
+H-Polymer,040,Corner block lid 2,1,4,agrees
+H-Polymer,041,Corner block header lid 1,2,3,agrees
+H-Stock-saw,001,Bed,1,44,agrees
+H-Stock-saw,003,Way160,1,8,agrees
+H-Stock-saw,004,Cassette,1,23,agrees
+H-Stock-saw,005,Tow beam,1,6,agrees
+H-Stock-saw,007,Strike,1,2,agrees
+H-Stock-saw,008,Insert-234,1,8,agrees
+H-Stock-saw,009,Insert-177,1,15,agrees
+H-Stock-saw,010,Jaw-234,2,1,agrees
+H-Stock-saw,012,Fence-234,1,4,agrees
+H-Stock-saw,013,Fence-177,1,11,agrees
+H-Stock-saw,016,Blank,1,0,agrees
+H-Stock-saw,017,Tail,1,0,agrees
+H-Stock-saw,018,Index bracket,1,2,agrees
+H-Stock-saw,019,Index finger,1,2,agrees
+H-Stock-saw,026,Sole plate,1,18,agrees
+H-Turning,001,Column,1,64,agrees
+H-Turning,003,Ram,1,7,agrees
+H-Turning,004,Cassette seat,1,6,agrees
+H-Turning,005,Catch cup,1,8,agrees
+H-Turning,006,Photogate collar,1,4,agrees
+H-Turning,007,Spacer,1,0,agrees
+H-Turning,008,Slide riser,1,16,agrees
+H-Turning,011,Tubular remnant,1,0,agrees
+H-Turning,014,Carriage,1,8,agrees
+H-Turning,016,Split shoe -1,2,0,agrees
+H-Turning,018,Draw chuck,1,2,agrees
+H-Turning,019,Shield -169,1,4,agrees
+H-Turning,020,Shield 164,1,4,agrees
+H-Turning,021,Rear,1,10,agrees
+H-Turning,022,Door,1,8,agrees
+H-Turning,024,Head,1,8,agrees
+H-Turning,025,Sole plate,1,20,agrees
+H-Turning,026,Corner block Door Bed 1,2,6,agrees
+H-Turning,028,Corner block Shield -169 Bed 1,2,4,agrees
+H-Turning,030,Corner block Shield 164 Bed 1,2,4,agrees
+L-Dispatch-station,001,Base,1,29,agrees
+L-Dispatch-station,003,Raised insert,1,6,agrees
+L-Dispatch-station,004,Shelf,1,23,agrees
+L-Dispatch-station,006,Stop -510,2,4,agrees
+L-Dispatch-station,008,Captive pad -58 -496,4,0,agrees
+L-Dispatch-station,012,Rail bed,1,12,agrees
+L-Dispatch-station,014,Beam -80,1,9,agrees
+L-Dispatch-station,015,Beam 60,1,6,agrees
+L-Dispatch-station,017,Truck,1,6,agrees
+L-Dispatch-station,021,Arm,1,6,agrees
+L-Dispatch-station,022,Sole plate,1,23,agrees
+L-Dispatch-station,023,Land 17 Raised insert,4,2,agrees
+L-Issue-rack,001,plate,1,54,agrees
+L-Issue-rack,005,pan,1,17,agrees
+L-Issue-rack,006,sealed kit2,3,0,agrees
+L-Issue-rack,009,check valve cup,1,0,agrees
+L-Issue-rack,010,vacuum manifold,1,3,agrees
+L-Issue-rack,014,post-350_-305,1,5,agrees
+L-Issue-rack,015,post-350_155,1,7,agrees
+L-Issue-rack,016,post310_-305,1,7,agrees
+L-Issue-rack,017,post310_155,1,7,agrees
+L-Issue-rack,020,bridge,1,9,agrees
+L-Issue-rack,021,Sole plate,1,20,agrees
+L-Lot-gate,001,Foot,1,37,agrees
+L-Lot-gate,007,Tie,1,6,agrees
+L-Lot-gate,008,Guide support,1,14,agrees
+L-Lot-gate,011,Top rail -90,1,4,agrees
+L-Lot-gate,012,Top rail 70,1,11,agrees
+L-Lot-gate,015,Camera bracket,1,4,agrees
+L-Lot-gate,016,Scanner boom,1,4,agrees
+L-Lot-gate,017,Sole plate,1,28,agrees
+L-Lot-gate,018,Land 19 Strain bridge -112 -520,4,1,agrees
+L-Recovery-bench,001,Deck,1,53,agrees
+L-Recovery-bench,005,Grade liner,2,16,agrees
+L-Recovery-bench,007,6061 liner,1,14,agrees
+L-Recovery-bench,008,Grade cheek-1,1,5,agrees
+L-Recovery-bench,009,Grade cheek1,1,5,agrees
+L-Recovery-bench,010,Reuse cheek-1,1,5,agrees
+L-Recovery-bench,011,Reuse cheek1,1,5,agrees
+L-Recovery-bench,012,6061 cheek-1,1,3,agrees
+L-Recovery-bench,013,6061 cheek1,1,5,agrees
+L-Recovery-bench,015,Sealed vial,1,2,agrees
+L-Recovery-bench,016,Armature,1,2,agrees
+L-Recovery-bench,019,Head bracket,1,5,agrees
+L-Recovery-bench,020,Reach,1,7,agrees
+L-Recovery-bench,021,Drive bridge,1,5,agrees
+L-Recovery-bench,023,Y saddle,1,6,agrees
+L-Recovery-bench,024,Vertical rack,1,10,agrees
+L-Recovery-bench,026,X saddle,1,12,agrees
+L-Recovery-bench,028,Sole plate,1,18,agrees
+N01,005,mast-1,1,41,agrees
+N01,007,mast1,1,41,agrees
+N01,011,crosshead,1,56,agrees
+N01,017,load shoe-1,1,8,agrees
+N01,018,load shoe1,1,8,agrees
+N01,019,keeper toe-11,1,2,agrees
+N01,020,keeper toe11,1,7,agrees
+N01,023,kept foot,1,17,agrees
+N01,024,locator cheek-1-1,4,2,agrees
+N01,027,keeper lip-11,1,4,agrees
+N01,029,keeper lip11,1,4,agrees
+N01,030,grip-1,2,0,agrees
+N01,032,deck,1,16,agrees
+N01,033,guided catch-1,1,17,agrees
+N01,034,guided catch1,1,19,agrees
+N01,035,Sole plate,1,86,agrees
+N01,036,Land 34 keeper toe-11,4,2,agrees
+N01,040,truck body 1,1,34,agrees
+N01,041,blade-1 body 3,1,8,agrees
+N01,042,blade1 body 3,1,8,agrees
+N01,045,Rail bar 1,2,24,agrees
+N01,048,Stop lug,1,2,agrees
+N01,049,Fork drive plate,1,4,agrees
+N01,050,Gearbox pad,1,6,agrees
+N01,052,Lift motor adapter,1,9,agrees
+N01,054,Bearing cheek-1 outer,1,2,agrees
+N01,055,Bearing cheek-1 inner,1,6,agrees
+N01,056,Line shaft-1,1,4,agrees
+N01,057,Idler cheek-1 outer,4,2,agrees
+N01,060,Belt clamp-1,1,2,agrees
+N01,061,Clamp packer-1,2,6,agrees
+N01,062,Bearing cheek1 outer,2,2,agrees
+N01,064,Line shaft1,1,4,agrees
+N01,068,Belt clamp1,1,2,agrees
+N01,071,Jaw arm foot-1,1,8,agrees
+N01,072,Jaw arm-1,1,6,agrees
+N01,074,Jaw arm foot1,1,8,agrees
+N01,075,Jaw arm1,1,6,agrees
+N01,076,Travel stop 1,2,2,agrees
+N01,078,Floor packer 1,10,2,agrees
+N01,089,Head beam body 2 body 1,1,14,agrees
+N02,001,Foot plate,1,30,agrees
+N02,002,Latch mount,1,6,agrees
+N02,003,Guide foot,1,3,agrees
+N02,004,Guide base,1,3,agrees
+N02,006,Plunger,1,1,agrees
+N02,010,Guide cap,1,2,agrees
+N02,011,West rib,1,7,agrees
+N02,012,East rib,1,7,agrees
+N02,013,Rear bridge,1,6,agrees
+N02,014,West wing,2,5,agrees
+N02,016,Rear pad,1,3,agrees
+N02,020,West socket,1,1,agrees
+N02,021,East socket,1,1,agrees
+N02,022,Left button,3,1,agrees
+N02,027,Latch arm,1,2,agrees
+N02,028,Keeper tongue,1,1,agrees
+N02,029,Sole plate,1,14,agrees
+N03,001,bed,1,40,agrees
+N03,002,riser,1,20,agrees
+N03,003,cassette,1,31,agrees
+N03,004,remaining19,1,9,agrees
+N03,005,sheet,1,0,agrees
+N03,006,airKnife,1,2,agrees
+N03,007,stop-1-1,4,1,agrees
+N03,009,end-1,2,2,agrees
+N03,017,platen,1,10,agrees
+N03,021,shoe1,1,4,agrees
+N03,024,boom-1,1,6,agrees
+N03,025,boom1,1,4,agrees
+N03,026,secondSlide,1,4,agrees
+N03,027,firstSlide,1,10,agrees
+N03,028,Sole plate,1,12,agrees
+N03,029,bridge body 2,1,19,agrees
+N04,001,base,1,42,agrees
+N04,002,drive pedestal,1,22,agrees
+N04,006,Y magnetic follower,2,1,agrees
+N04,008,track-85,2,5,agrees
+N04,010,truck,1,13,agrees
+N04,011,insert,1,5,agrees
+N04,012,sheet,1,0,agrees
+N04,013,long shoe,1,0,agrees
+N04,014,short shoe,1,0,agrees
+N04,015,drawbar,1,8,agrees
+N04,017,keeper,1,2,agrees
+N04,018,datum-70,2,1,agrees
+N04,020,short datum,1,1,agrees
+N04,024,platen,1,5,agrees
+N04,026,column,1,8,agrees
+N04,027,tower,1,4,agrees
+N04,029,arm,1,4,agrees
+N04,030,Sole plate,1,20,agrees
+N04,031,Camera arm return,1,4,agrees
+N05,001,base,1,30,agrees
+N05,002,pillar-55,2,3,agrees
+N05,004,web-1,1,6,agrees
+N05,005,web1,1,9,agrees
+N05,009,post,1,13,agrees
+N05,010,stock-50collet,1,1,agrees
+N05,011,stock0collet,2,1,agrees
+N05,012,stock50bit,2,1,agrees
+N05,013,N05oldflange,1,0,agrees
+N05,016,leaf-50_-13,6,1,agrees
+N05,022,stock50collet,2,2,agrees
+N05,023,jaw0_-13,6,1,agrees
+N05,031,magazine,1,9,agrees
+N05,032,comb,1,8,agrees
+N05,033,stock-50flange,5,1,agrees
+N05,039,Deck extension,1,18,agrees
+N05,040,Sole plate,1,38,agrees
+N05,041,Feed slide,1,20,agrees
+N05,043,Feed ram,1,27,agrees
+N05,045,Feed post,1,4,agrees
+N05,046,Feed motor plate,1,2,agrees
+N06,001,Bed,1,76,agrees
+N06,004,Bin floor-1,1,4,agrees
+N06,005,Bin floor1,1,4,agrees
+N06,008,Optical pedestal,1,6,agrees
+N06,010,Runner-1,1,11,agrees
+N06,011,Runner1,1,13,agrees
+N06,012,Coupon,1,0,agrees
+N06,013,Brush stand-1,2,3,agrees
+N06,015,Brush spine,1,2,agrees
+N06,016,Conductive strip,1,0,agrees
+N06,017,Cheek-1,1,2,agrees
+N06,018,Grip-1,2,0,agrees
+N06,019,Cheek1,1,2,agrees
+N06,023,Sole plate,1,24,agrees
+N06,024,Land 38 Coupon,4,2,agrees
+N07,001,bed,1,56,agrees
+N07,002,-1lower arm,1,8,agrees
+N07,003,1lower arm,1,8,agrees
+N07,008,trough base,1,8,agrees
+N07,009,guillotine,1,0,agrees
+N07,014,feed trough,1,0,agrees
+N07,015,-1contact,2,0,agrees
+N07,017,lead,1,0,agrees
+N07,018,"finger(-1, -1)",4,0,agrees
+N07,027,-1spine,2,4,agrees
+N07,032,-1upper arm,1,5,agrees
+N07,033,1upper arm,1,5,agrees
+N07,034,quill,1,5,agrees
+N07,039,tower,1,8,agrees
+N07,040,cross support,1,8,agrees
+N07,041,Sole plate,1,20,agrees
+N07,042,payoff pedestal body 1,1,3,agrees
+N07,043,mandrel body 1,1,1,agrees
+N08,001,ground plate,1,80,agrees
+N08,002,reel rack,1,42,agrees
+N08,003,feeder shelf,1,16,agrees
+N08,005,uplook mount,1,3,agrees
+N08,006,draw carriage,1,13,agrees
+N08,007,runner base-1,2,8,agrees
+N08,009,reel stand 0,8,0,agrees
+N08,017,cantilever,1,8,agrees
+N08,019,slide-1,2,6,agrees
+N08,021,brace-1,2,2,agrees
+N08,023,lug-1,1,3,agrees
+N08,024,lug1,1,3,agrees
+N08,026,skid-1,1,7,agrees
+N08,027,skid1,1,7,agrees
+N08,028,steel target,1,0,agrees
+N08,049,column-1-215,1,7,agrees
+N08,050,column-1185,2,4,agrees
+N08,051,column1-215,1,7,agrees
+N08,055,Sole plate,1,38,agrees
+N08,056,Land 16 skid-1,4,2,agrees
+N08,060,Land 18 brace-1,4,2,agrees
+N09,001,Bed,1,73,agrees
+N09,006,Floor pedestal,1,10,agrees
+N09,007,Jamb supportL,2,12,agrees
+N09,010,Tie,1,10,agrees
+N09,011,End braceL,2,2,agrees
+N09,013,LugL,1,3,agrees
+N09,014,LugR,1,3,agrees
+N09,015,SkidL,1,7,agrees
+N09,016,SkidR,1,7,agrees
+N09,018,Centre witness,2,0,agrees
+N09,023,Quartz windowL,2,0,agrees
+N09,035,Gate guideR,1,8,agrees
+N09,036,Header,1,10,agrees
+N09,038,Sole plate,1,32,agrees
+N09,039,Land 6 SkidL,4,2,agrees
+N09,043,Land 13 End braceL,4,2,agrees
+N09,047,Fork post,1,8,agrees
+N09,049,Lift frame body 1,1,52,agrees
+N09,050,Corner block Rear baffle Roof1 1,2,4,agrees
+N10,001,rear column,1,35,agrees
+N10,002,tab-1,2,0,agrees
+N10,003,flex-1,2,0,agrees
+N10,006,sheet centre,1,0,agrees
+N10,008,crown ram,1,4,agrees
+N10,009,radius insert,1,2,agrees
+N10,010,printed nest,1,0,agrees
+N10,013,finger-1,2,2,agrees
+N10,020,sled-1,1,5,agrees
+N10,021,sled1,1,4,agrees
+N10,024,camera mount,1,2,agrees
+N10,025,sled0,1,6,agrees
+N10,027,Sole plate,1,22,agrees
+N10,028,Land 22 tab-1,4,2,agrees
+N10,032,Land 62 sheet centre,2,2,agrees
+N11,001,bed,1,28,agrees
+N11,007,edge guide-1,2,2,agrees
+N11,009,datum,1,4,agrees
+N11,010,fixture,1,6,agrees
+N11,011,slot-1,2,1,agrees
+N11,012,jaw-1,1,1,agrees
+N11,014,jaw1,1,1,agrees
+N11,015,M3 root envelope,1,0,agrees
+N11,022,X truck,1,10,agrees
+N11,024,Sole plate,1,12,agrees
+N11,025,Z slide body 3,1,13,agrees
+N11,026,Belt carrier plate,1,6,agrees
+N11,027,Carrier riser 1,2,3,agrees
+N11,029,Carrier riser 3,2,1,agrees
+N12,001,LPin14,2,3,agrees
+N12,002,LAnchor,1,6,agrees
+N12,004,RAnchor,1,8,agrees
+N12,005,Bed,1,29,agrees
+N12,006,LFoot,1,9,agrees
+N12,007,RFoot,1,6,agrees
+N12,008,Lever,1,2,agrees
+N12,013,Grip,1,0,agrees
+N12,020,LForcePad,2,5,agrees
+N12,022,Bridge,1,28,agrees
+N12,023,LGuideShoe,1,4,agrees
+N12,024,RGuideShoe,1,4,agrees
+N12,027,Ballast,1,24,agrees
+N12,028,LStop,2,2,agrees
+N12,030,LRail,1,6,agrees
+N12,031,RRail,1,6,agrees
+N12,032,Sole plate,1,20,agrees
+N13,001,Adapter insert,1,62,agrees
+N13,002,Cassette,1,16,agrees
+N13,003,right heel,2,8,agrees
+N13,004,right web,1,8,agrees
+N13,006,Master,1,28,agrees
+N13,007,Rail,1,4,agrees
+N13,008,Foot-195,2,3,agrees
+N13,010,Splice,1,2,agrees
+N13,011,left web,1,8,agrees
+N13,012,Captive stud-195,2,1,agrees
+N13,014,Anchor-195,2,4,agrees
+N13,016,Cheek-140,2,2,agrees
+N13,024,Round,2,1,agrees
+N13,026,Index pillar,1,7,agrees
+N13,027,Index pad,1,1,agrees
+N13,030,Vacuum beam,1,6,agrees
+N13,033,Sole plate,1,24,agrees
+N14,001,-408 post -272,1,4,agrees
+N14,002,-408 post 252,1,2,agrees
+N14,003,408 post -272,1,10,agrees
+N14,004,408 post 252,1,6,agrees
+N14,005,left pocket -1,4,2,agrees
+N14,009,left,2,0,agrees
+N14,015,plenum,1,12,agrees
+N14,022,camera bracket,1,4,agrees
+N14,023,cap 336,1,6,agrees
+N14,025,arm -22,1,4,agrees
+N14,026,arm 22,1,2,agrees
+N14,027,web,1,21,agrees
+N14,028,cap 391,1,9,agrees
+N14,030,Sole plate,1,32,agrees
+N14,031,Land 2 left pocket -1,4,4,agrees
+N14,035,Land 1 left,4,2,agrees
+N14,039,Land 11 -408 Y track,2,8,agrees
+N14,041,Land 17 408 Y track,2,6,agrees
+N15,001,sole,1,28,agrees
+N15,004,scale,1,2,agrees
+N15,005,feed hose,2,1,agrees
+N15,007,feed flexible tail,2,1,agrees
+N15,011,follower,1,3,agrees
+N15,019,floating plate,1,3,agrees
+N15,021,sealed twin pouch,1,11,agrees
+N15,022,feed hook,1,2,agrees
+N15,023,return hook,1,2,agrees
+N15,024,lifting rim,1,9,agrees
+N15,025,feed jaw,1,4,agrees
+N15,026,return jaw,1,4,agrees
+N15,028,lift ram,1,4,agrees
+N15,029,guide-1,1,6,agrees
+N15,030,guide1,1,2,agrees
+N15,032,box boom,1,16,agrees
+N15,033,guided truck,1,14,agrees
+N15,035,"lintel(-1, -260)",1,7,agrees
+N15,036,"lintel(-1, 185)",1,4,agrees
+N15,037,"lintel(1, -260)",2,4,agrees
+N15,039,Sole plate,1,12,agrees
+N16,006,Pin plate,1,6,agrees
+N16,007,Support L-1,4,1,agrees
+N16,011,Fork clamp L,1,2,agrees
+N16,012,Fork clamp R,1,6,agrees
+N16,013,Brace L,2,2,agrees
+N16,015,Lug L,1,3,agrees
+N16,016,Lug R,1,3,agrees
+N16,017,Skid L,1,7,agrees
+N16,018,Skid R,1,7,agrees
+N16,022,Foil (drawn in Stencils/),1,0,agrees
+N16,026,Scope arm,1,4,agrees
+N16,027,Skid body 1,1,68,agrees
+N16,028,Cassette hanger L,1,18,agrees
+N16,029,Cassette hanger R,1,12,agrees
+N16,033,Bridge,1,38,agrees
+N16,034,Service block,1,2,agrees
+N16,035,Sole plate,1,32,agrees
+N16,036,Land 7 Skid L,4,2,agrees
+N16,040,Land 9 Brace L,4,2,agrees
+N16,044,Turn plate,1,21,agrees
+N16,047,Backup jack well,1,0,agrees
+N16,048,Fork tie,1,6,agrees
+N16,049,Lift plate body 1,1,49,agrees
+N17,001,Pan,1,40,agrees
+N17,009,Locked F240,1,0,agrees
+N17,014,Vacuum manifold,1,8,agrees
+N17,015,Short slide ram,1,2,agrees
+N17,016,Intermediate lift shoe,1,2,agrees
+N17,021,Guard -125,1,13,agrees
+N17,022,Guard 120,1,15,agrees
+N17,024,Sole plate,1,30,agrees
+N17,025,Roof body 2,1,55,agrees
+N17,026,Synchronous extension body 2,1,32,agrees
+N18,001,Shelf,1,22,agrees
+N18,002,Tunnel floor,1,44,agrees
+N18,005,Cross saddle,1,60,agrees
+N18,008,Lift guide-1,2,3,agrees
+N18,010,Side slide-1,1,5,agrees
+N18,011,Side slide1,1,5,agrees
+N18,012,Lift base-1,1,20,agrees
+N18,013,Lift base1,1,18,agrees
+N18,016,Origin guide-1,1,4,agrees
+N18,017,Origin guide1,1,6,agrees
+N18,018,Origin slide-1,1,5,agrees
+N18,019,Origin slide1,1,3,agrees
+N18,020,Foot,1,6,agrees
+N18,021,Cheek-1-1,4,2,agrees
+N18,025,P480,1,16,agrees
+N18,032,Wall-1,1,20,agrees
+N18,033,Wall1,1,36,agrees
+N18,034,Sill outer,2,6,agrees
+N18,035,Ceiling1120,1,4,agrees
+N18,041,Brace-1,2,2,agrees
+N18,043,Lug-1,1,3,agrees
+N18,044,Lug1,1,3,agrees
+N18,045,Skid-1,1,9,agrees
+N18,046,Skid1,1,7,agrees
+N18,049,Door inner,2,2,agrees
+N18,051,Ceiling310,1,8,agrees
+N18,052,Ceiling520,1,15,agrees
+N18,056,Sole plate,1,95,agrees
+N18,057,Land 53 Lift drive inner,2,4,agrees
+N18,059,Land 2 Foot,4,2,agrees
+N18,063,Land 7 Cheek-1-1,8,2,agrees
+N18,071,Door hanger inner,2,6,agrees
+N19,001,Upright-355-295,1,16,agrees
+N19,002,Upright315-295,1,14,agrees
+N19,003,Rim-120,1,2,agrees
+N19,004,Rim113,1,3,agrees
+N19,005,Seat gasket-120,4,0,agrees
+N19,009,"Pivot plinth(-120, -531)",4,1,agrees
+N19,013,outer seal,2,0,agrees
+N19,015,Eccentric socket,1,1,agrees
+N19,016,outer panel,2,0,agrees
+N19,017,outer journal,4,0,agrees
+N19,028,Vacuum shoe,1,0,agrees
+N19,035,Bridge,1,26,agrees
+N19,036,Sole plate,1,36,agrees
+N19,037,Land 45 Rim-120,4,2,agrees
+N19,041,Land 28 outer panel,4,2,agrees
+N19,045,Key beam body 2,1,23,agrees
+N19,046,Label head plate,1,5,agrees
+N20,001,Tray mount-1,2,1,agrees
+N20,003,Rear curb,1,6,agrees
+N20,004,Scoop,1,6,agrees
+N20,007,Front curb,1,4,agrees
+N20,008,Land 26 Fall1,1,4,agrees
+N20,009,Fall1,2,2,agrees
+N20,011,Apron bracket-1,2,2,agrees
+N20,013,Bridge,1,8,agrees
+N20,016,Centre lip,1,0,agrees
+N20,017,Wings,1,0,agrees
+N20,020,Crossbar,1,4,agrees
+N20,023,Sole plate,1,32,agrees
+N20,028,Land 28 Front curb,2,2,agrees
+N20,030,Land 24 Bridge,2,6,agrees
+N20,032,Land 25 Fall0,1,4,agrees
+N20,033,Suction pipe,1,6,agrees
+S-Dry-exchange,001,Mount,1,48,agrees
+S-Dry-exchange,003,Magnet carriage,1,4,agrees
+S-Dry-exchange,004,Continuous slip sheet,1,11,agrees
+S-Dry-exchange,005,Keeper,1,2,agrees
+S-Dry-exchange,006,Dedicated liner bottom,1,8,agrees
+S-Dry-exchange,007,entry end stop,2,0,agrees
+S-Dry-exchange,011,Sealed return,1,6,agrees
+S-Dry-exchange,012,Seal,1,0,agrees
+S-Dry-exchange,013,Witness,1,0,agrees
+S-Dry-exchange,016,"Fence (-85, -290)",2,0,agrees
+S-Dry-exchange,017,"Fence (-85, -92)",1,6,agrees
+S-Dry-exchange,019,"Fence (75, -290)",1,2,agrees
+S-Dry-exchange,020,"Fence (75, -92)",1,3,agrees
+S-Dry-exchange,021,"Fence (75, 108)",1,2,agrees
+S-Dry-exchange,022,entry shutter,2,2,agrees
+S-Dry-exchange,024,entry hanger,2,5,agrees
+S-Dry-exchange,026,Lid bridge,1,8,agrees
+S-Dry-exchange,030,Sole plate,1,12,agrees
+S-Reference-witness,001,Bed,1,60,agrees
+S-Reference-witness,011,Forcer,1,6,agrees
+S-Reference-witness,012,Saddle,1,8,agrees
+S-Reference-witness,016,Master pallet,1,8,agrees
+S-Reference-witness,017,Step20,1,2,agrees
+S-Reference-witness,018,Step40,1,4,agrees
+S-Reference-witness,019,Check mass,1,2,agrees
+S-Reference-witness,023,Bridge,1,14,agrees
+S-Reference-witness,024,Screen-130,1,4,agrees
+S-Reference-witness,025,Screen126,1,4,agrees
+S-Reference-witness,026,Side-210,1,4,agrees
+S-Reference-witness,027,Side206,1,4,agrees
+S-Reference-witness,028,Dust lid,1,8,agrees
+S-Reference-witness,029,Sole plate,1,14,agrees
+S-Reference-witness,030,Corner block Screen-130 Bed 1,2,4,agrees
+S-Reference-witness,032,Corner block Screen126 Bed 1,2,4,agrees
+S-Reference-witness,034,Corner block Side-210 Bed 1,2,4,agrees
+S-Reference-witness,036,Corner block Side206 Bed 1,2,4,agrees
+S-Service-cassette,001,Bed,1,29,agrees
+S-Service-cassette,002,LPad,1,5,agrees
+S-Service-cassette,003,RPad,1,7,agrees
+S-Service-cassette,008,Pogo,1,1,agrees
+S-Service-cassette,012,Keeper,1,6,agrees
+S-Service-cassette,019,Cross,1,15,agrees
+S-Service-cassette,021,LRib,1,3,agrees
+S-Service-cassette,022,RRib,1,2,agrees
+S-Service-cassette,023,Rack,1,2,agrees
+S-Service-cassette,024,Sole plate,1,12,agrees
+S-Utility-witness,001,Footplate,1,36,agrees
+S-Utility-witness,002,Telemetry manifold,1,24,agrees
+S-Utility-witness,003,Riser -61,1,10,agrees
+S-Utility-witness,004,Riser 45,1,4,agrees
+S-Utility-witness,006,Guide -61,2,2,agrees
+S-Utility-witness,014,Belt dog,1,10,agrees
+S-Utility-witness,015,Truck -61,2,2,agrees
+S-Utility-witness,017,Base optical link,3,0,agrees
+S-Utility-witness,021,Bridge,1,15,agrees
+S-Utility-witness,026,Return land,4,1,agrees
+S-Utility-witness,030,Optical seat,1,0,agrees
+S-Utility-witness,032,F240 clamped reference U01,1,4,agrees
+S-Utility-witness,033,Sole plate,1,20,agrees
+S-Utility-witness,034,Land 24 F240 clamped reference U01,4,2,agrees
+Frame,001,Nest spacer,16,10,agrees
+Frame,003,Nest spacer,8,2,agrees
+Frame,168,Rear anchor,4,6,agrees
+Frame,169,Bearer cheek,3,37,agrees
+Frame,170,Tunnel bearer,3,23,agrees
+Frame,178,Bearer cheek,1,19,agrees
+Frame,179,Tunnel bearer,1,42,agrees
+Frame,180,Tunnel divider,1,18,agrees
+Frame,181,Tunnel divider,1,18,agrees
+Frame,182,Tunnel divider,1,0,agrees
+Frame,183,Tunnel divider,1,18,agrees
+Frame,184,Tunnel divider,1,19,agrees
+Frame,185,Mast dock,2,0,agrees
+Frame,385,Tunnel riser,4,6,agrees
+Frame,386,Tunnel riser,3,0,agrees
+Frame,392,Tunnel riser,1,0,agrees
+Frame,437,Shelf tie,128,0,agrees
+Frame,461,Shelf tie,1,6,agrees
+Frame,476,Shelf tie,1,6,agrees
+Frame,567,Drawer post N02-9,48,2,agrees
+Frame,569,Drawer post N02-9,40,1,agrees
+Frame,581,Drawer post N02-47,8,1,agrees
+Frame,663,Nose web 558.0,8,0,agrees
+Frame,666,Nose web 561.0,1,2,agrees
+Frame,670,Nose web 565.0,1,2,agrees
+Frame,673,Nose web 568.0,7,2,agrees
+Frame,680,Nose web 575.0,1,1,agrees
+Frame,681,Nose web 576.0,4,4,agrees
+Frame,682,Nose web 577.0,1,2,agrees
+Frame,683,Nose web 578.0,1,2,agrees
+Frame,687,Nose web 582.0,1,2,agrees
+Frame,688,Nose web 583.0,14,2,agrees
+Frame,691,Nose web 586.0,1,0,agrees
+Frame,694,Nose web 589.0,3,1,agrees
+Frame,706,Nose web 601.0,4,4,agrees
+Frame,707,Nose web 602.0,1,2,agrees
+Frame,708,Nose web 603.0,1,2,agrees
+Frame,712,Nose web 607.0,1,2,agrees
+Frame,713,Nose web 568.1,23,2,agrees
+Frame,717,Nose web 572.1,1,3,agrees
+Frame,720,Nose web 575.1,3,1,agrees
+Frame,722,Nose web 577.1,2,3,agrees
+Frame,728,Nose web 583.1,38,2,agrees
+Frame,731,Nose web 586.1,1,3,agrees
+Frame,734,Nose web 589.1,4,1,agrees
+Frame,739,Nose web 594.1,1,3,agrees
+Frame,741,Nose web 596.1,1,3,agrees
+Frame,746,Nose web 601.1,1,4,agrees
+Frame,747,Nose web 602.1,2,1,agrees
+Frame,748,Nose web 603.1,2,2,agrees
+Frame,757,Nose web 572.2,1,1,agrees
+Frame,793,Interface: sole plate of lock unit under nest 1,4,8,agrees
+Frame,794,Interface: sole plate of lock unit under nest 2,16,12,agrees
+Frame,796,Interface: sole plate of lock unit under nest 4,2,8,agrees
+Frame,808,Interface: sole plate of lock unit under nest 16,2,8,agrees

@@ -1,0 +1,15 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,line camera
+2,DIO8,1,E-Harness/Y2a Electric gripper L ready
+2,DIO8,2,E-Harness/Y2a Electric gripper L in position
+2,DIO8,3,E-Harness/Y2b Electric gripper R ready
+2,DIO8,4,E-Harness/Y2b Electric gripper R in position
+2,DIO8,9,E-Harness/Y2a Electric gripper L start
+2,DIO8,10,E-Harness/Y2a Electric gripper L direction
+2,DIO8,11,E-Harness/Y2b Electric gripper R start
+2,DIO8,12,E-Harness/Y2b Electric gripper R direction
+3,RL8,1,test module
+4,LC3,1,test module

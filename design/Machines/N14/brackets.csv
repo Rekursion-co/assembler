@@ -1,0 +1,60 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J389,arm 22,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x28 mm. Leave it overnight"
+2,glue on the bench,J391,motor of -408 linear motor,,,,,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 29x30 mm. Leave it overnight"
+3,glue on the bench,J393,motor of 408 linear motor,,,,,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 20x29 mm. Leave it overnight"
+4,glue on the bench,J396,arm 22,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 10x24 mm. Leave it overnight"
+5,join on the bench,J399,motor of brake drive,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+6,glue on the bench,J402,pressure switch 74,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 8x8 mm. Leave it overnight"
+7,screw on,unit of X motor,J388,2 x M5x12,4.8,from above,"(1015.0, 2521.0, 755.5) (1015.0, 2551.0, 755.5)",threads of the bought part
+8,glue in the machine,J389,unit of X motor,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 18x32 mm. Leave it overnight"
+9,screw on,J390,carriage of -408 linear motor,"4 x M3x10, 4 x M3x12",1.0,from above,"(565.0, 2525.0, 775.0) (565.0, 2595.0, 775.0) (585.0, 2525.0, 775.0) (585.0, 2595.0, 775.0) (565.0, 2545.0, 775.0) (565.0, 2615.0, 775.0) (585.0, 2545.0, 775.0) (585.0, 2615.0, 775.0)",threads of the bought part
+10,screw on,J400,rail of brake drive,2 x M4x12,2.4,from the front (towards +y),"(1068.0, 2394.0, 765.73) (1068.0, 2394.0, 825.73)",
+11,screws of the machine parts,Sole plate,Land 6 right pocket 1,,,,,see joints.csv and screws.csv
+12,screws of the machine parts,Sole plate,Land 5 right pocket -1,,,,,see joints.csv and screws.csv
+13,screws of the machine parts,Sole plate,Land 2 left pocket -1,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Sole plate,Land 3 left pocket 1,,,,,see joints.csv and screws.csv
+15,screw on,J386,carriage of X motor,"1 x M5x12, 2 x M5x16",4.8,from above,"(950.0, 2521.0, 800.0) (950.0, 2551.0, 800.0) (980.0, 2551.0, 800.0)",threads of the bought part
+16,screw on,unit of X motor,J387,2 x M5x10,4.8,from above,"(915.0, 2521.0, 755.5) (915.0, 2551.0, 755.5)",threads of the bought part
+17,screw on,J387,arm -22,"3 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(973.0, 2472.5, 834.0) (973.0, 2536.5, 811.0) (973.0, 2536.5, 834.0) (973.0, 2483.5, 811.0)",
+18,screw on,J387,J388,2 x M5x12,4.8,from below,"(954.5, 2557.0, 747.5) (1001.5, 2561.0, 747.5)",
+19,screw on,cap 336,J390,4 x M5x12,4.8,from above,"(574.5, 2574.5, 796.0) (586.5, 2605.5, 796.0) (574.5, 2605.5, 796.0) (586.5, 2574.5, 796.0)",
+20,screw on,rack of -408 linear motor,Land 11 -408 Y track,4 x M5x20,4.8,from the right (towards -x),"(608.0, 2213.32, 693.5) (608.0, 2252.32, 694.5) (608.0, 2447.68, 693.5) (608.0, 2486.68, 694.5)",
+21,screw on,rack of -408 linear motor,-408 post -272,2 x M5x20,4.8,from the right (towards -x),"(608.0, 2076.5, 693.5) (608.0, 2099.5, 694.5)",
+22,screw on,J391,J390,2 x M3x12,1.0,from the right (towards -x),"(591.0, 2577.05, 777.9) (591.0, 2588.05, 779.9)",
+23,screw on,rail of -408 linear motor,Land 11 -408 Y track,4 x M5x16,4.8,from above,"(580.5, 2218.32, 754.0) (583.5, 2252.32, 754.0) (580.5, 2452.68, 754.0) (583.5, 2486.68, 754.0)",
+24,screw on,J392,carriage of 408 linear motor,"6 x M3x10, 2 x M3x12",1.0,from above,"(1374.5, 2540.0, 773.0) (1374.5, 2590.0, 773.0) (1389.5, 2540.0, 773.0) (1389.5, 2590.0, 773.0) (1374.5, 2550.0, 773.0) (1374.5, 2600.0, 773.0) (1389.5, 2550.0, 773.0) (1389.5, 2600.0, 773.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+25,screw on,rack of 408 linear motor,Land 17 408 Y track,4 x M5x20,4.8,from the left (towards +x),"(1392.0, 2213.32, 693.5) (1392.0, 2252.32, 694.5) (1392.0, 2447.68, 693.5) (1392.0, 2486.68, 694.5)","finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+26,screw on,rack of 408 linear motor,408 post -272,2 x M5x20,4.8,from the left (towards +x),"(1392.0, 2076.5, 693.5) (1392.0, 2099.5, 694.5)","finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+27,screw on,J393,J392,2 x M3x12,1.0,from the left (towards +x),"(1370.0, 2534.9, 775.9) (1370.0, 2544.9, 777.9)",
+28,screw on,rail of 408 linear motor,J394,"3 x M5x12, 1 x M5x16",4.8,from above,"(1376.5, 2108.43, 755.0) (1387.5, 2147.43, 755.0) (1376.5, 2147.43, 755.0) (1387.5, 2108.43, 755.0)","finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+29,screw on,J394,408 post -272,"3 x M5x16, 1 x M5x20",4.8,from the back (towards -y),"(1396.5, 2104.0, 721.5) (1411.5, 2104.0, 749.5) (1396.5, 2104.0, 749.5) (1411.5, 2104.0, 721.5)",
+30,screw on,rail of 408 linear motor,J395,"2 x M5x12, 2 x M5x16",4.8,from above,"(1376.5, 2568.57, 755.0) (1387.5, 2608.57, 755.0) (1376.5, 2608.57, 755.0) (1387.5, 2568.57, 755.0)","finger tight only: torque comes with ""tighten the second rail"" of N14/Y2"
+31,fix the first rail,408 linear motor,-408 linear motor,,,,,pair N14/Y2: only -408 linear motor: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.009 mm in 100 mm
+32,run the travel,408 linear motor,-408 linear motor,,,,,"pair N14/Y2: drives without power, a lift held from below. 408 linear motor is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. 408 linear motor finds its own place"
+33,tighten the second rail,408 linear motor,-408 linear motor,,,,,"pair N14/Y2: stop the driven part at each screw place of 408 linear motor and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+34,shim,408 linear motor,-408 linear motor,,,,,"pair N14/Y2: dial gauge on the driven part: error over the travel at most 0.009 mm. Fill what is left under 408 linear motor with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of -408 linear motor"
+35,glue,408 linear motor,-408 linear motor,,,,,"pair N14/Y2: last of all: a bead of toughened epoxy along the edges of 408 linear motor and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+36,screw on,408 post 252,J395,"3 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1392.0, 2601.5, 721.5) (1392.0, 2617.5, 747.5) (1392.0, 2601.5, 747.5) (1392.0, 2617.5, 721.5)",
+37,screw on,J396,carriage of brake drive,"2 x M3x10, 2 x M3x12",1.0,from the left (towards +x),"(1054.0, 2396.5, 755.0) (1054.0, 2411.5, 755.0) (1054.0, 2396.5, 765.0) (1054.0, 2411.5, 765.0)",threads of the bought part
+38,screw on,J397,rack of brake drive,2 x M5x16,4.8,from the front (towards +y),"(960.5, 2431.0, 772.9) (961.5, 2431.0, 831.9)",
+39,screw on,J397,J396,2 x M4x16,2.4,from the left (towards +x),"(1014.0, 2424.0, 791.4) (1014.0, 2426.0, 801.4)",
+40,screw on,J398,rack of brake drive,2 x M3x12,1.0,from the right (towards -x),"(966.0, 2434.9, 764.5) (966.0, 2435.9, 698.5)",
+41,screw on,J398,J397,2 x M4x16,2.4,from below,"(971.0, 2427.0, 768.4) (989.0, 2427.0, 768.4)",
+42,screw on,J399,plenum,2 x M4x12,2.4,from above,"(940.0, 2383.0, 750.0) (952.0, 2385.0, 750.0)",
+43,screw on,J401,rail of brake drive,2 x M4x16,2.4,from the front (towards +y),"(1068.0, 2394.0, 837.73) (1068.0, 2394.0, 909.73)",
+44,screw on,J402,rail of brake drive,"1 x M5x20, 1 x M5x12",4.8,from the right (towards -x),"(1072.0, 2398.5, 786.36) (1072.0, 2399.5, 813.36)",
+45,screws of the machine parts,Sole plate,Land 17 408 Y track,,,,,see joints.csv and screws.csv
+46,screws of the machine parts,Sole plate,Land 11 -408 Y track,,,,,see joints.csv and screws.csv
+47,screws of the machine parts,Sole plate,Land 4 right,,,,,see joints.csv and screws.csv
+48,screws of the machine parts,Sole plate,Land 1 left,,,,,see joints.csv and screws.csv
+49,screws of the machine parts,Sole plate,408 pad 252,,,,,see joints.csv and screws.csv
+50,screws of the machine parts,Sole plate,-408 pad 252,,,,,see joints.csv and screws.csv
+51,screws of the machine parts,Land 3 left pocket 1,left pocket 1,,,,,see joints.csv and screws.csv
+52,screws of the machine parts,Land 2 left pocket -1,left pocket -1,,,,,see joints.csv and screws.csv
+53,screws of the machine parts,Land 6 right pocket 1,right pocket 1,,,,,see joints.csv and screws.csv
+54,screws of the machine parts,Land 5 right pocket -1,right pocket -1,,,,,see joints.csv and screws.csv
+55,screws of the machine parts,Sole plate,408 pad -272,,,,,see joints.csv and screws.csv
+56,screws of the machine parts,Sole plate,-408 pad -272,,,,,see joints.csv and screws.csv
+57,screws of the machine parts,web,cap 391,,,,,see joints.csv and screws.csv
+58,screws of the machine parts,plenum,force cell,,,,,see joints.csv and screws.csv
+59,screws of the machine parts,camera,camera bracket,,,,,see joints.csv and screws.csv

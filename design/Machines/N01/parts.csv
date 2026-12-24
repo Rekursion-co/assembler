@@ -1,0 +1,91 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,rail shoe-1-1,9,BUY,purchased,84x48x34.5,0.312,none,mechanical,504.4,0
+002,rail shoe1-1,12,BUY,purchased,84x48x34.5,0.312,none,mechanical,512.3,0
+003,rail shoe-11,31,BUY,purchased,84x48x34.5,0.312,none,mechanical,473.7,0
+004,rail shoe11,36,BUY,purchased,84x48x34.5,0.312,none,mechanical,496.3,0
+005,mast-1,15,MAKE,EN AW-6082-T651,60x100x2436,39.4632,"clear anodise 10 um, mask bores",mechanical,5952.6,41
+006,belt column-1,16 A41 A42 A43,BUY,purchased,36x36x2519,3.56,none,mechanical,35.0,0
+007,mast1,41,MAKE,EN AW-6082-T651,60x100x2436,39.4632,"clear anodise 10 um, mask bores",mechanical,3906.6,41
+008,belt column1,42 A53 A54 A55,BUY,purchased,36x36x2519,3.56,none,mechanical,35.0,0
+009,braked servo,4,BUY,purchased,60x105x60,2.31,none,axis N01/Z6,110.0,0
+010,travel servo,2 A19,BUY,purchased,82x82x414,1.7568,none,axis N01/X1,113.2,0
+011,crosshead,5,MAKE,EN AW-6082-T651,586x160x40,10.1261,"clear anodise 10 um, mask bores",mechanical,1329.3,56
+012,linear motor-1,26,BUY,purchased,48x820x40,1.5744,none,axis N01/Y5,1329.3,0
+013,linear motor1,52,BUY,purchased,48x820x40,1.5744,none,axis N01/Y5,167.9,0
+014,fork drive,6,BUY,purchased,84x160x52,0.5443,none,mechanical,110.0,0
+015,jaw drive-1,18,BUY,purchased,175x20x20,0.0874,none,axis N01/X2,526.0,0
+016,jaw drive1,44,BUY,purchased,175x20x20,0.0874,none,axis N01/X3,86.7,0
+017,load shoe-1,27,MAKE,EN AW-6082-T651,40x200x36,0.7776,"clear anodise 10 um, mask bores",mechanical,146.1,8
+018,load shoe1,53,MAKE,EN AW-6082-T651,40x200x36,0.7776,"clear anodise 10 um, mask bores",mechanical,146.2,8
+019,keeper toe-11,34,MAKE,S275JR,86x8x9,0.0486,zinc phosphate and oil,loose tool or test piece,39.9,2
+020,keeper toe11,39,MAKE,S275JR,86x8x9,0.0486,zinc phosphate and oil,loose tool or test piece,399.7,7
+021,transfer belt-1 (drawn in Units/),30,UNIT,NBR 70 Shore A,40x740x2,0.071,,mechanical,10.0,0
+022,transfer belt1 (drawn in Units/),56,UNIT,NBR 70 Shore A,40x740x2,0.071,,mechanical,10.0,0
+023,kept foot,8,MAKE,EN AW-6082-T651,86x184x28,1.1963,"clear anodise 10 um, mask bores",loose tool or test piece,399.7,17
+024,locator cheek-1-1,10,MAKE,EN AW-6082-T651,23x93x28,0.1617,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+025,locator cheek1-1,13,MAKE,EN AW-6082-T651,23x93x28,0.1617,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+026,locator cheek-11,32,MAKE,EN AW-6082-T651,23x93x28,0.1617,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+027,keeper lip-11,33,MAKE,S275JR,86x8x11,0.0594,zinc phosphate and oil,loose tool or test piece,35.0,4
+028,locator cheek11,37,MAKE,EN AW-6082-T651,23x93x28,0.1617,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+029,keeper lip11,38,MAKE,S275JR,86x8x11,0.0594,zinc phosphate and oil,loose tool or test piece,35.0,4
+030,grip-1,19,MAKE,NBR 70 Shore A,2x60x8,0.0012,none,mechanical,10.0,0
+031,grip1,45,MAKE,NBR 70 Shore A,2x60x8,0.0012,none,mechanical,10.0,0
+032,deck,7,MAKE,EN AW-6082-T651,480x200x8,2.0736,"clear anodise 10 um, mask bores",loose tool or test piece,135.9,16
+033,guided catch-1,17,MAKE,EN AW-6082-T651,12x148x150,0.7193,"clear anodise 10 um, mask bores",mechanical,444.4,17
+034,guided catch1,43,MAKE,EN AW-6082-T651,12x148x150,0.7193,"clear anodise 10 um, mask bores",mechanical,110.0,19
+035,Sole plate,B001,MAKE,EN AW-6082-T651,1216x1097x10,36.0167,"clear anodise 10 um, mask bores",loose tool or test piece,338.5,86
+036,Land 34 keeper toe-11,B006,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,214.8,2
+037,Land 34 keeper toe-11,B007,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,197.2,2
+038,Land 39 keeper toe11,B008,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,338.5,2
+039,Land 39 keeper toe11,B009,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,268.2,2
+040,truck body 1,1a 1b 1c 1d,MAKE,EN AW-6082-T651,800x800x54,92.8868,"clear anodise 10 um, mask bores",mechanical,5952.6,34
+041,blade-1 body 3,29a 29b 29c,MAKE,S275JR,40x716.5x14,2.5853,zinc phosphate and oil,mechanical,110.0,8
+042,blade1 body 3,55a 55b 55c,MAKE,S275JR,40x668.5x14,2.4105,zinc phosphate and oil,mechanical,110.0,8
+043,Floor rail 1,A1,BUY,profile rail,1210x23x5.5,0.4592,none,loose tool or test piece,110.0,0
+044,Floor rail 2,A2,BUY,profile rail,1210x23x5.5,0.4592,none,loose tool or test piece,110.0,0
+045,Rail bar 1,A17,MAKE,S275JR,1210x40x10,3.7994,zinc phosphate and oil,loose tool or test piece,110.0,24
+046,Rail bar 2,A18,MAKE,S275JR,1210x40x10,3.7994,zinc phosphate and oil,loose tool or test piece,110.0,24
+047,Travel rack,A3,BUY,gear rack,1005x25x20,1.508,none,loose tool or test piece,110.0,0
+048,Stop lug,A4,MAKE,S275JR,30x60x32,0.4522,zinc phosphate and oil,mechanical,110.0,2
+049,Fork drive plate,A20,MAKE,EN AW-6082-T651,100x100x10,0.27,"clear anodise 10 um, mask bores",mechanical,110.0,4
+050,Gearbox pad,A35,MAKE,EN AW-6082-T651,96x100x5,0.1296,"clear anodise 10 um, mask bores",mechanical,35.0,6
+051,Lift worm gearbox,A36,BUY,worm gearbox,78x123x121.5,3.497,none,mechanical,110.0,0
+052,Lift motor adapter,A37,MAKE,EN AW-6082-T651,100x12x100,0.324,"clear anodise 10 um, mask bores",mechanical,110.0,9
+053,Second lift brake,A21,BUY,spring-applied brake,50x102x102,1.5606,none,brake,110.0,0
+054,Bearing cheek-1 outer,A38,MAKE,EN AW-6082-T651,12x96x81,0.2519,"clear anodise 10 um, mask bores",mechanical,110.0,2
+055,Bearing cheek-1 inner,A39,MAKE,EN AW-6082-T651,12x96x81,0.2519,"clear anodise 10 um, mask bores",mechanical,110.0,6
+056,Line shaft-1,A40,MAKE,"C45 ground, h6",274x15x15,0.38,zinc phosphate and oil,mechanical,110.0,2
+057,Idler cheek-1 outer,A44,MAKE,EN AW-6082-T651,10x34x34,0.0312,"clear anodise 10 um, mask bores",mechanical,35.0,2
+058,Idler cheek-1 inner,A45,MAKE,EN AW-6082-T651,10x34x34,0.0312,"clear anodise 10 um, mask bores",mechanical,35.0,2
+059,Mast rail-1,A46 A47,BUY,profile rail,28x34x2100,1.6031,none,mechanical,110.0,0
+060,Belt clamp-1,A48,MAKE,EN AW-6082-T651,116x12x40,0.1503,"clear anodise 10 um, mask bores",mechanical,35.0,2
+061,Clamp packer-1,A49,MAKE,EN AW-6082-T651,52x8.5x40,0.0477,"clear anodise 10 um, mask bores",mechanical,35.0,6
+062,Bearing cheek1 outer,A50,MAKE,EN AW-6082-T651,12x96x81,0.2519,"clear anodise 10 um, mask bores",mechanical,110.0,2
+063,Bearing cheek1 inner,A51,MAKE,EN AW-6082-T651,12x96x81,0.2519,"clear anodise 10 um, mask bores",mechanical,110.0,2
+064,Line shaft1,A52,MAKE,"C45 ground, h6",274x15x15,0.38,zinc phosphate and oil,mechanical,110.0,2
+065,Idler cheek1 outer,A56,MAKE,EN AW-6082-T651,10x34x34,0.0312,"clear anodise 10 um, mask bores",mechanical,35.0,2
+066,Idler cheek1 inner,A57,MAKE,EN AW-6082-T651,10x34x34,0.0312,"clear anodise 10 um, mask bores",mechanical,35.0,2
+067,Mast rail1,A58 A59,BUY,profile rail,28x34x2100,1.6031,none,mechanical,110.0,0
+068,Belt clamp1,A60,MAKE,EN AW-6082-T651,116x12x40,0.1503,"clear anodise 10 um, mask bores",mechanical,35.0,2
+069,Clamp packer1,A61,MAKE,EN AW-6082-T651,52x8.5x40,0.0477,"clear anodise 10 um, mask bores",mechanical,35.0,6
+070,Jaw rail-1,A23 A24,BUY,profile rail,172x27x13,0.0679,none,mechanical,35.0,0
+071,Jaw arm foot-1,A29,MAKE,EN AW-6082-T651,45x46x8,0.0447,"clear anodise 10 um, mask bores",mechanical,35.0,8
+072,Jaw arm-1,A30,MAKE,EN AW-6082-T651,12x60x79,0.1536,"clear anodise 10 um, mask bores",mechanical,35.0,6
+073,Jaw rail1,A27 A28,BUY,profile rail,172x27x13,0.0679,none,mechanical,35.0,0
+074,Jaw arm foot1,A33,MAKE,EN AW-6082-T651,45x46x8,0.0447,"clear anodise 10 um, mask bores",mechanical,35.0,8
+075,Jaw arm1,A34,MAKE,EN AW-6082-T651,12x60x79,0.1536,"clear anodise 10 um, mask bores",mechanical,35.0,6
+076,Travel stop 1,A5,MAKE,S275JR,40x60x36,0.6782,zinc phosphate and oil,loose tool or test piece,110.0,2
+077,Travel stop 2,A6,MAKE,S275JR,40x60x36,0.6782,zinc phosphate and oil,loose tool or test piece,110.0,2
+078,Floor packer 1,A7,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+079,Floor packer 2,A8,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+080,Floor packer 3,A9,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+081,Floor packer 4,A10,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+082,Floor packer 5,A11,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+083,Floor packer 6,A12,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+084,Floor packer 7,A13,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+085,Floor packer 8,A14,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+086,Floor packer 9,A15,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+087,Floor packer 10,A16,MAKE,EN AW-6082-T651,80x60x50,0.648,"clear anodise 10 um, mask bores",loose tool or test piece,110.0,2
+088,Part eye,W1,BUY,purchased,12x36x20,0.0259,none,switch,10.0,0
+089,Head beam body 2 body 1,A22a A22c A22ba A22bb A22bc,MAKE,EN AW-6082-T651,756x174x12,4.0624,"clear anodise 10 um, mask bores",mechanical,110.0,14
+S01,Spacer N01-A21-Bearing_cheek-1_inner,,MAKE,aluminium,75x77x8,0,none,spacer,,match drill

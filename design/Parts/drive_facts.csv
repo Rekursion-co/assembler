@@ -1,0 +1,72 @@
+item,question,answer,source_url,read
+ELM7222-9016 / ELM7231-9016,Customer version or standard type?,Standard catalogue variant: listed in the ELM72xx manual (with -0010 and -9018); ELM7222-9016 page shows status 'regular delivery',https://www.beckhoff.com/elm7222-9016,product page
+ELM7222-9016,Safety functions,STO and SS1 via FSoE; integrated TwinSAFE Logic,https://www.beckhoff.com/elm7222-9016,product page
+ELM7222-9016,Fault response time,<= watchdog time (parameterizable),https://www.beckhoff.com/elm7222-9016,product page
+ELM7231-9016,Safety functions,STO and SS1 via FSoE; integrated TwinSAFE Logic,https://www.beckhoff.com/elm7231-9016,product page
+ELM7231-9016,Fault response time,<= watchdog time (parameterizable),https://www.beckhoff.com/elm7231-9016,product page
+ELM7222-9016,SIL claimed,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7222-9016,PL claimed,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7222-9016,Category,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7222-9016,PFHd,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7222-9016,MTTFd,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7222-9016,Certificate number / notified body,Certificate by TUV SUD (manual says it is valid only with original Beckhoff OCT motor cables); certificate number not published on the pages read,https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7231-9016,SIL claimed,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7231-9016,PL claimed,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7231-9016,Category,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7231-9016,PFHd,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7231-9016,MTTFd,"not published on the pages read (in the separate ELM8911 operating instructions, which were not reached)",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7231-9016,Certificate number / notified body,Certificate by TUV SUD (manual says it is valid only with original Beckhoff OCT motor cables); certificate number not published on the pages read,https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM72xx-9016 / -9018,Where are the safety data?,Safety functions are realised by the integrated ELM8911 TwinSAFE drive option card; see 'Operating Instructions ELM8911',https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+ELM7222-9018,Safety functions,"STO, SS1, SS2, SOS, SLP, SCA, SLI, SSR, SLS, SSM, SMS, SDIp, SDIn, SMA, SAR",https://www.beckhoff.com/elm7222-9018,product page
+ELM72xx,Recommended type,"-9016 (standard) if STO/SS1 is enough; -9018 only if safe motion functions (SLS, SOS, SLP ...) are needed. Both use the ELM8911 card",https://download.beckhoff.com/download/document/io/ethercat-terminals/elm72xx_en.pdf,manual
+EL6910,SIL / PL / category,"SIL 3 (EN 61508:2010); PL e, Category 4 (EN ISO 13849-1:2015)",https://www.beckhoff.com/en-us/products/automation/twinsafe/twinsafe-hardware/el6910.html,product page
+EL6910,PFHd,not published on the pages read (the manual download.beckhoff.com/download/document/automation/twinsafe/el6910_en.pdf is too large for the reading tool),https://www.beckhoff.com/en-us/products/automation/twinsafe/twinsafe-hardware/el6910.html,product page
+EL1918,PFHd,3.00E-09,https://download.beckhoff.com/download/document/automation/twinsafe/el1918_en.pdf,manual
+EL1918,SIL / PL / category,SIL 3; PL e; Category 4 (two-channel connection),https://download.beckhoff.com/download/document/automation/twinsafe/el1918_en.pdf,manual
+EL1918,MTTFd,High,https://download.beckhoff.com/download/document/automation/twinsafe/el1918_en.pdf,manual
+EL1918,PFDavg,4.90E-05,https://download.beckhoff.com/download/document/automation/twinsafe/el1918_en.pdf,manual
+EL1918,DC / HFT,High / 1,https://download.beckhoff.com/download/document/automation/twinsafe/el1918_en.pdf,manual
+EL1918,Response time,"typically 4 ms (read input, write to E-bus)",https://download.beckhoff.com/download/document/automation/twinsafe/el1918_en.pdf,manual
+EL2911,PFHd,4.50E-09,https://download.beckhoff.com/download/document/automation/twinsafe/el2911_en.pdf,manual
+EL2911,SIL / PL / category,SIL 3; PL e; Category 4,https://download.beckhoff.com/download/document/automation/twinsafe/el2911_en.pdf,manual
+EL2911,MTTFd,high,https://download.beckhoff.com/download/document/automation/twinsafe/el2911_en.pdf,manual
+EL2911,PFD,5.00E-05,https://download.beckhoff.com/download/document/automation/twinsafe/el2911_en.pdf,manual
+EL2911,Limit on safe output,"max. Cat 4 / PL e, SIL 3 (IEC 61508), SIL 2 (EN 62061), and only with line short-circuit faults excluded",https://download.beckhoff.com/download/document/automation/twinsafe/el2911_en.pdf,manual
+EL5042,Reads BiSS-C?,"Yes, unidirectional BiSS-C (also SSI)",https://download.beckhoff.com/download/document/io/ethercat-terminals/el5042_en.pdf,manual
+EL5042,Channels,2,https://download.beckhoff.com/download/document/io/ethercat-terminals/el5042_en.pdf,manual
+EL5042,Encoder supply,"5 V DC or 9 V DC (selectable), max. 0.5 A total for both channels, from the 24 V power contacts",https://www.beckhoff.com/el5042,product page
+EL3314,Channels,4,https://www.beckhoff.com/el3314,product page
+EL3314,Thermocouple types,"B, C, E, J, K, L, N, R, S, T, U (default K)",https://www.beckhoff.com/el3314,product page
+EL3314,"Accuracy (23 C, internal cold junction)","B +-8.5, C +-6.2, E +-2.5, J +-2.7, K +-3, L +-2.3, N +-3, R +-6.7, S +-7.1, T +-2.9, U +-2.5 C; voltage < 0.14 % FS at +-75 mV",https://www.beckhoff.com/el3314,product page
+EL3124,4-20 mA channels,"4 differential (common internal ground), 16 bit, < +-0.3 % FS",https://www.beckhoff.com/el3124,product page
+EL3024,4-20 mA channels,"4 differential (common internal ground), 12 bit, < +-0.3 % FS",https://www.beckhoff.com/el3024,product page
+EL3356,Full bridge load cell / channels,"Yes, 1 channel; 4- or 6-wire; 16 bit",https://www.beckhoff.com/el3356,product page
+EL3351,Full bridge / channels,"1 channel full bridge, +-20 mV, integrated 5 V bridge supply, < +-0.1 % FS",https://www.beckhoff.com/el3351,product page
+ELM3702-0000,Full bridge / channels,"Yes, 2 channels; full bridge +-2/4/32 mV/V, supply 0-5 V",https://www.beckhoff.com/elm3702,product page
+AM8111,Holding brake torque,not published on the pages read (brake is offered as an option: permanent magnet holding brake),https://www.beckhoff.com/am8100,product page
+AM8111,Encoder option reaching SIL 2 (OCT),"not published on the pages read (only 'OCT feedback, 24 bit absolute' is stated)",https://www.beckhoff.com/am8100,product page
+AM8111,Motor standstill torque (not the brake),0.20 Nm,https://www.beckhoff.com/en-us/products/motion/rotary-servomotors/am8100-servomotors-for-compact-drive-technology/tabular-product-overview/,product page
+AM8112,Holding brake torque,not published on the pages read (brake is offered as an option: permanent magnet holding brake),https://www.beckhoff.com/am8100,product page
+AM8112,Encoder option reaching SIL 2 (OCT),"not published on the pages read (only 'OCT feedback, 24 bit absolute' is stated)",https://www.beckhoff.com/am8100,product page
+AM8112,Motor standstill torque (not the brake),0.38 Nm,https://www.beckhoff.com/en-us/products/motion/rotary-servomotors/am8100-servomotors-for-compact-drive-technology/tabular-product-overview/,product page
+AM8122,Holding brake torque,not published on the pages read (brake is offered as an option: permanent magnet holding brake),https://www.beckhoff.com/am8100,product page
+AM8122,Encoder option reaching SIL 2 (OCT),"not published on the pages read (only 'OCT feedback, 24 bit absolute' is stated)",https://www.beckhoff.com/am8100,product page
+AM8122,Motor standstill torque (not the brake),0.80 Nm,https://www.beckhoff.com/en-us/products/motion/rotary-servomotors/am8100-servomotors-for-compact-drive-technology/tabular-product-overview/,product page
+AM8131,Holding brake torque,not published on the pages read (brake is offered as an option: permanent magnet holding brake),https://www.beckhoff.com/am8100,product page
+AM8131,Encoder option reaching SIL 2 (OCT),"not published on the pages read (only 'OCT feedback, 24 bit absolute' is stated)",https://www.beckhoff.com/am8100,product page
+AM8131,Motor standstill torque (not the brake),1.30 to 1.35 Nm,https://www.beckhoff.com/en-us/products/motion/rotary-servomotors/am8100-servomotors-for-compact-drive-technology/tabular-product-overview/,product page
+L12 -I,Position output,"Position feedback signal, proportional 0-3.3 V (purple lead). No 4-20 mA output",https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12 -I,Command inputs,"4-20 mA (green), 0-5 V (blue), RC servo (white), or 5 V 1 kHz PWM on the voltage input",https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12 -I (12 V),Supply,"12 V DC, max 13.5 V; stall current 246 mA; standby 3.3 mA; duty 20 %. Not a 24 V part",https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-50-12-I,Stall force,not published on the pages read (datasheet gives stall current only; max lifted force is below),https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-50-12-I,Max force (lifted),22 N; peak power point 17 N at 14 mm/s; no-load speed 25 mm/s,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-50-12-I,"Back drive force (static, powered off)",12 N,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-100-12-I,Stall force,not published on the pages read (datasheet gives stall current only; max lifted force is below),https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-100-12-I,Max force (lifted),42 N; peak power point 31 N at 7 mm/s; no-load speed 13 mm/s,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-100-12-I,"Back drive force (static, powered off)",22 N,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-210-12-I,Stall force,not published on the pages read (datasheet gives stall current only; max lifted force is below),https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-210-12-I,Max force (lifted),80 N; peak power point 62 N at 3.2 mm/s; no-load speed 6.5 mm/s,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-30-210-12-I,"Back drive force (static, powered off)",45 N,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-100-50-12-I,Stall force,not published on the pages read (datasheet gives stall current only; max lifted force is below),https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-100-50-12-I,Max force (lifted),22 N; peak power point 17 N at 14 mm/s; no-load speed 25 mm/s,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet
+L12-100-50-12-I,"Back drive force (static, powered off)",12 N,https://s3.amazonaws.com/actuonix/Actuonix+L12+Datasheet.pdf,datasheet

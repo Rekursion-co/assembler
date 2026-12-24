@@ -1,0 +1,7 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N08,N08/X1,x,theta,servo,X linear motor,1,432.0,mm,0.54,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2176,0.038,0.044,5.7,5.8,1.1,0.4,0.16,0.2,21.7,none,
+N08,N08/Y2,y,draw,servo,draw servo,1,410.0,mm,2.66,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2120,0.038,0.048,5.7,5.4,1.1,1.1,0.16,0.2,21.6,none,
+N08,N08/Y3,y,theta,servo,"Y linear motor-1, Y linear motor1",2,125.0,mm,2.41,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2341,0.019,0.028,10.8,8.6,1.0,0.5,0.08,0.1,16.8,none,ganged pair
+N08,N08/Z4,z,theta,micro,Z servo,1,36.0,mm,0.12,0,,Actuonix L12-50-50-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+N08,N08/R5,r,theta,servo,theta drive,1,90.0,deg,0.0,0.005,Nm at the driven shaft,CS-20H,direct,4-axis EtherCAT step drive,42,0.005,0.005,2.9,3.5,14.4,0.0,0.17,0.2,0.1,none,
+N08,N08/F6,feed,,gear,index peel and waste cassette 7,1,0.0,mm,0.5,0,,24 V worm gearmotor,built in,"24 V relay module, switched group",,,,,,,,1.0,,24,none,one worm gearmotor winds up the cover film of all eight tapes over slipping rings; the tip itself pulls the tape on

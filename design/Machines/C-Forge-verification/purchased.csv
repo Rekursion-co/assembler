@@ -1,0 +1,18 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+007,golden bridge,mechanical,no wiring,160x120x3,10.0,Boards/,,,ordered to our data,"Boards/, with a backing plate cut here where the drawing is thicker"
+008,spring 0,mechanical,no wiring,1x1x5,35.0,0906-0-15-20-76-14-11-0,Mill-Max,,beside the item,"The pins are 2 mm apart, the 1.83 mm flange fits"
+009,spring 1,mechanical,no wiring,1x1x5,35.0,0906-0-15-20-76-14-11-0,Mill-Max,,beside the item,"The pins are 2 mm apart, the 1.83 mm flange fits"
+010,spring 2,mechanical,no wiring,1x1x5,35.0,0906-0-15-20-76-14-11-0,Mill-Max,,beside the item,"The pins are 2 mm apart, the 1.83 mm flange fits"
+011,force cell,bridge,"load cell, full bridge, six wires",18x28x15,35.0,DYHW-108-H3.5-10kg,Daysensor,,inside the space,
+012,spring 4,mechanical,no wiring,1x1x5,35.0,0906-0-15-20-76-14-11-0,Mill-Max,,beside the item,"The pins are 2 mm apart, the 1.83 mm flange fits"
+013,spring 5,mechanical,no wiring,1x1x5,35.0,0906-0-15-20-76-14-11-0,Mill-Max,,beside the item,"The pins are 2 mm apart, the 1.83 mm flange fits"
+014,spring 6,mechanical,no wiring,1x1x5,35.0,0906-0-15-20-76-14-11-0,Mill-Max,,beside the item,"The pins are 2 mm apart, the 1.83 mm flange fits"
+015,spring 7,mechanical,no wiring,1x1x5,35.0,0906-0-15-20-76-14-11-0,Mill-Max,,beside the item,"The pins are 2 mm apart, the 1.83 mm flange fits"
+016,pattern driver,instrument,"instrument or recorder, Ethernet",90x48x40,110.0,DEV-16771,PJRC / SparkFun,,inside the space,
+017,independent recorder,instrument,"instrument or recorder, Ethernet",90x48x40,110.0,DEV-16771,PJRC / SparkFun,,inside the space,
+018,Y servo -145,axis C-Forge-verification/Y2,"CS-42, ball screw 5 mm lead, 8 mm screw",30x270x40,153.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+019,Y servo 115,axis C-Forge-verification/Y2,"CS-42, ball screw 5 mm lead, 8 mm screw",30x270x40,110.6,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+022,vision,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",12x12x36,10.0,IMX335-USB,Waveshare,Arducam M2016ZH01 + Edmund Optics 54015,"beside the item, looks from 71 mm through a mirror","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at golden bridge; slotted holes give 8 mm of adjustment. Mirror at 1017.0 2240.0 523.0"
+023,depth gauge,analog,"transmitter, 4 to 20 mA",10x10x36,10.0,HG-C1030-P,Panasonic,,"beside the item, looks from 32 mm","Works at 25 to 35 mm, resolves 2.5 micrometres. Stands beside the head, which moves over by up to 34 mm to bring the spot onto the place it is going to probe. In the southern 34 mm of the board the height is taken from the plane through the other points. Looks at golden bridge; slotted holes give 8 mm of adjustment"
+024,Z guided drive,axis C-Forge-verification/Z3,"Actuonix L12-30-50-12-I, built-in screw",22x20x46,10.0,Actuonix L12-30-50-12-I,Actuonix,,,
+028,X linear motor,axis C-Forge-verification/X1,"CS-42, ball screw 5 mm lead",290x40x30,146.7,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

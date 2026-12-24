@@ -1,0 +1,38 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N13-B001-1,033,001,B001,1,Sole plate,Adapter insert,screw,M5x12,24,counterbore,,5.5,3834,84.891,524.5,26.32,
+N13-E005,001,006,1,5,Adapter insert,Master,screw,M4x20,14,counterbore,,2.8,2371,18.369,191.8,25.95,
+N13-E028,028,030,30,29,Cup-78,Vacuum beam,plain slide,,0,,,,,14.098,95.5,9,"screws in the pattern of the maker, feeds.bolted()"
+N13-E001,001,002,1,2,Adapter insert,Cassette,screw,M4x12,12,countersunk,,2.8,2371,6.736,133.7,31.92,
+N13-E003,003,004,10,9,right heel,right web,screw,M4x16,8,countersunk,,2.8,2199,4.895,24.5,107.83,
+N13-E025,001,026,1,19,Adapter insert,Index pillar,screw,M4x20,2,counterbore,,2.8,2371,2.187,110.9,6.41,
+N13-E021,001,023,1,17,Adapter insert,Toggle1,plain slide,,0,,,,,2.111,35.6,9,"joint of Toggle1, drawn in Units/"
+N13-E019,001,022,1,13,Adapter insert,Toggle0,plain slide,,0,,,,,2.111,35.6,9,"joint of Toggle0, drawn in Units/"
+N13-E010,005,011,8,7,left heel,left web,screw,M4x16,8,countersunk,,2.8,2199,1.984,10.0,263.89,
+N13-E008,007,009,21,26,Rail,Foot175,screw,M4x20,2,counterbore,,2.8,2371,1.592,10.0,71.12,
+N13-E007,007,008,21,23,Rail,Foot-195,screw,M4x20,2,counterbore,,2.8,2371,1.527,10.0,71.12,
+N13-L1-27,001,015,1,27,Adapter insert,Anchor175,screw,M4x20,2,counterbore,,2.8,2371,0.704,110.0,6.47,
+N13-L1-24,001,014,1,24,Adapter insert,Anchor-195,screw,M4x20,2,counterbore,,2.8,2371,0.699,110.0,6.47,
+N13-E030,030,032,29,28,Vacuum beam,Gantry wrist,screw,M4x10,2,vendor flange,,2.8,2371,0.579,110.0,6.47,
+N13-E009,006,010,5,6,Master,Splice,screw,M4x12,2,countersunk,,2.8,2371,0.503,110.0,6.47,
+N13-L5-19,006,026,5,19,Master,Index pillar,screw,M4x20,4,counterbore,,2.8,2371,0.256,110.0,12.93,
+N13-E016,002,017,2,4,Cassette,Cheek132,screw,M2.5x12,2,counterbore,,0.7,376,0.211,35.0,12.86,
+N13-E015,002,016,2,3,Cassette,Cheek-140,screw,M2.5x12,2,counterbore,,0.7,376,0.211,35.0,12.86,
+N13-E024,006,025,5,15,Master,Relieved blank,screw,M3x16,1,counterbore,,1.2,1358,0.09,35.0,5.82,
+N13-E023,006,024,5,11,Master,Round,screw,M3x16,1,counterbore,,1.2,1358,0.09,35.0,5.82,
+N13-E029,029,030,31,29,Cup42,Vacuum beam,plain slide,,0,,,,,0.077,35.0,9,"screws in the pattern of the maker, feeds.bolted()"
+N13-E014,006,015,5,27,Master,Anchor175,screw,M4x20,2,counterbore,,2.8,2371,0.076,110.0,6.47,
+N13-E013,006,014,5,24,Master,Anchor-195,screw,M4x20,2,counterbore,,2.8,2371,0.075,110.0,6.47,
+N13-E011,008,012,23,22,Foot-195,Captive stud-195,screw,M4x10,1,counterbore,,2.8,2371,0.068,10.0,35.56,
+N13-E012,009,013,26,25,Foot175,Captive stud175,screw,M4x10,1,counterbore,,2.8,2371,0.064,10.0,35.56,
+N13-L29-32,030,031,29,32,Vacuum beam,Vacuum switch,plain slide,,0,,,,,0.031,10.0,9,"one of the two hangs in the cabinet or on a pipe, not here"
+N13-E018,006,019,5,16,Master,Gap eye1,screw,M4x10,1,vendor flange,,2.8,2371,0.027,10.0,35.56,
+N13-E017,006,018,5,12,Master,Gap eye0,screw,M4x10,1,vendor flange,,2.8,2371,0.027,10.0,35.56,
+N13-E031,031,032,32,28,Vacuum switch,Gantry wrist,plain slide,,0,,,,,0.012,10.0,9,"one of the two hangs in the cabinet or on a pipe, not here"
+N13-A1-Index_pillar,034,026,A1,19,Index actuator,Index pillar,screw,M4x16,1,counterbore,,2.8,1759,0.0,35.0,7.54,
+N13-E020,022,020,13,14,Toggle0,Ram0,plain slide,,0,,,,,1.377,35.0,9,"joint of Toggle0, drawn in Units/"
+N13-E022,023,021,17,18,Toggle1,Ram1,plain slide,,0,,,,,1.377,35.0,9,"joint of Toggle1, drawn in Units/"
+N13-E026,026,027,19,20,Index pillar,Index pad,plain slide,,0,,,,,0.436,110.0,14.5,0.5 mm UHMW-PE slide tape in a 0.5 mm recess
+free-0,001,007,1,21,Adapter insert,Rail,work rests here,,,,,,,,,,
+free-1,002,003,2,10,Cassette,right heel,work rests here,,,,,,,,,,
+free-2,004,005,9,8,right web,left heel,work rests here,,,,,,,,,,
+free-3,006,028,5,30,Master,Cup-78,work rests here,,,,,,,,,,

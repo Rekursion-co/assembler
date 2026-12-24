@@ -1,0 +1,13 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AI8,1,loadCell
+2,AI8,2,Vacuum level
+3,DIO8,1,stackProbe
+3,DIO8,2,Vacuum pump
+3,DIO8,3,Vacuum pump 2
+3,DIO8,4,Vacuum valve
+3,DIO8,9,Vacuum valve
+4,RL8,1,Vacuum pump
+4,RL8,2,Vacuum pump 2

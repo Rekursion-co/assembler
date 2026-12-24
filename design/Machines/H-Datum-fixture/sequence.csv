@@ -1,0 +1,32 @@
+step,fit,units,members,route,path,joints,minutes
+0,030 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,012 Pallet (start a bench sub-assembly),1,14,,place in bench vice or on datum plate,,2
+2,014 Seat lug1,1,22 23,"[[2, 1, 0]]",-z,H-Datum-fixture-E010:bond,5
+3,013 Seat lug-1,1,15 16,"[[2, 1, 0]]",-z,H-Datum-fixture-E008:bond,5
+4,012 Pallet (start a bench sub-assembly),1,14,,place in bench vice or on datum plate,,2
+5,001 Master,1,1 2 3,"[[2, 1, 0]]",-z,H-Datum-fixture-B001-1:screw 14xM5x20 5.5 Nm,7.9
+6,004 Load cell2,1,38,"[[2, 1, 0]]",-z,H-Datum-fixture-E003:screw 2xM4x10 2.8 Nm,1.7
+7,003 Load cell1,1,34,"[[2, 1, 0]]",-z,H-Datum-fixture-E002:screw 2xM4x10 2.8 Nm,1.7
+8,002 Load cell0,1,30,"[[2, 1, 0]]",-z,H-Datum-fixture-E001:screw 2xM4x10 2.8 Nm,1.7
+9,006 Pin pedestal1,1,24,"[[2, 1, 0]]",-z,H-Datum-fixture-L1-24:screw 2xM4x20 2.8 Nm; H-Datum-fixture-E032:screw 2xM4x20 2.8 Nm,2.4
+10,005 Pin pedestal-1,1,17,"[[2, 1, 0]]",-z,H-Datum-fixture-L1-17:screw 2xM4x20 2.8 Nm; H-Datum-fixture-E029:screw 2xM4x20 2.8 Nm,2.4
+11,009 Gauge pad2,1,39,"[[2, 1, 0]]",-z,H-Datum-fixture-E006:screw 1xM5x16 5.5 Nm,1.4
+12,008 Gauge pad1,1,35,"[[2, 1, 0]]",-z,H-Datum-fixture-E005:screw 1xM4x16 2.8 Nm,1.4
+13,007 Gauge pad0,1,31,"[[2, 1, 0]]",-z,H-Datum-fixture-E004:screw 1xM4x16 2.8 Nm,1.4
+14,010 Round,1,18,"[[2, 1, 0]]",-z,H-Datum-fixture-E030:screw 1xM3x16 1.2 Nm,1.4
+15,011 Relieved,1,25,"[[2, 1, 0]]",-z,H-Datum-fixture-L25-24:pressed shank,3
+16,029 Bridge,1,4,"[[2, 1, 0]]",-z,H-Datum-fixture-E033:screw 2xM4x20 2.8 Nm; H-Datum-fixture-L3-4:screw 2xM4x20 2.8 Nm,2.4
+17,028 Servo rail,1,6 5,"[[1, -1, 0]]",+y,H-Datum-fixture-E034:screw 2xM4x16 2.8 Nm,1.7
+18,027 Driven extension,1,7,"[[1, -1, 0]]",+y,H-Datum-fixture-E036:screw 4xM4x16 2.8 Nm,2.4
+19,026 Guided quill,1,12 8 9 10 11,"[[1, -1, 0]]",+y,H-Datum-fixture-E037:screw 2xM3x10 1.2 Nm; H-Datum-fixture-L8-7:screw 2xM3x10 1.2 Nm,2.4
+20,024 Gripper,1,13,"[[1, -1, 0]]",+y,H-Datum-fixture-E027:screw 2xM4x10 2.8 Nm,1.7
+21,019 Cup11,1,27,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,H-Datum-fixture-E017:threaded stud,3
+22,018 Cup1-1,1,26,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,H-Datum-fixture-E016:threaded stud,3
+23,016 Cup-11,1,20,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,H-Datum-fixture-E015:threaded stud,3
+24,015 Cup-1-1,1,19,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,H-Datum-fixture-E014:threaded stud,3
+25,020 Fiducial camera1,1,28,"[[1, -1, 0]]",+y,H-Datum-fixture-E022:screw 1xM4x10 2.8 Nm,1.4
+26,017 Fiducial camera-1,1,21,"[[1, -1, 0]]",+y,H-Datum-fixture-E021:screw 1xM4x10 2.8 Nm,1.4
+27,023 Comparator2,1,40,"[[1, -1, 0]]",+y,H-Datum-fixture-E018:screw 1xM4x10 2.8 Nm,1.4
+28,022 Comparator1,1,36,"[[1, -1, 0]]",+y,H-Datum-fixture-E020:screw 1xM4x10 2.8 Nm,1.4
+29,021 Comparator0,1,32,"[[1, -1, 0]]",+y,H-Datum-fixture-E019:screw 1xM4x10 2.8 Nm,1.4
+30,025 Vacuum reserve,1,29,"[[1, -1, 0]]",+y,H-Datum-fixture-E026:screw 2xM4x20 2.8 Nm,1.7

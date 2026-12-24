@@ -1,0 +1,2 @@
+C-Offline-spring-connector: 80 x 70 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 1 fitted, order 5.
+On a 4.4 mm glass-epoxy plate. Sixteen Harwin P70-1000045R spring pins touch the pads under the card case. Wires from below.

@@ -1,0 +1,24 @@
+machine,output,carrier,piece,on_at,off_at,wait,empty,stays,source
+A-Datum-press,Latching magnet,draw,stock,^Draw retained,END,,^Present cassette|^handoff latched,,the drawer goes out empty for the cassette. It stays locked to the drawer under the press and is let go outside
+C-Offline-controls,Switch magnet,head,card,^Lift$,^Demagnetise,,,,
+E-Storage,Latching magnet-1,head,cassette,^Clear locating lips|^Raise$,^Unlatch and focus|^Unlatch and check,,,,
+E-Storage,Latching magnet1,head,cassette,^Clear locating lips|^Raise$,^Unlatch and focus|^Unlatch and check,,,,
+H-Assembly-jig,magnetic holder-25,plunge,,START,^lift$,,,,the bridge is screwed on by then
+H-Assembly-jig,magnetic holder25,plunge,,START,^lift$,,,,the bridge is screwed on by then
+H-Datum-fixture,Vacuum valve,lift,work,^Lift$|^Clear pins$,^Vent and clear|^Clear$,yes,,,
+H-Finishing,Vacuum valve,,,START,END,yes,,,holds the work piece on the table for the whole job
+H-Form-press,Vacuum valve,pick,web,^Lift$,^Release confirmed,yes,,,the platen also holds the web while the edges are bent
+H-Stock-saw,EPM coupler,tow,tray,^Magnetic draw,^Commit once,,,,
+L-Issue-rack,Vacuum valve,head,kit2,^lift 60,^read back kit,yes,,,
+L-Recovery-bench,Latching magnet,Z,work,^Raise$|^Lift$,^Release and clear|^Unlatch once,,,,
+N03,Vacuum valve,lift,pick,"^Level, settle",^Check output,yes,,,
+N04,switch magnet,drive,tray,^Monitor brake|^Confirm carrier,^Long edge detent|^Release magnet,,,,
+N08,electropermanent coupler with seat sensor,draw,frame,^Brake slide,^Demagnetise,,,,the tray stays locked to the drawer while parts are placed
+N08,Vacuum valve,theta,chip,^Lift$,^Retract$,yes,,,"on when the tip stands on the part, off when the part stands in the paste"
+N10,latching magnet-1,z-1,centre,^lift retained,^clear tabs,,,,
+N10,latching magnet1,z1,centre,^lift retained,^clear tabs,,,,
+N11,Vacuum valve,bit,screw,^Lift and check|^wrong length,^Vent and withdraw,yes,,,
+N14,Vacuum valve,head,left right,^prove 8.14|^lift$,^vent and retract|^withdraw,yes,,,
+N16,Vacuum valve,,,^Vacuum wipe,^Integrate heights|END,,,,"only sucks while the cloth wipes the stencil. The stencil has openings, so nobody waits for a vacuum"
+N17,Vacuum valve,head,tote,^Lift above pilots,^Lock and vent,yes,,,
+S-Service-cassette,FluxLatch,lift,kit,^Lift through spring|^Extract spare,^Withdraw head,,,persistent grip reta,the cassette in use stays locked between two jobs

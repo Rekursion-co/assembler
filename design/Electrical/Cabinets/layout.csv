@@ -1,0 +1,575 @@
+cabinet,device,kind,on,x,y,width,height,depth,depth_free
+D1,G:D1-F1,NDR-480,plate,45,984.8,85.5,125.2,128.5,250
+D1,G:D1-F2,NDR-480,plate,135.5,984.8,85.5,125.2,128.5,250
+D1,G:D1-F3,NDR-480,plate,226.0,984.8,85.5,125.2,128.5,250
+D1,G:D1-F4,NDR-480,plate,316.5,984.8,85.5,125.2,128.5,250
+D1,Q:D1-F1,DC breaker 16 A,plate,407.0,1004.9,18,85,70,250
+D1,Q:D1-F2,DC breaker 16 A,plate,425.0,1004.9,18,85,70,250
+D1,Q:D1-F3,DC breaker 16 A,plate,443.0,1004.9,18,85,70,250
+D1,Q:D1-F4,DC breaker 16 A,plate,461.0,1004.9,18,85,70,250
+D1,D1-01,CL57E-4A,plate,45,746.8,39,148,94,250
+D1,D1-02,CL57E-4A,plate,89,746.8,39,148,94,250
+D1,D1-03,CL57E-4A,plate,133,746.8,39,148,94,250
+D1,D1-04,CL57E-4A,plate,177,746.8,39,148,94,250
+D1,D1-05,CL57E-4A,plate,221,746.8,39,148,94,250
+D1,D1-06,CL57E-4A,plate,265,746.8,39,148,94,250
+D1,D1-07,CL57E-4A,plate,309,746.8,39,148,94,250
+D1,D1-08,CL57E-4A,plate,353,746.8,39,148,94,250
+D1,D1-09,CL57E-4A,plate,397,746.8,39,148,94,250
+D1,D1-10,CL57E-4A,plate,441,746.8,39,148,94,250
+D1,D1-11,CL57E-4A,plate,485,746.8,39,148,94,250
+D1,D1-12,CL57E-4A,plate,529,746.8,39,148,94,250
+D1,D1-13,CL57E-4A,plate,45,518.8,39,148,94,250
+D1,D1-14,CL57E-4A,plate,89,518.8,39,148,94,250
+D1,D1-15,CL57E-4A,plate,133,518.8,39,148,94,250
+D1,D1-16,CL57E-4A,plate,177,518.8,39,148,94,250
+D1,D1-17,CL57E-4A,plate,221,518.8,39,148,94,250
+D1,D1-18,CL57E-4A,plate,265,518.8,39,148,94,250
+D1,D1-19,CL57E-4A,plate,309,518.8,39,148,94,250
+D1,D1-20,CL57E-4A,plate,353,518.8,39,148,94,250
+D1,D1-21,CL57E-4A,plate,397,518.8,39,148,94,250
+D1,D1-22,CL57E-4A,plate,441,518.8,39,148,94,250
+D1,D1-23,CL57E-4A,plate,485,518.8,39,148,94,250
+D1,D1-24,A6-EC servo drive,plate,45,263.8,55,170,180,250
+D1,D1-25,A6-EC servo drive,plate,105,263.8,55,170,180,250
+D1,D1-26,A6-EC servo drive,plate,165,263.8,55,170,180,250
+D1,V:D1-F4,braking clamp,plate,225,298.8,60,100,60,250
+D1,XM:1,terminal,plate,290,326.3,5.2,45,45,250
+D1,XM:2,terminal,plate,295.2,326.3,5.2,45,45,250
+D1,XM:3,terminal,plate,300.4,326.3,5.2,45,45,250
+D1,XM:4,terminal,plate,305.6,326.3,5.2,45,45,250
+D1,XM:5,terminal,plate,310.8,326.3,5.2,45,45,250
+D1,XM:6,terminal,plate,316.0,326.3,5.2,45,45,250
+D1,XM:7,terminal,plate,321.2,326.3,5.2,45,45,250
+D1,XM:8,terminal,plate,326.4,326.3,5.2,45,45,250
+D1,XM:9,terminal,plate,331.6,326.3,5.2,45,45,250
+D1,XM:10,terminal,plate,336.8,326.3,5.2,45,45,250
+D1,XM:11,terminal,plate,342.0,326.3,5.2,45,45,250
+D1,XM:12,terminal,plate,347.2,326.3,5.2,45,45,250
+D1,XM:13,terminal,plate,352.4,326.3,5.2,45,45,250
+D1,XM:14,terminal,plate,357.6,326.3,5.2,45,45,250
+D1,XM:15,terminal,plate,362.8,326.3,5.2,45,45,250
+D1,XM:16,terminal,plate,368.0,326.3,5.2,45,45,250
+D1,XM:17,terminal,plate,373.2,326.3,5.2,45,45,250
+D1,XM:18,terminal,plate,378.4,326.3,5.2,45,45,250
+D1,XM:19,terminal,plate,383.6,326.3,5.2,45,45,250
+D1,XM:20,terminal,plate,388.8,326.3,5.2,45,45,250
+D1,XM:21,terminal,plate,394.0,326.3,5.2,45,45,250
+D1,D1-F1+:1,terminal,plate,399.2,326.3,5.2,45,45,250
+D1,D1-F1+:2,terminal,plate,404.4,326.3,5.2,45,45,250
+D1,D1-F1+:3,terminal,plate,409.6,326.3,5.2,45,45,250
+D1,D1-F1-:1,terminal,plate,414.8,326.3,5.2,45,45,250
+D1,D1-F1-:2,terminal,plate,420.0,326.3,5.2,45,45,250
+D1,D1-F1-:3,terminal,plate,425.2,326.3,5.2,45,45,250
+D1,D1-F2+:1,terminal,plate,430.4,326.3,5.2,45,45,250
+D1,D1-F2+:2,terminal,plate,435.6,326.3,5.2,45,45,250
+D1,D1-F2+:3,terminal,plate,440.8,326.3,5.2,45,45,250
+D1,D1-F2+:4,terminal,plate,446.0,326.3,5.2,45,45,250
+D1,D1-F2-:1,terminal,plate,451.2,326.3,5.2,45,45,250
+D1,D1-F2-:2,terminal,plate,456.4,326.3,5.2,45,45,250
+D1,D1-F2-:3,terminal,plate,461.6,326.3,5.2,45,45,250
+D1,D1-F2-:4,terminal,plate,466.8,326.3,5.2,45,45,250
+D1,D1-F3+:1,terminal,plate,472.0,326.3,5.2,45,45,250
+D1,D1-F3+:2,terminal,plate,477.2,326.3,5.2,45,45,250
+D1,D1-F3+:3,terminal,plate,482.4,326.3,5.2,45,45,250
+D1,D1-F3+:4,terminal,plate,487.6,326.3,5.2,45,45,250
+D1,D1-F3-:1,terminal,plate,492.8,326.3,5.2,45,45,250
+D1,D1-F3-:2,terminal,plate,498.0,326.3,5.2,45,45,250
+D1,D1-F3-:3,terminal,plate,503.2,326.3,5.2,45,45,250
+D1,D1-F3-:4,terminal,plate,508.4,326.3,5.2,45,45,250
+D1,D1-F4+:1,terminal,plate,513.6,326.3,5.2,45,45,250
+D1,D1-F4+:2,terminal,plate,518.8,326.3,5.2,45,45,250
+D1,D1-F4+:3,terminal,plate,524.0,326.3,5.2,45,45,250
+D1,D1-F4-:1,terminal,plate,529.2,326.3,5.2,45,45,250
+D1,D1-F4-:2,terminal,plate,534.4,326.3,5.2,45,45,250
+D1,D1-F4-:3,terminal,plate,539.6,326.3,5.2,45,45,250
+D1,XH:1,terminal,plate,45,158.8,5.2,45,45,250
+D1,XH:2,terminal,plate,50.2,158.8,5.2,45,45,250
+D1,XH:3,terminal,plate,55.4,158.8,5.2,45,45,250
+D1,XH:4,terminal,plate,60.6,158.8,5.2,45,45,250
+D1,XH:5,terminal,plate,65.8,158.8,5.2,45,45,250
+D1,XH:6,terminal,plate,71.0,158.8,5.2,45,45,250
+D1,XH:7,terminal,plate,76.2,158.8,5.2,45,45,250
+D1,XH:8,terminal,plate,81.4,158.8,5.2,45,45,250
+D1,XH:9,terminal,plate,86.6,158.8,5.2,45,45,250
+D1,XH:10,terminal,plate,91.8,158.8,5.2,45,45,250
+D1,XH:11,terminal,plate,97.0,158.8,5.2,45,45,250
+D1,XH:12,terminal,plate,102.2,158.8,5.2,45,45,250
+D1,XH:13,terminal,plate,107.4,158.8,5.2,45,45,250
+D1,XH:14,terminal,plate,112.6,158.8,5.2,45,45,250
+D1,XH:15,terminal,plate,117.8,158.8,5.2,45,45,250
+D1,XH:16,terminal,plate,123.0,158.8,5.2,45,45,250
+D1,XH:17,terminal,plate,128.2,158.8,5.2,45,45,250
+D1,XH:18,terminal,plate,133.4,158.8,5.2,45,45,250
+D1,XH:19,terminal,plate,138.6,158.8,5.2,45,45,250
+D1,XH:20,terminal,plate,143.8,158.8,5.2,45,45,250
+D1,XH:21,terminal,plate,149.0,158.8,5.2,45,45,250
+D1,XH:22,terminal,plate,154.2,158.8,5.2,45,45,250
+D1,XH:23,terminal,plate,159.4,158.8,5.2,45,45,250
+D1,XH:24,terminal,plate,164.6,158.8,5.2,45,45,250
+D1,XH:25,terminal,plate,169.8,158.8,5.2,45,45,250
+D1,XH:26,terminal,plate,175.0,158.8,5.2,45,45,250
+D1,XH:27,terminal,plate,180.2,158.8,5.2,45,45,250
+D1,XH:28,terminal,plate,185.4,158.8,5.2,45,45,250
+D1,XH:29,terminal,plate,190.6,158.8,5.2,45,45,250
+D1,XH:30,terminal,plate,195.8,158.8,5.2,45,45,250
+D1,XH:31,terminal,plate,201.0,158.8,5.2,45,45,250
+D1,XH:32,terminal,plate,206.2,158.8,5.2,45,45,250
+D1,XH:33,terminal,plate,211.4,158.8,5.2,45,45,250
+D1,XH:34,terminal,plate,216.6,158.8,5.2,45,45,250
+D1,XH:35,terminal,plate,221.8,158.8,5.2,45,45,250
+D1,XH:36,terminal,plate,227.0,158.8,5.2,45,45,250
+D1,XH:37,terminal,plate,232.2,158.8,5.2,45,45,250
+D1,XH:38,terminal,plate,237.4,158.8,5.2,45,45,250
+D1,XH:39,terminal,plate,242.6,158.8,5.2,45,45,250
+D1,XH:40,terminal,plate,247.8,158.8,5.2,45,45,250
+D1,XH:41,terminal,plate,253.0,158.8,5.2,45,45,250
+D1,XH:42,terminal,plate,258.2,158.8,5.2,45,45,250
+D1,XH:43,terminal,plate,263.4,158.8,5.2,45,45,250
+D1,XH:44,terminal,plate,268.6,158.8,5.2,45,45,250
+D1,XH:45,terminal,plate,273.8,158.8,5.2,45,45,250
+D1,XH:46,terminal,plate,279.0,158.8,5.2,45,45,250
+D1,XZ:1,terminal,plate,284.2,158.8,5.2,45,45,250
+D1,XZ:2,terminal,plate,289.4,158.8,5.2,45,45,250
+D1,XZ:3,terminal,plate,294.6,158.8,5.2,45,45,250
+D1,XZ:4,terminal,plate,299.8,158.8,5.2,45,45,250
+D1,XZ:5,terminal,plate,305.0,158.8,5.2,45,45,250
+D1,XZ:6,terminal,plate,310.2,158.8,5.2,45,45,250
+D1,XZ:7,terminal,plate,315.4,158.8,5.2,45,45,250
+D1,XZ:8,terminal,plate,320.6,158.8,5.2,45,45,250
+D1,XZ:9,terminal,plate,325.8,158.8,5.2,45,45,250
+D1,XZ:10,terminal,plate,331.0,158.8,5.2,45,45,250
+D1,XZ:11,terminal,plate,336.2,158.8,5.2,45,45,250
+D1,XZ:12,terminal,plate,341.4,158.8,5.2,45,45,250
+D1,XZ:13,terminal,plate,346.6,158.8,5.2,45,45,250
+D1,XZ:14,terminal,plate,351.8,158.8,5.2,45,45,250
+D1,XZ:15,terminal,plate,357.0,158.8,5.2,45,45,250
+D1,XZ:16,terminal,plate,362.2,158.8,5.2,45,45,250
+D1,XZ:17,terminal,plate,367.4,158.8,5.2,45,45,250
+D1,XZ:18,terminal,plate,372.6,158.8,5.2,45,45,250
+D1,XZ:19,terminal,plate,377.8,158.8,5.2,45,45,250
+D1,XZ:20,terminal,plate,383.0,158.8,5.2,45,45,250
+D1,XZ:21,terminal,plate,388.2,158.8,5.2,45,45,250
+D1,XZ:22,terminal,plate,393.4,158.8,5.2,45,45,250
+D1,XZ:23,terminal,plate,398.6,158.8,5.2,45,45,250
+D1,XZ:24,terminal,plate,403.8,158.8,5.2,45,45,250
+D1,XZ:25,terminal,plate,409.0,158.8,5.2,45,45,250
+D1,XZ:26,terminal,plate,414.2,158.8,5.2,45,45,250
+D1,XZ:27,terminal,plate,419.4,158.8,5.2,45,45,250
+D1,XZ:28,terminal,plate,424.6,158.8,5.2,45,45,250
+D1,XZ:29,terminal,plate,429.8,158.8,5.2,45,45,250
+D1,XZ:30,terminal,plate,435.0,158.8,5.2,45,45,250
+D1,XZ:31,terminal,plate,440.2,158.8,5.2,45,45,250
+D1,XZ:32,terminal,plate,445.4,158.8,5.2,45,45,250
+D1,XZ:33,terminal,plate,450.6,158.8,5.2,45,45,250
+D1,XZ:34,terminal,plate,455.8,158.8,5.2,45,45,250
+D1,XZ:35,terminal,plate,461.0,158.8,5.2,45,45,250
+D1,XZ:36,terminal,plate,466.2,158.8,5.2,45,45,250
+D1,XZ:37,terminal,plate,471.4,158.8,5.2,45,45,250
+D1,XZ:38,terminal,plate,476.6,158.8,5.2,45,45,250
+D1,XZ:39,terminal,plate,481.8,158.8,5.2,45,45,250
+D1,XZ:40,terminal,plate,487.0,158.8,5.2,45,45,250
+D1,XZ:41,terminal,plate,492.2,158.8,5.2,45,45,250
+D1,XZ:42,terminal,plate,497.4,158.8,5.2,45,45,250
+D1,XZ:43,terminal,plate,502.6,158.8,5.2,45,45,250
+D1,XZ:44,terminal,plate,507.8,158.8,5.2,45,45,250
+D1,XZ:45,terminal,plate,513.0,158.8,5.2,45,45,250
+D1,XZ:46,terminal,plate,518.2,158.8,5.2,45,45,250
+D1,PE1,bar with 24 screws,plate,45,83.8,233,25,30,250
+D1,PE2,bar with 24 screws,plate,283,83.8,233,25,30,250
+D1,KB1,relay board 16,side wall,60,1035,180,90,60,250
+D1,KB2,relay board 16,side wall,60,930,180,90,60,250
+D1,KB3,relay board 16,side wall,60,825,180,90,60,250
+D2,G:D2-F1,NDR-480,plate,45,984.8,85.5,125.2,128.5,250
+D2,G:D2-F2,NDR-480,plate,135.5,984.8,85.5,125.2,128.5,250
+D2,G:D2-F3,NDR-480,plate,226.0,984.8,85.5,125.2,128.5,250
+D2,G:D2-F4,NDR-480,plate,316.5,984.8,85.5,125.2,128.5,250
+D2,G:D2-F5,NDR-480,plate,407.0,984.8,85.5,125.2,128.5,250
+D2,Q:D2-F1,DC breaker 16 A,plate,497.5,1004.9,18,85,70,250
+D2,Q:D2-F2,DC breaker 16 A,plate,515.5,1004.9,18,85,70,250
+D2,Q:D2-F3,DC breaker 16 A,plate,533.5,1004.9,18,85,70,250
+D2,Q:D2-F4,DC breaker 16 A,plate,551.5,1004.9,18,85,70,250
+D2,Q:D2-F5,DC breaker 16 A,plate,569.5,1004.9,18,85,70,250
+D2,D2-01,CL57E-4A,plate,45,746.8,39,148,94,250
+D2,D2-02,CL57E-4A,plate,89,746.8,39,148,94,250
+D2,D2-03,CL57E-4A,plate,133,746.8,39,148,94,250
+D2,D2-04,CL57E-4A,plate,177,746.8,39,148,94,250
+D2,D2-05,CL57E-4A,plate,221,746.8,39,148,94,250
+D2,D2-06,CL57E-4A,plate,265,746.8,39,148,94,250
+D2,D2-07,CL57E-4A,plate,309,746.8,39,148,94,250
+D2,D2-08,CL57E-4A,plate,353,746.8,39,148,94,250
+D2,D2-09,CL57E-4A,plate,397,746.8,39,148,94,250
+D2,D2-10,CL57E-4A,plate,441,746.8,39,148,94,250
+D2,D2-11,CL57E-4A,plate,485,746.8,39,148,94,250
+D2,D2-12,CL57E-4A,plate,529,746.8,39,148,94,250
+D2,D2-13,CL57E-4A,plate,573,746.8,39,148,94,250
+D2,D2-14,CL57E-4A,plate,617,746.8,39,148,94,250
+D2,D2-15,CL57E-4A,plate,45,518.8,39,148,94,250
+D2,D2-16,CL57E-4A,plate,89,518.8,39,148,94,250
+D2,D2-17,CL57E-4A,plate,133,518.8,39,148,94,250
+D2,D2-18,CL57E-4A,plate,177,518.8,39,148,94,250
+D2,D2-19,CL57E-4A,plate,221,518.8,39,148,94,250
+D2,D2-20,CL57E-4A,plate,265,518.8,39,148,94,250
+D2,D2-21,CL57E-4A,plate,309,518.8,39,148,94,250
+D2,D2-22,CL57E-4A,plate,353,518.8,39,148,94,250
+D2,D2-23,CL57E-4A,plate,397,518.8,39,148,94,250
+D2,D2-24,CL57E-4A,plate,441,518.8,39,148,94,250
+D2,D2-25,CL57E-4A,plate,485,518.8,39,148,94,250
+D2,D2-26,CL57E-4A,plate,529,518.8,39,148,94,250
+D2,D2-27,CL57E-4A,plate,573,518.8,39,148,94,250
+D2,D2-28,CL57E-4A,plate,617,518.8,39,148,94,250
+D2,D2-29,A6-EC servo drive,plate,45,263.8,55,170,180,250
+D2,D2-30,A6-EC servo drive,plate,105,263.8,55,170,180,250
+D2,V:D2-F1,braking clamp,plate,165,298.8,60,100,60,250
+D2,V:D2-F2,braking clamp,plate,230,298.8,60,100,60,250
+D2,XM:1,terminal,plate,295,326.3,5.2,45,45,250
+D2,XM:2,terminal,plate,300.2,326.3,5.2,45,45,250
+D2,XM:3,terminal,plate,305.4,326.3,5.2,45,45,250
+D2,XM:4,terminal,plate,310.6,326.3,5.2,45,45,250
+D2,XM:5,terminal,plate,315.8,326.3,5.2,45,45,250
+D2,XM:6,terminal,plate,321.0,326.3,5.2,45,45,250
+D2,XM:7,terminal,plate,326.2,326.3,5.2,45,45,250
+D2,XM:8,terminal,plate,331.4,326.3,5.2,45,45,250
+D2,XM:9,terminal,plate,336.6,326.3,5.2,45,45,250
+D2,XM:10,terminal,plate,341.8,326.3,5.2,45,45,250
+D2,XM:11,terminal,plate,347.0,326.3,5.2,45,45,250
+D2,XM:12,terminal,plate,352.2,326.3,5.2,45,45,250
+D2,XM:13,terminal,plate,357.4,326.3,5.2,45,45,250
+D2,XM:14,terminal,plate,362.6,326.3,5.2,45,45,250
+D2,XM:15,terminal,plate,367.8,326.3,5.2,45,45,250
+D2,XM:16,terminal,plate,373.0,326.3,5.2,45,45,250
+D2,XM:17,terminal,plate,378.2,326.3,5.2,45,45,250
+D2,XM:18,terminal,plate,383.4,326.3,5.2,45,45,250
+D2,XM:19,terminal,plate,388.6,326.3,5.2,45,45,250
+D2,XM:20,terminal,plate,393.8,326.3,5.2,45,45,250
+D2,XM:21,terminal,plate,399.0,326.3,5.2,45,45,250
+D2,XM:22,terminal,plate,404.2,326.3,5.2,45,45,250
+D2,XM:23,terminal,plate,409.4,326.3,5.2,45,45,250
+D2,XM:24,terminal,plate,414.6,326.3,5.2,45,45,250
+D2,XM:25,terminal,plate,419.8,326.3,5.2,45,45,250
+D2,XM:26,terminal,plate,425.0,326.3,5.2,45,45,250
+D2,D2-F1+:1,terminal,plate,430.2,326.3,5.2,45,45,250
+D2,D2-F1+:2,terminal,plate,435.4,326.3,5.2,45,45,250
+D2,D2-F1+:3,terminal,plate,440.6,326.3,5.2,45,45,250
+D2,D2-F1+:4,terminal,plate,445.8,326.3,5.2,45,45,250
+D2,D2-F1-:1,terminal,plate,451.0,326.3,5.2,45,45,250
+D2,D2-F1-:2,terminal,plate,456.2,326.3,5.2,45,45,250
+D2,D2-F1-:3,terminal,plate,461.4,326.3,5.2,45,45,250
+D2,D2-F1-:4,terminal,plate,466.6,326.3,5.2,45,45,250
+D2,D2-F2+:1,terminal,plate,471.8,326.3,5.2,45,45,250
+D2,D2-F2+:2,terminal,plate,477.0,326.3,5.2,45,45,250
+D2,D2-F2+:3,terminal,plate,482.2,326.3,5.2,45,45,250
+D2,D2-F2+:4,terminal,plate,487.4,326.3,5.2,45,45,250
+D2,D2-F2-:1,terminal,plate,492.6,326.3,5.2,45,45,250
+D2,D2-F2-:2,terminal,plate,497.8,326.3,5.2,45,45,250
+D2,D2-F2-:3,terminal,plate,503.0,326.3,5.2,45,45,250
+D2,D2-F2-:4,terminal,plate,508.2,326.3,5.2,45,45,250
+D2,D2-F3+:1,terminal,plate,513.4,326.3,5.2,45,45,250
+D2,D2-F3+:2,terminal,plate,518.6,326.3,5.2,45,45,250
+D2,D2-F3-:1,terminal,plate,523.8,326.3,5.2,45,45,250
+D2,D2-F3-:2,terminal,plate,529.0,326.3,5.2,45,45,250
+D2,D2-F4+:1,terminal,plate,534.2,326.3,5.2,45,45,250
+D2,D2-F4+:2,terminal,plate,539.4,326.3,5.2,45,45,250
+D2,D2-F4+:3,terminal,plate,544.6,326.3,5.2,45,45,250
+D2,D2-F4+:4,terminal,plate,549.8,326.3,5.2,45,45,250
+D2,D2-F4-:1,terminal,plate,555.0,326.3,5.2,45,45,250
+D2,D2-F4-:2,terminal,plate,560.2,326.3,5.2,45,45,250
+D2,D2-F4-:3,terminal,plate,565.4,326.3,5.2,45,45,250
+D2,D2-F4-:4,terminal,plate,570.6,326.3,5.2,45,45,250
+D2,D2-F5+:1,terminal,plate,575.8,326.3,5.2,45,45,250
+D2,D2-F5+:2,terminal,plate,581.0,326.3,5.2,45,45,250
+D2,D2-F5+:3,terminal,plate,586.2,326.3,5.2,45,45,250
+D2,D2-F5+:4,terminal,plate,591.4,326.3,5.2,45,45,250
+D2,D2-F5-:1,terminal,plate,596.6,326.3,5.2,45,45,250
+D2,D2-F5-:2,terminal,plate,601.8,326.3,5.2,45,45,250
+D2,D2-F5-:3,terminal,plate,607.0,326.3,5.2,45,45,250
+D2,D2-F5-:4,terminal,plate,612.2,326.3,5.2,45,45,250
+D2,XH:1,terminal,plate,45,158.8,5.2,45,45,250
+D2,XH:2,terminal,plate,50.2,158.8,5.2,45,45,250
+D2,XH:3,terminal,plate,55.4,158.8,5.2,45,45,250
+D2,XH:4,terminal,plate,60.6,158.8,5.2,45,45,250
+D2,XH:5,terminal,plate,65.8,158.8,5.2,45,45,250
+D2,XH:6,terminal,plate,71.0,158.8,5.2,45,45,250
+D2,XH:7,terminal,plate,76.2,158.8,5.2,45,45,250
+D2,XH:8,terminal,plate,81.4,158.8,5.2,45,45,250
+D2,XH:9,terminal,plate,86.6,158.8,5.2,45,45,250
+D2,XH:10,terminal,plate,91.8,158.8,5.2,45,45,250
+D2,XH:11,terminal,plate,97.0,158.8,5.2,45,45,250
+D2,XH:12,terminal,plate,102.2,158.8,5.2,45,45,250
+D2,XH:13,terminal,plate,107.4,158.8,5.2,45,45,250
+D2,XH:14,terminal,plate,112.6,158.8,5.2,45,45,250
+D2,XH:15,terminal,plate,117.8,158.8,5.2,45,45,250
+D2,XH:16,terminal,plate,123.0,158.8,5.2,45,45,250
+D2,XH:17,terminal,plate,128.2,158.8,5.2,45,45,250
+D2,XH:18,terminal,plate,133.4,158.8,5.2,45,45,250
+D2,XH:19,terminal,plate,138.6,158.8,5.2,45,45,250
+D2,XH:20,terminal,plate,143.8,158.8,5.2,45,45,250
+D2,XH:21,terminal,plate,149.0,158.8,5.2,45,45,250
+D2,XH:22,terminal,plate,154.2,158.8,5.2,45,45,250
+D2,XH:23,terminal,plate,159.4,158.8,5.2,45,45,250
+D2,XH:24,terminal,plate,164.6,158.8,5.2,45,45,250
+D2,XH:25,terminal,plate,169.8,158.8,5.2,45,45,250
+D2,XH:26,terminal,plate,175.0,158.8,5.2,45,45,250
+D2,XH:27,terminal,plate,180.2,158.8,5.2,45,45,250
+D2,XH:28,terminal,plate,185.4,158.8,5.2,45,45,250
+D2,XH:29,terminal,plate,190.6,158.8,5.2,45,45,250
+D2,XH:30,terminal,plate,195.8,158.8,5.2,45,45,250
+D2,XH:31,terminal,plate,201.0,158.8,5.2,45,45,250
+D2,XH:32,terminal,plate,206.2,158.8,5.2,45,45,250
+D2,XH:33,terminal,plate,211.4,158.8,5.2,45,45,250
+D2,XH:34,terminal,plate,216.6,158.8,5.2,45,45,250
+D2,XH:35,terminal,plate,221.8,158.8,5.2,45,45,250
+D2,XH:36,terminal,plate,227.0,158.8,5.2,45,45,250
+D2,XH:37,terminal,plate,232.2,158.8,5.2,45,45,250
+D2,XH:38,terminal,plate,237.4,158.8,5.2,45,45,250
+D2,XH:39,terminal,plate,242.6,158.8,5.2,45,45,250
+D2,XH:40,terminal,plate,247.8,158.8,5.2,45,45,250
+D2,XH:41,terminal,plate,253.0,158.8,5.2,45,45,250
+D2,XH:42,terminal,plate,258.2,158.8,5.2,45,45,250
+D2,XH:43,terminal,plate,263.4,158.8,5.2,45,45,250
+D2,XH:44,terminal,plate,268.6,158.8,5.2,45,45,250
+D2,XH:45,terminal,plate,273.8,158.8,5.2,45,45,250
+D2,XH:46,terminal,plate,279.0,158.8,5.2,45,45,250
+D2,XH:47,terminal,plate,284.2,158.8,5.2,45,45,250
+D2,XH:48,terminal,plate,289.4,158.8,5.2,45,45,250
+D2,XH:49,terminal,plate,294.6,158.8,5.2,45,45,250
+D2,XH:50,terminal,plate,299.8,158.8,5.2,45,45,250
+D2,XH:51,terminal,plate,305.0,158.8,5.2,45,45,250
+D2,XH:52,terminal,plate,310.2,158.8,5.2,45,45,250
+D2,XH:53,terminal,plate,315.4,158.8,5.2,45,45,250
+D2,XH:54,terminal,plate,320.6,158.8,5.2,45,45,250
+D2,XH:55,terminal,plate,325.8,158.8,5.2,45,45,250
+D2,XH:56,terminal,plate,331.0,158.8,5.2,45,45,250
+D2,XZ:1,terminal,plate,336.2,158.8,5.2,45,45,250
+D2,XZ:2,terminal,plate,341.4,158.8,5.2,45,45,250
+D2,XZ:3,terminal,plate,346.6,158.8,5.2,45,45,250
+D2,XZ:4,terminal,plate,351.8,158.8,5.2,45,45,250
+D2,XZ:5,terminal,plate,357.0,158.8,5.2,45,45,250
+D2,XZ:6,terminal,plate,362.2,158.8,5.2,45,45,250
+D2,XZ:7,terminal,plate,367.4,158.8,5.2,45,45,250
+D2,XZ:8,terminal,plate,372.6,158.8,5.2,45,45,250
+D2,XZ:9,terminal,plate,377.8,158.8,5.2,45,45,250
+D2,XZ:10,terminal,plate,383.0,158.8,5.2,45,45,250
+D2,XZ:11,terminal,plate,388.2,158.8,5.2,45,45,250
+D2,XZ:12,terminal,plate,393.4,158.8,5.2,45,45,250
+D2,XZ:13,terminal,plate,398.6,158.8,5.2,45,45,250
+D2,XZ:14,terminal,plate,403.8,158.8,5.2,45,45,250
+D2,XZ:15,terminal,plate,409.0,158.8,5.2,45,45,250
+D2,XZ:16,terminal,plate,414.2,158.8,5.2,45,45,250
+D2,XZ:17,terminal,plate,419.4,158.8,5.2,45,45,250
+D2,XZ:18,terminal,plate,424.6,158.8,5.2,45,45,250
+D2,XZ:19,terminal,plate,429.8,158.8,5.2,45,45,250
+D2,XZ:20,terminal,plate,435.0,158.8,5.2,45,45,250
+D2,XZ:21,terminal,plate,440.2,158.8,5.2,45,45,250
+D2,XZ:22,terminal,plate,445.4,158.8,5.2,45,45,250
+D2,XZ:23,terminal,plate,450.6,158.8,5.2,45,45,250
+D2,XZ:24,terminal,plate,455.8,158.8,5.2,45,45,250
+D2,XZ:25,terminal,plate,461.0,158.8,5.2,45,45,250
+D2,XZ:26,terminal,plate,466.2,158.8,5.2,45,45,250
+D2,XZ:27,terminal,plate,471.4,158.8,5.2,45,45,250
+D2,XZ:28,terminal,plate,476.6,158.8,5.2,45,45,250
+D2,XZ:29,terminal,plate,481.8,158.8,5.2,45,45,250
+D2,XZ:30,terminal,plate,487.0,158.8,5.2,45,45,250
+D2,XZ:31,terminal,plate,492.2,158.8,5.2,45,45,250
+D2,XZ:32,terminal,plate,497.4,158.8,5.2,45,45,250
+D2,XZ:33,terminal,plate,502.6,158.8,5.2,45,45,250
+D2,XZ:34,terminal,plate,507.8,158.8,5.2,45,45,250
+D2,XZ:35,terminal,plate,513.0,158.8,5.2,45,45,250
+D2,XZ:36,terminal,plate,518.2,158.8,5.2,45,45,250
+D2,XZ:37,terminal,plate,523.4,158.8,5.2,45,45,250
+D2,XZ:38,terminal,plate,528.6,158.8,5.2,45,45,250
+D2,XZ:39,terminal,plate,533.8,158.8,5.2,45,45,250
+D2,XZ:40,terminal,plate,539.0,158.8,5.2,45,45,250
+D2,XZ:41,terminal,plate,544.2,158.8,5.2,45,45,250
+D2,XZ:42,terminal,plate,549.4,158.8,5.2,45,45,250
+D2,XZ:43,terminal,plate,554.6,158.8,5.2,45,45,250
+D2,XZ:44,terminal,plate,559.8,158.8,5.2,45,45,250
+D2,XZ:45,terminal,plate,565.0,158.8,5.2,45,45,250
+D2,XZ:46,terminal,plate,570.2,158.8,5.2,45,45,250
+D2,XZ:47,terminal,plate,575.4,158.8,5.2,45,45,250
+D2,XZ:48,terminal,plate,580.6,158.8,5.2,45,45,250
+D2,XZ:49,terminal,plate,585.8,158.8,5.2,45,45,250
+D2,XZ:50,terminal,plate,591.0,158.8,5.2,45,45,250
+D2,XZ:51,terminal,plate,596.2,158.8,5.2,45,45,250
+D2,XZ:52,terminal,plate,601.4,158.8,5.2,45,45,250
+D2,XZ:53,terminal,plate,606.6,158.8,5.2,45,45,250
+D2,XZ:54,terminal,plate,611.8,158.8,5.2,45,45,250
+D2,XZ:55,terminal,plate,617.0,158.8,5.2,45,45,250
+D2,XZ:56,terminal,plate,622.2,158.8,5.2,45,45,250
+D2,XZ:57,terminal,plate,627.4,158.8,5.2,45,45,250
+D2,XZ:58,terminal,plate,632.6,158.8,5.2,45,45,250
+D2,XZ:59,terminal,plate,637.8,158.8,5.2,45,45,250
+D2,XZ:60,terminal,plate,643.0,158.8,5.2,45,45,250
+D2,XZ:61,terminal,plate,648.2,158.8,5.2,45,45,250
+D2,XZ:62,terminal,plate,653.4,158.8,5.2,45,45,250
+D2,PE1,bar with 24 screws,plate,45,83.8,233,25,30,250
+D2,PE2,bar with 24 screws,plate,283,83.8,233,25,30,250
+D2,KB1,relay board 16,side wall,60,1035,180,90,60,250
+D2,KB2,relay board 16,side wall,60,930,180,90,60,250
+D2,KB3,relay board 16,side wall,60,825,180,90,60,250
+D2,KB4,relay board 16,side wall,60,720,180,90,60,250
+power,F0,breaker C50 3P+N,plate,45,1060.0,72,85,70,250
+power,R1,residual current breaker,plate,117,1060.0,36,85,70,250
+power,R2,residual current breaker,plate,153,1060.0,36,85,70,250
+power,R3,residual current breaker,plate,189,1060.0,36,85,70,250
+power,R4,residual current breaker,plate,225,1060.0,36,85,70,250
+power,R5,residual current breaker,plate,261,1060.0,36,85,70,250
+power,R6,residual current breaker,plate,297,1060.0,36,85,70,250
+power,FB:D1-F1,breaker 1P+N,plate,333,1060.0,18,85,70,250
+power,FB:D1-F2,breaker 1P+N,plate,351,1060.0,18,85,70,250
+power,FB:D1-F3,breaker 1P+N,plate,369,1060.0,18,85,70,250
+power,FB:D1-F4,breaker 1P+N,plate,387,1060.0,18,85,70,250
+power,FB:D2-F1,breaker 1P+N,plate,405,1060.0,18,85,70,250
+power,FB:D2-F2,breaker 1P+N,plate,423,1060.0,18,85,70,250
+power,FB:D2-F3,breaker 1P+N,plate,441,1060.0,18,85,70,250
+power,FB:D2-F4,breaker 1P+N,plate,459,1060.0,18,85,70,250
+power,FB:D2-F5,breaker 1P+N,plate,477,1060.0,18,85,70,250
+power,FB:D1-S1,breaker 1P+N,plate,495,1060.0,18,85,70,250
+power,FB:D2-S1,breaker 1P+N,plate,513,1060.0,18,85,70,250
+power,FB:P-L1,breaker 1P+N,plate,531,1060.0,18,85,70,250
+power,FB:P-L2,breaker 1P+N,plate,549,1060.0,18,85,70,250
+power,FB:P-L3,breaker 1P+N,plate,567,1060.0,18,85,70,250
+power,FB:P-S1,breaker 1P+N,plate,585,1060.0,18,85,70,250
+power,FB:P-S2,breaker 1P+N,plate,603,1060.0,18,85,70,250
+power,FB:P-S3,breaker 1P+N,plate,621,1060.0,18,85,70,250
+power,FB:P-S4,breaker 1P+N,plate,639,1060.0,18,85,70,250
+power,FB:P-H1,breaker 1P+N,plate,657,1060.0,18,85,70,250
+power,FB:P-O1,breaker 1P+N,plate,675,1060.0,18,85,70,250
+power,G:P-L1,NDR-480,plate,45,849.8,85.5,125.2,128.5,250
+power,G:P-L2,NDR-480,plate,135.5,849.8,85.5,125.2,128.5,250
+power,G:P-L3,NDR-480,plate,226.0,849.8,85.5,125.2,128.5,250
+power,G:P-S1,NDR-480,plate,316.5,849.8,85.5,125.2,128.5,250
+power,G:P-S2,NDR-480,plate,407.0,849.8,85.5,125.2,128.5,250
+power,G:P-S3,NDR-480,plate,497.5,849.8,85.5,125.2,128.5,250
+power,G:P-S4,NDR-480,plate,588.0,849.8,85.5,125.2,128.5,250
+power,Q0,main switch 63 A,plate,45,664.8,72,85,70,250
+power,K1,LC1D25BD,plate,122,664.8,45,85,130,250
+power,K2,LC1D25BD,plate,172,664.8,45,85,130,250
+power,A1,MOSAIC M1S,plate,222,657.8,22.5,99,115,250
+power,K3,relay 4 changeover,plate,249.5,667.3,27,80,80,250
+power,K5,relay 4 changeover,plate,281.5,667.3,27,80,80,250
+power,K6,relay 4 changeover,plate,313.5,667.3,27,80,80,250
+power,G9,battery unit,plate,345.5,644.8,60,125,120,250
+power,A2,DIO8 module,plate,410.5,661.8,71,91,60,250
+power,A3,RS485 port 8 lines,plate,486.5,661.8,100,91,40,250
+power,Q:N09 Oven heater,DC breaker 16 A,plate,591.5,664.8,18,85,70,250
+power,Q:H-Polymer Heated chuck strips,DC breaker 16 A,plate,609.5,664.8,18,85,70,250
+power,F1,fuse block 12,plate,45,414.8,85,165,45,250
+power,F2,fuse block 12,plate,135,414.8,85,165,45,250
+power,F3,fuse block 12,plate,225,414.8,85,165,45,250
+power,F4,fuse block 12,plate,315,414.8,85,165,45,250
+power,F5,fuse block 12,plate,405,414.8,85,165,45,250
+power,F6,fuse block 12,plate,495,414.8,85,165,45,250
+power,F7,fuse block 12,plate,585,414.8,85,165,45,250
+power,F8,fuse block 12,plate,45,199.8,85,165,45,250
+power,F9,fuse block 12,plate,135,199.8,85,165,45,250
+power,F10,fuse block 12,plate,225,199.8,85,165,45,250
+power,F11,fuse block 12,plate,315,199.8,85,165,45,250
+power,F12,fuse block 12,plate,405,199.8,85,165,45,250
+power,F13,fuse block 12,plate,495,199.8,85,165,45,250
+power,X0:L1,mains terminal,plate,45,99.8,10.2,50,50,250
+power,X0:L2,mains terminal,plate,55.2,99.8,10.2,50,50,250
+power,X0:L3,mains terminal,plate,65.4,99.8,10.2,50,50,250
+power,X0:N,mains terminal,plate,75.6,99.8,10.2,50,50,250
+power,X0:PE,mains terminal,plate,85.8,99.8,10.2,50,50,250
+power,XS:1,terminal,plate,96.0,102.3,5.2,45,45,250
+power,XS:2,terminal,plate,101.2,102.3,5.2,45,45,250
+power,XS:3,terminal,plate,106.4,102.3,5.2,45,45,250
+power,XS:4,terminal,plate,111.6,102.3,5.2,45,45,250
+power,XS:5,terminal,plate,116.8,102.3,5.2,45,45,250
+power,XS:6,terminal,plate,122.0,102.3,5.2,45,45,250
+power,XS:7,terminal,plate,127.2,102.3,5.2,45,45,250
+power,XS:8,terminal,plate,132.4,102.3,5.2,45,45,250
+power,XS:9,terminal,plate,137.6,102.3,5.2,45,45,250
+power,XS:10,terminal,plate,142.8,102.3,5.2,45,45,250
+power,XS:11,terminal,plate,148.0,102.3,5.2,45,45,250
+power,XS:12,terminal,plate,153.2,102.3,5.2,45,45,250
+power,XS:13,terminal,plate,158.4,102.3,5.2,45,45,250
+power,XS:14,terminal,plate,163.6,102.3,5.2,45,45,250
+power,XS:15,terminal,plate,168.8,102.3,5.2,45,45,250
+power,XS:16,terminal,plate,174.0,102.3,5.2,45,45,250
+power,XS:17,terminal,plate,179.2,102.3,5.2,45,45,250
+power,XS:18,terminal,plate,184.4,102.3,5.2,45,45,250
+power,XS:19,terminal,plate,189.6,102.3,5.2,45,45,250
+power,XS:20,terminal,plate,194.8,102.3,5.2,45,45,250
+power,XS:21,terminal,plate,200.0,102.3,5.2,45,45,250
+power,XS:22,terminal,plate,205.2,102.3,5.2,45,45,250
+power,XS:23,terminal,plate,210.4,102.3,5.2,45,45,250
+power,XS:24,terminal,plate,215.6,102.3,5.2,45,45,250
+power,XS:25,terminal,plate,220.8,102.3,5.2,45,45,250
+power,XS:26,terminal,plate,226.0,102.3,5.2,45,45,250
+power,XS:27,terminal,plate,231.2,102.3,5.2,45,45,250
+power,XS:28,terminal,plate,236.4,102.3,5.2,45,45,250
+power,XS:29,terminal,plate,241.6,102.3,5.2,45,45,250
+power,XS:30,terminal,plate,246.8,102.3,5.2,45,45,250
+power,XS:31,terminal,plate,252.0,102.3,5.2,45,45,250
+power,XS:32,terminal,plate,257.2,102.3,5.2,45,45,250
+power,XS:33,terminal,plate,262.4,102.3,5.2,45,45,250
+power,XS:34,terminal,plate,267.6,102.3,5.2,45,45,250
+power,XS:35,terminal,plate,272.8,102.3,5.2,45,45,250
+power,XS:36,terminal,plate,278.0,102.3,5.2,45,45,250
+power,XS:37,terminal,plate,283.2,102.3,5.2,45,45,250
+power,XS:38,terminal,plate,288.4,102.3,5.2,45,45,250
+power,XS:39,terminal,plate,293.6,102.3,5.2,45,45,250
+power,XS:40,terminal,plate,298.8,102.3,5.2,45,45,250
+power,XS:41,terminal,plate,304.0,102.3,5.2,45,45,250
+power,XS:42,terminal,plate,309.2,102.3,5.2,45,45,250
+power,XS:43,terminal,plate,314.4,102.3,5.2,45,45,250
+power,XS:44,terminal,plate,319.6,102.3,5.2,45,45,250
+power,XS:45,terminal,plate,324.8,102.3,5.2,45,45,250
+power,XS:46,terminal,plate,330.0,102.3,5.2,45,45,250
+power,XS:47,terminal,plate,335.2,102.3,5.2,45,45,250
+power,XS:48,terminal,plate,340.4,102.3,5.2,45,45,250
+power,XS:49,terminal,plate,345.6,102.3,5.2,45,45,250
+power,XS:50,terminal,plate,350.8,102.3,5.2,45,45,250
+power,XS:51,terminal,plate,356.0,102.3,5.2,45,45,250
+power,XS:52,terminal,plate,361.2,102.3,5.2,45,45,250
+power,XS:53,terminal,plate,366.4,102.3,5.2,45,45,250
+power,XS:54,terminal,plate,371.6,102.3,5.2,45,45,250
+power,XS:55,terminal,plate,376.8,102.3,5.2,45,45,250
+power,XS:56,terminal,plate,382.0,102.3,5.2,45,45,250
+power,XS:57,terminal,plate,387.2,102.3,5.2,45,45,250
+power,XS:58,terminal,plate,392.4,102.3,5.2,45,45,250
+power,XS:59,terminal,plate,397.6,102.3,5.2,45,45,250
+power,XS:60,terminal,plate,402.8,102.3,5.2,45,45,250
+power,XS:61,terminal,plate,408.0,102.3,5.2,45,45,250
+power,XS:62,terminal,plate,413.2,102.3,5.2,45,45,250
+power,XS:63,terminal,plate,418.4,102.3,5.2,45,45,250
+power,XS:64,terminal,plate,423.6,102.3,5.2,45,45,250
+power,XS:65,terminal,plate,428.8,102.3,5.2,45,45,250
+power,XS:66,terminal,plate,434.0,102.3,5.2,45,45,250
+power,XS:67,terminal,plate,439.2,102.3,5.2,45,45,250
+power,XS:68,terminal,plate,444.4,102.3,5.2,45,45,250
+power,XS:69,terminal,plate,449.6,102.3,5.2,45,45,250
+power,XS:70,terminal,plate,454.8,102.3,5.2,45,45,250
+power,XS:71,terminal,plate,460.0,102.3,5.2,45,45,250
+power,XS:72,terminal,plate,465.2,102.3,5.2,45,45,250
+power,X0V:1,terminal,plate,470.4,102.3,5.2,45,45,250
+power,X0V:2,terminal,plate,475.6,102.3,5.2,45,45,250
+power,X0V:3,terminal,plate,480.8,102.3,5.2,45,45,250
+power,X0V:4,terminal,plate,486.0,102.3,5.2,45,45,250
+power,X0V:5,terminal,plate,491.2,102.3,5.2,45,45,250
+power,X0V:6,terminal,plate,496.4,102.3,5.2,45,45,250
+power,X0V:7,terminal,plate,501.6,102.3,5.2,45,45,250
+power,X0V:8,terminal,plate,506.8,102.3,5.2,45,45,250
+power,X0V:9,terminal,plate,512.0,102.3,5.2,45,45,250
+power,X0V:10,terminal,plate,517.2,102.3,5.2,45,45,250
+power,X0V:11,terminal,plate,522.4,102.3,5.2,45,45,250
+power,X0V:12,terminal,plate,527.6,102.3,5.2,45,45,250
+power,X0V:13,terminal,plate,532.8,102.3,5.2,45,45,250
+power,X0V:14,terminal,plate,538.0,102.3,5.2,45,45,250
+power,X24C:1,terminal,plate,543.2,102.3,5.2,45,45,250
+power,X24C:2,terminal,plate,548.4,102.3,5.2,45,45,250
+power,X24C:3,terminal,plate,553.6,102.3,5.2,45,45,250
+power,X24F:1,terminal,plate,558.8,102.3,5.2,45,45,250
+power,X24F:2,terminal,plate,564.0,102.3,5.2,45,45,250
+power,X24F:3,terminal,plate,569.2,102.3,5.2,45,45,250
+power,X24F:4,terminal,plate,574.4,102.3,5.2,45,45,250
+power,X0B,bar with 24 screws,plate,45,24.8,233,25,30,250
+power,PE1,bar with 24 screws,plate,283,24.8,233,25,30,250
+power,PC1,small computer,side wall,60,985,130,140,45,250
+power,PC2,small computer,side wall,60,830,130,140,45,250
+power,PC3,small computer,side wall,60,675,130,140,45,250
+power,SW1,network switch 16 ports,side wall,60,480,100,180,30,250
+power,G:P-H1,RSP-1000-48,side wall,60,170,127,295,41,250
+power,Z1,mains filter,right wall,60,850,110,250,90,250

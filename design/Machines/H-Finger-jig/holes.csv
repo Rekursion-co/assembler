@@ -1,0 +1,59 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,H-Finger-jig-E001,1,base,942.0,2225.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Finger-jig-E001,1,base,942.0,2255.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Finger-jig-E002,1,base,1058.0,2225.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Finger-jig-E002,1,base,1058.0,2255.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,H-Finger-jig-B001-1,1,base,895.0,2160.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,895.0,2240.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,895.0,2320.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,965.0,2160.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,965.0,2240.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,965.0,2320.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,1035.0,2160.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,1035.0,2240.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,1035.0,2320.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,1105.0,2160.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,1105.0,2240.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Finger-jig-B001-1,1,base,1105.0,2320.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+002,H-Finger-jig-E003,2,riser-68,942.0,2210.0,576.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+002,H-Finger-jig-E003,2,riser-68,942.0,2270.0,576.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+002,H-Finger-jig-E001,2,riser-68,942.0,2225.0,576.0,z,-1,4.5,106.0,clearance,4,counterbore,8.0,94.0,0
+002,H-Finger-jig-E001,2,riser-68,942.0,2255.0,576.0,z,-1,4.5,106.0,clearance,4,counterbore,8.0,94.0,0
+003,H-Finger-jig-L3-4,3,riser48,1058.0,2210.0,576.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Finger-jig-L3-4,3,riser48,1058.0,2270.0,576.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+003,H-Finger-jig-E002,3,riser48,1058.0,2225.0,576.0,z,-1,4.5,106.0,clearance,4,counterbore,8.0,94.0,0
+003,H-Finger-jig-E002,3,riser48,1058.0,2255.0,576.0,z,-1,4.5,106.0,clearance,4,counterbore,8.0,94.0,0
+004,H-Finger-jig-E040,4,cassette,983.5,2266.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+004,H-Finger-jig-E041,4,cassette,1016.5,2266.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+004,H-Finger-jig-L4-13,4,cassette,936.2,2233.4,592.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+004,H-Finger-jig-L4-13,4,cassette,965.8,2233.4,592.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+004,H-Finger-jig-L4-29,4,cassette,1034.2,2246.6,592.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+004,H-Finger-jig-L4-29,4,cassette,1063.8,2246.6,592.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+004,H-Finger-jig-E023,4,cassette,1015.0,2240.0,576.0,z,1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Finger-jig-E012,4,cassette,985.0,2240.0,576.0,z,1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Finger-jig-L4-18,4,cassette,971.0,2240.0,592.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+004,H-Finger-jig-L4-33,4,cassette,1029.0,2240.0,592.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+004,H-Finger-jig-E003,4,cassette,942.0,2210.0,592.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Finger-jig-E003,4,cassette,942.0,2270.0,592.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Finger-jig-L3-4,4,cassette,1058.0,2210.0,592.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+004,H-Finger-jig-L3-4,4,cassette,1058.0,2270.0,592.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+008,H-Finger-jig-E021,39,pull stem,1000.0,2236.0,599.0,y,-1,2.05,4.05,tapped,2.5,,0,0,2.8
+009,H-Finger-jig-E021,40,expander,1000.0,2244.0,599.0,y,-1,2.9,8.0,clearance,2.5,counterbore,5.0,2.8,0
+022,H-Finger-jig-E030,5,blank-1,985.0,2240.0,630.0,z,-1,4.0,6.0,reamed,0,,0,0,0
+022,H-Finger-jig-E012,5,blank-1,985.0,2240.0,592.0,z,1,3.3,10.3,tapped,4,,0,0,8.3
+023,H-Finger-jig-E031,20,blank1,1015.0,2240.0,630.0,z,-1,4.0,6.0,reamed,0,,0,0,0
+023,H-Finger-jig-E023,20,blank1,1015.0,2240.0,592.0,z,1,3.3,10.3,tapped,4,,0,0,8.3
+024,H-Finger-jig-E030,8,mount stud-1,985.0,2240.0,630.0,z,-1,4.0,6.0,spigot,0,,0,0,0
+025,H-Finger-jig-E031,23,mount stud1,1015.0,2240.0,630.0,z,-1,4.0,6.0,spigot,0,,0,0,0
+030,H-Finger-jig-B001-1,B001,Sole plate,895.0,2160.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,895.0,2240.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,895.0,2320.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,965.0,2160.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,965.0,2240.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,965.0,2320.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,1035.0,2160.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,1035.0,2240.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,1035.0,2320.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,1105.0,2160.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,1105.0,2240.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,H-Finger-jig-B001-1,B001,Sole plate,1105.0,2320.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3

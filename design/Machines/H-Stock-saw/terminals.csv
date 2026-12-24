@@ -1,0 +1,12 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,Lot and length camera
+2,DIO8,1,exhaust watch
+2,DIO8,2,EPM coupler
+2,DIO8,3,Encoded stop
+3,AO8,1,H-Stock-saw/X1 Index motor setpoint
+4,AI8,1,H-Stock-saw/X1 Index motor position
+5,RL8,1,EPM coupler 1
+5,RL8,2,EPM coupler 2

@@ -1,0 +1,28 @@
+step,fit,units,members,route,path,joints,minutes
+0,028 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,016 Sealed S17 (start a bench sub-assembly),1,23,,place in bench vice or on datum plate,,2
+2,004 Carrier,1,22,"[[1, -1, 0]]",+y,E-Storage-E015:screw 6xM4x12 2.8 Nm,3.1
+3,010 Sealed port,1,25,"[[2, 1, 0]]",-z,E-Storage-E019:screw 2xM4x8 2.8 Nm,1.7
+4,017 ID and optical telemetry,1,24,"[[2, 1, 0]]",-z,E-Storage-E018:bond,5
+5,019 Keeper1,1,20,"[[2, 1, 0]]",-z,E-Storage-E017:screw 2xM4x10 2.8 Nm,1.7
+6,018 Keeper-1,1,18,"[[2, 1, 0]]",-z,E-Storage-E016:screw 2xM4x10 2.8 Nm,1.7
+7,016 Sealed S17 (start a bench sub-assembly),1,23,,place in bench vice or on datum plate,,2
+8,001 Bed,1,1 6 9,"[[2, 1, 0]]",-z,E-Storage-B001-1:screw 12xM5x12 5.5 Nm,7.2
+9,002 Nest riser,1,2,"[[2, 1, 0]]",-z,E-Storage-E001:screw 6xM4x20 2.8 Nm,3.1
+10,032 Land 22 Carrier,1,B005,"[[2, 1, 0]]",-z,E-Storage-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+11,031 Land 22 Carrier,1,B004,"[[2, 1, 0]]",-z,E-Storage-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+12,030 Land 22 Carrier,1,B003,"[[2, 1, 0]]",-z,E-Storage-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+13,029 Land 22 Carrier,1,B002,"[[2, 1, 0]]",-z,E-Storage-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+14,003 Seat sensor plate,1,3,"[[2, 1, 0]]",-z,E-Storage-E002:screw 6xM4x10 2.8 Nm,3.1
+15,034 Pedestal 8 Stop1,1,B007,"[[2, 1, 0]]",-z,E-Storage-1-B007:screw 2xM4x20 2.8 Nm,1.7
+16,033 Pedestal 5 Stop-1,1,B006,"[[2, 1, 0]]",-z,E-Storage-1-B006:screw 2xM4x20 2.8 Nm,1.7
+17,008 Stop1,1,8,"[[2, 1, 0]]",-z,E-Storage-B007-8:screw 2xM4x16 2.8 Nm,1.7
+18,006 Stop-1,1,5,"[[2, 1, 0]]",-z,E-Storage-B006-5:screw 2xM4x16 2.8 Nm,1.7
+19,007 Cheek1,1,7,"[[2, 1, 0]]",-z,E-Storage-E004:bond,5
+20,005 Cheek-1,1,4,"[[2, 1, 0]]",-z,E-Storage-E003:bond,5
+21,009 Slide pedestal,1,27,"[[2, 1, 0]]",-z,E-Storage-E005:screw 4xM4x20 2.8 Nm,2.4
+22,012 Insulation slide,1,26 30,"[[2, 1, 0]]",-z,E-Storage-E006:screw 2xM4x10 2.8 Nm,1.7
+23,014 Rail cleat,1,31,"[[2, 1, 0]]",-z,E-Storage-E008:screw 1xM4x12 2.8 Nm,1.4
+24,011 Port barrier,1,29,"[[1, -1, 0]]",+y,E-Storage-E009:screw 2xM3x16 1.2 Nm,1.7
+25,015 Flag reader,1,28,"[[2, 1, 0]]",-z,E-Storage-E010:screw 1xM4x8 2.8 Nm,1.4
+26,025 Servo Y,1,10,"[[2, 1, 0]]",-z,E-Storage-E020:screw 2xM4x10 2.8 Nm; E-Storage-E021:screw 2xM4x10 2.8 Nm,2.4

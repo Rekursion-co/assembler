@@ -1,0 +1,37 @@
+{
+  "spec": "0.1.0-rc.1",
+  "origin": "shed-q7",
+  "design": "bench-shear",
+  "revision": "R1",
+  "released": "2026-12-21",
+  "source": "SYNTHETIC exercise 1",
+  "rights": "CC BY 4.0. Made-up example data.",
+  "contact": "Return to sender on the same medium",
+  "capabilities": [
+    {
+      "id": "inspect",
+      "operation": "manual shearing",
+      "input": "flat sheet",
+      "output": "100 mm strip",
+      "material": "paper up to 0.2 mm",
+      "tolerance": "plus or minus 1 mm",
+      "quantity": 1,
+      "unit": "ea",
+      "duty": "one job per shift",
+      "skills": [
+        "inspect"
+      ],
+      "acceptance": "measure both ends with a rule"
+    }
+  ],
+  "extensions": [
+    {
+      "name": "shed.colour",
+      "mandatory": false,
+      "value": {
+        "handle": "blue"
+      }
+    }
+  ],
+  "files": []
+}

@@ -1,0 +1,6 @@
+axis,sensor,turns_per_min,lever_switch_may,sensor_Hz_needed,sensor_Hz,signal_ms,drive_needs_ms,wires
+A-Service-holder/R7,Autonics PR08-2DP,160,60,32,1000,31.2,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
+E-Drive/R2,Autonics PR08-2DP,84,60,17,1000,59.8,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
+E-Winder/R7,Autonics PR08-2DP,528,60,106,1000,9.5,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
+H-Assembly-jig/R7,Autonics PR08-2DP,500,60,100,1000,10.0,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"
+N11/R4,Autonics PR08-2DP,160,60,32,1000,31.2,1.0,"brown +24 V, blue 0 V, black to input DI1 of this motor. DICOM of the drive on 0 V"

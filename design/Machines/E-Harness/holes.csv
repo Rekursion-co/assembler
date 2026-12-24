@@ -1,0 +1,149 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,E-Harness-E001,1,base,966.25,2418.75,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,E-Harness-E001,1,base,1033.75,2471.25,470.0,z,-1,4.2,10.0,tapped,5,,0,0,7.0
+001,E-Harness-B001-1,1,base,785.0,2157.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,785.0,2487.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,871.0,2157.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,871.0,2487.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,957.0,2157.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,957.0,2487.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,1043.0,2157.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,1043.0,2487.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,1129.0,2157.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,1129.0,2487.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,1215.0,2157.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-B001-1,1,base,1215.0,2487.5,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,E-Harness-BR017,1,base,970.0,2469.0,470.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,E-Harness-BR018,1,base,1010.0,2487.0,470.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,E-Harness-BR019,1,base,970.0,2487.0,470.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,E-Harness-BR020,1,base,1010.0,2469.0,470.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+002,E-Harness-L7-17,7,slot insert,940.0,2004.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-L7-18,7,slot insert,940.0,2010.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-L7-20,7,slot insert,940.0,2064.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-L7-21,7,slot insert,940.0,2070.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-L7-31,7,slot insert,1060.0,2004.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-L7-32,7,slot insert,1060.0,2010.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-L7-34,7,slot insert,1060.0,2064.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-L7-35,7,slot insert,1060.0,2070.5,572.0,z,-1,4.0,2.0,reamed,0,,0,0,0
+002,E-Harness-E019,7,slot insert,878.0,2007.5,572.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+002,E-Harness-E021,7,slot insert,1122.0,2007.5,572.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+002,E-Harness-E018,7,slot insert,878.0,2067.5,572.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+002,E-Harness-E020,7,slot insert,1122.0,2067.5,572.0,z,-1,2.05,2.0,tapped,2.5,,0,0,2.0
+002,E-Harness-B004-7,7,slot insert,1059.45,1992.95,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+002,E-Harness-B004-7,7,slot insert,1102.55,2022.05,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+002,E-Harness-B005-7,7,slot insert,1059.45,2052.95,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+002,E-Harness-B005-7,7,slot insert,1102.55,2082.05,572.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+002,E-Harness-SL01,7,slot insert,1079.0,2033.8,572.0,z,-1,3.4,2.0,clearance,0,,0.0,0.0,0
+002,E-Harness-SL02,7,slot insert,1086.0,2046.5,572.0,z,-1,3.4,2.0,clearance,0,,0.0,0.0,0
+003,E-Harness-E018,14,-1sense pad,878.0,2067.5,574.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+004,E-Harness-E019,15,-1land,878.0,2007.5,574.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+005,E-Harness-E020,28,1sense pad,1122.0,2067.5,574.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+006,E-Harness-E021,29,1land,1122.0,2007.5,574.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+010,E-Harness-L7-17,17,"(-1, -1, -435)spring peg",940.0,2004.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+011,E-Harness-L7-18,18,"(-1, 1, -435)spring peg",940.0,2010.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+012,E-Harness-L7-20,20,"(-1, -1, -375)spring peg",940.0,2064.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+013,E-Harness-L7-21,21,"(-1, 1, -375)spring peg",940.0,2070.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+014,E-Harness-L7-31,31,"(1, -1, -435)spring peg",1060.0,2004.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+015,E-Harness-L7-32,32,"(1, 1, -435)spring peg",1060.0,2010.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+016,E-Harness-L7-34,34,"(1, -1, -375)spring peg",1060.0,2064.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+017,E-Harness-L7-35,35,"(1, 1, -375)spring peg",1060.0,2070.5,572.0,z,-1,4.0,2.0,spigot,0,,0,0,0
+022,E-Harness-E006,11,-1runner,830.0,2272.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E006,11,-1runner,830.0,2339.167,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E006,11,-1runner,830.0,2405.833,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E006,11,-1runner,830.0,2472.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E006,11,-1runner,850.0,2272.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E006,11,-1runner,850.0,2339.167,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E006,11,-1runner,850.0,2405.833,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E006,11,-1runner,850.0,2472.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+022,E-Harness-E007,11,-1runner,855.0,2281.5,613.0,x,-1,3.3,7.0,tapped,4,,0,0,5.0
+022,E-Harness-E007,11,-1runner,855.0,2303.5,630.0,x,-1,3.3,7.0,tapped,4,,0,0,5.0
+022,E-Harness-BR001,11,-1runner,832.5,2446.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+022,E-Harness-BR002,11,-1runner,847.5,2446.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+022,E-Harness-BR003,11,-1runner,832.5,2456.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+022,E-Harness-BR004,11,-1runner,847.5,2456.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+022,E-Harness-BR005,11,-1runner,855.0,2417.0,613.0,x,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+022,E-Harness-BR006,11,-1runner,855.0,2426.0,631.0,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+023,E-Harness-E010,25,1runner,1145.0,2281.5,613.0,x,1,3.3,7.0,tapped,4,,0,0,5.0
+023,E-Harness-E010,25,1runner,1145.0,2303.5,630.0,x,1,3.3,7.0,tapped,4,,0,0,5.0
+023,E-Harness-mirror,25,1runner,1150.0,2272.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-mirror,25,1runner,1150.0,2339.167,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-mirror,25,1runner,1150.0,2405.833,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-mirror,25,1runner,1150.0,2472.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-mirror,25,1runner,1170.0,2272.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-mirror,25,1runner,1170.0,2339.167,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-mirror,25,1runner,1170.0,2405.833,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-mirror,25,1runner,1170.0,2472.5,608.0,z,1,4.5,27.0,clearance,4,counterbore,8.0,15.0,0
+023,E-Harness-BR009,25,1runner,1152.5,2446.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+023,E-Harness-BR010,25,1runner,1167.5,2446.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+023,E-Harness-BR011,25,1runner,1152.5,2456.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+023,E-Harness-BR012,25,1runner,1167.5,2456.0,608.0,z,1,3.4,27.0,clearance,3,counterbore,6.5,18.7,0
+023,E-Harness-BR013,25,1runner,1145.0,2417.0,613.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+023,E-Harness-BR014,25,1runner,1145.0,2417.0,631.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+024,E-Harness-E007,12,-1ear,858.0,2281.5,613.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+024,E-Harness-E007,12,-1ear,858.0,2303.5,630.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+024,E-Harness-E008,12,-1ear,855.0,2281.5,601.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+024,E-Harness-E008,12,-1ear,855.0,2303.5,601.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+025,E-Harness-E009,26,1ear,1145.0,2281.5,601.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+025,E-Harness-E009,26,1ear,1145.0,2303.5,601.0,x,-1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+025,E-Harness-E010,26,1ear,1142.0,2281.5,613.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+025,E-Harness-E010,26,1ear,1142.0,2303.5,630.0,x,1,4.5,3.0,clearance,4,countersunk,8,2.48,0
+028,E-Harness-E004,4,bridge,830.0,2372.5,702.0,z,-1,4.5,34.0,clearance,4,counterbore,8.0,22.0,0
+028,E-Harness-E004,4,bridge,850.0,2372.5,702.0,z,-1,4.5,34.0,clearance,4,counterbore,8.0,22.0,0
+028,E-Harness-E005,4,bridge,1150.0,2372.5,702.0,z,-1,4.5,34.0,clearance,4,counterbore,8.0,22.0,0
+028,E-Harness-E005,4,bridge,1170.0,2372.5,702.0,z,-1,4.5,34.0,clearance,4,counterbore,8.0,22.0,0
+028,E-Harness-E003,4,bridge,965.0,2382.5,673.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+028,E-Harness-E003,4,bridge,1035.0,2382.5,697.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+028,E-Harness-BR007,4,bridge,835.5,2367.0,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+028,E-Harness-BR008,4,bridge,844.5,2378.0,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+028,E-Harness-BR015,4,bridge,1155.5,2367.0,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+028,E-Harness-BR016,4,bridge,1164.5,2378.0,668.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+030,E-Harness-B001-B002,B001,Sole plate,900.0,1995.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B002,B001,Sole plate,938.0,2019.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B003,B001,Sole plate,900.0,2055.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B003,B001,Sole plate,938.0,2079.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B004,B001,Sole plate,1062.0,2001.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B004,B001,Sole plate,1062.0,2013.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B004,B001,Sole plate,1100.0,2001.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B004,B001,Sole plate,1100.0,2013.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B005,B001,Sole plate,1062.0,2061.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B005,B001,Sole plate,1062.0,2073.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B005,B001,Sole plate,1100.0,2061.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-B005,B001,Sole plate,1100.0,2073.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+030,E-Harness-B001-1,B001,Sole plate,785.0,2157.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,785.0,2487.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,871.0,2157.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,871.0,2487.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,957.0,2157.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,957.0,2487.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,1043.0,2157.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,1043.0,2487.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,1129.0,2157.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,1129.0,2487.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,1215.0,2157.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+030,E-Harness-B001-1,B001,Sole plate,1215.0,2487.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+031,E-Harness-B001-B002,B002,Land 7 slot insert,900.0,1995.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+031,E-Harness-B001-B002,B002,Land 7 slot insert,938.0,2019.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+032,E-Harness-B001-B003,B003,Land 7 slot insert,900.0,2055.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+032,E-Harness-B001-B003,B003,Land 7 slot insert,938.0,2079.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+033,E-Harness-B004-7,B004,Land 7 slot insert,1059.45,1992.95,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+033,E-Harness-B004-7,B004,Land 7 slot insert,1102.55,2022.05,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+033,E-Harness-B001-B004,B004,Land 7 slot insert,1062.0,2001.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+033,E-Harness-B001-B004,B004,Land 7 slot insert,1062.0,2013.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+033,E-Harness-B001-B004,B004,Land 7 slot insert,1100.0,2001.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+033,E-Harness-B001-B004,B004,Land 7 slot insert,1100.0,2013.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+034,E-Harness-B005-7,B005,Land 7 slot insert,1059.45,2052.95,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+034,E-Harness-B005-7,B005,Land 7 slot insert,1102.55,2082.05,570.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+034,E-Harness-B001-B005,B005,Land 7 slot insert,1062.0,2061.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+034,E-Harness-B001-B005,B005,Land 7 slot insert,1062.0,2073.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+034,E-Harness-B001-B005,B005,Land 7 slot insert,1100.0,2061.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+034,E-Harness-B001-B005,B005,Land 7 slot insert,1100.0,2073.5,570.0,z,-1,4.5,110.0,clearance,4,counterbore,8.0,98.0,0
+035,E-Harness-E008,50,beam web 0,858.0,2281.5,601.0,x,1,3.3,9.0,tapped,4,,0,0,7.0
+035,E-Harness-E008,50,beam web 0,858.0,2303.5,601.0,x,1,3.3,9.0,tapped,4,,0,0,7.0
+035,E-Harness-A1-beam_web_1_L,51L,beam web 1 L,905.45,2279.25,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+035,E-Harness-A1-beam_web_1_L,51L,beam web 1 L,914.55,2279.25,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+035,E-Harness-E011,53,beam web 3,991.0,2276.5,602.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+035,E-Harness-E011,53,beam web 3,1009.0,2276.5,602.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+035,E-Harness-A2-beam_web_1_R,51R,beam web 1 R,1085.45,2279.25,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+035,E-Harness-A2-beam_web_1_R,51R,beam web 1 R,1094.55,2279.25,608.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+035,E-Harness-E009,54,beam web 4,1142.0,2281.5,601.0,x,-1,3.3,9.0,tapped,4,,0,0,7.0
+035,E-Harness-E009,54,beam web 4,1142.0,2303.5,601.0,x,-1,3.3,9.0,tapped,4,,0,0,7.0

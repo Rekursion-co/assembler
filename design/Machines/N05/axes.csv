@@ -1,0 +1,4 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N05,N05/X1,x,N05r5,servo,Feed servo,1,300.0,mm,0.99,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,1443,0.046,0.05,6.1,6.8,1.7,0.5,0.19,0.2,8.7,none,pinion on the rack of the feed ram
+N05,N05/X2,x,stock,servo,linear drive,1,100.0,mm,0.33,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2094,0.019,0.024,11.6,10.9,1.1,0.2,0.08,0.1,16.2,none,
+N05,N05/Y3,y,N05r0,servo,Y servo way,1,50.0,mm,2.2,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,740,0.038,0.044,9.3,9.6,3.2,0.8,0.16,0.2,14.7,brake,

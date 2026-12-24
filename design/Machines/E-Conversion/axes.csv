@@ -1,0 +1,2 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+E-Conversion,E-Conversion/Y1,y,scan,servo,Drive,1,200.0,mm,1.46,0,,CS-42,belt 60 mm/rev,4-axis EtherCAT step drive,247,0.215,0.224,2.1,2.4,9.7,17.3,0.9,0.9,7.7,brake,

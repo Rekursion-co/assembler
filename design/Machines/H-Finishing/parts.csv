@@ -1,0 +1,23 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Base,1 2 6,MAKE,EN AW-6082-T651,390x540x195,14.4075,"clear anodise 10 um, mask bores",mechanical,658.2,38
+002,Catcher liner,19 22 23 24 25,MAKE,EN AW-6082-T651,204x166x9,0.2373,"clear anodise 10 um, mask bores",loose tool or test piece,98.6,0
+003,Fill switch,26,BUY,purchased,8x8x6,0.0004,none,loose tool or test piece,10.0,0
+004,Vacuum switch,27,BUY,purchased,8x5x6,0.0002,none,loose tool or test piece,10.0,0
+005,Vacuum land,20,MAKE,NBR 70 Shore A,140x100x8,0.1344,none,loose tool or test piece,10.0,0
+006,Coupon,21,MAKE,EN AW-6082-T651,160x120x10,0.5184,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,0
+007,Profile scraper,16,MAKE,"C45 ground, h6",6x6x12,0.0003,zinc phosphate and oil,mechanical,98.6,0
+008,Radial flexure,15 14 13,MAKE,S275JR,20x40x31,0.0681,zinc phosphate and oil,mechanical,98.6,3
+009,Braked plunge,12,BUY,purchased,30x30x36,0.0324,none,axis H-Finishing/Z3,98.6,0
+010,Witness optics,17,BUY,purchased,22x24x35,0.0185,none,camera,10.0,0
+011,Camera mount,18,MAKE,EN AW-6082-T651,23x24x8,0.0119,"clear anodise 10 um, mask bores",mechanical,10.0,3
+012,Servo way-1,3,BUY,purchased,40x520x30,0.624,none,axis H-Finishing/Y2,522.4,0
+013,Servo way1,7,BUY,purchased,40x520x30,0.624,none,axis H-Finishing/Y2,397.2,0
+014,Saddle,11,MAKE,S275JR,36x36x20,0.2035,zinc phosphate and oil,mechanical,364.5,7
+015,X screw stage,10,BUY,purchased,274x40x30,0.3288,none,axis H-Finishing/X1,438.8,0
+016,Beam-1,4,MAKE,EN AW-6082-T651,36x500x36,1.7496,"clear anodise 10 um, mask bores",mechanical,451.8,20
+017,Beam1,8,MAKE,EN AW-6082-T651,36x500x36,1.7496,"clear anodise 10 um, mask bores",mechanical,381.6,6
+018,Sole plate,B001,MAKE,EN AW-6082-T651,402x770x10,8.3576,"clear anodise 10 um, mask bores",mechanical,658.2,20
+019,Land 19 Catcher liner,B002,MAKE,EN AW-6082-T651,48x48x106,0.6594,"clear anodise 10 um, mask bores",mechanical,373.4,2
+020,Land 19 Catcher liner,B003,MAKE,EN AW-6082-T651,48x48x106,0.6594,"clear anodise 10 um, mask bores",mechanical,378.0,2
+021,Land 19 Catcher liner,B004,MAKE,EN AW-6082-T651,48x48x106,0.6594,"clear anodise 10 um, mask bores",mechanical,371.4,2
+022,Land 19 Catcher liner,B005,MAKE,EN AW-6082-T651,48x48x106,0.6594,"clear anodise 10 um, mask bores",mechanical,370.3,2

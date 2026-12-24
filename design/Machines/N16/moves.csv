@@ -1,0 +1,262 @@
+sequence,step,axis,start,target,seconds
+nominal,2,N16/Y3,0.0,-435.0,2.241
+nominal,3,N16/Z6,0.0,2.0,0.152
+nominal,4,N16/Z6,2.0,17.0,0.416
+nominal,5,N16/Y3,-435.0,-200.0,1.647
+nominal,6,N16/Y3,-200.0,0.0,1.52
+nominal,7,N16/X1,0.0,-175.0,1.422
+nominal,8,N16/R7,0.0,0.06,0.4
+nominal,9,N16/Z5,0.0,24.0,0.526
+nominal,10,N16/Z6,17.0,27.0,0.34
+nominal,11,N16/Y4,0.0,72.0,0.912
+nominal,12,N16/Y4,72.0,145.0,0.918
+nominal,13,N16/Z6,27.0,17.0,0.34
+nominal,14,N16/Z5,24.0,0.0,0.526
+nominal,14,N16/R7,0.06,0.0,0.4
+nominal,15,N16/X1,-175.0,175.0,2.01
+nominal,16,N16/X2,0.0,275.0,1.782
+nominal,17,N16/X2,275.0,0.0,1.782
+nominal,18,N16/X1,175.0,0.0,1.422
+nominal,19,N16/Y3,0.0,-435.0,2.241
+nominal,20,N16/Z6,17.0,2.0,0.416
+nominal,21,N16/Z6,2.0,0.0,0.152
+nominal,22,N16/Y3,-435.0,0.0,2.241
+nominal (way back),23,N16/Y4,145.0,0.0,1.359
+stall,2,N16/Y3,0.0,-435.0,2.241
+stall,3,N16/Z6,0.0,2.0,0.152
+stall,4,N16/Z6,2.0,17.0,0.416
+stall,5,N16/Y3,-435.0,-200.0,1.647
+stall (way back),6,N16/Y3,-200.0,0.0,1.52
+stall (way back),6,N16/Z6,17.0,0.0,0.443
+force,2,N16/Y3,0.0,-435.0,2.241
+force,3,N16/Z6,0.0,2.0,0.152
+force,4,N16/Z6,2.0,17.0,0.416
+force,5,N16/Y3,-435.0,-200.0,1.647
+force,6,N16/Y3,-200.0,0.0,1.52
+force,7,N16/X1,0.0,-175.0,1.422
+force,8,N16/R7,0.0,0.06,0.4
+force,9,N16/Z5,0.0,24.0,0.526
+force,10,N16/Z6,17.0,27.0,0.34
+force,11,N16/Y4,0.0,72.0,0.912
+force (way back),12,N16/Y4,72.0,0.0,0.912
+force (way back),13,N16/Z6,27.0,17.0,0.34
+force (way back),14,N16/Z5,24.0,0.0,0.526
+force (way back),15,N16/R7,0.06,0.0,0.4
+force (way back),16,N16/X1,-175.0,0.0,1.422
+force (way back),17,N16/Y3,0.0,-200.0,1.52
+force (way back),18,N16/Y3,-200.0,-435.0,1.647
+force (way back),19,N16/Z6,17.0,2.0,0.416
+force (way back),20,N16/Z6,2.0,0.0,0.152
+force (way back),21,N16/Y3,-435.0,0.0,2.241
+power,2,N16/Y3,0.0,-435.0,2.241
+power,3,N16/Z6,0.0,2.0,0.152
+power,4,N16/Z6,2.0,17.0,0.416
+power,5,N16/Y3,-435.0,-200.0,1.647
+power,6,N16/Y3,-200.0,0.0,1.52
+power,7,N16/X1,0.0,-175.0,1.422
+power,8,N16/R7,0.0,0.06,0.4
+power,9,N16/Z5,0.0,24.0,0.526
+power,10,N16/Z6,17.0,27.0,0.34
+power,11,N16/Y4,0.0,72.0,0.912
+power (way back),12,N16/Y4,72.0,0.0,0.912
+power (way back),13,N16/Z6,27.0,17.0,0.34
+power (way back),14,N16/Z5,24.0,0.0,0.526
+power (way back),15,N16/R7,0.06,0.0,0.4
+power (way back),16,N16/X1,-175.0,0.0,1.422
+power (way back),17,N16/Y3,0.0,-200.0,1.52
+power (way back),18,N16/Y3,-200.0,-435.0,1.647
+power (way back),19,N16/Z6,17.0,2.0,0.416
+power (way back),20,N16/Z6,2.0,0.0,0.152
+power (way back),21,N16/Y3,-435.0,0.0,2.241
+wipe,2,N16/Y3,0.0,-435.0,2.241
+wipe,3,N16/Z6,0.0,2.0,0.152
+wipe,4,N16/Z6,2.0,17.0,0.416
+wipe,5,N16/Y3,-435.0,-200.0,1.647
+wipe,6,N16/Y3,-200.0,0.0,1.52
+wipe,7,N16/X1,0.0,-175.0,1.422
+wipe,8,N16/R7,0.0,0.06,0.4
+wipe,9,N16/Z5,0.0,24.0,0.526
+wipe,10,N16/Z6,17.0,27.0,0.34
+wipe,11,N16/Y4,0.0,72.0,0.912
+wipe,12,N16/Y4,72.0,145.0,0.918
+wipe,13,N16/Z6,27.0,17.0,0.34
+wipe,14,N16/Z5,24.0,0.0,0.526
+wipe,14,N16/R7,0.06,0.0,0.4
+wipe,15,N16/X1,-175.0,175.0,2.01
+wipe,16,N16/X2,0.0,275.0,1.782
+wipe (way back),17,N16/X2,275.0,0.0,1.782
+wipe (way back),18,N16/X1,175.0,-175.0,2.01
+wipe (way back),19,N16/Z5,0.0,24.0,0.526
+wipe (way back),19,N16/R7,0.0,0.06,0.4
+wipe (way back),20,N16/Z6,17.0,27.0,0.34
+wipe (way back),21,N16/Y4,145.0,72.0,0.918
+wipe (way back),22,N16/Y4,72.0,0.0,0.912
+wipe (way back),23,N16/Z6,27.0,17.0,0.34
+wipe (way back),24,N16/Z5,24.0,0.0,0.526
+wipe (way back),25,N16/R7,0.06,0.0,0.4
+wipe (way back),26,N16/X1,-175.0,0.0,1.422
+wipe (way back),27,N16/Y3,0.0,-200.0,1.52
+wipe (way back),28,N16/Y3,-200.0,-435.0,1.647
+wipe (way back),29,N16/Z6,17.0,2.0,0.416
+wipe (way back),30,N16/Z6,2.0,0.0,0.152
+wipe (way back),31,N16/Y3,-435.0,0.0,2.241
+bridge,2,N16/Y3,0.0,-435.0,2.241
+bridge,3,N16/Z6,0.0,2.0,0.152
+bridge,4,N16/Z6,2.0,17.0,0.416
+bridge,5,N16/Y3,-435.0,-200.0,1.647
+bridge,6,N16/Y3,-200.0,0.0,1.52
+bridge,7,N16/X1,0.0,-175.0,1.422
+bridge,8,N16/R7,0.0,0.06,0.4
+bridge,9,N16/Z5,0.0,24.0,0.526
+bridge,10,N16/Z6,17.0,27.0,0.34
+bridge,11,N16/Y4,0.0,72.0,0.912
+bridge,12,N16/Y4,72.0,145.0,0.918
+bridge,13,N16/Z6,27.0,17.0,0.34
+bridge,14,N16/Z5,24.0,0.0,0.526
+bridge,14,N16/R7,0.06,0.0,0.4
+bridge,15,N16/X1,-175.0,175.0,2.01
+bridge,16,N16/X2,0.0,275.0,1.782
+bridge,17,N16/X2,275.0,0.0,1.782
+bridge (way back),18,N16/X1,175.0,-175.0,2.01
+bridge (way back),19,N16/Z5,0.0,24.0,0.526
+bridge (way back),19,N16/R7,0.0,0.06,0.4
+bridge (way back),20,N16/Z6,17.0,27.0,0.34
+bridge (way back),21,N16/Y4,145.0,72.0,0.918
+bridge (way back),22,N16/Y4,72.0,0.0,0.912
+bridge (way back),23,N16/Z6,27.0,17.0,0.34
+bridge (way back),24,N16/Z5,24.0,0.0,0.526
+bridge (way back),25,N16/R7,0.06,0.0,0.4
+bridge (way back),26,N16/X1,-175.0,0.0,1.422
+bridge (way back),27,N16/Y3,0.0,-200.0,1.52
+bridge (way back),28,N16/Y3,-200.0,-435.0,1.647
+bridge (way back),29,N16/Z6,17.0,2.0,0.416
+bridge (way back),30,N16/Z6,2.0,0.0,0.152
+bridge (way back),31,N16/Y3,-435.0,0.0,2.241
+skip,2,N16/Y3,0.0,-435.0,2.241
+skip,3,N16/Z6,0.0,2.0,0.152
+skip,4,N16/Z6,2.0,17.0,0.416
+skip,5,N16/Y3,-435.0,-200.0,1.647
+skip,6,N16/Y3,-200.0,0.0,1.52
+skip,7,N16/X1,0.0,-175.0,1.422
+skip,8,N16/R7,0.0,0.06,0.4
+skip,9,N16/Z5,0.0,24.0,0.526
+skip,10,N16/Z6,17.0,27.0,0.34
+skip,11,N16/Y4,0.0,72.0,0.912
+skip,12,N16/Y4,72.0,145.0,0.918
+skip,13,N16/Z6,27.0,17.0,0.34
+skip,14,N16/Z5,24.0,0.0,0.526
+skip,14,N16/R7,0.06,0.0,0.4
+skip,15,N16/X1,-175.0,175.0,2.01
+skip,16,N16/X2,0.0,275.0,1.782
+skip,17,N16/X2,275.0,0.0,1.782
+skip (way back),18,N16/X1,175.0,-175.0,2.01
+skip (way back),19,N16/Z5,0.0,24.0,0.526
+skip (way back),19,N16/R7,0.0,0.06,0.4
+skip (way back),20,N16/Z6,17.0,27.0,0.34
+skip (way back),21,N16/Y4,145.0,72.0,0.918
+skip (way back),22,N16/Y4,72.0,0.0,0.912
+skip (way back),23,N16/Z6,27.0,17.0,0.34
+skip (way back),24,N16/Z5,24.0,0.0,0.526
+skip (way back),25,N16/R7,0.06,0.0,0.4
+skip (way back),26,N16/X1,-175.0,0.0,1.422
+skip (way back),27,N16/Y3,0.0,-200.0,1.52
+skip (way back),28,N16/Y3,-200.0,-435.0,1.647
+skip (way back),29,N16/Z6,17.0,2.0,0.416
+skip (way back),30,N16/Z6,2.0,0.0,0.152
+skip (way back),31,N16/Y3,-435.0,0.0,2.241
+offset,2,N16/Y3,0.0,-435.0,2.241
+offset,3,N16/Z6,0.0,2.0,0.152
+offset,4,N16/Z6,2.0,17.0,0.416
+offset,5,N16/Y3,-435.0,-200.0,1.647
+offset,6,N16/Y3,-200.0,0.0,1.52
+offset,7,N16/X1,0.0,-175.0,1.422
+offset,8,N16/R7,0.0,0.06,0.4
+offset,9,N16/Z5,0.0,24.0,0.526
+offset,10,N16/Z6,17.0,27.0,0.34
+offset,11,N16/Y4,0.0,72.0,0.912
+offset,12,N16/Y4,72.0,145.0,0.918
+offset,13,N16/Z6,27.0,17.0,0.34
+offset,14,N16/Z5,24.0,0.0,0.526
+offset,14,N16/R7,0.06,0.0,0.4
+offset,15,N16/X1,-175.0,175.0,2.01
+offset,16,N16/X2,0.0,275.0,1.782
+offset,17,N16/X2,275.0,0.0,1.782
+offset (way back),18,N16/X1,175.0,-175.0,2.01
+offset (way back),19,N16/Z5,0.0,24.0,0.526
+offset (way back),19,N16/R7,0.0,0.06,0.4
+offset (way back),20,N16/Z6,17.0,27.0,0.34
+offset (way back),21,N16/Y4,145.0,72.0,0.918
+offset (way back),22,N16/Y4,72.0,0.0,0.912
+offset (way back),23,N16/Z6,27.0,17.0,0.34
+offset (way back),24,N16/Z5,24.0,0.0,0.526
+offset (way back),25,N16/R7,0.06,0.0,0.4
+offset (way back),26,N16/X1,-175.0,0.0,1.422
+offset (way back),27,N16/Y3,0.0,-200.0,1.52
+offset (way back),28,N16/Y3,-200.0,-435.0,1.647
+offset (way back),29,N16/Z6,17.0,2.0,0.416
+offset (way back),30,N16/Z6,2.0,0.0,0.152
+offset (way back),31,N16/Y3,-435.0,0.0,2.241
+expiry,2,N16/Y3,0.0,-435.0,2.241
+expiry,3,N16/Z6,0.0,2.0,0.152
+expiry,4,N16/Z6,2.0,17.0,0.416
+expiry,5,N16/Y3,-435.0,-200.0,1.647
+expiry,6,N16/Y3,-200.0,0.0,1.52
+expiry,7,N16/X1,0.0,-175.0,1.422
+expiry,8,N16/R7,0.0,0.06,0.4
+expiry,9,N16/Z5,0.0,24.0,0.526
+expiry,10,N16/Z6,17.0,27.0,0.34
+expiry,11,N16/Y4,0.0,72.0,0.912
+expiry,12,N16/Y4,72.0,145.0,0.918
+expiry,13,N16/Z6,27.0,17.0,0.34
+expiry,14,N16/Z5,24.0,0.0,0.526
+expiry,14,N16/R7,0.06,0.0,0.4
+expiry,15,N16/X1,-175.0,175.0,2.01
+expiry,16,N16/X2,0.0,275.0,1.782
+expiry,17,N16/X2,275.0,0.0,1.782
+expiry (way back),18,N16/X1,175.0,-175.0,2.01
+expiry (way back),19,N16/Z5,0.0,24.0,0.526
+expiry (way back),19,N16/R7,0.0,0.06,0.4
+expiry (way back),20,N16/Z6,17.0,27.0,0.34
+expiry (way back),21,N16/Y4,145.0,72.0,0.918
+expiry (way back),22,N16/Y4,72.0,0.0,0.912
+expiry (way back),23,N16/Z6,27.0,17.0,0.34
+expiry (way back),24,N16/Z5,24.0,0.0,0.526
+expiry (way back),25,N16/R7,0.06,0.0,0.4
+expiry (way back),26,N16/X1,-175.0,0.0,1.422
+expiry (way back),27,N16/Y3,0.0,-200.0,1.52
+expiry (way back),28,N16/Y3,-200.0,-435.0,1.647
+expiry (way back),29,N16/Z6,17.0,2.0,0.416
+expiry (way back),30,N16/Z6,2.0,0.0,0.152
+expiry (way back),31,N16/Y3,-435.0,0.0,2.241
+uncertain,2,N16/Y3,0.0,-435.0,2.241
+uncertain,3,N16/Z6,0.0,2.0,0.152
+uncertain,4,N16/Z6,2.0,17.0,0.416
+uncertain,5,N16/Y3,-435.0,-200.0,1.647
+uncertain,6,N16/Y3,-200.0,0.0,1.52
+uncertain,7,N16/X1,0.0,-175.0,1.422
+uncertain,8,N16/R7,0.0,0.06,0.4
+uncertain,9,N16/Z5,0.0,24.0,0.526
+uncertain,10,N16/Z6,17.0,27.0,0.34
+uncertain,11,N16/Y4,0.0,72.0,0.912
+uncertain,12,N16/Y4,72.0,145.0,0.918
+uncertain,13,N16/Z6,27.0,17.0,0.34
+uncertain,14,N16/Z5,24.0,0.0,0.526
+uncertain,14,N16/R7,0.06,0.0,0.4
+uncertain,15,N16/X1,-175.0,175.0,2.01
+uncertain,16,N16/X2,0.0,275.0,1.782
+uncertain,17,N16/X2,275.0,0.0,1.782
+uncertain (way back),18,N16/X1,175.0,-175.0,2.01
+uncertain (way back),19,N16/Z5,0.0,24.0,0.526
+uncertain (way back),19,N16/R7,0.0,0.06,0.4
+uncertain (way back),20,N16/Z6,17.0,27.0,0.34
+uncertain (way back),21,N16/Y4,145.0,72.0,0.918
+uncertain (way back),22,N16/Y4,72.0,0.0,0.912
+uncertain (way back),23,N16/Z6,27.0,17.0,0.34
+uncertain (way back),24,N16/Z5,24.0,0.0,0.526
+uncertain (way back),25,N16/R7,0.06,0.0,0.4
+uncertain (way back),26,N16/X1,-175.0,0.0,1.422
+uncertain (way back),27,N16/Y3,0.0,-200.0,1.52
+uncertain (way back),28,N16/Y3,-200.0,-435.0,1.647
+uncertain (way back),29,N16/Z6,17.0,2.0,0.416
+uncertain (way back),30,N16/Z6,2.0,0.0,0.152
+uncertain (way back),31,N16/Y3,-435.0,0.0,2.241

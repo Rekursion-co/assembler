@@ -1,0 +1,65 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,ground plate,1,MAKE,EN AW-6082-T651,880x600x8,11.4048,"clear anodise 10 um, mask bores",mechanical,817.0,80
+002,reel rack,33,MAKE,EN AW-6082-T651,192x211x15,1.6407,"clear anodise 10 um, mask bores",mechanical,177.5,42
+003,feeder shelf,32,MAKE,EN AW-6082-T651,192x176x75,6.8429,"clear anodise 10 um, mask bores",mechanical,230.4,16
+004,draw servo,12,BUY,purchased,52x565x89,2.6148,none,axis N08/Y2,165.8,0
+005,uplook mount,30,MAKE,EN AW-6082-T651,26x36x91,0.23,"clear anodise 10 um, mask bores",mechanical,110.0,3
+006,draw carriage,13,MAKE,S275JR,48x125x24,1.1304,zinc phosphate and oil,mechanical,135.5,13
+007,runner base-1,2,MAKE,EN AW-6082-T651,14x450x114,1.9391,"clear anodise 10 um, mask bores",mechanical,127.8,8
+008,runner base1,7,MAKE,EN AW-6082-T651,14x450x114,1.9391,"clear anodise 10 um, mask bores",mechanical,128.9,8
+009,reel stand 0,35,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+010,reel stand 1,38,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+011,reel stand 2,41,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+012,reel stand 3,44,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+013,reel stand 4,47,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+014,reel stand 5,50,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+015,reel stand 6,53,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+016,reel stand 7,56,MAKE,S275JR,2x32x100,0.0502,zinc phosphate and oil,mechanical,35.0,0
+017,cantilever,14,MAKE,S275JR,48x220x9,0.7461,zinc phosphate and oil,mechanical,121.8,8
+018,uplook,31,BUY,optical unit,24x24x31,0.0351,none,camera,35.0,0
+019,slide-1,3,MAKE,POM-C natural,14x450x10,0.0888,none,mechanical,10.0,6
+020,slide1,8,MAKE,POM-C natural,14x450x10,0.0888,none,mechanical,10.0,6
+021,brace-1,18,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
+022,brace1,21,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
+023,lug-1,17,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,35.0,3
+024,lug1,20,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,35.0,3
+025,electropermanent coupler with seat sensor,15,BUY,purchased,48x27x13,0.0168,none,magnet,10.0,0
+026,skid-1,16,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,7
+027,skid1,19,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,7
+028,steel target,22,MAKE,EN 1.4310 spring strip,48x0.5x13,0.0024,zinc phosphate and oil,loose tool or test piece,10.0,0
+029,index peel and waste cassette 0,34,BUY,purchased,20x189x61,0.2306,none,mechanical,110.0,0
+030,index peel and waste cassette 1,37,BUY,purchased,20x189x61,0.2306,none,mechanical,110.0,0
+031,index peel and waste cassette 2,40,BUY,purchased,20x189x61,0.2306,none,mechanical,110.0,0
+032,index peel and waste cassette 3,43,BUY,purchased,20x189x61,0.2306,none,mechanical,110.0,0
+033,index peel and waste cassette 4,46,BUY,purchased,20x189x61,0.2306,none,mechanical,110.0,0
+034,index peel and waste cassette 5,49,BUY,purchased,20x189x61,0.2306,none,mechanical,110.0,0
+035,index peel and waste cassette 6,52,BUY,purchased,20x189x61,0.2306,none,mechanical,110.0,0
+036,index peel and waste cassette 7,55,BUY,purchased,20x189x61,0.2306,none,axis N08/F6,110.0,0
+037,R1,58,BUY,purchased,2x1.25x1,0.0,none,loose tool or test piece,0,0
+038,pasted PCB,23,BUY,FR-4 assembly,160x120x2,0.073,none,loose tool or test piece,10.0,4
+039,supply reel 0,36,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+040,supply reel 1,39,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+041,supply reel 2,42,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+042,supply reel 3,45,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+043,supply reel 4,48,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+044,supply reel 5,51,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+045,supply reel 6,54,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+046,supply reel 7,57,BUY,purchased,18x178x178,0.4479,none,mechanical,110.0,0
+047,vacuum tip (drawn in Units/),29,UNIT,EN 1.4310 spring strip,0.9x0.9x20,0.0001,,mechanical,35.0,0
+048,fiducial camera,26,BUY,optical unit,24x24x60,0.0864,none,camera,10.0,0
+049,column-1-215,4,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,228.0,7
+050,column-1185,5,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,200.7,4
+051,column1-215,9,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,165.8,7
+052,column1185,10,MAKE,EN AW-6082-T651,40x40x310,1.3392,"clear anodise 10 um, mask bores",mechanical,164.7,4
+053,X linear motor,6 25 24,BUY,purchased,780x520x150,2.8676,none,axis N08/X1,171.4,3
+054,Y linear motor1,11,BUY,purchased,40x520x32,0.6656,none,axis N08/Y3,125.7,0
+055,Sole plate,B001,MAKE,EN AW-6082-T651,892x819.5x10,19.7368,"clear anodise 10 um, mask bores",mechanical,817.0,38
+056,Land 16 skid-1,B002,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.2,2
+057,Land 16 skid-1,B003,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,111.0,2
+058,Land 19 skid1,B004,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+059,Land 19 skid1,B005,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+060,Land 18 brace-1,B006,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+061,Land 18 brace-1,B007,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+062,Land 21 brace1,B008,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+063,Land 21 brace1,B009,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+064,theta drive,A9,BUY,purchased,22x24x39,0.12,none,axis N08/R5,35.0,0

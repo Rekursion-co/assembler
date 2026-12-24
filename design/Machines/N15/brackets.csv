@@ -1,0 +1,32 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,join on the bench,J413,motor of lift drive,,,,,"worm drive band clamp 12 mm, for 51 to 67 mm diameter, round the gearhead and through the slots of the bracket"
+2,screw on,J404+J405,J407,2 x M5x20,4.8,from the left (towards +x),"(976.5, 2328.2, 819.5) (976.5, 2328.2, 832.5)",
+3,screw on,rail of lift drive,guide-1,2 x M5x16,4.8,from the right (towards -x),"(985.0, 2076.0, 711.05) (985.0, 2078.0, 748.05)",
+4,screw on,guided truck,carriage of belt axis,4 x M3x12,1.0,from below,"(942.5, 2278.0, 805.0) (962.5, 2278.0, 805.0) (942.5, 2298.0, 805.0) (962.5, 2298.0, 805.0)",threads of the bought part
+5,screw on,nut of belt axis,box boom with J403,2 x M5x20,4.8,from the right (towards -x),"(1028.0, 2290.5, 763.5) (1028.0, 2295.5, 783.5)",
+6,screw on,rail of belt axis,"lintel(-1, -260) with J404",3 x M5x20,4.8,from below,"(944.5, 1976.0, 835.0) (960.5, 1995.0, 835.0) (944.5, 1995.0, 835.0)",
+7,screw on,rail of belt axis,J405,4 x M3x12,1.0,from below,"(948.15, 2301.6, 826.0) (958.15, 2311.6, 826.0) (948.15, 2311.6, 826.0) (958.15, 2301.6, 826.0)",
+8,screw on,J406,fixed block of belt axis,"1 x M5x20, 1 x M5x16",4.8,from above,"(1047.5, 1947.5, 789.0) (1062.5, 1953.5, 789.0)",
+9,screw on,J407,free block of belt axis,"1 x M5x20, 1 x M5x16",4.8,from above,"(1047.5, 2312.5, 789.0) (1062.5, 2313.5, 789.0)",
+10,screw on,J408,carriage of guided cam drive,2 x M5x16 with washers 1 mm,4.8,from below,"(940.0, 2300.5, 660.0) (970.0, 2300.5, 660.0)",threads of the bought part
+11,screw on,unit of guided cam drive,J409,2 x M5x10,4.8,from below,"(940.0, 2261.0, 704.5) (970.0, 2261.0, 704.5)",threads of the bought part
+12,screw on,J409,J404+J405,2 x M3x12,1.0,from the left (towards +x),"(940.5, 2319.4, 810.4) (940.5, 2319.4, 823.4)",
+13,screw on,unit of guided cam drive,J410,2 x M5x10,4.8,from below,"(940.0, 2361.0, 704.5) (970.0, 2361.0, 704.5)",threads of the bought part
+14,screw on,J410,J409,2 x M5x16,4.8,from above,"(944.5, 2314.5, 712.5) (965.5, 2318.5, 712.5)",
+15,screw on,J411,carriage of lift drive,"2 x M3x12, 2 x M3x10",1.0,from the right (towards -x),"(1003.0, 2074.0, 720.0) (1003.0, 2089.0, 720.0) (1003.0, 2074.0, 730.0) (1003.0, 2089.0, 730.0)",threads of the bought part
+16,screw on,J411,locking gripper,"1 x M5x20, 1 x M5x16",4.8,from the front (towards +y),"(1017.5, 2091.5, 710.5) (1034.5, 2091.5, 699.5)",
+17,screw on,J412,rack of lift drive,2 x M5x16,4.8,from the front (towards +y),"(878.5, 2131.5, 737.5) (879.5, 2131.5, 751.5)",
+18,screw on,J412,locking gripper,3 x M5x16,4.8,from above,"(875.5, 2100.0, 715.0) (893.5, 2122.0, 715.0) (893.5, 2100.0, 715.0)",
+19,screw on,J413,guide-1,"1 x M4x12, 1 x M4x16",2.4,from the left (towards +x),"(965.0, 2131.5, 731.0) (965.0, 2140.5, 755.0)",
+20,screws of the machine parts,Sole plate,sole,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,feed hook,feed jaw,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,load button,scale,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,box boom,guided truck,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,"column(1, 185)","lintel(1, 185)",,,,,see joints.csv and screws.csv
+25,screws of the machine parts,"column(-1, 185)","lintel(-1, 185)",,,,,see joints.csv and screws.csv
+26,screws of the machine parts,"column(1, -260)","lintel(1, -260)",,,,,see joints.csv and screws.csv
+27,screws of the machine parts,"column(-1, -260)","lintel(-1, -260)",,,,,see joints.csv and screws.csv
+28,screws of the machine parts,follower,floating plate,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,return hook,return jaw,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,guide-1,box boom,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,guide1,box boom,,,,,see joints.csv and screws.csv

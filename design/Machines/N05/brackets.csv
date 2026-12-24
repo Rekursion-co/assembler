@@ -1,0 +1,35 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,J300,carriage of linear drive,2 x M5x10,4.8,from the front (towards +y),"(370.0, 2275.45, 623.0) (400.0, 2275.45, 623.0)",threads of the bought part
+2,glue in the machine,J300,magazine,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 16x82 mm. Leave it overnight"
+3,screws of the machine parts,base,post,,,,,see joints.csv and screws.csv
+4,screw on,unit of linear drive,J301,2 x M5x10,4.8,from the front (towards +y),"(335.0, 2319.95, 623.0) (335.0, 2319.95, 653.0)",threads of the bought part
+5,screw on,J301,post,2 x M5x20,4.8,from the back (towards -y),"(305.5, 2296.0, 588.5) (314.5, 2296.0, 601.5)",
+6,screw on,unit of linear drive,J302,2 x M5x10,4.8,from the front (towards +y),"(435.0, 2319.95, 623.0) (435.0, 2319.95, 653.0)",threads of the bought part
+7,screw on,J302,post,"2 x M4x16, 2 x M4x12",2.4,from the back (towards -y),"(460.0, 2296.0, 602.0) (486.0, 2296.0, 574.0) (460.0, 2296.0, 574.0) (477.0, 2296.0, 602.0)",
+8,screw on,Feed slide with J303,carriage of Y servo way,4 x M5x12,4.8,from above,"(1780.0, 2261.0, 593.7) (1810.0, 2261.0, 593.7) (1780.0, 2291.0, 593.7) (1810.0, 2291.0, 593.7)",threads of the bought part
+9,screw on,unit of Y servo way,J304,2 x M5x10,4.8,from above,"(1780.0, 2201.0, 549.2) (1810.0, 2201.0, 549.2)",threads of the bought part
+10,screw on,J304,web-1,"1 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1755.0, 2137.5, 515.7) (1755.0, 2142.5, 533.7)",
+11,screw on,unit of Y servo way,J305,2 x M5x10,4.8,from above,"(1780.0, 2301.0, 549.2) (1810.0, 2301.0, 549.2)",threads of the bought part
+12,screw on,J305,web1,"1 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1755.0, 2337.5, 515.7) (1755.0, 2342.5, 533.7)",
+13,screws of the machine parts,Sole plate,Deck extension,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,Sole plate,base,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,web-1,Deck extension,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,web1,Deck extension,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,jaw2_-13,comb,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,jaw1_-13,comb,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,leaf50_-13,magazine,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,leaf0_-13,magazine,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,leaf-50_-13,magazine,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,jaw1_8,comb,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,jaw2_8,comb,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,leaf-50_8,magazine,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,leaf50_8,magazine,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,leaf0_8,magazine,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,base,pillar-55,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,base,pillar15,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,jaw0_-13,comb,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,jaw0_8,comb,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,Feed ram,comb,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,Feed post,Feed slide,,,,,see joints.csv and screws.csv
+33,screws of the machine parts,Feed motor plate,Feed post,,,,,see joints.csv and screws.csv
+34,screws of the machine parts,Part eye,web1,,,,,see joints.csv and screws.csv

@@ -1,0 +1,27 @@
+part,quantity,each_AUD,ids,note,drawn
+screw ISO 4762 A2 M4 x 16,18,0.15,B001 B002 B003 B004 B005 B006 B007 B008 B009 B010 B071 B072 B074 B075 B077 B078 B081 B082,,7.2x7.2x20
+screw ISO 4762 A2 M3 x 12,4,0.15,B011 B012 B013 B014,,5.4x5.4x15
+ground shaft 8 h6 x 255,1,9.0,B015,cut to length here,255x8x8
+608-2RS,2,2.0,B017 B019,"8 x 22 x 7, as drawn",7x22x22
+"threaded rod M6 x 169, 8.8",1,3.0,B022,one turn is 1 mm of feed,169x6x6
+shaft collar 8 mm,3,3.0,B029 B030 B046,,8x18x18
+ground shaft 6 h6 x 160,1,6.0,B034,,160x6x6
+brass nut M6,1,1.0,B036,pressed into the runner,6x11x11
+shaft collar 6 mm,2,2.5,B037 B038,slimmer than drawn is fine,3x10x10
+thin nut M6,2,0.3,B039 B040,,3x10x10
+"wool felt 2 mm, cut here",1,2.0,B043,,40x40x2
+wire of the product,1,0.0,B044,"material, not part of the station",86x86x64
+"compression spring 16 x 10, about 0.5 N/mm",1,2.0,B045,sets the wire tension,16x16x10
+"acetal roller, turned here",5,1.0,B049 B054 B057 B060 B063,,16x16x10
+"micro load cell 500 g, 47 x 12 x 6 or shorter",1,15.0,B051,the tower gets two M3 threads at the real spacing: measure the first cell,23.5x19.1x6.7
+split shaft collar 8 mm,2,6.0,B065 B066,,8x15x15
+"shoulder screw 6 x 40, M5",1,4.0,B068,,49x7x7
+nut M4,1,0.1,B069,,2x8x8
+set screw M4 x 6,1,0.1,B070,,4x6x4
+"hand milliohm meter with four-wire clips, 1 microohm steps",1,70.0,B073,stands on the base against two pins,82x118x41
+"small display for a load cell, battery",1,25.0,B076,taught with a 100 g weight,82x60x36
+"hall switch with counter display, battery",1,18.0,B079,counts the magnet in the flag wheel,27x30x75
+"printed here, with one 5 mm magnet",1,1.0,B080,,3x40x40
+"dowel 21 h6, ground stock",1,12.0,B084,measured before use,21x21x35
+turned here and measured,1,5.0,B085,,32x32x12
+"box for pins, rings and formers",1,10.0,,,

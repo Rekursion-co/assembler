@@ -1,0 +1,147 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,C-Board-production-E001,1,Bed,879.75,2087.5,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,879.75,2176.25,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,879.75,2265.0,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,879.75,2353.75,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,879.75,2442.5,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,879.75,2531.25,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,879.75,2620.0,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,920.25,2087.5,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,920.25,2176.25,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,920.25,2265.0,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,920.25,2353.75,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,920.25,2442.5,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,920.25,2531.25,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E001,1,Bed,920.25,2620.0,470.0,z,-1,2.5,7.5,tapped,3,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1081.0,2088.75,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1081.0,2177.083,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1081.0,2265.417,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1081.0,2353.75,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1081.0,2442.083,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1081.0,2530.417,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1081.0,2618.75,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1119.0,2088.75,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1119.0,2177.083,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1119.0,2265.417,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1119.0,2353.75,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1119.0,2442.083,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1119.0,2530.417,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E002,1,Bed,1119.0,2618.75,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-B001-1,1,Bed,756.25,2065.0,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,756.25,2632.5,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,837.5,2065.0,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,837.5,2632.5,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,918.75,2065.0,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,918.75,2632.5,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1000.0,2065.0,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1000.0,2632.5,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1081.25,2065.0,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1081.25,2632.5,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1162.5,2065.0,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1162.5,2632.5,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1243.75,2065.0,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+001,C-Board-production-B001-1,1,Bed,1243.75,2632.5,470.0,z,-1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+006,C-Board-production-E007,5,Blade-1,911.5,2335.95,590.0,z,-1,2.4,12.0,clearance,2,counterbore,4.4,6.0,0
+006,C-Board-production-E007,5,Blade-1,911.5,2361.55,590.0,z,-1,2.4,12.0,clearance,2,counterbore,4.4,6.0,0
+006,C-Board-production-L5-22,5,Blade-1,906.0,2586.75,584.0,y,-1,3.3,6.0,tapped,4,,0,0,4.0
+006,C-Board-production-E006,5,Blade-1,906.0,2557.11,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+006,C-Board-production-E006,5,Blade-1,906.0,2571.11,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+006,C-Board-production-BR009,5,Blade-1,898.0,2403.7,582.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+006,C-Board-production-BR010,5,Blade-1,898.0,2443.7,586.0,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+007,C-Board-production-E011,15,Blade1,1088.5,2335.95,590.0,z,-1,2.4,12.0,clearance,2,counterbore,4.4,6.0,0
+007,C-Board-production-E011,15,Blade1,1088.5,2361.55,590.0,z,-1,2.4,12.0,clearance,2,counterbore,4.4,6.0,0
+007,C-Board-production-BR011,15,Blade1,1091.0,2513.7,578.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+007,C-Board-production-BR012,15,Blade1,1098.0,2553.7,578.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+007,C-Board-production-L5-22,22,Tie,906.0,2616.75,584.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+007,C-Board-production-E008,22,Tie,895.6,2591.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+007,C-Board-production-E008,22,Tie,895.6,2611.75,590.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+008,C-Board-production-E020,8,Brace-1,947.0,1851.75,597.0,z,-1,2.4,3.6,reamed,0,,0,0,0
+008,C-Board-production-E014,8,Brace-1,934.0,1847.75,588.0,x,1,3.3,10.3,tapped,4,,0,0,8.3
+008,C-Board-production-L8-16,8,Brace-1,1066.0,1847.75,588.0,x,-1,3.3,10.3,tapped,4,,0,0,8.3
+009,C-Board-production-E021,18,Brace1,1053.0,1975.75,597.0,z,-1,2.4,3.6,reamed,0,,0,0,0
+009,C-Board-production-E015,18,Brace1,934.0,1979.75,588.0,x,1,3.3,10.3,tapped,4,,0,0,8.3
+009,C-Board-production-L18-16,18,Brace1,1066.0,1979.75,588.0,x,-1,3.3,10.3,tapped,4,,0,0,8.3
+010,C-Board-production-E013,7,Lug-1,922.0,1859.5,596.5,x,-1,2.5,4.8,tapped,3,,0,0,3.3
+010,C-Board-production-E013,7,Lug-1,922.0,1913.75,596.5,x,-1,2.5,4.8,tapped,3,,0,0,3.3
+010,C-Board-production-E013,7,Lug-1,922.0,1968.0,596.5,x,-1,2.5,4.8,tapped,3,,0,0,3.3
+011,C-Board-production-E018,17,Lug1,1078.0,1859.5,596.5,x,1,2.5,4.8,tapped,3,,0,0,3.3
+011,C-Board-production-E018,17,Lug1,1078.0,1913.75,596.5,x,1,2.5,4.8,tapped,3,,0,0,3.3
+011,C-Board-production-E018,17,Lug1,1078.0,1968.0,596.5,x,1,2.5,4.8,tapped,3,,0,0,3.3
+012,C-Board-production-E016,6,Skid-1,928.0,1884.975,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+012,C-Board-production-E016,6,Skid-1,928.0,1942.525,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+012,C-Board-production-E013,6,Skid-1,934.0,1859.5,596.5,x,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+012,C-Board-production-E013,6,Skid-1,934.0,1913.75,596.5,x,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+012,C-Board-production-E013,6,Skid-1,934.0,1968.0,596.5,x,-1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+012,C-Board-production-E014,6,Skid-1,922.0,1847.75,588.0,x,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+012,C-Board-production-E015,6,Skid-1,922.0,1979.75,588.0,x,1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+013,C-Board-production-E017,16,Skid1,1072.0,1884.975,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+013,C-Board-production-E017,16,Skid1,1072.0,1942.525,603.0,z,-1,2.05,5.25,tapped,2.5,,0,0,4.0
+013,C-Board-production-L18-16,16,Skid1,1078.0,1979.75,588.0,x,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+013,C-Board-production-L8-16,16,Skid1,1078.0,1847.75,588.0,x,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+013,C-Board-production-E018,16,Skid1,1066.0,1859.5,596.5,x,1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+013,C-Board-production-E018,16,Skid1,1066.0,1913.75,596.5,x,1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+013,C-Board-production-E018,16,Skid1,1066.0,1968.0,596.5,x,1,3.4,12.0,clearance,3,counterbore,6.5,3.3,0
+014,C-Board-production-E016,23,Coupon,928.0,1884.975,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+014,C-Board-production-E016,23,Coupon,928.0,1942.525,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+014,C-Board-production-E017,23,Coupon,1072.0,1884.975,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+014,C-Board-production-E017,23,Coupon,1072.0,1942.525,605.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+016,C-Board-production-E020,9,Register pin-1,947.0,1851.75,597.0,z,-1,2.4,3.6,spigot,0,,0,0,0
+017,C-Board-production-E021,19,Register pin1,1053.0,1975.75,597.0,z,-1,2.4,3.6,spigot,0,,0,0,0
+020,C-Board-production-BR001,27,Camera,987.5,2227.25,680.0,z,1,5.5,35.0,clearance,5,counterbore,10.0,24.0,0
+020,C-Board-production-BR002,27,Camera,1001.5,2251.25,680.0,z,1,5.5,35.0,clearance,5,counterbore,10.0,24.0,0
+020,C-Board-production-BR003,27,Camera,1001.5,2227.25,680.0,z,1,5.5,35.0,clearance,5,counterbore,10.0,24.0,0
+001,C-Board-production-E023,10,Column-1,790.0,2218.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E023,10,Column-1,820.0,2258.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-BR004,10,Column-1,803.0,2263.75,740.5,y,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Board-production-BR005,10,Column-1,821.0,2263.75,733.5,y,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Board-production-E024,20,Column1,1180.0,2218.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-E024,20,Column1,1210.0,2258.75,745.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Board-production-BR006,20,Column1,1175.0,2245.25,739.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,C-Board-production-BR007,20,Column1,1175.0,2259.25,716.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,C-Board-production-BR008,20,Column1,1175.0,2245.25,716.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+022,C-Board-production-B001-B006,B001,Sole plate,962.493,1847.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B006,B001,Sole plate,983.243,1847.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B007,B001,Sole plate,1016.757,1847.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B007,B001,Sole plate,1037.507,1847.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B008,B001,Sole plate,962.493,1979.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B008,B001,Sole plate,983.243,1979.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B009,B001,Sole plate,1016.757,1979.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B009,B001,Sole plate,1037.507,1979.75,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B002,B001,Sole plate,928.0,1851.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B002,B001,Sole plate,928.0,1889.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B003,B001,Sole plate,928.0,1938.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B003,B001,Sole plate,928.0,1976.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B004,B001,Sole plate,1072.0,1851.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B004,B001,Sole plate,1072.0,1889.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B005,B001,Sole plate,1072.0,1938.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-B005,B001,Sole plate,1072.0,1976.25,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,C-Board-production-B001-1,B001,Sole plate,756.25,2065.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,756.25,2632.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,837.5,2065.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,837.5,2632.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,918.75,2065.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,918.75,2632.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1000.0,2065.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1000.0,2632.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1081.25,2065.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1081.25,2632.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1162.5,2065.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1162.5,2632.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1243.75,2065.0,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+022,C-Board-production-B001-1,B001,Sole plate,1243.75,2632.5,460.0,z,-1,4.2,10.0,tapped,5,,0,0,7.3
+023,C-Board-production-B001-B002,B002,Land 6 Skid-1,928.0,1851.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+023,C-Board-production-B001-B002,B002,Land 6 Skid-1,928.0,1889.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+024,C-Board-production-B001-B003,B003,Land 6 Skid-1,928.0,1938.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+024,C-Board-production-B001-B003,B003,Land 6 Skid-1,928.0,1976.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+025,C-Board-production-B001-B004,B004,Land 16 Skid1,1072.0,1851.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+025,C-Board-production-B001-B004,B004,Land 16 Skid1,1072.0,1889.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+026,C-Board-production-B001-B005,B005,Land 16 Skid1,1072.0,1938.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+026,C-Board-production-B001-B005,B005,Land 16 Skid1,1072.0,1976.25,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+027,C-Board-production-B001-B006,B006,Land 8 Brace-1,962.493,1847.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+027,C-Board-production-B001-B006,B006,Land 8 Brace-1,983.243,1847.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+028,C-Board-production-B001-B007,B007,Land 8 Brace-1,1016.757,1847.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+028,C-Board-production-B001-B007,B007,Land 8 Brace-1,1037.507,1847.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+029,C-Board-production-B001-B008,B008,Land 18 Brace1,962.493,1979.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+029,C-Board-production-B001-B008,B008,Land 18 Brace1,983.243,1979.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+030,C-Board-production-B001-B009,B009,Land 18 Brace1,1016.757,1979.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0
+030,C-Board-production-B001-B009,B009,Land 18 Brace1,1037.507,1979.75,579.0,z,-1,4.5,119.0,clearance,4,counterbore,8.0,107.0,0

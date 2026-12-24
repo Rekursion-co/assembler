@@ -1,0 +1,7 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+009,LPinSwitch,switch,"sensor or switch, 24 V PNP, three wires",10x14x16,10.0,D2MQ-1,Omron,,inside the space,Pressed by the pin
+010,RPinSwitch,switch,"sensor or switch, 24 V PNP, three wires",10x14x16,10.0,D2MQ-1,Omron,,inside the space,Pressed by the pin
+014,LWorm,axis N12/Z1,,50x50x44,2205.8,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+015,RWorm,axis N12/Z1,,50x50x44,215.3,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+025,LScaleHead,mechanical,no wiring,28x15x12,10.0,DRO-150,any,,beside the item,"A digital scale with display on each side. The lift is turned by hand, and the person reads both heights and confirms them"
+026,RScaleHead,mechanical,no wiring,28x15x12,10.0,DRO-150,any,,beside the item,"A digital scale with display on each side. The lift is turned by hand, and the person reads both heights and confirms them"

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rekursion Assembler: watch the plan build the machine</title>
+<meta name="description" content="Interactive simulation of the Assembler being made, assembled, tested and started, drawn from its own CAD files and schedule.">
+<style>
+:root{--ivory:#faeed7;--petrol:#003939;--copper:#e8925a;--teal:#35c9b2}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#041a1b;color:var(--ivory);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+canvas{position:fixed;z-index:0;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-3px}canvas:active{cursor:grabbing}
+.top{position:fixed;left:24px;top:20px;max-width:min(440px,calc(100vw - 48px));pointer-events:none}
+.top b{font-weight:600;letter-spacing:.01em}.day{font-size:44px;line-height:1.05;font-weight:300;letter-spacing:-.02em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.now{min-height:44px;margin:0;color:#d8d9c8}
+.count{position:fixed;right:24px;top:22px;text-align:right;pointer-events:none;font-variant-numeric:tabular-nums}
+.count div{margin-bottom:6px}.count strong{font-size:21px;font-weight:500}.count span{display:block;font-size:12.5px;color:#a9bdb4}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:34px 24px 16px;background:linear-gradient(transparent,#031516e8 45%)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ivory);background:#0b3435;border:1px solid #2d5a59;border-radius:5px;padding:7px 13px;min-height:38px;cursor:pointer}
+button:hover,select:hover{background:#134746}button.on{background:var(--ivory);color:var(--petrol);border-color:var(--ivory)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.line{position:relative;height:34px;margin:0 0 8px}.line input{position:absolute;inset:0;width:100%;margin:0;appearance:none;background:none;height:34px;cursor:pointer}
+.line input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ivory);border:0;margin-top:-6px}.line input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ivory);border:0}
+.line input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--teal) var(--p),#2a4d4c var(--p))}.line input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--teal) var(--p),#2a4d4c var(--p))}
+.note{margin:10px 0 0;font-size:12.5px;color:#a9bdb4;max-width:120ch}.note a,.card a{color:var(--ivory)}
+.card{position:fixed;right:24px;top:210px;width:min(320px,calc(100vw - 48px));background:#062a2bf2;border:1px solid #2d5a59;border-radius:7px;padding:15px 17px}
+.card h2{font-size:18px;font-weight:600;margin:0 26px 5px 0}.card p{margin:0 0 9px}.card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 9px;font-variant-numeric:tabular-nums}.card dt{color:#a9bdb4}.card dd{margin:0}
+.card button{position:absolute;right:8px;top:8px;min-height:30px;padding:2px 10px}
+.tag{position:fixed;left:0;top:0;font-size:12.5px;color:#cfe3d8;pointer-events:none;white-space:nowrap;text-shadow:0 1px 5px #021112,0 0 2px #021112}
+[hidden]{display:none!important}
+body::before{content:'';position:fixed;z-index:1;inset:0 0 auto 0;height:260px;pointer-events:none;background:linear-gradient(#021213d9,#02121300)}.top,.count,.card,.bar,.tag{z-index:2}.film .bar,.film .note{display:none}.film .top b{font-size:22px}.film .day{font-size:64px}.film .now{font-size:20px;max-width:420px}.film .count strong{font-size:32px}.film .count span{font-size:16px}
+@media(max-width:700px){.top{left:16px;top:12px}.day{font-size:32px}.count{left:16px;right:16px;top:132px;display:flex;gap:14px;text-align:left}.count div{flex:1}.count strong{font-size:17px}.count span{font-size:11.5px;line-height:1.3}.bar{padding:26px 16px 10px}.row{gap:7px}button,select{padding:6px 10px;font-size:14px}.note{font-size:11.5px;line-height:1.35}.card{right:16px;top:190px}.now{font-size:14px}.tag{display:none}}
+</style>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D view of the workshop. Drag to turn, scroll or pinch to zoom, right button or two fingers to move, click a machine to read about it."></canvas>
+<div class="top"><b>rekursion Assembler</b><div class="day" id="day">Day 0</div><p class="now" id="now" aria-live="polite">Loading the drawings …</p></div>
+<div class="count" id="count"></div>
+<div class="card" id="card" hidden></div>
+<div class="bar">
+  <div class="line"><input id="t" type="range" min="0" max="1000" value="0" step="1" aria-label="Day of the plan"></div>
+  <div class="row">
+    <button id="play" class="on">Pause</button>
+    <select id="speed" aria-label="Speed"><option value="0.05">1 h a second</option><option value="0.15">4 h a second</option><option value="0.35" selected>8 h a second</option><option value="1">1 day a second</option></select>
+    <button data-view="all">Whole hall</button><button data-view="shop">Workshop</button><button data-view="floor">Assembly</button><button data-view="line">The line</button>
+    <button id="tour" class="on">Moving camera</button>
+    <button id="save">Save as 3D model</button>
+  </div>
+  <p class="note"><b>A plan and not a film of something real.</b> None has been built yet. Shapes, order, days and travel come from the <a href="https://github.com/rekursion-co/assembler">open design files</a>. People do the assembly, and an ordinary workshop makes most parts. The look of the workshop and the places on the floor are made up. The plan counts from the day all material has arrived.</p>
+</div>
+<script src="factory.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

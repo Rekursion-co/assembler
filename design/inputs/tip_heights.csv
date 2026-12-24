@@ -1,0 +1,12 @@
+what,mm,where_from
+tip,641.0,"lower end of the nozzle of N08 when the lift is up, data/source.json"
+board,605.0,"upper side of the board on the carrier, data/source.json"
+ledge,605.6,"the tape lies on this height in its groove, src/feeds.py chip_feeder"
+yield,0.5,"the spring in the nozzle holder is pressed by this much when the tip stands on a part"
+error,0.45,"the lift stops this near to its aim: 0.3 mm repeat of the actuator and 0.15 mm, Control/build_plant.py"
+travel,1.2,"what the spring in the nozzle holder has to give. Assumed, the seller does not say it: measure it on the delivered part"
+D in tape,0.1,"upper side of the lamp above the ledge. Assumed from usual embossed tape, measure it on the reel"
+R in tape,0.7,"upper side of the resistor above the ledge. Assumed from usual paper tape, measure it on the reel"
+D,0.8,"height of the lamp 0805. Assumed, take it from the sheet of the bought lamp"
+R,0.5,"height of the resistor 0805. Assumed, take it from the sheet of the bought resistor"
+flange,0.25,"thickness of an embossed tape at its round holes, the thinnest case"

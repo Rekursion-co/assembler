@@ -1,0 +1,9 @@
+machine,axis,rule,match,factor,source
+N01,N01/F4,group,load:y,1,"study step ""belt centre"": the belts draw the tray to the middle of the fork"
+N07,N07/F13,group,wire:x,1,"study steps ""Advance wire"": the rolls push the wire on"
+N07,N07/F12,event,Confirm both carrier pitches,4,"one pitch of the terminal strip, src/feeds.py. Terminal Molex 43030-0001. The data sheet at hand does not give the pitch of its strip: measure it on the delivered strip before the first run"
+N17,N17/F5,event,Journal single arrival,280,"the tote enters at the start of the belt at x 615 and stops at x 775, half a tote is 120 mm"
+N18,N18/F6,group,load:y,1,"study steps ""Both beams clear"" and ""Stop and engage vacuum belts"""
+N18,N18/F7,group,load:y,1,as F6: the transfer belts run at the same speed as the tracks
+E-Winder,E-Winder/F11,turn,pay,0.872665,the reel of 100 mm lets out what the capstan draws. A slack loop between the two is normal: the capstan and its idler hold the wire
+H-Polymer,H-Polymer/F7,path,head|perimeter,0.03742,line of 0.45 x 0.2 mm from filament of 1.75 mm: 0.09 / 2.405 mm for each mm of way

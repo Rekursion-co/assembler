@@ -1,0 +1,14 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,H-Assembly-jig/X1 end guide,20,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,1.16,12,0.25,0.38
+W002,H-Assembly-jig/Y2 linear motor,22,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-03.2,motor cable,2,,5.0,48,2.5,
+W003,H-Assembly-jig/Y3 servo guide-120,8,"setpoint, position, 12 V, 0 V",AO8,2,2,shielded signal,5,0.25,1.03,12,0.25,0.33
+W004,H-Assembly-jig/Y4 servo guide120,15,"setpoint, position, 12 V, 0 V",AO8,2,3,shielded signal,5,0.25,0.96,12,0.25,0.31
+W005,H-Assembly-jig/Z5 Z servo,24,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-03.3,motor cable,2,,5.0,48,2.5,
+W006,H-Assembly-jig/R7a feed spindle-25,29,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-12.4,motor cable,2,,5.0,48,2.0,
+W007,H-Assembly-jig/R7b feed spindle25,35,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-13.1,motor cable,2,,5.0,48,2.0,
+W008,gap sensor-120,11,"transmitter, 4 to 20 mA",AI8,3,4,shielded signal,4,0.25,1.08,24,0.05,0.04
+W009,gap sensor120,18,"transmitter, 4 to 20 mA",AI8,3,5,shielded signal,4,0.25,1.02,24,0.05,0.03
+W010,load cell-120,10,"load cell, full bridge, six wires",LC3,4,1,shielded signal,6,0.25,0.97,24,0.02,0.01
+W011,load cell120,17,"load cell, full bridge, six wires",LC3,4,2,shielded signal,6,0.25,0.9,24,0.02,0.01
+W012,magnetic holder-25,28,"electropermanent magnet, pulsed on and off, holds without power",RL8,5,1,power,5,0.75,0.94,24,0.5,0.1
+W013,magnetic holder25,34,"electropermanent magnet, pulsed on and off, holds without power",RL8,5,3,power,5,0.75,0.88,24,0.5,0.1

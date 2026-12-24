@@ -1,0 +1,31 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J140,Driven extension,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 20x82 mm. Leave it overnight"
+2,glue on the bench,J144,carriage of Servo rail,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 6x36 mm. Leave it overnight"
+3,join on the bench,motor of Brake ram,H-Datum-fixture_strap strap,,,,,"steel strap, see Units/H-Datum-fixture_strap"
+4,screws of the machine parts,Comparator2,Gripper,,,,,see joints.csv and screws.csv
+5,screw on,J140,carriage of Servo rail,2 x M5x10,4.8,from the left (towards +x),"(1040.0, 2282.5, 745.0) (1040.0, 2312.5, 745.0)",threads of the bought part
+6,screw on,unit of Servo rail,J141,2 x M5x10,4.8,from the left (towards +x),"(1084.5, 2030.0, 745.0) (1084.5, 2030.0, 775.0)",threads of the bought part
+7,screw on,J141,Bridge,4 x M4x12,2.4,from the front (towards +y),"(1076.5, 2200.0, 819.0) (1116.5, 2200.0, 836.0) (1076.5, 2200.0, 836.0) (1116.5, 2200.0, 819.0)",
+8,screw on,unit of Servo rail,J142,2 x M5x10,4.8,from the left (towards +x),"(1084.5, 2230.0, 745.0) (1084.5, 2230.0, 775.0)",threads of the bought part
+9,screw on,J142,J141,4 x M3x12,1.0,from below,"(1088.4, 2183.9, 800.0) (1104.4, 2196.9, 800.0) (1088.4, 2196.9, 800.0) (1104.4, 2184.9, 800.0)",
+10,screw on,J143,carriage of Brake ram,"1 x M3x8, 2 x M3x12",1.0,from the right (towards -x),"(961.0, 2204.0, 694.0) (961.0, 2204.0, 710.0) (961.0, 2219.0, 710.0)",threads of the bought part
+11,screw on,J143,Driven extension,4 x M4x12,2.4,from below,"(968.0, 2191.5, 750.0) (995.0, 2231.5, 750.0) (968.0, 2231.5, 750.0) (995.0, 2191.5, 750.0)",
+12,screw on,J144,rack of Brake ram,"1 x M5x16, 1 x M5x20",4.8,from the back (towards -y),"(1039.5, 2312.0, 687.83) (1040.5, 2312.0, 716.83)",
+13,screw on,Gripper with J145,rail of Brake ram,2 x M4x20,2.4,from below,"(947.0, 2205.5, 618.05) (947.0, 2217.5, 618.05)",
+14,screw on,Gripper,H-Datum-fixture_strap strap,2 x M3x16,1.0,from below,"(1012.9, 2257.33, 616.0) (1020.9, 2257.33, 616.0)",
+15,screws of the machine parts,Sole plate,Master,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Load cell2,Gauge pad2,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Column-245,Bridge,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Column215,Bridge,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Load cell0,Gauge pad0,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Load cell1,Gauge pad1,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Master,Pin pedestal1,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Pin pedestal1,Column215,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Master,Pin pedestal-1,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Pin pedestal-1,Column-245,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Gripper,Vacuum reserve,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,Pin pedestal-1,Round,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,Fiducial camera-1,Gripper,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,Fiducial camera1,Gripper,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,Comparator0,Gripper,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,Comparator1,Gripper,,,,,see joints.csv and screws.csv

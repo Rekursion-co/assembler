@@ -1,0 +1,47 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Upright-355-295,1 2 3,MAKE,EN AW-6082-T651,40x350x342,3.1882,"clear anodise 10 um, mask bores",mechanical,313.2,16
+002,Upright315-295,6 7 8,MAKE,EN AW-6082-T651,40x350x342,3.1882,"clear anodise 10 um, mask bores",mechanical,310.2,14
+003,Rim-120,45,MAKE,POM-C natural,7x200x9,0.0178,none,loose tool or test piece,10.0,2
+004,Rim113,52 57,MAKE,POM-C natural,7x200x13,0.0181,none,loose tool or test piece,10.0,3
+005,Seat gasket-120,50,MAKE,NBR 70 Shore A,7x80x8,0.0054,none,loose tool or test piece,10.0,0
+006,Seat return-120,51,MAKE,NBR 70 Shore A,7x80x8,0.0054,none,loose tool or test piece,10.0,0
+007,Seat gasket113,55,MAKE,NBR 70 Shore A,7x80x8,0.0054,none,loose tool or test piece,10.0,0
+008,Seat return113,56,MAKE,NBR 70 Shore A,7x80x8,0.0054,none,loose tool or test piece,10.0,0
+009,"Pivot plinth(-120, -531)",46,MAKE,POM-C natural,7x6x10,0.0006,none,loose tool or test piece,10.0,1
+010,"Pivot plinth(-120, -339)",48,MAKE,POM-C natural,7x6x10,0.0006,none,loose tool or test piece,10.0,1
+011,"Pivot plinth(113, -531)",53,MAKE,POM-C natural,7x6x10,0.0006,none,loose tool or test piece,35.0,1
+012,"Pivot plinth(113, -339)",54,MAKE,POM-C natural,7x6x10,0.0006,none,loose tool or test piece,10.0,1
+013,outer seal,30,MAKE,NBR 70 Shore A,226x1x3,0.0008,none,loose tool or test piece,10.0,0
+014,inner seal,38,MAKE,NBR 70 Shore A,226x1x3,0.0008,none,loose tool or test piece,10.0,0
+015,Eccentric socket,44,MAKE,"C45 ground, h6",7x8x8,0.0028,zinc phosphate and oil,loose tool or test piece,10.0,1
+016,outer panel,28,MAKE,POM-C natural,226x95x6,0.1816,none,loose tool or test piece,10.0,0
+017,outer journal,29,MAKE,"C45 ground, h6",7x4x4,0.0007,zinc phosphate and oil,loose tool or test piece,35.0,0
+018,inner panel,36,MAKE,POM-C natural,226x95x6,0.1816,none,loose tool or test piece,10.0,0
+019,inner journal,37,MAKE,"C45 ground, h6",7x4x4,0.0007,zinc phosphate and oil,loose tool or test piece,10.0,0
+020,Blind bearing-531,47,MAKE,"C45 ground, h6",7x4x4,0.0007,zinc phosphate and oil,loose tool or test piece,10.0,0
+021,Blind bearing-339,49,MAKE,"C45 ground, h6",7x4x4,0.0007,zinc phosphate and oil,loose tool or test piece,10.0,0
+022,cam brake servo,41 39 40 42,BUY,purchased,16x20x20,0.95,none,axis N19/R5,110.0,0
+023,outer brake servo,25 23 24 26,BUY,purchased,16x20x20,0.95,none,axis N19/R6,110.0,0
+024,inner brake servo,33 31 32 34,BUY,purchased,16x20x20,0.95,none,axis N19/R7,110.0,0
+025,cam clutch (drawn in Units/),43,UNIT,"C45 ground, h6",27x4x4,0.0015,,mechanical,35.0,0
+026,outer clutch (drawn in Units/),27,UNIT,"C45 ground, h6",27x4x4,0.0015,,mechanical,35.0,0
+027,inner clutch (drawn in Units/),35,UNIT,"C45 ground, h6",27x4x4,0.0015,,mechanical,35.0,0
+028,Vacuum shoe,22,MAKE,NBR 70 Shore A,30x26x2,0.0019,none,mechanical,10.0,0
+029,Runner-355,4 5,BUY,linear guide,40x350x48,2.6575,none,axis N19/Y2,208.6,0
+030,Runner315,9 10,BUY,linear guide,40x350x48,2.6575,none,axis N19/Y2,210.5,0
+031,Cascade 0 1,15 14 13,BUY,purchased,45x60x72,0.1674,none,axis N19/Z4,66.3,0
+032,Peel and print cassette,21,BUY,purchased,40x46x40,0.0736,none,axis N19/F8,10.0,0
+033,Corner imager,12,BUY,purchased,40x38x40,0.0608,none,camera,10.0,0
+034,Cascade 1 0,16,BUY,purchased,15x60x45,0.0405,none,axis N19/Z3,52.4,0
+035,Bridge,11,MAKE,EN AW-6082-T651,710x206x18,7.1082,"clear anodise 10 um, mask bores",mechanical,203.5,26
+036,Sole plate,B001,MAKE,EN AW-6082-T651,722x597x10,11.6379,"clear anodise 10 um, mask bores",mechanical,313.2,36
+037,Land 45 Rim-120,B002,MAKE,EN AW-6082-T651,12x48x217,0.3375,"clear anodise 10 um, mask bores",mechanical,110.0,2
+038,Land 45 Rim-120,B003,MAKE,EN AW-6082-T651,12x48x217,0.3375,"clear anodise 10 um, mask bores",mechanical,110.0,2
+039,Land 52 Rim113,B004,MAKE,EN AW-6082-T651,12x48x217,0.3375,"clear anodise 10 um, mask bores",mechanical,110.0,2
+040,Land 52 Rim113,B005,MAKE,EN AW-6082-T651,12x48x217,0.3375,"clear anodise 10 um, mask bores",mechanical,110.0,2
+041,Land 28 outer panel,B006,MAKE,EN AW-6082-T651,39.1x32.3x234,0.7979,"clear anodise 10 um, mask bores",mechanical,14.2,2
+042,Land 28 outer panel,B007,MAKE,EN AW-6082-T651,39.1x32.3x234,0.7979,"clear anodise 10 um, mask bores",mechanical,19.5,2
+043,Land 28 outer panel,B008,MAKE,EN AW-6082-T651,39.1x32.3x234,0.7979,"clear anodise 10 um, mask bores",mechanical,13.2,2
+044,Land 28 outer panel,B009,MAKE,EN AW-6082-T651,39.1x32.3x234,0.7979,"clear anodise 10 um, mask bores",mechanical,17.3,2
+045,Key beam body 2,20a 20b 20c,MAKE,S275JR,15x236.5x47,1.1504,zinc phosphate and oil,mechanical,110.0,23
+046,Label head plate,A9,MAKE,EN AW-6082-T651,102x8x42,0.0925,"clear anodise 10 um, mask bores",mechanical,10.0,5

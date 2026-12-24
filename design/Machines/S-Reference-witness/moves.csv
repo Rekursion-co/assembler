@@ -1,0 +1,19 @@
+sequence,step,axis,start,target,seconds
+nominal,4,S-Reference-witness/X1,0.0,30.0,0.589
+nominal,5,S-Reference-witness/X1,30.0,60.0,0.589
+nominal,7,S-Reference-witness/X1,60.0,30.0,0.589
+nominal,8,S-Reference-witness/X1,30.0,0.0,0.589
+bias,4,S-Reference-witness/X1,0.0,30.0,0.589
+bias,5,S-Reference-witness/X1,30.0,60.0,0.589
+bias,7,S-Reference-witness/X1,60.0,30.0,0.589
+bias,8,S-Reference-witness/X1,30.0,0.0,0.589
+power,4,S-Reference-witness/X1,0.0,30.0,0.589
+power,5,S-Reference-witness/X1,30.0,60.0,0.589
+power,7,S-Reference-witness/X1,60.0,30.0,0.589
+power,8,S-Reference-witness/X1,30.0,0.0,0.589
+replay,4,S-Reference-witness/X1,0.0,30.0,0.589
+replay,5,S-Reference-witness/X1,30.0,60.0,0.589
+replay,7,S-Reference-witness/X1,60.0,30.0,0.589
+replay,8,S-Reference-witness/X1,30.0,0.0,0.589
+encoder,4,S-Reference-witness/X1,0.0,30.0,0.589
+encoder (way back),5,S-Reference-witness/X1,30.0,0.0,0.589

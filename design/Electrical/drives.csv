@@ -1,0 +1,206 @@
+drive,machine,axis,motor_label,motor,kit,brake,breaker,reach_m,cable_m,watts
+D1-01.1,C-Board-production,C-Board-production/X1,C-Board-production/X1 X guide motor,CS-42,42CME06,no,D1-F1,5.32,10.0,16.9
+D1-01.2,C-Board-production,C-Board-production/Y2,C-Board-production/Y2a Y motor guide-1,CS-42,42CME08-BZ,yes,D1-F1,5.36,10.0,21.9
+D1-01.3,C-Board-production,C-Board-production/Y2,C-Board-production/Y2b Y motor guide1,CS-42,42CME08-BZ,yes,D1-F1,5.59,10.0,21.9
+D1-01.4,C-Board-production,C-Board-production/Z3,C-Board-production/Z3a Brake lift stage-1,CS-42,42CME08-BZ,yes,D1-F1,5.39,10.0,15.0
+D1-02.1,C-Board-production,C-Board-production/Z3,C-Board-production/Z3b Brake lift stage1,CS-42,42CME08-BZ,yes,D1-F1,5.62,10.0,15.0
+D1-02.2,C-Passive-scanner,C-Passive-scanner/Y1,C-Passive-scanner/Y1a Linear motor trackL,CS-42,42CME08-BZ,yes,D1-F1,3.38,5.0,21.9
+D1-02.3,C-Passive-scanner,C-Passive-scanner/Y1,C-Passive-scanner/Y1b Linear motor trackR,CS-42,42CME08-BZ,yes,D1-F1,3.61,5.0,21.9
+D1-02.4,C-Passive-scanner,C-Passive-scanner/Z2,C-Passive-scanner/Z2a Servo wedge liftL,CS-42,42CME08-BZ,yes,D1-F1,3.33,5.0,15.4
+D1-03.1,C-Passive-scanner,C-Passive-scanner/Z2,C-Passive-scanner/Z2b Servo wedge liftR,CS-42,42CME08-BZ,yes,D1-F1,3.56,5.0,15.4
+D1-03.2,H-Assembly-jig,H-Assembly-jig/Y2,H-Assembly-jig/Y2 linear motor,CS-42,42CME06,no,D1-F1,3.22,5.0,16.2
+D1-03.3,H-Assembly-jig,H-Assembly-jig/Z5,H-Assembly-jig/Z5 Z servo,CS-42,42CME08-BZ,yes,D1-F1,3.33,5.0,19.4
+D1-03.4,H-Mill-drill,H-Mill-drill/X1,H-Mill-drill/X1a X servo way-1,CS-42,42CME06,no,D1-F1,3.38,5.0,46.2
+D1-04.1,H-Mill-drill,H-Mill-drill/X1,H-Mill-drill/X1b X servo way1,CS-42,42CME06,no,D1-F1,3.49,5.0,46.2
+D1-04.2,H-Mill-drill,H-Mill-drill/X2,H-Mill-drill/X2 Clamp drive,CS-42,42CME08-BZ,yes,D1-F1,3.38,5.0,37.8
+D1-04.3,H-Mill-drill,H-Mill-drill/Y3,H-Mill-drill/Y3 Y servo way-1,CS-42,42CME06,no,D1-F1,3.48,5.0,51.6
+D1-04.4,H-Mill-drill,H-Mill-drill/Z4,H-Mill-drill/Z4 Braked servo Z,CS-42,42CME08-BZ,yes,D1-F1,3.87,5.0,43.9
+D1-05.1,H-Polymer,H-Polymer/F7,H-Polymer/F7 dry feed encoder,CS-42S,17HS19-2004-ME1K,no,D1-F1,2.61,3.0,5.7
+D1-05.2,H-Polymer,H-Polymer/X1,H-Polymer/X1 X stage,CS-42,42CME06,no,D1-F1,2.45,3.0,16.8
+D1-05.3,H-Polymer,H-Polymer/Y2,H-Polymer/Y2a transfer drive-1,CS-42,42CME06,no,D1-F1,2.75,3.0,20.0
+D1-05.4,H-Polymer,H-Polymer/Y2,H-Polymer/Y2b transfer drive1,CS-42,42CME06,no,D1-F1,2.38,3.0,20.0
+D1-06.1,H-Polymer,H-Polymer/Y3,H-Polymer/Y3a Y linear motor-1,CS-42,42CME06,no,D1-F2,2.62,3.0,15.5
+D1-06.2,H-Polymer,H-Polymer/Y3,H-Polymer/Y3b Y linear motor1,CS-42,42CME06,no,D1-F2,2.25,3.0,15.5
+D1-06.3,H-Polymer,H-Polymer/Z5,H-Polymer/Z5 Z screw module,CS-42,42CME08-BZ,yes,D1-F2,2.62,3.0,15.9
+D1-06.4,H-Stock-saw,H-Stock-saw/Y2,H-Stock-saw/Y2a Lock screw-177,CS-42,42CME08-BZ,yes,D1-F2,3.55,5.0,21.3
+D1-07.1,H-Stock-saw,H-Stock-saw/Y2,H-Stock-saw/Y2b Lock screw-234,CS-42,42CME08-BZ,yes,D1-F2,3.48,5.0,21.3
+D1-07.2,H-Stock-saw,H-Stock-saw/Y3,H-Stock-saw/Y3 Linear motor guide,CS-42,42CME06,no,D1-F2,3.51,5.0,17.0
+D1-07.3,H-Stock-saw,H-Stock-saw/Z5,H-Stock-saw/Z5 Z screw column,CS-57,57 mm 2 Nm with brake,yes,D1-F2,3.05,5.0,91.6
+D1-07.4,L-Issue-rack,L-Issue-rack/X1,L-Issue-rack/X1a X motor guide-185,CS-42,42CME08-BZ,yes,D1-F2,3.38,5.0,16.7
+D1-08.1,L-Issue-rack,L-Issue-rack/X1,L-Issue-rack/X1b X motor guide-105,CS-42,42CME08-BZ,yes,D1-F2,3.29,5.0,16.7
+D1-08.2,L-Issue-rack,L-Issue-rack/Y2,L-Issue-rack/Y2a Y linear motor guide-350,CS-42,42CME06,no,D1-F2,3.25,5.0,20.2
+D1-08.3,L-Issue-rack,L-Issue-rack/Y2,L-Issue-rack/Y2b Y linear motor guide310,CS-42,42CME06,no,D1-F2,2.49,3.0,20.2
+D1-08.4,L-Issue-rack,L-Issue-rack/Z3,L-Issue-rack/Z3 braked Z track,CS-42,42CME08-BZ,yes,D1-F2,3.18,5.0,16.5
+D1-09.1,L-Recovery-bench,L-Recovery-bench/X1,L-Recovery-bench/X1 X belt axis,CS-42,42CME06,no,D1-F2,3.33,5.0,16.4
+D1-09.2,L-Recovery-bench,L-Recovery-bench/Y2,L-Recovery-bench/Y2 Y guided belt,CS-42,42CME06,no,D1-F2,3.11,5.0,22.7
+D1-09.3,L-Recovery-bench,L-Recovery-bench/Z3,L-Recovery-bench/Z3 Braked rack drive,CS-42,42CME08-BZ,yes,D1-F2,3.28,5.0,18.0
+D1-09.4,N04,N04/X1,N04/X1 cross guide,CS-42,42CME06,no,D1-F2,4.96,5.0,16.9
+D1-10.1,N04,N04/Y3,N04/Y3 encoded belt brake,CS-42,42CME08-BZ,yes,D1-F2,4.84,5.0,46.5
+D1-10.2,N04,N04/Z7,N04/Z7 probe slide,CS-42,42CME08-BZ,yes,D1-F2,4.8,5.0,14.7
+D1-10.3,N07,N07/F12,N07/F12a -1strip indexer,CS-42S,17HS19-2004-ME1K,no,D1-F2,4.18,5.0,4.8
+D1-10.4,N07,N07/F12,N07/F12b 1strip indexer,CS-42S,17HS19-2004-ME1K,no,D1-F2,4.47,5.0,4.8
+D1-11.1,N07,N07/F13,N07/F13 drive base,CS-57S,23HS30-5004-ME1K,no,D1-F2,3.77,5.0,30.5
+D1-11.2,N07,N07/R11,N07/R11 payoff cartridge,CS-57S,23HS30-5004-ME1K,no,D1-F2,3.75,5.0,9.3
+D1-11.3,N07,N07/Y2,N07/Y2 Y servo rail,CS-42,42CME06,no,D1-F2,4.56,5.0,16.9
+D1-11.4,N07,N07/Z5,N07/Z5 -1servo,CS-57S,23HS30-5004-ME1K,no,D1-F2,4.34,5.0,40.0
+D1-12.1,N07,N07/Z6,N07/Z6 1servo,CS-57S,23HS30-5004-ME1K,no,D1-F3,4.63,5.0,40.0
+D1-12.2,N07,N07/Z8,N07/Z8 shear drive,CS-57,57 mm 2 Nm with brake,yes,D1-F3,3.86,5.0,73.7
+D1-12.3,N08,N08/R5,N08/R5 theta drive,CS-20H,NEMA 8 hollow shaft,no,D1-F3,5.99,10.0,0.1
+D1-12.4,N08,N08/X1,N08/X1 X linear motor,CS-42,42CME06,no,D1-F3,5.53,10.0,21.7
+D1-13.1,N08,N08/Y2,N08/Y2 draw servo,CS-42,42CME06,no,D1-F3,5.83,10.0,21.6
+D1-13.2,N08,N08/Y3,N08/Y3a Y linear motor-1,CS-42,42CME06,no,D1-F3,5.93,10.0,16.8
+D1-13.3,N08,N08/Y3,N08/Y3b Y linear motor1,CS-42,42CME06,no,D1-F3,5.08,10.0,16.8
+D1-13.4,N09,N09/Y1,N09/Y1a Linear motor trackL,CS-42,42CME08-BZ,yes,D1-F3,3.33,5.0,21.8
+D1-14.1,N09,N09/Y1,N09/Y1b Linear motor trackR,CS-42,42CME08-BZ,yes,D1-F3,3.1,5.0,21.8
+D1-14.2,N09,N09/Z2,N09/Z2 Gate servo,CS-42,42CME08-BZ,yes,D1-F3,3.71,5.0,18.2
+D1-14.3,N09,N09/Z3,N09/Z3a Servo wedge liftL,CS-42,42CME08-BZ,yes,D1-F3,3.27,5.0,17.4
+D1-14.4,N09,N09/Z3,N09/Z3b Servo wedge liftR,CS-42,42CME08-BZ,yes,D1-F3,3.04,5.0,17.4
+D1-15.1,N16,N16/X1,N16/X1a X drive L,CS-42,42CME08-BZ,yes,D1-F3,5.7,10.0,21.3
+D1-15.2,N16,N16/X1,N16/X1b X drive R,CS-42,42CME08-BZ,yes,D1-F3,5.27,10.0,21.3
+D1-15.3,N16,N16/X2,N16/X2 Wipe drive,CS-42,42CME06,no,D1-F3,6.18,10.0,19.5
+D1-15.4,N16,N16/Y4,N16/Y4 Print rail,CS-42,42CME06,no,D1-F3,6.05,10.0,16.9
+D1-16.1,N16,N16/Z6,N16/Z6a Lift stage L,CS-42,42CME08-BZ,yes,D1-F3,5.95,10.0,25.5
+D1-16.2,N16,N16/Z6,N16/Z6b Lift stage R,CS-42,42CME08-BZ,yes,D1-F3,5.63,10.0,25.5
+D1-16.3,N18,N18/F6,N18/F63 Powered track1-1,CS-42S,17HS19-2004-ME1K,no,D1-F3,5.14,10.0,6.6
+D1-16.4,N18,N18/F6,N18/F64 Powered track11,CS-42S,17HS19-2004-ME1K,no,D1-F3,4.7,5.0,6.6
+D1-17.1,N18,N18/F6,N18/F65 Powered track2-1,CS-42S,17HS19-2004-ME1K,no,D1-F3,5.64,10.0,6.6
+D1-17.2,N18,N18/F6,N18/F66 Powered track21,CS-42S,17HS19-2004-ME1K,no,D1-F3,5.19,10.0,6.6
+D1-17.3,N18,N18/F6,N18/F6a Powered track0-1,CS-42S,17HS19-2004-ME1K,no,D1-F3,4.95,5.0,6.6
+D1-17.4,N18,N18/F6,N18/F6b Powered track01,CS-42S,17HS19-2004-ME1K,no,D1-F3,4.5,5.0,6.6
+D1-18.1,N18,N18/F7,N18/F73 Pickup belt-1,CS-42S,17HS19-2004-ME1K,no,D1-F3,5.57,10.0,6.6
+D1-18.2,N18,N18/F7,N18/F74 Pickup belt1,CS-42S,17HS19-2004-ME1K,no,D1-F3,5.13,10.0,6.6
+D1-18.3,N18,N18/F7,N18/F7a Receiver belt-1,CS-42S,17HS19-2004-ME1K,no,D1-F3,6.57,10.0,6.6
+D1-18.4,N18,N18/F7,N18/F7b Receiver belt1,CS-42S,17HS19-2004-ME1K,no,D1-F3,6.13,10.0,6.6
+D1-19.1,N18,N18/X1,N18/X1 Motor guide-1,CS-42,42CME08-BZ,yes,D1-F4,6.13,10.0,16.2
+D1-19.2,N18,N18/Z2,N18/Z2 Lift drive inner,CS-42,42CME08-BZ,yes,D1-F4,4.48,5.0,25.0
+D1-19.3,N18,N18/Z3,N18/Z3 Lift drive outer,CS-42,42CME08-BZ,yes,D1-F4,5.17,10.0,25.0
+D1-19.4,N18,N18/Z4,N18/Z4a Cross wedge-1,CS-42,42CME08-BZ,yes,D1-F4,6.49,10.0,17.3
+D1-20.1,N18,N18/Z4,N18/Z4b Cross wedge1,CS-42,42CME08-BZ,yes,D1-F4,6.04,10.0,17.3
+D1-20.2,N18,N18/Z5,N18/Z5a Origin wedge-1,CS-42,42CME08-BZ,yes,D1-F4,5.51,10.0,17.3
+D1-20.3,N18,N18/Z5,N18/Z5b Origin wedge1,CS-42,42CME08-BZ,yes,D1-F4,5.06,10.0,17.3
+D1-20.4,N19,N19/R5,N19/R5 cam brake servo,CS-42S,17HS19-2004-ME1K,no,D1-F4,4.82,5.0,7.7
+D1-21.1,N19,N19/R6,N19/R6 outer brake servo,CS-42S,17HS19-2004-ME1K,no,D1-F4,4.7,5.0,7.3
+D1-21.2,N19,N19/R7,N19/R7 inner brake servo,CS-42S,17HS19-2004-ME1K,no,D1-F4,4.92,5.0,7.3
+D1-21.3,N19,N19/Y2,N19/Y2a Servo rail-355,CS-42,42CME08-BZ,yes,D1-F4,5.19,10.0,17.3
+D1-21.4,N19,N19/Y2,N19/Y2b Servo rail315,CS-42,42CME08-BZ,yes,D1-F4,4.42,5.0,17.3
+D1-22.1,N19,N19/Z3,N19/Z3 Cascade 1 0,CS-42,42CME08-BZ,yes,D1-F4,5.08,10.0,16.7
+D1-22.2,N19,N19/Z4,N19/Z4 Cascade 0 0,CS-42,42CME08-BZ,yes,D1-F4,4.66,5.0,18.1
+D1-22.3,N20,N20/X1,N20/X1a Covered drag belt-1,CS-42S,17HS19-2004-ME1K,no,D1-F4,5.07,10.0,2.6
+D1-22.4,N20,N20/X1,N20/X1b Covered drag belt1,CS-42S,17HS19-2004-ME1K,no,D1-F4,5.34,10.0,2.6
+D1-23.1,N20,N20/Y2,N20/Y2a Belt way-1,CS-42,42CME06,no,D1-F4,4.72,5.0,8.5
+D1-23.2,N20,N20/Y2,N20/Y2b Belt way1,CS-42,42CME06,no,D1-F4,5.3,10.0,8.5
+D1-24,H-Mill-drill,H-Mill-drill/R5,H-Mill-drill/R5 Spring draw spindle,A6-400W,A6-EC400H2A1-M17,no,D1-S1,3.67,5.0,91.5
+D1-25,H-Stock-saw,H-Stock-saw/R6,H-Stock-saw/R6 Head,A6-400W,A6-EC400H2A1-M17,no,D1-S1,3.07,5.0,196.5
+D1-26,N16,N16/Y3,N16/Y3 Y linear motor R,A6-100W,A6-EC100L2A1-M17,no,D1-S1,5.67,10.0,10.9
+D2-01.1,A-Datum-press,A-Datum-press/Y2,A-Datum-press/Y2 Linear motor,CS-42,42CME08-BZ,yes,D2-F1,5.82,10.0,21.9
+D2-01.2,A-Datum-press,A-Datum-press/Z3,A-Datum-press/Z3 Brake servo press,CS-42,42CME08-BZ,yes,D2-F1,5.97,10.0,42.7
+D2-01.3,A-Lead-comb,A-Lead-comb/Y1,A-Lead-comb/Y1a -1 Y drive,CS-42,42CME08-BZ,yes,D2-F1,3.68,5.0,19.7
+D2-01.4,A-Lead-comb,A-Lead-comb/Y1,A-Lead-comb/Y1b 1 Y drive,CS-42,42CME08-BZ,yes,D2-F1,3.97,5.0,19.7
+D2-02.1,A-Lead-comb,A-Lead-comb/Z3,A-Lead-comb/Z3 braked Z servo,CS-42,42CME08-BZ,yes,D2-F1,3.56,5.0,33.4
+D2-02.2,A-Regrip-cradle,A-Regrip-cradle/R7,A-Regrip-cradle/R7 Quarter stop rotary drive,CS-42S,17HS19-2004-ME1K,no,D2-F1,3.43,5.0,1.3
+D2-02.3,A-Regrip-cradle,A-Regrip-cradle/Y4,A-Regrip-cradle/Y4 Y belt servo,CS-42,42CME08-BZ,yes,D2-F1,2.9,3.0,26.0
+D2-02.4,A-Regrip-cradle,A-Regrip-cradle/Z6,A-Regrip-cradle/Z6 Z braked screw,CS-42,42CME08-BZ,yes,D2-F1,3.3,5.0,50.2
+D2-03.1,A-Service-holder,A-Service-holder/R7,A-Service-holder/R7a nutrunner-1,CS-42S,17HS19-2004-ME1K,no,D2-F1,4.28,5.0,28.8
+D2-03.2,A-Service-holder,A-Service-holder/R7,A-Service-holder/R7b nutrunner1,CS-42S,17HS19-2004-ME1K,no,D2-F1,4.31,5.0,28.8
+D2-03.3,A-Service-holder,A-Service-holder/Y2,A-Service-holder/Y2 braked Y feed,CS-42,42CME08-BZ,yes,D2-F1,4.01,5.0,17.2
+D2-03.4,A-Service-holder,A-Service-holder/Z5,A-Service-holder/Z5 Z electric slide,CS-42,42CME08-BZ,yes,D2-F1,4.21,5.0,16.8
+D2-04.1,C-Dry-pattern-bench,C-Dry-pattern-bench/R4,C-Dry-pattern-bench/R4 servo reducer,CS-42S,17HS19-2004-ME1K,no,D2-F1,4.37,5.0,0.8
+D2-04.2,C-Dry-pattern-bench,C-Dry-pattern-bench/X1,C-Dry-pattern-bench/X1 linear stage,CS-42,42CME06,no,D2-F1,4.44,5.0,16.2
+D2-04.3,C-Forge-verification,C-Forge-verification/X1,C-Forge-verification/X1 X linear motor,CS-42,42CME06,no,D2-F1,5.54,10.0,16.9
+D2-04.4,C-Forge-verification,C-Forge-verification/Y2,C-Forge-verification/Y2a Y servo -145,CS-42,42CME06,no,D2-F1,5.75,10.0,16.5
+D2-05.1,C-Forge-verification,C-Forge-verification/Y2,C-Forge-verification/Y2b Y servo 115,CS-42,42CME06,no,D2-F1,5.45,10.0,16.5
+D2-05.2,C-Offline-controls,C-Offline-controls/Y1,C-Offline-controls/Y1a Brake belt axis0,CS-42,42CME08-BZ,yes,D2-F1,3.81,5.0,17.0
+D2-05.3,C-Offline-controls,C-Offline-controls/Y1,C-Offline-controls/Y1b Brake belt axis1,CS-42,42CME08-BZ,yes,D2-F1,3.61,5.0,17.0
+D2-05.4,C-Offline-controls,C-Offline-controls/Z2,C-Offline-controls/Z2 Braked vertical guide,CS-42,42CME08-BZ,yes,D2-F1,3.79,5.0,18.2
+D2-06.1,C-Receiver-adapter,C-Receiver-adapter/Y1,C-Receiver-adapter/Y1a linear motor-1,CS-42,42CME08-BZ,yes,D2-F1,3.59,5.0,19.9
+D2-06.2,C-Receiver-adapter,C-Receiver-adapter/Y1,C-Receiver-adapter/Y1b linear motor1,CS-42,42CME08-BZ,yes,D2-F1,3.76,5.0,19.9
+D2-06.3,C-Receiver-adapter,C-Receiver-adapter/Z2,C-Receiver-adapter/Z2 linear forcer,CS-42,42CME08-BZ,yes,D2-F1,3.97,5.0,16.3
+D2-06.4,E-Conversion,E-Conversion/Y1,E-Conversion/Y1 Drive,CS-42,42CME08-BZ,yes,D2-F1,4.48,5.0,7.7
+D2-07.1,E-Distribution,E-Distribution/Y1,E-Distribution/Y1a Servo guide -135,CS-42,42CME06,no,D2-F1,2.95,3.0,15.9
+D2-07.2,E-Distribution,E-Distribution/Y1,E-Distribution/Y1b Servo guide 105,CS-42,42CME06,no,D2-F1,3.23,5.0,15.9
+D2-07.3,E-Distribution,E-Distribution/Z2,E-Distribution/Z2 Braked guided ram,CS-42,42CME08-BZ,yes,D2-F1,3.45,5.0,15.9
+D2-07.4,E-Drive,E-Drive/R2,E-Drive/R2 M017 servo,CS-42S,17HS19-2004-ME1K,no,D2-F1,4.23,5.0,1.2
+D2-08.1,E-Drive,E-Drive/Y1,E-Drive/Y1 Brake screw stage,CS-42,42CME06,no,D2-F2,3.95,5.0,17.1
+D2-08.2,E-Harness,E-Harness/Y1,E-Harness/Y1a -1telescopic servo,CS-42,42CME08-BZ,yes,D2-F2,4.99,5.0,19.8
+D2-08.3,E-Harness,E-Harness/Y1,E-Harness/Y1b 1telescopic servo,CS-42,42CME08-BZ,yes,D2-F2,4.76,5.0,19.8
+D2-08.4,E-Harness,E-Harness/Z3,E-Harness/Z3 mast,CS-42,42CME08-BZ,yes,D2-F2,4.55,5.0,31.3
+D2-09.1,E-Linear,E-Linear/X1,E-Linear/X1 F240 X motor rail,CS-42,42CME06,no,D2-F2,3.72,5.0,15.0
+D2-09.2,E-Linear,E-Linear/Y2,E-Linear/Y2 Y servo guide,CS-42,42CME06,no,D2-F2,4.26,5.0,15.9
+D2-09.3,E-Linear,E-Linear/Z3,E-Linear/Z3 braked Z slide,CS-42,42CME08-BZ,yes,D2-F2,4.19,5.0,15.6
+D2-09.4,E-Metrology,E-Metrology/R3,E-Metrology/R3 hollow servo,CS-42P,17HS08-1004-ME1K,no,D2-F2,6.06,10.0,0.3
+D2-10.1,E-Metrology,E-Metrology/Y1,E-Metrology/Y1 Y servo rail,CS-42,42CME06,no,D2-F2,5.65,10.0,17.3
+D2-10.2,E-Metrology,E-Metrology/Z2,E-Metrology/Z2 guided Z drive-46,CS-42,42CME08-BZ,yes,D2-F2,5.98,10.0,14.1
+D2-10.3,E-Rotary,E-Rotary/R3,E-Rotary/R3 encoder servo,CS-42P,17HS08-1004-ME1K,no,D2-F2,5.21,10.0,0.3
+D2-10.4,E-Rotary,E-Rotary/Y1,E-Rotary/Y1 feed motor,CS-42,42CME06,no,D2-F2,4.78,5.0,17.3
+D2-11.1,E-Rotary,E-Rotary/Z2,E-Rotary/Z2 braked Z guide-40,CS-42,42CME08-BZ,yes,D2-F2,5.21,10.0,14.1
+D2-11.2,E-Storage,E-Storage/Y2,E-Storage/Y2 Servo Y,CS-42,42CME06,no,D2-F2,5.76,10.0,20.3
+D2-11.3,E-Storage,E-Storage/Z3,E-Storage/Z3 Braked screw Z,CS-42,42CME08-BZ,yes,D2-F2,5.92,10.0,20.2
+D2-11.4,E-Winder,E-Winder/F11,E-Winder/F11 Payoff brake,CS-42S,17HS19-2004-ME1K,no,D2-F2,3.84,5.0,0.9
+D2-12.1,E-Winder,E-Winder/R7,E-Winder/R7 Servo bearing pair,CS-42S,17HS19-2004-ME1K,no,D2-F2,3.77,5.0,7.3
+D2-12.2,E-Winder,E-Winder/R9,E-Winder/R9 Capstan drive,CS-42S,17HS19-2004-ME1K,no,D2-F2,3.74,5.0,8.0
+D2-12.3,E-Winder,E-Winder/Y2,E-Winder/Y2 Linear motor,CS-42,42CME06,no,D2-F2,3.49,5.0,16.9
+D2-12.4,H-Assembly-jig,H-Assembly-jig/R7,H-Assembly-jig/R7a feed spindle-25,CS-42S,17HS19-2004-ME1K,no,D2-F2,3.39,5.0,21.0
+D2-13.1,H-Assembly-jig,H-Assembly-jig/R7,H-Assembly-jig/R7b feed spindle25,CS-42S,17HS19-2004-ME1K,no,D2-F2,3.45,5.0,21.0
+D2-13.2,H-Datum-fixture,H-Datum-fixture/Y1,H-Datum-fixture/Y1 Servo rail,CS-42,42CME06,no,D2-F2,6.37,10.0,38.7
+D2-13.3,H-Datum-fixture,H-Datum-fixture/Z2,H-Datum-fixture/Z2 Brake ram,CS-42,42CME08-BZ,yes,D2-F2,6.55,10.0,30.4
+D2-13.4,H-Finishing,H-Finishing/X1,H-Finishing/X1 X screw stage,CS-57,57 mm 2 Nm,no,D2-F2,5.43,10.0,84.8
+D2-14.1,H-Finishing,H-Finishing/Y2,H-Finishing/Y2a Servo way-1,CS-42,42CME06,no,D2-F3,4.91,5.0,45.9
+D2-14.2,H-Finishing,H-Finishing/Y2,H-Finishing/Y2b Servo way1,CS-42,42CME06,no,D2-F3,5.26,10.0,45.9
+D2-14.3,H-Finishing,H-Finishing/Z3,H-Finishing/Z3 Braked plunge,CS-42,42CME08-BZ,yes,D2-F3,5.59,10.0,23.1
+D2-14.4,H-Form-press,H-Form-press/R4,H-Form-press/R4 Brake servo,CS-57S,23HS30-5004-ME1K,no,D2-F3,2.89,3.0,53.2
+D2-15.1,H-Form-press,H-Form-press/Y1,H-Form-press/Y1 Servo track,CS-42,42CME06,no,D2-F3,3.04,5.0,21.9
+D2-15.2,H-Form-press,H-Form-press/Z2,H-Form-press/Z2 Brake cylinder,CS-57,57 mm 2 Nm with brake,yes,D2-F3,2.98,3.0,87.5
+D2-15.3,H-Turning,H-Turning/X1,H-Turning/X1 Feed motor,CS-42,42CME06,no,D2-F3,6.31,10.0,47.7
+D2-15.4,H-Turning,H-Turning/Z4,H-Turning/Z4 Guided electric lift,CS-57,57 mm 2 Nm with brake,yes,D2-F3,6.0,10.0,80.2
+D2-16.1,L-Dispatch-station,L-Dispatch-station/Y1,L-Dispatch-station/Y1 Belt servo axis,CS-42,42CME06,no,D2-F3,4.55,5.0,16.1
+D2-16.2,L-Lot-gate,L-Lot-gate/Y1,L-Lot-gate/Y1 Servo linear guide,CS-42,42CME06,no,D2-F3,7.15,10.0,16.5
+D2-16.3,N01,N01/F4,N01/F4a transfer belt-1,CS-42S,17HS19-2004-ME1K,no,D2-F3,8.86,10.0,4.7
+D2-16.4,N01,N01/F4,N01/F4b transfer belt1,CS-42S,17HS19-2004-ME1K,no,D2-F3,8.7,10.0,4.7
+D2-17.1,N01,N01/X1,N01/X1 travel servo,CS-57,57 mm 2 Nm with brake,yes,D2-F4,7.01,10.0,27.5
+D2-17.2,N01,N01/X2,N01/X2 jaw drive-1,CS-42,42CME08-BZ,yes,D2-F4,8.85,10.0,45.6
+D2-17.3,N01,N01/X3,N01/X3 jaw drive1,CS-42,42CME08-BZ,yes,D2-F4,8.43,10.0,45.6
+D2-17.4,N01,N01/Y5,N01/Y5a linear motor-1,CS-42,42CME08-BZ,yes,D2-F4,8.76,10.0,20.5
+D2-18.1,N01,N01/Y5,N01/Y5b linear motor1,CS-42,42CME08-BZ,yes,D2-F4,8.6,10.0,20.5
+D2-18.2,N03,N03/Y1,N03/Y1a beltGuide-1,CS-42,42CME06,no,D2-F4,3.34,5.0,20.0
+D2-18.3,N03,N03/Y1,N03/Y1b beltGuide1,CS-42,42CME06,no,D2-F4,2.92,3.0,20.0
+D2-18.4,N03,N03/Z2,N03/Z2 brakedZ,CS-42,42CME08-BZ,yes,D2-F4,3.29,5.0,18.3
+D2-19.1,N05,N05/X1,N05/X1 Feed servo,CS-42,42CME06,no,D2-F4,8.2,10.0,8.7
+D2-19.2,N05,N05/X2,N05/X2 linear drive,CS-42,42CME06,no,D2-F4,6.43,10.0,16.2
+D2-19.3,N05,N05/Y3,N05/Y3 Y servo way,CS-42,42CME08-BZ,yes,D2-F4,7.98,10.0,14.7
+D2-19.4,N06,N06/R4,N06/R4a Braked rotary-1,CS-42S,17HS19-2004-ME1K,no,D2-F4,6.34,10.0,3.0
+D2-20.1,N06,N06/R4,N06/R4b Braked rotary1,CS-42S,17HS19-2004-ME1K,no,D2-F4,6.07,10.0,3.0
+D2-20.2,N06,N06/Y2,N06/Y2a Y belt way-1,CS-42,42CME06,no,D2-F4,5.46,10.0,23.5
+D2-20.3,N06,N06/Y2,N06/Y2b Y belt way1,CS-42,42CME06,no,D2-F4,4.99,5.0,23.5
+D2-20.4,N06,N06/Z3,N06/Z3a Lift screw-1,CS-42,42CME08-BZ,yes,D2-F4,6.26,10.0,20.6
+D2-21.1,N06,N06/Z3,N06/Z3b Lift screw1,CS-42,42CME08-BZ,yes,D2-F4,5.87,10.0,20.6
+D2-21.2,N10,N10/Y3,N10/Y3a servo rail-1,CS-42,42CME06,no,D2-F4,4.17,5.0,21.7
+D2-21.3,N10,N10/Y3,N10/Y3b servo rail1,CS-42,42CME06,no,D2-F4,4.39,5.0,21.7
+D2-21.4,N10,N10/Y4,N10/Y4 servo rail0,CS-42,42CME06,no,D2-F4,4.33,5.0,21.9
+D2-22.1,N10,N10/Z5,N10/Z5 nest lift,CS-42,42CME08-BZ,yes,D2-F4,4.45,5.0,18.6
+D2-22.2,N10,N10/Z6,N10/Z6a guided lift-1,CS-42,42CME08-BZ,yes,D2-F4,4.31,5.0,16.4
+D2-22.3,N10,N10/Z6,N10/Z6b guided lift1,CS-42,42CME08-BZ,yes,D2-F4,4.53,5.0,16.4
+D2-22.4,N11,N11/R4,N11/R4 torque spindle,CS-42S,17HS19-2004-ME1K,no,D2-F4,6.95,10.0,28.8
+D2-23.1,N11,N11/X1,N11/X1 X servo rail,CS-42,42CME06,no,D2-F5,6.89,10.0,17.0
+D2-23.2,N11,N11/Y2,N11/Y2a powered conveyor-1,CS-42S,17HS19-2004-ME1K,no,D2-F5,6.39,10.0,8.5
+D2-23.3,N11,N11/Y2,N11/Y2b powered conveyor1,CS-42S,17HS19-2004-ME1K,no,D2-F5,6.64,10.0,8.5
+D2-23.4,N11,N11/Z3,N11/Z3 Z servo guide,CS-42,42CME08-BZ,yes,D2-F5,6.97,10.0,17.4
+D2-24.1,N14,N14/X1,N14/X1 X motor,CS-42,42CME08-BZ,yes,D2-F5,6.54,10.0,15.7
+D2-24.2,N14,N14/Y2,N14/Y2a -408 linear motor,CS-42,42CME08-BZ,yes,D2-F5,6.87,10.0,22.7
+D2-24.3,N14,N14/Y2,N14/Y2b 408 linear motor,CS-42,42CME08-BZ,yes,D2-F5,5.93,10.0,22.7
+D2-24.4,N14,N14/Z3,N14/Z3 brake drive,CS-42,42CME08-BZ,yes,D2-F5,6.39,10.0,27.9
+D2-25.1,N15,N15/Y2,N15/Y2 belt axis,CS-42,42CME08-BZ,yes,D2-F5,2.8,3.0,21.0
+D2-25.2,N15,N15/Y3,N15/Y3 guided cam drive,CS-42,42CME08-BZ,yes,D2-F5,3.01,5.0,12.5
+D2-25.3,N15,N15/Z4,N15/Z4 lift drive,CS-42,42CME08-BZ,yes,D2-F5,3.17,5.0,17.7
+D2-25.4,N17,N17/F5,N17/F5a Powered belt -86,CS-42S,17HS19-2004-ME1K,no,D2-F5,4.37,5.0,6.6
+D2-26.1,N17,N17/F5,N17/F5b Powered belt 30,CS-42S,17HS19-2004-ME1K,no,D2-F5,4.24,5.0,6.6
+D2-26.2,N17,N17/X1,N17/X1 Roof servo guide,CS-42,42CME08-BZ,yes,D2-F5,4.1,5.0,13.3
+D2-26.3,S-Dry-exchange,S-Dry-exchange/X1,S-Dry-exchange/X1 entry slide,CS-42,42CME08-BZ,yes,D2-F5,4.99,5.0,16.4
+D2-26.4,S-Dry-exchange,S-Dry-exchange/X2,S-Dry-exchange/X2 exit slide,CS-42,42CME08-BZ,yes,D2-F5,4.76,5.0,16.4
+D2-27.1,S-Dry-exchange,S-Dry-exchange/Y3,S-Dry-exchange/Y3 Brake linear motor Y,CS-42,42CME08-BZ,yes,D2-F5,4.79,5.0,21.5
+D2-27.2,S-Reference-witness,S-Reference-witness/X1,S-Reference-witness/X1 Linear motor track,CS-42,42CME08-BZ,yes,D2-F5,4.16,5.0,15.1
+D2-27.3,S-Service-cassette,S-Service-cassette/Y1,S-Service-cassette/Y1 DrivePinion,CS-42,42CME06,no,D2-F5,5.06,10.0,22.5
+D2-27.4,S-Service-cassette,S-Service-cassette/Y2,S-Service-cassette/Y2 PlugDrive,CS-42,42CME08-BZ,yes,D2-F5,5.43,10.0,13.2
+D2-28.1,S-Service-cassette,S-Service-cassette/Z3,S-Service-cassette/Z3 BrakeLift,CS-42,42CME08-BZ,yes,D2-F5,5.8,10.0,18.5
+D2-28.2,S-Utility-witness,S-Utility-witness/Y1,S-Utility-witness/Y1 Encoder belt axis,CS-42,42CME08-BZ,yes,D2-F5,3.28,5.0,15.6
+D2-29,H-Turning,H-Turning/R5,H-Turning/R5 Servo spindle,A6-400W,A6-EC400H2B1-M17,yes,D2-S1,6.3,10.0,155.1
+D2-30,N01,N01/Z6,N01/Z6 braked servo,A6-400W,A6-EC400H2B1-M17,yes,D2-S1,7.9,10.0,267.1

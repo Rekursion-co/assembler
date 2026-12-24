@@ -1,0 +1,90 @@
+part,quantity
+M2.5x16 countersunk,4
+M2x5 countersunk,4
+M3x10 countersunk,10
+M3x12,20
+M3x12 countersunk,8
+M3x16,4
+M3x18,4
+M3x20,4
+M3x20 countersunk,4
+M3x22 countersunk,4
+M3x30,4
+M3x30 countersunk,4
+M3x6 countersunk,8
+"M3x6 countersunk, low",3
+M3x8 countersunk,12
+M4x10,4
+M4x10 countersunk,9
+M4x12 countersunk,10
+M4x16 countersunk,6
+M4x20 countersunk,11
+M4x25,14
+M4x35,2
+M4x8 countersunk,5
+M5x16,4
+M5x16 countersunk,3
+M5x20,18
+M5x35,4
+M5x45,2
+"M6x12 countersunk, low",2
+M6x16 countersunk,1
+M6x65,4
+M8x20 countersunk,1
+M8x25,1
+M8x25 countersunk,1
+O-ring 5x1,1
+bearing 6003,2
+bearing 6006,2
+bearing 6706,2
+bearing 6800,2
+bearing 6801,4
+bearing 6802,4
+bearing 686,2
+bearing 688,4
+bearing 6900,2
+bearing MR106,4
+bearing MR128,4
+belt HTD5M 225x15,1
+belt HTD5M 425x9,1
+belt S3M 129x10,1
+belt S3M 150x10,1
+belt S3M 153x10,1
+belt S3M 165x10,3
+belt S3M 180x10,1
+belt S3M 210x10,2
+belt S3M 237x10,1
+belt S3M 258x10,1
+belt S3M 264x10,2
+collet chuck C10-ER11 100 mm with 5 mm collet,1
+"coupling 19x25, 5 to 8 mm",1
+dowel pin 3x10,8
+grub screw M3x4,2
+grub screw M3x6,1
+hexagon key 2.5 mm,3
+key 3x3x12,1
+key 5x5x12,1
+key 5x5x28,1
+"pulley HTD5M 20T, belt 15 mm, bore 14",2
+"pulley HTD5M 20T, belt 15 mm, bore 15",1
+"pulley HTD5M 60T, belt 15 mm, bore 30",1
+"pulley S3M 20T, belt 10 mm, bore 5",9
+"pulley S3M 20T, belt 10 mm, bore 6",2
+"pulley S3M 20T, belt 10 mm, bore 8",5
+"pulley S3M 30T, belt 10 mm, bore 10",1
+"pulley S3M 30T, belt 10 mm, bore 14",1
+"pulley S3M 40T, belt 10 mm, bore 15",2
+"pulley S3M 40T, belt 10 mm, bore 8",2
+"pulley S3M 60T, belt 10 mm, bore 12",4
+shaft ring 6x0.7,2
+shaft ring 8x0.8,1
+"spacer M3 x 13.5, 5 mm",4
+"spacer M3 x 16, 6 mm",4
+"spacer M3 x 40, 5.5 mm",4
+"spacer M4 x 109.5, 10 mm",4
+"spacer M4 x 15, 8 mm",14
+"spacer M5 x 24, 10 mm",2
+"spacer M6 x 17, 12 mm",4
+"suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft",1
+thrust needle bearing AXK 3047 with 2 washers AS 3047,1
+"washer 8x40, large",1

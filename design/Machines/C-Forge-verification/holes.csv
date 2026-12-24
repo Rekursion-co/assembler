@@ -1,0 +1,113 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,C-Forge-verification-E007,1,bed,905.0,2345.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E007,1,bed,985.0,2383.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E008,1,bed,1015.0,2345.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E008,1,bed,1095.0,2383.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1120.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1120.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1120.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1120.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E010,1,bed,1140.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,860.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2110.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2196.667,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2283.333,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E009,1,bed,880.0,2370.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Forge-verification-E001,1,bed,900.0,2160.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,900.0,2240.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,900.0,2320.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,966.667,2160.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,966.667,2240.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,966.667,2320.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,1033.333,2160.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,1033.333,2240.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,1033.333,2320.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,1100.0,2160.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,1100.0,2240.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-E001,1,bed,1100.0,2320.0,472.0,z,-1,3.3,10.3,tapped,4,,0,0,8.3
+001,C-Forge-verification-B001-1,1,bed,840.0,2075.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,840.0,2405.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,920.0,2075.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,920.0,2405.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,1000.0,2075.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,1000.0,2405.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,1080.0,2075.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,1080.0,2405.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,1160.0,2075.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-B001-1,1,bed,1160.0,2405.0,472.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Forge-verification-BR006,1,bed,869.0,2118.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR007,1,bed,909.0,2150.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR008,1,bed,909.0,2118.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR009,1,bed,869.0,2148.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR010,1,bed,865.5,2265.77,460.0,z,1,5.5,12.0,clearance,5,counterbore,10.0,1.0,0
+001,C-Forge-verification-BR011,1,bed,890.5,2304.77,460.0,z,1,5.5,12.0,clearance,5,counterbore,10.0,1.0,0
+001,C-Forge-verification-BR012,1,bed,890.5,2265.77,460.0,z,1,5.5,12.0,clearance,5,counterbore,10.0,1.0,0
+001,C-Forge-verification-BR013,1,bed,865.5,2304.77,460.0,z,1,5.5,12.0,clearance,5,counterbore,10.0,1.0,0
+001,C-Forge-verification-BR014,1,bed,849.5,2320.5,472.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+001,C-Forge-verification-BR015,1,bed,869.5,2320.5,472.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+001,C-Forge-verification-BR018,1,bed,1081.0,2150.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR019,1,bed,1121.0,2118.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR020,1,bed,1081.0,2118.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR021,1,bed,1121.0,2148.55,472.0,z,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,C-Forge-verification-BR022,1,bed,1081.9,2328.35,472.0,z,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+001,C-Forge-verification-BR023,1,bed,1083.9,2336.35,472.0,z,-1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+002,C-Forge-verification-E004,2,F240 service insert,1084.0,2228.75,484.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+002,C-Forge-verification-E004,2,F240 service insert,1084.0,2251.25,484.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+002,C-Forge-verification-E005,2,F240 service insert,988.75,2304.0,484.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+002,C-Forge-verification-E005,2,F240 service insert,1011.25,2304.0,484.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+002,C-Forge-verification-E006,2,F240 service insert,923.75,2240.0,484.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+002,C-Forge-verification-E006,2,F240 service insert,1000.0,2240.0,484.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+002,C-Forge-verification-E006,2,F240 service insert,1076.25,2240.0,484.0,z,-1,2.5,8.5,tapped,3,,0,0,7.0
+002,C-Forge-verification-E001,2,F240 service insert,900.0,2160.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,900.0,2240.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,900.0,2320.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,966.667,2160.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,966.667,2240.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,966.667,2320.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,1033.333,2160.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,1033.333,2240.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,1033.333,2320.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,1100.0,2160.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,1100.0,2240.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+002,C-Forge-verification-E001,2,F240 service insert,1100.0,2320.0,484.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+005,C-Forge-verification-E004,6,leaf X,1084.0,2228.75,487.0,z,-1,3.4,3.0,clearance,3,countersunk,6,1.86,0
+005,C-Forge-verification-E004,6,leaf X,1084.0,2251.25,487.0,z,-1,3.4,3.0,clearance,3,countersunk,6,1.86,0
+006,C-Forge-verification-E005,7,leaf Y,988.75,2304.0,487.0,z,-1,3.4,3.0,clearance,3,countersunk,6,1.86,0
+006,C-Forge-verification-E005,7,leaf Y,1011.25,2304.0,487.0,z,-1,3.4,3.0,clearance,3,countersunk,6,1.86,0
+007,C-Forge-verification-E006,3,golden bridge,923.75,2240.0,487.0,z,-1,3.4,3.0,clearance,3,countersunk,6,1.86,0
+007,C-Forge-verification-E006,3,golden bridge,1000.0,2240.0,487.0,z,-1,3.4,3.0,clearance,3,countersunk,6,1.86,0
+007,C-Forge-verification-E006,3,golden bridge,1076.25,2240.0,487.0,z,-1,3.4,3.0,clearance,3,countersunk,6,1.86,0
+021,C-Forge-verification-SL01,17,slide,1000.0,2218.0,541.5,y,1,4.5,12.0,clearance,4,counterbore,8.0,4.4,0
+025,C-Forge-verification-E012,9,riser -145,860.0,2225.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+025,C-Forge-verification-E012,9,riser -145,880.0,2255.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+025,C-Forge-verification-E011,9,riser -145,860.0,2232.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+025,C-Forge-verification-E011,9,riser -145,860.0,2247.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+025,C-Forge-verification-E011,9,riser -145,880.0,2232.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+025,C-Forge-verification-E011,9,riser -145,880.0,2247.5,592.0,z,-1,4.5,80.0,clearance,4,counterbore,8.0,68.0,0
+025,C-Forge-verification-BR001,9,riser -145,864.1,2220.0,563.0,y,1,4.2,7.1,tapped,5,,0.0,0.0,5.5
+025,C-Forge-verification-BR002,9,riser -145,880.1,2220.0,586.0,y,1,4.2,7.1,tapped,5,,0.0,0.0,5.5
+025,C-Forge-verification-BR003,9,riser -145,880.1,2220.0,563.0,y,1,4.2,7.1,tapped,5,,0.0,0.0,5.5
+026,C-Forge-verification-E013,11,riser 115,1120.0,2225.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+026,C-Forge-verification-E013,11,riser 115,1140.0,2255.0,592.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+026,C-Forge-verification-BR004,11,riser 115,1119.0,2260.0,580.5,y,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+026,C-Forge-verification-BR005,11,riser 115,1140.0,2260.0,580.5,y,-1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+026,C-Forge-verification-BR016,11,riser 115,1115.0,2224.56,540.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+026,C-Forge-verification-BR017,11,riser 115,1115.0,2253.56,542.5,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+027,C-Forge-verification-E014,13,encoder shoe,987.0,2227.0,579.0,z,1,4.5,13.0,clearance,4,counterbore,8.0,4.3,0
+027,C-Forge-verification-E014,13,encoder shoe,1013.0,2253.0,579.0,z,1,4.5,13.0,clearance,4,counterbore,8.0,4.3,0
+029,C-Forge-verification-B001-1,B001,Sole plate,840.0,2075.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,840.0,2405.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,920.0,2075.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,920.0,2405.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,1000.0,2075.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,1000.0,2405.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,1080.0,2075.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,1080.0,2405.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,1160.0,2075.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3
+029,C-Forge-verification-B001-1,B001,Sole plate,1160.0,2405.0,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.3

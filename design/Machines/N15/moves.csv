@@ -1,0 +1,100 @@
+sequence,step,axis,start,target,seconds
+nominal,1,N15/X1,0.0,-16.0,0.43
+nominal,2,N15/Y2,0.0,-320.0,1.922
+nominal,3,N15/X1,-16.0,0.0,0.43
+nominal,4,N15/Z4,0.0,10.0,0.34
+nominal,5,N15/Y2,-320.0,0.0,1.922
+nominal,6,N15/Z4,10.0,0.0,0.34
+nominal,7,N15/X1,0.0,-16.0,0.43
+nominal,8,N15/Y3,0.0,-9.0,0.322
+nominal,12,N15/Y3,-9.0,0.0,0.322
+nominal,13,N15/X1,-16.0,0.0,0.43
+nominal,14,N15/Z4,0.0,10.0,0.34
+nominal,15,N15/Y2,0.0,-320.0,1.922
+nominal,16,N15/Z4,10.0,0.0,0.34
+nominal,17,N15/X1,0.0,-16.0,0.43
+nominal,18,N15/Y2,-320.0,0.0,1.922
+nominal (way back),19,N15/X1,-16.0,0.0,0.43
+parent,1,N15/X1,0.0,-16.0,0.43
+parent (way back),2,N15/X1,-16.0,0.0,0.43
+supply,1,N15/X1,0.0,-16.0,0.43
+supply (way back),2,N15/X1,-16.0,0.0,0.43
+wrong grade,1,N15/X1,0.0,-16.0,0.43
+wrong grade (way back),2,N15/X1,-16.0,0.0,0.43
+dry route,1,N15/X1,0.0,-16.0,0.43
+dry route (way back),2,N15/X1,-16.0,0.0,0.43
+stall,1,N15/X1,0.0,-16.0,0.43
+stall,2,N15/Y2,0.0,-320.0,1.922
+stall,3,N15/X1,-16.0,0.0,0.43
+stall,4,N15/Z4,0.0,10.0,0.34
+stall,5,N15/Y2,-320.0,-160.0,1.359
+stall (way back),6,N15/Y2,-160.0,0.0,1.359
+stall (way back),6,N15/Z4,10.0,0.0,0.34
+lost grip proof,1,N15/X1,0.0,-16.0,0.43
+lost grip proof,2,N15/Y2,0.0,-320.0,1.922
+lost grip proof,3,N15/X1,-16.0,0.0,0.43
+lost grip proof (way back),4,N15/Y2,-320.0,0.0,1.922
+leak,1,N15/X1,0.0,-16.0,0.43
+leak,2,N15/Y2,0.0,-320.0,1.922
+leak,3,N15/X1,-16.0,0.0,0.43
+leak,4,N15/Z4,0.0,10.0,0.34
+leak,5,N15/Y2,-320.0,0.0,1.922
+leak,6,N15/Z4,10.0,0.0,0.34
+leak,7,N15/X1,0.0,-16.0,0.43
+leak,8,N15/Y3,0.0,-9.0,0.322
+leak (way back),9,N15/X1,-16.0,0.0,0.43
+leak (way back),9,N15/Y3,-9.0,0.0,0.322
+blocked return,1,N15/X1,0.0,-16.0,0.43
+blocked return,2,N15/Y2,0.0,-320.0,1.922
+blocked return,3,N15/X1,-16.0,0.0,0.43
+blocked return,4,N15/Z4,0.0,10.0,0.34
+blocked return,5,N15/Y2,-320.0,0.0,1.922
+blocked return,6,N15/Z4,10.0,0.0,0.34
+blocked return,7,N15/X1,0.0,-16.0,0.43
+blocked return,8,N15/Y3,0.0,-9.0,0.322
+blocked return (way back),9,N15/X1,-16.0,0.0,0.43
+blocked return (way back),9,N15/Y3,-9.0,0.0,0.322
+mass discrepancy,1,N15/X1,0.0,-16.0,0.43
+mass discrepancy,2,N15/Y2,0.0,-320.0,1.922
+mass discrepancy,3,N15/X1,-16.0,0.0,0.43
+mass discrepancy,4,N15/Z4,0.0,10.0,0.34
+mass discrepancy,5,N15/Y2,-320.0,0.0,1.922
+mass discrepancy,6,N15/Z4,10.0,0.0,0.34
+mass discrepancy,7,N15/X1,0.0,-16.0,0.43
+mass discrepancy,8,N15/Y3,0.0,-9.0,0.322
+mass discrepancy (way back),9,N15/X1,-16.0,0.0,0.43
+mass discrepancy (way back),9,N15/Y3,-9.0,0.0,0.322
+residual pressure,1,N15/X1,0.0,-16.0,0.43
+residual pressure,2,N15/Y2,0.0,-320.0,1.922
+residual pressure,3,N15/X1,-16.0,0.0,0.43
+residual pressure,4,N15/Z4,0.0,10.0,0.34
+residual pressure,5,N15/Y2,-320.0,0.0,1.922
+residual pressure,6,N15/Z4,10.0,0.0,0.34
+residual pressure,7,N15/X1,0.0,-16.0,0.43
+residual pressure,8,N15/Y3,0.0,-9.0,0.322
+residual pressure (way back),9,N15/X1,-16.0,0.0,0.43
+residual pressure (way back),9,N15/Y3,-9.0,0.0,0.322
+power loss,1,N15/X1,0.0,-16.0,0.43
+power loss,2,N15/Y2,0.0,-320.0,1.922
+power loss,3,N15/X1,-16.0,0.0,0.43
+power loss,4,N15/Z4,0.0,10.0,0.34
+power loss,5,N15/Y2,-320.0,0.0,1.922
+power loss,6,N15/Z4,10.0,0.0,0.34
+power loss,7,N15/X1,0.0,-16.0,0.43
+power loss,8,N15/Y3,0.0,-9.0,0.322
+power loss,12,N15/Y3,-9.0,0.0,0.322
+power loss (way back),13,N15/X1,-16.0,0.0,0.43
+transfer,1,N15/X1,0.0,-16.0,0.43
+transfer,2,N15/Y2,0.0,-320.0,1.922
+transfer,3,N15/X1,-16.0,0.0,0.43
+transfer,4,N15/Z4,0.0,10.0,0.34
+transfer,5,N15/Y2,-320.0,0.0,1.922
+transfer,6,N15/Z4,10.0,0.0,0.34
+transfer,7,N15/X1,0.0,-16.0,0.43
+transfer,8,N15/Y3,0.0,-9.0,0.322
+transfer,12,N15/Y3,-9.0,0.0,0.322
+transfer,13,N15/X1,-16.0,0.0,0.43
+transfer,14,N15/Z4,0.0,10.0,0.34
+transfer,15,N15/Y2,0.0,-320.0,1.922
+transfer,16,N15/Z4,10.0,0.0,0.34
+transfer (way back),17,N15/Y2,-320.0,0.0,1.922

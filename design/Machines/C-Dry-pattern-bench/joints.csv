@@ -1,0 +1,44 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+C-Dry-pattern-bench-B001-1,032,001,B001,1,Sole plate,tool plate,screw,M4x10,10,counterbore,,2.8,2371,37.21,286.1,12.43,
+C-Dry-pattern-bench-34-B002,019,033,34,B002,web encoder,Reader standoff,screw,M3x10,2,countersunk,,1.2,990,0.13,10.0,29.69,
+C-Dry-pattern-bench-35-B002,020,033,35,B002,edge reader,Reader standoff,screw,M4x10,1,vendor flange,,2.8,2371,0.075,10.0,35.56,
+C-Dry-pattern-bench-E001,001,006,1,8,tool plate,table stem,screw,M4x20,6,counterbore,,2.8,988,44.977,324.9,2.74,
+C-Dry-pattern-bench-E002,006,007,8,9,table stem,vacuum platen,screw,M4x16,6,counterbore,,2.8,988,39.04,295.2,3.01,
+C-Dry-pattern-bench-E010,010,011,23,24,liner,strip,bond,,0,,,,,9.974,74.9,262.9,
+C-Dry-pattern-bench-E028,001,031,2,26,bridge upright-110,linear stage,screw,M4x10,2,counterbore,,2.8,1891,1.296,110.0,5.16,
+C-Dry-pattern-bench-E011,001,019,1,34,tool plate,web encoder,screw,M4x10,1,vendor flange,,2.8,2371,1.236,10.0,35.56,
+C-Dry-pattern-bench-L9-34,007,019,9,34,vacuum platen,web encoder,screw,M4x10,1,vendor flange,,2.8,2371,1.146,10.0,35.56,
+C-Dry-pattern-bench-E017,001,025,1,6,tool plate,clamp slide100,screw,M4x10,1,vendor flange,,2.8,2371,0.765,10.0,35.56,
+C-Dry-pattern-bench-E013,001,024,1,3,tool plate,clamp slide-110,screw,M4x10,1,vendor flange,,2.8,2371,0.765,10.0,35.56,
+C-Dry-pattern-bench-E029,001,031,5,26,bridge upright100,linear stage,screw,M4x10,2,counterbore,,2.8,1891,0.757,110.0,5.16,
+C-Dry-pattern-bench-E026,012,001,22,7,servo reducer,journal wall100,plain slide,,0,,,,,0.524,110.0,9,"joint of servo reducer, drawn in Units/"
+C-Dry-pattern-bench-E008,002,008,11,10,PET journal-100,PET,screw,M3x16,1,counterbore,,1.2,552,0.483,35.0,12.0,
+C-Dry-pattern-bench-E023,023,027,15,13,foil journal80,foil,screw,M3x16,1,counterbore,,1.2,1358,0.442,35.0,5.82,
+C-Dry-pattern-bench-E009,003,008,12,10,PET journal80,PET,screw,M3x16,1,counterbore,,1.2,552,0.409,35.0,12.0,
+C-Dry-pattern-bench-E022,022,027,14,13,foil journal-100,foil,screw,M3x16,1,counterbore,,1.2,1358,0.4,35.0,5.82,
+C-Dry-pattern-bench-E031,028,030,28,27,depth servo,X saddle,screw,M4x8,2,vendor flange,,2.8,2371,0.257,35.0,20.32,
+C-Dry-pattern-bench-E005,004,009,17,16,drive journal-100,drive,bond,,0,,,,,0.212,10.0,14.4,
+C-Dry-pattern-bench-E019,017,026,20,19,preload journal-100,preload,bond,,0,,,,,0.211,10.0,14.4,
+C-Dry-pattern-bench-E006,005,009,18,16,drive journal80,drive,plain slide,,0,,,,,0.194,10.0,9,"joint of drive journal80, drawn in Units/"
+C-Dry-pattern-bench-E020,018,026,21,19,preload journal80,preload,bond,,0,,,,,0.192,10.0,14.4,
+C-Dry-pattern-bench-E032,029,030,32,27,vision,X saddle,bond,,0,,,,,0.081,10.0,211.2,
+C-Dry-pattern-bench-E033,016,029,33,32,telecentric,vision,vendor coupling,,0,,,,,0.017,10.0,5.0,
+C-Dry-pattern-bench-L30-29,013,021,30,29,scribe-72,blade cartridge,clamp bar,,0,,,,,0.0,35.0,5,clampbar
+C-Dry-pattern-bench-L31-29,014,021,31,29,scribe-67,blade cartridge,clamp bar,,0,,,,,0.0,35.0,5,clampbar
+C-Dry-pattern-bench-L17-4,004,001,17,4,drive journal-100,journal wall-110,ball bearing,,0,,,,,2.0,35.0,5,61801-2Z
+C-Dry-pattern-bench-L18-7,005,001,18,7,drive journal80,journal wall100,plain slide,,0,,,,,2.0,35.0,9,"joint of drive journal80, drawn in Units/"
+C-Dry-pattern-bench-L20-4,017,001,20,4,preload journal-100,journal wall-110,ball bearing,,0,,,,,2.0,35.0,5,61801-2Z
+C-Dry-pattern-bench-L21-7,018,001,21,7,preload journal80,journal wall100,ball bearing,,0,,,,,2.0,35.0,5,61801-2Z
+C-Dry-pattern-bench-E007,010,008,23,10,liner,PET,workpiece,,0,,,,,2.665,38.3,99,"work held together, not a joint of the machine"
+C-Dry-pattern-bench-E014,024,015,3,25,clamp slide-110,datum beam,plain slide,,0,,,,,0.406,10.0,38.4,runs directly
+C-Dry-pattern-bench-E015,025,015,6,25,clamp slide100,datum beam,plain slide,,0,,,,,0.405,10.0,38.4,runs directly
+C-Dry-pattern-bench-E021,011,027,24,13,strip,foil,workpiece,,0,,,,,3.629,43.1,99,"work held together, not a joint of the machine"
+C-Dry-pattern-bench-E030,031,030,26,27,linear stage,X saddle,screw,M4x16,2,counterbore,,2.8,2371,1.312,110.0,6.47,
+C-Dry-pattern-bench-E034,028,021,28,29,depth servo,blade cartridge,screw,M4x16,1,counterbore,,2.8,1759,0.164,35.0,7.54,
+C-Dry-pattern-bench-E025,001,001,1,7,tool plate,journal wall100,one piece,,0,,,,,6.77,133.8,99,
+C-Dry-pattern-bench-E024,001,001,1,4,tool plate,journal wall-110,one piece,,0,,,,,5.497,127.5,99,
+C-Dry-pattern-bench-E027,001,001,1,2,tool plate,bridge upright-110,one piece,,0,,,,,2.723,113.6,99,
+C-Dry-pattern-bench-L1-5,001,001,1,5,tool plate,bridge upright100,one piece,,0,,,,,2.061,110.3,99,
+free-0,007,010,9,23,vacuum platen,liner,work rests here,,,,,,,,,,
+free-1,010,009,23,16,liner,drive,work rests here,,,,,,,,,,
+free-2,011,026,24,19,strip,preload,work rests here,,,,,,,,,,

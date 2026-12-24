@@ -1,0 +1,27 @@
+sequence,step,axis,start,target,seconds
+nominal,3,E-Distribution/Y1,0.0,-210.0,1.969
+nominal,4,E-Distribution/Z2,0.0,-60.0,0.833
+nominal,6,E-Distribution/Z2,-60.0,0.0,0.833
+nominal,7,E-Distribution/Y1,-210.0,0.0,1.969
+obsolete,3,E-Distribution/Y1,0.0,-210.0,1.969
+obsolete (way back),4,E-Distribution/Y1,-210.0,0.0,1.969
+bridge,3,E-Distribution/Y1,0.0,-210.0,1.969
+bridge,4,E-Distribution/Z2,0.0,-60.0,0.833
+bridge,6,E-Distribution/Z2,-60.0,0.0,0.833
+bridge,7,E-Distribution/Y1,-210.0,0.0,1.969
+open,3,E-Distribution/Y1,0.0,-210.0,1.969
+open,4,E-Distribution/Z2,0.0,-60.0,0.833
+open,6,E-Distribution/Z2,-60.0,0.0,0.833
+open,7,E-Distribution/Y1,-210.0,0.0,1.969
+loss,3,E-Distribution/Y1,0.0,-210.0,1.969
+loss,4,E-Distribution/Z2,0.0,-60.0,0.833
+loss (way back),5,E-Distribution/Y1,-210.0,0.0,1.969
+loss (way back),5,E-Distribution/Z2,-60.0,0.0,0.833
+duplicate,3,E-Distribution/Y1,0.0,-210.0,1.969
+duplicate,4,E-Distribution/Z2,0.0,-60.0,0.833
+duplicate,6,E-Distribution/Z2,-60.0,0.0,0.833
+duplicate,7,E-Distribution/Y1,-210.0,0.0,1.969
+reference,3,E-Distribution/Y1,0.0,-210.0,1.969
+reference,4,E-Distribution/Z2,0.0,-60.0,0.833
+reference,6,E-Distribution/Z2,-60.0,0.0,0.833
+reference,7,E-Distribution/Y1,-210.0,0.0,1.969

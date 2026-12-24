@@ -1,0 +1,27 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Base,1 2 3 5 6,MAKE,EN AW-6082-T651,184x338x246,2.7828,"clear anodise 10 um, mask bores",mechanical,193.5,29
+002,Journal controller,16,BUY,purchased,90x134x44,0.5306,none,computer,110.0,0
+003,Raised insert,17,MAKE,POM-C natural,174x160x6,0.2355,none,loose tool or test piece,10.0,6
+004,Shelf,18 20 22 19 21,MAKE,POM-C natural,144x150x108,0.5144,none,loose tool or test piece,35.0,23
+005,Serial unit,25,BUY,FR-4 assembly,126x132x16,0.5056,none,loose tool or test piece,10.0,9
+006,Stop -510,23,MAKE,POM-C natural,128x8x20,0.0289,none,loose tool or test piece,35.0,4
+007,Stop -368,24,MAKE,POM-C natural,128x8x20,0.0289,none,loose tool or test piece,35.0,4
+008,Captive pad -58 -496,26,MAKE,NBR 70 Shore A,12x16x8,0.0018,none,loose tool or test piece,10.0,0
+009,Captive pad -58 -391,27,MAKE,NBR 70 Shore A,12x16x8,0.0018,none,loose tool or test piece,10.0,0
+010,Captive pad 46 -496,28,MAKE,NBR 70 Shore A,12x16x8,0.0018,none,loose tool or test piece,10.0,0
+011,Captive pad 46 -391,29,MAKE,NBR 70 Shore A,12x16x8,0.0018,none,loose tool or test piece,10.0,0
+012,Rail bed,8,MAKE,EN AW-6082-T651,120x335x6,0.6512,"clear anodise 10 um, mask bores",mechanical,119.4,12
+013,Macro lens,13,BUY,optical unit,18x20x4,0.0036,none,mechanical,10.0,0
+014,Beam -80,4,MAKE,EN AW-6082-T651,20x335x20,0.3618,"clear anodise 10 um, mask bores",mechanical,121.1,9
+015,Beam 60,7,MAKE,EN AW-6082-T651,20x335x20,0.3618,"clear anodise 10 um, mask bores",mechanical,120.3,6
+016,Belt servo axis,9,BUY,purchased,52x325x22,0.3718,none,axis L-Dispatch-station/Y1,146.2,0
+017,Truck,10,MAKE,S275JR,48x60x8,0.1809,zinc phosphate and oil,mechanical,146.2,6
+018,Imager,12,BUY,purchased,22x28x24,0.0148,none,camera,10.0,0
+019,Strobe,14,BUY,purchased,22x8x28,0.0049,none,light,10.0,0
+020,Home switch,15,BUY,purchased,40x15x10,0.006,none,switch,10.0,2
+021,Arm,11,MAKE,EN AW-6082-T651,66x280x8,0.3992,"clear anodise 10 um, mask bores",mechanical,145.8,6
+022,Sole plate,B001,MAKE,EN AW-6082-T651,196x565x10,2.99,"clear anodise 10 um, mask bores",mechanical,193.5,23
+023,Land 17 Raised insert,B002,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,119.2,2
+024,Land 17 Raised insert,B003,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,118.9,2
+025,Land 17 Raised insert,B004,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,116.9,2
+026,Land 17 Raised insert,B005,MAKE,EN AW-6082-T651,48x48x116,0.7216,"clear anodise 10 um, mask bores",mechanical,116.5,2

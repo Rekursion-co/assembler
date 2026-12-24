@@ -1,0 +1,34 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N03-B001-1,028,001,B001,1,Sole plate,bed,screw,M5x12,12,counterbore,,5.5,3834,99.748,598.7,11.53,
+N03-E019,019,024,10,11,shoe-1,boom-1,screw,M5x20,4,counterbore,2x5,5.5,2749,168.826,869.1,13.81,
+N03-E020,029,024,20a,11,bridge body 1,boom-1,screw,M5x25,2,counterbore,,5.5,3834,53.963,369.8,3.11,
+N03-E014,001,019,8,9,post-1-30,beltGuide-1,screw,M5x16,2,vendor flange,,5.5,3834,40.821,304.1,3.78,
+N03-E015,001,019,7,9,post-1-245,beltGuide-1,screw,M4x10,2,vendor flange,,2.8,2371,33.881,269.4,2.64,
+N03-E021,029,022,20c,21,bridge body 3,brakedZ,screw,M4x10,2,vendor flange,,2.8,2371,20.343,126.7,5.61,
+N03-E001,001,002,1,2,bed,riser,screw,M4x20,8,counterbore,,2.8,988,16.888,184.4,6.43,
+N03-E016,001,020,16,17,post1-30,beltGuide1,screw,M4x10,2,vendor flange,,2.8,2371,11.11,155.5,4.57,
+N03-E023,021,025,18,19,shoe1,boom1,screw,M4x16,2,counterbore,,2.8,2371,9.984,74.9,9.49,
+N03-E022,029,025,20b,19,bridge body 2,boom1,screw,M4x20,2,counterbore,,2.8,2371,7.113,135.6,5.25,
+N03-E027,018,026,24,23,loadCell,secondSlide,screw,M4x16,2,counterbore,,2.8,1759,6.015,30.1,17.55,
+N03-E002,002,003,2,3,riser,cassette,screw,M4x16,12,countersunk,,2.8,988,5.221,126.1,14.1,
+N03-E003,003,004,3,32,cassette,remaining19,screw,M4x25,9,countersunk,,2.8,2371,3.659,118.3,27.05,
+N03-E028,017,018,25,24,platen,loadCell,screw,M4x8,2,counterbore,,2.8,1891,3.455,42.3,13.42,
+N03-E017,001,020,15,17,post1-245,beltGuide1,screw,M4x10,2,vendor flange,,2.8,2371,2.302,111.5,6.38,
+N03-E011,003,012,3,14,cassette,end1,screw,M3x30,2,countersunk,,1.2,552,0.076,35.0,13.71,
+N03-E010,003,011,3,13,cassette,stop11,screw,M3x30,1,countersunk,,1.2,552,0.047,35.0,6.86,
+N03-E024,029,023,20b,30,bridge body 2,stackProbe,screw,M3x10,2,vendor flange,,1.2,1358,0.043,10.0,40.74,
+N03-E008,003,009,3,6,cassette,end-1,screw,M3x30,2,countersunk,,1.2,552,0.031,35.0,13.71,
+N03-E005,003,006,3,31,cassette,airKnife,screw,M2x10,2,counterbore,,0.35,559,0.016,35.0,4.79,
+N03-E006,003,007,3,4,cassette,stop-1-1,screw,M3x30,1,countersunk,,1.2,552,0.015,35.0,6.86,
+N03-E009,003,010,3,12,cassette,stop1-1,screw,M3x30,1,countersunk,,1.2,552,0.014,35.0,6.86,
+N03-E007,003,008,3,5,cassette,stop-11,screw,M3x30,1,countersunk,,1.2,552,0.013,35.0,6.86,
+N03-E025,022,027,21,22,brakedZ,firstSlide,plain slide,,0,,,,,6.307,31.5,153.0,runs directly
+N03-E029,017,013,25,26,platen,cup-1-1,plain slide,,0,,,,,0.009,35.0,22.9,runs directly
+N03-E030,017,014,25,27,platen,cup-11,plain slide,,0,,,,,0.009,35.0,22.9,runs directly
+N03-E031,017,015,25,28,platen,cup1-1,plain slide,,0,,,,,0.009,35.0,22.9,runs directly
+N03-E032,017,016,25,29,platen,cup11,plain slide,,0,,,,,0.009,35.0,22.9,runs directly
+N03-E012,001,001,1,8,bed,post-1-30,one piece,,0,,,,,47.175,335.9,99,
+N03-L1-7,001,001,1,7,bed,post-1-245,one piece,,0,,,,,39.059,295.3,99,
+N03-E013,001,001,1,16,bed,post1-30,one piece,,0,,,,,18.813,194.1,99,
+N03-L1-15,001,001,1,15,bed,post1-245,one piece,,0,,,,,8.362,141.8,99,
+free-0,004,005,32,33,remaining19,sheet,work rests here,,,,,,,,,,

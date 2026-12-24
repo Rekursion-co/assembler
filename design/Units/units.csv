@@ -1,0 +1,99 @@
+name,machine,axis,item,material,size,volume_cm3,block_cm3,note,number
+units_E-Drive_R2_end_washer,E-Drive,E-Drive/R2,M017 servo,steel 2.5 mm,20.0x20.0x2.3,0.67,0.9,"Countersunk. Holds the pulley, the spacers and both inner rings together.",1
+units_E-Drive_R2_plate,E-Drive,E-Drive/R2,M017 servo,"EN AW-6082, plate 8 mm",99.0x74.0x8.0,39.59,58.6,"Carries tube and motor. The motor holes are slots, 4 mm long, to tension the belt.",1
+units_E-Drive_R2_tube,E-Drive,E-Drive/R2,M017 servo,"EN AW-6082, turned",36.0x36.0x56.0,41.65,72.6,"Bearing seats 21H7 x 5 at both ends, in one clamping.",1
+units_E-Drive_R2_sleeve_1,E-Drive,E-Drive/R2,M017 servo,"steel, turned",16.0x16.0x6.0,0.53,1.5,Spacer.,1
+units_E-Drive_R2_sleeve_2,E-Drive,E-Drive/R2,M017 servo,"steel, turned",16.0x16.0x46.0,4.03,11.8,"Spacer between the inner rings, 0.02 mm shorter than the land between the outer rings.",1
+units_E-Drive_R2_spindle,E-Drive,E-Drive/R2,M017 servo,"steel C45, turned and ground 12h6",15.0x15.0x99.0,11.13,22.3,"Shaft and spindle in one. M5 below, M3 above for the rotor under test.",1
+units_E-Winder_R7_end_washer,E-Winder,E-Winder/R7,Servo bearing pair,steel 2.5 mm,20.0x20.0x2.3,0.67,0.9,"Countersunk. Holds the pulley, the spacers and both inner rings together.",1
+units_E-Winder_R7_plate,E-Winder,E-Winder/R7,Servo bearing pair,"EN AW-6082, plate 8 mm",132.7x90.0x8.0,74.7,95.6,"Carries tube and motor. The motor holes are slots, 4 mm long, to tension the belt.",1
+units_E-Winder_R7_tube,E-Winder,E-Winder/R7,Servo bearing pair,"EN AW-6082, turned",36.0x36.0x21.8,15.54,28.3,"Bearing seats 21H7 x 5 at both ends, in one clamping.",1
+units_E-Winder_R7_sleeve_1,E-Winder,E-Winder/R7,Servo bearing pair,"steel, turned",16.0x16.0x6.1,0.53,1.6,Spacer.,1
+units_E-Winder_R7_sleeve_2,E-Winder,E-Winder/R7,Servo bearing pair,"steel, turned",16.0x16.0x11.8,1.03,3.0,"Spacer between the inner rings, 0.02 mm shorter than the land between the outer rings.",1
+units_E-Winder_R7_shaft,E-Winder,E-Winder/R7,Servo bearing pair,"steel C45, turned",24.0x24.0x43.1,5.9,24.8,Seats 12h6. Flange with three M3 threads for the key chuck.,1
+units_E-Winder_R9_block,E-Winder,E-Winder/R9,Capstan drive,EN AW-6082,40.0x52.0x15.0,26.35,31.2,Bearing seats 16H7. M3 grub screw from behind holds the pin of the pinch roll.,1
+units_E-Winder_R9_capstan,E-Winder,E-Winder/R9,Capstan drive,"steel, turned, 8h6",14.0x14.0x43.5,3.58,8.5,Shaft and core of the feed roll in one.,1
+units_E-Winder_R9_tyre,E-Winder,E-Winder/R9,Capstan drive,polyurethane tube 14x20,20.0x20.0x12.8,2.05,5.1,"Pressed on, then ground round on the running shaft.",1
+units_E-Winder_R9_pinch_pin,E-Winder,E-Winder/R9,Capstan drive,"steel, turned",10.0x10.0x29.0,1.57,2.9,"Lower part 10h7, upper part 6h6, 1 mm off centre. Slot for a screwdriver below.",1
+units_E-Winder_R9_pinch_roll,E-Winder,E-Winder/R9,Capstan drive,polyurethane tube 13x18,18.0x18.0x12.8,1.55,4.1,On two bearings 686.,1
+units_E-Winder_F11_plate,E-Winder,E-Winder/F11,Payoff brake,"EN AW-6082, plate 8 mm",110.0x110.0x8.0,91.45,96.8,"Bore 25H7 from below, 2.3 mm deep, for the centring of the gearhead. Its four holes are countersunk from above.",1
+units_E-Winder_F11_turntable,E-Winder,E-Winder/F11,Payoff brake,"EN AW-6082, turned",98.0x98.0x17.5,63.99,168.1,Bore 8H7 with a 3 mm keyway. M5 thread at 38 mm for the driving pin of the reel. Turn the centring for the bore of the reel when the reel is there.,1
+units_C-Dry-pattern-bench_R4_journal,C-Dry-pattern-bench,C-Dry-pattern-bench/R4,servo reducer,"steel C45, turned 12h6",42.5x14.5x14.5,4.91,8.9,Glued into the drive roll in place of the short journal. The collar sits outside the bearing in the wall.,1
+units_C-Dry-pattern-bench_R4_end_washer,C-Dry-pattern-bench,C-Dry-pattern-bench/R4,servo reducer,steel 2.5 mm,2.3x20.0x20.0,0.67,0.9,Countersunk.,1
+units_C-Dry-pattern-bench_R4_plate,C-Dry-pattern-bench,C-Dry-pattern-bench/R4,servo reducer,"EN AW-6082, plate 8 mm",8.0x70.0x84.0,34.53,47.0,"Carries the motor, holes as slots to tension the belt.",1
+units_A-Regrip-cradle_R7_hub,A-Regrip-cradle,A-Regrip-cradle/R7,Quarter stop rotary drive,"steel C45, turned",32.6x32.6x22.2,15.63,23.6,"Seat 30h6. Two M4 threads from below for the hook beam, three M3 threads above.",1
+units_A-Regrip-cradle_R7_cap,A-Regrip-cradle,A-Regrip-cradle/R7,Quarter stop rotary drive,steel 1.5 mm,32.8x32.8x1.4,1.15,1.5,Pulls both inner rings together.,1
+units_A-Regrip-cradle_R7_plate,A-Regrip-cradle,A-Regrip-cradle/R7,Quarter stop rotary drive,"EN AW-6082, plate 12 mm",44.4x98.9x12.0,31.94,52.7,Seat 37H7. Four M4 threads for the index arm.,1
+units_A-Regrip-cradle_R7_shim,A-Regrip-cradle,A-Regrip-cradle/R7,Quarter stop rotary drive,shim steel,36.9x36.9x0.9,0.15,1.2,"Between the outer rings, 0.03 mm thicker than the one between the inner rings.",1
+units_A-Regrip-cradle_R7_shim_inner,A-Regrip-cradle,A-Regrip-cradle/R7,Quarter stop rotary drive,shim steel,32.6x32.6x0.9,0.11,1.0,Between the inner rings.,1
+units_E-Metrology_R3_housing,E-Metrology,E-Metrology/R3,hollow servo,"EN AW-6082, one block",98.0x64.0x37.8,63.5,237.1,"Slot 43.2 mm wide for the motor, right through. Bearing seat 19H7 from below. The two M4 screws to the quill go in first, from inside. Bracket holes: 8 M3 through, carriage.",1
+units_E-Metrology_R3_tip,E-Metrology,E-Metrology/R3,hollow servo,"steel C45, turned",12.5x12.5x10.1,0.53,1.6,"Seat 10h6 for the bearing, bore 5H7 for the shaft of the motor, glued with bearing adhesive. The rubber ring sits on it.",1
+units_E-Rotary_R3_housing,E-Rotary,E-Rotary/R3,encoder servo,"EN AW-6082, one block",58.0x54.0x37.8,51.29,118.4,"Slot 43.2 mm wide for the motor, right through. Bearing seat 19H7 from below. The two M4 screws to the quill go in first, from inside. Bracket holes: 2 M5 thread, J121.",1
+units_E-Rotary_R3_shoe,E-Rotary,E-Rotary/R3,encoder servo,"steel C45, turned",42.0x42.0x8.1,4.04,14.3,"Seat 10h6, bore 5H7 for the shaft of the motor, glued.",1
+units_E-Rotary_R3_pad,E-Rotary,E-Rotary/R3,encoder servo,"rubber, NBR 2 mm",42.0x42.0x2.0,2.77,3.5,"Glued on, then ground flat.",1
+units_E-Rotary_R3_angle_left,E-Rotary,E-Rotary/R3,encoder servo,"steel, milled from flat bar 30x40",29.0x25.7x38.0,6.32,28.3,"First screw it to its carriage from the inner side (M3x6, heads flush), then both to the housing. The rails are screwed to their brackets last.",1
+units_E-Rotary_R3_angle_right,E-Rotary,E-Rotary/R3,encoder servo,"steel, milled from flat bar 30x40",29.0x25.7x38.0,6.32,28.3,"First screw it to its carriage from the inner side (M3x6, heads flush), then both to the housing. The rails are screwed to their brackets last.",1
+units_A-Service-holder_R7_jaw-1_body,A-Service-holder,A-Service-holder/R7,nutrunner-1,EN AW-6082,14.0x15.8x51.0,6.05,11.3,Stands on the jaw. Its flat back slides on the housing of the jaw drive with 0.1 mm of play and takes the turning force. Grease that face.,1
+units_A-Service-holder_R7_jaw-1_spindle,A-Service-holder,A-Service-holder/R7,nutrunner-1,"steel, 6h6",8.0x8.0x80.0,2.36,5.1,"Socket below for the 4 mm bit, held by one drop of adhesive and a flat.",1
+units_A-Service-holder_R7_jaw-1_hanger,A-Service-holder,A-Service-holder/R7,nutrunner-1,"steel S235, 6 and 4 mm sheet, welded",91.0x98.5x41.0,47.84,367.5,"Stands on the receiver and carries both motors. Two bores 25H7 for the centring of the gearheads, their holes are countersunk from below.",1
+units_A-Service-holder_R7_jaw1_body,A-Service-holder,A-Service-holder/R7,nutrunner1,EN AW-6082,14.0x15.8x51.0,6.05,11.3,Stands on the jaw. Its flat back slides on the housing of the jaw drive with 0.1 mm of play and takes the turning force. Grease that face.,1
+units_A-Service-holder_R7_jaw1_spindle,A-Service-holder,A-Service-holder/R7,nutrunner1,"steel, 6h6",8.0x8.0x80.0,2.36,5.1,"Socket below for the 4 mm bit, held by one drop of adhesive and a flat.",1
+units_H-Assembly-jig_R7_-25_body,H-Assembly-jig,H-Assembly-jig/R7,feed spindle-25,EN AW-6082,17.6x18.0x42.0,9.49,13.3,"Bore 12H7 from below, 20.5 deep: both bearings with a spacer ring between.",1
+units_H-Assembly-jig_R7_-25_spacer,H-Assembly-jig,H-Assembly-jig/R7,feed spindle-25,aluminium tube,11.9x11.9x13.1,0.3,1.9,Between the outer rings.,1
+units_H-Assembly-jig_R7_-25_sleeve,H-Assembly-jig,H-Assembly-jig/R7,feed spindle-25,"steel, turned",9.6x9.6x13.1,0.29,1.2,Between the inner rings.,1
+units_H-Assembly-jig_R7_-25_spindle,H-Assembly-jig,H-Assembly-jig/R7,feed spindle-25,"steel, 8h6",9.6x9.6x89.3,4.15,8.2,"M4 thread above. Bore 2.6 below, 20 deep, for a 2.5 mm hexagon key cut to 23 mm, glued in with retaining compound: it stands out 3 mm.",1
+units_H-Assembly-jig_R7_-25_sleeve_2,H-Assembly-jig,H-Assembly-jig/R7,feed spindle-25,steel tube 9x8,9.0x9.0x39.9,0.52,3.2,Between bearing and pulley.,1
+units_H-Assembly-jig_R7_-25_end_washer,H-Assembly-jig,H-Assembly-jig/R7,feed spindle-25,steel 1.5 mm,14.0x14.0x1.6,0.22,0.3,Countersunk.,1
+units_H-Assembly-jig_R7_-25_plate,H-Assembly-jig,H-Assembly-jig/R7,feed spindle-25,"EN AW-6082, plate 8 mm",165.5x61.5x8.0,61.9,81.4,"Carries both motors, holes as slots to tension the belts.",1
+units_H-Assembly-jig_R7_25_body,H-Assembly-jig,H-Assembly-jig/R7,feed spindle25,EN AW-6082,17.6x18.0x42.0,9.49,13.3,"Bore 12H7 from below, 20.5 deep: both bearings with a spacer ring between.",1
+units_H-Assembly-jig_R7_25_spacer,H-Assembly-jig,H-Assembly-jig/R7,feed spindle25,aluminium tube,11.9x11.9x13.1,0.3,1.9,Between the outer rings.,1
+units_H-Assembly-jig_R7_25_sleeve,H-Assembly-jig,H-Assembly-jig/R7,feed spindle25,"steel, turned",9.6x9.6x13.1,0.29,1.2,Between the inner rings.,1
+units_H-Assembly-jig_R7_25_spindle,H-Assembly-jig,H-Assembly-jig/R7,feed spindle25,"steel, 8h6",9.6x9.6x89.3,4.15,8.2,"M4 thread above. Bore 2.6 below, 20 deep, for a 2.5 mm hexagon key cut to 23 mm, glued in with retaining compound: it stands out 3 mm.",1
+units_H-Assembly-jig_R7_25_sleeve_2,H-Assembly-jig,H-Assembly-jig/R7,feed spindle25,steel tube 9x8,9.0x9.0x39.9,0.52,3.2,Between bearing and pulley.,1
+units_H-Assembly-jig_R7_25_end_washer,H-Assembly-jig,H-Assembly-jig/R7,feed spindle25,steel 1.5 mm,14.0x14.0x1.6,0.22,0.3,Countersunk.,1
+units_H-Form-press_R4_hub,H-Form-press,H-Form-press/R4,Brake servo,steel C45,30.0x12.3x30.0,6.65,11.1,"Bore 14H7 with 5 mm keyway. Welded to the cheek, fillet 3 mm where the cheek lies behind it.",1
+units_H-Form-press_R4_plate,H-Form-press,H-Form-press/R4,Brake servo,"steel S235, 8 mm",60.0x8.0x105.0,37.48,50.4,In front of the stand. Mark the four holes of the gearhead from the gearhead that was delivered.,1
+units_H-Mill-drill_R5_sleeve_1,H-Mill-drill,H-Mill-drill/R5,Spring draw spindle,"steel, turned",13.0x13.0x19.0,1.02,3.2,Between the inner rings.,1
+units_H-Mill-drill_R5_sleeve_2,H-Mill-drill,H-Mill-drill/R5,Spring draw spindle,"steel, turned",13.0x13.0x3.5,0.19,0.6,Between bearing and pulley.,1
+units_H-Mill-drill_R5_plate,H-Mill-drill,H-Mill-drill/R5,Spring draw spindle,"EN AW-6082, plate 8 mm",101.2x82.7x8.0,27.82,66.9,Holes as slots to tension the belt.,1
+units_H-Mill-drill_R5_lug,H-Mill-drill,H-Mill-drill/R5,Spring draw spindle,EN AW-6082,40.0x12.0x50.0,23.22,24.0,Ties the motor plate to the ram.,1
+units_H-Stock-saw_R6_housing,H-Stock-saw,H-Stock-saw/R6,Head,"EN AW-6082, one block",92.0x66.0x62.0,181.12,376.5,"Step of 0.8 mm at the lower front edge, clear of the index drive. Bearing seats 35H7. The floor carries the carriage of the lift, its holes stay as drawn for the head. Bracket holes: 2 M5 through, J500.",1
+units_H-Stock-saw_R6_arbor,H-Stock-saw,H-Stock-saw/R6,Head,"steel C45, turned and ground",120.5x44.0x44.0,37.76,233.3,"Seats 17h6 and 15h6, nose 20h6 for the bore of the blade. M6 thread behind, M8 thread in front. Turn the flange for the blade in the same clamping as the seats.",1
+units_H-Stock-saw_R6_flange,H-Stock-saw,H-Stock-saw/R6,Head,"steel C45, turned",6.0x44.0x44.0,8.24,11.6,"Presses the blade with a ring 30 to 44 mm. Countersunk M8 screw, the pull of 10 kN holds five times the cutting torque.",1
+units_H-Stock-saw_R6_sleeve,H-Stock-saw,H-Stock-saw/R6,Head,"steel, turned",22.0x21.0x21.0,2.61,9.7,Between the inner rings.,1
+units_H-Stock-saw_R6_sleeve_2,H-Stock-saw,H-Stock-saw/R6,Head,"steel, turned",5.2x20.0x20.0,0.68,2.1,Between pulley and bearing.,1
+units_H-Stock-saw_R6_end_washer,H-Stock-saw,H-Stock-saw/R6,Head,steel 3 mm,2.8x22.0x22.0,0.98,1.4,Countersunk.,1
+units_H-Stock-saw_R6_plate,H-Stock-saw,H-Stock-saw/R6,Head,"steel S235, 8 mm",8.0x127.0x62.0,46.63,63.0,"Carries gearhead and motor. Mark the four holes of the gearhead from the gearhead that was delivered, 4 mm long slots along the belt.",1
+units_H-Turning_R5_housing,H-Turning,H-Turning/R5,Servo spindle,"EN AW-6082, one block",96.0x96.0x74.8,497.86,689.4,"Bearing seats 55H7 in one clamping. Four M6 threads above, 18 deep.",1
+units_H-Turning_R5_spindle,H-Turning,H-Turning/R5,Servo spindle,"steel C45, turned and ground",74.0x74.0x96.8,107.75,530.1,"Seats 30h6. Two M5 threads for the chuck, M8 thread above. Runs true within 0.01 mm at the flange.",1
+units_H-Turning_R5_sleeve,H-Turning,H-Turning/R5,Servo spindle,"steel, turned",37.0x37.0x35.6,13.08,48.7,Between the inner rings.,1
+units_H-Turning_R5_sleeve_2,H-Turning,H-Turning/R5,Servo spindle,"steel, turned",37.0x37.0x11.0,4.04,15.1,Between bearing and pulley.,1
+units_H-Turning_R5_end_washer,H-Turning,H-Turning/R5,Servo spindle,steel 2.5 mm,44.0x44.0x2.4,3.52,4.6,Countersunk.,1
+units_H-Turning_R5_plate,H-Turning,H-Turning/R5,Servo spindle,"steel S235, 8 mm",174.1x134.7x8.0,112.58,187.5,"Closes the upper bearing seat and carries the motor, holes as slots to tension the belt.",1
+units_N06_R4_jaw-1_block,N06,N06/R4,Braked rotary-1,"EN AW-6082, plate 15 mm milled to 13.5",13.5x44.0x128.5,67.62,76.3,"Bearing seat 24H7 for two bearings. Two M4 threads for the closing slide, 9 deep, two shim washers of 1 mm between them. Groove 7.6 wide and 1 deep in the bottom for the rail MGN7, with one thread M2, 5 deep. The motor stands on four spacers: put a shim under them to tension the belt, or turn the block of the motor by hand and tighten.",1
+units_N06_R4_jaw-1_spacer,N06,N06/R4,Braked rotary-1,"steel, turned",2.5x23.9x23.9,0.26,1.4,Between the outer rings.,1
+units_N06_R4_jaw-1_sleeve,N06,N06/R4,Braked rotary-1,"steel, turned",2.5x18.0x18.0,0.19,0.8,Between the inner rings.,1
+units_N06_R4_jaw-1_sleeve_2,N06,N06/R4,Braked rotary-1,shim steel,0.6x18.0x18.0,0.05,0.2,,1
+units_N06_R4_jaw-1_shaft,N06,N06/R4,Braked rotary-1,"steel C45, turned 15h6",26.0x34.0x34.0,5.71,30.1,"Flange for the cheek, M6 thread behind.",1
+units_N06_R4_jaw-1_end_washer,N06,N06/R4,Braked rotary-1,steel 1.5 mm,1.5x19.0x19.0,0.38,0.5,"Countersunk, low head.",1
+units_N06_R4_jaw1_block,N06,N06/R4,Braked rotary1,"EN AW-6082, plate 15 mm milled to 13.5",13.5x128.5x42.0,58.38,72.8,"Bearing seat 24H7 for two bearings. Two M4 threads for the closing slide, 9 deep, two shim washers of 1 mm between them. Groove 7.6 wide and 1 deep in the bottom for the rail MGN7, with one thread M2, 5 deep. Holes of the motor as slots.",1
+units_N06_R4_jaw1_spacer,N06,N06/R4,Braked rotary1,"steel, turned",2.5x23.9x23.9,0.26,1.4,Between the outer rings.,1
+units_N06_R4_jaw1_sleeve,N06,N06/R4,Braked rotary1,"steel, turned",2.5x18.0x18.0,0.19,0.8,Between the inner rings.,1
+units_N06_R4_jaw1_sleeve_2,N06,N06/R4,Braked rotary1,shim steel,0.6x18.0x18.0,0.05,0.2,,1
+units_N06_R4_jaw1_shaft,N06,N06/R4,Braked rotary1,"steel C45, turned 15h6",26.0x34.0x34.0,5.71,30.1,"Flange for the cheek, M6 thread behind.",1
+units_N06_R4_jaw1_end_washer,N06,N06/R4,Braked rotary1,steel 1.5 mm,1.5x19.0x19.0,0.38,0.5,"Countersunk, low head.",1
+units_N07_R11_mandrel_hub,N07,N07/R11,payoff cartridge,"steel C45, turned",70.0x114.0x70.0,53.47,558.6,"Bore 14H7 with keyway 5 mm, 34 deep. Turn the 20 mm mandrel to the bore of the reel that is delivered. M8 thread in the end, hole for a driving pin at 25 mm.",1
+units_N08_R5_bracket,N08,N08/R5,theta drive,"steel sheet 1.8 mm, bent and closed by a weld",21.0x24.0x40.5,4.35,20.4,Frame for the motor.,1
+units_N08_R5_elbow,N08,N08/R5,theta drive,"PETG, printed",19.0x10.0x5.8,0.95,1.1,"Pushed on the rear end of the hollow shaft with an O-ring 5x1, the hose leaves sideways.",1
+units_N11_R4_nose,N11,N11/R4,torque spindle,"steel S235, 20x20",20.0x20.0x44.8,11.8,17.9,"Bearing seats 16H7. Four M3 threads above, screwed on through the pocket of the slide. Bracket holes: 2 M4 thread, J383.",1
+units_N11_R4_spindle,N11,N11/R4,torque spindle,"steel, 8h6",9.6x9.6x81.8,3.93,7.5,"M4 thread above. Bore 2.6 below, 20 deep, for the hexagon key.",1
+units_N11_R4_hexagon,N11,N11/R4,torque spindle,hexagon key 2.5 mm,2.9x2.5x26.9,0.15,0.2,"Straight end of a key, ground flat to 27 mm, glued in with retaining compound.",1
+units_N11_R4_sleeve_1,N11,N11/R4,torque spindle,steel tube,9.4x9.4x24.0,0.45,2.1,Between the inner rings.,1
+units_N11_R4_sleeve_2,N11,N11/R4,torque spindle,"steel, turned",11.0x11.0x25.0,1.11,3.0,Between bearing and pulley.,1
+units_N11_R4_end_washer,N11,N11/R4,torque spindle,steel 1.5 mm,12.0x12.0x1.6,0.16,0.2,Countersunk.,1
+units_N11_R4_angle,N11,N11/R4,torque spindle,"steel S235, 8 mm, welded",60.7x50.4x33.5,18.57,102.5,"Carries the gearhead in front of the slide. Bore 25H7 for its centring, its four holes are countersunk from below. Countersink the four M4 holes behind: the motor passes 2 mm in front of them.",1
+units_N19_outerkey_key,N19,N19/R6,outer brake servo,"steel C45, turned",40.0x14.0x14.0,2.51,7.8,"Bore 8H7, M3 grub screw in front of the plate. File the key at the end as drawn.",1
+units_N19_innerkey_key,N19,N19/R7,inner brake servo,"steel C45, turned",40.0x14.0x14.0,2.51,7.8,"Bore 8H7, M3 grub screw in front of the plate. File the key at the end as drawn.",1
+units_N19_camkey_key,N19,N19/R5,cam brake servo,"steel C45, turned 5h6",43.2x8.0x8.0,0.8,2.8,M3 thread behind. File the key at the end as drawn.,1
+units_N19_camkey_bush,N19,N19/R5,cam brake servo,bronze bush 5x8x12,12.1x8.0x8.0,0.37,0.8,Pressed into the plate.,1
+units_N19_camkey_washer,N19,N19/R5,cam brake servo,steel 1.2 mm,1.2x9.0x9.0,0.07,0.1,"Countersunk, sunk into the back of the plate.",1

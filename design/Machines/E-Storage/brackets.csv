@@ -1,0 +1,26 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on the bench,Yoke,Z carriage,,,,,see Units/E-Storage_yoke
+2,screw on the bench,Latching magnet-1,Yoke,,,,,see Units/E-Storage_yoke; in its holder H071
+3,screw on the bench,Latching magnet1,Yoke,,,,,see Units/E-Storage_yoke; in its holder H072
+4,glue on the bench,Telemetry imager,Yoke,,,,,in its holder H074
+5,screw on,J128,carriage of Braked screw Z,4 x M3x12,1.0,from the back (towards -y),"(1107.5, 2227.0, 735.0) (1122.5, 2227.0, 735.0) (1107.5, 2227.0, 745.0) (1122.5, 2227.0, 745.0)",threads of the bought part
+6,screws of the machine parts,Bed,Pedestal 5 Stop-1,,,,,see joints.csv and screws.csv
+7,screws of the machine parts,Bed,Pedestal 8 Stop1,,,,,see joints.csv and screws.csv
+8,screw on,J125,carriage of Servo Y,"2 x M5x20, 2 x M5x16 with washers 1 mm",4.8,from above,"(1210.0, 2337.5, 832.5) (1240.0, 2337.5, 832.5) (1210.0, 2367.5, 832.5) (1240.0, 2367.5, 832.5)",threads of the bought part
+9,screw on,J125,Reach,4 x M4x12,2.4,from the right (towards -x),"(1195.0, 2332.5, 860.0) (1195.0, 2372.5, 870.0) (1195.0, 2332.5, 870.0) (1195.0, 2372.5, 860.0)",
+10,screw on,unit of Servo Y,J126,2 x M5x10,4.8,from above,"(1210.0, 2152.5, 788.0) (1240.0, 2152.5, 788.0)",threads of the bought part
+11,screw on,J126,Tower-1,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(1190.0, 2134.5, 774.5) (1190.0, 2152.5, 754.5) (1190.0, 2134.5, 754.5)",
+12,screw on,unit of Servo Y,J127,2 x M5x10,4.8,from above,"(1210.0, 2352.5, 788.0) (1240.0, 2352.5, 788.0)",threads of the bought part
+13,screw on,J128,Z carriage,2 x M4x12,2.4,from the right (towards -x),"(1105.0, 2239.0, 760.0) (1105.0, 2251.0, 760.0)",
+14,screw on,Z carriage,nut of Braked screw Z,2 x M3x12,1.0,from the front (towards +y),"(1098.4, 2255.0, 739.9) (1101.4, 2255.0, 749.9)",
+15,screw on,J129,rail of Braked screw Z,2 x M3x10,1.0,from the right (towards -x),"(1125.0, 2211.9, 747.35) (1125.0, 2213.9, 755.35)",
+16,screw on,J129,Reach,3 x M4x12,2.4,from below,"(1109.0, 2231.0, 856.0) (1139.0, 2204.0, 856.0) (1139.0, 2231.0, 856.0)",
+17,screw on,J130,fixed block of Braked screw Z,2 x M5x20,4.8,from the front (towards +y),"(1100.5, 2255.0, 646.5) (1121.5, 2255.0, 646.5)",
+18,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Sole plate,Land 22 Carrier,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Pedestal 5 Stop-1,Stop-1,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Pedestal 8 Stop1,Stop1,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Bed,Nest riser,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Bed,Slide pedestal,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Moving rail,Rail cleat,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Port barrier,Rail cleat,,,,,see joints.csv and screws.csv

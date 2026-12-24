@@ -1,0 +1,1111 @@
+{
+ "key": "C-Offline-controls",
+ "parts": [
+  [
+   "Deck",
+   "box",
+   -190,
+   -270,
+   0,
+   380,
+   520,
+   8,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post0_-246",
+   "box",
+   -98,
+   -246,
+   8,
+   24,
+   40,
+   292,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post0_186",
+   "box",
+   -98,
+   186,
+   8,
+   24,
+   40,
+   292,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Brake belt axis0",
+   "box",
+   -98,
+   -246,
+   300,
+   24,
+   472,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Runner0",
+   "box",
+   -98,
+   105,
+   330,
+   24,
+   80,
+   12,
+   "steel",
+   "beam"
+  ],
+  [
+   "Web0",
+   "box",
+   -98,
+   -75,
+   350,
+   18,
+   260,
+   30,
+   "aluminium",
+   "beam"
+  ],
+  [
+   "Controller0",
+   "box",
+   -156.8,
+   -60,
+   8,
+   45,
+   160,
+   4,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Flash0",
+   "box",
+   -156.8,
+   0,
+   12,
+   30,
+   45,
+   6,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Post1_-246",
+   "box",
+   74,
+   -246,
+   8,
+   24,
+   40,
+   292,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Post1_186",
+   "box",
+   74,
+   186,
+   8,
+   24,
+   40,
+   292,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Brake belt axis1",
+   "box",
+   74,
+   -246,
+   300,
+   24,
+   472,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Runner1",
+   "box",
+   74,
+   105,
+   330,
+   24,
+   80,
+   12,
+   "steel",
+   "beam"
+  ],
+  [
+   "Web1",
+   "box",
+   74,
+   -75,
+   350,
+   18,
+   260,
+   30,
+   "aluminium",
+   "beam"
+  ],
+  [
+   "Controller1",
+   "box",
+   118.4,
+   -60,
+   8,
+   45,
+   160,
+   4,
+   "pcb",
+   "fixed"
+  ],
+  [
+   "Flash1",
+   "box",
+   118.4,
+   0,
+   12,
+   30,
+   45,
+   6,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Cross slide",
+   "box",
+   -98,
+   105,
+   342,
+   196,
+   80,
+   8,
+   "aluminium",
+   "beam"
+  ],
+  [
+   "Nose",
+   "box",
+   -98,
+   -75,
+   340,
+   196,
+   50,
+   10,
+   "aluminium",
+   "beam"
+  ],
+  [
+   "Braked vertical guide",
+   "box",
+   -25,
+   -75,
+   190,
+   50,
+   40,
+   150,
+   "bought",
+   "beam"
+  ],
+  [
+   "Z truck",
+   "box",
+   -25,
+   -95,
+   190,
+   50,
+   20,
+   30,
+   "steel",
+   "head"
+  ],
+  [
+   "Offset",
+   "box",
+   -25,
+   -135,
+   190,
+   50,
+   40,
+   20,
+   "aluminium",
+   "head"
+  ],
+  [
+   "Switch magnet",
+   "box",
+   -25,
+   -135,
+   156,
+   50,
+   40,
+   34,
+   "bought",
+   "head"
+  ],
+  [
+   "Flux probe",
+   "box",
+   25,
+   -130,
+   157,
+   8,
+   12,
+   16,
+   "bought",
+   "head"
+  ],
+  [
+   "Reader",
+   "box",
+   -45,
+   -130,
+   158,
+   20,
+   25,
+   20,
+   "pcb",
+   "head"
+  ],
+  [
+   "Pedestal",
+   "box",
+   -40,
+   -150,
+   8,
+   80,
+   70,
+   100,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Spring connector",
+   "box",
+   -40,
+   -150,
+   108,
+   80,
+   70,
+   8,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Key-49",
+   "box",
+   -49,
+   -135,
+   108,
+   8,
+   40,
+   20,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Key41",
+   "box",
+   41,
+   -135,
+   108,
+   8,
+   40,
+   20,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Seat detector",
+   "box",
+   -15,
+   -84,
+   108,
+   30,
+   12,
+   15,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Card case",
+   "box",
+   -40,
+   -145,
+   116,
+   80,
+   60,
+   36,
+   "acetal",
+   "card"
+  ],
+  [
+   "Keeper",
+   "box",
+   -35,
+   -140,
+   152,
+   70,
+   50,
+   4,
+   "steel",
+   "card"
+  ],
+  [
+   "Home encoder",
+   "box",
+   101,
+   20,
+   300,
+   10,
+   16,
+   20,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Bracket",
+   "box",
+   98,
+   20,
+   300,
+   3,
+   16,
+   20,
+   "aluminium",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "N02 empty F240 seated, reserve dock and Q",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Write pickup intent, prove flux",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      0,
+      100
+     ]
+    }
+   },
+   {
+    "event": "Translate",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      -320,
+      0
+     ],
+     "head": [
+      0,
+      -320,
+      100
+     ],
+     "card": [
+      0,
+      -320,
+      100
+     ]
+    }
+   },
+   {
+    "event": "Seat and lock",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      -320,
+      0
+     ],
+     "head": [
+      0,
+      -320,
+      0
+     ],
+     "card": [
+      0,
+      -320,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Demagnetise and verify clear",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      -320,
+      0
+     ],
+     "head": [
+      0,
+      -320,
+      100
+     ],
+     "card": [
+      0,
+      -320,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Park",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      -320,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reconcile F240 for N02",
+    "state": "PASS",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      -320,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "parent",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "supply",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "pickup": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "pickup",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "Q": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Q",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "stale": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "stale",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "power": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Magnet proven, intent durable",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      0,
+      100
+     ]
+    }
+   },
+   {
+    "event": "power",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      0,
+      100
+     ]
+    }
+   }
+  ],
+  "seat": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Magnet proven, intent durable",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      0,
+      100
+     ]
+    }
+   },
+   {
+    "event": "Traverse",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      -320,
+      0
+     ],
+     "head": [
+      0,
+      -320,
+      100
+     ],
+     "card": [
+      0,
+      -320,
+      100
+     ]
+    }
+   },
+   {
+    "event": "Contradiction",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      -320,
+      0
+     ],
+     "head": [
+      0,
+      -320,
+      0
+     ],
+     "card": [
+      0,
+      -320,
+      0
+     ]
+    }
+   },
+   {
+    "event": "seat",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      -320,
+      0
+     ],
+     "head": [
+      0,
+      -320,
+      0
+     ],
+     "card": [
+      0,
+      -320,
+      0
+     ]
+    }
+   }
+  ],
+  "timeout": [
+   {
+    "event": "Cold boot and compare maps",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Magnet proven, intent durable",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "card": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Lift",
+    "state": "RUN",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      0,
+      100
+     ]
+    }
+   },
+   {
+    "event": "timeout",
+    "state": "HOLD",
+    "move": {
+     "beam": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      100
+     ],
+     "card": [
+      0,
+      0,
+      100
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   5425,
+   490,
+   2020,
+   180
+  ]
+ ],
+ "extra": []
+}

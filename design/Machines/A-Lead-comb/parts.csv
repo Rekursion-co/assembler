@@ -1,0 +1,46 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,foot,1,MAKE,EN AW-6082-T651,420x340x10,3.8556,"clear anodise 10 um, mask bores",mechanical,553.4,20
+002,harness insert,7 15 35,MAKE,G10/FR-4 glass laminate,270x100x6,0.1002,none,mechanical,35.0,10
+003,-1 source land,14,MAKE,CW004A half hard,10x6x2,0.0011,none,mechanical,10.0,1
+004,1 source land,34,MAKE,CW004A half hard,10x6x2,0.0011,none,mechanical,10.0,1
+005,receiver card,8,BUY,FR-4 assembly,270x44x6,0.1354,none,mechanical,10.0,4
+006,-1 terminal,13,MAKE,CW004A half hard,12x4x2,0.0009,none,loose tool or test piece,0,0
+007,1 terminal,33,MAKE,CW004A half hard,12x4x2,0.0009,none,loose tool or test piece,0,0
+008,-1 pad,16,MAKE,CW004A half hard,12x4x1,0.0004,none,mechanical,10.0,0
+009,1 pad,36,MAKE,CW004A half hard,12x4x1,0.0004,none,mechanical,10.0,0
+010,wire,9,MAKE,CW004A half hard,240x2x2,0.0068,none,loose tool or test piece,0,0
+011,-1 plunger,21 17 18 19 20,BUY,spring plunger,6x3.6x18,0.0004,none,mechanical,35.0,0
+012,1 plunger,41 37 38 39 40,BUY,spring plunger,6x3.6x18,0.0004,none,mechanical,35.0,0
+013,"(-1, -1) source peg",22,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+014,"(-1, 1) source peg",26,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+015,"(1, -1) source peg",42,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+016,"(1, 1) source peg",46,MAKE,"C45 ground, h6",4x4x8,0.0001,zinc phosphate and oil,mechanical,35.0,0
+017,"(-1, -1) keyed cheek",24,MAKE,G10/FR-4 glass laminate,12x4x6,0.0005,none,mechanical,10.0,0
+018,"(-1, -1) relief clip",25,MAKE,G10/FR-4 glass laminate,10x2x6,0.0002,none,mechanical,10.0,0
+019,"(-1, 1) keyed cheek",28,MAKE,G10/FR-4 glass laminate,12x4x6,0.0005,none,mechanical,10.0,0
+020,"(-1, 1) relief clip",29,MAKE,G10/FR-4 glass laminate,10x2x6,0.0002,none,mechanical,10.0,0
+021,"(1, -1) relief clip",45,MAKE,G10/FR-4 glass laminate,10x2x6,0.0002,none,mechanical,10.0,0
+022,"(1, 1) relief clip",49,MAKE,G10/FR-4 glass laminate,10x2x6,0.0002,none,mechanical,10.0,0
+023,"(1, -1) keyed cheek",44,MAKE,G10/FR-4 glass laminate,12x4x7,0.0006,none,mechanical,10.0,0
+024,"(1, 1) keyed cheek",48,MAKE,G10/FR-4 glass laminate,12x4x7,0.0006,none,mechanical,10.0,0
+025,Electric gripper L,23 27 A1,BUY,electric gripper,35x32x113,0.2697,none,axis A-Lead-comb/Y2,35.0,0
+026,Electric gripper R,43 47 A2,BUY,electric gripper,35x32x113,0.2697,none,axis A-Lead-comb/Y2,35.0,0
+027,inspection line camera,6,BUY,optical unit,28x18x12,0.0151,none,camera,10.0,0
+028,-1 runner,11,MAKE,S275JR,30x270x27,1.7168,zinc phosphate and oil,mechanical,133.3,16
+029,1 runner,31,MAKE,S275JR,30x270x27,1.7168,zinc phosphate and oil,mechanical,133.5,16
+030,-1 ear,12,MAKE,EN AW-6082-T651,3x32x41,0.0106,"clear anodise 10 um, mask bores",mechanical,35.0,4
+031,1 ear,32,MAKE,EN AW-6082-T651,3x32x41,0.0106,"clear anodise 10 um, mask bores",mechanical,35.0,4
+032,-1 Y drive,10,BUY,purchased,30x330x33,0.3267,none,axis A-Lead-comb/Y1,352.8,0
+033,1 Y drive,30,BUY,purchased,30x330x33,0.3267,none,axis A-Lead-comb/Y1,355.9,0
+034,bridge,4,MAKE,EN AW-6082-T651,380x20x34,0.6977,"clear anodise 10 um, mask bores",mechanical,441.0,12
+035,braked Z servo,3 2,BUY,purchased,80x95x390,2.22,none,axis A-Lead-comb/Z3,553.4,0
+036,Sole plate,B001,MAKE,EN AW-6082-T651,432x574x10,6.6951,"clear anodise 10 um, mask bores",mechanical,299.9,32
+037,Land 7 harness insert,B002,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,10.0,2
+038,Land 7 harness insert,B003,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,10.0,6
+039,Land 7 harness insert,B004,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,10.0,2
+040,Land 7 harness insert,B005,MAKE,EN AW-6082-T651,48x34x110,0.4847,"clear anodise 10 um, mask bores",mechanical,10.0,6
+041,Land 8 receiver card,B006,MAKE,EN AW-6082-T651,48x44x110,0.6273,"clear anodise 10 um, mask bores",mechanical,110.0,6
+042,Land 8 receiver card,B007,MAKE,EN AW-6082-T651,48x44x110,0.6273,"clear anodise 10 um, mask bores",mechanical,110.0,6
+043,comb backplate web 3,50 51L 52L 53 51R 52R 54,MAKE,EN AW-6082-T651,284x32x14,0.3213,"clear anodise 10 um, mask bores",mechanical,35.0,12
+S01,Spacer A-Lead-comb-E012,,MAKE,aluminium,10x14x4.5,0,none,spacer,,match drill
+S02,Spacer A-Lead-comb-E014,,MAKE,aluminium,10x14x4.5,0,none,spacer,,match drill

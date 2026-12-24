@@ -1,0 +1,18 @@
+sequence,step,axis,start,target,seconds
+nominal,2,N02/Y1,0.0,8.0,0.304
+nominal,4,N02/Y1,8.0,0.0,0.304
+blocked,2,N02/Y1,0.0,3.0,0.186
+blocked (way back),3,N02/Y1,3.0,0.0,0.186
+chip,2,N02/Y1,0.0,8.0,0.304
+chip (way back),3,N02/Y1,8.0,0.0,0.304
+offset,2,N02/Y1,0.0,8.0,0.304
+offset (way back),3,N02/Y1,8.0,0.0,0.304
+eccentric,2,N02/Y1,0.0,8.0,0.304
+eccentric (way back),3,N02/Y1,8.0,0.0,0.304
+sag,2,N02/Y1,0.0,8.0,0.304
+sag (way back),3,N02/Y1,8.0,0.0,0.304
+interruption,2,N02/Y1,0.0,8.0,0.304
+interruption (way back),3,N02/Y1,8.0,0.0,0.304
+keeper,2,N02/Y1,0.0,8.0,0.304
+keeper,4,N02/Y1,8.0,4.0,0.215
+keeper (way back),5,N02/Y1,4.0,0.0,0.215

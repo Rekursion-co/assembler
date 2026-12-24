@@ -1,0 +1,8 @@
+axis,angle,source
+E-Winder/R7,whole,"the winding arm, 40 turns for a coil"
+E-Winder/R9,free,the wire capstan: only its way counts
+H-Mill-drill/R5,free,the milling spindle
+H-Stock-saw/R6,free,the saw blade
+H-Turning/R5,whole,the chuck: the next bar goes in at the same angle
+N07/R11,free,the rolls that push the wire
+N11/R4,whole,the bit: its six edges must fit the next screw

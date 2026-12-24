@@ -1,0 +1,14 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AO8,1,A-Datum-press/X1a Linear servo-1 setpoint
+2,AO8,2,A-Datum-press/X1b Linear servo1 setpoint
+3,AI8,1,A-Datum-press/X1a Linear servo-1 position
+3,AI8,2,A-Datum-press/X1b Linear servo1 position
+3,AI8,3,Load cell
+4,DIO8,1,Seat switch
+4,DIO8,2,Latching magnet
+5,RL8,1,Latching magnet 1
+5,RL8,2,Latching magnet 2
+6,ENC2,1,Depth readhead

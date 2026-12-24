@@ -1,0 +1,17 @@
+# Places that must stay free for a sensor or a small drive. The stage search and the bracket planner build round them, and room.py puts the named drive there.
+# machine | group it moves with | centre x y z | size x y z | what stands there | drive (item name) | parts it goes through
+H-Turning | fixed | 951 2240 653.5 | 32 48 22 | laser that measures the tube in the chuck
+H-Turning | fixed | 978 2240 653.5 | 24 8 6 | its beam
+C-Dry-pattern-bench | X | 927.5 2149 629 | 15 18 82 | actuator that sets the depth | depth servo
+H-Finishing | X | 984 2169 651 | 18 20 122 | actuator that presses the edge cutter in | Braked plunge
+E-Metrology | head | 994.1 2282 597.9 | 40 40 223.5 | motor that turns the rotor, belt to the ring | hollow servo
+N07 | fixed | 690 2235.25 585 | 58 239.5 58 | motor of the reel, its shaft goes through the pedestal | payoff cartridge | payoff pedestal body 1;payoff pedestal body 2;payoff pedestal body 3;payoff pedestal body 4;mandrel body 1;mandrel body 2;mandrel body 3;mandrel body 4
+E-Metrology | feed | 1050.5 2221 666 | 46 64 20 | laser that measures the face, with its mirror
+E-Rotary | head | 1052.7 2069.7 705.0 | 63 181 40 | motor that turns the friction shoe, on a right-angle head | encoder servo
+N20 | fixed | 1315 2135.5 511 | 66 771 50 | belt unit of the neighbour N06
+A-Regrip-cradle | slide | 1020 2267 672 | 26 28 34 | keeps the lift screw in reach of the boom, where its bracket is short
+H-Polymer | head | 1025 2240 670.5 | 24 24 19 | mirror image of the temperature sensor: the left transfer drive copies the right one, so the right one keeps clear of it as well
+N20 | fixed | 1290 2240 565 | 33 780 230 | drive of the neighbour N06 passes here
+N19 | down | 1214.75 2194.5 782 | 140.5 42.4 42.2 | motor that turns the outer key, with its shaft
+N19 | down | 1214.75 2386.5 782 | 140.5 42.4 42.2 | motor that turns the inner key, with its shaft
+N19 | down | 1214.75 2343 778 | 140.5 42.4 42.2 | motor that turns the cam key, with its shaft

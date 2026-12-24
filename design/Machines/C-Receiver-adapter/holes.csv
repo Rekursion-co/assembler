@@ -1,0 +1,125 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,C-Receiver-adapter-E001,1,foot,921.0,2110.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E001,1,foot,921.0,2186.667,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E001,1,foot,921.0,2263.333,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E001,1,foot,921.0,2340.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E001,1,foot,933.0,2110.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E001,1,foot,933.0,2186.667,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E001,1,foot,933.0,2263.333,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E001,1,foot,933.0,2340.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1067.0,2110.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1067.0,2186.667,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1067.0,2263.333,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1067.0,2340.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1079.0,2110.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1079.0,2186.667,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1079.0,2263.333,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-E002,1,foot,1079.0,2340.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,C-Receiver-adapter-B001-1,1,foot,865.0,2110.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,865.0,2196.667,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,865.0,2283.333,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,865.0,2370.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,955.0,2110.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,955.0,2196.667,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,955.0,2283.333,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,955.0,2370.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1045.0,2110.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1045.0,2196.667,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1045.0,2283.333,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1045.0,2370.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1135.0,2110.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1135.0,2196.667,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1135.0,2283.333,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,C-Receiver-adapter-B001-1,1,foot,1135.0,2370.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+004,C-Receiver-adapter-E006,5,magnetic runner-1,920.75,2227.75,576.0,z,-1,2.5,4.8,tapped,3,,0,0,3.3
+004,C-Receiver-adapter-E006,5,magnetic runner-1,920.75,2326.25,576.0,z,-1,2.5,4.8,tapped,3,,0,0,3.3
+004,C-Receiver-adapter-E006,5,magnetic runner-1,933.25,2227.75,576.0,z,-1,2.5,4.8,tapped,3,,0,0,3.3
+004,C-Receiver-adapter-E006,5,magnetic runner-1,933.25,2326.25,576.0,z,-1,2.5,4.8,tapped,3,,0,0,3.3
+004,C-Receiver-adapter-BR001,5,magnetic runner-1,928.4,2248.0,576.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.2,0
+004,C-Receiver-adapter-BR002,5,magnetic runner-1,928.4,2278.0,576.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.2,0
+005,C-Receiver-adapter-E007,9,magnetic runner1,1073.0,2229.0,576.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+005,C-Receiver-adapter-E007,9,magnetic runner1,1073.0,2325.0,576.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+005,C-Receiver-adapter-BR003,9,magnetic runner1,1069.0,2278.0,576.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.2,0
+005,C-Receiver-adapter-BR004,9,magnetic runner1,1069.0,2308.0,576.0,z,-1,5.5,12.0,clearance,5,counterbore,10.0,5.2,0
+006,C-Receiver-adapter-E008,10,cassette,948.0,2241.0,586.0,z,-1,3.3,10.0,tapped,4,,0,0,10.0
+006,C-Receiver-adapter-E008,10,cassette,948.0,2315.0,586.0,z,-1,3.3,10.0,tapped,4,,0,0,10.0
+006,C-Receiver-adapter-E008,10,cassette,1000.0,2241.0,586.0,z,-1,3.3,10.0,tapped,4,,0,0,10.0
+006,C-Receiver-adapter-E008,10,cassette,1000.0,2315.0,586.0,z,-1,3.3,10.0,tapped,4,,0,0,10.0
+006,C-Receiver-adapter-E008,10,cassette,1052.0,2241.0,586.0,z,-1,3.3,10.0,tapped,4,,0,0,10.0
+006,C-Receiver-adapter-E008,10,cassette,1052.0,2315.0,586.0,z,-1,3.3,10.0,tapped,4,,0,0,10.0
+006,C-Receiver-adapter-E007,10,cassette,1073.0,2229.0,586.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+006,C-Receiver-adapter-E007,10,cassette,1073.0,2325.0,586.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+006,C-Receiver-adapter-E006,10,cassette,920.75,2227.75,586.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.3,0
+006,C-Receiver-adapter-E006,10,cassette,920.75,2326.25,586.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.3,0
+006,C-Receiver-adapter-E006,10,cassette,933.25,2227.75,586.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.3,0
+006,C-Receiver-adapter-E006,10,cassette,933.25,2326.25,586.0,z,-1,3.4,10.0,clearance,3,counterbore,6.5,3.3,0
+007,C-Receiver-adapter-E009,11,datum,955.75,2252.75,592.0,z,-1,2.5,6.0,tapped,3,,0,0,5.3
+007,C-Receiver-adapter-E009,11,datum,1044.25,2263.25,592.0,z,-1,2.5,6.0,tapped,3,,0,0,5.3
+007,C-Receiver-adapter-E010,11,datum,955.75,2292.75,592.0,z,-1,2.5,6.0,tapped,3,,0,0,5.3
+007,C-Receiver-adapter-E010,11,datum,1044.25,2303.25,592.0,z,-1,2.5,6.0,tapped,3,,0,0,5.3
+007,C-Receiver-adapter-E008,11,datum,948.0,2241.0,592.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+007,C-Receiver-adapter-E008,11,datum,948.0,2315.0,592.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+007,C-Receiver-adapter-E008,11,datum,1000.0,2241.0,592.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+007,C-Receiver-adapter-E008,11,datum,1000.0,2315.0,592.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+007,C-Receiver-adapter-E008,11,datum,1052.0,2241.0,592.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+007,C-Receiver-adapter-E008,11,datum,1052.0,2315.0,592.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+008,C-Receiver-adapter-A1-socket0,23,socket0,970.93,2258.0,600.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+008,C-Receiver-adapter-A1-socket0,23,socket0,1009.18,2258.0,600.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+008,C-Receiver-adapter-E009,23,socket0,955.75,2252.75,600.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+008,C-Receiver-adapter-E009,23,socket0,1044.25,2263.25,600.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+009,C-Receiver-adapter-A2-socket1,53,socket1,961.75,2298.0,600.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+009,C-Receiver-adapter-A2-socket1,53,socket1,1038.25,2298.0,600.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+009,C-Receiver-adapter-E010,53,socket1,955.75,2292.75,600.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+009,C-Receiver-adapter-E010,53,socket1,1044.25,2303.25,600.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+019,C-Receiver-adapter-BR010,18,ram,941.9,2243.5,671.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,C-Receiver-adapter-BR011,18,ram,980.9,2257.5,671.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,C-Receiver-adapter-BR012,18,ram,941.9,2257.5,671.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,C-Receiver-adapter-BR013,18,ram,940.5,2239.0,656.5,y,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+019,C-Receiver-adapter-BR014,18,ram,947.5,2239.0,665.5,y,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,C-Receiver-adapter-E026,2,tower-1,881.0,2248.0,618.0,x,1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0
+001,C-Receiver-adapter-E026,2,tower-1,881.0,2266.0,638.0,x,1,4.5,28.0,clearance,4,counterbore,8.0,16.0,0
+001,C-Receiver-adapter-E028,2,tower-1,886.0,2253.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,C-Receiver-adapter-E028,2,tower-1,904.0,2303.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,C-Receiver-adapter-BR008,2,tower-1,888.0,2313.0,591.0,y,-1,4.5,70.0,clearance,4,counterbore,8.0,58.4,0
+001,C-Receiver-adapter-BR009,2,tower-1,892.0,2313.0,599.0,y,-1,4.5,70.0,clearance,4,counterbore,8.0,60.0,0
+001,C-Receiver-adapter-L6-12,6,tower1,1096.0,2253.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,C-Receiver-adapter-L6-12,6,tower1,1114.0,2303.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+021,C-Receiver-adapter-E030,14,vertical guide-1,950.0,2268.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+021,C-Receiver-adapter-E030,14,vertical guide-1,950.0,2288.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,C-Receiver-adapter-E031,16,vertical guide1,1050.0,2268.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,C-Receiver-adapter-E031,16,vertical guide1,1050.0,2288.0,730.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+023,C-Receiver-adapter-E030,12,crosshead,950.0,2268.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-E030,12,crosshead,950.0,2288.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-E031,12,crosshead,1050.0,2268.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-E031,12,crosshead,1050.0,2288.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-E029,12,crosshead,981.0,2253.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-E029,12,crosshead,1019.0,2253.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-E028,12,crosshead,886.0,2253.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-E028,12,crosshead,904.0,2303.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-L6-12,12,crosshead,1096.0,2253.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-L6-12,12,crosshead,1114.0,2303.0,744.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+023,C-Receiver-adapter-SL01,12,crosshead,960.0,2294.0,744.0,z,-1,3.3,10.0,tapped,4,,0,0,8.8
+023,C-Receiver-adapter-SL02,12,crosshead,1040.0,2294.0,744.0,z,-1,3.3,10.0,tapped,4,,0,0,8.8
+023,C-Receiver-adapter-BR005,12,crosshead,997.9,2267.5,730.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+023,C-Receiver-adapter-BR006,12,crosshead,1026.9,2252.5,730.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+023,C-Receiver-adapter-BR007,12,crosshead,1026.9,2267.5,730.0,z,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+025,C-Receiver-adapter-B001-1,B001,Sole plate,865.0,2110.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,865.0,2196.667,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,865.0,2283.333,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,865.0,2370.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,955.0,2110.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,955.0,2196.667,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,955.0,2283.333,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,955.0,2370.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1045.0,2110.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1045.0,2196.667,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1045.0,2283.333,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1045.0,2370.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1135.0,2110.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1135.0,2196.667,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1135.0,2283.333,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+025,C-Receiver-adapter-B001-1,B001,Sole plate,1135.0,2370.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+026,C-Receiver-adapter-A1-socket0,A1,Contact board 0,970.93,2258.0,601.0,z,-1,3.4,1.0,clearance,3,pan head,0,0.0,0
+026,C-Receiver-adapter-A1-socket0,A1,Contact board 0,1009.18,2258.0,601.0,z,-1,3.4,1.0,clearance,3,pan head,0,0.0,0
+027,C-Receiver-adapter-A2-socket1,A2,Contact board 1,961.75,2298.0,601.0,z,-1,3.4,1.0,clearance,3,pan head,0,0.0,0
+027,C-Receiver-adapter-A2-socket1,A2,Contact board 1,1038.25,2298.0,601.0,z,-1,3.4,1.0,clearance,3,pan head,0,0.0,0

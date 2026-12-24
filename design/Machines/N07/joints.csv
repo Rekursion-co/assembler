@@ -1,0 +1,45 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N07-B001-1,041,001,B001,1,Sole plate,bed,screw,M5x16,20,countersunk,,5.5,3834,85.263,526.3,21.85,
+N07-E038,001,039,1,35,bed,tower,screw,M6x20,4,countersunk,,9.5,5427,201.003,1105.0,2.95,
+N07-E039,039,040,35,36,tower,cross support,screw,M6x30,4,counterbore,,9.5,5427,183.81,1019.1,3.2,
+N07-E040,035,040,37,36,Y servo rail,cross support,screw,M5x20,2,counterbore,,5.5,2749,50.819,354.1,2.33,
+N07-E013,042,001,2c,1,payoff pedestal body 3,bed,screw,M4x10,2,counterbore,,2.8,2371,39.068,295.3,2.41,
+N07-E030,003,029,27,28,1lower arm,1spine,plain slide,,0,,,,,16.933,184.7,9,four M8 tie rods hold the press together
+N07-E029,002,027,16,17,-1lower arm,-1spine,plain slide,,0,,,,,16.436,182.2,9,four M8 tie rods hold the press together
+N07-E020,043,042,3a,2a,mandrel body 1,payoff pedestal body 1,screw,M4x8,1,pan head,,2.8,2371,15.563,102.8,3.46,
+N07-E001,001,002,1,16,bed,-1lower arm,screw,M4x20,2,counterbore,,2.8,2371,12.437,162.2,4.39,
+N07-E002,001,003,1,27,bed,1lower arm,screw,M4x20,2,counterbore,,2.8,2371,11.528,157.6,4.51,
+N07-E034,029,033,28,29,1spine,1upper arm,plain slide,,0,,,,,10.914,154.6,9,four M8 tie rods hold the press together
+N07-E032,027,032,17,18,-1spine,-1upper arm,plain slide,,0,,,,,10.809,154.0,9,four M8 tie rods hold the press together
+N07-E012,001,013,1,34,bed,1strip indexer,plain slide,,0,,,,,4.791,124.0,9,"joint of 1strip indexer, drawn in Units/"
+N07-E007,001,008,1,10,bed,trough base,screw,M4x20,8,counterbore,,2.8,2371,4.685,123.4,23.05,
+N07-E010,001,011,1,23,bed,-1strip indexer,plain slide,,0,,,,,4.635,123.2,9,"joint of -1strip indexer, drawn in Units/"
+N07-L27-34,003,013,27,34,1lower arm,1strip indexer,plain slide,,0,,,,,1.534,110.0,9,"joint of 1strip indexer, drawn in Units/"
+N07-L16-23,002,011,16,23,-1lower arm,-1strip indexer,plain slide,,0,,,,,1.494,110.0,9,"joint of -1strip indexer, drawn in Units/"
+N07-E006,001,007,1,5,bed,drive base,plain slide,,0,,,,,1.083,110.0,9,"joint of drive base, drawn in Units/"
+N07-E004,001,005,1,24,bed,1strip slide,screw,M4x10,2,vendor flange,,2.8,2371,0.988,10.0,71.12,
+N07-E003,001,004,1,13,bed,-1strip slide,screw,M4x10,2,vendor flange,,2.8,2371,0.985,10.0,71.12,
+N07-E044,026,034,42,41,grip beam,quill,screw,M4x80,1,countersunk,,2.8,2371,0.545,35.0,10.16,
+N07-E037,033,038,29,30,1upper arm,1servo,plain slide,,0,,,,,0.347,35.0,9,"joint of 1servo, drawn in Units/"
+N07-E036,032,037,18,19,-1upper arm,-1servo,plain slide,,0,,,,,0.343,35.0,9,"joint of -1servo, drawn in Units/"
+N07-E014,008,014,10,11,trough base,feed trough,bond,,0,,,,,0.284,35.0,7.9,
+N07-E009,002,010,16,21,-1lower arm,-1applicator,plain slide,,0,,,,,0.281,35.0,9,"joint of -1applicator, drawn in Units/"
+N07-E011,003,012,27,32,1lower arm,1applicator,plain slide,,0,,,,,0.281,35.0,9,"joint of 1applicator, drawn in Units/"
+N07-E005,001,006,1,8,bed,shear drive,screw,M4x10,2,vendor flange,,2.8,2371,0.141,35.0,20.32,
+N07-E027,004,024,13,15,-1strip slide,-1vision,screw,M4x8,2,vendor flange,,2.8,1759,0.141,10.0,52.78,
+N07-E028,005,025,24,26,1strip slide,1vision,screw,M4x8,2,vendor flange,,2.8,1759,0.139,10.0,52.78,
+N07-E008,006,009,8,9,shear drive,guillotine,clamp bar,,0,,,,,0.014,35.0,5,clampbar
+N07-E021,014,018,11,43,feed trough,"finger(-1, -1)",plain slide,,0,,,,,0.114,10.0,12.0,runs directly
+N07-E022,014,019,11,44,feed trough,"finger(-1, 1)",plain slide,,0,,,,,0.14,10.0,12.0,runs directly
+N07-E023,014,020,11,45,feed trough,"finger(1, -1)",plain slide,,0,,,,,0.095,10.0,12.0,runs directly
+N07-E024,014,021,11,46,feed trough,"finger(1, 1)",plain slide,,0,,,,,0.072,10.0,12.0,runs directly
+N07-E025,007,022,5,6,drive base,encoder roll -1,plain slide,,0,,,,,0.106,10.0,9,"joint of drive base, drawn in Units/"
+N07-E026,007,023,5,7,drive base,encoder roll 1,plain slide,,0,,,,,0.106,10.0,9,"joint of drive base, drawn in Units/"
+N07-E031,043,031,3a,4,mandrel body 1,payoff cartridge,plain slide,,0,,,,,14.871,99.4,9,"joint of payoff cartridge, drawn in Units/"
+N07-E033,032,028,18,20,-1upper arm,-1press ram,plain slide,,0,,,,,0.133,35.0,9,"joint of -1press ram, drawn in Units/"
+N07-E035,033,030,29,31,1upper arm,1press ram,plain slide,,0,,,,,0.133,35.0,9,"joint of 1press ram, drawn in Units/"
+N07-E043,035,034,39,41,lift servo-1,quill,screw,M3x12,2,counterbore,,1.2,990,1.311,35.0,8.48,
+N07-E045,034,036,41,40,quill,lift servo1,screw,M4x8,2,vendor flange,,2.8,2371,0.08,35.0,20.32,
+free-0,014,017,11,12,feed trough,lead,work rests here,,,,,,,,,,
+free-1,010,015,21,22,-1applicator,-1contact,work rests here,,,,,,,,,,
+free-2,012,016,32,33,1applicator,1contact,work rests here,,,,,,,,,,

@@ -1,0 +1,39 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Foot,1 2 3 5 4 6 8,MAKE,EN AW-6082-T651,291x385x329,9.0377,"clear anodise 10 um, mask bores",mechanical,331.6,30
+002,Keyed pallet,22,MAKE,POM-C natural,128x86x6,0.0931,none,loose tool or test piece,10.0,9
+003,Asymmetric key,23,MAKE,POM-C natural,10x8x6,0.0007,none,loose tool or test piece,10.0,1
+004,"Seat(-1, -1)",25,MAKE,"C45 ground, h6",6x6x8,0.0018,zinc phosphate and oil,loose tool or test piece,10.0,0
+005,"Seat(-1, 1)",26,MAKE,"C45 ground, h6",6x6x8,0.0018,zinc phosphate and oil,loose tool or test piece,10.0,0
+006,"Seat(1, -1)",28,MAKE,"C45 ground, h6",6x6x8,0.0018,zinc phosphate and oil,loose tool or test piece,10.0,0
+007,"Seat(1, 1)",29,MAKE,"C45 ground, h6",6x6x8,0.0018,zinc phosphate and oil,loose tool or test piece,10.0,0
+008,Board,30,BUY,FR-4 assembly,90x60x1.6,0.0164,none,loose tool or test piece,10.0,0
+009,Common bobbin,31,MAKE,POM-C natural,48x42x4,0.0114,none,loose tool or test piece,10.0,2
+010,C3 witness,40,BUY,purchased,8x6x4,0.0002,none,loose tool or test piece,10.0,0
+011,Terminal strip-1,24,BUY,purchased,14x42x14,0.0082,none,loose tool or test piece,10.0,0
+012,Terminal strip1,27,BUY,purchased,14x42x14,0.0082,none,loose tool or test piece,10.0,0
+013,Insulated exit0,33,MAKE,NBR 70 Shore A,5x12x5,0.0003,none,loose tool or test piece,10.0,0
+014,Insulated exit1,35,MAKE,NBR 70 Shore A,5x12x5,0.0003,none,loose tool or test piece,10.0,0
+015,Ferrite0,32,BUY,purchased,34x22x10,0.0075,none,loose tool or test piece,10.0,0
+016,C1,36,BUY,purchased,12x12x21,0.0024,none,loose tool or test piece,10.0,0
+017,C2,37,BUY,purchased,12x12x21,0.0024,none,loose tool or test piece,10.0,0
+018,C4,38,BUY,purchased,12x12x21,0.0024,none,loose tool or test piece,10.0,0
+019,C5,39,BUY,purchased,12x12x21,0.0024,none,loose tool or test piece,10.0,0
+020,Ferrite1,34,BUY,purchased,34x22x10,0.0075,none,loose tool or test piece,10.0,0
+021,Objective,19,BUY,optical unit,30x30x27,0.0477,none,mechanical,10.0,0
+022,Front wing,7,MAKE,EN AW-6082-T651,46x60x12,0.0894,"clear anodise 10 um, mask bores",mechanical,35.0,4
+023,Darkfield-1,20,BUY,purchased,16x50x18,0.0144,none,light,35.0,0
+024,Darkfield1,21,BUY,purchased,16x50x18,0.0144,none,light,35.0,0
+025,Limit-1,12,BUY,purchased,10x14x12,0.0017,none,switch,35.0,0
+026,Limit1,14,BUY,purchased,10x14x12,0.0017,none,switch,35.0,0
+027,Servo belt stage,9,BUY,purchased,90x310x35,0.9765,none,mechanical,558.5,0
+028,RGB depth camera,18,BUY,purchased,46x50x58,0.1334,none,camera,10.0,0
+029,Track-1,11,BUY,linear guide,12x300x9,0.2543,none,mechanical,110.0,0
+030,Track1,13 15,BUY,linear guide,160x300x23,0.4783,none,mechanical,558.5,0
+031,Drive,10,BUY,purchased,66x55x55,0.1996,none,axis E-Conversion/Y1,110.0,0
+032,Drop bracket,17,MAKE,EN AW-6082-T651,60x12x74,0.1439,"clear anodise 10 um, mask bores",mechanical,56.5,4
+033,Extension beam,16,MAKE,EN AW-6082-T651,60x272x20,0.8813,"clear anodise 10 um, mask bores",mechanical,208.7,4
+034,Sole plate,B001,MAKE,EN AW-6082-T651,303x580x10,4.745,"clear anodise 10 um, mask bores",mechanical,331.6,32
+035,Land 22 Keyed pallet,B002,MAKE,EN AW-6082-T651,43.52x29.24x116,0.3986,"clear anodise 10 um, mask bores",mechanical,10.0,2
+036,Land 22 Keyed pallet,B003,MAKE,EN AW-6082-T651,43.52x29.24x116,0.3986,"clear anodise 10 um, mask bores",mechanical,13.7,2
+037,Land 22 Keyed pallet,B004,MAKE,EN AW-6082-T651,43.52x29.24x116,0.3986,"clear anodise 10 um, mask bores",mechanical,10.0,2
+038,Land 22 Keyed pallet,B005,MAKE,EN AW-6082-T651,43.52x29.24x116,0.3986,"clear anodise 10 um, mask bores",mechanical,10.0,2

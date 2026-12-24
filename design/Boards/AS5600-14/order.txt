@@ -1,0 +1,2 @@
+AS5600-14: 14 x 14 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 2 fitted, order 5.
+Magnetic angle chip AS5600 (SOIC-8) in the middle, 1 to 2 mm from a 6 mm magnet on the end of the shaft. Runs on 5 V, analogue output 0 to 5 V. Capacitors 100 nF at the supply and 1 uF at the 3.3 V pin.

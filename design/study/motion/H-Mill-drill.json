@@ -1,0 +1,2721 @@
+{
+ "key": "H-Mill-drill",
+ "parts": [
+  [
+   "Bed",
+   "box",
+   -450,
+   -290,
+   0,
+   900,
+   580,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Captive pan",
+   "box",
+   -245,
+   -190,
+   12,
+   490,
+   375,
+   2,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Pan lip-1",
+   "box",
+   -245,
+   -190,
+   14,
+   4,
+   375,
+   28,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Y servo way-1",
+   "box",
+   -117,
+   -155,
+   14,
+   24,
+   310,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "X servo way-1",
+   "box",
+   -215,
+   -60,
+   50,
+   430,
+   20,
+   20,
+   "bought",
+   "saddle"
+  ],
+  [
+   "Pan lip1",
+   "box",
+   241,
+   -190,
+   14,
+   4,
+   375,
+   28,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Y servo way1",
+   "box",
+   93,
+   -155,
+   14,
+   24,
+   310,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "X servo way1",
+   "box",
+   -215,
+   40,
+   50,
+   430,
+   20,
+   20,
+   "bought",
+   "saddle"
+  ],
+  [
+   "Y absolute scale",
+   "box",
+   -6,
+   -155,
+   14,
+   12,
+   310,
+   24,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Saddle",
+   "box",
+   -215,
+   -84,
+   38,
+   430,
+   168,
+   12,
+   "aluminium",
+   "saddle"
+  ],
+  [
+   "X absolute scale",
+   "box",
+   -215,
+   -6,
+   50,
+   430,
+   12,
+   20,
+   "glass",
+   "saddle"
+  ],
+  [
+   "Table",
+   "box",
+   -133,
+   -84,
+   70,
+   266,
+   168,
+   20,
+   "aluminium",
+   "table"
+  ],
+  [
+   "Datum",
+   "box",
+   -110,
+   -65,
+   90,
+   10,
+   130,
+   10,
+   "steel",
+   "table"
+  ],
+  [
+   "Rear key",
+   "box",
+   -88,
+   75,
+   90,
+   35,
+   7,
+   9,
+   "steel",
+   "table"
+  ],
+  [
+   "Spring clamp",
+   "box",
+   100,
+   -74,
+   90,
+   12,
+   148,
+   10,
+   "steel",
+   "jaw"
+  ],
+  [
+   "Clamp drive",
+   "box",
+   120,
+   -74,
+   90,
+   13,
+   148,
+   10,
+   "bought",
+   "table"
+  ],
+  [
+   "Pallet rib0",
+   "box",
+   -90,
+   -65,
+   90,
+   12,
+   130,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Pallet rib1",
+   "box",
+   -62,
+   -65,
+   90,
+   12,
+   130,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Pallet rib2",
+   "box",
+   -34,
+   -65,
+   90,
+   12,
+   130,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Pallet rib3",
+   "box",
+   -6,
+   -65,
+   90,
+   12,
+   130,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Pallet rib4",
+   "box",
+   22,
+   -65,
+   90,
+   12,
+   130,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Pallet rib5",
+   "box",
+   50,
+   -65,
+   90,
+   12,
+   130,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Pallet rib6",
+   "box",
+   78,
+   -65,
+   90,
+   12,
+   130,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Keyed edge-1",
+   "box",
+   -100,
+   -75,
+   90,
+   200,
+   10,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Edge clip-1",
+   "box",
+   -88,
+   -50,
+   100,
+   8,
+   100,
+   9,
+   "steel",
+   "pallet"
+  ],
+  [
+   "Keyed edge1",
+   "box",
+   -100,
+   65,
+   90,
+   200,
+   10,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Edge clip1",
+   "box",
+   80,
+   -50,
+   100,
+   8,
+   100,
+   9,
+   "steel",
+   "pallet"
+  ],
+  [
+   "Coupon",
+   "box",
+   -80,
+   -60,
+   100,
+   160,
+   120,
+   10,
+   "aluminium",
+   "pallet"
+  ],
+  [
+   "Column web-1",
+   "box",
+   -50,
+   210,
+   12,
+   8,
+   70,
+   388,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column web1",
+   "box",
+   42,
+   210,
+   12,
+   8,
+   70,
+   388,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Column face",
+   "box",
+   -50,
+   200,
+   12,
+   100,
+   10,
+   388,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Braked servo Z",
+   "box",
+   -30,
+   180,
+   170,
+   60,
+   20,
+   225,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Z scale",
+   "box",
+   30,
+   180,
+   170,
+   8,
+   20,
+   225,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Ram",
+   "box",
+   -36,
+   20,
+   240,
+   72,
+   160,
+   46,
+   "aluminium",
+   "quill"
+  ],
+  [
+   "Spring draw spindle",
+   "z",
+   -20,
+   -20,
+   180,
+   40,
+   40,
+   165,
+   "bought",
+   "quill"
+  ],
+  [
+   "Drill",
+   "z",
+   -2.5,
+   -2.5,
+   130,
+   5,
+   5,
+   50,
+   "steel",
+   "bit"
+  ],
+  [
+   "Mist free air jet",
+   "box",
+   -34,
+   10,
+   240,
+   10,
+   10,
+   20,
+   "copper",
+   "quill"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter retains seated pallet until clamp proof",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      8,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Spring lock and journal transfer",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter clear and sash locked",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Verify absolute scales",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "error_mm": 0.03
+   },
+   {
+    "event": "Touch aluminium",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -20,
+      "z",
+      3600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "rpm": 3000
+   },
+   {
+    "event": "Through bore in rib gap",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -35,
+      "z",
+      138600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -35
+     ]
+    },
+    "rpm": 3000,
+    "feed_mm_min": 120.0,
+    "cut_s": 7.5
+   },
+   {
+    "event": "Withdraw and clear chips",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      138600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Verify absolute scales",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      138600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "error_mm": 0.03
+   },
+   {
+    "event": "Touch aluminium",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -20,
+      "z",
+      142200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "rpm": 3000
+   },
+   {
+    "event": "Through bore in rib gap",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -35,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -35
+     ]
+    },
+    "rpm": 3000,
+    "feed_mm_min": 120.0,
+    "cut_s": 7.5
+   },
+   {
+    "event": "Withdraw and clear chips",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Independent plug on first and last bores",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "diameters": [
+     5.01,
+     5.02
+    ]
+   },
+   {
+    "event": "Presenter grip proved then retract clamp",
+    "state": "PASS",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      8,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "No verified pallet or qualified replacement tool",
+    "state": "HOLD",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "No verified pallet or qualified replacement tool",
+    "state": "HOLD",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "purge": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter retains seated pallet until clamp proof",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      8,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Spring lock and journal transfer",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter clear and sash locked",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Flow switch low",
+    "state": "HOLD",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "blunt": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter retains seated pallet until clamp proof",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      8,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Spring lock and journal transfer",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter clear and sash locked",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Verify absolute scales",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "error_mm": 0.03
+   },
+   {
+    "event": "Touch aluminium",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -20,
+      "z",
+      3600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "rpm": 3000
+   },
+   {
+    "event": "Torque trip and brake",
+    "state": "HOLD",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -20,
+      "z",
+      3600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -20
+     ]
+    }
+   }
+  ],
+  "blackout": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter retains seated pallet until clamp proof",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      8,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Spring lock and journal transfer",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Retain both grips and reconcile transaction before release",
+    "state": "HOLD",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "plug": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter retains seated pallet until clamp proof",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      8,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Spring lock and journal transfer",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter clear and sash locked",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Verify absolute scales",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "error_mm": 0.03
+   },
+   {
+    "event": "Touch aluminium",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -20,
+      "z",
+      3600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "rpm": 3000
+   },
+   {
+    "event": "Through bore in rib gap",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -35,
+      "z",
+      138600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -35
+     ]
+    },
+    "rpm": 3000,
+    "feed_mm_min": 120.0,
+    "cut_s": 7.5
+   },
+   {
+    "event": "Withdraw and clear chips",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      138600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Verify absolute scales",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      138600.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "error_mm": 0.03
+   },
+   {
+    "event": "Touch aluminium",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -20,
+      "z",
+      142200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -20
+     ]
+    },
+    "rpm": 3000
+   },
+   {
+    "event": "Through bore in rib gap",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      -35,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      -35
+     ]
+    },
+    "rpm": 3000,
+    "feed_mm_min": 120.0,
+    "cut_s": 7.5
+   },
+   {
+    "event": "Withdraw and clear chips",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      35,
+      0
+     ],
+     "table": [
+      42,
+      35,
+      0
+     ],
+     "jaw": [
+      42,
+      35,
+      0
+     ],
+     "pallet": [
+      42,
+      35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Independent plug on first and last bores",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "diameters": [
+     5.01,
+     5.09
+    ]
+   },
+   {
+    "event": "Reject above 5.05",
+    "state": "HOLD",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      277200.0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "scale": [
+   {
+    "event": "N02 latched and forks clear",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter retains seated pallet until clamp proof",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      8,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Spring lock and journal transfer",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Presenter clear and sash locked",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      0,
+      0
+     ],
+     "table": [
+      0,
+      0,
+      0
+     ],
+     "jaw": [
+      0,
+      0,
+      0
+     ],
+     "pallet": [
+      0,
+      0,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Verify absolute scales",
+    "state": "RUN",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    },
+    "error_mm": 0.16
+   },
+   {
+    "event": "Position uncertainty exceeds 0.10 mm",
+    "state": "HOLD",
+    "move": {
+     "saddle": [
+      0,
+      -35,
+      0
+     ],
+     "table": [
+      -42,
+      -35,
+      0
+     ],
+     "jaw": [
+      -42,
+      -35,
+      0
+     ],
+     "pallet": [
+      -42,
+      -35,
+      0
+     ],
+     "bit": [
+      0,
+      0,
+      0,
+      "z",
+      0,
+      0,
+      0,
+      0
+     ],
+     "quill": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   4455,
+   490,
+   220,
+   180
+  ]
+ ],
+ "extra": []
+}

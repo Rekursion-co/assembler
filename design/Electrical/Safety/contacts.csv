@@ -1,0 +1,66 @@
+device,what,terminal_a,terminal_b,closed_at_rest,worked_by
+S1,"emergency stop button, 2 NC",11,12,yes,S1
+S1,"emergency stop button, 2 NC",21,22,yes,S1
+S2,"emergency stop button, 2 NC",11,12,yes,S2
+S2,"emergency stop button, 2 NC",21,22,yes,S2
+S3,"emergency stop button, 2 NC",11,12,yes,S3
+S3,"emergency stop button, 2 NC",21,22,yes,S3
+S4,"emergency stop button, 2 NC",11,12,yes,S4
+S4,"emergency stop button, 2 NC",21,22,yes,S4
+S5,"emergency stop button, 2 NC",11,12,yes,S5
+S5,"emergency stop button, 2 NC",21,22,yes,S5
+S6,"emergency stop button, 2 NC",11,12,yes,S6
+S6,"emergency stop button, 2 NC",21,22,yes,S6
+B1,door switch with lock,11,12,yes,B1
+B1,door switch with lock,21,22,yes,B1
+R1,"reset button outside door, 1 NO, blue",13,14,no,R1
+OA1,"open button outside door, 1 NC and 1 NO",11,12,yes,OA1
+OA1,"open button outside door, 1 NC and 1 NO",13,14,no,OA1
+OI1,"open button inside door, 1 NC and 1 NO",11,12,yes,OI1
+OI1,"open button inside door, 1 NC and 1 NO",13,14,no,OI1
+B2,door switch with lock,11,12,yes,B2
+B2,door switch with lock,21,22,yes,B2
+R2,"reset button outside door, 1 NO, blue",13,14,no,R2
+OA2,"open button outside door, 1 NC and 1 NO",11,12,yes,OA2
+OA2,"open button outside door, 1 NC and 1 NO",13,14,no,OA2
+OI2,"open button inside door, 1 NC and 1 NO",11,12,yes,OI2
+OI2,"open button inside door, 1 NC and 1 NO",13,14,no,OI2
+B3,door switch with lock,11,12,yes,B3
+B3,door switch with lock,21,22,yes,B3
+R3,"reset button outside door, 1 NO, blue",13,14,no,R3
+OA3,"open button outside door, 1 NC and 1 NO",11,12,yes,OA3
+OA3,"open button outside door, 1 NC and 1 NO",13,14,no,OA3
+OI3,"open button inside door, 1 NC and 1 NO",11,12,yes,OI3
+OI3,"open button inside door, 1 NC and 1 NO",13,14,no,OI3
+F1,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F1
+F2,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F2
+F3,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F3
+F4,"smoke alarm System Sensor 2012J, closed side of its changeover contact",11,12,yes,F4
+K1,main contactor LC1D25BD,13,14,no,K1
+K1,main contactor LC1D25BD,21,22,yes,K1
+K2,main contactor LC1D25BD,13,14,no,K2
+K2,main contactor LC1D25BD,21,22,yes,K2
+K3,"relay for the door locks, 4 changeover",11,14,no,K3
+K3,"relay for the door locks, 4 changeover",11,12,yes,K3
+K3,"relay for the door locks, 4 changeover",21,24,no,K3
+K3,"relay for the door locks, 4 changeover",21,22,yes,K3
+K3,"relay for the door locks, 4 changeover",31,34,no,K3
+K3,"relay for the door locks, 4 changeover",31,32,yes,K3
+K3,"relay for the door locks, 4 changeover",41,44,no,K3
+K3,"relay for the door locks, 4 changeover",41,42,yes,K3
+K5,"relay ""line may run"", 4 changeover",11,14,no,K5
+K5,"relay ""line may run"", 4 changeover",11,12,yes,K5
+K5,"relay ""line may run"", 4 changeover",21,24,no,K5
+K5,"relay ""line may run"", 4 changeover",21,22,yes,K5
+K5,"relay ""line may run"", 4 changeover",31,34,no,K5
+K5,"relay ""line may run"", 4 changeover",31,32,yes,K5
+K5,"relay ""line may run"", 4 changeover",41,44,no,K5
+K5,"relay ""line may run"", 4 changeover",41,42,yes,K5
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",11,14,no,K6
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",11,12,yes,K6
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",21,24,no,K6
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",21,22,yes,K6
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",31,34,no,K6
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",31,32,yes,K6
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",41,44,no,K6
+K6,"relay for smoke and open request, 4 changeover, pulled in while all is well",41,42,yes,K6

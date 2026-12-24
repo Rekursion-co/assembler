@@ -1,0 +1,196 @@
+# The part chosen for every bought item. Read by fit.py, which looks up size, source and price in Parts/*.csv and proves the fit.
+# type or machine:items | part xN @LxWxH if the size is not in the table + further parts | how | made pieces | note
+# how: in (sits in the drawn space, in a small holder made here), direct (screws or presses straight on), cup, beside (does not fit, needs a clear place next to it), remote (cabinet or pipe),
+#      make (made here), none (not needed, the note says why), custom (ordered to our drawing), board (ordered to our data), test (work piece), same (part of another item), open
+S1 | E2S-W15 1M | in | 1 |
+N02:Lock prox,Release prox | D2MQ-1 | in | 1 | A small switch pressed by the bolt. 64 proximity switches at 81 USD with 3 in stock were not a sensible choice
+N02:Dock code | D2MQ-1 x4 | in | 1 | Four switches read a pattern of holes in the tray edge: 15 codes, checked against the track position. No tag reader fits 28x6x24
+E-Conversion:Limit# | D2MQ-1 | in | 1 | End switch pressed by the stage
+N04:probe# | D2MQ-1 | in | 1 | Pressed by the shoe
+N12:LPinSwitch,RPinSwitch | D2MQ-1 | in | 1 | Pressed by the pin
+S-Dry-exchange:entry switch,exit switch | D2MQ-1 | in | 1 | Pressed by the tray
+H-Form-press:Datum probe | D2MQ-1 | in | 1 | Only 3 mm thick here. Pressed by the sheet edge
+S2 | D2MQ-1 | in | 1 | Lies flat in a holder with a small rocker that the tray presses
+S3 | EX-19B-PN x0.5 | in | 1 | One set is a sender and a receiver, so half a set per head
+S4 | EX-14A-PN | in | 1 | Senses to 25 mm: set the gap at 15 mm
+H-Mill-drill:Part eye | EX-14A-PN | in | 1 | Sees the end of the pallet from 12 mm. Two M2 screws, 0.2 Nm at most
+N01:Part eye | EX-14A-PN | in | 1 | Sees the edge of the deck from 12 mm. Two M2 screws, 0.2 Nm at most
+N05:Part eye | EX-14A-PN | in | 1 | Sees the used tool in its pocket from 12 mm. Two M2 screws, 0.2 Nm at most
+N09:Part eye | EX-14A-PN | in | 1 | Sees the underside of the board carrier from 12 mm. Two M2 screws, 0.2 Nm at most
+N10:Part eye | EX-14A-PN | in | 1 | Sees the rear side of the nest from 12 mm. Two M2 screws, 0.2 Nm at most
+E-Drive:Index head | EX-14A-PN | in | 1 | Reads the stripe on the disc. This is a pickup, not an actuator
+S5 | DPS-301 | remote | | Sits on the vacuum pipe next to its valve on the machine's rail, not on the tool. One type everywhere
+N18:Pressure switch | DPS-301 | in | 1 |
+S6 | NAT6.0AM | remote | | Screwed into the pipe on the rail side of N15. 21 mm across, length not published
+S7 | F03-16PE + K7L-AT50 + P2RFZ-08-E | remote | 1 | The band lies in the drip tray, the amplifier sits in the cabinet
+S8 | | none | | The belt position comes from the 17 bit encoder of its motor and is checked against printed marks by the cameras. A second reading head on the belt is left out
+A-Datum-press:Depth readhead | KA800MC | beside | 1 | Reads the ram directly on a 60 mm magnetic tape in steps of 5 micrometres. It only counts: its zero is taken on the home switch of the ram and checked with the gauge block
+S-Reference-witness:Readhead | KA800MC | beside | 1 | Counts in steps of 5 micrometres. Zero on the home switch
+A-Regrip-cradle:Encoder | | none | | The servo has its own 24 bit absolute encoder
+C-Offline-controls:Home encoder | | none | | The servo has its own 24 bit absolute encoder
+H-Finishing:Encoder# | | none | | The servos have their own 24 bit absolute encoders
+H-Turning:Encoder | | none | | The spindle is belted to a servo with an absolute encoder
+S9 | | none | | No read head was ever drawn for it. The servo encoder and a ground screw hold 0.02 mm
+S-Reference-witness:Encoder scale | MAG-TAPE @378x10x1.8 | direct | | 380 mm long, 5 mm poles
+S10 | AS5600-14 | in | 1 | Own board of 14 mm with a magnetic angle chip, a 6 mm magnet on the end of the shaft, 0.09 degrees
+S11 | IMX335-USB + M12-LENS + LED-BAR-28 | beside | 1 | Reads a printed code with the same camera as everywhere, and one small lamp
+E-Storage:Flag reader | EX-14A-PN | beside | 1 | Sees a white flag
+S-Utility-witness:Reader | | board | 1 | Boards/S-Utility-reader in a slotted glass-epoxy block
+L-Recovery-bench:Grade keyed RFID,Reuse keyed RFID,6061 keyed RFID | | none | | The bench already has a camera over the bins. It reads a printed code on each bin
+S12 | IMX335-USB + M12-LENS + LED-BAR-28 | beside | 1 | The same camera and lamp read the printed code
+S-Dry-exchange:IR and coupon reader | IMX335-USB + M12-LENS + LED-BAR-28 | beside | 1 | Looks through the clear lid. The lid blocks infrared, so no temperature is read here
+S13 | LED-BAR-28 | beside | 1 | One lamp type wherever it fits
+E-Conversion:Darkfield# | LED-BAR-45 | in | 1 |
+C-Board-production:Strobe | SQR-TP-34RD | in | 1 | The 20 mm opening clears the 14 mm lens
+L-Lot-gate:Light | | same | | The lamp comes with the camera chosen for the reader
+T3 | EX-14A-PN | beside | 1 | Looks into the bin at the full level through a 10 mm hole in End1, drilled at assembly
+V1 | IMX335-USB + M12-LENS | in | 1 | Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet
+V2 | IMX335-USB + M12-LENS | in | 1 | Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet
+V3 | | same | | The lens belongs to the camera chosen for this machine
+N09:Inspection objective* | IMX708-M12 + CIL162-F2.0-M12A650 + CE09777 | in | 1 | Complete camera with a 16 mm lens on an extension
+V4 | 82635DSD405 | in | 1 |
+V5 | | none | | The paste camera looks at every print, and a smeared or blocked opening shows there. The web is wiped on every print and the machine stops on the second bad print
+V6 | | make | 4 | A fixed stripe film, lit from behind, in front of a 16 mm lens. The X drive moves the tray a quarter stripe between pictures, so no moving pattern is needed
+N16:SPI camera | IMX708-M12 + CIL122-F2.0-M12A650 + CE09777 | in | 1 | Takes each picture after the projector has switched, at standstill
+H-Polymer:IR and profile | MLX90614ESF-BCI-000-TU @10x10x5 | in | 1 | Bare sensor. Its pulse output goes through a filter to an analogue input
+V7 | OPTCSMALT15SF0505 | in | 1 | Head only. Its electronics hang in the cable
+L1 | FX293X-040B-0010-L | in | 1 | Button between two guided plates
+C-Forge-verification:force cell | DYHW-108-H3.5-10kg | in | 1 |
+E-Linear:force bridge | FX293X-100A-0050-L | in | 1 |
+S-Reference-witness:Balance# | FX293X-100A-0050-L | in | 1 |
+N03:loadCell | FX293X-100A-0050-L | in | 1 | 250 N button between two plates
+N14:force cell | FX293X-100A-0050-L | in | 1 | As above
+N15:load button | FX293X-100A-0050-L x3 | in | 2 | Three under one plate share 236 N
+L2 | DYHW-108-H3.5-20kg | in | 1 | A button between two plates does the work of the drawn beam
+N06:Load cell# | FX293X-100A-0050-L | in | 1 | A button between two plates does the work of the drawn beam
+C-Receiver-adapter:force cell | FX293X-040B-0010-L | in | 1 |
+H-Form-press:Load cell | FX293X-100A-0200-L | in | 1 |
+S-Service-cassette:LLoad,RLoad | FX293X-100A-0050-L x2 | in | 2 | Two in each side carry the 252 N
+L3 | FX293X-100A-0200-L | in | 2 | A 1,000 N button in a sleeve with a ball does the work of the S-shaped cell. It only measures pressing, and the seats only press
+L4 | FX293X-040B-0010-L x3 | in | 2 | Three buttons under one weighing plate
+L-Issue-rack:scale | FX293X-100A-0050-L x4 | in | 2 | One under each corner
+N17:Scale | FX293X-100A-0050-L x4 | in | 2 | One under each corner, 888 N together for 638 N
+L5 | 1-VY41-3/350 | direct | | Bonded to the machined beam
+L6 | FX293X-040B-0010-L | in | 3 | A small pulley on a pivoted arm presses on the button
+L7 | HG-C1030-P @44x25x20 | beside | 1 | Resolves 2.5 micrometres. Repeatability to be tried on the first one
+E-Metrology:radial laser#,face laser | ILD1220-10 | beside | 1 | The allowed run-out is 22 micrometres, so this one repeats to 1 micrometre
+N05:laser-55 | IMX708-M12 + CIL083-F2.8-M12A650 + CE09777 | beside | 1 | Measures the length of the bit as a shadow against the lamp opposite, about 6.5 micrometres per pixel. Set with a gauge pin
+N05:code reader | IMX335-USB + M12-LENS + LED-BAR-28 | beside | 1 | Reads the ring code of the tool that goes in next: ten 1 mm steps, each left or turned 0.4 mm deep into the neck of the tool holder, so it reads at any angle
+N05:laser15 | LED-BAR-28 | beside | 1 | Lamp behind the bit
+E-Distribution:Seat laser | HG-C1100-P @44x20x25 | beside | 1 | Works at 65 to 135 mm. Body size as published for the 30 and 50 mm versions, confirm
+S-Reference-witness:Optical comparator | ILD1220-50 | beside | 1 | Repeats to 5 micrometres
+L8 | HG-C1030-P @44x25x20 | beside | 1 | Measures without touching, resolves 2.5 micrometres. The three sprung pins are dropped
+C-Forge-verification:depth gauge | HG-C1030-P @44x25x20 | beside | 1 | Works at 25 to 35 mm, resolves 2.5 micrometres. Stands beside the head, which moves over by up to 34 mm to bring the spot onto the place it is going to probe. In the southern 34 mm of the board the height is taken from the plane through the other points
+L9 | HG-C1030-P @44x25x20 | beside | 1 | Looks at the tube in the chuck from the free side. Radius and run-out while the spindle turns, length from the lift position at which the edge passes the beam. Set with a 20 mm ring. A through-beam pair (Keyence IG-028, 66x56x23 and 30x56x23 mm) has no room beside the stage motors
+L10 | DRV5055A4QLPG @4x4x2 | in | 1 | On a small holder with a 5 V supply
+L11 | HS-422S | beside | 1 | Range and thread are chosen in the order code
+L12 | EE072 | beside | 1 | Humidity and temperature over RS485, sold with a calibration certificate
+S-Utility-witness:Vacuum gauge and flow meter | PSE541-M5 x2 | in | 2 | Two pressure sensors with a small hole of known size between them give vacuum and flow. No flow meter for this line was found
+N09:Extract flow monitor | EE575 | remote | | In the extract pipe. 0 to 10 V version
+L15 | T201DCH | in | 1 | Reads current. The servo terminals report the 48 V, the controller multiplies the two. Not a certified energy meter
+L17 | 1601-1112-1000-000 | beside | 1 | Room light sensor, 4 to 20 mA
+M1 | EPG02 @30x24x94 | in | 1 | The maker prints no size: the space of the gripper it replaces is kept free, measure the first one. Its supply stays on when a stop switches the motors off, so a held lead is not dropped. In a power cut the lead (a few grams) falls into the comb below, nothing else happens
+M3 | ITS-LS2924B-D-24VDC | in | 1 | Pull it in with 48 V for 0.1 s, hold with 24 V. At 24 V its force at 8 mm works out at only 0.6 N against 1.2 N needed. Test one before buying 32
+M4 | LMK2.5 | in | 1 |
+M5 | | make | 3 | No bought clamp fits 30x14x65: an eccentric lever, a pin and a foot, turned by hand
+M6 | RM-ASMO-05Y | in | 1 | Needs 0.1 Nm: 0.8 kg on a 12 mm drum
+M7 | | open | |
+M8 | CRBH258AUUT1 + SL 50005A00-0001 | in | 2 |
+M9 | HGH25CA | direct | |
+N01:Lift worm gearbox | NMRV040-15-B14 | direct | | Feet up under the gearbox pad
+N01:Lift pulley#,Idler pulley# | HTD 20-5M-25 | direct | |
+N01:Belt back strand# | HTD5M-25 | same | | The other run of the same belt
+N01:Mast rail# | HGR15 rail 2100 mm | direct | |
+N01:Lift carriages# | HGH15CA x2 | direct | |
+N01:Floor rail # | HGR-25-R1260-C x1 @1210x23x5.5 | direct | | Cut to 1210 mm. The size given is the part that shows below the carriages
+N01:Travel rack | SRFD2-1000HJ | direct | |
+N01:Travel pinion | SSG2-25E20 @20x54x54 | direct | 2 | On a 20 mm stub shaft made here, clamped on the gearbox shaft and carried by a 6004 bearing in the truck
+M10 | MGN-12-H-Z1-H-M | in | 1 |
+A-Regrip-cradle:Runner# | MGNR-12-R0570-H-M + MGN-12-H-Z1-H-M x2 | in | 1 |
+S-Service-cassette:LGuide | MGNR-12-R0570-H-M + MGN-12-H-Z1-H-M x2 | in | 1 | Rail with its two carriages
+S-Service-cassette:RGuide | MGNR-12-R0570-H-M | in | 1 |
+S-Service-cassette:RShoe | MGN-12-H-Z1-H-M x2 | in | 1 |
+S-Reference-witness:Rail# | MGNR-09-R1200-H-M x0.35 @370x9x6.5 | in | 1 | Cut to 370 mm
+S-Reference-witness:Runner# | MGN9C | beside | 1 | 4 mm wider than drawn
+L-Issue-rack:X slider# | MGNR-09-R1200-H-M x0.3 @310x9x6.5 + MGN9C | in | 1 | Cut to 310 mm
+N01:Jaw rail# | MGN-R12-R300-HM x1 @172x12x8 | direct | | Cut to 172 mm
+N01:Jaw carriage# | MGN-12-H-Z1-H-M | direct | | Drawn as the part above the rail
+N05:Feed rail | MGNR-09-R1200-H-M x0.33 @390x9x6.5 | direct | | Cut to 390 mm
+N05:Feed carriage # | MGN9C @28.9x20x3.5 | direct | | Drawn as the part above the rail. The whole carriage is 10 mm high with its rail
+M11 | VRU2110 | in | 1 |
+M13 | HTD5M-25 x5.1 | in | 1 | Metres of belt, one closed loop
+M14 | 1100 Series @300x152x19 | in | 1 | Order to length
+E-Conversion:Servo belt stage | MGN-R12-R300-HM + MGN-12-H-Z1-H-M x2 | in | 3 | Built from rail and carriages here. Belt and pulleys are in mechanics.csv, the motor in axes.csv
+E-Conversion:Track# | MGN-R12-R300-HM + MGN-12-H-Z1-H-M | direct | |
+M15 | | open | |
+M18 | | open | |
+M19 | MGN9C + MGNR-09-R1200-H-M x0.06 | in | 1 | Each stage is a 5 mm plate with a short rail on one face and a carriage on the other, linked by a belt loop
+M20 | DRO-150 | beside | 1 | A digital scale with display on each side. The lift is turned by hand, and the person reads both heights and confirms them
+M21 | RS 194-6347 | in | 1 | Sits on the second end of the gearbox shaft and holds the load alone when power is off
+H1 | 1266240 | in | 1 |
+A-Datum-press:Latching magnet | 1266215 x2 | in | 1 |
+H-Stock-saw:Slitting blade | 2608837747 | direct | 0 | Clamped between two 44 mm flanges on a 20 mm nose. Kerf 1.6 instead of 2.0 mm, set in the cutting program
+H-Stock-saw:EPM coupler | 1266240 x2 | in | 1 |
+L-Recovery-bench:Latching magnet | 1266205 x2 | beside | 1 | The drawn space is 7 mm high, the smallest real one is 13 mm
+N08:electropermanent coupler with seat sensor | 1266205 x2 + D2MQ-1 | in | 1 |
+N10:latching magnet# | 1266205 x5 | in | 1 |
+S-Service-cassette:FluxLatch | 1266240 x6 | in | 1 | 360 N together, the study asks for 300 N
+H2 | 10.01.01.00156 | cup | |
+H-Datum-fixture:Cup* | 10.01.01.00158 | cup | |
+H-Form-press:Cup* | 10.01.06.00089 | cup | |
+N13:Cup# | 10.01.01.00159 | cup | |
+N14:cup* | 10.01.01.00157 | cup | |
+H5 | 22050.0106 | direct | | Screws into an M6 thread in the comb
+H15 | K0818.122 | custom | | Shank cut from 13 to 5 mm
+H6 | P19-0121 + S19-501 | direct | | The tip stands 3.4 mm out of the space, it is the contact
+C-Forge-verification:spring # | 0906-0-15-20-76-14-11-0 | direct | | The pins are 2 mm apart, the 1.83 mm flange fits
+E-Distribution:Spring # | P19-0121 + S19-501 | direct | | A dry continuity test needs milliamps, not 10 A
+S-Utility-witness:* probe | P19-0121 @3.4x1x1 + S19-501 | direct | | The sleeve is soldered into the reader board
+H7 | P70-1000045R x16 @2x2x3.5 | board | 1 | Boards/C-Offline-spring-connector on a 4.4 mm backing plate
+E-Drive:Spring array | P19-0121 x10 + S19-501 x10 | make | 1 | Ten probes in a drilled glass-epoxy block
+C-Receiver-adapter:spring# | P19-0121 @1x1x3.4 + S19-501 | direct | | The sleeve is soldered into the interposer board and runs through the guide. Drill the guide to the sleeve
+C-Receiver-adapter:matrix | | make | | Plain 5 mm glass-epoxy plate that leads the contact wires away, each to its own terminal
+H8 | Q-20-20-10-N | direct | |
+H9 | | make | 1 | Rubber ring cut from sheet
+N17:Cup* | | make | 1 | A 10 mm pad of closed-cell sponge rubber with a 50 mm hole, bonded to the manifold. Four pads hold about 390 N at half vacuum for a 30 N tote. A real cup is 23 mm high and would hang into the screens
+N17:*cable guide * | | make | 1 | Folded aluminium channel with a slippery liner for the screen tapes
+N15:feedsocket,returnsocket | | make | 1 | Turned aluminium face with an O-ring groove. The valve behind it closes the line, so a self-sealing coupling is not needed
+E-Winder:Coupler | | make | 1 | Split steel sleeve with two clamp screws: no 5 mm shaft coupling of 10 mm diameter was found
+H13 | | custom | | 1 mm folded aluminium sheet, five leaves
+H14 | | make | 4 | 180 mm blade of 0.2 mm spring steel strip in a clamp bar with two end plates
+N19:Peel and print cassette | | make | 4 | Labels come printed and numbered on a roll. A peel plate, a roll pin and two cheeks replace the printer. The camera reads each number
+P1 | 20060310 @25x20x100 | in | 2 | Body 25 x 20 mm. Its height was not on the page, 180 mm is free. Good for 2 bar: set the relief valve to 1.5 bar
+P2 | CA2-B0-34-650-322-C + D2MQ-1 | in | 1 | The version with a built-in contact takes 6 weeks, so a small switch on the handle reports the position. Its size comes from a search result, so check it against the maker's drawing first
+P3 | | none | | Now an axis: a standard servo beside the box turns the impeller
+P4 | ACC02HTR41740 @22x16x12 + ACC02THR41733 | in | 1 |
+P5 | 614NHH + GRM60-45 | in | 1 | Fan behind a filter mat
+P6 | | make | 6 | Box of six polycarbonate plates for a standard 1 kg spool and a bag of desiccant
+P7 | CASI-25 x0.2 | custom | 1 | Cut and drilled here with extraction, 25 mm board. All ten pieces nest on one board; two are bought
+P8 | DEV-16771 | in | 1 |
+E-Distribution:Matrix meter | Modbus RTU Relay 16CH x2 | remote | | 32 relay contacts connect any two of the 16 probes to a 100 mA source and an analogue input on the machine's own rail
+C-Passive-scanner:Battery ohmmeter* | Modbus RTU Relay 16CH | remote | 1 | 14 relay contacts on the machine's own rail do the switching. A plain bracket takes the space
+P9 | SC1176 | in | 1 | A small computer with network card and memory card, on a plate with its 24 V converter
+L-Lot-gate:Bridge ADC | | none | | An EL3356 terminal on the machine's own rail reads the bridge
+B1 | | board | 1 | Boards/, with a backing plate cut here where the drawing is thicker
+E-Drive:Backplane,CPU,Bridge *,Kelvin feedback,Loopback,Trip matrix | | none | | These eight cards are a home-made motor drive. The motor runs from a standard servo terminal
+C-Offline-controls:Controller0 | SC1111 | beside | 1 | The ARM computer
+C-Offline-controls:Controller1 | RADXA-X4 | beside | 1 | The x86 computer
+C-Offline-controls:Flash# | | none | | The two computers have their own storage
+Z1 | | same | |
+Z2 | 1266205 + D2MQ-1 | same | | Small steel plate and block magnet with a switch
+Z3 | | same | | Wrist of the frame gantry
+T1 | | test | |
+T2 | | test | |
+E1 | | test | | Reels come with the components
+# parts that no drawing showed: the inside of the assemblies made here
++H-Mill-drill:Drill spindle housing | 7001 CDGA/P4A x2 | added | 0 | Preloaded pair on the collet shaft
++H-Turning:Servo spindle | 7008 CDGA/P4A x2 | added | 4 | Hollow spindle in a made housing, 3:1 belt from the motor beside it
++H-Stock-saw:Head | 6004-2RSH x2 | added | 4 | Arbor in a made housing, 5:1 gearbox on the motor beside it
++N09:Heater fan | A1 wire 0.81 mm x0.2 + K8AK-TH11S 24VAC/DC | added | 9 | Two coils of 2.7 m on an insulating frame, 300 W each at 48 V. Impeller, shaft, duct and frame are made here. The limiter has its own thermocouple and is set to 280 C
++H-Polymer:heated chuck | KHLVA-205/10-P x2 + K8AK-TH11S 24VAC/DC | added | 0 | Two strips in series on 48 V give 147 W. The limiter is set to 130 C
+H20 | LC 029C 07 M @19.1x6.1x6.1 | in | 2 | Spring in a milled aluminium body with a steel shoe, both made here. The spring is 19 mm long when free, so it sits in a pocket 7.5 mm deep in the shoe. Preloaded by 4 mm, about 11 N, and 22 N at the end of the stroke, 31 N allowed. A 2 mm pin in a slot keeps the shoe in
+H21 | MGMN200-G @16x4x2 | direct | 1 | Sits in a made steel block with a clamp screw. The size of the insert is that of the drawn space: measure the first one, then cut the seat
+A-Regrip-cradle:Hook rail | MGNR-09-R1200-H-M x0.13 @152x9x6.5 | direct | | Cut to 152 mm
+A-Regrip-cradle:Hook carriage# | MGN9C @28.9x20x3.5 | direct | | Drawn as the part above the rail. The whole carriage is 10 mm high with its rail
+N05:Feed rack | SR1-500 x0.78 @390x12x10 | direct | | Cut to 390 mm, turned on its side
+E-Harness:test module | P19-0121 x4 + S19-501 x4 + HS50 12R F x2 | make | 1 | Four spring contacts in an acetal block: 1 A goes through two of them and the lead, the other two read the voltage. The two 12 ohm resistors stand on the control rail and give the current and the reference

@@ -1,0 +1,2 @@
+# Joints that still need a small redesign by hand: the bracket touches its part on too narrow a face for two screws, or the grip is too weak. axis | item | body | side | what is wrong | pieces
+

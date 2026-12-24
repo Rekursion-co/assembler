@@ -1,0 +1,62 @@
+name,machine,axis,item,material,size,volume_cm3,block_cm3,note
+own_N17_Z4_spacer,N17,N17/Z4,Guided lift,EN AW-6060,36.0x90.0x13.0,40.13,42.1,"Plain block in the place of the drawn lift. Carries the shoe, which now stands still and guides the ram from the side."
+own_N17_Z4_saddle_R,N17,N17/Z4,Guided lift,"PETG, printed",28.0x18.2x29.5,6.21,15.0,"Carries the actuator, sits on the flank of the boom. Clamp the actuator with one M3 grub screw and a rubber pad."
+own_N17_Z4_belt_end_R,N17,N17/Z4,Guided lift,"steel, bright flat",20.0x11.4x12.0,2.13,2.7,Screwed on the M4 rod end with a lock nut. The belt goes round the 3 mm pin and back into its own teeth.
+own_N17_Z4_hanger_R,N17,N17/Z4,Guided lift,"steel, bright flat",48.0x16.0x15.5,3.39,11.9,Carries the moving roller. M4 thread for its axle.
+own_N17_Z4_anchor_R,N17,N17/Z4,Guided lift,EN AW-6060,18.0x14.0x18.0,3.11,4.5,"Holds the fixed end of the belt, round a 3 mm pin and back into its own teeth."
+own_N17_Z4_pin_R,N17,N17/Z4,Guided lift,"steel, h6 pin",8.0x8.0x44.0,2.13,2.8,"Guide pin 8h6x44 with M4 thread in its lower end, screwed on from below."
+own_N17_Z4_bush_R,N17,N17/Z4,Guided lift,bronze bush 8x11x26,11.0x11.0x26.0,1.16,3.1,Pressed or glued into the flank of the boom.
+own_N17_Z4_saddle_L,N17,N17/Z4,Guided lift,"PETG, printed",28.0x18.2x29.5,6.21,15.0,"Carries the actuator, sits on the flank of the boom. Clamp the actuator with one M3 grub screw and a rubber pad."
+own_N17_Z4_belt_end_L,N17,N17/Z4,Guided lift,"steel, bright flat",20.0x11.4x12.0,2.13,2.7,Screwed on the M4 rod end with a lock nut. The belt goes round the 3 mm pin and back into its own teeth.
+own_N17_Z4_hanger_L,N17,N17/Z4,Guided lift,"steel, bright flat",48.0x16.0x15.5,3.39,11.9,Carries the moving roller. M4 thread for its axle.
+own_N17_Z4_anchor_L,N17,N17/Z4,Guided lift,EN AW-6060,18.0x14.0x18.0,3.11,4.5,"Holds the fixed end of the belt, round a 3 mm pin and back into its own teeth."
+own_N17_Z4_pin_L,N17,N17/Z4,Guided lift,"steel, h6 pin",8.0x8.0x44.0,2.13,2.8,"Guide pin 8h6x44 with M4 thread in its lower end, screwed on from below."
+own_N17_Z4_bush_L,N17,N17/Z4,Guided lift,bronze bush 8x11x26,11.0x11.0x26.0,1.16,3.1,Pressed or glued into the flank of the boom.
+own_H-Polymer_Z6_1_housing,H-Polymer,H-Polymer/Z6,braked lift1,"EN AW-6060, sawn block",30.0x90.0x45.0,63.36,121.5,"Housing with the channel for the stem, 10.25 x 60.4. The end face towards the belt clamp stays bare: glued there with two 3 mm dowel pins."
+own_H-Polymer_Z6_1_stem,H-Polymer,H-Polymer/Z6,braked lift1,"steel, bright flat 60x10",10.0x60.0x55.0,30.65,33.0,"Stem. Rebates for the keepers, slot for the belt, bore for the spring."
+own_H-Polymer_Z6_1_keeper_1,H-Polymer,H-Polymer/Z6,braked lift1,steel 2.5 mm,2.4x17.1x25.0,0.98,1.0,Keeper. Countersunk screws.
+own_H-Polymer_Z6_1_keeper_2,H-Polymer,H-Polymer/Z6,braked lift1,steel 2.5 mm,2.4x17.1x25.0,0.98,1.0,Keeper. Countersunk screws.
+own_H-Polymer_Z6_1_saddle,H-Polymer,H-Polymer/Z6,braked lift1,"PETG, printed",29.2x89.0x24.0,10.91,62.4,Carries the actuator on top of the housing. One M3 grub screw with a rubber pad.
+own_H-Polymer_Z6_1_spring_plate,H-Polymer,H-Polymer/Z6,braked lift1,steel 3 mm,21.6x14.0x3.0,0.88,0.9,"Upper stop of the spring, sunk flush into the housing. Countersunk screw."
+own_H-Polymer_Z6_1_arm,H-Polymer,H-Polymer/Z6,braked lift1,"steel, bright flat",23.6x8.0x11.8,1.49,2.2,"Arm on the M4 rod end, reaches over the post. The belt lies in the slot, one M3 grub screw from above."
+own_H-Polymer_Z6_-1_housing,H-Polymer,H-Polymer/Z6,braked lift-1,"EN AW-6060, sawn block",30.0x90.0x45.0,63.28,121.5,"Housing with the channel for the stem, 10.25 x 60.4. Two M3 threads in the end face for the belt clamp of the stage."
+own_H-Polymer_Z6_-1_stem,H-Polymer,H-Polymer/Z6,braked lift-1,"steel, bright flat 60x10",10.0x60.0x55.0,30.65,33.0,"Stem. Rebates for the keepers, slot for the belt, bore for the spring."
+own_H-Polymer_Z6_-1_keeper_1,H-Polymer,H-Polymer/Z6,braked lift-1,steel 2.5 mm,2.4x17.1x25.0,0.98,1.0,Keeper. Countersunk screws.
+own_H-Polymer_Z6_-1_keeper_2,H-Polymer,H-Polymer/Z6,braked lift-1,steel 2.5 mm,2.4x17.1x25.0,0.98,1.0,Keeper. Countersunk screws.
+own_H-Polymer_Z6_-1_saddle,H-Polymer,H-Polymer/Z6,braked lift-1,"PETG, printed",29.2x89.0x24.0,10.91,62.4,Carries the actuator on top of the housing. One M3 grub screw with a rubber pad.
+own_H-Polymer_Z6_-1_spring_plate,H-Polymer,H-Polymer/Z6,braked lift-1,steel 3 mm,21.6x14.0x3.0,0.88,0.9,"Upper stop of the spring, sunk flush into the housing. Countersunk screw."
+own_H-Polymer_Z6_-1_arm,H-Polymer,H-Polymer/Z6,braked lift-1,"steel, bright flat",23.6x8.0x11.8,1.49,2.2,"Arm on the M4 rod end, reaches over the post. The belt lies in the slot, one M3 grub screw from above."
+own_N07_Y3_beam,N07,N07/Y3,grip beam,"EN AW-6060, sawn block",188.0x62.5x15.0,50.07,176.2,"Beam, open below. M4 thread for the long screw through the quill, bores 5H7 for the two rods right through both walls."
+own_N07_Y3_bar_front,N07,N07/Y3,grip beam,EN AW-6060,178.0x14.6x32.9,12.89,85.5,"Bar with two tabs. Glue a rubber pad 12x23x2 to the inside of each tab. Polish the two 5 mm bores, they run dry on the rods."
+own_N07_Y3_bar_back,N07,N07/Y3,grip beam,EN AW-6060,178.0x14.6x32.9,12.89,85.5,"Bar with two tabs. Glue a rubber pad 12x23x2 to the inside of each tab. Polish the two 5 mm bores, they run dry on the rods."
+own_N07_Y3_rod_945,N07,N07/Y3,grip beam,steel 5h6,5.0x36.0x5.0,0.71,0.9,"Rod, 36 long. Held with a drop of glue."
+own_N07_Y3_rod_1105,N07,N07/Y3,grip beam,steel 5h6,5.0x36.0x5.0,0.71,0.9,"Rod, 36 long. Held with a drop of glue."
+own_N07_Y3_lever_970,N07,N07/Y3,grip beam,steel 3 mm,35.0x28.0x2.9,1.34,2.8,"Lever on a shoulder screw 5 mm, turns 29 degrees. Drawn straight."
+own_N07_Y3_lever_1080,N07,N07/Y3,grip beam,steel 3 mm,35.0x28.0x2.9,1.34,2.8,"Lever on a shoulder screw 5 mm, turns 29 degrees. Drawn straight."
+own_N07_Y3_link,N07,N07/Y3,grip beam,"steel 3 mm, lug welded on",119.0x24.5x11.6,3.98,33.8,"Link between the two levers. The lug goes on the M4 rod end between two lock nuts with 0.05 mm of play, it slides 0.6 mm sideways there."
+own_N07_Y3_saddle,N07,N07/Y3,grip beam,"PETG, printed",24.0x21.0x24.2,5.3,12.2,"Carries the actuator beside the beam. Screw it on first, then slide the actuator in. One M3 grub screw with a rubber pad."
+own_N16_Z5_housing,N16,N16/Z5,Backup jack,"EN AW-6060, sawn block 125x110x40",120.0x104.0x37.0,100.52,461.8,"Housing, in one piece with the drawn well. Milled from above and below in two clampings."
+own_N16_Z5_bush_-6,N16,N16/Z5,Backup jack,bronze bush 8x10x36,10.0x10.0x36.3,1.02,3.6,"Two of 18 mm, one above the other, glued in."
+own_N16_Z5_post_-6,N16,N16/Z5,Backup jack,"steel, h6 pin",8.0x8.0x39.0,1.79,2.5,"Guide post 8h6x39, M5 thread in its upper end."
+own_N16_Z5_bush_32,N16,N16/Z5,Backup jack,bronze bush 8x10x36,10.0x10.0x36.3,1.02,3.6,"Two of 18 mm, one above the other, glued in."
+own_N16_Z5_post_32,N16,N16/Z5,Backup jack,"steel, h6 pin",8.0x8.0x39.0,1.79,2.5,"Guide post 8h6x39, M5 thread in its upper end."
+own_N16_Z5_shaft_a,N16,N16/Z5,Backup jack,steel 6h6,6.0x103.0x6.0,2.91,3.7,"Shaft. Arms fixed with 2 mm spring pins, drilled through together."
+own_N16_Z5_bearing_a0,N16,N16/Z5,Backup jack,bronze bush 6x8x5.5,8.0x5.8x8.0,0.13,0.4,pressed in
+own_N16_Z5_bearing_a1,N16,N16/Z5,Backup jack,bronze bush 6x8x5.5,8.0x5.8x8.0,0.13,0.4,pressed in
+own_N16_Z5_arm_aL,N16,N16/Z5,Backup jack,steel 4 mm,35.9x4.0x12.2,0.8,1.8,"Arm, 28 mm from hole to hole."
+own_N16_Z5_arm_aR,N16,N16/Z5,Backup jack,steel 4 mm,35.9x4.0x12.2,0.8,1.8,"Arm, 28 mm from hole to hole."
+own_N16_Z5_shaft_b,N16,N16/Z5,Backup jack,steel 6h6,6.0x103.0x6.0,2.91,3.7,"Shaft. Arms fixed with 2 mm spring pins, drilled through together."
+own_N16_Z5_bearing_b0,N16,N16/Z5,Backup jack,bronze bush 6x8x5.5,8.0x5.8x8.0,0.13,0.4,pressed in
+own_N16_Z5_bearing_b1,N16,N16/Z5,Backup jack,bronze bush 6x8x5.5,8.0x5.8x8.0,0.13,0.4,pressed in
+own_N16_Z5_arm_bL,N16,N16/Z5,Backup jack,steel 4 mm,35.9x4.0x12.2,0.8,1.8,"Arm, 28 mm from hole to hole."
+own_N16_Z5_arm_bR,N16,N16/Z5,Backup jack,steel 4 mm,35.9x4.0x12.2,0.8,1.8,"Arm, 28 mm from hole to hole."
+own_N16_Z5_coupling_L,N16,N16/Z5,Backup jack,steel 1.5 mm,84.0x1.4x6.2,0.45,0.7,Couples the two shafts.
+own_N16_Z5_coupling_R,N16,N16/Z5,Backup jack,steel 1.5 mm,84.0x1.4x6.2,0.45,0.7,Couples the two shafts.
+own_N16_Z5_crank_L,N16,N16/Z5,Backup jack,steel 3 mm,13.2x3.0x13.9,0.21,0.5,"Crank for the actuator, 7.26 mm from hole to hole."
+own_N16_Z5_crank_R,N16,N16/Z5,Backup jack,steel 3 mm,13.2x3.0x13.9,0.21,0.5,"Crank for the actuator, 7.26 mm from hole to hole."
+own_N16_R7_plate,N16,N16/R7,Theta table,"EN AW-5083, milled plate 13 mm",230.0x540.0x13.0,1558.36,1614.6,"Table. Upper face flat within 0.05, covered with self-adhesive PTFE film 0.13 mm. Pivot bore 8H7 in the middle."
+own_N16_R7_wedge,N16,N16/R7,Theta table,"steel, bright flat",12.1x46.0x7.0,3.05,3.9,"Wedge 1 to 10. Both long faces drawn smooth, greased. M4 thread for the rod end, with lock nut."
+own_N16_R7_strap_1,N16,N16/R7,Theta table,steel 2 mm with a 2.2 mm packer,31.0x22.0x4.2,1.67,2.9,"Carries the actuator from below, foam tape between."
+own_N16_R7_strap_2,N16,N16/R7,Theta table,steel 2 mm with a 2.2 mm packer,31.0x22.0x4.2,1.67,2.9,"Carries the actuator from below, foam tape between."
+own_N16_R7_pivot,N16,N16/R7,Theta table,"steel, h6 pin",8.0x8.0x20.8,1.05,1.3,"Pivot pin 8h6x21, pressed into the table."
+own_N16_R7_pivot_bush,N16,N16/R7,Theta table,bronze bush 8x10x8,10.0x10.0x7.8,0.22,0.8,pressed into the turn plate

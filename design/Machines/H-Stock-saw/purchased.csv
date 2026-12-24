@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,Linear motor guide,axis H-Stock-saw/Y3,"CS-42, ball screw 5 mm lead",42x470x106,428.3,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+006,EPM coupler,magnet,"electropermanent magnet, pulsed on and off, holds without power",50x20x22,98.6,1266240 x2,Kendrion,,inside the space,
+014,Lock screw-234,axis H-Stock-saw/Y2,"CS-42, ball screw 5 mm lead, 8 mm screw",20x43x34,98.6,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+015,Lock screw-177,axis H-Stock-saw/Y2,"CS-42, ball screw 5 mm lead, 8 mm screw",20x43x34,98.6,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+020,Encoded stop,switch,"sensor or switch, 24 V PNP, three wires",15x29x38,10.0,E2S-W15 1M,Omron,,inside the space,
+021,Index motor,axis H-Stock-saw/X1,"Actuonix L12-30-100-12-I, built-in screw",20x78x14,98.6,Actuonix L12-30-100-12-I,Actuonix,,,
+022,Lot and length camera,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",87x28x24,10.0,IMX335-USB,Waveshare,,"beside the item, looks from 24 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at Blank; slotted holes give 8 mm of adjustment"
+024,Head,axis H-Stock-saw/R6,"A6-400W, 5:1 gearbox",137x70x350,456.7,A6-400W,StepperOnline,,,
+025,Slitting blade,mechanical,no wiring,2x140x140,98.6,2608837747,Bosch,,inside the space,"Clamped between two 44 mm flanges on a 20 mm nose. Kerf 1.6 instead of 2.0 mm, set in the cutting program"

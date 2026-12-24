@@ -1,0 +1,219 @@
+where,part,name,seam_m,pieces,minutes,rough_mill_min,mill_min,bench_min
+A-Regrip-cradle,001,Bed,0.48,5,26.8,35.8,46.9,40.0
+A-Service-holder,009,column,0.44,2,17.3,19.5,41.8,4.0
+C-Board-production,001,Bed,0.36,3,19.3,40.1,61.1,48.0
+C-Board-production,007,Tie,0.06,2,12.7,12.1,37.3,4.0
+C-Dry-pattern-bench,001,tool plate,1.1,5,34.2,26.3,56.1,70.0
+C-Offline-controls,001,Deck,0.51,5,27.1,30.2,73.1,50.0
+C-Passive-scanner,004,Tie,0.11,3,16.3,10.7,27.0,6.0
+C-Receiver-adapter,001,foot,0.39,3,19.7,17.6,45.7,24.0
+E-Conversion,001,Foot,1.7,7,47.4,20.5,43.8,22.0
+E-Distribution,001,Adapter,0.68,5,29.2,27.6,60.4,28.0
+E-Linear,001,mast,0.36,2,16.3,18.7,39.6,4.0
+E-Metrology,001,bed,0.49,3,20.9,21.2,32.1,6.0
+E-Rotary,001,foot,0.49,3,20.9,21.3,33.1,6.0
+E-Storage,001,Bed,0.4,3,19.8,33.6,62.2,6.0
+H-Datum-fixture,001,Master,0.52,3,21.2,34.1,61.1,56.0
+H-Finishing,001,Base,2.01,3,39.1,32.0,55.2,66.0
+H-Form-press,001,Foot,0.38,2,16.6,35.5,85.8,4.0
+H-Mill-drill,002,Captive pan,1.52,3,33.2,29.0,55.0,6.0
+H-Polymer,001,frame,4.01,5,69.1,47.4,82.8,326.0
+H-Stock-saw,001,Bed,0.72,3,23.6,47.5,73.0,24.0
+H-Turning,001,Column,0.29,2,15.5,19.5,47.2,82.0
+L-Dispatch-station,001,Base,0.38,5,25.6,15.8,25.8,24.0
+L-Issue-rack,020,bridge,0.23,2,14.8,11.0,19.0,4.0
+L-Lot-gate,001,Foot,0.4,5,25.8,18.6,28.6,16.0
+L-Recovery-bench,001,Deck,0.4,3,19.8,53.4,82.2,6.0
+N03,001,bed,0.64,5,28.7,37.8,59.0,130.0
+N06,004,Bin floor-1,1.68,5,41.1,9.4,17.4,10.0
+N06,005,Bin floor1,1.68,5,41.1,9.4,17.4,10.0
+N09,001,Bed,0.17,3,17.1,50.3,90.0,72.0
+N09,010,Tie,0.11,3,16.3,13.6,38.3,6.0
+N10,001,rear column,1.2,3,29.4,29.3,64.1,6.0
+N11,001,bed,0.6,3,22.2,25.5,37.7,80.0
+N15,001,sole,0.45,5,26.4,33.8,58.7,10.0
+N16,027,Skid body 1,5.34,9,97.1,46.2,57.1,102.0
+N19,001,Upright-355-295,0.32,3,18.8,10.6,21.4,26.0
+N19,002,Upright315-295,0.32,3,18.8,10.6,21.4,26.0
+N20,003,Rear curb,0.09,2,13.1,8.8,39.8,4.0
+S-Dry-exchange,001,Mount,2.55,7,57.6,36.9,80.5,32.0
+S-Reference-witness,001,Bed,0.32,3,18.8,23.2,61.8,146.0
+S-Service-cassette,001,Bed,0.56,5,27.7,36.6,65.9,50.0
+FRAME,043,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,044,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,045,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,046,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,047,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,048,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,049,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,050,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,051,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,052,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,053,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,054,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,055,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,056,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,057,Shelf panel,1.29,5,36.5,0,0,0
+FRAME,058,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,059,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,060,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,061,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,062,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,063,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,064,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,065,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,066,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,067,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,068,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,069,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,070,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,071,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,072,Shelf panel,1.29,5,36.5,0,0,0
+FRAME,073,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,074,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,075,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,076,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,077,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,078,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,079,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,080,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,081,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,082,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,083,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,084,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,085,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,086,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,087,Shelf panel,1.29,5,36.5,0,0,0
+FRAME,088,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,089,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,090,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,091,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,092,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,093,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,094,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,095,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,096,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,097,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,098,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,099,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,100,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,101,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,102,Shelf panel,1.29,5,36.5,0,0,0
+FRAME,103,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,104,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,105,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,106,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,107,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,108,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,109,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,110,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,111,Shelf panel,2.16,6,49.9,0,0,0
+FRAME,112,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,113,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,114,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,115,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,116,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,117,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,118,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,119,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,120,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,121,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,122,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,123,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,124,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,125,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,126,Shelf panel,1.29,5,36.5,0,0,0
+FRAME,127,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,128,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,129,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,130,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,131,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,132,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,133,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,134,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,135,Shelf panel,2.16,6,49.9,0,0,0
+FRAME,136,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,137,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,138,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,139,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,140,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,141,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,142,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,143,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,144,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,145,Shelf panel,2.62,7,58.4,0,0,0
+FRAME,146,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,147,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,148,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,149,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,150,Shelf panel,1.29,5,36.5,0,0,0
+FRAME,151,Deck beam,0.8,3,24.6,0,0,0
+FRAME,152,Deck beam,0.8,3,24.6,0,0,0
+FRAME,153,Deck beam,0.8,3,24.6,0,0,0
+FRAME,154,Deck beam,0.8,3,24.6,0,0,0
+FRAME,155,Deck beam,0.8,3,24.6,0,0,0
+FRAME,156,Deck beam,0.8,3,24.6,0,0,0
+FRAME,157,Deck beam,0.8,3,24.6,0,0,0
+FRAME,158,Deck beam,0.8,3,24.6,0,0,0
+FRAME,393,Deck foot,0.6,3,22.2,0,0,0
+FRAME,394,Deck foot,0.6,3,22.2,0,0,0
+FRAME,395,Deck foot,0.6,3,22.2,0,0,0
+FRAME,396,Deck foot,0.6,3,22.2,0,0,0
+FRAME,397,Deck foot,0.6,3,22.2,0,0,0
+FRAME,398,Deck foot,0.6,3,22.2,0,0,0
+FRAME,399,Deck foot,0.6,3,22.2,0,0,0
+FRAME,400,Deck foot,0.6,3,22.2,0,0,0
+FRAME,401,Deck foot,0.6,3,22.2,0,0,0
+FRAME,402,Deck foot,0.6,3,22.2,0,0,0
+FRAME,403,Deck foot,0.6,3,22.2,0,0,0
+FRAME,404,Deck foot,0.6,3,22.2,0,0,0
+FRAME,405,Deck foot,0.6,3,22.2,0,0,0
+FRAME,406,Deck foot,0.6,3,22.2,0,0,0
+FRAME,407,Deck foot,0.6,3,22.2,0,0,0
+FRAME,408,Deck foot,0.6,3,22.2,0,0,0
+FRAME,409,Sill,0.6,3,22.2,0,0,0
+FRAME,410,Sill,0.6,3,22.2,0,0,0
+FRAME,411,Sill,0.6,3,22.2,0,0,0
+FRAME,412,Sill,0.6,3,22.2,0,0,0
+FRAME,413,Sill,0.6,3,22.2,0,0,0
+FRAME,414,Sill,0.6,3,22.2,0,0,0
+FRAME,415,Sill,0.6,3,22.2,0,0,0
+FRAME,416,Sill,0.6,3,22.2,0,0,0
+FRAME,417,Sill,0.6,3,22.2,0,0,0
+FRAME,418,Sill,0.6,3,22.2,0,0,0
+FRAME,419,Sill,0.6,3,22.2,0,0,0
+FRAME,420,Sill,0.6,3,22.2,0,0,0
+FRAME,421,Sill,0.6,3,22.2,0,0,0
+FRAME,422,Sill,0.6,3,22.2,0,0,0
+FRAME,423,Sill,0.6,3,22.2,0,0,0
+FRAME,424,Sill,0.6,3,22.2,0,0,0
+FRAME,425,Sill,0.6,3,22.2,0,0,0
+FRAME,426,Sill,0.6,3,22.2,0,0,0
+FRAME,427,Sill,0.6,3,22.2,0,0,0
+FRAME,428,Sill,0.6,3,22.2,0,0,0
+FRAME,429,Sill,0.6,3,22.2,0,0,0
+FRAME,430,Sill,0.6,3,22.2,0,0,0
+FRAME,431,Sill,0.6,3,22.2,0,0,0
+FRAME,432,Sill,0.6,3,22.2,0,0,0
+FRAME,433,Sill,0.6,3,22.2,0,0,0
+FRAME,434,Sill,0.6,3,22.2,0,0,0
+FRAME,435,Sill,0.6,3,22.2,0,0,0
+FRAME,436,Sill,0.6,3,22.2,0,0,0
+GUARD,1,panel front,1.0,5,33.0,0,0,0
+GUARD,2,panel front,1.0,5,33.0,0,0,0
+GUARD,3,panel front,1.0,5,33.0,0,0,0
+GUARD,4,door front,1.2,6,38.4,0,0,0
+GUARD,5,panel front,1.0,5,33.0,0,0,0
+GUARD,6,panel front,1.0,5,33.0,0,0,0
+GUARD,1,panel back,1.0,5,33.0,0,0,0
+GUARD,2,panel back,1.0,5,33.0,0,0,0
+GUARD,3,panel back,1.0,5,33.0,0,0,0
+GUARD,4,door back,1.2,6,38.4,0,0,0
+GUARD,5,panel back,1.0,5,33.0,0,0,0
+GUARD,6,panel back,1.0,5,33.0,0,0,0
+GUARD,1,panel left end,1.0,5,33.0,0,0,0
+GUARD,2,door left end,1.2,6,38.4,0,0,0
+GUARD,3,panel left end,1.0,5,33.0,0,0,0
+GUARD,1,panel right end,1.0,5,33.0,0,0,0
+GUARD,2,panel right end,1.0,5,33.0,0,0,0
+GUARD,3,panel right end,1.0,5,33.0,0,0,0

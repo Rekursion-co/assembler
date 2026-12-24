@@ -1,0 +1,172 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,H-Assembly-jig-E019,1,bed,969.0,2006.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,969.0,2072.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,969.0,2138.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,969.0,2204.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2006.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2072.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2138.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E019,1,bed,1031.0,2204.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E007,1,bed,880.0,2307.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E008,1,bed,1120.0,2307.5,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E005,1,bed,865.0,2340.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E005,1,bed,865.0,2405.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E005,1,bed,865.0,2470.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E005,1,bed,885.0,2340.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E005,1,bed,885.0,2405.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E005,1,bed,885.0,2470.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E006,1,bed,1115.0,2340.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E006,1,bed,1115.0,2405.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E006,1,bed,1115.0,2470.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E006,1,bed,1135.0,2340.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E006,1,bed,1135.0,2405.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E006,1,bed,1135.0,2470.0,470.0,z,-1,3.3,10.0,tapped,4,,0,0,9.3
+001,H-Assembly-jig-E004,1,bed,1265.0,2240.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E004,1,bed,1311.0,2270.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E003,1,bed,1105.0,2128.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E003,1,bed,1135.0,2200.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E002,1,bed,865.0,2128.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E002,1,bed,895.0,2200.0,470.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,H-Assembly-jig-E001,1,bed,745.0,2235.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,745.0,2275.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,828.917,2235.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,828.917,2275.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,912.833,2235.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,912.833,2275.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,996.75,2235.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,996.75,2275.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,1080.667,2235.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,1080.667,2275.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,1164.583,2235.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,1164.583,2275.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,1248.5,2235.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-E001,1,bed,1248.5,2275.0,470.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+001,H-Assembly-jig-B001-1,1,bed,685.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,685.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,775.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,775.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,865.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,865.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,955.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,955.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1045.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1045.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1135.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1135.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1225.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1225.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1315.0,2000.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-B001-1,1,bed,1315.0,2480.0,470.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+001,H-Assembly-jig-BR005,1,bed,1047.5,2085.5,460.0,z,1,5.5,10.0,clearance,5,,0.0,0.0,0
+001,H-Assembly-jig-BR006,1,bed,1086.5,2124.5,460.0,z,1,5.5,10.0,clearance,5,,0.0,0.0,0
+001,H-Assembly-jig-BR007,1,bed,1047.5,2124.5,460.0,z,1,5.5,10.0,clearance,5,,0.0,0.0,0
+001,H-Assembly-jig-BR008,1,bed,1086.5,2085.5,460.0,z,1,5.5,10.0,clearance,5,,0.0,0.0,0
+001,H-Assembly-jig-BR009,1,bed,950.5,2041.05,470.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+001,H-Assembly-jig-BR010,1,bed,961.5,2168.05,470.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+001,H-Assembly-jig-BR011,1,bed,950.5,2168.05,470.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+001,H-Assembly-jig-BR012,1,bed,961.5,2041.05,470.0,z,-1,4.2,8.1,tapped,5,,0.0,0.0,6.5
+005,H-Assembly-jig-E005,3,kit ledge-140,865.0,2340.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+005,H-Assembly-jig-E005,3,kit ledge-140,865.0,2405.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+005,H-Assembly-jig-E005,3,kit ledge-140,865.0,2470.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+005,H-Assembly-jig-E005,3,kit ledge-140,885.0,2340.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+005,H-Assembly-jig-E005,3,kit ledge-140,885.0,2405.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+005,H-Assembly-jig-E005,3,kit ledge-140,885.0,2470.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+006,H-Assembly-jig-E006,4,kit ledge110,1115.0,2340.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+006,H-Assembly-jig-E006,4,kit ledge110,1115.0,2405.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+006,H-Assembly-jig-E006,4,kit ledge110,1115.0,2470.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+006,H-Assembly-jig-E006,4,kit ledge110,1135.0,2340.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+006,H-Assembly-jig-E006,4,kit ledge110,1135.0,2405.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+006,H-Assembly-jig-E006,4,kit ledge110,1135.0,2470.0,485.0,z,-1,4.5,15.0,clearance,4,counterbore,8.0,4.3,0
+009,H-Assembly-jig-E010,9,jaw-120,871.0,2203.0,487.0,y,-1,3.3,6.0,tapped,4,,0,0,4.0
+009,H-Assembly-jig-E010,9,jaw-120,889.0,2203.0,487.0,y,-1,3.3,6.0,tapped,4,,0,0,4.0
+009,H-Assembly-jig-E009,9,jaw-120,869.0,2174.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+009,H-Assembly-jig-E009,9,jaw-120,869.0,2190.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+009,H-Assembly-jig-E009,9,jaw-120,891.0,2174.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+009,H-Assembly-jig-E009,9,jaw-120,891.0,2190.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+011,H-Assembly-jig-E012,16,jaw120,1111.0,2203.0,487.0,y,-1,3.3,6.0,tapped,4,,0,0,4.0
+011,H-Assembly-jig-E012,16,jaw120,1129.0,2203.0,487.0,y,-1,3.3,6.0,tapped,4,,0,0,4.0
+011,H-Assembly-jig-E011,16,jaw120,1109.0,2174.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+011,H-Assembly-jig-E011,16,jaw120,1109.0,2190.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+011,H-Assembly-jig-E011,16,jaw120,1131.0,2174.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+011,H-Assembly-jig-E011,16,jaw120,1131.0,2190.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+013,H-Assembly-jig-E013,21,end ram,1265.0,2248.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+013,H-Assembly-jig-E013,21,end ram,1285.0,2262.0,493.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+014,H-Assembly-jig-E014,6,datum-180,816.1,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+014,H-Assembly-jig-E014,6,datum-180,823.9,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+015,H-Assembly-jig-E015,7,datum-60,936.1,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+015,H-Assembly-jig-E015,7,datum-60,943.9,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+016,H-Assembly-jig-E016,13,datum60,1056.1,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+016,H-Assembly-jig-E016,13,datum60,1063.9,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+017,H-Assembly-jig-E017,14,datum180,1176.1,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+017,H-Assembly-jig-E017,14,datum180,1183.9,2297.5,494.0,z,-1,2.4,14.0,clearance,2,counterbore,4.4,8.0,0
+018,H-Assembly-jig-E018,19,end stop,752.5,2245.0,494.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+018,H-Assembly-jig-E018,19,end stop,752.5,2265.0,494.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-E023,23,truck,971.0,2050.0,508.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,H-Assembly-jig-E023,23,truck,1029.0,2096.0,508.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+021,H-Assembly-jig-E022,23,truck,971.0,2057.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-E022,23,truck,971.0,2084.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-E022,23,truck,1029.0,2057.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-E022,23,truck,1029.0,2084.5,508.0,z,-1,4.5,14.0,clearance,4,counterbore,8.0,4.3,0
+021,H-Assembly-jig-BR001,23,truck,966.0,2043.9,497.9,x,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+021,H-Assembly-jig-BR002,23,truck,966.0,2075.9,504.9,x,1,2.5,5.5,tapped,3,,0.0,0.0,4.5
+021,H-Assembly-jig-BR003,23,truck,1034.0,2043.0,504.0,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+021,H-Assembly-jig-BR004,23,truck,1034.0,2092.0,504.0,x,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+021,H-Assembly-jig-BR015,23,truck,982.35,2103.0,499.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+021,H-Assembly-jig-BR016,23,truck,1021.35,2103.0,503.5,y,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+031,H-Assembly-jig-E028,26,beam,975.0,2134.0,596.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+031,H-Assembly-jig-E029,26,beam,1025.0,2134.0,596.0,z,-1,4.5,16.0,clearance,4,counterbore,8.0,4.3,0
+031,H-Assembly-jig-E025,26,beam,986.5,2169.0,588.0,y,-1,4.5,56.0,clearance,4,countersunk,8,2.48,0
+031,H-Assembly-jig-E025,26,beam,1013.5,2169.0,588.0,y,-1,4.5,56.0,clearance,4,countersunk,8,2.48,0
+031,H-Assembly-jig-SL01,26,beam,975.0,2155.0,596.0,z,-1,10.0,16.0,clearance,0,,0.0,0.0,0
+031,H-Assembly-jig-SL02,26,beam,1000.0,2165.0,596.0,z,-1,2.5,12.0,tapped,3,,0,0,6.6
+031,H-Assembly-jig-SL03,26,beam,1000.0,2145.0,596.0,z,-1,2.5,12.0,tapped,3,,0,0,6.6
+031,H-Assembly-jig-SL04,26,beam,975.0,2122.0,596.0,z,-1,2.5,12.0,tapped,3,,0,0,6.6
+031,H-Assembly-jig-SL05,26,beam,1025.0,2122.0,596.0,z,-1,2.5,12.0,tapped,3,,0,0,6.6
+031,H-Assembly-jig-SL06,26,beam,1025.0,2155.0,596.0,z,-1,10.0,16.0,clearance,0,,0.0,0.0,0
+031,H-Assembly-jig-BR013,26,beam,962.0,2117.5,584.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+031,H-Assembly-jig-BR014,26,beam,962.0,2134.5,590.5,x,1,4.2,7.1,tapped,5,,0.0,0.0,5.5
+032,H-Assembly-jig-E025,25,lift carriage,986.5,2113.0,588.0,y,-1,3.3,11.0,tapped,4,,0,0,9.0
+032,H-Assembly-jig-E025,25,lift carriage,1013.5,2113.0,588.0,y,-1,3.3,11.0,tapped,4,,0,0,9.0
+032,H-Assembly-jig-E024,25,lift carriage,973.0,2113.0,537.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+032,H-Assembly-jig-E024,25,lift carriage,1027.0,2113.0,597.0,y,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+034,H-Assembly-jig-B001-1,B001,Sole plate,685.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,685.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,775.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,775.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,865.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,865.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,955.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,955.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1045.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1045.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1135.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1135.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1225.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1225.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1315.0,2000.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+034,H-Assembly-jig-B001-1,B001,Sole plate,1315.0,2480.0,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+035,H-Assembly-jig-E016,2a,sole body 1,1056.1,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E016,2a,sole body 1,1063.9,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E017,2a,sole body 1,1176.1,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E017,2a,sole body 1,1183.9,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E014,2a,sole body 1,816.1,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E014,2a,sole body 1,823.9,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E015,2a,sole body 1,936.1,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E015,2a,sole body 1,943.9,2297.5,480.0,z,-1,1.6,5.0,tapped,2,,0,0,4.0
+035,H-Assembly-jig-E018,2a,sole body 1,752.5,2245.0,480.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+035,H-Assembly-jig-E018,2a,sole body 1,752.5,2265.0,480.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+035,H-Assembly-jig-E001,2a,sole body 1,745.0,2235.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,745.0,2275.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,828.917,2235.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,828.917,2275.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,912.833,2235.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,912.833,2275.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,996.75,2235.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,996.75,2275.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,1080.667,2235.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,1080.667,2275.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,1164.583,2235.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,1164.583,2275.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,1248.5,2235.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-E001,2a,sole body 1,1248.5,2275.0,480.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+035,H-Assembly-jig-L2-20,2b,sole body 2,1260.0,2239.2,475.0,x,-1,2.5,6.5,tapped,3,,0,0,6.0

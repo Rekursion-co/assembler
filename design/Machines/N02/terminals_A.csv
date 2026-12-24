@@ -1,0 +1,100 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,RL8,1,N02-41 N02/Y1 Spring return push solenoid
+2,RL8,2,N02-40 N02/Y1 Spring return push solenoid
+2,RL8,3,N02-4 N02/Y1 Spring return push solenoid
+2,RL8,4,N02-39 N02/Y1 Spring return push solenoid
+2,RL8,5,N02-9 N02/Y1 Spring return push solenoid
+2,RL8,6,N02-6 N02/Y1 Spring return push solenoid
+2,RL8,7,N02-36 N02/Y1 Spring return push solenoid
+2,RL8,8,N02-35 N02/Y1 Spring return push solenoid
+2,RL8,9,N02-41 Dock code 1
+2,RL8,10,N02-41 Dock code 2
+2,RL8,11,N02-41 Dock code 3
+2,RL8,12,N02-41 Dock code 4
+2,RL8,13,N02-41 Lock prox
+2,RL8,14,N02-41 Release prox
+2,RL8,15,N02-41 Left seat switch
+2,RL8,16,N02-41 Right seat switch
+3,DIO8,1,N02-41 Rear seat switch
+3,DIO8,2,N02-41 Beam sender
+3,DIO8,3,N02-41 Beam receiver
+3,DIO8,4,N02-40 Dock code 1
+3,DIO8,5,N02-40 Dock code 2
+3,DIO8,6,N02-40 Dock code 3
+3,DIO8,7,N02-40 Dock code 4
+3,DIO8,8,N02-40 Lock prox
+4,DIO8,1,N02-40 Release prox
+4,DIO8,2,N02-40 Left seat switch
+4,DIO8,3,N02-40 Right seat switch
+4,DIO8,4,N02-40 Rear seat switch
+4,DIO8,5,N02-40 Beam sender
+4,DIO8,6,N02-40 Beam receiver
+4,DIO8,7,N02-4 Dock code 1
+4,DIO8,8,N02-4 Dock code 2
+5,DIO8,1,N02-4 Dock code 3
+5,DIO8,2,N02-4 Dock code 4
+5,DIO8,3,N02-4 Lock prox
+5,DIO8,4,N02-4 Release prox
+5,DIO8,5,N02-4 Left seat switch
+5,DIO8,6,N02-4 Right seat switch
+5,DIO8,7,N02-4 Rear seat switch
+5,DIO8,8,N02-4 Beam sender
+6,DIO8,1,N02-4 Beam receiver
+6,DIO8,2,N02-39 Dock code 1
+6,DIO8,3,N02-39 Dock code 2
+6,DIO8,4,N02-39 Dock code 3
+6,DIO8,5,N02-39 Dock code 4
+6,DIO8,6,N02-39 Lock prox
+6,DIO8,7,N02-39 Release prox
+6,DIO8,8,N02-39 Left seat switch
+7,DIO8,1,N02-39 Right seat switch
+7,DIO8,2,N02-39 Rear seat switch
+7,DIO8,3,N02-39 Beam sender
+7,DIO8,4,N02-39 Beam receiver
+7,DIO8,5,N02-9 Dock code 1
+7,DIO8,6,N02-9 Dock code 2
+7,DIO8,7,N02-9 Dock code 3
+7,DIO8,8,N02-9 Dock code 4
+8,DIO8,1,N02-9 Lock prox
+8,DIO8,2,N02-9 Release prox
+8,DIO8,3,N02-9 Left seat switch
+8,DIO8,4,N02-9 Right seat switch
+8,DIO8,5,N02-9 Rear seat switch
+8,DIO8,6,N02-9 Beam sender
+8,DIO8,7,N02-9 Beam receiver
+8,DIO8,8,N02-6 Dock code 1
+9,DIO8,1,N02-6 Dock code 2
+9,DIO8,2,N02-6 Dock code 3
+9,DIO8,3,N02-6 Dock code 4
+9,DIO8,4,N02-6 Lock prox
+9,DIO8,5,N02-6 Release prox
+9,DIO8,6,N02-6 Left seat switch
+9,DIO8,7,N02-6 Right seat switch
+9,DIO8,8,N02-6 Rear seat switch
+10,DIO8,1,N02-6 Beam sender
+10,DIO8,2,N02-6 Beam receiver
+10,DIO8,3,N02-36 Dock code 1
+10,DIO8,4,N02-36 Dock code 2
+10,DIO8,5,N02-36 Dock code 3
+10,DIO8,6,N02-36 Dock code 4
+10,DIO8,7,N02-36 Lock prox
+10,DIO8,8,N02-36 Release prox
+11,DIO8,1,N02-36 Left seat switch
+11,DIO8,2,N02-36 Right seat switch
+11,DIO8,3,N02-36 Rear seat switch
+11,DIO8,4,N02-36 Beam sender
+11,DIO8,5,N02-36 Beam receiver
+11,DIO8,6,N02-35 Dock code 1
+11,DIO8,7,N02-35 Dock code 2
+11,DIO8,8,N02-35 Dock code 3
+12,DIO8,1,N02-35 Dock code 4
+12,DIO8,2,N02-35 Lock prox
+12,DIO8,3,N02-35 Release prox
+12,DIO8,4,N02-35 Left seat switch
+12,DIO8,5,N02-35 Right seat switch
+12,DIO8,6,N02-35 Rear seat switch
+12,DIO8,7,N02-35 Beam sender
+12,DIO8,8,N02-35 Beam receiver

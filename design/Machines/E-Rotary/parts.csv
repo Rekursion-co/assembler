@@ -1,0 +1,41 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,foot,1 2 3,MAKE,EN AW-6082-T651,240x480x340,9.4245,"clear anodise 10 um, mask bores",mechanical,680.3,18
+002,braked bearing cassette,17,BUY,purchased,104x104x24,0.2039,none,mechanical,110.0,0
+003,indexed pitch plate,18,MAKE,"C45 ground, h6",122x122x8,0.7341,zinc phosphate and oil,loose tool or test piece,16.3,2
+004,removable keyed nest,19,MAKE,EN AW-6082-T651,90x90x6,0.1031,"clear anodise 10 um, mask bores",loose tool or test piece,16.3,6
+005,back iron0,20,MAKE,"C45 ground, h6",108x108x6,0.4315,zinc phosphate and oil,loose tool or test piece,35.0,16
+006,captured pole 0-0,21,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+007,captured pole 0-1,22,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+008,captured pole 0-2,23,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+009,captured pole 0-3,24,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+010,captured pole 0-4,25,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+011,captured pole 0-5,26,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+012,captured pole 0-6,27,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+013,captured pole 0-7,28,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+014,G10 skin0,29,MAKE,G10/FR-4 glass laminate,108x108x2,0.0458,none,loose tool or test piece,35.0,6
+015,keyed spacer,40,MAKE,"C45 ground, h6",24x24x6,0.0213,zinc phosphate and oil,loose tool or test piece,10.0,4
+016,G10 skin1,39,MAKE,G10/FR-4 glass laminate,108x108x2,0.0458,none,loose tool or test piece,35.0,18
+017,captured pole 1-0,31,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+018,captured pole 1-1,32,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+019,captured pole 1-2,33,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+020,captured pole 1-3,34,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+021,captured pole 1-4,35,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+022,captured pole 1-5,36,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+023,captured pole 1-6,37,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+024,captured pole 1-7,38,BUY,purchased,20x20x10,0.0031,none,loose tool or test piece,35.0,0
+025,back iron1,30,MAKE,"C45 ground, h6",108x108x6,0.4315,zinc phosphate and oil,loose tool or test piece,35.0,6
+026,retaining flange,41,MAKE,"C45 ground, h6",46x46x6,0.0783,zinc phosphate and oil,loose tool or test piece,35.0,2
+027,rim gauge,16,BUY,purchased,14x12x20,0.0034,none,analog,10.0,0
+028,friction shoe (drawn in Units/),12,UNIT,NBR 70 Shore A,42x42x5,0.0083,,mechanical,10.0,0
+029,radial Hall pair,15,BUY,FR-4 assembly,14x12x56,0.0179,none,analog,10.0,1
+030,probe arm,13,MAKE,EN AW-6082-T651,40x12x12,0.0156,"clear anodise 10 um, mask bores",mechanical,10.0,1
+031,encoder servo,11,BUY,purchased,60x60x38,0.55,none,axis E-Rotary/R3,10.0,0
+032,braked Z guide-40,8,BUY,purchased,24x72x30,0.0518,none,axis E-Rotary/Z2,48.0,0
+033,braked Z guide16,9,BUY,purchased,24x72x30,0.0518,none,axis E-Rotary/Z2,35.0,0
+034,guided quill,10,MAKE,"C45 ground, h6",32x32x32,0.2525,zinc phosphate and oil,mechanical,35.0,3
+035,cantilever,14 7,MAKE,EN AW-6082-T651,148x350x63,2.8167,"clear anodise 10 um, mask bores",mechanical,222.9,17
+036,saddle,6,MAKE,S275JR,160x120x25,3.768,zinc phosphate and oil,mechanical,268.9,11
+037,guided belt module,4,BUY,purchased,200x440x40,3.52,none,mechanical,662.4,0
+038,feed motor,5,BUY,purchased,80x38x40,0.1216,none,axis E-Rotary/Y1,35.0,0
+039,Sole plate,B001,MAKE,EN AW-6082-T651,252x678x10,4.6131,"clear anodise 10 um, mask bores",mechanical,551.6,12
+040,Land 17 braked bearing cassette,B002,MAKE,EN AW-6082-T651,50x50x116,0.783,"clear anodise 10 um, mask bores",mechanical,112.3,6

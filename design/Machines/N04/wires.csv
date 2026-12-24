@@ -1,0 +1,11 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,N04/X1 cross guide,27,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-09.4,motor cable,2,,5.0,48,2.5,
+W002,N04/X2 X cam box,21,"setpoint, position, 12 V, 0 V",AO8,2,1,shielded signal,5,0.25,0.96,12,0.25,0.31
+W003,N04/Y3 encoded belt brake,5,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-10.1,motor cable,2,,5.0,48,2.5,
+W004,N04/Y5 Y cam box,19,"setpoint, position, 12 V, 0 V",AO8,2,2,shielded signal,5,0.25,0.81,12,0.25,0.26
+W005,N04/Z7 probe slide,28,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-10.2,motor cable,2,,5.0,48,2.5,
+W006,switch magnet,8,"electropermanent magnet, pulsed on and off, holds without power",RL8,4,1,power,5,0.75,0.91,24,0.5,0.1
+W007,probe0,31,"sensor or switch, 24 V PNP, three wires",RL8,4,10,signal,3,0.25,1.14,24,0.02,0.01
+W008,probe1,32,"sensor or switch, 24 V PNP, three wires",RL8,4,11,signal,3,0.25,0.98,24,0.02,0.01
+W009,probe2,33,"sensor or switch, 24 V PNP, three wires",RL8,4,12,signal,3,0.25,1.09,24,0.02,0.01
+W010,strobed camera,25,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.86,24,0.02,0.01

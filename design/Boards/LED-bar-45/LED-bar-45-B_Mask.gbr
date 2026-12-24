@@ -1,0 +1,17 @@
+%TF.GenerationSoftware,Build32,boards.py*%
+%TF.FileFunction,Soldermask,Bot*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+%ADD10C,2.1*%
+G01*
+D10*
+X-19300000Y3800000D03*
+D10*
+X-9100000Y3800000D03*
+D10*
+X2300000Y3800000D03*
+D10*
+X12500000Y3800000D03*
+M02*

@@ -1,0 +1,45 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1,MAKE,EN AW-6082-T651,640x600x8,8.2944,"clear anodise 10 um, mask bores",mechanical,345.9,62
+002,Servo wedge liftL,2 3 4,BUY,purchased,48x540x110,1.7136,none,axis C-Passive-scanner/Z2,224.9,0
+003,Servo wedge liftR,15 16,BUY,purchased,48x540x68,1.6222,none,axis C-Passive-scanner/Z2,138.0,0
+004,Tie,5 18 28,MAKE,S275JR,232x356x12,1.6383,zinc phosphate and oil,mechanical,228.4,12
+005,End braceL,8,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
+006,End braceR,21,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
+007,LugL,7,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3
+008,LugR,20,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3
+009,SkidL,6,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,10.8,7
+010,SkidR,19,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,7
+011,PCB,29,BUY,FR-4 assembly,160x120x2,0.073,none,loose tool or test piece,10.0,4
+012,ColumnL,9,MAKE,EN AW-6082-T651,30x110x170,1.5147,"clear anodise 10 um, mask bores",mechanical,170.4,10
+013,ColumnR,22,MAKE,EN AW-6082-T651,30x110x170,1.5147,"clear anodise 10 um, mask bores",mechanical,160.8,10
+014,Contact0L,10,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+015,Contact1L,11,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+016,Contact2L,12,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+017,Contact3L,13,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+018,Contact4L,14,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+019,Contact0R,23,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+020,Contact1R,24,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+021,Contact2R,25,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,50.8,0
+022,Contact3R,26,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+023,Contact4R,27,BUY,spring contact probe,2x2x13,0.0004,none,mechanical,35.0,0
+024,Guide web 0,30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56,MAKE,POM-C natural,320x110x18,0.8882,none,mechanical,170.4,36
+025,Ram0,64,MAKE,"C45 ground, h6",6x6x32,0.0071,zinc phosphate and oil,mechanical,35.0,0
+026,Ram1,69,MAKE,"C45 ground, h6",6x6x32,0.0071,zinc phosphate and oil,mechanical,35.0,0
+027,Ram2,74,MAKE,"C45 ground, h6",6x6x32,0.0071,zinc phosphate and oil,mechanical,35.0,0
+028,Ram3,79,MAKE,"C45 ground, h6",6x6x32,0.0071,zinc phosphate and oil,mechanical,50.8,0
+029,Passive reference bank,59,BUY,purchased,62x84x25,0.1302,none,mechanical,36.9,0
+030,Camera,57,BUY,purchased,40x24x30,0.0288,none,camera,10.0,0
+031,Battery ohmmeter and relay bank,58,BUY,purchased,62x84x45,0.2344,none,relays14,113.7,0
+032,Load servo0,60 61 62 63,BUY,purchased,18x18x58,0.0164,none,axis C-Passive-scanner/Z3,35.0,0
+033,Load servo1,65 66 67 68,BUY,purchased,18x18x58,0.0164,none,axis C-Passive-scanner/Z4,35.0,0
+034,Load servo2,70 71 72 73,BUY,purchased,18x18x58,0.0164,none,axis C-Passive-scanner/Z5,35.0,0
+035,Load servo3,75 76 77 78,BUY,purchased,18x18x58,0.0164,none,axis C-Passive-scanner/Z6,35.0,0
+036,Sole plate,B001,MAKE,EN AW-6082-T651,652x819.5x10,14.4265,"clear anodise 10 um, mask bores",mechanical,345.9,32
+037,Land 6 SkidL,B002,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+038,Land 6 SkidL,B003,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+039,Land 19 SkidR,B004,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.1,2
+040,Land 19 SkidR,B005,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+041,Land 8 End braceL,B006,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+042,Land 8 End braceL,B007,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+043,Land 21 End braceR,B008,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+044,Land 21 End braceR,B009,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2

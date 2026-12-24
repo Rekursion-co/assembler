@@ -1,0 +1,49 @@
+sequence,step,axis,start,target,seconds
+nominal,1,N20/Z3,0.0,12.0,0.372
+nominal,8,N20/Y2,0.0,240.0,1.665
+nominal,9,N20/Z3,12.0,0.0,0.372
+nominal,10,N20/Y2,240.0,-20.0,1.735
+nominal,11,N20/Z3,0.0,12.0,0.372
+nominal,12,N20/Y2,-20.0,0.0,0.481
+nominal,13,N20/X1,0.0,20.0,0.481
+nominal (way back),14,N20/Z3,12.0,0.0,0.372
+nominal (way back),14,N20/X1,20.0,0.0,0.481
+parent,1,N20/Z3,0.0,12.0,0.372
+parent (way back),2,N20/Z3,12.0,0.0,0.372
+supply,1,N20/Z3,0.0,12.0,0.372
+supply (way back),2,N20/Z3,12.0,0.0,0.372
+bridge,1,N20/Z3,0.0,12.0,0.372
+bridge,8,N20/Y2,0.0,240.0,1.665
+bridge,9,N20/Z3,12.0,0.0,0.372
+bridge,10,N20/Y2,240.0,-20.0,1.735
+bridge,11,N20/Z3,0.0,12.0,0.372
+bridge,12,N20/Y2,-20.0,0.0,0.481
+bridge,13,N20/X1,0.0,20.0,0.481
+bridge,14,N20/X1,20.0,5.0,0.416
+bridge,15,N20/X1,5.0,20.0,0.416
+bridge (way back),16,N20/Z3,12.0,0.0,0.372
+bridge (way back),16,N20/X1,20.0,0.0,0.481
+high,1,N20/Z3,0.0,12.0,0.372
+high (way back),2,N20/Z3,12.0,0.0,0.372
+blackout,1,N20/Z3,0.0,12.0,0.372
+blackout (way back),2,N20/Z3,12.0,0.0,0.372
+residue,1,N20/Z3,0.0,12.0,0.372
+residue,8,N20/Y2,0.0,240.0,1.665
+residue,9,N20/Z3,12.0,0.0,0.372
+residue,10,N20/Y2,240.0,-20.0,1.735
+residue,11,N20/Z3,0.0,12.0,0.372
+residue,12,N20/Y2,-20.0,0.0,0.481
+residue,13,N20/X1,0.0,20.0,0.481
+residue (way back),14,N20/Z3,12.0,0.0,0.372
+residue (way back),14,N20/X1,20.0,0.0,0.481
+shutter,1,N20/Z3,0.0,12.0,0.372
+shutter,8,N20/Y2,0.0,240.0,1.665
+shutter,9,N20/Z3,12.0,0.0,0.372
+shutter,10,N20/Y2,240.0,-20.0,1.735
+shutter,11,N20/Z3,0.0,12.0,0.372
+shutter,12,N20/Y2,-20.0,0.0,0.481
+shutter,13,N20/X1,0.0,20.0,0.481
+shutter (way back),14,N20/Z3,12.0,0.0,0.372
+shutter (way back),14,N20/X1,20.0,0.0,0.481
+tare,1,N20/Z3,0.0,12.0,0.372
+tare (way back),2,N20/Z3,12.0,0.0,0.372

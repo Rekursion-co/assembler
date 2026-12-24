@@ -1,0 +1,9 @@
+no,test,where,passes_if,result,instrument,name,date
+E1,Visual check,"Cables, colours, terminals tight, labels",complete,,,,
+E2,Protective conductor,"Every frame part, cabinet, motor, tank to the main earth bar",below 0.1 ohm,,,,
+E3,Insulation 500 V,"230 V circuits against earth, drives unplugged",above 1 Mohm,,,,
+E4,Polarity,Every 230 V outlet and drive,correct,,,,
+E5,Loop impedance,Every 230 V circuit,breaker trips in 0.4 s,,,,
+E6,Residual current device,Each device at 1 and 5 times 30 mA,below 300 ms and 40 ms,,,,
+E7,Low voltage,"48, 24, 12 and 5 V on every rail under load",within 5 %,,,,
+E8,Contactors,Weld test: one contactor held closed by hand,the controller does not start,,,,

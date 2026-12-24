@@ -1,0 +1,27 @@
+step,fit,units,members,route,path,joints,minutes
+0,024 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,010 ServicePack (start a bench sub-assembly),1,27,,place in bench vice or on datum plate,,2
+2,009 ContactBoard,1,29,"[[2, 1, 0]]",-z,S-Service-cassette-E011:screw 2xM4x8 2.8 Nm,1.7
+3,011 Tag,1,28,"[[2, 1, 0]]",-z,S-Service-cassette-E014:screw 2xM2.5x5 0.7 Nm,2.0
+4,012 Keeper,1,26,"[[2, 1, 0]]",-z,S-Service-cassette-E015:screw 6xM4x10 2.8 Nm,3.1
+5,010 ServicePack (start a bench sub-assembly),1,27,,place in bench vice or on datum plate,,2
+6,001 Bed,1,1 2 3 9 10,"[[2, 1, 0]]",-z,S-Service-cassette-B001-1:screw 12xM5x16 5.5 Nm,7.2
+7,016 LGuide,1,4 5,"[[2, 1, 0]]",-z,S-Service-cassette-E021:screw 2xM4x10 2.8 Nm; S-Service-cassette-E022:screw 2xM4x10 2.8 Nm,10.4
+8,021 LRib,1,6,"[[2, 1, 0]]",-z,S-Service-cassette-E027:screw 4xM4x16 2.8 Nm,2.4
+9,019 Cross,1,18,"[[2, 1, 0]]",-z,S-Service-cassette-E028:screw 3xM4x20 2.8 Nm,2.0
+10,022 RRib (start a bench sub-assembly),1,13,,place in bench vice or on datum plate,,2
+11,023 Rack,1,17,"[[2, 1, 0]]",-z,S-Service-cassette-E035:bond,5
+12,022 RRib (sub-assembly of 2),2,13 17,"[[2, 1, 0]]",-z,S-Service-cassette-E033:screw 2xM4x20 2.8 Nm,1.7
+13,002 LPad,1,7,"[[1, -1, 0]]",+y,S-Service-cassette-E001:screw 2xM6x25 9.5 Nm,1.7
+14,003 RPad,1,14,"[[1, -1, 0]]",+y,S-Service-cassette-E002:screw 2xM4x20 2.8 Nm,1.7
+15,004 LLoad,1,8,"[[1, -1, 0]]",+y,S-Service-cassette-E003:screw 3xM4x10 2.8 Nm,2.0
+16,005 RLoad,1,15,"[[1, -1, 0]]",+y,S-Service-cassette-E004:screw 3xM4x10 2.8 Nm,2.0
+17,006 PlugDrive,1,32 31 34 35 33,"[[2, 1, 0]]",-z,S-Service-cassette-E005:bond,5
+18,007 DatumEye,1,36,"[[2, 1, 0]]",-z,S-Service-cassette-L36-35:screw 2xM4x8 2.8 Nm; S-Service-cassette-E006:screw 2xM4x8 2.8 Nm,2.4
+19,008 Pogo,1,30,"[[2, 1, 0]]",-z,S-Service-cassette-E013:screw 1xM4x16 2.8 Nm,1.4
+20,015 Ram,1,23 19 20 21 22,"[[1, -1, 0]]",+y,S-Service-cassette-E030:screw 2xM4x16 2.8 Nm; S-Service-cassette-L21-18:screw 2xM4x16 2.8 Nm,2.4
+21,013 FluxLatch,1,24,"[[1, -1, 0]]",+y,S-Service-cassette-E018:screw 2xM4x8 2.8 Nm,1.7
+22,014 Reader,1,25,"[[1, -1, 0]]",+y,S-Service-cassette-E017:screw 2xM4x8 2.8 Nm,1.7
+23,017 RGuide,1,11,"[[1, -1, 0]]",+y,S-Service-cassette-E024:screw 2xM4x10 2.8 Nm,9.7
+24,018 RShoe,1,12,"[[1, -1, 0]]",+y,S-Service-cassette-E034:screw 10xM4x16 2.8 Nm,4.5
+25,020 DrivePinion,1,16,"[[1, -1, 0]]",+y,S-Service-cassette-E026:screw 2xM4x8 2.8 Nm,1.7

@@ -1,0 +1,18 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,J382,carriage of Z servo guide,"2 x M3x10, 2 x M3x12",1.0,from the front (towards +y),"(1030.5, 2220.0, 790.5) (1045.5, 2220.0, 790.5) (1030.5, 2220.0, 800.5) (1045.5, 2220.0, 800.5)",threads of the bought part
+2,glue in the machine,J382,Z slide body 1,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 12x24 mm. Leave it overnight"
+3,screws of the machine parts,Sole plate,bed,,,,,see joints.csv and screws.csv
+4,screw on,J381,carriage of X servo rail,"1 x M5x20, 1 x M5x16 with washers 1 mm",4.8,from above,"(1062.0, 2262.5, 794.5) (1062.0, 2292.5, 794.5)",threads of the bought part
+5,screw on,J381,X truck,"1 x M4x16, 1 x M4x12",2.4,from above,"(1055.0, 2243.5, 800.0) (1083.0, 2243.5, 800.0)",
+6,screw on,unit of X servo rail,J502,2 x M5x10,4.8,from above,"(900.0, 2262.5, 750.0) (900.0, 2292.5, 750.0)",threads of the bought part
+7,screw on,J502,column-1,2 x M3x10,1.0,from the right (towards -x),"(865.0, 2269.4, 740.9) (865.0, 2279.4, 738.9)",
+8,screw on,J383,nut of Z servo guide,2 x M4x16,2.4,from the right (towards -x),"(1036.5, 2183.0, 688.5) (1036.5, 2187.0, 696.5)",
+9,screw on,J383,N11_R4 nose,2 x M4x12,2.4,from the front (towards +y),"(1064.0, 2207.5, 712.5) (1074.0, 2207.5, 712.5)",
+10,screw on,rail of Z servo guide,X truck with J384,2 x M5x16 with washers 1 mm,4.8,from the front (towards +y),"(1040.5, 2239.5, 744.5) (1043.5, 2239.5, 795.5)",
+11,screw on,J385,fixed block of Z servo guide,2 x M4x16,2.4,from the right (towards -x),"(1036.5, 2180.5, 713.5) (1036.5, 2193.5, 722.5)",
+12,screw on,J385,J381,2 x M4x16,2.4,from the front (towards +y),"(1053.0, 2233.5, 804.0) (1060.0, 2233.5, 812.0)",
+13,screws of the machine parts,bed,datum,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,bed,edge guide1,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,bed,edge guide-1,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Z slide body 1,camera,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,tray sensor,datum,,,,,see joints.csv and screws.csv

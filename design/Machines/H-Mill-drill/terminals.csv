@@ -1,0 +1,6 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,DIO8,1,exhaust watch
+2,DIO8,2,Part eye

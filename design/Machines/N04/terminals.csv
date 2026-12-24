@@ -1,0 +1,15 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,strobed camera
+2,AO8,1,N04/X2 X cam box setpoint
+2,AO8,2,N04/Y5 Y cam box setpoint
+3,AI8,1,N04/X2 X cam box position
+3,AI8,2,N04/Y5 Y cam box position
+4,RL8,1,switch magnet 1
+4,RL8,2,switch magnet 2
+4,RL8,9,switch magnet
+4,RL8,10,probe0
+4,RL8,11,probe1
+4,RL8,12,probe2

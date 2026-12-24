@@ -1,0 +1,9 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,S-Dry-exchange/X1 entry slide,14,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-26.3,motor cable,2,,5.0,48,2.5,
+W002,S-Dry-exchange/X2 exit slide,22,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-26.4,motor cable,2,,5.0,48,2.5,
+W003,S-Dry-exchange/Y3 Brake linear motor Y,2,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D2-27.1,motor cable,2,,5.0,48,2.5,
+W004,entry seat reader,20,"sensor or switch, 24 V PNP, three wires",DIO8,2,1,signal,3,0.25,0.79,24,0.02,0.01
+W005,exit seat reader,28,"sensor or switch, 24 V PNP, three wires",DIO8,2,2,signal,3,0.25,0.8,24,0.02,0.01
+W006,entry switch,17,"sensor or switch, 24 V PNP, three wires",DIO8,2,3,signal,3,0.25,0.93,24,0.02,0.01
+W007,exit switch,25,"sensor or switch, 24 V PNP, three wires",DIO8,2,4,signal,3,0.25,0.95,24,0.02,0.01
+W008,IR and coupon reader,30,"camera on its USB or ribbon cable, with its own small lamp",DIO8,2,9,signal,2,0.25,0.78,24,0.1,0.05

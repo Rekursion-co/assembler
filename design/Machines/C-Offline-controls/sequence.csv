@@ -1,0 +1,30 @@
+step,fit,units,members,route,path,joints,minutes
+0,026 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,009 Card case (start a bench sub-assembly),1,29,,place in bench vice or on datum plate,,2
+2,010 Keeper,1,30,"[[2, 1, 0]]",-z,C-Offline-controls-E011:screw 2xM4x12 2.8 Nm,1.7
+3,009 Card case (start a bench sub-assembly),1,29,,place in bench vice or on datum plate,,2
+4,001 Deck,1,1 2 3 9 10,"[[2, 1, 0]]",-z,C-Offline-controls-B001-1:screw 12xM4x10 2.8 Nm,7.2
+5,002 Controller0,1,7,"[[2, 1, 0]]",-z,C-Offline-controls-E001:screw 6xM4x10 2.8 Nm,3.1
+6,003 Controller1,1,14,"[[2, 1, 0]]",-z,C-Offline-controls-E002:screw 6xM4x10 2.8 Nm,3.1
+7,004 Pedestal,1,24,"[[2, 1, 0]]",-z,C-Offline-controls-E005:screw 4xM4x20 2.8 Nm,2.4
+8,028 Pedestal 27 Key41,1,B003,"[[2, 1, 0]]",-z,C-Offline-controls-1-B003:screw 2xM3x16 1.2 Nm,1.7
+9,027 Pedestal 26 Key-49,1,B002,"[[2, 1, 0]]",-z,C-Offline-controls-1-B002:screw 2xM3x16 1.2 Nm,1.7
+10,005 Spring connector,1,25,"[[2, 1, 0]]",-z,C-Offline-controls-E006:screw 2xM4x10 2.8 Nm,1.7
+11,006 Seat detector,1,28,"[[2, 1, 0]]",-z,C-Offline-controls-E007:screw 2xM3x8 1.2 Nm,1.7
+12,008 Key41,1,27,"[[2, 1, 0]]",-z,C-Offline-controls-B003-27:screw 2xM3x16 1.2 Nm,1.7
+13,007 Key-49,1,26,"[[2, 1, 0]]",-z,C-Offline-controls-B002-26:screw 2xM3x16 1.2 Nm,1.7
+14,017 Brake belt axis0,1,4,"[[2, 1, 0]]",-z,C-Offline-controls-E019:screw 2xM4x10 2.8 Nm; C-Offline-controls-E020:screw 2xM4x10 2.8 Nm,2.4
+15,020 Runner0,1,5,"[[2, 1, 0]]",-z,C-Offline-controls-E025:screw 2xM4x12 2.8 Nm,1.7
+16,022 Cross slide,1,16,"[[2, 1, 0]]",-z,C-Offline-controls-E026:screw 4xM4x8 2.8 Nm,2.4
+17,024 Web0,1,6,"[[2, 1, 0]]",-z,C-Offline-controls-E028:screw 2xM4x20 2.8 Nm,1.7
+18,023 Nose,1,17,"[[1, -1, 0]]",+y,C-Offline-controls-L17-6:screw 2xM4x20 2.8 Nm,1.7
+19,019 Braked vertical guide,1,18,"[[1, -1, 0]]",+y,C-Offline-controls-E031:screw 2xM4x10 2.8 Nm,1.7
+20,015 Z truck,1,19,"[[2, 1, 0]]",-z,C-Offline-controls-L19-18:screw 2xM4x8 2.8 Nm,1.7
+21,014 Offset,1,20,"[[2, 1, 0]]",-z,C-Offline-controls-E016:screw 2xM4x16 2.8 Nm,1.7
+22,013 Switch magnet,1,21,"[[1, -1, 0]]",+y,C-Offline-controls-E015:screw 2xM4x16 2.8 Nm,1.7
+23,011 Flux probe,1,22,"[[2, 1, 0]]",-z,C-Offline-controls-E014:screw 1xM4x8 2.8 Nm,1.4
+24,012 Reader,1,23,"[[2, 1, 0]]",-z,C-Offline-controls-E013:screw 2xM4x16 2.8 Nm,1.7
+25,018 Brake belt axis1,1,11,"[[1, -1, 0]]",+y,C-Offline-controls-E022:screw 2xM4x10 2.8 Nm; C-Offline-controls-E021:screw 2xM4x10 2.8 Nm,2.4
+26,016 Bracket,1,32,"[[2, 1, 0]]",-z,C-Offline-controls-E023:screw 1xM4x8 2.8 Nm,1.4
+27,021 Runner1,1,12,"[[1, 1, 0]]",-y,C-Offline-controls-E027:screw 4xM4x8 2.8 Nm,2.4
+28,025 Web1,1,13,"[[2, 1, 0]]",-z,C-Offline-controls-E030:screw 2xM4x20 2.8 Nm; C-Offline-controls-E029:screw 2xM4x20 2.8 Nm,2.4

@@ -1,0 +1,5 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N11,N11/X1,x,bit,servo,X servo rail,1,146.0,mm,1.52,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.029,10.5,8.3,1.0,0.6,0.08,0.1,17.0,none,
+N11,N11/Y2,y,tray,servo,"powered conveyor-1, powered conveyor1",2,290.0,mm,1.98,0,,CS-42S,belt 50 mm/rev,4-axis EtherCAT step drive,357,0.175,0.18,2.3,2.7,6.7,7.7,0.62,0.6,8.5,none,ganged pair
+N11,N11/Z3,z,bit,servo,Z servo guide,1,57.0,mm,1.31,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,1581,0.031,0.039,8.6,8.3,1.5,0.2,0.13,0.2,17.4,brake,
+N11,N11/R4,r,bit,servo,torque spindle,1,6120.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,10:1 gearbox and belt,4-axis EtherCAT step drive,1600,0.136,0.138,1.8,2.2,1.5,0.0,0.49,0.5,28.8,none,

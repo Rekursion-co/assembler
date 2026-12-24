@@ -1,0 +1,2 @@
+LED-bar-45: 45 x 13 x 1.6 mm FR-4, 2 layers, 35 um copper, gold finish, 2 fitted, order 5.
+White LEDs 2835, 4000 K, 60 mA type. Runs at 47 mA: 0.9 W in the LEDs and 0.27 W in the resistor of each row. Glue to an aluminium back with thermal tape. Switched by a 0.5 A output.

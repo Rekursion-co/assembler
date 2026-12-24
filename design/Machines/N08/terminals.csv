@@ -1,0 +1,21 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,uplook
+1,BUS,3,fiducial camera
+2,AO8,1,N08/Z4 Z servo setpoint
+3,AI8,1,N08/Z4 Z servo position
+3,AI8,2,Vacuum level
+4,RL8,1,N08/F6 index peel and waste cassette 7 up
+4,RL8,2,N08/F6 index peel and waste cassette 7 down
+4,RL8,3,N08/F6 index peel and waste cassette 7 brake
+4,RL8,4,electropermanent coupler with seat sensor 1
+4,RL8,5,electropermanent coupler with seat sensor 2
+4,RL8,6,Vacuum pump
+4,RL8,9,N08/F6 index peel and waste cassette 7 at top
+4,RL8,10,N08/F6 index peel and waste cassette 7 at bottom
+4,RL8,11,electropermanent coupler with seat sensor
+4,RL8,12,Vacuum pump
+4,RL8,13,Vacuum valve
+5,DIO8,9,Vacuum valve

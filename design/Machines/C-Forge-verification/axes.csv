@@ -1,0 +1,5 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+C-Forge-verification,C-Forge-verification/X1,x,tips,servo,X linear motor,1,162.0,mm,0.22,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.028,10.7,8.7,1.0,0.2,0.08,0.1,16.9,none,
+C-Forge-verification,C-Forge-verification/Y2,y,tips,servo,"Y servo -145, Y servo 115",2,114.0,mm,1.09,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2236,0.019,0.026,11.2,9.7,1.1,0.3,0.08,0.1,16.5,none,ganged pair
+C-Forge-verification,C-Forge-verification/Z3,z,Z,micro,Z guided drive,1,18.6,mm,0.06,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+C-Forge-verification,C-Forge-verification/Z4,z,tips,passive,,0,18.0,mm,0.0,0,,,,,,,,,,,,,,,,spring probe yield

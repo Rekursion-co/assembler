@@ -1,0 +1,31 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Master,1 2 3,MAKE,EN AW-6082-T651,520x450x355,15.6006,"clear anodise 10 um, mask bores",mechanical,486.8,32
+002,Load cell0,30,BUY,purchased,36x36x68,0.0881,none,analog,44.1,0
+003,Load cell1,34,BUY,purchased,36x36x68,0.0881,none,analog,38.8,0
+004,Load cell2,38,BUY,purchased,36x36x68,0.0881,none,analog,182.8,0
+005,Pin pedestal-1,17,MAKE,EN AW-6082-T651,30x30x80,0.1944,"clear anodise 10 um, mask bores",mechanical,110.0,5
+006,Pin pedestal1,24,MAKE,EN AW-6082-T651,30x30x80,0.1944,"clear anodise 10 um, mask bores",mechanical,111.5,5
+007,Gauge pad0,31,MAKE,"C45 ground, h6",20x20x16,0.0395,zinc phosphate and oil,mechanical,16.9,1
+008,Gauge pad1,35,MAKE,"C45 ground, h6",20x20x16,0.0395,zinc phosphate and oil,mechanical,12.9,1
+009,Gauge pad2,39,MAKE,"C45 ground, h6",20x20x16,0.0395,zinc phosphate and oil,mechanical,182.8,1
+010,Round,18,MAKE,"C45 ground, h6",11.98x11.98x17,0.015,zinc phosphate and oil,mechanical,35.0,1
+011,Relieved,25,BUY,relieved locating pin 12 mm,0.8x11.96x17,0.0013,none,mechanical,35.0,0
+012,Pallet,14,MAKE,EN AW-6082-T651,374x150x16,2.4235,"clear anodise 10 um, mask bores",loose tool or test piece,12.0,0
+013,Seat lug-1,15 16,MAKE,S275JR,23x20x16,0.0305,zinc phosphate and oil,loose tool or test piece,10.0,0
+014,Seat lug1,22 23,MAKE,S275JR,23x20x16,0.0305,zinc phosphate and oil,loose tool or test piece,12.0,0
+015,Cup-1-1,19,BUY,vacuum cup,30x30x30,0.0254,none,mechanical,113.2,0
+016,Cup-11,20,BUY,vacuum cup,30x30x30,0.0254,none,mechanical,35.0,0
+017,Fiducial camera-1,21,BUY,purchased,16x16x20,0.0051,none,camera,10.0,0
+018,Cup1-1,26,BUY,vacuum cup,30x30x30,0.0254,none,mechanical,35.0,0
+019,Cup11,27,BUY,vacuum cup,30x30x30,0.0254,none,mechanical,35.5,0
+020,Fiducial camera1,28,BUY,purchased,16x16x20,0.0051,none,camera,10.0,0
+021,Comparator0,32,BUY,purchased,16x16x10,0.0026,none,analog,35.0,0
+022,Comparator1,36,BUY,purchased,16x16x10,0.0026,none,analog,35.0,0
+023,Comparator2,40,BUY,purchased,16x16x10,0.0026,none,analog,35.0,0
+024,Gripper,13,MAKE,EN AW-6082-T651,390x100x10,1.053,"clear anodise 10 um, mask bores",mechanical,113.2,23
+025,Vacuum reserve,29,MAKE,EN AW-6082-T651,80x30x32,0.2074,"clear anodise 10 um, mask bores",mechanical,110.0,2
+026,Guided quill,12 8 9 10 11,BUY,rod of the purchased braked ram,60x60x134,1.0051,none,axis H-Datum-fixture/Z2,112.3,0
+027,Driven extension,7,MAKE,EN AW-6082-T651,72x220x20,0.8554,"clear anodise 10 um, mask bores",mechanical,113.3,8
+028,Servo rail,6 5,BUY,purchased,80x400x45,1.408,none,axis H-Datum-fixture/Y1,155.1,0
+029,Bridge,4,MAKE,EN AW-6082-T651,490x100x30,3.969,"clear anodise 10 um, mask bores",mechanical,170.4,10
+030,Sole plate,B001,MAKE,EN AW-6082-T651,532x482x10,6.9234,"clear anodise 10 um, mask bores",mechanical,486.8,14

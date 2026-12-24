@@ -1,0 +1,24 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,join on the bench,carriage of braked Z guide-40,E-Rotary_R3 angle_left,,,,,"four M3x6 countersunk, drawn with the unit"
+2,join on the bench,carriage of braked Z guide16,E-Rotary_R3 angle_right,,,,,"four M3x6 countersunk, drawn with the unit"
+3,screw on,J122,rail of braked Z guide-40,2 x M4x16,2.4,from above,"(983.0, 2207.0, 725.95) (983.0, 2219.0, 725.95)",
+4,screw on,saddle,carriage of feed motor,2 x M5x20,4.8,from below,"(945.0, 2365.5, 800.0) (945.0, 2395.5, 800.0)",threads of the bought part
+5,screw on,unit of feed motor,J120,2 x M5x10,4.8,from below,"(915.0, 2178.0, 844.5) (945.0, 2178.0, 844.5)",threads of the bought part
+6,screw on,J122,cantilever,2 x M5x16,4.8,from below,"(1008.5, 2195.5, 755.0) (1008.5, 2232.5, 755.0)",
+7,screw on,J120,post-118,2 x M5x20,4.8,from above,"(893.5, 2156.5, 800.0) (894.5, 2177.5, 800.0)",
+8,screw on,J121,nut of braked Z guide-40,2 x M3x12,1.0,from the front (towards +y),"(947.9, 2203.0, 694.9) (966.9, 2203.0, 701.9)",
+9,screw on,J121,E-Rotary_R3 housing,"1 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(971.0, 2169.5, 718.5) (971.0, 2189.5, 709.5)",
+10,screw on,J123,fixed block of braked Z guide-40,"2 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(942.0, 2207.0, 710.0) (942.0, 2227.0, 722.0) (942.0, 2227.0, 710.0) (942.0, 2207.0, 721.0)",
+11,screw on,J123,cantilever,"1 x M5x20, 2 x M5x16",4.8,from below,"(930.5, 2196.5, 755.0) (947.5, 2169.5, 755.0) (947.5, 2196.5, 755.0)",
+12,screw on,J124,rail of braked Z guide16,"1 x M4x12, 1 x M4x16",2.4,from the back (towards -y),"(1017.0, 2223.0, 697.0) (1017.0, 2223.0, 721.0)","finger tight only: torque comes with ""tighten the second rail"" of E-Rotary/Z2"
+13,fix the first rail,braked Z guide16,braked Z guide-40,,,,,pair E-Rotary/Z2: only braked Z guide-40: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+14,run the travel,braked Z guide16,braked Z guide-40,,,,,"pair E-Rotary/Z2: drives without power, a lift held from below. braked Z guide16 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. braked Z guide16 finds its own place"
+15,tighten the second rail,braked Z guide16,braked Z guide-40,,,,,"pair E-Rotary/Z2: stop the driven part at each screw place of braked Z guide16 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+16,shim,braked Z guide16,braked Z guide-40,,,,,"pair E-Rotary/Z2: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under braked Z guide16 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of braked Z guide-40"
+17,glue,braked Z guide16,braked Z guide-40,,,,,"pair E-Rotary/Z2: last of all: a bead of toughened epoxy along the edges of braked Z guide16 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+18,screw on,J124,J122,2 x M4x16,2.4,from the back (towards -y),"(994.0, 2229.0, 729.95) (999.0, 2229.0, 739.95)",
+19,screws of the machine parts,Sole plate,foot,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Sole plate,Land 17 braked bearing cassette,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,cantilever,saddle,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,probe arm,probe drop,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,rim gauge,radial Hall pair,,,,,see joints.csv and screws.csv

@@ -1,0 +1,9 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N19,N19/X1,x,camkey,passive,,0,12.0,mm,0.0,0,,,,,,,,,,,,,,,,"stroke removed, the key now enters an open slot from above"
+N19,N19/Y2,y,down,servo,"Servo rail-355, Servo rail315",2,243.0,mm,16.14,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.02,0.037,9.9,6.5,1.0,2.8,0.08,0.2,17.3,brake,ganged pair
+N19,N19/Z3,z,seal,servo,Cascade 1 0,1,105.0,mm,0.17,0,,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,2146,0.02,0.027,10.6,9.6,1.1,0.1,0.08,0.1,16.7,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+N19,N19/Z4,z,down,servo,Cascade 0 0,1,84.0,mm,4.08,0,,CS-42,ball screw 2 mm lead,4-axis EtherCAT step drive,2400,0.023,0.041,8.8,5.9,1.0,0.4,0.09,0.2,18.1,brake,"step motor and rail: too much weight off centre, or too exact, for a small actuator"
+N19,N19/R5,r,camkey,servo,cam brake servo,1,90.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,20:1 gearbox and belt,4-axis EtherCAT step drive,835,0.07,0.073,4.6,5.2,2.9,0.0,0.25,0.3,7.7,none,
+N19,N19/R6,r,outerkey,servo,outer brake servo,1,90.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,20:1 gearbox,4-axis EtherCAT step drive,835,0.067,0.079,4.8,4.8,2.9,2.6,0.24,0.3,7.3,none,
+N19,N19/R7,r,innerkey,servo,inner brake servo,1,90.0,deg,0.0,1.2,Nm at the driven shaft,CS-42S,20:1 gearbox,4-axis EtherCAT step drive,835,0.067,0.089,4.8,4.3,2.9,5.2,0.24,0.3,7.3,none,
+N19,N19/F8,feed,,vendor,Peel and print cassette,1,0.0,mm,0.5,0,,inside the purchased unit,,24 V and data,,,,,,,,0.5,,12,none,label printer and peel

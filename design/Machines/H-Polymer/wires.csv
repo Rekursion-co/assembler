@@ -1,0 +1,16 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,exhaust watch,pressure switch 20-200 Pa,"on this rail, 6 mm hose to the tap in the pipe",DIO8,2,1,signal,2,0.25,0.88,24,0.02,0.01
+W002,H-Polymer/X1 X stage,33,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-05.2,motor cable,2,,3.0,48,2.5,
+W003,H-Polymer/Y2a transfer drive-1,9,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-05.3,motor cable,2,,3.0,48,2.5,
+W004,H-Polymer/Y2b transfer drive1,20,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-05.4,motor cable,2,,3.0,48,2.5,
+W005,H-Polymer/Y3a Y linear motor-1,7,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-06.1,motor cable,2,,3.0,48,2.5,
+W006,H-Polymer/Y3b Y linear motor1,18,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-06.2,motor cable,2,,3.0,48,2.5,
+W007,H-Polymer/Z4 Shutter hoist motor,A1,motor and brake from relay contacts,RL8,3,1,power,5,0.75,1.09,24,1.0,0.24
+W008,H-Polymer/Z4 Shutter hoist motor end switches,A1,top and bottom,DIO8,2,2,signal,4,0.25,1.09,24,0.02,0.01
+W009,H-Polymer/Z5 Z screw module,34,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-06.3,motor cable,2,,3.0,48,2.5,
+W010,H-Polymer/Z6a braked lift-1,11,"setpoint, position, 12 V, 0 V",AO8,4,1,shielded signal,5,0.25,1.55,12,0.25,0.5
+W011,H-Polymer/Z6b braked lift1,22,"setpoint, position, 12 V, 0 V",AO8,4,2,shielded signal,5,0.25,1.29,12,0.25,0.42
+W012,H-Polymer/F7 dry feed encoder,5,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D1-05.1,motor cable,2,,3.0,48,2.0,
+W013,heater,39,"heater through two contactors in series, two sensors for the controller. A third sensor belongs to the limit relay (this channel switches the coils of both contactors. The heater line runs through their contacts and through an electronic relay, which the output ""power switch"" turns on and off every two seconds)",RL8,3,4,shielded signal,8,0.34,1.05,24,2.0833333333333335,1.05
+W014,IR and profile,41,"transmitter, 4 to 20 mA",AI8,5,3,shielded signal,4,0.25,1.08,24,0.05,0.04
+W015,Heated chuck strips,,"heater through two contactors in series, two sensors for the controller. A third sensor belongs to the limit relay (this channel switches the coils of both contactors. The heater line runs through their contacts and through an electronic relay, which the output ""power switch"" turns on and off every two seconds)",RL8,3,5,shielded signal,8,0.5,0.88,48,3.0625,0.44

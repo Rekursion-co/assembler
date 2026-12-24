@@ -1,0 +1,8 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+005,servo rail,axis H-Finger-jig/Y4,"Actuonix L12-30-100-12-I, built-in screw",10x20x22,35.0,Actuonix L12-30-100-12-I,Actuonix,,,
+018,lock sensor-1,switch,"sensor or switch, 24 V PNP, three wires",6x6x37,10.0,E2S-W15 1M,Omron,,inside the space,
+019,lock sensor1,switch,"sensor or switch, 24 V PNP, three wires",6x6x37,10.0,E2S-W15 1M,Omron,,inside the space,
+020,return actuator-1,axis H-Finger-jig/X1,"Actuonix L12-30-210-12-I, built-in screw",34x18x45,35.0,Actuonix L12-30-210-12-I,Actuonix,,,
+021,return actuator1,axis H-Finger-jig/X2,"Actuonix L12-30-210-12-I, built-in screw",34x18x45,35.0,Actuonix L12-30-210-12-I,Actuonix,,,
+028,profile camera-1,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",17x14x52,10.0,IMX335-USB,Waveshare,Arducam M2016ZH01,"beside the item, looks from 52 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at blank-1; slotted holes give 8 mm of adjustment"
+029,profile camera1,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",17x14x52,10.0,IMX335-USB,Waveshare,Arducam M2016ZH01,"beside the item, looks from 52 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at blank1; slotted holes give 8 mm of adjustment"

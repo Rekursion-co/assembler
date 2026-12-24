@@ -1,0 +1,11 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+003,dry feed encoder,axis H-Polymer/F7,"CS-42S, geared extruder, 7.5 mm lead",44x20x100,10.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+013,extension-1,axis H-Polymer/Y2,"CS-42, ball screw 10 mm lead",84x490x49,255.4,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+014,extension1,axis H-Polymer/Y2,"CS-42, ball screw 10 mm lead",84x490x49,255.5,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+015,heater,heater,"heater through two contactors in series, two sensors for the controller. A third sensor belongs to the limit relay",26x24x22,35.0,ACC02HTR41740,Slice Engineering,Slice Engineering ACC02THR41733,inside the space,
+016,IR and profile,analog,"transmitter, 4 to 20 mA",24x24x19,35.0,MLX90614ESF-BCI-000-TU,Melexis,,inside the space,Bare sensor. Its pulse output goes through a filter to an analogue input
+017,sealed PLA cartridge,mechanical,no wiring,98x220x220,151.5,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+020,Y linear motor-1,axis H-Polymer/Y3,"CS-42, ball screw 5 mm lead",30x340x24,155.2,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+021,Y linear motor1,axis H-Polymer/Y3,"CS-42, ball screw 5 mm lead",30x340x24,120.0,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+024,X stage,axis H-Polymer/X1,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",350x38x136,59.5,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+029,Shutter hoist motor,axis H-Polymer/Z4,"24 V worm gearmotor, built in",100x46x40,10.0,RM-ASMO-05Y,ASLONG,,beside the item,Needs 0.1 Nm: 0.8 kg on a 12 mm drum

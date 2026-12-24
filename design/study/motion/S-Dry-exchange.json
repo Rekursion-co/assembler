@@ -1,0 +1,2864 @@
+{
+ "key": "S-Dry-exchange",
+ "parts": [
+  [
+   "Mount",
+   "box",
+   -130,
+   -290,
+   0,
+   440,
+   580,
+   6,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Brake linear motor Y",
+   "box",
+   -40,
+   -278,
+   6,
+   80,
+   556,
+   96,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Magnet carriage",
+   "box",
+   -36,
+   -240,
+   102,
+   72,
+   80,
+   10,
+   "bought",
+   "drive"
+  ],
+  [
+   "Deck beam -85",
+   "box",
+   -85,
+   -290,
+   6,
+   10,
+   580,
+   106,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Fence (-85, -290)",
+   "box",
+   -85,
+   -290,
+   116,
+   10,
+   182,
+   94,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Fence (-85, -92)",
+   "box",
+   -85,
+   -92,
+   116,
+   10,
+   184,
+   94,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Fence (-85, 108)",
+   "box",
+   -85,
+   108,
+   116,
+   10,
+   182,
+   94,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Deck beam 75",
+   "box",
+   75,
+   -290,
+   6,
+   10,
+   580,
+   106,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Fence (75, -290)",
+   "box",
+   75,
+   -290,
+   116,
+   10,
+   182,
+   94,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Fence (75, -92)",
+   "box",
+   75,
+   -92,
+   116,
+   10,
+   184,
+   94,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Fence (75, 108)",
+   "box",
+   75,
+   108,
+   116,
+   10,
+   182,
+   94,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Continuous slip sheet",
+   "box",
+   -85,
+   -290,
+   112,
+   170,
+   580,
+   4,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Lid bridge",
+   "box",
+   -85,
+   -92,
+   210,
+   170,
+   184,
+   5,
+   "glass",
+   "fixed"
+  ],
+  [
+   "entry slide",
+   "box",
+   -85,
+   -106,
+   215,
+   385,
+   12,
+   25,
+   "bought",
+   "fixed"
+  ],
+  [
+   "entry hanger",
+   "box",
+   -81,
+   -106,
+   210,
+   162,
+   12,
+   5,
+   "steel",
+   "entry"
+  ],
+  [
+   "entry shutter",
+   "box",
+   -81,
+   -106,
+   116,
+   162,
+   12,
+   94,
+   "aluminium",
+   "entry"
+  ],
+  [
+   "entry switch",
+   "box",
+   -98,
+   -106,
+   185,
+   17,
+   12,
+   15,
+   "bought",
+   "fixed"
+  ],
+  [
+   "entry post",
+   "box",
+   -110,
+   -106,
+   6,
+   12,
+   12,
+   234,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "entry leg",
+   "box",
+   288,
+   -106,
+   6,
+   12,
+   12,
+   209,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "entry seat reader",
+   "box",
+   85,
+   -215,
+   135,
+   24,
+   30,
+   34,
+   "bought",
+   "fixed"
+  ],
+  [
+   "entry end stop",
+   "box",
+   -72,
+   -264,
+   116,
+   144,
+   4,
+   10,
+   "rubber",
+   "fixed"
+  ],
+  [
+   "exit slide",
+   "box",
+   -85,
+   94,
+   215,
+   385,
+   12,
+   25,
+   "bought",
+   "fixed"
+  ],
+  [
+   "exit hanger",
+   "box",
+   -81,
+   94,
+   210,
+   162,
+   12,
+   5,
+   "steel",
+   "exit"
+  ],
+  [
+   "exit shutter",
+   "box",
+   -81,
+   94,
+   116,
+   162,
+   12,
+   94,
+   "aluminium",
+   "exit"
+  ],
+  [
+   "exit switch",
+   "box",
+   -98,
+   94,
+   185,
+   17,
+   12,
+   15,
+   "bought",
+   "fixed"
+  ],
+  [
+   "exit post",
+   "box",
+   -110,
+   94,
+   6,
+   12,
+   12,
+   234,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "exit leg",
+   "box",
+   288,
+   94,
+   6,
+   12,
+   12,
+   209,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "exit seat reader",
+   "box",
+   85,
+   185,
+   135,
+   24,
+   30,
+   34,
+   "bought",
+   "fixed"
+  ],
+  [
+   "exit end stop",
+   "box",
+   -72,
+   260,
+   116,
+   144,
+   4,
+   10,
+   "rubber",
+   "fixed"
+  ],
+  [
+   "IR and coupon reader",
+   "box",
+   -36,
+   -35,
+   215,
+   72,
+   70,
+   40,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Keeper",
+   "box",
+   -55,
+   -260,
+   116,
+   110,
+   120,
+   4,
+   "steel",
+   "carrier"
+  ],
+  [
+   "Dedicated liner bottom",
+   "box",
+   -72,
+   -260,
+   120,
+   144,
+   120,
+   4,
+   "acetal",
+   "carrier"
+  ],
+  [
+   "Rib -72",
+   "box",
+   -72,
+   -260,
+   124,
+   4,
+   120,
+   60,
+   "acetal",
+   "carrier"
+  ],
+  [
+   "Rib 68",
+   "box",
+   68,
+   -260,
+   124,
+   4,
+   120,
+   60,
+   "acetal",
+   "carrier"
+  ],
+  [
+   "End -60",
+   "box",
+   -68,
+   -260,
+   124,
+   136,
+   4,
+   60,
+   "acetal",
+   "carrier"
+  ],
+  [
+   "End 56",
+   "box",
+   -68,
+   -144,
+   124,
+   136,
+   4,
+   60,
+   "acetal",
+   "carrier"
+  ],
+  [
+   "Sealed return",
+   "box",
+   -55,
+   -248,
+   124,
+   110,
+   96,
+   54,
+   "aluminium",
+   "carrier"
+  ],
+  [
+   "Seal",
+   "box",
+   -72,
+   -260,
+   184,
+   144,
+   120,
+   4,
+   "rubber",
+   "carrier"
+  ],
+  [
+   "Witness",
+   "box",
+   -20,
+   -215,
+   188,
+   40,
+   30,
+   1,
+   "steel",
+   "carrier"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index sealed pod",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove input shut",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "7 K remaining / 4 ug coupon margin",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Confirm clean receiver / open output",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Start transfer under reservation",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      300,
+      0
+     ],
+     "drive": [
+      0,
+      300,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat at receiver",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Close output and commit once",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release clean seat",
+    "state": "PASS",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source parent",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source supply",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "hot": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index sealed pod",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove input shut",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "-25 K remaining / 4 ug coupon margin",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Quarantine in lock",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   }
+  ],
+  "saturated": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Filter differential Pa 310",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "expired": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source expired",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "wet": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source wet",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "powder": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source powder",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "mixed": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source mixed",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "unknown": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source unknown",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "broken": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index sealed pod",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove input shut",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "7 K remaining / 4 ug coupon margin",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Quarantine in lock",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   }
+  ],
+  "capture": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source capture",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "oil": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source oil",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "full": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Isolate sealed source full",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "swarf": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Retain sealed W for scoped N06 only",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "carryover": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index sealed pod",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove input shut",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "7 K remaining / -4 ug coupon margin",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Quarantine in lock",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index sealed pod",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove input shut",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "7 K remaining / 4 ug coupon margin",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Confirm clean receiver / open output",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Start transfer under reservation",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      300,
+      0
+     ],
+     "drive": [
+      0,
+      300,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Brake / reconcile occupied threshold manually",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      300,
+      0
+     ],
+     "drive": [
+      0,
+      300,
+      0
+     ]
+    }
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index sealed pod",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove input shut",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "7 K remaining / 4 ug coupon margin",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Confirm clean receiver / open output",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Start transfer under reservation",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      300,
+      0
+     ],
+     "drive": [
+      0,
+      300,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat at receiver",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Close output and commit once",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Spent transaction",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   }
+  ],
+  "stuck": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open proof missing",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "mismatch": [
+   {
+    "event": "N02 delivery separate / dedicated input seat",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reserve both seats and engage keeper",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Open input",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      0,
+      0
+     ],
+     "drive": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Index sealed pod",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      170,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Prove input shut",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "7 K remaining / 4 ug coupon margin",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      0,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Confirm clean receiver / open output",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      200,
+      0
+     ],
+     "drive": [
+      0,
+      200,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Start transfer under reservation",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      300,
+      0
+     ],
+     "drive": [
+      0,
+      300,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat at receiver",
+    "state": "RUN",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat disagreement",
+    "state": "HOLD",
+    "move": {
+     "entry": [
+      0,
+      0,
+      0
+     ],
+     "exit": [
+      170,
+      0,
+      0
+     ],
+     "carrier": [
+      0,
+      400,
+      0
+     ],
+     "drive": [
+      0,
+      400,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   5425,
+   2510,
+   220,
+   0
+  ]
+ ],
+ "extra": []
+}

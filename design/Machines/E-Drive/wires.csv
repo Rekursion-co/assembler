@@ -1,0 +1,6 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,E-Drive/Y1 Brake screw stage,6,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D2-08.1,motor cable,2,,5.0,48,2.5,
+W002,E-Drive/R2 M017 servo,9,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",17HS19-2004-ME1K,central,D2-07.4,motor cable,2,,5.0,48,2.0,
+W003,Seat sensor,22,"sensor or switch, 24 V PNP, three wires",DIO8,2,1,signal,3,0.25,0.94,24,0.02,0.01
+W004,Park sensor,23,"sensor or switch, 24 V PNP, three wires",DIO8,2,2,signal,3,0.25,0.98,24,0.02,0.01
+W005,Index head,14,"sensor or switch, 24 V PNP, three wires",DIO8,2,3,signal,3,0.25,1.06,24,0.02,0.01

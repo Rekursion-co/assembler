@@ -1,0 +1,25 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1 2 3 9 10,MAKE,EN AW-6082-T651,420x600x300,9.2275,"clear anodise 10 um, mask bores",mechanical,530.8,29
+002,LPad,7,MAKE,EN AW-6082-T651,20x108x96,0.5599,"clear anodise 10 um, mask bores",mechanical,335.1,5
+003,RPad,14,MAKE,EN AW-6082-T651,20x108x96,0.5599,"clear anodise 10 um, mask bores",mechanical,124.7,7
+004,LLoad,8,BUY,purchased,20x108x12,0.0259,none,analog2,252.2,0
+005,RLoad,15,BUY,purchased,20x108x12,0.0259,none,analog2,40.8,0
+006,PlugDrive,32 31 34 35 33,BUY,purchased,70x131x176,1.3067,none,axis S-Service-cassette/Y2,15.7,0
+007,DatumEye,36,BUY,purchased,22x25x32,0.0176,none,switch,10.0,2
+008,Pogo,30,MAKE,CW004A half hard,60x25x40,0.5376,none,mechanical,10.6,1
+009,ContactBoard,29,BUY,FR-4 assembly,60x4x40,0.0182,none,loose tool or test piece,21.9,2
+010,ServicePack,27,BUY,purchased,150x120x82,1.476,none,loose tool or test piece,21.9,0
+011,Tag,28,BUY,FR-4 assembly,12x20x2,0.0009,none,loose tool or test piece,10.0,2
+012,Keeper,26,MAKE,S275JR,102x90x6,0.4324,zinc phosphate and oil,loose tool or test piece,21.7,6
+013,FluxLatch,24,BUY,purchased,100x80x24,0.192,none,magnet,113.8,3
+014,Reader,25,BUY,purchased,16x30x24,0.0115,none,camera_lamp,10.0,0
+015,Ram,23 19 20 21 22,BUY,rod of the purchased actuator,84x84x117,1.3438,none,axis S-Service-cassette/Z3,113.8,0
+016,LGuide,4 5,BUY,linear guide,30x600x45,4.383,none,mechanical,199.7,0
+017,RGuide,11,BUY,linear guide,30x600x30,4.239,none,mechanical,156.6,0
+018,RShoe,12,BUY,purchased,30x320x15,0.144,none,mechanical,58.1,0
+019,Cross,18,MAKE,EN AW-6082-T651,300x120x20,1.944,"clear anodise 10 um, mask bores",mechanical,230.7,15
+020,DrivePinion,16,BUY,purchased,30x40x50,0.06,none,axis S-Service-cassette/Y1,44.5,0
+021,LRib,6,MAKE,EN AW-6082-T651,30x360x25,0.729,"clear anodise 10 um, mask bores",mechanical,230.7,3
+022,RRib,13,MAKE,EN AW-6082-T651,30x360x25,0.729,"clear anodise 10 um, mask bores",mechanical,154.8,2
+023,Rack,17,MAKE,S275JR,12x495x12,0.5595,zinc phosphate and oil,mechanical,124.6,2
+024,Sole plate,B001,MAKE,EN AW-6082-T651,432x612x10,7.1384,"clear anodise 10 um, mask bores",mechanical,530.8,12

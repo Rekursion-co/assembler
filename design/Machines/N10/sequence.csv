@@ -1,0 +1,29 @@
+step,fit,units,members,route,path,joints,minutes
+0,027 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,033 Land 62 sheet centre,1,B007,"[[2, 1, 0]]",-z,N10-B001-B007:screw 2xM4x20 2.8 Nm,1.7
+2,032 Land 62 sheet centre,1,B006,"[[2, 1, 0]]",-z,N10-B001-B006:screw 2xM4x20 2.8 Nm,1.7
+3,031 Land 59 tab1,1,B005,"[[2, 1, 0]]",-z,N10-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+4,030 Land 59 tab1,1,B004,"[[2, 1, 0]]",-z,N10-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+5,029 Land 22 tab-1,1,B003,"[[2, 1, 0]]",-z,N10-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+6,028 Land 22 tab-1,1,B002,"[[2, 1, 0]]",-z,N10-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+7,001 rear column,1,1 2 3,"[[2, 1, 0]]",-z,N10-B001-1:screw 10xM5x12 5.5 Nm,6.5
+8,007 braked shoe cylinder,1,4,"[[2, 1, 0]]",-z,N10-E002:screw 6xM4x10 2.8 Nm,3.1
+9,008 crown ram,1,5,"[[2, 1, 0]]",-z,N10-E003:screw 2xM4x16 2.8 Nm,1.7
+10,009 radius insert,1,6,"[[2, 1, 0]]",-z,N10-E004:screw 2xM4x10 2.8 Nm,1.7
+11,023 extension1,1,47 46,"[[2, 1, 0]]",-z,N10-E014:screw 4xM4x16 2.8 Nm,5.4
+12,021 sled1,1,48,"[[1, -1, 0]]",+y,N10-E025:plain slide,3
+13,016 floating plunger1,1,57 53 54 55 56 49 50 51 52,"[[1, -1, 0]]",+y,N10-E026:bond; N10-L50-48:bond,9
+14,012 latching magnet1,1,58,"[[1, -1, 0]]",+y,N10-E058:screw 2xM4x8 2.8 Nm,1.7
+15,022 extension-1,1,10 9,"[[2, 1, 0]]",-z,N10-E013:screw 4xM4x16 2.8 Nm,5.4
+16,020 sled-1,1,11,"[[1, -1, 0]]",+y,N10-E020:plain slide,3
+17,015 floating plunger-1,1,20 16 17 18 19 12 13 14 15,"[[1, -1, 0]]",+y,N10-E021:bond; N10-L13-11:bond,9
+18,011 latching magnet-1,1,21,"[[1, -1, 0]]",+y,N10-E056:screw 2xM4x8 2.8 Nm,1.7
+19,034 Part eye,1,W1,"[[2, 1, 0]]",-z,N10-W1-rear_column:screw 2xM4x16 2.8 Nm,1.7
+20,026 extension0,1,26 25,"[[2, 1, 0]]",-z,N10-E012:screw 4xM4x16 2.8 Nm,5.4
+21,025 sled0,1,27,"[[1, -1, 0]]",+y,N10-E030:plain slide,3
+22,018 sleeve2,1,44 32 33 34 35 36 37 38 39 40 41 42 43 28 29 30 31,"[[1, -1, 0]]",+y,N10-E031:bond; N10-L31-27:bond,9
+23,017 force gripper,1,45,"[[1, -1, 0]]",+y,N10-E060:screw 2xM4x8 2.8 Nm,1.7
+24,014 finger1,1,61,"[[1, -1, 0]]",+y,N10-E062:screw 2xM4x16 2.8 Nm,1.7
+25,013 finger-1,1,24,"[[1, -1, 0]]",+y,N10-E061:screw 2xM4x16 2.8 Nm,1.7
+26,024 camera mount,1,8,"[[2, 1, 0]]",-z,N10-E015:screw 1xM4x20 2.8 Nm,1.4
+27,019 vision IR,1,7,"[[1, -1, 0]]",+y,N10-E016:screw 1xM4x16 2.8 Nm,1.4

@@ -1,0 +1,12 @@
+wire,device,part,signal,terminal,slot,channel,cable,cores,area_mm2,length_m,volts,amps,drop_pct
+W001,L-Issue-rack/X1a X motor guide-185,18,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-07.4,motor cable,2,,5.0,48,2.5,
+W002,L-Issue-rack/X1b X motor guide-105,20,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-08.1,motor cable,2,,5.0,48,2.5,
+W003,L-Issue-rack/Y2a Y linear motor guide-350,4,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-08.2,motor cable,2,,5.0,48,2.5,
+W004,L-Issue-rack/Y2b Y linear motor guide310,8,"motor and encoder cable, and two wires of the home switch to input 1 of this motor at the drive",42CME06,central,D1-08.3,motor cable,2,,3.0,48,2.5,
+W005,L-Issue-rack/Z3 braked Z track,12,"motor and encoder cable, with brake wires, and two wires of the home switch to input 1 of this motor at the drive",42CME08-BZ,central,D1-08.4,motor cable,2,,5.0,48,2.5,
+W006,L-Issue-rack/F4 pressure sensor,15,24 V supply from the logic circuit (an emergency stop must not open the grip) and four signals,DIO8,2,9,signal,8,0.25,0.88,24,0.5,0.29
+W007,scale,22,"four load buttons, 0.5 to 4.5 V each",AI8,3,1,signal,12,0.25,0.93,24,0.05,0.03
+W008,code imager,16,"camera on its USB or ribbon cable, with its own small lamp",DIO8,2,11,signal,2,0.25,0.93,24,0.1,0.06
+W009,Vacuum pump,,vacuum pump,RL8,4,1,power,4,0.75,0.74,24,1.2,0.19
+W010,Vacuum valve,,valve with position switch,DIO8,2,12,signal,5,0.25,0.74,24,0.25,0.12
+W011,Vacuum level,,"transmitter, 4 to 20 mA",AI8,3,5,shielded signal,4,0.25,0.74,24,0.05,0.02

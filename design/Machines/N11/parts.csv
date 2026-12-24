@@ -1,0 +1,31 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,bed,1 2 6,MAKE,EN AW-6082-T651,420x360x290,11.5042,"clear anodise 10 um, mask bores",mechanical,353.4,28
+002,plinth-1 (drawn in Units/),3,UNIT,EN AW-6082-T651,20x260x48,0.6739,,mechanical,110.6,0
+003,plinth1 (drawn in Units/),7,UNIT,EN AW-6082-T651,20x260x48,0.6739,,mechanical,110.6,0
+004,powered conveyor-1,4,BUY,purchased,20x260x20,0.104,none,axis N11/Y2,35.0,0
+005,powered conveyor1,8,BUY,purchased,20x260x20,0.104,none,axis N11/Y2,35.0,0
+006,tray sensor,11,BUY,purchased,40x15x20,0.012,none,switch,10.0,0
+007,edge guide-1,5,MAKE,POM-C natural,10x240x100,0.3384,none,mechanical,110.0,2
+008,edge guide1,9,MAKE,POM-C natural,10x240x100,0.3384,none,mechanical,110.0,2
+009,datum,10,MAKE,S275JR,198x12x100,1.8652,zinc phosphate and oil,mechanical,124.9,4
+010,fixture,23,MAKE,EN AW-6082-T651,200x130x12,0.8424,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,6
+011,slot-1,24,MAKE,POM-C natural,4.6x10x12,0.0008,none,loose tool or test piece,35.0,1
+012,jaw-1,25 28,MAKE,S275JR,15x20x12,0.02,zinc phosphate and oil,loose tool or test piece,35.0,1
+013,slot1,26,MAKE,POM-C natural,4.6x10x12,0.0008,none,loose tool or test piece,35.0,1
+014,jaw1,27,MAKE,S275JR,10x20x12,0.0188,zinc phosphate and oil,loose tool or test piece,35.0,1
+015,M3 root envelope,29 30 31,MAKE,"C45 ground, h6",5x5x11,0.0008,zinc phosphate and oil,loose tool or test piece,35.0,0
+016,vacuum seal,21,BUY,O-ring,5x5x5,0.0001,none,mechanical,35.0,0
+017,rotor (drawn in Units/),22 20 19,UNIT,"C45 ground, h6",12x8x17,0.0045,,mechanical,35.0,0
+018,torque spindle,16,BUY,purchased,20x20x45,1.15,none,axis N11/R4,35.0,0
+019,camera,17,BUY,purchased,18x20x40,0.0144,none,camera,10.0,0
+020,vacuum switch,18,BUY,purchased,14x20x30,0.0084,none,switch,10.0,0
+021,X servo rail,12,BUY,purchased,360x40x50,0.72,none,axis N11/X1,126.3,0
+022,X truck,13,MAKE,EN AW-6082-T651,68x8x60,0.0881,"clear anodise 10 um, mask bores",mechanical,35.0,10
+023,Z servo guide,14,BUY,purchased,60x12x166,0.1195,none,axis N11/Z3,35.0,0
+024,Sole plate,B001,MAKE,EN AW-6082-T651,432x377x10,4.3973,"clear anodise 10 um, mask bores",mechanical,353.4,12
+025,Z slide body 3,15a 15b 15c,MAKE,EN AW-6082-T651,44x20x68,0.1332,"clear anodise 10 um, mask bores",mechanical,10.0,13
+026,Belt carrier plate,A1,MAKE,EN AW-6082-T651,236x130x12,0.994,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,6
+027,Carrier riser 1,A2,MAKE,EN AW-6082-T651,20x20x24,0.0259,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,3
+028,Carrier riser 2,A3,MAKE,EN AW-6082-T651,20x20x24,0.0259,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,3
+029,Carrier riser 3,A4,MAKE,EN AW-6082-T651,20x20x24,0.0259,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,1
+030,Carrier riser 4,A5,MAKE,EN AW-6082-T651,20x20x24,0.0259,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,1

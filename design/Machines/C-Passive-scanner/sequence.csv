@@ -1,0 +1,46 @@
+step,fit,units,members,route,path,joints,minutes
+0,036 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,008 LugR (start a bench sub-assembly),1,20,,place in bench vice or on datum plate,,2
+2,010 SkidR,1,19,"[[2, 1, 0]]",-z,C-Passive-scanner-E016:screw 3xM3x12 1.2 Nm,2.0
+3,005 End braceL,1,8,"[[2, 1, 0]]",-z,C-Passive-scanner-L8-19:screw 1xM4x16 2.8 Nm,1.4
+4,006 End braceR,1,21,"[[2, 1, 0]]",-z,C-Passive-scanner-L21-19:screw 1xM4x16 2.8 Nm,1.4
+5,009 SkidL,1,6,"[[2, 1, 0]]",-z,C-Passive-scanner-E013:screw 1xM4x16 2.8 Nm; C-Passive-scanner-E012:screw 1xM4x16 2.8 Nm,1.7
+6,007 LugL,1,7,"[[2, 1, 0]]",-z,C-Passive-scanner-E011:screw 3xM3x12 1.2 Nm,2.0
+7,011 PCB,1,29,"[[2, 1, 0]]",-z,C-Passive-scanner-E014:screw 2xM2.5x6 0.7 Nm; C-Passive-scanner-E015:screw 2xM2.5x6 0.7 Nm,3.1
+8,008 LugR (start a bench sub-assembly),1,20,,place in bench vice or on datum plate,,2
+9,001 Bed,1,1,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-1:screw 16xM5x16 5.5 Nm,8.6
+10,003 Servo wedge liftR,1,15 16,"[[2, 1, 0]]",-z,C-Passive-scanner-E002:screw 14xM4x10 2.8 Nm,5.9
+11,040 Land 19 SkidR,1,B005,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+12,039 Land 19 SkidR,1,B004,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+13,038 Land 6 SkidL,1,B003,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+14,037 Land 6 SkidL,1,B002,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+15,002 Servo wedge liftL,1,2 3 4,"[[2, 1, 0]]",-z,C-Passive-scanner-E001:screw 14xM3x10 1.2 Nm,5.9
+16,044 Land 21 End braceR,1,B009,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B009:screw 2xM4x20 2.8 Nm,1.7
+17,043 Land 21 End braceR,1,B008,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B008:screw 2xM4x20 2.8 Nm,1.7
+18,042 Land 8 End braceL,1,B007,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B007:screw 2xM4x20 2.8 Nm,1.7
+19,041 Land 8 End braceL,1,B006,"[[2, 1, 0]]",-z,C-Passive-scanner-B001-B006:screw 2xM4x20 2.8 Nm,1.7
+20,004 Tie,1,5 18 28,"[[2, 1, 0]]",-z,C-Passive-scanner-E007:screw 2xM4x12 2.8 Nm; C-Passive-scanner-E006:screw 2xM4x12 2.8 Nm,2.4
+21,012 ColumnL,1,9,"[[2, 1, 0]]",-z,C-Passive-scanner-E017:screw 4xM4x65 2.8 Nm,2.4
+22,013 ColumnR,1,22,"[[2, 1, 0]]",-z,C-Passive-scanner-E018:screw 4xM4x65 2.8 Nm,2.4
+23,024 Guide web 0,1,30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56,"[[2, 1, 0]]",-z,C-Passive-scanner-E019:screw 6xM4x20 2.8 Nm; C-Passive-scanner-E020:screw 6xM4x20 2.8 Nm,5.2
+24,023 Contact4R,1,27,"[[2, 1, 0]]",-z,C-Passive-scanner-L27-35:probe seat,3
+25,022 Contact3R,1,26,"[[2, 1, 0]]",-z,C-Passive-scanner-L26-35:probe seat,3
+26,021 Contact2R,1,25,"[[2, 1, 0]]",-z,C-Passive-scanner-L25-35:probe seat,3
+27,020 Contact1R,1,24,"[[2, 1, 0]]",-z,C-Passive-scanner-L24-35:probe seat,3
+28,019 Contact0R,1,23,"[[2, 1, 0]]",-z,C-Passive-scanner-L23-35:probe seat,3
+29,018 Contact4L,1,14,"[[2, 1, 0]]",-z,C-Passive-scanner-L14-31:probe seat,3
+30,017 Contact3L,1,13,"[[2, 1, 0]]",-z,C-Passive-scanner-L13-31:probe seat,3
+31,016 Contact2L,1,12,"[[2, 1, 0]]",-z,C-Passive-scanner-L12-31:probe seat,3
+32,015 Contact1L,1,11,"[[2, 1, 0]]",-z,C-Passive-scanner-L11-31:probe seat,3
+33,014 Contact0L,1,10,"[[2, 1, 0]]",-z,C-Passive-scanner-L10-31:probe seat,3
+34,028 Ram3,1,79,"[[2, 1, 0]]",-z,C-Passive-scanner-E047:plain slide,3
+35,027 Ram2,1,74,"[[2, 1, 0]]",-z,C-Passive-scanner-E050:plain slide,3
+36,026 Ram1,1,69,"[[2, 1, 0]]",-z,C-Passive-scanner-E049:plain slide,3
+37,025 Ram0,1,64,"[[2, 1, 0]]",-z,C-Passive-scanner-E048:plain slide,3
+38,029 Passive reference bank,1,59,"[[2, 1, 0]]",-z,C-Passive-scanner-E021:screw 2xM4x12 2.8 Nm; C-Passive-scanner-E022:screw 2xM3x10 1.2 Nm,2.4
+39,030 Camera,1,57,"[[2, 1, 0]]",-z,C-Passive-scanner-L32-57:screw 2xM2.5x10 0.7 Nm; C-Passive-scanner-L34-57:screw 2xM2.5x10 0.7 Nm,3.1
+40,031 Battery ohmmeter and relay bank,1,58,"[[2, 1, 0]]",-z,C-Passive-scanner-E062:screw 2xM4x12 2.8 Nm; C-Passive-scanner-L31-58:screw 2xM3x10 1.2 Nm,2.4
+41,035 Load servo3,1,75 76 77 78,"[[2, 1, 0]]",-z,C-Passive-scanner-E075:screw 2xM2.5x10 0.7 Nm; C-Passive-scanner-L35-76:screw 2xM2.5x10 0.7 Nm,3.1
+42,032 Load servo0,1,60 61 62 63,"[[2, 1, 0]]",-z,C-Passive-scanner-E063:screw 2xM2.5x10 0.7 Nm; C-Passive-scanner-L31-60:screw 2xM2.5x10 0.7 Nm,3.1
+43,034 Load servo2,1,70 71 72 73,"[[2, 1, 0]]",-z,C-Passive-scanner-L34-71:screw 2xM2.5x10 0.7 Nm; C-Passive-scanner-E071:screw 2xM2.5x10 0.7 Nm,3.1
+44,033 Load servo1,1,65 66 67 68,"[[2, 1, 0]]",-z,C-Passive-scanner-E067:screw 2xM2.5x10 0.7 Nm; C-Passive-scanner-L33-66:screw 2xM2.5x10 0.7 Nm,3.1

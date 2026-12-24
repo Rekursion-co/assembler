@@ -1,0 +1,1094 @@
+{
+ "key": "N02",
+ "parts": [
+  [
+   "Foot plate",
+   "box",
+   -245,
+   -115,
+   0,
+   490,
+   230,
+   8,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "West rib",
+   "box",
+   -111,
+   -100,
+   8,
+   18,
+   200,
+   52,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "West wing",
+   "box",
+   -122,
+   -100,
+   60,
+   40,
+   145,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "West socket",
+   "z",
+   -110,
+   -8,
+   72,
+   16,
+   16,
+   8,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Round datum",
+   "z",
+   -107,
+   -5,
+   80,
+   10,
+   10,
+   3,
+   "steel",
+   "fixed"
+  ],
+  [
+   "West pilot 0",
+   "z",
+   -106,
+   -4,
+   83.0,
+   8,
+   8,
+   1.5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "West pilot 1",
+   "z",
+   -105,
+   -3,
+   84.5,
+   6,
+   6,
+   1.5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "West pilot 2",
+   "z",
+   -104,
+   -2,
+   86.0,
+   4,
+   4,
+   2,
+   "steel",
+   "fixed"
+  ],
+  [
+   "East rib",
+   "box",
+   93,
+   -100,
+   8,
+   18,
+   200,
+   52,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "East wing",
+   "box",
+   82,
+   -100,
+   60,
+   40,
+   145,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "East socket",
+   "z",
+   94,
+   -8,
+   72,
+   16,
+   16,
+   8,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Relieved datum",
+   "box",
+   99,
+   -4.95,
+   80,
+   6,
+   9.9,
+   3,
+   "steel",
+   "fixed"
+  ],
+  [
+   "East pilot 0",
+   "z",
+   98,
+   -4,
+   83.0,
+   8,
+   8,
+   1.5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "East pilot 1",
+   "z",
+   99,
+   -3,
+   84.5,
+   6,
+   6,
+   1.5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "East pilot 2",
+   "z",
+   100,
+   -2,
+   86.0,
+   4,
+   4,
+   2,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Rear bridge",
+   "box",
+   -93,
+   61,
+   48,
+   186,
+   28,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rear pad",
+   "box",
+   -18,
+   61,
+   60,
+   36,
+   28,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Left seat switch",
+   "z",
+   -110,
+   -83,
+   72,
+   16,
+   16,
+   5,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Left button",
+   "z",
+   -109,
+   -82,
+   77,
+   14,
+   14,
+   3,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Right seat switch",
+   "z",
+   94,
+   -83,
+   72,
+   16,
+   16,
+   5,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Right button",
+   "z",
+   95,
+   -82,
+   77,
+   14,
+   14,
+   3,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Rear seat switch",
+   "z",
+   -8,
+   67,
+   72,
+   16,
+   16,
+   5,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Rear button",
+   "z",
+   -7,
+   68,
+   77,
+   14,
+   14,
+   3,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Latch mount",
+   "box",
+   -16,
+   16,
+   8,
+   32,
+   44,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Spring return push solenoid",
+   "box",
+   -16,
+   16,
+   20,
+   32,
+   44,
+   26,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guide base",
+   "box",
+   -12,
+   83,
+   20,
+   24,
+   14,
+   8,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guide left",
+   "box",
+   -12,
+   83,
+   28,
+   7,
+   14,
+   10,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guide right",
+   "box",
+   5,
+   83,
+   28,
+   7,
+   14,
+   10,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guide cap",
+   "box",
+   -12,
+   83,
+   38,
+   24,
+   14,
+   8,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guide foot",
+   "box",
+   -12,
+   83,
+   8,
+   24,
+   14,
+   12,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Lock prox",
+   "box",
+   10,
+   100,
+   8,
+   10,
+   6,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Release prox",
+   "box",
+   10,
+   108,
+   8,
+   10,
+   6,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Plunger",
+   "y",
+   -5,
+   60,
+   28,
+   10,
+   41,
+   10,
+   "steel",
+   "bolt"
+  ],
+  [
+   "Latch arm",
+   "box",
+   -8,
+   101,
+   23,
+   16,
+   6,
+   73,
+   "steel",
+   "bolt"
+  ],
+  [
+   "Keeper tongue",
+   "box",
+   -8,
+   94,
+   90,
+   16,
+   7,
+   6,
+   "steel",
+   "bolt"
+  ],
+  [
+   "Dock code",
+   "box",
+   -65,
+   -111,
+   8,
+   28,
+   6,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Beam sender",
+   "box",
+   -150,
+   -113,
+   8,
+   12,
+   10,
+   86,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Beam receiver",
+   "box",
+   138,
+   -113,
+   8,
+   12,
+   10,
+   86,
+   "bought",
+   "fixed"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Loaded forks over pilots",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    },
+    "pin_gap": 3
+   },
+   {
+    "event": "Three reactions proved and forks unloaded",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    },
+    "load_N": 117.72
+   },
+   {
+    "event": "Keeper engaged",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    },
+    "engagement": 6
+   },
+   {
+    "event": "Forks withdrawn and identity committed",
+    "state": "PASS",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "Access or empty seat proof missing",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "Access or empty seat proof missing",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "blocked": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Tongue still in path",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      3,
+      0
+     ]
+    }
+   }
+  ],
+  "chip": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Loaded forks over pilots",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    },
+    "pin_gap": 3
+   },
+   {
+    "event": "Seat disagreement, retain fork support",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    }
+   }
+  ],
+  "stuck": [
+   {
+    "event": "Access or empty seat proof missing",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "offset": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reject approach outside capture",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    }
+   }
+  ],
+  "eccentric": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Loaded forks over pilots",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    },
+    "pin_gap": 3
+   },
+   {
+    "event": "Keep weight on forks",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    }
+   }
+  ],
+  "sag": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Reject approach outside capture",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    }
+   }
+  ],
+  "interruption": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Loaded forks over pilots",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    },
+    "pin_gap": 3
+   },
+   {
+    "event": "Retain reservation and reconcile lift",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    }
+   }
+  ],
+  "keeper": [
+   {
+    "event": "Reserve empty bay",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Loaded forks over pilots",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    },
+    "pin_gap": 3
+   },
+   {
+    "event": "Three reactions proved and forks unloaded",
+    "state": "RUN",
+    "move": {
+     "bolt": [
+      0,
+      8,
+      0
+     ]
+    },
+    "load_N": 117.72
+   },
+   {
+    "event": "Missing lock proof",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      4,
+      0
+     ]
+    }
+   }
+  ],
+  "occupied": [
+   {
+    "event": "Access or empty seat proof missing",
+    "state": "HOLD",
+    "move": {
+     "bolt": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   575,
+   925,
+   220,
+   180
+  ],
+  [
+   1545,
+   925,
+   220,
+   180
+  ],
+  [
+   2515,
+   925,
+   220,
+   180
+  ],
+  [
+   3485,
+   925,
+   220,
+   180
+  ],
+  [
+   4455,
+   925,
+   220,
+   180
+  ],
+  [
+   5425,
+   925,
+   220,
+   180
+  ],
+  [
+   575,
+   2075,
+   220,
+   0
+  ],
+  [
+   1545,
+   2075,
+   220,
+   0
+  ],
+  [
+   2515,
+   2075,
+   220,
+   0
+  ],
+  [
+   3485,
+   2075,
+   220,
+   0
+  ],
+  [
+   4455,
+   2075,
+   220,
+   0
+  ],
+  [
+   5425,
+   2075,
+   220,
+   0
+  ],
+  [
+   575,
+   925,
+   820,
+   180
+  ],
+  [
+   1545,
+   925,
+   820,
+   180
+  ],
+  [
+   2515,
+   925,
+   820,
+   180
+  ],
+  [
+   3485,
+   925,
+   820,
+   180
+  ],
+  [
+   4455,
+   925,
+   820,
+   180
+  ],
+  [
+   5425,
+   925,
+   820,
+   180
+  ],
+  [
+   575,
+   2075,
+   820,
+   0
+  ],
+  [
+   1545,
+   2075,
+   820,
+   0
+  ],
+  [
+   2515,
+   2075,
+   820,
+   0
+  ],
+  [
+   3485,
+   2075,
+   820,
+   0
+  ],
+  [
+   4455,
+   2075,
+   820,
+   0
+  ],
+  [
+   5425,
+   2075,
+   820,
+   0
+  ],
+  [
+   575,
+   925,
+   1420,
+   180
+  ],
+  [
+   1545,
+   925,
+   1420,
+   180
+  ],
+  [
+   2515,
+   925,
+   1420,
+   180
+  ],
+  [
+   3485,
+   925,
+   1420,
+   180
+  ],
+  [
+   4455,
+   925,
+   1420,
+   180
+  ],
+  [
+   5425,
+   925,
+   1420,
+   180
+  ],
+  [
+   575,
+   2075,
+   1420,
+   0
+  ],
+  [
+   1545,
+   2075,
+   1420,
+   0
+  ],
+  [
+   2515,
+   2075,
+   1420,
+   0
+  ],
+  [
+   3485,
+   2075,
+   1420,
+   0
+  ],
+  [
+   4455,
+   2075,
+   1420,
+   0
+  ],
+  [
+   5425,
+   2075,
+   1420,
+   0
+  ],
+  [
+   575,
+   925,
+   2020,
+   180
+  ],
+  [
+   1545,
+   925,
+   2020,
+   180
+  ],
+  [
+   2515,
+   925,
+   2020,
+   180
+  ],
+  [
+   3485,
+   925,
+   2020,
+   180
+  ],
+  [
+   4455,
+   925,
+   2020,
+   180
+  ],
+  [
+   5425,
+   925,
+   2020,
+   180
+  ],
+  [
+   575,
+   2075,
+   2020,
+   0
+  ],
+  [
+   1545,
+   2075,
+   2020,
+   0
+  ],
+  [
+   2515,
+   2075,
+   2020,
+   0
+  ],
+  [
+   3485,
+   2075,
+   2020,
+   0
+  ],
+  [
+   4455,
+   2075,
+   2020,
+   0
+  ],
+  [
+   5425,
+   2075,
+   2020,
+   0
+  ]
+ ],
+ "extra": []
+}

@@ -1,0 +1,52 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1 9 B012,MAKE,EN AW-6082-T651,640x600x339,8.6966,"clear anodise 10 um, mask bores",mechanical,435.5,73
+002,Servo wedge liftL,2,BUY,purchased,48x540x28,1.0886,none,axis N09/Z3,157.3,0
+003,Servo wedge liftR,14,BUY,purchased,48x540x28,1.0886,none,axis N09/Z3,134.4,0
+004,Linear motor trackL,3 4,BUY,purchased,38x540x68,0.6249,none,axis N09/Y1,110.0,0
+005,Linear motor trackR,15,BUY,purchased,38x540x26,0.5335,none,axis N09/Y1,110.0,0
+006,Floor pedestal,42,MAKE,EN AW-6082-T651,50x160x82,1.7712,"clear anodise 10 um, mask bores",mechanical,129.9,10
+007,Jamb supportL,10,MAKE,EN AW-6082-T651,24x210x92,1.2519,"clear anodise 10 um, mask bores",mechanical,185.9,12
+008,Jamb supportR,22,MAKE,EN AW-6082-T651,24x210x92,1.2519,"clear anodise 10 um, mask bores",mechanical,187.9,12
+009,Insulated hearth,43,BUY,purchased,158x210x12,0.3982,none,mechanical,110.0,0
+010,Tie,5 17 26,MAKE,S275JR,232x356x12,1.6383,zinc phosphate and oil,mechanical,240.6,10
+011,End braceL,13,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
+012,End braceR,25,MAKE,EN AW-6082-T651,132x12x18,0.077,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,2
+013,LugL,7,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3
+014,LugR,19,MAKE,S275JR,17x116x9,0.1393,zinc phosphate and oil,loose tool or test piece,10.0,3
+015,SkidL,6,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,10.0,7
+016,SkidR,18,MAKE,EN AW-6082-T651,12x145x27,0.1268,"clear anodise 10 um, mask bores",loose tool or test piece,35.0,7
+017,PCB,27,BUY,FR-4 assembly,160x120x2,0.073,none,loose tool or test piece,10.0,4
+018,Centre witness,28,MAKE,CW004A half hard,4x4x1,0.0001,none,loose tool or test piece,10.0,0
+019,Edge witness,29,MAKE,CW004A half hard,4x4x1,0.0001,none,loose tool or test piece,10.0,0
+020,Insulated wallL,8,BUY,purchased,24x210x90,0.4536,none,mechanical,158.8,0
+021,Insulated wallR,20,BUY,purchased,24x210x90,0.4536,none,mechanical,158.1,0
+022,Rear baffle,33,BUY,purchased,260x20x39,0.2028,none,mechanical,188.1,0
+023,Quartz windowL,12,MAKE,"borosilicate, ground edge",30x30x24,0.054,none,mechanical,10.0,0
+024,Quartz windowR,24,MAKE,"borosilicate, ground edge",30x30x24,0.054,none,mechanical,10.0,0
+025,Shutter,34 30,BUY,purchased,308x115x110,1.4414,none,mechanical,167.2,3
+026,Roof1,35,BUY,purchased,308x90x24,0.6653,none,mechanical,114.3,5
+027,Web0,36,BUY,purchased,77x30x24,0.0554,none,mechanical,35.0,0
+028,Web1,37,BUY,purchased,94x30x24,0.0677,none,mechanical,35.0,0
+029,Web2,38,BUY,purchased,77x30x24,0.0554,none,mechanical,35.0,0
+030,Inspection objectiveL,11,BUY,purchased,30x30x38,0.0342,none,camera,10.0,0
+031,Inspection objectiveR,23,BUY,purchased,30x30x38,0.0342,none,camera,10.0,0
+032,Extract flow monitor,40,BUY,purchased,60x60x64,0.2304,none,analog,10.0,0
+033,Filtered cooling inlet,41,BUY,purchased,60x60x64,0.2304,none,fan,110.0,0
+034,Heater fan,39,BUY,purchased,130x78x70,0.7098,none,axis N09/F4,110.0,0
+035,Gate guideR,21,MAKE,EN AW-6082-T651,18x25x245,0.2977,"clear anodise 10 um, mask bores",mechanical,229.9,8
+036,Header,31,MAKE,S275JR,344x25x15,1.0127,zinc phosphate and oil,mechanical,435.5,10
+037,Gate servo,32,BUY,purchased,42x25x48,0.0504,none,axis N09/Z2,35.0,0
+038,Sole plate,B001,MAKE,EN AW-6082-T651,652x819.5x10,14.4265,"clear anodise 10 um, mask bores",mechanical,432.6,32
+039,Land 6 SkidL,B002,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,111.3,2
+040,Land 6 SkidL,B003,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,115.9,2
+041,Land 18 SkidR,B004,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.1,2
+042,Land 18 SkidR,B005,MAKE,EN AW-6082-T651,12x48x116,0.1804,"clear anodise 10 um, mask bores",mechanical,110.0,2
+043,Land 13 End braceL,B006,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+044,Land 13 End braceL,B007,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+045,Land 25 End braceR,B008,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+046,Land 25 End braceR,B009,MAKE,EN AW-6082-T651,30.75x12x119,0.1186,"clear anodise 10 um, mask bores",mechanical,35.0,2
+047,Fork post,A2,MAKE,EN AW-6082-T651,20x29x42,0.0658,"clear anodise 10 um, mask bores",mechanical,35.0,8
+048,Part eye,W1,BUY,purchased,40x24x10,0.0288,none,switch,10.0,0
+049,Lift frame body 1,A1a A1b A1c A1d,MAKE,EN AW-6082-T651,248x540x14,4.6766,"clear anodise 10 um, mask bores",mechanical,110.0,52
+050,Corner block Rear baffle Roof1 1,K01,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+051,Corner block Rear baffle Roof1 2,K02,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4

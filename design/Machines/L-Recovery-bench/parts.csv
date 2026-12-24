@@ -1,0 +1,29 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Deck,1 2 3,MAKE,EN AW-6082-T651,690x600x377,13.1269,"clear anodise 10 um, mask bores",mechanical,623.0,53
+002,Grade scale,17,BUY,purchased,104x104x100,1.0816,none,analog3,25.7,0
+003,Reuse scale,24,BUY,purchased,104x104x100,1.0816,none,analog3,17.5,0
+004,6061 scale,31,BUY,purchased,104x104x100,1.0816,none,analog3,17.4,0
+005,Grade liner,18,MAKE,POM-C natural,120x120x8,0.1624,none,mechanical,35.0,16
+006,Reuse liner,25,MAKE,POM-C natural,120x120x8,0.1624,none,mechanical,35.0,16
+007,6061 liner,32,MAKE,POM-C natural,120x120x8,0.1624,none,mechanical,35.0,14
+008,Grade cheek-1,19 20,MAKE,POM-C natural,88x100x14,0.0284,none,mechanical,35.0,5
+009,Grade cheek1,21 22,MAKE,POM-C natural,88x100x14,0.0284,none,mechanical,35.0,5
+010,Reuse cheek-1,26 29,MAKE,POM-C natural,88x100x14,0.0284,none,mechanical,35.0,5
+011,Reuse cheek1,27 28,MAKE,POM-C natural,88x100x14,0.0284,none,mechanical,35.0,5
+012,6061 cheek-1,33,MAKE,POM-C natural,8x100x14,0.0158,none,mechanical,35.0,3
+013,6061 cheek1,34 35 36,MAKE,POM-C natural,88x100x14,0.0411,none,mechanical,35.0,5
+014,Code and witness camera,38,BUY,purchased,44x30x165,0.2178,none,camera,10.0,0
+015,Sealed vial,15,MAKE,POM-C natural,72x72x70,0.4019,none,loose tool or test piece,10.0,2
+016,Armature,16,MAKE,"C45 ground, h6",68x68x4,0.114,zinc phosphate and oil,loose tool or test piece,10.0,2
+017,Latching magnet,13,BUY,purchased,48x48x7,0.0161,none,magnet,35.0,0
+018,Flux sensor,14,BUY,purchased,8x16x7,0.0009,none,analog,10.0,0
+019,Head bracket,12,MAKE,EN AW-6082-T651,90x48x12,0.14,"clear anodise 10 um, mask bores",mechanical,35.1,5
+020,Reach,8,MAKE,EN AW-6082-T651,56x244x20,0.7379,"clear anodise 10 um, mask bores",mechanical,320.9,7
+021,Drive bridge,9,MAKE,EN AW-6082-T651,72x12x20,0.0467,"clear anodise 10 um, mask bores",mechanical,125.8,5
+022,Braked rack drive,10,BUY,purchased,34x55x86,0.1608,none,axis L-Recovery-bench/Z3,114.4,0
+023,Y saddle,7,MAKE,S275JR,70x76x20,0.8352,zinc phosphate and oil,mechanical,320.9,6
+024,Vertical rack,11,MAKE,S275JR,20x44x118,0.8151,zinc phosphate and oil,mechanical,114.4,10
+025,Y guided belt,6,BUY,purchased,76x600x36,1.6416,none,axis L-Recovery-bench/Y2,537.1,0
+026,X saddle,5,MAKE,S275JR,110x76x25,1.6407,zinc phosphate and oil,mechanical,537.1,12
+027,X belt axis,4,BUY,purchased,650x80x40,2.08,none,axis L-Recovery-bench/X1,530.6,0
+028,Sole plate,B001,MAKE,EN AW-6082-T651,702x617x10,11.6946,"clear anodise 10 um, mask bores",mechanical,623.0,18

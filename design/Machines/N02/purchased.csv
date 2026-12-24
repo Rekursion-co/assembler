@@ -1,0 +1,10 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+005,Dock code,code4,"four small switches, common 24 V",28x6x24,10.0,D2MQ-1 x4,Omron,,inside the space,"Four switches read a pattern of holes in the tray edge: 15 codes, checked against the track position. No tag reader fits 28x6x24"
+007,Lock prox,switch,"sensor or switch, 24 V PNP, three wires",10x6x30,35.0,D2MQ-1,Omron,,inside the space,A small switch pressed by the bolt. 64 proximity switches at 81 USD with 3 in stock were not a sensible choice
+008,Release prox,switch,"sensor or switch, 24 V PNP, three wires",10x6x30,35.0,D2MQ-1,Omron,,inside the space,A small switch pressed by the bolt. 64 proximity switches at 81 USD with 3 in stock were not a sensible choice
+009,Spring return push solenoid,axis N02/Y1,24 V spring-return solenoid,32x44x26,35.0,ITS-LS2924B-D-24VDC,Intertec,,inside the space,"Pull it in with 48 V for 0.1 s, hold with 24 V. At 24 V its force at 8 mm works out at only 0.6 N against 1.2 N needed. Test one before buying 32"
+017,Left seat switch,switch,"sensor or switch, 24 V PNP, three wires",16x16x5,10.0,D2MQ-1,Omron,,inside the space,Lies flat in a holder with a small rocker that the tray presses
+018,Right seat switch,switch,"sensor or switch, 24 V PNP, three wires",16x16x5,10.0,D2MQ-1,Omron,,inside the space,Lies flat in a holder with a small rocker that the tray presses
+019,Rear seat switch,switch,"sensor or switch, 24 V PNP, three wires",16x16x5,10.0,D2MQ-1,Omron,,inside the space,Lies flat in a holder with a small rocker that the tray presses
+025,Beam sender,switch,"sensor or switch, 24 V PNP, three wires",12x10x86,35.0,EX-19B-PN x0.5,Panasonic,,inside the space,"One set is a sender and a receiver, so half a set per head"
+026,Beam receiver,switch,"sensor or switch, 24 V PNP, three wires",12x10x86,35.0,EX-19B-PN x0.5,Panasonic,,inside the space,"One set is a sender and a receiver, so half a set per head"

@@ -1,0 +1,48 @@
+no,screw,part_number,pieces,A_whole,B_end,C_fine_thread,D_journal,E_screw_thread,F_free_journal,end_h6,thread,journal_h6,ring_groove,flange_of_nut,used_for
+S01,10 x 10,BPGF-C5-10-10,1,93.0,8.0,8.0,14.0,63.0,0.0,6,M8x1,8,,away from B,C-Board-production/Z3 Brake lift stage-1
+S02,10 x 10,BPGF-C5-10-10,1,108.0,8.0,8.0,14.0,78.0,0.0,6,M8x1,8,,towards B,S-Service-cassette/Z3 BrakeLift
+S03,10 x 10,BPGF-C5-10-10,1,142.0,19.0,8.0,14.0,101.0,0.0,6,M8x1,8,,away from B,A-Service-holder/Z5 Z electric slide
+S04,10 x 10,BPGF-C5-10-10,1,396.0,8.0,8.0,14.0,356.0,10.0,6,M8x1,8,DIN 471 8x0.8,towards B,N15/Y2 belt axis
+S05,10 x 10,BPGF-C5-10-10,1,426.0,8.0,8.0,14.0,386.0,10.0,6,M8x1,8,DIN 471 8x0.8,away from B,N16/X1 X drive L
+S06,10 x 10,BPGF-C5-10-10,1,437.0,19.0,8.0,14.0,386.0,10.0,6,M8x1,8,DIN 471 8x0.8,away from B,N16/X1 X drive R
+S07,10 x 10,BPGF-C5-10-10,1,497.0,19.0,8.0,14.0,446.0,10.0,6,M8x1,8,DIN 471 8x0.8,away from B,N04/Y3 encoded belt brake
+S08,10 x 10,BPGF-C5-10-10,1,522.0,19.0,8.0,14.0,471.0,10.0,6,M8x1,8,DIN 471 8x0.8,away from B,A-Datum-press/Y2 Linear motor
+S09,8 x 10,BPGF-C5-08-10,1,98.0,20.5,6.5,12.0,59.0,0.0,5,M6x0.75,6,,towards B,C-Board-production/Z3 Brake lift stage1
+S10,8 x 10,BPGF-C5-08-10,2,368.0,20.5,6.5,12.0,319.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,A-Lead-comb/Y1 -1 Y drive; A-Lead-comb/Y1 1 Y drive
+S11,8 x 10,BPGF-C5-08-10,2,373.0,20.5,6.5,12.0,324.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,E-Harness/Y1 -1telescopic servo; E-Harness/Y1 1telescopic servo
+S12,8 x 10,BPGF-C5-08-10,2,375.0,9.5,6.5,12.0,337.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,N01/Y5 linear motor-1; N01/Y5 linear motor1
+S13,8 x 2,BSHD-C7-8-2,1,72.0,9.5,6.5,12.0,44.0,0.0,5,M6x0.75,6,,away from B,H-Mill-drill/X2 Clamp drive
+S14,8 x 2,BSHD-C7-8-2,1,86.0,20.5,6.5,12.0,47.0,0.0,5,M6x0.75,6,,towards B,A-Datum-press/Z3 Brake servo press
+S15,8 x 2,BSHD-C7-8-2,1,89.0,9.5,6.5,12.0,61.0,0.0,5,M6x0.75,6,,away from B,N04/Z7 probe slide
+S16,8 x 2,BSHD-C7-8-2,1,89.1,20.5,6.5,12.0,50.1,0.0,5,M6x0.75,6,,away from B,H-Turning/X1 Feed motor
+S17,8 x 2,BSHD-C7-8-2,1,90.0,20.5,6.5,12.0,51.0,0.0,5,M6x0.75,6,,towards B,H-Finishing/Z3 Braked plunge
+S18,8 x 2,BSHD-C7-8-2,2,93.0,20.5,6.5,12.0,54.0,0.0,5,M6x0.75,6,,away from B,E-Metrology/Z2 guided Z drive-46; E-Rotary/Z2 braked Z guide-40
+S19,8 x 2,BSHD-C7-8-2,2,98.0,20.5,6.5,12.0,59.0,0.0,5,M6x0.75,6,,towards B,C-Passive-scanner/Z2 Servo wedge liftL; C-Passive-scanner/Z2 Servo wedge liftR
+S20,8 x 2,BSHD-C7-8-2,1,99.0,9.5,6.5,12.0,71.0,0.0,5,M6x0.75,6,,towards B,H-Mill-drill/Z4 Braked servo Z
+S21,8 x 2,BSHD-C7-8-2,1,101.0,20.5,6.5,12.0,62.0,0.0,5,M6x0.75,6,,away from B,C-Receiver-adapter/Z2 linear forcer
+S22,8 x 2,BSHD-C7-8-2,1,105.0,20.5,6.5,12.0,66.0,0.0,5,M6x0.75,6,,towards B,H-Form-press/Z2 Brake cylinder
+S23,8 x 2,BSHD-C7-8-2,1,134.0,9.5,6.5,12.0,106.0,0.0,5,M6x0.75,6,,away from B,H-Mill-drill/Y3 Y servo way-1
+S24,8 x 2,BSHD-C7-8-2,1,135.0,20.5,6.5,12.0,96.0,0.0,5,M6x0.75,6,,towards B,H-Turning/Z4 Guided electric lift
+S25,8 x 2,BSHD-C7-8-2,1,136.0,9.5,6.5,12.0,108.0,0.0,5,M6x0.75,6,,towards B,A-Regrip-cradle/Z6 Z braked screw
+S26,8 x 5,BPGF-C5-08-5,2,78.0,9.5,6.5,12.0,50.0,0.0,5,M6x0.75,6,,away from B,H-Stock-saw/Y2 Lock screw-177; H-Stock-saw/Y2 Lock screw-234
+S27,8 x 5,BPGF-C5-08-5,2,98.0,9.5,6.5,12.0,70.0,0.0,5,M6x0.75,6,,away from B,N18/Z4 Cross wedge-1; N18/Z4 Cross wedge1
+S28,8 x 5,BPGF-C5-08-5,2,109.0,20.5,6.5,12.0,70.0,0.0,5,M6x0.75,6,,towards B,N18/Z5 Origin wedge-1; N18/Z5 Origin wedge1
+S29,8 x 5,BPGF-C5-08-5,1,134.0,9.5,6.5,12.0,106.0,0.0,5,M6x0.75,6,,towards B,S-Reference-witness/X1 Linear motor track
+S30,8 x 5,BPGF-C5-08-5,1,142.0,20.5,6.5,12.0,103.0,0.0,5,M6x0.75,6,,away from B,N11/Z3 Z servo guide
+S31,8 x 5,BPGF-C5-08-5,1,144.0,9.5,6.5,12.0,116.0,0.0,5,M6x0.75,6,,towards B,E-Storage/Z3 Braked screw Z
+S32,8 x 5,BPGF-C5-08-5,1,145.0,20.5,6.5,12.0,106.0,0.0,5,M6x0.75,6,,away from B,L-Issue-rack/Z3 braked Z track
+S33,8 x 5,BPGF-C5-08-5,1,147.5,20.5,6.5,12.0,108.5,0.0,5,M6x0.75,6,,away from B,E-Linear/Z3 braked Z slide
+S34,8 x 5,BPGF-C5-08-5,1,156.8,20.5,6.5,12.0,117.8,0.0,5,M6x0.75,6,,away from B,H-Polymer/Z5 Z screw module
+S35,8 x 5,BPGF-C5-08-5,2,158.0,9.5,6.5,12.0,120.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,H-Mill-drill/X1 X servo way-1; H-Mill-drill/X1 X servo way1
+S36,8 x 5,BPGF-C5-08-5,1,158.0,9.5,6.5,12.0,120.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,N19/Z4 Cascade 0 0
+S37,8 x 5,BPGF-C5-08-5,1,179.0,9.5,6.5,12.0,141.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,N19/Z3 Cascade 1 0
+S38,8 x 5,BPGF-C5-08-5,1,185.0,20.5,6.5,12.0,136.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,C-Dry-pattern-bench/X1 linear stage
+S39,8 x 5,BPGF-C5-08-5,1,185.0,20.5,6.5,12.0,136.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,C-Offline-controls/Z2 Braked vertical guide
+S40,8 x 5,BPGF-C5-08-5,1,196.0,9.5,6.5,12.0,158.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,N01/X3 jaw drive1
+S41,8 x 5,BPGF-C5-08-5,2,199.0,20.5,6.5,12.0,150.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,C-Forge-verification/Y2 Y servo -145; C-Forge-verification/Y2 Y servo 115
+S42,8 x 5,BPGF-C5-08-5,1,207.0,20.5,6.5,12.0,158.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,N01/X2 jaw drive-1
+S43,8 x 5,BPGF-C5-08-5,2,214.0,20.5,6.5,12.0,165.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,N06/Z3 Lift screw-1; N06/Z3 Lift screw1
+S44,8 x 5,BPGF-C5-08-5,1,219.0,9.5,6.5,12.0,181.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,N16/Y4 Print rail
+S45,8 x 5,BPGF-C5-08-5,1,234.0,9.5,6.5,12.0,196.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,E-Drive/Y1 Brake screw stage
+S46,8 x 5,BPGF-C5-08-5,1,251.0,20.5,6.5,12.0,202.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,away from B,H-Finishing/X1 X screw stage
+S47,8 x 5,BPGF-C5-08-5,1,394.0,9.5,6.5,12.0,356.0,10.0,5,M6x0.75,6,DIN 471 6x0.7,towards B,C-Offline-controls/Y1 Brake belt axis1

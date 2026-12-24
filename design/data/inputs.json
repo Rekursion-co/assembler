@@ -1,0 +1,11 @@
+{
+ "R3/keyed.json": "6872781843b60f1ca27315188486926d6f556a8e7d340bb618ed9f939dafe170",
+ "R3/final/forces.csv": "e9428711f41914020ab03aacda7d8de5e038be3d19f1a82809b796cc3ebe784f",
+ "R3/Handoff/cuts.json": "38c70d90b9f822ef3c7e8a3e11e9d3c8a3606b3a2feae0eeec0b95706d3c608f",
+ "R7/frame.json": "a771bcf5238871586825a15ac40479ba1ca93b04cfefea0cea75b48b7aba9f15",
+ "R51/parts/jobs.csv": "f4c062409cfb17d63f872a7d2cc7b8a707d7835f6145c75819afac0309bd7682",
+ "R51/parts/events.csv": "591fe958bcc07f216015cc60fdc2dfe5c31d7e9b6d561fdd97cd38cda4c79e72",
+ "R62/route/native.csv.gz": "10ddb4b5f86c447330d21ea4d0a4d531cdfe0cc889948a61855c50affce00326",
+ "R80/duty.csv": "a67ca2b50a4e5d66a2e539eca8c4161db9437e5f7d6cec6a1a383b06ea35a5c8",
+ "Continuity/graph.csv": "d5ca6d5a58ae1b562605aa13de9638ee767c6aed7f1e48ad7412faf1dfb2d104"
+}

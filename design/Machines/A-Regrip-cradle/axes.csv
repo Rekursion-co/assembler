@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+A-Regrip-cradle,A-Regrip-cradle/X1,x,hook-1,micro,Hook actuator-1,1,20.0,mm,0.64,10,"hook on a ball rail, holds by its lip and not by squeezing",Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+A-Regrip-cradle,A-Regrip-cradle/X2,x,hook1,micro,Hook actuator1,1,20.0,mm,0.0,10,"hook on a ball rail, holds by its lip and not by squeezing",Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+A-Regrip-cradle,A-Regrip-cradle/X3,x,nest-1,micro,"Dock screwnest-1, Dock screwnest1",2,18.0,mm,0.15,0,,Actuonix L12-30-50-12-I,built-in screw,24 V output with position feedback,,,,2.2,,,,0.25,,3,self-locking,
+A-Regrip-cradle,A-Regrip-cradle/Y4,y,hook-1,servo,Y belt servo,1,280.0,mm,3.11,30,"carries the tray, no process force: rail seals and cable",CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.048,0.06,4.2,4.0,1.0,0.7,0.2,0.2,26.0,brake,
+A-Regrip-cradle,A-Regrip-cradle/Y5,y,hook1,passive,,0,280.0,mm,3.09,0,,,,,,,,,,,,,,,,same hook stroke seen after the quarter turn
+A-Regrip-cradle,A-Regrip-cradle/Z6,z,hook-1,servo,Z braked screw,1,72.0,mm,2.98,355,highest recorded handling force,CS-42,"ball screw 2 mm lead, 8 mm screw",4-axis EtherCAT step drive,1965,0.152,0.171,1.5,1.6,1.2,0.2,0.63,0.7,50.2,brake,
+A-Regrip-cradle,A-Regrip-cradle/R7,r,head,servo,Quarter stop rotary drive,1,90.0,deg,0.3,0.1,Nm at the driven shaft,CS-42S,3:1 S3M belt,4-axis EtherCAT step drive,125,0.073,0.145,6.1,3.6,19.2,212.2,0.26,0.5,1.3,none,

@@ -1,0 +1,1 @@
+run_id,date,operator,project,tool,part_revision,generation,sample_id,material_lot,setup,reference_instrument,calibration_id,metric,unit,lower_limit,upper_limit,reading,uncertainty,temperature_C,outcome,raw_evidence,notes

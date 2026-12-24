@@ -1,0 +1,46 @@
+key,a,b,part_a,part_b,name_a,name_b,type,screw,n,style,dowels,torque_Nm,clamp_N,static_N,design_N,SF,fit
+N11-B001-1,024,001,B001,1,Sole plate,bed,screw,M5x16,12,counterbore,,5.5,3834,50.683,353.4,19.53,
+N11-L6-12,001,021,6,12,column1,X servo rail,screw,M4x10,2,vendor flange,,2.8,2371,5.267,126.3,5.63,
+N11-E007,001,009,1,10,bed,datum,screw,M4x20,2,counterbore,,2.8,2371,4.972,124.9,5.7,
+N11-E020,001,021,2,12,column-1,X servo rail,screw,M4x10,2,vendor flange,,2.8,2371,4.436,122.2,5.82,
+N11-E002,001,003,1,7,bed,plinth1,plain slide,,0,,,,,2.129,110.6,9,"joint of plinth1, drawn in Units/"
+N11-E001,001,002,1,3,bed,plinth-1,plain slide,,0,,,,,2.129,110.6,9,"joint of plinth-1, drawn in Units/"
+N11-E022,022,023,13,14,X truck,Z servo guide,screw,M4x10,2,vendor flange,,2.8,2371,1.135,35.0,20.32,
+N11-E006,001,008,1,9,bed,edge guide1,screw,M4x20,2,counterbore,,2.8,988,0.904,110.0,2.69,
+N11-E005,001,007,1,5,bed,edge guide-1,screw,M4x20,2,counterbore,,2.8,988,0.904,110.0,2.69,
+N11-E011,010,014,23,27,fixture,jaw1,screw,M4x16,1,counterbore,,2.8,2371,0.592,35.0,10.16,
+N11-E012,010,012,23,25,fixture,jaw-1,screw,M4x16,1,counterbore,,2.8,2371,0.434,35.0,10.16,
+N11-E003,002,004,3,4,plinth-1,powered conveyor-1,plain slide,,0,,,,,0.286,35.0,9,"joint of plinth-1, drawn in Units/"
+N11-E004,003,005,7,8,plinth1,powered conveyor1,plain slide,,0,,,,,0.286,35.0,9,"joint of plinth1, drawn in Units/"
+N11-L23-28,010,012,23,28,fixture,thread coupon,bond,,0,,,,,0.275,10.0,20.0,
+N11-L27-28,014,012,27,28,jaw1,thread coupon,contact land,,0,,,,,0.27,10.0,,
+N11-E026,025,019,15a,17,Z slide body 1,camera,screw,M2x8,2,counterbore,,0.35,440,0.223,10.0,13.19,
+N11-E025,025,020,15b,18,Z slide body 2,vacuum switch,plain slide,,0,,,,,0.099,10.0,9,"one of the two hangs in the cabinet or on a pipe, not here"
+N11-E024,025,018,15b,16,Z slide body 2,torque spindle,plain slide,,0,,,,,0.078,10.0,9,"joint of torque spindle, drawn in Units/"
+N11-E008,006,009,11,10,tray sensor,datum,screw,M4x12,2,counterbore,,2.8,1891,0.049,10.0,56.74,
+N11-L7-10,003,009,7,10,plinth1,datum,plain slide,,0,,,,,0.038,110.0,9,"joint of plinth1, drawn in Units/"
+N11-L3-10,002,009,3,10,plinth-1,datum,plain slide,,0,,,,,0.032,110.0,9,"joint of plinth-1, drawn in Units/"
+N11-E014,010,011,23,24,fixture,slot-1,screw,M2x16,1,countersunk,,0.35,233,0.023,35.0,4.57,
+N11-E015,010,013,23,26,fixture,slot1,screw,M2x16,1,countersunk,,0.35,233,0.018,35.0,4.57,
+N11-E028,016,017,21,19,vacuum seal,rotor,plain slide,,0,,,,,0.0,35.0,9,"joint of rotor, drawn in Units/"
+N11-E029,016,017,21,22,vacuum seal,hex envelope,plain slide,,0,,,,,0.0,35.0,9,"joint of hex envelope, drawn in Units/"
+N11-A1-Carrier_riser_1,026,027,A1,A2,Belt carrier plate,Carrier riser 1,screw,M3x16,2,counterbore,,1.2,1358,0.0,35.0,11.64,
+N11-A1-Carrier_riser_2,026,028,A1,A3,Belt carrier plate,Carrier riser 2,screw,M3x16,2,counterbore,,1.2,1358,0.0,35.0,11.64,
+N11-A1-Carrier_riser_3,026,029,A1,A4,Belt carrier plate,Carrier riser 3,screw,M4x20,1,counterbore,,2.8,2371,0.0,35.0,10.16,
+N11-A1-Carrier_riser_4,026,030,A1,A5,Belt carrier plate,Carrier riser 4,screw,M4x20,1,counterbore,,2.8,2371,0.0,35.0,10.16,
+N11-A2-fixture,027,010,A2,23,Carrier riser 1,fixture,screw,M4x16,1,counterbore,,2.8,2371,0.0,35.0,10.16,
+N11-A3-fixture,028,010,A3,23,Carrier riser 2,fixture,screw,M4x16,1,counterbore,,2.8,2371,0.0,35.0,10.16,
+N11-A4-fixture,029,010,A4,23,Carrier riser 3,fixture,contact land,,0,,,,,0.0,35.0,,
+N11-A5-fixture,030,010,A5,23,Carrier riser 4,fixture,contact land,,0,,,,,0.0,35.0,,
+N11-E016,011,015,24,29,slot-1,M3 root envelope,workpiece,,0,,,,,0.017,35.0,99,"work held together, not a joint of the machine"
+N11-E021,021,022,12,13,X servo rail,X truck,screw,M4x8,4,counterbore,,2.8,1891,1.693,35.0,32.42,
+N11-E023,025,023,15c,14,Z slide body 3,Z servo guide,screw,M4x16,2,counterbore,,2.8,1759,0.6,10.0,52.78,
+N11-E027,018,017,16,19,torque spindle,rotor,plain slide,,0,,,,,0.014,35.0,9,"joint of torque spindle, drawn in Units/"
+N11-E019,001,001,1,6,bed,column1,one piece,,0,,,,,17.897,189.5,99,
+N11-E009,001,001,1,2,bed,column-1,one piece,,0,,,,,17.617,188.1,99,
+N11-E013,012,012,25,28,jaw-1,thread coupon,one piece,,0,,,,,0.271,10.0,99,
+N11-E018,015,015,30,31,head land,socket,one piece,,0,,,,,0.139,35.0,99,
+N11-E017,015,015,29,30,M3 root envelope,head land,one piece,,0,,,,,0.081,35.0,99,
+N11-E030,017,017,20,19,encoder index,rotor,plain slide,,0,,,,,0.001,10.0,9,"joint of encoder index, drawn in Units/"
+N11-L22-19,017,017,22,19,hex envelope,rotor,plain slide,,0,,,,,0.001,35.0,9,"joint of hex envelope, drawn in Units/"
+free-0,001,010,2,23,column-1,fixture,work rests here,,,,,,,,,,

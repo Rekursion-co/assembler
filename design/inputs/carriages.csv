@@ -1,0 +1,10 @@
+axis,part,on,out,source
+A-Lead-comb/Z3,lift,,,the comb tip gives way by 1 mm on its spring
+A-Regrip-cradle/X1,hook-1,head,-1,"closed is 20 mm out, whichever way the head is turned"
+A-Regrip-cradle/X2,hook1,head,1,"closed is 20 mm out, whichever way the head is turned"
+A-Regrip-cradle/Y4,slide,,,the hooks close with their own actuators
+A-Service-holder/Z5,head,,,the screw lifts the spindle by 7 mm on its spring
+E-Winder/Y2,tow,,,the coil stays outside when the tow comes back
+H-Assembly-jig/Z5,plunge,,,the thread pulls the spindles 5 mm further down on their springs
+N04/Y3,drive,,,the shoe stays with the tray when the truck fetches or leaves it
+N07/Y2,cart,,,the jaws close with their own actuator

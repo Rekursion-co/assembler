@@ -1,0 +1,33 @@
+step,fit,units,members,route,path,joints,minutes
+0,030 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,001 base,1,1,"[[2, 1, 0]]",-z,E-Harness-B001-1:screw 12xM4x12 2.8 Nm,5.2
+2,034 Land 7 slot insert,1,B005,"[[2, 1, 0]]",-z,E-Harness-B001-B005:screw 4xM4x20 2.8 Nm,2.4
+3,033 Land 7 slot insert,1,B004,"[[2, 1, 0]]",-z,E-Harness-B001-B004:screw 4xM4x20 2.8 Nm,2.4
+4,032 Land 7 slot insert,1,B003,"[[2, 1, 0]]",-z,E-Harness-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+5,031 Land 7 slot insert,1,B002,"[[2, 1, 0]]",-z,E-Harness-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+6,002 slot insert,1,7 16 19 30 33,"[[2, 1, 0]]",-z,E-Harness-B004-7:screw 2xM2.5x6 0.7 Nm; E-Harness-B005-7:screw 2xM2.5x6 0.7 Nm,3.1
+7,005 1sense pad,1,28,"[[2, 1, 0]]",-z,E-Harness-E020:screw 1xM2.5x4 0.7 Nm,1.5
+8,003 -1sense pad,1,14,"[[2, 1, 0]]",-z,E-Harness-E018:screw 1xM2.5x4 0.7 Nm,1.5
+9,006 1land,1,29,"[[2, 1, 0]]",-z,E-Harness-E021:screw 1xM2.5x4 0.7 Nm,1.5
+10,004 -1land,1,15,"[[2, 1, 0]]",-z,E-Harness-E019:screw 1xM2.5x4 0.7 Nm,1.5
+11,"017 (1, 1, -375)spring peg",1,35,"[[2, 1, 0]]",-z,E-Harness-L7-35:press spigot,5
+12,"016 (1, -1, -375)spring peg",1,34,"[[2, 1, 0]]",-z,E-Harness-L7-34:press spigot,5
+13,"015 (1, 1, -435)spring peg",1,32,"[[2, 1, 0]]",-z,E-Harness-L7-32:press spigot,5
+14,"014 (1, -1, -435)spring peg",1,31,"[[2, 1, 0]]",-z,E-Harness-L7-31:press spigot,5
+15,"013 (-1, 1, -375)spring peg",1,21,"[[2, 1, 0]]",-z,E-Harness-L7-21:press spigot,5
+16,"012 (-1, -1, -375)spring peg",1,20,"[[2, 1, 0]]",-z,E-Harness-L7-20:press spigot,5
+17,"011 (-1, 1, -435)spring peg",1,18,"[[2, 1, 0]]",-z,E-Harness-L7-18:press spigot,5
+18,"010 (-1, -1, -435)spring peg",1,17,"[[2, 1, 0]]",-z,E-Harness-L7-17:press spigot,5
+19,018 test module,1,9,"[[2, 1, 0]]",-z,E-Harness-E017:screw 2xM2.5x6 0.7 Nm,2.0
+20,029 mast,1,3 2,"[[2, 1, 0]]",-z,E-Harness-E001:screw 2xM5x12 5.5 Nm,1.7
+21,028 bridge,1,4,"[[2, 1, 0]]",-z,E-Harness-E003:screw 2xM4x10 2.8 Nm,1.7
+22,027 1telescopic servo,1,24,"[[1, -1, 0]]",+y,E-Harness-E005:screw 2xM4x16 2.8 Nm,1.7
+23,023 1runner,1,25,"[[1, -1, 0]]",+y,E-Harness-mirror:screw 8xM4x16 2.8 Nm,3.8
+24,025 1ear,1,26,"[[2, 1, 0]]",-z,E-Harness-E010:screw 2xM4x8 2.8 Nm,1.7
+25,035 beam web 3,1,50 51L 52L 53 51R 52R 54,"[[2, 1, 0]]",-z,E-Harness-E009:screw 2xM4x10 2.8 Nm,1.7
+26,021 line camera,1,6,"[[2, 1, 0]]",-z,E-Harness-E011:screw 2xM4x10 2.8 Nm,1.7
+27,024 -1ear,1,12,"[[2, 1, 0]]",-z,E-Harness-E008:screw 2xM4x10 2.8 Nm,1.7
+28,022 -1runner,1,11,"[[1, -1, 0]]",+y,E-Harness-E007:screw 2xM4x8 2.8 Nm,1.7
+29,026 -1telescopic servo,1,10,"[[1, -1, 0]]",+y,E-Harness-E004:screw 2xM4x16 2.8 Nm; E-Harness-E006:screw 8xM4x16 2.8 Nm,4.5
+30,020 Electric gripper R,1,36 37 A2,"[[2, 1, 0]]",-z,E-Harness-A2-beam_web_1_R:screw 2xM2.5x8 0.7 Nm,2.0
+31,019 Electric gripper L,1,22 23 A1,"[[2, 1, 0]]",-z,E-Harness-A1-beam_web_1_L:screw 2xM2.5x8 0.7 Nm,2.0

@@ -1,0 +1,1391 @@
+{
+ "key": "S-Utility-witness",
+ "parts": [
+  [
+   "Footplate",
+   "box",
+   -230,
+   -300,
+   0,
+   460,
+   360,
+   7,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Telemetry manifold",
+   "box",
+   -210,
+   -39,
+   7,
+   420,
+   85,
+   24,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Base peak integrator",
+   "box",
+   -200,
+   -30,
+   31,
+   61,
+   64,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Base optical link",
+   "box",
+   -190,
+   0,
+   113,
+   32,
+   22,
+   14,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Process peak integrator",
+   "box",
+   -132,
+   -30,
+   31,
+   61,
+   64,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Process optical link",
+   "box",
+   -122,
+   0,
+   113,
+   32,
+   22,
+   14,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Service peak integrator",
+   "box",
+   -64,
+   -30,
+   31,
+   61,
+   64,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Service optical link",
+   "box",
+   -54,
+   0,
+   113,
+   32,
+   22,
+   14,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Vacuum gauge and flow meter",
+   "box",
+   10,
+   -30,
+   31,
+   61,
+   64,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Dry state recorder",
+   "box",
+   80,
+   -30,
+   31,
+   54,
+   64,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Journal RTC",
+   "box",
+   140,
+   -30,
+   31,
+   60,
+   64,
+   82,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Luminance eye",
+   "box",
+   158,
+   -31,
+   113,
+   24,
+   25,
+   16,
+   "glass",
+   "fixed"
+  ],
+  [
+   "Riser -61",
+   "box",
+   -61,
+   -290,
+   7,
+   16,
+   240,
+   90,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Guide -61",
+   "box",
+   -61,
+   -290,
+   97,
+   16,
+   240,
+   12,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Truck -61",
+   "box",
+   -61,
+   -189,
+   109,
+   16,
+   64,
+   16,
+   "bought",
+   "slide"
+  ],
+  [
+   "Riser 45",
+   "box",
+   45,
+   -290,
+   7,
+   16,
+   240,
+   90,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Guide 45",
+   "box",
+   45,
+   -290,
+   97,
+   16,
+   240,
+   12,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Truck 45",
+   "box",
+   45,
+   -189,
+   109,
+   16,
+   64,
+   16,
+   "bought",
+   "slide"
+  ],
+  [
+   "Encoder belt axis",
+   "box",
+   -24,
+   -290,
+   7,
+   48,
+   240,
+   102,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Belt dog",
+   "box",
+   -16,
+   -184,
+   109,
+   32,
+   50,
+   16,
+   "steel",
+   "slide"
+  ],
+  [
+   "Bridge",
+   "box",
+   -72,
+   -279,
+   125,
+   144,
+   159,
+   12,
+   "aluminium",
+   "slide"
+  ],
+  [
+   "Reader",
+   "box",
+   -67,
+   -279,
+   137,
+   134,
+   19,
+   50,
+   "pcb",
+   "slide"
+  ],
+  [
+   "Optical seat",
+   "box",
+   -9,
+   -283,
+   169,
+   18,
+   4,
+   12,
+   "glass",
+   "slide"
+  ],
+  [
+   "F240 clamped reference U01",
+   "box",
+   -85,
+   -505,
+   116,
+   170,
+   138,
+   80,
+   "acetal",
+   "work"
+  ],
+  [
+   "Return land",
+   "box",
+   -55,
+   -367,
+   145,
+   14,
+   2,
+   18,
+   "copper",
+   "work"
+  ],
+  [
+   "Return probe",
+   "y",
+   -50,
+   -285,
+   152,
+   4,
+   6,
+   4,
+   "copper",
+   "slide"
+  ],
+  [
+   "Sense land",
+   "box",
+   -31,
+   -367,
+   145,
+   14,
+   2,
+   18,
+   "copper",
+   "work"
+  ],
+  [
+   "Sense probe",
+   "y",
+   -26,
+   -285,
+   152,
+   4,
+   6,
+   4,
+   "copper",
+   "slide"
+  ],
+  [
+   "Data land",
+   "box",
+   17,
+   -367,
+   145,
+   14,
+   2,
+   18,
+   "copper",
+   "work"
+  ],
+  [
+   "Data probe",
+   "y",
+   22,
+   -285,
+   152,
+   4,
+   6,
+   4,
+   "copper",
+   "slide"
+  ],
+  [
+   "ID land",
+   "box",
+   41,
+   -367,
+   145,
+   14,
+   2,
+   18,
+   "copper",
+   "work"
+  ],
+  [
+   "ID probe",
+   "y",
+   46,
+   -285,
+   152,
+   4,
+   6,
+   4,
+   "copper",
+   "slide"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Journal pending A",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 26,
+    "margin": [
+     900,
+     10
+    ],
+    "sample_Wh": 7.222222222222222
+   },
+   {
+    "event": "Journal pending B",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 27,
+    "margin": [
+     250,
+     4
+    ],
+    "sample_Wh": 7.222222222222222
+   },
+   {
+    "event": "Both receipts matched, disconnect",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 28
+   },
+   {
+    "event": "Home, U01 available for return",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "PASS",
+    "seconds": 30,
+    "margin": [
+     250,
+     4
+    ]
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "Reservation refused parent",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 1
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "Reservation refused supply",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 1
+   }
+  ],
+  "concurrent": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Journal pending A",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 26,
+    "margin": [
+     900,
+     10
+    ],
+    "sample_Wh": 7.222222222222222
+   },
+   {
+    "event": "B denied on peak W",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 27,
+    "margin": [
+     -500,
+     4
+    ]
+   }
+  ],
+  "flow": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "No flow sample",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "peak": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Peak missing",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "id": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Port key mismatch",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "restore": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Paper ledger mismatch",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "vacuum": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Vacuum decay",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "air": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Air budget zero",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "climate": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Dry window expired",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "dark": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Unreadable tag",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "review": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "Reservation refused review",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 1
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Journal pending A",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 26,
+    "margin": [
+     900,
+     10
+    ],
+    "sample_Wh": 7.222222222222222
+   },
+   {
+    "event": "Restart pending A, freeze both ends for reconciliation",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 27
+   }
+  ],
+  "repeat": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Approach reference",
+    "move": {
+     "slide": [
+      0,
+      -75,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 14
+   },
+   {
+    "event": "Read ID and verify reference",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 15
+   },
+   {
+    "event": "Journal pending A",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 26,
+    "margin": [
+     900,
+     10
+    ],
+    "sample_Wh": 7.222222222222222
+   },
+   {
+    "event": "Duplicate transaction A",
+    "move": {
+     "slide": [
+      0,
+      -80,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 27
+   }
+  ],
+  "blocked": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "Reservation refused blocked",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 1
+   }
+  ],
+  "seat": [
+   {
+    "event": "N02 reserve U01, return and recovery",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 0
+   },
+   {
+    "event": "N02 three seats, bolt locked, forks clear",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "CHECK",
+    "seconds": 12
+   },
+   {
+    "event": "Seat evidence stale",
+    "move": {
+     "slide": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 13
+   }
+  ]
+ },
+ "poses": [
+  [
+   575,
+   2510,
+   1420,
+   0
+  ]
+ ],
+ "extra": []
+}

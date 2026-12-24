@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# made by the tools and kept in the release pack, see design/README.md
+design/**/*.step
+design/**/*.stl
+design/**/*.nc
+design/**/*.FCStd
+# belong to one line, copied by design/Control/run.py --backup
+design/Control/learned/
+design/Control/records/
+design/Control/site.json
+design/Control/cameras.csv
+design/Control/registers.json
+design/Control/bench_*.json
+!design/Control/bench_trials.json
+# words that must never appear in the repository, for your own computer only
+.private_words
+out/

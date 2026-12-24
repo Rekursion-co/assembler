@@ -1,0 +1,29 @@
+# Puts simulation/ on the web. Needs a public repository and Settings > Pages > Source: GitHub Actions.
+name: simulation page
+on:
+  push:
+    branches: [main]
+    paths: ['simulation/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publish:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.out.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: simulation
+      - uses: actions/deploy-pages@v4
+        id: out

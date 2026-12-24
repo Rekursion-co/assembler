@@ -1,0 +1,3 @@
+machine,spindle,feed_axis,cut_from,cut_to,mm_per_turn,rpm,source
+H-Stock-saw,H-Stock-saw/R6,H-Stock-saw/Z5,0,-56,3.0,500,"60 teeth at 0.05 mm. Motor 2,500 of 3,000 rpm over 5:1. To be proven with ten cuts"
+H-Turning,H-Turning/R5,H-Turning/X1,-10,-14.1,0.05,900,"parting tool of 2 mm in aluminium: 0.03 to 0.08 mm for each turn. Motor 2,700 of 3,000 rpm over 3:1. To be proven with ten cuts"

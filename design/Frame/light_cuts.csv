@@ -1,0 +1,13 @@
+stock,pieces,needed,unit,buy,kg,each_USD,total_USD,basis
+sheet 2,108,35.6,m2,35.6,559,25.45,906,"sheet, bought cut to size, 1.62 USD per kg"
+flat 20x5,331,247.6,m,288.0,226,1.43,411,48 bars of 6 m
+flat 40x20,216,86.0,m,90.0,565,9.4,846,15 bars of 6 m
+sheet 5,66,12.49,m2,12.49,490,63.61,794,"sheet, bought cut to size, 1.62 USD per kg"
+RHS 75x50x3,132,56.8,m,64.0,347,10.11,647,8 bars of 8 m
+SHS 30x30x3,18,49.7,m,58.5,138,4.41,258,9 bars of 6.5 m
+plate 8,50,0.24,m2,0.24,15,101.78,24,"sheet, bought cut to size, 1.62 USD per kg"
+SHS 100x100x9,8,23.4,m,32.0,752,36.84,1179,4 bars of 8 m
+plate 6,16,0.16,m2,0.16,8,76.34,12,"sheet, bought cut to size, 1.62 USD per kg"
+SHS 40x40x3,9,26.9,m,32.5,107,5.77,188,5 bars of 6.5 m
+RHS 100x50x6,44,33.1,m,40.0,480,18.81,753,5 bars of 8 m
+angle 50x50x5,56,5.0,m,6.0,23,6.35,38,1 bars of 6 m

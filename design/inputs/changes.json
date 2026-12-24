@@ -1,0 +1,33 @@
+{
+ "reason": "Each deck beam becomes two solid S355 flats 100x40 with a 16 mm spacer. Outer faces stay 96 mm apart. Beam depth drops from 106 to 100 mm, so each deck foot is 6 mm taller and every top surface stays where it was.",
+ "frame": {
+  "Deck beam": {
+   "z": 6,
+   "h": -6
+  },
+  "Deck foot": {
+   "z": 0,
+   "h": 6
+  },
+  "Receive flap keeper": {
+   "z": 0,
+   "h": -125
+  }
+ },
+ "frame_moves": {
+  "Edge standard": {
+   "from_x": 14,
+   "to_x": 40
+  },
+  "Roof tie": {
+   "from_x": 14,
+   "to_x": 40
+  }
+ },
+ "reason_moves": "The first pair of edge standards covered only 6 mm of its deck beam and deck foot, so no screw fits through both. Moved by 26 mm they stand in front of the beam like all other pairs.",
+ "deck_beam_gap": [
+  40,
+  56
+ ],
+ "reason_keeper": "The telescopic arm of N17 carries its tote over the receiving bench at Z1005. The 210 mm keepers stood in that path up to Z1125. They are cut to 85 mm, which leaves 5 mm under the tote. Holding the carton flap with the shorter keeper must be tried on the first carton."
+}

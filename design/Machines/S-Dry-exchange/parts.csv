@@ -1,0 +1,31 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Mount,1 4 8 19 27 18 26,MAKE,EN AW-6082-T651,440x580x240,7.7986,"clear anodise 10 um, mask bores",mechanical,507.4,48
+002,Brake linear motor Y,2,BUY,purchased,80x556x96,4.2701,none,axis S-Dry-exchange/Y3,156.1,0
+003,Magnet carriage,3,MAKE,EN AW-6082-T651,72x80x10,0.1555,"clear anodise 10 um, mask bores",mechanical,110.0,4
+004,Continuous slip sheet,12,MAKE,POM-C natural,170x580x4,0.5561,none,mechanical,189.0,11
+005,Keeper,31,MAKE,S275JR,110x120x4,0.4145,zinc phosphate and oil,loose tool or test piece,49.9,2
+006,Dedicated liner bottom,32 33 34 35 36,MAKE,POM-C natural,144x120x64,0.2707,none,loose tool or test piece,49.9,8
+007,entry end stop,21,MAKE,NBR 70 Shore A,144x4x10,0.0069,none,mechanical,10.0,0
+008,exit end stop,29,MAKE,NBR 70 Shore A,144x4x10,0.0069,none,mechanical,10.0,0
+009,entry seat reader,20,BUY,purchased,24x30x34,0.0245,none,switch,10.0,0
+010,exit seat reader,28,BUY,purchased,24x30x34,0.0245,none,switch,10.0,0
+011,Sealed return,37,MAKE,EN AW-6082-T651,110x96x54,1.5396,"clear anodise 10 um, mask bores",loose tool or test piece,45.2,6
+012,Seal,38,MAKE,NBR 70 Shore A,144x120x4,0.0829,none,loose tool or test piece,10.0,0
+013,Witness,39,MAKE,S275JR,40x30x1,0.0094,zinc phosphate and oil,loose tool or test piece,10.0,0
+014,entry switch,17,BUY,purchased,17x12x15,0.0031,none,switch,10.0,0
+015,exit switch,25,BUY,purchased,17x12x15,0.0031,none,switch,10.0,0
+016,"Fence (-85, -290)",5,MAKE,EN AW-6082-T651,10x182x94,0.4619,"clear anodise 10 um, mask bores",mechanical,110.0,0
+017,"Fence (-85, -92)",6,MAKE,EN AW-6082-T651,10x184x94,0.467,"clear anodise 10 um, mask bores",mechanical,115.5,6
+018,"Fence (-85, 108)",7,MAKE,EN AW-6082-T651,10x182x94,0.4619,"clear anodise 10 um, mask bores",mechanical,110.0,0
+019,"Fence (75, -290)",9,MAKE,EN AW-6082-T651,10x182x94,0.4619,"clear anodise 10 um, mask bores",mechanical,111.1,2
+020,"Fence (75, -92)",10,MAKE,EN AW-6082-T651,10x184x94,0.467,"clear anodise 10 um, mask bores",mechanical,114.9,3
+021,"Fence (75, 108)",11,MAKE,EN AW-6082-T651,10x182x94,0.4619,"clear anodise 10 um, mask bores",mechanical,111.0,2
+022,entry shutter,16,MAKE,EN AW-6082-T651,162x12x94,0.4934,"clear anodise 10 um, mask bores",mechanical,35.0,2
+023,exit shutter,24,MAKE,EN AW-6082-T651,162x12x94,0.4934,"clear anodise 10 um, mask bores",mechanical,35.0,2
+024,entry hanger,15,MAKE,S275JR,162x12x5,0.0763,zinc phosphate and oil,mechanical,35.0,5
+025,exit hanger,23,MAKE,S275JR,162x12x5,0.0763,zinc phosphate and oil,mechanical,35.0,5
+026,Lid bridge,13,MAKE,polycarbonate sheet,170x184x5,0.391,none,mechanical,10.0,8
+027,entry slide,14,BUY,purchased,385x12x25,0.1155,none,axis S-Dry-exchange/X1,15.4,0
+028,exit slide,22,BUY,purchased,385x12x25,0.1155,none,axis S-Dry-exchange/X2,15.2,0
+029,IR and coupon reader,30,BUY,purchased,72x70x40,0.2016,none,camera_lamp,10.0,0
+030,Sole plate,B001,MAKE,EN AW-6082-T651,452x592x10,7.2248,"clear anodise 10 um, mask bores",mechanical,507.4,12

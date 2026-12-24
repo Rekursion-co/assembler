@@ -1,0 +1,11 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,LC3,1,Strain bridge -112 -520
+2,LC3,2,Strain bridge -112 -390
+2,LC3,3,Strain bridge 111 -520
+2,LC3,4,Strain bridge 111 -390
+3,NET8,1,Receipt controller
+4,DIO8,9,Light
+4,DIO8,10,Reader

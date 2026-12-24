@@ -1,0 +1,24 @@
+name: Report a danger
+description: Something in the files could hurt a person.
+title: "[Danger] "
+labels: ["type: finding", "severity: danger"]
+body:
+  - type: markdown
+    attributes:
+      value: Stop work on it first. If somebody was hurt or private details are involved, write to contact@rekursion.co instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What could happen, and to whom?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where in the files or on the bench?
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What should others stop doing right now?

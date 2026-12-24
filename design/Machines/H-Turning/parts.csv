@@ -1,0 +1,32 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Column,1 2,MAKE,EN AW-6082-T651,350x270x365,8.0798,"clear anodise 10 um, mask bores",mechanical,714.1,64
+002,Guided electric lift,9,BUY,purchased,72x72x75,0.1954,none,axis H-Turning/Z4,366.5,0
+003,Ram,10,MAKE,S275JR,32x32x81,0.6511,zinc phosphate and oil,mechanical,364.5,7
+004,Cassette seat,11,MAKE,EN AW-6082-T651,50x50x10,0.0675,"clear anodise 10 um, mask bores",mechanical,98.6,6
+005,Catch cup,12,MAKE,POM-C natural,50x50x9,0.0159,none,mechanical,98.6,8
+006,Photogate collar,13,MAKE,EN AW-6082-T651,50x50x2,0.0025,"clear anodise 10 um, mask bores",mechanical,98.6,4
+007,Spacer,14,MAKE,EN AW-6082-T651,20x20x16,0.0087,"clear anodise 10 um, mask bores",loose tool or test piece,98.6,0
+008,Slide riser,16,MAKE,EN AW-6082-T651,110x56x128,2.1289,"clear anodise 10 um, mask bores",mechanical,46.6,16
+009,Cross guide,17,BUY,crossed roller table,110x40x21,0.5803,none,mechanical,98.6,0
+010,Feed motor,20 18 19 21,BUY,purchased,28x40x40,0.0418,none,axis H-Turning/X1,98.6,0
+011,Tubular remnant,15,MAKE,EN AW-6082-T651,20x20x42,0.0228,"clear anodise 10 um, mask bores",loose tool or test piece,98.6,0
+012,Optical gauge,26,BUY,purchased,44x40x175,0.308,none,analog,10.0,0
+013,Parting insert,25,BUY,purchased,16x4x2,0.0001,none,mechanical,98.6,0
+014,Carriage,23 23g,MAKE,S275JR,56x40x40,0.3778,zinc phosphate and oil,mechanical,98.6,8
+015,Blade clamp (drawn in Units/),24,UNIT,S275JR,30x18x15,0.0636,,mechanical,98.6,0
+016,Split shoe -1,7,MAKE,S275JR,14x14x35,0.0539,zinc phosphate and oil,mechanical,98.6,0
+017,Split shoe 1,8,MAKE,S275JR,14x14x35,0.0539,zinc phosphate and oil,mechanical,98.6,0
+018,Draw chuck,5,MAKE,"C45 ground, h6",78x78x25,0.9378,zinc phosphate and oil,mechanical,368.1,2
+019,Shield -169,28,MAKE,polycarbonate sheet,5x245x340,1.0413,none,mechanical,24.0,4
+020,Shield 164,29,MAKE,polycarbonate sheet,5x245x340,1.0413,none,mechanical,22.5,4
+021,Rear,30,MAKE,polycarbonate sheet,328x5x340,1.394,none,mechanical,383.5,10
+022,Door,27,MAKE,polycarbonate sheet,328x5x340,1.394,none,mechanical,381.4,8
+023,Servo spindle,4,BUY,purchased,96x96x100,0.7238,none,axis H-Turning/R5,379.5,0
+024,Head,3,MAKE,EN AW-6082-T651,100x172x25,1.161,"clear anodise 10 um, mask bores",mechanical,604.6,8
+025,Sole plate,B001,MAKE,EN AW-6082-T651,362x282x10,2.7563,"clear anodise 10 um, mask bores",mechanical,714.1,20
+026,Corner block Door Bed 1,K01,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,98.6,6
+027,Corner block Door Bed 2,K02,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,98.6,6
+028,Corner block Shield -169 Bed 1,K03,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+029,Corner block Shield -169 Bed 2,K04,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+030,Corner block Shield 164 Bed 1,K05,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+031,Corner block Shield 164 Bed 2,K06,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4

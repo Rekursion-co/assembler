@@ -1,0 +1,4 @@
+machine,heater,watts,volts,heater_A,needs_C,first_limit,first_opens,second_limit,second_opens,limit_C,contact_A,contact_carries_A
+N09,Oven heater,600.0,48,12.5,240,alarm contact of the temperature controller TC1,coil of the first contactor,"K8AK-TH11S with its own thermocouple, stays open until a person resets it",coil of the second contactor,280,3.0,0.5
+H-Polymer,Heated chuck strips,147.0,48,3.06,100,alarm contact of the temperature controller TC1,coil of the first contactor,"K8AK-TH11S with its own thermocouple, stays open until a person resets it",coil of the second contactor,130,3.0,0.5
+H-Polymer,heater,50.0,24,2.08,260,alarm contact of the temperature controller TC1,coil of the first contactor,"K8AK-TH11S with its own thermocouple, stays open until a person resets it",coil of the second contactor,290,3.0,0.5

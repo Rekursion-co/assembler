@@ -1,0 +1,85 @@
+sequence,step,axis,start,target,seconds
+nominal,1,H-Stock-saw/X1,0.0,-8.0,0.304
+nominal,2,H-Stock-saw/Y3,0.0,-300.0,2.812
+nominal,3,H-Stock-saw/Y3,-300.0,0.0,2.812
+nominal,4,H-Stock-saw/X1,-8.0,0.0,0.304
+nominal,5,H-Stock-saw/Y2,0.0,4.0,0.215
+nominal,6,H-Stock-saw/R6,0.0,90.0,0.673
+nominal,9,H-Stock-saw/Z5,0.0,-56.0,4.275
+nominal,9,H-Stock-saw/R6,90.0,6930.0,4.275
+nominal,12,H-Stock-saw/Z5,-56.0,0.0,1.125
+nominal,12,H-Stock-saw/R6,6930.0,8730.0,1.125
+nominal,13,H-Stock-saw/R6,8730.0,8820.0,0.673
+nominal,15,H-Stock-saw/Y3,0.0,-300.0,2.812
+nominal,16,H-Stock-saw/Y2,4.0,0.0,0.215
+nominal,17,H-Stock-saw/Y3,-300.0,0.0,2.812
+parent,1,H-Stock-saw/X1,0.0,-8.0,0.304
+parent (way back),2,H-Stock-saw/X1,-8.0,0.0,0.304
+supply,1,H-Stock-saw/X1,0.0,-8.0,0.304
+supply (way back),2,H-Stock-saw/X1,-8.0,0.0,0.304
+slip,1,H-Stock-saw/X1,0.0,-8.0,0.304
+slip,2,H-Stock-saw/Y3,0.0,-300.0,2.812
+slip,3,H-Stock-saw/Y3,-300.0,0.0,2.812
+slip,4,H-Stock-saw/X1,-8.0,-1.0,0.284
+slip (way back),5,H-Stock-saw/X1,-1.0,-8.0,0.284
+slip (way back),6,H-Stock-saw/Y3,0.0,-300.0,2.812
+slip (way back),7,H-Stock-saw/Y3,-300.0,0.0,2.812
+slip (way back),8,H-Stock-saw/X1,-8.0,0.0,0.304
+mixed,1,H-Stock-saw/X1,0.0,-8.0,0.304
+mixed (way back),2,H-Stock-saw/X1,-8.0,0.0,0.304
+power,1,H-Stock-saw/X1,0.0,-8.0,0.304
+power,2,H-Stock-saw/Y3,0.0,-300.0,2.812
+power,3,H-Stock-saw/Y3,-300.0,0.0,2.812
+power,4,H-Stock-saw/X1,-8.0,0.0,0.304
+power,5,H-Stock-saw/Y2,0.0,4.0,0.215
+power,6,H-Stock-saw/R6,0.0,90.0,0.673
+power,9,H-Stock-saw/Z5,0.0,-56.0,4.275
+power,9,H-Stock-saw/R6,90.0,6930.0,4.275
+power,12,H-Stock-saw/Z5,-56.0,0.0,1.125
+power,12,H-Stock-saw/R6,6930.0,8730.0,1.125
+power,13,H-Stock-saw/R6,8730.0,8820.0,0.673
+power,15,H-Stock-saw/Y3,0.0,-300.0,2.812
+power (way back),16,H-Stock-saw/Y3,-300.0,0.0,2.812
+power (way back),17,H-Stock-saw/R6,8820.0,8730.0,0.673
+power (way back),18,H-Stock-saw/Z5,0.0,-56.0,1.125
+power (way back),18,H-Stock-saw/R6,8730.0,6930.0,1.125
+power (way back),19,H-Stock-saw/Z5,-56.0,0.0,4.275
+power (way back),19,H-Stock-saw/R6,6930.0,90.0,4.275
+power (way back),20,H-Stock-saw/R6,90.0,0.0,0.673
+power (way back),21,H-Stock-saw/Y2,4.0,0.0,0.215
+power (way back),22,H-Stock-saw/X1,0.0,-8.0,0.304
+power (way back),23,H-Stock-saw/Y3,0.0,-300.0,2.812
+power (way back),24,H-Stock-saw/Y3,-300.0,0.0,2.812
+power (way back),25,H-Stock-saw/X1,-8.0,0.0,0.304
+clamp,1,H-Stock-saw/X1,0.0,-8.0,0.304
+clamp,2,H-Stock-saw/Y3,0.0,-300.0,2.812
+clamp,3,H-Stock-saw/Y3,-300.0,0.0,2.812
+clamp,4,H-Stock-saw/X1,-8.0,0.0,0.304
+clamp,5,H-Stock-saw/Y2,0.0,4.0,0.215
+clamp (way back),6,H-Stock-saw/Y2,4.0,0.0,0.215
+clamp (way back),7,H-Stock-saw/X1,0.0,-8.0,0.304
+clamp (way back),8,H-Stock-saw/Y3,0.0,-300.0,2.812
+clamp (way back),9,H-Stock-saw/Y3,-300.0,0.0,2.812
+clamp (way back),10,H-Stock-saw/X1,-8.0,0.0,0.304
+mass,1,H-Stock-saw/X1,0.0,-8.0,0.304
+mass,2,H-Stock-saw/Y3,0.0,-300.0,2.812
+mass,3,H-Stock-saw/Y3,-300.0,0.0,2.812
+mass,4,H-Stock-saw/X1,-8.0,0.0,0.304
+mass,5,H-Stock-saw/Y2,0.0,4.0,0.215
+mass,6,H-Stock-saw/R6,0.0,90.0,0.673
+mass,9,H-Stock-saw/Z5,0.0,-56.0,4.275
+mass,9,H-Stock-saw/R6,90.0,6930.0,4.275
+mass,12,H-Stock-saw/Z5,-56.0,0.0,1.125
+mass,12,H-Stock-saw/R6,6930.0,8730.0,1.125
+mass,13,H-Stock-saw/R6,8730.0,8820.0,0.673
+mass (way back),14,H-Stock-saw/R6,8820.0,8730.0,0.673
+mass (way back),15,H-Stock-saw/Z5,0.0,-56.0,1.125
+mass (way back),15,H-Stock-saw/R6,8730.0,6930.0,1.125
+mass (way back),16,H-Stock-saw/Z5,-56.0,0.0,4.275
+mass (way back),16,H-Stock-saw/R6,6930.0,90.0,4.275
+mass (way back),17,H-Stock-saw/R6,90.0,0.0,0.673
+mass (way back),18,H-Stock-saw/Y2,4.0,0.0,0.215
+mass (way back),19,H-Stock-saw/X1,0.0,-8.0,0.304
+mass (way back),20,H-Stock-saw/Y3,0.0,-300.0,2.812
+mass (way back),21,H-Stock-saw/Y3,-300.0,0.0,2.812
+mass (way back),22,H-Stock-saw/X1,-8.0,0.0,0.304

@@ -1,0 +1,15 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,vision
+2,AO8,1,C-Forge-verification/Z3 Z guided drive setpoint
+3,AI8,1,C-Forge-verification/Z3 Z guided drive position
+3,AI8,2,depth gauge
+4,DIO8,1,pattern driver
+4,DIO8,2,independent recorder
+4,DIO8,9,pattern driver
+4,DIO8,10,independent recorder
+5,NET8,1,pattern driver
+5,NET8,2,independent recorder
+6,LC3,1,force cell

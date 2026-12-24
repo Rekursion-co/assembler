@@ -1,0 +1,21 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,J025,J024,2 x M3x12,1.0,from the right (towards -x),"(981.0, 2158.4, 730.85) (981.0, 2167.4, 735.85)",
+2,screw on,J025,fixed block of Z electric slide,2 x M4x16,2.4,from the left (towards +x),"(1053.0, 2148.5, 723.5) (1053.0, 2166.5, 723.5)",
+3,screws of the machine parts,Sole plate,Land 8 tray insert,,,,,see joints.csv and screws.csv
+4,screw on,unit of braked Y feed,J022,2 x M5x10,4.8,from the right (towards -x),"(895.5, 2257.5, 745.0) (895.5, 2257.5, 775.0)",threads of the bought part
+5,screw on,J024,rail of Z electric slide,2 x M3x12,1.0,from above,"(954.9, 2155.4, 727.95) (963.9, 2157.4, 727.95)",
+6,screws of the machine parts,Land 8 tray insert,tray insert,,,,,see joints.csv and screws.csv
+7,screw on,J020,carriage of braked Y feed,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from the right (towards -x),"(940.0, 2302.5, 745.0) (940.0, 2302.5, 775.0) (940.0, 2332.5, 745.0) (940.0, 2332.5, 775.0)",threads of the bought part
+8,screw on,unit of braked Y feed,J021,2 x M5x10,4.8,from the right (towards -x),"(895.5, 2157.5, 745.0) (895.5, 2157.5, 775.0)",threads of the bought part
+9,screw on,J021,column,"1 x M4x16, 2 x M4x12",2.4,from the left (towards +x),"(950.0, 2184.5, 724.0) (950.0, 2194.5, 700.0) (950.0, 2176.5, 700.0)",
+10,screw on,receiver,carriage of Z electric slide,2 x M3x12,1.0,from the front (towards +y),"(964.5, 2142.5, 704.5) (964.5, 2142.5, 714.5)",threads of the bought part
+11,screw on,nut of Z electric slide,receiver with J023,2 x M3x20,1.0,from the right (towards -x),"(1043.0, 2135.4, 699.4) (1043.0, 2139.4, 706.4)",
+12,screw on,J024,ram,2 x M5x20,4.8,from below,"(968.5, 2165.0, 790.0) (975.5, 2150.0, 790.0)",
+13,screws of the machine parts,Sole plate,foot,,,,,see joints.csv and screws.csv
+14,screws of the machine parts,tray insert,spring lockold-1 wall 1,,,,,see joints.csv and screws.csv
+15,screws of the machine parts,tray insert,spring lockold1 wall 1,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,tray insert,spring locknew-1 wall 1,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,tray insert,spring locknew1 wall 1,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,tray insert,force master,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,parallel servo,jaw-1,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,parallel servo,jaw1,,,,,see joints.csv and screws.csv

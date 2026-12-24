@@ -1,0 +1,446 @@
+machine,part,name,side,block,how,jig,joint,fits,x_mm,y_mm,below_face_mm,drill_mm,depth_mm,M,thread_mm,head,head_mm
+A-Regrip-cradle,001,"Bed, after welding by hand",x+,420x580x350,match,,A-Regrip-cradle-BR004,,47.5,67.9,370.0,4.2,10.1,5,8.5,,0.0
+A-Regrip-cradle,001,"Bed, after welding by hand",x+,420x580x350,match,,A-Regrip-cradle-BR005,,65.5,43.9,370.0,4.2,11.1,5,9.5,,0.0
+A-Regrip-cradle,001,"Bed, after welding by hand",x+,420x580x350,match,,A-Regrip-cradle-BR006,,65.5,67.9,370.0,4.2,10.1,5,8.5,,0.0
+C-Board-production,001,"Bed, after welding",y-,500x580x285,jig,J01,C-Board-production-BR004,,53.0,4.5,375.0,3.3,5.9,4,4.5,,0.0
+C-Board-production,001,"Bed, after welding",y-,500x580x285,jig,J01,C-Board-production-BR005,,71.0,11.5,375.0,3.3,5.9,4,4.5,,0.0
+C-Board-production,001,"Bed, after welding by hand",x+,500x580x285,match,,C-Board-production-BR006,,186.5,6.0,425.0,4.2,10.1,5,8.5,,0.0
+C-Board-production,001,"Bed, after welding by hand",x+,500x580x285,match,,C-Board-production-BR008,,186.5,29.0,425.0,4.2,10.1,5,8.5,,0.0
+C-Board-production,001,"Bed, after welding by hand",x+,500x580x285,match,,C-Board-production-BR007,,200.5,29.0,425.0,4.2,10.1,5,8.5,,0.0
+C-Offline-controls,001,"Deck, after welding by hand",y+,380x520x300,match,,C-Offline-controls-BR006,,96.0,251.85,456.0,3.3,5.9,4,4.5,,0.0
+C-Offline-controls,001,"Deck, after welding by hand",y+,380x520x300,match,,C-Offline-controls-BR009,,97.0,282.85,456.0,3.3,7.9,4,6.5,,0.0
+C-Offline-controls,001,"Deck, after welding by hand",y+,380x520x300,match,,C-Offline-controls-BR008,,112.0,251.85,456.0,3.3,5.9,4,4.5,,0.0
+C-Offline-controls,001,"Deck, after welding by hand",y+,380x520x300,match,,C-Offline-controls-BR007,,112.0,291.85,456.0,3.3,5.9,4,4.5,,0.0
+E-Conversion,001,"Foot, after welding by hand",z-,291x385x329,match,,E-Conversion-B001-1,Sole plate,80.75,92.08,317.0,5.5,12.0,,,counterbore,10.0
+E-Conversion,001,"Foot, after welding by hand",z-,291x385x329,match,,E-Conversion-B001-1,Sole plate,80.75,177.92,317.0,5.5,12.0,,,counterbore,10.0
+E-Storage,001,"Bed, after welding",x-,420x530x328,jig,J02,E-Storage-BR007,,64.5,294.5,20.0,4.2,10.1,5,8.5,,0.0
+E-Storage,001,"Bed, after welding",x-,420x530x328,jig,J02,E-Storage-BR005,,64.5,314.5,20.0,4.2,11.1,5,9.5,,0.0
+E-Storage,001,"Bed, after welding",x-,420x530x328,jig,J02,E-Storage-BR006,,82.5,294.5,20.0,4.2,10.1,5,8.5,,0.0
+H-Assembly-jig,035,sole body 1,x-,520x90x10,jig,J03,H-Assembly-jig-L2-20,,29.2,5.0,0.0,2.5,6.5,3,6.0,,0
+H-Datum-fixture,001,"Master, after welding",x-,520x450x355,jig,J04,H-Datum-fixture-E032,Pin pedestal1,225.0,38.5,15.0,4.5,30.0,,,counterbore,8.0
+H-Datum-fixture,001,"Master, after welding",x-,520x450x355,jig,J04,H-Datum-fixture-E032,Pin pedestal1,225.0,73.5,15.0,4.5,30.0,,,counterbore,8.0
+H-Datum-fixture,001,"Master, after welding",x+,520x450x355,jig,J05,H-Datum-fixture-E029,Pin pedestal-1,225.0,264.0,15.0,4.5,30.0,,,counterbore,8.0
+H-Datum-fixture,001,"Master, after welding",x+,520x450x355,jig,J05,H-Datum-fixture-E029,Pin pedestal-1,225.0,334.0,15.0,4.5,30.0,,,counterbore,8.0
+H-Datum-fixture,001,"Master, after welding by hand",z-,520x450x355,match,,H-Datum-fixture-L1-17,Pin pedestal-1,50.0,215.0,339.0,3.3,10.0,4,8.0,,0
+H-Datum-fixture,001,"Master, after welding by hand",z-,520x450x355,match,,H-Datum-fixture-L1-24,Pin pedestal1,470.0,235.0,339.0,3.3,10.0,4,8.0,,0
+H-Finishing,001,"Base, after welding by hand",x+,390x540x195,match,,H-Finishing-BR015,,153.0,48.0,341.0,4.2,10.1,5,8.5,,0.0
+H-Finishing,001,"Base, after welding by hand",x+,390x540x195,match,,H-Finishing-BR017,,174.0,28.0,341.0,4.2,11.1,5,9.5,,0.0
+H-Finishing,001,"Base, after welding by hand",x+,390x540x195,match,,H-Finishing-BR016,,192.0,48.0,341.0,4.2,10.1,5,8.5,,0.0
+H-Finishing,001,"Base, after welding by hand",x+,390x540x195,match,,H-Finishing-BR018,,435.0,48.0,341.0,4.2,10.1,5,8.5,,0.0
+H-Finishing,001,"Base, after welding by hand",x+,390x540x195,match,,H-Finishing-BR020,,444.0,28.0,341.0,4.2,11.1,5,9.5,,0.0
+H-Finishing,001,"Base, after welding by hand",x+,390x540x195,match,,H-Finishing-BR019,,474.0,48.0,341.0,4.2,10.1,5,8.5,,0.0
+H-Form-press,001,"Foot, after welding",x-,410x600x275,jig,J06,H-Form-press-E032,,285.0,186.0,15.0,4.5,50.0,,,counterbore,8.0
+H-Form-press,001,"Foot, after welding",x-,410x600x275,jig,J06,H-Form-press-E032,,325.0,216.0,15.0,4.5,50.0,,,counterbore,8.0
+H-Mill-drill,002,"Captive pan, after welding",x+,490x375x30,jig,J07,H-Mill-drill-BR042,,260.0,12.0,0.0,4.5,4.0,,,,0.0
+H-Mill-drill,002,"Captive pan, after welding",x+,490x375x30,jig,J07,H-Mill-drill-BR043,,272.0,4.0,0.0,4.5,4.0,,,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,30.0,195.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,30.0,213.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-K09-17,Corner block lid wall1 1,57.5,388.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-K09-17,Corner block lid wall1 1,72.5,388.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR011,,110.0,173.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,110.0,195.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR012,,110.0,203.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,110.0,213.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,125.0,331.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,125.0,345.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR027,,154.0,268.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR029,,154.0,289.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,190.0,195.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,190.0,213.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR030,,194.0,268.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR028,,194.0,289.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,207.5,331.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,207.5,345.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR013,,210.0,173.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR014,,210.0,203.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,270.0,195.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,270.0,213.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,290.0,331.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,290.0,345.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR015,,310.0,173.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR016,,310.0,203.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR031,,316.0,268.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR033,,316.0,289.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,350.0,195.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,350.0,213.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR034,,356.0,268.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR032,,356.0,289.05,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,372.5,331.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,372.5,345.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR017,,410.0,173.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-BR018,,410.0,203.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,430.0,195.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,430.0,213.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,455.0,331.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E032,,455.0,345.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,510.0,195.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x-,610x580x398,jig,J08,H-Polymer-E031,,510.0,213.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,30.0,185.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,30.0,203.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-K03-6,Corner block wall-1 frame 1,50.0,380.0,122.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-K03-6,Corner block wall-1 frame 1,80.0,380.0,122.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,110.0,185.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR002,,110.0,195.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,110.0,203.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR001,,110.0,225.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,125.0,53.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,125.0,67.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR021,,154.0,108.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR019,,154.0,129.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,190.0,185.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,190.0,203.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR020,,194.0,108.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR022,,194.0,129.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,207.5,53.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,207.5,67.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR004,,210.0,195.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR003,,210.0,225.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,270.0,185.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,270.0,203.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,290.0,53.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,290.0,67.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR006,,310.0,195.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR005,,310.0,225.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR025,,316.0,108.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR023,,316.0,129.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,350.0,185.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,350.0,203.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR024,,356.0,108.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR026,,356.0,129.95,122.0,3.3,6.0,4,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,372.5,53.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,372.5,67.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR008,,410.0,195.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-BR007,,410.0,225.0,122.0,4.2,6.0,5,6.0,,0.0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,430.0,185.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,430.0,203.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,455.0,53.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E010,,455.0,67.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-K04-6,Corner block wall-1 frame 2,500.0,380.0,122.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,510.0,185.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-E009,,510.0,203.0,122.0,4.5,6.0,,,countersunk,8
+H-Polymer,001,"frame, after welding",x+,610x580x398,jig,J09,H-Polymer-K04-6,Corner block wall-1 frame 2,530.0,380.0,122.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x-,610x580x398,match,,H-Polymer-K07-6,Corner block lid wall-1 1,57.5,388.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x-,610x580x398,match,,H-Polymer-K07-6,Corner block lid wall-1 1,72.5,388.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x-,610x580x398,match,,H-Polymer-K08-6,Corner block lid wall-1 2,507.5,388.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x-,610x580x398,match,,H-Polymer-K08-6,Corner block lid wall-1 2,522.5,388.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x+,610x580x398,match,,H-Polymer-K05-17,Corner block wall1 frame 1,50.0,380.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x+,610x580x398,match,,H-Polymer-K05-17,Corner block wall1 frame 1,80.0,380.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x+,610x580x398,match,,H-Polymer-K06-17,Corner block wall1 frame 2,500.0,380.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x+,610x580x398,match,,H-Polymer-K10-17,Corner block lid wall1 2,507.5,10.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x+,610x580x398,match,,H-Polymer-K10-17,Corner block lid wall1 2,522.5,10.0,482.0,3.3,6.0,4,5.0,,0
+H-Polymer,001,"frame, after welding by hand",x+,610x580x398,match,,H-Polymer-K06-17,Corner block wall1 frame 2,530.0,380.0,482.0,3.3,6.0,4,5.0,,0
+H-Stock-saw,001,"Bed, after welding",x-,700x510x250,jig,J10,H-Stock-saw-E024,,170.0,230.0,27.0,4.5,28.0,,,counterbore,8.0
+H-Stock-saw,001,"Bed, after welding",x-,700x510x250,jig,J10,H-Stock-saw-E024,,188.0,244.0,27.0,4.5,28.0,,,counterbore,8.0
+L-Dispatch-station,001,"Base, after welding by hand",z-,184x338x246,match,,L-Dispatch-station-B001-1,Sole plate,5.0,5.0,238.0,4.5,8.0,,,counterbore,8.0
+L-Dispatch-station,001,"Base, after welding by hand",z-,184x338x246,match,,L-Dispatch-station-B001-1,Sole plate,5.0,179.0,238.0,4.5,8.0,,,counterbore,8.0
+N01,005,mast-1,z-,60x100x2436,jig,J11,N01-A22-mast-1,Head beam body 3,5.0,47.0,0.0,3.3,10.3,4,8.3,,0
+N01,005,mast-1,z-,60x100x2436,jig,J11,N01-A22-mast-1,Head beam body 3,94.5,13.0,0.0,3.3,10.3,4,8.3,,0
+N01,005,mast-1,z+,60x100x2436,jig,J12,N01-E005,truck body 1,7.5,7.5,0.0,5.0,15.0,6,12.0,,0
+N01,005,mast-1,z+,60x100x2436,jig,J12,N01-E005,truck body 1,7.5,52.5,0.0,5.0,15.0,6,12.0,,0
+N01,005,mast-1,z+,60x100x2436,jig,J12,N01-E005,truck body 1,92.5,7.5,0.0,5.0,15.0,6,12.0,,0
+N01,005,mast-1,z+,60x100x2436,jig,J12,N01-E005,truck body 1,92.5,52.5,0.0,5.0,15.0,6,12.0,,0
+N01,007,mast1,z-,60x100x2436,jig,J11,N01-A22-mast1,Head beam body 2 body 3,5.0,47.0,0.0,3.3,10.3,4,8.3,,0
+N01,007,mast1,z-,60x100x2436,jig,J11,N01-A22-mast1,Head beam body 2 body 3,94.5,13.0,0.0,3.3,10.3,4,8.3,,0
+N01,007,mast1,z+,60x100x2436,jig,J12,N01-E007,truck body 2,7.5,7.5,0.0,5.0,15.0,6,12.0,,0
+N01,007,mast1,z+,60x100x2436,jig,J12,N01-E007,truck body 2,7.5,52.5,0.0,5.0,15.0,6,12.0,,0
+N01,007,mast1,z+,60x100x2436,jig,J12,N01-E007,truck body 2,92.5,7.5,0.0,5.0,15.0,6,12.0,,0
+N01,007,mast1,z+,60x100x2436,jig,J12,N01-E007,truck body 2,92.5,52.5,0.0,5.0,15.0,6,12.0,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A17-Sole_plate,Rail bar 1,8.0,366.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A17-Sole_plate,Rail bar 1,8.0,396.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A18-Sole_plate,Rail bar 2,8.0,966.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A18-Sole_plate,Rail bar 2,8.0,996.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A7-Sole_plate,Floor packer 1,19.0,356.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A12-Sole_plate,Floor packer 6,19.0,956.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL06,,38.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL54,,38.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A7-Sole_plate,Floor packer 1,89.0,406.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A12-Sole_plate,Floor packer 6,89.0,1006.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL08,,98.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL56,,98.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL10,,158.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL101,,158.0,878.5,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL58,,158.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL12,,218.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL60,,218.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL14,,278.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL62,,278.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL16,,338.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL102,,338.0,878.5,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL64,,338.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A8-Sole_plate,Floor packer 2,389.0,356.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A13-Sole_plate,Floor packer 7,389.0,956.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL18,,398.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL66,,398.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL20,,458.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL68,,458.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A8-Sole_plate,Floor packer 2,459.0,406.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A13-Sole_plate,Floor packer 7,459.0,1006.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL22,,518.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL103,,518.0,878.5,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL70,,518.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL24,,578.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL72,,578.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A9-Sole_plate,Floor packer 3,579.0,356.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A14-Sole_plate,Floor packer 8,579.0,956.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL26,,638.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL74,,638.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A9-Sole_plate,Floor packer 3,649.0,406.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A14-Sole_plate,Floor packer 8,649.0,1006.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL28,,698.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL104,,698.0,878.5,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL76,,698.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL30,,758.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL78,,758.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A10-Sole_plate,Floor packer 4,769.0,356.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A15-Sole_plate,Floor packer 9,769.0,956.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL32,,818.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL80,,818.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A10-Sole_plate,Floor packer 4,839.0,406.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A15-Sole_plate,Floor packer 9,839.0,1006.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL34,,878.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL105,,878.0,878.5,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL82,,878.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL36,,938.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL84,,938.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL38,,998.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL86,,998.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL40,,1058.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL106,,1058.0,878.5,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL88,,1058.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL42,,1118.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL90,,1118.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A11-Sole_plate,Floor packer 5,1139.0,356.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A16-Sole_plate,Floor packer 10,1139.0,956.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL44,,1178.0,381.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-SL92,,1178.0,981.0,0.0,5.0,10.0,6,9.6,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A17-Sole_plate,Rail bar 1,1208.0,366.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A17-Sole_plate,Rail bar 1,1208.0,396.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A18-Sole_plate,Rail bar 2,1208.0,966.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A18-Sole_plate,Rail bar 2,1208.0,996.0,0.0,3.3,8.3,4,6.3,,0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A11-Sole_plate,Floor packer 5,1209.0,406.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z-,1216x1097x10,match,,N01-A16-Sole_plate,Floor packer 10,1209.0,1006.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-A5-Sole_plate,Travel stop 1,311.0,441.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-A5-Sole_plate,Travel stop 1,341.0,391.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B008,Land 39 keeper toe11,572.58,895.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B006,Land 34 keeper toe-11,572.58,1087.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B008,Land 39 keeper toe11,591.82,895.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B006,Land 34 keeper toe-11,591.82,1087.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B009,Land 39 keeper toe11,624.18,895.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B007,Land 34 keeper toe-11,624.18,1087.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B009,Land 39 keeper toe11,643.42,895.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-B001-B007,Land 34 keeper toe-11,643.42,1087.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-A6-Sole_plate,Travel stop 2,875.0,441.0,0.0,4.5,10.0,,,counterbore,8.0
+N01,035,Sole plate,z+,1216x1097x10,match,,N01-A6-Sole_plate,Travel stop 2,905.0,391.0,0.0,4.5,10.0,,,counterbore,8.0
+N03,001,"bed, after welding by hand",x-,450x600x312,match,,N03-BR003,,39.5,266.0,390.0,4.2,10.1,5,8.5,,0.0
+N03,001,"bed, after welding by hand",x-,450x600x312,match,,N03-BR001,,39.5,286.0,390.0,4.2,11.1,5,9.5,,0.0
+N03,001,"bed, after welding by hand",x-,450x600x312,match,,N03-BR002,,56.5,266.0,390.0,4.2,10.1,5,8.5,,0.0
+N03,001,"bed, after welding by hand",x-,450x600x312,match,,N03-BR004,,267.5,266.0,390.0,4.2,10.1,5,8.5,,0.0
+N03,001,"bed, after welding by hand",x-,450x600x312,match,,N03-BR006,,285.5,266.0,390.0,4.2,10.1,5,8.5,,0.0
+N03,001,"bed, after welding by hand",x-,450x600x312,match,,N03-BR005,,285.5,286.0,390.0,4.2,11.1,5,9.5,,0.0
+N03,001,"bed, after welding by hand",x+,450x600x312,match,,N03-BR009,,39.5,27.4,390.0,4.2,11.1,5,9.5,,0.0
+N03,001,"bed, after welding by hand",x+,450x600x312,match,,N03-BR011,,39.5,47.4,390.0,4.2,10.1,5,8.5,,0.0
+N03,001,"bed, after welding by hand",x+,450x600x312,match,,N03-BR010,,56.5,47.4,390.0,4.2,10.1,5,8.5,,0.0
+N03,001,"bed, after welding by hand",x+,450x600x312,match,,N03-BR012,,267.5,47.4,390.0,4.2,10.1,5,8.5,,0.0
+N03,001,"bed, after welding by hand",x+,450x600x312,match,,N03-BR013,,285.5,27.4,390.0,4.2,11.1,5,9.5,,0.0
+N03,001,"bed, after welding by hand",x+,450x600x312,match,,N03-BR014,,285.5,47.4,390.0,4.2,10.1,5,8.5,,0.0
+N09,001,"Bed, after welding",y-,640x600x339,jig,J13,N09-SL11,,157.0,17.0,405.0,2.5,9.0,3,6.6,,0
+N09,001,"Bed, after welding",y-,640x600x339,jig,J13,N09-SL10,,157.0,109.0,405.0,2.5,9.0,3,6.6,,0
+N09,001,"Bed, after welding",y+,640x600x339,jig,J14,N09-SL06,,157.0,115.0,170.0,2.5,9.0,3,6.6,,0
+N09,001,"Bed, after welding",y+,640x600x339,jig,J14,N09-SL07,,157.0,180.0,170.0,2.5,9.0,3,6.6,,0
+N09,001,"Bed, after welding",y+,640x600x339,jig,J14,N09-SL08,,157.0,245.0,170.0,2.5,9.0,3,6.6,,0
+N09,001,"Bed, after welding",y+,640x600x339,jig,J14,N09-SL09,,157.0,310.0,170.0,2.5,9.0,3,6.6,,0
+N09,049,Lift frame body 1,y+,248x540x14,jig,J15,N09-BR033,,48.65,4.5,0.0,4.2,11.1,5,9.5,,0.0
+N09,049,Lift frame body 1,y+,248x540x14,jig,J15,N09-BR034,,64.65,9.5,0.0,4.2,10.1,5,8.5,,0.0
+N09,049,Lift frame body 1,y+,248x540x14,jig,J15,N09-BR037,,168.5,4.5,0.0,4.2,11.1,5,9.5,,0.0
+N09,049,Lift frame body 1,y+,248x540x14,jig,J15,N09-BR038,,181.5,9.5,0.0,4.2,11.1,5,9.5,,0.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E012,,6.0,163.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E012,,6.0,177.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E012,,20.0,163.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E012,,20.0,177.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E014,,51.0,65.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E014,,51.0,79.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E013,,51.0,261.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E013,,51.0,275.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E014,,65.0,65.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E014,,65.0,79.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E013,,65.0,261.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E013,,65.0,275.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-E015,camera mount,76.0,296.5,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-W1-rear_column,,178.0,155.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y-,340x550x405,jig,J16,N10-W1-rear_column,,192.0,185.0,23.0,4.5,30.0,,,counterbore,8.0
+N10,001,"rear column, after welding",y+,340x550x405,jig,J17,N10-BR008,,388.1,70.0,497.0,3.3,5.9,4,4.5,,0.0
+N10,001,"rear column, after welding",y+,340x550x405,jig,J17,N10-BR005,,388.1,110.0,497.0,3.3,5.9,4,4.5,,0.0
+N10,001,"rear column, after welding",y+,340x550x405,jig,J17,N10-BR006,,400.1,70.0,497.0,3.3,5.9,4,4.5,,0.0
+N10,001,"rear column, after welding",y+,340x550x405,jig,J17,N10-BR007,,400.1,110.0,497.0,3.3,5.9,4,4.5,,0.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,6.25,6.25,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,6.25,88.12,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,6.25,170.0,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,6.25,251.88,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,6.25,333.75,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-E002,,220.0,157.0,395.0,3.3,8.0,4,6.0,,0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-E002,,220.0,183.0,395.0,3.3,8.0,4,6.0,,0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-E002,,275.0,157.0,395.0,3.3,8.0,4,6.0,,0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-E002,,275.0,183.0,395.0,3.3,8.0,4,6.0,,0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-E002,,330.0,157.0,395.0,3.3,8.0,4,6.0,,0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-E002,,330.0,183.0,395.0,3.3,8.0,4,6.0,,0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,543.75,6.25,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,543.75,88.12,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,543.75,170.0,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,543.75,251.88,395.0,5.5,10.0,,,counterbore,10.0
+N10,001,"rear column, after welding",z-,340x550x405,jig,J18,N10-B001-1,Sole plate,543.75,333.75,395.0,5.5,10.0,,,counterbore,10.0
+N11,001,"bed, after welding by hand",x-,420x360x290,match,,N11-BR003,,206.9,280.9,345.0,2.5,5.5,3,4.5,,0.0
+N11,001,"bed, after welding by hand",x-,420x360x290,match,,N11-BR004,,216.9,278.9,345.0,2.5,5.5,3,4.5,,0.0
+N11,025,Z slide body 3,z-,44x20x68,countersink in the pocket,,N11-SL06,,14.6,2.6,53.0,3.4,15.0,,,countersunk,6
+N11,025,Z slide body 3,z-,44x20x68,countersink in the pocket,,N11-SL07,,14.6,17.4,53.0,3.4,15.0,,,countersunk,6
+N11,025,Z slide body 3,z-,44x20x68,countersink in the pocket,,N11-SL08,,29.4,2.6,53.0,3.4,15.0,,,countersunk,6
+N11,025,Z slide body 3,z-,44x20x68,countersink in the pocket,,N11-SL09,,29.4,17.4,53.0,3.4,15.0,,,countersunk,6
+N13,006,Master,x+,520x120x30,jig,J19,N13-L5-19,Index pillar,35.0,5.0,0.0,3.3,10.0,4,8.0,,0
+N13,006,Master,x+,520x120x30,jig,J19,N13-L5-19,Index pillar,35.0,25.0,0.0,3.3,10.0,4,8.0,,0
+N13,006,Master,x+,520x120x30,jig,J19,N13-L5-19,Index pillar,65.0,5.0,0.0,3.3,10.0,4,8.0,,0
+N13,006,Master,x+,520x120x30,jig,J19,N13-L5-19,Index pillar,65.0,25.0,0.0,3.3,10.0,4,8.0,,0
+N16,049,Lift plate body 1,y+,230x540x14,jig,J20,N16-BR042,,217.8,10.9,0.0,2.5,6.0,3,5.0,,0.0
+N16,049,Lift plate body 1,y+,230x540x14,jig,J20,N16-BR043,,226.8,2.9,0.0,2.5,5.5,3,4.5,,0.0
+N18,034,Sill outer,x-,580x20x76,jig,J21,N18-L46-55,Wall1,5.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,034,Sill outer,x-,580x20x76,jig,J21,N18-L46-55,Wall1,71.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,034,Sill outer,x+,580x20x76,jig,J21,N18-L45-55,Wall-1,5.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,034,Sill outer,x+,580x20x76,jig,J21,N18-L45-55,Wall-1,71.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,036,Sill inner,x-,580x20x76,jig,J21,N18-L46-51,Wall1,5.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,036,Sill inner,x-,580x20x76,jig,J21,N18-L46-51,Wall1,71.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,036,Sill inner,x+,580x20x76,jig,J21,N18-L45-51,Wall-1,5.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,036,Sill inner,x+,580x20x76,jig,J21,N18-L45-51,Wall-1,71.0,10.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B012,Land 26 Cheek-11,13.79,238.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B008,Land 7 Cheek-1-1,13.79,455.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,16.0,109.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,16.0,181.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,16.0,499.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,16.0,571.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B006,Land 2 Foot,31.8,323.82,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B004,Land 2 Foot,31.8,375.42,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B012,Land 26 Cheek-11,35.41,225.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B008,Land 7 Cheek-1-1,35.41,442.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B013,Land 26 Cheek-11,69.59,238.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B009,Land 7 Cheek-1-1,69.59,455.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B006,Land 2 Foot,69.8,304.58,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B004,Land 2 Foot,69.8,356.18,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,82.67,109.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,82.67,181.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,82.67,499.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,82.67,571.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B013,Land 26 Cheek-11,91.21,225.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B009,Land 7 Cheek-1-1,91.21,442.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B014,Land 27 Cheek11,120.79,238.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B010,Land 8 Cheek1-1,120.79,455.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B007,Land 2 Foot,142.2,323.82,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B005,Land 2 Foot,142.2,375.42,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B014,Land 27 Cheek11,142.41,225.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B010,Land 8 Cheek1-1,142.41,442.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,149.33,109.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,149.33,181.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,149.33,499.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,149.33,571.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B015,Land 27 Cheek11,176.59,238.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B011,Land 8 Cheek1-1,176.59,455.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B007,Land 2 Foot,180.2,304.58,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B005,Land 2 Foot,180.2,356.18,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B015,Land 27 Cheek11,198.21,225.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-B011,Land 8 Cheek1-1,198.21,442.0,0.0,3.3,10.0,4,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,216.0,109.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-28,Lift base1,216.0,181.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,216.0,499.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-9,Lift base-1,216.0,571.0,0.0,3.3,8.3,4,6.3,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,389.12,76.25,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,389.12,164.17,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,389.12,252.08,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,389.12,340.0,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,389.12,427.92,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,389.12,515.83,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,389.12,603.75,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,692.88,76.25,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,692.88,164.17,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,692.88,252.08,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,692.88,340.0,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,692.88,427.92,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,692.88,515.83,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-43,Shelf,692.88,603.75,0.0,4.2,10.0,5,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,37.5,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,123.93,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,210.36,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,296.79,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,383.21,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,469.64,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,556.07,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,983.3,642.5,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,37.5,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,123.93,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,210.36,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,296.79,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,383.21,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,469.64,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,556.07,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-B001-44,Tunnel floor,1503.3,642.5,0.0,5.0,10.0,6,8.0,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL08,,1971.5,100.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL07,,1971.5,325.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL06,,1971.5,550.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL05,,1971.5,775.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL04,,1971.5,875.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL03,,1971.5,1100.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL02,,1971.5,1325.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL01,,1971.5,1550.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL35,,2005.0,10.5,0.0,3.3,10.0,4,8.8,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL33,,2005.0,50.5,0.0,3.3,10.0,4,8.8,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL37,,2036.0,1587.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL36,,2067.0,10.5,0.0,3.3,10.0,4,8.8,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL34,,2067.0,50.5,0.0,3.3,10.0,4,8.8,,0
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL24,,2101.5,100.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL23,,2101.5,325.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL22,,2101.5,550.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL21,,2101.5,775.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL20,,2101.5,875.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL19,,2101.5,1100.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL18,,2101.5,1325.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z-,1601x2147x10,match,,N18-SL17,,2101.5,1550.5,0.0,5.5,10.0,,,countersunk,10
+N18,056,Sole plate,z+,1601x2147x10,match,,N18-B001-B003,Land 57 Lift drive outer,489.7,18.0,0.0,4.5,10.0,,,counterbore,8.0
+N18,056,Sole plate,z+,1601x2147x10,match,,N18-B001-B003,Land 57 Lift drive outer,502.3,18.0,0.0,4.5,10.0,,,counterbore,8.0
+N18,056,Sole plate,z+,1601x2147x10,match,,N18-B001-B002,Land 53 Lift drive inner,1089.7,18.0,0.0,4.5,10.0,,,counterbore,8.0
+N18,056,Sole plate,z+,1601x2147x10,match,,N18-B001-B002,Land 53 Lift drive inner,1102.3,18.0,0.0,4.5,10.0,,,counterbore,8.0
+N19,001,"Upright-355-295, after welding by hand",y-,40x350x342,match,,N19-BR004,,3.1,11.1,305.0,3.4,40.0,,,counterbore,6.5
+N19,001,"Upright-355-295, after welding by hand",y-,40x350x342,match,,N19-BR003,,3.1,29.1,305.0,3.4,40.0,,,counterbore,6.5
+N19,002,"Upright315-295, after welding by hand",y-,40x350x342,match,,N19-BR008,,3.1,9.1,305.0,3.4,40.0,,,counterbore,6.5
+N19,002,"Upright315-295, after welding by hand",y-,40x350x342,match,,N19-BR007,,3.1,37.1,305.0,3.4,40.0,,,counterbore,6.5
+S-Dry-exchange,001,"Mount, after welding",x-,440x580x240,jig,J22,S-Dry-exchange-BR003,,188.0,189.65,10.0,3.3,5.9,4,4.5,,0.0
+S-Dry-exchange,001,"Mount, after welding",x-,440x580x240,jig,J22,S-Dry-exchange-BR004,,192.0,203.65,10.0,3.3,7.9,4,6.5,,0.0
+S-Dry-exchange,001,"Mount, after welding",x-,440x580x240,jig,J22,S-Dry-exchange-BR007,,388.0,189.65,10.0,3.3,5.9,4,4.5,,0.0
+S-Dry-exchange,001,"Mount, after welding",x-,440x580x240,jig,J22,S-Dry-exchange-BR008,,392.0,203.65,10.0,3.3,7.9,4,6.5,,0.0
+S-Dry-exchange,001,"Mount, after welding",x+,440x580x240,jig,J23,S-Dry-exchange-E032,,190.0,47.5,20.0,4.5,12.0,,,counterbore,8.0
+S-Dry-exchange,001,"Mount, after welding",x+,440x580x240,jig,J23,S-Dry-exchange-E037,,390.0,47.5,20.0,4.5,12.0,,,counterbore,8.0
+S-Reference-witness,001,"Bed, after welding",x+,480x260x250,jig,J24,S-Reference-witness-BR012,,15.0,98.5,215.0,3.3,5.9,4,4.5,,0.0
+S-Reference-witness,001,"Bed, after welding",x+,480x260x250,jig,J24,S-Reference-witness-BR009,,15.0,138.5,215.0,3.3,5.9,4,4.5,,0.0
+S-Reference-witness,001,"Bed, after welding",x+,480x260x250,jig,J24,S-Reference-witness-BR010,,31.0,98.5,215.0,3.3,5.9,4,4.5,,0.0
+S-Reference-witness,001,"Bed, after welding",x+,480x260x250,jig,J24,S-Reference-witness-BR011,,31.0,138.5,215.0,3.3,5.9,4,4.5,,0.0
+S-Reference-witness,001,"Bed, after welding",x+,480x260x250,jig,J24,S-Reference-witness-E022,,230.0,85.0,215.0,4.5,50.0,,,counterbore,8.0
+S-Reference-witness,001,"Bed, after welding",x+,480x260x250,jig,J24,S-Reference-witness-E022,,246.0,35.0,215.0,4.5,50.0,,,counterbore,8.0
+S-Reference-witness,001,"Bed, after welding by hand",z-,480x260x250,match,,S-Reference-witness-L1-26,,220.0,217.5,238.0,3.3,8.0,4,6.0,,0
+S-Reference-witness,001,"Bed, after welding by hand",z-,480x260x250,match,,S-Reference-witness-L1-26,,235.0,217.5,238.0,3.3,8.0,4,6.0,,0
+S-Service-cassette,001,"Bed, after welding",x-,420x600x300,jig,J25,S-Service-cassette-BR005,,9.5,275.8,30.0,4.2,10.1,5,8.5,,0.0
+S-Service-cassette,001,"Bed, after welding",x-,420x600x300,jig,J25,S-Service-cassette-BR003,,9.5,294.8,30.0,4.2,11.1,5,9.5,,0.0
+S-Service-cassette,001,"Bed, after welding",x-,420x600x300,jig,J25,S-Service-cassette-BR004,,35.5,275.8,30.0,4.2,10.1,5,8.5,,0.0
+S-Service-cassette,001,"Bed, after welding by hand",x+,420x600x300,match,,S-Service-cassette-BR008,,554.5,5.2,360.0,5.5,30.0,,,counterbore,10.0
+S-Service-cassette,001,"Bed, after welding by hand",x+,420x600x300,match,,S-Service-cassette-BR006,,554.5,24.2,360.0,5.5,30.0,,,counterbore,10.0
+S-Service-cassette,001,"Bed, after welding by hand",x+,420x600x300,match,,S-Service-cassette-BR007,,569.5,5.2,360.0,5.5,30.0,,,counterbore,10.0
+S-Service-cassette,001,"Bed, after welding by hand",x+,420x600x300,match,,S-Service-cassette-BR009,,569.5,24.2,360.0,5.5,30.0,,,counterbore,10.0
+Frame,170,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-24-169,Edge standard,15.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,170,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-24-169,Edge standard,38.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,170,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-24-169,Edge standard,62.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,170,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-24-169,Edge standard,85.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,173,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-25-172,Edge standard,15.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,173,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-25-172,Edge standard,38.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,173,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-25-172,Edge standard,62.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,173,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-25-172,Edge standard,85.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,176,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-26-175,Edge standard,15.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,176,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-26-175,Edge standard,38.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,176,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-26-175,Edge standard,62.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,176,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-26-175,Edge standard,85.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,179,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-27-178,Edge standard,15.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,179,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-27-178,Edge standard,38.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,179,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-27-178,Edge standard,62.0,11.5,0.0,5.0,16.0,6,9.0,,0
+Frame,179,Tunnel bearer,y+,26x1630x100,jig,J26,FRAME-27-178,Edge standard,85.0,11.5,0.0,5.0,16.0,6,9.0,,0

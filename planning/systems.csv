@@ -1,0 +1,10 @@
+id,title,what,first_proof,folder,area
+SYS1,Shared frame and guard,"The welded and screwed frame that carries all machines, the plywood floor and the closed guard with three doors.","One frame bay built and measured: square within 1 mm, carries 1.5 times its load.",design/Frame,mechanical
+SYS2,Power and cabinets,"Mains entry, breakers, 48 V and 24 V supplies and three cabinets.","One cabinet drawn, reviewed by a licensed electrician and tested at full load for 8 h.",design/Electrical,electrical
+SYS3,Safety circuit,"Emergency stops, door locks, contactors, brakes, horn and lamp with their controller.","Trial T18, then every line of the validation plan on a table.",design/Papers,safety
+SYS4,Drives and motors,"200 step motors on 4-axis bus drives and five servo motors.","Trials T01 to T06. One drive with four motors runs for a week.",design/data,control
+SYS5,Linear stages and rotary units,"Rails, ball screws, belts, gearheads and the made parts that hold them.","Trials T08 to T10 and T19 to T20.",design/Stages,mechanical
+SYS6,Control program,"Runs all machines, drives and sensors, tests each machine at start-up and shows the operator page.","The three first machines run 100 cycles from one program.",design/Control,control
+SYS7,Cameras and gauges,"45 cameras, distance sensors, load cells and meters with the programs that judge them.","Trials T11 to T14 with real pictures.",design/Control,vision
+SYS8,Buying lists and price,"618 order lines in seven packs, prices and delivery times.","Three suppliers can quote from the packs without a question.",design/Papers/Quotes,parts
+SYS9,Workshop programs and drawings,"Drawings, cut lists and milling programs for all made parts.","Trial T21. One of each kind of part made and measured by a workshop that did not draw it.",design/Machines,making

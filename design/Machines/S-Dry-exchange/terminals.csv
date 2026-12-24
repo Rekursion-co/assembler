@@ -1,0 +1,9 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,DIO8,1,entry seat reader
+2,DIO8,2,exit seat reader
+2,DIO8,3,entry switch
+2,DIO8,4,exit switch
+2,DIO8,9,IR and coupon reader

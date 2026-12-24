@@ -1,0 +1,20 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,AO8,1,H-Assembly-jig/X1 end guide setpoint
+2,AO8,2,H-Assembly-jig/Y3 servo guide-120 setpoint
+2,AO8,3,H-Assembly-jig/Y4 servo guide120 setpoint
+3,AI8,1,H-Assembly-jig/X1 end guide position
+3,AI8,2,H-Assembly-jig/Y3 servo guide-120 position
+3,AI8,3,H-Assembly-jig/Y4 servo guide120 position
+3,AI8,4,gap sensor-120
+3,AI8,5,gap sensor120
+4,LC3,1,load cell-120
+4,LC3,2,load cell120
+5,RL8,1,magnetic holder-25 1
+5,RL8,2,magnetic holder-25 2
+5,RL8,3,magnetic holder25 1
+5,RL8,4,magnetic holder25 2
+5,RL8,9,magnetic holder-25
+5,RL8,10,magnetic holder25

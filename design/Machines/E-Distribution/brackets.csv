@@ -1,0 +1,31 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,screw on,J093,J091,2 x M3x12,1.0,from below,"(1024.05, 2157.9, 810.0) (1025.05, 2134.9, 810.0)",
+2,glue in the machine,J093,motor of Braked guided ram,,,,,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 31x42 mm. Leave it overnight"
+3,screw on,unit of Servo guide -135,J086,2 x M5x10,4.8,from the right (towards -x),"(820.5, 2120.0, 770.0) (820.5, 2120.0, 800.0)",threads of the bought part
+4,screw on,unit of Servo guide 105,J089,2 x M5x10,4.8,from the left (towards +x),"(1179.5, 2120.0, 767.0) (1179.5, 2120.0, 797.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of E-Distribution/Y1"
+5,screw on,J092,rack of Braked guided ram,"1 x M5x20, 1 x M5x16",4.8,from the left (towards +x),"(986.0, 2123.5, 717.5) (986.0, 2124.5, 738.5)",
+6,screw on,J092,Die,"2 x M5x16, 1 x M5x20",4.8,from above,"(952.5, 2137.5, 692.0) (970.5, 2111.5, 692.0) (952.5, 2111.5, 692.0)",
+7,screw on,J085,carriage of Servo guide -135,"1 x M5x16 with washers 1 mm, 1 x M5x20",4.8,from the right (towards -x),"(865.0, 2360.0, 770.0) (865.0, 2360.0, 800.0)",threads of the bought part
+8,screw on,J086,Pier -135,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(865.0, 2097.5, 725.5) (865.0, 2115.5, 749.5) (865.0, 2115.5, 725.5)",
+9,screw on,unit of Servo guide -135,J087,2 x M5x10,4.8,from the right (towards -x),"(820.5, 2420.0, 770.0) (820.5, 2420.0, 800.0)",threads of the bought part
+10,screw on,J087,Rear pier -135,"1 x M5x20, 2 x M5x16",4.8,from the left (towards +x),"(865.0, 2479.5, 749.5) (865.0, 2494.5, 725.5) (865.0, 2479.5, 725.5)",
+11,screw on,J088,carriage of Servo guide 105,"1 x M5x16 with washers 1 mm, 1 x M5x20",4.8,from the left (towards +x),"(1135.0, 2360.0, 767.0) (1135.0, 2360.0, 797.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of E-Distribution/Y1"
+12,screw on,J088,Truck 105,"2 x M4x12, 1 x M4x16",2.4,from below,"(1109.0, 2335.0, 815.0) (1123.0, 2350.0, 815.0) (1123.0, 2335.0, 815.0)",
+13,screw on,J089,Pier 105,"2 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1135.0, 2093.5, 722.5) (1135.0, 2115.5, 746.5) (1135.0, 2115.5, 722.5)",
+14,screw on,unit of Servo guide 105,J090,2 x M5x10,4.8,from the left (towards +x),"(1179.5, 2420.0, 767.0) (1179.5, 2420.0, 797.0)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of E-Distribution/Y1"
+15,fix the first rail,Servo guide 105,Servo guide -135,,,,,pair E-Distribution/Y1: only Servo guide -135: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+16,run the travel,Servo guide 105,Servo guide -135,,,,,"pair E-Distribution/Y1: drives without power, a lift held from below. Servo guide 105 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. Servo guide 105 finds its own place"
+17,tighten the second rail,Servo guide 105,Servo guide -135,,,,,"pair E-Distribution/Y1: stop the driven part at each screw place of Servo guide 105 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+18,shim,Servo guide 105,Servo guide -135,,,,,"pair E-Distribution/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under Servo guide 105 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of Servo guide -135"
+19,glue,Servo guide 105,Servo guide -135,,,,,"pair E-Distribution/Y1: last of all: a bead of toughened epoxy along the edges of Servo guide 105 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+20,screw on,J090,Rear pier 105,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(1135.0, 2479.5, 746.5) (1135.0, 2494.5, 722.5) (1135.0, 2479.5, 722.5)",
+21,screw on,J091,carriage of Braked guided ram,"1 x M3x10, 1 x M3x12",1.0,from the back (towards -y),"(968.5, 2155.5, 720.0) (968.5, 2155.5, 730.0)",threads of the bought part
+22,screw on,J094,rail of Braked guided ram,"1 x M5x16, 1 x M5x12",4.8,from the front (towards +y),"(970.5, 2137.5, 747.5) (979.5, 2137.5, 786.5)",
+23,screw on,J094,J092,2 x M3x12,1.0,from the left (towards +x),"(978.0, 2113.4, 739.9) (978.0, 2128.4, 734.9)",
+24,screws of the machine parts,Sole plate,Adapter,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Sole plate,Land 21 Panel,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,Crossbeam,Arm -135,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,Crossbeam,Arm 105,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,Truck 105,Arm 105,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,Code reader,Crossbeam,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,Seat laser,Crossbeam,,,,,see joints.csv and screws.csv

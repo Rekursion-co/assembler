@@ -1,0 +1,8 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,Load cell-1,analog,"transmitter, 4 to 20 mA",80x115x10,35.0,FX293X-100A-0050-L,TE Connectivity,,inside the space,A button between two plates does the work of the drawn beam
+003,Load cell1,analog,"transmitter, 4 to 20 mA",80x115x10,35.0,FX293X-100A-0050-L,TE Connectivity,,inside the space,A button between two plates does the work of the drawn beam
+006,Y belt way-1,axis N06/Y2,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",60x590x65,220.9,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+007,Y belt way1,axis N06/Y2,"CS-42, rack module 1 with 20 tooth pinion and 5:1 gearbox",60x590x65,246.9,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+009,Grazing inspection,camera,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",44x60x30,10.0,IMX335-USB,Waveshare,Arducam M2512ZH03,"beside the item, looks from 144 mm","Board camera with its lens. 5 megapixels of 2 micrometres, USB cable to the vision computer in the power cabinet. Looks at Coupon; slotted holes give 8 mm of adjustment"
+021,Braked rotary-1,axis N06/R4,"CS-42S, 2:1 S3M belt",89x60x218,117.7,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+022,Braked rotary1,axis N06/R4,"CS-42S, 2:1 S3M belt",89x60x218,135.9,17HS19-2004-ME1K,Leadshine or StepperOnline,,,

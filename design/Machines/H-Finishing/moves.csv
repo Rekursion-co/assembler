@@ -1,0 +1,41 @@
+sequence,step,axis,start,target,seconds
+nominal,3,H-Finishing/X1,0.0,-83.0,0.979
+nominal,3,H-Finishing/Y2,0.0,-253.0,2.372
+nominal,4,H-Finishing/Z3,0.0,-15.0,0.416
+nominal,5,H-Finishing/X1,-83.0,83.0,1.63
+nominal,6,H-Finishing/Y2,-253.0,-127.0,1.206
+nominal,7,H-Finishing/X1,83.0,-83.0,1.63
+nominal,8,H-Finishing/Y2,-127.0,-253.0,1.206
+nominal,9,H-Finishing/Z3,-15.0,0.0,0.416
+nominal,10,H-Finishing/X1,-83.0,0.0,0.979
+nominal,10,H-Finishing/Y2,-253.0,0.0,2.372
+hidden burr,3,H-Finishing/X1,0.0,-83.0,0.979
+hidden burr,3,H-Finishing/Y2,0.0,-253.0,2.372
+hidden burr,4,H-Finishing/Z3,0.0,-15.0,0.416
+hidden burr,5,H-Finishing/X1,-83.0,83.0,1.63
+hidden burr,6,H-Finishing/Y2,-253.0,-127.0,1.206
+hidden burr,7,H-Finishing/X1,83.0,-83.0,1.63
+hidden burr,8,H-Finishing/Y2,-127.0,-253.0,1.206
+hidden burr,9,H-Finishing/Z3,-15.0,0.0,0.416
+hidden burr,10,H-Finishing/X1,-83.0,0.0,0.979
+hidden burr,10,H-Finishing/Y2,-253.0,0.0,2.372
+power,3,H-Finishing/X1,0.0,-83.0,0.979
+power,3,H-Finishing/Y2,0.0,-253.0,2.372
+power,4,H-Finishing/Z3,0.0,-15.0,0.416
+power,5,H-Finishing/X1,-83.0,83.0,1.63
+power,6,H-Finishing/Y2,-253.0,-127.0,1.206
+power,7,H-Finishing/X1,83.0,-83.0,1.63
+power,8,H-Finishing/Y2,-127.0,-253.0,1.206
+power,9,H-Finishing/Z3,-15.0,0.0,0.416
+power,10,H-Finishing/X1,-83.0,0.0,0.979
+power,10,H-Finishing/Y2,-253.0,0.0,2.372
+loss,3,H-Finishing/X1,0.0,-83.0,0.979
+loss,3,H-Finishing/Y2,0.0,-253.0,2.372
+loss,4,H-Finishing/Z3,0.0,-15.0,0.416
+loss,5,H-Finishing/X1,-83.0,83.0,1.63
+loss,6,H-Finishing/Y2,-253.0,-127.0,1.206
+loss,7,H-Finishing/X1,83.0,-83.0,1.63
+loss,8,H-Finishing/Y2,-127.0,-253.0,1.206
+loss,9,H-Finishing/Z3,-15.0,0.0,0.416
+loss,10,H-Finishing/X1,-83.0,0.0,0.979
+loss,10,H-Finishing/Y2,-253.0,0.0,2.372

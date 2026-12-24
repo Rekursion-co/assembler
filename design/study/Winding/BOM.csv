@@ -1,0 +1,107 @@
+id,name,source,material,x,y,z,w,d,h,mass_g,group,route
+J001,Flush socket M6,purchased,steel,8.6,40.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J002,Top socket M6,purchased,steel,8.6,40.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J003,Flush socket M6,purchased,steel,26.6,40.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J004,Top socket M6,purchased,steel,26.6,40.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J005,Bridge post,machine,aluminium,5.0,28.0,12.0,36.0,36.0,138.0,478.0038,fixed,machine
+J006,Flush socket M6,purchased,steel,8.6,266.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J007,Top socket M6,purchased,steel,8.6,266.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J008,Flush socket M6,purchased,steel,26.6,266.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J009,Top socket M6,purchased,steel,26.6,266.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J010,Bridge post,machine,aluminium,5.0,254.0,12.0,36.0,36.0,138.0,478.0038,fixed,machine
+J011,Flush socket M6,purchased,steel,8.6,412.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J012,Top socket M6,purchased,steel,8.6,412.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J013,Flush socket M6,purchased,steel,26.6,412.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J014,Top socket M6,purchased,steel,26.6,412.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J015,Bridge post,machine,aluminium,5.0,400.0,12.0,36.0,36.0,138.0,478.0038,fixed,machine
+J016,Flush socket M6,purchased,steel,522.6,40.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J017,Top socket M6,purchased,steel,522.6,40.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J018,Flush socket M6,purchased,steel,540.6,40.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J019,Top socket M6,purchased,steel,540.6,40.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J020,Bridge post,machine,aluminium,519.0,28.0,12.0,36.0,36.0,138.0,478.0038,fixed,machine
+J021,Flush socket M6,purchased,steel,522.6,266.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J022,Top socket M6,purchased,steel,522.6,266.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J023,Flush socket M6,purchased,steel,540.6,266.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J024,Top socket M6,purchased,steel,540.6,266.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J025,Bridge post,machine,aluminium,519.0,254.0,12.0,36.0,36.0,138.0,478.0038,fixed,machine
+J026,Flush socket M6,purchased,steel,522.6,412.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J027,Top socket M6,purchased,steel,522.6,412.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J028,Flush socket M6,purchased,steel,540.6,412.6,0.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J029,Top socket M6,purchased,steel,540.6,412.6,138.0,10.8,10.8,26.0,8.7538,fixed,purchased
+J030,Bridge post,machine,aluminium,519.0,400.0,12.0,36.0,36.0,138.0,478.0038,fixed,machine
+J031,Flush socket M5,purchased,steel,47.5,117.5,0.0,9.0,9.0,25.0,5.5797,fixed,purchased
+J032,Flush socket M5,purchased,steel,47.5,153.5,0.0,9.0,9.0,25.0,5.5797,fixed,purchased
+J033,Flush socket M5,purchased,steel,275.5,117.5,0.0,9.0,9.0,25.0,5.5797,fixed,purchased
+J034,Flush socket M5,purchased,steel,275.5,153.5,0.0,9.0,9.0,25.0,5.5797,fixed,purchased
+J035,Flush socket M5,purchased,steel,503.5,117.5,0.0,9.0,9.0,25.0,5.5797,fixed,purchased
+J036,Flush socket M5,purchased,steel,503.5,153.5,0.0,9.0,9.0,25.0,5.5797,fixed,purchased
+J037,Bench base,machine,aluminium,0.0,0.0,0.0,560.0,460.0,12.0,8301.193,fixed,machine
+J038,Indexed linear track with end stops,purchased,assembly,30.0,108.0,12.0,500.0,64.0,20.0,1212.6424,fixed,purchased
+J039,Encoder truck,purchased,assembly,54.0,108.0,32.0,92.0,64.0,14.0,156.6208,index,purchased
+J040,Latching lift,purchased,assembly,70.0,110.0,46.0,60.0,60.0,24.0,164.16,index,purchased
+J041,Guided ram,purchased,assembly,75.0,115.0,70.0,50.0,50.0,6.0,28.5,lift,purchased
+J042,Shared winding servo,purchased,assembly,72.0,112.0,76.0,56.0,56.0,36.0,214.5024,lift,purchased
+J043,Driver disc,machine,steel,80.0,120.0,112.0,40.0,40.0,6.0,59.1876,driver,machine
+J044,Drive pin,purchased,steel,85.5,137.5,118.0,5.0,5.0,8.0,1.2331,driver,purchased
+J045,Drive pin,purchased,steel,109.5,137.5,118.0,5.0,5.0,8.0,1.2331,driver,purchased
+J046,L retained bearing cartridge,purchased,steel,84.0,124.0,150.0,32.0,32.0,30.0,177.5628,fixed,purchased
+J047,L Face receiver,machine,steel,80.0,120.0,130.0,40.0,40.0,10.0,95.4099,L-spin,machine
+J048,L Spindle,machine,steel,96.0,136.0,140.0,8.0,8.0,60.0,23.675,L-spin,machine
+J049,L Brake disc,machine,steel,78.0,118.0,180.0,44.0,44.0,10.0,115.4158,L-spin,machine
+J050,L Mandrel lock,machine,steel,85.0,125.0,190.0,30.0,30.0,10.0,51.5425,L-spin,machine
+J051,L spring brake housing,purchased,assembly,89.0,65.0,164.0,22.0,40.0,30.0,49.6969,fixed,purchased
+J052,L Park shoe,machine,steel,94.0,105.0,182.0,12.0,13.0,6.0,7.3476,L-brake,machine
+J053,L Flange A,machine,acetal,80.0,120.0,200.0,40.0,40.0,3.0,5.3533,L-spin,machine
+J054,L Winding surface,machine,acetal,89.25,129.25,203.0,21.5,21.5,9.65,4.9749,L-spin,machine
+J055,L Flange B,machine,acetal,80.0,120.0,212.65,40.0,40.0,3.0,5.3533,L-spin,machine
+J056,L traverse Z,purchased,assembly,118.0,218.0,164.0,30.0,40.0,80.0,182.4,fixed,purchased
+J057,L carriage,purchased,assembly,108.0,190.0,198.0,18.0,28.0,12.0,11.4912,L-guide,purchased
+J058,L Eye,machine,ceramic,96.0,184.0,200.0,12.0,28.0,6.0,7.1385,L-guide,machine
+J059,L load cell and lead capture,purchased,assembly,66.0,220.0,164.0,26.0,38.0,60.0,112.632,fixed,purchased
+J060,L Grip shoe,machine,steel,92.0,226.0,200.0,7.2,14.0,6.0,4.7477,L-grip,machine
+J061,L jaw reaction,purchased,assembly,100.8,226.0,164.0,6.0,14.0,42.0,6.7032,fixed,purchased
+J062,L reel brake,purchased,assembly,103.0,315.0,164.0,74.0,74.0,15.0,122.5739,fixed,purchased
+J063,L Reel stem,machine,steel,135.0,347.0,179.0,10.0,10.0,60.0,36.9923,fixed,machine
+J064,L Stock reel,machine,copper,100.0,312.0,179.0,80.0,80.0,48.0,1138.5445,L-reel,machine
+J065,L reel collar,purchased,steel,131.0,343.0,227.0,18.0,18.0,8.0,11.0484,fixed,purchased
+J066,R retained bearing cartridge,purchased,steel,264.0,124.0,150.0,32.0,32.0,30.0,177.5628,fixed,purchased
+J067,R Face receiver,machine,steel,260.0,120.0,130.0,40.0,40.0,10.0,95.4099,R-spin,machine
+J068,R Spindle,machine,steel,276.0,136.0,140.0,8.0,8.0,60.0,23.675,R-spin,machine
+J069,R Brake disc,machine,steel,258.0,118.0,180.0,44.0,44.0,10.0,115.4158,R-spin,machine
+J070,R Mandrel lock,machine,steel,265.0,125.0,190.0,30.0,30.0,10.0,51.5425,R-spin,machine
+J071,R spring brake housing,purchased,assembly,269.0,65.0,164.0,22.0,40.0,30.0,49.6969,fixed,purchased
+J072,R Park shoe,machine,steel,274.0,105.0,182.0,12.0,13.0,6.0,7.3476,R-brake,machine
+J073,R Flange A,machine,acetal,260.0,120.0,200.0,40.0,40.0,3.0,5.3533,R-spin,machine
+J074,R Winding surface,machine,acetal,275.0,135.0,203.0,10.0,10.0,3.5,0.3903,R-spin,machine
+J075,R Flange B,machine,acetal,260.0,120.0,206.5,40.0,40.0,3.0,5.3533,R-spin,machine
+J076,R traverse Z,purchased,assembly,298.0,218.0,164.0,30.0,40.0,80.0,182.4,fixed,purchased
+J077,R carriage,purchased,assembly,288.0,190.0,198.0,18.0,28.0,12.0,11.4912,R-guide,purchased
+J078,R Eye,machine,ceramic,276.0,184.0,200.0,12.0,28.0,6.0,7.1385,R-guide,machine
+J079,R load cell and lead capture,purchased,assembly,246.0,220.0,164.0,26.0,38.0,60.0,112.632,fixed,purchased
+J080,R Grip shoe,machine,steel,272.0,226.0,200.0,7.2,14.0,6.0,4.7477,R-grip,machine
+J081,R jaw reaction,purchased,assembly,280.8,226.0,164.0,6.0,14.0,42.0,6.7032,fixed,purchased
+J082,R reel brake,purchased,assembly,283.0,315.0,164.0,74.0,74.0,15.0,122.5739,fixed,purchased
+J083,R Reel stem,machine,steel,315.0,347.0,179.0,10.0,10.0,60.0,36.9923,fixed,machine
+J084,R Stock reel,machine,copper,280.0,312.0,179.0,80.0,80.0,48.0,1138.5445,R-reel,machine
+J085,R reel collar,purchased,steel,311.0,343.0,227.0,18.0,18.0,8.0,11.0484,fixed,purchased
+J086,W18 retained bearing cartridge,purchased,steel,444.0,124.0,150.0,32.0,32.0,30.0,177.5628,fixed,purchased
+J087,W18 Face receiver,machine,steel,440.0,120.0,130.0,40.0,40.0,10.0,95.4099,W18-spin,machine
+J088,W18 Spindle,machine,steel,456.0,136.0,140.0,8.0,8.0,60.0,23.675,W18-spin,machine
+J089,W18 Brake disc,machine,steel,438.0,118.0,180.0,44.0,44.0,10.0,115.4158,W18-spin,machine
+J090,W18 Mandrel lock,machine,steel,445.0,125.0,190.0,30.0,30.0,10.0,51.5425,W18-spin,machine
+J091,W18 spring brake housing,purchased,assembly,449.0,65.0,164.0,22.0,40.0,30.0,49.6969,fixed,purchased
+J092,W18 Park shoe,machine,steel,454.0,105.0,182.0,12.0,13.0,6.0,7.3476,W18-brake,machine
+J093,W18 Flange A,machine,acetal,440.0,120.0,200.0,40.0,40.0,3.0,5.3533,W18-spin,machine
+J094,W18 Winding surface,machine,acetal,453.7,133.7,203.0,12.6,12.6,8.4,1.8777,W18-spin,machine
+J095,W18 Flange B,machine,acetal,440.0,120.0,211.4,40.0,40.0,3.0,5.3533,W18-spin,machine
+J096,W18 traverse Z,purchased,assembly,478.0,218.0,164.0,30.0,40.0,80.0,182.4,fixed,purchased
+J097,W18 carriage,purchased,assembly,468.0,190.0,198.0,18.0,28.0,12.0,11.4912,W18-guide,purchased
+J098,W18 Eye,machine,ceramic,456.0,184.0,200.0,12.0,28.0,6.0,7.1385,W18-guide,machine
+J099,W18 load cell and lead capture,purchased,assembly,426.0,220.0,164.0,26.0,38.0,60.0,112.632,fixed,purchased
+J100,W18 Grip shoe,machine,steel,452.0,226.0,200.0,7.2,14.0,6.0,4.7477,W18-grip,machine
+J101,W18 jaw reaction,purchased,assembly,460.8,226.0,164.0,6.0,14.0,42.0,6.7032,fixed,purchased
+J102,W18 reel brake,purchased,assembly,463.0,315.0,164.0,74.0,74.0,15.0,122.5739,fixed,purchased
+J103,W18 Reel stem,machine,steel,495.0,347.0,179.0,10.0,10.0,60.0,36.9923,fixed,machine
+J104,W18 Stock reel,machine,copper,460.0,312.0,179.0,80.0,80.0,48.0,1138.5445,W18-reel,machine
+J105,W18 reel collar,purchased,steel,491.0,343.0,227.0,18.0,18.0,8.0,11.0484,fixed,purchased
+J106,Bridge deck,machine,aluminium,0.0,0.0,150.0,560.0,460.0,14.0,9615.2245,fixed,machine

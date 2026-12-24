@@ -1,0 +1,558 @@
+machine,part,step,station,what,minutes
+A-Regrip-cradle,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+A-Regrip-cradle,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+A-Regrip-cradle,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+A-Regrip-cradle,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",8.8
+A-Regrip-cradle,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+A-Regrip-cradle,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+A-Regrip-cradle,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: A-Regrip-cradle/001_zp_face.nc, first part",35.8
+A-Regrip-cradle,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+A-Regrip-cradle,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,35.8
+A-Regrip-cradle,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 350 on C; z = 350 on B; z = 350 on E; z = 350 on D to size: A-Regrip-cradle/001_zn_face.nc. Then the 16 holes and bores of this side: A-Regrip-cradle/001_zn.nc, same clamping",11.1
+A-Regrip-cradle,001,11,BENCH,"3 holes that no machine reaches: angle drill, the fitted part is the jig",12.0
+A-Regrip-cradle,001,12,BENCH,"Faces between uprights stay as rolled: x = 370 on D, for bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",18.0
+A-Regrip-cradle,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+A-Regrip-cradle,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+A-Service-holder,009,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+A-Service-holder,009,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",4.0
+A-Service-holder,009,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+A-Service-holder,009,4,WELD,"Weld S1 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",8.3
+A-Service-holder,009,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+A-Service-holder,009,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+A-Service-holder,009,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: A-Service-holder/009_zp_face.nc, first part",19.5
+A-Service-holder,009,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+A-Service-holder,009,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 24 holes of this side: A-Service-holder/009_zp.nc, same clamping",19.5
+A-Service-holder,009,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 302 on B to size: A-Service-holder/009_zn_face.nc. Then the 6 holes and bores of this side: A-Service-holder/009_zn.nc, same clamping",12.5
+A-Service-holder,009,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 60 on B to size: A-Service-holder/009_xp_face.nc. Then the 3 holes and bores of this side: A-Service-holder/009_xp.nc, same clamping",9.8
+A-Service-holder,009,12,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+A-Service-holder,009,13,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+C-Board-production,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+C-Board-production,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+C-Board-production,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+C-Board-production,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.3
+C-Board-production,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+C-Board-production,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+C-Board-production,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: C-Board-production/001_zp_face.nc, first part",40.1
+C-Board-production,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+C-Board-production,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,40.1
+C-Board-production,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 285 on B; z = 285 on C to size: C-Board-production/001_zn_face.nc. Then the 46 holes and bores of this side: C-Board-production/001_zn.nc, same clamping",11.0
+C-Board-production,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side y = 580. Mill y = 205 on B to size: C-Board-production/001_yn_face.nc. Then the 2 holes and bores of this side: C-Board-production/001_yn.nc, same clamping",10.0
+C-Board-production,001,12,BENCH,"3 holes that no machine reaches: angle drill, the fitted part is the jig",12.0
+C-Board-production,001,13,BENCH,"Faces between uprights stay as rolled: x = 425 on C, for bracket; z = 10 on A, for Brake lift stage-1, Brake lift stage1. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",30.0
+C-Board-production,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+C-Board-production,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+C-Board-production,007,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+C-Board-production,007,2,BENCH,Grind the seam places bright. Mark the letters,4.0
+C-Board-production,007,3,WELD,Clamp piece B flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+C-Board-production,007,4,WELD,"Weld S1 in this order, TIG, filler G3Si1. In each seam first two opposite sides, then the other two. Let it cool to hand warm between seams",3.7
+C-Board-production,007,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+C-Board-production,007,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+C-Board-production,007,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: C-Board-production/007_zp_face.nc, first part",12.1
+C-Board-production,007,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+C-Board-production,007,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 2 holes of this side: C-Board-production/007_zp.nc, same clamping",12.1
+C-Board-production,007,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 4 holes and bores of this side: C-Board-production/007_zn.nc, same clamping",8.0
+C-Board-production,007,11,MILL,"Stand it on the datum or on a milled face, tool from the side y = 0. Mill y = 326 on B to size: C-Board-production/007_yp_face.nc. ",9.2
+C-Board-production,007,12,MILL,"Stand it on the datum or on a milled face, tool from the side y = 356. Then the 1 holes and bores of this side: C-Board-production/007_yn.nc, same clamping",8.0
+C-Board-production,007,13,FINISH,"Break the edges, blow out the threads, wash. zinc phosphate and oil",5
+C-Board-production,007,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+C-Dry-pattern-bench,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+C-Dry-pattern-bench,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+C-Dry-pattern-bench,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+C-Dry-pattern-bench,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",16.2
+C-Dry-pattern-bench,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+C-Dry-pattern-bench,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",14.0
+C-Dry-pattern-bench,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: C-Dry-pattern-bench/001_zp_face.nc, first part",26.3
+C-Dry-pattern-bench,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+C-Dry-pattern-bench,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,26.3
+C-Dry-pattern-bench,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 19 holes and bores of this side: C-Dry-pattern-bench/001_zn.nc, same clamping",8.0
+C-Dry-pattern-bench,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 65 on B to size: C-Dry-pattern-bench/001_xp_face.nc. Then the 6 holes and bores of this side: C-Dry-pattern-bench/001_xp.nc, same clamping",9.8
+C-Dry-pattern-bench,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 350. Mill x = 285 on C to size: C-Dry-pattern-bench/001_xn_face.nc. Then the 12 holes and bores of this side: C-Dry-pattern-bench/001_xn.nc, same clamping",12.0
+C-Dry-pattern-bench,001,13,INSPECT,"The bores for one shaft lie in two walls and were made from two sides. Push the ground shaft through both: it must slide by hand. If it binds, find the first bore again with the dial gauge, bore the second one 1 mm over and glue in a ring, bored in line",8
+C-Dry-pattern-bench,001,14,BENCH,"Faces between uprights stay as rolled: x = 75 on D, for linear stage; x = 75 on B, for drive journal-100, preload journal-100; x = 275 on E, for linear stage; x = 275 on C, for drive journal80, preload journal80; z = 8 on A, for clamp slide-110, clamp slide100, table stem. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",60.0
+C-Dry-pattern-bench,001,15,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+C-Dry-pattern-bench,001,16,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+C-Offline-controls,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+C-Offline-controls,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+C-Offline-controls,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+C-Offline-controls,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",9.1
+C-Offline-controls,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+C-Offline-controls,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",15.0
+C-Offline-controls,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: C-Offline-controls/001_zp_face.nc, first part",30.2
+C-Offline-controls,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+C-Offline-controls,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,30.2
+C-Offline-controls,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 8 on A; z = 300 on B; z = 300 on C; z = 300 on E; z = 300 on D to size: C-Offline-controls/001_zn_face.nc. Then the 40 holes and bores of this side: C-Offline-controls/001_zn.nc, same clamping",23.1
+C-Offline-controls,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 92 on B to size: C-Offline-controls/001_xp_face.nc. Then the 3 holes and bores of this side: C-Offline-controls/001_xp.nc, same clamping",9.9
+C-Offline-controls,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 380. Mill x = 288 on D to size: C-Offline-controls/001_xn_face.nc. Then the 3 holes and bores of this side: C-Offline-controls/001_xn.nc, same clamping",9.9
+C-Offline-controls,001,13,BENCH,"4 holes that no machine reaches: angle drill, the fitted part is the jig",16.0
+C-Offline-controls,001,14,BENCH,"Faces between uprights stay as rolled: y = 456 on C, for bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",24.0
+C-Offline-controls,001,15,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+C-Offline-controls,001,16,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+C-Passive-scanner,004,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+C-Passive-scanner,004,2,BENCH,Grind the seam places bright. Mark the letters,6.0
+C-Passive-scanner,004,3,WELD,Clamp piece C flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+C-Passive-scanner,004,4,WELD,"Weld S1, S2 in this order, TIG, filler G3Si1. In each seam first two opposite sides, then the other two. Let it cool to hand warm between seams",4.3
+C-Passive-scanner,004,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+C-Passive-scanner,004,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+C-Passive-scanner,004,7,MILL,"Clamp with the datum side z = 12 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: C-Passive-scanner/004_zn_face.nc, first part",10.7
+C-Passive-scanner,004,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+C-Passive-scanner,004,9,MILL,"Clamp again lightly. Finish the datum z = 12: flat within 0.05. Then the 12 holes of this side: C-Passive-scanner/004_zn.nc, same clamping",10.7
+C-Passive-scanner,004,10,MILL,"Stand it on the datum or on a milled face, tool from the side z = 0. Mill z = 0 on C; z = 0 on A to size: C-Passive-scanner/004_zp_face.nc. ",16.3
+C-Passive-scanner,004,11,FINISH,"Break the edges, blow out the threads, wash. zinc phosphate and oil",5
+C-Passive-scanner,004,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+C-Receiver-adapter,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+C-Receiver-adapter,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+C-Receiver-adapter,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+C-Receiver-adapter,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.7
+C-Receiver-adapter,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+C-Receiver-adapter,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+C-Receiver-adapter,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: C-Receiver-adapter/001_zp_face.nc, first part",17.6
+C-Receiver-adapter,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+C-Receiver-adapter,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,17.6
+C-Receiver-adapter,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 270 on B; z = 270 on C to size: C-Receiver-adapter/001_zn_face.nc. Then the 36 holes and bores of this side: C-Receiver-adapter/001_zn.nc, same clamping",10.6
+C-Receiver-adapter,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Then the 2 holes and bores of this side: C-Receiver-adapter/001_xp.nc, same clamping",8.0
+C-Receiver-adapter,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side y = 270. Mill y = 208 on B to size: C-Receiver-adapter/001_yn_face.nc. Then the 2 holes and bores of this side: C-Receiver-adapter/001_yn.nc, same clamping",9.5
+C-Receiver-adapter,001,13,BENCH,"Faces between uprights stay as rolled: x = 49 on B, for reader; z = 10 on A, for linear motor-1, linear motor1. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",18.0
+C-Receiver-adapter,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+C-Receiver-adapter,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+E-Conversion,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+E-Conversion,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",14.0
+E-Conversion,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,24.0
+E-Conversion,001,4,WELD,"Weld S1, S2, S3, S4, S5, S6, S7 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",23.4
+E-Conversion,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+E-Conversion,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",11.0
+E-Conversion,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: E-Conversion/001_zp_face.nc, first part",20.5
+E-Conversion,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+E-Conversion,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,20.5
+E-Conversion,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 329 on E; z = 329 on F; z = 329 on G to size: E-Conversion/001_zn_face.nc. Then the 26 holes and bores of this side: E-Conversion/001_zn.nc, same clamping",13.9
+E-Conversion,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 46 on E to size: E-Conversion/001_xp_face.nc. Then the 2 holes and bores of this side: E-Conversion/001_xp.nc, same clamping",9.4
+E-Conversion,001,12,BENCH,"2 holes that no machine reaches: angle drill, the fitted part is the jig",8.0
+E-Conversion,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+E-Conversion,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+E-Distribution,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+E-Distribution,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+E-Distribution,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+E-Distribution,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",11.2
+E-Distribution,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+E-Distribution,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",16.0
+E-Distribution,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: E-Distribution/001_zp_face.nc, first part",27.6
+E-Distribution,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+E-Distribution,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,27.6
+E-Distribution,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 325 on B; z = 325 on C; z = 325 on E; z = 325 on D to size: E-Distribution/001_zn_face.nc. Then the 20 holes and bores of this side: E-Distribution/001_zn.nc, same clamping",11.8
+E-Distribution,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 25 on B; x = 25 on C to size: E-Distribution/001_xp_face.nc. Then the 6 holes and bores of this side: E-Distribution/001_xp.nc, same clamping",10.5
+E-Distribution,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 320. Mill x = 295 on D; x = 295 on E to size: E-Distribution/001_xn_face.nc. Then the 6 holes and bores of this side: E-Distribution/001_xn.nc, same clamping",10.5
+E-Distribution,001,13,BENCH,"Faces between uprights stay as rolled: z = 10 on A, for Disconnect A, Disconnect B, Matrix meter. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",18.0
+E-Distribution,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+E-Distribution,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+E-Linear,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+E-Linear,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",4.0
+E-Linear,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+E-Linear,001,4,WELD,"Weld S1 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.3
+E-Linear,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+E-Linear,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+E-Linear,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: E-Linear/001_zp_face.nc, first part",18.7
+E-Linear,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+E-Linear,001,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 20 holes of this side: E-Linear/001_zp.nc, same clamping",18.7
+E-Linear,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 310 on B to size: E-Linear/001_zn_face.nc. Then the 6 holes and bores of this side: E-Linear/001_zn.nc, same clamping",11.3
+E-Linear,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side y = 280. Mill y = 210 on B to size: E-Linear/001_yn_face.nc. Then the 2 holes and bores of this side: E-Linear/001_yn.nc, same clamping",9.6
+E-Linear,001,12,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+E-Linear,001,13,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+E-Metrology,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+E-Metrology,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+E-Metrology,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+E-Metrology,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",8.9
+E-Metrology,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+E-Metrology,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+E-Metrology,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: E-Metrology/001_zp_face.nc, first part",21.2
+E-Metrology,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+E-Metrology,001,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 24 holes of this side: E-Metrology/001_zp.nc, same clamping",21.2
+E-Metrology,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 340 on B; z = 340 on C to size: E-Metrology/001_zn_face.nc. Then the 12 holes and bores of this side: E-Metrology/001_zn.nc, same clamping",10.9
+E-Metrology,001,11,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+E-Metrology,001,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+E-Rotary,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+E-Rotary,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+E-Rotary,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+E-Rotary,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",8.9
+E-Rotary,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+E-Rotary,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+E-Rotary,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: E-Rotary/001_zp_face.nc, first part",21.3
+E-Rotary,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+E-Rotary,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,21.3
+E-Rotary,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 340 on B; z = 340 on C to size: E-Rotary/001_zn_face.nc. Then the 18 holes and bores of this side: E-Rotary/001_zn.nc, same clamping",11.8
+E-Rotary,001,11,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+E-Rotary,001,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+E-Storage,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+E-Storage,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+E-Storage,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+E-Storage,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.8
+E-Storage,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+E-Storage,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",11.0
+E-Storage,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: E-Storage/001_zp_face.nc, first part",33.6
+E-Storage,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+E-Storage,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,33.6
+E-Storage,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 10 on A; z = 328 on B; z = 328 on C to size: E-Storage/001_zn_face.nc. Then the 30 holes and bores of this side: E-Storage/001_zn.nc, same clamping",18.9
+E-Storage,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 420. Mill x = 400 on B to size: E-Storage/001_xn_face.nc. Then the 3 holes and bores of this side: E-Storage/001_xn.nc, same clamping",9.7
+E-Storage,001,12,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+E-Storage,001,13,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+H-Datum-fixture,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+H-Datum-fixture,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+H-Datum-fixture,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+H-Datum-fixture,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",9.2
+H-Datum-fixture,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+H-Datum-fixture,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+H-Datum-fixture,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Datum-fixture/001_zp_face.nc, first part",34.1
+H-Datum-fixture,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+H-Datum-fixture,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,34.1
+H-Datum-fixture,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 355 on B; z = 355 on C to size: H-Datum-fixture/001_zn_face.nc. Then the 26 holes and bores of this side: H-Datum-fixture/001_zn.nc, same clamping",11.0
+H-Datum-fixture,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Then the 2 holes and bores of this side: H-Datum-fixture/001_xp.nc, same clamping",8.0
+H-Datum-fixture,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 520. Then the 2 holes and bores of this side: H-Datum-fixture/001_xn.nc, same clamping",8.0
+H-Datum-fixture,001,13,BENCH,"2 holes that no machine reaches: angle drill, the fitted part is the jig",8.0
+H-Datum-fixture,001,14,BENCH,"Faces between uprights stay as rolled: x = 45 on B, for Pin pedestal-1; x = 475 on C, for Pin pedestal1; z = 16 on A, for Load cell0, Load cell1, Load cell2. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",42.0
+H-Datum-fixture,001,15,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+H-Datum-fixture,001,16,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+H-Finishing,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+H-Finishing,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+H-Finishing,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+H-Finishing,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",27.1
+H-Finishing,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+H-Finishing,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",11.0
+H-Finishing,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Finishing/001_zp_face.nc, first part",32.0
+H-Finishing,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+H-Finishing,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,32.0
+H-Finishing,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 195 on B; z = 195 on C to size: H-Finishing/001_zn_face.nc. Then the 26 holes and bores of this side: H-Finishing/001_zn.nc, same clamping",12.7
+H-Finishing,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 31 on B to size: H-Finishing/001_xp_face.nc. Then the 6 holes and bores of this side: H-Finishing/001_xp.nc, same clamping",10.5
+H-Finishing,001,12,BENCH,"6 holes that no machine reaches: angle drill, the fitted part is the jig",24.0
+H-Finishing,001,13,BENCH,"Faces between uprights stay as rolled: x = 341 on C, for bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",36.0
+H-Finishing,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+H-Finishing,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+H-Form-press,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+H-Form-press,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",4.0
+H-Form-press,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+H-Form-press,001,4,WELD,"Weld S1 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.6
+H-Form-press,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+H-Form-press,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",10.0
+H-Form-press,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Form-press/001_zp_face.nc, first part",35.5
+H-Form-press,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+H-Form-press,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,35.5
+H-Form-press,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 10 on A; z = 275 on B to size: H-Form-press/001_zn_face.nc. Then the 32 holes and bores of this side: H-Form-press/001_zn.nc, same clamping",32.3
+H-Form-press,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 345 on B to size: H-Form-press/001_xp_face.nc. ",10.0
+H-Form-press,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 410. Then the 2 holes and bores of this side: H-Form-press/001_xn.nc, same clamping",8.0
+H-Form-press,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+H-Form-press,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+H-Mill-drill,002,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+H-Mill-drill,002,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+H-Mill-drill,002,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+H-Mill-drill,002,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",21.2
+H-Mill-drill,002,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+H-Mill-drill,002,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+H-Mill-drill,002,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Mill-drill/002_zp_face.nc, first part",29.0
+H-Mill-drill,002,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+H-Mill-drill,002,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 18 holes of this side: H-Mill-drill/002_zp.nc, same clamping",29.0
+H-Mill-drill,002,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 2 on A to size: H-Mill-drill/002_zn_face.nc. Then the 28 holes and bores of this side: H-Mill-drill/002_zn.nc, same clamping",14.1
+H-Mill-drill,002,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 0 on B to size: H-Mill-drill/002_xp_face.nc. Then the 2 holes and bores of this side: H-Mill-drill/002_xp.nc, same clamping",11.9
+H-Mill-drill,002,12,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+H-Mill-drill,002,13,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+H-Polymer,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+H-Polymer,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+H-Polymer,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+H-Polymer,001,4,WELD,"Weld S1, S2, S3, S4, S5, S6 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",51.1
+H-Polymer,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+H-Polymer,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",16.0
+H-Polymer,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Polymer/001_zp_face.nc, first part",47.4
+H-Polymer,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+H-Polymer,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,47.4
+H-Polymer,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 398 on E; z = 398 on D to size: H-Polymer/001_zn_face.nc. Then the 38 holes and bores of this side: H-Polymer/001_zn.nc, same clamping",13.4
+H-Polymer,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Then the 44 holes and bores of this side: H-Polymer/001_xp.nc, same clamping",8.0
+H-Polymer,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 610. Mill x = 488 on E to size: H-Polymer/001_xn_face.nc. Then the 42 holes and bores of this side: H-Polymer/001_xn.nc, same clamping",14.0
+H-Polymer,001,13,BENCH,"10 holes that no machine reaches: angle drill, the fitted part is the jig",40.0
+H-Polymer,001,14,BENCH,"Faces between uprights stay as rolled: x = 128 on D, for Corner block lid wall-1 1, Corner block lid wall-1 2, Y linear motor-1; x = 134 on B, for header, middle; x = 122 on D, for Corner block wall-1 frame 1, Corner block wall-1 frame 2, bracket; x = 476 on C, for header; x = 482 on E, for Corner block lid wall1 1, Corner block lid wall1 2, Corner block wall1 frame 1; z = 8 on A, for Corner block back frame 1, Corner block back frame 2, Corner block wall-1 frame 1. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",276.0
+H-Polymer,001,15,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+H-Polymer,001,16,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+H-Stock-saw,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+H-Stock-saw,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+H-Stock-saw,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+H-Stock-saw,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",11.6
+H-Stock-saw,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+H-Stock-saw,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+H-Stock-saw,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Stock-saw/001_zp_face.nc, first part",47.5
+H-Stock-saw,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+H-Stock-saw,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,47.5
+H-Stock-saw,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 42 holes and bores of this side: H-Stock-saw/001_zn.nc, same clamping",8.0
+H-Stock-saw,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 645 on C to size: H-Stock-saw/001_xp_face.nc. ",9.5
+H-Stock-saw,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 700. Then the 2 holes and bores of this side: H-Stock-saw/001_xn.nc, same clamping",8.0
+H-Stock-saw,001,13,BENCH,"Faces between uprights stay as rolled: z = 10 on A, for Linear motor guide, Way160, Z screw column. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",18.0
+H-Stock-saw,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+H-Stock-saw,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+H-Turning,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+H-Turning,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",4.0
+H-Turning,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+H-Turning,001,4,WELD,"Weld S1 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",6.5
+H-Turning,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+H-Turning,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",10.0
+H-Turning,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Turning/001_zp_face.nc, first part",19.5
+H-Turning,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+H-Turning,001,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 6 holes of this side: H-Turning/001_zp.nc, same clamping",19.5
+H-Turning,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 365 on B to size: H-Turning/001_zn_face.nc. Then the 48 holes and bores of this side: H-Turning/001_zn.nc, same clamping",10.5
+H-Turning,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side y = 270. Mill y = 252 on B to size: H-Turning/001_yn_face.nc. Then the 10 holes and bores of this side: H-Turning/001_yn.nc, same clamping",17.2
+H-Turning,001,12,BENCH,"Faces between uprights stay as rolled: z = 15 on A, for Corner block Door Bed 1, Corner block Door Bed 2, Corner block Shield -169 Bed 1. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",78.0
+H-Turning,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+H-Turning,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+L-Dispatch-station,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+L-Dispatch-station,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+L-Dispatch-station,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+L-Dispatch-station,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.6
+L-Dispatch-station,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+L-Dispatch-station,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+L-Dispatch-station,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: L-Dispatch-station/001_zp_face.nc, first part",15.8
+L-Dispatch-station,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+L-Dispatch-station,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,15.8
+L-Dispatch-station,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 246 on C; z = 246 on D; z = 246 on E; z = 246 on B to size: L-Dispatch-station/001_zn_face.nc. Then the 27 holes and bores of this side: L-Dispatch-station/001_zn.nc, same clamping",10.0
+L-Dispatch-station,001,11,BENCH,"2 holes that no machine reaches: angle drill, the fitted part is the jig",8.0
+L-Dispatch-station,001,12,BENCH,"Faces between uprights stay as rolled: z = 8 on A, for Journal controller. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",6.0
+L-Dispatch-station,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+L-Dispatch-station,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+L-Issue-rack,020,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+L-Issue-rack,020,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",4.0
+L-Issue-rack,020,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+L-Issue-rack,020,4,WELD,"Weld S1 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",5.8
+L-Issue-rack,020,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+L-Issue-rack,020,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",8.0
+L-Issue-rack,020,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: L-Issue-rack/020_zp_face.nc, first part",11.0
+L-Issue-rack,020,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+L-Issue-rack,020,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 3 holes of this side: L-Issue-rack/020_zp.nc, same clamping",11.0
+L-Issue-rack,020,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 6 holes and bores of this side: L-Issue-rack/020_zn.nc, same clamping",8.0
+L-Issue-rack,020,11,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+L-Issue-rack,020,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+L-Lot-gate,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+L-Lot-gate,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+L-Lot-gate,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+L-Lot-gate,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.8
+L-Lot-gate,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+L-Lot-gate,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+L-Lot-gate,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: L-Lot-gate/001_zp_face.nc, first part",18.6
+L-Lot-gate,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+L-Lot-gate,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,18.6
+L-Lot-gate,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 248 on C; z = 248 on D; z = 248 on E; z = 248 on B to size: L-Lot-gate/001_zn_face.nc. Then the 37 holes and bores of this side: L-Lot-gate/001_zn.nc, same clamping",10.0
+L-Lot-gate,001,11,BENCH,"Faces between uprights stay as rolled: z = 8 on A, for Receipt controller. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",6.0
+L-Lot-gate,001,12,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+L-Lot-gate,001,13,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+L-Recovery-bench,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+L-Recovery-bench,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+L-Recovery-bench,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+L-Recovery-bench,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",7.8
+L-Recovery-bench,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+L-Recovery-bench,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",10.0
+L-Recovery-bench,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: L-Recovery-bench/001_zp_face.nc, first part",53.4
+L-Recovery-bench,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+L-Recovery-bench,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,53.4
+L-Recovery-bench,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 8 on A; z = 377 on C; z = 377 on B to size: L-Recovery-bench/001_zn_face.nc. Then the 53 holes and bores of this side: L-Recovery-bench/001_zn.nc, same clamping",28.8
+L-Recovery-bench,001,11,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+L-Recovery-bench,001,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N03,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N03,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+N03,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+N03,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",10.7
+N03,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N03,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",16.0
+N03,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N03/001_zp_face.nc, first part",37.8
+N03,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N03,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,37.8
+N03,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 10 on A; z = 312 on C; z = 312 on B; z = 312 on E; z = 312 on D to size: N03/001_zn_face.nc. Then the 28 holes and bores of this side: N03/001_zn.nc, same clamping",21.2
+N03,001,11,BENCH,"12 holes that no machine reaches: angle drill, the fitted part is the jig",48.0
+N03,001,12,BENCH,"Faces between uprights stay as rolled: x = 60 on B, for bracket; x = 60 on C, for bracket; x = 390 on D, for bracket; x = 390 on E, for bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",72.0
+N03,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N03,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N06,004,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N06,004,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+N06,004,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+N06,004,4,WELD,"Weld S1, S2, S3, S4, S5, S6, S7, S8 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",23.1
+N06,004,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N06,004,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",7.0
+N06,004,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N06/004_zp_face.nc, first part",9.4
+N06,004,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N06,004,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,9.4
+N06,004,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 4 holes and bores of this side: N06/004_zn.nc, same clamping",8.0
+N06,004,11,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N06,004,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N06,005,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N06,005,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+N06,005,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+N06,005,4,WELD,"Weld S1, S2, S3, S4, S5, S6, S7, S8 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",23.1
+N06,005,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N06,005,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",7.0
+N06,005,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N06/005_zp_face.nc, first part",9.4
+N06,005,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N06,005,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,9.4
+N06,005,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 4 holes and bores of this side: N06/005_zn.nc, same clamping",8.0
+N06,005,11,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N06,005,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N09,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N09,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+N09,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+N09,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",5.1
+N09,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N09,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+N09,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N09/001_zp_face.nc, first part",50.3
+N09,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N09,001,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 2 holes of this side: N09/001_zp.nc, same clamping",50.3
+N09,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 339 on B to size: N09/001_zn_face.nc. Then the 65 holes and bores of this side: N09/001_zn.nc, same clamping",9.2
+N09,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 640. Mill x = 166 on B to size: N09/001_xn_face.nc. ",10.1
+N09,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side y = 0. Mill y = 170 on B to size: N09/001_yp_face.nc. Then the 4 holes and bores of this side: N09/001_yp.nc, same clamping",10.4
+N09,001,13,MILL,"Stand it on the datum or on a milled face, tool from the side y = 600. Mill y = 195 on B to size: N09/001_yn_face.nc. Then the 2 holes and bores of this side: N09/001_yn.nc, same clamping",10.0
+N09,001,14,BENCH,"Faces between uprights stay as rolled: z = 8 on A, for Floor pedestal, Jamb supportL, Jamb supportR. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",66.0
+N09,001,15,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N09,001,16,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N09,010,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N09,010,2,BENCH,Grind the seam places bright. Mark the letters,6.0
+N09,010,3,WELD,Clamp piece C flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+N09,010,4,WELD,"Weld S1, S2 in this order, TIG, filler G3Si1. In each seam first two opposite sides, then the other two. Let it cool to hand warm between seams",4.3
+N09,010,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N09,010,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+N09,010,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N09/010_zp_face.nc, first part",13.6
+N09,010,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N09,010,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,13.6
+N09,010,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 12 on A; z = 12 on B to size: N09/010_zn_face.nc. Then the 8 holes and bores of this side: N09/010_zn.nc, same clamping",14.9
+N09,010,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 14 on A to size: N09/010_xp_face.nc. Then the 2 holes and bores of this side: N09/010_xp.nc, same clamping",9.8
+N09,010,12,FINISH,"Break the edges, blow out the threads, wash. zinc phosphate and oil",5
+N09,010,13,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N10,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N10,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+N10,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+N10,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",17.4
+N10,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N10,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",10.0
+N10,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N10/001_zp_face.nc, first part",29.3
+N10,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N10,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,29.3
+N10,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 10 on A to size: N10/001_zn_face.nc. Then the 16 holes and bores of this side: N10/001_zn.nc, same clamping",10.8
+N10,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side y = 0. Mill y = 497 on C; y = 497 on B to size: N10/001_yp_face.nc. Then the 4 holes and bores of this side: N10/001_yp.nc, same clamping",16.0
+N10,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side y = 550. Then the 15 holes and bores of this side: N10/001_yn.nc, same clamping",8.0
+N10,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N10,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N11,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N11,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+N11,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+N11,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",10.2
+N11,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N11,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",11.0
+N11,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N11/001_zp_face.nc, first part",25.5
+N11,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N11,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,25.5
+N11,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 290 on C; z = 290 on B to size: N11/001_zn_face.nc. Then the 26 holes and bores of this side: N11/001_zn.nc, same clamping",12.2
+N11,001,11,BENCH,"2 holes that no machine reaches: angle drill, the fitted part is the jig",8.0
+N11,001,12,BENCH,"Faces between uprights stay as rolled: x = 75 on B, for bracket; z = 12 on A, for datum, edge guide-1, edge guide1. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",66.0
+N11,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N11,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N15,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N15,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+N15,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+N15,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",8.4
+N15,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N15,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",12.0
+N15,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N15/001_zp_face.nc, first part",33.8
+N15,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N15,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,33.8
+N15,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 10 on A; z = 375 on E; z = 375 on C; z = 375 on D; z = 375 on B to size: N15/001_zn_face.nc. Then the 28 holes and bores of this side: N15/001_zn.nc, same clamping",24.9
+N15,001,11,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N15,001,12,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N16,027,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N16,027,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",18.0
+N16,027,3,WELD,Clamp piece C flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,30.0
+N16,027,4,WELD,"Weld S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",67.1
+N16,027,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N16,027,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",10.0
+N16,027,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N16/027_zp_face.nc, first part",46.2
+N16,027,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N16,027,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 20 holes of this side: N16/027_zp.nc, same clamping",46.2
+N16,027,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 350 on B; z = 350 on A to size: N16/027_zn_face.nc. Then the 48 holes and bores of this side: N16/027_zn.nc, same clamping",10.9
+N16,027,11,BENCH,"Faces between uprights stay as rolled: z = 7 on C, for X drive L, X drive R, bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",84.0
+N16,027,12,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N16,027,13,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N19,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N19,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+N19,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+N19,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",6.8
+N19,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N19,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",10.0
+N19,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N19/001_zp_face.nc, first part",10.6
+N19,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N19,001,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 10 holes of this side: N19/001_zp.nc, same clamping",10.6
+N19,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 342 on B; z = 342 on C to size: N19/001_zn_face.nc. Then the 4 holes and bores of this side: N19/001_zn.nc, same clamping",10.8
+N19,001,11,BENCH,"2 holes that no machine reaches: angle drill, the fitted part is the jig",8.0
+N19,001,12,BENCH,"Faces between uprights stay as rolled: y = 45 on B, for bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",12.0
+N19,001,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N19,001,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N19,002,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N19,002,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+N19,002,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+N19,002,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",6.8
+N19,002,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N19,002,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",10.0
+N19,002,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N19/002_zp_face.nc, first part",10.6
+N19,002,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N19,002,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 10 holes of this side: N19/002_zp.nc, same clamping",10.6
+N19,002,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 342 on B; z = 342 on C to size: N19/002_zn_face.nc. Then the 2 holes and bores of this side: N19/002_zn.nc, same clamping",10.8
+N19,002,11,BENCH,"2 holes that no machine reaches: angle drill, the fitted part is the jig",8.0
+N19,002,12,BENCH,"Faces between uprights stay as rolled: y = 45 on B, for bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",12.0
+N19,002,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N19,002,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+N20,003,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+N20,003,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",4.0
+N20,003,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+N20,003,4,WELD,"Weld S1 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",4.1
+N20,003,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+N20,003,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
+N20,003,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: N20/003_zp_face.nc, first part",8.8
+N20,003,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+N20,003,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 2 holes of this side: N20/003_zp.nc, same clamping",8.8
+N20,003,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 12 on A to size: N20/003_zn_face.nc. Then the 2 holes and bores of this side: N20/003_zn.nc, same clamping",9.5
+N20,003,11,MILL,"Stand it on the datum or on a milled face, tool from the side y = 0. Mill y = 49 on B to size: N20/003_yp_face.nc. ",13.5
+N20,003,12,MILL,"Stand it on the datum or on a milled face, tool from the side y = 52. Then the 2 holes and bores of this side: N20/003_yn.nc, same clamping",8.0
+N20,003,13,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+N20,003,14,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+S-Dry-exchange,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+S-Dry-exchange,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",14.0
+S-Dry-exchange,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,24.0
+S-Dry-exchange,001,4,WELD,"Weld S1, S2, S3, S4, S5, S6 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",33.6
+S-Dry-exchange,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+S-Dry-exchange,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",18.0
+S-Dry-exchange,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: S-Dry-exchange/001_zp_face.nc, first part",36.9
+S-Dry-exchange,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+S-Dry-exchange,001,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 16 holes of this side: S-Dry-exchange/001_zp.nc, same clamping",36.9
+S-Dry-exchange,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 6 on A; z = 112 on C; z = 215 on D; z = 215 on E; z = 240 on F; z = 240 on G to size: S-Dry-exchange/001_zn_face.nc. Then the 26 holes and bores of this side: S-Dry-exchange/001_zn.nc, same clamping",25.6
+S-Dry-exchange,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Then the 2 holes and bores of this side: S-Dry-exchange/001_xp.nc, same clamping",8.0
+S-Dry-exchange,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 440. Mill x = 430 on D; x = 430 on E to size: S-Dry-exchange/001_xn_face.nc. Then the 4 holes and bores of this side: S-Dry-exchange/001_xn.nc, same clamping",10.0
+S-Dry-exchange,001,13,BENCH,"Faces between uprights stay as rolled: x = 32 on F, for entry switch; x = 32 on G, for exit switch; z = 112 on B, for Continuous slip sheet. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",18.0
+S-Dry-exchange,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+S-Dry-exchange,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+S-Reference-witness,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+S-Reference-witness,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
+S-Reference-witness,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
+S-Reference-witness,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",6.8
+S-Reference-witness,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+S-Reference-witness,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",13.0
+S-Reference-witness,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: S-Reference-witness/001_zp_face.nc, first part",23.2
+S-Reference-witness,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+S-Reference-witness,001,9,MILL,"Clamp again lightly. Finish the datum z = 0: flat within 0.05. Then the 14 holes of this side: S-Reference-witness/001_zp.nc, same clamping",23.2
+S-Reference-witness,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 250 on C; z = 250 on B to size: S-Reference-witness/001_zn_face.nc. Then the 36 holes and bores of this side: S-Reference-witness/001_zn.nc, same clamping",10.3
+S-Reference-witness,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 215 on B to size: S-Reference-witness/001_xp_face.nc. Then the 6 holes and bores of this side: S-Reference-witness/001_xp.nc, same clamping",10.5
+S-Reference-witness,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 480. Mill x = 265 on C to size: S-Reference-witness/001_xn_face.nc. ",9.8
+S-Reference-witness,001,13,MILL,"Stand it on the datum or on a milled face, tool from the side y = 260. Then the 2 holes and bores of this side: S-Reference-witness/001_yn.nc, same clamping",8.0
+S-Reference-witness,001,14,BENCH,"2 holes that no machine reaches: angle drill, the fitted part is the jig",8.0
+S-Reference-witness,001,15,BENCH,"Faces between uprights stay as rolled: y = 225 on C, for Vibration pickup; z = 12 on A, for Corner block Screen-130 Bed 1, Corner block Screen-130 Bed 2, Corner block Screen126 Bed 1. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",132.0
+S-Reference-witness,001,16,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+S-Reference-witness,001,17,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
+S-Service-cassette,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
+S-Service-cassette,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",10.0
+S-Service-cassette,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,18.0
+S-Service-cassette,001,4,WELD,"Weld S1, S2, S3, S4 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",9.7
+S-Service-cassette,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
+S-Service-cassette,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",14.0
+S-Service-cassette,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: S-Service-cassette/001_zp_face.nc, first part",36.6
+S-Service-cassette,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
+S-Service-cassette,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,36.6
+S-Service-cassette,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Mill z = 8 on A; z = 300 on C; z = 300 on B; z = 300 on E; z = 300 on D to size: S-Service-cassette/001_zn_face.nc. Then the 22 holes and bores of this side: S-Service-cassette/001_zn.nc, same clamping",19.6
+S-Service-cassette,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 420. Mill x = 390 on D to size: S-Service-cassette/001_xn_face.nc. Then the 3 holes and bores of this side: S-Service-cassette/001_xn.nc, same clamping",9.7
+S-Service-cassette,001,12,BENCH,"4 holes that no machine reaches: angle drill, the fitted part is the jig",16.0
+S-Service-cassette,001,13,BENCH,"Faces between uprights stay as rolled: x = 360 on E, for bracket. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",24.0
+S-Service-cassette,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
+S-Service-cassette,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5

@@ -1,0 +1,17 @@
+sequence,step,axis,start,target,seconds
+nominal,4,C-Offline-controls/Z2,0.0,100.0,1.075
+nominal,5,C-Offline-controls/Y1,0.0,-320.0,3.0
+nominal,6,C-Offline-controls/Z2,100.0,0.0,1.075
+nominal,7,C-Offline-controls/Z2,0.0,100.0,1.075
+nominal,8,C-Offline-controls/Y1,-320.0,0.0,3.0
+nominal (way back),9,C-Offline-controls/Z2,100.0,0.0,1.075
+power,3,C-Offline-controls/Z2,0.0,100.0,1.075
+power (way back),4,C-Offline-controls/Z2,100.0,0.0,1.075
+seat,3,C-Offline-controls/Z2,0.0,100.0,1.075
+seat,4,C-Offline-controls/Y1,0.0,-320.0,3.0
+seat,5,C-Offline-controls/Z2,100.0,0.0,1.075
+seat (way back),6,C-Offline-controls/Z2,0.0,100.0,1.075
+seat (way back),7,C-Offline-controls/Y1,-320.0,0.0,3.0
+seat (way back),8,C-Offline-controls/Z2,100.0,0.0,1.075
+timeout,3,C-Offline-controls/Z2,0.0,100.0,1.075
+timeout (way back),4,C-Offline-controls/Z2,100.0,0.0,1.075

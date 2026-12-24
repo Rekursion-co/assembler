@@ -1,0 +1,148 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,L-Dispatch-station-E001,1,Base,960.0,2238.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Dispatch-station-E001,1,Base,960.0,2300.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Dispatch-station-E001,1,Base,960.0,2362.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Dispatch-station-E001,1,Base,1040.0,2238.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Dispatch-station-E001,1,Base,1040.0,2300.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Dispatch-station-E001,1,Base,1040.0,2362.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,L-Dispatch-station-B001-1,1,Base,913.0,2183.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,913.0,2265.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,913.0,2347.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,913.0,2429.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,913.0,2511.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1000.0,2183.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1000.0,2265.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1000.0,2347.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1000.0,2429.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1000.0,2511.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1087.0,2183.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1087.0,2265.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1087.0,2347.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1087.0,2429.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+001,L-Dispatch-station-B001-1,1,Base,1087.0,2511.5,468.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+003,L-Dispatch-station-E008,17,Raised insert,1065.0,1970.95,576.0,z,1,2.9,6.0,clearance,2.5,countersunk,5.0,1.55,0
+003,L-Dispatch-station-E008,17,Raised insert,1065.0,2043.5,576.0,z,1,2.9,6.0,clearance,2.5,countersunk,5.0,1.55,0
+003,L-Dispatch-station-E008,17,Raised insert,1065.0,2116.05,576.0,z,1,2.9,6.0,clearance,2.5,countersunk,5.0,1.55,0
+003,L-Dispatch-station-E007,17,Raised insert,935.0,1970.95,576.0,z,1,2.9,6.0,clearance,2.5,countersunk,5.0,1.55,0
+003,L-Dispatch-station-E007,17,Raised insert,935.0,2043.5,576.0,z,1,2.9,6.0,clearance,2.5,countersunk,5.0,1.55,0
+003,L-Dispatch-station-E007,17,Raised insert,935.0,2116.05,576.0,z,1,2.9,6.0,clearance,2.5,countersunk,5.0,1.55,0
+004,L-Dispatch-station-E007,18,Web -72,935.0,1970.95,582.0,z,1,2.05,7.25,tapped,2.5,,0,0,6.0
+004,L-Dispatch-station-E007,18,Web -72,935.0,2043.5,582.0,z,1,2.05,7.25,tapped,2.5,,0,0,6.0
+004,L-Dispatch-station-E007,18,Web -72,935.0,2116.05,582.0,z,1,2.05,7.25,tapped,2.5,,0,0,6.0
+004,L-Dispatch-station-E008,20,Web 58,1065.0,1970.95,582.0,z,1,2.05,7.25,tapped,2.5,,0,0,6.0
+004,L-Dispatch-station-E008,20,Web 58,1065.0,2043.5,582.0,z,1,2.05,7.25,tapped,2.5,,0,0,6.0
+004,L-Dispatch-station-E008,20,Web 58,1065.0,2116.05,582.0,z,1,2.05,7.25,tapped,2.5,,0,0,6.0
+004,L-Dispatch-station-E011,22,Shelf,940.75,1981.25,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,940.75,2043.5,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,940.75,2105.75,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,1000.0,1981.25,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,1000.0,2043.5,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,1000.0,2105.75,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,1059.25,1981.25,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,1059.25,2043.5,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+004,L-Dispatch-station-E011,22,Shelf,1059.25,2105.75,670.0,z,-1,2.5,8.0,tapped,3,,0,0,7.0
+005,L-Dispatch-station-E011,25,Serial unit,940.75,1981.25,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,940.75,2043.5,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,940.75,2105.75,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,1000.0,1981.25,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,1000.0,2043.5,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,1000.0,2105.75,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,1059.25,1981.25,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,1059.25,2043.5,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+005,L-Dispatch-station-E011,25,Serial unit,1059.25,2105.75,686.0,z,-1,3.4,16.0,clearance,3,counterbore,6.5,7.0,0
+004,L-Dispatch-station-L19-23,19,Side -72,928.0,1972.5,673.75,x,1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+004,L-Dispatch-station-L19-23,19,Side -72,928.0,1972.5,686.25,x,1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+004,L-Dispatch-station-L19-24,19,Side -72,928.0,2114.5,673.75,x,1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+004,L-Dispatch-station-L19-24,19,Side -72,928.0,2114.5,686.25,x,1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+004,L-Dispatch-station-L21-23,21,Side 58,1072.0,1972.5,673.75,x,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+004,L-Dispatch-station-L21-23,21,Side 58,1072.0,1972.5,686.25,x,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+004,L-Dispatch-station-L21-24,21,Side 58,1072.0,2114.5,673.75,x,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+004,L-Dispatch-station-L21-24,21,Side 58,1072.0,2114.5,686.25,x,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+006,L-Dispatch-station-L21-23,23,Stop -510,1064.0,1972.5,673.75,x,-1,2.5,8.8,tapped,3,,0,0,7.3
+006,L-Dispatch-station-L21-23,23,Stop -510,1064.0,1972.5,686.25,x,-1,2.5,8.8,tapped,3,,0,0,7.3
+006,L-Dispatch-station-L19-23,23,Stop -510,936.0,1972.5,673.75,x,1,2.5,8.8,tapped,3,,0,0,7.3
+006,L-Dispatch-station-L19-23,23,Stop -510,936.0,1972.5,686.25,x,1,2.5,8.8,tapped,3,,0,0,7.3
+007,L-Dispatch-station-L19-24,24,Stop -368,936.0,2114.5,673.75,x,1,2.5,8.8,tapped,3,,0,0,7.3
+007,L-Dispatch-station-L19-24,24,Stop -368,936.0,2114.5,686.25,x,1,2.5,8.8,tapped,3,,0,0,7.3
+007,L-Dispatch-station-L21-24,24,Stop -368,1064.0,2114.5,673.75,x,-1,2.5,8.8,tapped,3,,0,0,7.3
+007,L-Dispatch-station-L21-24,24,Stop -368,1064.0,2114.5,686.25,x,-1,2.5,8.8,tapped,3,,0,0,7.3
+001,L-Dispatch-station-E005,2,Post -80 -295,930.0,2188.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Dispatch-station-E005,2,Post -80 -295,930.0,2206.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Dispatch-station-E003,3,Post -80 -14,930.0,2469.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Dispatch-station-E003,3,Post -80 -14,930.0,2487.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Dispatch-station-E021,5,Post 60 -295,1070.0,2188.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Dispatch-station-E021,5,Post 60 -295,1070.0,2206.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Dispatch-station-E020,6,Post 60 -14,1070.0,2469.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,L-Dispatch-station-E020,6,Post 60 -14,1070.0,2487.5,706.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+012,L-Dispatch-station-E022,8,Rail bed,979.0,2188.5,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,979.0,2267.25,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,979.0,2346.0,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,979.0,2424.75,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,979.0,2503.5,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,1021.0,2188.5,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,1021.0,2267.25,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,1021.0,2346.0,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,1021.0,2424.75,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E022,8,Rail bed,1021.0,2503.5,712.0,z,-1,3.3,6.0,tapped,4,,0,0,6.0
+012,L-Dispatch-station-E019,8,Rail bed,1060.0,2263.475,709.0,x,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+012,L-Dispatch-station-E019,8,Rail bed,1060.0,2428.525,709.0,x,-1,2.05,5.75,tapped,2.5,,0,0,4.5
+014,L-Dispatch-station-E003,4,Beam -80,930.0,2469.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+014,L-Dispatch-station-E003,4,Beam -80,930.0,2487.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+014,L-Dispatch-station-E005,4,Beam -80,930.0,2188.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+014,L-Dispatch-station-E005,4,Beam -80,930.0,2206.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+014,L-Dispatch-station-BR001,4,Beam -80,920.0,2199.5,713.5,x,1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+014,L-Dispatch-station-BR002,4,Beam -80,920.0,2230.5,721.5,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+014,L-Dispatch-station-BR003,4,Beam -80,920.0,2230.5,710.5,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+014,L-Dispatch-station-BR004,4,Beam -80,927.9,2510.4,726.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+014,L-Dispatch-station-BR005,4,Beam -80,936.9,2510.4,726.0,z,-1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+015,L-Dispatch-station-E019,7,Beam 60,1080.0,2263.475,709.0,x,-1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+015,L-Dispatch-station-E019,7,Beam 60,1080.0,2428.525,709.0,x,-1,2.9,20.0,clearance,2.5,counterbore,5.0,12.5,0
+015,L-Dispatch-station-E021,7,Beam 60,1070.0,2188.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+015,L-Dispatch-station-E021,7,Beam 60,1070.0,2206.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+015,L-Dispatch-station-E020,7,Beam 60,1070.0,2469.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+015,L-Dispatch-station-E020,7,Beam 60,1070.0,2487.5,726.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+017,L-Dispatch-station-E025,10,Truck,989.0,2401.5,742.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+017,L-Dispatch-station-E025,10,Truck,1019.0,2451.5,742.0,z,-1,3.3,6.3,tapped,4,,0,0,4.3
+017,L-Dispatch-station-E023,10,Truck,981.0,2414.0,742.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+017,L-Dispatch-station-E023,10,Truck,981.0,2439.0,742.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+017,L-Dispatch-station-E023,10,Truck,1019.0,2414.0,742.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+017,L-Dispatch-station-E023,10,Truck,1019.0,2439.0,742.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+020,L-Dispatch-station-BR006,15,Home switch,984.0,2478.5,738.0,y,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+020,L-Dispatch-station-BR007,15,Home switch,995.0,2478.5,740.0,y,-1,3.3,7.9,tapped,4,,0.0,0.0,6.5
+021,L-Dispatch-station-L14-11,11,Arm,1031.75,2211.5,750.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+021,L-Dispatch-station-L14-11,11,Arm,1046.25,2211.5,750.0,z,-1,3.4,8.0,clearance,3,counterbore,6.5,3.3,0
+021,L-Dispatch-station-E026,11,Arm,1033.0,2184.5,750.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+021,L-Dispatch-station-E026,11,Arm,1045.0,2202.5,750.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+021,L-Dispatch-station-E025,11,Arm,989.0,2401.5,750.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+021,L-Dispatch-station-E025,11,Arm,1019.0,2451.5,750.0,z,-1,4.5,8.0,clearance,4,counterbore,8.0,4.3,0
+022,L-Dispatch-station-B001-B002,B001,Sole plate,928.8,1976.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-B002,B001,Sole plate,966.8,2014.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-B003,B001,Sole plate,928.8,2072.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-B003,B001,Sole plate,966.8,2110.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-B004,B001,Sole plate,1033.2,1976.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-B004,B001,Sole plate,1071.2,2014.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-B005,B001,Sole plate,1033.2,2072.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-B005,B001,Sole plate,1071.2,2110.5,460.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+022,L-Dispatch-station-B001-1,B001,Sole plate,913.0,2183.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,913.0,2265.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,913.0,2347.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,913.0,2429.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,913.0,2511.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1000.0,2183.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1000.0,2265.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1000.0,2347.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1000.0,2429.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1000.0,2511.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1087.0,2183.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1087.0,2265.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1087.0,2347.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1087.0,2429.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+022,L-Dispatch-station-B001-1,B001,Sole plate,1087.0,2511.5,460.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+023,L-Dispatch-station-B001-B002,B002,Land 17 Raised insert,928.8,1976.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+023,L-Dispatch-station-B001-B002,B002,Land 17 Raised insert,966.8,2014.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+024,L-Dispatch-station-B001-B003,B003,Land 17 Raised insert,928.8,2072.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+024,L-Dispatch-station-B001-B003,B003,Land 17 Raised insert,966.8,2110.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+025,L-Dispatch-station-B001-B004,B004,Land 17 Raised insert,1033.2,1976.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+025,L-Dispatch-station-B001-B004,B004,Land 17 Raised insert,1071.2,2014.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+026,L-Dispatch-station-B001-B005,B005,Land 17 Raised insert,1033.2,2072.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0
+026,L-Dispatch-station-B001-B005,B005,Land 17 Raised insert,1071.2,2110.5,576.0,z,-1,4.5,116.0,clearance,4,counterbore,8.0,104.0,0

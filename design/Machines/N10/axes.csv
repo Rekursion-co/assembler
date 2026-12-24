@@ -1,0 +1,8 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+N10,N10/X1,x,jaw-1,micro,force gripper,1,7.0,mm,0.15,30,calculated 20 N: 1 kg nest at friction 0.5,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,
+N10,N10/X2,x,z-1,passive,,0,1.0,mm,0.41,0,,,,,,,,,,,,,,,,side float of the latching magnets
+N10,N10/Y3,y,z-1,servo,"servo rail-1, servo rail1",2,435.0,mm,2.12,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.037,0.044,5.7,5.8,1.1,0.5,0.16,0.2,21.7,none,ganged pair
+N10,N10/Y4,y,jaw-1,servo,servo rail0,1,435.0,mm,1.7,0,,CS-42,ball screw 10 mm lead,4-axis EtherCAT step drive,2184,0.038,0.045,5.6,5.7,1.1,0.7,0.16,0.2,21.9,none,
+N10,N10/Z5,z,jaw-1,servo,nest lift,1,84.0,mm,1.26,0,,CS-42,rack module 1 with 20 tooth pinion and 5:1 gearbox,4-axis EtherCAT step drive,764,0.076,0.081,4.6,5.2,3.1,0.2,0.32,0.3,18.6,brake,
+N10,N10/Z6,z,z-1,servo,"guided lift-1, guided lift1",2,64.0,mm,1.24,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,1675,0.025,0.03,10.5,10.4,1.4,0.1,0.1,0.1,16.4,brake,ganged pair
+N10,N10/Z7,z,ram,micro,braked shoe cylinder,2,27.0,mm,1.04,60,calculated 60 N: bends the 0.4 mm sheet and peels the part,Actuonix L12-30-210-12-I,built-in screw,24 V output with position feedback,,,,2.0,,,,0.25,,3,self-locking,two actuators side by side under the crown ram

@@ -1,0 +1,1877 @@
+{
+ "key": "N03",
+ "parts": [
+  [
+   "bed",
+   "box",
+   -225,
+   -300,
+   0,
+   450,
+   600,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "riser",
+   "box",
+   -100,
+   -235,
+   10,
+   200,
+   160,
+   100,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "cassette",
+   "box",
+   -106,
+   -240,
+   110,
+   212,
+   170,
+   6,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "stop-1-1",
+   "box",
+   -99,
+   -216,
+   116,
+   8,
+   12,
+   26,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "stop-11",
+   "box",
+   -99,
+   -106,
+   116,
+   8,
+   12,
+   26,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "end-1",
+   "box",
+   -16,
+   -234,
+   116,
+   32,
+   8,
+   26,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "post-1-245",
+   "box",
+   -205,
+   -265,
+   10,
+   40,
+   40,
+   302,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "post-1-30",
+   "box",
+   -205,
+   -50,
+   10,
+   40,
+   40,
+   302,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "beltGuide-1",
+   "box",
+   -205,
+   -290,
+   312,
+   40,
+   310,
+   32,
+   "bought",
+   "fixed"
+  ],
+  [
+   "shoe-1",
+   "box",
+   -205,
+   -12,
+   344,
+   40,
+   32,
+   12,
+   "steel",
+   "Y"
+  ],
+  [
+   "boom-1",
+   "box",
+   -203,
+   -178,
+   356,
+   36,
+   470,
+   45,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "stop1-1",
+   "box",
+   91,
+   -216,
+   116,
+   8,
+   12,
+   26,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "stop11",
+   "box",
+   91,
+   -106,
+   116,
+   8,
+   12,
+   26,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "end1",
+   "box",
+   -16,
+   -84,
+   116,
+   32,
+   8,
+   26,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "post1-245",
+   "box",
+   165,
+   -265,
+   10,
+   40,
+   40,
+   302,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "post1-30",
+   "box",
+   165,
+   -50,
+   10,
+   40,
+   40,
+   302,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "beltGuide1",
+   "box",
+   165,
+   -290,
+   312,
+   40,
+   310,
+   32,
+   "bought",
+   "fixed"
+  ],
+  [
+   "shoe1",
+   "box",
+   165,
+   -12,
+   344,
+   40,
+   32,
+   12,
+   "steel",
+   "Y"
+  ],
+  [
+   "boom1",
+   "box",
+   167,
+   -178,
+   356,
+   36,
+   470,
+   45,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "bridge",
+   "box",
+   -167,
+   -155,
+   356,
+   334,
+   38,
+   45,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "brakedZ",
+   "box",
+   -24,
+   -155,
+   287,
+   48,
+   42,
+   69,
+   "bought",
+   "Y"
+  ],
+  [
+   "firstSlide",
+   "box",
+   -18,
+   -183,
+   289,
+   36,
+   28,
+   118,
+   "steel",
+   "half"
+  ],
+  [
+   "secondSlide",
+   "box",
+   -14,
+   -205,
+   286,
+   28,
+   22,
+   117,
+   "steel",
+   "lift"
+  ],
+  [
+   "loadCell",
+   "box",
+   -14,
+   -205,
+   278,
+   28,
+   36,
+   8,
+   "bought",
+   "lift"
+  ],
+  [
+   "platen",
+   "box",
+   -70,
+   -212,
+   270,
+   140,
+   114,
+   8,
+   "aluminium",
+   "lift"
+  ],
+  [
+   "cup-1-1",
+   "z",
+   -65,
+   -207,
+   256,
+   20,
+   20,
+   9,
+   "rubber",
+   "cups"
+  ],
+  [
+   "cup-11",
+   "z",
+   -65,
+   -123,
+   256,
+   20,
+   20,
+   9,
+   "rubber",
+   "cups"
+  ],
+  [
+   "cup1-1",
+   "z",
+   45,
+   -207,
+   256,
+   20,
+   20,
+   9,
+   "rubber",
+   "cups"
+  ],
+  [
+   "cup11",
+   "z",
+   45,
+   -123,
+   256,
+   20,
+   20,
+   9,
+   "rubber",
+   "cups"
+  ],
+  [
+   "stackProbe",
+   "box",
+   72,
+   -164,
+   348,
+   18,
+   18,
+   8,
+   "glass",
+   "Y"
+  ],
+  [
+   "airKnife",
+   "box",
+   -72,
+   -231,
+   116,
+   44,
+   5,
+   25,
+   "bought",
+   "fixed"
+  ],
+  [
+   "remaining19",
+   "box",
+   -90,
+   -225,
+   116,
+   180,
+   140,
+   19,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "sheet",
+   "box",
+   -90,
+   -225,
+   135,
+   180,
+   140,
+   1,
+   "aluminium",
+   "pick"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Probe 136 mm, seal both pairs",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Compliant peel and air pulse",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      255
+     ],
+     "pick": [
+      0,
+      0,
+      0,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      135
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Level, settle and weigh",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -42.5
+     ],
+     "lift": [
+      0,
+      0,
+      -85
+     ],
+     "cups": [
+      0,
+      0,
+      -85
+     ],
+     "pick": [
+      0,
+      0,
+      35
+     ]
+    },
+    "state": "RUN",
+    "grams": 68.04,
+    "margin_N": 10.192021887564277
+   },
+   {
+    "event": "Lift clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Monitor encoder, brake and vacuum reserve",
+    "move": {
+     "Y": [
+      0,
+      -140,
+      0
+     ],
+     "half": [
+      0,
+      -140,
+      0.0
+     ],
+     "lift": [
+      0,
+      -140,
+      0
+     ],
+     "cups": [
+      0,
+      -140,
+      0
+     ],
+     "pick": [
+      0,
+      -140,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Centre on dock",
+    "move": {
+     "Y": [
+      0,
+      -280,
+      0
+     ],
+     "half": [
+      0,
+      -280,
+      0.0
+     ],
+     "lift": [
+      0,
+      -280,
+      0
+     ],
+     "cups": [
+      0,
+      -280,
+      0
+     ],
+     "pick": [
+      0,
+      -280,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Lower and vent",
+    "move": {
+     "Y": [
+      0,
+      -280,
+      0
+     ],
+     "half": [
+      0,
+      -280,
+      -66.5
+     ],
+     "lift": [
+      0,
+      -280,
+      -133
+     ],
+     "cups": [
+      0,
+      -280,
+      -133
+     ],
+     "pick": [
+      0,
+      -280,
+      -13
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Check output gain within 3 g",
+    "move": {
+     "Y": [
+      0,
+      -280,
+      0
+     ],
+     "half": [
+      0,
+      -280,
+      0.0
+     ],
+     "lift": [
+      0,
+      -280,
+      0
+     ],
+     "cups": [
+      0,
+      -280,
+      0
+     ],
+     "pick": [
+      0,
+      -280,
+      -13
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Journal and release",
+    "move": {
+     "pick": [
+      0,
+      -280,
+      -13
+     ]
+    },
+    "state": "PASS"
+   }
+  ],
+  "parent": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "supply": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "blocked": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Probe 136 mm, seal both pairs",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "double": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Probe 136 mm, seal both pairs",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Compliant peel and air pulse",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      255
+     ],
+     "pick": [
+      0,
+      0,
+      0,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      135
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Level, settle and weigh",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -42.5
+     ],
+     "lift": [
+      0,
+      0,
+      -85
+     ],
+     "cups": [
+      0,
+      0,
+      -85
+     ],
+     "pick": [
+      0,
+      0,
+      35
+     ]
+    },
+    "state": "RUN",
+    "grams": 136.08,
+    "margin_N": 9.388469487564276
+   },
+   {
+    "event": "Reseat, vent, quarantine on repeat",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Probe 136 mm, seal both pairs",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Compliant peel and air pulse",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      255
+     ],
+     "pick": [
+      0,
+      0,
+      0,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      135
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Level, settle and weigh",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -42.5
+     ],
+     "lift": [
+      0,
+      0,
+      -85
+     ],
+     "cups": [
+      0,
+      0,
+      -85
+     ],
+     "pick": [
+      0,
+      0,
+      35
+     ]
+    },
+    "state": "RUN",
+    "grams": 136.08,
+    "margin_N": 9.388469487564276
+   },
+   {
+    "event": "Reseat, vent, quarantine on repeat",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "stall": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Probe 136 mm, seal both pairs",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Compliant peel and air pulse",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      255
+     ],
+     "pick": [
+      0,
+      0,
+      0,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      135
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Level, settle and weigh",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -42.5
+     ],
+     "lift": [
+      0,
+      0,
+      -85
+     ],
+     "cups": [
+      0,
+      0,
+      -85
+     ],
+     "pick": [
+      0,
+      0,
+      35
+     ]
+    },
+    "state": "RUN",
+    "grams": 68.04,
+    "margin_N": 10.192021887564277
+   },
+   {
+    "event": "Lift clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Monitor encoder, brake and vacuum reserve",
+    "move": {
+     "Y": [
+      0,
+      -140,
+      0
+     ],
+     "half": [
+      0,
+      -140,
+      0.0
+     ],
+     "lift": [
+      0,
+      -140,
+      0
+     ],
+     "cups": [
+      0,
+      -140,
+      0
+     ],
+     "pick": [
+      0,
+      -140,
+      120
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "blackout": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Probe 136 mm, seal both pairs",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Compliant peel and air pulse",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      255
+     ],
+     "pick": [
+      0,
+      0,
+      0,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      135
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Level, settle and weigh",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -42.5
+     ],
+     "lift": [
+      0,
+      0,
+      -85
+     ],
+     "cups": [
+      0,
+      0,
+      -85
+     ],
+     "pick": [
+      0,
+      0,
+      35
+     ]
+    },
+    "state": "RUN",
+    "grams": 68.04,
+    "margin_N": 10.192021887564277
+   },
+   {
+    "event": "Lift clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Monitor encoder, brake and vacuum reserve",
+    "move": {
+     "Y": [
+      0,
+      -140,
+      0
+     ],
+     "half": [
+      0,
+      -140,
+      0.0
+     ],
+     "lift": [
+      0,
+      -140,
+      0
+     ],
+     "cups": [
+      0,
+      -140,
+      0
+     ],
+     "pick": [
+      0,
+      -140,
+      120
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "mass": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Probe 136 mm, seal both pairs",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Compliant peel and air pulse",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -60.0
+     ],
+     "lift": [
+      0,
+      0,
+      -120
+     ],
+     "cups": [
+      0,
+      0,
+      -120,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      255
+     ],
+     "pick": [
+      0,
+      0,
+      0,
+      "x",
+      -1.6372450777777656,
+      0,
+      -85,
+      135
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Level, settle and weigh",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      -42.5
+     ],
+     "lift": [
+      0,
+      0,
+      -85
+     ],
+     "cups": [
+      0,
+      0,
+      -85
+     ],
+     "pick": [
+      0,
+      0,
+      35
+     ]
+    },
+    "state": "RUN",
+    "grams": 68.04,
+    "margin_N": 10.192021887564277
+   },
+   {
+    "event": "Lift clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Monitor encoder, brake and vacuum reserve",
+    "move": {
+     "Y": [
+      0,
+      -140,
+      0
+     ],
+     "half": [
+      0,
+      -140,
+      0.0
+     ],
+     "lift": [
+      0,
+      -140,
+      0
+     ],
+     "cups": [
+      0,
+      -140,
+      0
+     ],
+     "pick": [
+      0,
+      -140,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Centre on dock",
+    "move": {
+     "Y": [
+      0,
+      -280,
+      0
+     ],
+     "half": [
+      0,
+      -280,
+      0.0
+     ],
+     "lift": [
+      0,
+      -280,
+      0
+     ],
+     "cups": [
+      0,
+      -280,
+      0
+     ],
+     "pick": [
+      0,
+      -280,
+      120
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Lower and vent",
+    "move": {
+     "Y": [
+      0,
+      -280,
+      0
+     ],
+     "half": [
+      0,
+      -280,
+      -66.5
+     ],
+     "lift": [
+      0,
+      -280,
+      -133
+     ],
+     "cups": [
+      0,
+      -280,
+      -133
+     ],
+     "pick": [
+      0,
+      -280,
+      -13
+     ]
+    },
+    "state": "RUN"
+   },
+   {
+    "event": "Check output gain within 3 g",
+    "move": {
+     "Y": [
+      0,
+      -280,
+      0
+     ],
+     "half": [
+      0,
+      -280,
+      0.0
+     ],
+     "lift": [
+      0,
+      -280,
+      0
+     ],
+     "cups": [
+      0,
+      -280,
+      0
+     ],
+     "pick": [
+      0,
+      -280,
+      -13
+     ]
+    },
+    "state": "HOLD"
+   }
+  ],
+  "restart": [
+   {
+    "event": "Check N01 clear, output latch and tare, source ID, journal and air",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "half": [
+      0,
+      0,
+      0.0
+     ],
+     "lift": [
+      0,
+      0,
+      0
+     ],
+     "cups": [
+      0,
+      0,
+      0
+     ],
+     "pick": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD"
+   }
+  ]
+ },
+ "poses": [
+  [
+   1545,
+   490,
+   220,
+   180
+  ]
+ ],
+ "extra": []
+}

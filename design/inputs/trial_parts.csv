@@ -1,0 +1,19 @@
+trial,group,match,pieces
+T1,control,42CME06|42CME08-BZ|CL57E-4A|CS-5MB?|CS-3MB?,1
+T2,control,17HS19-2004-ME1K|17HS08-1004-ME1K,1
+T3,control,23HS30-5004-ME1K,1
+T4,control,57 mm 2 Nm( with brake)?,1
+T5,control,A6-EC100L2A1-M17,1
+T6,control,A6-EC400H2[AB]1-M17|A6-\d+MB?,1
+T7,order,Actuonix .*|LAC,2
+T10,order,BPGF-.*|BSHD-.*|.* ball screw to drawing|MGN\d+ rail .*|MGN\d+[HC] carriage|BCUC-.*,1
+T11,order,FX293X-.*|DYHW-.*,2
+T11,control,"4-channel load cell transmitter, RS485",1
+T12,order,HG-C1030-P|HG-C1100-P|ILD1220-.*,1
+T13,order,IMX335-USB|IMX708-M12|M12-LENS|CIL\d+-.*,1
+T14,order,KA800MC|MAG-TAPE,1
+T14,control,"2-channel pulse counter, RS485",1
+T18,central,Safety controller.*|Door switches.*|Emergency stop buttons.*,1
+T18,control,AF09-30-01-11|LC1D25BD,2
+T19,order,JKK.*,1
+T20,order,EG17-.*|EG23-.*|TG40-.*,2

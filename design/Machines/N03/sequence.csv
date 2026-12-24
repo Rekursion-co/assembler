@@ -1,0 +1,28 @@
+step,fit,units,members,route,path,joints,minutes
+0,028 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,001 bed,1,1 7 8 15 16,"[[2, 1, 0]]",-z,N03-B001-1:screw 12xM5x12 5.5 Nm,7.2
+2,002 riser,1,2,"[[2, 1, 0]]",-z,N03-E001:screw 8xM4x20 2.8 Nm,3.8
+3,003 cassette,1,3,"[[2, 1, 0]]",-z,N03-E002:screw 12xM4x16 2.8 Nm,5.2
+4,004 remaining19,1,32,"[[2, 1, 0]]",-z,N03-E003:screw 9xM4x25 2.8 Nm,4.2
+5,006 airKnife,1,31,"[[2, 1, 0]]",-z,N03-E005:screw 2xM2x10 0.35 Nm,2.0
+6,009 end-1,1,6,"[[2, 1, 0]]",-z,N03-E008:screw 2xM3x30 1.2 Nm,1.7
+7,012 end1,1,14,"[[2, 1, 0]]",-z,N03-E011:screw 2xM3x30 1.2 Nm,1.7
+8,008 stop-11,1,5,"[[2, 1, 0]]",-z,N03-E007:screw 1xM3x30 1.2 Nm,1.4
+9,007 stop-1-1,1,4,"[[2, 1, 0]]",-z,N03-E006:screw 1xM3x30 1.2 Nm,1.4
+10,011 stop11,1,13,"[[2, 1, 0]]",-z,N03-E010:screw 1xM3x30 1.2 Nm,1.4
+11,010 stop1-1,1,12,"[[2, 1, 0]]",-z,N03-E009:screw 1xM3x30 1.2 Nm,1.4
+12,019 beltGuide-1,1,9 10,"[[2, 1, 0]]",-z,N03-E014:screw 2xM5x16 5.5 Nm; N03-E015:screw 2xM4x10 2.8 Nm,10.4
+13,024 boom-1,1,11,"[[2, 1, 0]]",-z,N03-E019:screw 4xM5x20 5.5 Nm,5.4
+14,029 bridge body 2,1,20a 20b 20c,"[[2, 1, 0]]",-z,N03-E020:screw 2xM5x25 5.5 Nm,1.7
+15,022 brakedZ,1,21,"[[1, -1, 0]]",+y,N03-E021:screw 2xM4x10 2.8 Nm,1.7
+16,027 firstSlide,1,23 22,"[[2, 1, 0]]",-z,N03-E025:plain slide,3
+17,018 loadCell,1,24,"[[1, -1, 0]]",+y,N03-E027:screw 2xM4x16 2.8 Nm,1.7
+18,017 platen,1,25,"[[1, -1, 0]]",+y,N03-E028:screw 2xM4x8 2.8 Nm,1.7
+19,016 cup11,1,29,"[[1, -1, 0]]",+y,N03-E032:plain slide,3
+20,015 cup1-1,1,28,"[[1, -1, 0]]",+y,N03-E031:plain slide,3
+21,014 cup-11,1,27,"[[1, -1, 0]]",+y,N03-E030:plain slide,3
+22,013 cup-1-1,1,26,"[[1, -1, 0]]",+y,N03-E029:plain slide,3
+23,020 beltGuide1,1,17,"[[1, -1, 0]]",+y,N03-E016:screw 2xM4x10 2.8 Nm; N03-E017:screw 2xM4x10 2.8 Nm,2.4
+24,025 boom1,1,19,"[[2, 1, 0]]",-z,N03-E022:screw 2xM4x20 2.8 Nm,1.7
+25,021 shoe1,1,18,"[[1, -1, 0]]",+y,N03-E023:screw 2xM4x16 2.8 Nm,1.7
+26,023 stackProbe,1,30,"[[1, -1, 0]]",+y,N03-E024:screw 2xM3x10 1.2 Nm,1.7

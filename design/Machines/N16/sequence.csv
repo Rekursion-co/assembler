@@ -1,0 +1,52 @@
+step,fit,units,members,route,path,joints,minutes
+0,035 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,016 Lug R (start a bench sub-assembly),1,19,,place in bench vice or on datum plate,,2
+2,018 Skid R,1,18,"[[2, 1, 0]]",-z,N16-E023:screw 3xM3x12 1.2 Nm,2.0
+3,013 Brace L,1,9,"[[2, 1, 0]]",-z,N16-L9-18:screw 1xM4x16 2.8 Nm,1.4
+4,014 Brace R,1,20,"[[2, 1, 0]]",-z,N16-L20-18:screw 1xM4x16 2.8 Nm,1.4
+5,017 Skid L,1,7,"[[2, 1, 0]]",-z,N16-E020:screw 1xM4x16 2.8 Nm; N16-E019:screw 1xM4x16 2.8 Nm,1.7
+6,015 Lug L,1,8,"[[2, 1, 0]]",-z,N16-E018:screw 3xM3x12 1.2 Nm,2.0
+7,019 Board,1,24,"[[2, 1, 0]]",-z,N16-E021:screw 2xM2.5x6 0.7 Nm; N16-E022:screw 2xM2.5x6 0.7 Nm,3.1
+8,016 Lug R (start a bench sub-assembly),1,19,,place in bench vice or on datum plate,,2
+9,027 Skid body 1,1,3 14 1a 1b 1c A20 A21 A22 A23,"[[2, 1, 0]]",-z,N16-B001-1:screw 16xM5x16 5.5 Nm,8.6
+10,001 X drive L,1,2,"[[2, 1, 0]]",-z,N16-E001:screw 14xM4x10 2.8 Nm,5.9
+11,002 Theta table,1,13 25,"[[2, 1, 0]]",-z,N16-E002:screw 14xM5x12 5.5 Nm,5.9
+12,044 Turn plate,1,A2,"[[2, 1, 0]]",-z,N16-LA2-25:screw 8xM4x8 2.8 Nm,3.8
+13,046 Lift stage R,1,A5,"[[2, 1, 0]]",-z,N16-A5-Turn_plate:screw 2xM4x10 2.8 Nm,1.7
+14,049 Lift plate body 1,1,A3a A3b A3c A3d,"[[2, 1, 0]]",-z,N16-LA5-A3b:screw 2xM4x20 2.8 Nm,1.7
+15,005 Backup jack (start a bench sub-assembly),1,27,,place in bench vice or on datum plate,,2
+16,047 Backup jack well,1,A6,"[[1, -1, 0]]",+y,N16-A6-Backup_jack:screw 2xM4x10 2.8 Nm,1.7
+17,005 Backup jack (sub-assembly of 2),2,27 A6,"[[2, 1, 0]]",-z,N16-A3-Backup_jack:screw 3xM4x10 2.8 Nm,2.0
+18,006 Pin plate,1,28,"[[2, 1, 0]]",-z,N16-E008:screw 9xM4x10 2.8 Nm,4.2
+19,039 Land 18 Skid R,1,B005,"[[2, 1, 0]]",-z,N16-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+20,038 Land 18 Skid R,1,B004,"[[2, 1, 0]]",-z,N16-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+21,037 Land 7 Skid L,1,B003,"[[2, 1, 0]]",-z,N16-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+22,036 Land 7 Skid L,1,B002,"[[2, 1, 0]]",-z,N16-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+23,010 Support R1,1,23,"[[2, 1, 0]]",-z,N16-E012:screw 1xM2.5x12 0.7 Nm,1.5
+24,009 Support R-1,1,22,"[[2, 1, 0]]",-z,N16-E011:screw 1xM2.5x12 0.7 Nm,1.5
+25,008 Support L1,1,12,"[[2, 1, 0]]",-z,N16-E010:screw 1xM2.5x12 0.7 Nm,1.5
+26,007 Support L-1,1,11,"[[2, 1, 0]]",-z,N16-E009:screw 1xM2.5x12 0.7 Nm,1.5
+27,003 Y linear motor L,1,4 5,"[[2, 1, 0]]",-z,N16-A3-Y_linear_motor_L:screw 14xM4x10 2.8 Nm,5.9
+28,004 Y linear motor R,1,15 16,"[[2, 1, 0]]",-z,N16-A3-Y_linear_motor_R:screw 14xM4x10 2.8 Nm,5.9
+29,043 Land 20 Brace R,1,B009,"[[2, 1, 0]]",-z,N16-B001-B009:screw 2xM4x20 2.8 Nm,1.7
+30,042 Land 20 Brace R,1,B008,"[[2, 1, 0]]",-z,N16-B001-B008:screw 2xM4x20 2.8 Nm,1.7
+31,041 Land 9 Brace L,1,B007,"[[2, 1, 0]]",-z,N16-B001-B007:screw 2xM4x20 2.8 Nm,1.7
+32,040 Land 9 Brace L,1,B006,"[[2, 1, 0]]",-z,N16-B001-B006:screw 2xM4x20 2.8 Nm,1.7
+33,011 Fork clamp L,1,6,"[[2, 1, 0]]",-z,N16-E015:screw 2xM4x12 2.8 Nm,1.7
+34,012 Fork clamp R,1,17,"[[2, 1, 0]]",-z,N16-E016:screw 2xM4x12 2.8 Nm,1.7
+35,048 Fork tie,1,A1,"[[2, 1, 0]]",-z,N16-A1-Encoder_shoe_L:screw 2xM4x12 2.8 Nm; N16-A1-Encoder_shoe_R:screw 2xM4x12 2.8 Nm,2.4
+36,045 Lift stage L,1,A4,"[[2, 1, 0]]",-z,N16-A4-Turn_plate:screw 2xM4x10 2.8 Nm; N16-LA4-A3a:screw 2xM4x20 2.8 Nm,2.4
+37,033 Bridge,1,29,"[[2, 1, 0]]",-z,N16-E033:screw 4xM5x25 5.5 Nm; N16-E025:screw 4xM6x25 9.5 Nm,11.8
+38,020 Wipe drive,1,40 39,"[[1, -1, 0]]",+y,N16-E032:screw 10xM4x16 2.8 Nm,4.5
+39,021 Web and residue scanner,1,41,"[[0, 1, 0]]",-x,N16-E039:screw 2xM3x8 1.2 Nm,1.7
+40,030 Print rail,1,32,"[[1, 1, 0]]",-y,N16-E026:screw 8xM4x16 2.8 Nm,3.8
+41,024 Pressure servo,1,33,"[[1, 1, 0]]",-y,N16-ADD-33-32:screw 2xM4x8 2.8 Nm,1.7
+42,023 Enclosed print bar,1,34,"[[1, 1, 0]]",-y,N16-E037:screw 2xM4x8 2.8 Nm,1.7
+43,022 Foil (drawn in Stencils/),1,31,"[[1, 1, 0]]",-y,N16-E036:plain slide,3
+44,026 Scope arm,1,36,"[[1, 1, 0]]",-y,N16-E034:screw 2xM4x10 2.8 Nm,1.7
+45,025 Registration scope,1,35,"[[1, 1, 0]]",-y,N16-E035:bond,5
+46,029 Cassette hanger R,1,21,"[[1, -1, 0]]",+y,N16-E029:screw 2xM4x20 2.8 Nm; N16-E030:bond,5.7
+47,028 Cassette hanger L,1,10,"[[1, 1, 0]]",-y,N16-L10-29:screw 2xM4x20 2.8 Nm; N16-L10-39:screw 2xM4x10 2.8 Nm,2.4
+48,032 SPI camera,1,38,"[[1, -1, 0]]",+y,N16-E028:screw 2xM4x16 2.8 Nm,1.7
+49,031 SPI projector,1,37,"[[1, -1, 0]]",+y,N16-E027:screw 2xM4x16 2.8 Nm,1.7
+50,034 Service block,1,30,"[[2, 1, 0]]",-z,N16-E040:screw 2xM4x20 2.8 Nm,1.7

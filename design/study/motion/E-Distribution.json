@@ -1,0 +1,1909 @@
+{
+ "key": "E-Distribution",
+ "parts": [
+  [
+   "Adapter",
+   "box",
+   -160,
+   -305,
+   0,
+   320,
+   530,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Pier -135",
+   "box",
+   -135,
+   -300,
+   10,
+   30,
+   55,
+   315,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rear pier -135",
+   "box",
+   -135,
+   110,
+   10,
+   30,
+   55,
+   315,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo guide -135",
+   "box",
+   -135,
+   -300,
+   325,
+   30,
+   490,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Truck -135",
+   "box",
+   -135,
+   -98,
+   355,
+   30,
+   90,
+   15,
+   "steel",
+   "reach"
+  ],
+  [
+   "Arm -135",
+   "box",
+   -135,
+   -250,
+   370,
+   30,
+   245,
+   24,
+   "aluminium",
+   "reach"
+  ],
+  [
+   "Pier 105",
+   "box",
+   105,
+   -300,
+   10,
+   30,
+   55,
+   315,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Rear pier 105",
+   "box",
+   105,
+   110,
+   10,
+   30,
+   55,
+   315,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo guide 105",
+   "box",
+   105,
+   -300,
+   325,
+   30,
+   490,
+   30,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Truck 105",
+   "box",
+   105,
+   -98,
+   355,
+   30,
+   90,
+   15,
+   "steel",
+   "reach"
+  ],
+  [
+   "Arm 105",
+   "box",
+   105,
+   -250,
+   370,
+   30,
+   245,
+   24,
+   "aluminium",
+   "reach"
+  ],
+  [
+   "Crossbeam",
+   "box",
+   -135,
+   -250,
+   358,
+   270,
+   50,
+   12,
+   "aluminium",
+   "reach"
+  ],
+  [
+   "Braked guided ram",
+   "box",
+   -32,
+   -245,
+   265,
+   64,
+   40,
+   93,
+   "bought",
+   "reach"
+  ],
+  [
+   "Code reader",
+   "box",
+   55,
+   -240,
+   312,
+   25,
+   30,
+   46,
+   "bought",
+   "reach"
+  ],
+  [
+   "Seat laser",
+   "box",
+   -79,
+   -240,
+   312,
+   25,
+   30,
+   46,
+   "bought",
+   "reach"
+  ],
+  [
+   "Matrix meter",
+   "box",
+   -65,
+   50,
+   10,
+   130,
+   110,
+   70,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Disconnect A",
+   "box",
+   -65,
+   -60,
+   10,
+   50,
+   70,
+   65,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Disconnect B",
+   "box",
+   15,
+   -60,
+   10,
+   50,
+   70,
+   65,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Slide",
+   "box",
+   -15,
+   -236,
+   232,
+   30,
+   22,
+   33,
+   "steel",
+   "press"
+  ],
+  [
+   "Die",
+   "box",
+   -94,
+   -258,
+   220,
+   188,
+   66,
+   12,
+   "acetal",
+   "press"
+  ],
+  [
+   "Panel",
+   "box",
+   -90,
+   -475,
+   116,
+   180,
+   80,
+   7,
+   "pcb",
+   "sample"
+  ],
+  [
+   "Revision tag",
+   "box",
+   54,
+   -447,
+   143,
+   21,
+   24,
+   1,
+   "glass",
+   "sample"
+  ],
+  [
+   "Key block 0",
+   "box",
+   -76,
+   -468,
+   123,
+   32,
+   66,
+   20,
+   "acetal",
+   "sample"
+  ],
+  [
+   "Pad 0",
+   "box",
+   -73,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 0",
+   "z",
+   -70,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 2",
+   "box",
+   -57,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 2",
+   "z",
+   -54,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 1",
+   "box",
+   -73,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 1",
+   "z",
+   -70,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 3",
+   "box",
+   -57,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 3",
+   "z",
+   -54,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Key block 1",
+   "box",
+   -36,
+   -468,
+   123,
+   32,
+   66,
+   20,
+   "acetal",
+   "sample"
+  ],
+  [
+   "Pad 4",
+   "box",
+   -33,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 4",
+   "z",
+   -30,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 6",
+   "box",
+   -17,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 6",
+   "z",
+   -14,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 5",
+   "box",
+   -33,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 5",
+   "z",
+   -30,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 7",
+   "box",
+   -17,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 7",
+   "z",
+   -14,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Key block 2",
+   "box",
+   4,
+   -468,
+   123,
+   32,
+   66,
+   20,
+   "acetal",
+   "sample"
+  ],
+  [
+   "Pad 8",
+   "box",
+   7,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 8",
+   "z",
+   10,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 10",
+   "box",
+   23,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 10",
+   "z",
+   26,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 9",
+   "box",
+   7,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 9",
+   "z",
+   10,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 11",
+   "box",
+   23,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 11",
+   "z",
+   26,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Key block 3",
+   "box",
+   44,
+   -468,
+   123,
+   32,
+   66,
+   20,
+   "acetal",
+   "sample"
+  ],
+  [
+   "Pad 12",
+   "box",
+   47,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 12",
+   "z",
+   50,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 14",
+   "box",
+   63,
+   -463,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 14",
+   "z",
+   66,
+   -250,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 13",
+   "box",
+   47,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 13",
+   "z",
+   50,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ],
+  [
+   "Pad 15",
+   "box",
+   63,
+   -413,
+   143,
+   10,
+   10,
+   2,
+   "copper",
+   "sample"
+  ],
+  [
+   "Spring 15",
+   "z",
+   66,
+   -200,
+   205,
+   4,
+   4,
+   15,
+   "copper",
+   "press"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seats locked and forks clear",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read panel and verify height",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe seat with independent sources disconnected",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "stroke_mm": 60
+   },
+   {
+    "event": "Scan 120 pairs",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "failed": [],
+    "scan_s": 4.8
+   },
+   {
+    "event": "Unload probes",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Park and commit lot once",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    },
+    "commits": 1
+   },
+   {
+    "event": "Dead map accepted for review",
+    "state": "PASS",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer inhibited, retain forks",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "supply": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer inhibited, retain forks",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "obsolete": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seats locked and forks clear",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read panel and verify height",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "07 incompatible with host 08",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   }
+  ],
+  "bridge": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seats locked and forks clear",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read panel and verify height",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe seat with independent sources disconnected",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "stroke_mm": 60
+   },
+   {
+    "event": "Scan 120 pairs",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "failed": [
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      3,
+      7
+     ]
+    ],
+    "scan_s": 4.8
+   },
+   {
+    "event": "Unload probes",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Quarantine at locked dock",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "open": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seats locked and forks clear",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read panel and verify height",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe seat with independent sources disconnected",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "stroke_mm": 60
+   },
+   {
+    "event": "Scan 120 pairs",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "failed": [
+     [
+      0,
+      1
+     ]
+    ],
+    "scan_s": 4.8
+   },
+   {
+    "event": "Unload probes",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Quarantine at locked dock",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "loss": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seats locked and forks clear",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read panel and verify height",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe seat with independent sources disconnected",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "stroke_mm": 60
+   },
+   {
+    "event": "Brake applied, retain tray and reconcile",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    }
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seats locked and forks clear",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read panel and verify height",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe seat with independent sources disconnected",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "stroke_mm": 60
+   },
+   {
+    "event": "Scan 120 pairs",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "failed": [],
+    "scan_s": 4.8
+   },
+   {
+    "event": "Unload probes",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Park and commit lot once",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    },
+    "commits": 1
+   },
+   {
+    "event": "Suppress repeated release",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    },
+    "commits": 1
+   }
+  ],
+  "seat": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer inhibited, retain forks",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "reference": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seats locked and forks clear",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Read panel and verify height",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe seat with independent sources disconnected",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "stroke_mm": 60
+   },
+   {
+    "event": "Scan 120 pairs",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      -60
+     ]
+    },
+    "failed": [],
+    "scan_s": 4.8
+   },
+   {
+    "event": "Unload probes",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      -210,
+      0
+     ],
+     "press": [
+      0,
+      -210,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Quarantine at locked dock",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      0
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "blocked": [
+   {
+    "event": "Reserved N02 carrier over pilots",
+    "state": "RUN",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Transfer inhibited, retain forks",
+    "state": "HOLD",
+    "move": {
+     "sample": [
+      0,
+      0,
+      12
+     ],
+     "reach": [
+      0,
+      0,
+      0
+     ],
+     "press": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   1545,
+   2510,
+   2020,
+   0
+  ]
+ ],
+ "extra": []
+}

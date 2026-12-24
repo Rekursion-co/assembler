@@ -1,0 +1,3160 @@
+{
+ "key": "N13",
+ "parts": [
+  [
+   "Adapter insert",
+   "box",
+   -460,
+   -310,
+   0,
+   920,
+   620,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Cassette",
+   "box",
+   -140,
+   70,
+   10,
+   280,
+   140,
+   6,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Cheek-140",
+   "box",
+   -140,
+   70,
+   16,
+   8,
+   140,
+   50,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Cheek132",
+   "box",
+   132,
+   70,
+   16,
+   8,
+   140,
+   50,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Master",
+   "box",
+   -260,
+   -120,
+   10,
+   520,
+   120,
+   30,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Splice",
+   "box",
+   -30,
+   -111,
+   40,
+   60,
+   80,
+   5,
+   "steel",
+   "fixed"
+  ],
+  [
+   "left web",
+   "box",
+   -130,
+   100,
+   37,
+   260,
+   80,
+   11,
+   "aluminium",
+   "left"
+  ],
+  [
+   "left heel",
+   "box",
+   -130,
+   100,
+   32,
+   230,
+   80,
+   5,
+   "aluminium",
+   "left"
+  ],
+  [
+   "right web",
+   "box",
+   -130,
+   100,
+   21,
+   260,
+   80,
+   11,
+   "aluminium",
+   "right"
+  ],
+  [
+   "right heel",
+   "box",
+   -100,
+   100,
+   16,
+   230,
+   80,
+   5,
+   "aluminium",
+   "right"
+  ],
+  [
+   "Round",
+   "z",
+   -166,
+   -31,
+   40,
+   12,
+   12,
+   38,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Gap eye0",
+   "box",
+   -170,
+   -18,
+   40,
+   20,
+   16,
+   32,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Toggle0",
+   "box",
+   -175,
+   -195,
+   10,
+   30,
+   14,
+   65,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Ram0",
+   "box",
+   -167,
+   -181,
+   60,
+   14,
+   56,
+   14,
+   "steel",
+   "clamp"
+  ],
+  [
+   "Relieved blank",
+   "z",
+   134,
+   -31,
+   40,
+   12,
+   12,
+   38,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Gap eye1",
+   "box",
+   130,
+   -18,
+   40,
+   20,
+   16,
+   32,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Toggle1",
+   "box",
+   125,
+   -195,
+   10,
+   30,
+   14,
+   65,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Ram1",
+   "box",
+   133,
+   -181,
+   60,
+   14,
+   56,
+   14,
+   "steel",
+   "clamp"
+  ],
+  [
+   "Index pillar",
+   "box",
+   -300,
+   -105,
+   10,
+   40,
+   70,
+   76,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Index pad",
+   "box",
+   -280,
+   -95,
+   86,
+   20,
+   40,
+   26,
+   "steel",
+   "stop"
+  ],
+  [
+   "Rail",
+   "box",
+   -240,
+   -246,
+   10,
+   480,
+   50,
+   32,
+   "aluminium",
+   "rail"
+  ],
+  [
+   "Captive stud-195",
+   "z",
+   -195,
+   -305,
+   42,
+   20,
+   20,
+   8,
+   "steel",
+   "rail"
+  ],
+  [
+   "Foot-195",
+   "box",
+   -201,
+   -306,
+   10,
+   32,
+   60,
+   32,
+   "aluminium",
+   "rail"
+  ],
+  [
+   "Anchor-195",
+   "box",
+   -201,
+   -141,
+   10,
+   32,
+   21,
+   46,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Captive stud175",
+   "z",
+   175,
+   -305,
+   42,
+   20,
+   20,
+   8,
+   "steel",
+   "rail"
+  ],
+  [
+   "Foot175",
+   "box",
+   169,
+   -306,
+   10,
+   32,
+   60,
+   32,
+   "aluminium",
+   "rail"
+  ],
+  [
+   "Anchor175",
+   "box",
+   169,
+   -141,
+   10,
+   32,
+   21,
+   46,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Gantry wrist",
+   "z",
+   -25,
+   -25,
+   250,
+   50,
+   50,
+   92,
+   "bought",
+   "pick"
+  ],
+  [
+   "Vacuum beam",
+   "box",
+   -96,
+   -18,
+   232,
+   192,
+   36,
+   18,
+   "aluminium",
+   "pick"
+  ],
+  [
+   "Cup-78",
+   "z",
+   -78,
+   -18,
+   210,
+   36,
+   36,
+   22,
+   "rubber",
+   "pick"
+  ],
+  [
+   "Cup42",
+   "z",
+   42,
+   -18,
+   210,
+   36,
+   36,
+   22,
+   "rubber",
+   "pick"
+  ],
+  [
+   "Vacuum switch",
+   "box",
+   25,
+   -10,
+   250,
+   18,
+   20,
+   20,
+   "bought",
+   "pick"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "Approach left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -162
+     ]
+    }
+   },
+   {
+    "event": "Lift left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      0,
+      0,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seat left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Approach right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -178
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lift right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      0,
+      0,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      32
+     ]
+    }
+   },
+   {
+    "event": "Seat right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Approach rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 24.6 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -168
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lift rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      0,
+      150
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      150
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -114
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      54
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Push against paired stops",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "External N11 verify both captive fasteners and angle",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Log example node against independent 970 x 600 grid",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Require surveyed error <=0.2 mm",
+    "state": "PASS",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   }
+  ],
+  "parent": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "parent",
+    "state": "HOLD",
+    "move": {}
+   }
+  ],
+  "supply": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "supply",
+    "state": "HOLD",
+    "move": {}
+   }
+  ],
+  "reversed": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "reversed",
+    "state": "HOLD",
+    "move": {}
+   }
+  ],
+  "power": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "Approach left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -162
+     ]
+    }
+   },
+   {
+    "event": "Lift left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      0,
+      0,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seat left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Approach right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -178
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lift right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      0,
+      0,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      32
+     ]
+    }
+   },
+   {
+    "event": "Seat right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Approach rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 24.6 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -168
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lift rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      0,
+      150
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      150
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -114
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      54
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Brake and isolate, retain vacuum",
+    "state": "HOLD",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -114
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      54
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "gap": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "Approach left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -162
+     ]
+    }
+   },
+   {
+    "event": "Lift left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      0,
+      0,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seat left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Approach right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -178
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lift right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      0,
+      0,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      32
+     ]
+    }
+   },
+   {
+    "event": "Seat right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Approach rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 24.6 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -168
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lift rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      0,
+      150
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      150
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -114
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      54
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Push against paired stops",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "gap",
+    "state": "HOLD",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   }
+  ],
+  "missing bolt": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "Approach left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -162
+     ]
+    }
+   },
+   {
+    "event": "Lift left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      0,
+      0,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seat left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Approach right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -178
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lift right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      0,
+      0,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      32
+     ]
+    }
+   },
+   {
+    "event": "Seat right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Approach rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 24.6 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -168
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lift rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      0,
+      150
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      150
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -114
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      54
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Push against paired stops",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "missing bolt",
+    "state": "HOLD",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   }
+  ],
+  "survey": [
+   {
+    "event": "Verify site lock, master, kit IDs and staged rail",
+    "state": "RUN",
+    "move": {}
+   },
+   {
+    "event": "Approach left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -162
+     ]
+    }
+   },
+   {
+    "event": "Lift left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      0,
+      0,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      128
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      16
+     ]
+    }
+   },
+   {
+    "event": "Seat left",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      -130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Approach right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 9.8 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -178
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ]
+    }
+   },
+   {
+    "event": "Lift right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      140,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      0,
+      0,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      144
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -146
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      32
+     ]
+    }
+   },
+   {
+    "event": "Seat right",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lock to vacuum sole",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -154
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      130,
+      -71,
+      -34
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Approach rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Prove seal 109.0 N vs 24.6 N weight",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -168
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ]
+    }
+   },
+   {
+    "event": "Lift rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -221,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      0,
+      150
+     ]
+    }
+   },
+   {
+    "event": "Traverse to master",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      150
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Probe index",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -114
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      54
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Seat rail",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Push against paired stops",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "External N11 verify both captive fasteners and angle",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -122
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Release cups and clear",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Log example node against independent 970 x 600 grid",
+    "state": "RUN",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   },
+   {
+    "event": "Require surveyed error <=0.2 mm",
+    "state": "HOLD",
+    "move": {
+     "pick": [
+      0,
+      -56,
+      -18
+     ],
+     "left": [
+      -130,
+      -211,
+      8
+     ],
+     "right": [
+      130,
+      -211,
+      24
+     ],
+     "rail": [
+      0,
+      165,
+      46
+     ],
+     "stop": [
+      20,
+      0,
+      0
+     ],
+     "clamp": [
+      0,
+      44,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "poses": [
+  [
+   3485,
+   4435,
+   2020,
+   0
+  ]
+ ],
+ "extra": []
+}

@@ -1,0 +1,21 @@
+name: Propose a decision
+description: Change a limit, a main part, an interface or a rule.
+title: "Decision: "
+labels: ["type: decision"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options with what each one costs, gains and risks
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposal and what would change your mind

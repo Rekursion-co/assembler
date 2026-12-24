@@ -1,0 +1,28 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,carriage of exit slide,exit hanger with J476,,,,,"toughened epoxy, no holes in the bought part. Grind the face bright and degrease it. Warm to 150 C to take it off. Face 12x82 mm. Leave it overnight"
+2,screw on,J473,carriage of entry slide,"1 x M5x12, 1 x M5x10",4.8,from below,"(910.0, 2131.0, 679.15) (940.0, 2131.0, 679.15)",threads of the bought part
+3,screws of the machine parts,entry shutter,entry hanger,,,,,see joints.csv and screws.csv
+4,glue in the machine,J473,entry hanger,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 12x82 mm. Leave it overnight"
+5,screws of the machine parts,Continuous slip sheet,"Fence (-85, -92)",,,,,see joints.csv and screws.csv
+6,screws of the machine parts,Deck beam 75,Continuous slip sheet,,,,,see joints.csv and screws.csv
+7,screw on,unit of exit slide,J477,2 x M5x10,4.8,from below,"(910.0, 2301.0, 723.65) (910.0, 2331.0, 723.65)",threads of the bought part
+8,screws of the machine parts,"Fence (-85, -92)",Lid bridge,,,,,see joints.csv and screws.csv
+9,screws of the machine parts,"Fence (75, -92)",Lid bridge,,,,,see joints.csv and screws.csv
+10,screw on,unit of entry slide,J474,2 x M5x10,4.8,from below,"(910.0, 2101.0, 723.65) (910.0, 2131.0, 723.65)",threads of the bought part
+11,screw on,J474,entry post,2 x M3x12,1.0,from above,"(802.9, 2136.9, 700.0) (808.9, 2142.9, 700.0)",
+12,screw on,unit of entry slide,J475,2 x M5x10,4.8,from below,"(1110.0, 2101.0, 723.65) (1110.0, 2131.0, 723.65)",threads of the bought part
+13,screw on,J475,entry leg,"1 x M4x12, 1 x M4x16",2.4,from the right (towards -x),"(1210.0, 2138.0, 649.65) (1210.0, 2142.0, 663.65)",
+14,screw on,J477,exit post,2 x M3x12,1.0,from above,"(802.9, 2336.9, 700.0) (808.9, 2342.9, 700.0)",
+15,screw on,unit of exit slide,J478,2 x M5x10,4.8,from below,"(1110.0, 2301.0, 723.65) (1110.0, 2331.0, 723.65)",threads of the bought part
+16,screw on,J478,exit leg,"1 x M4x12, 1 x M4x16",2.4,from the right (towards -x),"(1210.0, 2338.0, 649.65) (1210.0, 2342.0, 663.65)",
+17,screw on,Magnet carriage,carriage of Brake linear motor Y,4 x M5x16,4.8,from above,"(885.0, 2020.0, 562.0) (915.0, 2020.0, 562.0) (885.0, 2050.0, 562.0) (915.0, 2050.0, 562.0)",threads of the bought part
+18,screw on,unit of Brake linear motor Y,J479,2 x M5x10,4.8,from above,"(885.0, 2035.0, 517.5) (915.0, 2035.0, 517.5)",threads of the bought part
+19,screw on,unit of Brake linear motor Y,J480,2 x M5x10,4.8,from above,"(885.0, 2435.0, 517.5) (915.0, 2435.0, 517.5)",threads of the bought part
+20,screw on,J479,J480,4 x M5x16,4.8,from below,"(888.5, 2394.5, 474.0) (911.5, 2417.5, 474.0) (888.5, 2417.5, 474.0) (911.5, 2394.5, 474.0)",
+21,screws of the machine parts,Sole plate,Mount,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,exit shutter,exit hanger,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Lid bridge,IR and coupon reader,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,entry switch,entry post,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,exit seat reader,"Fence (75, 108)",,,,,see joints.csv and screws.csv
+26,screws of the machine parts,entry seat reader,"Fence (75, -290)",,,,,see joints.csv and screws.csv
+27,screws of the machine parts,exit switch,exit post,,,,,see joints.csv and screws.csv

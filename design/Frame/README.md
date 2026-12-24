@@ -1,0 +1,25 @@
+# The shared frame
+
+816 made parts, 4,293 kg, and 10 bought panels. 385 parts are light steel: tubes, and sheets with ribs (3,306 kg). The others are cut from bar or plate. 1919 screws, lowest safety factor 2.15. **Not released for manufacture or operation.**
+
+| To build it you need | File |
+|---|---|
+| Parts, with the size that is really made | [parts.csv](parts.csv) |
+| Holes, in the coordinates of the line | [holes.csv](holes.csv) |
+| Screws, joints and torque | [screws.csv](screws.csv), [joints.csv](joints.csv) |
+| Order of assembly | [sequence.csv](sequence.csv) |
+| Sheets of the light parts, holes from the corner of each part | [light_drawings.pdf](light_drawings.pdf), [light_holes.csv](light_holes.csv) |
+| Sheets of all other parts | [drawings.pdf](drawings.pdf) |
+| Steel to order for the light parts | [light_cuts.csv](light_cuts.csv) |
+| Why a light part is strong enough | [light.csv](light.csv), [light_joints.csv](light_joints.csv) |
+| Panels of the guard round the line | [guard.csv](guard.csv), [guard_buy.csv](guard_buy.csv) |
+
+The first calculation used solid bars and plates. It stays in `data/frame_solid/`, because the way of assembly was checked with it. Do not build from that folder.
+
+`python -B src/frame.py --draw` makes all of this, `python -B src/lightparts.py --check` tests it.
+
+## Still needs physical or vendor evidence
+
+- A bump test on the loaded frame. The beam model (`src/framemodes.py`, [frame_modes.csv](../data/frame_modes.csv), [frame_sway.csv](../data/frame_sway.csv)) gives 1.4 to 2.7 Hz with assumed joints. That does not harm the work, as long as the tool of a machine sags less than the last column says.
+- A pull test of one rivet nut of each size in the real tube.
+- A competent person must sign the drawings and the machine risk assessment.

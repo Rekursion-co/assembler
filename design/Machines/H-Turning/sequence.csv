@@ -1,0 +1,31 @@
+step,fit,units,members,route,path,joints,minutes
+0,025 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,011 Tubular remnant (start a bench sub-assembly),1,15,,place in bench vice or on datum plate,,2
+2,007 Spacer,1,14,"[[1, -1, 0]]",+y,H-Turning-E009:workpiece,1
+3,011 Tubular remnant (start a bench sub-assembly),1,15,,place in bench vice or on datum plate,,2
+4,001 Column,1,1 2,"[[2, 1, 0]]",-z,H-Turning-B001-1:screw 20xM5x16 5.5 Nm,10.0
+5,031 Corner block Shield 164 Bed 2,1,K06,"[[2, 1, 0]]",-z,H-Turning-K06-1:screw 2xM4x20 2.8 Nm,1.7
+6,030 Corner block Shield 164 Bed 1,1,K05,"[[2, 1, 0]]",-z,H-Turning-K05-1:screw 2xM4x20 2.8 Nm,1.7
+7,029 Corner block Shield -169 Bed 2,1,K04,"[[2, 1, 0]]",-z,H-Turning-K04-1:screw 2xM4x20 2.8 Nm,1.7
+8,028 Corner block Shield -169 Bed 1,1,K03,"[[2, 1, 0]]",-z,H-Turning-K03-1:screw 2xM4x20 2.8 Nm,1.7
+9,027 Corner block Door Bed 2,1,K02,"[[2, 1, 0]]",-z,H-Turning-K02-1:screw 2xM4x20 2.8 Nm,1.7
+10,026 Corner block Door Bed 1,1,K01,"[[2, 1, 0]]",-z,H-Turning-K01-1:screw 2xM4x20 2.8 Nm,1.7
+11,002 Guided electric lift,1,9,"[[2, 1, 0]]",-z,H-Turning-E001:screw 4xM5x16 5.5 Nm,2.4
+12,003 Ram,1,10,"[[2, 1, 0]]",-z,H-Turning-E002:actuator rod,3
+13,004 Cassette seat,1,11,"[[2, 1, 0]]",-z,H-Turning-E003:screw 2xM4x10 2.8 Nm,1.7
+14,005 Catch cup,1,12,"[[2, 1, 0]]",-z,H-Turning-E004:screw 4xM4x16 2.8 Nm,2.4
+15,006 Photogate collar,1,13,"[[2, 1, 0]]",-z,H-Turning-E005:screw 4xM2.5x8 0.7 Nm,3.1
+16,008 Slide riser,1,16,"[[2, 1, 0]]",-z,H-Turning-E007:screw 6xM4x25 2.8 Nm,3.1
+17,012 Optical gauge,1,26,"[[2, 1, 0]]",-z,H-Turning-E010:screw 2xM4x10 2.8 Nm,1.7
+18,009 Cross guide,1,17 23 23g,"[[2, 1, 0]]",-z,H-Turning-E008:bond,5
+19,015 Blade clamp (drawn in Units/),1,24,"[[2, 1, 0]]",-z,H-Turning-E017:screw 1xM4x16 2.8 Nm,1.4
+20,010 Feed motor,1,20 18 19 21,"[[2, 1, 0]]",-z,H-Turning-L17-19:screw 2xM4x8 2.8 Nm; H-Turning-E011:screw 2xM4x8 2.8 Nm,2.4
+21,024 Head,1,3,"[[2, 1, 0]]",-z,H-Turning-E024:screw 4xM5x25 5.5 Nm,2.4
+22,023 Servo spindle,1,4,"[[1, -1, 0]]",+y,H-Turning-E025:screw 2xM5x20 5.5 Nm,1.7
+23,018 Draw chuck,1,5,"[[1, -1, 0]]",+y,H-Turning-E027:screw 2xM5x20 5.5 Nm,1.7
+24,017 Split shoe 1,1,8,"[[1, -1, 0]]",+y,H-Turning-E029:plain slide,3
+25,016 Split shoe -1,1,7,"[[1, -1, 0]]",+y,H-Turning-E028:plain slide,3
+26,021 Rear,1,30,"[[2, 1, 0]]",-z,H-Turning-E020:screw 10xM5x16 5.5 Nm,4.5
+27,022 Door,1,27,"[[2, 1, 0]]",-z,H-Turning-K01-27:screw 4xM3x10 1.2 Nm; H-Turning-K02-27:screw 4xM3x10 1.2 Nm,3.8
+28,020 Shield 164,1,29,"[[2, 1, 0]]",-z,H-Turning-K05-29:screw 2xM4x12 2.8 Nm; H-Turning-K06-29:screw 2xM4x12 2.8 Nm,2.4
+29,019 Shield -169,1,28,"[[2, 1, 0]]",-z,H-Turning-K03-28:screw 2xM4x12 2.8 Nm; H-Turning-K04-28:screw 2xM4x12 2.8 Nm,2.4

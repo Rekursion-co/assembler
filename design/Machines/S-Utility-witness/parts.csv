@@ -1,0 +1,38 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Footplate,1,MAKE,EN AW-6082-T651,460x360x7,3.1298,"clear anodise 10 um, mask bores",mechanical,256.0,36
+002,Telemetry manifold,2,MAKE,EN AW-6082-T651,420x85x24,2.3134,"clear anodise 10 um, mask bores",mechanical,139.2,24
+003,Riser -61,13,MAKE,EN AW-6082-T651,16x240x90,0.9331,"clear anodise 10 um, mask bores",mechanical,120.0,10
+004,Riser 45,16,MAKE,EN AW-6082-T651,16x240x90,0.9331,"clear anodise 10 um, mask bores",mechanical,120.2,4
+005,Encoder belt axis,19,BUY,purchased,48x240x102,1.175,none,axis S-Utility-witness/Y1,57.2,0
+006,Guide -61,14,MAKE,S275JR,16x240x12,0.3617,zinc phosphate and oil,mechanical,110.0,2
+007,Guide 45,17,MAKE,S275JR,16x240x12,0.3617,zinc phosphate and oil,mechanical,110.0,2
+008,Base peak integrator,3,BUY,purchased,61x64x82,0.3201,none,analog,110.0,0
+009,Process peak integrator,5,BUY,purchased,61x64x82,0.3201,none,analog,110.0,0
+010,Service peak integrator,7,BUY,purchased,61x64x82,0.3201,none,analog,110.0,0
+011,Vacuum gauge and flow meter,9,BUY,purchased,61x64x82,0.3201,none,analog2,10.0,0
+012,Dry state recorder,10,BUY,purchased,54x64x82,0.2834,none,computer,110.0,0
+013,Journal RTC,11,BUY,purchased,60x64x82,0.3149,none,computer,110.0,0
+014,Belt dog,20,MAKE,S275JR,32x50x16,0.201,zinc phosphate and oil,mechanical,157.9,10
+015,Truck -61,15,MAKE,POM-C natural,16x64x16,0.0233,none,mechanical,35.0,2
+016,Truck 45,18,MAKE,POM-C natural,16x64x16,0.0233,none,mechanical,35.0,2
+017,Base optical link,4,MAKE,"borosilicate, ground edge",32x22x14,0.0246,none,mechanical,10.0,0
+018,Process optical link,6,MAKE,"borosilicate, ground edge",32x22x14,0.0246,none,mechanical,10.0,0
+019,Service optical link,8,MAKE,"borosilicate, ground edge",32x22x14,0.0246,none,mechanical,10.0,0
+020,Luminance eye,12,BUY,optical unit,24x25x16,0.024,none,analog,10.0,0
+021,Bridge,21,MAKE,EN AW-6082-T651,144x159x12,0.7418,"clear anodise 10 um, mask bores",mechanical,157.9,15
+022,Return probe,26,BUY,spring contact probe,4x6x4,0.0007,none,mechanical,10.0,0
+023,Sense probe,28,BUY,spring contact probe,4x6x4,0.0007,none,mechanical,10.0,0
+024,Data probe,30,BUY,spring contact probe,4x6x4,0.0007,none,mechanical,10.0,0
+025,ID probe,32,BUY,spring contact probe,4x6x4,0.0007,none,mechanical,10.0,0
+026,Return land,25,MAKE,CW004A half hard,14x2x18,0.0045,none,loose tool or test piece,10.0,1
+027,Sense land,27,MAKE,CW004A half hard,14x2x18,0.0045,none,loose tool or test piece,10.0,1
+028,Data land,29,MAKE,CW004A half hard,14x2x18,0.0045,none,loose tool or test piece,10.0,1
+029,ID land,31,MAKE,CW004A half hard,14x2x18,0.0045,none,loose tool or test piece,10.0,1
+030,Optical seat,23,MAKE,"borosilicate, ground edge",18x4x12,0.0022,none,mechanical,10.0,0
+031,Reader,22,BUY,FR-4 assembly,134x19x50,0.2419,none,mechanical,10.0,3
+032,F240 clamped reference U01,24,MAKE,POM-C natural,170x138x80,2.6463,none,loose tool or test piece,10.0,4
+033,Sole plate,B001,MAKE,EN AW-6082-T651,472x577x10,7.3533,"clear anodise 10 um, mask bores",mechanical,256.0,20
+034,Land 24 F240 clamped reference U01,B002,MAKE,EN AW-6082-T651,48x46.92x116,0.7054,"clear anodise 10 um, mask bores",mechanical,121.1,2
+035,Land 24 F240 clamped reference U01,B003,MAKE,EN AW-6082-T651,48x46.92x116,0.7054,"clear anodise 10 um, mask bores",mechanical,126.7,2
+036,Land 24 F240 clamped reference U01,B004,MAKE,EN AW-6082-T651,48x46.92x116,0.7054,"clear anodise 10 um, mask bores",mechanical,121.7,2
+037,Land 24 F240 clamped reference U01,B005,MAKE,EN AW-6082-T651,48x46.92x116,0.7054,"clear anodise 10 um, mask bores",mechanical,123.0,2

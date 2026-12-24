@@ -1,0 +1,2 @@
+C-Receiver-contact-0: 84 x 8 x 1 mm FR-4, 2 layers, 35 um copper, gold finish, 1 fitted, order 5.
+Lies in the socket of the cassette, contact pads up. Wires go to the five holes at the ends of the tracks, soldered from below.

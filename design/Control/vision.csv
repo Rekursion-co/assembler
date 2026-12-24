@@ -1,0 +1,53 @@
+machine,camera,check,tool,sees_mm,nominal,tol,what,basis
+A-Lead-comb,inspection line camera,wire order,wires,30,8,0,"eight wires in the comb, colour by colour",set here
+A-Lead-comb,inspection line camera,terminal width,width,30,4,0.15,width of the crimped terminal,drawn part
+A-Regrip-cradle,Profile camera,pallet edge,width,100,80,0.2,width of the pallet between its two sides,drawn part
+A-Service-holder,camera-1,finger bore,mark,14,5,0.1,socket of the finger screw under the tool,drawn part
+H-Datum-fixture,Fiducial camera-1,fiducial,mark,12,3,0.05,reamed hole of the pallet,set here
+H-Finger-jig,profile camera-1,finger width,width,14,10,0.05,width of the finger,drawn part
+A-Service-holder,camera1,finger bore,mark,14,5,0.1,socket of the finger screw under the tool,drawn part
+H-Datum-fixture,Fiducial camera1,fiducial,mark,12,3,0.05,reamed hole of the pallet,set here
+H-Finger-jig,profile camera1,finger width,width,14,10,0.05,width of the finger,drawn part
+C-Board-production,Camera,board mark,mark,20,1,0.05,copper mark in the corner of the board,drawn part
+C-Passive-scanner,Camera,board mark,mark,170,1,0.05,copper mark in the corner of the board,drawn part
+C-Passive-scanner,Camera,parts present,surface,170,0,0.8,"parts missing, turned or shifted, the whole board in one picture",learn
+C-Dry-pattern-bench,telecentric,strip width,width,12,5,0.03,width of the cut strip at the knife,set here
+C-Dry-pattern-bench,edge reader,edge place,width,12,8,0.05,distance from the foil edge to the liner edge,set here
+C-Dry-pattern-bench,vision,surface,surface,60,0,0.6,"tears, folds and crumbs",learn
+C-Forge-verification,vision,centre mark,mark,20,4,0.1,centre mark of the forged piece,set here
+C-Offline-controls,Reader,code,code,50,0,0,printed code on the side of the card case,set here
+C-Receiver-adapter,reader,code,code,50,0,0,printed code of the cassette,set here
+E-Distribution,Code reader,code,code,50,0,0,printed code of the die,set here
+E-Storage,Telemetry imager,code,code,45,0,0,printed code of the battery label,set here
+H-Stock-saw,Lot and length camera,code,code,45,0,0,printed code of the lot of the bar,set here
+L-Dispatch-station,Imager,code,code,60,0,0,printed code of the serial unit,set here
+L-Issue-rack,code imager,code,code,50,0,0,printed code of the sealed kit,set here
+L-Lot-gate,Reader,code,code,50,0,0,printed code of the lot,set here
+L-Recovery-bench,Code and witness camera,code,code,60,0,0,printed code of the vial and bins,set here
+N17,Seal reader,code,code,50,0,0,printed code of the locked box,set here
+N19,Corner imager,code,code,83,0,0,printed code of the printed label,set here
+S-Dry-exchange,IR and coupon reader,code,code,40,0,0,printed code of the return box,set here
+S-Service-cassette,Reader,code,code,50,0,0,printed code of the service pack tag,set here
+H-Stock-saw,Lot and length camera,cut length,gauge,45,20,0.1,end of the bar against the edge of the picture,set here
+L-Recovery-bench,Code and witness camera,witness,surface,60,0,1.0,broken seal of the vial,learn
+N17,Seal reader,seal,surface,50,0,1.0,torn or lifted seal,learn
+S-Dry-exchange,IR and coupon reader,moisture card,surface,40,0,3.0,spot of the moisture card has changed its colour,learn
+N19,Corner imager,seal corner,bead,83,2.5,0.8,corner of the gasket: gaps and thin places,set here
+E-Harness,line camera,wire order,wires,30,8,0,"eight wires in the comb, colour by colour",set here
+E-Metrology,index camera,index mark,mark,12,3,0.05,index hole of the pack,set here
+H-Finishing,Witness optics,edge,surface,20,0,0.25,burrs and scratches along the finished edge,learn
+H-Form-press,Angle camera,bend,angle,105,90,0.5,"angle of the bend, seen along the fold",set here
+N04,strobed camera,sheet edge,angle,40,90,0.3,"corner of the sheet: square, and in its place",set here
+N05,laser-55,bit length,gauge,16,8,0.03,length of the bit as a shadow,set here
+N05,code reader,tool number,ring,24,14,0,ring code in the neck of the holder,set here
+N06,Grazing inspection,surface,surface,60,0,0.5,"scratches, chips and dust under flat light",learn
+N07,-1vision,stripped end,gauge,14,2.4,0.2,length of bare wire in front of the contact,length of the crimp barrel of the terminal
+N07,1vision,stripped end,gauge,14,2.4,0.2,length of bare wire in front of the contact,length of the crimp barrel of the terminal
+N08,uplook,part turn,part,8,2,0.15,picked part on the nozzle: middle and turn before it is placed,length of the drawn part
+N08,fiducial camera,board mark,mark,12,1,0.04,copper mark in the corner of the board,drawn part
+N09,Inspection objectiveL,solder fillet,surface,18.5,0,0.35,"missing fillet, ball or bridge",learn
+N09,Inspection objectiveR,solder fillet,surface,18.5,0,0.35,"missing fillet, ball or bridge",learn
+N11,camera,thread hole,mark,24,3,0.08,M3 hole under the driver,drawn part
+N14,camera,panel corner,mark,30,4,0.1,corner hole of the panel,set here
+N16,Registration scope,board mark,window,12,1,0.03,copper mark of the board in the window of the stencil,drawn part
+N16,SPI camera,paste,paste,40,0.12,35,"height of the solder paste on every pad, percent of the wish","usual limit 50 to 150 percent, tightened"

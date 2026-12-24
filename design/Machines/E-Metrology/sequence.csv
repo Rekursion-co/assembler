@@ -1,0 +1,30 @@
+step,fit,units,members,route,path,joints,minutes
+0,025 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,003 pitch plate (start a bench sub-assembly),1,23,,place in bench vice or on datum plate,,2
+2,004 nest,1,24,"[[2, 1, 0]]",-z,E-Metrology-E003:screw 4xM4x10 2.8 Nm,2.4
+3,005 lower pack,1,25,"[[2, 1, 0]]",-z,E-Metrology-E004:screw 2xM4x10 2.8 Nm,1.7
+4,006 shaft journal,1,26,"[[2, 1, 0]]",-z,E-Metrology-E005:screw 2xM3x6 1.2 Nm,1.7
+5,007 upper pack,1,27,"[[2, 1, 0]]",-z,E-Metrology-E006:screw 1xM4x8 2.8 Nm,1.4
+6,010 centred shaft flange,1,28,"[[2, 1, 0]]",-z,E-Metrology-E007:screw 2xM4x10 2.8 Nm,1.7
+7,003 pitch plate (start a bench sub-assembly),1,23,,place in bench vice or on datum plate,,2
+8,026 Land 22 lower centre and braked bearings,1,B002,"[[2, 1, 0]]",-z,E-Metrology-B001-B002:screw 4xM4x20 2.8 Nm,2.4
+9,002 lower centre and braked bearings,1,22,"[[2, 1, 0]]",-z,E-Metrology-L22-B002:screw 2xM4x10 2.8 Nm,1.7
+10,001 bed,1,1 2 3,"[[2, 1, 0]]",-z,E-Metrology-B001-1:screw 24xM5x16 5.5 Nm,11.4
+11,024 Y servo rail,1,5 4,"[[2, 1, 0]]",-z,E-Metrology-E010:screw 6xM4x10 2.8 Nm; E-Metrology-L3-4:screw 6xM4x10 2.8 Nm,15.2
+12,023 boom,1,6,"[[1, -1, 0]]",+y,E-Metrology-E012:screw 9xM4x10 2.8 Nm,4.2
+13,028 Corner block gauge spine boom 2,1,K02,"[[1, -1, 0]]",+y,E-Metrology-K02-6:screw 1xM4x20 2.8 Nm,1.4
+14,022 gauge spine,1,13,"[[1, -1, 0]]",+y,E-Metrology-K02-13:screw 2xM4x16 2.8 Nm,1.7
+15,018 outrigger60,1,17,"[[1, 1, 0]]",-y,E-Metrology-E021:screw 2xM4x16 2.8 Nm,1.7
+16,017 stalk60,1,18,"[[1, -1, 0]]",+y,E-Metrology-E024:screw 2xM3x16 1.2 Nm,1.7
+17,009 radial laser60,1,19,"[[1, -1, 0]]",+y,E-Metrology-E027:screw 1xM4x10 2.8 Nm,1.4
+18,016 outrigger-80,1,15 14,"[[1, 1, 0]]",-y,E-Metrology-E020:screw 2xM4x16 2.8 Nm,1.7
+19,008 radial laser-80,1,16,"[[1, -1, 0]]",+y,E-Metrology-E026:screw 1xM4x10 2.8 Nm,1.4
+20,021 quill,1,9,"[[1, 1, 0]]",-y,E-Metrology-E015:plain slide,3
+21,015 hollow servo,1,10,"[[1, 1, 0]]",-y,E-Metrology-E016:screw 2xM4x8 2.8 Nm,1.7
+22,011 live centre tip (drawn in Units/),1,11,"[[1, -1, 0]]",+y,E-Metrology-L11-10:screw 1xM2.5x5 0.7 Nm,1.5
+23,012 traction ring,1,12,"[[2, -1, 12], [1, -1, 0]]",+y then +z last 12 mm,E-Metrology-E018:stretch fit,3
+24,013 index camera,1,21,"[[1, -1, 0]]",+y,E-Metrology-E023:bond,5
+25,014 face laser,1,20,"[[1, -1, 0]]",+y,E-Metrology-E025:bond,5
+26,020 guided Z drive18,1,8,"[[1, 1, 0]]",-y,E-Metrology-E014:bond,5
+27,019 guided Z drive-46,1,7,"[[1, 1, 0]]",-y,E-Metrology-E013:bond,5
+28,027 Corner block gauge spine boom 1,1,K01,"[[2, -1, 80], [1, -1, 0]]",+y then +z last 80 mm,E-Metrology-K01-13:screw 2xM4x16 2.8 Nm; E-Metrology-K01-6:screw 1xM4x20 2.8 Nm,2.0

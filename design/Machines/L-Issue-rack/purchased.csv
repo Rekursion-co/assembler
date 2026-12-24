@@ -1,0 +1,9 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+002,X motor guide-185,axis L-Issue-rack/X1,"CS-42, ball screw 5 mm lead",604x20x83,318.8,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+003,X motor guide-105,axis L-Issue-rack/X1,"CS-42, ball screw 5 mm lead",604x20x58,122.7,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+004,scale,analog4,"four load buttons, 0.5 to 4.5 V each",360x120x20,209.0,FX293X-100A-0050-L x4,TE Connectivity,,inside the space,One under each corner
+011,code imager,camera_lamp,"camera on its USB or ribbon cable, with its own small lamp",18x20x18,10.0,IMX335-USB,Waveshare,Arducam M2512ZH03 + made here LED-BAR-28,"beside the item, looks from 121 mm",The same camera and lamp read the printed code. Looks at sealed kit2; slotted holes give 8 mm of adjustment
+012,pressure sensor,axis L-Issue-rack/F4,inside the purchased unit,20x20x16,10.0,DPS-301,Xingyu,,in the cabinet or on the pipe,"Sits on the vacuum pipe next to its valve on the machine's rail, not on the tool. One type everywhere"
+013,braked Z track,axis L-Issue-rack/Z3,"CS-42, ball screw 5 mm lead, 8 mm screw",56x60x188,123.7,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+018,Y linear motor guide-350,axis L-Issue-rack/Y2,"CS-42, ball screw 10 mm lead",40x500x45,292.4,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+019,Y linear motor guide310,axis L-Issue-rack/Y2,"CS-42, ball screw 10 mm lead",40x500x30,125.1,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,

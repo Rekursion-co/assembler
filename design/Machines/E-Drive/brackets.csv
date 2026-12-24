@@ -1,0 +1,40 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J095,Tach post,,,,,"glue only, two 3 mm dowel pins drilled through both after curing where the face is 10 mm or wider. Face 14x48 mm. Leave it overnight"
+2,screw on,J096,rail of Brake screw stage,"1 x M4x16, 1 x M4x12",2.4,from the left (towards +x),"(965.0, 2039.0, 494.0) (965.0, 2068.0, 494.0)",
+3,screw on,J099,free block of Brake screw stage,"1 x M4x12, 1 x M4x16",2.4,from above,"(1045.5, 2075.0, 601.5) (1061.5, 2077.0, 601.5)",
+4,screws of the machine parts,Sole plate,Bed,,,,,see joints.csv and screws.csv
+5,screws of the machine parts,Shield wall-143,Corner block Shield wall-143 Bed 1,,,,,see joints.csv and screws.csv
+6,screws of the machine parts,Shield wall-143,Corner block Shield wall-143 Bed 2,,,,,see joints.csv and screws.csv
+7,screw on,Keyed pallet,carriage of Brake screw stage,2 x M3x12,1.0,from above,"(967.5, 2043.0, 508.0) (982.5, 2043.0, 508.0)",threads of the bought part
+8,screw on,J095,nut of Brake screw stage,"1 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(1072.0, 2091.5, 576.0) (1072.0, 2098.5, 597.0)",
+9,screw on,J096,Corner block Front Bed 1,3 x M3x12,1.0,from the back (towards -y),"(940.9, 2026.0, 477.9) (960.9, 2026.0, 486.9) (960.9, 2026.0, 477.9)",
+10,screw on,J097,rail of Brake screw stage,2 x M4x12,2.4,from the right (towards -x),"(985.0, 2147.07, 494.0) (985.0, 2207.07, 494.0)",
+11,screw on,J097,Bed,"2 x M5x16, 1 x M5x20",4.8,from above,"(1018.5, 2157.57, 470.0) (1018.5, 2194.57, 470.0) (1000.5, 2166.57, 470.0)",
+12,screw on,J098,fixed block of Brake screw stage,"2 x M4x12, 2 x M4x16",2.4,from below,"(1046.5, 2273.0, 570.5) (1065.5, 2285.0, 570.5) (1046.5, 2285.0, 570.5) (1065.5, 2273.0, 570.5)",
+13,screw on,J098,Header support body 3,3 x M4x12,2.4,from the front (towards +y),"(1050.5, 2380.0, 553.5) (1060.5, 2380.0, 532.5) (1050.5, 2380.0, 532.5)",
+14,screw on,J099,Corner block Lid Shield wall137 1,4 x M3x12,1.0,from below,"(1119.9, 2054.9, 662.0) (1127.9, 2076.9, 662.0) (1119.9, 2076.9, 662.0) (1127.9, 2054.9, 662.0)",
+15,screws of the machine parts,Bed,Rail-92,,,,,see joints.csv and screws.csv
+16,screws of the machine parts,Bed,Rail72,,,,,see joints.csv and screws.csv
+17,screws of the machine parts,Header support body 1,Bed,,,,,see joints.csv and screws.csv
+18,screws of the machine parts,Runner72,Keyed pallet,,,,,see joints.csv and screws.csv
+19,screws of the machine parts,Runner-92,Keyed pallet,,,,,see joints.csv and screws.csv
+20,screws of the machine parts,Keyed pallet,Motor plug,,,,,see joints.csv and screws.csv
+21,screws of the machine parts,Keyed pallet,Tach post,,,,,see joints.csv and screws.csv
+22,screws of the machine parts,Pad bank,Motor plug,,,,,see joints.csv and screws.csv
+23,screws of the machine parts,Polarizing rib,Motor plug,,,,,see joints.csv and screws.csv
+24,screws of the machine parts,Bed,Corner block Shield wall-143 Bed 1,,,,,see joints.csv and screws.csv
+25,screws of the machine parts,Bed,Corner block Shield wall-143 Bed 2,,,,,see joints.csv and screws.csv
+26,screws of the machine parts,Shield wall137,Corner block Shield wall137 Bed 1,,,,,see joints.csv and screws.csv
+27,screws of the machine parts,Bed,Corner block Shield wall137 Bed 1,,,,,see joints.csv and screws.csv
+28,screws of the machine parts,Shield wall137,Corner block Shield wall137 Bed 2,,,,,see joints.csv and screws.csv
+29,screws of the machine parts,Bed,Corner block Shield wall137 Bed 2,,,,,see joints.csv and screws.csv
+30,screws of the machine parts,Front,Corner block Front Bed 1,,,,,see joints.csv and screws.csv
+31,screws of the machine parts,Bed,Corner block Front Bed 1,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,Front,Corner block Front Bed 2,,,,,see joints.csv and screws.csv
+33,screws of the machine parts,Bed,Corner block Front Bed 2,,,,,see joints.csv and screws.csv
+34,screws of the machine parts,Lid,Corner block Lid Shield wall-143 1,,,,,see joints.csv and screws.csv
+35,screws of the machine parts,Shield wall-143,Corner block Lid Shield wall-143 1,,,,,see joints.csv and screws.csv
+36,screws of the machine parts,Lid,Corner block Lid Shield wall-143 2,,,,,see joints.csv and screws.csv
+37,screws of the machine parts,Shield wall-143,Corner block Lid Shield wall-143 2,,,,,see joints.csv and screws.csv
+38,screws of the machine parts,Shield wall137,Corner block Lid Shield wall137 1,,,,,see joints.csv and screws.csv
+39,screws of the machine parts,Shield wall137,Corner block Lid Shield wall137 2,,,,,see joints.csv and screws.csv

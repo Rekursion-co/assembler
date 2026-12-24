@@ -1,0 +1,338 @@
+name,machine,axis,item,material,size,volume_cm3,block_cm3,note,number
+feeds_A-Regrip-cradle_Y4_bar,A-Regrip-cradle,A-Regrip-cradle/Y4b,Runner-190,"steel, bright flat 30x15",30.0x580.0x15.0,257.49,261.0,"Two screws in each post. 23 M3 threads for the rail, 8 deep. Screw the bar down first, then the rail over the sunk heads.",1
+feeds_S-Service-cassette_Y1_bar_L,S-Service-cassette,S-Service-cassette/Y1b,LGuide,"steel, bright flat 30x20",30.0x600.0x20.0,356.19,360.0,"Two screws in each post. 24 M3 threads for the rail, 8 deep. Screw the bar down first, then the rail over the sunk heads.",1
+feeds_S-Service-cassette_Y1_shoe_L,S-Service-cassette,S-Service-cassette/Y1b,LGuide,"EN AW-6082, flat bar 30x12",30.0x320.0x12.0,112.92,115.2,4 M4 threads right through for the rib above. The carriage screws are sunk 5.2 mm and go in before the rib.,1
+feeds_S-Service-cassette_Y1_bar_R,S-Service-cassette,S-Service-cassette/Y1b,LGuide,"steel, bright flat 30x20",30.0x600.0x20.0,356.19,360.0,"Two screws in each post. 24 M3 threads for the rail, 8 deep. Screw the bar down first, then the rail over the sunk heads.",1
+feeds_S-Service-cassette_Y1_shoe_R,S-Service-cassette,S-Service-cassette/Y1b,LGuide,"EN AW-6082, flat bar 30x12",30.0x320.0x12.0,112.3,115.2,10 M4 threads right through for the rib above. The carriage screws are sunk 5.2 mm and go in before the rib.,1
+feeds_S-Reference-witness_X1_bar_front,S-Reference-witness,S-Reference-witness/X1b,Rail-50,"EN AW-6082, flat bar 20x16",380.0x16.0x20.0,116.81,121.6,"Mill the top faces of both bars in one clamping. 15 M3 threads for the rail, 8 deep. Screw the bar down first, then the rail over the sunk heads. 3 holes of the rail stay empty.",1
+feeds_S-Reference-witness_X1_plate_front1,S-Reference-witness,S-Reference-witness/X1b,Rail-50,steel 4 mm,30.0x22.0x4.0,2.34,2.6,Two M4 threads for the screws of the saddle. Countersunk for the carriage.,1
+feeds_S-Reference-witness_X1_plate_front2,S-Reference-witness,S-Reference-witness/X1b,Rail-50,steel 4 mm,30.0x22.0x4.0,2.34,2.6,Two M4 threads for the screws of the saddle. Countersunk for the carriage.,1
+feeds_S-Reference-witness_X1_bar_rear,S-Reference-witness,S-Reference-witness/X1b,Rail-50,"EN AW-6082, flat bar 20x16",380.0x16.0x20.0,116.81,121.6,"Mill the top faces of both bars in one clamping. 15 M3 threads for the rail, 8 deep. Screw the bar down first, then the rail over the sunk heads. 3 holes of the rail stay empty.",1
+feeds_S-Reference-witness_X1_plate_rear1,S-Reference-witness,S-Reference-witness/X1b,Rail-50,steel 4 mm,30.0x22.0x4.0,2.34,2.6,Two M4 threads for the screws of the saddle. Countersunk for the carriage.,1
+feeds_S-Reference-witness_X1_plate_rear2,S-Reference-witness,S-Reference-witness/X1b,Rail-50,steel 4 mm,30.0x22.0x4.0,2.34,2.6,Two M4 threads for the screws of the saddle. Countersunk for the carriage.,1
+feeds_A-Datum-press_guide_back_plate,A-Datum-press,,Guide,"steel, bright flat 45x15",44.0x15.0x125.0,68.12,82.5,"Pocket 3 mm deep for the slide. Eight M3 threads, 8 deep. Bracket holes: 2 M5 thread, J003.",1
+feeds_H-Turning_holder_holder,H-Turning,,Blade clamp,"steel C45, bright flat 40x16",40.0x26.0x15.0,12.83,15.6,"Measure the first insert, then mill its seat 0.02 mm narrower than the insert is thick. Saw the slit 1 mm wide. One M3 screw closes it on the insert, two M3 hold the block on the carriage.",1
+feeds_N01_brake_plate_flange,N01,,Second lift brake,steel plate 8 mm,8.0x123.0x105.0,92.23,103.3,Turn or grind the face for the lining flat. Mark the holes of the brake from the brake that was delivered and tap them.,1
+feeds_N12_jacks_tube_L,N12,,LWorm,"EN AW-6082, square bar 50",50.0x50.0x85.0,155.69,212.5,"Mark the screws of the flange nut from the nut and tap them M5, 12 deep.",1
+feeds_N12_jacks_tube_R,N12,,LWorm,"EN AW-6082, square bar 50",50.0x50.0x85.0,155.69,212.5,"Mark the screws of the flange nut from the nut and tap them M5, 12 deep.",1
+feeds_N12_jacks_rod,N12,,LWorm,"steel, ground rod 12h6",584.0x12.0x12.0,66.05,84.1,Measure the two jacks first: length of their shaft ends and height of the shaft. Then cut the rod.,1
+feeds_N12_jacks_hub,N12,,LWorm,"steel, turned",35.0x24.0x24.0,14.12,20.2,"Bore it to the shaft of the jack. Clamp screw M4 on a flat of the shaft, M5 thread for the lever, dowel 3 mm.",1
+feeds_N17_X1_bar_front,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x20, milled to 19",765.0x25.0x19.0,361.65,363.4,"M5 threads above, M3 threads below. Mill the lower faces of both bars in one clamping.",1
+feeds_N17_X1_bar_rear,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x20, milled to 19",765.0x25.0x19.0,361.65,363.4,"M5 threads above, M3 threads below. Mill the lower faces of both bars in one clamping.",1
+feeds_N17_X1_post_front_1,N17,N17/X1,Roof servo guide,"steel, bright flat 30x10",30.0x10.0x370.0,109.8,111.0,"M5 threads 15 deep in both ends, M4 threads for the wall. All four posts the same length within 0.05 mm: saw and mill them together.",1
+feeds_N17_X1_post_rear_1,N17,N17/X1,Roof servo guide,"steel, bright flat 30x10",30.0x10.0x370.0,109.8,111.0,"M5 threads 15 deep in both ends, M4 threads for the wall. All four posts the same length within 0.05 mm: saw and mill them together.",1
+feeds_N17_X1_post_front_2,N17,N17/X1,Roof servo guide,"steel, bright flat 30x10",30.0x10.0x370.0,109.8,111.0,"M5 threads 15 deep in both ends, M4 threads for the wall. All four posts the same length within 0.05 mm: saw and mill them together.",1
+feeds_N17_X1_post_rear_2,N17,N17/X1,Roof servo guide,"steel, bright flat 30x10",30.0x10.0x370.0,109.8,111.0,"M5 threads 15 deep in both ends, M4 threads for the wall. All four posts the same length within 0.05 mm: saw and mill them together.",1
+feeds_N17_X1_cross_beam,N17,N17/X1,Roof servo guide,"steel, bright flat 25x20",25.0x246.0x20.0,119.16,123.0,Lies on the roof over the front carriages and hangs both rail bars on the two posts.,1
+feeds_N17_X1_slide,N17,N17/X1,Roof servo guide,"EN AW-6082, plate 30 mm",755.0x140.0x28.0,1497.63,2959.6,Grooves for the belt above and below. Screw the upper carriages on before the lower rails. The two rail seats below must be level within 0.03 mm.,1
+feeds_N17_X1_roller_1,N17,N17/X1,Roof servo guide,"POM, turned",23.0x11.0x23.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
+feeds_N17_X1_roller_1_spacer_1,N17,N17/X1,Roof servo guide,"steel or brass, turned",8.0x8.2x8.0,0.24,0.5,Keeps the roller in the middle.,1
+feeds_N17_X1_roller_1_spacer_2,N17,N17/X1,Roof servo guide,"steel or brass, turned",8.0x8.2x8.0,0.24,0.5,Keeps the roller in the middle.,1
+feeds_N17_X1_roller_1_pin,N17,N17/X1,Roof servo guide,"steel, ground pin 5h6",5.0x47.6x5.0,0.93,1.2,Lies in the groove from above. The washers of two screws beside the groove keep it there.,1
+feeds_N17_X1_roller_2,N17,N17/X1,Roof servo guide,"POM, turned",23.0x11.0x23.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
+feeds_N17_X1_roller_2_spacer_1,N17,N17/X1,Roof servo guide,"steel or brass, turned",8.0x8.2x8.0,0.24,0.5,Keeps the roller in the middle.,1
+feeds_N17_X1_roller_2_spacer_2,N17,N17/X1,Roof servo guide,"steel or brass, turned",8.0x8.2x8.0,0.24,0.5,Keeps the roller in the middle.,1
+feeds_N17_X1_roller_2_pin,N17,N17/X1,Roof servo guide,"steel, ground pin 5h6",5.0x47.6x5.0,0.93,1.2,Lies in the groove from above. The washers of two screws beside the groove keep it there. Push it outwards with shims until the belt is tight.,1
+feeds_N17_X1_roof_arm,N17,N17/X1,Roof servo guide,EN AW-6082,26.0x52.0x35.8,46.54,48.4,"Holds the upper run of the belt round the slide. Clamp the belt before the slide goes in, then screw the arm to the roof from above.",1
+feeds_N17_X1_roof_clamp,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x8",26.0x24.0x6.4,3.21,4.0,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
+feeds_N17_X1_lug,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x8",40.0x24.0x7.8,7.2,7.5,"Both ends of the belt lie on it, 20 mm each.",1
+feeds_N17_X1_lug_clamp,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x6",40.0x24.0x5.4,4.18,5.2,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
+feeds_N17_X1_idler_bracket,N17,N17/X1,Roof servo guide,"EN AW-6082, angle 50x40x6",51.0x45.0x36.0,19.65,82.6,Cut from a standard angle.,1
+feeds_N17_X1_motor_bracket,N17,N17/X1,Roof servo guide,"EN AW-6082, angle 50x50x6",67.0x45.0x45.0,24.15,135.7,"Three slots to tension the belt. Bore 25H7 for the centring of the gearhead, its four holes are countersunk from the side of the belt.",1
+feeds_N17_X1_idler,N17,N17/X1,Roof servo guide,"POM, turned",23.0x11.0x23.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
+feeds_N17_X1_idler_spacer,N17,N17/X1,Roof servo guide,"steel or brass, turned",8.0x7.5x8.0,0.22,0.5,Keeps the flange off the plate.,1
+feeds_N17_X1_arm,N17,N17/X1,Roof servo guide,EN AW-6082,30.0x52.0x46.3,17.63,72.2,Goes through the slot in the roof when the slide is pushed in.,1
+feeds_N17_X1_head,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x6",30.0x23.0x6.0,3.76,4.1,"Screw it on the arm from above the roof, then lay both ends of the belt on it.",1
+feeds_N17_X1_belt_clamp,N17,N17/X1,Roof servo guide,"EN AW-6082, flat bar 25x6",30.0x23.2x5.4,2.91,3.8,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
+feeds_N17_X1_cover,N17,N17/X1,Roof servo guide,"EN AW-6082, sheet 1.5 mm, folded",757.0x70.0x41.0,167.38,2172.6,"Covers the belt, so that nobody can reach into it. Open at the motor.",1
+feeds_E-Conversion_Y1_bar_left,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, bar 35x28",28.0x310.0x35.0,299.01,303.8,"Top face milled flat within 0.02 mm. Twelve M3 threads for the rail, four M4 below for the plates of motor and idler. Three M4 screws, heads 20 mm deep.",1
+feeds_E-Conversion_Y1_bar_right,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, bar 35x28",28.0x310.0x35.0,299.01,303.8,"Top face milled flat within 0.02 mm. Twelve M3 threads for the rail, four M4 below for the plates of motor and idler. Three M4 screws, heads 20 mm deep. Glue the printed holders of the two limit switches to the outer side with epoxy, 23 to 37 mm and 263 to 277 mm from the front end, tops 1 mm under the upper edge. Roughen both faces first.",1
+feeds_E-Conversion_Y1_truck,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, plate 10 mm",160.0x100.0x10.0,157.74,160.0,"Eight M3 screws into the two carriages. Two M4 threads for the extension beam, its holes stay as drawn.",1
+feeds_E-Conversion_Y1_arm,E-Conversion,E-Conversion/Y1,Servo belt stage,EN AW-6082,10.6x40.0x44.5,18.57,18.9,"Lead both ends of the belt onto it on the bench, clamp them, then lower it between the two bars and screw the truck to it from above.",1
+feeds_E-Conversion_Y1_belt_clamp,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, flat bar 5 mm",5.0x40.0x22.5,3.57,4.5,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
+feeds_E-Conversion_Y1_motor_plate,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, plate 6 mm",74.0x91.0x6.0,36.62,40.4,"The holes of the motor are slots, 4 mm long, to tension the belt.",1
+feeds_E-Conversion_Y1_idler_plate,E-Conversion,E-Conversion/Y1,Servo belt stage,"EN AW-6082, plate 6 mm",74.0x56.0x6.0,24.28,24.9,,1
+feeds_E-Conversion_Y1_idler,E-Conversion,E-Conversion/Y1,Servo belt stage,"POM, turned",23.0x23.0x11.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
+feeds_E-Conversion_Y1_idler_spacer,E-Conversion,E-Conversion/Y1,Servo belt stage,"steel or brass, turned",8.0x8.0x3.0,0.09,0.2,Keeps the flange off the plate.,1
+feeds_N18_X1_bar_front_1,N18,N18/X1,Motor guide-1,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,364.37,365.8,"Mill the top of all four bars in one clamping. M5 threads below, M3 threads above, every 50 mm.",1
+feeds_N18_X1_bar_front_2,N18,N18/X1,Motor guide-1,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,364.37,365.8,"Mill the top of all four bars in one clamping. M5 threads below, M3 threads above, every 50 mm.",1
+feeds_N18_X1_bar_rear_1,N18,N18/X1,Motor guide-1,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,364.37,365.8,"Mill the top of all four bars in one clamping. M5 threads below, M3 threads above, every 50 mm.",1
+feeds_N18_X1_bar_rear_2,N18,N18/X1,Motor guide-1,"EN AW-6082, flat bar 25x20, milled to 19",770.0x25.0x19.0,364.37,365.8,"Mill the top of all four bars in one clamping. M5 threads below, M3 threads above, every 50 mm.",1
+feeds_N18_X1_motor_plate,N18,N18/X1,Motor guide-1,"EN AW-6082, plate 8 mm",60.0x80.0x8.0,32.09,38.4,"Four slots to tension the belt. Bore 25H7 for the centring of the gearhead, its four holes are countersunk from below.",1
+feeds_N18_X1_idler,N18,N18/X1,Motor guide-1,"POM, turned",23.0x23.0x11.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
+feeds_N18_X1_idler_spacer,N18,N18/X1,Motor guide-1,"steel or brass, turned",8.0x8.0x6.5,0.19,0.4,Keeps the flange off the plate.,1
+feeds_N18_X1_arm,N18,N18/X1,Motor guide-1,EN AW-6082,40.0x14.1x25.5,14.03,14.4,Clamp both ends of the belt on it before it goes under the saddle.,1
+feeds_N18_X1_belt_clamp,N18,N18/X1,Motor guide-1,"EN AW-6082, flat bar 6 mm",40.0x6.0x24.5,4.89,5.9,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
+feeds_N20_Y2_a_wall,N20,N20/Y2,Belt way-1,"EN AW-6082, plate 12 mm",12.0x365.0x82.0,299.69,359.2,"Top face milled flat, 17 M3 threads for the rail. Four M5 threads below. Four screws and the axle of the idler go in from the outer side.",1
+feeds_N20_Y2_a_plate,N20,N20/Y2,Belt way-1,"EN AW-6082, plate 6 mm",78.0x42.0x6.0,17.0,19.7,Window for the actuator. The guide post is screwed on from below.,1
+feeds_N20_Y2_a_arm,N20,N20/Y2,Belt way-1,EN AW-6082,18.0x20.0x37.9,13.41,13.6,"Clamp both ends of the belt on it, then screw it under the plate.",1
+feeds_N20_Y2_a_belt_clamp,N20,N20/Y2,Belt way-1,EN AW-6082,18.0x20.0x7.6,2.18,2.7,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
+feeds_N20_Y2_a_cradle,N20,N20/Y2,Belt way-1,EN AW-6082,11.8x33.0x21.0,7.89,8.2,The strap presses the actuator against it.,1
+feeds_N20_Y2_a_strap,N20,N20/Y2,Belt way-1,"steel, bright flat 3 mm",3.0x33.0x20.5,1.94,2.0,Screw it on before the arm.,1
+feeds_N20_Y2_a_guide_post,N20,N20/Y2,Belt way-1,"steel, 6h6 rod, hardened",6.0x6.0x38.0,0.98,1.4,"M4 thread, 9 deep, in the lower end.",1
+feeds_N20_Y2_a_lift_block,N20,N20/Y2,Belt way-1,EN AW-6082,34.0x31.0x10.0,9.77,10.5,Bore 8H7 for the bushing. The crossbar lies on it.,1
+feeds_N20_Y2_a_motor_plate,N20,N20/Y2,Belt way-1,"EN AW-6082, plate 8 mm",8.0x54.0x56.0,19.38,24.2,"The holes of the motor are slots, 4 mm long, to tension the belt.",1
+feeds_N20_Y2_a_idler,N20,N20/Y2,Belt way-1,"POM, turned",11.0x23.0x23.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
+feeds_N20_Y2_a_idler_spacer,N20,N20/Y2,Belt way-1,"steel or brass, turned",3.5x8.0x8.0,0.1,0.2,Keeps the flange off the plate.,1
+feeds_N20_Y2_b_wall,N20,N20/Y2,Belt way1,"EN AW-6082, plate 12 mm",12.0x365.0x82.0,299.69,359.2,"Top face milled flat, 17 M3 threads for the rail. Four M5 threads below. Four screws and the axle of the idler go in from the outer side.",1
+feeds_N20_Y2_b_plate,N20,N20/Y2,Belt way1,"EN AW-6082, plate 6 mm",78.0x42.0x6.0,17.0,19.7,Window for the actuator. The guide post is screwed on from below.,1
+feeds_N20_Y2_b_arm,N20,N20/Y2,Belt way1,EN AW-6082,18.0x20.0x37.9,13.41,13.6,"Clamp both ends of the belt on it, then screw it under the plate.",1
+feeds_N20_Y2_b_belt_clamp,N20,N20/Y2,Belt way1,EN AW-6082,18.0x20.0x7.6,2.18,2.7,Pocket 1.8 mm deep pinches the belt of 2.2 mm.,1
+feeds_N20_Y2_b_cradle,N20,N20/Y2,Belt way1,EN AW-6082,11.8x33.0x21.0,7.89,8.2,The strap presses the actuator against it.,1
+feeds_N20_Y2_b_strap,N20,N20/Y2,Belt way1,"steel, bright flat 3 mm",3.0x33.0x20.5,1.94,2.0,Screw it on before the arm.,1
+feeds_N20_Y2_b_guide_post,N20,N20/Y2,Belt way1,"steel, 6h6 rod, hardened",6.0x6.0x38.0,0.98,1.4,"M4 thread, 9 deep, in the lower end.",1
+feeds_N20_Y2_b_lift_block,N20,N20/Y2,Belt way1,EN AW-6082,34.0x31.0x10.0,9.77,10.5,Bore 8H7 for the bushing. The crossbar lies on it.,1
+feeds_N20_Y2_b_motor_plate,N20,N20/Y2,Belt way1,"EN AW-6082, plate 8 mm",8.0x54.0x56.0,19.38,24.2,"The holes of the motor are slots, 4 mm long, to tension the belt.",1
+feeds_N20_Y2_b_idler,N20,N20/Y2,Belt way1,"POM, turned",11.0x23.0x23.0,2.24,5.8,Two seats 11H7 x 4 for the bearings.,1
+feeds_N20_Y2_b_idler_spacer,N20,N20/Y2,Belt way1,"steel or brass, turned",3.5x8.0x8.0,0.1,0.2,Keeps the flange off the plate.,1
+feeds_N17_F5_a_bed,N17,N17/F5,Powered belt -86,"EN AW-6082, flat bar",446.0x26.0x10.0,115.3,115.9,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N17_F5_a_side_motor,N17,N17/F5,Powered belt -86,"EN AW-6082, plate 5 mm",520.0x5.0x44.3,106.53,115.1,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N17_F5_a_side_free,N17,N17/F5,Powered belt -86,"EN AW-6082, plate 5 mm",520.0x5.0x44.3,107.66,115.1,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N17_F5_a_foot_1,N17,N17/F5,Powered belt -86,"EN AW-6082, bar",20.0x28.0x21.9,11.67,12.3,"Screw it down first, then lower the conveyor over it and fix it from both sides.",1
+feeds_N17_F5_a_foot_2,N17,N17/F5,Powered belt -86,"EN AW-6082, bar",20.0x28.0x16.9,8.94,9.5,"Screw it down first, then lower the conveyor over it and fix it from both sides.",1
+feeds_N17_F5_a_foot_3,N17,N17/F5,Powered belt -86,"EN AW-6082, bar",20.0x28.0x12.4,6.49,6.9,"Screw it down first, then lower the conveyor over it and fix it from both sides.",1
+feeds_N17_F5_a_tail_roller,N17,N17/F5,Powered belt -86,"POM, turned",15.8x26.0x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N17_F5_a_tail_axle,N17,N17/F5,Powered belt -86,"steel, 6h6 pin, M4 thread at both ends",6.0x28.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N17_F5_b_bed,N17,N17/F5,Powered belt 30,"EN AW-6082, flat bar",446.0x26.0x10.0,115.3,115.9,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N17_F5_b_side_free,N17,N17/F5,Powered belt 30,"EN AW-6082, plate 5 mm",520.0x5.0x44.3,107.66,115.1,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N17_F5_b_side_motor,N17,N17/F5,Powered belt 30,"EN AW-6082, plate 5 mm",520.0x5.0x44.3,106.53,115.1,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N17_F5_b_foot_1,N17,N17/F5,Powered belt 30,"EN AW-6082, bar",20.0x28.0x12.4,6.49,6.9,"Screw it down first, then lower the conveyor over it and fix it from both sides.",1
+feeds_N17_F5_b_foot_2,N17,N17/F5,Powered belt 30,"EN AW-6082, bar",20.0x28.0x16.9,8.94,9.5,"Screw it down first, then lower the conveyor over it and fix it from both sides.",1
+feeds_N17_F5_b_foot_3,N17,N17/F5,Powered belt 30,"EN AW-6082, bar",20.0x28.0x21.9,11.67,12.3,"Screw it down first, then lower the conveyor over it and fix it from both sides.",1
+feeds_N17_F5_b_tail_roller,N17,N17/F5,Powered belt 30,"POM, turned",15.8x26.0x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N17_F5_b_tail_axle,N17,N17/F5,Powered belt 30,"steel, 6h6 pin, M4 thread at both ends",6.0x28.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F6_0a_bed,N18,N18/F6,Powered track0-1,"EN AW-6082, flat bar",26.0x736.0x10.0,190.33,191.3,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F6_0a_side_free,N18,N18/F6,Powered track0-1,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,188.18,199.6,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_0a_side_motor,N18,N18/F6,Powered track0-1,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,187.05,199.6,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_0a_leg_1,N18,N18/F6,Powered track0-1,"EN AW-6082, bar",28.0x30.0x100.3,83.21,84.3,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_0a_leg_2,N18,N18/F6,Powered track0-1,"EN AW-6082, bar",28.0x30.0x95.6,79.25,80.3,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_0a_leg_3,N18,N18/F6,Powered track0-1,"EN AW-6082, bar",28.0x30.0x90.9,75.3,76.3,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_0a_tail_roller,N18,N18/F6,Powered track0-1,"POM, turned",26.0x15.8x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F6_0a_tail_axle,N18,N18/F6,Powered track0-1,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F6_0b_bed,N18,N18/F6,Powered track01,"EN AW-6082, flat bar",26.0x736.0x10.0,190.33,191.3,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F6_0b_side_motor,N18,N18/F6,Powered track01,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,187.05,199.6,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_0b_side_free,N18,N18/F6,Powered track01,"EN AW-6082, plate 5 mm",5.0x810.0x49.3,188.18,199.6,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_0b_leg_1,N18,N18/F6,Powered track01,"EN AW-6082, bar",28.0x30.0x100.3,83.21,84.3,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_0b_leg_2,N18,N18/F6,Powered track01,"EN AW-6082, bar",28.0x30.0x95.6,79.25,80.3,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_0b_leg_3,N18,N18/F6,Powered track01,"EN AW-6082, bar",28.0x30.0x90.9,75.3,76.3,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_0b_tail_roller,N18,N18/F6,Powered track01,"POM, turned",26.0x15.8x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F6_0b_tail_axle,N18,N18/F6,Powered track01,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F6_1a_bed,N18,N18/F6,Powered track1-1,"EN AW-6082, flat bar",26.0x505.9x10.0,130.71,131.5,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F6_1a_side_free,N18,N18/F6,Powered track1-1,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,134.44,142.9,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_1a_side_motor,N18,N18/F6,Powered track1-1,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,133.32,142.9,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_1a_leg_1,N18,N18/F6,Powered track1-1,"EN AW-6082, bar",28.0x30.0x99.7,82.7,83.8,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_1a_leg_2,N18,N18/F6,Powered track1-1,"EN AW-6082, bar",28.0x30.0x91.9,76.15,77.2,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_1a_tail_roller,N18,N18/F6,Powered track1-1,"POM, turned",26.0x15.9x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F6_1a_tail_axle,N18,N18/F6,Powered track1-1,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F6_1b_bed,N18,N18/F6,Powered track11,"EN AW-6082, flat bar",26.0x505.9x10.0,130.71,131.5,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F6_1b_side_motor,N18,N18/F6,Powered track11,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,133.32,142.9,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_1b_side_free,N18,N18/F6,Powered track11,"EN AW-6082, plate 5 mm",5.0x580.0x49.3,134.44,142.9,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_1b_leg_1,N18,N18/F6,Powered track11,"EN AW-6082, bar",28.0x30.0x99.7,82.7,83.8,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_1b_leg_2,N18,N18/F6,Powered track11,"EN AW-6082, bar",28.0x30.0x91.9,76.15,77.2,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_1b_tail_roller,N18,N18/F6,Powered track11,"POM, turned",26.0x15.9x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F6_1b_tail_axle,N18,N18/F6,Powered track11,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F6_2a_bed,N18,N18/F6,Powered track2-1,"EN AW-6082, flat bar",26.0x170.9x10.0,43.99,44.4,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F6_2a_side_free,N18,N18/F6,Powered track2-1,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,55.88,60.4,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_2a_side_motor,N18,N18/F6,Powered track2-1,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,54.75,60.4,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_2a_leg_1,N18,N18/F6,Powered track2-1,"EN AW-6082, bar",28.0x30.0x98.8,81.93,83.0,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_2a_leg_2,N18,N18/F6,Powered track2-1,"EN AW-6082, bar",28.0x30.0x92.5,76.61,77.7,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_2a_tail_roller,N18,N18/F6,Powered track2-1,"POM, turned",26.0x15.9x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F6_2a_tail_axle,N18,N18/F6,Powered track2-1,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F6_2b_bed,N18,N18/F6,Powered track21,"EN AW-6082, flat bar",26.0x170.9x10.0,43.99,44.4,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F6_2b_side_motor,N18,N18/F6,Powered track21,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,54.75,60.4,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_2b_side_free,N18,N18/F6,Powered track21,"EN AW-6082, plate 5 mm",5.0x245.0x49.3,55.88,60.4,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F6_2b_leg_1,N18,N18/F6,Powered track21,"EN AW-6082, bar",28.0x30.0x98.8,81.93,83.0,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_2b_leg_2,N18,N18/F6,Powered track21,"EN AW-6082, bar",28.0x30.0x92.5,76.61,77.7,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N18_F6_2b_tail_roller,N18,N18/F6,Powered track21,"POM, turned",26.0x15.9x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F6_2b_tail_axle,N18,N18/F6,Powered track21,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F7_a_bed,N18,N18/F7,Receiver belt-1,"EN AW-6082, flat bar",26.0x145.9x10.0,37.49,37.9,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F7_a_side_motor,N18,N18/F7,Receiver belt-1,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,43.75,48.7,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt. Bracket holes: 4 M3 thread, J448.",1
+feeds_N18_F7_a_side_free,N18,N18/F7,Receiver belt-1,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,44.85,48.7,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F7_a_tail_roller,N18,N18/F7,Receiver belt-1,"POM, turned",26.0x15.9x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F7_a_tail_axle,N18,N18/F7,Receiver belt-1,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F7_c_bed,N18,N18/F7,Pickup belt-1,"EN AW-6082, flat bar",26.0x82.5x10.0,20.98,21.4,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F7_c_side_free,N18,N18/F7,Pickup belt-1,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,31.51,34.6,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F7_c_side_motor,N18,N18/F7,Pickup belt-1,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,30.52,34.6,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F7_c_tail_roller,N18,N18/F7,Pickup belt-1,"POM, turned",26.0x15.8x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F7_c_tail_axle,N18,N18/F7,Pickup belt-1,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F7_b_bed,N18,N18/F7,Receiver belt1,"EN AW-6082, flat bar",26.0x145.9x10.0,37.49,37.9,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F7_b_side_free,N18,N18/F7,Receiver belt1,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,44.85,48.7,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F7_b_side_motor,N18,N18/F7,Receiver belt1,"EN AW-6082, plate 5 mm",5.0x220.0x44.3,43.75,48.7,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt. Bracket holes: 4 M3 thread, J452.",1
+feeds_N18_F7_b_tail_roller,N18,N18/F7,Receiver belt1,"POM, turned",26.0x15.9x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F7_b_tail_axle,N18,N18/F7,Receiver belt1,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F7_d_bed,N18,N18/F7,Pickup belt1,"EN AW-6082, flat bar",26.0x82.5x10.0,20.98,21.4,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N18_F7_d_side_motor,N18,N18/F7,Pickup belt1,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,30.43,34.6,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F7_d_side_free,N18,N18/F7,Pickup belt1,"EN AW-6082, plate 5 mm",5.0x156.5x44.3,31.51,34.6,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N18_F7_d_tail_roller,N18,N18/F7,Pickup belt1,"POM, turned",26.0x15.8x15.8,1.67,6.5,Bore for two bearings.,1
+feeds_N18_F7_d_tail_axle,N18,N18/F7,Pickup belt1,"steel, 6h6 pin, M4 thread at both ends",28.0x6.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N18_F7_d_lift_arm,N18,N18/F7,Pickup belt1,"EN AW-6082, one piece",26.0x103.5x29.0,26.82,78.0,"Joins the belt to the carriage of the lift behind it. Bracket holes: 4 M3 through, carriage, 3 M3 thread, nut.",1
+feeds_N11_Y2_a_bed,N11,N11/Y2,powered conveyor-1,"EN AW-6082, flat bar",17.0x189.2x8.0,25.38,25.7,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N11_Y2_a_side_motor,N11,N11/Y2,powered conveyor-1,"EN AW-6082, plate 4 mm",4.0x260.0x42.1,39.29,43.8,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N11_Y2_a_side_free,N11,N11/Y2,powered conveyor-1,"EN AW-6082, plate 4 mm",4.0x260.0x42.1,40.19,43.8,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N11_Y2_a_leg_1,N11,N11/Y2,powered conveyor-1,"EN AW-6082, bar",19.0x20.0x47.5,17.57,18.1,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N11_Y2_a_leg_2,N11,N11/Y2,powered conveyor-1,"EN AW-6082, bar",19.0x20.0x40.8,15.01,15.5,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N11_Y2_a_tail_roller,N11,N11/Y2,powered conveyor-1,"POM, turned",17.0x12.6x12.7,0.8,2.7,Bore for two bearings.,1
+feeds_N11_Y2_a_tail_axle,N11,N11/Y2,powered conveyor-1,"steel, 6h6 pin, M4 thread at both ends",19.0x6.0x6.0,0.37,0.7,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N11_Y2_b_bed,N11,N11/Y2,powered conveyor1,"EN AW-6082, flat bar",17.0x189.2x8.0,25.38,25.7,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N11_Y2_b_side_free,N11,N11/Y2,powered conveyor1,"EN AW-6082, plate 4 mm",4.0x260.0x42.1,40.19,43.8,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N11_Y2_b_side_motor,N11,N11/Y2,powered conveyor1,"EN AW-6082, plate 4 mm",4.0x260.0x42.1,39.29,43.8,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N11_Y2_b_leg_1,N11,N11/Y2,powered conveyor1,"EN AW-6082, bar",19.0x20.0x47.5,17.57,18.1,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N11_Y2_b_leg_2,N11,N11/Y2,powered conveyor1,"EN AW-6082, bar",19.0x20.0x40.8,15.01,15.5,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N11_Y2_b_tail_roller,N11,N11/Y2,powered conveyor1,"POM, turned",17.0x12.6x12.7,0.8,2.7,Bore for two bearings.,1
+feeds_N11_Y2_b_tail_axle,N11,N11/Y2,powered conveyor1,"steel, 6h6 pin, M4 thread at both ends",19.0x6.0x6.0,0.37,0.7,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N20_X1_a_bed,N20,N20/X1,Covered drag belt-1,"EN AW-6082, flat bar",114.0x26.0x10.0,29.17,29.6,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N20_X1_a_side_free,N20,N20/X1,Covered drag belt-1,"EN AW-6082, plate 5 mm",188.0x5.0x53.1,30.57,49.9,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N20_X1_a_side_motor,N20,N20/X1,Covered drag belt-1,"EN AW-6082, plate 5 mm",188.0x5.0x53.1,30.33,49.9,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N20_X1_a_leg_1,N20,N20/X1,Covered drag belt-1,"EN AW-6082, bar",20.0x28.0x20.0,10.48,11.2,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N20_X1_a_leg_2,N20,N20/X1,Covered drag belt-1,"EN AW-6082, bar",20.0x28.0x17.3,8.92,9.7,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N20_X1_a_tail_roller,N20,N20/X1,Covered drag belt-1,"POM, turned",15.8x26.0x15.9,1.67,6.5,Bore for two bearings.,1
+feeds_N20_X1_a_tail_axle,N20,N20/X1,Covered drag belt-1,"steel, 6h6 pin, M4 thread at both ends",6.0x28.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N20_X1_b_bed,N20,N20/X1,Covered drag belt1,"EN AW-6082, flat bar",114.0x26.0x10.0,29.17,29.6,"The belt slides on it. Break the edges, then rub in dry PTFE spray. M4 threads in both flanks.",1
+feeds_N20_X1_b_side_free,N20,N20/X1,Covered drag belt1,"EN AW-6082, plate 5 mm",188.0x5.0x53.1,30.57,49.9,"Cut to outline. Seat 16H7 for the bearing 625. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N20_X1_b_side_motor,N20,N20/X1,Covered drag belt1,"EN AW-6082, plate 5 mm",188.0x5.0x53.1,30.33,49.9,"Cut to outline. Pilot hole and four holes for the motor. The slot at the other end, countersunk along its length, tensions the belt.",1
+feeds_N20_X1_b_leg_1,N20,N20/X1,Covered drag belt1,"EN AW-6082, bar",20.0x28.0x17.3,8.92,9.7,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N20_X1_b_leg_2,N20,N20/X1,Covered drag belt1,"EN AW-6082, bar",20.0x28.0x20.0,10.48,11.2,"Two M5 threads in the lower end, two in each flank.",1
+feeds_N20_X1_b_tail_roller,N20,N20/X1,Covered drag belt1,"POM, turned",15.8x26.0x15.9,1.67,6.5,Bore for two bearings.,1
+feeds_N20_X1_b_tail_axle,N20,N20/X1,Covered drag belt1,"steel, 6h6 pin, M4 thread at both ends",6.0x28.0x6.0,0.6,1.0,"Clamped between the side plates by two countersunk screws, which slide in the slots.",1
+feeds_N01_F4_a_plate_inner,N01,N01/F4,transfer belt-1,"EN AW-6082, plate 6 mm",6.0x93.2x42.0,13.67,23.5,"Two slots: push the whole drive back to tension the belt, then tighten.",1
+feeds_N01_F4_a_plate_outer,N01,N01/F4,transfer belt-1,"EN AW-6082, plate 6 mm",6.0x93.2x42.0,15.02,23.5,"Two slots: push the whole drive back to tension the belt, then tighten.",1
+feeds_N01_F4_a_drive_roller,N01,N01/F4,transfer belt-1,"steel, turned, with 2 mm rubber vulcanised or glued on",28.0x19.1x19.1,7.4,10.2,"Bore 5H7, two M3 grub screws, sunk below the rubber: tighten them before the belt goes on. Crown it by 0.2 mm so that the belt stays in the middle.",1
+feeds_N01_F4_a_tip_roller,N01,N01/F4,transfer belt-1,"steel, turned",23.2x13.2x13.2,2.0,4.0,Bore 8H7 for two bearings MR84.,1
+feeds_N01_F4_a_snub_roller,N01,N01/F4,transfer belt-1,"POM, turned",24.0x10.0x10.0,1.57,2.4,Lifts the return run into the groove.,1
+feeds_N01_F4_b_plate_inner,N01,N01/F4,transfer belt1,"EN AW-6082, plate 6 mm",6.0x93.2x42.0,13.67,23.5,"Two slots: push the whole drive back to tension the belt, then tighten.",1
+feeds_N01_F4_b_plate_outer,N01,N01/F4,transfer belt1,"EN AW-6082, plate 6 mm",6.0x93.2x42.0,15.02,23.5,"Two slots: push the whole drive back to tension the belt, then tighten.",1
+feeds_N01_F4_b_drive_roller,N01,N01/F4,transfer belt1,"steel, turned, with 2 mm rubber vulcanised or glued on",28.0x19.1x19.1,7.4,10.2,"Bore 5H7, two M3 grub screws, sunk below the rubber: tighten them before the belt goes on. Crown it by 0.2 mm so that the belt stays in the middle.",1
+feeds_N01_F4_b_tip_roller,N01,N01/F4,transfer belt1,"steel, turned",23.2x13.2x13.2,2.0,4.0,Bore 8H7 for two bearings MR84.,1
+feeds_N01_F4_b_snub_roller,N01,N01/F4,transfer belt1,"POM, turned",24.0x10.0x10.0,1.57,2.4,Lifts the return run into the groove.,1
+feeds_N17_scale_deck,N17,N17/F5,Scale,"EN AW-6082, plate 10 mm",520.0x192.0x10.0,996.04,998.4,M6 threads over the load buttons. Two bushes 6x10x10 in the middle keep it in place sideways.,1
+feeds_N17_scale_puck_1,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
+feeds_N17_scale_puck_2,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
+feeds_N17_scale_puck_3,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
+feeds_N17_scale_puck_4,N17,N17/F5,Scale,"EN AW-6082, turned",34.0x34.0x12.0,9.57,13.9,"Seat for a load button, with a slot for its cable.",1
+feeds_N17_scale_guide_pin_1,N17,N17/F5,Scale,"steel, turned",14.0x14.0x28.0,1.33,5.5,"M4 thread below, screwed on through the pan.",1
+feeds_N17_scale_guide_pin_2,N17,N17/F5,Scale,"steel, turned",14.0x14.0x28.0,1.33,5.5,"M4 thread below, screwed on through the pan.",1
+feeds_N09_F4_plate,N09,N09/F4,Heater fan,stainless steel 1.5 mm,108.0x88.0x1.6,14.87,15.2,Closes the well from inside. The two middle holes carry the fan: check their distance against the fan that was delivered.,1
+feeds_N09_F4_well,N09,N09/F4,Heater fan,"stainless steel 1 mm, rolled",80.0x80.0x26.0,6.45,166.4,Keeps the insulation out of the well.,1
+feeds_N09_F4_washer_frame,N09,N09/F4,Heater fan,steel 1.5 mm,108.0x88.0x1.5,6.58,14.3,Counter plate on top of the roof.,1
+feeds_N09_F4_coil_frame,N09,N09/F4,Heater fan,"stainless steel 1 mm, folded",132.0x83.0x24.4,15.98,267.3,"Under the plate, on the same four screws. Ceramic beads in the eight holes carry the coils.",1
+feeds_N08_F6_riser_1,N08,N08/F6,index peel and waste cassette 7,"EN AW-6082, flat bar 50x16",192.0x16.0x49.3,147.94,151.4,"Stands on edge under the grooved plate, milled to 49.3 mm.",1
+feeds_N08_F6_riser_2,N08,N08/F6,index peel and waste cassette 7,"EN AW-6082, flat bar 50x16",192.0x16.0x49.3,147.94,151.4,"Stands on edge under the grooved plate, milled to 49.3 mm.",1
+feeds_N08_F6_grooved_plate,N08,N08/F6,index peel and waste cassette 7,"EN AW-6082, plate 15 mm",192.0x160.0x14.5,407.09,445.4,"Eight grooves for 8 mm tape with a deeper groove for the pockets: 3.0 deep fits parts up to 2.6 mm. It reaches under the round holes, so the tip can go through them. The tape bends down over the front edge and is torn off there.",1
+feeds_N08_F6_cover_plate,N08,N08/F6,index peel and waste cassette 7,"stainless steel 0.8 mm, laser cut",192.0x133.0x0.8,19.43,20.4,"Eight windows for the tip, and behind each a slot where the cover film is drawn off upwards. Break all edges.",1
+feeds_N08_F6_shaft,N08,N08/F6,index peel and waste cassette 7,"steel, 8h6 rod",215.0x8.0x8.0,10.81,13.8,"Eight grooves 1.4 deep for O-rings 6x2, one under each spool.",1
+feeds_N08_F6_spool_0,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_spool_1,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_spool_2,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_spool_3,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_spool_4,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_spool_5,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_spool_6,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_spool_7,N08,N08/F6,index peel and waste cassette 7,"PETG, printed",19.0x26.0x26.0,3.78,12.8,Tape the end of the film to it. Pull it off the shaft when it is full.,1
+feeds_N08_F6_cheek_left,N08,N08/F6,index peel and waste cassette 7,"EN AW-6082, plate 6 mm",6.0x43.0x46.0,7.7,11.9,Bearing seat 16H7.,1
+feeds_N08_F6_cheek_right,N08,N08/F6,index peel and waste cassette 7,"EN AW-6082, plate 6 mm",6.0x43.0x46.0,7.7,11.9,Bearing seat 16H7.,1
+feeds_N08_F6_motor_bracket,N08,N08/F6,index peel and waste cassette 7,"steel 3 mm, bent",36.0x54.0x52.0,12.91,101.1,Shares the two screws of the right cheek. Mark the holes of the motor from the motor that was delivered.,1
+feeds_H-Datum-fixture_strap_strap,H-Datum-fixture,,Gripper,"steel 2 mm, bent",14.0x80.0x77.4,7.16,86.7,"Bend it 0.3 mm lower than the gearhead is high. Push it on from the end of the shaft before the pinion is fitted. Bracket holes: 2 M3 thread, Gripper.",1
+feeds_H-Polymer_F7_dry_box,H-Polymer,H-Polymer/F7,dry feed encoder,"acrylic 4 mm, laser cut and glued",94.0x220.0x220.0,503.65,4549.6,"Five panels. Rough the edges, glue with acrylic cement. The spool stands on two rollers.",1
+feeds_H-Polymer_F7_lid,H-Polymer,H-Polymer/F7,dry feed encoder,"acrylic 4 mm, laser cut",3.9x220.0x220.0,188.21,188.8,Foam seal 1 mm all round. Four thumb screws.,1
+feeds_H-Polymer_F7_axle_-1,H-Polymer,H-Polymer/F7,dry feed encoder,"steel, 8 mm rod",98.0x8.0x8.0,4.93,6.3,Glued into the inner panel.,1
+feeds_H-Polymer_F7_axle_1,H-Polymer,H-Polymer/F7,dry feed encoder,"steel, 8 mm rod",98.0x8.0x8.0,4.93,6.3,Glued into the inner panel.,1
+feeds_H-Polymer_F7_bracket,H-Polymer,H-Polymer/F7,dry feed encoder,"steel 4 mm, bent",50.0x50.0x75.0,22.37,187.5,Motor and extruder clamp it between them.,1
+feeds_N07_press_a_column,N07,N07/Z5,-1servo,"steel S235, flat bar 40x45",39.0x44.0x105.0,145.96,180.2,Both ends milled square and parallel within 0.02 mm. The groove guides the tongue of the ram plate.,1
+feeds_N07_press_a_head,N07,N07/Z5,-1servo,"steel S235, flat bar 60x25",102.0x60.0x24.0,128.82,146.9,"Seat for the thrust bearing below, seat 28H7 for the bearing 6001 above. Four M6 threads for the motor stand.",1
+feeds_N07_press_a_ram,N07,N07/Z5,-1servo,"steel C45, turned, 25h6 ground",48.0x48.0x109.0,49.77,251.1,"Bore 10H7 below for the shank of the crimp punch, held by an M5 set screw. Six M5 threads for the ball nut.",1
+feeds_N07_press_a_ram_plate,N07,N07/Z5,-1servo,"steel 6 mm, laser cut",59.8x48.0x6.0,9.36,17.2,Its tongue runs in the groove of the column and keeps the ram from turning. Grease it.,1
+feeds_N07_press_a_motor_plate,N07,N07/Z5,-1servo,"EN AW-6082, plate 10 mm",68.0x62.0x10.0,26.39,42.2,Four holes for the gearhead: mark them from the gearhead that was delivered.,1
+feeds_N07_press_a_die_holder,N07,N07/Z5,-1servo,"steel S235, flat bar 40x40",38.0x40.0x70.0,91.41,106.4,"Pocket 20 x 20 x 22 for the lower crimp die, held by an M5 set screw. Set it under the ram before the two dowel pins are drilled.",1
+feeds_N07_press_b_column,N07,N07/Z5,1servo,"steel S235, flat bar 40x45",39.0x44.0x105.0,145.96,180.2,Both ends milled square and parallel within 0.02 mm. The groove guides the tongue of the ram plate.,1
+feeds_N07_press_b_head,N07,N07/Z5,1servo,"steel S235, flat bar 60x25",102.0x60.0x24.0,128.82,146.9,"Seat for the thrust bearing below, seat 28H7 for the bearing 6001 above. Four M6 threads for the motor stand.",1
+feeds_N07_press_b_ram,N07,N07/Z5,1servo,"steel C45, turned, 25h6 ground",48.0x48.0x109.0,49.77,251.1,"Bore 10H7 below for the shank of the crimp punch, held by an M5 set screw. Six M5 threads for the ball nut.",1
+feeds_N07_press_b_ram_plate,N07,N07/Z5,1servo,"steel 6 mm, laser cut",59.8x48.0x6.0,9.36,17.2,Its tongue runs in the groove of the column and keeps the ram from turning. Grease it.,1
+feeds_N07_press_b_motor_plate,N07,N07/Z5,1servo,"EN AW-6082, plate 10 mm",68.0x62.0x10.0,26.39,42.2,Four holes for the gearhead: mark them from the gearhead that was delivered.,1
+feeds_N07_press_b_die_holder,N07,N07/Z5,1servo,"steel S235, flat bar 40x40",38.0x40.0x70.0,91.41,106.4,"Pocket 20 x 20 x 22 for the lower crimp die, held by an M5 set screw. Set it under the ram before the two dowel pins are drilled.",1
+feeds_N07_F12_a_cheek,N07,N07/F12,-1strip indexer,"EN AW-6082, plate 5 mm",5.0x78.0x130.0,48.25,50.7,"Carries the motor, the table and the foot.",1
+feeds_N07_F12_a_foot,N07,N07/F12,-1strip indexer,"EN AW-6082, flat bar",24.0x78.0x20.0,36.01,37.4,,1
+feeds_N07_F12_a_table,N07,N07/F12,-1strip indexer,"EN AW-6082, flat bar",26.0x78.0x23.8,42.46,48.3,"The strip lies on it, its edge with the holes over the wheel.",1
+feeds_N07_F12_a_pin_wheel,N07,N07/F12,-1strip indexer,"steel, turned, with ten pins 1.4 mm",8.5x15.2x14.9,0.83,1.9,"Bore 5H7, M3 set screw. The pins fit the holes of the strip: check pitch and hole against the strip that was delivered.",1
+feeds_N07_F12_a_cover,N07,N07/F12,-1strip indexer,"PETG, printed",26.0x74.0x10.2,11.37,19.6,Tunnel for the strip.,1
+feeds_N07_F12_b_cheek,N07,N07/F12,1strip indexer,"EN AW-6082, plate 5 mm",5.0x78.0x130.0,48.25,50.7,"Carries the motor, the table and the foot.",1
+feeds_N07_F12_b_foot,N07,N07/F12,1strip indexer,"EN AW-6082, flat bar",24.0x78.0x20.0,36.01,37.4,,1
+feeds_N07_F12_b_table,N07,N07/F12,1strip indexer,"EN AW-6082, flat bar",26.0x78.0x23.8,42.46,48.3,"The strip lies on it, its edge with the holes over the wheel.",1
+feeds_N07_F12_b_pin_wheel,N07,N07/F12,1strip indexer,"steel, turned, with ten pins 1.4 mm",8.5x15.2x14.9,0.83,1.9,"Bore 5H7, M3 set screw. The pins fit the holes of the strip: check pitch and hole against the strip that was delivered.",1
+feeds_N07_F12_b_cover,N07,N07/F12,1strip indexer,"PETG, printed",26.0x74.0x10.2,11.37,19.6,Tunnel for the strip.,1
+feeds_N07_F13_plate,N07,N07/F13,drive base,"EN AW-6082, plate 6 mm",59.0x99.0x6.0,27.03,35.0,Stands on four spacers over the motor.,1
+feeds_N07_F13_hub,N07,N07/F13,drive base,"steel, turned",20.0x20.0x41.0,12.0,16.4,"Bore 8H7, M4 set screw on the flat of the shaft.",1
+feeds_N07_F13_tyre,N07,N07/F13,drive base,polyurethane tube 20x30,30.0x30.0x34.0,13.35,30.6,"Pressed on, ground round on the running shaft.",1
+feeds_N07_F13_lever,N07,N07/F13,drive base,"steel S235, plate 6 mm",58.0x18.0x6.0,4.49,6.3,Turns on a shoulder screw. M8 thread for the pin of the roll.,1
+feeds_N07_F13_roll_pin,N07,N07/F13,drive base,"steel, turned, 8h6",12.0x12.0x38.5,2.0,5.5,"M8 thread below, ring groove above.",1
+feeds_N07_F13_idle_roll,N07,N07/F13,drive base,"POM, turned",30.0x30.0x30.0,15.16,27.0,Bore 16H7 for two bearings 688. V groove 1 mm deep at the height of the wire.,1
+feeds_N07_F13_spring_block,N07,N07/F13,drive base,"EN AW-6082, bar",23.0x9.4x14.0,2.45,3.0,M5 set screw sets the spring.,1
+feeds_N07_scorer_a_body,N07,N07/X1,-1vacuum scorer,"EN AW-6082, bar",24.0x27.0x30.0,9.31,19.4,Two walls carry the pins of the levers. Screwed to the slide before the levers go in.,1
+feeds_N07_scorer_a_lever_left,N07,N07/X1,-1vacuum scorer,"steel C45, milled",16.5x8.3x45.9,2.72,6.3,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
+feeds_N07_scorer_a_blade_left,N07,N07/X1,-1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_a_lever_right,N07,N07/X1,-1vacuum scorer,"steel C45, milled",17.6x8.3x45.9,2.84,6.7,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
+feeds_N07_scorer_a_blade_right,N07,N07/X1,-1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_a_cam_bar,N07,N07/X1,-1vacuum scorer,"steel, bright flat 9x4",32.0x9.0x4.0,1.04,1.2,Stands still. Oil it lightly. The last 0.35 mm of its width sets the depth of the cut: lap it to size on sample wires.,1
+feeds_N07_scorer_a_bridge,N07,N07/X1,-1vacuum scorer,"steel, bright flat",5.6x50.0x9.0,1.82,2.5,Across the slide. Screwed to the two strips of the housing: drill them together.,1
+feeds_N07_scorer_a_funnel,N07,N07/X1,-1vacuum scorer,"PETG, printed",9.4x20.0x9.8,0.78,1.8,"Catches the piece of insulation. Hose 5 mm to the small extractor, over a 24 V valve.",1
+feeds_N07_scorer_b_body,N07,N07/X1,1vacuum scorer,"EN AW-6082, bar",24.0x27.0x30.0,9.31,19.4,Two walls carry the pins of the levers. Screwed to the slide before the levers go in.,1
+feeds_N07_scorer_b_lever_left,N07,N07/X1,1vacuum scorer,"steel C45, milled",16.5x8.3x45.9,2.72,6.3,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
+feeds_N07_scorer_b_blade_left,N07,N07/X1,1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_b_lever_right,N07,N07/X1,1vacuum scorer,"steel C45, milled",17.6x8.3x45.9,2.84,6.7,Arms 25.3 and 12.7 mm: the blade moves twice as far as the roller.,1
+feeds_N07_scorer_b_blade_right,N07,N07/X1,1vacuum scorer,"tool steel 1 mm, hardened",1.0x10.4x15.0,0.14,0.2,"V of 90 degrees, ground sharp from the outside. Try first with a strip from a bought V blade.",1
+feeds_N07_scorer_b_cam_bar,N07,N07/X1,1vacuum scorer,"steel, bright flat 9x4",32.0x9.0x4.0,1.04,1.2,Stands still. Oil it lightly. The last 0.35 mm of its width sets the depth of the cut: lap it to size on sample wires.,1
+feeds_N07_scorer_b_bridge,N07,N07/X1,1vacuum scorer,"steel, bright flat",5.6x50.0x9.0,1.82,2.5,Across the slide. Screwed to the two strips of the housing: drill them together.,1
+feeds_N07_scorer_b_funnel,N07,N07/X1,1vacuum scorer,"PETG, printed",9.4x20.0x9.8,0.78,1.8,"Catches the piece of insulation. Hose 5 mm to the small extractor, over a 24 V valve.",1
+feeds_N19_F8_block,N19,N19/F8,Peel and print cassette,"EN AW-6082, bar",36.0x36.5x8.0,9.93,10.5,"Holds the suction shoe, with the air duct to the back. M5 push fitting through the head plate.",1
+feeds_N19_F8_cheek_left,N19,N19/F8,Peel and print cassette,"steel 2 mm, laser cut",2.0x45.5x39.0,3.42,3.5,,1
+feeds_N19_F8_cheek_right,N19,N19/F8,Peel and print cassette,"steel 2 mm, laser cut",2.0x45.5x39.0,3.21,3.5,,1
+feeds_N19_F8_peel_edge,N19,N19/F8,Peel and print cassette,steel 1.6 mm,32.0x1.6x10.0,0.51,0.5,Edge rounded to 0.5 mm and polished. Glued and screwed to the front of the block.,1
+feeds_N19_F8_roll_pin,N19,N19/F8,Peel and print cassette,"steel, 5h9 rod",40.0x5.0x5.0,0.79,1.0,Pull it out to change the roll.,1
+feeds_N19_F8_drive_roller,N19,N19/F8,Peel and print cassette,steel with 1.5 mm rubber,24.0x9.4x9.4,1.57,2.1,"On the shaft of the small geared motor, journal 4 mm on the left.",1
+feeds_N19_F8_press_roller,N19,N19/F8,Peel and print cassette,"POM, turned",23.0x9.4x9.4,1.6,2.0,Pressed on by a rubber ring at both ends.,1
+feeds_N09_gate_packer_L,N09,N09/Z2,Shutter,steel 1 mm,17.0x1.0x245.0,4.13,4.2,Gives the 25 mm board its play.,1
+feeds_N09_gate_front_L,N09,N09/Z2,Shutter,steel 2 mm,28.0x2.0x245.0,13.59,13.7,Countersunk from the front. Smooth the edge that touches the shutter.,1
+feeds_N09_gate_back_L,N09,N09/Z2,Shutter,steel 2 mm,28.0x2.0x120.0,6.65,6.7,Takes over from the oven wall above the roof. Countersunk from the back.,1
+feeds_N09_gate_packer_R,N09,N09/Z2,Shutter,steel 1 mm,17.0x1.0x245.0,4.13,4.2,Gives the 25 mm board its play.,1
+feeds_N09_gate_front_R,N09,N09/Z2,Shutter,steel 2 mm,28.0x2.0x245.0,13.59,13.7,Countersunk from the front. Smooth the edge that touches the shutter.,1
+feeds_N09_gate_back_R,N09,N09/Z2,Shutter,steel 2 mm,28.0x2.0x120.0,6.65,6.7,Takes over from the oven wall above the roof. Countersunk from the back.,1
+feeds_C-Receiver_matrix_plate,C-Receiver-adapter,,matrix,"glass-epoxy G10, 5 mm",96.0x5.0x50.0,23.08,24.0,"84 holes in four rows, 4 mm apart. Solder one wire in each eyelet, number the rows A to D.",1
+feeds_C-Receiver_matrix_angle_1,C-Receiver-adapter,,matrix,steel angle 2 mm,16.0x16.0x14.0,0.85,3.6,,1
+feeds_C-Receiver_matrix_angle_2,C-Receiver-adapter,,matrix,steel angle 2 mm,16.0x16.0x14.0,0.85,3.6,,1
+feeds_E-Linear_foot_foot,E-Linear,,probe foot,"glass-epoxy G10, 15 mm",33.0x20.0x15.0,7.45,9.9,"Bore 6 for the shank of the probe, held by an M3 set screw. Two M3 screws into the head.",1
+feeds_E-Winder_coupler_sleeve,E-Winder,,Coupler,"steel, bright flat bar 12x10 mm",40.0x10.0x12.0,3.76,4.8,"Bore 5H7 right through, then slit from above. The clamping screws run above the shaft.",1
+feeds_N13_toggle_0_body,N13,,Toggle0,"steel, bright flat 30x50",30.0x50.0x64.1,68.74,96.2,Bore 6H7 through both cheeks. Mill the channel 14.1 wide for the ram.,1
+feeds_N13_toggle_0_cover,N13,,Toggle0,steel 5 mm,30.0x31.0x5.0,4.47,4.7,"Closes the channel, the ram moves freely under it.",1
+feeds_N13_toggle_0_pin,N13,,Toggle0,"steel, dowel pin 6x30",30.0x6.0x6.0,0.85,1.1,Glued into the cam.,1
+feeds_N13_toggle_0_cam,N13,,Toggle0,"silver steel, turned",18.0x14.0x14.0,2.23,3.5,Bore 1.9 mm off centre. M5 thread for the lever. Harden it.,1
+feeds_N13_toggle_0_ram,N13,,Toggle0,"steel, bright 14x14",14.0x92.0x14.0,16.9,18.0,Groove below for the spring that pulls it back. M6 thread in front.,1
+feeds_N13_toggle_0_stop_pin,N13,,Toggle0,"steel, dowel pin 3x12",3.0x3.0x12.1,0.09,0.1,,1
+feeds_N13_toggle_1_body,N13,,Toggle1,"steel, bright flat 30x50",30.0x50.0x64.1,68.74,96.2,Bore 6H7 through both cheeks. Mill the channel 14.1 wide for the ram.,1
+feeds_N13_toggle_1_cover,N13,,Toggle1,steel 5 mm,30.0x31.0x5.0,4.47,4.7,"Closes the channel, the ram moves freely under it.",1
+feeds_N13_toggle_1_pin,N13,,Toggle1,"steel, dowel pin 6x30",30.0x6.0x6.0,0.85,1.1,Glued into the cam.,1
+feeds_N13_toggle_1_cam,N13,,Toggle1,"silver steel, turned",18.0x14.0x14.0,2.23,3.5,Bore 1.9 mm off centre. M5 thread for the lever. Harden it.,1
+feeds_N13_toggle_1_ram,N13,,Toggle1,"steel, bright 14x14",14.0x92.0x14.0,16.9,18.0,Groove below for the spring that pulls it back. M6 thread in front.,1
+feeds_N13_toggle_1_stop_pin,N13,,Toggle1,"steel, dowel pin 3x12",3.0x3.0x12.1,0.09,0.1,,1
+feeds_N15_feedsocket_face,N15,,feedsocket,"EN AW-6082, turned",18.0x35.0x18.0,4.41,11.3,"M12x1 thread behind the plate, nut and hose. Groove for an O-ring 10x2, 1.5 deep.",1
+feeds_N15_returnsocket_face,N15,,returnsocket,"EN AW-6082, turned",24.0x35.0x24.0,5.07,20.2,"M12x1 thread behind the plate, nut and hose. Groove for an O-ring 14x2, 1.5 deep.",1
+feeds_N16_wiper_bar,N16,,Vacuum shuttle,"EN AW-6082, flat bar 30x10",30.0x222.0x9.0,36.1,59.9,"The thick end carries the bracket of the slide. Mill the rest down to 5 mm. Bracket holes: 2 M3 thread, J420.",1
+feeds_N16_print_bar_bar,N16,,Enclosed print bar,"EN AW-6082, bar",174.0x21.3x40.0,74.48,148.3,"The lower face leans 60 degrees. Two holes 5.5 for M5 screws from below into the slider of the pressure drive: put them in before the blade. Five M3 threads for the clamp strip, one in each end.",1
+feeds_N16_print_bar_blade,N16,,Enclosed print bar,"spring steel strip 0.2 mm, 28x172",172.0x14.4x24.5,1.38,60.7,Break the lower edge with a stone. Turn it round when it is worn.,1
+feeds_N16_print_bar_clamp_strip,N16,,Enclosed print bar,"steel, bright flat 15x3",174.0x11.1x15.3,8.58,29.6,"Five holes 3.4 mm, countersunk.",1
+feeds_N16_print_bar_end_left,N16,,Enclosed print bar,POM 3 mm,3.0x16.2x48.4,2.22,2.4,1.5 mm above the foil. Tape under its edge if paste creeps out.,1
+feeds_N16_print_bar_end_right,N16,,Enclosed print bar,POM 3 mm,3.0x16.2x48.4,2.22,2.4,1.5 mm above the foil. Tape under its edge if paste creeps out.,1
+feeds_N16_projector_housing,N16,,SPI projector,"PETG, printed black",80.0x100.0x82.0,388.21,656.0,"Bore for a lens M12x0.5 with a brass insert, slot for the film frame, air slots at the side. Paint the inside matt black.",1
+feeds_N16_projector_film_frame,N16,,SPI projector,"PETG, printed",27.6x67.8x2.9,4.52,5.4,Holds the stripe film between two cover glasses 24x24x0.15. Pull it out to the front.,1
+feeds_N16_projector_lid,N16,,SPI projector,"EN AW-6082, plate 4 mm",80.0x100.0x4.0,31.47,32.0,Cools the lamp. Hangs under the bridge on four M5 screws.,1
+feeds_N17_outer_guide_0_channel,N17,,outer cable guide -120,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_outer_guide_1_channel,N17,,outer cable guide 111,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_inner_guide_0_channel,N17,,inner cable guide -120,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_inner_guide_1_channel,N17,,inner cable guide 111,"EN AW-6082, sheet 1.5 mm, folded",30.0x9.0x370.0,24.9,99.9,PTFE tape inside.,1
+feeds_N17_leaf_leaf,N17,,outer leaf 0,"EN AW-6082, sheet 1 mm, folded",5.6x221.6x70.0,16.43,86.9,Five for each screen. Fold both edges the opposite way by 3 mm: they hook into the next leaf.,10
+feeds_N17_cup_pad,N17,,Cup -720 -48,"closed-cell sponge rubber EPDM, 10 mm",60.0x60.0x10.0,8.64,36.0,Cut with a sharp tube or a printed template. Glue it to the manifold.,4
+feeds_E-Drive_spring_array_block,E-Drive,,Spring array,glass-epoxy G10,60.0x21.0x15.0,18.04,18.9,Drill the ten holes in one setting. Press the sleeves in until they stand flush.,1
+feeds_E-Harness_test_block_block,E-Harness,,test module,POM,15.0x30.0x14.0,5.92,6.3,,1
+feeds_N01_stub_shaft_stub_shaft,N01,,Travel pinion,"steel C45, turned, 20h6",32.0x32.0x98.0,38.48,100.3,Bore 14H7 with clamp screw M6 for the gearbox shaft. Keyway 6 mm for the pinion. The lower end sits in a bearing 6004.,1
+feeds_A-Lead_finger_finger,A-Lead-comb,,Electric gripper L,"steel 2 mm, hardened",10.0x2.0x33.0,0.62,0.7,Two left and two right for each pair. Drill the two holes after the jaw of the gripper that was delivered.,8
+feeds_belt_clamp_toothed_plate,N17,,Roof servo guide,EN AW-6082,25.0x22.0x6.0,2.97,3.3,"Seven grooves 1.45 wide at 3.00 mm, 0.9 deep: mill them with a 1 mm cutter, or cut the plate from a bar of pulley stock.",14
+feeds_belt_clamp_flat_plate,N17,,Roof servo guide,steel 4 mm,25.0x22.0x4.0,2.13,2.2,,14
+feeds_reducing_bush_bush,N19,,Cascade 0 0,steel tube 5x0.5,5.0x5.0x12.0,0.08,0.3,,2

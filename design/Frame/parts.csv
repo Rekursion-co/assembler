@@ -1,0 +1,828 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Nest spacer,0,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+002,Nest spacer,1,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+003,Nest spacer,2,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+004,Nest spacer,3,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+005,Nest spacer,4,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+006,Nest spacer,5,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+007,Nest spacer,6,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+008,Nest spacer,7,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+009,Nest spacer,8,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+010,Nest spacer,9,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+011,Nest spacer,10,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+012,Nest spacer,11,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+013,Nest spacer,12,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+014,Nest spacer,13,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+015,Nest spacer,14,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+016,Nest spacer,15,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+017,Nest spacer,16,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+018,Nest spacer,17,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+019,Nest spacer,18,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+020,Nest spacer,19,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+021,Nest spacer,20,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+022,Nest spacer,21,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+023,Nest spacer,22,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
+024,Nest spacer,23,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
+025,Edge standard,24,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,48
+026,Edge standard,25,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,48
+027,Edge standard,26,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,48
+028,Edge standard,27,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,48
+029,Edge standard,28,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,38
+030,Edge standard,29,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+031,Edge standard,30,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,42
+032,Edge standard,31,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,30
+033,Edge standard,32,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,38
+034,Edge standard,33,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+035,Edge standard,34,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+036,Edge standard,35,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+037,Edge standard,36,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+038,Edge standard,37,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+039,Edge standard,38,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+040,Edge standard,39,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,36
+041,Edge standard,40,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,30
+042,Edge standard,41,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9236,38
+043,Shelf panel,42,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,523,10
+044,Shelf panel,43,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,542,10
+045,Shelf panel,44,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,502,8
+046,Shelf panel,45,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,481,10
+047,Shelf panel,46,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,449,8
+048,Shelf panel,47,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,531,6
+049,Shelf panel,48,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,384,8
+050,Shelf panel,49,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,500,4
+051,Shelf panel,50,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,360,10
+052,Shelf panel,51,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,540,8
+053,Shelf panel,52,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,12
+054,Shelf panel,53,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,11
+055,Shelf panel,54,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,14
+056,Shelf panel,55,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,12
+057,Shelf panel,56,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,11
+058,Shelf panel,57,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,338,14
+059,Shelf panel,58,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,349,6
+060,Shelf panel,59,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,473,8
+061,Shelf panel,60,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,505,10
+062,Shelf panel,61,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,497,8
+063,Shelf panel,62,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,423,10
+064,Shelf panel,63,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,8
+065,Shelf panel,64,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,418,8
+066,Shelf panel,65,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,533,10
+067,Shelf panel,66,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,534,8
+068,Shelf panel,67,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,548,12
+069,Shelf panel,68,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,11
+070,Shelf panel,69,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,14
+071,Shelf panel,70,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,12
+072,Shelf panel,71,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,11
+073,Shelf panel,72,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,621,2
+074,Shelf panel,73,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,644,2
+075,Shelf panel,74,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,481,2
+076,Shelf panel,75,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,384,2
+077,Shelf panel,76,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,0
+078,Shelf panel,77,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,488,4
+079,Shelf panel,78,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,458,4
+080,Shelf panel,79,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,2
+081,Shelf panel,80,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,448,6
+082,Shelf panel,81,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,653,4
+083,Shelf panel,82,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,340,5
+084,Shelf panel,83,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,3
+085,Shelf panel,84,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+086,Shelf panel,85,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+087,Shelf panel,86,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
+088,Shelf panel,87,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,401,6
+089,Shelf panel,88,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,425,4
+090,Shelf panel,89,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,467,2
+091,Shelf panel,90,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,545,5
+092,Shelf panel,91,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,497,4
+093,Shelf panel,92,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,394,3
+094,Shelf panel,93,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,560,4
+095,Shelf panel,94,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,868,2
+096,Shelf panel,95,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,606,4
+097,Shelf panel,96,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,464,6
+098,Shelf panel,97,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
+099,Shelf panel,98,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,3
+100,Shelf panel,99,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+101,Shelf panel,100,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+102,Shelf panel,101,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
+103,Shelf panel,102,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,799,10
+104,Shelf panel,103,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,596,4
+105,Shelf panel,104,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,619,4
+106,Shelf panel,105,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,616,4
+107,Shelf panel,106,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
+108,Shelf panel,107,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
+109,Shelf panel,108,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+110,Shelf panel,109,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
+111,Shelf panel,110,MAKE,"steel, S250 sheet and S350 tube",408x828x22,12.19,primer and one coat,mechanical,300,5
+112,Shelf panel,111,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,802,14
+113,Shelf panel,112,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,595,6
+114,Shelf panel,113,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,499,3
+115,Shelf panel,114,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,404,5
+116,Shelf panel,115,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,404,4
+117,Shelf panel,116,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,511,6
+118,Shelf panel,117,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,504,1
+119,Shelf panel,118,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,420,6
+120,Shelf panel,119,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,443,5
+121,Shelf panel,120,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,522,4
+122,Shelf panel,121,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
+123,Shelf panel,122,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
+124,Shelf panel,123,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
+125,Shelf panel,124,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+126,Shelf panel,125,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
+127,Shelf panel,126,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,799,10
+128,Shelf panel,127,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,651,2
+129,Shelf panel,128,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,515,4
+130,Shelf panel,129,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+131,Shelf panel,130,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
+132,Shelf panel,131,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,5
+133,Shelf panel,132,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+134,Shelf panel,133,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
+135,Shelf panel,134,MAKE,"steel, S250 sheet and S350 tube",408x828x22,12.19,primer and one coat,mechanical,300,5
+136,Shelf panel,135,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,802,14
+137,Shelf panel,136,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,494,6
+138,Shelf panel,137,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,384,2
+139,Shelf panel,138,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,391,6
+140,Shelf panel,139,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,417,4
+141,Shelf panel,140,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,417,4
+142,Shelf panel,141,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,422,4
+143,Shelf panel,142,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,400,2
+144,Shelf panel,143,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,420,6
+145,Shelf panel,144,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,607,4
+146,Shelf panel,145,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
+147,Shelf panel,146,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,3
+148,Shelf panel,147,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
+149,Shelf panel,148,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
+150,Shelf panel,149,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
+151,Deck beam,150,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,40
+152,Deck beam,151,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,56
+153,Deck beam,152,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,48
+154,Deck beam,153,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,48
+155,Deck beam,154,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,48
+156,Deck beam,155,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,48
+157,Deck beam,156,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,48
+158,Deck beam,157,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,5861,40
+159,Roof tie,158,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+160,Roof tie,159,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+161,Roof tie,160,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+162,Roof tie,161,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+163,Roof tie,162,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+164,Roof tie,163,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+165,Roof tie,164,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+166,Roof tie,165,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+167,Roof tie,166,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
+168,Rear anchor,167,MAKE,S275JR,26x4x790,0.645,zinc phosphate and oil,mechanical,400.0,6
+169,Bearer cheek,168,MAKE,S275JR,36x1630x100,46.0638,zinc phosphate and oil,mechanical,4100.0,37
+170,Tunnel bearer,169,MAKE,S275JR,26x1630x100,33.2683,zinc phosphate and oil,mechanical,4100.0,23
+171,Rear anchor,170,MAKE,S275JR,26x4x790,0.645,zinc phosphate and oil,mechanical,400.0,6
+172,Bearer cheek,171,MAKE,S275JR,36x1630x100,46.0638,zinc phosphate and oil,mechanical,4100.0,37
+173,Tunnel bearer,172,MAKE,S275JR,26x1630x100,33.2683,zinc phosphate and oil,mechanical,4100.0,23
+174,Rear anchor,173,MAKE,S275JR,26x4x790,0.645,zinc phosphate and oil,mechanical,400.0,6
+175,Bearer cheek,174,MAKE,S275JR,36x1630x100,46.0638,zinc phosphate and oil,mechanical,4100.0,37
+176,Tunnel bearer,175,MAKE,S275JR,26x1630x100,33.2683,zinc phosphate and oil,mechanical,4100.0,23
+177,Rear anchor,176,MAKE,S275JR,26x4x790,0.645,zinc phosphate and oil,mechanical,400.0,6
+178,Bearer cheek,177,MAKE,S275JR,36x1630x100,46.0638,zinc phosphate and oil,mechanical,4100.0,19
+179,Tunnel bearer,178,MAKE,S275JR,26x1630x100,33.2683,zinc phosphate and oil,mechanical,4100.0,42
+180,Tunnel divider,179,MAKE,EN AW-6082-T651,440x1630x20,38.7288,"clear anodise 10 um, mask bores",mechanical,4100.0,18
+181,Tunnel divider,180,MAKE,EN AW-6082-T651,440x1630x20,38.7288,"clear anodise 10 um, mask bores",mechanical,4100.0,18
+182,Tunnel divider,181,MAKE,EN AW-6082-T651,440x1630x20,38.7288,"clear anodise 10 um, mask bores",mechanical,4100.0,0
+183,Tunnel divider,182,MAKE,EN AW-6082-T651,440x1630x20,38.7288,"clear anodise 10 um, mask bores",mechanical,4100.0,18
+184,Tunnel divider,183,MAKE,EN AW-6082-T651,440x1630x20,38.7288,"clear anodise 10 um, mask bores",mechanical,4100.0,19
+185,Mast dock,184,MAKE,S275JR,1190x40x50,18.683,zinc phosphate and oil,mechanical,4100.0,0
+186,Mast dock,185,MAKE,S275JR,1190x40x50,18.683,zinc phosphate and oil,mechanical,4100.0,0
+187,Nest plate,186,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+188,Bed sill,187,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+189,Bed sill,188,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+190,Nest plate,189,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+191,Bed sill,190,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+192,Bed sill,191,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+193,Nest plate,192,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+194,Bed sill,193,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+195,Bed sill,194,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+196,Nest plate,195,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+197,Bed sill,196,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+198,Bed sill,197,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+199,Nest plate,198,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+200,Bed sill,199,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+201,Bed sill,200,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+202,Nest plate,201,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+203,Bed sill,202,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+204,Bed sill,203,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+205,Nest plate,204,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+206,Bed sill,205,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+207,Bed sill,206,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+208,Nest plate,207,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+209,Bed sill,208,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+210,Bed sill,209,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+211,Nest plate,210,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+212,Bed sill,211,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+213,Bed sill,212,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+214,Nest plate,213,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+215,Bed sill,214,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+216,Bed sill,215,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+217,Nest plate,216,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+218,Bed sill,217,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+219,Bed sill,218,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+220,Nest plate,219,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+221,Bed sill,220,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+222,Bed sill,221,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+223,Nest plate,222,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+224,Bed sill,223,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+225,Bed sill,224,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+226,Nest plate,225,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+227,Bed sill,226,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+228,Bed sill,227,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+229,Nest plate,228,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+230,Bed sill,229,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+231,Bed sill,230,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+232,Nest plate,231,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+233,Bed sill,232,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+234,Bed sill,233,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+235,Nest plate,234,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+236,Bed sill,235,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+237,Bed sill,236,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+238,Nest plate,237,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+239,Bed sill,238,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+240,Bed sill,239,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+241,Nest plate,240,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+242,Bed sill,241,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+243,Bed sill,242,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+244,Nest plate,243,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+245,Bed sill,244,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+246,Bed sill,245,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+247,Nest plate,246,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+248,Bed sill,247,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+249,Bed sill,248,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+250,Nest plate,249,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+251,Bed sill,250,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+252,Bed sill,251,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+253,Nest plate,252,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+254,Bed sill,253,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+255,Bed sill,254,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+256,Nest plate,255,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+257,Bed sill,256,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+258,Bed sill,257,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+259,Nest plate,258,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+260,Bed sill,259,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+261,Bed sill,260,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+262,Nest plate,261,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+263,Bed sill,262,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+264,Bed sill,263,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+265,Nest plate,264,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+266,Bed sill,265,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+267,Bed sill,266,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+268,Nest plate,267,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+269,Bed sill,268,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+270,Bed sill,269,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+271,Nest plate,270,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+272,Bed sill,271,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+273,Bed sill,272,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+274,Nest plate,273,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+275,Bed sill,274,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+276,Bed sill,275,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+277,Nest plate,276,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+278,Bed sill,277,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+279,Bed sill,278,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+280,Nest plate,279,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+281,Bed sill,280,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+282,Bed sill,281,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+283,Nest plate,282,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+284,Bed sill,283,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+285,Bed sill,284,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+286,Nest plate,285,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+287,Bed sill,286,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+288,Bed sill,287,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+289,Nest plate,288,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+290,Bed sill,289,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+291,Bed sill,290,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+292,Nest plate,291,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+293,Bed sill,292,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+294,Bed sill,293,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+295,Nest plate,294,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+296,Bed sill,295,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+297,Bed sill,296,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+298,Nest plate,297,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+299,Bed sill,298,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+300,Bed sill,299,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+301,Nest plate,300,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+302,Bed sill,301,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+303,Bed sill,302,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+304,Nest plate,303,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+305,Bed sill,304,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+306,Bed sill,305,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+307,Nest plate,306,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+308,Bed sill,307,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+309,Bed sill,308,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+310,Nest plate,309,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+311,Bed sill,310,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+312,Bed sill,311,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+313,Nest plate,312,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+314,Bed sill,313,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+315,Bed sill,314,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+316,Nest plate,315,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+317,Bed sill,316,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+318,Bed sill,317,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+319,Nest plate,318,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+320,Bed sill,319,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+321,Bed sill,320,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+322,Nest plate,321,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+323,Bed sill,322,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+324,Bed sill,323,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+325,Nest plate,324,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+326,Bed sill,325,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+327,Bed sill,326,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+328,Nest plate,327,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+329,Bed sill,328,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+330,Bed sill,329,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+331,Nest plate,330,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+332,Bed sill,331,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+333,Bed sill,332,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+334,Nest plate,333,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+335,Bed sill,334,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+336,Bed sill,335,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+337,Nest plate,336,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+338,Bed sill,337,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+339,Bed sill,338,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+340,Nest plate,339,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+341,Bed sill,340,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+342,Bed sill,341,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+343,Nest plate,342,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+344,Bed sill,343,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+345,Bed sill,344,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+346,Nest plate,345,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+347,Bed sill,346,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+348,Bed sill,347,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+349,Nest plate,348,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+350,Bed sill,349,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+351,Bed sill,350,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+352,Nest plate,351,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+353,Bed sill,352,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+354,Bed sill,353,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+355,Nest plate,354,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+356,Bed sill,355,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+357,Bed sill,356,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+358,Nest plate,357,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+359,Bed sill,358,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+360,Bed sill,359,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+361,Nest plate,360,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+362,Bed sill,361,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+363,Bed sill,362,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+364,Nest plate,363,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+365,Bed sill,364,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+366,Bed sill,365,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+367,Nest plate,366,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+368,Bed sill,367,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+369,Bed sill,368,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+370,Nest plate,369,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+371,Bed sill,370,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+372,Bed sill,371,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+373,Nest plate,372,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+374,Bed sill,373,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+375,Bed sill,374,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+376,Nest plate,375,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+377,Bed sill,376,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+378,Bed sill,377,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+379,Nest plate,378,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+380,Bed sill,379,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+381,Bed sill,380,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+382,Nest plate,381,MAKE,"steel, S250 sheet and S350 tube",430x440x5,7.43,primer and one coat,mechanical,400,6
+383,Bed sill,382,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+384,Bed sill,383,MAKE,"steel, S250 sheet and S350 tube",430x50x75,2.53,primer and one coat,mechanical,4100,9
+385,Tunnel riser,451,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
+386,Tunnel riser,452,MAKE,S275JR,120x6x466,2.6338,zinc phosphate and oil,mechanical,4100.0,0
+387,Tunnel riser,453,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
+388,Tunnel riser,454,MAKE,S275JR,120x6x466,2.6338,zinc phosphate and oil,mechanical,4100.0,0
+389,Tunnel riser,455,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
+390,Tunnel riser,456,MAKE,S275JR,120x6x466,2.6338,zinc phosphate and oil,mechanical,4100.0,0
+391,Tunnel riser,457,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
+392,Tunnel riser,458,MAKE,S275JR,76x6x466,1.6681,zinc phosphate and oil,mechanical,4100.0,0
+393,Deck foot,459,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+394,Deck foot,460,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+395,Deck foot,461,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+396,Deck foot,462,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+397,Deck foot,463,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+398,Deck foot,464,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+399,Deck foot,465,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+400,Deck foot,466,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+401,Deck foot,467,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+402,Deck foot,468,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+403,Deck foot,469,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+404,Deck foot,470,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+405,Deck foot,471,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+406,Deck foot,472,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+407,Deck foot,473,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+408,Deck foot,474,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8778,10
+409,Sill,475,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
+410,Sill,476,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
+411,Sill,477,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,8
+412,Sill,478,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,16
+413,Sill,479,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,12
+414,Sill,480,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,8
+415,Sill,481,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,20
+416,Sill,482,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,4
+417,Sill,483,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,4
+418,Sill,484,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,8
+419,Sill,485,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,8
+420,Sill,486,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,8
+421,Sill,487,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,4
+422,Sill,488,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,12
+423,Sill,489,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,8
+424,Sill,490,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
+425,Sill,491,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,12
+426,Sill,492,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,16
+427,Sill,493,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,12
+428,Sill,494,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,8
+429,Sill,495,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,16
+430,Sill,496,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,8
+431,Sill,497,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,4
+432,Sill,498,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,8
+433,Sill,499,MAKE,"steel, S250 sheet and S350 tube",1190x50x100,14.78,primer and one coat,mechanical,4100,12
+434,Sill,500,MAKE,"steel, S250 sheet and S350 tube",670x50x100,8.54,primer and one coat,mechanical,4100,8
+435,Sill,501,MAKE,"steel, S250 sheet and S350 tube",330x50x100,4.46,primer and one coat,mechanical,4100,4
+436,Sill,502,MAKE,"steel, S250 sheet and S350 tube",1100x50x100,13.7,primer and one coat,mechanical,4100,16
+437,Shelf tie,503,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+438,Shelf tie,504,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+439,Shelf tie,505,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+440,Shelf tie,506,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+441,Shelf tie,507,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+442,Shelf tie,508,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+443,Shelf tie,509,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+444,Shelf tie,510,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+445,Shelf tie,511,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+446,Shelf tie,512,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+447,Shelf tie,513,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+448,Shelf tie,514,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+449,Shelf tie,515,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+450,Shelf tie,516,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+451,Shelf tie,517,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+452,Shelf tie,518,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+453,Shelf tie,519,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+454,Shelf tie,520,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+455,Shelf tie,521,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+456,Shelf tie,522,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+457,Shelf tie,523,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+458,Shelf tie,524,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+459,Shelf tie,525,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+460,Shelf tie,526,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+461,Shelf tie,527,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,6
+462,Shelf tie,528,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+463,Shelf tie,529,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+464,Shelf tie,530,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+465,Shelf tie,531,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+466,Shelf tie,532,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+467,Shelf tie,533,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+468,Shelf tie,534,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+469,Shelf tie,535,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+470,Shelf tie,536,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+471,Shelf tie,537,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+472,Shelf tie,538,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+473,Shelf tie,539,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+474,Shelf tie,540,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+475,Shelf tie,541,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+476,Shelf tie,542,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,6
+477,Shelf tie,543,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+478,Shelf tie,544,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+479,Shelf tie,545,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+480,Shelf tie,546,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+481,Shelf tie,547,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+482,Shelf tie,548,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+483,Shelf tie,549,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+484,Shelf tie,550,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+485,Shelf tie,551,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+486,Shelf tie,552,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+487,Shelf tie,553,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+488,Shelf tie,554,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+489,Shelf tie,555,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+490,Shelf tie,556,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+491,Shelf tie,557,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+492,Shelf tie,558,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+493,Shelf tie,559,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+494,Shelf tie,560,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+495,Shelf tie,561,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+496,Shelf tie,562,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+497,Shelf tie,563,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+498,Shelf tie,564,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+499,Shelf tie,565,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+500,Shelf tie,566,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+501,Shelf tie,567,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+502,Shelf tie,568,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+503,Shelf tie,569,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+504,Shelf tie,570,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+505,Shelf tie,571,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+506,Shelf tie,572,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+507,Shelf tie,573,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+508,Shelf tie,574,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+509,Shelf tie,575,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+510,Shelf tie,576,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+511,Shelf tie,577,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+512,Shelf tie,578,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+513,Shelf tie,579,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+514,Shelf tie,580,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+515,Shelf tie,581,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+516,Shelf tie,582,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+517,Shelf tie,583,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+518,Shelf tie,584,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+519,Shelf tie,585,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+520,Shelf tie,586,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+521,Shelf tie,587,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+522,Shelf tie,588,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+523,Shelf tie,589,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+524,Shelf tie,590,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+525,Shelf tie,591,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+526,Shelf tie,592,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+527,Shelf tie,593,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+528,Shelf tie,594,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+529,Shelf tie,595,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+530,Shelf tie,596,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+531,Shelf tie,597,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+532,Shelf tie,598,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+533,Shelf tie,599,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+534,Shelf tie,600,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+535,Shelf tie,601,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+536,Shelf tie,602,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+537,Shelf tie,603,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+538,Shelf tie,604,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+539,Shelf tie,605,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+540,Shelf tie,606,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+541,Shelf tie,607,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+542,Shelf tie,608,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+543,Shelf tie,609,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+544,Shelf tie,610,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+545,Shelf tie,611,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+546,Shelf tie,612,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+547,Shelf tie,613,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+548,Shelf tie,614,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+549,Shelf tie,615,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+550,Shelf tie,616,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+551,Shelf tie,617,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+552,Shelf tie,618,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+553,Shelf tie,619,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+554,Shelf tie,620,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+555,Shelf tie,621,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+556,Shelf tie,622,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+557,Shelf tie,623,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+558,Shelf tie,624,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+559,Shelf tie,625,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+560,Shelf tie,626,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+561,Shelf tie,627,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+562,Shelf tie,628,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+563,Shelf tie,629,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,300.0,0
+564,Shelf tie,630,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+565,Shelf tie,631,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+566,Shelf tie,632,MAKE,S275JR,72x4x447,1.0106,zinc phosphate and oil,mechanical,400.0,0
+567,Drawer post N02-9,633,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+568,Drawer post N02-9,634,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+569,Drawer post N02-9,635,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+570,Drawer post N02-9,636,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+571,Drawer post N02-6,637,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+572,Drawer post N02-6,638,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+573,Drawer post N02-6,639,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+574,Drawer post N02-6,640,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+575,Drawer post N02-5,641,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+576,Drawer post N02-5,642,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+577,Drawer post N02-5,643,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+578,Drawer post N02-5,644,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+579,Drawer post N02-47,645,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+580,Drawer post N02-47,646,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+581,Drawer post N02-47,647,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+582,Drawer post N02-47,648,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+583,Drawer post N02-46,649,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+584,Drawer post N02-46,650,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+585,Drawer post N02-46,651,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+586,Drawer post N02-46,652,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+587,Drawer post N02-45,653,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+588,Drawer post N02-45,654,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+589,Drawer post N02-45,655,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+590,Drawer post N02-45,656,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+591,Drawer post N02-41,657,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+592,Drawer post N02-41,658,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+593,Drawer post N02-41,659,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+594,Drawer post N02-41,660,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+595,Drawer post N02-40,661,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+596,Drawer post N02-40,662,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+597,Drawer post N02-40,663,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+598,Drawer post N02-40,664,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+599,Drawer post N02-4,665,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+600,Drawer post N02-4,666,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+601,Drawer post N02-4,667,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+602,Drawer post N02-4,668,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+603,Drawer post N02-36,669,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+604,Drawer post N02-36,670,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+605,Drawer post N02-36,671,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+606,Drawer post N02-36,672,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+607,Drawer post N02-35,673,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+608,Drawer post N02-35,674,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+609,Drawer post N02-35,675,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+610,Drawer post N02-35,676,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+611,Drawer post N02-34,677,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+612,Drawer post N02-34,678,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+613,Drawer post N02-34,679,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+614,Drawer post N02-34,680,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+615,Drawer post N02-30,681,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+616,Drawer post N02-30,682,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+617,Drawer post N02-30,683,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+618,Drawer post N02-30,684,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+619,Drawer post N02-3,685,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+620,Drawer post N02-3,686,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+621,Drawer post N02-3,687,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+622,Drawer post N02-3,688,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+623,Drawer post N02-29,689,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+624,Drawer post N02-29,690,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+625,Drawer post N02-29,691,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+626,Drawer post N02-29,692,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+627,Drawer post N02-27,693,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+628,Drawer post N02-27,694,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+629,Drawer post N02-27,695,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+630,Drawer post N02-27,696,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+631,Drawer post N02-24,697,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+632,Drawer post N02-24,698,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+633,Drawer post N02-24,699,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+634,Drawer post N02-24,700,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+635,Drawer post N02-23,701,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+636,Drawer post N02-23,702,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+637,Drawer post N02-23,703,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+638,Drawer post N02-23,704,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+639,Drawer post N02-21,705,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+640,Drawer post N02-21,706,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+641,Drawer post N02-21,707,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+642,Drawer post N02-21,708,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+643,Drawer post N02-18,709,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+644,Drawer post N02-18,710,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+645,Drawer post N02-18,711,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+646,Drawer post N02-18,712,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+647,Drawer post N02-17,713,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+648,Drawer post N02-17,714,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+649,Drawer post N02-17,715,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+650,Drawer post N02-17,716,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+651,Drawer post N02-15,717,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+652,Drawer post N02-15,718,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+653,Drawer post N02-15,719,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+654,Drawer post N02-15,720,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+655,Drawer post N02-12,721,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+656,Drawer post N02-12,722,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+657,Drawer post N02-12,723,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+658,Drawer post N02-12,724,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+659,Drawer post N02-11,725,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+660,Drawer post N02-11,726,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,2
+661,Drawer post N02-11,727,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+662,Drawer post N02-11,728,MAKE,EN AW-6082-T651,6x6x97,0.0094,"clear anodise 10 um, mask bores",mechanical,75.0,1
+663,Nose web 558.0,729,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,150.0,0
+664,Nose web 559.0,730,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,50.0,0
+665,Nose web 560.0,731,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,50.0,0
+666,Nose web 561.0,732,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,150.0,2
+667,Nose web 562.0,733,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,50.0,0
+668,Nose web 563.0,734,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,50.0,0
+669,Nose web 564.0,735,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,150.0,0
+670,Nose web 565.0,736,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,150.0,2
+671,Nose web 566.0,737,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,50.0,0
+672,Nose web 567.0,738,MAKE,S275JR,120x6x491,2.7751,zinc phosphate and oil,mechanical,150.0,0
+673,Nose web 568.0,739,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+674,Nose web 569.0,740,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
+675,Nose web 570.0,741,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+676,Nose web 571.0,742,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+677,Nose web 572.0,743,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+678,Nose web 573.0,744,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+679,Nose web 574.0,745,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+680,Nose web 575.0,746,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
+681,Nose web 576.0,747,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+682,Nose web 577.0,748,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+683,Nose web 578.0,749,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+684,Nose web 579.0,750,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+685,Nose web 580.0,751,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+686,Nose web 581.0,752,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+687,Nose web 582.0,753,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+688,Nose web 583.0,754,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+689,Nose web 584.0,755,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
+690,Nose web 585.0,756,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+691,Nose web 586.0,757,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,0
+692,Nose web 587.0,758,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+693,Nose web 588.0,759,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+694,Nose web 589.0,760,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
+695,Nose web 590.0,761,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+696,Nose web 591.0,762,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+697,Nose web 592.0,763,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
+698,Nose web 593.0,764,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
+699,Nose web 594.0,765,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
+700,Nose web 595.0,766,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+701,Nose web 596.0,767,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
+702,Nose web 597.0,768,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+703,Nose web 598.0,769,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
+704,Nose web 599.0,770,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+705,Nose web 600.0,771,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
+706,Nose web 601.0,772,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+707,Nose web 602.0,773,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+708,Nose web 603.0,774,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+709,Nose web 604.0,775,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+710,Nose web 605.0,776,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+711,Nose web 606.0,777,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+712,Nose web 607.0,778,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+713,Nose web 568.1,779,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+714,Nose web 569.1,780,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+715,Nose web 570.1,781,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+716,Nose web 571.1,782,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+717,Nose web 572.1,783,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,3
+718,Nose web 573.1,784,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+719,Nose web 574.1,785,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+720,Nose web 575.1,786,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+721,Nose web 576.1,787,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+722,Nose web 577.1,788,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,3
+723,Nose web 578.1,789,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+724,Nose web 579.1,790,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+725,Nose web 580.1,791,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+726,Nose web 581.1,792,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+727,Nose web 582.1,793,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+728,Nose web 583.1,794,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+729,Nose web 584.1,795,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+730,Nose web 585.1,796,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+731,Nose web 586.1,797,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,3
+732,Nose web 587.1,798,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+733,Nose web 588.1,799,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+734,Nose web 589.1,800,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+735,Nose web 590.1,801,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+736,Nose web 591.1,802,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+737,Nose web 592.1,803,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+738,Nose web 593.1,804,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+739,Nose web 594.1,805,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,3
+740,Nose web 595.1,806,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+741,Nose web 596.1,807,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,3
+742,Nose web 597.1,808,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+743,Nose web 598.1,809,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+744,Nose web 599.1,810,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+745,Nose web 600.1,811,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+746,Nose web 601.1,812,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,4
+747,Nose web 602.1,813,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+748,Nose web 603.1,814,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+749,Nose web 604.1,815,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+750,Nose web 605.1,816,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+751,Nose web 606.1,817,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+752,Nose web 607.1,818,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+753,Nose web 568.2,819,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+754,Nose web 569.2,820,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+755,Nose web 570.2,821,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+756,Nose web 571.2,822,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+757,Nose web 572.2,823,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+758,Nose web 573.2,824,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+759,Nose web 574.2,825,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+760,Nose web 575.2,826,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+761,Nose web 576.2,827,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+762,Nose web 577.2,828,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,3
+763,Nose web 578.2,829,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+764,Nose web 579.2,830,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+765,Nose web 580.2,831,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+766,Nose web 581.2,832,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+767,Nose web 582.2,833,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+768,Nose web 583.2,834,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+769,Nose web 584.2,835,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+770,Nose web 585.2,836,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+771,Nose web 586.2,837,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+772,Nose web 587.2,838,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+773,Nose web 588.2,839,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+774,Nose web 589.2,840,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+775,Nose web 590.2,841,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+776,Nose web 591.2,842,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+777,Nose web 592.2,843,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+778,Nose web 593.2,844,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+779,Nose web 594.2,845,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+780,Nose web 595.2,846,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+781,Nose web 596.2,847,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+782,Nose web 597.2,848,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+783,Nose web 598.2,849,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+784,Nose web 599.2,850,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+785,Nose web 600.2,851,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+786,Nose web 601.2,852,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+787,Nose web 602.2,853,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+788,Nose web 603.2,854,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+789,Nose web 604.2,855,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+790,Nose web 605.2,856,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+791,Nose web 606.2,857,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
+792,Nose web 607.2,858,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
+793,Interface: sole plate of lock unit under nest 1,859,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+794,Interface: sole plate of lock unit under nest 2,860,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+795,Interface: sole plate of lock unit under nest 3,861,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+796,Interface: sole plate of lock unit under nest 4,862,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+797,Interface: sole plate of lock unit under nest 5,863,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+798,Interface: sole plate of lock unit under nest 6,864,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+799,Interface: sole plate of lock unit under nest 7,865,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+800,Interface: sole plate of lock unit under nest 8,866,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+801,Interface: sole plate of lock unit under nest 9,867,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+802,Interface: sole plate of lock unit under nest 10,868,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+803,Interface: sole plate of lock unit under nest 11,869,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+804,Interface: sole plate of lock unit under nest 12,870,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+805,Interface: sole plate of lock unit under nest 13,871,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+806,Interface: sole plate of lock unit under nest 14,872,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+807,Interface: sole plate of lock unit under nest 15,873,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+808,Interface: sole plate of lock unit under nest 16,874,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+809,Interface: sole plate of lock unit under nest 17,875,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+810,Interface: sole plate of lock unit under nest 18,876,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+811,Interface: sole plate of lock unit under nest 19,877,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+812,Interface: sole plate of lock unit under nest 20,878,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+813,Interface: sole plate of lock unit under nest 21,879,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+814,Interface: sole plate of lock unit under nest 22,880,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,300.0,8
+815,Interface: sole plate of lock unit under nest 23,881,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+816,Interface: sole plate of lock unit under nest 24,882,MAKE,EN AW-6082-T651,242x502x10,3.2801,"clear anodise 10 um, mask bores",mechanical,150.0,12
+817,Walkway panel 1,900,BUY,purchased,802x626x30,17.0899,none,mechanical,300.0,0
+818,Walkway panel 2,901,BUY,purchased,802x626x30,17.0899,none,mechanical,300.0,0
+819,Walkway panel 3,902,BUY,purchased,756x626x30,16.1096,none,mechanical,300.0,0
+820,Walkway panel 4,903,BUY,purchased,756x626x30,16.1096,none,mechanical,300.0,0
+821,Walkway panel 5,904,BUY,purchased,646x626x30,13.7656,none,mechanical,300.0,0
+822,Walkway panel 6,905,BUY,purchased,646x626x30,13.7656,none,mechanical,300.0,0
+823,Walkway panel 7,906,BUY,purchased,1286x626x30,27.4034,none,mechanical,300.0,0
+824,Walkway panel 8,907,BUY,purchased,1286x626x30,27.4034,none,mechanical,300.0,0
+825,Walkway panel 9,908,BUY,purchased,812x626x30,17.3029,none,mechanical,300.0,0
+826,Walkway panel 10,909,BUY,purchased,812x626x30,17.3029,none,mechanical,300.0,0
+827,Floor slab,B001,MAKE,S275JR,6964x3992x150,0.0,zinc phosphate and oil,mechanical,4025.0,0

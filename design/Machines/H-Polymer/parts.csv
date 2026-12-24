@@ -1,0 +1,43 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,frame,1 16 27 6 17,MAKE,EN AW-6082-T651,610x580x398,15.121,"clear anodise 10 um, mask bores",mechanical,602.6,134
+002,scale pedestal,2,MAKE,EN AW-6082-T651,85x85x90,1.7557,"clear anodise 10 um, mask bores",mechanical,28.5,6
+003,dry feed encoder,5,BUY,purchased,44x20x100,0.088,none,axis H-Polymer/F7,10.0,0
+004,heated chuck,3,MAKE,EN AW-6082-T651,214x160x18,1.6641,"clear anodise 10 um, mask bores",mechanical,18.6,2
+005,tagged sheet,42,MAKE,EN 1.4310 spring strip,210x155x0.4,0.1022,zinc phosphate and oil,loose tool or test piece,35.0,0
+006,flux clamp-1,15,MAKE,S275JR,12x72x1.6,0.0109,zinc phosphate and oil,mechanical,35.0,2
+007,flux clamp1,26,MAKE,S275JR,12x72x1.6,0.0109,zinc phosphate and oil,mechanical,35.0,2
+008,shutter,32,MAKE,polycarbonate sheet,342x4x130,0.4446,none,mechanical,115.2,2
+009,nest envelope,43,MAKE,POM-C natural,100x80x60,0.6768,none,loose tool or test piece,35.0,0
+010,stem-1,14,MAKE,S275JR,10x60x55,0.2591,zinc phosphate and oil,mechanical,35.0,2
+011,stem1,25,MAKE,S275JR,10x60x55,0.2591,zinc phosphate and oil,mechanical,35.0,2
+012,nozzle,40,MAKE,CW004A half hard,5x5x9.6,0.0017,none,mechanical,10.0,0
+013,extension-1,10 11 12 13 9,BUY,telescopic drive stage,84x490x49,2.1491,none,axis H-Polymer/Y2,255.4,2
+014,extension1,21 22 23 24 20,BUY,telescopic drive stage,84x490x49,2.1491,none,axis H-Polymer/Y2,255.5,0
+015,heater,39,BUY,purchased,26x24x22,0.0137,none,heater,35.0,0
+016,IR and profile,41,BUY,purchased,24x24x19,0.0109,none,analog,35.0,0
+017,sealed PLA cartridge,4,BUY,purchased,98x220x220,3.7253,none,mechanical,151.5,0
+018,middle,31,MAKE,polycarbonate sheet,342x2x130,0.2223,none,mechanical,38.2,0
+019,sliding barrel,38,MAKE,S275JR,18x18x120,0.3052,zinc phosphate and oil,mechanical,10.0,5
+020,Y linear motor-1,7,BUY,purchased,30x340x24,0.2448,none,axis H-Polymer/Y3,155.2,0
+021,Y linear motor1,18,BUY,purchased,30x340x24,0.2448,none,axis H-Polymer/Y3,120.0,0
+022,truck-1,8,MAKE,EN AW-6082-T651,28x44x12,0.0399,"clear anodise 10 um, mask bores",mechanical,59.5,6
+023,truck1,19,MAKE,EN AW-6082-T651,28x44x12,0.0399,"clear anodise 10 um, mask bores",mechanical,35.0,2
+024,X stage,34 35 36 37 33,BUY,purchased,350x38x136,0.5154,none,axis H-Polymer/X1,59.5,0
+025,back,28,MAKE,polycarbonate sheet,354x6x390,2.0709,none,mechanical,147.7,4
+026,header,30,MAKE,polycarbonate sheet,342x4x130,0.4446,none,mechanical,35.0,4
+027,lid,29,MAKE,polycarbonate sheet,360x580x6,3.132,none,mechanical,27.5,12
+028,Sole plate,B001,MAKE,EN AW-6082-T651,622x592x10,9.942,"clear anodise 10 um, mask bores",mechanical,602.6,16
+029,Shutter hoist motor,A1 A2,BUY,braked gearmotor with tape drum,100x46x40,0.3571,none,axis H-Polymer/Z4,10.0,0
+030,Shutter tape clamp,A3,MAKE,S275JR,40x2x15,0.0094,zinc phosphate and oil,mechanical,35.0,2
+031,Corner block back frame 1,K01,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+032,Corner block back frame 2,K02,MAKE,EN AW-6082-T651,40x20x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+033,Corner block wall-1 frame 1,K03,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+034,Corner block wall-1 frame 2,K04,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+035,Corner block frame 1,K05,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+036,Corner block frame 2,K06,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,35.0,4
+037,Corner block lid wall-1 1,K07,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+038,Corner block lid wall-1 2,K08,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+039,Corner block lid 1,K09,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+040,Corner block lid 2,K10,MAKE,EN AW-6082-T651,20x40x20,0.0432,"clear anodise 10 um, mask bores",mechanical,10.0,4
+041,Corner block header lid 1,K11,MAKE,EN AW-6082-T651,24x12x12,0.0093,"clear anodise 10 um, mask bores",mechanical,10.0,3
+042,Corner block header lid 2,K12,MAKE,EN AW-6082-T651,24x12x12,0.0093,"clear anodise 10 um, mask bores",mechanical,10.0,3

@@ -1,0 +1,22 @@
+step,fit,units,members,route,path,joints,minutes
+0,017 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,021 Land 22 Strain bridge 111 -390,1,B005,"[[2, 1, 0]]",-z,L-Lot-gate-B001-B005:screw 1xM4x12 2.8 Nm,1.4
+2,020 Land 21 Strain bridge 111 -520,1,B004,"[[2, 1, 0]]",-z,L-Lot-gate-B001-B004:screw 1xM4x12 2.8 Nm,1.4
+3,019 Land 20 Strain bridge -112 -390,1,B003,"[[2, 1, 0]]",-z,L-Lot-gate-B001-B003:screw 1xM4x12 2.8 Nm,1.4
+4,018 Land 19 Strain bridge -112 -520,1,B002,"[[2, 1, 0]]",-z,L-Lot-gate-B001-B002:screw 1xM4x12 2.8 Nm,1.4
+5,005 Strain bridge 111 -390,1,22,"[[2, 1, 0]]",-z,L-Lot-gate-PARK-B005-22:bond,5
+6,004 Strain bridge 111 -520,1,21,"[[2, 1, 0]]",-z,L-Lot-gate-PARK-B004-21:bond,5
+7,003 Strain bridge -112 -390,1,20,"[[2, 1, 0]]",-z,L-Lot-gate-PARK-B003-20:bond,5
+8,002 Strain bridge -112 -520,1,19,"[[2, 1, 0]]",-z,L-Lot-gate-PARK-B002-19:bond,5
+9,001 Foot,1,1 2 3 5 6,"[[2, 1, 0]]",-z,L-Lot-gate-B001-1:screw 24xM4x10 2.8 Nm,9.4
+10,006 Receipt controller,1,18,"[[2, 1, 0]]",-z,L-Lot-gate-E006:screw 6xM4x10 2.8 Nm,3.1
+11,012 Top rail 70,1,7,"[[2, 1, 0]]",-z,L-Lot-gate-E013:screw 2xM4x20 2.8 Nm; L-Lot-gate-E011:screw 1xM4x20 2.8 Nm,2.0
+12,008 Guide support,1,9,"[[2, 1, 0]]",-z,L-Lot-gate-E012:screw 2xM2.5x12 0.7 Nm,2.0
+13,007 Tie,1,8,"[[2, 1, 0]]",-z,L-Lot-gate-L8-9:screw 2xM2.5x12 0.7 Nm; L-Lot-gate-L8-7:screw 2xM2.5x12 0.7 Nm,3.1
+14,013 Servo linear guide,1,10 11,"[[2, 1, 0]]",-z,L-Lot-gate-E014:screw 10xM4x10 2.8 Nm; L-Lot-gate-E015:screw 2xM4x10 2.8 Nm,5.2
+15,016 Scanner boom,1,12,"[[2, 1, 0]]",-z,L-Lot-gate-E017:screw 2xM4x10 2.8 Nm,1.7
+16,015 Camera bracket,1,13,"[[1, -1, 0]]",+y,L-Lot-gate-E018:screw 2xM4x12 2.8 Nm,1.7
+17,014 Reader,1,14,"[[1, -1, 0]]",+y,L-Lot-gate-E019:screw 2xM4x10 2.8 Nm,1.7
+18,009 Lens,1,15,"[[1, -1, 0]]",+y,L-Lot-gate-E020:screw 1xM4x8 2.8 Nm,1.4
+19,010 Light,1,16,"[[1, -1, 0]]",+y,L-Lot-gate-E021:bond; L-Lot-gate-L15-16:screw 2xM2.5x8 0.7 Nm,6.0
+20,011 Top rail -90,1,4,"[[2, 1, 0]]",-z,L-Lot-gate-E009:screw 2xM4x20 2.8 Nm; L-Lot-gate-E010:screw 2xM4x20 2.8 Nm,2.4

@@ -1,0 +1,100 @@
+sequence,step,axis,start,target,seconds
+nominal,1,A-Lead-comb/Z3,0.0,150.0,1.406
+nominal,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+nominal,3,A-Lead-comb/Z3,150.0,0.0,1.406
+nominal,4,A-Lead-comb/Y2,0.0,-3.0,0.186
+nominal,5,A-Lead-comb/Z3,0.0,40.0,0.68
+nominal,6,A-Lead-comb/Y1,-165.0,-280.0,1.152
+nominal,7,A-Lead-comb/Z3,40.0,7.0,0.617
+nominal,8,A-Lead-comb/Z3,7.0,3.0,0.215
+nominal,9,A-Lead-comb/Z3,3.0,2.0,0.107
+nominal,10,A-Lead-comb/Z3,2.0,3.0,0.107
+nominal,11,A-Lead-comb/Z3,3.0,3.5,0.076
+nominal,12,A-Lead-comb/Z3,3.5,3.0,0.076
+nominal,13,A-Lead-comb/Y2,-3.0,0.0,0.186
+nominal,14,A-Lead-comb/Z3,3.0,150.0,1.378
+nominal,15,A-Lead-comb/Y1,-280.0,0.0,1.798
+nominal (way back),16,A-Lead-comb/Z3,150.0,0.0,1.406
+parent,1,A-Lead-comb/Z3,0.0,150.0,1.406
+parent (way back),2,A-Lead-comb/Z3,150.0,0.0,1.406
+supply,1,A-Lead-comb/Z3,0.0,150.0,1.406
+supply (way back),2,A-Lead-comb/Z3,150.0,0.0,1.406
+reverse,1,A-Lead-comb/Z3,0.0,150.0,1.406
+reverse,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+reverse,3,A-Lead-comb/Z3,150.0,0.0,1.406
+reverse (way back),4,A-Lead-comb/Y1,-165.0,0.0,1.38
+pinch,1,A-Lead-comb/Z3,0.0,150.0,1.406
+pinch,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+pinch,3,A-Lead-comb/Z3,150.0,0.0,1.406
+pinch,4,A-Lead-comb/Y2,0.0,-3.0,0.186
+pinch (way back),5,A-Lead-comb/Y1,-165.0,0.0,1.38
+pinch (way back),5,A-Lead-comb/Y2,-3.0,0.0,0.186
+underseat,1,A-Lead-comb/Z3,0.0,150.0,1.406
+underseat,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+underseat,3,A-Lead-comb/Z3,150.0,0.0,1.406
+underseat,4,A-Lead-comb/Y2,0.0,-3.0,0.186
+underseat,5,A-Lead-comb/Z3,0.0,40.0,0.68
+underseat,6,A-Lead-comb/Y1,-165.0,-280.0,1.152
+underseat,7,A-Lead-comb/Z3,40.0,7.0,0.617
+underseat,8,A-Lead-comb/Z3,7.0,4.0,0.186
+underseat (way back),9,A-Lead-comb/Z3,4.0,0.0,0.215
+underseat (way back),9,A-Lead-comb/Y1,-280.0,0.0,1.798
+underseat (way back),9,A-Lead-comb/Y2,-3.0,0.0,0.186
+power,1,A-Lead-comb/Z3,0.0,150.0,1.406
+power,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+power,3,A-Lead-comb/Z3,150.0,0.0,1.406
+power,4,A-Lead-comb/Y2,0.0,-3.0,0.186
+power,5,A-Lead-comb/Z3,0.0,40.0,0.68
+power,6,A-Lead-comb/Y1,-165.0,-280.0,1.152
+power,7,A-Lead-comb/Z3,40.0,7.0,0.617
+power,8,A-Lead-comb/Z3,7.0,3.0,0.215
+power,9,A-Lead-comb/Z3,3.0,2.0,0.107
+power (way back),10,A-Lead-comb/Z3,2.0,0.0,0.152
+power (way back),10,A-Lead-comb/Y1,-280.0,0.0,1.798
+power (way back),10,A-Lead-comb/Y2,-3.0,0.0,0.186
+pull,1,A-Lead-comb/Z3,0.0,150.0,1.406
+pull,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+pull,3,A-Lead-comb/Z3,150.0,0.0,1.406
+pull,4,A-Lead-comb/Y2,0.0,-3.0,0.186
+pull,5,A-Lead-comb/Z3,0.0,40.0,0.68
+pull,6,A-Lead-comb/Y1,-165.0,-280.0,1.152
+pull,7,A-Lead-comb/Z3,40.0,7.0,0.617
+pull,8,A-Lead-comb/Z3,7.0,3.0,0.215
+pull,9,A-Lead-comb/Z3,3.0,2.0,0.107
+pull,10,A-Lead-comb/Z3,2.0,3.0,0.107
+pull,11,A-Lead-comb/Z3,3.0,3.5,0.076
+pull (way back),12,A-Lead-comb/Z3,3.5,0.0,0.201
+pull (way back),12,A-Lead-comb/Y1,-280.0,0.0,1.798
+pull (way back),12,A-Lead-comb/Y2,-3.0,0.0,0.186
+pad,1,A-Lead-comb/Z3,0.0,150.0,1.406
+pad,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+pad,3,A-Lead-comb/Z3,150.0,0.0,1.406
+pad,4,A-Lead-comb/Y2,0.0,-3.0,0.186
+pad,5,A-Lead-comb/Z3,0.0,40.0,0.68
+pad,6,A-Lead-comb/Y1,-165.0,-280.0,1.152
+pad,7,A-Lead-comb/Z3,40.0,7.0,0.617
+pad,8,A-Lead-comb/Z3,7.0,3.0,0.215
+pad,9,A-Lead-comb/Z3,3.0,2.0,0.107
+pad,10,A-Lead-comb/Z3,2.0,3.0,0.107
+pad,11,A-Lead-comb/Z3,3.0,3.5,0.076
+pad,12,A-Lead-comb/Z3,3.5,3.0,0.076
+pad,13,A-Lead-comb/Y2,-3.0,0.0,0.186
+pad,14,A-Lead-comb/Z3,3.0,150.0,1.378
+pad,15,A-Lead-comb/Y1,-280.0,0.0,1.798
+pad (way back),16,A-Lead-comb/Z3,150.0,0.0,1.406
+open,1,A-Lead-comb/Z3,0.0,150.0,1.406
+open,2,A-Lead-comb/Y1,0.0,-165.0,1.38
+open,3,A-Lead-comb/Z3,150.0,0.0,1.406
+open,4,A-Lead-comb/Y2,0.0,-3.0,0.186
+open,5,A-Lead-comb/Z3,0.0,40.0,0.68
+open,6,A-Lead-comb/Y1,-165.0,-280.0,1.152
+open,7,A-Lead-comb/Z3,40.0,7.0,0.617
+open,8,A-Lead-comb/Z3,7.0,3.0,0.215
+open,9,A-Lead-comb/Z3,3.0,2.0,0.107
+open,10,A-Lead-comb/Z3,2.0,3.0,0.107
+open,11,A-Lead-comb/Z3,3.0,3.5,0.076
+open,12,A-Lead-comb/Z3,3.5,3.0,0.076
+open,13,A-Lead-comb/Y2,-3.0,0.0,0.186
+open,14,A-Lead-comb/Z3,3.0,150.0,1.378
+open,15,A-Lead-comb/Y1,-280.0,0.0,1.798
+open (way back),16,A-Lead-comb/Z3,150.0,0.0,1.406

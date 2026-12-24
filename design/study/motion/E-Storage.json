@@ -1,0 +1,2753 @@
+{
+ "key": "E-Storage",
+ "parts": [
+  [
+   "Bed",
+   "box",
+   -210,
+   -295,
+   0,
+   420,
+   530,
+   10,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Nest riser",
+   "box",
+   -65,
+   -175,
+   10,
+   130,
+   80,
+   96,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Seat sensor plate",
+   "box",
+   -80,
+   -185,
+   106,
+   160,
+   100,
+   10,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Cheek-1",
+   "box",
+   -86,
+   -183,
+   116,
+   10,
+   96,
+   12,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Stop-1",
+   "box",
+   -65,
+   -196,
+   116,
+   130,
+   10,
+   12,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Tower-1",
+   "box",
+   140,
+   -235,
+   10,
+   50,
+   50,
+   318,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Cheek1",
+   "box",
+   76,
+   -183,
+   116,
+   10,
+   96,
+   12,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Stop1",
+   "box",
+   -65,
+   -84,
+   116,
+   130,
+   10,
+   12,
+   "acetal",
+   "fixed"
+  ],
+  [
+   "Tower1",
+   "box",
+   140,
+   135,
+   10,
+   50,
+   50,
+   318,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Servo Y",
+   "box",
+   135,
+   -300,
+   328,
+   60,
+   520,
+   42,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Guide",
+   "box",
+   145,
+   -295,
+   370,
+   40,
+   490,
+   10,
+   "steel",
+   "fixed"
+  ],
+  [
+   "Brake truck",
+   "box",
+   135,
+   30,
+   380,
+   60,
+   100,
+   16,
+   "bought",
+   "Y"
+  ],
+  [
+   "Reach",
+   "box",
+   105,
+   -165,
+   396,
+   90,
+   295,
+   20,
+   "aluminium",
+   "Y"
+  ],
+  [
+   "Braked screw Z",
+   "box",
+   105,
+   -165,
+   165,
+   30,
+   60,
+   231,
+   "bought",
+   "Y"
+  ],
+  [
+   "Z carriage",
+   "box",
+   85,
+   -160,
+   269,
+   20,
+   50,
+   65,
+   "steel",
+   "head"
+  ],
+  [
+   "Yoke",
+   "box",
+   -75,
+   -165,
+   291,
+   160,
+   60,
+   16,
+   "aluminium",
+   "head"
+  ],
+  [
+   "Latching magnet-1",
+   "box",
+   -67,
+   -160,
+   269,
+   34,
+   50,
+   22,
+   "bought",
+   "head"
+  ],
+  [
+   "Keeper-1",
+   "box",
+   -70,
+   -465,
+   193,
+   40,
+   60,
+   6,
+   "steel",
+   "cassette"
+  ],
+  [
+   "Latching magnet1",
+   "box",
+   33,
+   -160,
+   269,
+   34,
+   50,
+   22,
+   "bought",
+   "head"
+  ],
+  [
+   "Keeper1",
+   "box",
+   30,
+   -465,
+   193,
+   40,
+   60,
+   6,
+   "steel",
+   "cassette"
+  ],
+  [
+   "Telemetry imager",
+   "box",
+   -16,
+   -150,
+   275,
+   32,
+   30,
+   16,
+   "bought",
+   "head"
+  ],
+  [
+   "Carrier",
+   "box",
+   -75,
+   -485,
+   116,
+   150,
+   100,
+   8,
+   "acetal",
+   "cassette"
+  ],
+  [
+   "Sealed S17",
+   "box",
+   -72,
+   -480,
+   124,
+   144,
+   90,
+   69,
+   "bought",
+   "cassette"
+  ],
+  [
+   "ID and optical telemetry",
+   "box",
+   -20,
+   -455,
+   193,
+   40,
+   40,
+   2,
+   "glass",
+   "cassette"
+  ],
+  [
+   "Sealed port",
+   "box",
+   -75,
+   -450,
+   137,
+   3,
+   30,
+   32,
+   "acetal",
+   "cassette"
+  ],
+  [
+   "Insulation slide",
+   "box",
+   -200,
+   -160,
+   130,
+   65,
+   50,
+   48,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Slide pedestal",
+   "box",
+   -200,
+   -160,
+   10,
+   22,
+   50,
+   120,
+   "aluminium",
+   "fixed"
+  ],
+  [
+   "Flag reader",
+   "box",
+   -190,
+   -160,
+   178,
+   12,
+   10,
+   14,
+   "bought",
+   "fixed"
+  ],
+  [
+   "Port barrier",
+   "box",
+   -110,
+   -158,
+   132,
+   8,
+   46,
+   44,
+   "acetal",
+   "guard"
+  ],
+  [
+   "Moving rail",
+   "box",
+   -196,
+   -145,
+   178,
+   86,
+   20,
+   10,
+   "steel",
+   "guard"
+  ],
+  [
+   "Rail cleat",
+   "box",
+   -110,
+   -145,
+   176,
+   8,
+   20,
+   12,
+   "steel",
+   "guard"
+  ]
+ ],
+ "traces": {
+  "nominal": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 2,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Latch and verify both poles",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -70
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 8
+   },
+   {
+    "event": "Clear locating lips",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 10
+   },
+   {
+    "event": "Traverse under brake supervision",
+    "move": {
+     "Y": [
+      0,
+      -150,
+      0
+     ],
+     "head": [
+      0,
+      -150,
+      0
+     ],
+     "cassette": [
+      0,
+      150,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 12
+   },
+   {
+    "event": "Over nest",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 14
+   },
+   {
+    "event": "Prove support before unlatch",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 16
+   },
+   {
+    "event": "Unlatch and focus at 80 mm",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 18
+   },
+   {
+    "event": "Screen sealed output and verify flag",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      27,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 19
+   },
+   {
+    "event": "Compare independent optical channel",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      27,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 21,
+    "delta_V": 0.0039999999999995595
+   },
+   {
+    "event": "Clear barrier",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 22
+   },
+   {
+    "event": "Latch return",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 24
+   },
+   {
+    "event": "Raise",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 26
+   },
+   {
+    "event": "Return over locked tray",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 30
+   },
+   {
+    "event": "Confirm keyed seat",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -70
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 32
+   },
+   {
+    "event": "Unlatch and check ID",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 34
+   },
+   {
+    "event": "Park and journal",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 38
+   },
+   {
+    "event": "Offer once to N02",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "PASS",
+    "seconds": 38,
+    "tokens": 1
+   }
+  ],
+  "parent": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Reserve or lot unavailable",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 1
+   }
+  ],
+  "supply": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Reserve or lot unavailable",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 1
+   }
+  ],
+  "stale": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 90,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Retain for independent clearance",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 6
+   }
+  ],
+  "isolation": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 2,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Retain for independent clearance",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 6
+   }
+  ],
+  "power": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 2,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Latch and verify both poles",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -70
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 8
+   },
+   {
+    "event": "Clear locating lips",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 10
+   },
+   {
+    "event": "Traverse under brake supervision",
+    "move": {
+     "Y": [
+      0,
+      -150,
+      0
+     ],
+     "head": [
+      0,
+      -150,
+      0
+     ],
+     "cassette": [
+      0,
+      150,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 12
+   },
+   {
+    "event": "Over nest",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 14
+   },
+   {
+    "event": "Prove support before unlatch",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 16
+   },
+   {
+    "event": "Freeze latched, journal pending",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "duplicate": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 2,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Latch and verify both poles",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -70
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 8
+   },
+   {
+    "event": "Clear locating lips",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 10
+   },
+   {
+    "event": "Traverse under brake supervision",
+    "move": {
+     "Y": [
+      0,
+      -150,
+      0
+     ],
+     "head": [
+      0,
+      -150,
+      0
+     ],
+     "cassette": [
+      0,
+      150,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 12
+   },
+   {
+    "event": "Over nest",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 14
+   },
+   {
+    "event": "Prove support before unlatch",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 16
+   },
+   {
+    "event": "Unlatch and focus at 80 mm",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 18
+   },
+   {
+    "event": "Screen sealed output and verify flag",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      27,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 19
+   },
+   {
+    "event": "Compare independent optical channel",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      27,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 21,
+    "delta_V": 0.0039999999999995595
+   },
+   {
+    "event": "Clear barrier",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 22
+   },
+   {
+    "event": "Latch return",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 24
+   },
+   {
+    "event": "Raise",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 26
+   },
+   {
+    "event": "Return over locked tray",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 30
+   },
+   {
+    "event": "Confirm keyed seat",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -70
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 32
+   },
+   {
+    "event": "Unlatch and check ID",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 34
+   },
+   {
+    "event": "Park and journal",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 38
+   },
+   {
+    "event": "Reject replay",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 38,
+    "tokens": 0
+   }
+  ],
+  "seat": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 2,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Latch and verify both poles",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -70
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 8
+   },
+   {
+    "event": "Clear locating lips",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 10
+   },
+   {
+    "event": "Traverse under brake supervision",
+    "move": {
+     "Y": [
+      0,
+      -150,
+      0
+     ],
+     "head": [
+      0,
+      -150,
+      0
+     ],
+     "cassette": [
+      0,
+      150,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 12
+   },
+   {
+    "event": "Over nest",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 14
+   },
+   {
+    "event": "Prove support before unlatch",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 16
+   },
+   {
+    "event": "Freeze latched, journal pending",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 16
+   }
+  ],
+  "reference": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 2,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Retain for independent clearance",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 6
+   }
+  ],
+  "blocked": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Reserve or lot unavailable",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 1
+   }
+  ],
+  "drift": [
+   {
+    "event": "N02 locked F240, forks clear",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 1
+   },
+   {
+    "event": "Read S17 through optical link",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 5
+   },
+   {
+    "event": "Log residual before contact",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 6,
+    "age_s": 2,
+    "volts": 12.780000000000001
+   },
+   {
+    "event": "Latch and verify both poles",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      -70
+     ],
+     "cassette": [
+      0,
+      0,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 8
+   },
+   {
+    "event": "Clear locating lips",
+    "move": {
+     "Y": [
+      0,
+      -300,
+      0
+     ],
+     "head": [
+      0,
+      -300,
+      0
+     ],
+     "cassette": [
+      0,
+      0,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 10
+   },
+   {
+    "event": "Traverse under brake supervision",
+    "move": {
+     "Y": [
+      0,
+      -150,
+      0
+     ],
+     "head": [
+      0,
+      -150,
+      0
+     ],
+     "cassette": [
+      0,
+      150,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 12
+   },
+   {
+    "event": "Over nest",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      70
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 14
+   },
+   {
+    "event": "Prove support before unlatch",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      -70
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 16
+   },
+   {
+    "event": "Unlatch and focus at 80 mm",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      0,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 18
+   },
+   {
+    "event": "Screen sealed output and verify flag",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      27,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 19
+   },
+   {
+    "event": "Compare independent optical channel",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      27,
+      0,
+      0
+     ]
+    },
+    "state": "DRY",
+    "seconds": 21,
+    "delta_V": 0.11999999999999922
+   },
+   {
+    "event": "Quarantine screened",
+    "move": {
+     "Y": [
+      0,
+      0,
+      0
+     ],
+     "head": [
+      0,
+      0,
+      0
+     ],
+     "cassette": [
+      0,
+      300,
+      0
+     ],
+     "guard": [
+      27,
+      0,
+      0
+     ]
+    },
+    "state": "HOLD",
+    "seconds": 21
+   }
+  ]
+ },
+ "poses": [
+  [
+   575,
+   2510,
+   2020,
+   0
+  ]
+ ],
+ "extra": []
+}

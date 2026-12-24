@@ -1,0 +1,92 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,S-Service-cassette-E002,1,Bed,1060.0,2215.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,S-Service-cassette-E002,1,Bed,1060.0,2264.5,468.0,z,-1,3.3,8.0,tapped,4,,0,0,8.0
+001,S-Service-cassette-E001,1,Bed,950.0,2216.75,468.0,z,-1,5.0,8.0,tapped,6,,0,0,7.0
+001,S-Service-cassette-E001,1,Bed,950.0,2263.25,468.0,z,-1,5.0,8.0,tapped,6,,0,0,7.0
+001,S-Service-cassette-B001-1,1,Bed,796.25,1946.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,796.25,2533.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,877.75,1946.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,877.75,2533.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,959.25,1946.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,959.25,2533.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,1040.75,1946.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,1040.75,2533.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,1122.25,1946.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,1122.25,2533.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,1203.75,1946.25,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-B001-1,1,Bed,1203.75,2533.75,468.0,z,-1,5.5,8.0,clearance,5,countersunk,10,3.1,0
+001,S-Service-cassette-BR012,1,Bed,1014.75,2459.0,468.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+001,S-Service-cassette-BR013,1,Bed,1051.75,2498.0,468.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+001,S-Service-cassette-BR014,1,Bed,1014.75,2498.0,468.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+001,S-Service-cassette-BR015,1,Bed,1051.75,2459.0,468.0,z,-1,4.2,8.0,tapped,5,,0.0,0.0,8.0
+002,S-Service-cassette-E003,7,LPad,950.0,2191.0,564.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+002,S-Service-cassette-E003,7,LPad,950.0,2240.0,564.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+002,S-Service-cassette-E003,7,LPad,950.0,2289.0,564.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+002,S-Service-cassette-E001,7,LPad,950.0,2216.75,564.0,z,-1,6.6,96.0,clearance,6,counterbore,11.0,78.0,0
+002,S-Service-cassette-E001,7,LPad,950.0,2263.25,564.0,z,-1,6.6,96.0,clearance,6,counterbore,11.0,78.0,0
+003,S-Service-cassette-E004,14,RPad,1060.0,2191.0,564.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+003,S-Service-cassette-E004,14,RPad,1060.0,2240.0,564.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+003,S-Service-cassette-E004,14,RPad,1060.0,2289.0,564.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+003,S-Service-cassette-E002,14,RPad,1060.0,2215.5,564.0,z,-1,4.5,96.0,clearance,4,counterbore,8.0,84.0,0
+003,S-Service-cassette-E002,14,RPad,1060.0,2264.5,564.0,z,-1,4.5,96.0,clearance,4,counterbore,8.0,84.0,0
+003,S-Service-cassette-BR010,14,RPad,1050.0,2284.0,545.5,x,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+003,S-Service-cassette-BR011,14,RPad,1050.0,2289.0,559.5,x,1,4.2,7.1,tapped,5,,0.0,0.0,5.5
+007,S-Service-cassette-BR016,36,DatumEye,1039.5,2369.5,586.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+007,S-Service-cassette-BR017,36,DatumEye,1044.5,2385.5,586.0,z,1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+008,S-Service-cassette-E013,30,Pogo,1000.0,2304.0,614.0,y,1,4.5,25.0,clearance,4,counterbore,8.0,13.0,0
+009,S-Service-cassette-E011,29,ContactBoard,975.0,2304.0,599.0,y,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+009,S-Service-cassette-E011,29,ContactBoard,1025.0,2304.0,629.0,y,-1,4.5,4.0,clearance,4,countersunk,8,2.48,0
+011,S-Service-cassette-E014,28,Tag,1058.0,2236.225,660.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+011,S-Service-cassette-E014,28,Tag,1058.0,2243.775,660.0,z,-1,2.9,2.0,clearance,2.5,countersunk,5.0,1.55,0
+012,S-Service-cassette-E015,26,Keeper,954.0,2200.0,664.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+012,S-Service-cassette-E015,26,Keeper,954.0,2280.0,664.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+012,S-Service-cassette-E015,26,Keeper,1000.0,2200.0,664.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+012,S-Service-cassette-E015,26,Keeper,1000.0,2280.0,664.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+012,S-Service-cassette-E015,26,Keeper,1046.0,2200.0,664.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+012,S-Service-cassette-E015,26,Keeper,1046.0,2280.0,664.0,z,-1,4.5,6.0,clearance,4,countersunk,8,2.48,0
+013,S-Service-cassette-BR018,24,FluxLatch,1003.7,2229.5,688.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+013,S-Service-cassette-BR019,24,FluxLatch,1042.7,2204.5,688.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+013,S-Service-cassette-BR020,24,FluxLatch,1042.7,2229.5,688.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,S-Service-cassette-BR003,9,R-295,1180.0,1949.5,754.8,x,-1,4.2,11.1,tapped,5,,0.0,0.0,9.5
+001,S-Service-cassette-BR004,9,R-295,1180.0,1975.5,735.8,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,S-Service-cassette-BR005,9,R-295,1180.0,1949.5,735.8,x,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,S-Service-cassette-SL01,10,R250,1155.0,2502.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,S-Service-cassette-SL02,10,R250,1175.0,2524.0,760.0,z,-1,3.3,8.0,tapped,4,,0,0,7.6
+001,S-Service-cassette-BR006,10,R250,1150.0,2494.5,735.8,x,1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+001,S-Service-cassette-BR007,10,R250,1150.0,2509.5,754.8,x,1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+001,S-Service-cassette-BR008,10,R250,1150.0,2494.5,754.8,x,1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+001,S-Service-cassette-BR009,10,R250,1150.0,2509.5,735.8,x,1,5.5,30.0,clearance,5,counterbore,10.0,19.0,0
+019,S-Service-cassette-E030,18,Cross,967.9,2203.0,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+019,S-Service-cassette-E030,18,Cross,967.9,2277.0,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+019,S-Service-cassette-L21-18,18,Cross,982.8,2207.9,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+019,S-Service-cassette-L21-18,18,Cross,1017.2,2207.9,825.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+019,S-Service-cassette-E033,18,Cross,1150.0,2198.2,815.0,x,-1,3.3,10.0,tapped,4,,0,0,8.0
+019,S-Service-cassette-E033,18,Cross,1150.0,2253.2,815.0,x,-1,3.3,10.0,tapped,4,,0,0,8.0
+019,S-Service-cassette-E028,18,Cross,850.0,2185.0,815.0,x,1,3.3,10.0,tapped,4,,0,0,8.0
+019,S-Service-cassette-E028,18,Cross,850.0,2240.0,815.0,x,1,3.3,10.0,tapped,4,,0,0,8.0
+019,S-Service-cassette-E028,18,Cross,850.0,2295.0,815.0,x,1,3.3,10.0,tapped,4,,0,0,8.0
+019,S-Service-cassette-BR021,18,Cross,995.1,2203.9,805.0,z,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+019,S-Service-cassette-BR022,18,Cross,995.1,2215.9,805.0,z,1,2.5,6.0,tapped,3,,0.0,0.0,5.0
+019,S-Service-cassette-BR023,18,Cross,1110.0,2185.0,805.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+019,S-Service-cassette-BR024,18,Cross,1146.0,2225.0,805.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+019,S-Service-cassette-BR025,18,Cross,1110.0,2225.0,805.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+019,S-Service-cassette-BR026,18,Cross,1146.0,2185.0,805.0,z,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+021,S-Service-cassette-E028,6,LRib,820.0,2185.0,815.0,x,1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+021,S-Service-cassette-E028,6,LRib,820.0,2240.0,815.0,x,1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+021,S-Service-cassette-E028,6,LRib,820.0,2295.0,815.0,x,1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+022,S-Service-cassette-E033,13,RRib,1180.0,2198.2,815.0,x,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+022,S-Service-cassette-E033,13,RRib,1180.0,2253.2,815.0,x,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+023,S-Service-cassette-BR001,17,Rack,1187.5,2338.5,838.0,z,-1,5.5,12.0,clearance,5,,0.0,0.0,0
+023,S-Service-cassette-BR002,17,Rack,1187.5,2411.5,838.0,z,-1,5.5,12.0,clearance,5,,0.0,0.0,0
+024,S-Service-cassette-B001-1,B001,Sole plate,796.25,1946.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,796.25,2533.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,877.75,1946.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,877.75,2533.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,959.25,1946.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,959.25,2533.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,1040.75,1946.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,1040.75,2533.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,1122.25,1946.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,1122.25,2533.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,1203.75,1946.25,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0
+024,S-Service-cassette-B001-1,B001,Sole plate,1203.75,2533.75,460.0,z,-1,4.2,10.0,tapped,5,,0,0,8.0

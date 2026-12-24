@@ -1,0 +1,4 @@
+what,x_mm,y_mm,size_mm,from_z_mm,to_z_mm
+block,0.0,0.0,36 x 24,0.0,10.0
+hole for the insert,9.0,0.0,4.0,1.0,10.0
+hole for the M5 screw,-9.0,0.0,5.5,0.0,10.0

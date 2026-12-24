@@ -1,0 +1,858 @@
+step,fit,units,members,route,path,joints,minutes
+0,827 Floor slab,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,404 Deck foot,1,470,"[[2, 1, 0]]",-z,FRAME-470-B001:floor anchor,12
+2,156 Deck beam (start a bench sub-assembly),1,155,,place in bench vice or on datum plate,,2
+3,434 Sill,1,500,"[[2, 1, 0]]",-z,FRAME-155-500:screw 4xM6x25 9.5 Nm,14.4
+4,435 Sill,1,501,"[[2, 1, 0]]",-z,FRAME-155-501:fillet weld,5
+5,427 Sill,1,493,"[[2, 1, 0]]",-z,FRAME-155-493:screw 4xM6x25 9.5 Nm,14.4
+6,428 Sill,1,494,"[[2, 1, 0]]",-z,FRAME-155-494:fillet weld,5
+7,420 Sill,1,486,"[[2, 1, 0]]",-z,FRAME-155-486:screw 4xM6x25 9.5 Nm,14.4
+8,421 Sill,1,487,"[[2, 1, 0]]",-z,FRAME-155-487:fillet weld,5
+9,413 Sill,1,479,"[[2, 1, 0]]",-z,FRAME-155-479:screw 4xM6x25 9.5 Nm,14.4
+10,414 Sill,1,480,"[[2, 1, 0]]",-z,FRAME-155-480:fillet weld,5
+11,156 Deck beam (sub-assembly of 9),9,155 479 480 486 487 493 494 500 501,"[[2, 1, 0]]",-z,FRAME-155-470:screw 4xM6x25 9.5 Nm,14.4
+12,028 Edge standard,1,27,"[[2, 1, 0]]",-z,FRAME-27-B001:floor anchor,12
+13,179 Tunnel bearer,1,178,"[[2, 1, 0]]",-z,FRAME-27-178:screw 12xM4x16 2.8 Nm,17.2
+14,180 Tunnel divider (start a bench sub-assembly),1,179,,place in bench vice or on datum plate,,2
+15,181 Tunnel divider,1,180,"[[2, 1, 0]]",-z,FRAME-179-180:splice plate 22xM6x12 9.5 Nm,12
+16,182 Tunnel divider,1,181,"[[2, 1, 0]]",-z,FRAME-180-181:splice plate 22xM6x12 9.5 Nm,12
+17,183 Tunnel divider,1,182,"[[2, 1, 0]]",-z,FRAME-181-182:splice plate 22xM6x12 9.5 Nm,12
+18,184 Tunnel divider,1,183,"[[2, 1, 0]]",-z,FRAME-182-183:splice plate 22xM6x12 9.5 Nm,12
+19,180 Tunnel divider (sub-assembly of 5),5,179 180 181 182 183,"[[2, 1, 0]]",-z,FRAME-178-183:screw 19xM6x20 9.5 Nm,16.6
+20,154 Deck beam (start a bench sub-assembly),1,153,,place in bench vice or on datum plate,,2
+21,672 Nose web 567.0,1,738,"[[2, 1, 0]]",-z,FRAME-153-738:fillet weld,3
+22,392 Tunnel riser,1,458,"[[2, 1, 0]]",-z,FRAME-458-738:fillet weld,3
+23,154 Deck beam (sub-assembly of 3),3,153 458 738,"[[1, 1, 0]]",-y,FRAME-27-153:screw 4xM5x20 5.5 Nm,14.4
+24,419 Sill,1,485,"[[2, 1, 0]]",-z,FRAME-153-485:screw 4xM6x25 9.5 Nm,14.4
+25,049 Shelf panel,1,48,"[[2, 1, 0]]",-z,FRAME-48-485:screw 12xM4x20 2.8 Nm,14.2
+26,450 Shelf tie,1,516,"[[2, 1, 0]]",-z,FRAME-48-516:splice plate 4xM5x12 5.5 Nm,3
+27,079 Shelf panel,1,78,"[[2, 1, 0]]",-z,FRAME-78-516:splice plate 4xM5x12 5.5 Nm,12
+28,448 Shelf tie,1,514,"[[2, 1, 0]]",-z,FRAME-78-514:splice plate 4xM5x12 5.5 Nm,3
+29,103 Shelf panel,1,102,"[[2, 1, 0]]",-z,FRAME-102-514:splice plate 4xM5x12 5.5 Nm,12
+30,814 Interface: sole plate of lock unit under nest 22 (start a bench sub-assembly),1,880,,place in bench vice or on datum plate,,2
+31,652 Drawer post N02-15,1,718,"[[2, 1, 0]]",-z,FRAME-718-880:screw 1xM2.5x12 0.7 Nm,1.5
+32,651 Drawer post N02-15,1,717,"[[2, 1, 0]]",-z,FRAME-717-880:screw 1xM2.5x12 0.7 Nm,1.5
+33,814 Interface: sole plate of lock unit under nest 22 (sub-assembly of 3),3,717 718 880,"[[2, 1, 0]]",-z,FRAME-102-880:screw 6xM4x12 2.8 Nm,3.1
+34,022 Nest spacer,1,21,"[[2, 1, 0]]",-z,FRAME-21-717:screw 1xM2.5x8 0.7 Nm; FRAME-21-718:screw 1xM2.5x8 0.7 Nm,2.0
+35,815 Interface: sole plate of lock unit under nest 23 (start a bench sub-assembly),1,881,,place in bench vice or on datum plate,,2
+36,656 Drawer post N02-12,1,722,"[[2, 1, 0]]",-z,FRAME-722-881:screw 1xM2.5x12 0.7 Nm,1.5
+37,655 Drawer post N02-12,1,721,"[[2, 1, 0]]",-z,FRAME-721-881:screw 1xM2.5x12 0.7 Nm,1.5
+38,815 Interface: sole plate of lock unit under nest 23 (sub-assembly of 3),3,721 722 881,"[[2, 1, 0]]",-z,FRAME-21-881:screw 8xM4x10 2.8 Nm,3.8
+39,658 Drawer post N02-12,1,724,"[[2, 1, 0]]",-z,FRAME-724-881:screw 1xM2.5x12 0.7 Nm,1.5
+40,657 Drawer post N02-12,1,723,"[[2, 1, 0]]",-z,FRAME-723-881:screw 1xM2.5x12 0.7 Nm,1.5
+41,023 Nest spacer,1,22,"[[2, 1, 0]]",-z,FRAME-22-721:screw 1xM2.5x8 0.7 Nm; FRAME-22-722:screw 1xM2.5x8 0.7 Nm,2.0
+42,816 Interface: sole plate of lock unit under nest 24 (start a bench sub-assembly),1,882,,place in bench vice or on datum plate,,2
+43,660 Drawer post N02-11,1,726,"[[2, 1, 0]]",-z,FRAME-726-882:screw 1xM2.5x12 0.7 Nm,1.5
+44,659 Drawer post N02-11,1,725,"[[2, 1, 0]]",-z,FRAME-725-882:screw 1xM2.5x12 0.7 Nm,1.5
+45,816 Interface: sole plate of lock unit under nest 24 (sub-assembly of 3),3,725 726 882,"[[2, 1, 0]]",-z,FRAME-22-882:screw 8xM4x10 2.8 Nm,3.8
+46,811 Interface: sole plate of lock unit under nest 19 (start a bench sub-assembly),1,877,,place in bench vice or on datum plate,,2
+47,640 Drawer post N02-21,1,706,"[[2, 1, 0]]",-z,FRAME-706-877:screw 1xM2.5x12 0.7 Nm,1.5
+48,639 Drawer post N02-21,1,705,"[[2, 1, 0]]",-z,FRAME-705-877:screw 1xM2.5x12 0.7 Nm,1.5
+49,811 Interface: sole plate of lock unit under nest 19 (sub-assembly of 3),3,705 706 877,"[[2, 1, 0]]",-z,FRAME-102-877:screw 8xM4x12 2.8 Nm,3.8
+50,642 Drawer post N02-21,1,708,"[[2, 1, 0]]",-z,FRAME-708-877:screw 1xM2.5x12 0.7 Nm,1.5
+51,641 Drawer post N02-21,1,707,"[[2, 1, 0]]",-z,FRAME-707-877:screw 1xM2.5x12 0.7 Nm,1.5
+52,019 Nest spacer,1,18,"[[2, 1, 0]]",-z,FRAME-18-705:screw 1xM2.5x8 0.7 Nm; FRAME-18-706:screw 1xM2.5x8 0.7 Nm,2.0
+53,812 Interface: sole plate of lock unit under nest 20 (start a bench sub-assembly),1,878,,place in bench vice or on datum plate,,2
+54,644 Drawer post N02-18,1,710,"[[2, 1, 0]]",-z,FRAME-710-878:screw 1xM2.5x12 0.7 Nm,1.5
+55,643 Drawer post N02-18,1,709,"[[2, 1, 0]]",-z,FRAME-709-878:screw 1xM2.5x12 0.7 Nm,1.5
+56,812 Interface: sole plate of lock unit under nest 20 (sub-assembly of 3),3,709 710 878,"[[2, 1, 0]]",-z,FRAME-18-878:screw 8xM4x10 2.8 Nm,3.8
+57,646 Drawer post N02-18,1,712,"[[2, 1, 0]]",-z,FRAME-712-878:screw 1xM2.5x12 0.7 Nm,1.5
+58,645 Drawer post N02-18,1,711,"[[2, 1, 0]]",-z,FRAME-711-878:screw 1xM2.5x12 0.7 Nm,1.5
+59,020 Nest spacer,1,19,"[[2, 1, 0]]",-z,FRAME-19-709:screw 1xM2.5x8 0.7 Nm; FRAME-19-710:screw 1xM2.5x8 0.7 Nm,2.0
+60,813 Interface: sole plate of lock unit under nest 21 (start a bench sub-assembly),1,879,,place in bench vice or on datum plate,,2
+61,648 Drawer post N02-17,1,714,"[[2, 1, 0]]",-z,FRAME-714-879:screw 1xM2.5x12 0.7 Nm,1.5
+62,647 Drawer post N02-17,1,713,"[[2, 1, 0]]",-z,FRAME-713-879:screw 1xM2.5x12 0.7 Nm,1.5
+63,813 Interface: sole plate of lock unit under nest 21 (sub-assembly of 3),3,713 714 879,"[[2, 1, 0]]",-z,FRAME-19-879:screw 8xM4x10 2.8 Nm,3.8
+64,449 Shelf tie,1,515,"[[2, 1, 0]]",-z,FRAME-102-515:splice plate 4xM5x12 5.5 Nm,3
+65,127 Shelf panel,1,126,"[[2, 1, 0]]",-z,FRAME-126-515:splice plate 4xM5x12 5.5 Nm,12
+66,808 Interface: sole plate of lock unit under nest 16 (start a bench sub-assembly),1,874,,place in bench vice or on datum plate,,2
+67,628 Drawer post N02-27,1,694,"[[2, 1, 0]]",-z,FRAME-694-874:screw 1xM2.5x12 0.7 Nm,1.5
+68,627 Drawer post N02-27,1,693,"[[2, 1, 0]]",-z,FRAME-693-874:screw 1xM2.5x12 0.7 Nm,1.5
+69,808 Interface: sole plate of lock unit under nest 16 (sub-assembly of 3),3,693 694 874,"[[2, 1, 0]]",-z,FRAME-126-874:screw 6xM4x12 2.8 Nm,3.1
+70,016 Nest spacer,1,15,"[[2, 1, 0]]",-z,FRAME-15-693:screw 1xM2.5x8 0.7 Nm; FRAME-15-694:screw 1xM2.5x8 0.7 Nm,2.0
+71,809 Interface: sole plate of lock unit under nest 17 (start a bench sub-assembly),1,875,,place in bench vice or on datum plate,,2
+72,632 Drawer post N02-24,1,698,"[[2, 1, 0]]",-z,FRAME-698-875:screw 1xM2.5x12 0.7 Nm,1.5
+73,631 Drawer post N02-24,1,697,"[[2, 1, 0]]",-z,FRAME-697-875:screw 1xM2.5x12 0.7 Nm,1.5
+74,809 Interface: sole plate of lock unit under nest 17 (sub-assembly of 3),3,697 698 875,"[[2, 1, 0]]",-z,FRAME-15-875:screw 8xM4x10 2.8 Nm,3.8
+75,634 Drawer post N02-24,1,700,"[[2, 1, 0]]",-z,FRAME-700-875:screw 1xM2.5x12 0.7 Nm,1.5
+76,633 Drawer post N02-24,1,699,"[[2, 1, 0]]",-z,FRAME-699-875:screw 1xM2.5x12 0.7 Nm,1.5
+77,017 Nest spacer,1,16,"[[2, 1, 0]]",-z,FRAME-16-697:screw 1xM2.5x8 0.7 Nm; FRAME-16-698:screw 1xM2.5x8 0.7 Nm,2.0
+78,810 Interface: sole plate of lock unit under nest 18 (start a bench sub-assembly),1,876,,place in bench vice or on datum plate,,2
+79,636 Drawer post N02-23,1,702,"[[2, 1, 0]]",-z,FRAME-702-876:screw 1xM2.5x12 0.7 Nm,1.5
+80,635 Drawer post N02-23,1,701,"[[2, 1, 0]]",-z,FRAME-701-876:screw 1xM2.5x12 0.7 Nm,1.5
+81,810 Interface: sole plate of lock unit under nest 18 (sub-assembly of 3),3,701 702 876,"[[2, 1, 0]]",-z,FRAME-16-876:screw 8xM4x10 2.8 Nm,3.8
+82,805 Interface: sole plate of lock unit under nest 13 (start a bench sub-assembly),1,871,,place in bench vice or on datum plate,,2
+83,616 Drawer post N02-30,1,682,"[[2, 1, 0]]",-z,FRAME-682-871:screw 1xM2.5x12 0.7 Nm,1.5
+84,615 Drawer post N02-30,1,681,"[[2, 1, 0]]",-z,FRAME-681-871:screw 1xM2.5x12 0.7 Nm,1.5
+85,805 Interface: sole plate of lock unit under nest 13 (sub-assembly of 3),3,681 682 871,"[[2, 1, 0]]",-z,FRAME-126-871:screw 8xM4x12 2.8 Nm,3.8
+86,618 Drawer post N02-30,1,684,"[[2, 1, 0]]",-z,FRAME-684-871:screw 1xM2.5x12 0.7 Nm,1.5
+87,617 Drawer post N02-30,1,683,"[[2, 1, 0]]",-z,FRAME-683-871:screw 1xM2.5x12 0.7 Nm,1.5
+88,013 Nest spacer,1,12,"[[2, 1, 0]]",-z,FRAME-12-681:screw 1xM2.5x8 0.7 Nm; FRAME-12-682:screw 1xM2.5x8 0.7 Nm,2.0
+89,806 Interface: sole plate of lock unit under nest 14 (start a bench sub-assembly),1,872,,place in bench vice or on datum plate,,2
+90,620 Drawer post N02-3,1,686,"[[2, 1, 0]]",-z,FRAME-686-872:screw 1xM2.5x12 0.7 Nm,1.5
+91,619 Drawer post N02-3,1,685,"[[2, 1, 0]]",-z,FRAME-685-872:screw 1xM2.5x12 0.7 Nm,1.5
+92,806 Interface: sole plate of lock unit under nest 14 (sub-assembly of 3),3,685 686 872,"[[2, 1, 0]]",-z,FRAME-12-872:screw 8xM4x10 2.8 Nm,3.8
+93,622 Drawer post N02-3,1,688,"[[2, 1, 0]]",-z,FRAME-688-872:screw 1xM2.5x12 0.7 Nm,1.5
+94,621 Drawer post N02-3,1,687,"[[2, 1, 0]]",-z,FRAME-687-872:screw 1xM2.5x12 0.7 Nm,1.5
+95,014 Nest spacer,1,13,"[[2, 1, 0]]",-z,FRAME-13-685:screw 1xM2.5x8 0.7 Nm; FRAME-13-686:screw 1xM2.5x8 0.7 Nm,2.0
+96,807 Interface: sole plate of lock unit under nest 15 (start a bench sub-assembly),1,873,,place in bench vice or on datum plate,,2
+97,624 Drawer post N02-29,1,690,"[[2, 1, 0]]",-z,FRAME-690-873:screw 1xM2.5x12 0.7 Nm,1.5
+98,623 Drawer post N02-29,1,689,"[[2, 1, 0]]",-z,FRAME-689-873:screw 1xM2.5x12 0.7 Nm,1.5
+99,807 Interface: sole plate of lock unit under nest 15 (sub-assembly of 3),3,689 690 873,"[[2, 1, 0]]",-z,FRAME-13-873:screw 8xM4x10 2.8 Nm,3.8
+100,394 Deck foot,1,460,"[[2, 1, 0]]",-z,FRAME-460-B001:floor anchor,12
+101,151 Deck beam (start a bench sub-assembly),1,150,,place in bench vice or on datum plate,,2
+102,663 Nose web 558.0,1,729,"[[2, 1, 0]]",-z,FRAME-150-729:fillet weld,3
+103,386 Tunnel riser,1,452,"[[2, 1, 0]]",-z,FRAME-452-729:fillet weld,3
+104,151 Deck beam (sub-assembly of 3),3,150 452 729,"[[1, -1, 0]]",+y,FRAME-150-460:screw 4xM6x25 9.5 Nm,14.4
+105,058 Shelf panel,1,57,"[[2, 1, 0]]",-z,FRAME-57-150:screw 4xM4x20 2.8 Nm,11.4
+106,495 Shelf tie,1,561,"[[2, 1, 0]]",-z,FRAME-57-561:splice plate 4xM5x12 5.5 Nm,3
+107,088 Shelf panel,1,87,"[[2, 1, 0]]",-z,FRAME-87-561:splice plate 4xM5x12 5.5 Nm,12
+108,496 Shelf tie,1,562,"[[2, 1, 0]]",-z,FRAME-87-562:splice plate 4xM5x12 5.5 Nm,3
+109,112 Shelf panel,1,111,"[[2, 1, 0]]",-z,FRAME-111-562:splice plate 4xM5x12 5.5 Nm,12
+110,802 Interface: sole plate of lock unit under nest 10 (start a bench sub-assembly),1,868,,place in bench vice or on datum plate,,2
+111,604 Drawer post N02-36,1,670,"[[2, 1, 0]]",-z,FRAME-670-868:screw 1xM2.5x12 0.7 Nm,1.5
+112,603 Drawer post N02-36,1,669,"[[2, 1, 0]]",-z,FRAME-669-868:screw 1xM2.5x12 0.7 Nm,1.5
+113,802 Interface: sole plate of lock unit under nest 10 (sub-assembly of 3),3,669 670 868,"[[2, 1, 0]]",-z,FRAME-111-868:screw 6xM4x12 2.8 Nm,3.1
+114,010 Nest spacer,1,9,"[[2, 1, 0]]",-z,FRAME-9-669:screw 1xM2.5x8 0.7 Nm; FRAME-9-670:screw 1xM2.5x8 0.7 Nm,2.0
+115,803 Interface: sole plate of lock unit under nest 11 (start a bench sub-assembly),1,869,,place in bench vice or on datum plate,,2
+116,608 Drawer post N02-35,1,674,"[[2, 1, 0]]",-z,FRAME-674-869:screw 1xM2.5x12 0.7 Nm,1.5
+117,607 Drawer post N02-35,1,673,"[[2, 1, 0]]",-z,FRAME-673-869:screw 1xM2.5x12 0.7 Nm,1.5
+118,803 Interface: sole plate of lock unit under nest 11 (sub-assembly of 3),3,673 674 869,"[[2, 1, 0]]",-z,FRAME-9-869:screw 8xM4x10 2.8 Nm,3.8
+119,610 Drawer post N02-35,1,676,"[[2, 1, 0]]",-z,FRAME-676-869:screw 1xM2.5x12 0.7 Nm,1.5
+120,609 Drawer post N02-35,1,675,"[[2, 1, 0]]",-z,FRAME-675-869:screw 1xM2.5x12 0.7 Nm,1.5
+121,011 Nest spacer,1,10,"[[2, 1, 0]]",-z,FRAME-10-673:screw 1xM2.5x8 0.7 Nm; FRAME-10-674:screw 1xM2.5x8 0.7 Nm,2.0
+122,804 Interface: sole plate of lock unit under nest 12 (start a bench sub-assembly),1,870,,place in bench vice or on datum plate,,2
+123,612 Drawer post N02-34,1,678,"[[2, 1, 0]]",-z,FRAME-678-870:screw 1xM2.5x12 0.7 Nm,1.5
+124,611 Drawer post N02-34,1,677,"[[2, 1, 0]]",-z,FRAME-677-870:screw 1xM2.5x12 0.7 Nm,1.5
+125,804 Interface: sole plate of lock unit under nest 12 (sub-assembly of 3),3,677 678 870,"[[2, 1, 0]]",-z,FRAME-10-870:screw 8xM4x10 2.8 Nm,3.8
+126,799 Interface: sole plate of lock unit under nest 7 (start a bench sub-assembly),1,865,,place in bench vice or on datum plate,,2
+127,592 Drawer post N02-41,1,658,"[[2, 1, 0]]",-z,FRAME-658-865:screw 1xM2.5x12 0.7 Nm,1.5
+128,591 Drawer post N02-41,1,657,"[[2, 1, 0]]",-z,FRAME-657-865:screw 1xM2.5x12 0.7 Nm,1.5
+129,799 Interface: sole plate of lock unit under nest 7 (sub-assembly of 3),3,657 658 865,"[[2, 1, 0]]",-z,FRAME-111-865:screw 8xM4x12 2.8 Nm,3.8
+130,594 Drawer post N02-41,1,660,"[[2, 1, 0]]",-z,FRAME-660-865:screw 1xM2.5x12 0.7 Nm,1.5
+131,593 Drawer post N02-41,1,659,"[[2, 1, 0]]",-z,FRAME-659-865:screw 1xM2.5x12 0.7 Nm,1.5
+132,007 Nest spacer,1,6,"[[2, 1, 0]]",-z,FRAME-6-657:screw 1xM2.5x8 0.7 Nm; FRAME-6-658:screw 1xM2.5x8 0.7 Nm,2.0
+133,800 Interface: sole plate of lock unit under nest 8 (start a bench sub-assembly),1,866,,place in bench vice or on datum plate,,2
+134,596 Drawer post N02-40,1,662,"[[2, 1, 0]]",-z,FRAME-662-866:screw 1xM2.5x12 0.7 Nm,1.5
+135,595 Drawer post N02-40,1,661,"[[2, 1, 0]]",-z,FRAME-661-866:screw 1xM2.5x12 0.7 Nm,1.5
+136,800 Interface: sole plate of lock unit under nest 8 (sub-assembly of 3),3,661 662 866,"[[2, 1, 0]]",-z,FRAME-6-866:screw 8xM4x10 2.8 Nm,3.8
+137,598 Drawer post N02-40,1,664,"[[2, 1, 0]]",-z,FRAME-664-866:screw 1xM2.5x12 0.7 Nm,1.5
+138,597 Drawer post N02-40,1,663,"[[2, 1, 0]]",-z,FRAME-663-866:screw 1xM2.5x12 0.7 Nm,1.5
+139,008 Nest spacer,1,7,"[[2, 1, 0]]",-z,FRAME-7-661:screw 1xM2.5x8 0.7 Nm; FRAME-7-662:screw 1xM2.5x8 0.7 Nm,2.0
+140,801 Interface: sole plate of lock unit under nest 9 (start a bench sub-assembly),1,867,,place in bench vice or on datum plate,,2
+141,600 Drawer post N02-4,1,666,"[[2, 1, 0]]",-z,FRAME-666-867:screw 1xM2.5x12 0.7 Nm,1.5
+142,599 Drawer post N02-4,1,665,"[[2, 1, 0]]",-z,FRAME-665-867:screw 1xM2.5x12 0.7 Nm,1.5
+143,801 Interface: sole plate of lock unit under nest 9 (sub-assembly of 3),3,665 666 867,"[[2, 1, 0]]",-z,FRAME-7-867:screw 8xM4x10 2.8 Nm,3.8
+144,497 Shelf tie,1,563,"[[2, 1, 0]]",-z,FRAME-111-563:splice plate 4xM5x12 5.5 Nm,3
+145,136 Shelf panel,1,135,"[[2, 1, 0]]",-z,FRAME-135-563:splice plate 4xM5x12 5.5 Nm,12
+146,796 Interface: sole plate of lock unit under nest 4 (start a bench sub-assembly),1,862,,place in bench vice or on datum plate,,2
+147,580 Drawer post N02-47,1,646,"[[2, 1, 0]]",-z,FRAME-646-862:screw 1xM2.5x12 0.7 Nm,1.5
+148,579 Drawer post N02-47,1,645,"[[2, 1, 0]]",-z,FRAME-645-862:screw 1xM2.5x12 0.7 Nm,1.5
+149,796 Interface: sole plate of lock unit under nest 4 (sub-assembly of 3),3,645 646 862,"[[2, 1, 0]]",-z,FRAME-135-862:screw 6xM4x12 2.8 Nm,3.1
+150,004 Nest spacer,1,3,"[[2, 1, 0]]",-z,FRAME-3-645:screw 1xM2.5x8 0.7 Nm; FRAME-3-646:screw 1xM2.5x8 0.7 Nm,2.0
+151,797 Interface: sole plate of lock unit under nest 5 (start a bench sub-assembly),1,863,,place in bench vice or on datum plate,,2
+152,584 Drawer post N02-46,1,650,"[[2, 1, 0]]",-z,FRAME-650-863:screw 1xM2.5x12 0.7 Nm,1.5
+153,583 Drawer post N02-46,1,649,"[[2, 1, 0]]",-z,FRAME-649-863:screw 1xM2.5x12 0.7 Nm,1.5
+154,797 Interface: sole plate of lock unit under nest 5 (sub-assembly of 3),3,649 650 863,"[[2, 1, 0]]",-z,FRAME-3-863:screw 8xM4x10 2.8 Nm,3.8
+155,586 Drawer post N02-46,1,652,"[[2, 1, 0]]",-z,FRAME-652-863:screw 1xM2.5x12 0.7 Nm,1.5
+156,585 Drawer post N02-46,1,651,"[[2, 1, 0]]",-z,FRAME-651-863:screw 1xM2.5x12 0.7 Nm,1.5
+157,005 Nest spacer,1,4,"[[2, 1, 0]]",-z,FRAME-4-649:screw 1xM2.5x8 0.7 Nm; FRAME-4-650:screw 1xM2.5x8 0.7 Nm,2.0
+158,798 Interface: sole plate of lock unit under nest 6 (start a bench sub-assembly),1,864,,place in bench vice or on datum plate,,2
+159,588 Drawer post N02-45,1,654,"[[2, 1, 0]]",-z,FRAME-654-864:screw 1xM2.5x12 0.7 Nm,1.5
+160,587 Drawer post N02-45,1,653,"[[2, 1, 0]]",-z,FRAME-653-864:screw 1xM2.5x12 0.7 Nm,1.5
+161,798 Interface: sole plate of lock unit under nest 6 (sub-assembly of 3),3,653 654 864,"[[2, 1, 0]]",-z,FRAME-4-864:screw 8xM4x10 2.8 Nm,3.8
+162,793 Interface: sole plate of lock unit under nest 1 (start a bench sub-assembly),1,859,,place in bench vice or on datum plate,,2
+163,568 Drawer post N02-9,1,634,"[[2, 1, 0]]",-z,FRAME-634-859:screw 1xM2.5x12 0.7 Nm,1.5
+164,567 Drawer post N02-9,1,633,"[[2, 1, 0]]",-z,FRAME-633-859:screw 1xM2.5x12 0.7 Nm,1.5
+165,793 Interface: sole plate of lock unit under nest 1 (sub-assembly of 3),3,633 634 859,"[[2, 1, 0]]",-z,FRAME-135-859:screw 8xM4x12 2.8 Nm,3.8
+166,570 Drawer post N02-9,1,636,"[[2, 1, 0]]",-z,FRAME-636-859:screw 1xM2.5x12 0.7 Nm,1.5
+167,569 Drawer post N02-9,1,635,"[[2, 1, 0]]",-z,FRAME-635-859:screw 1xM2.5x12 0.7 Nm,1.5
+168,001 Nest spacer,1,0,"[[2, 1, 0]]",-z,FRAME-0-633:screw 1xM2.5x8 0.7 Nm; FRAME-0-634:screw 1xM2.5x8 0.7 Nm,2.0
+169,794 Interface: sole plate of lock unit under nest 2 (start a bench sub-assembly),1,860,,place in bench vice or on datum plate,,2
+170,572 Drawer post N02-6,1,638,"[[2, 1, 0]]",-z,FRAME-638-860:screw 1xM2.5x12 0.7 Nm,1.5
+171,571 Drawer post N02-6,1,637,"[[2, 1, 0]]",-z,FRAME-637-860:screw 1xM2.5x12 0.7 Nm,1.5
+172,794 Interface: sole plate of lock unit under nest 2 (sub-assembly of 3),3,637 638 860,"[[2, 1, 0]]",-z,FRAME-0-860:screw 8xM4x10 2.8 Nm,3.8
+173,574 Drawer post N02-6,1,640,"[[2, 1, 0]]",-z,FRAME-640-860:screw 1xM2.5x12 0.7 Nm,1.5
+174,573 Drawer post N02-6,1,639,"[[2, 1, 0]]",-z,FRAME-639-860:screw 1xM2.5x12 0.7 Nm,1.5
+175,002 Nest spacer,1,1,"[[2, 1, 0]]",-z,FRAME-1-637:screw 1xM2.5x8 0.7 Nm; FRAME-1-638:screw 1xM2.5x8 0.7 Nm,2.0
+176,795 Interface: sole plate of lock unit under nest 3 (start a bench sub-assembly),1,861,,place in bench vice or on datum plate,,2
+177,576 Drawer post N02-5,1,642,"[[2, 1, 0]]",-z,FRAME-642-861:screw 1xM2.5x12 0.7 Nm,1.5
+178,575 Drawer post N02-5,1,641,"[[2, 1, 0]]",-z,FRAME-641-861:screw 1xM2.5x12 0.7 Nm,1.5
+179,795 Interface: sole plate of lock unit under nest 3 (sub-assembly of 3),3,641 642 861,"[[2, 1, 0]]",-z,FRAME-1-861:screw 8xM4x10 2.8 Nm,3.8
+180,398 Deck foot,1,464,"[[2, 1, 0]]",-z,FRAME-464-B001:floor anchor,12
+181,153 Deck beam (start a bench sub-assembly),1,152,,place in bench vice or on datum plate,,2
+182,669 Nose web 564.0,1,735,"[[2, 1, 0]]",-z,FRAME-152-735:fillet weld,3
+183,390 Tunnel riser,1,456,"[[2, 1, 0]]",-z,FRAME-456-735:fillet weld,3
+184,153 Deck beam (sub-assembly of 3),3,152 456 735,"[[1, -1, 0]]",+y,FRAME-152-464:screw 4xM6x25 9.5 Nm,14.4
+185,396 Deck foot,1,462,"[[2, 1, 0]]",-z,FRAME-462-B001:floor anchor,12
+186,152 Deck beam (start a bench sub-assembly),1,151,,place in bench vice or on datum plate,,2
+187,666 Nose web 561.0,1,732,"[[2, 1, 0]]",-z,FRAME-151-732:fillet weld,3
+188,388 Tunnel riser,1,454,"[[2, 1, 0]]",-z,FRAME-454-732:fillet weld,3
+189,152 Deck beam (sub-assembly of 3),3,151 454 732,"[[1, -1, 0]]",+y,FRAME-151-462:screw 4xM5x110 5.5 Nm,14.4
+190,186 Mast dock,1,185,"[[2, 1, 0]]",-z,FRAME-185-B001:floor anchor,5
+191,185 Mast dock,1,184,"[[2, 1, 0]]",-z,FRAME-184-B001:floor anchor,5
+192,384 Bed sill,1,383,"[[1, -1, 0]]",+y,FRAME-383-B001:floor anchor,3
+193,383 Bed sill,1,382,"[[1, -1, 0]]",+y,FRAME-382-B001:floor anchor,3
+194,381 Bed sill,1,380,"[[1, -1, 0]]",+y,FRAME-380-B001:floor anchor,3
+195,380 Bed sill,1,379,"[[1, -1, 0]]",+y,FRAME-379-B001:floor anchor,3
+196,378 Bed sill,1,377,"[[1, -1, 0]]",+y,FRAME-377-B001:floor anchor,3
+197,377 Bed sill,1,376,"[[1, -1, 0]]",+y,FRAME-376-B001:floor anchor,3
+198,375 Bed sill,1,374,"[[1, -1, 0]]",+y,FRAME-374-B001:floor anchor,3
+199,374 Bed sill,1,373,"[[1, -1, 0]]",+y,FRAME-373-B001:floor anchor,3
+200,372 Bed sill,1,371,"[[1, -1, 0]]",+y,FRAME-371-B001:floor anchor,3
+201,371 Bed sill,1,370,"[[1, -1, 0]]",+y,FRAME-370-B001:floor anchor,3
+202,369 Bed sill,1,368,"[[1, -1, 0]]",+y,FRAME-368-B001:floor anchor,3
+203,368 Bed sill,1,367,"[[1, -1, 0]]",+y,FRAME-367-B001:floor anchor,3
+204,366 Bed sill,1,365,"[[1, -1, 0]]",+y,FRAME-365-B001:floor anchor,3
+205,365 Bed sill,1,364,"[[1, -1, 0]]",+y,FRAME-364-B001:floor anchor,3
+206,363 Bed sill,1,362,"[[1, -1, 0]]",+y,FRAME-362-B001:floor anchor,3
+207,362 Bed sill,1,361,"[[1, -1, 0]]",+y,FRAME-361-B001:floor anchor,3
+208,360 Bed sill,1,359,"[[1, -1, 0]]",+y,FRAME-359-B001:floor anchor,3
+209,359 Bed sill,1,358,"[[1, -1, 0]]",+y,FRAME-358-B001:floor anchor,3
+210,357 Bed sill,1,356,"[[1, -1, 0]]",+y,FRAME-356-B001:floor anchor,3
+211,356 Bed sill,1,355,"[[1, -1, 0]]",+y,FRAME-355-B001:floor anchor,3
+212,354 Bed sill,1,353,"[[1, -1, 0]]",+y,FRAME-353-B001:floor anchor,3
+213,353 Bed sill,1,352,"[[1, -1, 0]]",+y,FRAME-352-B001:floor anchor,3
+214,351 Bed sill,1,350,"[[1, -1, 0]]",+y,FRAME-350-B001:floor anchor,3
+215,350 Bed sill,1,349,"[[1, -1, 0]]",+y,FRAME-349-B001:floor anchor,3
+216,348 Bed sill,1,347,"[[2, 1, 0]]",-z,FRAME-347-B001:floor anchor,3
+217,347 Bed sill,1,346,"[[2, 1, 0]]",-z,FRAME-346-B001:floor anchor,3
+218,345 Bed sill,1,344,"[[2, 1, 0]]",-z,FRAME-344-B001:floor anchor,3
+219,344 Bed sill,1,343,"[[2, 1, 0]]",-z,FRAME-343-B001:floor anchor,3
+220,342 Bed sill,1,341,"[[2, 1, 0]]",-z,FRAME-341-B001:floor anchor,3
+221,341 Bed sill,1,340,"[[2, 1, 0]]",-z,FRAME-340-B001:floor anchor,3
+222,339 Bed sill,1,338,"[[2, 1, 0]]",-z,FRAME-338-B001:floor anchor,3
+223,338 Bed sill,1,337,"[[2, 1, 0]]",-z,FRAME-337-B001:floor anchor,3
+224,336 Bed sill,1,335,"[[2, 1, 0]]",-z,FRAME-335-B001:floor anchor,3
+225,335 Bed sill,1,334,"[[2, 1, 0]]",-z,FRAME-334-B001:floor anchor,3
+226,333 Bed sill,1,332,"[[2, 1, 0]]",-z,FRAME-332-B001:floor anchor,3
+227,332 Bed sill,1,331,"[[2, 1, 0]]",-z,FRAME-331-B001:floor anchor,3
+228,330 Bed sill,1,329,"[[2, 1, 0]]",-z,FRAME-329-B001:floor anchor,3
+229,329 Bed sill,1,328,"[[2, 1, 0]]",-z,FRAME-328-B001:floor anchor,3
+230,327 Bed sill,1,326,"[[2, 1, 0]]",-z,FRAME-326-B001:floor anchor,3
+231,326 Bed sill,1,325,"[[2, 1, 0]]",-z,FRAME-325-B001:floor anchor,3
+232,324 Bed sill,1,323,"[[2, 1, 0]]",-z,FRAME-323-B001:floor anchor,3
+233,323 Bed sill,1,322,"[[2, 1, 0]]",-z,FRAME-322-B001:floor anchor,3
+234,321 Bed sill,1,320,"[[2, 1, 0]]",-z,FRAME-320-B001:floor anchor,3
+235,320 Bed sill,1,319,"[[2, 1, 0]]",-z,FRAME-319-B001:floor anchor,3
+236,318 Bed sill,1,317,"[[2, 1, 0]]",-z,FRAME-317-B001:floor anchor,3
+237,317 Bed sill,1,316,"[[2, 1, 0]]",-z,FRAME-316-B001:floor anchor,3
+238,315 Bed sill,1,314,"[[2, 1, 0]]",-z,FRAME-314-B001:floor anchor,3
+239,314 Bed sill,1,313,"[[2, 1, 0]]",-z,FRAME-313-B001:floor anchor,3
+240,312 Bed sill,1,311,"[[2, 1, 0]]",-z,FRAME-311-B001:floor anchor,3
+241,311 Bed sill,1,310,"[[2, 1, 0]]",-z,FRAME-310-B001:floor anchor,3
+242,309 Bed sill,1,308,"[[2, 1, 0]]",-z,FRAME-308-B001:floor anchor,3
+243,308 Bed sill,1,307,"[[2, 1, 0]]",-z,FRAME-307-B001:floor anchor,3
+244,306 Bed sill,1,305,"[[2, 1, 0]]",-z,FRAME-305-B001:floor anchor,3
+245,305 Bed sill,1,304,"[[2, 1, 0]]",-z,FRAME-304-B001:floor anchor,3
+246,303 Bed sill,1,302,"[[2, 1, 0]]",-z,FRAME-302-B001:floor anchor,3
+247,302 Bed sill,1,301,"[[2, 1, 0]]",-z,FRAME-301-B001:floor anchor,3
+248,300 Bed sill,1,299,"[[2, 1, 0]]",-z,FRAME-299-B001:floor anchor,3
+249,299 Bed sill,1,298,"[[1, -1, 0]]",+y,FRAME-298-B001:floor anchor,3
+250,297 Bed sill,1,296,"[[1, -1, 0]]",+y,FRAME-296-B001:floor anchor,3
+251,296 Bed sill,1,295,"[[1, -1, 0]]",+y,FRAME-295-B001:floor anchor,3
+252,294 Bed sill,1,293,"[[1, 1, 0]]",-y,FRAME-293-B001:floor anchor,3
+253,293 Bed sill,1,292,"[[0, -1, 0]]",+x,FRAME-292-B001:floor anchor,3
+254,291 Bed sill,1,290,"[[0, -1, 0]]",+x,FRAME-290-B001:floor anchor,3
+255,290 Bed sill,1,289,"[[0, -1, 0]]",+x,FRAME-289-B001:floor anchor,3
+256,288 Bed sill,1,287,"[[0, -1, 0]]",+x,FRAME-287-B001:floor anchor,3
+257,287 Bed sill,1,286,"[[0, -1, 0]]",+x,FRAME-286-B001:floor anchor,3
+258,285 Bed sill,1,284,"[[0, -1, 0]]",+x,FRAME-284-B001:floor anchor,3
+259,284 Bed sill,1,283,"[[0, -1, 0]]",+x,FRAME-283-B001:floor anchor,3
+260,282 Bed sill,1,281,"[[0, -1, 0]]",+x,FRAME-281-B001:floor anchor,3
+261,281 Bed sill,1,280,"[[0, -1, 0]]",+x,FRAME-280-B001:floor anchor,3
+262,279 Bed sill,1,278,"[[0, -1, 0]]",+x,FRAME-278-B001:floor anchor,3
+263,278 Bed sill,1,277,"[[0, -1, 0]]",+x,FRAME-277-B001:floor anchor,3
+264,276 Bed sill,1,275,"[[2, 1, 0]]",-z,FRAME-275-B001:floor anchor,3
+265,275 Bed sill,1,274,"[[2, 1, 0]]",-z,FRAME-274-B001:floor anchor,3
+266,273 Bed sill,1,272,"[[2, 1, 0]]",-z,FRAME-272-B001:floor anchor,3
+267,272 Bed sill,1,271,"[[2, 1, 0]]",-z,FRAME-271-B001:floor anchor,3
+268,270 Bed sill,1,269,"[[2, 1, 0]]",-z,FRAME-269-B001:floor anchor,3
+269,269 Bed sill,1,268,"[[1, -1, 0]]",+y,FRAME-268-B001:floor anchor,3
+270,267 Bed sill,1,266,"[[1, -1, 0]]",+y,FRAME-266-B001:floor anchor,3
+271,266 Bed sill,1,265,"[[1, -1, 0]]",+y,FRAME-265-B001:floor anchor,3
+272,264 Bed sill,1,263,"[[1, -1, 0]]",+y,FRAME-263-B001:floor anchor,3
+273,263 Bed sill,1,262,"[[1, -1, 0]]",+y,FRAME-262-B001:floor anchor,3
+274,261 Bed sill,1,260,"[[1, -1, 0]]",+y,FRAME-260-B001:floor anchor,3
+275,260 Bed sill,1,259,"[[1, -1, 0]]",+y,FRAME-259-B001:floor anchor,3
+276,258 Bed sill,1,257,"[[1, -1, 0]]",+y,FRAME-257-B001:floor anchor,3
+277,257 Bed sill,1,256,"[[1, -1, 0]]",+y,FRAME-256-B001:floor anchor,3
+278,255 Bed sill,1,254,"[[1, -1, 0]]",+y,FRAME-254-B001:floor anchor,3
+279,254 Bed sill,1,253,"[[1, -1, 0]]",+y,FRAME-253-B001:floor anchor,3
+280,252 Bed sill,1,251,"[[1, -1, 0]]",+y,FRAME-251-B001:floor anchor,3
+281,251 Bed sill,1,250,"[[1, -1, 0]]",+y,FRAME-250-B001:floor anchor,3
+282,249 Bed sill,1,248,"[[1, -1, 0]]",+y,FRAME-248-B001:floor anchor,3
+283,248 Bed sill,1,247,"[[1, -1, 0]]",+y,FRAME-247-B001:floor anchor,3
+284,246 Bed sill,1,245,"[[1, -1, 0]]",+y,FRAME-245-B001:floor anchor,3
+285,245 Bed sill,1,244,"[[1, -1, 0]]",+y,FRAME-244-B001:floor anchor,3
+286,243 Bed sill,1,242,"[[1, -1, 0]]",+y,FRAME-242-B001:floor anchor,3
+287,242 Bed sill,1,241,"[[1, -1, 0]]",+y,FRAME-241-B001:floor anchor,3
+288,240 Bed sill,1,239,"[[2, 1, 0]]",-z,FRAME-239-B001:floor anchor,3
+289,239 Bed sill,1,238,"[[2, 1, 0]]",-z,FRAME-238-B001:floor anchor,3
+290,237 Bed sill,1,236,"[[2, 1, 0]]",-z,FRAME-236-B001:floor anchor,3
+291,236 Bed sill,1,235,"[[2, 1, 0]]",-z,FRAME-235-B001:floor anchor,3
+292,234 Bed sill,1,233,"[[2, 1, 0]]",-z,FRAME-233-B001:floor anchor,3
+293,233 Bed sill,1,232,"[[1, -1, 0]]",+y,FRAME-232-B001:floor anchor,3
+294,231 Bed sill,1,230,"[[1, -1, 0]]",+y,FRAME-230-B001:floor anchor,3
+295,230 Bed sill,1,229,"[[1, -1, 0]]",+y,FRAME-229-B001:floor anchor,3
+296,228 Bed sill,1,227,"[[1, -1, 0]]",+y,FRAME-227-B001:floor anchor,3
+297,227 Bed sill,1,226,"[[1, -1, 0]]",+y,FRAME-226-B001:floor anchor,3
+298,225 Bed sill,1,224,"[[1, -1, 0]]",+y,FRAME-224-B001:floor anchor,3
+299,224 Bed sill,1,223,"[[1, -1, 0]]",+y,FRAME-223-B001:floor anchor,3
+300,222 Bed sill,1,221,"[[1, -1, 0]]",+y,FRAME-221-B001:floor anchor,3
+301,221 Bed sill,1,220,"[[1, -1, 0]]",+y,FRAME-220-B001:floor anchor,3
+302,219 Bed sill,1,218,"[[1, -1, 0]]",+y,FRAME-218-B001:floor anchor,3
+303,218 Bed sill,1,217,"[[1, -1, 0]]",+y,FRAME-217-B001:floor anchor,3
+304,216 Bed sill,1,215,"[[1, -1, 0]]",+y,FRAME-215-B001:floor anchor,3
+305,215 Bed sill,1,214,"[[1, -1, 0]]",+y,FRAME-214-B001:floor anchor,3
+306,213 Bed sill,1,212,"[[1, -1, 0]]",+y,FRAME-212-B001:floor anchor,3
+307,212 Bed sill,1,211,"[[1, -1, 0]]",+y,FRAME-211-B001:floor anchor,3
+308,210 Bed sill,1,209,"[[1, -1, 0]]",+y,FRAME-209-B001:floor anchor,3
+309,209 Bed sill,1,208,"[[1, -1, 0]]",+y,FRAME-208-B001:floor anchor,3
+310,207 Bed sill,1,206,"[[1, -1, 0]]",+y,FRAME-206-B001:floor anchor,3
+311,206 Bed sill,1,205,"[[1, -1, 0]]",+y,FRAME-205-B001:floor anchor,3
+312,204 Bed sill,1,203,"[[1, -1, 0]]",+y,FRAME-203-B001:floor anchor,3
+313,203 Bed sill,1,202,"[[1, -1, 0]]",+y,FRAME-202-B001:floor anchor,3
+314,201 Bed sill,1,200,"[[1, -1, 0]]",+y,FRAME-200-B001:floor anchor,3
+315,200 Bed sill,1,199,"[[1, -1, 0]]",+y,FRAME-199-B001:floor anchor,3
+316,198 Bed sill,1,197,"[[1, -1, 0]]",+y,FRAME-197-B001:floor anchor,3
+317,197 Bed sill,1,196,"[[1, -1, 0]]",+y,FRAME-196-B001:floor anchor,3
+318,195 Bed sill,1,194,"[[1, -1, 0]]",+y,FRAME-194-B001:floor anchor,3
+319,194 Bed sill,1,193,"[[1, -1, 0]]",+y,FRAME-193-B001:floor anchor,3
+320,192 Bed sill,1,191,"[[1, -1, 0]]",+y,FRAME-191-B001:floor anchor,3
+321,191 Bed sill,1,190,"[[1, -1, 0]]",+y,FRAME-190-B001:floor anchor,3
+322,189 Bed sill,1,188,"[[1, -1, 0]]",+y,FRAME-188-B001:floor anchor,3
+323,188 Bed sill,1,187,"[[1, -1, 0]]",+y,FRAME-187-B001:floor anchor,3
+324,382 Nest plate,1,381,"[[1, -1, 0]]",+y,FRAME-381-382:screw 12xM5x20 5.5 Nm; FRAME-381-383:screw 12xM5x20 5.5 Nm,11.4
+325,379 Nest plate,1,378,"[[1, -1, 0]]",+y,FRAME-378-379:screw 12xM5x20 5.5 Nm; FRAME-378-380:screw 12xM5x20 5.5 Nm,11.4
+326,376 Nest plate,1,375,"[[1, -1, 0]]",+y,FRAME-375-376:screw 12xM5x20 5.5 Nm; FRAME-375-377:screw 12xM5x20 5.5 Nm,11.4
+327,373 Nest plate,1,372,"[[1, -1, 0]]",+y,FRAME-372-373:screw 12xM5x20 5.5 Nm; FRAME-372-374:screw 12xM5x20 5.5 Nm,11.4
+328,370 Nest plate,1,369,"[[1, -1, 0]]",+y,FRAME-369-370:screw 12xM5x20 5.5 Nm; FRAME-369-371:screw 12xM5x20 5.5 Nm,11.4
+329,367 Nest plate,1,366,"[[1, -1, 0]]",+y,FRAME-366-367:screw 12xM5x20 5.5 Nm; FRAME-366-368:screw 12xM5x20 5.5 Nm,11.4
+330,364 Nest plate,1,363,"[[1, -1, 0]]",+y,FRAME-363-364:screw 12xM5x20 5.5 Nm; FRAME-363-365:screw 12xM5x20 5.5 Nm,11.4
+331,361 Nest plate,1,360,"[[1, -1, 0]]",+y,FRAME-360-361:screw 12xM5x20 5.5 Nm; FRAME-360-362:screw 12xM5x20 5.5 Nm,11.4
+332,358 Nest plate,1,357,"[[1, -1, 0]]",+y,FRAME-357-358:screw 12xM5x20 5.5 Nm; FRAME-357-359:screw 12xM5x20 5.5 Nm,11.4
+333,355 Nest plate,1,354,"[[1, -1, 0]]",+y,FRAME-354-355:screw 12xM5x20 5.5 Nm; FRAME-354-356:screw 12xM5x20 5.5 Nm,11.4
+334,352 Nest plate,1,351,"[[1, -1, 0]]",+y,FRAME-351-352:screw 12xM5x20 5.5 Nm; FRAME-351-353:screw 12xM5x20 5.5 Nm,11.4
+335,349 Nest plate,1,348,"[[1, -1, 0]]",+y,FRAME-348-349:screw 12xM5x20 5.5 Nm; FRAME-348-350:screw 12xM5x20 5.5 Nm,11.4
+336,346 Nest plate,1,345,"[[2, 1, 0]]",-z,FRAME-345-346:screw 12xM5x20 5.5 Nm; FRAME-345-347:screw 12xM5x20 5.5 Nm,11.4
+337,343 Nest plate,1,342,"[[1, -1, 0]]",+y,FRAME-342-343:screw 12xM5x20 5.5 Nm; FRAME-342-344:screw 12xM5x20 5.5 Nm,11.4
+338,340 Nest plate,1,339,"[[2, 1, 0]]",-z,FRAME-339-340:screw 12xM5x20 5.5 Nm; FRAME-339-341:screw 12xM5x20 5.5 Nm,11.4
+339,337 Nest plate,1,336,"[[2, 1, 0]]",-z,FRAME-336-337:screw 12xM5x20 5.5 Nm; FRAME-336-338:screw 12xM5x20 5.5 Nm,11.4
+340,334 Nest plate,1,333,"[[1, -1, 0]]",+y,FRAME-333-334:screw 12xM5x20 5.5 Nm; FRAME-333-335:screw 12xM5x20 5.5 Nm,11.4
+341,331 Nest plate,1,330,"[[2, 1, 0]]",-z,FRAME-330-331:screw 12xM5x20 5.5 Nm; FRAME-330-332:screw 12xM5x20 5.5 Nm,11.4
+342,328 Nest plate,1,327,"[[2, 1, 0]]",-z,FRAME-327-328:screw 12xM5x20 5.5 Nm; FRAME-327-329:screw 12xM5x20 5.5 Nm,11.4
+343,325 Nest plate,1,324,"[[2, 1, 0]]",-z,FRAME-324-325:screw 12xM5x20 5.5 Nm; FRAME-324-326:screw 12xM5x20 5.5 Nm,11.4
+344,322 Nest plate,1,321,"[[2, 1, 0]]",-z,FRAME-321-322:screw 12xM5x20 5.5 Nm; FRAME-321-323:screw 12xM5x20 5.5 Nm,11.4
+345,319 Nest plate,1,318,"[[2, 1, 0]]",-z,FRAME-318-319:screw 12xM5x20 5.5 Nm; FRAME-318-320:screw 12xM5x20 5.5 Nm,11.4
+346,316 Nest plate,1,315,"[[1, -1, 0]]",+y,FRAME-315-316:screw 12xM5x20 5.5 Nm; FRAME-315-317:screw 12xM5x20 5.5 Nm,11.4
+347,313 Nest plate,1,312,"[[2, 1, 0]]",-z,FRAME-312-313:screw 12xM5x20 5.5 Nm; FRAME-312-314:screw 12xM5x20 5.5 Nm,11.4
+348,310 Nest plate,1,309,"[[2, 1, 0]]",-z,FRAME-309-310:screw 12xM5x20 5.5 Nm; FRAME-309-311:screw 12xM5x20 5.5 Nm,11.4
+349,307 Nest plate,1,306,"[[2, 1, 0]]",-z,FRAME-306-307:screw 12xM5x20 5.5 Nm; FRAME-306-308:screw 12xM5x20 5.5 Nm,11.4
+350,304 Nest plate,1,303,"[[2, 1, 0]]",-z,FRAME-303-304:screw 12xM5x20 5.5 Nm; FRAME-303-305:screw 12xM5x20 5.5 Nm,11.4
+351,301 Nest plate,1,300,"[[2, 1, 0]]",-z,FRAME-300-301:screw 12xM5x20 5.5 Nm; FRAME-300-302:screw 12xM5x20 5.5 Nm,11.4
+352,298 Nest plate,1,297,"[[1, -1, 0]]",+y,FRAME-297-298:screw 12xM5x20 5.5 Nm; FRAME-297-299:screw 12xM5x20 5.5 Nm,11.4
+353,295 Nest plate,1,294,"[[1, -1, 0]]",+y,FRAME-294-295:screw 12xM5x20 5.5 Nm; FRAME-294-296:screw 12xM5x20 5.5 Nm,11.4
+354,292 Nest plate,1,291,"[[1, 1, 0]]",-y,FRAME-291-292:screw 12xM5x20 5.5 Nm; FRAME-291-293:screw 12xM5x20 5.5 Nm,11.4
+355,289 Nest plate,1,288,"[[0, -1, 0]]",+x,FRAME-288-289:screw 12xM5x20 5.5 Nm; FRAME-288-290:screw 12xM5x20 5.5 Nm,11.4
+356,286 Nest plate,1,285,"[[0, -1, 0]]",+x,FRAME-285-286:screw 12xM5x20 5.5 Nm; FRAME-285-287:screw 12xM5x20 5.5 Nm,11.4
+357,283 Nest plate,1,282,"[[0, -1, 0]]",+x,FRAME-282-283:screw 12xM5x20 5.5 Nm; FRAME-282-284:screw 12xM5x20 5.5 Nm,11.4
+358,280 Nest plate,1,279,"[[0, -1, 0]]",+x,FRAME-279-280:screw 12xM5x20 5.5 Nm; FRAME-279-281:screw 12xM5x20 5.5 Nm,11.4
+359,277 Nest plate,1,276,"[[0, -1, 0]]",+x,FRAME-276-277:screw 12xM5x20 5.5 Nm; FRAME-276-278:screw 12xM5x20 5.5 Nm,11.4
+360,274 Nest plate,1,273,"[[2, 1, 0]]",-z,FRAME-273-274:screw 12xM5x20 5.5 Nm; FRAME-273-275:screw 12xM5x20 5.5 Nm,11.4
+361,271 Nest plate,1,270,"[[2, 1, 0]]",-z,FRAME-270-271:screw 12xM5x20 5.5 Nm; FRAME-270-272:screw 12xM5x20 5.5 Nm,11.4
+362,268 Nest plate,1,267,"[[1, -1, 0]]",+y,FRAME-267-268:screw 12xM5x20 5.5 Nm; FRAME-267-269:screw 12xM5x20 5.5 Nm,11.4
+363,265 Nest plate,1,264,"[[1, -1, 0]]",+y,FRAME-264-265:screw 12xM5x20 5.5 Nm; FRAME-264-266:screw 12xM5x20 5.5 Nm,11.4
+364,262 Nest plate,1,261,"[[1, -1, 0]]",+y,FRAME-261-262:screw 12xM5x20 5.5 Nm; FRAME-261-263:screw 12xM5x20 5.5 Nm,11.4
+365,259 Nest plate,1,258,"[[1, -1, 0]]",+y,FRAME-258-259:screw 12xM5x20 5.5 Nm; FRAME-258-260:screw 12xM5x20 5.5 Nm,11.4
+366,256 Nest plate,1,255,"[[1, -1, 0]]",+y,FRAME-255-256:screw 12xM5x20 5.5 Nm; FRAME-255-257:screw 12xM5x20 5.5 Nm,11.4
+367,253 Nest plate,1,252,"[[1, -1, 0]]",+y,FRAME-252-253:screw 12xM5x20 5.5 Nm; FRAME-252-254:screw 12xM5x20 5.5 Nm,11.4
+368,250 Nest plate,1,249,"[[1, -1, 0]]",+y,FRAME-249-250:screw 12xM5x20 5.5 Nm; FRAME-249-251:screw 12xM5x20 5.5 Nm,11.4
+369,247 Nest plate,1,246,"[[1, -1, 0]]",+y,FRAME-246-247:screw 12xM5x20 5.5 Nm; FRAME-246-248:screw 12xM5x20 5.5 Nm,11.4
+370,244 Nest plate,1,243,"[[1, -1, 0]]",+y,FRAME-243-244:screw 12xM5x20 5.5 Nm; FRAME-243-245:screw 12xM5x20 5.5 Nm,11.4
+371,241 Nest plate,1,240,"[[1, -1, 0]]",+y,FRAME-240-241:screw 12xM5x20 5.5 Nm; FRAME-240-242:screw 12xM5x20 5.5 Nm,11.4
+372,238 Nest plate,1,237,"[[2, 1, 0]]",-z,FRAME-237-238:screw 12xM5x20 5.5 Nm; FRAME-237-239:screw 12xM5x20 5.5 Nm,11.4
+373,235 Nest plate,1,234,"[[2, 1, 0]]",-z,FRAME-234-235:screw 12xM5x20 5.5 Nm; FRAME-234-236:screw 12xM5x20 5.5 Nm,11.4
+374,232 Nest plate,1,231,"[[1, -1, 0]]",+y,FRAME-231-232:screw 12xM5x20 5.5 Nm; FRAME-231-233:screw 12xM5x20 5.5 Nm,11.4
+375,229 Nest plate,1,228,"[[1, -1, 0]]",+y,FRAME-228-229:screw 12xM5x20 5.5 Nm; FRAME-228-230:screw 12xM5x20 5.5 Nm,11.4
+376,226 Nest plate,1,225,"[[1, -1, 0]]",+y,FRAME-225-226:screw 12xM5x20 5.5 Nm; FRAME-225-227:screw 12xM5x20 5.5 Nm,11.4
+377,223 Nest plate,1,222,"[[1, -1, 0]]",+y,FRAME-222-223:screw 12xM5x20 5.5 Nm; FRAME-222-224:screw 12xM5x20 5.5 Nm,11.4
+378,220 Nest plate,1,219,"[[1, -1, 0]]",+y,FRAME-219-220:screw 12xM5x20 5.5 Nm; FRAME-219-221:screw 12xM5x20 5.5 Nm,11.4
+379,217 Nest plate,1,216,"[[1, -1, 0]]",+y,FRAME-216-217:screw 12xM5x20 5.5 Nm; FRAME-216-218:screw 12xM5x20 5.5 Nm,11.4
+380,214 Nest plate,1,213,"[[1, -1, 0]]",+y,FRAME-213-214:screw 12xM5x20 5.5 Nm; FRAME-213-215:screw 12xM5x20 5.5 Nm,11.4
+381,211 Nest plate,1,210,"[[1, -1, 0]]",+y,FRAME-210-211:screw 12xM5x20 5.5 Nm; FRAME-210-212:screw 12xM5x20 5.5 Nm,11.4
+382,208 Nest plate,1,207,"[[1, -1, 0]]",+y,FRAME-207-208:screw 12xM5x20 5.5 Nm; FRAME-207-209:screw 12xM5x20 5.5 Nm,11.4
+383,205 Nest plate,1,204,"[[1, -1, 0]]",+y,FRAME-204-205:screw 12xM5x20 5.5 Nm; FRAME-204-206:screw 12xM5x20 5.5 Nm,11.4
+384,202 Nest plate,1,201,"[[1, -1, 0]]",+y,FRAME-201-202:screw 12xM5x20 5.5 Nm; FRAME-201-203:screw 12xM5x20 5.5 Nm,11.4
+385,199 Nest plate,1,198,"[[1, -1, 0]]",+y,FRAME-198-199:screw 12xM5x20 5.5 Nm; FRAME-198-200:screw 12xM5x20 5.5 Nm,11.4
+386,196 Nest plate,1,195,"[[1, -1, 0]]",+y,FRAME-195-196:screw 12xM5x20 5.5 Nm; FRAME-195-197:screw 12xM5x20 5.5 Nm,11.4
+387,193 Nest plate,1,192,"[[1, -1, 0]]",+y,FRAME-192-193:screw 12xM5x20 5.5 Nm; FRAME-192-194:screw 12xM5x20 5.5 Nm,11.4
+388,190 Nest plate,1,189,"[[1, -1, 0]]",+y,FRAME-189-190:screw 12xM5x20 5.5 Nm; FRAME-189-191:screw 12xM5x20 5.5 Nm,11.4
+389,187 Nest plate,1,186,"[[1, -1, 0]]",+y,FRAME-186-187:screw 12xM5x20 5.5 Nm; FRAME-186-188:screw 12xM5x20 5.5 Nm,11.4
+390,408 Deck foot,1,474,"[[2, 1, 0]]",-z,FRAME-474-B001:floor anchor,12
+391,407 Deck foot,1,473,"[[2, 1, 0]]",-z,FRAME-473-B001:floor anchor,12
+392,406 Deck foot,1,472,"[[2, 1, 0]]",-z,FRAME-472-B001:floor anchor,12
+393,433 Sill,1,499,"[[2, 1, 0]]",-z,FRAME-153-499:screw 4xM6x25 9.5 Nm,14.4
+394,426 Sill,1,492,"[[2, 1, 0]]",-z,FRAME-153-492:screw 4xM6x25 9.5 Nm,14.4
+395,405 Deck foot,1,471,"[[2, 1, 0]]",-z,FRAME-471-B001:floor anchor,12
+396,403 Deck foot,1,469,"[[1, -1, 0]]",+y,FRAME-155-469:screw 4xM6x25 9.5 Nm; FRAME-469-B001:floor anchor,16.4
+397,402 Deck foot,1,468,"[[2, 1, 0]]",-z,FRAME-468-B001:floor anchor,12
+398,401 Deck foot,1,467,"[[2, 1, 0]]",-z,FRAME-467-B001:floor anchor,12
+399,400 Deck foot,1,466,"[[1, 1, 0]]",-y,FRAME-153-466:screw 4xM6x25 9.5 Nm; FRAME-466-B001:floor anchor,16.4
+400,399 Deck foot,1,465,"[[0, -1, 0]]",+x,FRAME-27-465:screw 10xM6x25 9.5 Nm; FRAME-153-465:screw 2xM8x110 23.0 Nm; FRAME-465-B001:floor anchor,22.2
+401,397 Deck foot,1,463,"[[1, -1, 0]]",+y,FRAME-152-463:screw 4xM6x25 9.5 Nm; FRAME-463-B001:floor anchor,16.4
+402,395 Deck foot,1,461,"[[1, -1, 0]]",+y,FRAME-151-461:screw 4xM6x110 9.5 Nm; FRAME-461-B001:floor anchor,16.4
+403,393 Deck foot,1,459,"[[1, -1, 0]]",+y,FRAME-150-459:screw 4xM6x25 9.5 Nm; FRAME-459-B001:floor anchor,16.4
+404,432 Sill,1,498,"[[2, 1, 0]]",-z,FRAME-152-498:screw 4xM6x25 9.5 Nm,7.4
+405,425 Sill,1,491,"[[2, 1, 0]]",-z,FRAME-152-491:screw 4xM6x25 9.5 Nm,7.4
+406,418 Sill,1,484,"[[1, -1, 0]]",+y,FRAME-152-484:screw 4xM6x25 9.5 Nm,7.4
+407,411 Sill,1,477,"[[1, -1, 0]]",+y,FRAME-152-477:screw 4xM6x25 9.5 Nm; FRAME-153-477:screw 4xM6x25 9.5 Nm,11.8
+408,158 Deck beam,1,157,"[[2, 1, 0]]",-z,FRAME-157-473:screw 4xM6x25 9.5 Nm; FRAME-157-474:screw 4xM6x25 9.5 Nm,18.8
+409,157 Deck beam,1,156,"[[2, 1, 0]]",-z,FRAME-156-471:screw 4xM6x25 9.5 Nm; FRAME-156-472:screw 4xM6x25 9.5 Nm; FRAME-156-480:screw 4xM6x25 9.5 Nm,23.2
+410,155 Deck beam,1,154,"[[2, 1, 0]]",-z,FRAME-154-467:screw 4xM6x25 9.5 Nm; FRAME-154-468:screw 4xM6x25 9.5 Nm; FRAME-154-479:screw 4xM6x25 9.5 Nm,23.2
+411,412 Sill,1,478,"[[1, -1, 0]]",+y,FRAME-48-478:screw 12xM4x20 2.8 Nm,14.2
+412,436 Sill,1,502,"[[2, 1, 0]]",-z,FRAME-157-502:screw 4xM6x25 9.5 Nm,14.4
+413,429 Sill,1,495,"[[2, 1, 0]]",-z,FRAME-157-495:screw 4xM6x25 9.5 Nm,14.4
+414,422 Sill,1,488,"[[2, 1, 0]]",-z,FRAME-157-488:screw 4xM6x25 9.5 Nm,14.4
+415,415 Sill,1,481,"[[2, 1, 0]]",-z,FRAME-157-481:screw 4xM6x25 9.5 Nm,14.4
+416,431 Sill,1,497,"[[2, 1, 0]]",-z,FRAME-151-497:screw 4xM6x25 9.5 Nm,7.4
+417,430 Sill,1,496,"[[1, -1, 0]]",+y,FRAME-150-496:screw 4xM6x25 9.5 Nm; FRAME-57-496:screw 10xM4x20 2.8 Nm,10.9
+418,424 Sill,1,490,"[[2, 1, 0]]",-z,FRAME-151-490:screw 4xM6x25 9.5 Nm,7.4
+419,423 Sill,1,489,"[[1, -1, 0]]",+y,FRAME-150-489:screw 4xM6x25 9.5 Nm; FRAME-57-489:screw 5xM4x20 2.8 Nm,9.2
+420,417 Sill,1,483,"[[1, -1, 0]]",+y,FRAME-151-483:screw 4xM6x25 9.5 Nm,7.4
+421,416 Sill,1,482,"[[1, -1, 0]]",+y,FRAME-150-482:screw 4xM6x25 9.5 Nm,7.4
+422,410 Sill,1,476,"[[1, -1, 0]]",+y,FRAME-151-476:screw 4xM6x25 9.5 Nm,7.4
+423,409 Sill,1,475,"[[1, -1, 0]]",+y,FRAME-150-475:screw 4xM6x25 9.5 Nm,7.4
+424,071 Shelf panel,1,70,"[[2, 1, 0]]",-z,FRAME-70-495:screw 12xM4x20 2.8 Nm; FRAME-70-502:screw 12xM4x20 2.8 Nm,18.4
+425,070 Shelf panel,1,69,"[[2, 1, 0]]",-z,FRAME-69-495:screw 12xM4x20 2.8 Nm; FRAME-69-502:screw 12xM4x20 2.8 Nm,18.4
+426,069 Shelf panel,1,68,"[[2, 1, 0]]",-z,FRAME-68-156:screw 4xM4x16 2.8 Nm; FRAME-68-494:screw 6xM4x20 2.8 Nm,13.5
+427,068 Shelf panel,1,67,"[[2, 1, 0]]",-z,FRAME-67-155:screw 22xM4x16 2.8 Nm; FRAME-67-493:screw 6xM4x20 2.8 Nm,19.8
+428,067 Shelf panel,1,66,"[[2, 1, 0]]",-z,FRAME-66-493:screw 12xM4x20 2.8 Nm; FRAME-66-500:screw 12xM4x20 2.8 Nm,18.4
+429,066 Shelf panel,1,65,"[[2, 1, 0]]",-z,FRAME-65-154:screw 22xM4x16 2.8 Nm; FRAME-65-492:screw 6xM4x20 2.8 Nm,19.8
+430,065 Shelf panel,1,64,"[[2, 1, 0]]",-z,FRAME-64-492:screw 12xM4x20 2.8 Nm; FRAME-64-499:screw 12xM4x20 2.8 Nm,18.4
+431,064 Shelf panel,1,63,"[[2, 1, 0]]",-z,FRAME-63-492:screw 12xM4x20 2.8 Nm; FRAME-63-499:screw 12xM4x20 2.8 Nm,18.4
+432,063 Shelf panel,1,62,"[[2, 1, 0]]",-z,FRAME-62-153:screw 22xM4x16 2.8 Nm; FRAME-62-491:screw 6xM4x20 2.8 Nm,19.8
+433,062 Shelf panel,1,61,"[[2, 1, 0]]",-z,FRAME-61-491:screw 12xM4x20 2.8 Nm; FRAME-61-498:screw 12xM4x20 2.8 Nm,18.4
+434,061 Shelf panel,1,60,"[[2, 1, 0]]",-z,FRAME-60-152:screw 22xM4x16 2.8 Nm; FRAME-60-490:screw 10xM4x20 2.8 Nm,21.2
+435,060 Shelf panel,1,59,"[[2, 1, 0]]",-z,FRAME-59-151:screw 22xM4x16 2.8 Nm; FRAME-59-490:screw 10xM4x20 2.8 Nm,21.2
+436,059 Shelf panel,1,58,"[[1, 1, 0]]",-y,FRAME-58-151:screw 4xM4x20 2.8 Nm,11.4
+437,056 Shelf panel,1,55,"[[2, 1, 0]]",-z,FRAME-55-481:screw 12xM4x20 2.8 Nm; FRAME-55-488:screw 12xM4x20 2.8 Nm,18.4
+438,055 Shelf panel,1,54,"[[2, 1, 0]]",-z,FRAME-54-481:screw 12xM4x20 2.8 Nm; FRAME-54-488:screw 12xM4x20 2.8 Nm,18.4
+439,054 Shelf panel,1,53,"[[2, 1, 0]]",-z,FRAME-53-156:screw 4xM4x16 2.8 Nm; FRAME-53-480:screw 6xM4x20 2.8 Nm,13.5
+440,053 Shelf panel,1,52,"[[2, 1, 0]]",-z,FRAME-52-155:screw 22xM4x16 2.8 Nm; FRAME-52-479:screw 6xM4x20 2.8 Nm,19.8
+441,052 Shelf panel,1,51,"[[2, 1, 0]]",-z,FRAME-51-479:screw 12xM4x20 2.8 Nm; FRAME-51-486:screw 12xM4x20 2.8 Nm,18.4
+442,051 Shelf panel,1,50,"[[2, 1, 0]]",-z,FRAME-50-154:screw 22xM4x16 2.8 Nm; FRAME-50-478:screw 6xM4x20 2.8 Nm,19.8
+443,050 Shelf panel,1,49,"[[2, 1, 0]]",-z,FRAME-49-478:screw 12xM4x20 2.8 Nm,14.2
+444,048 Shelf panel,1,47,"[[0, -1, 0]]",+x,FRAME-27-47:screw 2xM4x20 2.8 Nm; FRAME-47-153:screw 4xM4x20 2.8 Nm,12.1
+445,047 Shelf panel,1,46,"[[1, -1, 0]]",+y,FRAME-46-477:screw 12xM4x20 2.8 Nm; FRAME-46-484:screw 12xM4x20 2.8 Nm,18.4
+446,046 Shelf panel,1,45,"[[1, -1, 0]]",+y,FRAME-45-152:screw 22xM4x16 2.8 Nm; FRAME-45-476:screw 10xM4x20 2.8 Nm,21.2
+447,045 Shelf panel,1,44,"[[1, -1, 0]]",+y,FRAME-44-151:screw 22xM4x16 2.8 Nm; FRAME-44-476:screw 10xM4x20 2.8 Nm,21.2
+448,044 Shelf panel,1,43,"[[1, -1, 0]]",+y,FRAME-43-151:screw 4xM4x20 2.8 Nm; FRAME-43-475:screw 10xM4x20 2.8 Nm,14.9
+449,043 Shelf panel,1,42,"[[1, -1, 0]]",+y,FRAME-42-150:screw 22xM4x16 2.8 Nm; FRAME-42-475:screw 10xM4x20 2.8 Nm,21.2
+450,072 Shelf panel,1,71,"[[2, 1, 0]]",-z,FRAME-70-71:screw 4xM4x100 2.8 Nm; FRAME-71-157:screw 4xM4x20 2.8 Nm; FRAME-71-495:screw 6xM4x20 2.8 Nm,7.9
+451,057 Shelf panel,1,56,"[[2, 1, 0]]",-z,FRAME-55-56:screw 4xM4x100 2.8 Nm; FRAME-56-157:screw 4xM4x20 2.8 Nm; FRAME-56-481:screw 6xM4x20 2.8 Nm,7.9
+452,824 Walkway panel 8,1,907,"[[2, 1, 0]]",-z,FRAME-153-907:grating clip; FRAME-154-907:grating clip,26
+453,823 Walkway panel 7,1,906,"[[2, 1, 0]]",-z,FRAME-153-906:grating clip; FRAME-154-906:grating clip,26
+454,826 Walkway panel 10,1,909,"[[2, 1, 0]]",-z,FRAME-154-909:grating clip; FRAME-155-909:grating clip,19
+455,825 Walkway panel 9,1,908,"[[2, 1, 0]]",-z,FRAME-154-908:grating clip; FRAME-155-908:grating clip,19
+456,818 Walkway panel 2,1,901,"[[0, -1, 0]]",+x,FRAME-150-901:grating clip; FRAME-151-901:grating clip,19
+457,817 Walkway panel 1,1,900,"[[0, -1, 0]]",+x,FRAME-150-900:grating clip; FRAME-151-900:grating clip,19
+458,820 Walkway panel 4,1,903,"[[2, 1, 30], [1, 1, 0]]",-y then -z last 30 mm,FRAME-151-903:grating clip; FRAME-152-903:grating clip,19
+459,819 Walkway panel 3,1,902,"[[2, 1, 30], [1, 1, 0]]",-y then -z last 30 mm,FRAME-151-902:grating clip; FRAME-152-902:grating clip,19
+460,822 Walkway panel 6,1,905,"[[2, 1, 30], [1, 1, 0]]",-y then -z last 30 mm,FRAME-152-905:grating clip; FRAME-153-905:grating clip,19
+461,821 Walkway panel 5,1,904,"[[2, 1, 30], [1, 1, 0]]",-y then -z last 30 mm,FRAME-152-904:grating clip; FRAME-153-904:grating clip,19
+462,564 Shelf tie,1,630,"[[2, 1, 0]]",-z,FRAME-71-630:splice plate 4xM5x12 5.5 Nm,3
+463,561 Shelf tie,1,627,"[[2, 1, 0]]",-z,FRAME-70-627:splice plate 4xM5x12 5.5 Nm,3
+464,558 Shelf tie,1,624,"[[2, 1, 0]]",-z,FRAME-70-624:splice plate 4xM5x12 5.5 Nm,3
+465,555 Shelf tie,1,621,"[[2, 1, 0]]",-z,FRAME-69-621:splice plate 4xM5x12 5.5 Nm,3
+466,552 Shelf tie,1,618,"[[2, 1, 0]]",-z,FRAME-69-618:splice plate 4xM5x12 5.5 Nm,3
+467,549 Shelf tie,1,615,"[[2, 1, 0]]",-z,FRAME-68-615:splice plate 4xM5x12 5.5 Nm,3
+468,546 Shelf tie,1,612,"[[2, 1, 0]]",-z,FRAME-67-612:splice plate 4xM5x12 5.5 Nm,3
+469,543 Shelf tie,1,609,"[[2, 1, 0]]",-z,FRAME-67-609:splice plate 4xM5x12 5.5 Nm,3
+470,540 Shelf tie,1,606,"[[2, 1, 0]]",-z,FRAME-66-606:splice plate 4xM5x12 5.5 Nm,3
+471,537 Shelf tie,1,603,"[[2, 1, 0]]",-z,FRAME-66-603:splice plate 4xM5x12 5.5 Nm,3
+472,534 Shelf tie,1,600,"[[2, 1, 0]]",-z,FRAME-65-600:splice plate 4xM5x12 5.5 Nm,3
+473,531 Shelf tie,1,597,"[[2, 1, 0]]",-z,FRAME-64-597:splice plate 4xM5x12 5.5 Nm,3
+474,528 Shelf tie,1,594,"[[2, 1, 0]]",-z,FRAME-64-594:splice plate 4xM5x12 5.5 Nm,3
+475,525 Shelf tie,1,591,"[[2, 1, 0]]",-z,FRAME-63-591:splice plate 4xM5x12 5.5 Nm,3
+476,522 Shelf tie,1,588,"[[2, 1, 0]]",-z,FRAME-63-588:splice plate 4xM5x12 5.5 Nm,3
+477,519 Shelf tie,1,585,"[[2, 1, 0]]",-z,FRAME-62-585:splice plate 4xM5x12 5.5 Nm,3
+478,516 Shelf tie,1,582,"[[2, 1, 0]]",-z,FRAME-61-582:splice plate 4xM5x12 5.5 Nm,3
+479,513 Shelf tie,1,579,"[[2, 1, 0]]",-z,FRAME-61-579:splice plate 4xM5x12 5.5 Nm,3
+480,510 Shelf tie,1,576,"[[2, 1, 0]]",-z,FRAME-60-576:splice plate 4xM5x12 5.5 Nm,3
+481,507 Shelf tie,1,573,"[[2, 1, 0]]",-z,FRAME-60-573:splice plate 4xM5x12 5.5 Nm,3
+482,504 Shelf tie,1,570,"[[2, 1, 0]]",-z,FRAME-59-570:splice plate 4xM5x12 5.5 Nm,3
+483,501 Shelf tie,1,567,"[[2, 1, 0]]",-z,FRAME-58-567:splice plate 4xM5x12 5.5 Nm,3
+484,498 Shelf tie,1,564,"[[2, 1, 0]]",-z,FRAME-58-564:splice plate 4xM5x12 5.5 Nm,3
+485,492 Shelf tie,1,558,"[[1, 1, 0]]",-y,FRAME-57-558:splice plate 4xM5x12 5.5 Nm; FRAME-87-558:splice plate 4xM5x12 5.5 Nm,5
+486,489 Shelf tie,1,555,"[[2, 1, 0]]",-z,FRAME-56-555:splice plate 4xM5x12 5.5 Nm,3
+487,486 Shelf tie,1,552,"[[2, 1, 0]]",-z,FRAME-55-552:splice plate 4xM5x12 5.5 Nm,3
+488,483 Shelf tie,1,549,"[[2, 1, 0]]",-z,FRAME-55-549:splice plate 4xM5x12 5.5 Nm,3
+489,480 Shelf tie,1,546,"[[2, 1, 0]]",-z,FRAME-54-546:splice plate 4xM5x12 5.5 Nm,3
+490,477 Shelf tie,1,543,"[[2, 1, 0]]",-z,FRAME-54-543:splice plate 4xM5x12 5.5 Nm,3
+491,671 Nose web 566.0,1,737,"[[2, 1, 30], [1, -1, 0]]",+y then -z last 30 mm,FRAME-46-737:splice plate 4xM5x12 5.5 Nm; FRAME-47-737:splice plate 4xM5x12 5.5 Nm,5
+492,668 Nose web 563.0,1,734,"[[2, 1, 30], [1, -1, 0]]",+y then -z last 30 mm,FRAME-45-734:splice plate 4xM5x12 5.5 Nm,3
+493,667 Nose web 562.0,1,733,"[[2, 1, 30], [1, -1, 0]]",+y then -z last 30 mm,FRAME-44-733:splice plate 4xM5x12 5.5 Nm,3
+494,474 Shelf tie,1,540,"[[2, 1, 0]]",-z,FRAME-53-540:splice plate 4xM5x12 5.5 Nm,3
+495,471 Shelf tie,1,537,"[[2, 1, 0]]",-z,FRAME-52-537:splice plate 4xM5x12 5.5 Nm,3
+496,468 Shelf tie,1,534,"[[2, 1, 0]]",-z,FRAME-52-534:splice plate 4xM5x12 5.5 Nm,3
+497,465 Shelf tie,1,531,"[[2, 1, 0]]",-z,FRAME-51-531:splice plate 4xM5x12 5.5 Nm,3
+498,462 Shelf tie,1,528,"[[2, 1, 0]]",-z,FRAME-51-528:splice plate 4xM5x12 5.5 Nm,3
+499,459 Shelf tie,1,525,"[[2, 1, 0]]",-z,FRAME-50-525:splice plate 4xM5x12 5.5 Nm,3
+500,456 Shelf tie,1,522,"[[2, 1, 0]]",-z,FRAME-49-522:splice plate 4xM5x12 5.5 Nm,3
+501,453 Shelf tie,1,519,"[[2, 1, 0]]",-z,FRAME-49-519:splice plate 4xM5x12 5.5 Nm,3
+502,447 Shelf tie,1,513,"[[1, -1, 0]]",+y,FRAME-48-513:splice plate 4xM5x12 5.5 Nm; FRAME-78-513:splice plate 4xM5x12 5.5 Nm,5
+503,446 Shelf tie,1,512,"[[1, -1, 0]]",+y,FRAME-47-512:splice plate 4xM5x12 5.5 Nm,3
+504,445 Shelf tie,1,511,"[[1, -1, 0]]",+y,FRAME-46-511:splice plate 4xM5x12 5.5 Nm,3
+505,444 Shelf tie,1,510,"[[1, -1, 0]]",+y,FRAME-46-510:splice plate 4xM5x12 5.5 Nm,3
+506,443 Shelf tie,1,509,"[[1, -1, 0]]",+y,FRAME-45-509:splice plate 4xM5x12 5.5 Nm,3
+507,442 Shelf tie,1,508,"[[1, -1, 0]]",+y,FRAME-45-508:splice plate 4xM5x12 5.5 Nm,3
+508,441 Shelf tie,1,507,"[[1, -1, 0]]",+y,FRAME-44-507:splice plate 4xM5x12 5.5 Nm,3
+509,440 Shelf tie,1,506,"[[1, -1, 0]]",+y,FRAME-43-506:splice plate 4xM5x12 5.5 Nm,3
+510,665 Nose web 560.0,1,731,"[[2, 1, 30], [1, -1, 0]]",+y then -z last 30 mm,FRAME-43-731:splice plate 4xM5x12 5.5 Nm,3
+511,664 Nose web 559.0,1,730,"[[2, 1, 30], [1, -1, 0]]",+y then -z last 30 mm,FRAME-42-730:splice plate 4xM5x12 5.5 Nm,3
+512,439 Shelf tie,1,505,"[[1, -1, 0]]",+y,FRAME-43-505:splice plate 4xM5x12 5.5 Nm,3
+513,438 Shelf tie,1,504,"[[1, -1, 0]]",+y,FRAME-42-504:splice plate 4xM5x12 5.5 Nm,3
+514,437 Shelf tie,1,503,"[[1, -1, 0]]",+y,FRAME-42-503:splice plate 4xM5x12 5.5 Nm,3
+515,100 Shelf panel,1,99,"[[2, 1, 0]]",-z,FRAME-99-621:splice plate 4xM5x12 5.5 Nm,12
+516,099 Shelf panel,1,98,"[[2, 1, 0]]",-z,FRAME-98-99:splice plate 4xM5x12 5.5 Nm,12
+517,098 Shelf panel,1,97,"[[2, 1, 0]]",-z,FRAME-97-98:splice plate 4xM5x12 5.5 Nm,12
+518,097 Shelf panel,1,96,"[[2, 1, 0]]",-z,FRAME-96-97:splice plate 4xM5x12 5.5 Nm,12
+519,096 Shelf panel,1,95,"[[2, 1, 0]]",-z,FRAME-95-96:splice plate 4xM5x12 5.5 Nm,12
+520,095 Shelf panel,1,94,"[[2, 1, 0]]",-z,FRAME-94-95:splice plate 4xM5x12 5.5 Nm,12
+521,094 Shelf panel,1,93,"[[2, 1, 0]]",-z,FRAME-93-94:splice plate 4xM5x12 5.5 Nm,12
+522,093 Shelf panel,1,92,"[[2, 1, 0]]",-z,FRAME-92-93:splice plate 4xM5x12 5.5 Nm,12
+523,092 Shelf panel,1,91,"[[2, 1, 0]]",-z,FRAME-91-92:splice plate 4xM5x12 5.5 Nm,12
+524,091 Shelf panel,1,90,"[[2, 1, 0]]",-z,FRAME-90-91:splice plate 4xM5x12 5.5 Nm,12
+525,090 Shelf panel,1,89,"[[2, 1, 0]]",-z,FRAME-89-90:splice plate 4xM5x12 5.5 Nm,12
+526,089 Shelf panel,1,88,"[[1, 1, 0]]",-y,FRAME-87-88:splice plate 4xM5x12 5.5 Nm; FRAME-88-89:splice plate 4xM5x12 5.5 Nm,14
+527,086 Shelf panel,1,85,"[[2, 1, 0]]",-z,FRAME-85-552:splice plate 4xM5x12 5.5 Nm,12
+528,085 Shelf panel,1,84,"[[2, 1, 0]]",-z,FRAME-84-85:splice plate 4xM5x12 5.5 Nm,12
+529,084 Shelf panel,1,83,"[[2, 1, 0]]",-z,FRAME-83-84:splice plate 4xM5x12 5.5 Nm,12
+530,083 Shelf panel,1,82,"[[2, 1, 0]]",-z,FRAME-82-83:splice plate 4xM5x12 5.5 Nm,12
+531,082 Shelf panel,1,81,"[[2, 1, 0]]",-z,FRAME-81-82:splice plate 4xM5x12 5.5 Nm,12
+532,081 Shelf panel,1,80,"[[2, 1, 0]]",-z,FRAME-80-81:splice plate 4xM5x12 5.5 Nm,12
+533,080 Shelf panel,1,79,"[[2, 1, 0]]",-z,FRAME-78-79:splice plate 4xM5x12 5.5 Nm; FRAME-79-80:splice plate 4xM5x12 5.5 Nm,14
+534,078 Shelf panel,1,77,"[[0, -1, 0]]",+x,FRAME-27-77:screw 2xM4x20 2.8 Nm; FRAME-77-78:splice plate 4xM5x12 5.5 Nm,12.7
+535,077 Shelf panel,1,76,"[[1, -1, 0]]",+y,FRAME-76-77:splice plate 4xM5x12 5.5 Nm,12
+536,076 Shelf panel,1,75,"[[1, -1, 0]]",+y,FRAME-75-76:splice plate 4xM5x12 5.5 Nm,12
+537,075 Shelf panel,1,74,"[[1, -1, 0]]",+y,FRAME-74-75:splice plate 4xM5x12 5.5 Nm; FRAME-74-732:screw 2xM4x12 2.8 Nm,12.7
+538,074 Shelf panel,1,73,"[[1, -1, 0]]",+y,FRAME-73-74:splice plate 4xM5x12 5.5 Nm,12
+539,073 Shelf panel,1,72,"[[1, -1, 0]]",+y,FRAME-72-73:splice plate 4xM5x12 5.5 Nm,12
+540,101 Shelf panel,1,100,"[[2, 1, 0]]",-z,FRAME-99-100:splice plate 4xM5x12 5.5 Nm; FRAME-100-624:splice plate 4xM5x12 5.5 Nm; FRAME-100-627:splice plate 4xM5x12 5.5 Nm,16
+541,087 Shelf panel,1,86,"[[2, 1, 0]]",-z,FRAME-85-86:screw 4xM4x100 2.8 Nm,4.4
+542,102 Shelf panel,1,101,"[[2, 1, 0]]",-z,FRAME-100-101:screw 4xM4x100 2.8 Nm; FRAME-101-630:splice plate 4xM5x12 5.5 Nm,6.4
+543,670 Nose web 565.0,1,736,"[[2, 1, 0]]",-z,FRAME-77-736:screw 6xM4x12 2.8 Nm,3.1
+544,712 Nose web 607.0,1,778,"[[2, 1, 0]]",-z,FRAME-71-778:screw 2xM4x12 2.8 Nm; FRAME-101-778:screw 2xM4x12 2.8 Nm,2.4
+545,711 Nose web 606.0,1,777,"[[2, 1, 0]]",-z,FRAME-70-777:screw 2xM4x12 2.8 Nm; FRAME-100-777:screw 2xM4x12 2.8 Nm,2.4
+546,710 Nose web 605.0,1,776,"[[2, 1, 0]]",-z,FRAME-70-776:screw 2xM4x12 2.8 Nm; FRAME-100-776:screw 2xM4x12 2.8 Nm,2.4
+547,709 Nose web 604.0,1,775,"[[2, 1, 0]]",-z,FRAME-69-775:screw 2xM4x12 2.8 Nm; FRAME-99-775:screw 2xM4x12 2.8 Nm,2.4
+548,708 Nose web 603.0,1,774,"[[2, 1, 0]]",-z,FRAME-69-774:screw 2xM4x12 2.8 Nm,1.7
+549,707 Nose web 602.0,1,773,"[[2, 1, 0]]",-z,FRAME-68-773:screw 2xM4x12 2.8 Nm; FRAME-98-773:screw 2xM4x12 2.8 Nm,2.4
+550,706 Nose web 601.0,1,772,"[[2, 1, 0]]",-z,FRAME-67-772:screw 2xM4x12 2.8 Nm; FRAME-97-772:screw 2xM4x12 2.8 Nm,2.4
+551,705 Nose web 600.0,1,771,"[[2, 1, 0]]",-z,FRAME-97-771:screw 2xM4x12 2.8 Nm,1.7
+552,704 Nose web 599.0,1,770,"[[2, 1, 0]]",-z,FRAME-96-770:screw 2xM4x12 2.8 Nm,1.7
+553,703 Nose web 598.0,1,769,"[[2, 1, 0]]",-z,FRAME-96-769:screw 2xM4x12 2.8 Nm,1.7
+554,702 Nose web 597.0,1,768,"[[2, 1, 0]]",-z,FRAME-96-768:screw 2xM4x12 2.8 Nm,1.7
+555,701 Nose web 596.0,1,767,"[[2, 1, 0]]",-z,FRAME-95-767:screw 2xM4x12 2.8 Nm,1.7
+556,700 Nose web 595.0,1,766,"[[2, 1, 0]]",-z,FRAME-94-766:screw 2xM4x12 2.8 Nm,1.7
+557,699 Nose web 594.0,1,765,"[[2, 1, 0]]",-z,FRAME-93-765:screw 2xM4x12 2.8 Nm,1.7
+558,698 Nose web 593.0,1,764,"[[2, 1, 0]]",-z,FRAME-93-764:screw 2xM4x12 2.8 Nm,1.7
+559,697 Nose web 592.0,1,763,"[[2, 1, 0]]",-z,FRAME-92-763:screw 2xM4x12 2.8 Nm,1.7
+560,696 Nose web 591.0,1,762,"[[2, 1, 0]]",-z,FRAME-91-762:screw 2xM4x12 2.8 Nm,1.7
+561,695 Nose web 590.0,1,761,"[[2, 1, 0]]",-z,FRAME-91-761:screw 2xM4x12 2.8 Nm,1.7
+562,694 Nose web 589.0,1,760,"[[2, 1, 0]]",-z,FRAME-90-760:screw 2xM4x12 2.8 Nm,1.7
+563,693 Nose web 588.0,1,759,"[[2, 1, 0]]",-z,FRAME-90-759:screw 2xM4x12 2.8 Nm,1.7
+564,692 Nose web 587.0,1,758,"[[2, 1, 0]]",-z,FRAME-89-758:screw 2xM4x12 2.8 Nm,1.7
+565,691 Nose web 586.0,1,757,"[[2, 1, 0]]",-z,FRAME-58-757:splice plate 4xM5x12 5.5 Nm; FRAME-59-757:splice plate 4xM5x12 5.5 Nm,5
+566,690 Nose web 585.0,1,756,"[[2, 1, 0]]",-z,FRAME-88-756:screw 2xM4x12 2.8 Nm,1.7
+567,689 Nose web 584.0,1,755,"[[2, 1, 0]]",-z,FRAME-87-755:screw 2xM4x12 2.8 Nm,1.7
+568,688 Nose web 583.0,1,754,"[[2, 1, 0]]",-z,FRAME-87-754:screw 2xM4x12 2.8 Nm,1.7
+569,687 Nose web 582.0,1,753,"[[2, 1, 0]]",-z,FRAME-56-753:screw 2xM4x12 2.8 Nm; FRAME-86-753:screw 2xM4x12 2.8 Nm,2.4
+570,686 Nose web 581.0,1,752,"[[2, 1, 0]]",-z,FRAME-55-752:screw 2xM4x12 2.8 Nm; FRAME-85-752:screw 2xM4x12 2.8 Nm,2.4
+571,685 Nose web 580.0,1,751,"[[2, 1, 0]]",-z,FRAME-55-751:screw 2xM4x12 2.8 Nm; FRAME-85-751:screw 2xM4x12 2.8 Nm,2.4
+572,684 Nose web 579.0,1,750,"[[2, 1, 0]]",-z,FRAME-54-750:screw 2xM4x12 2.8 Nm; FRAME-84-750:screw 2xM4x12 2.8 Nm,2.4
+573,683 Nose web 578.0,1,749,"[[2, 1, 0]]",-z,FRAME-54-749:screw 2xM4x12 2.8 Nm,1.7
+574,682 Nose web 577.0,1,748,"[[2, 1, 0]]",-z,FRAME-53-748:screw 2xM4x12 2.8 Nm; FRAME-83-748:screw 2xM4x12 2.8 Nm,2.4
+575,681 Nose web 576.0,1,747,"[[2, 1, 0]]",-z,FRAME-52-747:screw 2xM4x12 2.8 Nm; FRAME-82-747:screw 2xM4x12 2.8 Nm,2.4
+576,680 Nose web 575.0,1,746,"[[2, 1, 0]]",-z,FRAME-82-746:screw 2xM4x12 2.8 Nm,1.7
+577,679 Nose web 574.0,1,745,"[[2, 1, 0]]",-z,FRAME-81-745:screw 2xM4x12 2.8 Nm,1.7
+578,678 Nose web 573.0,1,744,"[[2, 1, 0]]",-z,FRAME-81-744:screw 2xM4x12 2.8 Nm,1.7
+579,677 Nose web 572.0,1,743,"[[2, 1, 0]]",-z,FRAME-80-743:screw 2xM4x12 2.8 Nm,1.7
+580,676 Nose web 571.0,1,742,"[[2, 1, 0]]",-z,FRAME-80-742:screw 2xM4x12 2.8 Nm,1.7
+581,675 Nose web 570.0,1,741,"[[2, 1, 0]]",-z,FRAME-79-741:screw 2xM4x12 2.8 Nm,1.7
+582,674 Nose web 569.0,1,740,"[[2, 1, 0]]",-z,FRAME-78-740:screw 2xM4x12 2.8 Nm,1.7
+583,673 Nose web 568.0,1,739,"[[2, 1, 0]]",-z,FRAME-78-739:screw 2xM4x12 2.8 Nm,1.7
+584,565 Shelf tie,1,631,"[[2, 1, 0]]",-z,FRAME-101-631:splice plate 4xM5x12 5.5 Nm,3
+585,562 Shelf tie,1,628,"[[2, 1, 0]]",-z,FRAME-100-628:splice plate 4xM5x12 5.5 Nm,3
+586,559 Shelf tie,1,625,"[[2, 1, 0]]",-z,FRAME-100-625:splice plate 4xM5x12 5.5 Nm,3
+587,556 Shelf tie,1,622,"[[2, 1, 0]]",-z,FRAME-99-622:splice plate 4xM5x12 5.5 Nm,3
+588,553 Shelf tie,1,619,"[[2, 1, 0]]",-z,FRAME-99-619:splice plate 4xM5x12 5.5 Nm,3
+589,550 Shelf tie,1,616,"[[2, 1, 0]]",-z,FRAME-98-616:splice plate 4xM5x12 5.5 Nm,3
+590,547 Shelf tie,1,613,"[[2, 1, 0]]",-z,FRAME-97-613:splice plate 4xM5x12 5.5 Nm,3
+591,544 Shelf tie,1,610,"[[2, 1, 0]]",-z,FRAME-97-610:splice plate 4xM5x12 5.5 Nm,3
+592,541 Shelf tie,1,607,"[[2, 1, 0]]",-z,FRAME-96-607:splice plate 4xM5x12 5.5 Nm,3
+593,538 Shelf tie,1,604,"[[2, 1, 0]]",-z,FRAME-96-604:splice plate 4xM5x12 5.5 Nm,3
+594,535 Shelf tie,1,601,"[[2, 1, 0]]",-z,FRAME-95-601:splice plate 4xM5x12 5.5 Nm,3
+595,532 Shelf tie,1,598,"[[2, 1, 0]]",-z,FRAME-94-598:splice plate 4xM5x12 5.5 Nm,3
+596,529 Shelf tie,1,595,"[[2, 1, 0]]",-z,FRAME-94-595:splice plate 4xM5x12 5.5 Nm,3
+597,526 Shelf tie,1,592,"[[2, 1, 0]]",-z,FRAME-93-592:splice plate 4xM5x12 5.5 Nm,3
+598,523 Shelf tie,1,589,"[[2, 1, 0]]",-z,FRAME-93-589:splice plate 4xM5x12 5.5 Nm,3
+599,520 Shelf tie,1,586,"[[2, 1, 0]]",-z,FRAME-92-586:splice plate 4xM5x12 5.5 Nm,3
+600,517 Shelf tie,1,583,"[[2, 1, 0]]",-z,FRAME-91-583:splice plate 4xM5x12 5.5 Nm,3
+601,514 Shelf tie,1,580,"[[2, 1, 0]]",-z,FRAME-91-580:splice plate 4xM5x12 5.5 Nm,3
+602,511 Shelf tie,1,577,"[[2, 1, 0]]",-z,FRAME-90-577:splice plate 4xM5x12 5.5 Nm,3
+603,508 Shelf tie,1,574,"[[2, 1, 0]]",-z,FRAME-90-574:splice plate 4xM5x12 5.5 Nm,3
+604,505 Shelf tie,1,571,"[[2, 1, 0]]",-z,FRAME-89-571:splice plate 4xM5x12 5.5 Nm,3
+605,502 Shelf tie,1,568,"[[2, 1, 0]]",-z,FRAME-88-568:splice plate 4xM5x12 5.5 Nm,3
+606,499 Shelf tie,1,565,"[[2, 1, 0]]",-z,FRAME-88-565:splice plate 4xM5x12 5.5 Nm,3
+607,493 Shelf tie,1,559,"[[1, 1, 0]]",-y,FRAME-87-559:splice plate 4xM5x12 5.5 Nm; FRAME-111-559:splice plate 4xM5x12 5.5 Nm,5
+608,490 Shelf tie,1,556,"[[2, 1, 0]]",-z,FRAME-86-556:splice plate 4xM5x12 5.5 Nm,3
+609,487 Shelf tie,1,553,"[[2, 1, 0]]",-z,FRAME-85-553:splice plate 4xM5x12 5.5 Nm,3
+610,484 Shelf tie,1,550,"[[2, 1, 0]]",-z,FRAME-85-550:splice plate 4xM5x12 5.5 Nm,3
+611,481 Shelf tie,1,547,"[[2, 1, 0]]",-z,FRAME-84-547:splice plate 4xM5x12 5.5 Nm,3
+612,478 Shelf tie,1,544,"[[2, 1, 0]]",-z,FRAME-84-544:splice plate 4xM5x12 5.5 Nm,3
+613,475 Shelf tie,1,541,"[[2, 1, 0]]",-z,FRAME-83-541:splice plate 4xM5x12 5.5 Nm,3
+614,472 Shelf tie,1,538,"[[2, 1, 0]]",-z,FRAME-82-538:splice plate 4xM5x12 5.5 Nm,3
+615,469 Shelf tie,1,535,"[[2, 1, 0]]",-z,FRAME-82-535:splice plate 4xM5x12 5.5 Nm,3
+616,466 Shelf tie,1,532,"[[2, 1, 0]]",-z,FRAME-81-532:splice plate 4xM5x12 5.5 Nm,3
+617,463 Shelf tie,1,529,"[[2, 1, 0]]",-z,FRAME-81-529:splice plate 4xM5x12 5.5 Nm,3
+618,460 Shelf tie,1,526,"[[2, 1, 0]]",-z,FRAME-80-526:splice plate 4xM5x12 5.5 Nm,3
+619,457 Shelf tie,1,523,"[[2, 1, 0]]",-z,FRAME-79-523:splice plate 4xM5x12 5.5 Nm,3
+620,454 Shelf tie,1,520,"[[2, 1, 0]]",-z,FRAME-79-520:splice plate 4xM5x12 5.5 Nm,3
+621,451 Shelf tie,1,517,"[[2, 1, 0]]",-z,FRAME-78-517:splice plate 4xM5x12 5.5 Nm,3
+622,391 Tunnel riser,1,457,"[[0, -1, 0]]",+x,FRAME-27-457:screw 18xM5x10 5.5 Nm,7.3
+623,389 Tunnel riser,1,455,"[[1, -1, 0]]",+y,FRAME-75-455:splice plate 4xM5x12 5.5 Nm,3
+624,387 Tunnel riser,1,453,"[[1, -1, 0]]",+y,FRAME-73-453:splice plate 4xM5x12 5.5 Nm,3
+625,385 Tunnel riser,1,451,"[[1, -1, 0]]",+y,FRAME-72-451:splice plate 4xM5x12 5.5 Nm,3
+626,125 Shelf panel,1,124,"[[2, 1, 0]]",-z,FRAME-124-625:splice plate 4xM5x12 5.5 Nm; FRAME-124-628:splice plate 4xM5x12 5.5 Nm,14
+627,124 Shelf panel,1,123,"[[2, 1, 0]]",-z,FRAME-123-124:splice plate 4xM5x12 5.5 Nm; FRAME-123-619:splice plate 4xM5x12 5.5 Nm; FRAME-123-622:splice plate 4xM5x12 5.5 Nm,16
+628,178 Bearer cheek,1,177,"[[1, 1, 0]]",-y,FRAME-177-178:screw 19xM6x25 9.5 Nm,16.6
+629,123 Shelf panel,1,122,"[[2, 1, 0]]",-z,FRAME-122-123:splice plate 4xM5x12 5.5 Nm; FRAME-122-616:splice plate 4xM5x12 5.5 Nm,14
+630,122 Shelf panel,1,121,"[[2, 1, 0]]",-z,FRAME-121-610:splice plate 4xM5x12 5.5 Nm; FRAME-121-613:splice plate 4xM5x12 5.5 Nm,14
+631,654 Drawer post N02-15,1,720,"[[1, -1, 0]]",+y,FRAME-720-880:screw 1xM2.5x12 0.7 Nm,1.5
+632,653 Drawer post N02-15,1,719,"[[1, -1, 0]]",+y,FRAME-719-880:screw 1xM2.5x12 0.7 Nm,1.5
+633,606 Drawer post N02-36,1,672,"[[1, 1, 0]]",-y,FRAME-672-868:screw 1xM2.5x12 0.7 Nm,1.5
+634,605 Drawer post N02-36,1,671,"[[0, 1, 0]]",-x,FRAME-671-868:screw 1xM2.5x12 0.7 Nm,1.5
+635,121 Shelf panel,1,120,"[[2, 1, 0]]",-z,FRAME-120-121:splice plate 4xM5x12 5.5 Nm; FRAME-120-604:splice plate 4xM5x12 5.5 Nm; FRAME-120-607:splice plate 4xM5x12 5.5 Nm,16
+636,120 Shelf panel,1,119,"[[2, 1, 0]]",-z,FRAME-119-120:splice plate 4xM5x12 5.5 Nm; FRAME-119-601:splice plate 4xM5x12 5.5 Nm,14
+637,119 Shelf panel,1,118,"[[2, 1, 0]]",-z,FRAME-118-595:splice plate 4xM5x12 5.5 Nm; FRAME-118-598:splice plate 4xM5x12 5.5 Nm,14
+638,118 Shelf panel,1,117,"[[2, 1, 0]]",-z,FRAME-117-589:splice plate 4xM5x12 5.5 Nm; FRAME-117-592:splice plate 4xM5x12 5.5 Nm,14
+639,117 Shelf panel,1,116,"[[2, 1, 0]]",-z,FRAME-116-117:splice plate 4xM5x12 5.5 Nm; FRAME-116-586:splice plate 4xM5x12 5.5 Nm,14
+640,116 Shelf panel,1,115,"[[2, 1, 0]]",-z,FRAME-115-116:splice plate 4xM5x12 5.5 Nm; FRAME-115-580:splice plate 4xM5x12 5.5 Nm; FRAME-115-583:splice plate 4xM5x12 5.5 Nm,16
+641,115 Shelf panel,1,114,"[[2, 1, 0]]",-z,FRAME-114-115:splice plate 4xM5x12 5.5 Nm; FRAME-114-574:splice plate 4xM5x12 5.5 Nm; FRAME-114-577:splice plate 4xM5x12 5.5 Nm,16
+642,114 Shelf panel,1,113,"[[2, 1, 0]]",-z,FRAME-113-114:splice plate 4xM5x12 5.5 Nm; FRAME-113-571:splice plate 4xM5x12 5.5 Nm,14
+643,113 Shelf panel,1,112,"[[1, 1, 0]]",-y,FRAME-111-112:splice plate 4xM5x12 5.5 Nm; FRAME-112-565:splice plate 4xM5x12 5.5 Nm,14
+644,110 Shelf panel,1,109,"[[2, 1, 0]]",-z,FRAME-109-547:splice plate 4xM5x12 5.5 Nm; FRAME-109-550:splice plate 4xM5x12 5.5 Nm,14
+645,109 Shelf panel,1,108,"[[2, 1, 0]]",-z,FRAME-108-109:splice plate 4xM5x12 5.5 Nm; FRAME-108-544:splice plate 4xM5x12 5.5 Nm,14
+646,108 Shelf panel,1,107,"[[2, 1, 0]]",-z,FRAME-107-538:splice plate 4xM5x12 5.5 Nm,12
+647,107 Shelf panel,1,106,"[[2, 1, 0]]",-z,FRAME-106-107:splice plate 4xM5x12 5.5 Nm; FRAME-106-532:splice plate 4xM5x12 5.5 Nm; FRAME-106-535:splice plate 4xM5x12 5.5 Nm,16
+648,106 Shelf panel,1,105,"[[2, 1, 0]]",-z,FRAME-105-106:splice plate 4xM5x12 5.5 Nm; FRAME-105-529:splice plate 4xM5x12 5.5 Nm,14
+649,105 Shelf panel,1,104,"[[2, 1, 0]]",-z,FRAME-104-523:splice plate 4xM5x12 5.5 Nm,12
+650,104 Shelf panel,1,103,"[[1, -1, 0]]",+y,FRAME-102-103:splice plate 4xM5x12 5.5 Nm; FRAME-103-104:splice plate 4xM5x12 5.5 Nm; FRAME-103-517:splice plate 4xM5x12 5.5 Nm,16
+651,111 Shelf panel,1,110,"[[2, 1, 0]]",-z,FRAME-109-110:splice plate 4xM5x12 5.5 Nm; FRAME-110-553:splice plate 4xM5x12 5.5 Nm; FRAME-110-556:splice plate 4xM5x12 5.5 Nm,16
+652,126 Shelf panel,1,125,"[[2, 1, 0]]",-z,FRAME-124-125:screw 4xM4x100 2.8 Nm,4.4
+653,752 Nose web 607.1,1,818,"[[2, 1, 0]]",-z,FRAME-125-818:screw 2xM4x12 2.8 Nm,1.7
+654,751 Nose web 606.1,1,817,"[[2, 1, 0]]",-z,FRAME-124-817:screw 2xM4x12 2.8 Nm,1.7
+655,750 Nose web 605.1,1,816,"[[2, 1, 0]]",-z,FRAME-124-816:screw 2xM4x12 2.8 Nm,1.7
+656,749 Nose web 604.1,1,815,"[[2, 1, 0]]",-z,FRAME-123-815:screw 2xM4x12 2.8 Nm,1.7
+657,748 Nose web 603.1,1,814,"[[2, 1, 0]]",-z,FRAME-123-814:screw 2xM4x12 2.8 Nm,1.7
+658,747 Nose web 602.1,1,813,"[[2, 1, 0]]",-z,FRAME-122-813:screw 2xM4x12 2.8 Nm,1.7
+659,746 Nose web 601.1,1,812,"[[2, 1, 0]]",-z,FRAME-121-812:screw 2xM4x12 2.8 Nm; FRAME-122-812:screw 2xM4x12 2.8 Nm,2.4
+660,745 Nose web 600.1,1,811,"[[2, 1, 0]]",-z,FRAME-121-811:screw 2xM4x12 2.8 Nm,1.7
+661,744 Nose web 599.1,1,810,"[[2, 1, 0]]",-z,FRAME-120-810:screw 2xM4x12 2.8 Nm,1.7
+662,743 Nose web 598.1,1,809,"[[2, 1, 0]]",-z,FRAME-120-809:screw 2xM4x12 2.8 Nm,1.7
+663,742 Nose web 597.1,1,808,"[[2, 1, 0]]",-z,FRAME-119-808:screw 2xM4x12 2.8 Nm,1.7
+664,741 Nose web 596.1,1,807,"[[2, 1, 0]]",-z,FRAME-118-807:screw 2xM4x12 2.8 Nm; FRAME-119-807:screw 2xM2.5x6 0.7 Nm,2.8
+665,740 Nose web 595.1,1,806,"[[2, 1, 0]]",-z,FRAME-118-806:screw 2xM4x12 2.8 Nm,1.7
+666,739 Nose web 594.1,1,805,"[[2, 1, 0]]",-z,FRAME-117-805:screw 2xM2.5x6 0.7 Nm; FRAME-118-805:screw 2xM4x12 2.8 Nm,2.8
+667,738 Nose web 593.1,1,804,"[[2, 1, 0]]",-z,FRAME-116-804:screw 2xM4x12 2.8 Nm,1.7
+668,737 Nose web 592.1,1,803,"[[2, 1, 0]]",-z,FRAME-116-803:screw 2xM4x12 2.8 Nm,1.7
+669,736 Nose web 591.1,1,802,"[[2, 1, 0]]",-z,FRAME-115-802:screw 2xM4x12 2.8 Nm,1.7
+670,735 Nose web 590.1,1,801,"[[2, 1, 0]]",-z,FRAME-115-801:screw 2xM4x12 2.8 Nm,1.7
+671,734 Nose web 589.1,1,800,"[[2, 1, 0]]",-z,FRAME-114-800:screw 2xM4x12 2.8 Nm,1.7
+672,733 Nose web 588.1,1,799,"[[2, 1, 0]]",-z,FRAME-114-799:screw 2xM4x12 2.8 Nm,1.7
+673,732 Nose web 587.1,1,798,"[[2, 1, 0]]",-z,FRAME-113-798:screw 2xM4x12 2.8 Nm,1.7
+674,731 Nose web 586.1,1,797,"[[2, 1, 0]]",-z,FRAME-112-797:screw 2xM4x12 2.8 Nm; FRAME-113-797:screw 2xM2x6 0.35 Nm,2.8
+675,730 Nose web 585.1,1,796,"[[2, 1, 0]]",-z,FRAME-112-796:screw 2xM4x12 2.8 Nm,1.7
+676,729 Nose web 584.1,1,795,"[[2, 1, 0]]",-z,FRAME-111-795:screw 2xM4x12 2.8 Nm,1.7
+677,728 Nose web 583.1,1,794,"[[2, 1, 0]]",-z,FRAME-111-794:screw 2xM4x12 2.8 Nm,1.7
+678,727 Nose web 582.1,1,793,"[[2, 1, 0]]",-z,FRAME-110-793:screw 2xM4x12 2.8 Nm,1.7
+679,726 Nose web 581.1,1,792,"[[2, 1, 0]]",-z,FRAME-110-792:screw 2xM4x12 2.8 Nm,1.7
+680,725 Nose web 580.1,1,791,"[[2, 1, 0]]",-z,FRAME-109-791:screw 2xM4x12 2.8 Nm,1.7
+681,724 Nose web 579.1,1,790,"[[2, 1, 0]]",-z,FRAME-109-790:screw 2xM4x12 2.8 Nm,1.7
+682,723 Nose web 578.1,1,789,"[[2, 1, 0]]",-z,FRAME-108-789:screw 2xM4x12 2.8 Nm,1.7
+683,722 Nose web 577.1,1,788,"[[2, 1, 0]]",-z,FRAME-107-788:screw 2xM4x12 2.8 Nm; FRAME-108-788:screw 2xM4x12 2.8 Nm,2.4
+684,721 Nose web 576.1,1,787,"[[2, 1, 0]]",-z,FRAME-107-787:screw 2xM4x12 2.8 Nm,1.7
+685,720 Nose web 575.1,1,786,"[[2, 1, 0]]",-z,FRAME-106-786:screw 2xM4x12 2.8 Nm,1.7
+686,719 Nose web 574.1,1,785,"[[2, 1, 0]]",-z,FRAME-106-785:screw 2xM4x12 2.8 Nm,1.7
+687,718 Nose web 573.1,1,784,"[[2, 1, 0]]",-z,FRAME-105-784:screw 2xM4x12 2.8 Nm,1.7
+688,717 Nose web 572.1,1,783,"[[2, 1, 0]]",-z,FRAME-104-783:screw 2xM4x12 2.8 Nm; FRAME-105-783:screw 2xM4x12 2.8 Nm,2.4
+689,716 Nose web 571.1,1,782,"[[2, 1, 0]]",-z,FRAME-104-782:screw 2xM4x12 2.8 Nm,1.7
+690,715 Nose web 570.1,1,781,"[[2, 1, 0]]",-z,FRAME-103-781:screw 2xM4x12 2.8 Nm,1.7
+691,714 Nose web 569.1,1,780,"[[2, 1, 0]]",-z,FRAME-103-780:screw 2xM4x12 2.8 Nm,1.7
+692,713 Nose web 568.1,1,779,"[[2, 1, 0]]",-z,FRAME-102-779:screw 2xM4x12 2.8 Nm,1.7
+693,175 Bearer cheek,1,174,"[[1, -1, 0]]",+y,FRAME-174-182:screw 18xM6x20 9.5 Nm,16.3
+694,172 Bearer cheek,1,171,"[[1, -1, 0]]",+y,FRAME-171-180:screw 18xM6x20 9.5 Nm,16.3
+695,169 Bearer cheek,1,168,"[[1, -1, 0]]",+y,FRAME-168-179:screw 18xM6x20 9.5 Nm,16.3
+696,176 Tunnel bearer,1,175,"[[1, -1, 0]]",+y,FRAME-174-175:screw 19xM6x25 9.5 Nm,16.6
+697,173 Tunnel bearer,1,172,"[[1, -1, 0]]",+y,FRAME-171-172:screw 19xM6x25 9.5 Nm,16.6
+698,170 Tunnel bearer,1,169,"[[1, -1, 0]]",+y,FRAME-168-169:screw 19xM6x25 9.5 Nm,16.6
+699,662 Drawer post N02-11,1,728,"[[1, -1, 0]]",+y,FRAME-728-882:screw 1xM2.5x12 0.7 Nm,1.5
+700,661 Drawer post N02-11,1,727,"[[1, -1, 0]]",+y,FRAME-727-882:screw 1xM2.5x12 0.7 Nm,1.5
+701,650 Drawer post N02-17,1,716,"[[1, 1, 0]]",-y,FRAME-716-879:screw 1xM2.5x12 0.7 Nm,1.5
+702,649 Drawer post N02-17,1,715,"[[1, -1, 12], [0, 1, 0]]",-x then +y last 12 mm,FRAME-715-879:screw 1xM2.5x12 0.7 Nm,1.5
+703,614 Drawer post N02-34,1,680,"[[1, -1, 0]]",+y,FRAME-680-870:screw 1xM2.5x12 0.7 Nm,1.5
+704,613 Drawer post N02-34,1,679,"[[1, -1, 0]]",+y,FRAME-679-870:screw 1xM2.5x12 0.7 Nm,1.5
+705,602 Drawer post N02-4,1,668,"[[1, -1, 0]]",+y,FRAME-668-867:screw 1xM2.5x12 0.7 Nm,1.5
+706,601 Drawer post N02-4,1,667,"[[1, -1, 0]]",+y,FRAME-667-867:screw 1xM2.5x12 0.7 Nm,1.5
+707,009 Nest spacer,1,8,"[[1, -1, 0]]",+y,FRAME-8-665:screw 1xM2.5x8 0.7 Nm; FRAME-8-666:screw 1xM2.5x8 0.7 Nm,2.0
+708,024 Nest spacer,1,23,"[[1, 1, 0]]",-y,FRAME-23-725:screw 1xM2.5x8 0.7 Nm; FRAME-23-726:screw 1xM2.5x8 0.7 Nm,2.0
+709,021 Nest spacer,1,20,"[[1, 1, 0]]",-y,FRAME-20-713:screw 1xM2.5x8 0.7 Nm; FRAME-20-714:screw 1xM2.5x8 0.7 Nm,2.0
+710,012 Nest spacer,1,11,"[[1, -1, 0]]",+y,FRAME-11-677:screw 1xM2.5x8 0.7 Nm; FRAME-11-678:screw 1xM2.5x8 0.7 Nm,2.0
+711,566 Shelf tie,1,632,"[[2, 1, 0]]",-z,FRAME-125-632:splice plate 4xM5x12 5.5 Nm,3
+712,563 Shelf tie,1,629,"[[2, 1, 0]]",-z,FRAME-124-629:splice plate 4xM5x12 5.5 Nm,3
+713,560 Shelf tie,1,626,"[[2, 1, 0]]",-z,FRAME-124-626:splice plate 4xM5x12 5.5 Nm,3
+714,557 Shelf tie,1,623,"[[2, 1, 0]]",-z,FRAME-123-623:splice plate 4xM5x12 5.5 Nm,3
+715,554 Shelf tie,1,620,"[[2, 1, 0]]",-z,FRAME-123-620:splice plate 4xM5x12 5.5 Nm,3
+716,551 Shelf tie,1,617,"[[2, 1, 0]]",-z,FRAME-122-617:splice plate 4xM5x12 5.5 Nm,3
+717,548 Shelf tie,1,614,"[[2, 1, 0]]",-z,FRAME-121-614:splice plate 4xM5x12 5.5 Nm,3
+718,545 Shelf tie,1,611,"[[2, 1, 0]]",-z,FRAME-121-611:splice plate 4xM5x12 5.5 Nm,3
+719,542 Shelf tie,1,608,"[[2, 1, 0]]",-z,FRAME-120-608:splice plate 4xM5x12 5.5 Nm,3
+720,539 Shelf tie,1,605,"[[2, 1, 0]]",-z,FRAME-120-605:splice plate 4xM5x12 5.5 Nm,3
+721,536 Shelf tie,1,602,"[[2, 1, 0]]",-z,FRAME-119-602:splice plate 4xM5x12 5.5 Nm,3
+722,533 Shelf tie,1,599,"[[2, 1, 0]]",-z,FRAME-118-599:splice plate 4xM5x12 5.5 Nm,3
+723,530 Shelf tie,1,596,"[[2, 1, 0]]",-z,FRAME-118-596:splice plate 4xM5x12 5.5 Nm,3
+724,527 Shelf tie,1,593,"[[2, 1, 0]]",-z,FRAME-117-593:splice plate 4xM5x12 5.5 Nm,3
+725,524 Shelf tie,1,590,"[[2, 1, 0]]",-z,FRAME-117-590:splice plate 4xM5x12 5.5 Nm,3
+726,521 Shelf tie,1,587,"[[2, 1, 0]]",-z,FRAME-116-587:splice plate 4xM5x12 5.5 Nm,3
+727,518 Shelf tie,1,584,"[[2, 1, 0]]",-z,FRAME-115-584:splice plate 4xM5x12 5.5 Nm,3
+728,515 Shelf tie,1,581,"[[2, 1, 0]]",-z,FRAME-115-581:splice plate 4xM5x12 5.5 Nm,3
+729,512 Shelf tie,1,578,"[[2, 1, 0]]",-z,FRAME-114-578:splice plate 4xM5x12 5.5 Nm,3
+730,509 Shelf tie,1,575,"[[2, 1, 0]]",-z,FRAME-114-575:splice plate 4xM5x12 5.5 Nm,3
+731,506 Shelf tie,1,572,"[[2, 1, 0]]",-z,FRAME-113-572:splice plate 4xM5x12 5.5 Nm,3
+732,503 Shelf tie,1,569,"[[2, 1, 0]]",-z,FRAME-112-569:splice plate 4xM5x12 5.5 Nm,3
+733,500 Shelf tie,1,566,"[[2, 1, 0]]",-z,FRAME-112-566:splice plate 4xM5x12 5.5 Nm,3
+734,494 Shelf tie,1,560,"[[1, 1, 0]]",-y,FRAME-111-560:splice plate 4xM5x12 5.5 Nm; FRAME-135-560:splice plate 4xM5x12 5.5 Nm,5
+735,491 Shelf tie,1,557,"[[2, 1, 0]]",-z,FRAME-110-557:splice plate 4xM5x12 5.5 Nm,3
+736,488 Shelf tie,1,554,"[[2, 1, 0]]",-z,FRAME-110-554:splice plate 4xM5x12 5.5 Nm,3
+737,485 Shelf tie,1,551,"[[2, 1, 0]]",-z,FRAME-109-551:splice plate 4xM5x12 5.5 Nm,3
+738,482 Shelf tie,1,548,"[[2, 1, 0]]",-z,FRAME-109-548:splice plate 4xM5x12 5.5 Nm,3
+739,479 Shelf tie,1,545,"[[2, 1, 0]]",-z,FRAME-108-545:splice plate 4xM5x12 5.5 Nm,3
+740,031 Edge standard,1,30,"[[2, 1, 0]]",-z,FRAME-30-156:screw 4xM6x25 9.5 Nm; FRAME-30-471:screw 10xM6x25 9.5 Nm; FRAME-30-B001:floor anchor,22.9
+741,476 Shelf tie,1,542,"[[2, 1, 0]]",-z,FRAME-30-542:screw 6xM5x10 5.5 Nm,3.1
+742,473 Shelf tie,1,539,"[[2, 1, 0]]",-z,FRAME-107-539:splice plate 4xM5x12 5.5 Nm,3
+743,470 Shelf tie,1,536,"[[2, 1, 0]]",-z,FRAME-106-536:splice plate 4xM5x12 5.5 Nm,3
+744,467 Shelf tie,1,533,"[[2, 1, 0]]",-z,FRAME-106-533:splice plate 4xM5x12 5.5 Nm,3
+745,464 Shelf tie,1,530,"[[2, 1, 0]]",-z,FRAME-105-530:splice plate 4xM5x12 5.5 Nm,3
+746,029 Edge standard,1,28,"[[2, 1, 0]]",-z,FRAME-28-154:screw 4xM6x25 9.5 Nm; FRAME-28-467:screw 10xM6x25 9.5 Nm; FRAME-28-B001:floor anchor,22.9
+747,461 Shelf tie,1,527,"[[2, 1, 0]]",-z,FRAME-28-527:screw 12xM5x10 5.5 Nm,5.2
+748,458 Shelf tie,1,524,"[[2, 1, 0]]",-z,FRAME-104-524:splice plate 4xM5x12 5.5 Nm,3
+749,455 Shelf tie,1,521,"[[2, 1, 0]]",-z,FRAME-103-521:splice plate 4xM5x12 5.5 Nm,3
+750,452 Shelf tie,1,518,"[[2, 1, 0]]",-z,FRAME-103-518:splice plate 4xM5x12 5.5 Nm,3
+751,582 Drawer post N02-47,1,648,"[[1, -1, 0]]",+y,FRAME-648-862:screw 1xM2.5x12 0.7 Nm,1.5
+752,581 Drawer post N02-47,1,647,"[[1, -1, 0]]",+y,FRAME-647-862:screw 1xM2.5x12 0.7 Nm,1.5
+753,149 Shelf panel,1,148,"[[2, 1, 0]]",-z,FRAME-148-629:splice plate 4xM5x12 5.5 Nm,12
+754,148 Shelf panel,1,147,"[[2, 1, 0]]",-z,FRAME-147-148:splice plate 4xM5x12 5.5 Nm; FRAME-147-623:splice plate 4xM5x12 5.5 Nm,14
+755,147 Shelf panel,1,146,"[[2, 1, 0]]",-z,FRAME-146-147:splice plate 4xM5x12 5.5 Nm; FRAME-146-617:splice plate 4xM5x12 5.5 Nm,14
+756,146 Shelf panel,1,145,"[[2, 1, 0]]",-z,FRAME-145-146:splice plate 4xM5x12 5.5 Nm; FRAME-145-614:splice plate 4xM5x12 5.5 Nm,14
+757,145 Shelf panel,1,144,"[[2, 1, 0]]",-z,FRAME-144-145:splice plate 4xM5x12 5.5 Nm; FRAME-144-608:splice plate 4xM5x12 5.5 Nm,14
+758,144 Shelf panel,1,143,"[[2, 1, 0]]",-z,FRAME-143-144:splice plate 4xM5x12 5.5 Nm; FRAME-143-602:splice plate 4xM5x12 5.5 Nm,14
+759,143 Shelf panel,1,142,"[[2, 1, 0]]",-z,FRAME-142-143:splice plate 4xM5x12 5.5 Nm; FRAME-142-599:splice plate 4xM5x12 5.5 Nm,14
+760,142 Shelf panel,1,141,"[[2, 1, 0]]",-z,FRAME-141-142:splice plate 4xM5x12 5.5 Nm; FRAME-141-593:splice plate 4xM5x12 5.5 Nm,14
+761,141 Shelf panel,1,140,"[[2, 1, 0]]",-z,FRAME-140-141:splice plate 4xM5x12 5.5 Nm; FRAME-140-587:splice plate 4xM5x12 5.5 Nm,14
+762,140 Shelf panel,1,139,"[[2, 1, 0]]",-z,FRAME-139-140:splice plate 4xM5x12 5.5 Nm; FRAME-139-584:splice plate 4xM5x12 5.5 Nm,14
+763,139 Shelf panel,1,138,"[[2, 1, 0]]",-z,FRAME-138-139:splice plate 4xM5x12 5.5 Nm; FRAME-138-578:splice plate 4xM5x12 5.5 Nm,14
+764,138 Shelf panel,1,137,"[[2, 1, 0]]",-z,FRAME-137-138:splice plate 4xM5x12 5.5 Nm; FRAME-137-572:splice plate 4xM5x12 5.5 Nm,14
+765,137 Shelf panel,1,136,"[[1, -1, 0]]",+y,FRAME-135-136:splice plate 4xM5x12 5.5 Nm; FRAME-136-137:splice plate 4xM5x12 5.5 Nm; FRAME-136-566:splice plate 4xM5x12 5.5 Nm,16
+766,134 Shelf panel,1,133,"[[2, 1, 0]]",-z,FRAME-133-551:splice plate 4xM5x12 5.5 Nm,12
+767,630 Drawer post N02-27,1,696,"[[1, -1, 0]]",+y,FRAME-696-874:screw 1xM2.5x12 0.7 Nm,1.5
+768,629 Drawer post N02-27,1,695,"[[1, -1, 0]]",+y,FRAME-695-874:screw 1xM2.5x12 0.7 Nm,1.5
+769,133 Shelf panel,1,132,"[[2, 1, 0]]",-z,FRAME-132-133:splice plate 4xM5x12 5.5 Nm; FRAME-132-545:splice plate 4xM5x12 5.5 Nm,14
+770,132 Shelf panel,1,131,"[[2, 1, 0]]",-z,FRAME-30-131:screw 2xM4x20 2.8 Nm,10.7
+771,131 Shelf panel,1,130,"[[2, 1, 0]]",-z,FRAME-130-536:splice plate 4xM5x12 5.5 Nm,12
+772,130 Shelf panel,1,129,"[[2, 1, 0]]",-z,FRAME-28-129:screw 2xM4x20 2.8 Nm; FRAME-129-130:splice plate 4xM5x12 5.5 Nm,12.7
+773,129 Shelf panel,1,128,"[[2, 1, 0]]",-z,FRAME-28-128:screw 2xM4x20 2.8 Nm,10.7
+774,128 Shelf panel,1,127,"[[1, -1, 0]]",+y,FRAME-126-127:splice plate 4xM5x12 5.5 Nm; FRAME-127-128:splice plate 4xM5x12 5.5 Nm; FRAME-127-518:splice plate 4xM5x12 5.5 Nm,16
+775,135 Shelf panel,1,134,"[[2, 1, 0]]",-z,FRAME-133-134:splice plate 4xM5x12 5.5 Nm; FRAME-134-557:splice plate 4xM5x12 5.5 Nm,14
+776,150 Shelf panel,1,149,"[[2, 1, 0]]",-z,FRAME-148-149:screw 4xM4x100 2.8 Nm,4.4
+777,792 Nose web 607.2,1,858,"[[2, 1, 0]]",-z,FRAME-149-858:screw 2xM4x12 2.8 Nm,1.7
+778,791 Nose web 606.2,1,857,"[[2, 1, 0]]",-z,FRAME-148-857:screw 2xM4x12 2.8 Nm,1.7
+779,790 Nose web 605.2,1,856,"[[2, 1, 0]]",-z,FRAME-148-856:screw 2xM4x12 2.8 Nm,1.7
+780,789 Nose web 604.2,1,855,"[[2, 1, 0]]",-z,FRAME-147-855:screw 2xM4x12 2.8 Nm,1.7
+781,788 Nose web 603.2,1,854,"[[2, 1, 0]]",-z,FRAME-147-854:screw 2xM4x12 2.8 Nm,1.7
+782,787 Nose web 602.2,1,853,"[[2, 1, 0]]",-z,FRAME-146-853:screw 2xM4x12 2.8 Nm,1.7
+783,786 Nose web 601.2,1,852,"[[2, 1, 0]]",-z,FRAME-145-852:screw 2xM4x12 2.8 Nm,1.7
+784,785 Nose web 600.2,1,851,"[[2, 1, 0]]",-z,FRAME-145-851:screw 2xM4x12 2.8 Nm,1.7
+785,784 Nose web 599.2,1,850,"[[2, 1, 0]]",-z,FRAME-144-850:screw 2xM4x12 2.8 Nm,1.7
+786,783 Nose web 598.2,1,849,"[[2, 1, 0]]",-z,FRAME-144-849:screw 2xM4x12 2.8 Nm,1.7
+787,782 Nose web 597.2,1,848,"[[2, 1, 0]]",-z,FRAME-143-848:screw 2xM4x12 2.8 Nm,1.7
+788,781 Nose web 596.2,1,847,"[[2, 1, 0]]",-z,FRAME-143-847:screw 2xM4x12 2.8 Nm,1.7
+789,780 Nose web 595.2,1,846,"[[2, 1, 0]]",-z,FRAME-142-846:screw 2xM4x12 2.8 Nm,1.7
+790,779 Nose web 594.2,1,845,"[[2, 1, 0]]",-z,FRAME-141-845:screw 2xM4x12 2.8 Nm,1.7
+791,778 Nose web 593.2,1,844,"[[2, 1, 0]]",-z,FRAME-141-844:screw 2xM4x12 2.8 Nm,1.7
+792,777 Nose web 592.2,1,843,"[[2, 1, 0]]",-z,FRAME-140-843:screw 2xM4x12 2.8 Nm,1.7
+793,776 Nose web 591.2,1,842,"[[2, 1, 0]]",-z,FRAME-139-842:screw 2xM4x12 2.8 Nm,1.7
+794,775 Nose web 590.2,1,841,"[[2, 1, 0]]",-z,FRAME-139-841:screw 2xM4x12 2.8 Nm,1.7
+795,774 Nose web 589.2,1,840,"[[2, 1, 0]]",-z,FRAME-138-840:screw 2xM4x12 2.8 Nm,1.7
+796,773 Nose web 588.2,1,839,"[[2, 1, 0]]",-z,FRAME-138-839:screw 2xM4x12 2.8 Nm,1.7
+797,772 Nose web 587.2,1,838,"[[2, 1, 0]]",-z,FRAME-137-838:screw 2xM4x12 2.8 Nm,1.7
+798,771 Nose web 586.2,1,837,"[[2, 1, 0]]",-z,FRAME-136-837:screw 2xM4x12 2.8 Nm,1.7
+799,770 Nose web 585.2,1,836,"[[2, 1, 0]]",-z,FRAME-136-836:screw 2xM4x12 2.8 Nm,1.7
+800,769 Nose web 584.2,1,835,"[[2, 1, 0]]",-z,FRAME-135-835:screw 2xM4x12 2.8 Nm,1.7
+801,768 Nose web 583.2,1,834,"[[2, 1, 0]]",-z,FRAME-135-834:screw 2xM4x12 2.8 Nm,1.7
+802,767 Nose web 582.2,1,833,"[[2, 1, 0]]",-z,FRAME-134-833:screw 2xM4x12 2.8 Nm,1.7
+803,766 Nose web 581.2,1,832,"[[2, 1, 0]]",-z,FRAME-134-832:screw 2xM4x12 2.8 Nm,1.7
+804,765 Nose web 580.2,1,831,"[[2, 1, 0]]",-z,FRAME-133-831:screw 2xM4x12 2.8 Nm,1.7
+805,764 Nose web 579.2,1,830,"[[2, 1, 0]]",-z,FRAME-133-830:screw 2xM4x12 2.8 Nm,1.7
+806,763 Nose web 578.2,1,829,"[[2, 1, 0]]",-z,FRAME-132-829:screw 2xM4x12 2.8 Nm,1.7
+807,762 Nose web 577.2,1,828,"[[2, 1, 0]]",-z,FRAME-131-828:screw 2xM4x12 2.8 Nm; FRAME-132-828:screw 2xM4x12 2.8 Nm,2.4
+808,761 Nose web 576.2,1,827,"[[2, 1, 0]]",-z,FRAME-131-827:screw 2xM4x12 2.8 Nm,1.7
+809,760 Nose web 575.2,1,826,"[[2, 1, 0]]",-z,FRAME-130-826:screw 2xM4x12 2.8 Nm,1.7
+810,759 Nose web 574.2,1,825,"[[2, 1, 0]]",-z,FRAME-130-825:screw 2xM4x12 2.8 Nm,1.7
+811,758 Nose web 573.2,1,824,"[[2, 1, 0]]",-z,FRAME-129-824:screw 2xM4x12 2.8 Nm,1.7
+812,757 Nose web 572.2,1,823,"[[2, 1, 0]]",-z,FRAME-129-823:screw 2xM4x12 2.8 Nm,1.7
+813,756 Nose web 571.2,1,822,"[[2, 1, 0]]",-z,FRAME-128-822:screw 2xM4x12 2.8 Nm,1.7
+814,755 Nose web 570.2,1,821,"[[2, 1, 0]]",-z,FRAME-128-821:screw 2xM4x12 2.8 Nm,1.7
+815,754 Nose web 569.2,1,820,"[[2, 1, 0]]",-z,FRAME-127-820:screw 2xM4x12 2.8 Nm,1.7
+816,753 Nose web 568.2,1,819,"[[2, 1, 0]]",-z,FRAME-126-819:screw 2xM4x12 2.8 Nm,1.7
+817,638 Drawer post N02-23,1,704,"[[2, 1, 0]]",-z,FRAME-704-876:screw 1xM2.5x12 0.7 Nm,1.5
+818,637 Drawer post N02-23,1,703,"[[2, 1, 0]]",-z,FRAME-703-876:screw 1xM2.5x12 0.7 Nm,1.5
+819,626 Drawer post N02-29,1,692,"[[2, 1, 0]]",-z,FRAME-692-873:screw 1xM2.5x12 0.7 Nm,1.5
+820,625 Drawer post N02-29,1,691,"[[2, 1, 0]]",-z,FRAME-691-873:screw 1xM2.5x12 0.7 Nm,1.5
+821,590 Drawer post N02-45,1,656,"[[2, 1, 0]]",-z,FRAME-656-864:screw 1xM2.5x12 0.7 Nm,1.5
+822,589 Drawer post N02-45,1,655,"[[2, 1, 0]]",-z,FRAME-655-864:screw 1xM2.5x12 0.7 Nm,1.5
+823,578 Drawer post N02-5,1,644,"[[2, 1, 0]]",-z,FRAME-644-861:screw 1xM2.5x12 0.7 Nm,1.5
+824,577 Drawer post N02-5,1,643,"[[2, 1, 0]]",-z,FRAME-643-861:screw 1xM2.5x12 0.7 Nm,1.5
+825,006 Nest spacer,1,5,"[[2, 1, 0]]",-z,FRAME-5-653:screw 1xM2.5x8 0.7 Nm; FRAME-5-654:screw 1xM2.5x8 0.7 Nm,2.0
+826,003 Nest spacer,1,2,"[[2, 1, 0]]",-z,FRAME-2-641:screw 1xM2.5x8 0.7 Nm; FRAME-2-642:screw 1xM2.5x8 0.7 Nm,2.0
+827,018 Nest spacer,1,17,"[[2, 1, 0]]",-z,FRAME-17-701:screw 1xM2.5x8 0.7 Nm; FRAME-17-702:screw 1xM2.5x8 0.7 Nm,2.0
+828,015 Nest spacer,1,14,"[[2, 1, 0]]",-z,FRAME-14-689:screw 1xM2.5x8 0.7 Nm; FRAME-14-690:screw 1xM2.5x8 0.7 Nm,2.0
+829,042 Edge standard,1,41,"[[2, 1, 0]]",-z,FRAME-41-157:screw 5xM5x20 5.5 Nm; FRAME-41-474:screw 10xM6x25 9.5 Nm; FRAME-41-B001:floor anchor,23.2
+830,041 Edge standard,1,40,"[[2, 1, 0]]",-z,FRAME-40-502:screw 4xM6x25 9.5 Nm; FRAME-40-B001:floor anchor; FRAME-40-69:screw 2xM4x20 2.8 Nm,17.1
+831,040 Edge standard,1,39,"[[2, 1, 0]]",-z,FRAME-39-156:screw 4xM6x25 9.5 Nm; FRAME-39-472:screw 10xM6x25 9.5 Nm; FRAME-39-B001:floor anchor,22.9
+832,039 Edge standard,1,38,"[[2, 1, 0]]",-z,FRAME-38-155:screw 4xM6x25 9.5 Nm; FRAME-38-470:screw 10xM6x25 9.5 Nm; FRAME-38-B001:floor anchor,22.9
+833,038 Edge standard,1,37,"[[2, 1, 0]]",-z,FRAME-37-154:screw 4xM6x25 9.5 Nm; FRAME-37-468:screw 10xM6x25 9.5 Nm; FRAME-37-B001:floor anchor,22.9
+834,037 Edge standard,1,36,"[[2, 1, 0]]",-z,FRAME-36-153:screw 4xM6x25 9.5 Nm; FRAME-36-466:screw 10xM6x25 9.5 Nm; FRAME-36-B001:floor anchor,22.9
+835,036 Edge standard,1,35,"[[2, 1, 0]]",-z,FRAME-35-152:screw 4xM6x25 9.5 Nm; FRAME-35-464:screw 10xM6x25 9.5 Nm; FRAME-35-B001:floor anchor,22.9
+836,035 Edge standard,1,34,"[[2, 1, 0]]",-z,FRAME-34-151:screw 4xM6x25 9.5 Nm; FRAME-34-462:screw 10xM6x25 9.5 Nm; FRAME-34-B001:floor anchor,22.9
+837,034 Edge standard,1,33,"[[2, 1, 0]]",-z,FRAME-33-150:screw 4xM6x25 9.5 Nm; FRAME-33-460:screw 10xM6x25 9.5 Nm; FRAME-33-B001:floor anchor,22.9
+838,033 Edge standard,1,32,"[[2, 1, 0]]",-z,FRAME-32-157:screw 5xM5x20 5.5 Nm; FRAME-32-473:screw 10xM6x25 9.5 Nm; FRAME-32-B001:floor anchor,23.2
+839,032 Edge standard,1,31,"[[2, 1, 0]]",-z,FRAME-31-481:screw 4xM6x25 9.5 Nm; FRAME-31-B001:floor anchor; FRAME-31-54:screw 2xM4x20 2.8 Nm,17.1
+840,030 Edge standard,1,29,"[[2, 1, 0]]",-z,FRAME-29-155:screw 4xM6x25 9.5 Nm; FRAME-29-469:screw 10xM6x25 9.5 Nm; FRAME-29-B001:floor anchor,22.9
+841,027 Edge standard,1,26,"[[2, 1, 0]]",-z,FRAME-26-152:screw 4xM6x25 9.5 Nm; FRAME-26-175:screw 4xM6x25 9.5 Nm; FRAME-26-455:screw 18xM5x10 5.5 Nm,25.1
+842,026 Edge standard,1,25,"[[2, 1, 0]]",-z,FRAME-25-151:screw 4xM6x25 9.5 Nm; FRAME-25-172:screw 4xM6x25 9.5 Nm; FRAME-25-453:screw 18xM5x10 5.5 Nm,25.1
+843,025 Edge standard,1,24,"[[2, 1, 0]]",-z,FRAME-24-150:screw 4xM6x25 9.5 Nm; FRAME-24-169:screw 4xM6x25 9.5 Nm; FRAME-24-451:screw 18xM5x10 5.5 Nm,25.1
+844,177 Rear anchor,1,176,"[[2, 1, 0]]",-z,FRAME-27-176:screw 10xM5x10 5.5 Nm,4.5
+845,174 Rear anchor,1,173,"[[2, 1, 0]]",-z,FRAME-26-173:screw 10xM5x10 5.5 Nm,4.5
+846,171 Rear anchor,1,170,"[[2, 1, 0]]",-z,FRAME-25-170:screw 10xM5x10 5.5 Nm,4.5
+847,168 Rear anchor,1,167,"[[2, 1, 0]]",-z,FRAME-24-167:screw 10xM5x10 5.5 Nm,4.5
+848,167 Roof tie,1,166,"[[2, 1, 0]]",-z,FRAME-32-166:screw 4xM5x20 5.5 Nm; FRAME-41-166:screw 4xM5x20 5.5 Nm,18.8
+849,166 Roof tie,1,165,"[[2, 1, 0]]",-z,FRAME-31-165:screw 4xM5x20 5.5 Nm; FRAME-40-165:screw 4xM5x20 5.5 Nm,18.8
+850,165 Roof tie,1,164,"[[2, 1, 0]]",-z,FRAME-30-164:screw 4xM5x20 5.5 Nm; FRAME-39-164:screw 4xM5x20 5.5 Nm,18.8
+851,164 Roof tie,1,163,"[[2, 1, 0]]",-z,FRAME-29-163:screw 4xM5x20 5.5 Nm; FRAME-38-163:screw 4xM5x20 5.5 Nm,18.8
+852,163 Roof tie,1,162,"[[2, 1, 0]]",-z,FRAME-28-162:screw 4xM5x20 5.5 Nm; FRAME-37-162:screw 4xM5x20 5.5 Nm,18.8
+853,162 Roof tie,1,161,"[[2, 1, 0]]",-z,FRAME-27-161:screw 4xM5x20 5.5 Nm; FRAME-36-161:screw 4xM5x20 5.5 Nm,18.8
+854,161 Roof tie,1,160,"[[2, 1, 0]]",-z,FRAME-26-160:screw 4xM5x20 5.5 Nm; FRAME-35-160:screw 4xM5x20 5.5 Nm,18.8
+855,160 Roof tie,1,159,"[[2, 1, 0]]",-z,FRAME-25-159:screw 4xM5x20 5.5 Nm; FRAME-34-159:screw 4xM5x20 5.5 Nm,18.8
+856,159 Roof tie,1,158,"[[2, 1, 0]]",-z,FRAME-24-158:screw 4xM5x20 5.5 Nm; FRAME-33-158:screw 4xM5x20 5.5 Nm,18.8

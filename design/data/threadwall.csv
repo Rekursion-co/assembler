@@ -1,0 +1,14 @@
+part,M,axis,u,v,from,to,closed_mm,wall_degrees
+Holders/H182_N18_Clear_beam_outer,4,x,7.0,72.5,0.0,1.6,1.6,360
+Holders/H182_N18_Clear_beam_outer,4,x,7.0,140.0,0.0,1.6,1.6,360
+Units/feeds_E-Winder_coupler_sleeve,4,z,863.0,2240.0,576.0,579.0,3.0,360
+Units/feeds_E-Winder_coupler_sleeve,4,z,877.0,2240.0,576.0,579.0,3.0,360
+Units/feeds_H-Datum-fixture_strap_strap,3,z,1012.9,2257.3,616.0,618.0,2.0,360
+Units/feeds_H-Datum-fixture_strap_strap,3,z,1020.9,2257.3,616.0,618.0,2.0,360
+Units/feeds_N07_F13_lever,8,z,818.0,2447.5,561.2,567.2,6.0,360
+Units/feeds_N13_toggle_0_cam,5,z,840.0,2052.0,529.2,532.1,2.9,360
+Units/feeds_N13_toggle_1_cam,5,z,1140.0,2052.0,529.2,532.1,2.9,360
+Units/units_H-Assembly-jig_R7_-25_end_washer,5,z,975.0,2155.0,609.4,611.0,1.6,360
+Units/units_H-Assembly-jig_R7_25_end_washer,5,z,1025.0,2155.0,609.4,611.0,1.6,360
+Units/units_N08_R5_elbow,6,z,1000.0,2343.8,691.8,695.0,3.2,360
+Units/units_N11_R4_end_washer,5,z,1070.0,2217.5,747.0,748.6,1.6,360

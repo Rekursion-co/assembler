@@ -1,0 +1,7 @@
+item,name,role,needs,envelope,mount_load_N,vendor_part,maker,also,fit,note
+004,Brake screw stage,axis E-Drive/Y1,"CS-42, ball screw 5 mm lead, 8 mm screw",50x360x38,174.9,"Leadshine 42CME06, or 42CME08 with brake",Leadshine or StepperOnline,,,
+007,Seat sensor,switch,"sensor or switch, 24 V PNP, three wires",18x20x46,10.0,E2S-W15 1M,Omron,,inside the space,
+008,Park sensor,switch,"sensor or switch, 24 V PNP, three wires",18x9x46,10.0,E2S-W15 1M,Omron,,inside the space,
+010,Spring array,mechanical,no wiring,60x21x15,35.0,SEE Parts/mechanics.csv and Units,,,its place is taken by the real stage,Part of the bought unit or made stage listed in Parts/mechanics.csv
+016,M017 servo,axis E-Drive/R2,"CS-42S, 3:1 S3M belt",70x70x82,35.0,17HS19-2004-ME1K,Leadshine or StepperOnline,,,
+021,Index head,switch,"sensor or switch, 24 V PNP, three wires",44x18x10,35.0,EX-14A-PN,Panasonic,,inside the space,"Reads the stripe on the disc. This is a pickup, not an actuator"

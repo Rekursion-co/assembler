@@ -1,0 +1,175 @@
+item,joint,part,name,x,y,z,axis,into,dia,depth,kind,M,style,cbore,cbore_depth,thread
+001,S-Reference-witness-K01-1,1,Bed,834.167,2124.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K01-1,1,Bed,849.167,2124.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K02-1,1,Bed,1150.833,2124.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K02-1,1,Bed,1165.833,2124.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K03-1,1,Bed,834.167,2356.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K03-1,1,Bed,849.167,2356.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K04-1,1,Bed,1150.833,2356.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K04-1,1,Bed,1165.833,2356.0,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K05-1,1,Bed,804.0,2144.167,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K05-1,1,Bed,804.0,2159.167,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K06-1,1,Bed,804.0,2338.5,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K06-1,1,Bed,804.0,2353.5,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K07-1,1,Bed,1196.0,2144.167,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K07-1,1,Bed,1196.0,2159.167,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K08-1,1,Bed,1196.0,2338.5,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-K08-1,1,Bed,1196.0,2353.5,472.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-E001,1,Bed,815.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,815.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,889.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,889.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,963.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,963.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1037.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1037.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1111.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1111.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1185.0,2227.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-E001,1,Bed,1185.0,2253.0,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-L1-26,1,Bed,980.0,2327.5,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-L1-26,1,Bed,995.0,2327.5,472.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+001,S-Reference-witness-B001-1,1,Bed,766.25,2116.25,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,766.25,2363.75,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,844.167,2116.25,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,844.167,2363.75,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,922.083,2116.25,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,922.083,2363.75,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1000.0,2116.25,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1000.0,2363.75,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1077.917,2116.25,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1077.917,2363.75,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1155.833,2116.25,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1155.833,2363.75,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1233.75,2116.25,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-B001-1,1,Bed,1233.75,2363.75,460.0,z,1,4.2,12.0,tapped,5,,0,0,11.3
+001,S-Reference-witness-BR005,1,Bed,956.05,2213.5,472.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,S-Reference-witness-BR006,1,Bed,1043.05,2224.5,472.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,S-Reference-witness-BR007,1,Bed,956.05,2224.5,472.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+001,S-Reference-witness-BR008,1,Bed,1043.05,2213.5,472.0,z,-1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+011,S-Reference-witness-E008,11,Forcer,965.0,2233.5,506.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+011,S-Reference-witness-E008,11,Forcer,965.0,2246.5,506.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+011,S-Reference-witness-E008,11,Forcer,1035.0,2233.5,506.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+011,S-Reference-witness-E008,11,Forcer,1035.0,2246.5,506.0,z,-1,3.3,8.3,tapped,4,,0,0,6.3
+011,S-Reference-witness-BR001,11,Forcer,965.0,2226.5,506.0,z,-1,3.4,15.0,clearance,3,counterbore,6.5,6.7,0
+011,S-Reference-witness-BR002,11,Forcer,975.0,2226.5,506.0,z,-1,3.4,15.0,clearance,3,counterbore,6.5,6.7,0
+012,S-Reference-witness-E013,12,Saddle,900.0,2195.0,516.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+012,S-Reference-witness-E014,12,Saddle,1100.0,2195.0,516.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+012,S-Reference-witness-E015,12,Saddle,1000.0,2295.0,516.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+012,S-Reference-witness-E012,12,Saddle,1000.0,2315.0,516.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+012,S-Reference-witness-E008,12,Saddle,965.0,2233.5,516.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+012,S-Reference-witness-E008,12,Saddle,965.0,2246.5,516.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+012,S-Reference-witness-E008,12,Saddle,1035.0,2233.5,516.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+012,S-Reference-witness-E008,12,Saddle,1035.0,2246.5,516.0,z,-1,4.5,10.0,clearance,4,counterbore,8.0,4.3,0
+016,S-Reference-witness-E019,16,Master pallet,1050.858,2230.858,548.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+016,S-Reference-witness-E019,16,Master pallet,1069.142,2249.142,548.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+016,S-Reference-witness-E018,16,Master pallet,990.0,2225.0,548.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+016,S-Reference-witness-E018,16,Master pallet,1010.0,2255.0,548.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+016,S-Reference-witness-E017,16,Master pallet,930.0,2225.0,548.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+016,S-Reference-witness-E017,16,Master pallet,950.0,2255.0,548.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+016,S-Reference-witness-E016,16,Master pallet,1000.0,2295.0,548.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+016,S-Reference-witness-L14-16,16,Master pallet,1100.0,2195.0,548.0,z,-1,4.5,12.0,clearance,4,counterbore,8.0,4.3,0
+017,S-Reference-witness-E017,17,Step20,930.0,2225.0,568.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+017,S-Reference-witness-E017,17,Step20,950.0,2255.0,568.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+018,S-Reference-witness-E018,18,Step40,990.0,2225.0,588.0,z,-1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0
+018,S-Reference-witness-E018,18,Step40,1010.0,2255.0,588.0,z,-1,4.5,40.0,clearance,4,counterbore,8.0,28.0,0
+018,S-Reference-witness-BR003,18,Step40,985.0,2253.5,568.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+018,S-Reference-witness-BR004,18,Step40,985.0,2253.5,583.0,x,1,4.2,10.1,tapped,5,,0.0,0.0,8.5
+019,S-Reference-witness-E019,19,Check mass,1050.858,2230.858,598.68,z,-1,4.5,50.68,clearance,4,counterbore,8.0,38.68,0
+019,S-Reference-witness-E019,19,Check mass,1069.142,2249.142,598.68,z,-1,4.5,50.68,clearance,4,counterbore,8.0,38.68,0
+001,S-Reference-witness-L20-22,20,Post-125,980.0,2130.0,710.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-L20-22,20,Post-125,1020.0,2130.0,710.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-BR009,20,Post-125,975.0,2125.0,571.5,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,S-Reference-witness-BR010,20,Post-125,975.0,2141.0,611.5,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,S-Reference-witness-BR011,20,Post-125,975.0,2141.0,571.5,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,S-Reference-witness-BR012,20,Post-125,975.0,2125.0,611.5,x,1,3.3,5.9,tapped,4,,0.0,0.0,4.5
+001,S-Reference-witness-E022,21,Post95,975.0,2340.0,625.0,x,1,4.5,50.0,clearance,4,counterbore,8.0,38.0,0
+001,S-Reference-witness-E022,21,Post95,975.0,2356.0,675.0,x,1,4.5,50.0,clearance,4,counterbore,8.0,38.0,0
+001,S-Reference-witness-L21-22,21,Post95,980.0,2350.0,710.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-L21-22,21,Post95,1020.0,2350.0,710.0,z,-1,3.3,10.0,tapped,4,,0,0,8.0
+001,S-Reference-witness-L26-21,21,Post95,980.0,2365.0,480.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+001,S-Reference-witness-L26-21,21,Post95,995.0,2365.0,480.0,y,-1,4.5,30.0,clearance,4,counterbore,8.0,18.0,0
+023,S-Reference-witness-E027,22,Bridge,980.0,2120.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E027,22,Bridge,980.0,2200.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E027,22,Bridge,980.0,2280.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E027,22,Bridge,980.0,2360.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E027,22,Bridge,1020.0,2120.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E027,22,Bridge,1020.0,2200.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E027,22,Bridge,1020.0,2280.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E027,22,Bridge,1020.0,2360.0,730.0,z,-1,3.3,8.0,tapped,4,,0,0,6.0
+023,S-Reference-witness-E029,22,Bridge,990.0,2230.0,730.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+023,S-Reference-witness-E029,22,Bridge,1010.0,2250.0,730.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+023,S-Reference-witness-L21-22,22,Bridge,980.0,2350.0,730.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+023,S-Reference-witness-L21-22,22,Bridge,1020.0,2350.0,730.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+023,S-Reference-witness-L20-22,22,Bridge,980.0,2130.0,730.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+023,S-Reference-witness-L20-22,22,Bridge,1020.0,2130.0,730.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+024,S-Reference-witness-K01-27,27,Screen-130,826.667,2110.0,482.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+024,S-Reference-witness-K01-27,27,Screen-130,856.667,2110.0,482.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+024,S-Reference-witness-K02-27,27,Screen-130,1143.333,2110.0,482.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+024,S-Reference-witness-K02-27,27,Screen-130,1173.333,2110.0,482.0,y,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+025,S-Reference-witness-K03-28,28,Screen126,826.667,2370.0,482.0,y,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+025,S-Reference-witness-K03-28,28,Screen126,856.667,2370.0,482.0,y,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+025,S-Reference-witness-K04-28,28,Screen126,1143.333,2370.0,482.0,y,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+025,S-Reference-witness-K04-28,28,Screen126,1173.333,2370.0,482.0,y,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+026,S-Reference-witness-K05-30,30,Side-210,790.0,2136.667,482.0,x,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+026,S-Reference-witness-K05-30,30,Side-210,790.0,2166.667,482.0,x,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+026,S-Reference-witness-K06-30,30,Side-210,790.0,2331.0,482.0,x,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+026,S-Reference-witness-K06-30,30,Side-210,790.0,2361.0,482.0,x,1,4.5,4.0,clearance,4,pan head,0,0.0,0
+027,S-Reference-witness-K07-31,31,Side206,1210.0,2136.667,482.0,x,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+027,S-Reference-witness-K07-31,31,Side206,1210.0,2166.667,482.0,x,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+027,S-Reference-witness-K08-31,31,Side206,1210.0,2331.0,482.0,x,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+027,S-Reference-witness-K08-31,31,Side206,1210.0,2361.0,482.0,x,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,980.0,2120.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,980.0,2200.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,980.0,2280.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,980.0,2360.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,1020.0,2120.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,1020.0,2200.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,1020.0,2280.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+028,S-Reference-witness-E027,29,Dust lid,1020.0,2360.0,734.0,z,-1,4.5,4.0,clearance,4,pan head,0,0.0,0
+029,S-Reference-witness-B001-1,B001,Sole plate,766.25,2116.25,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,766.25,2363.75,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,844.167,2116.25,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,844.167,2363.75,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,922.083,2116.25,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,922.083,2363.75,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1000.0,2116.25,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1000.0,2363.75,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1077.917,2116.25,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1077.917,2363.75,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1155.833,2116.25,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1155.833,2363.75,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1233.75,2116.25,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+029,S-Reference-witness-B001-1,B001,Sole plate,1233.75,2363.75,450.0,z,1,5.5,10.0,clearance,5,counterbore,10.0,5.3,0
+030,S-Reference-witness-K01-27,K01,Corner block Screen-130 Bed 1,826.667,2114.0,482.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+030,S-Reference-witness-K01-27,K01,Corner block Screen-130 Bed 1,856.667,2114.0,482.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+030,S-Reference-witness-K01-1,K01,Corner block Screen-130 Bed 1,834.167,2124.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+030,S-Reference-witness-K01-1,K01,Corner block Screen-130 Bed 1,849.167,2124.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+031,S-Reference-witness-K02-27,K02,Corner block Screen-130 Bed 2,1143.333,2114.0,482.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+031,S-Reference-witness-K02-27,K02,Corner block Screen-130 Bed 2,1173.333,2114.0,482.0,y,1,3.3,8.0,tapped,4,,0,0,6.0
+031,S-Reference-witness-K02-1,K02,Corner block Screen-130 Bed 2,1150.833,2124.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+031,S-Reference-witness-K02-1,K02,Corner block Screen-130 Bed 2,1165.833,2124.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+032,S-Reference-witness-K03-28,K03,Corner block Screen126 Bed 1,826.667,2366.0,482.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+032,S-Reference-witness-K03-28,K03,Corner block Screen126 Bed 1,856.667,2366.0,482.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+032,S-Reference-witness-K03-1,K03,Corner block Screen126 Bed 1,834.167,2356.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+032,S-Reference-witness-K03-1,K03,Corner block Screen126 Bed 1,849.167,2356.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+033,S-Reference-witness-K04-28,K04,Corner block Screen126 Bed 2,1143.333,2366.0,482.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+033,S-Reference-witness-K04-28,K04,Corner block Screen126 Bed 2,1173.333,2366.0,482.0,y,-1,3.3,8.0,tapped,4,,0,0,6.0
+033,S-Reference-witness-K04-1,K04,Corner block Screen126 Bed 2,1150.833,2356.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+033,S-Reference-witness-K04-1,K04,Corner block Screen126 Bed 2,1165.833,2356.0,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+034,S-Reference-witness-K05-30,K05,Corner block Side-210 Bed 1,794.0,2136.667,482.0,x,1,3.3,8.0,tapped,4,,0,0,6.0
+034,S-Reference-witness-K05-30,K05,Corner block Side-210 Bed 1,794.0,2166.667,482.0,x,1,3.3,8.0,tapped,4,,0,0,6.0
+034,S-Reference-witness-K05-1,K05,Corner block Side-210 Bed 1,804.0,2144.167,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+034,S-Reference-witness-K05-1,K05,Corner block Side-210 Bed 1,804.0,2159.167,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,S-Reference-witness-K06-30,K06,Corner block Side-210 Bed 2,794.0,2331.0,482.0,x,1,3.3,8.0,tapped,4,,0,0,6.0
+035,S-Reference-witness-K06-30,K06,Corner block Side-210 Bed 2,794.0,2361.0,482.0,x,1,3.3,8.0,tapped,4,,0,0,6.0
+035,S-Reference-witness-K06-1,K06,Corner block Side-210 Bed 2,804.0,2338.5,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+035,S-Reference-witness-K06-1,K06,Corner block Side-210 Bed 2,804.0,2353.5,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+036,S-Reference-witness-K07-31,K07,Corner block Side206 Bed 1,1206.0,2136.667,482.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+036,S-Reference-witness-K07-31,K07,Corner block Side206 Bed 1,1206.0,2166.667,482.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+036,S-Reference-witness-K07-1,K07,Corner block Side206 Bed 1,1196.0,2144.167,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+036,S-Reference-witness-K07-1,K07,Corner block Side206 Bed 1,1196.0,2159.167,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+037,S-Reference-witness-K08-31,K08,Corner block Side206 Bed 2,1206.0,2331.0,482.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+037,S-Reference-witness-K08-31,K08,Corner block Side206 Bed 2,1206.0,2361.0,482.0,x,-1,3.3,8.0,tapped,4,,0,0,6.0
+037,S-Reference-witness-K08-1,K08,Corner block Side206 Bed 2,1196.0,2338.5,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0
+037,S-Reference-witness-K08-1,K08,Corner block Side206 Bed 2,1196.0,2353.5,492.0,z,-1,4.5,20.0,clearance,4,counterbore,8.0,8.0,0

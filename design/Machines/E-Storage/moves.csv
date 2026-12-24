@@ -1,0 +1,70 @@
+sequence,step,axis,start,target,seconds
+nominal,2,E-Storage/Y2,0.0,-300.0,1.862
+nominal,4,E-Storage/Z3,0.0,-70.0,0.899
+nominal,5,E-Storage/Z3,-70.0,0.0,0.899
+nominal,6,E-Storage/Y2,-300.0,-150.0,1.316
+nominal,7,E-Storage/Y2,-150.0,0.0,1.316
+nominal,8,E-Storage/Z3,0.0,-70.0,0.899
+nominal,9,E-Storage/Z3,-70.0,0.0,0.899
+nominal,10,E-Storage/X1,0.0,27.0,0.558
+nominal,12,E-Storage/X1,27.0,0.0,0.558
+nominal,13,E-Storage/Z3,0.0,-70.0,0.899
+nominal,14,E-Storage/Z3,-70.0,0.0,0.899
+nominal,15,E-Storage/Y2,0.0,-300.0,1.862
+nominal,16,E-Storage/Z3,0.0,-70.0,0.899
+nominal,17,E-Storage/Z3,-70.0,0.0,0.899
+nominal,18,E-Storage/Y2,-300.0,0.0,1.862
+stale,2,E-Storage/Y2,0.0,-300.0,1.862
+stale (way back),3,E-Storage/Y2,-300.0,0.0,1.862
+isolation,2,E-Storage/Y2,0.0,-300.0,1.862
+isolation (way back),3,E-Storage/Y2,-300.0,0.0,1.862
+power,2,E-Storage/Y2,0.0,-300.0,1.862
+power,4,E-Storage/Z3,0.0,-70.0,0.899
+power,5,E-Storage/Z3,-70.0,0.0,0.899
+power,6,E-Storage/Y2,-300.0,-150.0,1.316
+power,7,E-Storage/Y2,-150.0,0.0,1.316
+power,8,E-Storage/Z3,0.0,-70.0,0.899
+power (way back),9,E-Storage/Z3,-70.0,0.0,0.899
+power (way back),10,E-Storage/Y2,0.0,-150.0,1.316
+power (way back),11,E-Storage/Y2,-150.0,-300.0,1.316
+power (way back),12,E-Storage/Z3,0.0,-70.0,0.899
+power (way back),13,E-Storage/Z3,-70.0,0.0,0.899
+power (way back),14,E-Storage/Y2,-300.0,0.0,1.862
+duplicate,2,E-Storage/Y2,0.0,-300.0,1.862
+duplicate,4,E-Storage/Z3,0.0,-70.0,0.899
+duplicate,5,E-Storage/Z3,-70.0,0.0,0.899
+duplicate,6,E-Storage/Y2,-300.0,-150.0,1.316
+duplicate,7,E-Storage/Y2,-150.0,0.0,1.316
+duplicate,8,E-Storage/Z3,0.0,-70.0,0.899
+duplicate,9,E-Storage/Z3,-70.0,0.0,0.899
+duplicate,10,E-Storage/X1,0.0,27.0,0.558
+duplicate,12,E-Storage/X1,27.0,0.0,0.558
+duplicate,13,E-Storage/Z3,0.0,-70.0,0.899
+duplicate,14,E-Storage/Z3,-70.0,0.0,0.899
+duplicate,15,E-Storage/Y2,0.0,-300.0,1.862
+duplicate,16,E-Storage/Z3,0.0,-70.0,0.899
+duplicate,17,E-Storage/Z3,-70.0,0.0,0.899
+duplicate,18,E-Storage/Y2,-300.0,0.0,1.862
+seat,2,E-Storage/Y2,0.0,-300.0,1.862
+seat,4,E-Storage/Z3,0.0,-70.0,0.899
+seat,5,E-Storage/Z3,-70.0,0.0,0.899
+seat,6,E-Storage/Y2,-300.0,-150.0,1.316
+seat,7,E-Storage/Y2,-150.0,0.0,1.316
+seat,8,E-Storage/Z3,0.0,-70.0,0.899
+seat (way back),9,E-Storage/Z3,-70.0,0.0,0.899
+seat (way back),10,E-Storage/Y2,0.0,-150.0,1.316
+seat (way back),11,E-Storage/Y2,-150.0,-300.0,1.316
+seat (way back),12,E-Storage/Z3,0.0,-70.0,0.899
+seat (way back),13,E-Storage/Z3,-70.0,0.0,0.899
+seat (way back),14,E-Storage/Y2,-300.0,0.0,1.862
+reference,2,E-Storage/Y2,0.0,-300.0,1.862
+reference (way back),3,E-Storage/Y2,-300.0,0.0,1.862
+drift,2,E-Storage/Y2,0.0,-300.0,1.862
+drift,4,E-Storage/Z3,0.0,-70.0,0.899
+drift,5,E-Storage/Z3,-70.0,0.0,0.899
+drift,6,E-Storage/Y2,-300.0,-150.0,1.316
+drift,7,E-Storage/Y2,-150.0,0.0,1.316
+drift,8,E-Storage/Z3,0.0,-70.0,0.899
+drift,9,E-Storage/Z3,-70.0,0.0,0.899
+drift,10,E-Storage/X1,0.0,27.0,0.558
+drift (way back),11,E-Storage/X1,27.0,0.0,0.558

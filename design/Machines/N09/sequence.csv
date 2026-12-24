@@ -1,0 +1,53 @@
+step,fit,units,members,route,path,joints,minutes
+0,038 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
+1,014 LugR (start a bench sub-assembly),1,19,,place in bench vice or on datum plate,,2
+2,016 SkidR,1,18,"[[2, 1, 0]]",-z,N09-E020:screw 3xM3x12 1.2 Nm,2.0
+3,012 End braceR,1,25,"[[2, 1, 0]]",-z,N09-L25-18:screw 1xM4x16 2.8 Nm,1.4
+4,011 End braceL,1,13,"[[2, 1, 0]]",-z,N09-L13-18:screw 1xM4x16 2.8 Nm,1.4
+5,015 SkidL,1,6,"[[2, 1, 0]]",-z,N09-E017:screw 1xM4x16 2.8 Nm; N09-E016:screw 1xM4x16 2.8 Nm,1.7
+6,013 LugL,1,7,"[[2, 1, 0]]",-z,N09-E015:screw 3xM3x12 1.2 Nm,2.0
+7,017 PCB,1,27,"[[2, 1, 0]]",-z,N09-E018:screw 2xM2.5x6 0.7 Nm; N09-E019:screw 2xM2.5x6 0.7 Nm,3.1
+8,019 Edge witness,1,29,"[[2, 1, 0]]",-z,N09-E022:bond,5
+9,018 Centre witness,1,28,"[[2, 1, 0]]",-z,N09-E021:bond,5
+10,014 LugR (start a bench sub-assembly),1,19,,place in bench vice or on datum plate,,2
+11,001 Bed,1,1 9 B012,"[[2, 1, 0]]",-z,N09-B001-1:screw 16xM5x16 5.5 Nm,8.6
+12,048 Part eye,1,W1,"[[2, 1, 0]]",-z,N09-W1-Bed:screw 2xM4x10 2.8 Nm,1.7
+13,002 Servo wedge liftL,1,2,"[[2, 1, 0]]",-z,N09-E001:screw 14xM4x10 2.8 Nm,5.9
+14,003 Servo wedge liftR,1,14,"[[2, 1, 0]]",-z,N09-E002:screw 14xM4x10 2.8 Nm,5.9
+15,049 Lift frame body 1,1,A1a A1b A1c A1d,"[[2, 1, 0]]",-z,N09-L2-A1a:screw 4xM4x16 2.8 Nm; N09-L14-A1b:screw 4xM4x16 2.8 Nm,3.8
+16,005 Linear motor trackR,1,15,"[[2, 1, 0]]",-z,N09-A1-Linear_motor_trackR:screw 14xM4x10 2.8 Nm,5.9
+17,006 Floor pedestal,1,42,"[[2, 1, 0]]",-z,N09-E005:screw 4xM4x20 2.8 Nm,2.4
+18,008 Jamb supportR,1,22,"[[2, 1, 0]]",-z,N09-E007:screw 4xM4x20 2.8 Nm,2.4
+19,007 Jamb supportL,1,10,"[[2, 1, 0]]",-z,N09-E006:screw 4xM4x20 2.8 Nm,2.4
+20,009 Insulated hearth,1,43,"[[2, 1, 0]]",-z,N09-E008:screw 6xM4x10 2.8 Nm,3.1
+21,042 Land 18 SkidR,1,B005,"[[2, 1, 0]]",-z,N09-B001-B005:screw 2xM4x20 2.8 Nm,1.7
+22,041 Land 18 SkidR,1,B004,"[[2, 1, 0]]",-z,N09-B001-B004:screw 2xM4x20 2.8 Nm,1.7
+23,040 Land 6 SkidL,1,B003,"[[2, 1, 0]]",-z,N09-B001-B003:screw 2xM4x20 2.8 Nm,1.7
+24,039 Land 6 SkidL,1,B002,"[[2, 1, 0]]",-z,N09-B001-B002:screw 2xM4x20 2.8 Nm,1.7
+25,004 Linear motor trackL,1,3 4,"[[2, 1, 0]]",-z,N09-A1-Linear_motor_trackL:screw 14xM4x10 2.8 Nm,5.9
+26,010 Tie,1,5 17 26,"[[2, 1, 0]]",-z,N09-E011:screw 2xM4x12 2.8 Nm; N09-E010:screw 2xM4x12 2.8 Nm,2.4
+27,047 Fork post,1,A2,"[[1, -1, 0]]",+y,N09-A2-BladeR:screw 2xM4x16 2.8 Nm,1.7
+28,046 Land 25 End braceR,1,B009,"[[2, 1, 0]]",-z,N09-B001-B009:screw 2xM4x20 2.8 Nm,1.7
+29,045 Land 25 End braceR,1,B008,"[[2, 1, 0]]",-z,N09-B001-B008:screw 2xM4x20 2.8 Nm,1.7
+30,044 Land 13 End braceL,1,B007,"[[2, 1, 0]]",-z,N09-B001-B007:screw 2xM4x20 2.8 Nm,1.7
+31,043 Land 13 End braceL,1,B006,"[[2, 1, 0]]",-z,N09-B001-B006:screw 2xM4x20 2.8 Nm,1.7
+32,020 Insulated wallL,1,8,"[[2, 1, 0]]",-z,N09-E023:screw 8xM4x10 2.8 Nm,3.8
+33,021 Insulated wallR,1,20,"[[2, 1, 0]]",-z,N09-E024:screw 8xM4x10 2.8 Nm,3.8
+34,026 Roof1,1,35,"[[2, 1, 0]]",-z,N09-L20-35:screw 2xM4x8 2.8 Nm; N09-L8-35:screw 2xM4x8 2.8 Nm,2.4
+35,051 Corner block Rear baffle Roof1 2,1,K02,"[[1, -1, 0]]",+y,N09-K02-35:screw 2xM4x10 2.8 Nm,1.7
+36,022 Rear baffle,1,33,"[[2, 1, 0]]",-z,N09-K02-33:screw 2xM4x16 2.8 Nm,1.7
+37,050 Corner block Rear baffle Roof1 1,1,K01,"[[1, -1, 0]]",+y,N09-K01-33:screw 2xM4x16 2.8 Nm; N09-K01-35:screw 2xM4x10 2.8 Nm,2.4
+38,028 Web1,1,37,"[[2, 1, 0]]",-z,N09-E030:screw 2xM4x8 2.8 Nm,1.7
+39,029 Web2,1,38,"[[2, 1, 0]]",-z,N09-L20-38:screw 2xM4x8 2.8 Nm; N09-L35-38:screw 2xM4x8 2.8 Nm,2.4
+40,027 Web0,1,36,"[[2, 1, 0]]",-z,N09-L8-36:screw 2xM4x8 2.8 Nm; N09-L35-36:screw 2xM4x8 2.8 Nm,2.4
+41,024 Quartz windowR,1,24,"[[2, 1, 0]]",-z,N09-L24-35:bond; N09-E032:bond,9
+42,023 Quartz windowL,1,12,"[[2, 1, 0]]",-z,N09-L12-35:bond; N09-E028:bond,9
+43,031 Inspection objectiveR,1,23,"[[2, 1, 0]]",-z,N09-E034:bond,5
+44,030 Inspection objectiveL,1,11,"[[2, 1, 0]]",-z,N09-E033:bond,5
+45,025 Shutter,1,34 30,"[[2, 1, 0]]",-z,N09-E039:screw 4xM4x16 2.8 Nm; N09-L20-34:screw 2xM4x8 2.8 Nm,3.1
+46,033 Filtered cooling inlet,1,41,"[[2, 1, 0]]",-z,N09-E036:screw 2xM4x8 2.8 Nm,1.7
+47,032 Extract flow monitor,1,40,"[[2, 1, 0]]",-z,N09-E035:screw 2xM4x8 2.8 Nm,1.7
+48,034 Heater fan,1,39,"[[2, 1, 0]]",-z,N09-E037:screw 6xM4x8 2.8 Nm,3.1
+49,036 Header,1,31,"[[2, 1, 0]]",-z,N09-E040:screw 2xM4x20 2.8 Nm,4.7
+50,035 Gate guideR,1,21,"[[1, -1, 0]]",+y,N09-E041:screw 2xM4x20 2.8 Nm,1.7
+51,037 Gate servo,1,32,"[[2, 1, 0]]",-z,N09-E042:screw 2xM4x8 2.8 Nm,1.7

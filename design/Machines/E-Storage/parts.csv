@@ -1,0 +1,35 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,Bed,1 6 9,MAKE,EN AW-6082-T651,420x530x328,10.3032,"clear anodise 10 um, mask bores",mechanical,562.1,33
+002,Nest riser,2,MAKE,EN AW-6082-T651,130x80x96,2.6957,"clear anodise 10 um, mask bores",mechanical,137.9,12
+003,Seat sensor plate,3,BUY,purchased,160x100x10,0.16,none,switch,10.0,0
+004,Carrier,22,MAKE,POM-C natural,150x100x8,0.1692,none,loose tool or test piece,15.1,6
+005,Cheek-1,4,MAKE,POM-C natural,10x96x12,0.0162,none,mechanical,10.0,0
+006,Stop-1,5,MAKE,POM-C natural,130x10x12,0.022,none,mechanical,35.0,2
+007,Cheek1,7,MAKE,POM-C natural,10x96x12,0.0162,none,mechanical,10.0,0
+008,Stop1,8,MAKE,POM-C natural,130x10x12,0.022,none,mechanical,35.0,2
+009,Slide pedestal,27,MAKE,EN AW-6082-T651,22x50x120,0.3564,"clear anodise 10 um, mask bores",mechanical,33.1,6
+010,Sealed port,25,MAKE,POM-C natural,3x30x32,0.0041,none,loose tool or test piece,10.0,2
+011,Port barrier,29,MAKE,POM-C natural,8x46x44,0.0228,none,mechanical,35.0,2
+012,Insulation slide,26,BUY,purchased,65x50x48,0.156,none,axis E-Storage/X1,24.9,0
+013,Moving rail,30,MAKE,S275JR,86x20x10,0.135,zinc phosphate and oil,mechanical,35.0,3
+014,Rail cleat,31,MAKE,S275JR,8x20x12,0.0151,zinc phosphate and oil,mechanical,35.0,3
+015,Flag reader,28,BUY,purchased,12x10x14,0.0017,none,switch,10.0,0
+016,Sealed S17,23,BUY,purchased,144x90x69,0.8942,none,loose tool or test piece,15.1,0
+017,ID and optical telemetry,24,MAKE,"borosilicate, ground edge",40x40x2,0.008,none,loose tool or test piece,10.0,0
+018,Keeper-1,18,MAKE,S275JR,40x60x6,0.113,zinc phosphate and oil,loose tool or test piece,10.0,2
+019,Keeper1,20,MAKE,S275JR,40x60x6,0.113,zinc phosphate and oil,loose tool or test piece,10.0,2
+020,Latching magnet-1,17,BUY,purchased,34x50x22,0.0374,none,magnet,35.0,0
+021,Latching magnet1,19,BUY,purchased,34x50x22,0.0374,none,magnet,35.0,0
+022,Telemetry imager,21,BUY,purchased,32x30x16,0.0154,none,camera,10.0,0
+023,Yoke,16,MAKE,EN AW-6082-T651,160x60x16,0.4147,"clear anodise 10 um, mask bores",mechanical,204.8,6
+024,Z carriage,15,MAKE,S275JR,20x50x65,0.5102,zinc phosphate and oil,mechanical,204.8,6
+025,Servo Y,10,BUY,purchased,60x520x42,1.3104,none,axis E-Storage/Y2,212.1,0
+026,Braked screw Z,14,BUY,purchased,30x60x231,0.4158,none,axis E-Storage/Z3,216.9,0
+027,Reach,13,MAKE,EN AW-6082-T651,90x295x20,1.4337,"clear anodise 10 um, mask bores",mechanical,216.9,7
+028,Sole plate,B001,MAKE,EN AW-6082-T651,432x732x10,8.538,"clear anodise 10 um, mask bores",mechanical,562.1,20
+029,Land 22 Carrier,B002,MAKE,EN AW-6082-T651,48x34x116,0.5111,"clear anodise 10 um, mask bores",mechanical,114.3,2
+030,Land 22 Carrier,B003,MAKE,EN AW-6082-T651,48x34x116,0.5111,"clear anodise 10 um, mask bores",mechanical,114.4,2
+031,Land 22 Carrier,B004,MAKE,EN AW-6082-T651,48x34x116,0.5111,"clear anodise 10 um, mask bores",mechanical,114.7,2
+032,Land 22 Carrier,B005,MAKE,EN AW-6082-T651,48x34x116,0.5111,"clear anodise 10 um, mask bores",mechanical,115.3,2
+033,Pedestal 5 Stop-1,B006,MAKE,EN AW-6082-T651,40x10x106,0.1145,"clear anodise 10 um, mask bores",mechanical,48.0,4
+034,Pedestal 8 Stop1,B007,MAKE,EN AW-6082-T651,40x10x106,0.1145,"clear anodise 10 um, mask bores",mechanical,35.0,4

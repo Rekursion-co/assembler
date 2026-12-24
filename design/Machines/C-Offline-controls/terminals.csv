@@ -1,0 +1,12 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+2,NET8,1,Controller0
+2,NET8,2,Controller1
+3,DIO8,1,Seat detector
+3,DIO8,2,Switch magnet
+3,DIO8,9,Reader
+4,AI8,1,Flux probe
+5,RL8,1,Switch magnet 1
+5,RL8,2,Switch magnet 2

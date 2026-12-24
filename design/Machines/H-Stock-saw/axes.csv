@@ -1,0 +1,7 @@
+machine,axis,dir,group,type,items,motors,stroke,unit,moved_kg,force_N,force_source,motor,gearing,terminal,motor_rpm,torque_Nm,peak_Nm,torque_SF,peak_SF,speed_SF,inertia_ratio,run_A,peak_A,watts,brake,note
+H-Stock-saw,H-Stock-saw/X1,x,feed,micro,Index motor,1,8.0,mm,0.49,10,"slides a 1.3 kg bar 8 mm: 4 N at friction 0.3, doubled",Actuonix L12-30-100-12-I,built-in screw,24 V output with position feedback,,,,2.1,,,,0.25,,3,self-locking,
+H-Stock-saw,H-Stock-saw/Y2,y,jaw,servo,"Lock screw-177, Lock screw-234",2,4.0,mm,4.23,355,same,CS-42,"ball screw 5 mm lead, 8 mm screw",4-axis EtherCAT step drive,419,0.188,0.19,2.2,2.6,5.7,0.1,0.78,0.8,21.3,brake,ganged pair
+H-Stock-saw,H-Stock-saw/Y3,y,tow,servo,Linear motor guide,1,300.0,mm,1.69,0,,CS-42,ball screw 5 mm lead,4-axis EtherCAT step drive,2400,0.019,0.031,10.5,7.8,1.0,0.7,0.08,0.1,17.0,none,
+H-Stock-saw,H-Stock-saw/Y4,y,tray,passive,,0,300.0,mm,0.0,0,,,,,,,,,,,,,,,,towed through the magnetic coupler
+H-Stock-saw,H-Stock-saw/Z5,z,spin,servo,Z screw column,1,56.0,mm,4.57,355,highest recorded cutting or handling force,CS-57,ball screw 5 mm lead,4-axis EtherCAT step drive,1342,0.396,0.447,1.6,1.7,1.8,0.2,1.04,1.2,91.6,brake,
+H-Stock-saw,H-Stock-saw/R6,r,spin,servo,Head,1,720.0,deg,0.37,2.3,Nm at the driven shaft,A6-400W,5:1 gearbox,A6-EC drive,3000,0.5,0.506,2.1,7.3,1.3,1.2,0.39,0.1,196.5,none,"80 mm/min feed: 2.3 Nm with a sharp blade, trip at 3.4 Nm"

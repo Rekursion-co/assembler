@@ -1,0 +1,22 @@
+no,name,ids,make,grade,size,kg,finish,role,load,holes
+001,plate,1,MAKE,EN AW-6082-T651,760x500x7,7.182,"clear anodise 10 um, mask bores",mechanical,441.2,54
+002,X motor guide-185,18 19,BUY,purchased,604x20x83,0.8606,none,axis L-Issue-rack/X1,318.8,0
+003,X motor guide-105,20,BUY,purchased,604x20x58,0.7006,none,axis L-Issue-rack/X1,122.7,0
+004,scale,22,BUY,purchased,360x120x20,0.864,none,analog4,209.0,0
+005,pan,23 24 25 26 27 28 29 30 31 32 33,MAKE,EN AW-6082-T651,360x120x23,0.8082,"clear anodise 10 um, mask bores",mechanical,35.0,17
+006,sealed kit2,36,MAKE,POM-C natural,100x100x40,0.564,none,loose tool or test piece,0,0
+007,sealed kit0,34,MAKE,POM-C natural,100x100x40,0.564,none,loose tool or test piece,0,0
+008,sealed kit1,35,MAKE,POM-C natural,100x100x40,0.564,none,loose tool or test piece,0,0
+009,check valve cup,17,MAKE,NBR 70 Shore A,34x34x19,0.0207,none,mechanical,10.0,0
+010,vacuum manifold,14,MAKE,EN AW-6082-T651,60x40x18,0.1166,"clear anodise 10 um, mask bores",mechanical,36.4,3
+011,code imager,16,BUY,purchased,18x20x18,0.0065,none,camera_lamp,10.0,0
+012,pressure sensor,15,BUY,purchased,20x20x16,0.0064,none,axis L-Issue-rack/F4,10.0,0
+013,braked Z track,13 12,BUY,purchased,56x60x188,0.4421,none,axis L-Issue-rack/Z3,123.7,0
+014,post-350_-305,2,MAKE,EN AW-6082-T651,40x40x338,1.4602,"clear anodise 10 um, mask bores",mechanical,203.7,5
+015,post-350_155,3,MAKE,EN AW-6082-T651,40x40x338,1.4602,"clear anodise 10 um, mask bores",mechanical,206.2,7
+016,post310_-305,6,MAKE,EN AW-6082-T651,40x40x338,1.4602,"clear anodise 10 um, mask bores",mechanical,134.5,7
+017,post310_155,7,MAKE,EN AW-6082-T651,40x40x338,1.4602,"clear anodise 10 um, mask bores",mechanical,144.8,7
+018,Y linear motor guide-350,4 5,BUY,purchased,40x500x45,0.642,none,axis L-Issue-rack/Y2,292.4,0
+019,Y linear motor guide310,8,BUY,purchased,40x500x30,0.6,none,axis L-Issue-rack/Y2,125.1,0
+020,bridge,11 10,MAKE,EN AW-6082-T651,700x231x62,4.0333,"clear anodise 10 um, mask bores",mechanical,1637.6,9
+021,Sole plate,B001,MAKE,EN AW-6082-T651,772x512x10,10.6721,"clear anodise 10 um, mask bores",mechanical,441.2,20

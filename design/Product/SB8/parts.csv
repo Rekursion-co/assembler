@@ -1,0 +1,13 @@
+part,number,what,maker,order_code,who_makes_it
+PCB,1,"board 160 x 120 x 2 mm, two sides, FR-4, tin or gold on the pads",board house or F75,SB8 Gerber files,"bought, later the F75"
+D1-D9,9,"LED 0805 green, 2 V, visible at 2 mA. In its tape the cathode lies on the side of the round holes",any,LED 0805 green,N08
+R1-R9,9,"resistor 10 kOhm 0805 5 %, 48 mW of 125 mW used",any,10k 0805,N08
+J1-J8,8,"header 3 pins, 3 mm, one row, through the board",Molex,43650-0300,"a person, soldered by hand"
+J9,1,"header 10 pins, 3 mm, one row, through the board",Molex,43650-1000,"a person, soldered by hand"
+LD1,5,lead 240 mm with a terminal at both ends. Cut in half it gives two tails,,leads.csv,"N07, tested by E-Harness"
+P1,1,housing 10 pins for ten tails,Molex,43645-1000,a person
+P2,8,housing 3 pins for the plug of each sensor,Molex,43645-0300,goes with the board
+FT1,4,"foot 36 x 24 x 10 mm, PETG, screwed to the machine with one M5 screw beside the board",,foot.csv,"H-Polymer, taken off by N10"
+IN1,4,"brass insert M3, 5.7 mm long, 4.0 mm hole, pressed in hot, flush with the top of the foot",any,insert M3x5.7,a person with a soldering iron
+SC1,4,"screw M3x10, hexagon socket, steel 8.8, zinc plated: 2 mm board and 8 mm of thread as in the list of N11",any,ISO 4762 M3x10,N11
+LB1,1,label with the number of the board,,roll of N19,N19 and L-Dispatch-station

@@ -1,0 +1,45 @@
+step,do,part,onto,screws,torque_Nm,driver,at,note
+1,glue on the bench,J285,motor of brakedZ,,,,,"toughened epoxy, no holes in the side of a gearhead and no room for a band. Grind the paint off first. Keep the spare motor with a bracket already glued on. Face 31x40 mm. Leave it overnight"
+2,join on the bench,J289,pulley block of brakedZ second stage,,,,,"the idler turns on a hardened pin 5 h6 x 26, glued 12 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
+3,join on the bench,J290,pulley block of brakedZ second stage,,,,,"the idler turns on a hardened pin 5 h6 x 26, glued 12 deep into the reamed hole of the bracket with retaining compound. Then glue the inner rings of its two bearings to the pin, 0.5 mm shim against the bracket"
+4,screws of the machine parts,bed,riser,,,,,see joints.csv and screws.csv
+5,screws of the machine parts,riser,cassette,,,,,see joints.csv and screws.csv
+6,screw on,J279,carriage of beltGuide-1,"2 x M5x20, 2 x M5x16 with washers 1 mm",4.8,from above,"(850.0, 2215.0, 804.0) (880.0, 2215.0, 804.0) (850.0, 2245.0, 804.0) (880.0, 2245.0, 804.0)",threads of the bought part
+7,screw on,unit of beltGuide-1,J280,2 x M5x10,4.8,from above,"(850.0, 1940.0, 759.5) (880.0, 1940.0, 759.5)",threads of the bought part
+8,screw on,J280,post-1-245,"1 x M5x20, 2 x M5x16",4.8,from the right (towards -x),"(835.0, 1979.5, 746.0) (835.0, 1996.5, 726.0) (835.0, 1979.5, 726.0)",
+9,screw on,unit of beltGuide-1,J281,"1 x M5x12, 1 x M5x10",4.8,from above,"(850.0, 2240.0, 759.5) (880.0, 2240.0, 759.5)",threads of the bought part
+10,screw on,J281,post-1-30,"2 x M5x16, 1 x M5x20",4.8,from the right (towards -x),"(835.0, 2207.5, 726.0) (835.0, 2225.5, 746.0) (835.0, 2225.5, 726.0)",
+11,screw on,J282,carriage of beltGuide1,"2 x M5x16 with washers 1 mm, 2 x M5x20",4.8,from above,"(1120.0, 2215.0, 802.6) (1150.0, 2215.0, 802.6) (1120.0, 2245.0, 802.6) (1150.0, 2245.0, 802.6)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N03/Y1"
+12,screw on,J282,shoe1,2 x M3x12,1.0,from the left (towards +x),"(1165.0, 2230.9, 806.9) (1165.0, 2256.9, 806.9)",
+13,screw on,unit of beltGuide1,J283,2 x M5x10,4.8,from above,"(1120.0, 1940.0, 758.1) (1150.0, 1940.0, 758.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N03/Y1"
+14,screw on,J283,post1-245,"1 x M5x20, 2 x M5x16",4.8,from the left (towards +x),"(1165.0, 1979.5, 744.6) (1165.0, 1996.5, 724.6) (1165.0, 1979.5, 724.6)",
+15,screw on,unit of beltGuide1,J284,"1 x M5x10, 1 x M5x12",4.8,from above,"(1120.0, 2240.0, 758.1) (1150.0, 2240.0, 758.1)","threads of the bought part; finger tight only: torque comes with ""tighten the second rail"" of N03/Y1"
+16,fix the first rail,beltGuide1,beltGuide-1,,,,,pair N03/Y1: only beltGuide-1: all its screws to the torque in their steps. Set a dial gauge along it: straight within 0.004 mm in 100 mm
+17,run the travel,beltGuide1,beltGuide-1,,,,,"pair N03/Y1: drives without power, a lift held from below. beltGuide1 is finger tight. Move the driven part five times from end to end by hand, both screws or belts by the same amount. beltGuide1 finds its own place"
+18,tighten the second rail,beltGuide1,beltGuide-1,,,,,"pair N03/Y1: stop the driven part at each screw place of beltGuide1 and tighten there, from the middle outwards, half the torque first, then all. The hand force must not rise. If it does, loosen and run again"
+19,shim,beltGuide1,beltGuide-1,,,,,"pair N03/Y1: dial gauge on the driven part: error over the travel at most 0.004 mm. Fill what is left under beltGuide1 with foil of 0.01, 0.02, 0.03, 0.05 and 0.1 mm, loosen no screw of beltGuide-1"
+20,glue,beltGuide1,beltGuide-1,,,,,"pair N03/Y1: last of all: a bead of toughened epoxy along the edges of beltGuide1 and its brackets, none on the rail or the carriage. Leave it overnight, then run the travel once more"
+21,screw on,J284,post1-30,"2 x M5x16, 1 x M5x20",4.8,from the left (towards +x),"(1165.0, 2207.5, 724.6) (1165.0, 2225.5, 744.6) (1165.0, 2225.5, 724.6)",
+22,screw on,rack of brakedZ,firstSlide,2 x M5x20,4.8,from the right (towards -x),"(1018.0, 2061.5, 762.5) (1018.0, 2062.5, 843.5)",
+23,screw on,bridge body 2,J285,"1 x M5x20, 3 x M5x16",4.8,from above,"(1023.5, 2090.5, 816.0) (1058.5, 2104.5, 816.0) (1023.5, 2104.5, 816.0) (1058.5, 2090.5, 816.0)",
+24,screw on,J286,carriage of brakedZ second stage,4 x M3x12,1.0,from the front (towards +y),"(968.5, 2039.0, 829.25) (983.5, 2039.0, 829.25) (968.5, 2039.0, 839.25) (983.5, 2039.0, 839.25)",threads of the bought part
+25,screw on,J286,secondSlide,2 x M4x12,2.4,from the front (towards +y),"(998.0, 2035.0, 814.25) (1000.0, 2035.0, 854.25)",
+26,screw on,J287,belt clamp of brakedZ second stage,"1 x M4x12, 1 x M4x16",2.4,from the back (towards -y),"(970.0, 2071.0, 768.75) (970.0, 2071.0, 780.75)",
+27,screw on,J287,bridge body 1,3 x M5x16,4.8,from below,"(944.5, 2089.5, 816.0) (971.5, 2102.5, 816.0) (944.5, 2102.5, 816.0)",
+28,screw on,J288,belt clamp of brakedZ second stage,2 x M4x16,2.4,from the front (towards +y),"(938.0, 2057.0, 835.25) (938.0, 2057.0, 847.25)",
+29,screw on,J289,firstSlide,"1 x M5x20, 1 x M5x16",4.8,from above,"(986.5, 2061.5, 867.0) (999.5, 2066.5, 867.0)",
+30,screw on,rail of brakedZ second stage,J290,2 x M3x12,1.0,from the right (towards -x),"(966.0, 2052.9, 753.2) (966.0, 2052.9, 768.2)",
+31,screws of the machine parts,Sole plate,bed,,,,,see joints.csv and screws.csv
+32,screws of the machine parts,bridge body 1,boom-1,,,,,see joints.csv and screws.csv
+33,screws of the machine parts,shoe1,boom1,,,,,see joints.csv and screws.csv
+34,screws of the machine parts,bridge body 2,boom1,,,,,see joints.csv and screws.csv
+35,screws of the machine parts,loadCell,secondSlide,,,,,see joints.csv and screws.csv
+36,screws of the machine parts,cassette,remaining19,,,,,see joints.csv and screws.csv
+37,screws of the machine parts,platen,loadCell,,,,,see joints.csv and screws.csv
+38,screws of the machine parts,cassette,end1,,,,,see joints.csv and screws.csv
+39,screws of the machine parts,cassette,stop11,,,,,see joints.csv and screws.csv
+40,screws of the machine parts,cassette,end-1,,,,,see joints.csv and screws.csv
+41,screws of the machine parts,cassette,airKnife,,,,,see joints.csv and screws.csv
+42,screws of the machine parts,cassette,stop-1-1,,,,,see joints.csv and screws.csv
+43,screws of the machine parts,cassette,stop1-1,,,,,see joints.csv and screws.csv
+44,screws of the machine parts,cassette,stop-11,,,,,see joints.csv and screws.csv

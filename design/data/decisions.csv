@@ -1,0 +1,12 @@
+step,days
+R86 serial run (parts only),151.3
+"Waste collected in bins, not per-job tickets (parts only, still serial)",86.1
+"Stations overlap, one of each (now includes assembly, wiring, commissioning, soak)",58.7
++ second transfer lane,57.6
+"+ second saw, split by material",57.6
++ second finishing cell,57.6
++ second mill,32.7
++ second inspection point,27.3
++ beams bought as solid bar,26.6
+"+ small bought parts carried in trays, one trip per ten",22.5
++ third transfer lane,22.5

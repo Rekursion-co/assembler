@@ -1,0 +1,9 @@
+slot,terminal,channel,use
+0,FEED2,1,Logic and sensors
+0,FEED2,2,Switched loads
+1,BUS,1,line in and out
+1,BUS,2,RGB depth camera
+2,DIO8,1,Limit-1
+2,DIO8,2,Limit1
+2,DIO8,9,Darkfield-1
+2,DIO8,10,Darkfield1
