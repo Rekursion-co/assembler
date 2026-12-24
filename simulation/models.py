@@ -16,6 +16,12 @@ def facing(a, q, r):
     return [x / (math.hypot(*n) or 1) for x in n]
 
 
+def turned(x, y, z, angle=math.radians(-34)):
+    """The viewer starts above the front edge. Turned like this, it shows two sides and the inside at once."""
+    c, s = math.cos(angle), math.sin(angle)
+    return c * (x - 3000) - s * (y - 1500), s * (x - 3000) + c * (y - 1500), z
+
+
 def ascii_stl(v):
     """Corner points in centimetres as text, the only form GitHub shows inside a page."""
     lines = ['solid assembler']
@@ -58,9 +64,10 @@ def main():
         t = f.read_text(encoding='utf-8')
         for day, boxes in re.findall(r'<!-- stl ([\d.]+) (\d+) -->', t):
             v = g.evaluate(
-                '([t, n]) => SIM.model(Math.min(t, SIM.END), { most: n, floor: false }).map(p => p.map(x => Math.round(x / 10)))',
+                '([t, n]) => SIM.model(Math.min(t, SIM.END), { most: n, floor: false, open: true })',
                 [float(day), int(boxes)],
             )
+            v = [[round(k / 10) for k in turned(*p)] for p in v]
             block = f'\n\n```stl\n{ascii_stl(v)}\n```\n\n'
             t = re.sub(
                 rf'(<!-- stl {re.escape(day)} {boxes} -->).*?(<!-- /stl -->)',

@@ -22,4 +22,5 @@ You keep your rights. You give your contribution under the licence of the folder
 | What | Where | Terms |
 |---|---|---|
 | Maker's data, prices and part numbers | `design/Parts`, `design/inputs` | Facts with their source. Data sheets are linked and not copied |
+| Fonts Inter Tight and Newsreader | `simulation/fonts` | [SIL Open Font License 1.1](simulation/fonts/inter-tight-OFL.txt), with the names of their authors in the same folder |
 | Python packages | `requirements.txt` | Installed by you, each under its own licence |

@@ -1,5 +1,5 @@
 """Records simulation/index.html as the short film of the README. Needs playwright with Chromium, and ffmpeg.
-python simulation/film.py            film (docs/media/build.webp, build.mp4) and one picture of each stage
+python simulation/film.py            film (docs/media/build.webp), one picture of each stage, and simulation/preview.jpg for shared links
 CHROME=path/to/chrome.exe uses another browser."""
 
 import io, os, pathlib, subprocess, sys, tempfile
@@ -7,8 +7,21 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / 'docs/media'
-FPS, RUN, REST = 12, 13.0, 3.0  # pictures a second, seconds for the plan, seconds of the finished line
-W, H = 1200, 675
+FPS, RUN, REST = 12, 12.5, 3.0  # pictures a second, seconds for the plan, seconds of the finished line
+W, H = 1440, 810
+
+STAGES = (  # name, day, camera: point x y z, distance, angle around, angle up
+    ('parts', 2.6, [-5.2, -2.2, 0.6, 9.2, -0.80, 0.36]),
+    ('frame', 6.4, [2.0, -0.6, 0.9, 9.6, -1.02, 0.34]),
+    ('machines', 13.0, [3.6, -3.4, 0.75, 6.0, -1.18, 0.38]),
+    ('line', 17.6, [2.2, 0.5, 0.7, 8.8, -0.86, 0.25]),
+    ('run', 21.8, [3.05, 1.35, 1.25, 7.6, -1.04, 0.18]),
+)
+LOOK = '([t, v]) => { SIM.S.t = t; SIM.S.sec = 3; SIM.S.speed = .35; SIM.S.tour = false; Object.assign(SIM.cam, { c: v.slice(0, 3), d: v[3], a: v[4], e: v[5] }); SIM.step(0); }'
+TITLE = """() => { const $ = s => document.querySelector(s); $('#count').hidden = true; $('#day').textContent = 'Assembler';
+  $('#now').innerHTML = 'A workshop that builds <em>workshops.</em><small>Simulation. Nothing has been built yet.</small>'; document.head.insertAdjacentHTML('beforeend',
+  `<style>.film .top{top:178px!important;width:640px}.film .day{font-size:112px}.film .now{font-size:34px;max-width:none;color:#faeed7}.now em{font-family:Newsreader;font-size:1.1em;color:#f6cfa0}.now small{display:block;margin-top:22px;font-size:18px;color:#cdd3c6}.film .top{left:56px}.film .brand{left:58px;top:54px}
+  body::before{background:linear-gradient(90deg,#021213f2,#021213b0 38%,#02121300 72%)!important}</style>`); }"""
 
 
 def frames(part, parts, folder):
@@ -35,9 +48,16 @@ def frames(part, parts, folder):
             g.evaluate('([t, s, v]) => SIM.at(t, s, v)', [day, s, end / RUN])
             g.screenshot(path=str(folder / f'{i:04d}.png'))
         if part == 0:
-            for name, day in (('parts', 2.6), ('frame', 6.4), ('machines', 13.0), ('line', 17.6), ('run', 21.8)):
-                g.evaluate('([t, s, v]) => SIM.at(t, s, v)', [day, 3.0, 0.35])
-                g.screenshot(path=str(OUT / f'{name}.jpg'), type='jpeg', quality=86)
+            g.evaluate("document.body.classList.add('still')")
+            for name, day, view in STAGES:
+                g.evaluate(LOOK, [day, view])
+                g.screenshot(path=str(OUT / f'{name}.jpg'), type='jpeg', quality=88)
+            g.evaluate("document.body.classList.remove('still')")
+            g.set_viewport_size(dict(width=1200, height=630))
+            g.evaluate(LOOK, [21.8, [1.15, 1.35, 1.2, 8.9, -1.0, 0.17]])
+            g.evaluate(TITLE)
+            g.wait_for_timeout(300)
+            g.screenshot(path=str(HERE / 'preview.jpg'), type='jpeg', quality=90)
         b.close()
 
 
@@ -55,33 +75,16 @@ if __name__ == '__main__':
         subprocess.run(
             [
                 *src,
-                '-c:v',
-                'libx264',
-                '-crf',
-                '21',
-                '-preset',
-                'slow',
-                '-pix_fmt',
-                'yuv420p',
                 '-vf',
-                'scale=1200:674',
-                '-movflags',
-                '+faststart',
-                f'{t}/build.mp4',
-            ],
-            check=True,
-        )
-        subprocess.run(
-            [
-                *src,
-                '-vf',
-                'scale=820:-1:flags=lanczos',
+                'scale=900:-2:flags=lanczos',
                 '-c:v',
                 'libwebp_anim',
                 '-quality',
-                '50',
+                '44',
+                '-preset',
+                'picture',
                 '-compression_level',
-                '3',
+                '2',
                 '-loop',
                 '0',
                 str(OUT / 'build.webp'),
