@@ -1,6 +1,6 @@
 # The simulation
 
-[index.html](index.html) shows the plan for one line from the first part to the running line. Open it from a copy of this repository with a double click, or [online](https://rekursion-co.github.io/assembler/). It needs no installation and no network.
+[index.html](index.html) shows the plan for one line from the first part to the running line. Open it from a copy of this repository with a double click. It needs no installation and no network.
 
 | Do this | With |
 |---|---|

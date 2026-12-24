@@ -60,16 +60,33 @@ def faults(shapes, plan):
     return bad
 
 
+def dark(page):
+    """Models inside a page whose faces do not say where they point. GitHub shows those in black."""
+    from models import facing
+
+    bad, seen = [], 0
+    for name, text in re.findall(r'<!-- stl ([\d.]+) \d+ -->(.*?)<!-- /stl -->', page, re.S):
+        w = [[float(x) for x in m] for m in re.findall(r'(?:normal|vertex) (\S+) (\S+) (\S+)', text)]
+        faces = [w[i : i + 4] for i in range(0, len(w), 4)]
+        n = sum(math.dist(f[0], facing(*f[1:])) > 0.02 for f in faces)
+        seen += len(faces)
+        if n or not faces:
+            bad.append(f'README, model of day {name}: {n} of {len(faces)} faces point nowhere or the wrong way')
+    return bad if seen else ['README: no model found']
+
+
 if __name__ == '__main__':
     shapes, plan = load()
-    bad = faults(shapes, plan)
+    page = (ROOT / 'README.md').read_text(encoding='utf-8')
+    bad = faults(shapes, plan) + dark(page)
     [print('WRONG', b) for b in bad[:12]]
     # the check must notice faults
     a, b, c = (json.loads(json.dumps(plan)) for _ in range(3))
     a['machines'][5]['build'][0] += 0.5
     b['machines'][7]['offset'][0] += 900
     c['frame'][3][3] += 20
-    missed = [n for n, p in (('day', a), ('place', b), ('frame', c)) if len(faults(shapes, p)) <= len(bad)]
+    missed = [n for n, p in (('day', a), ('place', b), ('frame', c)) if len(faults(shapes, p) + dark(page)) <= len(bad)]
+    missed += ['black model'] * (len(dark(re.sub(r'normal .*', 'normal 0 0 0', page, count=1))) <= len(dark(page)))
     print(
         f"{len(plan['machines'])} machines, {plan['parts']} jobs, {len(plan['frame'])} frame parts, end on day {plan['end']} | faults {len(bad)} | planted faults missed: {missed or 'none'}"
     )

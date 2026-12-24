@@ -1,7 +1,7 @@
 """Writes the 3D models that GitHub can turn in its own viewer: docs/media/*.stl, and the small ones inside README.md between marks such as <!-- stl 13 125 -->: day, number of boxes.
 Needs playwright with Chromium, as film.py does. python simulation/models.py"""
 
-import base64, os, pathlib, re
+import base64, math, os, pathlib, re
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT, OUT = HERE.parent, HERE.parent / 'docs/media'
@@ -9,14 +9,22 @@ STAGES = (('frame', 6.4, 60), ('machines', 13.0, 90), ('finished', 99.0, 85))  #
 LIMIT = 9_500_000  # bytes. GitHub shows models up to 10 MB
 
 
+def facing(a, q, r):
+    """Direction of a triangle, length 1. The viewer of GitHub lights a face with it: without it the model is black."""
+    u, w = [y - x for x, y in zip(a, q)], [y - x for x, y in zip(a, r)]
+    n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+    return [x / (math.hypot(*n) or 1) for x in n]
+
+
 def ascii_stl(v):
     """Corner points in centimetres as text, the only form GitHub shows inside a page."""
     lines = ['solid assembler']
     for i in range(0, len(v), 3):
         a, q, r = v[i : i + 3]
-        if len({tuple(a), tuple(q), tuple(r)}) == 3:
+        n = facing(a, q, r)
+        if any(n):
             lines += [
-                'facet normal 0 0 0',
+                'facet normal ' + ' '.join(f'{round(x, 2) + 0:g}' for x in n),
                 'outer loop',
                 *(f'vertex {x} {y} {z}' for x, y, z in (a, q, r)),
                 'endloop',
