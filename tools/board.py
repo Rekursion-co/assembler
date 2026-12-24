@@ -233,7 +233,7 @@ def cards():
         hazards.setdefault(h['where'], []).append(h['hazard'])
     for m in read('planning/machines.csv'):
         i, s = m['id'], size[m['id']]
-        mine = [f['id'] for f in findings if i in f['machines'].split()]
+        mine = [f['id'] for f in findings if i in f['machines'].split() and f['state'] != 'fixed']
         tests = [t['id'] for t in trials if i in t['machine'].split()]
         body = f"{m['does']}\n\n| | |\n|---|---|\n| Files | {link('design/Machines/' + i, 'design/Machines/' + i)} |\n| Items | {s['items']}, of which {s['make']} made and {s['buy']} bought |\n| Axes | {s['axes']} |\n"
         body += f"| Known hazards | {', '.join(dict.fromkeys(hazards.get(i, []))) or 'none listed'} |\n\n## First proof\n\n{m['first_proof']}\n\n"
@@ -270,7 +270,7 @@ def cards():
             )
         )
     for y in read('planning/systems.csv'):
-        mine = [f['id'] for f in findings if f['area'] == y['area'] and not f['machines']]
+        mine = [f['id'] for f in findings if f['area'] == y['area'] and not f['machines'] and f['state'] != 'fixed']
         body = (
             f"{y['what']}\n\nFiles: {link(y['folder'])}\n\n## First proof\n\n- [ ] {y['first_proof']}\n\n## Open findings in this field\n\n"
             + ''.join(f'- {{{x}}}\n' for x in mine)
