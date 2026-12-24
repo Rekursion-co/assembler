@@ -4,14 +4,14 @@
 
 # The open design of a small factory
 
-Assembler puts 87 machines on one line, six by three metres. It is meant to make parts for local jobs, and then to help equip the workshop next door. Every drawing, program, price and known fault is in this repository.
+Assembler puts 87 machines on one line, six by three metres. It is meant to make parts for local jobs, and then to help equip the workshop next door. The drawings, control programs, prices and known faults are in this repository. The milling programs are [held back](design/README.md#files-that-are-not-in-git) until a machinist has reviewed them.
 
 <a href="https://rekursion-co.github.io/assembler/"><img src="docs/media/build.webp" width="100%" alt="Simulation: parts leave the workshop, people assemble 87 machines, the machines go into the line and start to work"></a>
 
 <p align="center">22 days in 15 seconds, drawn from the CAD files and the schedule. <b><a href="https://rekursion-co.github.io/assembler/">Open it live</a></b> to stop on any day, fly through the line and click a machine.</p>
 
 > [!IMPORTANT]
-> **Nothing here has been built yet.** The film is a simulation of our plan. Assembler exists as drawings, programs and calculations. Our own reviews found faults, and they are all on the [board](planning/README.md). Do not order parts, run the milling programs or wire anything from these files.
+> **Nothing here has been built yet.** The film is a simulation of our plan. Assembler exists as drawings, programs and calculations. Our own reviews found faults, and they are all on the [board](planning/README.md). Do not order parts, make parts or wire anything from these files.
 
 ## Turn it with your mouse
 
