@@ -72,7 +72,7 @@ The simulated drive was written by the author of the driver, and both made the s
 
 ## Checks and models
 
-`evals/registry.csv` lists every check with its question and its blind spot. [`verify/`](../verify/README.md) is the program that runs them all. It is written in Rust, holds the engineering models and the simulated factory, calculates from the tables in `design/` and shares no code with `design/src`. In [`physics/`](../physics/README.md) the real control program drives that simulated factory. See [evals](../evals/README.md).
+`evals/registry.csv` lists every check with its question and its blind spot. [`verify/`](../verify/README.md) is the program that runs them all. It is written in Rust, holds the engineering models, the checks of the shape and the simulated factory, calculates from the tables in `design/` and shares no code with `design/src`. In [`physics/`](../physics/README.md) the real control program drives that simulated factory. See [evals](../evals/README.md).
 
 ## Good to know
 

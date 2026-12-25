@@ -1,0 +1,20 @@
+machine,part_a,part_b,group,why
+A-Datum-press,Socket,Insert,,press fit being made
+H-Form-press,Bend,,,the sheet being bent
+H-Form-press,Lip,,,the sheet being bent
+H-Mill-drill,Coupon,Drill,,the hole being drilled
+H-Polymer,nest envelope,,,"outline of the print being built, not a solid"
+N11,thread coupon,M3 root,,thread
+N11,socket,hex envelope,,bit in its socket
+N12,Screw,NutSleeve,,thread
+H-Datum-fixture,Round,Seat lug,,pin in its hole
+H-Datum-fixture,Relieved,Seat lug,,pin in its hole
+H-Turning,Guided electric lift,Ram,,rod inside its purchased actuator
+N03,sheet,cup,,cup lips flex while the sheet is peeled
+A-Regrip-cradle,hook,Keyed square pallet,,hooks and pallet turn as one; the study left the hook offset unturned between 15 and 75 degrees
+A-Regrip-cradle,Hook tab,Hook beam,,"hooks and head turn as one; the study left the hook offset unturned during the turn. Along the rail itself nothing touches, checked in 1 mm steps"
+A-Regrip-cradle,Hook tab,Hook rail,,"hooks and head turn as one; the study left the hook offset unturned during the turn. Along the rail itself nothing touches, checked in 1 mm steps"
+A-Regrip-cradle,Hook carriage,probe,,"hooks and head turn as one; the study left the hook offset unturned during the turn. Along the rail itself nothing touches, checked in 1 mm steps"
+N03,cup,platen,,bellows of the cup flexes while the sheet is peeled
+N20,Transfer screw,Rotary feeder,,swivel of the purchased auger
+E-Rotary,,,shoe,round shoe turning on its own centre while pressed to the rotor

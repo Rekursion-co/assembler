@@ -55,7 +55,7 @@ flowchart LR
 | Links, planning tables, evidence levels | Others must be able to follow you |
 | Code format and syntax, `rustfmt` and `clippy` for Rust | Reviews about content and not about commas |
 | [Engineering models](verify/README.md) | Motion, structure, heat, electrics, safety, tolerances, making, process, physics |
-| [Design checks](evals/README.md) | Collisions, joints, screws, travel, control plan |
+| [Design checks](evals/README.md) | Collisions, joints, screws, travel, control plan. Partly in Rust, see [how a check moves](verify/README.md#how-a-check-moves-to-rust) |
 | Planted faults | A check that never fails proves nothing |
 | Generated files are fresh | Source and result must belong together |
 

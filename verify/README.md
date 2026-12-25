@@ -7,7 +7,8 @@ cargo run --release -- run                      # quick checks, all models, plan
 cargo run --release -- run --tier standard      # adds whole runs of the simulated factory. CI runs this
 cargo run --release -- run --tier full          # before a release, needs FreeCAD and the release pack
 cargo run --release -- models heat safety       # the models of some areas, one line for each result
-cargo run --release -- faults                   # plants faults and shows which model notices
+cargo run --release -- shape                    # collisions, screws, joints: every line that a check finds
+cargo run --release -- faults                   # plants faults and shows which check notices
 cargo run --release -- scenes                   # the control program drives the simulated factory
 cargo run --release -- broken                   # breaks parts of the simulated factory
 cargo run --release -- oven --search            # looks for a solder recipe
@@ -21,9 +22,19 @@ You need Rust 1.85 or newer from [rustup.rs](https://rustup.rs), and Python for 
 | Part | Written in | Why |
 |---|---|---|
 | Engineering models, planted faults, simulated factory, judges, the program that runs all checks | Rust | Here |
-| Design checks: collisions, screws, lists, drawings | Python, in `design/src` | Not ported yet. One group after the other. An old check stays until the new one gives the same answers and catches the same planted faults. Help is welcome |
+| Shape: collisions, drives, screws, joints, loose parts, holes of bought parts | Rust | In [geometry](src/geometry) |
+| Other design checks: guard, welds, wiring, lists, prices, drawings | Python, in `design/src` | Not ported yet. One group after the other. Help is welcome |
 | Tests of the control program | Python, in `design/Control` | They test the Python program that will run the real machines. A copy in Rust would test the copy |
 | Five checks of solids | Python with FreeCAD | FreeCAD has no Rust interface |
+
+## How a check moves to Rust
+
+1. Write it from the question and not line by line. Lists of exceptions go into a table in `design/inputs`, so that both programs read the same one.
+2. Run both on the design of today. Same answer and same counts.
+3. Scramble a copy of the design at random, at least ten times, and compare every line. Zero against zero proves nothing. The six checks in `geometry` agreed on more than 20,000 planted collisions, wrong screws and loose parts.
+4. Plant faults for it in [faults.rs](src/faults.rs). Change its line in [registry.csv](../evals/registry.csv) to `rust`, and delete the old script if no other tool uses it.
+
+Some checks also write a table of the design, for example the prices. Those stay where they are, and the Rust check reads what they wrote and works it out once more by itself.
 
 ## The engineering models
 

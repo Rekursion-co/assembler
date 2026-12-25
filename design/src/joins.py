@@ -880,7 +880,7 @@ def attempt(a, first):
         gr, isle, main_ = todo[0]
         if any(n[0] == 'p' and str(n[1]).startswith('U') and P[n[1]]['name'].endswith(' motor') for n in isle):
             failed[gr, frozenset(isle), frozenset(main_)] = None
-            continue  # a unit of Units/ is screwed on by its own plates, held.py checks it
+            continue  # a unit of Units/ is screwed on by its own plates, the check held checks it
         if gr not in trav:
             ids, bx = stages.travels(q, gr)
             bx = stages.loose(q, ids, bx, gr)

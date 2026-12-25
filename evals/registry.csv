@@ -1,6 +1,6 @@
 id,tier,needs,command,area,question,blind_spot
 plant,quick,python,Control/build_plant.py,control,Can the control plan be built from the design tables?,Axes missing from the plan were not reported. Model process.axes_commanded now does that
-sweep,quick,python,src/sweep.py,motion,Does anything collide during the recorded moves?,Tests boxes around parts. Cables and hoses are not in the model
+sweep,quick,rust,sweep,motion,Does anything collide during the recorded moves?,"Parts are boxes. Nothing bends, and cables and hoses are not in the model. It notices 431 of 1,070 moves that go 40 mm too far. The others end in free space or at a body that `stages`, `units` or `feeds` looks at"
 guard,quick,python,src/guard.py,safety,Is the guard complete and stiff enough?,Does not test the door switches
 places,quick,python,src/slidein.py,mechanical,Does every small actuator have a mechanism with room for it?,Did not test whether the slide stays in its guide. Model tolerance.guide_engagement now does
 forces,quick,python,src/forces.py,motion,Is each process force within what its drive can give?,Process forces are calculated and not measured
@@ -11,11 +11,11 @@ control,quick,python,src/control.py,control,Do recorded moves stay inside the tr
 moments,quick,python,src/moments.py,mechanical,Do the rails carry the moments of their loads?,Assumes that rail pairs are parallel. Model tolerance.rail_pairs now asks for the steps that make them so
 homing,quick,python,src/homing.py,control,Can every axis find its zero without a crash?,Wrong bit of the real drive (finding F34) is not visible here
 boards,quick,python,src/boards.py,electrical,Do the circuit board files agree with their net lists?,The boards have not been made
-stages,quick,python,src/stagecheck.py,mechanical,Do bodies and brackets of the drives collide?,Did not compare the hole patterns of mating parts (finding F01)
-grip,quick,python,src/gripcheck.py,mechanical,Has every screw the right length and grip?,Strength is in joints.csv
-jointmove,quick,python,src/jointmove.py,mechanical,Is anything fixed that has to move?,
-held,quick,python,src/held.py,mechanical,Is every part held by something?,
-bolts,quick,python,src/boltcheck.py,mechanical,Do holes in neighbouring parts line up?,Drives own parts were left out (finding F01)
+stages,quick,rust,stages,mechanical,Do bodies and brackets of the drives collide?,"Parts are boxes, so holes are not seen or compared (finding F01). Rotary drives and feeders are left out: `units` and `feeds` compare their real solids with all that stands round them"
+grip,quick,rust,grip,mechanical,Has every screw the right length and grip?,Strength is in joints.csv
+jointmove,quick,rust,jointmove,mechanical,Is anything fixed that has to move?,Believes the type of joint that joints.csv names
+held,quick,rust,held,mechanical,Is every part held by something?,"Asks whether a joint is there and not whether it is strong. Believes inputs/held.csv, a list of parts that somebody looked at one by one"
+bolts,quick,rust,bolts,mechanical,"Are bought parts held the way their maker says, and does no hole for a small slide meet another hole?",Does not compare the holes of two neighbouring parts (finding F01). For brackets `bracketholes` does
 apart,quick,python,src/undo.py,service,Can every screw be reached to take the machine apart?,
 bracketholes,quick,python,src/bracketholes.py,making,Do bracket holes exist in the machine parts?,
 bracketsteps,quick,python,src/bracketsteps.py,assembly,Is every bracket joint in the assembly list?,

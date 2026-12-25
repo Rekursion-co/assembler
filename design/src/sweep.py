@@ -4,54 +4,16 @@ Each recorded step is split so that nothing moves more than 8 mm or turns more t
 together are tested in their own frame. Other turned parts use the box around the turned shape, which can only over-report.
 """
 
-import trace, json, sys, math, pathlib, collections as C, concurrent.futures as cf
+import trace, csv, json, sys, math, pathlib, collections as C, concurrent.futures as cf
 import numpy as np
 
 H = pathlib.Path(__file__).resolve().parents[1]
 A75 = H.parents[1] / 'A75/Replication/Autonomy/Cell'
 BORE = json.loads((H / 'study/R3/Handoff/cuts.json').read_text())
-# Contacts that are the process itself, or live inside one purchased item. machine, name a, name b, reason
-EXPECT = [
-    ('A-Datum-press', 'Socket', 'Insert', 'press fit being made'),
-    ('H-Form-press', 'Bend', '', 'the sheet being bent'),
-    ('H-Form-press', 'Lip', '', 'the sheet being bent'),
-    ('H-Mill-drill', 'Coupon', 'Drill', 'the hole being drilled'),
-    ('H-Polymer', 'nest envelope', '', 'outline of the print being built, not a solid'),
-    ('N11', 'thread coupon', 'M3 root', 'thread'),
-    ('N11', 'socket', 'hex envelope', 'bit in its socket'),
-    ('N12', 'Screw', 'NutSleeve', 'thread'),
-    ('H-Datum-fixture', 'Round', 'Seat lug', 'pin in its hole'),
-    ('H-Datum-fixture', 'Relieved', 'Seat lug', 'pin in its hole'),
-    ('H-Turning', 'Guided electric lift', 'Ram', 'rod inside its purchased actuator'),
-    ('N03', 'sheet', 'cup', 'cup lips flex while the sheet is peeled'),
-    (
-        'A-Regrip-cradle',
-        'hook',
-        'Keyed square pallet',
-        'hooks and pallet turn as one; the study left the hook offset unturned between 15 and 75 degrees',
-    ),
-    (
-        'A-Regrip-cradle',
-        'Hook tab',
-        'Hook beam',
-        'hooks and head turn as one; the study left the hook offset unturned during the turn. Along the rail itself nothing touches, checked in 1 mm steps',
-    ),
-    (
-        'A-Regrip-cradle',
-        'Hook tab',
-        'Hook rail',
-        'hooks and head turn as one; the study left the hook offset unturned during the turn. Along the rail itself nothing touches, checked in 1 mm steps',
-    ),
-    (
-        'A-Regrip-cradle',
-        'Hook carriage',
-        'probe',
-        'hooks and head turn as one; the study left the hook offset unturned during the turn. Along the rail itself nothing touches, checked in 1 mm steps',
-    ),
-    ('N03', 'cup', 'platen', 'bellows of the cup flexes while the sheet is peeled'),
-    ('N20', 'Transfer screw', 'Rotary feeder', 'swivel of the purchased auger'),
-]
-OWN = {('E-Rotary', 'shoe')}  # round shoe turning on its own centre while pressed to the rotor
+# Contacts that are the process itself, or live inside one purchased item. With a group: round shoes that turn on their own centre
+CONTACTS = list(csv.DictReader(open(H / 'inputs/contacts.csv', encoding='utf-8')))
+EXPECT = [(r['machine'], r['part_a'], r['part_b'], r['why']) for r in CONTACTS if not r['group']]
+OWN = {(r['machine'], r['group']) for r in CONTACTS if r['group']}
 
 
 def solid(m, p):

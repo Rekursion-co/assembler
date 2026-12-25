@@ -10,7 +10,7 @@ use std::time::Instant;
 use crate::judge::{Finding, Status, g};
 use crate::scenes::{self, python, side_by_side};
 use crate::table::{Design, Row, parse};
-use crate::{faults, models};
+use crate::{faults, geometry, models};
 
 const TIERS: [&str; 3] = ["quick", "standard", "full"];
 const ALONE: [&str; 2] = ["realtime", "realpath"]; // must have the computer for themselves
@@ -99,6 +99,12 @@ fn inside(d: &Design, command: &str) -> (Status, String, Vec<Finding>) {
     let state = |bad: usize, all: usize, what: &str| {
         (if bad == 0 { Status::Pass } else { Status::Fail }, format!("{} of {all} {what}", all - bad), vec![])
     };
+    if let Some(c) = geometry::find(command) {
+        let a = (c.run)(d);
+        a.bad.iter().take(25).for_each(|l| println!("  {}: {l}", c.id));
+        let status = if a.bad.is_empty() { Status::Pass } else { Status::Fail };
+        return (status, format!("{}, {} {}", a.seen, a.bad.len(), c.what), vec![]);
+    }
     match command {
         "models" => {
             let r = models::run(d, &[]);

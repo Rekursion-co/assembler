@@ -1,0 +1,72 @@
+machine,part,why
+H-Mill-drill,Drill,"clamped or glued in the spindle, see Units/"
+H-Stock-saw,Slitting blade,"clamped or glued in the spindle, see Units/"
+N08,vacuum tip,"clamped or glued in the spindle, see Units/"
+N11,vacuum seal,"clamped or glued in the spindle, see Units/"
+E-Metrology,traction ring,"clamped or glued in the spindle, see Units/"
+A-Service-holder,M4 captive head-1,"bought with the nutrunner, its spring holds them"
+A-Service-holder,M4 captive head1,"bought with the nutrunner, its spring holds them"
+A-Service-holder,floating bit-1,"bought with the nutrunner, its spring holds them"
+A-Service-holder,floating bit1,"bought with the nutrunner, its spring holds them"
+E-Winder,Lead keeper,"spring clip, snaps into the groove of the bobbin"
+H-Finger-jig,shoe-1,"shoes of a spring chuck or a cone, kept in by their guide"
+H-Finger-jig,shoe1,"shoes of a spring chuck or a cone, kept in by their guide"
+H-Turning,Split shoe -1,"shoes of a spring chuck or a cone, kept in by their guide"
+H-Turning,Split shoe 1,"shoes of a spring chuck or a cone, kept in by their guide"
+H-Form-press,Folding leaf,"welded to the hub of the folding drive, see Units/H-Form-press_R4"
+H-Form-press,Cheek,"welded to the hub of the folding drive, see Units/H-Form-press_R4"
+H-Polymer,flux clamp-1,"two M4 screws into the new stem, same holes, see Slides/own"
+H-Polymer,flux clamp1,"two M4 screws into the new stem, same holes, see Slides/own"
+H-Polymer,shutter,"hangs on the steel tape of the hoist, runs in the frame"
+H-Polymer,Shutter tape clamp,"hangs on the steel tape of the hoist, runs in the frame"
+H-Polymer,middle,"hangs on the steel tape of the hoist, runs in the frame"
+N02,Plunger,"spring bolt in its guide, pushed by the solenoid"
+N02,Latch arm,"spring bolt in its guide, pushed by the solenoid"
+N02,Keeper tongue,"spring bolt in its guide, pushed by the solenoid"
+N04,insert,the loose tray of the machine and its sprung rims
+N04,keeper,the loose tray of the machine and its sprung rims
+N04,datum-70,the loose tray of the machine and its sprung rims
+N04,datum70,the loose tray of the machine and its sprung rims
+N04,short datum,the loose tray of the machine and its sprung rims
+N04,long lip,the loose tray of the machine and its sprung rims
+N04,long shoe,the loose tray of the machine and its sprung rims
+N04,short lip,the loose tray of the machine and its sprung rims
+N04,short shoe,the loose tray of the machine and its sprung rims
+N08,column-1-215,"two M4x12 from below, see Units/N08_F6"
+N03,cup-1-1,"own thread in the platen, see Units/N03_cups"
+N03,cup-11,"own thread in the platen, see Units/N03_cups"
+N03,cup1-1,"own thread in the platen, see Units/N03_cups"
+N03,cup11,"own thread in the platen, see Units/N03_cups"
+N07,"finger(-1, -1)","rubber, glued to the bars of the gripper, see Slides/own"
+N07,"finger(-1, 1)","rubber, glued to the bars of the gripper, see Slides/own"
+N07,"finger(1, -1)","rubber, glued to the bars of the gripper, see Slides/own"
+N07,"finger(1, 1)","rubber, glued to the bars of the gripper, see Slides/own"
+N12,Lever,"runs on the two lifting screws, turned by hand"
+N12,Input,"runs on the two lifting screws, turned by hand"
+N12,Grip,"runs on the two lifting screws, turned by hand"
+N12,Link,"runs on the two lifting screws, turned by hand"
+N12,LNutSleeve,"runs on the two lifting screws, turned by hand"
+N12,LForcePad,"runs on the two lifting screws, turned by hand"
+N12,RNutSleeve,"runs on the two lifting screws, turned by hand"
+N12,RForcePad,"runs on the two lifting screws, turned by hand"
+N17,outer leaf 0,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,outer leaf 1,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,outer leaf 2,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,outer leaf 3,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,outer leaf 4,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,inner leaf 0,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,inner leaf 1,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,inner leaf 2,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,inner leaf 3,"leaves of the screen, hooked into each other, run in the folded guides"
+N17,inner leaf 4,"leaves of the screen, hooked into each other, run in the folded guides"
+N19,Vacuum shoe,"rubber shoe, glued under the block of the label head"
+H-Turning,Parting insert,"clamped in its holder, see Units/H-Turning_holder"
+N17,Intermediate lift shoe,two M2.5 through the plain block of Slides/own_N17_Z4
+E-Conversion,Limit-1,"its printed holder is glued with epoxy to the side of the right rail bar, see Units/E-Conversion_Y1"
+E-Conversion,Limit1,"its printed holder is glued with epoxy to the side of the right rail bar, see Units/E-Conversion_Y1"
+N20,Cleat-10,welded on the belt by its supplier
+N20,Cleat-11,welded on the belt by its supplier
+N20,Cleat-12,welded on the belt by its supplier
+N20,Cleat10,welded on the belt by its supplier
+N20,Cleat11,welded on the belt by its supplier
+N20,Cleat12,welded on the belt by its supplier

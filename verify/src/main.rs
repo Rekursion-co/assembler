@@ -5,7 +5,7 @@ use std::process::ExitCode;
 use factory::judge::{Finding, Status, g};
 use factory::physics::{recipe, values::Values};
 use factory::table::Design;
-use factory::{faults, models, picture, runner, scenes};
+use factory::{faults, geometry, models, picture, runner, scenes};
 
 const HELP: &str = "\
 cargo run --release -- COMMAND
@@ -18,6 +18,7 @@ run --accept            writes evals/baseline.csv. Explain every changed line in
 run --accept-worse ID   accepts a result that got worse. Say in the pull request why
 
 models [area ...]       the engineering models, one line for each result
+shape [check ...]       collisions, screws and joints: sweep, stages, grip, jointmove, with every line they find
 faults                  plants a fault for each model and shows who notices
 scenes [name ...]       whole runs with the real control program: alone, together, oneproduct
 broken                  breaks parts of the simulated factory and shows who notices
@@ -30,6 +31,17 @@ fn main() -> ExitCode {
     let good = match what {
         "run" => options(rest).is_some_and(|o| runner::run(&d, &o)),
         "models" => show(&d, "verify/results.csv", &models::run(&d, rest), rest.is_empty()),
+        "shape" => {
+            let list: Vec<_> =
+                geometry::ALL.iter().filter(|c| rest.is_empty() || rest.iter().any(|r| r == c.id)).collect();
+            let found = list.iter().map(|c| {
+                let a = (c.run)(&d);
+                a.bad.iter().for_each(|l| println!("  {l}"));
+                println!("{}\n        {}", c.finding(&a).line(), a.seen);
+                a.bad.is_empty()
+            });
+            found.filter(|good| !good).count() == 0 && !list.is_empty()
+        }
         "scenes" => {
             let list: Vec<_> =
                 scenes::ALL.iter().filter(|s| rest.is_empty() || rest.iter().any(|r| r == s.0)).collect();

@@ -56,6 +56,14 @@ impl Index<&str> for Row {
 
 pub type Rows = Arc<Vec<Row>>;
 pub type Change = Arc<dyn Fn(&mut Vec<Row>) + Send + Sync>;
+pub type Bend = Arc<dyn Fn(&mut Value) + Send + Sync>;
+
+/// A fault that is planted in one file of the design.
+#[derive(Clone)]
+pub enum Edit {
+    Rows(Change),
+    Json(Bend),
+}
 
 /// The number in a text, 0 if there is none.
 pub fn num(text: &str) -> f64 {
@@ -101,8 +109,8 @@ struct Read {
 pub struct Design {
     pub root: PathBuf,
     read: Arc<Read>,
-    planted: Option<(String, Change)>,
-    changed: Arc<Mutex<HashMap<String, Rows>>>,
+    planted: Option<(String, Edit)>,
+    changed: Arc<Read>,
 }
 
 impl Design {
@@ -121,8 +129,8 @@ impl Design {
         }
     }
 
-    /// The same design with a fault in one table.
-    pub fn with(&self, table: &str, change: Change) -> Design {
+    /// The same design with a fault in one file.
+    pub fn with(&self, table: &str, change: Edit) -> Design {
         Design {
             root: self.root.clone(),
             read: self.read.clone(),
@@ -156,8 +164,8 @@ impl Design {
             })
         };
         match &self.planted {
-            Some((table, change)) if table == path => {
-                let mut kept = self.changed.lock().unwrap();
+            Some((table, Edit::Rows(change))) if table == path => {
+                let mut kept = self.changed.rows.lock().unwrap();
                 kept.entry(path.into())
                     .or_insert_with(|| {
                         let mut t = (*real).clone();
@@ -176,11 +184,19 @@ impl Design {
     }
 
     pub fn json(&self, path: &str) -> Arc<Value> {
-        if let Some(v) = self.read.json.lock().unwrap().get(path) {
+        let bend = match &self.planted {
+            Some((file, Edit::Json(bend))) if file == path => Some(bend),
+            _ => None,
+        };
+        let kept = if bend.is_some() { &self.changed.json } else { &self.read.json };
+        if let Some(v) = kept.lock().unwrap().get(path) {
             return v.clone();
         }
-        let v = Arc::new(serde_json::from_str(&self.text(path)).unwrap_or_else(|e| panic!("{path}: {e}")));
-        self.read.json.lock().unwrap().insert(path.into(), v);
+        let mut v = serde_json::from_str(&self.text(path)).unwrap_or_else(|e| panic!("{path}: {e}"));
+        if let Some(bend) = bend {
+            bend(&mut v);
+        }
+        kept.lock().unwrap().insert(path.into(), Arc::new(v));
         self.json(path)
     }
 
@@ -258,7 +274,7 @@ mod tests {
     #[test]
     fn a_planted_fault_leaves_the_real_table_alone() {
         let d = Design::here();
-        let bad = d.with("data/axes.csv", Arc::new(|t| t.clear()));
+        let bad = d.with("data/axes.csv", Edit::Rows(Arc::new(|t| t.clear())));
         assert!(bad.rows("data/axes.csv").is_empty());
         assert!(!d.rows("data/axes.csv").is_empty());
     }

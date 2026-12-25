@@ -3,14 +3,17 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
+use serde_json::{Value, json};
+
+use crate::geometry;
 use crate::judge::{Finding, Status, g};
 use crate::models;
-use crate::table::{Change, Design, Row, axis, re};
+use crate::table::{Bend, Change, Design, Edit, Row, axis, num, re};
 
 pub struct Fault {
     pub name: &'static str,
     pub table: &'static str,
-    pub change: Change,
+    pub change: Edit,
     pub notices: &'static str, // the result that has to fail
 }
 
@@ -58,7 +61,9 @@ fn any(_: &Row) -> bool {
 
 pub fn list() -> Vec<Fault> {
     let mut all = vec![];
-    let mut plant = |name, table, change, notices| all.push(Fault { name, table, change, notices });
+    let mut plant = |name, table, change, notices| {
+        all.push(Fault { name, table, change: Edit::Rows(change), notices });
+    };
 
     plant("all loads eight times heavier", "data/axes.csv", every(times("moved_kg", 8.0)), "motion.screw_torque");
     plant("screws turn four times faster", "data/axes.csv", every(times("motor_rpm", 4.0)), "motion.screw_dn");
@@ -592,15 +597,135 @@ impl Caught {
     }
 }
 
+/// Faults in the shape: parts, moves, screws.
+fn shapes() -> Vec<Fault> {
+    let bend = |f: fn(&mut Value)| -> Edit { Edit::Json(Arc::new(f) as Bend) };
+    let rows = Edit::Rows;
+    let fault = |name, table, change, notices| Fault { name, table, change, notices };
+    vec![
+        fault(
+            "a post stands 40 mm nearer to a jaw",
+            "data/source.json",
+            bend(|v| more_json(&mut part(v, "A-Datum-press", |p| p["name"] == "Post-1")["centre"][0], 40.0)),
+            "sweep",
+        ),
+        fault(
+            "an arm goes 40 mm too far",
+            "study/motion/A-Datum-press.json",
+            bend(|v| {
+                let jobs = v["traces"].as_object_mut().unwrap().values_mut();
+                let steps = jobs.flat_map(|t| t.as_array_mut().unwrap());
+                let moves = steps.filter_map(|s| s.get_mut("move")?.get_mut("draw"));
+                let far = |p: &&mut Value| p[1].as_f64();
+                let last = moves.min_by(|a, b| far(a).partial_cmp(&far(b)).unwrap()).expect("an arm");
+                more_json(&mut last[1], -40.0);
+            }),
+            "sweep",
+        ),
+        fault(
+            "nobody says why a drill touches the work",
+            "inputs/contacts.csv",
+            rows(keep(|r| &r["machine"] != "H-Mill-drill")),
+            "sweep",
+        ),
+        fault(
+            "a motor sits 25 mm from its place",
+            "data/stages.json",
+            bend(|v| {
+                let solids = v.as_array_mut().unwrap().iter_mut().flat_map(|r| r["_solids"].as_array_mut().unwrap());
+                let motor = solids.into_iter().find(|s| s["role"] == "motor").expect("a motor");
+                for side in ["lo", "hi"] {
+                    (0..3).for_each(|i| more_json(&mut motor[side][i], 25.0));
+                }
+            }),
+            "stages",
+        ),
+        fault(
+            "a bracket is 25 mm too long",
+            "Stages/shapes.json",
+            bend(|v| {
+                let bracket = v.as_object_mut().unwrap().values_mut().next().unwrap();
+                (3..6).for_each(|i| more_json(&mut bracket["add"][0][i], 25.0));
+            }),
+            "stages",
+        ),
+        fault(
+            "a screw two sizes too short",
+            "Machines/N07/joints.csv",
+            rows(every(|r| {
+                if let Some((m, l)) = r["screw"].split_once('x') {
+                    let shorter = format!("{m}x{}", g(num(l) - 6.0));
+                    r.set("screw", shorter);
+                }
+            })),
+            "grip",
+        ),
+        fault("threads only 2 mm deep", "Machines/N08/holes.csv", rows(every(set("depth", "2"))), "grip"),
+        fault(
+            "a slide is screwed tight",
+            "Machines/N07/joints.csv",
+            rows(every(|r| {
+                if &r["type"] == "plain slide" {
+                    r.set("type", "screw");
+                }
+            })),
+            "jointmove",
+        ),
+        fault("the list of the drives has lost its loads", "data/axes.csv", rows(every(set("items", ""))), "jointmove"),
+        fault(
+            "the glued joints are not on the list",
+            "Stages/glued.csv",
+            rows(keep(|r| &r["machine"] != "N08")),
+            "held",
+        ),
+        fault("nobody drew the screws of the brackets", "Stages/fixings.csv", rows(Arc::new(|t| t.clear())), "held"),
+        fault(
+            "a rail sits in a printed holder",
+            "Holders/holders.csv",
+            rows(first(any, set("part_number", "MGN12H"))),
+            "bolts",
+        ),
+        fault(
+            "holes for small slides three times too wide",
+            "Machines/N07/holes.csv",
+            rows(every(times("dia", 3.0))),
+            "bolts",
+        ),
+        fault(
+            "nobody chose how to hold the bought parts",
+            "Parts/choice.csv",
+            rows(every(set("how", "bolted"))),
+            "bolts",
+        ),
+    ]
+}
+
+fn more_json(v: &mut Value, by: f64) {
+    *v = json!(v.as_f64().expect("a number") + by);
+}
+
+/// The first drawn part of a machine that fits.
+fn part<'a>(v: &'a mut Value, machine: &str, fits: impl Fn(&Value) -> bool) -> &'a mut Value {
+    let parts = v[machine]["parts"].as_array_mut().expect("a machine");
+    parts.iter_mut().find(|p| fits(p)).expect("no part fits, the fault cannot be planted")
+}
+
 /// Plants every fault by itself and asks the models of that area again.
 pub fn run(d: &Design) -> Vec<Caught> {
-    let sound: BTreeMap<String, Finding> = models::run(d, &[]).into_iter().map(|f| (f.id.clone(), f)).collect();
-    let all = list();
+    let mut sound: BTreeMap<String, Finding> = models::run(d, &[]).into_iter().map(|f| (f.id.clone(), f)).collect();
+    sound.extend(geometry::ALL.map(|c| (c.id.into(), c.finding(&(c.run)(d)))));
+    let mut all = list();
+    all.extend(shapes());
     let next = std::sync::atomic::AtomicUsize::new(0);
     let one = |f: &Fault| {
         let bad = d.with(f.table, f.change.clone());
-        let area = models::area_of(f.notices);
-        let after = area(&bad).into_iter().find(|r| r.id == f.notices).expect("a result with that name");
+        let after = match geometry::find(f.notices) {
+            Some(c) => c.finding(&(c.run)(&bad)),
+            None => models::area_of(f.notices)(&bad)
+                .into_iter()
+                .find(|r| r.id == f.notices)
+                .expect("a result with that name"),
+        };
         Caught { name: f.name, notices: f.notices, before: sound[f.notices].clone(), after }
     };
     let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));

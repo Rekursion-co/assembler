@@ -1,0 +1,27 @@
+machine,bought_part,made_part,holes
+N01,Floor rail,Sole plate|Rail bar,floor rail
+N01,rail shoe,truck body,carriage of the floor rail
+N01,Mast rail,mast,mast rail
+N01,Lift carriages,guided catch,lift carriage
+N01,Jaw rail,crosshead,jaw rail
+N01,Jaw carriage,Jaw arm foot,jaw carriage
+N01,Lift worm gearbox,Gearbox pad,worm gearbox
+N01,Lift worm gearbox,Lift motor adapter,flange of the gearbox
+N01,braked servo,Lift motor adapter,motor
+N01,travel servo,truck body,
+N01,Second lift brake,Bearing cheek-1 inner,
+N05,Feed carriage,Feed slide,feed carriage
+N05,Feed rail,Feed ram,feed rail
+N05,Feed rack,Feed ram,feed rack
+N05,Feed servo,Feed motor plate,
+A-Regrip-cradle,Hook rail,Hook beam,hook rail
+A-Regrip-cradle,Hook carriage,hook-?1$,hook carriage
+H-Datum-fixture,Cup,Gripper,suction cup
+H-Form-press,Cup,Vacuum platen,suction cup
+N13,Cup,Vacuum beam,suction cup
+N14,cup,plenum,suction cup
+E-Distribution,Spring \d,Die,spring pin
+E-Storage,Yoke,Z carriage,yoke
+E-Linear,N42,back iron|pole,
+E-Linear,pole,N42,
+N17,Cup,Vacuum manifold,
