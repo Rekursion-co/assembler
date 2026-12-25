@@ -1,5 +1,7 @@
 # Getting started
 
+Reading and computing can hurt nobody. For everything with tools: you take part [at your own risk](../DISCLAIMER.md).
+
 ## With no equipment, one hour
 
 1. Read the [vision](../VISION.md).
@@ -30,7 +32,7 @@ Make the [wire guide roller](../roller/README.md) and measure how it fits a 4 mm
 
 ## With a workshop, a day or more
 
-Choose a [trial](../planning/README.md#trials). Good first ones are T15 (glued joint), T16 (welded seam) and P08 (printed parts). They need little and answer real doubts.
+Choose a [trial](../planning/README.md#trials). Good first ones are T15 (glued joint), T16 (welded seam) and P08 (printed parts). They need little and answer real doubts. Read *Before you start* first, and do not work alone.
 
 ## Where to ask
 

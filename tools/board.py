@@ -196,12 +196,16 @@ def cards():
             how=t['how'],
             passes_if=t['passes_if'],
             if_it_fails=t['if_it_fails'],
+            what_can_hurt=t['what_can_hurt'],
+            who=t['who'],
+            before_you_start=t['before_you_start'],
             src='design/Papers/trials.csv',
         )
         for t in read('design/Papers/trials.csv')
     ] + [dict(t, src='planning/trials.csv') for t in read('planning/trials.csv')]
     for t in trials:
-        body = f"## What to do\n\n{t['how']}\n\nPieces: {t['pieces']}\n\n## Passed when\n\n- [ ] {t['passes_if']}\n\n## If it fails\n\n{t['if_it_fails']}\n"
+        body = f"## Before you start\n\n- **What can hurt:** {t['what_can_hurt']}\n- **Who:** {t['who']}\n- **First:** {t['before_you_start']}\n\nThis list is not complete. You take part {link('DISCLAIMER.md', 'at your own risk')}. If you are not sure, do not do it, and tell us what is unclear.\n\n"
+        body += f"## What to do\n\n{t['how']}\n\nPieces: {t['pieces']}\n\n## Passed when\n\n- [ ] {t['passes_if']}\n\n## If it fails\n\n{t['if_it_fails']}\n"
         body += (
             f"\n## Machine\n\n{', '.join(link('design/Machines/' + m, m) for m in t['machine'].split())}\n"
             if t['machine']

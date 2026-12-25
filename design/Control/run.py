@@ -2,13 +2,14 @@
 python run.py --templates            writes site.json and cameras.csv to be filled in once: network card, serial ports, vision computers, camera devices
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
+python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
 python run.py --test                 the whole program against simulated hardware in real time, with stops, lost cables and a program that hangs
 The first start, step by step: START.md
 Threads: the EtherCAT round every 4 ms, one for each RS485 line, the program itself every 10 ms. If the program stops answering for 0.3 s, the EtherCAT thread brakes every axis by itself.
 The emergency stop does not depend on any of this: it is wired. Never yet run on real hardware."""
 
-import csv, json, pathlib, sys, threading, time, traceback, collections as C
+import csv, json, pathlib, secrets, sys, threading, time, traceback, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -41,7 +42,12 @@ def templates():
     import eyes
 
     for f, make in (
-        (H / 'site.json', lambda f: f.write_text(json.dumps(SITE, indent=1), encoding='utf-8')),
+        (
+            H / 'site.json',
+            lambda f: f.write_text(
+                json.dumps(SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}'), indent=1), encoding='utf-8'
+            ),
+        ),
         (H / 'cameras.csv', cams),
     ):
         if f.exists():
@@ -230,7 +236,7 @@ class Factory:
 
         s.line = line.Line(s.plant, pathlib.Path(journal).with_suffix('.line') if journal else None)
         s.page = screen.Screen(s.plant, s.line)
-        s.port = s.page.serve(page if page is not None else site['page'])
+        s.port = s.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
         s.over = False
         s.ticks = s.slow = 0
 
@@ -447,7 +453,8 @@ def test():
         p.read = lambda n: (_ for _ in ()).throw(OSError('adapter gone'))
         good = until(lambda q: all(q[m]['state'] in ('SAFE_OFF', 'FAULT') for m in hit), 1.5)
         took = time.monotonic() - t1
-        ok(good and took < 0.8, f'{what}: not noticed in time, {took:.2f} s')
+        ok(good and took < 0.5, f'{what}: not noticed within 0.5 s, {took:.2f} s')
+        print(f'   {what}: {len(hit)} machines stopped after {took:.2f} s', flush=True)
         w.power = (
             i != own
         )  # with the safety input gone, the emergency stop is pressed: nobody may believe the old answer
@@ -534,8 +541,15 @@ def main():
     for m in only:
         print(f'{m:26}', 'ready' if not miss[m] else '; '.join(miss[m]))
     print(f'{len(ready)} of {len(only)} machines ready')
-    if '--check' in sys.argv or not ready:
-        return 0 if len(ready) == len(only) else 1
+    import release
+
+    trial = '--validation' in sys.argv
+    left = release.unsigned(trial)
+    if left:
+        print(f'THE LINE STAYS OFF: {len(left)} signatures are missing, see python release.py')
+        print('  ', '; '.join(f'{k} {why}' for k, why in left))
+    if '--check' in sys.argv or not ready or left:
+        return 0 if len(ready) == len(only) and not left else 1
     import eyes
 
     where = {(r['machine'], r['camera']): site['vision'][r['computer']] for r in rows}
@@ -543,7 +557,14 @@ def main():
     J.parent.mkdir(parents=True, exist_ok=True)
     loop = json.loads((H / 'learned/loop.json').read_text()) if (H / 'learned/loop.json').exists() else None
     f = Factory(cfg, site, ready, lambda b: eyes.Eyes(b, eyes.http(where), cal=dict(loop=loop)), journal=J)
-    print(f'running. Page: http://this-computer:{f.port}')
+    if trial:
+        f.page.note = 'SAFETY TESTS ARE RUNNING. The line is not released. Only the person who does the tests gives orders, nobody goes inside the guard'
+        print(f.page.note)
+    print(
+        f'running. Page: http://this-computer:{f.port}'
+        if site.get('page_code')
+        else f'running. Page only on this computer: http://127.0.0.1:{f.port}. For a tablet, set page_code in site.json'
+    )
     f.run()
     return 0
 

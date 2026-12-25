@@ -99,7 +99,9 @@ Mains cable 3 x 1.5 mm2,69,any,mains cable 3 x 1.5 mm2,"metres, 10 % spare","pow
 Wire 6 mm2 for the cabinets,50,any,single wire 6 mm2,"metres, for 4 and 6 mm2, colours in Electrical/Cabinets",cabinets
 Wire 2.5 mm2 for the cabinets,200,any,single wire 2.5 mm2,"metres, colours in Electrical/Cabinets",cabinets
 Wire 1 mm2 for the cabinets,200,any,single wire 1 mm2,"metres, colours in Electrical/Cabinets",cabinets
-"Cable for home switches and the safety circuit, 4 x 0.22 mm2",1300,any,control cable 4 x 0.22 mm2,"metres in rolls of 100 m, 193 runs beside the motor cables and 28 runs of the safety circuit","cabinets to the machines, buttons and doors"
+"Cable for home switches and the safety circuit, 4 x 0.22 mm2",1300,any,control cable 4 x 0.22 mm2,"metres in rolls of 100 m, 193 runs beside the motor cables and 22 runs of the safety circuit","cabinets to the machines, buttons and doors"
+"Screened cable for contacts and supply of the door locks, 6 x 0.25 mm2",30,any,shielded signal cable 6 x 0.25 mm2,"metres, three runs WB1 to WB3",power cabinet to the doors
+"Screened cable for the solenoids of the door locks, 4 x 0.25 mm2",30,any,shielded signal cable 4 x 0.25 mm2,"metres, three runs WY1 to WY3. One core in use, the others and the screen on earth",power cabinet to the doors
 Earthed mat with wrist strap,2,any,mat 1000 x 500 mm with wrist strap,solder bench and the bench where boards are tested,benches
 Small fridge for solder paste,1,any,bar fridge 43 l,"solder paste only, no food, thermometer inside",beside the solder bench
 "Cable for home sensors without contact, 4 x 0.44 mm2",100,any,control cable 4 x 0.44 mm2,"metres in a roll of 100 m, 7 runs. The maker of the sensor asks for at least AWG 22",cabinets to the machines

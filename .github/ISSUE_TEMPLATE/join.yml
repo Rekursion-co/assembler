@@ -27,3 +27,10 @@ body:
       placeholder: I can compare the drawing with the instructions. Which revision should I use?
     validations:
       required: true
+  - type: checkboxes
+    id: risk
+    attributes:
+      label: At your own risk
+      options:
+        - label: I have read [Use, build or contribute at your own risk](https://github.com/rekursion-co/assembler/blob/main/DISCLAIMER.md) and take part on these terms.
+          required: true

@@ -184,6 +184,42 @@ FAULTS = [
         'safety.function_wiring',
     ),
     (
+        'door lock without its constant supply',
+        'Electrical/Safety/wiring.csv',
+        lambda R: [r for r in R if (r['to_device'], r['to_terminal']) != ('B2', 'R+')],
+        'safety.function_wiring',
+    ),
+    (
+        'thin cable to a door lock, two cores short',
+        'Electrical/Safety/cables.csv',
+        first(lambda r: r['cable'] == 'WB2', lambda r: r.update(take='control cable 4 x 0.22 mm2')),
+        'safety.function_wiring',
+    ),
+    (
+        'door lock without an escape release',
+        'Parts/to_order.csv',
+        first(lambda r: 'guard lock' in r['item'], lambda r: r.update(item='Door switches with guard lock')),
+        'safety.parts_bought',
+    ),
+    (
+        'gloves for the blades not bought',
+        'data/cost_lines.csv',
+        lambda R: [r for r in R if 'Cut-resistant' not in ' '.join(str(v) for v in r.values())],
+        'safety.parts_bought',
+    ),
+    (
+        'bench trial without a safety text',
+        'Papers/trials.csv',
+        first(lambda r: True, lambda r: r.update(before_you_start='')),
+        'safety.trials_safe',
+    ),
+    (
+        'process trial that does not say who may do it',
+        '../planning/trials.csv',
+        first(lambda r: r['id'] == 'P04', lambda r: r.update(who='')),
+        'safety.trials_safe',
+    ),
+    (
         'one fault of the safety circuit is dangerous',
         'Electrical/Safety/faults.csv',
         first(lambda r: True, lambda r: r.update(dangerous='1: power stays on')),
@@ -395,7 +431,7 @@ def plant(i):
     before, owner = sound()[id]
     real = lib.rows
     planted = lambda p: change(real(p)) if str(p).replace('\\', '/').endswith(path) else real(p)
-    users = [m for m in MODULES if hasattr(m, 'rows')]
+    users = [m for m in (lib, *MODULES) if hasattr(m, 'rows')]  # lib too: bill() reads there
     for m in users:
         m.rows = planted
     try:

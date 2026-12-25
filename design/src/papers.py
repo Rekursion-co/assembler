@@ -71,7 +71,7 @@ AFTER = {
     'Somebody is locked in': ('medium', 'Somebody goes in without a padlock', SAFE + ' Electrical/Safety/settings.md'),
     'Fire': (
         'medium',
-        'Unwatched at night: the smoke alarm must call a phone',
+        'Nobody is there at night when the phone rings',
         'Electrical/heaters.csv Electrical/feeds.csv Electrical/Safety/faults.csv',
     ),
     'Reaching over or through the guard': ('low', 'A panel left off after a repair', 'Frame/guard.csv'),
@@ -94,7 +94,7 @@ AFTER = {
     ),
     'Door does not open': (
         'medium',
-        'The escape release of the lock has to be ordered and tried',
+        'Nobody has tried the escape release with the supply off yet',
         'Electrical/Safety/settings.md Electrical/Safety/faults.csv',
     ),
 }
@@ -264,8 +264,8 @@ def risks():
             2,
             1,
             1,
-            'A fuse where each cable starts, two limits for each heater, smoke alarm with contact to the emergency stop, CO2 and lithium extinguisher',
-            'Unwatched at night: smoke alarm must call a phone',
+            'A fuse where each cable starts, two limits for each heater, smoke alarm with contact to the emergency stop, a second alarm that calls a phone, CO2 and lithium extinguisher, fire blanket',
+            'Nobody is there at night when the phone rings',
             'V9',
         ),
         (
@@ -378,7 +378,7 @@ def risks():
             2,
             1,
             1,
-            'Battery unit for the locks, open button inside, escape release of the lock that works without power',
+            'Battery unit for the locks, open button inside, escape release at the back of each lock that opens it from inside',
             '',
             'V7 V3',
         ),
@@ -424,8 +424,8 @@ VAL = [
     (
         'V3',
         'Doors',
-        'For each door: open button outside and inside while running; start with the door open; pull at the locked door with 1 kN; hold the lock relay K3 closed by hand and press reset',
-        'Lock opens only 17 s after both contactors are open and only while the button is held. No start. Lock holds. No start with K3 held',
+        'For each door: open button outside and inside while running; start with the door open; pull at the locked door with 1 kN; hold the lock relay K3 closed by hand and press reset; with power on, all axes standing still and nobody inside, pull each escape release with a cord that was tied to it before',
+        'Lock opens only 17 s after both contactors are open and only while the button is held. No start. Lock holds. No start with K3 held. The escape release inside stops the line at once',
     ),
     (
         'V4',
@@ -448,8 +448,8 @@ VAL = [
     (
         'V7',
         'Loss of power',
-        'Open the main switch at full speed with parts held',
-        'No part drops for 60 s, vertical axes stay, computer shuts down by itself, no start when power returns',
+        'Open the main switch at full speed with parts held. Then switch the battery unit off too, stand inside and press the escape release of each door',
+        'No part drops for 60 s, vertical axes stay, computer shuts down by itself, no start when power returns. Each door opens from inside without power and without a tool',
     ),
     ('V8', 'Instruction', 'Each person shows knife change, heater cleaning, trolley and lifting', 'Signed list'),
     (
@@ -621,12 +621,124 @@ Ask three suppliers for the first ten lines of each list. One is enough for the 
     return S
 
 
+# Before each trial: what can hurt, who may do it, what to do first. The first words of the name of the trial. Everybody may read these files, so nobody may have to guess
+MAINS = 'Licensed electrician connects the 230 V. After that somebody who has worked with drives'
+SPIN = 'The motor starts without warning, the weight falls when power goes, the housing gets hot'
+TABLE = 'Clamp the motor to the bench. Hang the weight less than 100 mm above a soft base, behind a screen, and never reach under it. Hair, sleeves and gloves away from the shaft. A switch within reach that cuts the power. Safety glasses'
+TRIAL_RISK = {
+    '42 mm closed-loop step motor with': (
+        SPIN,
+        'Somebody who has worked with drives',
+        TABLE + '. Use a bought 48 V supply in a closed housing',
+    ),
+    '42 mm closed-loop step motor 0.56': (
+        SPIN,
+        'Somebody who has worked with drives',
+        TABLE + '. Use a bought 48 V supply in a closed housing',
+    ),
+    '57 mm closed-loop step motor 2': (
+        SPIN,
+        'Somebody who has worked with drives',
+        TABLE + '. Use a bought 48 V supply in a closed housing',
+    ),
+    '57 mm closed-loop step motor with': (
+        SPIN,
+        'Somebody who has worked with drives',
+        TABLE + '. Use a bought 48 V supply in a closed housing',
+    ),
+    '100 W servo': (
+        '230 V in the drive, also minutes after switching off. ' + SPIN,
+        MAINS,
+        TABLE
+        + '. Residual current device 30 mA, motor and drive earthed. Wait five minutes after switching off and measure before you touch a terminal',
+    ),
+    '400 W servo': (
+        '230 V in the drive, also minutes after switching off. Enough force to break a hand. ' + SPIN,
+        MAINS,
+        TABLE
+        + '. Residual current device 30 mA, motor and drive earthed. Wait five minutes after switching off and measure before you touch a terminal',
+    ),
+    'Small actuator': (
+        'Fingers between rod and stop, a weight that creeps down',
+        'Anybody with a bench',
+        'Weight close above the bench. Hands away while it moves. Safety glasses',
+    ),
+    'Small mechanism': (
+        'Chips and sharp edges while making it, fingers between the jaws',
+        'Somebody who has learned to use a mill',
+        'Safety glasses, no gloves at the mill, edges broken before you handle the part. Hands away while it moves',
+    ),
+    'Lifting head': (
+        '15 kg fall when the belt is cut. The cut end of the belt whips',
+        'Two people who have worked with lifted loads',
+        'Solid blocks under the head that leave it less than 20 mm to fall. Cut the belt with a long tool from the side, behind a screen, nobody within one metre. Never reach under the head. Safety shoes and glasses',
+    ),
+    'Rail and ball screw': (
+        'Fingers between slide and end, a 20 kg weight that tips',
+        'Somebody who has worked with drives',
+        'Clamp the stage to the bench and hold the weight with a strap. Hands away while it moves. A switch within reach that cuts the power',
+    ),
+    'Load cell': (
+        'Weights that fall, a warm chamber',
+        'Anybody with a bench',
+        'Weights low and on a firm base, safety shoes. Do not use a kitchen oven that still sees food',
+    ),
+    'Distance sensor': (
+        'Laser light',
+        'Anybody with a bench',
+        'Read the class on the label. Above class 2 do not use it. Never look into the beam, take shiny things off the bench',
+    ),
+    '5 MP camera': (
+        'A running motor beside the camera',
+        'Anybody with a computer',
+        'Clamp the motor, nothing on its shaft, sleeves and hair away',
+    ),
+    'Incremental scale': ('Little: pinched fingers', 'Anybody with a bench', 'Move the slide by hand only'),
+    'Glued joint': (
+        'Epoxy can cause an allergy that stays for life. The joint breaks with a bang',
+        'Anybody, adults only',
+        'Nitrile gloves, open window or extraction, read the safety data sheet of the glue. Pull behind a screen with safety glasses, nobody in line with the pull',
+    ),
+    'Welded seam': (
+        'Light that burns eyes and skin, electric shock, fume, fire. The piece breaks with force',
+        'Trained welder',
+        'Helmet, dry leather gloves, covered skin, curtain for others, extraction, nothing that burns within ten metres, extinguisher at hand and a look back after half an hour. Never weld galvanised or painted metal. Break the pieces in a press or vice behind a screen',
+    ),
+    'Insulation of a finished': (
+        '250 V from the tester, a small shock that makes you jerk',
+        'Somebody trained to use an insulation tester',
+        'Two people. Nobody touches foil or lead while the button is pressed. Discharge the lead before you touch it. Not for people with a pacemaker. Dry hands and dry bench, except the lead that is wet on purpose',
+    ),
+    'Safety chain on': (
+        'Wrong wiring makes a safe circuit unsafe. Fingers at the lock',
+        'Somebody trained in safety circuits',
+        'Only 24 V from a bought supply. Nothing on the contacts of the contactors. A chain that passed on the table still needs all tests V1 to V5 on the line',
+    ),
+    'Bracket glued': (
+        'Epoxy can cause an allergy that stays for life. Hardened steel can splinter',
+        'Anybody, adults only',
+        'Nitrile gloves, open window or extraction, read the safety data sheet of the glue. Pull behind a screen with safety glasses, nobody in line with the pull',
+    ),
+    'Gearhead in a band': (
+        'A band under 2 kN cuts when it slips or breaks',
+        'Somebody who has worked with drives',
+        'Screen over the band while it is tightened and while it runs. Safety glasses, cut-resistant gloves only while it stands still',
+    ),
+    'Milling program': (
+        'The block can fly out of the vice, the cutter can break. The programs are held back because of finding F04',
+        'Trained machinist',
+        'Not before the machinist has read the whole program and checked the grip. Closed guard, emergency stop within reach, first above the part, then with the feed turned down to a tenth. Nobody else in the room',
+    ),
+}
+
+
 def trials():
     X = rd('data/axes.csv')
     worst = lambda m, k: min((x for x in X if x['motor'] == m and x[k]), key=lambda x: f(x[k]), default=None)
     T = []
 
     def add(what, n, how, ok, fails):
+        risk = next(v for k, v in TRIAL_RISK.items() if what.startswith(k))  # a trial without one stops the program
         T.append(
             dict(
                 no=f'T{len(T) + 1}',
@@ -635,6 +747,9 @@ def trials():
                 how=how,
                 passes_if=ok,
                 if_it_fails=fails,
+                what_can_hurt=risk[0],
+                who=risk[1],
+                before_you_start=risk[2],
                 measured='',
                 passed='',
                 name='',

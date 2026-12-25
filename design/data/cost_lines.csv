@@ -370,7 +370,9 @@ Bought parts of the machines,order,Q-20-20-10-N,"NdFeB block 20x20x10, N42, Ni-C
 "Motors, control and wiring",control,single wire 6 mm2,"metres, for 4 and 6 mm2, colours in Electrical/Cabinets",50.0,,1.0373,26,52,104,guess,,as the earth wire
 "Motors, control and wiring",control,single wire 2.5 mm2,"metres, colours in Electrical/Cabinets",200.0,,0.5835,58,117,234,guess,,
 "Motors, control and wiring",control,single wire 1 mm2,"metres, colours in Electrical/Cabinets",200.0,,0.2593,26,52,104,guess,,
-"Motors, control and wiring",control,control cable 4 x 0.22 mm2,"metres in rolls of 100 m, 193 runs beside the motor cables and 28 runs of the safety circuit",1300.0,,0.1977,218,257,308,exact,https://www.mjselectricalsupplies.com.au/4-core-security-cable-7-0.20mm-100mtr-roll,"30.50 without tax for a roll of 100 m, four cores 7/0.20"
+"Motors, control and wiring",control,control cable 4 x 0.22 mm2,"metres in rolls of 100 m, 193 runs beside the motor cables and 22 runs of the safety circuit",1300.0,,0.1977,218,257,308,exact,https://www.mjselectricalsupplies.com.au/4-core-security-cable-7-0.20mm-100mtr-roll,"30.50 without tax for a roll of 100 m, four cores 7/0.20"
+"Motors, control and wiring",control,shielded signal cable 6 x 0.25 mm2,"metres, three runs WB1 to WB3",30.0,,1.2642,25,38,57,similar,https://www.wiltronics.com.au/product/52631/4-core-shielded-cable/,4 cores with shield
+"Motors, control and wiring",control,shielded signal cable 4 x 0.25 mm2,"metres, three runs WY1 to WY3. One core in use, the others and the screen on earth",30.0,,1.2642,25,38,57,similar,https://www.wiltronics.com.au/product/52631/4-core-shielded-cable/,4 cores with shield
 "Motors, control and wiring",control,mat 1000 x 500 mm with wrist strap,solder bench and the bench where boards are tested,2.0,,32.4149,55,65,78,exact,https://www.altronics.com.au/p/t4021-anti-static-mat-100-x-50cm/,55 with tax
 "Motors, control and wiring",control,bar fridge 43 l,"solder paste only, no food, thermometer inside",1.0,,99.6045,85,100,120,exact,https://www.appliancesonline.com.au,"169 with tax, for solder paste only"
 "Motors, control and wiring",control,control cable 4 x 0.44 mm2,"metres in a roll of 100 m, 7 runs. The maker of the sensor asks for at least AWG 22",100.0,,0.3436,29,34,41,exact,https://www.schnap.com.au,"57.90 with tax for 100 m of alarm cable, four cores 14/0.20"
@@ -404,9 +406,10 @@ Contract-made parts,contract,Clear anodising,only parts that slide or touch the 
 Contract-made parts,contract,Paint and oil for the steel,"200 m2 in two coats, 60 L, done here",1.0,,641.815,417,642,963,similar,,primer 247.50 for 20 L
 Contract-made parts,contract,"Bench and Winding stations, bought parts","motors, sensors, controls of the two stations",1.0,,553.2575,359,553,830,similar,,Stations/*/purchased.csv
 "Workshop, bought",workshop-buy,"TIG welder, gas, table","about 320 m of seam, see weld_time.csv",1.0,,2074.5536,1038,2075,4150,guess,,
+"Workshop, bought",workshop-buy,Welding protection,"helmet, dry leather gloves, apron and a curtain for the others, for one welder",1.0,,272.2852,136,272,544,guess,,
 "Workshop, bought",workshop-buy,Printer for the holders,one with a closed chamber,1.0,,252.8362,215,253,304,exact,,
 "Motors, control and wiring",central,Safety controller with cable and memory card,,1.0,,668.0,568,668,802,exact,https://www.reersafety.com,
-"Motors, control and wiring",central,Door switches with guard lock,,3.0,,369.583,943,1109,1331,exact,https://uk.rs-online.com/web/p/solenoid-interlock-switches/8263981,IDEM KLTM-RFID at RS 826-3981. The 147.27 of before belonged to no type that locks
+"Motors, control and wiring",central,Door switches with guard lock,,3.0,,560.0,1092,1680,2520,similar,https://www.automationdirect.com/gate-boxes,"the same box without the escape release starts at 529. The lock of before (IDEM KLTM-RFID, 289.66 GBP) had none"
 "Motors, control and wiring",central,Emergency stop buttons,,6.0,,68.363,348,410,492,exact,https://au.rs-online.com,
 "Motors, control and wiring",central,Reset buttons and personal locks,"at each door: reset button, one open button outside and one inside, each with a closing and an opening contact, hasp for the door switch, two padlocks",3.0,,51.8638,78,156,312,guess,,
 Contract-made parts,contract,Circuit boards,"10 types, 5 or more of each",10.0,,58.3468,379,583,874,similar,https://jlcpcb.com,"boards cost 2 to 15 USD for five; the rest is parts, gold and freight"
@@ -438,19 +441,29 @@ Engineering still to do,engineering,Early delivery of one of each part for the t
 Engineering still to do,engineering,First run of the milling programs,"each kind of part once, slowly, with an indicator",15.0,h,45.3809,340,681,1362,guess,,"written and read back, see Outlines. Left: first run of each kind on the mill"
 Engineering still to do,engineering,Corners and holes no tool can reach,"machinist, by hand",15.0,h,33.7115,253,506,1012,guess,,"written, see Outlines. Left: corners no round tool reaches, filed or sawn"
 Engineering still to do,engineering,Preparation and buying before the build,the manager during the build is under People,100.0,h,58.3468,2918,5835,11670,guess,,
-"Site, freight and reserve",site,Freight and duty,percent of all bought parts and controls: most come from China and the UK,12.0,percent of parts,856.58,5140,10279,20558,guess,,
-"Site, freight and reserve",site,Spare parts,percent of all bought parts and controls,5.0,percent of parts,856.58,2142,4283,8566,guess,,
+"Site, freight and reserve",site,Freight and duty,percent of all bought parts and controls: most come from China and the UK,12.0,percent of parts,871.24,5228,10455,20910,guess,,
+"Site, freight and reserve",site,Spare parts,percent of all bought parts and controls,5.0,percent of parts,871.24,2178,4356,8712,guess,,
 "Site, freight and reserve",site,Rent for the build,"350 m2, 3 months",350.0,m2,40.5186,9218,14182,21273,similar,https://content.knightfrank.com/research/2868/documents/en/sydney-industrial-state-of-the-market-q2-2026-12930.pdf,200 to 300 per m2 and year
 "Site, freight and reserve",site,Electricity,"three mills and the lathe 15 days round the clock at 3 to 4 kW, lights, air, first runs of the line",6800.0,kWh,0.2269,772,1543,3086,guess,,
 "Site, freight and reserve",site,Skips and waste oil,"swarf is sold, not counted",1.0,,518.6384,260,519,1038,guess,,
 "Site, freight and reserve",site,"Temporary power boards, lights, barriers, small works",,1.0,,2593.192,1296,2593,5186,guess,,
-"Site, freight and reserve",site,Reserve,percent of everything above,20.0,percent of all,4764.21,47642,95284,190568,guess,,
+"Site, freight and reserve",site,Reserve,percent of everything above,20.0,percent of all,4784.09,47841,95682,191364,guess,,
 "Motors, control and wiring",central,Resistors and converters of the resistance meters,Control/instruments.csv,1.0,,90.7617,46,91,182,guess,,
 "Motors, control and wiring",central,"Insulation tester 250 V, hand held",weak insulation cannot be found with 5 V: samples by hand,1.0,,86.0162,73,86,103,exact,https://www.hvacshop.com.au/products/uni-t-ut501a-1000v-insulation-resistance-tester,145.95 with tax
 "Motors, control and wiring",central,"Signal lamp red and green with horn, 24 V",one at each door: 5 s warning before the first move,3.0,,39.99,102,120,144,exact,https://vxb.com/products/industrial-signal-column-led-alarm-tower-light-wit,a tower of a known brand costs up to 430
 "Motors, control and wiring",central,"Smoke alarm with relay contact, 24 V","over oven, printer, power cabinet and packing. The contact stops the line",4.0,,45.8995,156,184,221,exact,https://www.securitywholesalers.com.au/product/system-sensor-2012j-low-voltage-photoelectric-smoke-alarm/,77.88 with tax
 "Motors, control and wiring",central,"Fire extinguisher CO2, 2 kg",at the cabinets and at one door,2.0,,71.3128,72,143,286,guess,,
 "Motors, control and wiring",central,Fire extinguisher for lithium batteries,"at the packing end, for the cells of the product",1.0,,103.7277,52,104,208,guess,,
+"Motors, control and wiring",central,"Cut-resistant gloves, pair",two sizes,6.0,,12.966,39,78,156,guess,,for every change of a blade
+"Motors, control and wiring",central,"Nitrile gloves, box of 100","for paste, flux, glue and coolant",4.0,,14.2626,28,57,114,guess,,
+"Motors, control and wiring",central,Safety glasses,for everybody and for visitors,8.0,,7.7796,31,62,124,guess,,
+"Motors, control and wiring",central,"Hearing protection, ear muffs",until test V10 has measured the noise,4.0,,22.6904,46,91,182,guess,,
+"Motors, control and wiring",central,"Heat gloves, pair","for oven, printer and heater cleaning",2.0,,19.4489,20,39,78,guess,,
+"Motors, control and wiring",central,Fire blanket,beside the oven and at the solder bench,2.0,,19.4489,20,39,78,guess,,
+"Motors, control and wiring",central,First aid kit for a workshop with eye wash and burn dressings,one at the door with the extinguisher,1.0,,116.6936,58,117,234,guess,,
+"Motors, control and wiring",central,Adjustable props for lifted axes,one under each side of a lifted axis before anybody reaches below it,4.0,,29.1734,58,117,234,guess,,"steel screw jack or prop, 200 to 450 mm, 100 kg"
+"Motors, control and wiring",central,"Alarm that calls a phone, with its own smoke sensor and battery",for the hours when nobody is there,1.0,,142.6256,72,143,286,guess,,needs a SIM card. It has no wire to the safety circuit
+"Motors, control and wiring",central,"Warning signs, set","magnets and pacemakers, crushing, hot surface, laser, noise, no entry while the horn sounds",1.0,,77.7958,39,78,156,guess,,ISO 7010
 First fill of materials for products,fill,"First fill: solder paste SAC305 type 4, 500 g",one jar,1.0,,61.5883,31,62,124,guess,,keep in the fridge
 First fill of materials for products,fill,First fill: stencil for board SB8,"steel 0.12 mm, one and a spare",2.0,,16.2075,16,32,64,guess,,openings: Product/SB8/SB8.paste.gbr
 First fill of materials for products,fill,"First fill: bare boards SB8, 160 x 120 x 2 mm",ten boards for the trials and the first machines,10.0,,5.8347,29,58,116,guess,,"files: Product/SB8, two sides, FR-4"

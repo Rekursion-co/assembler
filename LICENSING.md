@@ -11,7 +11,7 @@ Copyright 2026 rekursion and contributors. Source location: https://github.com/r
 
 The short version is for orientation. The licence text counts.
 
-**No warranty, and not a safety case.** Nothing here has been built or tested. You are responsible for what you make from it. See [safety and security](SECURITY.md).
+**No warranty, and not a safety case.** Nothing here has been built or tested. You are responsible for what you make from it. See [at your own risk](DISCLAIMER.md) and [safety and security](SECURITY.md).
 
 ## Your contributions
 

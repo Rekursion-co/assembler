@@ -11,8 +11,8 @@ D2-F5,48 V 480 W,D2,"22 step motors, 357 W",522,2.27,2.0,C10,behind both,L3,R3
 D1-S1,230 V servo drives,D1,"3 servo motors, 299 W",374,1.62,10.5,C16,behind both,L3,R5
 D2-S1,230 V servo drives,D2,"2 servo motors, 422 W",528,2.29,7.0,C16,behind both,L3,R6
 P-L1,24 V 480 W,power,electronics of 18 rails and the battery unit,522,2.27,2.0,C10,"none, stays on in a stop",L1,R1
-P-L2,24 V 480 W,power,electronics of 21 rails,522,2.27,2.0,C10,"none, stays on in a stop",L1,R1
-P-L3,24 V 480 W,power,electronics of 20 rails,522,2.27,2.0,C10,"none, stays on in a stop",L1,R1
+P-L2,24 V 480 W,power,electronics of 20 rails,522,2.27,2.0,C10,"none, stays on in a stop",L1,R1
+P-L3,24 V 480 W,power,electronics of 21 rails,522,2.27,2.0,C10,"none, stays on in a stop",L1,R1
 P-S1,24 V 480 W,power,switched loads of 11 rails and brake boards,522,2.27,2.0,C10,behind both,L1,R4
 P-S2,24 V 480 W,power,switched loads of 11 rails and brake boards,522,2.27,2.0,C10,behind both,L1,R4
 P-S3,24 V 480 W,power,switched loads of 11 rails and brake boards,522,2.27,2.0,C10,behind both,L1,R4

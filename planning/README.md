@@ -31,7 +31,7 @@ A finding is closed when the sentence in `done_when` is true. If `check` names a
 
 ## Trials
 
-A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P09 test the work itself. Write your result into [attempts/](../attempts/README.md).
+A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P11 test the work itself. Each one begins with what can hurt, who should do it and what comes first. You take part [at your own risk](../DISCLAIMER.md). Write your result into [attempts/](../attempts/README.md).
 
 ## Machines
 

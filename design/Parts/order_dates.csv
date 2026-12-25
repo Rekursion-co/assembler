@@ -1,7 +1,7 @@
 date,what,needs
 2026-12-28,Ask for quotes with Papers/Quotes,permission to send them
 2027-01-04,"Order the trial pieces of Papers/trials.csv by air, and the lines with a long delivery time",13 suppliers for the trials; 1 with a long time: TE load cells from the maker
-2027-01-11,Order everything that waits for no trial,"690 lines, about US$93,491, and used machines and tools for about US$63,988"
+2027-01-11,Order everything that waits for no trial,"703 lines, about US$94,660, and used machines and tools for about US$63,988"
 2027-01-16,"Last day for the lines from China that wait for no trial: ordered later, they leave after the holiday",column before_the_holiday of Parts/order_plan.csv gives the day of each supplier
 2027-01-30,Factories in China stop,"30 January to 25 February taken; the guides differ, ask each maker"
 2027-02-06,Chinese New Year,public holiday 5 to 13 February 2027

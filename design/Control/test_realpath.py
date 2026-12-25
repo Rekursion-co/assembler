@@ -106,15 +106,19 @@ def line_test(bad, say):
     i = f'line{next(int(r["line"]) for r in TAB if r["machine"] == m)}'
     n = S.opened
     S.gone.add(i)
-    ok(until(lambda: x.state == 'FAULT', 1.0), 'a pulled adapter is not noticed')
+    t1 = time.monotonic()
+    ok(until(lambda: x.state == 'FAULT', 0.5), 'a pulled adapter is not noticed within 0.5 s')
+    line_s = time.monotonic() - t1
     time.sleep(0.6)
     S.gone.discard(i)
     ok(up() and S.opened > n, 'the port is not opened anew')
     S.gone.add(f'line{own}')
-    ok(until(lambda: x.state == 'SAFE_OFF', 1.0), 'without the safety input the program goes on')
+    t1 = time.monotonic()
+    ok(until(lambda: x.state == 'SAFE_OFF', 0.5), 'without the safety input the program goes on for more than 0.5 s')
+    own_s = time.monotonic() - t1
     S.gone.discard(f'line{own}')
     until(lambda: f.bus.safe_in(), 3.0)
-    say('adapters pulled and put back')
+    say(f'adapters pulled and put back: stop after {line_s:.2f} s, with the safety input after {own_s:.2f} s')
     boot[0] = 8.0
     w.power = False
     ok(until(lambda: x.state == 'SAFE_OFF', 1.0), 'emergency stop not seen')

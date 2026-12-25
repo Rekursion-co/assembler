@@ -18,5 +18,6 @@ Copy [template.md](template.md) and add pictures (at most 1 MB each), readings a
 - *Desk review*, *simulated* and *measured* are different words. Use the right one.
 - Another person's repeat gets its own folder and links to yours.
 - Do not test alone, and never test anything from the [danger list](../SECURITY.md).
+- You test [at your own risk](../DISCLAIMER.md). A result with *I stopped, it looked unsafe* is a good result.
 
 After the merge, a maintainer updates [the evidence ledger](../evals/evidence.csv).

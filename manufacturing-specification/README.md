@@ -11,7 +11,7 @@ python -I -B check.py examples/third-party
 python -I -B check.py examples/wire --json
 ```
 
-All records here are made-up exercises. In the wire example two sellers depend on the same mill, and losing it stops both. A record that passes the checker is readable. It does not prove that a part is good.
+All records here are made-up exercises. In the wire example two sellers depend on the same mill, and losing it stops both. A record that passes the checker is readable. It does not prove that a part is good. Everything here is used [at your own risk](https://github.com/rekursion-co/assembler/blob/main/DISCLAIMER.md).
 
 ## Build the workshop kit
 

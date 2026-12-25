@@ -23,6 +23,7 @@ papers,quick,python,src/papers.py,safety,"Are hazard list, circuits and buying p
 buying,quick,python,src/buying.py,cost,"Can every line be ordered by somebody who does not know the project, and in time around the Chinese New Year?","Opens no link again without --links. Whether the part fits and is in stock, only the maker or a trial can say. Most delivery times are assumed"
 stepdrive,quick,python,Control/test_drive_setup.py,control,Are both makes of the step drive set up with the objects of their own manuals?,The stand-in knows only what the manuals say. Trial T1 needs a real drive
 screen,quick,python,Control/screen.py --test,control,Does the operator page work?,
+release,quick,python,Control/release.py --test,safety,Does the line stay off as long as one signature is missing or no longer valid?,"Trusts the names that are typed in. Whoever wants to can remove the lock"
 check,standard,python,src/check.py,whole design,Do all tables agree with each other? Plants 17 faults of its own,Only the relations somebody thought of
 neighbours,standard,python,src/neighbours.py,motion,Can neighbouring machines collide or lock each other out?,
 drawings,standard,release,src/drawcheck.py,making,Do 1016 drawing sheets agree with the solids?,"Machine parts and frame only. Brackets, drive parts, holders, slides, units and feeds are in the check sheets"
@@ -64,6 +65,6 @@ product,quick,python,src/product.py --all,process,"Is the board of the first pro
 productfaults,quick,python,src/product.py --faults,process,Does the check of the board find seven planted mistakes?,Same author as the board
 line,standard,python,Control/test_line.py,control,"Does one product run through all machines in the right order, and does a bad verdict, a dropped job or a restart stop it?","The simulated person confirms every hand-over. Cameras and meters only say yes or no, and the printer runs a short list"
 safetylogic,standard,python,../evals/safetylogic.py,safety,Does the safety circuit stay safe with every single fault in a wire or contact?,Plays the lists only. Nothing is wired yet and faults inside the controller are taken from its certificate
-safetylogic_bad,standard,python,../evals/safetylogic.py --bad,safety,Does the simulation of the safety circuit notice nine wrong circuits?,Only the nine kinds of mistakes that we thought of
+safetylogic_bad,standard,python,../evals/safetylogic.py --bad,safety,Does the simulation of the safety circuit notice ten wrong circuits?,Only the ten kinds of mistakes that we thought of
 cabinets,standard,python,src/cabinets.py --check,electrical,"Are all devices, wires and numbers of the lists in the cabinet drawings?",Sizes marked as assumption are not measured on real parts
 fumes,quick,python,src/fumes.py,safety,Is there enough air at every place with fumes?,Amounts of fume are assumed. Only test V10 measures them

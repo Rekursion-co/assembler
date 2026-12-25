@@ -56,3 +56,10 @@ body:
     attributes:
       label: Next change or independent repeat
       description: Mention any task or report number, what changed, what still needs buying and how you would repeat this test.
+  - type: checkboxes
+    id: risk
+    attributes:
+      label: At your own risk
+      options:
+        - label: I have read [Use, build or contribute at your own risk](https://github.com/rekursion-co/assembler/blob/main/DISCLAIMER.md) and take part on these terms.
+          required: true

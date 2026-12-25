@@ -227,13 +227,13 @@ Evidence: [Electrical/safety.csv](../Electrical/safety.csv), [Electrical/Safety/
 
 ## Fire
 
-Left over: Unwatched at night: smoke alarm must call a phone
+Left over: Nobody is there at night when the phone rings
 
 Evidence: [Electrical/heaters.csv](../Electrical/heaters.csv), [Electrical/feeds.csv](../Electrical/feeds.csv), [Electrical/Safety/faults.csv](../Electrical/Safety/faults.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 132 | Whole line | Heaters, soldering, lithium cells of the product, short circuit | 2 1 1, c | A fuse where each cable starts, two limits for each heater, smoke alarm with contact to the emergency stop, CO2 and lithium extinguisher | medium | V9 |  |
+| 132 | Whole line | Heaters, soldering, lithium cells of the product, short circuit | 2 1 1, c | A fuse where each cable starts, two limits for each heater, smoke alarm with contact to the emergency stop, a second alarm that calls a phone, CO2 and lithium extinguisher, fire blanket | medium | V9 |  |
 
 ## Reaching over or through the guard
 
@@ -327,13 +327,13 @@ Evidence: [Papers/Fumes.md](Fumes.md), [Electrical/Cabinets/earth.csv](../Electr
 
 ## Door does not open
 
-Left over: The escape release of the lock has to be ordered and tried
+Left over: Nobody has tried the escape release with the supply off yet
 
 Evidence: [Electrical/Safety/settings.md](../Electrical/Safety/settings.md), [Electrical/Safety/faults.csv](../Electrical/Safety/faults.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 142 | Whole line | Power cut or broken lock while somebody is inside, or smoke | 2 1 1, c | Battery unit for the locks, open button inside, escape release of the lock that works without power | medium | V7 V3 |  |
+| 142 | Whole line | Power cut or broken lock while somebody is inside, or smoke | 2 1 1, c | Battery unit for the locks, open button inside, escape release at the back of each lock that opens it from inside | medium | V7 V3 |  |
 
 ## Unexpected start
 

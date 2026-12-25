@@ -93,8 +93,25 @@ def parts():
         'fume extraction': 'extraction',
         'earthed mat': 'wrist strap',
         'fridge for paste': 'fridge',
+        'cut-resistant gloves': 'cut-resistant gloves',
+        'nitrile gloves': 'nitrile gloves',
+        'safety glasses': 'safety glasses',
+        'hearing protection': 'hearing protection',
+        'heat gloves': 'heat gloves',
+        'fire blanket': 'fire blanket',
+        'first aid kit': 'first aid kit',
+        'props for lifted axes': 'props for lifted axes',
+        'alarm that calls a phone': 'calls a phone',
+        'warning signs': 'warning signs',
+        'welding protection': 'welding protection',
+        'personal locks': 'personal locks',
     }
     gone = [k for k, word in need.items() if not any(word in line for line in b)]
+    locks = [r['item'] + r['specification'] for r in rows('Parts/to_order.csv') if 'guard lock' in r['item']]
+    if not locks or not all('escape release inside' in x and 'opens it from inside' in x for x in locks):
+        gone.append(
+            'escape release of the door locks'
+        )  # from the order line, because a note may speak of a lock without one
     return judge(
         'safety.parts_bought',
         AREA,
@@ -104,14 +121,35 @@ def parts():
         0,
         'lower',
         ', '.join(gone),
-        'search of data/cost_lines.csv',
+        'search of data/cost_lines.csv and Parts/to_order.csv',
+    )
+
+
+def trials():
+    """Strangers are asked to do these tests. Does each one say what can hurt, who should do it and what comes first?"""
+    T = [(r['no'], r) for r in rows('Papers/trials.csv')] + [(r['id'], r) for r in rows('../planning/trials.csv')]
+    need = ('what_can_hurt', 'who', 'before_you_start')
+    bare = [n for n, r in T if not all(r.get(k, '').strip() for k in need)]
+    return judge(
+        'safety.trials_safe',
+        AREA,
+        'Trials that do not say what can hurt, who should do it and what to do first',
+        len(bare),
+        'trials',
+        0,
+        'lower',
+        ' '.join(bare[:8]),
+        'our own rule',
+        f'{len(T)} trials. That a text is there does not mean that it is complete.',
     )
 
 
 def wiring():
     """Do wiring, logic and the promises of safety.csv fit together? The faults themselves are played by evals/safetylogic.py, its table is read here."""
     try:
-        W, L, K, F = (rows(f'Electrical/Safety/{n}.csv') for n in ('wiring', 'logic', 'contacts', 'faults'))
+        W, L, K, F, G = (
+            rows(f'Electrical/Safety/{n}.csv') for n in ('wiring', 'logic', 'contacts', 'faults', 'cables')
+        )
     except FileNotFoundError:
         return missing(
             'safety.function_wiring',
@@ -139,8 +177,9 @@ def wiring():
                 ('B', '12'),
                 ('B', '21'),
                 ('B', '22'),
-                ('B', 'A1'),
-                ('B', 'A2'),
+                ('B', 'R+'),
+                ('B', 'S+'),
+                ('B', '0V'),
                 ('R', '13'),
                 ('R', '14'),
             )
@@ -151,6 +190,17 @@ def wiring():
         for d in {e[0] for e in ends}
         if re.fullmatch(r'S\d+', d) and int(d[1:]) > stops or re.fullmatch(r'B\d+', d) and int(d[1:]) > doors
     ]
+    # every field cable is on the list, is bought and has enough cores
+    ordered = {r['item'] for r in rows('Parts/to_order.csv')}
+    field = {r['cable']: r for r in G}
+    for c in sorted({w['cable'] for w in W} - {'cabinet'}):
+        used = sum(w['cable'] == c for w in W)
+        take = field.get(c, {}).get('take', '')
+        cores = num((re.search(r'(\d+) x', take) or [0, 0])[1])
+        if used > cores:
+            bad.append(f'cable {c} needs {used} cores and has {cores:g}')
+        if take not in ordered:
+            bad.append(f'cable {c}: {take or "nothing"} is not on the buying list')
     known = {r['name'] for r in L} | {str(n) for n in range(1, 25)}
     done = set()
     for r in L:
@@ -252,6 +302,7 @@ def run():
         functions(),
         lock(),
         parts(),
+        trials(),
         wiring(),
         *fumes(),
         missing(

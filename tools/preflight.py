@@ -153,6 +153,9 @@ def planning():
     bad += [
         f"escapes.csv: unknown finding {r['finding']}" for r in read('evals/escapes.csv') if r['finding'] not in finding
     ]
+    danger = {r['id'] for r in read('planning/findings.csv') if r['severity'] == 'danger' and r['state'] != 'fixed'}
+    listed = set(re.findall(r'^\| (F\d+) ', (ROOT / 'SECURITY.md').read_text(encoding='utf-8'), re.M))
+    bad += [f'SECURITY.md: the table of open dangers is wrong about {x}' for x in sorted(danger ^ listed)]
     for r in read('evals/evidence.csv'):
         if r['machine'] not in machines:
             bad.append(f"evidence.csv: unknown machine {r['machine']}")

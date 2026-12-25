@@ -11,6 +11,7 @@ design/**/*.FCStd
 design/Control/learned/
 design/Control/records/
 design/Control/site.json
+design/Control/release.csv
 design/Control/cameras.csv
 design/Control/registers.json
 design/Control/bench_*.json

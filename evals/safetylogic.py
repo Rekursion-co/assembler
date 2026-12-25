@@ -26,6 +26,7 @@ rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')
 RELAY_S = 0.05  # pull in and drop out
 CONTACTOR_S = 0.05
 GONE_S = 2.0
+SCREENED = 'WY'  # cables of one core with an earthed screen: a hurt core touches zero before it can touch 24 V
 JOBS = 3
 PLUS = {'X24S', 'X24L', 'X24C'}
 TEST = {'13', '14', '15', '16'}
@@ -76,6 +77,7 @@ class Plant:
         s.out = dict.fromkeys(OUT, False)
         s.log = []
         s.kick = set()
+        s.slack = frozenset()  # locks whose contacts are open: no supply for the receiver, or current in the solenoid
 
     def twin(s, fault):
         nets = s.base, s.bad
@@ -90,7 +92,7 @@ class Plant:
     def closed(s):
         c = []
         for d, a, b, rest, by in s.contacts:
-            on = s.pulled[by] or s.hand.get(by, False)
+            on = s.pulled[by] or s.hand.get(by, False) or by in s.slack
             if s.fault_on and s.fault[0] == 'stuck' and s.fault[1][0] == by:
                 on = s.fault[1][1]
             shut = rest != on
@@ -212,6 +214,11 @@ class Plant:
                         del s.due[k]
                         s.pulled[k] = s.coil[k]
                         old = None
+                earth = lambda b: '0' in n.get((b, '0V'), ())
+                slack = frozenset(b for b in LOCKS if not (s.has(n, (b, 'R+')) and earth(b)) or s.has(n, (b, 'S+')))
+                if slack != s.slack:
+                    s.slack = slack
+                    old = None
                 if old == (s.out, dict(s.v)):
                     break
             else:
@@ -221,7 +228,7 @@ class Plant:
             )
             power = real('K1') and real('K2')
             n = s.nets()
-            locks = tuple(s.has(n, (b, 'A1')) and '0' in n.get((b, 'A2'), ()) for b in LOCKS)
+            locks = tuple(s.has(n, (b, 'S+')) and '0' in n.get((b, '0V'), ()) for b in LOCKS)
             if not s.log or s.log[-1][1:] != (power, locks, s.v['RUN']):
                 s.log.append((s.t, power, locks, s.v['RUN']))
             later = [k for k in s.kick if k > s.t + 1e-6]
@@ -361,7 +368,8 @@ def faults(circuit, cables):
     F += [('broken', i) for i in range(len(wires))]
     for i, w in enumerate(wires):  # a core that touches 24 V
         if w[0] not in PLUS | {'X0'} and w[2] != 'X0' and cables[i] != 'cabinet':
-            F.append(('short', [((w[0], w[1]), ('X24S', '+'))]))
+            core = (w[2], w[3]) if w[0] == 'XS' else (w[0], w[1])
+            F.append(('short', [(core, ('X0', '0') if cables[i].startswith(SCREENED) else ('X24S', '+'))]))
     for c in sorted(set(cables) - {'cabinet'}):
         ends = [w[2:4] if w[0] == 'XS' else w[0:2] for w, k in zip(wires, cables) if k == c]
         F += [('short', [(a, b)]) for a, b in itertools.combinations(ends, 2)]
@@ -381,7 +389,9 @@ def say(f, circuit, cables):
         return f'output on terminal {w} stays at 24 V'
     if k == 'short':
         a, b = w[0]
-        return f'{a[0]}:{a[1]} touches {b[0]}:{b[1]}' + (' (24 V)' if b[0] == 'X24S' else '')
+        return f'{a[0]}:{a[1]} touches {b[0]}:{b[1]}' + (
+            ' (24 V)' if b[0] == 'X24S' else ' (its earthed screen)' if b[0] == 'X0' else ''
+        )
     return 'no fault'
 
 
@@ -438,7 +448,8 @@ def wrong():
         for a, b, c, d, u in L
     ]
     keep = lambda w: [c for x, c in zip(W, cab) if x in w]
-    direct = [w for w in W if w[:2] != ('K1', '72')] + [('X24L', '+', 'K3', '21')]
+    feed = [w for w in W if w[:2] == ('K1', '22') and w[2] == 'XS']  # the way of the locks over the contact of K1
+    direct = [w for w in W if w not in feed] + [('X24L', '+', *w[2:]) for w in feed]
     return {
         'door locks fed without the contact of K1, and lock relay without its delay': (
             (direct, K, change('STILL', value='0.1'), s),
@@ -458,6 +469,7 @@ def wrong():
         'start without reset': ((W, K, change('RUN', inputs='D1 D2 D3 ES'), s), cab),
         'reset only at one door': ((W, K, change('P2', inputs='D2 BUTTON2'), s), cab),
         'power goes ten seconds late': ((W, K, change('POWER', value='10'), s), cab),
+        'solenoid of a lock in a cable without a screen': ((W, K, L, s), [c.replace('WY', 'WZ') for c in cab]),
     }
 
 

@@ -37,7 +37,7 @@ electrical.cable_room,electrical,Moving groups without a free place for the loop
 electrical.bus_scan,electrical,Time to read all modules of the fullest sensor line once,270.4583,ms,500,lower,PASS,"line 1, 24 modules","Modbus RTU at 115,200 baud",Fast stops must not rely on this line. The 5 ms answer time is an assumption.
 electrical.main_current,electrical,"Current of all supplies at full power, per phase",13.6736,A,50,lower,PASS,9.4 kW,"I = P/(3·230 V), balanced phases, 50 A filter",
 electrical.short_circuit,electrical,Short-circuit current and breaker selectivity,,,,,NO DATA,,"AS/NZS 3000, needs the feed of the building",No building chosen. A licensed electrician must supply the figure.
-electrical.cabinet_layout,electrical,"Faults in the lists of the cabinets: places, wires with two ends, fuse numbers, heat",0,faults,0,lower,PASS,,"IEC 60204-1 11.2 and 17.2, 3.1 W per m3/h and K","574 devices, 2012 wires. Sizes marked as assumption in cabinets.py have to be measured on the real parts."
+electrical.cabinet_layout,electrical,"Faults in the lists of the cabinets: places, wires with two ends, fuse numbers, heat",0,faults,0,lower,PASS,,"IEC 60204-1 11.2 and 17.2, 3.1 W per m3/h and K","581 devices, 2014 wires. Sizes marked as assumption in cabinets.py have to be measured on the real parts."
 electrical.stop_feed,electrical,"Brakes, magnets and solenoids that a stop does not switch off, or whose fuse is too small",0,loads,0,lower,PASS,,cores.csv against feeds.csv,71 loads looked at
 electrical.home_switch_speed,electrical,Fast turning axes with a home switch that wears out or does not fit the drive,0,axes,0,lower,PASS,,"Omron SS data sheet, 60 operations a minute; CL57E manual 2.2.3",5 axes turn faster than 60 a minute
 electrical.emc,electrical,Disturbance of sensors and cameras by 200 step motors,,,,,NO DATA,,IEC 61000-6-2/-4,Needs a measurement with motors running (trial T1).
@@ -45,8 +45,9 @@ safety.hazard_measures,safety,"Hazards without measure, remaining risk, proof or
 safety.hazard_signed,safety,Hazards nobody has checked and signed,143,hazards,0,lower,FAIL,,"ISO 12100, competent person",Fails on purpose until a person has signed.
 safety.function_level,safety,Rate of dangerous failures of a safety function over what its level allows,0.16,,1.0,lower,PASS,Emergency stop,"ISO 13849-1, PL c and PL d",Calculated from published figures. Not certified.
 safety.door_lock_time,safety,Time the door stays locked over the longest stop,24.0793,x,1.5,higher,PASS,"N06/Y2, 0.706 s",ISO 14119,
-safety.parts_bought,safety,Safety equipment the papers rely on but nobody buys,0,kinds,0,lower,PASS,,search of data/cost_lines.csv,
-safety.function_wiring,safety,Faults in wiring and logic of the safety circuit,0,faults,0,lower,PASS,,"ISO 13849-2, every single fault played by evals/safetylogic.py","180 wires, 20 blocks, 562 single faults. A licensed electrician and a competent person still have to sign, tests V1 to V5."
+safety.parts_bought,safety,Safety equipment the papers rely on but nobody buys,0,kinds,0,lower,PASS,,search of data/cost_lines.csv and Parts/to_order.csv,
+safety.trials_safe,safety,"Trials that do not say what can hurt, who should do it and what to do first",0,trials,0,lower,PASS,,our own rule,32 trials. That a text is there does not mean that it is complete.
+safety.function_wiring,safety,Faults in wiring and logic of the safety circuit,0,faults,0,lower,PASS,,"ISO 13849-2, every single fault played by evals/safetylogic.py","190 wires, 20 blocks, 599 single faults. A licensed electrician and a competent person still have to sign, tests V1 to V5."
 safety.fumes,safety,"Fume in the breath over its exposure limit, worst place",0.8158,,1.0,lower,PASS,"Solder bench, rosin fume counted wholly as formaldehyde","near and far field, limits of Safe Work Australia, November 2026",Calculated with assumed amounts. Test V10 has to measure it.
 safety.fume_air,safety,"Air that all fume hoods need over what the extractor gives, places without enough air count double",0.7469,,1.0,lower,PASS,extractor,"Q = 0.75 v (10 x² + A) for a hood with flange, Q = v A for a box",475 m3/h
 safety.noise,safety,Noise at the operator place,,,,,NO DATA,,"ISO 11202, limit 85 dB(A)",Only a measurement can answer this.
@@ -101,6 +102,6 @@ vision.lens_ordered,vision,Is every chosen lens on the buying list?,0,lenses mis
 vision.targets,vision,How many camera checks do not see their target?,0,checks,0,lower,PASS,,Control/sight.csv against Control/vision.csv,
 vision.sharp,vision,How far outside the sharp range does a target come?,-0.03,mm,0.06,lower,PASS,H-Datum-fixture Fiducial camera-1 fiducial,depth of field for a blur of three pixels. One camera at one distance only,
 vision.fine,vision,How many pixels wide is the smallest limit of a measuring camera?,0.73,pixels,0.5,higher,PASS,C-Passive-scanner Camera board mark,"edges are found to 0.1 pixel, five times safety",
-cost.parts_total,cost,"Price of all parts of one line, middle estimate with reserve",155511.0,USD,162075,lower,PASS,,data/cost_parts_only.csv,About a third of the money rests on guesses. The high estimate is far above the limit.
+cost.parts_total,cost,"Price of all parts of one line, middle estimate with reserve",157572.0,USD,162075,lower,PASS,,data/cost_parts_only.csv,About a third of the money rests on guesses. The high estimate is far above the limit.
 cost.cables_counted,cost,Signal cables that are drawn but not on the buying list,0,cables,0,lower,PASS,"504 drawn, 505 runs bought",count of wires*.csv against terminals_to_buy.csv,
 cost.unpriced,cost,Lines of the price list without a price,0,lines,0,lower,PASS,,data/cost_lines.csv,

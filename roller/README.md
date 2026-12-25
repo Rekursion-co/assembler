@@ -15,4 +15,4 @@ Plan for 20–45 minutes as a rough estimate. You need an FDM printer, known fil
 3. If you can measure the specimen, report both outside diameters at right angles, height, pin size, instrument and uncertainty. Compare with a bought roller only if one is available. Record actual time, rejects and scrap. Mark any estimates for five separately.
 4. [Report the attempt](https://github.com/rekursion-co/assembler/issues/new?template=attempt.yml), including anything that stopped you. An independent repeat should start with the same file on a different printer.
 
-Use only as a detached evaluation specimen. Do not install, run under load, add wire, apply power or use it as a replacement part. Pin fit alone cannot establish suitability for a working machine. Read [safety and security](../SECURITY.md).
+Use only as a detached evaluation specimen. Do not install, run under load, add wire, apply power or use it as a replacement part. Pin fit alone cannot establish suitability for a working machine. You make and test it [at your own risk](../DISCLAIMER.md).

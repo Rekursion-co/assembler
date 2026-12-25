@@ -12,6 +12,8 @@ Assembler puts 87 machines on one line, six by three metres. It is meant to make
 
 > [!IMPORTANT]
 > **Nothing here has been built yet.** The film is a simulation of our plan. Assembler exists as drawings, programs and calculations. Our own reviews found faults, and they are all on the [board](planning/README.md). Do not order parts, make parts or wire anything from these files.
+>
+> **Use it, build from it or contribute [at your own risk](DISCLAIMER.md).** No engineer, electrician or safety professional has approved it.
 
 ## Turn it with your mouse
 
@@ -30985,9 +30987,9 @@ endsolid assembler
 
 | | Today |
 |---|---|
-| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[90 findings](planning/findings.csv) from reviews: 1 open, 28 solved on paper and waiting for a test, 61 solved. 7 that are not solved could hurt somebody<!-- /findings --> |
+| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[96 findings](planning/findings.csv) from reviews: 0 open, 27 solved on paper and waiting for a test, 69 solved. 6 that are not solved could hurt somebody<!-- /findings --> |
 | Evidence | Every machine is at level [E1, simulated](evals/README.md#evidence). No part of the line has been tested on a bench |
-| Price of the parts | <!-- price -->US$155,511 as a middle estimate with 20 % reserve, limit US$162,075. 33% of all money rests on guesses<!-- /price --> |
+| Price of the parts | <!-- price -->US$157,572 as a middle estimate with 20 % reserve, limit US$162,075. 34% of all money rests on guesses<!-- /price --> |
 | Time to build one | <!-- days -->26.9 days in the middle and 28.7 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->, once all parts are on the floor. Seven people, and a workshop that runs round the clock |
 | Makes itself? | [Not yet](docs/self-build.md). By size alone, about <!-- fit -->40 %<!-- /fit --> of the made parts would fit into its own machines |
 

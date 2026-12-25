@@ -14,5 +14,6 @@ Commands, numbers or a picture. Name what you assumed.
 - [ ] New check or model: I planted the fault and saw it fail
 - [ ] Safety, mains voltage or lifting: a second reviewer is asked
 - [ ] I may share everything in here, and it holds no personal data
+- [ ] I take part [at my own risk](https://github.com/rekursion-co/assembler/blob/main/DISCLAIMER.md)
 
 A merge says that the files agree. Only an [attempt report](../attempts/README.md) can say that something works.

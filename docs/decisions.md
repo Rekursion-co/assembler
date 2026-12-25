@@ -4,6 +4,9 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-25 | After an emergency stop a person looks at each axis and confirms its place before anything moves. The machine does not start again by itself | A stop that a person caused must never end by itself (ISO 13850, ISO 14118), and an axis may have been pushed while the power was off. Tested on 52 machines | Encoders that keep their place without power, and a proof that each axis may search its mark from everywhere |
+| 2026-12-25 | The door locks are the gate box with an escape release inside. The current for the solenoid runs alone in a screened cable | A person who is locked in must get out without key, tool or power. The lock has one common zero, so it can only be switched on one side | Test V3 or V7 fails, or the maker says that the release needs power |
+| 2026-12-25 | The control program does not run real machines until 20 signatures are entered | A warning in a text stops nobody. The lock is a reminder and not a protection: whoever wants to can remove it | All danger findings are closed |
 | 2026-12-24 | The motor plate is also the bearing cap, and the pulley of a bought unit gets its own short shaft | Fewer parts, and every screw can be reached. The old parts could not be bolted together | Findings F01, F75 |
 | 2026-12-24 | Small gearheads with a 42 mm motor, never faster than 1,900 rpm | They fit the motor. The maker allows 2,000 rpm | Finding F47, model motion.gearhead_speed |
 | 2026-12-24 | Metal comes sawn to size, 6 mm thicker where the block needs it | The milling programs start from that block. The saw of the line itself is not ready yet | Finding F09 |

@@ -2,7 +2,7 @@
 
 From an empty computer to the first job. Nobody has done this on real hardware yet. If a step is wrong or missing, open an issue with the form *Report a problem*.
 
-**Before you begin:** the safety circuit is wired, tested without power on the motors, and signed by an electrician. The program is not a safety device. See [SECURITY.md](../../SECURITY.md) and the open findings with severity *danger*.
+**Before you begin:** the safety circuit is wired, tested without power on the motors, and signed by an electrician. The program is not a safety device. See [SECURITY.md](../../SECURITY.md) and the open findings with severity *danger*. You do this [at your own risk](../../DISCLAIMER.md).
 
 ## 1. Try it without hardware
 
@@ -12,7 +12,7 @@ python run.py --test
 python test_realpath.py
 ```
 
-Both must end with `wrong 0`.
+Both must end with `wrong 0`, and say that the machines stop in less than 0.5 s when a bus adapter is pulled.
 
 ## 2. The control computer
 
@@ -22,6 +22,7 @@ Both must end with `wrong 0`.
 | Packages | `python -m pip install pysoem==1.1.12 pyserial==3.5` and the ones from `requirements.txt` |
 | Right to use the network card | Run as root, or `sudo setcap cap_net_raw,cap_net_admin=ep $(readlink -f $(which python))` |
 | Settings | `python run.py --templates`, then fill in `site.json` and `cameras.csv` |
+| Code for the page | `site.json` holds a random `page_code`. The page asks for it before it takes an order. *Stop* works without it. If you empty it, the page answers only on this computer |
 | Start by itself | Copy `factory.service` to `/etc/systemd/system/`, set the folder and the user in it, `systemctl enable factory` |
 
 A program that starts by itself does not move anything. Every machine waits for *Reset* and *Start* from a person.
@@ -83,7 +84,16 @@ A place that is taught again deletes the offset of the camera on that machine, b
 
 ## 7. The line
 
+**The line is locked until people have signed.** `python release.py` shows which of the 20 signatures are missing, and `python release.py --write` makes the form `release.csv` for them. There are two steps:
+
+1. The hazard list, the settings of the safety controller, the eight tests of the electrician, the guard (V6) and the instruction of the people (V8). Then `python run.py --validation` runs, only for the person who does the safety tests.
+2. The other eight tests of V1 to V10. Then `python run.py` runs.
+
+A change of the hazard list or of the settings makes their signatures invalid, because the form keeps the checksum of what was signed.
+
 ```sh
+python release.py                # which signatures are missing
+python run.py --validation       # only for the safety tests, after step 1
 python run.py --check            # what is still missing, machine by machine
 python run.py N04                # one machine on the finished line
 python run.py                    # all that are ready

@@ -82,3 +82,9 @@ F86,"milling, the step that writes the programs","The program was compared with 
 F87,milling,The reader looked at the widest circle of a bore and not at what stays inside it,"check milling: a core, a bore that starts under metal, and a planted core"
 F88,buying,"The list of drives was corrected in one table, the other table kept the old name",model cost.unpriced
 F89,threadwall,It measured the brackets and the made parts and left out the parts of the machines,"check threadwall: all threads of the machine parts too, and the list of holes refuses one that begins in the air"
+F91,safety.parts_bought,It looked for the words door switch. The type of the lock was never compared with what the hazard list promises,model safety.parts_bought asks for the escape release by name
+F92,safetylogic safety.function_wiring,The simulation played the wiring list with a lock that we had invented. Nobody had compared its terminals with the manual,"model safety.function_wiring asks for the real terminals and for enough cores in each cable, and the simulation knows the receiver of the lock"
+F93,safety.parts_bought,"It only knew ten kinds of equipment, and nobody added the ones that the hazard list names","model safety.parts_bought with 23 kinds, and a planted fault that takes the gloves off the list"
+F94,safety.hazard_measures,It reads the hazards of the finished line. The trials before that were in no model,model safety.trials_safe
+F95,screen,"It tried the orders of a person who may give them, never those of a stranger","check screen, 21 cases"
+F96,papers,It proves that the papers are complete and not that somebody has signed them,check release

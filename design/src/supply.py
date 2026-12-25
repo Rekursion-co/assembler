@@ -40,15 +40,16 @@ HEATERS = (  # machine, heater, W, V, temperature it needs, temperature where bo
     ('H-Polymer', 'heater', 50.0, 24, 260, 290),
 )
 CENTRAL = (  # 24 V inside the power cabinet: feed, what hangs on it, A. Behind the battery unit, so that a door can be opened in a power cut
-    ('Battery unit', 'the four feeds below and 1 A to charge', 5.6),
+    ('Battery unit', 'the four feeds below and 1 A to charge', 5.75),
     ('Safety circuit', 'safety controller, its contactors and relays, one door lock of 12 W and the horns', 1.6),
-    ('Door locks and lamps', 'three lamp towers, smoke alarms, input module', 1.0),
+    ('Door locks and lamps', 'three lamp towers, smoke alarms, input module, receivers in the three door locks', 1.15),
     ('Computers and network', 'two computers, network switch, RS485 ports, input module', 1.9),
     ('Cabinet fans', 'six fans', 1.5),
 )
 FRAME_BAR = 23  # earth wires on one bar of 24 screws, beside the main bond
 WAYS = 12  # fuses in one block
-SAFE_M = 28 * 8  # field cables of the safety circuit, see Electrical/Safety/wiring.csv: 8 m each on average, assumption
+SAFE_M = 22 * 8  # field cables of the safety circuit, see Electrical/Safety/cables.csv: 8 m each on average, assumption
+LOCK_M = 3 * 10  # of each of the two screened cables to the door locks, with spare
 COIL_A, LIMIT_CONTACT_A = (
     0.5,
     3.0,
@@ -473,8 +474,24 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             math.ceil((sum(float(m['reach_m']) for m in steps if m['axis'] not in FAST) + SAFE_M) * SPARE / 100) * 100,
             'any',
             'control cable 4 x 0.22 mm2',
-            f'metres in rolls of 100 m, {sum(m['axis'] not in FAST for m in steps)} runs beside the motor cables and 28 runs of the safety circuit',
+            f'metres in rolls of 100 m, {sum(m['axis'] not in FAST for m in steps)} runs beside the motor cables and 22 runs of the safety circuit',
             'cabinets to the machines, buttons and doors',
+        ),
+        (
+            'Screened cable for contacts and supply of the door locks, 6 x 0.25 mm2',
+            LOCK_M,
+            'any',
+            'shielded signal cable 6 x 0.25 mm2',
+            'metres, three runs WB1 to WB3',
+            'power cabinet to the doors',
+        ),
+        (
+            'Screened cable for the solenoids of the door locks, 4 x 0.25 mm2',
+            LOCK_M,
+            'any',
+            'shielded signal cable 4 x 0.25 mm2',
+            'metres, three runs WY1 to WY3. One core in use, the others and the screen on earth',
+            'power cabinet to the doors',
         ),
         (
             'Earthed mat with wrist strap',

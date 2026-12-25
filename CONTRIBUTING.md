@@ -2,6 +2,8 @@
 
 Thank you for looking. You can help without tools, without GitHub knowledge and without asking first.
 
+**You take part [at your own risk](DISCLAIMER.md).** You are a volunteer, you choose what you do, and nobody here has tested or approved it.
+
 ## Pick something
 
 | Label on the board | You need |
@@ -61,6 +63,7 @@ A failing model does not always stop you. Known faults are listed in [evals/base
 
 ## Rules that protect people
 
+- Read *Before you start* in the trial. If something is missing there, stop and tell us.
 - Do not run milling programs from this repository. [Finding F04](planning/findings.csv) explains why.
 - Do not connect anything to mains voltage unless you are licensed for it where you live.
 - Test one part on a bench with a guard and a stop button. Never test alone.

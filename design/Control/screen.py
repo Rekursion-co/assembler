@@ -1,9 +1,10 @@
 """The operator's page: a web page on the control computer for any tablet in the workshop. Shows every machine with its state, step, fault and last verdicts; buttons reset, start, stop, "I have turned it", and the job list.
 After a stop in the middle of a job: go on, or drop the job. Hand mode moves one axis by 0.1, 1 or 10 mm for each press, or goes one step back along the way it came. An axis whose place is not certain is named until a person has looked at it.
+Everybody may look and press Stop. Every other order needs the code from site.json. Without a code the page answers only on the control computer itself.
 It is not a safety device: the emergency stop is wired. Orders go through a queue and are done by the control program in its own round. python screen.py --test runs a machine through the page.
 """
 
-import http.server, json, pathlib, queue, sys, threading, time, urllib.request
+import hmac, http.server, ipaddress, json, pathlib, queue, socket, sys, threading, time, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import runtime as R
@@ -16,12 +17,13 @@ body{font:16px system-ui;margin:0;background:#f4f4f2;color:#1c1c1c}header{positi
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;padding:12px}article{background:#fff;border:1px solid #c9c9c4;border-left:8px solid #8a8a8a;border-radius:6px;padding:10px 12px}article h2{font-size:17px;margin:0 0 2px}
 .RUN{border-left-color:#1769aa}.READY{border-left-color:#2e7d32}.FAULT,.NEED_PERSON{border-left-color:#b71c1c;background:#fff4f3}.why{color:#8e1414;font-weight:600;margin:6px 0}.hand{background:#fff3cd;padding:6px;margin:6px 0;border-radius:4px}small{color:#555}
 button,select{font:inherit;min-height:42px;padding:0 14px;margin:6px 6px 0 0;border:1px solid #777;border-radius:5px;background:#fafafa}details{margin-top:8px}details div{margin:4px 0}details button{min-height:34px;padding:0 9px}button.stop{background:#b71c1c;color:#fff;border-color:#b71c1c}#lost{display:none;background:#b71c1c;color:#fff;padding:10px 14px;font-weight:600}</style>
-<div id=lost>No connection to the control computer. What you see is old.</div><header><b id=sum></b><label><input type=checkbox id=only> only those that need somebody</label><span id=last></span></header><section id=line style="background:#fff;margin:12px;padding:8px 12px"></section><main id=m></main><script>
+<div id=lost>No connection to the control computer. What you see is old.</div><header><b id=sum></b><label><input type=checkbox id=only> only those that need somebody</label><label>Code <input id=code type=password autocomplete=off style="font:inherit;width:7em;min-height:34px"></label><span id=last></span></header><div id=note style="display:none;background:#ffe08a;padding:10px 14px;font-weight:600"></div><section id=line style="background:#fff;margin:12px;padding:8px 12px"></section><main id=m></main><script>
 const HAND=(n,v)=>{const b=(a,x,t)=>`<button data-a=${a} data-m="${E(n)}" data-j='${E(JSON.stringify(x))}'>${t}</button>`;return (v.hold?`<div class=hand>${E(v.hold)}. Look at the part and the machine. ${b('go on',null,'Go on')}${b('drop',null,'Drop this job')}</div>`:'')+v.check.map(c=>`<div class=hand>${E(c.axis)}: ${E(c.why)}. Does it stand at ${c.at} ${E(c.unit)}? ${b('seen',c.axis,'Yes')}${b('home',c.axis,'It stands on its home mark')}</div>`).join('')+(v.byhand?`<div class=hand><b>Hand mode</b> ${v.holds?b('let go',null,'Let go of the piece'):''}${v.way?b('back',null,'One step back')+b('here',null,'The tool stands right here: keep this place'):''}${b('auto',null,'End hand mode')}${v.axes.map(a=>`<details data-k="${E(n+a.axis)}" ${open_[n+a.axis]?'open':''}><summary>${E(a.axis)} at ${a.at} ${E(a.unit)}</summary>${[-10,-1,-.1,.1,1,10].map(d=>b('jog',[a.axis,d,null],d>0?'+'+d:d)).join('')}${a.sides>1?[0,1].map(i=>`<div>only side ${i+1}: ${[-.1,.1].map(d=>b('jog',[a.axis,d,i],d>0?'+'+d:d)).join('')}</div>`).join(''):''}${b('home',a.axis,'It stands on its home mark')}</details>`).join('')}</div>`:`<div>${b('hand',null,'Hand mode')}</div>`)};let open_={};
 document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.k)open_[e.target.dataset.k]=e.target.open},true);const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');let S={},pick={};
-async function go(m,a,x){const r=await fetch('/do',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({machine:m,action:a,arg:x})});$('last').textContent=m+' '+a+': '+(r.ok?'sent':await r.text())}
+const CODE=document.getElementById('code');CODE.value=sessionStorage.code||'';CODE.addEventListener('input',()=>sessionStorage.code=CODE.value);
+async function go(m,a,x){const r=await fetch('/do',{method:'POST',headers:{'Content-Type':'application/json','X-Code':encodeURIComponent(CODE.value)},body:JSON.stringify({machine:m,action:a,arg:x})});$('last').textContent=m+' '+a+': '+(r.ok?'sent':await r.text())}
 const LINE=L=>`<h2>Product ${E(L.unit||'')}</h2>${L.said?`<div class=why>${E(L.said)}</div>`:''}`+(L.steps.length?L.steps.filter(q=>q.state!='wait'&&q.state!='done').map(q=>`<div class=${q.state=='look'?'why':'hand'}><b>${E(q.step)}</b> ${E(q.machine)} ${q.times}: ${E(q.text||q.word)} ${E(q.why)} ${q.state=='before'||q.state=='after'?`<button data-a="line ok" data-m=line data-x="${E(q.step)}">Done</button>`:q.state=='look'?`<button data-a="line again" data-m=line data-x="${E(q.step)}">Do it again</button><button data-a="line done" data-m=line data-x="${E(q.step)}">A person has finished it</button>`:''}</div>`).join('')+`<small>${L.steps.map(q=>E(q.step)+' '+E(q.word)).join(', ')}</small>`:'')+`<div><button data-a="line begin" data-m=line>New product</button><button data-a="line drop" data-m=line>Give up this product</button></div>`;
-function draw(){const M=Object.entries(S.machines),bad=M.filter(([,v])=>v.needs);$('sum').textContent=(S.safe?'':'EMERGENCY STOP  ')+bad.length+' need somebody, '+M.filter(([,v])=>v.state=='RUN').length+' of '+M.length+' running';if(document.activeElement.tagName=='SELECT')return;
+function draw(){$('note').textContent=S.note||'';$('note').style.display=S.note?'block':'none';const M=Object.entries(S.machines),bad=M.filter(([,v])=>v.needs);$('sum').textContent=(S.safe?'':'EMERGENCY STOP  ')+bad.length+' need somebody, '+M.filter(([,v])=>v.state=='RUN').length+' of '+M.length+' running';if(document.activeElement.tagName=='SELECT')return;
 $('line').innerHTML=S.line?LINE(S.line):'';$('m').innerHTML=M.filter(([,v])=>!$('only').checked||v.needs).sort((a,b)=>b[1].needs-a[1].needs).map(([n,v])=>`<article class=${v.state}><h2>${E(n)}</h2><small>${v.word}${v.job?`, ${E(v.job)}, step ${v.step} of ${v.steps}`:''}</small>${v.fault?`<div class=why>${E(v.fault)}</div>`:''}${v.said?`<div class=why>${E(v.said)}</div>`:''}${v.hand.map(h=>`<div class=hand>Turn ${E(h.axis)} to ${h.to} ${h.unit} <button data-a=turned data-x="${E(h.axis)}" data-m="${E(n)}">Done</button></div>`).join('')}${v.doing?`<div><small>${E(v.doing)}</small></div>`:''}${v.serves?`<div class=hand>${E(v.serves)} <button data-a=release data-m="${E(n)}">Finish</button></div>`:''}${v.waits?`<div class=hand>${E(v.waits)} ${v.asks?`<button data-a=release data-m="${E(n)}">Done, go on</button>`:''}</div>`:''}${v.results.map(r=>`<div><small>${r.ok===true?'good':r.ok===false?'BAD':'unclear'}: ${E(r.check)} ${E(r.value??'')}</small></div>`).join('')}<div><button class=stop data-a=stop data-m="${E(n)}">Stop</button><button data-a=reset data-m="${E(n)}">Reset</button><button data-a=start data-m="${E(n)}">Start</button></div><div><select data-m="${E(n)}">${v.jobs.map(j=>`<option ${pick[n]==j?'selected':''}>${E(j)}</option>`).join('')}</select><button data-a=job data-m="${E(n)}">Give job</button>${v.teaches?`<button data-a=teach data-m="${E(n)}">Teach the camera with the test piece</button>`:''}</div>${HAND(n,v)}</article>`).join('')}
 document.body.addEventListener('click',e=>{const d=e.target.dataset;if(d.a)go(d.m,d.a,d.a=='job'?e.target.previousElementSibling.value:d.a=='line begin'?'SB8-'+new Date().toISOString().slice(0,16).replace(/[-:T]/g,''):d.j!==undefined?JSON.parse(d.j):d.x)});document.body.addEventListener('change',e=>{if(e.target.tagName=='SELECT'){pick[e.target.dataset.m]=e.target.value;e.target.blur()}});
 async function loop(){try{const r=await fetch('/state',{signal:AbortSignal.timeout(2000)});S=await r.json();$('lost').style.display='none';draw()}catch(e){$('lost').style.display='block'}setTimeout(loop,700)}loop()</script>'''
@@ -38,6 +40,7 @@ WORD = dict(
 
 
 LINE = ('line begin', 'line ok', 'line again', 'line done', 'line drop')
+WRONG, PAUSE = 5, 30.0  # after so many wrong codes nobody can give orders for so many seconds. Stop always works
 HANDS = ('jog', 'hand', 'auto', 'home', 'seen', 'go on', 'drop', 'back', 'let go', 'here')
 
 
@@ -53,6 +56,7 @@ class Screen:
         s.done = 0
         s.res = {n: [] for n in plant.m}
         s.said = {}  # why the last order in hand mode was not done
+        s.note = ''  # a line in yellow above all machines
         s.tick()
 
     def tick(s):
@@ -158,6 +162,7 @@ class Screen:
         s.text = json.dumps(
             dict(
                 safe=bool(s.P.bus.safety()),
+                note=s.note,
                 machines=out,
                 line=s.line and s.line.view() | {'said': s.said.get('line', '')},
             ),
@@ -213,8 +218,35 @@ class Screen:
         s.q.put((n, a, x))
         return ''
 
-    def serve(s, port=8080, host=''):
+    def serve(s, port=8080, host='', code=''):
         S = s
+        host = host if code else '127.0.0.1'
+        names = {'localhost', socket.gethostname().lower(), socket.gethostname().lower() + '.local'}
+        miss, gate = [0, 0.0], threading.Lock()
+
+        def ours(name):
+            """Asked by its address or its own name? A foreign name that points here is a trick of another web page."""
+            name = (name or '').lower()
+            name = name[1:].split(']')[0] if name.startswith('[') else name.split(':')[0]
+            try:
+                return bool(ipaddress.ip_address(name))
+            except ValueError:
+                return name in names
+
+        def allowed(got):
+            """'' or why this order is not taken."""
+            if not code:
+                return ''
+            with gate:
+                if time.monotonic() < miss[1]:
+                    return 'too many wrong codes, wait half a minute'
+                if hmac.compare_digest(str(got or '').encode(), str(code).encode()):
+                    miss[0] = 0
+                    return ''
+                miss[0] += 1
+                if miss[0] >= WRONG:
+                    miss[:] = 0, time.monotonic() + PAUSE
+                return 'wrong code'
 
         class R(http.server.BaseHTTPRequestHandler):
             def give(r, code, b, kind):
@@ -226,6 +258,9 @@ class Screen:
                 r.wfile.write(b)
 
             def do_GET(r):
+                if not ours(r.headers.get('Host')):
+                    r.send_error(403)
+                    return
                 (
                     r.give(200, S.text, 'application/json')
                     if r.path == '/state'
@@ -234,14 +269,21 @@ class Screen:
 
             def do_POST(r):
                 n = int(r.headers.get('Content-Length') or 0)
-                if r.path != '/do' or n > 2000 or 'application/json' not in r.headers.get('Content-Type', ''):
+                if not ours(r.headers.get('Host')):
+                    r.send_error(403)
+                    return
+                if r.path != '/do' or not 0 < n <= 2000 or 'application/json' not in r.headers.get('Content-Type', ''):
                     r.send_error(400)
                     return  # a page from elsewhere cannot send this kind without asking first
+                no = ''
                 try:
-                    w = S.order(json.loads(r.rfile.read(n)))
+                    b = json.loads(r.rfile.read(n))
+                    if not (isinstance(b, dict) and b.get('action') == 'stop'):  # everybody may stop a machine
+                        no = allowed(r.headers.get('X-Code'))
+                    w = no or S.order(b)
                 except ValueError:
                     w = 'order not understood'
-                r.give(400 if w else 200, w.encode(), 'text/plain; charset=utf-8')
+                r.give(403 if no else 400 if w else 200, w.encode(), 'text/plain; charset=utf-8')
 
             def log_message(r, *a):
                 pass
@@ -312,11 +354,36 @@ def test():
     ok(state()['machines']['N05']['state'] == 'SAFE_OFF', 'another machine moved')
     b.safe = False
     ok(until(lambda M: not state()['safe']), 'emergency stop not shown')
+    ok(s.web.server_address[0] == '127.0.0.1', 'open to the network')
+    s.web.shutdown()
+    s.web.server_close()
+    s.serve(0, '')  # nobody has set a code
+    ok(s.web.server_address[0] == '127.0.0.1', 'without a code the page is open to the whole network')
+    s.web.shutdown()
+    s.web.server_close()
+    u = f"http://127.0.0.1:{s.serve(0, '127.0.0.1', '48213377')}"
+
+    def ask(a, got=None, name=None):
+        h = {'Content-Type': 'application/json'} | ({'X-Code': got} if got else {}) | ({'Host': name} if name else {})
+        try:
+            q = urllib.request.Request(u + '/do', json.dumps(dict(machine='N05', action=a, arg=None)).encode(), h)
+            return urllib.request.urlopen(q).status
+        except urllib.error.HTTPError as e:
+            return e.code
+
+    ok(ask('start') == 403, 'an order without the code is taken')
+    ok(ask('start', '48213378') == 403, 'an order with a wrong code is taken')
+    ok(ask('start', '48213377') == 200, 'the right code is refused')
+    ok(ask('stop') == 200, 'stop needs a code')
+    ok(ask('start', '48213377', 'evil.example') == 403, 'an order under a foreign name is taken')
+    [ask('start', str(i)) for i in range(WRONG)]
+    ok(ask('start', '48213377') == 403, 'codes can be tried without end')
+    ok(ask('stop') == 200, 'stop does not work during the pause')
     stop[0] = True
     t.join(2)
     s.web.shutdown()
     s.web.server_close()
-    print(f'operator page: 12 checks, wrong {len(bad)}', bad)
+    print(f'operator page: 21 checks, wrong {len(bad)}', bad)
     return bad
 
 

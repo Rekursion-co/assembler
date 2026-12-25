@@ -11,22 +11,22 @@ S5,"emergency stop button, 2 NC",11,12,yes,S5
 S5,"emergency stop button, 2 NC",21,22,yes,S5
 S6,"emergency stop button, 2 NC",11,12,yes,S6
 S6,"emergency stop button, 2 NC",21,22,yes,S6
-B1,door switch with lock,11,12,yes,B1
-B1,door switch with lock,21,22,yes,B1
+B1,"door switch with lock, receiver for its coded tag and escape release inside",11,12,yes,B1
+B1,"door switch with lock, receiver for its coded tag and escape release inside",21,22,yes,B1
 R1,"reset button outside door, 1 NO, blue",13,14,no,R1
 OA1,"open button outside door, 1 NC and 1 NO",11,12,yes,OA1
 OA1,"open button outside door, 1 NC and 1 NO",13,14,no,OA1
 OI1,"open button inside door, 1 NC and 1 NO",11,12,yes,OI1
 OI1,"open button inside door, 1 NC and 1 NO",13,14,no,OI1
-B2,door switch with lock,11,12,yes,B2
-B2,door switch with lock,21,22,yes,B2
+B2,"door switch with lock, receiver for its coded tag and escape release inside",11,12,yes,B2
+B2,"door switch with lock, receiver for its coded tag and escape release inside",21,22,yes,B2
 R2,"reset button outside door, 1 NO, blue",13,14,no,R2
 OA2,"open button outside door, 1 NC and 1 NO",11,12,yes,OA2
 OA2,"open button outside door, 1 NC and 1 NO",13,14,no,OA2
 OI2,"open button inside door, 1 NC and 1 NO",11,12,yes,OI2
 OI2,"open button inside door, 1 NC and 1 NO",13,14,no,OI2
-B3,door switch with lock,11,12,yes,B3
-B3,door switch with lock,21,22,yes,B3
+B3,"door switch with lock, receiver for its coded tag and escape release inside",11,12,yes,B3
+B3,"door switch with lock, receiver for its coded tag and escape release inside",21,22,yes,B3
 R3,"reset button outside door, 1 NO, blue",13,14,no,R3
 OA3,"open button outside door, 1 NC and 1 NO",11,12,yes,OA3
 OA3,"open button outside door, 1 NC and 1 NO",13,14,no,OA3

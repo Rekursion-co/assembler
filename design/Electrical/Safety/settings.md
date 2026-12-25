@@ -39,8 +39,14 @@ For the program MOSAIC Safety Designer (free from the maker). Its file can only 
 2. Going in: press "open" for a moment. The line brakes, power goes after 1.5 s. 17 s later press "open" again and pull the door while the button is held. Hang your own padlock into the hasp of the door switch: the tongue cannot enter while one hangs there.
 3. Coming out: take your padlock, close the door, press the blue button outside.
 4. Smoke: the line stops like with "open". The doors stay closed until somebody opens them. Take the supply terminal of the smoke alarm out for a moment to reset it.
-5. Power cut: the battery unit keeps controller and locks alive. With an empty battery the lock is opened with the key release of the lock from outside. A person inside needs the escape release: order the lock with it, or mount the release so that it can be reached from inside.
+5. Power cut: the battery unit keeps controller and locks alive. With an empty battery the lock is opened with the key release of the lock from outside. A person inside presses the escape release at the back of the lock and pushes the door open. It needs no key and also stops the line. Mount the lock so that its back can be reached from inside, and never cover it.
+
+## Cables
+
+Electrical/Safety/cables.csv says which cable goes where. The solenoid of each lock has a cable of its own (WY1 to WY3) with one core in use. Connect its screen and the other cores to earth in the power cabinet: if the cable is hurt, the fuse blows before the lock can open.
 
 ## To ask the maker before ordering
 
-- The manual gives 2 mH as the largest inductive load of an output. Its own examples show contactors directly on the outputs. The coil of LC1D25BD (5.4 W) has a built-in suppressor and far more than 2 mH. Ask ReeR to confirm this pair in writing, or put the relay MOSAIC MR2 between.
+- The manual gives 2 mH as the largest inductive load of an output. Its own examples show contactors directly on the outputs. The coil of LC1D25BD (5.4 W) has a built-in suppressor and far more than 2 mH. The coils of K3 and K5 with their diodes are above 2 mH too. Ask ReeR to confirm all three in writing.
+- If the answer is no, use the relay unit MOSAIC MR2 for K1 and K2 (two safety relays, category 4, contacts 2 A at 24 V direct current for a coil of 0.23 A, 22.5 mm wide, about US$195): terminal 1 to 24 V, 4 to 0 V, 5 and 6 to outputs 5 and 6 of the controller, 13-14 between 24 V and coil K1, 15-16 between 24 V and coil K2, and its feedback 7 in front of the mirror contacts of K1 and K2. The door locks then need a contact of their own on K1. Draw it, play it through evals/safetylogic.py and test V1 to V5 again. For K3 and K5 take a relay with an electronic input.
+- Ask IDEM whether the escape release opens the lock with the supply off, and try it in test V7.

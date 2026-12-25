@@ -8,12 +8,25 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 2. Tell us at once with the issue form *Report a danger*. If it involves a real injury or private details, write to [contact@rekursion.co](mailto:contact@rekursion.co) instead.
 3. A maintainer adds the label `severity: danger` and holds back the files until it is solved.
 
-Known dangers in the present files are findings F04, F25, F28, F29, F30, F54, F56 and F63 in [planning/findings.csv](planning/findings.csv).
+### Dangers that are not solved yet
 
-**These files are not a safety case.** The hazard list was made by design tools. No competent person has checked it. Laws for machines, electrical work and lifting apply where you live, and only you can follow them.
+Findings F04, F25, F28, F30, F54 and F56 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each. What is missing is a person who may judge it, or a test with real parts:
+
+| Finding | What is missing |
+|---|---|
+| F04 Milling programs hold the block on too little metal | A machinist reviews five of the new programs. They stay out of the repository until then |
+| F25 Supplies and feeds without protection at their source | A licensed electrician checks the lists and the cabinet drawings |
+| F28 Safety controller without circuit or program | Tests V1 to V5 on a bench, a competent person, and an answer from the maker about three coils |
+| F30 Heater cut-outs had the wrong rating | Test V9 with each heater |
+| F54 No plan for fumes, static charge and paste storage | Test V10 with real fume, and a competent person |
+| F56 Hazards are not checked by a competent person | A competent person signs each of the 143 hazards |
+
+`design/Control/run.py` refuses to run on real hardware until the hazard list, the settings of the safety controller, the tests of the electrician and tests V1 to V10 are signed. `python design/Control/release.py` lists these 20 signatures. The review of the milling programs (F04) is not one of them. Do not remove that lock to try something. Use the [bench test](design/Control/START.md) for one machine instead.
+
+**These files are not a safety case.** The hazard list was made by design tools. No competent person has checked it. Laws for machines, electrical work and lifting apply where you live, and only you can follow them. You use everything here [at your own risk](DISCLAIMER.md).
 
 ## Keys, personal data and software faults
 
 - Do not open a public issue. Use *Report a vulnerability* on the [security page](https://github.com/rekursion-co/assembler/security) or write to [contact@rekursion.co](mailto:contact@rekursion.co).
 - If you pushed a key by accident, make it invalid first. Deleting the commit is not enough.
-- The control program has no access protection. Never connect it to an open network.
+- The page of the control program wants the code from `site.json` for every order except *Stop*. Without a code it answers only on its own computer. The code travels without encryption, so keep the page on a separate network that no guest and no other machine uses. Never connect it to the internet.

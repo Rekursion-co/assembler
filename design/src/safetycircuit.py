@@ -3,7 +3,10 @@ Writes Electrical/Safety/wiring.csv, contacts.csv, logic.csv, settings.md and ci
 
 Controller: ReeR MOSAIC M1S. Terminals and rules from its manual, 8540780 rev. 45 of 13/06/2025 (page 21 terminals, pages 150 to 153 outputs, page 243 delay):
 https://cdn.automationdirect.com/static/manuals/mosaic/manual.pdf
-Door lock: IDEM, 24 V to unlock, locks by a spring. Two closing safety contacts 11-12 and 21-22: https://cdn.automationdirect.com/static/specs/idemsolenoidss.pdf
+Door lock: IDEM KLTM-RFID in the gate box UGB2-KLTM-RFID-RR (525002), 24 V to unlock, locks by a spring, escape release inside. Terminals from its manual, doc. 102540: R+ constant supply of the
+receiver, S+ solenoid, 0V for both, contacts 11-12 and 21-22. They close only when the tongue is locked AND the receiver sees its coded tag, so without R+ the line stops.
+Because 0V is shared, the lock can only be switched on the side of S+. That one core runs alone in a cable with an earthed screen (cables WY): a core that is hurt touches the screen and blows the fuse.
+https://idemsafety.com/wp-content/uploads/2023/03/102540-KLT-RFID-Mar-21.pdf https://cdn.automationdirect.com/static/manuals/idemugb/102574.pdf
 """
 
 import csv
@@ -107,22 +110,26 @@ def wires():
     w(P, ('K3', '11'), 'reset, only while the door lock relay has dropped')
     for i, t in zip(range(1, DOORS + 1), ('8', '11', '12')):
         chain(('K3', '12'), [(f'R{i}', '13', '14', f'WR{i}')], ('A1', t), f'reset at door {i}')
-    w(('K1', '22'), ('K3', '21'), 'door locks, only with an open main contactor')
-    for i in range(1, DOORS + 1):
-        a, b, c = x(), x(), x()
-        w(('K3', '24'), a, f'unlock door {i}')
+    for i in range(
+        1, DOORS + 1
+    ):  # button first, then the lock relay: a hurt cable of a button is only a pressed button
+        a, b, c, d, e = x(), x(), x(), x(), x()
+        w(('K1', '22'), a, f'unlock door {i}')
         for k in ('OA', 'OI'):
             w(a, (k + str(i), '13'), f'unlock door {i}', f'W{k}{i}')
             w((k + str(i), '14'), b, f'unlock door {i}', f'W{k}{i}')
-        w(b, (f'B{i}', 'A1'), f'unlock door {i}', f'WY{i}')
-        w((f'B{i}', 'A2'), c, f'unlock door {i}', f'WY{i}')
-        w(c, ('K3', '31'), f'unlock door {i}')
-    w(('K3', '34'), Z, 'door locks: the lock relay switches both sides, so a core that touches 24 V opens nothing')
+        w(b, ('K3', f'{i + 1}1'), f'unlock door {i}')
+        w(('K3', f'{i + 1}4'), c, f'unlock door {i}')
+        w(c, (f'B{i}', 'S+'), f'unlock door {i}, alone in a cable with earthed screen', f'WY{i}')
+        w(L, d, f'supply of the receiver in lock {i}')
+        w(d, (f'B{i}', 'R+'), f'supply of the receiver in lock {i}', f'WB{i}')
+        w((f'B{i}', '0V'), e, f'supply of the receiver in lock {i}', f'WB{i}')
+        w(e, Z, f'supply of the receiver in lock {i}')
     w(L, ('K1', '13'), 'power is on')
     w(('K1', '14'), ('K2', '13'), 'power is on')
     w(('K2', '14'), ('K5', '11'), 'line may run')
     w(('K5', '14'), ('A2', 'DI1'), 'line may run: input 1 of the module that the line computer reads')
-    w(('K3', '21'), ('K5', '21'), 'horn, 5 s before power comes')
+    w(('K1', '22'), ('K5', '21'), 'horn, 5 s before power comes')
     w(L, ('K5', '31'), 'red lamp, stopped')
     w(L, ('K6', '31'), 'smoke or open request, for the screen')
     w(('K6', '34'), ('A2', 'DI2'), 'smoke or open request, for the screen')
@@ -225,7 +232,7 @@ DEVICES = {
     'K5': 'relay "line may run", 4 changeover',
     'K6': 'relay for smoke and open request, 4 changeover, pulled in while all is well',
     'S': 'emergency stop button, 2 NC',
-    'B': 'door switch with lock',
+    'B': 'door switch with lock, receiver for its coded tag and escape release inside',
     'R': 'reset button outside door, 1 NO, blue',
     'OA': 'open button outside door, 1 NC and 1 NO',
     'OI': 'open button inside door, 1 NC and 1 NO',
@@ -371,6 +378,27 @@ def name(d):
     )
 
 
+FIELD = {  # field cables by the first letters of their name. All others: four thin cores
+    'WB': ('shielded signal cable 6 x 0.25 mm2', 'screen on earth in the power cabinet'),
+    'WY': (
+        'shielded signal cable 4 x 0.25 mm2',
+        'one core in use. Screen and the other cores on earth in the power cabinet',
+    ),
+}
+THIN = ('control cable 4 x 0.22 mm2', '')
+
+
+def cables(W):
+    """One line for each field cable: which one to take, and how many of its cores are used."""
+    R = {}
+    for a, i, b, j, c, use, n in W:
+        if c != 'cabinet':
+            R.setdefault(c, dict(cable=c, at=b if a == 'XS' else a, cores_used=0))['cores_used'] += 1
+    for c, r in R.items():
+        r['take'], r['note'] = FIELD.get(c[:2], THIN)
+    return [R[c] for c in sorted(R)]
+
+
 def settings(B, wait):
     T = [
         '# Settings of the safety controller',
@@ -400,11 +428,17 @@ def settings(B, wait):
         f'2. Going in: press "open" for a moment. The line brakes, power goes after {COAST_S:g} s. {wait} s later press "open" again and pull the door while the button is held. Hang your own padlock into the hasp of the door switch: the tongue cannot enter while one hangs there.',
         '3. Coming out: take your padlock, close the door, press the blue button outside.',
         '4. Smoke: the line stops like with "open". The doors stay closed until somebody opens them. Take the supply terminal of the smoke alarm out for a moment to reset it.',
-        '5. Power cut: the battery unit keeps controller and locks alive. With an empty battery the lock is opened with the key release of the lock from outside. A person inside needs the escape release: order the lock with it, or mount the release so that it can be reached from inside.',
+        '5. Power cut: the battery unit keeps controller and locks alive. With an empty battery the lock is opened with the key release of the lock from outside. A person inside presses the escape release at the back of the lock and pushes the door open. It needs no key and also stops the line. Mount the lock so that its back can be reached from inside, and never cover it.',
+        '',
+        '## Cables',
+        '',
+        'Electrical/Safety/cables.csv says which cable goes where. The solenoid of each lock has a cable of its own (WY1 to WY3) with one core in use. Connect its screen and the other cores to earth in the power cabinet: if the cable is hurt, the fuse blows before the lock can open.',
         '',
         '## To ask the maker before ordering',
         '',
-        '- The manual gives 2 mH as the largest inductive load of an output. Its own examples show contactors directly on the outputs. The coil of LC1D25BD (5.4 W) has a built-in suppressor and far more than 2 mH. Ask ReeR to confirm this pair in writing, or put the relay MOSAIC MR2 between.',
+        '- The manual gives 2 mH as the largest inductive load of an output. Its own examples show contactors directly on the outputs. The coil of LC1D25BD (5.4 W) has a built-in suppressor and far more than 2 mH. The coils of K3 and K5 with their diodes are above 2 mH too. Ask ReeR to confirm all three in writing.',
+        '- If the answer is no, use the relay unit MOSAIC MR2 for K1 and K2 (two safety relays, category 4, contacts 2 A at 24 V direct current for a coil of 0.23 A, 22.5 mm wide, about US$195): terminal 1 to 24 V, 4 to 0 V, 5 and 6 to outputs 5 and 6 of the controller, 13-14 between 24 V and coil K1, 15-16 between 24 V and coil K2, and its feedback 7 in front of the mirror contacts of K1 and K2. The door locks then need a contact of their own on K1. Draw it, play it through evals/safetylogic.py and test V1 to V5 again. For K3 and K5 take a relay with an electronic input.',
+        '- Ask IDEM whether the escape release opens the lock with the supply off, and try it in test V7.',
         '',
     ]
     (OUT / 'settings.md').write_text('\n'.join(T), encoding='utf-8', newline='\n')
@@ -429,7 +463,7 @@ def main():
                     j,
                     cable,
                     colour(use, a, b) if inside else 'number on the core',
-                    1 if inside else 0.22,
+                    1 if inside else FIELD.get(cable[:2], THIN)[0].split()[-2],
                     use,
                 ]
             )
@@ -442,6 +476,10 @@ def main():
         c = csv.writer(f, lineterminator='\n')
         c.writerow('name,block,inputs,value,unit,meaning'.split(','))
         c.writerows(B)
+    with open(OUT / 'cables.csv', 'w', newline='', encoding='utf-8') as f:
+        c = csv.DictWriter(f, ['cable', 'at', 'cores_used', 'take', 'note'], lineterminator='\n')
+        c.writeheader()
+        c.writerows(cables(W))
     settings(B, wait)
     draw(W, B)
     print(
