@@ -1,10 +1,11 @@
 """Everything that must be true before a push. The git hook runs this for you.
 
-python tools/preflight.py            files, format, models, planted faults and quick checks. About a minute
+python tools/preflight.py            files, format, models, planted faults and quick checks. About two minutes
 python tools/preflight.py --files    only the file rules, a few seconds
-python tools/preflight.py --full     also the slow checks and FreeCAD, about ten minutes. Use it before a release
+python tools/preflight.py --full     also the slow checks and FreeCAD, about a quarter of an hour. Use it before a release
 
 One-time set-up:  git config core.hooksPath .githooks
+It needs Rust, https://rustup.rs. The checks in verify/ are written in it.
 """
 
 import argparse
@@ -13,6 +14,7 @@ import hashlib
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -43,6 +45,9 @@ TEXT = {
     '.html',
     '.css',
     '.js',
+    '.rs',
+    '.toml',
+    '.lock',
     '',
 }
 PRIVATE = (
@@ -55,8 +60,10 @@ GENERATED = [
     'design/Papers',
     'design/Stages',
     'evals/selfbuild.csv',
-    'models/results.csv',
+    'physics/results.csv',
+    'verify/results.csv',
     'docs/machines.md',
+    'docs/media/solder-curve.svg',
     'README.md',
 ]
 
@@ -179,7 +186,7 @@ def code():
             compile((ROOT / f).read_text(encoding='utf-8-sig'), f, 'exec')
         except SyntaxError as e:
             bad.append(f'{f}: line {e.lineno}: {e.msg}')
-    ours = [f for f in py if f.startswith(('design/src/', 'design/Control/', 'models/', 'evals/', 'tools/'))]
+    ours = [f for f in py if f.startswith(('design/src/', 'design/Control/', 'physics/', 'evals/', 'tools/'))]
     try:
         import black  # noqa: F401
     except ImportError:
@@ -189,7 +196,7 @@ def code():
         [sys.executable, '-m', 'black', '-q', '--check', *ours], cwd=ROOT, capture_output=True, text=True
     )
     if p.returncode:
-        bad.append('code is not formatted, run: python -m black design/src design/Control models evals tools')
+        bad.append('code is not formatted, run: python -m black design/src design/Control physics evals tools')
     return bad
 
 
@@ -199,6 +206,21 @@ def command(*args, cwd=ROOT):
             [sys.executable, *args], cwd=cwd, capture_output=True, text=True, encoding='utf-8', errors='replace'
         )
         return [] if p.returncode == 0 else (p.stdout + p.stderr).splitlines()[-40:]
+
+    return run
+
+
+def cargo(*args):
+    """Rust code: cargo stands in the path, or where rustup puts it."""
+    at = shutil.which('cargo') or shutil.which('cargo', path=pathlib.Path.home() / '.cargo/bin')
+
+    def run():
+        if not at:
+            return ['Rust is missing. Install it from https://rustup.rs']
+        p = subprocess.run(
+            [str(at), *args], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace'
+        )
+        return [] if p.returncode == 0 else (p.stdout + p.stderr).splitlines()[-60:]
 
     return run
 
@@ -238,7 +260,6 @@ def main():
     if not a.files:
         kit = 'manufacturing-specification/'
         jobs += [
-            ('planted faults are noticed by the models', command('-B', 'evals/faults.py')),
             ('self-build measure', command('-B', 'evals/selfbuild.py')),
         ]
         if (ROOT / kit).exists():  # not part of every copy
@@ -250,13 +271,23 @@ def main():
     with ThreadPoolExecutor(4) as pool:
         good = list(pool.map(lambda j: step(*j), jobs))
     if not a.files:
+        verify = ('run', '--release', '--locked', '--quiet', '--')
+        good.append(step('Rust: format', cargo('fmt', '--check')))
+        good.append(
+            step('Rust: hints of clippy', cargo('clippy', '--release', '--locked', '--quiet', '--', '-D', 'warnings'))
+        )
+        good.append(step('Rust: build', cargo('build', '--release', '--locked')))
+        good.append(step('Rust: tests of the checks', cargo('test', '--release', '--locked', '--quiet')))
         good.append(
             step(
-                'models and checks against the accepted state',
-                command('-B', 'evals/run.py', '--tier', 'full' if a.full else 'quick'),
+                'checks, models and planted faults against the accepted state',
+                cargo(*verify, 'run', '--tier', 'full' if a.full else 'quick'),
             )
         )
-        good.append(step('models/results.csv', command('-B', 'models/run.py')))
+        good.append(step('verify/results.csv', cargo(*verify, 'models')))
+        good.append(step('docs/media/solder-curve.svg', cargo(*verify, 'oven', '--picture')))
+        if a.full:
+            good.append(step('physics/results.csv', cargo(*verify, 'scenes')))
         after = state()
         stale = sorted(f for f in before.keys() | after.keys() if before.get(f) != after.get(f))
         good.append(

@@ -705,7 +705,7 @@ def oven_fan():
             '',
             buy=True,
         )
-    m.screws['Kanthal A1 wire 0.81 mm, 2.7 m, wound on 7 mm'] += 2
+    m.screws['Kanthal A1 wire 0.81 mm, 2.15 m, wound on 7 mm'] += 2
     m.screws['ceramic bead 12x5x4'] += 8
     m.hole('Roof1', 'z', (x, y, 650.0), 80, 24, 'opening, through: well of the oven fan')
     [m.hole('Roof1', 'z', f.p(*p, 650.0), 4.5, 24, 'opening, through: screws of the fan plate') for p in q]

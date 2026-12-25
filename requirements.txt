@@ -1,4 +1,4 @@
-# Python 3.10 or newer. The models in models/ need none of these, the design checks do
+# Python 3.10 or newer. The checks in verify/ are written in Rust and need none of these, the design checks do
 numpy>=2.2
 matplotlib>=3.10
 opencv-python-headless>=4.10

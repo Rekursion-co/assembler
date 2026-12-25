@@ -35,7 +35,7 @@ BRAKE_A, BRAKES_PER_BOARD = 0.25, 16
 SPARE = 1.1  # cable to buy over cable planned
 CORES = (2, 3, 4, 5, 6, 8, 12, 18, 25)  # sold. More wires go in two cables
 HEATERS = (  # machine, heater, W, V, temperature it needs, temperature where both limits open (Parts/second_c.csv, row C7; plastics: usual values for PETG and ASA)
-    ('N09', 'Oven heater', 600.0, 48, 240, 280),
+    ('N09', 'Oven heater', 750.0, 48, 265, 300),
     ('H-Polymer', 'Heated chuck strips', 147.0, 48, 100, 130),
     ('H-Polymer', 'heater', 50.0, 24, 260, 290),
 )
@@ -82,6 +82,9 @@ def share(loads, most):
 
 
 def fuse(amps):
+    """A fuse of 10 A needs four seconds in a short circuit. The supply gives up after three and takes all its other feeds along. 7.5 A opens in time."""
+    if 6.0 < amps <= 7.5 / 1.15:  # a blade fuse carries 110 % of its rating for ever
+        return 7.5
     return next(f for f in FUSES if f >= 1.25 * amps)
 
 
@@ -291,6 +294,14 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             'one for each motor supply with a load that gives energy back, see stopping.csv',
             'cabinets D1 and D2',
         ),
+        (
+            'Braking resistor of a servo drive',
+            len({m['drive'] for m in motors if m['axis'] in give_back and '.' not in m['drive']}),
+            'any',
+            'braking resistor 100 W for the servo A6-400EC',
+            'between P and C of the drive. The A6 drives up to 400 W have none inside, and the lift gives back 800 J each time it goes down',
+            'cabinet D2',
+        ),
         ('Drive fuse 48 V 16 A', n48, 'any', 'DC breaker 16 A', 'one for each motor group', 'cabinets D1 and D2'),
         (
             '24 V supply 480 W',
@@ -380,10 +391,10 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
         ),
         (
             'Thermocouple type K with ring',
-            len(heaters),
+            3 * len(heaters),
             'any',
             'thermocouple K, ring M4, 2 m',
-            'for the limit relays only',
+            'two for the controller of each heater and one for its limit relay. Their leads reach the rail uncut',
             'at the heaters',
         ),
     ]

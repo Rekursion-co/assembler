@@ -120,6 +120,8 @@ def table(w, off):
     fixed = {FIXED[b] for _, b, _ in L if b in FIXED} | ({'brown'} if w['V'] == 230 else set())
     out, free = [], [k for k in ORDER if k not in fixed]
     seen = set()
+    own = [x for x in L if x[0].startswith('thermocouple')]
+    L = [x for x in L if x not in own]
     assert len(L) <= max(w['n'], 0) or not w['n'], (w['dev'], w['n'], L)
     for i, (a, b, use) in enumerate(L, 1):
         k = 'brown' if use == '230 V' and a == 'L' else FIXED.get(b)
@@ -135,6 +137,11 @@ def table(w, off):
             dict(
                 core=i + 1, colour=k, device_terminal='cut off', rail_terminal='X:PE', use='spare, at the rail on earth'
             )
+        )
+    for i, (a, b, use) in enumerate(own, len(out) + 1):  # type K, IEC 60584-3: green is plus, white is minus
+        k = 'green' if a.endswith('+') else 'white'
+        out.append(
+            dict(core=i, colour=k, device_terminal=a, rail_terminal=b, use=f'{use}, own lead of the thermocouple')
         )
     return out
 

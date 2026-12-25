@@ -19,3 +19,5 @@ design/Control/bench_*.json
 # words that must never appear in the repository, for your own computer only
 .private_words
 out/
+# made by cargo
+target/

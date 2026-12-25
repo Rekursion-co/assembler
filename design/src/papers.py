@@ -221,7 +221,7 @@ def risks():
                 1,
                 1,
                 1,
-                'Tank with check valve holds the part, pump is not switched off by the stop',
+                'The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light',
                 'Slow leak',
                 'V7',
             )
@@ -449,7 +449,7 @@ VAL = [
         'V7',
         'Loss of power',
         'Open the main switch at full speed with parts held. Then switch the battery unit off too, stand inside and press the escape release of each door',
-        'No part drops for 60 s, vertical axes stay, computer shuts down by itself, no start when power returns. Each door opens from inside without power and without a tool',
+        'Only light pieces on suction cups fall, everything else stays held for 60 s, vertical axes stay, computer shuts down by itself, no start when power returns. Each door opens from inside without power and without a tool',
     ),
     ('V8', 'Instruction', 'Each person shows knife change, heater cleaning, trolley and lifting', 'Signed list'),
     (

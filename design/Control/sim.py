@@ -7,11 +7,14 @@ BODY = {  # machine, heater: J/K, W/K lost by itself, W/K more when the cooling 
     ('H-Polymer', 'Heated chuck strips'): (730.0, 1.0, 0.0, ''),
     ('H-Polymer', 'heater'): (20.0, 0.12, 0.0, ''),
 }
+BEHIND = {
+    ('N09', 'Oven heater'): 79.0
+}  # s, how far the board runs behind the air: 85 J/K, 384 cm2 on both sides, 28 W/m2K
 ROOM = 25.0
 
 
 class Oven:
-    """A heated body with its two sensors, which run behind it by three seconds and differ a little."""
+    """A heated body with its two sensors, which run behind it by three seconds and differ a little. A board in it follows much later."""
 
     def __init__(s, m, n, on, h, c):
         s.C, s.loss, s.more, fan = BODY[m, n]
@@ -26,7 +29,8 @@ class Oven:
             ),
             None,
         )
-        s.T = ROOM
+        s.T = s.board = ROOM
+        s.behind = BEHIND.get((m, n))
         s.seen = [ROOM, ROOM]
         s.off = (1.5, -1.5)
         s.fault = ''  # dead: gives no heat. stuck: the electronic relay stays closed. sensor: wire broken
@@ -35,6 +39,7 @@ class Oven:
         flow = power and s.on(s.h['main']) and (s.on(s.h['power']) or s.fault == 'stuck') and s.fault != 'dead'
         k = s.loss + (s.more if s.fan and s.on(s.fan) else 0.0)
         s.T += dt * (s.h['watts'] * flow - k * (s.T - ROOM)) / s.C
+        s.board = s.board + dt * (s.T - s.board) / s.behind if s.behind else s.T
         s.seen = [v + (s.T - v) * min(1.0, dt / 3.0) for v in s.seen]
 
     def shows(s, c):

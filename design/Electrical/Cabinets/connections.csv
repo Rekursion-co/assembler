@@ -1093,923 +1093,932 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use
 1092,D1,Q:D1-F4,2,D1-F4+,1.1,4,black,48 V
 1093,D1,G:D1-F4,-V,D1-F4-,1.1,4,black,zero of 48 V
 1094,D1,G:D1-F4,PE,PE2,3,2.5,green-yellow,earth
-1095,D1,D1-F4+,1.2,D1-19,VDC,2.5,black,"48 V, one wire for each drive"
-1096,D1,D1-19,GND,D1-F4-,1.2,2.5,black,zero of 48 V
-1097,D1,D1-19,13 DICOM,XZ,36.1,1,white-blue,inputs see 24 V as on
-1098,D1,D1-19,11 DOCOM,XZ,36.2,1,white-blue,zero of the brake outputs
-1099,D1,D1-19,housing,PE2,4,2.5,green-yellow,earth
-1100,D1,D1-19,motor plug 1,motor N18/X1 Motor guide-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1101,D1,D1-19,encoder plug 1,motor N18/X1 Motor guide-1,encoder plug,cable,cable,encoder cable 10.0 m
-1102,D1,XH,37.2,home switch N18/X1,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.1"
-1103,D1,home switch N18/X1,NO,D1-19,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.1"
-1104,D1,D1-19,7 1DO1,KB2,IN16,0.5,blue,the drive opens its brake itself
-1105,D1,KB2,NO16,motor N18/X1 Motor guide-1,brake +,cable,brake wire,in the motor cable
-1106,D1,motor N18/X1 Motor guide-1,brake -,XZ,37.1,cable,brake wire,in the motor cable
-1107,D1,D1-19,motor plug 2,motor N18/Z2 Lift drive inner,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1108,D1,D1-19,encoder plug 2,motor N18/Z2 Lift drive inner,encoder plug,cable,cable,encoder cable 5.0 m
-1109,D1,XH,38.1,home switch N18/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.2"
-1110,D1,home switch N18/Z2,NO,D1-19,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.2"
-1111,D1,D1-19,8 2DO1,KB3,IN1,0.5,blue,the drive opens its brake itself
-1112,D1,KB3,NO1,motor N18/Z2 Lift drive inner,brake +,cable,brake wire,in the motor cable
-1113,D1,motor N18/Z2 Lift drive inner,brake -,XZ,37.2,cable,brake wire,in the motor cable
-1114,D1,D1-19,motor plug 3,motor N18/Z3 Lift drive outer,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1115,D1,D1-19,encoder plug 3,motor N18/Z3 Lift drive outer,encoder plug,cable,cable,encoder cable 10.0 m
-1116,D1,XH,38.2,home switch N18/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.3"
-1117,D1,home switch N18/Z3,NO,D1-19,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.3"
-1118,D1,D1-19,21 3DO1,KB3,IN2,0.5,blue,the drive opens its brake itself
-1119,D1,KB3,NO2,motor N18/Z3 Lift drive outer,brake +,cable,brake wire,in the motor cable
-1120,D1,motor N18/Z3 Lift drive outer,brake -,XZ,38.1,cable,brake wire,in the motor cable
-1121,D1,D1-19,motor plug 4,motor N18/Z4a Cross wedge-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1122,D1,D1-19,encoder plug 4,motor N18/Z4a Cross wedge-1,encoder plug,cable,cable,encoder cable 10.0 m
-1123,D1,XH,39.1,home switch N18/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.4"
-1124,D1,home switch N18/Z4,NO,D1-19,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.4"
-1125,D1,D1-19,22 4DO1,KB3,IN3,0.5,blue,the drive opens its brake itself
-1126,D1,KB3,NO3,motor N18/Z4a Cross wedge-1,brake +,cable,brake wire,in the motor cable
-1127,D1,motor N18/Z4a Cross wedge-1,brake -,XZ,38.2,cable,brake wire,in the motor cable
-1128,D1,D1-F4+,2.1,D1-20,VDC,2.5,black,"48 V, one wire for each drive"
-1129,D1,D1-20,GND,D1-F4-,2.1,2.5,black,zero of 48 V
-1130,D1,D1-20,13 DICOM,XZ,39.1,1,white-blue,inputs see 24 V as on
-1131,D1,D1-20,11 DOCOM,XZ,39.2,1,white-blue,zero of the brake outputs
-1132,D1,D1-20,housing,PE2,5,2.5,green-yellow,earth
-1133,D1,D1-20,motor plug 1,motor N18/Z4b Cross wedge1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1134,D1,D1-20,encoder plug 1,motor N18/Z4b Cross wedge1,encoder plug,cable,cable,encoder cable 10.0 m
-1135,D1,XH,39.2,home switch N18/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.1"
-1136,D1,home switch N18/Z4,NO,D1-20,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.1"
-1137,D1,D1-20,7 1DO1,KB3,IN4,0.5,blue,the drive opens its brake itself
-1138,D1,KB3,NO4,motor N18/Z4b Cross wedge1,brake +,cable,brake wire,in the motor cable
-1139,D1,motor N18/Z4b Cross wedge1,brake -,XZ,40.1,cable,brake wire,in the motor cable
-1140,D1,D1-20,motor plug 2,motor N18/Z5a Origin wedge-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1141,D1,D1-20,encoder plug 2,motor N18/Z5a Origin wedge-1,encoder plug,cable,cable,encoder cable 10.0 m
-1142,D1,XH,40.1,home switch N18/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.2"
-1143,D1,home switch N18/Z5,NO,D1-20,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.2"
-1144,D1,D1-20,8 2DO1,KB3,IN5,0.5,blue,the drive opens its brake itself
-1145,D1,KB3,NO5,motor N18/Z5a Origin wedge-1,brake +,cable,brake wire,in the motor cable
-1146,D1,motor N18/Z5a Origin wedge-1,brake -,XZ,40.2,cable,brake wire,in the motor cable
-1147,D1,D1-20,motor plug 3,motor N18/Z5b Origin wedge1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1148,D1,D1-20,encoder plug 3,motor N18/Z5b Origin wedge1,encoder plug,cable,cable,encoder cable 10.0 m
-1149,D1,XH,40.2,home switch N18/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.3"
-1150,D1,home switch N18/Z5,NO,D1-20,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.3"
-1151,D1,D1-20,21 3DO1,KB3,IN6,0.5,blue,the drive opens its brake itself
-1152,D1,KB3,NO6,motor N18/Z5b Origin wedge1,brake +,cable,brake wire,in the motor cable
-1153,D1,motor N18/Z5b Origin wedge1,brake -,XZ,41.1,cable,brake wire,in the motor cable
-1154,D1,D1-20,motor plug 4,motor N19/R5 cam brake servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1155,D1,D1-20,encoder plug 4,motor N19/R5 cam brake servo,encoder plug,cable,cable,encoder cable 5.0 m
-1156,D1,XH,41.1,home switch N19/R5,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.4"
-1157,D1,home switch N19/R5,NO,D1-20,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.4"
-1158,D1,D1-F4+,2.2,D1-21,VDC,2.5,black,"48 V, one wire for each drive"
-1159,D1,D1-21,GND,D1-F4-,2.2,2.5,black,zero of 48 V
-1160,D1,D1-21,13 DICOM,XZ,41.2,1,white-blue,inputs see 24 V as on
-1161,D1,D1-21,11 DOCOM,XZ,42.1,1,white-blue,zero of the brake outputs
-1162,D1,D1-21,housing,PE2,6,2.5,green-yellow,earth
-1163,D1,D1-21,motor plug 1,motor N19/R6 outer brake servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1164,D1,D1-21,encoder plug 1,motor N19/R6 outer brake servo,encoder plug,cable,cable,encoder cable 5.0 m
-1165,D1,XH,41.2,home switch N19/R6,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.1"
-1166,D1,home switch N19/R6,NO,D1-21,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.1"
-1167,D1,D1-21,motor plug 2,motor N19/R7 inner brake servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1168,D1,D1-21,encoder plug 2,motor N19/R7 inner brake servo,encoder plug,cable,cable,encoder cable 5.0 m
-1169,D1,XH,42.1,home switch N19/R7,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.2"
-1170,D1,home switch N19/R7,NO,D1-21,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.2"
-1171,D1,D1-21,motor plug 3,motor N19/Y2a Servo rail-355,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1172,D1,D1-21,encoder plug 3,motor N19/Y2a Servo rail-355,encoder plug,cable,cable,encoder cable 10.0 m
-1173,D1,XH,42.2,home switch N19/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.3"
-1174,D1,home switch N19/Y2,NO,D1-21,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.3"
-1175,D1,D1-21,21 3DO1,KB3,IN7,0.5,blue,the drive opens its brake itself
-1176,D1,KB3,NO7,motor N19/Y2a Servo rail-355,brake +,cable,brake wire,in the motor cable
-1177,D1,motor N19/Y2a Servo rail-355,brake -,XZ,42.2,cable,brake wire,in the motor cable
-1178,D1,D1-21,motor plug 4,motor N19/Y2b Servo rail315,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1179,D1,D1-21,encoder plug 4,motor N19/Y2b Servo rail315,encoder plug,cable,cable,encoder cable 5.0 m
-1180,D1,XH,43.1,home switch N19/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.4"
-1181,D1,home switch N19/Y2,NO,D1-21,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.4"
-1182,D1,D1-21,22 4DO1,KB3,IN8,0.5,blue,the drive opens its brake itself
-1183,D1,KB3,NO8,motor N19/Y2b Servo rail315,brake +,cable,brake wire,in the motor cable
-1184,D1,motor N19/Y2b Servo rail315,brake -,XZ,43.1,cable,brake wire,in the motor cable
-1185,D1,D1-F4+,3.1,D1-22,VDC,2.5,black,"48 V, one wire for each drive"
-1186,D1,D1-22,GND,D1-F4-,3.1,2.5,black,zero of 48 V
-1187,D1,D1-22,13 DICOM,XZ,43.2,1,white-blue,inputs see 24 V as on
-1188,D1,D1-22,11 DOCOM,XZ,44.1,1,white-blue,zero of the brake outputs
-1189,D1,D1-22,housing,PE2,7,2.5,green-yellow,earth
-1190,D1,D1-22,motor plug 1,motor N19/Z3 Cascade 1 0,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1191,D1,D1-22,encoder plug 1,motor N19/Z3 Cascade 1 0,encoder plug,cable,cable,encoder cable 10.0 m
-1192,D1,XH,43.2,home switch N19/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.1"
-1193,D1,home switch N19/Z3,NO,D1-22,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.1"
-1194,D1,D1-22,7 1DO1,KB3,IN9,0.5,blue,the drive opens its brake itself
-1195,D1,KB3,NO9,motor N19/Z3 Cascade 1 0,brake +,cable,brake wire,in the motor cable
-1196,D1,motor N19/Z3 Cascade 1 0,brake -,XZ,44.2,cable,brake wire,in the motor cable
-1197,D1,D1-22,motor plug 2,motor N19/Z4 Cascade 0 0,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1198,D1,D1-22,encoder plug 2,motor N19/Z4 Cascade 0 0,encoder plug,cable,cable,encoder cable 5.0 m
-1199,D1,XH,44.1,home switch N19/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.2"
-1200,D1,home switch N19/Z4,NO,D1-22,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.2"
-1201,D1,D1-22,8 2DO1,KB3,IN10,0.5,blue,the drive opens its brake itself
-1202,D1,KB3,NO10,motor N19/Z4 Cascade 0 0,brake +,cable,brake wire,in the motor cable
-1203,D1,motor N19/Z4 Cascade 0 0,brake -,XZ,45.1,cable,brake wire,in the motor cable
-1204,D1,D1-22,motor plug 3,motor N20/X1a Covered drag belt-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1205,D1,D1-22,encoder plug 3,motor N20/X1a Covered drag belt-1,encoder plug,cable,cable,encoder cable 10.0 m
-1206,D1,XH,44.2,home switch N20/X1,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.3"
-1207,D1,home switch N20/X1,NO,D1-22,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.3"
-1208,D1,D1-22,motor plug 4,motor N20/X1b Covered drag belt1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1209,D1,D1-22,encoder plug 4,motor N20/X1b Covered drag belt1,encoder plug,cable,cable,encoder cable 10.0 m
-1210,D1,XH,45.1,home switch N20/X1,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.4"
-1211,D1,home switch N20/X1,NO,D1-22,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.4"
-1212,D1,D1-F4+,3.2,D1-23,VDC,2.5,black,"48 V, one wire for each drive"
-1213,D1,D1-23,GND,D1-F4-,3.2,2.5,black,zero of 48 V
-1214,D1,D1-23,13 DICOM,XZ,45.2,1,white-blue,inputs see 24 V as on
-1215,D1,D1-23,11 DOCOM,XZ,46.1,1,white-blue,zero of the brake outputs
-1216,D1,D1-23,housing,PE2,8,2.5,green-yellow,earth
-1217,D1,D1-23,motor plug 1,motor N20/Y2a Belt way-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1218,D1,D1-23,encoder plug 1,motor N20/Y2a Belt way-1,encoder plug,cable,cable,encoder cable 5.0 m
-1219,D1,XH,45.2,home switch N20/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-23.1"
-1220,D1,home switch N20/Y2,NO,D1-23,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-23.1"
-1221,D1,D1-23,motor plug 2,motor N20/Y2b Belt way1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1222,D1,D1-23,encoder plug 2,motor N20/Y2b Belt way1,encoder plug,cable,cable,encoder cable 10.0 m
-1223,D1,XH,46.1,home switch N20/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-23.2"
-1224,D1,home switch N20/Y2,NO,D1-23,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-23.2"
-1225,D1,D1-24,PE,PE2,9,2.5,green-yellow,earth
-1226,D1,D1-24,U V W PE,motor H-Mill-drill/R5 Spring draw spindle,plug,cable,cable,motor cable 5.0 m
-1227,D1,D1-24,CN2,motor H-Mill-drill/R5 Spring draw spindle,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
-1228,D1,D1-25,PE,PE2,10,2.5,green-yellow,earth
-1229,D1,D1-25,U V W PE,motor H-Stock-saw/R6 Head,plug,cable,cable,motor cable 5.0 m
-1230,D1,D1-25,CN2,motor H-Stock-saw/R6 Head,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
-1231,D1,D1-26,PE,PE2,11,2.5,green-yellow,earth
-1232,D1,D1-26,U V W PE,motor N16/Y3 Y linear motor R,plug,cable,cable,motor cable 10.0 m
-1233,D1,D1-26,CN2,motor N16/Y3 Y linear motor R,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
-1234,D2,G:D2-F1,+V,Q:D2-F1,1,4,black,48 V
-1235,D2,Q:D2-F1,2,D2-F1+,1.1,4,black,48 V
-1236,D2,G:D2-F1,-V,D2-F1-,1.1,4,black,zero of 48 V
-1237,D2,G:D2-F1,PE,PE1,7,2.5,green-yellow,earth
-1238,D2,D2-F1+,1.2,D2-01,VDC,2.5,black,"48 V, one wire for each drive"
-1239,D2,D2-01,GND,D2-F1-,1.2,2.5,black,zero of 48 V
-1240,D2,D2-01,13 DICOM,XZ,3.1,1,white-blue,inputs see 24 V as on
-1241,D2,D2-01,11 DOCOM,XZ,3.2,1,white-blue,zero of the brake outputs
-1242,D2,D2-01,housing,PE1,8,2.5,green-yellow,earth
-1243,D2,D2-01,motor plug 1,motor A-Datum-press/Y2 Linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1244,D2,D2-01,encoder plug 1,motor A-Datum-press/Y2 Linear motor,encoder plug,cable,cable,encoder cable 10.0 m
-1245,D2,XH,1.2,home switch A-Datum-press/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.1"
-1246,D2,home switch A-Datum-press/Y2,NO,D2-01,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.1"
-1247,D2,D2-01,7 1DO1,KB1,IN1,0.5,blue,the drive opens its brake itself
-1248,D2,KB1,NO1,motor A-Datum-press/Y2 Linear motor,brake +,cable,brake wire,in the motor cable
-1249,D2,motor A-Datum-press/Y2 Linear motor,brake -,XZ,4.1,cable,brake wire,in the motor cable
-1250,D2,D2-01,motor plug 2,motor A-Datum-press/Z3 Brake servo press,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1251,D2,D2-01,encoder plug 2,motor A-Datum-press/Z3 Brake servo press,encoder plug,cable,cable,encoder cable 10.0 m
-1252,D2,XH,2.1,home switch A-Datum-press/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.2"
-1253,D2,home switch A-Datum-press/Z3,NO,D2-01,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.2"
-1254,D2,D2-01,8 2DO1,KB1,IN2,0.5,blue,the drive opens its brake itself
-1255,D2,KB1,NO2,motor A-Datum-press/Z3 Brake servo press,brake +,cable,brake wire,in the motor cable
-1256,D2,motor A-Datum-press/Z3 Brake servo press,brake -,XZ,4.2,cable,brake wire,in the motor cable
-1257,D2,D2-01,motor plug 3,motor A-Lead-comb/Y1a -1 Y drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1258,D2,D2-01,encoder plug 3,motor A-Lead-comb/Y1a -1 Y drive,encoder plug,cable,cable,encoder cable 5.0 m
-1259,D2,XH,2.2,home switch A-Lead-comb/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.3"
-1260,D2,home switch A-Lead-comb/Y1,NO,D2-01,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.3"
-1261,D2,D2-01,21 3DO1,KB1,IN3,0.5,blue,the drive opens its brake itself
-1262,D2,KB1,NO3,motor A-Lead-comb/Y1a -1 Y drive,brake +,cable,brake wire,in the motor cable
-1263,D2,motor A-Lead-comb/Y1a -1 Y drive,brake -,XZ,5.1,cable,brake wire,in the motor cable
-1264,D2,D2-01,motor plug 4,motor A-Lead-comb/Y1b 1 Y drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1265,D2,D2-01,encoder plug 4,motor A-Lead-comb/Y1b 1 Y drive,encoder plug,cable,cable,encoder cable 5.0 m
-1266,D2,XH,3.1,home switch A-Lead-comb/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.4"
-1267,D2,home switch A-Lead-comb/Y1,NO,D2-01,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.4"
-1268,D2,D2-01,22 4DO1,KB1,IN4,0.5,blue,the drive opens its brake itself
-1269,D2,KB1,NO4,motor A-Lead-comb/Y1b 1 Y drive,brake +,cable,brake wire,in the motor cable
-1270,D2,motor A-Lead-comb/Y1b 1 Y drive,brake -,XZ,5.2,cable,brake wire,in the motor cable
-1271,D2,D2-F1+,2.1,D2-02,VDC,2.5,black,"48 V, one wire for each drive"
-1272,D2,D2-02,GND,D2-F1-,2.1,2.5,black,zero of 48 V
-1273,D2,D2-02,13 DICOM,XZ,6.1,1,white-blue,inputs see 24 V as on
-1274,D2,D2-02,11 DOCOM,XZ,6.2,1,white-blue,zero of the brake outputs
-1275,D2,D2-02,housing,PE1,9,2.5,green-yellow,earth
-1276,D2,D2-02,motor plug 1,motor A-Lead-comb/Z3 braked Z servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1277,D2,D2-02,encoder plug 1,motor A-Lead-comb/Z3 braked Z servo,encoder plug,cable,cable,encoder cable 5.0 m
-1278,D2,XH,3.2,home switch A-Lead-comb/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.1"
-1279,D2,home switch A-Lead-comb/Z3,NO,D2-02,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.1"
-1280,D2,D2-02,7 1DO1,KB1,IN5,0.5,blue,the drive opens its brake itself
-1281,D2,KB1,NO5,motor A-Lead-comb/Z3 braked Z servo,brake +,cable,brake wire,in the motor cable
-1282,D2,motor A-Lead-comb/Z3 braked Z servo,brake -,XZ,7.1,cable,brake wire,in the motor cable
-1283,D2,D2-02,motor plug 2,motor A-Regrip-cradle/R7 Quarter stop rotary drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1284,D2,D2-02,encoder plug 2,motor A-Regrip-cradle/R7 Quarter stop rotary drive,encoder plug,cable,cable,encoder cable 5.0 m
-1285,D2,XH,4.1,home switch A-Regrip-cradle/R7,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.2"
-1286,D2,home switch A-Regrip-cradle/R7,NO,D2-02,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.2"
-1287,D2,D2-02,motor plug 3,motor A-Regrip-cradle/Y4 Y belt servo,A+ A- B+ B-,cable,cable,motor cable 3.0 m
-1288,D2,D2-02,encoder plug 3,motor A-Regrip-cradle/Y4 Y belt servo,encoder plug,cable,cable,encoder cable 3.0 m
-1289,D2,XH,4.2,home switch A-Regrip-cradle/Y4,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.3"
-1290,D2,home switch A-Regrip-cradle/Y4,NO,D2-02,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.3"
-1291,D2,D2-02,21 3DO1,KB1,IN6,0.5,blue,the drive opens its brake itself
-1292,D2,KB1,NO6,motor A-Regrip-cradle/Y4 Y belt servo,brake +,cable,brake wire,in the motor cable
-1293,D2,motor A-Regrip-cradle/Y4 Y belt servo,brake -,XZ,7.2,cable,brake wire,in the motor cable
-1294,D2,D2-02,motor plug 4,motor A-Regrip-cradle/Z6 Z braked screw,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1295,D2,D2-02,encoder plug 4,motor A-Regrip-cradle/Z6 Z braked screw,encoder plug,cable,cable,encoder cable 5.0 m
-1296,D2,XH,5.1,home switch A-Regrip-cradle/Z6,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.4"
-1297,D2,home switch A-Regrip-cradle/Z6,NO,D2-02,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.4"
-1298,D2,D2-02,22 4DO1,KB1,IN7,0.5,blue,the drive opens its brake itself
-1299,D2,KB1,NO7,motor A-Regrip-cradle/Z6 Z braked screw,brake +,cable,brake wire,in the motor cable
-1300,D2,motor A-Regrip-cradle/Z6 Z braked screw,brake -,XZ,8.1,cable,brake wire,in the motor cable
-1301,D2,D2-F1+,2.2,D2-03,VDC,2.5,black,"48 V, one wire for each drive"
-1302,D2,D2-03,GND,D2-F1-,2.2,2.5,black,zero of 48 V
-1303,D2,D2-03,13 DICOM,XZ,8.2,1,white-blue,inputs see 24 V as on
-1304,D2,D2-03,11 DOCOM,XZ,9.1,1,white-blue,zero of the brake outputs
-1305,D2,D2-03,housing,PE1,10,2.5,green-yellow,earth
-1306,D2,D2-03,motor plug 1,motor A-Service-holder/R7a nutrunner-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1307,D2,D2-03,encoder plug 1,motor A-Service-holder/R7a nutrunner-1,encoder plug,cable,cable,encoder cable 5.0 m
-1308,D2,XH,5.2,home switch A-Service-holder/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-03.1"
-1309,D2,home switch A-Service-holder/R7,out,D2-03,1 1DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-03.1"
-1310,D2,home switch A-Service-holder/R7,-,XZ,9.2,0.44,black,"cable 4 x 0.44 mm2, D2-03.1"
-1311,D2,D2-03,motor plug 2,motor A-Service-holder/R7b nutrunner1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1312,D2,D2-03,encoder plug 2,motor A-Service-holder/R7b nutrunner1,encoder plug,cable,cable,encoder cable 5.0 m
-1313,D2,XH,6.1,home switch A-Service-holder/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-03.2"
-1314,D2,home switch A-Service-holder/R7,out,D2-03,2 2DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-03.2"
-1315,D2,home switch A-Service-holder/R7,-,XZ,10.1,0.44,black,"cable 4 x 0.44 mm2, D2-03.2"
-1316,D2,D2-03,motor plug 3,motor A-Service-holder/Y2 braked Y feed,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1317,D2,D2-03,encoder plug 3,motor A-Service-holder/Y2 braked Y feed,encoder plug,cable,cable,encoder cable 5.0 m
-1318,D2,XH,6.2,home switch A-Service-holder/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-03.3"
-1319,D2,home switch A-Service-holder/Y2,NO,D2-03,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-03.3"
-1320,D2,D2-03,21 3DO1,KB1,IN8,0.5,blue,the drive opens its brake itself
-1321,D2,KB1,NO8,motor A-Service-holder/Y2 braked Y feed,brake +,cable,brake wire,in the motor cable
-1322,D2,motor A-Service-holder/Y2 braked Y feed,brake -,XZ,10.2,cable,brake wire,in the motor cable
-1323,D2,D2-03,motor plug 4,motor A-Service-holder/Z5 Z electric slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1324,D2,D2-03,encoder plug 4,motor A-Service-holder/Z5 Z electric slide,encoder plug,cable,cable,encoder cable 5.0 m
-1325,D2,XH,7.1,home switch A-Service-holder/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D2-03.4"
-1326,D2,home switch A-Service-holder/Z5,NO,D2-03,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-03.4"
-1327,D2,D2-03,22 4DO1,KB1,IN9,0.5,blue,the drive opens its brake itself
-1328,D2,KB1,NO9,motor A-Service-holder/Z5 Z electric slide,brake +,cable,brake wire,in the motor cable
-1329,D2,motor A-Service-holder/Z5 Z electric slide,brake -,XZ,11.1,cable,brake wire,in the motor cable
-1330,D2,D2-F1+,3.1,D2-04,VDC,2.5,black,"48 V, one wire for each drive"
-1331,D2,D2-04,GND,D2-F1-,3.1,2.5,black,zero of 48 V
-1332,D2,D2-04,13 DICOM,XZ,11.2,1,white-blue,inputs see 24 V as on
-1333,D2,D2-04,11 DOCOM,XZ,12.1,1,white-blue,zero of the brake outputs
-1334,D2,D2-04,housing,PE1,11,2.5,green-yellow,earth
-1335,D2,D2-04,motor plug 1,motor C-Dry-pattern-bench/R4 servo reducer,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1336,D2,D2-04,encoder plug 1,motor C-Dry-pattern-bench/R4 servo reducer,encoder plug,cable,cable,encoder cable 5.0 m
-1337,D2,XH,7.2,home switch C-Dry-pattern-bench/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.1"
-1338,D2,home switch C-Dry-pattern-bench/R4,NO,D2-04,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.1"
-1339,D2,D2-04,motor plug 2,motor C-Dry-pattern-bench/X1 linear stage,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1340,D2,D2-04,encoder plug 2,motor C-Dry-pattern-bench/X1 linear stage,encoder plug,cable,cable,encoder cable 5.0 m
-1341,D2,XH,8.1,home switch C-Dry-pattern-bench/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.2"
-1342,D2,home switch C-Dry-pattern-bench/X1,NO,D2-04,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.2"
-1343,D2,D2-04,motor plug 3,motor C-Forge-verification/X1 X linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1344,D2,D2-04,encoder plug 3,motor C-Forge-verification/X1 X linear motor,encoder plug,cable,cable,encoder cable 10.0 m
-1345,D2,XH,8.2,home switch C-Forge-verification/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.3"
-1346,D2,home switch C-Forge-verification/X1,NO,D2-04,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.3"
-1347,D2,D2-04,motor plug 4,motor C-Forge-verification/Y2a Y servo -145,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1348,D2,D2-04,encoder plug 4,motor C-Forge-verification/Y2a Y servo -145,encoder plug,cable,cable,encoder cable 10.0 m
-1349,D2,XH,9.1,home switch C-Forge-verification/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.4"
-1350,D2,home switch C-Forge-verification/Y2,NO,D2-04,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.4"
-1351,D2,D2-F1+,3.2,D2-05,VDC,2.5,black,"48 V, one wire for each drive"
-1352,D2,D2-05,GND,D2-F1-,3.2,2.5,black,zero of 48 V
-1353,D2,D2-05,13 DICOM,XZ,12.2,1,white-blue,inputs see 24 V as on
-1354,D2,D2-05,11 DOCOM,XZ,13.1,1,white-blue,zero of the brake outputs
-1355,D2,D2-05,housing,PE1,12,2.5,green-yellow,earth
-1356,D2,D2-05,motor plug 1,motor C-Forge-verification/Y2b Y servo 115,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1357,D2,D2-05,encoder plug 1,motor C-Forge-verification/Y2b Y servo 115,encoder plug,cable,cable,encoder cable 10.0 m
-1358,D2,XH,9.2,home switch C-Forge-verification/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.1"
-1359,D2,home switch C-Forge-verification/Y2,NO,D2-05,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.1"
-1360,D2,D2-05,motor plug 2,motor C-Offline-controls/Y1a Brake belt axis0,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1361,D2,D2-05,encoder plug 2,motor C-Offline-controls/Y1a Brake belt axis0,encoder plug,cable,cable,encoder cable 5.0 m
-1362,D2,XH,10.1,home switch C-Offline-controls/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.2"
-1363,D2,home switch C-Offline-controls/Y1,NO,D2-05,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.2"
-1364,D2,D2-05,8 2DO1,KB1,IN10,0.5,blue,the drive opens its brake itself
-1365,D2,KB1,NO10,motor C-Offline-controls/Y1a Brake belt axis0,brake +,cable,brake wire,in the motor cable
-1366,D2,motor C-Offline-controls/Y1a Brake belt axis0,brake -,XZ,13.2,cable,brake wire,in the motor cable
-1367,D2,D2-05,motor plug 3,motor C-Offline-controls/Y1b Brake belt axis1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1368,D2,D2-05,encoder plug 3,motor C-Offline-controls/Y1b Brake belt axis1,encoder plug,cable,cable,encoder cable 5.0 m
-1369,D2,XH,10.2,home switch C-Offline-controls/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.3"
-1370,D2,home switch C-Offline-controls/Y1,NO,D2-05,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.3"
-1371,D2,D2-05,21 3DO1,KB1,IN11,0.5,blue,the drive opens its brake itself
-1372,D2,KB1,NO11,motor C-Offline-controls/Y1b Brake belt axis1,brake +,cable,brake wire,in the motor cable
-1373,D2,motor C-Offline-controls/Y1b Brake belt axis1,brake -,XZ,14.1,cable,brake wire,in the motor cable
-1374,D2,D2-05,motor plug 4,motor C-Offline-controls/Z2 Braked vertical guide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1375,D2,D2-05,encoder plug 4,motor C-Offline-controls/Z2 Braked vertical guide,encoder plug,cable,cable,encoder cable 5.0 m
-1376,D2,XH,11.1,home switch C-Offline-controls/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.4"
-1377,D2,home switch C-Offline-controls/Z2,NO,D2-05,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.4"
-1378,D2,D2-05,22 4DO1,KB1,IN12,0.5,blue,the drive opens its brake itself
-1379,D2,KB1,NO12,motor C-Offline-controls/Z2 Braked vertical guide,brake +,cable,brake wire,in the motor cable
-1380,D2,motor C-Offline-controls/Z2 Braked vertical guide,brake -,XZ,14.2,cable,brake wire,in the motor cable
-1381,D2,D2-F1+,4.1,D2-06,VDC,2.5,black,"48 V, one wire for each drive"
-1382,D2,D2-06,GND,D2-F1-,4.1,2.5,black,zero of 48 V
-1383,D2,D2-06,13 DICOM,XZ,15.1,1,white-blue,inputs see 24 V as on
-1384,D2,D2-06,11 DOCOM,XZ,15.2,1,white-blue,zero of the brake outputs
-1385,D2,D2-06,housing,PE1,13,2.5,green-yellow,earth
-1386,D2,D2-06,motor plug 1,motor C-Receiver-adapter/Y1a linear motor-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1387,D2,D2-06,encoder plug 1,motor C-Receiver-adapter/Y1a linear motor-1,encoder plug,cable,cable,encoder cable 5.0 m
-1388,D2,XH,11.2,home switch C-Receiver-adapter/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.1"
-1389,D2,home switch C-Receiver-adapter/Y1,NO,D2-06,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.1"
-1390,D2,D2-06,7 1DO1,KB1,IN13,0.5,blue,the drive opens its brake itself
-1391,D2,KB1,NO13,motor C-Receiver-adapter/Y1a linear motor-1,brake +,cable,brake wire,in the motor cable
-1392,D2,motor C-Receiver-adapter/Y1a linear motor-1,brake -,XZ,16.1,cable,brake wire,in the motor cable
-1393,D2,D2-06,motor plug 2,motor C-Receiver-adapter/Y1b linear motor1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1394,D2,D2-06,encoder plug 2,motor C-Receiver-adapter/Y1b linear motor1,encoder plug,cable,cable,encoder cable 5.0 m
-1395,D2,XH,12.1,home switch C-Receiver-adapter/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.2"
-1396,D2,home switch C-Receiver-adapter/Y1,NO,D2-06,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.2"
-1397,D2,D2-06,8 2DO1,KB1,IN14,0.5,blue,the drive opens its brake itself
-1398,D2,KB1,NO14,motor C-Receiver-adapter/Y1b linear motor1,brake +,cable,brake wire,in the motor cable
-1399,D2,motor C-Receiver-adapter/Y1b linear motor1,brake -,XZ,16.2,cable,brake wire,in the motor cable
-1400,D2,D2-06,motor plug 3,motor C-Receiver-adapter/Z2 linear forcer,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1401,D2,D2-06,encoder plug 3,motor C-Receiver-adapter/Z2 linear forcer,encoder plug,cable,cable,encoder cable 5.0 m
-1402,D2,XH,12.2,home switch C-Receiver-adapter/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.3"
-1403,D2,home switch C-Receiver-adapter/Z2,NO,D2-06,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.3"
-1404,D2,D2-06,21 3DO1,KB1,IN15,0.5,blue,the drive opens its brake itself
-1405,D2,KB1,NO15,motor C-Receiver-adapter/Z2 linear forcer,brake +,cable,brake wire,in the motor cable
-1406,D2,motor C-Receiver-adapter/Z2 linear forcer,brake -,XZ,17.1,cable,brake wire,in the motor cable
-1407,D2,D2-06,motor plug 4,motor E-Conversion/Y1 Drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1408,D2,D2-06,encoder plug 4,motor E-Conversion/Y1 Drive,encoder plug,cable,cable,encoder cable 5.0 m
-1409,D2,XH,13.1,home switch E-Conversion/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.4"
-1410,D2,home switch E-Conversion/Y1,NO,D2-06,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.4"
-1411,D2,D2-06,22 4DO1,KB1,IN16,0.5,blue,the drive opens its brake itself
-1412,D2,KB1,NO16,motor E-Conversion/Y1 Drive,brake +,cable,brake wire,in the motor cable
-1413,D2,motor E-Conversion/Y1 Drive,brake -,XZ,17.2,cable,brake wire,in the motor cable
-1414,D2,D2-F1+,4.2,D2-07,VDC,2.5,black,"48 V, one wire for each drive"
-1415,D2,D2-07,GND,D2-F1-,4.2,2.5,black,zero of 48 V
-1416,D2,D2-07,13 DICOM,XZ,18.1,1,white-blue,inputs see 24 V as on
-1417,D2,D2-07,11 DOCOM,XZ,18.2,1,white-blue,zero of the brake outputs
-1418,D2,D2-07,housing,PE1,14,2.5,green-yellow,earth
-1419,D2,D2-07,motor plug 1,motor E-Distribution/Y1a Servo guide -135,A+ A- B+ B-,cable,cable,motor cable 3.0 m
-1420,D2,D2-07,encoder plug 1,motor E-Distribution/Y1a Servo guide -135,encoder plug,cable,cable,encoder cable 3.0 m
-1421,D2,XH,13.2,home switch E-Distribution/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-07.1"
-1422,D2,home switch E-Distribution/Y1,NO,D2-07,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-07.1"
-1423,D2,D2-07,motor plug 2,motor E-Distribution/Y1b Servo guide 105,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1424,D2,D2-07,encoder plug 2,motor E-Distribution/Y1b Servo guide 105,encoder plug,cable,cable,encoder cable 5.0 m
-1425,D2,XH,14.1,home switch E-Distribution/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-07.2"
-1426,D2,home switch E-Distribution/Y1,NO,D2-07,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-07.2"
-1427,D2,D2-07,motor plug 3,motor E-Distribution/Z2 Braked guided ram,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1428,D2,D2-07,encoder plug 3,motor E-Distribution/Z2 Braked guided ram,encoder plug,cable,cable,encoder cable 5.0 m
-1429,D2,XH,14.2,home switch E-Distribution/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-07.3"
-1430,D2,home switch E-Distribution/Z2,NO,D2-07,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-07.3"
-1431,D2,D2-07,21 3DO1,KB2,IN1,0.5,blue,the drive opens its brake itself
-1432,D2,KB2,NO1,motor E-Distribution/Z2 Braked guided ram,brake +,cable,brake wire,in the motor cable
-1433,D2,motor E-Distribution/Z2 Braked guided ram,brake -,XZ,19.1,cable,brake wire,in the motor cable
-1434,D2,D2-07,motor plug 4,motor E-Drive/R2 M017 servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1435,D2,D2-07,encoder plug 4,motor E-Drive/R2 M017 servo,encoder plug,cable,cable,encoder cable 5.0 m
-1436,D2,XH,15.1,home switch E-Drive/R2,+,0.44,red,"cable 4 x 0.44 mm2, D2-07.4"
-1437,D2,home switch E-Drive/R2,out,D2-07,16 4DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-07.4"
-1438,D2,home switch E-Drive/R2,-,XZ,19.2,0.44,black,"cable 4 x 0.44 mm2, D2-07.4"
-1439,D2,G:D2-F2,+V,Q:D2-F2,1,4,black,48 V
-1440,D2,Q:D2-F2,2,D2-F2+,1.1,4,black,48 V
-1441,D2,G:D2-F2,-V,D2-F2-,1.1,4,black,zero of 48 V
-1442,D2,G:D2-F2,PE,PE1,15,2.5,green-yellow,earth
-1443,D2,D2-F2+,1.2,D2-08,VDC,2.5,black,"48 V, one wire for each drive"
-1444,D2,D2-08,GND,D2-F2-,1.2,2.5,black,zero of 48 V
-1445,D2,D2-08,13 DICOM,XZ,20.1,1,white-blue,inputs see 24 V as on
-1446,D2,D2-08,11 DOCOM,XZ,20.2,1,white-blue,zero of the brake outputs
-1447,D2,D2-08,housing,PE1,16,2.5,green-yellow,earth
-1448,D2,D2-08,motor plug 1,motor E-Drive/Y1 Brake screw stage,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1449,D2,D2-08,encoder plug 1,motor E-Drive/Y1 Brake screw stage,encoder plug,cable,cable,encoder cable 5.0 m
-1450,D2,XH,15.2,home switch E-Drive/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.1"
-1451,D2,home switch E-Drive/Y1,NO,D2-08,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.1"
-1452,D2,D2-08,motor plug 2,motor E-Harness/Y1a -1telescopic servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1453,D2,D2-08,encoder plug 2,motor E-Harness/Y1a -1telescopic servo,encoder plug,cable,cable,encoder cable 5.0 m
-1454,D2,XH,16.1,home switch E-Harness/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.2"
-1455,D2,home switch E-Harness/Y1,NO,D2-08,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.2"
-1456,D2,D2-08,8 2DO1,KB2,IN2,0.5,blue,the drive opens its brake itself
-1457,D2,KB2,NO2,motor E-Harness/Y1a -1telescopic servo,brake +,cable,brake wire,in the motor cable
-1458,D2,motor E-Harness/Y1a -1telescopic servo,brake -,XZ,21.1,cable,brake wire,in the motor cable
-1459,D2,D2-08,motor plug 3,motor E-Harness/Y1b 1telescopic servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1460,D2,D2-08,encoder plug 3,motor E-Harness/Y1b 1telescopic servo,encoder plug,cable,cable,encoder cable 5.0 m
-1461,D2,XH,16.2,home switch E-Harness/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.3"
-1462,D2,home switch E-Harness/Y1,NO,D2-08,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.3"
-1463,D2,D2-08,21 3DO1,KB2,IN3,0.5,blue,the drive opens its brake itself
-1464,D2,KB2,NO3,motor E-Harness/Y1b 1telescopic servo,brake +,cable,brake wire,in the motor cable
-1465,D2,motor E-Harness/Y1b 1telescopic servo,brake -,XZ,21.2,cable,brake wire,in the motor cable
-1466,D2,D2-08,motor plug 4,motor E-Harness/Z3 mast,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1467,D2,D2-08,encoder plug 4,motor E-Harness/Z3 mast,encoder plug,cable,cable,encoder cable 5.0 m
-1468,D2,XH,17.1,home switch E-Harness/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.4"
-1469,D2,home switch E-Harness/Z3,NO,D2-08,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.4"
-1470,D2,D2-08,22 4DO1,KB2,IN4,0.5,blue,the drive opens its brake itself
-1471,D2,KB2,NO4,motor E-Harness/Z3 mast,brake +,cable,brake wire,in the motor cable
-1472,D2,motor E-Harness/Z3 mast,brake -,XZ,22.1,cable,brake wire,in the motor cable
-1473,D2,D2-F2+,2.1,D2-09,VDC,2.5,black,"48 V, one wire for each drive"
-1474,D2,D2-09,GND,D2-F2-,2.1,2.5,black,zero of 48 V
-1475,D2,D2-09,13 DICOM,XZ,22.2,1,white-blue,inputs see 24 V as on
-1476,D2,D2-09,11 DOCOM,XZ,23.1,1,white-blue,zero of the brake outputs
-1477,D2,D2-09,housing,PE1,17,2.5,green-yellow,earth
-1478,D2,D2-09,motor plug 1,motor E-Linear/X1 F240 X motor rail,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1479,D2,D2-09,encoder plug 1,motor E-Linear/X1 F240 X motor rail,encoder plug,cable,cable,encoder cable 5.0 m
-1480,D2,XH,17.2,home switch E-Linear/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.1"
-1481,D2,home switch E-Linear/X1,NO,D2-09,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.1"
-1482,D2,D2-09,motor plug 2,motor E-Linear/Y2 Y servo guide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1483,D2,D2-09,encoder plug 2,motor E-Linear/Y2 Y servo guide,encoder plug,cable,cable,encoder cable 5.0 m
-1484,D2,XH,18.1,home switch E-Linear/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.2"
-1485,D2,home switch E-Linear/Y2,NO,D2-09,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.2"
-1486,D2,D2-09,motor plug 3,motor E-Linear/Z3 braked Z slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1487,D2,D2-09,encoder plug 3,motor E-Linear/Z3 braked Z slide,encoder plug,cable,cable,encoder cable 5.0 m
-1488,D2,XH,18.2,home switch E-Linear/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.3"
-1489,D2,home switch E-Linear/Z3,NO,D2-09,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.3"
-1490,D2,D2-09,21 3DO1,KB2,IN5,0.5,blue,the drive opens its brake itself
-1491,D2,KB2,NO5,motor E-Linear/Z3 braked Z slide,brake +,cable,brake wire,in the motor cable
-1492,D2,motor E-Linear/Z3 braked Z slide,brake -,XZ,23.2,cable,brake wire,in the motor cable
-1493,D2,D2-09,motor plug 4,motor E-Metrology/R3 hollow servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1494,D2,D2-09,encoder plug 4,motor E-Metrology/R3 hollow servo,encoder plug,cable,cable,encoder cable 10.0 m
-1495,D2,XH,19.1,home switch E-Metrology/R3,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.4"
-1496,D2,home switch E-Metrology/R3,NO,D2-09,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.4"
-1497,D2,D2-F2+,2.2,D2-10,VDC,2.5,black,"48 V, one wire for each drive"
-1498,D2,D2-10,GND,D2-F2-,2.2,2.5,black,zero of 48 V
-1499,D2,D2-10,13 DICOM,XZ,24.1,1,white-blue,inputs see 24 V as on
-1500,D2,D2-10,11 DOCOM,XZ,24.2,1,white-blue,zero of the brake outputs
-1501,D2,D2-10,housing,PE1,18,2.5,green-yellow,earth
-1502,D2,D2-10,motor plug 1,motor E-Metrology/Y1 Y servo rail,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1503,D2,D2-10,encoder plug 1,motor E-Metrology/Y1 Y servo rail,encoder plug,cable,cable,encoder cable 10.0 m
-1504,D2,XH,19.2,home switch E-Metrology/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.1"
-1505,D2,home switch E-Metrology/Y1,NO,D2-10,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.1"
-1506,D2,D2-10,motor plug 2,motor E-Metrology/Z2 guided Z drive-46,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1507,D2,D2-10,encoder plug 2,motor E-Metrology/Z2 guided Z drive-46,encoder plug,cable,cable,encoder cable 10.0 m
-1508,D2,XH,20.1,home switch E-Metrology/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.2"
-1509,D2,home switch E-Metrology/Z2,NO,D2-10,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.2"
-1510,D2,D2-10,8 2DO1,KB2,IN6,0.5,blue,the drive opens its brake itself
-1511,D2,KB2,NO6,motor E-Metrology/Z2 guided Z drive-46,brake +,cable,brake wire,in the motor cable
-1512,D2,motor E-Metrology/Z2 guided Z drive-46,brake -,XZ,25.1,cable,brake wire,in the motor cable
-1513,D2,D2-10,motor plug 3,motor E-Rotary/R3 encoder servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1514,D2,D2-10,encoder plug 3,motor E-Rotary/R3 encoder servo,encoder plug,cable,cable,encoder cable 10.0 m
-1515,D2,XH,20.2,home switch E-Rotary/R3,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.3"
-1516,D2,home switch E-Rotary/R3,NO,D2-10,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.3"
-1517,D2,D2-10,motor plug 4,motor E-Rotary/Y1 feed motor,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1518,D2,D2-10,encoder plug 4,motor E-Rotary/Y1 feed motor,encoder plug,cable,cable,encoder cable 5.0 m
-1519,D2,XH,21.1,home switch E-Rotary/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.4"
-1520,D2,home switch E-Rotary/Y1,NO,D2-10,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.4"
-1521,D2,D2-F2+,3.1,D2-11,VDC,2.5,black,"48 V, one wire for each drive"
-1522,D2,D2-11,GND,D2-F2-,3.1,2.5,black,zero of 48 V
-1523,D2,D2-11,13 DICOM,XZ,25.2,1,white-blue,inputs see 24 V as on
-1524,D2,D2-11,11 DOCOM,XZ,26.1,1,white-blue,zero of the brake outputs
-1525,D2,D2-11,housing,PE1,19,2.5,green-yellow,earth
-1526,D2,D2-11,motor plug 1,motor E-Rotary/Z2 braked Z guide-40,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1527,D2,D2-11,encoder plug 1,motor E-Rotary/Z2 braked Z guide-40,encoder plug,cable,cable,encoder cable 10.0 m
-1528,D2,XH,21.2,home switch E-Rotary/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.1"
-1529,D2,home switch E-Rotary/Z2,NO,D2-11,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.1"
-1530,D2,D2-11,7 1DO1,KB2,IN7,0.5,blue,the drive opens its brake itself
-1531,D2,KB2,NO7,motor E-Rotary/Z2 braked Z guide-40,brake +,cable,brake wire,in the motor cable
-1532,D2,motor E-Rotary/Z2 braked Z guide-40,brake -,XZ,26.2,cable,brake wire,in the motor cable
-1533,D2,D2-11,motor plug 2,motor E-Storage/Y2 Servo Y,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1534,D2,D2-11,encoder plug 2,motor E-Storage/Y2 Servo Y,encoder plug,cable,cable,encoder cable 10.0 m
-1535,D2,XH,22.1,home switch E-Storage/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.2"
-1536,D2,home switch E-Storage/Y2,NO,D2-11,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.2"
-1537,D2,D2-11,motor plug 3,motor E-Storage/Z3 Braked screw Z,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1538,D2,D2-11,encoder plug 3,motor E-Storage/Z3 Braked screw Z,encoder plug,cable,cable,encoder cable 10.0 m
-1539,D2,XH,22.2,home switch E-Storage/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.3"
-1540,D2,home switch E-Storage/Z3,NO,D2-11,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.3"
-1541,D2,D2-11,21 3DO1,KB2,IN8,0.5,blue,the drive opens its brake itself
-1542,D2,KB2,NO8,motor E-Storage/Z3 Braked screw Z,brake +,cable,brake wire,in the motor cable
-1543,D2,motor E-Storage/Z3 Braked screw Z,brake -,XZ,27.1,cable,brake wire,in the motor cable
-1544,D2,D2-11,motor plug 4,motor E-Winder/F11 Payoff brake,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1545,D2,D2-11,encoder plug 4,motor E-Winder/F11 Payoff brake,encoder plug,cable,cable,encoder cable 5.0 m
-1546,D2,XH,23.1,home switch E-Winder/F11,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.4"
-1547,D2,home switch E-Winder/F11,NO,D2-11,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.4"
-1548,D2,D2-F2+,3.2,D2-12,VDC,2.5,black,"48 V, one wire for each drive"
-1549,D2,D2-12,GND,D2-F2-,3.2,2.5,black,zero of 48 V
-1550,D2,D2-12,13 DICOM,XZ,27.2,1,white-blue,inputs see 24 V as on
-1551,D2,D2-12,11 DOCOM,XZ,28.1,1,white-blue,zero of the brake outputs
-1552,D2,D2-12,housing,PE1,20,2.5,green-yellow,earth
-1553,D2,D2-12,motor plug 1,motor E-Winder/R7 Servo bearing pair,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1554,D2,D2-12,encoder plug 1,motor E-Winder/R7 Servo bearing pair,encoder plug,cable,cable,encoder cable 5.0 m
-1555,D2,XH,23.2,home switch E-Winder/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-12.1"
-1556,D2,home switch E-Winder/R7,out,D2-12,1 1DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-12.1"
-1557,D2,home switch E-Winder/R7,-,XZ,28.2,0.44,black,"cable 4 x 0.44 mm2, D2-12.1"
-1558,D2,D2-12,motor plug 2,motor E-Winder/R9 Capstan drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1559,D2,D2-12,encoder plug 2,motor E-Winder/R9 Capstan drive,encoder plug,cable,cable,encoder cable 5.0 m
-1560,D2,XH,24.1,home switch E-Winder/R9,C,0.22,red,"cable 4 x 0.22 mm2, D2-12.2"
-1561,D2,home switch E-Winder/R9,NO,D2-12,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-12.2"
-1562,D2,D2-12,motor plug 3,motor E-Winder/Y2 Linear motor,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1563,D2,D2-12,encoder plug 3,motor E-Winder/Y2 Linear motor,encoder plug,cable,cable,encoder cable 5.0 m
-1564,D2,XH,24.2,home switch E-Winder/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-12.3"
-1565,D2,home switch E-Winder/Y2,NO,D2-12,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-12.3"
-1566,D2,D2-12,motor plug 4,motor H-Assembly-jig/R7a feed spindle-25,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1567,D2,D2-12,encoder plug 4,motor H-Assembly-jig/R7a feed spindle-25,encoder plug,cable,cable,encoder cable 5.0 m
-1568,D2,XH,25.1,home switch H-Assembly-jig/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-12.4"
-1569,D2,home switch H-Assembly-jig/R7,out,D2-12,16 4DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-12.4"
-1570,D2,home switch H-Assembly-jig/R7,-,XZ,29.1,0.44,black,"cable 4 x 0.44 mm2, D2-12.4"
-1571,D2,D2-F2+,4.1,D2-13,VDC,2.5,black,"48 V, one wire for each drive"
-1572,D2,D2-13,GND,D2-F2-,4.1,2.5,black,zero of 48 V
-1573,D2,D2-13,13 DICOM,XZ,29.2,1,white-blue,inputs see 24 V as on
-1574,D2,D2-13,11 DOCOM,XZ,30.1,1,white-blue,zero of the brake outputs
-1575,D2,D2-13,housing,PE1,21,2.5,green-yellow,earth
-1576,D2,D2-13,motor plug 1,motor H-Assembly-jig/R7b feed spindle25,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1577,D2,D2-13,encoder plug 1,motor H-Assembly-jig/R7b feed spindle25,encoder plug,cable,cable,encoder cable 5.0 m
-1578,D2,XH,25.2,home switch H-Assembly-jig/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-13.1"
-1579,D2,home switch H-Assembly-jig/R7,out,D2-13,1 1DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-13.1"
-1580,D2,home switch H-Assembly-jig/R7,-,XZ,30.2,0.44,black,"cable 4 x 0.44 mm2, D2-13.1"
-1581,D2,D2-13,motor plug 2,motor H-Datum-fixture/Y1 Servo rail,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1582,D2,D2-13,encoder plug 2,motor H-Datum-fixture/Y1 Servo rail,encoder plug,cable,cable,encoder cable 10.0 m
-1583,D2,XH,26.1,home switch H-Datum-fixture/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-13.2"
-1584,D2,home switch H-Datum-fixture/Y1,NO,D2-13,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-13.2"
-1585,D2,D2-13,motor plug 3,motor H-Datum-fixture/Z2 Brake ram,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1586,D2,D2-13,encoder plug 3,motor H-Datum-fixture/Z2 Brake ram,encoder plug,cable,cable,encoder cable 10.0 m
-1587,D2,XH,26.2,home switch H-Datum-fixture/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-13.3"
-1588,D2,home switch H-Datum-fixture/Z2,NO,D2-13,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-13.3"
-1589,D2,D2-13,21 3DO1,KB2,IN9,0.5,blue,the drive opens its brake itself
-1590,D2,KB2,NO9,motor H-Datum-fixture/Z2 Brake ram,brake +,cable,brake wire,in the motor cable
-1591,D2,motor H-Datum-fixture/Z2 Brake ram,brake -,XZ,31.1,cable,brake wire,in the motor cable
-1592,D2,D2-13,motor plug 4,motor H-Finishing/X1 X screw stage,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1593,D2,D2-13,encoder plug 4,motor H-Finishing/X1 X screw stage,encoder plug,cable,cable,encoder cable 10.0 m
-1594,D2,XH,27.1,home switch H-Finishing/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-13.4"
-1595,D2,home switch H-Finishing/X1,NO,D2-13,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-13.4"
-1596,D2,G:D2-F3,+V,Q:D2-F3,1,4,black,48 V
-1597,D2,Q:D2-F3,2,D2-F3+,1.1,4,black,48 V
-1598,D2,G:D2-F3,-V,D2-F3-,1.1,4,black,zero of 48 V
-1599,D2,G:D2-F3,PE,PE1,22,2.5,green-yellow,earth
-1600,D2,D2-F3+,1.2,D2-14,VDC,2.5,black,"48 V, one wire for each drive"
-1601,D2,D2-14,GND,D2-F3-,1.2,2.5,black,zero of 48 V
-1602,D2,D2-14,13 DICOM,XZ,31.2,1,white-blue,inputs see 24 V as on
-1603,D2,D2-14,11 DOCOM,XZ,32.1,1,white-blue,zero of the brake outputs
-1604,D2,D2-14,housing,PE1,23,2.5,green-yellow,earth
-1605,D2,D2-14,motor plug 1,motor H-Finishing/Y2a Servo way-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1606,D2,D2-14,encoder plug 1,motor H-Finishing/Y2a Servo way-1,encoder plug,cable,cable,encoder cable 5.0 m
-1607,D2,XH,27.2,home switch H-Finishing/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.1"
-1608,D2,home switch H-Finishing/Y2,NO,D2-14,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.1"
-1609,D2,D2-14,motor plug 2,motor H-Finishing/Y2b Servo way1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1610,D2,D2-14,encoder plug 2,motor H-Finishing/Y2b Servo way1,encoder plug,cable,cable,encoder cable 10.0 m
-1611,D2,XH,28.1,home switch H-Finishing/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.2"
-1612,D2,home switch H-Finishing/Y2,NO,D2-14,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.2"
-1613,D2,D2-14,motor plug 3,motor H-Finishing/Z3 Braked plunge,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1614,D2,D2-14,encoder plug 3,motor H-Finishing/Z3 Braked plunge,encoder plug,cable,cable,encoder cable 10.0 m
-1615,D2,XH,28.2,home switch H-Finishing/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.3"
-1616,D2,home switch H-Finishing/Z3,NO,D2-14,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.3"
-1617,D2,D2-14,21 3DO1,KB2,IN10,0.5,blue,the drive opens its brake itself
-1618,D2,KB2,NO10,motor H-Finishing/Z3 Braked plunge,brake +,cable,brake wire,in the motor cable
-1619,D2,motor H-Finishing/Z3 Braked plunge,brake -,XZ,32.2,cable,brake wire,in the motor cable
-1620,D2,D2-14,motor plug 4,motor H-Form-press/R4 Brake servo,A+ A- B+ B-,cable,cable,motor cable 3.0 m
-1621,D2,D2-14,encoder plug 4,motor H-Form-press/R4 Brake servo,encoder plug,cable,cable,encoder cable 3.0 m
-1622,D2,XH,29.1,home switch H-Form-press/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.4"
-1623,D2,home switch H-Form-press/R4,NO,D2-14,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.4"
-1624,D2,D2-F3+,2.1,D2-15,VDC,2.5,black,"48 V, one wire for each drive"
-1625,D2,D2-15,GND,D2-F3-,2.1,2.5,black,zero of 48 V
-1626,D2,D2-15,13 DICOM,XZ,33.1,1,white-blue,inputs see 24 V as on
-1627,D2,D2-15,11 DOCOM,XZ,33.2,1,white-blue,zero of the brake outputs
-1628,D2,D2-15,housing,PE1,24,2.5,green-yellow,earth
-1629,D2,D2-15,motor plug 1,motor H-Form-press/Y1 Servo track,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1630,D2,D2-15,encoder plug 1,motor H-Form-press/Y1 Servo track,encoder plug,cable,cable,encoder cable 5.0 m
-1631,D2,XH,29.2,home switch H-Form-press/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.1"
-1632,D2,home switch H-Form-press/Y1,NO,D2-15,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.1"
-1633,D2,D2-15,motor plug 2,motor H-Form-press/Z2 Brake cylinder,A+ A- B+ B-,cable,cable,motor cable 3.0 m
-1634,D2,D2-15,encoder plug 2,motor H-Form-press/Z2 Brake cylinder,encoder plug,cable,cable,encoder cable 3.0 m
-1635,D2,XH,30.1,home switch H-Form-press/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.2"
-1636,D2,home switch H-Form-press/Z2,NO,D2-15,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.2"
-1637,D2,D2-15,8 2DO1,KB2,IN11,0.5,blue,the drive opens its brake itself
-1638,D2,KB2,NO11,motor H-Form-press/Z2 Brake cylinder,brake +,cable,brake wire,in the motor cable
-1639,D2,motor H-Form-press/Z2 Brake cylinder,brake -,XZ,34.1,cable,brake wire,in the motor cable
-1640,D2,D2-15,motor plug 3,motor H-Turning/X1 Feed motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1641,D2,D2-15,encoder plug 3,motor H-Turning/X1 Feed motor,encoder plug,cable,cable,encoder cable 10.0 m
-1642,D2,XH,30.2,home switch H-Turning/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.3"
-1643,D2,home switch H-Turning/X1,NO,D2-15,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.3"
-1644,D2,D2-15,motor plug 4,motor H-Turning/Z4 Guided electric lift,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1645,D2,D2-15,encoder plug 4,motor H-Turning/Z4 Guided electric lift,encoder plug,cable,cable,encoder cable 10.0 m
-1646,D2,XH,31.1,home switch H-Turning/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.4"
-1647,D2,home switch H-Turning/Z4,NO,D2-15,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.4"
-1648,D2,D2-15,22 4DO1,KB2,IN12,0.5,blue,the drive opens its brake itself
-1649,D2,KB2,NO12,motor H-Turning/Z4 Guided electric lift,brake +,cable,brake wire,in the motor cable
-1650,D2,motor H-Turning/Z4 Guided electric lift,brake -,XZ,34.2,cable,brake wire,in the motor cable
-1651,D2,D2-F3+,2.2,D2-16,VDC,2.5,black,"48 V, one wire for each drive"
-1652,D2,D2-16,GND,D2-F3-,2.2,2.5,black,zero of 48 V
-1653,D2,D2-16,13 DICOM,XZ,35.1,1,white-blue,inputs see 24 V as on
-1654,D2,D2-16,11 DOCOM,XZ,35.2,1,white-blue,zero of the brake outputs
-1655,D2,D2-16,housing,PE2,1,2.5,green-yellow,earth
-1656,D2,D2-16,motor plug 1,motor L-Dispatch-station/Y1 Belt servo axis,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1657,D2,D2-16,encoder plug 1,motor L-Dispatch-station/Y1 Belt servo axis,encoder plug,cable,cable,encoder cable 5.0 m
-1658,D2,XH,31.2,home switch L-Dispatch-station/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.1"
-1659,D2,home switch L-Dispatch-station/Y1,NO,D2-16,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.1"
-1660,D2,D2-16,motor plug 2,motor L-Lot-gate/Y1 Servo linear guide,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1661,D2,D2-16,encoder plug 2,motor L-Lot-gate/Y1 Servo linear guide,encoder plug,cable,cable,encoder cable 10.0 m
-1662,D2,XH,32.1,home switch L-Lot-gate/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.2"
-1663,D2,home switch L-Lot-gate/Y1,NO,D2-16,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.2"
-1664,D2,D2-16,motor plug 3,motor N01/F4a transfer belt-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1665,D2,D2-16,encoder plug 3,motor N01/F4a transfer belt-1,encoder plug,cable,cable,encoder cable 10.0 m
-1666,D2,XH,32.2,home switch N01/F4,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.3"
-1667,D2,home switch N01/F4,NO,D2-16,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.3"
-1668,D2,D2-16,motor plug 4,motor N01/F4b transfer belt1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1669,D2,D2-16,encoder plug 4,motor N01/F4b transfer belt1,encoder plug,cable,cable,encoder cable 10.0 m
-1670,D2,XH,33.1,home switch N01/F4,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.4"
-1671,D2,home switch N01/F4,NO,D2-16,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.4"
-1672,D2,G:D2-F4,+V,Q:D2-F4,1,4,black,48 V
-1673,D2,Q:D2-F4,2,D2-F4+,1.1,4,black,48 V
-1674,D2,G:D2-F4,-V,D2-F4-,1.1,4,black,zero of 48 V
-1675,D2,G:D2-F4,PE,PE2,2,2.5,green-yellow,earth
-1676,D2,D2-F4+,1.2,D2-17,VDC,2.5,black,"48 V, one wire for each drive"
-1677,D2,D2-17,GND,D2-F4-,1.2,2.5,black,zero of 48 V
-1678,D2,D2-17,13 DICOM,XZ,36.1,1,white-blue,inputs see 24 V as on
-1679,D2,D2-17,11 DOCOM,XZ,36.2,1,white-blue,zero of the brake outputs
-1680,D2,D2-17,housing,PE2,3,2.5,green-yellow,earth
-1681,D2,D2-17,motor plug 1,motor N01/X1 travel servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1682,D2,D2-17,encoder plug 1,motor N01/X1 travel servo,encoder plug,cable,cable,encoder cable 10.0 m
-1683,D2,XH,33.2,home switch N01/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.1"
-1684,D2,home switch N01/X1,NO,D2-17,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.1"
-1685,D2,D2-17,7 1DO1,KB2,IN13,0.5,blue,the drive opens its brake itself
-1686,D2,KB2,NO13,motor N01/X1 travel servo,brake +,cable,brake wire,in the motor cable
-1687,D2,motor N01/X1 travel servo,brake -,XZ,37.1,cable,brake wire,in the motor cable
-1688,D2,D2-17,motor plug 2,motor N01/X2 jaw drive-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1689,D2,D2-17,encoder plug 2,motor N01/X2 jaw drive-1,encoder plug,cable,cable,encoder cable 10.0 m
-1690,D2,XH,34.1,home switch N01/X2,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.2"
-1691,D2,home switch N01/X2,NO,D2-17,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.2"
-1692,D2,D2-17,8 2DO1,KB2,IN14,0.5,blue,the drive opens its brake itself
-1693,D2,KB2,NO14,motor N01/X2 jaw drive-1,brake +,cable,brake wire,in the motor cable
-1694,D2,motor N01/X2 jaw drive-1,brake -,XZ,37.2,cable,brake wire,in the motor cable
-1695,D2,D2-17,motor plug 3,motor N01/X3 jaw drive1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1696,D2,D2-17,encoder plug 3,motor N01/X3 jaw drive1,encoder plug,cable,cable,encoder cable 10.0 m
-1697,D2,XH,34.2,home switch N01/X3,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.3"
-1698,D2,home switch N01/X3,NO,D2-17,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.3"
-1699,D2,D2-17,21 3DO1,KB2,IN15,0.5,blue,the drive opens its brake itself
-1700,D2,KB2,NO15,motor N01/X3 jaw drive1,brake +,cable,brake wire,in the motor cable
-1701,D2,motor N01/X3 jaw drive1,brake -,XZ,38.1,cable,brake wire,in the motor cable
-1702,D2,D2-17,motor plug 4,motor N01/Y5a linear motor-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1703,D2,D2-17,encoder plug 4,motor N01/Y5a linear motor-1,encoder plug,cable,cable,encoder cable 10.0 m
-1704,D2,XH,35.1,home switch N01/Y5,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.4"
-1705,D2,home switch N01/Y5,NO,D2-17,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.4"
-1706,D2,D2-17,22 4DO1,KB2,IN16,0.5,blue,the drive opens its brake itself
-1707,D2,KB2,NO16,motor N01/Y5a linear motor-1,brake +,cable,brake wire,in the motor cable
-1708,D2,motor N01/Y5a linear motor-1,brake -,XZ,38.2,cable,brake wire,in the motor cable
-1709,D2,D2-F4+,2.1,D2-18,VDC,2.5,black,"48 V, one wire for each drive"
-1710,D2,D2-18,GND,D2-F4-,2.1,2.5,black,zero of 48 V
-1711,D2,D2-18,13 DICOM,XZ,39.1,1,white-blue,inputs see 24 V as on
-1712,D2,D2-18,11 DOCOM,XZ,39.2,1,white-blue,zero of the brake outputs
-1713,D2,D2-18,housing,PE2,4,2.5,green-yellow,earth
-1714,D2,D2-18,motor plug 1,motor N01/Y5b linear motor1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1715,D2,D2-18,encoder plug 1,motor N01/Y5b linear motor1,encoder plug,cable,cable,encoder cable 10.0 m
-1716,D2,XH,35.2,home switch N01/Y5,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.1"
-1717,D2,home switch N01/Y5,NO,D2-18,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.1"
-1718,D2,D2-18,7 1DO1,KB3,IN1,0.5,blue,the drive opens its brake itself
-1719,D2,KB3,NO1,motor N01/Y5b linear motor1,brake +,cable,brake wire,in the motor cable
-1720,D2,motor N01/Y5b linear motor1,brake -,XZ,40.1,cable,brake wire,in the motor cable
-1721,D2,D2-18,motor plug 2,motor N03/Y1a beltGuide-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1722,D2,D2-18,encoder plug 2,motor N03/Y1a beltGuide-1,encoder plug,cable,cable,encoder cable 5.0 m
-1723,D2,XH,36.1,home switch N03/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.2"
-1724,D2,home switch N03/Y1,NO,D2-18,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.2"
-1725,D2,D2-18,motor plug 3,motor N03/Y1b beltGuide1,A+ A- B+ B-,cable,cable,motor cable 3.0 m
-1726,D2,D2-18,encoder plug 3,motor N03/Y1b beltGuide1,encoder plug,cable,cable,encoder cable 3.0 m
-1727,D2,XH,36.2,home switch N03/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.3"
-1728,D2,home switch N03/Y1,NO,D2-18,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.3"
-1729,D2,D2-18,motor plug 4,motor N03/Z2 brakedZ,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1730,D2,D2-18,encoder plug 4,motor N03/Z2 brakedZ,encoder plug,cable,cable,encoder cable 5.0 m
-1731,D2,XH,37.1,home switch N03/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.4"
-1732,D2,home switch N03/Z2,NO,D2-18,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.4"
-1733,D2,D2-18,22 4DO1,KB3,IN2,0.5,blue,the drive opens its brake itself
-1734,D2,KB3,NO2,motor N03/Z2 brakedZ,brake +,cable,brake wire,in the motor cable
-1735,D2,motor N03/Z2 brakedZ,brake -,XZ,40.2,cable,brake wire,in the motor cable
-1736,D2,D2-F4+,2.2,D2-19,VDC,2.5,black,"48 V, one wire for each drive"
-1737,D2,D2-19,GND,D2-F4-,2.2,2.5,black,zero of 48 V
-1738,D2,D2-19,13 DICOM,XZ,41.1,1,white-blue,inputs see 24 V as on
-1739,D2,D2-19,11 DOCOM,XZ,41.2,1,white-blue,zero of the brake outputs
-1740,D2,D2-19,housing,PE2,5,2.5,green-yellow,earth
-1741,D2,D2-19,motor plug 1,motor N05/X1 Feed servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1742,D2,D2-19,encoder plug 1,motor N05/X1 Feed servo,encoder plug,cable,cable,encoder cable 10.0 m
-1743,D2,XH,37.2,home switch N05/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.1"
-1744,D2,home switch N05/X1,NO,D2-19,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.1"
-1745,D2,D2-19,motor plug 2,motor N05/X2 linear drive,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1746,D2,D2-19,encoder plug 2,motor N05/X2 linear drive,encoder plug,cable,cable,encoder cable 10.0 m
-1747,D2,XH,38.1,home switch N05/X2,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.2"
-1748,D2,home switch N05/X2,NO,D2-19,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.2"
-1749,D2,D2-19,motor plug 3,motor N05/Y3 Y servo way,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1750,D2,D2-19,encoder plug 3,motor N05/Y3 Y servo way,encoder plug,cable,cable,encoder cable 10.0 m
-1751,D2,XH,38.2,home switch N05/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.3"
-1752,D2,home switch N05/Y3,NO,D2-19,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.3"
-1753,D2,D2-19,21 3DO1,KB3,IN3,0.5,blue,the drive opens its brake itself
-1754,D2,KB3,NO3,motor N05/Y3 Y servo way,brake +,cable,brake wire,in the motor cable
-1755,D2,motor N05/Y3 Y servo way,brake -,XZ,42.1,cable,brake wire,in the motor cable
-1756,D2,D2-19,motor plug 4,motor N06/R4a Braked rotary-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1757,D2,D2-19,encoder plug 4,motor N06/R4a Braked rotary-1,encoder plug,cable,cable,encoder cable 10.0 m
-1758,D2,XH,39.1,home switch N06/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.4"
-1759,D2,home switch N06/R4,NO,D2-19,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.4"
-1760,D2,D2-F4+,3.1,D2-20,VDC,2.5,black,"48 V, one wire for each drive"
-1761,D2,D2-20,GND,D2-F4-,3.1,2.5,black,zero of 48 V
-1762,D2,D2-20,13 DICOM,XZ,42.2,1,white-blue,inputs see 24 V as on
-1763,D2,D2-20,11 DOCOM,XZ,43.1,1,white-blue,zero of the brake outputs
-1764,D2,D2-20,housing,PE2,6,2.5,green-yellow,earth
-1765,D2,D2-20,motor plug 1,motor N06/R4b Braked rotary1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1766,D2,D2-20,encoder plug 1,motor N06/R4b Braked rotary1,encoder plug,cable,cable,encoder cable 10.0 m
-1767,D2,XH,39.2,home switch N06/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.1"
-1768,D2,home switch N06/R4,NO,D2-20,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.1"
-1769,D2,D2-20,motor plug 2,motor N06/Y2a Y belt way-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1770,D2,D2-20,encoder plug 2,motor N06/Y2a Y belt way-1,encoder plug,cable,cable,encoder cable 10.0 m
-1771,D2,XH,40.1,home switch N06/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.2"
-1772,D2,home switch N06/Y2,NO,D2-20,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.2"
-1773,D2,D2-20,motor plug 3,motor N06/Y2b Y belt way1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1774,D2,D2-20,encoder plug 3,motor N06/Y2b Y belt way1,encoder plug,cable,cable,encoder cable 5.0 m
-1775,D2,XH,40.2,home switch N06/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.3"
-1776,D2,home switch N06/Y2,NO,D2-20,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.3"
-1777,D2,D2-20,motor plug 4,motor N06/Z3a Lift screw-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1778,D2,D2-20,encoder plug 4,motor N06/Z3a Lift screw-1,encoder plug,cable,cable,encoder cable 10.0 m
-1779,D2,XH,41.1,home switch N06/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.4"
-1780,D2,home switch N06/Z3,NO,D2-20,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.4"
-1781,D2,D2-20,22 4DO1,KB3,IN4,0.5,blue,the drive opens its brake itself
-1782,D2,KB3,NO4,motor N06/Z3a Lift screw-1,brake +,cable,brake wire,in the motor cable
-1783,D2,motor N06/Z3a Lift screw-1,brake -,XZ,43.2,cable,brake wire,in the motor cable
-1784,D2,D2-F4+,3.2,D2-21,VDC,2.5,black,"48 V, one wire for each drive"
-1785,D2,D2-21,GND,D2-F4-,3.2,2.5,black,zero of 48 V
-1786,D2,D2-21,13 DICOM,XZ,44.1,1,white-blue,inputs see 24 V as on
-1787,D2,D2-21,11 DOCOM,XZ,44.2,1,white-blue,zero of the brake outputs
-1788,D2,D2-21,housing,PE2,7,2.5,green-yellow,earth
-1789,D2,D2-21,motor plug 1,motor N06/Z3b Lift screw1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1790,D2,D2-21,encoder plug 1,motor N06/Z3b Lift screw1,encoder plug,cable,cable,encoder cable 10.0 m
-1791,D2,XH,41.2,home switch N06/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.1"
-1792,D2,home switch N06/Z3,NO,D2-21,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.1"
-1793,D2,D2-21,7 1DO1,KB3,IN5,0.5,blue,the drive opens its brake itself
-1794,D2,KB3,NO5,motor N06/Z3b Lift screw1,brake +,cable,brake wire,in the motor cable
-1795,D2,motor N06/Z3b Lift screw1,brake -,XZ,45.1,cable,brake wire,in the motor cable
-1796,D2,D2-21,motor plug 2,motor N10/Y3a servo rail-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1797,D2,D2-21,encoder plug 2,motor N10/Y3a servo rail-1,encoder plug,cable,cable,encoder cable 5.0 m
-1798,D2,XH,42.1,home switch N10/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.2"
-1799,D2,home switch N10/Y3,NO,D2-21,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.2"
-1800,D2,D2-21,motor plug 3,motor N10/Y3b servo rail1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1801,D2,D2-21,encoder plug 3,motor N10/Y3b servo rail1,encoder plug,cable,cable,encoder cable 5.0 m
-1802,D2,XH,42.2,home switch N10/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.3"
-1803,D2,home switch N10/Y3,NO,D2-21,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.3"
-1804,D2,D2-21,motor plug 4,motor N10/Y4 servo rail0,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1805,D2,D2-21,encoder plug 4,motor N10/Y4 servo rail0,encoder plug,cable,cable,encoder cable 5.0 m
-1806,D2,XH,43.1,home switch N10/Y4,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.4"
-1807,D2,home switch N10/Y4,NO,D2-21,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.4"
-1808,D2,D2-F4+,4.1,D2-22,VDC,2.5,black,"48 V, one wire for each drive"
-1809,D2,D2-22,GND,D2-F4-,4.1,2.5,black,zero of 48 V
-1810,D2,D2-22,13 DICOM,XZ,45.2,1,white-blue,inputs see 24 V as on
-1811,D2,D2-22,11 DOCOM,XZ,46.1,1,white-blue,zero of the brake outputs
-1812,D2,D2-22,housing,PE2,8,2.5,green-yellow,earth
-1813,D2,D2-22,motor plug 1,motor N10/Z5 nest lift,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1814,D2,D2-22,encoder plug 1,motor N10/Z5 nest lift,encoder plug,cable,cable,encoder cable 5.0 m
-1815,D2,XH,43.2,home switch N10/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D2-22.1"
-1816,D2,home switch N10/Z5,NO,D2-22,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-22.1"
-1817,D2,D2-22,7 1DO1,KB3,IN6,0.5,blue,the drive opens its brake itself
-1818,D2,KB3,NO6,motor N10/Z5 nest lift,brake +,cable,brake wire,in the motor cable
-1819,D2,motor N10/Z5 nest lift,brake -,XZ,46.2,cable,brake wire,in the motor cable
-1820,D2,D2-22,motor plug 2,motor N10/Z6a guided lift-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1821,D2,D2-22,encoder plug 2,motor N10/Z6a guided lift-1,encoder plug,cable,cable,encoder cable 5.0 m
-1822,D2,XH,44.1,home switch N10/Z6,C,0.22,red,"cable 4 x 0.22 mm2, D2-22.2"
-1823,D2,home switch N10/Z6,NO,D2-22,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-22.2"
-1824,D2,D2-22,8 2DO1,KB3,IN7,0.5,blue,the drive opens its brake itself
-1825,D2,KB3,NO7,motor N10/Z6a guided lift-1,brake +,cable,brake wire,in the motor cable
-1826,D2,motor N10/Z6a guided lift-1,brake -,XZ,47.1,cable,brake wire,in the motor cable
-1827,D2,D2-22,motor plug 3,motor N10/Z6b guided lift1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1828,D2,D2-22,encoder plug 3,motor N10/Z6b guided lift1,encoder plug,cable,cable,encoder cable 5.0 m
-1829,D2,XH,44.2,home switch N10/Z6,C,0.22,red,"cable 4 x 0.22 mm2, D2-22.3"
-1830,D2,home switch N10/Z6,NO,D2-22,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-22.3"
-1831,D2,D2-22,21 3DO1,KB3,IN8,0.5,blue,the drive opens its brake itself
-1832,D2,KB3,NO8,motor N10/Z6b guided lift1,brake +,cable,brake wire,in the motor cable
-1833,D2,motor N10/Z6b guided lift1,brake -,XZ,47.2,cable,brake wire,in the motor cable
-1834,D2,D2-22,motor plug 4,motor N11/R4 torque spindle,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1835,D2,D2-22,encoder plug 4,motor N11/R4 torque spindle,encoder plug,cable,cable,encoder cable 10.0 m
-1836,D2,XH,45.1,home switch N11/R4,+,0.44,red,"cable 4 x 0.44 mm2, D2-22.4"
-1837,D2,home switch N11/R4,out,D2-22,16 4DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-22.4"
-1838,D2,home switch N11/R4,-,XZ,48.1,0.44,black,"cable 4 x 0.44 mm2, D2-22.4"
-1839,D2,G:D2-F5,+V,Q:D2-F5,1,4,black,48 V
-1840,D2,Q:D2-F5,2,D2-F5+,1.1,4,black,48 V
-1841,D2,G:D2-F5,-V,D2-F5-,1.1,4,black,zero of 48 V
-1842,D2,G:D2-F5,PE,PE2,9,2.5,green-yellow,earth
-1843,D2,D2-F5+,1.2,D2-23,VDC,2.5,black,"48 V, one wire for each drive"
-1844,D2,D2-23,GND,D2-F5-,1.2,2.5,black,zero of 48 V
-1845,D2,D2-23,13 DICOM,XZ,48.2,1,white-blue,inputs see 24 V as on
-1846,D2,D2-23,11 DOCOM,XZ,49.1,1,white-blue,zero of the brake outputs
-1847,D2,D2-23,housing,PE2,10,2.5,green-yellow,earth
-1848,D2,D2-23,motor plug 1,motor N11/X1 X servo rail,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1849,D2,D2-23,encoder plug 1,motor N11/X1 X servo rail,encoder plug,cable,cable,encoder cable 10.0 m
-1850,D2,XH,45.2,home switch N11/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.1"
-1851,D2,home switch N11/X1,NO,D2-23,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.1"
-1852,D2,D2-23,motor plug 2,motor N11/Y2a powered conveyor-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1853,D2,D2-23,encoder plug 2,motor N11/Y2a powered conveyor-1,encoder plug,cable,cable,encoder cable 10.0 m
-1854,D2,XH,46.1,home switch N11/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.2"
-1855,D2,home switch N11/Y2,NO,D2-23,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.2"
-1856,D2,D2-23,motor plug 3,motor N11/Y2b powered conveyor1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1857,D2,D2-23,encoder plug 3,motor N11/Y2b powered conveyor1,encoder plug,cable,cable,encoder cable 10.0 m
-1858,D2,XH,46.2,home switch N11/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.3"
-1859,D2,home switch N11/Y2,NO,D2-23,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.3"
-1860,D2,D2-23,motor plug 4,motor N11/Z3 Z servo guide,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1861,D2,D2-23,encoder plug 4,motor N11/Z3 Z servo guide,encoder plug,cable,cable,encoder cable 10.0 m
-1862,D2,XH,47.1,home switch N11/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.4"
-1863,D2,home switch N11/Z3,NO,D2-23,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.4"
-1864,D2,D2-23,22 4DO1,KB3,IN9,0.5,blue,the drive opens its brake itself
-1865,D2,KB3,NO9,motor N11/Z3 Z servo guide,brake +,cable,brake wire,in the motor cable
-1866,D2,motor N11/Z3 Z servo guide,brake -,XZ,49.2,cable,brake wire,in the motor cable
-1867,D2,D2-F5+,2.1,D2-24,VDC,2.5,black,"48 V, one wire for each drive"
-1868,D2,D2-24,GND,D2-F5-,2.1,2.5,black,zero of 48 V
-1869,D2,D2-24,13 DICOM,XZ,50.1,1,white-blue,inputs see 24 V as on
-1870,D2,D2-24,11 DOCOM,XZ,50.2,1,white-blue,zero of the brake outputs
-1871,D2,D2-24,housing,PE2,11,2.5,green-yellow,earth
-1872,D2,D2-24,motor plug 1,motor N14/X1 X motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1873,D2,D2-24,encoder plug 1,motor N14/X1 X motor,encoder plug,cable,cable,encoder cable 10.0 m
-1874,D2,XH,47.2,home switch N14/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.1"
-1875,D2,home switch N14/X1,NO,D2-24,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.1"
-1876,D2,D2-24,7 1DO1,KB3,IN10,0.5,blue,the drive opens its brake itself
-1877,D2,KB3,NO10,motor N14/X1 X motor,brake +,cable,brake wire,in the motor cable
-1878,D2,motor N14/X1 X motor,brake -,XZ,51.1,cable,brake wire,in the motor cable
-1879,D2,D2-24,motor plug 2,motor N14/Y2a -408 linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1880,D2,D2-24,encoder plug 2,motor N14/Y2a -408 linear motor,encoder plug,cable,cable,encoder cable 10.0 m
-1881,D2,XH,48.1,home switch N14/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.2"
-1882,D2,home switch N14/Y2,NO,D2-24,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.2"
-1883,D2,D2-24,8 2DO1,KB3,IN11,0.5,blue,the drive opens its brake itself
-1884,D2,KB3,NO11,motor N14/Y2a -408 linear motor,brake +,cable,brake wire,in the motor cable
-1885,D2,motor N14/Y2a -408 linear motor,brake -,XZ,51.2,cable,brake wire,in the motor cable
-1886,D2,D2-24,motor plug 3,motor N14/Y2b 408 linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1887,D2,D2-24,encoder plug 3,motor N14/Y2b 408 linear motor,encoder plug,cable,cable,encoder cable 10.0 m
-1888,D2,XH,48.2,home switch N14/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.3"
-1889,D2,home switch N14/Y2,NO,D2-24,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.3"
-1890,D2,D2-24,21 3DO1,KB3,IN12,0.5,blue,the drive opens its brake itself
-1891,D2,KB3,NO12,motor N14/Y2b 408 linear motor,brake +,cable,brake wire,in the motor cable
-1892,D2,motor N14/Y2b 408 linear motor,brake -,XZ,52.1,cable,brake wire,in the motor cable
-1893,D2,D2-24,motor plug 4,motor N14/Z3 brake drive,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1894,D2,D2-24,encoder plug 4,motor N14/Z3 brake drive,encoder plug,cable,cable,encoder cable 10.0 m
-1895,D2,XH,49.1,home switch N14/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.4"
-1896,D2,home switch N14/Z3,NO,D2-24,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.4"
-1897,D2,D2-24,22 4DO1,KB3,IN13,0.5,blue,the drive opens its brake itself
-1898,D2,KB3,NO13,motor N14/Z3 brake drive,brake +,cable,brake wire,in the motor cable
-1899,D2,motor N14/Z3 brake drive,brake -,XZ,52.2,cable,brake wire,in the motor cable
-1900,D2,D2-F5+,2.2,D2-25,VDC,2.5,black,"48 V, one wire for each drive"
-1901,D2,D2-25,GND,D2-F5-,2.2,2.5,black,zero of 48 V
-1902,D2,D2-25,13 DICOM,XZ,53.1,1,white-blue,inputs see 24 V as on
-1903,D2,D2-25,11 DOCOM,XZ,53.2,1,white-blue,zero of the brake outputs
-1904,D2,D2-25,housing,PE2,12,2.5,green-yellow,earth
-1905,D2,D2-25,motor plug 1,motor N15/Y2 belt axis,A+ A- B+ B-,cable,cable,motor cable 3.0 m
-1906,D2,D2-25,encoder plug 1,motor N15/Y2 belt axis,encoder plug,cable,cable,encoder cable 3.0 m
-1907,D2,XH,49.2,home switch N15/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.1"
-1908,D2,home switch N15/Y2,NO,D2-25,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.1"
-1909,D2,D2-25,7 1DO1,KB3,IN14,0.5,blue,the drive opens its brake itself
-1910,D2,KB3,NO14,motor N15/Y2 belt axis,brake +,cable,brake wire,in the motor cable
-1911,D2,motor N15/Y2 belt axis,brake -,XZ,54.1,cable,brake wire,in the motor cable
-1912,D2,D2-25,motor plug 2,motor N15/Y3 guided cam drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1913,D2,D2-25,encoder plug 2,motor N15/Y3 guided cam drive,encoder plug,cable,cable,encoder cable 5.0 m
-1914,D2,XH,50.1,home switch N15/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.2"
-1915,D2,home switch N15/Y3,NO,D2-25,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.2"
-1916,D2,D2-25,8 2DO1,KB3,IN15,0.5,blue,the drive opens its brake itself
-1917,D2,KB3,NO15,motor N15/Y3 guided cam drive,brake +,cable,brake wire,in the motor cable
-1918,D2,motor N15/Y3 guided cam drive,brake -,XZ,54.2,cable,brake wire,in the motor cable
-1919,D2,D2-25,motor plug 3,motor N15/Z4 lift drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1920,D2,D2-25,encoder plug 3,motor N15/Z4 lift drive,encoder plug,cable,cable,encoder cable 5.0 m
-1921,D2,XH,50.2,home switch N15/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.3"
-1922,D2,home switch N15/Z4,NO,D2-25,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.3"
-1923,D2,D2-25,21 3DO1,KB3,IN16,0.5,blue,the drive opens its brake itself
-1924,D2,KB3,NO16,motor N15/Z4 lift drive,brake +,cable,brake wire,in the motor cable
-1925,D2,motor N15/Z4 lift drive,brake -,XZ,55.1,cable,brake wire,in the motor cable
-1926,D2,D2-25,motor plug 4,motor N17/F5a Powered belt -86,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1927,D2,D2-25,encoder plug 4,motor N17/F5a Powered belt -86,encoder plug,cable,cable,encoder cable 5.0 m
-1928,D2,XH,51.1,home switch N17/F5,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.4"
-1929,D2,home switch N17/F5,NO,D2-25,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.4"
-1930,D2,D2-F5+,3.1,D2-26,VDC,2.5,black,"48 V, one wire for each drive"
-1931,D2,D2-26,GND,D2-F5-,3.1,2.5,black,zero of 48 V
-1932,D2,D2-26,13 DICOM,XZ,55.2,1,white-blue,inputs see 24 V as on
-1933,D2,D2-26,11 DOCOM,XZ,56.1,1,white-blue,zero of the brake outputs
-1934,D2,D2-26,housing,PE2,13,2.5,green-yellow,earth
-1935,D2,D2-26,motor plug 1,motor N17/F5b Powered belt 30,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1936,D2,D2-26,encoder plug 1,motor N17/F5b Powered belt 30,encoder plug,cable,cable,encoder cable 5.0 m
-1937,D2,XH,51.2,home switch N17/F5,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.1"
-1938,D2,home switch N17/F5,NO,D2-26,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.1"
-1939,D2,D2-26,motor plug 2,motor N17/X1 Roof servo guide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1940,D2,D2-26,encoder plug 2,motor N17/X1 Roof servo guide,encoder plug,cable,cable,encoder cable 5.0 m
-1941,D2,XH,52.1,home switch N17/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.2"
-1942,D2,home switch N17/X1,NO,D2-26,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.2"
-1943,D2,D2-26,8 2DO1,KB4,IN1,0.5,blue,the drive opens its brake itself
-1944,D2,KB4,NO1,motor N17/X1 Roof servo guide,brake +,cable,brake wire,in the motor cable
-1945,D2,motor N17/X1 Roof servo guide,brake -,XZ,56.2,cable,brake wire,in the motor cable
-1946,D2,D2-26,motor plug 3,motor S-Dry-exchange/X1 entry slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1947,D2,D2-26,encoder plug 3,motor S-Dry-exchange/X1 entry slide,encoder plug,cable,cable,encoder cable 5.0 m
-1948,D2,XH,52.2,home switch S-Dry-exchange/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.3"
-1949,D2,home switch S-Dry-exchange/X1,NO,D2-26,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.3"
-1950,D2,D2-26,21 3DO1,KB4,IN2,0.5,blue,the drive opens its brake itself
-1951,D2,KB4,NO2,motor S-Dry-exchange/X1 entry slide,brake +,cable,brake wire,in the motor cable
-1952,D2,motor S-Dry-exchange/X1 entry slide,brake -,XZ,57.1,cable,brake wire,in the motor cable
-1953,D2,D2-26,motor plug 4,motor S-Dry-exchange/X2 exit slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1954,D2,D2-26,encoder plug 4,motor S-Dry-exchange/X2 exit slide,encoder plug,cable,cable,encoder cable 5.0 m
-1955,D2,XH,53.1,home switch S-Dry-exchange/X2,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.4"
-1956,D2,home switch S-Dry-exchange/X2,NO,D2-26,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.4"
-1957,D2,D2-26,22 4DO1,KB4,IN3,0.5,blue,the drive opens its brake itself
-1958,D2,KB4,NO3,motor S-Dry-exchange/X2 exit slide,brake +,cable,brake wire,in the motor cable
-1959,D2,motor S-Dry-exchange/X2 exit slide,brake -,XZ,57.2,cable,brake wire,in the motor cable
-1960,D2,D2-F5+,3.2,D2-27,VDC,2.5,black,"48 V, one wire for each drive"
-1961,D2,D2-27,GND,D2-F5-,3.2,2.5,black,zero of 48 V
-1962,D2,D2-27,13 DICOM,XZ,58.1,1,white-blue,inputs see 24 V as on
-1963,D2,D2-27,11 DOCOM,XZ,58.2,1,white-blue,zero of the brake outputs
-1964,D2,D2-27,housing,PE2,14,2.5,green-yellow,earth
-1965,D2,D2-27,motor plug 1,motor S-Dry-exchange/Y3 Brake linear motor Y,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1966,D2,D2-27,encoder plug 1,motor S-Dry-exchange/Y3 Brake linear motor Y,encoder plug,cable,cable,encoder cable 5.0 m
-1967,D2,XH,53.2,home switch S-Dry-exchange/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.1"
-1968,D2,home switch S-Dry-exchange/Y3,NO,D2-27,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.1"
-1969,D2,D2-27,7 1DO1,KB4,IN4,0.5,blue,the drive opens its brake itself
-1970,D2,KB4,NO4,motor S-Dry-exchange/Y3 Brake linear motor Y,brake +,cable,brake wire,in the motor cable
-1971,D2,motor S-Dry-exchange/Y3 Brake linear motor Y,brake -,XZ,59.1,cable,brake wire,in the motor cable
-1972,D2,D2-27,motor plug 2,motor S-Reference-witness/X1 Linear motor track,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-1973,D2,D2-27,encoder plug 2,motor S-Reference-witness/X1 Linear motor track,encoder plug,cable,cable,encoder cable 5.0 m
-1974,D2,XH,54.1,home switch S-Reference-witness/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.2"
-1975,D2,home switch S-Reference-witness/X1,NO,D2-27,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.2"
-1976,D2,D2-27,8 2DO1,KB4,IN5,0.5,blue,the drive opens its brake itself
-1977,D2,KB4,NO5,motor S-Reference-witness/X1 Linear motor track,brake +,cable,brake wire,in the motor cable
-1978,D2,motor S-Reference-witness/X1 Linear motor track,brake -,XZ,59.2,cable,brake wire,in the motor cable
-1979,D2,D2-27,motor plug 3,motor S-Service-cassette/Y1 DrivePinion,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1980,D2,D2-27,encoder plug 3,motor S-Service-cassette/Y1 DrivePinion,encoder plug,cable,cable,encoder cable 10.0 m
-1981,D2,XH,54.2,home switch S-Service-cassette/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.3"
-1982,D2,home switch S-Service-cassette/Y1,NO,D2-27,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.3"
-1983,D2,D2-27,motor plug 4,motor S-Service-cassette/Y2 PlugDrive,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1984,D2,D2-27,encoder plug 4,motor S-Service-cassette/Y2 PlugDrive,encoder plug,cable,cable,encoder cable 10.0 m
-1985,D2,XH,55.1,home switch S-Service-cassette/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.4"
-1986,D2,home switch S-Service-cassette/Y2,NO,D2-27,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.4"
-1987,D2,D2-27,22 4DO1,KB4,IN6,0.5,blue,the drive opens its brake itself
-1988,D2,KB4,NO6,motor S-Service-cassette/Y2 PlugDrive,brake +,cable,brake wire,in the motor cable
-1989,D2,motor S-Service-cassette/Y2 PlugDrive,brake -,XZ,60.1,cable,brake wire,in the motor cable
-1990,D2,D2-F5+,4.1,D2-28,VDC,2.5,black,"48 V, one wire for each drive"
-1991,D2,D2-28,GND,D2-F5-,4.1,2.5,black,zero of 48 V
-1992,D2,D2-28,13 DICOM,XZ,60.2,1,white-blue,inputs see 24 V as on
-1993,D2,D2-28,11 DOCOM,XZ,61.1,1,white-blue,zero of the brake outputs
-1994,D2,D2-28,housing,PE2,15,2.5,green-yellow,earth
-1995,D2,D2-28,motor plug 1,motor S-Service-cassette/Z3 BrakeLift,A+ A- B+ B-,cable,cable,motor cable 10.0 m
-1996,D2,D2-28,encoder plug 1,motor S-Service-cassette/Z3 BrakeLift,encoder plug,cable,cable,encoder cable 10.0 m
-1997,D2,XH,55.2,home switch S-Service-cassette/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-28.1"
-1998,D2,home switch S-Service-cassette/Z3,NO,D2-28,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-28.1"
-1999,D2,D2-28,7 1DO1,KB4,IN7,0.5,blue,the drive opens its brake itself
-2000,D2,KB4,NO7,motor S-Service-cassette/Z3 BrakeLift,brake +,cable,brake wire,in the motor cable
-2001,D2,motor S-Service-cassette/Z3 BrakeLift,brake -,XZ,61.2,cable,brake wire,in the motor cable
-2002,D2,D2-28,motor plug 2,motor S-Utility-witness/Y1 Encoder belt axis,A+ A- B+ B-,cable,cable,motor cable 5.0 m
-2003,D2,D2-28,encoder plug 2,motor S-Utility-witness/Y1 Encoder belt axis,encoder plug,cable,cable,encoder cable 5.0 m
-2004,D2,XH,56.1,home switch S-Utility-witness/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-28.2"
-2005,D2,home switch S-Utility-witness/Y1,NO,D2-28,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-28.2"
-2006,D2,D2-28,8 2DO1,KB4,IN8,0.5,blue,the drive opens its brake itself
-2007,D2,KB4,NO8,motor S-Utility-witness/Y1 Encoder belt axis,brake +,cable,brake wire,in the motor cable
-2008,D2,motor S-Utility-witness/Y1 Encoder belt axis,brake -,XZ,62.1,cable,brake wire,in the motor cable
-2009,D2,D2-29,PE,PE2,16,2.5,green-yellow,earth
-2010,D2,D2-29,U V W PE,motor H-Turning/R5 Servo spindle,plug,cable,cable,motor cable 10.0 m
-2011,D2,D2-29,CN2,motor H-Turning/R5 Servo spindle,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
-2012,D2,D2-30,PE,PE2,17,2.5,green-yellow,earth
-2013,D2,D2-30,U V W PE,motor N01/Z6 braked servo,plug,cable,cable,motor cable 10.0 m
-2014,D2,D2-30,CN2,motor N01/Z6 braked servo,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
+1095,D1,D1-F4+,1.2,V:D1-F4,+UB,2.5,black,"braking clamp, set to 52 V"
+1096,D1,V:D1-F4,GND,D1-F4-,1.2,2.5,black,"braking clamp, zero"
+1097,D1,D1-F4+,2.1,D1-19,VDC,2.5,black,"48 V, one wire for each drive"
+1098,D1,D1-19,GND,D1-F4-,2.1,2.5,black,zero of 48 V
+1099,D1,D1-19,13 DICOM,XZ,36.1,1,white-blue,inputs see 24 V as on
+1100,D1,D1-19,11 DOCOM,XZ,36.2,1,white-blue,zero of the brake outputs
+1101,D1,D1-19,housing,PE2,4,2.5,green-yellow,earth
+1102,D1,D1-19,motor plug 1,motor N18/X1 Motor guide-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1103,D1,D1-19,encoder plug 1,motor N18/X1 Motor guide-1,encoder plug,cable,cable,encoder cable 10.0 m
+1104,D1,XH,37.2,home switch N18/X1,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.1"
+1105,D1,home switch N18/X1,NO,D1-19,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.1"
+1106,D1,D1-19,7 1DO1,KB2,IN16,0.5,blue,the drive opens its brake itself
+1107,D1,KB2,NO16,motor N18/X1 Motor guide-1,brake +,cable,brake wire,in the motor cable
+1108,D1,motor N18/X1 Motor guide-1,brake -,XZ,37.1,cable,brake wire,in the motor cable
+1109,D1,D1-19,motor plug 2,motor N18/Z2 Lift drive inner,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1110,D1,D1-19,encoder plug 2,motor N18/Z2 Lift drive inner,encoder plug,cable,cable,encoder cable 5.0 m
+1111,D1,XH,38.1,home switch N18/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.2"
+1112,D1,home switch N18/Z2,NO,D1-19,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.2"
+1113,D1,D1-19,8 2DO1,KB3,IN1,0.5,blue,the drive opens its brake itself
+1114,D1,KB3,NO1,motor N18/Z2 Lift drive inner,brake +,cable,brake wire,in the motor cable
+1115,D1,motor N18/Z2 Lift drive inner,brake -,XZ,37.2,cable,brake wire,in the motor cable
+1116,D1,D1-19,motor plug 3,motor N18/Z3 Lift drive outer,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1117,D1,D1-19,encoder plug 3,motor N18/Z3 Lift drive outer,encoder plug,cable,cable,encoder cable 10.0 m
+1118,D1,XH,38.2,home switch N18/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.3"
+1119,D1,home switch N18/Z3,NO,D1-19,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.3"
+1120,D1,D1-19,21 3DO1,KB3,IN2,0.5,blue,the drive opens its brake itself
+1121,D1,KB3,NO2,motor N18/Z3 Lift drive outer,brake +,cable,brake wire,in the motor cable
+1122,D1,motor N18/Z3 Lift drive outer,brake -,XZ,38.1,cable,brake wire,in the motor cable
+1123,D1,D1-19,motor plug 4,motor N18/Z4a Cross wedge-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1124,D1,D1-19,encoder plug 4,motor N18/Z4a Cross wedge-1,encoder plug,cable,cable,encoder cable 10.0 m
+1125,D1,XH,39.1,home switch N18/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D1-19.4"
+1126,D1,home switch N18/Z4,NO,D1-19,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-19.4"
+1127,D1,D1-19,22 4DO1,KB3,IN3,0.5,blue,the drive opens its brake itself
+1128,D1,KB3,NO3,motor N18/Z4a Cross wedge-1,brake +,cable,brake wire,in the motor cable
+1129,D1,motor N18/Z4a Cross wedge-1,brake -,XZ,38.2,cable,brake wire,in the motor cable
+1130,D1,D1-F4+,2.2,D1-20,VDC,2.5,black,"48 V, one wire for each drive"
+1131,D1,D1-20,GND,D1-F4-,2.2,2.5,black,zero of 48 V
+1132,D1,D1-20,13 DICOM,XZ,39.1,1,white-blue,inputs see 24 V as on
+1133,D1,D1-20,11 DOCOM,XZ,39.2,1,white-blue,zero of the brake outputs
+1134,D1,D1-20,housing,PE2,5,2.5,green-yellow,earth
+1135,D1,D1-20,motor plug 1,motor N18/Z4b Cross wedge1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1136,D1,D1-20,encoder plug 1,motor N18/Z4b Cross wedge1,encoder plug,cable,cable,encoder cable 10.0 m
+1137,D1,XH,39.2,home switch N18/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.1"
+1138,D1,home switch N18/Z4,NO,D1-20,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.1"
+1139,D1,D1-20,7 1DO1,KB3,IN4,0.5,blue,the drive opens its brake itself
+1140,D1,KB3,NO4,motor N18/Z4b Cross wedge1,brake +,cable,brake wire,in the motor cable
+1141,D1,motor N18/Z4b Cross wedge1,brake -,XZ,40.1,cable,brake wire,in the motor cable
+1142,D1,D1-20,motor plug 2,motor N18/Z5a Origin wedge-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1143,D1,D1-20,encoder plug 2,motor N18/Z5a Origin wedge-1,encoder plug,cable,cable,encoder cable 10.0 m
+1144,D1,XH,40.1,home switch N18/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.2"
+1145,D1,home switch N18/Z5,NO,D1-20,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.2"
+1146,D1,D1-20,8 2DO1,KB3,IN5,0.5,blue,the drive opens its brake itself
+1147,D1,KB3,NO5,motor N18/Z5a Origin wedge-1,brake +,cable,brake wire,in the motor cable
+1148,D1,motor N18/Z5a Origin wedge-1,brake -,XZ,40.2,cable,brake wire,in the motor cable
+1149,D1,D1-20,motor plug 3,motor N18/Z5b Origin wedge1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1150,D1,D1-20,encoder plug 3,motor N18/Z5b Origin wedge1,encoder plug,cable,cable,encoder cable 10.0 m
+1151,D1,XH,40.2,home switch N18/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.3"
+1152,D1,home switch N18/Z5,NO,D1-20,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.3"
+1153,D1,D1-20,21 3DO1,KB3,IN6,0.5,blue,the drive opens its brake itself
+1154,D1,KB3,NO6,motor N18/Z5b Origin wedge1,brake +,cable,brake wire,in the motor cable
+1155,D1,motor N18/Z5b Origin wedge1,brake -,XZ,41.1,cable,brake wire,in the motor cable
+1156,D1,D1-20,motor plug 4,motor N19/R5 cam brake servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1157,D1,D1-20,encoder plug 4,motor N19/R5 cam brake servo,encoder plug,cable,cable,encoder cable 5.0 m
+1158,D1,XH,41.1,home switch N19/R5,C,0.22,red,"cable 4 x 0.22 mm2, D1-20.4"
+1159,D1,home switch N19/R5,NO,D1-20,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-20.4"
+1160,D1,D1-F4+,3.1,D1-21,VDC,2.5,black,"48 V, one wire for each drive"
+1161,D1,D1-21,GND,D1-F4-,3.1,2.5,black,zero of 48 V
+1162,D1,D1-21,13 DICOM,XZ,41.2,1,white-blue,inputs see 24 V as on
+1163,D1,D1-21,11 DOCOM,XZ,42.1,1,white-blue,zero of the brake outputs
+1164,D1,D1-21,housing,PE2,6,2.5,green-yellow,earth
+1165,D1,D1-21,motor plug 1,motor N19/R6 outer brake servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1166,D1,D1-21,encoder plug 1,motor N19/R6 outer brake servo,encoder plug,cable,cable,encoder cable 5.0 m
+1167,D1,XH,41.2,home switch N19/R6,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.1"
+1168,D1,home switch N19/R6,NO,D1-21,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.1"
+1169,D1,D1-21,motor plug 2,motor N19/R7 inner brake servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1170,D1,D1-21,encoder plug 2,motor N19/R7 inner brake servo,encoder plug,cable,cable,encoder cable 5.0 m
+1171,D1,XH,42.1,home switch N19/R7,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.2"
+1172,D1,home switch N19/R7,NO,D1-21,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.2"
+1173,D1,D1-21,motor plug 3,motor N19/Y2a Servo rail-355,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1174,D1,D1-21,encoder plug 3,motor N19/Y2a Servo rail-355,encoder plug,cable,cable,encoder cable 10.0 m
+1175,D1,XH,42.2,home switch N19/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.3"
+1176,D1,home switch N19/Y2,NO,D1-21,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.3"
+1177,D1,D1-21,21 3DO1,KB3,IN7,0.5,blue,the drive opens its brake itself
+1178,D1,KB3,NO7,motor N19/Y2a Servo rail-355,brake +,cable,brake wire,in the motor cable
+1179,D1,motor N19/Y2a Servo rail-355,brake -,XZ,42.2,cable,brake wire,in the motor cable
+1180,D1,D1-21,motor plug 4,motor N19/Y2b Servo rail315,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1181,D1,D1-21,encoder plug 4,motor N19/Y2b Servo rail315,encoder plug,cable,cable,encoder cable 5.0 m
+1182,D1,XH,43.1,home switch N19/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-21.4"
+1183,D1,home switch N19/Y2,NO,D1-21,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-21.4"
+1184,D1,D1-21,22 4DO1,KB3,IN8,0.5,blue,the drive opens its brake itself
+1185,D1,KB3,NO8,motor N19/Y2b Servo rail315,brake +,cable,brake wire,in the motor cable
+1186,D1,motor N19/Y2b Servo rail315,brake -,XZ,43.1,cable,brake wire,in the motor cable
+1187,D1,D1-F4+,3.2,D1-22,VDC,2.5,black,"48 V, one wire for each drive"
+1188,D1,D1-22,GND,D1-F4-,3.2,2.5,black,zero of 48 V
+1189,D1,D1-22,13 DICOM,XZ,43.2,1,white-blue,inputs see 24 V as on
+1190,D1,D1-22,11 DOCOM,XZ,44.1,1,white-blue,zero of the brake outputs
+1191,D1,D1-22,housing,PE2,7,2.5,green-yellow,earth
+1192,D1,D1-22,motor plug 1,motor N19/Z3 Cascade 1 0,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1193,D1,D1-22,encoder plug 1,motor N19/Z3 Cascade 1 0,encoder plug,cable,cable,encoder cable 10.0 m
+1194,D1,XH,43.2,home switch N19/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.1"
+1195,D1,home switch N19/Z3,NO,D1-22,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.1"
+1196,D1,D1-22,7 1DO1,KB3,IN9,0.5,blue,the drive opens its brake itself
+1197,D1,KB3,NO9,motor N19/Z3 Cascade 1 0,brake +,cable,brake wire,in the motor cable
+1198,D1,motor N19/Z3 Cascade 1 0,brake -,XZ,44.2,cable,brake wire,in the motor cable
+1199,D1,D1-22,motor plug 2,motor N19/Z4 Cascade 0 0,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1200,D1,D1-22,encoder plug 2,motor N19/Z4 Cascade 0 0,encoder plug,cable,cable,encoder cable 5.0 m
+1201,D1,XH,44.1,home switch N19/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.2"
+1202,D1,home switch N19/Z4,NO,D1-22,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.2"
+1203,D1,D1-22,8 2DO1,KB3,IN10,0.5,blue,the drive opens its brake itself
+1204,D1,KB3,NO10,motor N19/Z4 Cascade 0 0,brake +,cable,brake wire,in the motor cable
+1205,D1,motor N19/Z4 Cascade 0 0,brake -,XZ,45.1,cable,brake wire,in the motor cable
+1206,D1,D1-22,motor plug 3,motor N20/X1a Covered drag belt-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1207,D1,D1-22,encoder plug 3,motor N20/X1a Covered drag belt-1,encoder plug,cable,cable,encoder cable 10.0 m
+1208,D1,XH,44.2,home switch N20/X1,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.3"
+1209,D1,home switch N20/X1,NO,D1-22,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.3"
+1210,D1,D1-22,motor plug 4,motor N20/X1b Covered drag belt1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1211,D1,D1-22,encoder plug 4,motor N20/X1b Covered drag belt1,encoder plug,cable,cable,encoder cable 10.0 m
+1212,D1,XH,45.1,home switch N20/X1,C,0.22,red,"cable 4 x 0.22 mm2, D1-22.4"
+1213,D1,home switch N20/X1,NO,D1-22,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-22.4"
+1214,D1,D1-F4+,4.1,D1-23,VDC,2.5,black,"48 V, one wire for each drive"
+1215,D1,D1-23,GND,D1-F4-,4.1,2.5,black,zero of 48 V
+1216,D1,D1-23,13 DICOM,XZ,45.2,1,white-blue,inputs see 24 V as on
+1217,D1,D1-23,11 DOCOM,XZ,46.1,1,white-blue,zero of the brake outputs
+1218,D1,D1-23,housing,PE2,8,2.5,green-yellow,earth
+1219,D1,D1-23,motor plug 1,motor N20/Y2a Belt way-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1220,D1,D1-23,encoder plug 1,motor N20/Y2a Belt way-1,encoder plug,cable,cable,encoder cable 5.0 m
+1221,D1,XH,45.2,home switch N20/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-23.1"
+1222,D1,home switch N20/Y2,NO,D1-23,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-23.1"
+1223,D1,D1-23,motor plug 2,motor N20/Y2b Belt way1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1224,D1,D1-23,encoder plug 2,motor N20/Y2b Belt way1,encoder plug,cable,cable,encoder cable 10.0 m
+1225,D1,XH,46.1,home switch N20/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D1-23.2"
+1226,D1,home switch N20/Y2,NO,D1-23,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D1-23.2"
+1227,D1,D1-24,PE,PE2,9,2.5,green-yellow,earth
+1228,D1,D1-24,U V W PE,motor H-Mill-drill/R5 Spring draw spindle,plug,cable,cable,motor cable 5.0 m
+1229,D1,D1-24,CN2,motor H-Mill-drill/R5 Spring draw spindle,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
+1230,D1,D1-25,PE,PE2,10,2.5,green-yellow,earth
+1231,D1,D1-25,U V W PE,motor H-Stock-saw/R6 Head,plug,cable,cable,motor cable 5.0 m
+1232,D1,D1-25,CN2,motor H-Stock-saw/R6 Head,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
+1233,D1,D1-26,PE,PE2,11,2.5,green-yellow,earth
+1234,D1,D1-26,U V W PE,motor N16/Y3 Y linear motor R,plug,cable,cable,motor cable 10.0 m
+1235,D1,D1-26,CN2,motor N16/Y3 Y linear motor R,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
+1236,D2,G:D2-F1,+V,Q:D2-F1,1,4,black,48 V
+1237,D2,Q:D2-F1,2,D2-F1+,1.1,4,black,48 V
+1238,D2,G:D2-F1,-V,D2-F1-,1.1,4,black,zero of 48 V
+1239,D2,G:D2-F1,PE,PE1,7,2.5,green-yellow,earth
+1240,D2,D2-F1+,1.2,V:D2-F1,+UB,2.5,black,"braking clamp, set to 52 V"
+1241,D2,V:D2-F1,GND,D2-F1-,1.2,2.5,black,"braking clamp, zero"
+1242,D2,D2-F1+,2.1,D2-01,VDC,2.5,black,"48 V, one wire for each drive"
+1243,D2,D2-01,GND,D2-F1-,2.1,2.5,black,zero of 48 V
+1244,D2,D2-01,13 DICOM,XZ,3.1,1,white-blue,inputs see 24 V as on
+1245,D2,D2-01,11 DOCOM,XZ,3.2,1,white-blue,zero of the brake outputs
+1246,D2,D2-01,housing,PE1,8,2.5,green-yellow,earth
+1247,D2,D2-01,motor plug 1,motor A-Datum-press/Y2 Linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1248,D2,D2-01,encoder plug 1,motor A-Datum-press/Y2 Linear motor,encoder plug,cable,cable,encoder cable 10.0 m
+1249,D2,XH,1.2,home switch A-Datum-press/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.1"
+1250,D2,home switch A-Datum-press/Y2,NO,D2-01,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.1"
+1251,D2,D2-01,7 1DO1,KB1,IN1,0.5,blue,the drive opens its brake itself
+1252,D2,KB1,NO1,motor A-Datum-press/Y2 Linear motor,brake +,cable,brake wire,in the motor cable
+1253,D2,motor A-Datum-press/Y2 Linear motor,brake -,XZ,4.1,cable,brake wire,in the motor cable
+1254,D2,D2-01,motor plug 2,motor A-Datum-press/Z3 Brake servo press,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1255,D2,D2-01,encoder plug 2,motor A-Datum-press/Z3 Brake servo press,encoder plug,cable,cable,encoder cable 10.0 m
+1256,D2,XH,2.1,home switch A-Datum-press/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.2"
+1257,D2,home switch A-Datum-press/Z3,NO,D2-01,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.2"
+1258,D2,D2-01,8 2DO1,KB1,IN2,0.5,blue,the drive opens its brake itself
+1259,D2,KB1,NO2,motor A-Datum-press/Z3 Brake servo press,brake +,cable,brake wire,in the motor cable
+1260,D2,motor A-Datum-press/Z3 Brake servo press,brake -,XZ,4.2,cable,brake wire,in the motor cable
+1261,D2,D2-01,motor plug 3,motor A-Lead-comb/Y1a -1 Y drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1262,D2,D2-01,encoder plug 3,motor A-Lead-comb/Y1a -1 Y drive,encoder plug,cable,cable,encoder cable 5.0 m
+1263,D2,XH,2.2,home switch A-Lead-comb/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.3"
+1264,D2,home switch A-Lead-comb/Y1,NO,D2-01,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.3"
+1265,D2,D2-01,21 3DO1,KB1,IN3,0.5,blue,the drive opens its brake itself
+1266,D2,KB1,NO3,motor A-Lead-comb/Y1a -1 Y drive,brake +,cable,brake wire,in the motor cable
+1267,D2,motor A-Lead-comb/Y1a -1 Y drive,brake -,XZ,5.1,cable,brake wire,in the motor cable
+1268,D2,D2-01,motor plug 4,motor A-Lead-comb/Y1b 1 Y drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1269,D2,D2-01,encoder plug 4,motor A-Lead-comb/Y1b 1 Y drive,encoder plug,cable,cable,encoder cable 5.0 m
+1270,D2,XH,3.1,home switch A-Lead-comb/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-01.4"
+1271,D2,home switch A-Lead-comb/Y1,NO,D2-01,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-01.4"
+1272,D2,D2-01,22 4DO1,KB1,IN4,0.5,blue,the drive opens its brake itself
+1273,D2,KB1,NO4,motor A-Lead-comb/Y1b 1 Y drive,brake +,cable,brake wire,in the motor cable
+1274,D2,motor A-Lead-comb/Y1b 1 Y drive,brake -,XZ,5.2,cable,brake wire,in the motor cable
+1275,D2,D2-F1+,2.2,D2-02,VDC,2.5,black,"48 V, one wire for each drive"
+1276,D2,D2-02,GND,D2-F1-,2.2,2.5,black,zero of 48 V
+1277,D2,D2-02,13 DICOM,XZ,6.1,1,white-blue,inputs see 24 V as on
+1278,D2,D2-02,11 DOCOM,XZ,6.2,1,white-blue,zero of the brake outputs
+1279,D2,D2-02,housing,PE1,9,2.5,green-yellow,earth
+1280,D2,D2-02,motor plug 1,motor A-Lead-comb/Z3 braked Z servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1281,D2,D2-02,encoder plug 1,motor A-Lead-comb/Z3 braked Z servo,encoder plug,cable,cable,encoder cable 5.0 m
+1282,D2,XH,3.2,home switch A-Lead-comb/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.1"
+1283,D2,home switch A-Lead-comb/Z3,NO,D2-02,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.1"
+1284,D2,D2-02,7 1DO1,KB1,IN5,0.5,blue,the drive opens its brake itself
+1285,D2,KB1,NO5,motor A-Lead-comb/Z3 braked Z servo,brake +,cable,brake wire,in the motor cable
+1286,D2,motor A-Lead-comb/Z3 braked Z servo,brake -,XZ,7.1,cable,brake wire,in the motor cable
+1287,D2,D2-02,motor plug 2,motor A-Regrip-cradle/R7 Quarter stop rotary drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1288,D2,D2-02,encoder plug 2,motor A-Regrip-cradle/R7 Quarter stop rotary drive,encoder plug,cable,cable,encoder cable 5.0 m
+1289,D2,XH,4.1,home switch A-Regrip-cradle/R7,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.2"
+1290,D2,home switch A-Regrip-cradle/R7,NO,D2-02,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.2"
+1291,D2,D2-02,motor plug 3,motor A-Regrip-cradle/Y4 Y belt servo,A+ A- B+ B-,cable,cable,motor cable 3.0 m
+1292,D2,D2-02,encoder plug 3,motor A-Regrip-cradle/Y4 Y belt servo,encoder plug,cable,cable,encoder cable 3.0 m
+1293,D2,XH,4.2,home switch A-Regrip-cradle/Y4,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.3"
+1294,D2,home switch A-Regrip-cradle/Y4,NO,D2-02,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.3"
+1295,D2,D2-02,21 3DO1,KB1,IN6,0.5,blue,the drive opens its brake itself
+1296,D2,KB1,NO6,motor A-Regrip-cradle/Y4 Y belt servo,brake +,cable,brake wire,in the motor cable
+1297,D2,motor A-Regrip-cradle/Y4 Y belt servo,brake -,XZ,7.2,cable,brake wire,in the motor cable
+1298,D2,D2-02,motor plug 4,motor A-Regrip-cradle/Z6 Z braked screw,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1299,D2,D2-02,encoder plug 4,motor A-Regrip-cradle/Z6 Z braked screw,encoder plug,cable,cable,encoder cable 5.0 m
+1300,D2,XH,5.1,home switch A-Regrip-cradle/Z6,C,0.22,red,"cable 4 x 0.22 mm2, D2-02.4"
+1301,D2,home switch A-Regrip-cradle/Z6,NO,D2-02,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-02.4"
+1302,D2,D2-02,22 4DO1,KB1,IN7,0.5,blue,the drive opens its brake itself
+1303,D2,KB1,NO7,motor A-Regrip-cradle/Z6 Z braked screw,brake +,cable,brake wire,in the motor cable
+1304,D2,motor A-Regrip-cradle/Z6 Z braked screw,brake -,XZ,8.1,cable,brake wire,in the motor cable
+1305,D2,D2-F1+,3.1,D2-03,VDC,2.5,black,"48 V, one wire for each drive"
+1306,D2,D2-03,GND,D2-F1-,3.1,2.5,black,zero of 48 V
+1307,D2,D2-03,13 DICOM,XZ,8.2,1,white-blue,inputs see 24 V as on
+1308,D2,D2-03,11 DOCOM,XZ,9.1,1,white-blue,zero of the brake outputs
+1309,D2,D2-03,housing,PE1,10,2.5,green-yellow,earth
+1310,D2,D2-03,motor plug 1,motor A-Service-holder/R7a nutrunner-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1311,D2,D2-03,encoder plug 1,motor A-Service-holder/R7a nutrunner-1,encoder plug,cable,cable,encoder cable 5.0 m
+1312,D2,XH,5.2,home switch A-Service-holder/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-03.1"
+1313,D2,home switch A-Service-holder/R7,out,D2-03,1 1DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-03.1"
+1314,D2,home switch A-Service-holder/R7,-,XZ,9.2,0.44,black,"cable 4 x 0.44 mm2, D2-03.1"
+1315,D2,D2-03,motor plug 2,motor A-Service-holder/R7b nutrunner1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1316,D2,D2-03,encoder plug 2,motor A-Service-holder/R7b nutrunner1,encoder plug,cable,cable,encoder cable 5.0 m
+1317,D2,XH,6.1,home switch A-Service-holder/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-03.2"
+1318,D2,home switch A-Service-holder/R7,out,D2-03,2 2DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-03.2"
+1319,D2,home switch A-Service-holder/R7,-,XZ,10.1,0.44,black,"cable 4 x 0.44 mm2, D2-03.2"
+1320,D2,D2-03,motor plug 3,motor A-Service-holder/Y2 braked Y feed,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1321,D2,D2-03,encoder plug 3,motor A-Service-holder/Y2 braked Y feed,encoder plug,cable,cable,encoder cable 5.0 m
+1322,D2,XH,6.2,home switch A-Service-holder/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-03.3"
+1323,D2,home switch A-Service-holder/Y2,NO,D2-03,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-03.3"
+1324,D2,D2-03,21 3DO1,KB1,IN8,0.5,blue,the drive opens its brake itself
+1325,D2,KB1,NO8,motor A-Service-holder/Y2 braked Y feed,brake +,cable,brake wire,in the motor cable
+1326,D2,motor A-Service-holder/Y2 braked Y feed,brake -,XZ,10.2,cable,brake wire,in the motor cable
+1327,D2,D2-03,motor plug 4,motor A-Service-holder/Z5 Z electric slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1328,D2,D2-03,encoder plug 4,motor A-Service-holder/Z5 Z electric slide,encoder plug,cable,cable,encoder cable 5.0 m
+1329,D2,XH,7.1,home switch A-Service-holder/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D2-03.4"
+1330,D2,home switch A-Service-holder/Z5,NO,D2-03,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-03.4"
+1331,D2,D2-03,22 4DO1,KB1,IN9,0.5,blue,the drive opens its brake itself
+1332,D2,KB1,NO9,motor A-Service-holder/Z5 Z electric slide,brake +,cable,brake wire,in the motor cable
+1333,D2,motor A-Service-holder/Z5 Z electric slide,brake -,XZ,11.1,cable,brake wire,in the motor cable
+1334,D2,D2-F1+,3.2,D2-04,VDC,2.5,black,"48 V, one wire for each drive"
+1335,D2,D2-04,GND,D2-F1-,3.2,2.5,black,zero of 48 V
+1336,D2,D2-04,13 DICOM,XZ,11.2,1,white-blue,inputs see 24 V as on
+1337,D2,D2-04,11 DOCOM,XZ,12.1,1,white-blue,zero of the brake outputs
+1338,D2,D2-04,housing,PE1,11,2.5,green-yellow,earth
+1339,D2,D2-04,motor plug 1,motor C-Dry-pattern-bench/R4 servo reducer,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1340,D2,D2-04,encoder plug 1,motor C-Dry-pattern-bench/R4 servo reducer,encoder plug,cable,cable,encoder cable 5.0 m
+1341,D2,XH,7.2,home switch C-Dry-pattern-bench/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.1"
+1342,D2,home switch C-Dry-pattern-bench/R4,NO,D2-04,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.1"
+1343,D2,D2-04,motor plug 2,motor C-Dry-pattern-bench/X1 linear stage,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1344,D2,D2-04,encoder plug 2,motor C-Dry-pattern-bench/X1 linear stage,encoder plug,cable,cable,encoder cable 5.0 m
+1345,D2,XH,8.1,home switch C-Dry-pattern-bench/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.2"
+1346,D2,home switch C-Dry-pattern-bench/X1,NO,D2-04,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.2"
+1347,D2,D2-04,motor plug 3,motor C-Forge-verification/X1 X linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1348,D2,D2-04,encoder plug 3,motor C-Forge-verification/X1 X linear motor,encoder plug,cable,cable,encoder cable 10.0 m
+1349,D2,XH,8.2,home switch C-Forge-verification/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.3"
+1350,D2,home switch C-Forge-verification/X1,NO,D2-04,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.3"
+1351,D2,D2-04,motor plug 4,motor C-Forge-verification/Y2a Y servo -145,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1352,D2,D2-04,encoder plug 4,motor C-Forge-verification/Y2a Y servo -145,encoder plug,cable,cable,encoder cable 10.0 m
+1353,D2,XH,9.1,home switch C-Forge-verification/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-04.4"
+1354,D2,home switch C-Forge-verification/Y2,NO,D2-04,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-04.4"
+1355,D2,D2-F1+,4.1,D2-05,VDC,2.5,black,"48 V, one wire for each drive"
+1356,D2,D2-05,GND,D2-F1-,4.1,2.5,black,zero of 48 V
+1357,D2,D2-05,13 DICOM,XZ,12.2,1,white-blue,inputs see 24 V as on
+1358,D2,D2-05,11 DOCOM,XZ,13.1,1,white-blue,zero of the brake outputs
+1359,D2,D2-05,housing,PE1,12,2.5,green-yellow,earth
+1360,D2,D2-05,motor plug 1,motor C-Forge-verification/Y2b Y servo 115,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1361,D2,D2-05,encoder plug 1,motor C-Forge-verification/Y2b Y servo 115,encoder plug,cable,cable,encoder cable 10.0 m
+1362,D2,XH,9.2,home switch C-Forge-verification/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.1"
+1363,D2,home switch C-Forge-verification/Y2,NO,D2-05,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.1"
+1364,D2,D2-05,motor plug 2,motor C-Offline-controls/Y1a Brake belt axis0,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1365,D2,D2-05,encoder plug 2,motor C-Offline-controls/Y1a Brake belt axis0,encoder plug,cable,cable,encoder cable 5.0 m
+1366,D2,XH,10.1,home switch C-Offline-controls/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.2"
+1367,D2,home switch C-Offline-controls/Y1,NO,D2-05,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.2"
+1368,D2,D2-05,8 2DO1,KB1,IN10,0.5,blue,the drive opens its brake itself
+1369,D2,KB1,NO10,motor C-Offline-controls/Y1a Brake belt axis0,brake +,cable,brake wire,in the motor cable
+1370,D2,motor C-Offline-controls/Y1a Brake belt axis0,brake -,XZ,13.2,cable,brake wire,in the motor cable
+1371,D2,D2-05,motor plug 3,motor C-Offline-controls/Y1b Brake belt axis1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1372,D2,D2-05,encoder plug 3,motor C-Offline-controls/Y1b Brake belt axis1,encoder plug,cable,cable,encoder cable 5.0 m
+1373,D2,XH,10.2,home switch C-Offline-controls/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.3"
+1374,D2,home switch C-Offline-controls/Y1,NO,D2-05,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.3"
+1375,D2,D2-05,21 3DO1,KB1,IN11,0.5,blue,the drive opens its brake itself
+1376,D2,KB1,NO11,motor C-Offline-controls/Y1b Brake belt axis1,brake +,cable,brake wire,in the motor cable
+1377,D2,motor C-Offline-controls/Y1b Brake belt axis1,brake -,XZ,14.1,cable,brake wire,in the motor cable
+1378,D2,D2-05,motor plug 4,motor C-Offline-controls/Z2 Braked vertical guide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1379,D2,D2-05,encoder plug 4,motor C-Offline-controls/Z2 Braked vertical guide,encoder plug,cable,cable,encoder cable 5.0 m
+1380,D2,XH,11.1,home switch C-Offline-controls/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-05.4"
+1381,D2,home switch C-Offline-controls/Z2,NO,D2-05,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-05.4"
+1382,D2,D2-05,22 4DO1,KB1,IN12,0.5,blue,the drive opens its brake itself
+1383,D2,KB1,NO12,motor C-Offline-controls/Z2 Braked vertical guide,brake +,cable,brake wire,in the motor cable
+1384,D2,motor C-Offline-controls/Z2 Braked vertical guide,brake -,XZ,14.2,cable,brake wire,in the motor cable
+1385,D2,D2-F1+,4.2,D2-06,VDC,2.5,black,"48 V, one wire for each drive"
+1386,D2,D2-06,GND,D2-F1-,4.2,2.5,black,zero of 48 V
+1387,D2,D2-06,13 DICOM,XZ,15.1,1,white-blue,inputs see 24 V as on
+1388,D2,D2-06,11 DOCOM,XZ,15.2,1,white-blue,zero of the brake outputs
+1389,D2,D2-06,housing,PE1,13,2.5,green-yellow,earth
+1390,D2,D2-06,motor plug 1,motor C-Receiver-adapter/Y1a linear motor-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1391,D2,D2-06,encoder plug 1,motor C-Receiver-adapter/Y1a linear motor-1,encoder plug,cable,cable,encoder cable 5.0 m
+1392,D2,XH,11.2,home switch C-Receiver-adapter/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.1"
+1393,D2,home switch C-Receiver-adapter/Y1,NO,D2-06,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.1"
+1394,D2,D2-06,7 1DO1,KB1,IN13,0.5,blue,the drive opens its brake itself
+1395,D2,KB1,NO13,motor C-Receiver-adapter/Y1a linear motor-1,brake +,cable,brake wire,in the motor cable
+1396,D2,motor C-Receiver-adapter/Y1a linear motor-1,brake -,XZ,16.1,cable,brake wire,in the motor cable
+1397,D2,D2-06,motor plug 2,motor C-Receiver-adapter/Y1b linear motor1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1398,D2,D2-06,encoder plug 2,motor C-Receiver-adapter/Y1b linear motor1,encoder plug,cable,cable,encoder cable 5.0 m
+1399,D2,XH,12.1,home switch C-Receiver-adapter/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.2"
+1400,D2,home switch C-Receiver-adapter/Y1,NO,D2-06,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.2"
+1401,D2,D2-06,8 2DO1,KB1,IN14,0.5,blue,the drive opens its brake itself
+1402,D2,KB1,NO14,motor C-Receiver-adapter/Y1b linear motor1,brake +,cable,brake wire,in the motor cable
+1403,D2,motor C-Receiver-adapter/Y1b linear motor1,brake -,XZ,16.2,cable,brake wire,in the motor cable
+1404,D2,D2-06,motor plug 3,motor C-Receiver-adapter/Z2 linear forcer,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1405,D2,D2-06,encoder plug 3,motor C-Receiver-adapter/Z2 linear forcer,encoder plug,cable,cable,encoder cable 5.0 m
+1406,D2,XH,12.2,home switch C-Receiver-adapter/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.3"
+1407,D2,home switch C-Receiver-adapter/Z2,NO,D2-06,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.3"
+1408,D2,D2-06,21 3DO1,KB1,IN15,0.5,blue,the drive opens its brake itself
+1409,D2,KB1,NO15,motor C-Receiver-adapter/Z2 linear forcer,brake +,cable,brake wire,in the motor cable
+1410,D2,motor C-Receiver-adapter/Z2 linear forcer,brake -,XZ,17.1,cable,brake wire,in the motor cable
+1411,D2,D2-06,motor plug 4,motor E-Conversion/Y1 Drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1412,D2,D2-06,encoder plug 4,motor E-Conversion/Y1 Drive,encoder plug,cable,cable,encoder cable 5.0 m
+1413,D2,XH,13.1,home switch E-Conversion/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-06.4"
+1414,D2,home switch E-Conversion/Y1,NO,D2-06,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-06.4"
+1415,D2,D2-06,22 4DO1,KB1,IN16,0.5,blue,the drive opens its brake itself
+1416,D2,KB1,NO16,motor E-Conversion/Y1 Drive,brake +,cable,brake wire,in the motor cable
+1417,D2,motor E-Conversion/Y1 Drive,brake -,XZ,17.2,cable,brake wire,in the motor cable
+1418,D2,D2-F1+,5.1,D2-07,VDC,2.5,black,"48 V, one wire for each drive"
+1419,D2,D2-07,GND,D2-F1-,5.1,2.5,black,zero of 48 V
+1420,D2,D2-07,13 DICOM,XZ,18.1,1,white-blue,inputs see 24 V as on
+1421,D2,D2-07,11 DOCOM,XZ,18.2,1,white-blue,zero of the brake outputs
+1422,D2,D2-07,housing,PE1,14,2.5,green-yellow,earth
+1423,D2,D2-07,motor plug 1,motor E-Distribution/Y1a Servo guide -135,A+ A- B+ B-,cable,cable,motor cable 3.0 m
+1424,D2,D2-07,encoder plug 1,motor E-Distribution/Y1a Servo guide -135,encoder plug,cable,cable,encoder cable 3.0 m
+1425,D2,XH,13.2,home switch E-Distribution/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-07.1"
+1426,D2,home switch E-Distribution/Y1,NO,D2-07,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-07.1"
+1427,D2,D2-07,motor plug 2,motor E-Distribution/Y1b Servo guide 105,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1428,D2,D2-07,encoder plug 2,motor E-Distribution/Y1b Servo guide 105,encoder plug,cable,cable,encoder cable 5.0 m
+1429,D2,XH,14.1,home switch E-Distribution/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-07.2"
+1430,D2,home switch E-Distribution/Y1,NO,D2-07,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-07.2"
+1431,D2,D2-07,motor plug 3,motor E-Distribution/Z2 Braked guided ram,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1432,D2,D2-07,encoder plug 3,motor E-Distribution/Z2 Braked guided ram,encoder plug,cable,cable,encoder cable 5.0 m
+1433,D2,XH,14.2,home switch E-Distribution/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-07.3"
+1434,D2,home switch E-Distribution/Z2,NO,D2-07,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-07.3"
+1435,D2,D2-07,21 3DO1,KB2,IN1,0.5,blue,the drive opens its brake itself
+1436,D2,KB2,NO1,motor E-Distribution/Z2 Braked guided ram,brake +,cable,brake wire,in the motor cable
+1437,D2,motor E-Distribution/Z2 Braked guided ram,brake -,XZ,19.1,cable,brake wire,in the motor cable
+1438,D2,D2-07,motor plug 4,motor E-Drive/R2 M017 servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1439,D2,D2-07,encoder plug 4,motor E-Drive/R2 M017 servo,encoder plug,cable,cable,encoder cable 5.0 m
+1440,D2,XH,15.1,home switch E-Drive/R2,+,0.44,red,"cable 4 x 0.44 mm2, D2-07.4"
+1441,D2,home switch E-Drive/R2,out,D2-07,16 4DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-07.4"
+1442,D2,home switch E-Drive/R2,-,XZ,19.2,0.44,black,"cable 4 x 0.44 mm2, D2-07.4"
+1443,D2,G:D2-F2,+V,Q:D2-F2,1,4,black,48 V
+1444,D2,Q:D2-F2,2,D2-F2+,1.1,4,black,48 V
+1445,D2,G:D2-F2,-V,D2-F2-,1.1,4,black,zero of 48 V
+1446,D2,G:D2-F2,PE,PE1,15,2.5,green-yellow,earth
+1447,D2,D2-F2+,1.2,V:D2-F2,+UB,2.5,black,"braking clamp, set to 52 V"
+1448,D2,V:D2-F2,GND,D2-F2-,1.2,2.5,black,"braking clamp, zero"
+1449,D2,D2-F2+,2.1,D2-08,VDC,2.5,black,"48 V, one wire for each drive"
+1450,D2,D2-08,GND,D2-F2-,2.1,2.5,black,zero of 48 V
+1451,D2,D2-08,13 DICOM,XZ,20.1,1,white-blue,inputs see 24 V as on
+1452,D2,D2-08,11 DOCOM,XZ,20.2,1,white-blue,zero of the brake outputs
+1453,D2,D2-08,housing,PE1,16,2.5,green-yellow,earth
+1454,D2,D2-08,motor plug 1,motor E-Drive/Y1 Brake screw stage,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1455,D2,D2-08,encoder plug 1,motor E-Drive/Y1 Brake screw stage,encoder plug,cable,cable,encoder cable 5.0 m
+1456,D2,XH,15.2,home switch E-Drive/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.1"
+1457,D2,home switch E-Drive/Y1,NO,D2-08,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.1"
+1458,D2,D2-08,motor plug 2,motor E-Harness/Y1a -1telescopic servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1459,D2,D2-08,encoder plug 2,motor E-Harness/Y1a -1telescopic servo,encoder plug,cable,cable,encoder cable 5.0 m
+1460,D2,XH,16.1,home switch E-Harness/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.2"
+1461,D2,home switch E-Harness/Y1,NO,D2-08,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.2"
+1462,D2,D2-08,8 2DO1,KB2,IN2,0.5,blue,the drive opens its brake itself
+1463,D2,KB2,NO2,motor E-Harness/Y1a -1telescopic servo,brake +,cable,brake wire,in the motor cable
+1464,D2,motor E-Harness/Y1a -1telescopic servo,brake -,XZ,21.1,cable,brake wire,in the motor cable
+1465,D2,D2-08,motor plug 3,motor E-Harness/Y1b 1telescopic servo,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1466,D2,D2-08,encoder plug 3,motor E-Harness/Y1b 1telescopic servo,encoder plug,cable,cable,encoder cable 5.0 m
+1467,D2,XH,16.2,home switch E-Harness/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.3"
+1468,D2,home switch E-Harness/Y1,NO,D2-08,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.3"
+1469,D2,D2-08,21 3DO1,KB2,IN3,0.5,blue,the drive opens its brake itself
+1470,D2,KB2,NO3,motor E-Harness/Y1b 1telescopic servo,brake +,cable,brake wire,in the motor cable
+1471,D2,motor E-Harness/Y1b 1telescopic servo,brake -,XZ,21.2,cable,brake wire,in the motor cable
+1472,D2,D2-08,motor plug 4,motor E-Harness/Z3 mast,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1473,D2,D2-08,encoder plug 4,motor E-Harness/Z3 mast,encoder plug,cable,cable,encoder cable 5.0 m
+1474,D2,XH,17.1,home switch E-Harness/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-08.4"
+1475,D2,home switch E-Harness/Z3,NO,D2-08,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-08.4"
+1476,D2,D2-08,22 4DO1,KB2,IN4,0.5,blue,the drive opens its brake itself
+1477,D2,KB2,NO4,motor E-Harness/Z3 mast,brake +,cable,brake wire,in the motor cable
+1478,D2,motor E-Harness/Z3 mast,brake -,XZ,22.1,cable,brake wire,in the motor cable
+1479,D2,D2-F2+,2.2,D2-09,VDC,2.5,black,"48 V, one wire for each drive"
+1480,D2,D2-09,GND,D2-F2-,2.2,2.5,black,zero of 48 V
+1481,D2,D2-09,13 DICOM,XZ,22.2,1,white-blue,inputs see 24 V as on
+1482,D2,D2-09,11 DOCOM,XZ,23.1,1,white-blue,zero of the brake outputs
+1483,D2,D2-09,housing,PE1,17,2.5,green-yellow,earth
+1484,D2,D2-09,motor plug 1,motor E-Linear/X1 F240 X motor rail,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1485,D2,D2-09,encoder plug 1,motor E-Linear/X1 F240 X motor rail,encoder plug,cable,cable,encoder cable 5.0 m
+1486,D2,XH,17.2,home switch E-Linear/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.1"
+1487,D2,home switch E-Linear/X1,NO,D2-09,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.1"
+1488,D2,D2-09,motor plug 2,motor E-Linear/Y2 Y servo guide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1489,D2,D2-09,encoder plug 2,motor E-Linear/Y2 Y servo guide,encoder plug,cable,cable,encoder cable 5.0 m
+1490,D2,XH,18.1,home switch E-Linear/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.2"
+1491,D2,home switch E-Linear/Y2,NO,D2-09,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.2"
+1492,D2,D2-09,motor plug 3,motor E-Linear/Z3 braked Z slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1493,D2,D2-09,encoder plug 3,motor E-Linear/Z3 braked Z slide,encoder plug,cable,cable,encoder cable 5.0 m
+1494,D2,XH,18.2,home switch E-Linear/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.3"
+1495,D2,home switch E-Linear/Z3,NO,D2-09,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.3"
+1496,D2,D2-09,21 3DO1,KB2,IN5,0.5,blue,the drive opens its brake itself
+1497,D2,KB2,NO5,motor E-Linear/Z3 braked Z slide,brake +,cable,brake wire,in the motor cable
+1498,D2,motor E-Linear/Z3 braked Z slide,brake -,XZ,23.2,cable,brake wire,in the motor cable
+1499,D2,D2-09,motor plug 4,motor E-Metrology/R3 hollow servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1500,D2,D2-09,encoder plug 4,motor E-Metrology/R3 hollow servo,encoder plug,cable,cable,encoder cable 10.0 m
+1501,D2,XH,19.1,home switch E-Metrology/R3,C,0.22,red,"cable 4 x 0.22 mm2, D2-09.4"
+1502,D2,home switch E-Metrology/R3,NO,D2-09,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-09.4"
+1503,D2,D2-F2+,3.1,D2-10,VDC,2.5,black,"48 V, one wire for each drive"
+1504,D2,D2-10,GND,D2-F2-,3.1,2.5,black,zero of 48 V
+1505,D2,D2-10,13 DICOM,XZ,24.1,1,white-blue,inputs see 24 V as on
+1506,D2,D2-10,11 DOCOM,XZ,24.2,1,white-blue,zero of the brake outputs
+1507,D2,D2-10,housing,PE1,18,2.5,green-yellow,earth
+1508,D2,D2-10,motor plug 1,motor E-Metrology/Y1 Y servo rail,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1509,D2,D2-10,encoder plug 1,motor E-Metrology/Y1 Y servo rail,encoder plug,cable,cable,encoder cable 10.0 m
+1510,D2,XH,19.2,home switch E-Metrology/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.1"
+1511,D2,home switch E-Metrology/Y1,NO,D2-10,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.1"
+1512,D2,D2-10,motor plug 2,motor E-Metrology/Z2 guided Z drive-46,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1513,D2,D2-10,encoder plug 2,motor E-Metrology/Z2 guided Z drive-46,encoder plug,cable,cable,encoder cable 10.0 m
+1514,D2,XH,20.1,home switch E-Metrology/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.2"
+1515,D2,home switch E-Metrology/Z2,NO,D2-10,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.2"
+1516,D2,D2-10,8 2DO1,KB2,IN6,0.5,blue,the drive opens its brake itself
+1517,D2,KB2,NO6,motor E-Metrology/Z2 guided Z drive-46,brake +,cable,brake wire,in the motor cable
+1518,D2,motor E-Metrology/Z2 guided Z drive-46,brake -,XZ,25.1,cable,brake wire,in the motor cable
+1519,D2,D2-10,motor plug 3,motor E-Rotary/R3 encoder servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1520,D2,D2-10,encoder plug 3,motor E-Rotary/R3 encoder servo,encoder plug,cable,cable,encoder cable 10.0 m
+1521,D2,XH,20.2,home switch E-Rotary/R3,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.3"
+1522,D2,home switch E-Rotary/R3,NO,D2-10,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.3"
+1523,D2,D2-10,motor plug 4,motor E-Rotary/Y1 feed motor,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1524,D2,D2-10,encoder plug 4,motor E-Rotary/Y1 feed motor,encoder plug,cable,cable,encoder cable 5.0 m
+1525,D2,XH,21.1,home switch E-Rotary/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-10.4"
+1526,D2,home switch E-Rotary/Y1,NO,D2-10,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-10.4"
+1527,D2,D2-F2+,3.2,D2-11,VDC,2.5,black,"48 V, one wire for each drive"
+1528,D2,D2-11,GND,D2-F2-,3.2,2.5,black,zero of 48 V
+1529,D2,D2-11,13 DICOM,XZ,25.2,1,white-blue,inputs see 24 V as on
+1530,D2,D2-11,11 DOCOM,XZ,26.1,1,white-blue,zero of the brake outputs
+1531,D2,D2-11,housing,PE1,19,2.5,green-yellow,earth
+1532,D2,D2-11,motor plug 1,motor E-Rotary/Z2 braked Z guide-40,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1533,D2,D2-11,encoder plug 1,motor E-Rotary/Z2 braked Z guide-40,encoder plug,cable,cable,encoder cable 10.0 m
+1534,D2,XH,21.2,home switch E-Rotary/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.1"
+1535,D2,home switch E-Rotary/Z2,NO,D2-11,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.1"
+1536,D2,D2-11,7 1DO1,KB2,IN7,0.5,blue,the drive opens its brake itself
+1537,D2,KB2,NO7,motor E-Rotary/Z2 braked Z guide-40,brake +,cable,brake wire,in the motor cable
+1538,D2,motor E-Rotary/Z2 braked Z guide-40,brake -,XZ,26.2,cable,brake wire,in the motor cable
+1539,D2,D2-11,motor plug 2,motor E-Storage/Y2 Servo Y,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1540,D2,D2-11,encoder plug 2,motor E-Storage/Y2 Servo Y,encoder plug,cable,cable,encoder cable 10.0 m
+1541,D2,XH,22.1,home switch E-Storage/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.2"
+1542,D2,home switch E-Storage/Y2,NO,D2-11,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.2"
+1543,D2,D2-11,motor plug 3,motor E-Storage/Z3 Braked screw Z,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1544,D2,D2-11,encoder plug 3,motor E-Storage/Z3 Braked screw Z,encoder plug,cable,cable,encoder cable 10.0 m
+1545,D2,XH,22.2,home switch E-Storage/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.3"
+1546,D2,home switch E-Storage/Z3,NO,D2-11,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.3"
+1547,D2,D2-11,21 3DO1,KB2,IN8,0.5,blue,the drive opens its brake itself
+1548,D2,KB2,NO8,motor E-Storage/Z3 Braked screw Z,brake +,cable,brake wire,in the motor cable
+1549,D2,motor E-Storage/Z3 Braked screw Z,brake -,XZ,27.1,cable,brake wire,in the motor cable
+1550,D2,D2-11,motor plug 4,motor E-Winder/F11 Payoff brake,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1551,D2,D2-11,encoder plug 4,motor E-Winder/F11 Payoff brake,encoder plug,cable,cable,encoder cable 5.0 m
+1552,D2,XH,23.1,home switch E-Winder/F11,C,0.22,red,"cable 4 x 0.22 mm2, D2-11.4"
+1553,D2,home switch E-Winder/F11,NO,D2-11,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-11.4"
+1554,D2,D2-F2+,4.1,D2-12,VDC,2.5,black,"48 V, one wire for each drive"
+1555,D2,D2-12,GND,D2-F2-,4.1,2.5,black,zero of 48 V
+1556,D2,D2-12,13 DICOM,XZ,27.2,1,white-blue,inputs see 24 V as on
+1557,D2,D2-12,11 DOCOM,XZ,28.1,1,white-blue,zero of the brake outputs
+1558,D2,D2-12,housing,PE1,20,2.5,green-yellow,earth
+1559,D2,D2-12,motor plug 1,motor E-Winder/R7 Servo bearing pair,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1560,D2,D2-12,encoder plug 1,motor E-Winder/R7 Servo bearing pair,encoder plug,cable,cable,encoder cable 5.0 m
+1561,D2,XH,23.2,home switch E-Winder/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-12.1"
+1562,D2,home switch E-Winder/R7,out,D2-12,1 1DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-12.1"
+1563,D2,home switch E-Winder/R7,-,XZ,28.2,0.44,black,"cable 4 x 0.44 mm2, D2-12.1"
+1564,D2,D2-12,motor plug 2,motor E-Winder/R9 Capstan drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1565,D2,D2-12,encoder plug 2,motor E-Winder/R9 Capstan drive,encoder plug,cable,cable,encoder cable 5.0 m
+1566,D2,XH,24.1,home switch E-Winder/R9,C,0.22,red,"cable 4 x 0.22 mm2, D2-12.2"
+1567,D2,home switch E-Winder/R9,NO,D2-12,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-12.2"
+1568,D2,D2-12,motor plug 3,motor E-Winder/Y2 Linear motor,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1569,D2,D2-12,encoder plug 3,motor E-Winder/Y2 Linear motor,encoder plug,cable,cable,encoder cable 5.0 m
+1570,D2,XH,24.2,home switch E-Winder/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-12.3"
+1571,D2,home switch E-Winder/Y2,NO,D2-12,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-12.3"
+1572,D2,D2-12,motor plug 4,motor H-Assembly-jig/R7a feed spindle-25,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1573,D2,D2-12,encoder plug 4,motor H-Assembly-jig/R7a feed spindle-25,encoder plug,cable,cable,encoder cable 5.0 m
+1574,D2,XH,25.1,home switch H-Assembly-jig/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-12.4"
+1575,D2,home switch H-Assembly-jig/R7,out,D2-12,16 4DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-12.4"
+1576,D2,home switch H-Assembly-jig/R7,-,XZ,29.1,0.44,black,"cable 4 x 0.44 mm2, D2-12.4"
+1577,D2,D2-F2+,4.2,D2-13,VDC,2.5,black,"48 V, one wire for each drive"
+1578,D2,D2-13,GND,D2-F2-,4.2,2.5,black,zero of 48 V
+1579,D2,D2-13,13 DICOM,XZ,29.2,1,white-blue,inputs see 24 V as on
+1580,D2,D2-13,11 DOCOM,XZ,30.1,1,white-blue,zero of the brake outputs
+1581,D2,D2-13,housing,PE1,21,2.5,green-yellow,earth
+1582,D2,D2-13,motor plug 1,motor H-Assembly-jig/R7b feed spindle25,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1583,D2,D2-13,encoder plug 1,motor H-Assembly-jig/R7b feed spindle25,encoder plug,cable,cable,encoder cable 5.0 m
+1584,D2,XH,25.2,home switch H-Assembly-jig/R7,+,0.44,red,"cable 4 x 0.44 mm2, D2-13.1"
+1585,D2,home switch H-Assembly-jig/R7,out,D2-13,1 1DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-13.1"
+1586,D2,home switch H-Assembly-jig/R7,-,XZ,30.2,0.44,black,"cable 4 x 0.44 mm2, D2-13.1"
+1587,D2,D2-13,motor plug 2,motor H-Datum-fixture/Y1 Servo rail,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1588,D2,D2-13,encoder plug 2,motor H-Datum-fixture/Y1 Servo rail,encoder plug,cable,cable,encoder cable 10.0 m
+1589,D2,XH,26.1,home switch H-Datum-fixture/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-13.2"
+1590,D2,home switch H-Datum-fixture/Y1,NO,D2-13,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-13.2"
+1591,D2,D2-13,motor plug 3,motor H-Datum-fixture/Z2 Brake ram,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1592,D2,D2-13,encoder plug 3,motor H-Datum-fixture/Z2 Brake ram,encoder plug,cable,cable,encoder cable 10.0 m
+1593,D2,XH,26.2,home switch H-Datum-fixture/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-13.3"
+1594,D2,home switch H-Datum-fixture/Z2,NO,D2-13,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-13.3"
+1595,D2,D2-13,21 3DO1,KB2,IN9,0.5,blue,the drive opens its brake itself
+1596,D2,KB2,NO9,motor H-Datum-fixture/Z2 Brake ram,brake +,cable,brake wire,in the motor cable
+1597,D2,motor H-Datum-fixture/Z2 Brake ram,brake -,XZ,31.1,cable,brake wire,in the motor cable
+1598,D2,D2-13,motor plug 4,motor H-Finishing/X1 X screw stage,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1599,D2,D2-13,encoder plug 4,motor H-Finishing/X1 X screw stage,encoder plug,cable,cable,encoder cable 10.0 m
+1600,D2,XH,27.1,home switch H-Finishing/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-13.4"
+1601,D2,home switch H-Finishing/X1,NO,D2-13,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-13.4"
+1602,D2,G:D2-F3,+V,Q:D2-F3,1,4,black,48 V
+1603,D2,Q:D2-F3,2,D2-F3+,1.1,4,black,48 V
+1604,D2,G:D2-F3,-V,D2-F3-,1.1,4,black,zero of 48 V
+1605,D2,G:D2-F3,PE,PE1,22,2.5,green-yellow,earth
+1606,D2,D2-F3+,1.2,D2-14,VDC,2.5,black,"48 V, one wire for each drive"
+1607,D2,D2-14,GND,D2-F3-,1.2,2.5,black,zero of 48 V
+1608,D2,D2-14,13 DICOM,XZ,31.2,1,white-blue,inputs see 24 V as on
+1609,D2,D2-14,11 DOCOM,XZ,32.1,1,white-blue,zero of the brake outputs
+1610,D2,D2-14,housing,PE1,23,2.5,green-yellow,earth
+1611,D2,D2-14,motor plug 1,motor H-Finishing/Y2a Servo way-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1612,D2,D2-14,encoder plug 1,motor H-Finishing/Y2a Servo way-1,encoder plug,cable,cable,encoder cable 5.0 m
+1613,D2,XH,27.2,home switch H-Finishing/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.1"
+1614,D2,home switch H-Finishing/Y2,NO,D2-14,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.1"
+1615,D2,D2-14,motor plug 2,motor H-Finishing/Y2b Servo way1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1616,D2,D2-14,encoder plug 2,motor H-Finishing/Y2b Servo way1,encoder plug,cable,cable,encoder cable 10.0 m
+1617,D2,XH,28.1,home switch H-Finishing/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.2"
+1618,D2,home switch H-Finishing/Y2,NO,D2-14,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.2"
+1619,D2,D2-14,motor plug 3,motor H-Finishing/Z3 Braked plunge,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1620,D2,D2-14,encoder plug 3,motor H-Finishing/Z3 Braked plunge,encoder plug,cable,cable,encoder cable 10.0 m
+1621,D2,XH,28.2,home switch H-Finishing/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.3"
+1622,D2,home switch H-Finishing/Z3,NO,D2-14,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.3"
+1623,D2,D2-14,21 3DO1,KB2,IN10,0.5,blue,the drive opens its brake itself
+1624,D2,KB2,NO10,motor H-Finishing/Z3 Braked plunge,brake +,cable,brake wire,in the motor cable
+1625,D2,motor H-Finishing/Z3 Braked plunge,brake -,XZ,32.2,cable,brake wire,in the motor cable
+1626,D2,D2-14,motor plug 4,motor H-Form-press/R4 Brake servo,A+ A- B+ B-,cable,cable,motor cable 3.0 m
+1627,D2,D2-14,encoder plug 4,motor H-Form-press/R4 Brake servo,encoder plug,cable,cable,encoder cable 3.0 m
+1628,D2,XH,29.1,home switch H-Form-press/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-14.4"
+1629,D2,home switch H-Form-press/R4,NO,D2-14,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-14.4"
+1630,D2,D2-F3+,2.1,D2-15,VDC,2.5,black,"48 V, one wire for each drive"
+1631,D2,D2-15,GND,D2-F3-,2.1,2.5,black,zero of 48 V
+1632,D2,D2-15,13 DICOM,XZ,33.1,1,white-blue,inputs see 24 V as on
+1633,D2,D2-15,11 DOCOM,XZ,33.2,1,white-blue,zero of the brake outputs
+1634,D2,D2-15,housing,PE1,24,2.5,green-yellow,earth
+1635,D2,D2-15,motor plug 1,motor H-Form-press/Y1 Servo track,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1636,D2,D2-15,encoder plug 1,motor H-Form-press/Y1 Servo track,encoder plug,cable,cable,encoder cable 5.0 m
+1637,D2,XH,29.2,home switch H-Form-press/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.1"
+1638,D2,home switch H-Form-press/Y1,NO,D2-15,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.1"
+1639,D2,D2-15,motor plug 2,motor H-Form-press/Z2 Brake cylinder,A+ A- B+ B-,cable,cable,motor cable 3.0 m
+1640,D2,D2-15,encoder plug 2,motor H-Form-press/Z2 Brake cylinder,encoder plug,cable,cable,encoder cable 3.0 m
+1641,D2,XH,30.1,home switch H-Form-press/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.2"
+1642,D2,home switch H-Form-press/Z2,NO,D2-15,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.2"
+1643,D2,D2-15,8 2DO1,KB2,IN11,0.5,blue,the drive opens its brake itself
+1644,D2,KB2,NO11,motor H-Form-press/Z2 Brake cylinder,brake +,cable,brake wire,in the motor cable
+1645,D2,motor H-Form-press/Z2 Brake cylinder,brake -,XZ,34.1,cable,brake wire,in the motor cable
+1646,D2,D2-15,motor plug 3,motor H-Turning/X1 Feed motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1647,D2,D2-15,encoder plug 3,motor H-Turning/X1 Feed motor,encoder plug,cable,cable,encoder cable 10.0 m
+1648,D2,XH,30.2,home switch H-Turning/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.3"
+1649,D2,home switch H-Turning/X1,NO,D2-15,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.3"
+1650,D2,D2-15,motor plug 4,motor H-Turning/Z4 Guided electric lift,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1651,D2,D2-15,encoder plug 4,motor H-Turning/Z4 Guided electric lift,encoder plug,cable,cable,encoder cable 10.0 m
+1652,D2,XH,31.1,home switch H-Turning/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D2-15.4"
+1653,D2,home switch H-Turning/Z4,NO,D2-15,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-15.4"
+1654,D2,D2-15,22 4DO1,KB2,IN12,0.5,blue,the drive opens its brake itself
+1655,D2,KB2,NO12,motor H-Turning/Z4 Guided electric lift,brake +,cable,brake wire,in the motor cable
+1656,D2,motor H-Turning/Z4 Guided electric lift,brake -,XZ,34.2,cable,brake wire,in the motor cable
+1657,D2,D2-F3+,2.2,D2-16,VDC,2.5,black,"48 V, one wire for each drive"
+1658,D2,D2-16,GND,D2-F3-,2.2,2.5,black,zero of 48 V
+1659,D2,D2-16,13 DICOM,XZ,35.1,1,white-blue,inputs see 24 V as on
+1660,D2,D2-16,11 DOCOM,XZ,35.2,1,white-blue,zero of the brake outputs
+1661,D2,D2-16,housing,PE2,1,2.5,green-yellow,earth
+1662,D2,D2-16,motor plug 1,motor L-Dispatch-station/Y1 Belt servo axis,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1663,D2,D2-16,encoder plug 1,motor L-Dispatch-station/Y1 Belt servo axis,encoder plug,cable,cable,encoder cable 5.0 m
+1664,D2,XH,31.2,home switch L-Dispatch-station/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.1"
+1665,D2,home switch L-Dispatch-station/Y1,NO,D2-16,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.1"
+1666,D2,D2-16,motor plug 2,motor L-Lot-gate/Y1 Servo linear guide,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1667,D2,D2-16,encoder plug 2,motor L-Lot-gate/Y1 Servo linear guide,encoder plug,cable,cable,encoder cable 10.0 m
+1668,D2,XH,32.1,home switch L-Lot-gate/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.2"
+1669,D2,home switch L-Lot-gate/Y1,NO,D2-16,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.2"
+1670,D2,D2-16,motor plug 3,motor N01/F4a transfer belt-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1671,D2,D2-16,encoder plug 3,motor N01/F4a transfer belt-1,encoder plug,cable,cable,encoder cable 10.0 m
+1672,D2,XH,32.2,home switch N01/F4,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.3"
+1673,D2,home switch N01/F4,NO,D2-16,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.3"
+1674,D2,D2-16,motor plug 4,motor N01/F4b transfer belt1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1675,D2,D2-16,encoder plug 4,motor N01/F4b transfer belt1,encoder plug,cable,cable,encoder cable 10.0 m
+1676,D2,XH,33.1,home switch N01/F4,C,0.22,red,"cable 4 x 0.22 mm2, D2-16.4"
+1677,D2,home switch N01/F4,NO,D2-16,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-16.4"
+1678,D2,G:D2-F4,+V,Q:D2-F4,1,4,black,48 V
+1679,D2,Q:D2-F4,2,D2-F4+,1.1,4,black,48 V
+1680,D2,G:D2-F4,-V,D2-F4-,1.1,4,black,zero of 48 V
+1681,D2,G:D2-F4,PE,PE2,2,2.5,green-yellow,earth
+1682,D2,D2-F4+,1.2,D2-17,VDC,2.5,black,"48 V, one wire for each drive"
+1683,D2,D2-17,GND,D2-F4-,1.2,2.5,black,zero of 48 V
+1684,D2,D2-17,13 DICOM,XZ,36.1,1,white-blue,inputs see 24 V as on
+1685,D2,D2-17,11 DOCOM,XZ,36.2,1,white-blue,zero of the brake outputs
+1686,D2,D2-17,housing,PE2,3,2.5,green-yellow,earth
+1687,D2,D2-17,motor plug 1,motor N01/X1 travel servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1688,D2,D2-17,encoder plug 1,motor N01/X1 travel servo,encoder plug,cable,cable,encoder cable 10.0 m
+1689,D2,XH,33.2,home switch N01/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.1"
+1690,D2,home switch N01/X1,NO,D2-17,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.1"
+1691,D2,D2-17,7 1DO1,KB2,IN13,0.5,blue,the drive opens its brake itself
+1692,D2,KB2,NO13,motor N01/X1 travel servo,brake +,cable,brake wire,in the motor cable
+1693,D2,motor N01/X1 travel servo,brake -,XZ,37.1,cable,brake wire,in the motor cable
+1694,D2,D2-17,motor plug 2,motor N01/X2 jaw drive-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1695,D2,D2-17,encoder plug 2,motor N01/X2 jaw drive-1,encoder plug,cable,cable,encoder cable 10.0 m
+1696,D2,XH,34.1,home switch N01/X2,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.2"
+1697,D2,home switch N01/X2,NO,D2-17,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.2"
+1698,D2,D2-17,8 2DO1,KB2,IN14,0.5,blue,the drive opens its brake itself
+1699,D2,KB2,NO14,motor N01/X2 jaw drive-1,brake +,cable,brake wire,in the motor cable
+1700,D2,motor N01/X2 jaw drive-1,brake -,XZ,37.2,cable,brake wire,in the motor cable
+1701,D2,D2-17,motor plug 3,motor N01/X3 jaw drive1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1702,D2,D2-17,encoder plug 3,motor N01/X3 jaw drive1,encoder plug,cable,cable,encoder cable 10.0 m
+1703,D2,XH,34.2,home switch N01/X3,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.3"
+1704,D2,home switch N01/X3,NO,D2-17,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.3"
+1705,D2,D2-17,21 3DO1,KB2,IN15,0.5,blue,the drive opens its brake itself
+1706,D2,KB2,NO15,motor N01/X3 jaw drive1,brake +,cable,brake wire,in the motor cable
+1707,D2,motor N01/X3 jaw drive1,brake -,XZ,38.1,cable,brake wire,in the motor cable
+1708,D2,D2-17,motor plug 4,motor N01/Y5a linear motor-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1709,D2,D2-17,encoder plug 4,motor N01/Y5a linear motor-1,encoder plug,cable,cable,encoder cable 10.0 m
+1710,D2,XH,35.1,home switch N01/Y5,C,0.22,red,"cable 4 x 0.22 mm2, D2-17.4"
+1711,D2,home switch N01/Y5,NO,D2-17,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-17.4"
+1712,D2,D2-17,22 4DO1,KB2,IN16,0.5,blue,the drive opens its brake itself
+1713,D2,KB2,NO16,motor N01/Y5a linear motor-1,brake +,cable,brake wire,in the motor cable
+1714,D2,motor N01/Y5a linear motor-1,brake -,XZ,38.2,cable,brake wire,in the motor cable
+1715,D2,D2-F4+,2.1,D2-18,VDC,2.5,black,"48 V, one wire for each drive"
+1716,D2,D2-18,GND,D2-F4-,2.1,2.5,black,zero of 48 V
+1717,D2,D2-18,13 DICOM,XZ,39.1,1,white-blue,inputs see 24 V as on
+1718,D2,D2-18,11 DOCOM,XZ,39.2,1,white-blue,zero of the brake outputs
+1719,D2,D2-18,housing,PE2,4,2.5,green-yellow,earth
+1720,D2,D2-18,motor plug 1,motor N01/Y5b linear motor1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1721,D2,D2-18,encoder plug 1,motor N01/Y5b linear motor1,encoder plug,cable,cable,encoder cable 10.0 m
+1722,D2,XH,35.2,home switch N01/Y5,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.1"
+1723,D2,home switch N01/Y5,NO,D2-18,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.1"
+1724,D2,D2-18,7 1DO1,KB3,IN1,0.5,blue,the drive opens its brake itself
+1725,D2,KB3,NO1,motor N01/Y5b linear motor1,brake +,cable,brake wire,in the motor cable
+1726,D2,motor N01/Y5b linear motor1,brake -,XZ,40.1,cable,brake wire,in the motor cable
+1727,D2,D2-18,motor plug 2,motor N03/Y1a beltGuide-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1728,D2,D2-18,encoder plug 2,motor N03/Y1a beltGuide-1,encoder plug,cable,cable,encoder cable 5.0 m
+1729,D2,XH,36.1,home switch N03/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.2"
+1730,D2,home switch N03/Y1,NO,D2-18,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.2"
+1731,D2,D2-18,motor plug 3,motor N03/Y1b beltGuide1,A+ A- B+ B-,cable,cable,motor cable 3.0 m
+1732,D2,D2-18,encoder plug 3,motor N03/Y1b beltGuide1,encoder plug,cable,cable,encoder cable 3.0 m
+1733,D2,XH,36.2,home switch N03/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.3"
+1734,D2,home switch N03/Y1,NO,D2-18,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.3"
+1735,D2,D2-18,motor plug 4,motor N03/Z2 brakedZ,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1736,D2,D2-18,encoder plug 4,motor N03/Z2 brakedZ,encoder plug,cable,cable,encoder cable 5.0 m
+1737,D2,XH,37.1,home switch N03/Z2,C,0.22,red,"cable 4 x 0.22 mm2, D2-18.4"
+1738,D2,home switch N03/Z2,NO,D2-18,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-18.4"
+1739,D2,D2-18,22 4DO1,KB3,IN2,0.5,blue,the drive opens its brake itself
+1740,D2,KB3,NO2,motor N03/Z2 brakedZ,brake +,cable,brake wire,in the motor cable
+1741,D2,motor N03/Z2 brakedZ,brake -,XZ,40.2,cable,brake wire,in the motor cable
+1742,D2,D2-F4+,2.2,D2-19,VDC,2.5,black,"48 V, one wire for each drive"
+1743,D2,D2-19,GND,D2-F4-,2.2,2.5,black,zero of 48 V
+1744,D2,D2-19,13 DICOM,XZ,41.1,1,white-blue,inputs see 24 V as on
+1745,D2,D2-19,11 DOCOM,XZ,41.2,1,white-blue,zero of the brake outputs
+1746,D2,D2-19,housing,PE2,5,2.5,green-yellow,earth
+1747,D2,D2-19,motor plug 1,motor N05/X1 Feed servo,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1748,D2,D2-19,encoder plug 1,motor N05/X1 Feed servo,encoder plug,cable,cable,encoder cable 10.0 m
+1749,D2,XH,37.2,home switch N05/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.1"
+1750,D2,home switch N05/X1,NO,D2-19,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.1"
+1751,D2,D2-19,motor plug 2,motor N05/X2 linear drive,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1752,D2,D2-19,encoder plug 2,motor N05/X2 linear drive,encoder plug,cable,cable,encoder cable 10.0 m
+1753,D2,XH,38.1,home switch N05/X2,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.2"
+1754,D2,home switch N05/X2,NO,D2-19,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.2"
+1755,D2,D2-19,motor plug 3,motor N05/Y3 Y servo way,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1756,D2,D2-19,encoder plug 3,motor N05/Y3 Y servo way,encoder plug,cable,cable,encoder cable 10.0 m
+1757,D2,XH,38.2,home switch N05/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.3"
+1758,D2,home switch N05/Y3,NO,D2-19,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.3"
+1759,D2,D2-19,21 3DO1,KB3,IN3,0.5,blue,the drive opens its brake itself
+1760,D2,KB3,NO3,motor N05/Y3 Y servo way,brake +,cable,brake wire,in the motor cable
+1761,D2,motor N05/Y3 Y servo way,brake -,XZ,42.1,cable,brake wire,in the motor cable
+1762,D2,D2-19,motor plug 4,motor N06/R4a Braked rotary-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1763,D2,D2-19,encoder plug 4,motor N06/R4a Braked rotary-1,encoder plug,cable,cable,encoder cable 10.0 m
+1764,D2,XH,39.1,home switch N06/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-19.4"
+1765,D2,home switch N06/R4,NO,D2-19,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-19.4"
+1766,D2,D2-F4+,3.1,D2-20,VDC,2.5,black,"48 V, one wire for each drive"
+1767,D2,D2-20,GND,D2-F4-,3.1,2.5,black,zero of 48 V
+1768,D2,D2-20,13 DICOM,XZ,42.2,1,white-blue,inputs see 24 V as on
+1769,D2,D2-20,11 DOCOM,XZ,43.1,1,white-blue,zero of the brake outputs
+1770,D2,D2-20,housing,PE2,6,2.5,green-yellow,earth
+1771,D2,D2-20,motor plug 1,motor N06/R4b Braked rotary1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1772,D2,D2-20,encoder plug 1,motor N06/R4b Braked rotary1,encoder plug,cable,cable,encoder cable 10.0 m
+1773,D2,XH,39.2,home switch N06/R4,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.1"
+1774,D2,home switch N06/R4,NO,D2-20,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.1"
+1775,D2,D2-20,motor plug 2,motor N06/Y2a Y belt way-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1776,D2,D2-20,encoder plug 2,motor N06/Y2a Y belt way-1,encoder plug,cable,cable,encoder cable 10.0 m
+1777,D2,XH,40.1,home switch N06/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.2"
+1778,D2,home switch N06/Y2,NO,D2-20,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.2"
+1779,D2,D2-20,motor plug 3,motor N06/Y2b Y belt way1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1780,D2,D2-20,encoder plug 3,motor N06/Y2b Y belt way1,encoder plug,cable,cable,encoder cable 5.0 m
+1781,D2,XH,40.2,home switch N06/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.3"
+1782,D2,home switch N06/Y2,NO,D2-20,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.3"
+1783,D2,D2-20,motor plug 4,motor N06/Z3a Lift screw-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1784,D2,D2-20,encoder plug 4,motor N06/Z3a Lift screw-1,encoder plug,cable,cable,encoder cable 10.0 m
+1785,D2,XH,41.1,home switch N06/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-20.4"
+1786,D2,home switch N06/Z3,NO,D2-20,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-20.4"
+1787,D2,D2-20,22 4DO1,KB3,IN4,0.5,blue,the drive opens its brake itself
+1788,D2,KB3,NO4,motor N06/Z3a Lift screw-1,brake +,cable,brake wire,in the motor cable
+1789,D2,motor N06/Z3a Lift screw-1,brake -,XZ,43.2,cable,brake wire,in the motor cable
+1790,D2,D2-F4+,3.2,D2-21,VDC,2.5,black,"48 V, one wire for each drive"
+1791,D2,D2-21,GND,D2-F4-,3.2,2.5,black,zero of 48 V
+1792,D2,D2-21,13 DICOM,XZ,44.1,1,white-blue,inputs see 24 V as on
+1793,D2,D2-21,11 DOCOM,XZ,44.2,1,white-blue,zero of the brake outputs
+1794,D2,D2-21,housing,PE2,7,2.5,green-yellow,earth
+1795,D2,D2-21,motor plug 1,motor N06/Z3b Lift screw1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1796,D2,D2-21,encoder plug 1,motor N06/Z3b Lift screw1,encoder plug,cable,cable,encoder cable 10.0 m
+1797,D2,XH,41.2,home switch N06/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.1"
+1798,D2,home switch N06/Z3,NO,D2-21,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.1"
+1799,D2,D2-21,7 1DO1,KB3,IN5,0.5,blue,the drive opens its brake itself
+1800,D2,KB3,NO5,motor N06/Z3b Lift screw1,brake +,cable,brake wire,in the motor cable
+1801,D2,motor N06/Z3b Lift screw1,brake -,XZ,45.1,cable,brake wire,in the motor cable
+1802,D2,D2-21,motor plug 2,motor N10/Y3a servo rail-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1803,D2,D2-21,encoder plug 2,motor N10/Y3a servo rail-1,encoder plug,cable,cable,encoder cable 5.0 m
+1804,D2,XH,42.1,home switch N10/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.2"
+1805,D2,home switch N10/Y3,NO,D2-21,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.2"
+1806,D2,D2-21,motor plug 3,motor N10/Y3b servo rail1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1807,D2,D2-21,encoder plug 3,motor N10/Y3b servo rail1,encoder plug,cable,cable,encoder cable 5.0 m
+1808,D2,XH,42.2,home switch N10/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.3"
+1809,D2,home switch N10/Y3,NO,D2-21,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.3"
+1810,D2,D2-21,motor plug 4,motor N10/Y4 servo rail0,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1811,D2,D2-21,encoder plug 4,motor N10/Y4 servo rail0,encoder plug,cable,cable,encoder cable 5.0 m
+1812,D2,XH,43.1,home switch N10/Y4,C,0.22,red,"cable 4 x 0.22 mm2, D2-21.4"
+1813,D2,home switch N10/Y4,NO,D2-21,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-21.4"
+1814,D2,D2-F4+,4.1,D2-22,VDC,2.5,black,"48 V, one wire for each drive"
+1815,D2,D2-22,GND,D2-F4-,4.1,2.5,black,zero of 48 V
+1816,D2,D2-22,13 DICOM,XZ,45.2,1,white-blue,inputs see 24 V as on
+1817,D2,D2-22,11 DOCOM,XZ,46.1,1,white-blue,zero of the brake outputs
+1818,D2,D2-22,housing,PE2,8,2.5,green-yellow,earth
+1819,D2,D2-22,motor plug 1,motor N10/Z5 nest lift,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1820,D2,D2-22,encoder plug 1,motor N10/Z5 nest lift,encoder plug,cable,cable,encoder cable 5.0 m
+1821,D2,XH,43.2,home switch N10/Z5,C,0.22,red,"cable 4 x 0.22 mm2, D2-22.1"
+1822,D2,home switch N10/Z5,NO,D2-22,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-22.1"
+1823,D2,D2-22,7 1DO1,KB3,IN6,0.5,blue,the drive opens its brake itself
+1824,D2,KB3,NO6,motor N10/Z5 nest lift,brake +,cable,brake wire,in the motor cable
+1825,D2,motor N10/Z5 nest lift,brake -,XZ,46.2,cable,brake wire,in the motor cable
+1826,D2,D2-22,motor plug 2,motor N10/Z6a guided lift-1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1827,D2,D2-22,encoder plug 2,motor N10/Z6a guided lift-1,encoder plug,cable,cable,encoder cable 5.0 m
+1828,D2,XH,44.1,home switch N10/Z6,C,0.22,red,"cable 4 x 0.22 mm2, D2-22.2"
+1829,D2,home switch N10/Z6,NO,D2-22,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-22.2"
+1830,D2,D2-22,8 2DO1,KB3,IN7,0.5,blue,the drive opens its brake itself
+1831,D2,KB3,NO7,motor N10/Z6a guided lift-1,brake +,cable,brake wire,in the motor cable
+1832,D2,motor N10/Z6a guided lift-1,brake -,XZ,47.1,cable,brake wire,in the motor cable
+1833,D2,D2-22,motor plug 3,motor N10/Z6b guided lift1,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1834,D2,D2-22,encoder plug 3,motor N10/Z6b guided lift1,encoder plug,cable,cable,encoder cable 5.0 m
+1835,D2,XH,44.2,home switch N10/Z6,C,0.22,red,"cable 4 x 0.22 mm2, D2-22.3"
+1836,D2,home switch N10/Z6,NO,D2-22,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-22.3"
+1837,D2,D2-22,21 3DO1,KB3,IN8,0.5,blue,the drive opens its brake itself
+1838,D2,KB3,NO8,motor N10/Z6b guided lift1,brake +,cable,brake wire,in the motor cable
+1839,D2,motor N10/Z6b guided lift1,brake -,XZ,47.2,cable,brake wire,in the motor cable
+1840,D2,D2-22,motor plug 4,motor N11/R4 torque spindle,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1841,D2,D2-22,encoder plug 4,motor N11/R4 torque spindle,encoder plug,cable,cable,encoder cable 10.0 m
+1842,D2,XH,45.1,home switch N11/R4,+,0.44,red,"cable 4 x 0.44 mm2, D2-22.4"
+1843,D2,home switch N11/R4,out,D2-22,16 4DI1,0.44,blue,"cable 4 x 0.44 mm2, D2-22.4"
+1844,D2,home switch N11/R4,-,XZ,48.1,0.44,black,"cable 4 x 0.44 mm2, D2-22.4"
+1845,D2,G:D2-F5,+V,Q:D2-F5,1,4,black,48 V
+1846,D2,Q:D2-F5,2,D2-F5+,1.1,4,black,48 V
+1847,D2,G:D2-F5,-V,D2-F5-,1.1,4,black,zero of 48 V
+1848,D2,G:D2-F5,PE,PE2,9,2.5,green-yellow,earth
+1849,D2,D2-F5+,1.2,D2-23,VDC,2.5,black,"48 V, one wire for each drive"
+1850,D2,D2-23,GND,D2-F5-,1.2,2.5,black,zero of 48 V
+1851,D2,D2-23,13 DICOM,XZ,48.2,1,white-blue,inputs see 24 V as on
+1852,D2,D2-23,11 DOCOM,XZ,49.1,1,white-blue,zero of the brake outputs
+1853,D2,D2-23,housing,PE2,10,2.5,green-yellow,earth
+1854,D2,D2-23,motor plug 1,motor N11/X1 X servo rail,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1855,D2,D2-23,encoder plug 1,motor N11/X1 X servo rail,encoder plug,cable,cable,encoder cable 10.0 m
+1856,D2,XH,45.2,home switch N11/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.1"
+1857,D2,home switch N11/X1,NO,D2-23,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.1"
+1858,D2,D2-23,motor plug 2,motor N11/Y2a powered conveyor-1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1859,D2,D2-23,encoder plug 2,motor N11/Y2a powered conveyor-1,encoder plug,cable,cable,encoder cable 10.0 m
+1860,D2,XH,46.1,home switch N11/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.2"
+1861,D2,home switch N11/Y2,NO,D2-23,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.2"
+1862,D2,D2-23,motor plug 3,motor N11/Y2b powered conveyor1,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1863,D2,D2-23,encoder plug 3,motor N11/Y2b powered conveyor1,encoder plug,cable,cable,encoder cable 10.0 m
+1864,D2,XH,46.2,home switch N11/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.3"
+1865,D2,home switch N11/Y2,NO,D2-23,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.3"
+1866,D2,D2-23,motor plug 4,motor N11/Z3 Z servo guide,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1867,D2,D2-23,encoder plug 4,motor N11/Z3 Z servo guide,encoder plug,cable,cable,encoder cable 10.0 m
+1868,D2,XH,47.1,home switch N11/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-23.4"
+1869,D2,home switch N11/Z3,NO,D2-23,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-23.4"
+1870,D2,D2-23,22 4DO1,KB3,IN9,0.5,blue,the drive opens its brake itself
+1871,D2,KB3,NO9,motor N11/Z3 Z servo guide,brake +,cable,brake wire,in the motor cable
+1872,D2,motor N11/Z3 Z servo guide,brake -,XZ,49.2,cable,brake wire,in the motor cable
+1873,D2,D2-F5+,2.1,D2-24,VDC,2.5,black,"48 V, one wire for each drive"
+1874,D2,D2-24,GND,D2-F5-,2.1,2.5,black,zero of 48 V
+1875,D2,D2-24,13 DICOM,XZ,50.1,1,white-blue,inputs see 24 V as on
+1876,D2,D2-24,11 DOCOM,XZ,50.2,1,white-blue,zero of the brake outputs
+1877,D2,D2-24,housing,PE2,11,2.5,green-yellow,earth
+1878,D2,D2-24,motor plug 1,motor N14/X1 X motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1879,D2,D2-24,encoder plug 1,motor N14/X1 X motor,encoder plug,cable,cable,encoder cable 10.0 m
+1880,D2,XH,47.2,home switch N14/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.1"
+1881,D2,home switch N14/X1,NO,D2-24,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.1"
+1882,D2,D2-24,7 1DO1,KB3,IN10,0.5,blue,the drive opens its brake itself
+1883,D2,KB3,NO10,motor N14/X1 X motor,brake +,cable,brake wire,in the motor cable
+1884,D2,motor N14/X1 X motor,brake -,XZ,51.1,cable,brake wire,in the motor cable
+1885,D2,D2-24,motor plug 2,motor N14/Y2a -408 linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1886,D2,D2-24,encoder plug 2,motor N14/Y2a -408 linear motor,encoder plug,cable,cable,encoder cable 10.0 m
+1887,D2,XH,48.1,home switch N14/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.2"
+1888,D2,home switch N14/Y2,NO,D2-24,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.2"
+1889,D2,D2-24,8 2DO1,KB3,IN11,0.5,blue,the drive opens its brake itself
+1890,D2,KB3,NO11,motor N14/Y2a -408 linear motor,brake +,cable,brake wire,in the motor cable
+1891,D2,motor N14/Y2a -408 linear motor,brake -,XZ,51.2,cable,brake wire,in the motor cable
+1892,D2,D2-24,motor plug 3,motor N14/Y2b 408 linear motor,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1893,D2,D2-24,encoder plug 3,motor N14/Y2b 408 linear motor,encoder plug,cable,cable,encoder cable 10.0 m
+1894,D2,XH,48.2,home switch N14/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.3"
+1895,D2,home switch N14/Y2,NO,D2-24,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.3"
+1896,D2,D2-24,21 3DO1,KB3,IN12,0.5,blue,the drive opens its brake itself
+1897,D2,KB3,NO12,motor N14/Y2b 408 linear motor,brake +,cable,brake wire,in the motor cable
+1898,D2,motor N14/Y2b 408 linear motor,brake -,XZ,52.1,cable,brake wire,in the motor cable
+1899,D2,D2-24,motor plug 4,motor N14/Z3 brake drive,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1900,D2,D2-24,encoder plug 4,motor N14/Z3 brake drive,encoder plug,cable,cable,encoder cable 10.0 m
+1901,D2,XH,49.1,home switch N14/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-24.4"
+1902,D2,home switch N14/Z3,NO,D2-24,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-24.4"
+1903,D2,D2-24,22 4DO1,KB3,IN13,0.5,blue,the drive opens its brake itself
+1904,D2,KB3,NO13,motor N14/Z3 brake drive,brake +,cable,brake wire,in the motor cable
+1905,D2,motor N14/Z3 brake drive,brake -,XZ,52.2,cable,brake wire,in the motor cable
+1906,D2,D2-F5+,2.2,D2-25,VDC,2.5,black,"48 V, one wire for each drive"
+1907,D2,D2-25,GND,D2-F5-,2.2,2.5,black,zero of 48 V
+1908,D2,D2-25,13 DICOM,XZ,53.1,1,white-blue,inputs see 24 V as on
+1909,D2,D2-25,11 DOCOM,XZ,53.2,1,white-blue,zero of the brake outputs
+1910,D2,D2-25,housing,PE2,12,2.5,green-yellow,earth
+1911,D2,D2-25,motor plug 1,motor N15/Y2 belt axis,A+ A- B+ B-,cable,cable,motor cable 3.0 m
+1912,D2,D2-25,encoder plug 1,motor N15/Y2 belt axis,encoder plug,cable,cable,encoder cable 3.0 m
+1913,D2,XH,49.2,home switch N15/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.1"
+1914,D2,home switch N15/Y2,NO,D2-25,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.1"
+1915,D2,D2-25,7 1DO1,KB3,IN14,0.5,blue,the drive opens its brake itself
+1916,D2,KB3,NO14,motor N15/Y2 belt axis,brake +,cable,brake wire,in the motor cable
+1917,D2,motor N15/Y2 belt axis,brake -,XZ,54.1,cable,brake wire,in the motor cable
+1918,D2,D2-25,motor plug 2,motor N15/Y3 guided cam drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1919,D2,D2-25,encoder plug 2,motor N15/Y3 guided cam drive,encoder plug,cable,cable,encoder cable 5.0 m
+1920,D2,XH,50.1,home switch N15/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.2"
+1921,D2,home switch N15/Y3,NO,D2-25,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.2"
+1922,D2,D2-25,8 2DO1,KB3,IN15,0.5,blue,the drive opens its brake itself
+1923,D2,KB3,NO15,motor N15/Y3 guided cam drive,brake +,cable,brake wire,in the motor cable
+1924,D2,motor N15/Y3 guided cam drive,brake -,XZ,54.2,cable,brake wire,in the motor cable
+1925,D2,D2-25,motor plug 3,motor N15/Z4 lift drive,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1926,D2,D2-25,encoder plug 3,motor N15/Z4 lift drive,encoder plug,cable,cable,encoder cable 5.0 m
+1927,D2,XH,50.2,home switch N15/Z4,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.3"
+1928,D2,home switch N15/Z4,NO,D2-25,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.3"
+1929,D2,D2-25,21 3DO1,KB3,IN16,0.5,blue,the drive opens its brake itself
+1930,D2,KB3,NO16,motor N15/Z4 lift drive,brake +,cable,brake wire,in the motor cable
+1931,D2,motor N15/Z4 lift drive,brake -,XZ,55.1,cable,brake wire,in the motor cable
+1932,D2,D2-25,motor plug 4,motor N17/F5a Powered belt -86,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1933,D2,D2-25,encoder plug 4,motor N17/F5a Powered belt -86,encoder plug,cable,cable,encoder cable 5.0 m
+1934,D2,XH,51.1,home switch N17/F5,C,0.22,red,"cable 4 x 0.22 mm2, D2-25.4"
+1935,D2,home switch N17/F5,NO,D2-25,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-25.4"
+1936,D2,D2-F5+,3.1,D2-26,VDC,2.5,black,"48 V, one wire for each drive"
+1937,D2,D2-26,GND,D2-F5-,3.1,2.5,black,zero of 48 V
+1938,D2,D2-26,13 DICOM,XZ,55.2,1,white-blue,inputs see 24 V as on
+1939,D2,D2-26,11 DOCOM,XZ,56.1,1,white-blue,zero of the brake outputs
+1940,D2,D2-26,housing,PE2,13,2.5,green-yellow,earth
+1941,D2,D2-26,motor plug 1,motor N17/F5b Powered belt 30,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1942,D2,D2-26,encoder plug 1,motor N17/F5b Powered belt 30,encoder plug,cable,cable,encoder cable 5.0 m
+1943,D2,XH,51.2,home switch N17/F5,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.1"
+1944,D2,home switch N17/F5,NO,D2-26,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.1"
+1945,D2,D2-26,motor plug 2,motor N17/X1 Roof servo guide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1946,D2,D2-26,encoder plug 2,motor N17/X1 Roof servo guide,encoder plug,cable,cable,encoder cable 5.0 m
+1947,D2,XH,52.1,home switch N17/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.2"
+1948,D2,home switch N17/X1,NO,D2-26,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.2"
+1949,D2,D2-26,8 2DO1,KB4,IN1,0.5,blue,the drive opens its brake itself
+1950,D2,KB4,NO1,motor N17/X1 Roof servo guide,brake +,cable,brake wire,in the motor cable
+1951,D2,motor N17/X1 Roof servo guide,brake -,XZ,56.2,cable,brake wire,in the motor cable
+1952,D2,D2-26,motor plug 3,motor S-Dry-exchange/X1 entry slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1953,D2,D2-26,encoder plug 3,motor S-Dry-exchange/X1 entry slide,encoder plug,cable,cable,encoder cable 5.0 m
+1954,D2,XH,52.2,home switch S-Dry-exchange/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.3"
+1955,D2,home switch S-Dry-exchange/X1,NO,D2-26,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.3"
+1956,D2,D2-26,21 3DO1,KB4,IN2,0.5,blue,the drive opens its brake itself
+1957,D2,KB4,NO2,motor S-Dry-exchange/X1 entry slide,brake +,cable,brake wire,in the motor cable
+1958,D2,motor S-Dry-exchange/X1 entry slide,brake -,XZ,57.1,cable,brake wire,in the motor cable
+1959,D2,D2-26,motor plug 4,motor S-Dry-exchange/X2 exit slide,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1960,D2,D2-26,encoder plug 4,motor S-Dry-exchange/X2 exit slide,encoder plug,cable,cable,encoder cable 5.0 m
+1961,D2,XH,53.1,home switch S-Dry-exchange/X2,C,0.22,red,"cable 4 x 0.22 mm2, D2-26.4"
+1962,D2,home switch S-Dry-exchange/X2,NO,D2-26,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-26.4"
+1963,D2,D2-26,22 4DO1,KB4,IN3,0.5,blue,the drive opens its brake itself
+1964,D2,KB4,NO3,motor S-Dry-exchange/X2 exit slide,brake +,cable,brake wire,in the motor cable
+1965,D2,motor S-Dry-exchange/X2 exit slide,brake -,XZ,57.2,cable,brake wire,in the motor cable
+1966,D2,D2-F5+,3.2,D2-27,VDC,2.5,black,"48 V, one wire for each drive"
+1967,D2,D2-27,GND,D2-F5-,3.2,2.5,black,zero of 48 V
+1968,D2,D2-27,13 DICOM,XZ,58.1,1,white-blue,inputs see 24 V as on
+1969,D2,D2-27,11 DOCOM,XZ,58.2,1,white-blue,zero of the brake outputs
+1970,D2,D2-27,housing,PE2,14,2.5,green-yellow,earth
+1971,D2,D2-27,motor plug 1,motor S-Dry-exchange/Y3 Brake linear motor Y,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1972,D2,D2-27,encoder plug 1,motor S-Dry-exchange/Y3 Brake linear motor Y,encoder plug,cable,cable,encoder cable 5.0 m
+1973,D2,XH,53.2,home switch S-Dry-exchange/Y3,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.1"
+1974,D2,home switch S-Dry-exchange/Y3,NO,D2-27,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.1"
+1975,D2,D2-27,7 1DO1,KB4,IN4,0.5,blue,the drive opens its brake itself
+1976,D2,KB4,NO4,motor S-Dry-exchange/Y3 Brake linear motor Y,brake +,cable,brake wire,in the motor cable
+1977,D2,motor S-Dry-exchange/Y3 Brake linear motor Y,brake -,XZ,59.1,cable,brake wire,in the motor cable
+1978,D2,D2-27,motor plug 2,motor S-Reference-witness/X1 Linear motor track,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+1979,D2,D2-27,encoder plug 2,motor S-Reference-witness/X1 Linear motor track,encoder plug,cable,cable,encoder cable 5.0 m
+1980,D2,XH,54.1,home switch S-Reference-witness/X1,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.2"
+1981,D2,home switch S-Reference-witness/X1,NO,D2-27,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.2"
+1982,D2,D2-27,8 2DO1,KB4,IN5,0.5,blue,the drive opens its brake itself
+1983,D2,KB4,NO5,motor S-Reference-witness/X1 Linear motor track,brake +,cable,brake wire,in the motor cable
+1984,D2,motor S-Reference-witness/X1 Linear motor track,brake -,XZ,59.2,cable,brake wire,in the motor cable
+1985,D2,D2-27,motor plug 3,motor S-Service-cassette/Y1 DrivePinion,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1986,D2,D2-27,encoder plug 3,motor S-Service-cassette/Y1 DrivePinion,encoder plug,cable,cable,encoder cable 10.0 m
+1987,D2,XH,54.2,home switch S-Service-cassette/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.3"
+1988,D2,home switch S-Service-cassette/Y1,NO,D2-27,15 3DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.3"
+1989,D2,D2-27,motor plug 4,motor S-Service-cassette/Y2 PlugDrive,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+1990,D2,D2-27,encoder plug 4,motor S-Service-cassette/Y2 PlugDrive,encoder plug,cable,cable,encoder cable 10.0 m
+1991,D2,XH,55.1,home switch S-Service-cassette/Y2,C,0.22,red,"cable 4 x 0.22 mm2, D2-27.4"
+1992,D2,home switch S-Service-cassette/Y2,NO,D2-27,16 4DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-27.4"
+1993,D2,D2-27,22 4DO1,KB4,IN6,0.5,blue,the drive opens its brake itself
+1994,D2,KB4,NO6,motor S-Service-cassette/Y2 PlugDrive,brake +,cable,brake wire,in the motor cable
+1995,D2,motor S-Service-cassette/Y2 PlugDrive,brake -,XZ,60.1,cable,brake wire,in the motor cable
+1996,D2,D2-F5+,4.1,D2-28,VDC,2.5,black,"48 V, one wire for each drive"
+1997,D2,D2-28,GND,D2-F5-,4.1,2.5,black,zero of 48 V
+1998,D2,D2-28,13 DICOM,XZ,60.2,1,white-blue,inputs see 24 V as on
+1999,D2,D2-28,11 DOCOM,XZ,61.1,1,white-blue,zero of the brake outputs
+2000,D2,D2-28,housing,PE2,15,2.5,green-yellow,earth
+2001,D2,D2-28,motor plug 1,motor S-Service-cassette/Z3 BrakeLift,A+ A- B+ B-,cable,cable,motor cable 10.0 m
+2002,D2,D2-28,encoder plug 1,motor S-Service-cassette/Z3 BrakeLift,encoder plug,cable,cable,encoder cable 10.0 m
+2003,D2,XH,55.2,home switch S-Service-cassette/Z3,C,0.22,red,"cable 4 x 0.22 mm2, D2-28.1"
+2004,D2,home switch S-Service-cassette/Z3,NO,D2-28,1 1DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-28.1"
+2005,D2,D2-28,7 1DO1,KB4,IN7,0.5,blue,the drive opens its brake itself
+2006,D2,KB4,NO7,motor S-Service-cassette/Z3 BrakeLift,brake +,cable,brake wire,in the motor cable
+2007,D2,motor S-Service-cassette/Z3 BrakeLift,brake -,XZ,61.2,cable,brake wire,in the motor cable
+2008,D2,D2-28,motor plug 2,motor S-Utility-witness/Y1 Encoder belt axis,A+ A- B+ B-,cable,cable,motor cable 5.0 m
+2009,D2,D2-28,encoder plug 2,motor S-Utility-witness/Y1 Encoder belt axis,encoder plug,cable,cable,encoder cable 5.0 m
+2010,D2,XH,56.1,home switch S-Utility-witness/Y1,C,0.22,red,"cable 4 x 0.22 mm2, D2-28.2"
+2011,D2,home switch S-Utility-witness/Y1,NO,D2-28,2 2DI1,0.22,blue,"cable 4 x 0.22 mm2, D2-28.2"
+2012,D2,D2-28,8 2DO1,KB4,IN8,0.5,blue,the drive opens its brake itself
+2013,D2,KB4,NO8,motor S-Utility-witness/Y1 Encoder belt axis,brake +,cable,brake wire,in the motor cable
+2014,D2,motor S-Utility-witness/Y1 Encoder belt axis,brake -,XZ,62.1,cable,brake wire,in the motor cable
+2015,D2,D2-29,PE,PE2,16,2.5,green-yellow,earth
+2016,D2,D2-29,U V W PE,motor H-Turning/R5 Servo spindle,plug,cable,cable,motor cable 10.0 m
+2017,D2,D2-29,CN2,motor H-Turning/R5 Servo spindle,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"
+2018,D2,D2-30,PE,PE2,17,2.5,green-yellow,earth
+2019,D2,D2-30,P,V:D2-30,1,1.5,black,"braking resistor of the servo drive, up to 410 V"
+2020,D2,V:D2-30,2,D2-30,C,1.5,black,"braking resistor of the servo drive, up to 410 V"
+2021,D2,V:D2-30,housing,PE2,18,2.5,green-yellow,earth
+2022,D2,D2-30,U V W PE,motor N01/Z6 braked servo,plug,cable,cable,motor cable 10.0 m
+2023,D2,D2-30,CN2,motor N01/Z6 braked servo,encoder plug,cable,cable,"encoder cable, brake wires in the motor cable"

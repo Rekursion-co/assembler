@@ -53,13 +53,13 @@ flowchart LR
 |---|---|
 | Files: size, type, keys, personal data, broken tables | What is pushed cannot be taken back |
 | Links, planning tables, evidence levels | Others must be able to follow you |
-| Code format and syntax | Reviews about content and not about commas |
-| [Engineering models](models/README.md) | Motion, structure, heat, electrics, safety, tolerances, making, process |
+| Code format and syntax, `rustfmt` and `clippy` for Rust | Reviews about content and not about commas |
+| [Engineering models](verify/README.md) | Motion, structure, heat, electrics, safety, tolerances, making, process, physics |
 | [Design checks](evals/README.md) | Collisions, joints, screws, travel, control plan |
 | Planted faults | A check that never fails proves nothing |
 | Generated files are fresh | Source and result must belong together |
 
-A failing model does not always stop you. Known faults are listed in [evals/baseline.csv](evals/baseline.csv), and your push fails only if something gets **worse**. If you fixed one, run `python evals/run.py --accept`.
+A failing model does not always stop you. Known faults are listed in [evals/baseline.csv](evals/baseline.csv), and your push fails only if something gets **worse**. If you fixed one, run `cargo run --release -- run --accept`.
 
 ## Rules that protect people
 

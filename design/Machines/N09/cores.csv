@@ -15,12 +15,12 @@ W011,Part eye,2,blue,-,0V,supply
 W011,Part eye,3,black,out,M2:DI10,signal
 W012,Oven heater,1,white,heater +,HR:+load,"heater plus, behind both contactors and the electronic relay"
 W012,Oven heater,2,brown,heater -,HK2:zero,heater return
-W012,Oven heater,3,green,thermocouple 1 +,M4:TC1+,temperature for the controller
-W012,Oven heater,4,yellow,thermocouple 1 -,M4:TC1-,temperature for the controller
-W012,Oven heater,5,grey,thermocouple 2 +,M4:TC2+,temperature for the controller
-W012,Oven heater,6,pink,thermocouple 2 -,M4:TC2-,temperature for the controller
-W012,Oven heater,7,blue,thermocouple 3 +,HL:+,temperature for the limit relay
-W012,Oven heater,8,red,thermocouple 3 -,HL:-,temperature for the limit relay
+W012,Oven heater,3,green,thermocouple 1 +,M4:TC1+,"temperature for the controller, own lead of the thermocouple"
+W012,Oven heater,4,white,thermocouple 1 -,M4:TC1-,"temperature for the controller, own lead of the thermocouple"
+W012,Oven heater,5,green,thermocouple 2 +,M4:TC2+,"temperature for the controller, own lead of the thermocouple"
+W012,Oven heater,6,white,thermocouple 2 -,M4:TC2-,"temperature for the controller, own lead of the thermocouple"
+W012,Oven heater,7,green,thermocouple 3 +,HL:+,"temperature for the limit relay, own lead of the thermocouple"
+W012,Oven heater,8,white,thermocouple 3 -,HL:-,"temperature for the limit relay, own lead of the thermocouple"
 W012,on the rail,1,black,X48:+,Oven heater HK1:1,48 V plus
 W012,on the rail,2,black,Oven heater HK1:2,Oven heater HK1:3,poles in series
 W012,on the rail,3,black,Oven heater HK1:4,Oven heater HK1:5,poles in series

@@ -88,3 +88,10 @@ F93,safety.parts_bought,"It only knew ten kinds of equipment, and nobody added t
 F94,safety.hazard_measures,It reads the hazards of the finished line. The trials before that were in no model,model safety.trials_safe
 F95,screen,"It tried the orders of a person who may give them, never those of a stranger","check screen, 21 cases"
 F96,papers,It proves that the papers are complete and not that somebody has signed them,check release
+F97,heat.solder_curve process,Both took the temperature of the air for the temperature of the solder,both. They play the recipe in an oven with a board that lags behind. The old recipe fails in each
+F98,"safety, buying",The stopping table asked for a resistor. No check looked whether anybody buys one,physics.stop_volts_servo
+F99,"forces, control",Each looked at its own table. Nobody compared the start of the move with the start for which the motor was chosen,physics.torque_likely
+F100,"buying, cost.cables_counted","A cable with eight cores was there, so everything looked wired",electrical.thermocouples
+F101,papers,It reads whether a measure is written down and not whether it works,"scene broken, power cut while a board hangs on its cups"
+F102,motion.screw_torque,It uses one efficiency for the worm gear and never an unlucky one,"physics.torque_sure, two thousand sets of values"
+F103,electrical.rail_fuses,It asks whether the cable is safe and not what else goes dark,physics.short_alone

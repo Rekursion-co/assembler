@@ -63,7 +63,7 @@ F7,1,A-Service-holder switched,1.0,P-S1,rail A-Service-holder,0.75
 F7,2,C-Dry-pattern-bench switched,1.0,P-S1,rail C-Dry-pattern-bench,0.75
 F7,3,C-Offline-controls switched,1.0,P-S1,rail C-Offline-controls,0.75
 F7,4,L-Lot-gate switched,1.0,P-S1,rail L-Lot-gate,0.75
-F7,5,N02-A switched,10.0,P-S1,rail N02-A,2.5
+F7,5,N02-A switched,7.5,P-S1,rail N02-A,2.5
 F7,6,N07 switched,1.0,P-S1,rail N07,0.75
 F7,7,N10 switched,2.0,P-S1,rail N10,0.75
 F7,8,N15 switched,1.0,P-S1,rail N15,0.75
@@ -79,11 +79,11 @@ F8,6,H-Assembly-jig switched,2.0,P-S2,rail H-Assembly-jig,0.75
 F8,7,H-Form-press switched,1.0,P-S2,rail H-Form-press,0.75
 F8,8,H-Polymer switched,5.0,P-S2,rail H-Polymer,1.0
 F8,9,L-Recovery-bench switched,1.0,P-S2,rail L-Recovery-bench,0.75
-F8,10,N02-B switched,10.0,P-S2,rail N02-B,2.5
+F8,10,N02-B switched,7.5,P-S2,rail N02-B,2.5
 F8,11,D1 brakes 2,5.0,P-S2,relay board 2 in D1,1.0
 F9,1,H-Stock-saw switched,1.0,P-S3,rail H-Stock-saw,0.75
 F9,2,L-Dispatch-station switched,1.0,P-S3,rail L-Dispatch-station,0.75
-F9,3,N02-C switched,10.0,P-S3,rail N02-C,2.5
+F9,3,N02-C switched,7.5,P-S3,rail N02-C,2.5
 F9,4,N06 switched,1.0,P-S3,rail N06,0.75
 F9,5,N09 switched,1.0,P-S3,rail N09,0.75
 F9,6,N13 switched,1.0,P-S3,rail N13,0.75
@@ -110,7 +110,7 @@ F11,3,H-Mill-drill switched,1.0,P-S4,rail H-Mill-drill,0.75
 F11,4,H-Turning switched,1.0,P-S4,rail H-Turning,0.75
 F11,5,L-Issue-rack switched,1.0,P-S4,rail L-Issue-rack,0.75
 F11,6,N01 switched,2.0,P-S4,rail N01,0.75
-F11,7,N02-D switched,10.0,P-S4,rail N02-D,2.5
+F11,7,N02-D switched,7.5,P-S4,rail N02-D,2.5
 F11,8,N03 switched,1.0,P-S4,rail N03,0.75
 F11,9,N04 switched,1.0,P-S4,rail N04,0.75
 F11,10,N05 switched,1.0,P-S4,rail N05,0.75

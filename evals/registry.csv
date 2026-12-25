@@ -23,7 +23,7 @@ papers,quick,python,src/papers.py,safety,"Are hazard list, circuits and buying p
 buying,quick,python,src/buying.py,cost,"Can every line be ordered by somebody who does not know the project, and in time around the Chinese New Year?","Opens no link again without --links. Whether the part fits and is in stock, only the maker or a trial can say. Most delivery times are assumed"
 stepdrive,quick,python,Control/test_drive_setup.py,control,Are both makes of the step drive set up with the objects of their own manuals?,The stand-in knows only what the manuals say. Trial T1 needs a real drive
 screen,quick,python,Control/screen.py --test,control,Does the operator page work?,
-release,quick,python,Control/release.py --test,safety,Does the line stay off as long as one signature is missing or no longer valid?,"Trusts the names that are typed in. Whoever wants to can remove the lock"
+release,quick,python,Control/release.py --test,safety,Does the line stay off as long as one signature is missing or no longer valid?,Trusts the names that are typed in. Whoever wants to can remove the lock
 check,standard,python,src/check.py,whole design,Do all tables agree with each other? Plants 17 faults of its own,Only the relations somebody thought of
 neighbours,standard,python,src/neighbours.py,motion,Can neighbouring machines collide or lock each other out?,
 drawings,standard,release,src/drawcheck.py,making,Do 1016 drawing sheets agree with the solids?,"Machine parts and frame only. Brackets, drive parts, holders, slides, units and feeds are in the check sheets"
@@ -44,7 +44,7 @@ verdicts,standard,python,Control/test_verdicts.py,control,Do gauges and cameras 
 registers,standard,python,Control/registers.py --test,control,Can unknown sensor modules be read and recognised?,
 aims,standard,python,Control/aims.py --test,vision,Does the camera correction bring the work into place when cameras are tilted by one degree and work and tools lie 0.5 mm away?,Straight axes at right angles. Trial T13 measures the real ones
 program,standard,python,Control/test_runtime.py,control,Does the program run all machines and stop at 1141 planted faults?,"Moves only. Heat, holding and feeds are in the check process. Force and torque are missing (finding F36)"
-process,standard,python,Control/test_process.py,process,"Do heating, cooling, waiting, holding, feeding and turning happen when the job needs them? Can every job run three times in a row?",The simulated oven is one mass with one loss. The real curve needs 30 coupons
+process,standard,python,Control/test_process.py,process,"Do heating, cooling, waiting, holding, feeding and turning happen when the job needs them? Can every job run three times in a row?",The simulated oven is one mass with one loss and a board that lags. The real curve needs 30 coupons
 motors,quick,python,src/rails.py --motors,mechanical,Has every motor room at every position?,Room only. Cables of the motors are not in the model
 bolted,quick,python,src/bolted.py --test,motion,Does each target belong to the part that the drive is bolted to?,15 axes have no bracket table. They are listed in its output
 returns,quick,python,src/returns.py,motion,Does the way back after a job leave the finished work alone?,Boxes around parts. The next work piece is not in the model yet
@@ -68,3 +68,9 @@ safetylogic,standard,python,../evals/safetylogic.py,safety,Does the safety circu
 safetylogic_bad,standard,python,../evals/safetylogic.py --bad,safety,Does the simulation of the safety circuit notice ten wrong circuits?,Only the ten kinds of mistakes that we thought of
 cabinets,standard,python,src/cabinets.py --check,electrical,"Are all devices, wires and numbers of the lists in the cabinet drawings?",Sizes marked as assumption are not measured on real parts
 fumes,quick,python,src/fumes.py,safety,Is there enough air at every place with fumes?,Amounts of fume are assumed. Only test V10 measures them
+models,quick,rust,models,whole design,"Is it strong, cool, fast and safe enough, by a formula from a textbook, standard or data sheet?",First-order calculations. They see gross faults and nothing that no table mentions
+faults,quick,rust,faults,whole design,Does each model notice a fault that is planted for it?,Only the faults somebody thought of. escapes.csv lists the others
+alone,standard,rust,alone,physics,"Does every machine finish its own list when the control program meets lag, weight, friction and heat?","Nothing touches anything: contact, chips, glue and wire are not simulated"
+together,standard,rust,together,physics,"Do supplies, frame and cooling bear all machines starting at the same moment?",The first 90 seconds only. Joints of the frame are assumed
+oneproduct,standard,rust,oneproduct,physics,"Does one product get through the whole line, from the store to the finished device?",A simulated person never drops or forgets anything. The cameras see drawn pictures
+broken,standard,rust,broken,physics,"Does the control program notice when a motor jams, a supply dies, a cup tears or the oven fails?","One break at a time, and only the twelve kinds that somebody thought of"

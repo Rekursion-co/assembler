@@ -186,7 +186,7 @@ E1 | | test | | Reels come with the components
 +H-Mill-drill:Drill spindle housing | 7001 CDGA/P4A x2 | added | 0 | Preloaded pair on the collet shaft
 +H-Turning:Servo spindle | 7008 CDGA/P4A x2 | added | 4 | Hollow spindle in a made housing, 3:1 belt from the motor beside it
 +H-Stock-saw:Head | 6004-2RSH x2 | added | 4 | Arbor in a made housing, 5:1 gearbox on the motor beside it
-+N09:Heater fan | A1 wire 0.81 mm x0.2 + K8AK-TH11S 24VAC/DC | added | 9 | Two coils of 2.7 m on an insulating frame, 300 W each at 48 V. Impeller, shaft, duct and frame are made here. The limiter has its own thermocouple and is set to 280 C
++N09:Heater fan | A1 wire 0.81 mm x0.2 + K8AK-TH11S 24VAC/DC | added | 9 | Two coils of 2.15 m on an insulating frame, 375 W each at 48 V. Impeller, shaft, duct and frame are made here. The limiter has its own thermocouple and is set to 300 C
 +H-Polymer:heated chuck | KHLVA-205/10-P x2 + K8AK-TH11S 24VAC/DC | added | 0 | Two strips in series on 48 V give 147 W. The limiter is set to 130 C
 H20 | LC 029C 07 M @19.1x6.1x6.1 | in | 2 | Spring in a milled aluminium body with a steel shoe, both made here. The spring is 19 mm long when free, so it sits in a pocket 7.5 mm deep in the shoe. Preloaded by 4 mm, about 11 N, and 22 N at the end of the stroke, 31 N allowed. A 2 mm pin in a slot keeps the shoe in
 H21 | MGMN200-G @16x4x2 | direct | 1 | Sits in a made steel block with a clamp screw. The size of the insert is that of the drawn space: measure the first one, then cut the seat

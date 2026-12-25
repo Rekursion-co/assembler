@@ -1,0 +1,62 @@
+name,likely,low,high,worse,unit,kind,source,measure
+guide.friction,0.01,0.004,0.03,high,,data sheet,Recirculating ball guides: 0.002 to 0.004 for the balls and more for the seals,T10
+guide.drag,12,4,25,high,N,assumed,Seals and cable loop of one axis,T10
+screw.efficiency,0.88,0.75,0.92,low,,data sheet,Rolled ball screw of 5 mm lead and more. Makers state 0.9 when new,T10
+fine_screw.efficiency,0.75,0.6,0.85,low,,data sheet,Rolled ball screw of 2 mm lead,T10
+gearbox.efficiency,0.9,0.8,0.95,low,,data sheet,Planetary gearhead of one or two stages,T1
+worm.efficiency,0.75,0.55,0.85,low,,textbook,Worm gear 15:1 in oil,T6
+belt.efficiency,0.95,0.9,0.98,low,,textbook,Toothed belt or rack with pinion,T1
+motor.torque_share,1.0,0.8,1.05,low,,assumed,Share of the torque curve of the catalogue that the real motor and drive give together,T1
+motor.drag_share,0.04,0.02,0.08,high,,assumed,Friction and cogging of the motor as a share of its standstill torque,T1
+drive.stiff_deg,1.8,1.0,3.6,high,degree,textbook,Lag of the motor shaft at full torque. A step motor of 200 steps has its full torque one full step behind its field. Taken for the servos too,T1
+drive.lock_share,0.4,0.3,0.6,high,,data sheet,Current at standstill over the set current. Factory setting of the CL57E-4A is 40 %,T1
+drive.loss_share,0.05,0.03,0.1,high,,assumed,Power lost in the step drive over the power that goes through it,T1
+drive.idle_W,3,2,5,high,W,assumed,One motor channel of a drive that is switched on,T1
+drive.capacitor_mF,1,0.4,2,low,mF,assumed,For each motor channel,T1
+drive.low_V,20,18,22,high,V,assumed,The drive switches off below this voltage. The maker rates it from 24 V,T1
+drive.high_V,60,55,65,low,V,assumed,The drive switches off above this voltage. The maker rates it up to 50 V,T1
+drive.on_s,0.15,0.1,0.3,high,s,assumed,From the order to full torque,T1
+supply.capacitor_mF,2,1,4,low,mF,assumed,Output of one NDR-480-48,T1
+supply.limit_share,1.15,1.05,1.3,low,,data sheet,NDR-480: constant current between 105 and 130 % of the rated load,
+supply.trip_s,3,2.5,3.5,low,s,data sheet,NDR-480: shuts down after 3 s of overload until its mains is switched off and on,
+supply.efficiency,0.925,0.9,0.93,low,,data sheet,NDR-480,
+supply.holdup_ms,16,10,20,low,ms,data sheet,NDR-480 at full load,
+supply.inrush_A,35,30,45,high,A,data sheet,NDR-480 at 230 V from cold,
+clamp.on_V,52,51.5,53,high,V,table,Set value in design/inputs/buy_as.csv,
+clamp.ohm,4.7,3.3,6.8,high,Ohm,assumed,Resistor of 100 W behind the brake chopper,
+mains.V,230,216,253,low,V,standard,AS 60038: 230 V + 10 % and - 6 %,
+brake.close_ms,40,20,80,high,ms,data sheet,Spring brake of a 42 or 57 mm motor from no current to full torque,T1
+drive.lag_turn,0.5,0.5,0.5,high,turn,table,Largest lag the program allows a step drive: design/Control/ethercat.py,
+brake.torque_share,1.0,0.7,1.4,low,,assumed,Real torque of the motor brake over the listed torque,T1
+drive.brake_hold_s,0.2,0,0.2,low,s,data sheet,"CL57E-4A object 2405h: the motor holds on for this time after the brake order. Factory setting 200 ms. 0: it lets go at once",T1
+stop.contactor_s,1.5,1.5,1.5,high,s,table,design/Electrical/safety.csv: mains is cut 1.5 s after the stop,V1
+air.room_C,30,18,35,high,°C,assumed,Room beside the cabinets on a warm day,
+air.outside_C,28,10,40,high,°C,assumed,Air that comes in,
+cabinet.fan_m3_h,50,30,80,low,m³/h,assumed,One 120 mm fan behind a filter mat,
+cabinet.wall_W_K,5,3,8,low,W/K,textbook,Painted steel cabinet: 5.5 W/m²K times its free walls,
+room.volume_m3,150,80,300,low,m³,assumed,No room is chosen yet,
+room.wall_W_K,120,60,250,low,W/K,assumed,Walls and roof of a workshop with some insulation,
+room.people_W,300,100,500,high,W,standard,Two persons at light work: 130 to 150 W each,
+room.lights_W,300,100,600,high,W,assumed,LED lamps of 6 W/m² over 50 m²,
+oven.film_W_m2K,28,15,40,low,W/m²K,measured by others,Convection reflow ovens: most values between 15 and 40,P02
+oven.spread,0.15,0.05,0.3,high,,assumed,Difference of the heat transfer between the best and the worst place of the board,P02
+oven.board_J_K,85,70,110,high,J/K,textbook,FR-4 board of 73 g at 1100 J/kgK with copper and parts,P02
+oven.metal_J_K,180,100,270,high,J/K,assumed,Skids and tray inside the oven,P02
+oven.heater_J_K,60,30,120,high,J/K,assumed,Heating element and its holder,P02
+oven.heater_W_K,6,3,10,low,W/K,assumed,From the heating element to the air with the fan on,P02
+oven.wall_W_mK,0.08,0.05,0.2,high,W/mK,data sheet,Calcium magnesium silicate board: 0.05 to 0.26 between cold and 1000 °C,P02
+oven.wall_kg_m3,350,300,1000,high,kg/m³,data sheet,Listing of the board. The part tables count 1000,
+oven.wall_J_kgK,1000,800,1100,high,J/kgK,textbook,Silicate fibre board,
+oven.wall_m2,0.16,0.13,0.2,high,m²,table,Inside faces of the insulated parts of N09,
+oven.leak_W_K,0.4,0.2,1.0,high,W/K,assumed,Gaps and windows and the extraction of 40 m³/h beside the oven,P02
+oven.cooling_W_K,5,3,8,low,W/K,assumed,Cooling inlet on,P02
+oven.sensor_s,3,1.5,8,high,s,assumed,Time constant of a ring thermocouple,P02
+oven.sensor_on_board,0,0,0,low,,assumed,0: the thermocouples measure the air of the oven. 1: they sit on the board,P02
+vacuum.leak_L_min,1.0,0.3,2.0,high,L/min,assumed,Air drawn in at the cups at 60 kPa below the air outside,first vacuum test
+vacuum.cup_cm3,8,3,20,high,cm³,assumed,Hose and cups behind the valve,
+machine.first_Hz,18,10,30,low,Hz,assumed,First natural frequency of a machine on its shelf,first machine
+frame.damping,0.02,0.01,0.03,low,,textbook,Bolted steel racks: 0.01 to 0.03 of critical,
+place.screw_mm,0.02,0.01,0.04,high,mm,data sheet,Repeat of a C7 screw with a play-free nut,T10
+place.camera_mm,0.015,0.007,0.03,high,mm,assumed,Finding a mark or a part with the camera of N08,T13
+place.pitch_um_m,50,20,90,high,µm/m,standard,C7: 50 µm over 300 mm before correction. Teaching at the marks takes most of it away,T10
+place.taught_share,0.15,0.05,0.4,high,,assumed,Share of a constant error that is left after teaching at the marks,T13

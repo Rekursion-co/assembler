@@ -1,5 +1,5 @@
 """Air for the places where people solder, print and glue, earthed work places and the fridge. Reads inputs/fumes.csv, writes Papers/Fumes.md and Papers/fumes.csv.
-models/safety.py works the same sum out once more by itself.
+verify/src/models/safety.rs works the same sum out once more by itself.
 
 Sources: Workplace exposure limits, Safe Work Australia, list of November 2026, 8-hour averages:
 https://www.safeworkaustralia.gov.au/sites/default/files/2026-11/workplace-exposure-limits-amended-november-2026.pdf

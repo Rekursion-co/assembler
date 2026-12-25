@@ -10,7 +10,7 @@ The line itself. Trays travel past these stations.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 |  |
+| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102 |
 | [N02](../design/Machines/N02/README.md) Dock bay | Receives a tray from the shuttle, locks it and proves that it sits on all three feet. | 29 | 1 | E1 |  |
 | [N03](../design/Machines/N03/README.md) Sheet feeder | Peels one sheet off a stack, weighs it and lays it on the dock. | 29 | 2 | E1 |  |
 | [N04](../design/Machines/N04/README.md) Sheet aligner | Pushes a sheet against two edges, measures it and locks it on its carrier. | 31 | 5 | E1 |  |
@@ -18,7 +18,7 @@ The line itself. Trays travel past these stations.
 | [N06](../design/Machines/N06/README.md) Chip shaker | Grips a part, turns it over and sweeps the chips out of it. | 27 | 4 | E1 | F15 |
 | [N07](../design/Machines/N07/README.md) Lead maker | Feeds wire, cuts it, strips both ends and crimps a terminal on each. | 43 | 10 | E1 | F43 |
 | [N08](../design/Machines/N08/README.md) Placing machine | Takes small electronic parts from tape by vacuum, turns them and places them on a board. | 64 | 6 | E1 | F15, F20, F38, F54 |
-| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54 |
+| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54, F97, F104 |
 | [N10](../design/Machines/N10/README.md) Part release station | Bends a flexible print sheet until the finished part lets go, then cleans the sheet. | 34 | 6 | E1 |  |
 | [N11](../design/Machines/N11/README.md) Screwdriver | Takes small screws from a feeder by vacuum, finds the thread and drives them. | 30 | 4 | E1 | F20, F42 |
 | [N12](../design/Machines/N12/README.md) Lifting legs | Raises and lowers a heavy machine evenly on four synchronised screw jacks. | 32 | 0 | E1 |  |

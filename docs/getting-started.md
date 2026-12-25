@@ -18,13 +18,14 @@ Other small tasks: [check the roller instructions](https://github.com/rekursion-
 ```sh
 git clone https://github.com/rekursion-co/assembler.git
 cd assembler
+rustup toolchain install stable                   # Rust, from https://rustup.rs
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 git config core.hooksPath .githooks
 python tools/preflight.py
 ```
 
-All lines should say `ok`. Now change something and watch it notice. In `design/Stages/adapters.csv`, set one `bend_mm` to 0.4 and run `python models/run.py structure`. Undo it with `git checkout design/Stages/adapters.csv`.
+All lines should say `ok`. Now change something and watch it notice. In `design/Stages/adapters.csv`, set one `bend_mm` to 0.4 and run `cargo run --release -- models structure`. Undo it with `git checkout design/Stages/adapters.csv`.
 
 ## With a printer, one evening
 

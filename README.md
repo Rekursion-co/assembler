@@ -30987,9 +30987,9 @@ endsolid assembler
 
 | | Today |
 |---|---|
-| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[96 findings](planning/findings.csv) from reviews: 0 open, 27 solved on paper and waiting for a test, 69 solved. 6 that are not solved could hurt somebody<!-- /findings --> |
+| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[105 findings](planning/findings.csv) from reviews: 2 open, 30 solved on paper and waiting for a test, 73 solved. 6 that are not solved could hurt somebody<!-- /findings --> |
 | Evidence | Every machine is at level [E1, simulated](evals/README.md#evidence). No part of the line has been tested on a bench |
-| Price of the parts | <!-- price -->US$157,572 as a middle estimate with 20 % reserve, limit US$162,075. 34% of all money rests on guesses<!-- /price --> |
+| Price of the parts | <!-- price -->US$157,846 as a middle estimate with 20 % reserve, limit US$162,075. 34% of all money rests on guesses<!-- /price --> |
 | Time to build one | <!-- days -->26.9 days in the middle and 28.7 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->, once all parts are on the floor. Seven people, and a workshop that runs round the clock |
 | Makes itself? | [Not yet](docs/self-build.md). By size alone, about <!-- fit -->40 %<!-- /fit --> of the made parts would fit into its own machines |
 
@@ -31012,7 +31012,8 @@ Failed attempts are as welcome as good ones. A fault that you find now costs not
 |---|---|
 | [simulation/](simulation/README.md) | The build in 3D, in your browser |
 | [design/](design/README.md) | The whole design: machines, frame, electrics, control program, and the scripts that generate them |
-| [models/](models/README.md) | Calculations for motion, structure, heat, electrics, safety, tolerances, making and process |
+| [verify/](verify/README.md) | The checks, in Rust: engineering models, planted faults and the program that runs everything |
+| [physics/](physics/README.md) | The simulated factory. The real control program runs all machines against motors, supplies, heat and vacuum |
 | [evals/](evals/README.md) | The checks, the evidence for each machine and the scorecard of each version |
 | [planning/](planning/README.md) | Machines, findings, trials and the self-build list. The project board is made from these tables |
 | [attempts/](attempts/README.md) | Reports of real tests, good and bad |
@@ -31025,11 +31026,12 @@ Failed attempts are as welcome as good ones. A fault that you find now costs not
 
 ```sh
 pip install -r requirements.txt
-python models/run.py            # engineering models, one second
-python tools/preflight.py       # everything a push needs, about a minute
+cargo run --release -- models   # engineering models, some seconds
+cargo run --release -- scenes   # the control program runs the simulated factory, about a minute
+python tools/preflight.py       # everything a push needs, about two minutes
 ```
 
-You need Python 3.10 or newer. FreeCAD is only needed to regenerate solids.
+You need [Rust](https://rustup.rs) and Python 3.10 or newer. FreeCAD is only needed to regenerate solids.
 
 ## Take part
 

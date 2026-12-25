@@ -43,6 +43,7 @@ SIZE = {
     'RSP-1000-48': (127, 295, 41, 10, 10, None, 'Mean Well data sheet, upright'),
     'relay board 16': (180, 90, 60, 5, 5, 8, 'assumption'),
     'braking clamp': (60, 100, 60, 15, 10, 5, 'assumption'),
+    'braking resistor': (50, 70, 30, 40, 15, 8, 'usual size of a 100 W resistor in an aluminium housing'),
     'DC breaker 16 A': (18, 85, 70, 5, 5, 2, 'usual size of a rail breaker'),
     'breaker 1P+N': (18, 85, 70, 5, 5, 2, 'usual size of a rail breaker'),
     'breaker C50 3P+N': (72, 85, 70, 5, 5, 10, 'usual size of a rail breaker'),
@@ -156,7 +157,12 @@ def layout(W, fuse, strips, bars):
         for part in (step[:half], step[half:]):
             k.row([(u, 'CL57E-4A') for u in part])
         servo = [(u, 'A6-EC servo drive') for u, t in units.items() if u.startswith(c) and t != 'CL57E-4A']
-        k.row(servo + [(f'V:{x}', 'braking clamp') for x in clamp] + own(c, 'XM') + teeth(c, True), duct=SMALL)
+        heat = [
+            (f'V:{u}', 'braking resistor')
+            for u, _ in servo
+            if any(r['drive'] == u and r['axis'] in back for r in drives)
+        ]
+        k.row(servo + heat + [(f'V:{x}', 'braking clamp') for x in clamp] + own(c, 'XM') + teeth(c, True), duct=SMALL)
         k.row(teeth(c), duct=SMALL)
         k.row([(b, 'bar with 24 screws') for b in bars[c]], duct=0)
         boards = sorted({d for w in W if w[0] == c for d in (w[1], w[3]) if d.startswith('KB')})
@@ -429,6 +435,8 @@ def connections(fuse):
             )
     # drives
     fast = {r['axis'] for r in homes}
+    back = {r['axis'] for r in rd('stopping.csv') if float(r['braking_resistor_W']) > 0}
+    clamps = {d['breaker'] for d in drives if d['axis'] in back and '.' in d['drive']}
     group = {}
     kb = C.Counter()
     PIN = {1: (1, 7), 2: (2, 8), 3: (15, 21), 4: (16, 22)}
@@ -437,6 +445,10 @@ def connections(fuse):
         m = f"{d['motor_label']}"
         if '.' not in d['drive']:
             earth(c, u, 'PE')
+            if d['axis'] in back:
+                w(c, u, 'P', f'V:{u}', '1', 1.5, BK, 'braking resistor of the servo drive, up to 410 V')
+                w(c, f'V:{u}', '2', u, 'C', 1.5, BK, 'braking resistor of the servo drive, up to 410 V')
+                earth(c, f'V:{u}', 'housing')
             w(c, u, 'U V W PE', 'motor ' + m, 'plug', 'cable', 'cable', f"motor cable {d['cable_m']} m")
             w(
                 c,
@@ -456,6 +468,9 @@ def connections(fuse):
             w(c, f'Q:{g}', '2', *comb(c, f'{g}+'), 4, BK, '48 V')
             w(c, f'G:{g}', '-V', *comb(c, f'{g}-'), 4, BK, 'zero of 48 V')
             earth(c, f'G:{g}', 'PE')
+            if g in clamps:
+                w(c, *comb(c, f'{g}+'), f'V:{g}', '+UB', 2.5, BK, 'braking clamp, set to 52 V')
+                w(c, f'V:{g}', 'GND', *comb(c, f'{g}-'), 2.5, BK, 'braking clamp, zero')
         if u not in group:
             group[u] = 1
             w(c, *comb(c, f'{g}+'), u, 'VDC', 2.5, BK, '48 V, one wire for each drive')
@@ -536,9 +551,10 @@ def heat(cabs):
     for c in cabs:
         own = sum(SIZE[i['kind']][5] or 0 for i in c.items)
         if c.name == 'power':
+            hot = sum(float(h['watts']) for h in rd('heaters.csv') if float(h['volts']) == 48)
             p24 = sum(float(r['W_24V']) for r in rails) + 6 * sum(d['brake'] == 'yes' for d in drives)
-            big = p24 * TOGETHER * (1 / 0.94 - 1) + 750 * (1 / 0.9 - 1)
-            say = f'24 V supplies {p24:.0f} W x {TOGETHER} at 94 %, heater supply 750 W at 90 %'
+            big = p24 * TOGETHER * (1 / 0.94 - 1) + hot * (1 / 0.9 - 1)
+            say = f'24 V supplies {p24:.0f} W x {TOGETHER} at 94 %, heater supply {hot:.0f} W at 90 %'
         else:
             step = (
                 sum(float(d['watts']) for d in drives if d['drive'].startswith(c.name) and '.' in d['drive']) * TOGETHER

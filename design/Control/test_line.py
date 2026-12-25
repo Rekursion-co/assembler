@@ -74,9 +74,9 @@ def config(quick):
 
 
 class Run:
-    def __init__(s, rows=None, quick=True, bad=(), asleep=(), path=None, sender=line.Line):
+    def __init__(s, rows=None, quick=True, bad=(), asleep=(), path=None, sender=line.Line, bus=sim.SimBus):
         s.c = config(quick)
-        s.bus = sim.SimBus(s.c)
+        s.bus = bus(s.c)  # physics/ puts a bus with masses, voltages and temperatures here
         s.eyes = Eyes(bad)
         s.P = R.Plant(s.c, s.bus, None, None, s.eyes)
         s.P.live = True  # only lists that the real machine may run

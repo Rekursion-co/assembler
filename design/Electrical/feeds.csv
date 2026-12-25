@@ -66,13 +66,13 @@ L-Recovery-bench switched,P-S2,rail L-Recovery-bench,loads that a stop switches 
 N01 logic,P-L2,rail N01,electronics,24,0.17,1.0,blade fuse,0.75,5.8,0.21
 N01 switched,P-S4,rail N01,loads that a stop switches off,24,1.3,2.0,blade fuse,0.75,5.8,1.63
 N02-A logic,P-L2,rail N02-A,electronics,24,2.03,3.0,blade fuse,0.75,7.4,3.25
-N02-A switched,P-S1,rail N02-A,loads that a stop switches off,24,6.4,10.0,blade fuse,2.5,7.4,3.08
+N02-A switched,P-S1,rail N02-A,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.4,3.08
 N02-B logic,P-L2,rail N02-B,electronics,24,2.03,3.0,blade fuse,0.75,7.6,3.34
-N02-B switched,P-S2,rail N02-B,loads that a stop switches off,24,6.4,10.0,blade fuse,2.5,7.6,3.16
+N02-B switched,P-S2,rail N02-B,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.6,3.16
 N02-C logic,P-L1,rail N02-C,electronics,24,2.03,3.0,blade fuse,0.75,7.9,3.47
-N02-C switched,P-S3,rail N02-C,loads that a stop switches off,24,6.4,10.0,blade fuse,2.5,7.9,3.29
+N02-C switched,P-S3,rail N02-C,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,7.9,3.29
 N02-D logic,P-L3,rail N02-D,electronics,24,2.03,3.0,blade fuse,0.75,8.1,3.56
-N02-D switched,P-S4,rail N02-D,loads that a stop switches off,24,6.4,10.0,blade fuse,2.5,8.1,3.37
+N02-D switched,P-S4,rail N02-D,loads that a stop switches off,24,6.4,7.5,blade fuse,2.5,8.1,3.37
 N03 logic,P-L1,rail N03,electronics,24,3.04,4.0,blade fuse,0.75,4.5,2.96
 N03 switched,P-S4,rail N03,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,4.5,0.0
 N04 logic,P-L3,rail N04,electronics,24,0.37,1.0,blade fuse,0.75,8.2,0.66
@@ -129,5 +129,5 @@ Safety circuit,battery unit,power cabinet,"safety controller, its contactors and
 Door locks and lamps,battery unit,power cabinet,"three lamp towers, smoke alarms, input module, receivers in the three door locks",24,1.15,2.0,blade fuse,0.75,1.0,0.25
 Computers and network,battery unit,power cabinet,"two computers, network switch, RS485 ports, input module",24,1.9,3.0,blade fuse,0.75,1.0,0.41
 Cabinet fans,battery unit,power cabinet,six fans,24,1.5,2.0,blade fuse,0.75,1.0,0.33
-N09 Oven heater,P-H1,rail N09,heater,48,12.5,16.0,"breaker, DC",2.5,7.2,2.93
+N09 Oven heater,P-H1,rail N09,heater,48,15.62,16.0,"breaker, DC",2.5,7.2,3.66
 H-Polymer Heated chuck strips,P-H1,rail H-Polymer,heater,48,3.06,6.0,"breaker, DC",2.5,5.8,0.58

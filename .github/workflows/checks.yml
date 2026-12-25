@@ -19,6 +19,14 @@ jobs:
           python-version: '3.14'
           cache: pip
       - run: pip install -r requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: rust-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
+          restore-keys: rust-
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
       - run: python -B tools/preflight.py
   standard:
     runs-on: ubuntu-latest
@@ -30,4 +38,6 @@ jobs:
           python-version: '3.14'
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -B evals/run.py --tier standard
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo build --release --locked
+      - run: cargo run --release --locked -- run --tier standard

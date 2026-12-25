@@ -3,7 +3,7 @@
 Prepared from the design data. **Not checked by an electrician. Do not connect anything from this sheet alone.**
 
 - What it is: a line of 56 machines in one closed guard, about 205 motors in cabinets D1 and D2, 59 small terminal rails at the machines.
-- Running load, calculated: motors 4.8 kW, electronics on 24 V 2.7 kW, heaters 0.7 kW. Extraction, vacuum, workshop machines and the building are extra.
+- Running load, calculated: motors 4.8 kW, electronics on 24 V 2.7 kW, heaters 0.9 kW. Extraction, vacuum, workshop machines and the building are extra.
 - Order of the main path: main switch, main breaker C50, filter, then two ways. Way 1, stays on in a stop: residual current device, breakers, the 24 V supplies of the electronics. Way 2: two contactors in series (safety controller), residual current devices, breakers, then the 48 V supplies of the motors, the servo drives, the heater supply and the 24 V supplies of brakes and switched loads.
 - The contactors switch 230 V only. The brakes and switched loads could draw up to 75 A of direct current at 24 V, far more than such contactors may switch.
 - Every circuit of 230 V stands in [circuits.csv](circuits.csv) with phase, breaker and residual current device, every cable of 24 and 48 V in [feeds.csv](../../Electrical/feeds.csv) with the fuse where it starts, and the limits of the heaters in [heaters.csv](../../Electrical/heaters.csv).

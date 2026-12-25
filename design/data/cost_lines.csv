@@ -321,6 +321,7 @@ Bought parts of the machines,order,Q-20-20-10-N,"NdFeB block 20x20x10, N42, Ni-C
 "Motors, control and wiring",control,"hose 6 x 4 mm, 1 m, with hose end M5",from the switch on the rail to the tap in the pipe,9.0,,2.5932,12,23,46,guess,,
 "Motors, control and wiring",control,NDR-480-48,"one for each motor group, see circuits.csv",9.0,,108.4278,830,976,1171,exact,https://www.digikey.com.au/en/products/detail/mean-well-usa-inc/NDR-480-48/7705225,467 in stock
 "Motors, control and wiring",control,"brake chopper 48 V, 100 W resistor","one for each motor supply with a load that gives energy back, see stopping.csv",3.0,,141.329,276,424,636,similar,https://www.nanotec.com/eu/en/products/10754-brake-chopper,"module 108 EUR, resistor 100 W about 40, which is my own figure"
+"Motors, control and wiring",control,braking resistor 100 W for the servo A6-400EC,"between P and C of the drive. The A6 drives up to 400 W have none inside, and the lift gives back 800 J each time it goes down",1.0,,29.8217,20,30,45,similar,https://www.digikey.com.au/en/products/detail/riedon-products-by-bourns/BRS100-50RJ8/10064355,"price of the 50 ohm type of the same series, one piece, without tax"
 "Motors, control and wiring",control,DC breaker 16 A,one for each motor group,9.0,,7.7796,35,70,140,guess,,
 "Motors, control and wiring",control,NDR-480-24,"electronics and switched loads apart, see circuits.csv",7.0,,88.752,404,621,932,similar,https://www.digikey.com.au/en/products/detail/mean-well-usa-inc/XDR-480E-24/26080762,XDR-480E-24
 "Motors, control and wiring",control,RSP-1000-48,heaters,1.0,,263.0728,224,263,316,exact,https://au.rs-online.com,
@@ -337,14 +338,13 @@ Bought parts of the machines,order,Q-20-20-10-N,"NdFeB block 20x20x10, N42, Ni-C
 "Motors, control and wiring",control,blade fuse ATO 3 A,one spare for two,23,,0.3241,4,7,14,guess,,
 "Motors, control and wiring",control,blade fuse ATO 4 A,one spare for two,9,,0.3241,2,3,6,guess,,
 "Motors, control and wiring",control,blade fuse ATO 5 A,one spare for two,12,,0.3241,2,4,8,guess,,
-"Motors, control and wiring",control,blade fuse ATO 7.5 A,one spare for two,2,,0.3241,0,1,2,guess,,
-"Motors, control and wiring",control,blade fuse ATO 10 A,one spare for two,6,,0.3241,1,2,4,guess,,
+"Motors, control and wiring",control,blade fuse ATO 7.5 A,one spare for two,8,,0.3241,2,3,6,guess,,
 "Motors, control and wiring",control,DC breaker 16 A,"where the 48 V heater cables start, 16 A and 6 A",2.0,,7.7796,8,16,32,guess,,
 "Motors, control and wiring",control,K8AK-TH11S,each heater has its own. Two are in Parts/order.csv,1.0,,240.1361,204,240,288,exact,https://au.rs-online.com,as in the order list
-"Motors, control and wiring",control,"thermocouple K, ring M4, 2 m",for the limit relays only,3.0,,30.094,76,90,108,exact,https://au.rs-online.com/web/p/thermocouples/2684564,the guess was 12
-"Motors, control and wiring",control,power cable 2 x 0.75 mm2,"metres, 10 % spare, 38 runs",90.0,,1.4263,64,128,256,guess,,7 cores of 1 mm2 cost 6.59 at RS
+"Motors, control and wiring",control,"thermocouple K, ring M4, 2 m",two for the controller of each heater and one for its limit relay. Their leads reach the rail uncut,9.0,,30.094,230,271,325,exact,https://au.rs-online.com/web/p/thermocouples/2684564,the guess was 12
+"Motors, control and wiring",control,power cable 2 x 0.75 mm2,"metres, 10 % spare, 40 runs",92.0,,1.4263,66,131,262,guess,,7 cores of 1 mm2 cost 6.59 at RS
 "Motors, control and wiring",control,power cable 2 x 1 mm2,"metres, 10 % spare, 5 runs",28.0,,1.4263,20,40,80,guess,,7 cores of 1 mm2 cost 6.59 at RS
-"Motors, control and wiring",control,power cable 2 x 2.5 mm2,"metres, 10 % spare, 6 runs",49.0,,2.0746,51,102,204,guess,,
+"Motors, control and wiring",control,power cable 2 x 2.5 mm2,"metres, 10 % spare, 7 runs",50.0,,2.0746,52,104,208,guess,,
 "Motors, control and wiring",control,power cable 3 x 0.75 mm2,"metres, 10 % spare, 1 runs",2.0,,1.4263,2,3,6,guess,,7 cores of 1 mm2 cost 6.59 at RS
 "Motors, control and wiring",control,power cable 4 x 0.75 mm2,"metres, 10 % spare, 71 runs",353.0,,1.4263,252,503,1006,guess,,7 cores of 1 mm2 cost 6.59 at RS
 "Motors, control and wiring",control,power cable 4 x 1 mm2,"metres, 10 % spare, 2 runs",14.0,,1.4263,10,20,40,guess,,7 cores of 1 mm2 cost 6.59 at RS
@@ -354,9 +354,6 @@ Bought parts of the machines,order,Q-20-20-10-N,"NdFeB block 20x20x10, N42, Ni-C
 "Motors, control and wiring",control,shielded signal cable 5 x 0.25 mm2,"metres, 10 % spare, 51 runs",59.0,,1.2642,49,75,112,similar,https://www.wiltronics.com.au/product/52631/4-core-shielded-cable/,4 cores with shield
 "Motors, control and wiring",control,shielded signal cable 6 x 0.25 mm2,"metres, 10 % spare, 8 runs",9.0,,1.2642,7,11,16,similar,https://www.wiltronics.com.au/product/52631/4-core-shielded-cable/,4 cores with shield
 "Motors, control and wiring",control,shielded signal cable 8 x 0.25 mm2,"metres, 10 % spare, 2 runs",2.0,,2.9173,3,6,12,guess,,
-"Motors, control and wiring",control,shielded signal cable 8 x 0.34 mm2,"metres, 10 % spare, 1 runs",2.0,,2.9173,3,6,12,guess,,
-"Motors, control and wiring",control,shielded signal cable 8 x 0.5 mm2,"metres, 10 % spare, 1 runs",1.0,,2.9173,2,3,6,guess,,
-"Motors, control and wiring",control,shielded signal cable 8 x 1.5 mm2,"metres, 10 % spare, 1 runs",1.0,,2.9173,2,3,6,guess,,
 "Motors, control and wiring",control,signal cable 12 x 0.25 mm2,"metres, 10 % spare, 5 runs",6.0,,1.9449,6,12,24,guess,,
 "Motors, control and wiring",control,signal cable 18 x 0.25 mm2,"metres, 10 % spare, 3 runs",3.0,,3.8898,6,12,24,guess,,
 "Motors, control and wiring",control,signal cable 2 x 0.25 mm2,"metres, 10 % spare, 27 runs",27.0,,0.9076,12,25,50,guess,,
@@ -384,11 +381,8 @@ Bought parts of the machines,order,Q-20-20-10-N,"NdFeB block 20x20x10, N42, Ni-C
 "Motors, control and wiring",control,network lead Cat 6 5 m,,25.0,,5.1864,65,130,260,guess,,
 "Motors, control and wiring",control,cable tray 100 mm,metres,12.0,,16.2075,97,194,388,guess,,
 "Motors, control and wiring",control,ferrule 0.25 mm2,one on each wire end,4200,,0.0259,54,109,218,guess,,
-"Motors, control and wiring",control,ferrule 0.34 mm2,one on each wire end,100,,0.0259,2,3,6,guess,,
-"Motors, control and wiring",control,ferrule 0.5 mm2,one on each wire end,100,,0.0259,2,3,6,guess,,
 "Motors, control and wiring",control,ferrule 0.75 mm2,one on each wire end,1100,,0.0259,14,28,56,guess,,
 "Motors, control and wiring",control,ferrule 1 mm2,one on each wire end,100,,0.0259,2,3,6,guess,,
-"Motors, control and wiring",control,ferrule 1.5 mm2,one on each wire end,100,,0.0259,2,3,6,guess,,
 "Motors, control and wiring",control,ferrule 2.5 mm2,one on each wire end,100,,0.0259,2,3,6,guess,,
 "Motors, control and wiring",control,YJ61-16,"shaded pole motor with shaft 6 mm and fan wheel, hangs in the roof of the oven N09, see Units/feeds.pdf",1.0,,22.6904,15,23,34,similar,https://chuangzuo1022.en.made-in-china.com/product/PtJUInqyJRkZ/China-Yj61-Oven-Fan-Shaded-Pole-Motor.html,1.10 to 2.15 USD at 100 pieces; one piece from a spare part shop with its wheel
 "Motors, control and wiring",control,cable gland M20,mains and heater cables,40.0,,1.2966,26,52,104,guess,,
@@ -441,13 +435,13 @@ Engineering still to do,engineering,Early delivery of one of each part for the t
 Engineering still to do,engineering,First run of the milling programs,"each kind of part once, slowly, with an indicator",15.0,h,45.3809,340,681,1362,guess,,"written and read back, see Outlines. Left: first run of each kind on the mill"
 Engineering still to do,engineering,Corners and holes no tool can reach,"machinist, by hand",15.0,h,33.7115,253,506,1012,guess,,"written, see Outlines. Left: corners no round tool reaches, filed or sawn"
 Engineering still to do,engineering,Preparation and buying before the build,the manager during the build is under People,100.0,h,58.3468,2918,5835,11670,guess,,
-"Site, freight and reserve",site,Freight and duty,percent of all bought parts and controls: most come from China and the UK,12.0,percent of parts,871.24,5228,10455,20910,guess,,
-"Site, freight and reserve",site,Spare parts,percent of all bought parts and controls,5.0,percent of parts,871.24,2178,4356,8712,guess,,
+"Site, freight and reserve",site,Freight and duty,percent of all bought parts and controls: most come from China and the UK,12.0,percent of parts,873.2,5239,10478,20956,guess,,
+"Site, freight and reserve",site,Spare parts,percent of all bought parts and controls,5.0,percent of parts,873.2,2183,4366,8732,guess,,
 "Site, freight and reserve",site,Rent for the build,"350 m2, 3 months",350.0,m2,40.5186,9218,14182,21273,similar,https://content.knightfrank.com/research/2868/documents/en/sydney-industrial-state-of-the-market-q2-2026-12930.pdf,200 to 300 per m2 and year
 "Site, freight and reserve",site,Electricity,"three mills and the lathe 15 days round the clock at 3 to 4 kW, lights, air, first runs of the line",6800.0,kWh,0.2269,772,1543,3086,guess,,
 "Site, freight and reserve",site,Skips and waste oil,"swarf is sold, not counted",1.0,,518.6384,260,519,1038,guess,,
 "Site, freight and reserve",site,"Temporary power boards, lights, barriers, small works",,1.0,,2593.192,1296,2593,5186,guess,,
-"Site, freight and reserve",site,Reserve,percent of everything above,20.0,percent of all,4784.09,47841,95682,191364,guess,,
+"Site, freight and reserve",site,Reserve,percent of everything above,20.0,percent of all,4786.38,47864,95728,191456,guess,,
 "Motors, control and wiring",central,Resistors and converters of the resistance meters,Control/instruments.csv,1.0,,90.7617,46,91,182,guess,,
 "Motors, control and wiring",central,"Insulation tester 250 V, hand held",weak insulation cannot be found with 5 V: samples by hand,1.0,,86.0162,73,86,103,exact,https://www.hvacshop.com.au/products/uni-t-ut501a-1000v-insulation-resistance-tester,145.95 with tax
 "Motors, control and wiring",central,"Signal lamp red and green with horn, 24 V",one at each door: 5 s warning before the first move,3.0,,39.99,102,120,144,exact,https://vxb.com/products/industrial-signal-column-led-alarm-tower-light-wit,a tower of a known brand costs up to 430
@@ -737,7 +731,7 @@ Bought parts of the machines,slides,"spacer M6 x 17, 12 mm",small mechanisms,4,,
 Bought parts of the machines,slides,"suction nozzle Juki 502, 503, 504 with holder for a 5 mm hollow shaft",small mechanisms,1,,29.1734,14,29,58,guess,,set of three with holder
 Bought parts of the machines,slides,thrust needle bearing AXK 3047 with 2 washers AS 3047,small mechanisms,1,,5.8347,3,6,12,guess,,
 Bought parts of the machines,slides,"washer 8x40, large",small mechanisms,1,,0.3241,0,0,0,guess,,
-Bought parts of the machines,slides,"Kanthal A1 wire 0.81 mm, 2.7 m, wound on 7 mm",small mechanisms,2,,5.1864,5,10,20,guess,,
+Bought parts of the machines,slides,"Kanthal A1 wire 0.81 mm, 2.15 m, wound on 7 mm",small mechanisms,2,,5.1864,5,10,20,guess,,
 Bought parts of the machines,slides,LED 10 W white on star board,small mechanisms,1,,7.7796,4,8,16,guess,,
 Bought parts of the machines,slides,M2.5x14,small mechanisms,8,,0.0778,1,1,2,similar,,as the other screws
 Bought parts of the machines,slides,M2.5x16,small mechanisms,8,,0.0778,1,1,2,similar,,as the other screws

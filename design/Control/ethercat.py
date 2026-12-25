@@ -106,7 +106,9 @@ def setup(must, may, unit, facts, make=None):
         may(0x60C2 + o, 2, -3, 1)  # cycle 4 ms, where the drive wants to be told
         r = facts.get(name)
         if n == 1:
-            may(0x6072, 0, 1000, 2)  # servo: largest torque in 0.1 % of rated
+            may(
+                0x6072, 0, 1300, 2
+            )  # servo: largest torque in 0.1 % of rated. The lift needs more than 100 % if its worm gear runs badly
             may(0x6065, 0, 20000, 4)
         elif r:
             STEP[make or STEP_DRIVE](must, may, o, r)

@@ -142,13 +142,13 @@ def link(path, text=None):
 def cards():
     """Every issue the board should have: key, title, body, labels, milestone, fields. Findings and trials come first, machines point to them."""
     findings, out = read('planning/findings.csv'), []
-    results = {r['id']: r for r in read('models/results.csv')}
+    results = {r['id']: r for f in ('verify/results.csv', 'physics/results.csv') for r in read(f)}
     for f in findings:
         checks = '\n'.join(
             (
                 f"- `{c}`: {results[c]['question']}. Now **{results[c]['value'] or 'no data'} {results[c]['unit']}**, status {results[c]['status']}"
                 if c in results
-                else f"- `{c}`: design check, run `python evals/run.py --only {c}`"
+                else f"- `{c}`: design check, run `cargo run --release -- run --only {c}`"
             )
             for c in f['check'].split()
         )

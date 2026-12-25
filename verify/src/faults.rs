@@ -1,0 +1,621 @@
+//! Plants faults in the tables of the design and proves that the models notice them. A check that never fails proves nothing.
+
+use std::collections::BTreeMap;
+use std::sync::Arc;
+
+use crate::judge::{Finding, Status, g};
+use crate::models;
+use crate::table::{Change, Design, Row, axis, re};
+
+pub struct Fault {
+    pub name: &'static str,
+    pub table: &'static str,
+    pub change: Change,
+    pub notices: &'static str, // the result that has to fail
+}
+
+/// Changes every row.
+fn every(change: impl Fn(&mut Row) + Send + Sync + 'static) -> Change {
+    Arc::new(move |t| t.iter_mut().for_each(&change))
+}
+
+/// Changes the first row that fits.
+fn first(
+    fits: impl Fn(&Row) -> bool + Send + Sync + 'static,
+    change: impl Fn(&mut Row) + Send + Sync + 'static,
+) -> Change {
+    Arc::new(move |t| change(t.iter_mut().find(|r| fits(r)).expect("no row fits, the fault cannot be planted")))
+}
+
+/// Keeps only the rows that fit.
+fn keep(fits: impl Fn(&Row) -> bool + Send + Sync + 'static) -> Change {
+    Arc::new(move |t| {
+        let n = t.len();
+        t.retain(&fits);
+        assert!(t.len() < n, "no row was lost, the fault cannot be planted");
+    })
+}
+
+fn times(column: &'static str, k: f64) -> impl Fn(&mut Row) {
+    move |r| r.set(column, r.f(column) * k)
+}
+
+fn more(column: &'static str, by: f64) -> impl Fn(&mut Row) {
+    move |r| r.set(column, r.f(column) + by)
+}
+
+fn set(column: &'static str, value: &'static str) -> impl Fn(&mut Row) {
+    move |r| r.set(column, value)
+}
+
+fn is(column: &'static str, value: &'static str) -> impl Fn(&Row) -> bool {
+    move |r| &r[column] == value
+}
+
+fn any(_: &Row) -> bool {
+    true
+}
+
+pub fn list() -> Vec<Fault> {
+    let mut all = vec![];
+    let mut plant = |name, table, change, notices| all.push(Fault { name, table, change, notices });
+
+    plant("all loads eight times heavier", "data/axes.csv", every(times("moved_kg", 8.0)), "motion.screw_torque");
+    plant("screws turn four times faster", "data/axes.csv", every(times("motor_rpm", 4.0)), "motion.screw_dn");
+    let heavy = |r: &Row| &r["dir"] == "z" && &r["brake"] == "brake" && r.f("moved_kg") > 2.0;
+    plant(
+        "brake left off one vertical axis",
+        "data/axes.csv",
+        first(heavy, set("brake", "none")),
+        "motion.vertical_brake",
+    );
+    plant("weaker brakes", "Electrical/stopping.csv", every(times("motor_brake_Nm", 0.5)), "motion.brake_margin");
+    plant(
+        "screws hand-tight only",
+        "Machines/N07/joints.csv",
+        every(times("clamp_N", 0.01)),
+        "structure.joint_friction",
+    );
+    plant("bracket bends", "Stages/adapters.csv", first(any, set("bend_mm", "0.4")), "structure.bracket_bend");
+    plant(
+        "cabinet with five times the motors",
+        "Electrical/drives.csv",
+        every(times("watts", 5.0)),
+        "heat.cabinet_rise",
+    );
+    plant(
+        "bed twice as long",
+        "Machines/N18/parts.csv",
+        first(is("name", "Sole plate"), set("size", "4300x200x12")),
+        "heat.bed_growth",
+    );
+    let oven =
+        |value: &'static str| move |r: &Row| &r["machine"] == "N09" && &r["do"] == "heat" && &r["value"] == value;
+    plant(
+        "oven set to the temperature of the paste, not of the air",
+        "inputs/recipes.csv",
+        first(oven("257"), set("value", "240")),
+        "heat.solder_curve",
+    );
+    plant(
+        "soldering at 270 °C",
+        "inputs/recipes.csv",
+        first(oven("257"), |r| {
+            r.set("value", "270");
+            r.set("hold_s", "90");
+        }),
+        "heat.solder_curve",
+    );
+    plant(
+        "oven heats up slowly",
+        "inputs/recipes.csv",
+        first(oven("210"), set("rate_K_s", "0.3")),
+        "heat.solder_curve",
+    );
+    plant(
+        "oven with the old heater and limit",
+        "Electrical/heaters.csv",
+        first(is("machine", "N09"), |r| {
+            r.set("watts", "600");
+            r.set("limit_C", "280");
+        }),
+        "heat.solder_curve",
+    );
+    plant(
+        "both heat limits on one contactor",
+        "Electrical/heaters.csv",
+        every(|r| {
+            let same = r["first_opens"].to_string();
+            r.set("second_opens", same);
+        }),
+        "heat.cutout_current",
+    );
+
+    plant(
+        "coils of the oven half as long",
+        "inputs/buy_as.csv",
+        first(|r| r["match"].contains("Kanthal"), set("specification", "1.05 m for each coil")),
+        "heat.element",
+    );
+    plant(
+        "only the limit relays have thermocouples",
+        "Electrical/terminals_to_buy.csv",
+        first(|r| r["item"].starts_with("Thermocouple"), set("quantity", "3")),
+        "electrical.thermocouples",
+    );
+    plant(
+        "thermocouples through a copper cable",
+        "Machines/N09/wires.csv",
+        first(is("device", "Oven heater"), set("cores", "8")),
+        "electrical.thermocouples",
+    );
+    plant(
+        "oven wire too thin",
+        "Machines/N09/wires.csv",
+        every(|r| {
+            if !r["area_mm2"].is_empty() {
+                r.set("area_mm2", "0.25");
+            }
+        }),
+        "electrical.wire_load",
+    );
+    plant("long thin supply wire", "Machines/N09/wires.csv", every(set("drop_pct", "7")), "electrical.voltage_drop");
+    plant(
+        "fuse too big for its cable",
+        "Electrical/feeds.csv",
+        first(is("cable_mm2", "0.75"), set("protection_A", "10")),
+        "electrical.rail_fuses",
+    );
+    plant(
+        "supply without a breaker",
+        "Electrical/circuits.csv",
+        first(any, set("breaker", "")),
+        "electrical.supply_breakers",
+    );
+    plant(
+        "feed cables five times as long",
+        "Electrical/feeds.csv",
+        every(times("length_m", 5.0)),
+        "electrical.total_drop",
+    );
+    plant(
+        "all supplies on one phase",
+        "Electrical/circuits.csv",
+        every(set("phase", "L1")),
+        "electrical.contactor_load",
+    );
+    plant(
+        "one residual current device for all",
+        "Electrical/circuits.csv",
+        every(set("residual_device", "R1")),
+        "electrical.leakage_sum",
+    );
+    plant(
+        "a kind of cable is forgotten",
+        "Electrical/terminals_to_buy.csv",
+        first(|r| r["item"].starts_with("signal cable"), set("item", "")),
+        "cost.cables_counted",
+    );
+    plant(
+        "part watched by a camera check that does not exist",
+        "inputs/watches.csv",
+        first(|r| &r["machine"] == "N07" && &r["duty"] == "capture", set("signal", "-1vision: grip")),
+        "electrical.watches_placed",
+    );
+    plant(
+        "part sensor 30 mm beside its place",
+        "inputs/watches.csv",
+        first(is("decision", "on the machine"), more("y", 30.0)),
+        "electrical.watches_placed",
+    );
+    plant("all sensors on one line", "Control/address.csv", every(set("line", "1")), "electrical.bus_scan");
+    plant(
+        "two drives in one place",
+        "Electrical/Cabinets/layout.csv",
+        Arc::new(|t| {
+            let (x, y) = (t[1]["x"].to_string(), t[1]["y"].to_string());
+            t[0].set("x", x);
+            t[0].set("y", y);
+        }),
+        "electrical.cabinet_layout",
+    );
+    plant(
+        "wire in the cabinet with an open end",
+        "Electrical/Cabinets/connections.csv",
+        first(any, set("to_device", "")),
+        "electrical.cabinet_layout",
+    );
+    plant(
+        "a machine without its earth wire",
+        "Electrical/Cabinets/earth.csv",
+        first(is("part", "machine N09"), set("part", "")),
+        "electrical.cabinet_layout",
+    );
+    plant(
+        "cabinet gets hot",
+        "Electrical/Cabinets/heat.csv",
+        every(times("inside_C_with_fans", 1.4)),
+        "electrical.cabinet_layout",
+    );
+    plant(
+        "second brake of N01 on the feed that a stop leaves on",
+        "Machines/N01/cores.csv",
+        first(is("device_terminal", "24S+"), set("device_terminal", "24L+")),
+        "electrical.stop_feed",
+    );
+    plant(
+        "1 A fuse for the 1.3 A of that brake",
+        "Electrical/feeds.csv",
+        first(is("feed", "N01 switched"), set("protection_A", "1.0")),
+        "electrical.stop_feed",
+    );
+    plant(
+        "lever switch on the winding arm",
+        "Electrical/home_switches.csv",
+        first(is("axis", "E-Winder/R7"), set("mount", "micro switch SS-5GL")),
+        "electrical.home_switch_speed",
+    );
+    plant(
+        "motor on a flat cable",
+        "data/cable_loops.csv",
+        first(|r| r["what"].starts_with("X linear motor motor"), set("shape", "U loop, flat cable")),
+        "electrical.cable_room",
+    );
+
+    plant(
+        "saw blade turns half as fast",
+        "Machines/H-Stock-saw/moves.csv",
+        every(|r| {
+            if r["axis"].ends_with("/R6") {
+                r.set("target", r.f("target") * 0.5);
+            }
+        }),
+        "process.saw_feed",
+    );
+    plant(
+        "small motor without an order",
+        "Control/actions.csv",
+        every(|r| {
+            if r["output"].starts_with("N08/F6") {
+                r.set("action", "");
+            }
+        }),
+        "process.axes_commanded",
+    );
+    plant("price goes up by a tenth", "data/cost_parts_only.csv", every(times("mid_USD", 1.1)), "cost.parts_total");
+
+    plant("hazard without a measure", "Papers/hazards.csv", first(any, set("measure", "")), "safety.hazard_measures");
+    plant(
+        "remaining risk of a hazard not filled in",
+        "Papers/hazards.csv",
+        first(any, set("risk_left", "")),
+        "safety.hazard_measures",
+    );
+    plant(
+        "evidence of a hazard does not exist",
+        "Papers/hazards.csv",
+        first(any, set("evidence", "Papers/none.csv")),
+        "safety.hazard_measures",
+    );
+    plant(
+        "wire of an emergency stop button missing",
+        "Electrical/Safety/wiring.csv",
+        first(
+            |r| [&r["from_device"], &r["to_device"]].contains(&"S4"),
+            |r| {
+                r.set("from_terminal", "");
+                r.set("to_terminal", "");
+            },
+        ),
+        "safety.function_wiring",
+    );
+    plant(
+        "locks open after two seconds",
+        "Electrical/Safety/logic.csv",
+        first(is("name", "STILL"), set("value", "2")),
+        "safety.function_wiring",
+    );
+    plant(
+        "door lock without its constant supply",
+        "Electrical/Safety/wiring.csv",
+        keep(|r| (&r["to_device"], &r["to_terminal"]) != ("B2", "R+")),
+        "safety.function_wiring",
+    );
+    plant(
+        "thin cable to a door lock, two cores short",
+        "Electrical/Safety/cables.csv",
+        first(is("cable", "WB2"), set("take", "control cable 4 x 0.22 mm2")),
+        "safety.function_wiring",
+    );
+    plant(
+        "one fault of the safety circuit is dangerous",
+        "Electrical/Safety/faults.csv",
+        first(any, set("dangerous", "1: power stays on")),
+        "safety.function_wiring",
+    );
+    plant(
+        "door lock without an escape release",
+        "Parts/to_order.csv",
+        first(|r| r["item"].contains("guard lock"), set("item", "Door switches with guard lock")),
+        "safety.parts_bought",
+    );
+    plant(
+        "gloves for the blades not bought",
+        "data/cost_lines.csv",
+        keep(|r| !r.cells().iter().any(|c| c.contains("Cut-resistant"))),
+        "safety.parts_bought",
+    );
+    plant(
+        "bench trial without a safety text",
+        "Papers/trials.csv",
+        first(any, set("before_you_start", "")),
+        "safety.trials_safe",
+    );
+    plant(
+        "process trial that does not say who may do it",
+        "../planning/trials.csv",
+        first(is("id", "P04"), set("who", "")),
+        "safety.trials_safe",
+    );
+    plant(
+        "hood three times as far from the work",
+        "inputs/fumes.csv",
+        every(|r| {
+            if !r["distance_m"].is_empty() {
+                r.set("distance_m", r.f("distance_m") * 3.0);
+            }
+        }),
+        "safety.fume_air",
+    );
+    plant("hood catches only half", "inputs/fumes.csv", every(times("caught", 0.5)), "safety.fumes");
+    plant(
+        "safety function fails more often",
+        "Electrical/safety.csv",
+        every(times("failures_per_hour", 20.0)),
+        "safety.function_level",
+    );
+    plant("axis that stops slowly", "Electrical/stopping.csv", every(times("stop_s", 40.0)), "safety.door_lock_time");
+
+    plant(
+        "drawing that does not agree",
+        "data/drawcheck.csv",
+        first(any, set("result", "hole missing")),
+        "making.drawings_agree",
+    );
+    plant(
+        "wrong tapping drill",
+        "Frame/holes.csv",
+        first(is("kind", "tapped"), times("dia", 1.2)),
+        "making.thread_drills",
+    );
+    plant(
+        "frame part that is not in the model",
+        "Frame/parts.csv",
+        first(is("make", "MAKE"), set("ids", "9999")),
+        "making.frame_lists",
+    );
+    let sill = |r: &Row| &r["name"] == "Bed sill" && &r["kind"] == "rivet nut" && &r["M"] == "5";
+    plant("sill hole 7.5 mm beside its screw", "Frame/holes.csv", first(sill, more("y", 7.5)), "making.frame_lists");
+    plant(
+        "program for a frame part that was replaced",
+        "Programs/index.csv",
+        first(is("machine", "Frame"), set("part", "095")),
+        "making.frame_lists",
+    ); // a shelf panel, ribbed sheet now
+    plant(
+        "program that leaves the table",
+        "Programs/index.csv",
+        first(any, set("travel_mm", "1200x100")),
+        "making.travel",
+    );
+    plant("bar that stands too high", "Programs/index.csv", first(any, set("height_mm", "2436")), "making.travel");
+    let spacer = |r: &Row| r["thread_part"].contains(" with J");
+    plant(
+        "thread cut through the spacer plate too",
+        "Stages/fixings.csv",
+        first(spacer, |r| {
+            let k = ["x", "y", "z"][axis(&r["along"])];
+            r.set(k, r.f(k) - 5.0 * r.f("into"));
+        }),
+        "making.double_threads",
+    );
+    plant(
+        "head sunk into the spacer plate",
+        "Stages/fixings.csv",
+        first(spacer, set("clear_mm", "5")),
+        "making.held_parts",
+    );
+    let beside = |r: &Row| r["thread_part"].starts_with("rail of ") && &r["kind"] == "new";
+    plant(
+        "bracket screw beside the plate of a drive",
+        "Stages/fixings.csv",
+        first(beside, |r| {
+            let along = r["along"].to_string();
+            ["x", "y", "z"].into_iter().filter(|k| *k != along).for_each(|k| r.set(k, r.f(k) + 40.0));
+        }),
+        "making.plate_screws",
+    );
+    plant(
+        "screw through the idler of a belt loop",
+        "Stages/fixings.csv",
+        first(is("axis", "N03/Z2"), |r| {
+            for (k, v) in
+                [("along", "y"), ("into", "1"), ("x", "954.0"), ("y", "2057.0"), ("z", "862.25"), ("thread_mm", "8.0")]
+            {
+                r.set(k, v);
+            }
+        }),
+        "making.idlers",
+    );
+    plant(
+        "bracket whose screws sit in one spot",
+        "Stages/fixings.csv",
+        every(|r| {
+            if &r["axis"] == "N07/Z8" {
+                [("x", "850.0"), ("y", "2430.0"), ("z", "470.0")].into_iter().for_each(|(k, v)| r.set(k, v));
+            }
+        }),
+        "making.twist",
+    );
+    let deep = |r: &Row| re(r"^J\d+$").is_match(&r["clear_part"]) && r.f("sunk_mm") > 10.0;
+    plant(
+        "head of a screw deep inside its bracket",
+        "Stages/fixings.csv",
+        first(deep, more("sunk_mm", -9.0)),
+        "making.way_in",
+    );
+    plant(
+        "brackets of all machines in one place",
+        "Stages/adapters.csv",
+        every(set("machine", "N01")),
+        "making.pieces_apart",
+    );
+    plant(
+        "part without a finish",
+        "Machines/N07/parts.csv",
+        first(is("make", "MAKE"), set("finish", "")),
+        "making.finish_named",
+    );
+
+    // the simulated factory
+    let is_servo = |r: &Row| r["item"].contains("servo") && r["item"].to_lowercase().contains("resistor");
+    plant(
+        "no braking resistor for the lift",
+        "Electrical/terminals_to_buy.csv",
+        first(is_servo, set("item", "")),
+        "physics.stop_volts_servo",
+    );
+    plant("motors without brakes", "Electrical/drives.csv", every(set("brake", "no")), "physics.loads_fall");
+    plant(
+        "nothing brakes after a stop",
+        "../physics/parameters.csv",
+        every(|r| {
+            // the contactors open at once, no friction, brakes do not grip
+            if ["stop.contactor_s", "guide.friction", "guide.drag", "motor.drag_share", "brake.torque_share"]
+                .contains(&&r["name"])
+            {
+                ["likely", "low", "high"].into_iter().for_each(|k| r.set(k, "0.001"));
+            }
+        }),
+        "physics.stop_end",
+    );
+    plant(
+        "door locks open after three seconds",
+        "Electrical/Safety/logic.csv",
+        first(is("name", "STILL"), set("value", "3")),
+        "physics.stop_time",
+    );
+    plant(
+        "motors that give half their torque",
+        "../physics/parameters.csv",
+        first(is("name", "motor.torque_share"), |r| {
+            r.set("likely", "0.5");
+            r.set("low", "0.4");
+            r.set("high", "0.6");
+        }),
+        "physics.torque_likely",
+    );
+    plant(
+        "feed of the oven in thin wire",
+        "Electrical/feeds.csv",
+        first(|r| r["feed"].contains("Oven"), set("cable_mm2", "0.75")),
+        "physics.short_heat",
+    );
+    plant(
+        "all supplies on one phase, first moment",
+        "Electrical/circuits.csv",
+        every(set("phase", "L1")),
+        "physics.inrush",
+    );
+    plant(
+        "cabinet with one weak fan",
+        "Electrical/Cabinets/heat.csv",
+        every(set("fans", "0.3")),
+        "physics.cabinet_air",
+    );
+    plant(
+        "camera of the placing machine finds marks badly",
+        "../physics/parameters.csv",
+        first(is("name", "place.camera_mm"), |r| {
+            r.set("likely", "0.15");
+            r.set("high", "0.2");
+        }),
+        "physics.placing",
+    );
+
+    plant(
+        "frame that shakes ten times harder",
+        "data/frame_sway.csv",
+        every(times("per_N", 10.0)),
+        "structure.frame_modes",
+    );
+    plant(
+        "rail pair without its steps",
+        "Machines/N16/brackets.csv",
+        keep(|r| !(&r["do"] == "shim" && r["note"].contains("N16/X1"))),
+        "tolerance.rail_pairs",
+    );
+    plant(
+        "second rail tightened at once",
+        "Machines/N08/brackets.csv",
+        every(|r| {
+            let note = r["note"].replace("finger tight only", "tight");
+            r.set("note", note);
+        }),
+        "tolerance.rail_pairs",
+    );
+    plant(
+        "no shim foil bought",
+        "inputs/prices.csv",
+        keep(|r| !r["match"].to_lowercase().replace(' ', "").contains("shimfoil")),
+        "tolerance.rail_pairs",
+    );
+    all
+}
+
+pub struct Caught {
+    pub name: &'static str,
+    pub notices: &'static str,
+    pub before: Finding,
+    pub after: Finding,
+}
+
+impl Caught {
+    pub fn yes(&self) -> bool {
+        self.after.status == Status::Fail && self.before.status != Status::Fail
+    }
+
+    pub fn line(&self) -> String {
+        let v = |f: &Finding| f.value.map_or("no data".into(), g);
+        let word = if self.yes() { "caught" } else { "MISSED" };
+        format!("{word:8}{:56}{:30}{} -> {}", self.name, self.notices, v(&self.before), v(&self.after))
+    }
+}
+
+/// Plants every fault by itself and asks the models of that area again.
+pub fn run(d: &Design) -> Vec<Caught> {
+    let sound: BTreeMap<String, Finding> = models::run(d, &[]).into_iter().map(|f| (f.id.clone(), f)).collect();
+    let all = list();
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let one = |f: &Fault| {
+        let bad = d.with(f.table, f.change.clone());
+        let area = models::area_of(f.notices);
+        let after = area(&bad).into_iter().find(|r| r.id == f.notices).expect("a result with that name");
+        Caught { name: f.name, notices: f.notices, before: sound[f.notices].clone(), after }
+    };
+    let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
+    let mut got: Vec<(usize, Caught)> = std::thread::scope(|s| {
+        let work = || {
+            let mut mine = vec![];
+            loop {
+                let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                let Some(f) = all.get(i) else { return mine };
+                mine.push((i, one(f)));
+            }
+        };
+        let running: Vec<_> = (0..workers).map(|_| s.spawn(work)).collect();
+        running.into_iter().flat_map(|t| t.join().unwrap()).collect()
+    });
+    got.sort_by_key(|x| x.0);
+    got.into_iter().map(|x| x.1).collect()
+}

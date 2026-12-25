@@ -1,5 +1,5 @@
 """Do the steps without a moving axis do their work? The oven, the heated chuck and nozzle, the air lock, the belts and reels, saw and lathe, on simulated machines.
-The heated bodies are simple: one mass, one loss, two sensors that lag by three seconds (sim.py, BODY). A pass says that program and recipe fit together. The real curve needs the 30 coupons.
+The heated bodies are simple: one mass, one loss, two sensors that lag by three seconds, and a board that follows the air of the oven (sim.py, BODY and BEHIND). A pass says that program and recipe fit together. verify/ has the oven in detail, and the real curve needs the 30 coupons.
 
 python test_process.py              all cases
 python test_process.py oven dead    some of them
@@ -14,8 +14,8 @@ import runtime as R, sim
 
 CFG = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
 PASTE = dict(
-    peak=(235, 250), liquid=(40, 90), soak=(60, 120), rise=3.0, fall=-6.0
-)  # SAC305, usual window. The data sheet of the paste that is bought decides
+    peak=(230, 250), liquid=(30, 100), soak=(0, 120), warming=(0.5, 2.5), rise=3.0, fall=-6.0
+)  # data sheet of Indium5.1ATR, form 98521 R2, acceptable. The paste that is bought decides
 LIQUID, SOLID = 217.0, 210.0
 
 
@@ -60,7 +60,9 @@ class Run:
         return ok
 
     def note(s):
-        s.trace.append((s.t, s.x.k, bool(s.x.moving), *(o.T for o in s.ovens.values())))
+        s.trace.append(
+            (s.t, s.x.k, bool(s.x.moving), *(o.T for o in s.ovens.values()), *(o.board for o in s.ovens.values()))
+        )
 
     def job(s, most, stop=lambda: False, name='nominal'):
         s.need(s.P.ask(s.m, name), 'job refused')
@@ -90,23 +92,24 @@ class Run:
 
 
 def curve(r):
-    """The figures of a solder curve."""
-    T = [q[3] for q in r.trace]
+    """The figures of a solder curve, on the board and not in the air."""
+    T = [q[-1] for q in r.trace]
     top = T.index(max(T))
     n = round(3 / R.TICK)
     slope = [(T[i + n] - T[i]) / 3 for i in range(0, len(T) - n, 25)]
     return dict(
         peak=max(T),
         liquid=sum(v > LIQUID for v in T) * R.TICK,
-        soak=sum(150 < v < 180 for v in T[:top]) * R.TICK,
+        soak=sum(140 < v < 170 for v in T[:top]) * R.TICK,
+        warming=(T[top] - T[0]) / max(1.0, top * R.TICK),
         rise=max(slope),
         fall=min(slope),
-        moved_hot=max([q[3] for q in r.trace if q[2] and q[1] >= 6] or [0]),
+        moved_hot=max([q[-1] for q in r.trace if q[2] and q[1] >= 6] or [0]),
     )
 
 
 def fits(r, c):
-    for k in ('peak', 'liquid', 'soak'):
+    for k in ('peak', 'liquid', 'soak', 'warming'):
         r.need(PASTE[k][0] <= c[k] <= PASTE[k][1], k, round(c[k], 1), 'outside', PASTE[k])
     r.need(c['rise'] <= PASTE['rise'], 'gets hot too quickly', round(c['rise'], 2), 'K/s')
     r.need(c['fall'] >= PASTE['fall'], 'gets cold too quickly', round(c['fall'], 2), 'K/s')
@@ -159,7 +162,7 @@ def stop_soak():
     r.emergency()
     r.trace.clear()
     r.need(r.on(1500), 'did not finish after the stop', r.x.latch)
-    top = max(q[3] for q in r.trace)
+    top = max(q[-1] for q in r.trace)
     r.need(PASTE['peak'][0] <= top <= PASTE['peak'][1], 'peak', round(top))
     return r, round(top)
 
@@ -168,11 +171,11 @@ def stop_cooling():
     """Stopped after the peak: must not solder the same board a second time."""
     r = Run('N09')
     r.job(1500, lambda: r.x.k == 6 and not r.x.hot and r.x.cooked[1] == 5)
-    a = its(r).T
+    a = its(r).board
     r.emergency()
     r.trace.clear()
     r.need(r.on(1500), 'did not finish after the stop', r.x.latch)
-    top = max(q[3] for q in r.trace)
+    top = max(q[-1] for q in r.trace)
     r.need(top <= a + 1, 'heated again to', round(top))
     return r, f'{a:.0f}, afterwards at most {top:.0f}'
 

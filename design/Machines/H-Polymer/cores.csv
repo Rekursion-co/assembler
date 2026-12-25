@@ -22,12 +22,12 @@ W011,H-Polymer/Z6b braked lift1,4,green,position,M5:AI2,measured position
 W011,H-Polymer/Z6b braked lift1,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W013,heater,1,white,heater +,HR:+load,"heater plus, behind both contactors and the electronic relay"
 W013,heater,2,brown,heater -,HK2:zero,heater return
-W013,heater,3,green,thermocouple 1 +,M6:TC1+,temperature for the controller
-W013,heater,4,yellow,thermocouple 1 -,M6:TC1-,temperature for the controller
-W013,heater,5,grey,thermocouple 2 +,M6:TC2+,temperature for the controller
-W013,heater,6,pink,thermocouple 2 -,M6:TC2-,temperature for the controller
-W013,heater,7,blue,thermocouple 3 +,HL:+,temperature for the limit relay
-W013,heater,8,red,thermocouple 3 -,HL:-,temperature for the limit relay
+W013,heater,3,green,thermocouple 1 +,M6:TC1+,"temperature for the controller, own lead of the thermocouple"
+W013,heater,4,white,thermocouple 1 -,M6:TC1-,"temperature for the controller, own lead of the thermocouple"
+W013,heater,5,green,thermocouple 2 +,M6:TC2+,"temperature for the controller, own lead of the thermocouple"
+W013,heater,6,white,thermocouple 2 -,M6:TC2-,"temperature for the controller, own lead of the thermocouple"
+W013,heater,7,green,thermocouple 3 +,HL:+,"temperature for the limit relay, own lead of the thermocouple"
+W013,heater,8,white,thermocouple 3 -,HL:-,"temperature for the limit relay, own lead of the thermocouple"
 W013,on the rail,1,black,24S+,heater HK1:1,24 V plus
 W013,on the rail,2,black,heater HK1:2,heater HK1:3,poles in series
 W013,on the rail,3,black,heater HK1:4,heater HK1:5,poles in series
@@ -55,12 +55,12 @@ W014,IR and profile,3,white,signal +,M5:AI3+,4 to 20 mA
 W014,IR and profile,4,green,signal -,M5:AI3-,4 to 20 mA
 W015,Heated chuck strips,1,white,heater +,HR:+load,"heater plus, behind both contactors and the electronic relay"
 W015,Heated chuck strips,2,brown,heater -,HK2:zero,heater return
-W015,Heated chuck strips,3,green,thermocouple 1 +,M7:TC1+,temperature for the controller
-W015,Heated chuck strips,4,yellow,thermocouple 1 -,M7:TC1-,temperature for the controller
-W015,Heated chuck strips,5,grey,thermocouple 2 +,M7:TC2+,temperature for the controller
-W015,Heated chuck strips,6,pink,thermocouple 2 -,M7:TC2-,temperature for the controller
-W015,Heated chuck strips,7,blue,thermocouple 3 +,HL:+,temperature for the limit relay
-W015,Heated chuck strips,8,red,thermocouple 3 -,HL:-,temperature for the limit relay
+W015,Heated chuck strips,3,green,thermocouple 1 +,M7:TC1+,"temperature for the controller, own lead of the thermocouple"
+W015,Heated chuck strips,4,white,thermocouple 1 -,M7:TC1-,"temperature for the controller, own lead of the thermocouple"
+W015,Heated chuck strips,5,green,thermocouple 2 +,M7:TC2+,"temperature for the controller, own lead of the thermocouple"
+W015,Heated chuck strips,6,white,thermocouple 2 -,M7:TC2-,"temperature for the controller, own lead of the thermocouple"
+W015,Heated chuck strips,7,green,thermocouple 3 +,HL:+,"temperature for the limit relay, own lead of the thermocouple"
+W015,Heated chuck strips,8,white,thermocouple 3 -,HL:-,"temperature for the limit relay, own lead of the thermocouple"
 W015,on the rail,1,black,X48:+,Heated chuck strips HK1:1,48 V plus
 W015,on the rail,2,black,Heated chuck strips HK1:2,Heated chuck strips HK1:3,poles in series
 W015,on the rail,3,black,Heated chuck strips HK1:4,Heated chuck strips HK1:5,poles in series

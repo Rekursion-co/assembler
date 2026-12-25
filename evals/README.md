@@ -2,22 +2,23 @@
 
 An evaluation answers one question: **what would a builder find out the hard way?** Green lights are only useful if they could have been red.
 
-## Three layers
+## Four layers
 
 | Layer | Asks | Where | Shares code with the design? |
 |---|---|---|---|
-| **Design checks** | Do the files agree with each other? Does anything collide, miss or fall off? | [registry.csv](registry.csv), run by [run.py](run.py) | Partly. That is their weakness |
-| **Engineering models** | Is it strong, cool, fast and safe enough, by a formula from a textbook, standard or data sheet? | [models/](../models/README.md) | Never |
+| **Design checks** | Do the files agree with each other? Does anything collide, miss or fall off? | [registry.csv](registry.csv), run by [verify](../verify/README.md) | Partly. That is their weakness |
+| **Engineering models** | Is it strong, cool, fast and safe enough, by a formula from a textbook, standard or data sheet? | [verify/](../verify/README.md#the-engineering-models) | Never |
+| **Simulated factory** | Does the control program still work when motors lag, voltage sags, the oven is slow and something breaks? | [physics/](../physics/README.md) | It runs the real control program. The physics share nothing |
 | **People and benches** | Does it work? | [attempts/](../attempts/README.md), reviews, [trials](../planning/README.md#trials) | No |
 
-The third layer always wins.
+The last layer always wins.
 
 ```sh
-python evals/run.py                    # quick checks and all models
-python evals/run.py --tier standard    # what CI runs
-python evals/run.py --tier full        # before a release, needs FreeCAD and the release pack
-python evals/faults.py                 # plants faults and proves that the models notice
-python evals/selfbuild.py              # how much of itself the factory could make
+cargo run --release -- run                    # quick checks, all models, planted faults
+cargo run --release -- run --tier standard    # adds whole runs of the simulated factory. CI runs this
+cargo run --release -- run --tier full        # before a release, needs FreeCAD and the release pack
+cargo run --release -- broken                 # breaks parts of the simulated factory and shows who notices
+python evals/selfbuild.py                     # how much of itself the factory could make
 ```
 
 ## Nothing may get worse
@@ -25,7 +26,7 @@ python evals/selfbuild.py              # how much of itself the factory could ma
 [baseline.csv](baseline.csv) holds the accepted state of every check and model. Many models fail today, and hiding that would help nobody. So the rule is:
 
 - A push stops when a result is **worse** than its line in the baseline, or when a new check fails.
-- When you fix something, run `python evals/run.py --accept`. From then on it must stay fixed. A result that is worse than before is never accepted this way. If you really mean it, use `--accept-worse ID` and give the reason in the pull request.
+- When you fix something, run `cargo run --release -- run --accept`. From then on it must stay fixed. A result that is worse than before is never accepted this way. If you really mean it, use `--accept-worse ID` and give the reason in the pull request.
 - Every changed line of the baseline is explained in the pull request. Reviewers look at this file first.
 - `NO DATA` is a result too. It means that we do not know. It never counts as a pass.
 
@@ -72,7 +73,7 @@ That is why this repository works differently:
 ## Add a check
 
 1. Write down the question a builder would ask, and the fault you want to catch.
-2. If a formula can answer it, add it to the right file in `models/`. If it compares files, add a script and a line in `registry.csv`.
-3. Plant the fault in `faults.py` and see your check fail. Then see it pass on the sound design.
+2. If a formula can answer it, add it to the right file in `verify/src/models/`. If it compares files, write it there too, or add a script and a line in `registry.csv`.
+3. Plant the fault in `verify/src/faults.rs` and see your check fail. Then see it pass on the sound design.
 4. Write its blind spot. If you cannot think of one, ask somebody.
 5. If it finds something, add a line to [findings.csv](../planning/findings.csv).

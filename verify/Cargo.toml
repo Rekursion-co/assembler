@@ -1,0 +1,17 @@
+[package]
+name = "verify"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Checks and physical simulation of the assembler"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "factory"
+crate-type = ["rlib", "cdylib"] # cdylib: the control program drives the simulation through it
+
+[dependencies]
+csv = "1"
+regex = "1"
+serde_json = "1"

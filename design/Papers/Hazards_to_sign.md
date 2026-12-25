@@ -193,17 +193,17 @@ Evidence: [Electrical/vacuum.csv](../Electrical/vacuum.csv)
 
 | No | Where | How it can happen | S F P, level | Measure | Risk left | Tests | Name, signature, date |
 |---|---|---|---|---|---|---|---|
-| 46 | H-Datum-fixture | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 49 | H-Finishing | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 53 | H-Form-press | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 68 | L-Issue-rack | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 81 | N03 | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 94 | N08 | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 104 | N11 | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 107 | N13 | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 110 | N14 | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 115 | N16 | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
-| 117 | N17 | Vacuum fails while a part is held | 1 1 1, a | Tank with check valve holds the part, pump is not switched off by the stop | low | V7 |  |
+| 46 | H-Datum-fixture | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 49 | H-Finishing | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 53 | H-Form-press | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 68 | L-Issue-rack | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 81 | N03 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 94 | N08 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 104 | N11 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 107 | N13 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 110 | N14 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 115 | N16 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
+| 117 | N17 | Vacuum fails while a part is held | 1 1 1, a | The stop does not switch pump and valve off. A tank with check valve holds the part for some seconds when a pump fails. In a power cut the part falls, the doors are locked and the piece is light | low | V7 |  |
 
 ## Electric shock
 

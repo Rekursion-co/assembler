@@ -97,7 +97,7 @@ AMP = {
     50: 144,
 }
 HEATER = {
-    'N09': [('Oven heater', 600.0, 48)],
+    'N09': [('Oven heater', 750.0, 48)],
     'H-Polymer': [('Heated chuck strips', 147.0, 48), ('heater', 50.0, 24)],
 }  # W and V. Oven: 270 J/K at 1 K/s plus 1 W/K of loss (study)
 # What the study wanted watched by two sensors of different kind (part held, air drawn off, energy off, right part, not too hot) is decided duty by duty in
@@ -355,7 +355,7 @@ def design(m, units, q, axes):
             w['I'], w['V'] = P_ / V_, V_
             w[
                 'sig'
-            ] += ' (this channel switches the coils of both contactors. The heater line runs through their contacts and through an electronic relay, which the output "power switch" turns on and off every two seconds)'
+            ] += ' (this channel switches the coils of both contactors. The heater line runs through their contacts and through an electronic relay, which the output "power switch" turns on and off every two seconds. The leads of the thermocouples run to the rail uncut: in copper wire they would measure the wrong temperature)'
             I['switched'] += P_ / V_ if V_ == 24 else 0
         for n_, c in dev:
             if c.startswith('relays'):
@@ -436,12 +436,12 @@ def wire(R, W, lab, pid, u, c, I):
         unit=u,
         sig=what,
         to=to,
-        n=n,
+        n=2 if c == 'heater' else n,  # its thermocouples have their own leads
         I=max(amps, 0.02),
         V=48 if c == 'heater' else 24,
         cable=(
             'shielded signal'
-            if c in ('analog', 'bridge', 'encoder', 'heater')
+            if c in ('analog', 'bridge', 'encoder')
             else 'Ethernet and signal' if eth else 'power' if strong else 'signal'
         ),
     )

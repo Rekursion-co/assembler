@@ -1,0 +1,9 @@
+[workspace]
+members = ["verify"]
+resolver = "3"
+
+[profile.release]
+debug = 1
+
+[profile.dev]
+opt-level = 1 # the tests simulate minutes of machine time

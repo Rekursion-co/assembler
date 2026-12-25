@@ -379,7 +379,7 @@ def recorded(note=None):
     lists = {}
     from safety import top
 
-    TOP = top()
+    TOP, SOFT = top(), gentle()
     FEED = feeding()
     SPIN = {s['machine']: s for s in csv.DictReader(open(H / 'inputs/spindles.csv', encoding='utf-8'))}
     for x in csv.DictReader(open(H / 'data/axes.csv', encoding='utf-8')):
@@ -412,7 +412,7 @@ def recorded(note=None):
                     t = (
                         math.sqrt(5.7735 * d / 500)
                         if '/R' not in a
-                        else max(0.4, math.sqrt(5.7735 * math.radians(d) / 20))
+                        else max(0.4, math.sqrt(5.7735 * math.radians(d) / SOFT.get(a, 20)))
                     )
                     q = TOP.get(a)
                     t0 += t
@@ -443,17 +443,26 @@ def recorded(note=None):
         ]
     if note is not None:
         note.update(out=out, t0=t0, t1=t1, machines=len(X))
-    return lists, Speed(TOP)
+    return lists, Speed(TOP, SOFT)
+
+
+def gentle():
+    """Turning masses that are heavy for their small motor: axis -> rad/s2. drives.py has chosen the motor for this start and no quicker one."""
+    from drives import GENTLE
+
+    X = csv.DictReader(open(H / 'data/axes.csv', encoding='utf-8'))
+    return {x['axis']: GENTLE[x['machine'], x['group']] for x in X if (x['machine'], x['group']) in GENTLE}
 
 
 class Speed:
     """Seconds an axis needs for a way."""
 
-    def __init__(s, top):
-        s.top = top
+    def __init__(s, top, soft={}):
+        s.top, s.soft = top, soft
 
     def __call__(s, a, d):
-        t = math.sqrt(5.7735 * d / 500) if '/R' not in a else max(0.4, math.sqrt(5.7735 * math.radians(d) / 20))
+        soft = s.soft.get(a, 20)
+        t = math.sqrt(5.7735 * d / 500) if '/R' not in a else max(0.4, math.sqrt(5.7735 * math.radians(d) / soft))
         return round(max(t, 1.875 * d / s.top[a]) if s.top.get(a) else t, 3)
 
 

@@ -91,6 +91,11 @@
 "questions": 22
 },
 {
+"machine": "E-Metrology",
+"minutes": 6.3,
+"questions": 16
+},
+{
 "machine": "A-Service-holder",
 "minutes": 6.8,
 "questions": 18
@@ -136,19 +141,14 @@
 "questions": 20
 },
 {
-"machine": "E-Metrology",
-"minutes": 5.5,
-"questions": 16
+"machine": "N06",
+"minutes": 7.6,
+"questions": 23
 },
 {
 "machine": "N04",
 "minutes": 6.2,
 "questions": 24
-},
-{
-"machine": "N06",
-"minutes": 7.5,
-"questions": 23
 },
 {
 "machine": "A-Lead-comb",
@@ -206,6 +206,11 @@
 "questions": 15
 },
 {
+"machine": "E-Rotary",
+"minutes": 4.5,
+"questions": 13
+},
+{
 "machine": "N20",
 "minutes": 4.9,
 "questions": 24
@@ -219,11 +224,6 @@
 "machine": "E-Drive",
 "minutes": 4.5,
 "questions": 19
-},
-{
-"machine": "E-Rotary",
-"minutes": 4.4,
-"questions": 13
 },
 {
 "machine": "E-Distribution",

@@ -1,6 +1,6 @@
 """The monitoring duties of all machines, one row for each in inputs/watches.csv: is the part held, is the air drawn off, is the energy off, is it the right part, is it too hot.
 The table is the only place where a duty is decided. amend.py draws the eyes that stand on a machine, aim.py gives them their place, electrical.py wires what needs a wire,
-safety.py writes Electrical/process_watch.csv and Control/build_plant.py tells the program which levels to compare. models/electrical.py reads the table by itself.
+safety.py writes Electrical/process_watch.csv and Control/build_plant.py tells the program which levels to compare. verify/src/models/electrical.rs reads the table by itself.
 
 decision: existing signal (nothing new is bought), duct (switch on the rail, hose to a tap in the pipe), on the machine (a new sensor with a place)
 kind: input (all of them on), level (each within the limit, or outside it), level mean (the mean of them), vacuum, look, meter, position, heat, safety: how the program sees it

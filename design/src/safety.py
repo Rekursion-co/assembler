@@ -244,7 +244,7 @@ def main():
                 cup_area_mm2=round(A),
                 hold_at_50kPa_half_area_N=round(A * 0.05 * 0.5, 1),
                 pump=f'{math.ceil(max(6, 2 * n) / 6)} x Electro A.D. ZR BL 24 V, 6 L/min each, 86.7 kPa below atmosphere; {max(6, 2 * n)} L/min wanted',
-                reserve=f'0.3 L tank made here with SMC AKH06-00 check valve, {max(.1, .05 * n):.2g} L wanted, holds the part when power is lost',
+                reserve=f'0.3 L tank made here with SMC AKH06-00 check valve, {max(.1, .05 * n):.2g} L wanted. It holds the part for some 5 s when a pump fails. In a power cut the valve closes and the part falls',
                 status='chosen, leak rate to be measured',
             )
         )

@@ -56,6 +56,7 @@ Monitoring sensor,9,any,pressure switch 20-200 Pa,"on the rail of the machine, h
 Hose for a monitoring sensor,9,any,"hose 6 x 4 mm, 1 m, with hose end M5",from the switch on the rail to the tap in the pipe,machines
 48 V motor supply 480 W,9,Mean Well,NDR-480-48,"one for each motor group, see circuits.csv",cabinets D1 and D2
 Braking clamp 52 V with resistor,3,any,"brake chopper 48 V, 100 W resistor","one for each motor supply with a load that gives energy back, see stopping.csv",cabinets D1 and D2
+Braking resistor of a servo drive,1,any,braking resistor 100 W for the servo A6-400EC,"between P and C of the drive. The A6 drives up to 400 W have none inside, and the lift gives back 800 J each time it goes down",cabinet D2
 Drive fuse 48 V 16 A,9,any,DC breaker 16 A,one for each motor group,cabinets D1 and D2
 24 V supply 480 W,7,Mean Well,NDR-480-24,"electronics and switched loads apart, see circuits.csv",power cabinet
 48 V supply 1000 W,1,Mean Well,RSP-1000-48,heaters,power cabinet
@@ -67,13 +68,13 @@ Mains filter 3 phase 50 A,1,any,EMC filter 50 A,,power cabinet
 "Residual current breaker, type A, 30 mA",6,Chint or equal,RCD 40 A 2P type A 30 mA,"for at most five supplies each, behind the contactors",power cabinet
 Main contactor,2,Schneider,LC1D25BD,"in series before everything that a stop switches off: 48 V, heaters, servos and the switched 24 V supplies. Mirror contacts are read back",power cabinet
 "Fuse block for 12 blade fuses, with lamps and zero bar",13,Jaycar,SZ2032,"130 cables start here, see Electrical/Cabinets/terminals.csv. Each supply has blocks of its own",power cabinet
-Blade fuses ATO,196,any,blade fuse ATO,"120 x 1 A, 24 x 2 A, 23 x 3 A, 9 x 4 A, 12 x 5 A, 2 x 7.5 A, 6 x 10 A, one spare for two",power cabinet
+Blade fuses ATO,196,any,blade fuse ATO,"120 x 1 A, 24 x 2 A, 23 x 3 A, 9 x 4 A, 12 x 5 A, 8 x 7.5 A, one spare for two",power cabinet
 "Heater breaker, DC",2,any,DC breaker 16 A,"where the 48 V heater cables start, 16 A and 6 A",power cabinet
 "Temperature limit relay, third one",1,Omron,K8AK-TH11S,each heater has its own. Two are in Parts/order.csv,machine rails
-Thermocouple type K with ring,3,any,"thermocouple K, ring M4, 2 m",for the limit relays only,at the heaters
-power cable 2 x 0.75 mm2,90,any,power cable 2 x 0.75 mm2,"metres, 10 % spare, 38 runs",machines and cable trays
+Thermocouple type K with ring,9,any,"thermocouple K, ring M4, 2 m",two for the controller of each heater and one for its limit relay. Their leads reach the rail uncut,at the heaters
+power cable 2 x 0.75 mm2,92,any,power cable 2 x 0.75 mm2,"metres, 10 % spare, 40 runs",machines and cable trays
 power cable 2 x 1 mm2,28,any,power cable 2 x 1 mm2,"metres, 10 % spare, 5 runs",machines and cable trays
-power cable 2 x 2.5 mm2,49,any,power cable 2 x 2.5 mm2,"metres, 10 % spare, 6 runs",machines and cable trays
+power cable 2 x 2.5 mm2,50,any,power cable 2 x 2.5 mm2,"metres, 10 % spare, 7 runs",machines and cable trays
 power cable 3 x 0.75 mm2,2,any,power cable 3 x 0.75 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
 power cable 4 x 0.75 mm2,353,any,power cable 4 x 0.75 mm2,"metres, 10 % spare, 71 runs",machines and cable trays
 power cable 4 x 1 mm2,14,any,power cable 4 x 1 mm2,"metres, 10 % spare, 2 runs",machines and cable trays
@@ -83,9 +84,6 @@ shielded signal cable 4 x 0.25 mm2,57,any,shielded signal cable 4 x 0.25 mm2,"me
 shielded signal cable 5 x 0.25 mm2,59,any,shielded signal cable 5 x 0.25 mm2,"metres, 10 % spare, 51 runs",machines and cable trays
 shielded signal cable 6 x 0.25 mm2,9,any,shielded signal cable 6 x 0.25 mm2,"metres, 10 % spare, 8 runs",machines and cable trays
 shielded signal cable 8 x 0.25 mm2,2,any,shielded signal cable 8 x 0.25 mm2,"metres, 10 % spare, 2 runs",machines and cable trays
-shielded signal cable 8 x 0.34 mm2,2,any,shielded signal cable 8 x 0.34 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
-shielded signal cable 8 x 0.5 mm2,1,any,shielded signal cable 8 x 0.5 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
-shielded signal cable 8 x 1.5 mm2,1,any,shielded signal cable 8 x 1.5 mm2,"metres, 10 % spare, 1 runs",machines and cable trays
 signal cable 12 x 0.25 mm2,6,any,signal cable 12 x 0.25 mm2,"metres, 10 % spare, 5 runs",machines and cable trays
 signal cable 18 x 0.25 mm2,3,any,signal cable 18 x 0.25 mm2,"metres, 10 % spare, 3 runs",machines and cable trays
 signal cable 2 x 0.25 mm2,27,any,signal cable 2 x 0.25 mm2,"metres, 10 % spare, 27 runs",machines and cable trays
@@ -112,7 +110,7 @@ Ring lugs M6 for 6 mm2,348,any,ring lug M6 6 mm2,with toothed washers,machines
 "Bus cable, 2 x 2 x 0.25 mm2 shielded",140,any,bus cable 2 x 2 x 0.25 mm2,"metres, RS485 from rail to rail",machines
 Network lead 5 m,25,any,network lead Cat 6 5 m,,cabinets and machines
 Cable tray 100 mm,12,any,cable tray 100 mm,metres,over the line
-"Ferrules, 0.25 to 6 mm2",5800,any,ferrule,"4200 x 0.25 mm2, 100 x 0.34 mm2, 100 x 0.5 mm2, 1100 x 0.75 mm2, 100 x 1 mm2, 100 x 1.5 mm2, 100 x 2.5 mm2, one on each wire end",everywhere
+"Ferrules, 0.25 to 6 mm2",5500,any,ferrule,"4200 x 0.25 mm2, 1100 x 0.75 mm2, 100 x 1 mm2, 100 x 2.5 mm2, one on each wire end",everywhere
 "Oven fan, 230 V",1,Zhaoli or equal in size,YJ61-16,"shaded pole motor with shaft 6 mm and fan wheel, hangs in the roof of the oven N09, see Units/feeds.pdf",N09
 Cable gland M20 with nut,40,any,cable gland M20,mains and heater cables,cabinets
 Cable entry with brush and clamping comb,6,any,brush entry with comb,two in each cabinet for the motor and 24 V cables,cabinets

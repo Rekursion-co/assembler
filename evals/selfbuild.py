@@ -12,10 +12,7 @@ import pathlib
 import re
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-sys.dont_write_bytecode = True
-from models.lib import DESIGN, num, rows  # noqa: E402
-
+DESIGN = pathlib.Path(__file__).resolve().parents[1] / 'design'
 OUT = pathlib.Path(__file__).with_name('selfbuild.csv')
 # largest part each machine of the factory can make, in mm, sorted from long to short. From the travels in design/data/axes.csv
 MILL = (84, 70, 35)
@@ -23,6 +20,18 @@ PRINTER = (100, 80, 60)
 FOLDER = (180, 140, 1)
 SCREW = 3  # largest thread the screwdriver N11 has a bit for
 TRAY = 290  # mm, longest assembly on a tray
+
+
+def rows(path):
+    with open(DESIGN / path, encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def num(text):
+    try:
+        return float(text)
+    except ValueError:
+        return 0.0
 
 
 def sides(size):
