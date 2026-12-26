@@ -1,6 +1,6 @@
 stock,pieces,needed,unit,buy,kg,each_USD,total_USD,basis
 sheet 2,108,35.6,m2,35.6,559,25.45,906,"sheet, bought cut to size, 1.62 USD per kg"
-flat 20x5,331,247.6,m,288.0,226,1.43,411,48 bars of 6 m
+flat 20x5,332,248.3,m,288.0,226,1.43,411,48 bars of 6 m
 flat 40x20,216,86.0,m,90.0,565,9.4,846,15 bars of 6 m
 sheet 5,66,12.49,m2,12.49,490,63.61,794,"sheet, bought cut to size, 1.62 USD per kg"
 RHS 75x50x3,132,56.8,m,64.0,347,10.11,647,8 bars of 8 m

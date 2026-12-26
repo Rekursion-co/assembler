@@ -1,0 +1,1242 @@
+"""The motor cell: seven stations on shelf 915 in the north-east corner of the factory and their supplies on the floor.
+
+python design/Motors/src/cell.py writes data/parts.csv, shapes.csv, screws.csv, held.csv and axes.csv.
+"""
+
+import math
+
+from kit import Cell, Place, box, rod
+
+Y = 430.0  # every work piece stands on this line
+FLOOR = 915.0  # top of the shelf
+DECK = 927.0  # top of the base plates
+WIND = 1016.0  # here the stator stands while it is wound, the needle passes below it
+NEST = 1000.0  # where the work pieces stand
+TOP = 1355.0  # the next shelf begins at 1362
+ARM = 380.0  # mm, length of the runner's arm
+PIVOT = 770.0  # y of its shoulder
+AL = 'EN AW-6082'
+# x of the work piece in every station
+HEAD_Y = 340.0  # y at which the laser waits while the stacking arm works
+AT = dict(
+    rotor=4485.0,
+    stator=4570.0,
+    press=4772.0,
+    coat=4930.0,
+    oven=5052.0,
+    grind=5212.0,
+    wind=5408.0,
+    join=5610.0,
+    test=5787.0,
+)
+
+
+def deck(c, name, x0, x1, y0=60.0, y1=560.0, more=()):
+    """Base plate of a station, screwed to the shelf."""
+    p = c.add(f'{name} deck', 'base', [box(x0, x1, y0, y1, FLOOR, DECK), *more], 'mill', AL)
+    c.hold(p, 'shelf', 'four M6 into the shelf panel, Frame/light.csv')
+    return p
+
+
+def column(c, name, x, back, plate, top=1304.0):
+    """Two cheeks behind the base plate of a standing stage, and a tie. back: y of the back of that plate."""
+    d = f'{name} deck'
+    front = back
+    for side in (-1, 1):
+        x0, x1 = sorted((x + side * 54, x + side * 42))
+        cheek = c.add(f'{name} cheek', 'base', box(x0, x1, front - 130, front, DECK, top), 'mill', AL)
+        for y in (front - 115, front - 65, front - 15):
+            c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, cheek], sink=5)
+        for z in (960, 1060, 1160, top - 20 if top < 1290 else 1250):
+            c.screw('M5', 25, ((x0 + x1) / 2, front + 12, z), (0, -1, 0), [plate, cheek], sink=5)
+    tie = c.add(f'{name} tie', 'base', box(x - 42, x + 42, front - 130, front - 118, 1180, top), 'mill', AL)
+    cheeks = [f'{name} cheek', f'{name} cheek 2']
+    for side, cheek in zip((-1, 1), cheeks):
+        for z in (1195, top - 15):
+            c.screw('M4', 25, (x + side * 54, front - 124, z), (-side, 0, 0), [cheek, tie], sink=4)
+
+
+def tower(c, name, x, back, motor, stroke, note, **more):
+    """Standing stage: motor on top, the carriage waits up there and works downwards."""
+    p = Place((x, back, TOP), '-z', '+x', '+y')
+    base, car = c.stage(f'{name} Z', 'base', f'{name} head', p, motor, stroke, brake=True, note=note, **more)
+    column(c, name, x, back, base, 1355 - (111 if motor == 'M57B' else 81.2))
+    return base, car
+
+
+def sideways(c, name, x, front, z, shift, stroke, on, carriage=48.0, note=''):
+    """Short stage along x on the carriage of a tower. shift: x of the middle of its carriage at the start."""
+    p = Place((x + shift - 72 - carriage / 2, front, z), '+x', '+z', '+y')
+    base, car = c.stage(f'{name} X', f'{name} head', f'{name} tool', p, 'M42P', stroke, carriage=carriage, note=note)
+    top = 1355 - 81.2 - 48  # of the waiting carriage
+    for dx in (-38, 38):  # over the middle of its slide blocks, sunk under the parts of the short stage
+        for zz in (top - 23, top - 69):
+            c.screw('M5', 16, (x + dx, front + 12, zz), (0, -1, 0), [base, on], sink=5)
+    return car, front + 53
+
+
+def turntable(c, name, x, note):
+    """Work piece table: step motor below, thrust ring between table and disc."""
+    d = f'{name} deck'
+    top = c.add(
+        f'{name} table',
+        'base',
+        box(x - 50, x + 50, Y - 50, Y + 50, 980, 988),
+        'mill',
+        AL,
+        cut=rod('z', x, Y, 11.1, 979, 989),
+    )
+    for sx in (-1, 1):
+        x0, x1 = sorted((x + sx * 50, x + sx * 36))
+        wall = c.add(f'{name} table wall', 'base', box(x0, x1, Y - 50, Y + 50, DECK, 980), 'mill', AL)
+        for y in (Y - 38, Y + 38):
+            c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, wall], sink=5)
+            c.screw('M4', 16, ((x0 + x1) / 2, y, 988), (0, 0, -1), [top, wall], sink=4)
+    m = c.buy(
+        f'{name} table motor',
+        'base',
+        [box(x - 21.15, x + 21.15, Y - 21.15, Y + 21.15, 928.8, 980), rod('z', x, Y, 2.5, 980, 998)],
+        'M42',
+    )
+    for sx in (-15.5, 15.5):
+        for sy in (-15.5, 15.5):
+            c.screw('M3', 10, (x + sx, Y + sy, 988), (0, 0, -1), [top, m], sink=3)
+    ring = c.buy(f'{name} thrust ring', 'base', rod('z', x, Y, 35, 988, 991, 25), 'needle thrust ring AXK5070')
+    c.hold(ring, top, 'lies on the table')
+    disc = c.add(
+        f'{name} disc',
+        f'{name} table',
+        rod('z', x, Y, 45, 991, NEST),
+        'mill',
+        'C45',
+        cut=rod('z', x, Y, 2.55, 990, 1001),
+    )
+    c.hold(disc, m, 'clamped on the shaft')
+    c.axis(
+        f'{name} C',
+        f'{name} table',
+        'base',
+        'turn',
+        (0, 0, 1),
+        (x, Y, 0),
+        -360,
+        360,
+        0,
+        'M42',
+        360,
+        note,
+        eff=1.0,
+        speed=720,
+        accel=3600,
+    )
+    return disc
+
+
+def cut(c):
+    """Strip from a coil, cut by laser, and an arm that stacks the sheets on two nests."""
+    d = deck(c, 'Cut', 4335, 4636, 45, 640, [box(4335, 4460, 640, 780, FLOOR, DECK)])
+    x = 4400.0
+    # coil on a pin between two cheeks
+    coil = c.buy('Strip coil', 'coil', rod('x', 690, 1190, 150, x - 31, x + 31, 75), 'strip coil')
+    hub = c.add('Coil hub', 'coil', [rod('x', 690, 1190, 74.8, x - 31, x + 31, 9)], 'print', 'PETG', kg=0.35)
+    c.hold(coil, hub, 'pushed on the hub, two discs beside it')
+    pin = c.add('Coil pin', 'base', rod('x', 690, 1190, 8, 4354, 4446), 'bar', 'C45')
+    c.hold(hub, pin, 'turns on the pin')
+    for x0, x1 in ((4354, 4364), (4436, 4446)):
+        cheek = c.add(
+            'Coil cheek',
+            'base',
+            box(x0, x1, 650, 730, DECK, 1215),
+            'mill',
+            AL,
+            cut=[rod('x', 690, 1190, 8, x0 - 1, x1 + 1)],
+        )
+        c.screw('M5', 25, ((x0 + x1) / 2, 665, FLOOR), (0, 0, 1), [d, cheek], sink=5)
+        c.screw('M5', 25, ((x0 + x1) / 2, 715, FLOOR), (0, 0, 1), [d, cheek], sink=5)
+        c.hold(pin, cheek, 'lies in the bore, a clip at each end')
+    c.axis(
+        'Coil',
+        'coil',
+        'base',
+        'turn',
+        (1, 0, 0),
+        (0, 690, 1190),
+        -360,
+        360,
+        0,
+        'none',
+        360,
+        'pulled by the strip, a felt brake keeps it tight',
+        speed=40,
+        accel=100,
+    )
+    # feed
+    strip = c.buy(
+        'Strip',
+        'base',
+        box(x - 31, x + 31, 110, 690, 1039.6, 1040),
+        'strip coil',
+        kg=0.1,
+        note='the skeleton is cut into pieces behind the table',
+    )
+    c.hold(strip, 'Feed roll', 'pinched')
+    for x0, x1 in ((4352, 4362), (4438, 4448)):
+        w = c.add(
+            'Feed wall',
+            'base',
+            box(x0, x1, 500, 600, DECK, 1080),
+            'mill',
+            AL,
+            cut=[rod('x', 520, 1030, 5, x0 - 1, x1 + 1), rod('x', 520, 1050, 5, x0 - 1, x1 + 1)],
+        )
+        c.screw('M5', 25, ((x0 + x1) / 2, 515, FLOOR), (0, 0, 1), [d, w], sink=5)
+        c.screw('M5', 25, ((x0 + x1) / 2, 585, FLOOR), (0, 0, 1), [d, w], sink=5)
+    rolls = c.buy(
+        'Feed roll', 'rolls', [rod('x', 520, 1030, 9.5, 4364, 4436), rod('x', 520, 1030, 4.9, 4348, 4460)], 'feed rolls'
+    )
+    upper = c.add(
+        'Press roll',
+        'base',
+        [rod('x', 520, 1050, 9.9, 4364, 4436), rod('x', 520, 1050, 4.9, 4350, 4448)],
+        'bar',
+        'C45',
+        note='turns in its place, springs press it down',
+    )
+    c.hold(rolls, 'Feed wall', 'in two bearings')
+    c.hold(upper, 'Feed wall', 'in two bearings in slots')
+    st = c.buy(
+        'Straightener',
+        'base',
+        [box(4362, 4438, 545, 595, 1010, 1036), box(4362, 4438, 545, 595, 1044, 1070)],
+        'straightener rolls',
+    )
+    c.screw('M4', 16, (4352, 570, 1022), (1, 0, 0), ['Feed wall', st])
+    c.screw('M4', 16, (4448, 570, 1022), (-1, 0, 0), ['Feed wall 2', st])
+    mb = c.add(
+        'Feed motor plate',
+        'base',
+        box(4464, 4472, 497, 560, DECK, 999),
+        'mill',
+        AL,
+        cut=rod('x', 520, 972, 11.1, 4463, 4473),
+    )
+    foot = c.add('Feed motor foot', 'base', box(4472, 4490, 497, 560, DECK, 945), 'mill', AL)
+    c.screw('M4', 20, (4464, 503, 936), (1, 0, 0), [mb, foot], sink=4)
+    c.screw('M4', 20, (4464, 554, 936), (1, 0, 0), [mb, foot], sink=4)
+    for y in (518, 538):
+        c.screw('M5', 20, (4481, y, FLOOR), (0, 0, 1), [d, foot], sink=5)
+    m = c.buy(
+        'Feed motor',
+        'base',
+        [box(4472, 4523.2, 498.85, 541.15, 950.85, 993.15), rod('x', 520, 972, 2.5, 4453, 4472)],
+        'M42',
+    )
+    for y in (504.5, 535.5):
+        for z in (956.5, 987.5):
+            c.screw('M3', 12, (4464, y, z), (1, 0, 0), [mb, m])
+    k = c.buy(
+        'Feed belt',
+        'base',
+        box(4453, 4461, 511, 529, 963, 1039),
+        'belt drive set GT2',
+        cut=[rod('x', 520, 1030, 5, 4452, 4462), rod('x', 520, 972, 2.55, 4452, 4462)],
+    )
+    c.hold(k, m, 'two pulleys, clamped on the shafts')
+    c.axis(
+        'Cut feed',
+        'rolls',
+        'base',
+        'turn',
+        (1, 0, 0),
+        (0, 520, 1030),
+        -1e6,
+        1e6,
+        0,
+        'M42',
+        360,
+        'one turn feeds 59.7 mm of strip',
+        speed=1200,
+        accel=12000,
+    )
+    # table
+    grid = c.add(
+        'Cut grid',
+        'base',
+        box(4362, 4438, 392, 468, 1030, 1039.4),
+        'mill',
+        'brass',
+        cut=[box(4368, 4432, 398, 462, 1029, 1037.5)],
+        note='pins under the sheet, wear part',
+    )
+    for x0, x1 in ((4350, 4362), (4438, 4450)):
+        w = c.add('Cut table wall', 'base', box(x0, x1, 380, 480, DECK, 1039.4), 'mill', AL)
+        for y in (392, 468):
+            c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, w], sink=5)
+        s = 1 if x0 < x else -1
+        for y in (410, 450):
+            c.screw('M3', 16, (x0 if s > 0 else x1, y, 1034), (s, 0, 0), [w, grid], sink=2)
+    funnel = c.add(
+        'Cut funnel',
+        'base',
+        box(4362, 4438, 393, 467, 960, 1029.5),
+        'sheet',
+        'S275',
+        cut=box(4363, 4437, 394, 466, 959, 1031),
+    )
+    c.hold(funnel, 'Cut table wall', 'folded edge, two M3')
+    # scrap
+    c.add(
+        'Scrap box',
+        'base',
+        box(4358, 4442, 100, 340, DECK, 1025),
+        'sheet',
+        'S275',
+        cut=box(4359, 4441, 101, 339, DECK + 1, 1026),
+    )
+    c.hold('Scrap box', d, 'stands in two rails, pulled out to the west')
+    # head: stage along y, on it a short one along x
+    p = Place((x, 45, 1152), '+y', '+x', '+z')
+    base, car = c.stage(
+        'Cut Y',
+        'base',
+        'Cut bridge',
+        p,
+        'M42P',
+        124,
+        carriage=48,
+        long_block=True,
+        speed=80,
+        accel=4000,
+        note='path of the laser and way out of the light',
+    )
+    for x0, x1 in ((4346, 4356), (4444, 4454)):
+        west = x0 < x
+        w = c.add(
+            'Cut head wall',
+            'base',
+            box(x0, x1, 80, 305, DECK, 1152),
+            'mill',
+            AL,
+            cut=box(x0 - 1, x1 + 1, 79, 291, DECK - 1, 1028) if west else (),
+        )
+        for y in (90, 190, 295):
+            c.screw('M4', 20, ((x0 + x1) / 2, y, 1164), (0, 0, -1), [base, w], sink=4)
+        for y in (298,) if west else (95, 190, 290):
+            c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, w], sink=5)
+    c0 = 45 + 24 + 48  # south end of the bridge
+    east = 4535.5
+    p = Place((east, c0 + 24, 1205), '-x', '+y', '+z')
+    base2, car2 = c.stage(
+        'Cut X',
+        'Cut bridge',
+        'Cut head',
+        p,
+        'M42P',
+        64,
+        carriage=48,
+        long_block=True,
+        start=32,
+        speed=80,
+        accel=4000,
+        note='path of the laser',
+    )
+    for dx in (-30, 30):
+        for dy in (-15, 15):
+            c.screw('M5', 16, (x + dx, c0 + 24 + dy, 1217), (0, 0, -1), [base2, car], sink=5)
+    # carriage of the x stage in the drawn place
+    xm = east - (24 + 48 + 32 + 24)
+    hy = HEAD_Y  # the head waits here, outside of the way of the stacking arm
+    arm = c.add(
+        'Head arm',
+        'Cut head',
+        [box(xm - 24, xm + 24, c0 - 30, hy - 26, 1258, 1274), box(x - 35, x + 35, hy - 60, hy + 20, 1258, 1274)],
+        'mill',
+        AL,
+        cut=box(x - 25.2, x + 25.2, hy - 25.2, hy + 27, 1257, 1275),
+    )
+    for dx in (-17, 17):
+        for dy in (-10, 58):
+            c.screw('M4', 16, (xm + dx, c0 + dy, 1274), (0, 0, -1), [arm, car2], sink=8)
+    head = c.buy(
+        'Laser head',
+        'Cut head',
+        [box(x - 25, x + 25, hy - 25, hy + 25, 1075, 1300), rod('z', x, hy, 6, 1041, 1075)],
+        'laser cutting head',
+    )
+    lug = c.add('Head clamp', 'Cut head', box(x - 25, x + 25, hy - 40, hy - 25, 1274, 1296), 'mill', AL)
+    for dx in (-15, 15):
+        c.screw('M4', 20, (x + dx, hy - 33, 1258), (0, 0, 1), [arm, lug], sink=4)
+        c.screw('M4', 20, (x + dx * 0.4, hy - 40, 1289), (0, 1, 0), [lug, head], sink=2)
+    # stacking arm
+    px, py = 4485.0, 300.0
+    post = c.add(
+        'Stacker table',
+        'base',
+        box(px - 30, px + 32, py - 30, py + 26, 1056, 1064),
+        'mill',
+        AL,
+        cut=rod('z', px, py, 11.1, 1055, 1065),
+    )
+    for y0, y1 in ((py - 40, py - 30), (py + 26, py + 36)):
+        w = c.add('Stacker wall', 'base', box(px - 28, px + 32, y0, y1, DECK, 1064), 'mill', AL)
+        s = 1 if y0 < py else -1
+        for dx in (-22, 26):
+            c.screw('M5', 25, (px + dx, (y0 + y1) / 2, FLOOR), (0, 0, 1), [d, w], sink=5)
+            c.screw('M4', 20, (px + dx, y0 if s > 0 else y1, 1060), (0, s, 0), [w, post], sink=3)
+    m = c.buy(
+        'Stacker motor',
+        'base',
+        [box(px - 21.15, px + 21.15, py - 21.15, py + 21.15, 1004.8, 1056), rod('z', px, py, 2.5, 1056, 1075)],
+        'M42',
+    )
+    for sx in (-15.5, 15.5):
+        for sy in (-15.5, 15.5):
+            c.screw('M3', 10, (px + sx, py + sy, 1064), (0, 0, -1), [post, m], sink=3)
+    # the arm waits over the nest of the stators: 85 mm to the side and 130 mm forward
+    hub = c.add(
+        'Stacker hub', 'Stacker', rod('z', px, py, 14, 1066, 1082), 'mill', AL, cut=rod('z', px, py, 2.55, 1065, 1083)
+    )
+    c.hold(hub, m, 'clamped on the shaft')
+    r = math.hypot(85, 130)
+    # drawn pointing along +y, the axis turns it to its places
+    bar = c.add('Stacker arm', 'Stacker', box(px - 12, px + 12, py - 14, py + r + 12, 1082, 1090), 'mill', AL)
+    for dx, dy in ((-7, -7), (7, -7), (-7, 7), (7, 7)):
+        c.screw('M3', 16, (px + dx, py + dy, 1090), (0, 0, -1), [bar, hub], sink=2)
+    a = c.buy('Stacker lift', 'Stacker', box(px - 9, px + 9, py + r - 47, py + r - 32, 1090, 1172), 'A15')
+    clamp = c.add(
+        'Stacker lift clamp', 'Stacker', box(px - 12, px + 12, py + r - 32, py + r - 24, 1090, 1150), 'mill', AL
+    )
+    c.screw('M3', 16, (px, py + r - 28, 1082), (0, 0, 1), [bar, clamp])
+    for z in (1110, 1140):
+        c.screw('M3', 12, (px, py + r - 24, z), (0, -1, 0), [clamp, a])
+    rail = c.buy(
+        'Stacker slide rail',
+        'Stacker lift',
+        box(px - 4.5, px + 4.5, py + r - 24, py + r - 17.5, 1097, 1190),
+        'rail MGN9',
+    )
+    sb = c.buy(
+        'Stacker slide block', 'Stacker', box(px - 12, px - 4.7, py + r - 24, py + r - 14, 1092, 1120.9), 'block MGN9C'
+    )
+    c.hold(sb, clamp, 'two M3 from the side')
+    c.hold(rail, sb, 'slides in the block')
+    foot = c.add(
+        'Stacker foot', 'Stacker lift', box(px - 12, px + 12, py + r - 17.5, py + r + 12, 1182, 1190), 'mill', AL
+    )
+    c.screw('M3', 12, (px, py + r - 24, 1186), (0, 1, 0), [rail, foot])
+    rodm = c.add('Stacker rod', 'Stacker lift', rod('z', px, py + r, 5, 1075, 1182), 'bar', 'C45')
+    c.screw('M4', 16, (px, py + r, 1190), (0, 0, -1), [foot, rodm])
+    c.names['Stacker arm']['cut'] += [
+        rod('z', px, py + r, 6, 1081, 1091),
+        box(px - 5, px + 5, py + r - 25, py + r - 16, 1081, 1091),
+    ]
+    mag = c.buy('Stacker magnet', 'Stacker lift', rod('z', px, py + r, 30, 1062, 1075), 'electromagnet 60 mm')
+    c.screw('M4', 25, (px, py + r, 1062), (0, 0, 1), [mag, rodm], sink=4)
+    c.axis(
+        'Stacker turn',
+        'Stacker',
+        'base',
+        'turn',
+        (0, 0, 1),
+        (px, py, 0),
+        -40,
+        40,
+        -33.18,
+        'M42',
+        360,
+        '+33.2 degrees: over the strip. 0: rotors. -33.2: stators',
+        eff=1.0,
+        speed=240,
+        accel=1200,
+    )
+    c.axis(
+        'Stacker lift',
+        'Stacker lift',
+        'Stacker',
+        'slide',
+        (0, 0, -1),
+        (0, 0, 0),
+        0,
+        58,
+        0,
+        'A15',
+        2.0,
+        'downwards, with a steep screw',
+        speed=60,
+        accel=1000,
+        eff=0.5,
+    )
+    # nests
+    for name, nx, ny, r0 in (('Rotor nest', AT['rotor'], 455.0, 22.0), ('Stator nest', AT['stator'], Y, 40.0)):
+        n = c.add(name, 'base', rod('z', nx, ny, r0, DECK, NEST + 5), 'mill', AL)
+        for a0 in (-0.6, 0.6):
+            c.screw('M5', 25, (nx + r0 * a0, ny, FLOOR), (0, 0, 1), [d, n], sink=5)
+    # light-tight walls. The coil and the feed stand outside, the strip comes in through a slit
+    wall = lambda n, *b, cut=(): c.add(
+        n, 'base', box(*b), 'sheet', 'S275', cut=cut, note='closes the light of the laser in'
+    )
+    w1 = wall('West wall', 4332, 4333.5, 45, 493.5, DECK, 1354)
+    w2 = wall('East wall', 4638, 4639.5, 45, 525, FLOOR, 1354)
+    w3 = wall('Back wall', 4333.5, 4638, 43, 44.5, FLOOR, 1354)
+    w5 = wall('Front wall', 4333.5, 4449, 492, 493.5, DECK, 1354, cut=box(4366, 4434, 491, 494, 1036, 1044))
+    w6 = wall('Feed side wall', 4449, 4450.5, 492, 604, DECK, 1354, cut=rod('x', 520, 1030, 6, 4448, 4452))
+    w7 = wall('Corner wall', 4638, 4700, 525, 526.5, DECK, 1354)
+    w8 = wall('Press side wall', 4700, 4701.5, 525, 604, DECK, 1354)
+    w9 = wall('Door frame', 4450.5, 4700, 602.5, 604, DECK, 1354, cut=box(4452, 4699, 602, 605, 1012, 1166))
+    w4 = c.add(
+        'Roof',
+        'base',
+        [box(4333.5, 4638, 44.5, 525, 1354, 1355.5), box(4450.5, 4700, 525, 604, 1354, 1355.5)],
+        'sheet',
+        'S275',
+        cut=box(4333, 4449, 493.5, 526, 1353, 1356),
+    )
+    for w, by in ((w1, d), (w2, d), (w3, d), (w5, d), (w6, d), (w7, w2), (w8, w7), (w9, w8), (w4, w2)):
+        c.hold(w, by, 'folded edge with M3 every 80 mm')
+    leaf = c.add(
+        'Door leaf',
+        'door',
+        box(4447, 4703, 606, 607.5, 1006, 1170),
+        'sheet',
+        'EN AW-5754',
+        note='slides up in front of the frame',
+    )
+    for x0, x1 in ((4441, 4447), (4703, 4709)):
+        g = c.add('Door guide', 'base', box(x0, x1, 604, 612, 990, 1345), 'print', 'POM-C')
+        c.hold(g, w9, 'M3 every 60 mm')
+    c.hold(leaf, g, 'slides in the guide')
+    dm = c.buy('Door motor', 'base', rod('x', 618, 1340, 9.9, 4640, 4669), 'M20')
+    c.hold(dm, w9, 'clamp with two M3, a cord drum of 10 mm lifts the leaf')
+    c.axis(
+        'Door',
+        'door',
+        'base',
+        'slide',
+        (0, 0, 1),
+        (0, 0, 0),
+        0,
+        160,
+        0,
+        'M20',
+        31.4,
+        'cord on a drum',
+        speed=150,
+        accel=500,
+        eff=0.8,
+    )
+    cam = c.buy('Camera', 'base', box(4600, 4630, 300, 330, 1300, 1340), 'camera', note='sees both nests')
+    c.hold(cam, w2, 'two M3')
+
+
+def press(c):
+    """Hot press that bonds the sheets of a stack."""
+    x = AT['press']
+    d = deck(c, 'Press', x - 95, x + 95)
+    back = 290.0
+    _, car = tower(c, 'Press', x, back, 'M57B', 158, 'bonds with 2.6 kN', lead=2.0, speed=40, accel=300)
+    front = back + 53
+    z = 1355 - 111 - 48  # top of the waiting carriage
+    beam = c.add('Press beam', 'Press head', box(x - 40, x + 40, front, Y + 40, 1188, 1216), 'mill', AL)
+    rib = c.add('Press foot plate', 'Press head', box(x - 48, x + 48, front, front + 12, 1106, 1188), 'mill', AL)
+    for dx in (-30, 30):
+        for zz in (z - 23, z - 69):
+            c.screw('M5', 16, (x + dx * 38 / 30, front + 12, zz), (0, -1, 0), [rib, car], sink=6)
+        c.screw('M5', 40, (x + dx, front + 6, 1216), (0, 0, -1), [beam, rib], sink=6)
+    iso = c.add('Press insulation', 'Press head', box(x - 40, x + 40, Y - 40, Y + 40, 1180, 1188), 'mill', 'GPO-3')
+    hot = c.add(
+        'Upper hot plate',
+        'Press head',
+        box(x - 40, x + 40, Y - 40, Y + 40, 1164, 1180),
+        'mill',
+        'C45',
+        cut=[rod('x', Y + s * 20, 1172, 5, x - 41, x + 41) for s in (-1, 1)],
+    )
+    for dx in (-33, 33):
+        for dy in (-33, 33):
+            c.screw('M4', 45, (x + dx, Y + dy, 1216), (0, 0, -1), [beam, iso, hot], sink=4)
+    # lower side
+    foot = c.add('Press pedestal', 'base', box(x - 40, x + 40, Y - 40, Y + 40, DECK, 976), 'mill', AL)
+    for dx in (-30, 30):
+        for dy in (-30, 30):
+            c.screw('M5', 25, (x + dx, Y + dy, FLOOR), (0, 0, 1), [d, foot], sink=5)
+    iso = c.add('Lower insulation', 'base', box(x - 40, x + 40, Y - 40, Y + 40, 976, 984), 'mill', 'GPO-3')
+    low = c.add(
+        'Lower hot plate',
+        'base',
+        box(x - 40, x + 40, Y - 40, Y + 40, 984, NEST),
+        'mill',
+        'C45',
+        cut=[rod('x', Y + s * 20, 992, 5, x - 41, x + 41) for s in (-1, 1)],
+    )
+    for dx in (-33, 33):
+        for dy in (-33, 33):
+            c.screw('M4', 30, (x + dx, Y + dy, NEST), (0, 0, -1), [low, iso, foot], sink=4.2)
+    for g, zz, h in (('Press head', 1172, hot), ('base', 992, low)):
+        for s in (-1, 1):
+            q = c.buy('Heater', g, rod('x', Y + s * 20, zz, 4.95, x - 30, x + 30), 'heater cartridge')
+            c.hold(q, h, 'pushed into its bore, a clip holds it')
+    lc = c.buy('Press thermocouple', 'base', rod('x', Y, 992, 1.5, x + 40, x + 60), 'thermocouple')
+    c.hold(lc, low, 'clip')
+
+
+CARRIERS = [4898.0, 4938.0, 4978.0, 5018.0]
+RACK_Y = 535.0
+STRIP = (5080.0, 529.0, 985.0)  # low nest where the plugs go into the bores and come out again
+
+
+def coat(c):
+    """Hot stacks are dipped in floating epoxy powder and then cured."""
+    x, o = AT['coat'], AT['oven']
+    holes = [rod('z', a, RACK_Y, 19, FLOOR - 1, 950) for a in CARRIERS]
+    d = deck(c, 'Coat', x - 58, o + 62)
+    c.names[d]['cut'] += holes
+    pot = c.add('Powder pot', 'base', rod('z', x, Y, 55, DECK, 1020, 52), 'mill', AL)
+    c.hold(pot, d, 'three M4 from below')
+    por = c.buy('Porous plate', 'base', rod('z', x, Y, 51.8, 940, 945), 'porous plate')
+    c.hold(por, pot, 'lies on a step, sealed')
+    pow_ = c.buy(
+        'Powder',
+        'powder',
+        rod('z', x, Y, 51.8, 945, 1003),
+        'powder',
+        note='floats while air flows, a stack may enter it',
+    )
+    c.hold(pow_, por, 'lies on it')
+    rim = c.add(
+        'Powder rim', 'base', rod('z', x, Y, 57.9, 1002, 1018, 55.1), 'print', 'PETG', note='sucks the dust away'
+    )
+    c.hold(rim, pot, 'clamped')
+    oven = c.add('Oven wall', 'base', rod('z', o, Y, 60, DECK, 1020, 58.5), 'sheet', 'S275')
+    c.hold(oven, d, 'three M4 from below')
+    wool = c.buy('Oven wool', 'base', rod('z', o, Y, 58.3, DECK, 1020, 45), 'ceramic fibre insulation')
+    c.hold(wool, oven, 'pressed in')
+    liner = c.add('Oven liner', 'base', rod('z', o, Y, 44.8, 935, 1020, 43.6), 'sheet', 'S275')
+    c.hold(liner, wool, 'stands in the wool')
+    for a in (0, 90, 180, 270):
+        q = c.buy(
+            'Heater',
+            'base',
+            rod(
+                'z',
+                o + 41 * math.cos(math.radians(a)) * 0.92,
+                Y + 41 * math.sin(math.radians(a)) * 0.92,
+                4.95,
+                936,
+                996,
+            ),
+            'heater cartridge',
+        )
+        c.hold(q, liner, 'clip')
+    q = c.buy('Oven thermocouple', 'base', rod('z', o + 38.3, Y + 15.9, 1.5, 940, 1000), 'thermocouple')
+    c.hold(q, liner, 'clip')
+    # carriers: plugs that keep the bore free of powder, with a handle that stays above the pot
+    rack = c.add('Carrier rack', 'base', box(x - 55, 5040, 512, 558, DECK, 939), 'mill', 'POM-C', cut=holes)
+    for dx in (4918.0, 4998.0):
+        for y in (517, 553):
+            c.screw('M4', 20, (dx, y, FLOOR), (0, 0, 1), [d, rack], sink=4)
+    nest = c.add(
+        'Strip nest',
+        'base',
+        box(STRIP[0] - 32, STRIP[0] + 32, STRIP[1] - 31, STRIP[1] + 31, DECK, STRIP[2]),
+        'mill',
+        'C45',
+        note='magnets hold a stack while its plug goes in or out',
+    )
+    c.names[nest]['cut'].append(rod('z', STRIP[0], STRIP[1], 19, DECK + 10, STRIP[2] + 1))
+    for sx in (-26, 26):
+        c.screw('M4', 16, (STRIP[0] + sx, STRIP[1], FLOOR), (0, 0, 1), [d, nest], sink=4)
+    for i, a in enumerate(CARRIERS, 1):
+        k = c.add(
+            'Carrier',
+            f'carrier {i}',
+            [
+                rod('z', a, RACK_Y, 8, 917, 991),
+                rod('z', a, RACK_Y, 14, 991, 1017),
+                rod('y', a, 989, 2, RACK_Y - 46, RACK_Y + 46),
+            ],
+            'bar',
+            'PTFE',
+            note='one for each bore',
+        )
+        c.hold(k, rack, 'hangs in its hole on a pin')
+
+
+def grind(c):
+    """Grinds the bore of the stators and the outside of the rotors."""
+    x = AT['grind']
+    d = deck(c, 'Grind', x - 95, x + 95)
+    _, car = tower(c, 'Grind', x, 240, 'M42B', 190, 'moves the wheel along the bore')
+    turntable(c, 'Grind', x, 'turns the work piece while it is ground')
+    tool, front = sideways(c, 'Grind', x, 293, 1180, 0, 40, car, note='feeds the wheel')
+    arm = c.add('Spindle back', 'Grind tool', box(x - 24, x + 24, front, front + 10, 1134, 1300), 'mill', AL)
+    for dx in (-17, 17):
+        for dz in (-34, 34):
+            c.screw('M4', 16, (x + dx, front + 10, 1180 + dz), (0, -1, 0), [arm, tool], sink=4)
+    top = c.add(
+        'Spindle plate',
+        'Grind tool',
+        box(x - 24, x + 24, front + 10, Y + 22, 1288, 1300),
+        'mill',
+        AL,
+        cut=[rod('z', x, Y, 9, 1287, 1301), rod('z', x, 378, 6, 1287, 1301)],
+    )
+    for dx in (-15, 15):
+        c.screw('M4', 25, (x + dx, front, 1294), (0, 1, 0), [arm, top], sink=2)
+    hou = c.add('Spindle housing', 'Grind tool', rod('z', x, Y, 17, 1244, 1288, 11), 'mill', AL)
+    for dx in (-14, 14):
+        c.screw('M3', 20, (x + dx, Y, 1300), (0, 0, -1), [top, hou], sink=3)
+    for z in (1246, 1278):
+        b = c.buy('Spindle bearing', 'Grind tool', rod('z', x, Y, 10.95, z, z + 7, 4.05), 'bearing 608')
+        c.hold(b, hou, 'pressed in')
+    q = c.add('Quill', 'Grind wheel', [rod('z', x, Y, 4, 1190, 1312)], 'bar', 'C45')
+    c.hold(q, b, 'shoulder and nut')
+    w = c.buy('Grinding wheel', 'Grind wheel', rod('z', x, Y, 8, 1177, 1190), 'grinding wheels CBN')
+    c.hold(w, q, 'soldered')
+    m = c.buy(
+        'Spindle motor', 'Grind tool', [rod('z', x, 378, 18, 1261, 1288), rod('z', x, 378, 2.5, 1288, 1312)], 'M36'
+    )
+    for dx in (-12, 12):
+        c.screw('M3', 14, (x + dx, 378, 1300), (0, 0, -1), [top, m], sink=2)
+    b = c.buy('Spindle belt', 'Grind tool', [box(x - 17, x + 17, 361, 395, 1303, 1310), box(x - 7, x + 7, 395, Y + 7, 1303, 1310)], 'belt drive set GT2',
+              cut=[rod('z', x, Y, 4.05, 1302, 1311), rod('z', x, 378, 2.55, 1302, 1311)])  # fmt: skip
+    c.hold(b, m, 'pulley clamped on the shaft')
+    c.axis(
+        'Grind spindle',
+        'Grind wheel',
+        'Grind tool',
+        'turn',
+        (0, 0, 1),
+        (x, Y, 0),
+        -1e9,
+        1e9,
+        0,
+        'M36',
+        1080,
+        'belt 3 to 1 up',
+        speed=144000,
+        accel=1e5,
+    )
+    hood = c.add(
+        'Grind hood',
+        'base',
+        box(x + 52, x + 60, Y - 40, Y + 40, 1000, 1060),
+        'print',
+        'PETG',
+        note='sucks the dust away',
+    )
+    leg = c.add('Grind hood leg', 'base', box(x + 52, x + 60, Y - 20, Y + 20, DECK, 1000), 'mill', AL)
+    c.screw('M4', 25, (x + 56, Y, FLOOR), (0, 0, 1), [d, leg], sink=4)
+    c.hold(hood, leg, 'two M3 from above')
+
+
+def wind(c):
+    """Lays the wire round the teeth with a hollow needle."""
+    x = AT['wind']
+    d = deck(c, 'Wind', x - 95, x + 95)
+    _, car = tower(c, 'Wind', x, 240, 'M42B', 190, 'lifts the needle through the slots')
+    turntable(c, 'Wind', x, 'turns the stator from slot to slot')
+    tool, front = sideways(c, 'Wind', x, 293, 1180, 0, 40, car, note='moves the needle from the bore into the slot')
+    arm = c.add('Needle back', 'Wind tool', box(x - 24, x + 24, front, front + 10, 1134, 1270), 'mill', AL)
+    for dx in (-17, 17):
+        for dz in (-34, 34):
+            c.screw('M4', 16, (x + dx, front + 10, 1180 + dz), (0, -1, 0), [arm, tool], sink=4)
+    top = c.add(
+        'Needle arm',
+        'Wind tool',
+        box(x - 12, x + 12, front + 10, Y + 12, 1252, 1264),
+        'mill',
+        AL,
+        cut=[rod('z', x + 4, Y, 1.5, 1251, 1265)],
+    )
+    for dx in (-6, 6):
+        c.screw('M4', 25, (x + dx, front, 1258), (0, 1, 0), [arm, top], sink=2)
+    bar = c.add('Needle bar', 'Wind tool', box(x - 8, x - 3, Y - 6, Y + 6, 1180, 1252), 'mill', 'C45')
+    c.screw('M3', 20, (x - 5.5, Y, 1264), (0, 0, -1), [top, bar], sink=2)
+    n = c.buy(
+        'Needle',
+        'Wind tool',
+        [rod('x', Y, 1182, 0.65, x - 3, x + 8, 0.42), box(x - 3, x + 7, Y - 0.65, Y + 0.65, 1182.6, 1186)],
+        'needle set',
+        note='drawn for the M42. Each motor has its own needle',
+    )
+    c.hold(n, bar, 'soldered, wire runs through the bar')
+    rise = c.add(
+        'Wind riser',
+        'Wind table',
+        rod('z', x, Y, 44, NEST, WIND, 26),
+        'mill',
+        AL,
+        note='holds the stator by its outer edge, so that the needle can pass below it',
+    )
+    c.hold(rise, 'Wind disc', 'magnets and two pins')
+    # wire: spool in the column, brake and guide pulleys
+    for i, z in enumerate((975, 1062)):
+        s = c.buy('Wire spool', 'base', rod('z', x, 172, 40, z, z + 80, 8.2), 'wire spool')
+        c.hold(s, 'Spool pin', 'stands on a felt disc')
+    pin = c.add('Spool pin', 'base', rod('z', x, 172, 8, DECK, 1150), 'bar', 'C45')
+    c.hold(pin, d, 'one M5 from below')
+    for z in (972, 1059):
+        f = c.add('Spool felt', 'base', rod('z', x, 172, 20, z, z + 3, 8.05), 'print', 'PETG')
+        c.hold(f, pin, 'clamp ring under it')
+    br = c.buy('Wire brake', 'base', box(x - 86, x - 54, 130, 200, 1200, 1250), 'wire brake')
+    c.screw('M4', 20, (x - 42, 160, 1225), (-1, 0, 0), ['Wind cheek', br])
+    g = c.buy('Wire guide', 'Wind tool', rod('x', 395, 1280, 8, x - 14, x - 8), 'wire guide pulley')
+    stem = c.add('Wire guide post', 'Wind tool', box(x - 8, x - 2, 389, 401, 1264, 1286), 'mill', AL)
+    c.screw('M3', 20, (x - 5, 395, 1252), (0, 0, 1), [top, stem])
+    c.hold(g, stem, 'turns on a pin')
+    # cutter for the end of the wire
+    post = c.add('Cutter post', 'base', box(x + 58, x + 76, Y - 9, Y + 9, DECK, 1010), 'bar', AL)
+    c.screw('M5', 25, (x + 67, Y, FLOOR), (0, 0, 1), [d, post], sink=5)
+    a = c.buy('Cutter drive', 'base', box(x + 58, x + 73, 445 - 6, 445 + 76, 1010, 1028), 'A15')
+    c.hold(a, post, 'clamp with two M3')
+    kn = c.add(
+        'Wire cutter',
+        'base',
+        box(x + 58, x + 73, Y - 8, Y + 8, 1010, 1030),
+        'mill',
+        'C45',
+        note='holds and cuts the wire',
+    )
+    c.screw('M3', 25, (x + 62, Y, 1030), (0, 0, -1), [kn, post], sink=2)
+
+
+def join(c):
+    """Puts rotors and motors together: press pin, screwdriver and glue on one head."""
+    x = AT['join']
+    d = deck(c, 'Join', x - 100, x + 100)
+    _, car = tower(c, 'Join', x, 240, 'M42B', 190, 'presses with 0.5 kN', lead=2.0, speed=50, accel=300)
+    turntable(c, 'Join', x, 'turns the motor from screw to screw and sets the half tooth between the rotor halves')
+    tool, front = sideways(
+        c, 'Join', x, 293, 1180, -20, 64, car, carriage=40.0, note='brings pin, driver or glue over the middle'
+    )
+    xm = x - 20
+    arm = c.add('Joiner back', 'Join tool', box(xm - 20, xm + 20, front, front + 10, 1134, 1262), 'mill', AL)
+    for dx in (-14, 14):
+        for dz in (-34, 34):
+            c.screw('M4', 16, (xm + dx, front + 10, 1180 + dz), (0, -1, 0), [arm, tool], sink=4)
+    # tools in the drawn place, where the driver works 24 mm beside the middle: pin at -24, driver at +21, glue at -64
+    a, b, g = x - 24, x + 21, x - 64
+    top = c.add(
+        'Joiner plate',
+        'Join tool',
+        box(g - 11, b + 23, front + 10, Y + 23, 1250, 1262),
+        'mill',
+        AL,
+        cut=[rod('z', b, Y, 6, 1249, 1263), rod('z', g, Y, 8.1, 1249, 1263)],
+    )
+    for dx in (-12, 12):
+        c.screw('M4', 25, (xm + dx, front, 1256), (0, 1, 0), [arm, top], sink=2)
+    pin = c.add('Press pin', 'Join tool', rod('z', a, Y, 8, 1205, 1250), 'bar', 'C45')
+    c.screw('M5', 25, (a, Y, 1262), (0, 0, -1), [top, pin], sink=5)
+    gear = c.buy('Driver gearbox', 'Join tool', rod('z', b, Y, 20.5, 1262, 1300), 'planetary gearbox 10:1')
+    for dx in (-13, 13):
+        c.screw('M3', 16, (b + dx, Y, 1250), (0, 0, 1), [top, gear])
+    m = c.buy('Driver motor', 'Join tool', box(b - 21.15, b + 21.15, Y - 21.15, Y + 21.15, 1300, 1351.2), 'M42')
+    c.hold(m, gear, 'four M3 of the gearbox')
+    bit = c.buy('Driver bit', 'Driver bit', rod('z', b, Y, 4, 1205, 1262), 'bit')
+    c.hold(bit, gear, 'magnetic holder on the shaft')
+    c.axis(
+        'Join driver',
+        'Driver bit',
+        'Join tool',
+        'turn',
+        (0, 0, 1),
+        (b, Y, 0),
+        -1e9,
+        1e9,
+        0,
+        'M42',
+        36,
+        'screws up to M4 with 2 Nm',
+        gear=10,
+        eff=0.85,
+        speed=360,
+        accel=5000,
+    )
+    s = c.buy('Glue syringe', 'Join tool', rod('z', g, Y, 8, 1210, 1300), 'syringe 10 ml')
+    c.hold(s, top, 'clamped in its bore')
+
+
+def test(c):
+    """Turns every motor against a load, sets its encoder and measures it."""
+    x = AT['test']
+    d = deck(c, 'Test', x - 60, x + 60)
+    m = c.buy(
+        'Load motor',
+        'base',
+        [box(x - 28.2, x + 28.2, Y - 28.2, Y + 28.2, 929, 1004), rod('z', x, Y, 4, 1004, 1018)],
+        'M57',
+    )
+    pl = c.add(
+        'Load plate',
+        'base',
+        box(x - 45, x + 45, Y - 45, Y + 45, 1004, 1012),
+        'mill',
+        AL,
+        cut=rod('z', x, Y, 19.2, 1003, 1013),
+    )
+    for sx in (-1, 1):
+        x0, x1 = sorted((x + sx * 45, x + sx * 33))
+        w = c.add('Test wall', 'base', box(x0, x1, Y - 45, Y + 45, DECK, 1004), 'mill', AL)
+        w2 = c.add('Test upper wall', 'base', box(x0, x1, Y - 45, Y + 45, 1012, 1042), 'mill', AL)
+        for y in (Y - 36, Y + 36):
+            c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, w], sink=5)
+            c.screw('M4', 16, ((x0 + x1) / 2, Y + (y - Y) / 3, 1012), (0, 0, -1), [pl, w], sink=4)
+            c.screw('M4', 16, ((x0 + x1) / 2, Y + (y - Y) * 0.8, 1004), (0, 0, 1), [pl, w2])
+    for sx in (-23.57, 23.57):
+        for sy in (-23.57, 23.57):
+            c.screw('M5', 16, (x + sx, Y + sy, 1012), (0, 0, -1), [pl, m])
+    k = c.buy('Load coupling', 'load', rod('z', x, Y, 10, 1019, 1044), 'load coupling set')
+    c.hold(k, m, 'clamped on the shaft')
+    c.axis(
+        'Test load',
+        'load',
+        'base',
+        'turn',
+        (0, 0, 1),
+        (x, Y, 0),
+        -1e9,
+        1e9,
+        0,
+        'M57',
+        360,
+        'brakes or drives the motor under test',
+        eff=1.0,
+        speed=14400,
+        accel=20000,
+    )
+    top = c.add(
+        'Test nest',
+        'base',
+        box(x - 45, x + 45, Y - 45, Y + 45, 1042, 1050),
+        'mill',
+        AL,
+        cut=rod('z', x, Y, 19.5, 1041, 1051),
+        note='exchange plates for 36 mm and less',
+    )
+    for sx in (-39, 39):
+        for sy in (-20, 20):
+            c.screw(
+                'M4', 16, (x + sx, Y + sy, 1050), (0, 0, -1), [top, f'Test upper wall{"" if sx < 0 else " 2"}'], sink=4
+            )
+    lc = c.buy(
+        'Load cell',
+        'base',
+        box(x - 6, x + 6, Y - 90, Y - 46, 1014, 1026),
+        'load cell 5 kg',
+        note='measures the torque at the nest',
+    )
+    c.hold(lc, w2, 'two M3')
+    post = c.add('Contact post', 'base', box(x - 12, x + 12, 270, 300, DECK, 1078), 'mill', AL)
+    c.screw('M5', 25, (x - 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
+    c.screw('M5', 25, (x + 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
+    a = c.buy('Contact drive', 'base', box(x - 7.5, x + 7.5, 270, 352, 1078, 1096), 'A15')
+    c.hold(a, post, 'clamp with two M3')
+    s = c.buy('Spring contacts', 'contacts', box(x - 8, x + 8, 354, 366, 1078, 1096), 'spring contacts')
+    c.hold(s, a, 'on the rod of the drive')
+    c.axis(
+        'Test contacts',
+        'contacts',
+        'base',
+        'slide',
+        (0, 1, 0),
+        (0, 0, 0),
+        0,
+        46,
+        0,
+        'A15',
+        0.5,
+        'presses on the plug of the motor',
+        speed=8,
+        accel=100,
+        eff=0.25,
+    )
+
+
+def runner(c):
+    """Carries every part from station to station: beam, column, arm, gripper."""
+    x = 4720.0  # drawn here
+    ends = (4600.0, 5860.0)
+    beam = c.add('Runner beam', 'base', box(*ends, 790, 850, FLOOR, 945), 'bar', AL)
+    c.hold(beam, 'shelf', 'M6 every 200 mm into the shelf panels')
+    for y in (802, 838):
+        r = c.buy('Runner rail', 'base', box(*ends, y - 6, y + 6, 945, 953), 'rail MGN12', kg=0.8)
+        for k in range(11):
+            c.screw('M3', 12, (ends[0] + 30 + k * 120, y, 953), (0, 0, -1), [r, beam], sink=4.5)
+    plate = c.add('Runner plate', 'runner', box(x - 62, x + 62, 772, 855, 958, 968), 'mill', AL)
+    for y in (802, 838):
+        for dx in (-61.5, 16.1):
+            b = c.buy(
+                'Runner block',
+                'runner',
+                box(x + dx, x + dx + 45.4, y - 13.5, y + 13.5, 948, 958),
+                'block MGN12H',
+                cut=box(x + dx - 1, x + dx + 47, y - 6.3, y + 6.3, 947, 953.4),
+            )
+            c.hold(b, 'Runner rail' if y < 820 else 'Runner rail 2', 'runs on it')
+            for k in (-10, 10):
+                c.screw(
+                    'M3', 10, (x + dx + 22.7 + k, y + (10 if y < 820 else -10), 968), (0, 0, -1), [plate, b], sink=3.4
+                )
+    c.axis(
+        'Runner X',
+        'runner',
+        'base',
+        'slide',
+        (1, 0, 0),
+        (0, 0, 0),
+        -50,
+        1010,
+        round(5090 + 373.5 - x, 1),
+        'M42',
+        60,
+        'belt GT3, pulley with 20 teeth',
+        eff=0.92,
+        speed=800,
+        accel=1500,
+    )
+    belt = c.buy(
+        'Runner belt',
+        'base',
+        [box(ends[0] + 12, ends[1] - 12, 817, 820, 948, 957)],
+        'belt GT3 9 mm',
+        cut=box(x - 63, x + 63, 816, 821, 947, 957.5),
+    )
+    c.hold(belt, 'Runner motor', 'on its pulley, clamped under the plate')
+    em = c.add('Runner motor plate', 'base', box(ends[1], ends[1] + 10, 780, 850, FLOOR, 1000), 'mill', AL)
+    for y in (797, 843):
+        c.screw('M5', 25, (ends[1] + 10, y, 930), (-1, 0, 0), [em, beam], sink=5)
+    mm = c.buy('Runner motor', 'base', [box(ends[1] + 10, ends[1] + 52.3, 795, 837.3, 948, 999.2)], 'M42')
+    c.hold(mm, em, 'four M3 on an angle')
+    idl = c.buy('Runner idler', 'base', rod('z', ends[0] - 10, 816, 8, 946, 958), 'pulley')
+    ip = c.add('Runner idler plate', 'base', box(ends[0] - 20, ends[0], 800, 832, FLOOR, 945.8), 'mill', AL)
+    c.screw('M5', 40, (ends[0] - 20, 816, 930), (1, 0, 0), [ip, beam], sink=5)
+    c.hold(idl, ip, 'turns on an M5')
+    # column
+    p = Place((x, 855, TOP), '-z', '+x', '-y')
+    base, car = c.stage('Runner Z', 'runner', 'runner lift', p, 'M42B', 150, brake=True, note='lifts the arm')
+    for dx in (-45, 0, 45):
+        c.screw('M4', 25, (x + dx, 849, 958), (0, 0, 1), [plate, base], sink=4)
+    for s in (-1, 1):
+        x0, x1 = sorted((x + s * 54.6, x + s * 62))
+        g = c.add('Runner gusset', 'runner', box(x0, x1, 780, 855, 968, 1060), 'mill', AL)
+        for y in (788, 838):
+            c.screw('M3', 20, ((x0 + x1) / 2, y, 958), (0, 0, 1), [plate, g], sink=3)
+        c.hold(g, base, 'three M4 from the side into the column')
+    # shoulder
+    a0 = 1211.0  # lower side of the arm at the top
+    f = 802.0
+    bk = c.add('Shoulder back', 'runner lift', box(x - 46, x + 46, f - 10, f, 1136, 1263), 'mill', AL)
+    top = 1355 - 81.2 - 48
+    for dx in (-38, 38):
+        for z in (top - 23, top - 69):
+            c.screw('M5', 12, (x + dx, f - 10, z), (0, 1, 0), [bk, car], sink=5)
+    sh = c.add(
+        'Shoulder plate',
+        'runner lift',
+        box(x - 30, x + 30, PIVOT - 26, f - 10, 1253, 1263),
+        'mill',
+        AL,
+        cut=rod('z', x, PIVOT, 12, 1252, 1264),
+    )
+    for dx in (-22, 22):
+        c.screw('M4', 25, (x + dx, f, 1258), (0, -1, 0), [bk, sh], sink=4)
+    ring = c.buy(
+        'Shoulder bearing', 'runner lift', rod('z', x, PIVOT, 20.5, 1241, 1253, 10), 'crossed roller ring RU42'
+    )
+    c.hold(ring, sh, 'clamp ring with four M3')
+    gb = c.buy('Shoulder gearbox', 'runner lift', rod('z', x, PIVOT, 21, 1263, 1301), 'planetary gearbox 10:1')
+    for dy in (-14, 14):
+        c.screw('M3', 14, (x, PIVOT + dy * 1.0, 1253), (0, 0, 1), [sh, gb])
+    m = c.buy(
+        'Shoulder motor', 'runner lift', box(x - 21.15, x + 21.15, PIVOT - 21.15, PIVOT + 21.15, 1301, 1352.2), 'M42'
+    )
+    c.hold(m, gb, 'four M3 of the gearbox')
+    # arm, drawn along +x
+    tip = x + ARM
+    arm = c.add(
+        'Arm',
+        'arm',
+        box(x - 14, tip - 24, PIVOT - 15, PIVOT + 15, a0, a0 + 30),
+        'bar',
+        AL,
+        cut=[box(x + 24, tip - 44, PIVOT - 11, PIVOT + 11, a0 + 4, a0 + 31)],
+    )
+    c.hold(arm, ring, 'shaft of the gearbox clamped in the hub')
+    end = c.add(
+        'Arm end',
+        'arm',
+        box(tip - 48, tip + 23, PIVOT - 22, PIVOT + 22, a0 - 8, a0),
+        'mill',
+        AL,
+        cut=rod('z', tip, PIVOT, 11.1, a0 - 9, a0 + 1),
+    )
+    for dy in (-9, 9):
+        c.screw('M4', 16, (tip - 38, PIVOT + dy, a0 - 8), (0, 0, 1), [end, arm], sink=2)
+        c.screw('M4', 16, (tip - 30, PIVOT + dy, a0 - 8), (0, 0, 1), [end, arm], sink=2)
+    w = c.buy(
+        'Wrist motor',
+        'arm',
+        [
+            box(tip - 21.15, tip + 21.15, PIVOT - 21.15, PIVOT + 21.15, a0, a0 + 24),
+            rod('z', tip, PIVOT, 2.5, a0 - 18, a0),
+        ],
+        'M42P',
+    )
+    for sx in (-15.5, 15.5):
+        for sy in (-15.5, 15.5):
+            c.screw('M3', 10, (tip + sx, PIVOT + sy, a0 - 8), (0, 0, 1), [end, w], sink=3)
+    c.axis(
+        'Runner arm',
+        'arm',
+        'runner lift',
+        'turn',
+        (0, 0, 1),
+        (x, PIVOT, 0),
+        -180,
+        0,
+        -169.4,
+        'M42',
+        36,
+        'drawn along the aisle, turns over the stations',
+        gear=10,
+        eff=0.85,
+        speed=120,
+        accel=240,
+    )
+    # hand
+    h = a0 - 10
+    palm = c.add(
+        'Palm',
+        'hand',
+        box(tip - 52, tip + 52, PIVOT - 12, PIVOT + 28, h - 8, h),
+        'mill',
+        AL,
+        cut=rod('z', tip, PIVOT, 2.55, h - 9, h + 1),
+    )
+    c.hold(palm, w, 'clamped on the shaft')
+    c.axis(
+        'Runner wrist',
+        'hand',
+        'arm',
+        'turn',
+        (0, 0, 1),
+        (tip, PIVOT, 0),
+        -400,
+        400,
+        -10.6,
+        'M42P',
+        360,
+        'keeps the hand square to the stations',
+        eff=1.0,
+        speed=360,
+        accel=1500,
+    )
+    rail = c.buy('Hand rail', 'hand', box(tip - 52, tip + 52, PIVOT - 4.5, PIVOT + 4.5, h - 14.5, h - 8), 'rail MGN9')
+    for dx in (-45, -20, 20, 45):
+        c.screw('M3', 10, (tip + dx, PIVOT, h - 14.5), (0, 0, 1), [rail, palm], sink=3.5)
+    act = c.buy('Hand drive', 'hand', box(tip - 41, tip + 41, PIVOT + 12, PIVOT + 27, h - 26, h - 8), 'A15')
+    c.screw('M3', 14, (tip - 30, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
+    c.screw('M3', 14, (tip + 30, PIVOT + 19, h), (0, 0, -1), [palm, act], sink=2)
+    for i, s in enumerate((-1, 1), 1):
+        inner = 24.0  # half of the opening as drawn
+        fx = sorted((tip + s * inner, tip + s * (inner + 8)))
+        bx = sorted((tip + s * (inner - 2), tip + s * (inner + 26.9)))
+        bl = c.buy(
+            'Hand block',
+            f'finger {i}',
+            box(*bx, PIVOT - 10, PIVOT + 10, h - 18, h - 9.5),
+            'block MGN9C',
+            cut=box(bx[0] - 1, bx[1] + 1, PIVOT - 4.7, PIVOT + 4.7, h - 14.7, h - 7),
+        )
+        foot = c.add('Finger foot', f'finger {i}', box(*bx, PIVOT - 10, PIVOT + 10, h - 24, h - 18), 'mill', AL)
+        for dx in (0.3, 0.75):
+            c.screw('M3', 8, (bx[0] + (bx[1] - bx[0]) * dx, PIVOT + 7.3, h - 24), (0, 0, 1), [foot, bl], sink=2)
+        c.hold(bl, rail, 'runs on it')
+        fin = c.add('Finger', f'finger {i}', box(*fx, PIVOT - 10, PIVOT + 10, h - 85, h - 24), 'mill', AL)
+        c.hold(fin, foot, 'two M3 from above before the block is fitted')
+        c.axis(
+            f'Runner finger {i}',
+            f'finger {i}',
+            'hand',
+            'slide',
+            (s, 0, 0),
+            (0, 0, 0),
+            -22,
+            12,
+            0,
+            'A15',
+            0.5,
+            'both fingers on one drive with a pinion',
+            speed=16,
+            accel=200,
+            eff=0.25,
+        )
+
+
+def port(c):
+    """Rack that a person fills from the walkway and empties again."""
+    t = c.add(
+        'Port tray',
+        'base',
+        box(4470, 4576, 650, 846, FLOOR, 940),
+        'print',
+        'PETG',
+        kg=0.55,
+        note='kits for eight motors: caps, shafts, magnets, bearings, boards, screws',
+    )
+    c.hold(t, 'shelf', 'two pins')
+
+
+def floor(c):
+    """What makes noise, heat and dust stands on the floor below the shelf."""
+    g = 'floor'
+    p = c.add('Floor plate', 'base', box(4806, 5894, 90, 700, 20, 28), 'mill', AL)
+    c.hold(p, 'floor', 'on six rubber feet')
+    s = c.buy('Laser source', 'base', box(4830, 5312, 120, 540, 29, 209), 'fibre laser 300 W')
+    cab = c.buy('Cell cabinet', 'base', box(4830, 5430, 120, 330, 230, 630), 'cabinet 600x400x210')
+    legs = c.add(
+        'Cabinet frame', 'base', [box(4808, 4828, 110, 340, 28, 640), box(5432, 5452, 110, 340, 28, 640)], 'mill', AL
+    )
+    c.hold(cab, legs, 'eight M6 from the sides')
+    c.hold(s, p, 'four M5 from below')
+    c.hold(legs, p, 'eight M6')
+    f = c.buy('Filter box', 'base', box(5480, 5780, 120, 420, 28, 528), 'filter box')
+    c.hold(f, p, 'four M6')
+    fan = c.buy('Filter fan', 'base', box(5580, 5680, 220, 320, 530, 570), 'M36', note='M36F, printed wheel')
+    c.hold(fan, f, 'four M4')
+    h = c.buy('Air pump head', 'base', box(5480, 5640, 450, 570, 60, 220), 'air pump head')
+    m = c.buy('Air pump motor', 'base', box(5642, 5719, 480, 540, 110, 170), 'M60')
+    sk = c.add('Air pump cradle', 'base', box(5478, 5730, 446, 574, 30, 58), 'mill', AL)
+    c.hold(sk, p, 'on four rubber feet')
+    c.hold(h, sk, 'four M5')
+    c.hold(m, h, 'flange with four M4')
+    t = c.buy('Air tank', 'base', rod('x', 640, 110, 50, 5480, 5880), 'air tank 5 l')
+    c.hold(t, p, 'two straps')
+    v = c.buy('Air dryer and valves', 'base', box(5740, 5860, 450, 560, 60, 260), 'air dryer and valve set')
+    c.hold(v, p, 'on a small stand')
+    duct = c.add(
+        'Riser',
+        'base',
+        box(4810, 4910, 870, 884, 560, 912),
+        'print',
+        'PETG',
+        kg=0.4,
+        note='hoses, fibre and cables go up in front of the shelf edge',
+    )
+    c.hold(duct, 'shelf', 'clipped on the edge')
+
+
+def build():
+    c = Cell()
+    for part in (cut, press, coat, grind, wind, join, test, runner, port, floor):
+        part(c)
+    return c
+
+
+if __name__ == '__main__':
+    cell = build()
+    rows = cell.save()
+    print(
+        f'{len(rows)} parts, {len(cell.screws)} screws, {len(cell.axes)} axes, {sum(float(r["kg"]) for r in rows):.0f} kg, US${sum(float(r["usd"] or 0) for r in rows):,.0f} bought or own motors'
+    )

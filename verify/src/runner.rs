@@ -14,7 +14,8 @@ use crate::{faults, geometry, models};
 
 const TIERS: [&str; 3] = ["quick", "standard", "full"];
 const ALONE: [&str; 2] = ["realtime", "realpath"]; // must have the computer for themselves
-const LONG: [&str; 7] = ["bench", "drivers", "vision", "feeds", "oneproduct", "together", "broken"]; // begin first
+const LONG: [&str; 9] =
+    ["made", "madeproduct", "bench", "drivers", "vision", "feeds", "oneproduct", "together", "broken"]; // begin first
 
 #[derive(Default)]
 pub struct Options {

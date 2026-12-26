@@ -480,7 +480,7 @@ First fill of materials for products,fill,Frame that holds the stencil on N16,"f
 First fill of materials for products,fill,"Trial board for the paste printer, 5 pieces","160 x 120 mm, Stencils/P03-trial",1.0,,25.9319,13,26,52,guess,,
 "Motors, control and wiring",central,"Shim foil, stainless 1.4310, 100 x 100 mm: 0.01, 0.02, 0.03, 0.05, 0.1 mm","one sheet of each, for the 37 rail pairs of the assembly lists",5.0,,2.7812,9,14,21,similar,https://www.ebay.de/itm/375075417473,"seller lists 0.01 to 1 mm, check the thickness when ordering"
 Material and fasteners,material,frame: sheet 2,"108 pieces, sheet, bought cut to size, 1.62 USD per kg",35.6,m2,25.45,589,906,1359,similar,,lightframe.py
-Material and fasteners,material,frame: flat 20x5,"331 pieces, 48 bars of 6 m",288.0,m,1.43,268,412,618,similar,,lightframe.py
+Material and fasteners,material,frame: flat 20x5,"332 pieces, 48 bars of 6 m",288.0,m,1.43,268,412,618,similar,,lightframe.py
 Material and fasteners,material,frame: flat 40x20,"216 pieces, 15 bars of 6 m",90.0,m,9.4,550,846,1269,similar,,lightframe.py
 Material and fasteners,material,frame: sheet 5,"66 pieces, sheet, bought cut to size, 1.62 USD per kg",12.49,m2,63.61,516,794,1191,similar,,lightframe.py
 Material and fasteners,material,frame: RHS 75x50x3,"132 pieces, 8 bars of 8 m",64.0,m,10.11,421,647,970,similar,,lightframe.py

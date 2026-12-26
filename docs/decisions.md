@@ -4,6 +4,9 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-26 | The Assembler gets a cell that makes all of its motors. It stands on the free shelf in the north-east, so no second machine is needed | It fits: 1.6 m of shelf and the floor below. In the simulation one set of 295 motors takes 11 days | Trial P15. Until it passes, motors are bought (finding F106) |
+| 2026-12-26 | Motor cores are thin sheets, cut by laser and bonded. They are not printed in metal | Printed steel lets eddy currents flow. In a 0.25 kg core at 1,000 rpm that costs 43 W with slits and 286 W without, against 8 W for sheet | A printer lays insulated layers below 0.4 mm |
+| 2026-12-26 | A laser and not a punch | A punch needs a new die for each of eight motors and about 60 kN. The laser cuts any shape and lets us change a motor in a table | Trial P12 |
 | 2026-12-25 | Checks, models and simulated physics are written in Rust. The control program and its tests stay in Python, and so do checks that need FreeCAD | One program, fast enough to try thousands of cases. A copy of the control program in another language would test the copy. The old design checks move over one group at a time | All design checks are ported |
 | 2026-12-25 | The real control program drives the simulated factory, and the physics share no code with the design | Two halves by the same author agreed too easily before (finding F34) | A second person writes one of them |
 | 2026-12-25 | Oven with 750 W, cut-out at 300 °C, solder window of the data sheet of Indium5.1ATR | 600 W and 280 °C were too little for most ovens that are possible (finding F97) | Trial P02, or another paste is bought |

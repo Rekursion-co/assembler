@@ -1,0 +1,9 @@
+motor,outside,inside,blade,bar_thick,bar_wide,bar_long,why
+M42,1.3,0.85,4,5,12,72,wire 0.53 in a lane of 1.6 mm
+M42P,1.0,0.6,3,5,12,72,wire 0.35 in a lane of 1.6 mm
+M57,1.5,0.85,4,5,12,72,wire 0.53 in a lane of 2.0 mm
+M60,1.5,1.0,4,5,12,72,"wire 0.67 in a lane of 1.8 mm. A plain tube of this length would bend 0.4 mm, so it sits in a blade"
+M36,1.2,0.8,4,5,8,72,wire 0.50 in a lane of 1.4 mm
+M20,0.5,0.32,0,2.8,4.4,32,wire 0.17 in a lane of 0.8 mm
+M15,0.5,0.32,0,2.8,4.4,42,wire 0.20 in a lane of 0.8 mm
+M15L,0.55,0.38,2,2.8,4.4,62,wire 0.25 in a lane of 0.8 mm

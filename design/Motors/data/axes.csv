@@ -1,0 +1,28 @@
+axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
+Coil,coil,base,turn,1 0 0,0 690 1190,-360,360,0,none,360,40,100,1.0,no,0.9,"pulled by the strip, a felt brake keeps it tight",17.75
+Cut feed,rolls,base,turn,1 0 0,0 520 1030,-1000000.0,1000000.0,0,M42,360,1200,12000,1.0,no,0.9,one turn feeds 59.7 mm of strip,0.7
+Cut Y,Cut bridge,base,slide,0 1 0,0 0 0,-0.0,124.0,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser and way out of the light,4.392
+Cut X,Cut head,Cut bridge,slide,-1 0 0,0 0 0,-32,32,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser,2.496
+Stacker turn,Stacker,base,turn,0 0 1,4485 300 0,-40,40,-33.18,M42,360,240,1200,1.0,no,1.0,+33.2 degrees: over the strip. 0: rotors. -33.2: stators,0.698
+Stacker lift,Stacker lift,Stacker,slide,0 0 -1,0 0 0,0,58,0,A15,2.0,60,1000,1.0,no,0.5,"downwards, with a steep screw",0.471
+Door,door,base,slide,0 0 1,0 0 0,0,160,0,M20,31.4,150,500,1.0,no,0.8,cord on a drum,0.168
+Press Z,Press head,base,slide,0 0 -1,0 0 0,-0.0,158.0,0,M57B,2.0,40,300,1.0,yes,0.9,bonds with 2.6 kN,2.557
+Grind Z,Grind head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,moves the wheel along the bore,3.013
+Grind C,Grind table,base,turn,0 0 1,5212 430 0,-360,360,0,M42,360,720,3600,1.0,no,1.0,turns the work piece while it is ground,0.448
+Grind X,Grind tool,Grind head,slide,1 0 0,0 0 0,-0.0,40.0,0,M42P,4.0,100.0,500.0,1.0,no,0.9,feeds the wheel,1.055
+Grind spindle,Grind wheel,Grind tool,turn,0 0 1,5212 430 0,-1000000000.0,1000000000.0,0,M36,1080,144000,100000.0,1.0,no,0.9,belt 3 to 1 up,0.068
+Wind Z,Wind head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,lifts the needle through the slots,2.656
+Wind C,Wind table,base,turn,0 0 1,5408 430 0,-360,360,0,M42,360,720,3600,1.0,no,1.0,turns the stator from slot to slot,0.619
+Wind X,Wind tool,Wind head,slide,1 0 0,0 0 0,-0.0,40.0,0,M42P,4.0,100.0,500.0,1.0,no,0.9,moves the needle from the bore into the slot,0.699
+Join Z,Join head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,2.0,50,300,1.0,yes,0.9,presses with 0.5 kN,3.681
+Join C,Join table,base,turn,0 0 1,5610 430 0,-360,360,0,M42,360,720,3600,1.0,no,1.0,turns the motor from screw to screw and sets the half tooth between the rotor halves,0.448
+Join X,Join tool,Join head,slide,1 0 0,0 0 0,-0.0,64.0,0,M42P,4.0,100.0,500.0,1.0,no,0.9,"brings pin, driver or glue over the middle",1.607
+Join driver,Driver bit,Join tool,turn,0 0 1,5631 430 0,-1000000000.0,1000000000.0,0,M42,36,360,5000,10,no,0.85,screws up to M4 with 2 Nm,0.02
+Test load,load,base,turn,0 0 1,5787 430 0,-1000000000.0,1000000000.0,0,M57,360,14400,20000,1.0,no,1.0,brakes or drives the motor under test,0.05
+Test contacts,contacts,base,slide,0 1 0,0 0 0,0,46,0,A15,0.5,8,100,1.0,no,0.25,presses on the plug of the motor,0.01
+Runner X,runner,base,slide,1 0 0,0 0 0,-50,1010,743.5,M42,60,800,1500,1.0,no,0.92,"belt GT3, pulley with 20 teeth",6.253
+Runner Z,runner lift,runner,slide,0 0 -1,0 0 0,-0.0,150.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,lifts the arm,2.694
+Runner arm,arm,runner lift,turn,0 0 1,4720 770 0,-180,0,-169.4,M42,36,120,240,10,no,0.85,"drawn along the aisle, turns over the stations",0.929
+Runner wrist,hand,arm,turn,0 0 1,5100 770 0,-400,400,-10.6,M42P,360,360,1500,1.0,no,1.0,keeps the hand square to the stations,0.293
+Runner finger 1,finger 1,hand,slide,-1 0 0,0 0 0,-22,12,0,A15,0.5,16,200,1.0,no,0.25,both fingers on one drive with a pinion,0.052
+Runner finger 2,finger 2,hand,slide,1 0 0,0 0 0,-22,12,0,A15,0.5,16,200,1.0,no,0.25,both fingers on one drive with a pinion,0.052

@@ -94,6 +94,13 @@ def loads(each=None):
             W[i] += kg[k] * a / sum(ov.values())
             if each is not None:
                 each.setdefault(n, {})[i] = kg[k] * a / sum(ov.values())
+    for q in rd('Motors/data/on_shelf.csv'):  # the motor cell stands on the shelf of the north-east bay
+        x, y, w = float(q['x']), float(q['y']), float(q['kg'])
+        i = next(r[9] for r in P if abs(r[3] + r[6] - 915) < 2 and 0 <= x - r[1] < r[4] and 0 <= y - r[2] < r[5])
+        W[i] += w
+        if each is not None:
+            of = each.setdefault('Motors', {})
+            of[i] = of.get(i, 0) + w
     return W, lost
 
 

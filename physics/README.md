@@ -35,13 +35,14 @@ flowchart LR
 | Vacuum | Pumps, tank, valve, leak at the cups | [vacuum.rs](../verify/src/physics/vacuum.rs) |
 | The steel frame | One swing in each direction, fitted to the frame calculation, pushed by every axis | [frame.rs](../verify/src/physics/frame.rs) |
 
-## Three scenes
+## The scenes
 
 | Scene | What happens |
 |---|---|
 | `alone` | Every machine runs its own list by itself |
 | `together` | All machines begin at the same moment |
 | `oneproduct` | One product goes from the store through the whole line to the finished device. A simulated person carries and confirms |
+| `made`, `madeproduct` | The same as `alone` and `oneproduct`, with the motors that the [motor cell](../design/Motors/README.md) makes. All of them came out badly: wide air gap, weak magnets, more losses |
 
 [results.csv](results.csv) holds what the judges said. Beside the scenes stand single questions: a stop and a power cut at the worst moment, two thousand sets of unlucky values for every motor, a short circuit at the end of every cable.
 

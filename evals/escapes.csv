@@ -95,3 +95,5 @@ F100,"buying, cost.cables_counted","A cable with eight cores was there, so every
 F101,papers,It reads whether a measure is written down and not whether it works,"scene broken, power cut while a board hangs on its cups"
 F102,motion.screw_torque,It uses one efficiency for the worm gear and never an unlucky one,"physics.torque_sure, two thousand sets of values"
 F103,electrical.rail_fuses,It asks whether the cable is safe and not what else goes dark,physics.short_alone
+F106,maker.model_off,"It compares torque at rest, where iron loss plays no part. The loss of the sheet was 1.7 times too high at 400 Hz",unit test of verify/src/magnetics/steel.rs against the table of the steel maker
+F110,maker.none_bought,"It read the list of the axes and not the buying lists of the hand stations. Five motors of the winding station were missing","maker.none_bought, which now reads Stations/*/purchased.csv"

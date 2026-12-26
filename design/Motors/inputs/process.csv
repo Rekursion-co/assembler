@@ -1,0 +1,33 @@
+name,value,unit,basis
+laser_W,300,W,fibre laser on the parts list
+cut_energy,65,J/mm3,"1,200 W cut 0.5 mm sheet at 20 m/min with a kerf of 0.11 mm: Xiang and others 2023, doi 10.3390/ma16041642"
+kerf,0.08,mm,assumption for a spot of 0.05 mm. The study with 1.2 kW had 0.11 mm
+sheet,0.35,mm,M270-35A with bonding varnish
+pierce_s,0.1,s,assumption
+press_N,2600,N,set by the motor current of the press
+bond_low,1.5,N/mm2,"thyssenkrupp stabolit 70, product information September 2022: 150 to 300 N/cm2"
+bond_C,200,°C,"the same: 2 minutes with the core at 200 °C, no place over 230 °C for more than a few minutes"
+bond_hold_s,300,s,the same asks for 120 s. More because the stack comes out of the press warm
+plate_C,225,°C,hot plates of the press
+through_W_mK,2.5,W/mK,"varnished stack across the sheets, assumption. Measured values are 2 to 4"
+press_heater_W,400,W,four cartridges of 100 W
+powder_low_C,165,°C,"assumption: a powder for motors is cured at 180 to 200 °C, caplinq.com MCP-5260, and must melt at once"
+cure_s,1800,s,"the same maker: 30 to 60 minutes at 180 to 200 °C"
+dip_s,6,s,assumption for 0.25 mm of epoxy
+cool_W_m2K,20,W/m2K,a hot body in still air with radiation
+grind_stock,0.05,mm,left on the radius by the laser and the press
+grind_mm3_s,0.5,mm3/s,assumption for a small CBN wheel
+grind_J_mm3,40,J/mm3,usual for grinding steel
+wire_N_mm2,60,N/mm2,"tension while winding, a third of the yield strength of soft copper wire"
+bearing_N,500,N,force of the joining press
+glue_s,300,s,"retaining adhesive holds after 5 minutes, usual data sheet value"
+test_s,90,s,"resistance, insulation, back voltage, no-load current, torque at two speeds"
+nozzle,0.5,mm,cutting head
+air_bar,8,bar,cutting air over the atmosphere
+air_use,0.6,,share of the time in which the nozzle blows
+supply_W,2944,W,80 % of a circuit with 16 A and 230 V
+laser_eff,0.33,,wall plug efficiency of fibre lasers
+others_W,560,W,"filter fan 60, drives 250, pump controls, lamp and computer 250. Assumption"
+days_goal,26.9,days,"middle time to build one line, README.md: the set must be ready when the next line needs it"
+hours_a_day,22,h,two hours for refilling and cleaning
+scrap,0.08,,motors that fail the test. Assumption

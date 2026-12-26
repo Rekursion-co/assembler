@@ -1,0 +1,71 @@
+item,usd,kg,how,source
+M42,6,0.37,made,"own motor, material only. The first set is bought: 17HS19, US$18.75"
+M42B,9,0.55,made,"own motor with brake, material only"
+M42P,4,0.16,made,"own motor, material only"
+M57,17,1.17,made,"own motor, material only"
+M57B,24,1.55,made,"own motor with brake, material only"
+M60,26,0.92,made,"own motor, material only"
+M20,3,0.03,made,"own motor, material only"
+M36,5,0.10,made,"own motor, material only"
+A15,9,0.06,made,"own actuator, material only"
+rail MGN12,9,0.2,similar,"US$35 a metre, design/inputs/prices.csv"
+rail MGN9,8,0.04,guess,robotdigg.com
+block MGN12H,11.95,0.054,exact,"robotdigg.com, design/inputs/prices.csv"
+block MGN12C,10,0.034,guess,the same maker
+block MGN9C,9,0.016,guess,the same maker
+ball screw 1202,24,0.3,guess,"with turned ends, static load at least 5 kN"
+ball screw 1204,22,0.3,guess,with turned ends
+nut 1204,8,0.13,guess,part of the screw set
+bearing 7001 B,6,0.021,guess,"angular contact, takes the force of the press"
+bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
+bearing 608,1,0.012,guess,
+crossed roller ring RU42,58,0.09,guess,"20 x 41 x 12 mm, takes the tilt of the arm"
+needle thrust ring AXK5070,4,0.03,guess,"50 x 70 x 3 mm, with two washers"
+coupling,9,0.03,guess,design/inputs/prices.csv
+planetary gearbox 10:1,34,0.25,guess,flange 42 mm
+belt GT2,3,0.02,guess,
+belt GT3 9 mm,12,0.09,guess,open length 2.3 m
+pulley,6,0.03,guess,
+fibre laser 300 W,3600,22,guess,"single mode, air cooled, 1070 nm. Quote needed"
+laser cutting head,520,1.4,guess,"50 mm collimator, 80 mm focus, nozzle 0.5 mm. Quote needed"
+beam delivery,0,0.6,guess,fibre of the source
+protective window set,60,0.05,guess,ten windows
+electromagnet 60 mm,28,0.35,guess,24 V with pulse that takes the magnetism away
+feed rolls,45,0.7,guess,hardened pair with spring
+straightener rolls,40,0.9,guess,five rolls
+strip coil,0,17.4,material,see inputs/material.csv
+wire spool,0,0.8,material,DIN 80
+heater cartridge,9,0.03,guess,100 W 24 V
+thermocouple,8,0.01,guess,type K
+temperature limiter,55,0.1,guess,as K8AK-TH11S of the factory
+ceramic fibre insulation,12,0.1,guess,
+porous plate,18,0.05,guess,sintered PE 20 um
+powder,0,0.3,material,epoxy powder
+grinding wheels CBN,95,0.02,guess,set of five sizes
+belt drive set GT2,14,0.05,guess,two pulleys and belt
+needle set,40,0.01,guess,0.8 to 1.6 mm outside
+wire brake,65,0.35,guess,magnetic hysteresis brake with dancer arm
+wire guide pulley,5,0.01,guess,ceramic
+syringe 10 ml,3,0.02,guess,retaining adhesive
+bit,4,0.02,guess,
+load coupling set,35,0.05,guess,elastic star for every shaft size
+load cell 5 kg,8,0.03,guess,with amplifier
+encoder 14 bit,9,0.02,guess,MT6835 on a board of our own
+spring contacts,18,0.01,guess,
+air pump head,140,2.6,guess,"oil-free, two stages, 8 bar, without motor. Quote needed"
+air tank 5 l,45,3.0,guess,AS 1210 mark needed
+air dryer and valve set,85,0.9,guess,
+filter box,190,7.0,guess,"HEPA H13 with spark trap, 200 m3/h"
+hose,25,0.6,guess,
+fan wheel,2,0.05,guess,printed
+step drive CL57E-4A,113.59,0.8,exact,design/inputs/prices.csv
+supply 48 V 480 W,108,1.0,exact,"NDR-480-48, design/inputs/prices.csv"
+supply 24 V 480 W,89,1.0,similar,"NDR-480-24, design/inputs/prices.csv"
+servo drive C5-E-2-21,250,0.3,guess,"Nanotec, price unknown. Quote needed"
+bus terminals,160,0.4,guess,EtherCAT coupler with 16 inputs and 16 outputs
+cabinet 600x400x210,110,14.0,guess,painted steel
+camera,60,0.05,guess,looks at the cut edge
+laser safety window,70,0.1,guess,OD6 at 1070 nm
+door switch,38,0.1,guess,"coded, two channels"
+screws and small parts,120,1.0,guess,for the whole cell
+motor board,2.5,0.01,guess,per driven actuator

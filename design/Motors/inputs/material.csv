@@ -1,0 +1,13 @@
+item,usd_per_kg,usd,how,source
+strip,3.6,,kg,"M270-35A with bonding varnish, slit to 72 mm, small order. Guess, quote needed"
+wire,16,,kg,"round copper wire grade 1, 155 °C. Guess"
+aluminium,5.2,,kg,"cut to size, AUD 8.1 a kg in design/inputs/prices.csv"
+steel,2.6,,kg,"plate and bar, guess"
+print,14,,kg,"PETG at AUD 21 a kg, design/inputs/prices.csv"
+first coil of strip,,63,cell,17 kg on the machine
+first wire and powder,,45,cell,"six spools, 1 kg of epoxy powder"
+screws and pins,,60,cell,660 screws. Guess
+control and safety,,420,cell,"bus terminals, door switches of the laser, stop relay, supplies. Guess"
+cables,,160,cell,guess
+laser signs and glasses,,120,cell,"the housing is closed, the glasses are for service. Guess"
+small tools,,140,cell,"wheels, needles, bits and nozzles for the first set. Guess"

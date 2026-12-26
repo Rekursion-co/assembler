@@ -1,0 +1,25 @@
+bought,kind,made,pieces,price_line,note
+42CME06,CS-42,M42,56,42CME06,"Same flange, 5 mm shaft and drive. 51 mm long instead of up to 97 mm"
+42CME08-BZ,CS-42,M42B,93,42CME08-BZ,M42 with the brake behind the encoder side bearing
+17HS19-2004-ME1K,CS-42S,M42,37,17HS19-2004-ME1K,The 52 mm of the units stay
+17HS08-1004-ME1K,CS-42P,M42P,2,17HS08-1004-ME1K,24 mm long
+57 mm 2 Nm,CS-57,M57,1,57 mm 2 Nm,
+57 mm 2 Nm brake,CS-57,M57B,5,57 mm 2 Nm with brake,
+23HS30-5004-ME1K,CS-57S,M57,5,23HS30-5004-ME1K,The 76 mm of the units stay
+A6-EC100L2A1-M17,A6-100W,M60,1,A6-EC100L2A1-M17,Needs the drive Nanotec C5-E-2-21 on 48 V and a flange plate from 60 to 40 mm. The A6 drive reads only its own encoder
+A6-EC400H2A1-M17,A6-400W,M60,2,A6-EC400H2A1-M17,Drive Nanotec C5-E-2-21 on 48 V
+A6-EC400H2B1-M17,A6-400W,M60B,2,A6-EC400H2B1-M17,Drive Nanotec C5-E-2-21 on 48 V
+8HY0001-7SK,CS-20H,M20,1,NEMA 8 hollow shaft,"Hollow shaft 5 mm outside, 2.5 mm inside. Its own small drive board, step and direction as before"
+Actuonix L12,L12,A15,46,Actuonix L12-30-50-12-I,"Motor M15, screw M3 and board in the 15 x 18 mm of the bought actuator, same signals"
+Actuonix L12,L12,A15L,5,Actuonix L12-50-50-12-I,"The same body with a longer motor and 10 mm of stroke, for the places with 30 N and more: E-Winder/Y5, N07/X1, N10/X1, N16/F8"
+JGY-370,gear motor 24 V,M36G,4,RM-ASMO-05Y,"M36 with the same worm gear stage, bought as gears or milled in brass"
+N20 100:1,gear motor 12 mm,A15,1,"geared motor N20, 100:1, 12 V",Peels the label: a screw drive does the short pull
+label roll motor,small motor,M20,1,label roll motor,
+vacuum pump 24 V,pump,M36P,16,24 V vacuum pump 3-6 L/min,"Pump head with diaphragm and valves bought without a motor, or its motor taken off"
+filter fan 120 mm,fan,M36F,6,"filter fan 120 mm, 24 V",Printed fan wheel on the M36
+614NHH,fan,M36F,1,614NHH,Printed fan wheel on the M36
+YJ61-16,oven fan,M36F,1,YJ61-16,"The motor sits outside the hot wall, the shaft of the bought wheel stays"
+EPG02 gripper,gripper,A15G,4,EPG02,Two printed jaws on one A15 with a rack to each side
+closed loop 42 mm step motor,station turner,M42P,1,,"Winding station. 24 mm long, so the drive board fits behind it"
+small screw slide with 28 mm step motor,station slide,M20,3,,"Winding station. The slide is made here, the M20 lies beside its screw"
+30 mm micro actuator,station lift,A15,1,,"Winding station, wedge lift"

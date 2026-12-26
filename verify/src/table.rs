@@ -109,14 +109,14 @@ struct Read {
 pub struct Design {
     pub root: PathBuf,
     read: Arc<Read>,
-    planted: Option<(String, Edit)>,
+    planted: Vec<(String, Edit)>,
     changed: Arc<Read>,
 }
 
 impl Design {
     /// root: the folder of the repository.
     pub fn new(root: impl AsRef<Path>) -> Design {
-        Design { root: root.as_ref().to_path_buf(), read: Arc::default(), planted: None, changed: Arc::default() }
+        Design { root: root.as_ref().to_path_buf(), read: Arc::default(), planted: vec![], changed: Arc::default() }
     }
 
     /// The repository that holds the folder this program was started in, or that it was built from.
@@ -129,14 +129,11 @@ impl Design {
         }
     }
 
-    /// The same design with a fault in one file.
+    /// The same design with a fault in one file. Faults that were planted before stay.
     pub fn with(&self, table: &str, change: Edit) -> Design {
-        Design {
-            root: self.root.clone(),
-            read: self.read.clone(),
-            planted: Some((table.into(), change)),
-            changed: Arc::default(),
-        }
+        let mut planted = self.planted.clone();
+        planted.push((table.into(), change));
+        Design { root: self.root.clone(), read: self.read.clone(), planted, changed: Arc::default() }
     }
 
     /// path: below design/.
@@ -163,19 +160,20 @@ impl Design {
                 t
             })
         };
-        match &self.planted {
-            Some((table, Edit::Rows(change))) if table == path => {
-                let mut kept = self.changed.rows.lock().unwrap();
-                kept.entry(path.into())
-                    .or_insert_with(|| {
-                        let mut t = (*real).clone();
-                        change(&mut t);
-                        Arc::new(t)
-                    })
-                    .clone()
-            }
-            _ => real,
+        let changes: Vec<&Change> = (self.planted.iter())
+            .filter_map(|(t, e)| if let Edit::Rows(c) = e { (t == path).then_some(c) } else { None })
+            .collect();
+        if changes.is_empty() {
+            return real;
         }
+        let mut kept = self.changed.rows.lock().unwrap();
+        kept.entry(path.into())
+            .or_insert_with(|| {
+                let mut t = (*real).clone();
+                changes.iter().for_each(|change| change(&mut t));
+                Arc::new(t)
+            })
+            .clone()
     }
 
     /// A table, or nothing if it does not exist.
@@ -184,18 +182,15 @@ impl Design {
     }
 
     pub fn json(&self, path: &str) -> Arc<Value> {
-        let bend = match &self.planted {
-            Some((file, Edit::Json(bend))) if file == path => Some(bend),
-            _ => None,
-        };
-        let kept = if bend.is_some() { &self.changed.json } else { &self.read.json };
+        let bends: Vec<&Bend> = (self.planted.iter())
+            .filter_map(|(f, e)| if let Edit::Json(b) = e { (f == path).then_some(b) } else { None })
+            .collect();
+        let kept = if bends.is_empty() { &self.read.json } else { &self.changed.json };
         if let Some(v) = kept.lock().unwrap().get(path) {
             return v.clone();
         }
         let mut v = serde_json::from_str(&self.text(path)).unwrap_or_else(|e| panic!("{path}: {e}"));
-        if let Some(bend) = bend {
-            bend(&mut v);
-        }
+        bends.iter().for_each(|bend| bend(&mut v));
         kept.lock().unwrap().insert(path.into(), Arc::new(v));
         self.json(path)
     }

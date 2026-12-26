@@ -1,0 +1,5 @@
+variant,bore_mm,magnet_radial_mm,turns,henry_mH,torque_Nm,amps,gap_mm,source
+1,52,3.5,262,290,1.38,0.47,0.15,"Craiu and Ichim, Geometrical optimization of a bi-phase hybrid stepper motor using FEM, U.P.B. Sci. Bull. Series C, Table 3. 3D finite elements, 90 teeth, 69 mm outside, stack 18.6 mm"
+2,54,4.5,235,190,1.58,0.47,0.15,the same
+3,56,5.5,203,105,1.62,0.47,0.15,"the same. The width of its poles is not given, the model keeps that of variant 1"
+4,57,6,187,74,1.53,0.47,0.15,"the same. The width of its poles is not given, the model keeps that of variant 1"

@@ -245,6 +245,25 @@ pub fn together(d: &Design) -> Vec<Finding> {
     judged(d, "together", "all machines begin their lists at the same moment, the first 90 s", vec![("all".into(), r)])
 }
 
+/// Every machine alone, with unlucky motors of the factory's own making in all axes.
+pub fn made(d: &Design) -> Vec<Finding> {
+    let names = machines(d);
+    let one = |n: &String| (n.clone(), play(&d.root, &json!({"scene": n, "most": 1800, "motors": "unlucky"})));
+    let all = side_by_side(&names, workers(), one);
+    judged(d, "made", "every machine runs its own list with the motors of design/Motors, unlucky build", all)
+}
+
+/// One product through the line, driven by the factory's own motors.
+pub fn made_product(d: &Design) -> Vec<Finding> {
+    let r = play(&d.root, &json!({"scene": "product", "motors": "usual"}));
+    judged(
+        d,
+        "madeproduct",
+        "one product through the line, all axes with the motors of design/Motors",
+        vec![("product".into(), r)],
+    )
+}
+
 /// One product through the line.
 pub fn one_product(d: &Design) -> Vec<Finding> {
     let r = play(&d.root, &json!({"scene": "product"}));
@@ -270,7 +289,7 @@ fn judged(d: &Design, name: &str, how: &str, all: Vec<(String, Result<Value, Str
     }
     let all: Vec<(String, Value)> = all.into_iter().map(|(n, r)| (n, r.unwrap())).collect();
     let mut out = judge(d, &Bench { name, how, all: &all });
-    if name == "oneproduct" {
+    if name.ends_with("product") {
         let r = &all[0].1;
         let watts = f(r, "kWh") * 3.6e6 / f(r, "seconds");
         out[0].note = format!(
@@ -283,7 +302,13 @@ fn judged(d: &Design, name: &str, how: &str, all: Vec<(String, Result<Value, Str
     out
 }
 
-pub const ALL: [(&str, Model); 3] = [("alone", alone), ("together", together), ("oneproduct", one_product)];
+pub const ALL: [(&str, Model); 5] = [
+    ("alone", alone),
+    ("together", together),
+    ("oneproduct", one_product),
+    ("made", made),
+    ("madeproduct", made_product),
+];
 
 // --- broken parts ---
 

@@ -74,3 +74,6 @@ alone,standard,rust,alone,physics,"Does every machine finish its own list when t
 together,standard,rust,together,physics,"Do supplies, frame and cooling bear all machines starting at the same moment?",The first 90 seconds only. Joints of the frame are assumed
 oneproduct,standard,rust,oneproduct,physics,"Does one product get through the whole line, from the store to the finished device?",A simulated person never drops or forgets anything. The cameras see drawn pictures
 broken,standard,rust,broken,physics,"Does the control program notice when a motor jams, a supply dies, a cup tears or the oven fails?","One break at a time, and only the twelve kinds that somebody thought of"
+made,standard,rust,made,physics,Does every machine finish its own list with motors from the motor cell that all came out badly?,"Motors by calculation. None has been built (trial P15). The five servo axes are fed as before, not by their new drives"
+madeproduct,standard,rust,madeproduct,physics,Does one product get through the whole line with motors from the motor cell?,The same as oneproduct and made
+motorcell,quick,python,Motors/src/program.py --check,mechanical,Do the saved parts and moves of the motor cell belong to the scripts that write them?,Only that they are the newest. The models motorcell and motormaking look whether they work

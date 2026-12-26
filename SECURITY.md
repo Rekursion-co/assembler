@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54 and F56 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each. What is missing is a person who may judge it, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56 and F107 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, which is still to be designed. For the others a person who may judge it is missing, or a test with real parts:
 
 | Finding | What is missing |
 |---|---|
@@ -20,6 +20,7 @@ Findings F04, F25, F28, F30, F54 and F56 in [planning/findings.csv](planning/fin
 | F30 Heater cut-outs had the wrong rating | Test V9 with each heater |
 | F54 No plan for fumes, static charge and paste storage | Test V10 with real fume, and a competent person |
 | F56 Hazards are not checked by a competent person | A competent person signs each of the 143 hazards |
+| F107 The laser of the motor cell is not in the safety circuit | Door switches in two channels, light traps, and a laser safety officer who measures and signs. The laser stays unplugged until then |
 
 `design/Control/run.py` refuses to run on real hardware until the hazard list, the settings of the safety controller, the tests of the electrician and tests V1 to V10 are signed. `python design/Control/release.py` lists these 20 signatures. The review of the milling programs (F04) is not one of them. Do not remove that lock to try something. Use the [bench test](design/Control/START.md) for one machine instead.
 

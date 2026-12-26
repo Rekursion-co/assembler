@@ -24,7 +24,10 @@ unsafe fn read<'a>(p: *const c_char) -> &'a str {
 
 fn build(root: &str, options: &str) -> World {
     let o: Value = serde_json::from_str(options).expect("options of a world");
-    let d = Design::new(root);
+    let mut d = Design::new(root);
+    if let Some(build) = o["motors"].as_str() {
+        d = crate::models::maker::with_table(&d, build);
+    }
     let names: Vec<String> = array(&o["machines"]).iter().map(|m| text(m).to_string()).collect();
     let mut c = Case::new(&d, o["case"].as_str().unwrap_or("likely"), &names);
     for (k, v) in o["change"].as_object().into_iter().flatten() {
@@ -33,7 +36,7 @@ fn build(root: &str, options: &str) -> World {
     World::new(&c, o["joints"].as_str().unwrap_or("soft"))
 }
 
-/// options: {"machines": [], "case": "likely", "change": {"oven.film_W_m2K": 20}, "joints": "soft"}. Null if it fails.
+/// options: {"machines": [], "case": "likely", "change": {"oven.film_W_m2K": 20}, "joints": "soft", "motors": "usual"}. Null if it fails.
 ///
 /// # Safety
 /// Both texts must end with a zero.

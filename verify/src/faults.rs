@@ -575,6 +575,116 @@ pub fn list() -> Vec<Fault> {
         keep(|r| !r["match"].to_lowercase().replace(' ', "").contains("shimfoil")),
         "tolerance.rail_pairs",
     );
+
+    // the motors made in the Assembler and the cell that makes them
+    let step = "Motors/inputs/step_motors.csv";
+    let magnets = "Motors/inputs/magnet_motors.csv";
+    plant("air gap of the made motors twice as wide", step, every(times("gap", 2.0)), "maker.torque_sure");
+    plant("tooth of a made motor half as wide", magnets, every(times("tooth", 0.5)), "maker.steel_full");
+    plant("thicker wire in every slot", step, every(times("wire", 1.25)), "maker.slot_fill");
+    plant("magnets of a made motor a third as thick", magnets, every(times("magnet", 0.33)), "maker.magnet_safe");
+    plant(
+        "one kind of motor still bought",
+        "Motors/inputs/replaces.csv",
+        keep(|r| &r["made"] != "M57"),
+        "maker.none_bought",
+    );
+    let station = "Motors/inputs/stations.csv";
+    plant(
+        "the slides of the winding station keep their motors",
+        "Motors/inputs/replaces.csv",
+        keep(|r| &r["kind"] != "station slide"),
+        "maker.none_bought",
+    );
+    plant("a former twice as wide", station, every(times("arm_mm", 2.0)), "maker.station_torque");
+    plant(
+        "a drive board 3 mm thicker",
+        station,
+        first(is("kind", "station turner"), set("extra_mm", "25")),
+        "maker.station_room",
+    );
+    let (parts, shapes, screws) = ("Motors/data/parts.csv", "Motors/data/shapes.csv", "Motors/data/screws.csv");
+    let (moves, axes) = ("Motors/data/moves.csv", "Motors/data/axes.csv");
+    plant(
+        "a wall of the motor cell stands 30 mm off",
+        shapes,
+        first(is("name", "Front wall"), |r| {
+            more("y0", 30.0)(r);
+            more("y1", 30.0)(r);
+        }),
+        "motorcell.overlap",
+    );
+    plant("screws of the motor cell 6 mm shorter", screws, every(more("long", -6.0)), "motorcell.screws");
+    plant("nobody screws the press down", screws, keep(|r| !r["parts"].contains("Press deck")), "motorcell.loose");
+    plant(
+        "the needle goes through a pole",
+        moves,
+        every(|r| {
+            let to = r["to"].replace("Wind C=-", "Wind C=0.");
+            r.set("to", to);
+        }),
+        "motorcell.collisions",
+    );
+    plant(
+        "the door stays shut",
+        moves,
+        every(|r| {
+            let to = r["to"].replace("Door=160", "Door=0");
+            r.set("to", to);
+        }),
+        "motorcell.collisions",
+    );
+    plant(
+        "the belt of the arm ends early",
+        axes,
+        first(is("axis", "Runner X"), more("high", -200.0)),
+        "motorcell.reach",
+    );
+    plant(
+        "the fingers close 2 mm too little",
+        moves,
+        every(|r| {
+            if &r["act"] == "take" && r["to"].contains("finger") {
+                let v = num(r["to"].rsplit('=').next().unwrap()) + 2.0;
+                r.set("to", format!("Runner finger 1={v};Runner finger 2={v}"));
+            }
+        }),
+        "motorcell.empty_grip",
+    );
+    plant("the cell is three times as heavy", parts, every(times("kg", 3.0)), "motorcell.shelf");
+    plant("the axes of the cell start ten times as hard", axes, every(times("accel", 10.0)), "motorcell.torque");
+    plant("coil heads twice as high", "Motors/data/pieces.csv", every(times("head", 2.0)), "motorcell.coil_heads");
+    plant("a motor three times as heavy", "Motors/data/pieces.csv", every(times("kg", 3.0)), "motorcell.grip_force");
+    let process = "Motors/inputs/process.csv";
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    plant("a laser with a third of the power", process, value("laser_W", 0.33), "motormaking.cut_power");
+    plant("a press with half of the force", process, value("press_N", 0.5), "motormaking.bond_pressure");
+    plant("a press that pushes twice as hard", process, value("press_N", 2.0), "motormaking.press_rails");
+    plant("hot plates 30 °C hotter", process, value("plate_C", 1.13), "motormaking.plates");
+    plant("a stack that cools five times as fast", process, value("cool_W_m2K", 5.0), "motormaking.powder_heat");
+    plant("a wheel that takes four times as much", process, value("grind_mm3_s", 4.0), "motormaking.grind_power");
+    plant("a nozzle twice as wide", process, value("nozzle", 2.0), "motormaking.air");
+    plant("needles without a blade", "Motors/inputs/needles.csv", every(set("blade", "0")), "motormaking.needle_free");
+    plant("an air gap of 0.03 mm", step, every(times("gap", 0.5)), "motormaking.rotor_free");
+    plant("powder that cures for two hours", process, value("cure_s", 4.0), "motormaking.set_days");
+    plant(
+        "electronics of own motors at four times the price",
+        "Motors/inputs/motor_parts.csv",
+        every(times("electronics", 4.0)),
+        "motormaking.price_set",
+    );
+    plant(
+        "four times as many drives for the cell",
+        "Motors/inputs/starters.csv",
+        every(times("drive", 4.0)),
+        "motormaking.price_line",
+    );
+    plant(
+        "a laser at twice the price",
+        parts,
+        first(is("name", "Laser source"), times("usd", 2.0)),
+        "motormaking.price_line",
+    );
     all
 }
 
@@ -712,10 +822,17 @@ fn part<'a>(v: &'a mut Value, machine: &str, fits: impl Fn(&Value) -> bool) -> &
 
 /// Plants every fault by itself and asks the models of that area again.
 pub fn run(d: &Design) -> Vec<Caught> {
-    let mut sound: BTreeMap<String, Finding> = models::run(d, &[]).into_iter().map(|f| (f.id.clone(), f)).collect();
-    sound.extend(geometry::ALL.map(|c| (c.id.into(), c.finding(&(c.run)(d)))));
+    run_some(d, &[])
+}
+
+/// Only the faults that results of these areas have to notice. No area: all.
+pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
+    let mut sound: BTreeMap<String, Finding> = models::run(d, areas).into_iter().map(|f| (f.id.clone(), f)).collect();
+    let shapes_too = geometry::ALL.iter().filter(|c| areas.is_empty() || areas.iter().any(|a| a == c.id));
+    sound.extend(shapes_too.map(|c| (c.id.into(), c.finding(&(c.run)(d)))));
     let mut all = list();
     all.extend(shapes());
+    all.retain(|f| areas.is_empty() || areas.iter().any(|a| f.notices.split('.').next() == Some(a.as_str())));
     let next = std::sync::atomic::AtomicUsize::new(0);
     let one = |f: &Fault| {
         let bad = d.with(f.table, f.change.clone());

@@ -34,6 +34,7 @@ flowchart TD
 | How does a machine go home without undoing its work? | `returns.py` with `inputs/turning.csv` |
 | How hot, how long, how fast? | `inputs/recipes.csv`, `feeds.csv`, `spindles.csv` |
 | Which motor and screw? | `drives.py`, `stages.py`, `mechs.py`, `forces.py` |
+| How does the Assembler make its own motors? | [`design/Motors`](../design/Motors/README.md): `cell.py` draws the cell, `program.py` writes its moves |
 | Which bought part, and does it fit? | `fit.py` with `inputs/choice.txt` |
 | Where does each camera stand, and is its target in the picture? | `sight.py` with `inputs/sights.csv` |
 | Which signal shows that a part is held, that air flows, that the energy is off? | `watches.py` with `inputs/watches.csv` |

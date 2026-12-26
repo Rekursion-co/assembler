@@ -1,0 +1,391 @@
+name,x,y,kg
+Cut deck,4485.5,412.5,6.3697
+Strip coil,4400.0,690.0,17.4
+Coil hub,4400.0,690.0,0.35
+Coil pin,4400.0,690.0,0.1452
+Coil cheek,4359.0,690.0,0.6167
+Coil cheek 2,4441.0,690.0,0.6167
+Strip,4400.0,400.0,0.1
+Feed wall,4357.0,550.0,0.4089
+Feed wall 2,4443.0,550.0,0.4089
+Feed roll,4404.0,520.0,0.7
+Press roll,4399.0,520.0,0.2321
+Straightener,4400.0,570.0,0.9
+Feed motor plate,4468.0,528.5,0.0896
+Feed motor foot,4481.0,528.5,0.0551
+Feed motor,4488.1,520.0,0.37
+Feed belt,4457.0,520.0,0.05
+Cut grid,4400.0,430.0,0.2004
+Cut table wall,4356.0,430.0,0.3642
+Cut table wall 2,4444.0,430.0,0.3642
+Cut funnel,4400.0,430.0,0.1615
+Scrap box,4400.0,220.0,0.6486
+Cut Y base plate,4400.0,187.0,0.8258
+Cut Y motor,4400.0,67.0,0.16
+Cut Y motor plate,4400.0,73.0,0.0277
+Cut Y coupling,4400.0,88.0,0.03
+Cut Y ball screw,4400.0,197.0,0.21
+Cut Y bearing block,4400.0,107.0,0.0323
+Cut Y bearing,4400.0,106.0,0.02
+Cut Y bearing block 2,4400.0,298.0,0.0266
+Cut Y bearing 2,4400.0,298.0,0.02
+Cut Y carriage,4400.0,141.0,0.14
+Cut Y rail bar,4362.0,210.5,0.147
+Cut Y rail,4362.0,210.5,0.1229
+Cut Y block,4362.0,141.0,0.054
+Cut Y rail bar 2,4438.0,210.5,0.147
+Cut Y rail 2,4438.0,210.5,0.1229
+Cut Y block 2,4438.0,141.0,0.054
+Cut Y nut housing,4400.0,143.0,0.0597
+Cut Y nut,4400.0,140.0,0.13
+Cut head wall,4351.0,192.5,0.7915
+Cut head wall 2,4449.0,192.5,1.3669
+Cut X base plate,4423.5,141.0,0.6159
+Cut X motor,4513.5,141.0,0.16
+Cut X motor plate,4507.5,141.0,0.0277
+Cut X coupling,4492.5,141.0,0.03
+Cut X ball screw,4413.5,141.0,0.1566
+Cut X bearing block,4473.5,141.0,0.0323
+Cut X bearing,4474.5,141.0,0.02
+Cut X bearing block 2,4342.5,141.0,0.0266
+Cut X bearing 2,4342.5,141.0,0.02
+Cut X carriage,4407.5,141.0,0.14
+Cut X rail bar,4400.0,103.0,0.1003
+Cut X rail,4400.0,103.0,0.0838
+Cut X block,4407.5,103.0,0.054
+Cut X rail bar 2,4400.0,179.0,0.1003
+Cut X rail 2,4400.0,179.0,0.0838
+Cut X block 2,4407.5,179.0,0.054
+Cut X nut housing,4405.5,141.0,0.0597
+Cut X nut,4408.5,141.0,0.13
+Head arm,4400.0,223.5,0.6142
+Laser head,4400.0,340.0,1.4
+Head clamp,4400.0,307.5,0.0445
+Stacker table,4486.0,298.0,0.0666
+Stacker wall,4487.0,265.0,0.2219
+Stacker wall 2,4487.0,331.0,0.2219
+Stacker motor,4485.0,300.0,0.37
+Stacker hub,4485.0,300.0,0.0257
+Stacker arm,4485.0,376.7,0.094
+Stacker lift,4485.0,415.8,0.06
+Stacker lift clamp,4485.0,427.3,0.0311
+Stacker slide rail,4485.0,434.6,0.04
+Stacker slide block,4476.6,436.3,0.016
+Stacker foot,4485.0,452.6,0.0153
+Stacker rod,4485.0,455.3,0.066
+Stacker magnet,4485.0,455.3,0.35
+Rotor nest,4485.0,455.0,0.3202
+Stator nest,4570.0,430.0,1.0586
+West wall,4332.8,269.2,2.255
+East wall,4638.8,285.0,2.4812
+Back wall,4485.8,43.8,1.574
+Front wall,4391.2,492.8,0.5743
+Feed side wall,4449.8,548.0,0.5618
+Corner wall,4669.0,525.8,0.3117
+Press side wall,4700.8,564.5,0.3972
+Door frame,4575.2,603.2,0.8066
+Roof,4516.8,324.2,1.9107
+Door leaf,4575.0,606.8,0.1681
+Door guide,4444.0,608.0,0.024
+Door guide 2,4706.0,608.0,0.024
+Door motor,4654.5,618.0,0.03
+Camera,4615.0,315.0,0.05
+Press deck,4772.0,310.0,3.078
+Press Z base plate,4772.0,296.0,1.0987
+Press Z motor,4772.0,317.5,1.55
+Press Z motor plate,4772.0,324.4,0.0314
+Press Z coupling,4772.0,317.5,0.03
+Press Z ball screw,4772.0,317.5,0.2795
+Press Z bearing block,4772.0,317.5,0.0323
+Press Z bearing,4772.0,317.5,0.021
+Press Z bearing block 2,4772.0,317.0,0.0266
+Press Z bearing 2,4772.0,317.5,0.021
+Press Z carriage,4772.0,338.0,0.2683
+Press Z rail bar,4734.0,311.0,0.2076
+Press Z rail,4734.0,324.0,0.1735
+Press Z block,4734.0,328.0,0.054
+Press Z block 2,4734.0,328.0,0.054
+Press Z rail bar 2,4810.0,311.0,0.2076
+Press Z rail 2,4810.0,324.0,0.1735
+Press Z block 3,4810.0,328.0,0.054
+Press Z block 4,4810.0,328.0,0.054
+Press Z nut housing,4772.0,318.8,0.0597
+Press Z nut,4772.0,317.5,0.13
+Press cheek,4724.0,225.0,1.3352
+Press cheek 2,4820.0,225.0,1.3352
+Press tie,4772.0,166.0,0.1742
+Press beam,4772.0,406.5,0.7681
+Press foot plate,4772.0,349.0,0.2551
+Press insulation,4772.0,430.0,0.0947
+Upper hot plate,4772.0,430.0,0.7052
+Press pedestal,4772.0,430.0,0.8467
+Lower insulation,4772.0,430.0,0.0947
+Lower hot plate,4772.0,430.0,0.7052
+Heater,4772.0,410.0,0.03
+Heater 2,4772.0,450.0,0.03
+Heater 3,4772.0,410.0,0.03
+Heater 4,4772.0,450.0,0.03
+Press thermocouple,4822.0,430.0,0.01
+Coat deck,4993.0,310.0,3.9204
+Powder pot,4930.0,430.0,0.2532
+Porous plate,4930.0,430.0,0.05
+Powder,4930.0,430.0,0.3
+Powder rim,4930.0,430.0,0.0202
+Oven wall,5052.0,430.0,0.4077
+Oven wool,5052.0,430.0,0.1
+Oven liner,5052.0,430.0,0.2224
+Heater 5,5089.7,430.0,0.03
+Heater 6,5052.0,467.7,0.03
+Heater 7,5014.3,430.0,0.03
+Heater 8,5052.0,392.3,0.03
+Oven thermocouple,5090.3,445.9,0.01
+Carrier rack,4957.5,535.0,0.0517
+Strip nest,5080.0,529.0,1.8066
+Carrier,4898.0,535.0,0.0705
+Carrier 2,4938.0,535.0,0.0705
+Carrier 3,4978.0,535.0,0.0705
+Carrier 4,5018.0,535.0,0.0705
+Grind deck,5212.0,310.0,3.078
+Grind Z base plate,5212.0,246.0,1.2107
+Grind Z motor,5212.0,267.5,0.55
+Grind Z motor plate,5212.0,270.8,0.0277
+Grind Z coupling,5212.0,267.5,0.03
+Grind Z ball screw,5212.0,267.5,0.3079
+Grind Z bearing block,5212.0,267.5,0.0323
+Grind Z bearing,5212.0,267.5,0.02
+Grind Z bearing block 2,5212.0,267.0,0.0266
+Grind Z bearing 2,5212.0,267.5,0.02
+Grind Z carriage,5212.0,288.0,0.2683
+Grind Z rail bar,5174.0,261.0,0.2325
+Grind Z rail,5174.0,274.0,0.1943
+Grind Z block,5174.0,278.0,0.054
+Grind Z block 2,5174.0,278.0,0.054
+Grind Z rail bar 2,5250.0,261.0,0.2325
+Grind Z rail 2,5250.0,274.0,0.1943
+Grind Z block 3,5250.0,278.0,0.054
+Grind Z block 4,5250.0,278.0,0.054
+Grind Z nut housing,5212.0,268.8,0.0597
+Grind Z nut,5212.0,267.5,0.13
+Grind cheek,5164.0,175.0,1.4607
+Grind cheek 2,5260.0,175.0,1.4607
+Grind tie,5212.0,116.0,0.2553
+Grind table,5212.0,430.0,0.2076
+Grind table wall,5169.0,430.0,0.2003
+Grind table wall 2,5255.0,430.0,0.2003
+Grind table motor,5212.0,430.0,0.37
+Grind thrust ring,5212.0,430.0,0.03
+Grind disc,5212.0,430.0,0.448
+Grind X base plate,5216.0,299.0,0.5319
+Grind X motor,5138.0,320.5,0.16
+Grind X motor plate,5144.0,323.8,0.0277
+Grind X coupling,5159.0,320.5,0.03
+Grind X ball screw,5226.0,320.5,0.1353
+Grind X bearing block,5178.0,320.5,0.0323
+Grind X bearing,5177.0,320.5,0.02
+Grind X bearing block 2,5285.0,320.0,0.0266
+Grind X bearing 2,5285.0,320.5,0.02
+Grind X carriage,5212.0,341.0,0.14
+Grind X rail bar,5239.5,314.0,0.0816
+Grind X rail,5239.5,327.0,0.0682
+Grind X block,5212.0,331.0,0.034
+Grind X rail bar 2,5239.5,314.0,0.0816
+Grind X rail 2,5239.5,327.0,0.0682
+Grind X block 2,5212.0,331.0,0.034
+Grind X nut housing,5214.0,321.8,0.0597
+Grind X nut,5211.0,320.5,0.13
+Spindle back,5212.0,351.0,0.2151
+Spindle plate,5212.0,404.0,0.1374
+Spindle housing,5212.0,430.0,0.0627
+Spindle bearing,5212.0,430.0,0.012
+Spindle bearing 2,5212.0,430.0,0.012
+Quill,5212.0,430.0,0.0481
+Grinding wheel,5212.0,430.0,0.02
+Spindle motor,5212.0,378.0,0.1
+Spindle belt,5212.0,399.0,0.05
+Grind hood,5268.0,430.0,0.0488
+Grind hood leg,5268.0,430.0,0.0631
+Wind deck,5408.0,310.0,3.078
+Wind Z base plate,5408.0,246.0,1.2107
+Wind Z motor,5408.0,267.5,0.55
+Wind Z motor plate,5408.0,270.8,0.0277
+Wind Z coupling,5408.0,267.5,0.03
+Wind Z ball screw,5408.0,267.5,0.3079
+Wind Z bearing block,5408.0,267.5,0.0323
+Wind Z bearing,5408.0,267.5,0.02
+Wind Z bearing block 2,5408.0,267.0,0.0266
+Wind Z bearing 2,5408.0,267.5,0.02
+Wind Z carriage,5408.0,288.0,0.2683
+Wind Z rail bar,5370.0,261.0,0.2325
+Wind Z rail,5370.0,274.0,0.1943
+Wind Z block,5370.0,278.0,0.054
+Wind Z block 2,5370.0,278.0,0.054
+Wind Z rail bar 2,5446.0,261.0,0.2325
+Wind Z rail 2,5446.0,274.0,0.1943
+Wind Z block 3,5446.0,278.0,0.054
+Wind Z block 4,5446.0,278.0,0.054
+Wind Z nut housing,5408.0,268.8,0.0597
+Wind Z nut,5408.0,267.5,0.13
+Wind cheek,5360.0,175.0,1.4607
+Wind cheek 2,5456.0,175.0,1.4607
+Wind tie,5408.0,116.0,0.2553
+Wind table,5408.0,430.0,0.2076
+Wind table wall,5365.0,430.0,0.2003
+Wind table wall 2,5451.0,430.0,0.2003
+Wind table motor,5408.0,430.0,0.37
+Wind thrust ring,5408.0,430.0,0.03
+Wind disc,5408.0,430.0,0.448
+Wind X base plate,5412.0,299.0,0.5319
+Wind X motor,5334.0,320.5,0.16
+Wind X motor plate,5340.0,323.8,0.0277
+Wind X coupling,5355.0,320.5,0.03
+Wind X ball screw,5422.0,320.5,0.1353
+Wind X bearing block,5374.0,320.5,0.0323
+Wind X bearing,5373.0,320.5,0.02
+Wind X bearing block 2,5481.0,320.0,0.0266
+Wind X bearing 2,5481.0,320.5,0.02
+Wind X carriage,5408.0,341.0,0.14
+Wind X rail bar,5435.5,314.0,0.0816
+Wind X rail,5435.5,327.0,0.0682
+Wind X block,5408.0,331.0,0.034
+Wind X rail bar 2,5435.5,314.0,0.0816
+Wind X rail 2,5435.5,327.0,0.0682
+Wind X block 2,5408.0,331.0,0.034
+Wind X nut housing,5410.0,321.8,0.0597
+Wind X nut,5407.0,320.5,0.13
+Needle back,5408.0,351.0,0.1763
+Needle arm,5408.0,399.0,0.0666
+Needle bar,5402.5,430.0,0.0339
+Needle,5410.5,430.0,0.01
+Wind riser,5408.0,430.0,0.171
+Wire spool,5408.0,172.0,0.8
+Wire spool 2,5408.0,172.0,0.8
+Spool pin,5408.0,172.0,0.352
+Spool felt,5408.0,172.0,0.004
+Spool felt 2,5408.0,172.0,0.004
+Wire brake,5338.0,165.0,0.35
+Wire guide,5397.0,395.0,0.01
+Wire guide post,5403.0,395.0,0.0043
+Cutter post,5475.0,430.0,0.0726
+Cutter drive,5473.5,480.0,0.06
+Wire cutter,5473.5,430.0,0.0377
+Join deck,5610.0,310.0,3.24
+Join Z base plate,5610.0,246.0,1.2107
+Join Z motor,5610.0,267.5,0.55
+Join Z motor plate,5610.0,270.8,0.0277
+Join Z coupling,5610.0,267.5,0.03
+Join Z ball screw,5610.0,267.5,0.3079
+Join Z bearing block,5610.0,267.5,0.0323
+Join Z bearing,5610.0,267.5,0.02
+Join Z bearing block 2,5610.0,267.0,0.0266
+Join Z bearing 2,5610.0,267.5,0.02
+Join Z carriage,5610.0,288.0,0.2683
+Join Z rail bar,5572.0,261.0,0.2325
+Join Z rail,5572.0,274.0,0.1943
+Join Z block,5572.0,278.0,0.054
+Join Z block 2,5572.0,278.0,0.054
+Join Z rail bar 2,5648.0,261.0,0.2325
+Join Z rail 2,5648.0,274.0,0.1943
+Join Z block 3,5648.0,278.0,0.054
+Join Z block 4,5648.0,278.0,0.054
+Join Z nut housing,5610.0,268.8,0.0597
+Join Z nut,5610.0,267.5,0.13
+Join cheek,5562.0,175.0,1.4607
+Join cheek 2,5658.0,175.0,1.4607
+Join tie,5610.0,116.0,0.2553
+Join table,5610.0,430.0,0.2076
+Join table wall,5567.0,430.0,0.2003
+Join table wall 2,5653.0,430.0,0.2003
+Join table motor,5610.0,430.0,0.37
+Join thrust ring,5610.0,430.0,0.03
+Join disc,5610.0,430.0,0.448
+Join X base plate,5606.0,299.0,0.5879
+Join X motor,5520.0,320.5,0.16
+Join X motor plate,5526.0,323.8,0.0277
+Join X coupling,5541.0,320.5,0.03
+Join X ball screw,5616.0,320.5,0.1495
+Join X bearing block,5560.0,320.5,0.0323
+Join X bearing,5559.0,320.5,0.02
+Join X bearing block 2,5683.0,320.0,0.0266
+Join X bearing 2,5683.0,320.5,0.02
+Join X carriage,5590.0,341.0,0.1166
+Join X rail bar,5629.5,314.0,0.0941
+Join X rail,5629.5,327.0,0.0786
+Join X block,5590.0,331.0,0.034
+Join X rail bar 2,5629.5,314.0,0.0941
+Join X rail 2,5629.5,327.0,0.0786
+Join X block 2,5590.0,331.0,0.034
+Join X nut housing,5592.0,321.8,0.0597
+Join X nut,5589.0,320.5,0.13
+Joiner back,5590.0,351.0,0.1382
+Joiner plate,5594.5,404.5,0.3637
+Press pin,5586.0,430.0,0.071
+Driver gearbox,5631.0,430.0,0.25
+Driver motor,5631.0,430.0,0.37
+Driver bit,5631.0,430.0,0.02
+Glue syringe,5546.0,430.0,0.02
+Test deck,5787.0,310.0,1.944
+Load motor,5787.0,430.0,1.17
+Load plate,5787.0,430.0,0.1499
+Test wall,5748.0,430.0,0.2245
+Test upper wall,5748.0,430.0,0.0875
+Test wall 2,5826.0,430.0,0.2245
+Test upper wall 2,5826.0,430.0,0.0875
+Load coupling,5787.0,430.0,0.05
+Test nest,5787.0,430.0,0.1492
+Load cell,5787.0,362.0,0.03
+Contact post,5787.0,285.0,0.2935
+Contact drive,5787.0,311.0,0.06
+Spring contacts,5787.0,360.0,0.01
+Runner beam,5230.0,820.0,6.1236
+Runner rail,5230.0,802.0,0.8
+Runner rail 2,5230.0,838.0,0.8
+Runner plate,4720.0,813.5,0.2779
+Runner block,4681.2,802.0,0.054
+Runner block 2,4758.8,802.0,0.054
+Runner block 3,4681.2,838.0,0.054
+Runner block 4,4758.8,838.0,0.054
+Runner belt,5230.0,818.5,0.09
+Runner motor plate,5865.0,815.0,0.1606
+Runner motor,5891.1,816.1,0.37
+Runner idler,4590.0,816.0,0.03
+Runner idler plate,4590.0,816.0,0.0532
+Runner Z base plate,4720.0,849.0,1.0708
+Runner Z motor,4720.0,827.5,0.55
+Runner Z motor plate,4720.0,824.2,0.0277
+Runner Z coupling,4720.0,827.5,0.03
+Runner Z ball screw,4720.0,827.5,0.2723
+Runner Z bearing block,4720.0,827.5,0.0323
+Runner Z bearing,4720.0,827.5,0.02
+Runner Z bearing block 2,4720.0,828.0,0.0266
+Runner Z bearing 2,4720.0,827.5,0.02
+Runner Z carriage,4720.0,807.0,0.2683
+Runner Z rail bar,4682.0,834.0,0.2014
+Runner Z rail,4682.0,821.0,0.1683
+Runner Z block,4682.0,817.0,0.054
+Runner Z block 2,4682.0,817.0,0.054
+Runner Z rail bar 2,4758.0,834.0,0.2014
+Runner Z rail 2,4758.0,821.0,0.1683
+Runner Z block 3,4758.0,817.0,0.054
+Runner Z block 4,4758.0,817.0,0.054
+Runner Z nut housing,4720.0,826.2,0.0597
+Runner Z nut,4720.0,827.5,0.13
+Runner gusset,4661.7,817.5,0.1379
+Runner gusset 2,4778.3,817.5,0.1379
+Shoulder back,4720.0,797.0,0.3155
+Shoulder plate,4720.0,768.0,0.0655
+Shoulder bearing,4720.0,770.0,0.09
+Shoulder gearbox,4720.0,770.0,0.25
+Shoulder motor,4720.0,770.0,0.37
+Arm,4891.0,770.0,0.4172
+Arm end,5087.5,770.0,0.0591
+Wrist motor,5100.0,770.0,0.16
+Palm,5100.0,778.0,0.0894
+Hand rail,5100.0,770.0,0.04
+Hand drive,5100.0,789.5,0.06
+Hand block,5063.6,770.0,0.016
+Finger foot,5063.6,770.0,0.0094
+Finger,5072.0,770.0,0.0264
+Hand block 2,5136.4,770.0,0.016
+Finger foot 2,5136.4,770.0,0.0094
+Finger 2,5128.0,770.0,0.0264
+Port tray,4523.0,748.0,0.55

@@ -2,7 +2,7 @@
 
 python physics/scene.py '{"scene": "product"}' report.json
 scene: product (one board through the whole line), all (every machine runs its list at the same time) or the name of a machine, which runs its own list alone.
-case: likely or bad. change: other physical values. joints: soft, middle, stiff. events: [[seconds, "jam N08/X1"], [seconds, "mains off"]]. most: seconds.
+case: likely or bad. change: other physical values. joints: soft, middle, stiff. motors: usual or unlucky, the made ones of design/Motors. events: [[seconds, "jam N08/X1"], [seconds, "mains off"]]. most: seconds.
 """
 
 import json
@@ -17,7 +17,7 @@ import test_line  # noqa: E402
 
 
 def options(o):
-    return {k: o[k] for k in ('case', 'change', 'joints') if k in o}
+    return {k: o[k] for k in ('case', 'change', 'joints', 'motors') if k in o}
 
 
 def product(o):

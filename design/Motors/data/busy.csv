@@ -1,0 +1,49 @@
+motor,station,to
+M42B,cut,Cut Y=90;Stacker turn=0
+M42B,press,Press Z=150
+M42B,grind,Grind Z=175;Grind X=30
+M42B,wind,Wind Z=175.91;Wind X=9.75;Wind C=22.5
+M42B,join,Join Z=170;Join X=64
+M42B,test,Test contacts=30
+M42P,cut,Cut Y=90;Stacker turn=0
+M42P,press,Press Z=150
+M42P,grind,Grind Z=175;Grind X=30
+M42P,wind,Wind Z=174.91;Wind X=9.75;Wind C=22.5
+M42P,join,Join Z=170;Join X=64
+M42P,test,Test contacts=30
+M57B,cut,Cut Y=90;Stacker turn=0
+M57B,press,Press Z=150
+M57B,grind,Grind Z=175;Grind X=30
+M57B,wind,Wind Z=177.26;Wind X=16;Wind C=22.5
+M57B,join,Join Z=170;Join X=64
+M57B,test,Test contacts=30
+M60B,cut,Cut Y=90;Stacker turn=0
+M60B,press,Press Z=150
+M60B,grind,Grind Z=175;Grind X=30
+M60B,wind,Wind Z=175.18;Wind X=17.8;Wind C=15
+M60B,join,Join Z=170;Join X=64
+M60B,test,Test contacts=30
+M36,cut,Cut Y=90;Stacker turn=0
+M36,press,Press Z=150
+M36,grind,Grind Z=175;Grind X=30
+M36,wind,Wind Z=175.08;Wind X=7.6;Wind C=20
+M36,join,Join Z=170;Join X=64
+M36,test,Test contacts=30
+M20,cut,Cut Y=90;Stacker turn=0
+M20,press,Press Z=150
+M20,grind,Grind Z=175;Grind X=30
+M20,wind,Wind Z=169.7;Wind X=3.8;Wind C=20
+M20,join,Join Z=170;Join X=64
+M20,test,Test contacts=30
+M15,cut,Cut Y=90;Stacker turn=0
+M15,press,Press Z=150
+M15,grind,Grind Z=175;Grind X=30
+M15,wind,Wind Z=169.48;Wind X=2.6;Wind C=30
+M15,join,Join Z=170;Join X=64
+M15,test,Test contacts=30
+M15L,cut,Cut Y=90;Stacker turn=0
+M15L,press,Press Z=150
+M15L,grind,Grind Z=175;Grind X=30
+M15L,wind,Wind Z=171.48;Wind X=2.6;Wind C=30
+M15L,join,Join Z=170;Join X=64
+M15L,test,Test contacts=30

@@ -1,0 +1,15 @@
+made,bearings,magnets,shaft,caps,electronics,brake,other,how
+M42,1.0,1.8,0.6,0.7,5.2,0,0.6,"2x 625ZZ, two ring magnets, encoder MT6835 on own board"
+M42B,1.0,1.8,0.7,1.0,5.2,6,0.7,"the same with spring, coil, disc and lining"
+M42P,1.0,0.9,0.4,0.6,5.2,0,0.5,one ring magnet
+M57,1.2,3.8,1.3,1.8,6.0,0,0.9,2x 608ZZ
+M57B,1.2,3.8,1.6,2.4,6.0,9,1.0,
+M60,2.8,14,2.0,2.8,256,0,1.2,"ten blocks N42SH. Drive Nanotec C5-E-2-21, US$250 assumed. Quote needed"
+M60B,2.8,14,2.4,3.4,256,10,1.3,
+M20,1.2,1.6,0.6,0.4,5.0,0,0.3,with a small drive board
+M36P,1.0,2.4,0.3,0.6,5.0,0,6.0,pump head with diaphragm and valves
+M36F,1.0,2.4,0.3,0.6,5.0,0,0.8,printed fan wheel
+M36G,1.0,2.4,0.3,0.6,5.0,0,5.0,worm gear
+A15,1.2,1.3,0.5,0.6,5.6,0,0.8,"housing milled, M3 screw, drive board, end switches"
+A15L,1.2,2.2,0.5,0.7,5.6,0,0.8,
+A15G,1.2,1.3,0.5,0.9,5.6,0,2.5,rack to each side and two jaws

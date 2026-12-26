@@ -14,7 +14,7 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 - **Its mill is small.** H-Mill-drill travels 84 x 70 x 35 mm. Three of five made parts are bigger. An outside mill makes them today.
 - **It cannot turn shafts.** H-Turning only parts short spacers.
 - **It cannot weld, lift or wire itself.** People do that.
-- **It buys its precision.** Rails, ball screws, bearings and motors come from a few makers, most of them in one country.
+- **It buys its precision.** Rails, ball screws and bearings come from a few makers, most of them in one country. Motors too, until the [motor cell](../design/Motors/README.md) has been built and tested. So far it exists as files and in the simulation.
 
 ## The way there
 

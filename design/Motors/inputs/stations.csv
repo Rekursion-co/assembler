@@ -1,0 +1,4 @@
+kind,load_N,arm_mm,lead_mm,eff,room_mm,extra_mm,why
+station turner,4.9,20,0,1,48,22,"wire tension is at most the range of the load cell, 500 g, on a former as wide as its receiver, 40 mm (assumption). 22 mm behind the motor stay for a drive board with RS485"
+station slide,4.9,0,1,0.3,80,10,"the eye guides the same wire. The motor lies beside the screw, two printed gears join them"
+station lift,12,0,0.5,0.25,92,46,"wedge lifts 1 kg by 12 mm over 30 mm, with friction 0.3. Screw and guide of the A15 take 46 mm"

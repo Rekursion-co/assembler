@@ -9,8 +9,11 @@ use crate::table::Design;
 pub mod cost;
 pub mod electrical;
 pub mod heat;
+pub mod maker;
 pub mod making;
 pub mod motion;
+pub mod motorcell;
+pub mod motormaking;
 pub mod process;
 pub mod safety;
 pub mod structure;
@@ -20,7 +23,7 @@ pub mod vision;
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 11] = [
+pub const ALL: [(&str, Model); 14] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -32,6 +35,9 @@ pub const ALL: [(&str, Model); 11] = [
     ("vision", vision::run),
     ("cost", cost::run),
     ("physics", physics::single::run),
+    ("maker", maker::run),
+    ("motorcell", motorcell::run),
+    ("motormaking", motormaking::run),
 ];
 
 /// Runs the models of some areas, or all if none is named, side by side.

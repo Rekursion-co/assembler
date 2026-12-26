@@ -1,0 +1,397 @@
+"""Builds parts from boxes and round bars, moving groups, screws and axes, and writes them as tables for the checks.
+
+World of the factory in mm: x along the aisle, y into the aisle, z up. A part is a list of shapes and a list of cuts.
+Every part belongs to a group. A group stands still or hangs on an axis, which hangs on another group.
+"""
+
+import csv
+import math
+import pathlib
+
+HOME = pathlib.Path(__file__).resolve().parents[1]
+# g/cm³
+DENSITY = {
+    'EN AW-6082': 2.70, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41,
+    'GPO-3': 1.85, 'EN AW-5754': 2.67, 'glass wool': 0.12, 'polycarbonate': 1.2, 'PTFE': 2.2,
+}  # fmt: skip
+
+
+def table(path):
+    with open(HOME / path, encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def write(path, rows, head=None):
+    (HOME / path).parent.mkdir(exist_ok=True)
+    with open(HOME / path, 'w', newline='', encoding='utf8') as f:
+        w = csv.DictWriter(f, head or list(rows[0]), lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return ('box', min(x0, x1), min(y0, y1), min(z0, z1), max(x0, x1), max(y0, y1), max(z0, z1), 0, 0)
+
+
+def rod(axis, a, b, r, start, end, inner=0):
+    """Round bar or tube along x, y or z. a, b: the two other coordinates of its middle, in the order x, y, z."""
+    start, end = min(start, end), max(start, end)
+    p = {'x': (start, a, b, end, a, b), 'y': (a, start, b, a, end, b), 'z': (a, b, start, a, b, end)}[axis]
+    return ('rod', *p, r, inner)
+
+
+def edges(s):
+    """Lowest and highest corner of a shape."""
+    lo, hi = list(s[1:4]), list(s[4:7])
+    if s[0] == 'rod':
+        along = max(range(3), key=lambda i: hi[i] - lo[i])
+        for i in range(3):
+            if i != along:
+                lo[i], hi[i] = lo[i] - s[7], hi[i] + s[7]
+    return lo, hi
+
+
+def volume(s, lo=None, hi=None):
+    a, b = list(s[1:4]), list(s[4:7])
+    if lo:  # a cut may be longer than its part
+        a, b = [max(p, q) for p, q in zip(a, lo)], [min(p, q) for p, q in zip(b, hi)]
+    d = [max(q - p, 0) for p, q in zip(a, b)]
+    if s[0] == 'box':
+        return d[0] * d[1] * d[2]
+    return math.pi * (s[7] ** 2 - s[8] ** 2) * max(d)
+
+
+class Place:
+    """Turns a drawing with its own directions u, v, w into the world. Example: Place((0, 0, 0), '+z', '+x', '+y')."""
+
+    def __init__(self, at, u, v, w):
+        self.at, self.to = at, [('xyz'.index(d[1]), 1 if d[0] == '+' else -1) for d in (u, v, w)]
+
+    def point(self, u, v, w):
+        p = list(self.at)
+        for value, (i, sign) in zip((u, v, w), self.to):
+            p[i] += sign * value
+        return p
+
+    def way(self, name):
+        i, sign = self.to['uvw'.index(name)]
+        return [sign if k == i else 0 for k in range(3)]
+
+    def box(self, u0, u1, v0, v1, w0, w1):
+        p, q = self.point(u0, v0, w0), self.point(u1, v1, w1)
+        return box(p[0], q[0], p[1], q[1], p[2], q[2])
+
+    def rod(self, axis, a, b, r, start, end, inner=0):
+        others = [n for n in 'uvw' if n != axis]
+        ends = []
+        for t in (start, end):
+            c = {axis: t, others[0]: a, others[1]: b}
+            ends.append(self.point(c['u'], c['v'], c['w']))
+        lo, hi = [min(p) for p in zip(*ends)], [max(p) for p in zip(*ends)]
+        return ('rod', *lo, *hi, r, inner)
+
+
+class Cell:
+    def __init__(self):
+        self.parts, self.screws, self.held, self.axes, self.names = [], [], [], [], {}
+        self.prices = {r['item']: r for r in table('inputs/prices.csv')}
+
+    def add(self, name, group, shapes, make, material, cut=(), item='', kg=None, note=''):
+        """make: mill, bar, sheet, print, laser (cut by the cell itself) or buy. item: line of inputs/prices.csv."""
+        n = sum(1 for p in self.parts if p['base'] == name) + 1
+        full = name if n == 1 else f'{name} {n}'
+        shapes = [shapes] if isinstance(shapes[0], str) else list(shapes)
+        cut = [cut] if cut and isinstance(cut[0], str) else list(cut)
+        lo = [min(edges(s)[0][i] for s in shapes) for i in range(3)]
+        hi = [max(edges(s)[1][i] for s in shapes) for i in range(3)]
+        if kg is None:
+            v = sum(volume(s) for s in shapes) - sum(volume(s, lo, hi) for s in cut)
+            kg = max(v, 0) * DENSITY[material] * 1e-6
+        self.parts.append(
+            dict(
+                name=full,
+                base=name,
+                group=group,
+                shapes=shapes,
+                cut=cut,
+                make=make,
+                material=material,
+                item=item,
+                kg=kg,
+                note=note,
+                lo=lo,
+                hi=hi,
+            )
+        )
+        self.names[full] = self.parts[-1]
+        return full
+
+    def buy(self, name, group, shapes, item, cut=(), kg=None, note=''):
+        r = self.prices[item]
+        return self.add(name, group, shapes, 'buy', r['item'], cut, item, float(r['kg']) if kg is None else kg, note)
+
+    def screw(self, size, long, at, way, parts, sink=0.0):
+        """at: where the head sits before it is sunk. way: direction of the screw. parts: in the order that it meets them."""
+        self.screws.append(
+            dict(size=size, long=long, at=[round(float(v), 3) for v in at], way=way, parts=parts, sink=sink)
+        )
+
+    def hold(self, part, by, how):
+        """Held without a screw: pressed, clamped, glued, hung in."""
+        self.held.append(dict(part=part, by=by, how=how))
+
+    def axis(
+        self,
+        name,
+        group,
+        on,
+        kind,
+        way,
+        at,
+        low,
+        high,
+        home,
+        motor,
+        per_turn,
+        note='',
+        gear=1.0,
+        brake=False,
+        eff=0.9,
+        speed=100.0,
+        accel=500.0,
+    ):
+        """per_turn: mm or degrees for one turn of the motor, after its gears. speed, accel: mm or degrees and seconds. low, high, home: how far the group moves from where it is drawn."""
+        self.axes.append(
+            dict(axis=name, group=group, on=on, kind=kind, way=' '.join(map(str, way)), at=' '.join(f'{v:g}' for v in at), low=low, high=high, home=home,
+                 motor=motor, per_turn=per_turn, speed=speed, accel=accel, gear=gear, brake='yes' if brake else 'no', eff=eff, note=note)
+        )  # fmt: skip
+
+    def stage(
+        self,
+        name,
+        fixed,
+        moving,
+        p,
+        motor,
+        stroke,
+        carriage=92.0,
+        half=54.0,
+        start=0.0,
+        lead=4.0,
+        brake=False,
+        note='',
+        long_block=None,
+        speed=100.0,
+        accel=500.0,
+    ):
+        """Linear stage with two rails and a ball screw. p: its place, u along the travel, w from the base to the carriage.
+        start: free way left at the motor end in the drawn position. Gives the names of base plate and carriage."""
+        size, long = {
+            'M42': (21.15, 51.2),
+            'M42B': (21.15, 81.2),
+            'M42P': (21.15, 24.0),
+            'M57': (28.2, 75.0),
+            'M57B': (28.2, 111.0),
+        }[motor]
+        big = size > 25
+        um = long
+        c0 = um + 48 + start
+        end = um + 48 + stroke + carriage + 2 + 14
+        mid = 27.5
+        T = lambda s: f'{name} {s}'
+        base = self.add(T('base plate'), fixed, p.box(um, end, -half, half, 0, 12), 'mill', 'EN AW-6082')
+        m = self.buy(
+            T('motor'),
+            fixed,
+            [p.box(0, um, -size, size, mid - size, mid + size), p.rod('u', 0, mid, 4 if big else 2.5, um, um + 20)],
+            motor,
+        )
+        top = mid + size + 1
+        hole = 19.2 if big else 11.1
+        plate = self.add(
+            T('motor plate'),
+            fixed,
+            p.box(um, um + 8, -size - 1, size + 1, 12, top),
+            'mill',
+            'EN AW-6082',
+            cut=p.rod('u', 0, mid, hole, um - 1, um + 9),
+        )
+        self.buy(T('coupling'), fixed, p.rod('u', 0, mid, 12.5, um + 9, um + 29, 6.05), 'coupling')
+        self.hold(self.parts[-1]['name'], m, 'clamped on the shaft')
+        spindle = self.buy(
+            T('ball screw'),
+            fixed,
+            p.rod('u', 0, mid, 6, um + 22, end - 2),
+            f'ball screw 120{lead:g}',
+            kg=(end - um) * 0.00089,
+        )
+        for i, (a, b) in enumerate(((um + 30, um + 46), (end - 14, end))):
+            block = self.add(T('bearing block'), fixed, p.box(a, b, -22, 22, 12, 43 if i == 0 else 42), 'mill', 'EN AW-6082',
+                             cut=[p.rod('u', 0, mid, 14, a - 1, b + 1)])  # fmt: skip
+            bearing = self.buy(
+                T('bearing'),
+                fixed,
+                p.rod('u', 0, mid, 14, a + 3, a + 11, 6.0),
+                'bearing 6001' if not big else 'bearing 7001 B',
+            )
+            self.hold(bearing, block, 'pressed in')
+            for v in (-16, 16):
+                self.screw('M5', 25, p.point((a + b) / 2, v, 0), p.way('w'), [base, block], sink=5)
+        self.hold(spindle, bearing, 'shoulder and nut')
+        for v in (-size + 5, size - 5):
+            self.screw('M4', 20, p.point(um + 4, v, 0), p.way('w'), [base, plate], sink=4)
+        d = 23.57 if big else 15.5
+        for v in (-d, d):
+            for w in (mid - d, mid + d):
+                if w > 14:  # the lower two would lie in the base plate, the pilot of the motor takes the load
+                    self.screw(
+                        'M5' if big else 'M3',
+                        16 if big else 12,
+                        p.point(um + 8, v, w),
+                        [-c for c in p.way('u')],
+                        [plate, m],
+                    )
+        car = self.add(T('carriage'), moving, p.box(c0, c0 + carriage, -half, half, 43, 53), 'mill', 'EN AW-6082')
+        long_block = carriage >= 91 if long_block is None else long_block
+        size_b = 45.4 if long_block else 34.7
+        for v in (-38, 38):
+            bar = self.add(T('rail bar'), fixed, p.box(um + 47, end, v - 8, v + 8, 12, 30), 'bar', 'EN AW-6082')
+            rail = self.buy(
+                T('rail'), fixed, p.box(um + 47, end, v - 6, v + 6, 30, 38), 'rail MGN12', kg=(end - um - 47) * 0.00065
+            )
+            n = max(2, round((end - um - 47) / 75))
+            for k in range(n):
+                u = um + 47 + 12 + (end - um - 47 - 24) * k / (n - 1)
+                self.screw('M4', 20, p.point(u, v, 0), p.way('w'), [base, bar], sink=4)
+                self.screw(
+                    'M3', 10, p.point(u + (6 if k == 0 else -6), v, 38), [-c for c in p.way('w')], [rail, bar], sink=4.5
+                )
+            blocks = (
+                (c0 + 0.3, c0 + carriage - size_b - 0.3) if carriage >= 2 * size_b else (c0 + (carriage - size_b) / 2,)
+            )
+            for u in blocks:
+                b = self.buy(T('block'), moving, p.box(u, u + size_b, v - 13.5, v + 13.5, 33, 43), 'block MGN12H' if long_block else 'block MGN12C',
+                             cut=p.box(u - 1, u + size_b + 1, v - 6.3, v + 6.3, 32, 38.4))  # fmt: skip
+                self.hold(b, rail, 'runs on it')
+                for k in (-1, 1):
+                    self.screw(
+                        'M3',
+                        10,
+                        p.point(u + size_b / 2 + k * (10 if long_block else 7.5), v + k * 10, 53),
+                        [-c for c in p.way('w')],
+                        [car, b],
+                        sink=3.4,
+                    )
+        n0 = c0 + carriage / 2 - 21
+        house = self.add(
+            T('nut housing'),
+            moving,
+            p.box(n0 + 8, n0 + 38, -21, 21, 14.5, 43),
+            'mill',
+            'EN AW-6082',
+            cut=p.rod('u', 0, mid, 12.1, n0, n0 + 40),
+        )
+        nut = self.buy(
+            T('nut'),
+            moving,
+            [p.box(n0, n0 + 8, -20, 20, mid - 14.8, mid + 14.8), p.rod('u', 0, mid, 12, n0 + 8, n0 + 40)],
+            'nut 1204',
+            cut=p.rod('u', 0, mid, 6.2, n0 - 1, n0 + 41),
+        )
+        self.hold(nut, spindle, 'runs on it')
+        for v in (-16, 16):
+            self.screw('M5', 16, p.point(n0, v, mid), p.way('u'), [nut, house])
+            for u in (n0 + 14, n0 + 32):
+                self.screw('M4', 16, p.point(u, v, 53), [-c for c in p.way('w')], [car, house], sink=4)
+        self.axis(
+            name,
+            moving,
+            fixed,
+            'slide',
+            p.way('u'),
+            (0, 0, 0),
+            -start,
+            stroke - start,
+            0,
+            motor,
+            lead,
+            note,
+            brake=brake,
+            speed=speed,
+            accel=accel,
+        )
+        return base, car
+
+    def moved(self, group):
+        """Mass that hangs on a group, kg."""
+        own = sum(p['kg'] for p in self.parts if p['group'] == group)
+        return own + sum(self.moved(a['group']) for a in self.axes if a['on'] == group)
+
+    def save(self):
+        rows, shapes = [], []
+        for i, p in enumerate(self.parts, 1):
+            size = 'x'.join(f'{b - a:.1f}'.rstrip('0').rstrip('.') for a, b in zip(p['lo'], p['hi']))
+            price = self.prices[p['item']]['usd'] if p['item'] else ''
+            rows.append(
+                dict(
+                    no=i,
+                    name=p['name'],
+                    group=p['group'],
+                    make=p['make'],
+                    material=p['material'],
+                    size=size,
+                    kg=round(p['kg'], 4),
+                    usd=price,
+                    note=p['note'],
+                )
+            )
+            for kind, group in (('add', p['shapes']), ('cut', p['cut'])):
+                for s in group:
+                    v = [f'{x:.3f}'.rstrip('0').rstrip('.') for x in s[1:]]
+                    shapes.append(
+                        dict(
+                            no=i,
+                            name=p['name'],
+                            what=kind,
+                            shape=s[0],
+                            x0=v[0],
+                            y0=v[1],
+                            z0=v[2],
+                            x1=v[3],
+                            y1=v[4],
+                            z1=v[5],
+                            r=v[6],
+                            inner=v[7],
+                        )
+                    )
+        write('data/parts.csv', rows)
+        write('data/shapes.csv', shapes)
+        write(
+            'data/screws.csv',
+            [
+                dict(
+                    size=s['size'],
+                    long=s['long'],
+                    x=s['at'][0],
+                    y=s['at'][1],
+                    z=s['at'][2],
+                    way=' '.join(map(str, s['way'])),
+                    sink=s['sink'],
+                    parts=' + '.join(s['parts']),
+                )
+                for s in self.screws
+            ],
+        )
+        write('data/held.csv', self.held)
+        write('data/axes.csv', [a | dict(moved_kg=round(self.moved(a['group']), 3)) for a in self.axes])
+        # for the frame: what stands on the shelf, and where
+        mid = lambda p, k: round((p['lo'][k] + p['hi'][k]) / 2, 1)
+        write(
+            'data/on_shelf.csv',
+            [
+                dict(name=p['name'], x=mid(p, 0), y=mid(p, 1), kg=round(p['kg'], 4))
+                for p in self.parts
+                if p['lo'][2] > 910
+            ],
+        )
+        return rows

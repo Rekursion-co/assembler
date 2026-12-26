@@ -20,8 +20,10 @@ run --accept-worse ID   accepts a result that got worse. Say in the pull request
 models [area ...]       the engineering models, one line for each result
 shape [check ...]       collisions, screws and joints: sweep, stages, grip, jointmove, with every line they find
 faults                  plants a fault for each model and shows who notices
-scenes [name ...]       whole runs with the real control program: alone, together, oneproduct
+scenes [name ...]       whole runs with the real control program: alone, together, oneproduct, made, madeproduct
 broken                  breaks parts of the simulated factory and shows who notices
+cell                    the motor cell of design/Motors with every fault on a line of its own
+motors                  the motors that the factory makes, writes design/Motors/data
 oven [--search]         the solder recipe in the simulated oven. --search looks for a better one, --picture draws it";
 
 fn main() -> ExitCode {
@@ -49,7 +51,7 @@ fn main() -> ExitCode {
             show(&d, "physics/results.csv", &found, rest.is_empty())
         }
         "faults" => {
-            let all = faults::run(&d);
+            let all = faults::run_some(&d, rest);
             all.iter().for_each(|c| println!("{}", c.line()));
             count(all.iter().filter(|c| c.yes()).count(), all.len(), "planted faults caught")
         }
@@ -58,6 +60,11 @@ fn main() -> ExitCode {
             all.iter().for_each(|n| println!("{:8}{:52}{}", if n.yes { "noticed" } else { "MISSED" }, n.what, n.says));
             count(all.iter().filter(|n| n.yes).count(), all.len(), "broken parts noticed")
         }
+        "cell" => {
+            models::motormaking::show(&d);
+            models::motorcell::every(&d)
+        }
+        "motors" => models::maker::write(&d),
         "oven" => oven(&d, rest),
         _ => {
             eprintln!("{HELP}");

@@ -1,0 +1,195 @@
+part,by,how
+Cut deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Strip coil,Coil hub,"pushed on the hub, two discs beside it"
+Coil hub,Coil pin,turns on the pin
+Coil pin,Coil cheek,"lies in the bore, a clip at each end"
+Coil pin,Coil cheek 2,"lies in the bore, a clip at each end"
+Strip,Feed roll,pinched
+Feed roll,Feed wall,in two bearings
+Press roll,Feed wall,in two bearings in slots
+Feed belt,Feed motor,"two pulleys, clamped on the shafts"
+Cut funnel,Cut table wall,"folded edge, two M3"
+Scrap box,Cut deck,"stands in two rails, pulled out to the west"
+Cut Y coupling,Cut Y motor,clamped on the shaft
+Cut Y bearing,Cut Y bearing block,pressed in
+Cut Y bearing 2,Cut Y bearing block 2,pressed in
+Cut Y ball screw,Cut Y bearing 2,shoulder and nut
+Cut Y block,Cut Y rail,runs on it
+Cut Y block 2,Cut Y rail 2,runs on it
+Cut Y nut,Cut Y ball screw,runs on it
+Cut X coupling,Cut X motor,clamped on the shaft
+Cut X bearing,Cut X bearing block,pressed in
+Cut X bearing 2,Cut X bearing block 2,pressed in
+Cut X ball screw,Cut X bearing 2,shoulder and nut
+Cut X block,Cut X rail,runs on it
+Cut X block 2,Cut X rail 2,runs on it
+Cut X nut,Cut X ball screw,runs on it
+Stacker hub,Stacker motor,clamped on the shaft
+Stacker slide block,Stacker lift clamp,two M3 from the side
+Stacker slide rail,Stacker slide block,slides in the block
+West wall,Cut deck,folded edge with M3 every 80 mm
+East wall,Cut deck,folded edge with M3 every 80 mm
+Back wall,Cut deck,folded edge with M3 every 80 mm
+Front wall,Cut deck,folded edge with M3 every 80 mm
+Feed side wall,Cut deck,folded edge with M3 every 80 mm
+Corner wall,East wall,folded edge with M3 every 80 mm
+Press side wall,Corner wall,folded edge with M3 every 80 mm
+Door frame,Press side wall,folded edge with M3 every 80 mm
+Roof,East wall,folded edge with M3 every 80 mm
+Door guide,Door frame,M3 every 60 mm
+Door guide 2,Door frame,M3 every 60 mm
+Door leaf,Door guide 2,slides in the guide
+Door motor,Door frame,"clamp with two M3, a cord drum of 10 mm lifts the leaf"
+Camera,East wall,two M3
+Press deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Press Z coupling,Press Z motor,clamped on the shaft
+Press Z bearing,Press Z bearing block,pressed in
+Press Z bearing 2,Press Z bearing block 2,pressed in
+Press Z ball screw,Press Z bearing 2,shoulder and nut
+Press Z block,Press Z rail,runs on it
+Press Z block 2,Press Z rail,runs on it
+Press Z block 3,Press Z rail 2,runs on it
+Press Z block 4,Press Z rail 2,runs on it
+Press Z nut,Press Z ball screw,runs on it
+Heater,Upper hot plate,"pushed into its bore, a clip holds it"
+Heater 2,Upper hot plate,"pushed into its bore, a clip holds it"
+Heater 3,Lower hot plate,"pushed into its bore, a clip holds it"
+Heater 4,Lower hot plate,"pushed into its bore, a clip holds it"
+Press thermocouple,Lower hot plate,clip
+Coat deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Powder pot,Coat deck,three M4 from below
+Porous plate,Powder pot,"lies on a step, sealed"
+Powder,Porous plate,lies on it
+Powder rim,Powder pot,clamped
+Oven wall,Coat deck,three M4 from below
+Oven wool,Oven wall,pressed in
+Oven liner,Oven wool,stands in the wool
+Heater 5,Oven liner,clip
+Heater 6,Oven liner,clip
+Heater 7,Oven liner,clip
+Heater 8,Oven liner,clip
+Oven thermocouple,Oven liner,clip
+Carrier,Carrier rack,hangs in its hole on a pin
+Carrier 2,Carrier rack,hangs in its hole on a pin
+Carrier 3,Carrier rack,hangs in its hole on a pin
+Carrier 4,Carrier rack,hangs in its hole on a pin
+Grind deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Grind Z coupling,Grind Z motor,clamped on the shaft
+Grind Z bearing,Grind Z bearing block,pressed in
+Grind Z bearing 2,Grind Z bearing block 2,pressed in
+Grind Z ball screw,Grind Z bearing 2,shoulder and nut
+Grind Z block,Grind Z rail,runs on it
+Grind Z block 2,Grind Z rail,runs on it
+Grind Z block 3,Grind Z rail 2,runs on it
+Grind Z block 4,Grind Z rail 2,runs on it
+Grind Z nut,Grind Z ball screw,runs on it
+Grind thrust ring,Grind table,lies on the table
+Grind disc,Grind table motor,clamped on the shaft
+Grind X coupling,Grind X motor,clamped on the shaft
+Grind X bearing,Grind X bearing block,pressed in
+Grind X bearing 2,Grind X bearing block 2,pressed in
+Grind X ball screw,Grind X bearing 2,shoulder and nut
+Grind X block,Grind X rail,runs on it
+Grind X block 2,Grind X rail 2,runs on it
+Grind X nut,Grind X ball screw,runs on it
+Spindle bearing,Spindle housing,pressed in
+Spindle bearing 2,Spindle housing,pressed in
+Quill,Spindle bearing 2,shoulder and nut
+Grinding wheel,Quill,soldered
+Spindle belt,Spindle motor,pulley clamped on the shaft
+Grind hood,Grind hood leg,two M3 from above
+Wind deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Wind Z coupling,Wind Z motor,clamped on the shaft
+Wind Z bearing,Wind Z bearing block,pressed in
+Wind Z bearing 2,Wind Z bearing block 2,pressed in
+Wind Z ball screw,Wind Z bearing 2,shoulder and nut
+Wind Z block,Wind Z rail,runs on it
+Wind Z block 2,Wind Z rail,runs on it
+Wind Z block 3,Wind Z rail 2,runs on it
+Wind Z block 4,Wind Z rail 2,runs on it
+Wind Z nut,Wind Z ball screw,runs on it
+Wind thrust ring,Wind table,lies on the table
+Wind disc,Wind table motor,clamped on the shaft
+Wind X coupling,Wind X motor,clamped on the shaft
+Wind X bearing,Wind X bearing block,pressed in
+Wind X bearing 2,Wind X bearing block 2,pressed in
+Wind X ball screw,Wind X bearing 2,shoulder and nut
+Wind X block,Wind X rail,runs on it
+Wind X block 2,Wind X rail 2,runs on it
+Wind X nut,Wind X ball screw,runs on it
+Needle,Needle bar,"soldered, wire runs through the bar"
+Wind riser,Wind disc,magnets and two pins
+Wire spool,Spool pin,stands on a felt disc
+Wire spool 2,Spool pin,stands on a felt disc
+Spool pin,Wind deck,one M5 from below
+Spool felt,Spool pin,clamp ring under it
+Spool felt 2,Spool pin,clamp ring under it
+Wire guide,Wire guide post,turns on a pin
+Cutter drive,Cutter post,clamp with two M3
+Join deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Join Z coupling,Join Z motor,clamped on the shaft
+Join Z bearing,Join Z bearing block,pressed in
+Join Z bearing 2,Join Z bearing block 2,pressed in
+Join Z ball screw,Join Z bearing 2,shoulder and nut
+Join Z block,Join Z rail,runs on it
+Join Z block 2,Join Z rail,runs on it
+Join Z block 3,Join Z rail 2,runs on it
+Join Z block 4,Join Z rail 2,runs on it
+Join Z nut,Join Z ball screw,runs on it
+Join thrust ring,Join table,lies on the table
+Join disc,Join table motor,clamped on the shaft
+Join X coupling,Join X motor,clamped on the shaft
+Join X bearing,Join X bearing block,pressed in
+Join X bearing 2,Join X bearing block 2,pressed in
+Join X ball screw,Join X bearing 2,shoulder and nut
+Join X block,Join X rail,runs on it
+Join X block 2,Join X rail 2,runs on it
+Join X nut,Join X ball screw,runs on it
+Driver motor,Driver gearbox,four M3 of the gearbox
+Driver bit,Driver gearbox,magnetic holder on the shaft
+Glue syringe,Joiner plate,clamped in its bore
+Test deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
+Load coupling,Load motor,clamped on the shaft
+Load cell,Test upper wall 2,two M3
+Contact drive,Contact post,clamp with two M3
+Spring contacts,Contact drive,on the rod of the drive
+Runner beam,shelf,M6 every 200 mm into the shelf panels
+Runner block,Runner rail,runs on it
+Runner block 2,Runner rail,runs on it
+Runner block 3,Runner rail 2,runs on it
+Runner block 4,Runner rail 2,runs on it
+Runner belt,Runner motor,"on its pulley, clamped under the plate"
+Runner motor,Runner motor plate,four M3 on an angle
+Runner idler,Runner idler plate,turns on an M5
+Runner Z coupling,Runner Z motor,clamped on the shaft
+Runner Z bearing,Runner Z bearing block,pressed in
+Runner Z bearing 2,Runner Z bearing block 2,pressed in
+Runner Z ball screw,Runner Z bearing 2,shoulder and nut
+Runner Z block,Runner Z rail,runs on it
+Runner Z block 2,Runner Z rail,runs on it
+Runner Z block 3,Runner Z rail 2,runs on it
+Runner Z block 4,Runner Z rail 2,runs on it
+Runner Z nut,Runner Z ball screw,runs on it
+Runner gusset,Runner Z base plate,three M4 from the side into the column
+Runner gusset 2,Runner Z base plate,three M4 from the side into the column
+Shoulder bearing,Shoulder plate,clamp ring with four M3
+Shoulder motor,Shoulder gearbox,four M3 of the gearbox
+Arm,Shoulder bearing,shaft of the gearbox clamped in the hub
+Palm,Wrist motor,clamped on the shaft
+Hand block,Hand rail,runs on it
+Finger,Finger foot,two M3 from above before the block is fitted
+Hand block 2,Hand rail,runs on it
+Finger 2,Finger foot 2,two M3 from above before the block is fitted
+Port tray,shelf,two pins
+Floor plate,floor,on six rubber feet
+Cell cabinet,Cabinet frame,eight M6 from the sides
+Laser source,Floor plate,four M5 from below
+Cabinet frame,Floor plate,eight M6
+Filter box,Floor plate,four M6
+Filter fan,Filter box,four M4
+Air pump cradle,Floor plate,on four rubber feet
+Air pump head,Air pump cradle,four M5
+Air pump motor,Air pump head,flange with four M4
+Air tank,Floor plate,two straps
+Air dryer and valves,Floor plate,on a small stand
+Riser,shelf,clipped on the edge

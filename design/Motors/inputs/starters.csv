@@ -1,0 +1,10 @@
+motor,price_line,usd,drive,why
+M42,42CME06,,1,
+M42B,42CME08-BZ,,1,
+M42P,17HS08-1004-ME1K,,1,
+M57,57 mm 2 Nm,,1,
+M57B,57 mm 2 Nm with brake,,1,
+M20,NEMA 8 hollow shaft,,1,the only small step motor with a price
+M60,A6-EC400H2A1-M17,,0,kit with its own drive
+M36,,35,0,small brushless motor with drive. Guess
+A15,Actuonix L12-30-50-12-I,,0,has its own control
