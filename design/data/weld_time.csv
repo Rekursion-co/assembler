@@ -18,7 +18,7 @@ H-Finishing,001,Base,2.01,3,39.1,32.0,55.2,66.0
 H-Form-press,001,Foot,0.38,2,16.6,35.5,85.8,4.0
 H-Mill-drill,002,Captive pan,1.52,3,33.2,29.0,55.0,6.0
 H-Polymer,001,frame,4.01,5,69.1,47.4,82.8,326.0
-H-Stock-saw,001,Bed,0.72,3,23.6,47.5,73.0,24.0
+H-Stock-saw,001,Bed,0.12,2,13.4,47.5,73.0,28.0
 H-Turning,001,Column,0.29,2,15.5,19.5,47.2,82.0
 L-Dispatch-station,001,Base,0.38,5,25.6,15.8,25.8,24.0
 L-Issue-rack,020,bridge,0.23,2,14.8,11.0,19.0,4.0
@@ -49,7 +49,7 @@ FRAME,049,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,050,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,051,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,052,Shelf panel,2.17,6,50.0,0,0,0
-FRAME,053,Shelf panel,2.17,6,50.0,0,0,0
+FRAME,053,Shelf panel,2.62,7,58.4,0,0,0
 FRAME,054,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,055,Shelf panel,2.17,6,50.0,0,0,0
 FRAME,056,Shelf panel,2.17,6,50.0,0,0,0

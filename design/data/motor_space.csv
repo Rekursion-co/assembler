@@ -109,8 +109,8 @@ H-Polymer,H-Polymer/Z5,Z screw module,CS-42,40.0x40.0x129.0,"part of its stage: 
 H-Polymer,H-Polymer/Z6,braked lift1,Actuonix L12-30-50-12-I,15x18x82,"own mechanism, Slides/own_H-Polymer_Z6_1",0.0,0.0,1111.5 2373.0 672.2,15x82x18,,
 H-Polymer,H-Polymer/Z6,braked lift-1,Actuonix L12-30-50-12-I,15x18x82,"own mechanism, Slides/own_H-Polymer_Z6_-1",0.0,0.0,888.5 2373.0 672.2,15x82x18,,
 H-Stock-saw,H-Stock-saw/R6,Head,A6-400W,60x60x213,"own unit, Units/H-Stock-saw_R6",0.0,0.0,630.5 2057.5 725.0,213x60x60,,head
-H-Stock-saw,H-Stock-saw/X1,Index motor,Actuonix L12-30-100-12-I,15x18x82,"own mechanism, Slides/H-Stock-saw_X1_Index_motor",0.0,0.0,800.3 2168.2 644.5,82x18x15,,
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,CS-42,42.3x169.0x42.3,part of its stage: motor on the end,0.0,,925.0 2239.5 640.5,42.3x169.0x42.3,20x43x34,tray
+H-Stock-saw,H-Stock-saw/X1,Index motor,Actuonix L12-30-100-12-I,15x18x82,"own mechanism, Slides/H-Stock-saw_X1_Index_motor",0.0,0.0,800.3 2166.7 644.5,82x15x18,,
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,CS-42,42.3x169.0x42.3,part of its stage: motor on the end,0.0,,925.0 2215.5 654.5,42.3x169.0x42.3,20x43x34,tray
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,CS-42,42.3x169.0x42.3,part of its stage: motor on the end,0.0,,791.5 2215.5 614.5,42.3x169.0x42.3,20x43x34,tray
 H-Stock-saw,H-Stock-saw/Y3,Linear motor guide,CS-42,42.3x107.0x42.3,part of its stage: motor on the end,0.0,,1048.8 2478.5 545.0,42.3x107.0x42.3,42x470x105,fixed
 H-Stock-saw,H-Stock-saw/Z5,Z screw column,CS-57,57.0x57.0x160.0,"part of its stage: motor folded beside it, 1:1 belt",0.0,,702.2 2183.0 615.0,57.0x57.0x160.0,45x70x350,fixed

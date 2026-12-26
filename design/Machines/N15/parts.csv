@@ -22,7 +22,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 021,sealed twin pouch,21,MAKE,POM-C natural,164x145x100,3.353,none,loose tool or test piece,38.8,11
 022,feed hook,29,MAKE,S275JR,12x38x12,0.043,zinc phosphate and oil,mechanical,247.7,2
 023,return hook,37,MAKE,S275JR,12x38x12,0.043,zinc phosphate and oil,mechanical,35.0,2
-024,lifting rim,22,MAKE,S275JR,190x145x10,2.1627,zinc phosphate and oil,loose tool or test piece,38.8,9
+024,lifting rim,22 22g,MAKE,EN AW-6082-T651,190x190x10,0.8167,"clear anodise 10 um, mask bores",loose tool or test piece,38.8,9
 025,feed jaw,28,MAKE,S275JR,14x38x27,0.1128,zinc phosphate and oil,mechanical,247.7,4
 026,return jaw,36,MAKE,S275JR,14x38x27,0.1128,zinc phosphate and oil,mechanical,35.0,4
 027,locking gripper,18,BUY,purchased,258x50x20,0.258,none,axis N15/X1,231.9,5

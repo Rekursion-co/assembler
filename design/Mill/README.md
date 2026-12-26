@@ -36,18 +36,18 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 
 | Question | Answer |
 |---|---|
-| How many parts can it make? | 1,962 of 2,709 milled or drilled pieces, 72 %. 612 are too big for it, 135 fail for another reason |
-| How long does it take for one line? | 12.7 days, day and night. 224 hours of that are cutting |
+| How many parts can it make? | 1,963 of 2,711 milled or drilled pieces, 72 %. 614 are too big for it, 134 fail for another reason |
+| How long does it take for one line? | 12.6 days, day and night. 223 hours of that are cutting |
 | Does anything collide? | No, in 2,648 moves with every cutter and the largest blanks |
-| Do its programs cut the right shape? | Yes, in all 956 outline programs of the plan, checked by a second reader. None cuts into the part. The 3,264 drilling programs are only timed, not converted |
+| Do its programs cut the right shape? | Yes, in all 957 outline programs of the plan, checked by a second reader. None cuts into the part. The 3,269 drilling programs are only timed, not converted |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. 37 slim pieces do not pass and stay with a vice |
 | What does it cost? | About US$11,300 with freight and 20 % reserve |
-| What does it save? | About US$16,900 for the first line: one used mill (US$10,400) and pay (US$6,500) |
-| Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.9 days at the latest, with three used mills after 28.3 |
+| What does it save? | About US$15,700 for the first line: one used mill (US$10,400) and pay (US$5,300) |
+| Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.7 days at the latest, with three used mills after 28.3 |
 
-**It does not replace the people.** They still clamp and turn 4,239 blanks, 163 hours for one line. The two larger used mills stay too, for the parts that are too big.
+**It does not replace the people.** They still clamp and turn 4,245 blanks, 163 hours for one line. The two larger used mills stay too, for the parts that are too big.
 
 **The line is now US$7,000 above its price limit.** The limit of US$162,075 counts parts and leaves out workshop and pay, and those are the two places where the cell saves. The owner has to decide ([F111](../../planning/findings.csv)).
 

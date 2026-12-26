@@ -15,3 +15,4 @@ N20 | fixed | 1290 2240 565 | 33 780 230 | drive of the neighbour N06 passes her
 N19 | down | 1214.75 2194.5 782 | 140.5 42.4 42.2 | motor that turns the outer key, with its shaft
 N19 | down | 1214.75 2386.5 782 | 140.5 42.4 42.2 | motor that turns the inner key, with its shaft
 N19 | down | 1214.75 2343 778 | 140.5 42.4 42.2 | motor that turns the cam key, with its shaft
+H-Stock-saw | tray | 1046 2120 631.5 | 440 20 15 | room to lay the bar in: its nose dips under the screw of the lock while its rear passes the stop

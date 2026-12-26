@@ -100,3 +100,4 @@ F110,maker.none_bought,"It read the list of the axes and not the buying lists of
 F136,calibrate,"The card and the sensors of its test were made up from their lists. Four faults of the program could not show","calibrate, which now runs the real programs of card and sensors"
 F137,modules,"It knew only boards with one chip. Nobody asked whether a good panel passes the limits of its own test plan","modules runs every test plan, finisher.panels reads the panels again"
 F140,step_drive.any_start,"It tried 12 places of the rotor. None of them was the one opposite to the first field. GitHub noticed it by chance, because its computer gave other numbers","step_drive.any_place, step_drive.start_drop"
+F143,loading,It looked only for parts that stand straight in the way and wrote down that the bar must be tilted. Nobody tried whether tilting it is enough,"loading, which now moves the bar along its slanting way (inputs/loading_ways.csv)"

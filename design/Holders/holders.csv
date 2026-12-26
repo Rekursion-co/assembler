@@ -102,7 +102,7 @@ H100,H-Polymer,IR and profile,MLX90614ESF-BCI-000-TU,in,pocket block,24x24x19,,0
 H101,H-Polymer,Shutter hoist motor,RM-ASMO-05Y,in,block with arm,85x41x40,,2,thread 2,10.0,"nylon PA12, printed",1,98.96,clean
 H102,H-Polymer,heater,ACC02HTR41740,in,pocket block,26x24x22,,1,sunk 1,35.0,"nylon PA12, printed",1,9.02,clean
 H103,H-Stock-saw,EPM coupler,1266240,in,pocket block,50x20x22,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,5.36,clean
-H104,H-Stock-saw,Encoded stop,E2S-W15 1M,in,pocket block,15x29x38,,2,bore 2,10.0,"nylon PA12, printed",1,12.68,clean
+H104,H-Stock-saw,Encoded stop,E2S-W15 1M,in,pocket block,11x29x26,,2,bore 2,10.0,"nylon PA12, printed",1,5.51,clean
 H105,H-Stock-saw,Lot and length camera,IMX335-USB,in,block with arm,87x30x60,,2,thread 2,10.0,"nylon PA12, printed",1,60.75,clean
 H106,H-Turning,Optical gauge,HG-C1030-P,beside,block with arm,44x44x188,,2,bore 1 bond 1,10.0,"nylon PA12, printed",1,300.49,clean
 H107,L-Dispatch-station,Home switch,E2S-W15 1M,in,pocket block,40x15x10,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,5.33,clean

@@ -267,6 +267,14 @@ MAT = [
     ('E-Harness', r'force jaw', 'rubber', 'aluminium', '', 'Aluminium finger with a bonded 0.5 mm NBR lining.'),
     ('N04', r'(long|short) lip', 'acetal', 'bought', 'cam shoe with moulded lip', 'Bought as one cam shoe.'),
     ('E-Winder', r'lead keeper', 'rubber', 'bought', 'clip actuator with keeper', 'Part of the purchased clip.'),
+    (
+        'N15',
+        r'lifting rim',
+        'steel',
+        'aluminium',
+        '',
+        'The pack is lifted by hand or gripper. Steel made it 1.4 kg heavier for no gain.',
+    ),
 ]
 UNLINK = [
     ('N01', r'(truck body \d|mast-?1|braked servo|crosshead)', r'(belt column-?1|lift shaft)'),
@@ -275,6 +283,7 @@ UNLINK = [
     ('N01', r'crosshead', r'fork drive'),
     ('N09', r'Servo wedge lift.', r'Linear motor track.'),
     ('E-Harness', r'test module', r'\(1, -1\)force jaw'),
+    ('H-Stock-saw', r'Encoded stop', r'(Insert|Fence)-177'),
 ]  # links that no longer touch
 CR0 = 'Real size and place in the new lift head.'
 CRANE0 = {
@@ -286,10 +295,18 @@ CRANE0 = {
     'guided catch1': ((0, 1270, 1282),),
 }
 TB = 'Room for the whole roller table, which is 21 mm high.'
+BAR = 'A bar of 440 mm did not get past it into the bed: the real screw of the lock hangs 1 mm over the bar. Lower and thinner, it lets the bar in with 3 mm to spare.'
+AIR = 'The slide lay on the bar with no room at all and met the housing of the arbor by half a millimetre. Now it has 1.5 mm over the bar and 0.5 mm under the housing.'
+LIP = 'A lip to take it by, so that a gripper can load it as well as a hand.'
 FL = 'Its guide is a bought rail now, so it need not be round. A bracket lies flat on it, against the round side it had touched along a line only.'
 SQUARE = [('H-Turning', 'Ram', FL), ('H-Turning', 'Cassette seat', FL), ('H-Polymer', 'sliding barrel', FL)]
 RESIZE = (
     [
+        ('H-Stock-saw', 'Encoded stop', 0, 1278.0, 1289.0, BAR),
+        ('H-Stock-saw', 'Encoded stop', 2, 590.0, 616.0, BAR),
+        ('H-Stock-saw', 'Index motor', 2, 625.5, 637.5, AIR),
+        ('H-Stock-saw', 'Index bracket', 2, 590.0, 625.5, AIR),
+        ('H-Stock-saw', 'Index finger', 2, 604.0, 625.5, AIR),
         (
             'H-Turning',
             'Optical gauge',
@@ -627,6 +644,8 @@ POCKET = {
     'E-Harness': [('beam', (903, 917), (2282, 2303))],
 }  # plate, slot x range (mirrored), slot y range
 GROW = {
+    'N15': [('lifting rim', [970, 1999, 680], [1030, 2044, 690], LIP)],
+    'S-Dry-exchange': [('End 56', [860, 2100, 620], [960, 2130, 630], LIP)],  # 4 mm short of the shutters
     'H-Turning': [
         (
             'Carriage',

@@ -53,9 +53,9 @@ H-Polymer,sled,mid,2,1.0,"braked lift-1 motor, braked lift1 motor",free,"U loop,
 H-Polymer,x,y,3,13.0,"IR and profile, Z screw module motor, heater",free,U loop,x,126.0,45.0,264,993.3 2149.5 800.6,210x17x107,947.6 2149.5 755.6,961.6 2149.5 845.6,61.5,8.5
 H-Polymer,y,fixed,4,16.0,"IR and profile, X stage motor, Z screw module motor, heater",free,U loop,y,78.0,45.0,240,920.0 2431.5 837.5,110x163x20,965.0 2399.0 837.5,875.0 2399.0 837.5,3.9,10.5
 H-Polymer,head,x,2,8.0,"IR and profile, heater",free,U loop,z,71.8,30.0,190,971.0 2182.0 737.5,72x12x138,1001.0 2182.0 750.4,941.0 2182.0 714.5,43.0,69.0
-H-Stock-saw,tow,fixed,1,8.0,EPM coupler,free,U loop,y,300.0,30.0,304,1091.0 2234.0 515.0,12x366x72,1091.0 2361.0 545.0,1091.0 2211.0 485.0,6.0,9.0
-H-Stock-saw,tray,fixed,4,16.0,"Encoded stop, Index motor motor, Lock screw-177 motor, Lock screw-234 motor",free,U loop,y,300.0,45.0,351,940.3 2016.5 557.0,110x385x20,985.3 2134.0 557.0,895.3 1984.0 557.0,9.0,5.3
-H-Stock-saw,head,fixed,2,15.0,"H-Stock-saw_R6 motor, Head motor",free,U loop,z,56.0,45.0,243,806.5 2167.5 730.2,109x19x140,761.5 2167.5 726.0,851.5 2167.5 684.0,17.0,123.2
+H-Stock-saw,tow,fixed,1,8.0,EPM coupler,free,U loop,y,300.0,30.0,304,1091.0 2210.0 515.0,12x366x72,1091.0 2337.0 545.0,1091.0 2187.0 485.0,6.0,9.0
+H-Stock-saw,tray,fixed,4,16.0,"Encoded stop, Index motor motor, Lock screw-177 motor, Lock screw-234 motor",free,U loop,y,300.0,45.0,351,769.3 1999.8 536.0,20x385x110,769.3 2117.3 581.0,769.3 1967.3 491.0,4.2,11.0
+H-Stock-saw,head,fixed,2,15.0,"H-Stock-saw_R6 motor, Head motor",free,U loop,z,56.0,45.0,243,794.5 2167.5 730.2,109x19x140,749.5 2167.5 726.0,839.5 2167.5 684.0,29.0,111.2
 L-Dispatch-station,scan,fixed,2,8.0,"Imager, Strobe",free,U loop,y,195.0,30.0,252,1022.0 2186.0 768.0,72x261x12,1052.0 2260.5 768.0,992.0 2163.0 768.0,24.0,12.0
 L-Issue-rack,boom,fixed,2,12.0,"braked Z track motor, code imager",free,U loop,y,300.0,45.0,351,1218.0 2188.5 842.0,106x383x16,1173.0 2307.0 842.0,1263.0 2157.0 842.0,0.0,14.0
 L-Issue-rack,rack,fixed,1,8.0,scale,free,U loop,x,120.0,30.0,214,1081.0 2196.0 533.0,186x72x12,1118.0 2226.0 533.0,1058.0 2166.0 533.0,23.0,8.8

@@ -1,7 +1,7 @@
 step,fit,units,members,route,path,joints,minutes
 0,030 Sole plate,1,B001,,"place on levelled granite, datum corner to stops",,5
 1,011 Sealed return (start a bench sub-assembly),1,37,,place in bench vice or on datum plate,,2
-2,006 Dedicated liner bottom,1,32 33 34 35 36,"[[2, -1, 0]]",+z,S-Dry-exchange-E010:screw 6xM4x10 2.8 Nm,3.1
+2,006 Dedicated liner bottom,1,32 33 34 35 36 36g,"[[2, -1, 0]]",+z,S-Dry-exchange-E010:screw 6xM4x10 2.8 Nm,3.1
 3,005 Keeper,1,31,"[[1, -1, 0]]",+y,S-Dry-exchange-E007:screw 2xM2x5 0.35 Nm,2.0
 4,012 Seal,1,38,"[[2, 1, 0]]",-z,S-Dry-exchange-L33-38:bond; S-Dry-exchange-L36-38:bond,9
 5,013 Witness,1,39,"[[2, 1, 0]]",-z,S-Dry-exchange-E016:bond,5

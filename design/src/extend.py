@@ -196,10 +196,6 @@ def pins(AD, SH):
 
 
 TRIM = {
-    ('H-Stock-saw/Y2', 'Lock screw-177', 'nut'): (
-        [871.0, 2069.0, 647.5, 887.0, 2093.0, 668.0],
-        [871.0, 2074.0, 647.5, 887.0, 2093.0, 668.0],
-    ),
     # two plates beside each other on the crosshead of N01 that ran into each other by 11 mm
     ('N01/X3', 'jaw drive1', 'fixed block'): (
         [1084.0, 2259.5, 642.0, 1130.0, 2307.5, 650.0],
@@ -234,7 +230,7 @@ def settle(AD, SH):
 
 
 def share(R, SH, boxes):
-    """Several brackets carry one body and have the same key. Each new box belongs to the bracket it touches, directly or over other new boxes, the rest to the first one."""
+    """Several brackets carry one body and have the same key. Each new box belongs to the bracket whose metal it shares, else to the one it touches most, directly or over other new boxes, the rest to the first one."""
     if len(R) == 1:
         return {0: list(boxes)}
     have = {
@@ -245,7 +241,12 @@ def share(R, SH, boxes):
     while todo:
         best = max(
             (
-                (float(np.prod(sorted(reach(np.array([b[:3], b[3:]], float), f))[1:])), j, i)
+                (
+                    sorted(reach(np.array([b[:3], b[3:]], float), f))[0] > 0.1,
+                    float(np.prod(sorted(reach(np.array([b[:3], b[3:]], float), f))[1:])),
+                    j,
+                    i,
+                )
                 for j, b in enumerate(todo)
                 for i, L in have.items()
                 for f in L
@@ -257,7 +258,7 @@ def share(R, SH, boxes):
         if best is None:
             out[0] += todo
             break
-        _, j, i = best
+        *_, j, i = best
         b = todo.pop(j)
         out[i].append(b)
         have[i].append(np.array([b[:3], b[3:]], float))

@@ -6,7 +6,8 @@ Digital detail is complete: 40 items (25 made, 15 bought), 31 screwed joints, lo
 
 ## Decisions
 
-- 4 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
+- lifting rim + lifting rim foot: one purchased item
+- 5 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
 - 4 joints between touching parts of the same material become single machined pieces.
 
 ## Still needs physical or vendor evidence

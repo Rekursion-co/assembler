@@ -1,6 +1,6 @@
 # H-Stock-saw: Build32 detail
 
-Digital detail is complete: 26 items (16 made, 9 bought), 19 screwed joints, lowest screw safety factor 2.05, 23 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
+Digital detail is complete: 27 items (17 made, 9 bought), 20 screwed joints, lowest screw safety factor 2.05, 24 assembly steps with clear insertion and driver access. **Not released for manufacture or operation.**
 
 [Parts](parts.csv) · [Hole table](holes.csv) · [Screws](screws.csv) · [Joints and torque](joints.csv) · [Assembly sequence](sequence.csv) · [Brackets, rails and drives, in order](brackets.csv) · [Purchased items](purchased.csv) · [Drawings](drawings.pdf) · [Axes and motors](axes.csv) · [Recorded moves](moves.csv) · [Schematic](schematic.pdf) · [Wires](wires.csv) · [Terminals](terminals.csv)
 
@@ -8,7 +8,7 @@ Digital detail is complete: 26 items (16 made, 9 bought), 19 screwed joints, low
 
 - Linear motor guide + Tow shoe: purchased matched linear guide set
 - 2 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
-- 2 joints between touching parts of the same material become single machined pieces.
+- 1 joints between touching parts of the same material become single machined pieces.
 
 ## Still needs physical or vendor evidence
 

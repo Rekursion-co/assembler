@@ -996,27 +996,27 @@ H-Polymer,H-Polymer/Z5,Z screw module,piece,J209,J208,3,x,1,965.0,2217.9,786.9,7
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J210,carriage of Lock screw-177,3,x,1,888.5,2068.0,625.5,8.8,7.2,3.5,12,0.0,3.5,1.4,maker's threads
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J210,carriage of Lock screw-177,3,x,1,888.5,2068.0,645.5,8.0,0.0,3.5,10,0.0,3.5,1.4,maker's threads
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J210,carriage of Lock screw-177,3,x,1,888.5,2088.0,625.5,8.8,7.2,3.5,12,0.0,3.5,1.4,maker's threads
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J211,nut of Lock screw-177,5,z,-1,914.0,2120.5,656.0,8.0,0.0,10.1,16,0.0,8.5,6.3,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J211,nut of Lock screw-177,5,z,-1,934.0,2113.5,656.0,7.0,1.0,7.1,12,0.0,5.5,6.3,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,piece,J211,J210,3,z,-1,883.4,2076.9,647.5,7.5,23.0,6.0,12,0.0,5.0,2.2,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,piece,J211,J210,3,z,-1,883.4,2088.9,647.5,7.5,23.0,6.0,12,0.0,5.0,2.2,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J212,rail of Lock screw-177,3,z,1,904.4,2054.2,622.0,7.5,24.5,6.0,12,0.0,5.0,0.5,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J212,rail of Lock screw-177,3,z,1,906.4,2064.2,622.0,7.5,24.5,6.0,12,0.0,5.0,0.5,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J211,nut of Lock screw-177,5,z,1,916.5,2089.5,639.0,11.0,37.0,7.1,16,0.0,5.5,6.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J211,nut of Lock screw-177,5,z,1,935.5,2091.5,639.0,11.8,36.2,9.8,20,0.0,8.2,6.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,piece,J211,J210,5,x,-1,904.5,2072.5,600.0,11.0,25.5,11.1,20,0.0,9.5,6.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,piece,J211,J210,5,x,-1,904.5,2078.5,616.0,11.0,25.5,11.1,20,0.0,9.5,6.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J212,rail of Lock screw-177,4,y,1,905.5,2051.3,626.0,10.0,18.0,7.9,16,0.0,6.5,1.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J212,rail of Lock screw-177,4,y,1,905.5,2051.3,643.0,8.0,0.0,5.9,12,0.0,4.5,1.3,new
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J212,Cassette,3,z,-1,884.4,2047.9,590.0,8.0,0.0,5.5,12,0.0,4.5,2.5,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J212,Cassette,3,z,-1,926.4,2064.9,590.0,8.0,0.0,5.5,12,0.0,4.5,2.5,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J212,Cassette,3,z,-1,884.4,2064.9,590.0,8.0,0.0,5.5,12,0.0,4.5,2.5,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J212,Cassette,3,z,-1,926.4,2055.9,590.0,8.0,0.0,5.5,12,0.0,4.5,2.5,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J212,Cassette,3,z,-1,884.4,2055.9,590.0,8.0,0.0,5.5,12,0.0,4.5,2.5,new
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J212,Cassette,3,z,-1,926.4,2047.9,590.0,8.0,0.0,5.5,12,0.0,4.5,2.5,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J213,fixed block of Lock screw-177,4,x,-1,940.5,2150.0,630.5,10.0,26.0,7.9,16,0.0,6.5,3.9,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J213,fixed block of Lock screw-177,4,x,-1,940.5,2151.0,651.5,10.0,26.0,7.9,16,0.0,6.5,3.9,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J213,Fence-177,5,y,-1,953.0,2138.0,614.0,11.0,18.0,8.0,16,0.0,8.0,6.3,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,machine,J213,Fence-177,5,y,-1,968.0,2138.0,618.0,11.0,18.0,8.0,16,0.0,8.0,6.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J213,fixed block of Lock screw-177,5,x,-1,940.5,2115.5,646.0,11.0,17.0,11.1,20,0.0,9.5,6.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,body,J213,fixed block of Lock screw-177,5,x,-1,940.5,2119.5,665.0,11.0,17.0,11.1,20,0.0,9.5,6.3,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,piece,J213,J212,3,x,-1,921.5,2046.2,634.4,7.5,39.5,6.0,12,0.0,5.0,2.2,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-177,piece,J213,J212,3,x,-1,921.5,2048.2,644.4,7.5,39.5,6.0,12,0.0,5.0,2.2,new
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,body,J214,carriage of Lock screw-234,3,x,-1,856.0,2068.0,625.5,10.0,0.0,3.5,12,0.0,3.5,1.4,maker's threads
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,body,J214,carriage of Lock screw-234,3,x,-1,856.0,2068.0,645.5,6.8,1.2,3.5,10,0.0,3.5,1.4,maker's threads
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,body,J214,carriage of Lock screw-234,3,x,-1,856.0,2088.0,625.5,10.0,0.0,3.5,12,0.0,3.5,1.4,maker's threads
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,body,J215,nut of Lock screw-234,3,x,-1,807.0,2087.9,601.9,7.5,22.5,6.0,12,0.0,5.0,2.2,new
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,body,J215,nut of Lock screw-234,3,x,-1,807.0,2092.9,616.9,7.6,22.4,5.4,12,0.0,4.4,2.2,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,direct,rail of Lock screw-234,Index motor,5,x,-1,835.0,2085.5,628.5,8.0,0.0,10.1,16,0.0,8.5,2.2,new
-H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,direct,rail of Lock screw-234,Index motor,5,x,-1,835.0,2103.5,633.5,8.0,0.0,10.1,16,0.0,8.5,2.2,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,direct,rail of Lock screw-234,Index motor,5,x,-1,835.0,2085.5,630.0,8.0,0.0,10.1,16,0.0,8.5,2.2,new
+H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,direct,rail of Lock screw-234,Index motor,5,x,-1,835.0,2103.5,633.0,8.0,0.0,10.1,16,0.0,8.5,2.2,new
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,body,J216,fixed block of Lock screw-234,5,z,1,789.0,2115.5,599.0,11.0,17.0,7.1,16,0.0,5.5,6.3,new
 H-Stock-saw,H-Stock-saw/Y2,Lock screw-234,body,J216,fixed block of Lock screw-234,5,z,1,802.0,2125.5,599.0,11.0,17.0,11.1,20,0.0,9.5,6.3,new
 H-Stock-saw,H-Stock-saw/Y3,Linear motor guide,body,J217,carriage of Linear motor guide,5,x,-1,1071.0,2325.0,530.0,8.0,0.0,8.0,16,1.0,8.0,6.1,maker's threads
@@ -1808,19 +1808,19 @@ N14,N14/Z3,brake drive,body,J401,rail of brake drive,4,y,1,1068.0,2394.0,837.73,
 N14,N14/Z3,brake drive,body,J401,rail of brake drive,4,y,1,1068.0,2394.0,909.73,10.0,14.0,7.9,16,0.0,6.5,9.3,new
 N14,N14/Z3,brake drive,body,J402,rail of brake drive,5,x,-1,1072.0,2398.5,786.36,14.0,0.0,8.0,20,0.0,8.0,20.0,new
 N14,N14/Z3,brake drive,body,J402,rail of brake drive,5,x,-1,1072.0,2399.5,813.36,6.0,0.0,8.0,12,0.0,8.0,20.0,new
-N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,942.5,2278.0,805.0,8.8,7.2,3.5,12,0.0,3.5,4.7,maker's threads
-N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,962.5,2278.0,805.0,8.8,7.2,3.5,12,0.0,3.5,4.7,maker's threads
-N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,942.5,2298.0,805.0,8.8,7.2,3.5,12,0.0,3.5,4.7,maker's threads
-N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,962.5,2298.0,805.0,8.8,7.2,3.5,12,0.0,3.5,4.7,maker's threads
+N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,942.5,2278.0,805.0,8.8,7.2,3.5,12,0.0,3.5,5.3,maker's threads
+N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,962.5,2278.0,805.0,8.8,7.2,3.5,12,0.0,3.5,5.3,maker's threads
+N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,942.5,2298.0,805.0,8.8,7.2,3.5,12,0.0,3.5,5.3,maker's threads
+N15,N15/Y2,belt axis,direct,guided truck,carriage of belt axis,3,z,1,962.5,2298.0,805.0,8.8,7.2,3.5,12,0.0,3.5,5.3,maker's threads
 N15,N15/Y2,belt axis,direct,nut of belt axis,box boom with J403,5,x,-1,1028.0,2290.5,763.5,13.0,35.0,9.1,20,0.0,7.5,27.7,new
 N15,N15/Y2,belt axis,direct,nut of belt axis,box boom with J403,5,x,-1,1028.0,2295.5,783.5,13.0,35.0,9.1,20,0.0,7.5,27.7,new
-N15,N15/Y2,belt axis,direct,rail of belt axis,"lintel(-1, -260) with J404",5,z,1,944.5,1976.0,835.0,14.0,3.0,8.1,20,0.0,6.5,2.1,new
-N15,N15/Y2,belt axis,direct,rail of belt axis,"lintel(-1, -260) with J404",5,z,1,960.5,1995.0,835.0,14.0,3.0,8.1,20,0.0,6.5,2.1,new
-N15,N15/Y2,belt axis,direct,rail of belt axis,"lintel(-1, -260) with J404",5,z,1,944.5,1995.0,835.0,14.0,3.0,8.1,20,0.0,6.5,2.1,new
-N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,948.15,2301.6,826.0,8.0,0.0,6.0,12,0.0,6.0,0.6,new
-N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,958.15,2311.6,826.0,8.0,0.0,5.5,12,0.0,4.5,0.6,new
-N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,948.15,2311.6,826.0,8.0,0.0,5.5,12,0.0,4.5,0.6,new
-N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,958.15,2301.6,826.0,8.0,0.0,6.0,12,0.0,6.0,0.6,new
+N15,N15/Y2,belt axis,direct,rail of belt axis,"lintel(-1, -260) with J404",5,z,1,944.5,1976.0,835.0,14.0,3.0,8.1,20,0.0,6.5,2.5,new
+N15,N15/Y2,belt axis,direct,rail of belt axis,"lintel(-1, -260) with J404",5,z,1,960.5,1995.0,835.0,14.0,3.0,8.1,20,0.0,6.5,2.5,new
+N15,N15/Y2,belt axis,direct,rail of belt axis,"lintel(-1, -260) with J404",5,z,1,944.5,1995.0,835.0,14.0,3.0,8.1,20,0.0,6.5,2.5,new
+N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,948.15,2301.6,826.0,8.0,0.0,6.0,12,0.0,6.0,0.7,new
+N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,958.15,2311.6,826.0,8.0,0.0,5.5,12,0.0,4.5,0.7,new
+N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,948.15,2311.6,826.0,8.0,0.0,5.5,12,0.0,4.5,0.7,new
+N15,N15/Y2,belt axis,body,rail of belt axis,J405,3,z,1,958.15,2301.6,826.0,8.0,0.0,6.0,12,0.0,6.0,0.7,new
 N15,N15/Y2,belt axis,body,J406,fixed block of belt axis,5,z,-1,1047.5,1947.5,789.0,12.0,44.0,9.7,20,0.0,8.1,27.7,new
 N15,N15/Y2,belt axis,body,J406,fixed block of belt axis,5,z,-1,1062.5,1953.5,789.0,11.0,45.0,7.1,16,0.0,5.5,27.7,new
 N15,N15/Y2,belt axis,body,J407,free block of belt axis,5,z,-1,1047.5,2312.5,789.0,12.0,36.0,9.7,20,0.0,8.1,27.7,new
@@ -1837,12 +1837,12 @@ N15,N15/Y3,guided cam drive,body,unit of guided cam drive,J410,5,z,1,940.0,2361.
 N15,N15/Y3,guided cam drive,body,unit of guided cam drive,J410,5,z,1,970.0,2361.0,704.5,5.0,0.0,8.0,10,0.0,8.0,23.6,maker's base holes
 N15,N15/Y3,guided cam drive,piece,J410,J409,5,z,-1,944.5,2314.5,712.5,11.0,17.0,8.0,16,0.0,8.0,17.8,new
 N15,N15/Y3,guided cam drive,piece,J410,J409,5,z,-1,965.5,2318.5,712.5,11.0,17.0,8.0,16,0.0,8.0,17.8,new
-N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2074.0,720.0,9.3,14.7,3.0,12,0.0,3.0,2.9,maker's threads
-N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2089.0,720.0,9.3,26.7,3.0,12,0.0,3.0,2.9,maker's threads
-N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2074.0,730.0,8.0,0.0,3.0,10,0.0,3.0,2.9,maker's threads
-N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2089.0,730.0,8.0,0.0,3.0,10,0.0,3.0,2.9,maker's threads
-N15,N15/Z4,lift drive,machine,J411,locking gripper,5,y,1,1017.5,2091.5,710.5,11.0,7.0,11.1,20,0.0,9.5,4.5,new
-N15,N15/Z4,lift drive,machine,J411,locking gripper,5,y,1,1034.5,2091.5,699.5,8.0,0.0,10.1,16,0.0,8.5,4.5,new
+N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2074.0,720.0,9.3,14.7,3.0,12,0.0,3.0,3.5,maker's threads
+N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2089.0,720.0,9.3,26.7,3.0,12,0.0,3.0,3.5,maker's threads
+N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2074.0,730.0,8.0,0.0,3.0,10,0.0,3.0,3.5,maker's threads
+N15,N15/Z4,lift drive,body,J411,carriage of lift drive,3,x,-1,1003.0,2089.0,730.0,8.0,0.0,3.0,10,0.0,3.0,3.5,maker's threads
+N15,N15/Z4,lift drive,machine,J411,locking gripper,5,y,1,1017.5,2091.5,710.5,11.0,7.0,11.1,20,0.0,9.5,5.3,new
+N15,N15/Z4,lift drive,machine,J411,locking gripper,5,y,1,1034.5,2091.5,699.5,8.0,0.0,10.1,16,0.0,8.5,5.3,new
 N15,N15/Z4,lift drive,body,J412,rack of lift drive,5,y,1,878.5,2131.5,737.5,8.0,0.0,10.0,16,0.0,10.0,12.9,new
 N15,N15/Z4,lift drive,body,J412,rack of lift drive,5,y,1,879.5,2131.5,751.5,8.0,0.0,10.0,16,0.0,10.0,12.9,new
 N15,N15/Z4,lift drive,machine,J412,locking gripper,5,z,-1,875.5,2100.0,715.0,8.0,0.0,10.1,16,0.0,8.5,19.3,new
@@ -1850,8 +1850,8 @@ N15,N15/Z4,lift drive,machine,J412,locking gripper,5,z,-1,893.5,2122.0,715.0,8.0
 N15,N15/Z4,lift drive,machine,J412,locking gripper,5,z,-1,893.5,2100.0,715.0,8.0,0.0,10.1,16,0.0,8.5,19.3,new
 N15,N15/Z4,lift drive,machine,J413,guide-1,4,x,1,965.0,2131.5,731.0,8.0,0.0,5.9,12,0.0,4.5,8.0,new
 N15,N15/Z4,lift drive,machine,J413,guide-1,4,x,1,965.0,2140.5,755.0,10.0,38.8,7.9,16,0.0,6.5,8.0,new
-N15,N15/Z4,lift drive,direct,rail of lift drive,guide-1,5,x,-1,985.0,2076.0,711.05,8.0,0.0,10.1,16,0.0,8.5,6.3,new
-N15,N15/Z4,lift drive,direct,rail of lift drive,guide-1,5,x,-1,985.0,2078.0,748.05,8.0,0.0,10.1,16,0.0,8.5,6.3,new
+N15,N15/Z4,lift drive,direct,rail of lift drive,guide-1,5,x,-1,985.0,2076.0,711.05,8.0,0.0,10.1,16,0.0,8.5,7.2,new
+N15,N15/Z4,lift drive,direct,rail of lift drive,guide-1,5,x,-1,985.0,2078.0,748.05,8.0,0.0,10.1,16,0.0,8.5,7.2,new
 N16,N16/X1,X drive L,direct,Theta table with J414,carriage of X drive L,3,z,-1,995.0,2126.75,486.0,9.3,4.7,3.0,12,0.0,3.0,19.6,maker's threads
 N16,N16/X1,X drive L,direct,Theta table with J414,carriage of X drive L,3,z,-1,995.0,2141.75,486.0,9.3,4.7,3.0,12,0.0,3.0,19.6,maker's threads
 N16,N16/X1,X drive L,direct,Theta table with J414,carriage of X drive L,3,z,-1,1005.0,2126.75,486.0,9.3,4.7,3.0,12,0.0,3.0,19.6,maker's threads
@@ -2151,18 +2151,18 @@ S-Dry-exchange,S-Dry-exchange/X2,exit slide,body,unit of exit slide,J478,5,z,1,1
 S-Dry-exchange,S-Dry-exchange/X2,exit slide,body,unit of exit slide,J478,5,z,1,1110.0,2331.0,723.65,5.0,0.0,6.0,10,0.0,6.0,27.0,maker's base holes
 S-Dry-exchange,S-Dry-exchange/X2,exit slide,machine,J478,exit leg,4,x,-1,1210.0,2338.0,649.65,8.0,0.0,5.9,12,0.0,4.5,13.3,new
 S-Dry-exchange,S-Dry-exchange/X2,exit slide,machine,J478,exit leg,4,x,-1,1210.0,2342.0,663.65,10.0,13.5,7.9,16,0.0,6.5,13.3,new
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.6,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.6,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.6,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.6,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,885.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,26.0,maker's base holes
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,915.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,26.0,maker's base holes
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,885.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,26.0,maker's base holes
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,915.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,26.0,maker's base holes
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,888.5,2394.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.5,new
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,911.5,2417.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.5,new
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,888.5,2417.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.5,new
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,911.5,2394.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.5,new
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,885.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,915.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,885.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,915.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,888.5,2394.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.1,new
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,911.5,2417.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.1,new
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,888.5,2417.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.1,new
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,911.5,2394.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.1,new
 S-Reference-witness,S-Reference-witness/X1,Linear motor track,direct,Forcer with J481,carriage of Linear motor track,3,z,-1,965.0,2226.5,490.0,9.3,6.7,3.0,12,0.0,3.0,5.7,maker's threads
 S-Reference-witness,S-Reference-witness/X1,Linear motor track,direct,Forcer with J481,carriage of Linear motor track,3,z,-1,975.0,2226.5,490.0,9.3,6.7,3.0,12,0.0,3.0,5.7,maker's threads
 S-Reference-witness,S-Reference-witness/X1,Linear motor track,body,J482,nut of Linear motor track,4,y,-1,971.0,2220.0,580.0,10.0,18.0,7.9,16,0.0,6.5,17.6,new

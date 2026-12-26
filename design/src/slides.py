@@ -102,7 +102,10 @@ SIDE_OF = {
     'N13/X1': (2, 1),
     'C-Dry-pattern-bench/Z3': (1, -1),
 }  # moves out of the end but runs as a bar in a channel of this face: no room for two pins
-THIN = {'N07/Z7': (5.0, 2.0)}  # block of 8 mm: thinner slider and keepers
+THIN = {
+    'N07/Z7': (5.0, 2.0),  # block of 8 mm: thinner slider and keepers
+    'H-Stock-saw/X1': (5.5, 2.5),  # between the bar and the housing of the arbor
+}
 CABLE = {
     'A-Service-holder/X1': (-1, 1),
     'C-Forge-verification/Z3': (1,),
@@ -116,7 +119,7 @@ LONG = {
 RAIL = {('N06/X1', 'Closing slide-1'): 2072.0, ('N06/X1', 'Closing slide1'): 2084.0}
 # The housing is only 15 mm deep, too short for pins. An MGN7 rail under the jaw guides it, at this y. Its carriage sits on an arm of the housing
 NOSE = {
-    'H-Stock-saw/X1': ([835.0, 2109.2, 624.4], [858.8, 2159.0, 637.4])
+    'H-Stock-saw/X1': ([835.0, 2109.2, 625.9], [858.8, 2159.0, 637.4])
 }  # the housing also guides the lug: 42 instead of 18 mm of guide
 
 

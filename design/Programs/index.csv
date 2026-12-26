@@ -713,26 +713,26 @@ H-Polymer/041_yp.nc,H-Polymer,041,Corner block header lid 1,y+,24x12x12,2,1.6,1 
 H-Polymer/041_zn.nc,H-Polymer,041,Corner block header lid 1,z-,24x12x12,1,1.4,1 of 1,0x0,12,
 H-Polymer/042_yp.nc,H-Polymer,042,Corner block header lid 2,y+,24x12x12,2,1.6,1 of 1,14x0,12,
 H-Polymer/042_zn.nc,H-Polymer,042,Corner block header lid 2,z-,24x12x12,1,1.4,1 of 1,0x0,12,
-H-Stock-saw/001_zn.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,27,11.7,1 of 2,688x248,250,drill after welding; no spot drill beside the tall block: start with three short pecks
+H-Stock-saw/001_zn.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,35,14.4,1 of 2,688x248,250,drill after welding; no spot drill beside the tall block: start with three short pecks
 H-Stock-saw/001_zn_2.nc,H-Stock-saw,001,"Bed, after welding",z-,700x510x250,15,7.3,2 of 2,688x259,250,"drill after welding; zero in a hole of an earlier set-up, part turned by 180 degrees"
-H-Stock-saw/003_zn.nc,H-Stock-saw,003,Way160,z-,42x260x106,8,8.9,1 of 1,248x30,106,
-H-Stock-saw/004_zn.nc,H-Stock-saw,004,Cassette,z-,478x150x14,22,6.3,1 of 1,456x143,14,"drill dia 4.2 ground flat, 0.2 mm left under the hole"
-H-Stock-saw/004_zp.nc,H-Stock-saw,004,Cassette,z+,478x150x14,1,1.5,1 of 1,0x0,14,
-H-Stock-saw/005_xn.nc,H-Stock-saw,005,Tow beam,x-,30x320x22,4,2.6,1 of 1,40x14,30,
-H-Stock-saw/005_zp.nc,H-Stock-saw,005,Tow beam,z+,30x320x22,2,1.9,1 of 1,22x20,22,
-H-Stock-saw/007_zn.nc,H-Stock-saw,007,Strike,z-,50x8x10,2,2.0,1 of 1,42x0,10,
-H-Stock-saw/008_zn.nc,H-Stock-saw,008,Insert-234,z-,49x38x14,8,3.4,1 of 1,42x24,14,
-H-Stock-saw/009_zn.nc,H-Stock-saw,009,Insert-177,z-,397x38x14,15,5.1,1 of 1,390x13,14,
-H-Stock-saw/010_yn.nc,H-Stock-saw,010,Jaw-234,y-,20x5x18,1,1.7,1 of 1,0x0,5,
-H-Stock-saw/011_yn.nc,H-Stock-saw,011,Jaw-177,y-,20x5x18,1,1.7,1 of 1,0x0,5,
-H-Stock-saw/012_zn.nc,H-Stock-saw,012,Fence-234,z-,49x8x19,4,3.6,1 of 1,42x0,19,
-H-Stock-saw/013_yn.nc,H-Stock-saw,013,Fence-177,y-,397x8x19,2,2.0,1 of 1,15x4,8,
-H-Stock-saw/013_zn.nc,H-Stock-saw,013,Fence-177,z-,397x8x19,9,6.6,1 of 1,390x0,19,
-H-Stock-saw/018_zn.nc,H-Stock-saw,018,Index bracket,z-,20x19x34,1,1.6,1 of 1,0x0,34,
-H-Stock-saw/018_zp.nc,H-Stock-saw,018,Index bracket,z+,20x19x34,1,1.6,1 of 1,0x0,34,
-H-Stock-saw/019_zn.nc,H-Stock-saw,019,Index finger,z-,6x18x20,2,1.9,1 of 1,13x0,20,
-H-Stock-saw/026_zn.nc,H-Stock-saw,026,Sole plate,z-,712x602x10,10,3.2,1 of 2,688x38,10,"one hole of 5 mm more than on the drawing, for the pin"
-H-Stock-saw/026_zn_2.nc,H-Stock-saw,026,Sole plate,z-,712x602x10,9,2.9,2 of 2,688x460,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
+H-Stock-saw/003_zn.nc,H-Stock-saw,003,Way-212,z-,42x260x106,8,8.9,1 of 1,248x30,106,
+H-Stock-saw/004_zn.nc,H-Stock-saw,004,Way160,z-,42x260x106,8,8.9,1 of 1,248x30,106,
+H-Stock-saw/005_zn.nc,H-Stock-saw,005,Cassette,z-,478x150x14,22,6.3,1 of 1,462x143,14,"drill dia 4.2 ground flat, 0.2 mm left under the hole"
+H-Stock-saw/005_zp.nc,H-Stock-saw,005,Cassette,z+,478x150x14,1,1.5,1 of 1,0x0,14,
+H-Stock-saw/006_xn.nc,H-Stock-saw,006,Tow beam,x-,30x320x22,4,2.6,1 of 1,40x14,30,
+H-Stock-saw/006_zp.nc,H-Stock-saw,006,Tow beam,z+,30x320x22,2,1.9,1 of 1,22x20,22,
+H-Stock-saw/008_zn.nc,H-Stock-saw,008,Strike,z-,50x8x10,2,2.0,1 of 1,42x0,10,
+H-Stock-saw/009_zn.nc,H-Stock-saw,009,Insert-234,z-,49x38x14,8,3.4,1 of 1,42x24,14,
+H-Stock-saw/010_zn.nc,H-Stock-saw,010,Insert-177,z-,397x38x14,15,5.1,1 of 1,390x13,14,
+H-Stock-saw/011_yn.nc,H-Stock-saw,011,Jaw-234,y-,20x5x18,1,1.7,1 of 1,0x0,5,
+H-Stock-saw/012_yn.nc,H-Stock-saw,012,Jaw-177,y-,20x5x18,1,1.7,1 of 1,0x0,5,
+H-Stock-saw/013_zn.nc,H-Stock-saw,013,Fence-234,z-,49x8x19,4,3.6,1 of 1,42x0,19,
+H-Stock-saw/014_zn.nc,H-Stock-saw,014,Fence-177,z-,397x8x19,9,6.6,1 of 1,390x0,19,
+H-Stock-saw/019_zn.nc,H-Stock-saw,019,Index bracket,z-,20x19x35.5,1,1.6,1 of 1,0x0,36,
+H-Stock-saw/019_zp.nc,H-Stock-saw,019,Index bracket,z+,20x19x35.5,1,1.6,1 of 1,0x0,36,
+H-Stock-saw/020_zn.nc,H-Stock-saw,020,Index finger,z-,6x18x21.5,2,1.9,1 of 1,13x0,22,
+H-Stock-saw/027_zn.nc,H-Stock-saw,027,Sole plate,z-,712x602x10,10,3.2,1 of 2,688x38,10,"one hole of 5 mm more than on the drawing, for the pin"
+H-Stock-saw/027_zn_2.nc,H-Stock-saw,027,Sole plate,z-,712x602x10,9,2.9,2 of 2,688x460,10,"zero in a hole of an earlier set-up, part turned by 180 degrees"
 H-Turning/001_yn.nc,H-Turning,001,"Column, after welding",y-,350x270x365,10,3.7,1 of 1,328x88,270,drill after welding
 H-Turning/001_zn.nc,H-Turning,001,"Column, after welding",z-,350x270x365,48,23.9,1 of 1,338x258,365,"drill after welding; drill dia 4.2 ground flat, 1.5 mm left under the hole; no spot drill beside the tall block: start with three short pecks; slim chuck extension"
 H-Turning/001_zp.nc,H-Turning,001,"Column, after welding",z+,350x270x365,6,3.0,1 of 1,39x38,365,drill after welding
@@ -1384,7 +1384,7 @@ N15/021_yn.nc,N15,021,sealed twin pouch,y-,164x145x100,2,1.7,1 of 1,60x0,145,
 N15/021_zn.nc,N15,021,sealed twin pouch,z-,164x145x100,9,3.3,1 of 1,154x135,100,
 N15/022_xp.nc,N15,022,feed hook,x+,12x38x12,2,2.0,1 of 1,28x0,12,
 N15/023_xn.nc,N15,023,return hook,x-,12x38x12,2,2.0,1 of 1,28x0,12,
-N15/024_zn.nc,N15,024,lifting rim,z-,190x145x10,9,4.7,1 of 1,154x135,10,
+N15/024_zn.nc,N15,024,lifting rim,z-,190x190x10,9,2.9,1 of 1,154x135,10,stepped block: outline first
 N15/025_xp.nc,N15,025,feed jaw,x+,14x38x27,2,2.2,1 of 1,28x0,14,
 N15/025_zn.nc,N15,025,feed jaw,z-,14x38x27,2,1.9,1 of 1,28x0,27,
 N15/026_xn.nc,N15,026,return jaw,x-,14x38x27,2,2.2,1 of 1,28x0,14,
@@ -1599,7 +1599,7 @@ S-Dry-exchange/003_zn.nc,S-Dry-exchange,003,Magnet carriage,z-,72x80x10,4,1.5,1 
 S-Dry-exchange/004_zn.nc,S-Dry-exchange,004,Continuous slip sheet,z-,170x580x4,8,2.4,1 of 1,570x0,4,
 S-Dry-exchange/004_zp.nc,S-Dry-exchange,004,Continuous slip sheet,z+,170x580x4,3,1.7,1 of 1,174x0,4,
 S-Dry-exchange/005_zp.nc,S-Dry-exchange,005,Keeper,z+,110x120x4,2,1.7,1 of 1,58x53,4,
-S-Dry-exchange/006_zp.nc,S-Dry-exchange,006,Dedicated liner bottom,z+,144x120x64,8,2.8,1 of 1,100x86,64,stepped block: outline first
+S-Dry-exchange/006_zp.nc,S-Dry-exchange,006,Dedicated liner bottom,z+,144x150x64,8,2.8,1 of 1,86x100,64,stepped block: outline first
 S-Dry-exchange/011_zp.nc,S-Dry-exchange,011,Sealed return,z+,110x96x54,6,2.3,1 of 1,100x86,54,
 S-Dry-exchange/017_zn.nc,S-Dry-exchange,017,"Fence (-85, -92)",z-,10x184x94,3,1.9,1 of 1,174x0,94,
 S-Dry-exchange/017_zp.nc,S-Dry-exchange,017,"Fence (-85, -92)",z+,10x184x94,3,1.8,1 of 1,174x0,94,

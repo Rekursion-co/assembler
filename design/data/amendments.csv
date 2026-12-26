@@ -309,6 +309,11 @@ H-Polymer,sliding barrel,square bar instead of round,"Its guide is a bought rail
 H-Polymer,Shutter tape drum + Shutter hoist motor,load path added,Drum on the hoist motor shaft.
 H-Stock-saw,Phase mark,removed,"Etched on the blade, not a part."
 H-Stock-saw,Slitting blade,steel to bought,"A saw blade is bought. It is clamped between two flanges on a 20 mm nose, the two small screws would have needed holes in the hard blade."
+H-Stock-saw,Encoded stop,resized on x,"A bar of 440 mm did not get past it into the bed: the real screw of the lock hangs 1 mm over the bar. Lower and thinner, it lets the bar in with 3 mm to spare."
+H-Stock-saw,Encoded stop,resized on z,"A bar of 440 mm did not get past it into the bed: the real screw of the lock hangs 1 mm over the bar. Lower and thinner, it lets the bar in with 3 mm to spare."
+H-Stock-saw,Index motor,resized on z,The slide lay on the bar with no room at all and met the housing of the arbor by half a millimetre. Now it has 1.5 mm over the bar and 0.5 mm under the housing.
+H-Stock-saw,Index bracket,resized on z,The slide lay on the bar with no room at all and met the housing of the arbor by half a millimetre. Now it has 1.5 mm over the bar and 0.5 mm under the housing.
+H-Stock-saw,Index finger,resized on z,The slide lay on the bar with no room at all and met the housing of the arbor by half a millimetre. Now it has 1.5 mm over the bar and 0.5 mm under the housing.
 H-Turning,Encoder,removed,"Not needed: the motor of the axis has an encoder of its own, and the axis homes after power-up."
 H-Turning,Screw,removed,"The feed is the ball screw beside the tool block, screwed to it by its nut. The rod that the study had drawn here does nothing."
 H-Turning,Carriage,enlarged,Foot beside the tool block for the four screws into the roller table.
@@ -625,6 +630,9 @@ N14,cup -74 20,rubber to bought,Purchased cup with a threaded fitting.
 N14,cup 74 -20,rubber to bought,Purchased cup with a threaded fitting.
 N14,cup 74 20,rubber to bought,Purchased cup with a threaded fitting.
 N15,brake servo,removed,The belt axis is now one bought unit with its own braked motor on the end.
+N15,lifting rim,enlarged,"A lip to take it by, so that a gripper can load it as well as a hand."
+N15,lifting rim,steel to aluminium,The pack is lifted by hand or gripper. Steel made it 1.4 kg heavier for no gain.
+N15,lifting rim foot,steel to aluminium,The pack is lifted by hand or gripper. Steel made it 1.4 kg heavier for no gain.
 N15,guide-1,resized on z,"Deeper and longer, so that the rail of the lift drive lies on it over its whole width and takes two rows of screws."
 N15,guide-1,resized on y,"Deeper and longer, so that the rail of the lift drive lies on it over its whole width and takes two rows of screws."
 N15,guided truck,resized on x,"Wider on the left, so that the carriage of the belt axis lies on it with all four screws."
@@ -750,6 +758,7 @@ N20,Cleat10,resized on y,"Narrower than the belt, so that it passes between the 
 N20,Cleat11,resized on y,"Narrower than the belt, so that it passes between the side plates."
 N20,Cleat12,resized on y,"Narrower than the belt, so that it passes between the side plates."
 N20,Elevator foot,resized on y,The rear curb stood on 1 mm of the foot. It now stands on its full thickness.
+S-Dry-exchange,End 56,enlarged,"A lip to take it by, so that a gripper can load it as well as a hand."
 S-Dry-exchange,Lid bridge,glass to pc,"Guard panel in polycarbonate, drilled and screwed to steel angles."
 S-Dry-exchange,Magnet carriage,bought to aluminium,"Plain bracket, plate or block, machined. There is no catalogue part to buy for it."
 S-Reference-witness,Encoder scale,glass to bought,Purchased scale with its own mounting holes.
@@ -846,9 +855,11 @@ N12,LForcePad,weight 0.03 to 0.21 kg,"Its size or material had changed, its weig
 N12,RForcePad,weight 0.03 to 0.21 kg,"Its size or material had changed, its weight had not."
 N13,Ram0,weight 0.09 to 0.15 kg,"Its size or material had changed, its weight had not."
 N13,Ram1,weight 0.09 to 0.15 kg,"Its size or material had changed, its weight had not."
+N15,lifting rim,weight 2.16 to 0.74 kg,"Its size or material had changed, its weight had not."
 N15,guide-1,weight 0.11 to 0.66 kg,"Its size or material had changed, its weight had not."
 N15,guide1,weight 0.11 to 0.26 kg,"Its size or material had changed, its weight had not."
 N15,guided truck,weight 1.11 to 1.59 kg,"Its size or material had changed, its weight had not."
+N15,lifting rim foot,weight 0.21 to 0.07 kg,"Its size or material had changed, its weight had not."
 N16,Scope arm,weight 0.05 to 0.15 kg,"Its size or material had changed, its weight had not."
 N16,Service block,weight 0.26 to 0.69 kg,"Its size or material had changed, its weight had not."
 N18,Lift guide-1,weight 0.08 to 0.23 kg,"Its size or material had changed, its weight had not."

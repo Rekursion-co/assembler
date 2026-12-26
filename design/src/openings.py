@@ -212,6 +212,53 @@ def ways(solid, real=False):
     return out
 
 
+def room():
+    """More places at the front that stay free for loading, inputs/loading_room.csv: (north, x0, x1, z0, z1, machine)."""
+    with open(H / 'inputs/loading_room.csv', encoding='utf-8', newline='') as f:
+        return [
+            (r['side'] == 'north', *(float(r[k]) for k in ('x0', 'x1', 'z0', 'z1')), r['machine'])
+            for r in csv.DictReader(f)
+        ]
+
+
+def slanting(g):
+    """Long pieces that go in slanting, inputs/loading_ways.csv: x and z of the lower front edge in the machine and the angle, nose down.
+    What do they meet on the way, with everything at its real size and that much air over and under them?"""
+    EX, GONE = real_bodies(g)
+    pose = {r['machine']: int(r['pose'] or 0) for r in csv.DictReader(open(H / 'data/openings.csv', encoding='utf-8'))}
+    out = []
+    for r in csv.DictReader(open(H / 'inputs/loading_ways.csv', encoding='utf-8')):
+        m, air = r['machine'], float(r['air'])
+        o = g[m]['poses'][pose[m]]
+        place = lambda p: np.array(p['centre'], float) + np.array((o.get(p['group']) or [0, 0, 0])[:3], float)
+        goods = [p for p in g[m]['parts'] if p['payload'] and p['group'] == r['piece']]
+        lo = np.min([place(p) - np.array(p['size']) / 2 for p in goods], axis=0)
+        hi = np.max([place(p) + np.array(p['size']) / 2 for p in goods], axis=0)
+        long, wide, high = hi - lo
+        P = [p for p in g[m]['parts'] if not p['payload'] and p['id'] not in GONE.get(m, ())] + EX.get(m, [])
+        P = [
+            p for p in P if abs(place(p)[1] - (lo[1] + hi[1]) / 2) < (wide + p['size'][1]) / 2 - 0.5
+        ]  # beside it is another matter
+        mid = np.array([place(p)[[0, 2]] for p in P])
+        half = np.array([p['size'] for p in P], float)[:, [0, 2]] / 2
+        way = np.array([[float(v) for v in q.split()] for q in r['way'].split('|')])
+        s = -1 if r['nose'] == '-x' else 1
+        met = {}
+        for a, b in zip(way, way[1:]):
+            for u in np.linspace(0, 1, int(max(abs(b - a) / (3, 1, 0.5))) + 2):
+                x, z, deg = a + (b - a) * u
+                c, d = np.cos(np.radians(deg)), np.sin(np.radians(deg))
+                along, up = np.array([s * c, -d]), np.array([s * d, c])
+                to = mid - ([x, z] - along * long / 2 + up * high / 2)
+                size = np.array([long / 2, high / 2 + air])
+                R = np.abs(np.array([along, up]))
+                hit = np.all(np.abs(to) < half + size @ R - 0.01, axis=1)
+                hit &= np.all(np.abs(to @ np.array([along, up]).T) < size + half @ R.T - 0.01, axis=1)
+                met.update((P[i]['name'], f'at x {x:.0f}') for i in np.flatnonzero(hit))
+        out += [(m, f"{r['piece']} meets {n} {w}") for n, w in met.items()]
+    return out
+
+
 def straps(rows):
     return [(i, r) for i, r in enumerate(rows) if r[0].startswith('Nose web')]
 
@@ -233,7 +280,7 @@ def main():
         (w['side'] == 'north', w['x0'] - SIDE, w['x1'] + SIDE, w['z0'] - 5, w['z1'] + 5, w['machine'])
         for w in W
         if w['piece'] != 'none'
-    ]
+    ] + room()
     # what a machine moves out through the front stays free as well
     G = rails.world()
     src = json.loads((H / 'data/source.json').read_text())
@@ -441,6 +488,19 @@ def check():
             )
         ]
     )
+    bad += [
+        (m, 'room for loading taken by ' + r[0])
+        for north, x0, x1, z0, z1, m in room()
+        for r in rows
+        if (r[2] > 1500) == north
+        and r[2] < 2136 - 1
+        and r[2] + r[5] > 864 + 1
+        and r[1] < x1
+        and r[1] + r[4] > x0
+        and r[3] < z1
+        and r[3] + r[6] > z0
+    ]
+    bad += slanting(json.loads((H / 'data/source.json').read_text()))
     bad += [
         (n, 'stands in the aisle')
         for n, a, b in control_rails()

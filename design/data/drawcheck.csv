@@ -428,21 +428,21 @@ H-Polymer,037,Corner block lid wall-1 1,2,4,agrees
 H-Polymer,039,Corner block lid 1,1,4,agrees
 H-Polymer,040,Corner block lid 2,1,4,agrees
 H-Polymer,041,Corner block header lid 1,2,3,agrees
-H-Stock-saw,001,Bed,1,44,agrees
-H-Stock-saw,003,Way160,1,8,agrees
-H-Stock-saw,004,Cassette,1,23,agrees
-H-Stock-saw,005,Tow beam,1,6,agrees
-H-Stock-saw,007,Strike,1,2,agrees
-H-Stock-saw,008,Insert-234,1,8,agrees
-H-Stock-saw,009,Insert-177,1,15,agrees
-H-Stock-saw,010,Jaw-234,2,1,agrees
-H-Stock-saw,012,Fence-234,1,4,agrees
-H-Stock-saw,013,Fence-177,1,11,agrees
-H-Stock-saw,016,Blank,1,0,agrees
-H-Stock-saw,017,Tail,1,0,agrees
-H-Stock-saw,018,Index bracket,1,2,agrees
-H-Stock-saw,019,Index finger,1,2,agrees
-H-Stock-saw,026,Sole plate,1,18,agrees
+H-Stock-saw,001,Bed,1,52,agrees
+H-Stock-saw,003,Way-212,2,8,agrees
+H-Stock-saw,005,Cassette,1,23,agrees
+H-Stock-saw,006,Tow beam,1,6,agrees
+H-Stock-saw,008,Strike,1,2,agrees
+H-Stock-saw,009,Insert-234,1,8,agrees
+H-Stock-saw,010,Insert-177,1,15,agrees
+H-Stock-saw,011,Jaw-234,2,1,agrees
+H-Stock-saw,013,Fence-234,1,4,agrees
+H-Stock-saw,014,Fence-177,1,9,agrees
+H-Stock-saw,017,Blank,1,0,agrees
+H-Stock-saw,018,Tail,1,0,agrees
+H-Stock-saw,019,Index bracket,1,2,agrees
+H-Stock-saw,020,Index finger,1,2,agrees
+H-Stock-saw,027,Sole plate,1,18,agrees
 H-Turning,001,Column,1,64,agrees
 H-Turning,003,Ram,1,7,agrees
 H-Turning,004,Cassette seat,1,6,agrees

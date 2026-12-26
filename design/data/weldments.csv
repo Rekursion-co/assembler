@@ -102,7 +102,7 @@ H-Polymer,001,9,17,z,+,398,0,mill,2.69,3.0,length class A 1 + 20 minutes over 29
 H-Polymer,001,10,6,z,+,398,0,mill,2.69,3.0,length class A 1 + 20 minutes over 290 mm,lid,6 x 580 x 393
 H-Stock-saw,001,1,1,z,-,0,1,mill,1.5,1.5,flatness class E,Sole plate,700 x 510 x 11.5
 H-Stock-saw,001,2,29,x,-,645,0,mill,3.4,3.5,length class A 2 + 20 minutes over 240 mm,Lot and length camera,31.5 x 30 x 240
-H-Stock-saw,001,3,1,z,+,10,0,shim,1.5,0.0,flatness class E,Linear motor guide; Way160; Z screw column,700 x 510 x 11.5
+H-Stock-saw,001,3,1,z,+,10,0,shim,1.5,0.0,flatness class E,Linear motor guide; Way-212; Way160; Z screw column,700 x 510 x 11.5
 H-Turning,001,1,1,z,-,0,1,mill,1.0,1.0,flatness class E,Sole plate; bracket,350 x 270 x 16
 H-Turning,001,2,2,y,+,252,0,mill,3.04,3.5,length class A 1 + 20 minutes over 350 mm,Rear,100 x 48.5 x 351.5
 H-Turning,001,3,1,z,+,15,0,shim,1.0,0.0,flatness class E,Corner block Door Bed 1; Corner block Door Bed 2; Corner block Shield -169 Bed 1; Corner block Shield -169 Bed 2; Corner block Shield 164 Bed 1; Corner block Shield 164 Bed 2; Door; Guided electric lift; Optical gauge; Rear; Shield -169; Shield 164; Slide riser,350 x 270 x 16

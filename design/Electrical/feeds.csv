@@ -51,8 +51,8 @@ H-Mill-drill logic,P-L3,rail H-Mill-drill,electronics,24,0.08,1.0,blade fuse,0.7
 H-Mill-drill switched,P-S4,rail H-Mill-drill,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,6.1,0.0
 H-Polymer logic,P-L1,rail H-Polymer,electronics,24,0.52,1.0,blade fuse,0.75,5.8,0.65
 H-Polymer switched,P-S2,rail H-Polymer,loads that a stop switches off,24,3.36,5.0,blade fuse,1.0,5.8,3.17
-H-Stock-saw logic,P-L3,rail H-Stock-saw,electronics,24,0.39,1.0,blade fuse,0.75,6.8,0.57
-H-Stock-saw switched,P-S3,rail H-Stock-saw,loads that a stop switches off,24,0.64,1.0,blade fuse,0.75,6.8,0.94
+H-Stock-saw logic,P-L3,rail H-Stock-saw,electronics,24,0.39,1.0,blade fuse,0.75,6.9,0.58
+H-Stock-saw switched,P-S3,rail H-Stock-saw,loads that a stop switches off,24,0.64,1.0,blade fuse,0.75,6.9,0.96
 H-Turning logic,P-L1,rail H-Turning,electronics,24,0.17,1.0,blade fuse,0.75,5.6,0.21
 H-Turning switched,P-S4,rail H-Turning,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,5.6,0.0
 L-Dispatch-station logic,P-L2,rail L-Dispatch-station,electronics,24,1.08,2.0,blade fuse,0.75,3.4,0.8

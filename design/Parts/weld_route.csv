@@ -268,18 +268,18 @@ H-Polymer,001,14,BENCH,"Faces between uprights stay as rolled: x = 128 on D, for
 H-Polymer,001,15,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
 H-Polymer,001,16,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
 H-Stock-saw,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0
-H-Stock-saw,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",6.0
-H-Stock-saw,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,12.0
-H-Stock-saw,001,4,WELD,"Weld S1, S2 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",11.6
+H-Stock-saw,001,2,BENCH,"Brush the seam places with stainless wire and wipe them with acetone, no more than 8 hours before welding. Mark the letters",4.0
+H-Stock-saw,001,3,WELD,Clamp piece A flat on the welding table. Set the others with squares. Tack each corner. Check: square within 0.6 mm on 100 mm,9.0
+H-Stock-saw,001,4,WELD,"Weld S1 in this order, TIG, filler 5356. In each seam first two opposite sides, then the other two. Wait until the metal is under 100 degrees before the next seam",4.4
 H-Stock-saw,001,5,WELD,"Leave it clamped until it is hand warm. Look at every seam: closed, no crack, no hole. Throat gauge on each",5
 H-Stock-saw,001,6,INSPECT,"Measure: every face of the face table, before any milling, from the datum side. Write down how far it has moved. A face may be off by as much as its metal to spare. More: bend it cold in the press, measure again. A crack: grind out, weld again",9.0
 H-Stock-saw,001,7,MILL,"Clamp with the datum side z = 0 up, on three supports, shim where it does not touch, do not bend it. Rough the datum to 0.5 mm over: H-Stock-saw/001_zp_face.nc, first part",47.5
 H-Stock-saw,001,8,REST,Loosen all clamps. Let it lie for a night. The rough cut and the rest let the stress of the seams out,10.0
 H-Stock-saw,001,9,MILL,Clamp again lightly. Finish the datum z = 0: flat within 0.05,47.5
-H-Stock-saw,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 42 holes and bores of this side: H-Stock-saw/001_zn.nc, same clamping",8.0
-H-Stock-saw,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 645 on C to size: H-Stock-saw/001_xp_face.nc. ",9.5
+H-Stock-saw,001,10,MILL,"Stand it on the datum or on a milled face, tool from above. Then the 50 holes and bores of this side: H-Stock-saw/001_zn.nc, same clamping",8.0
+H-Stock-saw,001,11,MILL,"Stand it on the datum or on a milled face, tool from the side x = 0. Mill x = 645 on B to size: H-Stock-saw/001_xp_face.nc. ",9.5
 H-Stock-saw,001,12,MILL,"Stand it on the datum or on a milled face, tool from the side x = 700. Then the 2 holes and bores of this side: H-Stock-saw/001_xn.nc, same clamping",8.0
-H-Stock-saw,001,13,BENCH,"Faces between uprights stay as rolled: z = 10 on A, for Linear motor guide, Way160, Z screw column. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",18.0
+H-Stock-saw,001,13,BENCH,"Faces between uprights stay as rolled: z = 10 on A, for Linear motor guide, Way-212, Way160. Measure their height over the datum when the part goes on and lay shims under it, to 0.05",24.0
 H-Stock-saw,001,14,FINISH,"Break the edges, blow out the threads, wash. clear anodise 10 um, mask bores",5
 H-Stock-saw,001,15,INSPECT,Measure after the inspection plan. Write the movement of the first part into the test record,5
 H-Turning,001,1,SAW,"Cut the pieces to the blank sizes of the table. No holes, no threads, no bores yet",0

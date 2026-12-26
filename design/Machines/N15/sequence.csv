@@ -3,7 +3,7 @@ step,fit,units,members,route,path,joints,minutes
 1,021 sealed twin pouch (start a bench sub-assembly),1,21,,place in bench vice or on datum plate,,2
 2,010 feedseal,1,30,"[[2, 1, 0]]",-z,N15-E020:screw 1xM4x12 2.8 Nm,1.4
 3,016 returnseal,1,38,"[[2, 1, 0]]",-z,N15-E019:screw 1xM4x12 2.8 Nm,1.4
-4,024 lifting rim,1,22,"[[2, 1, 0]]",-z,N15-E021:screw 9xM4x16 2.8 Nm,4.2
+4,024 lifting rim,1,22 22g,"[[2, 1, 0]]",-z,N15-E021:screw 9xM4x16 2.8 Nm,4.2
 5,021 sealed twin pouch (start a bench sub-assembly),1,21,,place in bench vice or on datum plate,,2
 6,001 sole,1,1 2 4 6 8,"[[2, 1, 0]]",-z,N15-B001-1:screw 12xM5x12 5.5 Nm,7.2
 7,002 leak tape,1,23,"[[2, 1, 0]]",-z,N15-E001:screw 6xM4x8 2.8 Nm,3.1

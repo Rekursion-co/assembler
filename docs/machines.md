@@ -44,7 +44,7 @@ Turn raw metal and plastic into parts.
 | [H-Form-press](../design/Machines/H-Form-press/README.md) Sheet folding press | Picks one sheet, seats it on two edges, clamps it and folds it by wiping. | 41 | 4 | E1 | F130 |
 | [H-Mill-drill](../design/Machines/H-Mill-drill/README.md) Mill and drill | Drills and mills small pallets behind a closed sash. Travel is 84 x 70 x 35 mm. | 34 | 5 | E1 |  |
 | [H-Polymer](../design/Machines/H-Polymer/README.md) 3D printer | Loads a sheet, prints a plastic part on it, breaks it free and passes the sheet on. | 42 | 7 | E1 | F30, F54 |
-| [H-Stock-saw](../design/Machines/H-Stock-saw/README.md) Stock saw | Clamps a small aluminium bar and saws a blank off it, keeping both pieces. | 26 | 5 | E1 | F15, F40 |
+| [H-Stock-saw](../design/Machines/H-Stock-saw/README.md) Stock saw | Clamps a small aluminium bar and saws a blank off it, keeping both pieces. | 27 | 5 | E1 | F15, F40 |
 | [H-Turning](../design/Machines/H-Turning/README.md) Spacer lathe | Parts short spacers off a tube and measures their length and bore. | 31 | 3 | E1 | F40 |
 
 ## Circuits and compute

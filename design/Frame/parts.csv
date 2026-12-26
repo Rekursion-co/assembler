@@ -23,24 +23,24 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 022,Nest spacer,21,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
 023,Nest spacer,22,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,150.0,10
 024,Nest spacer,23,MAKE,EN AW-6082-T651,242x502x3,0.984,"clear anodise 10 um, mask bores",mechanical,75.0,2
-025,Edge standard,24,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,48
-026,Edge standard,25,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,48
-027,Edge standard,26,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,48
-028,Edge standard,27,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,48
-029,Edge standard,28,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,38
-030,Edge standard,29,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-031,Edge standard,30,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,42
-032,Edge standard,31,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,30
-033,Edge standard,32,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,38
-034,Edge standard,33,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-035,Edge standard,34,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-036,Edge standard,35,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-037,Edge standard,36,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-038,Edge standard,37,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-039,Edge standard,38,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-040,Edge standard,39,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,36
-041,Edge standard,40,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,30
-042,Edge standard,41,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9371,38
+025,Edge standard,24,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,48
+026,Edge standard,25,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,48
+027,Edge standard,26,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,48
+028,Edge standard,27,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,48
+029,Edge standard,28,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,38
+030,Edge standard,29,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+031,Edge standard,30,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,42
+032,Edge standard,31,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,30
+033,Edge standard,32,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,38
+034,Edge standard,33,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+035,Edge standard,34,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+036,Edge standard,35,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+037,Edge standard,36,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+038,Edge standard,37,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+039,Edge standard,38,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+040,Edge standard,39,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,36
+041,Edge standard,40,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,30
+042,Edge standard,41,MAKE,"steel, S250 sheet and S350 tube",30x30x2760,6.51,primer and one coat,mechanical,9369,38
 043,Shelf panel,42,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,523,10
 044,Shelf panel,43,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,542,10
 045,Shelf panel,44,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,502,8
@@ -54,7 +54,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 053,Shelf panel,52,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,846,12
 054,Shelf panel,53,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,482,11
 055,Shelf panel,54,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,557,14
-056,Shelf panel,55,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,526,12
+056,Shelf panel,55,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,527,12
 057,Shelf panel,56,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,11
 058,Shelf panel,57,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,338,14
 059,Shelf panel,58,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,349,6
@@ -63,8 +63,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 062,Shelf panel,61,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,497,8
 063,Shelf panel,62,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,423,10
 064,Shelf panel,63,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,8
-065,Shelf panel,64,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,418,8
-066,Shelf panel,65,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,533,10
+065,Shelf panel,64,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,404,8
+066,Shelf panel,65,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,527,10
 067,Shelf panel,66,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,534,8
 068,Shelf panel,67,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,548,12
 069,Shelf panel,68,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,11
@@ -149,14 +149,14 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 148,Shelf panel,147,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,6
 149,Shelf panel,148,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,4
 150,Shelf panel,149,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,3
-151,Deck beam,150,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,40
-152,Deck beam,151,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,56
-153,Deck beam,152,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,48
-154,Deck beam,153,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,48
-155,Deck beam,154,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,48
-156,Deck beam,155,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,48
-157,Deck beam,156,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,48
-158,Deck beam,157,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6015,40
+151,Deck beam,150,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,40
+152,Deck beam,151,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,56
+153,Deck beam,152,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,48
+154,Deck beam,153,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,48
+155,Deck beam,154,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,48
+156,Deck beam,155,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,48
+157,Deck beam,156,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,48
+158,Deck beam,157,MAKE,"steel, S250 sheet and S350 tube",100x2928x100,69.81,primer and one coat,mechanical,6014,40
 159,Roof tie,158,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
 160,Roof tie,159,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
 161,Roof tie,160,MAKE,"steel, S250 sheet and S350 tube",40x2992x40,9.87,primer and one coat,mechanical,500,16
@@ -391,22 +391,22 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 390,Tunnel riser,456,MAKE,S275JR,120x6x466,2.6338,zinc phosphate and oil,mechanical,4100.0,0
 391,Tunnel riser,457,MAKE,S275JR,60x4x466,0.8779,zinc phosphate and oil,mechanical,4100.0,6
 392,Tunnel riser,458,MAKE,S275JR,76x6x466,1.6681,zinc phosphate and oil,mechanical,4100.0,0
-393,Deck foot,459,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-394,Deck foot,460,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-395,Deck foot,461,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-396,Deck foot,462,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-397,Deck foot,463,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-398,Deck foot,464,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-399,Deck foot,465,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-400,Deck foot,466,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-401,Deck foot,467,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-402,Deck foot,468,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-403,Deck foot,469,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-404,Deck foot,470,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-405,Deck foot,471,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-406,Deck foot,472,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-407,Deck foot,473,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
-408,Deck foot,474,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8930,10
+393,Deck foot,459,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+394,Deck foot,460,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+395,Deck foot,461,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+396,Deck foot,462,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+397,Deck foot,463,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+398,Deck foot,464,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+399,Deck foot,465,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+400,Deck foot,466,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+401,Deck foot,467,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+402,Deck foot,468,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+403,Deck foot,469,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+404,Deck foot,470,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+405,Deck foot,471,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+406,Deck foot,472,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+407,Deck foot,473,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
+408,Deck foot,474,MAKE,"steel, S250 sheet and S350 tube",100x50x793,10.12,primer and one coat,mechanical,8927,10
 409,Sill,475,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
 410,Sill,476,MAKE,"steel, S250 sheet and S350 tube",660x50x100,8.42,primer and one coat,mechanical,4100,12
 411,Sill,477,MAKE,"steel, S250 sheet and S350 tube",550x50x100,7.1,primer and one coat,mechanical,4100,8
@@ -735,8 +735,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 734,Nose web 589.1,800,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,1
 735,Nose web 590.1,801,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
 736,Nose web 591.1,802,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
-737,Nose web 592.1,803,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
-738,Nose web 593.1,804,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+737,Nose web 592.1,803,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,2
+738,Nose web 593.1,804,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
 739,Nose web 594.1,805,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,50.0,3
 740,Nose web 595.1,806,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,2
 741,Nose web 596.1,807,MAKE,S275JR,72x5x469,1.3254,zinc phosphate and oil,mechanical,150.0,3

@@ -67,8 +67,7 @@ H-Polymer,001,27,C,shutter guide1,6 x 12 x 386,6 x 12 x 386
 H-Polymer,001,6,D,wall-1,6 x 580 x 390,6 x 580 x 393
 H-Polymer,001,17,E,wall1,6 x 580 x 390,9.5 x 580 x 393
 H-Stock-saw,001,1,A,Bed,700 x 510 x 10,700 x 510 x 11.5
-H-Stock-saw,001,2,B,Way-212,42 x 260 x 106,42 x 260 x 106
-H-Stock-saw,001,29,C,Gauge mast,28 x 30 x 240,31.5 x 30 x 240
+H-Stock-saw,001,29,B,Gauge mast,28 x 30 x 240,31.5 x 30 x 240
 H-Turning,001,1,A,Bed,350 x 270 x 15,350 x 270 x 16
 H-Turning,001,2,B,Column,100 x 45 x 350,100 x 48.5 x 351.5
 L-Dispatch-station,001,1,A,Base,184 x 338 x 8,184 x 338 x 9

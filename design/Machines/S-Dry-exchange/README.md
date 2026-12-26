@@ -6,7 +6,8 @@ Digital detail is complete: 30 items (22 made, 8 bought), 19 screwed joints, low
 
 ## Decisions
 
-- 9 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
+- End 56 + End 56 foot: one purchased item
+- 10 parts are the work, a sample or a loose tool. They rest in the machine and are not fastened to it.
 - 12 joints between touching parts of the same material become single machined pieces.
 
 ## Still needs physical or vendor evidence
