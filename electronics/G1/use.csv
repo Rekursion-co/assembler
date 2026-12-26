@@ -1,0 +1,19 @@
+machine,item,old,quantity,sensors,at_mm,next_mm,space_mm,body_mm,wire_room_mm,fits,use,why
+C-Board-production,Seat optical switch-1,EX-14A-PN,1,X,15,,5x30x13,29.5x10x4.8,0.5,yes,no,"the body fits, but there is no room for the wires at its end: the bought one stays until somebody finds 2.5 mm"
+C-Board-production,Seat optical switch1,EX-14A-PN,1,X,15,,5x30x13,29.5x10x4.8,0.5,yes,no,"the body fits, but there is no room for the wires at its end: the bought one stays until somebody finds 2.5 mm"
+C-Offline-controls,Seat detector,EX-14A-PN,1,X,15,,30x12x15,29.5x10x4.8,0.5,yes,no,"the body fits, but there is no room for the wires at its end: the bought one stays until somebody finds 2.5 mm"
+E-Drive,Index head,EX-14A-PN,1,X,10,,44x18x10,29.5x10x4.8,14.5,yes,yes,
+E-Storage,Flag reader,EX-14A-PN,1,X,10,,12x10x14,29.5x10x4.8,-15.5,no,no,too long for this place: the bought one stays
+H-Mill-drill,Part eye,EX-14A-PN,1,X,12,,15x24x16,29.5x10x4.8,-5.5,no,no,too long for this place: the bought one stays
+N01,Part eye,EX-14A-PN,1,X,12,,12x36x20,29.5x10x4.8,6.5,yes,yes,
+N03,stackProbe,EX-14A-PN,1,X,15,,18x18x8,29.5x10x4.8,-11.5,no,no,too long for this place: the bought one stays
+N05,Part eye,EX-14A-PN,1,X,12,,30x10x30,29.5x10x4.8,0.5,yes,no,"the body fits, but there is no room for the wires at its end: the bought one stays until somebody finds 2.5 mm"
+N09,Part eye,EX-14A-PN,1,X,12,,40x24x10,29.5x10x4.8,10.5,yes,yes,
+N10,Part eye,EX-14A-PN,1,X,12,,40x12x24,29.5x10x4.8,10.5,yes,yes,
+S-Dry-exchange,entry seat reader,EX-14A-PN,1,X,15,,24x30x34,29.5x10x4.8,4.5,yes,yes,
+S-Dry-exchange,exit seat reader,EX-14A-PN,1,X,15,,24x30x34,29.5x10x4.8,4.5,yes,yes,
+N02,Beam sender and receiver,EX-19B-PN,32,S R,288,230,12x10x86,29.5x10x4.8,56.5,yes,yes,
+N13,Gap eye0 and Gap eye1,EX-19B-PN,1,S R,300,,20x16x32,29.5x10x4.8,2.5,yes,yes,
+N17,Beam -120 and Beam 106,EX-19B-PN,1,S R,226,,14x14x20,29.5x10x4.8,-9.5,no,no,too long for this place: the bought one stays
+N18,Clear beam outer and inner,EX-19B-PN,1,S R,600,,24x14x145,29.5x10x4.8,115.5,yes,no,"fits, but 600 mm leave too little light in reserve for a dusty place: the bought one stays"
+S-Service-cassette,DatumEye,EX-19B-PN,1,S R,NO DATA,,22x25x32,29.5x10x4.8,2.5,yes,yes,"the design draws one head only: a whole pair is bought, a whole pair is made"

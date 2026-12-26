@@ -18,12 +18,12 @@ pub struct Fault {
 }
 
 /// Changes every row.
-fn every(change: impl Fn(&mut Row) + Send + Sync + 'static) -> Change {
+pub(crate) fn every(change: impl Fn(&mut Row) + Send + Sync + 'static) -> Change {
     Arc::new(move |t| t.iter_mut().for_each(&change))
 }
 
 /// Changes the first row that fits.
-fn first(
+pub(crate) fn first(
     fits: impl Fn(&Row) -> bool + Send + Sync + 'static,
     change: impl Fn(&mut Row) + Send + Sync + 'static,
 ) -> Change {
@@ -31,7 +31,7 @@ fn first(
 }
 
 /// Keeps only the rows that fit.
-fn keep(fits: impl Fn(&Row) -> bool + Send + Sync + 'static) -> Change {
+pub(crate) fn keep(fits: impl Fn(&Row) -> bool + Send + Sync + 'static) -> Change {
     Arc::new(move |t| {
         let n = t.len();
         t.retain(&fits);
@@ -39,23 +39,27 @@ fn keep(fits: impl Fn(&Row) -> bool + Send + Sync + 'static) -> Change {
     })
 }
 
-fn times(column: &'static str, k: f64) -> impl Fn(&mut Row) {
+pub(crate) fn times(column: &'static str, k: f64) -> impl Fn(&mut Row) {
     move |r| r.set(column, r.f(column) * k)
 }
 
-fn more(column: &'static str, by: f64) -> impl Fn(&mut Row) {
+pub(crate) fn more(column: &'static str, by: f64) -> impl Fn(&mut Row) {
     move |r| r.set(column, r.f(column) + by)
 }
 
-fn set(column: &'static str, value: &'static str) -> impl Fn(&mut Row) {
+pub(crate) fn set(column: &'static str, value: &'static str) -> impl Fn(&mut Row) {
     move |r| r.set(column, value)
 }
 
-fn is(column: &'static str, value: &'static str) -> impl Fn(&Row) -> bool {
+fn swap(column: &'static str, old: &'static str, new: &'static str) -> impl Fn(&mut Row) {
+    move |r| r.set(column, r[column].replace(old, new))
+}
+
+pub(crate) fn is(column: &'static str, value: &'static str) -> impl Fn(&Row) -> bool {
     move |r| &r[column] == value
 }
 
-fn any(_: &Row) -> bool {
+pub(crate) fn any(_: &Row) -> bool {
     true
 }
 
@@ -288,6 +292,374 @@ pub fn list() -> Vec<Fault> {
         "process.axes_commanded",
     );
     plant("price goes up by a tenth", "data/cost_parts_only.csv", every(times("mid_USD", 1.1)), "cost.parts_total");
+
+    plant(
+        "board finisher with poor cameras",
+        "Modules/N21/accuracy.csv",
+        every(times("value", 2.0)),
+        "finisher.placement",
+    );
+    plant(
+        "small nozzle for a heavy part",
+        "Modules/N21/nozzles.csv",
+        first(is("nozzle", "505"), set("heaviest_g", "25")),
+        "finisher.nozzle_hold",
+    );
+    plant("Z motor of a third of the size", "Modules/N21/axes.csv", every(times("holding_Nm", 0.3)), "finisher.torque");
+    plant(
+        "thin plate behind the beam",
+        "Modules/N21/boxes.csv",
+        first(is("part", "back"), more("z1", -50.0)),
+        "finisher.probe_sag",
+    );
+    plant(
+        "nozzle rack 40 mm higher",
+        "Modules/N21/boxes.csv",
+        first(is("part", "nozzle_rack"), more("z1", 40.0)),
+        "finisher.travel",
+    );
+    plant(
+        "a family of bought parts left out",
+        "../planning/sourced.csv",
+        keep(|r| &r["family"] != "switches"),
+        "cost.sourced",
+    );
+    plant(
+        "a price changed after the review",
+        "data/cost_lines.csv",
+        first(|r| r["name"].starts_with("CL57E"), times("mid_USD", 1.2)),
+        "cost.sourced",
+    );
+    plant(
+        "every kind of board needs a hand",
+        "../planning/projects.csv",
+        every(|r| {
+            if &r["program"] == "yes" {
+                r.set("left_for_hands", "a pin");
+            }
+        }),
+        "finisher.projects",
+    );
+    plant("cables twice as thick", "Modules/N21/chain.csv", every(times("diameter_mm", 1.3)), "finisher.chain_fill");
+    plant(
+        "a rail box moved into its machine",
+        "../electronics/R1/room.csv",
+        first(is("rail", "N18"), more("y", 150.0)),
+        "rail_board.room",
+    );
+    plant(
+        "one board more on a rail than its box holds",
+        "../electronics/R1/room.csv",
+        first(is("boards", "3"), set("box", "170x130x60")),
+        "rail_board.room",
+    );
+    plant(
+        "a hole forgotten in a table",
+        "Modules/N21/holes.csv",
+        keep(|r| !(&r["part"] == "x_tray" && r.f("x") > 80.0 && r.f("x") < 100.0)),
+        "finisher.holes",
+    );
+    plant(
+        "ramp of a home flag too low",
+        "Modules/N21/home.csv",
+        first(any, set("ramp_high", "5")),
+        "finisher.home_switch",
+    );
+    plant(
+        "screw of N21 at the edge of the plate",
+        "Modules/N21/joints.csv",
+        first(is("into", "N18 sole plate"), |r| {
+            let p = r["places"].replace("128 -276", "128 -290");
+            r.set("places", p);
+        }),
+        "finisher.plate_edge",
+    );
+    const CARD: &str = "../electronics/panel_card.csv";
+    let panel = "finisher.panels";
+    plant("two wires of the panel card swapped", CARD, first(is("to", "26"), set("to", "27")), panel);
+    plant(
+        "another resistor beside the kind of the panel",
+        CARD,
+        first(is("to", "19"), set("through", "22 kOhm 1 %")),
+        panel,
+    );
+    plant(
+        "one piece of a panel is loaded with the program of another kind",
+        "../electronics/F1/cap.csv",
+        first(is("program", "f1_890.bin"), set("program", "f1_44.bin")),
+        panel,
+    );
+    plant("a gate that nobody tests", "../electronics/G1/tests.csv", keep(|r| !r["what"].ends_with("@13")), panel);
+    plant(
+        "limits that forget what the input of the stand takes",
+        "../electronics/T1/tests_1.csv",
+        first(is("what", "3"), set("low", "2.45")),
+        panel,
+    );
+    plant(
+        "the test program stays in a switch",
+        "../electronics/I1/tests.csv",
+        keep(|r| &r["what"] != "i1.bin@4"),
+        panel,
+    );
+    plant(
+        "new thread beside an old one",
+        "Modules/N21/n18_holes.csv",
+        first(any, set("metal_to_next_mm", "2")),
+        "finisher.plate_holes",
+    );
+    plant(
+        "weak beams under the line",
+        "Frame/light.csv",
+        every(|r| {
+            if &r["name"] == "Deck beam" {
+                r.set("safety", "2.1");
+            }
+        }),
+        "finisher.deck_beam",
+    );
+    plant(
+        "half of the probe wires forgotten in one chain",
+        "Modules/N21/chain.csv",
+        first(|r| &r["chain"] == "Y" && r["what"].starts_with("probe"), set("pieces", "32")),
+        "finisher.probes",
+    );
+    plant(
+        "short screws in the walls",
+        "Modules/N21/joints.csv",
+        first(is("into", "wall_west"), times("in_thread_mm", 0.5)),
+        "finisher.threads",
+    );
+
+    plant(
+        "two wires of N21 changed over",
+        "Modules/N21/wires.csv",
+        first(is("net", "S2A"), set("net", "S2B")),
+        "finisher.wiring",
+    );
+    plant(
+        "motors of N21 on each other's plugs",
+        "Modules/N21/wires.csv",
+        every(|r| {
+            let to = match &r["socket"] {
+                "X7" => "X8",
+                "X8" => "X7",
+                _ => return,
+            };
+            r.set("socket", to);
+        }),
+        "finisher.drive_wires",
+    );
+    plant("brake of Z of N21 forgotten", "Modules/N21/wires.csv", keep(|r| &r["net"] != "BR3"), "finisher.drive_wires");
+    plant(
+        "settings of the rail board of N21 for another output",
+        "Modules/N21/setup.csv",
+        first(any, |r| r.set("words", r["words"].replace(" 2200 ", " 2300 "))),
+        "finisher.wiring",
+    );
+    plant(
+        "a pump of twice the current",
+        "Modules/N21/wires.csv",
+        every(|r| {
+            if &r["job"] == "pump" {
+                r.set("amps", "2.4");
+            }
+        }),
+        "finisher.currents",
+    );
+    plant(
+        "rail boards for ten factories",
+        "../electronics/R1/boards.csv",
+        Arc::new(|t| *t = t.iter().cycle().take(10 * t.len()).cloned().collect()),
+        "finisher.hours",
+    );
+    plant(
+        "a limit that the tester cannot reach",
+        "../electronics/R1/tests_MV.csv",
+        first(is("kind", "volts"), set("high", "6.6")),
+        "finisher.limits",
+    );
+
+    plant(
+        "cheap scale of 10 um",
+        "Modules/N22/accuracy.csv",
+        first(|r| r["name"].starts_with("grating"), set("value", "10")),
+        "sensor_maker.distance_reference",
+    );
+    plant(
+        "load cell of a tenth of the class",
+        "Modules/N22/accuracy.csv",
+        first(|r| r["name"].starts_with("cell of 981"), times("value", 5.0)),
+        "sensor_maker.force_reference",
+    );
+    plant(
+        "press without its gearbox",
+        "Modules/N22/axes.csv",
+        first(is("axis", "press"), set("gear", "1")),
+        "sensor_maker.torque",
+    );
+    plant(
+        "thin wire for the lever spring",
+        "Modules/N22/purchased.csv",
+        every(swap("name", "wire 1.4", "wire 1.2")),
+        "sensor_maker.hold",
+    );
+    plant(
+        "spring of a few turns",
+        "Modules/N22/purchased.csv",
+        every(swap("name", "13 turns", "7 turns")),
+        "sensor_maker.spring",
+    );
+    plant(
+        "crosshead of 6 mm",
+        "Modules/N22/boxes.csv",
+        first(is("part", "cross_low"), more("z1", -8.0)),
+        "sensor_maker.press",
+    );
+    plant(
+        "deck of 5 mm",
+        "Modules/N22/boxes.csv",
+        first(is("part", "deck"), more("z0", 7.5)),
+        "sensor_maker.press_gives",
+    );
+    plant(
+        "large sensor below the small cell",
+        "Modules/N22/recipes.csv",
+        first(is("sensor", "F1 222 N"), set("tip", "force_50")),
+        "sensor_maker.overload",
+    );
+    plant(
+        "target 100 mm farther away",
+        "Modules/N22/geometry.csv",
+        first(is("name", "white_y"), more("value", -100.0)),
+        "sensor_maker.places",
+    );
+    plant(
+        "button of another height",
+        "Modules/N22/recipes.csv",
+        first(is("sensor", "F1 890 N"), more("high_mm", 0.4)),
+        "sensor_maker.nests",
+    );
+    plant(
+        "home switch 1 mm closer",
+        "Modules/N22/home.csv",
+        first(any, more("pushed_from_back", -1.0)),
+        "sensor_maker.home_switch",
+    );
+    plant(
+        "wires of a load cell changed over",
+        "Modules/N22/wires.csv",
+        first(is("net", "S1P"), set("net", "S1N")),
+        "sensor_maker.wiring",
+    );
+    plant("sensors for ten lines", "Modules/N22/recipes.csv", every(times("pieces", 10.0)), "sensor_maker.hours");
+    plant(
+        "steel target known to a tenth of a millimetre",
+        "Modules/N22/accuracy.csv",
+        first(|r| r["name"].starts_with("height of the target"), set("value", "100")),
+        "sensor_maker.metal_reference",
+    );
+    plant(
+        "24 V for a button that stands 5 V",
+        "Modules/N22/recipes.csv",
+        first(is("sensor", "F1 222 N"), set("supply_V", "24")),
+        "sensor_maker.nests",
+    );
+    plant(
+        "lamp above glued on 4 mm beside its place",
+        "Modules/N22/places.csv",
+        first(is("place", "lamp above"), more("x", 4.0)),
+        "sensor_maker.light",
+    );
+    plant(
+        "short screws in the press",
+        "Modules/N22/joints.csv",
+        first(is("into", "column_west"), times("in_thread_mm", 0.3)),
+        "sensor_maker.threads",
+    );
+    plant(
+        "a hole of N22 forgotten",
+        "Modules/N22/holes.csv",
+        Arc::new(|t: &mut Vec<Row>| {
+            let i = t.iter().position(|r| &r["part"] == "sled").expect("a hole in the sled");
+            t.remove(i);
+        }),
+        "sensor_maker.holes",
+    );
+    plant(
+        "a motor for the price of the whole module",
+        "Modules/N22/price.csv",
+        first(is("name", "EG17-G5"), set("USD", "600")),
+        "sensor_maker.price",
+    );
+
+    plant(
+        "a hundred times the load on the axes",
+        "data/axes.csv",
+        every(times("moved_kg", 100.0)),
+        "step_drive.faults",
+    );
+    plant(
+        "brakes that hold nearly nothing",
+        "../physics/motors.csv",
+        every(times("brake_Nm", 0.02)),
+        "step_drive.stop_drop",
+    );
+    plant("motors of the step drives draw 5 A more", "data/axes.csv", every(more("run_A", 5.0)), "step_board.board_C");
+    plant(
+        "measuring resistors of D4 not in its parts list",
+        "../electronics/D4/parts.csv",
+        keep(|r| &r["kind"] != "SHUNT"),
+        "step_board.parts",
+    );
+    plant(
+        "gate of a transistor of D4 without its wire",
+        "../electronics/D4/made/netlist.csv",
+        keep(|r| &r["net"] != "GH1AP" || !r["part"].starts_with('R')),
+        "step_board.single_pads",
+    );
+    plant(
+        "copper of D4 that joins 12 V with 5 V",
+        "../electronics/D4/made/netlist.csv",
+        first(is("net", "12V"), set("net", "5V")),
+        "step_board.copper_files",
+    );
+    plant(
+        "D4 four times as dear",
+        "../electronics/D4/parts.csv",
+        every(times("unit_USD", 4.0)),
+        "step_board.price_there",
+    );
+    plant(
+        "savings of D4 not brought up to date",
+        "../electronics/D4/savings.csv",
+        first(is("name", "board.each_USD"), times("value", 0.9)),
+        "step_board.savings_right",
+    );
+    plant(
+        "sockets of D4 that melt in the oven",
+        "../electronics/D4/parts.csv",
+        first(is("kind", "PLUG"), set("oven_C", "220")),
+        "step_board.oven_low",
+    );
+    plant(
+        "wrong resistor on the load card of D4",
+        "../electronics/D4/load_card.csv",
+        first(is("through", "33 kOhm 1 %"), set("through", "10 kOhm 1 %")),
+        "step_board.stand_sound",
+    );
+    plant(
+        "test of D4 that takes any voltage",
+        "../electronics/D4/tests.csv",
+        first(
+            |r| (&r["kind"], &r["what"]) == ("volts", "7"),
+            |r| {
+                r.set("low", "0");
+                r.set("high", "4.5");
+            },
+        ),
+        "step_board.stand_blind",
+    );
 
     plant("hazard without a measure", "Papers/hazards.csv", first(any, set("measure", "")), "safety.hazard_measures");
     plant(
@@ -796,6 +1168,157 @@ pub fn list() -> Vec<Fault> {
         "milling.programs",
     );
     plant("clamps on the pallets with half of the force", process, value("clamp_N", 0.5), "milling.hold");
+    all.extend(rail_board());
+    all.extend(models::distance::faults());
+    all.extend(models::light_gate::faults());
+    all.extend(models::metal_switch::faults());
+    all.extend(models::force_button::faults());
+    all.extend(models::calibrator::faults());
+    all
+}
+
+/// Changes one word in the settings of a rail board.
+fn word(rail: &'static str, at: usize, value: &'static str) -> Change {
+    first(is("rail", rail), move |r| {
+        let mut w: Vec<String> = r["words"].split(' ').map(String::from).collect();
+        w[at] = value.into();
+        r.set("words", w.join(" "));
+    })
+}
+
+/// Faults of the board R1, electronics/R1.
+fn rail_board() -> Vec<Fault> {
+    let mut all = vec![];
+    let mut plant = |name, table, change, notices| {
+        all.push(Fault { name, table, change: Edit::Rows(change), notices });
+    };
+    const USE: &str = "../electronics/R1/use.csv";
+    const SETUP: &str = "../electronics/R1/setup.csv";
+    const PARTS: &str = "../electronics/R1/parts.csv";
+    const NET: &str = "../electronics/R1/made/netlist.csv";
+    let winch = |r: &Row| &r["rail"] == "N17" && r["device"].ends_with("winch") && &r["net"] == "S1A";
+    let first_input = |r: &Row| &r["rail"] == "N17" && &r["net"] == "DI1";
+    let part = |kind: &'static str, value: &'static str| first(is("kind", kind), set("value", value));
+    plant("a winch without a pin on R1", USE, keep(move |r| !winch(r)), "rail_board.placed");
+    plant("two wires for one pin", USE, first(first_input, set("pin", "6")), "rail_board.twice");
+    plant("a winch on the feed that a stop leaves on", USE, first(winch, set("net", "L1A")), "rail_board.stop_feed");
+    plant("an input set to the pin of its neighbour", SETUP, word("N17", 3, "2003"), "rail_board.setup");
+    plant("address of another module", SETUP, word("N17", 2, "0205"), "rail_board.setup");
+    plant("a winch that nobody watches", SETUP, word("N17", 11, "003E"), "rail_board.watched");
+    plant("a valve that lets go when the line is silent", SETUP, word("N17", 41, "0002"), "rail_board.holds");
+    plant("ten seconds until a heater goes off", SETUP, word("N17", 1, "6404"), "rail_board.silence_off");
+    plant(
+        "one second until the outputs go off",
+        SETUP,
+        every(|r| {
+            let words = r["words"].replacen(" 1E", " 0A", 1);
+            r.set("words", words);
+        }),
+        "rail_board.silence_margin",
+    );
+    plant("all modules on one line", "Control/address.csv", every(set("line", "1")), "rail_board.bus_round");
+    plant(
+        "sensors that take twice the current",
+        "Machines/N20/wires.csv",
+        every(times("amps", 2.0)),
+        "rail_board.fuse",
+    );
+    plant(
+        "a rail with twice the load",
+        "Machines/H-Datum-fixture/wires.csv",
+        every(times("amps", 2.0)),
+        "rail_board.feed_pin",
+    );
+    plant("winches of 1.5 A", "Machines/N17/wires.csv", every(times("amps", 1.5)), "rail_board.driver_heat");
+    plant(
+        "feed track of 0.4 mm",
+        "../electronics/R1/made/paths.csv",
+        first(is("net", "L24IN"), set("narrowest_mm", "0.4")),
+        "rail_board.copper",
+    );
+    plant(
+        "long way to the sensors",
+        "../electronics/R1/made/paths.csv",
+        first(is("net", "L24A"), times("length_mm", 20.0)),
+        "rail_board.voltage_drop",
+    );
+    plant("boxes of half the size", "Electrical/rails.csv", every(set("box", "60x160x60")), "rail_board.box");
+    plant("drivers with a lower limit", PARTS, part("R0R1", "0.2 Ohm 1 %"), "rail_board.drive_reserve");
+    plant("coils of 4.7 uH", PARTS, part("IND", "4.7 uH"), "rail_board.coil");
+    plant("inputs with 22 kOhm", PARTS, part("R8K06", "22 kOhm 1 %"), "rail_board.input_on");
+    plant("inputs with 4.7 kOhm to 0 V", PARTS, part("R1K5", "4.7 kOhm 1 %"), "rail_board.input_off");
+    plant("inputs with the old 2.7 kOhm to 0 V", PARTS, part("R1K5", "2.7 kOhm 1 %"), "rail_board.input_leak");
+    plant("inputs with 4.7 kOhm in front", PARTS, part("R8K06", "4.7 kOhm 1 %"), "rail_board.lift");
+    plant("lamps with 3.3 kOhm", PARTS, part("R8K06", "3.3 kOhm 1 %"), "rail_board.input_heat");
+    plant("feedback of the 5 V converter with 3.3 kOhm", PARTS, part("R1K5", "3.3 kOhm 1 %"), "rail_board.five_volts");
+    plant(
+        "solenoids of 19 W",
+        "inputs/links.csv",
+        first(
+            |r| r["title"].contains("ITS-LS2924B"),
+            |r| {
+                let title = r["title"].replace("4.5W", "19.2W");
+                r.set("title", title);
+            },
+        ),
+        "rail_board.solenoids",
+    );
+    plant("filter of the inputs too slow", PARTS, part("C100N", "1000 nF"), "rail_board.input_filter");
+    plant(
+        "clamp diodes that leak 1 uA",
+        PARTS,
+        first(is("kind", "BAV199"), set("what", "two diodes 75 V, at most 1000 nA at 25 C")),
+        "rail_board.analog_drift",
+    );
+    plant(
+        "analog inputs with the old 100 kOhm",
+        PARTS,
+        part("R47K", "100 kOhm 0.1 % 25 ppm"),
+        "rail_board.analog_read",
+    );
+    plant("shunts of 5 %", PARTS, part("R100R", "100 Ohm 5 %"), "rail_board.current_in");
+    plant("output resistors of 5 %", PARTS, part("R100K", "100 kOhm 5 %"), "rail_board.current_out");
+    plant("shunts of 390 Ohm", PARTS, part("R100R", "390 Ohm 0.1 %"), "rail_board.output_reach");
+    plant(
+        "5 V beside 24 V in a plug",
+        NET,
+        first(|r| &r["ref"] == "J10" && &r["net"] == "L24D", set("pin", "5")),
+        "rail_board.beside",
+    );
+    plant(
+        "two sensors change their places in the list of nets",
+        NET,
+        first(is("ref", "P33"), set("net", "DI2")),
+        "rail_board.copper_files",
+    );
+    plant("a test pad in the wrong place", NET, first(is("ref", "P33"), more("x_mm", 1.27)), "rail_board.field");
+    plant(
+        "the processor is not on the placing list",
+        "../electronics/R1/made/place_M.csv",
+        keep(|r| &r["kind"] != "MCU"),
+        "rail_board.complete",
+    );
+    plant("one resistor too few bought", PARTS, first(is("kind", "R0R1"), more("each_M", -1.0)), "rail_board.complete");
+    plant(
+        "one more change of reels",
+        "../electronics/R1/made/place_N.csv",
+        first(is("machine", "N08"), set("load", "5")),
+        "rail_board.loads",
+    );
+    plant("a part that melts", PARTS, first(is("kind", "AMP"), set("oven_C", "240")), "rail_board.oven");
+    plant(
+        "a net in two pieces",
+        "../electronics/R1/made/checks.csv",
+        first(any, set("failures", "1")),
+        "rail_board.layout",
+    );
+    plant("parts twice as dear", PARTS, every(times("unit_USD", 2.0)), "rail_board.price");
+    plant(
+        "a sum that nobody added up again",
+        "../electronics/R1/savings.csv",
+        first(is("name", "r1.all_first_factory_USD"), times("value", 0.9)),
+        "rail_board.price_sum",
+    );
     all
 }
 
@@ -971,4 +1494,39 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
     });
     got.sort_by_key(|x| x.0);
     got.into_iter().map(|x| x.1).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Each planted fault names a result. The model that is asked again must be the one that gives it.
+    #[test]
+    fn every_fault_finds_its_result() {
+        let d = Design::here();
+        let has: std::collections::BTreeSet<String> = models::ALL
+            .iter()
+            .flat_map(|(_, f)| {
+                f(&d).into_iter().filter(|r| std::ptr::fn_addr_eq(models::area_of(&r.id), *f)).map(|r| r.id)
+            })
+            .collect();
+        let lost: Vec<_> =
+            list().iter().map(|f| f.notices).filter(|n| geometry::find(n).is_none() && !has.contains(*n)).collect();
+        assert!(lost.is_empty(), "{lost:?}");
+    }
+
+    /// The faults planted for the board D4. The program itself plants all of them, this takes only its own.
+    #[test]
+    fn faults_of_the_step_drive_are_noticed() {
+        let d = Design::here();
+        let all: Vec<Fault> = list().into_iter().filter(|f| f.notices.starts_with("step_")).collect();
+        assert!(all.len() > 8);
+        for f in all {
+            let bad = d.with(f.table, f.change.clone());
+            let area = models::area_of(f.notices);
+            let get = |d: &Design| area(d).into_iter().find(|r| r.id == f.notices).expect("a result with that name");
+            assert_ne!(get(&d).status, Status::Fail, "{} fails without a fault", f.notices);
+            assert_eq!(get(&bad).status, Status::Fail, "nobody notices: {}", f.name);
+        }
+    }
 }

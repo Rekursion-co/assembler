@@ -1,0 +1,55 @@
+no,screw,count,holds,into,into_material,way,clamped_mm,in_thread_mm,thread_deep_mm,places,note
+1,ISO 4762 M5x25,1,wall_west,foot_bar_south,"EN AW-6082, bar 16 x 16",+x,8.0,17.0,19,118 -96 16,
+2,ISO 4762 M5x25,1,wall_east,foot_bar_south,"EN AW-6082, bar 16 x 16",-x,8.0,17.0,19,350 -96 16,
+3,ISO 4762 M5x16,2,foot_bar_south,N21 base,other,-z,8.5,7.5,8,160 -96 16.5 | 304 -96 16.5,the four screws of the cassette. They hold the whole cartridge
+4,ISO 4762 M5x25,1,wall_west,foot_bar_north,"EN AW-6082, bar 16 x 16",+x,8.0,17.0,19,118 42 16,
+5,ISO 4762 M5x25,1,wall_east,foot_bar_north,"EN AW-6082, bar 16 x 16",-x,8.0,17.0,19,350 42 16,
+6,ISO 4762 M5x16,2,foot_bar_north,N21 base,other,-z,8.5,7.5,8,160 42 16.5 | 304 42 16.5,the four screws of the cassette. They hold the whole cartridge
+7,ISO 4762 M4x10,2,floor,foot_bar_south,"EN AW-6082, bar 16 x 16",-z,3.0,7.0,9,182 -96 27 | 286 -96 27,
+8,ISO 4762 M4x10,2,floor,foot_bar_north,"EN AW-6082, bar 16 x 16",-z,3.0,7.0,9,182 42 27 | 286 42 27,
+9,ISO 4762 M3x10,4,floor,step_drive,made here,+z,3.0,7.0,,178.2 -287.8 24 | 178.2 -136.2 24 | 289.8 -287.8 24 | 289.8 -136.2 24,"from below, nut M3 on the board"
+10,ISO 4762 M3x10,4,floor,calibrator,made here,+z,3.0,7.0,,178.2 -123.8 24 | 178.2 27.8 24 | 289.8 -123.8 24 | 289.8 27.8 24,"from below, nut M3 on the board"
+11,ISO 4762 M4x20,4,deck,wall_west,"EN AW-6082, plate 8 mm",-z,12.0,8.0,11,122 -290 80 | 122 -190 80 | 122 -60 80 | 122 50 80,
+12,ISO 4762 M4x20,4,deck,wall_east,"EN AW-6082, plate 8 mm",-z,12.0,8.0,11,346 -290 80 | 346 -190 80 | 346 -60 80 | 346 50 80,
+13,ISO 4762 M4x14,4,rail_bar,deck,"EN AW-6082, plate 12 mm",-z,7.0,7.0,10,234 -211 87 | 234 -111 87 | 234 -11 87 | 234 39 87,the rail covers the heads
+14,ISO 4762 M3x12,12,rail,rail_bar,"EN AW-6082, bar 20 x 12",-z,3.5,8.5,10,234 -223.5 95.5 | 234 -198.5 95.5 | 234 -173.5 95.5 | 234 -148.5 95.5 | 234 -123.5 95.5 | 234 -98.5 95.5 | 234 -73.5 95.5 | 234 -48.5 95.5 | 234 -23.5 95.5 | 234 1.5 95.5 | 234 26.5 95.5 | 234 51.5 95.5,
+15,ISO 4762 M4x16,4,motor_foot,deck,"EN AW-6082, plate 12 mm",-z,8.0,8.0,10,162 -256 88 | 162 -244 88 | 238 -256 88 | 238 -244 88,
+16,ISO 4762 M4x20,2,deck,end_block,"EN AW-6082, bar 25 x 10",+z,12.0,8.0,12,188 27 68 | 212 27 68,
+17,ISO 4762 M3x10,4,sled,shoe,bought,-z,7.0,3.0,,224 -70 112 | 224 -50 112 | 244 -70 112 | 244 -50 112,"M3 thread of the carriage, 3.5 deep"
+18,ISO 10642 M4x25,2,sled,nut_block,"EN AW-6082, bar 25 x 10",-z,10.0,15.0,18,186 -84 115 | 214 -84 115,
+19,ISO 4762 M3x12,4,sled_nut,nut_block,"EN AW-6082, bar 25 x 10",-y,3.5,8.5,10,208 -75.5 93 | 192 -75.5 93 | 200 -75.5 101 | 200 -75.5 85,
+20,ISO 4762 M4x35,1,scale + scale_pad_south,deck,"EN AW-6082, plate 12 mm",-z,26.0,9.0,11,287.6 -253.5 106,
+21,ISO 4762 M4x35,1,scale + scale_pad_north,deck,"EN AW-6082, plate 12 mm",-z,26.0,9.0,11,287.6 61.5 106,
+22,ISO 10642 M4x16,2,sled,scale_head,bought,-z,10.0,6.0,,267.5 -110 115 | 267.5 -54 115,M4 thread of the reading head
+23,ISO 4762 M4x16,3,nest,sled,"EN AW-6082, plate 10 mm",-z,9.0,7.0,10,208 -86 124 | 208 -41 124 | 252 -41 124,
+24,ISO 10642 M4x30,2,deck,post,"EN AW-6082, bar 45 x 18",+z,12.0,18.0,20,305 46 68 | 305 60 68,
+25,ISO 10642 M4x25,2,target_arm,post,"EN AW-6082, bar 45 x 18",-z,12.0,13.0,15,301 64.75 134 | 309 64.75 134,
+26,ISO 10642 M4x40,2,cam,post,"EN AW-6082, bar 45 x 18",-z,28.0,12.0,16,301 50.5 150 | 309 50.5 150,
+27,ISO 10642 M5x30,3,deck,column_west,"EN AW-6082, plate 12 mm",+z,12.0,18.0,20,156 -158 68 | 156 -124 68 | 156 -90 68,
+28,ISO 10642 M5x35,3,top_plate,column_west,"EN AW-6082, plate 12 mm",-z,15.0,20.0,22,156 -158 368 | 156 -124 368 | 156 -90 368,
+29,ISO 10642 M5x30,3,deck,column_east,"EN AW-6082, plate 12 mm",+z,12.0,18.0,20,312 -158 68 | 312 -124 68 | 312 -90 68,
+30,ISO 10642 M5x35,3,top_plate,column_east,"EN AW-6082, plate 12 mm",-z,15.0,20.0,22,312 -158 368 | 312 -124 368 | 312 -90 368,
+31,ISO 10642 M4x25,2,top_plate,tower_west,"EN AW-6082, bar 32 x 10",+z,15.0,10.0,13,206 -134 353 | 206 -114 353,
+32,ISO 10642 M4x25,2,top_plate,tower_east,"EN AW-6082, bar 32 x 10",+z,15.0,10.0,13,262 -134 353 | 262 -114 353,
+33,ISO 10642 M4x20,2,gear_plate,tower_west,"EN AW-6082, bar 32 x 10",-z,8.0,12.0,14,206 -134 408 | 206 -114 408,
+34,ISO 10642 M4x20,2,gear_plate,tower_east,"EN AW-6082, bar 32 x 10",-z,8.0,12.0,14,262 -134 408 | 262 -114 408,
+35,ISO 10642 M4x12,4,gear_plate,gearbox,bought,+z,8.0,4.0,,221.626 -136.374 400 | 221.626 -111.626 400 | 246.374 -136.374 400 | 246.374 -111.626 400,thread M4 of the gearbox on a circle of 35 mm
+36,ISO 4762 M3x12,4,guide_rail,column_west,"EN AW-6082, plate 12 mm",-x,4.5,7.5,10,166.5 -124 235.5 | 166.5 -124 260.5 | 166.5 -124 285.5 | 166.5 -124 310.5,
+37,ISO 4762 M3x10,4,cross_side,guide_shoe,bought,-x,7.0,3.0,,182 -134 280.7 | 182 -134 300.7 | 182 -114 280.7 | 182 -114 300.7,"M3 thread of the carriage, 3.5 deep"
+38,ISO 10642 M4x25,2,cross_side,cross_low,"EN AW-6082, plate 12 mm",+x,10.0,15.0,17,175 -139 262 | 175 -109 262,
+39,ISO 10642 M4x25,2,cross_side,cross_top,"EN AW-6082, plate 12 mm",+x,10.0,15.0,17,175 -139 319 | 175 -109 319,
+40,ISO 10642 M4x25,1,cross_low,cross_post,"EN AW-6082, bar 16 x 12",+z,12.0,13.0,16,258 -124 256,
+41,ISO 10642 M4x25,1,cross_top,cross_post,"EN AW-6082, bar 16 x 12",-z,12.0,13.0,16,258 -124 325,
+42,ISO 4762 M3x14,4,press_nut,cross_top,"EN AW-6082, plate 12 mm",-z,3.5,10.5,11,242 -124 328.5 | 226 -124 328.5 | 234 -116 328.5 | 234 -132 328.5,
+43,ISO 4762 M6x20,1,cross_low,cell_1000,bought,-z,12.0,8.0,,234 -124 268,M6 thread of the cell. Glue it: the cell may not turn
+44,ISO 4762 M5x25,1,cell_50,cell_post,"EN AW-6082, bar 12 x 12",+z,12.65,12.35,16,274 -156 202,M5 thread of the cell is drilled out to 5.5 on this side
+45,ISO 10642 M5x25,1,cross_low,cell_post,"EN AW-6082, bar 12 x 12",-z,12.0,13.0,16,274 -156 268,
+46,ISO 10642 M4x25,1,cross_low,metal_rod,"PETG, printed, black",-z,12.0,13.0,16,234 -92 268,
+47,ISO 4762 M2x12,2,home_press,column_east,"EN AW-6082, plate 12 mm",+x,6.4,5.6,8,299.6 -128.75 275.8 | 299.6 -119.25 275.8,"set the switch so that it clicks 1.0 mm before the place at rest: slip a leaf of 1 mm in, then mark the holes from the switch"
+48,ISO 4762 M3x20,2,deck,home_block,"EN AW-6082, bar 25 x 15",+z,12.0,8.0,10,253.5 53 68 | 260.5 59.5 68,
+49,ISO 4762 M2x12,2,home_sled,home_block,"EN AW-6082, bar 25 x 15",-x,6.4,5.6,8,270.4 55.8 88.25 | 270.4 55.8 97.75,"set the switch so that it clicks 1.0 mm before the place at rest: slip a leaf of 1 mm in, then mark the holes from the switch"
+50,ISO 4762 M3x20,4,deck,cover_feet,"PETG, printed",+z,12.0,8.0,9,127 -295 68 | 127 -175 68 | 341 -295 68 | 341 -175 68,
+51,ISO 4762 M4x12,2,cover_front,column_west,"EN AW-6082, plate 12 mm",-y,3.0,9.0,10,156 -76 208 | 156 -76 322,
+52,ISO 4762 M4x12,2,cover_front,column_east,"EN AW-6082, plate 12 mm",-y,3.0,9.0,10,312 -76 208 | 312 -76 322,
+53,ISO 4762 M4x12,2,cover_back,column_west,"EN AW-6082, plate 12 mm",+y,3.0,9.0,10,156 -172 208 | 156 -172 322,
+54,ISO 4762 M4x12,2,cover_back,column_east,"EN AW-6082, plate 12 mm",+y,3.0,9.0,10,312 -172 208 | 312 -172 322,

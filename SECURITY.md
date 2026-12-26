@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113 and F114 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112 and F113, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114 and F128 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112 and F113, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
 
 | Finding | What is missing |
 |---|---|
@@ -19,6 +19,7 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113 and F114 in [planning/fi
 | F28 Safety controller without circuit or program | Tests V1 to V5 on a bench, a competent person, and an answer from the maker about three coils |
 | F30 Heater cut-outs had the wrong rating | Test V9 with each heater |
 | F54 No plan for fumes, static charge and paste storage | Test V10 with real fume, and a competent person |
+| F128 The lid of the module N22 on a bench has not been judged | A person who may judge safety circuits (ISO 13849-2), and trial S8. In the line it stands behind the closed guard |
 | F56 Hazards are not checked by a competent person | A competent person signs each of the 143 hazards |
 | F107 The laser of the motor cell is not in the safety circuit | Door switches in two channels, light traps, and a laser safety officer who measures and signs. The laser stays unplugged until then |
 | F112 Fine aluminium dust and sparks in the mill cell | A bin for each metal, earthed ducts, and a competent person who judges the dust |

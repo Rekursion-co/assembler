@@ -1,0 +1,27 @@
+family,lines,parts_USD,today_USD,share_pct,state,made_by,saves_parts_USD,saves_from,why_we_buy_it,what_it_takes_to_make_it
+aluminium,4,14834,17801,11.4,bought,,,,"The largest group: about 2,900 kg of plate and bar","A furnace, moulds and a mill with more travel. See module_choice.csv: rejected"
+"guard, safety, site kit",26,9979,14011,8.9,bought,,,,"Door locks, stop buttons, safety controller and extraction. A copy of our own would have no proof of safety",Nothing. These stay bought
+motors and brakes,16,8616,12097,7.7,bought,,,,"214 motors, most of them for 20 to 55 US dollars","A winder, stamped steel sheets and magnets. The material alone costs about as much as the motor"
+rail electronics,16,6273,8807,5.6,now,N21,5321,electronics/R1/savings.csv,"Small modules with a housing, a supply and terminals each",One board for each rail: R1
+distance and light sensors,11,6252,8778,5.6,now,N22,3800,electronics/T1/savings.csv + electronics/G1/savings.csv + electronics/I1/savings.csv,"What costs money is that somebody has calibrated each one. 9 light gates stay bought because ours cannot do their place, and so do two scales and a magnetic tape","Three small boards, T1, G1 and I1, and a machine that calibrates them"
+cables and wiring,51,6112,8581,5.5,later,N07,1000,"105 finished motor cables against wire, plugs and crimping, estimate",Finished motor cables with moulded plugs,The crimper N07 with a second die and longer lengths
+step drives,1,5793,8133,5.2,now,N21,4166,electronics/D4/savings.csv,"51 drives of one maker, the dearest single line of the control",One board for four motors: D4
+"supplies, breakers, cabinets",19,5336,7492,4.8,bought,,,,Parts at 230 and 400 V with approvals,Nothing. These stay bought
+frame steel,12,6056,7267,4.6,bought,,,,Tubes and sheet from the steel merchant,Nothing. It is raw material already
+"screws, bearings, belts",75,5103,7165,4.6,bought,,,,Hardened and ground parts,A cylindrical grinder and hardening
+linear units,16,5020,7048,4.5,bought,,,,Ground rails with a ball screw for 58 to 92 US dollars,Grinding within 0.01 mm over 600 mm
+small actuators,7,5003,7024,4.5,next,N21,2550,"51 pushers at 80 US dollars against motor, screw and board at about 30, estimate","51 electric pushers, each with its own gear motor and sensor","A gear motor, a screw, a printed body and a small board that measures the way"
+other small parts,295,4293,6027,3.8,bought,,,,"Epoxy, screw jacks, dies, pulleys and springs",Many different things in small numbers
+rails and carriages,83,3609,5067,3.2,bought,,,,Ground rails,Grinding and hardening
+cameras and light,14,3343,4694,3.0,bought,,,,41 cameras for 49 US dollars each,The chip and the lens cost most of it
+vacuum and air,16,2985,4191,2.7,bought,,,,Pumps and valves. The 11 vacuum sensors for 69 US dollars are on R1 now and count there,A small pump could be made. Nobody has drawn it
+instruments,26,2630,3693,2.4,next,N21,215,"5 load cell amplifiers at 58 US dollars against boards at about 15, estimate","Amplifiers, counters and approved temperature limiters",An amplifier board. The temperature limiters stay bought
+"gearheads, racks, pinions",12,2481,3483,2.2,bought,,,,Hardened gears,Gear cutting and hardening
+steel for parts,5,2480,2976,1.9,bought,,,,Raw material,Nothing. It is raw material already
+work done outside,4,2452,2942,1.9,later,mill,,,"Large plates, turning and grinding",A mill with 400 x 300 mm of travel and a lathe: B01 and B02 in self_build.csv
+computers and network,9,1855,2604,1.7,bought,,,,Small computers and switches,Not worth it
+plastics and other stock,13,1759,2111,1.3,bought,,,,Raw material,Nothing. It is raw material already
+force sensors,6,1160,1629,1.0,now,N22,255,electronics/F1/savings.csv,"Glued strain gauges with calibration. Three button cells of 8 mm stay bought, our cap needs 19 mm","A milled cap over two coils on a board, F1, and a press with a reference cell"
+switches,2,1051,1476,0.9,bought,,,,495 small switches for about 2 US dollars each,Not worth it
+screws and nuts,87,829,995,0.6,bought,,,,Under 8 US cents each,Not worth it
+holding magnets,4,419,588,0.4,bought,,,,,Not worth it

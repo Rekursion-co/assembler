@@ -7,27 +7,45 @@ use crate::physics;
 use crate::table::Design;
 
 pub mod beams;
+pub mod calibrator;
 pub mod chatter;
 pub mod cost;
+pub mod distance;
 pub mod electrical;
+pub mod finisher;
+pub mod force_button;
+pub mod gerber;
 pub mod heat;
+pub mod light_gate;
 pub mod maker;
 pub mod making;
+pub mod metal_switch;
 pub mod millcell;
 pub mod milling;
 pub mod motion;
 pub mod motorcell;
 pub mod motormaking;
+pub mod nest_bench;
+pub mod panel;
+pub mod panel_stand;
 pub mod process;
+pub mod rail_board;
+pub mod rail_room;
 pub mod safety;
+mod sensor_board;
+pub mod sensor_maker;
+mod step_board;
+mod step_drive;
+mod step_stand;
 pub mod structure;
 pub mod tolerance;
+pub mod two_coils;
 pub mod vision;
 
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 17] = [
+pub const ALL: [(&str, Model); 29] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -38,6 +56,18 @@ pub const ALL: [(&str, Model); 17] = [
     ("process", process::run),
     ("vision", vision::run),
     ("cost", cost::run),
+    ("finisher", finisher::run),
+    ("sensor_maker", sensor_maker::run),
+    ("rail_board", rail_board::run),
+    ("rail_room", rail_room::run),
+    ("step_board", step_board::run),
+    ("step_drive", step_drive::run),
+    ("distance", distance::run),
+    ("distance_light", distance::light),
+    ("light_gate", light_gate::run),
+    ("metal_switch", metal_switch::run),
+    ("force_button", force_button::run),
+    ("calibrator", calibrator::run),
     ("physics", physics::single::run),
     ("maker", maker::run),
     ("motorcell", motorcell::run),
@@ -56,10 +86,11 @@ pub fn run(d: &Design, areas: &[String]) -> Vec<Finding> {
     })
 }
 
-/// The model that gives a result. motion.gearhead_speed is worked out with the tolerances, the cables with the prices.
+/// The model that gives a result. motion.gearhead_speed is worked out with the tolerances, the room for the rail boards in a model of its own.
 pub fn area_of(id: &str) -> Model {
     let area = match id {
         "motion.gearhead_speed" => "tolerance",
+        "rail_board.room" => "rail_room",
         _ => id.split('.').next().unwrap(),
     };
     ALL.iter().find(|(a, _)| *a == area).unwrap_or_else(|| panic!("no model for {id}")).1

@@ -14,6 +14,8 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 - **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. An outside mill makes them today.
 - **It cannot turn shafts.** H-Turning only parts short spacers.
 - **It cannot weld, lift or wire itself.** People do that.
+- **It buys its electronics.** Drives, input boxes and converters come from a few makers. The added module [N21](../design/Modules/N21/README.md) and two [boards of our own](../electronics/README.md) are drawn to change that.
+- **It buys what it measures with.** A sensor is cheap, a calibrated one is not. The added module [N22](../design/Modules/N22/README.md) calibrates four kinds of [our own sensors](../electronics/sensors.md). Its two reference cells and its glass scale stay bought.
 - **It buys its precision.** Rails, ball screws and bearings come from a few makers, most of them in one country. Motors too, until the [motor cell](../design/Motors/README.md) has been built and tested. So far it exists as files and in the simulation.
 
 ## The way there
@@ -21,7 +23,7 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 | Step | The factory makes | Needs |
 |---|---|---|
 | Factory 1 | Leads, printed holders, small brackets, simple circuit boards | B06, B09, B14, B16 |
-| Factory 2 | Plates, shafts, covers and harnesses for the next one. People assemble | B01, B02, B03, B05, B08, B10, B12, B15, B18 |
+| Factory 2 | Plates, shafts, covers, harnesses and, with N21 and N22, its own drives, rail boards and sensors. People assemble | B01, B02, B03, B05, B08, B10, B12, B15, B18 |
 | Factory 3 | Heavy modules put together without hands. Its own motors and gauges | B04, B07, B11, B13 |
 
 Each step has an issue with the label `type: self-build`. The list with today's state, the goal and the first small step is [planning/self_build.csv](../planning/self_build.csv).

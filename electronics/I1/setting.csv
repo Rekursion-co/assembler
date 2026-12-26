@@ -1,0 +1,5 @@
+name,value,unit,what
+cover,0.3,mm,"plastic of the holder between coil and metal. Without it aluminium that touches the board makes the coil too fast, and the output goes off"
+on,1.85,mm,"steel target of 8 x 8 mm above the bare board of N22 at which the output goes on: 1.55 mm in front of the cover"
+off,2.03,mm,"the same, going away: 10 % more"
+points,0.2 0.4 0.6 0.9 1.2 1.5 1.85 2.03 2.5 3.2 4.5 6 20,mm,"distances of the table, above the bare board. At the last one the switch sees nothing"

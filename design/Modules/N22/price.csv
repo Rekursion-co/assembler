@@ -1,0 +1,81 @@
+group,name,quantity,each_USD,USD,basis
+bought,rail MGN12 300 mm with carriage MGN12H,1,24.0000,24.00,similar
+bought,rail MGN12 100 mm,1,8.5000,8.50,similar
+bought,carriage MGN12H,1,11.9500,11.95,exact
+bought,17LS13-0404E-300G,1,37.1200,37.12,exact
+bought,17HS19-2004-ME1K,1,18.7500,18.75,exact
+bought,EG17-G5,1,29.2600,29.26,exact
+bought,screw Tr8x2 with brass nut,1,21.9500,21.95,similar
+bought,collar DIN 705 A8 with dowel pin ISO 8734 3x16,1,1.0000,1.00,guess
+bought,F8-16M,1,1.3000,1.30,guess
+bought,688-2RS,2,0.4500,0.90,guess
+bought,CXJH-C-D19-d8-e8,1,2.7300,2.73,exact
+bought,SINO KA200-220 1 um TTL,1,66.0000,66.00,similar
+bought,Phidgets 3138 S type 100 kg,1,45.0000,45.00,exact
+bought,Phidgets 3133 beam 5 kg,1,7.0000,7.00,exact
+bought,"thrust screw M6x20, ball with a flat face",1,4.0000,4.00,guess
+bought,ball ended thrust screw M5x30,1,2.0000,2.00,guess
+bought,P75-B1,10,0.1488,1.49,similar
+bought,R75 receptacle,10,0.0600,0.60,similar
+bought,"torsion spring, wire 1.4, 14 mean, 13 turns",1,4.0000,4.00,guess
+bought,"aluminium oxide plate 20 x 29 x 2, matt",2,5.0000,10.00,guess
+bought,SS-01GL micro switch,2,1.6207,3.24,guess
+bought,"steel disc 20 x 2, hardened and ground",1,3.0000,3.00,guess
+bought,"weight 5 kg, class M1",1,25.0000,25.00,guess
+bought,"polycarbonate glue, hinges, inserts M3",1,6.0000,6.00,guess
+bought,guard switch with forced contacts,2,20.0000,40.00,guess
+bought,"relay with forced contacts, coil 24 V, 48 V DC 3 A",2,15.0000,30.00,guess
+bought,power supplies 48 V 2.5 A and 24 V 1.5 A,1,35.0000,35.00,guess
+bought,flexible wire 0.25 mm2,12,0.0800,0.96,guess
+bought,power cable 4 x 0.75 mm2,2,1.4263,2.85,guess
+bought,network cable 3 m,1,3.2400,3.24,guess
+bought,USB to RS485 stick,1,8.0000,8.00,guess
+bought,43030-0001,66,0.0118,0.78,exact
+bought,"plug housing 3.0 mm, 8 pins",7,0.0537,0.38,exact
+bought,G1 light gate,2,5.0000,10.00,board
+bought,diode 1N4148 and resistor 10 kohm,1,0.0500,0.05,guess
+bought,D4 step drive,1,38.9700,38.97,board
+bought,C1 calibrator card,1,70.9800,70.98,board
+material,wall_west,1,2.0081,2.01,similar
+material,wall_east,1,2.0081,2.01,similar
+material,foot_bar_south,1,0.9450,0.94,similar
+material,foot_bar_north,1,0.9450,0.94,similar
+material,floor,1,4.0228,4.02,similar
+material,deck,1,17.4628,17.46,similar
+material,rail_bar,1,1.2403,1.24,similar
+material,motor_foot,1,0.4266,0.43,similar
+material,end_block,1,0.1050,0.10,similar
+material,sled,1,1.3913,1.39,similar
+material,nut_block,1,0.1247,0.12,similar
+material,scale_pad_south,1,0.0197,0.02,similar
+material,scale_pad_north,1,0.0197,0.02,similar
+material,nest,1,1.6770,1.68,similar
+material,lever,1,0.2340,0.23,similar
+material,lever_pin,1,0.0097,0.01,similar
+material,post,1,0.4134,0.41,similar
+material,target_arm,1,0.2887,0.29,similar
+material,cam,1,0.1706,0.17,similar
+material,column_west,1,5.1844,5.18,similar
+material,column_east,1,5.1844,5.18,similar
+material,top_plate,1,3.9244,3.92,similar
+material,press_screw,1,0.1361,0.14,similar
+material,tower_west,1,0.1706,0.17,similar
+material,tower_east,1,0.1706,0.17,similar
+material,gear_plate,1,0.3544,0.35,similar
+material,cross_side,1,0.4594,0.46,similar
+material,cross_low,1,1.7259,1.73,similar
+material,cross_top,1,0.6562,0.66,similar
+material,cross_post,1,0.1509,0.15,similar
+material,cell_post,1,0.0984,0.10,similar
+material,metal_rod,1,0.2340,0.23,similar
+material,metal_target,1,0.0032,0.00,similar
+material,card,1,0.0585,0.06,similar
+material,home_block,1,0.0853,0.09,similar
+material,cover_south,1,3.7882,3.79,similar
+material,cover_feet,4,0.0390,0.16,similar
+material,cover_front,1,1.1064,1.11,similar
+material,cover_back,1,1.1064,1.11,similar
+material,lid,1,4.2692,4.27,similar
+material,screws,137,0.0778,10.66,similar
+total,bought,,,576.00,
+total,material,,,73.19,

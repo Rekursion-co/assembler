@@ -10,19 +10,19 @@ The line itself. Trays travel past these stations.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102 |
-| [N02](../design/Machines/N02/README.md) Dock bay | Receives a tray from the shuttle, locks it and proves that it sits on all three feet. | 29 | 1 | E1 |  |
+| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102, F132 |
+| [N02](../design/Machines/N02/README.md) Dock bay | Receives a tray from the shuttle, locks it and proves that it sits on all three feet. | 29 | 1 | E1 | F132 |
 | [N03](../design/Machines/N03/README.md) Sheet feeder | Peels one sheet off a stack, weighs it and lays it on the dock. | 29 | 2 | E1 |  |
 | [N04](../design/Machines/N04/README.md) Sheet aligner | Pushes a sheet against two edges, measures it and locks it on its carrier. | 31 | 5 | E1 |  |
 | [N05](../design/Machines/N05/README.md) Tool changer | Takes a used cutter out of the spindle and puts a new one in. | 49 | 3 | E1 |  |
 | [N06](../design/Machines/N06/README.md) Chip shaker | Grips a part, turns it over and sweeps the chips out of it. | 27 | 4 | E1 | F15 |
-| [N07](../design/Machines/N07/README.md) Lead maker | Feeds wire, cuts it, strips both ends and crimps a terminal on each. | 43 | 10 | E1 | F43 |
+| [N07](../design/Machines/N07/README.md) Lead maker | Feeds wire, cuts it, strips both ends and crimps a terminal on each. | 43 | 10 | E1 | F43, F122 |
 | [N08](../design/Machines/N08/README.md) Placing machine | Takes small electronic parts from tape by vacuum, turns them and places them on a board. | 64 | 6 | E1 | F15, F20, F38, F54 |
-| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54, F97, F104 |
-| [N10](../design/Machines/N10/README.md) Part release station | Bends a flexible print sheet until the finished part lets go, then cleans the sheet. | 34 | 6 | E1 |  |
+| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54, F97, F104, F132 |
+| [N10](../design/Machines/N10/README.md) Part release station | Bends a flexible print sheet until the finished part lets go, then cleans the sheet. | 34 | 6 | E1 | F132 |
 | [N11](../design/Machines/N11/README.md) Screwdriver | Takes small screws from a feeder by vacuum, finds the thread and drives them. | 30 | 4 | E1 | F20, F42 |
 | [N12](../design/Machines/N12/README.md) Lifting legs | Raises and lowers a heavy machine evenly on four synchronised screw jacks. | 32 | 0 | E1 |  |
-| [N13](../design/Machines/N13/README.md) Rail setting jig | Lays two halves and a rail against a master and clamps them so that a new machine is straight. | 34 | 1 | E1 |  |
+| [N13](../design/Machines/N13/README.md) Rail setting jig | Lays two halves and a rail against a master and clamps them so that a new machine is straight. | 34 | 1 | E1 | F132 |
 | [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20 |
 | [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 40 | 4 | E1 |  |
 | [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54 |
@@ -37,11 +37,11 @@ Turn raw metal and plastic into parts.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [H-Assembly-jig](../design/Machines/H-Assembly-jig/README.md) Frame splice jig | Pulls two frame pieces together with a keyed splice and drives its captive screws in quarter turns. | 35 | 6 | E1 |  |
-| [H-Datum-fixture](../design/Machines/H-Datum-fixture/README.md) Pallet datum fixture | Lifts a machining pallet by vacuum, finds its zero points and compares it with a reference. | 30 | 2 | E1 | F47 |
+| [H-Assembly-jig](../design/Machines/H-Assembly-jig/README.md) Frame splice jig | Pulls two frame pieces together with a keyed splice and drives its captive screws in quarter turns. | 35 | 6 | E1 | F130 |
+| [H-Datum-fixture](../design/Machines/H-Datum-fixture/README.md) Pallet datum fixture | Lifts a machining pallet by vacuum, finds its zero points and compares it with a reference. | 30 | 2 | E1 | F47, F130 |
 | [H-Finger-jig](../design/Machines/H-Finger-jig/README.md) Gripper finger tester | Pushes and pulls new gripper fingers and proves that their pads hold. | 30 | 3 | E1 |  |
-| [H-Finishing](../design/Machines/H-Finishing/README.md) Edge finisher | Scrapes the burr off both edges of a plate and catches the chips in a sealed box. | 22 | 3 | E1 |  |
-| [H-Form-press](../design/Machines/H-Form-press/README.md) Sheet folding press | Picks one sheet, seats it on two edges, clamps it and folds it by wiping. | 41 | 4 | E1 |  |
+| [H-Finishing](../design/Machines/H-Finishing/README.md) Edge finisher | Scrapes the burr off both edges of a plate and catches the chips in a sealed box. | 22 | 3 | E1 | F122 |
+| [H-Form-press](../design/Machines/H-Form-press/README.md) Sheet folding press | Picks one sheet, seats it on two edges, clamps it and folds it by wiping. | 41 | 4 | E1 | F130 |
 | [H-Mill-drill](../design/Machines/H-Mill-drill/README.md) Mill and drill | Drills and mills small pallets behind a closed sash. Travel is 84 x 70 x 35 mm. | 34 | 5 | E1 |  |
 | [H-Polymer](../design/Machines/H-Polymer/README.md) 3D printer | Loads a sheet, prints a plastic part on it, breaks it free and passes the sheet on. | 42 | 7 | E1 | F30, F54 |
 | [H-Stock-saw](../design/Machines/H-Stock-saw/README.md) Stock saw | Clamps a small aluminium bar and saws a blank off it, keeping both pieces. | 26 | 5 | E1 | F15, F40 |
@@ -55,7 +55,7 @@ Make and test circuit boards.
 |---|---|---:|---:|---|---|
 | [C-Board-production](../design/Machines/C-Board-production/README.md) Board carrier transfer | Lifts a finished circuit board carrier off its press plate, checks its marks and puts it into the return tray. | 30 | 3 | E1 |  |
 | [C-Dry-pattern-bench](../design/Machines/C-Dry-pattern-bench/README.md) Dry pattern bench | Pulls film from a reel and cuts a pattern through the top layer only, without wet chemistry. | 33 | 4 | E1 |  |
-| [C-Forge-verification](../design/Machines/C-Forge-verification/README.md) Board contact scanner | Presses a probe on 64 points of a circuit board one after another and measures each contact. | 29 | 3 | E1 |  |
+| [C-Forge-verification](../design/Machines/C-Forge-verification/README.md) Board contact scanner | Presses a probe on 64 points of a circuit board one after another and measures each contact. | 29 | 3 | E1 | F130 |
 | [C-Offline-controls](../design/Machines/C-Offline-controls/README.md) Control memory exchange | Swaps the sealed memory cassette that carries a controller's program and checks the copy. | 28 | 2 | E1 |  |
 | [C-Passive-scanner](../design/Machines/C-Passive-scanner/README.md) Board resistance scanner | Lifts a board, lowers a set of contacts on it and measures its connections in 16 steps without powering it. | 44 | 6 | E1 |  |
 | [C-Receiver-adapter](../design/Machines/C-Receiver-adapter/README.md) Receiver test adapter | Plugs a test connector into a cassette, checks both ways round and pulls it out again under a set load. | 27 | 2 | E1 |  |
@@ -68,10 +68,10 @@ Make and test wiring, coils, motors and power modules.
 |---|---|---:|---:|---|---|
 | [E-Conversion](../design/Machines/E-Conversion/README.md) Power module check | Reads a power converter module and checks its core gap, polarity and insulation capacitance. | 38 | 1 | E1 |  |
 | [E-Distribution](../design/Machines/E-Distribution/README.md) Distribution panel check | Measures plug seats on a distribution panel and tests 120 pairs of connections. | 58 | 2 | E1 | F45 |
-| [E-Drive](../design/Machines/E-Drive/README.md) Motor drive check | Plugs a motor drive in, reads its serial number, runs its encoder and checks that it isolates. | 37 | 2 | E1 |  |
+| [E-Drive](../design/Machines/E-Drive/README.md) Motor drive check | Plugs a motor drive in, reads its serial number, runs its encoder and checks that it isolates. | 37 | 2 | E1 | F132 |
 | [E-Harness](../design/Machines/E-Harness/README.md) Cable harness check | Pulls a finished lead out of its slot, tests one path at 2 A and proves the grip of both terminals. | 35 | 3 | E1 | F45 |
 | [E-Linear](../design/Machines/E-Linear/README.md) Linear motor check | Puts a winding into a linear motor, moves it under load and compares position with a scale. | 25 | 3 | E1 |  |
-| [E-Metrology](../design/Machines/E-Metrology/README.md) Rotation gauge | Turns a motor pack slowly and measures its run-out with distance sensors. | 28 | 3 | E1 |  |
+| [E-Metrology](../design/Machines/E-Metrology/README.md) Rotation gauge | Turns a motor pack slowly and measures its run-out with distance sensors. | 28 | 3 | E1 | F130, F133 |
 | [E-Rotary](../design/Machines/E-Rotary/README.md) Rotary motor check | Seats a rotary motor, turns it and samples field, gap and brake at each pole. | 40 | 3 | E1 |  |
 | [E-Storage](../design/Machines/E-Storage/README.md) Battery module check | Lifts a sealed battery module, reads it by light and checks isolation, output and telemetry. | 34 | 3 | E1 |  |
 | [E-Winder](../design/Machines/E-Winder/README.md) Coil winder | Winds copper wire on a carrier, secures both ends and cuts the lead. | 31 | 6 | E1 |  |
@@ -104,7 +104,7 @@ Keep everything comparable: gauges, dry air and service packs.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [S-Dry-exchange](../design/Machines/S-Dry-exchange/README.md) Dry air cassette | Swaps a sealed drying cassette without letting room air in. | 30 | 3 | E1 |  |
-| [S-Reference-witness](../design/Machines/S-Reference-witness/README.md) Reference gauge | Carries the known sizes and weights that all other machines are compared with. | 37 | 1 | E1 |  |
-| [S-Service-cassette](../design/Machines/S-Service-cassette/README.md) Service cassette | Swaps a machine's plug-in service pack and checks that serial number and version match. | 24 | 3 | E1 |  |
+| [S-Dry-exchange](../design/Machines/S-Dry-exchange/README.md) Dry air cassette | Swaps a sealed drying cassette without letting room air in. | 30 | 3 | E1 | F132 |
+| [S-Reference-witness](../design/Machines/S-Reference-witness/README.md) Reference gauge | Carries the known sizes and weights that all other machines are compared with. | 37 | 1 | E1 | F130, F133 |
+| [S-Service-cassette](../design/Machines/S-Service-cassette/README.md) Service cassette | Swaps a machine's plug-in service pack and checks that serial number and version match. | 24 | 3 | E1 | F132 |
 | [S-Utility-witness](../design/Machines/S-Utility-witness/README.md) Supply gauge | Docks at a machine and checks its power, data, air and earth against a reference. | 37 | 1 | E1 |  |

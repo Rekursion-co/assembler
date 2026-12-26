@@ -1,0 +1,8 @@
+[package]
+name = "r1-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Answers on the bus like the bought modules and works the outputs of the rail board R1. Runs on the chip and in the tests"
+license = "Apache-2.0"
+publish = false

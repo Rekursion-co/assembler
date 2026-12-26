@@ -1,0 +1,16 @@
+variant,what,x_mm,y_mm,z_mm,note
+S,clamp,0,0,4.8,"flat top of the cap, free for 4 x 7 mm. The lever comes from +x, the light passes at x = -10.4 and less"
+S,nozzle,-5,0,4.8,"the same flat top, free for 5 x 5 mm"
+S,beam,-11.65,-1.85,4.8,"sends upwards, +z, 12 degrees to each side at half light. Needs opposite: an eye, or a G1 receiver 100 mm above"
+S,corner_low,-14.75,-5.0,0,end with the light
+S,corner_high,14.75,5.0,4.8,end with the wires. None is fitted yet
+R,clamp,0,0,4.8,"flat top of the cap, free for 4 x 7 mm. The lever comes from +x, the light passes at x = -10.4 and less"
+R,nozzle,-5,0,4.8,"the same flat top, free for 5 x 5 mm"
+R,beam,-11.65,1.85,4.8,"looks upwards, +z, 15 degrees to each side at half light. Needs opposite: a G1 sender that sends 100 nW/mm2 at this place, and nothing"
+R,corner_low,-14.75,-5.0,0,end with the light
+R,corner_high,14.75,5.0,4.8,end with the wires. None is fitted yet
+X,clamp,0,0,4.8,"flat top of the cap, free for 4 x 7 mm. The lever comes from +x, the light passes at x = -10.4 and less"
+X,nozzle,-5,0,4.8,"the same flat top, free for 5 x 5 mm"
+X,beam,-11.65,0.0,4.8,"looks upwards, +z. Needs opposite: white card 15.0 mm above this point, then nothing within 200 mm"
+X,corner_low,-14.75,-5.0,0,end with the light
+X,corner_high,14.75,5.0,4.8,end with the wires. None is fitted yet

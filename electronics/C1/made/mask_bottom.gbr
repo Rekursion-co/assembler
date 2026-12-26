@@ -1,0 +1,9 @@
+%TF.GenerationSoftware,Assembler,tools_coil,1*%
+%TF.FileFunction,Soldermask,Bot*%
+%TF.FilePolarity,Negative*%
+%TF.SameCoordinates,C1*%
+%FSLAX46Y46*%
+%MOMM*%
+%LPD*%
+G01*
+M02*

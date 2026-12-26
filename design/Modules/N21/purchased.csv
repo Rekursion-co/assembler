@@ -1,0 +1,59 @@
+name,quantity,unit,each_USD,basis,source,what
+JKK60-10-C-400-A1-F5,1,,71.56,exact,design/data/cost_lines.csv,Y unit
+JKK60-10-C-500-A1-F5,1,,81.52,exact,design/data/cost_lines.csv,X unit
+JKK60-5-C-200-A1-F5,1,,58.47,exact,design/data/cost_lines.csv,Z unit
+42CME06,2,,22.36,similar,design/data/cost_lines.csv,motors of X and Y
+42CME08-BZ,1,,53.12,similar,design/data/cost_lines.csv,motor of Z with brake
+NEMA 8 hollow shaft,1,,39.50,similar,https://www.robotdigg.com/product/43,turns the nozzle
+"holder for Juki 500 nozzles, 5 mm shaft",1,,70.48,similar,https://www.ebay.com/itm/358168462987,on the hollow shaft. Its bore has to be measured on the delivered part
+Juki 505,1,,12.69,similar,price of a Juki 504,nozzle with a tip of 3.5 mm
+Juki 506,1,,12.69,similar,price of a Juki 504,nozzle with a tip of 5 mm
+Juki 508,1,,12.69,similar,price of a Juki 504,nozzle with a tip of 9.5 mm
+"rail MGN12, 400 mm",1,,14.00,similar,design/data/cost_lines.csv: 35 a metre,second guide of Y
+carriage MGN12H,1,,11.95,similar,design/data/cost_lines.csv,
+IMX335-USB,2,,48.97,similar,design/data/cost_lines.csv,cameras down and up
+M12 lens,2,,12.99,similar,design/data/cost_lines.csv,
+LED-BAR-28,3,,5.83,similar,design/data/cost_lines.csv,light of the cameras
+"push magnet 24 V, 10 mm",1,,5.00,guess,like JF-0530B,pin that pulls the tape
+P75-B1,100,,0.1488,similar,pack of 100 for 14.88,"64 spring probes, the others are spare"
+R75 receptacle,100,,0.06,similar,pack of 100 from 5.27,
+688-2RS,4,,0.45,guess,design/data/cost_lines.csv,bearings of the film shaft
+RM-ASMO-05Y,1,,8.59,similar,design/data/cost_lines.csv,motor of the film shaft
+O-ring 6x2,6,,0.3241,guess,design/data/cost_lines.csv,
+24 V vacuum pump 3-6 L/min,1,,59.00,similar,design/data/cost_lines.csv,
+VT307V-5G1-01,1,,32.12,similar,design/data/cost_lines.csv,vacuum or blow off
+"hose 6 x 4 mm, 1 m",3,,2.5932,guess,design/data/cost_lines.csv,
+push-in fitting G1/8,3,,3.2415,guess,design/data/cost_lines.csv,
+"drag chain 15 x 40 mm, R38",1,m,43.00,similar,https://www.tme.com/us/en-us/details/e2.15.40.038.0/cable-chains/igus/,X 330 mm and Y 355 mm with their ends
+end brackets for the chain,2,pair,8.00,guess,,
+"screw M2x12 with nut and washer",6,,0.05,guess,,home switches in their slots
+SS-01GL micro switch,3,,1.6207,guess,design/data/cost_lines.csv,"home places of X, Y and Z"
+CS-5M,2,,11.21,exact,design/data/cost_lines.csv,motor cables of X and Y
+CS-5MB,1,,18.3404,similar,design/data/cost_lines.csv,motor cable of Z with brake
+"flexible wire 0.25 mm2",200,m,0.08,guess,,"64 probe wires of 3 m, the rest for switches, magnet and light"
+"shielded signal cable 4 x 0.25 mm2",4,m,1.2642,similar,design/data/cost_lines.csv,motor that turns the nozzle
+DDR-120C-24,1,,67.30,exact,https://masterelectronics.com/en/mean-well/ddr120c24-50178741.html,"makes 24 V for pump, valve, magnet and the tested board out of the 48 V, because the 24 V supplies of the line are nearly full"
+"power cable 4 x 0.75 mm2",10,m,1.4263,guess,design/data/cost_lines.csv,"48 V from motor group D1-F4, 24 V for the rail board from the rail of N18"
+"network cable 3 m",2,,3.24,guess,as the USB cable,"drive D4 into the ring of the drives"
+feed terminal pair,3,,3.2415,guess,design/data/cost_lines.csv,
+"USB cable 3 m",3,,3.24,similar,design/data/cost_lines.csv,"two cameras and the small computer: its power and its network run over the same cable"
+SC1176,1,,48.6224,exact,https://core-electronics.com.au/raspberry-pi-zero-2-w-wireless.html,small computer that loads the programs over SWD
+USB hub 4 ports,1,,15.00,guess,,
+thread insert M3x5.7,2,,0.0972,guess,design/data/cost_lines.csv,camera arm
+nut M4,2,,0.02,guess,,camera cup
+fuse holder with fuse 2 A,2,,3.00,guess,,24 V and 48 V of the board test
+rivet nut M5,6,,0.10,guess,,window
+glass disc with a printed cross,1,,10.00,guess,,round mark of 1 mm. It shows whether the camera has moved
+antistatic pocket inserts,4,,2.00,guess,,"PETG, printed here for each kind of part"
+R1 rail board,1,,BOARD board.MV.assembled_USD,,electronics/R1/savings.csv,"variant MV with a vacuum sensor: inputs, outputs, vacuum and seven inputs for the test of the boards"
+D4 step drive,1,,BOARD board.each_USD,,electronics/D4/savings.csv,all four axes
+load card,5,,20.00,guess,,"for R1, for R1 variant N, for D4, for C1 and one for all panels of sensors: resistors, eight sockets and a few parts, made by the line itself"
+CD74HC4067,3,,1.00,guess,,"switches with 16 ways on the card for the panels, electronics/panel_card.csv"
+"converter 24 V to 5 V, 1 A",1,,2.00,guess,,the same card
+"plug housing 3.0 mm, 12 pins",9,,0.0701,exact,https://www.lcsc.com/product-detail/C18078322.html,"64 probe wires and the wires of the load card, one for R1"
+"plug housing 3.0 mm, 10 pins",4,,0.0675,exact,https://www.lcsc.com/product-detail/C18078321.html,rail board R1
+"plug housing 3.0 mm, 8 pins",12,,0.0537,exact,https://www.lcsc.com/product-detail/C18078320.html,"rail board R1 and step drive D4"
+"plug housing 3.0 mm, 6 pins",3,,0.0384,exact,https://www.lcsc.com/product-detail/C18078319.html,rail board R1
+"plug housing 3.0 mm, 4 pins",1,,0.0369,exact,https://www.lcsc.com/product-detail/C18078318.html,rail board R1
+43030-0001,200,,0.0118,exact,https://www.lcsc.com/product-detail/C259786.html,crimp terminals for 0.2 to 0.5 mm2
+"braking resistor 22 Ohm, 10 W",1,,0.3672,exact,https://www.lcsc.com/product-detail/C5200537.html,beside the step drive

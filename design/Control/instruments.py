@@ -8,6 +8,8 @@ Not covered: insulation at high voltage. 5 V finds a bridge, not a weak insulati
 
 import csv, json, math, pathlib, sys
 
+import modules
+
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 B = H.parent
@@ -244,12 +246,29 @@ def meters(bus, cal=None):
         (a,) = find('E-Harness', 'RL8', 'test module')
         (b,) = find('E-Harness', 'LC3', 'test module')
         out['E-Harness'] = Loop(bus, 'E-Harness', a, b, cal.get('loop'))
+    for m, q in cal.get('modules', {}).items():
+        if m in have and q.get('tester'):
+            out[m] = modules.Tester(bus, m, q['tester'])
+    for n, q in cal.get('modules', {}).items():
+        m = modules.home_of(n, have) if q.get('card') else None
+        if m in have:
+            import calibrator, modbus
+
+            c = calibrator.Calibrator(bus, m, calibrator.Card(q['card'] if hasattr(q['card'], 'words') else modbus.serial_line(q['card'])))
+            if m in out:
+                out[m].cal = c
+            else:
+                out[m] = c
     return out
 
 
 def program(M, m, check, want=None):
     """The measuring program for one order of looks.csv."""
     q = M[m]
+    if check == 'board test':
+        return q.program(want)
+    if check == 'calibrate':
+        return (getattr(q, 'cal', None) or q).program(want)
     if check == 'loop':
         return q.test()
     if check == 'reference':

@@ -27,7 +27,8 @@ jobs:
           key: rust-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
           restore-keys: rust-
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
-      - run: python -B tools/preflight.py
+      # the jobs standard and faults run the checks at the same time
+      - run: python -B tools/preflight.py --no-checks
   standard:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -40,4 +41,162 @@ jobs:
       - run: pip install -r requirements.txt
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
-      - run: cargo run --release --locked -- run --tier standard
+      - run: cargo run --release --locked -- run --tier standard --skip faults
+  faults:
+    # Plants every fault of verify/src/faults.rs, one after the other. Each has to be noticed
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo build --release --locked
+      - run: cargo run --release --locked -- run --only faults
+  rail-board:
+    # The only place where the program of the board R1 is built for its chip. Nobody has run it on a chip yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: electronics/R1/chip
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component llvm-tools --target thumbv6m-none-eabi && rustup default stable
+      - run: cargo build --release --locked --target thumbv6m-none-eabi
+      - name: The two files that the module N21 loads
+        run: |
+          mkdir -p ../bin
+          tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
+          for p in r1 r1test; do
+            "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
+          done
+          ls -l ../bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rail-board-programs
+          path: electronics/R1/bin/*.bin
+          if-no-files-found: error
+  step-drive:
+    # The only place where the programs of the board D4 are built for its chip. Nobody has run them on a chip yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: electronics/D4/chip
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component llvm-tools --target thumbv7em-none-eabihf && rustup default stable
+      - run: cargo build --release --locked --target thumbv7em-none-eabihf
+      - name: The two files that the module N21 loads
+        run: |
+          mkdir -p ../bin
+          tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
+          for p in d4 d4test; do
+            "$tools/llvm-objcopy" -O binary target/thumbv7em-none-eabihf/release/$p ../bin/$p.bin
+          done
+          ls -l ../bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: step-drive-programs
+          path: electronics/D4/bin/*.bin
+          if-no-files-found: error
+  distance-sensor:
+    # The only place where the programs of the distance sensor T1 are built for their chip. Nobody has run them on a chip yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: electronics/T1/chip
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component llvm-tools --target thumbv6m-none-eabi && rustup default stable
+      - run: cargo build --release --locked --target thumbv6m-none-eabi
+      - name: The files that the module N21 loads
+        run: |
+          mkdir -p ../bin
+          tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
+          for p in t1_30 t1_25 t1_60 t1_100 t1test; do
+            "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
+          done
+          ls -l ../bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: distance-sensor-programs
+          path: electronics/T1/bin/*.bin
+          if-no-files-found: error
+  light-gate:
+    # The only place where the programs of the light gate G1 are built for their chip. Nobody has run them on a chip yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: electronics/G1/chip
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component llvm-tools --target thumbv6m-none-eabi && rustup default stable
+      - run: cargo build --release --locked --target thumbv6m-none-eabi
+      - name: The files that the module N21 loads
+        run: |
+          mkdir -p ../bin
+          tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
+          for p in g1_s g1_r g1_x g1test; do
+            "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
+          done
+          ls -l ../bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: light-gate-programs
+          path: electronics/G1/bin/*.bin
+          if-no-files-found: error
+  coil-sensors:
+    # The only place where the programs of the metal switch I1 and the force button F1 are built for their chip. Nobody has run them on a chip yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: electronics/coil/chip
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component llvm-tools --target thumbv6m-none-eabi && rustup default stable
+      - run: cargo build --release --locked --target thumbv6m-none-eabi
+      - name: The files that the module N21 loads
+        run: |
+          mkdir -p ../bin
+          tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
+          for p in i1 i1test f1_44 f1_222 f1_890 f1test; do
+            "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
+          done
+          mkdir -p ../../I1/bin ../../F1/bin
+          cp ../bin/i1*.bin ../../I1/bin/
+          cp ../bin/f1*.bin ../../F1/bin/
+          ls -l ../bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coil-sensor-programs
+          path: |
+            electronics/I1/bin/*.bin
+            electronics/F1/bin/*.bin
+          if-no-files-found: error
+  calibrator:
+    # The only place where the programs of the calibrator card C1 are built for their chip. Nobody has run them on a chip yet
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: electronics/C1/chip
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component llvm-tools --target thumbv6m-none-eabi && rustup default stable
+      - run: cargo build --release --locked --target thumbv6m-none-eabi
+      - name: The files that the module N21 loads
+        run: |
+          mkdir -p ../bin
+          tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
+          for p in c1 c1test; do
+            "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
+          done
+          ls -l ../bin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: calibrator-programs
+          path: electronics/C1/bin/*.bin
+          if-no-files-found: error

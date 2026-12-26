@@ -1,0 +1,113 @@
+step,kind,what,low,high
+feed on,on,logic,,
+wait for the supplies,wait,0.5,,
+5 V,volts,2,2.26,2.49
+1: test program,load,f1test.bin@1,,
+"1: 3.3 V, seen by the chip",ask,supply_V@1,3.2,3.4
+1: temperature,ask,warm_C@1,5,50
+1: first coil,ask,coil_a_MHz@1,11.6,15.4
+1: second coil,ask,coil_b_MHz@1,10.6,14.2
+1: difference of both,ask,raw_ppm@1,-250000,-90000
+1: its spread,ask,spread_ppm@1,1,2500
+1: program for work,load,f1_222.bin@1,,
+1: it runs,ask,ready@1,1,1
+2: test program,load,f1test.bin@2,,
+"2: 3.3 V, seen by the chip",ask,supply_V@2,3.2,3.4
+2: temperature,ask,warm_C@2,5,50
+2: first coil,ask,coil_a_MHz@2,11.6,15.4
+2: second coil,ask,coil_b_MHz@2,10.6,14.2
+2: difference of both,ask,raw_ppm@2,-250000,-90000
+2: its spread,ask,spread_ppm@2,1,2500
+2: program for work,load,f1_222.bin@2,,
+2: it runs,ask,ready@2,1,1
+3: test program,load,f1test.bin@3,,
+"3: 3.3 V, seen by the chip",ask,supply_V@3,3.2,3.4
+3: temperature,ask,warm_C@3,5,50
+3: first coil,ask,coil_a_MHz@3,11.6,15.4
+3: second coil,ask,coil_b_MHz@3,10.6,14.2
+3: difference of both,ask,raw_ppm@3,-250000,-90000
+3: its spread,ask,spread_ppm@3,1,2500
+3: program for work,load,f1_222.bin@3,,
+3: it runs,ask,ready@3,1,1
+4: test program,load,f1test.bin@4,,
+"4: 3.3 V, seen by the chip",ask,supply_V@4,3.2,3.4
+4: temperature,ask,warm_C@4,5,50
+4: first coil,ask,coil_a_MHz@4,11.6,15.4
+4: second coil,ask,coil_b_MHz@4,10.6,14.2
+4: difference of both,ask,raw_ppm@4,-250000,-90000
+4: its spread,ask,spread_ppm@4,1,2500
+4: program for work,load,f1_222.bin@4,,
+4: it runs,ask,ready@4,1,1
+5: test program,load,f1test.bin@5,,
+"5: 3.3 V, seen by the chip",ask,supply_V@5,3.2,3.4
+5: temperature,ask,warm_C@5,5,50
+5: first coil,ask,coil_a_MHz@5,11.6,15.4
+5: second coil,ask,coil_b_MHz@5,10.6,14.2
+5: difference of both,ask,raw_ppm@5,-250000,-90000
+5: its spread,ask,spread_ppm@5,1,2500
+5: program for work,load,f1_222.bin@5,,
+5: it runs,ask,ready@5,1,1
+6: test program,load,f1test.bin@6,,
+"6: 3.3 V, seen by the chip",ask,supply_V@6,3.2,3.4
+6: temperature,ask,warm_C@6,5,50
+6: first coil,ask,coil_a_MHz@6,11.6,15.4
+6: second coil,ask,coil_b_MHz@6,10.6,14.2
+6: difference of both,ask,raw_ppm@6,-250000,-90000
+6: its spread,ask,spread_ppm@6,1,2500
+6: program for work,load,f1_222.bin@6,,
+6: it runs,ask,ready@6,1,1
+7: test program,load,f1test.bin@7,,
+"7: 3.3 V, seen by the chip",ask,supply_V@7,3.2,3.4
+7: temperature,ask,warm_C@7,5,50
+7: first coil,ask,coil_a_MHz@7,11.6,15.4
+7: second coil,ask,coil_b_MHz@7,10.6,14.2
+7: difference of both,ask,raw_ppm@7,-250000,-90000
+7: its spread,ask,spread_ppm@7,1,2500
+7: program for work,load,f1_222.bin@7,,
+7: it runs,ask,ready@7,1,1
+8: test program,load,f1test.bin@8,,
+"8: 3.3 V, seen by the chip",ask,supply_V@8,3.2,3.4
+8: temperature,ask,warm_C@8,5,50
+8: first coil,ask,coil_a_MHz@8,11.6,15.4
+8: second coil,ask,coil_b_MHz@8,10.6,14.2
+8: difference of both,ask,raw_ppm@8,-250000,-90000
+8: its spread,ask,spread_ppm@8,1,2500
+8: program for work,load,f1_222.bin@8,,
+8: it runs,ask,ready@8,1,1
+9: test program,load,f1test.bin@9,,
+"9: 3.3 V, seen by the chip",ask,supply_V@9,3.2,3.4
+9: temperature,ask,warm_C@9,5,50
+9: first coil,ask,coil_a_MHz@9,11.6,15.4
+9: second coil,ask,coil_b_MHz@9,10.6,14.2
+9: difference of both,ask,raw_ppm@9,-250000,-90000
+9: its spread,ask,spread_ppm@9,1,2500
+9: program for work,load,f1_222.bin@9,,
+9: it runs,ask,ready@9,1,1
+10: test program,load,f1test.bin@10,,
+"10: 3.3 V, seen by the chip",ask,supply_V@10,3.2,3.4
+10: temperature,ask,warm_C@10,5,50
+10: first coil,ask,coil_a_MHz@10,11.6,15.4
+10: second coil,ask,coil_b_MHz@10,10.6,14.2
+10: difference of both,ask,raw_ppm@10,-250000,-90000
+10: its spread,ask,spread_ppm@10,1,2500
+10: program for work,load,f1_222.bin@10,,
+10: it runs,ask,ready@10,1,1
+11: test program,load,f1test.bin@11,,
+"11: 3.3 V, seen by the chip",ask,supply_V@11,3.2,3.4
+11: temperature,ask,warm_C@11,5,50
+11: first coil,ask,coil_a_MHz@11,11.6,15.4
+11: second coil,ask,coil_b_MHz@11,10.6,14.2
+11: difference of both,ask,raw_ppm@11,-250000,-90000
+11: its spread,ask,spread_ppm@11,1,2500
+11: program for work,load,f1_222.bin@11,,
+11: it runs,ask,ready@11,1,1
+12: test program,load,f1test.bin@12,,
+"12: 3.3 V, seen by the chip",ask,supply_V@12,3.2,3.4
+12: temperature,ask,warm_C@12,5,50
+12: first coil,ask,coil_a_MHz@12,11.6,15.4
+12: second coil,ask,coil_b_MHz@12,10.6,14.2
+12: difference of both,ask,raw_ppm@12,-250000,-90000
+12: its spread,ask,spread_ppm@12,1,2500
+12: program for work,load,f1_222.bin@12,,
+12: it runs,ask,ready@12,1,1
+feed off,off,logic,,

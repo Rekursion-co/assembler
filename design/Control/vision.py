@@ -7,6 +7,7 @@ import csv, json, math, pathlib, sys, time, collections as C
 
 sys.dont_write_bytecode = True
 import numpy as np, cv2
+import modules
 
 H = pathlib.Path(__file__).resolve().parent
 SCALE = H / 'learned/scale.json'
@@ -547,6 +548,10 @@ def table():
         r['sees_mm'] = real.get('|'.join(k[:2]), see[k])
         r['mm_px'] = r['sees_mm'] / W_
         R[k] = r
+    for q in modules.rows(modules.JOINED, 'cameras'):
+        k = q['machine'], q['camera'], q['check']
+        sees = real.get('|'.join(k[:2]), q['sees_mm'])
+        R[k] = dict(q, sees_mm=sees, mm_px=sees / W_)
     return R
 
 

@@ -1,0 +1,13 @@
+[package]
+name = "coil-core"
+description = "Program of the metal switch I1 and of the force button F1, without the chip"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+sense = { path = "../../sense" }
+
+[lib]
+doctest = false

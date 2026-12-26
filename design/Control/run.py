@@ -14,7 +14,7 @@ import csv, json, pathlib, secrets, sys, threading, time, traceback, collections
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, bus as B
+import runtime as R, bus as B, modules
 
 SITE = dict(
     ethercat_card='eth1',
@@ -78,7 +78,7 @@ def missing(cfg, site, rows, only=()):
     taught = eyes.missing()
     blind = aims.untaught(cfg)
     known = registers.known()
-    tab = B.rd(H / 'address.csv')
+    tab = modules.addresses()
     for m, c in cfg['machines'].items():
         if only and m not in only:
             continue
@@ -215,7 +215,7 @@ class Factory:
             machines={m: cfg['machines'][m] for m in names},
             interlocks=[p for p in cfg['interlocks'] if all(q in names for q in p)],
         )
-        tab = [r for r in B.rd(H / 'address.csv') if r['machine'] in names]
+        tab = [r for r in modules.addresses() if r['machine'] in names]
         D = [d for m in names for a in cfg['machines'][m]['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
         chain, lines = hardware or real(site, tab, D)
         c0, l0 = merge(names)
@@ -532,8 +532,8 @@ def main():
         return 1
     import products
 
-    cfg = products.join(json.loads((H / 'plant.json').read_text(encoding='utf-8')))
     site = json.loads((H / 'site.json').read_text(encoding='utf-8'))
+    cfg = modules.join(products.join(json.loads((H / 'plant.json').read_text(encoding='utf-8'))), site.get('modules', {}))
     rows = B.rd(H / 'cameras.csv')
     only = only or site.get('installed') or list(cfg['machines'])
     miss = missing(cfg, site, rows, only)
@@ -556,7 +556,7 @@ def main():
     J = H / site['records']
     J.parent.mkdir(parents=True, exist_ok=True)
     loop = json.loads((H / 'learned/loop.json').read_text()) if (H / 'learned/loop.json').exists() else None
-    f = Factory(cfg, site, ready, lambda b: eyes.Eyes(b, eyes.http(where), cal=dict(loop=loop)), journal=J)
+    f = Factory(cfg, site, ready, lambda b: eyes.Eyes(b, eyes.http(where), cal=dict(loop=loop, modules=site.get('modules', {}))), journal=J)
     if trial:
         f.page.note = 'SAFETY TESTS ARE RUNNING. The line is not released. Only the person who does the tests gives orders, nobody goes inside the guard'
         print(f.page.note)

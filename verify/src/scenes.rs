@@ -21,14 +21,17 @@ const HOT: f64 = 60.0; // °C, the limit that inputs/recipes.csv gives for the t
 const TOGETHER_S: f64 = 90.0; // the crowded beginning, later most machines have finished
 
 /// The library that Python loads: built together with this program.
-fn library() -> PathBuf {
+pub fn built() -> Option<PathBuf> {
     if let Some(p) = std::env::var_os("FACTORY_LIB") {
-        return p.into();
+        return Some(p.into());
     }
     let name = format!("{}factory{}", std::env::consts::DLL_PREFIX, std::env::consts::DLL_SUFFIX);
     let me = std::env::current_exe().expect("own path");
-    let here = me.ancestors().skip(1).map(|p| p.join(&name)).find(|p| p.exists());
-    here.unwrap_or_else(|| panic!("{name} is missing: cargo build --release"))
+    me.ancestors().skip(1).map(|p| p.join(&name)).find(|p| p.exists())
+}
+
+fn library() -> PathBuf {
+    built().expect("the library of the factory is missing: cargo build --release")
 }
 
 /// PYTHON, or the usual names.

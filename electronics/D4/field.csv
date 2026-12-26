@@ -1,0 +1,65 @@
+pad,net,what,x_mm,y_mm
+1,48V,"supply of the motors, behind the fuse",-73.27,-39.37
+2,48V,"supply of the motors, behind the fuse",-73.27,-36.83
+3,GND,0 V,-73.27,-34.29
+4,GND,0 V,-73.27,-31.75
+5,GND,0 V,-73.27,-29.21
+6,GND,0 V,-73.27,-26.67
+7,24VE,"24 V, electronics",-73.27,-24.13
+8,24VE,"24 V, electronics",-73.27,-21.59
+9,24VS,24 V that a stop switches off: brakes and sensors,-73.27,-19.05
+10,24VS,24 V that a stop switches off: brakes and sensors,-73.27,-16.51
+11,12V,"gate drivers, 12.6 V",-73.27,-13.97
+12,5V,encoders,-73.27,-11.43
+13,3V3,logic,-73.27,-8.89
+14,NRST,"reset, low",-73.27,-6.35
+15,SWDIO,program,-73.27,-3.81
+16,SWCLK,program,-73.27,-1.27
+17,,empty: RS485 on other boards,-73.27,1.27
+18,,empty: RS485 on other boards,-73.27,3.81
+19,TYPE,type of the board: 10 k to 0 V,-73.27,6.35
+20,BR1,"motor 1, brake minus: 0 V when the brake is open",-73.27,8.89
+21,BR2,"motor 2, brake minus: 0 V when the brake is open",-73.27,11.43
+22,BR3,"motor 3, brake minus: 0 V when the brake is open",-73.27,13.97
+23,BR4,"motor 4, brake minus: 0 V when the brake is open",-73.27,16.51
+24,CLAMP,"braking resistor, lower end",-73.27,19.05
+25,HM4,"motor 4, home switch: 24 V when it is pressed",-73.27,21.59
+26,HM3,"motor 3, home switch: 24 V when it is pressed",-73.27,24.13
+27,HM2,"motor 2, home switch: 24 V when it is pressed",-73.27,26.67
+28,HM1,"motor 1, home switch: 24 V when it is pressed",-73.27,29.21
+29,Q1AP,"motor 1, encoder A+",-73.27,31.75
+30,Q1AN,"motor 1, encoder A-",-73.27,34.29
+31,Q1BP,"motor 1, encoder B+",-73.27,36.83
+32,Q1BN,"motor 1, encoder B-",-73.27,39.37
+33,PH4BN,"motor 4, phase B-",-70.73,-39.37
+34,PH4BP,"motor 4, phase B+",-70.73,-36.83
+35,PH4AN,"motor 4, phase A-",-70.73,-34.29
+36,PH4AP,"motor 4, phase A+",-70.73,-31.75
+37,PH3BN,"motor 3, phase B-",-70.73,-29.21
+38,PH3BP,"motor 3, phase B+",-70.73,-26.67
+39,PH3AN,"motor 3, phase A-",-70.73,-24.13
+40,PH3AP,"motor 3, phase A+",-70.73,-21.59
+41,PH2BN,"motor 2, phase B-",-70.73,-19.05
+42,PH2BP,"motor 2, phase B+",-70.73,-16.51
+43,PH2AN,"motor 2, phase A-",-70.73,-13.97
+44,PH2AP,"motor 2, phase A+",-70.73,-11.43
+45,PH1BN,"motor 1, phase B-",-70.73,-8.89
+46,PH1BP,"motor 1, phase B+",-70.73,-6.35
+47,PH1AN,"motor 1, phase A-",-70.73,-3.81
+48,PH1AP,"motor 1, phase A+",-70.73,-1.27
+49,Q2AP,"motor 2, encoder A+",-70.73,1.27
+50,Q2AN,"motor 2, encoder A-",-70.73,3.81
+51,Q2BP,"motor 2, encoder B+",-70.73,6.35
+52,Q2BN,"motor 2, encoder B-",-70.73,8.89
+53,Q3AP,"motor 3, encoder A+",-70.73,11.43
+54,Q3AN,"motor 3, encoder A-",-70.73,13.97
+55,Q3BP,"motor 3, encoder B+",-70.73,16.51
+56,Q3BN,"motor 3, encoder B-",-70.73,19.05
+57,Q4AP,"motor 4, encoder A+",-70.73,21.59
+58,Q4AN,"motor 4, encoder A-",-70.73,24.13
+59,Q4BP,"motor 4, encoder B+",-70.73,26.67
+60,Q4BN,"motor 4, encoder B-",-70.73,29.21
+61,LTB,"network out, transmit +, through 1 k",-70.73,31.75
+62,LRB,"network out, receive +, through 1 k",-70.73,34.29
+63,LRA,"network in, receive -, through 1 k",-70.73,36.83
+64,LTA,"network in, transmit -, through 1 k",-70.73,39.37

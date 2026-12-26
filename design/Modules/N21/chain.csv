@@ -1,0 +1,14 @@
+chain,what,pieces,diameter_mm,source
+X,probe wires 0.25 mm2,64,1.3,assumed: flexible PVC wire
+X,USB cable,1,4.5,assumed
+X,motor and scale cable of Z,2,6.0,assumed
+X,cable of the motor that turns the nozzle,1,4.5,assumed
+X,vacuum hose 6 x 4,1,6.0,size of the hose
+X,"wires of the magnet, the light and two switches",8,1.3,assumed: flexible PVC wire
+Y,probe wires 0.25 mm2,64,1.3,assumed: flexible PVC wire
+Y,USB cable,1,4.5,assumed
+Y,motor and scale cable of Z,2,6.0,assumed
+Y,motor and scale cable of X,2,6.0,assumed
+Y,cable of the motor that turns the nozzle,1,4.5,assumed
+Y,vacuum hose 6 x 4,1,6.0,size of the hose
+Y,"wires of the magnet, the light and three switches",10,1.3,assumed: flexible PVC wire

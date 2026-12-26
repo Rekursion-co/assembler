@@ -1,0 +1,16 @@
+step,kind,what,low,high
+feeds on,on,logic,,
+wait for the converters,wait,0.5,,
+half of 5 V,volts,1,2.37,2.6
+3.3 V,volts,2,3.2,3.4
+resistor that says R1,volts,6,1.45,1.85
+test program,load,r1test.bin,,
+"3.3 V, seen by the chip",ask,supply_V,3.2,3.4
+feed that stays on,ask,logic_V,22,28
+feed that a stop cuts,ask,switched_V,22,28
+8 half bridges and 32 inputs,ask,inputs,4294967295,4294967295
+bytes that the bus hears of itself,ask,echo,32,32
+"bus, line A",volts,4,1.9,3.4
+"bus, line B",volts,5,0.0,1.5
+program for work,load,r1.bin,,
+feeds off,off,logic,,

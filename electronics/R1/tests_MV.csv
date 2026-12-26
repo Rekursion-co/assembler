@@ -1,0 +1,24 @@
+step,kind,what,low,high
+feeds on,on,logic,,
+wait for the converters,wait,0.5,,
+half of 5 V,volts,1,2.37,2.6
+3.3 V,volts,2,3.2,3.4
+resistor that says R1,volts,6,1.45,1.85
+test program,load,r1test.bin,,
+"3.3 V, seen by the chip",ask,supply_V,3.2,3.4
+feed that stays on,ask,logic_V,22,28
+feed that a stop cuts,ask,switched_V,22,28
+a third of 12 V,volts,3,3.97,4.36
+"12 V, seen by the chip",ask,twelve_V,12.0,13.2
+"16 half bridges, 12 inputs, AI1 to AI4",ask,halves,65535,65535
+"six outputs at 4 mA, the lowest",ask,low_least_mA,3.8,4.2
+"six outputs at 4 mA, the highest",ask,low_most_mA,3.8,4.2
+"six outputs at 20 mA, the lowest",ask,high_least_mA,19.4,20.6
+"six outputs at 20 mA, the highest",ask,high_most_mA,19.4,20.6
+shunts of AI7 to AI10 let go,ask,open_least_V,6.2,6.8
+vacuum sensor in open air,ask,vacuum_V,4.4,4.6
+bytes that the bus hears of itself,ask,echo,32,32
+"bus, line A",volts,4,1.9,3.4
+"bus, line B",volts,5,0.0,1.5
+program for work,load,r1.bin,,
+feeds off,off,logic,,

@@ -1,0 +1,12 @@
+step,kind,what,low,high,sensors
+24 V on,on,logic,,,once
+wait for the converters,wait,0.3,,,once
+resistor that says T1,volts,3,2.23,2.52,once
+test program,load,t1test.bin,,,each
+"3.3 V, seen by the chip",ask,supply_V,3.2,3.4,each
+thermometer,ask,warm_C,10,45,each
+"image chip in the dark: its zero, 0.3 to 0.9 V",ask,dark_V,0.29,1.0,each
+"light of the lamp beside the image chip, 8 ms, mean of all pixels",ask,lamp_steps,20,4095,each
+darkest pixel in this light: none is dead,ask,lamp_least,3,4095,each
+"program for work",load,work,,,each
+24 V off,off,logic,,,once

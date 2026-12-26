@@ -8,8 +8,8 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
 
 use serde_json::{Value, json};
 
-use super::Case;
 use super::world::World;
+use super::{Case, nest};
 use crate::table::{Design, array, text};
 
 /// A world with its last answer, which stays valid until the next question.
@@ -187,4 +187,70 @@ pub unsafe extern "C" fn world_spoil(h: *mut Handle, what: *const c_char) -> i32
 pub unsafe extern "C" fn world_step(h: *mut Handle, dt: f64, safe: i32) -> i32 {
     let w = unsafe { &mut (*h).world };
     catch_unwind(AssertUnwindSafe(|| w.step(dt, safe != 0))).is_ok() as i32
+}
+
+/// The nest of N22 with one sensor. options: {"sensor": "T1 30", "seed": 1, "fault": ""}. Null if there is no such sensor.
+///
+/// # Safety
+/// Both texts must end with a zero.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn nest_new(root: *const c_char, options: *const c_char) -> *mut nest::Nest {
+    let (root, options) = unsafe { (read(root), read(options)) };
+    let made = catch_unwind(|| {
+        let o: Value = serde_json::from_str(options).expect("options of a nest");
+        nest::new(&Design::new(root), text(&o["sensor"]), o["seed"].as_u64().unwrap_or(1), text(&o["fault"]))
+    });
+    made.ok().flatten().map_or(std::ptr::null_mut(), |n| Box::into_raw(Box::new(n)))
+}
+
+/// # Safety
+/// The nest must not be used afterwards.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn nest_free(h: *mut nest::Nest) {
+    drop(unsafe { Box::from_raw(h) });
+}
+
+/// Lets so many milliseconds pass, while sled and press go to these places in mm. Returns 0 if the simulation broke.
+///
+/// # Safety
+/// The nest must come from `nest_new`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn nest_step(h: *mut nest::Nest, ms: u32, sled: f64, press: f64) -> i32 {
+    let n = unsafe { &mut *h };
+    catch_unwind(AssertUnwindSafe(|| n.step(ms, sled, press))).is_ok() as i32
+}
+
+/// Changes over the relays of the lid: 1 closed, 0 open.
+///
+/// # Safety
+/// The nest must come from `nest_new`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn nest_lid(h: *mut nest::Nest, first: i32, second: i32) {
+    unsafe { (*h).lid([first != 0, second != 0]) }
+}
+
+/// One Modbus frame for the card C1. The answer goes into `out`, which has to hold 256 bytes. Returns its length, 0 for none.
+///
+/// # Safety
+/// `q` must point to `n` bytes and `out` to 256.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn nest_frame(h: *mut nest::Nest, q: *const u8, n: usize, out: *mut u8) -> usize {
+    let (nest, q, out) =
+        unsafe { (&mut *h, std::slice::from_raw_parts(q, n), std::slice::from_raw_parts_mut(out, 256)) };
+    let a = catch_unwind(AssertUnwindSafe(|| nest.frame(q))).unwrap_or_default();
+    out[..a.len()].copy_from_slice(&a);
+    a.len()
+}
+
+/// What the sensor shows for known things after its calibration, as JSON. Returns the length, at most `room`.
+///
+/// # Safety
+/// `out` must hold `room` bytes.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn nest_report(h: *mut nest::Nest, out: *mut u8, room: usize) -> usize {
+    let (nest, out) = unsafe { (&mut *h, std::slice::from_raw_parts_mut(out, room)) };
+    let a = catch_unwind(AssertUnwindSafe(|| nest.report().to_string())).unwrap_or_default();
+    let n = a.len().min(room);
+    out[..n].copy_from_slice(&a.as_bytes()[..n]);
+    n
 }

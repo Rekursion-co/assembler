@@ -1,0 +1,9 @@
+name,value,unit,what,source
+board.parts_USD,15.62,USD,parts of one card at the price for two,parts.csv
+board.bare_USD,2.04,USD,bare board by area. A board house makes at least five,parts.csv
+board.assembly_USD,53.32,USD,one of two cards from a board house,parts.csv
+board.each_USD,70.98,USD,"one card, bought from a board house as one of two",sum
+board.each_here_USD,17.66,USD,one card made here: parts and bare board only,sum
+share.exact,22.0,%,of the money for one piece rests on prices of the kind: exact,parts.csv
+share.similar,78.0,%,of the money for one piece rests on prices of the kind: similar,parts.csv
+share.guess,0.0,%,of the money for one piece rests on prices of the kind: guess,parts.csv

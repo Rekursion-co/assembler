@@ -1,8 +1,9 @@
 """Everything that must be true before a push. The git hook runs this for you.
 
-python tools/preflight.py            files, format, models, planted faults and quick checks. About two minutes
+python tools/preflight.py            files, format, models, planted faults and quick checks. Some six minutes
 python tools/preflight.py --files    only the file rules, a few seconds
 python tools/preflight.py --full     also the slow checks and FreeCAD, about a quarter of an hour. Use it before a release
+python tools/preflight.py --no-checks   for GitHub, where the jobs standard and faults run the checks at the same time
 
 One-time set-up:  git config core.hooksPath .githooks
 It needs Rust, https://rustup.rs. The checks in verify/ are written in it.
@@ -12,6 +13,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -193,11 +195,26 @@ def code():
         print('        black is not installed, format not checked (pip install -r requirements.txt)')
         return bad
     p = subprocess.run(
-        [sys.executable, '-m', 'black', '-q', '--check', *ours], cwd=ROOT, capture_output=True, text=True
+        [sys.executable, '-m', 'black', '-q', '--check', '--diff', *ours],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding='utf-8',
+        env=os.environ | {'PYTHONIOENCODING': 'utf-8'},
     )
     if p.returncode:
         bad.append('code is not formatted, run: python -m black design/src design/Control physics evals tools')
+        bad += p.stdout.splitlines() or p.stderr.splitlines()
     return bad
+
+
+def changes(file):
+    """What is new in a generated file, against the last commit."""
+    p = subprocess.run(
+        ['git', 'diff', '--no-color', '-U0', '--', file], cwd=ROOT, capture_output=True, text=True, encoding='utf-8'
+    )
+    lines = [x for x in p.stdout.splitlines() if x[:1] in '+-' and x[:3] not in ('+++', '---')]
+    return [f'  {x[:300]}' for x in lines[:20]]
 
 
 def command(*args, cwd=ROOT):
@@ -238,10 +255,11 @@ def step(name, f):
     t = time.time()
     bad = f()
     print(f"{'FAIL' if bad else 'ok':8}{name} ({time.time() - t:.0f} s)")
-    for b in bad[:40]:
+    most = len(bad) if 'GITHUB_ACTIONS' in os.environ else 40  # all of it there, for people without the tool
+    for b in bad[:most]:
         print('        ' + b)
-    if len(bad) > 40:
-        print(f'        and {len(bad) - 40} more')
+    if len(bad) > most:
+        print(f'        and {len(bad) - most} more')
     return not bad
 
 
@@ -249,6 +267,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--files', action='store_true')
     ap.add_argument('--full', action='store_true')
+    ap.add_argument('--no-checks', action='store_true', help='for GitHub, where two other jobs run the checks at the same time')
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     jobs = [
@@ -278,12 +297,13 @@ def main():
         )
         good.append(step('Rust: build', cargo('build', '--release', '--locked')))
         good.append(step('Rust: tests of the checks', cargo('test', '--release', '--locked', '--quiet')))
-        good.append(
-            step(
-                'checks, models and planted faults against the accepted state',
-                cargo(*verify, 'run', '--tier', 'full' if a.full else 'quick'),
+        if not a.no_checks:
+            good.append(
+                step(
+                    'checks, models and planted faults against the accepted state',
+                    cargo(*verify, 'run', '--tier', 'full' if a.full else 'quick'),
+                )
             )
-        )
         good.append(step('verify/results.csv', cargo(*verify, 'models')))
         good.append(step('docs/media/solder-curve.svg', cargo(*verify, 'oven', '--picture')))
         if a.full:
@@ -293,10 +313,14 @@ def main():
         good.append(
             step(
                 'generated files are up to date',
-                lambda: [f'{f}: changed when it was generated again, commit the new version' for f in stale],
+                lambda: [
+                    x
+                    for f in stale
+                    for x in (f'{f}: changed when it was generated again, commit the new version', *changes(f))
+                ],
             )
         )
-    print('\nReady to push.' if all(good) else '\nNot ready. Fix the lines marked FAIL.')
+    print(('\nFine so far, without the checks.' if a.no_checks else '\nReady to push.') if all(good) else '\nNot ready. Fix the lines marked FAIL.')
     return 0 if all(good) else 1
 
 

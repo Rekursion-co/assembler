@@ -1,0 +1,38 @@
+name,quantity,unit,each_USD,basis,source,what
+rail MGN12 300 mm with carriage MGN12H,1,,24.0,similar,https://www.robotdigg.com/product/766,way of the sled
+rail MGN12 100 mm,1,,8.5,similar,design/data/cost_lines.csv: 35 a metre and 5 for the cut,guide of the press
+carriage MGN12H,1,,11.95,exact,design/data/cost_lines.csv,guide of the press
+17LS13-0404E-300G,1,,37.12,exact,https://www.oyostepper.com/goods-139-Nema-17-External-34mm-Stack-04A-Lead-8mm031496-Length-300mm.html,"motor of the sled, its shaft is the screw Tr8x8 of 300 mm. Its nut of POM comes with it, measure it"
+17HS19-2004-ME1K,1,,18.75,exact,design/data/cost_lines.csv,motor of the press with encoder
+EG17-G5,1,,29.26,exact,design/data/cost_lines.csv,gearbox 5:1 of the press
+screw Tr8x2 with brass nut,1,,21.95,similar,https://www.fruugo.ca/ouitble-t8-rodand-nut-t8-threaded-rod-lead-screw-300mm-length-anti-backlash-spring-loaded-nut-for-3d-printer-precision-component-replacement-part/p-401531622,"at least 110 mm long, cut to 106. Nut of brass, no spring"
+collar DIN 705 A8 with dowel pin ISO 8734 3x16,1,,1.0,guess,,takes the push of the press
+F8-16M,1,,1.3,guess,as the bearing 51101 in design/data/cost_lines.csv,thrust bearing of the press
+688-2RS,2,,0.45,guess,design/data/cost_lines.csv,"end of the sled screw, guide of the press screw"
+CXJH-C-D19-d8-e8,1,,2.73,exact,design/data/cost_lines.csv,coupling between gearbox and press screw
+SINO KA200-220 1 um TTL,1,,66.0,similar,"https://www.ebay.de/itm/155401606621 (another make, 250 mm, 1 um)",glass scale of the sled. Order the class +-3 um
+Phidgets 3138 S type 100 kg,1,,45.0,exact,https://www.phidgets.com/?prodid=229,"reference for force up to 981 N, with its certificate"
+Phidgets 3133 beam 5 kg,1,,7.0,exact,https://www.phidgets.com/?prodid=224,reference for force up to 49 N
+"thrust screw M6x20, ball with a flat face",1,,4.0,guess,,"tip of the large cell, ball of 12 mm that turns, flat face of 5 mm"
+ball ended thrust screw M5x30,1,,2.0,guess,like DIN 6332,"tip of the small cell, ball of 5 mm"
+P75-B1,10,,0.1488,similar,pack of 100 for 14.88,five contacts of the nest and five spare
+R75 receptacle,10,,0.06,similar,pack of 100 from 5.27,holds the contacts
+"torsion spring, wire 1.4, 14 mean, 13 turns",1,,4.0,guess,,lever of the nest. 100 Nmm for a quarter turn
+"aluminium oxide plate 20 x 29 x 2, matt",2,,5.0,guess,,white target and one spare
+SS-01GL micro switch,2,,1.6207,guess,design/data/cost_lines.csv,home places of sled and press
+"steel disc 20 x 2, hardened and ground",1,,3.0,guess,,carries the ring of a force button
+"weight 5 kg, class M1",1,,25.0,guess,,checks both cells once a year
+"polycarbonate glue, hinges, inserts M3",1,,6.0,guess,,covers and the lid for the bench
+guard switch with forced contacts,2,,20.0,guess,,"on the lid for work on a bench. Buy ones with approval as guard switches (EN 60947-5-1, forced opening)"
+"relay with forced contacts, coil 24 V, 48 V DC 3 A",2,,15.00,guess,,"one for each guard switch, their contacts in series in the 48 V (EN 61810-3). Only for work on a bench"
+power supplies 48 V 2.5 A and 24 V 1.5 A,1,,35.00,guess,,only for work on a bench. In N21 the line feeds it
+flexible wire 0.25 mm2,12,m,0.08,guess,,"nest, switches, both cells to their plugs"
+power cable 4 x 0.75 mm2,2,m,1.4263,guess,design/data/cost_lines.csv,24 V and 48 V from N21 or from the supply of the bench
+network cable 3 m,1,,3.24,guess,design/data/cost_lines.csv,step drive
+USB to RS485 stick,1,,8.0,guess,,only for work on a bench
+43030-0001,66,,0.0118,exact,https://www.lcsc.com/product-detail/C259786.html,crimp terminals
+"plug housing 3.0 mm, 8 pins",7,,0.0537,exact,https://www.lcsc.com/product-detail/C18078320.html,step drive
+G1 light gate,2,,BOARD board.each_USD,,electronics/G1/savings.csv,one sender and one receiver that look down from the crosshead. Chosen in trial S9
+diode 1N4148 and resistor 10 kohm,1,,0.05,guess,,"from the output of the receiver above to contact 5, in a sleeve"
+D4 step drive,1,,BOARD board.each_USD,,electronics/D4/savings.csv,both motors
+C1 calibrator card,1,,BOARD board.each_USD,,electronics/C1/price.csv,"measures sensor, scale and both cells"

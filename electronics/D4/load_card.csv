@@ -1,0 +1,92 @@
+pad,through,to
+logic,link,7
+7,link,8
+7,link,9
+9,link,10
+0V,link,3
+3,link,4
+4,link,5
+5,link,6
+48V,"P-channel transistor, 100 V, IRF9540 class: source to drain, gate at GATE",FEED
+48V,10 kOhm,GATE
+48V,"Zener diode 12 V, cathode at 48V",GATE
+GATE,10 kOhm 0.5 W,PULL
+PULL,"N-channel transistor, 100 V, IRL510 class: drain to source, gate at SIGNAL",0V
+motor,22 kOhm,SIGNAL
+SIGNAL,10 kOhm,0V
+FEED,10 Ohm 5 W,1
+1,link,2
+1,1 kOhm 5 W,0V
+12,10 kOhm 1 %,IN1
+IN1,10 kOhm 1 %,0V
+13,1 kOhm,IN2
+11,33 kOhm 1 %,IN3
+IN3,10 kOhm 1 %,0V
+13,10 kOhm 1 %,19
+19,link,IN4
+1,470 Ohm 5 W,24
+24,100 kOhm 1 %,IN5
+IN5,10 kOhm 1 %,0V
+1,100 kOhm 1 %,IN6
+IN6,10 kOhm 1 %,0V
+13,link,64
+63,10 kOhm 1 %,IN7
+61,10 kOhm 1 %,IN7
+62,10 kOhm 1 %,IN7
+IN7,10 kOhm 1 %,0V
+48,100 Ohm 1 % 5 W,STAR1
+47,100 Ohm 1 % 5 W,STAR1
+46,100 Ohm 1 % 5 W,STAR1
+45,100 Ohm 1 % 5 W,STAR1
+48,"2.2 Ohm 2 W, stands pulses of 20 A",RUSH1
+RUSH1,10 uF 100 V film,0V
+44,100 Ohm 1 % 5 W,STAR2
+43,100 Ohm 1 % 5 W,STAR2
+42,100 Ohm 1 % 5 W,STAR2
+41,100 Ohm 1 % 5 W,STAR2
+44,"2.2 Ohm 2 W, stands pulses of 20 A",RUSH2
+RUSH2,10 uF 100 V film,0V
+40,100 Ohm 1 % 5 W,STAR3
+39,100 Ohm 1 % 5 W,STAR3
+38,100 Ohm 1 % 5 W,STAR3
+37,100 Ohm 1 % 5 W,STAR3
+40,"2.2 Ohm 2 W, stands pulses of 20 A",RUSH3
+RUSH3,10 uF 100 V film,0V
+36,100 Ohm 1 % 5 W,STAR4
+35,100 Ohm 1 % 5 W,STAR4
+34,100 Ohm 1 % 5 W,STAR4
+33,100 Ohm 1 % 5 W,STAR4
+36,"2.2 Ohm 2 W, stands pulses of 20 A",RUSH4
+RUSH4,10 uF 100 V film,0V
+7,150 Ohm 5 W,20
+20,link,28
+7,150 Ohm 5 W,21
+21,link,27
+7,150 Ohm 5 W,22
+22,link,26
+7,150 Ohm 5 W,23
+23,link,25
+20,33 kOhm 1 %,29
+29,3.3 kOhm 1 %,0V
+21,47 kOhm 1 %,30
+21,33 kOhm 1 %,31
+31,3.3 kOhm 1 %,0V
+22,47 kOhm 1 %,32
+22,33 kOhm 1 %,49
+49,3.3 kOhm 1 %,0V
+23,47 kOhm 1 %,50
+23,33 kOhm 1 %,51
+51,3.3 kOhm 1 %,0V
+20,47 kOhm 1 %,52
+20,33 kOhm 1 %,53
+53,3.3 kOhm 1 %,0V
+22,47 kOhm 1 %,54
+21,33 kOhm 1 %,55
+55,3.3 kOhm 1 %,0V
+23,47 kOhm 1 %,56
+22,33 kOhm 1 %,57
+57,3.3 kOhm 1 %,0V
+20,47 kOhm 1 %,58
+23,33 kOhm 1 %,59
+59,3.3 kOhm 1 %,0V
+21,47 kOhm 1 %,60

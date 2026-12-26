@@ -70,6 +70,9 @@ def state():
     lines = read('design/data/cost_lines.csv')
     money = lambda b: sum(float(r['mid_USD']) for r in lines if b in ('', r['basis']))
     d = next(r for r in read('design/data/schedule_cases.csv') if r['case'].startswith('Plan with'))
+    ours = {r['what']: r for r in read('planning/price_with_boards.csv')}
+    ours = next((r for w, r in ours.items() if w.startswith('The same, with our own sensors')), None) or next(r for w, r in ours.items() if w.startswith('With our own boards'))
+    what = 'boards and sensors' if 'sensors' in ours['what'] else 'two boards'
     own = {r['id']: f"{float(r['share']) * 100:.0f} %" for r in read('evals/selfbuild.csv')}
     new = dict(
         fit=own['parts_in_reach'],
@@ -77,10 +80,11 @@ def state():
         raw=own['money_as_material'],
         findings=f"[{len(F)} findings](planning/findings.csv) from reviews: {n['open']} open, {n['proof']} solved on paper and waiting for a test, {n['fixed']} solved. {danger} that are not solved could hurt somebody",
         price=f"US${int(total):,} as a middle estimate with 20 % reserve, limit US$162,075. {money('guess') / money(''):.0%} of all money rests on guesses",
+        boards=f"With our own {what} the parts of a line cost US${int(ours['parts_USD']):,}, {float(ours['less_pct']):.0f} % less. [How that is worked out](planning/price_with_boards.csv)",
         days=f"{d['median_days']} days in the middle and {d['worst_days']} in the worst of {d['runs']} calculated runs with breakdowns, scrap and repeated tests",
     )
     for name, keys in {
-        'README.md': ['findings', 'price', 'days', 'fit'],
+        'README.md': ['findings', 'price', 'boards', 'days', 'fit'],
         'simulation/README.md': ['days'],
         'docs/self-build.md': ['fit', 'screws', 'raw'],
     }.items():

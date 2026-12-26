@@ -35,6 +35,14 @@ flowchart LR
 | Vacuum | Pumps, tank, valve, leak at the cups | [vacuum.rs](../verify/src/physics/vacuum.rs) |
 | The steel frame | One swing in each direction, fitted to the frame calculation, pushed by every axis | [frame.rs](../verify/src/physics/frame.rs) |
 
+## One sensor in its nest
+
+[nest.py](nest.py) is a second, smaller world: the module [N22](../design/Modules/N22/README.md) with one sensor in it. Three real programs talk to each other here, the control program, the program of the card C1 and the program of the sensor. Between them stand simulated optics, coils, bending metal and a press, see [nest.rs](../verify/src/physics/nest.rs). At the end the finished sensor is put in front of known distances, forces and lights, and what it shows is compared with them.
+
+```sh
+python design/Control/test_calibrator.py    # twelve kinds of jobs, three pieces of each, 16 planted faults, about a minute
+```
+
 ## The scenes
 
 | Scene | What happens |
@@ -57,6 +65,7 @@ flowchart LR
 | In a power cut the suction cups let go. The papers said they hold | Papers corrected |
 | The motor of the lift was too weak in one of 14 sets of unlucky values, because the program held it at its rated torque | It may give 130 % for a short time. Trial T6 measures the worm gear |
 | A short circuit at one gate cassette switched off its neighbours | A faster fuse |
+| Force buttons got 24 V although they stand 5 V, and their table ended so early that they showed an overload at their own full force | Both corrected in the calibration program |
 | In one of ten possible ovens no recipe works | [Open](../planning/findings.csv). Trial P02 measures the oven |
 | The room gets 41 °C on a warm day without cooling | [Open](../planning/findings.csv). It needs 2 to 4 kW of cooling |
 

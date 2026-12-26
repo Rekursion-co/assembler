@@ -1,0 +1,5 @@
+name,as,near_mm,far_mm,long_mm,wide_mm,high_mm,repeat_um,line_um,drift_um_K,lux,url,note
+HG-C1030-P,T30,25,35,44,25,20,10,10,3,3000,https://industry.panasonic.com/global/en/products/fasys/sensor/photoelectric/number/hg-c1030,linearity 0.1 % and drift 0.03 % of the range. Place of the beam along the 44 mm: NO DATA
+ILD1220-10,T25,20,30,46,30,20,1,10,1.5,NO DATA,https://www.micro-epsilon.com/fileadmin/download/products/dat--optoNCDT-1220-1320-1420--en.pdf,drift 0.015 % of the range for 1 K
+ILD1220-50,T60,35,85,46,30,20,5,50,5,NO DATA,https://www.micro-epsilon.com/fileadmin/download/products/dat--optoNCDT-1220-1320-1420--en.pdf,drift 0.01 % of the range for 1 K: which of two values belongs to this size is not clear in the sheet
+HG-C1100-P,T100,65,135,44,25,20,70,70,21,3000,https://industry.panasonic.com/global/en/products/fasys/sensor/photoelectric/number/hg-c1030,"the same sheet and percentages, repeats to 70 um"
