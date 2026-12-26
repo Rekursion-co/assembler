@@ -208,6 +208,7 @@ class Machine:
         return s.hand or all(
             abs(s.bus.position(d) / a['per_mm'] - s.goal[n]) < 4 * INPOS + a.get('slack', 0) + a.get('inpos', 0)
             for n, a in s.cfg['axes'].items()
+            if not (s.asking is not None and a.get('led'))  # moved by the measuring program that runs now, calibrator.py
             for d in a['drives']
         )
 
@@ -870,10 +871,10 @@ class Machine:
         if v is None:
             s.since = 0.0
             s.waited += s.dt  # this wait has its own limit
-            if s.waited > 60.0:
+            if s.waited > q.get('most_s', 60.0):
                 s.eyes.cancel(s.asking)
                 s.asking = None
-                s.latch = f"{q['check']}: no answer in a minute"
+                s.latch = f"{q['check']}: no answer in {q.get('most_s', 60.0):.0f} s"
             return True
         s.asking = None
         s.since = s.waited = 0.0

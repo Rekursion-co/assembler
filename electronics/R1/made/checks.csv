@@ -1,0 +1,4 @@
+check,limit,failures
+net pieces,every net is one piece,0
+gaps,at least 0.15 mm,0
+all checks,none may fail,0

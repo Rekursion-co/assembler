@@ -1,0 +1,20 @@
+cabinet,what,CL57E_4A,D4,unit,basis
+D1,number,23,23,pieces,layout.csv: one board at each place
+D1,width,39,39,mm,"D4: board 2, socket 10, plug and bend of the wires 27, assumed"
+D1,pitch,44,44,mm,as today
+D1,height,148,160,mm,long edge upright. Rows are 228 mm apart: 68 mm stay for the wires
+D1,depth,94,126,mm,D4: 120 and the angle. 250 mm are free
+D1,heat of the drives,130,120,W,"today: 5 % and 3 W each, assumed"
+D1,heat of the cabinet,334,324,W,"heat.csv, only the drives changed"
+D1,air inside,39.4,39.1,C,limit 45 C
+D2,number,28,28,pieces,layout.csv: one board at each place
+D2,width,39,39,mm,"D4: board 2, socket 10, plug and bend of the wires 27, assumed"
+D2,pitch,44,44,mm,as today
+D2,height,148,160,mm,long edge upright. Rows are 228 mm apart: 68 mm stay for the wires
+D2,depth,94,126,mm,D4: 120 and the angle. 250 mm are free
+D2,heat of the drives,165,141,W,"today: 5 % and 3 W each, assumed"
+D2,heat of the cabinet,405,381,W,"heat.csv, only the drives changed"
+D2,air inside,41.4,40.7,C,limit 45 C
+all,fixing,see its manual,"four screws M3 and insulating spacers on an angle, two rubber feet under the middle of the long edges",,the holes stand where those of R1 stand
+all,boxes that fall away,"3 brake choppers, 7 relay boards",none,,cost_lines.csv
+all,braking resistor,100 W each,22 ohm 10 W beside each board,,heat only when a motor brakes

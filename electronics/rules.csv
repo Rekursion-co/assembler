@@ -1,0 +1,37 @@
+name,value,unit,what,source
+board.x,160,mm,length of every board,design/Product/SB8/parts.csv
+board.y,120,mm,width of every board,design/Product/SB8/parts.csv
+board.thick,2.0,mm,thickness of every board,design/Product/SB8/parts.csv
+board.layers,4,,most copper layers,choice
+edge.part,3.0,mm,no part closer to the edge. Sockets may stand flush,choice
+edge.copper,0.5,mm,no copper closer to the edge,common limit of board makers
+gap.copper,0.15,mm,smallest distance between two nets,common limit of board makers: 0.127
+gap.48V,0.6,mm,smallest distance of a 48 V net to any other,"IPC-2221B table 6-1, outer layer without coating, 31 to 50 V"
+via.hole,0.3,mm,smallest hole,common limit of board makers
+via.ring,0.6,mm,smallest ring around it,common limit of board makers
+stencil,0.12,mm,thickness of the solder paste,design/Stencils
+N08.lanes8,5,,grooves for tape of 8 mm,exchangeable plate of N08
+N08.lanes12,3,,grooves for tape of 12 mm,exchangeable plate of N08
+N08.high,2.6,mm,highest part,design/src/feeds.py: groove 3.0 deep
+N08.x,8.0,mm,largest part: length,design/Control/sight.csv: N08 uplook
+N08.y,6.0,mm,largest part: width,design/Control/sight.csv: N08 uplook
+N08.loads,4,,most changes of reels for one kind of board,choice
+N21.lanes,6,,"lanes for tape of 12, 16, 24, 32 or 44 mm",design/Modules/N21
+N21.pockets,4,,kinds of parts that fit on the pocket plate,design/Modules/N21
+N21.loads,3,,most changes of reels for one kind of board,choice
+N21.high,22.0,mm,highest part. The oven N09 has 30 mm above the board,design/data/source.json
+N21.x,25.0,mm,largest part: length,design/Modules/N21
+N21.y,25.0,mm,largest part: width,design/Modules/N21
+N21.gram,25.0,g,heaviest part,design/Modules/N21
+N21.flat,3.0,mm,"flat spot that nozzle 505 needs: its opening of 1.7 mm and room for the error of the place. With 4 mm its whole tip lies on the part",design/Modules/N21
+N21.pitch,0.5,mm,finest pitch of the leads of a part,design/Modules/N21
+solder.C,260,C,heat that every part has to survive for 10 s,"JEDEC J-STD-020, lead free"
+mark.x,70,mm,"three round marks at -70/-50, 70/-50 and 70/50: 1 mm copper in a free circle of 3 mm",choice
+mark.y,50,mm,the same,choice
+field.n,64,,pads of the test field,choice
+field.pitch,2.54,mm,pitch of the pads,choice
+field.x1,-73.27,mm,column of pads 1 to 32,"choice: both columns stand over the middle of the carrier skid, which is 12 mm wide at x = -72"
+field.x2,-70.73,mm,column of pads 33 to 64,the same
+field.y1,-39.37,mm,place of pads 1 and 33,choice
+field.pad,1.7,mm,diameter of a pad,choice
+field.amp,2.0,A,most current through one probe,P75 class spring probe: 3 A

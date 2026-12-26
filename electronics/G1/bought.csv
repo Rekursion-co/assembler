@@ -1,0 +1,3 @@
+name,as,at_mm,switch_us,sun_lux,lamp_lux,output_mA,residual_V,long_mm,wide_mm,high_mm,url,note
+EX-14A-PN,X,2 to 25,500,10000,3000,50,1.0,14.5,13,3.5,https://www.farnell.com/datasheets/1863584.pdf,white paper 50 x 50 mm
+EX-19B-PN,S R,up to 1000,500,10000,3000,50,1.0,14.5,10,3.5,https://www.farnell.com/datasheets/1863584.pdf,dark-ON

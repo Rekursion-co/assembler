@@ -1,0 +1,16 @@
+[package]
+name = "g031"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "What the sensors T1 and G1 share of their processor STM32G031: clock, wire CAL, last page, values for the test stand"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+sense = { path = "../../sense" }
+cortex-m = { version = "=0.7.10", features = ["critical-section-single-core"] }
+stm32g0 = { version = "=0.16.0", features = ["stm32g031", "rt"] }
+
+[lib]
+test = false

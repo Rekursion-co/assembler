@@ -1,0 +1,5 @@
+coil,layer,z_mm,inner_mm,turns,pitch_mm,track_mm,copper_mm
+upper,1,2.0,1.10,11,0.30,0.15,0.035
+upper,2,1.8,1.10,11,0.30,0.15,0.0175
+lower,3,0.2,1.10,11,0.30,0.15,0.0175
+lower,4,0.0,1.10,11,0.30,0.15,0.035

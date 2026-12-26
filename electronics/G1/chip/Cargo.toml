@@ -1,0 +1,46 @@
+[package]
+name = "g1-chip"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Programs of the processor in the light gate G1: one for each kind and one for the test stand"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+g1-core = { path = "../core" }
+sense = { path = "../../sense" }
+g031 = { path = "../../tools_light/g031" }
+cortex-m = { version = "=0.7.10", features = ["critical-section-single-core"] }
+cortex-m-rt = "=0.7.7"
+
+[lib]
+test = false
+
+[[bin]]
+name = "g1_s"
+test = false
+
+[[bin]]
+name = "g1_r"
+test = false
+
+[[bin]]
+name = "g1_x"
+test = false
+
+[[bin]]
+name = "g1test"
+test = false
+
+[workspace]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = 1
+panic = "abort"
+
+[profile.dev]
+panic = "abort"

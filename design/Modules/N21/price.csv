@@ -1,0 +1,124 @@
+group,name,quantity,each_USD,USD,basis
+bought,JKK60-10-C-400-A1-F5,1,71.5600,71.56,exact
+bought,JKK60-10-C-500-A1-F5,1,81.5200,81.52,exact
+bought,JKK60-5-C-200-A1-F5,1,58.4700,58.47,exact
+bought,42CME06,2,22.3600,44.72,similar
+bought,42CME08-BZ,1,53.1200,53.12,similar
+bought,NEMA 8 hollow shaft,1,39.5000,39.50,similar
+bought,"holder for Juki 500 nozzles, 5 mm shaft",1,70.4800,70.48,similar
+bought,Juki 505,1,12.6900,12.69,similar
+bought,Juki 506,1,12.6900,12.69,similar
+bought,Juki 508,1,12.6900,12.69,similar
+bought,"rail MGN12, 400 mm",1,14.0000,14.00,similar
+bought,carriage MGN12H,1,11.9500,11.95,similar
+bought,IMX335-USB,2,48.9700,97.94,similar
+bought,M12 lens,2,12.9900,25.98,similar
+bought,LED-BAR-28,3,5.8300,17.49,similar
+bought,"push magnet 24 V, 10 mm",1,5.0000,5.00,guess
+bought,P75-B1,100,0.1488,14.88,similar
+bought,R75 receptacle,100,0.0600,6.00,similar
+bought,688-2RS,4,0.4500,1.80,guess
+bought,RM-ASMO-05Y,1,8.5900,8.59,similar
+bought,O-ring 6x2,6,0.3241,1.94,guess
+bought,24 V vacuum pump 3-6 L/min,1,59.0000,59.00,similar
+bought,VT307V-5G1-01,1,32.1200,32.12,similar
+bought,"hose 6 x 4 mm, 1 m",3,2.5932,7.78,guess
+bought,push-in fitting G1/8,3,3.2415,9.72,guess
+bought,"drag chain 15 x 40 mm, R38",1,43.0000,43.00,similar
+bought,end brackets for the chain,2,8.0000,16.00,guess
+bought,screw M2x12 with nut and washer,6,0.0500,0.30,guess
+bought,SS-01GL micro switch,3,1.6207,4.86,guess
+bought,CS-5M,2,11.2100,22.42,exact
+bought,CS-5MB,1,18.3404,18.34,similar
+bought,flexible wire 0.25 mm2,200,0.0800,16.00,guess
+bought,shielded signal cable 4 x 0.25 mm2,4,1.2642,5.06,similar
+bought,DDR-120C-24,1,67.3000,67.30,exact
+bought,power cable 4 x 0.75 mm2,10,1.4263,14.26,guess
+bought,network cable 3 m,2,3.2400,6.48,guess
+bought,feed terminal pair,3,3.2415,9.72,guess
+bought,USB cable 3 m,3,3.2400,9.72,similar
+bought,SC1176,1,48.6224,48.62,exact
+bought,USB hub 4 ports,1,15.0000,15.00,guess
+bought,thread insert M3x5.7,2,0.0972,0.19,guess
+bought,nut M4,2,0.0200,0.04,guess
+bought,fuse holder with fuse 2 A,2,3.0000,6.00,guess
+bought,rivet nut M5,6,0.1000,0.60,guess
+bought,glass disc with a printed cross,1,10.0000,10.00,guess
+bought,antistatic pocket inserts,4,2.0000,8.00,guess
+bought,R1 rail board,1,31.0900,31.09,board
+bought,D4 step drive,1,38.9700,38.97,board
+bought,load card,5,20.0000,100.00,guess
+bought,CD74HC4067,3,1.0000,3.00,guess
+bought,"converter 24 V to 5 V, 1 A",1,2.0000,2.00,guess
+bought,"plug housing 3.0 mm, 12 pins",9,0.0701,0.63,exact
+bought,"plug housing 3.0 mm, 10 pins",4,0.0675,0.27,exact
+bought,"plug housing 3.0 mm, 8 pins",12,0.0537,0.64,exact
+bought,"plug housing 3.0 mm, 6 pins",3,0.0384,0.12,exact
+bought,"plug housing 3.0 mm, 4 pins",1,0.0369,0.04,exact
+bought,43030-0001,200,0.0118,2.36,exact
+bought,"braking resistor 22 Ohm, 10 W",1,0.3672,0.37,exact
+material,base,1,40.9500,40.95,similar
+material,wall_west,1,20.4356,20.44,similar
+material,wall_east,1,20.4291,20.43,similar
+material,end_south,1,4.6397,4.64,similar
+material,end_north,1,5.7028,5.70,similar
+material,deck,1,19.1822,19.18,similar
+material,rail_bar,1,2.7759,2.78,similar
+material,foot,1,3.4125,3.41,similar
+material,back,1,6.8119,6.81,similar
+material,gusset_1,1,0.5381,0.54,similar
+material,gusset_2,1,0.5381,0.54,similar
+material,saddle,1,1.5750,1.57,similar
+material,packer,1,0.7744,0.77,similar
+material,head_plate,1,2.5331,2.53,similar
+material,motor_ledge,1,0.0919,0.09,similar
+material,camera_arm,1,0.1560,0.16,similar
+material,probe_plate_low,1,4.7407,4.74,similar
+material,probe_plate_high,1,2.9173,2.92,similar
+material,probe_post_1,1,0.0197,0.02,similar
+material,probe_post_2,1,0.0197,0.02,similar
+material,cheek_west,1,2.6775,2.68,similar
+material,cheek_east,1,2.6775,2.68,similar
+material,bar_south,1,1.2206,1.22,similar
+material,bar_north,1,1.2206,1.22,similar
+material,foot_bar_south,1,0.9844,0.98,similar
+material,foot_bar_north,1,0.9844,0.98,similar
+material,reel_rod,1,0.6904,0.69,similar
+material,lane_1_12mm,1,0.8006,0.80,similar
+material,cover_1_12mm,1,1.8233,1.82,similar
+material,lane_2_16mm,1,0.8466,0.85,similar
+material,cover_2_16mm,1,2.1880,2.19,similar
+material,lane_3_16mm,1,0.8466,0.85,similar
+material,cover_3_16mm,1,2.1880,2.19,similar
+material,lane_4_24mm,1,0.9122,0.91,similar
+material,cover_4_24mm,1,2.7958,2.80,similar
+material,lane_5_24mm,1,0.9122,0.91,similar
+material,cover_5_24mm,1,2.7958,2.80,similar
+material,lane_6_44mm,1,1.3847,1.38,similar
+material,cover_6_44mm,1,4.3760,4.38,similar
+material,film_shaft,1,0.3241,0.32,similar
+material,film_spools,6,0.0975,0.58,similar
+material,film_bracket,1,0.4149,0.41,similar
+material,table,1,3.4519,3.45,similar
+material,table_posts,4,0.4069,1.63,similar
+material,pocket_plate,1,1.4372,1.44,similar
+material,nozzle_rack,1,0.3478,0.35,similar
+material,camera_cup,1,1.1700,1.17,similar
+material,mark,1,0.0000,0.00,similar
+material,scrap_box,1,2.6910,2.69,similar
+material,combs,1,4.5240,4.52,similar
+material,window,1,25.9158,25.92,similar
+material,x_tray,1,0.9188,0.92,similar
+material,x_chain_arm,1,1.0763,1.08,similar
+material,y_post,1,2.1525,2.15,similar
+material,y_tray,1,1.9556,1.96,similar
+material,y_chain_arm,1,1.1287,1.13,similar
+material,home_y_flag,1,0.0328,0.03,similar
+material,home_y_block,1,0.1560,0.16,similar
+material,home_x_flag,1,0.0262,0.03,similar
+material,home_x_block,1,0.0975,0.10,similar
+material,home_z_flag,1,0.0328,0.03,similar
+material,home_z_block,1,0.1950,0.20,similar
+material,screws,227,0.0778,17.66,similar
+total,bought,,,1273.05,
+total,material,,,238.49,

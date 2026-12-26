@@ -1,0 +1,20 @@
+name,value,unit,what,source
+old.FX293X-040B-0010-L,245.40,USD,"12 x 20.4500, bought today, basis similar",design/data/cost_lines.csv
+old.FX293X-100A-0050-L,388.55,USD,"19 x 20.4500, bought today, basis similar",design/data/cost_lines.csv
+old.FX293X-100A-0200-L,128.00,USD,"4 x 32.0000, bought today, basis similar",design/data/cost_lines.csv
+bought.replaced_USD,761.95,USD,what these sensors of one factory cost today,sum
+boards.factory,35,pieces,"places in one line, see fit.csv",design/data/cost_lines.csv
+boards.panels,3,panels,12 pieces on each,circuit.py
+boards.all,36,pieces,1 spare,product
+board.parts_USD,2.70,USD,parts of one piece,parts.csv
+board.bare_USD,0.17,USD,bare board of one piece,parts.csv
+board.assembly_USD,2.73,USD,"placing and soldering by a board house, one piece",parts.csv
+board.milling_USD,8.00,USD,"milling the cap by a workshop, one piece",parts.csv
+board.side_USD,0.50,USD,what is not on the board: blank for the cap,parts.csv
+board.each_USD,14.09,USD,"one piece, bought from a board house and a workshop",parts.csv
+board.each_here_USD,3.37,USD,"one piece made here: parts, bare board and material only",parts.csv
+saving.first_factory_USD,254.62,USD,36 pieces bought from others,difference
+saving.made_here_USD,640.79,USD,36 pieces made here,difference
+share.exact,19.1,%,of the money for one piece rests on prices of the kind: exact,parts.csv
+share.similar,20.6,%,of the money for one piece rests on prices of the kind: similar,parts.csv
+share.guess,60.3,%,of the money for one piece rests on prices of the kind: guess,parts.csv

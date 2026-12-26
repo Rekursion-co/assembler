@@ -1,0 +1,9 @@
+name,value,unit,mm_per_unit,source
+place of the X unit comes back,0.01,mm,1,"HIWIN KK60 class C, repeatability +-0.01"
+place of the Y unit comes back,0.01,mm,1,"HIWIN KK60 class C, repeatability +-0.01"
+marks of the board read by the camera,0.5,pixel,0.010,"half a pixel, 10 um a pixel at the board"
+turn and place of the part read from below,0.5,pixel,0.013,"half a pixel, 13 um a pixel at the part"
+turn of the nozzle,0.09,degree,0.218,"a tenth of a step of 0.9 degree at the edge of a part of 25 mm: 12.5 mm x pi/180"
+camera may have moved this far before the glass mark stops the machine,0.03,mm,1,"limit of the check in src/jobs.py. The arm of PETG grows 0.014 mm for 5 K"
+pads of the board against its marks,0.05,mm,1,"assumed, usual for a board maker. Measure ten boards"
+part slips on the nozzle while it moves,0.03,mm,1,"assumed. Trial: pick, move for 10 s, look again"

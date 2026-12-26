@@ -97,3 +97,5 @@ F102,motion.screw_torque,It uses one efficiency for the worm gear and never an u
 F103,electrical.rail_fuses,It asks whether the cable is safe and not what else goes dark,physics.short_alone
 F106,maker.model_off,"It compares torque at rest, where iron loss plays no part. The loss of the sheet was 1.7 times too high at 400 Hz",unit test of verify/src/magnetics/steel.rs against the table of the steel maker
 F110,maker.none_bought,"It read the list of the axes and not the buying lists of the hand stations. Five motors of the winding station were missing","maker.none_bought, which now reads Stations/*/purchased.csv"
+F136,calibrate,"The card and the sensors of its test were made up from their lists. Four faults of the program could not show","calibrate, which now runs the real programs of card and sensors"
+F137,modules,"It knew only boards with one chip. Nobody asked whether a good panel passes the limits of its own test plan","modules runs every test plan, finisher.panels reads the panels again"

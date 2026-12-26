@@ -45,7 +45,7 @@ class Eyes:
         return json.loads(g.read_text()).get(f'{m}|{check}|{nr}') if g.exists() and not camera else None
 
     def _shot(s, m, q, want):
-        r = s.table[m, q['camera'], q['check']]
+        r = {**s.table[m, q['camera'], q['check']], **q.get('size', {})}  # a machine that takes parts of many sizes names the size with each look
         return s.v.judge(s.grab(m, q['camera'], q['check'], q['nr']), r, want)
 
     def ask(s, m, q, expect=None):
@@ -58,7 +58,7 @@ class Eyes:
         if q['by'] == 'camera':
             k['job'] = s.pool.submit(s._shot, m, q, want)
         else:
-            k['run'] = s.i.program(s.meter, m, q['check'], want)
+            k['run'] = s.i.program(s.meter, m, q['check'], q.get('board', want))
             s.bus.quick |= s.meter[m].mods() if hasattr(s.bus, 'quick') else set()
             s.on.append(k)
         return k

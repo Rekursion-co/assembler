@@ -1,0 +1,63 @@
+no,name,quantity,material,size_mm,kg_each,holes,group,note
+1,base,1,"EN AW-6082, plate 8 mm",476x748x8,6.24,34,fixed,Lies on the sole plate of N18. The whole module stands on it and is carried on it
+2,wall_west,1,"EN AW-6082, plate 10 mm",10x430x269,3.114,12,fixed,Mill the lower and the upper edge of both walls in one clamping: 269.00 +-0.03 high
+3,wall_east,1,"EN AW-6082, plate 10 mm",10x430x269,3.113,13,fixed,Mill the lower and the upper edge of both walls in one clamping: 269.00 +-0.03 high
+4,end_south,1,"EN AW-6082, plate 10 mm",150x10x269,0.707,6,fixed,The opening lets cables and hoses through
+5,end_north,1,"EN AW-6082, plate 10 mm",150x10x269,0.869,6,fixed,The opening lets cables and hoses through
+6,deck,1,"EN AW-6082, plate 10 mm",224x485x10,2.923,21,fixed,Upper face flat within 0.05 over its length: it carries the Y unit and the rail
+7,rail_bar,1,"EN AW-6082, bar 20 x 20",20x400x20,0.423,13,fixed,Lifts the rail to the height of the Y unit. Mill to 20.00 +-0.03
+8,foot,1,"EN AW-6082, plate 10 mm",222x89x10,0.52,18,y,"Bolted to the carriage first, then to the shoe of the rail. The shoe may find its place"
+9,back,1,"EN AW-6082, plate 10 mm",474x10x82,1.038,23,y,Holds the X unit. Front face flat within 0.05
+10,gusset_1,1,"EN AW-6082, plate 10 mm",10x70x74,0.082,4,y,
+11,gusset_2,1,"EN AW-6082, plate 10 mm",10x70x74,0.082,4,y,
+12,saddle,1,"EN AW-6082, plate 10 mm",70x10x130,0.24,13,x,
+13,packer,1,"EN AW-6082, bar 60 x 15",50x15x60,0.118,4,z,Brings the head plate in front of the end cap of the unit
+14,head_plate,1,"EN AW-6082, plate 8 mm",92x8x217,0.386,15,z,Flat within 0.05. The lower edge is the datum of the head
+15,motor_ledge,1,"EN AW-6082, bar 30 x 25, milled",28x24x21,0.014,6,z,
+16,camera_arm,1,"PETG, printed",37x58x24,0.008,6,z,"Four outlines, 40 % filling"
+17,probe_plate_low,1,"PEEK or FR4, plate 10 mm",90x25x10,0.039,5,z,"Drill all 64 holes of both plates together, 1.32 +0.02, place within 0.05. Clear of static"
+18,probe_plate_high,1,"PEEK or FR4, plate 6 mm",90x25x6,0.024,2,z,
+19,probe_post_1,1,"EN AW-6082, bar 10 x 10",7x9x20,0.003,2,z,
+20,probe_post_2,1,"EN AW-6082, bar 10 x 10",7x9x20,0.003,2,z,
+21,cheek_west,1,"EN AW-6082, plate 6 mm",6x278x168,0.408,4,fixed,Bearing seat 16H7. The rod of the reels lies in the open slot
+22,cheek_east,1,"EN AW-6082, plate 6 mm",6x278x168,0.408,6,fixed,Bearing seat 16H7. The rod of the reels lies in the open slot
+23,bar_south,1,"EN AW-6082, bar 20 x 16",224x16x20,0.186,9,fixed,
+24,bar_north,1,"EN AW-6082, bar 20 x 16",224x16x20,0.186,9,fixed,
+25,foot_bar_south,1,"EN AW-6082, bar 16 x 16",224x16x16,0.15,4,fixed,
+26,foot_bar_north,1,"EN AW-6082, bar 16 x 16",224x16x16,0.15,4,fixed,
+27,reel_rod,1,"steel, rod 12h9",240x12x12,0.213,0,fixed,
+28,lane_1_12mm,1,"EN AW-6082, bar 20 x 30",19.8x140x28.2,0.122,6,fixed,Lane for tape of 12 mm. The ledge of the tape is 0.8 below the upper face
+29,cover_1_12mm,1,stainless steel 0.8 mm,19.8x136x0.8,0.015,4,fixed,"Window for the part, slot for the pin, slot for the cover film. Break all edges"
+30,lane_2_16mm,1,"EN AW-6082, bar 24 x 30",23.8x140x28.2,0.129,6,fixed,Lane for tape of 16 mm. The ledge of the tape is 0.8 below the upper face
+31,cover_2_16mm,1,stainless steel 0.8 mm,23.8x136x0.8,0.018,4,fixed,"Window for the part, slot for the pin, slot for the cover film. Break all edges"
+32,lane_3_16mm,1,"EN AW-6082, bar 24 x 30",23.8x140x28.2,0.129,6,fixed,Lane for tape of 16 mm. The ledge of the tape is 0.8 below the upper face
+33,cover_3_16mm,1,stainless steel 0.8 mm,23.8x136x0.8,0.018,4,fixed,"Window for the part, slot for the pin, slot for the cover film. Break all edges"
+34,lane_4_24mm,1,"EN AW-6082, bar 32 x 30",31.8x140x28.2,0.139,6,fixed,Lane for tape of 24 mm. The ledge of the tape is 0.8 below the upper face
+35,cover_4_24mm,1,stainless steel 0.8 mm,31.8x136x0.8,0.023,4,fixed,"Window for the part, slot for the pin, slot for the cover film. Break all edges"
+36,lane_5_24mm,1,"EN AW-6082, bar 32 x 30",31.8x140x28.2,0.139,6,fixed,Lane for tape of 24 mm. The ledge of the tape is 0.8 below the upper face
+37,cover_5_24mm,1,stainless steel 0.8 mm,31.8x136x0.8,0.023,4,fixed,"Window for the part, slot for the pin, slot for the cover film. Break all edges"
+38,lane_6_44mm,1,"EN AW-6082, bar 52 x 30",51.8x140x28.2,0.211,8,fixed,Lane for tape of 44 mm. The ledge of the tape is 0.8 below the upper face
+39,cover_6_44mm,1,stainless steel 0.8 mm,51.8x136x0.8,0.036,4,fixed,"Window for the part, slot for the pin, slot for the cover film. Break all edges"
+40,film_shaft,1,"steel, rod 8h6",254x8x8,0.1,0,fixed,Grooves 1.4 deep for O-rings 6 x 2 under each spool. The spools slip on them
+41,film_spools,6,"PETG, printed",18x26x26,0.005,0,fixed,"One spool for each lane, as wide as the lane less 2 mm"
+42,film_bracket,1,"steel 3 mm, bent",40x60x48,0.128,6,fixed,Mark the holes of the motor from the delivered motor
+43,table,1,"EN AW-6082, plate 8 mm",224x114x8,0.526,12,fixed,
+44,table_posts,4,"EN AW-6082, rod 16",16x16x117,0.062,2,fixed,"Four pieces, all 117.00 +-0.05 long. M5 threads at both ends, 14 deep"
+45,pocket_plate,1,"EN AW-6082, plate 12 mm",140x110x12,0.219,4,fixed,Four channels of 29 x 88 mm. A printed insert with the pockets of one kind of part lies in each
+46,nozzle_rack,1,"EN AW-6082, bar 60 x 30, sawn",63x20x28,0.053,2,fixed,Cut the slots to the delivered nozzles. The narrow slot lets the pin of the head pass
+47,camera_cup,1,"PETG, printed, black",64x40x75,0.06,2,fixed,Matt black inside
+48,mark,1,glass disc 12 x 1.5 with a printed cross,12x12x1.5,0.0,0,fixed,"Both cameras see it: the upper one directly, the lower one through a copy under the nozzle. It ties their pictures together"
+49,scrap_box,1,"PETG, printed",138x122x101.5,0.138,0,fixed,Takes the empty tape and rejected parts. Draw it out to the north
+50,combs,1,"PETG, printed",124x100x18,0.232,4,fixed,
+51,window,1,polycarbonate 3 mm,788x3x760,2.155,6,fixed,"Closes the bay to the outside. Held by screws that need a tool, so it is a fixed guard"
+52,x_tray,1,"EN AW-6082, sheet 3 mm",256x68x3,0.14,7,y,Mark the holes for the end of the chain from the delivered chain
+53,x_chain_arm,1,"EN AW-6082, angle 100 x 100 x 6",64x100x103,0.164,5,x,Mark the two holes for the end of the chain from the delivered chain
+54,y_post,1,"EN AW-6082, bar 40 x 20",40x20x153,0.328,4,fixed,
+55,y_tray,1,"EN AW-6082, flat 60 x 6",56x330x6,0.298,2,fixed,"The cables run to the south end below this tray, tied to its edge"
+56,y_chain_arm,1,"EN AW-6082, flat 30 x 8 and 30 x 6",82x30x212,0.172,2,y,"Two pieces, welded or screwed with two M5. Mark the holes for the end of the chain from the delivered chain"
+57,home_y_flag,1,"EN AW-6082, flat 10 x 10",10x26.26x9,0.005,2,y,
+58,home_y_block,1,"PETG, printed",19.2x35x21,0.008,4,fixed,"Set the switch in its slots: it has to click 0.5 mm before the flat face of the flag is over the tip of the lever. The pocket for the nuts is 2 deep, on the far side"
+59,home_x_flag,1,"EN AW-6082, flat 10 x 10",26.26x8x9,0.004,2,x,
+60,home_x_block,1,"PETG, printed",26x27x6,0.005,4,y,"Set the switch in its slots: it has to click 0.5 mm before the flat face of the flag is over the tip of the lever. The pocket for the nuts is 2 deep, on the far side"
+61,home_z_flag,1,"EN AW-6082, flat 12 x 8",12x8x23.26,0.005,2,z,
+62,home_z_block,1,"PETG, printed",6x48.5x35,0.01,4,x,"Set the switch in its slots: it has to click 0.5 mm before the flat face of the flag is over the tip of the lever. The pocket for the nuts is 2 deep, on the far side"

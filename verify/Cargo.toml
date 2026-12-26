@@ -15,3 +15,9 @@ crate-type = ["rlib", "cdylib"] # cdylib: the control program drives the simulat
 csv = "1"
 regex = "1"
 serde_json = "1"
+step-drive = { path = "../electronics/D4/core" } # the firmware itself runs in the simulation of the board D4
+t1-core = { path = "../electronics/T1/core" } # and so does that of the distance sensor T1
+g1-core = { path = "../electronics/G1/core" } # and of the light gate G1
+sense = { path = "../electronics/sense" } # wire and table for the calibration of both
+coil-core = { path = "../electronics/coil/core" } # the same for the sensors I1 and F1
+c1-core = { path = "../electronics/C1/core" }

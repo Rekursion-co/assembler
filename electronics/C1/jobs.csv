@@ -1,0 +1,22 @@
+job,name,needs,does,gives
+0,stop,,ends the job of now and takes the hold away,
+1,who,nest_supply 1 or 2 since 0.2 s,asks the sensor for its kind and number,kind variant version chip
+2,point,index source given means,"at standstill: reads the sensor and the scale or force over the same time, and puts the pair at its place in the table of points",raw raw_spread raw_temperature paired job_out job_loop
+3,store,points,"sorts the points by raw, sends them, lets the sensor write them into its flash, and reads every point back",
+4,trim,points,"F1 and T1: lets the sensor hold 10 % and 90 % of its range, measures OUT, and turns the values of all points so that OUT is right. Before job 3. A second time it changes nothing",job_out
+5,hold,given,the output shows this value for 10 s. 0.3 s later OUT is measured,job_out job_loop
+6,limit,given given_2,sets the raw limits on and off of a switch,
+7,value,source,"reads the value of the sensor and its output and compares the output with the scale, the force or register given",value switched paired error job_out job_loop
+8,raw,means,reads the raw number only,raw raw_spread raw_temperature
+9,clear,index,empties the points from this one on,
+why,name,,what happened,
+10,no answer,,the sensor did not answer three times,
+11,bad answer,,CRC or length wrong three times,
+12,refused,,the sensor answered with an error,
+13,not still,,scale or force moved during the reading: more than 2 um or 0.2 % of the reference,
+14,noisy,,"job 2: the sensor sees nothing. Job 3: the error of a point is above 1 % of the step to its neighbour",
+15,not rising,,two points have the same raw number or the values go up and down,
+16,not kept,,what the sensor reads back is not what was sent,
+17,no supply,,the nest is off or took too much current,
+18,no reference,,"converter silent, bridge open or cell without constants",
+19,out of range,,force above the range of the reference or OUT outside 0 to 5.2 V,

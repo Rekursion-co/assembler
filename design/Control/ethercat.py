@@ -24,8 +24,8 @@ MAP = {0x1600: (0x60400010, 0x607A0020), 0x1A00: (0x60410010, 0x60640020, 0x603F
 ENTRIES = 12  # most entries in one group of process data
 HOME = 4  # bit 2 of 60FDh
 TURN = 4000  # counts of the encoder and pulses for one turn of a step motor
-AMP = {'CS-42': 2500, 'CS-42S': 2000, 'CS-42P': 1000, 'CS-57': 5000, 'CS-57S': 5000, 'CS-20H': 600}  # mA, src/drives.py
-BLIND = {'CS-20H'}  # no encoder: runs in open loop
+AMP = {'CS-42': 2500, 'CS-42S': 2000, 'CS-42P': 1000, 'CS-57': 5000, 'CS-57S': 5000, 'CS-20H': 600, '17LS13': 400, '17HS19E': 1000}  # mA, src/drives.py. The last two are the sled and the press of N22, half of what its motor stands
+BLIND = {'CS-20H', '17LS13'}  # no encoder: runs in open loop
 STEP_DRIVE = (
     'CL57E-4A'  # what stands in the cabinets. 'EST60X2' (two motors) is the second source, see Papers/Step_drive.md
 )
@@ -51,7 +51,10 @@ def layout(names, places=None):
 def listed():
     """All drives of the factory by name, from the drive list."""
     f = pathlib.Path(__file__).resolve().parents[1] / 'Electrical/drives.csv'
-    return {r['drive']: r for r in csv.DictReader(open(f, encoding='utf-8-sig', newline=''))}
+    import modules
+
+    more = modules.rows(modules.present(), 'drives')
+    return {r['drive']: r for r in [*csv.DictReader(open(f, encoding='utf-8-sig', newline='')), *more]}
 
 
 def step_cl57e(must, may, o, r):

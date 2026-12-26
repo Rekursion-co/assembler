@@ -1,0 +1,707 @@
+//! The board D4, a drive for four step motors that the factory makes itself: does it do the work of the bought drive?
+//!
+//! The firmware runs in a simulation of motor, bridge and supply (physics/stepper.rs) with the loads of the real axes. Heat, short circuits
+//! and voltages are in step_board.rs. Nothing of this board has been built.
+
+use std::f64::consts::{SQRT_2, TAU};
+
+use crate::judge::{Finding, Worst, missing, most, none};
+use crate::physics::Case;
+use crate::physics::motors::Motor;
+use crate::physics::stepper::{PERIOD, Rig, Stepper};
+use crate::table::{Design, found, num};
+
+const CYCLE: f64 = 0.004;
+
+/// What the sheets of the motors do not say here: inductance of a winding, H. Usual values of motors of this size and resistance, assumed.
+pub(super) fn henry(kind: &str) -> f64 {
+    match kind {
+        "CS-42" => 2.1e-3,
+        "CS-42S" => 3.0e-3,
+        "CS-42P" => 4.5e-3,
+        "CS-57" | "CS-57S" => 1.8e-3,
+        _ => 1.7e-3,
+    }
+}
+
+/// Largest current that the control program sets, mA (design/Control/ethercat.py), and whether the motor has an encoder.
+pub(super) fn setting(kind: &str) -> (u32, bool) {
+    match kind {
+        "CS-42" => (2500, true),
+        "CS-42S" => (2000, true),
+        "CS-42P" => (1000, true),
+        "CS-57" | "CS-57S" => (5000, true),
+        "CS-20H" => (600, false),
+        _ => panic!("no setting for {kind}"),
+    }
+}
+
+/// One step motor of the factory with its load and its hardest move.
+#[derive(Clone, Debug)]
+pub(super) struct Axis {
+    pub m: Motor,
+    pub rpm: f64,
+    /// Sharpest acceleration, rad/s2.
+    alpha: f64,
+    /// Nm at the motor while it works, from data/axes.csv, and the speed at that time.
+    pub work: f64,
+    pub work_rpm: f64,
+    stroke: f64,
+}
+
+impl Axis {
+    /// Torque of one ampere across the rotor. The sheet gives the holding torque with both windings at the rated current.
+    pub fn k(&self) -> f64 {
+        self.m.rated_still / (SQRT_2 * self.m.amps)
+    }
+
+    /// Stiffness of the belt, Nm/rad at the motor. A belt of 10 mm with glass cords takes 100 kN for strain 1 (assumed, the makers give
+    /// 100 to 250). A long belt is softest with the carriage in the middle. A short one has two sides of 150 mm on a wheel of 19 mm.
+    fn belt(&self) -> f64 {
+        const C: f64 = 1.0e5;
+        if self.m.turns {
+            2.0 * C / 0.15 * 0.0095f64.powi(2)
+        } else {
+            4.0 * C / (self.stroke / 1000.0 + 0.2) * self.m.per_rad.powi(2)
+        }
+    }
+
+    fn stepper(&self) -> Stepper {
+        let m = &self.m;
+        Stepper {
+            k: self.k(),
+            ohm: m.ohm,
+            henry: henry(&m.kind),
+            j: m.j,
+            weight: m.weight,
+            drag: m.drag + m.loss * m.weight,
+            detent: 0.04 * m.rated_still, // usual share, assumed
+            brake: m.brake,
+            ..Stepper::default()
+        }
+    }
+}
+
+/// All step motors, a gang only once.
+pub(super) fn axes(d: &Design) -> Vec<Axis> {
+    let table = d.rows("data/axes.csv");
+    let stops = d.rows("Electrical/stopping.csv");
+    let mut out: Vec<Axis> = vec![];
+    for m in Case::new(d, "likely", &[]).motors().all.into_iter().filter(|m| !m.servo) {
+        let r = table.iter().find(|r| r["axis"] == m.axis).expect("the axis of a motor");
+        let rpm = r.f("motor_rpm").max(1.0);
+        let w = rpm * TAU / 60.0;
+        let by_table = (r.f("peak_Nm") - r.f("torque_Nm")) / m.j;
+        let by_stop = stops.iter().find(|s| s["axis"] == m.axis).map_or(0.0, |s| w / s.f("stop_s").max(0.05));
+        let alpha = by_table.max(by_stop).max(2.0 * w);
+        // "5 kN at 5 mm/s over the last 3 mm": the force comes at a lower speed than the way there
+        let work_rpm =
+            found(r"at ([\d.]+) mm/s over", &r["note"]).map_or(rpm, |v| num(&v) / 1000.0 / m.per_rad * 60.0 / TAU);
+        out.push(Axis { rpm, alpha, work: r.f("torque_Nm"), work_rpm, stroke: r.f("stroke"), m });
+    }
+    out
+}
+
+/// The control program's law of a move: 10 u3 - 15 u4 + 6 u5. Largest speed 1.875 of the mean, sharpest acceleration 5.77 way / time2.
+struct Move {
+    way: f64,
+    time: f64,
+}
+
+impl Move {
+    fn new(speed: f64, alpha: f64) -> Move {
+        let time = (5.7735 / 1.875 * speed / alpha).max(0.1);
+        Move { way: speed * time / 1.875, time }
+    }
+    fn at(&self, t: f64) -> f64 {
+        let u = (t / self.time).clamp(0.0, 1.0);
+        self.way * u.powi(3) * (10.0 - 15.0 * u + 6.0 * u * u)
+    }
+}
+
+/// Settings as the control program sends them, then power on and enable.
+fn start(axes: &[&Axis], change: impl Fn(&mut Rig)) -> (Rig, [f64; 4]) {
+    let mut rig = Rig::new(std::array::from_fn(|k| {
+        axes.get(k).map_or(Stepper { wired: false, ..Stepper::default() }, |a| a.stepper())
+    }));
+    for (k, a) in axes.iter().enumerate() {
+        let (ma, coded) = setting(&a.m.kind);
+        rig.order(k, 0x2301, if coded { 2 } else { 1 }, 2);
+        rig.order(k, 0x2303, ma, 2);
+        rig.order(k, 0x230D, 2000, 2);
+        rig.order(k, 0x2403, (a.m.brake > 0.0) as u32, 2);
+        if !coded {
+            rig.motors[k].pulled = Some(0);
+        }
+    }
+    change(&mut rig);
+    rig.wait(0.02);
+    let ready = enable(&mut rig, axes.len());
+    (rig, ready)
+}
+
+/// Works the control word as the control program does. Gives the time until each motor is enabled, NaN if it never is.
+fn enable(rig: &mut Rig, n: usize) -> [f64; 4] {
+    let (from, mut ready) = (rig.t, [f64::NAN; 4]);
+    while rig.t < from + 3.0 && ready[..n].iter().any(|t| t.is_nan()) {
+        for k in 0..n {
+            let (status, place, _) = rig.status(k);
+            rig.words[k] = match status & 0x6F {
+                0x21 => 7,
+                0x23 | 0x27 => 15,
+                0x08 => 0,
+                _ => 6,
+            };
+            if status & 0x6F == 0x27 {
+                if ready[k].is_nan() {
+                    ready[k] = rig.t - from;
+                }
+            } else {
+                rig.targets[k] = place as f64;
+            }
+        }
+        rig.wait(CYCLE);
+    }
+    ready
+}
+
+#[derive(Clone, Debug)]
+struct Run {
+    axis: String,
+    kind: String,
+    ready: f64,
+    /// Furthest from the ordered curve, and at rest, in turns of the motor and in mm or degrees.
+    lag: f64,
+    lag_mm: f64,
+    rest_mm: f64,
+    amps: f64,
+    error: u16,
+}
+
+/// Four axes on one board make their hardest move forth and back at the same time.
+fn race(axes: &[&Axis], change: impl Fn(&mut Rig)) -> (Vec<Run>, Rig) {
+    let (mut rig, ready) = start(axes, change);
+    let moves: Vec<Move> = axes.iter().map(|a| Move::new(a.rpm * TAU / 60.0, a.alpha)).collect();
+    let longest = moves.iter().map(|m| m.time).fold(0.0, f64::max);
+    let zero = rig.targets;
+    let per = 4000.0 / TAU;
+    let mut out: Vec<Run> = (axes.iter().enumerate())
+        .map(|(k, a)| Run {
+            axis: a.m.axis.clone(),
+            kind: a.m.kind.clone(),
+            ready: ready[k],
+            lag: 0.0,
+            lag_mm: 0.0,
+            rest_mm: 0.0,
+            amps: 0.0,
+            error: 0,
+        })
+        .collect();
+    let begin = rig.t;
+    // without an encoder nobody knows the angle: it counts from where the motor stands now
+    let from: Vec<f64> = (axes.iter().enumerate())
+        .map(|(k, a)| if setting(&a.m.kind).1 { zero[k] - rig.motors[k].start as f64 } else { rig.motors[k].q * per })
+        .collect();
+    let curve = |m: &Move, t: f64| if t < m.time + 0.2 { m.at(t) } else { m.way - m.at(t - m.time - 0.2) };
+    for m in &mut rig.motors {
+        m.most = 0.0;
+    }
+    while rig.t < begin + 2.0 * longest + 0.4 {
+        for (k, m) in moves.iter().enumerate() {
+            rig.targets[k] = zero[k] + curve(m, rig.t - begin) * per;
+        }
+        for _ in 0..(CYCLE / PERIOD).round() as usize {
+            rig.period();
+            for (k, a) in axes.iter().enumerate() {
+                // a target is reached one cycle after it was sent
+                let t = rig.t - begin - CYCLE;
+                let here = (rig.motors[k].q * per - from[k] - 0.5) / per;
+                let off = (here - if t > 0.0 { curve(&moves[k], t) } else { 0.0 }).abs();
+                let r = &mut out[k];
+                r.lag = r.lag.max(off / TAU);
+                r.lag_mm = r.lag_mm.max(a.m.mm(off));
+                if t > 2.0 * moves[k].time + 0.3 {
+                    r.rest_mm = r.rest_mm.max(a.m.mm(off));
+                }
+            }
+        }
+    }
+    for (k, r) in out.iter_mut().enumerate() {
+        r.amps = rig.motors[k].most;
+        r.error = rig.status(k).2;
+    }
+    (out, rig)
+}
+
+/// The axes that are hardest in one respect or another: torque, power, speed, inertia, weight.
+fn hardest(all: &[Axis]) -> Vec<&Axis> {
+    let mut out: Vec<&Axis> = vec![];
+    type Measure = fn(&Axis) -> f64;
+    let measures: [(usize, Measure); 7] = [
+        (5, |a| a.work / a.k() / a.m.amps),
+        (6, |a| a.work * a.rpm),
+        (4, |a| if a.m.kind == "CS-42" { a.work * a.rpm } else { 0.0 }),
+        (4, |a| a.rpm * a.m.j),
+        (3, |a| a.m.j / a.m.amps / a.k()),
+        (5, |a| a.m.weight / a.k()),
+        (2, |a| (a.m.kind == "CS-20H") as u8 as f64),
+    ];
+    for (n, by) in measures {
+        let mut s: Vec<&Axis> = all.iter().filter(|a| by(a) > 0.0).collect();
+        s.sort_by(|a, b| by(b).total_cmp(&by(a)).then(a.m.name.cmp(&b.m.name)));
+        s.dedup_by_key(|a| a.m.axis.clone());
+        for a in s.into_iter().take(n) {
+            if !out.iter().any(|o| o.m.axis == a.m.axis) {
+                out.push(a);
+            }
+        }
+    }
+    out
+}
+
+const SIM: &str = "time simulation in steps of 5 us: L di/dt = u - R i - K w, J dw/dt = K i - load (physics/stepper.rs), with the firmware of the board in the loop. The inductances of the motors are assumed: 1.7 to 4.5 mH";
+
+/// Runs jobs side by side, a few at a time, and keeps their order.
+fn side_by_side<T: Send, R: Send>(jobs: Vec<T>, work: impl Fn(T) -> R + Sync) -> Vec<R> {
+    let mut out = vec![];
+    let mut jobs = jobs.into_iter().peekable();
+    while jobs.peek().is_some() {
+        let some: Vec<T> = jobs.by_ref().take(4).collect();
+        out.extend(std::thread::scope(|s| {
+            let work = &work;
+            let all: Vec<_> = some.into_iter().map(|j| s.spawn(move || work(j))).collect();
+            all.into_iter().map(|t| t.join().expect("a simulation stopped")).collect::<Vec<R>>()
+        }));
+    }
+    out
+}
+
+fn fours<'a>(axes: &[&'a Axis]) -> Vec<Vec<&'a Axis>> {
+    axes.chunks(4).map(<[&Axis]>::to_vec).collect()
+}
+
+/// Inertia of the rotor alone, kg m2, from the row of the motor.
+fn rotor(d: &Design, kind: &str) -> f64 {
+    d.rows("../physics/motors.csv").iter().find(|r| &r["motor"] == kind).map_or(0.0, |r| r.f("rotor_kgcm2") * 1e-4)
+}
+
+/// Lets the load hang on a spring, as a long belt does.
+fn soften(rig: &mut Rig, springs: &[(f64, f64)]) {
+    for (m, (r, stiff)) in rig.motors.iter_mut().zip(springs) {
+        let load = m.j - r;
+        if load > 1e-6 {
+            m.j = *r;
+            m.load = [m.q, 0.0];
+            m.spring = Some([load, *stiff, 2.0 * 0.03 * (load * stiff).sqrt()]); // 3 % damping, assumed
+        }
+    }
+}
+
+fn moves(d: &Design, all: &[Axis]) -> Vec<Finding> {
+    let hard = hardest(all);
+    let mut lag = Worst::most();
+    let mut rest = Worst::most();
+    let mut ready = Worst::most();
+    let mut amps = Worst::most();
+    let mut bus = Worst::most();
+    let mut faults: Vec<String> = vec![];
+    let mut blind = Worst::most();
+    for (runs, rig) in side_by_side(fours(&hard), |four| race(&four, |_| ())) {
+        for r in runs {
+            lag.see(r.lag_mm, &r.axis);
+            rest.see(r.rest_mm, &r.axis);
+            ready.see(if r.ready.is_nan() { 99.0 } else { r.ready }, &r.axis);
+            amps.see(r.amps, &r.axis);
+            if !setting(&r.kind).1 {
+                blind.see(r.lag * 200.0, format!("{} {}", r.axis, r.kind));
+            }
+            if r.error != 0 {
+                faults.push(format!("{} {:04X}h", r.axis, r.error));
+            }
+        }
+        bus.see(rig.feed.most, "all four motors slow down together");
+    }
+    // loads behind a belt
+    let soft: Vec<&Axis> = {
+        let mut s: Vec<&Axis> = all.iter().filter(|a| a.m.gearing.contains("belt") && setting(&a.m.kind).1).collect();
+        s.sort_by(|a, b| (b.m.j / rotor(d, &b.m.kind)).total_cmp(&(a.m.j / rotor(d, &a.m.kind))));
+        s.dedup_by_key(|a| a.m.axis.clone());
+        s.into_iter().take(12).collect()
+    };
+    let jobs: Vec<(f64, Vec<&Axis>)> =
+        [0.5, 1.0, 2.0, 4.0].iter().flat_map(|f| fours(&soft).into_iter().map(move |v| (*f, v))).collect();
+    let mut sway = Worst::most();
+    let mut shaken: Vec<String> = vec![];
+    for (f, runs) in side_by_side(jobs, |(f, four)| {
+        let springs: Vec<(f64, f64)> = four.iter().map(|a| (rotor(d, &a.m.kind), f * a.belt())).collect();
+        (f, race(&four, |r| soften(r, &springs)).0)
+    }) {
+        for r in runs {
+            sway.see(r.lag_mm, format!("{}, stiffness x {f}", r.axis));
+            if r.error != 0 || r.ready.is_nan() {
+                shaken.push(format!("{}, stiffness x {f}: {:04X}h", r.axis, r.error));
+            }
+        }
+    }
+    vec![
+        most(
+            "step_drive.lag",
+            "Largest distance between an axis and its ordered curve in the hardest moves of the factory",
+            lag.value(),
+            "mm or deg",
+            1.5,
+        )
+        .worst(lag.at.clone())
+        .basis(format!("{SIM}. Limit: FOLLOW of Control/runtime.py")),
+        most("step_drive.rest", "Distance from the target 0.1 s after a move", rest.value(), "mm or deg", 0.2)
+            .worst(rest.at.clone())
+            .basis(format!("{SIM}. Limit: four times INPOS of Control/runtime.py")),
+        most(
+            "step_drive.ready",
+            "Time from the order to switch on until a motor holds its axis and knows its field",
+            ready.value(),
+            "s",
+            2.0,
+        )
+        .worst(ready.at.clone())
+        .basis(format!("{SIM}. Limit: Control/bench.py waits 2 s")),
+        most(
+            "step_drive.amps",
+            "Largest current in the hardest moves, against the current at which the firmware switches off",
+            amps.value(),
+            "A",
+            6.2,
+        )
+        .worst(amps.at.clone())
+        .basis(SIM),
+        most(
+            "step_drive.open_loop",
+            "Motor without an encoder (NEMA 8, 0.6 A) in its hardest move: furthest from its curve",
+            blind.value(),
+            "steps",
+            1.0,
+        )
+        .worst(blind.at.clone())
+        .basis(format!(
+            "{SIM}. Limit: a step motor falls out of its field at 2 steps of 1.8 degrees, half of that is allowed"
+        )),
+        none("step_drive.faults", "Axes that stop with a fault in their hardest move", "axes", &faults, 6).basis(SIM),
+        most(
+            "step_drive.belt_lag",
+            "Largest distance from the curve when the load hangs on a springy belt",
+            sway.value(),
+            "mm or deg",
+            1.5,
+        )
+        .worst(sway.at.clone())
+        .basis(format!(
+            "{SIM}. Stiffness: 0.5, 1, 2 and 4 times that of a belt of 10 mm with 100 kN for strain 1, assumed"
+        )),
+        none("step_drive.belt_faults", "Axes with a springy belt that stop with a fault", "cases", &shaken, 6)
+            .basis(SIM),
+        most(
+            "step_drive.bus_stop",
+            "Highest supply voltage at the board while four motors slow down",
+            bus.value(),
+            "V",
+            60.0,
+        )
+        .worst(bus.at.clone())
+        .basis(format!(
+            "{SIM}, 220 uF on the board, braking resistor of 22 ohm. Limit: the firmware switches off at 60 V"
+        )),
+    ]
+}
+
+/// The motor finds its field from any place, with any motor of the spread of the sheets, and with fast or slow drivers.
+fn spread(all: &[Axis]) -> Vec<Finding> {
+    let pick = |kind: &str, heavy: bool| {
+        let mut s: Vec<&Axis> = all.iter().filter(|a| a.m.kind == kind).collect();
+        s.sort_by(|a, b| a.m.j.total_cmp(&b.m.j));
+        if heavy { s.last().copied() } else { s.first().copied() }
+    };
+    let some: Vec<&Axis> =
+        [("CS-42", false), ("CS-42", true), ("CS-42S", true), ("CS-42P", true), ("CS-57", true), ("CS-57S", false)]
+            .iter()
+            .filter_map(|(k, h)| pick(k, *h))
+            .collect();
+    let mut jobs = vec![];
+    for a in &some {
+        for n in 0..3 {
+            jobs.push((*a, n, 1.0, 0.58e-6));
+        }
+        for (l, dead) in [(0.6, 0.4e-6), (1.5, 0.8e-6)] {
+            jobs.push((*a, 0, l, dead));
+        }
+    }
+    let (mut bad, mut n) = (vec![], 0);
+    let mut lag = Worst::most();
+    for (a, runs) in side_by_side(jobs, |(a, n, l, dead)| {
+        let runs = race(&[a; 4], |r| {
+            for (k, m) in r.motors.iter_mut().enumerate() {
+                m.q = (0.13 + 1.31 * (4 * n + k) as f64) / 50.0;
+                m.load[0] = m.q;
+                m.skew = 0.7 * k as f64;
+                m.start = 977 * (4 * n + k) as i64 - 3000;
+                m.henry *= l;
+                m.dead = dead;
+            }
+        });
+        (a, runs.0)
+    }) {
+        for r in runs {
+            n += 1;
+            lag.see(r.lag_mm, &r.axis);
+            if r.error != 0 || r.ready.is_nan() || r.lag_mm > 1.5 {
+                bad.push(format!("{} {:04X}h {:.2} mm", a.m.axis, r.error, r.lag_mm));
+            }
+        }
+    }
+    vec![
+        none("step_drive.any_start", "Starts that fail: 12 places of the rotor, inductance 0.6 to 1.5 of the assumed one, dead time 0.4 to 0.8 us", "starts", &bad, 6)
+            .basis(SIM)
+            .note(format!("{n} starts, each with the hardest move after it. Largest lag {:.2} mm or deg", lag.value().unwrap_or(0.0))),
+    ]
+}
+
+/// What goes wrong one day.
+fn trouble(all: &[Axis]) -> Vec<Finding> {
+    let get = |fits: &dyn Fn(&Axis) -> bool, by: &dyn Fn(&Axis) -> f64, n: usize| {
+        let mut s: Vec<&Axis> = all.iter().filter(|a| fits(a)).collect();
+        s.sort_by(|a, b| by(b).total_cmp(&by(a)));
+        s.dedup_by_key(|a| a.m.axis.clone());
+        s.truncate(n);
+        s
+    };
+    let coded = |a: &Axis| setting(&a.m.kind).1;
+    let mut out = vec![];
+    // a shaft is held fast while the program goes on
+    let four = get(&|a| coded(a) && a.m.kind == "CS-42", &|a| a.rpm, 4);
+    let (mut rig, _) = start(&four, |_| ());
+    rig.motors[0].blocked = true;
+    let zero = rig.targets;
+    let begin = rig.t;
+    let speed = 4000.0; // counts/s: 60 rpm, as in step 9 of Papers/step_drive_test.csv
+    let (mut off, mut hot) = (None, 0.0f64);
+    while rig.t < begin + 1.5 {
+        for k in 0..4 {
+            rig.targets[k] = zero[k] + speed * (rig.t - begin);
+        }
+        rig.wait(CYCLE);
+        hot = hot.max(rig.motors[0].i[0].hypot(rig.motors[0].i[1]));
+        if off.is_none() && rig.status(0).2 != 0 {
+            off = Some((speed * (rig.t - begin) / 4000.0, rig.status(0).2));
+        }
+    }
+    let others = (1..4).filter(|k| rig.status(*k).0 & 0x6F != 0x27).count();
+    out.push(
+        most(
+            "step_drive.blocked",
+            "Shaft held fast: the lag at which the drive stops this axis",
+            off.map(|o| o.0),
+            "turns",
+            0.55,
+        )
+        .worst(format!(
+            "fault {:04X}h, {hot:.1} A until then, {others} of the other axes stopped",
+            off.map_or(0, |o| o.1)
+        ))
+        .basis(format!("{SIM}. Limit: half a turn, Papers/step_drive_test.csv step 9, and one cycle at 60 rpm")),
+    );
+    // the cable of the encoder comes off at full speed
+    let fast = get(&|a| coded(a) && !a.m.turns, &|a| a.m.mm(a.rpm), 4);
+    let runs = side_by_side(fast.clone(), |a| {
+        let (mut rig, _) = start(&[a], |_| ());
+        let (zero, begin, v) = (rig.targets[0], rig.t, a.rpm / 60.0 * 4000.0);
+        let m = Move::new(a.rpm * TAU / 60.0, a.alpha);
+        let t1 = 0.5 * m.time;
+        while rig.t < begin + t1 {
+            rig.targets[0] = zero + m.at(rig.t - begin) / TAU * 4000.0;
+            rig.wait(CYCLE);
+        }
+        rig.motors[0].pulled = Some(rig.motors[0].count());
+        let from = rig.motors[0].q;
+        let (at, cut) = (rig.targets[0], rig.t);
+        let mut peak = 0.0f64;
+        while rig.t < cut + 1.0 {
+            if rig.status(0).2 == 0 {
+                rig.targets[0] = at + v * (rig.t - cut);
+            }
+            rig.wait(CYCLE);
+            peak = peak.max(rig.motors[0].w.abs() / a.rpm / TAU * 60.0);
+        }
+        (a.m.axis.clone(), a.m.mm((rig.motors[0].q - from).abs()), rig.status(0).2, peak)
+    });
+    let mut far = Worst::most();
+    for (axis, mm, error, peak) in &runs {
+        far.see(
+            if *error == 0 { 1e3 } else { *mm },
+            format!("{axis}: fault {error:04X}h, {peak:.2} of the full speed"),
+        );
+    }
+    out.push(
+        most(
+            "step_drive.encoder_out",
+            "Cable of the encoder comes off at full speed: the way until the axis stands",
+            far.value(),
+            "mm",
+            100.0,
+        )
+        .worst(far.at.clone())
+        .basis(format!(
+            "{SIM}. Limit: half a turn of lag at the fastest belt, 50 mm, and the way to roll out, assumed"
+        )),
+    );
+    // wrong wires
+    let one = four[0];
+    let wrong = |change: fn(&mut Stepper)| {
+        let mut rig = start(&[one], |r| {
+            change(&mut r.motors[0]);
+            let q = r.motors[0].q;
+            r.motors[0].load[0] = q;
+        })
+        .0;
+        rig.wait(0.1);
+        (rig.status(0).2, (rig.motors[0].q - Stepper::default().q).abs() / TAU, rig.motors[0].w.abs())
+    };
+    let (e, turned, w) = wrong(|m| m.counts = -4000.0);
+    out.push(
+        most(
+            "step_drive.backwards",
+            "Encoder or winding with swapped wires: how far the motor turns before the drive refuses it",
+            if e == 0x7305 && w < 1.0 { turned } else { 99.0 },
+            "turns",
+            0.02,
+        )
+        .worst(format!("fault {e:04X}h"))
+        .basis(format!("{SIM}. Limit: one period of the 50 of the motor")),
+    );
+    let (e, _, _) = wrong(|m| m.wired = false);
+    out.push(
+        most(
+            "step_drive.no_motor",
+            "Plug of the motor left out: 0 if the drive says so",
+            (e != 0xFF01) as u8 as f64,
+            "",
+            0.0,
+        )
+        .worst(format!("fault {e:04X}h"))
+        .basis(SIM),
+    );
+    // power goes while loads hang on the motors
+    let hang = get(&|a| a.m.brake > 0.0 && a.m.weight > 0.0, &|a| a.m.mm(a.m.weight / a.m.j), 8);
+    for (id, question, only) in [
+        ("step_drive.stop_drop", "A stop cuts 48 V and the 24 V of the brakes: how far a hanging axis sinks", false),
+        (
+            "step_drive.bus_drop",
+            "Only the 48 V fail: how far a hanging axis sinks until the drive has shut the brakes",
+            true,
+        ),
+    ] {
+        let mut drop = Worst::most();
+        for part in side_by_side(fours(&hang), |four| {
+            let (mut rig, _) = start(&four, |_| ());
+            rig.wait(0.2);
+            let from: Vec<f64> = rig.motors.iter().map(|m| m.q).collect();
+            rig.feed.on = false;
+            if !only {
+                rig.aux = 0.0;
+            }
+            let mut far = [0.0f64; 4];
+            for _ in 0..(1.0 / PERIOD) as usize {
+                rig.period();
+                for (k, a) in four.iter().enumerate() {
+                    far[k] = far[k].max(a.m.mm((rig.motors[k].q - from[k]).abs()));
+                }
+            }
+            four.iter().zip(far).map(|(a, f)| (a.m.axis.clone(), f)).collect::<Vec<_>>()
+        }) {
+            for (a, f) in part {
+                drop.see(f, a);
+            }
+        }
+        out.push(most(id, question, drop.value(), "mm", 0.1).worst(drop.at.clone()).basis(format!(
+            "{SIM}. The brake shuts in 40 ms (physics/parameters.csv). Limit: SAG of Control/bench.py"
+        )));
+    }
+    // the network goes
+    let (mut rig, _) = start(&hang[..4], |_| ());
+    let (zero, begin) = (rig.targets, rig.t);
+    while rig.t < begin + 0.2 {
+        for k in 0..4 {
+            rig.targets[k] = zero[k] + 300.0 / 60.0 * 4000.0 * (rig.t - begin).min(0.2) * ((rig.t - begin) / 0.2);
+        }
+        rig.wait(CYCLE);
+    }
+    rig.line = false;
+    let cut = rig.t;
+    let mut shut = f64::NAN;
+    while rig.t < cut + 1.0 {
+        rig.period();
+        if rig.motors[..4].iter().all(|m| m.grip > 0.95 && m.w.abs() < 0.05) {
+            shut = rig.t - cut;
+            break;
+        }
+    }
+    out.push(
+        most("step_drive.line_cut", "Network cable pulled at 300 rpm: time until all four axes stand on their brakes", shut, "s", 0.2)
+            .basis(format!("{SIM}. The watchdog waits 0.1 s, the axis slows down, the brake shuts in 40 ms. Limit: Papers/step_drive_test.csv step 10")),
+    );
+    // all four lower their loads at full speed
+    let down = get(&|a| a.m.weight > 0.0, &|a| a.m.weight * a.rpm, 4);
+    let (mut rig, _) = start(&down, |_| ());
+    let (zero, begin) = (rig.targets, rig.t);
+    let sign: Vec<f64> = rig.motors.iter().map(|m| -m.weight.signum()).collect();
+    while rig.t < begin + 1.0 {
+        for (k, a) in down.iter().enumerate() {
+            let t = rig.t - begin;
+            let v = a.rpm / 60.0 * 4000.0;
+            rig.targets[k] = zero[k] + sign[k] * v * if t < 0.3 { t * t / 0.6 } else { t - 0.15 };
+        }
+        rig.wait(CYCLE);
+    }
+    let still = (0..4).filter(|k| rig.status(*k).0 & 0x6F == 0x27).count();
+    out.push(
+        most(
+            "step_drive.bus_lower",
+            "Highest supply voltage while the four heaviest loads go down at full speed on one board",
+            if still == 4 { rig.feed.most } else { 99.0 },
+            "V",
+            60.0,
+        )
+        .worst(down.iter().map(|a| a.m.axis.clone()).collect::<Vec<_>>().join(", "))
+        .basis(SIM)
+        .note(format!("the braking resistor took {:.2} J", rig.feed.joule)),
+    );
+    out
+}
+
+pub fn run(d: &Design) -> Vec<Finding> {
+    let all = axes(d);
+    let mut out = moves(d, &all);
+    out.extend(spread(&all));
+    out.extend(trouble(&all));
+    out.push(missing(
+        "step_drive.processor",
+        "Time that the processor needs for one period of 40 us",
+        "measure it on the first board: electronics/D4/chip/src/bin/d4.rs keeps the longest period in its second word of memory",
+        "6400 clock steps are there. The program for the chip has never run",
+    ));
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::judge::Status;
+
+    /// Slow: about 200 moves with the firmware in the loop.
+    #[test]
+    fn firmware_holds_the_axes_of_the_factory() {
+        let found = run(&Design::here());
+        found.iter().for_each(|f| println!("{}  {} | {}", f.line(), f.worst, f.note));
+        let not = |s: Status| found.iter().filter(|f| f.status == s).map(|f| f.id.as_str()).collect::<Vec<_>>();
+        assert_eq!(not(Status::Fail), Vec::<&str>::new());
+        assert_eq!(not(Status::NoData), ["step_drive.processor"]);
+    }
+}

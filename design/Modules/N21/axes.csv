@@ -1,0 +1,4 @@
+axis,unit,lead_mm,motor,holding_Nm,rotor_kgm2,moved_kg,push_N,speed_mm_s,accel_mm_s2,stroke_mm,brake,source
+X,JKK60-10-C-500-A1-F5,10,42CME06,0.60,0.0000070,4.1,0,250,3000,380,no,holding torque and rotor: data sheet of the 42 mm class. Moved mass: parts.csv and 1.8 kg for the Z unit and 0.6 kg for its motor
+Y,JKK60-10-C-400-A1-F5,10,42CME06,0.60,0.0000070,11.5,0,250,2000,300,no,as X. Moved mass with the X unit of 3.6 kg and its motor and both chains
+Z,JKK60-5-C-200-A1-F5,5,42CME08-BZ,0.80,0.0000100,1.4,115,100,2000,75,yes,push: 64 probes of 1.5 N and a fifth more

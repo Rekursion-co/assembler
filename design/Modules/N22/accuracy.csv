@@ -1,0 +1,21 @@
+for,name,value,unit,um_per_unit,source
+distance,grating of the scale over 10 mm,1.0,um,1,"class +-3 um over the whole length in the manual of the KA series. A third of it over 10 mm, assumed"
+distance,one step of the scale,0.29,um,1,1 um divided by the root of 12
+distance,between the lines of the grating,1.0,um,1,"grating of 20 um, a twentieth of a period, assumed"
+distance,sled tips while it moves 10 mm,20,urad,0.049,"rail MGN12 of class N, 5 um over 100 mm on one side, over the 45 mm of the carriage, for 10 of 100 mm. The beam runs 49 mm above the scale"
+distance,sled turns while it moves 10 mm,20,urad,0.054,"as before, the scale lies 54 mm beside the beam"
+distance,deck grows during one calibration,0.2,K,2.3,"a minute of work, 100 mm of aluminium between the scale and the target, 23 um a metre and K"
+distance,target leans,0.5,degree,0.38,"the beam comes down 0.1 mm beside the same spot when the sled moves 10 mm, tan of the angle, cosine error is smaller"
+force_1000,"cell of 981 N, all errors",0.294,N,1,"0.03 % of full scale, page of the maker"
+force_1000,gain of the bridge input,0.1,% of the force,1,"ADS1220, TI SBAS501C, at most. The certificate of the cell does not take it off"
+force_1000,cell warms by 2 K after its zero,0.2,N,1,"0.01 % of full scale per K, assumed, taken off by a new zero before each sensor"
+force_1000,ball beside the middle of the cell,0.2,N,1,"0.5 mm beside, side force of a hundredth and its effect of 2 %, assumed"
+force_1000,slope of the cell,0.05,% of the force,1,"assumed, its page does not say how sure the certificate is"
+force_50,"cell of 49 N, line and hysteresis",0.035,N,1,"2.5 g each, page of the maker"
+force_50,cell comes back,0.0245,N,1,"2.5 g, page of the maker"
+force_50,cell warms by 2 K after its zero,0.01,N,1,"0.5 g per K on zero, page of the maker"
+force_50,bridge input of the card,0.01,N,1,"what warmth and noise leave, assumed. The weight of trial S2 takes the gain of the converter off"
+metal,height of the target above the nest,20,um,1,"gauge block and paper, trial S4 and its limit"
+metal,sensor lies higher or lower,20,um,1,"dust and the thickness of solder below the board, assumed"
+metal,target leans by 0.1 degree,7,um,1,over 4 mm from its middle
+metal,one step of the press and the play in its nut,5,um,1,"weight of the crosshead takes the play out, assumed"

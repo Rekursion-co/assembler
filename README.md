@@ -30987,11 +30987,37 @@ endsolid assembler
 
 | | Today |
 |---|---|
-| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[118 findings](planning/findings.csv) from reviews: 14 open, 31 solved on paper and waiting for a test, 73 solved. 10 that are not solved could hurt somebody<!-- /findings --> |
+| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[136 findings](planning/findings.csv) from reviews: 29 open, 31 solved on paper and waiting for a test, 76 solved. 11 that are not solved could hurt somebody<!-- /findings --> |
 | Evidence | Every machine is at level [E1, simulated](evals/README.md#evidence). No part of the line has been tested on a bench |
 | Price of the parts | <!-- price -->US$157,846 as a middle estimate with 20 % reserve, limit US$162,075. 34% of all money rests on guesses<!-- /price --> |
+| Our own electronics | <!-- boards -->With our own boards and sensors the parts of a line cost US$139,728, 12 % less. [How that is worked out](planning/price_with_boards.csv)<!-- /boards -->. Drawn and calculated, not built |
 | Time to build one | <!-- days -->26.9 days in the middle and 28.7 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->, once all parts are on the floor. Seven people, and a workshop that runs round the clock |
 | Makes itself? | [Not yet](docs/self-build.md). By size alone, about <!-- fit -->78 %<!-- /fit --> of the made parts would fit into its own machines |
+
+## It begins to make its own electronics and sensors
+
+<img src="design/Modules/N21/module.png" alt="The module N21: a gantry with a nozzle and probes over a circuit board, six reels beside it" width="420" align="right">
+
+The dearest things that we still buy are small boxes: motor drives, inputs and outputs, converters. Two circuit boards and one added machine are drawn to replace them.
+
+- **[N21](design/Modules/N21/README.md)** places parts that are too big for the other machines, loads the program and tests the finished board under load.
+- **[R1](electronics/R1/README.md)** takes the place of all small boxes on a machine rail.
+- **[D4](electronics/D4/README.md)** drives four step motors and speaks the same language on the network as the drive that we buy.
+
+With N21 the line can finish 15 of [22 useful kinds of boards](planning/projects.csv) alone, and not 3: from a soil sensor to a drive for a robot joint. A person still changes the reels and carries trays between most machines.
+
+<br clear="right">
+
+<img src="design/Modules/N22/module.png" alt="The module N22: a small press over a sled, with a nest for one sensor" width="300" align="right">
+
+A line also buys 127 calibrated sensors. The electronics in them are cheap, the calibration is not. So the second added machine is one that calibrates.
+
+- **[N22](design/Modules/N22/README.md)** moves a sensor in front of a target or presses on it, reads a reference at the same moment and writes the table into the sensor. Its parts cost US$649. It works alone on a bench, or inside N21.
+- **[T1](electronics/T1/README.md)**, **[F1](electronics/F1/README.md)**, **[I1](electronics/I1/README.md)** and **[G1](electronics/G1/README.md)** measure distance and force, and see metal and light. They take the place of 115 of the 127.
+
+In the simulation the real programs of the line, of the card and of the sensors calibrate every kind. New holders for our sensors [still have to be drawn](planning/findings.csv).
+
+<br clear="right">
 
 ## Start here
 
@@ -31012,6 +31038,7 @@ Failed attempts are as welcome as good ones. A fault that you find now costs not
 |---|---|
 | [simulation/](simulation/README.md) | The build in 3D, in your browser |
 | [design/](design/README.md) | The whole design: machines, frame, electrics, control program, and the scripts that generate them |
+| [electronics/](electronics/README.md) | Our own boards: circuits, files for the board maker, programs, prices |
 | [verify/](verify/README.md) | The checks, in Rust: engineering models, planted faults and the program that runs everything |
 | [physics/](physics/README.md) | The simulated factory. The real control program runs all machines against motors, supplies, heat and vacuum |
 | [evals/](evals/README.md) | The checks, the evidence for each machine and the scorecard of each version |

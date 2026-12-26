@@ -1,0 +1,21 @@
+variant,what,x_mm,y_mm,z_mm,note
+T30,clamp,0,0,18.0,"flat top of the cover, free for 4 x 7 mm. 5 N at most"
+T30,nozzle,0,6,18.0,"the same flat top, free for 5 x 5 mm. Near the middle of mass"
+T30,beam,-8.0,12.5,8.0,"goes to +y. Middle of the range 30 mm from this point, range 25 to 35 mm. The light comes back at x = 7.4: keep x from -11 to +15 free up to the target"
+T30,corner_low,-21.0,-12.5,0,"wires leave at the rear, -y. None is fitted yet"
+T30,corner_high,23.0,12.5,18.0,front of the sensor: y
+T25,clamp,0,0,18.0,"flat top of the cover, free for 4 x 7 mm. 5 N at most"
+T25,nozzle,0,6,18.0,"the same flat top, free for 5 x 5 mm. Near the middle of mass"
+T25,beam,-8.0,12.5,8.0,"goes to +y. Middle of the range 25 mm from this point, range 20 to 30 mm. The light comes back at x = 5.9: keep x from -11 to +15 free up to the target"
+T25,corner_low,-21.0,-12.5,0,"wires leave at the rear, -y. None is fitted yet"
+T25,corner_high,23.0,12.5,18.0,front of the sensor: y
+T60,clamp,0,0,18.0,"flat top of the cover, free for 4 x 7 mm. 5 N at most"
+T60,nozzle,0,6,18.0,"the same flat top, free for 5 x 5 mm. Near the middle of mass"
+T60,beam,-8.0,12.5,8.0,"goes to +y. Middle of the range 60 mm from this point, range 35 to 85 mm. The light comes back at x = 10.1: keep x from -11 to +15 free up to the target"
+T60,corner_low,-21.0,-12.5,0,"wires leave at the rear, -y. None is fitted yet"
+T60,corner_high,23.0,12.5,18.0,front of the sensor: y
+T100,clamp,0,0,18.0,"flat top of the cover, free for 4 x 7 mm. 5 N at most"
+T100,nozzle,0,6,18.0,"the same flat top, free for 5 x 5 mm. Near the middle of mass"
+T100,beam,-8.0,12.5,8.0,"goes to +y. Middle of the range 100 mm from this point, range 65 to 135 mm. The light comes back at x = 11.9: keep x from -11 to +15 free up to the target"
+T100,corner_low,-21.0,-12.5,0,"wires leave at the rear, -y. None is fitted yet"
+T100,corner_high,23.0,12.5,18.0,front of the sensor: y

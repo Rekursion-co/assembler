@@ -1,0 +1,41 @@
+step,kind,what,low,high
+24 V on,on,logic,,
+wait for the regulators,wait,0.5,,
+5 V,volts,1,2.28,2.49
+3.3 V,volts,2,3.17,3.36
+12 V,volts,3,2.58,2.84
+resistor that says D4,volts,4,1.5,1.63
+windings of the network,volts,7,2.1,2.23
+48 V still away,volts,6,0,0.25
+48 V on,on,motor,,
+wait for the capacitors,wait,0.5,,
+48 V there,volts,6,3.69,4.14
+braking resistor off without a program,volts,5,3.56,4.14
+test program,load,d4test.bin,,
+network chip answers: LAN9252,ask,chip,37458,37458
+its memory is written,ask,memory,1,1
+it has read its memory,ask,network,1,1
+"48 V, seen by the chip",ask,bus_V,44,50
+24 V of the brakes,ask,brakes_V,22,26
+temperature at channel 2,ask,hot1_C,5,50
+temperature at channel 3,ask,hot2_C,5,50
+"eight amplifiers at rest, the lowest",ask,rest_least,2020,2140
+"eight amplifiers at rest, the highest",ask,rest_most,2020,2140
+sixteen upper transistors,ask,uppers,65535,65535
+sixteen lower transistors,ask,lowers,65535,65535
+"eight currents against the resistors, the smallest",ask,gain_least,0.92,1.08
+"eight currents against the resistors, the largest",ask,gain_most,0.92,1.08
+"fast switch-off at the 48 V side, fewest times",ask,trips_up_least,2,60
+"fast switch-off at the 48 V side, most times",ask,trips_up_most,2,60
+"fast switch-off at the 0 V side, fewest times",ask,trips_down_least,2,60
+"fast switch-off at the 0 V side, most times",ask,trips_down_most,2,60
+"four brakes and four home inputs, all sixteen sets",ask,homes,65535,65535
+"four brakes together, at 24 V",ask,brakes_A,0.56,0.72
+"eight encoder inputs, all sixteen sets",ask,encoders,65535,65535
+braking resistor on,volts,5,0,0.1
+program for work,load,d4.bin,,
+braking resistor off again,volts,5,3.56,4.14
+48 V off,off,motor,,
+wait until the capacitors are empty,wait,1.5,,
+below 10 V before the probes lift,volts,6,0,0.83
+24 V off,off,logic,,
