@@ -1,0 +1,4 @@
+group,kind,what,maker,maker_number,shop_number,variants,each,unit_USD,stock,basis,url,tape_source
+print,CAP,"cap with two pins, black PETG, printed here",,,,all,1,0.02,,guess,,1 g at US$0.0156 a gram
+print,LABEL,"film 0.05 mm below the board, insulates the pads after calibration",,,,all,1,0.02,,guess,,
+side,WIRE,"cable 3 x 0.25 mm2, 2 m",,,,all,2,0.3,,guess,,for each metre

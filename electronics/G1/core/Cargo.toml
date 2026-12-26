@@ -1,0 +1,14 @@
+[package]
+name = "g1-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Tells the light of the light gate G1 from all other light and works its output. Runs on the chip and in the tests"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+sense = { path = "../../sense" }
+
+[lib]
+doctest = false

@@ -7,6 +7,7 @@ design/**/*.step
 design/**/*.stl
 design/**/*.nc
 design/**/*.FCStd
+electronics/**/*.step
 # belong to one line, copied by design/Control/run.py --backup
 design/Control/learned/
 design/Control/records/
@@ -21,3 +22,6 @@ design/Control/bench_*.json
 out/
 # made by cargo
 target/
+
+# scratch data between build.py and draw.py
+design/Modules/*/src/look.json

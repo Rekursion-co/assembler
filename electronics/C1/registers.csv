@@ -1,0 +1,65 @@
+register,words,name,unit,access,least,most,what
+0x0000,2,scale,nm,R,,,"place on the glass scale, 1 count is 1000 nm. Every number of two registers has its high half first and is written whole"
+0x0002,2,scale_index,nm,R,,,place where the scale last passed its mark Z
+0x0004,2,force,mN,R,,,"force on the chosen reference, without its zero"
+0x0006,2,bridge_1,nV/V,R,,,"raw reading of the reference of 981 N, Phidgets 3138"
+0x0008,2,bridge_2,nV/V,R,,,"raw reading of the reference of 49 N, Phidgets 3133"
+0x000A,2,out,uV,R,,,voltage at contact 3 of the nest
+0x000C,2,loop,nA,R,,,current at contact 5 of the nest
+0x000E,1,nest_V,mV,R,,,voltage at contact 1 of the nest
+0x000F,1,nest_I,10 uA,R,,,current into contact 1 of the nest
+0x0010,1,inputs,bits,R,,,"bit 0 OUT is high (above 11 V), 1 scale has moved since the start, 2 mark Z was seen, 3 input X1, 4 input X2, 5 wire CAL is high"
+0x0011,1,temperature,0.1 C,R,,,air at the card
+0x0012,1,feed_V,mV,R,,,24 V that comes in
+0x0013,1,faults,bits,R,,,"bit 0 nest took more than 60 mA for 10 ms and is off, 1 scale lost a count, 2 converter silent, 3 bridge open, 4 feed below 20 V, 5 no valid constants, 6 general output overloaded"
+0x0014,1,force_spread,mN,R,,,spread of the last reading of the force
+0x0015,1,readings,,R,,,counts up with every finished set of readings
+0x0020,2,rise_at,nm,R,,,place on the scale when OUT last went high
+0x0022,2,fall_at,nm,R,,,place on the scale when OUT last went low
+0x0024,1,edges,,RW,0,65535,changes of OUT since it was written
+0x0100,1,nest_supply,,RW,0,2,"0 off, 1 is 5 V, 2 is 24 V. Transistors hold the current at about 65 mA at once. Goes off when this lasts 10 ms"
+0x0101,1,output,,RW,0,1,"general output 24 V, 0.5 A"
+0x0102,1,cell,,RW,1,2,"reference that register 0x0004 shows: 1 is 981 N, 2 is 49 N"
+0x0103,1,time,ms,RW,20,2000,time over which every reading is averaged. 200 after the start
+0x0104,2,scale_set,nm,RW,-2147483648,2147483647,the scale shows this value from now on
+0x0106,1,tare,,W,1,1,the force of now becomes 0 for the chosen reference
+0x0200,1,job,,RW,0,9,"writing starts a job, see jobs.csv. Reads the last job"
+0x0201,1,state,,R,,,"0 idle, 1 at work, 2 done, 3 failed"
+0x0202,1,why,,R,,,"reason of a failure, see jobs.csv"
+0x0203,1,index,,RW,0,31,point for the jobs 2 and 9
+0x0204,2,given,,RW,-2147483648,2147483647,"value that the program gives: for job 2 with source 0, for job 5 the value to hold, for job 6 the limit on"
+0x0206,2,given_2,,RW,-2147483648,2147483647,for job 6 the limit off
+0x0208,1,source,,RW,0,2,"what a point is paired with: 0 register 0x0204, 1 the scale in nm, 2 the reference force in mN"
+0x0209,1,points,,RW,2,32,number of points for the jobs 3 and 4
+0x020A,1,means,,RW,0,7,the sensor averages 2 to this power readings
+0x0210,1,kind,,R,,,"answer of job 1: 1 T1, 2 G1, 3 I1, 4 F1"
+0x0211,1,variant,,R,,,answer of job 1
+0x0212,1,version,,R,,,answer of job 1
+0x0213,6,chip,,R,,,"answer of job 1: number of the chip, 12 bytes"
+0x0220,2,raw,,R,,,raw number of the sensor in the last job 2 or 8
+0x0222,1,raw_spread,,R,,,"its spread, standard deviation of a single reading"
+0x0223,1,raw_temperature,0.1 C,R,,,temperature in the sensor
+0x0224,2,paired,,R,,,value it was paired with in job 2
+0x0226,2,value,,R,,,value that the sensor gave in job 7
+0x0228,1,switched,,R,,,state of the output that the sensor gave in job 7
+0x022A,2,error,,R,,,"job 7: what the output shows less the paired value. For switches, which have no such output, the value of the sensor less the paired value"
+0x022C,2,job_out,uV,R,,,voltage at contact 3 at the end of the job
+0x022E,2,job_loop,nA,R,,,current at contact 5 at the end of the job
+0x0300,256,point,,RW,,,"32 points of 8 words: raw (2), value (2), error of the mean, temperature, OUT in 0.1 mV, 1 when taken. The program may write them itself"
+0x0500,1,send_count,,RW,1,25,bytes of a free frame on the wire CAL. Writing sends it
+0x0501,20,send,,RW,,,"command and data of this frame, two bytes in a word, high byte first. Mark, length and CRC come from C1"
+0x0520,1,answer_count,,R,,,"bytes of the answer, 0 when none came within 50 ms"
+0x0521,20,answer,,R,,,command and data of the answer
+0x0600,2,cell_1_mN,mN,F,1,2000000,range of reference 1
+0x0602,2,cell_1_nV,nV/V,F,1,10000000,"its reading at the range, from its certificate"
+0x0604,2,cell_2_mN,mN,F,1,2000000,range of reference 2
+0x0606,2,cell_2_nV,nV/V,F,1,10000000,"its reading at the range, from its certificate"
+0x0608,2,out_gain,ppm,F,-20000,20000,correction of the voltage at contact 3
+0x060A,2,out_zero,uV,F,-20000,20000,the same
+0x060C,2,loop_gain,ppm,F,-20000,20000,correction of the current at contact 5
+0x060E,2,loop_zero,nA,F,-20000,20000,the same
+0x0610,2,bridge_1_gain,ppm,F,-20000,20000,correction of bridge 1
+0x0612,2,bridge_2_gain,ppm,F,-20000,20000,correction of bridge 2
+0x4000,1,address,,F,1,247,address on the line. 247 as delivered
+0x5000,1,keep,,RW,,,"write 0x4331: all constants go into the flash. Reads 0x4331, C1"
+0x8000,1,program,,R,,,version of the program in hundredths

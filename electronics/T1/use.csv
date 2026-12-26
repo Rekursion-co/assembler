@@ -1,0 +1,14 @@
+machine,item,old,quantity,sensors,at_mm,front_to_mirror_mm,still_um,need_source,new_um,new_source,read,fits,use,why
+C-Forge-verification,depth gauge,HG-C1030-P,1,T30,32,,2.5,design/Machines: resolves 2.5 micrometres,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+H-Assembly-jig,gap sensor-120,HG-C1030-P,1,T30,30,17,2.5,design/Machines: resolves 2.5 micrometres,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+H-Assembly-jig,gap sensor120,HG-C1030-P,1,T30,30,17,2.5,design/Machines: resolves 2.5 micrometres,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+H-Datum-fixture,Comparator0,HG-C1030-P,1,T30,30,,2.5,design/Machines: resolves 2.5 micrometres,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+H-Datum-fixture,Comparator1,HG-C1030-P,1,T30,30,,2.5,design/Machines: resolves 2.5 micrometres,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+H-Datum-fixture,Comparator2,HG-C1030-P,1,T30,30,20,2.5,design/Machines: resolves 2.5 micrometres,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+H-Form-press,Thickness laser,HG-C1030-P,1,T30,30,20,2.5,design/Machines: resolves 2.5 micrometres,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+H-Turning,Optical gauge,HG-C1030-P,1,T30,30,,10,data sheet of the bought one: repeats to 10 um. The design names no number,10,data sheet of the bought one: repeats to 10 um,still,yes,yes,
+E-Metrology,radial laser-80,ILD1220-10,1,T25,24,14,2.2,a tenth of the allowed run-out of 22 um,2.2,a tenth of the allowed run-out of 22 um,sliding,yes,yes,mean over the 0.75 s in which the motor turns by 22.5 degrees. At standstill the speckle of one spot stays in the value
+E-Metrology,radial laser60,ILD1220-10,1,T25,24,14,2.2,a tenth of the allowed run-out of 22 um,2.2,a tenth of the allowed run-out of 22 um,sliding,yes,yes,mean over the 0.75 s in which the motor turns by 22.5 degrees. At standstill the speckle of one spot stays in the value
+E-Metrology,face laser,ILD1220-10,1,T25,28,18,2.2,a tenth of the allowed run-out of 22 um,2.2,a tenth of the allowed run-out of 22 um,sliding,yes,yes,mean over the 0.75 s in which the motor turns by 22.5 degrees. At standstill the speckle of one spot stays in the value
+S-Reference-witness,Optical comparator,ILD1220-50,1,T60,39,,5,design/Machines: repeats to 5 micrometres,5,design/Machines: repeats to 5 micrometres,sliding,yes,yes,mean while X1 carries the step past. At standstill the speckle of one spot stays in the value
+E-Distribution,Seat laser,HG-C1100-P,1,T100,85,,70,data sheet of the bought one: repeats to 70 um,70,data sheet of the bought one: repeats to 70 um,still,yes,yes,

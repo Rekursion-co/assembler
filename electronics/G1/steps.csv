@@ -1,0 +1,13 @@
+step,kind,what,low,high,sensors
+24 V on,on,logic,,,once
+wait for the regulators,wait,0.1,,,once
+resistor that says G1,volts,3,0.60,0.69,once
+test program,load,g1test.bin,,,each
+"3.3 V, seen by the chip",ask,supply_V,3.2,3.4,each
+temperature of the chip,ask,warm_C,10,70,each
+"output on and off, eight times right",ask,follows,8,8,each
+lamp off: no flash at the eye,ask,flash_off,0,1.5,each
+other light at the eye,ask,ground_off,0,3000,R X
+lamp on: its light comes back from the block above the panel,ask,flash_on,5,4095,X
+"program for work",load,work,,,each
+24 V off,off,logic,,,once

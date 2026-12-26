@@ -1,0 +1,23 @@
+id,board,used_for,hardest_part,x_mm,y_mm,high_mm,gram,pitch_mm,program,test_A,left_for_hands
+E01,Light bar for a camera,automation,LED 2835,3.5,2.8,0.8,0.1,1.5,no,0,
+E02,Resistor card for tests and bus ends,electrical,resistor 2512,6.4,3.2,0.6,0.1,5.0,no,0,
+E03,Touch button and lamp,automation,small chip SOT-23-6,2.9,1.6,1.2,0.1,0.95,no,0,
+E04,Light gate for moving parts,automation,socket with 4 poles,10.0,5.0,4.5,0.5,1.25,yes,0.1,
+E05,Temperature and humidity sensor on a bus,farming,socket with 4 poles,10.0,5.0,4.5,0.5,1.25,yes,0.1,
+E06,Soil moisture probe,farming,radio module 15 x 21,20.5,15.4,2.4,2.0,0.8,yes,0.3,
+E07,Tracker for cattle,farming,radio module 16 x 16,16.0,16.0,2.4,2.0,1.1,yes,0.5,
+E08,Amplifier for load cells,automation,choke 7 x 7,7.3,7.3,4.5,1.0,0.65,yes,0.2,
+E09,Rail board: inputs and outputs of a machine (R1),automation,socket with 24 poles,25.0,9.0,10.0,4.0,3.0,yes,4,
+E10,Step drive for four motors (D4),robotics,capacitor 12.5 mm,13.5,13.5,14.0,3.0,0.5,yes,4,
+E11,Servo drive for one robot joint 48 V 5 A,robotics,capacitor 12.5 mm,13.5,13.5,14.0,3.0,0.5,yes,4,
+E12,Controller for 8 watering valves,farming,radio module 15 x 21,20.5,15.4,8.0,3.0,0.8,yes,2,
+E13,Small programmable controller 24 V,automation,socket with 24 poles,25.0,9.0,10.0,4.0,0.5,yes,3,
+E14,Gateway between two buses,automation,socket with 24 poles,25.0,9.0,10.0,4.0,0.5,yes,0.5,
+E15,Monitor for a battery of 16 cells,electrical,socket with 24 poles,25.0,9.0,10.0,4.0,0.5,yes,1,
+E16,Starter board for a generator,electrical,relay with pins 15 A,19.0,15.5,15.5,10.0,3.0,yes,2,pins of the relays go through the board and are soldered by a person
+E17,Drive for a brushless motor 48 V 40 A,robotics,capacitor 16 mm,17.0,17.0,16.5,6.0,0.5,yes,40,test under full load
+E18,Solar charger 20 A,self sufficiency,choke 35 mm,35.0,35.0,18.0,80.0,0.5,yes,20,choke and test under full load
+E19,Power supply 230 V to 24 V 10 A,electrical,transformer 40 mm,43.0,40.0,30.0,150.0,2.5,no,10,transformer and test with 230 V
+E20,Drive for a pump 230 V,farming,capacitor 30 mm,30.0,30.0,40.0,40.0,0.5,yes,10,heat sink and test with 230 V
+E21,Energiser for an electric fence,farming,transformer 40 mm,43.0,40.0,30.0,150.0,2.5,yes,1,transformer and test with high voltage
+E22,Computer board with a processor,robotics,chip with balls under it,21.0,21.0,1.5,2.0,0.65,yes,3,X-ray of the joints under the chip

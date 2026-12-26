@@ -1,0 +1,11 @@
+check,wanted,found,failures
+pieces,"every net is one connected piece, on copper drawn from the same shapes as the files",369 nets,0
+gaps,"0.15 mm between nets, 0.6 mm to nets with 24 or 48 V",0.150 and 0.600 mm,0
+edge,copper stays 0.5 mm from the edge,,0
+marks,circle of 3 mm round each mark is free,,0
+holes,0.2 mm between two holes,1808 holes,0
+screws,circle of 6.4 mm round four screws M3 is free of copper on all layers and of parts,,0
+field,"64 test pads at the places of rules.csv, pads 1 to 20 with the common use",,0
+parts,"no part stands on another, on the edge, on a mark or in the test field",464 parts,0
+machines,"N08 or N21 can place every part: size, height, tape width, number of lanes and loads",,0
+copper,"highest current density of the solved sheet, against a strip after IPC-2221B: at most 1.0",0.99 at PH1AP with 4 A,0

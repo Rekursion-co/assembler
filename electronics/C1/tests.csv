@@ -1,0 +1,27 @@
+step,kind,what,low,high
+feed on,on,logic,,
+wait for the converters,wait,0.5,,
+half of 5.1 V,volts,1,2.33,2.53
+3.3 V,volts,2,3.2,3.4
+reference 2.5 V,volts,3,2.46,2.54
+3.3 V of the cells,volts,6,3.2,3.4
+resistor that says C1,volts,7,2.4,2.6
+test program,load,c1test.bin,,
+"3.3 V, seen by the chip",ask,supply_V,3.2,3.4
+24 V that comes in,ask,feed_V,21,26
+nest at 5 V,ask,nest5_V,4.6,5.3
+nest at 24 V,ask,nest24_V,21,26
+voltage at contact 3 over 1 kOhm,ask,out_V,4.5,5.2
+current at contact 5 over 2.2 kOhm,ask,loop_mA,8.8,11.6
+current of the nest,ask,nest_mA,8.2,12.8
+bridge 1 with 0.4998 mV/V,ask,cell1_mV_V,0.496,0.504
+bridge 2 with 0.4998 mV/V,ask,cell2_mV_V,0.496,0.504
+"output, inputs, scale lines and CAL",ask,inputs,63,63
+"wire CAL hears itself, 25 bytes",ask,echo,25,25
+"RS485 hears itself, 32 bytes",ask,line,32,32
+faults,ask,faults,0,0
+RS485 A high,volts,4,2.0,3.4
+RS485 B low,volts,5,0,1.0
+program for work,load,c1.bin,,
+it runs,ask,ready,1,1
+feed off,off,logic,,

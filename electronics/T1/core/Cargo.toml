@@ -1,0 +1,14 @@
+[package]
+name = "t1-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Finds the line on the image chip of the distance sensor T1 and turns it into a distance. Runs on the chip and in the tests"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+sense = { path = "../../sense" }
+
+[lib]
+doctest = false

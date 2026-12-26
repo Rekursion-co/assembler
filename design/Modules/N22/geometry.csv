@@ -1,0 +1,24 @@
+name,value,note
+load_y,33.0,place of contact 3 while a sensor is laid in. The sled rests here
+white_y,61.0,front of the white target
+plane_z,137.0,"nest, bottom of the sensors"
+far_y,-173.0,place of contact 3 at the other end of the way
+press_way,33.0,way of the press
+force_1000_y,-124.0,middle of the tip
+force_1000_z,172.0,its lower end with the press up. Measure it with a gauge block on the nest after building and put it in here
+force_50_y,-156.0,middle of the tip
+force_50_z,172.0,its lower end with the press up. Measure it with a gauge block on the nest after building and put it in here
+metal_y,-92.0,middle of the tip
+metal_z,169.0,its lower end with the press up. Measure it with a gauge block on the nest after building and put it in here
+card_y,-85.0,place of contact 3 with a light gate below the white card
+card_z,169.0,lower side of the white card with the press up. As metal_z
+lamp_y,-108.0,place of contact 3 with a receiver below the sender that looks down
+eye_y,-140.0,place of contact 3 with a sender below the receiver that looks down
+ref_z,251.0,window of both with the press up
+lamp_light,4080.0,"light of the sender above at 100 mm, nW on each mm2: 40 mW/sr at 100 mA and 102 mA, data sheet of the lamp. Trial S9 puts the measured value here"
+force_1000_most_N,981.0,"range of the cell, Phidgets 3138"
+force_50_most_N,49.0,"range of the cell, Phidgets 3133"
+cam_in,15.699999999999989,the cam pushes the pin of the lever so far to the west
+cam_long,12.5,on this way of the sled
+crank,9.0,from the axle of the lever to its pin
+finger,36.0,from the axle to the spot on the sensor

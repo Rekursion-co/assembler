@@ -1,0 +1,43 @@
+pad,through,to
+7,link,9
+8,link,10
+12,1 kOhm 0.1 % 0.25 W,IN1
+IN1,1 kOhm 0.1 % 0.25 W,5
+13,link,IN2
+17,link,IN4
+18,link,IN5
+19,link,IN6
+13,10 kOhm 1 %,19
+56,link,17
+25,link,33
+26,link,34
+27,link,35
+28,link,36
+29,link,37
+30,link,38
+31,link,39
+32,link,40
+25,link,41
+26,link,42
+27,link,43
+28,link,44
+29,link,45
+30,link,46
+31,link,47
+32,link,48
+25,link,49
+26,link,50
+27,link,51
+28,link,52
+29,link,53
+30,link,54
+31,link,55
+32,link,24
+25,link,57
+26,link,58
+27,link,59
+28,link,60
+29,link,61
+30,link,62
+31,link,63
+32,link,64

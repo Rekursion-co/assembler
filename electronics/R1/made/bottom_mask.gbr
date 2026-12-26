@@ -1,0 +1,16 @@
+%TF.GenerationSoftware,Assembler,make.py,1*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Soldermask,Bot*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+%MOMM*%
+%ADD10C,3.2000*%
+%LPD*%
+G01*
+D10*
+X-76000000Y55500000D03*
+X75800000Y55800000D03*
+X-75800000Y-55800000D03*
+X75800000Y-55800000D03*
+X-6000000Y13000000D03*
+M02*

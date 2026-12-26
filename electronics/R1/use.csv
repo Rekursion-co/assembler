@@ -1,0 +1,2484 @@
+rail,board,variant,socket,pin,net,wire,device,device_end,core,old_terminal,line,address,module,channel
+A-Datum-press,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+A-Datum-press,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+A-Datum-press,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Datum-press,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Datum-press,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+A-Datum-press,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+A-Datum-press,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+A-Datum-press,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+A-Datum-press,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+A-Datum-press,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+A-Datum-press,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+A-Datum-press,1,M,J4,6,GND,W008,Depth readhead,-,2,0V,,,,
+A-Datum-press,1,M,J5,1,S1A,W006,Latching magnet,+1,1,M5:RL1,8,4,RL8,RL1
+A-Datum-press,1,M,J5,2,S1B,W006,Latching magnet,+2,2,M5:RL2,8,4,RL8,RL2
+A-Datum-press,1,M,J7,1,V12A,W001,A-Datum-press/X1a Linear servo-1,+,1,12V,,,,
+A-Datum-press,1,M,J7,2,GND,W001,A-Datum-press/X1a Linear servo-1,-,2,0V,,,,
+A-Datum-press,1,M,J7,3,AI1,W001,A-Datum-press/X1a Linear servo-1,position,4,M3:AI1,8,2,AI8,AI1
+A-Datum-press,1,M,J7,4,AO1,W001,A-Datum-press/X1a Linear servo-1,position reference,3,M2:AO1,8,1,AO8,AO1
+A-Datum-press,1,M,J7,6,V12A,W002,A-Datum-press/X1b Linear servo1,+,1,12V,,,,
+A-Datum-press,1,M,J7,7,GND,W002,A-Datum-press/X1b Linear servo1,-,2,0V,,,,
+A-Datum-press,1,M,J7,8,AI2,W002,A-Datum-press/X1b Linear servo1,position,4,M3:AI2,8,2,AI8,AI2
+A-Datum-press,1,M,J7,9,AO2,W002,A-Datum-press/X1b Linear servo1,position reference,3,M2:AO2,8,1,AO8,AO2
+A-Datum-press,1,M,J10,1,L24D,W007,Load cell,+,1,24L+,,,,
+A-Datum-press,1,M,J10,2,GND,W007,Load cell,-,2,0V,,,,
+A-Datum-press,1,M,J10,3,AI7,W007,Load cell,signal +,3,M3:AI3+,8,2,AI8,AI3
+A-Datum-press,1,M,J10,4,V5F,W008,Depth readhead,+,1,5V,,,,
+A-Datum-press,1,M,J12,1,L24A,W006,Latching magnet,switch +,4,24L+,,,,
+A-Datum-press,1,M,J12,2,GND,W006,Latching magnet,-,3,0V,,,,
+A-Datum-press,1,M,J12,3,DI1,W006,Latching magnet,out,5,M4:DI2,8,3,DIO8,DI2
+A-Datum-press,1,M,J12,4,L24A,W005,Seat switch,+,1,24L+,,,,
+A-Datum-press,1,M,J12,5,GND,W005,Seat switch,-,2,0V,,,,
+A-Datum-press,1,M,J12,6,DI2,W005,Seat switch,out,3,M4:DI1,8,3,DIO8,DI1
+A-Lead-comb,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+A-Lead-comb,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+A-Lead-comb,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Lead-comb,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Lead-comb,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+A-Lead-comb,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+A-Lead-comb,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+A-Lead-comb,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+A-Lead-comb,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+A-Lead-comb,1,M,J3,1,L1A,W003,A-Lead-comb/Y2a Electric gripper L,in 1,3,M2:DO9,1,24,DIO8,DO9
+A-Lead-comb,1,M,J3,2,L1B,W003,A-Lead-comb/Y2a Electric gripper L,in 2,4,M2:DO10,1,24,DIO8,DO10
+A-Lead-comb,1,M,J3,3,L24C,W004,A-Lead-comb/Y2b Electric gripper R,+,1,24L+,,,,
+A-Lead-comb,1,M,J3,4,L2A,W004,A-Lead-comb/Y2b Electric gripper R,in 1,3,M2:DO11,1,24,DIO8,DO11
+A-Lead-comb,1,M,J3,5,L2B,W004,A-Lead-comb/Y2b Electric gripper R,in 2,4,M2:DO12,1,24,DIO8,DO12
+A-Lead-comb,1,M,J12,1,L24A,W003,A-Lead-comb/Y2a Electric gripper L,+,1,24L+,,,,
+A-Lead-comb,1,M,J12,2,GND,W003,A-Lead-comb/Y2a Electric gripper L,-,2,0V,,,,
+A-Lead-comb,1,M,J12,3,DI1,W003,A-Lead-comb/Y2a Electric gripper L,out 1,5,M2:DI1,1,24,DIO8,DI1
+A-Lead-comb,1,M,J12,5,GND,W004,A-Lead-comb/Y2b Electric gripper R,-,2,0V,,,,
+A-Lead-comb,1,M,J12,6,DI2,W003,A-Lead-comb/Y2a Electric gripper L,out 2,6,M2:DI2,1,24,DIO8,DI2
+A-Lead-comb,1,M,J12,9,DI3,W004,A-Lead-comb/Y2b Electric gripper R,out 1,5,M2:DI3,1,24,DIO8,DI3
+A-Lead-comb,1,M,J12,12,DI4,W004,A-Lead-comb/Y2b Electric gripper R,out 2,6,M2:DI4,1,24,DIO8,DI4
+A-Regrip-cradle,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+A-Regrip-cradle,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+A-Regrip-cradle,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Regrip-cradle,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Regrip-cradle,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+A-Regrip-cradle,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+A-Regrip-cradle,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+A-Regrip-cradle,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+A-Regrip-cradle,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+A-Regrip-cradle,1,M,J7,1,V12A,W001,A-Regrip-cradle/X1 Hook actuator-1,+,1,12V,,,,
+A-Regrip-cradle,1,M,J7,2,GND,W001,A-Regrip-cradle/X1 Hook actuator-1,-,2,0V,,,,
+A-Regrip-cradle,1,M,J7,3,AI1,W001,A-Regrip-cradle/X1 Hook actuator-1,position,4,M3:AI1,6,15,AI8,AI1
+A-Regrip-cradle,1,M,J7,4,AO1,W001,A-Regrip-cradle/X1 Hook actuator-1,position reference,3,M2:AO1,6,14,AO8,AO1
+A-Regrip-cradle,1,M,J7,6,V12A,W002,A-Regrip-cradle/X2 Hook actuator1,+,1,12V,,,,
+A-Regrip-cradle,1,M,J7,7,GND,W002,A-Regrip-cradle/X2 Hook actuator1,-,2,0V,,,,
+A-Regrip-cradle,1,M,J7,8,AI2,W002,A-Regrip-cradle/X2 Hook actuator1,position,4,M3:AI2,6,15,AI8,AI2
+A-Regrip-cradle,1,M,J7,9,AO2,W002,A-Regrip-cradle/X2 Hook actuator1,position reference,3,M2:AO2,6,14,AO8,AO2
+A-Regrip-cradle,1,M,J8,1,V12A,W003,A-Regrip-cradle/X3a Dock screwnest-1,+,1,12V,,,,
+A-Regrip-cradle,1,M,J8,2,GND,W003,A-Regrip-cradle/X3a Dock screwnest-1,-,2,0V,,,,
+A-Regrip-cradle,1,M,J8,3,AI3,W003,A-Regrip-cradle/X3a Dock screwnest-1,position,4,M3:AI3,6,15,AI8,AI3
+A-Regrip-cradle,1,M,J8,4,AO3,W003,A-Regrip-cradle/X3a Dock screwnest-1,position reference,3,M2:AO3,6,14,AO8,AO3
+A-Regrip-cradle,1,M,J8,7,GND,W004,A-Regrip-cradle/X3b Dock screwnest1,-,2,0V,,,,
+A-Regrip-cradle,1,M,J8,8,AI4,W004,A-Regrip-cradle/X3b Dock screwnest1,position,4,M3:AI4,6,15,AI8,AI4
+A-Regrip-cradle,1,M,J8,9,AO4,W004,A-Regrip-cradle/X3b Dock screwnest1,position reference,3,M2:AO4,6,14,AO8,AO4
+A-Regrip-cradle,1,M,J9,1,V12B,W004,A-Regrip-cradle/X3b Dock screwnest1,+,1,12V,,,,
+A-Regrip-cradle,1,M,J12,1,L24A,W008,nest-1 sense,+,1,24L+,,,,
+A-Regrip-cradle,1,M,J12,2,GND,W008,nest-1 sense,-,2,0V,,,,
+A-Regrip-cradle,1,M,J12,3,DI1,W008,nest-1 sense,out,3,M4:DI1,6,16,DIO8,DI1
+A-Regrip-cradle,1,M,J12,4,L24A,W009,nest1 sense,+,1,24L+,,,,
+A-Regrip-cradle,1,M,J12,5,GND,W009,nest1 sense,-,2,0V,,,,
+A-Regrip-cradle,1,M,J12,6,DI2,W009,nest1 sense,out,3,M4:DI2,6,16,DIO8,DI2
+A-Regrip-cradle,1,M,J12,7,L24A,W010,hook-1 probe,+,1,24L+,,,,
+A-Regrip-cradle,1,M,J12,8,GND,W010,hook-1 probe,-,2,0V,,,,
+A-Regrip-cradle,1,M,J12,9,DI3,W010,hook-1 probe,out,3,M4:DI3,6,16,DIO8,DI3
+A-Regrip-cradle,1,M,J12,10,L24A,W011,hook1 probe,+,1,24L+,,,,
+A-Regrip-cradle,1,M,J12,11,GND,W011,hook1 probe,-,2,0V,,,,
+A-Regrip-cradle,1,M,J12,12,DI4,W011,hook1 probe,out,3,M4:DI4,6,16,DIO8,DI4
+A-Service-holder,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+A-Service-holder,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+A-Service-holder,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Service-holder,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+A-Service-holder,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+A-Service-holder,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+A-Service-holder,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+A-Service-holder,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+A-Service-holder,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+A-Service-holder,1,M,J7,1,V12A,W001,A-Service-holder/X1 parallel servo,+,1,12V,,,,
+A-Service-holder,1,M,J7,2,GND,W001,A-Service-holder/X1 parallel servo,-,2,0V,,,,
+A-Service-holder,1,M,J7,3,AI1,W001,A-Service-holder/X1 parallel servo,position,4,M3:AI1,2,13,AI8,AI1
+A-Service-holder,1,M,J7,4,AO1,W001,A-Service-holder/X1 parallel servo,position reference,3,M2:AO1,2,12,AO8,AO1
+A-Service-holder,1,M,J12,1,L24A,W006,load stopold-1,+,1,24L+,,,,
+A-Service-holder,1,M,J12,2,GND,W006,load stopold-1,-,2,0V,,,,
+A-Service-holder,1,M,J12,3,DI1,W006,load stopold-1,out,3,M4:DI1,2,14,DIO8,DI1
+A-Service-holder,1,M,J12,4,L24A,W007,load stopnew-1,+,1,24L+,,,,
+A-Service-holder,1,M,J12,5,GND,W007,load stopnew-1,-,2,0V,,,,
+A-Service-holder,1,M,J12,6,DI2,W007,load stopnew-1,out,3,M4:DI2,2,14,DIO8,DI2
+A-Service-holder,1,M,J12,7,L24A,W008,load stopold1,+,1,24L+,,,,
+A-Service-holder,1,M,J12,8,GND,W008,load stopold1,-,2,0V,,,,
+A-Service-holder,1,M,J12,9,DI3,W008,load stopold1,out,3,M4:DI3,2,14,DIO8,DI3
+A-Service-holder,1,M,J12,10,L24A,W009,load stopnew1,+,1,24L+,,,,
+A-Service-holder,1,M,J12,11,GND,W009,load stopnew1,-,2,0V,,,,
+A-Service-holder,1,M,J12,12,DI4,W009,load stopnew1,out,3,M4:DI4,2,14,DIO8,DI4
+C-Board-production,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+C-Board-production,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+C-Board-production,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Board-production,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Board-production,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+C-Board-production,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+C-Board-production,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+C-Board-production,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+C-Board-production,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+C-Board-production,1,M,J5,1,S1A,W009,Strobe,-,2,M2:DO9,2,24,DIO8,DO9
+C-Board-production,1,M,J5,5,S24F,W009,Strobe,+,1,24S+,,,,
+C-Board-production,1,M,J12,1,L24A,W007,Seat optical switch-1,+,1,24L+,,,,
+C-Board-production,1,M,J12,2,GND,W007,Seat optical switch-1,-,2,0V,,,,
+C-Board-production,1,M,J12,3,DI1,W007,Seat optical switch-1,out,3,M2:DI2,2,24,DIO8,DI2
+C-Board-production,1,M,J12,4,L24A,W008,Seat optical switch1,+,1,24L+,,,,
+C-Board-production,1,M,J12,5,GND,W008,Seat optical switch1,-,2,0V,,,,
+C-Board-production,1,M,J12,6,DI2,W008,Seat optical switch1,out,3,M2:DI3,2,24,DIO8,DI3
+C-Board-production,1,M,J12,7,L24A,W001,exhaust watch,+,1,24L+,,,,
+C-Board-production,1,M,J12,9,DI3,W001,exhaust watch,out,2,M2:DI1,2,24,DIO8,DI1
+C-Dry-pattern-bench,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+C-Dry-pattern-bench,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+C-Dry-pattern-bench,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Dry-pattern-bench,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Dry-pattern-bench,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+C-Dry-pattern-bench,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+C-Dry-pattern-bench,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+C-Dry-pattern-bench,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+C-Dry-pattern-bench,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+C-Dry-pattern-bench,1,M,J7,1,V12A,W002,C-Dry-pattern-bench/Z2a clamp slide-110,+,1,12V,,,,
+C-Dry-pattern-bench,1,M,J7,2,GND,W002,C-Dry-pattern-bench/Z2a clamp slide-110,-,2,0V,,,,
+C-Dry-pattern-bench,1,M,J7,3,AI1,W002,C-Dry-pattern-bench/Z2a clamp slide-110,position,4,M3:AI1,6,21,AI8,AI1
+C-Dry-pattern-bench,1,M,J7,4,AO1,W002,C-Dry-pattern-bench/Z2a clamp slide-110,position reference,3,M2:AO1,6,20,AO8,AO1
+C-Dry-pattern-bench,1,M,J7,6,V12A,W003,C-Dry-pattern-bench/Z2b clamp slide100,+,1,12V,,,,
+C-Dry-pattern-bench,1,M,J7,7,GND,W003,C-Dry-pattern-bench/Z2b clamp slide100,-,2,0V,,,,
+C-Dry-pattern-bench,1,M,J7,8,AI2,W003,C-Dry-pattern-bench/Z2b clamp slide100,position,4,M3:AI2,6,21,AI8,AI2
+C-Dry-pattern-bench,1,M,J7,9,AO2,W003,C-Dry-pattern-bench/Z2b clamp slide100,position reference,3,M2:AO2,6,20,AO8,AO2
+C-Dry-pattern-bench,1,M,J8,1,V12A,W004,C-Dry-pattern-bench/Z3 depth servo,+,1,12V,,,,
+C-Dry-pattern-bench,1,M,J8,2,GND,W004,C-Dry-pattern-bench/Z3 depth servo,-,2,0V,,,,
+C-Dry-pattern-bench,1,M,J8,3,AI3,W004,C-Dry-pattern-bench/Z3 depth servo,position,4,M3:AI3,6,21,AI8,AI3
+C-Dry-pattern-bench,1,M,J8,4,AO3,W004,C-Dry-pattern-bench/Z3 depth servo,position reference,3,M2:AO3,6,20,AO8,AO3
+C-Dry-pattern-bench,1,M,J10,1,L24D,W007,web encoder,+,1,24L+,,,,
+C-Dry-pattern-bench,1,M,J10,2,GND,W007,web encoder,-,2,0V,,,,
+C-Dry-pattern-bench,1,M,J10,3,AI7,W007,web encoder,signal +,3,M3:AI4+,6,21,AI8,AI4
+C-Forge-verification,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+C-Forge-verification,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+C-Forge-verification,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Forge-verification,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Forge-verification,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+C-Forge-verification,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+C-Forge-verification,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+C-Forge-verification,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+C-Forge-verification,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+C-Forge-verification,1,M,J3,1,L1A,W005,pattern driver,in,3,M4:DO9,8,7,DIO8,DO9
+C-Forge-verification,1,M,J3,2,L1B,W006,independent recorder,in,3,M4:DO10,8,7,DIO8,DO10
+C-Forge-verification,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+C-Forge-verification,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+C-Forge-verification,1,M,J4,3,L24C,W006,independent recorder,+,1,24L+,,,,
+C-Forge-verification,1,M,J7,1,V12A,W004,C-Forge-verification/Z3 Z guided drive,+,1,12V,,,,
+C-Forge-verification,1,M,J7,2,GND,W004,C-Forge-verification/Z3 Z guided drive,-,2,0V,,,,
+C-Forge-verification,1,M,J7,3,AI1,W004,C-Forge-verification/Z3 Z guided drive,position,4,M3:AI1,8,6,AI8,AI1
+C-Forge-verification,1,M,J7,4,AO1,W004,C-Forge-verification/Z3 Z guided drive,position reference,3,M2:AO1,8,5,AO8,AO1
+C-Forge-verification,1,M,J10,1,L24D,W009,depth gauge,+,1,24L+,,,,
+C-Forge-verification,1,M,J10,2,GND,W009,depth gauge,-,2,0V,,,,
+C-Forge-verification,1,M,J10,3,AI7,W009,depth gauge,signal +,3,M3:AI2+,8,6,AI8,AI2
+C-Forge-verification,1,M,J12,1,L24A,W005,pattern driver,+,1,24L+,,,,
+C-Forge-verification,1,M,J12,2,GND,W005,pattern driver,-,2,0V,,,,
+C-Forge-verification,1,M,J12,3,DI1,W005,pattern driver,out,4,M4:DI1,8,7,DIO8,DI1
+C-Forge-verification,1,M,J12,5,GND,W006,independent recorder,-,2,0V,,,,
+C-Forge-verification,1,M,J12,6,DI2,W006,independent recorder,out,4,M4:DI2,8,7,DIO8,DI2
+C-Offline-controls,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+C-Offline-controls,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+C-Offline-controls,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Offline-controls,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Offline-controls,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+C-Offline-controls,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+C-Offline-controls,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+C-Offline-controls,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+C-Offline-controls,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+C-Offline-controls,1,M,J3,1,L1A,W008,Reader,-,2,M3:DO9,1,12,DIO8,DO9
+C-Offline-controls,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+C-Offline-controls,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+C-Offline-controls,1,M,J4,3,L24C,W007,Flux probe,+,1,24L+,,,,
+C-Offline-controls,1,M,J4,6,GND,W004,Controller0,-,2,0V,,,,
+C-Offline-controls,1,M,J5,1,S1A,W009,Switch magnet,+1,1,M5:RL1,1,18,RL8,RL1
+C-Offline-controls,1,M,J5,2,S1B,W009,Switch magnet,+2,2,M5:RL2,1,18,RL8,RL2
+C-Offline-controls,1,M,J7,2,GND,W005,Controller1,-,2,0V,,,,
+C-Offline-controls,1,M,J7,5,L24D,W004,Controller0,+,1,24L+,,,,
+C-Offline-controls,1,M,J10,2,GND,W007,Flux probe,-,2,0V,,,,
+C-Offline-controls,1,M,J10,3,AI7,W007,Flux probe,signal +,3,M4:AI1+,1,17,AI8,AI1
+C-Offline-controls,1,M,J12,1,L24A,W005,Controller1,+,1,24L+,,,,
+C-Offline-controls,1,M,J12,2,GND,W009,Switch magnet,-,3,0V,,,,
+C-Offline-controls,1,M,J12,3,DI1,W009,Switch magnet,out,5,M3:DI2,1,12,DIO8,DI2
+C-Offline-controls,1,M,J12,5,GND,W006,Seat detector,-,2,0V,,,,
+C-Offline-controls,1,M,J12,6,DI2,W006,Seat detector,out,3,M3:DI1,1,12,DIO8,DI1
+C-Offline-controls,1,M,J14,1,L24B,W009,Switch magnet,switch +,4,24L+,,,,
+C-Offline-controls,1,M,J14,4,L24B,W006,Seat detector,+,1,24L+,,,,
+C-Offline-controls,1,M,J14,7,L24B,W008,Reader,+,1,24L+,,,,
+C-Passive-scanner,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+C-Passive-scanner,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+C-Passive-scanner,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Passive-scanner,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Passive-scanner,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+C-Passive-scanner,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+C-Passive-scanner,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+C-Passive-scanner,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+C-Passive-scanner,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+C-Passive-scanner,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+C-Passive-scanner,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+C-Passive-scanner,1,M,J7,1,V12A,W005,C-Passive-scanner/Z3 Load servo0,+,1,12V,,,,
+C-Passive-scanner,1,M,J7,2,GND,W005,C-Passive-scanner/Z3 Load servo0,-,2,0V,,,,
+C-Passive-scanner,1,M,J7,3,AI1,W005,C-Passive-scanner/Z3 Load servo0,position,4,M3:AI1,3,13,AI8,AI1
+C-Passive-scanner,1,M,J7,4,AO1,W005,C-Passive-scanner/Z3 Load servo0,position reference,3,M2:AO1,3,12,AO8,AO1
+C-Passive-scanner,1,M,J7,6,V12A,W006,C-Passive-scanner/Z4 Load servo1,+,1,12V,,,,
+C-Passive-scanner,1,M,J7,7,GND,W006,C-Passive-scanner/Z4 Load servo1,-,2,0V,,,,
+C-Passive-scanner,1,M,J7,8,AI2,W006,C-Passive-scanner/Z4 Load servo1,position,4,M3:AI2,3,13,AI8,AI2
+C-Passive-scanner,1,M,J7,9,AO2,W006,C-Passive-scanner/Z4 Load servo1,position reference,3,M2:AO2,3,12,AO8,AO2
+C-Passive-scanner,1,M,J8,1,V12A,W007,C-Passive-scanner/Z5 Load servo2,+,1,12V,,,,
+C-Passive-scanner,1,M,J8,2,GND,W007,C-Passive-scanner/Z5 Load servo2,-,2,0V,,,,
+C-Passive-scanner,1,M,J8,3,AI3,W007,C-Passive-scanner/Z5 Load servo2,position,4,M3:AI3,3,13,AI8,AI3
+C-Passive-scanner,1,M,J8,4,AO3,W007,C-Passive-scanner/Z5 Load servo2,position reference,3,M2:AO3,3,12,AO8,AO3
+C-Passive-scanner,1,M,J8,7,GND,W008,C-Passive-scanner/Z6 Load servo3,-,2,0V,,,,
+C-Passive-scanner,1,M,J8,8,AI4,W008,C-Passive-scanner/Z6 Load servo3,position,4,M3:AI4,3,13,AI8,AI4
+C-Passive-scanner,1,M,J8,9,AO4,W008,C-Passive-scanner/Z6 Load servo3,position reference,3,M2:AO4,3,12,AO8,AO4
+C-Passive-scanner,1,M,J9,1,V12B,W008,C-Passive-scanner/Z6 Load servo3,+,1,12V,,,,
+C-Passive-scanner,1,M,J10,2,GND,W010,Battery ohmmeter and relay bank,meter 1-,16,M3:AI5-,3,13,AI8,AI5
+C-Passive-scanner,1,M,J10,3,AI7,W010,Battery ohmmeter and relay bank,meter 1+,15,M3:AI5+,3,13,AI8,AI5
+C-Passive-scanner,1,M,J10,7,GND,W010,Battery ohmmeter and relay bank,meter 2-,18,M3:AI6-,3,13,AI8,AI6
+C-Passive-scanner,1,M,J10,8,AI8,W010,Battery ohmmeter and relay bank,meter 2+,17,M3:AI6+,3,13,AI8,AI6
+C-Receiver-adapter,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+C-Receiver-adapter,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+C-Receiver-adapter,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Receiver-adapter,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+C-Receiver-adapter,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+C-Receiver-adapter,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+C-Receiver-adapter,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+C-Receiver-adapter,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+C-Receiver-adapter,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+C-Receiver-adapter,1,M,J3,1,L1A,W004,reader,-,2,M2:DO9,5,21,DIO8,DO9
+C-Receiver-adapter,1,M,J3,3,L24C,W004,reader,+,1,24L+,,,,
+C-Receiver-adapter,1,M,J10,1,L24D,W005,force cell,+,1,24L+,,,,
+C-Receiver-adapter,1,M,J10,2,GND,W005,force cell,-,2,0V,,,,
+C-Receiver-adapter,1,M,J10,3,AI7,W005,force cell,signal +,3,M3:AI1+,5,22,AI8,AI1
+E-Conversion,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Conversion,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Conversion,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Conversion,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Conversion,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Conversion,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Conversion,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Conversion,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Conversion,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Conversion,1,M,J5,1,S1A,W002,Darkfield-1,-,2,M2:DO9,3,24,DIO8,DO9
+E-Conversion,1,M,J5,2,S1B,W003,Darkfield1,-,2,M2:DO10,3,24,DIO8,DO10
+E-Conversion,1,M,J5,5,S24F,W002,Darkfield-1,+,1,24S+,,,,
+E-Conversion,1,M,J5,6,S24F,W003,Darkfield1,+,1,24S+,,,,
+E-Conversion,1,M,J12,1,L24A,W004,Limit-1,+,1,24L+,,,,
+E-Conversion,1,M,J12,2,GND,W004,Limit-1,-,2,0V,,,,
+E-Conversion,1,M,J12,3,DI1,W004,Limit-1,out,3,M2:DI1,3,24,DIO8,DI1
+E-Conversion,1,M,J12,4,L24A,W005,Limit1,+,1,24L+,,,,
+E-Conversion,1,M,J12,5,GND,W005,Limit1,-,2,0V,,,,
+E-Conversion,1,M,J12,6,DI2,W005,Limit1,out,3,M2:DI2,3,24,DIO8,DI2
+E-Distribution,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Distribution,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Distribution,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Distribution,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Distribution,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Distribution,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Distribution,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Distribution,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Distribution,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Distribution,1,M,J3,1,L1A,W007,Code reader,-,2,M2:DO9,7,6,DIO8,DO9
+E-Distribution,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+E-Distribution,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+E-Distribution,1,M,J4,3,L24C,W007,Code reader,+,1,24L+,,,,
+E-Distribution,1,M,J10,2,GND,W006,Matrix meter,meter 1-,34,M3:AI1-,7,7,AI8,AI1
+E-Distribution,1,M,J10,3,AI7,W006,Matrix meter,meter 1+,33,M3:AI1+,7,7,AI8,AI1
+E-Distribution,1,M,J10,7,GND,W006,Matrix meter,meter 2-,36,M3:AI2-,7,7,AI8,AI2
+E-Distribution,1,M,J10,8,AI8,W006,Matrix meter,meter 2+,35,M3:AI2+,7,7,AI8,AI2
+E-Distribution,1,M,J11,1,L24D,W008,Seat laser,+,1,24L+,,,,
+E-Distribution,1,M,J11,2,GND,W008,Seat laser,-,2,0V,,,,
+E-Distribution,1,M,J11,3,AI9,W008,Seat laser,signal +,3,M3:AI3+,7,7,AI8,AI3
+E-Distribution,1,M,J12,1,L24A,W004,Disconnect A,+,1,24L+,,,,
+E-Distribution,1,M,J12,2,GND,W004,Disconnect A,-,2,0V,,,,
+E-Distribution,1,M,J12,3,DI1,W004,Disconnect A,out,3,M2:DI1,7,6,DIO8,DI1
+E-Distribution,1,M,J12,4,L24A,W005,Disconnect B,+,1,24L+,,,,
+E-Distribution,1,M,J12,5,GND,W005,Disconnect B,-,2,0V,,,,
+E-Distribution,1,M,J12,6,DI2,W005,Disconnect B,out,3,M2:DI2,7,6,DIO8,DI2
+E-Drive,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Drive,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Drive,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Drive,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Drive,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Drive,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Drive,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Drive,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Drive,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Drive,1,M,J12,1,L24A,W003,Seat sensor,+,1,24L+,,,,
+E-Drive,1,M,J12,2,GND,W003,Seat sensor,-,2,0V,,,,
+E-Drive,1,M,J12,3,DI1,W003,Seat sensor,out,3,M2:DI1,4,24,DIO8,DI1
+E-Drive,1,M,J12,4,L24A,W004,Park sensor,+,1,24L+,,,,
+E-Drive,1,M,J12,5,GND,W004,Park sensor,-,2,0V,,,,
+E-Drive,1,M,J12,6,DI2,W004,Park sensor,out,3,M2:DI2,4,24,DIO8,DI2
+E-Drive,1,M,J12,7,L24A,W005,Index head,+,1,24L+,,,,
+E-Drive,1,M,J12,8,GND,W005,Index head,-,2,0V,,,,
+E-Drive,1,M,J12,9,DI3,W005,Index head,out,3,M2:DI3,4,24,DIO8,DI3
+E-Harness,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Harness,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Harness,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Harness,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Harness,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Harness,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Harness,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Harness,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Harness,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Harness,1,M,J3,1,L1A,W003,E-Harness/Y2a Electric gripper L,in 1,3,M2:DO9,2,16,DIO8,DO9
+E-Harness,1,M,J3,2,L1B,W003,E-Harness/Y2a Electric gripper L,in 2,4,M2:DO10,2,16,DIO8,DO10
+E-Harness,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+E-Harness,1,M,J3,4,L2A,W004,E-Harness/Y2b Electric gripper R,in 1,3,M2:DO11,2,16,DIO8,DO11
+E-Harness,1,M,J3,5,L2B,W004,E-Harness/Y2b Electric gripper R,in 2,4,M2:DO12,2,16,DIO8,DO12
+E-Harness,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+E-Harness,1,M,J4,1,L3A,W006,test module,I+,1,M3:RL1,2,17,RL8,RL1
+E-Harness,1,M,J4,2,L3B,W006,test module,I-,2,0V,,,,
+E-Harness,1,M,J4,3,L24C,W004,E-Harness/Y2b Electric gripper R,+,1,24L+,,,,
+E-Harness,1,M,J12,1,L24A,W003,E-Harness/Y2a Electric gripper L,+,1,24L+,,,,
+E-Harness,1,M,J12,2,GND,W003,E-Harness/Y2a Electric gripper L,-,2,0V,,,,
+E-Harness,1,M,J12,3,DI1,W003,E-Harness/Y2a Electric gripper L,out 1,5,M2:DI1,2,16,DIO8,DI1
+E-Harness,1,M,J12,5,GND,W004,E-Harness/Y2b Electric gripper R,-,2,0V,,,,
+E-Harness,1,M,J12,6,DI2,W003,E-Harness/Y2a Electric gripper L,out 2,6,M2:DI2,2,16,DIO8,DI2
+E-Harness,1,M,J12,9,DI3,W004,E-Harness/Y2b Electric gripper R,out 1,5,M2:DI3,2,16,DIO8,DI3
+E-Harness,1,M,J12,12,DI4,W004,E-Harness/Y2b Electric gripper R,out 2,6,M2:DI4,2,16,DIO8,DI4
+E-Linear,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Linear,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Linear,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Linear,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Linear,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Linear,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Linear,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Linear,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Linear,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Linear,1,M,J10,1,L24D,W004,force bridge,+,1,24L+,,,,
+E-Linear,1,M,J10,2,GND,W004,force bridge,-,2,0V,,,,
+E-Linear,1,M,J10,3,AI7,W004,force bridge,signal +,3,M2:AI1+,1,16,AI8,AI1
+E-Linear,1,M,J10,6,L24D,W005,optical gap and Hall head,+,1,24L+,,,,
+E-Linear,1,M,J10,7,GND,W005,optical gap and Hall head,-,2,0V,,,,
+E-Linear,1,M,J10,8,AI8,W005,optical gap and Hall head,signal +,3,M2:AI2+,1,16,AI8,AI2
+E-Metrology,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Metrology,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Metrology,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Metrology,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Metrology,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Metrology,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Metrology,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Metrology,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Metrology,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Metrology,1,M,J10,1,L24D,W004,radial laser-80,+,1,24L+,,,,
+E-Metrology,1,M,J10,2,GND,W004,radial laser-80,-,2,0V,,,,
+E-Metrology,1,M,J10,3,AI7,W004,radial laser-80,signal +,3,M2:AI1+,3,18,AI8,AI1
+E-Metrology,1,M,J10,6,L24D,W005,radial laser60,+,1,24L+,,,,
+E-Metrology,1,M,J10,7,GND,W005,radial laser60,-,2,0V,,,,
+E-Metrology,1,M,J10,8,AI8,W005,radial laser60,signal +,3,M2:AI2+,3,18,AI8,AI2
+E-Metrology,1,M,J11,1,L24D,W007,face laser,+,1,24L+,,,,
+E-Metrology,1,M,J11,2,GND,W007,face laser,-,2,0V,,,,
+E-Metrology,1,M,J11,3,AI9,W007,face laser,signal +,3,M2:AI3+,3,18,AI8,AI3
+E-Rotary,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Rotary,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Rotary,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Rotary,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Rotary,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Rotary,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Rotary,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Rotary,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Rotary,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Rotary,1,M,J10,1,L24D,W004,rim gauge,+,1,24L+,,,,
+E-Rotary,1,M,J10,2,GND,W004,rim gauge,-,2,0V,,,,
+E-Rotary,1,M,J10,3,AI7,W004,rim gauge,signal +,3,M2:AI1+,4,18,AI8,AI1
+E-Rotary,1,M,J10,6,L24D,W005,radial Hall pair,+,1,24L+,,,,
+E-Rotary,1,M,J10,7,GND,W005,radial Hall pair,-,2,0V,,,,
+E-Rotary,1,M,J10,8,AI8,W005,radial Hall pair,signal +,3,M2:AI2+,4,18,AI8,AI2
+E-Storage,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Storage,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Storage,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Storage,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Storage,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Storage,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Storage,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Storage,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Storage,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Storage,1,M,J5,1,S1A,W006,Latching magnet-1,+1,1,M5:RL1,5,10,RL8,RL1
+E-Storage,1,M,J5,2,S1B,W006,Latching magnet-1,+2,2,M5:RL2,5,10,RL8,RL2
+E-Storage,1,M,J5,3,S2A,W007,Latching magnet1,+1,1,M5:RL3,5,10,RL8,RL3
+E-Storage,1,M,J5,4,S2B,W007,Latching magnet1,+2,2,M5:RL4,5,10,RL8,RL4
+E-Storage,1,M,J7,1,V12A,W001,E-Storage/X1 Insulation slide,+,1,12V,,,,
+E-Storage,1,M,J7,2,GND,W001,E-Storage/X1 Insulation slide,-,2,0V,,,,
+E-Storage,1,M,J7,3,AI1,W001,E-Storage/X1 Insulation slide,position,4,M3:AI1,5,8,AI8,AI1
+E-Storage,1,M,J7,4,AO1,W001,E-Storage/X1 Insulation slide,position reference,3,M2:AO1,5,7,AO8,AO1
+E-Storage,1,M,J12,1,L24A,W006,Latching magnet-1,switch +,4,24L+,,,,
+E-Storage,1,M,J12,2,GND,W006,Latching magnet-1,-,3,0V,,,,
+E-Storage,1,M,J12,3,DI1,W006,Latching magnet-1,out,5,M4:DI3,5,9,DIO8,DI3
+E-Storage,1,M,J12,4,L24A,W007,Latching magnet1,switch +,4,24L+,,,,
+E-Storage,1,M,J12,5,GND,W007,Latching magnet1,-,3,0V,,,,
+E-Storage,1,M,J12,6,DI2,W007,Latching magnet1,out,5,M4:DI4,5,9,DIO8,DI4
+E-Storage,1,M,J12,7,L24A,W004,Seat sensor plate,+,1,24L+,,,,
+E-Storage,1,M,J12,8,GND,W004,Seat sensor plate,-,2,0V,,,,
+E-Storage,1,M,J12,9,DI3,W004,Seat sensor plate,out,3,M4:DI1,5,9,DIO8,DI1
+E-Storage,1,M,J12,10,L24A,W005,Flag reader,+,1,24L+,,,,
+E-Storage,1,M,J12,11,GND,W005,Flag reader,-,2,0V,,,,
+E-Storage,1,M,J12,12,DI4,W005,Flag reader,out,3,M4:DI2,5,9,DIO8,DI2
+E-Winder,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+E-Winder,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+E-Winder,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Winder,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+E-Winder,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+E-Winder,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+E-Winder,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+E-Winder,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+E-Winder,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+E-Winder,1,M,J7,1,V12A,W002,E-Winder/Y5 Shear body,+,1,12V,,,,
+E-Winder,1,M,J7,2,GND,W002,E-Winder/Y5 Shear body,-,2,0V,,,,
+E-Winder,1,M,J7,3,AI1,W002,E-Winder/Y5 Shear body,position,4,M3:AI1,2,22,AI8,AI1
+E-Winder,1,M,J7,4,AO1,W002,E-Winder/Y5 Shear body,position reference,3,M2:AO1,2,21,AO8,AO1
+E-Winder,1,M,J7,6,V12A,W003,E-Winder/Z6 Servo Z rail,+,1,12V,,,,
+E-Winder,1,M,J7,7,GND,W003,E-Winder/Z6 Servo Z rail,-,2,0V,,,,
+E-Winder,1,M,J7,8,AI2,W003,E-Winder/Z6 Servo Z rail,position,4,M3:AI2,2,22,AI8,AI2
+E-Winder,1,M,J7,9,AO2,W003,E-Winder/Z6 Servo Z rail,position reference,3,M2:AO2,2,21,AO8,AO2
+E-Winder,1,M,J10,1,L24D,W007,Load eye,+,1,24L+,,,,
+E-Winder,1,M,J10,2,GND,W007,Load eye,-,2,0V,,,,
+E-Winder,1,M,J10,3,AI7,W007,Load eye,signal +,3,M3:AI3+,2,22,AI8,AI3
+H-Assembly-jig,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Assembly-jig,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Assembly-jig,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Assembly-jig,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Assembly-jig,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Assembly-jig,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Assembly-jig,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Assembly-jig,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Assembly-jig,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Assembly-jig,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+H-Assembly-jig,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+H-Assembly-jig,1,M,J5,1,S1A,W012,magnetic holder-25,+1,1,M5:RL1,6,9,RL8,RL1
+H-Assembly-jig,1,M,J5,2,S1B,W012,magnetic holder-25,+2,2,M5:RL2,6,9,RL8,RL2
+H-Assembly-jig,1,M,J5,3,S2A,W013,magnetic holder25,+1,1,M5:RL3,6,9,RL8,RL3
+H-Assembly-jig,1,M,J5,4,S2B,W013,magnetic holder25,+2,2,M5:RL4,6,9,RL8,RL4
+H-Assembly-jig,1,M,J7,1,V12A,W001,H-Assembly-jig/X1 end guide,+,1,12V,,,,
+H-Assembly-jig,1,M,J7,2,GND,W001,H-Assembly-jig/X1 end guide,-,2,0V,,,,
+H-Assembly-jig,1,M,J7,3,AI1,W001,H-Assembly-jig/X1 end guide,position,4,M3:AI1,6,7,AI8,AI1
+H-Assembly-jig,1,M,J7,4,AO1,W001,H-Assembly-jig/X1 end guide,position reference,3,M2:AO1,6,6,AO8,AO1
+H-Assembly-jig,1,M,J7,6,V12A,W003,H-Assembly-jig/Y3 servo guide-120,+,1,12V,,,,
+H-Assembly-jig,1,M,J7,7,GND,W003,H-Assembly-jig/Y3 servo guide-120,-,2,0V,,,,
+H-Assembly-jig,1,M,J7,8,AI2,W003,H-Assembly-jig/Y3 servo guide-120,position,4,M3:AI2,6,7,AI8,AI2
+H-Assembly-jig,1,M,J7,9,AO2,W003,H-Assembly-jig/Y3 servo guide-120,position reference,3,M2:AO2,6,6,AO8,AO2
+H-Assembly-jig,1,M,J8,1,V12A,W004,H-Assembly-jig/Y4 servo guide120,+,1,12V,,,,
+H-Assembly-jig,1,M,J8,2,GND,W004,H-Assembly-jig/Y4 servo guide120,-,2,0V,,,,
+H-Assembly-jig,1,M,J8,3,AI3,W004,H-Assembly-jig/Y4 servo guide120,position,4,M3:AI3,6,7,AI8,AI3
+H-Assembly-jig,1,M,J8,4,AO3,W004,H-Assembly-jig/Y4 servo guide120,position reference,3,M2:AO3,6,6,AO8,AO3
+H-Assembly-jig,1,M,J10,1,L24D,W008,gap sensor-120,+,1,24L+,,,,
+H-Assembly-jig,1,M,J10,2,GND,W008,gap sensor-120,-,2,0V,,,,
+H-Assembly-jig,1,M,J10,3,AI7,W008,gap sensor-120,signal +,3,M3:AI4+,6,7,AI8,AI4
+H-Assembly-jig,1,M,J10,6,L24D,W009,gap sensor120,+,1,24L+,,,,
+H-Assembly-jig,1,M,J10,7,GND,W009,gap sensor120,-,2,0V,,,,
+H-Assembly-jig,1,M,J10,8,AI8,W009,gap sensor120,signal +,3,M3:AI5+,6,7,AI8,AI5
+H-Assembly-jig,1,M,J12,1,L24A,W012,magnetic holder-25,switch +,4,24L+,,,,
+H-Assembly-jig,1,M,J12,2,GND,W012,magnetic holder-25,-,3,0V,,,,
+H-Assembly-jig,1,M,J12,3,DI1,W012,magnetic holder-25,out,5,M5:DI9,6,9,RL8,DI9
+H-Assembly-jig,1,M,J12,4,L24A,W013,magnetic holder25,switch +,4,24L+,,,,
+H-Assembly-jig,1,M,J12,5,GND,W013,magnetic holder25,-,3,0V,,,,
+H-Assembly-jig,1,M,J12,6,DI2,W013,magnetic holder25,out,5,M5:DI10,6,9,RL8,DI10
+H-Datum-fixture,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Datum-fixture,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Datum-fixture,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Datum-fixture,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Datum-fixture,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Datum-fixture,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Datum-fixture,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Datum-fixture,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Datum-fixture,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Datum-fixture,1,MV,J3,1,L1A,W013,Vacuum valve,in,3,M4:DO9,7,12,DIO8,DO9
+H-Datum-fixture,1,MV,J3,4,L2A,W011,Vacuum pump,+,1,M3:RL1,7,10,RL8,RL1
+H-Datum-fixture,1,MV,J4,1,L3A,W012,Vacuum pump 2,+,1,M3:RL2,7,10,RL8,RL2
+H-Datum-fixture,1,MV,J9,2,GND,W009,Comparator1,-,2,0V,,,,
+H-Datum-fixture,1,MV,J9,3,AI5,W009,Comparator1,signal +,3,M2:AI5+,7,5,AI8,AI5
+H-Datum-fixture,1,MV,J9,5,L24D,W009,Comparator1,+,1,24L+,,,,
+H-Datum-fixture,1,MV,J9,7,GND,W010,Comparator2,-,2,0V,,,,
+H-Datum-fixture,1,MV,J9,8,AI6,W010,Comparator2,signal +,3,M2:AI6+,7,5,AI8,AI6
+H-Datum-fixture,1,MV,J9,10,L24D,W010,Comparator2,+,1,24L+,,,,
+H-Datum-fixture,1,MV,J10,1,L24D,W003,Load cell0,+,1,24L+,,,,
+H-Datum-fixture,1,MV,J10,2,GND,W003,Load cell0,-,2,0V,,,,
+H-Datum-fixture,1,MV,J10,3,AI7,W003,Load cell0,signal +,3,M2:AI1+,7,5,AI8,AI1
+H-Datum-fixture,1,MV,J10,6,L24D,W004,Load cell1,+,1,24L+,,,,
+H-Datum-fixture,1,MV,J10,7,GND,W004,Load cell1,-,2,0V,,,,
+H-Datum-fixture,1,MV,J10,8,AI8,W004,Load cell1,signal +,3,M2:AI2+,7,5,AI8,AI2
+H-Datum-fixture,1,MV,J11,1,L24D,W005,Load cell2,+,1,24L+,,,,
+H-Datum-fixture,1,MV,J11,2,GND,W005,Load cell2,-,2,0V,,,,
+H-Datum-fixture,1,MV,J11,3,AI9,W005,Load cell2,signal +,3,M2:AI3+,7,5,AI8,AI3
+H-Datum-fixture,1,MV,J11,6,L24D,W008,Comparator0,+,1,24L+,,,,
+H-Datum-fixture,1,MV,J11,7,GND,W008,Comparator0,-,2,0V,,,,
+H-Datum-fixture,1,MV,J11,8,AI10,W008,Comparator0,signal +,3,M2:AI4+,7,5,AI8,AI4
+H-Datum-fixture,1,MV,J12,1,L24A,W013,Vacuum valve,+,1,24L+,,,,
+H-Datum-fixture,1,MV,J12,2,GND,W013,Vacuum valve,-,2,0V,,,,
+H-Datum-fixture,1,MV,J12,3,DI1,W013,Vacuum valve,out,4,M3:DI11,7,10,RL8,DI11
+H-Datum-fixture,1,MV,J12,4,L24A,W011,Vacuum pump,switch +,3,24L+,,,,
+H-Datum-fixture,1,MV,J12,5,GND,W011,Vacuum pump,-,2,0V,,,,
+H-Datum-fixture,1,MV,J12,6,DI2,W011,Vacuum pump,out,4,M3:DI9,7,10,RL8,DI9
+H-Datum-fixture,1,MV,J12,7,L24A,W012,Vacuum pump 2,switch +,3,24L+,,,,
+H-Datum-fixture,1,MV,J12,8,GND,W012,Vacuum pump 2,-,2,0V,,,,
+H-Datum-fixture,1,MV,J12,9,DI3,W012,Vacuum pump 2,out,4,M3:DI10,7,10,RL8,DI10
+H-Datum-fixture,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M2:AI7+,7,5,AI8,AI7
+H-Finger-jig,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Finger-jig,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Finger-jig,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Finger-jig,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Finger-jig,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Finger-jig,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Finger-jig,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Finger-jig,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Finger-jig,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Finger-jig,1,M,J7,1,V12A,W001,H-Finger-jig/X1 return actuator-1,+,1,12V,,,,
+H-Finger-jig,1,M,J7,2,GND,W001,H-Finger-jig/X1 return actuator-1,-,2,0V,,,,
+H-Finger-jig,1,M,J7,3,AI1,W001,H-Finger-jig/X1 return actuator-1,position,4,M3:AI1,6,18,AI8,AI1
+H-Finger-jig,1,M,J7,4,AO1,W001,H-Finger-jig/X1 return actuator-1,position reference,3,M2:AO1,6,17,AO8,AO1
+H-Finger-jig,1,M,J7,6,V12A,W002,H-Finger-jig/X2 return actuator1,+,1,12V,,,,
+H-Finger-jig,1,M,J7,7,GND,W002,H-Finger-jig/X2 return actuator1,-,2,0V,,,,
+H-Finger-jig,1,M,J7,8,AI2,W002,H-Finger-jig/X2 return actuator1,position,4,M3:AI2,6,18,AI8,AI2
+H-Finger-jig,1,M,J7,9,AO2,W002,H-Finger-jig/X2 return actuator1,position reference,3,M2:AO2,6,17,AO8,AO2
+H-Finger-jig,1,M,J8,1,V12A,W003,H-Finger-jig/Y4 servo rail,+,1,12V,,,,
+H-Finger-jig,1,M,J8,2,GND,W003,H-Finger-jig/Y4 servo rail,-,2,0V,,,,
+H-Finger-jig,1,M,J8,3,AI3,W003,H-Finger-jig/Y4 servo rail,position,4,M3:AI3,6,18,AI8,AI3
+H-Finger-jig,1,M,J8,4,AO3,W003,H-Finger-jig/Y4 servo rail,position reference,3,M2:AO3,6,17,AO8,AO3
+H-Finger-jig,1,M,J12,1,L24A,W004,lock sensor-1,+,1,24L+,,,,
+H-Finger-jig,1,M,J12,2,GND,W004,lock sensor-1,-,2,0V,,,,
+H-Finger-jig,1,M,J12,3,DI1,W004,lock sensor-1,out,3,M4:DI1,6,19,DIO8,DI1
+H-Finger-jig,1,M,J12,4,L24A,W005,lock sensor1,+,1,24L+,,,,
+H-Finger-jig,1,M,J12,5,GND,W005,lock sensor1,-,2,0V,,,,
+H-Finger-jig,1,M,J12,6,DI2,W005,lock sensor1,out,3,M4:DI2,6,19,DIO8,DI2
+H-Finishing,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Finishing,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Finishing,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Finishing,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Finishing,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Finishing,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Finishing,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Finishing,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Finishing,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Finishing,1,MV,J3,1,L1A,W008,Vacuum valve,in,3,M2:DO9,7,17,DIO8,DO9
+H-Finishing,1,MV,J3,4,L2A,W007,Vacuum pump,+,1,M3:RL1,7,18,RL8,RL1
+H-Finishing,1,MV,J12,1,L24A,W008,Vacuum valve,+,1,24L+,,,,
+H-Finishing,1,MV,J12,2,GND,W008,Vacuum valve,-,2,0V,,,,
+H-Finishing,1,MV,J12,3,DI1,W008,Vacuum valve,out,4,M2:DI3,7,17,DIO8,DI3
+H-Finishing,1,MV,J12,4,L24A,W007,Vacuum pump,switch +,3,24L+,,,,
+H-Finishing,1,MV,J12,5,GND,W007,Vacuum pump,-,2,0V,,,,
+H-Finishing,1,MV,J12,6,DI2,W007,Vacuum pump,out,4,M2:DI2,7,17,DIO8,DI2
+H-Finishing,1,MV,J12,7,L24A,W001,exhaust watch,+,1,24L+,,,,
+H-Finishing,1,MV,J12,9,DI3,W001,exhaust watch,out,2,M2:DI1,7,17,DIO8,DI1
+H-Finishing,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M4:AI1+,7,19,AI8,AI1
+H-Form-press,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Form-press,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Form-press,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Form-press,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Form-press,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Form-press,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Form-press,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Form-press,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Form-press,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Form-press,1,MV,J3,1,L1A,W011,Vacuum valve,in,3,M4:DO9,8,11,DIO8,DO9
+H-Form-press,1,MV,J3,4,L2A,W009,Vacuum pump,+,1,M5:RL1,8,12,RL8,RL1
+H-Form-press,1,MV,J4,1,L3A,W010,Vacuum pump 2,+,1,M5:RL2,8,12,RL8,RL2
+H-Form-press,1,MV,J7,1,V12A,W003,H-Form-press/Z3 Z drive,+,1,12V,,,,
+H-Form-press,1,MV,J7,2,GND,W003,H-Form-press/Z3 Z drive,-,2,0V,,,,
+H-Form-press,1,MV,J7,3,AI1,W003,H-Form-press/Z3 Z drive,position,4,M3:AI1,8,10,AI8,AI1
+H-Form-press,1,MV,J7,4,AO1,W003,H-Form-press/Z3 Z drive,position reference,3,M2:AO1,8,9,AO8,AO1
+H-Form-press,1,MV,J10,1,L24D,W006,Thickness laser,+,1,24L+,,,,
+H-Form-press,1,MV,J10,2,GND,W006,Thickness laser,-,2,0V,,,,
+H-Form-press,1,MV,J10,3,AI7,W006,Thickness laser,signal +,3,M3:AI2+,8,10,AI8,AI2
+H-Form-press,1,MV,J10,6,L24D,W007,Load cell,+,1,24L+,,,,
+H-Form-press,1,MV,J10,7,GND,W007,Load cell,-,2,0V,,,,
+H-Form-press,1,MV,J10,8,AI8,W007,Load cell,signal +,3,M3:AI3+,8,10,AI8,AI3
+H-Form-press,1,MV,J12,1,L24A,W011,Vacuum valve,+,1,24L+,,,,
+H-Form-press,1,MV,J12,2,GND,W011,Vacuum valve,-,2,0V,,,,
+H-Form-press,1,MV,J12,3,DI1,W011,Vacuum valve,out,4,M4:DI4,8,11,DIO8,DI4
+H-Form-press,1,MV,J12,4,L24A,W009,Vacuum pump,switch +,3,24L+,,,,
+H-Form-press,1,MV,J12,5,GND,W009,Vacuum pump,-,2,0V,,,,
+H-Form-press,1,MV,J12,6,DI2,W009,Vacuum pump,out,4,M4:DI2,8,11,DIO8,DI2
+H-Form-press,1,MV,J12,7,L24A,W010,Vacuum pump 2,switch +,3,24L+,,,,
+H-Form-press,1,MV,J12,8,GND,W010,Vacuum pump 2,-,2,0V,,,,
+H-Form-press,1,MV,J12,9,DI3,W010,Vacuum pump 2,out,4,M4:DI3,8,11,DIO8,DI3
+H-Form-press,1,MV,J12,10,L24A,W005,Datum probe,+,1,24L+,,,,
+H-Form-press,1,MV,J12,11,GND,W005,Datum probe,-,2,0V,,,,
+H-Form-press,1,MV,J12,12,DI4,W005,Datum probe,out,3,M4:DI1,8,11,DIO8,DI1
+H-Form-press,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M3:AI4+,8,10,AI8,AI4
+H-Mill-drill,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Mill-drill,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Mill-drill,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Mill-drill,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Mill-drill,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Mill-drill,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Mill-drill,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Mill-drill,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Mill-drill,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Mill-drill,1,M,J12,1,L24A,W008,Part eye,+,1,24L+,,,,
+H-Mill-drill,1,M,J12,2,GND,W008,Part eye,-,2,0V,,,,
+H-Mill-drill,1,M,J12,3,DI1,W008,Part eye,out,3,M2:DI2,1,25,DIO8,DI2
+H-Mill-drill,1,M,J12,4,L24A,W001,exhaust watch,+,1,24L+,,,,
+H-Mill-drill,1,M,J12,6,DI2,W001,exhaust watch,out,2,M2:DI1,1,25,DIO8,DI1
+H-Polymer,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Polymer,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Polymer,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Polymer,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Polymer,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Polymer,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Polymer,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Polymer,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Polymer,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Polymer,1,M,J3,2,L1B,W013,on the rail W013,M6:alarm 1,9,M3:RL4,5,2,RL8,RL4
+H-Polymer,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+H-Polymer,1,M,J3,4,L2A,W015,on the rail W015,Heated chuck strips HR:-in,19,M2:DO10,5,1,DIO8,DO10
+H-Polymer,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+H-Polymer,1,M,J4,2,L3B,W015,on the rail W015,M7:alarm 1,9,M3:RL5,5,2,RL8,RL5
+H-Polymer,1,M,J5,1,S1A,W013,on the rail W013,heater HR:-in,19,M2:DO9,5,1,DIO8,DO9
+H-Polymer,1,M,J5,3,S2A,W007,H-Polymer/Z4 Shutter hoist motor,+1,1,M3:RL1,5,2,RL8,RL1
+H-Polymer,1,M,J5,4,S2B,W007,H-Polymer/Z4 Shutter hoist motor,+2,2,M3:RL2,5,2,RL8,RL2
+H-Polymer,1,M,J6,1,S3A,W007,H-Polymer/Z4 Shutter hoist motor,+3,3,M3:RL3,5,2,RL8,RL3
+H-Polymer,1,M,J6,2,S3B,W007,H-Polymer/Z4 Shutter hoist motor,-,4,0V,,,,
+H-Polymer,1,M,J7,1,V12A,W010,H-Polymer/Z6a braked lift-1,+,1,12V,,,,
+H-Polymer,1,M,J7,2,GND,W010,H-Polymer/Z6a braked lift-1,-,2,0V,,,,
+H-Polymer,1,M,J7,3,AI1,W010,H-Polymer/Z6a braked lift-1,position,4,M5:AI1,5,4,AI8,AI1
+H-Polymer,1,M,J7,4,AO1,W010,H-Polymer/Z6a braked lift-1,position reference,3,M4:AO1,5,3,AO8,AO1
+H-Polymer,1,M,J7,6,V12A,W011,H-Polymer/Z6b braked lift1,+,1,12V,,,,
+H-Polymer,1,M,J7,7,GND,W011,H-Polymer/Z6b braked lift1,-,2,0V,,,,
+H-Polymer,1,M,J7,8,AI2,W011,H-Polymer/Z6b braked lift1,position,4,M5:AI2,5,4,AI8,AI2
+H-Polymer,1,M,J7,9,AO2,W011,H-Polymer/Z6b braked lift1,position reference,3,M4:AO2,5,3,AO8,AO2
+H-Polymer,1,M,J10,1,L24D,W014,IR and profile,+,1,24L+,,,,
+H-Polymer,1,M,J10,2,GND,W014,IR and profile,-,2,0V,,,,
+H-Polymer,1,M,J10,3,AI7,W014,IR and profile,signal +,3,M5:AI3+,5,4,AI8,AI3
+H-Polymer,1,M,J12,1,L24A,W013,on the rail W013,heater HK1:21,15,24L+,,,,
+H-Polymer,1,M,J12,2,GND,W013,on the rail W013,heater HK2:zero,8,0V,,,,
+H-Polymer,1,M,J12,3,DI1,W013,on the rail W013,heater HK2:22,17,M2:DI4,5,1,DIO8,DI4
+H-Polymer,1,M,J12,4,L24A,W015,on the rail W015,Heated chuck strips HK1:21,15,24L+,,,,
+H-Polymer,1,M,J12,5,GND,W015,on the rail W015,Heated chuck strips HK1:A2,13,0V,,,,
+H-Polymer,1,M,J12,6,DI2,W015,on the rail W015,Heated chuck strips HK2:22,17,M2:DI5,5,1,DIO8,DI5
+H-Polymer,1,M,J12,7,L24A,W008,H-Polymer/Z4 Shutter hoist motor end switches,+,1,24L+,,,,
+H-Polymer,1,M,J12,9,DI3,W008,H-Polymer/Z4 Shutter hoist motor end switches,out 1,2,M2:DI2,5,1,DIO8,DI2
+H-Polymer,1,M,J12,12,DI4,W008,H-Polymer/Z4 Shutter hoist motor end switches,out 2,3,M2:DI3,5,1,DIO8,DI3
+H-Polymer,1,M,J13,1,L24A,W001,exhaust watch,+,1,24L+,,,,
+H-Polymer,1,M,J13,3,DI5,W001,exhaust watch,out,2,M2:DI1,5,1,DIO8,DI1
+H-Stock-saw,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Stock-saw,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Stock-saw,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Stock-saw,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Stock-saw,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Stock-saw,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Stock-saw,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Stock-saw,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Stock-saw,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Stock-saw,1,M,J5,1,S1A,W008,EPM coupler,+1,1,M5:RL1,6,13,RL8,RL1
+H-Stock-saw,1,M,J5,2,S1B,W008,EPM coupler,+2,2,M5:RL2,6,13,RL8,RL2
+H-Stock-saw,1,M,J7,1,V12A,W002,H-Stock-saw/X1 Index motor,+,1,12V,,,,
+H-Stock-saw,1,M,J7,2,GND,W002,H-Stock-saw/X1 Index motor,-,2,0V,,,,
+H-Stock-saw,1,M,J7,3,AI1,W002,H-Stock-saw/X1 Index motor,position,4,M4:AI1,6,12,AI8,AI1
+H-Stock-saw,1,M,J7,4,AO1,W002,H-Stock-saw/X1 Index motor,position reference,3,M3:AO1,6,11,AO8,AO1
+H-Stock-saw,1,M,J12,1,L24A,W008,EPM coupler,switch +,4,24L+,,,,
+H-Stock-saw,1,M,J12,2,GND,W008,EPM coupler,-,3,0V,,,,
+H-Stock-saw,1,M,J12,3,DI1,W008,EPM coupler,out,5,M2:DI2,6,10,DIO8,DI2
+H-Stock-saw,1,M,J12,4,L24A,W009,Encoded stop,+,1,24L+,,,,
+H-Stock-saw,1,M,J12,5,GND,W009,Encoded stop,-,2,0V,,,,
+H-Stock-saw,1,M,J12,6,DI2,W009,Encoded stop,out,3,M2:DI3,6,10,DIO8,DI3
+H-Stock-saw,1,M,J12,7,L24A,W001,exhaust watch,+,1,24L+,,,,
+H-Stock-saw,1,M,J12,9,DI3,W001,exhaust watch,out,2,M2:DI1,6,10,DIO8,DI1
+H-Turning,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+H-Turning,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+H-Turning,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Turning,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+H-Turning,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+H-Turning,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+H-Turning,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+H-Turning,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+H-Turning,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+H-Turning,1,M,J10,1,L24D,W005,Optical gauge,+,1,24L+,,,,
+H-Turning,1,M,J10,2,GND,W005,Optical gauge,-,2,0V,,,,
+H-Turning,1,M,J10,3,AI7,W005,Optical gauge,signal +,3,M3:AI1+,4,23,AI8,AI1
+H-Turning,1,M,J12,1,L24A,W001,exhaust watch,+,1,24L+,,,,
+H-Turning,1,M,J12,3,DI1,W001,exhaust watch,out,2,M2:DI1,4,22,DIO8,DI1
+L-Dispatch-station,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+L-Dispatch-station,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+L-Dispatch-station,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Dispatch-station,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Dispatch-station,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+L-Dispatch-station,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+L-Dispatch-station,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+L-Dispatch-station,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+L-Dispatch-station,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+L-Dispatch-station,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+L-Dispatch-station,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+L-Dispatch-station,1,M,J4,6,GND,W002,Journal controller,-,2,0V,,,,
+L-Dispatch-station,1,M,J5,1,S1A,W004,Strobe,-,2,M3:DO9,6,22,DIO8,DO9
+L-Dispatch-station,1,M,J5,5,S24F,W004,Strobe,+,1,24S+,,,,
+L-Dispatch-station,1,M,J7,5,L24D,W002,Journal controller,+,1,24L+,,,,
+L-Dispatch-station,1,M,J12,1,L24A,W005,Home switch,+,1,24L+,,,,
+L-Dispatch-station,1,M,J12,2,GND,W005,Home switch,-,2,0V,,,,
+L-Dispatch-station,1,M,J12,3,DI1,W005,Home switch,out,3,M3:DI1,6,22,DIO8,DI1
+L-Issue-rack,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+L-Issue-rack,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+L-Issue-rack,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Issue-rack,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Issue-rack,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+L-Issue-rack,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+L-Issue-rack,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+L-Issue-rack,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+L-Issue-rack,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+L-Issue-rack,1,MV,J3,1,L1A,W006,L-Issue-rack/F4 pressure sensor,in 1,3,M2:DO9,8,17,DIO8,DO9
+L-Issue-rack,1,MV,J3,2,L1B,W006,L-Issue-rack/F4 pressure sensor,in 2,4,M2:DO10,8,17,DIO8,DO10
+L-Issue-rack,1,MV,J3,3,L24C,W008,code imager,+,1,24L+,,,,
+L-Issue-rack,1,MV,J3,4,L2A,W010,Vacuum valve,in,3,M2:DO12,8,17,DIO8,DO12
+L-Issue-rack,1,MV,J3,5,L2B,W008,code imager,-,2,M2:DO11,8,17,DIO8,DO11
+L-Issue-rack,1,MV,J4,1,L3A,W009,Vacuum pump,+,1,M4:RL1,8,19,RL8,RL1
+L-Issue-rack,1,MV,J10,2,GND,W007,scale,button 1 -,2,0V,,,,
+L-Issue-rack,1,MV,J10,3,AI7,W007,scale,button 1 out,3,M3:AI1,8,18,AI8,AI1
+L-Issue-rack,1,MV,J10,4,V5F,W007,scale,button 1 +,1,5V,,,,
+L-Issue-rack,1,MV,J10,7,GND,W007,scale,button 2 -,5,0V,,,,
+L-Issue-rack,1,MV,J10,8,AI8,W007,scale,button 2 out,6,M3:AI2,8,18,AI8,AI2
+L-Issue-rack,1,MV,J10,9,V5F,W007,scale,button 2 +,4,5V,,,,
+L-Issue-rack,1,MV,J11,2,GND,W007,scale,button 3 -,8,0V,,,,
+L-Issue-rack,1,MV,J11,3,AI9,W007,scale,button 3 out,9,M3:AI3,8,18,AI8,AI3
+L-Issue-rack,1,MV,J11,4,V5F,W007,scale,button 3 +,7,5V,,,,
+L-Issue-rack,1,MV,J11,7,GND,W007,scale,button 4 -,11,0V,,,,
+L-Issue-rack,1,MV,J11,8,AI10,W007,scale,button 4 out,12,M3:AI4,8,18,AI8,AI4
+L-Issue-rack,1,MV,J11,9,V5F,W007,scale,button 4 +,10,5V,,,,
+L-Issue-rack,1,MV,J12,1,L24A,W006,L-Issue-rack/F4 pressure sensor,+,1,24L+,,,,
+L-Issue-rack,1,MV,J12,2,GND,W006,L-Issue-rack/F4 pressure sensor,-,2,0V,,,,
+L-Issue-rack,1,MV,J12,3,DI1,W006,L-Issue-rack/F4 pressure sensor,out 1,5,M2:DI1,8,17,DIO8,DI1
+L-Issue-rack,1,MV,J12,4,L24A,W010,Vacuum valve,+,1,24L+,,,,
+L-Issue-rack,1,MV,J12,5,GND,W010,Vacuum valve,-,2,0V,,,,
+L-Issue-rack,1,MV,J12,6,DI2,W006,L-Issue-rack/F4 pressure sensor,out 2,6,M2:DI2,8,17,DIO8,DI2
+L-Issue-rack,1,MV,J12,7,L24A,W009,Vacuum pump,switch +,3,24L+,,,,
+L-Issue-rack,1,MV,J12,8,GND,W009,Vacuum pump,-,2,0V,,,,
+L-Issue-rack,1,MV,J12,9,DI3,W010,Vacuum valve,out,4,M2:DI4,8,17,DIO8,DI4
+L-Issue-rack,1,MV,J12,12,DI4,W009,Vacuum pump,out,4,M2:DI3,8,17,DIO8,DI3
+L-Issue-rack,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M3:AI5+,8,18,AI8,AI5
+L-Lot-gate,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+L-Lot-gate,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+L-Lot-gate,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Lot-gate,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Lot-gate,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+L-Lot-gate,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+L-Lot-gate,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+L-Lot-gate,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+L-Lot-gate,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+L-Lot-gate,1,M,J3,1,L1A,W008,Reader,-,2,M4:DO10,7,16,DIO8,DO10
+L-Lot-gate,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+L-Lot-gate,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+L-Lot-gate,1,M,J4,3,L24C,W008,Reader,+,1,24L+,,,,
+L-Lot-gate,1,M,J4,6,GND,W006,Receipt controller,-,2,0V,,,,
+L-Lot-gate,1,M,J5,1,S1A,W007,Light,-,2,M4:DO9,7,16,DIO8,DO9
+L-Lot-gate,1,M,J5,5,S24F,W007,Light,+,1,24S+,,,,
+L-Lot-gate,1,M,J7,5,L24D,W006,Receipt controller,+,1,24L+,,,,
+L-Recovery-bench,1,M5,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+L-Recovery-bench,1,M5,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+L-Recovery-bench,1,M5,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Recovery-bench,1,M5,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+L-Recovery-bench,1,M5,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+L-Recovery-bench,1,M5,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+L-Recovery-bench,1,M5,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+L-Recovery-bench,1,M5,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+L-Recovery-bench,1,M5,J2,3,GND,bus,line of the rail,screen,,,,,,
+L-Recovery-bench,1,M5,J3,6,GND,W009,Flux sensor,-,2,0V,,,,
+L-Recovery-bench,1,M5,J5,1,S1A,W008,Latching magnet,+1,1,M4:RL1,7,14,RL8,RL1
+L-Recovery-bench,1,M5,J5,2,S1B,W008,Latching magnet,+2,2,M4:RL2,7,14,RL8,RL2
+L-Recovery-bench,1,M5,J7,1,V12A,W006,6061 scale,button 1 +,1,5V,,,,
+L-Recovery-bench,1,M5,J7,2,GND,W006,6061 scale,button 1 -,2,0V,,,,
+L-Recovery-bench,1,M5,J7,3,AI1,W006,6061 scale,button 3 out,9,M3:AI1,7,11,AI8,AI1
+L-Recovery-bench,1,M5,J7,5,L24D,W009,Flux sensor,+,1,24L+,,,,
+L-Recovery-bench,1,M5,J7,6,V12A,W006,6061 scale,button 2 +,4,5V,,,,
+L-Recovery-bench,1,M5,J7,7,GND,W006,6061 scale,button 2 -,5,0V,,,,
+L-Recovery-bench,1,M5,J7,8,AI2,W009,Flux sensor,signal +,3,M3:AI2+,7,11,AI8,AI2
+L-Recovery-bench,1,M5,J8,1,V12A,W006,6061 scale,button 3 +,7,5V,,,,
+L-Recovery-bench,1,M5,J8,2,GND,W006,6061 scale,button 3 -,8,0V,,,,
+L-Recovery-bench,1,M5,J8,3,AI3,W006,6061 scale,button 1 out,3,M2:AI7,7,13,AI8,AI7
+L-Recovery-bench,1,M5,J8,8,AI4,W006,6061 scale,button 2 out,6,M2:AI8,7,13,AI8,AI8
+L-Recovery-bench,1,M5,J9,1,V12B,W005,Reuse scale,button 1 +,1,5V,,,,
+L-Recovery-bench,1,M5,J9,2,GND,W005,Reuse scale,button 1 -,2,0V,,,,
+L-Recovery-bench,1,M5,J9,3,AI5,W005,Reuse scale,button 2 out,6,M2:AI5,7,13,AI8,AI5
+L-Recovery-bench,1,M5,J9,6,V12B,W005,Reuse scale,button 2 +,4,5V,,,,
+L-Recovery-bench,1,M5,J9,7,GND,W005,Reuse scale,button 2 -,5,0V,,,,
+L-Recovery-bench,1,M5,J9,8,AI6,W005,Reuse scale,button 3 out,9,M2:AI6,7,13,AI8,AI6
+L-Recovery-bench,1,M5,J10,2,GND,W004,Grade scale,button 1 -,2,0V,,,,
+L-Recovery-bench,1,M5,J10,3,AI7,W004,Grade scale,button 1 out,3,M2:AI1,7,13,AI8,AI1
+L-Recovery-bench,1,M5,J10,4,V5F,W004,Grade scale,button 1 +,1,5V,,,,
+L-Recovery-bench,1,M5,J10,7,GND,W004,Grade scale,button 2 -,5,0V,,,,
+L-Recovery-bench,1,M5,J10,8,AI8,W004,Grade scale,button 2 out,6,M2:AI2,7,13,AI8,AI2
+L-Recovery-bench,1,M5,J10,9,V5F,W004,Grade scale,button 2 +,4,5V,,,,
+L-Recovery-bench,1,M5,J11,2,GND,W004,Grade scale,button 3 -,8,0V,,,,
+L-Recovery-bench,1,M5,J11,3,AI9,W004,Grade scale,button 3 out,9,M2:AI3,7,13,AI8,AI3
+L-Recovery-bench,1,M5,J11,4,V5F,W004,Grade scale,button 3 +,7,5V,,,,
+L-Recovery-bench,1,M5,J11,7,GND,W005,Reuse scale,button 3 -,8,0V,,,,
+L-Recovery-bench,1,M5,J11,8,AI10,W005,Reuse scale,button 1 out,3,M2:AI4,7,13,AI8,AI4
+L-Recovery-bench,1,M5,J11,9,V5F,W005,Reuse scale,button 3 +,7,5V,,,,
+L-Recovery-bench,1,M5,J12,1,L24A,W008,Latching magnet,switch +,4,24L+,,,,
+L-Recovery-bench,1,M5,J12,2,GND,W008,Latching magnet,-,3,0V,,,,
+L-Recovery-bench,1,M5,J12,3,DI1,W008,Latching magnet,out,5,M4:DI9,7,14,RL8,DI9
+N01,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N01,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N01,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N01,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N01,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N01,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N01,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N01,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N01,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N01,1,M,J5,1,S1A,W009,Second lift brake,+,1,M2:RL1,8,23,RL8,RL1
+N01,1,M,J12,1,L24A,W009,Second lift brake,switch +,3,24L+,,,,
+N01,1,M,J12,2,GND,W009,Second lift brake,-,2,0V,,,,
+N01,1,M,J12,3,DI1,W009,Second lift brake,out,4,M2:DI9,8,23,RL8,DI9
+N01,1,M,J12,4,L24A,W010,Part eye,+,1,24L+,,,,
+N01,1,M,J12,5,GND,W010,Part eye,-,2,0V,,,,
+N01,1,M,J12,6,DI2,W010,Part eye,out,3,M2:DI10,8,23,RL8,DI10
+N02-A,1,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-A,1,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-A,1,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-A,1,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-A,1,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-A,1,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-A,1,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-A,1,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-A,1,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-A,1,N,J5,1,S1A,W001,N02-41 N02/Y1 Spring return push solenoid,+,1,M2:RL1,1,1,RL8,RL1
+N02-A,1,N,J5,2,S1B,W010,N02-40 N02/Y1 Spring return push solenoid,+,1,M2:RL2,1,1,RL8,RL2
+N02-A,1,N,J5,3,S2A,W019,N02-4 N02/Y1 Spring return push solenoid,+,1,M2:RL3,1,1,RL8,RL3
+N02-A,1,N,J5,4,S2B,W028,N02-39 N02/Y1 Spring return push solenoid,+,1,M2:RL4,1,1,RL8,RL4
+N02-A,1,N,J5,5,S24F,W001,N02-41 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J5,6,S24F,W019,N02-4 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J5,7,S24F,W028,N02-39 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J5,8,S24F,W037,N02-9 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J6,1,S3A,W037,N02-9 N02/Y1 Spring return push solenoid,+,1,M2:RL5,1,1,RL8,RL5
+N02-A,1,N,J6,2,S3B,W046,N02-6 N02/Y1 Spring return push solenoid,+,1,M2:RL6,1,1,RL8,RL6
+N02-A,1,N,J6,3,S4A,W055,N02-36 N02/Y1 Spring return push solenoid,+,1,M2:RL7,1,1,RL8,RL7
+N02-A,1,N,J6,4,S4B,W064,N02-35 N02/Y1 Spring return push solenoid,+,1,M2:RL8,1,1,RL8,RL8
+N02-A,1,N,J6,5,S24G,W010,N02-40 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J6,6,S24G,W046,N02-6 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J6,7,S24G,W055,N02-36 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J6,8,S24G,W064,N02-35 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-A,1,N,J12,1,L24A,W002,N02-41 Dock code,+,1,24L+,,,,
+N02-A,1,N,J12,3,DI1,W002,N02-41 Dock code,out 1,2,M2:DI9,1,1,RL8,DI9
+N02-A,1,N,J12,6,DI2,W002,N02-41 Dock code,out 2,3,M2:DI10,1,1,RL8,DI10
+N02-A,1,N,J12,9,DI3,W002,N02-41 Dock code,out 3,4,M2:DI11,1,1,RL8,DI11
+N02-A,1,N,J12,12,DI4,W002,N02-41 Dock code,out 4,5,M2:DI12,1,1,RL8,DI12
+N02-A,1,N,J13,1,L24A,W011,N02-40 Dock code,+,1,24L+,,,,
+N02-A,1,N,J13,3,DI5,W011,N02-40 Dock code,out 1,2,M3:DI4,1,2,DIO8,DI4
+N02-A,1,N,J13,6,DI6,W011,N02-40 Dock code,out 2,3,M3:DI5,1,2,DIO8,DI5
+N02-A,1,N,J13,9,DI7,W011,N02-40 Dock code,out 3,4,M3:DI6,1,2,DIO8,DI6
+N02-A,1,N,J13,12,DI8,W011,N02-40 Dock code,out 4,5,M3:DI7,1,2,DIO8,DI7
+N02-A,1,N,J14,1,L24B,W020,N02-4 Dock code,+,1,24L+,,,,
+N02-A,1,N,J14,3,DI9,W020,N02-4 Dock code,out 1,2,M4:DI7,1,3,DIO8,DI7
+N02-A,1,N,J14,6,DI10,W020,N02-4 Dock code,out 2,3,M4:DI8,1,3,DIO8,DI8
+N02-A,1,N,J14,9,DI11,W020,N02-4 Dock code,out 3,4,M5:DI1,1,4,DIO8,DI1
+N02-A,1,N,J14,12,DI12,W020,N02-4 Dock code,out 4,5,M5:DI2,1,4,DIO8,DI2
+N02-A,1,N,J15,1,L24B,W003,N02-41 Lock prox,+,1,24L+,,,,
+N02-A,1,N,J15,2,GND,W003,N02-41 Lock prox,-,2,0V,,,,
+N02-A,1,N,J15,3,DI13,W003,N02-41 Lock prox,out,3,M2:DI13,1,1,RL8,DI13
+N02-A,1,N,J15,4,L24B,W004,N02-41 Release prox,+,1,24L+,,,,
+N02-A,1,N,J15,5,GND,W004,N02-41 Release prox,-,2,0V,,,,
+N02-A,1,N,J15,6,DI14,W004,N02-41 Release prox,out,3,M2:DI14,1,1,RL8,DI14
+N02-A,1,N,J15,7,L24B,W005,N02-41 Left seat switch,+,1,24L+,,,,
+N02-A,1,N,J15,8,GND,W005,N02-41 Left seat switch,-,2,0V,,,,
+N02-A,1,N,J15,9,DI15,W005,N02-41 Left seat switch,out,3,M2:DI15,1,1,RL8,DI15
+N02-A,1,N,J15,10,L24B,W006,N02-41 Right seat switch,+,1,24L+,,,,
+N02-A,1,N,J15,11,GND,W006,N02-41 Right seat switch,-,2,0V,,,,
+N02-A,1,N,J15,12,DI16,W006,N02-41 Right seat switch,out,3,M2:DI16,1,1,RL8,DI16
+N02-A,1,N,J16,1,L24E,W007,N02-41 Rear seat switch,+,1,24L+,,,,
+N02-A,1,N,J16,2,GND,W007,N02-41 Rear seat switch,-,2,0V,,,,
+N02-A,1,N,J16,3,DI17,W007,N02-41 Rear seat switch,out,3,M3:DI1,1,2,DIO8,DI1
+N02-A,1,N,J16,4,L24E,W008,N02-41 Beam sender,+,1,24L+,,,,
+N02-A,1,N,J16,5,GND,W008,N02-41 Beam sender,-,2,0V,,,,
+N02-A,1,N,J16,6,DI18,W008,N02-41 Beam sender,out,3,M3:DI2,1,2,DIO8,DI2
+N02-A,1,N,J16,7,L24E,W009,N02-41 Beam receiver,+,1,24L+,,,,
+N02-A,1,N,J16,8,GND,W009,N02-41 Beam receiver,-,2,0V,,,,
+N02-A,1,N,J16,9,DI19,W009,N02-41 Beam receiver,out,3,M3:DI3,1,2,DIO8,DI3
+N02-A,1,N,J16,10,L24E,W012,N02-40 Lock prox,+,1,24L+,,,,
+N02-A,1,N,J16,11,GND,W012,N02-40 Lock prox,-,2,0V,,,,
+N02-A,1,N,J16,12,DI20,W012,N02-40 Lock prox,out,3,M3:DI8,1,2,DIO8,DI8
+N02-A,1,N,J17,1,L24E,W013,N02-40 Release prox,+,1,24L+,,,,
+N02-A,1,N,J17,2,GND,W013,N02-40 Release prox,-,2,0V,,,,
+N02-A,1,N,J17,3,DI21,W013,N02-40 Release prox,out,3,M4:DI1,1,3,DIO8,DI1
+N02-A,1,N,J17,4,L24E,W014,N02-40 Left seat switch,+,1,24L+,,,,
+N02-A,1,N,J17,5,GND,W014,N02-40 Left seat switch,-,2,0V,,,,
+N02-A,1,N,J17,6,DI22,W014,N02-40 Left seat switch,out,3,M4:DI2,1,3,DIO8,DI2
+N02-A,1,N,J17,7,L24E,W015,N02-40 Right seat switch,+,1,24L+,,,,
+N02-A,1,N,J17,8,GND,W015,N02-40 Right seat switch,-,2,0V,,,,
+N02-A,1,N,J17,9,DI23,W015,N02-40 Right seat switch,out,3,M4:DI3,1,3,DIO8,DI3
+N02-A,1,N,J17,10,L24E,W016,N02-40 Rear seat switch,+,1,24L+,,,,
+N02-A,1,N,J17,11,GND,W016,N02-40 Rear seat switch,-,2,0V,,,,
+N02-A,1,N,J17,12,DI24,W016,N02-40 Rear seat switch,out,3,M4:DI4,1,3,DIO8,DI4
+N02-A,1,N,J18,1,L24F,W017,N02-40 Beam sender,+,1,24L+,,,,
+N02-A,1,N,J18,2,GND,W017,N02-40 Beam sender,-,2,0V,,,,
+N02-A,1,N,J18,3,DI25,W017,N02-40 Beam sender,out,3,M4:DI5,1,3,DIO8,DI5
+N02-A,1,N,J18,4,L24F,W018,N02-40 Beam receiver,+,1,24L+,,,,
+N02-A,1,N,J18,5,GND,W018,N02-40 Beam receiver,-,2,0V,,,,
+N02-A,1,N,J18,6,DI26,W018,N02-40 Beam receiver,out,3,M4:DI6,1,3,DIO8,DI6
+N02-A,1,N,J18,7,L24F,W021,N02-4 Lock prox,+,1,24L+,,,,
+N02-A,1,N,J18,8,GND,W021,N02-4 Lock prox,-,2,0V,,,,
+N02-A,1,N,J18,9,DI27,W021,N02-4 Lock prox,out,3,M5:DI3,1,4,DIO8,DI3
+N02-A,1,N,J18,10,L24F,W022,N02-4 Release prox,+,1,24L+,,,,
+N02-A,1,N,J18,11,GND,W022,N02-4 Release prox,-,2,0V,,,,
+N02-A,1,N,J18,12,DI28,W022,N02-4 Release prox,out,3,M5:DI4,1,4,DIO8,DI4
+N02-A,1,N,J19,1,L24F,W023,N02-4 Left seat switch,+,1,24L+,,,,
+N02-A,1,N,J19,2,GND,W023,N02-4 Left seat switch,-,2,0V,,,,
+N02-A,1,N,J19,3,DI29,W023,N02-4 Left seat switch,out,3,M5:DI5,1,4,DIO8,DI5
+N02-A,1,N,J19,4,L24F,W024,N02-4 Right seat switch,+,1,24L+,,,,
+N02-A,1,N,J19,5,GND,W024,N02-4 Right seat switch,-,2,0V,,,,
+N02-A,1,N,J19,6,DI30,W024,N02-4 Right seat switch,out,3,M5:DI6,1,4,DIO8,DI6
+N02-A,1,N,J19,7,L24F,W025,N02-4 Rear seat switch,+,1,24L+,,,,
+N02-A,1,N,J19,8,GND,W025,N02-4 Rear seat switch,-,2,0V,,,,
+N02-A,1,N,J19,9,DI31,W025,N02-4 Rear seat switch,out,3,M5:DI7,1,4,DIO8,DI7
+N02-A,1,N,J19,10,L24F,W026,N02-4 Beam sender,+,1,24L+,,,,
+N02-A,1,N,J19,11,GND,W026,N02-4 Beam sender,-,2,0V,,,,
+N02-A,1,N,J19,12,DI32,W026,N02-4 Beam sender,out,3,M5:DI8,1,4,DIO8,DI8
+N02-A,2,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-A,2,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-A,2,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-A,2,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-A,2,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-A,2,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-A,2,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-A,2,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-A,2,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-A,2,N,J12,1,L24A,W029,N02-39 Dock code,+,1,24L+,,,,
+N02-A,2,N,J12,3,DI1,W029,N02-39 Dock code,out 1,2,M6:DI2,1,5,DIO8,DI2
+N02-A,2,N,J12,6,DI2,W029,N02-39 Dock code,out 2,3,M6:DI3,1,5,DIO8,DI3
+N02-A,2,N,J12,9,DI3,W029,N02-39 Dock code,out 3,4,M6:DI4,1,5,DIO8,DI4
+N02-A,2,N,J12,12,DI4,W029,N02-39 Dock code,out 4,5,M6:DI5,1,5,DIO8,DI5
+N02-A,2,N,J13,1,L24A,W038,N02-9 Dock code,+,1,24L+,,,,
+N02-A,2,N,J13,3,DI5,W038,N02-9 Dock code,out 1,2,M7:DI5,1,6,DIO8,DI5
+N02-A,2,N,J13,6,DI6,W038,N02-9 Dock code,out 2,3,M7:DI6,1,6,DIO8,DI6
+N02-A,2,N,J13,9,DI7,W038,N02-9 Dock code,out 3,4,M7:DI7,1,6,DIO8,DI7
+N02-A,2,N,J13,12,DI8,W038,N02-9 Dock code,out 4,5,M7:DI8,1,6,DIO8,DI8
+N02-A,2,N,J14,1,L24B,W047,N02-6 Dock code,+,1,24L+,,,,
+N02-A,2,N,J14,3,DI9,W047,N02-6 Dock code,out 1,2,M8:DI8,1,7,DIO8,DI8
+N02-A,2,N,J14,6,DI10,W047,N02-6 Dock code,out 2,3,M9:DI1,1,8,DIO8,DI1
+N02-A,2,N,J14,9,DI11,W047,N02-6 Dock code,out 3,4,M9:DI2,1,8,DIO8,DI2
+N02-A,2,N,J14,12,DI12,W047,N02-6 Dock code,out 4,5,M9:DI3,1,8,DIO8,DI3
+N02-A,2,N,J15,1,L24B,W027,N02-4 Beam receiver,+,1,24L+,,,,
+N02-A,2,N,J15,2,GND,W027,N02-4 Beam receiver,-,2,0V,,,,
+N02-A,2,N,J15,3,DI13,W027,N02-4 Beam receiver,out,3,M6:DI1,1,5,DIO8,DI1
+N02-A,2,N,J15,4,L24B,W030,N02-39 Lock prox,+,1,24L+,,,,
+N02-A,2,N,J15,5,GND,W030,N02-39 Lock prox,-,2,0V,,,,
+N02-A,2,N,J15,6,DI14,W030,N02-39 Lock prox,out,3,M6:DI6,1,5,DIO8,DI6
+N02-A,2,N,J15,7,L24B,W031,N02-39 Release prox,+,1,24L+,,,,
+N02-A,2,N,J15,8,GND,W031,N02-39 Release prox,-,2,0V,,,,
+N02-A,2,N,J15,9,DI15,W031,N02-39 Release prox,out,3,M6:DI7,1,5,DIO8,DI7
+N02-A,2,N,J15,10,L24B,W032,N02-39 Left seat switch,+,1,24L+,,,,
+N02-A,2,N,J15,11,GND,W032,N02-39 Left seat switch,-,2,0V,,,,
+N02-A,2,N,J15,12,DI16,W032,N02-39 Left seat switch,out,3,M6:DI8,1,5,DIO8,DI8
+N02-A,2,N,J16,1,L24E,W033,N02-39 Right seat switch,+,1,24L+,,,,
+N02-A,2,N,J16,2,GND,W033,N02-39 Right seat switch,-,2,0V,,,,
+N02-A,2,N,J16,3,DI17,W033,N02-39 Right seat switch,out,3,M7:DI1,1,6,DIO8,DI1
+N02-A,2,N,J16,4,L24E,W034,N02-39 Rear seat switch,+,1,24L+,,,,
+N02-A,2,N,J16,5,GND,W034,N02-39 Rear seat switch,-,2,0V,,,,
+N02-A,2,N,J16,6,DI18,W034,N02-39 Rear seat switch,out,3,M7:DI2,1,6,DIO8,DI2
+N02-A,2,N,J16,7,L24E,W035,N02-39 Beam sender,+,1,24L+,,,,
+N02-A,2,N,J16,8,GND,W035,N02-39 Beam sender,-,2,0V,,,,
+N02-A,2,N,J16,9,DI19,W035,N02-39 Beam sender,out,3,M7:DI3,1,6,DIO8,DI3
+N02-A,2,N,J16,10,L24E,W036,N02-39 Beam receiver,+,1,24L+,,,,
+N02-A,2,N,J16,11,GND,W036,N02-39 Beam receiver,-,2,0V,,,,
+N02-A,2,N,J16,12,DI20,W036,N02-39 Beam receiver,out,3,M7:DI4,1,6,DIO8,DI4
+N02-A,2,N,J17,1,L24E,W039,N02-9 Lock prox,+,1,24L+,,,,
+N02-A,2,N,J17,2,GND,W039,N02-9 Lock prox,-,2,0V,,,,
+N02-A,2,N,J17,3,DI21,W039,N02-9 Lock prox,out,3,M8:DI1,1,7,DIO8,DI1
+N02-A,2,N,J17,4,L24E,W040,N02-9 Release prox,+,1,24L+,,,,
+N02-A,2,N,J17,5,GND,W040,N02-9 Release prox,-,2,0V,,,,
+N02-A,2,N,J17,6,DI22,W040,N02-9 Release prox,out,3,M8:DI2,1,7,DIO8,DI2
+N02-A,2,N,J17,7,L24E,W041,N02-9 Left seat switch,+,1,24L+,,,,
+N02-A,2,N,J17,8,GND,W041,N02-9 Left seat switch,-,2,0V,,,,
+N02-A,2,N,J17,9,DI23,W041,N02-9 Left seat switch,out,3,M8:DI3,1,7,DIO8,DI3
+N02-A,2,N,J17,10,L24E,W042,N02-9 Right seat switch,+,1,24L+,,,,
+N02-A,2,N,J17,11,GND,W042,N02-9 Right seat switch,-,2,0V,,,,
+N02-A,2,N,J17,12,DI24,W042,N02-9 Right seat switch,out,3,M8:DI4,1,7,DIO8,DI4
+N02-A,2,N,J18,1,L24F,W043,N02-9 Rear seat switch,+,1,24L+,,,,
+N02-A,2,N,J18,2,GND,W043,N02-9 Rear seat switch,-,2,0V,,,,
+N02-A,2,N,J18,3,DI25,W043,N02-9 Rear seat switch,out,3,M8:DI5,1,7,DIO8,DI5
+N02-A,2,N,J18,4,L24F,W044,N02-9 Beam sender,+,1,24L+,,,,
+N02-A,2,N,J18,5,GND,W044,N02-9 Beam sender,-,2,0V,,,,
+N02-A,2,N,J18,6,DI26,W044,N02-9 Beam sender,out,3,M8:DI6,1,7,DIO8,DI6
+N02-A,2,N,J18,7,L24F,W045,N02-9 Beam receiver,+,1,24L+,,,,
+N02-A,2,N,J18,8,GND,W045,N02-9 Beam receiver,-,2,0V,,,,
+N02-A,2,N,J18,9,DI27,W045,N02-9 Beam receiver,out,3,M8:DI7,1,7,DIO8,DI7
+N02-A,2,N,J18,10,L24F,W048,N02-6 Lock prox,+,1,24L+,,,,
+N02-A,2,N,J18,11,GND,W048,N02-6 Lock prox,-,2,0V,,,,
+N02-A,2,N,J18,12,DI28,W048,N02-6 Lock prox,out,3,M9:DI4,1,8,DIO8,DI4
+N02-A,2,N,J19,1,L24F,W049,N02-6 Release prox,+,1,24L+,,,,
+N02-A,2,N,J19,2,GND,W049,N02-6 Release prox,-,2,0V,,,,
+N02-A,2,N,J19,3,DI29,W049,N02-6 Release prox,out,3,M9:DI5,1,8,DIO8,DI5
+N02-A,2,N,J19,4,L24F,W050,N02-6 Left seat switch,+,1,24L+,,,,
+N02-A,2,N,J19,5,GND,W050,N02-6 Left seat switch,-,2,0V,,,,
+N02-A,2,N,J19,6,DI30,W050,N02-6 Left seat switch,out,3,M9:DI6,1,8,DIO8,DI6
+N02-A,2,N,J19,7,L24F,W051,N02-6 Right seat switch,+,1,24L+,,,,
+N02-A,2,N,J19,8,GND,W051,N02-6 Right seat switch,-,2,0V,,,,
+N02-A,2,N,J19,9,DI31,W051,N02-6 Right seat switch,out,3,M9:DI7,1,8,DIO8,DI7
+N02-A,2,N,J19,10,L24F,W052,N02-6 Rear seat switch,+,1,24L+,,,,
+N02-A,2,N,J19,11,GND,W052,N02-6 Rear seat switch,-,2,0V,,,,
+N02-A,2,N,J19,12,DI32,W052,N02-6 Rear seat switch,out,3,M9:DI8,1,8,DIO8,DI8
+N02-A,3,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-A,3,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-A,3,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-A,3,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-A,3,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-A,3,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-A,3,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-A,3,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-A,3,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-A,3,N,J12,1,L24A,W056,N02-36 Dock code,+,1,24L+,,,,
+N02-A,3,N,J12,3,DI1,W056,N02-36 Dock code,out 1,2,M10:DI3,1,9,DIO8,DI3
+N02-A,3,N,J12,6,DI2,W056,N02-36 Dock code,out 2,3,M10:DI4,1,9,DIO8,DI4
+N02-A,3,N,J12,9,DI3,W056,N02-36 Dock code,out 3,4,M10:DI5,1,9,DIO8,DI5
+N02-A,3,N,J12,12,DI4,W056,N02-36 Dock code,out 4,5,M10:DI6,1,9,DIO8,DI6
+N02-A,3,N,J13,1,L24A,W065,N02-35 Dock code,+,1,24L+,,,,
+N02-A,3,N,J13,3,DI5,W065,N02-35 Dock code,out 1,2,M11:DI6,1,10,DIO8,DI6
+N02-A,3,N,J13,6,DI6,W065,N02-35 Dock code,out 2,3,M11:DI7,1,10,DIO8,DI7
+N02-A,3,N,J13,9,DI7,W065,N02-35 Dock code,out 3,4,M11:DI8,1,10,DIO8,DI8
+N02-A,3,N,J13,12,DI8,W065,N02-35 Dock code,out 4,5,M12:DI1,1,11,DIO8,DI1
+N02-A,3,N,J14,1,L24B,W053,N02-6 Beam sender,+,1,24L+,,,,
+N02-A,3,N,J14,2,GND,W053,N02-6 Beam sender,-,2,0V,,,,
+N02-A,3,N,J14,3,DI9,W053,N02-6 Beam sender,out,3,M10:DI1,1,9,DIO8,DI1
+N02-A,3,N,J14,4,L24B,W054,N02-6 Beam receiver,+,1,24L+,,,,
+N02-A,3,N,J14,5,GND,W054,N02-6 Beam receiver,-,2,0V,,,,
+N02-A,3,N,J14,6,DI10,W054,N02-6 Beam receiver,out,3,M10:DI2,1,9,DIO8,DI2
+N02-A,3,N,J14,7,L24B,W057,N02-36 Lock prox,+,1,24L+,,,,
+N02-A,3,N,J14,8,GND,W057,N02-36 Lock prox,-,2,0V,,,,
+N02-A,3,N,J14,9,DI11,W057,N02-36 Lock prox,out,3,M10:DI7,1,9,DIO8,DI7
+N02-A,3,N,J14,10,L24B,W058,N02-36 Release prox,+,1,24L+,,,,
+N02-A,3,N,J14,11,GND,W058,N02-36 Release prox,-,2,0V,,,,
+N02-A,3,N,J14,12,DI12,W058,N02-36 Release prox,out,3,M10:DI8,1,9,DIO8,DI8
+N02-A,3,N,J15,1,L24B,W059,N02-36 Left seat switch,+,1,24L+,,,,
+N02-A,3,N,J15,2,GND,W059,N02-36 Left seat switch,-,2,0V,,,,
+N02-A,3,N,J15,3,DI13,W059,N02-36 Left seat switch,out,3,M11:DI1,1,10,DIO8,DI1
+N02-A,3,N,J15,4,L24B,W060,N02-36 Right seat switch,+,1,24L+,,,,
+N02-A,3,N,J15,5,GND,W060,N02-36 Right seat switch,-,2,0V,,,,
+N02-A,3,N,J15,6,DI14,W060,N02-36 Right seat switch,out,3,M11:DI2,1,10,DIO8,DI2
+N02-A,3,N,J15,7,L24B,W061,N02-36 Rear seat switch,+,1,24L+,,,,
+N02-A,3,N,J15,8,GND,W061,N02-36 Rear seat switch,-,2,0V,,,,
+N02-A,3,N,J15,9,DI15,W061,N02-36 Rear seat switch,out,3,M11:DI3,1,10,DIO8,DI3
+N02-A,3,N,J15,10,L24B,W062,N02-36 Beam sender,+,1,24L+,,,,
+N02-A,3,N,J15,11,GND,W062,N02-36 Beam sender,-,2,0V,,,,
+N02-A,3,N,J15,12,DI16,W062,N02-36 Beam sender,out,3,M11:DI4,1,10,DIO8,DI4
+N02-A,3,N,J16,1,L24E,W063,N02-36 Beam receiver,+,1,24L+,,,,
+N02-A,3,N,J16,2,GND,W063,N02-36 Beam receiver,-,2,0V,,,,
+N02-A,3,N,J16,3,DI17,W063,N02-36 Beam receiver,out,3,M11:DI5,1,10,DIO8,DI5
+N02-A,3,N,J16,4,L24E,W066,N02-35 Lock prox,+,1,24L+,,,,
+N02-A,3,N,J16,5,GND,W066,N02-35 Lock prox,-,2,0V,,,,
+N02-A,3,N,J16,6,DI18,W066,N02-35 Lock prox,out,3,M12:DI2,1,11,DIO8,DI2
+N02-A,3,N,J16,7,L24E,W067,N02-35 Release prox,+,1,24L+,,,,
+N02-A,3,N,J16,8,GND,W067,N02-35 Release prox,-,2,0V,,,,
+N02-A,3,N,J16,9,DI19,W067,N02-35 Release prox,out,3,M12:DI3,1,11,DIO8,DI3
+N02-A,3,N,J16,10,L24E,W068,N02-35 Left seat switch,+,1,24L+,,,,
+N02-A,3,N,J16,11,GND,W068,N02-35 Left seat switch,-,2,0V,,,,
+N02-A,3,N,J16,12,DI20,W068,N02-35 Left seat switch,out,3,M12:DI4,1,11,DIO8,DI4
+N02-A,3,N,J17,1,L24E,W069,N02-35 Right seat switch,+,1,24L+,,,,
+N02-A,3,N,J17,2,GND,W069,N02-35 Right seat switch,-,2,0V,,,,
+N02-A,3,N,J17,3,DI21,W069,N02-35 Right seat switch,out,3,M12:DI5,1,11,DIO8,DI5
+N02-A,3,N,J17,4,L24E,W070,N02-35 Rear seat switch,+,1,24L+,,,,
+N02-A,3,N,J17,5,GND,W070,N02-35 Rear seat switch,-,2,0V,,,,
+N02-A,3,N,J17,6,DI22,W070,N02-35 Rear seat switch,out,3,M12:DI6,1,11,DIO8,DI6
+N02-A,3,N,J17,7,L24E,W071,N02-35 Beam sender,+,1,24L+,,,,
+N02-A,3,N,J17,8,GND,W071,N02-35 Beam sender,-,2,0V,,,,
+N02-A,3,N,J17,9,DI23,W071,N02-35 Beam sender,out,3,M12:DI7,1,11,DIO8,DI7
+N02-A,3,N,J17,10,L24E,W072,N02-35 Beam receiver,+,1,24L+,,,,
+N02-A,3,N,J17,11,GND,W072,N02-35 Beam receiver,-,2,0V,,,,
+N02-A,3,N,J17,12,DI24,W072,N02-35 Beam receiver,out,3,M12:DI8,1,11,DIO8,DI8
+N02-B,1,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-B,1,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-B,1,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-B,1,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-B,1,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-B,1,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-B,1,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-B,1,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-B,1,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-B,1,N,J5,1,S1A,W001,N02-34 N02/Y1 Spring return push solenoid,+,1,M2:RL1,2,1,RL8,RL1
+N02-B,1,N,J5,2,S1B,W010,N02-33 N02/Y1 Spring return push solenoid,+,1,M2:RL2,2,1,RL8,RL2
+N02-B,1,N,J5,3,S2A,W019,N02-47 N02/Y1 Spring return push solenoid,+,1,M2:RL3,2,1,RL8,RL3
+N02-B,1,N,J5,4,S2B,W028,N02-46 N02/Y1 Spring return push solenoid,+,1,M2:RL4,2,1,RL8,RL4
+N02-B,1,N,J5,5,S24F,W001,N02-34 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J5,6,S24F,W019,N02-47 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J5,7,S24F,W028,N02-46 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J5,8,S24F,W037,N02-5 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J6,1,S3A,W037,N02-5 N02/Y1 Spring return push solenoid,+,1,M2:RL5,2,1,RL8,RL5
+N02-B,1,N,J6,2,S3B,W046,N02-48 N02/Y1 Spring return push solenoid,+,1,M2:RL6,2,1,RL8,RL6
+N02-B,1,N,J6,3,S4A,W055,N02-45 N02/Y1 Spring return push solenoid,+,1,M2:RL7,2,1,RL8,RL7
+N02-B,1,N,J6,4,S4B,W064,N02-42 N02/Y1 Spring return push solenoid,+,1,M2:RL8,2,1,RL8,RL8
+N02-B,1,N,J6,5,S24G,W010,N02-33 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J6,6,S24G,W046,N02-48 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J6,7,S24G,W055,N02-45 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J6,8,S24G,W064,N02-42 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-B,1,N,J12,1,L24A,W002,N02-34 Dock code,+,1,24L+,,,,
+N02-B,1,N,J12,3,DI1,W002,N02-34 Dock code,out 1,2,M2:DI9,2,1,RL8,DI9
+N02-B,1,N,J12,6,DI2,W002,N02-34 Dock code,out 2,3,M2:DI10,2,1,RL8,DI10
+N02-B,1,N,J12,9,DI3,W002,N02-34 Dock code,out 3,4,M2:DI11,2,1,RL8,DI11
+N02-B,1,N,J12,12,DI4,W002,N02-34 Dock code,out 4,5,M2:DI12,2,1,RL8,DI12
+N02-B,1,N,J13,1,L24A,W011,N02-33 Dock code,+,1,24L+,,,,
+N02-B,1,N,J13,3,DI5,W011,N02-33 Dock code,out 1,2,M3:DI4,2,2,DIO8,DI4
+N02-B,1,N,J13,6,DI6,W011,N02-33 Dock code,out 2,3,M3:DI5,2,2,DIO8,DI5
+N02-B,1,N,J13,9,DI7,W011,N02-33 Dock code,out 3,4,M3:DI6,2,2,DIO8,DI6
+N02-B,1,N,J13,12,DI8,W011,N02-33 Dock code,out 4,5,M3:DI7,2,2,DIO8,DI7
+N02-B,1,N,J14,1,L24B,W020,N02-47 Dock code,+,1,24L+,,,,
+N02-B,1,N,J14,3,DI9,W020,N02-47 Dock code,out 1,2,M4:DI7,2,3,DIO8,DI7
+N02-B,1,N,J14,6,DI10,W020,N02-47 Dock code,out 2,3,M4:DI8,2,3,DIO8,DI8
+N02-B,1,N,J14,9,DI11,W020,N02-47 Dock code,out 3,4,M5:DI1,2,4,DIO8,DI1
+N02-B,1,N,J14,12,DI12,W020,N02-47 Dock code,out 4,5,M5:DI2,2,4,DIO8,DI2
+N02-B,1,N,J15,1,L24B,W003,N02-34 Lock prox,+,1,24L+,,,,
+N02-B,1,N,J15,2,GND,W003,N02-34 Lock prox,-,2,0V,,,,
+N02-B,1,N,J15,3,DI13,W003,N02-34 Lock prox,out,3,M2:DI13,2,1,RL8,DI13
+N02-B,1,N,J15,4,L24B,W004,N02-34 Release prox,+,1,24L+,,,,
+N02-B,1,N,J15,5,GND,W004,N02-34 Release prox,-,2,0V,,,,
+N02-B,1,N,J15,6,DI14,W004,N02-34 Release prox,out,3,M2:DI14,2,1,RL8,DI14
+N02-B,1,N,J15,7,L24B,W005,N02-34 Left seat switch,+,1,24L+,,,,
+N02-B,1,N,J15,8,GND,W005,N02-34 Left seat switch,-,2,0V,,,,
+N02-B,1,N,J15,9,DI15,W005,N02-34 Left seat switch,out,3,M2:DI15,2,1,RL8,DI15
+N02-B,1,N,J15,10,L24B,W006,N02-34 Right seat switch,+,1,24L+,,,,
+N02-B,1,N,J15,11,GND,W006,N02-34 Right seat switch,-,2,0V,,,,
+N02-B,1,N,J15,12,DI16,W006,N02-34 Right seat switch,out,3,M2:DI16,2,1,RL8,DI16
+N02-B,1,N,J16,1,L24E,W007,N02-34 Rear seat switch,+,1,24L+,,,,
+N02-B,1,N,J16,2,GND,W007,N02-34 Rear seat switch,-,2,0V,,,,
+N02-B,1,N,J16,3,DI17,W007,N02-34 Rear seat switch,out,3,M3:DI1,2,2,DIO8,DI1
+N02-B,1,N,J16,4,L24E,W008,N02-34 Beam sender,+,1,24L+,,,,
+N02-B,1,N,J16,5,GND,W008,N02-34 Beam sender,-,2,0V,,,,
+N02-B,1,N,J16,6,DI18,W008,N02-34 Beam sender,out,3,M3:DI2,2,2,DIO8,DI2
+N02-B,1,N,J16,7,L24E,W009,N02-34 Beam receiver,+,1,24L+,,,,
+N02-B,1,N,J16,8,GND,W009,N02-34 Beam receiver,-,2,0V,,,,
+N02-B,1,N,J16,9,DI19,W009,N02-34 Beam receiver,out,3,M3:DI3,2,2,DIO8,DI3
+N02-B,1,N,J16,10,L24E,W012,N02-33 Lock prox,+,1,24L+,,,,
+N02-B,1,N,J16,11,GND,W012,N02-33 Lock prox,-,2,0V,,,,
+N02-B,1,N,J16,12,DI20,W012,N02-33 Lock prox,out,3,M3:DI8,2,2,DIO8,DI8
+N02-B,1,N,J17,1,L24E,W013,N02-33 Release prox,+,1,24L+,,,,
+N02-B,1,N,J17,2,GND,W013,N02-33 Release prox,-,2,0V,,,,
+N02-B,1,N,J17,3,DI21,W013,N02-33 Release prox,out,3,M4:DI1,2,3,DIO8,DI1
+N02-B,1,N,J17,4,L24E,W014,N02-33 Left seat switch,+,1,24L+,,,,
+N02-B,1,N,J17,5,GND,W014,N02-33 Left seat switch,-,2,0V,,,,
+N02-B,1,N,J17,6,DI22,W014,N02-33 Left seat switch,out,3,M4:DI2,2,3,DIO8,DI2
+N02-B,1,N,J17,7,L24E,W015,N02-33 Right seat switch,+,1,24L+,,,,
+N02-B,1,N,J17,8,GND,W015,N02-33 Right seat switch,-,2,0V,,,,
+N02-B,1,N,J17,9,DI23,W015,N02-33 Right seat switch,out,3,M4:DI3,2,3,DIO8,DI3
+N02-B,1,N,J17,10,L24E,W016,N02-33 Rear seat switch,+,1,24L+,,,,
+N02-B,1,N,J17,11,GND,W016,N02-33 Rear seat switch,-,2,0V,,,,
+N02-B,1,N,J17,12,DI24,W016,N02-33 Rear seat switch,out,3,M4:DI4,2,3,DIO8,DI4
+N02-B,1,N,J18,1,L24F,W017,N02-33 Beam sender,+,1,24L+,,,,
+N02-B,1,N,J18,2,GND,W017,N02-33 Beam sender,-,2,0V,,,,
+N02-B,1,N,J18,3,DI25,W017,N02-33 Beam sender,out,3,M4:DI5,2,3,DIO8,DI5
+N02-B,1,N,J18,4,L24F,W018,N02-33 Beam receiver,+,1,24L+,,,,
+N02-B,1,N,J18,5,GND,W018,N02-33 Beam receiver,-,2,0V,,,,
+N02-B,1,N,J18,6,DI26,W018,N02-33 Beam receiver,out,3,M4:DI6,2,3,DIO8,DI6
+N02-B,1,N,J18,7,L24F,W021,N02-47 Lock prox,+,1,24L+,,,,
+N02-B,1,N,J18,8,GND,W021,N02-47 Lock prox,-,2,0V,,,,
+N02-B,1,N,J18,9,DI27,W021,N02-47 Lock prox,out,3,M5:DI3,2,4,DIO8,DI3
+N02-B,1,N,J18,10,L24F,W022,N02-47 Release prox,+,1,24L+,,,,
+N02-B,1,N,J18,11,GND,W022,N02-47 Release prox,-,2,0V,,,,
+N02-B,1,N,J18,12,DI28,W022,N02-47 Release prox,out,3,M5:DI4,2,4,DIO8,DI4
+N02-B,1,N,J19,1,L24F,W023,N02-47 Left seat switch,+,1,24L+,,,,
+N02-B,1,N,J19,2,GND,W023,N02-47 Left seat switch,-,2,0V,,,,
+N02-B,1,N,J19,3,DI29,W023,N02-47 Left seat switch,out,3,M5:DI5,2,4,DIO8,DI5
+N02-B,1,N,J19,4,L24F,W024,N02-47 Right seat switch,+,1,24L+,,,,
+N02-B,1,N,J19,5,GND,W024,N02-47 Right seat switch,-,2,0V,,,,
+N02-B,1,N,J19,6,DI30,W024,N02-47 Right seat switch,out,3,M5:DI6,2,4,DIO8,DI6
+N02-B,1,N,J19,7,L24F,W025,N02-47 Rear seat switch,+,1,24L+,,,,
+N02-B,1,N,J19,8,GND,W025,N02-47 Rear seat switch,-,2,0V,,,,
+N02-B,1,N,J19,9,DI31,W025,N02-47 Rear seat switch,out,3,M5:DI7,2,4,DIO8,DI7
+N02-B,1,N,J19,10,L24F,W026,N02-47 Beam sender,+,1,24L+,,,,
+N02-B,1,N,J19,11,GND,W026,N02-47 Beam sender,-,2,0V,,,,
+N02-B,1,N,J19,12,DI32,W026,N02-47 Beam sender,out,3,M5:DI8,2,4,DIO8,DI8
+N02-B,2,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-B,2,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-B,2,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-B,2,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-B,2,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-B,2,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-B,2,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-B,2,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-B,2,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-B,2,N,J12,1,L24A,W029,N02-46 Dock code,+,1,24L+,,,,
+N02-B,2,N,J12,3,DI1,W029,N02-46 Dock code,out 1,2,M6:DI2,2,5,DIO8,DI2
+N02-B,2,N,J12,6,DI2,W029,N02-46 Dock code,out 2,3,M6:DI3,2,5,DIO8,DI3
+N02-B,2,N,J12,9,DI3,W029,N02-46 Dock code,out 3,4,M6:DI4,2,5,DIO8,DI4
+N02-B,2,N,J12,12,DI4,W029,N02-46 Dock code,out 4,5,M6:DI5,2,5,DIO8,DI5
+N02-B,2,N,J13,1,L24A,W038,N02-5 Dock code,+,1,24L+,,,,
+N02-B,2,N,J13,3,DI5,W038,N02-5 Dock code,out 1,2,M7:DI5,2,6,DIO8,DI5
+N02-B,2,N,J13,6,DI6,W038,N02-5 Dock code,out 2,3,M7:DI6,2,6,DIO8,DI6
+N02-B,2,N,J13,9,DI7,W038,N02-5 Dock code,out 3,4,M7:DI7,2,6,DIO8,DI7
+N02-B,2,N,J13,12,DI8,W038,N02-5 Dock code,out 4,5,M7:DI8,2,6,DIO8,DI8
+N02-B,2,N,J14,1,L24B,W047,N02-48 Dock code,+,1,24L+,,,,
+N02-B,2,N,J14,3,DI9,W047,N02-48 Dock code,out 1,2,M8:DI8,2,7,DIO8,DI8
+N02-B,2,N,J14,6,DI10,W047,N02-48 Dock code,out 2,3,M9:DI1,2,8,DIO8,DI1
+N02-B,2,N,J14,9,DI11,W047,N02-48 Dock code,out 3,4,M9:DI2,2,8,DIO8,DI2
+N02-B,2,N,J14,12,DI12,W047,N02-48 Dock code,out 4,5,M9:DI3,2,8,DIO8,DI3
+N02-B,2,N,J15,1,L24B,W027,N02-47 Beam receiver,+,1,24L+,,,,
+N02-B,2,N,J15,2,GND,W027,N02-47 Beam receiver,-,2,0V,,,,
+N02-B,2,N,J15,3,DI13,W027,N02-47 Beam receiver,out,3,M6:DI1,2,5,DIO8,DI1
+N02-B,2,N,J15,4,L24B,W030,N02-46 Lock prox,+,1,24L+,,,,
+N02-B,2,N,J15,5,GND,W030,N02-46 Lock prox,-,2,0V,,,,
+N02-B,2,N,J15,6,DI14,W030,N02-46 Lock prox,out,3,M6:DI6,2,5,DIO8,DI6
+N02-B,2,N,J15,7,L24B,W031,N02-46 Release prox,+,1,24L+,,,,
+N02-B,2,N,J15,8,GND,W031,N02-46 Release prox,-,2,0V,,,,
+N02-B,2,N,J15,9,DI15,W031,N02-46 Release prox,out,3,M6:DI7,2,5,DIO8,DI7
+N02-B,2,N,J15,10,L24B,W032,N02-46 Left seat switch,+,1,24L+,,,,
+N02-B,2,N,J15,11,GND,W032,N02-46 Left seat switch,-,2,0V,,,,
+N02-B,2,N,J15,12,DI16,W032,N02-46 Left seat switch,out,3,M6:DI8,2,5,DIO8,DI8
+N02-B,2,N,J16,1,L24E,W033,N02-46 Right seat switch,+,1,24L+,,,,
+N02-B,2,N,J16,2,GND,W033,N02-46 Right seat switch,-,2,0V,,,,
+N02-B,2,N,J16,3,DI17,W033,N02-46 Right seat switch,out,3,M7:DI1,2,6,DIO8,DI1
+N02-B,2,N,J16,4,L24E,W034,N02-46 Rear seat switch,+,1,24L+,,,,
+N02-B,2,N,J16,5,GND,W034,N02-46 Rear seat switch,-,2,0V,,,,
+N02-B,2,N,J16,6,DI18,W034,N02-46 Rear seat switch,out,3,M7:DI2,2,6,DIO8,DI2
+N02-B,2,N,J16,7,L24E,W035,N02-46 Beam sender,+,1,24L+,,,,
+N02-B,2,N,J16,8,GND,W035,N02-46 Beam sender,-,2,0V,,,,
+N02-B,2,N,J16,9,DI19,W035,N02-46 Beam sender,out,3,M7:DI3,2,6,DIO8,DI3
+N02-B,2,N,J16,10,L24E,W036,N02-46 Beam receiver,+,1,24L+,,,,
+N02-B,2,N,J16,11,GND,W036,N02-46 Beam receiver,-,2,0V,,,,
+N02-B,2,N,J16,12,DI20,W036,N02-46 Beam receiver,out,3,M7:DI4,2,6,DIO8,DI4
+N02-B,2,N,J17,1,L24E,W039,N02-5 Lock prox,+,1,24L+,,,,
+N02-B,2,N,J17,2,GND,W039,N02-5 Lock prox,-,2,0V,,,,
+N02-B,2,N,J17,3,DI21,W039,N02-5 Lock prox,out,3,M8:DI1,2,7,DIO8,DI1
+N02-B,2,N,J17,4,L24E,W040,N02-5 Release prox,+,1,24L+,,,,
+N02-B,2,N,J17,5,GND,W040,N02-5 Release prox,-,2,0V,,,,
+N02-B,2,N,J17,6,DI22,W040,N02-5 Release prox,out,3,M8:DI2,2,7,DIO8,DI2
+N02-B,2,N,J17,7,L24E,W041,N02-5 Left seat switch,+,1,24L+,,,,
+N02-B,2,N,J17,8,GND,W041,N02-5 Left seat switch,-,2,0V,,,,
+N02-B,2,N,J17,9,DI23,W041,N02-5 Left seat switch,out,3,M8:DI3,2,7,DIO8,DI3
+N02-B,2,N,J17,10,L24E,W042,N02-5 Right seat switch,+,1,24L+,,,,
+N02-B,2,N,J17,11,GND,W042,N02-5 Right seat switch,-,2,0V,,,,
+N02-B,2,N,J17,12,DI24,W042,N02-5 Right seat switch,out,3,M8:DI4,2,7,DIO8,DI4
+N02-B,2,N,J18,1,L24F,W043,N02-5 Rear seat switch,+,1,24L+,,,,
+N02-B,2,N,J18,2,GND,W043,N02-5 Rear seat switch,-,2,0V,,,,
+N02-B,2,N,J18,3,DI25,W043,N02-5 Rear seat switch,out,3,M8:DI5,2,7,DIO8,DI5
+N02-B,2,N,J18,4,L24F,W044,N02-5 Beam sender,+,1,24L+,,,,
+N02-B,2,N,J18,5,GND,W044,N02-5 Beam sender,-,2,0V,,,,
+N02-B,2,N,J18,6,DI26,W044,N02-5 Beam sender,out,3,M8:DI6,2,7,DIO8,DI6
+N02-B,2,N,J18,7,L24F,W045,N02-5 Beam receiver,+,1,24L+,,,,
+N02-B,2,N,J18,8,GND,W045,N02-5 Beam receiver,-,2,0V,,,,
+N02-B,2,N,J18,9,DI27,W045,N02-5 Beam receiver,out,3,M8:DI7,2,7,DIO8,DI7
+N02-B,2,N,J18,10,L24F,W048,N02-48 Lock prox,+,1,24L+,,,,
+N02-B,2,N,J18,11,GND,W048,N02-48 Lock prox,-,2,0V,,,,
+N02-B,2,N,J18,12,DI28,W048,N02-48 Lock prox,out,3,M9:DI4,2,8,DIO8,DI4
+N02-B,2,N,J19,1,L24F,W049,N02-48 Release prox,+,1,24L+,,,,
+N02-B,2,N,J19,2,GND,W049,N02-48 Release prox,-,2,0V,,,,
+N02-B,2,N,J19,3,DI29,W049,N02-48 Release prox,out,3,M9:DI5,2,8,DIO8,DI5
+N02-B,2,N,J19,4,L24F,W050,N02-48 Left seat switch,+,1,24L+,,,,
+N02-B,2,N,J19,5,GND,W050,N02-48 Left seat switch,-,2,0V,,,,
+N02-B,2,N,J19,6,DI30,W050,N02-48 Left seat switch,out,3,M9:DI6,2,8,DIO8,DI6
+N02-B,2,N,J19,7,L24F,W051,N02-48 Right seat switch,+,1,24L+,,,,
+N02-B,2,N,J19,8,GND,W051,N02-48 Right seat switch,-,2,0V,,,,
+N02-B,2,N,J19,9,DI31,W051,N02-48 Right seat switch,out,3,M9:DI7,2,8,DIO8,DI7
+N02-B,2,N,J19,10,L24F,W052,N02-48 Rear seat switch,+,1,24L+,,,,
+N02-B,2,N,J19,11,GND,W052,N02-48 Rear seat switch,-,2,0V,,,,
+N02-B,2,N,J19,12,DI32,W052,N02-48 Rear seat switch,out,3,M9:DI8,2,8,DIO8,DI8
+N02-B,3,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-B,3,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-B,3,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-B,3,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-B,3,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-B,3,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-B,3,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-B,3,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-B,3,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-B,3,N,J12,1,L24A,W056,N02-45 Dock code,+,1,24L+,,,,
+N02-B,3,N,J12,3,DI1,W056,N02-45 Dock code,out 1,2,M10:DI3,2,9,DIO8,DI3
+N02-B,3,N,J12,6,DI2,W056,N02-45 Dock code,out 2,3,M10:DI4,2,9,DIO8,DI4
+N02-B,3,N,J12,9,DI3,W056,N02-45 Dock code,out 3,4,M10:DI5,2,9,DIO8,DI5
+N02-B,3,N,J12,12,DI4,W056,N02-45 Dock code,out 4,5,M10:DI6,2,9,DIO8,DI6
+N02-B,3,N,J13,1,L24A,W065,N02-42 Dock code,+,1,24L+,,,,
+N02-B,3,N,J13,3,DI5,W065,N02-42 Dock code,out 1,2,M11:DI6,2,10,DIO8,DI6
+N02-B,3,N,J13,6,DI6,W065,N02-42 Dock code,out 2,3,M11:DI7,2,10,DIO8,DI7
+N02-B,3,N,J13,9,DI7,W065,N02-42 Dock code,out 3,4,M11:DI8,2,10,DIO8,DI8
+N02-B,3,N,J13,12,DI8,W065,N02-42 Dock code,out 4,5,M12:DI1,2,11,DIO8,DI1
+N02-B,3,N,J14,1,L24B,W053,N02-48 Beam sender,+,1,24L+,,,,
+N02-B,3,N,J14,2,GND,W053,N02-48 Beam sender,-,2,0V,,,,
+N02-B,3,N,J14,3,DI9,W053,N02-48 Beam sender,out,3,M10:DI1,2,9,DIO8,DI1
+N02-B,3,N,J14,4,L24B,W054,N02-48 Beam receiver,+,1,24L+,,,,
+N02-B,3,N,J14,5,GND,W054,N02-48 Beam receiver,-,2,0V,,,,
+N02-B,3,N,J14,6,DI10,W054,N02-48 Beam receiver,out,3,M10:DI2,2,9,DIO8,DI2
+N02-B,3,N,J14,7,L24B,W057,N02-45 Lock prox,+,1,24L+,,,,
+N02-B,3,N,J14,8,GND,W057,N02-45 Lock prox,-,2,0V,,,,
+N02-B,3,N,J14,9,DI11,W057,N02-45 Lock prox,out,3,M10:DI7,2,9,DIO8,DI7
+N02-B,3,N,J14,10,L24B,W058,N02-45 Release prox,+,1,24L+,,,,
+N02-B,3,N,J14,11,GND,W058,N02-45 Release prox,-,2,0V,,,,
+N02-B,3,N,J14,12,DI12,W058,N02-45 Release prox,out,3,M10:DI8,2,9,DIO8,DI8
+N02-B,3,N,J15,1,L24B,W059,N02-45 Left seat switch,+,1,24L+,,,,
+N02-B,3,N,J15,2,GND,W059,N02-45 Left seat switch,-,2,0V,,,,
+N02-B,3,N,J15,3,DI13,W059,N02-45 Left seat switch,out,3,M11:DI1,2,10,DIO8,DI1
+N02-B,3,N,J15,4,L24B,W060,N02-45 Right seat switch,+,1,24L+,,,,
+N02-B,3,N,J15,5,GND,W060,N02-45 Right seat switch,-,2,0V,,,,
+N02-B,3,N,J15,6,DI14,W060,N02-45 Right seat switch,out,3,M11:DI2,2,10,DIO8,DI2
+N02-B,3,N,J15,7,L24B,W061,N02-45 Rear seat switch,+,1,24L+,,,,
+N02-B,3,N,J15,8,GND,W061,N02-45 Rear seat switch,-,2,0V,,,,
+N02-B,3,N,J15,9,DI15,W061,N02-45 Rear seat switch,out,3,M11:DI3,2,10,DIO8,DI3
+N02-B,3,N,J15,10,L24B,W062,N02-45 Beam sender,+,1,24L+,,,,
+N02-B,3,N,J15,11,GND,W062,N02-45 Beam sender,-,2,0V,,,,
+N02-B,3,N,J15,12,DI16,W062,N02-45 Beam sender,out,3,M11:DI4,2,10,DIO8,DI4
+N02-B,3,N,J16,1,L24E,W063,N02-45 Beam receiver,+,1,24L+,,,,
+N02-B,3,N,J16,2,GND,W063,N02-45 Beam receiver,-,2,0V,,,,
+N02-B,3,N,J16,3,DI17,W063,N02-45 Beam receiver,out,3,M11:DI5,2,10,DIO8,DI5
+N02-B,3,N,J16,4,L24E,W066,N02-42 Lock prox,+,1,24L+,,,,
+N02-B,3,N,J16,5,GND,W066,N02-42 Lock prox,-,2,0V,,,,
+N02-B,3,N,J16,6,DI18,W066,N02-42 Lock prox,out,3,M12:DI2,2,11,DIO8,DI2
+N02-B,3,N,J16,7,L24E,W067,N02-42 Release prox,+,1,24L+,,,,
+N02-B,3,N,J16,8,GND,W067,N02-42 Release prox,-,2,0V,,,,
+N02-B,3,N,J16,9,DI19,W067,N02-42 Release prox,out,3,M12:DI3,2,11,DIO8,DI3
+N02-B,3,N,J16,10,L24E,W068,N02-42 Left seat switch,+,1,24L+,,,,
+N02-B,3,N,J16,11,GND,W068,N02-42 Left seat switch,-,2,0V,,,,
+N02-B,3,N,J16,12,DI20,W068,N02-42 Left seat switch,out,3,M12:DI4,2,11,DIO8,DI4
+N02-B,3,N,J17,1,L24E,W069,N02-42 Right seat switch,+,1,24L+,,,,
+N02-B,3,N,J17,2,GND,W069,N02-42 Right seat switch,-,2,0V,,,,
+N02-B,3,N,J17,3,DI21,W069,N02-42 Right seat switch,out,3,M12:DI5,2,11,DIO8,DI5
+N02-B,3,N,J17,4,L24E,W070,N02-42 Rear seat switch,+,1,24L+,,,,
+N02-B,3,N,J17,5,GND,W070,N02-42 Rear seat switch,-,2,0V,,,,
+N02-B,3,N,J17,6,DI22,W070,N02-42 Rear seat switch,out,3,M12:DI6,2,11,DIO8,DI6
+N02-B,3,N,J17,7,L24E,W071,N02-42 Beam sender,+,1,24L+,,,,
+N02-B,3,N,J17,8,GND,W071,N02-42 Beam sender,-,2,0V,,,,
+N02-B,3,N,J17,9,DI23,W071,N02-42 Beam sender,out,3,M12:DI7,2,11,DIO8,DI7
+N02-B,3,N,J17,10,L24E,W072,N02-42 Beam receiver,+,1,24L+,,,,
+N02-B,3,N,J17,11,GND,W072,N02-42 Beam receiver,-,2,0V,,,,
+N02-B,3,N,J17,12,DI24,W072,N02-42 Beam receiver,out,3,M12:DI8,2,11,DIO8,DI8
+N02-C,1,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-C,1,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-C,1,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-C,1,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-C,1,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-C,1,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-C,1,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-C,1,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-C,1,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-C,1,N,J5,1,S1A,W001,N02-21 N02/Y1 Spring return push solenoid,+,1,M2:RL1,3,1,RL8,RL1
+N02-C,1,N,J5,2,S1B,W010,N02-18 N02/Y1 Spring return push solenoid,+,1,M2:RL2,3,1,RL8,RL2
+N02-C,1,N,J5,3,S2A,W019,N02-17 N02/Y1 Spring return push solenoid,+,1,M2:RL3,3,1,RL8,RL3
+N02-C,1,N,J5,4,S2B,W028,N02-16 N02/Y1 Spring return push solenoid,+,1,M2:RL4,3,1,RL8,RL4
+N02-C,1,N,J5,5,S24F,W001,N02-21 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J5,6,S24F,W019,N02-17 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J5,7,S24F,W028,N02-16 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J5,8,S24F,W037,N02-30 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J6,1,S3A,W037,N02-30 N02/Y1 Spring return push solenoid,+,1,M2:RL5,3,1,RL8,RL5
+N02-C,1,N,J6,2,S3B,W046,N02-3 N02/Y1 Spring return push solenoid,+,1,M2:RL6,3,1,RL8,RL6
+N02-C,1,N,J6,3,S4A,W055,N02-15 N02/Y1 Spring return push solenoid,+,1,M2:RL7,3,1,RL8,RL7
+N02-C,1,N,J6,4,S4B,W064,N02-12 N02/Y1 Spring return push solenoid,+,1,M2:RL8,3,1,RL8,RL8
+N02-C,1,N,J6,5,S24G,W010,N02-18 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J6,6,S24G,W046,N02-3 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J6,7,S24G,W055,N02-15 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J6,8,S24G,W064,N02-12 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-C,1,N,J12,1,L24A,W002,N02-21 Dock code,+,1,24L+,,,,
+N02-C,1,N,J12,3,DI1,W002,N02-21 Dock code,out 1,2,M2:DI9,3,1,RL8,DI9
+N02-C,1,N,J12,6,DI2,W002,N02-21 Dock code,out 2,3,M2:DI10,3,1,RL8,DI10
+N02-C,1,N,J12,9,DI3,W002,N02-21 Dock code,out 3,4,M2:DI11,3,1,RL8,DI11
+N02-C,1,N,J12,12,DI4,W002,N02-21 Dock code,out 4,5,M2:DI12,3,1,RL8,DI12
+N02-C,1,N,J13,1,L24A,W011,N02-18 Dock code,+,1,24L+,,,,
+N02-C,1,N,J13,3,DI5,W011,N02-18 Dock code,out 1,2,M3:DI4,3,2,DIO8,DI4
+N02-C,1,N,J13,6,DI6,W011,N02-18 Dock code,out 2,3,M3:DI5,3,2,DIO8,DI5
+N02-C,1,N,J13,9,DI7,W011,N02-18 Dock code,out 3,4,M3:DI6,3,2,DIO8,DI6
+N02-C,1,N,J13,12,DI8,W011,N02-18 Dock code,out 4,5,M3:DI7,3,2,DIO8,DI7
+N02-C,1,N,J14,1,L24B,W020,N02-17 Dock code,+,1,24L+,,,,
+N02-C,1,N,J14,3,DI9,W020,N02-17 Dock code,out 1,2,M4:DI7,3,3,DIO8,DI7
+N02-C,1,N,J14,6,DI10,W020,N02-17 Dock code,out 2,3,M4:DI8,3,3,DIO8,DI8
+N02-C,1,N,J14,9,DI11,W020,N02-17 Dock code,out 3,4,M5:DI1,3,4,DIO8,DI1
+N02-C,1,N,J14,12,DI12,W020,N02-17 Dock code,out 4,5,M5:DI2,3,4,DIO8,DI2
+N02-C,1,N,J15,1,L24B,W003,N02-21 Lock prox,+,1,24L+,,,,
+N02-C,1,N,J15,2,GND,W003,N02-21 Lock prox,-,2,0V,,,,
+N02-C,1,N,J15,3,DI13,W003,N02-21 Lock prox,out,3,M2:DI13,3,1,RL8,DI13
+N02-C,1,N,J15,4,L24B,W004,N02-21 Release prox,+,1,24L+,,,,
+N02-C,1,N,J15,5,GND,W004,N02-21 Release prox,-,2,0V,,,,
+N02-C,1,N,J15,6,DI14,W004,N02-21 Release prox,out,3,M2:DI14,3,1,RL8,DI14
+N02-C,1,N,J15,7,L24B,W005,N02-21 Left seat switch,+,1,24L+,,,,
+N02-C,1,N,J15,8,GND,W005,N02-21 Left seat switch,-,2,0V,,,,
+N02-C,1,N,J15,9,DI15,W005,N02-21 Left seat switch,out,3,M2:DI15,3,1,RL8,DI15
+N02-C,1,N,J15,10,L24B,W006,N02-21 Right seat switch,+,1,24L+,,,,
+N02-C,1,N,J15,11,GND,W006,N02-21 Right seat switch,-,2,0V,,,,
+N02-C,1,N,J15,12,DI16,W006,N02-21 Right seat switch,out,3,M2:DI16,3,1,RL8,DI16
+N02-C,1,N,J16,1,L24E,W007,N02-21 Rear seat switch,+,1,24L+,,,,
+N02-C,1,N,J16,2,GND,W007,N02-21 Rear seat switch,-,2,0V,,,,
+N02-C,1,N,J16,3,DI17,W007,N02-21 Rear seat switch,out,3,M3:DI1,3,2,DIO8,DI1
+N02-C,1,N,J16,4,L24E,W008,N02-21 Beam sender,+,1,24L+,,,,
+N02-C,1,N,J16,5,GND,W008,N02-21 Beam sender,-,2,0V,,,,
+N02-C,1,N,J16,6,DI18,W008,N02-21 Beam sender,out,3,M3:DI2,3,2,DIO8,DI2
+N02-C,1,N,J16,7,L24E,W009,N02-21 Beam receiver,+,1,24L+,,,,
+N02-C,1,N,J16,8,GND,W009,N02-21 Beam receiver,-,2,0V,,,,
+N02-C,1,N,J16,9,DI19,W009,N02-21 Beam receiver,out,3,M3:DI3,3,2,DIO8,DI3
+N02-C,1,N,J16,10,L24E,W012,N02-18 Lock prox,+,1,24L+,,,,
+N02-C,1,N,J16,11,GND,W012,N02-18 Lock prox,-,2,0V,,,,
+N02-C,1,N,J16,12,DI20,W012,N02-18 Lock prox,out,3,M3:DI8,3,2,DIO8,DI8
+N02-C,1,N,J17,1,L24E,W013,N02-18 Release prox,+,1,24L+,,,,
+N02-C,1,N,J17,2,GND,W013,N02-18 Release prox,-,2,0V,,,,
+N02-C,1,N,J17,3,DI21,W013,N02-18 Release prox,out,3,M4:DI1,3,3,DIO8,DI1
+N02-C,1,N,J17,4,L24E,W014,N02-18 Left seat switch,+,1,24L+,,,,
+N02-C,1,N,J17,5,GND,W014,N02-18 Left seat switch,-,2,0V,,,,
+N02-C,1,N,J17,6,DI22,W014,N02-18 Left seat switch,out,3,M4:DI2,3,3,DIO8,DI2
+N02-C,1,N,J17,7,L24E,W015,N02-18 Right seat switch,+,1,24L+,,,,
+N02-C,1,N,J17,8,GND,W015,N02-18 Right seat switch,-,2,0V,,,,
+N02-C,1,N,J17,9,DI23,W015,N02-18 Right seat switch,out,3,M4:DI3,3,3,DIO8,DI3
+N02-C,1,N,J17,10,L24E,W016,N02-18 Rear seat switch,+,1,24L+,,,,
+N02-C,1,N,J17,11,GND,W016,N02-18 Rear seat switch,-,2,0V,,,,
+N02-C,1,N,J17,12,DI24,W016,N02-18 Rear seat switch,out,3,M4:DI4,3,3,DIO8,DI4
+N02-C,1,N,J18,1,L24F,W017,N02-18 Beam sender,+,1,24L+,,,,
+N02-C,1,N,J18,2,GND,W017,N02-18 Beam sender,-,2,0V,,,,
+N02-C,1,N,J18,3,DI25,W017,N02-18 Beam sender,out,3,M4:DI5,3,3,DIO8,DI5
+N02-C,1,N,J18,4,L24F,W018,N02-18 Beam receiver,+,1,24L+,,,,
+N02-C,1,N,J18,5,GND,W018,N02-18 Beam receiver,-,2,0V,,,,
+N02-C,1,N,J18,6,DI26,W018,N02-18 Beam receiver,out,3,M4:DI6,3,3,DIO8,DI6
+N02-C,1,N,J18,7,L24F,W021,N02-17 Lock prox,+,1,24L+,,,,
+N02-C,1,N,J18,8,GND,W021,N02-17 Lock prox,-,2,0V,,,,
+N02-C,1,N,J18,9,DI27,W021,N02-17 Lock prox,out,3,M5:DI3,3,4,DIO8,DI3
+N02-C,1,N,J18,10,L24F,W022,N02-17 Release prox,+,1,24L+,,,,
+N02-C,1,N,J18,11,GND,W022,N02-17 Release prox,-,2,0V,,,,
+N02-C,1,N,J18,12,DI28,W022,N02-17 Release prox,out,3,M5:DI4,3,4,DIO8,DI4
+N02-C,1,N,J19,1,L24F,W023,N02-17 Left seat switch,+,1,24L+,,,,
+N02-C,1,N,J19,2,GND,W023,N02-17 Left seat switch,-,2,0V,,,,
+N02-C,1,N,J19,3,DI29,W023,N02-17 Left seat switch,out,3,M5:DI5,3,4,DIO8,DI5
+N02-C,1,N,J19,4,L24F,W024,N02-17 Right seat switch,+,1,24L+,,,,
+N02-C,1,N,J19,5,GND,W024,N02-17 Right seat switch,-,2,0V,,,,
+N02-C,1,N,J19,6,DI30,W024,N02-17 Right seat switch,out,3,M5:DI6,3,4,DIO8,DI6
+N02-C,1,N,J19,7,L24F,W025,N02-17 Rear seat switch,+,1,24L+,,,,
+N02-C,1,N,J19,8,GND,W025,N02-17 Rear seat switch,-,2,0V,,,,
+N02-C,1,N,J19,9,DI31,W025,N02-17 Rear seat switch,out,3,M5:DI7,3,4,DIO8,DI7
+N02-C,1,N,J19,10,L24F,W026,N02-17 Beam sender,+,1,24L+,,,,
+N02-C,1,N,J19,11,GND,W026,N02-17 Beam sender,-,2,0V,,,,
+N02-C,1,N,J19,12,DI32,W026,N02-17 Beam sender,out,3,M5:DI8,3,4,DIO8,DI8
+N02-C,2,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-C,2,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-C,2,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-C,2,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-C,2,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-C,2,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-C,2,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-C,2,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-C,2,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-C,2,N,J12,1,L24A,W029,N02-16 Dock code,+,1,24L+,,,,
+N02-C,2,N,J12,3,DI1,W029,N02-16 Dock code,out 1,2,M6:DI2,3,5,DIO8,DI2
+N02-C,2,N,J12,6,DI2,W029,N02-16 Dock code,out 2,3,M6:DI3,3,5,DIO8,DI3
+N02-C,2,N,J12,9,DI3,W029,N02-16 Dock code,out 3,4,M6:DI4,3,5,DIO8,DI4
+N02-C,2,N,J12,12,DI4,W029,N02-16 Dock code,out 4,5,M6:DI5,3,5,DIO8,DI5
+N02-C,2,N,J13,1,L24A,W038,N02-30 Dock code,+,1,24L+,,,,
+N02-C,2,N,J13,3,DI5,W038,N02-30 Dock code,out 1,2,M7:DI5,3,6,DIO8,DI5
+N02-C,2,N,J13,6,DI6,W038,N02-30 Dock code,out 2,3,M7:DI6,3,6,DIO8,DI6
+N02-C,2,N,J13,9,DI7,W038,N02-30 Dock code,out 3,4,M7:DI7,3,6,DIO8,DI7
+N02-C,2,N,J13,12,DI8,W038,N02-30 Dock code,out 4,5,M7:DI8,3,6,DIO8,DI8
+N02-C,2,N,J14,1,L24B,W047,N02-3 Dock code,+,1,24L+,,,,
+N02-C,2,N,J14,3,DI9,W047,N02-3 Dock code,out 1,2,M8:DI8,3,7,DIO8,DI8
+N02-C,2,N,J14,6,DI10,W047,N02-3 Dock code,out 2,3,M9:DI1,3,8,DIO8,DI1
+N02-C,2,N,J14,9,DI11,W047,N02-3 Dock code,out 3,4,M9:DI2,3,8,DIO8,DI2
+N02-C,2,N,J14,12,DI12,W047,N02-3 Dock code,out 4,5,M9:DI3,3,8,DIO8,DI3
+N02-C,2,N,J15,1,L24B,W027,N02-17 Beam receiver,+,1,24L+,,,,
+N02-C,2,N,J15,2,GND,W027,N02-17 Beam receiver,-,2,0V,,,,
+N02-C,2,N,J15,3,DI13,W027,N02-17 Beam receiver,out,3,M6:DI1,3,5,DIO8,DI1
+N02-C,2,N,J15,4,L24B,W030,N02-16 Lock prox,+,1,24L+,,,,
+N02-C,2,N,J15,5,GND,W030,N02-16 Lock prox,-,2,0V,,,,
+N02-C,2,N,J15,6,DI14,W030,N02-16 Lock prox,out,3,M6:DI6,3,5,DIO8,DI6
+N02-C,2,N,J15,7,L24B,W031,N02-16 Release prox,+,1,24L+,,,,
+N02-C,2,N,J15,8,GND,W031,N02-16 Release prox,-,2,0V,,,,
+N02-C,2,N,J15,9,DI15,W031,N02-16 Release prox,out,3,M6:DI7,3,5,DIO8,DI7
+N02-C,2,N,J15,10,L24B,W032,N02-16 Left seat switch,+,1,24L+,,,,
+N02-C,2,N,J15,11,GND,W032,N02-16 Left seat switch,-,2,0V,,,,
+N02-C,2,N,J15,12,DI16,W032,N02-16 Left seat switch,out,3,M6:DI8,3,5,DIO8,DI8
+N02-C,2,N,J16,1,L24E,W033,N02-16 Right seat switch,+,1,24L+,,,,
+N02-C,2,N,J16,2,GND,W033,N02-16 Right seat switch,-,2,0V,,,,
+N02-C,2,N,J16,3,DI17,W033,N02-16 Right seat switch,out,3,M7:DI1,3,6,DIO8,DI1
+N02-C,2,N,J16,4,L24E,W034,N02-16 Rear seat switch,+,1,24L+,,,,
+N02-C,2,N,J16,5,GND,W034,N02-16 Rear seat switch,-,2,0V,,,,
+N02-C,2,N,J16,6,DI18,W034,N02-16 Rear seat switch,out,3,M7:DI2,3,6,DIO8,DI2
+N02-C,2,N,J16,7,L24E,W035,N02-16 Beam sender,+,1,24L+,,,,
+N02-C,2,N,J16,8,GND,W035,N02-16 Beam sender,-,2,0V,,,,
+N02-C,2,N,J16,9,DI19,W035,N02-16 Beam sender,out,3,M7:DI3,3,6,DIO8,DI3
+N02-C,2,N,J16,10,L24E,W036,N02-16 Beam receiver,+,1,24L+,,,,
+N02-C,2,N,J16,11,GND,W036,N02-16 Beam receiver,-,2,0V,,,,
+N02-C,2,N,J16,12,DI20,W036,N02-16 Beam receiver,out,3,M7:DI4,3,6,DIO8,DI4
+N02-C,2,N,J17,1,L24E,W039,N02-30 Lock prox,+,1,24L+,,,,
+N02-C,2,N,J17,2,GND,W039,N02-30 Lock prox,-,2,0V,,,,
+N02-C,2,N,J17,3,DI21,W039,N02-30 Lock prox,out,3,M8:DI1,3,7,DIO8,DI1
+N02-C,2,N,J17,4,L24E,W040,N02-30 Release prox,+,1,24L+,,,,
+N02-C,2,N,J17,5,GND,W040,N02-30 Release prox,-,2,0V,,,,
+N02-C,2,N,J17,6,DI22,W040,N02-30 Release prox,out,3,M8:DI2,3,7,DIO8,DI2
+N02-C,2,N,J17,7,L24E,W041,N02-30 Left seat switch,+,1,24L+,,,,
+N02-C,2,N,J17,8,GND,W041,N02-30 Left seat switch,-,2,0V,,,,
+N02-C,2,N,J17,9,DI23,W041,N02-30 Left seat switch,out,3,M8:DI3,3,7,DIO8,DI3
+N02-C,2,N,J17,10,L24E,W042,N02-30 Right seat switch,+,1,24L+,,,,
+N02-C,2,N,J17,11,GND,W042,N02-30 Right seat switch,-,2,0V,,,,
+N02-C,2,N,J17,12,DI24,W042,N02-30 Right seat switch,out,3,M8:DI4,3,7,DIO8,DI4
+N02-C,2,N,J18,1,L24F,W043,N02-30 Rear seat switch,+,1,24L+,,,,
+N02-C,2,N,J18,2,GND,W043,N02-30 Rear seat switch,-,2,0V,,,,
+N02-C,2,N,J18,3,DI25,W043,N02-30 Rear seat switch,out,3,M8:DI5,3,7,DIO8,DI5
+N02-C,2,N,J18,4,L24F,W044,N02-30 Beam sender,+,1,24L+,,,,
+N02-C,2,N,J18,5,GND,W044,N02-30 Beam sender,-,2,0V,,,,
+N02-C,2,N,J18,6,DI26,W044,N02-30 Beam sender,out,3,M8:DI6,3,7,DIO8,DI6
+N02-C,2,N,J18,7,L24F,W045,N02-30 Beam receiver,+,1,24L+,,,,
+N02-C,2,N,J18,8,GND,W045,N02-30 Beam receiver,-,2,0V,,,,
+N02-C,2,N,J18,9,DI27,W045,N02-30 Beam receiver,out,3,M8:DI7,3,7,DIO8,DI7
+N02-C,2,N,J18,10,L24F,W048,N02-3 Lock prox,+,1,24L+,,,,
+N02-C,2,N,J18,11,GND,W048,N02-3 Lock prox,-,2,0V,,,,
+N02-C,2,N,J18,12,DI28,W048,N02-3 Lock prox,out,3,M9:DI4,3,8,DIO8,DI4
+N02-C,2,N,J19,1,L24F,W049,N02-3 Release prox,+,1,24L+,,,,
+N02-C,2,N,J19,2,GND,W049,N02-3 Release prox,-,2,0V,,,,
+N02-C,2,N,J19,3,DI29,W049,N02-3 Release prox,out,3,M9:DI5,3,8,DIO8,DI5
+N02-C,2,N,J19,4,L24F,W050,N02-3 Left seat switch,+,1,24L+,,,,
+N02-C,2,N,J19,5,GND,W050,N02-3 Left seat switch,-,2,0V,,,,
+N02-C,2,N,J19,6,DI30,W050,N02-3 Left seat switch,out,3,M9:DI6,3,8,DIO8,DI6
+N02-C,2,N,J19,7,L24F,W051,N02-3 Right seat switch,+,1,24L+,,,,
+N02-C,2,N,J19,8,GND,W051,N02-3 Right seat switch,-,2,0V,,,,
+N02-C,2,N,J19,9,DI31,W051,N02-3 Right seat switch,out,3,M9:DI7,3,8,DIO8,DI7
+N02-C,2,N,J19,10,L24F,W052,N02-3 Rear seat switch,+,1,24L+,,,,
+N02-C,2,N,J19,11,GND,W052,N02-3 Rear seat switch,-,2,0V,,,,
+N02-C,2,N,J19,12,DI32,W052,N02-3 Rear seat switch,out,3,M9:DI8,3,8,DIO8,DI8
+N02-C,3,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-C,3,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-C,3,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-C,3,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-C,3,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-C,3,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-C,3,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-C,3,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-C,3,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-C,3,N,J12,1,L24A,W056,N02-15 Dock code,+,1,24L+,,,,
+N02-C,3,N,J12,3,DI1,W056,N02-15 Dock code,out 1,2,M10:DI3,3,9,DIO8,DI3
+N02-C,3,N,J12,6,DI2,W056,N02-15 Dock code,out 2,3,M10:DI4,3,9,DIO8,DI4
+N02-C,3,N,J12,9,DI3,W056,N02-15 Dock code,out 3,4,M10:DI5,3,9,DIO8,DI5
+N02-C,3,N,J12,12,DI4,W056,N02-15 Dock code,out 4,5,M10:DI6,3,9,DIO8,DI6
+N02-C,3,N,J13,1,L24A,W065,N02-12 Dock code,+,1,24L+,,,,
+N02-C,3,N,J13,3,DI5,W065,N02-12 Dock code,out 1,2,M11:DI6,3,10,DIO8,DI6
+N02-C,3,N,J13,6,DI6,W065,N02-12 Dock code,out 2,3,M11:DI7,3,10,DIO8,DI7
+N02-C,3,N,J13,9,DI7,W065,N02-12 Dock code,out 3,4,M11:DI8,3,10,DIO8,DI8
+N02-C,3,N,J13,12,DI8,W065,N02-12 Dock code,out 4,5,M12:DI1,3,11,DIO8,DI1
+N02-C,3,N,J14,1,L24B,W053,N02-3 Beam sender,+,1,24L+,,,,
+N02-C,3,N,J14,2,GND,W053,N02-3 Beam sender,-,2,0V,,,,
+N02-C,3,N,J14,3,DI9,W053,N02-3 Beam sender,out,3,M10:DI1,3,9,DIO8,DI1
+N02-C,3,N,J14,4,L24B,W054,N02-3 Beam receiver,+,1,24L+,,,,
+N02-C,3,N,J14,5,GND,W054,N02-3 Beam receiver,-,2,0V,,,,
+N02-C,3,N,J14,6,DI10,W054,N02-3 Beam receiver,out,3,M10:DI2,3,9,DIO8,DI2
+N02-C,3,N,J14,7,L24B,W057,N02-15 Lock prox,+,1,24L+,,,,
+N02-C,3,N,J14,8,GND,W057,N02-15 Lock prox,-,2,0V,,,,
+N02-C,3,N,J14,9,DI11,W057,N02-15 Lock prox,out,3,M10:DI7,3,9,DIO8,DI7
+N02-C,3,N,J14,10,L24B,W058,N02-15 Release prox,+,1,24L+,,,,
+N02-C,3,N,J14,11,GND,W058,N02-15 Release prox,-,2,0V,,,,
+N02-C,3,N,J14,12,DI12,W058,N02-15 Release prox,out,3,M10:DI8,3,9,DIO8,DI8
+N02-C,3,N,J15,1,L24B,W059,N02-15 Left seat switch,+,1,24L+,,,,
+N02-C,3,N,J15,2,GND,W059,N02-15 Left seat switch,-,2,0V,,,,
+N02-C,3,N,J15,3,DI13,W059,N02-15 Left seat switch,out,3,M11:DI1,3,10,DIO8,DI1
+N02-C,3,N,J15,4,L24B,W060,N02-15 Right seat switch,+,1,24L+,,,,
+N02-C,3,N,J15,5,GND,W060,N02-15 Right seat switch,-,2,0V,,,,
+N02-C,3,N,J15,6,DI14,W060,N02-15 Right seat switch,out,3,M11:DI2,3,10,DIO8,DI2
+N02-C,3,N,J15,7,L24B,W061,N02-15 Rear seat switch,+,1,24L+,,,,
+N02-C,3,N,J15,8,GND,W061,N02-15 Rear seat switch,-,2,0V,,,,
+N02-C,3,N,J15,9,DI15,W061,N02-15 Rear seat switch,out,3,M11:DI3,3,10,DIO8,DI3
+N02-C,3,N,J15,10,L24B,W062,N02-15 Beam sender,+,1,24L+,,,,
+N02-C,3,N,J15,11,GND,W062,N02-15 Beam sender,-,2,0V,,,,
+N02-C,3,N,J15,12,DI16,W062,N02-15 Beam sender,out,3,M11:DI4,3,10,DIO8,DI4
+N02-C,3,N,J16,1,L24E,W063,N02-15 Beam receiver,+,1,24L+,,,,
+N02-C,3,N,J16,2,GND,W063,N02-15 Beam receiver,-,2,0V,,,,
+N02-C,3,N,J16,3,DI17,W063,N02-15 Beam receiver,out,3,M11:DI5,3,10,DIO8,DI5
+N02-C,3,N,J16,4,L24E,W066,N02-12 Lock prox,+,1,24L+,,,,
+N02-C,3,N,J16,5,GND,W066,N02-12 Lock prox,-,2,0V,,,,
+N02-C,3,N,J16,6,DI18,W066,N02-12 Lock prox,out,3,M12:DI2,3,11,DIO8,DI2
+N02-C,3,N,J16,7,L24E,W067,N02-12 Release prox,+,1,24L+,,,,
+N02-C,3,N,J16,8,GND,W067,N02-12 Release prox,-,2,0V,,,,
+N02-C,3,N,J16,9,DI19,W067,N02-12 Release prox,out,3,M12:DI3,3,11,DIO8,DI3
+N02-C,3,N,J16,10,L24E,W068,N02-12 Left seat switch,+,1,24L+,,,,
+N02-C,3,N,J16,11,GND,W068,N02-12 Left seat switch,-,2,0V,,,,
+N02-C,3,N,J16,12,DI20,W068,N02-12 Left seat switch,out,3,M12:DI4,3,11,DIO8,DI4
+N02-C,3,N,J17,1,L24E,W069,N02-12 Right seat switch,+,1,24L+,,,,
+N02-C,3,N,J17,2,GND,W069,N02-12 Right seat switch,-,2,0V,,,,
+N02-C,3,N,J17,3,DI21,W069,N02-12 Right seat switch,out,3,M12:DI5,3,11,DIO8,DI5
+N02-C,3,N,J17,4,L24E,W070,N02-12 Rear seat switch,+,1,24L+,,,,
+N02-C,3,N,J17,5,GND,W070,N02-12 Rear seat switch,-,2,0V,,,,
+N02-C,3,N,J17,6,DI22,W070,N02-12 Rear seat switch,out,3,M12:DI6,3,11,DIO8,DI6
+N02-C,3,N,J17,7,L24E,W071,N02-12 Beam sender,+,1,24L+,,,,
+N02-C,3,N,J17,8,GND,W071,N02-12 Beam sender,-,2,0V,,,,
+N02-C,3,N,J17,9,DI23,W071,N02-12 Beam sender,out,3,M12:DI7,3,11,DIO8,DI7
+N02-C,3,N,J17,10,L24E,W072,N02-12 Beam receiver,+,1,24L+,,,,
+N02-C,3,N,J17,11,GND,W072,N02-12 Beam receiver,-,2,0V,,,,
+N02-C,3,N,J17,12,DI24,W072,N02-12 Beam receiver,out,3,M12:DI8,3,11,DIO8,DI8
+N02-D,1,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-D,1,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-D,1,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-D,1,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-D,1,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-D,1,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-D,1,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-D,1,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-D,1,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-D,1,N,J5,1,S1A,W001,N02-11 N02/Y1 Spring return push solenoid,+,1,M2:RL1,4,1,RL8,RL1
+N02-D,1,N,J5,2,S1B,W010,N02-10 N02/Y1 Spring return push solenoid,+,1,M2:RL2,4,1,RL8,RL2
+N02-D,1,N,J5,3,S2A,W019,N02-27 N02/Y1 Spring return push solenoid,+,1,M2:RL3,4,1,RL8,RL3
+N02-D,1,N,J5,4,S2B,W028,N02-24 N02/Y1 Spring return push solenoid,+,1,M2:RL4,4,1,RL8,RL4
+N02-D,1,N,J5,5,S24F,W001,N02-11 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J5,6,S24F,W019,N02-27 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J5,7,S24F,W028,N02-24 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J5,8,S24F,W037,N02-29 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J6,1,S3A,W037,N02-29 N02/Y1 Spring return push solenoid,+,1,M2:RL5,4,1,RL8,RL5
+N02-D,1,N,J6,2,S3B,W046,N02-28 N02/Y1 Spring return push solenoid,+,1,M2:RL6,4,1,RL8,RL6
+N02-D,1,N,J6,3,S4A,W055,N02-23 N02/Y1 Spring return push solenoid,+,1,M2:RL7,4,1,RL8,RL7
+N02-D,1,N,J6,4,S4B,W064,N02-22 N02/Y1 Spring return push solenoid,+,1,M2:RL8,4,1,RL8,RL8
+N02-D,1,N,J6,5,S24G,W010,N02-10 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J6,6,S24G,W046,N02-28 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J6,7,S24G,W055,N02-23 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J6,8,S24G,W064,N02-22 N02/Y1 Spring return push solenoid,-,2,0V,,,,
+N02-D,1,N,J12,1,L24A,W002,N02-11 Dock code,+,1,24L+,,,,
+N02-D,1,N,J12,3,DI1,W002,N02-11 Dock code,out 1,2,M2:DI9,4,1,RL8,DI9
+N02-D,1,N,J12,6,DI2,W002,N02-11 Dock code,out 2,3,M2:DI10,4,1,RL8,DI10
+N02-D,1,N,J12,9,DI3,W002,N02-11 Dock code,out 3,4,M2:DI11,4,1,RL8,DI11
+N02-D,1,N,J12,12,DI4,W002,N02-11 Dock code,out 4,5,M2:DI12,4,1,RL8,DI12
+N02-D,1,N,J13,1,L24A,W011,N02-10 Dock code,+,1,24L+,,,,
+N02-D,1,N,J13,3,DI5,W011,N02-10 Dock code,out 1,2,M3:DI4,4,2,DIO8,DI4
+N02-D,1,N,J13,6,DI6,W011,N02-10 Dock code,out 2,3,M3:DI5,4,2,DIO8,DI5
+N02-D,1,N,J13,9,DI7,W011,N02-10 Dock code,out 3,4,M3:DI6,4,2,DIO8,DI6
+N02-D,1,N,J13,12,DI8,W011,N02-10 Dock code,out 4,5,M3:DI7,4,2,DIO8,DI7
+N02-D,1,N,J14,1,L24B,W020,N02-27 Dock code,+,1,24L+,,,,
+N02-D,1,N,J14,3,DI9,W020,N02-27 Dock code,out 1,2,M4:DI7,4,3,DIO8,DI7
+N02-D,1,N,J14,6,DI10,W020,N02-27 Dock code,out 2,3,M4:DI8,4,3,DIO8,DI8
+N02-D,1,N,J14,9,DI11,W020,N02-27 Dock code,out 3,4,M5:DI1,4,4,DIO8,DI1
+N02-D,1,N,J14,12,DI12,W020,N02-27 Dock code,out 4,5,M5:DI2,4,4,DIO8,DI2
+N02-D,1,N,J15,1,L24B,W003,N02-11 Lock prox,+,1,24L+,,,,
+N02-D,1,N,J15,2,GND,W003,N02-11 Lock prox,-,2,0V,,,,
+N02-D,1,N,J15,3,DI13,W003,N02-11 Lock prox,out,3,M2:DI13,4,1,RL8,DI13
+N02-D,1,N,J15,4,L24B,W004,N02-11 Release prox,+,1,24L+,,,,
+N02-D,1,N,J15,5,GND,W004,N02-11 Release prox,-,2,0V,,,,
+N02-D,1,N,J15,6,DI14,W004,N02-11 Release prox,out,3,M2:DI14,4,1,RL8,DI14
+N02-D,1,N,J15,7,L24B,W005,N02-11 Left seat switch,+,1,24L+,,,,
+N02-D,1,N,J15,8,GND,W005,N02-11 Left seat switch,-,2,0V,,,,
+N02-D,1,N,J15,9,DI15,W005,N02-11 Left seat switch,out,3,M2:DI15,4,1,RL8,DI15
+N02-D,1,N,J15,10,L24B,W006,N02-11 Right seat switch,+,1,24L+,,,,
+N02-D,1,N,J15,11,GND,W006,N02-11 Right seat switch,-,2,0V,,,,
+N02-D,1,N,J15,12,DI16,W006,N02-11 Right seat switch,out,3,M2:DI16,4,1,RL8,DI16
+N02-D,1,N,J16,1,L24E,W007,N02-11 Rear seat switch,+,1,24L+,,,,
+N02-D,1,N,J16,2,GND,W007,N02-11 Rear seat switch,-,2,0V,,,,
+N02-D,1,N,J16,3,DI17,W007,N02-11 Rear seat switch,out,3,M3:DI1,4,2,DIO8,DI1
+N02-D,1,N,J16,4,L24E,W008,N02-11 Beam sender,+,1,24L+,,,,
+N02-D,1,N,J16,5,GND,W008,N02-11 Beam sender,-,2,0V,,,,
+N02-D,1,N,J16,6,DI18,W008,N02-11 Beam sender,out,3,M3:DI2,4,2,DIO8,DI2
+N02-D,1,N,J16,7,L24E,W009,N02-11 Beam receiver,+,1,24L+,,,,
+N02-D,1,N,J16,8,GND,W009,N02-11 Beam receiver,-,2,0V,,,,
+N02-D,1,N,J16,9,DI19,W009,N02-11 Beam receiver,out,3,M3:DI3,4,2,DIO8,DI3
+N02-D,1,N,J16,10,L24E,W012,N02-10 Lock prox,+,1,24L+,,,,
+N02-D,1,N,J16,11,GND,W012,N02-10 Lock prox,-,2,0V,,,,
+N02-D,1,N,J16,12,DI20,W012,N02-10 Lock prox,out,3,M3:DI8,4,2,DIO8,DI8
+N02-D,1,N,J17,1,L24E,W013,N02-10 Release prox,+,1,24L+,,,,
+N02-D,1,N,J17,2,GND,W013,N02-10 Release prox,-,2,0V,,,,
+N02-D,1,N,J17,3,DI21,W013,N02-10 Release prox,out,3,M4:DI1,4,3,DIO8,DI1
+N02-D,1,N,J17,4,L24E,W014,N02-10 Left seat switch,+,1,24L+,,,,
+N02-D,1,N,J17,5,GND,W014,N02-10 Left seat switch,-,2,0V,,,,
+N02-D,1,N,J17,6,DI22,W014,N02-10 Left seat switch,out,3,M4:DI2,4,3,DIO8,DI2
+N02-D,1,N,J17,7,L24E,W015,N02-10 Right seat switch,+,1,24L+,,,,
+N02-D,1,N,J17,8,GND,W015,N02-10 Right seat switch,-,2,0V,,,,
+N02-D,1,N,J17,9,DI23,W015,N02-10 Right seat switch,out,3,M4:DI3,4,3,DIO8,DI3
+N02-D,1,N,J17,10,L24E,W016,N02-10 Rear seat switch,+,1,24L+,,,,
+N02-D,1,N,J17,11,GND,W016,N02-10 Rear seat switch,-,2,0V,,,,
+N02-D,1,N,J17,12,DI24,W016,N02-10 Rear seat switch,out,3,M4:DI4,4,3,DIO8,DI4
+N02-D,1,N,J18,1,L24F,W017,N02-10 Beam sender,+,1,24L+,,,,
+N02-D,1,N,J18,2,GND,W017,N02-10 Beam sender,-,2,0V,,,,
+N02-D,1,N,J18,3,DI25,W017,N02-10 Beam sender,out,3,M4:DI5,4,3,DIO8,DI5
+N02-D,1,N,J18,4,L24F,W018,N02-10 Beam receiver,+,1,24L+,,,,
+N02-D,1,N,J18,5,GND,W018,N02-10 Beam receiver,-,2,0V,,,,
+N02-D,1,N,J18,6,DI26,W018,N02-10 Beam receiver,out,3,M4:DI6,4,3,DIO8,DI6
+N02-D,1,N,J18,7,L24F,W021,N02-27 Lock prox,+,1,24L+,,,,
+N02-D,1,N,J18,8,GND,W021,N02-27 Lock prox,-,2,0V,,,,
+N02-D,1,N,J18,9,DI27,W021,N02-27 Lock prox,out,3,M5:DI3,4,4,DIO8,DI3
+N02-D,1,N,J18,10,L24F,W022,N02-27 Release prox,+,1,24L+,,,,
+N02-D,1,N,J18,11,GND,W022,N02-27 Release prox,-,2,0V,,,,
+N02-D,1,N,J18,12,DI28,W022,N02-27 Release prox,out,3,M5:DI4,4,4,DIO8,DI4
+N02-D,1,N,J19,1,L24F,W023,N02-27 Left seat switch,+,1,24L+,,,,
+N02-D,1,N,J19,2,GND,W023,N02-27 Left seat switch,-,2,0V,,,,
+N02-D,1,N,J19,3,DI29,W023,N02-27 Left seat switch,out,3,M5:DI5,4,4,DIO8,DI5
+N02-D,1,N,J19,4,L24F,W024,N02-27 Right seat switch,+,1,24L+,,,,
+N02-D,1,N,J19,5,GND,W024,N02-27 Right seat switch,-,2,0V,,,,
+N02-D,1,N,J19,6,DI30,W024,N02-27 Right seat switch,out,3,M5:DI6,4,4,DIO8,DI6
+N02-D,1,N,J19,7,L24F,W025,N02-27 Rear seat switch,+,1,24L+,,,,
+N02-D,1,N,J19,8,GND,W025,N02-27 Rear seat switch,-,2,0V,,,,
+N02-D,1,N,J19,9,DI31,W025,N02-27 Rear seat switch,out,3,M5:DI7,4,4,DIO8,DI7
+N02-D,1,N,J19,10,L24F,W026,N02-27 Beam sender,+,1,24L+,,,,
+N02-D,1,N,J19,11,GND,W026,N02-27 Beam sender,-,2,0V,,,,
+N02-D,1,N,J19,12,DI32,W026,N02-27 Beam sender,out,3,M5:DI8,4,4,DIO8,DI8
+N02-D,2,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-D,2,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-D,2,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-D,2,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-D,2,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-D,2,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-D,2,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-D,2,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-D,2,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-D,2,N,J12,1,L24A,W029,N02-24 Dock code,+,1,24L+,,,,
+N02-D,2,N,J12,3,DI1,W029,N02-24 Dock code,out 1,2,M6:DI2,4,5,DIO8,DI2
+N02-D,2,N,J12,6,DI2,W029,N02-24 Dock code,out 2,3,M6:DI3,4,5,DIO8,DI3
+N02-D,2,N,J12,9,DI3,W029,N02-24 Dock code,out 3,4,M6:DI4,4,5,DIO8,DI4
+N02-D,2,N,J12,12,DI4,W029,N02-24 Dock code,out 4,5,M6:DI5,4,5,DIO8,DI5
+N02-D,2,N,J13,1,L24A,W038,N02-29 Dock code,+,1,24L+,,,,
+N02-D,2,N,J13,3,DI5,W038,N02-29 Dock code,out 1,2,M7:DI5,4,6,DIO8,DI5
+N02-D,2,N,J13,6,DI6,W038,N02-29 Dock code,out 2,3,M7:DI6,4,6,DIO8,DI6
+N02-D,2,N,J13,9,DI7,W038,N02-29 Dock code,out 3,4,M7:DI7,4,6,DIO8,DI7
+N02-D,2,N,J13,12,DI8,W038,N02-29 Dock code,out 4,5,M7:DI8,4,6,DIO8,DI8
+N02-D,2,N,J14,1,L24B,W047,N02-28 Dock code,+,1,24L+,,,,
+N02-D,2,N,J14,3,DI9,W047,N02-28 Dock code,out 1,2,M8:DI8,4,7,DIO8,DI8
+N02-D,2,N,J14,6,DI10,W047,N02-28 Dock code,out 2,3,M9:DI1,4,8,DIO8,DI1
+N02-D,2,N,J14,9,DI11,W047,N02-28 Dock code,out 3,4,M9:DI2,4,8,DIO8,DI2
+N02-D,2,N,J14,12,DI12,W047,N02-28 Dock code,out 4,5,M9:DI3,4,8,DIO8,DI3
+N02-D,2,N,J15,1,L24B,W027,N02-27 Beam receiver,+,1,24L+,,,,
+N02-D,2,N,J15,2,GND,W027,N02-27 Beam receiver,-,2,0V,,,,
+N02-D,2,N,J15,3,DI13,W027,N02-27 Beam receiver,out,3,M6:DI1,4,5,DIO8,DI1
+N02-D,2,N,J15,4,L24B,W030,N02-24 Lock prox,+,1,24L+,,,,
+N02-D,2,N,J15,5,GND,W030,N02-24 Lock prox,-,2,0V,,,,
+N02-D,2,N,J15,6,DI14,W030,N02-24 Lock prox,out,3,M6:DI6,4,5,DIO8,DI6
+N02-D,2,N,J15,7,L24B,W031,N02-24 Release prox,+,1,24L+,,,,
+N02-D,2,N,J15,8,GND,W031,N02-24 Release prox,-,2,0V,,,,
+N02-D,2,N,J15,9,DI15,W031,N02-24 Release prox,out,3,M6:DI7,4,5,DIO8,DI7
+N02-D,2,N,J15,10,L24B,W032,N02-24 Left seat switch,+,1,24L+,,,,
+N02-D,2,N,J15,11,GND,W032,N02-24 Left seat switch,-,2,0V,,,,
+N02-D,2,N,J15,12,DI16,W032,N02-24 Left seat switch,out,3,M6:DI8,4,5,DIO8,DI8
+N02-D,2,N,J16,1,L24E,W033,N02-24 Right seat switch,+,1,24L+,,,,
+N02-D,2,N,J16,2,GND,W033,N02-24 Right seat switch,-,2,0V,,,,
+N02-D,2,N,J16,3,DI17,W033,N02-24 Right seat switch,out,3,M7:DI1,4,6,DIO8,DI1
+N02-D,2,N,J16,4,L24E,W034,N02-24 Rear seat switch,+,1,24L+,,,,
+N02-D,2,N,J16,5,GND,W034,N02-24 Rear seat switch,-,2,0V,,,,
+N02-D,2,N,J16,6,DI18,W034,N02-24 Rear seat switch,out,3,M7:DI2,4,6,DIO8,DI2
+N02-D,2,N,J16,7,L24E,W035,N02-24 Beam sender,+,1,24L+,,,,
+N02-D,2,N,J16,8,GND,W035,N02-24 Beam sender,-,2,0V,,,,
+N02-D,2,N,J16,9,DI19,W035,N02-24 Beam sender,out,3,M7:DI3,4,6,DIO8,DI3
+N02-D,2,N,J16,10,L24E,W036,N02-24 Beam receiver,+,1,24L+,,,,
+N02-D,2,N,J16,11,GND,W036,N02-24 Beam receiver,-,2,0V,,,,
+N02-D,2,N,J16,12,DI20,W036,N02-24 Beam receiver,out,3,M7:DI4,4,6,DIO8,DI4
+N02-D,2,N,J17,1,L24E,W039,N02-29 Lock prox,+,1,24L+,,,,
+N02-D,2,N,J17,2,GND,W039,N02-29 Lock prox,-,2,0V,,,,
+N02-D,2,N,J17,3,DI21,W039,N02-29 Lock prox,out,3,M8:DI1,4,7,DIO8,DI1
+N02-D,2,N,J17,4,L24E,W040,N02-29 Release prox,+,1,24L+,,,,
+N02-D,2,N,J17,5,GND,W040,N02-29 Release prox,-,2,0V,,,,
+N02-D,2,N,J17,6,DI22,W040,N02-29 Release prox,out,3,M8:DI2,4,7,DIO8,DI2
+N02-D,2,N,J17,7,L24E,W041,N02-29 Left seat switch,+,1,24L+,,,,
+N02-D,2,N,J17,8,GND,W041,N02-29 Left seat switch,-,2,0V,,,,
+N02-D,2,N,J17,9,DI23,W041,N02-29 Left seat switch,out,3,M8:DI3,4,7,DIO8,DI3
+N02-D,2,N,J17,10,L24E,W042,N02-29 Right seat switch,+,1,24L+,,,,
+N02-D,2,N,J17,11,GND,W042,N02-29 Right seat switch,-,2,0V,,,,
+N02-D,2,N,J17,12,DI24,W042,N02-29 Right seat switch,out,3,M8:DI4,4,7,DIO8,DI4
+N02-D,2,N,J18,1,L24F,W043,N02-29 Rear seat switch,+,1,24L+,,,,
+N02-D,2,N,J18,2,GND,W043,N02-29 Rear seat switch,-,2,0V,,,,
+N02-D,2,N,J18,3,DI25,W043,N02-29 Rear seat switch,out,3,M8:DI5,4,7,DIO8,DI5
+N02-D,2,N,J18,4,L24F,W044,N02-29 Beam sender,+,1,24L+,,,,
+N02-D,2,N,J18,5,GND,W044,N02-29 Beam sender,-,2,0V,,,,
+N02-D,2,N,J18,6,DI26,W044,N02-29 Beam sender,out,3,M8:DI6,4,7,DIO8,DI6
+N02-D,2,N,J18,7,L24F,W045,N02-29 Beam receiver,+,1,24L+,,,,
+N02-D,2,N,J18,8,GND,W045,N02-29 Beam receiver,-,2,0V,,,,
+N02-D,2,N,J18,9,DI27,W045,N02-29 Beam receiver,out,3,M8:DI7,4,7,DIO8,DI7
+N02-D,2,N,J18,10,L24F,W048,N02-28 Lock prox,+,1,24L+,,,,
+N02-D,2,N,J18,11,GND,W048,N02-28 Lock prox,-,2,0V,,,,
+N02-D,2,N,J18,12,DI28,W048,N02-28 Lock prox,out,3,M9:DI4,4,8,DIO8,DI4
+N02-D,2,N,J19,1,L24F,W049,N02-28 Release prox,+,1,24L+,,,,
+N02-D,2,N,J19,2,GND,W049,N02-28 Release prox,-,2,0V,,,,
+N02-D,2,N,J19,3,DI29,W049,N02-28 Release prox,out,3,M9:DI5,4,8,DIO8,DI5
+N02-D,2,N,J19,4,L24F,W050,N02-28 Left seat switch,+,1,24L+,,,,
+N02-D,2,N,J19,5,GND,W050,N02-28 Left seat switch,-,2,0V,,,,
+N02-D,2,N,J19,6,DI30,W050,N02-28 Left seat switch,out,3,M9:DI6,4,8,DIO8,DI6
+N02-D,2,N,J19,7,L24F,W051,N02-28 Right seat switch,+,1,24L+,,,,
+N02-D,2,N,J19,8,GND,W051,N02-28 Right seat switch,-,2,0V,,,,
+N02-D,2,N,J19,9,DI31,W051,N02-28 Right seat switch,out,3,M9:DI7,4,8,DIO8,DI7
+N02-D,2,N,J19,10,L24F,W052,N02-28 Rear seat switch,+,1,24L+,,,,
+N02-D,2,N,J19,11,GND,W052,N02-28 Rear seat switch,-,2,0V,,,,
+N02-D,2,N,J19,12,DI32,W052,N02-28 Rear seat switch,out,3,M9:DI8,4,8,DIO8,DI8
+N02-D,3,N,J1,1,L24IN,feed,feed terminal of the rail,feed 24L+,,,,,,
+N02-D,3,N,J1,2,S24IN,feed,feed terminal of the rail,feed 24S+,,,,,,
+N02-D,3,N,J1,3,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-D,3,N,J1,4,GND,feed,feed terminal of the rail,feed 0V,,,,,,
+N02-D,3,N,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N02-D,3,N,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N02-D,3,N,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N02-D,3,N,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N02-D,3,N,J2,3,GND,bus,line of the rail,screen,,,,,,
+N02-D,3,N,J12,1,L24A,W056,N02-23 Dock code,+,1,24L+,,,,
+N02-D,3,N,J12,3,DI1,W056,N02-23 Dock code,out 1,2,M10:DI3,4,9,DIO8,DI3
+N02-D,3,N,J12,6,DI2,W056,N02-23 Dock code,out 2,3,M10:DI4,4,9,DIO8,DI4
+N02-D,3,N,J12,9,DI3,W056,N02-23 Dock code,out 3,4,M10:DI5,4,9,DIO8,DI5
+N02-D,3,N,J12,12,DI4,W056,N02-23 Dock code,out 4,5,M10:DI6,4,9,DIO8,DI6
+N02-D,3,N,J13,1,L24A,W065,N02-22 Dock code,+,1,24L+,,,,
+N02-D,3,N,J13,3,DI5,W065,N02-22 Dock code,out 1,2,M11:DI6,4,10,DIO8,DI6
+N02-D,3,N,J13,6,DI6,W065,N02-22 Dock code,out 2,3,M11:DI7,4,10,DIO8,DI7
+N02-D,3,N,J13,9,DI7,W065,N02-22 Dock code,out 3,4,M11:DI8,4,10,DIO8,DI8
+N02-D,3,N,J13,12,DI8,W065,N02-22 Dock code,out 4,5,M12:DI1,4,11,DIO8,DI1
+N02-D,3,N,J14,1,L24B,W053,N02-28 Beam sender,+,1,24L+,,,,
+N02-D,3,N,J14,2,GND,W053,N02-28 Beam sender,-,2,0V,,,,
+N02-D,3,N,J14,3,DI9,W053,N02-28 Beam sender,out,3,M10:DI1,4,9,DIO8,DI1
+N02-D,3,N,J14,4,L24B,W054,N02-28 Beam receiver,+,1,24L+,,,,
+N02-D,3,N,J14,5,GND,W054,N02-28 Beam receiver,-,2,0V,,,,
+N02-D,3,N,J14,6,DI10,W054,N02-28 Beam receiver,out,3,M10:DI2,4,9,DIO8,DI2
+N02-D,3,N,J14,7,L24B,W057,N02-23 Lock prox,+,1,24L+,,,,
+N02-D,3,N,J14,8,GND,W057,N02-23 Lock prox,-,2,0V,,,,
+N02-D,3,N,J14,9,DI11,W057,N02-23 Lock prox,out,3,M10:DI7,4,9,DIO8,DI7
+N02-D,3,N,J14,10,L24B,W058,N02-23 Release prox,+,1,24L+,,,,
+N02-D,3,N,J14,11,GND,W058,N02-23 Release prox,-,2,0V,,,,
+N02-D,3,N,J14,12,DI12,W058,N02-23 Release prox,out,3,M10:DI8,4,9,DIO8,DI8
+N02-D,3,N,J15,1,L24B,W059,N02-23 Left seat switch,+,1,24L+,,,,
+N02-D,3,N,J15,2,GND,W059,N02-23 Left seat switch,-,2,0V,,,,
+N02-D,3,N,J15,3,DI13,W059,N02-23 Left seat switch,out,3,M11:DI1,4,10,DIO8,DI1
+N02-D,3,N,J15,4,L24B,W060,N02-23 Right seat switch,+,1,24L+,,,,
+N02-D,3,N,J15,5,GND,W060,N02-23 Right seat switch,-,2,0V,,,,
+N02-D,3,N,J15,6,DI14,W060,N02-23 Right seat switch,out,3,M11:DI2,4,10,DIO8,DI2
+N02-D,3,N,J15,7,L24B,W061,N02-23 Rear seat switch,+,1,24L+,,,,
+N02-D,3,N,J15,8,GND,W061,N02-23 Rear seat switch,-,2,0V,,,,
+N02-D,3,N,J15,9,DI15,W061,N02-23 Rear seat switch,out,3,M11:DI3,4,10,DIO8,DI3
+N02-D,3,N,J15,10,L24B,W062,N02-23 Beam sender,+,1,24L+,,,,
+N02-D,3,N,J15,11,GND,W062,N02-23 Beam sender,-,2,0V,,,,
+N02-D,3,N,J15,12,DI16,W062,N02-23 Beam sender,out,3,M11:DI4,4,10,DIO8,DI4
+N02-D,3,N,J16,1,L24E,W063,N02-23 Beam receiver,+,1,24L+,,,,
+N02-D,3,N,J16,2,GND,W063,N02-23 Beam receiver,-,2,0V,,,,
+N02-D,3,N,J16,3,DI17,W063,N02-23 Beam receiver,out,3,M11:DI5,4,10,DIO8,DI5
+N02-D,3,N,J16,4,L24E,W066,N02-22 Lock prox,+,1,24L+,,,,
+N02-D,3,N,J16,5,GND,W066,N02-22 Lock prox,-,2,0V,,,,
+N02-D,3,N,J16,6,DI18,W066,N02-22 Lock prox,out,3,M12:DI2,4,11,DIO8,DI2
+N02-D,3,N,J16,7,L24E,W067,N02-22 Release prox,+,1,24L+,,,,
+N02-D,3,N,J16,8,GND,W067,N02-22 Release prox,-,2,0V,,,,
+N02-D,3,N,J16,9,DI19,W067,N02-22 Release prox,out,3,M12:DI3,4,11,DIO8,DI3
+N02-D,3,N,J16,10,L24E,W068,N02-22 Left seat switch,+,1,24L+,,,,
+N02-D,3,N,J16,11,GND,W068,N02-22 Left seat switch,-,2,0V,,,,
+N02-D,3,N,J16,12,DI20,W068,N02-22 Left seat switch,out,3,M12:DI4,4,11,DIO8,DI4
+N02-D,3,N,J17,1,L24E,W069,N02-22 Right seat switch,+,1,24L+,,,,
+N02-D,3,N,J17,2,GND,W069,N02-22 Right seat switch,-,2,0V,,,,
+N02-D,3,N,J17,3,DI21,W069,N02-22 Right seat switch,out,3,M12:DI5,4,11,DIO8,DI5
+N02-D,3,N,J17,4,L24E,W070,N02-22 Rear seat switch,+,1,24L+,,,,
+N02-D,3,N,J17,5,GND,W070,N02-22 Rear seat switch,-,2,0V,,,,
+N02-D,3,N,J17,6,DI22,W070,N02-22 Rear seat switch,out,3,M12:DI6,4,11,DIO8,DI6
+N02-D,3,N,J17,7,L24E,W071,N02-22 Beam sender,+,1,24L+,,,,
+N02-D,3,N,J17,8,GND,W071,N02-22 Beam sender,-,2,0V,,,,
+N02-D,3,N,J17,9,DI23,W071,N02-22 Beam sender,out,3,M12:DI7,4,11,DIO8,DI7
+N02-D,3,N,J17,10,L24E,W072,N02-22 Beam receiver,+,1,24L+,,,,
+N02-D,3,N,J17,11,GND,W072,N02-22 Beam receiver,-,2,0V,,,,
+N02-D,3,N,J17,12,DI24,W072,N02-22 Beam receiver,out,3,M12:DI8,4,11,DIO8,DI8
+N03,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N03,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N03,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N03,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N03,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N03,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N03,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N03,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N03,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+N03,1,MV,J3,1,L1A,W008,Vacuum valve,in,3,M3:DO9,5,16,DIO8,DO9
+N03,1,MV,J3,4,L2A,W006,Vacuum pump,+,1,M4:RL1,5,20,RL8,RL1
+N03,1,MV,J4,1,L3A,W007,Vacuum pump 2,+,1,M4:RL2,5,20,RL8,RL2
+N03,1,MV,J10,1,L24D,W004,loadCell,+,1,24L+,,,,
+N03,1,MV,J10,2,GND,W004,loadCell,-,2,0V,,,,
+N03,1,MV,J10,3,AI7,W004,loadCell,signal +,3,M2:AI1+,5,15,AI8,AI1
+N03,1,MV,J12,1,L24A,W008,Vacuum valve,+,1,24L+,,,,
+N03,1,MV,J12,2,GND,W008,Vacuum valve,-,2,0V,,,,
+N03,1,MV,J12,3,DI1,W008,Vacuum valve,out,4,M3:DI4,5,16,DIO8,DI4
+N03,1,MV,J12,4,L24A,W006,Vacuum pump,switch +,3,24L+,,,,
+N03,1,MV,J12,5,GND,W006,Vacuum pump,-,2,0V,,,,
+N03,1,MV,J12,6,DI2,W006,Vacuum pump,out,4,M3:DI2,5,16,DIO8,DI2
+N03,1,MV,J12,7,L24A,W007,Vacuum pump 2,switch +,3,24L+,,,,
+N03,1,MV,J12,8,GND,W007,Vacuum pump 2,-,2,0V,,,,
+N03,1,MV,J12,9,DI3,W007,Vacuum pump 2,out,4,M3:DI3,5,16,DIO8,DI3
+N03,1,MV,J12,10,L24A,W005,stackProbe,+,1,24L+,,,,
+N03,1,MV,J12,11,GND,W005,stackProbe,-,2,0V,,,,
+N03,1,MV,J12,12,DI4,W005,stackProbe,out,3,M3:DI1,5,16,DIO8,DI1
+N03,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M2:AI2+,5,15,AI8,AI2
+N04,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N04,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N04,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N04,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N04,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N04,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N04,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N04,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N04,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N04,1,M,J5,1,S1A,W006,switch magnet,+1,1,M4:RL1,2,20,RL8,RL1
+N04,1,M,J5,2,S1B,W006,switch magnet,+2,2,M4:RL2,2,20,RL8,RL2
+N04,1,M,J7,1,V12A,W002,N04/X2 X cam box,+,1,12V,,,,
+N04,1,M,J7,2,GND,W002,N04/X2 X cam box,-,2,0V,,,,
+N04,1,M,J7,3,AI1,W002,N04/X2 X cam box,position,4,M3:AI1,2,19,AI8,AI1
+N04,1,M,J7,4,AO1,W002,N04/X2 X cam box,position reference,3,M2:AO1,2,15,AO8,AO1
+N04,1,M,J7,6,V12A,W004,N04/Y5 Y cam box,+,1,12V,,,,
+N04,1,M,J7,7,GND,W004,N04/Y5 Y cam box,-,2,0V,,,,
+N04,1,M,J7,8,AI2,W004,N04/Y5 Y cam box,position,4,M3:AI2,2,19,AI8,AI2
+N04,1,M,J7,9,AO2,W004,N04/Y5 Y cam box,position reference,3,M2:AO2,2,15,AO8,AO2
+N04,1,M,J12,1,L24A,W006,switch magnet,switch +,4,24L+,,,,
+N04,1,M,J12,2,GND,W006,switch magnet,-,3,0V,,,,
+N04,1,M,J12,3,DI1,W006,switch magnet,out,5,M4:DI9,2,20,RL8,DI9
+N04,1,M,J12,4,L24A,W007,probe0,+,1,24L+,,,,
+N04,1,M,J12,5,GND,W007,probe0,-,2,0V,,,,
+N04,1,M,J12,6,DI2,W007,probe0,out,3,M4:DI10,2,20,RL8,DI10
+N04,1,M,J12,7,L24A,W008,probe1,+,1,24L+,,,,
+N04,1,M,J12,8,GND,W008,probe1,-,2,0V,,,,
+N04,1,M,J12,9,DI3,W008,probe1,out,3,M4:DI11,2,20,RL8,DI11
+N04,1,M,J12,10,L24A,W009,probe2,+,1,24L+,,,,
+N04,1,M,J12,11,GND,W009,probe2,-,2,0V,,,,
+N04,1,M,J12,12,DI4,W009,probe2,out,3,M4:DI12,2,20,RL8,DI12
+N05,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N05,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N05,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N05,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N05,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N05,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N05,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N05,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N05,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N05,1,M,J3,1,L1A,W006,code reader,-,2,M2:DO10,3,25,DIO8,DO10
+N05,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+N05,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+N05,1,M,J4,3,L24C,W006,code reader,+,1,24L+,,,,
+N05,1,M,J4,6,GND,W008,Vision computer,-,2,0V,,,,
+N05,1,M,J5,1,S1A,W005,laser15,-,2,M2:DO9,3,25,DIO8,DO9
+N05,1,M,J5,5,S24F,W005,laser15,+,1,24S+,,,,
+N05,1,M,J7,5,L24D,W008,Vision computer,+,1,24L+,,,,
+N05,1,M,J12,1,L24A,W007,Part eye,+,1,24L+,,,,
+N05,1,M,J12,2,GND,W007,Part eye,-,2,0V,,,,
+N05,1,M,J12,3,DI1,W007,Part eye,out,3,M2:DI1,3,25,DIO8,DI1
+N06,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N06,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N06,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N06,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N06,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N06,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N06,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N06,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N06,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N06,1,M,J7,1,V12A,W002,N06/X1a Closing slide-1,+,1,12V,,,,
+N06,1,M,J7,2,GND,W002,N06/X1a Closing slide-1,-,2,0V,,,,
+N06,1,M,J7,3,AI1,W002,N06/X1a Closing slide-1,position,4,M4:AI1,1,21,AI8,AI1
+N06,1,M,J7,4,AO1,W002,N06/X1a Closing slide-1,position reference,3,M3:AO1,1,20,AO8,AO1
+N06,1,M,J7,6,V12A,W003,N06/X1b Closing slide1,+,1,12V,,,,
+N06,1,M,J7,7,GND,W003,N06/X1b Closing slide1,-,2,0V,,,,
+N06,1,M,J7,8,AI2,W003,N06/X1b Closing slide1,position,4,M4:AI2,1,21,AI8,AI2
+N06,1,M,J7,9,AO2,W003,N06/X1b Closing slide1,position reference,3,M3:AO2,1,20,AO8,AO2
+N06,1,M,J10,1,L24D,W010,Load cell-1,+,1,24L+,,,,
+N06,1,M,J10,2,GND,W010,Load cell-1,-,2,0V,,,,
+N06,1,M,J10,3,AI7,W010,Load cell-1,signal +,3,M4:AI3+,1,21,AI8,AI3
+N06,1,M,J10,6,L24D,W011,Load cell1,+,1,24L+,,,,
+N06,1,M,J10,7,GND,W011,Load cell1,-,2,0V,,,,
+N06,1,M,J10,8,AI8,W011,Load cell1,signal +,3,M4:AI4+,1,21,AI8,AI4
+N06,1,M,J12,1,L24A,W001,exhaust watch,+,1,24L+,,,,
+N06,1,M,J12,3,DI1,W001,exhaust watch,out,2,M2:DI1,1,19,DIO8,DI1
+N07,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N07,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N07,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N07,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N07,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N07,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N07,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N07,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N07,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N07,1,M,J3,1,L1A,W014,-1vacuum scorer,in,3,M4:DO9,1,15,DIO8,DO9
+N07,1,M,J3,2,L1B,W015,1vacuum scorer,in,3,M4:DO10,1,15,DIO8,DO10
+N07,1,M,J7,1,V12A,W001,N07/X1a -1strip slide,+,1,12V,,,,
+N07,1,M,J7,2,GND,W001,N07/X1a -1strip slide,-,2,0V,,,,
+N07,1,M,J7,3,AI1,W001,N07/X1a -1strip slide,position,4,M3:AI1,1,14,AI8,AI1
+N07,1,M,J7,4,AO1,W001,N07/X1a -1strip slide,position reference,3,M2:AO1,1,13,AO8,AO1
+N07,1,M,J7,6,V12A,W002,N07/X1b 1strip slide,+,1,12V,,,,
+N07,1,M,J7,7,GND,W002,N07/X1b 1strip slide,-,2,0V,,,,
+N07,1,M,J7,8,AI2,W002,N07/X1b 1strip slide,position,4,M3:AI2,1,14,AI8,AI2
+N07,1,M,J7,9,AO2,W002,N07/X1b 1strip slide,position reference,3,M2:AO2,1,13,AO8,AO2
+N07,1,M,J8,1,V12A,W004,N07/Y3 grip beam,+,1,12V,,,,
+N07,1,M,J8,2,GND,W004,N07/Y3 grip beam,-,2,0V,,,,
+N07,1,M,J8,3,AI3,W004,N07/Y3 grip beam,position,4,M3:AI3,1,14,AI8,AI3
+N07,1,M,J8,4,AO3,W004,N07/Y3 grip beam,position reference,3,M2:AO3,1,13,AO8,AO3
+N07,1,M,J8,7,GND,W007,N07/Z7a lift servo-1,-,2,0V,,,,
+N07,1,M,J8,8,AI4,W007,N07/Z7a lift servo-1,position,4,M3:AI4,1,14,AI8,AI4
+N07,1,M,J8,9,AO4,W007,N07/Z7a lift servo-1,position reference,3,M2:AO4,1,13,AO8,AO4
+N07,1,M,J9,1,V12B,W007,N07/Z7a lift servo-1,+,1,12V,,,,
+N07,1,M,J9,2,GND,W008,N07/Z7b lift servo1,-,2,0V,,,,
+N07,1,M,J9,3,AI5,W008,N07/Z7b lift servo1,position,4,M3:AI5,1,14,AI8,AI5
+N07,1,M,J9,4,AO5,W008,N07/Z7b lift servo1,position reference,3,M2:AO5,1,13,AO8,AO5
+N07,1,M,J9,6,V12B,W008,N07/Z7b lift servo1,+,1,12V,,,,
+N07,1,M,J12,1,L24A,W014,-1vacuum scorer,+,1,24L+,,,,
+N07,1,M,J12,2,GND,W014,-1vacuum scorer,-,2,0V,,,,
+N07,1,M,J12,3,DI1,W014,-1vacuum scorer,out,4,M4:DI1,1,15,DIO8,DI1
+N07,1,M,J12,4,L24A,W015,1vacuum scorer,+,1,24L+,,,,
+N07,1,M,J12,5,GND,W015,1vacuum scorer,-,2,0V,,,,
+N07,1,M,J12,6,DI2,W015,1vacuum scorer,out,4,M4:DI2,1,15,DIO8,DI2
+N08,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N08,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N08,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N08,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N08,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N08,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N08,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N08,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N08,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+N08,1,MV,J3,1,L1A,W013,Vacuum valve,in,3,M5:DO9,7,4,DIO8,DO9
+N08,1,MV,J3,4,L2A,W012,Vacuum pump,+,1,M4:RL6,7,3,RL8,RL6
+N08,1,MV,J5,1,S1A,W007,N08/F6 index peel and waste cassette 7,+1,1,M4:RL1,7,3,RL8,RL1
+N08,1,MV,J5,2,S1B,W007,N08/F6 index peel and waste cassette 7,+2,2,M4:RL2,7,3,RL8,RL2
+N08,1,MV,J5,3,S2A,W007,N08/F6 index peel and waste cassette 7,+3,3,M4:RL3,7,3,RL8,RL3
+N08,1,MV,J5,4,S2B,W007,N08/F6 index peel and waste cassette 7,-,4,0V,,,,
+N08,1,MV,J6,1,S3A,W010,electropermanent coupler with seat sensor,+1,1,M4:RL4,7,3,RL8,RL4
+N08,1,MV,J6,2,S3B,W010,electropermanent coupler with seat sensor,+2,2,M4:RL5,7,3,RL8,RL5
+N08,1,MV,J7,1,V12A,W005,N08/Z4 Z servo,+,1,12V,,,,
+N08,1,MV,J7,2,GND,W005,N08/Z4 Z servo,-,2,0V,,,,
+N08,1,MV,J7,3,AI1,W005,N08/Z4 Z servo,position,4,M3:AI1,7,2,AI8,AI1
+N08,1,MV,J7,4,AO1,W005,N08/Z4 Z servo,position reference,3,M2:AO1,7,1,AO8,AO1
+N08,1,MV,J12,1,L24A,W010,electropermanent coupler with seat sensor,switch +,4,24L+,,,,
+N08,1,MV,J12,2,GND,W010,electropermanent coupler with seat sensor,-,3,0V,,,,
+N08,1,MV,J12,3,DI1,W010,electropermanent coupler with seat sensor,out,5,M4:DI11,7,3,RL8,DI11
+N08,1,MV,J12,4,L24A,W013,Vacuum valve,+,1,24L+,,,,
+N08,1,MV,J12,5,GND,W013,Vacuum valve,-,2,0V,,,,
+N08,1,MV,J12,6,DI2,W013,Vacuum valve,out,4,M4:DI13,7,3,RL8,DI13
+N08,1,MV,J12,7,L24A,W008,N08/F6 index peel and waste cassette 7 end switches,+,1,24L+,,,,
+N08,1,MV,J12,9,DI3,W008,N08/F6 index peel and waste cassette 7 end switches,out 1,2,M4:DI9,7,3,RL8,DI9
+N08,1,MV,J12,12,DI4,W008,N08/F6 index peel and waste cassette 7 end switches,out 2,3,M4:DI10,7,3,RL8,DI10
+N08,1,MV,J13,1,L24A,W012,Vacuum pump,switch +,3,24L+,,,,
+N08,1,MV,J13,2,GND,W012,Vacuum pump,-,2,0V,,,,
+N08,1,MV,J13,3,DI5,W012,Vacuum pump,out,4,M4:DI12,7,3,RL8,DI12
+N08,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M3:AI2+,7,2,AI8,AI2
+N09,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N09,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N09,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N09,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N09,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N09,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N09,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N09,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N09,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N09,1,M,J3,1,L1A,W012,on the rail W012,Oven heater HR:-in,19,M5:DO9,5,14,DIO8,DO9
+N09,1,M,J3,2,L1B,rail,bought relay for N09/F4 Heater fan,coil -,,M2:RL1,5,11,RL8,RL1
+N09,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+N09,1,M,J3,5,L2B,W012,on the rail W012,M4:alarm 1,9,M2:RL3,5,11,RL8,RL3
+N09,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+N09,1,M,J4,3,L24C,rail,bought relay for N09/F4 Heater fan,coil +,,24L+,,,,
+N09,1,M,J5,1,S1A,W010,Filtered cooling inlet,+,1,M2:RL2,5,11,RL8,RL2
+N09,1,M,J10,1,L24D,W009,Extract flow monitor,+,1,24L+,,,,
+N09,1,M,J10,2,GND,W009,Extract flow monitor,-,2,0V,,,,
+N09,1,M,J10,3,AI7,W009,Extract flow monitor,signal +,3,M3:AI1+,5,12,AI8,AI1
+N09,1,M,J12,1,L24A,W012,on the rail W012,Oven heater HK1:21,15,24L+,,,,
+N09,1,M,J12,2,GND,W012,on the rail W012,Oven heater HK1:A2,13,0V,,,,
+N09,1,M,J12,3,DI1,W012,on the rail W012,Oven heater HK2:22,17,M2:DI11,5,11,RL8,DI11
+N09,1,M,J12,4,L24A,W010,Filtered cooling inlet,switch +,3,24L+,,,,
+N09,1,M,J12,5,GND,W010,Filtered cooling inlet,-,2,0V,,,,
+N09,1,M,J12,6,DI2,W010,Filtered cooling inlet,out,4,M2:DI9,5,11,RL8,DI9
+N09,1,M,J12,7,L24A,W011,Part eye,+,1,24L+,,,,
+N09,1,M,J12,8,GND,W011,Part eye,-,2,0V,,,,
+N09,1,M,J12,9,DI3,W011,Part eye,out,3,M2:DI10,5,11,RL8,DI10
+N10,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N10,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N10,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N10,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N10,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N10,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N10,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N10,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N10,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N10,1,M,J5,1,S1A,W010,latching magnet-1,+1,1,M4:RL1,3,17,RL8,RL1
+N10,1,M,J5,2,S1B,W010,latching magnet-1,+2,2,M4:RL2,3,17,RL8,RL2
+N10,1,M,J5,3,S2A,W011,latching magnet1,+1,1,M4:RL3,3,17,RL8,RL3
+N10,1,M,J5,4,S2B,W011,latching magnet1,+2,2,M4:RL4,3,17,RL8,RL4
+N10,1,M,J7,1,V12A,W001,N10/X1 force gripper,+,1,12V,,,,
+N10,1,M,J7,2,GND,W001,N10/X1 force gripper,-,2,0V,,,,
+N10,1,M,J7,3,AI1,W001,N10/X1 force gripper,position,4,M3:AI1,3,16,AI8,AI1
+N10,1,M,J7,4,AO1,W001,N10/X1 force gripper,position reference,3,M2:AO1,3,15,AO8,AO1
+N10,1,M,J7,6,V12A,W008,N10/Z7a braked shoe cylinder,+,1,12V,,,,
+N10,1,M,J7,7,GND,W008,N10/Z7a braked shoe cylinder,-,2,0V,,,,
+N10,1,M,J7,8,AI2,W008,N10/Z7a braked shoe cylinder,position,4,M3:AI2,3,16,AI8,AI2
+N10,1,M,J7,9,AO2,W008,N10/Z7a braked shoe cylinder,position reference,3,M2:AO2,3,15,AO8,AO2
+N10,1,M,J8,1,V12A,W009,N10/Z7b braked shoe cylinder,+,1,12V,,,,
+N10,1,M,J8,2,GND,W009,N10/Z7b braked shoe cylinder,-,2,0V,,,,
+N10,1,M,J8,3,AI3,W009,N10/Z7b braked shoe cylinder,position,4,M3:AI3,3,16,AI8,AI3
+N10,1,M,J8,4,AO3,W009,N10/Z7b braked shoe cylinder,position reference,3,M2:AO3,3,15,AO8,AO3
+N10,1,M,J10,1,L24D,W012,vision IR,+,1,24L+,,,,
+N10,1,M,J10,2,GND,W012,vision IR,-,2,0V,,,,
+N10,1,M,J10,3,AI7,W012,vision IR,signal +,3,M3:AI4+,3,16,AI8,AI4
+N10,1,M,J12,1,L24A,W010,latching magnet-1,switch +,4,24L+,,,,
+N10,1,M,J12,2,GND,W010,latching magnet-1,-,3,0V,,,,
+N10,1,M,J12,3,DI1,W010,latching magnet-1,out,5,M4:DI9,3,17,RL8,DI9
+N10,1,M,J12,4,L24A,W011,latching magnet1,switch +,4,24L+,,,,
+N10,1,M,J12,5,GND,W011,latching magnet1,-,3,0V,,,,
+N10,1,M,J12,6,DI2,W011,latching magnet1,out,5,M4:DI10,3,17,RL8,DI10
+N10,1,M,J12,7,L24A,W013,Part eye,+,1,24L+,,,,
+N10,1,M,J12,8,GND,W013,Part eye,-,2,0V,,,,
+N10,1,M,J12,9,DI3,W013,Part eye,out,3,M4:DI11,3,17,RL8,DI11
+N11,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N11,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N11,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N11,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N11,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N11,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N11,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N11,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N11,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+N11,1,MV,J3,1,L1A,W010,Vacuum valve,in,3,M2:DO9,3,19,DIO8,DO9
+N11,1,MV,J3,4,L2A,W009,Vacuum pump,+,1,M3:RL1,3,20,RL8,RL1
+N11,1,MV,J12,1,L24A,W010,Vacuum valve,+,1,24L+,,,,
+N11,1,MV,J12,2,GND,W010,Vacuum valve,-,2,0V,,,,
+N11,1,MV,J12,3,DI1,W010,Vacuum valve,out,4,M2:DI4,3,19,DIO8,DI4
+N11,1,MV,J12,4,L24A,W009,Vacuum pump,switch +,3,24L+,,,,
+N11,1,MV,J12,5,GND,W009,Vacuum pump,-,2,0V,,,,
+N11,1,MV,J12,6,DI2,W009,Vacuum pump,out,4,M2:DI3,3,19,DIO8,DI3
+N11,1,MV,J12,7,L24A,W006,tray sensor,+,1,24L+,,,,
+N11,1,MV,J12,8,GND,W006,tray sensor,-,2,0V,,,,
+N11,1,MV,J12,9,DI3,W006,tray sensor,out,3,M2:DI1,3,19,DIO8,DI1
+N11,1,MV,J12,10,L24A,W008,vacuum switch,+,1,24L+,,,,
+N11,1,MV,J12,11,GND,W008,vacuum switch,-,2,0V,,,,
+N11,1,MV,J12,12,DI4,W008,vacuum switch,out,3,M2:DI2,3,19,DIO8,DI2
+N11,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M4:AI1+,3,21,AI8,AI1
+N12,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N12,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N12,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N12,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N12,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N12,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N12,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N12,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N12,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N12,1,M,J12,1,L24A,W001,LPinSwitch,+,1,24L+,,,,
+N12,1,M,J12,2,GND,W001,LPinSwitch,-,2,0V,,,,
+N12,1,M,J12,3,DI1,W001,LPinSwitch,out,3,M2:DI1,4,25,DIO8,DI1
+N12,1,M,J12,4,L24A,W002,RPinSwitch,+,1,24L+,,,,
+N12,1,M,J12,5,GND,W002,RPinSwitch,-,2,0V,,,,
+N12,1,M,J12,6,DI2,W002,RPinSwitch,out,3,M2:DI2,4,25,DIO8,DI2
+N13,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N13,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N13,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N13,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N13,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N13,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N13,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N13,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N13,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+N13,1,MV,J3,1,L1A,W005,Vacuum valve,in,3,M4:DO9,4,14,DIO8,DO9
+N13,1,MV,J3,4,L2A,W004,Vacuum pump,+,1,M5:RL1,4,15,RL8,RL1
+N13,1,MV,J7,1,V12A,W001,N13/X1 Index actuator,+,1,12V,,,,
+N13,1,MV,J7,2,GND,W001,N13/X1 Index actuator,-,2,0V,,,,
+N13,1,MV,J7,3,AI1,W001,N13/X1 Index actuator,position,4,M3:AI1,4,13,AI8,AI1
+N13,1,MV,J7,4,AO1,W001,N13/X1 Index actuator,position reference,3,M2:AO1,4,12,AO8,AO1
+N13,1,MV,J12,1,L24A,W005,Vacuum valve,+,1,24L+,,,,
+N13,1,MV,J12,2,GND,W005,Vacuum valve,-,2,0V,,,,
+N13,1,MV,J12,3,DI1,W005,Vacuum valve,out,4,M4:DI4,4,14,DIO8,DI4
+N13,1,MV,J12,4,L24A,W004,Vacuum pump,switch +,3,24L+,,,,
+N13,1,MV,J12,5,GND,W004,Vacuum pump,-,2,0V,,,,
+N13,1,MV,J12,6,DI2,W004,Vacuum pump,out,4,M4:DI3,4,14,DIO8,DI3
+N13,1,MV,J12,7,L24A,W002,Gap eye0,+,1,24L+,,,,
+N13,1,MV,J12,8,GND,W002,Gap eye0,-,2,0V,,,,
+N13,1,MV,J12,9,DI3,W002,Gap eye0,out,3,M4:DI1,4,14,DIO8,DI1
+N13,1,MV,J12,10,L24A,W003,Gap eye1,+,1,24L+,,,,
+N13,1,MV,J12,11,GND,W003,Gap eye1,-,2,0V,,,,
+N13,1,MV,J12,12,DI4,W003,Gap eye1,out,3,M4:DI2,4,14,DIO8,DI2
+N13,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M3:AI2+,4,13,AI8,AI2
+N14,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N14,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N14,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N14,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N14,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N14,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N14,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N14,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N14,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+N14,1,MV,J3,1,L1A,W011,Vacuum valve,in,3,M3:DO9,4,17,DIO8,DO9
+N14,1,MV,J3,4,L2A,W009,Vacuum pump,+,1,M4:RL1,4,21,RL8,RL1
+N14,1,MV,J4,1,L3A,W010,Vacuum pump 2,+,1,M4:RL2,4,21,RL8,RL2
+N14,1,MV,J10,1,L24D,W005,force cell,+,1,24L+,,,,
+N14,1,MV,J10,2,GND,W005,force cell,-,2,0V,,,,
+N14,1,MV,J10,3,AI7,W005,force cell,signal +,3,M2:AI1+,4,16,AI8,AI1
+N14,1,MV,J12,1,L24A,W011,Vacuum valve,+,1,24L+,,,,
+N14,1,MV,J12,2,GND,W011,Vacuum valve,-,2,0V,,,,
+N14,1,MV,J12,3,DI1,W011,Vacuum valve,out,4,M3:DI5,4,17,DIO8,DI5
+N14,1,MV,J12,4,L24A,W009,Vacuum pump,switch +,3,24L+,,,,
+N14,1,MV,J12,5,GND,W009,Vacuum pump,-,2,0V,,,,
+N14,1,MV,J12,6,DI2,W009,Vacuum pump,out,4,M3:DI3,4,17,DIO8,DI3
+N14,1,MV,J12,7,L24A,W010,Vacuum pump 2,switch +,3,24L+,,,,
+N14,1,MV,J12,8,GND,W010,Vacuum pump 2,-,2,0V,,,,
+N14,1,MV,J12,9,DI3,W010,Vacuum pump 2,out,4,M3:DI4,4,17,DIO8,DI4
+N14,1,MV,J12,10,L24A,W006,pressure switch -74,+,1,24L+,,,,
+N14,1,MV,J12,11,GND,W006,pressure switch -74,-,2,0V,,,,
+N14,1,MV,J12,12,DI4,W006,pressure switch -74,out,3,M3:DI1,4,17,DIO8,DI1
+N14,1,MV,J13,1,L24A,W007,pressure switch 74,+,1,24L+,,,,
+N14,1,MV,J13,2,GND,W007,pressure switch 74,-,2,0V,,,,
+N14,1,MV,J13,3,DI5,W007,pressure switch 74,out,3,M3:DI2,4,17,DIO8,DI2
+N14,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M2:AI2+,4,16,AI8,AI2
+N15,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N15,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N15,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N15,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N15,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N15,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N15,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N15,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N15,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N15,1,M,J3,1,L1A,W010,feed NC valve,in,3,M4:DO9,5,19,DIO8,DO9
+N15,1,M,J3,2,L1B,W011,return NC valve,in,3,M4:DO10,5,19,DIO8,DO10
+N15,1,M,J7,1,V12A,W001,N15/X1 locking gripper,+,1,12V,,,,
+N15,1,M,J7,2,GND,W001,N15/X1 locking gripper,-,2,0V,,,,
+N15,1,M,J7,3,AI1,W001,N15/X1 locking gripper,position,4,M3:AI1,5,18,AI8,AI1
+N15,1,M,J7,4,AO1,W001,N15/X1 locking gripper,position reference,3,M2:AO1,5,17,AO8,AO1
+N15,1,M,J9,2,GND,W006,load button,button 1 -,2,0V,,,,
+N15,1,M,J9,3,AI5,W006,load button,button 3 out,9,M3:AI4,5,18,AI8,AI4
+N15,1,M,J9,7,GND,W006,load button,button 2 -,5,0V,,,,
+N15,1,M,J10,1,L24D,W008,feed pressure,+,1,24L+,,,,
+N15,1,M,J10,2,GND,W008,feed pressure,-,2,0V,,,,
+N15,1,M,J10,3,AI7,W008,feed pressure,signal +,3,M3:AI5+,5,18,AI8,AI5
+N15,1,M,J10,4,V5F,W006,load button,button 3 +,7,5V,,,,
+N15,1,M,J10,6,L24D,W009,return pressure,+,1,24L+,,,,
+N15,1,M,J10,7,GND,W009,return pressure,-,2,0V,,,,
+N15,1,M,J10,8,AI8,W009,return pressure,signal +,3,M3:AI6+,5,18,AI8,AI6
+N15,1,M,J11,2,GND,W006,load button,button 3 -,8,0V,,,,
+N15,1,M,J11,3,AI9,W006,load button,button 1 out,3,M3:AI2,5,18,AI8,AI2
+N15,1,M,J11,4,V5F,W006,load button,button 1 +,1,5V,,,,
+N15,1,M,J11,8,AI10,W006,load button,button 2 out,6,M3:AI3,5,18,AI8,AI3
+N15,1,M,J11,9,V5F,W006,load button,button 2 +,4,5V,,,,
+N15,1,M,J12,1,L24A,W010,feed NC valve,+,1,24L+,,,,
+N15,1,M,J12,2,GND,W010,feed NC valve,-,2,0V,,,,
+N15,1,M,J12,3,DI1,W010,feed NC valve,out,4,M4:DI3,5,19,DIO8,DI3
+N15,1,M,J12,4,L24A,W011,return NC valve,+,1,24L+,,,,
+N15,1,M,J12,5,GND,W011,return NC valve,-,2,0V,,,,
+N15,1,M,J12,6,DI2,W011,return NC valve,out,4,M4:DI4,5,19,DIO8,DI4
+N15,1,M,J12,7,L24A,W005,leak tape,+,1,24L+,,,,
+N15,1,M,J12,8,GND,W005,leak tape,-,2,0V,,,,
+N15,1,M,J12,9,DI3,W005,leak tape,out,3,M4:DI1,5,19,DIO8,DI1
+N15,1,M,J12,10,L24A,W007,seat prox,+,1,24L+,,,,
+N15,1,M,J12,11,GND,W007,seat prox,-,2,0V,,,,
+N15,1,M,J12,12,DI4,W007,seat prox,out,3,M4:DI2,5,19,DIO8,DI2
+N16,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N16,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N16,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N16,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N16,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N16,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N16,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N16,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N16,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+N16,1,MV,J3,1,L1A,W017,Vacuum valve,in,3,M4:DO10,8,15,DIO8,DO10
+N16,1,MV,J3,4,L2A,W016,Vacuum pump,+,1,M5:RL1,8,16,RL8,RL1
+N16,1,MV,J5,1,S1A,W014,SPI projector,-,2,M4:DO9,8,15,DIO8,DO9
+N16,1,MV,J5,5,S24F,W014,SPI projector,+,1,24S+,,,,
+N16,1,MV,J7,1,V12A,W010,N16/F8a Pressure servo,+,1,12V,,,,
+N16,1,MV,J7,2,GND,W010,N16/F8a Pressure servo,-,2,0V,,,,
+N16,1,MV,J7,3,AI1,W010,N16/F8a Pressure servo,position,4,M3:AI3,8,14,AI8,AI3
+N16,1,MV,J7,4,AO1,W010,N16/F8a Pressure servo,position reference,3,M2:AO3,8,13,AO8,AO3
+N16,1,MV,J7,6,V12A,W011,N16/F8b Pressure servo,+,1,12V,,,,
+N16,1,MV,J7,7,GND,W011,N16/F8b Pressure servo,-,2,0V,,,,
+N16,1,MV,J7,8,AI2,W011,N16/F8b Pressure servo,position,4,M3:AI4,8,14,AI8,AI4
+N16,1,MV,J7,9,AO2,W011,N16/F8b Pressure servo,position reference,3,M2:AO4,8,13,AO8,AO4
+N16,1,MV,J8,1,V12A,W006,N16/Z5 Backup jack,+,1,12V,,,,
+N16,1,MV,J8,2,GND,W006,N16/Z5 Backup jack,-,2,0V,,,,
+N16,1,MV,J8,3,AI3,W006,N16/Z5 Backup jack,position,4,M3:AI1,8,14,AI8,AI1
+N16,1,MV,J8,4,AO3,W006,N16/Z5 Backup jack,position reference,3,M2:AO1,8,13,AO8,AO1
+N16,1,MV,J8,7,GND,W009,N16/R7 Theta table,-,2,0V,,,,
+N16,1,MV,J8,8,AI4,W009,N16/R7 Theta table,position,4,M3:AI2,8,14,AI8,AI2
+N16,1,MV,J8,9,AO4,W009,N16/R7 Theta table,position reference,3,M2:AO2,8,13,AO8,AO2
+N16,1,MV,J9,1,V12B,W009,N16/R7 Theta table,+,1,12V,,,,
+N16,1,MV,J12,1,L24A,W017,Vacuum valve,+,1,24L+,,,,
+N16,1,MV,J12,2,GND,W017,Vacuum valve,-,2,0V,,,,
+N16,1,MV,J12,3,DI1,W017,Vacuum valve,out,4,M4:DI2,8,15,DIO8,DI2
+N16,1,MV,J12,4,L24A,W016,Vacuum pump,switch +,3,24L+,,,,
+N16,1,MV,J12,5,GND,W016,Vacuum pump,-,2,0V,,,,
+N16,1,MV,J12,6,DI2,W016,Vacuum pump,out,4,M4:DI1,8,15,DIO8,DI1
+N16,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M3:AI5+,8,14,AI8,AI5
+N17,1,MV,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N17,1,MV,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N17,1,MV,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N17,1,MV,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N17,1,MV,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N17,1,MV,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N17,1,MV,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N17,1,MV,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N17,1,MV,J2,3,GND,bus,line of the rail,screen,,,,,,
+N17,1,MV,J3,1,L1A,W016,Vacuum valve,in,3,M6:DO10,6,5,DIO8,DO10
+N17,1,MV,J3,2,L1B,W013,Seal reader,-,2,M6:DO9,6,5,DIO8,DO9
+N17,1,MV,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+N17,1,MV,J3,4,L2A,W014,Vacuum pump,+,1,M2:RL7,6,1,RL8,RL7
+N17,1,MV,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+N17,1,MV,J4,1,L3A,W015,Vacuum pump 2,+,1,M2:RL8,6,1,RL8,RL8
+N17,1,MV,J4,3,L24C,W013,Seal reader,+,1,24L+,,,,
+N17,1,MV,J5,1,S1A,W002,N17/Z2 Outer leaf winch,+1,1,M2:RL1,6,1,RL8,RL1
+N17,1,MV,J5,2,S1B,W002,N17/Z2 Outer leaf winch,+2,2,M2:RL2,6,1,RL8,RL2
+N17,1,MV,J5,3,S2A,W002,N17/Z2 Outer leaf winch,+3,3,M2:RL3,6,1,RL8,RL3
+N17,1,MV,J5,4,S2B,W002,N17/Z2 Outer leaf winch,-,4,0V,,,,
+N17,1,MV,J6,1,S3A,W004,N17/Z3 Inner leaf winch,+1,1,M2:RL4,6,1,RL8,RL4
+N17,1,MV,J6,2,S3B,W004,N17/Z3 Inner leaf winch,+2,2,M2:RL5,6,1,RL8,RL5
+N17,1,MV,J6,3,S4A,W004,N17/Z3 Inner leaf winch,+3,3,M2:RL6,6,1,RL8,RL6
+N17,1,MV,J6,4,S4B,W004,N17/Z3 Inner leaf winch,-,4,0V,,,,
+N17,1,MV,J7,1,V12A,W006,N17/Z4a Guided lift,+,1,12V,,,,
+N17,1,MV,J7,2,GND,W006,N17/Z4a Guided lift,-,2,0V,,,,
+N17,1,MV,J7,3,AI1,W006,N17/Z4a Guided lift,position,4,M4:AI1,6,3,AI8,AI1
+N17,1,MV,J7,4,AO1,W006,N17/Z4a Guided lift,position reference,3,M3:AO1,6,2,AO8,AO1
+N17,1,MV,J7,6,V12A,W007,N17/Z4b Guided lift,+,1,12V,,,,
+N17,1,MV,J7,7,GND,W007,N17/Z4b Guided lift,-,2,0V,,,,
+N17,1,MV,J7,8,AI2,W007,N17/Z4b Guided lift,position,4,M4:AI2,6,3,AI8,AI2
+N17,1,MV,J7,9,AO2,W007,N17/Z4b Guided lift,position reference,3,M3:AO2,6,2,AO8,AO2
+N17,1,MV,J12,1,L24A,W016,Vacuum valve,+,1,24L+,,,,
+N17,1,MV,J12,2,GND,W016,Vacuum valve,-,2,0V,,,,
+N17,1,MV,J12,3,DI1,W016,Vacuum valve,out,4,M6:DI1,6,5,DIO8,DI1
+N17,1,MV,J12,4,L24A,W003,N17/Z2 Outer leaf winch end switches,+,1,24L+,,,,
+N17,1,MV,J12,6,DI2,W003,N17/Z2 Outer leaf winch end switches,out 1,2,M2:DI9,6,1,RL8,DI9
+N17,1,MV,J12,7,L24A,W005,N17/Z3 Inner leaf winch end switches,+,1,24L+,,,,
+N17,1,MV,J12,9,DI3,W003,N17/Z2 Outer leaf winch end switches,out 2,3,M2:DI10,6,1,RL8,DI10
+N17,1,MV,J12,12,DI4,W005,N17/Z3 Inner leaf winch end switches,out 1,2,M2:DI11,6,1,RL8,DI11
+N17,1,MV,J13,1,L24A,W014,Vacuum pump,switch +,3,24L+,,,,
+N17,1,MV,J13,2,GND,W014,Vacuum pump,-,2,0V,,,,
+N17,1,MV,J13,3,DI5,W005,N17/Z3 Inner leaf winch end switches,out 2,3,M2:DI12,6,1,RL8,DI12
+N17,1,MV,J13,4,L24A,W015,Vacuum pump 2,switch +,3,24L+,,,,
+N17,1,MV,J13,5,GND,W015,Vacuum pump 2,-,2,0V,,,,
+N17,1,MV,J13,6,DI6,W014,Vacuum pump,out,4,M2:DI15,6,1,RL8,DI15
+N17,1,MV,J13,7,L24A,W011,Beam -120,+,1,24L+,,,,
+N17,1,MV,J13,8,GND,W011,Beam -120,-,2,0V,,,,
+N17,1,MV,J13,9,DI7,W015,Vacuum pump 2,out,4,M2:DI16,6,1,RL8,DI16
+N17,1,MV,J13,12,DI8,W011,Beam -120,out,3,M2:DI13,6,1,RL8,DI13
+N17,1,MV,J14,1,L24B,W012,Beam 106,+,1,24L+,,,,
+N17,1,MV,J14,2,GND,W012,Beam 106,-,2,0V,,,,
+N17,1,MV,J14,3,DI9,W012,Beam 106,out,3,M2:DI14,6,1,RL8,DI14
+N17,1,MV,B1,0,VAC,hose,Vacuum level,hose of 3 mm bore on the sensor,,M4:AI3+,6,3,AI8,AI3
+N18,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N18,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N18,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N18,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N18,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N18,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N18,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N18,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N18,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N18,1,M,J12,1,L24A,W019,End sensor-1,+,1,24L+,,,,
+N18,1,M,J12,2,GND,W019,End sensor-1,-,2,0V,,,,
+N18,1,M,J12,3,DI1,W019,End sensor-1,out,3,M2:DI2,5,25,DIO8,DI2
+N18,1,M,J12,4,L24A,W020,End sensor1,+,1,24L+,,,,
+N18,1,M,J12,5,GND,W020,End sensor1,-,2,0V,,,,
+N18,1,M,J12,6,DI2,W020,End sensor1,out,3,M2:DI3,5,25,DIO8,DI3
+N18,1,M,J12,7,L24A,W021,Clear beam outer,+,1,24L+,,,,
+N18,1,M,J12,8,GND,W021,Clear beam outer,-,2,0V,,,,
+N18,1,M,J12,9,DI3,W021,Clear beam outer,out,3,M2:DI4,5,25,DIO8,DI4
+N18,1,M,J12,10,L24A,W022,Clear beam inner,+,1,24L+,,,,
+N18,1,M,J12,11,GND,W022,Clear beam inner,-,2,0V,,,,
+N18,1,M,J12,12,DI4,W022,Clear beam inner,out,3,M2:DI5,5,25,DIO8,DI5
+N18,1,M,J13,1,L24A,W023,Pressure switch,+,1,24L+,,,,
+N18,1,M,J13,2,GND,W023,Pressure switch,-,2,0V,,,,
+N18,1,M,J13,3,DI5,W023,Pressure switch,out,3,M2:DI6,5,25,DIO8,DI6
+N18,1,M,J13,4,L24A,W001,exhaust watch,+,1,24L+,,,,
+N18,1,M,J13,6,DI6,W001,exhaust watch,out,2,M2:DI1,5,25,DIO8,DI1
+N19,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N19,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N19,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N19,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N19,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N19,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N19,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N19,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N19,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N19,1,M,J3,1,L1A,W008,N19/F8 Peel and print cassette,in 1,3,M2:DO9,6,25,DIO8,DO9
+N19,1,M,J3,2,L1B,W008,N19/F8 Peel and print cassette,in 2,4,M2:DO10,6,25,DIO8,DO10
+N19,1,M,J12,1,L24A,W008,N19/F8 Peel and print cassette,+,1,24L+,,,,
+N19,1,M,J12,2,GND,W008,N19/F8 Peel and print cassette,-,2,0V,,,,
+N19,1,M,J12,3,DI1,W008,N19/F8 Peel and print cassette,out 1,5,M2:DI1,6,25,DIO8,DI1
+N19,1,M,J12,6,DI2,W008,N19/F8 Peel and print cassette,out 2,6,M2:DI2,6,25,DIO8,DI2
+N20,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+N20,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+N20,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+N20,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+N20,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+N20,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+N20,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+N20,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+N20,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+N20,1,M,J5,1,S1A,W008,Raking light-1,-,2,M2:DO9,7,20,DIO8,DO9
+N20,1,M,J5,2,S1B,W009,Raking light1,-,2,M2:DO10,7,20,DIO8,DO10
+N20,1,M,J5,5,S24F,W008,Raking light-1,+,1,24S+,,,,
+N20,1,M,J5,6,S24F,W009,Raking light1,+,1,24S+,,,,
+N20,1,M,J7,1,V12A,W006,N20/Z3a Lift slide-1,+,1,12V,,,,
+N20,1,M,J7,2,GND,W006,N20/Z3a Lift slide-1,-,2,0V,,,,
+N20,1,M,J7,3,AI1,W006,N20/Z3a Lift slide-1,position,4,M4:AI1,7,22,AI8,AI1
+N20,1,M,J7,4,AO1,W006,N20/Z3a Lift slide-1,position reference,3,M3:AO1,7,21,AO8,AO1
+N20,1,M,J7,6,V12A,W007,N20/Z3b Lift slide1,+,1,12V,,,,
+N20,1,M,J7,7,GND,W007,N20/Z3b Lift slide1,-,2,0V,,,,
+N20,1,M,J7,8,AI2,W007,N20/Z3b Lift slide1,position,4,M4:AI2,7,22,AI8,AI2
+N20,1,M,J7,9,AO2,W007,N20/Z3b Lift slide1,position reference,3,M3:AO2,7,21,AO8,AO2
+N20,1,M,J12,1,L24A,W001,exhaust watch,+,1,24L+,,,,
+N20,1,M,J12,3,DI1,W001,exhaust watch,out,2,M2:DI1,7,20,DIO8,DI1
+S-Dry-exchange,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+S-Dry-exchange,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+S-Dry-exchange,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Dry-exchange,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Dry-exchange,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+S-Dry-exchange,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+S-Dry-exchange,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+S-Dry-exchange,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+S-Dry-exchange,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+S-Dry-exchange,1,M,J3,1,L1A,W008,IR and coupon reader,-,2,M2:DO9,7,25,DIO8,DO9
+S-Dry-exchange,1,M,J3,3,L24C,W008,IR and coupon reader,+,1,24L+,,,,
+S-Dry-exchange,1,M,J12,1,L24A,W004,entry seat reader,+,1,24L+,,,,
+S-Dry-exchange,1,M,J12,2,GND,W004,entry seat reader,-,2,0V,,,,
+S-Dry-exchange,1,M,J12,3,DI1,W004,entry seat reader,out,3,M2:DI1,7,25,DIO8,DI1
+S-Dry-exchange,1,M,J12,4,L24A,W005,exit seat reader,+,1,24L+,,,,
+S-Dry-exchange,1,M,J12,5,GND,W005,exit seat reader,-,2,0V,,,,
+S-Dry-exchange,1,M,J12,6,DI2,W005,exit seat reader,out,3,M2:DI2,7,25,DIO8,DI2
+S-Dry-exchange,1,M,J12,7,L24A,W006,entry switch,+,1,24L+,,,,
+S-Dry-exchange,1,M,J12,8,GND,W006,entry switch,-,2,0V,,,,
+S-Dry-exchange,1,M,J12,9,DI3,W006,entry switch,out,3,M2:DI3,7,25,DIO8,DI3
+S-Dry-exchange,1,M,J12,10,L24A,W007,exit switch,+,1,24L+,,,,
+S-Dry-exchange,1,M,J12,11,GND,W007,exit switch,-,2,0V,,,,
+S-Dry-exchange,1,M,J12,12,DI4,W007,exit switch,out,3,M2:DI4,7,25,DIO8,DI4
+S-Reference-witness,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+S-Reference-witness,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+S-Reference-witness,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Reference-witness,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Reference-witness,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+S-Reference-witness,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+S-Reference-witness,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+S-Reference-witness,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+S-Reference-witness,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+S-Reference-witness,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+S-Reference-witness,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+S-Reference-witness,1,M,J4,3,L24C,W007,Climate recorder,+,1,24L+,,,,
+S-Reference-witness,1,M,J4,6,GND,W003,Readhead,-,2,0V,,,,
+S-Reference-witness,1,M,J7,2,GND,W007,Climate recorder,-,2,0V,,,,
+S-Reference-witness,1,M,J9,2,GND,W008,Optical comparator,-,2,0V,,,,
+S-Reference-witness,1,M,J9,3,AI5,W008,Optical comparator,signal +,3,M2:AI5+,1,22,AI8,AI5
+S-Reference-witness,1,M,J9,5,L24D,W008,Optical comparator,+,1,24L+,,,,
+S-Reference-witness,1,M,J10,1,L24D,W002,Vibration pickup,+,1,24L+,,,,
+S-Reference-witness,1,M,J10,2,GND,W002,Vibration pickup,-,2,0V,,,,
+S-Reference-witness,1,M,J10,3,AI7,W002,Vibration pickup,signal +,3,M2:AI1+,1,22,AI8,AI1
+S-Reference-witness,1,M,J10,4,V5F,W003,Readhead,+,1,5V,,,,
+S-Reference-witness,1,M,J10,6,L24D,W004,Balance-100,+,1,24L+,,,,
+S-Reference-witness,1,M,J10,7,GND,W004,Balance-100,-,2,0V,,,,
+S-Reference-witness,1,M,J10,8,AI8,W004,Balance-100,signal +,3,M2:AI2+,1,22,AI8,AI2
+S-Reference-witness,1,M,J11,1,L24D,W005,Balance100,+,1,24L+,,,,
+S-Reference-witness,1,M,J11,2,GND,W005,Balance100,-,2,0V,,,,
+S-Reference-witness,1,M,J11,3,AI9,W005,Balance100,signal +,3,M2:AI3+,1,22,AI8,AI3
+S-Reference-witness,1,M,J11,6,L24D,W006,Balance0,+,1,24L+,,,,
+S-Reference-witness,1,M,J11,7,GND,W006,Balance0,-,2,0V,,,,
+S-Reference-witness,1,M,J11,8,AI10,W006,Balance0,signal +,3,M2:AI4+,1,22,AI8,AI4
+S-Service-cassette,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+S-Service-cassette,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+S-Service-cassette,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Service-cassette,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Service-cassette,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+S-Service-cassette,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+S-Service-cassette,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+S-Service-cassette,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+S-Service-cassette,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+S-Service-cassette,1,M,J3,1,L1A,W008,Reader,-,2,M3:DO9,8,21,DIO8,DO9
+S-Service-cassette,1,M,J3,3,L24C,W008,Reader,+,1,24L+,,,,
+S-Service-cassette,1,M,J5,1,S1A,W007,FluxLatch,+1,1,M4:RL1,8,22,RL8,RL1
+S-Service-cassette,1,M,J5,2,S1B,W007,FluxLatch,+2,2,M4:RL2,8,22,RL8,RL2
+S-Service-cassette,1,M,J10,2,GND,W004,LLoad,button 1 -,2,0V,,,,
+S-Service-cassette,1,M,J10,3,AI7,W004,LLoad,button 1 out,3,M2:AI1,8,20,AI8,AI1
+S-Service-cassette,1,M,J10,4,V5F,W004,LLoad,button 1 +,1,5V,,,,
+S-Service-cassette,1,M,J10,7,GND,W004,LLoad,button 2 -,5,0V,,,,
+S-Service-cassette,1,M,J10,8,AI8,W004,LLoad,button 2 out,6,M2:AI2,8,20,AI8,AI2
+S-Service-cassette,1,M,J10,9,V5F,W004,LLoad,button 2 +,4,5V,,,,
+S-Service-cassette,1,M,J11,2,GND,W005,RLoad,button 1 -,2,0V,,,,
+S-Service-cassette,1,M,J11,3,AI9,W005,RLoad,button 1 out,3,M2:AI3,8,20,AI8,AI3
+S-Service-cassette,1,M,J11,4,V5F,W005,RLoad,button 1 +,1,5V,,,,
+S-Service-cassette,1,M,J11,7,GND,W005,RLoad,button 2 -,5,0V,,,,
+S-Service-cassette,1,M,J11,8,AI10,W005,RLoad,button 2 out,6,M2:AI4,8,20,AI8,AI4
+S-Service-cassette,1,M,J11,9,V5F,W005,RLoad,button 2 +,4,5V,,,,
+S-Service-cassette,1,M,J12,1,L24A,W007,FluxLatch,switch +,4,24L+,,,,
+S-Service-cassette,1,M,J12,2,GND,W007,FluxLatch,-,3,0V,,,,
+S-Service-cassette,1,M,J12,3,DI1,W007,FluxLatch,out,5,M3:DI2,8,21,DIO8,DI2
+S-Service-cassette,1,M,J12,4,L24A,W006,DatumEye,+,1,24L+,,,,
+S-Service-cassette,1,M,J12,5,GND,W006,DatumEye,-,2,0V,,,,
+S-Service-cassette,1,M,J12,6,DI2,W006,DatumEye,out,3,M3:DI1,8,21,DIO8,DI1
+S-Utility-witness,1,M,J1,1,L24IN,feed,main feed of the rail,feed 24L+,,,,,,
+S-Utility-witness,1,M,J1,2,S24IN,feed,main feed of the rail,feed 24S+,,,,,,
+S-Utility-witness,1,M,J1,3,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Utility-witness,1,M,J1,4,GND,feed,main feed of the rail,feed 0V,,,,,,
+S-Utility-witness,1,M,J2,1,BUSA,bus,line of the rail,bus in A,,,,,,
+S-Utility-witness,1,M,J2,2,BUSB,bus,line of the rail,bus in B,,,,,,
+S-Utility-witness,1,M,J2,4,BUSA,bus,line of the rail,bus out A,,,,,,
+S-Utility-witness,1,M,J2,5,BUSB,bus,line of the rail,bus out B,,,,,,
+S-Utility-witness,1,M,J2,3,GND,bus,line of the rail,screen,,,,,,
+S-Utility-witness,1,M,J3,3,L24C,rail,"module that stays, first of a chain",24L+,supply,24L+,,,,
+S-Utility-witness,1,M,J3,6,GND,rail,"module that stays, first of a chain",0V,supply,0V,,,,
+S-Utility-witness,1,M,J4,3,L24C,W002,Base peak integrator,+,1,24L+,,,,
+S-Utility-witness,1,M,J4,6,GND,W006,Dry state recorder,-,2,0V,,,,
+S-Utility-witness,1,M,J7,2,GND,W007,Journal RTC,-,2,0V,,,,
+S-Utility-witness,1,M,J7,5,L24D,W006,Dry state recorder,+,1,24L+,,,,
+S-Utility-witness,1,M,J9,2,GND,W004,Service peak integrator,-,2,0V,,,,
+S-Utility-witness,1,M,J9,3,AI5,W004,Service peak integrator,signal +,3,M2:AI3+,2,23,AI8,AI3
+S-Utility-witness,1,M,J9,7,GND,W008,Luminance eye,-,2,0V,,,,
+S-Utility-witness,1,M,J9,8,AI6,W008,Luminance eye,signal +,3,M2:AI6+,2,23,AI8,AI6
+S-Utility-witness,1,M,J10,2,GND,W005,Vacuum gauge and flow meter,button 1 -,2,0V,,,,
+S-Utility-witness,1,M,J10,3,AI7,W005,Vacuum gauge and flow meter,button 1 out,3,M2:AI4,2,23,AI8,AI4
+S-Utility-witness,1,M,J10,4,V5F,W005,Vacuum gauge and flow meter,button 1 +,1,5V,,,,
+S-Utility-witness,1,M,J10,7,GND,W005,Vacuum gauge and flow meter,button 2 -,5,0V,,,,
+S-Utility-witness,1,M,J10,8,AI8,W005,Vacuum gauge and flow meter,button 2 out,6,M2:AI5,2,23,AI8,AI5
+S-Utility-witness,1,M,J10,9,V5F,W005,Vacuum gauge and flow meter,button 2 +,4,5V,,,,
+S-Utility-witness,1,M,J11,2,GND,W002,Base peak integrator,-,2,0V,,,,
+S-Utility-witness,1,M,J11,3,AI9,W002,Base peak integrator,signal +,3,M2:AI1+,2,23,AI8,AI1
+S-Utility-witness,1,M,J11,7,GND,W003,Process peak integrator,-,2,0V,,,,
+S-Utility-witness,1,M,J11,8,AI10,W003,Process peak integrator,signal +,3,M2:AI2+,2,23,AI8,AI2
+S-Utility-witness,1,M,J12,1,L24A,W007,Journal RTC,+,1,24L+,,,,
+S-Utility-witness,1,M,J14,1,L24B,W003,Process peak integrator,+,1,24L+,,,,
+S-Utility-witness,1,M,J14,4,L24B,W004,Service peak integrator,+,1,24L+,,,,
+S-Utility-witness,1,M,J14,7,L24B,W008,Luminance eye,+,1,24L+,,,,

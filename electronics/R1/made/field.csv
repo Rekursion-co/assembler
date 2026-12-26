@@ -1,0 +1,65 @@
+pad,net_M,net_N,x_mm,y_mm,use
+1,,,-73.27,-39.37,
+2,,,-73.27,-36.83,
+3,GND,GND,-73.27,-34.29,
+4,GND,GND,-73.27,-31.75,
+5,GND,GND,-73.27,-29.21,
+6,GND,GND,-73.27,-26.67,
+7,L24IN,L24IN,-73.27,-24.13,"24 V electronics, before the protection"
+8,L24IN,L24IN,-73.27,-21.59,"24 V electronics, before the protection"
+9,S24IN,S24IN,-73.27,-19.05,"24 V switched, before the protection"
+10,S24IN,S24IN,-73.27,-16.51,"24 V switched, before the protection"
+11,V12,,-73.27,-13.97,
+12,V5,V5,-73.27,-11.43,
+13,V33,V33,-73.27,-8.89,
+14,NRST,NRST,-73.27,-6.35,
+15,SWDIO,SWDIO,-73.27,-3.81,
+16,SWCLK,SWCLK,-73.27,-1.27,
+17,BUSA,BUSA,-73.27,1.27,
+18,BUSB,BUSB,-73.27,3.81,
+19,TYPE,TYPE,-73.27,6.35,10 kOhm to 0 V says: this is an R1
+20,AO1,,-73.27,8.89,current output at the plug
+21,AO2,,-73.27,11.43,current output at the plug
+22,AO3,,-73.27,13.97,current output at the plug
+23,AO4,,-73.27,16.51,current output at the plug
+24,AO5,DI24,-73.27,19.05,"current output at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+25,S1A,S1A,-73.27,21.59,"output, cut by a stop"
+26,S1B,S1B,-73.27,24.13,"output, cut by a stop"
+27,S2A,S2A,-73.27,26.67,"output, cut by a stop"
+28,S2B,S2B,-73.27,29.21,"output, cut by a stop"
+29,S3A,S3A,-73.27,31.75,"output, cut by a stop"
+30,S3B,S3B,-73.27,34.29,"output, cut by a stop"
+31,S4A,S4A,-73.27,36.83,"output, cut by a stop"
+32,S4B,S4B,-73.27,39.37,"output, cut by a stop"
+33,DI1,DI1,-70.73,-39.37,"input for 24 V, before its resistor"
+34,DI2,DI2,-70.73,-36.83,"input for 24 V, before its resistor"
+35,DI3,DI3,-70.73,-34.29,"input for 24 V, before its resistor"
+36,DI4,DI4,-70.73,-31.75,"input for 24 V, before its resistor"
+37,DI5,DI5,-70.73,-29.21,"input for 24 V, before its resistor"
+38,DI6,DI6,-70.73,-26.67,"input for 24 V, before its resistor"
+39,DI7,DI7,-70.73,-24.13,"input for 24 V, before its resistor"
+40,DI8,DI8,-70.73,-21.59,"input for 24 V, before its resistor"
+41,DI9,DI9,-70.73,-19.05,"input for 24 V, before its resistor"
+42,DI10,DI10,-70.73,-16.51,"input for 24 V, before its resistor"
+43,DI11,DI11,-70.73,-13.97,"input for 24 V, before its resistor"
+44,DI12,DI12,-70.73,-11.43,"input for 24 V, before its resistor"
+45,AI1,DI13,-70.73,-8.89,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+46,AI2,DI14,-70.73,-6.35,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+47,AI3,DI15,-70.73,-3.81,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+48,AI4,DI16,-70.73,-1.27,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+49,AI5,DI17,-70.73,1.27,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+50,AI6,DI18,-70.73,3.81,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+51,AI7,DI19,-70.73,6.35,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+52,AI8,DI20,-70.73,8.89,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+53,AI9,DI21,-70.73,11.43,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+54,AI10,DI22,-70.73,13.97,"analog input at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+55,AO6,DI23,-70.73,16.51,"current output at the plug. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+56,TERM,TERM,-70.73,19.05,end of the 100 Ohm resistor of the bus
+57,L1A,DI25,-70.73,21.59,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+58,L1B,DI26,-70.73,24.13,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+59,L2A,DI27,-70.73,26.67,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+60,L2B,DI28,-70.73,29.21,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+61,L3A,DI29,-70.73,31.75,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+62,L3B,DI30,-70.73,34.29,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+63,L4A,DI31,-70.73,36.83,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"
+64,L4B,DI32,-70.73,39.37,"output. Board N: input for 24 V, before its resistor, through 1.5 kOhm"

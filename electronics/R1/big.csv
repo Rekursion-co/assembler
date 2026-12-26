@@ -1,0 +1,22 @@
+ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies
+U14,SN74HC165DR,-51.6,-20.2,180,9.9,6.0,1.75,0.148,505,1,L2,8,"pin 1 at the round holes, behind (quadrant Q1): data sheet, tape drawing"
+U15,SN74HC165DR,-18.3,-20.2,180,9.9,6.0,1.75,0.148,505,1,L2,8,"pin 1 at the round holes, behind (quadrant Q1): data sheet, tape drawing"
+U12,SN74HC595DR,-36.8,26.2,0,9.9,6.0,1.75,0.318,505,1,L3,8,"pin 1 at the round holes, behind (quadrant Q1): data sheet, tape drawing"
+U13,SN74HC595DR,1.3,26.2,0,9.9,6.0,1.75,0.318,505,1,L3,8,"pin 1 at the round holes, behind (quadrant Q1): data sheet, tape drawing"
+J2,3025WVS-2x03DP,73.5,37.6,270,14.45,11.26,12.0,1.975,505,1,L4,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J3,3025WVS-2x03DP,-46.3,53.5,0,14.45,11.26,12.0,1.975,505,1,L4,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J4,3025WVS-2x03DP,-28.7,53.5,0,14.45,11.26,12.0,1.975,505,1,L4,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J5,X3025WVS-2x04D-LPSW,-9.6,53.5,0,17.45,11.26,12.0,3.13,505,1,L5,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J6,X3025WVS-2x04D-LPSW,11.0,53.5,0,17.45,11.26,12.0,3.13,505,1,L5,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J12,3025WVS-2x06DP,-54.6,-53.5,180,23.45,11.26,12.0,2.805,505,1,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J13,3025WVS-2x06DP,-28.0,-53.5,180,23.45,11.26,12.0,2.805,505,1,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J14,3025WVS-2x06DP,-1.4,-53.5,180,23.45,11.26,12.0,2.805,505,1,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+U18,STM32G070CBT6,8.0,-6.5,90,9.0,9.0,1.6,0.17,505,1,P1,11,our own insert for the pocket plate: pin 1 at -x +y
+L1,FXL0630-220-M,-34.6,11.2,0,7.1,6.6,3.0,1.018,505,2,L2,12,ends across the tape: data sheet page 107. Has no right way round
+L2,FXL0630-220-M,37.8,15.8,0,7.1,6.6,3.0,1.018,505,2,L2,12,ends across the tape: data sheet page 107. Has no right way round
+J1,3025WVS-2x02DP,-62.4,53.5,0,11.45,11.26,12.0,1.0,505,2,L4,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J7,3025WVS-2x05DP,33.1,53.5,0,20.45,11.26,12.0,2.585,505,2,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J8,3025WVS-2x05DP,56.7,53.5,0,20.45,11.26,12.0,2.585,505,2,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J9,3025WVS-2x05DP,73.5,17.0,270,20.45,11.26,12.0,2.585,505,2,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J10,3025WVS-2x05DP,73.5,-6.5,270,20.45,11.26,12.0,2.585,505,2,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"
+J11,3025WVS-2x05DP,73.5,-30.0,270,20.45,11.26,12.0,2.585,505,2,L6,16,"assumed: long side across the tape, latch away from the feed. The maker does not show it. Look at the first reel"

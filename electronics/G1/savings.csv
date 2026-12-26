@@ -1,0 +1,19 @@
+name,value,unit,what,source
+old.EX-14A-PN,124.43,USD,"6 of 13 x 20.7391, bought today, basis similar",design/data/cost_lines.csv
+old.EX-19B-PN,881.68,USD,"34 of 36 x 25.9319, bought today, basis similar",design/data/cost_lines.csv
+bought.replaced_USD,1006.12,USD,what the sensors that are replaced cost today,sum
+boards.factory,74,sensors,fitted in one factory,use.csv
+boards.all,84,sensors,"made for it: 3 panels, the rest are spares",panel.csv
+board.parts_USD,2.86,USD,"electronic parts, mean of one sensor",parts.csv
+board.bare_USD,0.07,USD,"share of the panel, mean of one sensor",parts.csv
+board.assembly_USD,1.43,USD,"placing and soldering by a board house, mean of one sensor",parts.csv
+board.side_USD,0.64,USD,"lenses, mirrors, printed parts, screws and wire, mean of one sensor",parts.csv
+board.each_USD,5.0,USD,"one sensor, board soldered by a board house, put together here",parts.csv
+board.each_here_USD,3.57,USD,the same sensor made here,parts.csv
+g1.first_factory_USD,419.6,USD,"84 sensors, boards from a board house",sum
+g1.made_here_USD,299.71,USD,84 sensors made here,sum
+saving.first_factory_USD,586.52,USD,"saving of one factory, boards from a board house. Without N21, N22 and the hours of people",difference
+saving.made_here_USD,706.41,USD,"saving of one factory, boards made here. Without N21, N22 and the hours of people",difference
+share.exact,57.2,%,of the money for G1 (first factory) rests on prices of the kind: exact,parts.csv
+share.similar,30.0,%,of the money for G1 (first factory) rests on prices of the kind: similar,parts.csv
+share.guess,12.8,%,of the money for G1 (first factory) rests on prices of the kind: guess,parts.csv

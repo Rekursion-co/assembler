@@ -4,7 +4,7 @@ rules: a job is written to the disk before it is sent, and is never sent twice. 
 N18 carries the board to N16, N08 and N09. It stands still at each of them until that machine has finished and is home again (column "at").
 """
 
-import csv, json, os, pathlib, re, sys
+import csv, json, os, pathlib, re, sys, time
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -96,11 +96,16 @@ class Line:
         """On the disk before anything moves. A power cut leaves the old file or the new one, never half of one."""
         if not s.path:
             return
-        t = s.path.with_suffix('.new')
+        t = s.path.with_name(s.path.name + '.new')
         with open(t, 'w', encoding='utf-8') as f:
             json.dump(dict(unit=s.unit, steps=s.st), f)
             f.flush()
             os.fsync(f.fileno())
+        for _ in range(20):
+            try:
+                return os.replace(t, s.path)
+            except PermissionError:  # only on Windows, where a virus scanner may hold a fresh file for a moment
+                time.sleep(0.05)
         os.replace(t, s.path)
 
     # --- orders of a person. They give '' or why not ---

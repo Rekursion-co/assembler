@@ -205,6 +205,8 @@ class Aim:
         e = [a - b - c for a, b, c in zip(x[:2], L['zero'], been)]
         m = [-v for v in solve(L['J'], [math.cos(math.radians(x[2])), math.sin(math.radians(x[2]))])]
         off = half(math.degrees(math.atan2(m[1], m[0])) - f0 * way - q['long'])
+        if q.get('square'):  # both sides are equally long, the picture may take either
+            off = (off + 45.0) % 90.0 - 45.0
         at = [-v for v in solve(L['J'], e)]  # the part stands so far beside the nozzle, at this turn of the nozzle
         if math.hypot(*at) > q['reach']:
             return 'bad', {}, f'the part hangs {math.hypot(*at):.2f} mm beside the nozzle'

@@ -1,0 +1,18 @@
+name,value,unit,what,source
+old.E2S-W15 1M,547.03,USD,"20 x 27.3517, bought today, basis similar",design/data/cost_lines.csv
+old.PR08-2DP,153.09,USD,"7 x 21.8700, bought today, basis exact",design/data/cost_lines.csv
+bought.replaced_USD,700.12,USD,what these sensors of one factory cost today,sum
+boards.factory,27,pieces,"places in one line, see fit.csv",design/data/cost_lines.csv
+boards.panels,2,panels,16 pieces on each,circuit.py
+boards.all,32,pieces,5 spare,product
+board.parts_USD,2.20,USD,parts of one piece,parts.csv
+board.bare_USD,0.13,USD,bare board of one piece,parts.csv
+board.assembly_USD,2.97,USD,"placing and soldering by a board house, one piece",parts.csv
+board.side_USD,1.38,USD,what is not on the board: printed holder and 1 m of cable,parts.csv
+board.each_USD,6.68,USD,"one piece, bought from a board house",parts.csv
+board.each_here_USD,3.71,USD,"one piece made here: parts, bare board and material only",parts.csv
+saving.first_factory_USD,486.28,USD,32 pieces bought from others,difference
+saving.made_here_USD,581.33,USD,32 pieces made here,difference
+share.exact,32.9,%,of the money for one piece rests on prices of the kind: exact,parts.csv
+share.similar,65.3,%,of the money for one piece rests on prices of the kind: similar,parts.csv
+share.guess,1.8,%,of the money for one piece rests on prices of the kind: guess,parts.csv

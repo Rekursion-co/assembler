@@ -1,0 +1,254 @@
+machine,load,lane,ref,kind,value,x_mm,y_mm,turn_deg
+N08,1,12 mm lane 1,F1,PTC,SMD1812B110TF/33,-58.0,15.8,0
+N08,1,12 mm lane 1,F2,PTC,SMD1812B110TF/33,-58.0,11.8,0
+N08,1,12 mm lane 1,F5,PTC,SMD1812B110TF/33,14.6,16.0,0
+N08,1,12 mm lane 1,F6,PTC,SMD1812B110TF/33,14.6,19.8,0
+N08,1,12 mm lane 1,F7,PTC,SMD1812B110TF/33,-12.0,29.3,0
+N08,1,12 mm lane 1,F8,PTC,SMD1812B110TF/33,14.2,29.3,0
+N08,1,12 mm lane 2,U5,DRV,DRV8870DDAR,-4.6,38.3,90
+N08,1,12 mm lane 2,U6,DRV,DRV8870DDAR,-14.6,38.3,90
+N08,1,12 mm lane 2,U7,DRV,DRV8870DDAR,16.0,38.3,90
+N08,1,12 mm lane 2,U8,DRV,DRV8870DDAR,6.0,38.3,90
+N08,1,8 mm lane 1,C10,C100N,100 nF 50 V X7R,-1.6,43.7,90
+N08,1,8 mm lane 1,C102,C100N,100 nF 50 V X7R,33.0,-6.1,0
+N08,1,8 mm lane 1,C11,C100N,100 nF 50 V X7R,-11.6,43.7,90
+N08,1,8 mm lane 1,C13,C100N,100 nF 50 V X7R,19.0,43.7,90
+N08,1,8 mm lane 1,C14,C100N,100 nF 50 V X7R,9.0,43.7,90
+N08,1,8 mm lane 1,C36,C100N,100 nF 50 V X7R,-5.3,27.8,90
+N08,1,8 mm lane 1,C37,C100N,100 nF 50 V X7R,-23.5,24.6,90
+N08,1,8 mm lane 1,C38,C100N,100 nF 50 V X7R,-57.6,-33.3,0
+N08,1,8 mm lane 1,C39,C100N,100 nF 50 V X7R,-57.6,-31.05,0
+N08,1,8 mm lane 1,C40,C100N,100 nF 50 V X7R,-57.6,-28.8,0
+N08,1,8 mm lane 1,C41,C100N,100 nF 50 V X7R,-57.6,-26.55,0
+N08,1,8 mm lane 1,C42,C100N,100 nF 50 V X7R,-43.0,-33.3,0
+N08,1,8 mm lane 1,C43,C100N,100 nF 50 V X7R,-43.0,-31.05,0
+N08,1,8 mm lane 1,C44,C100N,100 nF 50 V X7R,-43.0,-28.8,0
+N08,1,8 mm lane 1,C45,C100N,100 nF 50 V X7R,-43.0,-26.55,0
+N08,1,8 mm lane 1,C46,C100N,100 nF 50 V X7R,-44.8,-20.2,90
+N08,1,8 mm lane 1,C47,C100N,100 nF 50 V X7R,-24.3,-33.3,0
+N08,1,8 mm lane 1,C48,C100N,100 nF 50 V X7R,-24.3,-31.05,0
+N08,1,8 mm lane 1,C49,C100N,100 nF 50 V X7R,-24.3,-28.8,0
+N08,1,8 mm lane 1,C50,C100N,100 nF 50 V X7R,-24.3,-26.55,0
+N08,1,8 mm lane 1,C51,C100N,100 nF 50 V X7R,-9.7,-33.3,0
+N08,1,8 mm lane 1,C52,C100N,100 nF 50 V X7R,-9.7,-31.05,0
+N08,1,8 mm lane 1,C53,C100N,100 nF 50 V X7R,-9.7,-28.8,0
+N08,1,8 mm lane 1,C54,C100N,100 nF 50 V X7R,-9.7,-26.55,0
+N08,1,8 mm lane 1,C55,C100N,100 nF 50 V X7R,-11.5,-20.2,90
+N08,1,8 mm lane 1,C56,C100N,100 nF 50 V X7R,42.3,-33.3,0
+N08,1,8 mm lane 1,C57,C100N,100 nF 50 V X7R,42.3,-31.05,0
+N08,1,8 mm lane 1,C58,C100N,100 nF 50 V X7R,42.3,-28.8,0
+N08,1,8 mm lane 1,C59,C100N,100 nF 50 V X7R,42.3,-26.55,0
+N08,1,8 mm lane 1,C60,C100N,100 nF 50 V X7R,56.9,-33.3,0
+N08,1,8 mm lane 1,C61,C100N,100 nF 50 V X7R,56.9,-31.05,0
+N08,1,8 mm lane 1,C62,C100N,100 nF 50 V X7R,56.9,-28.8,0
+N08,1,8 mm lane 1,C63,C100N,100 nF 50 V X7R,56.9,-26.55,0
+N08,1,8 mm lane 1,C64,C100N,100 nF 50 V X7R,55.1,-20.2,90
+N08,1,8 mm lane 1,C65,C100N,100 nF 50 V X7R,9.0,-33.3,0
+N08,1,8 mm lane 1,C66,C100N,100 nF 50 V X7R,9.0,-31.05,0
+N08,1,8 mm lane 1,C67,C100N,100 nF 50 V X7R,9.0,-28.8,0
+N08,1,8 mm lane 1,C68,C100N,100 nF 50 V X7R,9.0,-26.55,0
+N08,1,8 mm lane 1,C69,C100N,100 nF 50 V X7R,23.6,-33.3,0
+N08,1,8 mm lane 1,C70,C100N,100 nF 50 V X7R,23.6,-31.05,0
+N08,1,8 mm lane 1,C71,C100N,100 nF 50 V X7R,23.6,-28.8,0
+N08,1,8 mm lane 1,C72,C100N,100 nF 50 V X7R,23.6,-26.55,0
+N08,1,8 mm lane 1,C73,C100N,100 nF 50 V X7R,21.8,-20.2,90
+N08,1,8 mm lane 1,C74,C100N,100 nF 50 V X7R,9.0,-14.1,0
+N08,1,8 mm lane 1,C76,C100N,100 nF 50 V X7R,12.4,-14.1,0
+N08,1,8 mm lane 1,C77,C100N,100 nF 50 V X7R,16.3,25.7,0
+N08,1,8 mm lane 1,C78,C100N,100 nF 50 V X7R,16.3,23.7,0
+N08,1,8 mm lane 1,C82,C100N,100 nF 50 V X7R,-44.0,16.0,0
+N08,1,8 mm lane 1,C88,C100N,100 nF 50 V X7R,-39.8,8.4,90
+N08,1,8 mm lane 2,R101,R1K5,1.5 kOhm 1 %,-5.95,-26.55,180
+N08,1,8 mm lane 2,R104,R1K5,1.5 kOhm 1 %,46.05,-33.3,180
+N08,1,8 mm lane 2,R106,R1K5,1.5 kOhm 1 %,46.05,-31.05,180
+N08,1,8 mm lane 2,R108,R1K5,1.5 kOhm 1 %,46.05,-28.8,180
+N08,1,8 mm lane 2,R110,R1K5,1.5 kOhm 1 %,46.05,-26.55,180
+N08,1,8 mm lane 2,R112,R1K5,1.5 kOhm 1 %,60.65,-33.3,180
+N08,1,8 mm lane 2,R114,R1K5,1.5 kOhm 1 %,60.65,-31.05,180
+N08,1,8 mm lane 2,R116,R1K5,1.5 kOhm 1 %,60.65,-28.8,180
+N08,1,8 mm lane 2,R118,R1K5,1.5 kOhm 1 %,60.65,-26.55,180
+N08,1,8 mm lane 2,R120,R1K5,1.5 kOhm 1 %,12.75,-33.3,180
+N08,1,8 mm lane 2,R122,R1K5,1.5 kOhm 1 %,12.75,-31.05,180
+N08,1,8 mm lane 2,R124,R1K5,1.5 kOhm 1 %,12.75,-28.8,180
+N08,1,8 mm lane 2,R126,R1K5,1.5 kOhm 1 %,12.75,-26.55,180
+N08,1,8 mm lane 2,R128,R1K5,1.5 kOhm 1 %,27.35,-33.3,180
+N08,1,8 mm lane 2,R130,R1K5,1.5 kOhm 1 %,27.35,-31.05,180
+N08,1,8 mm lane 2,R132,R1K5,1.5 kOhm 1 %,27.35,-28.8,180
+N08,1,8 mm lane 2,R134,R1K5,1.5 kOhm 1 %,27.35,-26.55,180
+N08,1,8 mm lane 2,R135,R1K5,1.5 kOhm 1 %,-5.0,-8.5,0
+N08,1,8 mm lane 2,R136,R1K5,1.5 kOhm 1 %,-5.0,-10.3,0
+N08,1,8 mm lane 2,R149,R1K5,1.5 kOhm 1 %,-46.2,7.4,270
+N08,1,8 mm lane 2,R160,R1K5,1.5 kOhm 1 %,-66.4,-9.5,180
+N08,1,8 mm lane 2,R161,R1K5,1.5 kOhm 1 %,-66.4,-7.65,180
+N08,1,8 mm lane 2,R162,R1K5,1.5 kOhm 1 %,-66.4,-5.8,180
+N08,1,8 mm lane 2,R163,R1K5,1.5 kOhm 1 %,-66.4,-3.95,180
+N08,1,8 mm lane 2,R164,R1K5,1.5 kOhm 1 %,-66.4,-2.1,180
+N08,1,8 mm lane 2,R165,R1K5,1.5 kOhm 1 %,-66.4,-0.25,180
+N08,1,8 mm lane 2,R166,R1K5,1.5 kOhm 1 %,-66.4,1.6,180
+N08,1,8 mm lane 2,R167,R1K5,1.5 kOhm 1 %,-66.4,3.45,180
+N08,1,8 mm lane 2,R168,R1K5,1.5 kOhm 1 %,-66.4,5.3,180
+N08,1,8 mm lane 2,R169,R1K5,1.5 kOhm 1 %,-66.4,7.15,180
+N08,1,8 mm lane 2,R170,R1K5,1.5 kOhm 1 %,-66.4,9.0,180
+N08,1,8 mm lane 2,R171,R1K5,1.5 kOhm 1 %,-66.4,10.85,180
+N08,1,8 mm lane 2,R172,R1K5,1.5 kOhm 1 %,-66.4,12.7,180
+N08,1,8 mm lane 2,R173,R1K5,1.5 kOhm 1 %,-66.4,14.55,180
+N08,1,8 mm lane 2,R174,R1K5,1.5 kOhm 1 %,-66.4,16.4,180
+N08,1,8 mm lane 2,R175,R1K5,1.5 kOhm 1 %,-66.4,18.25,180
+N08,1,8 mm lane 2,R176,R1K5,1.5 kOhm 1 %,-66.4,20.1,180
+N08,1,8 mm lane 2,R177,R1K5,1.5 kOhm 1 %,-66.4,21.95,180
+N08,1,8 mm lane 2,R178,R1K5,1.5 kOhm 1 %,-66.4,23.8,180
+N08,1,8 mm lane 2,R179,R1K5,1.5 kOhm 1 %,-66.4,25.65,180
+N08,1,8 mm lane 2,R71,R1K5,1.5 kOhm 1 %,-53.85,-33.3,180
+N08,1,8 mm lane 2,R73,R1K5,1.5 kOhm 1 %,-53.85,-31.05,180
+N08,1,8 mm lane 2,R75,R1K5,1.5 kOhm 1 %,-53.85,-28.8,180
+N08,1,8 mm lane 2,R77,R1K5,1.5 kOhm 1 %,-53.85,-26.55,180
+N08,1,8 mm lane 2,R79,R1K5,1.5 kOhm 1 %,-39.25,-33.3,180
+N08,1,8 mm lane 2,R81,R1K5,1.5 kOhm 1 %,-39.25,-31.05,180
+N08,1,8 mm lane 2,R83,R1K5,1.5 kOhm 1 %,-39.25,-28.8,180
+N08,1,8 mm lane 2,R85,R1K5,1.5 kOhm 1 %,-39.25,-26.55,180
+N08,1,8 mm lane 2,R87,R1K5,1.5 kOhm 1 %,-20.55,-33.3,180
+N08,1,8 mm lane 2,R89,R1K5,1.5 kOhm 1 %,-20.55,-31.05,180
+N08,1,8 mm lane 2,R91,R1K5,1.5 kOhm 1 %,-20.55,-28.8,180
+N08,1,8 mm lane 2,R93,R1K5,1.5 kOhm 1 %,-20.55,-26.55,180
+N08,1,8 mm lane 2,R95,R1K5,1.5 kOhm 1 %,-5.95,-33.3,180
+N08,1,8 mm lane 2,R97,R1K5,1.5 kOhm 1 %,-5.95,-31.05,180
+N08,1,8 mm lane 2,R99,R1K5,1.5 kOhm 1 %,-5.95,-28.8,180
+N08,1,8 mm lane 3,R1,R100K,100 kOhm 0.1 % 25 ppm,-59.0,32.0,0
+N08,1,8 mm lane 3,R137,R100K,100 kOhm 0.1 % 25 ppm,10.4,25.7,0
+N08,1,8 mm lane 3,R139,R100K,100 kOhm 0.1 % 25 ppm,10.4,23.7,0
+N08,1,8 mm lane 3,R144,R100K,100 kOhm 0.1 % 25 ppm,-49.2,8.6,0
+N08,1,8 mm lane 3,R145,R100K,100 kOhm 0.1 % 25 ppm,-49.2,6.9,0
+N08,1,8 mm lane 3,R146,R100K,100 kOhm 0.1 % 25 ppm,-37.8,6.0,0
+N08,1,8 mm lane 3,R2,R100K,100 kOhm 0.1 % 25 ppm,-65.8,32.0,0
+N08,1,8 mm lane 4,R100,R8K06,8.06 kOhm 1 %,-16.7,-26.55,0
+N08,1,8 mm lane 4,R103,R8K06,8.06 kOhm 1 %,35.3,-33.3,0
+N08,1,8 mm lane 4,R105,R8K06,8.06 kOhm 1 %,35.3,-31.05,0
+N08,1,8 mm lane 4,R107,R8K06,8.06 kOhm 1 %,35.3,-28.8,0
+N08,1,8 mm lane 4,R109,R8K06,8.06 kOhm 1 %,35.3,-26.55,0
+N08,1,8 mm lane 4,R111,R8K06,8.06 kOhm 1 %,49.9,-33.3,0
+N08,1,8 mm lane 4,R113,R8K06,8.06 kOhm 1 %,49.9,-31.05,0
+N08,1,8 mm lane 4,R115,R8K06,8.06 kOhm 1 %,49.9,-28.8,0
+N08,1,8 mm lane 4,R117,R8K06,8.06 kOhm 1 %,49.9,-26.55,0
+N08,1,8 mm lane 4,R119,R8K06,8.06 kOhm 1 %,2.0,-33.3,0
+N08,1,8 mm lane 4,R121,R8K06,8.06 kOhm 1 %,2.0,-31.05,0
+N08,1,8 mm lane 4,R123,R8K06,8.06 kOhm 1 %,2.0,-28.8,0
+N08,1,8 mm lane 4,R125,R8K06,8.06 kOhm 1 %,2.0,-26.55,0
+N08,1,8 mm lane 4,R127,R8K06,8.06 kOhm 1 %,16.6,-33.3,0
+N08,1,8 mm lane 4,R129,R8K06,8.06 kOhm 1 %,16.6,-31.05,0
+N08,1,8 mm lane 4,R131,R8K06,8.06 kOhm 1 %,16.6,-28.8,0
+N08,1,8 mm lane 4,R133,R8K06,8.06 kOhm 1 %,16.6,-26.55,0
+N08,1,8 mm lane 4,R147,R8K06,8.06 kOhm 1 %,-42.8,7.4,270
+N08,1,8 mm lane 4,R148,R8K06,8.06 kOhm 1 %,-44.5,7.4,270
+N08,1,8 mm lane 4,R3,R8K06,8.06 kOhm 1 %,-58.0,22.0,0
+N08,1,8 mm lane 4,R4,R8K06,8.06 kOhm 1 %,-58.0,19.8,0
+N08,1,8 mm lane 4,R70,R8K06,8.06 kOhm 1 %,-64.6,-33.3,0
+N08,1,8 mm lane 4,R72,R8K06,8.06 kOhm 1 %,-64.6,-31.05,0
+N08,1,8 mm lane 4,R74,R8K06,8.06 kOhm 1 %,-64.6,-28.8,0
+N08,1,8 mm lane 4,R76,R8K06,8.06 kOhm 1 %,-64.6,-26.55,0
+N08,1,8 mm lane 4,R78,R8K06,8.06 kOhm 1 %,-50.0,-33.3,0
+N08,1,8 mm lane 4,R80,R8K06,8.06 kOhm 1 %,-50.0,-31.05,0
+N08,1,8 mm lane 4,R82,R8K06,8.06 kOhm 1 %,-50.0,-28.8,0
+N08,1,8 mm lane 4,R84,R8K06,8.06 kOhm 1 %,-50.0,-26.55,0
+N08,1,8 mm lane 4,R86,R8K06,8.06 kOhm 1 %,-31.3,-33.3,0
+N08,1,8 mm lane 4,R88,R8K06,8.06 kOhm 1 %,-31.3,-31.05,0
+N08,1,8 mm lane 4,R90,R8K06,8.06 kOhm 1 %,-31.3,-28.8,0
+N08,1,8 mm lane 4,R92,R8K06,8.06 kOhm 1 %,-31.3,-26.55,0
+N08,1,8 mm lane 4,R94,R8K06,8.06 kOhm 1 %,-16.7,-33.3,0
+N08,1,8 mm lane 4,R96,R8K06,8.06 kOhm 1 %,-16.7,-31.05,0
+N08,1,8 mm lane 4,R98,R8K06,8.06 kOhm 1 %,-16.7,-28.8,0
+N08,1,8 mm lane 5,H1,LED,red 620 nm,-54.5,22.0,0
+N08,1,8 mm lane 5,H10,LED,red 620 nm,-46.5,-26.55,0
+N08,1,8 mm lane 5,H11,LED,red 620 nm,-27.8,-33.3,0
+N08,1,8 mm lane 5,H12,LED,red 620 nm,-27.8,-31.05,0
+N08,1,8 mm lane 5,H13,LED,red 620 nm,-27.8,-28.8,0
+N08,1,8 mm lane 5,H14,LED,red 620 nm,-27.8,-26.55,0
+N08,1,8 mm lane 5,H15,LED,red 620 nm,-13.2,-33.3,0
+N08,1,8 mm lane 5,H16,LED,red 620 nm,-13.2,-31.05,0
+N08,1,8 mm lane 5,H17,LED,red 620 nm,-13.2,-28.8,0
+N08,1,8 mm lane 5,H18,LED,red 620 nm,-13.2,-26.55,0
+N08,1,8 mm lane 5,H19,LED,red 620 nm,38.8,-33.3,0
+N08,1,8 mm lane 5,H2,LED,red 620 nm,-54.5,19.8,0
+N08,1,8 mm lane 5,H20,LED,red 620 nm,38.8,-31.05,0
+N08,1,8 mm lane 5,H21,LED,red 620 nm,38.8,-28.8,0
+N08,1,8 mm lane 5,H22,LED,red 620 nm,38.8,-26.55,0
+N08,1,8 mm lane 5,H23,LED,red 620 nm,53.4,-33.3,0
+N08,1,8 mm lane 5,H24,LED,red 620 nm,53.4,-31.05,0
+N08,1,8 mm lane 5,H25,LED,red 620 nm,53.4,-28.8,0
+N08,1,8 mm lane 5,H26,LED,red 620 nm,53.4,-26.55,0
+N08,1,8 mm lane 5,H27,LED,red 620 nm,5.5,-33.3,0
+N08,1,8 mm lane 5,H28,LED,red 620 nm,5.5,-31.05,0
+N08,1,8 mm lane 5,H29,LED,red 620 nm,5.5,-28.8,0
+N08,1,8 mm lane 5,H3,LED,red 620 nm,-61.1,-33.3,0
+N08,1,8 mm lane 5,H30,LED,red 620 nm,5.5,-26.55,0
+N08,1,8 mm lane 5,H31,LED,red 620 nm,20.1,-33.3,0
+N08,1,8 mm lane 5,H32,LED,red 620 nm,20.1,-31.05,0
+N08,1,8 mm lane 5,H33,LED,red 620 nm,20.1,-28.8,0
+N08,1,8 mm lane 5,H34,LED,red 620 nm,20.1,-26.55,0
+N08,1,8 mm lane 5,H35,LED,red 620 nm,-8.0,-8.5,180
+N08,1,8 mm lane 5,H36,LED,red 620 nm,-8.0,-10.3,180
+N08,1,8 mm lane 5,H4,LED,red 620 nm,-61.1,-31.05,0
+N08,1,8 mm lane 5,H5,LED,red 620 nm,-61.1,-28.8,0
+N08,1,8 mm lane 5,H6,LED,red 620 nm,-61.1,-26.55,0
+N08,1,8 mm lane 5,H7,LED,red 620 nm,-46.5,-33.3,0
+N08,1,8 mm lane 5,H8,LED,red 620 nm,-46.5,-31.05,0
+N08,1,8 mm lane 5,H9,LED,red 620 nm,-46.5,-28.8,0
+N08,2,12 mm lane 1,T1,PFET,UT4421G,-59.408,39.4,90
+N08,2,12 mm lane 1,T2,PFET,UT4421G,-65.392,39.4,90
+N08,2,12 mm lane 2,D21,SCH,SS54,-36.6,16.4,0
+N08,2,12 mm lane 3,D1,TVS,SMBJ26A,-59.0,45.1,180
+N08,2,12 mm lane 3,D3,TVS,SMBJ26A,-65.8,45.1,0
+N08,2,8 mm lane 1,C1,C10U,10 uF 50 V X5R,-59.0,29.6,0
+N08,2,8 mm lane 1,C12,C10U,10 uF 50 V X5R,-9.6,33.1,0
+N08,2,8 mm lane 1,C15,C10U,10 uF 50 V X5R,11.0,33.1,0
+N08,2,8 mm lane 1,C2,C10U,10 uF 50 V X5R,-65.8,29.6,0
+N08,2,8 mm lane 1,C3,C10U,10 uF 50 V X5R,-59.0,27.1,0
+N08,2,8 mm lane 1,C80,C10U,10 uF 50 V X5R,-49.6,13.3,90
+N08,2,8 mm lane 1,C81,C10U,10 uF 50 V X5R,-51.9,13.3,90
+N08,2,8 mm lane 1,C83,C10U,10 uF 50 V X5R,-28.8,14.4,90
+N08,2,8 mm lane 1,C84,C10U,10 uF 50 V X5R,-26.45,14.4,90
+N08,2,8 mm lane 1,C85,C10U,10 uF 50 V X5R,-24.1,14.4,90
+N08,2,8 mm lane 1,C86,C10U,10 uF 50 V X5R,-28.8,9.7,90
+N08,2,8 mm lane 1,C87,C10U,10 uF 50 V X5R,-26.45,9.7,90
+N08,2,8 mm lane 1,C91,C10U,10 uF 50 V X5R,-21.5,-0.8,0
+N08,2,8 mm lane 3,R159,R100R,100 Ohm 0.1 % 25 ppm 1/8 W,34.0,-14.8,0
+N08,2,8 mm lane 4,R102,R10K,10 kOhm 1 %,-9.7,-20.2,90
+N08,2,8 mm lane 4,R138,R10K,10 kOhm 1 %,13.35,25.7,0
+N08,2,8 mm lane 4,R140,R10K,10 kOhm 1 %,13.35,23.7,0
+N08,2,8 mm lane 4,R143,R10K,10 kOhm 1 %,-67.0,-44.6,0
+N08,2,8 mm lane 4,R67,R10K,10 kOhm 1 %,-28.6,24.6,90
+N08,2,8 mm lane 4,R68,R10K,10 kOhm 1 %,-26.9,24.6,90
+N08,2,8 mm lane 4,R69,R10K,10 kOhm 1 %,-25.2,24.6,90
+N08,3,12 mm lane 1,U19,BUCK,LMR14030SDDAR,-44.0,12.0,0
+N08,3,12 mm lane 2,U22,RS485,THVD1400DR,33.0,-10.0,0
+N08,3,8 mm lane 1,C75,C1U,1 uF 50 V X5R,5.8,-14.1,0
+N08,3,8 mm lane 1,C89,C1U,1 uF 50 V X5R,-25.1,-4.0,90
+N08,3,8 mm lane 1,C90,C1U,1 uF 50 V X5R,-17.9,-4.0,90
+N08,3,8 mm lane 2,R10,R0R1,0.1 Ohm 1 % 1/4 W,-15.5,44.6,90
+N08,3,8 mm lane 2,R11,R0R1,0.1 Ohm 1 % 1/4 W,15.1,44.6,90
+N08,3,8 mm lane 2,R12,R0R1,0.1 Ohm 1 % 1/4 W,5.1,44.6,90
+N08,3,8 mm lane 2,R9,R0R1,0.1 Ohm 1 % 1/4 W,-5.5,44.6,90
+N08,4,8 mm lane 1,D2,ZEN,BZT52C15,-59.0,34.0,0
+N08,4,8 mm lane 1,D4,ZEN,BZT52C15,-65.8,34.0,0
+N08,4,8 mm lane 2,F13,PTCS,nSMD005,40.4,-11.8,0
+N08,4,8 mm lane 2,F14,PTCS,nSMD005,40.4,-14.2,0
+N08,4,8 mm lane 4,D23,SM712,SM712,39.4,-8.4,270
+N08,4,8 mm lane 5,U20,LDO,TLV75533PDBVR,-21.5,-4.0,0
+N21,1,lane 2 (16 mm),U14,HC165,SN74HC165DR,-51.6,-20.2,270
+N21,1,lane 2 (16 mm),U15,HC165,SN74HC165DR,-18.3,-20.2,270
+N21,1,lane 2 (16 mm),U16,HC165,SN74HC165DR,48.3,-20.2,270
+N21,1,lane 2 (16 mm),U17,HC165,SN74HC165DR,15.0,-20.2,270
+N21,1,lane 3 (16 mm),U13,HC595,SN74HC595DR,1.3,26.2,90
+N21,1,lane 4 (24 mm),J2,J2x3,3025WVS-2x03DP,73.5,37.6,270
+N21,1,lane 5 (24 mm),J5,J2x4,X3025WVS-2x04D-LPSW,-9.6,53.5,0
+N21,1,lane 5 (24 mm),J6,J2x4,X3025WVS-2x04D-LPSW,11.0,53.5,0
+N21,1,lane 6 (44 mm),J12,J2x6,3025WVS-2x06DP,-54.6,-53.5,180
+N21,1,lane 6 (44 mm),J13,J2x6,3025WVS-2x06DP,-28.0,-53.5,180
+N21,1,lane 6 (44 mm),J14,J2x6,3025WVS-2x06DP,-1.4,-53.5,180
+N21,1,lane 6 (44 mm),J15,J2x6,3025WVS-2x06DP,25.2,-53.5,180
+N21,1,lane 6 (44 mm),J16,J2x6,3025WVS-2x06DP,51.8,-53.5,180
+N21,1,lane 6 (44 mm),J17,J2x6,3025WVS-2x06DP,51.8,-41.0,180
+N21,1,lane 6 (44 mm),J18,J2x6,3025WVS-2x06DP,25.2,-41.0,180
+N21,1,lane 6 (44 mm),J19,J2x6,3025WVS-2x06DP,-1.4,-41.0,180
+N21,1,pocket 1,U18,MCU,STM32G070CBT6,8.0,-6.5,90
+N21,2,lane 2 (16 mm),L1,IND,FXL0630-220-M,-34.6,11.2,0
+N21,2,lane 4 (24 mm),J1,J2x2,3025WVS-2x02DP,-62.4,53.5,0

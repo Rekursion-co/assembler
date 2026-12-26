@@ -246,6 +246,7 @@ class World:
         s.kind = {}
         s.sens = {}
         s.dead = set()
+        s.drift = 0.0  # share of the stroke by which the small actuators stop beside their setpoint
         s.power = True
         s.off = {}
         s.rng = rng
@@ -422,7 +423,7 @@ class World:
                 continue
             if w['how'] == 'follow' and o['setpoint'] >= 3900:
                 q = s.per[d]
-                z = (o['setpoint'] / 1000 - 4) / 16 * a.stroke
+                z = min(max((o['setpoint'] / 1000 - 4) / 16 + s.drift, 0.0), 1.0) * a.stroke
                 b = q.get('inpos', 0.2) - 0.15 * q.get('stroke', 30.0) / 30 if 'speed' in q else 0.02
                 v = 1.2 * q.get('speed', 50.0)
                 a.go = abs(z - a.x) > (0.3 * b if a.go else 0.8 * b)

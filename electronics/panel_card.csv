@@ -1,0 +1,61 @@
+pad,through,to
+logic,link,7
+7,link,8
+0V,link,3
+3,link,4
+4,link,5
+5,link,6
+logic,"converter 24 V to 5 V, 1 A, LMR14030 as on C1 or a bought one",12
+SWCLK of the loader,link,16
+7,100 kOhm 1 %,IN1
+IN1,15 kOhm 1 %,0V
+12,10 kOhm 1 %,IN2
+IN2,10 kOhm 1 %,0V
+12,10 kOhm 1 %,19
+19,link,IN3
+SWDIO of the loader,link,DATA
+DATA,"switch 1, way 0",20
+DATA,"switch 1, way 1",21
+DATA,"switch 1, way 2",22
+DATA,"switch 1, way 3",23
+DATA,"switch 1, way 4",24
+DATA,"switch 1, way 5",25
+DATA,"switch 1, way 6",26
+DATA,"switch 1, way 7",27
+DATA,"switch 1, way 8",28
+DATA,"switch 1, way 9",29
+DATA,"switch 1, way 10",30
+DATA,"switch 1, way 11",31
+DATA,"switch 1, way 12",32
+DATA,"switch 1, way 13",33
+DATA,"switch 1, way 14",34
+DATA,"switch 1, way 15",35
+DATA,"switch 2, way 0",36
+DATA,"switch 2, way 1",37
+DATA,"switch 2, way 2",38
+DATA,"switch 2, way 3",39
+DATA,"switch 2, way 4",40
+DATA,"switch 2, way 5",41
+DATA,"switch 2, way 6",42
+DATA,"switch 2, way 7",43
+DATA,"switch 2, way 8",44
+DATA,"switch 2, way 9",45
+DATA,"switch 2, way 10",46
+DATA,"switch 2, way 11",47
+DATA,"switch 2, way 12",48
+DATA,"switch 2, way 13",49
+DATA,"switch 2, way 14",50
+DATA,"switch 2, way 15",51
+DATA,"switch 3, way 0",52
+DATA,"switch 3, way 1",53
+DATA,"switch 3, way 2",54
+DATA,"switch 3, way 3",55
+DATA,"switch 3, way 4",56
+DATA,"switch 3, way 5",57
+DATA,"switch 3, way 6",58
+DATA,"switch 3, way 7",59
+DATA,"switch 3, way 8",60
+DATA,"switch 3, way 9",61
+DATA,"switch 3, way 10",62
+DATA,"switch 3, way 11",63
+DATA,"switch 3, way 12",64

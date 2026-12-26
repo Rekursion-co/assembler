@@ -1,0 +1,84 @@
+no,screw,count,holds,into,into_material,way,clamped_mm,in_thread_mm,thread_deep_mm,places,note
+1,ISO 10642 M5x20,4,base,wall_west,"EN AW-6082, plate 10 mm",+z,8.0,12.0,16,400 0 0 | 400 120 0 | 400 250 0 | 400 370 0,
+2,ISO 10642 M5x25,2,deck,wall_west,"EN AW-6082, plate 10 mm",-z,10.0,15.0,18,400 -17.5 287 | 400 395.5 287,
+3,ISO 10642 M5x20,4,base,wall_east,"EN AW-6082, plate 10 mm",+z,8.0,12.0,16,560 0 0 | 560 120 0 | 560 250 0 | 560 370 0,
+4,ISO 10642 M5x25,3,deck,wall_east,"EN AW-6082, plate 10 mm",-z,10.0,15.0,18,560 -15 287 | 560 180 287 | 560 385 287,
+5,ISO 10642 M5x25,3,wall_west,end_south,"EN AW-6082, plate 10 mm",+x,10.0,15.0,18,395 -22 40 | 395 -22 142 | 395 -22 245,
+6,ISO 10642 M5x25,3,wall_east,end_south,"EN AW-6082, plate 10 mm",-x,10.0,15.0,18,565 -22 40 | 565 -22 142 | 565 -22 245,
+7,ISO 10642 M5x25,3,wall_west,end_north,"EN AW-6082, plate 10 mm",+x,10.0,15.0,18,395 392 40 | 395 392 142 | 395 392 245,
+8,ISO 10642 M5x25,3,wall_east,end_north,"EN AW-6082, plate 10 mm",-x,10.0,15.0,18,565 392 40 | 565 392 142 | 565 392 245,
+9,ISO 4762 M5x14,8,y_unit,deck,"EN AW-6082, plate 10 mm",-z,4.7,9.3,10,385 41 291.7 | 385 141 291.7 | 385 241 291.7 | 385 341 291.7 | 415 41 291.7 | 415 141 291.7 | 415 241 291.7 | 415 341 291.7,"head lies in the rail of the unit, 4.7 below its bed"
+10,ISO 4762 M4x16,4,rail_bar,deck,"EN AW-6082, plate 10 mm",-z,8.0,8.0,10,560 15 295 | 560 115 295 | 560 240 295 | 560 365 295,the rail covers the heads
+11,ISO 4762 M3x14,9,y_rail,rail_bar,"EN AW-6082, bar 20 x 20",-z,3.5,10.5,13,560 5 310.5 | 560 55 310.5 | 560 105 310.5 | 560 155 310.5 | 560 205 310.5 | 560 255 310.5 | 560 305 310.5 | 560 355 310.5 | 560 380 310.5,every second hole of the rail
+12,ISO 4762 M6x16,8,base,N18 sole plate,other,-z,6.0,10.0,10,128 420 6 | 360 420 6 | 575 428 6 | 575 -18 6 | 380 -18 6 | 128 -276 6 | 338 -276 6 | 128 200 6,M6 thread through the 10 mm sole plate of N18
+13,ISO 10642 M5x25,2,foot,gusset_1,"EN AW-6082, plate 10 mm",+z,10.0,15.0,18,377 188 320 | 377 216 320,
+14,ISO 10642 M5x20,2,back,gusset_1,"EN AW-6082, plate 10 mm",+y,10.0,10.0,13,377 146 345 | 377 146 388,
+15,ISO 10642 M5x25,2,foot,gusset_2,"EN AW-6082, plate 10 mm",+z,10.0,15.0,18,577 188 320 | 577 216 320,
+16,ISO 10642 M5x20,2,back,gusset_2,"EN AW-6082, plate 10 mm",+y,10.0,10.0,13,577 146 345 | 577 146 388,
+17,ISO 10642 M5x25,4,foot,back,"EN AW-6082, plate 10 mm",+z,10.0,15.0,18,395 151 320 | 450 151 320 | 505 151 320 | 555 151 320,
+18,ISO 10642 M5x16,4,foot,y_unit_carriage,bought,-z,10.0,6.0,,385 176 330 | 385 206 330 | 415 176 330 | 415 206 330,"M5 thread of the carriage, 8 deep"
+19,ISO 4762 M3x10,4,foot,y_shoe,bought,-z,7.0,3.0,,550 181 327 | 550 201 327 | 570 181 327 | 570 201 327,"M3 thread of the shoe, 3.5 deep"
+20,ISO 4762 M5x14,6,x_unit,back,"EN AW-6082, plate 10 mm",+y,4.7,9.3,10,131 141.3 366 | 231 141.3 366 | 331 141.3 366 | 131 141.3 396 | 231 141.3 396 | 331 141.3 396,head lies in the rail of the unit. The first two pairs of holes hang free over the cart
+21,ISO 10642 M5x16,4,saddle,x_unit_carriage,bought,+y,10.0,6.0,,116 103 366 | 116 103 396 | 146 103 366 | 146 103 396,"M5 thread of the carriage, 8 deep"
+22,ISO 4762 M5x14,4,z_unit,saddle,"EN AW-6082, plate 10 mm",+y,4.7,9.3,10,116 98.3 331 | 116 98.3 431 | 146 98.3 331 | 146 98.3 431,head lies in the rail of the unit
+23,ISO 10642 M5x30,4,head_plate + packer,z_unit_carriage,bought,+y,23.0,7.0,,116 47 366 | 116 47 396 | 146 47 366 | 146 47 396,"M5 thread of the carriage, 8 deep"
+24,ISO 4762 M3x14,2,head_plate,motor_ledge,"EN AW-6082, bar 30 x 25, milled",-y,8.0,6.0,8,120.5 55 214.5 | 141.5 55 214.5,
+25,ISO 4762 M2x6,4,motor_ledge,theta_motor,bought,+z,4.0,2.0,,123 27 220 | 123 43 220 | 139 27 220 | 139 43 220,mark the holes from the delivered motor
+26,ISO 4762 M3x16,2,head_plate,camera_arm,"PETG, printed",-y,8.0,8.0,8,150 55 215 | 150 55 225,thread insert M3 in the printed part
+27,ISO 4762 M2x10,4,camera_arm,camera_down,bought,-z,4.0,6.0,,120.5 -7 235 | 120.5 13 235 | 141.5 -7 235 | 141.5 13 235,with a sleeve of 7 mm and a nut below the camera
+28,ISO 4762 M3x12,2,head_plate,pin_magnet,bought,-y,8.0,4.0,,98 55 215 | 98 55 225,shim with washers to the thread of the delivered magnet
+29,ISO 4762 M2.5x12,1,probe_plate_low,probe_post_1,"EN AW-6082, bar 10 x 10",+z,6.0,6.0,8,89.5 59.5 204,
+30,ISO 4762 M2.5x12,1,probe_plate_high,probe_post_1,"EN AW-6082, bar 10 x 10",-z,6.0,6.0,8,89.5 59.5 236,
+31,ISO 4762 M2.5x12,1,probe_plate_low,probe_post_2,"EN AW-6082, bar 10 x 10",+z,6.0,6.0,8,172.5 59.5 204,
+32,ISO 4762 M2.5x12,1,probe_plate_high,probe_post_2,"EN AW-6082, bar 10 x 10",-z,6.0,6.0,8,172.5 59.5 236,
+33,ISO 10642 M4x16,3,head_plate,probe_plate_low,"PEEK or FR4, plate 10 mm",+y,8.0,8.0,11,95 47 205.5 | 131 47 205.5 | 167 47 205.5,
+34,ISO 4762 M5x20,1,cheek_west,bar_south,"EN AW-6082, bar 20 x 16",+x,6.0,14.0,16,114 -67 107,
+35,ISO 4762 M5x20,1,cheek_east,bar_south,"EN AW-6082, bar 20 x 16",-x,6.0,14.0,16,350 -67 107,
+36,ISO 4762 M5x20,1,cheek_west,bar_north,"EN AW-6082, bar 20 x 16",+x,6.0,14.0,16,114 39 107,
+37,ISO 4762 M5x20,1,cheek_east,bar_north,"EN AW-6082, bar 20 x 16",-x,6.0,14.0,16,350 39 107,
+38,ISO 4762 M5x20,1,cheek_west,foot_bar_south,"EN AW-6082, bar 16 x 16",+x,6.0,14.0,16,114 -96 16,
+39,ISO 4762 M5x20,1,cheek_east,foot_bar_south,"EN AW-6082, bar 16 x 16",-x,6.0,14.0,16,350 -96 16,
+40,ISO 4762 M5x16,2,foot_bar_south,base,"EN AW-6082, plate 8 mm",-z,8.5,7.5,8,160 -96 16.5 | 304 -96 16.5,these four screws hold the whole cassette. Hand screws with a knob do as well
+41,ISO 4762 M5x20,1,cheek_west,foot_bar_north,"EN AW-6082, bar 16 x 16",+x,6.0,14.0,16,114 42 16,
+42,ISO 4762 M5x20,1,cheek_east,foot_bar_north,"EN AW-6082, bar 16 x 16",-x,6.0,14.0,16,350 42 16,
+43,ISO 4762 M5x16,2,foot_bar_north,base,"EN AW-6082, plate 8 mm",-z,8.5,7.5,8,160 42 16.5 | 304 42 16.5,these four screws hold the whole cassette. Hand screws with a knob do as well
+44,ISO 4762 M2x6,4,cover_1_12mm,lane_1_12mm,"EN AW-6082, bar 20 x 30",-z,0.8,5.2,8,124.1 -60 146 | 124.1 5 146 | 139.9 -60 146 | 139.9 5 146,
+45,ISO 4762 M4x30,1,bar_south,lane_1_12mm,"EN AW-6082, bar 20 x 30",+z,20.0,10.0,12,125.3 -60 97,from below
+46,ISO 4762 M4x30,1,bar_north,lane_1_12mm,"EN AW-6082, bar 20 x 30",+z,20.0,10.0,12,125.3 46 97,from below
+47,ISO 4762 M2x6,4,cover_2_16mm,lane_2_16mm,"EN AW-6082, bar 24 x 30",-z,0.8,5.2,8,144.1 -60 146 | 144.1 5 146 | 163.9 -60 146 | 163.9 5 146,
+48,ISO 4762 M4x30,1,bar_south,lane_2_16mm,"EN AW-6082, bar 24 x 30",+z,20.0,10.0,12,145.3 -60 97,from below
+49,ISO 4762 M4x30,1,bar_north,lane_2_16mm,"EN AW-6082, bar 24 x 30",+z,20.0,10.0,12,145.3 46 97,from below
+50,ISO 4762 M2x6,4,cover_3_16mm,lane_3_16mm,"EN AW-6082, bar 24 x 30",-z,0.8,5.2,8,168.1 -60 146 | 168.1 5 146 | 187.9 -60 146 | 187.9 5 146,
+51,ISO 4762 M4x30,1,bar_south,lane_3_16mm,"EN AW-6082, bar 24 x 30",+z,20.0,10.0,12,169.3 -60 97,from below
+52,ISO 4762 M4x30,1,bar_north,lane_3_16mm,"EN AW-6082, bar 24 x 30",+z,20.0,10.0,12,169.3 46 97,from below
+53,ISO 4762 M2x6,4,cover_4_24mm,lane_4_24mm,"EN AW-6082, bar 32 x 30",-z,0.8,5.2,8,192.1 -60 146 | 192.1 5 146 | 219.9 -60 146 | 219.9 5 146,
+54,ISO 4762 M4x30,1,bar_south,lane_4_24mm,"EN AW-6082, bar 32 x 30",+z,20.0,10.0,12,193.3 -60 97,from below
+55,ISO 4762 M4x30,1,bar_north,lane_4_24mm,"EN AW-6082, bar 32 x 30",+z,20.0,10.0,12,193.3 46 97,from below
+56,ISO 4762 M2x6,4,cover_5_24mm,lane_5_24mm,"EN AW-6082, bar 32 x 30",-z,0.8,5.2,8,224.1 -60 146 | 224.1 5 146 | 251.9 -60 146 | 251.9 5 146,
+57,ISO 4762 M4x30,1,bar_south,lane_5_24mm,"EN AW-6082, bar 32 x 30",+z,20.0,10.0,12,225.3 -60 97,from below
+58,ISO 4762 M4x30,1,bar_north,lane_5_24mm,"EN AW-6082, bar 32 x 30",+z,20.0,10.0,12,225.3 46 97,from below
+59,ISO 4762 M2x6,4,cover_6_44mm,lane_6_44mm,"EN AW-6082, bar 52 x 30",-z,0.8,5.2,8,256.1 -60 146 | 256.1 5 146 | 303.9 -60 146 | 303.9 5 146,
+60,ISO 4762 M4x30,2,bar_south,lane_6_44mm,"EN AW-6082, bar 52 x 30",+z,20.0,10.0,12,257.3 -60 97 | 302 -60 97,from below
+61,ISO 4762 M4x30,2,bar_north,lane_6_44mm,"EN AW-6082, bar 52 x 30",+z,20.0,10.0,12,257.3 46 97 | 302 46 97,from below
+62,ISO 4762 M4x10,2,film_bracket,cheek_east,"EN AW-6082, plate 6 mm",-x,3.0,7.0,6,353 -104 135.5 | 353 -88 135.5,
+63,ISO 4762 M3x8,4,film_bracket,film_motor,bought,+x,3.0,5.0,,377 -105 153 | 377 -105 171 | 377 -87 153 | 377 -87 171,
+64,ISO 10642 M5x20,4,table,table_posts,"EN AW-6082, rod 16",-z,8.0,12.0,14,126 86 133 | 334 86 133 | 126 184 133 | 334 184 133,
+65,ISO 10642 M5x20,4,base,table_posts,"EN AW-6082, rod 16",+z,8.0,12.0,14,126 86 0 | 334 86 0 | 126 184 0 | 334 184 0,
+66,ISO 4762 M4x12,4,pocket_plate,table,"EN AW-6082, plate 8 mm",-z,6.0,6.0,8,137.5 85.5 139 | 137.5 184.5 139 | 242.5 85.5 139 | 242.5 184.5 139,
+67,ISO 4762 M4x16,2,table,nozzle_rack,"EN AW-6082, bar 60 x 30, sawn",+z,8.0,8.0,11,281 96 125 | 303 96 125,from below
+68,ISO 10642 M4x20,2,table + camera_cup,nut,other,-z,14.0,6.0,,274 158 133 | 326 158 133,nut M4 below the ear
+69,ISO 4762 M4x12,4,combs,base,"EN AW-6082, plate 8 mm",-z,6.0,6.0,8,420 44 14 | 420 94 14 | 524 44 14 | 524 94 14,
+70,ISO 4762 M4x14,4,pump,base,"EN AW-6082, plate 8 mm",-z,7.0,7.0,8,428 160 15 | 428 250 15 | 472 160 15 | 472 250 15,rubber feet between
+71,ISO 4762 M4x25,2,valve,base,"EN AW-6082, plate 8 mm",-z,19.0,6.0,8,522 170 27 | 522 210 27,
+72,ISO 4762 M5x12,6,window,edge standard,other,+y,3.0,9.0,,-120 -338 30 | -120 -338 380 | -120 -338 730 | 640 -338 30 | 640 -338 380 | 640 -338 730,"rivet nuts M5 in the two edge standards of the line, six new holes"
+73,ISO 4762 M4x10,5,x_tray,back,"EN AW-6082, plate 10 mm",-z,3.0,7.0,12,125 151 415 | 180 151 415 | 240 151 415 | 300 151 415 | 360 151 415,
+74,ISO 4762 M4x12,3,x_chain_arm,saddle,"EN AW-6082, plate 10 mm",-y,6.0,6.0,8,104 119 424 | 104 119 440 | 158 119 440,
+75,ISO 10642 M5x25,2,deck,y_post,"EN AW-6082, bar 40 x 20",+z,10.0,15.0,18,454 405 277 | 474 405 277,
+76,ISO 10642 M5x20,2,y_tray,y_post,"EN AW-6082, bar 40 x 20",-z,6.0,14.0,17,454 405 446 | 474 405 446,
+77,ISO 4762 M5x16,2,y_chain_arm,back,"EN AW-6082, plate 10 mm",-y,8.0,8.0,10,511 164 358 | 511 164 398,
+78,ISO 4762 M3x16,2,foot,home_y_flag,"EN AW-6082, flat 10 x 10",-z,10.0,6.0,7,500 197 330 | 500 208 330,
+79,ISO 4762 M3x12,2,home_y_block,deck,"EN AW-6082, plate 10 mm",-z,5.0,7.0,9,496.5 202 292 | 496.5 231 292,
+80,ISO 10642 M3x12,2,x_chain_arm,home_x_flag,"EN AW-6082, flat 10 x 10",+y,6.0,6.0,7,151.5 113 424.5 | 158.5 113 424.5,
+81,ISO 4762 M3x14,2,home_x_block + x_tray,back,"EN AW-6082, plate 10 mm",-z,9.0,5.0,8,206 152 421 | 218 152 421,
+82,ISO 4762 M3x14,2,head_plate,home_z_flag,"EN AW-6082, flat 12 x 8",+y,8.0,6.0,7,174 47 317 | 174 47 323,
+83,ISO 4762 M3x14,2,home_z_block,saddle,"EN AW-6082, plate 10 mm",-x,6.0,8.0,10,172 108 337.5 | 172 108 347.5,
