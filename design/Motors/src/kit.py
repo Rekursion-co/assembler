@@ -386,12 +386,9 @@ class Cell:
         write('data/axes.csv', [a | dict(moved_kg=round(self.moved(a['group']), 3)) for a in self.axes])
         # for the frame: what stands on the shelf, and where
         mid = lambda p, k: round((p['lo'][k] + p['hi'][k]) / 2, 1)
-        write(
-            'data/on_shelf.csv',
-            [
-                dict(name=p['name'], x=mid(p, 0), y=mid(p, 1), kg=round(p['kg'], 4))
-                for p in self.parts
-                if p['lo'][2] > 910
-            ],
-        )
+        up = [
+            dict(name=p['name'], x=mid(p, 0), y=mid(p, 1), kg=round(p['kg'], 4)) for p in self.parts if p['lo'][2] > 910
+        ]
+        if up:
+            write('data/on_shelf.csv', up)
         return rows

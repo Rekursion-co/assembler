@@ -23,6 +23,7 @@ faults                  plants a fault for each model and shows who notices
 scenes [name ...]       whole runs with the real control program: alone, together, oneproduct, made, madeproduct
 broken                  breaks parts of the simulated factory and shows who notices
 cell                    the motor cell of design/Motors with every fault on a line of its own
+mill [stiff, proof]     the same for the mill cell of design/Mill. stiff writes its safe depths, proof plays its programs
 motors                  the motors that the factory makes, writes design/Motors/data
 oven [--search]         the solder recipe in the simulated oven. --search looks for a better one, --picture draws it";
 
@@ -64,6 +65,15 @@ fn main() -> ExitCode {
             models::motormaking::show(&d);
             models::motorcell::every(&d)
         }
+        "mill" if rest.iter().any(|r| r == "stiff") => {
+            models::millcell::stiff(&d);
+            true
+        }
+        "mill" if rest.iter().any(|r| r == "proof") => {
+            models::milling::prove(&d);
+            true
+        }
+        "mill" => models::millcell::every(&d),
         "motors" => models::maker::write(&d),
         "oven" => oven(&d, rest),
         _ => {

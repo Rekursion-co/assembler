@@ -1,0 +1,146 @@
+part,by,how
+Levelling foot,Bed,thread cast in
+Levelling foot,floor,stands on it
+Levelling foot 2,Bed,thread cast in
+Levelling foot 2,floor,stands on it
+Levelling foot 3,Bed,thread cast in
+Levelling foot 3,floor,stands on it
+Levelling foot 4,Bed,thread cast in
+Levelling foot 4,floor,stands on it
+Y rail seat,Bed,"cast in, two rows of anchors"
+Y rail seat 2,Bed,"cast in, two rows of anchors"
+Y drive seat,Bed,cast in
+Leg filling left,Leg left,cast in
+Leg left,Bed,"pressed on by two rods M16, a layer of epoxy between"
+Leg filling right,Leg right,cast in
+Leg right,Bed,"pressed on by two rods M16, a layer of epoxy between"
+Beam filling,Beam,cast in
+Tie rod,Bed,anchor plate cast in
+Beam,Tie rod,nut with 40 kN
+Beam,Leg left,pressed on by the rods
+Tie rod 2,Bed,anchor plate cast in
+Beam,Tie rod 2,nut with 40 kN
+Beam,Leg left,pressed on by the rods
+Tie rod 3,Bed,anchor plate cast in
+Beam,Tie rod 3,nut with 40 kN
+Beam,Leg right,pressed on by the rods
+Tie rod 4,Bed,anchor plate cast in
+Beam,Tie rod 4,nut with 40 kN
+Beam,Leg right,pressed on by the rods
+X coupling,X motor,clamped on the shaft
+X bearing,X drive block,pressed in
+X screw,X bearing,shoulder and nut
+X bearing 2,X drive block,pressed in
+X screw,X bearing 2,shoulder and nut
+X end bearing,X end block,pressed in
+X block,X rail,runs on it
+X block 2,X rail,runs on it
+X block 3,X rail,runs on it
+X block 4,X rail,runs on it
+X nut,X screw,runs on it
+Z block,Z rail,runs on it
+Z block 2,Z rail,runs on it
+Z block 3,Z rail 2,runs on it
+Z block 4,Z rail 2,runs on it
+Z bearing,Z bearing housing,pressed in
+Z screw,Z bearing,shoulder and nut
+Z nut,Z screw,runs on it
+Z pulley,Z screw,clamped
+Z pulley 2,Z motor,clamped
+Z belt,Z pulley 2,runs on it
+Spindle,Spindle clamp,clamped round
+Spindle,Spindle clamp 2,clamped round
+Chip nozzle,Spindle,clamped
+Y coupling,Y motor,clamped on the shaft
+Y bearing,Y drive block,pressed in
+Y screw,Y bearing,shoulder and nut
+Y bearing 2,Y drive block,pressed in
+Y screw,Y bearing 2,shoulder and nut
+Y end bearing,Y end block,pressed in
+Y block,Y rail,runs on it
+Y block 2,Y rail,runs on it
+Y block 3,Y rail,runs on it
+Y block 4,Y rail,runs on it
+Y nut,Y screw,runs on it
+Clamp shaft,Clamp bearing block,runs in it
+Clamp shaft,Clamp bearing block 2,runs in it
+Clamp cam,Clamp shaft,pin
+Clamp cam 2,Clamp shaft,pin
+Clamp bar,Clamp shaft,"lies on the cams, two pins in the wall guide it"
+Clamp worm wheel,Clamp shaft,pin
+Clamp worm,Clamp motor,pinned on the shaft
+Clamp shaft 2,Clamp bearing block 3,runs in it
+Clamp shaft 2,Clamp bearing block 4,runs in it
+Clamp cam 3,Clamp shaft 2,pin
+Clamp cam 4,Clamp shaft 2,pin
+Clamp bar 2,Clamp shaft 2,"lies on the cams, two pins in the wall guide it"
+Clamp worm wheel 2,Clamp shaft 2,pin
+Clamp worm 2,Clamp motor 2,pinned on the shaft
+Arm lower bearing,Table plate,pressed in
+Arm shaft,Arm lower bearing,runs in it
+Arm worm wheel,Arm shaft,key
+Arm upper bearing,Arm bridge,pressed in
+Arm motor plate,Table plate,"two screws M4 from below, beside the motor"
+Arm worm,Arm motor,pinned on the shaft
+Arm,Arm shaft,key and screw
+Disc motor,Disc gearbox,four M3 of the set
+Disc hub,Disc gearbox,"on its shaft, screw and key"
+Tool clip,Tool disc,two screws M3 on a flat of the disc
+Tool clip 2,Tool disc,two screws M3 on a flat of the disc
+Tool clip 3,Tool disc,two screws M3 on a flat of the disc
+Tool clip 4,Tool disc,two screws M3 on a flat of the disc
+Tool clip 5,Tool disc,two screws M3 on a flat of the disc
+Tool clip 6,Tool disc,two screws M3 on a flat of the disc
+Tool clip 7,Tool disc,two screws M3 on a flat of the disc
+Tool clip 8,Tool disc,two screws M3 on a flat of the disc
+Tool clip 9,Tool disc,two screws M3 on a flat of the disc
+Tool clip 10,Tool disc,two screws M3 on a flat of the disc
+Tool clip 11,Tool disc,two screws M3 on a flat of the disc
+Tool clip 12,Tool disc,two screws M3 on a flat of the disc
+Tool clip 13,Tool disc,two screws M3 on a flat of the disc
+Tool clip 14,Tool disc,two screws M3 on a flat of the disc
+Tool clip 15,Tool disc,two screws M3 on a flat of the disc
+Tool clip 16,Tool disc,two screws M3 on a flat of the disc
+Store post,Post foot,welded
+Post foot,floor,two anchors M8
+Store block,Store rail,runs on it
+Store block 2,Store rail,runs on it
+Lift bracket rib,Store post,welded
+Lift bearing,Lift motor bracket,pressed in
+Lift screw,Lift bearing,shoulder and nut
+Lift nut,Lift screw,runs on it
+Lift coupling,Lift motor,clamped
+Store post 2,Post foot 2,welded
+Post foot 2,floor,two anchors M8
+Store block 3,Store rail 2,runs on it
+Store block 4,Store rail 2,runs on it
+Lift bracket rib 2,Store post 2,welded
+Lift bearing 2,Lift motor bracket 2,pressed in
+Lift screw 2,Lift bearing 2,shoulder and nut
+Lift nut 2,Lift screw 2,runs on it
+Lift coupling 2,Lift motor 2,clamped
+Supply tray,floor,on four rubber feet
+Air pump cradle,Supply tray,four M5 and rubber
+Air pump head,Air pump cradle,four M5
+Air pump motor,Air pump head,flange with four M4
+Air tank,Supply tray,two straps on two stands
+Water cooler,Supply tray,four M4
+Air valves,Bed,on the side of the bed
+Oil mist unit,Supply tray,two M4
+Chip rack,floor,two anchors M8
+Chip bin,Chip rack,slides on it
+Suction unit,Chip rack,four M5
+Cabinet,Cabinet foot,rolls out to the back on two rails
+Cabinet foot,floor,four anchors M8
+Housing front,floor,clamped on the frame of the line with rubber
+Housing left,floor,clamped on the frame of the line with rubber
+Housing right,floor,clamped on the frame of the line with rubber
+Housing roof,shelf,clamped on the frame of the line with rubber
+Housing low roof,shelf,clamped on the frame of the line with rubber
+Housing back left,floor,"on the frame of the line, behind an opening of the guard"
+Housing back right,floor,"on the frame of the line, behind an opening of the guard"
+Housing back low,floor,"on the frame of the line, behind an opening of the guard"
+Housing back high,floor,"on the frame of the line, behind an opening of the guard"
+Pallet hatch,Housing back high,hinge and lock with interlock
+Chip hatch,Housing back left,hinge and lock with interlock
+Cabinet door,Housing back left,four screws with a slot

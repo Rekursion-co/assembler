@@ -1,0 +1,722 @@
+"""Turns the milling programs of the line into programs for the mill cell and times them. Writes data/work.csv.
+
+python design/Mill/src/work.py. Takes six minutes. The programs go to proof/, where `verify mill proof` plays all of them.
+They stay on this computer: they are held back until a machinist has reviewed them (finding F04). Needs data/depths.csv (verify mill stiff) and the programs
+of design/Outlines and design/Programs (*.nc, made by outlines.py and programs.py, see design/README.md).
+
+The programs of the line are written for a big, stiff mill with cutters up to 25 mm. The cell is smaller and softer. So:
+1. The shape that a program cuts is read from its tool path, layer by layer.
+2. The same generator plans the same shape again with the cutters of inputs/cutters.csv.
+3. No pass goes deeper than the cell can cut without chatter: data/depths.csv, for the width that the pass takes.
+   Where it is faster, a high-feed cutter takes the metal in thin layers and leaves 0.3 mm on the walls for an end mill.
+4. The old program and the new plan are both cut on a grid. The new one must not take more, and what it leaves is written down.
+5. Every step gets the feed at which spindle and cutter stay inside their limits, and its time.
+Holes are drilled, milled in a spiral or threaded with cutters of the cell. The torque of the spindle decides which.
+"""
+
+import concurrent.futures as cf
+import csv
+import math
+import pathlib
+import re
+import sys
+import types
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+HOME = pathlib.Path(__file__).resolve().parents[1]
+DESIGN = HOME.parent
+sys.path.insert(0, str(DESIGN / 'src'))
+ROOM = (500.0, 240.0, 100.0)  # largest blank as it stands on the pallet
+WORD = re.compile(r'([A-Z])(-?[\d.]+)')
+PITCH = {2: 0.4, 2.5: 0.45, 3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25, 10: 1.5}
+
+
+def table(path):
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+CUTTERS = [{k: v if k in ('id', 'kind', 'what') else float(v) for k, v in r.items()} for r in table(HOME / 'inputs/cutters.csv')]  # fmt: skip
+METAL = {r['metal']: {k: float(v) for k, v in r.items() if k not in ('metal', 'what')} for r in table(HOME / 'inputs/metals.csv')}  # fmt: skip
+P = {r['name']: float(r['value']) for r in table(HOME / 'inputs/process.csv')}
+MILLS = [c for c in CUTTERS if c['kind'] == 'mill']
+FAST = [c for c in CUTTERS if c['kind'] == 'feed']
+DEPTHS = {(r['cutter'], r['metal']): {k: float(v) for k, v in r.items() if k not in ('cutter', 'metal')} for r in table(HOME / 'data/depths.csv')}  # fmt: skip
+WIDTHS = (0.03, 0.1, 0.2, 0.35, 0.6, 0.8, 1.0)
+RESERVE = 0.7  # of the depth at which chatter begins, as in verify/src/models/chatter.rs
+WIDEST = 0.9  # the same for the widest hundredth of a track
+SKIN = 0.3  # mm that a high-feed cutter leaves on the walls
+PLUNGE = 10.0  # mm/s straight down
+
+
+def generator():
+    """outlines.py without FreeCAD: only its path planner is used, which works on flat areas."""
+    for name in ('FreeCAD', 'Part'):
+        sys.modules.setdefault(name, types.SimpleNamespace(Vector=None))
+    import outlines
+
+    sizes = sorted({c['dia'] for c in MILLS}, reverse=True)
+    reach = {d: sorted(c['reach'] for c in MILLS if c['dia'] == d) for d in sizes}
+    outlines.CUT = [(d, *([0] * (3 - len(reach[d]))), *reach[d][-3:]) for d in sizes]
+    outlines.DEEP = max(c['reach'] for c in MILLS)
+    outlines.WORTH = {10.0: 300.0}
+    return outlines
+
+
+def cutter(kind, dia, deep=0.0):
+    """Shortest cutter of a kind and size that reaches so deep."""
+    fit = [c for c in CUTTERS if c['kind'] == kind and abs(c['dia'] - dia) < 0.01 and c['reach'] >= deep - 0.01]
+    return min(fit, key=lambda c: c['reach']) if fit else None
+
+
+# --- reading
+
+
+def read(text):
+    """Block, and for each tool its moves: [(kind, dia), speed, [(fast, x, y, z, feed), ...], [cycle, ...]]."""
+    block = tuple(float(v) for v in re.search(r'BLOCK ([\d.]+) X ([\d.]+) X ([\d.]+)', text).groups())
+    names = {int(t): (k.lower(), float(d)) for t, k, d in re.findall(r'\(T(\d+) ([A-Z ]+?) ([\d.]+)', text)}
+    tools, x, y, z, feed, fast = [], 0.0, 0.0, 50.0, 0.0, True
+    for line in text.splitlines():
+        line = re.sub(r'\(.*?\)', '', line)
+        w = {a: float(b) for a, b in WORD.findall(line) if a != 'G'}
+        codes = {float(b) for a, b in WORD.findall(line) if a == 'G'}
+        if 91 in codes:
+            break
+        if 'T' in w and w.get('M') == 6:
+            tools.append([names[int(w['T'])], 0.0, [], []])
+            continue
+        if 'S' in w and tools:
+            tools[-1][1] = w['S']
+        feed = w.get('F', feed)
+        fast = True if 0 in codes else False if codes & {1, 2, 3} else fast
+        if not tools or not {'X', 'Y', 'Z'} & set(w):
+            continue
+        n = (w.get('X', x), w.get('Y', y), w.get('Z', z))
+        if codes & {81, 82, 83, 84, 85}:
+            tools[-1][3].append((n[0], n[1], w['R'], w['Z']))
+            x, y = n[:2]
+            continue
+        if codes & {3} and 'I' in w:  # a full turn round a hole
+            tools[-1][3].append((x + w['I'], y, None, n[2], abs(w['I'])))
+            z = n[2]
+            continue
+        tools[-1][2].append((fast, *n, feed))
+        x, y, z = n
+    return block, tools
+
+
+def steel(tools):
+    """The programs carry no material. Feed and speed tell it: 0.004 mm for a tooth and mm of diameter in steel, more in aluminium."""
+    for (kind, d), speed, moves, holes in tools:
+        if kind == 'mill' and moves and speed and not holes:
+            f = max((m[4] for m in moves if not m[0]), default=0)
+            return (
+                f / speed / 2 / d < 0.0046
+            )  # the generator stops at 0.13 mm for a tooth, 0.0052 for its largest cutter
+        if kind == 'drill' and speed < 7900:
+            return speed * math.pi * d / 1000 < 40
+    return False
+
+
+def layers(tools, block):
+    """What stands after the program, from the top down: areas and the depths at which they end."""
+    import shapely
+    import shapely.geometry as G
+
+    at = {}
+    x = y = z = None
+    for (_, d), _, moves, _ in tools:
+        for fast, nx, ny, nz, _ in moves:
+            if not fast and x is not None and nz < 0 and nz == z and (nx, ny) != (x, y):
+                at.setdefault((round(-nz, 3), d), []).append([(x, y), (nx, ny)])
+            x, y, z = nx, ny, nz
+    stock = G.box(0, 0, block[0], block[1])
+    cut, out = G.Polygon(), []
+    for deep in sorted({k[0] for k in at}, reverse=True):
+        new = [shapely.union_all(G.MultiLineString(v).buffer(d / 2, quad_segs=16)) for (z_, d), v in at.items() if z_ == deep]  # fmt: skip
+        cut = shapely.union_all([cut, *new]).intersection(stock)
+        if out and out[-1][1].symmetric_difference(cut).area < 0.02 * max(1.0, cut.length):
+            continue  # the same outline as the layer below: one layer
+        out.append((deep, cut))
+    out.reverse()
+    keep = [stock.difference(c).buffer(-0.004, join_style='mitre').buffer(0.004, join_style='mitre') for _, c in out]
+    return keep, [d for d, _ in out], stock
+
+
+# --- time
+
+
+def tooth(c, metal):
+    """Speed, feed in mm/s, and the thickest chip that a tooth can take in mm."""
+    m, rpm = METAL[metal], DEPTHS[c['id'], metal]['rpm']
+    lead = math.sin(math.radians(c['lead']))
+    f = m['fz_feed'] if c['kind'] == 'feed' else min(0.13, m['fz_per_mm'] * c['dia'])
+    feed = min(P['feed_max'], rpm / 60 * c['flutes'] * f)
+    return rpm, feed, feed * 60 / rpm / c['flutes'] * lead
+
+
+def press(metal, chip):
+    m = METAL[metal]
+    return m['kc'] * m['rake'] * chip ** -m['mc']  # N/mm2
+
+
+def deepest(c, metal, share, off):
+    """Largest depth of one pass in mm that takes this share of the diameter: no chatter, and the tooth pushes the cutter aside by no more than `off` mm."""
+    r = DEPTHS[c['id'], metal]
+    calm = RESERVE * float(np.interp(share, WIDTHS, [r[f'd{w * 100:.0f}'] for w in WIDTHS]))
+    chip = tooth(c, metal)[2] * (1.0 if share >= 0.5 else 2 * math.sqrt(share * (1 - share)))
+    lead = math.radians(c['lead'])
+    side = math.hypot(1.0, METAL[metal]['radial'] * math.sin(lead)) / math.sin(
+        lead
+    )  # N across the spindle for one along the cut, and the longer edge
+    push = off * r['tip'] * 1000  # N, the whole machine and the cutter give way together
+    push = min(push, P['cutter_MPa'] * math.pi * (0.8 * c['dia']) ** 3 / 32 / min(c['reach'], c['edge'] + 4))
+    return min(calm, push / (press(metal, chip) * chip * side))
+
+
+def limits(c, metal):
+    """Speed, largest feed in mm/s, and the metal in mm3/s that the spindle allows."""
+    rpm, feed, chip = tooth(c, metal)
+    power = P['use'] * min(P['spindle_W'], P['spindle_Nm'] * rpm * math.pi / 30)
+    return (
+        rpm,
+        feed,
+        power / press(metal, 0.6 * chip) * 1000,
+    )  # 0.6: mean thickness with half of the cutter in the metal
+
+
+def speeds(way, top, turn):
+    """Time along a chain of short steps. top: speed limit of each, turn: speed limit in the corner before each."""
+    a = P['accel']
+    n = len(way)
+    v = np.minimum(turn, np.append(top, 0.0))
+    v[0] = v[-1] = 0.0
+    for i in range(1, n + 1):
+        v[i] = min(v[i], math.sqrt(v[i - 1] ** 2 + 2 * a * way[i - 1]))
+    for i in range(n - 1, -1, -1):
+        v[i] = min(v[i], math.sqrt(v[i + 1] ** 2 + 2 * a * way[i]))
+    peak = np.minimum(top, np.sqrt((v[:-1] ** 2 + v[1:] ** 2) / 2 + a * way))
+    ramps = (2 * peak - v[:-1] - v[1:]) / a
+    rest = way - (2 * peak**2 - v[:-1] ** 2 - v[1:] ** 2) / 2 / a
+    return float((ramps + np.maximum(rest, 0) / np.maximum(peak, 1e-6)).sum())
+
+
+def grid(block):
+    h = 0.4 if max(block[:2]) < 130 else 0.8 if max(block[:2]) < 300 else 1.2
+    return h, np.arange(h / 2, block[0], h), np.arange(h / 2, block[1], h)
+
+
+def under(X, Y, x, y, nx, ny, R):
+    """Cells that a round cutter passes over on a straight way: the part of the grid, which cells of it, and where on the way."""
+    i0, i1 = np.searchsorted(X, (min(x, nx) - R, max(x, nx) + R))
+    j0, j1 = np.searchsorted(Y, (min(y, ny) - R, max(y, ny) + R))
+    if i1 <= i0 or j1 <= j0:
+        return None
+    gx, gy = X[i0:i1, None] - x, Y[None, j0:j1] - y
+    dx, dy = nx - x, ny - y
+    q = dx * dx + dy * dy
+    t = np.clip((gx * dx + gy * dy) / q, 0, 1) if q else np.zeros((i1 - i0, j1 - j0))
+    return (slice(i0, i1), slice(j0, j1)), (gx - t * dx) ** 2 + (gy - t * dy) ** 2 <= R * R, t
+
+
+def cut(tools, block):
+    """Cuts a program on a grid. Gives the depth map."""
+    h, X, Y = grid(block)
+    deep = np.zeros((len(X), len(Y)))
+    x, y, z = -20.0, -20.0, 50.0
+    for (_, d), _, moves, _ in tools:
+        for fast, nx, ny, nz, _ in moves:
+            if not fast and min(z, nz) < 0 and (got := under(X, Y, x, y, nx, ny, d / 2)):
+                at, hit, t = got
+                np.maximum(deep[at], np.where(hit, -(z + (nz - z) * t), 0.0), out=deep[at])
+            x, y, z = nx, ny, nz
+        z = 50.0
+    return deep
+
+
+# --- the plan for the cell
+
+
+def lane(mask, X, Y, h, ring, d):
+    """Share of the diameter that each step of a track takes, and takes it away."""
+    out = []
+    for (x, y), (nx, ny) in zip(ring, ring[1:]):
+        way = math.dist((x, y), (nx, ny))
+        took = 0.0
+        if way > 1e-9 and (got := under(X, Y, x, y, nx, ny, d / 2)):
+            at, hit, _ = got
+            took = float((mask[at] & hit).sum()) * h * h
+            mask[at] &= ~hit
+        out.append((way, min(1.0, took / way / d) if way > 1e-9 else 0.0))
+    return out
+
+
+def width(q, share=0.9):
+    """Share of the diameter that nine tenths of a track stay below."""
+    q = np.array([v for v in q if v[0] > 1e-9])
+    if not len(q):
+        return 0.0
+    q = q[np.argsort(q[:, 1])]
+    far = np.cumsum(q[:, 0])
+    return float(q[min(len(q) - 1, np.searchsorted(far, share * far[-1])), 1])
+
+
+def jobs_of(c, metal, z0, z1, lanes, off=None):
+    """Slots need thinner layers than wide steps, and those thinner ones than narrow cuts. Each gets its own depth."""
+    out = []
+    for lo, hi in ((0.8, 9.0), (0.45, 0.8), (0.0, 0.45)):
+        part = [q for q in lanes if lo <= width(q[2]) < hi]
+        if part:
+            out.append((c, z0, z1, *(job(c, metal, z0, z1, part, off=off)), part))
+    return out
+
+
+def job(c, metal, z0, z1, lanes, wide=None, off=None):
+    """One cutter in one area from z0 down to z1: (passes, seconds). lanes: [(open, points, shares)]. wide: share of the diameter if it is known."""
+    top = wide or max(
+        0.35 if c['dia'] < 10 else 0.1, max(width(q) for *_, q in lanes)
+    )  # the grid is too coarse to see how little a small cutter takes
+    a = deepest(c, metal, top, off or P['off_mm'])
+    if not wide:  # the short places where the track is widest may use more of the reserve, but not all of it
+        a = min(a, WIDEST / RESERVE * deepest(c, metal, max(top, *(width(q, 0.99) for *_, q in lanes)), SKIN / 2))
+    n = max(1, math.ceil((z1 - z0) / a - 1e-6))
+    a = (z1 - z0) / n
+    _, feed, take = limits(c, metal)
+    sec, at = 0.0, lanes[-1][1][-1]  # each pass begins where the one above it ended
+    for open_, ring, q in lanes:
+        chain = []
+        for (x, y), (nx, ny), (way, s) in zip(ring, ring[1:], q):
+            if way > 1e-6:
+                s = wide or max(s, 0.02)
+                chain.append((way, min(feed, take / (s * c['dia'] * a)), nx - x, ny - y, 0.0))
+        if not chain:
+            continue
+        sec += run(chain) + (0.0 if open_ else 28 * a / feed)
+        # up, over, down as in program(), and the last 0.5 mm and the new layer slowly
+        sec += (
+            2 * hop((z0 + z1) / 2 + 5) + hop(math.dist(at, ring[0])) + (0.5 + (a if open_ else 0)) / min(feed, PLUNGE)
+        )
+        at = ring[-1]
+    return n, n * sec + hop(60.0)
+
+
+def hop(way):
+    v, a = P['fast'], P['accel']
+    return way / v + v / a if way > v * v / a else 2 * math.sqrt(way / a)
+
+
+def plan(tools, block, metal, title):
+    """The same shape with the cutters of the cell: [(cutter, z0, z1, passes, lanes, seconds)] in the order of work, and the depth map. Nothing if no cutter reaches it."""
+    import shapely
+    import shapely.geometry as G
+
+    O = generator()
+    keep, ends, stock = layers(tools, block)
+    made = O.outline(keep, ends, stock, block[2], 1, metal == 'steel', title, lambda *_: 1)
+    if not made:
+        return None
+    h, X, Y = grid(block)
+    deep = np.zeros((len(X), len(Y)))
+    left, gone = {}, {}  # of each layer: cells that still stand, and the areas that are cut away
+    out = []
+    lines = lambda g: [list(q.coords) for q in (g.geoms if hasattr(g, 'geoms') else [g]) if q.geom_type in ('LineString', 'LinearRing') and q.length > 0.05]  # fmt: skip
+    for d, all_ in made[3].items():
+        own = sorted((c for c in MILLS if c['dia'] == d), key=lambda c: c['reach'])
+        # One way of work for each length of cutter, or a cutter would come into a block before the one above it is clear
+        got = {c['id']: [[], [], [], []] for c in own}
+        for z0, z1, areas in all_:
+            mask = left.setdefault((z0, z1), np.ones((len(X), len(Y)), bool))
+            solid = shapely.union_all([a for a, z in zip(keep, ends) if z <= z1 + 0.01])
+            for segs, area, _ in areas:
+                before = mask.copy()
+                lanes = [(o, q, lane(mask, X, Y, h, q, d)) for o, q in segs]
+                rest = stock.difference(solid)
+                near = rest.buffer(d / 2 + 0.2)
+
+                def clear(done, full, m, skin=0.0):
+                    """The full plan again, only where the ways done so far leave metal: middles, sharp corners, narrow places. The skin on the walls is for later."""
+                    if full.is_empty:
+                        return []
+                    stays = full.buffer(d / 2 - 0.02, quad_segs=10).intersection(stock)
+                    if done:
+                        stays = stays.difference(
+                            G.MultiLineString([q for _, q, _ in done]).buffer(d / 2 + 0.01, quad_segs=10)
+                        )
+                    if skin:
+                        stays = shapely.union_all([stays.buffer(-skin / 2 - 0.02).buffer(skin / 2 + 0.02), stays.difference(solid.buffer(skin + 0.1))])  # fmt: skip
+                    stays = stays.buffer(-0.02)
+                    if stays.is_empty:
+                        return []
+                    some = full.intersection(stays.buffer(0.02 + d / 2))
+                    return [
+                        (q[0] != q[-1], q, lane(m, X, Y, h, q, d))
+                        for q in lines(shapely.line_merge(some) if some.geom_type == 'MultiLineString' else some)
+                    ]
+
+                def loops(c):
+                    """Wide steps from the outside towards the part, and after them short ways that clear what stays between them."""
+                    m = before.copy()
+                    rings = lambda step: [q for lv in O.paths(c, step * d / 2)[::-1] for r in lv for q in lines(shapely.line_merge(G.LineString(r.simplify(0.01).coords).intersection(near)))]  # fmt: skip
+                    out = [(q[0] != q[-1], q, lane(m, X, Y, h, q, d)) for q in rings(1.35)]
+                    return out, clear(out, G.MultiLineString(rings(0.9)), m), m
+
+                # The generator leaves small rests where they do not matter. A slim cutter must not run into them from above.
+                swept, top = (
+                    G.MultiLineString([q for _, q in segs]).buffer(d / 2 - 0.02, quad_segs=10).intersection(stock),
+                    z0,
+                )
+                if d < 10:
+                    for up, down in sorted(gone, reverse=True):
+                        if up >= z0:
+                            continue
+                        if len(gone[up, down]) > 1:
+                            gone[up, down] = [shapely.union_all(gone[up, down])]
+                        if swept.difference(gone[up, down][0]).buffer(-0.05).is_empty:
+                            break
+                        top = up
+                        gone[up, down].append(swept)
+                gone.setdefault((z0, z1), []).append(swept.buffer(0.03))
+                wide, more, rough, posts, skin, thin = lanes, [], [], [], [], []
+                if d == 10:
+                    wide, more, _ = loops(area.buffer(-0.02))
+                    rough, posts, m = loops(area.buffer(-0.02 - SKIN))
+                    # what is left for the end mill: places too narrow for the first cutter, and the skin on the walls
+                    thin = clear(rough + posts, G.MultiLineString([q for _, q in segs]), m, SKIN)
+                    wall = (
+                        solid.buffer(d / 2 + 0.01, quad_segs=10)
+                        .boundary.intersection(area)
+                        .intersection(stock.buffer(d / 2 - 0.5))
+                    )
+                    wall = shapely.line_merge(wall) if wall.geom_type == 'MultiLineString' else wall
+                    skin = [
+                        (q[0] != q[-1], q, [(math.dist(a, b), 0.03) for a, b in zip(q, q[1:])]) for q in lines(wall)
+                    ]
+                a = top
+                while a < z1 - 1e-6:
+                    c = min((c for c in own if c['reach'] > a + 1e-6), key=lambda c: c['reach'])
+                    b = min(z1, c['reach'])
+                    b = a + (b - a) / math.ceil(
+                        (b - a) / max(d, 6.0) - 1e-6
+                    )  # down in blocks as high as the cutter is wide
+                    ways = got[c['id']]
+                    ways[0] += jobs_of(c, metal, a, b, lanes)
+                    ways[1] += jobs_of(c, metal, a, b, wide) + jobs_of(c, metal, a, b, more)
+                    if d == 10:
+                        rest = jobs_of(c, metal, a, b, thin) + (
+                            [(c, a, b, *job(c, metal, a, b, skin, wide=0.03), skin)] if skin else []
+                        )
+                        f = min((f for f in FAST if f['reach'] >= b - 1e-6), key=lambda f: f['reach'])
+                        ways[2] += (
+                            jobs_of(f, metal, a, b, rough, off=SKIN / 2)
+                            + jobs_of(f, metal, a, b, posts, off=SKIN / 2)
+                            + rest
+                        )
+                        ways[3] += (
+                            jobs_of(c, metal, a, b, rough, off=SKIN / 2)
+                            + jobs_of(c, metal, a, b, posts, off=SKIN / 2)
+                            + rest
+                        )
+                    a = b
+                np.maximum(deep, np.where(before & ~mask, z1, 0.0), out=deep)
+        for c in own:
+            ways = [w for w in got[c['id']] if w]
+            if ways:
+                best = min(
+                    ways, key=lambda w: sum(q[4] for q in w) + 9 * len({q[0]['id'] for q in w})
+                )  # 9 s: the blanks of a pallet share a change of cutter
+                best.sort(key=lambda q: q[0]['kind'] == 'mill')  # the high-feed cutter goes first through all blocks
+                out += [(c_, a, b, n, lanes, sec) for c_, a, b, n, sec, lanes in best if n]
+    return out, deep
+
+
+def program(steps, block, metal, title):
+    """The plan as a program that the cell can run."""
+    f = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.') if v % 1 else f'{v:.0f}.'
+    t = [
+        f'({title.upper()[:60]})',
+        f'(OUTLINE, BLOCK {block[0]:g} X {block[1]:g} X {block[2]:g})',
+        'G17 G21 G40 G49 G80 G90',
+    ]
+    no = {}
+    for c, z0, z1, n, lanes, _ in steps:
+        rpm, feed, _ = limits(c, metal)
+        if c['id'] not in no:
+            no[c['id']] = len(no) + 1
+            t += [
+                f'(T{no[c["id"]]} {"FEED" if c["kind"] == "feed" else "MILL"} {c["dia"]:g} {c["id"]})',
+                f'T{no[c["id"]]} M6',
+                f'S{rpm:.0f} M3',
+                'G0 G54 X-20. Y-20.',
+                f'G43 H{no[c["id"]]} Z10. M8',
+            ]
+        F = 60 * feed
+        for i in range(n):
+            up, z = z0 + (z1 - z0) * i / n, z0 + (z1 - z0) * (i + 1) / n
+            for open_, q, _ in lanes:
+                t += ['G0 Z5.', f'G0 X{f(q[0][0])} Y{f(q[0][1])}', f'G0 Z{f(-up + 0.5)}']
+                if open_:
+                    t.append(f'G1 Z{f(-z)} F{min(F, 60 * PLUNGE):.0f}')
+                else:  # down a slope along the track, then one full lap
+                    t.append(f'G1 Z{f(-up)} F{min(F, 60 * PLUNGE):.0f}')
+                    whole = sum(math.dist(a, b) for a, b in zip(q, q[1:]))
+                    slope, gone, ring = min(whole, 14 * (z - up)), 0.0, q
+                    for k, (p0, p1) in enumerate(zip(ring, ring[1:])):
+                        way = math.dist(p0, p1)
+                        if way < 1e-9:
+                            continue
+                        end = min(1.0, (slope - gone) / way)
+                        x, y = (u + (v - u) * end for u, v in zip(p0, p1))
+                        gone += end * way
+                        t.append(f'G1 X{f(x)} Y{f(y)} Z{f(-up - (z - up) * min(1, gone / slope))} F{F / 2:.0f}')
+                        if gone > slope - 1e-6:
+                            q = [(x, y), *ring[k + 1 :], *ring[1 : k + 1], (x, y)]
+                            break
+                t += [f'G1 X{f(x)} Y{f(y)}' + (f' F{F:.0f}' if not j else '') for j, (x, y) in enumerate(q[1:])]
+        t += ['G0 Z5.']
+    return '\n'.join([*t, 'M9', 'G0 Z50. M5', 'G91 G28 Z0', 'M30', ''])
+
+
+def run(chain):
+    way = np.array([q[0] for q in chain])
+    top = np.array([q[1] for q in chain])
+    d = np.array([q[2:] for q in chain]) / way[:, None]
+    turn = np.full(len(chain) + 1, 1e9)
+    bend = np.clip((d[:-1] * d[1:]).sum(1), -1, 1)
+    half = np.sqrt((1 - bend) / 2)  # sine of half the change of direction
+    turn[1:-1] = np.sqrt(P['accel'] * P['corner'] * np.sqrt(1 - half**2) / np.maximum(1 - np.sqrt(1 - half**2), 1e-9))
+    return speeds(way, top, turn)
+
+
+# --- holes
+
+
+def hole(kind, d, deep, start, metal, circle):
+    """[(cutter, seconds)] for one hole, or the reason why the cell cannot make it. start: depth of its upper end."""
+    m = METAL[metal]
+    low = start + deep
+    go = 0.35 + 2 * (start + 4) / P['fast']  # to the hole, down and up
+
+    def drills(wide):
+        """Drills one after the other up to this size. In steel a thinner one goes first, or the spindle would stall."""
+        out, core = [], 0.0
+        for d_ in ((4.2, 6.5, 8.0) if metal == 'steel' else (8.0,)):
+            if d_ > wide + 0.02:
+                break
+            c = min((c for c in CUTTERS if c['kind'] == 'drill' and c['dia'] >= d_ - 0.01 and c['dia'] <= d_ + 0.31 and c['reach'] >= low), key=lambda c: c['dia'], default=None)  # fmt: skip
+            if not c:
+                return [], 0.0
+            out.append((c['id'], bore(c['dia'], core)))
+            core = c['dia']
+        return out, core
+
+    def bore(d, core=0.0):
+        """Seconds for one drill. core: hole that is there already."""
+        rpm = min(P['spindle_rpm_max'], m['vc_drill'] * 1000 / math.pi / d)
+        turn = m['feed_drill'] * d  # mm for one turn, less if the torque does not allow it
+        while (
+            m['kc'] * m['rake'] * (turn / 2) ** -m['mc'] * turn * (d * d - core * core) / 8000
+            > P['use'] * P['spindle_Nm']
+        ):
+            turn *= 0.95
+        return go + (deep + 2) / (turn * rpm / 60) + (deep / (2 * d) * 0.4 if deep > 3 * d else 0)
+
+    def spiral(wide, deep):
+        """Largest end mill that fits into the hole and reaches its lower end. It may widen a hole that was drilled first."""
+        before, core = drills(wide - 0.3)
+        best = None
+        for first, core in (([], 0.0), (before, core)):
+            for c in sorted(MILLS, key=lambda c: (-c['dia'], c['reach'])):
+                if c['dia'] <= 0.8 * wide and c['reach'] >= low - 0.01:
+                    _, feed, take = limits(c, metal)
+                    share = min(1.0, (wide - core) / 2 / c['dia']) if core > c['dia'] else 1.0
+                    step = min(
+                        0.10 * c['dia'] if share == 1.0 else 0.5 * c['dia'],
+                        deepest(c, metal, max(0.1, share), P['off_mm']),
+                    )
+                    v = min(
+                        feed * (wide - c['dia']) / wide, take / (share * c['dia'] * step)
+                    )  # of the middle of the cutter
+                    sec = go + (deep / step + 2) * math.pi * (wide - c['dia']) / v
+                    if best is None or sec + sum(q[1] for q in first) < sum(q[1] for q in best):
+                        best = [*first, (c['id'], sec)]
+        return best
+
+    if kind in ('spot', 'countersink'):
+        return [('C10', go + 0.6)]
+    if kind in ('drill', 'flat drill'):
+        own = [c for c in CUTTERS if c['kind'] == 'drill' and abs(c['dia'] - d) <= 0.15 and c['dia'] <= d + 0.02 and c['reach'] >= low]  # fmt: skip
+        if own and kind == 'drill':
+            c = max(own, key=lambda c: c['dia'])
+            if metal == 'steel' and d > 6:
+                before, core = drills(c['dia'] - 0.5)
+                return [*before, (c['id'], bore(c['dia'], core))]
+            return [(c['id'], bore(c['dia']))]
+        return spiral(d, deep) or f'hole {d:g} mm, {low:.0f} mm deep: no cutter is so slim and so long'
+    if kind == 'tap':
+        c = next((c for c in CUTTERS if c['kind'] == 'thread' and d in {'T3': (2.5, 3), 'T4': (4,), 'T6': (5, 6), 'T8': (8, 10)}[c['id']]), None)  # fmt: skip
+        if not c or c['reach'] < low - 0.01:
+            return f'thread M{d:g}, {low:.0f} mm deep: by hand'
+        rpm = min(P['spindle_rpm_max'], 0.4 * m['vc_mill'] * 1000 / math.pi / c['dia'])
+        v = rpm / 60 * c['flutes'] * 0.012 * (d - c['dia']) / d  # of the middle, 0.012 mm for a tooth
+        return [(c['id'], go + (deep / PITCH[d] + 1.5) * math.pi * (d - c['dia']) / v)]
+    if kind == 'reamer':
+        if low > 40 or d > 6.1:
+            return spiral(d, deep) or f'pin hole {d:g} mm, {low:.0f} mm deep: by hand'
+        return [('R', go + 2 * (deep + 2) / 12)]
+    if kind == 'bore':
+        if low > 40 or not 13.9 <= d <= 40.1:
+            return f'bearing seat {d:g} mm, {low:.0f} mm deep: by hand'
+        return (spiral(d - 0.3, deep) or []) + [('B', go + 2 * (deep + 2) / 6)]
+    if kind == 'mill':
+        return spiral(circle, deep) or f'hole {circle:g} mm, {low:.0f} mm deep: no cutter is so slim and so long'
+    return f'{kind} {d:g}: by hand'
+
+
+def holes(tools, metal):
+    seconds, count, hand = {}, 0, []
+    for (kind, d), _, _, cycles in tools:
+        if kind == 'mill':  # one hole is a run of turns round the same middle
+            seen = {}
+            for x, y, _, z, r in cycles:
+                k = (round(x, 2), round(y, 2), round(2 * r + d, 2))
+                seen[k] = min(seen.get(k, 0.0), z)
+            cycles = [(x, y, 2.0, z, wide) for (x, y, wide), z in seen.items()]
+        for c in cycles:
+            start = max(0.0, (5.0 if kind == 'tap' else 2.0) - c[2])
+            got = hole(kind, d, -c[3] - start, start, metal, c[4] if len(c) > 4 else 0)
+            count += 1
+            if isinstance(got, str):
+                hand.append(got)
+                continue
+            for i, s in got:
+                seconds[i] = seconds.get(i, 0.0) + s
+    return seconds, count, hand
+
+
+def press_on(c, metal):
+    """Largest force in N with which a cutter pushes a blank aside. More than half wide, two teeth cut at once."""
+    most = 0.0
+    for w in WIDTHS:
+        a = min(10.0, deepest(c, metal, w, SKIN / 2 if c['kind'] == 'feed' or w > 0.1 else P['off_mm']))
+        chip = tooth(c, metal)[2] * (1.0 if w >= 0.5 else 2 * math.sqrt(w * (1 - w)))
+        lead = math.radians(c['lead'])
+        side = math.hypot(1.0, METAL[metal]['radial'] * math.sin(lead)) / math.sin(lead)
+        most = max(most, press(metal, chip) * chip * a * side * (2 if w > 0.5 else 1))
+    return most
+
+
+def holds(r):
+    """Do the clamps of the pallet hold this blank twice as hard as the cutters push? r: a row of work.csv."""
+    a, b, z = max(float(r['x']), float(r['y'])), min(float(r['x']), float(r['y'])), float(r['z'])
+    have = P['clamp_N'] * max(1, (a + P['gap']) // P['clamp_each'])
+    for q in r['cutters'].split():
+        c = next(c for c in CUTTERS if c['id'] == q.split(':')[0])
+        above = max(
+            (o['reach'] for o in MILLS + FAST if o['dia'] == c['dia'] and o['reach'] < c['reach'] - 1), default=0.0
+        )
+        f = 2 * press_on(c, r['metal'])
+        if have * (P['clamp_mu'] * b + P['clamp_mm'] / 2) < f * max(4.0, z - above) or have * 2 * P['clamp_mu'] < f:
+            return False
+    return True
+
+
+# --- all programs
+
+
+def place(block):
+    """Fits the blank on the pallet, lying along or across?"""
+    x, y, z = block
+    return z <= ROOM[2] and (x <= ROOM[0] and y <= ROOM[1] or y <= ROOM[0] and x <= ROOM[1])
+
+
+def one(job):
+    name, part, pieces, metal, text, write = job
+    block, tools = read(text)
+    row = dict(program=name, part=part, pieces=pieces, metal=metal, x=block[0], y=block[1], z=block[2])
+    outline = '(OUTLINE' in text
+    row |= dict(kind='outline' if outline else 'holes', holes=0, cut_mm3=0, seconds=0, cutters='', passes=0, left_mm3=0, over_mm3=0, hand='')  # fmt: skip
+    if not place(block):
+        return row | dict(hand='too big')
+    if not outline:
+        sec, count, hand = holes(tools, metal)
+        return row | dict(holes=count, seconds=round(sum(sec.values()), 1), cutters=' '.join(f'{k}:{v:.1f}' for k, v in sec.items()),
+                          hand=f'{len(hand)} of {count}, {hand[0]}' if hand else '')  # fmt: skip
+    old = cut(tools, block)
+    got = plan(tools, block, metal, part)
+    if not got:
+        return row | dict(hand='no cutter reaches it')
+    steps, new = got
+    h, *_ = grid(block)
+    if write:
+        (pathlib.Path(write) / name.split('/')[-1]).write_text(
+            program(steps, block, metal, part), encoding='ascii', errors='replace'
+        )
+    # a cell of the grid on an edge may belong to either program
+    edge = np.zeros_like(old, bool)
+    for ax in (0, 1):
+        for s in (1, -1):
+            edge |= abs(np.roll(old, s, ax) - old) > 0.05
+    over, left = np.where(edge, 0, new - old), np.where(edge, 0, old - new)
+    by, passes = {}, 0
+    for c, _, _, n, _, sec in steps:
+        by[c['id']] = by.get(c['id'], 0.0) + sec
+        passes += n
+    return row | dict(cut_mm3=round(float(new.sum()) * h * h), seconds=round(sum(by.values()), 1), passes=passes,
+                      cutters=' '.join(f'{k}:{v:.1f}' for k, v in by.items()),
+                      left_mm3=round(float(left[left > 0.05].sum()) * h * h), over_mm3=round(float(over[over > 0.05].sum()) * h * h))  # fmt: skip
+
+
+def is_steel(text):
+    return steel(read(text)[1])
+
+
+def jobs(write, every=map):
+    many = {r['name']: int(r['number']) for q in ('units', 'feeds') for r in table(DESIGN / f'Units/{q}.csv')}
+    out = []
+    parts = [(r, [(n, (DESIGN / 'Outlines' / n).read_text(encoding='ascii', errors='replace')) for n in r['programs'].split()]) for r in table(DESIGN / 'Outlines/index.csv')]  # fmt: skip
+    hard = every(is_steel, [t for _, texts in parts for _, t in texts])
+    for r, texts in parts:
+        metal = 'steel' if any([next(hard) for _ in texts]) else 'soft'
+        out += [(f'Outlines/{n}', r['key'], many.get(r['key'], 1), metal, t, write) for n, t in texts]
+    grade = {}
+    for f in [*DESIGN.glob('Machines/*/parts.csv'), DESIGN / 'Frame/parts.csv']:
+        for r in table(f):
+            grade[f.parent.name, r['no']] = r['grade']
+    for r in table(DESIGN / 'Programs/index.csv'):
+        if not r['program']:
+            continue
+        g = grade.get((r['machine'], r['part']), 'EN AW')  # drill jigs are aluminium
+        metal = 'steel' if re.match(r'S\d|steel|C45|drawn|tool|EN 1\.|stainless', g) else 'soft'
+        text = (DESIGN / 'Programs' / r['program']).read_text(encoding='ascii', errors='replace')
+        out.append((f'Programs/{r["program"]}', f'{r["machine"]}_{r["part"]}', 1, metal, text, write))
+    return out
+
+
+def main():
+    out = HOME / 'proof'
+    out.mkdir(exist_ok=True)
+    for old in out.glob('*.nc'):
+        old.unlink()
+    with cf.ProcessPoolExecutor(12) as ex:
+        J = jobs(str(out), ex.map)
+        J.sort(key=lambda j: -len(j[4]))  # the longest first and one by one, so that nobody waits for them at the end
+        rows = [
+            q for n in (1, 16) for q in ex.map(one, [j for j in J if ('(OUTLINE' in j[4]) == (n == 1)], chunksize=n)
+        ]
+    rows.sort(key=lambda r: r['program'])
+    with open(HOME / 'data/work.csv', 'w', newline='', encoding='utf8') as f:
+        w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')
+        w.writeheader()
+        w.writerows(rows)
+    good = [r for r in rows if r['seconds']]
+    print(
+        f'{len(rows)} programs, {len(good)} for the cell, {sum(r["seconds"] * r["pieces"] for r in good) / 3600:.0f} h of cutting'
+    )
+    print('takes too much:', sum(r['over_mm3'] > 5 for r in good), '| leaves metal:', sum(r['left_mm3'] > max(20, 0.03 * r['cut_mm3']) for r in good if r['kind'] == 'outline'))  # fmt: skip
+
+
+if __name__ == '__main__':
+    main()

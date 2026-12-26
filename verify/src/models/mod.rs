@@ -6,11 +6,15 @@ use crate::judge::Finding;
 use crate::physics;
 use crate::table::Design;
 
+pub mod beams;
+pub mod chatter;
 pub mod cost;
 pub mod electrical;
 pub mod heat;
 pub mod maker;
 pub mod making;
+pub mod millcell;
+pub mod milling;
 pub mod motion;
 pub mod motorcell;
 pub mod motormaking;
@@ -23,7 +27,7 @@ pub mod vision;
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 14] = [
+pub const ALL: [(&str, Model); 17] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -38,6 +42,9 @@ pub const ALL: [(&str, Model); 14] = [
     ("maker", maker::run),
     ("motorcell", motorcell::run),
     ("motormaking", motormaking::run),
+    ("millcell", millcell::run),
+    ("chatter", chatter::run),
+    ("milling", milling::run),
 ];
 
 /// Runs the models of some areas, or all if none is named, side by side.

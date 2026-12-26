@@ -4,14 +4,14 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 
 | Question | Today | Kind of number |
 |---|---|---|
-| Made parts that fit into one of its own machines | <!-- fit -->40 %<!-- /fit --> | Size only. An upper limit |
+| Made parts that fit into one of its own machines | <!-- fit -->78 %<!-- /fit --> | Size only. An upper limit |
 | Screws of a size that N11 can drive (up to M3) | <!-- screws -->10 %<!-- /screws --> | Size only. An upper limit |
 | Price of the parts that is raw material | <!-- raw -->22 %<!-- /raw --> | Estimate |
 | Parts of itself that it has really made | 0 | Nothing has been built |
 
 ## What stands in the way
 
-- **Its mill is small.** H-Mill-drill travels 84 x 70 x 35 mm. Three of five made parts are bigger. An outside mill makes them today.
+- **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. An outside mill makes them today.
 - **It cannot turn shafts.** H-Turning only parts short spacers.
 - **It cannot weld, lift or wire itself.** People do that.
 - **It buys its precision.** Rails, ball screws and bearings come from a few makers, most of them in one country. Motors too, until the [motor cell](../design/Motors/README.md) has been built and tested. So far it exists as files and in the simulation.

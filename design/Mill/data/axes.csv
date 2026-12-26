@@ -1,0 +1,11 @@
+axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
+X,X,base,slide,1 0 0,0 0 0,-342.0714500214517,240.0,0,M57,10.0,200,2000,1.0,no,0.9,spindle along the beam,29.653
+Z,Z,X,slide,0 0 1,0 0 0,-89.0,87.0,0,M42B,4.0,100,1500,1.0,yes,0.9,spindle up and down,12.455
+Arm,Arm,Table,turn,0 0 1,5606 2437 0,0,180,0,M42,9.0,70,140,1.0,no,0.35,pulls the pallet in and out,0.291
+Clamp,Clamp,Table,slide,0 0 1,0 0 0,-2.2,0.8,-2.2,none,0.2,2,20,1.0,no,0.9,both bars press the pallet up against the lips. A motor M42 and a worm on each side,0.917
+Pallet,Pallet,Table,slide,0 1 0,0 0 0,0,250,0,none,1.0,200,1000,1.0,no,0.9,not a drive: the way of a pallet that the arm pulls,0
+Y,Table,base,slide,0 1 0,0 0 0,-154.0,155.0,0,M57,10.0,200,2000,1.0,no,0.9,table,21.93
+Disc,Disc,base,turn,0 0 1,5145 2322 0,0,360,0,M42,36.0,180,360,1.0,no,0.9,tool disc,2.144
+Out,Out,Lift,slide,0 1 0,0 0 0,0,260,0,none,1.0,300,1000,1.0,no,0.9,not a drive: a person pulls a pallet out through the hatch,0
+Lift,Lift,base,slide,0 0 1,0 0 0,0,268,0,M42B,4.0,50,300,1.0,yes,0.9,"store of the pallets, a motor on each side",11.147
+Hatch,Hatch,base,turn,1 0 0,0 2960 434,0,100,0,none,1.0,90,200,1.0,no,0.9,opened by a person while the lock allows it,0.622

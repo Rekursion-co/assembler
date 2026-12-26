@@ -200,8 +200,8 @@ fn clash(a: &Part, pa: &Pose, b: &Part, pb: &Pose) -> Option<P3> {
     None
 }
 
-struct Axis {
-    name: String,
+pub struct Axis {
+    pub name: String,
     group: String,
     on: String,
     turns: bool,
@@ -226,12 +226,13 @@ struct Group {
 }
 
 pub struct Cell {
+    folder: String, // below design/
     parts: Vec<Part>,
     axes: Vec<Axis>,
     groups: Vec<Group>,
 }
 
-type Places = Vec<f64>; // of each axis
+pub type Places = Vec<f64>; // of each axis
 /// Parts that move as one, where they are, the number of their group, whether they moved, and the space they fill.
 type Together<'a> = (Vec<&'a Part>, Pose, usize, bool, (P3, P3));
 
@@ -244,18 +245,23 @@ fn round_all(parts: &[Part], some: &[usize]) -> (P3, P3) {
 
 impl Cell {
     pub fn read(d: &Design) -> Cell {
+        Cell::of(d, "Motors")
+    }
+
+    /// A cell whose tables lie in design/`folder`/data. The mill cell uses the same checks.
+    pub fn of(d: &Design, folder: &str) -> Cell {
         let mut shapes: HashMap<String, (Vec<Shape>, Vec<Shape>)> = HashMap::new();
-        for r in d.rows("Motors/data/shapes.csv").iter() {
+        for r in d.rows(&format!("{folder}/data/shapes.csv")).iter() {
             let s = shapes.entry(r["no"].into()).or_default();
             if &r["what"] == "add" { s.0.push(Shape::read(r)) } else { s.1.push(Shape::read(r)) }
         }
-        let parts: Vec<Part> = (d.rows("Motors/data/parts.csv").iter())
+        let parts: Vec<Part> = (d.rows(&format!("{folder}/data/parts.csv")).iter())
             .map(|r| {
                 let (add, cut) = shapes.remove(&r["no"]).unwrap_or_else(|| panic!("{} has no shape", &r["name"]));
                 Part::new(&r["name"], &r["group"], add, cut, r.f("kg"))
             })
             .collect();
-        let axes: Vec<Axis> = (d.rows("Motors/data/axes.csv").iter())
+        let axes: Vec<Axis> = (d.rows(&format!("{folder}/data/axes.csv")).iter())
             .map(|r| Axis {
                 name: r["axis"].into(),
                 group: r["group"].into(),
@@ -286,10 +292,15 @@ impl Cell {
                 Group { name: n.clone(), parts: own, lo, hi, axis, on }
             })
             .collect();
-        Cell { parts, axes, groups }
+        Cell { folder: folder.into(), parts, axes, groups }
     }
 
-    fn home(&self) -> Places {
+    /// A table of this cell, such as `data/moves.csv`.
+    fn table(&self, name: &str) -> String {
+        format!("{}/{name}", self.folder)
+    }
+
+    pub fn home(&self) -> Places {
         self.axes.iter().map(|a| a.home).collect()
     }
 
@@ -325,10 +336,27 @@ impl Cell {
         std::array::from_fn(|i| (p.lo[i] + p.hi[i]) / 2.0)
     }
 
+    /// Lowest and highest corner of the first part with this name, as drawn.
+    pub fn bounds(&self, name: &str) -> (P3, P3) {
+        let p = self.parts.iter().find(|p| p.name == name).unwrap_or_else(|| panic!("no part {name}"));
+        (p.lo, p.hi)
+    }
+
     /// What hangs on an axis, kg.
-    fn load(&self, group: &str) -> f64 {
+    pub fn load(&self, group: &str) -> f64 {
         let own: f64 = self.parts.iter().filter(|p| p.group == group).map(|p| p.kg).sum();
         own + self.axes.iter().filter(|a| a.on == group).map(|a| self.load(&a.group)).sum::<f64>()
+    }
+
+    /// Seconds of a step in which several axes start together. The slowest one decides. `at` is where they stand, and moves on.
+    pub fn takes(&self, to: &str, at: &mut [f64]) -> f64 {
+        let mut most = 0.0f64;
+        for (i, v) in self.values(to) {
+            let a = &self.axes[i];
+            most = most.max(seconds((v - at[i]).abs(), a.speed, a.accel));
+            at[i] = v;
+        }
+        most
     }
 
     /// Values of a line such as `Wind Z=12;Wind X=3`, by the number of the axis.
@@ -338,8 +366,8 @@ impl Cell {
 }
 
 /// Bodies that are meant to share a place, with the reason.
-fn may(d: &Design) -> Vec<(String, String)> {
-    d.rows("Motors/inputs/may_touch.csv").iter().map(|r| (r["a"].into(), r["b"].into())).collect()
+fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
+    d.rows(&c.table("inputs/may_touch.csv")).iter().map(|r| (r["a"].into(), r["b"].into())).collect()
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
@@ -349,7 +377,7 @@ fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
 }
 
 fn standing(c: &Cell, d: &Design) -> Vec<String> {
-    let (at, list) = (c.home(), may(d));
+    let (at, list) = (c.home(), may(c, d));
     let poses = c.poses(&at);
     let mut bad = vec![];
     for (i, a) in c.parts.iter().enumerate() {
@@ -370,7 +398,7 @@ fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
     let by: HashMap<&str, &Part> = c.parts.iter().map(|p| (p.name.as_str(), p)).collect();
     let mut bad = vec![];
     let mut lines: Vec<(P3, P3, f64, String)> = vec![];
-    let rows = d.rows("Motors/data/screws.csv");
+    let (rows, listed) = (d.rows(&c.table("data/screws.csv")), d.rows(&c.table("data/parts.csv")));
     for r in rows.iter() {
         let (at, way) = ([r.f("x"), r.f("y"), r.f("z")], words(&r["way"]));
         let dia = num(r["size"].trim_start_matches('M'));
@@ -402,8 +430,7 @@ fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
         let tip = sink + long;
         let bite = tip.min(last.1) - last.0;
         // steel holds with one diameter of thread, aluminium wants more. The makers of small motors and blocks give less
-        let bought =
-            d.rows("Motors/data/parts.csv").iter().any(|p| p["name"] == *names[names.len() - 1] && &p["make"] == "buy");
+        let bought = listed.iter().any(|p| p["name"] == *names[names.len() - 1] && &p["make"] == "buy");
         let want = if bought { 0.95 * dia } else { 1.35 * dia };
         if bite < want {
             bad.push(format!("{who}: only {bite:.1} mm of thread"));
@@ -456,11 +483,11 @@ fn loose(c: &Cell, d: &Design) -> Vec<String> {
         near.entry(a.into()).or_default().push(b.into());
         near.entry(b.into()).or_default().push(a.into());
     };
-    for r in d.rows("Motors/data/screws.csv").iter() {
+    for r in d.rows(&c.table("data/screws.csv")).iter() {
         let names: Vec<&str> = r["parts"].split(" + ").collect();
         names.windows(2).for_each(|w| tie(w[0], w[1]));
     }
-    for r in d.rows("Motors/data/held.csv").iter() {
+    for r in d.rows(&c.table("data/held.csv")).iter() {
         tie(&r["part"], &r["by"]);
     }
     let mut seen: Vec<String> = vec!["shelf".into(), "floor".into()];
@@ -529,32 +556,33 @@ fn apart(a: &(P3, P3), b: &(P3, P3)) -> bool {
 /// Plays the moves of one motor.
 /// busy: the tools of all stations but the visited one stand where they are most in the way.
 fn play(c: &Cell, d: &Design, motor: &str, busy: bool) -> Seen {
-    let bodies: Vec<Part> = (d.rows("Motors/data/around.csv").iter())
+    let bodies: Vec<Part> = (d.rows(&c.table("data/around.csv")).iter())
         .map(|r| {
             let s = Shape::Box { lo: [r.f("x0"), r.f("y0"), r.f("z0")], hi: [r.f("x1"), r.f("y1"), r.f("z1")] };
             Part::new(&format!("{} of the factory", &r["of"]), "", vec![s], vec![], 0.0)
         })
         .collect();
     let (lo, hi) = round_all(&bodies, &(0..bodies.len()).collect::<Vec<_>>());
-    let sizes = d.rows("Motors/data/pieces.csv");
-    let at_work: Vec<(String, Vec<(usize, f64)>)> = (d.rows("Motors/data/busy.csv").iter())
-        .filter(|r| &r["motor"] == motor)
-        .map(|r| (r["station"].to_string(), c.values(&r["to"])))
-        .collect();
+    let sizes = d.rows(&c.table("data/pieces.csv"));
+    let at_work: Vec<(String, Vec<(usize, f64)>)> =
+        (d.rows_if(&c.table("data/busy.csv")).iter().flat_map(|t| t.iter()))
+            .filter(|r| &r["motor"] == motor)
+            .map(|r| (r["station"].to_string(), c.values(&r["to"])))
+            .collect();
     let runner: Vec<bool> = c.axes.iter().map(|a| a.name.starts_with("Runner")).collect();
     // mm that the farthest body of a group moves for one unit of its axis
     let reach: Vec<f64> = c.axes.iter().map(|a| if a.turns { far_out(c, a).to_radians() } else { 1.0 }).collect();
     let mut s = Stage {
         c,
-        fitted: Cell::read(d),
+        fitted: Cell::of(d, &c.folder),
         around: Part2 { parts: bodies, lo, hi },
-        list: may(d),
+        list: may(c, d),
         pieces: BTreeMap::new(),
         last: vec![],
         seen: Seen::default(),
     };
     let mut at = c.home();
-    for r in d.rows("Motors/data/moves.csv").iter().filter(|r| &r["motor"] == motor) {
+    for r in d.rows(&c.table("data/moves.csv")).iter().filter(|r| &r["motor"] == motor) {
         let when = format!("{motor} {}: {}", &r["station"], &r["what"]);
         let to = c.values(&r["to"]);
         for (k, v) in &to {
@@ -761,6 +789,40 @@ impl Stage<'_> {
 /// The body of a work piece that stands on p.
 fn body(name: &str, s: &Row, p: P3) -> Part {
     let up = [0.0, 0.0, 1.0];
+    let block = |x: f64, y0: f64, y1: f64, z0: f64, z1: f64| Shape::Box {
+        lo: [p[0] - x, p[1] + y0, p[2] + z0],
+        hi: [p[0] + x, p[1] + y1, p[2] + z1],
+    };
+    let bar =
+        |r: f64, z0: f64, z1: f64| Shape::Rod { a: [p[0], p[1], p[2] + z0], along: up, long: z1 - z0, r, inner: 0.0 };
+    match &s["shape"] {
+        // a pallet of the mill: lower edges at both ends for the lips of the table, a groove for the pin of the arm
+        "pallet" => {
+            let (x, y, high, edge) = (s.f("x") / 2.0, s.f("y") / 2.0, s.f("high"), s.f("edge"));
+            let add = vec![block(x, -y, y, 0.0, high - edge), block(x - 14.5, -y, y, high - edge, high)];
+            let groove = s.f("groove");
+            return Part::new(name, "", add, vec![block(131.0, groove - 5.3, groove + 5.3, -1.0, 6.0)], s.f("kg"));
+        }
+        // blanks: full height, but lower in the strip at the front under which the arm of the next pallet passes
+        "work" => {
+            let (x, y, high, strip, low) = (s.f("x") / 2.0, s.f("y") / 2.0, s.f("high"), s.f("strip"), s.f("low"));
+            let add = vec![block(x, strip - y, y, 0.0, high), block(x, -y, strip - y, 0.0, low)];
+            return Part::new(name, "", add, vec![], s.f("kg"));
+        }
+        // a cutter in its holder. p lies in the face of the spindle, the cone stands above it
+        "tool" => {
+            let (cone, holder, long, neck) = (s.f("cone"), s.f("holder"), s.f("long"), s.f("reach") - s.f("long"));
+            let mut add = vec![bar(17.5, -5.0, -1.0), bar(14.8, -holder, -5.0), bar(s.f("r"), -long, neck)];
+            if neck < -holder {
+                add.push(bar(s.f("shank"), neck, -holder));
+            }
+            if cone > 0.0 {
+                add.push(bar(10.0, -1.0, cone));
+            }
+            return Part::new(name, "", add, vec![], s.f("kg"));
+        }
+        _ => {}
+    }
     let (h, high, inner, head) = (s.f("half"), s.f("high"), s.f("inner"), s.f("head"));
     let mut add = vec![if &s["shape"] == "square" {
         Shape::Box { lo: [p[0] - h, p[1] - h, p[2]], hi: [p[0] + h, p[1] + h, p[2] + high] }
@@ -837,45 +899,15 @@ pub fn process(d: &Design, name: &str) -> f64 {
 
 /// Torque that the hardest move of each axis needs over what an unlucky motor of our own gives.
 fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
-    let own = d.rows("Motors/data/motors.csv");
     let extra: HashMap<&str, f64> = // process force in N, or torque in Nm at the axis
         [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.12), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
     let heaviest = d.rows("Motors/data/pieces.csv").iter().map(|r| r.f("kg")).fold(0.0, f64::max);
-    let mut low = Worst::least();
     let mut slip = Worst::least();
-    for a in &c.axes {
-        let motor = a.row["motor"].trim_end_matches('B');
-        let Some(m) = own.iter().find(|r| &r["motor"] == motor) else { continue };
-        let curve: Vec<(f64, f64)> = m["curve_unlucky"]
-            .split_whitespace()
-            .filter_map(|q| q.split_once(':'))
-            .map(|(n, t)| (num(n), num(t)))
-            .collect();
-        let per = a.row.f("per_turn");
+    let low = margins(c, d, &|a| {
         let hand = ["Runner", "Shoulder"].iter().any(|w| a.name.starts_with(w)) && !a.name.contains("finger");
-        let kg = c.load(&a.group) + if hand { heaviest } else { 0.0 };
-        let rotor = m.f("rotor_kgcm2") * 1e-4;
-        let force = extra.get(a.name.as_str()).copied().unwrap_or(0.0);
-        let rpm = a.speed / per * 60.0;
-        let eta = a.row.f("eff");
-        let need = if a.turns {
-            // turning load: every body as a point in its middle, plus its own size
-            let j: f64 = turning(c, &a.group, a, if hand { heaviest } else { 0.0 });
-            let ratio = per / 360.0; // of the axis for one of the motor
-            let angle = a.accel.to_radians();
-            (j * angle * ratio + force * ratio) / eta + rotor * angle / ratio
-        } else {
-            let lift = if a.way[2].abs() > 0.5 { kg * 9.81 } else { kg * 9.81 * 0.02 + 6.0 };
-            let lead = per / 1000.0 / (2.0 * std::f64::consts::PI);
-            // a press does not move fast while it presses
-            let moving = kg * a.accel / 1000.0 + lift;
-            (moving.max(force + lift) * lead) / eta + rotor * a.accel / 1000.0 / lead
-        };
-        let rub = 0.04 * curve[0].1;
-        let slow = if force * 1.0 > 100.0 { rpm.min(200.0) } else { rpm };
-        let margin = falling(slow, &curve) / (need + rub);
-        low.see(margin, format!("{} with {}, {:.3} Nm at {slow:.0} rpm", a.name, &a.row["motor"], need + rub));
-    }
+        let kg = if hand { heaviest } else { 0.0 };
+        (extra.get(a.name.as_str()).copied().unwrap_or(0.0), kg, None)
+    });
     // fingers: friction of the grip against weight and the fastest stop
     let grip = 34.0;
     let stop = (9.81f64.powi(2) + 1.5f64.powi(2)).sqrt();
@@ -903,6 +935,48 @@ fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
     ]
 }
 
+/// Force in N or torque in Nm of the work at an axis, kg that it carries besides its own parts, and their kg m2 if it turns.
+pub type Load = (f64, f64, Option<f64>);
+
+/// Torque of an unlucky own motor over the hardest move of each axis.
+pub fn margins(c: &Cell, d: &Design, load: &dyn Fn(&Axis) -> Load) -> Worst {
+    let own = d.rows("Motors/data/motors.csv");
+    let mut low = Worst::least();
+    for a in &c.axes {
+        let motor = a.row["motor"].trim_end_matches('B');
+        let Some(m) = own.iter().find(|r| &r["motor"] == motor) else { continue };
+        let curve: Vec<(f64, f64)> = m["curve_unlucky"]
+            .split_whitespace()
+            .filter_map(|q| q.split_once(':'))
+            .map(|(n, t)| (num(n), num(t)))
+            .collect();
+        let per = a.row.f("per_turn");
+        let (force, more, inertia) = load(a);
+        let kg = c.load(&a.group) + more;
+        let rotor = m.f("rotor_kgcm2") * 1e-4;
+        let rpm = a.speed / per * 60.0;
+        let eta = a.row.f("eff");
+        let need = if a.turns {
+            // turning load: every body as a point in its middle, plus its own size
+            let j: f64 = turning(c, &a.group, a, if inertia.is_some() { 0.0 } else { more }) + inertia.unwrap_or(0.0);
+            let ratio = per / 360.0; // of the axis for one of the motor
+            let angle = a.accel.to_radians();
+            (j * angle * ratio + force * ratio) / eta + rotor * angle / ratio
+        } else {
+            let lift = if a.way[2].abs() > 0.5 { kg * 9.81 } else { kg * 9.81 * 0.02 + 6.0 };
+            let lead = per / 1000.0 / (2.0 * std::f64::consts::PI);
+            // a press does not move fast while it presses
+            let moving = kg * a.accel / 1000.0 + lift;
+            (moving.max(force + lift) * lead) / eta + rotor * a.accel / 1000.0 / lead
+        };
+        let rub = 0.04 * curve[0].1;
+        let slow = if force * 1.0 > 100.0 { rpm.min(200.0) } else { rpm };
+        let margin = falling(slow, &curve) / (need + rub);
+        low.see(margin, format!("{} with {}, {:.3} Nm at {slow:.0} rpm", a.name, &a.row["motor"], need + rub));
+    }
+    low
+}
+
 /// kg m² of everything that turns with an axis.
 fn turning(c: &Cell, group: &str, a: &Axis, piece: f64) -> f64 {
     let home = c.home();
@@ -926,9 +1000,9 @@ fn turning(c: &Cell, group: &str, a: &Axis, piece: f64) -> f64 {
     j + piece * ((if far > 200.0 { 380.0f64 } else { 20.0 }).powi(2)) * 1e-6
 }
 
-fn names(d: &Design) -> Vec<String> {
+fn names(c: &Cell, d: &Design) -> Vec<String> {
     let mut out: Vec<String> = vec![];
-    for r in d.rows("Motors/data/moves.csv").iter() {
+    for r in d.rows(&c.table("data/moves.csv")).iter() {
         if !out.iter().any(|n| n == &r["motor"]) {
             out.push(r["motor"].into());
         }
@@ -940,7 +1014,7 @@ fn names(d: &Design) -> Vec<String> {
 pub fn timing(c: &Cell, d: &Design, motor: &str) -> BTreeMap<String, f64> {
     let mut at = c.home();
     let mut out: BTreeMap<String, f64> = BTreeMap::new();
-    for r in d.rows("Motors/data/moves.csv").iter().filter(|r| &r["motor"] == motor) {
+    for r in d.rows(&c.table("data/moves.csv")).iter().filter(|r| &r["motor"] == motor) {
         let to = c.values(&r["to"]);
         let mut time = 0.0f64;
         for (k, v) in &to {
@@ -969,15 +1043,23 @@ pub fn every(d: &Design) -> bool {
     all.iter().all(|f| f.status == crate::judge::Status::Pass)
 }
 
-fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
-    let c = Cell::read(d);
-    let motors = names(d);
+/// What a cell plays: hits, moves beyond an end, empty grips, and the text that says how much was looked at.
+type Played = (Vec<Finding>, Vec<String>);
+
+/// Bodies, screws, holds and moves of a cell. `twice`: played again with the tools of all other stations at work.
+pub fn shapes(c: &Cell, d: &Design, area: &str, cell: &str, twice: bool, limit: usize) -> Played {
+    let id = |what: &str| format!("{area}.{what}");
+    let wants = |what: &str| d.wants(&id(what));
+    let moves = wants("collisions") || wants("reach") || wants("empty_grip");
+    let motors = if moves { names(c, d) } else { vec![] };
+    let ways: &[bool] = if twice { &[false, true] } else { &[false] };
     let (still, (screw, count), runs) = std::thread::scope(|s| {
-        let a = s.spawn(|| standing(&c, d));
-        let b = s.spawn(|| screws(&c, d));
-        let c = &c;
-        let r: Vec<_> =
-            (motors.iter()).flat_map(|m| [false, true].map(|busy| s.spawn(move || play(c, d, m, busy)))).collect();
+        let a = s.spawn(|| if wants("overlap") { standing(c, d) } else { vec![] });
+        let b = s.spawn(|| if wants("screws") { screws(c, d) } else { (vec![], 0) });
+        let r: Vec<_> = (motors.iter())
+            .flat_map(|m| ways.iter().map(move |busy| (m, *busy)))
+            .map(|(m, busy)| s.spawn(move || play(c, d, m, busy)))
+            .collect();
         (a.join().unwrap(), b.join().unwrap(), r.into_iter().map(|t| t.join().unwrap()).collect::<Vec<_>>())
     });
     let mut hits: BTreeMap<String, String> = BTreeMap::new();
@@ -994,7 +1076,38 @@ fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
     empty.dedup();
     let hits: Vec<String> = hits.into_iter().map(|(k, v)| format!("{k} ({v})")).collect();
     let seen =
-        format!("{} parts, {} motors, {poses} positions, grid of {GRID} points a side", c.parts.len(), motors.len());
+        format!("{} parts, {} programs, {poses} positions, grid of {GRID} points a side", c.parts.len(), motors.len());
+    let mut out = vec![
+        none(&id("overlap"), &format!("Parts of the {cell} that stand inside each other"), "pairs", &still, limit)
+            .basis(&seen),
+        none(
+            &id("screws"),
+            "Screws that miss a part, hold with too little thread or meet another one",
+            "faults",
+            &screw,
+            limit,
+        )
+        .basis(format!("{count} screws of data/screws.csv, followed through the bodies")),
+        none(
+            &id("loose"),
+            "Parts that nothing holds",
+            "parts",
+            &if wants("loose") { loose(c, d) } else { vec![] },
+            limit,
+        )
+        .basis("followed from the shelf and the floor through screws, clamps and slides"),
+        none(&id("collisions"), &format!("Bodies that meet while the {cell} works"), "pairs", &hits, limit)
+            .basis(&seen)
+            .note(if twice { "Played twice: alone, and with the tools of all other stations at work" } else { "" }),
+        none(&id("reach"), "Moves beyond the end of an axis", "moves", &beyond, limit),
+    ];
+    out.retain(|f| d.wants(&f.id));
+    (out, empty)
+}
+
+fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
+    let c = Cell::read(d);
+    let (mut out, empty) = shapes(&c, d, "motorcell", "motor cell", true, limit);
     // the frame counts 1.5 times the weight of the machines and 100 N on each shelf panel
     let mut counted = Worst::least();
     let light = d.rows("Frame/light.csv");
@@ -1013,22 +1126,13 @@ fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
                 .see(load / (1.5 * n + 100.0), format!("panel {} at x {:.0} carries {n:.0} N of the cell", v(9), v(1)));
         }
     }
-    let mut out = vec![
-        none("motorcell.overlap", "Parts of the motor cell that stand inside each other", "pairs", &still, limit).basis(&seen),
-        none("motorcell.screws", "Screws that miss a part, hold with too little thread or meet another one", "faults", &screw, limit)
-            .basis(format!("{count} screws of data/screws.csv, followed through the bodies")),
-        none("motorcell.loose", "Parts that nothing holds", "parts", &loose(&c, d), limit)
-            .basis("followed from the shelf and the floor through screws, clamps and slides"),
-        none("motorcell.collisions", "Bodies that meet while a motor is made", "pairs", &hits, limit)
-            .basis(&seen)
-            .note("Played twice: alone, and with the tools of all other stations at work"),
-        none("motorcell.reach", "Moves beyond the end of an axis", "moves", &beyond, limit),
+    out.extend([
         none("motorcell.empty_grip", "Grips in which a finger does not touch the piece", "grips", &empty, limit)
             .basis("less than 0.5 mm of gap, at least 4 mm deep"),
         least("motorcell.shelf", "Load that the frame is designed for over the load of the cell, weakest shelf panel", round(counted.value().unwrap_or(f64::NAN), 2), "x", 1.0)
             .worst(counted.at)
             .basis("Frame/light.csv, with 1.5 times the weight and 100 N as for every machine. Sag and stress of the panels are checked with the frame"),
-    ];
+    ]);
     out.push(heads(d));
     out.extend(drives(&c, d));
     out

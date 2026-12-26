@@ -685,6 +685,117 @@ pub fn list() -> Vec<Fault> {
         first(is("name", "Laser source"), times("usd", 2.0)),
         "motormaking.price_line",
     );
+
+    // the mill cell
+    let (parts, shapes, screws) = ("Mill/data/parts.csv", "Mill/data/shapes.csv", "Mill/data/screws.csv");
+    let (moves, axes) = ("Mill/data/moves.csv", "Mill/data/axes.csv");
+    plant(
+        "a rail seat of the mill cell 3 mm too high",
+        shapes,
+        first(is("name", "Y rail seat"), more("z1", 3.0)),
+        "millcell.overlap",
+    );
+    plant("screws of the mill cell 6 mm shorter", screws, every(more("long", -6.0)), "millcell.screws");
+    plant(
+        "nobody screws the walls to the table",
+        screws,
+        keep(|r| !r["parts"].contains("Table wall")),
+        "millcell.loose",
+    );
+    plant(
+        "the hatch of the mill cell stays shut",
+        moves,
+        every(|r| {
+            let to = r["to"].replace("Hatch=100", "Hatch=0");
+            r.set("to", to);
+        }),
+        "millcell.collisions",
+    );
+    plant(
+        "cutters 30 mm longer than the moves know",
+        "Mill/data/pieces.csv",
+        every(times("long", 1.6)),
+        "millcell.collisions",
+    );
+    plant("the beam of the mill ends early", axes, first(is("axis", "X"), more("low", 80.0)), "millcell.reach");
+    let depths = "Mill/data/depths.csv";
+    plant("slots a quarter deeper than is safe", depths, every(times("d100", 1.25)), "chatter.depths");
+    plant("no reserve left in the depths for a softer machine", depths, every(times("d35", 1.6)), "chatter.bad_day");
+    plant("slots four times as deep", depths, every(times("d100", 4.0)), "chatter.in_time");
+    plant(
+        "cutters that stick out 30 mm more",
+        "Mill/inputs/cutters.csv",
+        every(more("out", 30.0)),
+        "chatter.stiffness",
+    );
+    let process = "Mill/inputs/process.csv";
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    plant("a spindle with half of the torque", process, value("spindle_Nm", 0.5), "milling.torque");
+    plant("a spindle with half of the power", process, value("spindle_W", 0.5), "milling.spindle_W");
+    plant("a worm that rubs twice as much", process, value("worm_eff", 0.5), "milling.clamp");
+    plant("a spindle for two circuits on one", process, value("spindle_W", 1.5), "milling.power");
+    plant("the axes of the mill start ten times as hard", axes, every(times("accel", 10.0)), "milling.axes");
+    plant(
+        "a tool disc that turns ten times slower",
+        axes,
+        first(is("axis", "Disc"), times("speed", 0.1)),
+        "milling.handling",
+    );
+    plant("walls that may give way twice as far", process, value("off_mm", 2.0), "milling.accuracy");
+    plant("a pallet is forgotten", "Mill/data/pallets.csv", keep(|r| &r["pallet"] != "1"), "milling.pallets");
+    plant("every blank is probed for five minutes", process, value("probe_s", 22.0), "milling.days");
+    plant(
+        "only a third of the parts fit into the cell",
+        "Mill/data/reach.csv",
+        every(|r| {
+            if &r["result"] == "made in the cell" {
+                times("pieces", 0.33)(r);
+            }
+        }),
+        "milling.share",
+    );
+    plant("blanks eight times as thick", "Mill/data/work.csv", every(times("cut_mm3", 8.0)), "milling.chips");
+    plant("cutters that wear out four times as fast", process, value("wear_h_steel", 0.25), "milling.wear");
+    plant("programs with cuts deeper than the machine can bear", depths, every(times("d100", 0.5)), "milling.calm");
+    plant("walls that must be twice as true", process, value("off_mm", 0.5), "milling.aside");
+    plant("cutters a tenth as strong", process, value("cutter_MPa", 0.08), "milling.bending");
+    plant("the plan counts half of the time", "Mill/data/work.csv", every(times("seconds", 0.5)), "milling.time");
+    plant(
+        "one program cuts into the part",
+        "Mill/data/work.csv",
+        first(any, set("over_mm3", "50")),
+        "milling.too_much",
+    );
+    plant("the cell at three times the price", parts, every(times("usd", 3.0)), "milling.saving");
+    plant(
+        "breakdowns make the plan a fifth longer",
+        "Mill/data/saving.csv",
+        every(times("days_p95", 1.2)),
+        "milling.build_days",
+    );
+    let proof = "Mill/data/proof.csv";
+    let one = || is("program", "Outlines/J458_N18_Origin_wedge-1_o_zn.nc"); // any program that stands on a pallet
+    plant(
+        "a cutter digs in too deep",
+        proof,
+        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        "milling.programs",
+    );
+    plant("a program of the plan was never played", proof, keep(move |r| !one()(r)), "milling.programs");
+    plant("a program goes too deep into one part", proof, first(one(), set("over_mm3", "50")), "milling.same_shape");
+    plant(
+        "a program leaves a corner",
+        proof,
+        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        "milling.left",
+    );
+    plant(
+        "the programs changed after the proof",
+        "Mill/data/work.csv",
+        every(times("seconds", 1.1)),
+        "milling.programs",
+    );
+    plant("clamps on the pallets with half of the force", process, value("clamp_N", 0.5), "milling.hold");
     all
 }
 
@@ -835,7 +946,7 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
     all.retain(|f| areas.is_empty() || areas.iter().any(|a| f.notices.split('.').next() == Some(a.as_str())));
     let next = std::sync::atomic::AtomicUsize::new(0);
     let one = |f: &Fault| {
-        let bad = d.with(f.table, f.change.clone());
+        let bad = d.with(f.table, f.change.clone()).only(f.notices);
         let after = match geometry::find(f.notices) {
             Some(c) => c.finding(&(c.run)(&bad)),
             None => models::area_of(f.notices)(&bad)

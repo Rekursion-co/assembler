@@ -1,0 +1,3 @@
+metal,kc,mc,rake,radial,rub,vc_mill,fz_per_mm,fz_feed,vc_drill,feed_drill,what
+soft,830,0.23,0.75,0.4,170000,600,0.0065,0.22,110,0.020,"EN AW-6082 and plastic. kc, mc: usual table for AlMgSi, from memory. Together a fifth above the 1,059 N/mm2 along the cut measured for 6061-T6. rub in N/m: damping of the flank, 6061-T6. Both: Tyler and others 2016, doi 10.1016/j.precisioneng.2016.03.018"
+steel,1780,0.17,0.90,0.5,125000,140,0.0040,0.25,60,0.012,"S275JR. kc, mc: usual table for St 44, from memory. A third above the 2,110 N/mm2 along the cut measured for 1018 steel, same paper. rub: 1018 steel with 15 degrees of relief, the lowest value in it"

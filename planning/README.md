@@ -7,7 +7,7 @@ The [project board](https://github.com/orgs/rekursion-co/projects/1) is made fro
 | [machines.csv](machines.csv) | 56 machines and the first proof for each | `type: machine` |
 | [systems.csv](systems.csv) | 9 things that all machines share | `type: system` |
 | [findings.csv](findings.csv) | Faults that reviews found | `type: finding` |
-| [trials.csv](trials.csv) and [design/Papers/trials.csv](../design/Papers/trials.csv) | 11 process trials and 21 part trials | `type: trial` |
+| [trials.csv](trials.csv) and [design/Papers/trials.csv](../design/Papers/trials.csv) | 18 process trials and 21 part trials | `type: trial` |
 | [self_build.csv](self_build.csv) | The long list until the factory can make itself | `type: self-build` |
 
 ## Findings
@@ -31,7 +31,7 @@ A finding is closed when the sentence in `done_when` is true. If `check` names a
 
 ## Trials
 
-A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P11 test the work itself. Each one begins with what can hurt, who should do it and what comes first. You take part [at your own risk](../DISCLAIMER.md). Write your result into [attempts/](../attempts/README.md).
+A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P18 test the work itself. Each one begins with what can hurt, who should do it and what comes first. You take part [at your own risk](../DISCLAIMER.md). Write your result into [attempts/](../attempts/README.md).
 
 ## Machines
 

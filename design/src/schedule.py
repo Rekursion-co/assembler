@@ -92,6 +92,7 @@ SHIFT = {5: 1.075, 6: 1.19, 7: 1.3}
 NIGHT = 1.36
 HAND = dict(
     MILL=0.4,
+    CELL=0.0,  # clamping is counted in design/Mill
     TURN=0.5,
     SAWB=0.5,
     SAWP=0.5,
@@ -110,6 +111,25 @@ LOAD = 0.85
 IDLE = 1.1  # people in the shop are busy 85 % of the time at most; 10 % of the crew's shifts are called in vain
 
 
+class Milled(float):
+    """Seconds at a mill of the workshop. `cell`: seconds in the mill cell of design/Mill, for parts that fit on its pallets.
+    Used only if a case gives the plan a place CELL, which then helps the mills. The plan of the line has none."""
+
+    cell = None
+
+
+def milled(seconds, key, reach, pieces=1):
+    s = Milled(seconds)
+    s.cell = reach[key] / pieces if key in reach else None
+    return s
+
+
+def in_reach():
+    """Parts that the mill cell can make completely, with the seconds it needs for one piece."""
+    f = H / 'Mill/data/parts_in_reach.csv'
+    return {(r['source'], r['part']): float(r['cell_s']) / int(r['pieces']) for r in rd(f)} if f.exists() else {}
+
+
 def which_saw(stock, material):
     """Flat aluminium and plastic goes to the plate saw. Steel, bar and block go to the band saw."""
     d = sorted(float(v) for v in re.findall(r'[\d.]+', stock)[:3]) or [0, 0, 0]
@@ -122,6 +142,7 @@ def programs():
     own = {r['no']: r['machine'] for r in rd(H / 'Holders/holders.csv')}
     many = {r['name']: int(r['number']) for q in ('units', 'feeds') for r in rd(H / f'Units/{q}.csv')}
     small, study, lathe, laser = C.defaultdict(list), C.defaultdict(list), C.Counter(), C.Counter()
+    reach = in_reach()
     of = {
         r['name']: r['machine']
         for q in ('Units/units', 'Units/feeds', 'Slides/slides', 'Slides/own')
@@ -133,7 +154,11 @@ def programs():
         assert m, r['key']
         if float(r['minutes'] or 0) > 0:
             (study if re.fullmatch(re.escape(m) + r'_\d{3}\w?', r['key']) else small)[m] += [
-                float(r['minutes']) * 60 + FACE * len({q.rsplit('_', 1)[-1] for q in r['programs'].split()})
+                milled(
+                    float(r['minutes']) * 60 + FACE * len({q.rsplit('_', 1)[-1] for q in r['programs'].split()}),
+                    ('Outlines', r['key']),
+                    reach,
+                )
             ] * many.get(
                 r['key'], 1
             )  # outline and holes of one side share the clamping
@@ -170,13 +195,16 @@ def data():
         ops[x['job']].append((saw[x['job']] if x['station'] == 'SAW' else x['station'], float(x['seconds'])))
         info[x['job']] = x
     drill = C.defaultdict(lambda: [0, set()])
+    item = {}  # number of the drawing for the number of the part in the study. Its programs drill all of its pieces
     for m in (H / 'Machines').iterdir():
         for h in rd(m / 'holes.csv'):
             q = drill[m.name, h['part']]
+            item[m.name, h['part']] = f'{m.name}_{h["item"]}'
             q[0] += 1
             q[1].add((h['axis'], h['into']))
     for h in rd(H / 'Frame/holes.csv'):
         q = drill['SYSTEM', 'Frame/' + h['part']]
+        item['SYSTEM', 'Frame/' + h['part']] = f'Frame_{h["item"]}'
         q[0] += 1
         q[1].add((h['axis'], h['into']))
     mach = {x['module']: x for x in rd(H / 'data/machines.csv') + rd(H / 'data/frame.csv')}
@@ -198,6 +226,7 @@ def data():
                 1, int(mach[x['machine']]['bonds'] or 0)
             )  # the glue cures before the machine goes on
     small, study, lathe, laser = programs()
+    reach, pieces = in_reach(), C.Counter(item.values())
     weld = rd(H / 'data/weld_time.csv')
     for m, x in mach.items():
         x['mill_s'], x['outline_s'], x['weld_s'], x['lathe'], x['laser'] = (
@@ -220,7 +249,10 @@ def data():
     return (
         ops,
         info,
-        {k: v[0] * HOLE + len(v[1]) * FACE for k, v in drill.items()},
+        {
+            k: milled(v[0] * HOLE + len(v[1]) * FACE, ('Programs', item[k]), reach, pieces[item[k]])
+            for k, v in drill.items()
+        },
         mach,
         rd(F / 'Continuity/graph.csv'),
     )
@@ -461,11 +493,23 @@ def run(D, cfg, seed=0, log=None):
         p, j = hold.pop()
         heapq.heappush(queue[jobs[j][1][0][0]], (p, j))
 
+    in_cell = lambda j: getattr(jobs[j][1][pos[j]][1], 'cell', None)
+
     def start(k, t):
-        while free[k] and queue[k]:
-            _, j = heapq.heappop(queue[k])
+        if k == 'MILL' and 'CELL' in cap:
+            start('CELL', t)
+        # the mill cell takes the next part in the queue of the mills that it can make. Both have a program for it
+        wait = queue['MILL' if k == 'CELL' else k]
+        while free[k] and wait:
+            q = heapq.heappop(wait) if k != 'CELL' else min((q for q in wait if in_cell(q[1])), default=None)
+            if q is None:
+                break
+            _, j = q
             free[k] -= 1
-            d = ftime(jobs[j][1][pos[j]][1])
+            d = ftime(jobs[j][1][pos[j]][1] if k != 'CELL' else in_cell(j))
+            if k == 'CELL':
+                wait.remove(q)
+                heapq.heapify(wait)
             if cfg['mtbf'] and rng.random() < d / 3600 / cfg['mtbf']:
                 d += rng.expovariate(1 / cfg['mttr']) * 3600
             e = mac.add(t, d)

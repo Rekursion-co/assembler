@@ -111,12 +111,19 @@ pub struct Design {
     read: Arc<Read>,
     planted: Vec<(String, Edit)>,
     changed: Arc<Read>,
+    only: Option<String>,
 }
 
 impl Design {
     /// root: the folder of the repository.
     pub fn new(root: impl AsRef<Path>) -> Design {
-        Design { root: root.as_ref().to_path_buf(), read: Arc::default(), planted: vec![], changed: Arc::default() }
+        Design {
+            root: root.as_ref().to_path_buf(),
+            read: Arc::default(),
+            planted: vec![],
+            changed: Arc::default(),
+            only: None,
+        }
     }
 
     /// The repository that holds the folder this program was started in, or that it was built from.
@@ -133,7 +140,18 @@ impl Design {
     pub fn with(&self, table: &str, change: Edit) -> Design {
         let mut planted = self.planted.clone();
         planted.push((table.into(), change));
-        Design { root: self.root.clone(), read: self.read.clone(), planted, changed: Arc::default() }
+        Design { planted, changed: Arc::default(), root: self.root.clone(), read: self.read.clone(), only: None }
+    }
+
+    /// The same design for a reader who looks at one result only. A slow model may leave out the others.
+    pub fn only(mut self, id: &str) -> Design {
+        self.only = Some(id.into());
+        self
+    }
+
+    /// Does anybody look at this result?
+    pub fn wants(&self, id: &str) -> bool {
+        self.only.as_deref().is_none_or(|o| o == id)
     }
 
     /// path: below design/.

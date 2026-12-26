@@ -4,6 +4,8 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-26 | After the motors, the Assembler makes its own milled parts. A mill cell stands in the free floor bay in the north-east | Milling is the largest work that still needs machines from outside, and every other part begins with it. In the simulation the cell makes 72 % of the milled pieces and takes the place of one of three used mills | Trials P16 to P18. Until they pass, the plan keeps three used mills |
+| 2026-12-26 | The mill cell is light and takes thin layers, day and night | A stiff mill weighs tonnes and does not fit under the shelf. The safe depth of every cutter is calculated against chatter | Trial P17 |
 | 2026-12-26 | The Assembler gets a cell that makes all of its motors. It stands on the free shelf in the north-east, so no second machine is needed | It fits: 1.6 m of shelf and the floor below. In the simulation one set of 295 motors takes 11 days | Trial P15. Until it passes, motors are bought (finding F106) |
 | 2026-12-26 | Motor cores are thin sheets, cut by laser and bonded. They are not printed in metal | Printed steel lets eddy currents flow. In a 0.25 kg core at 1,000 rpm that costs 43 W with slits and 286 W without, against 8 W for sheet | A printer lays insulated layers below 0.4 mm |
 | 2026-12-26 | A laser and not a punch | A punch needs a new die for each of eight motors and about 60 kN. The laser cuts any shape and lets us change a motor in a table | Trial P12 |

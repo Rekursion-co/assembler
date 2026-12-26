@@ -1,0 +1,31 @@
+name,value,unit,basis
+spindle_W,2200,W,"bought spindle, water cooled, ISO 20"
+spindle_Nm,0.88,Nm,"torque without limit in time, from offers for 2.2 kW spindles of 24,000 rpm"
+spindle_rpm_max,24000,rpm,same offers
+spindle_rpm_min,3000,rpm,below that the torque is not certain
+use,0.8,share,share of torque and power that a program may use
+off_mm,0.05,mm,"a cutter may be pushed off by this much, half of what ISO 2768-m allows for the smallest size"
+cutter_MPa,900,N/mm2,"bending of a solid carbide cutter, a quarter of its strength"
+fast,200,mm/s,"X, Y and Z without cutting"
+feed_max,133,mm/s,while cutting
+accel,2000,mm/s2,X and Y while cutting
+corner,0.02,mm,rounding of corners that the path planner may use
+change_s,17,s,"one cutter back, the next one out and measured, spindle stopped and started. From the played moves, see milling.handling"
+speed_up_s,2,s,spindle up or down
+probe_s,14,s,finds one blank on the pallet: three touches
+swap_s,75,s,one pallet back into the store and the next one on the table
+gap,14,mm,free width round a blank for clamps and the cutter
+fill,0.60,share,of the pallet that blanks can cover
+clamp_N,4000,N,"one wedge clamp with an M4 screw. Mitee-Bite names 6,600 N for its part 56030 at 5.6 Nm"
+clamp_each,40,mm,of the length of a blank and its gap for one clamp
+clamp_mu,0.2,x,friction between clamp and blank (assumption)
+clamp_mm,5,mm,height of the face of a clamp
+people_min,2,min,"a person clamps one blank or turns it over, as FACE in design/src/schedule.py"
+load_min,4,min,a person puts one pallet in and takes one out
+wear_h_soft,20,h,cutting time of one end mill in aluminium
+wear_h_steel,3,h,cutting time of one end mill in steel
+scrap,0.04,share,parts made twice
+stops,0.90,share,of the time in which the cell is ready
+day_h,24,h,the cell works day and night
+worm_eff,0.35,share,"worm set 30:1 of the clamps, greased. Holds without current"
+warm_K,5,K,blank warmer than at the check

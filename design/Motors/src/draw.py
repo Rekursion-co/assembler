@@ -7,10 +7,7 @@ import pathlib
 import cv2
 import numpy as np
 
-from cell import AT, Y
-
 HOME = pathlib.Path(__file__).resolve().parents[1]
-OUT = HOME.parents[1] / 'docs/media/motor-cell.jpg'
 WIDE, HIGH, FINE = 1800, 1050, 2
 HIDE = ('wall', 'roof', 'door frame', 'cover')
 STATIONS = {
@@ -19,8 +16,8 @@ STATIONS = {
 }  # fmt: skip
 
 
-def rows(name):
-    with open(HOME / 'data' / name, encoding='utf8') as f:
+def rows(name, home=HOME):
+    with open(home / 'data' / name, encoding='utf8') as f:
         return list(csv.DictReader(f))
 
 
@@ -44,23 +41,24 @@ def solid(r):
     return p, out
 
 
-def main():
-    parts = {p['no']: p for p in rows('parts.csv')}
+def draw(out, hide, texts, home=HOME, seen=(-22, 32), more=(), halo=False):
+    """texts: (point, text). seen: turn and tilt of the view in degrees. more: (shape, colour) besides the parts."""
+    parts = {p['no']: p for p in rows('parts.csv', home)}
     groups = sorted({p['group'] for p in parts.values()} - {'base'})
     tint = {g: colorsys.hls_to_rgb(i * 0.618 % 1, 0.58, 0.5) for i, g in enumerate(groups)}
-    # seen from the aisle, from above and from the left
-    turn, tilt = np.radians(-22), np.radians(32)
+    turn, tilt = np.radians(seen)
     right = np.array([-np.cos(turn), np.sin(turn), 0])
     into = np.array([-np.sin(turn) * np.cos(tilt), -np.cos(turn) * np.cos(tilt), -np.sin(tilt)])
     up = np.cross(right, into)
     up *= np.sign(up[2])
     shown = []
-    for r in rows('shapes.csv'):
+    for r in rows('shapes.csv', home):
         p = parts[r['no']]
-        if r['what'] == 'cut' or any(h in p['name'].lower() for h in HIDE):
+        if r['what'] == 'cut' or any(h in p['name'].lower() for h in hide):
             continue
         base = {'buy': (0.45, 0.47, 0.52), 'print': (0.93, 0.6, 0.25)}.get(p['make'], (0.8, 0.82, 0.85))
         shown.append((*solid(r), tint.get(p['group'], base)))
+    shown += [(*solid(r), colour) for r, colour in more]
     flat = np.concatenate([s[0] for s in shown])
     u, v = flat @ right, flat @ up
     scale = min(WIDE / (np.ptp(u) + 60), HIGH / (np.ptp(v) + 130)) * FINE
@@ -100,15 +98,34 @@ def main():
     edge = np.maximum(abs(np.diff(known, axis=0, prepend=known[:1])), abs(np.diff(known, axis=1, prepend=known[:, :1])))
     picture[edge > 6] *= 0.45
     picture = cv2.resize((picture[:, :, ::-1] * 255).astype(np.uint8), (WIDE, HIGH), interpolation=cv2.INTER_AREA)
-    for name, text in STATIONS.items():
-        x, y = (float(q) / FINE for q in place(np.array([AT[name], Y, 1420.0])))
+    for at, text in texts:
+        x, y = (float(q) / FINE for q in place(np.array(at, float)))
         (w, h), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.62, 1)
         cv2.line(picture, (int(x), int(y)), (int(x), int(y) - 22), (60, 60, 60), 1, cv2.LINE_AA)
+        if halo:
+            cv2.rectangle(
+                picture,
+                (int(x - w / 2) - 5, int(y) - 30 - h - 5),
+                (int(x + w / 2) + 5, int(y) - 23),
+                (248, 248, 248),
+                -1,
+            )
         cv2.putText(
             picture, text, (int(x - w / 2), int(y) - 30), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (30, 30, 30), 1, cv2.LINE_AA
         )
-    cv2.imwrite(str(OUT), picture, [cv2.IMWRITE_JPEG_QUALITY, 88])
-    print(f'{OUT.name}, {OUT.stat().st_size / 1000:.0f} kB')
+    cv2.imwrite(str(out), picture, [cv2.IMWRITE_JPEG_QUALITY, 88])
+    print(f'{out.name}, {out.stat().st_size / 1000:.0f} kB')
+
+
+def main():
+    from cell import AT, Y
+
+    # seen from the aisle, from above and from the left
+    draw(
+        HOME.parents[1] / 'docs/media/motor-cell.jpg',
+        HIDE,
+        [((AT[n], Y, 1420.0), text) for n, text in STATIONS.items()],
+    )
 
 
 if __name__ == '__main__':

@@ -1,0 +1,13 @@
+item,pieces,usd,how,source
+aluminium,0,5.2,kg,"cut to size, as in design/Motors/inputs/material.csv"
+steel,0,2.6,kg,"plate and bar, the same"
+mineral,0,0.9,kg,"epoxy resin 8 % by weight at US$7 a kg, sand and gravel. Guess"
+tool holder ISO 20 ER16,20,28,cell,"US$53.95 for one of a brand, tormach.com 32678. Half of it for the usual makers is a guess"
+first set of cutters,1.5,0,cutters,"all of inputs/cutters.csv, half of them twice"
+pallets,6,62,cell,"8 kg of aluminium plate with M4 threads every 20 mm, bars and screws. Three stand in the cell, three outside. Guess"
+wedge clamps,110,2.5,cell,"own steel wedges with an M4 screw, 12.7 mm wide. Bought ones cost several times as much. Guess"
+control and safety,1,420,cell,"bus terminals, door switches, stop relay, supplies. As in design/Motors/inputs/material.csv"
+cables,1,160,cell,guess
+chip bins,2,45,cell,"one for steel, one for aluminium. Guess"
+class D fire extinguisher,1,110,cell,"for burning aluminium chips, 6 kg. Guess"
+screws and pins,1,60,cell,guess

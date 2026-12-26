@@ -1,0 +1,39 @@
+item,usd,kg,how,source
+M42,6,0.375,made,"own motor of design/Motors, material only"
+M42B,9,0.55,made,"own motor with brake, material only"
+M57,17,1.2,made,"own motor, material only"
+M60,26,0.92,made,"own motor, material only"
+rail HGR20,28,2.2,similar,"US$331 for two pieces of 1260 mm HGR25 of a brand, design/data/cost_lines.csv. HGR20 of the usual makers costs a third"
+rail HGR15,18,1.45,guess,the same makers
+block HGH20CA,14,0.3,guess,the same makers
+block HGH15CA,11,0.18,guess,the same makers
+ball screw 1610,38,1.15,guess,"rolled, C7, with turned ends"
+ball screw 1204,24,0.3,guess,"rolled, C7, with turned ends"
+nut 1610,14,0.25,guess,part of the screw set
+nut 1204,8,0.13,guess,part of the screw set
+bearing 7001 pair,6,0.021,guess,angular contact. One line for each bearing
+bearing 7000 pair,6,0.019,guess,angular contact. One line for both
+bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
+bearing 688 pair,3,0.01,guess,
+coupling,9,0.05,guess,design/inputs/prices.csv
+coupling small,5,0.02,guess,
+pulley GT3 24,5,0.02,guess,
+belt GT3 9 mm,4,0.01,guess,
+planetary gearbox 10:1,34,0.25,guess,flange 42 mm
+worm set 30:1,14,0.05,guess,module 1
+worm set 40:1,16,0.07,guess,module 1
+worm of the set,0,0.02,guess,comes with the wheel
+levelling foot M16,6,0.3,guess,
+tie rod M16,7,1.2,guess,"threaded rod 8.8, nut and anchor plate"
+spindle 2.2 kW ISO 20,1600,8.5,similar,"US$1,540 to 1,705 with inverter, offers on ebay.com seen 26 December 2026"
+suction nozzle,12,0.1,guess,with a short brush
+tool setter,60,0.05,guess,"switch with a hard face, repeats to 2 um"
+tool clip ISO 20,6,0.02,guess,"EUR 35 for a brand clip, damencnc.com, a tenth of it for the usual plastic one"
+air pump head,140,2.6,guess,"oil-free, 8 bar, without motor. As in design/Motors/inputs/prices.csv"
+air tank 5 l,45,3.0,guess,as in design/Motors/inputs/prices.csv
+valve set,70,0.6,guess,"dryer, regulator, three valves 24 V"
+water cooler,75,2.5,guess,"radiator with fan, pump, 2 l"
+oil mist unit,60,0.8,guess,"ester oil, 10 ml an hour"
+suction unit,260,6.0,guess,"1,200 W, filter class M with spark trap"
+cabinet flat,120,14.0,guess,112 mm deep
+hatch with lock,95,1.6,guess,"polycarbonate 6 mm, lock with solenoid"

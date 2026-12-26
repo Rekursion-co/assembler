@@ -52,6 +52,7 @@ Some checks also write a table of the design, for example the prices. Those stay
 | [cost.rs](src/models/cost.rs) | Money | Price against the limit of US$162,075, cables nobody counted, lines without a price |
 | [maker.rs](src/models/maker.rs), [magnetics/](src/magnetics) | Own motors | Torque, heat and flux of the motors that the Assembler makes, compared with published motors |
 | [motorcell.rs](src/models/motorcell.rs), [motormaking.rs](src/models/motormaking.rs) | The cell that makes them | Collisions, reach, screws, pressing, winding, days, price |
+| [millcell.rs](src/models/millcell.rs), [chatter.rs](src/models/chatter.rs), [milling.rs](src/models/milling.rs) | The cell that mills our own parts | Collisions, reach, stiffness, chatter, clamps, programs, days, price |
 | [physics/](src/physics) | The simulated factory | Stops, power cuts, short circuits, weak motors, the oven, the room. See [physics](../physics/README.md) |
 
 [results.csv](results.csv) has the latest values.
