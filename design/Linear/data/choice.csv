@@ -1,0 +1,126 @@
+axis,item,kind,size,rail_mm,own,why,lift_N,side_N,press_MPa,wheel_km,give_mm,force_N,torque_Nm,motor_Nm,nut_MPa,nut_h,whip
+A-Datum-press/Y2,Linear motor,screw,10 x 10,471.9,yes,,,,,,,6,0.014,0.285,0.05,6258,0.38
+A-Lead-comb/Y1,-1 Y drive,screw,8 x 5,346.0,yes,,,,,,,7,0.009,0.26,0.07,8527,0.3
+A-Lead-comb/Y1,1 Y drive,screw,8 x 5,346.0,yes,,,,,,,7,0.009,0.26,0.07,8527,0.3
+A-Lead-comb/Z3,braked Z servo,unit,10 x 5,300.0,no,"load on the wheels, life of the wheels, wear of the nut",169.7,169.7,547,101,0.035,74,0.103,0.26,0.55,498,0.17
+A-Regrip-cradle/Y4,Y belt servo,unit,10 x 5,400.0,no,"load on the wheels, life of the wheels, carriage gives way, wear of the nut",216.2,337.6,699,36,0.106,52,0.072,0.26,0.39,1449,0.3
+A-Regrip-cradle/Z6,Z braked screw,screw,8 x 2,158.9,no,"torque, pressure on the nut, wear of the nut",,,,,,392,0.303,0.313,3.09,225,0.05
+A-Service-holder/Y2,braked Y feed,unit,10 x 5,400.0,no,"load on the wheels, life of the wheels",81.1,157.2,458,569,0.01,17,0.023,0.26,0.12,18854,0.3
+A-Service-holder/Z5,Z electric slide,screw,10 x 10,91.9,yes,,,,,,,31,0.071,0.446,0.24,11828,0.01
+C-Board-production/X1,X guide motor,unit,10 x 5,300.0,yes,,4.9,93.0,294,51113,0.0,6,0.009,0.26,0.05,14531,0.17
+C-Board-production/Y2,Y motor guide-1,unit,10 x 10,600.0,yes,,9.9,93.2,302,30110,0.0,7,0.015,0.285,0.05,4585,0.62
+C-Board-production/Y2,Y motor guide1,unit,10 x 10,600.0,yes,,7.9,97.2,304,33492,0.0,7,0.016,0.285,0.05,4470,0.62
+C-Board-production/Z3,Brake lift stage-1,screw,10 x 10,53.9,yes,,,,,,,19,0.043,0.453,0.15,64837,0.0
+C-Board-production/Z3,Brake lift stage1,screw,8 x 10,53.9,yes,,,,,,,19,0.041,0.453,0.19,62750,0.0
+C-Dry-pattern-bench/X1,linear stage,screw,8 x 5,136.9,yes,,,,,,,4,0.005,0.296,0.04,25424,0.04
+C-Forge-verification/X1,X linear motor,unit,10 x 5,300.0,yes,,1.2,93.0,288,80535,0.0,5,0.007,0.26,0.04,20152,0.17
+C-Forge-verification/Y2,Y servo -145,screw,8 x 5,150.9,yes,,,,,,,4,0.005,0.279,0.04,99999,0.05
+C-Forge-verification/Y2,Y servo 115,screw,8 x 5,150.9,yes,,,,,,,4,0.005,0.279,0.04,99999,0.05
+C-Offline-controls/Y1,Brake belt axis0,unit,10 x 5,500.0,yes,,17.7,94.2,314,15155,0.0,7,0.01,0.26,0.05,4563,0.47
+C-Offline-controls/Y1,Brake belt axis1,screw,8 x 5,356.9,yes,,,,,,,5,0.007,0.26,0.05,6684,0.32
+C-Offline-controls/Z2,Braked vertical guide,screw,8 x 5,136.9,yes,,,,,,,12,0.015,0.296,0.12,4314,0.04
+C-Passive-scanner/Y1,Linear motor trackL,unit,10 x 10,600.0,yes,,21.3,93.0,317,11855,0.0,7,0.015,0.285,0.05,6134,0.62
+C-Passive-scanner/Y1,Linear motor trackR,unit,10 x 10,600.0,yes,,21.3,93.0,317,11855,0.0,7,0.015,0.285,0.05,6134,0.62
+C-Passive-scanner/Z2,Servo wedge liftL,screw,8 x 2,59.9,yes,,,,,,,23,0.018,0.26,0.19,11194,0.01
+C-Passive-scanner/Z2,Servo wedge liftR,screw,8 x 2,59.9,yes,,,,,,,23,0.018,0.26,0.19,11194,0.01
+C-Receiver-adapter/Y1,linear motor-1,unit,10 x 10,400.0,yes,,3.3,93.0,291,61724,0.0,6,0.013,0.339,0.04,4914,0.23
+C-Receiver-adapter/Y1,linear motor1,unit,10 x 10,400.0,yes,,3.3,93.0,291,61724,0.0,6,0.013,0.339,0.04,4914,0.23
+C-Receiver-adapter/Z2,linear forcer,screw,8 x 2,62.9,no,wear of the nut,,,,,,138,0.106,0.26,1.09,957,0.01
+E-Distribution/Y1,Servo guide -135,unit,10 x 5,400.0,yes,,6.9,136.4,356,16505,0.002,8,0.012,0.26,0.06,3328,0.3
+E-Distribution/Y1,Servo guide 105,unit,10 x 5,400.0,yes,,6.9,136.4,356,16505,0.002,8,0.012,0.26,0.06,3328,0.3
+E-Drive/Y1,Brake screw stage,screw,8 x 5,196.9,yes,,,,,,,9,0.011,0.26,0.09,11558,0.1
+E-Harness/Y1,-1telescopic servo,screw,8 x 5,351.0,yes,,,,,,,6,0.008,0.26,0.06,8118,0.31
+E-Harness/Y1,1telescopic servo,screw,8 x 5,351.0,yes,,,,,,,6,0.008,0.26,0.06,8118,0.31
+E-Harness/Z3,mast,unit,10 x 5,300.0,no,"load on the wheels, life of the wheels, wear of the nut",131.8,131.8,482,215,0.023,64,0.09,0.26,0.48,542,0.17
+E-Linear/X1,F240 X motor rail,unit,10 x 5,200.0,yes,,1.7,93.4,290,74730,0.0,5,0.007,0.371,0.04,32156,0.05
+E-Linear/Y2,Y servo guide,unit,10 x 5,400.0,yes,,75.2,93.0,385,1017,0.005,13,0.018,0.26,0.1,8410,0.3
+E-Linear/Z3,braked Z slide,screw,8 x 5,99.4,yes,,,,,,,6,0.008,0.365,0.06,8808,0.02
+E-Metrology/Y1,Y servo rail,unit,10 x 5,300.0,no,"load on the wheels, life of the wheels",155.1,155.1,523,132,0.03,18,0.026,0.26,0.14,16046,0.17
+E-Metrology/Z2,guided Z drive-46,screw,8 x 2,54.9,yes,,,,,,,12,0.01,0.281,0.1,55322,0.01
+E-Rotary/Y1,feed motor,unit,10 x 5,300.0,no,"load on the wheels, life of the wheels",148.7,148.7,512,149,0.028,18,0.025,0.26,0.13,6707,0.17
+E-Rotary/Z2,braked Z guide-40,screw,8 x 2,65.9,yes,,,,,,,12,0.009,0.281,0.1,22853,0.01
+E-Storage/Y2,Servo Y,unit,10 x 10,400.0,no,"load on the wheels, life of the wheels",145.4,145.4,506,160,0.027,13,0.029,0.339,0.1,6304,0.23
+E-Storage/Z3,Braked screw Z,screw,8 x 5,106.9,no,wear of the nut,,,,,,29,0.038,0.349,0.29,1725,0.02
+E-Winder/Y2,Linear motor,unit,10 x 5,400.0,yes,,11.1,137.8,362,11775,0.002,10,0.014,0.26,0.08,83943,0.3
+H-Datum-fixture/Y1,Servo rail,unit,10 x 10,600.0,no,"life of the wheels, wear of the nut",64.3,148.0,433,965,0.004,45,0.102,0.285,0.34,1568,0.62
+H-Finishing/X1,X screw stage,screw,8 x 5,213.9,no,"torque, pressure on the nut, wear of the nut",,,,,,204,0.26,0.376,2.01,333,0.11
+H-Finishing/Y2,Servo way-1,unit,10 x 5,400.0,no,"load on the wheels, life of the wheels, wear of the nut",59.5,172.0,452,946,0.006,111,0.155,0.26,0.82,410,0.3
+H-Finishing/Y2,Servo way1,unit,10 x 5,400.0,no,"life of the wheels, wear of the nut",95.4,100.2,415,551,0.011,108,0.151,0.26,0.81,427,0.3
+H-Finishing/Z3,Braked plunge,screw,8 x 2,51.9,yes,,,,,,,104,0.08,0.304,0.82,5410,0.01
+H-Form-press/Y1,Servo track,unit,10 x 10,600.0,yes,,33.6,128.2,378,3667,0.002,9,0.021,0.285,0.07,4535,0.62
+H-Mill-drill/X1,X servo way-1,screw,8 x 5,120.9,yes,,,,,,,184,0.235,0.397,1.81,6640,0.02
+H-Mill-drill/X1,X servo way1,screw,8 x 5,120.9,yes,,,,,,,184,0.235,0.397,1.81,6640,0.02
+H-Mill-drill/X2,Clamp drive,screw,8 x 2,55.9,no,"torque, pressure on the nut",,,,,,358,0.277,0.393,2.83,12098,0.0
+H-Mill-drill/Y3,Y servo way-1,screw,8 x 2,106.9,no,"torque, pressure on the nut",,,,,,368,0.285,0.288,2.91,2067,0.03
+H-Mill-drill/Z4,Braked servo Z,screw,8 x 2,121.9,no,"torque, pressure on the nut, wear of the nut",,,,,,403,0.312,0.37,3.18,1705,0.03
+H-Polymer/Y2,transfer drive-1,unit,10 x 10,400.0,yes,,11.5,172.6,403,6908,0.006,11,0.025,0.341,0.08,7506,0.23
+H-Polymer/Y2,transfer drive1,unit,10 x 10,400.0,yes,,11.5,172.6,403,6908,0.006,11,0.025,0.341,0.08,7506,0.23
+H-Polymer/Y3,Y linear motor-1,unit,10 x 5,200.0,yes,,3.9,93.0,292,57455,0.0,6,0.008,0.333,0.04,25572,0.06
+H-Polymer/Y3,Y linear motor1,unit,10 x 5,200.0,yes,,3.9,93.0,292,57455,0.0,6,0.008,0.333,0.04,25572,0.06
+H-Polymer/Z5,Z screw module,screw,8 x 5,108.7,yes,,,,,,,7,0.009,0.345,0.07,73832,0.02
+H-Stock-saw/Y2,Lock screw-177,screw,8 x 5,57.4,yes,,,,,,,181,0.231,0.454,1.78,39382,0.0
+H-Stock-saw/Y2,Lock screw-234,screw,8 x 5,57.4,yes,,,,,,,181,0.231,0.454,1.78,39382,0.0
+H-Stock-saw/Y3,Linear motor guide,unit,10 x 5,400.0,no,"load on the wheels, life of the wheels",40.9,267.2,521,859,0.036,20,0.027,0.26,0.15,2386,0.3
+H-Stock-saw/Z5,Z screw column,unit,10 x 5,150.0,no,"load on the wheels, life of the wheels, torque, pressure on the nut, wear of the nut",201.1,201.1,596,60,0.044,415,0.58,0.701,3.1,1169,0.02
+H-Turning/Z4,Guided electric lift,screw,8 x 2,146.9,no,"torque, pressure on the nut, wear of the nut",,,,,,612,0.474,0.364,4.83,291,0.05
+L-Dispatch-station/Y1,Belt servo axis,unit,10 x 5,300.0,yes,,12.6,93.0,305,23496,0.0,6,0.008,0.26,0.04,2991,0.17
+L-Issue-rack/X1,X motor guide-105,unit,10 x 5,300.0,yes,,17.4,99.0,320,14187,0.0,8,0.011,0.272,0.06,12039,0.16
+L-Issue-rack/X1,X motor guide-185,unit,10 x 5,300.0,yes,,11.6,110.6,328,18140,0.001,8,0.011,0.272,0.06,11232,0.16
+L-Issue-rack/Y2,Y linear motor guide-350,unit,10 x 10,400.0,yes,,35.2,95.0,339,4939,0.0,9,0.02,0.339,0.07,9472,0.23
+L-Issue-rack/Y2,Y linear motor guide310,unit,10 x 10,400.0,yes,,16.8,131.8,362,8814,0.002,10,0.023,0.339,0.08,7678,0.23
+L-Issue-rack/Z3,braked Z track,screw,8 x 5,96.9,yes,,,,,,,12,0.015,0.371,0.11,5707,0.02
+L-Lot-gate/Y1,Servo linear guide,unit,10 x 5,300.0,yes,,5.1,93.0,294,49600,0.0,5,0.008,0.26,0.04,2990,0.17
+L-Recovery-bench/X1,X belt axis,unit,10 x 5,300.0,no,"load on the wheels, life of the wheels",160.7,160.7,532,118,0.031,17,0.024,0.26,0.13,9305,0.17
+L-Recovery-bench/Y2,Y guided belt,unit,10 x 10,600.0,yes,,40.5,154.6,415,2089,0.003,12,0.027,0.271,0.09,7188,0.65
+L-Recovery-bench/Z3,Braked rack drive,unit,10 x 5,200.0,yes,,5.7,93.6,296,45881,0.0,22,0.031,0.366,0.16,2308,0.05
+N01/X2,jaw drive-1,screw,8 x 5,169.9,yes,,,,,,,103,0.132,0.27,1.02,99999,0.07
+N01/X3,jaw drive1,screw,8 x 5,169.9,yes,,,,,,,103,0.132,0.27,1.02,99999,0.07
+N01/Y5,linear motor-1,screw,8 x 10,352.9,yes,,,,,,,13,0.028,0.336,0.13,41423,0.24
+N01/Y5,linear motor1,screw,8 x 10,341.9,yes,,,,,,,13,0.028,0.336,0.13,41423,0.22
+N03/Y1,beltGuide-1,unit,10 x 10,400.0,yes,,30.8,93.2,331,6446,0.0,11,0.025,0.349,0.08,12206,0.22
+N03/Y1,beltGuide1,unit,10 x 10,400.0,yes,,30.8,93.2,331,6446,0.0,11,0.025,0.349,0.08,12206,0.22
+N04/X1,cross guide,unit,10 x 5,300.0,yes,,19.3,93.0,315,13703,0.0,7,0.009,0.26,0.05,12072,0.17
+N04/Y3,encoded belt brake,screw,10 x 10,446.9,no,wear of the nut,,,,,,55,0.124,0.293,0.42,965,0.33
+N04/Z7,probe slide,screw,8 x 2,61.9,yes,,,,,,,16,0.012,0.26,0.13,16521,0.01
+N05/X2,linear drive,unit,10 x 5,200.0,yes,,2.5,95.0,293,64483,0.0,6,0.008,0.296,0.04,14782,0.07
+N05/Y3,Y servo way,unit,10 x 10,150.0,yes,,51.5,93.0,357,2371,0.0,8,0.019,0.447,0.06,57439,0.01
+N06/Z3,Lift screw-1,screw,8 x 5,165.9,yes,,,,,,,18,0.023,0.263,0.17,3743,0.07
+N06/Z3,Lift screw1,screw,8 x 5,165.9,yes,,,,,,,18,0.023,0.263,0.17,3743,0.07
+N07/Y2,Y servo rail,unit,10 x 5,500.0,yes,,8.8,93.0,300,33543,0.0,6,0.008,0.26,0.04,10135,0.47
+N07/Z8,shear drive,unit,10 x 5,150.0,no,"load on the wheels, life of the wheels, carriage gives way, torque, pressure on the nut",50.8,469.0,677,231,0.099,517,0.723,0.837,3.86,4134,0.02
+N08/X1,X linear motor,unit,10 x 10,600.0,yes,,7.1,93.0,297,39914,0.0,6,0.013,0.286,0.04,14781,0.62
+N08/Y2,draw servo,unit,10 x 10,600.0,yes,,14.9,136.6,365,9325,0.002,10,0.023,0.293,0.08,9276,0.6
+N08/Y3,Y linear motor-1,unit,10 x 5,300.0,yes,,15.4,93.0,309,18503,0.0,7,0.009,0.267,0.05,17492,0.17
+N08/Y3,Y linear motor1,unit,10 x 5,300.0,yes,,15.4,93.0,309,18503,0.0,7,0.009,0.267,0.05,17492,0.17
+N10/Y3,servo rail-1,unit,10 x 10,600.0,yes,,7.6,93.0,298,38033,0.0,6,0.014,0.285,0.04,7602,0.62
+N10/Y3,servo rail1,unit,10 x 10,600.0,yes,,7.6,93.0,298,38033,0.0,6,0.014,0.285,0.04,7602,0.62
+N10/Y4,servo rail0,unit,10 x 10,600.0,yes,,15.0,93.0,309,19185,0.0,7,0.016,0.285,0.05,15205,0.62
+N10/Z6,guided lift-1,unit,10 x 5,200.0,yes,,1.8,93.0,289,74792,0.0,12,0.016,0.362,0.09,12453,0.05
+N10/Z6,guided lift1,unit,10 x 5,200.0,yes,,1.8,93.0,289,74792,0.0,12,0.016,0.362,0.09,12453,0.05
+N11/X1,X servo rail,unit,10 x 5,300.0,yes,,21.3,93.0,318,11838,0.0,7,0.01,0.26,0.05,63700,0.17
+N11/Z3,Z servo guide,screw,8 x 5,93.9,yes,,,,,,,18,0.023,0.378,0.18,24306,0.01
+N14/X1,X motor,unit,10 x 5,400.0,no,"load on the wheels, life of the wheels, carriage gives way, wear of the nut",1820.8,1820.8,1792,0,0.55,113,0.159,0.26,0.85,1212,0.3
+N15/Y2,belt axis,screw,10 x 10,373.4,yes,,,,,,,17,0.039,0.329,0.13,7028,0.21
+N15/Y3,guided cam drive,unit,10 x 5,150.0,yes,,6.9,93.0,297,40990,0.0,6,0.008,0.449,0.04,99999,0.01
+N16/X1,X drive L,screw,10 x 10,386.9,yes,,,,,,,16,0.037,0.314,0.13,21658,0.23
+N16/X1,X drive R,screw,10 x 10,386.9,yes,,,,,,,16,0.037,0.314,0.13,21658,0.23
+N16/X2,Wipe drive,unit,10 x 5,400.0,yes,,1.1,93.2,288,80679,0.0,5,0.007,0.26,0.04,13560,0.3
+N16/Y4,Print rail,screw,8 x 5,181.9,yes,,,,,,,4,0.005,0.26,0.04,80698,0.08
+N18/Z2,Lift drive inner,unit,10 x 5,400.0,no,"load on the wheels, carriage gives way, wear of the nut",1.1,400.4,595,1149,0.077,68,0.095,0.294,0.51,1993,0.27
+N18/Z3,Lift drive outer,unit,10 x 5,400.0,no,"load on the wheels, carriage gives way, wear of the nut",1.1,400.4,595,1149,0.077,68,0.095,0.294,0.51,1993,0.27
+N18/Z4,Cross wedge-1,screw,8 x 5,48.0,yes,,,,,,,40,0.051,0.439,0.4,68396,0.0
+N18/Z4,Cross wedge1,screw,8 x 5,48.0,yes,,,,,,,40,0.051,0.439,0.4,68396,0.0
+N18/Z5,Origin wedge-1,screw,8 x 5,71.9,yes,,,,,,,37,0.048,0.439,0.37,73385,0.01
+N18/Z5,Origin wedge1,screw,8 x 5,60.9,yes,,,,,,,37,0.048,0.439,0.37,73385,0.0
+N19/Y2,Servo rail-355,unit,10 x 5,400.0,no,life of the wheels,101.6,101.6,423,469,0.013,17,0.024,0.26,0.13,9850,0.3
+N19/Y2,Servo rail315,unit,10 x 5,400.0,no,life of the wheels,101.6,101.6,423,469,0.013,17,0.024,0.26,0.13,9850,0.3
+N19/Z3,Cascade 1 0,screw,8 x 5,141.9,yes,,,,,,,5,0.006,0.29,0.05,24447,0.04
+N19/Z4,Cascade 0 0,screw,8 x 5,120.9,yes,,,,,,,49,0.063,0.321,0.49,3319,0.03
+S-Dry-exchange/X1,entry slide,unit,10 x 5,300.0,yes,,4.4,93.0,293,54260,0.0,6,0.008,0.26,0.04,9427,0.17
+S-Dry-exchange/X2,exit slide,unit,10 x 5,300.0,yes,,4.4,93.0,293,54260,0.0,6,0.008,0.26,0.04,9427,0.17
+S-Dry-exchange/Y3,Brake linear motor Y,unit,10 x 10,500.0,yes,,11.8,93.0,304,25147,0.0,9,0.02,0.296,0.07,15369,0.41
+S-Reference-witness/X1,Linear motor track,screw,8 x 5,96.9,yes,,,,,,,8,0.011,0.371,0.08,8956,0.02
+S-Service-cassette/Y1,DrivePinion,unit,10 x 10,600.0,no,"load on the wheels, life of the wheels, carriage gives way, wear of the nut",352.9,352.9,789,11,0.092,25,0.056,0.285,0.19,1821,0.62
+S-Service-cassette/Y2,PlugDrive,unit,10 x 5,150.0,yes,,3.9,103.2,307,43903,0.001,6,0.009,0.435,0.05,79629,0.02
+S-Service-cassette/Z3,BrakeLift,screw,10 x 10,68.9,yes,,,,,,,38,0.087,0.45,0.3,6281,0.0
+S-Utility-witness/Y1,Encoder belt axis,unit,10 x 5,200.0,yes,,6.5,107.6,317,30235,0.001,7,0.01,0.329,0.05,4269,0.06

@@ -25,6 +25,8 @@ scenes [name ...]       whole runs with the real control program: alone, togethe
 broken                  breaks parts of the simulated factory and shows who notices
 cell                    the motor cell of design/Motors with every fault on a line of its own
 mill [stiff, proof]     the same for the mill cell of design/Mill. stiff writes its safe depths, proof plays its programs
+linear                  the same for our own linear unit of design/Linear
+lathe                   the same for the lathe cell of design/Lathe
 motors                  the motors that the factory makes, writes design/Motors/data
 oven [--search]         the solder recipe in the simulated oven. --search looks for a better one, --picture draws it";
 
@@ -75,6 +77,8 @@ fn main() -> ExitCode {
             true
         }
         "mill" => models::millcell::every(&d),
+        "linear" => models::linear::every(&d),
+        "lathe" => models::turning::every(&d),
         "motors" => models::maker::write(&d),
         "oven" => oven(&d, rest),
         _ => {

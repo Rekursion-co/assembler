@@ -7,10 +7,10 @@ The [project board](https://github.com/orgs/rekursion-co/projects/1) is made fro
 | [machines.csv](machines.csv) | 56 machines and the first proof for each | `type: machine` |
 | [systems.csv](systems.csv) | 9 things that all machines share, and the two added modules | `type: system` |
 | [findings.csv](findings.csv) | Faults that reviews found | `type: finding` |
-| [trials.csv](trials.csv) and [design/Papers/trials.csv](../design/Papers/trials.csv) | 18 process trials and 21 part trials | `type: trial` |
+| [trials.csv](trials.csv) and [design/Papers/trials.csv](../design/Papers/trials.csv) | 23 process trials and 21 part trials | `type: trial` |
 | [self_build.csv](self_build.csv) | The long list until the factory can make itself | `type: self-build` |
 | [sourced.csv](sourced.csv) | Everything that is still bought, in 26 families, with the price and what it would take to make it. From `python tools/sourced.py` | |
-| [module_choice.csv](module_choice.csv) | Modules that we compared before [N21](../design/Modules/N21/README.md) (round 1) and [N22](../design/Modules/N22/README.md) (round 2) were drawn | |
+| [module_choice.csv](module_choice.csv) | Modules that we compared before [N21](../design/Modules/N21/README.md) (round 1) and [N22](../design/Modules/N22/README.md) (round 2) were drawn, and the [lathe cell](../design/Lathe/README.md) (round 3) | |
 | [projects.csv](projects.csv) | 22 useful kinds of circuit boards and what the line needs to finish them alone | |
 | [price_with_boards.csv](price_with_boards.csv) | Price of one factory step by step, with our own boards, with our own sensors and N22, and with N21 | |
 
@@ -35,7 +35,7 @@ A finding is closed when the sentence in `done_when` is true. If `check` names a
 
 ## Trials
 
-A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P18 test the work itself. Each one begins with what can hurt, who should do it and what comes first. You take part [at your own risk](../DISCLAIMER.md). Write your result into [attempts/](../attempts/README.md).
+A trial answers one doubt with a few parts on a bench. T01 to T21 test bought parts and joints, P01 to P23 test the work itself. Each one begins with what can hurt, who should do it and what comes first. You take part [at your own risk](../DISCLAIMER.md). Write your result into [attempts/](../attempts/README.md).
 
 ## Machines
 

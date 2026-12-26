@@ -441,7 +441,7 @@ Engineering still to do,engineering,Preparation and buying before the build,the 
 "Site, freight and reserve",site,Electricity,"three mills and the lathe 15 days round the clock at 3 to 4 kW, lights, air, first runs of the line",6800.0,kWh,0.2269,772,1543,3086,guess,,
 "Site, freight and reserve",site,Skips and waste oil,"swarf is sold, not counted",1.0,,518.6384,260,519,1038,guess,,
 "Site, freight and reserve",site,"Temporary power boards, lights, barriers, small works",,1.0,,2593.192,1296,2593,5186,guess,,
-"Site, freight and reserve",site,Reserve,percent of everything above,20.0,percent of all,4780.08,47801,95602,191204,guess,,
+"Site, freight and reserve",site,Reserve,percent of everything above,20.0,percent of all,4780.25,47802,95605,191210,guess,,
 "Motors, control and wiring",central,Resistors and converters of the resistance meters,Control/instruments.csv,1.0,,90.7617,46,91,182,guess,,
 "Motors, control and wiring",central,"Insulation tester 250 V, hand held",weak insulation cannot be found with 5 V: samples by hand,1.0,,86.0162,73,86,103,exact,https://www.hvacshop.com.au/products/uni-t-ut501a-1000v-insulation-resistance-tester,145.95 with tax
 "Motors, control and wiring",central,"Signal lamp red and green with horn, 24 V",one at each door: 5 s warning before the first move,3.0,,39.99,102,120,144,exact,https://vxb.com/products/industrial-signal-column-led-alarm-tower-light-wit,a tower of a known brand costs up to 430
@@ -480,7 +480,7 @@ First fill of materials for products,fill,Frame that holds the stencil on N16,"f
 First fill of materials for products,fill,"Trial board for the paste printer, 5 pieces","160 x 120 mm, Stencils/P03-trial",1.0,,25.9319,13,26,52,guess,,
 "Motors, control and wiring",central,"Shim foil, stainless 1.4310, 100 x 100 mm: 0.01, 0.02, 0.03, 0.05, 0.1 mm","one sheet of each, for the 37 rail pairs of the assembly lists",5.0,,2.7812,9,14,21,similar,https://www.ebay.de/itm/375075417473,"seller lists 0.01 to 1 mm, check the thickness when ordering"
 Material and fasteners,material,frame: sheet 2,"108 pieces, sheet, bought cut to size, 1.62 USD per kg",35.6,m2,25.45,589,906,1359,similar,,lightframe.py
-Material and fasteners,material,frame: flat 20x5,"332 pieces, 48 bars of 6 m",288.0,m,1.43,268,412,618,similar,,lightframe.py
+Material and fasteners,material,frame: flat 20x5,"344 pieces, 50 bars of 6 m",300.0,m,1.43,279,429,644,similar,,lightframe.py
 Material and fasteners,material,frame: flat 40x20,"216 pieces, 15 bars of 6 m",90.0,m,9.4,550,846,1269,similar,,lightframe.py
 Material and fasteners,material,frame: sheet 5,"66 pieces, sheet, bought cut to size, 1.62 USD per kg",12.49,m2,63.61,516,794,1191,similar,,lightframe.py
 Material and fasteners,material,frame: RHS 75x50x3,"132 pieces, 8 bars of 8 m",64.0,m,10.11,421,647,970,similar,,lightframe.py

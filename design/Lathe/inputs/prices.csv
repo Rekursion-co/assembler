@@ -1,0 +1,62 @@
+item,usd,kg,how,source
+M42,6,0.375,made,"own motor of design/Motors, material only"
+M42P,4,0.16,made,"own motor, material only"
+M57,17,1.2,made,"own motor, material only"
+M60F,30,0.96,made,"own motor for fans, here it turns the work, material only"
+M60S,40,0.96,made,"own motor for the wheel, material only"
+M36P,12,0.16,made,"own motor with a bought pump head, material only"
+M36F,6,0.12,made,"own motor with a printed wheel, material only"
+rail HGR20,28,2.5,similar,"as in design/Mill/inputs/prices.csv, here 1.12 m"
+rail HGR15,12,0.56,guess,the same makers
+rail MGN12,8,0.07,similar,"US$20 for 300 mm, design/data/cost_lines.csv"
+block HGH20CA,14,0.3,guess,the same makers
+block HGH15CA,11,0.18,guess,the same makers
+block MGN12H,12,0.054,exact,design/data/cost_lines.csv
+ball screw 1610,38,1.7,guess,"rolled, C7, with turned ends, 1.2 m. Its lead error does not count: a glass scale reads the carriage"
+ball screw 1204,24,0.3,guess,"rolled, C7, with turned ends"
+nut 1610,14,0.25,guess,part of the screw set
+nut 1204,8,0.13,guess,part of the screw set
+own screw 8 x 2,3,0.05,made,"ground by the cell itself with a cast nut, design/Linear. The first cell starts with a trapezoidal screw"
+bearing 7001 pair,6,0.021,guess,angular contact. One line for each bearing
+bearing 688 pair,3,0.01,guess,
+bearing 7010 P5,38,0.26,guess,"50 x 80 x 16, class P5, of a cheap maker. One line for each bearing"
+bearing 6010,9,0.26,guess,50 x 80 x 16
+bearing 7004 P5,14,0.11,guess,"20 x 42 x 12, class P5, of a cheap maker"
+bearing 6002,2.5,0.03,guess,design/inputs/prices.csv
+bearing 6005,4,0.08,guess,25 x 47 x 12
+bearing 6004,3,0.07,guess,20 x 42 x 12
+bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
+coupling,9,0.05,guess,design/inputs/prices.csv
+coupling small,5,0.02,guess,
+pulley GT3 24,5,0.02,guess,
+pulley GT3 80,12,0.2,guess,aluminium
+pulley GT3 20,4,0.02,guess,
+belt GT3 9 mm,4,0.01,guess,
+belt GT3 long,14,0.06,guess,"2.3 m with steel cords, open"
+planetary gearbox 10:1,34,0.25,guess,flange 42 mm
+worm set 40:1,16,0.07,guess,module 1
+worm of the set,0,0.02,guess,comes with the wheel
+rubber foot M10,5,0.12,guess,"rubber and steel, 40 mm round, set by a screw"
+collet nut ER40,8,0.35,guess,with bearing ring
+collet ER40,12,0.25,guess,"set of 15 costs US$75 at the usual makers"
+collet holder ER20 slim,12,0.35,guess,"straight shank 20 x 100, nut 34 mm round, sold by many makers"
+fixed centre,14,0.06,guess,"carbide tip, 12 mm shank"
+diamond dresser,9,0.02,guess,"single point, 0.5 carat"
+glass scale,95,0.8,guess,"sealed, 1 m, 1 um, plus or minus 5 um over the length, as sold for used milling machines"
+tool holder,14,0.05,guess,"10 mm shank with a carbide insert"
+drill sleeve,8,0.06,guess,ER11 straight shank with a drill
+boring bar,24,0.09,guess,"carbide shank 8 mm with a small insert, for bores from 11 mm. Smaller ones are reamed"
+lock solenoid,15,0.1,guess,24 V with spring and pin of 8 mm
+bronze pads,2,0.01,guess,"four pieces of 8 mm bar CuSn8"
+disc springs 20,2,0.02,guess,"DIN 2093, 40 x 20.4, turned to 28 mm, or 28 mm ones"
+shaft nut M20,2,0.03,guess,"KM4 or our own"
+touch probe,60,0.05,guess,"as the tool setter of design/Mill, repeats to 2 um"
+diameter gauge,70,0.12,guess,"two inductive probes of 1 mm way with a board, the body is our own. Marposs asks thousands for a finished one"
+diamond prism 90,25,0.05,guess,"steel roof of 90 degrees with electroplated diamond, 20 mm long"
+cabinet flat,120,14.0,guess,112 mm deep
+hatch with lock,60,0.6,guess,"polycarbonate 5 mm, lock with solenoid"
+pump head,45,0.6,guess,"diaphragm, 4 litres a minute at 2 bar"
+coolant filter,25,0.4,guess,"cartridge 20 um with a magnet"
+radiator 120 mm,28,0.5,guess,as in design/Mill
+grinding wheel 150,28,0.35,guess,"150 x 10 x 20, sintered alumina 120 grit, hardness J, for 40 m/s"
+grinding wheel 36,6,0.03,guess,"36 x 10 x 10, the same grit"

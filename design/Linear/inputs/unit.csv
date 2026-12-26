@@ -1,0 +1,36 @@
+name,value,unit,basis
+wheel_y,15,mm,middle of a wheel from the middle of the unit
+wheel_x,25,mm,middle of a wheel from the middle of the carriage
+wheel_z,13.3,mm,middle of the V over the base
+contact_r,8.0,mm,middle of the flank of the V
+flank_mm,2.6,mm,length of the contact on one flank. 2.83 mm less the rounded edges
+bearing_apart,5.2,mm,between the two bearings in a wheel
+bearing_C,715,N,"MR106, dynamic, NSK"
+bearing_C0,271,N,"MR106, static, NSK"
+preload_N,60,N,"each wheel against its way, set with the two eccentric studs, which bend like springs"
+preload_more,1.55,x,"as much more on a warm day with the worst wheels, see linear.preload"
+stiff_N_um,15.5,N/um,"one wheel on a short stud: bearings, stud and flanks. linear.preload works it out"
+soft_N_um,3.2,N/um,"one wheel on a stud with a long neck, the same"
+give_mm,0.05,mm,"a carriage may move this much at a wheel under its load. The bought unit moves a tenth of it. Assumption: brackets of the machines may bend 0.1 mm"
+way_HB,200,HB,"drawn key steel C45+C, lower end"
+rolling_MPa,450,N/mm2,"line pressure that plain steel of 200 HB stands without end. ISO 6336-5 gives 390 to 554 for grades MQ to ME"
+dualvee_axial_N,254,N,"guide wheel W1, static, machinedesign.com 21813669. For the second way to work out the life"
+dualvee_radial_N,1112,N,"the same"
+dualvee_km,55.6,km,"the same: life of a wheel at full load, grease or oil on the track"
+roll_mu,0.004,x,friction of a rolling wheel and its bearings
+wiper_N,0.5,N,one felt wiper
+nut_mm,29,mm,length of the nut in the carriage
+loose_nut_mm,28,mm,length of a nut in an own housing in place of a bought ball nut
+thread_deep,0.8,mm,depth of the ground thread
+thread_flank,15,deg,flank angle
+nut_mu,0.12,x,"cast plastic with PTFE on ground steel, little oil. Assumption, makers of such nuts name 0.06 to 0.2"
+nut_mu_low,0.06,x,the other end. A screw that slides better holds a load worse
+nut_wear,2.0e-7,mm3/Nm,"wear of the plastic. Assumption, tests of such plastics on hard steel give 0.5 to 5e-7"
+nut_MPa,2.0,N/mm2,"highest pressure on the flanks. Assumption in the lower range of filled plastics"
+nut_backlash,0.05,mm,wear that a machine still stands before the nut is cast again
+min_hours,2000,h,shortest life of a nut between two castings when the machine works without a pause
+min_km,1000,km,shortest life of wheels
+accel,1.5,m/s2,as the control program starts an axis
+ways_um,1.5,um,"the two ways of one unit are not parallel by this much, plus or minus. Ground in one clamping. Assumption, trial P21"
+wheel_um,4,um,"run-out of a wheel with its two bearings, plus or minus. MR106 of class P0 may have 15 um from end to end, usual are 3 to 8. Assumption"
+warm_K,8,K,"carriage of aluminium against the base of steel, plus or minus"

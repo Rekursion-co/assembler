@@ -31,6 +31,13 @@ mill cell M60S,mill cell,M60S,1,,spindle
 mill cell M60F,mill cell,M60F,1,,suction of the chips
 mill cell M36P,mill cell,M36P,1,,pump of the cooling water
 mill cell M36F,mill cell,M36F,1,,fan of the radiator
+lathe cell M42,lathe cell,M42,4,,"cross slide, tilt of the spindle, turret and tail of design/Lathe"
+lathe cell M42P,lathe cell,M42P,1,,rest
+lathe cell M57,lathe cell,M57,1,,carriage
+lathe cell M60F,lathe cell,M60F,1,,turns the work
+lathe cell M60S,lathe cell,M60S,1,,turns the grinding wheel
+lathe cell M36P,lathe cell,M36P,1,,pump of the coolant
+lathe cell M36F,lathe cell,M36F,1,,fan of the radiator
 shop M60F,shop,M60F,2,,"extractors for fumes and for chips, design/Extractor"
 motor cell M42,motor cell,M42,8,,takes the place of the bought motor with which the cell starts
 motor cell M42P,motor cell,M42P,6,,takes the place of the bought motor with which the cell starts

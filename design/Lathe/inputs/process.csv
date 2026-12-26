@@ -1,0 +1,56 @@
+name,value,unit,basis
+wheel_mm,150,mm,"new large wheel, sintered alumina 120 grit, bond J"
+wheel_worn_mm,130,mm,then it goes
+rib_mm,1.4,mm,"width of the rib on the large wheel for a pitch of 2.5 mm. The diamond cuts it: flanks of 15 degrees, the rest of the wheel stands back. The same rib grinds thread, seats and grooves, a wide wheel would cut into the thread beside a seat"
+rib_fine_mm,1.1,mm,the same for a pitch of 2 mm
+rib_high_mm,1.2,mm,the rest of the wheel stands back by this
+small_mm,36,mm,"wheel with a groove of 90 degrees for the ways, 30 at the bottom of the groove"
+wheel_ms,30,m/s,"speed of the grit, wheels are sold for 40"
+small_rpm,16000,rpm,"small wheel, 30 m/s"
+ae_mm,0.008,mm,infeed of one pass when a thread or a seat is ground
+left_mm,0.1,mm,"left for the last passes, which take away the steel that the first ones made warm"
+ae_last_mm,0.004,mm,infeed of the last passes
+work_ms,0.06,m/s,speed of the work under the wheel
+way_ae_mm,0.005,mm,infeed of one pass on the ways
+way_ms,0.10,m/s,the carriage runs this fast along a way
+way_left_mm,0.3,mm,what milling leaves on the ways
+spark,10,passes,at the end with 0.001 mm and then without infeed
+fine_mm,0.001,mm,infeed of the last pass that still cuts
+rapid_ms,0.15,m/s,back to the start
+turn_round_s,2,s,"away from the work, back and the next pass"
+energy_J,60,J/mm3,"grinding hardened steel with alumina in thin passes. Books name 40 to 60 for precise grinding with a sharp wheel"
+dull,1.3,x,"as much more before the wheel is dressed"
+into_work,0.7,share,"of the heat goes into the work with alumina and coolant, 0.6 to 0.85 in books"
+normal,2.5,x,"force that pushes over force that cuts, hard steel and fine grit"
+wear_ratio,40,x,"mm3 of steel for one mm3 of wheel. Assumption, 20 to 60 for alumina on hardened steel"
+dress_mm3,800,mm3,steel between two dressings
+dress_mm,0.03,mm,off the radius at each dressing
+dress_s,45,s,"from the played moves, rounded up"
+people_screw_min,5,min,"a person puts one bar in, takes the screw out and wipes it"
+people_way_min,8,min,a person screws one base on the beam and takes it off
+people_turned,0.3,share,"of the time of a turned part a person stands at the cell. At the used lathe it is 0.5. Guess: turret, probe and collet do the rest"
+bore_mm,26,mm,thickest bar through the spindle
+slug_mm,30,mm,"thickest piece in the largest collet ER40, only from the front"
+slug_long_mm,95,mm,longest piece that stands out without the tail
+ready,0.85,share,of the time in which the cell works. The rest is dressing by hand and faults
+coolant_l,8,l,water with 4 % of concentrate
+gauge_mm,0.001,mm,"two probes against a master of the same size, one sigma 0.0005. Guess"
+scale_mm,0.005,mm,"glass scale, plus or minus over its length of 1 m, as makers write"
+angle_deg,0.25,deg,"angle of the work: sensor of the motor and belt 4:1, plus or minus. Guess"
+warm_K,3,K,"bar against bed while one thread is ground, plus or minus. The coolant runs over both"
+cut_steel_mm,0.4,mm,depth of cut when steel is turned
+cut_alu_mm,1.0,mm,depth of cut when aluminium is turned
+feed_mm,0.08,mm,for each turn
+press_steel,2600,N/mm2,"cutting pressure of plain steel at 0.08 mm of feed"
+press_alu,900,N/mm2,"the same for aluminium 6082"
+speed_steel,120,m/min,carbide in plain steel
+speed_alu,250,m/min,carbide in aluminium
+unit_people_min,60,min,"a person puts one linear unit together: 40 parts, 22 screws, nut cast, preload set. Guess, trial P21 measures it"
+unit_mill_min,35,min,"base, blocks and carriage of one unit in the mill cell. Guess"
+nut_people_min,20,min,"a person casts the nut of one loose screw and fits it. Guess"
+outside_usd,45,US$,"a turned part too thick for the cell, from a workshop outside. Guess"
+drill_mm,8,mm,"thickest drill in steel, larger holes are bored"
+bore_cut_mm,0.15,mm,depth of cut of the boring bar
+bore_long_mm,46,mm,"deepest bore in design/Parts/lathe.csv, two thirds of it from each side"
+last_mm,0.05,mm,depth of the last cut
+last_feed_mm,0.05,mm,feed of the last cut

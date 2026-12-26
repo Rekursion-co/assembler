@@ -94,13 +94,15 @@ def loads(each=None):
             W[i] += kg[k] * a / sum(ov.values())
             if each is not None:
                 each.setdefault(n, {})[i] = kg[k] * a / sum(ov.values())
-    for q in rd('Motors/data/on_shelf.csv'):  # the motor cell stands on the shelf of the north-east bay
-        x, y, w = float(q['x']), float(q['y']), float(q['kg'])
-        i = next(r[9] for r in P if abs(r[3] + r[6] - 915) < 2 and 0 <= x - r[1] < r[4] and 0 <= y - r[2] < r[5])
-        W[i] += w
-        if each is not None:
-            of = each.setdefault('Motors', {})
-            of[i] = of.get(i, 0) + w
+    # the motor cell and the lathe cell stand on two shelves of the north-east bay
+    for cell, top in (('Motors', 915), ('Lathe', 1384)):
+        for q in rd(f'{cell}/data/on_shelf.csv'):
+            x, y, w = float(q['x']), float(q['y']), float(q['kg'])
+            i = next(r[9] for r in P if abs(r[3] + r[6] - top) < 2 and 0 <= x - r[1] < r[4] and 0 <= y - r[2] < r[5])
+            W[i] += w
+            if each is not None:
+                of = each.setdefault(cell, {})
+                of[i] = of.get(i, 0) + w
     return W, lost
 
 
@@ -143,7 +145,7 @@ def main():
         kg = lambda s, L: STOCK[s][0] * L / 1000
         if n == 'Shelf panel':
             F = max(300.0, W[q[9]] * G * 1.5 + 100)
-            m = 2 if a < 250 else 4 if F > 600 else 3
+            m = 2 if a < 250 else 6 if F > 900 else 4 if F > 600 else 3
             L = b - 40
             I, e = ribbed(a, L, m)
             sag = F * L**3 / 48 / E / I

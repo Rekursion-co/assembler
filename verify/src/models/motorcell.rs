@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, HashMap};
 
-use crate::judge::{Finding, Worst, least, none, round};
+use crate::judge::{Finding, Status, Worst, least, none, round};
 use crate::physics::motors::falling;
 use crate::table::{Design, Row, num};
 
@@ -102,14 +102,14 @@ impl Shape {
 }
 
 #[derive(Clone, Debug)]
-struct Part {
-    name: String,
-    group: String,
+pub struct Part {
+    pub name: String,
+    pub group: String,
     add: Vec<Shape>,
     cut: Vec<Shape>,
-    lo: P3,
-    hi: P3,
-    kg: f64,
+    pub lo: P3,
+    pub hi: P3,
+    pub kg: f64,
 }
 
 impl Part {
@@ -212,7 +212,7 @@ pub struct Axis {
     home: f64,
     speed: f64,
     accel: f64,
-    row: Row,
+    pub row: Row,
 }
 
 /// Parts that move together.
@@ -227,8 +227,8 @@ struct Group {
 
 pub struct Cell {
     folder: String, // below design/
-    parts: Vec<Part>,
-    axes: Vec<Axis>,
+    pub parts: Vec<Part>,
+    pub axes: Vec<Axis>,
     groups: Vec<Group>,
 }
 
@@ -718,18 +718,7 @@ impl Stage<'_> {
 
     /// Changes a tool of the cell for this motor.
     fn fit(&mut self, r: &Row) {
-        let shape = |text: &str| {
-            let w: Vec<&str> = text.split(' ').collect();
-            let v: Vec<f64> = w[1..].iter().map(|x| num(x)).collect();
-            let (lo, hi) = ([v[0], v[1], v[2]], [v[3], v[4], v[5]]);
-            let way = sub(hi, lo);
-            let long = dot(way, way).sqrt();
-            match w[0] {
-                "box" => Shape::Box { lo, hi },
-                _ => Shape::Rod { a: lo, along: way.map(|x| x / long), long, r: v[6], inner: 0.0 },
-            }
-        };
-        let shapes: Vec<Shape> = r["by"].split('|').map(shape).collect();
+        let shapes: Vec<Shape> = r["by"].split('|').map(solid).collect();
         let c = &mut self.fitted;
         let i = c.parts.iter().position(|p| p.name == r["piece"]).expect("a tool that is changed");
         c.parts[i] = Part::new(&c.parts[i].name, &c.parts[i].group, shapes, vec![], c.parts[i].kg);
@@ -786,6 +775,19 @@ impl Stage<'_> {
     }
 }
 
+/// A body from a text such as `box 0 0 0 9 9 9` or `rod 0 0 0 9 0 0 4`: two corners, or two ends and a radius.
+fn solid(text: &str) -> Shape {
+    let w: Vec<&str> = text.split(' ').collect();
+    let v: Vec<f64> = w[1..].iter().map(|x| num(x)).collect();
+    let (lo, hi) = ([v[0], v[1], v[2]], [v[3], v[4], v[5]]);
+    let way = sub(hi, lo);
+    let long = dot(way, way).sqrt();
+    match w[0] {
+        "box" => Shape::Box { lo, hi },
+        _ => Shape::Rod { a: lo, along: way.map(|x| x / long), long, r: v[6], inner: 0.0 },
+    }
+}
+
 /// The body of a work piece that stands on p.
 fn body(name: &str, s: &Row, p: P3) -> Part {
     let up = [0.0, 0.0, 1.0];
@@ -796,6 +798,10 @@ fn body(name: &str, s: &Row, p: P3) -> Part {
     let bar =
         |r: f64, z0: f64, z1: f64| Shape::Rod { a: [p[0], p[1], p[2] + z0], along: up, long: z1 - z0, r, inner: 0.0 };
     match &s["shape"] {
+        // several bodies in the world, for pieces without a simple form. p is not used
+        "bodies" => {
+            return Part::new(name, "", s["bodies"].split('|').map(solid).collect(), vec![], s.f("kg"));
+        }
         // a pallet of the mill: lower edges at both ends for the lips of the table, a groove for the pin of the arm
         "pallet" => {
             let (x, y, high, edge) = (s.f("x") / 2.0, s.f("y") / 2.0, s.f("high"), s.f("edge"));
@@ -1033,14 +1039,18 @@ pub fn run(d: &Design) -> Vec<Finding> {
 
 /// Every fault on a line of its own.
 pub fn every(d: &Design) -> bool {
-    let all = look_at(d, usize::MAX);
-    for f in &all {
+    tell(&look_at(d, usize::MAX))
+}
+
+/// Prints results with every fault on a line of its own. Says whether all are good.
+pub fn tell(all: &[Finding]) -> bool {
+    for f in all {
         println!("{}", f.line());
-        if f.status == crate::judge::Status::Fail {
+        if f.status == Status::Fail {
             f.worst.split(", ").for_each(|w| println!("    {w}"));
         }
     }
-    all.iter().all(|f| f.status == crate::judge::Status::Pass)
+    all.iter().all(|f| f.status == Status::Pass)
 }
 
 /// What a cell plays: hits, moves beyond an end, empty grips, and the text that says how much was looked at.

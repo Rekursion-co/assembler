@@ -1,8 +1,8 @@
 //! The mill cell of design/Mill: is every part held, does every screw fit, does anything collide while pallets and
 //! cutters change and while the largest blanks are milled? The same checks as for the motor cell.
 
-use super::motorcell::{Cell, shapes};
-use crate::judge::{Finding, Status};
+use super::motorcell::{Cell, shapes, tell};
+use crate::judge::Finding;
 use crate::table::Design;
 
 pub fn run(d: &Design) -> Vec<Finding> {
@@ -80,12 +80,5 @@ pub fn stiff(d: &Design) {
 
 /// Every fault on a line of its own.
 pub fn every(d: &Design) -> bool {
-    let all = look_at(d, usize::MAX);
-    for f in &all {
-        println!("{}", f.line());
-        if f.status == Status::Fail {
-            f.worst.split(", ").for_each(|w| println!("    {w}"));
-        }
-    }
-    all.iter().all(|f| f.status == Status::Pass)
+    tell(&look_at(d, usize::MAX))
 }

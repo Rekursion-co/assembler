@@ -56,6 +56,7 @@ Some checks also write a table of the design, for example the prices. Those stay
 | [maker.rs](src/models/maker.rs), [magnetics/](src/magnetics) | Own motors | Torque, heat and flux of the motors that the Assembler makes, compared with published motors |
 | [motorcell.rs](src/models/motorcell.rs), [motormaking.rs](src/models/motormaking.rs) | The cell that makes them | Collisions, reach, screws, pressing, winding, days, price |
 | [millcell.rs](src/models/millcell.rs), [chatter.rs](src/models/chatter.rs), [milling.rs](src/models/milling.rs) | The cell that mills our own parts | Collisions, reach, stiffness, chatter, clamps, programs, days, price |
+| [turning.rs](src/models/turning.rs), [linear.rs](src/models/linear.rs) | The cell that turns and grinds, and our own linear unit | Collisions, reach, screws, heat under the wheel, chatter, exactness, preload, wear, days, price |
 | [physics/](src/physics) | The simulated factory | Stops, power cuts, short circuits, weak motors, the oven, the room. See [physics](../physics/README.md) |
 
 [results.csv](results.csv) has the latest values.

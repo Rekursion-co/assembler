@@ -379,8 +379,12 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
         }
     }
     // the cells and the extractors have motors too
-    for (folder, kind, times) in [("Mill", "mill cell", 1.0), ("Motors", "motor cell", 1.0), ("Extractor", "shop", 2.0)]
-    {
+    for (folder, kind, times) in [
+        ("Mill", "mill cell", 1.0),
+        ("Lathe", "lathe cell", 1.0),
+        ("Motors", "motor cell", 1.0),
+        ("Extractor", "shop", 2.0),
+    ] {
         let mut motors: BTreeMap<String, f64> = BTreeMap::new();
         for r in d.rows(&format!("{folder}/data/parts.csv")).iter() {
             if &r["make"] == "buy" && re(r"^(M\d\d[A-Z]?|A15L?)$").is_match(&r["material"]) {
@@ -402,7 +406,7 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
     }
     vec![
         none("maker.none_bought", "Motors of axes, hand stations, cells and extractors without a made one in replaces.csv", "kinds", &bad, 5)
-            .basis(format!("{all} places of data/motor_space.csv, Stations/*/purchased.csv and the parts of the motor cell, mill cell and extractors"))
+            .basis(format!("{all} places of data/motor_space.csv, Stations/*/purchased.csv and the parts of the motor cell, mill cell, lathe cell and extractors"))
             .note("Motors inside bought appliances: fast.none_hidden"),
     ]
 }

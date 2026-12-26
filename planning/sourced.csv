@@ -7,7 +7,7 @@ distance and light sensors,11,6252,8778,5.6,now,N22,3800,electronics/T1/savings.
 cables and wiring,51,6112,8581,5.5,later,N07,1000,"105 finished motor cables against wire, plugs and crimping, estimate",Finished motor cables with moulded plugs,The crimper N07 with a second die and longer lengths
 step drives,1,5793,8133,5.2,now,N21,4166,electronics/D4/savings.csv,"51 drives of one maker, the dearest single line of the control",One board for four motors: D4
 "supplies, breakers, cabinets",19,5336,7492,4.8,bought,,,,Parts at 230 and 400 V with approvals,Nothing. These stay bought
-frame steel,12,6056,7267,4.6,bought,,,,Tubes and sheet from the steel merchant,Nothing. It is raw material already
+frame steel,12,6073,7288,4.7,bought,,,,Tubes and sheet from the steel merchant,Nothing. It is raw material already
 "screws, bearings, belts",75,5103,7165,4.6,bought,,,,Hardened and ground parts,A cylindrical grinder and hardening
 linear units,16,5020,7048,4.5,bought,,,,Ground rails with a ball screw for 58 to 92 US dollars,Grinding within 0.01 mm over 600 mm
 small actuators,7,5003,7024,4.5,next,N21,2550,"51 pushers at 80 US dollars against motor, screw and board at about 30, estimate","51 electric pushers, each with its own gear motor and sensor","A gear motor, a screw, a printed body and a small board that measures the way"

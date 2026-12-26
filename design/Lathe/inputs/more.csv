@@ -1,0 +1,17 @@
+item,pieces,usd,how,source
+aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
+steel,0,2.6,kg,the same
+mineral,0,0.9,kg,the same
+collets ER40 and ER20,1,110,cell,"set of 15 from 3 to 26 mm, one of 30 mm, two ER20 collets. Guess"
+large wheels,6,28,cell,"inputs/prices.csv. As many as one line wears, see turning.wheels"
+small wheels,8,6,cell,inputs/prices.csv
+carbide inserts and drills,1,140,cell,guess
+drive of the wheel,1,229,cell,"ODrive Pro, as for the spindle of the mill cell"
+drive of the work,1,149,cell,"ODrive S1, shop.odriverobotics.com. Guess for today's price"
+supply 48 V 1000 W,1,260,cell,"Mean Well without a fan. Guess"
+control and safety,1,420,cell,as for the mill cell
+cables,1,130,cell,guess
+second tray,1,45,cell,"one tray for grinding steel, one for turning aluminium. The two never mix"
+master pins 6 to 10 mm,1,40,cell,"pin gauges class 1, to set the gauge. Guess"
+hard bar for a first try,1,40,cell,three bars. Guess
+screws and pins,1,50,cell,guess

@@ -4,6 +4,10 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-27 | After the mill, the Assembler makes its own shafts, lead screws and linear units. A lathe cell that also grinds stands on the shelf above the motor cell | It takes away US$8,754 of bought parts in each line and the used lathe, and it makes the parts that come from the fewest makers. No other choice does both without approvals or a furnace | Trials P21 to P23. Until they pass, the plan keeps the used lathe and the bought units |
+| 2026-12-27 | Our own linear unit rolls on four wheels between two soft ground ways and has a cast nut. It has the outside of the bought unit | Two earlier comparisons rejected precision motion because of hardened tracks and a long grinder. Wheels need neither. If a trial fails, the bought unit fits in the same holes | Trials P21 and P23 |
+| 2026-12-27 | Screws are ground from bar that is bought hard, with one narrow rib on the wheel | Our ovens cannot harden steel. A wide wheel would cut into the thread beside a bearing seat | Trial P22 |
+| 2026-12-27 | The slides of the lathe cell start with 0.3 m/s² and not with 1 | It stands high on the shared frame. With hard starts it would shake the machines above it more than three times as hard as any other axis of the line | design/data/frame_sway.csv |
 | 2026-12-26 | Two fast motors with the outside of the M60 turn the fans and the spindle, not a larger motor | Strip, coil stand, press and hand of the motor cell stay as they are. Speed gives the power that size does not | Trials P19 and P20 |
 | 2026-12-26 | Own fans take over the proportions of a measured fan and are scaled to size and speed | We cannot calculate a fan from its blades well enough. The measured points of the maker follow the laws of fans within 4 % | Trial P19 |
 | 2026-12-26 | The mill cell starts with a bought spindle. The own one has the same outside and comes in after its trial | It costs about the same, so it buys independence and no money. A failing spindle must not stop the cell that makes the parts | Trial P20 |

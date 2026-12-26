@@ -1241,12 +1241,104 @@ pub fn list() -> Vec<Fault> {
         "milling.programs",
     );
     plant("clamps on the pallets with half of the force", process, value("clamp_N", 0.5), "milling.hold");
+    all.extend(lathe());
     all.extend(rail_board());
     all.extend(models::distance::faults());
     all.extend(models::light_gate::faults());
     all.extend(models::metal_switch::faults());
     all.extend(models::force_button::faults());
     all.extend(models::calibrator::faults());
+    all
+}
+
+/// Faults of our own linear unit and of the lathe cell, design/Linear and design/Lathe.
+fn lathe() -> Vec<Fault> {
+    let mut all = vec![];
+    let mut plant = |name, table, change, notices| {
+        all.push(Fault { name, table, change: Edit::Rows(change), notices });
+    };
+    let (shapes, screws) = ("Linear/data/shapes.csv", "Linear/data/screws.csv");
+    let to = |a: &'static str, b: &'static str| {
+        every(move |r| {
+            let to = r["to"].replace(a, b);
+            r.set("to", to);
+        })
+    };
+    plant("a motor block 3 mm too low", shapes, first(is("name", "Motor block"), more("z0", -3.0)), "linear.overlap");
+    plant("screws of the linear unit 6 mm shorter", screws, every(more("long", -6.0)), "linear.screws");
+    plant("nobody screws the end block on", screws, keep(|r| !r["parts"].contains("End block")), "linear.loose");
+    plant(
+        "a carriage that runs into the end block",
+        "Linear/data/moves.csv",
+        to("Travel=210", "Travel=260"),
+        "linear.collisions",
+    );
+    plant("a linear unit with less stroke", "Linear/data/axes.csv", first(any, more("high", -30.0)), "linear.reach");
+    plant(
+        "an axis with too much load gets our own unit",
+        "Linear/data/choice.csv",
+        first(is("own", "no"), set("own", "yes")),
+        "linear.choice",
+    );
+    let unit = "Linear/inputs/unit.csv";
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    let moments = "Stages/moments.csv";
+    plant("wheels that touch on a shorter line", unit, value("flank_mm", 0.8), "linear.pressure");
+    plant("weaker bearings in the wheels", unit, value("bearing_C", 0.7), "linear.wheels");
+    plant("wheels that live half as long", unit, value("dualvee_km", 0.5), "linear.wheels_dualvee");
+    plant("loads that twist the carriages four times as hard", moments, every(times("yaw_Nm", 4.0)), "linear.give");
+    plant("loads that bend the studs three times as hard", moments, every(times("yaw_Nm", 3.0)), "linear.stud");
+    plant("nuts that rub twice as much", unit, value("nut_mu", 2.0), "linear.torque");
+    plant("threads half as deep", unit, value("thread_deep", 0.5), "linear.nut_pressure");
+    plant("a plastic that wears twice as fast", unit, value("nut_wear", 2.0), "linear.nut_hours");
+    plant("screws half as long again", "data/stages.csv", every(times("rail_mm", 1.5)), "linear.whip");
+    plant("wheels that run out three times as much", unit, value("wheel_um", 3.0), "linear.preload");
+    plant("no reserve for a warm day", unit, value("preload_more", 0.8), "linear.preload_high");
+    plant("studs twice as soft as the table says", unit, value("soft_N_um", 2.0), "linear.springs");
+
+    let (shapes, screws) = ("Lathe/data/shapes.csv", "Lathe/data/screws.csv");
+    let (moves, axes) = ("Lathe/data/moves.csv", "Lathe/data/axes.csv");
+    plant(
+        "a front plate of the turret 6 mm too thick",
+        shapes,
+        first(is("name", "Turret front plate"), more("x0", -6.0)),
+        "turning.overlap",
+    );
+    plant("screws of the lathe cell 6 mm shorter", screws, every(more("long", -6.0)), "turning.screws");
+    plant("nobody screws the turret on", screws, keep(|r| !r["parts"].contains("Turret housing")), "turning.loose");
+    plant("the rest stays at the bar", moves, to("Rest=124", "Rest=0"), "turning.collisions");
+    plant("the bed of the lathe ends early", axes, first(is("axis", "Z"), more("low", 40.0)), "turning.reach");
+    plant("a lathe cell half as heavy again", "Lathe/data/on_shelf.csv", every(times("kg", 1.5)), "turning.shelf");
+    let bill = "Linear/data/bill.csv";
+    plant("a bar longer than the lathe", bill, every(times("shaft_mm", 1.1)), "turning.longest");
+    let process = "Lathe/inputs/process.csv";
+    plant("a rib so wide that no steel stays", process, value("rib_mm", 1.4), "turning.land");
+    plant("a rib that is too low", process, value("rib_high_mm", 0.7), "turning.clear");
+    plant("a blunt wheel that burns the steel", process, value("energy_J", 1.7), "turning.burn");
+    plant("a wheel that pushes four times as hard", process, value("normal", 4.0), "turning.push");
+    plant("a last cut that is four times as deep", process, value("last_mm", 4.0), "turning.give");
+    plant("steel turned half as deep again", process, value("cut_steel_mm", 1.5), "turning.chatter");
+    plant("a boring bar twice as long", process, value("bore_long_mm", 2.0), "turning.bore");
+    plant("a gauge three times as rough", process, value("gauge_mm", 3.0), "turning.seat");
+    plant("a loose belt between motor and work", process, value("angle_deg", 6.0), "turning.lead");
+    plant("the axes of the lathe start ten times as hard", axes, every(times("accel", 10.0)), "turning.axes");
+    plant("drills of 11 mm in steel", process, value("drill_mm", 1.4), "turning.torque");
+    plant("a wheel half as fast again", process, value("wheel_ms", 1.5), "turning.burst");
+    plant("ten times the coolant", process, value("coolant_l", 10.0), "turning.tray");
+    plant("a wheel that takes 25 times as much", process, value("work_ms", 25.0), "turning.power");
+    let work = "Lathe/data/work.csv";
+    plant("a work list that is a tenth too short", work, every(times("cell_min", 0.9)), "turning.list");
+    plant("a lathe cell that stands still half of the time", process, value("ready", 0.5), "turning.time");
+    plant("wheels that wear three times as fast", process, value("wear_ratio", 0.3), "turning.wheels");
+    plant("bought units at two thirds of the price", bill, every(times("bought_usd", 0.65)), "turning.parts_price");
+    plant("five hours for each linear unit", process, value("unit_people_min", 5.0), "turning.saving");
+    plant("an own unit that is not in the bill", bill, keep(|r| &r["axis"] != "E-Linear/Y2"), "turning.count");
+    plant(
+        "the motor of the lathe carriage is not on the list of own motors",
+        "Motors/inputs/replaces.csv",
+        keep(|r| &r["bought"] != "lathe cell M57"),
+        "maker.none_bought",
+    );
     all
 }
 

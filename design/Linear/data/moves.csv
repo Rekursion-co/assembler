@@ -1,0 +1,3 @@
+motor,step,station,what,to,act,piece,by
+unit,1,unit,to the end block,Travel=210,,,
+unit,2,unit,back to the motor,Travel=0,,,

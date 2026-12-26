@@ -1,0 +1,5 @@
+what,usd_kg,density,source
+steel,1.75,7.85,"drawn flat bar and key steel C45, a little above the 1.56 for plain steel in design/data/cost_lines.csv"
+shaft,17.0,7.85,"hardened and ground bar 8 and 10 mm h6. A European shop asks 17.50 euro a metre for 8 mm (damencnc.com, 27 December 2026), that is 47 US dollars a kg. The usual makers ask a third. Quote needed"
+aluminium,4.8,2.70,design/data/cost_lines.csv
+plastic,60,1.60,"epoxy with PTFE and graphite powder, for nuts. Guess"

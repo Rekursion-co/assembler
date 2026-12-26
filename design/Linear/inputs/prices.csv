@@ -1,0 +1,5 @@
+item,usd,kg,how,source
+bearing 688,0.45,0.0036,similar,"8 x 16 x 5, design/data/cost_lines.csv, 688ZZ"
+bearing MR106,0.6,0.001,guess,"6 x 10 x 3 with shields. Sold by many makers in packs of ten. 715 N dynamic, 271 N static"
+retaining ring 8,0.05,0.0002,guess,DIN 471
+way bar,0,0.0,made,"key steel 10 x 8, C45 drawn, 5 US dollars a metre. In inputs/material.csv"

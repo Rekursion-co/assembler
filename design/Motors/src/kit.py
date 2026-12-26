@@ -61,6 +61,24 @@ def volume(s, lo=None, hi=None):
     return math.pi * (s[7] ** 2 - s[8] ** 2) * max(d)
 
 
+def block(c, name, group, x, y, z, long, wide, high, item, along, up, rail):
+    """Rail block. x, y, z: middle of its lower side. along: axis of travel, up: axis that points away from the rail, with its sign."""
+    i, k, s = 'xyz'.index(along), 'xyz'.index(up[1]), 1 if up[0] == '+' else -1
+    j = 3 - i - k
+    lo, hi = [0.0] * 3, [0.0] * 3
+    at = (x, y, z)
+    lo[i], hi[i] = at[i] - long / 2, at[i] + long / 2
+    lo[j], hi[j] = at[j] - wide / 2, at[j] + wide / 2
+    lo[k], hi[k] = sorted((at[k], at[k] + s * high))
+    r = 10.2 if 'HGH20' in item else 7.7
+    cl, ch = list(lo), list(hi)
+    cl[i], ch[i] = lo[i] - 1, hi[i] + 1
+    cl[j], ch[j] = at[j] - r, at[j] + r
+    free = 12.3 if 'HGH20' in item else 12.8  # from the seat of the block to the top of the rail
+    cl[k], ch[k] = sorted((at[k] + s * free, at[k] + s * (high + 1)))
+    return c.buy(name, group, box(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]), item, cut=[box(cl[0], ch[0], cl[1], ch[1], cl[2], ch[2])])  # fmt: skip
+
+
 class Place:
     """Turns a drawing with its own directions u, v, w into the world. Example: Place((0, 0, 0), '+z', '+x', '+y')."""
 

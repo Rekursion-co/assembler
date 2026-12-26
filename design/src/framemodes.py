@@ -355,9 +355,10 @@ def moving():
     for r in rd('data/axes.csv'):
         if r['axis'].split('/')[1][0] in 'XY':
             out[r['machine']] = max(out[r['machine']], float(r['moved_kg'] or 0))
-    for r in rd('Motors/data/axes.csv'):  # the motor cell starts harder than the machines: counted as more mass
-        if r['kind'] == 'slide' and r['way'].split()[2] in ('0', '0.0'):
-            out['Motors'] = max(out['Motors'], float(r['moved_kg']) * float(r['accel']) / 1000 / ACC)
+    for cell in ('Motors', 'Lathe'):  # the cells start harder than the machines: counted as more mass
+        for r in rd(f'{cell}/data/axes.csv'):
+            if r['kind'] == 'slide' and r['way'].split()[2] in ('0', '0.0'):
+                out[cell] = max(out[cell], float(r['moved_kg']) * float(r['accel']) / 1000 / ACC)
     return out
 
 
