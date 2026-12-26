@@ -1,0 +1,49 @@
+name,value,unit,basis
+fast,100,mm/s,"without cutting. X can do 200, the bridge 100: the slower one counts for all moves"
+feed_max,100,mm/s,while cutting
+accel,800,mm/s2,"of the bridge, taken for X too"
+length,2400,mm,"largest blank that is milled all round, along the bed"
+width,600,mm,across the bed
+length_holes,2440,mm,largest blank that only gets holes from above
+width_holes,655,mm,"across the bed, the edges hang over the table"
+usual_high,120,mm,"a higher blank stands further back, or the carriage would touch it while a short cutter is measured"
+behind,60,mm,so far
+bar_length,3000,mm,"longest bar that gets holes from above. Above 2,440 mm it is turned end for end and clamped a second time, against a pin in a hole that is there already. Its tail stands in the hatch"
+bar_wide,120,mm,widest and highest bar of that kind
+hand_min,3,min,"one hole in the end of a bar that is too thick for the angle heads: a person, a hand drill and a drill jig"
+kg_most,400,kg,"heaviest load of the bed, see long_milling.sag"
+tray_l,113,l,the four chip trays together
+tray_use,0.7,share,of them that may be full before a person empties them
+tray_min,4,min,"stop, four trays out, emptied and in"
+chips_soft,8,x,room of loose aluminium chips over that of the solid metal (assumption)
+chips_steel,6,x,the same for steel (assumption)
+high,135,mm,"highest blank that is milled all round on the bed, on the low strips. The carriage passes 2 mm above it. Only short cutters fit over so high a one: see tall"
+tall,217,mm,"height of the blank and length of the cutter below its holder: 537 - 288 - 30 - 2 mm, from design/LongMill/src/program.py"
+low_strip,5,mm,"more height for blanks that only get holes: they stand on strips of 20 mm instead of 25 mm"
+pit_length,845,mm,"tall blank in the pit, along the bed"
+pit_width,640,mm,across
+pit_high,400,mm,its height
+end_high,75,mm,highest bar whose ends are drilled. Above that long drills would come up against the carriage
+end_wide,560,mm,widest bar whose ends are drilled
+end_s,7,s,"one hole in an end: beside the hole, in, out and back, without the cut itself"
+head_s,36,s,"one angle head back into the rack and the next one out, from the played moves: see long_milling.handling"
+head_rpm,6000,rpm,most for the bevel gears of an angle head with grease
+head_Nm,0.7,Nm,"most at the drill of an angle head: its gears are 1:1, so what the spindle may give"
+head_N,450,N,"most push of a drill in an angle head. More would tip the head out of its cone, see long_milling.head_seat"
+vice_N,15000,N,"clamping force of a 125 mm machine vice (assumption: half of what makers name)"
+vice_mm,8,mm,height of the step in its jaws on which a slim blank stands
+vice_high,60,mm,from the table to that step
+pallet_s,75,s,"one finished pallet off the bed and the next one on, by a person, as swap_s of the mill cell"
+change_s,25,s,"one cutter back, the next one out and measured: the bridge must go to the front for that. From the played moves, see long_milling.handling"
+vices,2,pieces,"on the bed at a time, taken from the list of the workshop"
+bed_min,5,min,"a person sweeps the bed, takes the finished blanks off and starts the next load"
+turn_min,2,min,"a person clamps or turns one blank, as FACE in design/src/schedule.py"
+heavy_min,6,min,"the same for a blank above 20 kg, with the hoist"
+pit_min,20,min,"a person lifts the last plate and its tubes out and puts them back, once for all tall blanks of a week"
+lift_kg,25,kg,most that one person lifts without the hoist (assumption after common guidance)
+lock_s,60,s,"the doors stay locked for so long after the stop, by a safe timer that does not need the drive"
+spindle_kgcm2,3.2,kg cm2,"rotor, shaft and tool holder of the spindle, from its drawing in design/Mill (assumption)"
+spindle_drag,0.04,Nm,friction of its bearings and the air (assumption)
+shop_usd_h,75,USD/h,"a milling shop, for parts that no own mill can make (guess)"
+no_program_cell,1.0,x,"time of the mill cell over that of a used mill for jobs without a program (assumption; 0.7 where programs were timed)"
+no_program_long,2.0,x,"the same for the long mill (assumption; 1.1 to 1.9 where programs were timed)"

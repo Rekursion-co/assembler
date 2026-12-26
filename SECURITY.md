@@ -25,6 +25,8 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140,
 | F112 Fine aluminium dust and sparks in the mill cell | A bin for each metal, earthed ducts, and a competent person who judges the dust |
 | F113 Hatch and housing of the mill cell are not in the safety circuit | A locked hatch in two channels and a housing that stops a broken cutter, both signed. The spindle stays unplugged until then |
 | F114 The clamps of the mill pallets are only calculated | Trial P16 pulls on clamped blanks |
+| F153 Doors, hatch and housing of the long mill are not in the safety circuit | Three locks in two channels, a button to confirm at each opening, and a housing that stops a broken cutter, all signed. The spindle stays unplugged until then |
+| F154 Aluminium dust and steel sparks meet in the long mill | Clean bed and trays between the metals, suction, an extinguisher of class D, and a competent person who judges the dust |
 | F119 Fan wheels and the own spindle turn faster than anything we have tested | Trial P19 turns every wheel too fast in a closed steel box, and a competent person judges the housing |
 | F144 The grinding wheel of the lathe cell can burst | A hatch lock in two channels and a housing for a burst wheel, both signed. The cell stays unplugged until then |
 | F145 Aluminium chips, steel dust and water in the lathe cell | A tray, a filter and coolant for each metal, a switch that reads the tray, and a competent person who judges the dust |

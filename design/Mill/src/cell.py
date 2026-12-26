@@ -47,6 +47,10 @@ PITCH = 130.0  # from shelf to shelf
 SWAP = 2575.0  # middle of the table when a pallet changes over
 SWING = 125.0  # arm that pulls the pallets
 SETTER = -271.0  # tool setter, from the middle of the pallet
+END = 336.0  # block at the far end of the X screw, from the middle of the pallet
+FAR = 240.0  # last place of the spindle along the beam, the same
+BOLTS = 13  # screws in each X rail
+LONGER = 1.0  # beam of another machine that uses this head, over the beam of the cell
 X = [(-1, 0, 0), (1, 0, 0)]
 Y = [(0, -1, 0), (0, 1, 0)]
 Z = [(0, 0, -1), (0, 0, 1)]
@@ -100,8 +104,10 @@ def base(c):
         c.hold(beam, r, 'nut with 40 kN')
         c.hold(beam, legs[0] if x < XP else legs[1], 'pressed on by the rods')
     for z in (LOW + 22, HIGH - 22):
-        r = c.buy('X rail', g, box(LEFT + 10, RIGHT - 6, FACE - 17.5, FACE, z - 10, z + 10), 'rail HGR20', kg=1.72)
-        for k in range(13):
+        r = c.buy(
+            'X rail', g, box(LEFT + 10, RIGHT - 6, FACE - 17.5, FACE, z - 10, z + 10), 'rail HGR20', kg=1.72 * LONGER
+        )
+        for k in range(BOLTS):
             c.screw('M5', 16, (LEFT + 38 + 60 * k, FACE - 17.5, z), (0, 1, 0), [r, beam], sink=9)
     return b, beam
 
@@ -132,13 +138,13 @@ def x_axis(c, beam):
             c.screw('M5', 16, (e - 24, y + a, z + d), (-1, 0, 0), [b, mo])
     q = c.buy('X coupling', g, rod('x', y, z, 12.5, e - 22, e + 2, 6.05), 'coupling')
     c.hold(q, mo, 'clamped on the shaft')
-    f = XP + 336  # end block, right of the last place of the carriage
+    f = XP + END  # end block, right of the last place of the carriage
     s = c.buy(
         'X screw',
         g,
         [rod('x', y, z, 6, e - 12, e + 24), rod('x', y, z, 8, e + 24, f), rod('x', y, z, 6, f, f + 13)],
         'ball screw 1610',
-        kg=1.25,
+        kg=1.25 * LONGER,
     )
     for x0 in (e + 4.5, e + 14.5):
         p = c.buy('X bearing', g, rod('x', y, z, 14, x0, x0 + 9, 6), 'bearing 7001 pair')
@@ -204,7 +210,7 @@ def x_axis(c, beam):
         (1, 0, 0),
         (0, 0, 0),
         TAKE - XS,
-        XP + 240 - XS,
+        XP + FAR - XS,
         0,
         'M57',
         10.0,

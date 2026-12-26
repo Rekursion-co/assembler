@@ -1,0 +1,11 @@
+id,place,kind,dia,out,reach,flutes,usd,what
+HC,1,chamfer,6,16,3,2,12,"90° point: spots the holes in both ends of a bar"
+H3.3,2,drill,3.3,42,34,2,8,core of M4
+H4.2,3,drill,4.2,42,34,2,9,core of M5
+H4.5,4,drill,4.5,42,34,2,10,clearance for M4
+H5.5,5,drill,5.5,42,34,2,11,clearance for M5
+H8,6,drill,8.0,42,34,2,16,clearance and pins
+HT4,7,thread,3.1,22,13,3,36,threads M4
+HT6,8,thread,4.0,26,18,3,40,threads M5 and M6
+H2.5,0,drill,2.5,36,30,2,8,"core of M3, put in by hand"
+HT3,0,thread,2.4,20,10,3,36,"threads M2.5 and M3, put in by hand"

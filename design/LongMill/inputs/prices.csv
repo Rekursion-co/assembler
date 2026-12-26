@@ -1,0 +1,12 @@
+item,usd,kg,how,source
+rail HGR20 3 m,78,6.6,guess,"US$331 for two pieces of 1260 mm HGR25 of a brand, design/data/cost_lines.csv. HGR20 of the usual makers costs a third for each metre"
+ball screw 2525 3 m,190,10.2,guess,"rolled, C7, 3 m with turned ends, 25 mm for one turn"
+nut 2525,28,0.75,guess,part of the screw set
+bearing 7203 pair,7,0.065,guess,angular contact 17 x 40 x 12. One line for each bearing
+bearing 6202,2.5,0.045,guess,design/inputs/prices.csv
+coupling 8 to 15,12,0.09,guess,
+rubber pad,1.5,0.01,guess,
+cable chain 1 m,16,0.5,guess,"plastic, 25 x 57 mm inside"
+cable chain 3 m,42,1.6,guess,the same
+hatch with lock,120,6.0,guess,"hood of sheet steel 1.5 mm, two hinges, lock with solenoid"
+door with lock,185,11.0,guess,"polycarbonate 6 mm of 1.1 m2, frame, rollers, lock with solenoid"

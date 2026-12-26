@@ -1,0 +1,88 @@
+name,x,y,kg
+Beam filling,-19.0,1940.0,67.1472
+X rail,-17.0,1856.2,1.9918
+X rail 2,-17.0,1856.2,1.9918
+X cable chain,-20.0,1977.5,0.5
+X drive block,-510.0,1866.0,0.3409
+X motor,-566.5,1844.0,1.2
+X coupling,-516.0,1844.0,0.05
+X screw,-41.5,1844.0,1.4475
+X bearing,-497.0,1844.0,0.021
+X bearing 2,-487.0,1844.0,0.021
+X end block,429.0,1845.5,0.0742
+X end bearing,429.0,1844.0,0.02
+X block 3,-55.0,1847.7,0.3
+X block 4,55.0,1847.7,0.3
+X carriage top,0.0,1877.5,0.3286
+X gusset,-66.0,1863.5,0.0295
+X gusset 2,66.0,1863.5,0.0295
+X nut housing,0.0,1843.5,0.2367
+X nut,5.5,1844.0,0.25
+Z slide,0.0,1772.0,1.2468
+Z block,-34.0,1793.8,0.18
+Z block 2,-34.0,1793.8,0.18
+Z block 3,34.0,1793.8,0.18
+Z block 4,34.0,1793.8,0.18
+Z screw,0.0,1796.0,0.2
+Z bearing housing,0.0,1796.2,0.0535
+Z bearing,0.0,1796.0,0.019
+Z nut bracket,0.0,1795.5,0.037
+Z nut,0.0,1796.0,0.13
+Z motor,0.0,1870.0,0.55
+Z pulley,0.0,1796.0,0.02
+Z pulley 2,0.0,1870.0,0.02
+Z belt,0.0,1833.0,0.01
+Spindle,0.0,1712.0,3.083
+Spindle nut,0.0,1712.0,0.078
+Spindle shaft,0.0,1712.0,0.6581
+Spindle bearing,0.0,1712.0,0.14
+Spindle bearing 2,0.0,1712.0,0.14
+Spindle bearing 3,0.0,1712.0,0.14
+Spindle spacer inner,0.0,1712.0,0.0378
+Spindle spacer outer,0.0,1712.0,0.0624
+Spindle spacer front,0.0,1712.0,0.0018
+Water sleeve,0.0,1712.0,0.1631
+Spindle motor,0.0,1712.0,0.96
+Spindle magnets,0.0,1712.0,0.0754
+Spindle back plate,0.0,1712.0,0.6189
+Spindle rear bearing,0.0,1712.0,0.03
+Spindle rear bearing 2,0.0,1712.0,0.03
+Spindle sensor,0.0,1698.2,0.0006
+Disc springs,0.0,1712.0,0.13
+Drawbar,0.0,1712.0,0.0914
+Cylinder floor,0.0,1712.0,0.1298
+Cylinder wall,0.0,1712.0,0.1071
+Cylinder lid,0.0,1712.0,0.2199
+Piston,0.0,1712.0,0.1314
+Piston 2,0.0,1712.0,0.1338
+Spindle connections,0.0,1668.7,0.0454
+Spindle clamp,0.0,1712.0,0.8607
+Spindle clamp 2,0.0,1712.0,0.8607
+Chip nozzle,50.5,1712.0,0.1
+Disc arm,-509.5,1806.0,1.0683
+Disc gearbox,-503.0,1642.0,0.25
+Disc motor,-503.0,1642.0,0.375
+Disc hub,-503.0,1642.0,0.2594
+Tool disc,-503.0,1642.0,1.5651
+Tool clip,-365.0,1642.0,0.02
+Tool clip 2,-375.5,1694.8,0.02
+Tool clip 3,-405.4,1739.6,0.02
+Tool clip 4,-450.2,1769.5,0.02
+Tool clip 5,-503.0,1780.0,0.02
+Tool clip 6,-555.8,1769.5,0.02
+Tool clip 7,-600.6,1739.6,0.02
+Tool clip 8,-630.5,1694.8,0.02
+Tool clip 9,-641.0,1642.0,0.02
+Tool clip 10,-630.5,1589.2,0.02
+Tool clip 11,-600.6,1544.4,0.02
+Tool clip 12,-555.8,1514.5,0.02
+Tool clip 13,-503.0,1504.0,0.02
+Tool clip 14,-450.2,1514.5,0.02
+Tool clip 15,-405.4,1544.4,0.02
+Tool clip 16,-375.5,1589.2,0.02
+Head stop,28.0,1757.5,0.2405
+House beam,-720.0,1720.0,11.9201
+House beam 2,580.0,1720.0,11.9201
+House cross beam,-70.0,30.0,4.3916
+House cross beam 2,-70.0,3410.0,4.3916
+Housing roof,-70.0,1720.0,50.7408

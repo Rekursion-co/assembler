@@ -1,0 +1,249 @@
+part,by,how
+Y block,Y rail left,runs on it
+Y block 2,Y rail left,runs on it
+Y nut left,Y screw left,runs on it
+Leg filling left,Leg left,cast in
+Leg left,Foot left,"welded, then the lower side of the foot is milled"
+Foot rib left,Foot left,welded
+Foot rib left,Leg left,welded
+Y block 3,Y rail right,runs on it
+Y block 4,Y rail right,runs on it
+Y nut right,Y screw right,runs on it
+Leg filling right,Leg right,cast in
+Leg right,Foot right,"welded, then the lower side of the foot is milled"
+Foot rib right,Foot right,welded
+Foot rib right,Leg right,welded
+Beam filling,Beam,cast in
+Tie rod,Foot left,"thread M16 in the plate, 24 mm deep"
+Beam,Tie rod,nut with 40 kN
+Tie rod 2,Foot left,"thread M16 in the plate, 24 mm deep"
+Beam,Tie rod 2,nut with 40 kN
+Tie rod 3,Foot right,"thread M16 in the plate, 24 mm deep"
+Beam,Tie rod 3,nut with 40 kN
+Tie rod 4,Foot right,"thread M16 in the plate, 24 mm deep"
+Beam,Tie rod 4,nut with 40 kN
+Beam,Leg left,pressed on by the rods
+Beam,Leg right,pressed on by the rods
+X cable chain,Beam,clipped into its tray
+X coupling,X motor,clamped on the shaft
+X bearing,X drive block,pressed in
+X screw,X bearing,shoulder and nut
+X bearing 2,X drive block,pressed in
+X screw,X bearing 2,shoulder and nut
+X end bearing,X end block,pressed in
+X block,X rail,runs on it
+X block 2,X rail,runs on it
+X block 3,X rail,runs on it
+X block 4,X rail,runs on it
+X nut,X screw,runs on it
+Z block,Z rail,runs on it
+Z block 2,Z rail,runs on it
+Z block 3,Z rail 2,runs on it
+Z block 4,Z rail 2,runs on it
+Z bearing,Z bearing housing,pressed in
+Z screw,Z bearing,shoulder and nut
+Z nut,Z screw,runs on it
+Z pulley,Z screw,clamped
+Z pulley 2,Z motor,clamped
+Z belt,Z pulley 2,runs on it
+Spindle nut,Spindle,"thread, glued"
+Spindle bearing,Spindle,pressed in
+Spindle shaft,Spindle bearing,shoulder and nut
+Spindle bearing 2,Spindle,pressed in
+Spindle shaft,Spindle bearing 2,shoulder and nut
+Spindle bearing 3,Spindle,pressed in
+Spindle shaft,Spindle bearing 3,shoulder and nut
+Spindle spacer inner,Spindle bearing 3,between the bearings
+Spindle spacer outer,Spindle bearing 3,between the bearings
+Spindle spacer front,Spindle bearing 3,between the bearings
+Water sleeve,Spindle,"pushed in from behind, two O-rings"
+Spindle motor,Water sleeve,"glued in, as in the other own motors"
+Spindle magnets,Spindle shaft,glued and wound round
+Spindle back plate,Spindle,clamped by the cylinder
+Spindle rear bearing,Spindle back plate,"slides in it, pushed by a wave spring"
+Spindle rear bearing 2,Spindle back plate,"slides in it, pushed by a wave spring"
+Spindle sensor,Spindle back plate,glued in a pocket
+Disc springs,Spindle shaft,sit on the shaft
+Drawbar,Disc springs,nut on the springs
+Cylinder floor,Spindle,shoulder in the housing
+Cylinder wall,Cylinder floor,pressed on it by the lid
+Cylinder lid,Spindle,thread M75 x 1.5
+Piston,Cylinder floor,runs in it
+Piston 2,Cylinder wall,runs in it
+Spindle connections,Spindle,"two M4, O-ring"
+Spindle,Spindle clamp,clamped round
+Spindle,Spindle clamp 2,clamped round
+Chip nozzle,Spindle,clamped
+Disc motor,Disc gearbox,four M3 of the set
+Disc hub,Disc gearbox,"on its shaft, screw and key"
+Tool clip,Tool disc,two screws M3 on a flat of the disc
+Tool clip 2,Tool disc,two screws M3 on a flat of the disc
+Tool clip 3,Tool disc,two screws M3 on a flat of the disc
+Tool clip 4,Tool disc,two screws M3 on a flat of the disc
+Tool clip 5,Tool disc,two screws M3 on a flat of the disc
+Tool clip 6,Tool disc,two screws M3 on a flat of the disc
+Tool clip 7,Tool disc,two screws M3 on a flat of the disc
+Tool clip 8,Tool disc,two screws M3 on a flat of the disc
+Tool clip 9,Tool disc,two screws M3 on a flat of the disc
+Tool clip 10,Tool disc,two screws M3 on a flat of the disc
+Tool clip 11,Tool disc,two screws M3 on a flat of the disc
+Tool clip 12,Tool disc,two screws M3 on a flat of the disc
+Tool clip 13,Tool disc,two screws M3 on a flat of the disc
+Tool clip 14,Tool disc,two screws M3 on a flat of the disc
+Tool clip 15,Tool disc,two screws M3 on a flat of the disc
+Tool clip 16,Tool disc,two screws M3 on a flat of the disc
+Head stop,Spindle clamp,and a pin of 4 mm
+Side beam filling left,Side beam left,cast in
+Beam cap,Side beam left,welded
+Beam cap 2,Side beam left,welded
+Y rail seat left,Side beam left,glued with epoxy while it is set level
+Y coupling left,Y motor left,clamped on the shaft
+Y bearing,Y drive block left,pressed in
+Y screw left,Y bearing,shoulder and nut
+Y bearing 2,Y drive block left,pressed in
+Y screw left,Y bearing 2,shoulder and nut
+Y end bearing,Y end block left,pressed in
+End stop,Side beam left,welded
+Stop pad,End stop,glued
+End stop 2,Side beam left,welded
+Stop pad 2,End stop 2,glued
+Post,Side beam left,welded
+Post plate,Post,welded
+Levelling foot,Post plate,thread
+Levelling foot,floor,stands on it
+Post 2,Side beam left,welded
+Post plate 2,Post 2,welded
+Levelling foot 2,Post plate 2,thread
+Levelling foot 2,floor,stands on it
+Post 3,Side beam left,welded
+Post plate 3,Post 3,welded
+Levelling foot 3,Post plate 3,thread
+Levelling foot 3,floor,stands on it
+Post 4,Side beam left,welded
+Post plate 4,Post 4,welded
+Levelling foot 4,Post plate 4,thread
+Levelling foot 4,floor,stands on it
+Post 5,Side beam left,welded
+Post plate 5,Post 5,welded
+Levelling foot 5,Post plate 5,thread
+Levelling foot 5,floor,stands on it
+Lower bar,Post 5,welded
+Lower bar 2,Post 5,welded
+Lower bar 3,Post 5,welded
+Lower bar 4,Post 5,welded
+Side beam filling right,Side beam right,cast in
+Beam cap 3,Side beam right,welded
+Beam cap 4,Side beam right,welded
+Y rail seat right,Side beam right,glued with epoxy while it is set level
+Y coupling right,Y motor right,clamped on the shaft
+Y bearing 3,Y drive block right,pressed in
+Y screw right,Y bearing 3,shoulder and nut
+Y bearing 4,Y drive block right,pressed in
+Y screw right,Y bearing 4,shoulder and nut
+Y end bearing 2,Y end block right,pressed in
+End stop 3,Side beam right,welded
+Stop pad 3,End stop 3,glued
+End stop 4,Side beam right,welded
+Stop pad 4,End stop 4,glued
+Post 6,Side beam right,welded
+Post plate 6,Post 6,welded
+Levelling foot 6,Post plate 6,thread
+Levelling foot 6,floor,stands on it
+Post 7,Side beam right,welded
+Post plate 7,Post 7,welded
+Levelling foot 7,Post plate 7,thread
+Levelling foot 7,floor,stands on it
+Post 8,Side beam right,welded
+Post plate 8,Post 8,welded
+Levelling foot 8,Post plate 8,thread
+Levelling foot 8,floor,stands on it
+Post 9,Side beam right,welded
+Post plate 9,Post 9,welded
+Levelling foot 9,Post plate 9,thread
+Levelling foot 9,floor,stands on it
+Post 10,Side beam right,welded
+Post plate 10,Post 10,welded
+Levelling foot 10,Post plate 10,thread
+Levelling foot 10,floor,stands on it
+Lower bar 5,Post 10,welded
+Lower bar 6,Post 10,welded
+Lower bar 7,Post 10,welded
+Lower bar 8,Post 10,welded
+Lower cross bar,Post,welded
+Lower cross bar 2,Post,welded
+Lower cross bar 3,Post,welded
+Lower cross bar 4,Post,welded
+Lower cross bar 5,Post,welded
+Pit tube,Post,welded
+Pit tube 2,Post,welded
+Tube end,Front tube,welded
+Tube end 2,Front tube,welded
+Tube end 3,Table tube,welded
+Tube end 4,Table tube,welded
+Tube end 5,Table tube 2,welded
+Tube end 6,Table tube 2,welded
+Tube end 7,Table tube 3,welded
+Tube end 8,Table tube 3,welded
+Tube end 9,Table tube 4,welded
+Tube end 10,Table tube 4,welded
+Tube end 11,Table tube 5,welded
+Tube end 12,Table tube 5,welded
+Tube end 13,Table tube 6,welded
+Tube end 14,Table tube 6,welded
+Tube end 15,Table tube 7,welded
+Tube end 16,Table tube 7,welded
+Tube end 17,Table tube 8,welded
+Tube end 18,Table tube 8,welded
+Tube end 19,Table tube 9,welded
+Tube end 20,Table tube 9,welded
+Tube end 21,Table tube 10,welded
+Tube end 22,Table tube 10,welded
+Chip wall,Table tube,two screws M4 in every second tube
+Chip wall 2,Table tube,two screws M4 in every second tube
+Chip tray,Post,"slides on two angles, comes out below the doors"
+Chip tray 2,Post,"slides on two angles, comes out below the doors"
+Chip tray 3,Post,"slides on two angles, comes out below the doors"
+Chip tray 4,Post,"slides on two angles, comes out below the doors"
+Supply tray,floor,on four rubber feet
+Air pump cradle,Supply tray,four M5 and rubber
+Air pump head,Air pump cradle,four M5
+Air pump motor,Air pump head,flange with four M4
+Air tank,Supply tray,two straps on two stands
+Water tank,Supply tray,four M4
+Radiator,Water tank,two brackets
+Radiator shroud,Radiator,four M4
+Radiator fan,Radiator shroud,four M3 on the arm
+Water pump,Water tank,two M4 and rubber
+Oil mist unit,Supply tray,two M4
+Chip rack,floor,two anchors M8
+Chip bin,Chip rack,slides on it
+Suction case,Chip rack,four M5
+Suction filter,Suction case,slides in from the hatch
+Suction inlet,Suction case,"six rivets, sealed"
+Suction motor plate,Suction case,four angles
+Suction wheel,Suction motor,clamped with a screw M8 in the end of the shaft
+Suction drive,Suction motor plate,"four M3, heat paste"
+Suction outlet,Suction case,"eight rivets, sealed"
+Cabinet,Cabinet foot,rolls out to the back on two rails
+Cabinet foot,floor,four anchors M8
+House post,floor,plate and anchor
+House post 2,floor,plate and anchor
+House post 3,floor,plate and anchor
+House post 4,floor,plate and anchor
+House beam,House post 4,welded
+House post 5,floor,plate and anchor
+House post 6,floor,plate and anchor
+House beam 2,House post 6,welded
+House cross beam,House beam,welded
+House cross beam 2,House beam,welded
+Housing left,House post,screws M4 every 200 mm
+Housing front,House post,screws M4 every 200 mm
+Housing back,House post,screws M4 every 200 mm
+Housing roof,House post,screws M4 every 200 mm
+Housing sill,House post,screws M4 every 200 mm
+Hatch,Housing back,"hangs on two hinges at its upper edge, held shut by its lock. Drawn closed"
+Door rail,House post 5,screwed
+Door 1,Door rail,"hangs on two rollers, held shut by its lock"
+Door 2,Door rail,"hangs on two rollers, held shut by its lock"
+Y cable chain,Side beam left,its tray stands on three arms
+Air valves,Housing left,four M4

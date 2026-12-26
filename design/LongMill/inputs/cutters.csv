@@ -1,0 +1,6 @@
+id,kind,dia,shank,reach,edge,lead,flutes,out,usd,what
+E10U,mill,10,10,102,16,90,2,108,60,"long neck, for walls down to 100 mm"
+H10U,feed,10,10,102,8,17,3,108,60,"high feed with a long neck, takes the metal above it"
+E6L,mill,6,6,50,10,90,3,56,30,long neck for deep narrow slots
+E4L,mill,4,6,40,8,90,2,46,28,long neck for deep narrow slots
+D8S,drill,8,8,60,60,90,2,72,16,short drill for blanks above 105 mm

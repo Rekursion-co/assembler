@@ -1,0 +1,690 @@
+no,where,plug,kind,strand,ways,pins,row,tails,length_m,amps,volts,end,label
+K0001,C-Board-production,D1-01.1 MOTOR,motor,P,4,1 2 3 4,4,,5.62,2.5,48,plug,D1-01.1 MOTOR C-Board-production/X1 X guide motor
+K0002,C-Board-production,D1-01.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.62,0.2,24,plug,D1-01.1 ENC C-Board-production/X1 X guide motor
+K0003,C-Board-production,D1-01.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.66,2.5,48,plug,D1-01.2 MOTOR C-Board-production/Y2a Y motor guide-1
+K0004,C-Board-production,D1-01.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.66,0.2,24,plug,D1-01.2 ENC C-Board-production/Y2a Y motor guide-1
+K0005,C-Board-production,D1-01.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.89,2.5,48,plug,D1-01.3 MOTOR C-Board-production/Y2b Y motor guide1
+K0006,C-Board-production,D1-01.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.89,0.2,24,plug,D1-01.3 ENC C-Board-production/Y2b Y motor guide1
+K0007,C-Board-production,D1-01.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.69,2.5,48,plug,D1-01.4 MOTOR C-Board-production/Z3a Brake lift stage-1
+K0008,C-Board-production,D1-01.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.69,0.2,24,plug,D1-01.4 ENC C-Board-production/Z3a Brake lift stage-1
+K0009,C-Board-production,D1-02.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.92,2.5,48,plug,D1-02.1 MOTOR C-Board-production/Z3b Brake lift stage1
+K0010,C-Board-production,D1-02.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.92,0.2,24,plug,D1-02.1 ENC C-Board-production/Z3b Brake lift stage1
+K0011,C-Passive-scanner,D1-02.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.68,2.5,48,plug,D1-02.2 MOTOR C-Passive-scanner/Y1a Linear motor trackL
+K0012,C-Passive-scanner,D1-02.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.68,0.2,24,plug,D1-02.2 ENC C-Passive-scanner/Y1a Linear motor trackL
+K0013,C-Passive-scanner,D1-02.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.91,2.5,48,plug,D1-02.3 MOTOR C-Passive-scanner/Y1b Linear motor trackR
+K0014,C-Passive-scanner,D1-02.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.91,0.2,24,plug,D1-02.3 ENC C-Passive-scanner/Y1b Linear motor trackR
+K0015,C-Passive-scanner,D1-02.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.63,2.5,48,plug,D1-02.4 MOTOR C-Passive-scanner/Z2a Servo wedge liftL
+K0016,C-Passive-scanner,D1-02.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.63,0.2,24,plug,D1-02.4 ENC C-Passive-scanner/Z2a Servo wedge liftL
+K0017,C-Passive-scanner,D1-03.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.86,2.5,48,plug,D1-03.1 MOTOR C-Passive-scanner/Z2b Servo wedge liftR
+K0018,C-Passive-scanner,D1-03.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.86,0.2,24,plug,D1-03.1 ENC C-Passive-scanner/Z2b Servo wedge liftR
+K0019,H-Assembly-jig,D1-03.2 MOTOR,motor,P,4,1 2 3 4,4,,3.52,2.5,48,plug,D1-03.2 MOTOR H-Assembly-jig/Y2 linear motor
+K0020,H-Assembly-jig,D1-03.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.52,0.2,24,plug,D1-03.2 ENC H-Assembly-jig/Y2 linear motor
+K0021,H-Assembly-jig,D1-03.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.63,2.5,48,plug,D1-03.3 MOTOR H-Assembly-jig/Z5 Z servo
+K0022,H-Assembly-jig,D1-03.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.63,0.2,24,plug,D1-03.3 ENC H-Assembly-jig/Z5 Z servo
+K0023,H-Mill-drill,D1-03.4 MOTOR,motor,P,4,1 2 3 4,4,,3.68,2.5,48,plug,D1-03.4 MOTOR H-Mill-drill/X1a X servo way-1
+K0024,H-Mill-drill,D1-03.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.68,0.2,24,plug,D1-03.4 ENC H-Mill-drill/X1a X servo way-1
+K0025,H-Mill-drill,D1-04.1 MOTOR,motor,P,4,1 2 3 4,4,,3.79,2.5,48,plug,D1-04.1 MOTOR H-Mill-drill/X1b X servo way1
+K0026,H-Mill-drill,D1-04.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.79,0.2,24,plug,D1-04.1 ENC H-Mill-drill/X1b X servo way1
+K0027,H-Mill-drill,D1-04.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.68,2.5,48,plug,D1-04.2 MOTOR H-Mill-drill/X2 Clamp drive
+K0028,H-Mill-drill,D1-04.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.68,0.2,24,plug,D1-04.2 ENC H-Mill-drill/X2 Clamp drive
+K0029,H-Mill-drill,D1-04.3 MOTOR,motor,P,4,1 2 3 4,4,,3.78,2.5,48,plug,D1-04.3 MOTOR H-Mill-drill/Y3 Y servo way-1
+K0030,H-Mill-drill,D1-04.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.78,0.2,24,plug,D1-04.3 ENC H-Mill-drill/Y3 Y servo way-1
+K0031,H-Mill-drill,D1-04.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.17,2.5,48,plug,D1-04.4 MOTOR H-Mill-drill/Z4 Braked servo Z
+K0032,H-Mill-drill,D1-04.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.17,0.2,24,plug,D1-04.4 ENC H-Mill-drill/Z4 Braked servo Z
+K0033,H-Polymer,D1-05.1 MOTOR,motor,P,4,1 2 3 4,4,,2.91,2.0,48,plug,D1-05.1 MOTOR H-Polymer/F7 dry feed encoder
+K0034,H-Polymer,D1-05.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,2.91,0.2,24,plug,D1-05.1 ENC H-Polymer/F7 dry feed encoder
+K0035,H-Polymer,D1-05.2 MOTOR,motor,P,4,1 2 3 4,4,,2.75,2.5,48,plug,D1-05.2 MOTOR H-Polymer/X1 X stage
+K0036,H-Polymer,D1-05.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,2.75,0.2,24,plug,D1-05.2 ENC H-Polymer/X1 X stage
+K0037,H-Polymer,D1-05.3 MOTOR,motor,P,4,1 2 3 4,4,,3.05,2.5,48,plug,D1-05.3 MOTOR H-Polymer/Y2a transfer drive-1
+K0038,H-Polymer,D1-05.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.05,0.2,24,plug,D1-05.3 ENC H-Polymer/Y2a transfer drive-1
+K0039,H-Polymer,D1-05.4 MOTOR,motor,P,4,1 2 3 4,4,,2.68,2.5,48,plug,D1-05.4 MOTOR H-Polymer/Y2b transfer drive1
+K0040,H-Polymer,D1-05.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,2.68,0.2,24,plug,D1-05.4 ENC H-Polymer/Y2b transfer drive1
+K0041,H-Polymer,D1-06.1 MOTOR,motor,P,4,1 2 3 4,4,,2.92,2.5,48,plug,D1-06.1 MOTOR H-Polymer/Y3a Y linear motor-1
+K0042,H-Polymer,D1-06.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,2.92,0.2,24,plug,D1-06.1 ENC H-Polymer/Y3a Y linear motor-1
+K0043,H-Polymer,D1-06.2 MOTOR,motor,P,4,1 2 3 4,4,,2.55,2.5,48,plug,D1-06.2 MOTOR H-Polymer/Y3b Y linear motor1
+K0044,H-Polymer,D1-06.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,2.55,0.2,24,plug,D1-06.2 ENC H-Polymer/Y3b Y linear motor1
+K0045,H-Polymer,D1-06.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,2.92,2.5,48,plug,D1-06.3 MOTOR H-Polymer/Z5 Z screw module
+K0046,H-Polymer,D1-06.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,2.92,0.2,24,plug,D1-06.3 ENC H-Polymer/Z5 Z screw module
+K0047,H-Stock-saw,D1-06.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.85,2.5,48,plug,D1-06.4 MOTOR H-Stock-saw/Y2a Lock screw-177
+K0048,H-Stock-saw,D1-06.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.85,0.2,24,plug,D1-06.4 ENC H-Stock-saw/Y2a Lock screw-177
+K0049,H-Stock-saw,D1-07.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.78,2.5,48,plug,D1-07.1 MOTOR H-Stock-saw/Y2b Lock screw-234
+K0050,H-Stock-saw,D1-07.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.78,0.2,24,plug,D1-07.1 ENC H-Stock-saw/Y2b Lock screw-234
+K0051,H-Stock-saw,D1-07.2 MOTOR,motor,P,4,1 2 3 4,4,,3.81,2.5,48,plug,D1-07.2 MOTOR H-Stock-saw/Y3 Linear motor guide
+K0052,H-Stock-saw,D1-07.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.81,0.2,24,plug,D1-07.2 ENC H-Stock-saw/Y3 Linear motor guide
+K0053,H-Stock-saw,D1-07.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.35,5.0,48,plug,D1-07.3 MOTOR H-Stock-saw/Z5 Z screw column
+K0054,H-Stock-saw,D1-07.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.35,0.2,24,plug,D1-07.3 ENC H-Stock-saw/Z5 Z screw column
+K0055,L-Issue-rack,D1-07.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.68,2.5,48,plug,D1-07.4 MOTOR L-Issue-rack/X1a X motor guide-185
+K0056,L-Issue-rack,D1-07.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.68,0.2,24,plug,D1-07.4 ENC L-Issue-rack/X1a X motor guide-185
+K0057,L-Issue-rack,D1-08.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.59,2.5,48,plug,D1-08.1 MOTOR L-Issue-rack/X1b X motor guide-105
+K0058,L-Issue-rack,D1-08.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.59,0.2,24,plug,D1-08.1 ENC L-Issue-rack/X1b X motor guide-105
+K0059,L-Issue-rack,D1-08.2 MOTOR,motor,P,4,1 2 3 4,4,,3.55,2.5,48,plug,D1-08.2 MOTOR L-Issue-rack/Y2a Y linear motor guide-350
+K0060,L-Issue-rack,D1-08.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.55,0.2,24,plug,D1-08.2 ENC L-Issue-rack/Y2a Y linear motor guide-350
+K0061,L-Issue-rack,D1-08.3 MOTOR,motor,P,4,1 2 3 4,4,,2.79,2.5,48,plug,D1-08.3 MOTOR L-Issue-rack/Y2b Y linear motor guide310
+K0062,L-Issue-rack,D1-08.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,2.79,0.2,24,plug,D1-08.3 ENC L-Issue-rack/Y2b Y linear motor guide310
+K0063,L-Issue-rack,D1-08.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.48,2.5,48,plug,D1-08.4 MOTOR L-Issue-rack/Z3 braked Z track
+K0064,L-Issue-rack,D1-08.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.48,0.2,24,plug,D1-08.4 ENC L-Issue-rack/Z3 braked Z track
+K0065,L-Recovery-bench,D1-09.1 MOTOR,motor,P,4,1 2 3 4,4,,3.63,2.5,48,plug,D1-09.1 MOTOR L-Recovery-bench/X1 X belt axis
+K0066,L-Recovery-bench,D1-09.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.63,0.2,24,plug,D1-09.1 ENC L-Recovery-bench/X1 X belt axis
+K0067,L-Recovery-bench,D1-09.2 MOTOR,motor,P,4,1 2 3 4,4,,3.41,2.5,48,plug,D1-09.2 MOTOR L-Recovery-bench/Y2 Y guided belt
+K0068,L-Recovery-bench,D1-09.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.41,0.2,24,plug,D1-09.2 ENC L-Recovery-bench/Y2 Y guided belt
+K0069,L-Recovery-bench,D1-09.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.58,2.5,48,plug,D1-09.3 MOTOR L-Recovery-bench/Z3 Braked rack drive
+K0070,L-Recovery-bench,D1-09.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.58,0.2,24,plug,D1-09.3 ENC L-Recovery-bench/Z3 Braked rack drive
+K0071,N04,D1-09.4 MOTOR,motor,P,4,1 2 3 4,4,,5.26,2.5,48,plug,D1-09.4 MOTOR N04/X1 cross guide
+K0072,N04,D1-09.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.26,0.2,24,plug,D1-09.4 ENC N04/X1 cross guide
+K0073,N04,D1-10.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.14,2.5,48,plug,D1-10.1 MOTOR N04/Y3 encoded belt brake
+K0074,N04,D1-10.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.14,0.2,24,plug,D1-10.1 ENC N04/Y3 encoded belt brake
+K0075,N04,D1-10.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.1,2.5,48,plug,D1-10.2 MOTOR N04/Z7 probe slide
+K0076,N04,D1-10.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.1,0.2,24,plug,D1-10.2 ENC N04/Z7 probe slide
+K0077,N07,D1-10.3 MOTOR,motor,P,4,1 2 3 4,4,,4.48,2.0,48,plug,D1-10.3 MOTOR N07/F12a -1strip indexer
+K0078,N07,D1-10.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.48,0.2,24,plug,D1-10.3 ENC N07/F12a -1strip indexer
+K0079,N07,D1-10.4 MOTOR,motor,P,4,1 2 3 4,4,,4.77,2.0,48,plug,D1-10.4 MOTOR N07/F12b 1strip indexer
+K0080,N07,D1-10.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.77,0.2,24,plug,D1-10.4 ENC N07/F12b 1strip indexer
+K0081,N07,D1-11.1 MOTOR,motor,P,4,1 2 3 4,4,,4.07,5.0,48,plug,D1-11.1 MOTOR N07/F13 drive base
+K0082,N07,D1-11.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.07,0.2,24,plug,D1-11.1 ENC N07/F13 drive base
+K0083,N07,D1-11.2 MOTOR,motor,P,4,1 2 3 4,4,,4.05,5.0,48,plug,D1-11.2 MOTOR N07/R11 payoff cartridge
+K0084,N07,D1-11.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.05,0.2,24,plug,D1-11.2 ENC N07/R11 payoff cartridge
+K0085,N07,D1-11.3 MOTOR,motor,P,4,1 2 3 4,4,,4.86,2.5,48,plug,D1-11.3 MOTOR N07/Y2 Y servo rail
+K0086,N07,D1-11.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.86,0.2,24,plug,D1-11.3 ENC N07/Y2 Y servo rail
+K0087,N07,D1-11.4 MOTOR,motor,P,4,1 2 3 4,4,,4.64,5.0,48,plug,D1-11.4 MOTOR N07/Z5 -1servo
+K0088,N07,D1-11.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.64,0.2,24,plug,D1-11.4 ENC N07/Z5 -1servo
+K0089,N07,D1-12.1 MOTOR,motor,P,4,1 2 3 4,4,,4.93,5.0,48,plug,D1-12.1 MOTOR N07/Z6 1servo
+K0090,N07,D1-12.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.93,0.2,24,plug,D1-12.1 ENC N07/Z6 1servo
+K0091,N07,D1-12.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.16,5.0,48,plug,D1-12.2 MOTOR N07/Z8 shear drive
+K0092,N07,D1-12.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.16,0.2,24,plug,D1-12.2 ENC N07/Z8 shear drive
+K0093,N08,D1-12.3 MOTOR,motor,P,4,1 2 3 4,4,,6.29,0.6,48,plug,D1-12.3 MOTOR N08/R5 theta drive
+K0094,N08,D1-12.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.29,0.2,24,plug,D1-12.3 ENC N08/R5 theta drive
+K0095,N08,D1-12.4 MOTOR,motor,P,4,1 2 3 4,4,,5.83,2.5,48,plug,D1-12.4 MOTOR N08/X1 X linear motor
+K0096,N08,D1-12.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.83,0.2,24,plug,D1-12.4 ENC N08/X1 X linear motor
+K0097,N08,D1-13.1 MOTOR,motor,P,4,1 2 3 4,4,,6.13,2.5,48,plug,D1-13.1 MOTOR N08/Y2 draw servo
+K0098,N08,D1-13.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.13,0.2,24,plug,D1-13.1 ENC N08/Y2 draw servo
+K0099,N08,D1-13.2 MOTOR,motor,P,4,1 2 3 4,4,,6.23,2.5,48,plug,D1-13.2 MOTOR N08/Y3a Y linear motor-1
+K0100,N08,D1-13.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.23,0.2,24,plug,D1-13.2 ENC N08/Y3a Y linear motor-1
+K0101,N08,D1-13.3 MOTOR,motor,P,4,1 2 3 4,4,,5.38,2.5,48,plug,D1-13.3 MOTOR N08/Y3b Y linear motor1
+K0102,N08,D1-13.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.38,0.2,24,plug,D1-13.3 ENC N08/Y3b Y linear motor1
+K0103,N09,D1-13.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.63,2.5,48,plug,D1-13.4 MOTOR N09/Y1a Linear motor trackL
+K0104,N09,D1-13.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.63,0.2,24,plug,D1-13.4 ENC N09/Y1a Linear motor trackL
+K0105,N09,D1-14.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.4,2.5,48,plug,D1-14.1 MOTOR N09/Y1b Linear motor trackR
+K0106,N09,D1-14.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.4,0.2,24,plug,D1-14.1 ENC N09/Y1b Linear motor trackR
+K0107,N09,D1-14.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.01,2.5,48,plug,D1-14.2 MOTOR N09/Z2 Gate servo
+K0108,N09,D1-14.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.01,0.2,24,plug,D1-14.2 ENC N09/Z2 Gate servo
+K0109,N09,D1-14.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.57,2.5,48,plug,D1-14.3 MOTOR N09/Z3a Servo wedge liftL
+K0110,N09,D1-14.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.57,0.2,24,plug,D1-14.3 ENC N09/Z3a Servo wedge liftL
+K0111,N09,D1-14.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.34,2.5,48,plug,D1-14.4 MOTOR N09/Z3b Servo wedge liftR
+K0112,N09,D1-14.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.34,0.2,24,plug,D1-14.4 ENC N09/Z3b Servo wedge liftR
+K0113,N16,D1-15.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.0,2.5,48,plug,D1-15.1 MOTOR N16/X1a X drive L
+K0114,N16,D1-15.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.0,0.2,24,plug,D1-15.1 ENC N16/X1a X drive L
+K0115,N16,D1-15.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.57,2.5,48,plug,D1-15.2 MOTOR N16/X1b X drive R
+K0116,N16,D1-15.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.57,0.2,24,plug,D1-15.2 ENC N16/X1b X drive R
+K0117,N16,D1-15.3 MOTOR,motor,P,4,1 2 3 4,4,,6.48,2.5,48,plug,D1-15.3 MOTOR N16/X2 Wipe drive
+K0118,N16,D1-15.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.48,0.2,24,plug,D1-15.3 ENC N16/X2 Wipe drive
+K0119,N16,D1-15.4 MOTOR,motor,P,4,1 2 3 4,4,,6.35,2.5,48,plug,D1-15.4 MOTOR N16/Y4 Print rail
+K0120,N16,D1-15.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.35,0.2,24,plug,D1-15.4 ENC N16/Y4 Print rail
+K0121,N16,D1-16.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.25,2.5,48,plug,D1-16.1 MOTOR N16/Z6a Lift stage L
+K0122,N16,D1-16.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.25,0.2,24,plug,D1-16.1 ENC N16/Z6a Lift stage L
+K0123,N16,D1-16.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.93,2.5,48,plug,D1-16.2 MOTOR N16/Z6b Lift stage R
+K0124,N16,D1-16.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.93,0.2,24,plug,D1-16.2 ENC N16/Z6b Lift stage R
+K0125,N18,D1-16.3 MOTOR,motor,P,4,1 2 3 4,4,,5.44,2.0,48,plug,D1-16.3 MOTOR N18/F63 Powered track1-1
+K0126,N18,D1-16.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.44,0.2,24,plug,D1-16.3 ENC N18/F63 Powered track1-1
+K0127,N18,D1-16.4 MOTOR,motor,P,4,1 2 3 4,4,,5.0,2.0,48,plug,D1-16.4 MOTOR N18/F64 Powered track11
+K0128,N18,D1-16.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.0,0.2,24,plug,D1-16.4 ENC N18/F64 Powered track11
+K0129,N18,D1-17.1 MOTOR,motor,P,4,1 2 3 4,4,,5.94,2.0,48,plug,D1-17.1 MOTOR N18/F65 Powered track2-1
+K0130,N18,D1-17.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.94,0.2,24,plug,D1-17.1 ENC N18/F65 Powered track2-1
+K0131,N18,D1-17.2 MOTOR,motor,P,4,1 2 3 4,4,,5.49,2.0,48,plug,D1-17.2 MOTOR N18/F66 Powered track21
+K0132,N18,D1-17.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.49,0.2,24,plug,D1-17.2 ENC N18/F66 Powered track21
+K0133,N18,D1-17.3 MOTOR,motor,P,4,1 2 3 4,4,,5.25,2.0,48,plug,D1-17.3 MOTOR N18/F6a Powered track0-1
+K0134,N18,D1-17.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.25,0.2,24,plug,D1-17.3 ENC N18/F6a Powered track0-1
+K0135,N18,D1-17.4 MOTOR,motor,P,4,1 2 3 4,4,,4.8,2.0,48,plug,D1-17.4 MOTOR N18/F6b Powered track01
+K0136,N18,D1-17.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.8,0.2,24,plug,D1-17.4 ENC N18/F6b Powered track01
+K0137,N18,D1-18.1 MOTOR,motor,P,4,1 2 3 4,4,,5.87,2.0,48,plug,D1-18.1 MOTOR N18/F73 Pickup belt-1
+K0138,N18,D1-18.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.87,0.2,24,plug,D1-18.1 ENC N18/F73 Pickup belt-1
+K0139,N18,D1-18.2 MOTOR,motor,P,4,1 2 3 4,4,,5.43,2.0,48,plug,D1-18.2 MOTOR N18/F74 Pickup belt1
+K0140,N18,D1-18.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.43,0.2,24,plug,D1-18.2 ENC N18/F74 Pickup belt1
+K0141,N18,D1-18.3 MOTOR,motor,P,4,1 2 3 4,4,,6.87,2.0,48,plug,D1-18.3 MOTOR N18/F7a Receiver belt-1
+K0142,N18,D1-18.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.87,0.2,24,plug,D1-18.3 ENC N18/F7a Receiver belt-1
+K0143,N18,D1-18.4 MOTOR,motor,P,4,1 2 3 4,4,,6.43,2.0,48,plug,D1-18.4 MOTOR N18/F7b Receiver belt1
+K0144,N18,D1-18.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.43,0.2,24,plug,D1-18.4 ENC N18/F7b Receiver belt1
+K0145,N18,D1-19.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.43,2.5,48,plug,D1-19.1 MOTOR N18/X1 Motor guide-1
+K0146,N18,D1-19.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.43,0.2,24,plug,D1-19.1 ENC N18/X1 Motor guide-1
+K0147,N18,D1-19.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.78,2.5,48,plug,D1-19.2 MOTOR N18/Z2 Lift drive inner
+K0148,N18,D1-19.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.78,0.2,24,plug,D1-19.2 ENC N18/Z2 Lift drive inner
+K0149,N18,D1-19.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.47,2.5,48,plug,D1-19.3 MOTOR N18/Z3 Lift drive outer
+K0150,N18,D1-19.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.47,0.2,24,plug,D1-19.3 ENC N18/Z3 Lift drive outer
+K0151,N18,D1-19.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.79,2.5,48,plug,D1-19.4 MOTOR N18/Z4a Cross wedge-1
+K0152,N18,D1-19.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.79,0.2,24,plug,D1-19.4 ENC N18/Z4a Cross wedge-1
+K0153,N18,D1-20.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.34,2.5,48,plug,D1-20.1 MOTOR N18/Z4b Cross wedge1
+K0154,N18,D1-20.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.34,0.2,24,plug,D1-20.1 ENC N18/Z4b Cross wedge1
+K0155,N18,D1-20.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.81,2.5,48,plug,D1-20.2 MOTOR N18/Z5a Origin wedge-1
+K0156,N18,D1-20.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.81,0.2,24,plug,D1-20.2 ENC N18/Z5a Origin wedge-1
+K0157,N18,D1-20.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.36,2.5,48,plug,D1-20.3 MOTOR N18/Z5b Origin wedge1
+K0158,N18,D1-20.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.36,0.2,24,plug,D1-20.3 ENC N18/Z5b Origin wedge1
+K0159,N19,D1-20.4 MOTOR,motor,P,4,1 2 3 4,4,,5.12,2.0,48,plug,D1-20.4 MOTOR N19/R5 cam brake servo
+K0160,N19,D1-20.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.12,0.2,24,plug,D1-20.4 ENC N19/R5 cam brake servo
+K0161,N19,D1-21.1 MOTOR,motor,P,4,1 2 3 4,4,,5.0,2.0,48,plug,D1-21.1 MOTOR N19/R6 outer brake servo
+K0162,N19,D1-21.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.0,0.2,24,plug,D1-21.1 ENC N19/R6 outer brake servo
+K0163,N19,D1-21.2 MOTOR,motor,P,4,1 2 3 4,4,,5.22,2.0,48,plug,D1-21.2 MOTOR N19/R7 inner brake servo
+K0164,N19,D1-21.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.22,0.2,24,plug,D1-21.2 ENC N19/R7 inner brake servo
+K0165,N19,D1-21.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.49,2.5,48,plug,D1-21.3 MOTOR N19/Y2a Servo rail-355
+K0166,N19,D1-21.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.49,0.2,24,plug,D1-21.3 ENC N19/Y2a Servo rail-355
+K0167,N19,D1-21.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.72,2.5,48,plug,D1-21.4 MOTOR N19/Y2b Servo rail315
+K0168,N19,D1-21.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.72,0.2,24,plug,D1-21.4 ENC N19/Y2b Servo rail315
+K0169,N19,D1-22.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.38,2.5,48,plug,D1-22.1 MOTOR N19/Z3 Cascade 1 0
+K0170,N19,D1-22.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.38,0.2,24,plug,D1-22.1 ENC N19/Z3 Cascade 1 0
+K0171,N19,D1-22.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.96,2.5,48,plug,D1-22.2 MOTOR N19/Z4 Cascade 0 0
+K0172,N19,D1-22.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.96,0.2,24,plug,D1-22.2 ENC N19/Z4 Cascade 0 0
+K0173,N20,D1-22.3 MOTOR,motor,P,4,1 2 3 4,4,,5.37,2.0,48,plug,D1-22.3 MOTOR N20/X1a Covered drag belt-1
+K0174,N20,D1-22.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.37,0.2,24,plug,D1-22.3 ENC N20/X1a Covered drag belt-1
+K0175,N20,D1-22.4 MOTOR,motor,P,4,1 2 3 4,4,,5.64,2.0,48,plug,D1-22.4 MOTOR N20/X1b Covered drag belt1
+K0176,N20,D1-22.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.64,0.2,24,plug,D1-22.4 ENC N20/X1b Covered drag belt1
+K0177,N20,D1-23.1 MOTOR,motor,P,4,1 2 3 4,4,,5.02,2.5,48,plug,D1-23.1 MOTOR N20/Y2a Belt way-1
+K0178,N20,D1-23.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.02,0.2,24,plug,D1-23.1 ENC N20/Y2a Belt way-1
+K0179,N20,D1-23.2 MOTOR,motor,P,4,1 2 3 4,4,,5.6,2.5,48,plug,D1-23.2 MOTOR N20/Y2b Belt way1
+K0180,N20,D1-23.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.6,0.2,24,plug,D1-23.2 ENC N20/Y2b Belt way1
+K0181,A-Datum-press,D2-01.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.12,2.5,48,plug,D2-01.1 MOTOR A-Datum-press/Y2 Linear motor
+K0182,A-Datum-press,D2-01.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.12,0.2,24,plug,D2-01.1 ENC A-Datum-press/Y2 Linear motor
+K0183,A-Datum-press,D2-01.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.27,2.5,48,plug,D2-01.2 MOTOR A-Datum-press/Z3 Brake servo press
+K0184,A-Datum-press,D2-01.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.27,0.2,24,plug,D2-01.2 ENC A-Datum-press/Z3 Brake servo press
+K0185,A-Lead-comb,D2-01.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.98,2.5,48,plug,D2-01.3 MOTOR A-Lead-comb/Y1a -1 Y drive
+K0186,A-Lead-comb,D2-01.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.98,0.2,24,plug,D2-01.3 ENC A-Lead-comb/Y1a -1 Y drive
+K0187,A-Lead-comb,D2-01.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.27,2.5,48,plug,D2-01.4 MOTOR A-Lead-comb/Y1b 1 Y drive
+K0188,A-Lead-comb,D2-01.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.27,0.2,24,plug,D2-01.4 ENC A-Lead-comb/Y1b 1 Y drive
+K0189,A-Lead-comb,D2-02.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.86,2.5,48,plug,D2-02.1 MOTOR A-Lead-comb/Z3 braked Z servo
+K0190,A-Lead-comb,D2-02.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.86,0.2,24,plug,D2-02.1 ENC A-Lead-comb/Z3 braked Z servo
+K0191,A-Regrip-cradle,D2-02.2 MOTOR,motor,P,4,1 2 3 4,4,,3.73,2.0,48,plug,D2-02.2 MOTOR A-Regrip-cradle/R7 Quarter stop rotary drive
+K0192,A-Regrip-cradle,D2-02.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.73,0.2,24,plug,D2-02.2 ENC A-Regrip-cradle/R7 Quarter stop rotary drive
+K0193,A-Regrip-cradle,D2-02.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.2,2.5,48,plug,D2-02.3 MOTOR A-Regrip-cradle/Y4 Y belt servo
+K0194,A-Regrip-cradle,D2-02.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.2,0.2,24,plug,D2-02.3 ENC A-Regrip-cradle/Y4 Y belt servo
+K0195,A-Regrip-cradle,D2-02.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.6,2.5,48,plug,D2-02.4 MOTOR A-Regrip-cradle/Z6 Z braked screw
+K0196,A-Regrip-cradle,D2-02.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.6,0.2,24,plug,D2-02.4 ENC A-Regrip-cradle/Z6 Z braked screw
+K0197,A-Service-holder,D2-03.1 MOTOR,motor,P,4,1 2 3 4,4,,4.58,2.0,48,plug,D2-03.1 MOTOR A-Service-holder/R7a nutrunner-1
+K0198,A-Service-holder,D2-03.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.58,0.2,24,plug,D2-03.1 ENC A-Service-holder/R7a nutrunner-1
+K0199,A-Service-holder,D2-03.2 MOTOR,motor,P,4,1 2 3 4,4,,4.61,2.0,48,plug,D2-03.2 MOTOR A-Service-holder/R7b nutrunner1
+K0200,A-Service-holder,D2-03.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.61,0.2,24,plug,D2-03.2 ENC A-Service-holder/R7b nutrunner1
+K0201,A-Service-holder,D2-03.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.31,2.5,48,plug,D2-03.3 MOTOR A-Service-holder/Y2 braked Y feed
+K0202,A-Service-holder,D2-03.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.31,0.2,24,plug,D2-03.3 ENC A-Service-holder/Y2 braked Y feed
+K0203,A-Service-holder,D2-03.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.51,2.5,48,plug,D2-03.4 MOTOR A-Service-holder/Z5 Z electric slide
+K0204,A-Service-holder,D2-03.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.51,0.2,24,plug,D2-03.4 ENC A-Service-holder/Z5 Z electric slide
+K0205,C-Dry-pattern-bench,D2-04.1 MOTOR,motor,P,4,1 2 3 4,4,,4.67,2.0,48,plug,D2-04.1 MOTOR C-Dry-pattern-bench/R4 servo reducer
+K0206,C-Dry-pattern-bench,D2-04.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.67,0.2,24,plug,D2-04.1 ENC C-Dry-pattern-bench/R4 servo reducer
+K0207,C-Dry-pattern-bench,D2-04.2 MOTOR,motor,P,4,1 2 3 4,4,,4.74,2.5,48,plug,D2-04.2 MOTOR C-Dry-pattern-bench/X1 linear stage
+K0208,C-Dry-pattern-bench,D2-04.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.74,0.2,24,plug,D2-04.2 ENC C-Dry-pattern-bench/X1 linear stage
+K0209,C-Forge-verification,D2-04.3 MOTOR,motor,P,4,1 2 3 4,4,,5.84,2.5,48,plug,D2-04.3 MOTOR C-Forge-verification/X1 X linear motor
+K0210,C-Forge-verification,D2-04.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.84,0.2,24,plug,D2-04.3 ENC C-Forge-verification/X1 X linear motor
+K0211,C-Forge-verification,D2-04.4 MOTOR,motor,P,4,1 2 3 4,4,,6.05,2.5,48,plug,D2-04.4 MOTOR C-Forge-verification/Y2a Y servo -145
+K0212,C-Forge-verification,D2-04.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.05,0.2,24,plug,D2-04.4 ENC C-Forge-verification/Y2a Y servo -145
+K0213,C-Forge-verification,D2-05.1 MOTOR,motor,P,4,1 2 3 4,4,,5.75,2.5,48,plug,D2-05.1 MOTOR C-Forge-verification/Y2b Y servo 115
+K0214,C-Forge-verification,D2-05.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.75,0.2,24,plug,D2-05.1 ENC C-Forge-verification/Y2b Y servo 115
+K0215,C-Offline-controls,D2-05.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.11,2.5,48,plug,D2-05.2 MOTOR C-Offline-controls/Y1a Brake belt axis0
+K0216,C-Offline-controls,D2-05.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.11,0.2,24,plug,D2-05.2 ENC C-Offline-controls/Y1a Brake belt axis0
+K0217,C-Offline-controls,D2-05.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.91,2.5,48,plug,D2-05.3 MOTOR C-Offline-controls/Y1b Brake belt axis1
+K0218,C-Offline-controls,D2-05.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.91,0.2,24,plug,D2-05.3 ENC C-Offline-controls/Y1b Brake belt axis1
+K0219,C-Offline-controls,D2-05.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.09,2.5,48,plug,D2-05.4 MOTOR C-Offline-controls/Z2 Braked vertical guide
+K0220,C-Offline-controls,D2-05.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.09,0.2,24,plug,D2-05.4 ENC C-Offline-controls/Z2 Braked vertical guide
+K0221,C-Receiver-adapter,D2-06.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.89,2.5,48,plug,D2-06.1 MOTOR C-Receiver-adapter/Y1a linear motor-1
+K0222,C-Receiver-adapter,D2-06.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.89,0.2,24,plug,D2-06.1 ENC C-Receiver-adapter/Y1a linear motor-1
+K0223,C-Receiver-adapter,D2-06.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.06,2.5,48,plug,D2-06.2 MOTOR C-Receiver-adapter/Y1b linear motor1
+K0224,C-Receiver-adapter,D2-06.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.06,0.2,24,plug,D2-06.2 ENC C-Receiver-adapter/Y1b linear motor1
+K0225,C-Receiver-adapter,D2-06.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.27,2.5,48,plug,D2-06.3 MOTOR C-Receiver-adapter/Z2 linear forcer
+K0226,C-Receiver-adapter,D2-06.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.27,0.2,24,plug,D2-06.3 ENC C-Receiver-adapter/Z2 linear forcer
+K0227,E-Conversion,D2-06.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.78,2.5,48,plug,D2-06.4 MOTOR E-Conversion/Y1 Drive
+K0228,E-Conversion,D2-06.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.78,0.2,24,plug,D2-06.4 ENC E-Conversion/Y1 Drive
+K0229,E-Distribution,D2-07.1 MOTOR,motor,P,4,1 2 3 4,4,,3.25,2.5,48,plug,D2-07.1 MOTOR E-Distribution/Y1a Servo guide -135
+K0230,E-Distribution,D2-07.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.25,0.2,24,plug,D2-07.1 ENC E-Distribution/Y1a Servo guide -135
+K0231,E-Distribution,D2-07.2 MOTOR,motor,P,4,1 2 3 4,4,,3.53,2.5,48,plug,D2-07.2 MOTOR E-Distribution/Y1b Servo guide 105
+K0232,E-Distribution,D2-07.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.53,0.2,24,plug,D2-07.2 ENC E-Distribution/Y1b Servo guide 105
+K0233,E-Distribution,D2-07.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.75,2.5,48,plug,D2-07.3 MOTOR E-Distribution/Z2 Braked guided ram
+K0234,E-Distribution,D2-07.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.75,0.2,24,plug,D2-07.3 ENC E-Distribution/Z2 Braked guided ram
+K0235,E-Drive,D2-07.4 MOTOR,motor,P,4,1 2 3 4,4,,4.53,2.0,48,plug,D2-07.4 MOTOR E-Drive/R2 M017 servo
+K0236,E-Drive,D2-07.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.53,0.2,24,plug,D2-07.4 ENC E-Drive/R2 M017 servo
+K0237,E-Drive,D2-08.1 MOTOR,motor,P,4,1 2 3 4,4,,4.25,2.5,48,plug,D2-08.1 MOTOR E-Drive/Y1 Brake screw stage
+K0238,E-Drive,D2-08.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.25,0.2,24,plug,D2-08.1 ENC E-Drive/Y1 Brake screw stage
+K0239,E-Harness,D2-08.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.29,2.5,48,plug,D2-08.2 MOTOR E-Harness/Y1a -1telescopic servo
+K0240,E-Harness,D2-08.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.29,0.2,24,plug,D2-08.2 ENC E-Harness/Y1a -1telescopic servo
+K0241,E-Harness,D2-08.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.06,2.5,48,plug,D2-08.3 MOTOR E-Harness/Y1b 1telescopic servo
+K0242,E-Harness,D2-08.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.06,0.2,24,plug,D2-08.3 ENC E-Harness/Y1b 1telescopic servo
+K0243,E-Harness,D2-08.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.85,2.5,48,plug,D2-08.4 MOTOR E-Harness/Z3 mast
+K0244,E-Harness,D2-08.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.85,0.2,24,plug,D2-08.4 ENC E-Harness/Z3 mast
+K0245,E-Linear,D2-09.1 MOTOR,motor,P,4,1 2 3 4,4,,4.02,2.5,48,plug,D2-09.1 MOTOR E-Linear/X1 F240 X motor rail
+K0246,E-Linear,D2-09.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.02,0.2,24,plug,D2-09.1 ENC E-Linear/X1 F240 X motor rail
+K0247,E-Linear,D2-09.2 MOTOR,motor,P,4,1 2 3 4,4,,4.56,2.5,48,plug,D2-09.2 MOTOR E-Linear/Y2 Y servo guide
+K0248,E-Linear,D2-09.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.56,0.2,24,plug,D2-09.2 ENC E-Linear/Y2 Y servo guide
+K0249,E-Linear,D2-09.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.49,2.5,48,plug,D2-09.3 MOTOR E-Linear/Z3 braked Z slide
+K0250,E-Linear,D2-09.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.49,0.2,24,plug,D2-09.3 ENC E-Linear/Z3 braked Z slide
+K0251,E-Metrology,D2-09.4 MOTOR,motor,P,4,1 2 3 4,4,,6.36,1.0,48,plug,D2-09.4 MOTOR E-Metrology/R3 hollow servo
+K0252,E-Metrology,D2-09.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.36,0.2,24,plug,D2-09.4 ENC E-Metrology/R3 hollow servo
+K0253,E-Metrology,D2-10.1 MOTOR,motor,P,4,1 2 3 4,4,,5.95,2.5,48,plug,D2-10.1 MOTOR E-Metrology/Y1 Y servo rail
+K0254,E-Metrology,D2-10.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.95,0.2,24,plug,D2-10.1 ENC E-Metrology/Y1 Y servo rail
+K0255,E-Metrology,D2-10.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.28,2.5,48,plug,D2-10.2 MOTOR E-Metrology/Z2 guided Z drive-46
+K0256,E-Metrology,D2-10.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.28,0.2,24,plug,D2-10.2 ENC E-Metrology/Z2 guided Z drive-46
+K0257,E-Rotary,D2-10.3 MOTOR,motor,P,4,1 2 3 4,4,,5.51,1.0,48,plug,D2-10.3 MOTOR E-Rotary/R3 encoder servo
+K0258,E-Rotary,D2-10.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.51,0.2,24,plug,D2-10.3 ENC E-Rotary/R3 encoder servo
+K0259,E-Rotary,D2-10.4 MOTOR,motor,P,4,1 2 3 4,4,,5.08,2.5,48,plug,D2-10.4 MOTOR E-Rotary/Y1 feed motor
+K0260,E-Rotary,D2-10.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.08,0.2,24,plug,D2-10.4 ENC E-Rotary/Y1 feed motor
+K0261,E-Rotary,D2-11.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.51,2.5,48,plug,D2-11.1 MOTOR E-Rotary/Z2 braked Z guide-40
+K0262,E-Rotary,D2-11.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.51,0.2,24,plug,D2-11.1 ENC E-Rotary/Z2 braked Z guide-40
+K0263,E-Storage,D2-11.2 MOTOR,motor,P,4,1 2 3 4,4,,6.06,2.5,48,plug,D2-11.2 MOTOR E-Storage/Y2 Servo Y
+K0264,E-Storage,D2-11.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.06,0.2,24,plug,D2-11.2 ENC E-Storage/Y2 Servo Y
+K0265,E-Storage,D2-11.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.22,2.5,48,plug,D2-11.3 MOTOR E-Storage/Z3 Braked screw Z
+K0266,E-Storage,D2-11.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.22,0.2,24,plug,D2-11.3 ENC E-Storage/Z3 Braked screw Z
+K0267,E-Winder,D2-11.4 MOTOR,motor,P,4,1 2 3 4,4,,4.14,2.0,48,plug,D2-11.4 MOTOR E-Winder/F11 Payoff brake
+K0268,E-Winder,D2-11.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.14,0.2,24,plug,D2-11.4 ENC E-Winder/F11 Payoff brake
+K0269,E-Winder,D2-12.1 MOTOR,motor,P,4,1 2 3 4,4,,4.07,2.0,48,plug,D2-12.1 MOTOR E-Winder/R7 Servo bearing pair
+K0270,E-Winder,D2-12.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.07,0.2,24,plug,D2-12.1 ENC E-Winder/R7 Servo bearing pair
+K0271,E-Winder,D2-12.2 MOTOR,motor,P,4,1 2 3 4,4,,4.04,2.0,48,plug,D2-12.2 MOTOR E-Winder/R9 Capstan drive
+K0272,E-Winder,D2-12.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.04,0.2,24,plug,D2-12.2 ENC E-Winder/R9 Capstan drive
+K0273,E-Winder,D2-12.3 MOTOR,motor,P,4,1 2 3 4,4,,3.79,2.5,48,plug,D2-12.3 MOTOR E-Winder/Y2 Linear motor
+K0274,E-Winder,D2-12.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.79,0.2,24,plug,D2-12.3 ENC E-Winder/Y2 Linear motor
+K0275,H-Assembly-jig,D2-12.4 MOTOR,motor,P,4,1 2 3 4,4,,3.69,2.0,48,plug,D2-12.4 MOTOR H-Assembly-jig/R7a feed spindle-25
+K0276,H-Assembly-jig,D2-12.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.69,0.2,24,plug,D2-12.4 ENC H-Assembly-jig/R7a feed spindle-25
+K0277,H-Assembly-jig,D2-13.1 MOTOR,motor,P,4,1 2 3 4,4,,3.75,2.0,48,plug,D2-13.1 MOTOR H-Assembly-jig/R7b feed spindle25
+K0278,H-Assembly-jig,D2-13.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.75,0.2,24,plug,D2-13.1 ENC H-Assembly-jig/R7b feed spindle25
+K0279,H-Datum-fixture,D2-13.2 MOTOR,motor,P,4,1 2 3 4,4,,6.67,2.5,48,plug,D2-13.2 MOTOR H-Datum-fixture/Y1 Servo rail
+K0280,H-Datum-fixture,D2-13.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.67,0.2,24,plug,D2-13.2 ENC H-Datum-fixture/Y1 Servo rail
+K0281,H-Datum-fixture,D2-13.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.85,2.5,48,plug,D2-13.3 MOTOR H-Datum-fixture/Z2 Brake ram
+K0282,H-Datum-fixture,D2-13.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.85,0.2,24,plug,D2-13.3 ENC H-Datum-fixture/Z2 Brake ram
+K0283,H-Finishing,D2-13.4 MOTOR,motor,P,4,1 2 3 4,4,,5.73,5.0,48,plug,D2-13.4 MOTOR H-Finishing/X1 X screw stage
+K0284,H-Finishing,D2-13.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.73,0.2,24,plug,D2-13.4 ENC H-Finishing/X1 X screw stage
+K0285,H-Finishing,D2-14.1 MOTOR,motor,P,4,1 2 3 4,4,,5.21,2.5,48,plug,D2-14.1 MOTOR H-Finishing/Y2a Servo way-1
+K0286,H-Finishing,D2-14.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.21,0.2,24,plug,D2-14.1 ENC H-Finishing/Y2a Servo way-1
+K0287,H-Finishing,D2-14.2 MOTOR,motor,P,4,1 2 3 4,4,,5.56,2.5,48,plug,D2-14.2 MOTOR H-Finishing/Y2b Servo way1
+K0288,H-Finishing,D2-14.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.56,0.2,24,plug,D2-14.2 ENC H-Finishing/Y2b Servo way1
+K0289,H-Finishing,D2-14.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.89,2.5,48,plug,D2-14.3 MOTOR H-Finishing/Z3 Braked plunge
+K0290,H-Finishing,D2-14.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.89,0.2,24,plug,D2-14.3 ENC H-Finishing/Z3 Braked plunge
+K0291,H-Form-press,D2-14.4 MOTOR,motor,P,4,1 2 3 4,4,,3.19,5.0,48,plug,D2-14.4 MOTOR H-Form-press/R4 Brake servo
+K0292,H-Form-press,D2-14.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.19,0.2,24,plug,D2-14.4 ENC H-Form-press/R4 Brake servo
+K0293,H-Form-press,D2-15.1 MOTOR,motor,P,4,1 2 3 4,4,,3.34,2.5,48,plug,D2-15.1 MOTOR H-Form-press/Y1 Servo track
+K0294,H-Form-press,D2-15.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.34,0.2,24,plug,D2-15.1 ENC H-Form-press/Y1 Servo track
+K0295,H-Form-press,D2-15.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.28,5.0,48,plug,D2-15.2 MOTOR H-Form-press/Z2 Brake cylinder
+K0296,H-Form-press,D2-15.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.28,0.2,24,plug,D2-15.2 ENC H-Form-press/Z2 Brake cylinder
+K0297,H-Turning,D2-15.3 MOTOR,motor,P,4,1 2 3 4,4,,6.61,2.5,48,plug,D2-15.3 MOTOR H-Turning/X1 Feed motor
+K0298,H-Turning,D2-15.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.61,0.2,24,plug,D2-15.3 ENC H-Turning/X1 Feed motor
+K0299,H-Turning,D2-15.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.3,5.0,48,plug,D2-15.4 MOTOR H-Turning/Z4 Guided electric lift
+K0300,H-Turning,D2-15.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.3,0.2,24,plug,D2-15.4 ENC H-Turning/Z4 Guided electric lift
+K0301,L-Dispatch-station,D2-16.1 MOTOR,motor,P,4,1 2 3 4,4,,4.85,2.5,48,plug,D2-16.1 MOTOR L-Dispatch-station/Y1 Belt servo axis
+K0302,L-Dispatch-station,D2-16.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.85,0.2,24,plug,D2-16.1 ENC L-Dispatch-station/Y1 Belt servo axis
+K0303,L-Lot-gate,D2-16.2 MOTOR,motor,P,4,1 2 3 4,4,,7.45,2.5,48,plug,D2-16.2 MOTOR L-Lot-gate/Y1 Servo linear guide
+K0304,L-Lot-gate,D2-16.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,7.45,0.2,24,plug,D2-16.2 ENC L-Lot-gate/Y1 Servo linear guide
+K0305,N01,D2-16.3 MOTOR,motor,P,4,1 2 3 4,4,,9.16,2.0,48,plug,D2-16.3 MOTOR N01/F4a transfer belt-1
+K0306,N01,D2-16.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,9.16,0.2,24,plug,D2-16.3 ENC N01/F4a transfer belt-1
+K0307,N01,D2-16.4 MOTOR,motor,P,4,1 2 3 4,4,,9.0,2.0,48,plug,D2-16.4 MOTOR N01/F4b transfer belt1
+K0308,N01,D2-16.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,9.0,0.2,24,plug,D2-16.4 ENC N01/F4b transfer belt1
+K0309,N01,D2-17.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,7.31,5.0,48,plug,D2-17.1 MOTOR N01/X1 travel servo
+K0310,N01,D2-17.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,7.31,0.2,24,plug,D2-17.1 ENC N01/X1 travel servo
+K0311,N01,D2-17.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,9.15,2.5,48,plug,D2-17.2 MOTOR N01/X2 jaw drive-1
+K0312,N01,D2-17.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,9.15,0.2,24,plug,D2-17.2 ENC N01/X2 jaw drive-1
+K0313,N01,D2-17.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,8.73,2.5,48,plug,D2-17.3 MOTOR N01/X3 jaw drive1
+K0314,N01,D2-17.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,8.73,0.2,24,plug,D2-17.3 ENC N01/X3 jaw drive1
+K0315,N01,D2-17.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,9.06,2.5,48,plug,D2-17.4 MOTOR N01/Y5a linear motor-1
+K0316,N01,D2-17.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,9.06,0.2,24,plug,D2-17.4 ENC N01/Y5a linear motor-1
+K0317,N01,D2-18.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,8.9,2.5,48,plug,D2-18.1 MOTOR N01/Y5b linear motor1
+K0318,N01,D2-18.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,8.9,0.2,24,plug,D2-18.1 ENC N01/Y5b linear motor1
+K0319,N03,D2-18.2 MOTOR,motor,P,4,1 2 3 4,4,,3.64,2.5,48,plug,D2-18.2 MOTOR N03/Y1a beltGuide-1
+K0320,N03,D2-18.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.64,0.2,24,plug,D2-18.2 ENC N03/Y1a beltGuide-1
+K0321,N03,D2-18.3 MOTOR,motor,P,4,1 2 3 4,4,,3.22,2.5,48,plug,D2-18.3 MOTOR N03/Y1b beltGuide1
+K0322,N03,D2-18.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.22,0.2,24,plug,D2-18.3 ENC N03/Y1b beltGuide1
+K0323,N03,D2-18.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.59,2.5,48,plug,D2-18.4 MOTOR N03/Z2 brakedZ
+K0324,N03,D2-18.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.59,0.2,24,plug,D2-18.4 ENC N03/Z2 brakedZ
+K0325,N05,D2-19.1 MOTOR,motor,P,4,1 2 3 4,4,,8.5,2.5,48,plug,D2-19.1 MOTOR N05/X1 Feed servo
+K0326,N05,D2-19.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,8.5,0.2,24,plug,D2-19.1 ENC N05/X1 Feed servo
+K0327,N05,D2-19.2 MOTOR,motor,P,4,1 2 3 4,4,,6.73,2.5,48,plug,D2-19.2 MOTOR N05/X2 linear drive
+K0328,N05,D2-19.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.73,0.2,24,plug,D2-19.2 ENC N05/X2 linear drive
+K0329,N05,D2-19.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,8.28,2.5,48,plug,D2-19.3 MOTOR N05/Y3 Y servo way
+K0330,N05,D2-19.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,8.28,0.2,24,plug,D2-19.3 ENC N05/Y3 Y servo way
+K0331,N06,D2-19.4 MOTOR,motor,P,4,1 2 3 4,4,,6.64,2.0,48,plug,D2-19.4 MOTOR N06/R4a Braked rotary-1
+K0332,N06,D2-19.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.64,0.2,24,plug,D2-19.4 ENC N06/R4a Braked rotary-1
+K0333,N06,D2-20.1 MOTOR,motor,P,4,1 2 3 4,4,,6.37,2.0,48,plug,D2-20.1 MOTOR N06/R4b Braked rotary1
+K0334,N06,D2-20.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.37,0.2,24,plug,D2-20.1 ENC N06/R4b Braked rotary1
+K0335,N06,D2-20.2 MOTOR,motor,P,4,1 2 3 4,4,,5.76,2.5,48,plug,D2-20.2 MOTOR N06/Y2a Y belt way-1
+K0336,N06,D2-20.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.76,0.2,24,plug,D2-20.2 ENC N06/Y2a Y belt way-1
+K0337,N06,D2-20.3 MOTOR,motor,P,4,1 2 3 4,4,,5.29,2.5,48,plug,D2-20.3 MOTOR N06/Y2b Y belt way1
+K0338,N06,D2-20.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.29,0.2,24,plug,D2-20.3 ENC N06/Y2b Y belt way1
+K0339,N06,D2-20.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.56,2.5,48,plug,D2-20.4 MOTOR N06/Z3a Lift screw-1
+K0340,N06,D2-20.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.56,0.2,24,plug,D2-20.4 ENC N06/Z3a Lift screw-1
+K0341,N06,D2-21.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.17,2.5,48,plug,D2-21.1 MOTOR N06/Z3b Lift screw1
+K0342,N06,D2-21.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.17,0.2,24,plug,D2-21.1 ENC N06/Z3b Lift screw1
+K0343,N10,D2-21.2 MOTOR,motor,P,4,1 2 3 4,4,,4.47,2.5,48,plug,D2-21.2 MOTOR N10/Y3a servo rail-1
+K0344,N10,D2-21.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.47,0.2,24,plug,D2-21.2 ENC N10/Y3a servo rail-1
+K0345,N10,D2-21.3 MOTOR,motor,P,4,1 2 3 4,4,,4.69,2.5,48,plug,D2-21.3 MOTOR N10/Y3b servo rail1
+K0346,N10,D2-21.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.69,0.2,24,plug,D2-21.3 ENC N10/Y3b servo rail1
+K0347,N10,D2-21.4 MOTOR,motor,P,4,1 2 3 4,4,,4.63,2.5,48,plug,D2-21.4 MOTOR N10/Y4 servo rail0
+K0348,N10,D2-21.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.63,0.2,24,plug,D2-21.4 ENC N10/Y4 servo rail0
+K0349,N10,D2-22.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.75,2.5,48,plug,D2-22.1 MOTOR N10/Z5 nest lift
+K0350,N10,D2-22.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.75,0.2,24,plug,D2-22.1 ENC N10/Z5 nest lift
+K0351,N10,D2-22.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.61,2.5,48,plug,D2-22.2 MOTOR N10/Z6a guided lift-1
+K0352,N10,D2-22.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.61,0.2,24,plug,D2-22.2 ENC N10/Z6a guided lift-1
+K0353,N10,D2-22.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.83,2.5,48,plug,D2-22.3 MOTOR N10/Z6b guided lift1
+K0354,N10,D2-22.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.83,0.2,24,plug,D2-22.3 ENC N10/Z6b guided lift1
+K0355,N11,D2-22.4 MOTOR,motor,P,4,1 2 3 4,4,,7.25,2.0,48,plug,D2-22.4 MOTOR N11/R4 torque spindle
+K0356,N11,D2-22.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,7.25,0.2,24,plug,D2-22.4 ENC N11/R4 torque spindle
+K0357,N11,D2-23.1 MOTOR,motor,P,4,1 2 3 4,4,,7.19,2.5,48,plug,D2-23.1 MOTOR N11/X1 X servo rail
+K0358,N11,D2-23.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,7.19,0.2,24,plug,D2-23.1 ENC N11/X1 X servo rail
+K0359,N11,D2-23.2 MOTOR,motor,P,4,1 2 3 4,4,,6.69,2.0,48,plug,D2-23.2 MOTOR N11/Y2a powered conveyor-1
+K0360,N11,D2-23.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.69,0.2,24,plug,D2-23.2 ENC N11/Y2a powered conveyor-1
+K0361,N11,D2-23.3 MOTOR,motor,P,4,1 2 3 4,4,,6.94,2.0,48,plug,D2-23.3 MOTOR N11/Y2b powered conveyor1
+K0362,N11,D2-23.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.94,0.2,24,plug,D2-23.3 ENC N11/Y2b powered conveyor1
+K0363,N11,D2-23.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,7.27,2.5,48,plug,D2-23.4 MOTOR N11/Z3 Z servo guide
+K0364,N11,D2-23.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,7.27,0.2,24,plug,D2-23.4 ENC N11/Z3 Z servo guide
+K0365,N14,D2-24.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.84,2.5,48,plug,D2-24.1 MOTOR N14/X1 X motor
+K0366,N14,D2-24.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.84,0.2,24,plug,D2-24.1 ENC N14/X1 X motor
+K0367,N14,D2-24.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,7.17,2.5,48,plug,D2-24.2 MOTOR N14/Y2a -408 linear motor
+K0368,N14,D2-24.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,7.17,0.2,24,plug,D2-24.2 ENC N14/Y2a -408 linear motor
+K0369,N14,D2-24.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.23,2.5,48,plug,D2-24.3 MOTOR N14/Y2b 408 linear motor
+K0370,N14,D2-24.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.23,0.2,24,plug,D2-24.3 ENC N14/Y2b 408 linear motor
+K0371,N14,D2-24.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.69,2.5,48,plug,D2-24.4 MOTOR N14/Z3 brake drive
+K0372,N14,D2-24.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.69,0.2,24,plug,D2-24.4 ENC N14/Z3 brake drive
+K0373,N15,D2-25.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.1,2.5,48,plug,D2-25.1 MOTOR N15/Y2 belt axis
+K0374,N15,D2-25.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.1,0.2,24,plug,D2-25.1 ENC N15/Y2 belt axis
+K0375,N15,D2-25.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.31,2.5,48,plug,D2-25.2 MOTOR N15/Y3 guided cam drive
+K0376,N15,D2-25.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.31,0.2,24,plug,D2-25.2 ENC N15/Y3 guided cam drive
+K0377,N15,D2-25.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.47,2.5,48,plug,D2-25.3 MOTOR N15/Z4 lift drive
+K0378,N15,D2-25.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.47,0.2,24,plug,D2-25.3 ENC N15/Z4 lift drive
+K0379,N17,D2-25.4 MOTOR,motor,P,4,1 2 3 4,4,,4.67,2.0,48,plug,D2-25.4 MOTOR N17/F5a Powered belt -86
+K0380,N17,D2-25.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.67,0.2,24,plug,D2-25.4 ENC N17/F5a Powered belt -86
+K0381,N17,D2-26.1 MOTOR,motor,P,4,1 2 3 4,4,,4.54,2.0,48,plug,D2-26.1 MOTOR N17/F5b Powered belt 30
+K0382,N17,D2-26.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.54,0.2,24,plug,D2-26.1 ENC N17/F5b Powered belt 30
+K0383,N17,D2-26.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.4,2.5,48,plug,D2-26.2 MOTOR N17/X1 Roof servo guide
+K0384,N17,D2-26.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.4,0.2,24,plug,D2-26.2 ENC N17/X1 Roof servo guide
+K0385,S-Dry-exchange,D2-26.3 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.29,2.5,48,plug,D2-26.3 MOTOR S-Dry-exchange/X1 entry slide
+K0386,S-Dry-exchange,D2-26.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.29,0.2,24,plug,D2-26.3 ENC S-Dry-exchange/X1 entry slide
+K0387,S-Dry-exchange,D2-26.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.06,2.5,48,plug,D2-26.4 MOTOR S-Dry-exchange/X2 exit slide
+K0388,S-Dry-exchange,D2-26.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.06,0.2,24,plug,D2-26.4 ENC S-Dry-exchange/X2 exit slide
+K0389,S-Dry-exchange,D2-27.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.09,2.5,48,plug,D2-27.1 MOTOR S-Dry-exchange/Y3 Brake linear motor Y
+K0390,S-Dry-exchange,D2-27.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.09,0.2,24,plug,D2-27.1 ENC S-Dry-exchange/Y3 Brake linear motor Y
+K0391,S-Reference-witness,D2-27.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,4.46,2.5,48,plug,D2-27.2 MOTOR S-Reference-witness/X1 Linear motor track
+K0392,S-Reference-witness,D2-27.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,4.46,0.2,24,plug,D2-27.2 ENC S-Reference-witness/X1 Linear motor track
+K0393,S-Service-cassette,D2-27.3 MOTOR,motor,P,4,1 2 3 4,4,,5.36,2.5,48,plug,D2-27.3 MOTOR S-Service-cassette/Y1 DrivePinion
+K0394,S-Service-cassette,D2-27.3 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.36,0.2,24,plug,D2-27.3 ENC S-Service-cassette/Y1 DrivePinion
+K0395,S-Service-cassette,D2-27.4 MOTOR,motor,P,6,1 2 3 4 7 8,4,,5.73,2.5,48,plug,D2-27.4 MOTOR S-Service-cassette/Y2 PlugDrive
+K0396,S-Service-cassette,D2-27.4 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,5.73,0.2,24,plug,D2-27.4 ENC S-Service-cassette/Y2 PlugDrive
+K0397,S-Service-cassette,D2-28.1 MOTOR,motor,P,6,1 2 3 4 7 8,4,,6.1,2.5,48,plug,D2-28.1 MOTOR S-Service-cassette/Z3 BrakeLift
+K0398,S-Service-cassette,D2-28.1 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,6.1,0.2,24,plug,D2-28.1 ENC S-Service-cassette/Z3 BrakeLift
+K0399,S-Utility-witness,D2-28.2 MOTOR,motor,P,6,1 2 3 4 7 8,4,,3.58,2.5,48,plug,D2-28.2 MOTOR S-Utility-witness/Y1 Encoder belt axis
+K0400,S-Utility-witness,D2-28.2 ENC,encoder,S,8,1 5 2 6 3 7 4 8,4,,3.58,0.2,24,plug,D2-28.2 ENC S-Utility-witness/Y1 Encoder belt axis
+K0401,A-Datum-press,1 J5,output,P,2,1 2,4,,1.61,0.5,24.0,bare,A-Datum-press 1 J5
+K0402,A-Datum-press,1 J12,sensor,P,6,1 2 3 4 5 6,6,3+3,1.61,0.5,24.0,bare,A-Datum-press 1 J12
+K0403,A-Lead-comb,1 J3,output,S,5,1 2 3 4 5,3,2+3,1.36,0.5,24.0,bare,A-Lead-comb 1 J3
+K0404,A-Lead-comb,1 J12,sensor,S,7,1 2 3 6 5 9 12,6,4+3,1.36,0.5,24.0,bare,A-Lead-comb 1 J12
+K0405,A-Regrip-cradle,1 J12,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.32,0.02,24.0,bare,A-Regrip-cradle 1 J12
+K0406,A-Service-holder,1 J12,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.16,0.02,24.0,bare,A-Service-holder 1 J12
+K0407,C-Board-production,1 J5,output,S,2,1 5,4,,1.04,0.4,24.0,bare,C-Board-production 1 J5
+K0408,C-Board-production,1 J12,sensor,S,8,1 2 3 4 5 6 7 9,6,3+3+2,1.57,0.02,24.0,bare,C-Board-production 1 J12
+K0409,C-Forge-verification,1 J3,output,S,2,1 2,3,1+1,1.2,0.5,24.0,bare,C-Forge-verification 1 J3
+K0410,C-Forge-verification,1 J4,output,S,1,3,3,,1.2,0.5,24.0,bare,C-Forge-verification 1 J4
+K0411,C-Forge-verification,1 J12,sensor,S,5,1 2 3 5 6,6,3+2,1.2,0.5,24.0,bare,C-Forge-verification 1 J12
+K0412,C-Offline-controls,1 J3,output,S,1,1,3,,1.36,0.1,24.0,bare,C-Offline-controls 1 J3
+K0413,C-Offline-controls,1 J4,output,S,1,6,3,,1.33,0.8,24.0,bare,C-Offline-controls 1 J4
+K0414,C-Offline-controls,1 J5,output,P,2,1 2,4,,1.31,0.5,24.0,bare,C-Offline-controls 1 J5
+K0415,C-Offline-controls,1 J7,actuator,S,2,2 5,5,1+1,1.33,0.8,24.0,bare,C-Offline-controls 1 J7
+K0416,C-Offline-controls,1 J12,sensor,P,5,1 2 3 5 6,6,1+2+2,1.31,0.8,24.0,bare,C-Offline-controls 1 J12
+K0417,C-Offline-controls,1 J14,sensor,P,3,1 4 7,6,1+1+1,1.36,0.5,24.0,bare,C-Offline-controls 1 J14
+K0418,C-Passive-scanner,1 J10,sensor,S,4,2 3 7 8,5,,1.07,0.1,24.0,bare,C-Passive-scanner 1 J10
+K0419,C-Receiver-adapter,1 J3,output,S,2,1 3,3,,0.96,0.1,24.0,bare,C-Receiver-adapter 1 J3
+K0420,E-Conversion,1 J5,output,S,4,1 5 2 6,4,2+2,1.19,0.4,24.0,bare,E-Conversion 1 J5
+K0421,E-Conversion,1 J12,sensor,S,6,1 2 3 4 5 6,6,3+3,1.33,0.02,24.0,bare,E-Conversion 1 J12
+K0422,E-Distribution,1 J3,output,S,1,1,3,,1.38,0.1,24.0,bare,E-Distribution 1 J3
+K0423,E-Distribution,1 J4,output,S,1,3,3,,1.38,0.1,24.0,bare,E-Distribution 1 J4
+K0424,E-Distribution,1 J10,sensor,S,4,2 3 7 8,5,,1.15,0.1,24.0,bare,E-Distribution 1 J10
+K0425,E-Distribution,1 J12,sensor,S,6,1 2 3 4 5 6,6,3+3,1.05,0.02,24.0,bare,E-Distribution 1 J12
+K0426,E-Drive,1 J12,sensor,S,9,1 2 3 4 5 6 7 8 9,6,3+3+3,1.36,0.02,24.0,bare,E-Drive 1 J12
+K0427,E-Harness,1 J3,output,S,4,1 2 4 5,3,2+2,1.64,0.5,24.0,bare,E-Harness 1 J3
+K0428,E-Harness,1 J4,output,P,3,1 2 3,3,2+1,1.64,1.0,24.0,bare,E-Harness 1 J4
+K0429,E-Harness,1 J12,sensor,S,7,1 2 3 6 5 9 12,6,4+3,1.64,0.5,24.0,bare,E-Harness 1 J12
+K0430,E-Storage,1 J5,output,P,4,1 2 3 4,4,2+2,1.34,0.5,24.0,bare,E-Storage 1 J5
+K0431,E-Storage,1 J12,sensor,P,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.34,0.5,24.0,bare,E-Storage 1 J12
+K0432,H-Assembly-jig,1 J5,output,P,4,1 2 3 4,4,2+2,1.24,0.5,24.0,bare,H-Assembly-jig 1 J5
+K0433,H-Assembly-jig,1 J12,sensor,P,6,1 2 3 4 5 6,6,3+3,1.24,0.5,24.0,bare,H-Assembly-jig 1 J12
+K0434,H-Datum-fixture,1 J3,output,P,2,1 4,3,1+1,1.19,1.2,24.0,bare,H-Datum-fixture 1 J3
+K0435,H-Datum-fixture,1 J4,output,P,1,1,3,,1.19,1.2,24.0,bare,H-Datum-fixture 1 J4
+K0436,H-Datum-fixture,1 J12,sensor,P,9,1 2 3 4 5 6 7 8 9,6,3+3+3,1.19,1.2,24.0,bare,H-Datum-fixture 1 J12
+K0437,H-Finger-jig,1 J12,sensor,S,6,1 2 3 4 5 6,6,3+3,1.0,0.02,24.0,bare,H-Finger-jig 1 J12
+K0438,H-Finishing,1 J3,output,P,2,1 4,3,1+1,1.13,1.2,24.0,bare,H-Finishing 1 J3
+K0439,H-Finishing,1 J12,sensor,P,8,1 2 3 4 5 6 7 9,6,3+3+2,1.13,1.2,24.0,bare,H-Finishing 1 J12
+K0440,H-Form-press,1 J3,output,P,2,1 4,3,1+1,1.17,1.2,24.0,bare,H-Form-press 1 J3
+K0441,H-Form-press,1 J4,output,P,1,1,3,,1.17,1.2,24.0,bare,H-Form-press 1 J4
+K0442,H-Form-press,1 J12,sensor,P,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.18,1.2,24.0,bare,H-Form-press 1 J12
+K0443,H-Mill-drill,1 J12,sensor,S,5,1 2 3 4 6,6,3+2,1.06,0.02,24.0,bare,H-Mill-drill 1 J12
+K0444,H-Polymer,1 J3,output,P,2,2 4,3,1+1,1.35,3.0625,48.0,bare,H-Polymer 1 J3
+K0445,H-Polymer,1 J4,output,P,1,2,3,,1.18,3.0625,48.0,bare,H-Polymer 1 J4
+K0446,H-Polymer,1 J5,output,P,3,1 3 4,4,1+2,1.39,2.0833333333333335,24.0,bare,H-Polymer 1 J5
+K0447,H-Polymer,1 J6,output,P,2,1 2,4,,1.39,1.0,24.0,bare,H-Polymer 1 J6
+K0448,H-Polymer,1 J12,sensor,P,9,1 2 3 4 5 6 7 9 12,6,3+3+3,1.39,3.0625,48.0,bare,H-Polymer 1 J12
+K0449,H-Polymer,1 J13,sensor,S,2,1 3,6,,1.18,0.02,24.0,bare,H-Polymer 1 J13
+K0450,H-Stock-saw,1 J5,output,P,2,1 2,4,,1.28,0.5,24.0,bare,H-Stock-saw 1 J5
+K0451,H-Stock-saw,1 J12,sensor,P,8,1 2 3 4 5 6 7 9,6,3+3+2,1.47,0.5,24.0,bare,H-Stock-saw 1 J12
+K0452,H-Turning,1 J12,sensor,S,2,1 3,6,,1.06,0.02,24.0,bare,H-Turning 1 J12
+K0453,L-Dispatch-station,1 J4,output,S,1,6,3,,1.02,0.8,24.0,bare,L-Dispatch-station 1 J4
+K0454,L-Dispatch-station,1 J5,output,S,2,1 5,4,,1.13,0.4,24.0,bare,L-Dispatch-station 1 J5
+K0455,L-Dispatch-station,1 J7,actuator,S,1,5,5,,1.02,0.8,24.0,bare,L-Dispatch-station 1 J7
+K0456,L-Dispatch-station,1 J12,sensor,S,3,1 2 3,6,,1.16,0.02,24.0,bare,L-Dispatch-station 1 J12
+K0457,L-Issue-rack,1 J3,output,S,5,1 2 3 5 4,3,2+2+1,1.23,0.5,24.0,bare,L-Issue-rack 1 J3
+K0458,L-Issue-rack,1 J4,output,P,1,1,3,,1.04,1.2,24.0,bare,L-Issue-rack 1 J4
+K0459,L-Issue-rack,1 J10,sensor,S,6,2 3 4 7 8 9,5,,1.23,0.05,24.0,bare,L-Issue-rack 1 J10
+K0460,L-Issue-rack,1 J11,sensor,S,6,2 3 4 7 8 9,5,,1.23,0.05,24.0,bare,L-Issue-rack 1 J11
+K0461,L-Issue-rack,1 J12,sensor,P,10,1 2 3 6 4 5 9 7 8 12,6,4+3+3,1.18,1.2,24.0,bare,L-Issue-rack 1 J12
+K0462,L-Lot-gate,1 J3,output,S,1,1,3,,1.12,0.1,24.0,bare,L-Lot-gate 1 J3
+K0463,L-Lot-gate,1 J4,output,S,2,3 6,3,1+1,1.12,0.8,24.0,bare,L-Lot-gate 1 J4
+K0464,L-Lot-gate,1 J5,output,S,2,1 5,4,,1.12,0.4,24.0,bare,L-Lot-gate 1 J5
+K0465,L-Lot-gate,1 J7,actuator,S,1,5,5,,1.06,0.8,24.0,bare,L-Lot-gate 1 J7
+K0466,L-Recovery-bench,1 J5,output,P,2,1 2,4,,1.51,0.5,24.0,bare,L-Recovery-bench 1 J5
+K0467,L-Recovery-bench,1 J7,actuator,S,5,1 2 3 6 7,5,,1.34,0.05,24.0,bare,L-Recovery-bench 1 J7
+K0468,L-Recovery-bench,1 J8,actuator,S,4,1 2 3 8,5,,1.34,0.05,24.0,bare,L-Recovery-bench 1 J8
+K0469,L-Recovery-bench,1 J9,actuator,S,6,1 2 3 6 7 8,5,,1.37,0.05,24.0,bare,L-Recovery-bench 1 J9
+K0470,L-Recovery-bench,1 J10,sensor,S,6,2 3 4 7 8 9,5,,1.15,0.05,24.0,bare,L-Recovery-bench 1 J10
+K0471,L-Recovery-bench,1 J11,sensor,S,6,2 3 4 7 8 9,5,3+3,1.37,0.05,24.0,bare,L-Recovery-bench 1 J11
+K0472,L-Recovery-bench,1 J12,sensor,P,3,1 2 3,6,,1.51,0.5,24.0,bare,L-Recovery-bench 1 J12
+K0473,N01,1 J5,output,P,1,1,4,,4.34,1.3,24.0,bare,N01 1 J5
+K0474,N01,1 J12,sensor,P,6,1 2 3 4 5 6,6,3+3,4.34,1.3,24.0,bare,N01 1 J12
+K0475,N02-A,1 J5,output,P,8,1 5 2 3 6 4 7 8,4,2+1+2+2+1,1.91,0.8,24.0,bare,N02-A 1 J5
+K0476,N02-A,1 J6,output,P,8,1 2 6 3 7 4 8 5,4,1+2+2+2+1,1.83,0.8,24.0,bare,N02-A 1 J6
+K0477,N02-A,1 J12,sensor,S,5,1 3 6 9 12,6,,2.04,0.02,24.0,bare,N02-A 1 J12
+K0478,N02-A,1 J13,sensor,S,5,1 3 6 9 12,6,,1.91,0.02,24.0,bare,N02-A 1 J13
+K0479,N02-A,1 J14,sensor,S,5,1 3 6 9 12,6,,1.78,0.02,24.0,bare,N02-A 1 J14
+K0480,N02-A,1 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,2.11,0.02,24.0,bare,N02-A 1 J15
+K0481,N02-A,1 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,2.22,0.02,24.0,bare,N02-A 1 J16
+K0482,N02-A,1 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.99,0.02,24.0,bare,N02-A 1 J17
+K0483,N02-A,1 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,2.1,0.02,24.0,bare,N02-A 1 J18
+K0484,N02-A,1 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.86,0.02,24.0,bare,N02-A 1 J19
+K0485,N02-A,2 J12,sensor,S,5,1 3 6 9 12,6,,1.66,0.02,24.0,bare,N02-A 2 J12
+K0486,N02-A,2 J13,sensor,S,5,1 3 6 9 12,6,,1.67,0.02,24.0,bare,N02-A 2 J13
+K0487,N02-A,2 J14,sensor,S,5,1 3 6 9 12,6,,1.93,0.02,24.0,bare,N02-A 2 J14
+K0488,N02-A,2 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.97,0.02,24.0,bare,N02-A 2 J15
+K0489,N02-A,2 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.9,0.02,24.0,bare,N02-A 2 J16
+K0490,N02-A,2 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.85,0.02,24.0,bare,N02-A 2 J17
+K0491,N02-A,2 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.88,0.02,24.0,bare,N02-A 2 J18
+K0492,N02-A,2 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,2.13,0.02,24.0,bare,N02-A 2 J19
+K0493,N02-A,3 J12,sensor,S,5,1 3 6 9 12,6,,1.62,0.02,24.0,bare,N02-A 3 J12
+K0494,N02-A,3 J13,sensor,S,5,1 3 6 9 12,6,,1.5,0.02,24.0,bare,N02-A 3 J13
+K0495,N02-A,3 J14,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,2.19,0.02,24.0,bare,N02-A 3 J14
+K0496,N02-A,3 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.7,0.02,24.0,bare,N02-A 3 J15
+K0497,N02-A,3 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.66,0.02,24.0,bare,N02-A 3 J16
+K0498,N02-A,3 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.58,0.02,24.0,bare,N02-A 3 J17
+K0499,N02-B,1 J5,output,P,8,1 5 2 3 6 4 7 8,4,2+1+2+2+1,1.76,0.8,24.0,bare,N02-B 1 J5
+K0500,N02-B,1 J6,output,P,8,1 2 6 3 7 4 8 5,4,1+2+2+2+1,1.87,0.8,24.0,bare,N02-B 1 J6
+K0501,N02-B,1 J12,sensor,S,5,1 3 6 9 12,6,,1.67,0.02,24.0,bare,N02-B 1 J12
+K0502,N02-B,1 J13,sensor,S,5,1 3 6 9 12,6,,1.54,0.02,24.0,bare,N02-B 1 J13
+K0503,N02-B,1 J14,sensor,S,5,1 3 6 9 12,6,,1.38,0.02,24.0,bare,N02-B 1 J14
+K0504,N02-B,1 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.83,0.02,24.0,bare,N02-B 1 J15
+K0505,N02-B,1 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.75,0.02,24.0,bare,N02-B 1 J16
+K0506,N02-B,1 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.71,0.02,24.0,bare,N02-B 1 J17
+K0507,N02-B,1 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.61,0.02,24.0,bare,N02-B 1 J18
+K0508,N02-B,1 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.46,0.02,24.0,bare,N02-B 1 J19
+K0509,N02-B,2 J12,sensor,S,5,1 3 6 9 12,6,,1.26,0.02,24.0,bare,N02-B 2 J12
+K0510,N02-B,2 J13,sensor,S,5,1 3 6 9 12,6,,1.75,0.02,24.0,bare,N02-B 2 J13
+K0511,N02-B,2 J14,sensor,S,5,1 3 6 9 12,6,,1.75,0.02,24.0,bare,N02-B 2 J14
+K0512,N02-B,2 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.42,0.02,24.0,bare,N02-B 2 J15
+K0513,N02-B,2 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.42,0.02,24.0,bare,N02-B 2 J16
+K0514,N02-B,2 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.96,0.02,24.0,bare,N02-B 2 J17
+K0515,N02-B,2 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,2.01,0.02,24.0,bare,N02-B 2 J18
+K0516,N02-B,2 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.96,0.02,24.0,bare,N02-B 2 J19
+K0517,N02-B,3 J12,sensor,S,5,1 3 6 9 12,6,,1.34,0.02,24.0,bare,N02-B 3 J12
+K0518,N02-B,3 J13,sensor,S,5,1 3 6 9 12,6,,1.59,0.02,24.0,bare,N02-B 3 J13
+K0519,N02-B,3 J14,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.89,0.02,24.0,bare,N02-B 3 J14
+K0520,N02-B,3 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.55,0.02,24.0,bare,N02-B 3 J15
+K0521,N02-B,3 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.56,0.02,24.0,bare,N02-B 3 J16
+K0522,N02-B,3 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.85,0.02,24.0,bare,N02-B 3 J17
+K0523,N02-C,1 J5,output,P,8,1 5 2 3 6 4 7 8,4,2+1+2+2+1,1.69,0.8,24.0,bare,N02-C 1 J5
+K0524,N02-C,1 J6,output,P,8,1 2 6 3 7 4 8 5,4,1+2+2+2+1,1.82,0.8,24.0,bare,N02-C 1 J6
+K0525,N02-C,1 J12,sensor,S,5,1 3 6 9 12,6,,1.57,0.02,24.0,bare,N02-C 1 J12
+K0526,N02-C,1 J13,sensor,S,5,1 3 6 9 12,6,,1.72,0.02,24.0,bare,N02-C 1 J13
+K0527,N02-C,1 J14,sensor,S,5,1 3 6 9 12,6,,1.59,0.02,24.0,bare,N02-C 1 J14
+K0528,N02-C,1 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.8,0.02,24.0,bare,N02-C 1 J15
+K0529,N02-C,1 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.76,0.02,24.0,bare,N02-C 1 J16
+K0530,N02-C,1 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.67,0.02,24.0,bare,N02-C 1 J17
+K0531,N02-C,1 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.79,0.02,24.0,bare,N02-C 1 J18
+K0532,N02-C,1 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.66,0.02,24.0,bare,N02-C 1 J19
+K0533,N02-C,2 J12,sensor,S,5,1 3 6 9 12,6,,1.46,0.02,24.0,bare,N02-C 2 J12
+K0534,N02-C,2 J13,sensor,S,5,1 3 6 9 12,6,,1.57,0.02,24.0,bare,N02-C 2 J13
+K0535,N02-C,2 J14,sensor,S,5,1 3 6 9 12,6,,1.7,0.02,24.0,bare,N02-C 2 J14
+K0536,N02-C,2 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.5,0.02,24.0,bare,N02-C 2 J15
+K0537,N02-C,2 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.56,0.02,24.0,bare,N02-C 2 J16
+K0538,N02-C,2 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.66,0.02,24.0,bare,N02-C 2 J17
+K0539,N02-C,2 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.72,0.02,24.0,bare,N02-C 2 J18
+K0540,N02-C,2 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.78,0.02,24.0,bare,N02-C 2 J19
+K0541,N02-C,3 J12,sensor,S,5,1 3 6 9 12,6,,1.73,0.02,24.0,bare,N02-C 3 J12
+K0542,N02-C,3 J13,sensor,S,5,1 3 6 9 12,6,,1.73,0.02,24.0,bare,N02-C 3 J13
+K0543,N02-C,3 J14,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.9,0.02,24.0,bare,N02-C 3 J14
+K0544,N02-C,3 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.82,0.02,24.0,bare,N02-C 3 J15
+K0545,N02-C,3 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.58,0.02,24.0,bare,N02-C 3 J16
+K0546,N02-C,3 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.92,0.02,24.0,bare,N02-C 3 J17
+K0547,N02-D,1 J5,output,P,8,1 5 2 3 6 4 7 8,4,2+1+2+2+1,1.65,0.8,24.0,bare,N02-D 1 J5
+K0548,N02-D,1 J6,output,P,8,1 2 6 3 7 4 8 5,4,1+2+2+2+1,1.58,0.8,24.0,bare,N02-D 1 J6
+K0549,N02-D,1 J12,sensor,S,5,1 3 6 9 12,6,,1.77,0.02,24.0,bare,N02-D 1 J12
+K0550,N02-D,1 J13,sensor,S,5,1 3 6 9 12,6,,1.64,0.02,24.0,bare,N02-D 1 J13
+K0551,N02-D,1 J14,sensor,S,5,1 3 6 9 12,6,,1.45,0.02,24.0,bare,N02-D 1 J14
+K0552,N02-D,1 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.84,0.02,24.0,bare,N02-D 1 J15
+K0553,N02-D,1 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.96,0.02,24.0,bare,N02-D 1 J16
+K0554,N02-D,1 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.72,0.02,24.0,bare,N02-D 1 J17
+K0555,N02-D,1 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.83,0.02,24.0,bare,N02-D 1 J18
+K0556,N02-D,1 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.52,0.02,24.0,bare,N02-D 1 J19
+K0557,N02-D,2 J12,sensor,S,5,1 3 6 9 12,6,,1.36,0.02,24.0,bare,N02-D 2 J12
+K0558,N02-D,2 J13,sensor,S,5,1 3 6 9 12,6,,1.66,0.02,24.0,bare,N02-D 2 J13
+K0559,N02-D,2 J14,sensor,S,5,1 3 6 9 12,6,,1.79,0.02,24.0,bare,N02-D 2 J14
+K0560,N02-D,2 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.28,0.02,24.0,bare,N02-D 2 J15
+K0561,N02-D,2 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.55,0.02,24.0,bare,N02-D 2 J16
+K0562,N02-D,2 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.75,0.02,24.0,bare,N02-D 2 J17
+K0563,N02-D,2 J18,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.81,0.02,24.0,bare,N02-D 2 J18
+K0564,N02-D,2 J19,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.87,0.02,24.0,bare,N02-D 2 J19
+K0565,N02-D,3 J12,sensor,S,5,1 3 6 9 12,6,,1.41,0.02,24.0,bare,N02-D 3 J12
+K0566,N02-D,3 J13,sensor,S,5,1 3 6 9 12,6,,1.53,0.02,24.0,bare,N02-D 3 J13
+K0567,N02-D,3 J14,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.93,0.02,24.0,bare,N02-D 3 J14
+K0568,N02-D,3 J15,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.61,0.02,24.0,bare,N02-D 3 J15
+K0569,N02-D,3 J16,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.67,0.02,24.0,bare,N02-D 3 J16
+K0570,N02-D,3 J17,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.79,0.02,24.0,bare,N02-D 3 J17
+K0571,N03,1 J3,output,P,2,1 4,3,1+1,1.09,1.2,24.0,bare,N03 1 J3
+K0572,N03,1 J4,output,P,1,1,3,,1.09,1.2,24.0,bare,N03 1 J4
+K0573,N03,1 J12,sensor,P,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.53,1.2,24.0,bare,N03 1 J12
+K0574,N04,1 J5,output,P,2,1 2,4,,1.21,0.5,24.0,bare,N04 1 J5
+K0575,N04,1 J12,sensor,P,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.44,0.5,24.0,bare,N04 1 J12
+K0576,N05,1 J3,output,S,1,1,3,,1.53,0.1,24.0,bare,N05 1 J3
+K0577,N05,1 J4,output,S,2,3 6,3,1+1,1.71,0.8,24.0,bare,N05 1 J4
+K0578,N05,1 J5,output,S,2,1 5,4,,1.68,0.4,24.0,bare,N05 1 J5
+K0579,N05,1 J7,actuator,S,1,5,5,,1.71,0.8,24.0,bare,N05 1 J7
+K0580,N05,1 J12,sensor,S,3,1 2 3,6,,1.56,0.02,24.0,bare,N05 1 J12
+K0581,N06,1 J12,sensor,S,2,1 3,6,,1.04,0.02,24.0,bare,N06 1 J12
+K0582,N07,1 J3,output,S,2,1 2,3,1+1,1.3,0.25,24.0,bare,N07 1 J3
+K0583,N07,1 J12,sensor,S,6,1 2 3 4 5 6,6,3+3,1.3,0.25,24.0,bare,N07 1 J12
+K0584,N08,1 J3,output,P,2,1 4,3,1+1,1.06,1.2,24.0,bare,N08 1 J3
+K0585,N08,1 J5,output,P,4,1 2 3 4,4,,1.37,1.0,24.0,bare,N08 1 J5
+K0586,N08,1 J6,output,P,2,1 2,4,,1.57,0.5,24.0,bare,N08 1 J6
+K0587,N08,1 J12,sensor,P,9,1 2 3 4 5 6 7 9 12,6,3+3+3,1.57,0.5,24.0,bare,N08 1 J12
+K0588,N08,1 J13,sensor,P,3,1 2 3,6,,1.06,1.2,24.0,bare,N08 1 J13
+K0589,N09,1 J3,output,P,2,1 5,3,,1.08,15.625,48.0,bare,N09 1 J3
+K0590,N09,1 J5,output,P,1,1,4,,1.35,0.8,24.0,bare,N09 1 J5
+K0591,N09,1 J12,sensor,P,9,1 2 3 4 5 6 7 8 9,6,3+3+3,1.39,15.625,48.0,bare,N09 1 J12
+K0592,N10,1 J5,output,P,4,1 2 3 4,4,2+2,1.44,0.5,24.0,bare,N10 1 J5
+K0593,N10,1 J12,sensor,P,9,1 2 3 4 5 6 7 8 9,6,3+3+3,1.44,0.5,24.0,bare,N10 1 J12
+K0594,N11,1 J3,output,P,2,1 4,3,1+1,1.02,1.2,24.0,bare,N11 1 J3
+K0595,N11,1 J12,sensor,P,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.18,1.2,24.0,bare,N11 1 J12
+K0596,N12,1 J12,sensor,S,6,1 2 3 4 5 6,6,3+3,1.32,0.02,24.0,bare,N12 1 J12
+K0597,N13,1 J3,output,P,2,1 4,3,1+1,1.21,1.2,24.0,bare,N13 1 J3
+K0598,N13,1 J12,sensor,P,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.3,1.2,24.0,bare,N13 1 J12
+K0599,N14,1 J3,output,P,2,1 4,3,1+1,1.11,1.2,24.0,bare,N14 1 J3
+K0600,N14,1 J4,output,P,1,1,3,,1.11,1.2,24.0,bare,N14 1 J4
+K0601,N14,1 J12,sensor,P,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.8,1.2,24.0,bare,N14 1 J12
+K0602,N14,1 J13,sensor,S,3,1 2 3,6,,1.78,0.02,24.0,bare,N14 1 J13
+K0603,N15,1 J3,output,S,2,1 2,3,1+1,1.33,0.25,24.0,bare,N15 1 J3
+K0604,N15,1 J9,actuator,S,3,2 3 7,5,,1.32,0.05,24.0,bare,N15 1 J9
+K0605,N15,1 J10,sensor,S,1,4,5,,1.32,0.05,24.0,bare,N15 1 J10
+K0606,N15,1 J11,sensor,S,5,2 3 4 8 9,5,,1.32,0.05,24.0,bare,N15 1 J11
+K0607,N15,1 J12,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.33,0.25,24.0,bare,N15 1 J12
+K0608,N16,1 J3,output,P,2,1 4,3,1+1,1.17,1.2,24.0,bare,N16 1 J3
+K0609,N16,1 J5,output,S,2,1 5,4,,1.18,0.4,24.0,bare,N16 1 J5
+K0610,N16,1 J12,sensor,P,6,1 2 3 4 5 6,6,3+3,1.17,1.2,24.0,bare,N16 1 J12
+K0611,N17,1 J3,output,P,3,1 2 4,3,1+1+1,1.03,1.2,24.0,bare,N17 1 J3
+K0612,N17,1 J4,output,P,2,1 3,3,1+1,1.03,1.2,24.0,bare,N17 1 J4
+K0613,N17,1 J5,output,P,4,1 2 3 4,4,,1.58,1.0,24.0,bare,N17 1 J5
+K0614,N17,1 J6,output,P,4,1 2 3 4,4,,1.79,1.0,24.0,bare,N17 1 J6
+K0615,N17,1 J12,sensor,S,8,1 2 3 4 6 9 7 12,6,3+3+2,1.79,0.25,24.0,bare,N17 1 J12
+K0616,N17,1 J13,sensor,P,10,1 2 6 3 4 5 9 7 8 12,6,3+1+3+3,1.79,1.2,24.0,bare,N17 1 J13
+K0617,N17,1 J14,sensor,S,3,1 2 3,6,,1.22,0.02,24.0,bare,N17 1 J14
+K0618,N18,1 J12,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,3.77,0.02,24.0,bare,N18 1 J12
+K0619,N18,1 J13,sensor,S,5,1 2 3 4 6,6,3+2,2.06,0.02,24.0,bare,N18 1 J13
+K0620,N19,1 J3,output,S,2,1 2,3,,1.47,0.5,24.0,bare,N19 1 J3
+K0621,N19,1 J12,sensor,S,4,1 2 3 6,6,,1.47,0.5,24.0,bare,N19 1 J12
+K0622,N20,1 J5,output,S,4,1 5 2 6,4,2+2,1.62,0.4,24.0,bare,N20 1 J5
+K0623,N20,1 J12,sensor,S,2,1 3,6,,1.02,0.02,24.0,bare,N20 1 J12
+K0624,S-Dry-exchange,1 J3,output,S,2,1 3,3,,1.08,0.1,24.0,bare,S-Dry-exchange 1 J3
+K0625,S-Dry-exchange,1 J12,sensor,S,12,1 2 3 4 5 6 7 8 9 10 11 12,6,3+3+3+3,1.25,0.02,24.0,bare,S-Dry-exchange 1 J12
+K0626,S-Reference-witness,1 J4,output,S,1,3,3,,1.25,0.05,24.0,bare,S-Reference-witness 1 J4
+K0627,S-Reference-witness,1 J7,actuator,S,1,2,5,,1.25,0.05,24.0,bare,S-Reference-witness 1 J7
+K0628,S-Service-cassette,1 J3,output,S,2,1 3,3,,1.36,0.1,24.0,bare,S-Service-cassette 1 J3
+K0629,S-Service-cassette,1 J5,output,P,2,1 2,4,,1.29,0.5,24.0,bare,S-Service-cassette 1 J5
+K0630,S-Service-cassette,1 J10,sensor,S,6,2 3 4 7 8 9,5,,1.05,0.05,24.0,bare,S-Service-cassette 1 J10
+K0631,S-Service-cassette,1 J11,sensor,S,6,2 3 4 7 8 9,5,,1.18,0.05,24.0,bare,S-Service-cassette 1 J11
+K0632,S-Service-cassette,1 J12,sensor,P,6,1 2 3 4 5 6,6,3+3,1.29,0.5,24.0,bare,S-Service-cassette 1 J12
+K0633,S-Utility-witness,1 J4,output,S,1,6,3,,1.08,0.8,24.0,bare,S-Utility-witness 1 J4
+K0634,S-Utility-witness,1 J7,actuator,S,2,2 5,5,1+1,1.09,0.8,24.0,bare,S-Utility-witness 1 J7
+K0635,S-Utility-witness,1 J10,sensor,S,6,2 3 4 7 8 9,5,,1.15,0.05,24.0,bare,S-Utility-witness 1 J10
+K0636,S-Utility-witness,1 J12,sensor,S,1,1,6,,1.09,0.8,24.0,bare,S-Utility-witness 1 J12
+K0637,A-Datum-press,J1,feed,P,4,1 3 2 4,2,2+2,6.7,0.78,24,bare,rail A-Datum-press FEED
+K0638,A-Lead-comb,J1,feed,P,4,1 3 2 4,2,2+2,5.4,1.06,24,bare,rail A-Lead-comb FEED
+K0639,A-Regrip-cradle,J1,feed,P,4,1 3 2 4,2,2+2,5.1,0.56,24,bare,rail A-Regrip-cradle FEED
+K0640,A-Service-holder,J1,feed,P,4,1 3 2 4,2,2+2,3.6,0.3,24,bare,rail A-Service-holder FEED
+K0641,C-Board-production,J1,feed,P,4,1 3 2 4,2,2+2,8.1,0.4,24,bare,rail C-Board-production FEED
+K0642,C-Dry-pattern-bench,J1,feed,P,4,1 3 2 4,2,2+2,5.3,0.42,24,bare,rail C-Dry-pattern-bench FEED
+K0643,C-Forge-verification,J1,feed,P,4,1 3 2 4,2,2+2,5.8,1.59,24,bare,rail C-Forge-verification FEED
+K0644,C-Offline-controls,J1,feed,P,4,1 3 2 4,2,2+2,4.9,2.24,24,bare,rail C-Offline-controls FEED
+K0645,C-Passive-scanner,J1,feed,P,4,1 3 2 4,2,2+2,7.4,0.56,24,bare,rail C-Passive-scanner FEED
+K0646,C-Receiver-adapter,J1,feed,P,4,1 3 2 4,2,2+2,3.5,0.27,24,bare,rail C-Receiver-adapter FEED
+K0647,E-Conversion,J1,feed,P,4,1 3 2 4,2,2+2,4.9,0.8,24,bare,rail E-Conversion FEED
+K0648,E-Distribution,J1,feed,P,4,1 3 2 4,2,2+2,4.0,1.01,24,bare,rail E-Distribution FEED
+K0649,E-Drive,J1,feed,P,4,1 3 2 4,2,2+2,5.8,0.12,24,bare,rail E-Drive FEED
+K0650,E-Harness,J1,feed,P,4,1 3 2 4,2,2+2,7.2,2.31,24,bare,rail E-Harness FEED
+K0651,E-Linear,J1,feed,P,4,1 3 2 4,2,2+2,4.3,0.16,24,bare,rail E-Linear FEED
+K0652,E-Metrology,J1,feed,P,4,1 3 2 4,2,2+2,5.8,0.21,24,bare,rail E-Metrology FEED
+K0653,E-Rotary,J1,feed,P,4,1 3 2 4,2,2+2,4.7,0.16,24,bare,rail E-Rotary FEED
+K0654,E-Storage,J1,feed,P,4,1 3 2 4,2,2+2,7.5,1.14,24,bare,rail E-Storage FEED
+K0655,E-Winder,J1,feed,P,4,1 3 2 4,2,2+2,5.8,0.28,24,bare,rail E-Winder FEED
+K0656,H-Assembly-jig,J1,feed,P,4,1 3 2 4,2,2+2,5.6,1.42,24,bare,rail H-Assembly-jig FEED
+K0657,H-Finger-jig,J1,feed,P,4,1 3 2 4,2,2+2,5.0,0.42,24,bare,rail H-Finger-jig FEED
+K0658,H-Finishing,J1,feed,P,4,1 3 2 4,2,2+2,6.9,1.77,24,bare,rail H-Finishing FEED
+K0659,H-Form-press,J1,feed,P,4,1 3 2 4,2,2+2,4.2,3.19,24,bare,rail H-Form-press FEED
+K0660,H-Mill-drill,J1,feed,P,4,1 3 2 4,2,2+2,6.4,0.08,24,bare,rail H-Mill-drill FEED
+K0661,H-Stock-saw,J1,feed,P,4,1 3 2 4,2,2+2,7.1,0.64,24,bare,rail H-Stock-saw FEED
+K0662,H-Turning,J1,feed,P,4,1 3 2 4,2,2+2,5.9,0.17,24,bare,rail H-Turning FEED
+K0663,L-Dispatch-station,J1,feed,P,4,1 3 2 4,2,2+2,3.7,1.08,24,bare,rail L-Dispatch-station FEED
+K0664,L-Issue-rack,J1,feed,P,4,1 3 2 4,2,2+2,5.7,2.42,24,bare,rail L-Issue-rack FEED
+K0665,L-Lot-gate,J1,feed,P,4,1 3 2 4,2,2+2,6.5,1.34,24,bare,rail L-Lot-gate FEED
+K0666,L-Recovery-bench,J1,feed,P,4,1 3 2 4,2,2+2,6.9,0.5,24,bare,rail L-Recovery-bench FEED
+K0667,N01,J1,feed,P,4,1 3 2 4,2,2+2,6.1,1.3,24,bare,rail N01 FEED
+K0668,N03,J1,feed,P,4,1 3 2 4,2,2+2,4.8,3.04,24,bare,rail N03 FEED
+K0669,N04,J1,feed,P,4,1 3 2 4,2,2+2,8.5,0.78,24,bare,rail N04 FEED
+K0670,N05,J1,feed,P,4,1 3 2 4,2,2+2,6.1,1.18,24,bare,rail N05 FEED
+K0671,N06,J1,feed,P,4,1 3 2 4,2,2+2,7.3,0.32,24,bare,rail N06 FEED
+K0672,N07,J1,feed,P,4,1 3 2 4,2,2+2,6.4,0.72,24,bare,rail N07 FEED
+K0673,N08,J1,feed,P,4,1 3 2 4,2,2+2,9.7,1.87,24,bare,rail N08 FEED
+K0674,N09,J1,feed,P,4,1 3 2 4,2,2+2,7.5,0.8,24,bare,rail N09 FEED
+K0675,N10,J1,feed,P,4,1 3 2 4,2,2+2,2.9,1.42,24,bare,rail N10 FEED
+K0676,N11,J1,feed,P,4,1 3 2 4,2,2+2,6.6,1.81,24,bare,rail N11 FEED
+K0677,N12,J1,feed,P,4,1 3 2 4,2,2+2,5.4,0.1,24,bare,rail N12 FEED
+K0678,N13,J1,feed,P,4,1 3 2 4,2,2+2,7.3,1.91,24,bare,rail N13 FEED
+K0679,N14,J1,feed,P,4,1 3 2 4,2,2+2,4.7,3.06,24,bare,rail N14 FEED
+K0680,N15,J1,feed,P,4,1 3 2 4,2,2+2,4.5,0.91,24,bare,rail N15 FEED
+K0681,N16,J1,feed,P,4,1 3 2 4,2,2+2,9.8,1.87,24,bare,rail N16 FEED
+K0682,N17,J1,feed,P,4,1 3 2 4,2,2+2,3.3,3.33,24,bare,rail N17 FEED
+K0683,N18,J1,feed,P,4,1 3 2 4,2,2+2,8.9,0.16,24,bare,rail N18 FEED
+K0684,N19,J1,feed,P,4,1 3 2 4,2,2+2,8.6,0.56,24,bare,rail N19 FEED
+K0685,N20,J1,feed,P,4,1 3 2 4,2,2+2,7.7,1.08,24,bare,rail N20 FEED
+K0686,S-Dry-exchange,J1,feed,P,4,1 3 2 4,2,2+2,6.7,0.24,24,bare,rail S-Dry-exchange FEED
+K0687,S-Reference-witness,J1,feed,P,4,1 3 2 4,2,2+2,3.8,0.56,24,bare,rail S-Reference-witness FEED
+K0688,S-Service-cassette,J1,feed,P,4,1 3 2 4,2,2+2,6.5,0.5,24,bare,rail S-Service-cassette FEED
+K0689,S-Utility-witness,J1,feed,P,4,1 3 2 4,2,2+2,5.2,2.11,24,bare,rail S-Utility-witness FEED

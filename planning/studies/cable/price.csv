@@ -1,0 +1,187 @@
+group,name,quantity,each_USD,USD,basis
+bought,"screw and barrel 16 mm, 24 diameters, nitrided",1,180.0000,180.00,guess
+bought,A6-EC400H2A1-M17,1,112.9444,112.94,exact
+bought,"planetary gear 60 mm, 50:1",1,120.0000,120.00,guess
+bought,"clamp coupling 16 to 16 mm, 60 Nm",1,18.1523,18.15,guess
+bought,"bearings: 51203, two 6203",1,9.0000,9.00,guess
+bought,"band heater 34 x 50 mm, 230 V 150 W",3,7.0000,21.00,guess
+bought,"heating rod 10 x 80 mm, 230 V 200 W",2,4.0000,8.00,guess
+bought,"solid state relay 25 A, 24 V in",4,7.0000,28.00,guess
+bought,"limiter 230 C with a feeler, opens for good, EN 60730",2,22.0000,44.00,guess
+bought,"contactor 25 A, coil 24 V, with mirror contact",2,18.0000,36.00,guess
+bought,NTC 100 kohm to 300 C with a screw M4,6,2.0000,12.00,guess
+bought,RCD 40 A 2P type A 30 mA,1,19.3841,19.38,exact
+bought,MCB C16 1P+N,2,16.2075,32.41,guess
+bought,Emergency stop button,1,68.3630,68.36,exact
+bought,17HS19-2004-ME1K,6,18.7500,112.50,exact
+bought,23HS30-5004-ME1K,3,24.1400,72.42,exact
+bought,EG17-G10,2,29.2600,58.52,exact
+bought,EG23-G10-D8,2,45.0000,90.00,guess
+bought,"geared motor N20, 100:1, 12 V",2,7.7796,15.56,guess
+bought,D4 step drive,3,38.9700,116.91,board
+bought,R1 rail board,2,19.0600,38.12,board
+bought,power supply 48 V 7 A,1,35.0000,35.00,guess
+bought,power supply 24 V 6 A,1,18.0000,18.00,guess
+bought,"steel box 300 x 250 x 120 with rail, terminals and glands",1,40.0000,40.00,guess
+bought,guard switch with forced contacts,3,20.0000,60.00,guess
+bought,"relay with forced contacts, coil 24 V, 48 V DC 3 A",2,15.0000,30.00,guess
+bought,IMX335-USB,2,48.9700,97.94,exact
+bought,LED-BAR-28,4,5.8347,23.34,exact
+bought,"high voltage supply 3 kV, limited to 0.5 mA",1,25.0000,25.00,guess
+bought,"bead chain 2.4 mm, brass, 1 m, and brass strip",1,5.0000,5.00,guess
+bought,"rail MGN12, 500 mm",2,22.5000,45.00,similar
+bought,"rail MGN12, 80 mm",2,7.8000,15.60,similar
+bought,carriage MGN12H,6,11.9500,71.70,exact
+bought,"belt S3M open, 10 mm wide, 1.1 m",1,4.5381,4.54,guess
+bought,"pulley S3M 20T, belt 10 mm, bore 5",2,5.8347,11.67,similar
+bought,"screw Tr8x2, 80 mm, with a POM nut without play",1,8.0000,8.00,guess
+bought,pulleys GT2 with 20 and 60 teeth and belt 280 mm,1,7.0000,7.00,guess
+bought,"crimp die and punch for the terminal, one set",1,103.7277,103.73,guess
+bought,"bearings: four 6204, four 6806, two 6701, two 6001, one 6004, two 688, one needle sleeve",1,38.0000,38.00,guess
+bought,"rubber roller 60 x 92, bore 12",2,9.0000,18.00,guess
+bought,"rubber roller 30 x 56, bore 8",2,6.0000,12.00,guess
+bought,"springs: two of 100 N, two of 40 N, four of 60 N, twelve strips for the brakes of the spools",1,14.0000,14.00,guess
+bought,felt and foam,1,5.0000,5.00,guess
+bought,"radiator 120 mm with fan 24 V, small pump, 2 m of hose",1,32.0000,32.00,guess
+bought,"cable duct 100 x 60 mm, 0.5 m",1,5.0000,5.00,guess
+bought,"fan 40 mm, 24 V",1,4.0000,4.00,guess
+bought,"fan 100 mm with 3 m of hose, 230 V",1,28.0000,28.00,guess
+bought,plastic box 350 x 220 x 200,1,6.0000,6.00,guess
+bought,"flat spool 170 x 50 mm, bore 20",12,1.5000,18.00,guess
+bought,rubber foot with stud M6,12,0.6000,7.20,guess
+bought,"hinges, two",1,4.0000,4.00,guess
+bought,"socket 3.0 mm for boards, 4 to 12 pins, two each",10,0.4500,4.50,guess
+bought,P75-B1,12,0.1488,1.79,similar
+bought,SS-01GL micro switch,3,1.6207,4.86,guess
+bought,"cables, plugs and terminals of the machine itself",1,60.0000,60.00,guess
+bought,"mirror 20 x 28 mm, blades 9 mm, silicone, dowel pins",1,8.0000,8.00,guess
+material,bar_a_front,1,12.6591,12.66,similar
+material,bar_a_back,1,12.6591,12.66,similar
+material,bar_b_front,1,10.5131,10.51,similar
+material,bar_b_back,1,10.5131,10.51,similar
+material,bar_c_front,1,7.9144,7.91,similar
+material,bar_c_back,1,7.9144,7.91,similar
+material,splice_ab_front,1,0.7547,0.75,similar
+material,splice_ab_back,1,0.7547,0.75,similar
+material,splice_bc_front,1,0.7547,0.75,similar
+material,splice_bc_back,1,0.7547,0.75,similar
+material,creel_front_0,1,1.9228,1.92,similar
+material,creel_front_1,1,1.9228,1.92,similar
+material,creel_back_0,1,1.9228,1.92,similar
+material,creel_back_1,1,1.9228,1.92,similar
+material,spool_shaft_0,1,3.0049,3.00,similar
+material,spool_shaft_1,1,3.0049,3.00,similar
+material,portal_a,1,14.3128,14.31,similar
+material,portal_b,1,14.3128,14.31,similar
+material,spine,1,6.3722,6.37,similar
+material,motor_plate,1,1.2731,1.27,similar
+material,thrust_block,1,8.8528,8.85,similar
+material,feed_block,1,8.9952,9.00,similar
+material,hopper,1,4.0170,4.02,similar
+material,adapter,1,0.9044,0.90,similar
+material,die_block,1,17.6240,17.62,similar
+material,tip,2,1.1929,2.39,similar
+material,lip,2,1.0243,2.05,similar
+material,die_stand,1,13.1053,13.11,similar
+material,die_pad,1,10.5754,10.58,similar
+material,hot_cover,1,3.6597,3.66,similar
+material,cover_clip_0,1,0.6103,0.61,similar
+material,cover_clip_1,1,0.6103,0.61,similar
+material,dip_rod_0,1,0.3281,0.33,similar
+material,dip_rod_1,1,0.3281,0.33,similar
+material,saddle_a,1,14.7722,14.77,similar
+material,saddle_b,1,14.7722,14.77,similar
+material,water_deck,1,9.6797,9.68,similar
+material,wiper_plate,1,14.4506,14.45,similar
+material,wiper,1,1.4235,1.42,similar
+material,gauge_plate,1,18.5456,18.55,similar
+material,gauge_table,1,1.3519,1.35,similar
+material,mirror,1,0.1560,0.16,similar
+material,camera_arm,1,1.0237,1.02,similar
+material,spark_plate,1,12.0947,12.09,similar
+material,spark_box,1,5.0310,5.03,similar
+material,spark_lid,1,0.7800,0.78,similar
+material,end_deck,1,33.5869,33.59,similar
+material,haul_front,1,5.1122,5.11,similar
+material,haul_back,1,5.1122,5.11,similar
+material,haul_shaft,1,0.5770,0.58,similar
+material,haul_axle,1,0.3501,0.35,similar
+material,haul_cap,1,1.3913,1.39,similar
+material,nip_guard_in,1,1.1184,1.12,similar
+material,nip_guard_out,1,1.1184,1.12,similar
+material,haul_drive_plate,1,2.3100,2.31,similar
+material,slit_post,1,3.4584,3.46,similar
+material,slit_table,1,0.6103,0.61,similar
+material,blade_bar,1,0.3937,0.39,similar
+material,reel_post,1,4.5741,4.57,similar
+material,reel_shaft,1,1.0859,1.09,similar
+material,core_8,2,3.5685,7.14,similar
+material,flange_8_0,4,3.6198,14.48,similar
+material,flange_8_1,4,3.6198,14.48,similar
+material,core_4,2,1.7745,3.55,similar
+material,flange_4_0,4,3.6198,14.48,similar
+material,flange_4_1,4,3.6198,14.48,similar
+material,reel_drive_plate,1,2.4806,2.48,similar
+material,deck,1,24.9572,24.96,similar
+material,side_left,1,12.2194,12.22,similar
+material,skid_left,1,6.6478,6.65,similar
+material,side_right,1,12.2259,12.23,similar
+material,skid_right,1,6.6478,6.65,similar
+material,brace,1,23.1525,23.15,similar
+material,ribbon_shaft,1,1.2674,1.27,similar
+material,contact_shaft,1,0.3079,0.31,similar
+material,contact_horn,1,1.2480,1.25,similar
+material,feed_left,1,1.2928,1.29,similar
+material,feed_right,1,1.3388,1.34,similar
+material,feed_axle,1,0.1005,0.10,similar
+material,feed_cap,1,0.3347,0.33,similar
+material,turn_rod,1,0.4725,0.47,similar
+material,cut_left,1,4.0163,4.02,similar
+material,cut_right,1,4.0163,4.02,similar
+material,cut_bed,1,6.1329,6.13,similar
+material,cut_crank,1,1.8023,1.80,similar
+material,cut_ram,1,8.5770,8.58,similar
+material,cut_motor_plate,1,2.3428,2.34,similar
+material,crimp_left,1,3.8916,3.89,similar
+material,crimp_right,1,3.8981,3.90,similar
+material,crimp_bed,1,6.9336,6.93,similar
+material,crimp_crank,1,2.0713,2.07,similar
+material,crimp_ram,1,10.0162,10.02,similar
+material,crimp_motor_plate,1,2.3428,2.34,similar
+material,cut_die,1,1.0665,1.07,similar
+material,cut_punch,1,1.1669,1.17,similar
+material,strip_low,2,0.4506,0.90,similar
+material,strip_high,2,0.7034,1.41,similar
+material,chip_tray,1,0.1950,0.20,similar
+material,anvil,1,0.3533,0.35,similar
+material,punch,1,0.2723,0.27,similar
+material,strip_guide,1,0.1575,0.16,similar
+material,pin_wheel,1,0.1050,0.10,similar
+material,pin_plate,1,0.4331,0.43,similar
+material,x_plate,1,2.2050,2.21,similar
+material,belt_clip,1,0.0525,0.05,similar
+material,y_plate,1,1.9819,1.98,similar
+material,y_motor_plate,1,0.3019,0.30,similar
+material,y_bearing,1,0.0853,0.09,similar
+material,b_low,1,0.9844,0.98,similar
+material,b_high,1,0.1969,0.20,similar
+material,pivot,1,0.1167,0.12,similar
+material,arm,1,0.5250,0.53,similar
+material,a_low,1,0.3675,0.37,similar
+material,a_high,1,0.1969,0.20,similar
+material,look_arm,1,0.3806,0.38,similar
+material,sill_left,1,1.2272,1.23,similar
+material,post_left_0,1,0.9253,0.93,similar
+material,post_left_1,1,0.9319,0.93,similar
+material,sill_right,1,1.2272,1.23,similar
+material,post_right_0,1,0.9253,0.93,similar
+material,post_right_1,1,0.9319,0.93,similar
+material,guard_left,1,3.1869,3.19,similar
+material,guard_right,1,3.1869,3.19,similar
+material,guard_top,1,8.0573,8.06,similar
+material,guard_back,1,5.1952,5.20,similar
+material,door,1,7.8409,7.84,similar
+material,tester,1,2.8860,2.89,similar
+material,screws,392,0.0778,30.50,similar
+total,bought,,,2085.15,
+total,material,,,643.90,

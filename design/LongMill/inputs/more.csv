@@ -1,0 +1,24 @@
+item,pieces,usd,how,source
+aluminium,0,5.2,kg,"cut to size, as in design/Motors/inputs/material.csv"
+steel,0,2.6,kg,"plate, tube and bar, the same"
+mineral,0,0.9,kg,"epoxy resin 8 % by weight at US$7 a kg, sand and gravel. Guess"
+tool holder ISO 20 ER16,26,28,own,as in design/Mill/inputs/more.csv: 15 in the disc and 11 with other cutters
+first set of cutters,1.5,0,cutters,"all of Mill/inputs/cutters.csv and inputs/cutters.csv, half of them twice"
+tools of the angle heads,1.5,0,heads,"all of inputs/heads.csv, half of them twice"
+bevel gears of the angle heads,16,9,own,"module 1, 20 teeth, hardened. Guess"
+bearings of the angle heads,32,4.5,own,"two 71803 and two 61803 in each. Guess"
+collet nuts of the angle heads,16,5,own,"ER16, small outside. Guess"
+collets of the angle heads,16,4,own,guess
+bodies and cones of the angle heads,8,9,own,"aluminium, 42CrMo4 bar, pull stud, pin and seals. Turned and milled here. Guess"
+strips and stops,1,140,own,"30 kg of aluminium bar with threads, 25 mm and 50 mm high, to carry blanks and bars. Guess"
+wedge clamps,80,2.5,own,as in design/Mill/inputs/more.csv
+pallets of the mill cell,3,62,own,"more of them, so that small blanks are clamped beside the machine"
+drive of the spindle,1,229,own,"ODrive Pro, as in design/Mill/inputs/more.csv"
+supply 48 V 1500 W of the spindle,1,400,own,as in design/Mill/inputs/more.csv
+supply 48 V 500 W of the suction,1,130,own,as in design/Mill/inputs/more.csv
+control and safety,1,560,own,"bus terminals, two door locks and one for the hatch, stop relay with two channels, scanner of the mat, supplies. Guess after design/Mill/inputs/more.csv"
+cables,1,240,own,guess
+chip bins,2,45,own,"one for steel, one for aluminium. Guess"
+class D fire extinguisher,1,110,own,"for burning aluminium chips, 6 kg. Guess"
+screws and pins,1,110,own,guess
+roller stands,2,45,own,"behind the hatch, to push long blanks in. Guess"

@@ -1,0 +1,22 @@
+counted,taken_by,what,jobs,hours_there
+timed programs only,mill cell,drilled parts,296,10.4
+timed programs only,mill cell,jobs of the study,1196,71.4
+timed programs only,mill cell,outlined parts,1162,277.9
+timed programs only,long mill,drilled parts,166,38.8
+timed programs only,long mill,jobs of the study,901,157.0
+timed programs only,long mill,outlined parts,197,329.3
+timed programs only,neither,drilled parts,109,5.0
+timed programs only,neither,jobs of the study,840,162.3
+timed programs only,neither,outlined parts,450,149.0
+timed programs only,neither,welded bases,84,62.0
+and jobs without a program,mill cell,drilled parts,296,27.4
+and jobs without a program,mill cell,jobs of the study,1635,179.7
+and jobs without a program,mill cell,outlined parts,1542,372.0
+and jobs without a program,long mill,drilled parts,166,48.2
+and jobs without a program,long mill,jobs of the study,1142,248.9
+and jobs without a program,long mill,outlined parts,194,322.5
+and jobs without a program,long mill,welded bases,74,117.3
+and jobs without a program,neither,drilled parts,109,5.1
+and jobs without a program,neither,jobs of the study,148,9.1
+and jobs without a program,neither,outlined parts,59,69.7
+and jobs without a program,neither,welded bases,10,4.6

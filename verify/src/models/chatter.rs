@@ -23,7 +23,7 @@ pub const USUAL: Guess = Guess { damping: 0.025, soft: 1.0 };
 pub const UNLUCKY: Guess = Guess { damping: 0.02, soft: 0.85 };
 
 /// Springs in N/m.
-mod spring {
+pub mod spring {
     pub const RAIL20: (f64, f64) = (187e6, 187e6); // one block: away from the rail, sideways. EG20 with ZA preload 267 N/um, HIWIN, and 0.7 for its seat
     pub const RAIL15: (f64, f64) = (130e6, 130e6); // EG15 with ZA preload 186 N/um, the same way
     pub const NUT16: f64 = 120e6; // ball nut 1610
@@ -79,27 +79,184 @@ pub struct Frame {
     pub work: (usize, P3),
 }
 
-const HOLDER: f64 = 30.0; // mm, nose to nut
-const SPINDLE_Y: f64 = 2392.0;
+pub const HOLDER: f64 = 30.0; // mm, nose to nut
 
-fn along(ea: f64, long: f64, more: &[f64]) -> f64 {
+pub fn along(ea: f64, long: f64, more: &[f64]) -> f64 {
     1.0 / (long / ea + more.iter().map(|k| 1.0 / k).sum::<f64>())
 }
 
-/// The whole machine with one cutter over one place of the pallet.
+/// Everything from the carriage on the beam down to the tip of the cutter. The mill cell and the long mill share it.
+pub struct Head {
+    high: Vec<f64>,
+    car: Vec<usize>,
+    slide: Vec<usize>,
+    house: Vec<usize>,
+    shaft: Vec<usize>,
+    cone: usize,
+    nut: usize,
+    neck: usize,
+    root: usize,
+    tip: usize,
+    end: P3,
+    /// Where the head is drawn: shift from the numbers of the mill cell
+    y: f64,
+    z: f64,
+}
+
+fn metres(v: P3) -> P3 {
+    v.map(|x| x / 1000.0)
+}
+
+fn wide(c: &Cell, n: &str, i: usize) -> f64 {
+    let b = c.bounds(n);
+    (b.1[i] - b.0[i]) / 1000.0
+}
+
+/// Middle of a part of the slide or carriage, moved with it.
+fn shifted(c: &Cell, n: &str, s: Stand, with_z: bool, y: f64) -> P3 {
+    let (dx, dn) = (s.x - c.middle("Z slide")[0], s.nose - c.bounds("Spindle").0[2]);
+    let p = c.middle(n);
+    [p[0] + dx, p[1] + y, p[2] + if with_z { dn } else { 0.0 }]
+}
+
+impl Head {
+    /// `along`: how far the whole head stands from where it is drawn, along the bed.
+    pub fn nodes(c: &Cell, s: Stand, t: &Cutter, along: f64, node: &mut impl FnMut(P3) -> usize) -> Head {
+        let mid = |n: &str| c.middle(n);
+        let of_z = |n: &str| shifted(c, n, s, true, along);
+        // the mill cell is drawn with its spindle at y 2392 and the lower end of its carriage at z 420
+        let (y, z) = (mid("Spindle nut")[1] - 2392.0 + along, c.bounds("X carriage").0[2] - 420.0);
+        let spindle_y = 2392.0 + y;
+        // carriage, from the top to its lower end
+        let plate = c.bounds("X carriage");
+        let cy = (plate.0[1] + plate.1[1]) / 2.0 + along;
+        let (z1, z2) = (of_z("Z block")[2], of_z("Z block 2")[2]);
+        let drive = mid("X nut housing");
+        let mut high = vec![z1, z2, mid("X block")[2], mid("X block 3")[2], drive[2], 790.0 + z];
+        high.sort_by(f64::total_cmp);
+        high.dedup_by(|b, a| *b - *a < 4.0);
+        let car: Vec<usize> = high.iter().map(|z| node([s.x, cy, *z])).collect();
+        // slide, spindle, shaft, holder, cutter
+        let slide_y = mid("Z slide")[1] + along;
+        let clamp = [of_z("Spindle clamp")[2], of_z("Spindle clamp 2")[2]];
+        let slide: Vec<usize> = [clamp[0], z1, z2, clamp[1]].iter().map(|z| node([s.x, slide_y, *z])).collect();
+        let house: Vec<usize> =
+            [s.nose + 24.0, clamp[0], s.nose + 180.0, clamp[1]].iter().map(|z| node([s.x, spindle_y, *z])).collect();
+        let axis = |z: f64| [s.x, spindle_y, z];
+        let shaft: Vec<usize> = [s.nose + 180.0, s.nose + 24.0, s.nose].iter().map(|z| node(axis(*z))).collect();
+        let cone = node(axis(s.nose));
+        let nut = node(axis(s.nose - HOLDER));
+        let neck = node(axis(s.nose - HOLDER - (t.out - t.reach).max(1.0)));
+        let root = node(axis(s.nose - HOLDER - t.out + t.edge.min(t.reach - 1.0)));
+        let end = axis(s.nose - HOLDER - t.out);
+        let tip = node(end);
+        Head { high, car, slide, house, shaft, cone, nut, neck, root, tip, end, y, z }
+    }
+
+    fn near(&self, z: f64) -> usize {
+        let h = &self.high;
+        self.car[(0..h.len()).min_by(|a, b| (h[*a] - z).abs().total_cmp(&(h[*b] - z).abs())).unwrap()]
+    }
+
+    /// Joins the head to the node of the beam behind it. leg: x of the left leg, beside which the X screw is held.
+    #[allow(clippy::too_many_arguments)]
+    pub fn join(&self, g: &mut Grid, c: &Cell, s: Stand, t: &Cutter, q: f64, beam: usize, leg: f64, along_y: f64) {
+        let m = metres;
+        let k6 = |x: f64, y: f64, z: f64| [x * q, y * q, z * q, 0.0, 0.0, 0.0];
+        let of_x = |n: &str| shifted(c, n, s, false, along_y);
+        let of_z = |n: &str| shifted(c, n, s, true, along_y);
+        let wide = |n: &str, i: usize| wide(c, n, i);
+        let (car, slide, house, shaft, high) = (&self.car, &self.slide, &self.house, &self.shaft, &self.high);
+        let uy = [0.0, 1.0, 0.0];
+        let (z1, z2) = (of_z("Z block")[2], of_z("Z block 2")[2]);
+        let drive = of_x("X nut housing");
+        let top = 790.0 + self.z;
+        // carriage on the beam
+        g.tag = "X blocks";
+        for n in ["X block", "X block 2", "X block 3", "X block 4"] {
+            let p = of_x(n);
+            g.spring(Some(beam), self.near(p[2]), m(p), k6(0.0, spring::RAIL20.0, spring::RAIL20.1));
+        }
+        let core = STEEL.0 * PI / 4.0 * 0.0135f64.powi(2);
+        g.tag = "X screw";
+        let screw = along(core, (s.x - leg + 40.0) / 1000.0, &[spring::NUT16, spring::PAIR]);
+        g.spring(Some(beam), self.near(drive[2]), m([s.x, drive[1], drive[2]]), k6(screw, 0.0, 0.0));
+        let part = Section::bar(STEEL, wide("X carriage", 0), wide("X carriage", 1));
+        (0..high.len() - 1).for_each(|i| g.beam(car[i], car[i + 1], &part, uy));
+        g.mass(self.near(top), m([s.x, 2550.0 + self.y, 800.0 + self.z]), 2.0, [0.1, 0.1, 0.1]);
+        // slide on the carriage
+        g.tag = "Z blocks";
+        for n in ["Z block", "Z block 2", "Z block 3", "Z block 4"] {
+            let p = of_z(n);
+            let up = (p[2] - z2).abs() < 1.0;
+            g.spring(
+                Some(self.near(if up { z2 } else { z1 })),
+                slide[if up { 2 } else { 1 }],
+                m(p),
+                k6(spring::RAIL15.1, spring::RAIL15.0, 0.0),
+            ); // fmt: skip
+        }
+        let core = STEEL.0 * PI / 4.0 * 0.0095f64.powi(2);
+        g.tag = "Z screw";
+        let hang = (780.0 + self.z - of_z("Z nut")[2]).max(20.0) / 1000.0;
+        let screw = along(core, hang, &[spring::NUT12, spring::PAIR]);
+        g.spring(Some(self.near(top)), slide[2], m(of_z("Z nut")), k6(0.0, 0.0, screw));
+        g.tag = "slide";
+        let flat = Section::bar(ALUMINIUM, wide("Z slide", 0), wide("Z slide", 1));
+        (0..3).for_each(|i| g.beam(slide[i], slide[i + 1], &flat, uy));
+        g.tag = "spindle housing";
+        let round = Section::round(STEEL, 0.08, 0.06);
+        (0..3).for_each(|i| g.beam(house[i], house[i + 1], &round, uy));
+        g.rigid(slide[0], house[1]);
+        g.rigid(slide[3], house[3]);
+        let axis = |z: f64| [s.x, 2392.0 + self.y, z];
+        g.mass(house[2], m(axis(s.nose + 150.0)), 2.3, [0.06, 0.06, 0.2]);
+        g.tag = "spindle shaft";
+        let spin = Section::round(STEEL, 0.032, 0.01);
+        g.beam(shaft[0], shaft[1], &spin, uy);
+        g.beam(shaft[1], shaft[2], &spin, uy);
+        g.tag = "spindle bearings";
+        for z in [14.0, 34.0] {
+            g.spring(Some(house[0]), shaft[1], m(axis(s.nose + z)), k6(spring::FRONT, spring::FRONT, spring::PAIR));
+        }
+        g.spring(Some(house[2]), shaft[0], g.at[shaft[0]], [spring::REAR * q, spring::REAR * q, 1e6, 0.0, 0.0, 1e3]);
+        g.tag = "cone";
+        let stiff = [4e8 * q, 4e8 * q, 4e8 * q, spring::CONE * q, spring::CONE * q, 1e5];
+        g.spring(Some(shaft[2]), self.cone, g.at[self.cone], stiff);
+        g.tag = "cutter and holder";
+        g.beam(self.cone, self.nut, &Section::round(STEEL, 0.028, 0.0), uy);
+        g.beam(self.nut, self.neck, &Section::round(CARBIDE, t.shank * 0.97 / 1000.0, 0.0), uy);
+        g.beam(self.neck, self.root, &Section::round(CARBIDE, t.dia * 0.95 / 1000.0, 0.0), uy);
+        g.beam(self.root, self.tip, &Section::round(CARBIDE, t.dia * 0.8 / 1000.0, 0.0), uy);
+    }
+
+    pub fn frame(&self, grid: Grid, work: usize) -> Frame {
+        let end = metres(self.end);
+        Frame { grid, tip: (self.tip, end), nose: (self.shaft[2], end), work: (work, end) }
+    }
+}
+
+/// A mill as the checks see it: its folder, its frame with one cutter over one place, and the places that are looked at.
+#[derive(Clone, Copy)]
+pub struct Machine {
+    pub folder: &'static str,
+    pub area: &'static str,
+    pub frame: fn(&Cell, Stand, &Cutter, &Guess) -> Frame,
+    pub stands: fn(&Cutter) -> Vec<Stand>,
+    pub least: f64, // N/um, softest spindle that is allowed
+}
+
+pub const SMALL: Machine = Machine { folder: "Mill", area: "chatter", frame, stands, least: 2.0 };
+
+/// The whole mill cell with one cutter over one place of the pallet.
 pub fn frame(c: &Cell, s: Stand, t: &Cutter, guess: &Guess) -> Frame {
-    let m = |v: P3| v.map(|x| x / 1000.0);
+    let m = metres;
     let q = guess.soft;
     let k6 = |x: f64, y: f64, z: f64| [x * q, y * q, z * q, 0.0, 0.0, 0.0];
     let mid = |n: &str| c.middle(n);
-    let wide = |n: &str, i: usize| {
-        let b = c.bounds(n);
-        (b.1[i] - b.0[i]) / 1000.0
-    };
+    let wide = |n: &str, i: usize| wide(c, n, i);
     let xp = mid("Table plate")[0];
-    let (dx, dn, dy) = (s.x - mid("Z slide")[0], s.nose - c.bounds("Spindle").0[2], s.y - mid("Table plate")[1]);
-    let of_x = |n: &str| [mid(n)[0] + dx, mid(n)[1], mid(n)[2]];
-    let of_z = |n: &str| [mid(n)[0] + dx, mid(n)[1], mid(n)[2] + dn];
+    let dy = s.y - mid("Table plate")[1];
     let of_t = |n: &str| [mid(n)[0], mid(n)[1] + dy, mid(n)[2]];
     let mut at: Vec<P3> = vec![];
     let mut node = |p: P3| {
@@ -110,35 +267,11 @@ pub fn frame(c: &Cell, s: Stand, t: &Cutter, guess: &Guess) -> Frame {
     let (ll, lr) = (mid("Leg left"), mid("Leg right"));
     let beam = mid("Beam");
     let beam_low = c.bounds("Beam").0[2];
-    let drive = mid("X nut housing");
     let bed: Vec<usize> = [2640.0, 2420.0, 2180.0].iter().map(|y| node([xp, *y, 90.0])).collect();
     let foot: Vec<usize> = [ll, lr].iter().map(|l| node([l[0], l[1], 150.0])).collect();
     let head: Vec<usize> = [ll, lr].iter().map(|l| node([l[0], l[1], beam_low])).collect();
     let span: Vec<usize> = [ll[0], s.x, lr[0]].iter().map(|x| node([*x, beam[1], beam[2]])).collect();
-    // carriage, from the top to its lower end
-    let plate = c.bounds("X carriage");
-    let cy = (plate.0[1] + plate.1[1]) / 2.0;
-    let (z1, z2) = (of_z("Z block")[2], of_z("Z block 2")[2]);
-    let mut high = vec![z1, z2, mid("X block")[2], mid("X block 3")[2], drive[2], 790.0];
-    high.sort_by(f64::total_cmp);
-    high.dedup_by(|b, a| *b - *a < 4.0);
-    let car: Vec<usize> = high.iter().map(|z| node([s.x, cy, *z])).collect();
-    let near =
-        |z: f64| car[(0..high.len()).min_by(|a, b| (high[*a] - z).abs().total_cmp(&(high[*b] - z).abs())).unwrap()];
-    // slide, spindle, shaft, holder, cutter
-    let slide_y = mid("Z slide")[1];
-    let clamp = [of_z("Spindle clamp")[2], of_z("Spindle clamp 2")[2]];
-    let slide: Vec<usize> = [clamp[0], z1, z2, clamp[1]].iter().map(|z| node([s.x, slide_y, *z])).collect();
-    let house: Vec<usize> =
-        [s.nose + 24.0, clamp[0], s.nose + 180.0, clamp[1]].iter().map(|z| node([s.x, SPINDLE_Y, *z])).collect();
-    let axis = |z: f64| [s.x, SPINDLE_Y, z];
-    let shaft: Vec<usize> = [s.nose + 180.0, s.nose + 24.0, s.nose].iter().map(|z| node(axis(*z))).collect();
-    let cone = node(axis(s.nose));
-    let nut = node(axis(s.nose - HOLDER));
-    let neck = node(axis(s.nose - HOLDER - (t.out - t.reach).max(1.0)));
-    let root = node(axis(s.nose - HOLDER - t.out + t.edge.min(t.reach - 1.0)));
-    let end = axis(s.nose - HOLDER - t.out);
-    let tip = node(end);
+    let own = Head::nodes(c, s, t, 0.0, &mut node);
     // table and pallet
     let ty = s.y;
     let pz = mid("Table plate")[2];
@@ -153,7 +286,7 @@ pub fn frame(c: &Cell, s: Stand, t: &Cutter, guess: &Guess) -> Frame {
     let pallet: Vec<usize> = px.iter().map(|x| node([*x, ty, mid_pallet])).collect();
 
     let mut g = Grid::new(at);
-    let (ux, uy, uz) = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]);
+    let (ux, uz) = ([1.0, 0.0, 0.0], [0.0, 0.0, 1.0]);
     let bedding = Section::bar(MINERAL, wide("Bed", 0), wide("Bed", 2) * 0.93); // less for the channel
     g.tag = "bed";
     g.beam(bed[0], bed[1], &bedding, uz);
@@ -164,78 +297,17 @@ pub fn frame(c: &Cell, s: Stand, t: &Cutter, guess: &Guess) -> Frame {
     }
     g.tag = "legs";
     let leg = Section::tube(STEEL, 0.12, 0.08, 0.008).with(Section::bar(MINERAL, 0.104, 0.064));
-    let joint = [
-        spring::JOINT.0 * q,
-        spring::JOINT.0 * q,
-        spring::JOINT.0 * q,
-        spring::JOINT.1 * q,
-        spring::JOINT.1 * q,
-        spring::JOINT.1 * q,
-    ]; // fmt: skip
+    let joint = pressed(q);
     for (i, (low, high)) in foot.into_iter().zip(head).enumerate() {
         g.spring(Some(bed[0]), low, g.at[low], joint);
         g.beam(low, high, &leg, ux);
         g.spring(Some(high), span[2 * i], g.at[high], joint);
     }
     g.tag = "beam";
-    let tube =
-        Section::tube(STEEL, 0.16, wide("Beam", 2), 0.008).with(Section::bar(MINERAL, 0.144, wide("Beam", 2) - 0.016));
+    let tube = beam_tube(c);
     g.beam(span[0], span[1], &tube, uz);
     g.beam(span[1], span[2], &tube, uz);
-    // carriage on the beam
-    g.tag = "X blocks";
-    for n in ["X block", "X block 2", "X block 3", "X block 4"] {
-        g.spring(Some(span[1]), near(mid(n)[2]), m(of_x(n)), k6(0.0, spring::RAIL20.0, spring::RAIL20.1));
-    }
-    let core = STEEL.0 * PI / 4.0 * 0.0135f64.powi(2);
-    g.tag = "X screw";
-    let screw = along(core, (s.x - ll[0] + 40.0) / 1000.0, &[spring::NUT16, spring::PAIR]);
-    g.spring(Some(span[1]), near(drive[2]), m([s.x, drive[1], drive[2]]), k6(screw, 0.0, 0.0));
-    let thick = wide("X carriage", 1);
-    let part = Section::bar(STEEL, wide("X carriage", 0), thick);
-    (0..high.len() - 1).for_each(|i| g.beam(car[i], car[i + 1], &part, uy));
-    g.mass(near(790.0), m([s.x, 2550.0, 800.0]), 2.0, [0.1, 0.1, 0.1]);
-    // slide on the carriage
-    g.tag = "Z blocks";
-    for n in ["Z block", "Z block 2", "Z block 3", "Z block 4"] {
-        let p = of_z(n);
-        let up = (p[2] - z2).abs() < 1.0;
-        g.spring(
-            Some(near(if up { z2 } else { z1 })),
-            slide[if up { 2 } else { 1 }],
-            m(p),
-            k6(spring::RAIL15.1, spring::RAIL15.0, 0.0),
-        ); // fmt: skip
-    }
-    let core = STEEL.0 * PI / 4.0 * 0.0095f64.powi(2);
-    g.tag = "Z screw";
-    let screw = along(core, (780.0 - of_z("Z nut")[2]).max(20.0) / 1000.0, &[spring::NUT12, spring::PAIR]);
-    g.spring(Some(near(790.0)), slide[2], m(of_z("Z nut")), k6(0.0, 0.0, screw));
-    g.tag = "slide";
-    let flat = Section::bar(ALUMINIUM, wide("Z slide", 0), wide("Z slide", 1));
-    (0..3).for_each(|i| g.beam(slide[i], slide[i + 1], &flat, uy));
-    g.tag = "spindle housing";
-    let round = Section::round(STEEL, 0.08, 0.06);
-    (0..3).for_each(|i| g.beam(house[i], house[i + 1], &round, uy));
-    g.rigid(slide[0], house[1]);
-    g.rigid(slide[3], house[3]);
-    g.mass(house[2], m(axis(s.nose + 150.0)), 2.3, [0.06, 0.06, 0.2]);
-    g.tag = "spindle shaft";
-    let spin = Section::round(STEEL, 0.032, 0.01);
-    g.beam(shaft[0], shaft[1], &spin, uy);
-    g.beam(shaft[1], shaft[2], &spin, uy);
-    g.tag = "spindle bearings";
-    for z in [14.0, 34.0] {
-        g.spring(Some(house[0]), shaft[1], m(axis(s.nose + z)), k6(spring::FRONT, spring::FRONT, spring::PAIR));
-    }
-    g.spring(Some(house[2]), shaft[0], g.at[shaft[0]], [spring::REAR * q, spring::REAR * q, 1e6, 0.0, 0.0, 1e3]);
-    g.tag = "cone";
-    g.spring(Some(shaft[2]), cone, g.at[cone], [4e8 * q, 4e8 * q, 4e8 * q, spring::CONE * q, spring::CONE * q, 1e5]);
-    g.tag = "cutter and holder";
-    g.beam(cone, nut, &Section::round(STEEL, 0.028, 0.0), uy);
-    g.beam(nut, neck, &Section::round(CARBIDE, t.shank * 0.97 / 1000.0, 0.0), uy);
-    g.beam(neck, root, &Section::round(CARBIDE, t.dia * 0.95 / 1000.0, 0.0), uy);
-    g.beam(root, tip, &Section::round(CARBIDE, t.dia * 0.8 / 1000.0, 0.0), uy);
+    own.join(&mut g, c, s, t, q, span[1], ll[0], 0.0);
     // table on the bed
     g.tag = "Y blocks";
     let bed_mid = bed[1];
@@ -270,7 +342,19 @@ pub fn frame(c: &Cell, s: Stand, t: &Cutter, guess: &Guess) -> Frame {
     }
     let over = pallet[px.iter().position(|x| (x - s.x).abs() < 1.0).unwrap()];
     g.mass(over, m([s.x, ty, 340.0]), 5.0, [0.3, 0.2, 0.06]);
-    Frame { grid: g, tip: (tip, m(end)), nose: (shaft[2], m(end)), work: (over, m(end)) }
+    own.frame(g, over)
+}
+
+/// Two faces pressed together on a layer of epoxy.
+pub fn pressed(q: f64) -> [f64; 6] {
+    let (push, turn) = spring::JOINT;
+    [push * q, push * q, push * q, turn * q, turn * q, turn * q]
+}
+
+/// The filled tube that carries the head.
+pub fn beam_tube(c: &Cell) -> Section {
+    let high = wide(c, "Beam", 2);
+    Section::tube(STEEL, 0.16, high, 0.008).with(Section::bar(MINERAL, 0.144, high - 0.016))
 }
 
 impl Frame {
@@ -559,10 +643,10 @@ pub struct Safe {
 pub const RESERVE: f64 = 0.7;
 
 /// Answers of the machine for one cutter: at each place, and with the feed in several directions.
-fn answers(c: &Cell, t: &Cutter, guess: &Guess) -> Vec<Answer> {
+fn answers(k: &Machine, c: &Cell, t: &Cutter, guess: &Guess) -> Vec<Answer> {
     let mut out = vec![];
-    for s in stands(t) {
-        let w = frame(c, s, t, guess).swings();
+    for s in (k.stands)(t) {
+        let w = (k.frame)(c, s, t, guess).swings();
         for (s, c) in [(0.0, 1.0), (1.0, 0.0), (FRAC_1_SQRT_2, FRAC_1_SQRT_2), (FRAC_1_SQRT_2, -FRAC_1_SQRT_2)] {
             let turned: Vec<[f64; 4]> =
                 w.iter().map(|m| [m[0], m[1] * c + m[2] * s, m[2] * c - m[1] * s, m[3]]).collect();
@@ -611,23 +695,31 @@ pub fn ceiling(t: &Cutter, metal: &Row) -> f64 {
 }
 
 pub fn mills(d: &Design) -> Vec<Cutter> {
-    d.rows("Mill/inputs/cutters.csv")
-        .iter()
-        .filter(|r| ["mill", "feed"].contains(&&r["kind"]))
-        .map(Cutter::read)
-        .collect()
+    mills_of(d, "Mill")
+}
+
+/// Cutters of a mill: those of the mill cell, and what another mill has besides them.
+pub fn mills_of(d: &Design, folder: &str) -> Vec<Cutter> {
+    let mut rows = vec![d.rows("Mill/inputs/cutters.csv")];
+    if folder != "Mill" {
+        rows.push(d.rows(&format!("{folder}/inputs/cutters.csv")));
+    }
+    let all = rows.iter().flat_map(|t| t.iter());
+    all.filter(|r| ["mill", "feed"].contains(&&r["kind"])).map(Cutter::read).collect()
 }
 
 /// Looks for the speed at which each end mill removes most without chatter.
-pub fn safe(c: &Cell, d: &Design) -> Vec<Safe> {
+pub fn safe(k: &Machine, c: &Cell, d: &Design) -> Vec<Safe> {
     let metals = d.rows("Mill/inputs/metals.csv");
-    let jobs: Vec<(Cutter, &Row)> =
-        mills(d).into_iter().flat_map(|t| metals.iter().map(move |m| (Cutter { id: t.id.clone(), ..t }, m))).collect();
+    let jobs: Vec<(Cutter, &Row)> = mills_of(d, k.folder)
+        .into_iter()
+        .flat_map(|t| metals.iter().map(move |m| (Cutter { id: t.id.clone(), ..t }, m)))
+        .collect();
     std::thread::scope(|s| {
         let run: Vec<_> = (jobs.iter())
             .map(|(t, m)| {
                 s.spawn(move || {
-                    let (usual, unlucky) = (answers(c, t, &USUAL), answers(c, t, &UNLUCKY));
+                    let (usual, unlucky) = (answers(k, c, t, &USUAL), answers(k, c, t, &UNLUCKY));
                     // what the programs use must also be calm on a bad day
                     let sure = |cut: &Cut, n: f64, most: f64| {
                         let bad = robust(&unlucky, cut, n, RESERVE * most) / RESERVE;
@@ -641,10 +733,10 @@ pub fn safe(c: &Cell, d: &Design) -> Vec<Safe> {
                         .max_by(|a, b| (feed(t, m, a.0) * a.1).total_cmp(&(feed(t, m, b.0) * b.1)));
                     let (rpm, limit) = best.expect("a speed");
                     let soft = |s: Stand| {
-                        let g = frame(c, s, t, &USUAL).gives(false);
+                        let g = (k.frame)(c, s, t, &USUAL).gives(false);
                         1e-6 / g[0].max(g[1])
                     };
-                    let tip = stands(t).into_iter().map(soft).fold(f64::INFINITY, f64::min);
+                    let tip = (k.stands)(t).into_iter().map(soft).fold(f64::INFINITY, f64::min);
                     let at = |w: &f64| {
                         (*w, sure(&side(t, m, *w), rpm, if t.feed { top / RESERVE } else { (4.0 * top).min(t.edge) }))
                     };
@@ -657,12 +749,18 @@ pub fn safe(c: &Cell, d: &Design) -> Vec<Safe> {
     })
 }
 
-/// Is what design/Mill/src/work.py takes from data/depths.csv still true, and does it hold on a bad day?
 pub fn run(d: &Design) -> Vec<Finding> {
-    let c = &Cell::of(d, "Mill");
+    judge(d, &SMALL)
+}
+
+/// Is what the programs take from data/depths.csv still true, and does it hold on a bad day?
+pub fn judge(d: &Design, k: &Machine) -> Vec<Finding> {
+    let c = &Cell::of(d, k.folder);
+    let id = |what: &str| format!("{}.{what}", k.area);
     let metals = &d.rows("Mill/inputs/metals.csv");
-    let table = &d.rows("Mill/data/depths.csv");
-    let tools = mills(d);
+    let table = &d.rows(&format!("{}/data/depths.csv", k.folder));
+    let tools = mills_of(d, k.folder);
+    let (want_depths, want_bad, want_wave) = (d.wants(&id("depths")), d.wants(&id("bad_day")), d.wants(&id("in_time")));
     // for each cutter: depth of the table over the limit, the same on a bad day, what is left of a push, softest spindle
     type Seen = (Vec<(f64, String)>, Vec<(f64, String)>, Vec<(f64, String)>, Vec<(f64, String)>);
     let seen: Vec<Seen> = std::thread::scope(|s| {
@@ -670,8 +768,8 @@ pub fn run(d: &Design) -> Vec<Finding> {
             .map(|t| {
                 s.spawn(move || {
                     let (mut old, mut bad, mut wave, mut soft) = (vec![], vec![], vec![], vec![]);
-                    let look = |id: &str, g: &Guess| if d.wants(id) { answers(c, t, g) } else { vec![] };
-                    let (usual, unlucky) = (look("chatter.depths", &USUAL), look("chatter.bad_day", &UNLUCKY));
+                    let look = |on: bool, g: &Guess| if on { answers(k, c, t, g) } else { vec![] };
+                    let (usual, unlucky) = (look(want_depths, &USUAL), look(want_bad, &UNLUCKY));
                     for m in metals.iter() {
                         let Some(r) = table.iter().find(|r| r["cutter"] == *t.id && r["metal"] == m["metal"]) else {
                             old.push((f64::INFINITY, format!("{} is not in the table", t.id)));
@@ -692,8 +790,8 @@ pub fn run(d: &Design) -> Vec<Finding> {
                             bad.push((robust(&unlucky, &cut, rpm, 2.0 * depth) / depth, at));
                         }
                     }
-                    for s in stands(t) {
-                        let f = frame(c, s, t, &USUAL);
+                    for (i, s) in (k.stands)(t).into_iter().enumerate() {
+                        let f = (k.frame)(c, s, t, &USUAL);
                         let g = f.gives(true);
                         soft.push((1e-6 / g[0].max(g[1]), format!("{} at x {:.0}, nose {:.0}", t.id, s.x, s.nose)));
                         // the same cut in time, slot in both metals
@@ -702,7 +800,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
                             else {
                                 continue;
                             };
-                            if s.x != 5606.0 || !d.wants("chatter.in_time") {
+                            if i > 0 || !want_wave {
                                 continue;
                             }
                             let w = f.swings();
@@ -736,7 +834,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
     let frame = "beams and springs from data/parts.csv, rail blocks from the table of HIWIN for EG blocks with 0.7 for their seats";
     let mut out = vec![
         most(
-            "chatter.depths",
+            &id("depths"),
             "Depth in the table of the programs over the depth at which chatter begins",
             old.value(),
             "x",
@@ -746,7 +844,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
         .basis(format!("{frame}. Damping by the flank: Tyler and others, doi 10.1016/j.precisioneng.2016.03.018"))
         .note("The programs use 0.7 of the table. If the machine changes: verify mill stiff writes the table again"),
         least(
-            "chatter.bad_day",
+            &id("bad_day"),
             "Depth at which chatter begins over the depth in use, softer machine with less damping",
             bad.value(),
             "x",
@@ -756,7 +854,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
         .basis("springs 15 % softer, damping 2.0 instead of 2.5 % of critical")
         .note("Damping, spindle bearings and cone are guesses. Trial P17 measures them with a hammer"),
         most(
-            "chatter.in_time",
+            &id("in_time"),
             "Swing that is left after 160 teeth, as a share of the feed of one tooth",
             wave.value(),
             "x",
@@ -765,11 +863,11 @@ pub fn run(d: &Design) -> Vec<Finding> {
         .worst(wave.at)
         .basis("the cut played tooth by tooth in time, with the first push of the entry"),
         least(
-            "chatter.stiffness",
+            &id("stiffness"),
             "Softest place between spindle and blank, across the spindle",
             soft.value(),
             "N/µm",
-            2.0,
+            k.least,
         )
         .worst(soft.at)
         .basis(frame)
