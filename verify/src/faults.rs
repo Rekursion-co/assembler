@@ -1241,6 +1241,138 @@ pub fn list() -> Vec<Fault> {
         "milling.programs",
     );
     plant("clamps on the pallets with half of the force", process, value("clamp_N", 0.5), "milling.hold");
+
+    // the long mill
+    plant("drills that push twice as hard as the motor of Z bears", process, value("drill_N", 2.0), "milling.axes");
+    let (parts, axes) = ("LongMill/data/parts.csv", "LongMill/data/axes.csv");
+    let (shapes, screws) = ("LongMill/data/shapes.csv", "LongMill/data/screws.csv");
+    plant("a table tube 3 mm too high", shapes, first(is("name", "Table tube 2"), more("z1", 3.0)), "longmill.overlap");
+    plant("screws of the long mill 6 mm shorter", screws, every(more("long", -6.0)), "longmill.screws");
+    plant(
+        "nobody screws the rack for angle heads on",
+        screws,
+        keep(|r| !r["parts"].contains("Rack comb")),
+        "longmill.loose",
+    );
+    plant(
+        "blanks 10 mm higher than the carriage lets pass",
+        "LongMill/data/pieces.csv",
+        every(|r| {
+            if &r["piece"] == "work" && r.f("high") == 130.0 {
+                more("high", 10.0)(r);
+            }
+        }),
+        "longmill.collisions",
+    );
+    plant("the bridge stops before the rack", axes, first(is("axis", "Y"), more("low", 80.0)), "longmill.reach");
+    let depths = "LongMill/data/depths.csv";
+    plant("slots a quarter deeper than the long mill bears", depths, every(times("d100", 1.25)), "long_chatter.depths");
+    plant("no reserve for a softer long mill", depths, every(times("d35", 1.6)), "long_chatter.bad_day");
+    plant("slots eight times as deep in the long mill", depths, every(times("d100", 8.0)), "long_chatter.in_time");
+    plant(
+        "long necks that stick out 60 mm more",
+        "LongMill/inputs/cutters.csv",
+        every(more("out", 60.0)),
+        "long_chatter.stiffness",
+    );
+    plant("the bridge starts ten times as hard", axes, every(times("accel", 10.0)), "long_milling.axes");
+    plant("a bridge twice as fast", axes, first(is("axis", "Y"), times("speed", 2.0)), "long_milling.whip");
+    plant(
+        "bridge motors ten times as strong",
+        "Motors/data/motors.csv",
+        every(times("hold_Nm", 10.0)),
+        "long_milling.one_side",
+    );
+    plant(
+        "the disc of the long mill turns ten times slower",
+        axes,
+        first(is("axis", "Disc"), times("speed", 0.1)),
+        "long_milling.handling",
+    );
+    let head = "LongMill/inputs/angle_head.csv";
+    plant("gears that get three times the shock", head, value("shock", 3.0), "long_milling.gears");
+    plant("the pin of an angle head as thin as a needle", head, value("pin_mm", 0.08), "long_milling.head_pin");
+    plant(
+        "bearings of an angle head half as strong",
+        head,
+        value("bearing_static_N", 0.5),
+        "long_milling.head_bearing",
+    );
+    let own = "LongMill/inputs/process.csv";
+    plant("angle heads that turn a third faster", own, value("head_rpm", 1.33), "long_milling.gear_pace");
+    plant("drills that push an angle head out", own, value("head_N", 1.3), "long_milling.head_seat");
+    plant("drills in an angle head that only rub", own, value("head_N", 0.6), "long_milling.end_feed");
+    plant("walls of long parts that may give way twice as far", process, value("off_mm", 2.0), "long_milling.accuracy");
+    plant("a spindle with half of the torque for long parts", process, value("spindle_Nm", 0.5), "long_milling.torque");
+    plant(
+        "a spindle with half of the power for long parts",
+        process,
+        value("spindle_W", 0.5),
+        "long_milling.spindle_W",
+    );
+    plant("a spindle on one circuit with the bridge", process, value("spindle_W", 1.5), "long_milling.power");
+    let (loads, work) = ("LongMill/data/loads_of_the_bed.csv", "LongMill/data/work.csv");
+    plant("a load of the bed is forgotten", loads, keep(|r| &r["load"] != "1"), "long_milling.loads");
+    plant("long blanks probed for ten minutes", process, value("probe_s", 43.0), "long_milling.days");
+    plant(
+        "only a third of the long parts fit",
+        "LongMill/data/reach.csv",
+        every(|r| {
+            if &r["result"] == "made in the long mill" {
+                times("pieces", 0.33)(r);
+            }
+        }),
+        "long_milling.share",
+    );
+    plant("blanks twice as heavy as planned", loads, every(times("kg", 2.0)), "long_milling.bed_load");
+    plant("a table that has to carry three times as much", own, value("kg_most", 3.0), "long_milling.sag");
+    plant("table plates of steel", parts, every(times("kg", 2.8)), "long_milling.lift");
+    plant("long blanks eight times as thick", work, every(times("cut_mm3", 8.0)), "long_milling.trays");
+    plant("a spindle that runs down five times as long", own, value("spindle_drag", 0.2), "long_milling.lock");
+    plant("cuts deeper than the bridge can bear", depths, every(times("d100", 0.5)), "long_milling.calm");
+    plant("walls of long parts that must be twice as true", process, value("off_mm", 0.5), "long_milling.aside");
+    plant("long cutters a tenth as strong", process, value("cutter_MPa", 0.08), "long_milling.bending");
+    plant("the plan of the long mill counts half of the time", work, every(times("seconds", 0.5)), "long_milling.time");
+    plant("one program cuts into a long part", work, first(any, set("over_mm3", "50")), "long_milling.too_much");
+    plant("clamps on the bed with half of the force", process, value("clamp_N", 0.5), "long_milling.hold");
+    let proof = "LongMill/data/proof.csv";
+    let one = || is("program", "Outlines/units_N06_R4_jaw-1_block_o_xp.nc"); // any program that stands on the bed
+    plant(
+        "a cutter digs into a long blank",
+        proof,
+        first(one(), set("faults", "E10: 9.00 mm in one pass")),
+        "long_milling.programs",
+    );
+    plant("a program of the bed was never played", proof, keep(move |r| !one()(r)), "long_milling.programs");
+    plant(
+        "a program goes too deep into a long part",
+        proof,
+        first(one(), set("over_mm3", "50")),
+        "long_milling.same_shape",
+    );
+    plant(
+        "a program leaves a corner of a long part",
+        proof,
+        first(one(), |r| r.set("left_mm3", 0.06 * r.f("cut_mm3") + 21.0)),
+        "long_milling.left",
+    );
+    // long_milling.price fails today (finding F159), so no fault can turn it red
+    let saving = "LongMill/data/saving.csv";
+    let none = |column: &'static str, k: f64| {
+        every(move |r| {
+            if &r["mills"] == "0" {
+                times(column, k)(r);
+            }
+        })
+    };
+    plant("a line without used mills needs a tenth more pay", saving, none("pay_usd", 1.1), "long_milling.pay");
+    plant(
+        "a line without used mills takes a quarter longer",
+        saving,
+        none("days_p95", 1.25),
+        "long_milling.build_days",
+    );
+    plant("three times as many parts for a milling shop", saving, none("ordered_h", 3.0), "long_milling.ordered");
     all.extend(lathe());
     all.extend(gauge());
     all.extend(rail_board());

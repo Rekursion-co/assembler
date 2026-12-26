@@ -300,7 +300,10 @@ def job(c, metal, z0, z1, lanes, wide=None, off=None):
             2 * hop((z0 + z1) / 2 + 5) + hop(math.dist(at, ring[0])) + (0.5 + (a if open_ else 0)) / min(feed, PLUNGE)
         )
         at = ring[-1]
-    return n, n * sec + hop(60.0)
+    return n, n * sec + hop(AWAY(lanes[0][1][0]))
+
+
+AWAY = lambda first: 60.0  # noqa: E731. Way of the spindle to the first point of an area
 
 
 def hop(way):
@@ -515,10 +518,12 @@ def hole(kind, d, deep, start, metal, circle):
     def bore(d, core=0.0):
         """Seconds for one drill. core: hole that is there already."""
         rpm = min(P['spindle_rpm_max'], m['vc_drill'] * 1000 / math.pi / d)
-        turn = m['feed_drill'] * d  # mm for one turn, less if the torque does not allow it
+        turn = m['feed_drill'] * d  # mm for one turn, less if torque or push do not allow it
+        edge = lambda: m['kc'] * m['rake'] * (turn / 2) ** -m['mc'] * turn  # N for each mm of the cutting edge
+        tip = 1.0 if core else 1.4  # the tip of a drill in full metal cuts badly
         while (
-            m['kc'] * m['rake'] * (turn / 2) ** -m['mc'] * turn * (d * d - core * core) / 8000
-            > P['use'] * P['spindle_Nm']
+            edge() * (d * d - core * core) / 8000 > P['use'] * P['spindle_Nm']
+            or edge() * (d - core) / 2 * 0.88 * tip > P['drill_N']
         ):
             turn *= 0.95
         return go + (deep + 2) / (turn * rpm / 60) + (deep / (2 * d) * 0.4 if deep > 3 * d else 0)

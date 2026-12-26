@@ -30987,12 +30987,12 @@ endsolid assembler
 
 | | Today |
 |---|---|
-| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[151 findings](planning/findings.csv) from reviews: 42 open, 32 solved on paper and waiting for a test, 77 solved. 17 that are not solved could hurt somebody<!-- /findings --> |
+| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[159 findings](planning/findings.csv) from reviews: 49 open, 32 solved on paper and waiting for a test, 78 solved. 19 that are not solved could hurt somebody<!-- /findings --> |
 | Evidence | Every machine is at level [E1, simulated](evals/README.md#evidence). No part of the line has been tested on a bench |
 | Price of the parts | <!-- price -->US$157,871 as a middle estimate with 20 % reserve, limit US$162,075. 34% of all money rests on guesses<!-- /price --> |
 | Our own electronics | <!-- boards -->With our own boards and sensors the parts of a line cost US$139,753, 12 % less. [How that is worked out](planning/price_with_boards.csv)<!-- /boards -->. Drawn and calculated, not built |
 | Time to build one | <!-- days -->26.9 days in the middle and 28.5 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->, once all parts are on the floor. Seven people, and a workshop that runs round the clock |
-| Makes itself? | [Not yet](docs/self-build.md). By size alone, about <!-- fit -->78 %<!-- /fit --> of the made parts would fit into its own machines |
+| Makes itself? | [Not yet](docs/self-build.md). By size alone, about <!-- fit -->96 %<!-- /fit --> of the made parts would fit into its own machines |
 
 ## It begins to make its own electronics and sensors
 
@@ -31016,6 +31016,17 @@ A line also buys 127 calibrated sensors. The electronics in them are cheap, the 
 - **[T1](electronics/T1/README.md)**, **[F1](electronics/F1/README.md)**, **[I1](electronics/I1/README.md)** and **[G1](electronics/G1/README.md)** measure distance and force, and see metal and light. They take the place of 115 of the 127.
 
 In the simulation the real programs of the line, of the card and of the sensors calibrate every kind. New holders for our sensors [still have to be drawn](planning/findings.csv).
+
+<br clear="right">
+
+<img src="docs/media/long-mill.jpg" alt="The long mill: a bridge with a small milling head over a bed of 2.4 metres" width="300" align="right">
+
+Most made parts begin at a mill. Today that means used mills of several tonnes from outside, and a machinist day and night. Two light mills of our own are drawn to take their place.
+
+- The **[mill cell](design/Mill/README.md)** stands inside the line and mills parts up to 468 x 236 x 100 mm.
+- The **[long mill](design/LongMill/README.md)** stands beside it. It has the same head on a bridge, for parts up to 2.4 m and bars up to 3 m.
+
+In the simulation the two make 98 % of the milled and drilled pieces. They do not save money: a line needs two of each, and those cost more than the used mills. Neither has been built, and [their safety circuits are not designed](SECURITY.md).
 
 <br clear="right">
 

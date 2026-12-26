@@ -4,6 +4,7 @@ spindle_Nm,0.88,Nm,"torque without limit in time, from offers for 2.2 kW spindle
 spindle_rpm_max,24000,rpm,same offers
 spindle_rpm_min,3000,rpm,below that the torque is not certain
 use,0.8,share,share of torque and power that a program may use
+drill_N,550,N,"most push of a drill. The own motor M42B holds so much with a reserve of a third, see milling.axes"
 off_mm,0.05,mm,"a cutter may be pushed off by this much, half of what ISO 2768-m allows for the smallest size"
 cutter_MPa,900,N/mm2,"bending of a solid carbide cutter, a quarter of its strength"
 fast,200,mm/s,"X, Y and Z without cutting"

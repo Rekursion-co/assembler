@@ -207,10 +207,10 @@ pub struct Axis {
     turns: bool,
     way: P3,
     at: P3,
-    low: f64,
-    high: f64,
+    pub low: f64,
+    pub high: f64,
     home: f64,
-    speed: f64,
+    pub speed: f64,
     accel: f64,
     pub row: Row,
 }
@@ -822,6 +822,37 @@ fn body(name: &str, s: &Row, p: P3) -> Part {
             if neck < -holder {
                 add.push(bar(s.f("shank"), neck, -holder));
             }
+            if cone > 0.0 {
+                add.push(bar(10.0, -1.0, cone));
+            }
+            return Part::new(name, "", add, vec![], s.f("kg"));
+        }
+        // an angle head of the long mill: body with grooves for the fork, arm with its pin, a nut and a drill to both sides
+        "corner" => {
+            let (cone, long, r) = (s.f("cone"), s.f("long"), s.f("r"));
+            let side = |r: f64, y0: f64, y1: f64| Shape::Rod {
+                a: [p[0], p[1] + y0, p[2] - 48.0],
+                along: [0.0, 1.0, 0.0],
+                long: y1 - y0,
+                r,
+                inner: 0.0,
+            };
+            let pin =
+                Shape::Rod { a: [p[0] + 25.0, p[1] + 49.0, p[2] - 4.0], along: up, long: 20.0, r: 4.0, inner: 0.0 };
+            let arm =
+                Shape::Box { lo: [p[0] + 12.0, p[1] + 25.0, p[2] - 12.0], hi: [p[0] + 38.0, p[1] + 58.0, p[2] - 4.0] };
+            let mut add = vec![
+                block(25.0, -32.0, 32.0, -64.0, -36.5),
+                block(22.0, -32.0, 32.0, -36.5, -27.5),
+                block(25.0, -32.0, 32.0, -27.5, -4.0),
+                bar(17.5, -4.0, -1.0),
+                side(11.0, 32.0, 54.0),
+                side(11.0, -54.0, -32.0),
+                side(r, 54.0, long),
+                side(r, -long, -54.0),
+                pin,
+                arm,
+            ];
             if cone > 0.0 {
                 add.push(bar(10.0, -1.0, cone));
             }

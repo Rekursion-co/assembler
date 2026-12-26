@@ -93,6 +93,7 @@ NIGHT = 1.36
 HAND = dict(
     MILL=0.4,
     CELL=0.0,  # clamping is counted in design/Mill
+    LONG=0.0,  # and in design/LongMill
     GAUGE=0.2,  # trays of the gauge cell. design/Gauge/src/work.py puts in its own count
     TURN=0.5,
     SAWB=0.5,
@@ -112,23 +113,42 @@ LOAD = 0.85
 IDLE = 1.1  # people in the shop are busy 85 % of the time at most; 10 % of the crew's shifts are called in vain
 
 
+LIGHT = dict(CELL='cell', LONG='long')  # own light mills: the place in the plan, and its time in a Milled
+
+
 class Milled(float):
     """Seconds at a mill of the workshop. `cell`: seconds in the mill cell of design/Mill, for parts that fit on its pallets.
-    Used only if a case gives the plan a place CELL, which then helps the mills. The plan of the line has none."""
+    `long`: seconds in the long mill of design/LongMill, for the parts that do not.
+    Used only if a case gives the plan a place CELL or LONG, which then helps the mills. The plan of the line has none."""
 
-    cell = None
+    cell = long = None
 
 
 def milled(seconds, key, reach, pieces=1):
     s = Milled(seconds)
     s.cell = reach[key] / pieces if key in reach else None
+    s.long = LONG[key] / pieces if key in LONG else None
     return s
 
 
-def in_reach():
-    """Parts that the mill cell can make completely, with the seconds it needs for one piece."""
-    f = H / 'Mill/data/parts_in_reach.csv'
+def by_size(s, blank, light):
+    """A job without a program. The own mill into which its blank fits takes `light` times as long as the plan counts for a used mill."""
+    q = Milled(s)
+    a, b, c = blank
+    if a <= 468 and b <= 236 and c <= 100:
+        q.cell = s * light['CELL']
+    elif a <= 2400 and b <= 600 and c <= 135 or a <= 3000 and b <= 120 and c <= 120:
+        q.long = s * light['LONG']
+    return q
+
+
+def in_reach(mill='Mill'):
+    """Parts that an own mill can make completely, with the seconds it needs for one piece."""
+    f = H / mill / 'data/parts_in_reach.csv'
     return {(r['source'], r['part']): float(r['cell_s']) / int(r['pieces']) for r in rd(f)} if f.exists() else {}
+
+
+LONG = in_reach('LongMill')
 
 
 def gauge_reach():
@@ -206,7 +226,8 @@ def programs():
 def data():
     ops = C.defaultdict(list)
     info = {}
-    saw = {x['i']: which_saw(x['stock_mm'], x['material']) for x in rd(F / 'R51/parts/jobs.csv')}
+    raw = {x['i']: x for x in rd(F / 'R51/parts/jobs.csv')}
+    saw = {i: which_saw(x['stock_mm'], x['material']) for i, x in raw.items()}
     gone = json.loads((H / 'inputs/retired.json').read_text())[
         'frame'
     ]  # frame parts that this build leaves out need no work
@@ -215,6 +236,7 @@ def data():
             continue
         ops[x['job']].append((saw[x['job']] if x['station'] == 'SAW' else x['station'], float(x['seconds'])))
         info[x['job']] = x
+        x['blank'] = sorted((float(v) for v in re.findall(r'[\d.]+', raw[x['job']]['stock_mm'])[:3]), reverse=True)
     drill = C.defaultdict(lambda: [0, set()])
     item = {}  # number of the drawing for the number of the part in the study. Its programs drill all of its pieces
     for m in (H / 'Machines').iterdir():
@@ -254,7 +276,10 @@ def data():
             small.get(m, []),
             study.get(m, []),
             [
-                [float(r.get(k) or 0) * 60 for k in ('minutes', 'rough_mill_min', 'mill_min', 'bench_min')]
+                [
+                    *(float(r.get(k) or 0) * 60 for k in ('minutes', 'rough_mill_min', 'mill_min', 'bench_min')),
+                    ('Programs', f'{r["where"]}_{r["part"]}') in LONG,
+                ]
                 for r in weld
                 if r['where'] == m
             ],
@@ -323,6 +348,8 @@ def run(D, cfg, seed=0, log=None):
         x = info[j]
         st = station(x)
         b = [('SAW', d) if k.startswith('SAW') and cfg['saws'] == 'one' else (k, d) for k, d in b]
+        if cfg.get('light'):
+            b = [(k, by_size(d, x['blank'], cfg['light']) if k == 'MILL' else d) for k, d in b]
         if x['route'] == 'paired channel' and cfg['beams'] == 'buy':
             b = [('GATE', 11.0), ('INSPECT', 120.0), ('TRANSFER', 900.0)]
         p = x['part'].split('/')[-1]
@@ -394,6 +421,9 @@ def run(D, cfg, seed=0, log=None):
     for m, x in mach.items():
         came[m] += int(x.get('stage_in', 0))
         (came if cfg['adapters'] == 'buy' else held)[m] += int(x.get('stage_made', 0))
+    little = Milled(cfg.get('small', 600.0))  # a small part without a program. The mill cell can take it
+    if cfg.get('light'):
+        little.cell = little * cfg['light']['CELL']
     for m, x in mach.items():
         for u in [m] if m != 'N02' else [q['station'] for q in graph if q['module'] == 'N02']:
             for i_ in range(
@@ -416,7 +446,7 @@ def run(D, cfg, seed=0, log=None):
                         (
                             ('MILL', x['mill_s'][i_])
                             if a_ < 0
-                            else ('TURN' if a_ < x['lathe'] else 'MILL', cfg.get('small', 600.0))
+                            else ('TURN' if a_ < x['lathe'] else 'MILL', little)
                         ),
                         ('FINISH', 300.0 * cfg['tumble']),
                         ('INSPECT', 30.0),
@@ -433,7 +463,10 @@ def run(D, cfg, seed=0, log=None):
                     False,
                 ]
                 n += 1  # steps milled from the block
-            for s_, rough, size, hand in x['weld_s']:
+            for s_, rough, size, hand, fits in x['weld_s']:
+                if fits and cfg.get('light'):  # the long mill holds this base: its pit
+                    rough, size = Milled(rough), Milled(size)
+                    rough.long, size.long = rough * cfg['light']['WELD'], size * cfg['light']['WELD']
                 jobs[f'W{n}'] = [
                     'Local-frames' if m == 'FRAME' else u,
                     [
@@ -493,6 +526,22 @@ def run(D, cfg, seed=0, log=None):
             i_ = max(i for i, (k, _) in enumerate(b) if k == 'INSPECT')
             by_hand = x['look'] - (60 * gauge['plan'].get(m, gauge['plan'].get('Frame', 0) if m == 'FRAME' else 0) if gauge else 0)  # fmt: skip
             b[i_] = ('INSPECT', b[i_][1] + by_hand * cfg.get('look', 1.0) / len(L))
+    milled_away = {}  # used mill hours of the parts that a milling shop makes
+    if cfg.get('outside'):
+        # A part that no own mill can finish is ordered milled, and lies there at the start like every bought part. A base that is
+        # welded here goes to the shop once, for so many days. Whatever else has to be milled on it is done there too.
+        own = [LIGHT[k] for k in LIGHT if k in cap]
+        for j, v in jobs.items():
+            b = v[1]
+            away = [i for i, (k, d) in enumerate(b) if k == 'MILL' and all(getattr(d, o, None) is None for o in own)]
+            if not away:
+                continue
+            welds = [i for i, (k, _) in enumerate(b[: away[-1]]) if k == 'WELD']
+            first = next(i for i, (k, _) in enumerate(b) if k == 'MILL' and i > welds[-1]) if welds else 0
+            milled_away[j] = sum(d for k, d in b[first : away[-1] + 1] if k == 'MILL') / 3600
+            v[1] = [*b[:first], ('REST', cfg['outside'] * DAY), *b[away[-1] + 1 :]] if welds else b[away[-1] + 1 :]
+            if not v[1]:
+                v[1] = [('TRANSFER', 60.0)]
     need = C.Counter(v[0] for v in jobs.values())
     kit = {}
     free = dict(cap)
@@ -508,6 +557,9 @@ def run(D, cfg, seed=0, log=None):
         j: (0 if v[2] and cfg['bad'] >= 0 else 1, order.get(v[0], 999), -sum(d for _, d in v[1]))
         for j, v in jobs.items()
     }
+    for j in milled_away:  # bases that go to the shop are welded first of all: one that is rejected has to go twice
+        if any(k == 'WELD' for k, _ in jobs[j][1]):
+            pr[j] = (0, -1, pr[j][2])
     if cfg.get('fifo'):
         pr = {j: (0, int(j) if j.isdigit() else 9e9, 0) for j in jobs}
     pos = {j: 0 for j in jobs}
@@ -520,21 +572,41 @@ def run(D, cfg, seed=0, log=None):
         p, j = hold.pop()
         heapq.heappush(queue[jobs[j][1][0][0]], (p, j))
 
-    in_cell = lambda j: getattr(jobs[j][1][pos[j]][1], 'cell', None)
+    rank = {}
+    in_light = lambda j, k: getattr(jobs[j][1][pos[j]][1], LIGHT[k], None)
+
+    def by_own(j):
+        """0: no own mill of this case can do it. 1: they need more than twice as long. 2: the rest."""
+        if (j, pos[j]) in rank:
+            return rank[j, pos[j]]
+        d = jobs[j][1][pos[j]][1]
+        own = [v for k, v in ((k, getattr(d, LIGHT[k], None)) for k in LIGHT if k in cap) if v]
+        rank[j, pos[j]] = r = 0 if not own else 1 if min(own) > 2 * d else 2
+        return r
 
     def start(k, t):
-        if k == 'MILL' and 'CELL' in cap:
-            start('CELL', t)
-        # the mill cell takes the next part in the queue of the mills that it can make. Both have a program for it
-        wait = queue['MILL' if k == 'CELL' else k]
+        if k == 'MILL':
+            for q in LIGHT:
+                if q in cap:
+                    start(q, t)
+        # an own light mill takes the next part in the queue of the mills that it can make. Both have a program for it
+        wait = queue['MILL' if k in LIGHT else k]
         while free[k] and wait:
-            q = heapq.heappop(wait) if k != 'CELL' else min((q for q in wait if in_cell(q[1])), default=None)
+            if k in LIGHT:
+                q = min((q for q in wait if in_light(q[1], k)), default=None)
+            elif k == 'MILL' and cfg.get('light'):
+                # the used mill does what own mills cannot do or do slowly
+                q = min(wait, key=lambda q: (by_own(q[1]), q))
+                wait.remove(q)
+                heapq.heapify(wait)
+            else:
+                q = heapq.heappop(wait)
             if q is None:
                 break
             _, j = q
             free[k] -= 1
-            d = ftime(jobs[j][1][pos[j]][1] if k != 'CELL' else in_cell(j))
-            if k == 'CELL':
+            d = ftime(jobs[j][1][pos[j]][1] if k not in LIGHT else in_light(j, k))
+            if k in LIGHT:
                 wait.remove(q)
                 heapq.heapify(wait)
             if cfg['mtbf'] and rng.random() < d / 3600 / cfg['mtbf']:
@@ -744,9 +816,9 @@ def run(D, cfg, seed=0, log=None):
     hand = sum(v * HAND[k] for k, v in busy.items() if k != 'GATE') / 3600
     n_ = M_ // 8
     n_shop = max(2, math.ceil(n_ * hand / (shop * M_) / LOAD) / n_)
-    ops_ = max(
-        1, math.ceil(cap['MILL'] / 3)
-    )  # paid in 8 hour shifts, so one more person on one of three shifts is a third. Goods in (GATE) is booked by the manager
+    # paid in 8 hour shifts, so one more person on one of three shifts is a third. Goods in (GATE) is booked by the manager.
+    # Without a used mill one machinist sets the own mills up by day
+    ops_ = max(1, math.ceil(cap['MILL'] / 3)) if cap['MILL'] else 1 / n_
     H_ = dict(
         machinist=ops_ * M_ * shop,
         helper=(n_shop - ops_) * M_ * shop,
@@ -770,6 +842,7 @@ def run(D, cfg, seed=0, log=None):
     if log is not None:
         log.append(people)
     return dict(
+        milled_away=milled_away,
         days=end / DAY,
         parts=parts_end / DAY,
         frames=built['Local-frames'] / DAY,

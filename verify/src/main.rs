@@ -70,13 +70,15 @@ fn main() -> ExitCode {
             models::motorcell::every(&d)
         }
         "mill" if rest.iter().any(|r| r == "stiff") => {
-            models::millcell::stiff(&d);
+            let long = rest.iter().any(|r| r == "long");
+            models::millcell::stiff(&d, if long { &models::longmill::LONG } else { &models::chatter::SMALL });
             true
         }
         "mill" if rest.iter().any(|r| r == "proof") => {
-            models::milling::prove(&d);
+            models::milling::prove(&d, if rest.iter().any(|r| r == "long") { "LongMill" } else { "Mill" });
             true
         }
+        "mill" if rest.iter().any(|r| r == "long") => models::longmill::every(&d),
         "mill" => models::millcell::every(&d),
         "linear" => models::linear::every(&d),
         "lathe" => models::turning::every(&d),

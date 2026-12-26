@@ -10,7 +10,7 @@ The [project board](https://github.com/orgs/rekursion-co/projects/1) is made fro
 | [trials.csv](trials.csv) and [design/Papers/trials.csv](../design/Papers/trials.csv) | 25 process trials and 21 part trials | `type: trial` |
 | [self_build.csv](self_build.csv) | The long list until the factory can make itself | `type: self-build` |
 | [sourced.csv](sourced.csv) | Everything that is still bought, in 26 families, with the price and what it would take to make it. From `python tools/sourced.py` | |
-| [module_choice.csv](module_choice.csv) | Modules that we compared before [N21](../design/Modules/N21/README.md) (round 1) and [N22](../design/Modules/N22/README.md) (round 2) were drawn, the [lathe cell](../design/Lathe/README.md) (round 3) and the [gauge cell](../design/Gauge/README.md) (round 4) | |
+| [module_choice.csv](module_choice.csv) | Modules that we compared before [N21](../design/Modules/N21/README.md) (round 1) and [N22](../design/Modules/N22/README.md) (round 2) were drawn, the [lathe cell](../design/Lathe/README.md) and the [long mill](../design/LongMill/README.md) (round 3) and the [gauge cell](../design/Gauge/README.md) (round 4). Two that lost were [worked out further](studies/README.md) | |
 | [projects.csv](projects.csv) | 22 useful kinds of circuit boards and what the line needs to finish them alone | |
 | [price_with_boards.csv](price_with_boards.csv) | Price of one factory step by step, with our own boards, with our own sensors and N22, and with N21 | |
 

@@ -85,10 +85,27 @@ def draw(out, hide, texts, home=HOME, seen=(-22, 32), more=(), halo=False):
             y0, y1 = max(int(y[f].min()), 0), min(int(y[f].max()) + 2, HIGH * FINE)
             if x0 >= x1 or y0 >= y1:
                 continue
-            gy, gx = np.mgrid[y0:y1, x0:x1] + 0.5
+            # only the pixels at and round the triangle: the same picture, much sooner
+            if (x1 - x0) * (y1 - y0) > 20000:
+                mask = np.zeros((y1 - y0, x1 - x0), np.uint8)
+                corners = np.round(np.stack([x[f] - x0, y[f] - y0], 1)).astype(np.int32)
+                cv2.fillConvexPoly(mask, corners, 1)
+                cv2.polylines(mask, [corners], True, 1, 5)
+                gy, gx = np.nonzero(mask)
+                spot = (gy + y0, gx + x0)
+                gy, gx = gy + y0 + 0.5, gx + x0 + 0.5
+            else:
+                spot = None
+                gy, gx = np.mgrid[y0:y1, x0:x1] + 0.5
             a = ((x[f[1]] - gx) * (y[f[2]] - gy) - (x[f[2]] - gx) * (y[f[1]] - gy)) / area
             b = ((x[f[2]] - gx) * (y[f[0]] - gy) - (x[f[0]] - gx) * (y[f[2]] - gy)) / area
             far = a * z[f[0]] + b * z[f[1]] + (1 - a - b) * z[f[2]]
+            if spot:
+                hit = (a >= 0) & (b >= 0) & (a + b <= 1) & (far < depth[spot])
+                spot = (spot[0][hit], spot[1][hit])
+                depth[spot] = far[hit]
+                picture[spot] = np.array(colour) * (0.45 + 0.55 * max(n @ light, 0))
+                continue
             near = depth[y0:y1, x0:x1]
             hit = (a >= 0) & (b >= 0) & (a + b <= 1) & (far < near)
             near[hit] = far[hit]

@@ -17,6 +17,8 @@ OUT = pathlib.Path(__file__).with_name('selfbuild.csv')
 # largest part each machine of the factory can make, in mm, sorted from long to short. From the travels in design/data/axes.csv
 MILL = (84, 70, 35)
 CELL = (468, 236, 100)  # the mill cell of design/Mill, the room for blanks on its pallet
+LONG = (2400, 600, 135)  # the long mill of design/LongMill, beside the line
+BAR = (3000, 120, 120)  # holes in a bar that is turned end for end there
 PRINTER = (100, 80, 60)
 FOLDER = (180, 140, 1)
 SCREW = 3  # largest thread the screwdriver N11 has a bit for
@@ -65,7 +67,9 @@ def way(size, material):
         return 'mill H-Mill-drill'
     if fits(size, CELL):
         return 'mill cell'
-    return 'too big for both mills'
+    if fits(size, LONG) or fits(size, BAR):
+        return 'long mill'
+    return 'too big for every mill'
 
 
 def main():
