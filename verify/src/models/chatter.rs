@@ -6,7 +6,7 @@
 //! come from Tyler, Troutman and Schmitz, Precision Engineering 46 (2016) 73-80. `play` runs the same cut tooth by tooth in
 //! time and must agree. Positions of the parts are read from design/Mill/data.
 
-use std::f64::consts::PI;
+use std::f64::consts::{FRAC_1_SQRT_2, PI};
 
 use super::beams::{ALUMINIUM, CARBIDE, Grid, MINERAL, P3, STEEL, Section};
 use super::motorcell::Cell;
@@ -172,10 +172,10 @@ pub fn frame(c: &Cell, s: Stand, t: &Cutter, guess: &Guess) -> Frame {
         spring::JOINT.1 * q,
         spring::JOINT.1 * q,
     ]; // fmt: skip
-    for i in 0..2 {
-        g.spring(Some(bed[0]), foot[i], g.at[foot[i]], joint);
-        g.beam(foot[i], head[i], &leg, ux);
-        g.spring(Some(head[i]), span[2 * i], g.at[head[i]], joint);
+    for (i, (low, high)) in foot.into_iter().zip(head).enumerate() {
+        g.spring(Some(bed[0]), low, g.at[low], joint);
+        g.beam(low, high, &leg, ux);
+        g.spring(Some(high), span[2 * i], g.at[high], joint);
     }
     g.tag = "beam";
     let tube =
@@ -563,7 +563,7 @@ fn answers(c: &Cell, t: &Cutter, guess: &Guess) -> Vec<Answer> {
     let mut out = vec![];
     for s in stands(t) {
         let w = frame(c, s, t, guess).swings();
-        for (s, c) in [(0.0, 1.0), (1.0, 0.0), (0.7071, 0.7071), (0.7071, -0.7071)] {
+        for (s, c) in [(0.0, 1.0), (1.0, 0.0), (FRAC_1_SQRT_2, FRAC_1_SQRT_2), (FRAC_1_SQRT_2, -FRAC_1_SQRT_2)] {
             let turned: Vec<[f64; 4]> =
                 w.iter().map(|m| [m[0], m[1] * c + m[2] * s, m[2] * c - m[1] * s, m[3]]).collect();
             out.push(Answer::new(&turned, guess.damping));

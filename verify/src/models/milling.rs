@@ -377,7 +377,7 @@ pub fn play(text: &str, grid: f64, depth: &dyn Fn(&str) -> Option<f64>, end: Opt
                 'G' if *v == 0.0 => fast = true,
                 'G' if *v == 1.0 => fast = false,
                 'F' => rate = *v,
-                'X' | 'Y' | 'Z' => {
+                'X'..='Z' => {
                     to[(*k as u8 - b'X') as usize] = *v;
                     moved = true;
                 }
@@ -600,7 +600,8 @@ fn programs(d: &Design) -> Vec<Finding> {
             bad.push(format!("{n}: {}", &r["faults"]));
         }
         let now = work.iter().find(|w| &w["program"] == *n).map_or(f64::NAN, |w| w.f("seconds"));
-        if !((now / r.f("plan_s") - 1.0).abs() < 0.01) {
+        let same = (now / r.f("plan_s") - 1.0).abs() < 0.01; // false too if the program is gone
+        if !same {
             bad.push(format!("{n} was planned again after the proof"));
         }
         over.see(r.f("over_mm3"), *n);

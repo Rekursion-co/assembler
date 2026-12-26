@@ -315,13 +315,12 @@ fn up(l: &[f64], n: usize, v: &mut [f64]) {
     for i in (0..n).rev() {
         v[i] /= l[i * n + i];
         let x = v[i];
-        for j in 0..i {
-            v[j] -= l[i * n + j] * x;
-        }
+        v[..i].iter_mut().zip(&l[i * n..]).for_each(|(v, l)| *v -= l * x);
     }
 }
 
 /// Eigenvalues and vectors (as columns) of a symmetric matrix: first to three diagonals with mirrors, then with turns.
+#[allow(clippy::needless_range_loop)] // rows and columns by number, as in the textbook
 fn eigen(mut v: Vec<f64>, n: usize) -> (Vec<f64>, Vec<f64>) {
     let (mut d, mut e) = (vec![0.0; n], vec![0.0; n]);
     let at = |i: usize, j: usize| i * n + j;

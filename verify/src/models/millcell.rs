@@ -16,6 +16,7 @@ fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
 /// Stiffness, vibrations and safe depths, for people who change the design.
 pub fn stiff(d: &Design) {
     use super::chatter::*;
+    use std::f64::consts::TAU;
     let c = Cell::of(d, "Mill");
     for t in mills(d).iter().filter(|t| ["E10", "H10X"].contains(&t.id.as_str())) {
         for s in stands(t) {
@@ -34,18 +35,18 @@ pub fn stiff(d: &Design) {
                 .iter()
                 .filter(|m| (m[0] / m[3]).powi(2) < 60e6)
                 .take(5)
-                .map(|m| format!("{:.0} Hz {:.0}", m[0] / 6.283, 1e-6 * (m[0] / m[3]).powi(2)))
+                .map(|m| format!("{:.0} Hz {:.0}", m[0] / TAU, 1e-6 * (m[0] / m[3]).powi(2)))
                 .collect();
             println!("    along z: {}", z.join(", "));
             println!(
                 "    slowest: {}",
-                w.iter().take(6).map(|m| format!("{:.0}", m[0] / 6.283)).collect::<Vec<_>>().join(" ")
+                w.iter().take(6).map(|m| format!("{:.0}", m[0] / TAU)).collect::<Vec<_>>().join(" ")
             );
             w.sort_by(|a, b| ((b[1].hypot(b[2])) / b[0]).total_cmp(&(a[1].hypot(a[2]) / a[0])));
             let show = |m: &[f64; 4]| {
                 format!(
                     "{:.0} Hz {:.1}/{:.1} N/um",
-                    m[0] / 6.283,
+                    m[0] / TAU,
                     1e-6 * (m[0] / m[1]).powi(2),
                     1e-6 * (m[0] / m[2]).powi(2)
                 )
