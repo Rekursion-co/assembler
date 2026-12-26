@@ -379,7 +379,8 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
         }
     }
     // the cells and the extractors have motors too
-    for (folder, kind, times) in [("Mill", "mill cell", 1.0), ("Motors", "motor cell", 1.0), ("Extractor", "shop", 2.0)] {
+    for (folder, kind, times) in [("Mill", "mill cell", 1.0), ("Motors", "motor cell", 1.0), ("Extractor", "shop", 2.0)]
+    {
         let mut motors: BTreeMap<String, f64> = BTreeMap::new();
         for r in d.rows(&format!("{folder}/data/parts.csv")).iter() {
             if &r["make"] == "buy" && re(r"^(M\d\d[A-Z]?|A15L?)$").is_match(&r["material"]) {
@@ -388,7 +389,9 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
         }
         for (motor, n) in motors {
             let made: f64 = (list.iter())
-                .filter(|l| &l["kind"] == kind && l["made"].starts_with(&motor) && (l["made"] == motor || motor == "M36"))
+                .filter(|l| {
+                    &l["kind"] == kind && l["made"].starts_with(&motor) && (l["made"] == motor || motor == "M36")
+                })
                 .map(|l| l.f("pieces"))
                 .sum();
             all += n;

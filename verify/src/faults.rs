@@ -750,11 +750,21 @@ pub fn list() -> Vec<Fault> {
     );
     plant("hoses 80 mm wide", "Motors/inputs/air.csv", every(times("pipe_mm", 0.8)), "fast.fan_air");
     plant("fans that turn a tenth faster", fans, every(times("rpm", 1.1)), "fast.fan_torque");
-    plant("a drive that uses two thirds of the voltage", "Motors/inputs/magnet_motors.csv", every(times("use", 0.85)), "fast.fan_volts");
+    plant(
+        "a drive that uses two thirds of the voltage",
+        "Motors/inputs/magnet_motors.csv",
+        every(times("use", 0.85)),
+        "fast.fan_volts",
+    );
     plant("fan motors on a plate without air", fast, value("fan_body_K_W", 3.0), "fast.fan_heat");
     plant("wheels of a metal half as strong", fast, value("wheel_MPa", 0.5), "fast.fan_wheel");
     plant("a drive with 60 A for the spindle", fast, value("drive_A", 0.86), "fast.spindle_torque");
-    plant("a supply with 36 V for the spindle", "Motors/inputs/magnet_motors.csv", every(times("supply_V", 0.75)), "fast.spindle_volts");
+    plant(
+        "a supply with 36 V for the spindle",
+        "Motors/inputs/magnet_motors.csv",
+        every(times("supply_V", 0.75)),
+        "fast.spindle_volts",
+    );
     plant("a drive that ends at 500 Hz", fast, value("drive_Hz", 0.71), "fast.spindle_slow");
     plant("a spindle motor whose resin has air in it", fast, value("resin_W_mK", 0.15), "fast.spindle_heat");
     plant("a supply with 1,000 W for the spindle", fast, value("supply_W", 0.66), "fast.spindle_power");

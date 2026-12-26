@@ -266,8 +266,7 @@ fn price(d: &Design) -> Vec<Finding> {
             _ if &r["material"] == "mineral" => r.f("kg") * kg("mineral"),
             _ => r.f("kg") * kg("steel") * 1.4,
         };
-        steps +=
-            (&r["make"] == "buy" && ["M42", "M57"].iter().any(|m| r["material"].starts_with(m))) as u8 as f64;
+        steps += (&r["make"] == "buy" && ["M42", "M57"].iter().any(|m| r["material"].starts_with(m))) as u8 as f64;
     }
     let set: f64 = d.rows("Mill/inputs/cutters.csv").iter().map(|r| r.f("usd")).sum();
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();

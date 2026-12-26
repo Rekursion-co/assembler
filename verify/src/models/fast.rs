@@ -141,7 +141,10 @@ fn fans(d: &Design) -> Vec<Finding> {
         let long = size * fast(d, "blade_wide");
         let bend = 2700.0 * turn * turn * size / 2.0 * long * long / (2.0 * fast(d, "blade_mm") / 1000.0);
         let disc = 0.41 * 2700.0 * (turn * size / 2.0).powi(2) * 2.0; // the discs carry the blades too
-        wheel.see(fast(d, "wheel_MPa") * 1e6 / (bend + disc), format!("{duty}, {:.0} m/s at the rim", turn * size / 2.0));
+        wheel.see(
+            fast(d, "wheel_MPa") * 1e6 / (bend + disc),
+            format!("{duty}, {:.0} m/s at the rim", turn * size / 2.0),
+        );
     }
     vec![
         most("fast.fan_laws", "Measured points of a fan away from its points at 3,000 rpm, scaled by the laws of fans", laws.value(), "%", 5.0)
@@ -228,7 +231,8 @@ fn disc(d: &Design, s: f64) -> f64 {
     let (out, t, cone) = (v("spring_out"), v("spring_thick"), v("spring_cone"));
     let k = out / v("spring_in");
     let shape = ((k - 1.0) / k).powi(2) / ((k + 1.0) / (k - 1.0) - 2.0 / k.ln()) / PI;
-    4.0 * 206_000.0 / (1.0 - 0.09) * t.powi(4) / (shape * out * out) * (s / t)
+    4.0 * 206_000.0 / (1.0 - 0.09) * t.powi(4) / (shape * out * out)
+        * (s / t)
         * ((cone / t - s / t) * (cone / t - s / t / 2.0) + 1.0)
 }
 
@@ -270,10 +274,17 @@ fn mill(d: &Design) -> Vec<Finding> {
     let hoop = pull * s.split * s.poles * s.block / (2.0 * PI) / band + 2000.0 * (turn * s.corner()).powi(2);
 
     let rows = d.rows("Mill/inputs/spindle_shaft.csv");
-    let parts: Vec<[f64; 4]> =
-        rows.iter().map(|r| ["from", "to", "outer", "inner"].map(|k| r.f(k) / 1000.0)).collect();
+    let parts: Vec<[f64; 4]> = rows.iter().map(|r| ["from", "to", "outer", "inner"].map(|k| r.f(k) / 1000.0)).collect();
     let (front, rear) = (v("front_N_m"), v("rear_N_m"));
-    let own = shaft(&parts, &[(v("front_1") / 1e3, front), (v("front_2") / 1e3, front), (v("front_3") / 1e3, front), (v("rear") / 1e3, rear)]);
+    let own = shaft(
+        &parts,
+        &[
+            (v("front_1") / 1e3, front),
+            (v("front_2") / 1e3, front),
+            (v("front_3") / 1e3, front),
+            (v("rear") / 1e3, rear),
+        ],
+    );
     // the shaft that chatter.rs counts on: 32 mm outside, 10 mm inside, rear bearings 180 mm behind the nose
     let counted = shaft(&[[0.0, 0.18, 0.032, 0.010]], &[(0.014, front), (0.034, front), (0.18, rear)]);
     let mut soft = Worst::least();
@@ -283,9 +294,9 @@ fn mill(d: &Design) -> Vec<Finding> {
         soft.see(a / b, at);
     }
     let mut spun = own;
-    let node = |g: &Grid, z: f64| (0..g.at.len()).min_by(|a, b| {
-        (g.at[*a][2] - z).abs().total_cmp(&(g.at[*b][2] - z).abs())
-    }).unwrap();
+    let node = |g: &Grid, z: f64| {
+        (0..g.at.len()).min_by(|a, b| (g.at[*a][2] - z).abs().total_cmp(&(g.at[*b][2] - z).abs())).unwrap()
+    };
     let blocks = MAGNET * s.magnet * s.block * s.long * s.split * s.poles;
     let under = rows.iter().find(|r| r["what"].contains("magnets")).expect("the flats of the magnets");
     for z in [under.f("from") / 1e3, under.f("to") / 1e3] {
@@ -302,54 +313,136 @@ fn mill(d: &Design) -> Vec<Finding> {
     let press = v("pistons") * v("piston_mm2") * v("air_MPa");
     let ndm = top * (35.0 + 62.0) / 2.0;
     vec![
-        least("fast.spindle_torque", "Current of the drive over the current of an unlucky M60S in the hardest cut", torque.value(), "x", 1.05)
-            .worst(torque.at)
-            .basis("every cut of Mill/data/loads.csv with the pressures of metals.csv, field of the motor from made.rs"),
-        most("fast.spindle_volts", "Share of the usable voltage that the spindle motor needs", volts.value(), "x", 0.98)
-            .worst(volts.at)
-            .basis("48 V supply, 10 % less at the motor")
-            .note("The maker of the drive recommends 700 Hz at most, which is 21,000 rpm"),
-        most("fast.spindle_slow", "Time that the programs lose because the drive ends at 21,000 rpm and not at 24,000", 100.0 * lost, "%", 1.0)
-            .worst(format!("{cap:.0} rpm at {:.0} Hz", fast(d, "drive_Hz")))
-            .basis("Mill/data/loads.csv and depths.csv. The feed falls with the speed, so each tooth cuts as much as before"),
-        most("fast.spindle_heat", "Winding of the spindle motor if the hardest cut never ended", heat.value().map(|v| round(v, 1)), "°C", 130.0)
-            .worst(heat.at)
-            .basis("water of 50 °C round the stack, winding cast in filled epoxy")
-            .note(format!("The programs need {mean:.2} Nm on average, as root of the mean square")),
-        most("fast.spindle_power", "Cutting time in which the programs want more power than the supply gives", 100.0 * short / hours, "%", 0.1)
-            .worst(power.at)
-            .basis("every cut of Mill/data/loads.csv, supply of 1,512 W without a fan")
-            .note("In these moments the drive holds its limit and the cutter turns a little slower"),
-        least("fast.spindle_glue", "Strength of the glue over the pull of the magnets at 1.2 times the top speed", v("glue_MPa") * 1e6 / pull, "x", 2.0)
-            .worst(format!("{:.1} N/mm² at {:.0} rpm", pull / 1e6, turn * 30.0 / PI))
-            .basis("weight of a block on its circle, glue alone"),
-        least("fast.spindle_band", "Strength of the band of glass fibre if no glue held", v("band_MPa") * 1e6 / hoop, "x", 2.0)
-            .worst(format!("{:.0} N/mm² in a band of {:.1} mm", hoop / 1e6, band * 1000.0))
-            .basis("thin ring under pressure from inside"),
-        least("fast.spindle_critical", "First speed at which the shaft swings over the top speed", first / top, "x", 1.5)
-            .worst(format!("{first:.0} rpm"))
-            .basis("beams on springs with holder, magnets and drawbar. Without gyroscopic effect"),
-        least("fast.spindle_stiff", "Stiffness of the own shaft over the one that the plan of the mill counts on", soft.value(), "x", 0.9)
-            .worst(soft.at)
-            .basis("Mill/inputs/spindle_shaft.csv on three front bearings, against 32 mm on two in chatter.rs")
-            .note("The plan of the mill holds even if everything is 15 % softer, see chatter.bad_day"),
-        most("fast.spindle_bearings", "Speed of the front bearings over what grease allows", ndm / v("bearing_ndm"), "x", 1.0)
-            .worst(format!("7007 with ceramic balls, {ndm:.0} mm/min"))
-            .basis("mean diameter times 24,000 rpm, limit from a data sheet less a quarter for three bearings in a row"),
-        least("fast.spindle_grip", "Pull of the disc springs on the tool holder over the pull it needs", disc(d, set) / v("pull_N"), "x", 1.1)
-            .worst(format!("{:.0} N", disc(d, set)))
-            .basis("DIN 2092, 28 x 14.2 x 1.5"),
-        least("fast.spindle_release", "Force of the air pistons over the springs when the tool comes out", press / disc(d, open), "x", 1.3)
-            .worst(format!("{press:.0} N against {:.0} N", disc(d, open)))
-            .basis("two pistons at 6 bar"),
-        most("fast.spindle_springs", "Way of the disc springs with the tool out, share of their free cone", open / v("spring_cone"), "x", 0.75)
-            .basis("up to three quarters they last for millions of tool changes, DIN 2093"),
+        least(
+            "fast.spindle_torque",
+            "Current of the drive over the current of an unlucky M60S in the hardest cut",
+            torque.value(),
+            "x",
+            1.05,
+        )
+        .worst(torque.at)
+        .basis("every cut of Mill/data/loads.csv with the pressures of metals.csv, field of the motor from made.rs"),
+        most(
+            "fast.spindle_volts",
+            "Share of the usable voltage that the spindle motor needs",
+            volts.value(),
+            "x",
+            0.98,
+        )
+        .worst(volts.at)
+        .basis("48 V supply, 10 % less at the motor")
+        .note("The maker of the drive recommends 700 Hz at most, which is 21,000 rpm"),
+        most(
+            "fast.spindle_slow",
+            "Time that the programs lose because the drive ends at 21,000 rpm and not at 24,000",
+            100.0 * lost,
+            "%",
+            1.0,
+        )
+        .worst(format!("{cap:.0} rpm at {:.0} Hz", fast(d, "drive_Hz")))
+        .basis(
+            "Mill/data/loads.csv and depths.csv. The feed falls with the speed, so each tooth cuts as much as before",
+        ),
+        most(
+            "fast.spindle_heat",
+            "Winding of the spindle motor if the hardest cut never ended",
+            heat.value().map(|v| round(v, 1)),
+            "°C",
+            130.0,
+        )
+        .worst(heat.at)
+        .basis("water of 50 °C round the stack, winding cast in filled epoxy")
+        .note(format!("The programs need {mean:.2} Nm on average, as root of the mean square")),
+        most(
+            "fast.spindle_power",
+            "Cutting time in which the programs want more power than the supply gives",
+            100.0 * short / hours,
+            "%",
+            0.1,
+        )
+        .worst(power.at)
+        .basis("every cut of Mill/data/loads.csv, supply of 1,512 W without a fan")
+        .note("In these moments the drive holds its limit and the cutter turns a little slower"),
+        least(
+            "fast.spindle_glue",
+            "Strength of the glue over the pull of the magnets at 1.2 times the top speed",
+            v("glue_MPa") * 1e6 / pull,
+            "x",
+            2.0,
+        )
+        .worst(format!("{:.1} N/mm² at {:.0} rpm", pull / 1e6, turn * 30.0 / PI))
+        .basis("weight of a block on its circle, glue alone"),
+        least(
+            "fast.spindle_band",
+            "Strength of the band of glass fibre if no glue held",
+            v("band_MPa") * 1e6 / hoop,
+            "x",
+            2.0,
+        )
+        .worst(format!("{:.0} N/mm² in a band of {:.1} mm", hoop / 1e6, band * 1000.0))
+        .basis("thin ring under pressure from inside"),
+        least(
+            "fast.spindle_critical",
+            "First speed at which the shaft swings over the top speed",
+            first / top,
+            "x",
+            1.5,
+        )
+        .worst(format!("{first:.0} rpm"))
+        .basis("beams on springs with holder, magnets and drawbar. Without gyroscopic effect"),
+        least(
+            "fast.spindle_stiff",
+            "Stiffness of the own shaft over the one that the plan of the mill counts on",
+            soft.value(),
+            "x",
+            0.9,
+        )
+        .worst(soft.at)
+        .basis("Mill/inputs/spindle_shaft.csv on three front bearings, against 32 mm on two in chatter.rs")
+        .note("The plan of the mill holds even if everything is 15 % softer, see chatter.bad_day"),
+        most(
+            "fast.spindle_bearings",
+            "Speed of the front bearings over what grease allows",
+            ndm / v("bearing_ndm"),
+            "x",
+            1.0,
+        )
+        .worst(format!("7007 with ceramic balls, {ndm:.0} mm/min"))
+        .basis("mean diameter times 24,000 rpm, limit from a data sheet less a quarter for three bearings in a row"),
+        least(
+            "fast.spindle_grip",
+            "Pull of the disc springs on the tool holder over the pull it needs",
+            disc(d, set) / v("pull_N"),
+            "x",
+            1.1,
+        )
+        .worst(format!("{:.0} N", disc(d, set)))
+        .basis("DIN 2092, 28 x 14.2 x 1.5"),
+        least(
+            "fast.spindle_release",
+            "Force of the air pistons over the springs when the tool comes out",
+            press / disc(d, open),
+            "x",
+            1.3,
+        )
+        .worst(format!("{press:.0} N against {:.0} N", disc(d, open)))
+        .basis("two pistons at 6 bar"),
+        most(
+            "fast.spindle_springs",
+            "Way of the disc springs with the tool out, share of their free cone",
+            open / v("spring_cone"),
+            "x",
+            0.75,
+        )
+        .basis("up to three quarters they last for millions of tool changes, DIN 2093"),
     ]
 }
 
 /// Every bought thing that names a motor is replaced, or a line says why it is not.
 fn hidden(d: &Design) -> Finding {
-    let names = re(r"(?i)\b(motors?|servo|stepper|gearmotor|spindle|fans?|pumps?|extractor|compressor|suction unit|cooler|fridge|blower|used mill|used lathe|used band saw|first used|second used|third used|printer|forklift|hoist|welder|actuator|gripper)\b");
+    let names = re(
+        r"(?i)\b(motors?|servo|stepper|gearmotor|spindle|fans?|pumps?|extractor|compressor|suction unit|cooler|fridge|blower|used mill|used lathe|used band saw|first used|second used|third used|printer|forklift|hoist|welder|actuator|gripper)\b",
+    );
     let (own, known) = (d.rows("Motors/inputs/replaces.csv"), d.rows("Motors/inputs/hidden.csv"));
     let mut bad = vec![];
     let mut seen = 0;
@@ -361,7 +454,8 @@ fn hidden(d: &Design) -> Finding {
         seen += 1;
         let made = |r: &Row| {
             let short = r["bought"].split_whitespace().next().unwrap_or("-");
-            &r["made"] == name || (!r["price_line"].is_empty() && name.starts_with(&r["price_line"]))
+            &r["made"] == name
+                || (!r["price_line"].is_empty() && name.starts_with(&r["price_line"]))
                 || (short.len() > 3 && text.contains(&r["bought"]))
         };
         let told = |r: &Row| re(&format!("(?i){}", &r["match"])).is_match(&text);
