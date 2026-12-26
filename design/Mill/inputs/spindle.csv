@@ -1,0 +1,23 @@
+name,value,unit,basis
+overspeed,1.2,x,usual test of a rotor
+glue_MPa,8,N/mm2,"toughened epoxy at 80 °C, a third of its strength at 20 °C. Assumption"
+band_MPa,900,N/mm2,"glass fibre in epoxy, along the fibre, usual value"
+front_1,12.5,mm,from the nose to the middle of the first bearing 7007
+front_2,27,mm,to the second one close behind it
+front_3,58,mm,to the third one. A ring between them holds them apart and the shaft straight
+rear,149,mm,to the middle of the rear pair 7003
+front_N_m,80000000,N/m,"one front bearing across, the same as in verify/src/models/chatter.rs, which counts on two"
+rear_N_m,50000000,N/m,"rear pair across, the same"
+bearing_ndm,1237000,mm/min,"34,000 rpm with grease for a hybrid bearing HCB7007-C-T-P4S (kugellager-express.de) times 48.5 mm, less a quarter for three in a row (assumption)"
+bearing_W,30,W,"friction of all bearings at 24,000 rpm, assumption"
+pull_N,1800,N,"force on the pull stud of the tool holder, assumption for a cone ISO 20"
+spring_out,28,mm,"disc spring DIN 2093, 28 x 14.2 x 1.5, free height 2.15 mm"
+spring_in,14.2,mm,same
+spring_thick,1.5,mm,same
+spring_cone,0.65,mm,same: free height less thickness
+springs,24,,"one behind the other, alternating"
+spring_set,0.36,mm,each one pressed together while a tool is held
+open_mm,2.4,mm,way of the drawbar that lets the tool go
+piston_mm2,3757,mm2,ring of 72 mm outside and 20 mm inside
+pistons,2,,one behind the other
+air_MPa,0.6,N/mm2,air tank of the cell after its regulator

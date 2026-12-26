@@ -1,0 +1,9 @@
+item,usd,kg,how,source
+M60F,30,0.97,made,"own motor, material only, design/Motors/inputs/motor_parts.csv"
+shaft of the motor,0,0.05,made,part of the motor
+drive 48 V 40 A,149,0.05,exact,"ODrive S1, shop.odriverobotics.com seen 26 December 2026"
+supply 48 V 750 W,215,1.1,guess,"Mean Well UHP-750-48, no fan inside. The larger UHP-1500-48 costs US$351 to 427"
+filter cartridge,45,0.9,guess,"polyester, class M, 1.5 m2 or more, can be washed"
+pressure switch,14,0.05,similar,"20 to 200 Pa, design/inputs/buy_as.csv"
+rubber foot,1.5,0.03,guess,
+seal,3,0.05,guess,foam strip

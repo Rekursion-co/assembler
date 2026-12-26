@@ -1,0 +1,11 @@
+duty,piece,flow_m3_h,pipe_mm,long_m,bends,more,fixed_Pa,basis
+fumes,branch to a bench,225,100,4,2,0.5,60,Papers/Fumes.md: 225 m3/h at a bench. 60 Pa is the hole for the pressure switch
+fumes,common hose,475,100,6,2,0,0,"all hoods together, Papers/Fumes.md. Length is an assumption"
+fumes,pipe to the outside,475,150,3,1,2.5,0,entry and exit of the pipe
+chips,branch to a machine,283,100,4,2,0.5,90,"283 m3/h and 90 Pa at a hood, Papers/Fumes.md"
+chips,common hose,566,100,5,2,0,0,"two machines at the same time, assumption"
+chips,drum and loaded filter,566,150,0,0,0,400,"cartridge filter that is due for cleaning, assumption"
+chips,back into the room,566,150,0.3,0,2.5,0,entry and exit
+mill,nozzle and hose,141,50,2.5,3,2.5,0,"20 m/s carries aluminium chips. 2.5: nozzle, and chips that the air speeds up"
+mill,spark trap and loaded filter,141,100,0,0,0,500,assumption
+mill,grille to the outside of the cell,141,80,0,0,2.5,0,entry and exit

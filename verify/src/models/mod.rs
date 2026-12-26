@@ -10,6 +10,8 @@ pub mod beams;
 pub mod chatter;
 pub mod cost;
 pub mod electrical;
+pub mod extractor;
+pub mod fast;
 pub mod heat;
 pub mod maker;
 pub mod making;
@@ -27,7 +29,7 @@ pub mod vision;
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 17] = [
+pub const ALL: [(&str, Model); 19] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -45,6 +47,8 @@ pub const ALL: [(&str, Model); 17] = [
     ("millcell", millcell::run),
     ("chatter", chatter::run),
     ("milling", milling::run),
+    ("extractor", extractor::run),
+    ("fast", fast::run),
 ];
 
 /// Runs the models of some areas, or all if none is named, side by side.

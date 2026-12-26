@@ -288,3 +288,7 @@ M5,25,5348.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5348.0,2933.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5864.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side 2
 M5,25,5864.0,2933.0,442.0,0 0 -1,1,Store yoke + Store side 2
+M4,14,5021.4,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,14,5021.4,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,14,5052.6,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,14,5052.6,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor

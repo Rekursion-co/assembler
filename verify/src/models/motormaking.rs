@@ -72,7 +72,7 @@ fn cores(d: &Design) -> Vec<Core> {
             turns: f("slots") * f("turns"),
             wire: f("wire"),
             seat: (f("shaft") * 1.9, 4.0),
-            gap: f("bore") - f("flat").hypot(f("block") / 2.0),
+            gap: f("bore") - f("flat").hypot(f("block") / 2.0) - f("band"),
             row: r.clone(),
         });
     }
@@ -101,8 +101,8 @@ impl Core {
             all.extend(vec![deep; (2.0 * b) as usize]);
         } else {
             all.extend(vec![2.0 * PI * self.bore / self.slots * 0.8; self.slots as usize]);
-            let poles = self.row.f("poles");
-            all.extend(vec![2.0 * self.rotor * (PI / poles).tan(); poles as usize]);
+            let sides = self.row.f("poles") * self.row.f("split");
+            all.extend(vec![2.0 * self.rotor * (PI / sides).tan(); sides as usize]);
         }
         all.extend(ring(self.row.f("shaft") / 2.0));
         all.extend(vec![2.5; 16]); // four screw holes
@@ -478,7 +478,10 @@ fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
     let lines = d.rows("data/cost_lines.csv");
     let (mut material, mut bought, mut steel, mut copper) = (0.0, 0.0, 0.0, 0.0);
     let own = d.rows("Motors/data/motors.csv");
-    for r in d.rows("Motors/inputs/replaces.csv").iter() {
+    // the motors of the cells and extractors are in the prices of those
+    let own_units = ["mill cell", "motor cell", "shop"];
+    let replaces = d.rows("Motors/inputs/replaces.csv");
+    for r in replaces.iter().filter(|r| !own_units.contains(&&r["kind"])) {
         let (n, c) = (r.f("pieces"), core_of(all, &r["made"]));
         // the strip is 72 mm wide, one blank for the stator and one for the rotor behind each other
         let strip = c.sheets(p("sheet")) * 72.0 * (2.0 * c.half + 2.0 * c.bore + 6.0) * p("sheet") * STEEL;

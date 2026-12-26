@@ -1,0 +1,4 @@
+duty,wheel_mm,rpm,motor,pieces,where
+fumes,152,7000,M60F,1,"design/Extractor, air goes outside"
+chips,152,9000,M60F,1,design/Extractor behind a drum with filter
+mill,118,12000,M60F,1,"design/Mill, over the chip bin"

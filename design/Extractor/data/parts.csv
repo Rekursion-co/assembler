@@ -1,0 +1,32 @@
+no,name,group,make,material,size,kg,usd,note
+1,Drum,base,sheet,S275,430x380x496,9.6,,"steel drum of 60 litres with a pipe for a hose of 100 mm. The inlet meets the wall at a slant, so that the air turns round"
+2,Foot,base,buy,rubber foot,40x40x12,0.03,1.5,
+3,Foot 2,base,buy,rubber foot,40x40x12,0.03,1.5,
+4,Foot 3,base,buy,rubber foot,40x40x12,0.03,1.5,
+5,Lid,base,mill,EN AW-6082,392x392x8,2.346,,carries fan and filter
+6,Lid seal,base,buy,EPDM,392x392x2,0.0454,3,
+7,Filter cartridge,base,buy,filter cartridge,200x200x316,0.9,45,
+8,Filter seal,base,buy,EPDM,200x200x4,0.0851,3,
+9,Filter plate,base,sheet,S275,200x200x3,0.7398,,closes the cartridge below
+10,Filter arm,base,bar,S275,40.1x20x6,0.0362,,
+11,Filter rod,base,bar,S275,6x6x340,0.0755,,threaded rod M6 with a nut below
+12,Filter arm 2,base,bar,S275,40.1x20x6,0.0362,,
+13,Filter rod 2,base,bar,S275,6x6x340,0.0755,,threaded rod M6 with a nut below
+14,Inlet ring,base,print,PETG,150x150x17,0.0797,,"rounded inside, reaches 5 mm into the wheel"
+15,Box wall left,base,sheet,S275,2x300x80,0.3768,,
+16,Box wall back,base,sheet,S275,298x2x80,0.3743,,
+17,Box wall front,base,sheet,S275,298x2x80,0.3743,,
+18,Box wall outlet,base,sheet,S275,2x296x80,0.096,,
+19,Outlet,base,sheet,S275,110x252x150,1.1,,from 244 x 72 mm to a pipe of 150 mm
+20,Motor plate,base,mill,EN AW-6082,300x300x8,1.9342,,"the air of the wheel sweeps its lower side and cools motor, drive and supply"
+21,Post,base,bar,EN AW-6082,16x16x80,0.0434,,
+22,Post 2,base,bar,EN AW-6082,16x16x80,0.0434,,
+23,Post 3,base,bar,EN AW-6082,16x16x80,0.0434,,
+24,Post 4,base,bar,EN AW-6082,16x16x80,0.0434,,
+25,Fan motor,base,buy,M60F,59.6x59.6x80,0.97,30,
+26,Motor shaft,Wheel,buy,shaft of the motor,14x14x128,0.05,0,
+27,Fan wheel,Wheel,mill,EN AW-6082,152x152x54.9,0.42,,"disc, seven blades and hub milled from one block, cover ring riveted on the blades. Balanced to G6.3"
+28,Drive,base,buy,drive 48 V 40 A,66x50x16,0.05,149,
+29,Supply,base,buy,supply 48 V 750 W,237x100x41,1.1,215,
+30,Cover,base,sheet,S275,298x298x88,2.2537,,"earthed, with slots, against touching the motor"
+31,Pressure switch,base,buy,pressure switch,36x50x32,0.05,14,

@@ -78,3 +78,4 @@ made,standard,rust,made,physics,Does every machine finish its own list with moto
 madeproduct,standard,rust,madeproduct,physics,Does one product get through the whole line with motors from the motor cell?,The same as oneproduct and made
 motorcell,quick,python,Motors/src/program.py --check,mechanical,Do the saved parts and moves of the motor cell belong to the scripts that write them?,Only that they are the newest. The models motorcell and motormaking look whether they work
 millcell,quick,python,Mill/src/program.py --check,mechanical,Do the saved parts and moves of the mill cell belong to the scripts that write them?,Only that they are the newest. The models millcell and milling look whether they work
+extractor,quick,python,Extractor/src/cell.py --check,mechanical,Do the saved parts of the extractor belong to the script that writes them?,Only that they are the newest. The models extractor and fast look whether it works

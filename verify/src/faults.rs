@@ -718,6 +718,69 @@ pub fn list() -> Vec<Fault> {
         "millcell.collisions",
     );
     plant("the beam of the mill ends early", axes, first(is("axis", "X"), more("low", 80.0)), "millcell.reach");
+    let shapes = "Extractor/data/shapes.csv";
+    let screws = "Extractor/data/screws.csv";
+    plant("a fan motor 3 mm too low", shapes, first(is("name", "Fan motor"), more("z0", -3.0)), "extractor.overlap");
+    plant("screws of the extractor 9 mm shorter", screws, every(more("long", -9.0)), "extractor.screws");
+    plant("nobody screws the fan motor on", screws, keep(|r| !r["parts"].contains("Fan motor")), "extractor.loose");
+    plant(
+        "a wheel that turns through the outlet wall",
+        shapes,
+        first(is("name", "Fan wheel"), times("r", 2.2)),
+        "extractor.collisions",
+    );
+    plant(
+        "a wheel that may not turn",
+        "Extractor/data/axes.csv",
+        first(is("axis", "Wheel"), times("high", 0.5)),
+        "extractor.reach",
+    );
+    let fast = "Motors/inputs/fast.csv";
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    let fans = "Motors/inputs/fans.csv";
+    plant(
+        "a fan that was measured wrong at one speed",
+        "Motors/proof/fan.csv",
+        every(|r| {
+            if &r["rpm"] == "1800" {
+                times("rpm", 1.1)(r);
+            }
+        }),
+        "fast.fan_laws",
+    );
+    plant("hoses 80 mm wide", "Motors/inputs/air.csv", every(times("pipe_mm", 0.8)), "fast.fan_air");
+    plant("fans that turn a tenth faster", fans, every(times("rpm", 1.1)), "fast.fan_torque");
+    plant("a drive that uses two thirds of the voltage", "Motors/inputs/magnet_motors.csv", every(times("use", 0.85)), "fast.fan_volts");
+    plant("fan motors on a plate without air", fast, value("fan_body_K_W", 3.0), "fast.fan_heat");
+    plant("wheels of a metal half as strong", fast, value("wheel_MPa", 0.5), "fast.fan_wheel");
+    plant("a drive with 60 A for the spindle", fast, value("drive_A", 0.86), "fast.spindle_torque");
+    plant("a supply with 36 V for the spindle", "Motors/inputs/magnet_motors.csv", every(times("supply_V", 0.75)), "fast.spindle_volts");
+    plant("a drive that ends at 500 Hz", fast, value("drive_Hz", 0.71), "fast.spindle_slow");
+    plant("a spindle motor whose resin has air in it", fast, value("resin_W_mK", 0.15), "fast.spindle_heat");
+    plant("a supply with 1,000 W for the spindle", fast, value("supply_W", 0.66), "fast.spindle_power");
+    let spindle = "Mill/inputs/spindle.csv";
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    plant("glue that is half as strong", spindle, value("glue_MPa", 0.5), "fast.spindle_glue");
+    plant("a band of a weaker fibre", spindle, value("band_MPa", 0.2), "fast.spindle_band");
+    let shaft = "Mill/inputs/spindle_shaft.csv";
+    plant("rear bearings of the spindle a tenth as stiff", spindle, value("rear_N_m", 0.1), "fast.spindle_critical");
+    plant("a spindle shaft 5 mm thinner", shaft, every(more("outer", -5.0)), "fast.spindle_stiff");
+    plant("bearings for half of the speed", spindle, value("bearing_ndm", 0.5), "fast.spindle_bearings");
+    plant("disc springs of thinner sheet", spindle, value("spring_thick", 0.8), "fast.spindle_grip");
+    plant("only one piston lets the tool go", spindle, value("pistons", 0.5), "fast.spindle_release");
+    plant("half as many disc springs", spindle, value("springs", 0.5), "fast.spindle_springs");
+    plant(
+        "a bought extractor that nobody has on the list",
+        "Motors/inputs/hidden.csv",
+        keep(|r| !r["match"].contains("extractor for fumes")),
+        "fast.none_hidden",
+    );
+    plant(
+        "the spindle motor is not on the list of own motors",
+        "Motors/inputs/replaces.csv",
+        keep(|r| &r["made"] != "M60S"),
+        "maker.none_bought",
+    );
     let depths = "Mill/data/depths.csv";
     plant("slots a quarter deeper than is safe", depths, every(times("d100", 1.25)), "chatter.depths");
     plant("no reserve left in the depths for a softer machine", depths, every(times("d35", 1.6)), "chatter.bad_day");

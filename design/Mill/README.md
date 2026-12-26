@@ -25,7 +25,7 @@ Milling is also the step that every other step needs: brackets, housings, motor 
 
 1. **Load.** A person clamps blanks on a pallet beside the machine, about 13 at a time, and pushes the pallet in through the hatch. Three pallets wait in the store.
 2. **Pull in.** An arm pulls a pallet onto the table. Two shafts with cams press it up against hard steel lips.
-3. **Mill.** A bought spindle with 2.2 kW and up to 24,000 rpm takes its cutters from a disc with 16 places. A switch measures the length of each cutter.
+3. **Mill.** A spindle with up to 1.4 kW at the cutter takes its cutters from a disc with 16 places. A switch measures the length of each cutter.
 4. **Turn over.** A person turns the blanks for the next side.
 
 Each pallet holds only one metal, because chips of steel and aluminium must not mix.
@@ -43,20 +43,39 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. 37 slim pieces do not pass and stay with a vice |
-| What does it cost? | About US$11,100 with freight and 20 % reserve |
+| What does it cost? | About US$11,300 with freight and 20 % reserve |
 | What does it save? | About US$16,900 for the first line: one used mill (US$10,400) and pay (US$6,500) |
 | Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.9 days at the latest, with three used mills after 28.3 |
 
 **It does not replace the people.** They still clamp and turn 4,239 blanks, 163 hours for one line. The two larger used mills stay too, for the parts that are too big.
 
-**The line is now US$6,900 above its price limit.** The limit of US$162,075 counts parts and leaves out workshop and pay, and those are the two places where the cell saves. The owner has to decide ([F111](../../planning/findings.csv)).
+**The line is now US$7,000 above its price limit.** The limit of US$162,075 counts parts and leaves out workshop and pay, and those are the two places where the cell saves. The owner has to decide ([F111](../../planning/findings.csv)).
 
 ## What still comes from outside
 
-- **Bought parts:** spindle with its converter, tool holders, cutters, rails, ball screws, bearings, suction.
+- **Bought parts:** tool holders, cutters, rails, ball screws, bearings, the ground shaft of the spindle, drives.
+- **The first spindle.** The cell starts with a bought one, see below.
 - **Material:** aluminium, steel, sand and epoxy resin for the bed.
 - **The first cell.** Its own 45 milled parts are made on the first used mill. After that it can make most of the parts for the next cell.
 - **Motors** come from the [motor cell](../Motors/README.md), or from the shop until that one works.
+
+## An own spindle
+
+![Section through the spindle with its motor, bearings, disc springs and pistons](../../docs/media/spindle.jpg)
+
+The motor cell makes its motor, the M60S. The spindle has the outside of a bought one of 2.2 kW, 80 mm round and 300 mm long, and fits into the same clamps.
+
+| Question | Answer, all simulated |
+|---|---|
+| Strong enough? | Yes. The hardest cut needs 65 A of the 70 A that its drive can give |
+| Fast enough? | It ends at 21,000 rpm, because the maker of the drive recommends 700 Hz at most. Four small cutters want more. That costs 0.2 % of the cutting time |
+| Too hot? | 97 °C in the winding if the hardest cut never ended |
+| Stiff enough? | At least 94 % of the stiffness that the plan counts on, with three bearings at the nose |
+| Do magnets and shaft survive? | At 1.2 times 24,000 rpm the glue holds 3.4 times and the band 9.6 times the pull. The shaft first swings at 40,000 rpm |
+| Does it hold the tool? | 2,160 N from disc springs. Two air pistons push 1.7 times harder and let it go |
+| Cheaper? | No. About US$1,650 with drive and supply, against US$1,600 for a bought one with its converter |
+
+Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an M36F and an M36P.
 
 ## Before anybody builds it
 
@@ -64,6 +83,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 - **It can burn.** Fine aluminium dust with sparks or rust from steel burns very hot (F112).
 - Drawings, wiring, a control program and the drilling programs are missing (F115). Some prices are guesses (F116).
 - Trials P16 to P18 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. Until they pass, the three used mills stay in the plan.
+- P19 and P20 test the own fan and the own spindle (F119, F121). Until then the bought ones stay.
 
 ## Files
 

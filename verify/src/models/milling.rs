@@ -267,7 +267,7 @@ fn price(d: &Design) -> Vec<Finding> {
             _ => r.f("kg") * kg("steel") * 1.4,
         };
         steps +=
-            (&r["make"] == "buy" && r["material"].starts_with('M') && num(&r["material"][1..3]) < 60.0) as u8 as f64;
+            (&r["make"] == "buy" && ["M42", "M57"].iter().any(|m| r["material"].starts_with(m))) as u8 as f64;
     }
     let set: f64 = d.rows("Mill/inputs/cutters.csv").iter().map(|r| r.f("usd")).sum();
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();
@@ -305,7 +305,7 @@ fn price(d: &Design) -> Vec<Finding> {
 /// Two circuits: one for the spindle, one for the rest.
 fn supply(d: &Design) -> Finding {
     let spindle = process(d, "use") * process(d, "spindle_W") / 0.85;
-    let rest = 1200.0 + 300.0 + 90.0 + 60.0 + 9.0 * 25.0; // suction, air, water cooler, control, motors
+    let rest = 450.0 + 300.0 + 90.0 + 60.0 + 9.0 * 25.0; // suction, air, water cooler, control, motors
     most("milling.power", "Power on the busier of the two circuits of the cell", spindle.max(rest), "W", 2944.0)
         .worst(format!("spindle {spindle:.0} W, suction, air and motors {rest:.0} W"))
         .basis("16 A at 230 V, used to 80 %")

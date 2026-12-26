@@ -23,3 +23,21 @@ EPG02 gripper,gripper,A15G,4,EPG02,Two printed jaws on one A15 with a rack to ea
 closed loop 42 mm step motor,station turner,M42P,1,,"Winding station. 24 mm long, so the drive board fits behind it"
 small screw slide with 28 mm step motor,station slide,M20,3,,"Winding station. The slide is made here, the M20 lies beside its screw"
 30 mm micro actuator,station lift,A15,1,,"Winding station, wedge lift"
+mill cell M42,mill cell,M42,4,,"clamps, arm and disc of design/Mill"
+mill cell M42B,mill cell,M42B,3,,Z and the store of the pallets
+mill cell M57,mill cell,M57,2,,X and Y
+mill cell M60,mill cell,M60,1,,air pump
+mill cell M60S,mill cell,M60S,1,,spindle
+mill cell M60F,mill cell,M60F,1,,suction of the chips
+mill cell M36P,mill cell,M36P,1,,pump of the cooling water
+mill cell M36F,mill cell,M36F,1,,fan of the radiator
+shop M60F,shop,M60F,2,,"extractors for fumes and for chips, design/Extractor"
+motor cell M42,motor cell,M42,8,,takes the place of the bought motor with which the cell starts
+motor cell M42P,motor cell,M42P,6,,takes the place of the bought motor with which the cell starts
+motor cell A15,motor cell,A15,4,,takes the place of the bought motor with which the cell starts
+motor cell M20,motor cell,M20,1,,takes the place of the bought motor with which the cell starts
+motor cell M57B,motor cell,M57B,1,,takes the place of the bought motor with which the cell starts
+motor cell M42B,motor cell,M42B,4,,takes the place of the bought motor with which the cell starts
+motor cell M36F,motor cell,M36F,2,,takes the place of the bought motor with which the cell starts
+motor cell M57,motor cell,M57,1,,takes the place of the bought motor with which the cell starts
+motor cell M60,motor cell,M60,1,,takes the place of the bought motor with which the cell starts
