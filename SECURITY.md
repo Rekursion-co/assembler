@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144 and F145 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112, F113, F140, F144 and F145, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148 and F149 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112, F113, F140, F144, F145, F148 and F149, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
 
 | Finding | What is missing |
 |---|---|
@@ -28,6 +28,8 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140,
 | F119 Fan wheels and the own spindle turn faster than anything we have tested | Trial P19 turns every wheel too fast in a closed steel box, and a competent person judges the housing |
 | F144 The grinding wheel of the lathe cell can burst | A hatch lock in two channels and a housing for a burst wheel, both signed. The cell stays unplugged until then |
 | F145 Aluminium chips, steel dust and water in the lathe cell | A tray, a filter and coolant for each metal, a switch that reads the tray, and a competent person who judges the dust |
+| F148 The hatches of the gauge cell are not in the safety circuit | Hatch locks in two channels that stop the arm and both spindles, signed. The cell stays unplugged until then |
+| F149 Aluminium dust and steel dust in the gauge cell | A hose, a filter and a brush for each metal, suction that is watched, and a competent person who judges the dust |
 | F140 A hanging axis on our step drive D4 can fall when it is switched on | A change of its program that holds the rotor from every place. Until then no axis that hangs runs on a D4 |
 
 `design/Control/run.py` refuses to run on real hardware until the hazard list, the settings of the safety controller, the tests of the electrician and tests V1 to V10 are signed. `python design/Control/release.py` lists these 20 signatures. The review of the milling programs (F04) is not one of them. Do not remove that lock to try something. Use the [bench test](design/Control/START.md) for one machine instead.

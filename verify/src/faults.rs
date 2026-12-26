@@ -1242,6 +1242,7 @@ pub fn list() -> Vec<Fault> {
     );
     plant("clamps on the pallets with half of the force", process, value("clamp_N", 0.5), "milling.hold");
     all.extend(lathe());
+    all.extend(gauge());
     all.extend(rail_board());
     all.extend(models::distance::faults());
     all.extend(models::light_gate::faults());
@@ -1337,6 +1338,105 @@ fn lathe() -> Vec<Fault> {
         "the motor of the lathe carriage is not on the list of own motors",
         "Motors/inputs/replaces.csv",
         keep(|r| &r["bought"] != "lathe cell M57"),
+        "maker.none_bought",
+    );
+    all
+}
+
+/// Faults of the gauge cell, design/Gauge.
+fn gauge() -> Vec<Fault> {
+    let mut all = vec![];
+    let mut plant = |name, table, change, notices| {
+        all.push(Fault { name, table, change: Edit::Rows(change), notices });
+    };
+    let (shapes, screws) = ("Gauge/data/shapes.csv", "Gauge/data/screws.csv");
+    let (moves, axes) = ("Gauge/data/moves.csv", "Gauge/data/axes.csv");
+    let process = "Gauge/inputs/process.csv";
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    plant(
+        "ribs of the tool plate 20 mm higher",
+        shapes,
+        every(|r| {
+            if r["name"].starts_with("Tool plate rib") {
+                let z = r.f("z1") + 20.0;
+                r.set("z1", format!("{z}"));
+            }
+        }),
+        "gauging.overlap",
+    );
+    plant("screws of the gauge cell 6 mm shorter", screws, every(more("long", -6.0)), "gauging.screws");
+    plant(
+        "nobody screws the stand of the cutter on",
+        screws,
+        keep(|r| !r["parts"].contains("Cutter stand")),
+        "gauging.loose",
+    );
+    plant(
+        "the back pad stays where it is",
+        moves,
+        every(|r| {
+            let to = r["to"].replace("Pad=4", "Pad=40");
+            r.set("to", to);
+        }),
+        "gauging.collisions",
+    );
+    plant("the bed of the gauge cell ends early", axes, first(is("axis", "X"), more("high", -60.0)), "gauging.reach");
+    plant("a gauge cell half as heavy again", "Gauge/data/on_shelf.csv", every(times("kg", 1.5)), "gauging.shelf");
+    plant("pads with a film of oil", process, value("friction", 0.6), "gauging.hold");
+    plant("a screw of the jaws that slides too well", process, value("screw_mu", 0.6), "gauging.lock");
+    plant("a cone that runs 0.14 mm too far beside the edge", process, value("beside_mm", 1.05), "gauging.edge_low");
+    plant("a cone that stands 0.1 mm too far out", process, value("cone_mm", 1.034), "gauging.edge_high");
+    plant("a cell that measures while the shelf shakes", process, value("quiet_mms2", 2.0), "gauging.sway");
+    plant(
+        "neighbours that work twice as hard",
+        "data/frame_sway.csv",
+        every(times("usual_mm_s2", 2.0)),
+        "gauging.quiet",
+    );
+    plant("an arm that touches without a rest", process, value("settle_s", 0.5), "gauging.settle");
+    plant("a probe five times as rough", process, value("probe_um", 5.0), "gauging.measure");
+    plant("a cell that passes sizes right up to the limit", process, value("guard", 0.5), "gauging.passed");
+    plant("parts whose sizes scatter half as much again", process, value("spread", 0.67), "gauging.again");
+    plant(
+        "rings and axes three times as inexact",
+        process,
+        every(|r| {
+            if ["master_um", "pitch_urad", "yaw_urad", "z_um", "flat_um"].contains(&&r["name"]) {
+                let v = r.f("value") * 3.0;
+                r.set("value", format!("{v}"));
+            }
+        }),
+        "gauging.lines",
+    );
+    plant("three times the drift between master and part", process, value("drift_um", 3.0), "gauging.twice");
+    plant("a blunt cone that pushes four times as hard", process, value("press_steel", 4.0), "gauging.push");
+    plant("a cutter that is fed five times as fast", process, value("feed_steel", 5.0), "gauging.cutter");
+    plant("jaws that press half as hard again", process, value("grip_N", 1.5), "gauging.axes");
+    plant("a filter that is full", process, value("suction_m3h", 0.3), "gauging.dust");
+    plant("an arm that is half as fast", axes, every(times("speed", 0.5)), "gauging.pace");
+    plant(
+        "a work list of the gauge cell that is a tenth too short",
+        "Gauge/data/work.csv",
+        every(times("cell_s", 0.9)),
+        "gauging.list",
+    );
+    plant("a gauge cell that stands still most of the time", process, value("ready", 0.3), "gauging.time");
+    plant(
+        "rings, drives and control at twice the price",
+        "Gauge/inputs/more.csv",
+        every(times("usd", 2.0)),
+        "gauging.parts_price",
+    );
+    plant(
+        "a gauge cell that saves only half of the pay",
+        "Gauge/data/saving.csv",
+        first(is("case", "gauge cell"), more("pay_usd", 3000.0)),
+        "gauging.saving",
+    );
+    plant(
+        "the motor of the gauge cell bed is not on the list of own motors",
+        "Motors/inputs/replaces.csv",
+        keep(|r| &r["bought"] != "gauge cell M57"),
         "maker.none_bought",
     );
     all

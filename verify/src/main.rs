@@ -27,6 +27,7 @@ cell                    the motor cell of design/Motors with every fault on a li
 mill [stiff, proof]     the same for the mill cell of design/Mill. stiff writes its safe depths, proof plays its programs
 linear                  the same for our own linear unit of design/Linear
 lathe                   the same for the lathe cell of design/Lathe
+gauge                   the same for the gauge cell of design/Gauge
 motors                  the motors that the factory makes, writes design/Motors/data
 oven [--search]         the solder recipe in the simulated oven. --search looks for a better one, --picture draws it";
 
@@ -79,6 +80,11 @@ fn main() -> ExitCode {
         "mill" => models::millcell::every(&d),
         "linear" => models::linear::every(&d),
         "lathe" => models::turning::every(&d),
+        "gauge" if rest.iter().any(|r| r == "stiff") => {
+            models::gauging::stiff(&d);
+            true
+        }
+        "gauge" => models::gauging::every(&d),
         "motors" => models::maker::write(&d),
         "oven" => oven(&d, rest),
         _ => {

@@ -57,6 +57,7 @@ Some checks also write a table of the design, for example the prices. Those stay
 | [motorcell.rs](src/models/motorcell.rs), [motormaking.rs](src/models/motormaking.rs) | The cell that makes them | Collisions, reach, screws, pressing, winding, days, price |
 | [millcell.rs](src/models/millcell.rs), [chatter.rs](src/models/chatter.rs), [milling.rs](src/models/milling.rs) | The cell that mills our own parts | Collisions, reach, stiffness, chatter, clamps, programs, days, price |
 | [turning.rs](src/models/turning.rs), [linear.rs](src/models/linear.rs) | The cell that turns and grinds, and our own linear unit | Collisions, reach, screws, heat under the wheel, chatter, exactness, preload, wear, days, price |
+| [gauging.rs](src/models/gauging.rs) | The cell that breaks edges and measures | Collisions, reach, screws, grip, width of the chamfer, stiffness and swinging of the arm, a virtual measuring run, dust, days, saving |
 | [physics/](src/physics) | The simulated factory | Stops, power cuts, short circuits, weak motors, the oven, the room. See [physics](../physics/README.md) |
 
 [results.csv](results.csv) has the latest values.

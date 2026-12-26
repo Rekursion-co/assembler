@@ -347,6 +347,9 @@ ACC = 0.5  # m/s2: the acceleration of every axis, as in drives.py
 STEP = 4.0  # start and stop in the worst rhythm: each swings the frame to twice its steady deflection
 TASK = 0.05  # mm: the tightest task that planning/machines.csv sets a machine
 SHARE = 0.2  # part of it that the frame may use up
+RATE = (
+    0.5 * 4 / 6
+)  # pushes in a second: half of the machines work, and each moves every 6 s with two starts and two stops. Assumption
 
 
 def moving():
@@ -355,7 +358,7 @@ def moving():
     for r in rd('data/axes.csv'):
         if r['axis'].split('/')[1][0] in 'XY':
             out[r['machine']] = max(out[r['machine']], float(r['moved_kg'] or 0))
-    for cell in ('Motors', 'Lathe'):  # the cells start harder than the machines: counted as more mass
+    for cell in ('Motors', 'Lathe', 'Gauge'):  # the cells start harder than the machines: counted as more mass
         for r in rd(f'{cell}/data/axes.csv'):
             if r['kind'] == 'slide' and r['way'].split()[2] in ('0', '0.0'):
                 out[cell] = max(out[cell], float(r['moved_kg']) * float(r['accel']) / 1000 / ACC)
@@ -395,6 +398,10 @@ def sway(m, solve, M, panel, f, X):
         both = np.einsum('ak,bck->abck', abs(P[c]), abs(P)).reshape(2, -1, P.shape[2])
         per = np.maximum(STEP * both.sum(2), 4 / math.pi / 2 / DAMP * both.max(2))
         shake = per * push
+        # the others push at any time: what is left of all their pushes adds up like noise
+        others = (load[:, None] * both.reshape(2, len(names), 2, -1).sum(2)) ** 2
+        others[:, c] = 0
+        usual = np.sqrt((others / (8 * DAMP * 2 * math.pi * f)).sum((1, 2)) * RATE)
         a, b = np.unravel_index(move.argmax(), move.shape)
         g, h = np.unravel_index(shake.argmax(), shake.shape)
         out.append(
@@ -408,6 +415,7 @@ def sway(m, solve, M, panel, f, X):
                 per_N=round(float(per[g, h]), 2),
                 shaken_by=names[h // 2],
                 push_N=round(float(push[h]), 2),
+                usual_mm_s2=round(float(usual.max()), 2),
                 may_sag_mm=round(G_ * 1000 * TASK * SHARE / max(float(shake[g, h]), 1e-9), 2),
             )
         )

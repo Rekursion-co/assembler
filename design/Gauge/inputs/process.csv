@@ -1,0 +1,82 @@
+name,value,unit,basis
+long_mm,320,mm,longest part
+wide_mm,160,mm,"widest part. The webs of the frame leave 173 mm"
+thick_mm,60,mm,thickest part
+long2_mm,492,mm,"longer parts than 320 mm must be slimmer and lower. They are cut one half at a time, with the long side along the bed"
+wide2_mm,140,mm,their width
+thick2_mm,40,mm,"their thickness. While one is on the list, the trays hold no part that is higher, because its far half passes over them"
+heavy_kg,4,kg,heaviest part
+short_mm,16,mm,"shortest part. Below 48 mm the narrow jaws are needed"
+slim_mm,8,mm,narrowest part
+thin_mm,3,mm,"thinnest part. Thinner ones are tumbled by hand as before"
+grip_N,125,N,force of each jaw
+friction,0.35,x,"polyurethane on aluminium or steel with a trace of oil. Books name 0.5 to 0.7 dry. Trial P25"
+ring_N,2,N,"spring that lifts the cutter until its ring touches the part"
+accel_ms2,0.3,m/s2,hardest start of an axis
+touch_ms2,0.05,m/s2,"stop before the ball touches: the last 3 mm go slowly"
+thin_below_mm,5,mm,"thinner parts are gripped so low that the cone would meet the jaws. They are gripped at two places on each side"
+regrip_s,26,s,"pads hold the part while the jaws move along it, from the played moves"
+cone_mm,3,mm,"height of the cone above the ring, 90 degrees"
+beside_mm,2.7,mm,the middle of the cone runs this far beside the edge
+edge_mm,0.3,mm,"what the drawings ask for: edges broken 0.3"
+edge_low_mm,0.1,mm,"smallest that still counts as broken. ISO 2768-m has no line below 0.5 mm, this is our own limit"
+edge_high_mm,0.5,mm,largest that is accepted
+find_mm,0.03,mm,"where the edge is: the ball touches each side twice, the edge between is taken as straight. Plus or minus"
+sides_mm,0.05,mm,"how far a sawn or milled edge is from straight between two touches. Plus or minus"
+path_mm,0.03,mm,"two axes that move together, plus or minus"
+angle_deg,0.02,deg,"angle of the wrist, corrected with the two touches of each side. Plus or minus"
+ring_worn_mm,0.05,mm,then the ring is screwed further in or changed
+runout_mm,0.02,mm,cone in its collet
+teeth,2,pieces,edges of the cutter
+feed_alu,20,mm/s,along the edge
+feed_steel,8,mm/s,along the edge
+rpm_alu,9000,1/min,"own motor M36, 160 m/min at the edge"
+rpm_steel,4500,1/min,"80 m/min for carbide in plain steel"
+press_alu,1500,N/mm2,"cutting pressure of 6082 for very thin chips, twice the usual value"
+press_steel,4200,N/mm2,"the same for plain steel"
+brush_s,4,s,for one upright corner
+brush_steel_x,2,x,twice as slow for steel
+settle_s,1,s,the arm comes to rest before each touch
+read_s,0.2,s,time over which the probe is read
+touch_s,6.4,s,"one touch with its way there and back, from the played moves"
+hole_s,5,s,"one hole over the cone, there and back"
+side_s,5,s,"one edge over the cone, there and back, without the way along it"
+half_s,60,s,"a part over 320 mm: two more turns and four more sides, from the played moves"
+flip_s,34,s,"pads take the part, turn it and give it back, from the played moves"
+fetch_s,42,s,"out of the first tray and into the second, and the ways between the tools, from the played moves"
+puff_s,6,s,air before measuring
+look_s,3,s,picture from above that finds the part in the tray
+master_um,0.5,um,"one sigma of a master ring with a certificate. Rings of class 4H of ISO 286 are sold with 1 um at two sigma"
+probe_um,0.25,um,"one sigma of one touch. Makers of strain gauge probes name 0.25 um at two sigma. Ours is not built yet. Trial P24"
+scale_um,0.4,um,"one sigma, error of the glass scale within its lines of 20 um"
+pitch_urad,2,urad,"one sigma, tilt of the carriage that is not the same as with the master. Guess, trial P24"
+yaw_urad,2,urad,"the same for the carriage along the cell"
+lever_y_mm,200,mm,from the glass scale of the arm down to the ball
+lever_x_mm,430,mm,from the glass scale at the bed to the ball
+rough_um,0.5,um,"one sigma of one touch by the roughness Ra 0.8 of a seat"
+drift_um,0.15,um,"one sigma for one minute between master and part"
+minutes,3,min,"from the master to the part, on average"
+warm_K,0.4,K,"one sigma, difference between part and master that the two sensors do not see. A part lies in the tray for half an hour first"
+room_K,5,K,"room away from 20 degrees, known within 0.5 K"
+z_um,1.5,um,"one sigma of a depth, compared with a step in the plate of the masters"
+flat_um,1.5,um,"one sigma of a flat face: how straight the arm runs, after the map of a ground bar is taken off"
+touches,8,pieces,"for each size of the inspection plan: four on each side"
+guard,1.5,x,"a part passes only if it is inside the limits by this many sigma"
+spread,6,x,"tolerance over one sigma of the parts that are made: 6 means that 27 in 10,000 are bad. Assumption"
+taken_again,0.12,share,"a size is given to the cell only if fewer good parts than this come back to a person"
+ball_least_mm,3.5,mm,smallest bore for the ball
+deep_mm,40,mm,longest way of the stem into a bore
+suction_m3h,40,m3/h,at the two nozzles
+dust_limit,7.5,g/m3,a quarter of the lowest amount of aluminium dust in air that can burn (30 g/m3)
+brush_mm3,2,mm3,what the brush takes off at one corner
+lead_mm,2,mm,lead of the screw of the jaws
+screw_mm,7,mm,its mean diameter
+screw_mu,0.12,x,"lowest friction of a cast nut on a steel screw, greased. Trial P22"
+ready,0.8,share,of the time in which the cell works
+people_s,20,s,"a person puts one part on the mat of a tray and takes it off again"
+people_batch_s,240,s,"a person changes both trays, wipes the plate of the masters and reads the list"
+batch,14,pieces,parts on a tray. From the sizes: 1 large or 40 small ones
+least_s,60,s,"the cell takes a part only if it saves a person this much. With all parts that fit, it works twice as long, saves the same pay, and the line waits for it"
+people_again_s,180,s,a person measures one size again by hand
+usd_h,34,US$/h,"wage of a helper, design/src/schedule.py"
+quiet_mms2,8,mm/s2,"the cell measures only while a sensor on the tool plate sees less than this. A hard start of a neighbour shakes the shelf ten times as much, for a second or two"

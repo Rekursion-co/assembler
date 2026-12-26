@@ -1,0 +1,19 @@
+item,pieces,usd,how,source
+aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
+steel,0,2.6,kg,the same
+plate with master rings,1,210,cell,"five setting rings of 6, 10, 16, 25 and 40 mm with certificates, a step of 14 mm, set in a steel plate. Rings cost US$25 to 45 each. Guess"
+narrow jaws,1,14,cell,"second pair, own part"
+second tray set,1,60,cell,"four more trays with mats, so that parts wait outside. Own parts"
+step drives,2,42,cell,"two boards for four motors each, as electronics/D4. Guess for the parts"
+drives of cutter and brush,2,18,cell,"small drives for motors without brushes. Guess"
+controller,1,95,cell,"small computer with a touch screen, as in the line"
+input board,1,35,cell,"sensors, probe, scales, two temperatures, acceleration"
+supply 48 V 240 W,1,58,cell,"Mean Well without a fan. Guess"
+stop relay and locks,1,120,cell,"guess"
+cables,1,90,cell,guess
+screws and pins,1,45,cell,guess
+air bottle and valves,1,38,cell,guess
+cone cutters,6,14,line,"a cutter lasts for 600 m of edge. Guess, trial P25"
+brushes,4,7,line,two for each metal. Guess
+filter cassettes,4,11,line,"two for each metal. Guess"
+pads and rings,1,20,line,"polyurethane and POM, own parts"

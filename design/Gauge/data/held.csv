@@ -1,0 +1,132 @@
+part,by,how
+Bed web left,Bed,"welded, then the seats of the rails are milled"
+Bed web right,Bed,"welded, then the seats of the rails are milled"
+Tool plate bar,Bed,"welded, then milled"
+Foot,shelf,stands on it
+Bed,Foot,set by its screw until all six carry
+Foot 2,shelf,stands on it
+Bed,Foot 2,set by its screw until all six carry
+Foot 3,shelf,stands on it
+Bed,Foot 3,set by its screw until all six carry
+Foot 4,shelf,stands on it
+Bed,Foot 4,set by its screw until all six carry
+Foot 5,shelf,stands on it
+Tool plate,Foot 5,set by its screw until all six carry
+Foot 6,shelf,stands on it
+Tool plate,Foot 6,set by its screw until all six carry
+Rail seat,Bed,"welded, then milled"
+Rail seat 2,Bed,"welded, then milled"
+X coupling,X motor,clamped on the shaft
+X bearing,X bearing block,pressed in
+X screw,X bearing,shoulder and nut
+X bearing 2,X bearing block 2,pressed in
+X screw,X bearing 2,shoulder and nut
+Carriage block,Bed rail,runs on it
+Carriage block 2,Bed rail,runs on it
+Carriage block 3,Bed rail 2,runs on it
+Carriage block 4,Bed rail 2,runs on it
+X nut,X screw,runs on it
+X scale,Bed,three M4 on set pads
+X scale arm,Carriage,"two M4 from behind, carries the reading head"
+Z block,Column rail,runs on it
+Z block 2,Column rail,runs on it
+Z block 3,Column rail 2,runs on it
+Z block 4,Column rail 2,runs on it
+Z bearing,Z bearing block low,pressed in
+Z screw,Z bearing,clamped between two nuts
+Z bearing 2,Z bearing block high,pressed in
+Z screw,Z bearing 2,clamped between two nuts
+Z nut,Z screw,runs on it
+Z pulley,Z screw,clamped
+Z motor pulley,Z motor,clamped
+Z belt,Z pulley,runs on it
+Z belt 2,Z pulley,runs on it
+Y coupling,Y motor,clamped on the shaft
+Y bearing,Y bearing block,pressed in
+Y bearing 2,Y bearing block 2,pressed in
+Y ball screw,Y bearing 2,shoulder and nut
+Y block,Y rail,runs on it
+Y block 2,Y rail,runs on it
+Y block 3,Y rail 2,runs on it
+Y block 4,Y rail 2,runs on it
+Y nut,Y ball screw,runs on it
+Y scale,Arm rib 2,"on an angle, one end free to grow"
+Y reading head,Y carriage,two M3 at the edge of the carriage
+Wrist bearing,Wrist,pressed in
+Wrist shaft,Wrist bearing,runs in it
+Wrist bearing 2,Wrist,pressed in
+Wrist shaft,Wrist bearing 2,runs in it
+Wrist wheel,Wrist shaft,key and glue
+Wrist motor,Wrist,four M3 through a sprung plate
+Wrist worm,Wrist motor,"clamped on the shaft, the far end runs in a bush"
+Camera,Wrist,two M3
+Gripper plate,Wrist shaft,"pressed on, glued and two pins"
+Jaw screw bearing,Gripper plate,pressed in a slot and pinned
+Jaw screw,Jaw screw bearing,runs in it
+Jaw screw bearing 2,Gripper plate,pressed in a slot and pinned
+Jaw screw,Jaw screw bearing 2,runs in it
+Grip motor pulley,Grip motor,clamped
+Jaw pulley,Jaw screw,clamped
+Grip belt,Jaw pulley,runs on it
+Grip belt 2,Jaw pulley,runs on it
+Jaw block,Jaw rail,runs on it
+Jaw carrier,Jaw screw,runs on it
+Jaw pad,Jaw,glued
+Jaw block 2,Jaw rail,runs on it
+Jaw carrier 2,Jaw screw,runs on it
+Jaw pad 2,Jaw 2,glued
+Dock leg in,shelf,"stands on it, two clips"
+Dock leg in 2,shelf,"stands on it, two clips"
+Tray in,Dock in,slides in from the aisle to a stop with two pins
+Dock leg out,shelf,"stands on it, two clips"
+Dock leg out 2,shelf,"stands on it, two clips"
+Tray out,Dock out,slides in from the aisle to a stop with two pins
+Probe body,Probe stand,three M3
+Probe,Probe body,thread M3
+Cutter block,Cutter rail,"runs on it, a spring lifts it with 2 N up to a stop"
+Cutter holder,Cutter block,two more M3 from above
+Cutter collet,Cutter motor,clamped on the shaft
+Cutter,Cutter collet,clamped
+Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out"
+Ring,Ring holder,pressed in
+Brush motor,Brush stand,four M3 from above
+Brush collet,Brush motor,clamped on the shaft
+Brush,Brush collet,screw from above
+Turner bearing,Turner block,pressed in
+Turner shaft,Turner bearing,runs in it
+Turner bearing 2,Turner block,pressed in
+Turner shaft,Turner bearing 2,runs in it
+Front pad,Turner shaft,glued
+Turner wheel,Turner shaft,clamped
+Turner pulley,Turner motor,clamped
+Turner belt,Turner pulley,runs on it
+Turner belt 2,Turner pulley,runs on it
+Pad block,Pad rail,runs on it
+Pad bearing,Pad arm,pressed in
+Back pad,Pad bearing,shoulder and ring
+Back pad face,Back pad,glued
+Pad screw bearing,Pad screw block,pressed in
+Pad screw,Pad screw bearing,clamped between two nuts
+Pad screw bearing 2,Pad screw block 2,pressed in
+Pad screw,Pad screw bearing 2,clamped between two nuts
+Pad motor plate,Side wall,welded
+Pad motor,Pad motor plate,four M3
+Pad coupling,Pad motor,clamped
+Filter box,shelf,"stands on it, slides out"
+Fan,Filter box,printed shroud
+Control box,shelf,four clips
+Hose,Filter box,plugged in
+Hose,Tool plate,clips
+Nozzle,Hose,plugged in
+Brush nozzle,Nozzle,plugged in
+Air pump,Tool plate,on rubber
+Air pump motor,Air pump,four M3
+Housing left,shelf,rivets and a felt edge
+Housing right,shelf,rivets and a felt edge
+Housing back,shelf,rivets and a felt edge
+Housing roof,Housing back,rivets and a felt edge
+Housing front,shelf,rivets and a felt edge
+Hatch,Housing front,"hinge above, between two webs of the shelf"
+Hatch 2,Housing front,"hinge above, between two webs of the shelf"
+Hatch 3,Housing front,"hinge above, between two webs of the shelf"
+Hatch 4,Housing front,"hinge above, between two webs of the shelf"

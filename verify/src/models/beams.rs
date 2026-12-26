@@ -237,6 +237,12 @@ impl Grid {
         (0..6).for_each(|i| f[6 * node + i] += t[way][i] * newton);
     }
 
+    /// Forces of all masses while the ground speeds up along x, y or z with 1 m/s2.
+    pub fn shaken(&self, way: usize) -> Vec<f64> {
+        let steady = |j: usize| if j % 6 == way { -1.0 } else { 0.0 };
+        (0..self.n).map(|i| (0..self.n).map(|j| self.m[i * self.n + j] * steady(j)).sum()).collect()
+    }
+
     /// How a shape moves a point that hangs on a node.
     pub fn moves(&self, node: usize, p: P3, u: &[f64]) -> P3 {
         let t = arm(self.at[node], p);

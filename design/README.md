@@ -15,6 +15,7 @@ Drawings, tables, programs and the scripts that make them. **Digital only. Not r
 | [Motors/](Motors/README.md) | The cell that makes our own motors | **Yes**, except `data/` |
 | [Mill/](Mill/README.md) | The cell that mills most of our own parts | **Yes**, except `data/` |
 | [Lathe/](Lathe/README.md) | The cell that turns shafts and grinds screws and guide ways | **Yes**, except `data/` |
+| [Gauge/](Gauge/README.md) | The cell that breaks edges and measures parts | **Yes**, except `data/` |
 | [Linear/](Linear/README.md) | Our own linear unit, and which axes get it | **Yes**, except `data/` |
 | [Extractor/](Extractor/README.md) | Our own extractor for fumes and chips, with an own motor | **Yes**, except `data/` |
 | [Electrical/](Electrical), [Boards/](Boards) | Cabinets, drives, safety functions, small circuit boards | No, generated |

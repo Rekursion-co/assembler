@@ -93,6 +93,7 @@ NIGHT = 1.36
 HAND = dict(
     MILL=0.4,
     CELL=0.0,  # clamping is counted in design/Mill
+    GAUGE=0.2,  # trays of the gauge cell. design/Gauge/src/work.py puts in its own count
     TURN=0.5,
     SAWB=0.5,
     SAWP=0.5,
@@ -128,6 +129,26 @@ def in_reach():
     """Parts that the mill cell can make completely, with the seconds it needs for one piece."""
     f = H / 'Mill/data/parts_in_reach.csv'
     return {(r['source'], r['part']): float(r['cell_s']) / int(r['pieces']) for r in rd(f)} if f.exists() else {}
+
+
+def gauge_reach():
+    """Parts that the gauge cell deburrs and measures. Used only if a case gives the plan a place GAUGE. The plan of the line has none."""
+    out = dict(job={}, plan={})
+    for r in rd(H / 'Gauge/data/parts_in_reach.csv'):
+        if r['kind'] == 'plan':
+            out['plan'][r['name']] = float(r['minutes'])
+        elif r['takes'] == 'yes':
+            out['job'][r['name']] = float(r['cell_s'])
+    return out
+
+
+def to_gauge(jobs, reach):
+    """Edges and the short look go from the hands of people to the cell."""
+    for j, s in reach['job'].items():
+        v = jobs[j]
+        at = max(i for i, (k, _) in enumerate(v[1]) if k == 'INSPECT')
+        # the look at the end stays for what the inspection plan still asks of people
+        v[1] = [q for q in v[1][:at] if q[0] != 'FINISH'] + [('GAUGE', s), ('INSPECT', 0.0)] + v[1][at + 1 :]
 
 
 def which_saw(stock, material):
@@ -451,6 +472,11 @@ def run(D, cfg, seed=0, log=None):
                 n += 1  # each small bought part is inspected alone and shares the trip of its machine's tray
     for i_, s_ in enumerate(mach['FRAME']['guard']):
         jobs[f'G{i_}'] = ['Guard', [('SAWB', 300.0), ('WELD', s_), ('TRANSFER', 300.0)], False]
+    if log == 'by hand':  # seconds that people spend on edges and on the look at each part that is made here
+        return {j: sum(d for k, d in v[1] if k in ('FINISH', 'INSPECT')) for j, v in jobs.items() if not v[2]}
+    gauge = gauge_reach() if 'GAUGE' in cap else None
+    if gauge:
+        to_gauge(jobs, gauge)
     for (
         m,
         x,
@@ -465,7 +491,8 @@ def run(D, cfg, seed=0, log=None):
         L = [v[1] for v in jobs.values() if v[0] in us and not v[2] and any(k == 'INSPECT' for k, _ in v[1])]
         for b in L:
             i_ = max(i for i, (k, _) in enumerate(b) if k == 'INSPECT')
-            b[i_] = ('INSPECT', b[i_][1] + x['look'] * cfg.get('look', 1.0) / len(L))
+            by_hand = x['look'] - (60 * gauge['plan'].get(m, gauge['plan'].get('Frame', 0) if m == 'FRAME' else 0) if gauge else 0)  # fmt: skip
+            b[i_] = ('INSPECT', b[i_][1] + by_hand * cfg.get('look', 1.0) / len(L))
     need = C.Counter(v[0] for v in jobs.values())
     kit = {}
     free = dict(cap)

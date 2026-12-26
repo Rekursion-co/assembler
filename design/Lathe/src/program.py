@@ -9,6 +9,7 @@ import csv
 import sys
 
 import numpy as np
+import cell
 from cell import DRESS, DRILL, HOME, PX, PY, REACH, SMALL, STATIONS, TOOL_X, TOOL_Y, TT, WHEEL, XN, YC, ZC
 from kit import write
 
@@ -253,7 +254,7 @@ def check():
     main()
     old = [n.name for n in names if read(n) != before[n]]
     print('files of the lathe program that were old:', ', '.join(old) or 'none')
-    return bool(old)
+    return cell.check() or bool(old)
 
 
 if __name__ == '__main__':

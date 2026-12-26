@@ -48,6 +48,14 @@ def poses(at):
     return {g: of(g) for g in ['base', *axes]}
 
 
+def carried(held, now):
+    """Turn and shift of a piece since it was made. held: who has it, how that one stood then, and where the piece was then."""
+    g, (m0, t0), (m, t) = held
+    m1, t1 = now[g]
+    k = m1 @ m0.T
+    return k @ m, k @ (t - t0) + t1
+
+
 def moment(name, step):
     """Plays a program up to the first step with this text. Gives the axes and where every piece hangs."""
     at, own = {}, {}
@@ -58,7 +66,9 @@ def moment(name, step):
             k, v = q.split('=')
             at[k] = float(v)
         if r['act'] == 'put':
-            own[r['piece']] = (r['by'], poses(at)[r['by']])
+            now = poses(at)
+            was = carried(own[r['piece']], now) if r['piece'] in own else (np.eye(3), np.zeros(3))
+            own[r['piece']] = (r['by'], now[r['by']], was)
         elif r['act'] == 'gone':
             own.pop(r['piece'], None)
         if r['what'] == step:
@@ -83,13 +93,11 @@ def scene(out, name, step, texts, seen):
     for q in rows('pieces.csv'):
         if q['motor'] != name or q['piece'] not in own:
             continue
-        g, (m0, t0) = own[q['piece']]
-        m1, t1 = now[g]
-        m = m1 @ m0.T
+        m, t = carried(own[q['piece']], now)
         for b in q['bodies'].split('|'):
             kind, *v = b.split()
             r = dict(zip(('x0', 'y0', 'z0', 'x1', 'y1', 'z1', 'r'), v + ['0'])) | {'shape': kind}
-            turn_[id(r)] = (m, t1 - m @ t0)
+            turn_[id(r)] = (m, t)
             more.append((r, COLOUR.get(q['piece'], STEEL)))
     motor.draw(HOME.parents[1] / 'docs/media' / out, HIDE, texts, HOME, seen, more, halo=True)
 

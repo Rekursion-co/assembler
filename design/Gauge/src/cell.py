@@ -1,0 +1,521 @@
+"""Draws the gauge cell: parts, screws and axes. Writes data/parts.csv, shapes.csv, screws.csv, held.csv, axes.csv and on_shelf.csv.
+
+python design/Gauge/src/cell.py [--check]. World of the factory in mm: x along the aisle, y from the aisle (2136) to the back wall, z up.
+The cell stands on the shelf at 1384 mm in the north-east bay. An arm takes a part out of a tray and holds it over tools that stand
+still: a cone that breaks edges, a brush, and a probe that measures. A clamp with two pads turns the part over.
+Steel webs of the frame stand every 245 mm at the aisle. Everything that goes in or out passes the 173 mm between two of them.
+"""
+
+import pathlib
+import sys
+
+sys.dont_write_bytecode = True
+HOME = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HOME.parent / 'Motors/src'))
+import kit  # noqa: E402
+from kit import Cell, Place, block, box, rod, write  # noqa: E402
+
+kit.HOME = HOME
+kit.DENSITY.update({'polyurethane': 1.2, 'polycarbonate': 1.2})
+AL, ST, HARD, SHEET, POM = 'EN AW-6082', 'S275', 'C45', 'EN AW-5754', 'POM-C'
+
+LONG, WIDE, THICK, HEAVY = 320.0, 160.0, 60.0, 4.0  # largest part, mm and kg
+LONG2, WIDE2, THICK2 = 492.0, 140.0, 40.0  # longer parts must be slimmer and lower
+TRAY_IN, TRAY_OUT, FLOOR = 4863.5, 5108.5, 1445.0  # middle of the trays, and where the parts lie
+XP, YP, TIP = 5355.0, 2400.0, 1499.0  # probe: its ball, lower than the cutter so that long parts pass over it
+XM, YM, ZM = 5445.0, 2460.0, 1440.0  # plate with the master rings, its lower side
+XE, RING, CONE = 5530.0, 1502.0, 1505.0  # cutter for edges: x, the ring that touches the part, the point of the cone
+BALL = 1.0  # radius of the ball
+XB, YB, ZB, RB = 5640.0, 2205.0, (1471.0, 1483.0), 30.0  # brush
+XT, ZT, PAD = 5802.0, 1505.0, 2228.0  # line round which a part is turned over, and the front pad
+OPEN = 496.0  # way between the pads when they are open
+XC, YC = XP, 2560.0  # the arm as drawn
+TOP = 1776.0  # upper side of the base plate of the arm as drawn, its highest place
+JAW = 1575.0  # tip of the jaws as drawn
+WAY = 79.0  # each jaw closes by this
+JW = 22.0  # half the width of a jaw
+BED = (4716.0, 5936.0, 2745.0, 2945.0, 1403.0, 1503.0)
+RAILS = (2775.0, 2915.0)
+PLATE = 1415.0  # upper side of the tool plate
+DECK = 1539.0  # lower side of the carriage
+
+
+def bearing(c, name, group, shape, item, by):
+    p = c.buy(name, group, shape, item)
+    c.hold(p, by, 'pressed in')
+    return p
+
+
+def bed(c):
+    """Aluminium tube at the back with the rails of the arm, and in front of it the plate that carries the tools."""
+    g = 'base'
+    x0, x1, y0, y1, z0, z1 = BED
+    b = c.add('Bed', g, box(*BED), 'bar', AL, cut=[box(x0 - 1, x1 + 1, y0 + 6, y1 - 6, z0 + 6, z1 - 6)], note='tube 200 x 100 x 6')  # fmt: skip
+    for n, x in (('left', x0), ('right', x1 - 12)):
+        e = c.add(f'Bed web {n}', g, box(x, x + 12, y0 + 6, y1 - 6, z0 + 6, z1 - 6), 'mill', AL)
+        c.hold(e, b, 'welded, then the seats of the rails are milled')
+    t = c.add('Tool plate', g, box(5210, x1, 2165, y0, z0, PLATE), 'mill', AL)
+    k = c.add('Tool plate bar', g, box(5215, 5890, y0 - 20, y0, PLATE, PLATE + 25), 'bar', AL)
+    c.hold(k, b, 'welded, then milled')
+    for x in range(5240, 5890, 90):
+        c.screw('M6', 25, (x, y0 - 10, z0), (0, 0, 1), [t, k], sink=6)
+    for i, x in enumerate((5385, 5490)):  # the plate alone would bend under the probe
+        q = c.add('Tool plate rib', g, box(x, x + 10, 2190, y0 - 20, PLATE, PLATE + 32), 'bar', AL)
+        for y in range(2215 + 12 * i, 2720, 98):
+            c.screw('M5', 25, (x + 5, y, z0), (0, 0, 1), [t, q], sink=5)
+    for x, y in ((4780, 2845), (5170, 2845), (5530, 2845), (5890, 2845), (5250, 2215), (5880, 2215)):
+        f = c.buy('Foot', g, rod('z', x, y, 16, 1384, 1403), 'rubber foot low')
+        c.hold(f, 'shelf', 'stands on it')
+        c.hold(b if y > y0 else t, f, 'set by its screw until all six carry')
+    for y in RAILS:
+        s = c.add('Rail seat', g, box(4745, 5930, y - 10, y + 10, z1, z1 + 8), 'bar', AL)
+        c.hold(s, b, 'welded, then milled')
+        r = c.buy('Bed rail', g, box(4745, 5930, y - 7.5, y + 7.5, z1 + 8, z1 + 23), 'rail HGR15 long')
+        for i in range(10):
+            c.screw('M4', 20, (4765 + 126.5 * i, y, z1 + 23), (0, 0, -1), [r, s, b], sink=9)
+    return b, t
+
+
+def travel(c, b):
+    """Carriage with its ball screw, and the column on it."""
+    g, m, z, y = 'base', 'X', 1521.0, 2845.0
+    p = c.add('X motor plate', g, box(4704, 4716, 2800, 2890, 1440, 1552), 'mill', AL, cut=[rod('x', y, z, 19.2, 4703, 4717)])  # fmt: skip
+    for a in (2812, 2878):
+        for d in (1455, 1485):
+            c.screw('M6', 16, (4704, a, d), (1, 0, 0), [p, 'Bed web left'], sink=8)
+    mo = c.buy('X motor', g, [box(4629, 4704, y - 28.2, y + 28.2, z - 28.2, z + 28.2), rod('x', y, z, 4, 4704, 4722)], 'M57')  # fmt: skip
+    for a in (-23.57, 23.57):
+        for d in (-23.57, 23.57):
+            c.screw('M5', 20, (4716, y + a, z + d), (-1, 0, 0), [p, mo], sink=2)
+    q = c.buy('X coupling', g, rod('x', y, z, 12.5, 4718, 4740, 6.05), 'coupling')
+    c.hold(q, mo, 'clamped on the shaft')
+    s = c.buy('X screw', g, rod('x', y, z, 6, 4731, 5930), 'ball screw 1210', kg=1.0)
+    for n, x in enumerate((4742, 5912)):
+        h = c.add('X bearing block', g, box(x, x + 20, y - 26, y + 26, 1503, 1537), 'mill', AL, cut=[rod('x', y, z, 14, x - 1, x + 21)])  # fmt: skip
+        for a in (-20, 20):
+            c.screw('M4', 40, (x + 10, y + a, 1537), (0, 0, -1), [h, b], sink=0)
+        r = bearing(c, 'X bearing', g, rod('x', y, z, 14, x + 3, x + 19 - 8 * n, 6), 'bearing 7001 pair' if n == 0 else 'bearing 6001', h)  # fmt: skip
+        c.hold(s, r, 'shoulder and nut')
+    k = c.add('Carriage', m, box(XC - 95, XC + 95, 2750, 2942, DECK, DECK + 14), 'mill', AL)
+    for r, y1 in enumerate(RAILS):
+        rail = 'Bed rail' + (' 2' if r else '')
+        for d in (-60, 60):
+            q = block(c, 'Carriage block', m, XC + d, y1, DECK, 61.4, 34, 23.7, 'block HGH15CA', 'x', '-z', rail)
+            c.hold(q, rail, 'runs on it')
+            for a in (-13, 13):
+                for e in (-13, 13):
+                    c.screw('M4', 12, (XC + d + a, y1 + e, DECK + 14), (0, 0, -1), [k, q], sink=6)
+    h = c.add('X nut housing', m, box(XC - 12, XC + 30, y - 25, y + 25, 1507, DECK), 'mill', AL, cut=[rod('x', y, z, 11.1, XC - 13, XC + 31)])  # fmt: skip
+    for a in (-19, 19):
+        for d in (-4, 22):
+            c.screw('M4', 20, (XC + d, y + a, DECK + 14), (0, 0, -1), [k, h], sink=6)
+    n = c.buy('X nut', m, [box(XC - 20, XC - 12, y - 20, y + 20, z - 14.8, z + 14.8), rod('x', y, z, 11, XC - 12, XC + 20)], 'nut 1210',
+              cut=rod('x', y, z, 6.2, XC - 21, XC + 21))  # fmt: skip
+    c.hold(n, s, 'runs on it')
+    for a in (-15, 15):
+        c.screw('M4', 16, (XC - 20, y + a, z), (1, 0, 0), [n, h])
+    c.axis('X', m, g, 'slide', (1, 0, 0), (0, 0, 0), TRAY_IN - XC, XT - XC, 0, 'M57', 10, 'along the cell, glass scale at the bed', speed=120, accel=300)  # fmt: skip
+    r = c.buy('X scale', g, box(4760, 5925, 2946, 2949, 1470, 1490), 'glass scale 1 m', note='flat scale at the back of the bed')  # fmt: skip
+    c.hold(r, b, 'three M4 on set pads')
+    e = c.add(
+        'X scale arm',
+        m,
+        [box(XC - 15, XC + 15, 2942, 2949.3, 1506, DECK + 14), box(XC - 15, XC + 15, 2945.6, 2949.3, 1492, 1506)],
+        'mill',
+        AL,
+    )
+    c.hold(e, k, 'two M4 from behind, carries the reading head')
+    return k
+
+
+def column(c, k):
+    """Upright plate with two rails. A slide on it lifts the arm by 130 mm."""
+    m, g, yb = 'X', 'Z', 2785.0  # the rails stand on the front of the plate
+    lo, hi = DECK + 14, 1818.0
+    p = c.add('Column', m, box(XC - 80, XC + 80, yb, yb + 20, lo, hi), 'mill', AL, cut=[box(XC - 14, XC + 14, yb - 1, yb + 21, 1556, 1573)])  # fmt: skip
+    for a in (-70, -45, 45, 70):
+        c.screw('M6', 30, (XC + a, yb + 10, DECK), (0, 0, 1), [k, p], sink=2)
+    for s in (-1, 1):
+        r = c.add('Column rib', m, [box(XC + s * 60, XC + s * 72, yb + 20, 2935, lo, 1640), box(XC + s * 60, XC + s * 72, yb + 20, 2870, 1640, 1720), box(XC + s * 60, XC + s * 72, yb + 20, 2835, 1720, hi)], 'mill', AL)  # fmt: skip
+        for z in (1600, 1690, 1780):
+            c.screw('M6', 30, (XC + s * 66, yb, z), (0, 1, 0), [p, r], sink=7)
+        c.screw('M6', 30, (XC + s * 66, 2900, DECK), (0, 0, 1), [k, r], sink=2)
+        rail = c.buy('Column rail', m, box(XC + s * 55 - 7.5, XC + s * 55 + 7.5, yb - 15, yb, 1556, 1816), 'rail HGR15')
+        for i in range(5):
+            c.screw('M4', 25, (XC + s * 55, yb - 15, 1576 + 55 * i), (0, 1, 0), [rail, p], sink=9)
+    f = 2757.0  # back of the slide
+    q = c.add('Z slide', g, box(XC - 85, XC + 85, f - 12, f, 1688, 1816), 'mill', AL)
+    for s in (-1, 1):
+        rail = 'Column rail' + (' 2' if s > 0 else '')
+        for z in (1720, 1783.5):
+            b = block(c, 'Z block', g, XC + s * 55, f, z, 61.4, 34, 23.7, 'block HGH15CA', 'z', '+y', rail)
+            c.hold(b, rail, 'runs on it')
+            for a in (-13, 13):
+                for e in (-13, 13):
+                    c.screw('M4', 12, (XC + s * 55 + a, f - 12, z + e), (0, 1, 0), [q, b], sink=5)
+    # own screw 8 x 2 with its cast nut, in the 28 mm between slide and column
+    y = 2771.0
+    s = c.buy('Z screw', m, rod('z', XC, y, 4, 1557, 1812), 'own screw 8 x 2')
+    for z, n in ((1576, 'low'), (1804, 'high')):
+        h = c.add(f'Z bearing block {n}', m, box(XC - 22, XC + 22, yb - 24, yb, z, z + 12), 'mill', AL, cut=[rod('z', XC, y, 8, z - 1, z + 13)])  # fmt: skip
+        for a in (-15, 15):
+            c.screw('M4', 30, (XC + a, yb + 20, z + 6), (0, -1, 0), [p, h], sink=4)
+        b = bearing(c, 'Z bearing', m, rod('z', XC, y, 8, z + 1, z + 11, 4), 'bearing 688 pair', h)
+        c.hold(s, b, 'clamped between two nuts')
+    n = c.add('Z nut', g, box(XC - 20, XC + 20, f, f + 24, 1736, 1760), 'mill', AL, cut=[rod('z', XC, y, 4.2, 1735, 1761)], note='cast thread of design/Linear')  # fmt: skip
+    for a in (-13, 13):
+        c.screw('M4', 25, (XC + a, f - 12, 1748), (0, 1, 0), [q, n], sink=4)
+    c.hold(n, s, 'runs on it')
+    ym = yb + 20 + 22.0
+    mp = c.add('Z motor plate', m, box(XC - 27, XC + 27, yb + 20, yb + 66, 1573, 1579), 'mill', AL, cut=[rod('z', XC, ym, 11.2, 1572, 1580)])  # fmt: skip
+    for a in (-22.5, 22.5):
+        c.screw('M4', 30, (XC + a, yb, 1576), (0, 1, 0), [p, mp], sink=5)
+    mo = c.buy('Z motor', m, [box(XC - 21.15, XC + 21.15, ym - 21.15, ym + 21.15, 1579, 1660), rod('z', XC, ym, 2.5, 1557, 1579)], 'M42B')  # fmt: skip
+    for a in (-15.5, 15.5):
+        for d in (-15.5, 15.5):
+            c.screw('M3', 10, (XC + a, ym + d, 1573), (0, 0, 1), [mp, mo], sink=0)
+    a = c.buy('Z pulley', m, rod('z', XC, y, 7, 1558, 1570, 4), 'pulley GT3 20')
+    c.hold(a, s, 'clamped')
+    e = c.buy('Z motor pulley', m, rod('z', XC, ym, 7, 1558, 1570, 2.5), 'pulley GT3 20')
+    c.hold(e, mo, 'clamped')
+    for d in (-1, 1):
+        t = c.buy('Z belt', m, box(XC + d * 7.6 - 0.6, XC + d * 7.6 + 0.6, y, ym, 1559.5, 1568.5), 'belt GT3 9 mm')
+        c.hold(t, a, 'runs on it')
+    c.axis('Z', g, m, 'slide', (0, 0, 1), (0, 0, 0), -130, 0, 0, 'M42B', 2, 'lifts the arm', brake=True, speed=50, accel=300, eff=0.4)  # fmt: skip
+    return q
+
+
+def arm(c, slide):
+    """Beam towards the aisle with a hanging linear unit, and a glass scale beside it: all diameters are measured along this axis."""
+    g = 'Z'
+    p = Place((XC, YC + 149.2, TOP), '-y', '+x', '-z')
+    base, car = c.stage('Y', g, 'Y', p, 'M42', LONG + 8, start=4, lead=4, speed=100, accel=300, note='towards the aisle, glass scale beside it')  # fmt: skip
+    for s in (-1, 1):
+        x0, x1 = sorted((XC + s * 44, XC + s * 54))
+        r = c.add('Arm rib', g, [box(x0, x1, 2178, 2745, TOP, 1816), box(x0, x1, 2706, 2745, 1690, TOP)], 'mill', AL)
+        for z in (1697, 1752, 1806):
+            c.screw('M5', 30, ((x0 + x1) / 2, 2757, z), (0, -1, 0), [slide, r], sink=5)
+        for i in range(6):
+            c.screw('M4', 30, ((x0 + x1) / 2, 2200 + 86 * i, TOP - 12), (0, 0, 1), [base, r], sink=2)
+    # cap and floor make a closed tube of it. An open channel twists thirty times as easily, and the part hangs 200 mm below
+    k = c.add('Arm cap', g, box(XC - 44, XC + 44, 2178, 2745, 1808, 1816), 'mill', AL)
+    f = c.add('Arm floor', g, box(XC - 44, XC + 44, 2584, 2706, TOP, TOP + 6), 'mill', AL)
+    for s in (-1, 1):
+        rib = f'Arm rib{" 2" if s > 0 else ""}'
+        for y in range(2195, 2745, 75):
+            c.screw('M4', 20, (XC + s * 54, y, 1812), (-s, 0, 0), [rib, k], sink=2)
+        for y in (2600, 2650, 2690):
+            c.screw('M3', 16, (XC + s * 54, y, TOP + 3), (-s, 0, 0), [rib, f], sink=2)
+    s = c.buy('Y scale', g, box(XC + 55, XC + 67, 2185, 2640, TOP - 34, TOP - 12), 'glass scale 370', note='0.5 um, 370 mm long')  # fmt: skip
+    c.hold(s, 'Arm rib 2', 'on an angle, one end free to grow')
+    h = c.buy('Y reading head', 'Y', box(XC + 55, XC + 70, YC - 20, YC + 20, TOP - 53, TOP - 35), 'reading head')
+    c.hold(h, car, 'two M3 at the edge of the carriage')
+    return car
+
+
+def wrist(c, car):
+    """Upright axis that turns the gripper: a worm wheel between two bearings, no play because the worm is sprung."""
+    g, m = 'Y', 'C'
+    lo, hi, zw = 1681.0, TOP - 53, 1703.0
+    h = c.add('Wrist', g, box(XC - 54, XC + 54, YC - 46, YC + 46, lo, hi), 'mill', AL,
+              cut=[rod('z', XC, YC, 23.5, lo + 2.5, hi + 1), rod('z', XC, YC, 16, lo - 1, lo + 3), box(XC - 46, XC + 55, YC + 18, YC + 40, zw - 11, zw + 11)])  # fmt: skip
+    for a in (-47, 47):
+        for d in (-38, 0):
+            c.screw('M5', 25, (XC + a, YC + d, TOP - 43), (0, 0, -1), [car, h], sink=5)
+    s = c.add('Wrist shaft', m, rod('z', XC, YC, 12.5, 1669, hi - 1, 5), 'turn', HARD, note='hollow, for the wires of the gripper')  # fmt: skip
+    for z in (lo + 2.5, hi - 13):
+        b = bearing(c, 'Wrist bearing', g, rod('z', XC, YC, 23.5, z, z + 12, 12.5), 'bearing 6005', h)
+        c.hold(s, b, 'runs in it')
+    w = c.buy('Wrist wheel', m, rod('z', XC, YC, 21, zw - 6.4, zw + 6.4, 12.5), 'worm set 40:1')
+    c.hold(w, s, 'key and glue')
+    yw = YC + 29
+    mo = c.buy('Wrist motor', g, [box(XC + 54, XC + 78, yw - 21.15, yw + 21.15, zw - 21.15, zw + 19.9), rod('x', yw, zw, 2.5, XC + 34, XC + 54)], 'M42P')  # fmt: skip
+    c.hold(mo, h, 'four M3 through a sprung plate')
+    v = c.buy('Wrist worm', g, rod('x', yw, zw, 9, XC - 40, XC + 48, 2.5), 'worm of the set')
+    c.hold(v, mo, 'clamped on the shaft, the far end runs in a bush')
+    cam = c.buy('Camera', g, [box(XC - 16, XC + 16, YC - 74, YC - 46, 1692, 1722), rod('z', XC, YC - 60, 8, 1684, 1692)], 'camera with ring light')  # fmt: skip
+    c.hold(cam, h, 'two M3')
+    c.axis('C', m, g, 'turn', (0, 0, 1), (XC, YC, 0), -200, 200, 0, 'M42P', 9, 'turns the gripper, angle sensor on the wheel', gear=40.0, speed=90, accel=400, eff=0.5)  # fmt: skip
+
+
+def gripper(c):
+    """Two jaws on one screw with a left and a right thread. They open to 162 mm."""
+    m, z1, z0 = 'C', 1679.0, 1669.0
+    p = c.add('Gripper plate', m, box(XC - 121, XC + 121, YC - 18, YC + 38, z0, z1), 'mill', AL, cut=[rod('z', XC, YC, 12.5, z0 - 1, z1 + 1)])  # fmt: skip
+    c.hold(p, 'Wrist shaft', 'pressed on, glued and two pins')
+    r = c.buy('Jaw rail', m, box(XC - 118, XC + 118, YC - 6, YC + 6, z0 - 8, z0), 'rail MGN12')
+    for a in (-112, -87, -62, -37, 37, 62, 87, 112):
+        c.screw('M3', 12, (XC + a, YC, z0 - 8), (0, 0, 1), [r, p], sink=4.5)
+    y, z = YC + 26, 1658.0
+    s = c.buy('Jaw screw', m, rod('x', y, z, 4, XC - 122, XC + 134), 'screw 8 x 2 left and right')
+    for a in (-120, 120):
+        x0, x1 = (XC + a - 1, XC + a + 5) if a < 0 else (XC + a - 4, XC + a + 1)
+        h = c.add('Jaw screw bearing', m, box(x0, x1, y - 9, y + 9, z - 9, z0), 'mill', POM, cut=[rod('x', y, z, 4.05, x0 - 1, x1 + 1)], note='plain bearing')  # fmt: skip
+        c.hold(h, p, 'pressed in a slot and pinned')
+        c.hold(s, h, 'runs in it')
+    b = c.add('Grip motor plate', m, box(XC + 121, XC + 125, YC - 18, YC + 48, z0, 1721), 'mill', AL, cut=[rod('x', y, 1700, 11.2, XC + 120, XC + 126), rod('x', y, z, 6, XC + 120, XC + 126)])  # fmt: skip
+    for a in (-13, 7):
+        c.screw('M3', 16, (XC + 125, YC + a, 1674), (-1, 0, 0), [b, p], sink=2)
+    mo = c.buy('Grip motor', m, [box(XC + 97, XC + 121, y - 21.15, y + 21.15, 1679.3, 1721.2), rod('x', y, 1700, 2.5, XC + 121, XC + 134)], 'M42P')  # fmt: skip
+    for a in (-15.5, 15.5):
+        c.screw('M3', 8, (XC + 125, y + a, 1715.5), (-1, 0, 0), [b, mo], sink=0)
+    a = c.buy('Grip motor pulley', m, rod('x', y, 1700, 6.5, XC + 126, XC + 134, 2.5), 'pulley GT3 20')
+    c.hold(a, mo, 'clamped')
+    e = c.buy('Jaw pulley', m, rod('x', y, z, 15.9, XC + 126, XC + 134, 4), 'pulley GT3 50')
+    c.hold(e, s, 'clamped')
+    for d in (-1, 1):
+        t = c.buy('Grip belt', m, box(XC + 127, XC + 133, y + d * 11 - 0.6, y + d * 11 + 0.6, z, 1700), 'belt GT3 6 mm')
+        c.hold(t, e, 'runs on it')
+    for k, (n, side) in enumerate((('Jaw A', 1), ('Jaw B', -1))):
+        X = lambda a, b: sorted((XC + side * a, XC + side * b))  # noqa: B023, E731
+        x0, x1 = X(79.5, 114.2)
+        q = c.buy('Jaw block', n, box(x0, x1, YC - 13.5, YC + 13.5, z0 - 13, z0 - 3), 'block MGN12C', cut=[box(x0 - 1, x1 + 1, YC - 6.3, YC + 6.3, z0 - 14, z0 + 0.4 - 0)])  # fmt: skip
+        c.hold(q, r, 'runs on it')
+        u = c.add('Jaw carrier', n, [box(x0, x1, YC - 16, YC + 35, 1646, 1656), box(x0, x1, YC + 18, YC + 34, 1656, 1667)], 'mill', AL, cut=[rod('x', y, z, 4.2, x0 - 1, x1 + 1)], note='with a cast thread')  # fmt: skip
+        mid = (x0 + x1) / 2
+        for a in (-7.5, 7.5):
+            for d in (-10, 10):
+                c.screw('M3', 10, (mid + a, YC + d, 1646), (0, 0, 1), [u, q], sink=3.4)
+        c.hold(u, s, 'runs on it')
+        x0, x1 = X(82, 94)
+        j = c.add('Jaw', n, box(x0, x1, YC - JW, YC + JW, JAW, 1646), 'mill', AL, note='a second pair is only 10 mm wide at the tip, for parts shorter than 48 mm')  # fmt: skip
+        for d in (-4.5, 4.5):
+            c.screw('M4', 16, (XC + side * 88, YC + d, 1656), (0, 0, -1), [u, j], sink=4)
+        x0, x1 = X(81, 82)
+        f = c.add('Jaw pad', n, box(x0, x1, YC - JW, YC + JW, JAW, JAW + 60), 'mill', 'polyurethane', note='1 mm, 90 Shore A, glued, changed when worn')  # fmt: skip
+        c.hold(f, j, 'glued')
+        c.axis('Grip' if k == 0 else 'Grip B', n, m, 'slide', (-side, 0, 0), (0, 0, 0), 0, WAY, 0, 'M42P', 0.8, 'one motor and one screw move both jaws', gear=2.5, speed=40, accel=300, eff=0.32)  # fmt: skip
+
+
+def trays(c):
+    """Two docks between the webs of the frame. The first tray brings parts, the second takes only good ones."""
+    g = 'base'
+    for x, n in ((TRAY_IN, 'in'), (TRAY_OUT, 'out')):
+        d = c.add(f'Dock {n}', g, box(x - 70, x + 70, 2166, 2672, 1431, 1439), 'mill', AL)
+        for y in (2180, 2652):
+            q = c.add(f'Dock leg {n}', g, box(x - 70, x + 70, y - 6, y + 6, 1384, 1431), 'mill', AL)
+            c.hold(q, 'shelf', 'stands on it, two clips')
+            for a in (-50, 50):
+                c.screw('M5', 25, (x + a, y, 1439), (0, 0, -1), [d, q], sink=5)
+        t = c.add(f'Tray {n}', g, box(x - 74, x + 74, 2168, 2670, 1439, FLOOR), 'mill', AL, note='sheet with a rubber mat. Parts may stand 6 mm over its sides')  # fmt: skip
+        c.hold(t, d, 'slides in from the aisle to a stop with two pins')
+
+
+def tools(c, t):
+    """Probe, stand of the master rings, cutter on a sprung slide and brush."""
+    g = 'base'
+    s = c.add('Probe stand', g, rod('z', XP, YP, 20, PLATE, 1440), 'turn', AL)
+    c.screw('M6', 25, (XP, YP, 1403), (0, 0, 1), [t, s], sink=6)
+    b = c.add('Probe body', g, rod('z', XP, YP, 19, 1440, 1462), 'buy', ST, item='own strain gauge probe', kg=0.12,
+              note='own body: a star of three thin arms with strain gauges carries the stem')  # fmt: skip
+    c.hold(b, s, 'three M3')
+    q = c.add('Probe', g, [rod('z', XP, YP, 2, 1462, 1482), rod('z', XP, YP, 0.75, 1482, TIP - 1.5), rod('z', XP, YP, BALL, TIP - 1.5, TIP)], 'turn', HARD, note='stem of hard metal with a ruby ball of 2 mm')  # fmt: skip
+    c.hold(q, b, 'thread M3')
+    r = c.add('Master stand', g, box(XM - 20, XM + 20, YM - 70, YM + 70, PLATE, ZM), 'mill', AL)
+    for y in (-50, 50):
+        c.screw('M5', 25, (XM, YM + y, 1403), (0, 0, 1), [t, r], sink=5)
+    # cutter
+    y = 2439.0  # back of its rail
+    st = c.add('Cutter stand', g, [box(XE - 30, XE + 30, y, y + 12, PLATE, 1482), box(XE - 30, XE + 30, y + 12, y + 40, PLATE, 1428)], 'mill', AL)  # fmt: skip
+    for a in (-20, 20):
+        c.screw('M5', 20, (XE + a, y + 26, 1403), (0, 0, 1), [t, st], sink=5)
+    rl = c.buy('Cutter rail', g, box(XE - 6, XE + 6, y - 8, y, 1420, 1480), 'rail MGN12')
+    for z in (1430, 1470):
+        c.screw('M3', 12, (XE, y - 8, z), (0, 1, 0), [rl, st], sink=4.5)
+    bl = c.buy('Cutter block', g, box(XE - 13.5, XE + 13.5, y - 13, y - 3, 1431, 1465.7), 'block MGN12C', cut=[box(XE - 6.3, XE + 6.3, y - 8.4, y - 2, 1430, 1467)])  # fmt: skip
+    c.hold(bl, rl, 'runs on it, a spring lifts it with 2 N up to a stop')
+    h = c.add('Cutter holder', g, [box(XE - 22, XE + 22, y - 21, y - 13, 1424, 1452), box(XE - 22, XE + 22, YP - 22, y - 13, 1452, 1460)], 'mill', AL, cut=[rod('z', XE, YP, 8, 1451, 1461)])  # fmt: skip
+    for a in (-10, 10):
+        for z in (1440.85, 1455.85):
+            if z < 1450:
+                c.screw('M3', 10, (XE + a, y - 21, z), (0, 1, 0), [h, bl], sink=3.4)
+    c.hold(h, bl, 'two more M3 from above')
+    m = c.buy('Cutter motor', g, [box(XE - 18, XE + 18, YP - 18, YP + 17.5, 1425, 1452), rod('z', XE, YP, 2.5, 1452, 1470)], 'M36')  # fmt: skip
+    for a in (-12.5, 12.5):
+        c.screw('M3', 12, (XE + a, YP - 12.5, 1460), (0, 0, -1), [h, m], sink=0)
+    q = c.buy('Cutter collet', g, rod('z', XE, YP, 6.5, 1461, 1484, 2.5), 'shaft collet')
+    c.hold(q, m, 'clamped on the shaft')
+    k = c.buy('Cutter', g, [rod('z', XE, YP, 2.5, 1470, 1498), rod('z', XE, YP, 4.4, 1498, 1500.6), rod('z', XE, YP, 3.6, 1500.6, 1501.4), rod('z', XE, YP, 2.8, 1501.4, 1502.2), rod('z', XE, YP, 2, 1502.2, 1503), rod('z', XE, YP, 1, 1503, CONE - 1), rod('z', XE, YP, 0.4, CONE - 1, CONE)], 'cone cutter')  # fmt: skip
+    c.hold(k, q, 'clamped')
+    v = c.add('Ring holder', g, rod('z', XE, YP, 13, 1460, 1494, 9), 'turn', AL)
+    c.hold(v, h, 'thread M26 x 1, sets how far the cone stands out')
+    w = c.add('Ring', g, rod('z', XE, YP, 9, 1494, RING, 5.5), 'turn', POM, note='touches the part, so the cone always cuts to the same depth')  # fmt: skip
+    c.hold(w, v, 'pressed in')
+    c.parts[-1]['shapes'].append(rod('z', XE, YP, 13, 1494, 1496, 5.5))
+    # brush
+    s = c.add('Brush stand', g, box(XB - 23, XB + 23, YB - 23, YB + 23, PLATE, 1452), 'mill', AL, cut=[box(XB - 18.2, XB + 18.2, YB - 18.2, YB + 18.2, PLATE - 1, 1445), rod('z', XB, YB, 11, 1444, 1453)])  # fmt: skip
+    for a, d in ((-20.6, -20.6), (20.6, 20.6)):
+        c.screw('M4', 20, (XB + a, YB + d, 1403), (0, 0, 1), [t, s], sink=4)
+    m = c.buy('Brush motor', g, [box(XB - 18, XB + 18, YB - 18, YB + 18, 1418, 1445), rod('z', XB, YB, 2.5, 1445, 1468)], 'M36')  # fmt: skip
+    c.hold(m, s, 'four M3 from above')
+    q = c.buy('Brush collet', g, rod('z', XB, YB, 7, 1454, ZB[0], 2.5), 'shaft collet')
+    c.hold(q, m, 'clamped on the shaft')
+    b = c.buy('Brush', g, rod('z', XB, YB, RB, ZB[0], ZB[1], 0), 'nylon brush')
+    c.hold(b, q, 'screw from above')
+
+
+def turner(c, t):
+    """Two pads press on the ends of a part and turn it over. The front one is driven, the back one follows the length."""
+    g, m = 'base', 'Turn'
+    f = c.add('Turner block', g, box(XT - 25, XT + 25, 2175, 2219, PLATE, 1530), 'mill', AL, cut=[rod('y', XT, ZT, 13, 2174, 2220)])  # fmt: skip
+    for a in (-15, 15):
+        c.screw('M6', 25, (XT + a, 2197, 1403), (0, 0, 1), [t, f], sink=6)
+    xm = XT - 58
+    p = c.add('Turner plate', g, box(xm - 24, XT + 25, 2169, 2175, PLATE, 1530), 'mill', AL, cut=[rod('y', XT, ZT, 13, 2168, 2176), rod('y', xm, ZT, 11.2, 2168, 2176)])  # fmt: skip
+    for a in (-18, 18):
+        for z in (1440, 1524):
+            c.screw('M4', 16, (XT + a, 2169, z), (0, 1, 0), [p, f], sink=4)
+    s = c.add('Turner shaft', m, [rod('y', XT, ZT, 5, 2156, 2223), rod('y', XT, ZT, 8, 2223, PAD - 2)], 'turn', HARD)
+    for y in (2177, 2208):
+        b = bearing(c, 'Turner bearing', g, rod('y', XT, ZT, 13, y, y + 8, 5), 'bearing 6000', f)
+        c.hold(s, b, 'runs in it')
+    q = c.add('Front pad', m, rod('y', XT, ZT, 7, PAD - 2, PAD), 'mill', 'polyurethane')
+    c.hold(q, s, 'glued')
+    mo = c.buy('Turner motor', g, [box(xm - 21.15, xm + 21.15, 2175, 2226.2, ZT - 21.15, ZT + 21.15), rod('y', xm, ZT, 2.5, 2156, 2175)], 'M42')  # fmt: skip
+    for a in (-15.5, 15.5):
+        for d in (-15.5, 15.5):
+            c.screw('M3', 10, (xm + a, 2169, ZT + d), (0, 1, 0), [p, mo], sink=0)
+    w = c.buy('Turner wheel', m, rod('y', XT, ZT, 25.4, 2156, 2167, 5), 'pulley GT3 80')
+    c.hold(w, s, 'clamped')
+    e = c.buy('Turner pulley', g, rod('y', xm, ZT, 6.5, 2156, 2167, 2.5), 'pulley GT3 20')
+    c.hold(e, mo, 'clamped')
+    for d in (-1, 1):
+        b = c.buy('Turner belt', g, box(xm, XT, 2157, 2166, ZT + d * 15 - 0.6, ZT + d * 15 + 0.6), 'belt GT3 9 mm')
+        c.hold(b, e, 'runs on it')
+    c.axis('Turn', m, g, 'turn', (0, 1, 0), (XT, 0, ZT), 0, 180, 0, 'M42', 90, 'turns a part over', gear=4.0, speed=120, accel=240)  # fmt: skip
+    # back pad: rail and screw at a wall beside the part. Everything lies in front of the bed, also for the longest part
+    k, F = 'Pad', PAD + OPEN
+    x = 5924.0
+    a = c.add('Side wall', g, box(x, x + 12, 2184, 2745, PLATE, 1545), 'mill', AL)
+    for y in range(2215, 2745, 100):
+        c.screw('M5', 25, (x + 6, y, 1403), (0, 0, 1), [t, a], sink=5)
+    r = c.buy('Pad rail', g, box(x - 8, x, 2212, 2743, 1519, 1531), 'rail MGN12 long')
+    for i in range(7):
+        c.screw('M3', 12, (x - 8, 2222 + 85 * i, 1525), (1, 0, 0), [r, a], sink=4.5)
+    y0, y1 = F - 28, F + 17.4
+    b = c.buy('Pad block', k, box(x - 13, x - 3, y0, y1, 1511.5, 1538.5), 'block MGN12H', cut=[box(x - 8.4, x - 2, y0 - 1, y1 + 1, 1518.7, 1531.3)])  # fmt: skip
+    c.hold(b, r, 'runs on it')
+    s = c.add('Pad carriage', k, [box(x - 24, x - 13, y0, F + 18, 1488, 1539), box(x - 32, x - 13, F - 19, F + 5, 1440, 1488)], 'mill', AL, cut=[rod('y', x - 22, 1450, 4.2, F - 20, F + 6)], note='with a cast thread')  # fmt: skip
+    for d in (-10, 10):
+        for z in (-10, 10):
+            c.screw('M3', 10, (x - 24, F - 5.3 + d, 1525 + z), (1, 0, 0), [s, b], sink=4)
+    h = c.add('Pad arm', k, box(XT - 13, x - 24, F + 6.5, F + 18, 1490, 1520), 'mill', AL, cut=[rod('y', XT, ZT, 8, F + 6, F + 19)])  # fmt: skip
+    for z in (1494, 1504):
+        c.screw('M4', 25, (x - 13, F + 12.2, z), (-1, 0, 0), [s, h], sink=2)
+    j = bearing(c, 'Pad bearing', k, rod('y', XT, ZT, 8, F + 7, F + 17, 4), 'bearing 688 pair', h)
+    q = c.add('Back pad', k, [rod('y', XT, ZT, 4, F + 2, F + 18), rod('y', XT, ZT, 7.5, F + 2, F + 6)], 'turn', HARD, note='turns freely')  # fmt: skip
+    c.hold(q, j, 'shoulder and ring')
+    v = c.add('Back pad face', k, rod('y', XT, ZT, 7, F, F + 2), 'mill', 'polyurethane')
+    c.hold(v, q, 'glued')
+    xs, zs = x - 22, 1450.0
+    s2 = c.buy('Pad screw', g, rod('y', xs, zs, 4, 2206, 2741), 'own screw 8 x 2')
+    for n, y in enumerate((2213, 2731)):
+        e = c.add('Pad screw block', g, box(xs - 12, x, y, y + 10, zs - 14, zs + 14), 'mill', AL, cut=[rod('y', xs, zs, 8, y - 1, y + 11)])  # fmt: skip
+        for d in (-9, 9):
+            c.screw('M4', 25, (x + 12, y + 5, zs + d), (-1, 0, 0), [a, e], sink=3)
+        i = bearing(c, 'Pad screw bearing', g, rod('y', xs, zs, 8, y + 0.5, y + 9.5, 4), 'bearing 688 pair', e)
+        c.hold(s2, i, 'clamped between two nuts')
+    n = c.add('Pad motor plate', g, box(xs - 22, x, 2184, 2190, zs - 22, zs + 22), 'mill', AL, cut=[rod('y', xs, zs, 11.2, 2183, 2191)])  # fmt: skip
+    c.hold(n, a, 'welded')
+    mo = c.buy('Pad motor', g, [box(xs - 21.15, xs + 21.15, 2160, 2184, zs - 21.15, zs + 21.15), rod('y', xs, zs, 2.5, 2184, 2200)], 'M42P')  # fmt: skip
+    c.hold(mo, n, 'four M3')
+    u = c.buy('Pad coupling', g, rod('y', xs, zs, 7, 2192, 2212, 4), 'coupling small')
+    c.hold(u, mo, 'clamped')
+    c.axis('Pad', k, g, 'slide', (0, -1, 0), (0, 0, 0), 0, OPEN - 15, 0, 'M42P', 2, 'presses with 60 N, seen in the current of its motor', speed=50, accel=300, eff=0.35)  # fmt: skip
+
+
+def supply(c, t):
+    """Suction with two filter cassettes, air, control and housing."""
+    g = 'base'
+    x0, x1 = 4626, 4764
+    f = c.buy('Filter box', g, box(x0, x1, 2172, 2330, 1390, 1500), 'filter box', note='one cassette for aluminium, one for steel. A pin tells the control which one is in')  # fmt: skip
+    a = c.buy('Fan', g, [rod('y', x0 + 69, 1445, 54, 2332, 2344), rod('y', x0 + 69, 1445, 18, 2344, 2371)], 'M36F')
+    c.hold(f, 'shelf', 'stands on it, slides out')
+    c.hold(a, f, 'printed shroud')
+    b = c.buy('Control box', g, box(x0, x1, 2385, 2738, 1390, 1500), 'control box', note='bus, drives for seven step motors and two small spindles, supply 48 V, stop relay')  # fmt: skip
+    c.hold(b, 'shelf', 'four clips')
+    h = c.buy('Hose', g, [rod('x', 2700, 1462, 14, x1, 5588), rod('y', 5574, 1462, 14, 2470, 2700)], 'hose 28 mm')
+    c.hold(h, f, 'plugged in')
+    c.hold(h, t, 'clips')
+    n = c.add('Nozzle', g, [box(XE + 15, XE + 22, YP - 20, YP + 20, 1470, 1496), box(5561, 5587, 2440, 2470, 1449, 1475), box(5552, 5587, 2412, 2440, 1436, 1475), box(XE + 15, 5560, YP - 20, 2412, 1462, 1470)], 'print', 'PETG', note='beside the cutter, a second branch goes to the brush')  # fmt: skip
+    c.hold(n, h, 'plugged in')
+    w = c.add('Brush nozzle', g, [box(5600, 5607, 2178, 2232, 1440, 1494), box(5560, 5600, 2190, 2220, 1418, 1444), box(5560, 5588, 2220, 2412, 1418, 1444)], 'print', 'PETG')  # fmt: skip
+    c.hold(w, n, 'plugged in')
+    k = c.buy('Air pump', g, box(5225, 5300, 2600, 2680, PLATE + 3, 1468), 'air pump head')
+    m = c.buy('Air pump motor', g, rod('x', 2640, 1440, 18, 5300, 5327), 'M36P')
+    c.hold(k, t, 'on rubber')
+    c.hold(m, k, 'four M3')
+    lo, hi = 1386, 1822
+    doors = [(4777, 4950), (5022, 5195), (5267, 5440), (5512, 5685)]
+    for n, s in (('left', box(4616, 4617.5, 2152, 2950, lo, hi)), ('right', box(5942, 5943.5, 2152, 2950, lo, hi)), ('back', box(4617.5, 5942, 2950, 2951.5, lo, hi)),
+                 ('roof', box(4616, 5943.5, 2152, 2951.5, hi, hi + 1.5)), ('front', box(4616, 5943.5, 2150, 2152, lo, hi))):  # fmt: skip
+        cut = [box(p + 3, q - 3, 2149, 2153, 1425, 1800) for p, q in doors] if n == 'front' else []
+        q = c.add(f'Housing {n}', g, s, 'sheet', SHEET, cut=cut)
+        c.hold(q, 'shelf' if n != 'roof' else 'Housing back', 'rivets and a felt edge')
+        if n == 'front':
+            for p, r in doors:
+                d = c.buy('Hatch', g, box(p + 3.5, r - 3.5, 2148.5, 2153.5, 1425.5, 1799.5), 'hatch with lock')
+                c.hold(d, q, 'hinge above, between two webs of the shelf')
+
+
+def build():
+    c = Cell()
+    b, t = bed(c)
+    wrist(c, arm(c, column(c, travel(c, b))))
+    gripper(c)
+    trays(c)
+    tools(c, t)
+    turner(c, t)
+    supply(c, t)
+    return c
+
+
+def on_shelf(c):
+    """What each shelf panel carries: the bed with all that hangs on it rests on six feet, and is far stiffer than the panels."""
+    stands = ('Dock', 'Tray', 'Filter', 'Fan', 'Control', 'Housing', 'Hatch', 'Hose')
+    mid = lambda p, k: (p['lo'][k] + p['hi'][k]) / 2  # noqa: E731
+    own = [p for p in c.parts if p['name'].startswith(stands)]
+    rest = [p for p in c.parts if not p['name'].startswith(stands)]
+    feet = [p for p in c.parts if p['base'] == 'Foot']
+    kg = sum(p['kg'] for p in rest)
+    at = [sum(p['kg'] * mid(p, k) for p in rest) / kg for k in (0, 1)]
+    n = len(feet)
+    m = [sum(mid(p, k) for p in feet) / n for k in (0, 1)]
+    # plane through six springs of the same strength
+    a = [[sum((mid(f, i) - m[i]) * (mid(f, j) - m[j]) for f in feet) for j in (0, 1)] for i in (0, 1)]
+    d = a[0][0] * a[1][1] - a[0][1] * a[1][0]
+    e = [at[0] - m[0], at[1] - m[1]]
+    s = [(a[1][1] * e[0] - a[0][1] * e[1]) / d, (a[0][0] * e[1] - a[1][0] * e[0]) / d]
+    rows = [dict(name=f['name'], x=mid(f, 0), y=mid(f, 1), kg=round(kg * (1 / n + s[0] * (mid(f, 0) - m[0]) + s[1] * (mid(f, 1) - m[1])), 3)) for f in feet]  # fmt: skip
+    for p in own:
+        k = max(1, round((p['hi'][0] - p['lo'][0]) / 200))
+        for i in range(k):
+            x = p['lo'][0] + (i + 0.5) * (p['hi'][0] - p['lo'][0]) / k
+            rows.append(dict(name=p['name'], x=round(x, 1), y=round(mid(p, 1), 1), kg=round(p['kg'] / k, 4)))
+    rows.append(dict(name='parts in the trays', x=TRAY_IN, y=2390, kg=6.0))
+    rows.append(dict(name='parts in the trays', x=TRAY_OUT, y=2390, kg=6.0))
+    write('data/on_shelf.csv', rows)
+    return kg
+
+
+def main():
+    c = build()
+    rows = c.save()
+    on_shelf(c)
+    kg = sum(float(r['kg']) for r in rows)
+    print(f'{len(rows)} parts, {len(c.screws)} screws, {len(c.axes)} axes, {kg:.0f} kg, US${sum(float(r["usd"] or 0) for r in rows):,.0f} bought or own motors')  # fmt: skip
+
+
+def check():
+    """Writes everything again and says which saved file was old. Leaves the newest files."""
+    names = [HOME / 'data' / f'{n}.csv' for n in ('parts', 'shapes', 'screws', 'held', 'axes', 'on_shelf')]
+    read = lambda n: n.read_bytes().replace(b'\r', b'') if n.exists() else b''  # noqa: E731
+    before = {n: read(n) for n in names}
+    main()
+    old = [n.name for n in names if read(n) != before[n]]
+    print('files of the gauge cell that were old:', ', '.join(old) or 'none')
+    return bool(old)
+
+
+if __name__ == '__main__':
+    sys.exit(check() if '--check' in sys.argv else main())

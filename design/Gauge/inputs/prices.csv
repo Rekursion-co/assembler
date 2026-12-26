@@ -1,0 +1,49 @@
+item,usd,kg,how,source
+M42,6,0.375,made,"own motor of design/Motors, material only"
+M42P,4,0.16,made,"own motor, material only"
+M57,17,1.2,made,"own motor, material only"
+M36P,12,0.16,made,"own motor with a bought pump head, material only"
+M36F,6,0.12,made,"own motor with a printed wheel, material only"
+rail HGR15,12,0.56,guess,the same makers
+rail MGN12,8,0.07,similar,"US$20 for 300 mm, design/data/cost_lines.csv"
+rail MGN12 long,18,0.33,similar,"US$20 for 300 mm, longer ones cost less for each mm"
+block HGH15CA,11,0.18,guess,the same makers
+block MGN12H,12,0.054,exact,design/data/cost_lines.csv
+block MGN12C,12,0.034,similar,design/data/cost_lines.csv
+ball screw 1204,24,0.3,guess,"rolled, C7, with turned ends"
+nut 1204,8,0.13,guess,part of the screw set
+own screw 8 x 2,3,0.05,made,"ground by the cell itself with a cast nut, design/Linear. The first cell starts with a trapezoidal screw"
+bearing 7001 pair,6,0.021,guess,angular contact. One line for each bearing
+bearing 688 pair,3,0.01,guess,
+bearing 6005,4,0.08,guess,25 x 47 x 12
+bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
+coupling,9,0.05,guess,design/inputs/prices.csv
+coupling small,5,0.02,guess,
+pulley GT3 20,4,0.02,guess,
+pulley GT3 80,12,0.2,guess,aluminium
+belt GT3 9 mm,4,0.01,guess,
+worm set 40:1,16,0.07,guess,module 1
+worm of the set,0,0.02,guess,comes with the wheel
+M36,6,0.102,made,"own motor, material only"
+M42B,9,0.55,made,"own motor with a brake, material only"
+rubber foot low,4,0.06,guess,"rubber and steel, 32 mm round, 19 mm high, set by a screw"
+rail HGR15 long,24,1.72,guess,1.19 m. The same makers as in design/Mill/inputs/prices.csv
+ball screw 1210,34,1.0,guess,"rolled, C7, with turned ends, 1.2 m. A glass scale reads the carriage"
+nut 1210,10,0.16,guess,part of the screw set
+screw 8 x 2 left and right,9,0.09,guess,"two halves of our own screw glued into a sleeve, or a trapezoidal pair"
+pulley GT3 50,7,0.05,guess,"aluminium, 25.5 mm round"
+belt GT3 6 mm,4,0.01,guess,
+bearing 6000,2,0.02,guess,10 x 26 x 8
+glass scale 1 m,95,0.8,similar,as in design/Lathe/inputs/prices.csv
+glass scale 370,85,0.5,guess,"0.5 um, measures 370 mm. Its errors are taken out with the master rings"
+reading head,0,0.05,guess,comes with the scale
+camera with ring light,59,0.06,similar,"US$49 for the cameras of the line, design/data/cost_lines.csv, and a ring of light diodes"
+own strain gauge probe,28,0.12,guess,"own body, four foil gauges, a converter with 24 bits, a stem with a ruby ball of 2 mm for US$15"
+shaft collet,8,0.03,guess,for a shaft of 5 mm and a shank of 5 or 6 mm
+cone cutter,14,0.01,guess,"carbide, 90 degrees, two edges, 10 mm. One of them wears out in a line, spares in more.csv"
+nylon brush,7,0.03,guess,"nylon with grit 240, 60 x 12 mm. One for aluminium, one for steel"
+filter box,46,1.6,guess,"printed box with two pleated cassettes H13, 130 x 130 mm"
+control box,60,2.4,guess,sheet box. The electronics in it are in more.csv
+hose 28 mm,9,0.3,guess,"smooth inside, conducts"
+air pump head,24,0.4,guess,"membrane, 1.5 bar, for short puffs from a bottle of 0.5 l"
+hatch with lock,60,0.9,guess,"polycarbonate 5 mm, lock with a magnet"
