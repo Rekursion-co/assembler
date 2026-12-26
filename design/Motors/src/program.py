@@ -319,7 +319,7 @@ def main():
     magnets = {r['motor']: r for r in table('inputs/magnet_motors.csv')}
     needles = {r['motor']: r for r in table('inputs/needles.csv')}
     moves, pieces, busy = [], [], []
-    for name in ('M42B', 'M42P', 'M57B', 'M60B', 'M36', 'M20', 'M15', 'M15L'):
+    for name in ('M42B', 'M42P', 'M57B', 'M60B', 'M60F', 'M60S', 'M36', 'M20', 'M15', 'M15L'):
         base = name.rstrip('B')
         f = lambda t, k: float(t[base][k])
         long = float(sizes[base]['length_mm'])

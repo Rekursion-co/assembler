@@ -1,6 +1,7 @@
 //! The motor maker: do the motors that the Assembler winds itself do the work of the bought ones, and can the module
 //! in design/Motors make them? The motors come from `magnetics`.
 
+use std::collections::BTreeMap;
 use std::f64::consts::PI;
 
 use super::super::magnetics::hybrid::{Hybrid, Shape};
@@ -8,7 +9,7 @@ use super::super::magnetics::made::{self, Build, Made, UNLUCKY, USUAL};
 use super::super::magnetics::steel;
 use crate::judge::{Finding, Worst, least, most, none, round};
 use crate::physics::{Case, margin, motors::falling};
-use crate::table::{Design, Edit, Row, num};
+use crate::table::{Design, Edit, Row, num, re};
 
 /// Nm of the bought motor's curve that issue B11 asks for: at least 80 %.
 const GOAL: f64 = 0.8;
@@ -377,10 +378,32 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
             }
         }
     }
+    // the cells and the extractors have motors too
+    for (folder, kind, times) in [("Mill", "mill cell", 1.0), ("Motors", "motor cell", 1.0), ("Extractor", "shop", 2.0)]
+    {
+        let mut motors: BTreeMap<String, f64> = BTreeMap::new();
+        for r in d.rows(&format!("{folder}/data/parts.csv")).iter() {
+            if &r["make"] == "buy" && re(r"^(M\d\d[A-Z]?|A15L?)$").is_match(&r["material"]) {
+                *motors.entry(r["material"].into()).or_default() += times;
+            }
+        }
+        for (motor, n) in motors {
+            let made: f64 = (list.iter())
+                .filter(|l| {
+                    &l["kind"] == kind && l["made"].starts_with(&motor) && (l["made"] == motor || motor == "M36")
+                })
+                .map(|l| l.f("pieces"))
+                .sum();
+            all += n;
+            if made < n {
+                bad.push(format!("{kind}: {n} {motor}"));
+            }
+        }
+    }
     vec![
-        none("maker.none_bought", "Motors of the axes and hand stations without a made one in replaces.csv", "kinds", &bad, 5)
-            .basis(format!("{all} places of data/motor_space.csv and Stations/*/purchased.csv"))
-            .note("Motors inside bought appliances are not in it: two shop extractors, the small fans of computers (finding F110)"),
+        none("maker.none_bought", "Motors of axes, hand stations, cells and extractors without a made one in replaces.csv", "kinds", &bad, 5)
+            .basis(format!("{all} places of data/motor_space.csv, Stations/*/purchased.csv and the parts of the motor cell, mill cell and extractors"))
+            .note("Motors inside bought appliances: fast.none_hidden"),
     ]
 }
 

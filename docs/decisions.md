@@ -4,6 +4,10 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-26 | Two fast motors with the outside of the M60 turn the fans and the spindle, not a larger motor | Strip, coil stand, press and hand of the motor cell stay as they are. Speed gives the power that size does not | Trials P19 and P20 |
+| 2026-12-26 | Own fans take over the proportions of a measured fan and are scaled to size and speed | We cannot calculate a fan from its blades well enough. The measured points of the maker follow the laws of fans within 4 % | Trial P19 |
+| 2026-12-26 | The mill cell starts with a bought spindle. The own one has the same outside and comes in after its trial | It costs about the same, so it buys independence and no money. A failing spindle must not stop the cell that makes the parts | Trial P20 |
+| 2026-12-26 | One supply with a fan, the bar fridge and the tools of the workshop keep their bought motors | A sealed compressor and a fan inside a mains supply are not ours to open. The workshop is not part of the Assembler | A supply without a fan costs the same |
 | 2026-12-26 | After the motors, the Assembler makes its own milled parts. A mill cell stands in the free floor bay in the north-east | Milling is the largest work that still needs machines from outside, and every other part begins with it. In the simulation the cell makes 72 % of the milled pieces and takes the place of one of three used mills | Trials P16 to P18. Until they pass, the plan keeps three used mills |
 | 2026-12-26 | The mill cell is light and takes thin layers, day and night | A stiff mill weighs tonnes and does not fit under the shelf. The safe depth of every cutter is calculated against chatter | Trial P17 |
 | 2026-12-26 | The Assembler gets a cell that makes all of its motors. It stands on the free shelf in the north-east, so no second machine is needed | It fits: 1.6 m of shelf and the floor below. In the simulation one set of 295 motors takes 11 days | Trial P15. Until it passes, motors are bought (finding F106) |

@@ -125,6 +125,7 @@ pub fn servo_shape(r: &Row, b: Build) -> Servo {
         flat: mm("flat"),
         magnet: mm("magnet"),
         block: mm("block"),
+        split: f("split"),
         br: f("br") * b.br,
         long: mm("stack") * 0.96,
         tooth: mm("tooth"),
@@ -200,11 +201,12 @@ pub fn servo(r: &Row, b: Build) -> (Made, Servo) {
     let f = |n: &str| r.f(n);
     let s = servo_shape(r, b);
     let speeds = match (&r["motor"], f("supply_V") > 40.0) {
+        _ if !r["top_rpm"].is_empty() => [0.0, 0.2, 0.4, 0.6, 0.8, 0.9, 1.0].map(|q| (q * f("top_rpm")).round()),
         (_, true) => FAST,
         ("M36", _) => QUICK,
         _ => SPEEDS,
     };
-    let one = |n: f64| (n, s.best(n, f("supply_V") * 0.95, f("peak_A"), WARM, b.edge).torque * b.trust);
+    let one = |n: f64| (n, s.best(n, f("supply_V") * f("use"), f("peak_A"), WARM, b.edge).torque * b.trust);
     let (r1, r2) = (f("bore") + f("tip"), f("half") - f("yoke"));
     let side = half_slot(r1, r2, f("slots"), f("tooth"), f("side_gap"));
     let copper_g = f("slots") * s.turns * s.turn * 1e3 * s.copper * 1e6 * COPPER;

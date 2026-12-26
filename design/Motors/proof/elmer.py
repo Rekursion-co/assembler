@@ -59,8 +59,8 @@ def material(m, x, y, turned):
     r, a = np.hypot(x, y), np.arctan2(y, x)
     body = np.full(len(x), AIR)
     # rotor: a polygon hub with a flat block on every face
-    p = int(m['poles'])
-    b = a - turned
+    p = int(m['poles'] * m['split'])
+    b = a - turned + (m['split'] - 1) * math.pi / p
     k = np.round(b / (2 * math.pi / p)).astype(int)
     c = b - k * 2 * math.pi / p
     u, v = r * np.cos(c), r * np.sin(c)
@@ -69,7 +69,7 @@ def material(m, x, y, turned):
     body[(u >= inner) & (u < m['flat']) & (np.abs(v) < m['block'] / 2)] = 0
     mag = body == 0
     body[mag] = MAGNET + (k[mag] % p)
-    body[r < m['shaft'] / 2] = AIR  # shaft of stainless steel
+    body[r < m['hollow'] / 2] = AIR  # shaft of stainless steel, or the bore of a shaft of common steel
     body[r > m['bore']] = AIR
     # stator: straight teeth with a shoe, coils on both sides
     q = int(m['slots'])
@@ -147,8 +147,8 @@ def solve(m, turned, amps):
             pairs = '\n'.join(f'    {t * 1.0:.6g} {h:.6g}' for h, t in CURVE)
             mat += ['  H-B Curve = Variable coupled iter', '    Real Monotone Cubic', pairs, '    End']
         elif b >= MAGNET:
-            k = b - MAGNET
-            way = turned + k * 2 * math.pi / p + (math.pi if k % 2 else 0)
+            k, s = b - MAGNET, int(m['split'])
+            way = turned + (k - (s - 1) / 2) * 2 * math.pi / p / s + (math.pi if k // s % 2 else 0)
             size = m['br'] / MU0 / 1.05
             mat += [
                 '  Relative Permeability = 1.05',

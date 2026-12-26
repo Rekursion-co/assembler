@@ -11,3 +11,6 @@ cables,1,160,cell,guess
 chip bins,2,45,cell,"one for steel, one for aluminium. Guess"
 class D fire extinguisher,1,110,cell,"for burning aluminium chips, 6 kg. Guess"
 screws and pins,1,60,cell,guess
+drive of the spindle,1,229,cell,"ODrive Pro, shop.odriverobotics.com seen 26 December 2026"
+supply 48 V 1500 W of the spindle,1,400,cell,"Mean Well UHP-1500-48 without a fan, US$351 to 427"
+supply 48 V 500 W of the suction,1,130,cell,Mean Well UHP-500-48 without a fan. Guess

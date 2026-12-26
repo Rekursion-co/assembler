@@ -1,0 +1,21 @@
+name,value,unit,basis
+air_density,1.2,kg/m3,20 °C at sea level
+fan_wheel_mm,190,mm,"ebm-papst R3G190-RC05-15, wheel with 7 blades and an inlet of 132 mm. Data sheet of October 2017, measured to ISO 5801 at 1.15 kg/m3"
+fan_density,1.15,kg/m3,same data sheet
+hose_friction,0.035,,"hose with a wire in its wall, assumption"
+bend,0.5,,"one wide bend of a hose, assumption"
+blade_mm,2.5,mm,thickness of a blade of the milled wheel
+blade_wide,0.21,,"width of the wheel at its rim, share of its diameter. Taken from the drawing of the measured fan"
+wheel_MPa,240,N/mm2,"EN AW-6082 T6, yield strength 0.2 %"
+resin_W_mK,0.6,W/mK,"winding cast in filled epoxy, usual data sheet value 0.6 to 1.2. Quote needed"
+slot_liner_mm,0.25,mm,epoxy powder on the slot walls
+liner_W_mK,0.25,W/mK,"epoxy powder, usual value"
+fan_body_K_W,0.8,K/W,"motor on a plate of 8 mm aluminium that the air of the fan sweeps: 0.06 m2 at 50 W/m2K, and 0.4 K/W for the joints. Assumption"
+water_K_W,0.15,K/W,"stack to water through the sleeve, 1 litre a minute in a groove of 8 x 2.5 mm. Assumption"
+water_C,50,°C,water behind the radiator at 40 °C in the room
+room_C,40,°C,hot day
+drive_A,70,A,"ODrive Pro with a cooled plate, docs.odriverobotics.com seen 26 December 2026"
+drive_Hz,700,Hz,"highest electrical frequency that the maker recommends for the ODrive Pro, shop.odriverobotics.com seen 26 December 2026"
+fan_drive_A,40,A,"ODrive S1 on a heat spreader, same place. It can use 78 % of the voltage"
+supply_W,1512,W,"Mean Well UHP-1500-48, no fan inside"
+drive_eff,0.96,,assumption

@@ -1,0 +1,12 @@
+match,motors,answer,how
+extractor for fumes,1,made,own extractor in design/Extractor with the M60F
+extractor for chips,1,made,"a second one of the same drawing, behind a filter"
+suction unit,1,made,M60F and a wheel of 118 mm in the same place of the mill cell
+spindle 2.2 kW ISO 20,1,made,M60S inside an own housing with the outside sizes of the bought one. The first cell still starts with a bought one
+water cooler,2,made,"radiator without fan and pump, with an M36F and an M36P whose head pumps water"
+SC1111|RADXA-X4,1,left out,"without its fan: a block of aluminium takes 8 W into the mounting plate of the cabinet, about 25 K. To be tried"
+RSP-1000-48,1,stays,small fan inside a sealed supply. The UHP-1000-48 has none and costs more
+bar fridge,1,stays,sealed compressor of a household fridge for the solder paste. It stands beside the line
+used mill|used lathe|used band saw|Forklift|Printer for the holders|TIG welder,1,workshop,tools of the workshop that builds the first line. They do not go into the Assembler
+nut |pin |ring |screw |shim |bearing|coupling|pulley|belt|cable|entry|brake|resistor|breaker|MCB|LAC|CL57E|SS-01GL|NDR-480-48|GRM60|S3M100|CXJH|BCUC|CBTH|CS-|A6-5M|A6-10M|SL 5000,0,none,belongs to a motor but has none
+Smoke alarm|shaft of the motor|Heat gloves|Trial board|Trials with one|Welding protection|air pump head|Bench and Winding stations,0,none,names a machine but has no motor. The stations have a list of their own

@@ -16,6 +16,7 @@ pub struct Servo {
     pub flat: f64,   // from the middle to the flat face of a magnet block
     pub magnet: f64, // thickness of the block
     pub block: f64,  // width of the block
+    pub split: f64,  // blocks side by side for one pole
     pub br: f64,     // T, at working temperature
     pub long: f64,   // stack
     pub tooth: f64,  // width
@@ -28,9 +29,9 @@ pub struct Servo {
     pub turn: f64,   // mean length of one turn
 }
 
-/// Part of the flux of a block goes to its neighbours and not to the stator. The fields that Elmer calculated for four
-/// motors give 0.87 to 0.93.
-const REACHES: f64 = 0.90;
+/// Part of the flux of a block goes to its neighbours of the other pole and not to the stator. The fields that Elmer
+/// calculated for four motors give 0.87 to 0.93. Of two blocks side by side each has only one such neighbour.
+const LEAKS: f64 = 0.10;
 
 /// One working point.
 #[derive(Clone, Copy, Debug, Default)]
@@ -77,7 +78,7 @@ impl Servo {
         let carter = pitch / (pitch - open.powi(2) / (5.0 + open) * (gap + back));
         // on its way outwards the flux spreads
         let spread = (self.flat - self.magnet / 2.0) / self.bore;
-        REACHES * self.br * back / (back + gap * carter * (1.0 + spread) / 2.0) * spread.sqrt()
+        (1.0 - LEAKS / self.split) * self.br * back / (back + gap * carter * (1.0 + spread) / 2.0) * spread.sqrt()
     }
 
     /// The first wave of the flux density at the bore, and the flux of one pole for a metre of length.
@@ -85,11 +86,14 @@ impl Servo {
         const N: usize = 40;
         let edge = (self.block / 2.0 / self.flat).atan();
         let (mut first, mut all) = (0.0, 0.0);
-        for i in 0..N {
-            let a = edge * (2.0 * (i as f64 + 0.5) / N as f64 - 1.0);
-            let b = self.gap_field(self.flat * a.tan()) * 2.0 * edge / N as f64;
-            first += b * (self.poles / 2.0 * a).cos();
-            all += b * self.bore;
+        for j in 0..self.split as usize {
+            let middle = (j as f64 - (self.split - 1.0) / 2.0) * 2.0 * PI / self.poles / self.split;
+            for i in 0..N {
+                let a = edge * (2.0 * (i as f64 + 0.5) / N as f64 - 1.0);
+                let b = self.gap_field(self.flat * a.tan()) * 2.0 * edge / N as f64;
+                first += b * (self.poles / 2.0 * (a + middle)).cos();
+                all += b * self.bore;
+            }
         }
         (self.poles / PI * first, all)
     }
@@ -118,7 +122,7 @@ impl Servo {
     /// Flux density in the teeth and in the yoke behind them, with the flux of the magnets alone.
     pub fn density(&self) -> (f64, f64) {
         let pitch = 2.0 * PI * self.bore / self.slots;
-        let wide = 2.0 * (self.block / 2.0 / self.flat).atan() * self.bore;
+        let wide = 2.0 * (self.block / 2.0 / self.flat).atan() * self.bore * self.split;
         let flux = self.waves().1 * (pitch / wide).min(1.0) * self.long;
         (flux / (self.tooth * self.long * 0.96), self.waves().1 / 2.0 / (self.yoke * 0.96))
     }
@@ -137,6 +141,17 @@ impl Servo {
         let teeth = self.slots * self.tooth * self.deep * long;
         let ring = PI * (outer.powi(2) - (outer - self.yoke).powi(2)) * long;
         edge * (teeth * steel::loss(tooth, f) + ring * steel::loss(yoke, f))
+    }
+
+    /// What the motor needs for this torque at the shaft: amperes (peak), volts of a phase (peak), and the loss in the
+    /// copper and in the steel, W. The steel drags like a brake.
+    pub fn at(&self, rpm: f64, torque: f64, celsius: f64, edge: f64) -> (f64, f64, f64, f64) {
+        let turn = rpm * PI / 30.0;
+        let w = self.poles / 2.0 * turn;
+        let iron = self.iron(rpm, edge);
+        let i = (torque + iron / turn) / self.per_amp();
+        let r = self.ohm(celsius);
+        (i, (r * i + w * self.link()).hypot(w * self.henry() * i), 1.5 * i * i * r, iron)
     }
 
     /// Largest torque at a speed, on a drive with this many volts and amperes (peak).
@@ -178,6 +193,7 @@ mod tests {
             flat: 15.2e-3,
             magnet: 3e-3,
             block: 7.8e-3,
+            split: 1.0,
             br: 1.17,
             long: 0.045,
             tooth: 5.4e-3,

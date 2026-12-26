@@ -7,3 +7,5 @@ M36,1.2,0.8,4,5,8,72,wire 0.50 in a lane of 1.4 mm
 M20,0.5,0.32,0,2.8,4.4,32,wire 0.17 in a lane of 0.8 mm
 M15,0.5,0.32,0,2.8,4.4,42,wire 0.20 in a lane of 0.8 mm
 M15L,0.55,0.38,2,2.8,4.4,62,wire 0.25 in a lane of 0.8 mm
+M60F,1.58,1.05,4,5,12,72,"wire 0.71 in a lane of 1.8 mm, the same needle as for the M60S"
+M60S,1.58,1.05,4,5,12,72,wire 0.80 in a lane of 1.8 mm

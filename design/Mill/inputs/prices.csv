@@ -25,15 +25,25 @@ worm set 40:1,16,0.07,guess,module 1
 worm of the set,0,0.02,guess,comes with the wheel
 levelling foot M16,6,0.3,guess,
 tie rod M16,7,1.2,guess,"threaded rod 8.8, nut and anchor plate"
-spindle 2.2 kW ISO 20,1600,8.5,similar,"US$1,540 to 1,705 with inverter, offers on ebay.com seen 26 December 2026"
 suction nozzle,12,0.1,guess,with a short brush
 tool setter,60,0.05,guess,"switch with a hard face, repeats to 2 um"
 tool clip ISO 20,6,0.02,guess,"EUR 35 for a brand clip, damencnc.com, a tenth of it for the usual plastic one"
 air pump head,140,2.6,guess,"oil-free, 8 bar, without motor. As in design/Motors/inputs/prices.csv"
 air tank 5 l,45,3.0,guess,as in design/Motors/inputs/prices.csv
 valve set,70,0.6,guess,"dryer, regulator, three valves 24 V"
-water cooler,75,2.5,guess,"radiator with fan, pump, 2 l"
 oil mist unit,60,0.8,guess,"ester oil, 10 ml an hour"
-suction unit,260,6.0,guess,"1,200 W, filter class M with spark trap"
 cabinet flat,120,14.0,guess,112 mm deep
 hatch with lock,95,1.6,guess,"polycarbonate 6 mm, lock with solenoid"
+M60S,40,0.96,made,"own motor for the spindle, material only"
+M60F,30,0.97,made,"own motor for fans, material only"
+M36P,12,0.16,made,"own motor with a bought pump head, material only"
+M36F,6,0.12,made,"own motor with a printed wheel, material only"
+spindle shaft,380,0.75,guess,"hardened and ground to a drawing with its cone, with the gripper for the pull stud. Quote needed"
+bearing 7007 hybrid,130,0.14,guess,"35 x 62 x 14, ceramic balls, P4, of a cheap maker. A brand asks US$611 even with steel balls, motion.com seen 26 December 2026"
+bearing 7003 hybrid,80,0.03,guess,"17 x 35 x 10, ceramic balls, P4, the same"
+magnets of the M60S,0,0.077,made,part of the motor
+angle sensor,18,0.01,guess,"AS5047P on a small board, up to 28,000 rpm by its data sheet"
+disc springs,12,0.13,guess,"24 pieces 28 x 14.2 x 1.5, DIN 2093"
+radiator 120 mm,28,0.5,guess,
+filter panel,40,0.8,guess,"230 x 176 x 35 mm, polyester, with a spark mesh"
+drive 48 V 40 A,149,0.05,exact,"ODrive S1, shop.odriverobotics.com seen 26 December 2026"

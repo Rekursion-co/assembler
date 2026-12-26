@@ -1,0 +1,17 @@
+size,long,x,y,z,way,sink,parts
+M4,10,68.0,0.0,523.0,0 0 -1,2.5,Inlet ring + Lid
+M4,10,-68.0,0.0,523.0,0 0 -1,2.5,Inlet ring + Lid
+M4,10,0.0,68.0,523.0,0 0 -1,2.5,Inlet ring + Lid
+M4,10,0.0,-68.0,523.0,0 0 -1,2.5,Inlet ring + Lid
+M5,20,-128.0,-134.0,510.0,0 0 1,5,Lid + Post
+M5,20,-128.0,-134.0,606.0,0 0 -1,5,Motor plate + Post
+M5,20,-128.0,134.0,510.0,0 0 1,5,Lid + Post 2
+M5,20,-128.0,134.0,606.0,0 0 -1,5,Motor plate + Post 2
+M5,20,128.0,-134.0,510.0,0 0 1,5,Lid + Post 3
+M5,20,128.0,-134.0,606.0,0 0 -1,5,Motor plate + Post 3
+M5,20,128.0,134.0,510.0,0 0 1,5,Lid + Post 4
+M5,20,128.0,134.0,606.0,0 0 -1,5,Motor plate + Post 4
+M4,14,15.6,15.6,598.0,0 0 1,2.5,Motor plate + Fan motor
+M4,14,-15.6,15.6,598.0,0 0 1,2.5,Motor plate + Fan motor
+M4,14,15.6,-15.6,598.0,0 0 1,2.5,Motor plate + Fan motor
+M4,14,-15.6,-15.6,598.0,0 0 1,2.5,Motor plate + Fan motor

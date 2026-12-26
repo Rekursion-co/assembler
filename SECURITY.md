@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113 and F114 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112 and F113, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114 and F119 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112 and F113, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
 
 | Finding | What is missing |
 |---|---|
@@ -24,6 +24,7 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113 and F114 in [planning/fi
 | F112 Fine aluminium dust and sparks in the mill cell | A bin for each metal, earthed ducts, and a competent person who judges the dust |
 | F113 Hatch and housing of the mill cell are not in the safety circuit | A locked hatch in two channels and a housing that stops a broken cutter, both signed. The spindle stays unplugged until then |
 | F114 The clamps of the mill pallets are only calculated | Trial P16 pulls on clamped blanks |
+| F119 Fan wheels and the own spindle turn faster than anything we have tested | Trial P19 turns every wheel too fast in a closed steel box, and a competent person judges the housing |
 
 `design/Control/run.py` refuses to run on real hardware until the hazard list, the settings of the safety controller, the tests of the electrician and tests V1 to V10 are signed. `python design/Control/release.py` lists these 20 signatures. The review of the milling programs (F04) is not one of them. Do not remove that lock to try something. Use the [bench test](design/Control/START.md) for one machine instead.
 

@@ -1,0 +1,28 @@
+part,by,how
+Foot,floor,stands on it
+Drum,Foot,M8 from inside
+Foot 2,floor,stands on it
+Drum,Foot 2,M8 from inside
+Foot 3,floor,stands on it
+Drum,Foot 3,M8 from inside
+Lid seal,Drum,lies on the rim
+Lid,Drum,clamping ring of the drum
+Filter cartridge,Filter plate,pulled up by two rods M6
+Filter seal,Filter cartridge,glued
+Filter arm,Filter plate,welded
+Filter rod,Lid,"thread in the lid, 8 mm deep"
+Filter plate,Filter rod,nut under the arm
+Filter arm 2,Filter plate,welded
+Filter rod 2,Lid,"thread in the lid, 8 mm deep"
+Filter plate,Filter rod 2,nut under the arm
+Box wall left,Lid,"four rivets on an angle, sealed"
+Box wall back,Lid,"four rivets on an angle, sealed"
+Box wall front,Lid,"four rivets on an angle, sealed"
+Box wall outlet,Lid,"four rivets on an angle, sealed"
+Outlet,Box wall outlet,eight rivets
+Motor shaft,Fan motor,two bearings
+Fan wheel,Motor shaft,clamped with a screw M8 in the end of the shaft
+Drive,Motor plate,"four M3, heat paste"
+Supply,Motor plate,"four M4, heat paste"
+Cover,Motor plate,four M4 at the sides
+Pressure switch,Motor plate,two M3. It tells the line that the fan runs
