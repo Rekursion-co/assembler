@@ -16,6 +16,8 @@ KNOWN = ('DIO8', 'RL8', 'RL16', 'AO8', 'AI8')
 LINES = 8
 TAKEN = {60}  # address of the safety input, see run.py
 FULL = 3300.0  # mV: position signal of a small actuator at full stroke, 0 to 3.3 V by the data sheet of the Actuonix L12 -I
+REST = 0.4  # s without a move before a small actuator counts as standing beside its goal
+DRIFT = 0.02  # share of its stroke that the setpoint may be moved to bring it there
 DANGER = r'heater|chuck|(?<!vacuum )pump|cooling|winch|hoist|lift|solenoid| up$| down$| brake$'  # never left on without somebody asking for it
 
 
@@ -251,6 +253,7 @@ class Bus:
         if not s.safe_in():
             st['plan'] = None
             st['target'] = None
+            st['goal'] = None
         if w['how'] == 'follow':
             q, c = s.m(d, 'setpoint')
             k = s._cal(d)
@@ -259,18 +262,28 @@ class Bus:
                 return
             if st['target'] is None:
                 st['target'] = s._pos(d)  # start from where it stands
+            x = s._pos(d)
+            if abs(x - st.get('last', x + 9e9)) > 0.05 * a['per_mm'] * a.get('stroke', 50.0) / 50.0:
+                st['last'] = x
+                st['rest'] = s.now
+            u = 1.0
+            goal = p[1] if p else st.get('goal')
+            near = a.get('inpos', 0.15) * a['per_mm']
             if p:
                 u = min((s.now - p[2]) / p[3], 1.0)
                 st['target'] = p[0] + (p[1] - p[0]) * (10 * u**3 - 15 * u**4 + 6 * u**5)
-                x = s._pos(d)
-                if abs(x - st.get('last', x + 9e9)) > 0.05 * a['per_mm'] * a.get('stroke', 50.0) / 50.0:
-                    st['last'] = x
-                    st['rest'] = s.now
-                if u >= 1 and abs(x - p[1]) < a.get('inpos', 0.15) * a['per_mm'] and s.now - st.get('rest', 0.0) > 0.25:
+                if u >= 1 and abs(x - goal) < near and s.now - st['rest'] > 0.25:
                     st['plan'] = None
                     st['target'] = x
+                    st['goal'] = goal
                     s.done_at[d] = s.now  # it stands: hold it where it is, so it does not push on against a stop
-            x = st['target'] / a['per_mm'] / k['sign'] + k['zero']
+            if goal is not None and u >= 1 and abs(x - goal) >= near and s.now - st['rest'] > REST:
+                # Setpoint and position drift apart with heat and age. It rests beside its goal, on the way or while it holds: the setpoint goes on
+                # by the rest of the way, but never further than DRIFT. Whatever is worse is a fault, runtime.py stops when the time is over
+                far = DRIFT * a.get('stroke', k['stroke']) * a['per_mm']
+                st['trim'] = min(max(st.get('trim', 0.0) + goal - x, -far), far)
+                st['rest'] = s.now
+            x = (st['target'] + st.get('trim', 0.0)) / a['per_mm'] / k['sign'] + k['zero']
             q.mA[c - 1] = 4 + 16 * min(max(x / k['stroke'], 0.0), 1.0)
         elif w['how'] == 'winch':
             on = lambda key, v: s.m(d, key)[0].out.__setitem__(s.m(d, key)[1] - 1, v)
@@ -330,6 +343,7 @@ class Bus:
                 s.now,
                 max(sec, 0.05),
             )
+            s.state[k]['goal'] = None
             s.done_at[k] = 9e9
         elif k in s.hand:
             s.hand[k]['ask'] = z

@@ -1,0 +1,8 @@
+group,kind,what,maker,maker_number,shop_number,variants,each,unit_USD,stock,basis,url,tape_source
+optics,LENS,"glass lens 6 mm, f 12 mm, double convex, N-BK7, uncoated",Edmund Optics,32-964,,all,2,25.75,20,similar,https://www.edmundoptics.co.uk/p/6mm-dia-x-12mm-fl-uncoated-double-convex-lens/2733,calculated from the price in pounds for 26 and more. US$32.25 for one
+optics,MIRROR,"front mirror 9 x 9 x 1 mm, protected aluminium",Edmund Optics,31-004,,all,2,13.0,NO DATA,exact,https://www.edmundoptics.co.uk/p/9-x-9mm-4-6lambda-mirror/1958,price for 26 to 99
+optics,SLIT,"foil 0.12 mm steel with a slit of 0.10 x 1.2 mm, 6 x 7 mm, cut by laser from the sheet of a stencil",NO DATA,,,all,1,2.0,,guess,,no offer asked: 14 pieces on one sheet of a stencil maker
+print,CELL,"three blocks for slit, lenses and mirrors, black PETG, printed here",,,,all,1,0.05,,guess,,3 g at US$0.0156 a gram (design/data/cost_lines.csv: printed holders)
+print,COVER,"cover, base plate and adapter, black PETG, printed here",,,,all,1,0.17,,guess,,11 g at the same price
+side,SCREW,two screws M3 x 25 and washers,,,,all,1,0.2,,guess,,
+side,WIRE,"cable 4 x 0.25 mm2, 2 m",,,,all,2,0.4,,guess,,for each metre

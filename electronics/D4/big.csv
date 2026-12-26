@@ -1,0 +1,25 @@
+ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies
+T1,TXF453229NF-351,-63.5,36.0,90,4.6,3.25,2.9,0.21,505,1,L1,8,"NO DATA: look at the first reel, the dot stands at pin 1"
+T2,TXF453229NF-351,-57.0,36.0,90,4.6,3.25,2.9,0.21,505,1,L1,8,"NO DATA: look at the first reel, the dot stands at pin 1"
+T3,TXF453229NF-351,-50.5,36.0,90,4.6,3.25,2.9,0.21,505,1,L1,8,"NO DATA: look at the first reel, the dot stands at pin 1"
+T4,TXF453229NF-351,-44.0,36.0,90,4.6,3.25,2.9,0.21,505,1,L1,8,"NO DATA: look at the first reel, the dot stands at pin 1"
+L5,YNR8040-101M,-30.0,-42.4,270,8.0,8.0,4.2,1.44,505,1,L2,12,data sheet: ends along the tape. Has no right way round
+L6,YNR8040-101M,-48.5,-42.4,270,8.0,8.0,4.2,1.44,505,1,L2,12,data sheet: ends along the tape. Has no right way round
+C42,HV2A686M1010PZ,9.6,-50.9,90,10.3,10.3,10.5,1.672,505,1,L4,16,"NO DATA: look at the first reel, the black mark is minus"
+C43,HV2A686M1010PZ,20.1,-50.9,90,10.3,10.3,10.5,1.672,505,1,L4,16,"NO DATA: look at the first reel, the black mark is minus"
+C44,HV2A686M1010PZ,10.9,-38.7,270,10.3,10.3,10.5,1.672,505,1,L4,16,"NO DATA: look at the first reel, the black mark is minus"
+C50,HV2A686M1010PZ,-30.0,-51.8,180,10.3,10.3,10.5,1.672,505,1,L4,16,"NO DATA: look at the first reel, the black mark is minus"
+C55,HV2A686M1010PZ,-48.5,-51.8,180,10.3,10.3,10.5,1.672,505,1,L4,16,"NO DATA: look at the first reel, the black mark is minus"
+X1,43045-0818,-58.4,53.4,0,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X2,43045-0818,-37.8,53.4,0,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X3,43045-0818,-17.2,53.4,0,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X4,43045-0818,3.4,53.4,0,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X5,43045-0818,24.0,53.4,0,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X6,43045-0818,-5.9,-53.4,0,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X7,43045-0818,73.5,36.7,90,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X8,43045-0818,73.5,11.7,90,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X9,43045-0818,73.5,-13.3,90,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+X10,43045-0818,73.5,-38.3,90,20.2,11.94,12.0,1.85,505,1,L6,24,"assumed: long side across the tape, latch away from the feed. Look at the first reel"
+U1,STM32G474VET3,-10.0,16.0,0,16.0,16.0,1.6,0.66,505,1,P1,18,our own insert for the pocket plate: pin 1 at -x +y
+U2,LAN9252I/ML,-50.0,17.0,0,9.0,9.0,0.9,0.96,505,1,P2,11,our own insert for the pocket plate: pin 1 at -x +y
+U11,LDL1117S33R,-46.0,-24.6,0,7.0,6.5,1.8,0.25,505,2,L1,8,usual for this package: the wide pin at the round holes

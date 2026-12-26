@@ -1,0 +1,7 @@
+what,parts_USD,less_USD,less_pct,note
+"As it stands, everything bought",157846,0,0.0,design/data/cost_parts_only.csv
+"With our own boards R1 and D4, assembled by a board house",144525,13321,8.4,no new machine is needed for this
+"The same, with our own sensors, and N22 on a bench to calibrate them",139728,18118,11.5,boards of the sensors from a board house too. N22 counts in full
+"The same, and N21 added to the line",141802,16044,10.2,from then on the line makes such boards and sensors itself
+"The next factory, boards and sensors made by the first one",136931,20915,13.3,without a second N21 and N22
+The next factory with its own N21 and N22,139901,17945,11.4,

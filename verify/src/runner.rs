@@ -21,6 +21,7 @@ const LONG: [&str; 9] =
 pub struct Options {
     pub tier: String,
     pub only: Vec<String>,
+    pub skip: Vec<String>,
     pub accept: bool,
     pub accept_worse: Vec<String>,
 }
@@ -82,6 +83,10 @@ fn program(d: &Design, c: &Row) -> (Status, String) {
     }
     p.args(c["command"].split_whitespace()).current_dir(d.path(""));
     p.env("OPENBLAS_NUM_THREADS", "1").env("PYTHONIOENCODING", "utf-8");
+    // some of them let the simulated nest or factory run
+    if let Some(l) = crate::scenes::built() {
+        p.env("FACTORY_LIB", l);
+    }
     let out = match p.output() {
         Ok(out) => out,
         Err(e) => return (Status::Fail, format!("does not start: {e}")),
@@ -174,14 +179,20 @@ pub fn run(d: &Design, o: &Options) -> bool {
     let start = Instant::now();
     let base = d.root.join("evals/baseline.csv");
     let table = d.rows("../evals/registry.csv");
-    let unknown: Vec<_> = o.only.iter().filter(|x| table.iter().all(|c| &c["id"] != x.as_str())).collect();
+    let unknown: Vec<_> =
+        o.only.iter().chain(&o.skip).filter(|x| table.iter().all(|c| &c["id"] != x.as_str())).collect();
     if !unknown.is_empty() {
         println!("not in evals/registry.csv: {unknown:?}");
         return false;
     }
     let tier = TIERS.iter().position(|t| *t == o.tier).unwrap_or(0);
     let wanted = |c: &&Row| {
-        if o.only.is_empty() { TIERS[..=tier].contains(&&c["tier"]) } else { o.only.iter().any(|x| *x == c["id"]) }
+        !o.skip.iter().any(|x| *x == c["id"])
+            && if o.only.is_empty() {
+                TIERS[..=tier].contains(&&c["tier"])
+            } else {
+                o.only.iter().any(|x| *x == c["id"])
+            }
     };
     let checks: Vec<&Row> = table.iter().filter(wanted).collect();
     let pick = |test: &dyn Fn(&Row) -> bool| {
@@ -198,6 +209,9 @@ pub fn run(d: &Design, o: &Options) -> bool {
         (3, pick(&rust)),
         (1, pick(&timed)),
     ];
+    if !o.skip.is_empty() {
+        println!("left out on purpose, run them too: {}", o.skip.join(", "));
+    }
     let mut done: Vec<Done> = vec![];
     for (workers, list) in &turns {
         let fresh = Design::new(&d.root); // tables may have been written again

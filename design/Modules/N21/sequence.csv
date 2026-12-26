@@ -1,0 +1,26 @@
+step,where,parts,do,check,joints,minutes
+1,bench,base wall_west wall_east,Screw both walls to the base plate from below. Leave the screws loose by a quarter turn,Upper edges of both walls in one plane within 0.05 mm on a flat plate,1 3,15
+2,bench,end_south end_north,"Screw both end plates between the walls, then tighten the walls",The box stands square: both diagonals within 0.3 mm,5 6 7 8,15
+3,bench,deck,Screw the deck on. Two or three screws go into each wall,Deck flat within 0.05 mm over the place of the Y unit,2 4,10
+4,bench,y_unit y_unit_motor,"Screw the Y unit to the deck, motor to the north",Turn the screw by hand: runs evenly over the whole way,9,15
+5,bench,rail_bar y_rail y_shoe,Screw the bar to the deck and the rail to the bar. Leave the rail loose,Slide a dial gauge on the carriage of the Y unit along the rail: parallel within 0.03 mm. Then tighten,10 11,30
+6,bench,back foot gusset_1 gusset_2,Screw the back plate and both gussets to the foot,Back plate at a right angle to the foot within 0.05 mm over its height,13 14 15 16 17,20
+7,bench,foot y_unit_carriage y_shoe,"Set the foot down. Tighten the four screws of the carriage first, then those of the shoe",Moves over the whole way by hand without a hard place,18 19,15
+8,bench,x_unit x_unit_motor,Screw the X unit to the back plate,X runs parallel to the base plate within 0.05 mm over 380 mm,20,20
+9,bench,saddle z_unit z_unit_motor,"Screw the saddle to the carriage of the X unit, then the Z unit to the saddle",Z at a right angle to the base plate within 0.05 mm over 75 mm in both directions,21 22,30
+10,bench,head_plate packer motor_ledge theta_motor nozzle_holder,"Put the head together by itself: ledge, motor, holder of the nozzle",Holder runs true within 0.03 mm. Air passes through the hollow shaft,23 24 25,30
+11,bench,camera_arm camera_down light_down pin_magnet,Screw arm and camera on,Pin moves 10 mm and springs back,26 27 28,15
+12,bench,probe_plate_low probe_plate_high probe_posts probes,"Press the 64 sleeves into both plates, screw the plates together, push the probes in. Wear the wrist strap",Every probe moves and springs back,29 30 31 32 33,60
+13,bench,x_tray x_chain x_chain_arm,Mount the tray and the chain of X,Carry X from end to end by hand: the chain does not touch the beam,73 74,20
+14,bench,y_post y_tray y_chain y_chain_arm,Mount the post and the chain of Y,Carry Y from end to end by hand,75 76 77,20
+15,bench,cables of the head,"Lay 64 probe wires, USB cable, motor cables and the hose through both chains. Leave a loop of 100 mm at Z",No cable is pulled at any end of the way. Chains are filled less than half,,120
+16,bench,home switches and flags,"Mount the three switches and their flags. Move each switch in its slots until it clicks 0.5 mm before the flat face of the flag is over the tip of the lever. Screws M2 to 0.23 Nm at most",Each switch clicks 1.5 mm beside the parking place,78 79 80 81 82 83,30
+17,bench,cheeks bars lanes covers,"Put the cassette together: bars between both cheeks, lanes on the bars, covers on the lanes","A tape of every width slides by hand without play above 0.2 mm",34-61,60
+18,bench,film_shaft film_spools film_bearings film_motor film_bracket,Mount the shaft with its bearings and spools,Spools slip when they are held by a finger,62 63,20
+19,bench,table table_posts pocket_plate nozzle_rack camera_cup camera_up lights_up mark,Put the table on its four posts and mount rack and camera,"Table at 133.0 +-0.1 mm over the base plate",64 65 66 67 68,40
+20,bench,io_board load_board combs pump valve,"Screw combs, pump and valve to the base plate, slide both boards in",Pump draws below -60 kPa with a closed nozzle,69 70 71,20
+21,bench,wiring,Connect everything as in wires.csv,Bench test of the control program passes: python Control/bench.py N21,,180
+22,line,N18,"Drill and tap eight threads M6 as in n18_holes.csv. Cover the belts and the cart of N18 first, take all chips out",Every screw goes in by hand,,45
+23,line,module,Two persons lift the module (42 kg) through the opening of the window onto the sole plate of N18 and screw it down,Cart of N18 passes below by hand with a board on it,12,30
+24,line,window,Screw the window into the edge standards,No opening above 4 mm is left at the window,72,15
+25,line,cameras,"Teach both cameras with the test piece, three runs",Control program shows no open item for N21,,30

@@ -1,0 +1,21 @@
+name,value,unit,what,source
+old.HG-C1030-P,2010.88,USD,"8 of 8 x 251.3600, bought today, basis similar",design/data/cost_lines.csv
+old.ILD1220-10,1506.71,USD,"3 of 3 x 502.2373, bought today, basis similar",design/data/cost_lines.csv
+old.ILD1220-50,502.24,USD,"1 of 1 x 502.2373, bought today, basis similar",design/data/cost_lines.csv
+old.HG-C1100-P,129.8,USD,"1 of 1 x 129.8022, bought today, basis similar",design/data/cost_lines.csv
+bought.replaced_USD,4149.63,USD,what the sensors that are replaced cost today,sum
+boards.factory,13,sensors,fitted in one factory,use.csv
+boards.all,14,sensors,"made for it: 2 panels, the rest are spares",panel.csv
+board.parts_USD,12.02,USD,"electronic parts, mean of one sensor",parts.csv
+board.bare_USD,0.29,USD,"share of the panel, mean of one sensor",parts.csv
+board.assembly_USD,8.54,USD,"placing and soldering by a board house, mean of one sensor",parts.csv
+board.side_USD,80.72,USD,"lenses, mirrors, printed parts, screws and wire, mean of one sensor",parts.csv
+board.each_USD,101.57,USD,"one sensor, board soldered by a board house, put together here",parts.csv
+board.each_here_USD,93.03,USD,the same sensor made here,parts.csv
+t1.first_factory_USD,1421.99,USD,"14 sensors, boards from a board house",sum
+t1.made_here_USD,1302.44,USD,14 sensors made here,sum
+saving.first_factory_USD,2727.64,USD,"saving of one factory, boards from a board house. Without N21, N22 and the hours of people",difference
+saving.made_here_USD,2847.19,USD,"saving of one factory, boards made here. Without N21, N22 and the hours of people",difference
+share.exact,37.4,%,of the money for T1 (first factory) rests on prices of the kind: exact,parts.csv
+share.similar,59.4,%,of the money for T1 (first factory) rests on prices of the kind: similar,parts.csv
+share.guess,3.2,%,of the money for T1 (first factory) rests on prices of the kind: guess,parts.csv

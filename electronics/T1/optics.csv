@@ -1,0 +1,51 @@
+variant,name,value,unit,what
+T30,near,25.0,mm,"start of the range, from the front"
+T30,middle,30.0,mm,middle of the range: value 0
+T30,far,35.0,mm,end of the range
+T30,lens1.y,19.034,mm,"middle of the first lens, on the beam"
+T30,lens2.x,28.39,mm,middle of the second lens
+T30,lens2.y,20.453,mm,the same
+T30,lens2.turn,-64.724,deg,"direction of its axis, the way the light goes, from x anticlockwise"
+T25,near,20.0,mm,"start of the range, from the front"
+T25,middle,25.0,mm,middle of the range: value 0
+T25,far,30.0,mm,end of the range
+T25,lens1.y,22.0,mm,"middle of the first lens, on the beam"
+T25,lens2.x,26.866,mm,middle of the second lens
+T25,lens2.y,21.768,mm,the same
+T25,lens2.turn,-64.163,deg,"direction of its axis, the way the light goes, from x anticlockwise"
+T60,near,35.0,mm,"start of the range, from the front"
+T60,middle,60.0,mm,middle of the range: value 0
+T60,far,85.0,mm,end of the range
+T60,lens1.y,15.507,mm,"middle of the first lens, on the beam"
+T60,lens2.x,31.099,mm,middle of the second lens
+T60,lens2.y,18.578,mm,the same
+T60,lens2.turn,-70.523,deg,"direction of its axis, the way the light goes, from x anticlockwise"
+T100,near,65.0,mm,"start of the range, from the front"
+T100,middle,100.0,mm,middle of the range: value 0
+T100,far,135.0,mm,end of the range
+T100,lens1.y,14.464,mm,"middle of the first lens, on the beam"
+T100,lens2.x,32.863,mm,middle of the second lens
+T100,lens2.y,17.841,mm,the same
+T100,lens2.turn,-77.783,deg,"direction of its axis, the way the light goes, from x anticlockwise"
+all,front,25.0,mm,front of the housing
+all,beam.x,13.0,mm,the beam
+all,beam.z,8.0,mm,"the beam, above the bottom of the board"
+all,led.y,5.5,mm,middle of the lamp and of the slit
+all,slit.z,3.3,mm,height of the slit
+all,slit.wide,0.1,mm,slit in x
+all,slit.long,1.2,mm,slit in y; it becomes the height of the line on the target
+all,stop1.wide,0.9,mm,opening in front of the first lens
+all,stop1.high,4.0,mm,the same
+all,stop2.dia,4.5,mm,opening in front of the second lens
+all,chip.x,37.7,mm,middle of the 1536 pixels
+all,chip.y,9.7,mm,the same
+all,chip.turn,-22.0,deg,direction of the pixels from x anticlockwise
+all,chip.z,2.5,mm,"height of the pixels: board 2.0, 0.5 to the light sensitive layer (data sheet S13131)"
+all,chip.pixel,0.0055,mm,pitch of the pixels (data sheet)
+all,chip.high,0.0635,mm,height of a pixel (data sheet)
+all,chip.n,1536,,pixels (data sheet)
+all,mirror.side,9.0,mm,"both mirrors, Edmund 31-004, 1 mm thick, their middle on the beam at 45 degrees"
+all,lens.radius,11.98,mm,"both faces, Edmund 32-964"
+all,lens.thick,2.4,mm,the same
+all,lens.dia,6.0,mm,the same
+all,wave,625.0,nm,"XL-2835SURC-05, 620 to 630"

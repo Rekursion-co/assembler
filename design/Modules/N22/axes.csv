@@ -1,0 +1,3 @@
+axis,screw,lead_mm,motor,gear,holding_Nm,rotor_kgm2,moved_kg,push_N,speed_mm_s,accel_mm_s2,way_mm,brake,source
+sled,Tr8x8,8,17LS13-0404E-300G,1,0.26,3.8e-06,0.62,40,40,400,204,no,"shop page 26 Ncm. Rotor assumed as other motors of 34 mm. Moved: sled, shoe, nest, reading head. Push: 28 N of the cam and 12 N of the lip of the scale and the wires, assumed"
+press,Tr8x2,2,17HS19-2004-ME1K,5,0.56,8.2e-06,1.05,980,2,20,33,screw holds by itself,"shop page 56 Ncm, gearbox 5:1 with 0.9. Moved: crosshead and both cells"

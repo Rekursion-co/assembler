@@ -1,0 +1,15 @@
+ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies
+L1,FXL0630-220-M,30.5,39.25,0,7.2,6.8,3.1,1.018,505,1,L2,12,usual for this size: ends along the tape. Has no right way round
+X1,009296003202906,75.75,40.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X2,009296003202906,75.75,30.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X3,009296003202906,75.75,20.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X4,009296003202906,75.75,10.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X5,009296003202906,75.75,0.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X6,009296003202906,75.75,-10.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X7,009296003202906,75.75,-20.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X8,009296003202906,75.75,-30.0,90,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X9,009296003202906,-40.0,-55.75,0,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X10,009296003202906,-30.0,-55.75,0,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X11,009296003202906,0.0,-55.75,0,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+X12,009296003202906,10.0,-55.75,0,9.0,7.5,2.5,0.4,505,1,L4,12,"assumed: long side across the tape, openings away from the feed. Look at the first reel"
+U3,STM32G070CBT6,-22.0,8.0,0,9.0,9.0,1.6,0.17,505,1,P1,10,our own insert for the pocket plate: pin 1 at -x +y

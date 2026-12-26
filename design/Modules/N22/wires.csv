@@ -1,0 +1,60 @@
+wire,device,device_end,board,socket,pin,net,job,amps,mm2,length_m,basis
+W1,motor N22/Y1,A+,D4,X7,4,PH1AP,axis Y1,0.4,0.25,0.8,no encoder: the glass scale and the program watch this motor
+W1,motor N22/Y1,A-,D4,X7,3,PH1AN,axis Y1,0.4,0.25,0.8,
+W1,motor N22/Y1,B+,D4,X7,2,PH1BP,axis Y1,0.4,0.25,0.8,
+W1,motor N22/Y1,B-,D4,X7,1,PH1BN,axis Y1,0.4,0.25,0.8,
+W2,home switch N22/Y1,common,D4,X2,4,24V1,axis Y1,0.01,0.14,0.6,"Omron SS-01GL, contacts COM and NO"
+W2,home switch N22/Y1,closed when pressed,D4,X2,8,HM1,axis Y1,0.01,0.14,0.6,
+W3,motor N22/Z2,A+,D4,X8,4,PH2AP,axis Z2,1.0,0.25,0.8,set to 1.0 A of the 2.0 A that it stands
+W3,motor N22/Z2,A-,D4,X8,3,PH2AN,axis Z2,1.0,0.25,0.8,
+W3,motor N22/Z2,B+,D4,X8,2,PH2BP,axis Z2,1.0,0.25,0.8,
+W3,motor N22/Z2,B-,D4,X8,1,PH2BN,axis Z2,1.0,0.25,0.8,
+W4,encoder and home switch of N22/Z2,5 V,D4,X3,1,5V2,axis Z2,0.1,0.14,0.8,encoder cable and two wires of the switch
+W4,encoder and home switch of N22/Z2,0 V,D4,X3,5,GND,axis Z2,0.1,0.14,0.8,
+W4,encoder and home switch of N22/Z2,A+,D4,X3,2,Q2AP,axis Z2,0.1,0.14,0.8,
+W4,encoder and home switch of N22/Z2,A-,D4,X3,6,Q2AN,axis Z2,0.1,0.14,0.8,
+W4,encoder and home switch of N22/Z2,B+,D4,X3,3,Q2BP,axis Z2,0.1,0.14,0.8,
+W4,encoder and home switch of N22/Z2,B-,D4,X3,7,Q2BN,axis Z2,0.1,0.14,0.8,
+W4,encoder and home switch of N22/Z2,"home switch, common",D4,X3,4,24V2,axis Z2,0.1,0.14,0.8,
+W4,encoder and home switch of N22/Z2,"home switch, closed when pressed",D4,X3,8,HM2,axis Z2,0.1,0.14,0.8,
+W5,plug P1: 48 V,48 V,D4,X6,3,48IN,supply,1.5,0.75,1.0,both motors. On a bench through the contacts of both relays of the lid
+W5,plug P1: 48 V,0 V,D4,X6,6,GND,supply,1.5,0.75,1.0,
+W6,plug P1: 24 V,24 V,D4,X6,5,24VE,supply,0.3,0.25,1.0,"electronics of the drive, and the home switches. Nothing here has a brake, so both may stay on"
+W6,plug P1: 24 V,24 V bridge,D4,X6,2,24VS,supply,0.3,0.25,1.0,
+W6,plug P1: 24 V,0 V,D4,X6,7,GND,supply,0.3,0.25,1.0,
+W7,"network cable: the computer of the bench, or OUT of the drive of N21",in TX+,D4,X1,4,WATP,network,0,0.14,3.0,the plug of the network cable is cut off
+W7,"network cable: the computer of the bench, or OUT of the drive of N21",in TX-,D4,X1,8,WATN,network,0,0.14,3.0,
+W7,"network cable: the computer of the bench, or OUT of the drive of N21",in RX+,D4,X1,3,WARP,network,0,0.14,3.0,
+W7,"network cable: the computer of the bench, or OUT of the drive of N21",in RX-,D4,X1,7,WARN,network,0,0.14,3.0,
+W8,plug P1: 24 V,24 V,C1,X1,1,L24IN,supply,0.4,0.25,1.0,"card, nest and lamp"
+W8,plug P1: 24 V,0 V,C1,X1,2,GND,supply,0.4,0.25,1.0,
+W9,relay 1 of the lid,contact 13-14,C1,X1,3,X1,lid,0.01,0.14,1.5,"a contact that closes with the lid, its other end on 24 V. In N21 a bridge in the plug P1"
+W10,relay 2 of the lid,contact 13-14,C1,X4,3,X2,lid,0.01,0.14,1.5,as before
+W11,RS485 to the computer,A,C1,X2,1,A,bus,0.01,0.14,3.0,a line of its own: nobody else is on it
+W11,RS485 to the computer,B,C1,X2,2,B,bus,0.01,0.14,3.0,
+W11,RS485 to the computer,0 V,C1,X2,3,GND,bus,0.01,0.14,3.0,
+W12,wire bridge,A,C1,X3,1,A,bus,0.01,0.14,0.05,the card is the end of the line
+W12,wire bridge,resistor,C1,X3,2,TERM,bus,0.01,0.14,0.05,
+W13,nest,contact 1,C1,X5,1,NEST,nest,0.06,0.14,0.6,"moves with the sled: fine wires in a loop, tied to the sled and to the deck"
+W13,nest,contact 2,C1,X5,2,NGND,nest,0.06,0.14,0.6,
+W13,nest,contact 3,C1,X5,3,SIG,nest,0.06,0.14,0.6,
+W14,nest,contact 4,C1,X6,1,CAL,nest,0.01,0.14,0.6,the same loop
+W14,nest,contact 5,C1,X6,2,LOOP,nest,0.01,0.14,0.6,
+W15,glass scale,5 V,C1,X7,1,5VS,scale,0.08,0.14,1.0,"its plug is cut off. Colours as in its manual. The place has to count up when the sled goes south, otherwise change A and B over"
+W15,glass scale,0 V,C1,X7,2,GND,scale,0.08,0.14,1.0,
+W15,glass scale,A,C1,X7,3,SA,scale,0.08,0.14,1.0,
+W16,glass scale,B,C1,X8,1,SB,scale,0.01,0.14,1.0,
+W16,glass scale,Z,C1,X8,2,SZ,scale,0.01,0.14,1.0,
+W16,glass scale,shield,C1,X8,3,GND,scale,0.01,0.14,1.0,
+W17,cell of 981 N,red,C1,X9,1,A33,cell of 981 N,0.01,0.14,0.6,colours of Phidgets 3138
+W17,cell of 981 N,black,C1,X9,2,GND,cell of 981 N,0.01,0.14,0.6,
+W17,cell of 981 N,green,C1,X9,3,S1P,cell of 981 N,0.01,0.14,0.6,
+W18,cell of 981 N,white,C1,X10,1,S1N,cell of 981 N,0.01,0.14,0.6,colours of Phidgets 3138
+W18,cell of 981 N,"yellow, shield",C1,X10,2,GND,cell of 981 N,0.01,0.14,0.6,
+W19,cell of 49 N,red,C1,X11,1,A33,cell of 49 N,0.01,0.14,0.6,colours of Phidgets 3133
+W19,cell of 49 N,black,C1,X11,2,GND,cell of 49 N,0.01,0.14,0.6,
+W19,cell of 49 N,green,C1,X11,3,S2P,cell of 49 N,0.01,0.14,0.6,
+W20,cell of 49 N,white,C1,X12,1,S2N,cell of 49 N,0.01,0.14,0.6,colours of Phidgets 3133
+W21,lamp above,24 V,C1,X4,1,O1,light,0.05,0.14,0.8,"both light gates below the crosshead, in a loop beside the cables of the cells. The receiver takes its 24 V and 0 V from the pads of the lamp"
+W21,lamp above,0 V,C1,X4,2,GND,light,0.05,0.14,0.8,
+W22,eye above,output,C1,X6,2,LOOP,light,0.01,0.14,0.8,"twin ferrule with contact 5. In the wire a diode 1N4148, its ring to the card, and 10 kohm"

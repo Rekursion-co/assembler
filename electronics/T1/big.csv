@@ -1,0 +1,36 @@
+ref,part,x_mm,y_mm,turn_deg,long_mm,wide_mm,high_mm,gram,nozzle,load,feeder,pitch_mm,lies
+J1-1,709296001017006,-45.6,30.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J1-2,709296001017006,-18.8,30.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J1-3,709296001017006,8.0,30.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J1-4,709296001017006,34.8,30.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J1-6,709296001017006,-62.0,-30.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J1-7,709296001017006,-35.2,-30.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J1-8,709296001017006,-8.4,-30.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J2-1,709296001017006,-45.6,33.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J2-2,709296001017006,-18.8,33.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J2-3,709296001017006,8.0,33.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J2-4,709296001017006,34.8,33.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J2-6,709296001017006,-62.0,-33.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J2-7,709296001017006,-35.2,-33.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J2-8,709296001017006,-8.4,-33.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J3-1,709296001017006,-45.6,36.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J3-2,709296001017006,-18.8,36.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J3-3,709296001017006,8.0,36.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J3-4,709296001017006,34.8,36.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J3-6,709296001017006,-62.0,-36.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J3-7,709296001017006,-35.2,-36.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J3-8,709296001017006,-8.4,-36.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J4-1,709296001017006,-45.6,39.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J4-2,709296001017006,-18.8,39.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J4-3,709296001017006,8.0,39.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J4-4,709296001017006,34.8,39.0,0,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J4-6,709296001017006,-62.0,-39.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J4-7,709296001017006,-35.2,-39.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+J4-8,709296001017006,-8.4,-39.0,180,7.0,2.0,1.7,0.08,505,1,L2,4,NO DATA: look at the first reel
+U4-1,S13131-1536(DYWH),-51.0,48.7,68.0,9.1,2.4,0.8,0.05,505,1,L3,8,data sheet: pin 1 at the round holes. Nozzle on the film over the window
+U4-2,S13131-1536(DYWH),-24.2,48.7,68.0,9.1,2.4,0.8,0.05,505,1,L3,8,data sheet: pin 1 at the round holes. Nozzle on the film over the window
+U4-3,S13131-1536(DYWH),2.6,48.7,68.0,9.1,2.4,0.8,0.05,505,1,L3,8,data sheet: pin 1 at the round holes. Nozzle on the film over the window
+U4-4,S13131-1536(DYWH),29.4,48.7,68.0,9.1,2.4,0.8,0.05,505,1,L3,8,data sheet: pin 1 at the round holes. Nozzle on the film over the window
+U4-6,S13131-1536(DYWH),-56.6,-48.7,248.0,9.1,2.4,0.8,0.05,505,1,L3,8,data sheet: pin 1 at the round holes. Nozzle on the film over the window
+U4-7,S13131-1536(DYWH),-29.8,-48.7,248.0,9.1,2.4,0.8,0.05,505,1,L3,8,data sheet: pin 1 at the round holes. Nozzle on the film over the window
+U4-8,S13131-1536(DYWH),-3.0,-48.7,248.0,9.1,2.4,0.8,0.05,505,1,L3,8,data sheet: pin 1 at the round holes. Nozzle on the film over the window

@@ -1,0 +1,193 @@
+step,kind,what,low,high
+24 V on,on,logic,,
+wait for the regulators,wait,0.1,,
+resistor that says G1,volts,3,0.60,0.69
+1: test program,load,g1test.bin@1,,
+"1: 3.3 V, seen by the chip",ask,supply_V@1,3.2,3.4
+1: temperature of the chip,ask,warm_C@1,10,70
+"1: output on and off, eight times right",ask,follows@1,8,8
+1: lamp off: no flash at the eye,ask,flash_off@1,0,1.5
+1: program for work,load,g1_s.bin@1,,
+2: test program,load,g1test.bin@2,,
+"2: 3.3 V, seen by the chip",ask,supply_V@2,3.2,3.4
+2: temperature of the chip,ask,warm_C@2,10,70
+"2: output on and off, eight times right",ask,follows@2,8,8
+2: lamp off: no flash at the eye,ask,flash_off@2,0,1.5
+2: program for work,load,g1_s.bin@2,,
+3: test program,load,g1test.bin@3,,
+"3: 3.3 V, seen by the chip",ask,supply_V@3,3.2,3.4
+3: temperature of the chip,ask,warm_C@3,10,70
+"3: output on and off, eight times right",ask,follows@3,8,8
+3: lamp off: no flash at the eye,ask,flash_off@3,0,1.5
+3: program for work,load,g1_s.bin@3,,
+4: test program,load,g1test.bin@4,,
+"4: 3.3 V, seen by the chip",ask,supply_V@4,3.2,3.4
+4: temperature of the chip,ask,warm_C@4,10,70
+"4: output on and off, eight times right",ask,follows@4,8,8
+4: lamp off: no flash at the eye,ask,flash_off@4,0,1.5
+4: program for work,load,g1_s.bin@4,,
+5: test program,load,g1test.bin@5,,
+"5: 3.3 V, seen by the chip",ask,supply_V@5,3.2,3.4
+5: temperature of the chip,ask,warm_C@5,10,70
+"5: output on and off, eight times right",ask,follows@5,8,8
+5: lamp off: no flash at the eye,ask,flash_off@5,0,1.5
+5: program for work,load,g1_s.bin@5,,
+6: test program,load,g1test.bin@6,,
+"6: 3.3 V, seen by the chip",ask,supply_V@6,3.2,3.4
+6: temperature of the chip,ask,warm_C@6,10,70
+"6: output on and off, eight times right",ask,follows@6,8,8
+6: lamp off: no flash at the eye,ask,flash_off@6,0,1.5
+6: program for work,load,g1_s.bin@6,,
+7: test program,load,g1test.bin@7,,
+"7: 3.3 V, seen by the chip",ask,supply_V@7,3.2,3.4
+7: temperature of the chip,ask,warm_C@7,10,70
+"7: output on and off, eight times right",ask,follows@7,8,8
+7: lamp off: no flash at the eye,ask,flash_off@7,0,1.5
+7: program for work,load,g1_s.bin@7,,
+8: test program,load,g1test.bin@8,,
+"8: 3.3 V, seen by the chip",ask,supply_V@8,3.2,3.4
+8: temperature of the chip,ask,warm_C@8,10,70
+"8: output on and off, eight times right",ask,follows@8,8,8
+8: lamp off: no flash at the eye,ask,flash_off@8,0,1.5
+8: program for work,load,g1_s.bin@8,,
+12: test program,load,g1test.bin@12,,
+"12: 3.3 V, seen by the chip",ask,supply_V@12,3.2,3.4
+12: temperature of the chip,ask,warm_C@12,10,70
+"12: output on and off, eight times right",ask,follows@12,8,8
+12: lamp off: no flash at the eye,ask,flash_off@12,0,1.5
+12: other light at the eye,ask,ground_off@12,0,3000
+12: program for work,load,g1_r.bin@12,,
+13: test program,load,g1test.bin@13,,
+"13: 3.3 V, seen by the chip",ask,supply_V@13,3.2,3.4
+13: temperature of the chip,ask,warm_C@13,10,70
+"13: output on and off, eight times right",ask,follows@13,8,8
+13: lamp off: no flash at the eye,ask,flash_off@13,0,1.5
+13: other light at the eye,ask,ground_off@13,0,3000
+13: program for work,load,g1_r.bin@13,,
+14: test program,load,g1test.bin@14,,
+"14: 3.3 V, seen by the chip",ask,supply_V@14,3.2,3.4
+14: temperature of the chip,ask,warm_C@14,10,70
+"14: output on and off, eight times right",ask,follows@14,8,8
+14: lamp off: no flash at the eye,ask,flash_off@14,0,1.5
+14: other light at the eye,ask,ground_off@14,0,3000
+14: program for work,load,g1_r.bin@14,,
+15: test program,load,g1test.bin@15,,
+"15: 3.3 V, seen by the chip",ask,supply_V@15,3.2,3.4
+15: temperature of the chip,ask,warm_C@15,10,70
+"15: output on and off, eight times right",ask,follows@15,8,8
+15: lamp off: no flash at the eye,ask,flash_off@15,0,1.5
+15: other light at the eye,ask,ground_off@15,0,3000
+15: program for work,load,g1_r.bin@15,,
+16: test program,load,g1test.bin@16,,
+"16: 3.3 V, seen by the chip",ask,supply_V@16,3.2,3.4
+16: temperature of the chip,ask,warm_C@16,10,70
+"16: output on and off, eight times right",ask,follows@16,8,8
+16: lamp off: no flash at the eye,ask,flash_off@16,0,1.5
+16: other light at the eye,ask,ground_off@16,0,3000
+16: program for work,load,g1_r.bin@16,,
+17: test program,load,g1test.bin@17,,
+"17: 3.3 V, seen by the chip",ask,supply_V@17,3.2,3.4
+17: temperature of the chip,ask,warm_C@17,10,70
+"17: output on and off, eight times right",ask,follows@17,8,8
+17: lamp off: no flash at the eye,ask,flash_off@17,0,1.5
+17: other light at the eye,ask,ground_off@17,0,3000
+17: program for work,load,g1_r.bin@17,,
+18: test program,load,g1test.bin@18,,
+"18: 3.3 V, seen by the chip",ask,supply_V@18,3.2,3.4
+18: temperature of the chip,ask,warm_C@18,10,70
+"18: output on and off, eight times right",ask,follows@18,8,8
+18: lamp off: no flash at the eye,ask,flash_off@18,0,1.5
+18: other light at the eye,ask,ground_off@18,0,3000
+18: program for work,load,g1_r.bin@18,,
+19: test program,load,g1test.bin@19,,
+"19: 3.3 V, seen by the chip",ask,supply_V@19,3.2,3.4
+19: temperature of the chip,ask,warm_C@19,10,70
+"19: output on and off, eight times right",ask,follows@19,8,8
+19: lamp off: no flash at the eye,ask,flash_off@19,0,1.5
+19: other light at the eye,ask,ground_off@19,0,3000
+19: program for work,load,g1_r.bin@19,,
+20: test program,load,g1test.bin@20,,
+"20: 3.3 V, seen by the chip",ask,supply_V@20,3.2,3.4
+20: temperature of the chip,ask,warm_C@20,10,70
+"20: output on and off, eight times right",ask,follows@20,8,8
+20: lamp off: no flash at the eye,ask,flash_off@20,0,1.5
+20: other light at the eye,ask,ground_off@20,0,3000
+20: program for work,load,g1_r.bin@20,,
+23: test program,load,g1test.bin@23,,
+"23: 3.3 V, seen by the chip",ask,supply_V@23,3.2,3.4
+23: temperature of the chip,ask,warm_C@23,10,70
+"23: output on and off, eight times right",ask,follows@23,8,8
+23: lamp off: no flash at the eye,ask,flash_off@23,0,1.5
+23: program for work,load,g1_s.bin@23,,
+24: test program,load,g1test.bin@24,,
+"24: 3.3 V, seen by the chip",ask,supply_V@24,3.2,3.4
+24: temperature of the chip,ask,warm_C@24,10,70
+"24: output on and off, eight times right",ask,follows@24,8,8
+24: lamp off: no flash at the eye,ask,flash_off@24,0,1.5
+24: program for work,load,g1_s.bin@24,,
+25: test program,load,g1test.bin@25,,
+"25: 3.3 V, seen by the chip",ask,supply_V@25,3.2,3.4
+25: temperature of the chip,ask,warm_C@25,10,70
+"25: output on and off, eight times right",ask,follows@25,8,8
+25: lamp off: no flash at the eye,ask,flash_off@25,0,1.5
+25: program for work,load,g1_s.bin@25,,
+26: test program,load,g1test.bin@26,,
+"26: 3.3 V, seen by the chip",ask,supply_V@26,3.2,3.4
+26: temperature of the chip,ask,warm_C@26,10,70
+"26: output on and off, eight times right",ask,follows@26,8,8
+26: lamp off: no flash at the eye,ask,flash_off@26,0,1.5
+26: program for work,load,g1_s.bin@26,,
+27: test program,load,g1test.bin@27,,
+"27: 3.3 V, seen by the chip",ask,supply_V@27,3.2,3.4
+27: temperature of the chip,ask,warm_C@27,10,70
+"27: output on and off, eight times right",ask,follows@27,8,8
+27: lamp off: no flash at the eye,ask,flash_off@27,0,1.5
+27: other light at the eye,ask,ground_off@27,0,3000
+27: program for work,load,g1_r.bin@27,,
+28: test program,load,g1test.bin@28,,
+"28: 3.3 V, seen by the chip",ask,supply_V@28,3.2,3.4
+28: temperature of the chip,ask,warm_C@28,10,70
+"28: output on and off, eight times right",ask,follows@28,8,8
+28: lamp off: no flash at the eye,ask,flash_off@28,0,1.5
+28: other light at the eye,ask,ground_off@28,0,3000
+28: program for work,load,g1_r.bin@28,,
+29: test program,load,g1test.bin@29,,
+"29: 3.3 V, seen by the chip",ask,supply_V@29,3.2,3.4
+29: temperature of the chip,ask,warm_C@29,10,70
+"29: output on and off, eight times right",ask,follows@29,8,8
+29: lamp off: no flash at the eye,ask,flash_off@29,0,1.5
+29: other light at the eye,ask,ground_off@29,0,3000
+29: program for work,load,g1_r.bin@29,,
+30: test program,load,g1test.bin@30,,
+"30: 3.3 V, seen by the chip",ask,supply_V@30,3.2,3.4
+30: temperature of the chip,ask,warm_C@30,10,70
+"30: output on and off, eight times right",ask,follows@30,8,8
+30: lamp off: no flash at the eye,ask,flash_off@30,0,1.5
+30: other light at the eye,ask,ground_off@30,0,3000
+30: lamp on: its light comes back from the block above the panel,ask,flash_on@30,5,4095
+30: program for work,load,g1_x.bin@30,,
+31: test program,load,g1test.bin@31,,
+"31: 3.3 V, seen by the chip",ask,supply_V@31,3.2,3.4
+31: temperature of the chip,ask,warm_C@31,10,70
+"31: output on and off, eight times right",ask,follows@31,8,8
+31: lamp off: no flash at the eye,ask,flash_off@31,0,1.5
+31: other light at the eye,ask,ground_off@31,0,3000
+31: lamp on: its light comes back from the block above the panel,ask,flash_on@31,5,4095
+31: program for work,load,g1_x.bin@31,,
+32: test program,load,g1test.bin@32,,
+"32: 3.3 V, seen by the chip",ask,supply_V@32,3.2,3.4
+32: temperature of the chip,ask,warm_C@32,10,70
+"32: output on and off, eight times right",ask,follows@32,8,8
+32: lamp off: no flash at the eye,ask,flash_off@32,0,1.5
+32: other light at the eye,ask,ground_off@32,0,3000
+32: lamp on: its light comes back from the block above the panel,ask,flash_on@32,5,4095
+32: program for work,load,g1_x.bin@32,,
+33: test program,load,g1test.bin@33,,
+"33: 3.3 V, seen by the chip",ask,supply_V@33,3.2,3.4
+33: temperature of the chip,ask,warm_C@33,10,70
+"33: output on and off, eight times right",ask,follows@33,8,8
+33: lamp off: no flash at the eye,ask,flash_off@33,0,1.5
+33: other light at the eye,ask,ground_off@33,0,3000
+33: lamp on: its light comes back from the block above the panel,ask,flash_on@33,5,4095
+33: program for work,load,g1_x.bin@33,,
+24 V off,off,logic,,

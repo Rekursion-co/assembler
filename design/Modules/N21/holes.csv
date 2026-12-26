@@ -1,0 +1,384 @@
+part,driven,x,y,z,dia,deep,note
+base,+z,12.0,394.0,0.0,5.5,8.0,M5 sunk head
+base,+z,12.0,492.0,0.0,5.5,8.0,M5 sunk head
+base,+z,220.0,394.0,0.0,5.5,8.0,M5 sunk head
+base,+z,220.0,492.0,0.0,5.5,8.0,M5 sunk head
+base,+z,286.0,308.0,0.0,5.5,8.0,M5 sunk head
+base,+z,286.0,428.0,0.0,5.5,8.0,M5 sunk head
+base,+z,286.0,558.0,0.0,5.5,8.0,M5 sunk head
+base,+z,286.0,678.0,0.0,5.5,8.0,M5 sunk head
+base,+z,446.0,308.0,0.0,5.5,8.0,M5 sunk head
+base,+z,446.0,428.0,0.0,5.5,8.0,M5 sunk head
+base,+z,446.0,558.0,0.0,5.5,8.0,M5 sunk head
+base,+z,446.0,678.0,0.0,5.5,8.0,M5 sunk head
+base,-z,14.0,32.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+base,-z,14.0,508.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+base,-z,14.0,728.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+base,-z,46.0,212.0,8.0,4.2,8,M5 thread
+base,-z,46.0,350.0,8.0,4.2,8,M5 thread
+base,-z,190.0,212.0,8.0,4.2,8,M5 thread
+base,-z,190.0,350.0,8.0,4.2,8,M5 thread
+base,-z,224.0,32.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+base,-z,246.0,728.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+base,-z,266.0,290.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+base,-z,306.0,352.0,8.0,3.3,8,M4 thread
+base,-z,306.0,402.0,8.0,3.3,8,M4 thread
+base,-z,314.0,468.0,8.0,3.3,8,M4 thread
+base,-z,314.0,558.0,8.0,3.3,8,M4 thread
+base,-z,358.0,468.0,8.0,3.3,8,M4 thread
+base,-z,358.0,558.0,8.0,3.3,8,M4 thread
+base,-z,408.0,478.0,8.0,3.3,8,M4 thread
+base,-z,408.0,518.0,8.0,3.3,8,M4 thread
+base,-z,410.0,352.0,8.0,3.3,8,M4 thread
+base,-z,410.0,402.0,8.0,3.3,8,M4 thread
+base,-z,461.0,290.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+base,-z,461.0,736.0,6.0,6.6,6.0,M6 counterbore 11 x 2
+wall_west,+x,0.0,8.0,32.0,5.5,10.0,M5 sunk head
+wall_west,+x,0.0,8.0,134.0,5.5,10.0,M5 sunk head
+wall_west,+x,0.0,8.0,237.0,5.5,10.0,M5 sunk head
+wall_west,+x,0.0,422.0,32.0,5.5,10.0,M5 sunk head
+wall_west,+x,0.0,422.0,134.0,5.5,10.0,M5 sunk head
+wall_west,+x,0.0,422.0,237.0,5.5,10.0,M5 sunk head
+wall_west,+z,5.0,30.0,0.0,4.2,16,M5 thread
+wall_west,+z,5.0,150.0,0.0,4.2,16,M5 thread
+wall_west,+z,5.0,280.0,0.0,4.2,16,M5 thread
+wall_west,+z,5.0,400.0,0.0,4.2,16,M5 thread
+wall_west,-z,5.0,12.5,269.0,4.2,18,M5 thread
+wall_west,-z,5.0,425.5,269.0,4.2,18,M5 thread
+wall_east,+z,5.0,30.0,0.0,4.2,16,M5 thread
+wall_east,+z,5.0,150.0,0.0,4.2,16,M5 thread
+wall_east,+z,5.0,280.0,0.0,4.2,16,M5 thread
+wall_east,+z,5.0,400.0,0.0,4.2,16,M5 thread
+wall_east,-x,10.0,8.0,32.0,5.5,10.0,M5 sunk head
+wall_east,-x,10.0,8.0,134.0,5.5,10.0,M5 sunk head
+wall_east,-x,10.0,8.0,237.0,5.5,10.0,M5 sunk head
+wall_east,-x,10.0,422.0,32.0,5.5,10.0,M5 sunk head
+wall_east,-x,10.0,422.0,134.0,5.5,10.0,M5 sunk head
+wall_east,-x,10.0,422.0,237.0,5.5,10.0,M5 sunk head
+wall_east,-z,5.0,15.0,269.0,4.2,18,M5 thread
+wall_east,-z,5.0,210.0,269.0,4.2,18,M5 thread
+wall_east,-z,5.0,415.0,269.0,4.2,18,M5 thread
+end_south,+x,0.0,5.0,32.0,4.2,18,M5 thread
+end_south,+x,0.0,5.0,134.0,4.2,18,M5 thread
+end_south,+x,0.0,5.0,237.0,4.2,18,M5 thread
+end_south,-x,150.0,5.0,32.0,4.2,18,M5 thread
+end_south,-x,150.0,5.0,134.0,4.2,18,M5 thread
+end_south,-x,150.0,5.0,237.0,4.2,18,M5 thread
+end_north,+x,0.0,5.0,32.0,4.2,18,M5 thread
+end_north,+x,0.0,5.0,134.0,4.2,18,M5 thread
+end_north,+x,0.0,5.0,237.0,4.2,18,M5 thread
+end_north,-x,150.0,5.0,32.0,4.2,18,M5 thread
+end_north,-x,150.0,5.0,134.0,4.2,18,M5 thread
+end_north,-x,150.0,5.0,237.0,4.2,18,M5 thread
+deck,+z,88.0,435.0,0.0,5.5,10.0,M5 sunk head
+deck,+z,108.0,435.0,0.0,5.5,10.0,M5 sunk head
+deck,-z,19.0,71.0,10.0,4.2,10,M5 thread
+deck,-z,19.0,171.0,10.0,4.2,10,M5 thread
+deck,-z,19.0,271.0,10.0,4.2,10,M5 thread
+deck,-z,19.0,371.0,10.0,4.2,10,M5 thread
+deck,-z,34.0,12.5,10.0,5.5,10.0,M5 sunk head
+deck,-z,34.0,425.5,10.0,5.5,10.0,M5 sunk head
+deck,-z,49.0,71.0,10.0,4.2,10,M5 thread
+deck,-z,49.0,171.0,10.0,4.2,10,M5 thread
+deck,-z,49.0,271.0,10.0,4.2,10,M5 thread
+deck,-z,49.0,371.0,10.0,4.2,10,M5 thread
+deck,-z,130.5,232.0,10.0,2.5,9,M3 thread
+deck,-z,130.5,261.0,10.0,2.5,9,M3 thread
+deck,-z,194.0,15.0,10.0,5.5,10.0,M5 sunk head
+deck,-z,194.0,45.0,10.0,3.3,10,M4 thread
+deck,-z,194.0,145.0,10.0,3.3,10,M4 thread
+deck,-z,194.0,210.0,10.0,5.5,10.0,M5 sunk head
+deck,-z,194.0,270.0,10.0,3.3,10,M4 thread
+deck,-z,194.0,395.0,10.0,3.3,10,M4 thread
+deck,-z,194.0,415.0,10.0,5.5,10.0,M5 sunk head
+rail_bar,-z,10.0,15.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,25.0,8.0,4.5,8.0,M4 counterbore 8 x 12
+rail_bar,-z,10.0,65.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,115.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,125.0,8.0,4.5,8.0,M4 counterbore 8 x 12
+rail_bar,-z,10.0,165.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,215.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,250.0,8.0,4.5,8.0,M4 counterbore 8 x 12
+rail_bar,-z,10.0,265.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,315.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,365.0,20.0,2.5,13,M3 thread
+rail_bar,-z,10.0,375.0,8.0,4.5,8.0,M4 counterbore 8 x 12
+rail_bar,-z,10.0,390.0,20.0,2.5,13,M3 thread
+foot,+z,9.0,46.0,0.0,5.5,10.0,M5 sunk head
+foot,+z,9.0,74.0,0.0,5.5,10.0,M5 sunk head
+foot,+z,27.0,9.0,0.0,5.5,10.0,M5 sunk head
+foot,+z,82.0,9.0,0.0,5.5,10.0,M5 sunk head
+foot,+z,137.0,9.0,0.0,5.5,10.0,M5 sunk head
+foot,+z,187.0,9.0,0.0,5.5,10.0,M5 sunk head
+foot,+z,209.0,46.0,0.0,5.5,10.0,M5 sunk head
+foot,+z,209.0,74.0,0.0,5.5,10.0,M5 sunk head
+foot,-z,17.0,34.0,10.0,5.5,10.0,M5 sunk head
+foot,-z,17.0,64.0,10.0,5.5,10.0,M5 sunk head
+foot,-z,47.0,34.0,10.0,5.5,10.0,M5 sunk head
+foot,-z,47.0,64.0,10.0,5.5,10.0,M5 sunk head
+foot,-z,132.0,55.0,10.0,3.4,10.0,M3 through
+foot,-z,132.0,66.0,10.0,3.4,10.0,M3 through
+foot,-z,182.0,39.0,7.0,3.4,7.0,M3 counterbore 6.5 x 3
+foot,-z,182.0,59.0,7.0,3.4,7.0,M3 counterbore 6.5 x 3
+foot,-z,202.0,39.0,7.0,3.4,7.0,M3 counterbore 6.5 x 3
+foot,-z,202.0,59.0,7.0,3.4,7.0,M3 counterbore 6.5 x 3
+back,+y,15.0,0.0,36.0,4.2,10,M5 thread
+back,+y,15.0,0.0,66.0,4.2,10,M5 thread
+back,+y,115.0,0.0,36.0,4.2,10,M5 thread
+back,+y,115.0,0.0,66.0,4.2,10,M5 thread
+back,+y,215.0,0.0,36.0,4.2,10,M5 thread
+back,+y,215.0,0.0,66.0,4.2,10,M5 thread
+back,+y,261.0,0.0,15.0,5.5,10.0,M5 sunk head
+back,+y,261.0,0.0,58.0,5.5,10.0,M5 sunk head
+back,+y,461.0,0.0,15.0,5.5,10.0,M5 sunk head
+back,+y,461.0,0.0,58.0,5.5,10.0,M5 sunk head
+back,+z,279.0,5.0,0.0,4.2,18,M5 thread
+back,+z,334.0,5.0,0.0,4.2,18,M5 thread
+back,+z,389.0,5.0,0.0,4.2,18,M5 thread
+back,+z,439.0,5.0,0.0,4.2,18,M5 thread
+back,-y,395.0,10.0,28.0,4.2,10,M5 thread
+back,-y,395.0,10.0,68.0,4.2,10,M5 thread
+back,-z,9.0,5.0,82.0,3.3,12,M4 thread
+back,-z,64.0,5.0,82.0,3.3,12,M4 thread
+back,-z,90.0,6.0,82.0,2.5,8,M3 thread
+back,-z,102.0,6.0,82.0,2.5,8,M3 thread
+back,-z,124.0,5.0,82.0,3.3,12,M4 thread
+back,-z,184.0,5.0,82.0,3.3,12,M4 thread
+back,-z,244.0,5.0,82.0,3.3,12,M4 thread
+gusset_1,+y,5.0,0.0,15.0,4.2,13,M5 thread
+gusset_1,+y,5.0,0.0,58.0,4.2,13,M5 thread
+gusset_1,+z,5.0,32.0,0.0,4.2,18,M5 thread
+gusset_1,+z,5.0,60.0,0.0,4.2,18,M5 thread
+gusset_2,+y,5.0,0.0,15.0,4.2,13,M5 thread
+gusset_2,+y,5.0,0.0,58.0,4.2,13,M5 thread
+gusset_2,+z,5.0,32.0,0.0,4.2,18,M5 thread
+gusset_2,+z,5.0,60.0,0.0,4.2,18,M5 thread
+saddle,+y,20.0,0.0,15.0,4.2,10,M5 thread
+saddle,+y,20.0,0.0,50.0,5.5,10.0,M5 sunk head
+saddle,+y,20.0,0.0,80.0,5.5,10.0,M5 sunk head
+saddle,+y,20.0,0.0,115.0,4.2,10,M5 thread
+saddle,+y,50.0,0.0,15.0,4.2,10,M5 thread
+saddle,+y,50.0,0.0,50.0,5.5,10.0,M5 sunk head
+saddle,+y,50.0,0.0,80.0,5.5,10.0,M5 sunk head
+saddle,+y,50.0,0.0,115.0,4.2,10,M5 thread
+saddle,-x,70.0,5.0,21.5,2.5,10,M3 thread
+saddle,-x,70.0,5.0,31.5,2.5,10,M3 thread
+saddle,-y,8.0,10.0,108.0,3.3,8,M4 thread
+saddle,-y,8.0,10.0,124.0,3.3,8,M4 thread
+saddle,-y,62.0,10.0,124.0,3.3,8,M4 thread
+packer,+y,10.0,0.0,15.0,5.5,15.0,M5 through
+packer,+y,10.0,0.0,45.0,5.5,15.0,M5 through
+packer,+y,40.0,0.0,15.0,5.5,15.0,M5 through
+packer,+y,40.0,0.0,45.0,5.5,15.0,M5 through
+head_plate,+y,10.0,0.0,6.5,4.5,8.0,M4 sunk head
+head_plate,+y,31.0,0.0,167.0,5.5,8.0,M5 sunk head
+head_plate,+y,31.0,0.0,197.0,5.5,8.0,M5 sunk head
+head_plate,+y,46.0,0.0,6.5,4.5,8.0,M4 sunk head
+head_plate,+y,61.0,0.0,167.0,5.5,8.0,M5 sunk head
+head_plate,+y,61.0,0.0,197.0,5.5,8.0,M5 sunk head
+head_plate,+y,82.0,0.0,6.5,4.5,8.0,M4 sunk head
+head_plate,+y,89.0,0.0,118.0,3.4,8.0,M3 through
+head_plate,+y,89.0,0.0,124.0,3.4,8.0,M3 through
+head_plate,-y,13.0,8.0,16.0,3.4,8.0,M3 through
+head_plate,-y,13.0,8.0,26.0,3.4,8.0,M3 through
+head_plate,-y,35.5,8.0,15.5,3.4,8.0,M3 through
+head_plate,-y,56.5,8.0,15.5,3.4,8.0,M3 through
+head_plate,-y,65.0,8.0,16.0,3.4,8.0,M3 through
+head_plate,-y,65.0,8.0,26.0,3.4,8.0,M3 through
+motor_ledge,+z,6.0,4.0,17.0,2.4,4.0,M2 through
+motor_ledge,+z,6.0,20.0,17.0,2.4,4.0,M2 through
+motor_ledge,+z,22.0,4.0,17.0,2.4,4.0,M2 through
+motor_ledge,+z,22.0,20.0,17.0,2.4,4.0,M2 through
+motor_ledge,-y,3.5,24.0,11.5,2.5,8,M3 thread
+motor_ledge,-y,24.5,24.0,11.5,2.5,8,M3 thread
+camera_arm,-y,33.0,58.0,4.0,2.5,8,M3 thread
+camera_arm,-y,33.0,58.0,14.0,2.5,8,M3 thread
+camera_arm,-z,3.5,4.0,24.0,2.4,4.0,M2 through
+camera_arm,-z,3.5,24.0,24.0,2.4,4.0,M2 through
+camera_arm,-z,24.5,4.0,24.0,2.4,4.0,M2 through
+camera_arm,-z,24.5,24.0,24.0,2.4,4.0,M2 through
+probe_plate_low,+y,9.0,0.0,5.5,3.3,11,M4 thread
+probe_plate_low,+y,45.0,0.0,5.5,3.3,11,M4 thread
+probe_plate_low,+y,81.0,0.0,5.5,3.3,11,M4 thread
+probe_plate_low,+z,3.5,4.5,4.0,2.9,6.0,M2.5 counterbore 5.5 x 4
+probe_plate_low,+z,86.5,4.5,4.0,2.9,6.0,M2.5 counterbore 5.5 x 4
+probe_plate_high,-z,3.5,4.5,6.0,2.9,6.0,M2.5 through
+probe_plate_high,-z,86.5,4.5,6.0,2.9,6.0,M2.5 through
+probe_post_1,+z,3.5,4.5,0.0,2.05,8,M2.5 thread
+probe_post_1,-z,3.5,4.5,20.0,2.05,8,M2.5 thread
+probe_post_2,+z,3.5,4.5,0.0,2.05,8,M2.5 thread
+probe_post_2,-z,3.5,4.5,20.0,2.05,8,M2.5 thread
+cheek_west,+x,0.0,116.0,8.0,5.5,6.0,M5 through
+cheek_west,+x,0.0,145.0,99.0,5.5,6.0,M5 through
+cheek_west,+x,0.0,251.0,99.0,5.5,6.0,M5 through
+cheek_west,+x,0.0,254.0,8.0,5.5,6.0,M5 through
+cheek_east,-x,6.0,108.0,127.5,3.3,6,M4 thread
+cheek_east,-x,6.0,116.0,8.0,5.5,6.0,M5 through
+cheek_east,-x,6.0,124.0,127.5,3.3,6,M4 thread
+cheek_east,-x,6.0,145.0,99.0,5.5,6.0,M5 through
+cheek_east,-x,6.0,251.0,99.0,5.5,6.0,M5 through
+cheek_east,-x,6.0,254.0,8.0,5.5,6.0,M5 through
+bar_south,+x,0.0,5.0,10.0,4.2,16,M5 thread
+bar_south,+z,5.3,12.0,0.0,4.5,20.0,M4 through
+bar_south,+z,25.3,12.0,0.0,4.5,20.0,M4 through
+bar_south,+z,49.3,12.0,0.0,4.5,20.0,M4 through
+bar_south,+z,73.3,12.0,0.0,4.5,20.0,M4 through
+bar_south,+z,105.3,12.0,0.0,4.5,20.0,M4 through
+bar_south,+z,137.3,12.0,0.0,4.5,20.0,M4 through
+bar_south,+z,182.0,12.0,0.0,4.5,20.0,M4 through
+bar_south,-x,224.0,5.0,10.0,4.2,16,M5 thread
+bar_north,+x,0.0,5.0,10.0,4.2,16,M5 thread
+bar_north,+z,5.3,12.0,0.0,4.5,20.0,M4 through
+bar_north,+z,25.3,12.0,0.0,4.5,20.0,M4 through
+bar_north,+z,49.3,12.0,0.0,4.5,20.0,M4 through
+bar_north,+z,73.3,12.0,0.0,4.5,20.0,M4 through
+bar_north,+z,105.3,12.0,0.0,4.5,20.0,M4 through
+bar_north,+z,137.3,12.0,0.0,4.5,20.0,M4 through
+bar_north,+z,182.0,12.0,0.0,4.5,20.0,M4 through
+bar_north,-x,224.0,5.0,10.0,4.2,16,M5 thread
+foot_bar_south,+x,0.0,8.0,8.0,4.2,16,M5 thread
+foot_bar_south,-x,224.0,8.0,8.0,4.2,16,M5 thread
+foot_bar_south,-z,40.0,8.0,8.5,5.5,8.5,M5 counterbore 9.5 x 7.5
+foot_bar_south,-z,184.0,8.0,8.5,5.5,8.5,M5 counterbore 9.5 x 7.5
+foot_bar_north,+x,0.0,8.0,8.0,4.2,16,M5 thread
+foot_bar_north,-x,224.0,8.0,8.0,4.2,16,M5 thread
+foot_bar_north,-z,40.0,8.0,8.5,5.5,8.5,M5 counterbore 9.5 x 7.5
+foot_bar_north,-z,184.0,8.0,8.5,5.5,8.5,M5 counterbore 9.5 x 7.5
+lane_1_12mm,+z,3.2,20.0,0.0,3.3,12,M4 thread
+lane_1_12mm,+z,3.2,126.0,0.0,3.3,12,M4 thread
+lane_1_12mm,-z,2.0,20.0,28.2,1.6,8,M2 thread
+lane_1_12mm,-z,2.0,85.0,28.2,1.6,8,M2 thread
+lane_1_12mm,-z,17.8,20.0,28.2,1.6,8,M2 thread
+lane_1_12mm,-z,17.8,85.0,28.2,1.6,8,M2 thread
+cover_1_12mm,-z,2.0,16.0,0.8,2.4,0.8,M2 through
+cover_1_12mm,-z,2.0,81.0,0.8,2.4,0.8,M2 through
+cover_1_12mm,-z,17.8,16.0,0.8,2.4,0.8,M2 through
+cover_1_12mm,-z,17.8,81.0,0.8,2.4,0.8,M2 through
+lane_2_16mm,+z,3.2,20.0,0.0,3.3,12,M4 thread
+lane_2_16mm,+z,3.2,126.0,0.0,3.3,12,M4 thread
+lane_2_16mm,-z,2.0,20.0,28.2,1.6,8,M2 thread
+lane_2_16mm,-z,2.0,85.0,28.2,1.6,8,M2 thread
+lane_2_16mm,-z,21.8,20.0,28.2,1.6,8,M2 thread
+lane_2_16mm,-z,21.8,85.0,28.2,1.6,8,M2 thread
+cover_2_16mm,-z,2.0,16.0,0.8,2.4,0.8,M2 through
+cover_2_16mm,-z,2.0,81.0,0.8,2.4,0.8,M2 through
+cover_2_16mm,-z,21.8,16.0,0.8,2.4,0.8,M2 through
+cover_2_16mm,-z,21.8,81.0,0.8,2.4,0.8,M2 through
+lane_3_16mm,+z,3.2,20.0,0.0,3.3,12,M4 thread
+lane_3_16mm,+z,3.2,126.0,0.0,3.3,12,M4 thread
+lane_3_16mm,-z,2.0,20.0,28.2,1.6,8,M2 thread
+lane_3_16mm,-z,2.0,85.0,28.2,1.6,8,M2 thread
+lane_3_16mm,-z,21.8,20.0,28.2,1.6,8,M2 thread
+lane_3_16mm,-z,21.8,85.0,28.2,1.6,8,M2 thread
+cover_3_16mm,-z,2.0,16.0,0.8,2.4,0.8,M2 through
+cover_3_16mm,-z,2.0,81.0,0.8,2.4,0.8,M2 through
+cover_3_16mm,-z,21.8,16.0,0.8,2.4,0.8,M2 through
+cover_3_16mm,-z,21.8,81.0,0.8,2.4,0.8,M2 through
+lane_4_24mm,+z,3.2,20.0,0.0,3.3,12,M4 thread
+lane_4_24mm,+z,3.2,126.0,0.0,3.3,12,M4 thread
+lane_4_24mm,-z,2.0,20.0,28.2,1.6,8,M2 thread
+lane_4_24mm,-z,2.0,85.0,28.2,1.6,8,M2 thread
+lane_4_24mm,-z,29.8,20.0,28.2,1.6,8,M2 thread
+lane_4_24mm,-z,29.8,85.0,28.2,1.6,8,M2 thread
+cover_4_24mm,-z,2.0,16.0,0.8,2.4,0.8,M2 through
+cover_4_24mm,-z,2.0,81.0,0.8,2.4,0.8,M2 through
+cover_4_24mm,-z,29.8,16.0,0.8,2.4,0.8,M2 through
+cover_4_24mm,-z,29.8,81.0,0.8,2.4,0.8,M2 through
+lane_5_24mm,+z,3.2,20.0,0.0,3.3,12,M4 thread
+lane_5_24mm,+z,3.2,126.0,0.0,3.3,12,M4 thread
+lane_5_24mm,-z,2.0,20.0,28.2,1.6,8,M2 thread
+lane_5_24mm,-z,2.0,85.0,28.2,1.6,8,M2 thread
+lane_5_24mm,-z,29.8,20.0,28.2,1.6,8,M2 thread
+lane_5_24mm,-z,29.8,85.0,28.2,1.6,8,M2 thread
+cover_5_24mm,-z,2.0,16.0,0.8,2.4,0.8,M2 through
+cover_5_24mm,-z,2.0,81.0,0.8,2.4,0.8,M2 through
+cover_5_24mm,-z,29.8,16.0,0.8,2.4,0.8,M2 through
+cover_5_24mm,-z,29.8,81.0,0.8,2.4,0.8,M2 through
+lane_6_44mm,+z,3.2,20.0,0.0,3.3,12,M4 thread
+lane_6_44mm,+z,3.2,126.0,0.0,3.3,12,M4 thread
+lane_6_44mm,+z,47.9,20.0,0.0,3.3,12,M4 thread
+lane_6_44mm,+z,47.9,126.0,0.0,3.3,12,M4 thread
+lane_6_44mm,-z,2.0,20.0,28.2,1.6,8,M2 thread
+lane_6_44mm,-z,2.0,85.0,28.2,1.6,8,M2 thread
+lane_6_44mm,-z,49.8,20.0,28.2,1.6,8,M2 thread
+lane_6_44mm,-z,49.8,85.0,28.2,1.6,8,M2 thread
+cover_6_44mm,-z,2.0,16.0,0.8,2.4,0.8,M2 through
+cover_6_44mm,-z,2.0,81.0,0.8,2.4,0.8,M2 through
+cover_6_44mm,-z,49.8,16.0,0.8,2.4,0.8,M2 through
+cover_6_44mm,-z,49.8,81.0,0.8,2.4,0.8,M2 through
+film_bracket,+x,27.0,21.0,25.0,3.4,3.0,M3 through
+film_bracket,+x,27.0,21.0,43.0,3.4,3.0,M3 through
+film_bracket,+x,27.0,39.0,25.0,3.4,3.0,M3 through
+film_bracket,+x,27.0,39.0,43.0,3.4,3.0,M3 through
+film_bracket,-x,3.0,22.0,7.5,4.5,3.0,M4 through
+film_bracket,-x,3.0,38.0,7.5,4.5,3.0,M4 through
+table,+z,163.0,18.0,0.0,4.5,8.0,M4 through
+table,+z,185.0,18.0,0.0,4.5,8.0,M4 through
+table,-z,8.0,8.0,8.0,5.5,8.0,M5 sunk head
+table,-z,8.0,106.0,8.0,5.5,8.0,M5 sunk head
+table,-z,19.5,7.5,8.0,3.3,8,M4 thread
+table,-z,19.5,106.5,8.0,3.3,8,M4 thread
+table,-z,124.5,7.5,8.0,3.3,8,M4 thread
+table,-z,124.5,106.5,8.0,3.3,8,M4 thread
+table,-z,156.0,80.0,8.0,4.5,8.0,M4 sunk head
+table,-z,208.0,80.0,8.0,4.5,8.0,M4 sunk head
+table,-z,216.0,8.0,8.0,5.5,8.0,M5 sunk head
+table,-z,216.0,106.0,8.0,5.5,8.0,M5 sunk head
+table_posts,+z,8.0,8.0,0.0,4.2,14,M5 thread
+table_posts,-z,8.0,8.0,117.0,4.2,14,M5 thread
+pocket_plate,-z,17.5,5.5,6.0,4.5,6.0,M4 counterbore 8 x 6
+pocket_plate,-z,17.5,104.5,6.0,4.5,6.0,M4 counterbore 8 x 6
+pocket_plate,-z,122.5,5.5,6.0,4.5,6.0,M4 counterbore 8 x 6
+pocket_plate,-z,122.5,104.5,6.0,4.5,6.0,M4 counterbore 8 x 6
+nozzle_rack,+z,20.0,8.0,0.0,3.3,11,M4 thread
+nozzle_rack,+z,42.0,8.0,0.0,3.3,11,M4 thread
+camera_cup,-z,6.0,20.0,75.0,4.5,6.0,M4 through
+camera_cup,-z,58.0,20.0,75.0,4.5,6.0,M4 through
+combs,-z,10.0,44.0,6.0,4.5,6.0,M4 through
+combs,-z,10.0,94.0,6.0,4.5,6.0,M4 through
+combs,-z,114.0,44.0,6.0,4.5,6.0,M4 through
+combs,-z,114.0,94.0,6.0,4.5,6.0,M4 through
+window,+y,14.0,0.0,30.0,5.5,3.0,M5 through
+window,+y,14.0,0.0,380.0,5.5,3.0,M5 through
+window,+y,14.0,0.0,730.0,5.5,3.0,M5 through
+window,+y,774.0,0.0,30.0,5.5,3.0,M5 through
+window,+y,774.0,0.0,380.0,5.5,3.0,M5 through
+window,+y,774.0,0.0,730.0,5.5,3.0,M5 through
+x_tray,-z,9.0,5.0,3.0,4.5,3.0,M4 through
+x_tray,-z,64.0,5.0,3.0,4.5,3.0,M4 through
+x_tray,-z,90.0,6.0,3.0,3.4,3.0,M3 through
+x_tray,-z,102.0,6.0,3.0,3.4,3.0,M3 through
+x_tray,-z,124.0,5.0,3.0,4.5,3.0,M4 through
+x_tray,-z,184.0,5.0,3.0,4.5,3.0,M4 through
+x_tray,-z,244.0,5.0,3.0,4.5,3.0,M4 through
+x_chain_arm,+y,52.5,0.0,6.5,3.4,6.0,M3 sunk head
+x_chain_arm,+y,59.5,0.0,6.5,3.4,6.0,M3 sunk head
+x_chain_arm,-y,5.0,6.0,6.0,4.5,6.0,M4 through
+x_chain_arm,-y,5.0,6.0,22.0,4.5,6.0,M4 through
+x_chain_arm,-y,59.0,6.0,22.0,4.5,6.0,M4 through
+y_post,+z,10.0,10.0,0.0,4.2,18,M5 thread
+y_post,+z,30.0,10.0,0.0,4.2,18,M5 thread
+y_post,-z,10.0,10.0,153.0,4.2,17,M5 thread
+y_post,-z,30.0,10.0,153.0,4.2,17,M5 thread
+y_tray,-z,18.0,315.0,6.0,5.5,6.0,M5 sunk head
+y_tray,-z,38.0,315.0,6.0,5.5,6.0,M5 sunk head
+y_chain_arm,-y,67.0,8.0,18.0,5.5,8.0,M5 through
+y_chain_arm,-y,67.0,8.0,58.0,5.5,8.0,M5 through
+home_y_flag,-z,5.0,4.5,9.0,2.5,7,M3 thread
+home_y_flag,-z,5.0,15.5,9.0,2.5,7,M3 thread
+home_y_block,+x,13.2,13.07,15.7,2.4,6.0,"M2 slot 2.4 x 4.4, nut pocket 4.2 x 6.2"
+home_y_block,+x,13.2,22.57,15.7,2.4,6.0,"M2 slot 2.4 x 4.4, nut pocket 4.2 x 6.2"
+home_y_block,-z,6.5,3.0,5.0,3.4,5.0,M3 through
+home_y_block,-z,6.5,32.0,5.0,3.4,5.0,M3 through
+home_x_flag,+y,6.5,0.0,4.5,2.5,7,M3 thread
+home_x_flag,+y,13.5,0.0,4.5,2.5,7,M3 thread
+home_x_block,-z,6.0,22.0,6.0,3.4,6.0,M3 through
+home_x_block,-z,8.57,5.3,6.0,2.4,6.0,"M2 slot 2.4 x 4.4, nut pocket 4.2 x 6.2"
+home_x_block,-z,18.0,22.0,6.0,3.4,6.0,M3 through
+home_x_block,-z,18.07,5.3,6.0,2.4,6.0,"M2 slot 2.4 x 4.4, nut pocket 4.2 x 6.2"
+home_z_flag,+y,6.0,0.0,3.0,2.5,7,M3 thread
+home_z_flag,+y,6.0,0.0,9.0,2.5,7,M3 thread
+home_z_block,-x,6.0,6.8,18.57,2.4,6.0,"M2 slot 2.4 x 4.4, nut pocket 4.2 x 6.2"
+home_z_block,-x,6.0,6.8,28.07,2.4,6.0,"M2 slot 2.4 x 4.4, nut pocket 4.2 x 6.2"
+home_z_block,-x,6.0,43.5,4.5,3.4,6.0,M3 through
+home_z_block,-x,6.0,43.5,14.5,3.4,6.0,M3 through

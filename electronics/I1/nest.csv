@@ -1,0 +1,10 @@
+variant,what,x_mm,y_mm,z_mm,note
+I1,clamp,0,0,2.0,"bare board, free of parts for 4 x 7 mm. Lever at most 5 N"
+I1,nozzle,0,5.5,2.0,"bare board, free for 4 x 4 mm. The middle of mass is calculated at y = -4 with 3 g"
+I1,middle,0,12,2.0,"steel target 8 x 8 x 1 mm comes down here, onto the bare board over the coil. Nothing but board within 5 mm. 0 mm of travel is contact"
+I1,travel_low,0,12,2.2,nearest place of the lower side of the steel target: 0.2 mm above the board
+I1,travel_high,0,12,8.0,farthest place of a point of the table: 6.0 mm above the board
+I1,travel_away,0,12,22.0,"place for the reading without a target: at least 20 mm above the board, and no other steel within 20 mm of the coil"
+I1,beam,0,12,0,"looks down and up alike: the coil is the same from both sides. In the line the bottom looks at the metal"
+I1,corner_low,-7.0,-25.0,0,
+I1,corner_high,7.0,17.5,4.5,terminals for the wires. 2.5 mm high above the board. Wires come from y = -25.0

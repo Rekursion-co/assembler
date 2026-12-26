@@ -1,0 +1,42 @@
+name,value,unit,what,source
+old.DIO8,1874.97,USD,"82 x 22.8655, bought today",design/data/cost_lines.csv
+old.AI8,1049.58,USD,"42 x 24.9900, bought today",design/data/cost_lines.csv
+old.AO8,436.31,USD,"23 x 18.9700, bought today",design/data/cost_lines.csv
+old.RL8,932.12,USD,"28 x 33.2900, bought today",design/data/cost_lines.csv
+old.DDR-60G-12,734.66,USD,"23 x 31.9416, bought today",design/data/cost_lines.csv
+old.DDR-15G-5,318.84,USD,"17 x 18.7553, bought today",design/data/cost_lines.csv
+old.BUS terminal,229.50,USD,"59 x 3.8898, bought today",design/data/cost_lines.csv
+old.FEED2,191.25,USD,"59 x 3.2415, bought today",design/data/cost_lines.csv
+old.vacuum sensor head,755.92,USD,"11 x 68.7200, bought today",design/data/cost_lines.csv
+"old.terminals of the rail, 15 each",367.20,USD,"59 x 6.2237, bought today","design/inputs/prices.csv: 15 terminals of A$0.64 in the set of a rail. Rail, duct and labels stay"
+bought.all_USD,6890.34,USD,"today: all bought parts above, for all 59 rails",sum
+bought.stays_USD,20.10,USD,"of these stay: 5 feed terminals (H-Polymer, N02-A, N02-B, N02-C, N02-D) and 1 joint of the bus",boards.csv
+bought.replaced_USD,6870.24,USD,bought parts that R1 replaces,difference
+boards.M,43,boards,usual board,boards.csv
+boards.MV,11,boards,usual board with vacuum sensor,boards.csv
+boards.N,12,boards,"board of the stations N02, 32 inputs",boards.csv
+boards.M5,1,boards,usual board with 5 V on the pins for 12 V,boards.csv
+boards.all,67,boards,for one factory,boards.csv
+board.M.parts_USD,13.39,USD,parts of one board,parts.csv
+board.M.assembled_USD,19.06,USD,"parts, bare board and assembly by a board house",parts.csv
+board.MV.parts_USD,19.15,USD,parts of one board,parts.csv
+board.MV.assembled_USD,31.09,USD,"parts, bare board and assembly by a board house",parts.csv
+board.N.parts_USD,9.07,USD,parts of one board,parts.csv
+board.N.assembled_USD,18.90,USD,"parts, bare board and assembly by a board house",parts.csv
+board.M5.parts_USD,12.49,USD,parts of one board,parts.csv
+board.M5.assembled_USD,18.16,USD,"parts, bare board and assembly by a board house",parts.csv
+board.bare_USD,2.04,USD,bare board,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs
+board.each_USD,19.06,USD,"one usual board M: parts, bare board and assembly by a board house, in an order for one factory",parts.csv
+board.each_here_USD,15.44,USD,the same board made here: parts and bare board only,parts.csv
+r1.parts_USD,907.98,USD,parts of all boards,parts.csv
+r1.bare_USD,136.74,USD,all bare boards,parts.csv
+r1.assembly_USD,361.76,USD,"assembly by a board house, four orders",https://jlcpcb.com/help/article/pcb-assembly-price
+r1.cable_USD,53.51,USD,2472 crimped terminals and 443 plugs,use.csv
+r1.other_USD,89.00,USD,"relay for the oven fan, spacers and screws",parts.csv
+r1.all_first_factory_USD,1549.00,USD,"R1 for all 59 rails, boards from a board house",sum
+r1.all_made_here_USD,1187.24,USD,"R1 for all 59 rails, boards made here",sum
+saving.first_factory_USD,5321.25,USD,"saving of one factory, boards from a board house",difference
+saving.made_here_USD,5683.00,USD,"saving of one factory, boards made here",difference
+share.exact,62.1,%,of the money for R1 (first factory) rests on prices of the kind: exact,parts.csv
+share.similar,33.6,%,of the money for R1 (first factory) rests on prices of the kind: similar,parts.csv
+share.guess,4.3,%,of the money for R1 (first factory) rests on prices of the kind: guess,parts.csv

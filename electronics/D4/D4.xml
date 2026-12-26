@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made by esi.py. Vendor ID 0: this project has none. Never read by a master. -->
+<EtherCATInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="EtherCATInfo.xsd" Version="1.6">
+ <Vendor>
+  <Id>#x0</Id>
+  <Name>NO VENDOR ID YET - NOT FOR SALE</Name>
+ </Vendor>
+ <Descriptions>
+  <Groups>
+   <Group SortOrder="0">
+    <Type>STEP</Type>
+    <Name>Step drives</Name>
+   </Group>
+  </Groups>
+  <Devices>
+   <Device Physics="YY">
+    <Type ProductCode="#x44340001" RevisionNo="#x00000001">D4</Type>
+    <Name LcId="1033">Assembler step drive D4</Name>
+    <GroupType>STEP</GroupType>
+    <Profile>
+     <ProfileNo>402</ProfileNo>
+     <AddInfo>4</AddInfo>
+    </Profile>
+    <Fmmu>Outputs</Fmmu>
+    <Fmmu>Inputs</Fmmu>
+    <Fmmu>MBoxState</Fmmu>
+    <Sm DefaultSize="128" StartAddress="#x1000" ControlByte="#x26" Enable="1">MBoxOut</Sm>
+    <Sm DefaultSize="128" StartAddress="#x1080" ControlByte="#x22" Enable="1">MBoxIn</Sm>
+    <Sm DefaultSize="24" StartAddress="#x1100" ControlByte="#x64" Enable="1">Outputs</Sm>
+    <Sm DefaultSize="48" StartAddress="#x1400" ControlByte="#x20" Enable="1">Inputs</Sm>
+    <RxPdo Sm="2">
+     <Index>#x1600</Index>
+     <Name>Orders to motors 1 to 4</Name>
+     <Entry>
+      <Index>#x6040</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Control word 1</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x607A</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Target position 1</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x6840</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Control word 2</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x687A</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Target position 2</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x7040</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Control word 3</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x707A</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Target position 3</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x7840</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Control word 4</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x787A</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Target position 4</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+    </RxPdo>
+    <TxPdo Sm="3">
+     <Index>#x1A00</Index>
+     <Name>State of motors 1 and 2</Name>
+     <Entry>
+      <Index>#x6041</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Status word 1</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x6064</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Actual position 1</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x603F</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Error code 1</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x60FD</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Digital inputs 1</Name>
+      <DataType>UDINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x6841</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Status word 2</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x6864</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Actual position 2</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x683F</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Error code 2</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x68FD</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Digital inputs 2</Name>
+      <DataType>UDINT</DataType>
+     </Entry>
+    </TxPdo>
+    <TxPdo Sm="3">
+     <Index>#x1A01</Index>
+     <Name>State of motors 3 and 4</Name>
+     <Entry>
+      <Index>#x7041</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Status word 3</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x7064</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Actual position 3</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x703F</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Error code 3</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x70FD</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Digital inputs 3</Name>
+      <DataType>UDINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x7841</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Status word 4</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x7864</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Actual position 4</Name>
+      <DataType>DINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x783F</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>16</BitLen>
+      <Name>Error code 4</Name>
+      <DataType>UINT</DataType>
+     </Entry>
+     <Entry>
+      <Index>#x78FD</Index>
+      <SubIndex>0</SubIndex>
+      <BitLen>32</BitLen>
+      <Name>Digital inputs 4</Name>
+      <DataType>UDINT</DataType>
+     </Entry>
+    </TxPdo>
+    <Mailbox>
+     <CoE SdoInfo="0" PdoAssign="1" PdoConfig="1" CompleteAccess="0" />
+    </Mailbox>
+    <Dc>
+     <OpMode>
+      <Name>Common clock</Name>
+      <Desc>Targets every 4 ms, all motors at the same moment</Desc>
+      <AssignActivate>#x0300</AssignActivate>
+      <CycleTimeSync0>4000000</CycleTimeSync0>
+      <ShiftTimeSync0>0</ShiftTimeSync0>
+     </OpMode>
+    </Dc>
+    <Eeprom>
+     <ByteSize>2048</ByteSize>
+     <ConfigData>800200061027ff00000000000000</ConfigData>
+    </Eeprom>
+   </Device>
+  </Devices>
+ </Descriptions>
+</EtherCATInfo>

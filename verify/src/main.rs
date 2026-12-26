@@ -14,6 +14,7 @@ run                     quick checks and all models, about a minute
 run --tier standard     adds whole runs of the simulated factory, about five minutes
 run --tier full         adds the checks that need FreeCAD or real time, about a quarter of an hour
 run --only sweep N ...  some checks of evals/registry.csv
+run --skip faults ...   all but these. GitHub runs them in a job of their own
 run --accept            writes evals/baseline.csv. Explain every changed line in your pull request
 run --accept-worse ID   accepts a result that got worse. Say in the pull request why
 
@@ -90,9 +91,10 @@ fn options(args: &[String]) -> Option<runner::Options> {
     for a in args {
         match a.as_str() {
             "--accept" => o.accept = true,
-            "--tier" | "--only" | "--accept-worse" => last = a,
+            "--tier" | "--only" | "--skip" | "--accept-worse" => last = a,
             _ if last == "--tier" && ["quick", "standard", "full"].contains(&a.as_str()) => o.tier = a.clone(),
             _ if last == "--only" => o.only.push(a.clone()),
+            _ if last == "--skip" => o.skip.push(a.clone()),
             _ if last == "--accept-worse" => o.accept_worse.push(a.clone()),
             _ => {
                 eprintln!("{a}?\n\n{HELP}");

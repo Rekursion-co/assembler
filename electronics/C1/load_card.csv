@@ -1,0 +1,31 @@
+pad,through,to
+logic,link,7
+7,link,8
+0V,link,3
+3,link,4
+4,link,5
+5,link,6
+SWDIO of the loader,link,15
+SWCLK of the loader,link,16
+20,1 kOhm 1 %,21
+20,2.2 kOhm 1 % 0.5 W,23
+24,link,34
+34,link,35
+17,link,26
+26,link,28
+18,link,27
+29,10 kOhm 0.1 %,30
+30,10 Ohm 0.1 %,31
+31,10 kOhm 0.1 %,0V
+29,10 kOhm 0.1 %,32
+32,10 Ohm 0.1 %,33
+33,10 kOhm 0.1 %,0V
+12,10 kOhm 1 %,IN1
+IN1,10 kOhm 1 %,0V
+13,link,IN2
+37,link,IN3
+17,link,IN4
+18,link,IN5
+29,link,IN6
+13,10 kOhm 1 %,19
+19,link,IN7

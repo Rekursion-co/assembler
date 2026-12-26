@@ -1,0 +1,19 @@
+variant,what,x_mm,y_mm,z_mm,note
+44 N,clamp,0,0,2.0,"bare board, free of parts for 4 x 7 mm. Lever at most 5 N"
+44 N,nozzle,0,8.8,2.80,"flat metal beside the button, free for 4 x 4 mm. At most 5 N"
+44 N,middle,0,15,4.70,"middle of the button, untouched. Press at most 66 N, 1.5 times the range"
+44 N,foot,0,15,-0.25,"the metal ring stands on this height, between -0.45 and -0.05: ring of 16.0 to 19.05 mm. All force goes down here, never through the board. Needs a hard flat ring, not plastic"
+44 N,corner_low,-9.53,-19.0,-0.25,
+44 N,corner_high,9.53,24.53,4.70,
+222 N,clamp,0,0,2.0,as 44 N
+222 N,nozzle,0,8.8,3.20,as 44 N
+222 N,middle,0,15,4.70,"as 44 N. Press at most 333 N"
+222 N,foot,0,15,-0.25,as 44 N
+222 N,corner_low,-9.53,-19.0,-0.25,
+222 N,corner_high,9.53,24.53,4.70,
+890 N,clamp,0,0,2.0,as 44 N
+890 N,nozzle,0,8.8,4.10,as 44 N
+890 N,middle,0,15,4.70,"as 44 N. Press at most 981 N, the range of the reference. A bare ball of 12 mm leaves a dent of about 0.8 mm at 890 N: put a hard flat disc of 5 mm between ball and button"
+890 N,foot,0,15,-0.25,as 44 N
+890 N,corner_low,-9.53,-19.0,-0.25,
+890 N,corner_high,9.53,24.53,4.70,

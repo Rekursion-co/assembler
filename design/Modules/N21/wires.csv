@@ -1,0 +1,99 @@
+wire,device,device_end,board,socket,pin,net,job,amps,mm2,length_m,basis
+W01,rail of N18,24 V that stays on,R1,J1,1,L24IN,supply,0.6,0.75,2.5,"electronics, three lamps, valve"
+W02,converter DDR-120C-24,+Vo,R1,J1,2,S24IN,supply,2.7,0.75,1.0,pump and board under test
+W03,converter DDR-120C-24,-Vo,R1,J1,3,GND,supply,2.7,0.75,1.0,
+W04,rail of N18,0 V,R1,J1,4,GND,supply,0.6,0.75,2.5,
+W05,line 5 of the bus,A,R1,J2,1,BUSA,bus,0,0.25,2.5,"RS485, twisted, taken from the terminal of the rail of N18"
+W05,line 5 of the bus,B,R1,J2,2,BUSB,bus,0,0.25,2.5,
+W05,line 5 of the bus,screen,R1,J2,3,GND,bus,0,0.25,2.5,
+W06,vacuum pump,+,R1,J5,1,S1A,pump,1.2,0.75,0.8,1.2 A as in the wiring lists of the other machines
+W06,vacuum pump,-,R1,J5,2,S1B,pump,1.2,0.75,0.8,
+W07,push magnet of the tape pin,+,R1,J5,5,S24F,pin,0.3,0.25,3.0,guess: 7 W at 24 V
+W07,push magnet of the tape pin,-,R1,J5,3,S2A,pin,0.3,0.25,3.0,
+W08,motor of the film shaft,+,R1,J5,6,S24F,film,0.3,0.25,1.2,"guess: worm gear motor of 24 V, 30 rpm, almost no load"
+W08,motor of the film shaft,-,R1,J5,4,S2B,film,0.3,0.25,1.2,
+W09,load card,24 V for the board under test,R1,J6,1,S3A,logic,1.0,0.75,0.6,through a fuse of 2 A
+W10,load card,switch for 48 V,R1,J6,3,S4A,motor,0.02,0.25,0.6,signal only
+W11,lamps of the camera down,+,R1,J3,3,L24C,light_down,0.08,0.25,3.0,two LED bars
+W11,lamps of the camera down,-,R1,J3,1,L1A,light_down,0.08,0.25,3.0,
+W12,lamp of the camera up,+,R1,J4,3,L24C,light_up,0.04,0.25,0.8,one LED bar
+W12,lamp of the camera up,-,R1,J3,2,L1B,light_up,0.04,0.25,0.8,
+W13,vacuum valve,+,R1,J12,1,L24A,vacuum,0.25,0.25,0.8,0.25 A as in the wiring lists of the other machines
+W13,vacuum valve,-,R1,J3,4,L2A,vacuum,0.25,0.25,0.8,
+W14,hose of the nozzle,branch behind the valve,R1,B1,0,VAC,vacuum level,0,0,1.0,hose of 3 mm bore
+W15,load card,IN1,R1,J7,3,AI1,volts 1,0,0.25,0.6,0 to 5 V
+W16,load card,IN2,R1,J7,8,AI2,volts 2,0,0.25,0.6,0 to 5 V
+W17,load card,IN3,R1,J8,3,AI3,volts 3,0,0.25,0.6,0 to 5 V
+W18,load card,IN4,R1,J8,8,AI4,volts 4,0,0.25,0.6,0 to 5 V
+W19,load card,IN5,R1,J9,3,AI5,volts 5,0,0.25,0.6,0 to 5 V
+W20,load card,IN6,R1,J9,8,AI6,volts 6,0,0.25,0.6,0 to 5 V
+W21,load card,IN7,R1,J10,3,AI7,volts 7,0,0.25,0.6,0 to 5 V
+W22,load card,0 V,R1,J6,,GND,supply,1.0,0.75,0.6,"from the 0 V terminal, J6 has no pin for it"
+W23,motor group D1-F4,48 V,D4,X6,3,48IN,supply,5.2,0.75,2.5,"249 W for four axes at the same time, more than a job ever needs"
+W23,motor group D1-F4,0 V,D4,X6,6,GND,supply,5.2,0.75,2.5,
+W24,rail of N18,24 V that stays on,D4,X6,5,24VE,supply,0.3,0.25,2.5,electronics of the drive
+W24,rail of N18,0 V,D4,X6,7,GND,supply,0.3,0.25,2.5,
+W25,converter DDR-120C-24,+Vo,D4,X6,2,24VS,supply,0.5,0.25,1.0,brake of Z and home switches. A stop cuts it
+W25,converter DDR-120C-24,-Vo,D4,X6,8,GND,supply,0.5,0.25,1.0,
+W26,braking resistor 22 Ohm,other end on 48 V,D4,X6,1,CLAMP,supply,0,0.75,0.3,comes with the board. Z can fall
+W27,"ring of the step drives, group D1",in TX+,D4,X1,4,WATP,network,0,0.14,3.0,the plug of the network cable is cut off
+W27,"ring of the step drives, group D1",in TX-,D4,X1,8,WATN,network,0,0.14,3.0,
+W27,"ring of the step drives, group D1",in RX+,D4,X1,3,WARP,network,0,0.14,3.0,
+W27,"ring of the step drives, group D1",in RX-,D4,X1,7,WARN,network,0,0.14,3.0,
+W28,"ring of the step drives, group D1",out TX+,D4,X1,5,WBTP,network,0,0.14,3.0,
+W28,"ring of the step drives, group D1",out TX-,D4,X1,1,WBTN,network,0,0.14,3.0,
+W28,"ring of the step drives, group D1",out RX+,D4,X1,6,WBRP,network,0,0.14,3.0,
+W28,"ring of the step drives, group D1",out RX-,D4,X1,2,WBRN,network,0,0.14,3.0,
+W29,motor N21/X1,A+,D4,X7,4,PH1AP,axis X1,2.0,0.25,3.0,motor cable
+W29,motor N21/X1,A-,D4,X7,3,PH1AN,axis X1,2.0,0.25,3.0,
+W29,motor N21/X1,B+,D4,X7,2,PH1BP,axis X1,2.0,0.25,3.0,
+W29,motor N21/X1,B-,D4,X7,1,PH1BN,axis X1,2.0,0.25,3.0,
+W30,encoder and home switch of N21/X1,5 V,D4,X2,1,5V1,axis X1,0.1,0.14,3.0,encoder cable and two wires of the switch
+W30,encoder and home switch of N21/X1,0 V,D4,X2,5,GND,axis X1,0.1,0.14,3.0,
+W30,encoder and home switch of N21/X1,A+,D4,X2,2,Q1AP,axis X1,0.1,0.14,3.0,
+W30,encoder and home switch of N21/X1,A-,D4,X2,6,Q1AN,axis X1,0.1,0.14,3.0,
+W30,encoder and home switch of N21/X1,B+,D4,X2,3,Q1BP,axis X1,0.1,0.14,3.0,
+W30,encoder and home switch of N21/X1,B-,D4,X2,7,Q1BN,axis X1,0.1,0.14,3.0,
+W30,encoder and home switch of N21/X1,"home switch, common",D4,X2,4,24V1,axis X1,0.1,0.14,3.0,
+W30,encoder and home switch of N21/X1,"home switch, closed when pressed",D4,X2,8,HM1,axis X1,0.1,0.14,3.0,
+W31,motor N21/Y2,A+,D4,X8,4,PH2AP,axis Y2,2.0,0.25,3.0,motor cable
+W31,motor N21/Y2,A-,D4,X8,3,PH2AN,axis Y2,2.0,0.25,3.0,
+W31,motor N21/Y2,B+,D4,X8,2,PH2BP,axis Y2,2.0,0.25,3.0,
+W31,motor N21/Y2,B-,D4,X8,1,PH2BN,axis Y2,2.0,0.25,3.0,
+W32,encoder and home switch of N21/Y2,5 V,D4,X3,1,5V2,axis Y2,0.1,0.14,3.0,encoder cable and two wires of the switch
+W32,encoder and home switch of N21/Y2,0 V,D4,X3,5,GND,axis Y2,0.1,0.14,3.0,
+W32,encoder and home switch of N21/Y2,A+,D4,X3,2,Q2AP,axis Y2,0.1,0.14,3.0,
+W32,encoder and home switch of N21/Y2,A-,D4,X3,6,Q2AN,axis Y2,0.1,0.14,3.0,
+W32,encoder and home switch of N21/Y2,B+,D4,X3,3,Q2BP,axis Y2,0.1,0.14,3.0,
+W32,encoder and home switch of N21/Y2,B-,D4,X3,7,Q2BN,axis Y2,0.1,0.14,3.0,
+W32,encoder and home switch of N21/Y2,"home switch, common",D4,X3,4,24V2,axis Y2,0.1,0.14,3.0,
+W32,encoder and home switch of N21/Y2,"home switch, closed when pressed",D4,X3,8,HM2,axis Y2,0.1,0.14,3.0,
+W33,motor N21/Z3,A+,D4,X9,4,PH3AP,axis Z3,2.0,0.25,3.0,motor cable. Nobody can lose the brake: it closes without current
+W33,motor N21/Z3,A-,D4,X9,3,PH3AN,axis Z3,2.0,0.25,3.0,
+W33,motor N21/Z3,B+,D4,X9,2,PH3BP,axis Z3,2.0,0.25,3.0,
+W33,motor N21/Z3,B-,D4,X9,1,PH3BN,axis Z3,2.0,0.25,3.0,
+W33,motor N21/Z3,brake +,D4,X9,8,24V3,axis Z3,2.0,0.25,3.0,
+W33,motor N21/Z3,brake -,D4,X9,7,BR3,axis Z3,2.0,0.25,3.0,
+W34,encoder and home switch of N21/Z3,5 V,D4,X4,1,5V3,axis Z3,0.1,0.14,3.0,encoder cable and two wires of the switch
+W34,encoder and home switch of N21/Z3,0 V,D4,X4,5,GND,axis Z3,0.1,0.14,3.0,
+W34,encoder and home switch of N21/Z3,A+,D4,X4,2,Q3AP,axis Z3,0.1,0.14,3.0,
+W34,encoder and home switch of N21/Z3,A-,D4,X4,6,Q3AN,axis Z3,0.1,0.14,3.0,
+W34,encoder and home switch of N21/Z3,B+,D4,X4,3,Q3BP,axis Z3,0.1,0.14,3.0,
+W34,encoder and home switch of N21/Z3,B-,D4,X4,7,Q3BN,axis Z3,0.1,0.14,3.0,
+W34,encoder and home switch of N21/Z3,"home switch, common",D4,X4,4,24V3,axis Z3,0.1,0.14,3.0,
+W34,encoder and home switch of N21/Z3,"home switch, closed when pressed",D4,X4,8,HM3,axis Z3,0.1,0.14,3.0,
+W35,motor N21/R4,A+,D4,X10,4,PH4AP,axis R4,0.6,0.25,3.0,"motor with hollow shaft, no encoder: object 2301h = 1"
+W35,motor N21/R4,A-,D4,X10,3,PH4AN,axis R4,0.6,0.25,3.0,
+W35,motor N21/R4,B+,D4,X10,2,PH4BP,axis R4,0.6,0.25,3.0,
+W35,motor N21/R4,B-,D4,X10,1,PH4BN,axis R4,0.6,0.25,3.0,
+W36,panel card,3.3 V,small computer,GPIO,,3V3,loader,0.01,0.14,0.6,supply of the three switches
+W37,panel card,S0,small computer,GPIO,5,S0,loader,0.001,0.14,0.6,"address of the three switches, S0 is the low bit"
+W37,panel card,S1,small computer,GPIO,6,S1,loader,0.001,0.14,0.6,
+W37,panel card,S2,small computer,GPIO,13,S2,loader,0.001,0.14,0.6,
+W37,panel card,S3,small computer,GPIO,19,S3,loader,0.001,0.14,0.6,
+W37,panel card,E1,small computer,GPIO,16,E1,loader,0.001,0.14,0.6,closes switch 1 while low. 10 kOhm to 3.3 V on the card
+W37,panel card,E2,small computer,GPIO,20,E2,loader,0.001,0.14,0.6,
+W37,panel card,E3,small computer,GPIO,21,E3,loader,0.001,0.14,0.6,
+W38,load card,SWDIO,small computer,GPIO,,SWDIO,loader,0.001,0.14,0.6,on every load card. The pin stands in interface/raspberrypi2-native.cfg of OpenOCD
+W38,load card,SWCLK,small computer,GPIO,,SWCLK,loader,0.001,0.14,0.6,the same
+W38,load card,0 V,small computer,GPIO,,GND,loader,0.01,0.14,0.6,beside both

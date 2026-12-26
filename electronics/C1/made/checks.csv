@@ -1,0 +1,11 @@
+check,wanted,found,failures
+pieces,"every net is one connected piece, on copper drawn from the same shapes as the files",84 nets,0
+gaps,0.15 mm between nets,0.160 mm,0
+edge,copper stays 0.5 mm from every edge. Only the tracks through the tabs cross one,,0
+marks,circle of 3 mm round each mark is free,,0
+holes,"0.2 mm between two holes, no hole in a contact pad",1473 holes,0
+tabs,copper stays 0.2 mm from the holes along the tabs,,0
+screws,circle of 6.4 mm round the four screws M3 is free of copper and parts,,0
+spots,the places for the lever and the nozzle of N22 are free of parts,,0
+parts,"no part stands on another, over the edge, on a mark or in the test field",133 parts,0
+machines,"N08 or N21 can place every part: size, height, tape width, number of lanes and loads",,0

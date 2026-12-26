@@ -4,17 +4,24 @@
 //! and `recipe` ask single questions and need no control program. The physical values stand in physics/parameters.csv,
 //! each with its source, its lowest and highest likely value and the trial that measures it.
 
+pub mod brick;
+pub mod coil;
 pub mod drives;
 pub mod events;
 pub mod ffi;
 pub mod frame;
 pub mod heat;
+pub mod light_beam;
 pub mod margin;
 pub mod motors;
+pub mod nest;
+pub mod oscillator;
 pub mod plan;
 pub mod power;
 pub mod recipe;
 pub mod single;
+pub mod stepper;
+pub mod triangulation;
 pub mod vacuum;
 pub mod values;
 pub mod world;

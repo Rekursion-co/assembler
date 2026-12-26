@@ -1,5 +1,7 @@
 [workspace]
-members = ["verify"]
+members = ["verify", "electronics/R1/core", "electronics/D4/core", "electronics/sense", "electronics/T1/core", "electronics/G1/core", "electronics/coil/core", "electronics/C1/core"]
+# need the target of their processor, built by the checks on the server
+exclude = ["electronics/R1/chip", "electronics/D4/chip", "electronics/T1/chip", "electronics/G1/chip", "electronics/tools_light/g031", "electronics/coil/chip", "electronics/C1/chip"]
 resolver = "3"
 
 [profile.release]

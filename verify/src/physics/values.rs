@@ -66,6 +66,16 @@ impl Dice {
         (self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as f64 / (1u64 << 53) as f64
     }
 
+    /// Evenly between two ends.
+    pub fn between(&mut self, a: f64, b: f64) -> f64 {
+        a + (b - a) * self.roll()
+    }
+
+    /// Mean 0, standard deviation 1 (Box and Muller).
+    pub fn normal(&mut self) -> f64 {
+        (-2.0 * (1.0 - self.roll()).ln()).sqrt() * (std::f64::consts::TAU * self.roll()).cos()
+    }
+
     pub fn triangle(&mut self, a: f64, m: f64, b: f64) -> f64 {
         let u = self.roll();
         if b <= a {

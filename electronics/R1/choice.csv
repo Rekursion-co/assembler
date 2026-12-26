@@ -1,0 +1,9 @@
+set,boards,USD_parts_and_bare_boards,USD_with_assembly_and_spacers,note
+"chosen: 12 inputs, 8 bridges, 10 analog in, 6 out; N02 has 32 inputs and 4 bridges",67,993,1422,
+16 inputs instead of 12,67,1009,1438,
+8 inputs instead of 12,68,981,1416,
+one kind of board with everything,67,1156,1585,
+"one kind of board with 12 inputs, N02 gets more boards",99,1528,2162,
+4 analog plugs instead of 5,,,,a rail does not fit: it would need a second board that shares one old module
+2 bridges less for loads that a stop cuts,,,,a rail does not fit: it would need a second board that shares one old module
+2 bridges less for other loads,,,,a rail does not fit: it would need a second board that shares one old module

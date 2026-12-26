@@ -1,0 +1,65 @@
+pad,net,what,x_mm,y_mm
+1,,empty,-73.27,-39.37
+2,,empty,-73.27,-36.83
+3,GND,0 V,-73.27,-34.29
+4,GND,0 V,-73.27,-31.75
+5,GND,0 V,-73.27,-29.21
+6,GND,0 V,-73.27,-26.67
+7,24V,24 V for all sensors of the panel,-73.27,-24.13
+8,24V,24 V for all sensors of the panel,-73.27,-21.59
+9,,empty,-73.27,-19.05
+10,,empty,-73.27,-16.51
+11,,empty,-73.27,-13.97
+12,,empty,-73.27,-11.43
+13,,empty,-73.27,-8.89
+14,,empty,-73.27,-6.35
+15,,empty,-73.27,-3.81
+16,SWCLK,"program, shared by all sensors",-73.27,-1.27
+17,,empty,-73.27,1.27
+18,,empty,-73.27,3.81
+19,,empty,-73.27,6.35
+20,,empty,-73.27,8.89
+21,SWDIO_1,"program, sensor 1",-73.27,11.43
+22,SWDIO_2,"program, sensor 2",-73.27,13.97
+23,SWDIO_3,"program, sensor 3",-73.27,16.51
+24,SWDIO_4,"program, sensor 4",-73.27,19.05
+25,SWDIO_5,"program, sensor 5",-73.27,21.59
+26,SWDIO_6,"program, sensor 6",-73.27,24.13
+27,SWDIO_7,"program, sensor 7",-73.27,26.67
+28,SWDIO_8,"program, sensor 8",-73.27,29.21
+29,SWDIO_9,"program, sensor 9",-73.27,31.75
+30,SWDIO_10,"program, sensor 10",-73.27,34.29
+31,SWDIO_11,"program, sensor 11",-73.27,36.83
+32,SWDIO_12,"program, sensor 12",-73.27,39.37
+33,SWDIO_13,"program, sensor 13",-70.73,-39.37
+34,SWDIO_14,"program, sensor 14",-70.73,-36.83
+35,SWDIO_15,"program, sensor 15",-70.73,-34.29
+36,SWDIO_16,"program, sensor 16",-70.73,-31.75
+37,OUT_1,"output, 24 V when metal is near, sensor 1",-70.73,-29.21
+38,OUT_2,"output, 24 V when metal is near, sensor 2",-70.73,-26.67
+39,OUT_3,"output, 24 V when metal is near, sensor 3",-70.73,-24.13
+40,OUT_4,"output, 24 V when metal is near, sensor 4",-70.73,-21.59
+41,OUT_5,"output, 24 V when metal is near, sensor 5",-70.73,-19.05
+42,OUT_6,"output, 24 V when metal is near, sensor 6",-70.73,-16.51
+43,OUT_7,"output, 24 V when metal is near, sensor 7",-70.73,-13.97
+44,OUT_8,"output, 24 V when metal is near, sensor 8",-70.73,-11.43
+45,OUT_9,"output, 24 V when metal is near, sensor 9",-70.73,-8.89
+46,OUT_10,"output, 24 V when metal is near, sensor 10",-70.73,-6.35
+47,OUT_11,"output, 24 V when metal is near, sensor 11",-70.73,-3.81
+48,OUT_12,"output, 24 V when metal is near, sensor 12",-70.73,-1.27
+49,OUT_13,"output, 24 V when metal is near, sensor 13",-70.73,1.27
+50,OUT_14,"output, 24 V when metal is near, sensor 14",-70.73,3.81
+51,OUT_15,"output, 24 V when metal is near, sensor 15",-70.73,6.35
+52,OUT_16,"output, 24 V when metal is near, sensor 16",-70.73,8.89
+53,,empty,-70.73,11.43
+54,,empty,-70.73,13.97
+55,,empty,-70.73,16.51
+56,,empty,-70.73,19.05
+57,,empty,-70.73,21.59
+58,,empty,-70.73,24.13
+59,,empty,-70.73,26.67
+60,,empty,-70.73,29.21
+61,,empty,-70.73,31.75
+62,,empty,-70.73,34.29
+63,,empty,-70.73,36.83
+64,,empty,-70.73,39.37
