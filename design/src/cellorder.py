@@ -25,7 +25,7 @@ BLADE, HANDLE, GRIPS = (
     14,
 )  # straight driver: length of the blade, length and radius of the handle (assumption)
 FIRM = re.compile(
-    r'weld|cast|glue|press|solder|shoulder and|thread in|one piece'
+    r'weld(?!ed nut)|cast|glue|press|solder|shoulder and|thread in|one piece'
 )  # done on the bench, before the rest comes
 FROM = {
     (0, 1): 'the right',
@@ -386,7 +386,17 @@ def order(cell):
                     ),
                     None,
                 )
+                # what carries another part comes off after it: nobody balances a bed on one foot out of nine
+                under = any(
+                    abs(R.P[q].lo[2] - R.P[i].hi[2]) < 1.0
+                    for j in live
+                    for i in j.parts
+                    if i in g and i != GROUND
+                    for q in j.parts
+                    if q not in g and q != GROUND
+                )
                 score = (
+                    under,
                     way is None,
                     len(g) > 1,
                     -min(deep[i] for i in g),

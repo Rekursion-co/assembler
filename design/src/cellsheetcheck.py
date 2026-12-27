@@ -89,7 +89,7 @@ class Body:
 class Item:
     def __init__(s, r):
         s.__dict__.update(no=int(r['no']), name=r['name'], make=r['make'], material=r['material'], note=r['note'])
-        s.plus, s.minus = [], []
+        s.plus, s.minus, s.ends, s.kept = [], [], None, None
 
     def done(s):
         s.lo, s.hi = np.min([q.lo for q in s.plus], 0), np.max([q.hi for q in s.plus], 0)
@@ -110,6 +110,10 @@ class Item:
 
     def edge(s):
         """Lowest and highest place that still has metal. A cut can take a corner away."""
+        s.ends = s.ends or s.look()
+        return s.ends
+
+    def look(s):
         lo, hi = s.lo.copy(), s.hi.copy()
         for k in range(3):
             if not any(c.lo[k] <= s.lo[k] + 0.01 or c.hi[k] >= s.hi[k] - 0.01 for c in s.minus):
@@ -646,7 +650,8 @@ def cuts(t, F, S):
             say('wrong page')
         if not r['material'].startswith(p.material):
             say(f"material {r['material']}")
-        kg = p.volume() * WEIGHT[p.material[:2]] * 1e-6
+        p.kept = p.kept or p.volume()
+        kg = p.kept * WEIGHT[p.material[:2]] * 1e-6
         done, buy = float(r['finished_kg']), float(r['buy_kg'])
         if done > kg * 1.04 + 0.001 or done < kg * 0.6:
             say(f'finished mass {done}, the shapes give {kg:.3g} kg')
@@ -668,7 +673,10 @@ def cuts(t, F, S):
             say('the first line cannot make its own parts')
         if not r['later_lines']:
             say('nobody makes it later')
-        if any('weld' in h['how'] for h in t.held if p.name in (h['part'], h['by'])) and 'weld' not in r['first_line']:
+        if (
+            any(re.search('weld(?!ed nut)', h['how']) for h in t.held if p.name in (h['part'], h['by']))
+            and 'weld' not in r['first_line']
+        ):
             say('it is welded, and the list does not say so')
     return bad + [f'cut_list.csv: {p.name} is on {seen[p.name]} lines' for p in t.made if seen[p.name] != 1]
 

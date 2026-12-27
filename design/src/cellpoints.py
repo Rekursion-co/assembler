@@ -458,7 +458,7 @@ def look(cell, R, free, why, solid):
     # ---------------------------------------------------------------- what holds the parts
     welded = {}
     for r in cell.held:
-        if 'weld' in r['how'] and r['by'] in by:
+        if re.search('weld(?!ed nut)', r['how']) and r['by'] in by:
             a, b = welded.setdefault(r['part'], {r['part']}), welded.setdefault(r['by'], {r['by']})
             a |= b
             for n in a:

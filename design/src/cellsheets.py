@@ -316,7 +316,7 @@ def turning(p, F, R, d):
     if (
         p.make in cp.CUT
         and sheets.turned(F, d['mat']) is not None
-        and not any(q['kind'] == 'pocket' and 'tube' in q for q in R)
+        and not any(q['kind'] == 'pocket' and q['pocket'].get('tube') for q in R)
     ):
         try:
             return sheets.lathe(F, R, d)
@@ -410,6 +410,22 @@ def flat(p):
     return t, sorted(float(p.size[k]) + grow[k, 0] + grow[k, 1] for k in range(3) if k != n)
 
 
+def hollow(p):
+    """The pocket that makes a part a tube, and its axis: a bar with walls of up to 12 mm on four sides, open at one end or both."""
+    for q in p.pockets if p.make == 'bar' else ():
+        for k in range(3):
+            o = [v for v in range(3) if v != k]
+            walls = [float(q['lo'][v] - p.lo[v]) for v in o] + [float(p.hi[v] - q['hi'][v]) for v in o]
+            if (
+                min(q['wall'][k, -1], q['wall'][k, 1]) < 0.02
+                and 0.5 < min(walls)
+                and max(walls) <= 12
+                and max(walls) - min(walls) < 0.1
+            ):
+                return q, k
+    return None, None
+
+
 def cut_list(cell, G, page, kg):
     out = []
     for Q in G:
@@ -422,7 +438,7 @@ def cut_list(cell, G, page, kg):
         o = [v for v in range(3) if v != k]
         big = max((q.r for q in rods), default=0)
         round_ = rods and all(q.rod and q.k == k and math.dist(q.c[o], rods[0].c[o]) < 0.05 for q in p.add)
-        tube = next((q for q in p.pockets if q.get('tube')), None)
+        tube, along = hollow(p)
         t = w = ln = ''
         more = ''
         if p.make == 'cast' and p.material == 'mineral':
@@ -446,15 +462,20 @@ def cut_list(cell, G, page, kg):
                 else first
             )
         elif tube is not None:
-            along = next(v for v in range(3) if tube['wall'][v, -1] < 0.02 and tube['wall'][v, 1] < 0.02)
             o = [v for v in range(3) if v != along]
             wall = min(min(float(tube['lo'][v] - p.lo[v]), float(p.hi[v] - tube['hi'][v])) for v in o)
             a, b = sorted((float(p.size[v]) for v in o), reverse=True)
             form, t, w, ln = f'tube {N(a)} x {N(b)} x {N(wall)}', wall, b, float(p.size[along]) + 2
+            shut = float(p.size[along] - (tube['hi'] - tube['lo'])[along])  # a plate at one end
             work, buy = 'sawn 2 mm longer, both ends milled', 2 * wall * (a + b - 2 * wall) * ln * dens
+            if shut > 0.1:
+                ln -= shut
+                work += f', and a plate {N(shut)} x {N(b)} x {N(a)} welded on one end'
+                buy = (2 * wall * (a + b - 2 * wall) * ln + shut * a * b) * dens
             first, later = 'metal dealer, then a workshop outside: milling', 'workshop outside: milling'
         elif round_ and cl.up(2 * big, cl.ROUND):
-            t, ln = cl.up(2 * big, cl.ROUND), float(p.size[k]) + 2
+            fine = any(h.fit == 'h6' and abs(h.d - 2 * big) < 0.12 for h in p.pins)  # a fit needs metal to turn off
+            t, ln = cl.up(2 * big + (0.5 if fine else 0), cl.ROUND) or cl.up(2 * big, cl.ROUND), float(p.size[k]) + 2
             form, work, buy = 'round', 'sawn, 2 mm longer to turn', math.pi / 4 * t * t * ln * dens
             first = 'workshop outside: turning'
             later = (
@@ -480,8 +501,10 @@ def cut_list(cell, G, page, kg):
                 first = first if first.endswith('milling') else first
                 work += ', then turned'
                 first, later = 'workshop outside: turning', 'workshop outside: turning'
-        if any(re.search('weld', how) for by, how, _ in cell.ties[p.name]):
-            more = '; '.join(dict.fromkeys(f'{by}: {how}' for by, how, down in cell.ties[p.name] if 'weld' in how))
+        if any(re.search('weld(?!ed nut)', how) for by, how, _ in cell.ties[p.name]):
+            more = '; '.join(
+                dict.fromkeys(f'{by}: {how}' for by, how, down in cell.ties[p.name] if re.search('weld(?!ed nut)', how))
+            )
             first += ', welding'
             later = first if 'mill cell' not in later else 'mill cell, welding outside'
         out.append(
@@ -495,7 +518,7 @@ def cut_list(cell, G, page, kg):
 
 
 DO = (
-    ('weld', 'weld on'),
+    ('weld(?!ed nut)', 'weld on'),
     ('cast in|poured', 'pour in'),
     ('glue', 'glue in'),
     ('press', 'press in'),
@@ -792,6 +815,16 @@ def readme(cell, G, T, pages):
         '',
         'All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.',
         '',
+        '`python design/src/cellsheets.py --check` says whether the files are older than the cell, by the fingerprints in [made_from.csv](made_from.csv).',
+        '',
+        '## How the sizes were chosen',
+        '',
+        '- Clearance holes, core holes and head pockets are the ones that the brackets of the line have.',
+        '- Shafts are h6. Seats are H6 for bearings of a screw or spindle, N7 where a bearing is pressed in, G7 where it slides, and H7 for the rest.',
+        '- Slots and holes with less than 0.6 mm of play get +0.1/0, and pins that run in them 0/-0.1. This is an assumption.',
+        '- The torque is the one for steel or aluminium in the lists of the brackets.',
+        '- A hex key of ISO 2936 was tried on every screw with the parts that are already there, long arm, short arm or straight driver, with 60 degrees to turn.',
+        '',
         '## Still open',
         '',
         f'- **{W["1"]} points stop the making or the assembly** (weight 1)'
@@ -805,7 +838,7 @@ def readme(cell, G, T, pages):
         ),
         f'- {len(words)} fixings exist in words only, such as "two M4". Their holes are on no sheet.',
         '- Threads in bought parts are taken from the screws. Compare them with the maker\'s sheet before ordering.',
-        '- Not covered: cables, hoses, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.',
+        '- Not covered: cables, hoses, wiring, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.',
         '- A competent person has to check and sign the sheets, the fits and the torque values.',
         '',
     ]
