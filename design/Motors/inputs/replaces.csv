@@ -26,7 +26,6 @@ small screw slide with 28 mm step motor,station slide,M20,3,,"Winding station. T
 mill cell M42,mill cell,M42,4,,"clamps, arm and disc of design/Mill",
 mill cell M42B,mill cell,M42B,3,,Z and the store of the pallets,
 mill cell M57,mill cell,M57,2,,X and Y,
-mill cell M60,mill cell,M60,1,,air pump,
 mill cell M60S,mill cell,M60S,1,,spindle,
 mill cell M60F,mill cell,M60F,1,,suction of the chips,
 mill cell M36P,mill cell,M36P,1,,pump of the cooling water,

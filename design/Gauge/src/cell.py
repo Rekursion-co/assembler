@@ -449,13 +449,99 @@ def supply(c, t):
     doors = [(4777, 4950), (5022, 5195), (5267, 5440), (5512, 5685)]
     for n, s in (('left', box(4616, 4617.5, 2152, 2950, lo, hi)), ('right', box(5942, 5943.5, 2152, 2950, lo, hi)), ('back', box(4617.5, 5942, 2950, 2951.5, lo, hi)),
                  ('roof', box(4616, 5943.5, 2152, 2951.5, hi, hi + 1.5)), ('front', box(4616, 5943.5, 2150, 2152, lo, hi))):  # fmt: skip
-        cut = [box(p + 3, q - 3, 2149, 2153, 1425, 1800) for p, q in doors] if n == 'front' else []
+        cut = openings(doors) if n == 'front' else []
         q = c.add(f'Housing {n}', g, s, 'sheet', SHEET, cut=cut)
         c.hold(q, 'shelf' if n != 'roof' else 'Housing back', 'rivets and a felt edge')
         if n == 'front':
-            for p, r in doors:
-                d = c.buy('Hatch', g, box(p + 3.5, r - 3.5, 2148.5, 2153.5, 1425.5, 1799.5), 'hatch with lock')
-                c.hold(d, q, 'hinge above, between two webs of the shelf')
+            hatches(c, g, q, doors)
+
+
+# The bar that locks all four hatches. A person pushes it to the left with its knob. Then two hooks stand in front of each hatch, and the
+# key at its end is in the lock. Drawn locked. Pushed back to the right by SLIDE, the hooks stand in front of notches and every hatch opens.
+SLIDE = 30.0
+BAR = (2138.0, 2144.0)  # the webs of the frame end at 2136 and carry the pull on a hatch
+PIN = 122.5  # from the middle of a hatch to the next web, where a pin carries the bar
+LOCK, LTOP = 4660.0, 1696.0  # middle and upper end of the lock. It hangs head down
+KEY = (2178.5, LTOP - 183.7)  # y and z of the key: 17.5 mm from the back of the lock, 34.3 mm beyond its upper holes
+CONTACT = [1 + 6 * i for i in range(6)]  # spring contacts, from the middle of the hatch
+
+
+def openings(doors):
+    cut = []
+    for p, q in doors:
+        m = (p + q) / 2
+        cut += [box(p + 3, q - 3, 2149, 2153, 1425, 1800), box(m - 1, m + 33, 2149, 2153, 1408, 1420)]
+    # the neck of the key carrier passes here, and a key for the release of the lock when there is no power
+    return cut + [box(4680.5, 4732.5, 2149, 2153, 1515.5, 1531), rod('y', LOCK, LTOP - 83.4, 8, 2149, 2153)]
+
+
+def hatches(c, g, front, doors):
+    middle = [(p + q) / 2 for p, q in doors]
+    y0, y1 = BAR
+    pins = [middle[0] - PIN, *(m + PIN for m in middle)]
+    shapes = [box(4643, pins[-1] + 8.5, y0, y1, 1386.5, 1405)]
+    shapes += [box(x - 38.5, x + 8.5, y0, y1, 1405, 1424) for x in pins]
+    shapes += [box(m + d - 10, m + d + 10, y0, y1, 1405, 1418) for m in middle for d in (-55, 55)]
+    slots = [box(x - SLIDE - 4.5, x + 4.5, y0 - 1, y1 + 1, 1407.7, 1416.3) for x in pins]
+    bar = c.add('Lock bar', g, shapes, 'sheet', ST, cut=slots, note='cut from one sheet of 6 mm. Hooks with a slope of 2 mm at their left edge, so that they pull a hatch shut')  # fmt: skip
+    for x in pins:
+        n = c.add('Lock bar pin', g, [rod('y', x, 1412, 4, 2137, 2150), rod('y', x, 1412, 7, 2144.3, 2150)], 'turn', ST, note='M5 through the front, nut inside')  # fmt: skip
+        c.hold(n, front, 'thread M5 and nut')
+    c.hold(bar, n, 'hangs on the five pins and slides')
+    k = c.buy('Lock bar knob', g, rod('y', 4655, 1396, 10, 2118, 2138), 'ball knob 20')
+    c.hold(k, bar, 'M5 stud, glued')
+    for m in middle:
+        h = c.buy('Hatch', g, box(m - 83, m + 83, 2148.5, 2153.5, 1425.5, 1799.5), 'hatch sheet')
+        s = c.buy('Hatch hinge', g, box(m - 60, m + 60, 2146.5, 2148.5, 1790, 1812), 'hatch hinge')
+        c.hold(s, front, 'four rivets on a strip of 1.5 mm')
+        c.hold(h, s, 'four rivets')
+        # one rail stiffens the lower edge, is the handle, and stands behind the hooks. Notches let the hooks through when the bar is open
+        r = c.add('Hatch rail', g, [box(m - 83, m + 83, 2124, 2148.5, 1420, 1440), box(m - 83, m - 38, 2145.5, 2148.5, 1406, 1420),
+                                    box(m - 12, m + 72, 2145.5, 2148.5, 1406, 1420), box(m - 10, m + 43, 2136.5, 2145.5, 1406, 1420)], 'mill', AL,
+                  cut=[box(m - 3, m + 35, 2146.9, 2149, 1407, 1421), box(m - 60, m + 60, 2128, 2143, 1428, 1441)])  # fmt: skip
+        for x in (m - 72, m - 24, m + 24, m + 72):
+            c.screw('M4', 10, (x, 2153.5, 1433 if abs(x - m) < 50 else 1430), (0, -1, 0), [h, r], sink=1.5)
+        # six springs touch a small board in the rail. Which pads belong together differs from hatch to hatch and cannot be seen
+        e = c.buy('Bridge board', g, box(m - 3, m + 35, 2146.9, 2148.5, 1407, 1421), 'bridge board')
+        c.hold(e, r, 'glued and two M2')
+        o = c.add('Contact block', g, [box(m - 7, m + 39, 2152, 2162, 1405, 1424), box(m - 0.5, m + 32.5, 2150, 2152, 1408.5, 1419.5)], 'mill', POM,
+                  cut=[rod('y', m + x, 1414, 0.7, 2149, 2163) for x in CONTACT])  # fmt: skip
+        for x in (m - 4, m + 36):
+            c.screw('M3', 10, (x, 2150, 1414), (0, 1, 0), [front, o])
+        for x in CONTACT:
+            i = c.buy('Spring contact', g, rod('y', m + x, 1414, 0.66, 2148.5, 2163.6), 'spring contact')
+            c.hold(i, o, 'pressed in')
+        i = c.buy('Contact board', g, box(m - 2, m + 34, 2162, 2163.6, 1408, 1420), 'contact board', cut=[rod('y', m + x, 1414, 0.7, 2161, 2164) for x in CONTACT])  # fmt: skip
+        c.hold(i, o, 'soldered to the six springs')
+    # the lock hangs behind the front. Its release can be turned from outside with a key when there is no power
+    y, z = KEY
+    top, low = LTOP - 5.4, LTOP - 149.4
+    body = [box(LOCK - 21, LOCK + 21, 2161, 2196, LTOP - 161.6, LTOP), box(LOCK - 21, LOCK + 21, 2152, 2161, LTOP - 134, LTOP - 14), box(LOCK - 15, LOCK + 15, 2162.6, 2196, LTOP - 192, LTOP - 161.6)]  # fmt: skip
+    key = [
+        box(LOCK + 16, LOCK + 16 - 27.4, y - 4.85, y + 4.85, z - 3, z + 3),
+        box(LOCK + 16, LOCK + 60.1, y - 7.5, y + 7.5, z - 1.5, z + 1.5),
+    ]
+    holes = [rod('y', LOCK + x, h, 2.6, 2160, 2197) for x in (-15, 15) for h in (low, top)]
+    lock = c.buy('Lock', g, body, 'guard lock', cut=[*holes, box(LOCK + 16, LOCK - 14, y - 5.2, y + 5.2, z - 3.4, z + 3.4)], note='locked by a spring, 24 V open it. Also locked without power')  # fmt: skip
+    plate = c.add('Lock nut plate', g, box(LOCK - 21, LOCK + 21, 2196, 2200, LTOP - 156, LTOP), 'mill', ST)
+    for h in (low, top):
+        s = c.add('Lock spacer', g, box(LOCK - 21, LOCK + 21, 2152, 2161, h - 5, h + 5), 'mill', AL)
+        for x in (-15, 15):
+            c.screw('M5', 50, (LOCK + x, 2150, h), (0, 1, 0), [front, s, lock, plate])
+    arm = c.add('Key arm', g, box(4660, 4700, y1 + 0.2, 2149.2, 1388, 1530), 'mill', ST)
+    for x in (4667, 4693):
+        c.screw('M5', 10, (x, y0, 1396), (0, 1, 0), [bar, arm])
+    carrier = c.add(
+        'Key carrier',
+        g,
+        [box(4682, 4700, 2149.2, 2165, z + 4, 1530), box(4684, 4720, 2165, 2187, z + 4, 1530)],
+        'mill',
+        AL,
+    )
+    for x in (4686.5, 4695.5):
+        c.screw('M4', 16, (x, y1 + 0.2, 1523), (0, 1, 0), [arm, carrier])
+    q = c.buy('Lock key', g, key, 'lock key')
+    c.hold(q, carrier, 'two M4 with washers of 12 mm, in slots of 3 mm to set it')
 
 
 def build():
@@ -472,7 +558,21 @@ def build():
 
 def on_shelf(c):
     """What each shelf panel carries: the bed with all that hangs on it rests on six feet, and is far stiffer than the panels."""
-    stands = ('Dock', 'Tray', 'Filter', 'Fan', 'Control', 'Housing', 'Hatch', 'Hose')
+    stands = (
+        'Dock',
+        'Tray',
+        'Filter',
+        'Fan',
+        'Control',
+        'Housing',
+        'Hatch',
+        'Lock',
+        'Key',
+        'Hose',
+        'Bridge',
+        'Contact',
+        'Spring',
+    )
     mid = lambda p, k: (p['lo'][k] + p['hi'][k]) / 2  # noqa: E731
     own = [p for p in c.parts if p['name'].startswith(stands)]
     rest = [p for p in c.parts if not p['name'].startswith(stands)]

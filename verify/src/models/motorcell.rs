@@ -120,6 +120,10 @@ impl Part {
         Part { name: name.into(), group: group.into(), add, cut, lo, hi, kg }
     }
 
+    pub fn solid(&self, p: P3) -> bool {
+        self.has(p, 0.0)
+    }
+
     fn has(&self, p: P3, tight: f64) -> bool {
         self.add.iter().any(|s| s.has(p, tight)) && !self.cut.iter().any(|s| s.has(p, -tight))
     }

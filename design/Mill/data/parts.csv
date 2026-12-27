@@ -191,38 +191,37 @@ no,name,group,make,material,size,kg,usd,note
 190,Lift coupling 2,base,buy,coupling small,16x16x18,0.02,1.6,
 191,Store yoke,Lift,bar,S275,528x38x12,1.89,,"flat bar 40 x 12, keeps both sides square"
 192,Supply tray,base,sheet,S275,248x410x4,3.1928,,
-193,Air pump head,base,buy,air pump head,120x160x160,2.6,149.3,
-194,Air pump motor,base,buy,M60,60x77x60,0.92,112.944,
-195,Air pump cradle,base,mill,EN AW-6082,124x242x10,0.8102,,
-196,Air tank,base,buy,air tank 5 l,110x400x110,3.0,185.7,
-197,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
-198,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
-199,Radiator shroud,base,print,PETG,120x30x120,0.0,,
-200,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
-201,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
-202,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
-203,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
-204,Chip bin,base,sheet,S275,234x233x520,4.217,,"28 litres, on two rails, comes out through its own hatch"
-205,Chip rack,base,sheet,S275,242x244x730,11.1018,,
-206,Suction case,base,sheet,S275,234x233x180,3.0203,,
-207,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
-208,Suction inlet,base,print,PETG,230x14x176,0.1483,,
-209,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
-210,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
-211,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
-212,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
-213,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
-214,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
-215,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
-216,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
-217,Housing left,base,sheet,S275,1.5x777x780,7.1364,,sheet 1.5 mm with a felt edge
-218,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
-219,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
-220,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
-221,Housing back left,base,sheet,S275,552x3x780,4.1071,,
-222,Housing back right,base,sheet,S275,36x3x780,0.6613,,
-223,Housing back low,base,sheet,S275,512x3x260,3.135,,
-224,Housing back high,base,sheet,S275,512x3x360,4.3407,,
-225,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,179.5,
-226,Chip hatch,base,buy,polycarbonate,248x6x714,1.2749,179.5,
-227,Cabinet door,base,sheet,S275,115x2x708,1.2783,,
+193,Air inlet,base,buy,air inlet set,110x50x80,0.4,16.25,"ball valve to lock, check valve, pressure regulator"
+194,Air inlet foot,base,mill,EN AW-6082,114x54x10,0.1662,,
+195,Air hose,base,buy,air hose 10 m,140x8x8,0.4,10,"from the tank of the motor cell, with the cables over the frame"
+196,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
+197,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
+198,Radiator shroud,base,print,PETG,120x30x120,0.0,,
+199,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
+200,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
+201,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
+202,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
+203,Chip bin,base,sheet,S275,234x233x520,4.217,,"28 litres, on two rails, comes out through its own hatch"
+204,Chip rack,base,sheet,S275,242x244x730,11.1018,,
+205,Suction case,base,sheet,S275,234x233x180,3.0203,,
+206,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
+207,Suction inlet,base,print,PETG,230x14x176,0.1483,,
+208,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
+209,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
+210,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
+211,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
+212,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
+213,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
+214,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
+215,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
+216,Housing left,base,sheet,S275,1.5x777x780,7.1354,,sheet 1.5 mm with a felt edge
+217,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
+218,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
+219,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
+220,Housing back left,base,sheet,S275,552x3x780,4.1071,,
+221,Housing back right,base,sheet,S275,36x3x780,0.6613,,
+222,Housing back low,base,sheet,S275,512x3x260,3.135,,
+223,Housing back high,base,sheet,S275,512x3x360,4.3407,,
+224,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,179.5,
+225,Chip hatch,base,buy,polycarbonate,248x6x714,1.2749,179.5,
+226,Cabinet door,base,sheet,S275,115x2x708,1.2783,,

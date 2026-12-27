@@ -126,7 +126,51 @@ Housing right,shelf,rivets and a felt edge
 Housing back,shelf,rivets and a felt edge
 Housing roof,Housing back,rivets and a felt edge
 Housing front,shelf,rivets and a felt edge
-Hatch,Housing front,"hinge above, between two webs of the shelf"
-Hatch 2,Housing front,"hinge above, between two webs of the shelf"
-Hatch 3,Housing front,"hinge above, between two webs of the shelf"
-Hatch 4,Housing front,"hinge above, between two webs of the shelf"
+Lock bar pin,Housing front,thread M5 and nut
+Lock bar pin 2,Housing front,thread M5 and nut
+Lock bar pin 3,Housing front,thread M5 and nut
+Lock bar pin 4,Housing front,thread M5 and nut
+Lock bar pin 5,Housing front,thread M5 and nut
+Lock bar,Lock bar pin 5,hangs on the five pins and slides
+Lock bar knob,Lock bar,"M5 stud, glued"
+Hatch hinge,Housing front,four rivets on a strip of 1.5 mm
+Hatch,Hatch hinge,four rivets
+Bridge board,Hatch rail,glued and two M2
+Spring contact,Contact block,pressed in
+Spring contact 2,Contact block,pressed in
+Spring contact 3,Contact block,pressed in
+Spring contact 4,Contact block,pressed in
+Spring contact 5,Contact block,pressed in
+Spring contact 6,Contact block,pressed in
+Contact board,Contact block,soldered to the six springs
+Hatch hinge 2,Housing front,four rivets on a strip of 1.5 mm
+Hatch 2,Hatch hinge 2,four rivets
+Bridge board 2,Hatch rail 2,glued and two M2
+Spring contact 7,Contact block 2,pressed in
+Spring contact 8,Contact block 2,pressed in
+Spring contact 9,Contact block 2,pressed in
+Spring contact 10,Contact block 2,pressed in
+Spring contact 11,Contact block 2,pressed in
+Spring contact 12,Contact block 2,pressed in
+Contact board 2,Contact block 2,soldered to the six springs
+Hatch hinge 3,Housing front,four rivets on a strip of 1.5 mm
+Hatch 3,Hatch hinge 3,four rivets
+Bridge board 3,Hatch rail 3,glued and two M2
+Spring contact 13,Contact block 3,pressed in
+Spring contact 14,Contact block 3,pressed in
+Spring contact 15,Contact block 3,pressed in
+Spring contact 16,Contact block 3,pressed in
+Spring contact 17,Contact block 3,pressed in
+Spring contact 18,Contact block 3,pressed in
+Contact board 3,Contact block 3,soldered to the six springs
+Hatch hinge 4,Housing front,four rivets on a strip of 1.5 mm
+Hatch 4,Hatch hinge 4,four rivets
+Bridge board 4,Hatch rail 4,glued and two M2
+Spring contact 19,Contact block 4,pressed in
+Spring contact 20,Contact block 4,pressed in
+Spring contact 21,Contact block 4,pressed in
+Spring contact 22,Contact block 4,pressed in
+Spring contact 23,Contact block 4,pressed in
+Spring contact 24,Contact block 4,pressed in
+Contact board 4,Contact block 4,soldered to the six springs
+Lock key,Key carrier,"two M4 with washers of 12 mm, in slots of 3 mm to set it"
