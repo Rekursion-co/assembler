@@ -937,6 +937,31 @@ def points(t, F):
         w = float(f['pitch'])
         if X and max(abs((x - X[0] + w / 2) % w - w / 2) for x in X) > 0.35 and not listed('rail holes', [p.name]):
             bad.append(f'open_points.csv: the screws of {p.name} do not fit its holes')
+    for h in t.held:  # a clamp has to give way somewhere round what it holds
+        if not re.search(r'clamped( round| on the shafts?| in its bore)?$', h['how']):
+            continue
+        for p, q in ((t.by.get(h['part']), t.by.get(h['by'])), (t.by.get(h['by']), t.by.get(h['part']))):
+            if p is None or q is None or p.make == 'buy':
+                continue
+            for c in p.minus:
+                if c.axis is None:
+                    continue
+                k, r = c.axis, c.r
+                turn = np.linspace(0, 2 * math.pi, 180, endpoint=False)
+                zs = np.arange(max(c.lo[k], p.lo[k]) + 0.7, min(c.hi[k], p.hi[k]), 1.3)
+                P = np.empty((len(zs), len(turn), 3))
+                i, j = [v for v in range(3) if v != k]
+                shut = np.zeros(2, bool)
+                for n, (who, far) in enumerate(((p, r + 0.25), (q, r - 0.8))):
+                    P[..., i], P[..., j], P[..., k] = (
+                        c.a[i] + far * np.cos(turn),
+                        c.a[j] + far * np.sin(turn),
+                        zs[:, None],
+                    )
+                    on = who.metal(P.reshape(-1, 3)).reshape(P.shape[:2]).all(1)
+                    shut[n] = len(zs) > 0 and (on.all() if n == 0 else on.any())
+                if shut.all() and not listed('clamp without a slit', [p.name, q.name]):
+                    bad.append(f'open_points.csv: {p.name} cannot clamp {q.name}, its bore is a closed ring')
     tied = {'the line'}
     more = [(r['part'], r['by'] if r['by'] in t.by else 'the line') for r in t.held] + [
         (a, b.names[0]) for b in t.bolts for a in b.names[1:]
@@ -1154,6 +1179,9 @@ def list_faults(t, F):
     known = 'rail holes do not match', 'thread too short', 'screw too long'
     if any(r['kind'] in known for r in F['open_points.csv']):
         yield 'a problem kept quiet', 'points', drop('open_points.csv', lambda r: r['kind'] in known)
+    shut = lambda r: r['kind'] == 'clamp without a slit'
+    if any(shut(r) for r in F['open_points.csv']):
+        yield 'a clamp that cannot close, kept quiet', 'points', drop('open_points.csv', shut)
     yield 'an open point without a proposal', 'points', put('open_points.csv', lambda r: True, proposal='')
     yield 'a wrong number in the README', 'readme', lambda F: F.update(
         {'README.md': re.sub(r'\*\*(\d+) points', '**0 points', F['README.md'])}

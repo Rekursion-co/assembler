@@ -20,6 +20,7 @@ SHAPE = re.compile(
     r'\b(cone (?=1:|for)|slopes?\b|grooves?\b|relieved|rounded|narrow gap|blades|pocketed|two halves|O-rings|slots?\b|shoulder)'
 )
 ISO4762 = 5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100
+CLAMPED = re.compile(r'\bclamped( round| on the shafts?| in its bore)?$')  # the friction of a bore holds it
 RING = np.radians(np.arange(0, 360, 15) + 2)
 
 
@@ -415,6 +416,20 @@ def look(cell, R, free, why, solid):
                     1,
                     spot(p, [h.c[v] if v != h.k else h.a for v in range(3)]),
                 )
+            for other, how in {(b, w) for b, w, _ in cell.ties[p.name] if CLAMPED.search(w) and b in by}:
+                q = by[other]
+                steps = np.arange(h.a + 0.5, h.b, 1.0)
+                if not any(q.has(ring(h.k, h.c, h.d / 2 - 1, v)).all() for v in steps):  # it is not in this bore
+                    continue
+                if all(p.has(ring(h.k, h.c, h.d / 2 + 0.3, v)).all() for v in steps):
+                    add(
+                        'clamp without a slit',
+                        [p.name, other],
+                        f'"{how}", and the bore Ø{N(h.name)} is a closed ring: tightening the screws does not press on {other}',
+                        'Cut a slit through one side and set a screw across it, or split the part into two halves',
+                        1 if h.d >= 30 else 2,
+                        spot(p, [h.c[v] if v != h.k else h.a for v in range(3)]),
+                    )
             if h.b - h.a > 10 * h.d and h.d < 20:
                 add(
                     'deep bore',
