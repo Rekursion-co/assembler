@@ -1,0 +1,605 @@
+"""Rules that the lists of the first line must keep, and faults that are planted to see whether the rules notice them. Called by firstline.py.
+
+The rules read the finished files as somebody would who orders and wires from them, and compare them with the lists of the machines, not with the program that
+wrote them."""
+
+import collections as C
+import copy
+import re
+
+import buying
+import first_order
+import first_wire
+from first_make import trace
+from first_places import CELLS, H, Places, f, owner, table
+
+HOW = ('catalogue', 'standard', 'list', 'drawing', 'made here', 'by need', 'board', 'kit', 'with another line', 'ask')
+DROP = 5.0  # %, voltage at the end of a 24 V feed
+LEAK, EACH_RCD = 10.0, 5  # mA and supplies behind one residual device, docs/decisions.md
+NAMES_WHO_WAITS = {  # columns and files that speak about empty places on purpose
+    'changes.csv', 'price.csv', 'Electrical/empty.csv', 'Electrical/groups.csv', 'Frame/places.csv', 'Frame/loose.csv', 'Frame/frame_parts.csv', 'Frame/cells.csv',
+}  # fmt: skip
+
+
+def money(P, X, B):
+    """The price of every step agrees with the plan, and the lines give the sum."""
+    bad, R = [], X['price.csv']
+    if not P.extra:
+        for r in R:
+            if r['kind'] == 'step of the plan' and abs(f(r['difference_USD'])) > 1:
+                bad.append(f"price.csv: {r['step']} is {r['here_USD']} and not {r['plan_USD']}")
+        n = sum(r['state'] == 'planned' for r in table('../planning/price_plan.csv'))
+        if sum(r['kind'] == 'step of the plan' for r in R) != n:
+            bad.append('price.csv does not have every step of the plan')
+    s = sum(f(r['here_USD']) for r in R if r['kind'] != 'sum')
+    lines = sum(f(r['with_freight_and_reserve_USD']) for r in X['order.csv'] if r['in_the_plan'] == 'yes')
+    for a, b, t in ((s, f(R[-1]['here_USD']), 'the steps'), (lines, s, 'the lines of order.csv')):
+        if abs(a - b) > 2:
+            bad.append(f'{t} give US${a:,.0f} and not US${b:,.0f}')
+    by = C.Counter()
+    for r in X['changes.csv']:
+        if r['step'].startswith('correction'):
+            by[r['step']] += f(r['with_freight_and_reserve_USD'])
+    for r in R:
+        if r['kind'] == 'correction' and abs(by['correction: ' + r['step'][0].lower() + r['step'][1:]] - f(r['here_USD'])) > 0.5:  # fmt: skip
+            bad.append(f"changes.csv does not explain the correction {r['step']}")
+    for r in X['order.csv']:
+        if (
+            r['in_the_plan'] == 'yes'
+            and r['each_USD']
+            and r['line_USD']
+            and r['how'] != 'kit'
+            and r['unit'] not in ('lot', 'share')
+        ):
+            if abs(f(r['each_USD']) * f(r['quantity']) - f(r['line_USD'])) > 0.011 * f(r['line_USD']) + 0.3:
+                bad.append(f"order.csv {r['item']}: {r['quantity']} x {r['each_USD']} is not {r['line_USD']}")
+    return bad
+
+
+def paths(X, name, cell, column):
+    """A path with ./ starts in the folder of these lists, every other one in design/."""
+    for p in cell.split():
+        if p.startswith('./'):
+            ok = p[2:] in X
+        else:
+            ok = bool(list(H.glob(p.rstrip('/')))) if '..' not in p else (H / p).exists()
+        if not ok:
+            yield f'{name}: {p} in the column {column} is not there'
+
+
+def buyable(P, X, B):
+    """Every line can be ordered: number, shop or file, date, somebody who uses it."""
+    bad = []
+    answers = first_order.answers()
+    for r in X['order.csv']:
+        n, how = f"order.csv {r['no']} {r['item']}", r['how']
+        if how not in HOW:
+            bad.append(f'{n}: how is it bought?')
+        if f(r['quantity']) <= 0:
+            bad.append(f'{n}: no quantity')
+        if r['unit'] in ('pieces', 'piece') and f(r['quantity']) % 1:
+            bad.append(f'{n}: {r["quantity"]} pieces')
+        if r['in_the_plan'] == 'yes' and not r['who']:
+            bad.append(f'{n}: nobody uses it')
+        if how in ('catalogue', 'standard') and not r['part_number']:
+            bad.append(f'{n}: no part number')
+        if how == 'catalogue' and not r['source'].startswith('http'):
+            bad.append(f'{n}: no page')
+        if how == 'ask' and not (r['open'] or r['specification']):
+            bad.append(f'{n}: what has to be asked?')
+        if how in ('list', 'drawing', 'made here') and not (r['file'] or r['specification']):
+            bad.append(f'{n}: no file and no sizes')
+        if r['source'].startswith('http') and r['source'] not in answers:
+            bad.append(f"{n}: nobody has opened {r['source']}, run firstline.py --links")
+        elif answers.get(r['source']) in buying.DEAD and 'did not open' not in r['open']:
+            bad.append(f"{n}: the page is gone, {r['source']}")
+        bad += paths(X, n, r['file'], 'file')
+        if how in ('catalogue', 'standard', 'list', 'drawing', 'board', 'ask') and not r['maker'].endswith(' here'):
+            if not r['supplier']:
+                bad.append(f'{n}: no supplier with a delivery time')
+            elif r['order_on'] and r['order_on'] > r['latest_order']:
+                bad.append(f"{n}: is ordered on {r['order_on']}, but {r['latest_order']} is the last day")
+    return bad
+
+
+def bought(X):
+    n = C.Counter()
+    for r in X['order.csv']:
+        n[r['item']] += f(r['quantity'])
+    return n
+
+
+def complete(P, X, B):
+    """Everything that a working machine needs is ordered or made here. Counted from the lists of the machines."""
+    bad, have = [], bought(X)
+    away = C.Counter()  # what a step takes out of the order for a reason
+    for r in X['changes.csv']:
+        if not re.search('places wait|options that only|^correction: small parts', r['step']):
+            away[r['item']] -= f(r['pieces']) if f(r['pieces']) < 0 else 0
+    need = C.defaultdict(C.Counter)
+    for p in ('Parts/choice.csv', 'Parts/mechanics.csv'):
+        for r in table(p):
+            if not r['part_number'] or r['machine'] in P.wait:
+                continue
+            q = f(r['quantity'] or 1)
+            if r['machine'] == 'N02':
+                q = q * P.stations() / 32
+            need[r['part_number']][r['machine']] += q
+    known = {r['item'] for r in table('Parts/to_order.csv')}
+    text = {r['item']: r['what'] for r in X['order.csv']}
+    saw = ' '.join(t for t in text.values() if t.startswith('cut here'))
+    for pn, who in need.items():
+        if pn.startswith('CALB-'):  # racks are cut from whole bars: every piece must stand in a bar
+            continue
+        if pn in known and sum(who.values()) > have[pn] + away[pn] + 0.01:
+            bad.append(f"order.csv: {pn} is needed {sum(who.values()):g} times by {', '.join(sorted(who))}, there are {have[pn]:g} and {away[pn]:g} are replaced")  # fmt: skip
+    for r in table('Parts/mechanics.csv'):
+        if r['part_number'].startswith('CALB-') and r['machine'] not in P.wait and r['axis'] not in saw:
+            bad.append(f"order.csv: the rack of {r['axis']} is cut from no bar")
+    for n, t in text.items():
+        for bar in t[10:].split(' | ') if t.startswith('cut here') else ():
+            long_ = sum(f(x.split()[0]) + 2.5 for x in bar.split(' + '))
+            if long_ > f(re.search(r'-(\d+)-GA', n)[1]) + 2.5:
+                bad.append(f'order.csv: {n} is shorter than {bar}')
+    for c in CELLS:
+        if not any(r['group'] == 'cell ' + c for r in X['order.csv']):
+            bad.append(f'order.csv: nothing for the cell {c}')
+    return bad
+
+
+def nobody_who_waits(P, X, B):
+    """No line speaks about a machine that waits, except where the list is about empty places."""
+    bad = []
+    if not P.wait:
+        return bad
+    no = re.compile(r'(?<![\w-])(' + '|'.join(sorted(map(re.escape, P.wait), key=len, reverse=True)) + r')(?![\w-])')
+    for n, R in X.items():
+        if n in NAMES_WHO_WAITS:
+            continue
+        for i, r in enumerate(R, 1):
+            for k, v in r.items():
+                if k in ('note', 'why', 'file', 'open') and n == 'order.csv' or k.endswith('of_the_study'):  # fmt: skip
+                    continue
+                m = no.search(str(v))
+                if m:
+                    bad.append(f'{n} line {i}: {m[1]} waits, but stands in the column {k}')
+    return bad
+
+
+def wired(P, X, B):
+    """Every motor, rail and wire end of a working machine is there, and every wire ends at a device that is in place."""
+    bad, E = [], lambda k: X[f'Electrical/{k}.csv']
+    motors = {(r['drive'], r['motor_label']) for r in table('Electrical/drives.csv') if r['machine'] not in P.wait}
+    here = [(r['drive'], r['motor_label']) for r in E('drives')]
+    bad += [f'drives.csv: {b} on {a} is missing' for a, b in sorted(motors - set(here))]
+    bad += [f'drives.csv: {b} on {a} is not in the list of the study' for a, b in sorted(set(here) - motors)]
+    bad += [f'drives.csv: {a} stands there twice' for a, n in C.Counter(here).items() if n > 1]
+    rails = {r['rail'] for r in table('Electrical/rails.csv') if owner(r['rail']) not in P.wait}
+    got = {r['rail'] for r in E('rails')}
+    bad += [f'rails.csv: {r} is missing or too many' for r in sorted(rails ^ got)]
+    fed = {r['goes_to'][5:] for r in E('feeds') if r['goes_to'].startswith('rail ')}
+    bad += [f'feeds.csv: nothing feeds the rail {r}' for r in sorted(got - fed)]
+    ends = C.Counter(r['goes_to'] for r in E('cables'))
+    for r in E('drives'):
+        if ends[f"motor {r['motor_label']}"] != 1:
+            bad.append(f"cables.csv: {ends['motor ' + r['motor_label']]} cables to the motor {r['motor_label']}")
+    for r in E('feeds'):
+        if r['goes_to'].startswith('rail ') and not any(c['goes_to'] == r['goes_to'] for c in E('cables')):
+            bad.append(f"cables.csv: no cable to {r['goes_to']}")
+    place = {(r['cabinet'], r['device']): r for r in E('layout')}
+    for w in E('connections'):
+        for k in ('from_device', 'to_device'):
+            q = place.get((w['cabinet'], w[k]))
+            if q and q['state'] != 'in place':
+                bad.append(
+                    f"connections.csv: wire {w['wire']} in {w['cabinet']} ends at {w[k]}, and this place is empty"
+                )
+    twice = [k for k, n in C.Counter((w['cabinet'], w['wire']) for w in E('connections')).items() if n > 1]
+    bad += [f'connections.csv: two wires have the number {n} in {c}' for c, n in twice]
+    wires = {(w['cabinet'], w[k]) for w in E('connections') for k in ('from_device', 'to_device')}
+    for (c, d), r in place.items():
+        if r['state'] == 'in place' and r['kind'] in ('NDR-480', 'CL57E', 'A6') and (c, d) not in wires:
+            bad.append(f'connections.csv: no wire to {d} in {c}')
+    return bad
+
+
+def counted(P, X, B):
+    """The wires of the cabinets counted a second time, with the rule of cabinets.py that wired the whole line. Colours differ and stay out."""
+
+    def bare(W):
+        n = C.Counter()
+        for k, v in W.items():
+            n[k[:4]] += v
+        return n
+
+    if not hasattr(B, 'second'):
+        B.second = bare(first_wire.kinds(first_wire.by_rule(B.T), False))
+    here = bare(first_wire.kinds(X['Electrical/connections.csv']))
+    block = lambda k: 'F#' in k[1:3]  # with fresh numbers the fuses fill fewer blocks, here they keep their ways
+    bad = [f'connections.csv: {here[k]} wires from {k[1]} to {k[2]} in {k[0]}, by the rule {B.second[k]}' for k in sorted(set(here) | set(B.second)) if here[k] != B.second[k] and not block(k)]  # fmt: skip
+    used = {r['block'] for r in X['Electrical/terminals.csv']}
+    ends = [{w['from_device'], w['to_device']} for w in X['Electrical/connections.csv'] if w['cabinet'] == 'power']
+    for b in sorted(used):
+        if not any(b in e and any(re.match(r'G(:|\d)', str(d)) for d in e) for e in ends):
+            bad.append(f'connections.csv: no supply feeds the fuse block {b}')
+    return bad
+
+
+def numbers(P, X, B):
+    """The part numbers of the cells stand on the page or in the price table that they come from."""
+    bad, small, seen = [], lambda s: re.sub(r'\s+', ' ', s).lower(), set()
+    for r in X['order.csv']:
+        t = first_order.number_of(r)
+        if not t:
+            continue
+        seen.add((t['cell'], t['item']))
+        if t['like'] or t['link'] or r['how'] in ('standard', 'made here', 'with another line'):
+            continue
+        for x in filter(None, re.split(r' \+ |, ', r['part_number'])):
+            if small(x) not in small(r['specification'] + ' ' + r['source']):
+                bad.append(f"order.csv {r['no']} {r['item']}: the number {x} stands on no page")
+    return bad + [f'inputs/first_numbers.csv: nobody buys {i} of {c or "any cell"}' for c, i in {(t['cell'], t['item']) for t in table('inputs/first_numbers.csv')} - seen]  # fmt: skip
+
+
+def loads(P, X, B):
+    """No supply, fuse, phase or residual device carries too much."""
+    bad, E = [], lambda k: X[f'Electrical/{k}.csv']
+    limit = first_wire.fullest()
+    limit = limit if isinstance(limit, (int, float)) else max(limit.values())
+    W = C.Counter()
+    for r in E('drives'):
+        W[r['breaker']] += f(r['watts'])
+    names = {r['circuit']: r for r in E('circuits')}
+    for b, w in W.items():
+        if b not in names:
+            bad.append(f'circuits.csv: {b} feeds motors but has no circuit')
+        elif names[b]['supply'].startswith('48 V 480') and w > limit + 0.5:
+            bad.append(f'circuits.csv: {b} carries {w:.0f} W, the fullest supply of the study has {limit:.0f}')
+        m = re.search(r'([\d.]+) W', names[b]['feeds']) if b in names else None
+        if m and abs(f(m[1]) - w) > 1:
+            bad.append(f'circuits.csv: {b} says {m[1]} W, its motors draw {w:.0f}')
+    amps, leak, many = C.Counter(), C.Counter(), C.Counter()
+    for r in E('circuits'):
+        if r['phase'] in ('L1', 'L2', 'L3'):
+            amps[r['phase']] += f(r['input_A'])
+        if r['residual_device']:
+            leak[r['residual_device']] += f(r['leakage_mA'])
+            many[r['residual_device']] += 1
+        m = re.search(r'[A-D](\d+)', r['breaker'])
+        if m and f(r['input_A']) > int(m[1]):
+            bad.append(f"circuits.csv: {r['circuit']} draws {r['input_A']} A behind {r['breaker']}")
+    study = C.Counter()
+    for r in table('Electrical/circuits.csv'):
+        study[r['phase']] += f(r['input_A'])
+    fair = max(study[k] for k in ('L1', 'L2', 'L3')) - min(study[k] for k in ('L1', 'L2', 'L3'))
+    if set(amps) != {'L1', 'L2', 'L3'} or max(amps.values()) > max(study.values()) or max(amps.values()) - min(amps.values()) > max(fair, 5):  # fmt: skip
+        bad.append(f'circuits.csv: the phases carry {dict(amps)}, in the study {dict(study)}')
+    phase = C.defaultdict(set)
+    for r in E('circuits'):
+        phase[r['residual_device']].add(r['phase'])
+    bad += [f'circuits.csv: {k} sits on {sorted(v)}' for k, v in phase.items() if k and len(v) > 1]
+    for k in leak:
+        if k and (leak[k] > LEAK + 1e-6 or many[k] > EACH_RCD):
+            bad.append(f'circuits.csv: {k} has {many[k]} circuits with {leak[k]:g} mA')
+    for r in E('feeds'):
+        if f(r['load_A']) > f(r['protection_A']):
+            bad.append(f"feeds.csv: {r['feed']} draws {r['load_A']} A behind a fuse of {r['protection_A']} A")
+        if f(r['volts']) == 24 and f(r['drop_pct']) > DROP:
+            bad.append(f"feeds.csv: {r['feed']} loses {r['drop_pct']} %")
+    fuse = {r['feed']: r for r in E('terminals')}
+    for r in E('feeds'):
+        if (
+            r['protection'] == 'blade fuse'
+            and r['feed'] in fuse
+            and f(fuse[r['feed']]['fuse_A']) != f(r['protection_A'])
+        ):
+            bad.append(f"terminals.csv: the fuse of {r['feed']} is not the one of feeds.csv")
+    way = [k for k, n in C.Counter((r['block'], r['number']) for r in E('terminals')).items() if n > 1]
+    bad += [f'terminals.csv: two fuses in {b} {n}' for b, n in way]
+    return bad
+
+
+def frame(P, X, B):
+    """The cells stand free, every hatch has an opening, and the new panels fill the place of the old ones."""
+    bad = []
+    for r in X['Frame/cells.csv']:
+        if r['stands_in_the_way']:
+            bad.append(f"cells.csv: {r['stands_in_the_way']} stands where the cell {r['cell']} does")
+        if f(r['to_the_next_cell_mm']) < 10:
+            bad.append(f"cells.csv: {r['cell']} is {r['to_the_next_cell_mm']} mm beside the next cell")
+    if {r['cell'] for r in X['Frame/cells.csv']} != set(CELLS):
+        bad.append('cells.csv: a cell is missing')
+    G = [r for r in table('Frame/guard.csv') if r['side'] == 'back']
+    new = X.get('Frame/panels.csv', [])
+    if new:
+        a = min(f(r['stands_at']) for r in new)
+        b = max(f(r['stands_at']) + f(r['width']) for r in new)
+        no = {r['no'] for r in new}
+        old = [r for r in G if r['no'] in no]
+        c = min(f(r['stands_at']) for r in old)
+        d = max(f(r['stands_at']) + f(r['width']) for r in old)
+        if abs(a - c) > 6 or abs(b - d) > 6:
+            bad.append(f'panels.csv: the new panels reach from {a:g} to {b:g}, the old ones from {c:g} to {d:g}')
+    hall = [r for r in X['Frame/openings.csv'] if r['opens_to'].startswith('hall')]
+    if len(X.get('Frame/collar.csv', [])) != len(hall):
+        bad.append('collar.csv: an opening towards the hall has no collar')
+    for r in hall:
+        if f(r['width']) < f(r['x1']) - f(r['x0']) or f(r['height']) < f(r['z1']) - f(r['z0']) - 0.1:
+            bad.append(f"openings.csv: {r['hatch']} is larger than its opening")
+        if not any(r['hatch'] in q['openings'] for q in new):
+            bad.append(f"panels.csv: no panel has the opening for {r['hatch']}")
+    here = {r['place'] for r in X['Frame/places.csv'] if r['now'] == 'in place'}
+    lost = {p for p in P.work if p != 'N02-D'} - here
+    bad += [f'places.csv: {p} works, but its place is empty' for p in sorted(lost)]
+    return bad
+
+
+def days(P, X, B):
+    """Nothing starts before its goods, its forerunners and its people are there, and cables and cabinets have their hours."""
+    bad, T = [], {r['task']: r for r in X['Plan/before.csv']}
+    for r in T.values():
+        for a in filter(None, r['after'].split(', ')):
+            if a not in T:
+                bad.append(f"before.csv: {r['task']} waits for {a}, which nobody does")
+            elif T[a]['end'] >= r['start']:
+                bad.append(f"before.csv: {r['task']} starts on {r['start']}, {a} ends on {T[a]['end']}")
+        if r['goods_here'] and r['goods_here'] >= r['start']:
+            bad.append(f"before.csv: {r['task']} starts on {r['start']}, its goods come on {r['goods_here']}")
+        if r['end'] < r['start'] or f(r['hours']) <= 0:
+            bad.append(f"before.csv: {r['task']} has no time")
+    for c in CELLS:
+        for k in ('parts', 'build', 'wiring', 'proof'):
+            if f'{c} {k}' not in T:
+                bad.append(f'before.csv: no task "{c} {k}"')
+    start = next((r['date'] for r in X['order_dates.csv'] if r['what'] == 'The clock of the line starts'), '')
+    late = [r['task'] for r in T.values() if r['end'] >= start]
+    bad += [f'before.csv: {t} is not done when the clock starts on {start}' for t in late]
+    long_ = sum(not r['motor'].startswith('A6') and f(r['cable_m']) >= 10 for r in X['Electrical/drives.csv'])
+    H_ = X['Plan/cable_hours.csv']
+    if not H_ or int(f(H_[0]['pieces'])) != long_ or f(H_[0]['hours']) <= 0:
+        bad.append(f'cable_hours.csv: {long_} motor cables of 10 m need their hours, finding F166')
+    C_ = {r['cabinet']: r for r in X['Plan/cabinets.csv']}
+    for c in {r['cabinet'] for r in X['Electrical/connections.csv']}:
+        n = sum(w['cabinet'] == c for w in X['Electrical/connections.csv'])
+        r = C_.get(c)
+        if not r or f(r['hours']) <= 0 or not r['who'] or f'Cabinet {c}' not in T:
+            bad.append(f'cabinets.csv: the cabinet {c} has no hours or nobody who does it, finding F167')
+        elif int(f(r['wires_inside'])) + int(f(r['cores_from_outside'])) != n:
+            bad.append(f'cabinets.csv: {c} has {n} wires in connections.csv')
+    if 'Plan/crews.csv' in X:
+        best = min(f(r['p95_days']) for r in X['Plan/crews.csv'])
+        if best > 30:
+            bad.append(f'crews.csv: no crew is done in 30 days, the best needs {best}')
+    plugs = next((f(r['quantity']) for r in X['order.csv'] if r['item'].startswith('plug housing') and r['who'].startswith(f'{long_} motor cables')), 0)  # fmt: skip
+    if plugs < 2 * long_:
+        bad.append(f'order.csv: {plugs:g} plugs for {long_} motor cables with two plugs each, finding F166')
+    done = {r['place'] for r in X['Plan/line.csv']}
+    lost = [m for m in P.work if m not in done and not any(r['place'].startswith(m) for r in X['Plan/line.csv'])]
+    bad += [f'line.csv: nobody builds {m}' for m in lost]
+    return bad
+
+
+def making(P, X, B):
+    """The workshop makes every part of the machines that work, each from a piece of the cut list."""
+    bad = []
+    cut = {r['no']: r for r in X['Making/cut_list.csv']}
+    study = {r['no']: r for r in table('Parts/cut_list.csv')}
+    parts = X['Making/parts.csv']
+    want = C.Counter()
+    for r in study.values():
+        for n in r['for'].split('; '):
+            place, k, _ = trace(n)
+            if place not in P.wait and place != 'Winding':
+                want[r['no']] += k * P.stations() // 32 if place == 'N02' else k
+    for no in sorted(set(want) | set(cut)):
+        if int(f(cut[no]['pieces'])) if no in cut else 0 != want[no]:
+            if no not in cut or int(f(cut[no]['pieces'])) != want[no]:
+                bad.append(f"cut_list.csv: {no} has {cut[no]['pieces'] if no in cut else 0} pieces, the machines need {want[no]}")  # fmt: skip
+    pieces = C.Counter()
+    for r in parts:
+        for no in r['cut'].split():
+            no, _, n = no.partition('*')
+            pieces[no] += int(f(r['pieces'])) * int(n or 1)
+            if no not in cut:
+                bad.append(f"parts.csv: {r['part']} is sawn from {no}, which is not in the cut list")
+    for no, r in cut.items():
+        if pieces[no] != int(f(r['pieces'])):
+            bad.append(f"parts.csv: {r['pieces']} pieces of {no} are sawn, but {pieces[no]} are used")
+    here = {r['place']: r for r in X['Making/machines.csv']}
+    M = {r['module'] for r in table('data/machines.csv')}
+    for m in P.work:
+        if m in M and m not in here:
+            bad.append(f'machines.csv: {m} has no drawings here')
+    for r in here.values():
+        for k in ('drawings', 'light_parts', 'circuit', 'parts', 'screws', 'sequence'):
+            bad += paths(X, f"machines.csv {r['place']}", r[k], k)
+            if not r[k] and k != 'light_parts' and r['place'] != 'frame':
+                bad.append(f"machines.csv: {r['place']} has no {k}")
+    for r in {r['drawing']: r for r in parts}.values():
+        bad += paths(X, f"parts.csv {r['part']}", r['drawing'], 'drawing')
+    for r in X['Plan/before.csv']:
+        bad += paths(X, f"before.csv {r['task']}", r['file'], 'file')
+    for n, R in X.items():
+        if any('.nc' in str(v).split('/')[-1].split(' ')[0][-4:] for r in R for v in r.values() if v):
+            bad.append(f'{n}: names a milling program, and they are held back (F04)')
+    axes = {r['axis'] for r in X['Making/own_units.csv']}
+    for r in table('Linear/data/bill.csv'):
+        w = owner(r['axis'].split('/')[0])
+        if w not in P.wait and r['axis'] not in axes and r['axis'] not in first_order.led():
+            bad.append(f"own_units.csv: {r['axis']} is missing")
+    return bad
+
+
+RULES = (money, buyable, numbers, complete, nobody_who_waits, wired, counted, loads, frame, days, making)
+
+
+def errors(P, X, B):
+    return [b for r in RULES for b in r(P, X, B)]
+
+
+# ---------------------------------------------------------------- an option more
+
+
+def same(r, *skip):
+    return tuple((k, v) for k, v in sorted(r.items()) if k not in skip)
+
+
+def grown(P, X, X2, B, B2):
+    """X2 has the options of B2.P more than X. It must grow by what they need, and nothing that is there may change its number."""
+    bad, new = [], sorted(set(B2.P.extra) - set(P.extra))
+    for k, key in (('drives', 'drive'), ('rails', 'rail'), ('terminals', 'feed')):
+        a = {r[key]: r for r in X[f'Electrical/{k}.csv']}
+        b = {r[key]: r for r in X2[f'Electrical/{k}.csv']}
+        lost = [n for n in a if n not in b or k == 'drives' and a[n]['breaker'] != b[n]['breaker'] or k == 'terminals' and (a[n]['block'], a[n]['number']) != (b[n]['block'], b[n]['number'])]  # fmt: skip
+        bad += [f'{k}.csv: {n} changes when {new} come' for n in lost]
+        if k != 'terminals':
+            want = {r[key] for r in table(f'Electrical/{k}.csv') if (r.get('machine') or owner(r['rail'])) in new}
+            if set(b) - set(a) != want:
+                bad.append(f'{k}.csv: {sorted((set(b) - set(a)) ^ want)[:4]} is too much or too little for {new}')
+    w = lambda Y: {(r['cabinet'], r['wire']): (r['from_device'], r['from_terminal'], r['to_device'], r['to_terminal']) for r in Y['Electrical/connections.csv'] if not r['changed']}  # fmt: skip
+    a, b = w(X), w(X2)
+    moved = [k for k in a if k in b and a[k] != b[k]]
+    bad += [f'connections.csv: wire {k} goes elsewhere when {new} come' for k in moved]
+    # the order: every line grows by what the lists of these machines say, or by a line that depends on the number of them
+    opt = {re.search(r'\((\S+)\)$', r['what'])[1]: f(r['change_USD']) for r in table('../planning/price_plan.csv') if r['state'] == 'option'}  # fmt: skip
+    D = first_order.savings('D4')
+    own = f(D['d4.first_factory_USD']['value']) / f(D['boards.all']['value'])
+    line = next(r for r in first_order.cost_lines() if r['name'] == 'CL57E-4A')
+    q = lambda Y: sum(f(r['quantity']) for r in Y['order.csv'] if r['item'] == 'CL57E-4A')
+    more = (q(X2) - q(X)) * (f(line['each_USD']) - own) * first_order.READY  # the plan counts own drives in the end
+    got = B2.planned() - B.planned()
+    if abs(got - sum(opt[n] for n in new) - more) > 1.5 * len(new):
+        bad.append(f'the options {new} cost US${got:.0f}, the plan says {sum(opt[n] for n in new):.0f} and {more:.0f} for bought drives')  # fmt: skip
+    have, now = bought(X), bought(X2)
+    L = first_order.cost_lines()
+    for n in new:
+        for i, l in enumerate(L):
+            if l['group'] == 'order' and B2.U[i].get(n, 0) >= 1 and now[l['name']] <= have[l['name']] and not any(c['item'] == l['name'] and c['pieces'] < 0 and c['step'] not in ('waits', 'options', *first_order.CORRECT) for c in B2.changes):  # fmt: skip
+                bad.append(f"order.csv: {n} needs {l['name']}, but the line does not grow")
+        for k in (
+            'Making/parts.csv',
+            'Electrical/cables.csv',
+            'Frame/places.csv',
+            'Plan/line.csv',
+            'Making/machines.csv',
+        ):
+            c = {'Electrical/cables.csv': 'machine'}.get(k, 'place')
+            if k != 'Electrical/cables.csv' and not any(r[c] == n for r in X2[k]) or k == 'Electrical/cables.csv' and any(r['machine'] == n for r in X2['Electrical/drives.csv']) and not any(r[c] == n for r in X2[k]):  # fmt: skip
+                bad.append(f'{k}: nothing for the option {n}')
+    old = {r['part'] for r in X['Making/parts.csv']}
+    extra = {r['place'] for r in X2['Making/parts.csv'] if r['part'] not in old}
+    if extra - set(new):
+        bad.append(f'parts.csv: parts for {sorted(extra - set(new))} although only {new} come')
+    return bad
+
+
+# ---------------------------------------------------------------- planted faults
+
+
+def plant(P, X, B, build):
+    """(how many faults, which ones nobody noticed)"""
+    if errors(P, X, B):
+        return 1, ['the lists are not clean, so planted faults prove nothing: ' + errors(P, X, B)[0]]
+    E = 'Electrical/'
+
+    def row(Y, name, **k):
+        return next(r for r in Y[name] if all(re.search(v, r[c]) for c, v in k.items()))
+
+    def drop(Y, name, **k):
+        Y[name].remove(row(Y, name, **k))
+
+    def put(Y, name, change, **k):
+        row(Y, name, **k).update(change)
+
+    waiting = next(p for p in P.options if p in P.wait) if any(p in P.wait for p in P.options) else sorted(P.wait)[0]
+    d0 = X[E + 'drives.csv'][0]
+    taken = {
+        r['item']
+        for r in X['changes.csv']
+        if f(r['pieces']) < 0 and not re.search('places wait|options that', r['step'])
+    }
+    chosen = {r['part_number'] for r in table('Parts/choice.csv') if r['machine'] in P.work}
+    sensor = next(r['item'] for r in X['order.csv'] if r['item'] in chosen - taken and f(r['quantity']) > 2)
+    hall = next(r for r in X['Frame/openings.csv'] if r['opens_to'].startswith('hall'))
+    F = [
+        ('a line of the order is lost', lambda Y: drop(Y, 'order.csv', item=f'^{re.escape(sensor)}$')),
+        ('one sensor too few', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item=f'^{re.escape(sensor)}$')),
+        ('half a piece', lambda Y: put(Y, 'order.csv', dict(quantity='3.5'), how='^catalogue')),
+        ('a part number is gone', lambda Y: put(Y, 'order.csv', dict(part_number=''), how='^catalogue')),
+        ('a page is gone', lambda Y: put(Y, 'order.csv', dict(source=''), how='^catalogue')),
+        ('a page that nobody has opened', lambda Y: put(Y, 'order.csv', dict(source='https://example.com/part'), how='^catalogue')),  # fmt: skip
+        ('nobody uses a line', lambda Y: put(Y, 'order.csv', dict(who=''), how='^catalogue', in_the_plan='yes')),
+        ('a drawing that is not there', lambda Y: put(Y, 'order.csv', dict(file='Stages/nowhere.pdf'), how='^list')),
+        ('a line is ordered too late', lambda Y: put(Y, 'order.csv', dict(order_on='2027-12-01'), how='^catalogue')),
+        ('a wrong price', lambda Y: put(Y, 'order.csv', dict(line_USD='9999'), how='^catalogue', line_USD=r'^\d{2,}')),
+        ('a line costs more than the sum knows', lambda Y: put(Y, 'order.csv', dict(with_freight_and_reserve_USD='9999'), how='^catalogue')),  # fmt: skip
+        ('a step differs from the plan', lambda Y: put(Y, 'price.csv', dict(here_USD='5000', difference_USD='1292'), step='^Motor cell')),  # fmt: skip
+        ('a correction without its lines', lambda Y: [Y['changes.csv'].remove(r) for r in list(Y['changes.csv']) if r['step'].startswith('correction: small')]),  # fmt: skip
+        ('a machine that waits is in the order', lambda Y: put(Y, 'order.csv', dict(who=f'{waiting} 1'), how='^catalogue')),  # fmt: skip
+        ('a machine that waits gets a cable', lambda Y: put(Y, E + 'cables.csv', dict(machine=waiting))),
+        ('a machine that waits is built', lambda Y: put(Y, 'Plan/line.csv', dict(place=waiting))),
+        ('a part for a machine that waits', lambda Y: put(Y, 'Making/parts.csv', dict(place=waiting), place='^N')),
+        ('a motor is lost', lambda Y: Y[E + 'drives.csv'].pop()),
+        ('a motor without a cable', lambda Y: drop(Y, E + 'cables.csv', goes_to='^motor ')),
+        ('a rail without a feed', lambda Y: [Y[E + 'feeds.csv'].remove(r) for r in list(Y[E + 'feeds.csv']) if r['goes_to'] == 'rail N07']),  # fmt: skip
+        ('a rail is lost', lambda Y: drop(Y, E + 'rails.csv', rail='^N11$')),
+        ('a wire ends at an empty place', lambda Y: put(Y, E + 'connections.csv', dict(to_device=row(Y, E + 'layout.csv', cabinet='^D1$', state='^(?!in place)')['device']), cabinet='^D1$')),  # fmt: skip
+        ('a wire is lost', lambda Y: drop(Y, E + 'connections.csv', cabinet='^D2', from_device='^D2-0')),
+        ('a fuse block without a supply', lambda Y: [Y[E + 'connections.csv'].remove(w) for w in list(Y[E + 'connections.csv']) if 'F3' in (w['from_device'], w['to_device'])]),  # fmt: skip
+        ('a part number that no page knows', lambda Y: put(Y, 'order.csv', dict(part_number='XX-99'), group='^cell', how='^catalogue', item='^bearing')),  # fmt: skip
+        ('two wires with one number', lambda Y: Y[E + 'connections.csv'].append(dict(Y[E + 'connections.csv'][5]))),
+        ('all motors on one supply', lambda Y: [r.update(breaker=d0['breaker']) for r in Y[E + 'drives.csv']]),
+        ('a fuse that is too small', lambda Y: put(Y, E + 'feeds.csv', dict(load_A='9'), protection='blade')),
+        ('a fuse of another size in the terminal', lambda Y: put(Y, E + 'terminals.csv', dict(fuse_A='25'))),
+        ('a cable that is too thin', lambda Y: put(Y, E + 'feeds.csv', dict(drop_pct='11'), volts='^24')),
+        ('all circuits on one phase', lambda Y: [r.update(phase='L1') for r in Y[E + 'circuits.csv']]),
+        ('one residual device for everything', lambda Y: [r.update(residual_device='R1') for r in Y[E + 'circuits.csv'] if r['phase'] == 'L1']),  # fmt: skip
+        ('a breaker that is too small', lambda Y: put(Y, E + 'circuits.csv', dict(input_A='14'), breaker='^C10')),
+        ('a machine stands where a cell does', lambda Y: put(Y, 'Frame/cells.csv', dict(stands_in_the_way='N19'))),
+        ('a hatch is larger than its opening', lambda Y: put(Y, 'Frame/openings.csv', dict(width='100'), hatch='^' + re.escape(hall['hatch']))),  # fmt: skip
+        ('the new panels leave a gap', lambda Y: put(Y, 'Frame/panels.csv', dict(width='500'), no=X['Frame/panels.csv'][-1]['no'])),  # fmt: skip
+        ('an opening without a collar', lambda Y: Y['Frame/collar.csv'].pop()),
+        ('a cell is built before its motors are made', lambda Y: put(Y, 'Plan/before.csv', dict(start='2027-02-01'), task='^Mill build')),  # fmt: skip
+        ('no hours for a cabinet', lambda Y: drop(Y, 'Plan/cabinets.csv', cabinet='^D2')),
+        ('no hours for the motor cables', lambda Y: put(Y, 'Plan/cable_hours.csv', dict(pieces='0', hours='0'))),
+        ('no plugs for the motor cables', lambda Y: drop(Y, 'order.csv', item='^plug housing.*motor end')),
+        ('nobody builds a machine', lambda Y: [Y['Plan/line.csv'].remove(r) for r in list(Y['Plan/line.csv']) if r['place'] == 'N11']),  # fmt: skip
+        ('too few pieces are sawn', lambda Y: put(Y, 'Making/cut_list.csv', dict(pieces='1'), pieces=r'^\d\d+')),
+        ('a piece for nobody', lambda Y: Y['Making/cut_list.csv'].append(dict(Y['Making/cut_list.csv'][0], no='C9999'))),  # fmt: skip
+        ('drawings of a machine are lost', lambda Y: drop(Y, 'Making/machines.csv', place='^N07$')),
+        ('a sequence that is not there', lambda Y: put(Y, 'Making/machines.csv', dict(sequence='Machines/N07/nowhere.csv'), place='^N07$')),  # fmt: skip
+        ('a milling program by its file', lambda Y: put(Y, 'Making/parts.csv', dict(programs='001_zn.nc'), programs='.')),  # fmt: skip
+        ('an axis of our own is lost', lambda Y: Y['Making/own_units.csv'].pop()),
+    ]
+    blind = []
+    for name, fault in F:
+        Y = copy.deepcopy(X)
+        fault(Y)
+        if not errors(P, Y, B):
+            blind.append(name)
+    # an option more, and three faults in that
+    free = [p for p in P.options if p in P.wait]
+    n = len(F)
+    if free:
+        from firstline import back, text
+
+        P2 = Places((*P.extra, *free[-2:]))
+        Z, B2, _, _ = build(P2, days=False)
+        X2 = {k: back(text(v)) for k, v in Z.items()}
+        bad = grown(P, X, X2, B, B2) + errors(P2, X2, B2)
+        if bad:
+            blind.append(f'the lists with {P2.extra} are not clean: {bad[0]}')
+        name = free[-1]
+        stranger = next(m for m in sorted(P2.wait) if m not in P.options)
+        for t, fault in (
+            ('the option gets no motor', lambda Y: [Y[E + 'drives.csv'].remove(r) for r in list(Y[E + 'drives.csv']) if r['machine'] == name]),  # fmt: skip
+            ('an old drive changes its number', lambda Y: put(Y, E + 'drives.csv', dict(drive='D9-99.1'))),
+            ('a fuse moves to another way', lambda Y: put(Y, E + 'terminals.csv', dict(number='99'))),
+            ('parts for a machine that nobody asked for', lambda Y: Y['Making/parts.csv'].append(dict(Y['Making/parts.csv'][-1], part=stranger + '_001', place=stranger))),  # fmt: skip
+        ):
+            Y = copy.deepcopy(X2)
+            fault(Y)
+            n += 1
+            if not grown(P, X, Y, B, B2):
+                blind.append(t)
+    return n, blind

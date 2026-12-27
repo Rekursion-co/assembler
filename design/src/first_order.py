@@ -7,13 +7,15 @@ Then follow the corrections: what the price plan leaves in the sum although only
 READY, RES and CELL are the shares for freight, spares and reserve. They stand in verify/src/models/first_line.rs."""
 
 import collections as C
+import functools
 import math
 import re
 
 import buying
+import first_frame
 import first_wire
 import slidein
-from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rd, rust, say, split, table, there
+from first_places import H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
 
 RESERVE = rust('RESERVE')
 EXTRA = (rust('FREIGHT') + rust('SPARES')) / 100
@@ -255,6 +257,8 @@ CORRECT = C.OrderedDict(
     finer='small parts, belts, holders and bands that only a waiting place needs',
     whole='whole bars, whole pieces',
     cabinets='control parts counted again for the circuits of the first line',
+    rounding='every line in cents: the price list has whole dollars',
+    added='what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m',
 )
 
 
@@ -543,11 +547,11 @@ def linear(B):
             got += n * part[item] * f(q['usd'])
             B.add('lathe', n * part[item], f(q['usd']), CELL, who=who(units), group='own units', item=item, how='shop', specification=q['source'], part_number=item.split(' ', 1)[1] if 'bearing' in item else 'DIN 471 8 mm', price_is=q['how'], note=f'{part[item]} in each of {n} units')  # fmt: skip
     mat = sum(f(r['material_usd']) for r in R) - got
-    B.add('lathe', 1, mat, CELL, who=who(R), group='own units', item=f'steel, aluminium, plastic and screws for {n} linear units and {len(R) - n} ground screws', unit='lot', how='list', file='Linear/data/parts.csv Linear/inputs/material.csv', specification='bright bar, key steel, plate and cast plastic. Sizes of a unit in the parts list, lengths in design/FirstLine/Making/own_units.csv', price_is='similar')  # fmt: skip
+    B.add('lathe', 1, mat, CELL, who=who(R), group='own units', item=f'steel, aluminium, plastic and screws for {n} linear units and {len(R) - n} ground screws', unit='lot', how='list', file='./Making/own_units.csv Linear/data/parts.csv Linear/inputs/material.csv', specification='bright bar, key steel, plate and cast plastic. Sizes of a unit in the parts list, lengths in ./Making/own_units.csv', price_is='similar')  # fmt: skip
 
 
 def savings(k):
-    return {r['name']: r for r in table(f'electronics/{k}/savings.csv' if False else f'../electronics/{k}/savings.csv')}
+    return {r['name']: r for r in table(f'../electronics/{k}/savings.csv')}
 
 
 val = lambda t, k: f(t[k]['value'])
@@ -730,6 +734,12 @@ def racks(P):
     return {i: out[i] for i in name.values()}, cuts
 
 
+def each_terminal(s):
+    """Price of one rail terminal, from the savings of R1: '59 x 6.2237' for 15 of them."""
+    n, usd = re.match(r'(\d+) x ([\d.]+)', s['what']).groups()
+    return float(usd) / 15
+
+
 def rule_lines(P, T):
     """{price line: quantity} by the rules of supply.py. The lines of the study come out of the same rules, that is checked."""
     L = [i for i, l in enumerate(cost_lines()) if l['group'] == 'control']
@@ -793,7 +803,12 @@ def correct(B, U, V, T):
         elif i in lens:
             q = gone(V, i, P.waits)
             q = min(q, r['quantity'])
-            B.put('finer', key, -q, -q * each, factor(l), 'only for ' + ', '.join(sorted(w for w in V[i] if P.waits(w))))
+            B.put(
+                'finer', key, -q, -q * each, factor(l), 'only for ' + ', '.join(sorted(w for w in V[i] if P.waits(w)))
+            )
+    i = find('central', KITS[1])
+    n = f(next(o['quantity'] for o in rows_of()[i] if o['item'].endswith('rail terminals'))) - cabinet_terminals(T)
+    B.put('cabinets', ('line', i), 0, -n * each_terminal(S), READY, f'{say(n)} rail terminals fewer in the cabinets')
     # 5 whole pieces
     for key, r in B.rows.items():
         if r['counted'] != 'yes' or r['unit'] not in ('pieces', 'sets', 'piece') or r['item'].startswith(EARLY):
@@ -806,6 +821,57 @@ def correct(B, U, V, T):
         B.put('whole', key, d, d * r['each_USD'], factor_of(key, r), 'whole pieces')
 
 
+def cents(B):
+    """data/cost_lines.csv rounds every line to dollars. Here a line is its quantity times its price."""
+    whole = {
+        (c['group'], c['item']) for c in B.changes if not c['pieces'] and c['step'] != 'share'
+    }  # their price changed, not the quantity
+    for key, r in B.rows.items():
+        if key[0] == 'line' and r['counted'] == 'yes' and r['each_USD'] and (r['group'], r['item']) not in whole:
+            B.put('rounding', key, 0, r['quantity'] * r['each_USD'] - r['line_USD'], factor_of(key, r), 'cents')
+
+
+PLUGS, WAYS, SPARE = 2, 8, 1.1  # a motor and an encoder plug on each cable of 10 m, and some to spoil
+
+
+def added(B, T):
+    """Things that no list has. Findings F166 and F174."""
+    aud = next(f(r['price']) for r in table('inputs/prices.csv') if (r['group'], r['match']) == ('FX', 'AUD'))
+    M = C.defaultdict(list)
+    for r in table('inputs/first_more.csv'):
+        M[r['use']].append(dict(r, usd=f(r['price']) * (aud if r['currency'] == 'AUD' else 1)))
+
+    def line(r, n, who, why, group='control'):
+        B.add('added', n, r['usd'], READY, who=who, why=why, group=group, item=r['item'], how='catalogue', maker=r['maker'], part_number=r['part_number'], source=r['link'], seen='page', note=r['basis'], price_is=r['price_is'], trial='')  # fmt: skip
+
+    long_ = [r for r in T['drives'] if not r['motor'].startswith('A6') and f(r['cable_m']) >= 10]
+    brake = sum(r['brake'] == 'yes' for r in long_)
+    n = len(long_)
+    for key, r in B.rows.items():
+        if key[0] == 'line' and r['item'] in (
+            'CS-10M',
+            'CS-10MB',
+        ):  # their price is the bare cable, and that comes on reels
+            B.put('added', key, 0, -r['line_USD'], READY, 'made here from the reels below')
+            r['each_USD'] = 0.0
+    e = M['encoder reel'][0]
+    line(e, math.ceil(n / (f(e['holds']) // 10)), f'{n} motor cables of 10 m', 'whole reels')
+    big, small = sorted(M['motor reel'], key=lambda r: -f(r['holds']))
+    runs = n + brake
+    a, b = divmod(runs, int(f(big['holds']) // 10))
+    ways = [(a + 1, 0), (a, math.ceil(b / (f(small['holds']) // 10)))]
+    x, y = min(ways, key=lambda w: w[0] * big['usd'] + w[1] * small['usd'])
+    for r, k in ((big, x), (small, y)):
+        if k:
+            line(r, k, f'{n} motor cables of 10 m, {brake} of them with a second run for the brake', 'whole reels')
+    h, c = M['plug housing'][0], M['crimp'][0]
+    line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{n} motor cables of 10 m, {PLUGS} each', 'plugs that no list had')
+    line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{n} motor cables of 10 m, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
+    for r in first_frame.to_buy(B.P):
+        B.add('added', r['quantity'], r['each'], RES, who='guard behind the mill cell', why='openings for its hatches', group='material', item=r['item'], what=r['what'], unit=r['unit'], how='list', maker='any screw shop' if r['item'].startswith('ISO') else 'metal merchant', file='./Frame/collar.csv ./Frame/panels.csv', specification=r['what'], price_is='similar')  # fmt: skip
+
+
+KITS = ('Rails, ducts, terminals, labels', 'Rails, ducts and terminals of the three cabinets')
 SHARES = ('Extraction', 'Bench and Winding stations, bought parts')  # one job whose price holds a share for each place
 
 
@@ -819,6 +885,7 @@ def order(P, T):
     """The whole book for the places that work."""
     U, V = uses()
     B = Book(P)
+    B.T = T
     study(B)
     leave_out(B, U)
     motors(B)
@@ -833,12 +900,18 @@ def order(P, T):
     sensors(B)
     swaps(B)
     correct(B, U, V, T)
+    cents(B)
+    added(B, T)
     B.U, B.V = U, V
     return B
 
 
 # ---------------------------------------------------------------- the list that somebody orders from
 
+ONLY_IF = {  # design/Lathe/README.md: they stay in the plan until the trials have passed
+    'Used lathe': 'only if the lathe cell fails trial P21 or P22, it takes the place of this machine',
+    'Turning holders and inserts': 'only with the used lathe',
+}
 HEAD = ('no', 'group', 'item', 'what', 'quantity', 'unit', 'who', 'how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'open', 'each_USD', 'line_USD', 'with_freight_and_reserve_USD', 'price_is', 'in_the_plan', 'trial', 'first_pieces', 'supplier', 'order_on', 'latest_order')  # fmt: skip
 KEEP = ('how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'price_is')
 
@@ -853,10 +926,6 @@ def number_of(r):
     c = r['group'][5:] if r['group'].startswith('cell ') else ''
     T = [t for t in table('inputs/first_numbers.csv') if t['item'] == r['item']]
     return next((t for t in T if t['cell'] == c), None) or next((t for t in T if not t['cell']), None)
-
-
-def flat(s):
-    return re.sub(r'\s+', ' ', s).lower()
 
 
 def complete(r):
@@ -914,7 +983,7 @@ def words(B, key, r):
     if t and l['group'] == 'material' and l['name'].startswith('ISO'):
         rest = f(l['quantity']) - sum(B.U[i].values())
         t += f', frame and stages {say(rest)}' if rest > 0.5 else ''
-    if r.get('rule'):
+    if r.get('rule') and not r['rule'].startswith('cut here'):
         t = '; '.join(x for x in (t, r['rule']) if x)
     if t:
         return t
@@ -930,7 +999,7 @@ def rows(B):
         if r['quantity'] < 1e-6 and not (r['counted'] != 'yes'):
             continue
         q = r['quantity']
-        base = dict(group=r['group'], what=r['what'], unit=r['unit'], who=words(B, key, r) if r['counted'] == 'yes' else '', each_USD=round(r['each_USD'], 4), line_USD=round(r['line_USD'], 2), with_freight_and_reserve_USD=round(r['all_USD'], 2) if r['counted'] == 'yes' else '', in_the_plan=r['counted'], open='', item=r['item'], quantity=q)  # fmt: skip
+        base = dict(group=r['group'], what=r['what'], unit=r['unit'], who=words(B, key, r) if r['counted'] == 'yes' else '', each_USD=round(r['each_USD'], 4), line_USD=round(r['line_USD'], 2), with_freight_and_reserve_USD=round(r['all_USD'], 2) if r['counted'] == 'yes' else '', in_the_plan=r['counted'], open=ONLY_IF.get(r['item'], ''), item=r['item'], quantity=q)  # fmt: skip
         if key[0] == 'new':
             r = complete(dict(r))
             out.append(base | {k: r[k] for k in KEEP} | dict(open=r['open'], unit=r['unit']))
@@ -944,18 +1013,41 @@ def rows(B):
         for o in rows_of().get(key[1], [dict.fromkeys((*KEEP, 'item', 'what', 'unit', 'line_USD'), '') | dict(item=l['name'], how='by need', maker='every shop', specification=l['what'])]):  # fmt: skip
             kit = o['item'] != l['name']
             x = base | {k: o[k] for k in KEEP}
+            if r.get('rule', '').startswith('cut here'):
+                x['what'] = r['rule']
+            if l['name'] == SHARES[1]:  # the price holds a share for each of two stations
+                x.update(quantity=1, unit='lot', each_USD=x['line_USD'], item='Bench station, bought parts' if B.P.waits('Winding') else x['item'])  # fmt: skip
+            if l['name'] in ('CS-10M', 'CS-10MB'):
+                x.update(file='./Electrical/cables.csv', source='', seen='', note='nothing to buy in this line: cable and plugs stand in lines of their own')  # fmt: skip
             if kit:
-                x.update(item=o['item'], what=o['what'], unit=o['unit'], quantity=kit_pieces(B, l, o), line_USD='', each_USD='', with_freight_and_reserve_USD='')  # fmt: skip
+                x.update(item=o['item'], what=o['what'], unit=o['unit'], quantity=kit_pieces(B, l, o, r), line_USD='', each_USD='', with_freight_and_reserve_USD='')  # fmt: skip
                 if not x['quantity']:
                     continue
             out.append(x)
     return out
 
 
-def kit_pieces(B, l, o):
+def cabinet_terminals(T):
+    return sum(r['kind'] == 'terminal' and r['state'] == 'in place' for r in T['layout'])
+
+
+@functools.lru_cache(maxsize=None)
+def answers():
+    """What the shop answered when its page was opened: inputs/links.csv, and first_links.csv for the parts of the cells."""
+    return {
+        r['link']: r['answer'] for p in ('inputs/links.csv', 'inputs/first_links.csv') if there(p) for r in table(p)
+    }
+
+
+def kit_pieces(B, l, o, r):
     """Pieces of one part of a kit. Gates and hose go down with the ducts, and the parts of the winding station go with it."""
     q, P = f(o['quantity']), B.P
     part = o['item'].split(': ', 1)[1]
+    if f(l['quantity']) > 1:  # so many of this kit stay
+        q *= r['quantity'] / f(l['quantity'])
+        q = math.ceil(q - 1e-6) if o['unit'].startswith('piece') else q
+    if part == 'rail terminals':
+        q = 0 if l['name'] == KITS[0] else cabinet_terminals(B.T)  # the board R1 has the terminals of a machine rail
     if l['name'] == 'Extraction':
         n = sum(1 for r in table('Electrical/process_watch.csv') if r['by'] == 'duct' and P.waits(r['machine']))
         q -= n if part.startswith('gate') or 'gate' in part else 40 / 12 * n if 'hose' in part else 0

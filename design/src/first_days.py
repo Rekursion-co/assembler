@@ -1,7 +1,8 @@
 """The days of the first line. Called by firstline.py.
 
 First the weeks before the clock: the four cells are built one after the other, because the motor cell makes the motors of the others, and then motors, screws,
-cables and cabinets are made. Then the clock of schedule.py starts with the places that work, with the same rules as for the whole line."""
+cables and cabinets are made. Then the clock of schedule.py starts with the places that work, with the same rules as for the whole line.
+"""
 
 import collections as C
 import concurrent.futures as cf
@@ -15,10 +16,12 @@ import re
 import all_cells
 import buying
 import schedule
-from first_places import CELLS, H, f, owner, rd, say, table
+from first_places import H, f, owner, say, table
 
 CREWS = (4, 5, 6, 7)
-CAP = dict(MILL=3, CELL=1, GAUGE=1)  # docs/decisions.md: the first line keeps its used mills. The lathe cell takes the place of the used lathe
+CAP = dict(
+    MILL=3, CELL=1, GAUGE=1
+)  # docs/decisions.md: the first line keeps its used mills. The lathe cell takes the place of the used lathe
 BENCHES = 3  # planning/swaps.csv leaves one of the four out
 PEOPLE_AT_LATHE = 0.3  # share of its time in which the lathe cell needs a person, design/Lathe/data/saving.csv
 LIMIT = 30.0
@@ -240,7 +243,7 @@ def before(P, B, T, G, R, info):
         tasks.append(dict(key=key, what=what, who=who, people=people, hours=round(hrs, 1), after=after, goods=goods, days=days, proof=proof, file=book))  # fmt: skip
 
     shop = lambda r: r['group'] == 'workshop-buy'
-    put('W1', 'Set up the used mills, saw and welder, make one test part on each', 'machinist', 2, 40, [], shop, proof='the test part measures as drawn', book='../Parts/to_order.csv, group workshop-buy')  # fmt: skip
+    put('W1', 'Set up the used mills, saw and welder, make one test part on each', 'machinist', 2, 40, [], shop, proof='the test part measures as drawn', book='./order.csv')  # fmt: skip
     per = motor_days()
     order = ('Motors', 'Mill', 'Lathe', 'Gauge')
     proofs = dict(Motors='trials P12 to P15 of planning/trials.csv, laser safety signed (F107)', Mill='trials P16 to P18, hatch lock and stop circuit signed (F113)', Lathe='trials P21 and P22, hatch in the safety circuit (F144)', Gauge='trials P24 and P25, hatches in the safety circuit (F148)')  # fmt: skip
@@ -254,36 +257,36 @@ def before(P, B, T, G, R, info):
         if c == 'Gauge' and turned:
             out_ = f'. {len(turned)} turned parts come from the lathe cell'
         hrs = len(made) * mill / 60
-        put(c + ' parts', f'Make the parts of the cell {c}: {len(made)} pieces' + out_, 'machinist', 2, hrs * 2 / min(h['mills'], 3) + len(made) * 5 / 60, [last_part], lambda r, c=c: r['group'] == f'cell {c}' and r['how'] == 'list', book=f'../{c}/data/parts.csv')  # fmt: skip
+        put(c + ' parts', f'Make the parts of the cell {c}: {len(made)} pieces' + out_, 'machinist', 2, hrs * 2 / min(h['mills'], 3) + len(made) * 5 / 60, [last_part], lambda r, c=c: r['group'] == f'cell {c}' and r['how'] == 'list', book=f'{c}/data/parts.csv')  # fmt: skip
         last_part = c + ' parts'
         ax = len(table(f'{c}/data/axes.csv'))
         # motors that the motor cell makes for this cell
         need = [last_part] + ([] if c == 'Motors' else [c + ' motors'])
         if c != 'Motors':
             k = sum(f(r['pieces']) for r in table('Motors/inputs/replaces.csv') if r['kind'] == f'{c.lower()} cell')
-            put(c + ' motors', f'Motor cell makes {say(k)} motors for the cell {c}', 'assembler', 1, max(2, k * 0.25), ['Motors proof'], days=k * per * 7 / h['days_a_week'], book='../Motors/README.md')  # fmt: skip
+            put(c + ' motors', f'Motor cell makes {say(k)} motors for the cell {c}', 'assembler', 1, max(2, k * 0.25), ['Motors proof'], days=k * per * 7 / h['days_a_week'], book='Motors/README.md')  # fmt: skip
         else:
             need += []
         if prev['cell']:
             need.append(prev['cell'])
         if c == 'Gauge':
             need.append('Lathe proof')
-        put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'../{c}/data/parts.csv, screws.csv, held.csv')  # fmt: skip
-        put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, ax * h['wire_h'] + h['safety_h'], [c + ' build'], book='Electrical/cells.csv')  # fmt: skip
-        put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'], proof=proofs[c], book='../../planning/trials.csv')  # fmt: skip
+        put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'{c}/data/parts.csv {c}/data/screws.csv {c}/data/held.csv')  # fmt: skip
+        put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, ax * h['wire_h'] + h['safety_h'], [c + ' build'], book='./Electrical/cells.csv')  # fmt: skip
+        put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'], proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
         prev['cell'] = c + ' build'
     m = sum(B.motors.values())
-    put('Line motors', f'Motor cell makes {say(m)} motors, pumps, fans and small drives of the line', 'assembler', 1, m * 0.1, ['Motors proof', 'Gauge motors'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'], proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='price.csv')  # fmt: skip
+    put('Line motors', f'Motor cell makes {say(m)} motors, pumps, fans and small drives of the line', 'assembler', 1, m * 0.1, ['Motors proof', 'Gauge motors'], lambda r: r['group'] == 'own motors', days=m * per * 7 / h['days_a_week'], proof='trial P15 for each kind: at least 80 % of the torque of the bought motor', book='./Making/own_motors.csv')  # fmt: skip
     cell_h, by_hand, units = lathe_hours(B.own, P)
-    put('Units', f'Lathe cell makes {units} linear units and {len(B.own) - units} ground screws', 'assembler', 1, by_hand, ['Lathe proof'], lambda r: r['group'] == 'own units', days=cell_h / 24 * 7 / h['days_a_week'], proof='trial P21 on the first unit', book='Making/own_units.csv')  # fmt: skip
-    put('Nut wear', 'One cast nut runs day and night on a ground screw', 'assembler', 1, 4, ['Lathe proof'], days=h['wear_days'] * h['days_a_week'] / 7, proof='trial P23: less than 0.01 mm of play after 336 hours. The bought lead screws need P32 as well', book='../../planning/trials.csv')  # fmt: skip
+    put('Units', f'Lathe cell makes {units} linear units and {len(B.own) - units} ground screws', 'assembler', 1, by_hand, ['Lathe proof'], lambda r: r['group'] == 'own units', days=cell_h / 24 * 7 / h['days_a_week'], proof='trial P21 on the first unit', book='./Making/own_units.csv')  # fmt: skip
+    put('Nut wear', 'One cast nut runs day and night on a ground screw', 'assembler', 1, 4, ['Lathe proof'], days=h['wear_days'] * h['days_a_week'] / 7, proof='trial P23: less than 0.01 mm of play after 336 hours. The bought lead screws need P32 as well', book='../planning/trials.csv')  # fmt: skip
     boards = [r for r in R if r['group'] == 'own boards' and r['how'] == 'board']
     n = sum(r['quantity'] for r in boards)
-    put('Boards', f'Test {say(n)} own boards and sensors, build the bench N22', 'electrician', 1, n * h['board_min'] / 60 + h['bench_n22_h'], [], lambda r: r['group'] in ('own boards', 'bench N22'), proof='findings F123 to F135. D4 has run 100 hours beside a bought drive', book='../../electronics/README.md')  # fmt: skip
+    put('Boards', f'Test {say(n)} own boards and sensors, build the bench N22', 'electrician', 1, n * h['board_min'] / 60 + h['bench_n22_h'], [], lambda r: r['group'] in ('own boards', 'bench N22'), proof='findings F123 to F135. D4 has run 100 hours beside a bought drive', book='../electronics/README.md')  # fmt: skip
     for r in cable_work(T)[:2]:
-        put('Cables 10 m' if 'make' in r['work'] else 'Drive plugs', f"{r['work'][0].upper()}{r['work'][1:]}: {r['pieces']} pieces", 'assembler', 1, r['hours'], [], lambda q: q['item'].startswith('CS-') or 'plug' in q['item'], proof='every core rings through, 500 V against the shield', book='Electrical/cables.csv')  # fmt: skip
+        put('Cables 10 m' if 'make' in r['work'] else 'Drive plugs', f"{r['work'][0].upper()}{r['work'][1:]}: {r['pieces']} pieces", 'assembler', 1, r['hours'], [], lambda q: q['item'].startswith('CS-') or 'plug' in q['item'], proof='every core rings through, 500 V against the shield', book='./Electrical/cables.csv')  # fmt: skip
     for r in cabinet_work(T):
-        put(f"Cabinet {r['cabinet']}", f"Build cabinet {r['cabinet']}: {r['devices']} devices, {r['terminals']} terminals, {r['wires_inside']} wires inside", 'electrician', 1, r['hours'], ['Boards'], lambda q: q['group'] == 'control' and q['how'] != 'made here', proof='design/Papers/Electrician, signed by the electrician', book='Electrical/connections.csv, layout.csv')  # fmt: skip
+        put(f"Cabinet {r['cabinet']}", f"Build cabinet {r['cabinet']}: {r['devices']} devices, {r['terminals']} terminals, {r['wires_inside']} wires inside", 'electrician', 1, r['hours'], ['Boards'], lambda q: q['group'] == 'control' and q['how'] != 'made here', proof='design/Papers/Electrician, signed by the electrician', book='./Electrical/connections.csv ./Electrical/layout.csv')  # fmt: skip
     # list scheduling: longest way first is not needed, the order of the list is the order of the work
     W = Days(None)
     free = {k: [buying.dates() and dt.date.fromisoformat(D['second_order'])] * int(h[k + 's']) for k in ('machinist', 'assembler', 'electrician')}  # fmt: skip

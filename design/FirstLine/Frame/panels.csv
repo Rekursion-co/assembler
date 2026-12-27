@@ -1,0 +1,3 @@
+side,no,kind,width,height,stands_at,replaces,plywood,window,openings,note
+back,5,panel,732,2170,4056,panel back 5 of design/Frame/guard.csv,726 x 970 x 17,726 x 1206 x 3,,
+back,6,panel,1288,2170,4792,panel back 6 of design/Frame/guard.csv,1282 x 970 x 17,1282 x 1206 x 3,"Cabinet door and chip hatch: 387 x 792 from x 4797, z 12; Pallet hatch: 535 x 208 from x 5349, z 246","the lower tube stops at an opening that reaches below it, an upright of the same tube on each side carries it"

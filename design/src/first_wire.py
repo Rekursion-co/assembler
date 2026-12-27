@@ -7,14 +7,12 @@ another phase. The rules for that come from supply.py and cabinets.py."""
 
 import collections as C
 import itertools
-import math
 import re
 import types
 
 import cabinets
 import supply
-from electrical import area
-from first_places import CELLS, H, f, owner, rail_of, rd, say, split, table, there
+from first_places import CELLS, H, f, owner, rail_of, rd, say, table, there
 
 RELAYS = supply.BRAKES_PER_BOARD
 PIN = {1: 7, 2: 8, 3: 21, 4: 22}  # brake output of each motor at the drive, as in cabinets.py

@@ -1,6 +1,7 @@
 """Which places of the line work. The study has 56 machines, planning/first_line.csv says which of them the first line builds. Read by firstline.py and its parts.
 
-A place with 32 stations counts in two halves: N02 stands for the 24 stations that work and N02-D for the eight that wait."""
+A place with 32 stations counts in two halves: N02 stands for the 24 stations that work and N02-D for the eight that wait.
+"""
 
 import csv
 import functools

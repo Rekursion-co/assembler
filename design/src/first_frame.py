@@ -14,7 +14,7 @@ import guard
 import numpy as np
 import openings as openings_
 import rails
-from first_places import CELLS, H, f, rd, say, table
+from first_places import CELLS, H, f, say, table
 
 FLOOR, FLOOR_END = openings_.FLOOR, openings_.LAST_X  # the grating of the aisle
 REACH = 700.0  # mm that a person reaches sideways past the end of the floor with a tray in the hand (assumption)
@@ -274,7 +274,7 @@ def to_buy(P):
     n = sum(r['pieces'] for r in collar)
     return [
         dict(item='steel tube 25 x 25 x 2.5, 6.5 m', quantity=bars, unit='pieces', each=each, what=f'uprights and rails of the two openings, {tube:.1f} m'),  # fmt: skip
-        dict(item='steel sheet 2 mm, cut to strips', quantity=round(kg, 1), unit='kg', each=PLATE, what='collars between the mill cell and the guard, sizes in design/FirstLine/Frame/collar.csv'),  # fmt: skip
+        dict(item='steel sheet 2 mm, cut to strips', quantity=round(kg, 1), unit='kg', each=PLATE, what='collars between the mill cell and the guard, sizes in the list'),  # fmt: skip
         dict(item='ISO 7380-2 M6x20 with rivet nut M6', quantity=n, unit='pieces', each=0.16, what='collars on the tubes of the guard'),  # fmt: skip
     ]
 

@@ -1,0 +1,10 @@
+cell,hatch,opens_to,x0,x1,z0,z1,width,height,panels,left,right,past_the_floor_mm,needs
+Lathe,Hatch,"aisle, inside the guard",4782.5,4948.5,1450.5,1814.5,166,364,,0,0,504,"care: the floor of the aisle ends 504 mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"
+Lathe,Hatch 2,"aisle, inside the guard",5027.5,5193.5,1450.5,1814.5,166,364,,0,0,748,"a way to reach it: the floor of the aisle ends 748 mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"
+Lathe,Hatch 3,"aisle, inside the guard",5272.5,5438.5,1450.5,1814.5,166,364,,0,0,994,"a way to reach it: the floor of the aisle ends 994 mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"
+Gauge,Hatch,"aisle, inside the guard",4780.5,4946.5,1425.5,1799.5,166,374,,0,0,502,"care: the floor of the aisle ends 502 mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"
+Gauge,Hatch 2,"aisle, inside the guard",5025.5,5191.5,1425.5,1799.5,166,374,,0,0,746,"a way to reach it: the floor of the aisle ends 746 mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"
+Gauge,Hatch 3,"aisle, inside the guard",5270.5,5436.5,1425.5,1799.5,166,374,,0,0,992,"a way to reach it: the floor of the aisle ends 992 mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"
+Gauge,Hatch 4,"aisle, inside the guard",5515.5,5681.5,1425.5,1799.5,166,374,,0,0,1236,"a way to reach it: the floor of the aisle ends 1236 mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"
+Mill,Cabinet door and chip hatch,"hall, through the guard",4799,5164,12,804,387,792,back 5 back 6,2,20,0,an opening with a collar
+Mill,Pallet hatch,"hall, through the guard",5349.5,5864,246,454,535,208,back 6,0.5,20,0,an opening with a collar

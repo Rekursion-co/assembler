@@ -1,6 +1,7 @@
 """What people and cells of the first line make: which parts, from which piece of the cut list, with which drawing. Called by firstline.py.
 
-The lists of the study describe 56 machines. Nobody may make a part for a machine that waits, so every name in them is traced to its place."""
+The lists of the study describe 56 machines. Nobody may make a part for a machine that waits, so every name in them is traced to its place.
+"""
 
 import collections as C
 import functools
@@ -48,7 +49,11 @@ def trace(name):
         raise KeyError(f'{name}: nobody knows this part')
     if m[1] == 'Frame':
         return 'frame', 1, 'Frame/light_drawings.pdf' if name[6:] in light() else SHARED['Frame ']
-    return m[1], STATIONS if m[1] == 'N02' else 1, f'Machines/{m[1]}/drawings.pdf' if not m[2] else 'Parts/weldments.pdf'
+    return (
+        m[1],
+        STATIONS if m[1] == 'N02' else 1,
+        f'Machines/{m[1]}/drawings.pdf' if not m[2] else 'Parts/weldments.pdf',
+    )
 
 
 def share(P, place, n):
@@ -131,9 +136,9 @@ def parts(P, cut):
         place, k, d = trace(n)
         k = share(P, place, k)
         if k:
-            g = G.setdefault(key(n), dict(part=key(n), place=place, pieces=k, material=material, cut=[], drawing='../../' + d))  # fmt: skip
-            if no and no not in g['cut']:
-                g['cut'].append(no)
+            g = G.setdefault(key(n), dict(part=key(n), place=place, pieces=k, material=material, cut=C.Counter(), drawing=d))  # fmt: skip
+            if no:
+                g['cut'][no] += 1
 
     for r in cut:
         for n in r['for'].split('; '):
@@ -144,7 +149,9 @@ def parts(P, cut):
     out = []
     for k, g in G.items():
         q = routes().get(k, {})
-        g['cut'] = ' '.join(g['cut'])
+        g['cut'] = ' '.join(
+            no if n == 1 else f'{no}*{n}' for no, n in g['cut'].items()
+        )  # a welded part has several pieces
         flag = {c: ''.join(q.get(c, [])) for c in ('turned', 'welded', 'anodised')}
         out.append(dict(**g, programs=' '.join(q.get('programs', [])), **flag, holes_by_hand=len(q.get('holes_by_hand', [])) or '', measured=' '.join(q.get('measured', []))))  # fmt: skip
     return sorted(out, key=lambda r: (r['place'] != 'frame', r['place'], r['part']))
@@ -158,7 +165,7 @@ def machines(P, made):
         pr[r['place']] += len(r['programs'].split())
         n[r['place']] += r['pieces']
     out = []
-    name = lambda f_: '../../' + f_ if there(f_) else ''
+    name = lambda f_: f_ if there(f_) else ''
     for m in ['frame'] + [m for m in M if m in P.work]:
         if m == 'frame':
             S = table('Frame/sequence.csv')
@@ -171,7 +178,7 @@ def machines(P, made):
 
 
 def own_units(B):
-    return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='../../../Linear/README.md' if r['kind'] == 'unit' else '../../../Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
+    return [dict(axis=r['axis'], place=owner(r['axis'].split('/')[0]), kind={'unit': 'linear unit'}.get(r['kind'], 'ground screw'), size=r['size'], long_mm=r['long_mm'], screw=r['screw'], drawing='Linear/README.md' if r['kind'] == 'unit' else 'Stages/ball_screws.pdf') for r in B.own]  # fmt: skip
 
 
 def own_motors(B):
