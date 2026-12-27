@@ -54,3 +54,7 @@ ball knob 20,1.99,0.02,exact,"DIN 319, 20 mm, M5. https://www.zoro.com/jw-winco-
 spring contact,0.21,0.0002,exact,"probe P75-E2, gold, 3 A, US$20.46 for 100. https://www.ebay.com/itm/123820576082 seen 28 December 2026"
 bridge board,1,0.002,similar,"small board with two layers and gold, own drawing. Board houses ask about US$2 for five and US$5 for the gold, twenty pieces are ordered"
 contact board,1,0.002,similar,"the same order"
+dowel pin 4x10,0.1,0.001,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
+dowel pin 3x10,0.1,0.0006,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
+press-in stud M3x15,0.2,0.001,guess,"stud with a flush head for sheet from 1 mm, aluminium. Hole 3 mm, its middle at least 5.6 mm from an edge: ask the maker. No price seen, assumption"
+nut M3,0.03,0.0004,guess,"ISO 7089 washer and self locking nut. No price seen, assumption"

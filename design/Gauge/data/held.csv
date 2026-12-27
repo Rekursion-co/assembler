@@ -26,8 +26,6 @@ Carriage block 2,Bed rail,runs on it
 Carriage block 3,Bed rail 2,runs on it
 Carriage block 4,Bed rail 2,runs on it
 X nut,X screw,runs on it
-X scale,Bed,three M4 on set pads
-X scale arm,Carriage,"two M4 from behind, carries the reading head"
 Z block,Column rail,runs on it
 Z block 2,Column rail,runs on it
 Z block 3,Column rail 2,runs on it
@@ -50,8 +48,6 @@ Y block 2,Y rail,runs on it
 Y block 3,Y rail 2,runs on it
 Y block 4,Y rail 2,runs on it
 Y nut,Y ball screw,runs on it
-Y scale,Arm rib 2,"on an angle, one end free to grow"
-Y reading head,Y carriage,two M3 at the edge of the carriage
 Wrist bearing,Wrist,pressed in
 Wrist shaft,Wrist bearing,runs in it
 Wrist bearing 2,Wrist,pressed in
@@ -84,12 +80,10 @@ Tray out,Dock out,slides in from the aisle to a stop with two pins
 Probe body,Probe stand,three M3
 Probe,Probe body,thread M3
 Cutter block,Cutter rail,"runs on it, a spring lifts it with 2 N up to a stop"
-Cutter holder,Cutter block,two more M3 from above
 Cutter collet,Cutter motor,clamped on the shaft
 Cutter,Cutter collet,clamped
 Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out"
 Ring,Ring holder,pressed in
-Brush motor,Brush stand,four M3 from above
 Brush collet,Brush motor,clamped on the shaft
 Brush,Brush collet,screw from above
 Turner bearing,Turner block,pressed in
@@ -110,13 +104,13 @@ Pad screw,Pad screw bearing,clamped between two nuts
 Pad screw bearing 2,Pad screw block 2,pressed in
 Pad screw,Pad screw bearing 2,clamped between two nuts
 Pad motor plate,Side wall,welded
-Pad motor,Pad motor plate,four M3
 Pad coupling,Pad motor,clamped
 Filter box,shelf,"stands on it, slides out"
 Fan,Filter box,printed shroud
 Control box,shelf,four clips
 Hose,Filter box,plugged in
-Hose,Tool plate,clips
+Hose,Hose clip,clipped in
+Hose,Hose clip 2,clipped in
 Nozzle,Hose,plugged in
 Brush nozzle,Nozzle,plugged in
 Air pump,Tool plate,on rubber
@@ -126,16 +120,15 @@ Housing right,shelf,rivets and a felt edge
 Housing back,shelf,rivets and a felt edge
 Housing roof,Housing back,rivets and a felt edge
 Housing front,shelf,rivets and a felt edge
-Lock bar pin,Housing front,thread M5 and nut
-Lock bar pin 2,Housing front,thread M5 and nut
-Lock bar pin 3,Housing front,thread M5 and nut
-Lock bar pin 4,Housing front,thread M5 and nut
-Lock bar pin 5,Housing front,thread M5 and nut
 Lock bar,Lock bar pin 5,hangs on the five pins and slides
 Lock bar knob,Lock bar,"M5 stud, glued"
-Hatch hinge,Housing front,four rivets on a strip of 1.5 mm
-Hatch,Hatch hinge,four rivets
-Bridge board,Hatch rail,glued and two M2
+Bridge board,Hatch rail,"glued into its pocket, flush with the lower edge"
+Contact stud,Housing front,"pressed in, flush outside"
+Contact nut,Contact stud,thread M3
+Contact block,Contact nut,pressed against the front
+Contact stud 2,Housing front,"pressed in, flush outside"
+Contact nut 2,Contact stud 2,thread M3
+Contact block,Contact nut 2,pressed against the front
 Spring contact,Contact block,pressed in
 Spring contact 2,Contact block,pressed in
 Spring contact 3,Contact block,pressed in
@@ -143,9 +136,13 @@ Spring contact 4,Contact block,pressed in
 Spring contact 5,Contact block,pressed in
 Spring contact 6,Contact block,pressed in
 Contact board,Contact block,soldered to the six springs
-Hatch hinge 2,Housing front,four rivets on a strip of 1.5 mm
-Hatch 2,Hatch hinge 2,four rivets
-Bridge board 2,Hatch rail 2,glued and two M2
+Bridge board 2,Hatch rail 2,"glued into its pocket, flush with the lower edge"
+Contact stud 3,Housing front,"pressed in, flush outside"
+Contact nut 3,Contact stud 3,thread M3
+Contact block 2,Contact nut 3,pressed against the front
+Contact stud 4,Housing front,"pressed in, flush outside"
+Contact nut 4,Contact stud 4,thread M3
+Contact block 2,Contact nut 4,pressed against the front
 Spring contact 7,Contact block 2,pressed in
 Spring contact 8,Contact block 2,pressed in
 Spring contact 9,Contact block 2,pressed in
@@ -153,9 +150,13 @@ Spring contact 10,Contact block 2,pressed in
 Spring contact 11,Contact block 2,pressed in
 Spring contact 12,Contact block 2,pressed in
 Contact board 2,Contact block 2,soldered to the six springs
-Hatch hinge 3,Housing front,four rivets on a strip of 1.5 mm
-Hatch 3,Hatch hinge 3,four rivets
-Bridge board 3,Hatch rail 3,glued and two M2
+Bridge board 3,Hatch rail 3,"glued into its pocket, flush with the lower edge"
+Contact stud 5,Housing front,"pressed in, flush outside"
+Contact nut 5,Contact stud 5,thread M3
+Contact block 3,Contact nut 5,pressed against the front
+Contact stud 6,Housing front,"pressed in, flush outside"
+Contact nut 6,Contact stud 6,thread M3
+Contact block 3,Contact nut 6,pressed against the front
 Spring contact 13,Contact block 3,pressed in
 Spring contact 14,Contact block 3,pressed in
 Spring contact 15,Contact block 3,pressed in
@@ -163,9 +164,13 @@ Spring contact 16,Contact block 3,pressed in
 Spring contact 17,Contact block 3,pressed in
 Spring contact 18,Contact block 3,pressed in
 Contact board 3,Contact block 3,soldered to the six springs
-Hatch hinge 4,Housing front,four rivets on a strip of 1.5 mm
-Hatch 4,Hatch hinge 4,four rivets
-Bridge board 4,Hatch rail 4,glued and two M2
+Bridge board 4,Hatch rail 4,"glued into its pocket, flush with the lower edge"
+Contact stud 7,Housing front,"pressed in, flush outside"
+Contact nut 7,Contact stud 7,thread M3
+Contact block 4,Contact nut 7,pressed against the front
+Contact stud 8,Housing front,"pressed in, flush outside"
+Contact nut 8,Contact stud 8,thread M3
+Contact block 4,Contact nut 8,pressed against the front
 Spring contact 19,Contact block 4,pressed in
 Spring contact 20,Contact block 4,pressed in
 Spring contact 21,Contact block 4,pressed in
@@ -173,4 +178,7 @@ Spring contact 22,Contact block 4,pressed in
 Spring contact 23,Contact block 4,pressed in
 Spring contact 24,Contact block 4,pressed in
 Contact board 4,Contact block 4,soldered to the six springs
-Lock key,Key carrier,"two M4 with washers of 12 mm, in slots of 3 mm to set it"
+Key arm pin,Key arm,pressed in
+Key arm pin 2,Key arm,pressed in
+Key pin,Key carrier,pressed in
+Key pin 2,Key carrier,pressed in

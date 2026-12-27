@@ -1,9 +1,9 @@
 axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
-X,X,base,slide,1 0 0,0 0 0,-491.5,447.0,0,M57,10,120,300,1.0,no,0.9,"along the cell, glass scale at the bed",19.771
-Z,Z,X,slide,0 0 1,0 0 0,-130,0,0,M42B,2,50,300,1.0,yes,0.4,lifts the arm,11.929
-Y,Y,Z,slide,0 -1 0,0 0 0,-4,324.0,0,M42,4,100,300,1.0,no,0.9,"towards the aisle, glass scale beside it",3.364
-C,C,Y,turn,0 0 1,5355 2560 0,-200,200,0,M42P,9,90,400,40.0,no,0.5,"turns the gripper, angle sensor on the wheel",1.436
-Grip,Jaw A,C,slide,-1 0 0,0 0 0,0,79.0,0,M42P,0.8,40,300,2.5,no,0.32,one motor and one screw move both jaws,0.197
-Grip B,Jaw B,C,slide,1 0 0,0 0 0,0,79.0,0,M42P,0.8,40,300,2.5,no,0.32,one motor and one screw move both jaws,0.197
+X,X,base,slide,1 0 0,0 0 0,-491.5,447.0,0,M57,10,120,300,1.0,no,0.9,"along the cell, glass scale at the bed",19.908
+Z,Z,X,slide,0 0 1,0 0 0,-130,0,0,M42B,2,50,300,1.0,yes,0.4,lifts the arm,12.022
+Y,Y,Z,slide,0 -1 0,0 0 0,-4,324.0,0,M42,4,100,300,1.0,no,0.9,"towards the aisle, glass scale beside it",3.408
+C,C,Y,turn,0 0 1,5355 2560 0,-200,200,0,M42P,9,90,400,40.0,no,0.5,"turns the gripper, angle sensor on the wheel",1.462
+Grip,Jaw A,C,slide,-1 0 0,0 0 0,0,79.0,0,M42P,0.8,40,300,2.5,no,0.32,one motor and one screw move both jaws,0.21
+Grip B,Jaw B,C,slide,1 0 0,0 0 0,0,79.0,0,M42P,0.8,40,300,2.5,no,0.32,one motor and one screw move both jaws,0.21
 Turn,Turn,base,turn,0 1 0,5802 0 1505,0,180,0,M42,90,120,240,4.0,no,0.9,turns a part over,0.246
-Pad,Pad,base,slide,0 -1 0,0 0 0,0,481.0,0,M42P,2,50,300,1.0,no,0.35,"presses with 60 N, seen in the current of its motor",0.298
+Pad,Pad,base,slide,0 -1 0,0 0 0,0,481.0,0,M42P,2,50,300,1.0,no,0.35,"presses with 60 N, seen in the current of its motor",0.296
