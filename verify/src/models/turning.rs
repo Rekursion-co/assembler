@@ -861,7 +861,7 @@ pub fn cost(d: &Design) -> [f64; 3] {
         steps += (!a["motor"].starts_with("M60")) as u8 as f64;
     }
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();
-    let whole = 1.2 * 1.127;
+    let whole = super::first_line::CELL;
     let cell = (parts + extra + (steps / 4.0_f64).ceil() * listed("CL57E-4A").f("each_USD")) * whole;
     let bill = d.rows("Linear/data/bill.csv");
     let sum = |n: &str| bill.iter().map(|r| r.f(n)).sum::<f64>() * whole;
@@ -870,7 +870,7 @@ pub fn cost(d: &Design) -> [f64; 3] {
 
 fn price(d: &Design) -> Vec<Finding> {
     let [cell, bought, material] = cost(d);
-    let whole = 1.2 * 1.127;
+    let whole = super::first_line::CELL;
     let lines = d.rows("data/cost_lines.csv");
     let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
     let bill = d.rows("Linear/data/bill.csv");

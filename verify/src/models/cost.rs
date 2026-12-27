@@ -3,19 +3,48 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
-use super::{fitting, gauging, milling, motormaking, turning};
+use super::{first_line, fitting, gauging, milling, motormaking, turning};
 use crate::judge::{Finding, least, most, none};
 use crate::runner;
 use crate::table::{Design, Edit, found, num, re};
 
-const LIMIT: f64 = 162_075.0; // US dollars, set by the owner as 250,000 Australian dollars. Parts of one line, without tools, workshop and work
+/// US dollars, set by the owner on 28 December 2026. Before that it was 162,075, which is 250,000 Australian dollars.
+/// Parts of one line, without tools, workshop and work.
+pub const LIMIT: f64 = 150_000.0;
+
+/// What the parts of the price list cost with freight, spares and reserve.
+pub fn bought(d: &Design) -> f64 {
+    let t = d.rows("data/cost_parts_only.csv");
+    t.iter().find(|r| &r["what"] == "Total").map_or(f64::NAN, |r| r.f("mid_USD"))
+}
 
 fn total(d: &Design) -> Finding {
-    let t = d.rows("data/cost_parts_only.csv");
-    let r = t.iter().find(|r| &r["what"] == "Total").map(|r| r.f("mid_USD"));
-    most("cost.parts_total", "Price of all parts of one line, middle estimate with reserve", r, "USD", LIMIT)
-        .basis("data/cost_parts_only.csv")
-        .note("About a third of the money rests on guesses. The high estimate is far above the limit.")
+    let (all, first) = (bought(d), bought(&first_line::first(d)));
+    let share = |t: &Design| {
+        let lines = t.rows("data/cost_lines.csv");
+        let sum = |guess: bool| {
+            (lines
+                .iter()
+                .filter(|l| ["order", "slides", "control", "central", "material", "contract"].contains(&&l["group"])))
+            .filter(|l| !guess || &l["basis"] == "guess")
+            .map(|l| l.f("mid_USD"))
+            .sum::<f64>()
+        };
+        100.0 * sum(true) / sum(false)
+    };
+    most(
+        "cost.parts_total",
+        "Price of the parts of the first line, everything bought, with freight, spares and reserve",
+        crate::judge::round(first, 0),
+        "USD",
+        LIMIT,
+    )
+    .worst(format!("US${all:.0} with every place of the study"))
+    .basis("data/cost_lines.csv less what the places use that wait in planning/first_line.csv")
+    .note(format!(
+        "{:.0} % of the money for parts rests on guesses. The high estimate is far above the limit.",
+        share(d)
+    ))
 }
 
 /// Every sensor cable of a machine has to be in the buying list. Power cables are left out: their lines also hold the feeds of the rails.
@@ -132,27 +161,98 @@ fn module_pays(d: &Design) -> Finding {
     }
 }
 
+/// A bought part that something cheaper does, or that the first line can leave out: planning/swaps.csv.
+struct Swap {
+    state: String,
+    step: String,
+    usd: f64, // saved, with freight and reserve
+    needs: String,
+    fault: Option<String>,
+}
+
+fn swaps(d: &Design) -> Vec<Swap> {
+    let lines = d.rows("data/cost_lines.csv");
+    (d.rows("../planning/swaps.csv").iter())
+        .map(|r| {
+            let (list, name) = (&r["list"], &r["name"]);
+            let line = lines.iter().find(|l| list == "line" && &l["name"] == name);
+            // in a cell the pieces are counted in its own list of parts
+            let (old, there, factor) = if list == "line" {
+                let ready = ["Bought parts of the machines", "Motors, control and wiring"].iter();
+                let whole = line.is_some_and(|l| ready.clone().any(|p| *p == &l["part"]));
+                let factor = if whole { first_line::READY } else { first_line::RESERVE };
+                (line.map_or(f64::NAN, |l| l.f("each_USD")), line.map_or(f64::NAN, |l| l.f("quantity")), factor)
+            } else {
+                let prices = d.rows(&format!("{list}/inputs/prices.csv"));
+                let old = prices.iter().find(|p| &p["item"] == name).map_or(f64::NAN, |p| p.f("usd"));
+                let parts = d.rows(&format!("{list}/data/parts.csv"));
+                let there = parts.iter().filter(|p| &p["make"] == "buy" && &p["material"] == name).count() as f64;
+                (old, there, first_line::CELL)
+            };
+            let pieces = if r["pieces"].is_empty() { there } else { r.f("pieces") };
+            let new = r.f("new_USD");
+            let fault = if !["planned", "open"].contains(&&r["state"]) {
+                Some("unknown state")
+            } else if !(old > new && new >= 0.0) {
+                Some("is not cheaper")
+            } else if !(pieces > 0.0 && pieces <= there) {
+                Some("more pieces than there are")
+            } else if r["source"].is_empty() || &r["state"] == "open" && r["needs"].is_empty() {
+                Some("no source, or nothing said about what is open")
+            } else {
+                None
+            };
+            Swap {
+                state: r["state"].into(),
+                step: r["step"].into(),
+                usd: pieces * (old - new) * factor,
+                needs: r["needs"].into(),
+                fault: fault.map(|f| format!("{name}: {f}")),
+            }
+        })
+        .collect()
+}
+
+/// The swaps of one state, those with the same words added up.
+fn swapped(d: &Design, state: &'static str) -> Vec<Step> {
+    let mut out: Vec<Step> = vec![];
+    for s in swaps(d).into_iter().filter(|s| s.state == state) {
+        match out.iter_mut().find(|o| o.what == s.step) {
+            Some(o) => o.usd -= s.usd,
+            None => {
+                let needs = if s.needs.is_empty() { "planning/swaps.csv".into() } else { s.needs };
+                out.push(Step { state, what: s.step, usd: -s.usd, needs });
+            }
+        }
+    }
+    out
+}
+
+fn swaps_right(d: &Design) -> Finding {
+    let bad: Vec<String> = swaps(&first_line::first(d)).into_iter().filter_map(|s| s.fault).collect();
+    none("cost.swaps", "Faults in the table of parts that something cheaper replaces", "faults", &bad, 3)
+        .basis("planning/swaps.csv against data/cost_lines.csv and the part lists of the cells")
+}
+
 /// One step on the way from the line that buys everything to the line that is planned.
 struct Step {
     state: &'static str, // planned: decided by the owner. proof first: decided, but a finding forbids it today. open: not decided
     what: String,
     usd: f64, // with freight and reserve. Below zero: the line gets cheaper
-    needs: &'static str,
+    needs: String,
 }
 
-/// Every cell and every board that changes the price of the parts, each from its own tables.
-fn steps(d: &Design) -> Vec<Step> {
-    let all = d.rows("data/cost_parts_only.csv");
-    let bought = all.iter().find(|r| &r["what"] == "Total").map_or(f64::NAN, |r| r.f("mid_USD"));
-    // reserve of 20 % on everything, freight, duty and spares of 17 % on what comes ready-made
-    let ready = 1.2 * 1.17;
+/// Every cell and every board that changes the price of the parts, each from its own tables. `full` is the line of the study with all
+/// its machines, `d` the line that is built.
+fn steps(full: &Design, d: &Design) -> Vec<Step> {
+    let ready = first_line::READY;
     let from = |file: &str, name: &str| {
         let t = d.rows(file);
         t.iter().find(|r| &r["name"] == name).map_or(f64::NAN, |r| r.f("value"))
     };
     let saves = |kind: &str| from(&format!("../electronics/{kind}/savings.csv"), "saving.first_factory_USD") * ready;
     let n22: f64 = (d.rows("Modules/N22/price.csv").iter().filter(|r| &r["group"] != "total"))
-        .map(|r| r.f("USD") * if &r["group"] == "bought" { ready } else { 1.2 })
+        .map(|r| r.f("USD") * if &r["group"] == "bought" { ready } else { first_line::RESERVE })
         .sum();
     // D4 may not carry an axis that can fall before F140 is solved. One such axis keeps the whole bought drive
     let up: BTreeSet<String> =
@@ -176,22 +276,27 @@ fn steps(d: &Design) -> Vec<Step> {
             t.iter_mut().filter(|r| &r["name"] == "CL57E-4A").for_each(|r| r.set("each_USD", ours));
         })),
     );
-    let lathe = |d: &Design| {
-        let [cell, bought, material] = turning::cost(d);
-        cell + material - bought
-    };
-    let axis = |d: &Design| {
-        let [cell, lift, _] = fitting::cost(d);
-        cell + lift
-    };
     let big = |d: &Design| motormaking::more(d) + milling::cost(d).0;
-    let step = |state, what: &str, usd, needs| Step { state, what: what.into(), usd, needs };
-    vec![
-        step("planned", "Everything bought, no cell", bought, "prices of data/cost_lines.csv confirmed"),
+    let step = |state, what: &str, usd, needs: &str| Step { state, what: what.into(), usd, needs: needs.into() };
+    let mut out = vec![
+        step(
+            "planned",
+            "Everything bought, every place of the study, no cell",
+            bought(full),
+            "prices of data/cost_lines.csv confirmed",
+        ),
+        step(
+            "planned",
+            &format!(
+                "{} places wait whose job a cell does, or that nothing uses",
+                first_line::places(full, "waits").len()
+            ),
+            bought(d) - bought(full),
+            "planning/first_line.csv: the proof of whoever takes over",
+        ),
         step("planned", "Motor cell, and the motors that it makes", motormaking::more(d), "trials P12 to P15"),
         step("planned", "Mill cell", milling::cost(d).0, "trials P16 to P18"),
         step("planned", "Gauge cell", gauging::cost(d).0, "trials P24 and P25"),
-        step("planned", "Axis cell with its share of the tray lift", axis(d), "trials P29 and P30"),
         step("planned", "Rail boards R1", -saves("R1"), "findings F124, F126 and F139"),
         step(
             "planned",
@@ -205,6 +310,9 @@ fn steps(d: &Design) -> Vec<Step> {
             n22 - saves("T1") - saves("G1") - saves("I1") - saves("F1"),
             "findings F127 to F135",
         ),
+    ];
+    out.extend(swapped(d, "planned"));
+    out.extend([
         step(
             "proof first",
             &format!("Step drives D4 for the other {falls}, and no more brake relays and choppers"),
@@ -212,25 +320,58 @@ fn steps(d: &Design) -> Vec<Step> {
             "finding F140: an axis can fall. Also F141 and F142",
         ),
         step("proof first", "Step drives D4 in motor cell and mill cell", big(&own) - big(d), "finding F140"),
-        step(
-            "open",
-            "Lathe cell with our own linear units and screws",
-            lathe(&own),
-            "trials P21 to P23, and a plan of the line with all five cells",
-        ),
-        step("open", "The axis cell waits for the second line", -axis(d), "the owner decides (F111)"),
-    ]
+    ]);
+    out
 }
 
-/// The steps as a table, each with the price of the line after it.
+/// Steps that are not decided, each one alone on top of the plan.
+fn choices(full: &Design, d: &Design) -> Vec<Step> {
+    let whole = |d: &Design| steps(full, d).iter().map(|s| s.usd).sum::<f64>();
+    let mut more = first_line::places(full, "waits");
+    more.extend(first_line::places(full, "could wait"));
+    let fewer = first_line::first(&first_line::waiting(full, &more));
+    let [cell, lift, _] = fitting::cost(d);
+    let [lathe, old, material] = turning::cost(d);
+    let step = |what: &str, usd, needs: &str| Step { state: "open", what: what.into(), usd, needs: needs.into() };
+    let mut out = vec![
+        step(
+            &format!(
+                "{} machines that only other products need wait too",
+                first_line::places(full, "could wait").len()
+            ),
+            whole(&fewer) - whole(d),
+            "the owner decides: planning/first_line.csv says what each one can do",
+        ),
+        step(
+            "Lathe cell with our own linear units and screws",
+            lathe + material - old,
+            "trials P21 to P23, and a plan of the line with all five cells",
+        ),
+        step(
+            "Axis cell with its share of the tray lift",
+            cell + lift,
+            "decided for the second line. Trials P29 and P30",
+        ),
+    ];
+    out.extend(swapped(d, "open"));
+    out
+}
+
+/// The steps as a table, each with the price of the line after it. An open step stands alone on top of the plan.
 fn plan(d: &Design) -> Vec<[String; 5]> {
+    let first = first_line::first(d);
+    let line = |s: &Step, sum: f64| {
+        [s.state.into(), s.what.clone(), format!("{:.0}", s.usd), format!("{sum:.0}"), s.needs.clone()]
+    };
     let mut sum = 0.0;
-    (steps(d).iter())
+    let mut out: Vec<[String; 5]> = (steps(d, &first).iter())
         .map(|s| {
             sum += s.usd;
-            [s.state.into(), s.what.clone(), format!("{:.0}", s.usd), format!("{sum:.0}"), s.needs.into()]
+            line(s, sum)
         })
-        .collect()
+        .collect();
+    out.extend(choices(d, &first).iter().map(|s| line(s, sum + s.usd)));
+    out
 }
 
 const TABLE: &str = "../planning/price_plan.csv";
@@ -246,7 +387,7 @@ pub fn write(d: &Design) -> bool {
 
 /// The planned line against the limit, once as far as it is allowed today and once with every step that is decided.
 fn planned(d: &Design) -> Vec<Finding> {
-    let all = steps(d);
+    let all = steps(d, &first_line::first(d));
     let sum = |states: &[&str]| all.iter().filter(|s| states.contains(&s.state)).map(|s| s.usd).sum::<f64>();
     let (today, whole) = (sum(&["planned"]), sum(&["planned", "proof first"]));
     let rows = plan(d);
@@ -261,21 +402,21 @@ fn planned(d: &Design) -> Vec<Finding> {
     vec![
         most(
             "cost.plan_line",
-            "Price of the parts of one line with four cells and all our own boards and sensors",
+            "Price of the parts of the first line with three cells and all our own boards and sensors",
             crate::judge::round(whole, 0),
             "USD",
             LIMIT,
         )
         .worst(format!("US${today:.0} as long as no axis that can fall may run on our step drive"))
         .basis("every cell and every board from its own table, with freight and reserve. planning/price_plan.csv has the steps")
-        .note("Cells: motor, mill, gauge and axis cell with tray lift. The limit stays (docs/decisions.md). What is left over is finding F111"),
+        .note("Cells: motor, mill and gauge cell. The axis cell comes with the second line (docs/decisions.md)"),
         none("cost.plan_table", "Lines of the price plan that are not up to date", "lines", &bad, 3)
             .basis("planning/price_plan.csv against the same sum worked out here. `verify price` writes it"),
     ]
 }
 
 pub fn run(d: &Design) -> Vec<Finding> {
-    let mut out = vec![total(d), cables(d), unpriced(d), sourced(d), module_pays(d), sensors_pay(d)];
+    let mut out = vec![total(d), cables(d), unpriced(d), sourced(d), module_pays(d), sensors_pay(d), swaps_right(d)];
     out.extend(planned(d));
     out
 }

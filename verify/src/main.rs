@@ -97,6 +97,10 @@ fn main() -> ExitCode {
         }
         "axis" => models::fitting::every(&d),
         "motors" => models::maker::write(&d),
+        "price" if rest.iter().any(|r| r == "places") => {
+            models::first_line::show(&d);
+            true
+        }
         "price" => models::cost::write(&d),
         "oven" => oven(&d, rest),
         _ => {

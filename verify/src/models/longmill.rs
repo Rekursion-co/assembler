@@ -538,7 +538,7 @@ pub fn cost(d: &Design) -> (f64, String) {
     let lines = d.rows("data/cost_lines.csv");
     let drive = lines.iter().find(|l| &l["name"] == "CL57E-4A").expect("price of a drive").f("each_USD");
     let drives = (steps / 4.0_f64).ceil() * drive;
-    let all = (parts + metal + tools + extra + drives) * 1.2 * 1.127;
+    let all = (parts + metal + tools + extra + drives) * super::first_line::CELL;
     let text = format!(
         "bought parts US${parts:.0}, metal and sand US${metal:.0}, cutters US${tools:.0}, drives US${drives:.0}, the rest US${extra:.0}, then 12.7 % freight and spares and 20 % reserve"
     );

@@ -700,10 +700,10 @@ fn main_current(d: &Design) -> Finding {
         "Current of all supplies at full power, per phase",
         watts / (3.0 * 230.0),
         "A",
-        50.0,
+        32.0,
     )
     .worst(format!("{:.1} kW", watts / 1000.0))
-    .basis("I = P/(3·230 V), balanced phases, 50 A filter")
+    .basis("I = P/(3·230 V), balanced phases, filter of 36 A behind a breaker of 32 A")
 }
 
 /// Do the lists of the three cabinets hold everything that the other tables need, without two devices in one place?

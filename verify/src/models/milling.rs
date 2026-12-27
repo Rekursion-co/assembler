@@ -7,6 +7,7 @@ use std::f64::consts::PI;
 use super::chatter::{Cutter, RESERVE, feed, mills_of, press};
 use super::motorcell::{Cell, margins};
 use super::pallet::{loaded, size};
+use super::{cost, first_line};
 use crate::judge::{Finding, Worst, least, most, none, round};
 use crate::table::{Design, Row, list, num, re};
 
@@ -299,7 +300,7 @@ pub fn cost(d: &Design) -> (f64, f64) {
     let sets = more.iter().find(|r| &r["how"] == "cutters").map_or(1.0, |r| r.f("pieces"));
     let drives = (steps / 4.0_f64).ceil() * drive;
     // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line
-    ((parts + extra + set * sets + drives) * 1.2 * 1.127, parts + drives)
+    ((parts + extra + set * sets + drives) * super::first_line::CELL, parts + drives)
 }
 
 /// What the cell costs and what it saves.
@@ -307,8 +308,7 @@ fn price(d: &Design) -> Vec<Finding> {
     let (cell, bare) = cost(d);
     let lines = d.rows("data/cost_lines.csv");
     let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
-    let total =
-        d.rows("data/cost_parts_only.csv").iter().find(|r| &r["what"] == "Total").map_or(f64::NAN, |r| r.f("mid_USD"));
+    let total = cost::bought(&first_line::first(d));
     let cases = d.rows("Mill/data/saving.csv");
     let case = |mills: f64, cells: f64| {
         cases.iter().find(|r| r.f("mills") == mills && r.f("cell") == cells).expect("a case of saving.csv")
@@ -317,7 +317,7 @@ fn price(d: &Design) -> Vec<Finding> {
     let third = listed("Third used mill, smaller").f("each_USD");
     let gain = before.f("pay_usd") - after.f("pay_usd") + third;
     vec![
-        most("milling.price_line", "Price of the parts of one line with the mill cell and no other", round(total + cell, 0), "USD", 162_075.0)
+        most("milling.price_line", "Price of the parts of the first line with the mill cell and no other", round(total + cell, 0), "USD", cost::LIMIT)
             .worst(format!("the cell alone US${cell:.0}, of it US${bare:.0} for parts and material"))
             .basis("data/cost_parts_only.csv and data/parts.csv, with freight and 20 % reserve")
             .note("Over the limit of A$250,000. The limit counts parts and leaves out workshop and work, where the cell saves. cost.plan_line adds all cells up (finding F111)"),

@@ -5,6 +5,7 @@ use std::collections::BTreeMap;
 use std::f64::consts::PI;
 
 use super::motorcell::{Cell, process, seconds, timing};
+use super::{cost, first_line};
 use crate::judge::{Finding, Worst, least, most, round};
 use crate::table::{Design, Row, num};
 
@@ -482,7 +483,7 @@ struct Money {
 impl Money {
     /// What a line costs more with the cell. Freight, duty and spares of 12.7 % and the reserve of 20 % go with the parts.
     fn more(&self) -> f64 {
-        (self.cell + self.material - self.bought) * 1.2 * 1.127
+        (self.cell + self.material - self.bought) * super::first_line::CELL
     }
 }
 
@@ -547,23 +548,42 @@ fn money(d: &Design, all: &[Core]) -> Money {
 fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
     let m = money(d, all);
     let Money { cell, first, drives, material, bought, steel, copper } = m;
-    let total =
-        d.rows("data/cost_parts_only.csv").iter().find(|r| &r["what"] == "Total").map_or(f64::NAN, |r| r.f("mid_USD"));
-    let line = total + m.more();
+    let built = first_line::first(d);
+    let line = cost::bought(&built) + more(&built);
     vec![
-        most("motormaking.price_set", "Material for all motors of one line over the price of the bought ones", material / bought, "x", 0.8)
-            .worst(format!("US${material:.0} against US${bought:.0}, {steel:.0} kg of strip, {copper:.1} kg of wire"))
-            .basis("inputs/material.csv and motor_parts.csv, mostly guesses. Bought: data/cost_lines.csv")
-            .note("Work of the people is not counted"),
+        most(
+            "motormaking.price_set",
+            "Material for all motors of one line over the price of the bought ones",
+            material / bought,
+            "x",
+            0.8,
+        )
+        .worst(format!("US${material:.0} against US${bought:.0}, {steel:.0} kg of strip, {copper:.1} kg of wire"))
+        .basis("inputs/material.csv and motor_parts.csv, mostly guesses. Bought: data/cost_lines.csv")
+        .note("Work of the people is not counted"),
         // price_line stands over its limit already, so this one has to notice a cell that gets dearer
-        most("motormaking.paid", "Lines until the motors that need not be bought have paid for the cell", cell / (bought - material), "lines", 1.5)
-            .worst(format!("cell US${cell:.0}, motors US${:.0} cheaper for each line", bought - material))
-            .basis("the same prices, before freight and reserve on both sides")
-            .note("Work of the people is not counted"),
-        most("motormaking.price_line", "Price of the parts of one line with the motor cell, own motors and no other cell", round(line, 0), "USD", 162_075.0)
-            .worst(format!("cell US${cell:.0}, of it US${first:.0} for its first motors and US${drives:.0} for step drives"))
-            .basis("data/cost_parts_only.csv, with freight and 20 % reserve on what is added and left out")
-            .note("Over the limit since the 81 motor cables made here are counted (finding F111). Laser and cutting head are guesses (F109)"),
+        most(
+            "motormaking.paid",
+            "Lines until the motors that need not be bought have paid for the cell",
+            cell / (bought - material),
+            "lines",
+            1.5,
+        )
+        .worst(format!("cell US${cell:.0}, motors US${:.0} cheaper for each line", bought - material))
+        .basis("the same prices, before freight and reserve on both sides")
+        .note("Work of the people is not counted"),
+        most(
+            "motormaking.price_line",
+            "Price of the parts of the first line with the motor cell, own motors and no other cell",
+            round(line, 0),
+            "USD",
+            cost::LIMIT,
+        )
+        .worst(format!(
+            "cell US${cell:.0}, of it US${first:.0} for its first motors and US${drives:.0} for step drives"
+        ))
+        .basis("data/cost_parts_only.csv, with freight and 20 % reserve on what is added and left out")
+        .note("Laser and cutting head: finding F109"),
     ]
 }
 

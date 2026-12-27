@@ -15,6 +15,7 @@ pub mod electrical;
 pub mod extractor;
 pub mod fast;
 pub mod finisher;
+pub mod first_line;
 pub mod fitting;
 pub mod force_button;
 pub mod gauging;
@@ -54,7 +55,7 @@ pub mod vision;
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 39] = [
+pub const ALL: [(&str, Model); 40] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -65,6 +66,7 @@ pub const ALL: [(&str, Model); 39] = [
     ("process", process::run),
     ("vision", vision::run),
     ("cost", cost::run),
+    ("first_line", first_line::run),
     ("finisher", finisher::run),
     ("sensor_maker", sensor_maker::run),
     ("rail_board", rail_board::run),

@@ -1,0 +1,59 @@
+place,state,why,job_goes_to,old_limit,new_limit,what_gets_worse,proof
+A-Regrip-cradle,waits,no user,,turns a square pallet of 80 x 80 mm by a quarter,,Its pallet belongs to H-Mill-drill. In the mill cell a person turns the blanks,
+C-Forge-verification,waits,replaced,C-Passive-scanner,"one probe on 64 points, one after another","ten contacts and a bank of relays, 16 patterns",Depth and force at each point are not measured any more,first proof of C-Passive-scanner in machines.csv
+C-Offline-controls,waits,no user,,swaps memory cassettes of controllers,,No controller has a cassette. The line runs on two small computers,
+E-Linear,waits,no user,,tests a linear motor with its winding,,"No axis has a linear motor, and no product of the plan has one",
+E-Metrology,waits,replaced,"motor cell, gauge cell","run-out of a motor pack, 0.01 mm",bore and rotor are ground in one clamping. The gauge cell measures a bore of 22 mm within 0.0019 mm,The finished motor is not measured for run-out,P15 P24
+E-Rotary,waits,replaced,motor cell,"field, gap and brake of a motor pack at each pole","resistance, insulation, back voltage, current without load and torque at two speeds of each motor",A weak single pole shows only in the back voltage,P15
+E-Winder,waits,replaced,motor cell,one coil on a carrier,"coils straight into the slots of the stator, 373 motors in 14.3 days",No loose coils any more. No machine and no product of the plan uses one,P14
+H-Datum-fixture,waits,replaced,mill cell,"zero points of the pallet of H-Mill-drill, within 0.02 mm","own pallets against ground lips, and a probe that touches each blank three times",,P18
+H-Finishing,waits,replaced,gauge cell,two edges of a plate of 160 x 120 x 10 mm,"all edges of parts up to 320 x 160 x 60 mm, 0.14 to 0.49 mm wide",,P25
+H-Mill-drill,waits,replaced,mill cell,travel 84 x 70 x 35 mm,"blanks up to 468 x 236 x 100 mm, 16 cutters","Aims at 0.05 mm. The mill cell is calculated at 0.09 mm on a size of 6 mm, so a person measures bearing seats and pin holes",P18
+N02-D,waits,no user,,"8 of 32 docks, one control rail","24 docks for the 17 machines that still lock a tray, and 7 spare","28 machines locked a tray in the recorded lists of the study, 11 of them wait. With more trays on the way docks come back first",
+N05,waits,replaced,mill cell,one cutter at a time for the spindle of H-Mill-drill,"own disc with 16 places, 17 s for a change",,P18
+N06,waits,replaced,"mill cell, gauge cell","plate of 160 x 120 x 10 mm, chips of 1 mm and more","suction at the cutter, then brush and suction at the edges",Nobody looks at the part for left chips. The person who takes it off the pallet has to,P25
+N15,waits,no user,,fills a cooling circuit from a pouch,,"No machine that stays has such a circuit. The mill cell cuts dry, and its spindle has an own closed cooler",
+N20,waits,replaced,mill cell,covers the table of H-Mill-drill and dries its chips,"own suction and a bin of 28 l, full after 13.6 h",Chips are not dried. The mill cell cuts dry,P18
+S-Dry-exchange,waits,no user,,swaps sealed drying cassettes,,No machine takes such a cassette. The printer has a bag of drying agent,
+S-Service-cassette,waits,no user,,swaps plug-in service packs,,No machine has such a pack,
+Winding,waits,replaced,motor cell,hand station that winds coils on formers,winds without a person,The first sample of a new coil needs the cell,P14
+C-Dry-pattern-bench,could wait,cuts patterns into film. Nothing in the line or in the first product uses one,,,,Film comes cut from outside,
+C-Receiver-adapter,could wait,plugs a test connector into a cassette. The first product has none,,,,A person plugs it,
+E-Conversion,could wait,"tests power converters. The line buys its own with approval, and the first product has none",,,,No machine test for a product with a converter,
+E-Distribution,could wait,tests distribution panels. The first product has none,,,,A person tests such a panel with a meter,
+E-Storage,could wait,tests battery modules. The line has none and the first product neither,,,,No machine test for a product with a battery module,
+L-Recovery-bench,could wait,sorts returned parts into use again or scrap,,,,A person sorts them with a scale,
+A-Datum-press,works,the only press for hardened inserts,,,,,
+A-Lead-comb,works,the only one that lays leads on their pads,,,,,
+A-Service-holder,works,the only one that changes worn gripper fingers,,,,,
+C-Board-production,works,"step carrier of the first product, inputs/line.csv",,,,,
+C-Passive-scanner,works,"step test of the first product, inputs/line.csv",,,,,
+E-Drive,works,the only test of a motor drive,,,,,
+E-Harness,works,"step leads of the first product, inputs/line.csv",,,,,
+H-Assembly-jig,works,the only one that joins two pieces of the frame,,,,,
+H-Finger-jig,works,the only test of new gripper fingers,,,,,
+H-Form-press,works,the only one that folds sheet,,,,,
+H-Polymer,works,"step feet of the first product, inputs/line.csv",,,,,
+H-Stock-saw,works,the only one that saws bar,,,,,
+H-Turning,works,makes spacers. Waits as soon as the lathe cell joins the plan,,,,,
+L-Dispatch-station,works,"step dispatch of the first product, inputs/line.csv",,,,,
+L-Issue-rack,works,"step issue of the first product, inputs/line.csv",,,,,
+L-Lot-gate,works,"step gate of the first product, inputs/line.csv",,,,,
+N01,works,carries every tray,,,,,
+N02,works,"every tray stands on one. A group of eight waits, see N02-D",,,,,
+N03,works,the only one that takes single sheets off a stack,,,,,
+N04,works,holds the board for step print of the first product,,,,,
+N07,works,"step wire of the first product, inputs/line.csv",,,,,
+N08,works,"step place of the first product, inputs/line.csv",,,,,
+N09,works,"step solder of the first product, inputs/line.csv",,,,,
+N10,works,"step release of the first product, inputs/line.csv",,,,,
+N11,works,"step screws of the first product, inputs/line.csv",,,,,
+N12,works,lifts heavy machines into their place,,,,,
+N13,works,"sets the rails straight, also those of the mill cell",,,,,
+N14,works,the only one that joins frame panels,,,,,
+N16,works,"step print of the first product, inputs/line.csv",,,,,
+N17,works,"step port of the first product, inputs/line.csv",,,,,
+N18,works,"step transfer of the first product, inputs/line.csv",,,,,
+N19,works,"step label of the first product, inputs/line.csv",,,,,
+S-Reference-witness,works,the known sizes and weights of the line,,,,,
+S-Utility-witness,works,"the only test of power, data, air and earth at a machine",,,,,

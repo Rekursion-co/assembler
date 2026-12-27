@@ -298,6 +298,69 @@ pub fn list() -> Vec<Fault> {
         every(times("usd", 1.5)),
         "cost.plan_table",
     );
+    let first_line = "../planning/first_line.csv";
+    plant(
+        "who takes over a job waits too",
+        first_line,
+        first(is("place", "C-Passive-scanner"), set("state", "waits")),
+        "first_line.table",
+    );
+    plant(
+        "a machine of the first product waits",
+        first_line,
+        first(is("place", "N16"), set("state", "waits")),
+        "first_line.needed",
+    );
+    plant(
+        "machines with twice the bought parts of the order list",
+        "Parts/choice.csv",
+        every(times("quantity", 2.0)),
+        "first_line.adds_up",
+    );
+    plant(
+        "a gauge cell too short for the plates of the edge finisher",
+        "Gauge/inputs/process.csv",
+        first(is("name", "long_mm"), times("value", 0.45)),
+        "first_line.reach",
+    );
+    plant(
+        "eight docks wait and all machines come back",
+        first_line,
+        every(|r| {
+            if &r["place"] != "N02-D" {
+                r.set("state", "works");
+            }
+        }),
+        "first_line.docks",
+    );
+    let swaps = "../planning/swaps.csv";
+    plant(
+        "a swap that costs more than the part it replaces",
+        swaps,
+        first(is("name", "CS-5MB"), set("new_USD", "30")),
+        "cost.swaps",
+    );
+    plant(
+        "one supply too many left out",
+        swaps,
+        first(is("name", "NDR-480-48"), set("pieces", "4")),
+        "first_line.supplies",
+    );
+    plant(
+        "a long screw swapped that must stay",
+        swaps,
+        first(is("name", "10 x 10 ball screw to drawing"), set("pieces", "4")),
+        "linear.bought_nut_hours",
+    );
+    plant(
+        "sea freight at twice the weight, booked as before",
+        "../planning/freight.csv",
+        first(is("route", "China"), |r| {
+            r.set("amount", "1380");
+            r.set("USD", "2747");
+        }),
+        "first_line.freight",
+    );
     plant(
         "a cell left out of the price plan",
         "../planning/price_plan.csv",

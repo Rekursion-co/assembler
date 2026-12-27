@@ -1,0 +1,15 @@
+route,what,amount,unit,rate,currency,USD,basis,source,seen,note
+China,"sea freight, shared container, to the door",690,kg,3.07,AUD,1373,similar,https://spotyard.com.au/shipping-rates/china-to-australia-lcl,2026-12-28,"weight is my own sum: 123 motors at 0.7 kg, 51 drives, 160 cables, 60 linear units at 2.2 kg, rails, gearboxes, modules, and 15 % packing. 2 m3"
+China,sellers send to the warehouse of the forwarder,10,parcels,25,USD,250,guess,,,no price seen
+China,export papers,1,shipment,200,USD,200,similar,https://fasarylogistics.com/shipping-cost-from-china-to-australia/,2026-12-28,middle of 160 to 240
+China,"import charge, biosecurity charge, broker with 40 lines",1,entry,483,AUD,313,similar,https://www.couriersandfreight.com.au/blog/how-much-do-customs-broker-fees-cost-in-australia,2026-12-28,152 + 71 + 155 + 35 more lines at 3
+China,duty where a small shop gives no certificate of origin,8000,USD of goods,0.05,USD,400,similar,https://blog.swiftcargo.solutions/importing-machinery-to-australia/,2026-12-28,no duty with a certificate
+Europe,"one parcel of 50 kg by air, collected at a forwarder",1.3925,price of 50 kg with fuel,2157.5,AUD,1948,similar,https://mydhl.express.dhl/content/dam/downloads/au/en/rate-guide/service_and_rate_guide_au_en_2026.pdf.coredownload.pdf,2026-12-28,"list price for customers without a contract, 39.25 % for fuel. Weight is my own figure"
+Europe,"import charge, biosecurity charge, broker",1,entry,298,AUD,193,similar,https://help.ausff.au/article/custom-clearance,2026-12-28,50 + 48 + 155 + 15 more lines at 3
+Europe,duty,8100,USD of goods,0.05,USD,405,similar,https://blog.swiftcargo.solutions/importing-machinery-to-australia/,2026-12-28,the agreement with the EU is not in force. Many lines pay nothing
+USA,one parcel of 20 kg by air,1.3925,price of 20 kg with fuel,993.4,AUD,897,similar,https://mydhl.express.dhl/content/dam/downloads/au/en/rate-guide/service_and_rate_guide_au_en_2026.pdf.coredownload.pdf,2026-12-28,"price from the UK taken, as for the USA no price was read"
+USA,"import charge, biosecurity charge, broker",1,entry,298,AUD,193,similar,https://help.ausff.au/article/custom-clearance,2026-12-28,as Europe. No duty on what is made there
+Canada,small parcel with the actuators,1,parcel,60,USD,60,guess,,,no price seen
+Australia,"cabinets, cable reels and plywood",4,pallets,195,AUD,506,similar,https://www.thequoteyard.com.au/services/pallet-delivery-cost-nsw,2026-12-28,middle of 126 to 263 between two cities
+Australia,parcels from ordinary shops,12,parcels,15,AUD,117,guess,,,no price seen
+Australia,steel of the frame and of the machines,6,pallets,95,AUD,370,similar,https://www.thequoteyard.com.au/services/pallet-delivery-cost-nsw,2026-12-28,middle of 63 to 126 inside one city
