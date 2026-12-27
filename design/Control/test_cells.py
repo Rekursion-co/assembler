@@ -814,6 +814,7 @@ def work(job):
             n=n,
             plan=[f[0] for f in film.plan],
             none=film.none,
+            blind=[n for n, _ in film.blind],
             stops=a,
             drops=b,
             bad=bad + bad2 + bad3,
@@ -835,6 +836,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
     J += [(c, 'queue', long, bool(show)) for c in names]
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
+    total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
         for r in pool.imap_unordered(work, J):
             bad += r['bad']
@@ -847,12 +849,17 @@ def main():
             else:
                 none[r['cell']].append(set(r['none']))
                 seen[r['cell']] |= set(r['plan'])
+                total += r['n']
+                blind |= {(r['cell'], b) for b in r['blind']}
                 miss = sum(1 for b in r['bad'] if b.split(', ', 1)[1].split(':')[0])
-                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {r['stops']} stops, {r['drops']} dropped jobs, {miss} wrong ({r['s']:.0f} s)")  # fmt: skip
+                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {len(r['blind'])} more that no sensor shows, {r['stops']} stops, {r['drops']} dropped jobs, {miss} wrong ({r['s']:.0f} s)")  # fmt: skip
                 r['text'] and print(r['text'])
     for c, L in none.items():  # a signal that one kind of job does not use must be used by another one
         bad += [f'{c}, {n}: no order of any job looks at it' for n in sorted(set.intersection(*L) - seen[c])]
     print(*bad, sep='\n')
+    print(
+        f'planted faults: {total}. Not planted, because no sensor would show them at once: {len(blind)}, with their reasons in BLIND'
+    )
     print('test_cells.py:', 'all fine' if not bad else f'{len(bad)} wrong')
     return 1 if bad else 0
 
