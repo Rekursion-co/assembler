@@ -239,46 +239,45 @@ no,name,group,make,material,size,kg,usd,note
 238,Setter post,base,mill,EN AW-6082,11x72x54,0.0449,,
 239,Tool setter,base,buy,tool setter,11x18x18,0.05,79.99,
 240,Supply tray,base,sheet,S275,248x410x4,3.1928,,
-241,Air pump head,base,buy,air pump head,120x160x160,2.6,149.3,
-242,Air pump motor,base,buy,M60,60x77x60,0.92,112.944,
-243,Air pump cradle,base,mill,EN AW-6082,124x242x10,0.8102,,
-244,Air tank,base,buy,air tank 5 l,110x400x110,3.0,185.7,
-245,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
-246,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
-247,Radiator shroud,base,print,PETG,120x30x120,0.0,,
-248,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
-249,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
-250,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
-251,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
-252,Chip bin,base,sheet,S275,234x233x520,4.217,,"28 litres, on two rails, comes out through its own hatch"
-253,Chip rack,base,sheet,S275,242x244x730,11.1018,,
-254,Suction case,base,sheet,S275,234x233x180,3.0203,,
-255,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
-256,Suction inlet,base,print,PETG,230x14x176,0.1483,,
-257,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
-258,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
-259,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
-260,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
-261,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
-262,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
-263,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
-264,House post,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-265,House post 2,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-266,House post 3,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-267,House post 4,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-268,House beam,base,bar,S275,40x3420x40,11.9201,,
-269,House post 5,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-270,House post 6,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-271,House beam 2,base,bar,S275,40x3420x40,11.9201,,
-272,House cross beam,base,bar,S275,1260x40x40,4.3916,,
-273,House cross beam 2,base,bar,S275,1260x40x40,4.3916,,
-274,Housing left,base,sheet,S275,1.5x3420x1048.5,42.2236,,"sheet 1.5 mm, felt at the edges"
-275,Housing front,base,sheet,S275,1260x1.5x1050,15.5783,,"sheet 1.5 mm, felt at the edges"
-276,Housing back,base,sheet,S275,1260x1.5x1050,13.9216,,"sheet 1.5 mm, felt at the edges"
-277,Housing roof,base,sheet,S275,1260x3420x1.5,50.7408,,"sheet 1.5 mm, felt at the edges"
-278,Housing sill,base,sheet,S275,1.5x3420x270,10.873,,"sheet 1.5 mm, felt at the edges"
-279,Hatch,base,buy,hatch with lock,700x120x240,6.0,277.5,
-280,Door rail,base,bar,S275,40x3420x50,9.2354,,the doors roll on it
-281,Door 1,Door 1,buy,door with lock,12x1720x670,11.0,304.7,
-282,Door 2,Door 2,buy,door with lock,12x1720x670,11.0,304.7,
-283,Y cable chain,base,buy,cable chain 3 m,90x2800x110,1.6,43.5,
+241,Air inlet,base,buy,air inlet set,110x50x80,0.4,16.25,"ball valve to lock, check valve, pressure regulator"
+242,Air inlet foot,base,mill,EN AW-6082,114x54x10,0.1662,,
+243,Air hose,base,buy,air hose 10 m,140x8x8,0.4,10,"from the tank of the motor cell, with the cables over the frame"
+244,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
+245,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
+246,Radiator shroud,base,print,PETG,120x30x120,0.0,,
+247,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
+248,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
+249,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
+250,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
+251,Chip bin,base,sheet,S275,234x233x520,4.217,,"28 litres, on two rails, comes out through its own hatch"
+252,Chip rack,base,sheet,S275,242x244x730,11.1018,,
+253,Suction case,base,sheet,S275,234x233x180,3.0203,,
+254,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
+255,Suction inlet,base,print,PETG,230x14x176,0.1483,,
+256,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
+257,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
+258,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
+259,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
+260,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
+261,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
+262,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
+263,House post,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+264,House post 2,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+265,House post 3,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+266,House post 4,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+267,House beam,base,bar,S275,40x3420x40,11.9201,,
+268,House post 5,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+269,House post 6,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+270,House beam 2,base,bar,S275,40x3420x40,11.9201,,
+271,House cross beam,base,bar,S275,1260x40x40,4.3916,,
+272,House cross beam 2,base,bar,S275,1260x40x40,4.3916,,
+273,Housing left,base,sheet,S275,1.5x3420x1048.5,42.2236,,"sheet 1.5 mm, felt at the edges"
+274,Housing front,base,sheet,S275,1260x1.5x1050,15.5783,,"sheet 1.5 mm, felt at the edges"
+275,Housing back,base,sheet,S275,1260x1.5x1050,13.9216,,"sheet 1.5 mm, felt at the edges"
+276,Housing roof,base,sheet,S275,1260x3420x1.5,50.7408,,"sheet 1.5 mm, felt at the edges"
+277,Housing sill,base,sheet,S275,1.5x3420x270,10.873,,"sheet 1.5 mm, felt at the edges"
+278,Hatch,base,buy,hatch with lock,700x120x240,6.0,277.5,
+279,Door rail,base,bar,S275,40x3420x50,9.2354,,the doors roll on it
+280,Door 1,Door 1,buy,door with lock,12x1720x670,11.0,304.7,
+281,Door 2,Door 2,buy,door with lock,12x1720x670,11.0,304.7,
+282,Y cable chain,base,buy,cable chain 3 m,90x2800x110,1.6,43.5,

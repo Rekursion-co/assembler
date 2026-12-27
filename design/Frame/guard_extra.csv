@@ -1,0 +1,23 @@
+for,piece,number,from,length,note
+hood G1 for N16,hood,1,sheet 1.5,626,"626 x 172 inside, 145 deep, flange of 20 mm all round, corners welded, 16 M5 rivets into the window"
+hood G2 for N16,hood,1,sheet 1.5,110,"110 x 110 inside, 65 deep, flange of 20 mm all round, corners welded, 16 M5 rivets into the window"
+mouth G3 for Mill,left side,1,sheet 1.5,1000,"blank 124 wide, folded 34 and 90, rubber edge towards the frame of the line, 8 M5 rivets"
+mouth G3 for Mill,right side,1,sheet 1.5,1000,"blank 242 wide, folded 152 and 90, rubber edge towards the frame of the line, 8 M5 rivets"
+mouth G3 for Mill,top,1,sheet 1.5,1114,"blank 290 wide, folded 200 and 90, the same"
+mouth G3 for Mill,foot plate,2,plate 6,100,"100 x 60, welded under each post, one anchor M10x90. This panel has no tube at the floor"
+mouth G3 for Mill,rubber edge,1,rubber edge 1 to 2 mm,2714,on the three edges
+steps,"platform beam, long",2,SHS 40x40x3,1400,"welded frame, top 17 mm below the floor of the aisle"
+steps,"platform beam, cross",4,SHS 40x40x3,1020,"welded between the long ones, 453 mm apart"
+steps,leg,4,SHS 40x40x3,858,"foot plate 120x120x8, two anchors M10x90"
+steps,stringer,2,SHS 40x40x3,1361,"43 degrees, bolted to the platform with two M10x70 each"
+steps,railing post,6,tube 25x25x2.5,1100,"four on the platform, two on the stringers"
+steps,handrail and knee rail of the platform,4,tube 25x25x2.5,1400,"at 1,100 and 550 mm on both long sides"
+steps,handrail of the steps,4,tube 25x25x2.5,1361,two on each side
+steps,toe board,2,sheet 1.5,1400,100 mm high on both long sides
+steps,deck,1,form plywood 17,1400,"1400 x 1100, rough side up, 12 M6x40"
+steps,tread,4,sheet 3,1000,"blank 360 wide, folded down 40 mm at both edges, strip that does not slip, four M8x20"
+gate at the east end of the aisle,post,2,tube 25x25x2.5,1100,"on the deck beam at x 4362, where the floor drops by 830 mm. Two M8 each"
+gate at the east end of the aisle,rail,3,tube 25x25x2.5,1190,"welded, hangs on two hinges with a spring and falls shut"
+cabinet stand,post,8,SHS 40x40x3,1910,"two for each of four cabinets, cap on top"
+cabinet stand,foot,8,SHS 40x40x3,500,"welded under the post, lies under the cabinet, two anchors M10x90"
+cabinet stand,cross bar,8,SHS 40x40x3,660,"at the four holes of the cabinet, two M8 rivet nuts each"

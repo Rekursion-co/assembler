@@ -613,7 +613,7 @@ def write(s, solid, old):
         '| Sheets of all other parts | [drawings.pdf](drawings.pdf) |',
         '| Steel to order for the light parts | [light_cuts.csv](light_cuts.csv) |',
         '| Why a light part is strong enough | [light.csv](light.csv), [light_joints.csv](light_joints.csv) |',
-        '| Panels of the guard round the line | [guard.csv](guard.csv), [guard_buy.csv](guard_buy.csv) |',
+        '| Panels of the guard round the line | [guard.csv](guard.csv), [guard_extra.csv](guard_extra.csv) with hoods, steps and cabinet stands, [guard_buy.csv](guard_buy.csv) |',
         '',
         'The first calculation used solid bars and plates. It stays in `data/frame_solid/`, because the way of assembly was checked with it. Do not build from that folder.',
         '',

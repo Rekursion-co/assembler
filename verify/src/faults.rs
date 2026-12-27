@@ -314,6 +314,12 @@ pub fn list() -> Vec<Fault> {
         "first_line.table",
     );
     plant(
+        "a sensor that nobody has decided to make or to buy",
+        "../planning/first_sensors.csv",
+        keep(|r| &r["place"] != "N02"),
+        "first_line.table",
+    );
+    plant(
         "a machine of the first product waits",
         first_line,
         first(is("place", "N16"), set("state", "waits")),
@@ -1758,6 +1764,16 @@ fn gauge() -> Vec<Fault> {
             }
         }),
         "gauging.hooks",
+    );
+    plant(
+        "an arm of the key made of 0.7 mm sheet",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Key arm" {
+                more("y1", -4.3)(r);
+            }
+        }),
+        "gauging.pull",
     );
     plant(
         "a hatch bar of half the thickness",

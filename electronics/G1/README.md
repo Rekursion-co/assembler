@@ -47,6 +47,8 @@ A gate is 32 x 10 x 4.8 mm with its wires, the bought one 14.5 mm long. Each pla
 
 So **34 of 36 pairs and 6 of 13 surface gates.** The other nine keep the bought one.
 
+**The first line uses the 32 pairs of N02 only.** Their two heads are drawn: [holders](holders/holders.csv), made by `python src/gateholder.py` in `design/`. A head stands on the same screw as the one of today. The board lies in a pocket that is open towards the beam, on tape, and two cable ties hold it. For the other places nobody has drawn a head, and each would save about US$20. [first_sensors.csv](../../planning/first_sensors.csv) says which sensors the first line makes and which it buys.
+
 These figures are for the weakest lamp in its data sheet, 3 mm beside the line. [A maker of light gates](https://bannerengineering.com/ca/en/company/expert-insights/what-is-excess-gain-how-to-use.html) advises 5 times for a slightly dirty place and 10 times for a dirty one.
 
 **Dark surfaces:** X is set on a white card at 15 mm. At 15 mm it sees surfaces that send back 40 % of what white paper does, at 12 mm 31 %, at 10 mm 27 %. White, natural aluminium and bare boards should do. Black plastic, black anodised parts and polished metal at an angle may not. N22 can set a lower limit for one place. Nobody has measured the surfaces of the design.
@@ -67,7 +69,7 @@ Too much light makes the receiver say "beam broken". The machine stops, and noth
 | | |
 |---|---|
 | Size | 29.5 x 10 x 4.8 mm, with wires 32 mm |
-| Fixing | the board has no holes. The bought gates sit in printed holders, and **these need a longer pocket** of 32 x 10 x 4.8 mm. A film insulates the lower side |
+| Fixing | the board has no holes. The bought gates sit in printed holders, and **these need a longer pocket** of 32 x 10 x 4.8 mm. For N02 it is drawn. A film insulates the lower side |
 | Light | leaves and comes in at the top side, away from the wires. Sender and receiver stand face to face, one of them turned round |
 | Wires | three spring terminals for stripped wire of 0.13 to 0.33 mm² (AWG 26 to 22): 24 V, 0 V, OUT |
 | Water and dust | only the cap. Not sealed like the bought one |

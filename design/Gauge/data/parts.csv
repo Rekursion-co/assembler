@@ -229,9 +229,10 @@ no,name,group,make,material,size,kg,usd,note
 228,Spring contact 24,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
 229,Contact board 4,base,buy,contact board,36x1.6x12,0.002,1,
 230,Lock,base,buy,guard lock,42x44x192,0.484,153.6,"locked by a spring, 24 V open it. Also locked without power"
-231,Lock nut plate,base,mill,S275,42x4x156,0.2057,,
-232,Lock spacer,base,mill,EN AW-6082,42x9x10,0.0102,,
+231,Lock spacer,base,mill,EN AW-6082,42x9x10,0.0102,,
+232,Lock nut bar,base,mill,S275,42x9x12,0.0356,,two threads M5
 233,Lock spacer 2,base,mill,EN AW-6082,42x9x10,0.0102,,
-234,Key arm,base,mill,S275,40x5x142,0.2229,,
-235,Key carrier,base,mill,EN AW-6082,38x37.8x13.7,0.0398,,
-236,Lock key,base,buy,lock key,71.5x15x6,0.03,7.6,
+234,Lock nut bar 2,base,mill,S275,42x9x12,0.0356,,two threads M5
+235,Key arm,base,mill,S275,40x5x142,0.2229,,
+236,Key carrier,base,mill,EN AW-6082,38x37.8x13.7,0.0398,,
+237,Lock key,base,buy,lock key,71.5x15x6,0.03,7.6,
