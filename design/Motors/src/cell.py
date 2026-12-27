@@ -1401,7 +1401,7 @@ def floor(c):
     c.hold(legs, p, 'eight M6')
     f = c.buy('Filter box', 'base', box(5480, 5780, 120, 420, 28, 528), 'filter box')
     c.hold(f, p, 'four M6')
-    fan = c.buy('Filter fan', 'base', box(5580, 5680, 220, 320, 530, 570), 'M36', note='M36F, printed wheel')
+    fan = c.buy('Filter fan', 'base', box(5570, 5690, 210, 330, 530, 570), 'M36', note='M36F, printed wheel')
     c.hold(fan, f, 'four M4')
     h = c.buy('Air pump head', 'base', box(5480, 5640, 450, 570, 60, 220), 'air pump head')
     m = c.buy('Air pump motor', 'base', box(5642, 5719, 480, 540, 110, 170), 'M60')

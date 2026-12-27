@@ -419,7 +419,7 @@ no,name,group,make,material,size,kg,usd,note
 418,Cell cabinet,base,buy,cabinet 600x400x210,600x210x400,14.0,112,
 419,Cabinet frame,base,mill,EN AW-6082,644x230x612,15.2021,,
 420,Filter box,base,buy,filter box,300x300x500,7.0,111.9,
-421,Filter fan,base,buy,M36,100x100x40,0.1,19.4,"M36F, printed wheel"
+421,Filter fan,base,buy,M36,120x120x40,0.1,19.4,"M36F, printed wheel"
 422,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
 423,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
 424,Air pump cradle,base,mill,EN AW-6082,252x128x28,2.4386,,

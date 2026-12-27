@@ -652,7 +652,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 419,Cabinet frame,add,box,4808,110,28,4828,340,640,0,0
 419,Cabinet frame,add,box,5432,110,28,5452,340,640,0,0
 420,Filter box,add,box,5480,120,28,5780,420,528,0,0
-421,Filter fan,add,box,5580,220,530,5680,320,570,0,0
+421,Filter fan,add,box,5570,210,530,5690,330,570,0,0
 422,Air pump head,add,box,5480,450,60,5640,570,220,0,0
 423,Air pump motor,add,box,5642,480,110,5719,540,170,0,0
 424,Air pump cradle,add,box,5478,446,30,5730,574,58,0,0

@@ -1213,6 +1213,27 @@ pub fn list() -> Vec<Fault> {
         "motormaking.paid",
     );
 
+    // the box of its laser
+    let box_ = "Motors/data/shapes.csv";
+    plant(
+        "a wall of the laser box that ends 12 mm above the shelf",
+        box_,
+        first(is("name", "West wall"), set("z0", "927")),
+        "laserbox.light",
+    );
+    plant("a mirror 3 mm beside the beam", box_, first(is("name", "Bridge mirror"), more("z0", 6.0)), "laserbox.beam");
+    plant("a scrap drawer of thin sheet", box_, first(is("name", "Drawer floor"), more("z0", 6.5)), "laserbox.stop");
+    plant(
+        "a channel for the cables half as high",
+        box_,
+        first(is("name", "Back channel"), more("z1", -110.0)),
+        "laserbox.ducts",
+    );
+    plant("carriages that tilt twice as much", process, value("stage_tilt_mrad", 2.0), "laserbox.tilt");
+    plant("a fibre that needs a bend of 300 mm", process, value("fibre_bend_mm", 1.5), "laserbox.bend");
+    plant("a draught that needs twice the air at the door", process, value("door_air_m_s", 2.0), "laserbox.smoke");
+    plant("scrap that lies five times as loose", process, value("scrap_fill", 0.2), "laserbox.drawer");
+
     // the mill cell
     let (parts, shapes, screws) = ("Mill/data/parts.csv", "Mill/data/shapes.csv", "Mill/data/screws.csv");
     let (moves, axes) = ("Mill/data/moves.csv", "Mill/data/axes.csv");

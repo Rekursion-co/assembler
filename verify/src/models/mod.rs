@@ -23,6 +23,7 @@ pub mod gearboxes;
 pub mod gerber;
 pub mod hatches;
 pub mod heat;
+pub mod laserbox;
 pub mod lifting;
 pub mod light_gate;
 pub mod linear;
@@ -58,7 +59,7 @@ pub mod vision;
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 42] = [
+pub const ALL: [(&str, Model); 43] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -86,6 +87,7 @@ pub const ALL: [(&str, Model); 42] = [
     ("maker", maker::run),
     ("motorcell", motorcell::run),
     ("motormaking", motormaking::run),
+    ("laserbox", laserbox::run),
     ("longmill", longmill::run),
     ("long_chatter", longmill::depths),
     ("long_milling", longmill::work),
