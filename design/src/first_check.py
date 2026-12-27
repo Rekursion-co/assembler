@@ -73,9 +73,9 @@ def buyable(P, X, B):
     bad = []
     answers = first_order.answers()
     bad += [f"order.csv {r['no']}: the lathe cell takes the place of {r['item']}" for r in X['order.csv'] if r['item'] in first_order.NOT_HERE]  # fmt: skip
-    lumps = [r for r in X['order.csv'] if r['open'].startswith(first_order.LUMP)]
-    if any(r['group'] == 'wiring of the cells' for r in X['order.csv']) and len(lumps) != len(table('inputs/first_wiring.csv')):  # fmt: skip
-        bad.append(f'order.csv: {len(lumps)} lump sums are marked, inputs/first_wiring.csv has others too')
+    if any(r['group'] == 'wiring of the cells' for r in X['order.csv']):
+        said = {(r['group'][5:], r['item']) for r in X['order.csv'] if r['open'].startswith(first_order.LUMP)}
+        bad += [f'order.csv: {i} of the cell {c} is a lump sum and does not say so' for c, i in sorted(first_order.lumps() - said)]  # fmt: skip
     for r in X['order.csv']:
         n, how = f"order.csv {r['no']} {r['item']}", r['how']
         if how not in HOW:

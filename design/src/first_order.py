@@ -1033,10 +1033,9 @@ def rows(B):
                     continue
             out.append(x)
     wires = cell_wiring()
-    for t in table('inputs/first_wiring.csv') if wires else []:
-        for r in out:
-            if (r['group'], r['item']) == ('cell ' + t['cell'], t['item']):
-                r['open'] = f'{LUMP} "wiring of the cells"'
+    for r in out if wires else []:
+        if (r['group'][5:], r['item']) in lumps() and r['group'].startswith('cell '):
+            r['open'] = f'{LUMP} "wiring of the cells"'
     out += wires
     for r in out:
         if answers().get(r['source']) in buying.DEAD:
@@ -1050,6 +1049,12 @@ def cabinet_terminals(T):
 
 WIRING, LUMP = 'Electrical/Cells/buying.csv', 'a lump sum: do not order it, the single parts stand in the group'
 LATER = 'wiring of the cells, not in the price plan'
+
+
+def lumps():
+    """(cell, item) of every line of the cells that the single parts of the wiring replace: inputs/cell_replaces.csv, and what it does not name."""
+    T = [r for p in ('inputs/cell_replaces.csv', 'inputs/first_wiring.csv') if there(p) for r in table(p)]
+    return {(r['cell'], r['item']) for r in T}
 
 
 def cell_wiring():

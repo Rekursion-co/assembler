@@ -1,23 +1,4 @@
 cell,item,why
-Motors,control and safety,"modules, contactors and buttons stand one by one"
-Motors,cables,every cable stands with its length
 Motors,CL57E-4A,"the motors share fewer drives, some of them our own D4"
-Mill,control and safety,"modules, contactors and buttons stand one by one"
-Mill,cables,every cable stands with its length
 Mill,CL57E-4A,"the motors share fewer drives, some of them our own D4"
-Mill,drive of the spindle,ODrive Pro
-Mill,supply 48 V 1500 W of the spindle,UHP-1500-48
-Mill,supply 48 V 500 W of the suction,UHP-500-48
-Lathe,control and safety,"modules, contactors and buttons stand one by one"
-Lathe,cables,every cable stands with its length
-Lathe,CL57E-4A,"the motors share fewer drives, some of them our own D4"
-Lathe,drive of the wheel,ODrive Pro
-Lathe,drive of the work,ODrive S1
-Lathe,supply 48 V 1000 W,UHP-1000-48
-Gauge,step drive D4,the same drive
-Gauge,step drive CL57E-4A,the same drive
-Gauge,drives of cutter and brush,BLD-70B
-Gauge,input board,the board IB
-Gauge,supply 48 V 240 W,UHP-500-48
-Gauge,stop relay and locks,"modules, contactors and buttons stand one by one. Compare the locks"
-Gauge,cables,every cable stands with its length
+Lathe,CL57E-4A,"the motors share fewer drives, all of them our own D4"
