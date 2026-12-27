@@ -1,4 +1,4 @@
-//! The tray lifts of design/Lift: bodies and moves, how level the tray arrives, what holds it, what a person can reach, price.
+//! The tray lift of design/Lift: bodies and moves, how level the tray arrives, what holds it, what a person can reach, price.
 
 use std::f64::consts::PI;
 
@@ -356,7 +356,7 @@ fn money(d: &Design) -> Vec<Finding> {
             p(d, "set_aside_usd"),
         )
         .worst(all.at)
-        .basis("own parts at the price of their material. The price of each cell counts this for its lift"),
+        .basis("own parts at the price of their material. The price of the axis cell counts this"),
         most("lifting.trip", "Minutes for one trip up", round(trip / speed / 60.0, 1), "min", 3.0)
             .basis(format!("{:.0} trays a day", p(d, "trips_a_day"))),
     ]

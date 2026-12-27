@@ -94,6 +94,7 @@ HAND = dict(
     MILL=0.4,
     CELL=0.0,  # clamping is counted in design/Mill
     GAUGE=0.2,  # trays of the gauge cell. design/Gauge/src/work.py puts in its own count
+    AXES=0.0,  # trays of the axis cell are counted with the hours at the bench
     TURN=0.5,
     SAWB=0.5,
     SAWP=0.5,
@@ -149,6 +150,20 @@ def to_gauge(jobs, reach):
         at = max(i for i, (k, _) in enumerate(v[1]) if k == 'INSPECT')
         # the look at the end stays for what the inspection plan still asks of people
         v[1] = [q for q in v[1][:at] if q[0] != 'FINISH'] + [('GAUGE', s), ('INSPECT', 0.0)] + v[1][at + 1 :]
+
+
+def axes_reach(case):
+    """Hours at the axes of each machine: of the cell, and of people who need less after it. Used only if a case gives the plan a place
+    AXES. The plan of the line has none. case: poor, expected or best, with 'first' behind it for the first line."""
+    count, first = case.split()[0], case.endswith('first')
+    return {
+        r['machine']: (
+            float(r['cell_h']),
+            float(r['takes_h']) - float(r['people_h']) - (float(r['first_h']) if first else 0),
+        )
+        for r in rd(H / 'Axis/data/work.csv')
+        if r['count'] == count
+    }
 
 
 def which_saw(stock, material):
@@ -614,6 +629,15 @@ def run(D, cfg, seed=0, log=None):
                 float(mach[mod[s]]['assembly_h']) + float(mach[mod[s]].get('stage_h', 0)) if real(s) else 6.0,
                 1,
             )
+    if 'AXES' in cap:  # the cell takes the axes of one machine after the other, as soon as its parts are there
+        axes, t_ = axes_reach(cfg.get('axes', 'expected')), 0.0
+        for q in sorted(tasks, key=lambda q: q[0]):
+            if real(q[4]) and mod[q[4]] in axes:
+                cell_h, less = axes[mod[q[4]]]
+                t_ = staff.add(max(t_, q[0]), cell_h * 3600)
+                busy['AXES'] += cell_h * 3600
+                q[0] = t_
+                q[5] -= less
     sent = set()
 
     def into():  # what may go into the line now: frames stand, machine tested or bench built, the stations it needs are there

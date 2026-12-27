@@ -469,7 +469,7 @@ fn hidden(d: &Design) -> Finding {
     for r in d.rows("inputs/kits_to_buy.csv").iter() {
         look("kits_to_buy.csv", &r["item"], "");
     }
-    for cell in ["Motors", "Mill", "Lathe", "Gauge", "Lift", "Linear", "Extractor"] {
+    for cell in ["Motors", "Mill", "Lathe", "Gauge", "Axis", "Lift", "Linear", "Extractor"] {
         for r in d.rows(&format!("{cell}/data/parts.csv")).iter().filter(|r| &r["make"] == "buy") {
             look(&format!("{cell}/parts.csv"), &r["material"], "");
         }

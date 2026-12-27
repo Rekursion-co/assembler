@@ -10,8 +10,8 @@ hold_angle_deg,2.5,deg,"a screw of up to about 2.4 degrees holds itself safely: 
 lean_N,300,N,a person leans on the shaft at 1.1 m. Assumed
 level_mm,0.5,mm,step between the strips of the lift and those of the cell
 bronze_MPa,5,MPa,"pressure on the thread of a slow bronze nut, usual value"
-trips_a_day,16,,two trays an hour in one shift. Assumed, more than the three cells need
+trips_a_day,16,,two trays an hour in one shift. Assumed, more than the axis cell needs
 screw_mm,16,mm,threaded rod
 pitch_mm,2,mm,"threaded rod, one start"
-set_aside_usd,500,USD,what the price of each of the three cells counts for its lift
+set_aside_usd,500,USD,what the price of the axis cell may count for its lift
 tie_N_per_m,200000,N/m,"two angles from the mast through the guard to the frame of the line at 1.9 m. Guess, taken low"

@@ -1,7 +1,8 @@
-"""Writes the moves of the lifts: data/moves.csv, data/pieces.csv and data/around.csv.
+"""Writes the moves of the lift: data/moves.csv, data/pieces.csv and data/around.csv.
 
-python design/Lift/src/program.py [--check]. Each lift brings a full tray up, the cell pulls it in and gives it back, and the tray
-comes down. The checks in verify/ play these moves and look for collisions with the shaft, the guard and the frame.
+python design/Lift/src/program.py [--check]. The lift brings a full tray up, the cell pulls it in and gives it back, and the tray
+comes down. The checks in verify/ play these moves and look for collisions with the shaft, the guard, the frame and the
+fixed parts of the axis cell.
 """
 
 import sys
@@ -58,8 +59,17 @@ def surroundings(places):
         around.NEAR = np.array(near, float)
         around.main()
         rows += table('data/around.csv')
+        rows += [dict(of='axis cell', **b) for b in axis_cell()] if r['serves'].startswith('design/Axis') else []
         rows += [dict(of='guard', x0=a, y0=b, z0=c, x1=d, y1=e, z1=f) for a, b, c, d, e, f in guard(r)]
     write('data/around.csv', rows)
+
+
+def axis_cell():
+    """Fixed bodies of the axis cell that reach out of the line: the arms and strips that take the tray over."""
+    path = HOME.parent / 'Axis/data'
+    fixed = {q['no'] for q in table(path / 'parts.csv') if q['group'] == 'base'}
+    keys = ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')
+    return [{k: q[k] for k in keys} for q in table(path / 'shapes.csv') if q['no'] in fixed and q['shape'] == 'box' and q['what'] == 'add' and float(q['y0']) < 0]  # fmt: skip
 
 
 def guard(r):
@@ -90,7 +100,7 @@ def check():
     before = {n: read(n) for n in names}
     main()
     old = [n.name for n in names if read(n) != before[n]]
-    print('files of the program of the lifts that were old:', ', '.join(old) or 'none')
+    print('files of the program of the lift that were old:', ', '.join(old) or 'none')
     return cell.check() or bool(old)
 
 

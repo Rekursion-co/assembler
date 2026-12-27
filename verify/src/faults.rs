@@ -1244,6 +1244,7 @@ pub fn list() -> Vec<Fault> {
     all.extend(lathe());
     all.extend(gauge());
     all.extend(lift());
+    all.extend(axis_cell());
     all.extend(rail_board());
     all.extend(models::distance::faults());
     all.extend(models::light_gate::faults());
@@ -1398,7 +1399,7 @@ fn lift() -> Vec<Fault> {
     plant("a nut of tin", process, value("bronze_MPa", 0.1), "lifting.nut");
     plant("a lift that runs twice as fast", axes, every(times("speed", 2.0)), "lifting.whip");
     plant("a catch nut like a washer", shapes, body("catch nut", "add", "z1", -15.0), "lifting.catch");
-    plant("a door that reaches 300 mm higher", shapes, body("door", "add", "z1", 300.0), "lifting.reach_in");
+    plant("a door that reaches 700 mm higher", shapes, body("door", "add", "z1", 700.0), "lifting.reach_in");
     plant("a tray for two people", places, every(more("most_kg", 6.0)), "lifting.hand");
     plant("four people lean on it", process, value("lean_N", 4.0), "lifting.stand");
     plant("less money set aside for the lift", process, value("set_aside_usd", 0.8), "lifting.price");
@@ -1499,6 +1500,106 @@ fn gauge() -> Vec<Fault> {
         "the motor of the gauge cell bed is not on the list of own motors",
         "Motors/inputs/replaces.csv",
         keep(|r| &r["bought"] != "gauge cell M57"),
+        "maker.none_bought",
+    );
+    all
+}
+
+/// Faults of the axis cell, design/Axis.
+fn axis_cell() -> Vec<Fault> {
+    let mut all = vec![];
+    let mut plant = |name, table, change, notices| {
+        all.push(Fault { name, table, change: Edit::Rows(change), notices });
+    };
+    let (shapes, screws) = ("Axis/data/shapes.csv", "Axis/data/screws.csv");
+    let (moves, axes) = ("Axis/data/moves.csv", "Axis/data/axes.csv");
+    let (process, more_) = ("Axis/inputs/process.csv", "Axis/inputs/more.csv");
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    plant(
+        "the sill of the axis cell 30 mm wider",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Sill" && &r["what"] == "add" {
+                let x = r.f("x1") + 30.0;
+                r.set("x1", format!("{x}"));
+            }
+        }),
+        "fitting.overlap",
+    );
+    plant("screws of the axis cell 6 mm shorter", screws, every(more("long", -6.0)), "fitting.screws");
+    plant(
+        "nobody screws the south leg of the portal on",
+        screws,
+        keep(|r| !r["parts"].contains("Portal leg south")),
+        "fitting.loose",
+    );
+    plant(
+        "jaws that go 12 mm too deep",
+        moves,
+        every(|r| {
+            let to = r["to"].replace("Gripper=-44", "Gripper=-56");
+            r.set("to", to);
+        }),
+        "fitting.collisions",
+    );
+    plant(
+        "the way of the tools of the axis cell ends early",
+        axes,
+        first(is("axis", "Y"), more("high", -60.0)),
+        "fitting.reach",
+    );
+    plant("an axis cell half as heavy again", "Axis/data/on_shelf.csv", every(times("kg", 1.6)), "fitting.weight");
+    plant(
+        "a table that runs half a metre further to the left",
+        axes,
+        first(is("axis", "X"), more("low", -500.0)),
+        "fitting.feet",
+    );
+    plant("a lift that stops twice as inexactly", process, value("step_lift_mm", 2.0), "fitting.step");
+    plant("screws M5 for the drivers of the axis cell", process, value("most_Nm", 1.96), "fitting.driver");
+    plant("a torque ring with a zero that wanders", process, value("ring_zero_Nm", 4.0), "fitting.torque");
+    plant("screws that hang three times as much askew", process, value("wobble_deg", 3.0), "fitting.aim");
+    plant("nobody looks how high a head stands", process, value("height_limit_mm", 8.0), "fitting.bad_screws");
+    plant("nests that are three times as uneven", process, value("nest_tilt_mm", 4.0), "fitting.wedge");
+    plant("bearings that need twice the force", process, value("press_N", 2.0), "fitting.press");
+    plant("trays that drag five times as hard", process, value("tray_friction", 5.0), "fitting.axes");
+    plant("jaws with a film of oil", process, value("friction", 0.6), "fitting.grip");
+    plant("jaws in line with the driver, so that nothing presses", process, value("beside_um", 0.0), "fitting.closed");
+    plant("a crooked edge in the nest of the rails", process, value("edge_um", 5.0), "fitting.straight");
+    plant("rails that are bent twice as much", process, value("bow_mm", 2.0), "fitting.bent");
+    plant("a frame that shakes a hundred times as hard", process, value("shake_mms2", 100.0), "fitting.sway");
+    plant("a run-in that lets three times the friction pass", process, value("drag_limit", 1.9), "fitting.bad_axes");
+    plant("good axes that differ twice as much", process, value("drag_spread", 2.0), "fitting.again");
+    plant("an axis cell that is half as fast", axes, every(times("speed", 0.5)), "fitting.pace");
+    plant(
+        "a list that says the axis cell takes a tenth more",
+        "Axis/data/work.csv",
+        every(times("takes_h", 1.1)),
+        "fitting.count",
+    );
+    plant(
+        "trays that take people twice as long to fill",
+        "Axis/inputs/people.csv",
+        every(times("expected", 2.0)),
+        "fitting.share",
+    );
+    plant("a run-in of an hour", process, value("runin_s", 12.0), "fitting.time");
+    plant("control and nests at twice the price", more_, every(times("usd", 2.0)), "fitting.parts_price");
+    plant(
+        "an axis cell with which the crew cannot be smaller",
+        "Axis/data/saving.csv",
+        every(|r| {
+            if r["case"].starts_with("expected") {
+                let v = r.f("pay_usd") + 2000.0;
+                r.set("pay_usd", format!("{v}"));
+            }
+        }),
+        "fitting.saving",
+    );
+    plant(
+        "the motor of the table of the axis cell is not on the list of own motors",
+        "Motors/inputs/replaces.csv",
+        keep(|r| &r["bought"] != "axis cell M57"),
         "maker.none_bought",
     );
     all

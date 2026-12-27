@@ -479,7 +479,7 @@ fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
     let (mut material, mut bought, mut steel, mut copper) = (0.0, 0.0, 0.0, 0.0);
     let own = d.rows("Motors/data/motors.csv");
     // the motors of the cells and extractors are in the prices of those
-    let own_units = ["mill cell", "lathe cell", "gauge cell", "tray lift", "motor cell", "shop"];
+    let own_units = ["mill cell", "lathe cell", "gauge cell", "axis cell", "tray lift", "motor cell", "shop"];
     let replaces = d.rows("Motors/inputs/replaces.csv");
     for r in replaces.iter().filter(|r| !own_units.contains(&&r["kind"])) {
         let (n, c) = (r.f("pieces"), core_of(all, &r["made"]));

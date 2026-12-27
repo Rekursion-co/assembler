@@ -28,6 +28,7 @@ mill [stiff, proof]     the same for the mill cell of design/Mill. stiff writes 
 linear                  the same for our own linear unit of design/Linear
 lathe                   the same for the lathe cell of design/Lathe
 gauge                   the same for the gauge cell of design/Gauge
+axis                    the same for the axis cell of design/Axis
 motors                  the motors that the factory makes, writes design/Motors/data
 oven [--search]         the solder recipe in the simulated oven. --search looks for a better one, --picture draws it";
 
@@ -86,6 +87,11 @@ fn main() -> ExitCode {
         }
         "gauge" => models::gauging::every(&d),
         "lift" => models::lifting::every(&d),
+        "axis" if rest.iter().any(|r| r == "stiff") => {
+            models::fitting::stiff(&d);
+            true
+        }
+        "axis" => models::fitting::every(&d),
         "motors" => models::maker::write(&d),
         "oven" => oven(&d, rest),
         _ => {

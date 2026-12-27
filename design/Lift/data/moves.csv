@@ -2,30 +2,10 @@ motor,step,station,what,to,act,piece,by
 Axis lift,1,shaft,waits at the bottom,Axis lift=0,,,
 Axis lift,2,shaft,a person puts the tray on the strips and shuts the door,,make,tray,0 0 0
 Axis lift,3,shaft,a person puts the tray on the strips and shuts the door,,put,tray,Axis lift
-Axis lift,4,shaft,goes up,Axis lift=1440,,,
+Axis lift,4,shaft,goes up,Axis lift=1525,,,
 Axis lift,5,shaft,the cell pulls the tray in,,put,tray,base
 Axis lift,6,shaft,the cell pulls the tray in,,gone,tray,
-Axis lift,7,shaft,waits at the cell,Axis lift=1440,,,
+Axis lift,7,shaft,waits at the cell,Axis lift=1525,,,
 Axis lift,8,shaft,the cell pushes the tray out,,make,tray at the top,0 0 0
 Axis lift,9,shaft,the cell pushes the tray out,,put,tray at the top,Axis lift
 Axis lift,10,shaft,comes down,Axis lift=0,,,
-Cable lift,1,shaft,waits at the bottom,Cable lift=0,,,
-Cable lift,2,shaft,a person puts the tray on the strips and shuts the door,,make,tray,0 0 0
-Cable lift,3,shaft,a person puts the tray on the strips and shuts the door,,put,tray,Cable lift
-Cable lift,4,shaft,goes up,Cable lift=1440,,,
-Cable lift,5,shaft,the cell pulls the tray in,,put,tray,base
-Cable lift,6,shaft,the cell pulls the tray in,,gone,tray,
-Cable lift,7,shaft,waits at the cell,Cable lift=1440,,,
-Cable lift,8,shaft,the cell pushes the tray out,,make,tray at the top,0 0 0
-Cable lift,9,shaft,the cell pushes the tray out,,put,tray at the top,Cable lift
-Cable lift,10,shaft,comes down,Cable lift=0,,,
-Gear lift,1,shaft,waits at the bottom,Gear lift=0,,,
-Gear lift,2,shaft,a person puts the tray on the strips and shuts the door,,make,tray,0 0 0
-Gear lift,3,shaft,a person puts the tray on the strips and shuts the door,,put,tray,Gear lift
-Gear lift,4,shaft,goes up,Gear lift=1050,,,
-Gear lift,5,shaft,the cell pulls the tray in,,put,tray,base
-Gear lift,6,shaft,the cell pulls the tray in,,gone,tray,
-Gear lift,7,shaft,waits at the cell,Gear lift=1050,,,
-Gear lift,8,shaft,the cell pushes the tray out,,make,tray at the top,0 0 0
-Gear lift,9,shaft,the cell pushes the tray out,,put,tray at the top,Gear lift
-Gear lift,10,shaft,comes down,Gear lift=0,,,

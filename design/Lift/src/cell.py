@@ -1,8 +1,8 @@
-"""Draws the tray lifts of the high shelves: parts, screws and axes. Writes data/parts.csv, shapes.csv, screws.csv, held.csv and axes.csv.
+"""Draws the tray lift: parts, screws and axes. Writes data/parts.csv, shapes.csv, screws.csv, held.csv and axes.csv.
 
-python design/Lift/src/cell.py [--check]. World of the factory in mm, z up. Three lifts of one drawing stand outside the guard. Each brings
-a tray from the height of the hands up to a cell on a high shelf, so nobody opens the line or climbs with a load.
-inputs/places.csv says where each lift stands and how long and heavy its tray is. In the drawing of a lift u runs from the inner end of the
+python design/Lift/src/cell.py [--check]. World of the factory in mm, z up. The lift stands outside the guard and brings
+a tray from the height of the hands up to a cell high in the line, so nobody opens the line or climbs with a load.
+inputs/places.csv says where it stands and how long and heavy its tray is. Another row there draws another lift, in front or at the right end. In the drawing of a lift u runs from the inner end of the
 tray away from the line, v across, w up.
 """
 
@@ -149,7 +149,7 @@ def lift(c, r):
         k = add(s, g, b, 'sheet', PLY, cut=cut)
         c.hold(k, posts[0] if s != 'wall out' else posts[2], 'M6 rivet nuts every 250 mm')
     if zt > 2200:  # the guard is the inner wall. Above it a sheet closes the shaft
-        k = add('wall in', g, p.box(a0, a0 + 1.5, b0 + WALL, b1 - WALL, 2170, zt), 'sheet', ST, cut=[p.box(a0 - 1, a0 + 2, -160, 160, up - 14, up + high + 12)])  # fmt: skip
+        k = add('wall in', g, p.box(a0, a0 + 1.5, b0 + WALL, b1 - WALL, 2170, zt), 'sheet', ST, cut=[p.box(a0 - 1, a0 + 2, -160, 160, up - 32, up + high + 12)])  # fmt: skip
         c.hold(k, posts[0], 'rivets')
     door = add('door', g, p.box(a1 - WALL, a1, -164, 164, LOW - 39, LOW + high + 89), 'sheet', 'polycarbonate')
     c.hold(door, posts[2], 'hinge below, opens down to a table for the tray')
@@ -185,7 +185,7 @@ def check():
     before = {n: read(n) for n in names}
     main()
     old = [n.name for n in names if read(n) != before[n]]
-    print('files of the lifts that were old:', ', '.join(old) or 'none')
+    print('files of the lift that were old:', ', '.join(old) or 'none')
     return bool(old)
 
 

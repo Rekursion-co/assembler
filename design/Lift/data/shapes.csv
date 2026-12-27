@@ -1,210 +1,74 @@
 no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
-1,Axis lift foot,add,box,1301,-662,0,1601,-362,10,0,0
-1,Axis lift foot,cut,rod,1326,-387,-1,1326,-387,11,5.5,0
-1,Axis lift foot,cut,rod,1576,-387,-1,1576,-387,11,5.5,0
-1,Axis lift foot,cut,rod,1326,-637,-1,1326,-637,11,5.5,0
-1,Axis lift foot,cut,rod,1576,-637,-1,1576,-637,11,5.5,0
-2,Axis lift mast,add,box,1411,-552,10,1491,-472,2380,0,0
-2,Axis lift mast,cut,box,1414,-549,9,1488,-475,2381,0,0
-3,Axis lift anchor,add,rod,1326,-387,0,1326,-387,26,5,0
-4,Axis lift anchor 2,add,rod,1576,-387,0,1576,-387,26,5,0
-5,Axis lift anchor 3,add,rod,1326,-637,0,1326,-637,26,5,0
-6,Axis lift anchor 4,add,rod,1576,-637,0,1576,-637,26,5,0
-7,Axis lift slide front,add,box,1397,-572,550,1407,-452,890,0,0
-8,Axis lift slide back,add,box,1495,-572,550,1505,-452,890,0,0
-9,Axis lift slide left,add,box,1407,-468,550,1495,-452,890,0,0
-10,Axis lift shoe,add,box,1426,-471.9,560,1476,-468,610,0,0
-11,Axis lift shoe 2,add,box,1426,-471.9,830,1476,-468,880,0,0
-12,Axis lift slide right,add,box,1407,-572,550,1495,-556,890,0,0
-13,Axis lift shoe 3,add,box,1426,-556,560,1476,-552.1,610,0,0
-14,Axis lift shoe 4,add,box,1426,-556,830,1476,-552.1,880,0,0
-15,Axis lift shoe 5,add,box,1407,-537,560,1410.9,-487,610,0,0
-16,Axis lift shoe 6,add,box,1491.1,-537,560,1495,-487,610,0,0
-17,Axis lift shoe 7,add,box,1407,-537,830,1410.9,-487,880,0,0
-18,Axis lift shoe 8,add,box,1491.1,-537,830,1495,-487,880,0,0
-19,Axis lift beam,add,box,1357,-926,840,1397,-98,880,0,0
-19,Axis lift beam,cut,box,1360,-927,843,1394,-97,877,0,0
+1,Axis lift foot,add,box,1301,-587,0,1601,-287,10,0,0
+1,Axis lift foot,cut,rod,1326,-312,-1,1326,-312,11,5.5,0
+1,Axis lift foot,cut,rod,1576,-312,-1,1576,-312,11,5.5,0
+1,Axis lift foot,cut,rod,1326,-562,-1,1326,-562,11,5.5,0
+1,Axis lift foot,cut,rod,1576,-562,-1,1576,-562,11,5.5,0
+2,Axis lift mast,add,box,1411,-477,10,1491,-397,2465,0,0
+2,Axis lift mast,cut,box,1414,-474,9,1488,-400,2466,0,0
+3,Axis lift anchor,add,rod,1326,-312,0,1326,-312,26,5,0
+4,Axis lift anchor 2,add,rod,1576,-312,0,1576,-312,26,5,0
+5,Axis lift anchor 3,add,rod,1326,-562,0,1326,-562,26,5,0
+6,Axis lift anchor 4,add,rod,1576,-562,0,1576,-562,26,5,0
+7,Axis lift slide front,add,box,1397,-497,550,1407,-377,890,0,0
+8,Axis lift slide back,add,box,1495,-497,550,1505,-377,890,0,0
+9,Axis lift slide left,add,box,1407,-393,550,1495,-377,890,0,0
+10,Axis lift shoe,add,box,1426,-396.9,560,1476,-393,610,0,0
+11,Axis lift shoe 2,add,box,1426,-396.9,830,1476,-393,880,0,0
+12,Axis lift slide right,add,box,1407,-497,550,1495,-481,890,0,0
+13,Axis lift shoe 3,add,box,1426,-481,560,1476,-477.1,610,0,0
+14,Axis lift shoe 4,add,box,1426,-481,830,1476,-477.1,880,0,0
+15,Axis lift shoe 5,add,box,1407,-462,560,1410.9,-412,610,0,0
+16,Axis lift shoe 6,add,box,1491.1,-462,560,1495,-412,610,0,0
+17,Axis lift shoe 7,add,box,1407,-462,830,1410.9,-412,880,0,0
+18,Axis lift shoe 8,add,box,1491.1,-462,830,1495,-412,880,0,0
+19,Axis lift beam,add,box,1357,-776,840,1397,-98,880,0,0
+19,Axis lift beam,cut,box,1360,-777,843,1394,-97,877,0,0
 20,Axis lift arm,add,box,1046,-148,860,1357,-108,890,0,0
 20,Axis lift arm,cut,box,1045,-145,863,1358,-111,887,0,0
-21,Axis lift strip,add,box,1061,-926,890,1071,-91,900,0,0
-22,Axis lift strip 2,add,box,1321,-926,890,1331,-91,900,0,0
-23,Axis lift arm 2,add,box,1046,-404,860,1357,-364,890,0,0
-23,Axis lift arm 2,cut,box,1045,-401,863,1358,-367,887,0,0
-24,Axis lift arm 3,add,box,1046,-660,860,1357,-620,890,0,0
-24,Axis lift arm 3,cut,box,1045,-657,863,1358,-623,887,0,0
-25,Axis lift arm 4,add,box,1046,-916,860,1357,-876,890,0,0
-25,Axis lift arm 4,cut,box,1045,-913,863,1358,-879,887,0,0
-26,Axis lift side guide,add,box,1040,-926,890,1044,-98,922,0,0
-27,Axis lift side guide 2,add,box,1348,-926,890,1352,-98,922,0,0
-28,Axis lift ball stop,add,box,1186,-912,890,1206,-892,899,0,0
-29,Axis lift screw,add,rod,1535,-512,308,1535,-512,2374,8,0
-30,Axis lift head,add,box,1411,-552,2380,1561,-472,2392,0,0
-31,Axis lift head block,add,box,1511,-538,2354,1561,-486,2380,0,0
-31,Axis lift head block,cut,rod,1535,-512,2353,1535,-512,2381,14,0
-32,Axis lift head bearing,add,rod,1535,-512,2356,1535,-512,2364,14,8
-33,Axis lift head bearing 2,add,rod,1535,-512,2364.5,1535,-512,2372.5,14,8
-34,Axis lift motor bracket,add,box,1491,-544,268,1565,-480,276,0,0
-34,Axis lift motor bracket,cut,rod,1535,-512,267,1535,-512,277,19.2,0
-35,Axis lift motor,add,box,1506.8,-540.2,157,1563.2,-483.8,268,0,0
-35,Axis lift motor,add,rod,1535,-512,268,1535,-512,290,4,0
-36,Axis lift coupling,add,rod,1535,-512,280,1535,-512,306,12.5,6.05
-37,Axis lift nut housing,add,box,1505,-540,680,1559,-484,760,0,0
-37,Axis lift nut housing,cut,rod,1535,-512,679,1535,-512,761,14.05,0
-38,Axis lift nut,add,rod,1535,-512,734,1535,-512,758,14,8
-39,Axis lift catch nut,add,rod,1535,-512,714,1535,-512,730,14,8
-40,Axis lift gap switch,add,box,1526,-558,724,1544,-540,744,0,0
-41,Axis lift low switch,add,box,1513,-590,510,1531,-572,530,0,0
-42,Axis lift post,add,box,1005,-108.5,0,1030,-83.5,2470,0,0
-42,Axis lift post,cut,box,1007.5,-106,-1,1027.5,-86,2471,0,0
-43,Axis lift post 2,add,box,1561,-108.5,0,1586,-83.5,2470,0,0
-43,Axis lift post 2,cut,box,1563.5,-106,-1,1583.5,-86,2471,0,0
-44,Axis lift post 3,add,box,1005,-963,0,1030,-938,2470,0,0
-44,Axis lift post 3,cut,box,1007.5,-960.5,-1,1027.5,-940.5,2471,0,0
-45,Axis lift post 4,add,box,1561,-963,0,1586,-938,2470,0,0
-45,Axis lift post 4,cut,box,1563.5,-960.5,-1,1583.5,-940.5,2471,0,0
-46,Axis lift wall out,add,box,996,-972,30,1595,-963,2470,0,0
-46,Axis lift wall out,cut,box,1031,-973,860,1361,-962,1070,0,0
-47,Axis lift wall left,add,box,996,-963,30,1005,-82,2470,0,0
-48,Axis lift wall right,add,box,1586,-963,30,1595,-82,2470,0,0
-49,Axis lift roof,add,box,996,-972,2470,1595,-82,2479,0,0
-50,Axis lift wall in,add,box,1005,-83.5,2170,1586,-82,2470,0,0
-50,Axis lift wall in,cut,box,1036,-84,2326,1356,-81,2432,0,0
-51,Axis lift door,add,box,1032,-972,861,1360,-963,1069,0,0
-52,Axis lift door lock,add,box,1362,-963,940,1396,-929,1020,0,0
-53,Axis lift control box,add,box,1491,-912,60,1581,-812,160,0,0
-54,Cable lift foot,add,box,5129,-442,0,5429,-142,10,0,0
-54,Cable lift foot,cut,rod,5154,-167,-1,5154,-167,11,5.5,0
-54,Cable lift foot,cut,rod,5404,-167,-1,5404,-167,11,5.5,0
-54,Cable lift foot,cut,rod,5154,-417,-1,5154,-417,11,5.5,0
-54,Cable lift foot,cut,rod,5404,-417,-1,5404,-417,11,5.5,0
-55,Cable lift mast,add,box,5239,-332,10,5319,-252,2380,0,0
-55,Cable lift mast,cut,box,5242,-329,9,5316,-255,2381,0,0
-56,Cable lift anchor,add,rod,5154,-167,0,5154,-167,26,5,0
-57,Cable lift anchor 2,add,rod,5404,-167,0,5404,-167,26,5,0
-58,Cable lift anchor 3,add,rod,5154,-417,0,5154,-417,26,5,0
-59,Cable lift anchor 4,add,rod,5404,-417,0,5404,-417,26,5,0
-60,Cable lift slide front,add,box,5225,-352,550,5235,-232,890,0,0
-61,Cable lift slide back,add,box,5323,-352,550,5333,-232,890,0,0
-62,Cable lift slide left,add,box,5235,-248,550,5323,-232,890,0,0
-63,Cable lift shoe,add,box,5254,-251.9,560,5304,-248,610,0,0
-64,Cable lift shoe 2,add,box,5254,-251.9,830,5304,-248,880,0,0
-65,Cable lift slide right,add,box,5235,-352,550,5323,-336,890,0,0
-66,Cable lift shoe 3,add,box,5254,-336,560,5304,-332.1,610,0,0
-67,Cable lift shoe 4,add,box,5254,-336,830,5304,-332.1,880,0,0
-68,Cable lift shoe 5,add,box,5235,-317,560,5238.9,-267,610,0,0
-69,Cable lift shoe 6,add,box,5319.1,-317,560,5323,-267,610,0,0
-70,Cable lift shoe 7,add,box,5235,-317,830,5238.9,-267,880,0,0
-71,Cable lift shoe 8,add,box,5319.1,-317,830,5323,-267,880,0,0
-72,Cable lift beam,add,box,5185,-486,840,5225,-98,880,0,0
-72,Cable lift beam,cut,box,5188,-487,843,5222,-97,877,0,0
-73,Cable lift arm,add,box,4874,-148,860,5185,-108,890,0,0
-73,Cable lift arm,cut,box,4873,-145,863,5186,-111,887,0,0
-74,Cable lift strip,add,box,4889,-486,890,4899,-91,900,0,0
-75,Cable lift strip 2,add,box,5149,-486,890,5159,-91,900,0,0
-76,Cable lift arm 2,add,box,4874,-476,860,5185,-436,890,0,0
-76,Cable lift arm 2,cut,box,4873,-473,863,5186,-439,887,0,0
-77,Cable lift side guide,add,box,4868,-486,890,4872,-98,922,0,0
-78,Cable lift side guide 2,add,box,5176,-486,890,5180,-98,922,0,0
-79,Cable lift ball stop,add,box,5014,-472,890,5034,-452,899,0,0
-80,Cable lift screw,add,rod,5363,-292,308,5363,-292,2374,8,0
-81,Cable lift head,add,box,5239,-332,2380,5389,-252,2392,0,0
-82,Cable lift head block,add,box,5339,-318,2354,5389,-266,2380,0,0
-82,Cable lift head block,cut,rod,5363,-292,2353,5363,-292,2381,14,0
-83,Cable lift head bearing,add,rod,5363,-292,2356,5363,-292,2364,14,8
-84,Cable lift head bearing 2,add,rod,5363,-292,2364.5,5363,-292,2372.5,14,8
-85,Cable lift motor bracket,add,box,5319,-324,268,5393,-260,276,0,0
-85,Cable lift motor bracket,cut,rod,5363,-292,267,5363,-292,277,19.2,0
-86,Cable lift motor,add,box,5334.8,-320.2,157,5391.2,-263.8,268,0,0
-86,Cable lift motor,add,rod,5363,-292,268,5363,-292,290,4,0
-87,Cable lift coupling,add,rod,5363,-292,280,5363,-292,306,12.5,6.05
-88,Cable lift nut housing,add,box,5333,-320,680,5387,-264,760,0,0
-88,Cable lift nut housing,cut,rod,5363,-292,679,5363,-292,761,14.05,0
-89,Cable lift nut,add,rod,5363,-292,734,5363,-292,758,14,8
-90,Cable lift catch nut,add,rod,5363,-292,714,5363,-292,730,14,8
-91,Cable lift gap switch,add,box,5354,-338,724,5372,-320,744,0,0
-92,Cable lift low switch,add,box,5341,-370,510,5359,-352,530,0,0
-93,Cable lift post,add,box,4833,-108.5,0,4858,-83.5,2470,0,0
-93,Cable lift post,cut,box,4835.5,-106,-1,4855.5,-86,2471,0,0
-94,Cable lift post 2,add,box,5389,-108.5,0,5414,-83.5,2470,0,0
-94,Cable lift post 2,cut,box,5391.5,-106,-1,5411.5,-86,2471,0,0
-95,Cable lift post 3,add,box,4833,-523,0,4858,-498,2470,0,0
-95,Cable lift post 3,cut,box,4835.5,-520.5,-1,4855.5,-500.5,2471,0,0
-96,Cable lift post 4,add,box,5389,-523,0,5414,-498,2470,0,0
-96,Cable lift post 4,cut,box,5391.5,-520.5,-1,5411.5,-500.5,2471,0,0
-97,Cable lift wall out,add,box,4824,-532,30,5423,-523,2470,0,0
-97,Cable lift wall out,cut,box,4859,-533,860,5189,-522,1050,0,0
-98,Cable lift wall left,add,box,4824,-523,30,4833,-82,2470,0,0
-99,Cable lift wall right,add,box,5414,-523,30,5423,-82,2470,0,0
-100,Cable lift roof,add,box,4824,-532,2470,5423,-82,2479,0,0
-101,Cable lift wall in,add,box,4833,-83.5,2170,5414,-82,2470,0,0
-101,Cable lift wall in,cut,box,4864,-84,2326,5184,-81,2412,0,0
-102,Cable lift door,add,box,4860,-532,861,5188,-523,1049,0,0
-103,Cable lift door lock,add,box,5190,-523,940,5224,-489,1000,0,0
-104,Cable lift control box,add,box,5319,-492,60,5409,-402,160,0,0
-105,Gear lift foot,add,box,6142,2645,0,6442,2945,10,0,0
-105,Gear lift foot,cut,rod,6167,2670,-1,6167,2670,11,5.5,0
-105,Gear lift foot,cut,rod,6167,2920,-1,6167,2920,11,5.5,0
-105,Gear lift foot,cut,rod,6417,2670,-1,6417,2670,11,5.5,0
-105,Gear lift foot,cut,rod,6417,2920,-1,6417,2920,11,5.5,0
-106,Gear lift mast,add,box,6252,2755,10,6332,2835,1990,0,0
-106,Gear lift mast,cut,box,6255,2758,9,6329,2832,1991,0,0
-107,Gear lift anchor,add,rod,6167,2670,0,6167,2670,26,5,0
-108,Gear lift anchor 2,add,rod,6167,2920,0,6167,2920,26,5,0
-109,Gear lift anchor 3,add,rod,6417,2670,0,6417,2670,26,5,0
-110,Gear lift anchor 4,add,rod,6417,2920,0,6417,2920,26,5,0
-111,Gear lift slide front,add,box,6232,2741,550,6352,2751,890,0,0
-112,Gear lift slide back,add,box,6232,2839,550,6352,2849,890,0,0
-113,Gear lift slide left,add,box,6232,2751,550,6248,2839,890,0,0
-114,Gear lift shoe,add,box,6248,2770,560,6251.9,2820,610,0,0
-115,Gear lift shoe 2,add,box,6248,2770,830,6251.9,2820,880,0,0
-116,Gear lift slide right,add,box,6336,2751,550,6352,2839,890,0,0
-117,Gear lift shoe 3,add,box,6332.1,2770,560,6336,2820,610,0,0
-118,Gear lift shoe 4,add,box,6332.1,2770,830,6336,2820,880,0,0
-119,Gear lift shoe 5,add,box,6267,2751,560,6317,2754.9,610,0,0
-120,Gear lift shoe 6,add,box,6267,2835.1,560,6317,2839,610,0,0
-121,Gear lift shoe 7,add,box,6267,2751,830,6317,2754.9,880,0,0
-122,Gear lift shoe 8,add,box,6267,2835.1,830,6317,2839,880,0,0
-123,Gear lift beam,add,box,6098,2701,840,6486,2741,880,0,0
-123,Gear lift beam,cut,box,6097,2704,843,6487,2738,877,0,0
-124,Gear lift arm,add,box,6108,2390,860,6148,2701,890,0,0
-124,Gear lift arm,cut,box,6111,2389,863,6145,2702,887,0,0
-125,Gear lift strip,add,box,6091,2405,890,6486,2415,900,0,0
-126,Gear lift strip 2,add,box,6091,2665,890,6486,2675,900,0,0
-127,Gear lift arm 2,add,box,6436,2390,860,6476,2701,890,0,0
-127,Gear lift arm 2,cut,box,6439,2389,863,6473,2702,887,0,0
-128,Gear lift side guide,add,box,6098,2384,890,6486,2388,922,0,0
-129,Gear lift side guide 2,add,box,6098,2692,890,6486,2696,922,0,0
-130,Gear lift ball stop,add,box,6452,2530,890,6472,2550,899,0,0
-131,Gear lift screw,add,rod,6292,2879,308,6292,2879,1984,8,0
-132,Gear lift head,add,box,6252,2755,1990,6332,2905,2002,0,0
-133,Gear lift head block,add,box,6266,2855,1964,6318,2905,1990,0,0
-133,Gear lift head block,cut,rod,6292,2879,1963,6292,2879,1991,14,0
-134,Gear lift head bearing,add,rod,6292,2879,1966,6292,2879,1974,14,8
-135,Gear lift head bearing 2,add,rod,6292,2879,1974.5,6292,2879,1982.5,14,8
-136,Gear lift motor bracket,add,box,6260,2835,268,6324,2909,276,0,0
-136,Gear lift motor bracket,cut,rod,6292,2879,267,6292,2879,277,19.2,0
-137,Gear lift motor,add,box,6263.8,2850.8,157,6320.2,2907.2,268,0,0
-137,Gear lift motor,add,rod,6292,2879,268,6292,2879,290,4,0
-138,Gear lift coupling,add,rod,6292,2879,280,6292,2879,306,12.5,6.05
-139,Gear lift nut housing,add,box,6264,2849,680,6320,2903,760,0,0
-139,Gear lift nut housing,cut,rod,6292,2879,679,6292,2879,761,14.05,0
-140,Gear lift nut,add,rod,6292,2879,734,6292,2879,758,14,8
-141,Gear lift catch nut,add,rod,6292,2879,714,6292,2879,730,14,8
-142,Gear lift gap switch,add,box,6320,2870,724,6338,2888,744,0,0
-143,Gear lift low switch,add,box,6352,2857,510,6370,2875,530,0,0
-144,Gear lift post,add,box,6083.5,2349,0,6108.5,2374,2080,0,0
-144,Gear lift post,cut,box,6086,2351.5,-1,6106,2371.5,2081,0,0
-145,Gear lift post 2,add,box,6083.5,2905,0,6108.5,2930,2080,0,0
-145,Gear lift post 2,cut,box,6086,2907.5,-1,6106,2927.5,2081,0,0
-146,Gear lift post 3,add,box,6498,2349,0,6523,2374,2080,0,0
-146,Gear lift post 3,cut,box,6500.5,2351.5,-1,6520.5,2371.5,2081,0,0
-147,Gear lift post 4,add,box,6498,2905,0,6523,2930,2080,0,0
-147,Gear lift post 4,cut,box,6500.5,2907.5,-1,6520.5,2927.5,2081,0,0
-148,Gear lift wall out,add,box,6523,2340,30,6532,2939,2080,0,0
-148,Gear lift wall out,cut,box,6522,2375,860,6533,2705,1050,0,0
-149,Gear lift wall left,add,box,6082,2340,30,6523,2349,2080,0,0
-150,Gear lift wall right,add,box,6082,2930,30,6523,2939,2080,0,0
-151,Gear lift roof,add,box,6082,2340,2080,6532,2939,2089,0,0
-152,Gear lift door,add,box,6523,2376,861,6532,2704,1049,0,0
-153,Gear lift door lock,add,box,6489,2706,940,6523,2740,1000,0,0
-154,Gear lift control box,add,box,6402,2835,60,6492,2925,160,0,0
+21,Axis lift strip,add,box,1061,-776,890,1071,-91,900,0,0
+22,Axis lift strip 2,add,box,1321,-776,890,1331,-91,900,0,0
+23,Axis lift arm 2,add,box,1046,-354,860,1357,-314,890,0,0
+23,Axis lift arm 2,cut,box,1045,-351,863,1358,-317,887,0,0
+24,Axis lift arm 3,add,box,1046,-560,860,1357,-520,890,0,0
+24,Axis lift arm 3,cut,box,1045,-557,863,1358,-523,887,0,0
+25,Axis lift arm 4,add,box,1046,-766,860,1357,-726,890,0,0
+25,Axis lift arm 4,cut,box,1045,-763,863,1358,-729,887,0,0
+26,Axis lift side guide,add,box,1040,-776,890,1044,-98,922,0,0
+27,Axis lift side guide 2,add,box,1348,-776,890,1352,-98,922,0,0
+28,Axis lift ball stop,add,box,1186,-762,890,1206,-742,899,0,0
+29,Axis lift screw,add,rod,1535,-437,308,1535,-437,2459,8,0
+30,Axis lift head,add,box,1411,-477,2465,1561,-397,2477,0,0
+31,Axis lift head block,add,box,1511,-463,2439,1561,-411,2465,0,0
+31,Axis lift head block,cut,rod,1535,-437,2438,1535,-437,2466,14,0
+32,Axis lift head bearing,add,rod,1535,-437,2441,1535,-437,2449,14,8
+33,Axis lift head bearing 2,add,rod,1535,-437,2449.5,1535,-437,2457.5,14,8
+34,Axis lift motor bracket,add,box,1491,-469,268,1565,-405,276,0,0
+34,Axis lift motor bracket,cut,rod,1535,-437,267,1535,-437,277,19.2,0
+35,Axis lift motor,add,box,1506.8,-465.2,157,1563.2,-408.8,268,0,0
+35,Axis lift motor,add,rod,1535,-437,268,1535,-437,290,4,0
+36,Axis lift coupling,add,rod,1535,-437,280,1535,-437,306,12.5,6.05
+37,Axis lift nut housing,add,box,1505,-465,680,1559,-409,760,0,0
+37,Axis lift nut housing,cut,rod,1535,-437,679,1535,-437,761,14.05,0
+38,Axis lift nut,add,rod,1535,-437,734,1535,-437,758,14,8
+39,Axis lift catch nut,add,rod,1535,-437,714,1535,-437,730,14,8
+40,Axis lift gap switch,add,box,1526,-483,724,1544,-465,744,0,0
+41,Axis lift low switch,add,box,1513,-515,510,1531,-497,530,0,0
+42,Axis lift post,add,box,1005,-108.5,0,1030,-83.5,2555,0,0
+42,Axis lift post,cut,box,1007.5,-106,-1,1027.5,-86,2556,0,0
+43,Axis lift post 2,add,box,1561,-108.5,0,1586,-83.5,2555,0,0
+43,Axis lift post 2,cut,box,1563.5,-106,-1,1583.5,-86,2556,0,0
+44,Axis lift post 3,add,box,1005,-813,0,1030,-788,2555,0,0
+44,Axis lift post 3,cut,box,1007.5,-810.5,-1,1027.5,-790.5,2556,0,0
+45,Axis lift post 4,add,box,1561,-813,0,1586,-788,2555,0,0
+45,Axis lift post 4,cut,box,1563.5,-810.5,-1,1583.5,-790.5,2556,0,0
+46,Axis lift wall out,add,box,996,-822,30,1595,-813,2555,0,0
+46,Axis lift wall out,cut,box,1031,-823,860,1361,-812,1070,0,0
+47,Axis lift wall left,add,box,996,-813,30,1005,-82,2555,0,0
+48,Axis lift wall right,add,box,1586,-813,30,1595,-82,2555,0,0
+49,Axis lift roof,add,box,996,-822,2555,1595,-82,2564,0,0
+50,Axis lift wall in,add,box,1005,-83.5,2170,1586,-82,2555,0,0
+50,Axis lift wall in,cut,box,1036,-84,2393,1356,-81,2517,0,0
+51,Axis lift door,add,box,1032,-822,861,1360,-813,1069,0,0
+52,Axis lift door lock,add,box,1362,-813,940,1396,-779,1020,0,0
+53,Axis lift control box,add,box,1491,-762,60,1581,-662,160,0,0

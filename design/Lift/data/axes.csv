@@ -1,4 +1,2 @@
 axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
-Axis lift,Axis lift,base,slide,0 0 1,0 0 0,0,1440.0,0,M57B,2,10,50,1.0,yes,0.19,"brings the tray up, catch nut under the nut",9.854
-Cable lift,Cable lift,base,slide,0 0 1,0 0 0,0,1440.0,0,M57B,2,10,50,1.0,yes,0.19,"brings the tray up, catch nut under the nut",7.674
-Gear lift,Gear lift,base,slide,0 0 1,0 0 0,0,1050.0,0,M57B,2,10,50,1.0,yes,0.19,"brings the tray up, catch nut under the nut",7.674
+Axis lift,Axis lift,base,slide,0 0 1,0 0 0,0,1525.0,0,M57B,2,10,50,1.0,yes,0.19,"brings the tray up, catch nut under the nut",9.331

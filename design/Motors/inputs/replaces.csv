@@ -45,6 +45,10 @@ gauge cell M42P,gauge cell,M42P,3,,"wrist, jaws and back pad"
 gauge cell M36,gauge cell,M36,2,,cutter and brush
 gauge cell M36F,gauge cell,M36F,1,,fan of the suction
 gauge cell M36P,gauge cell,M36P,1,,air pump
+axis cell M57,axis cell,M57,1,,table of design/Axis
+axis cell M42,axis cell,M42,5,,"carriage, both drivers, hook and shutter"
+axis cell M42P,axis cell,M42P,4,,three slides and the jaws
+axis cell A15,axis cell,A15,2,,probe and hook
 shop M60F,shop,M60F,2,,"extractors for fumes and for chips, design/Extractor"
 motor cell M42,motor cell,M42,8,,takes the place of the bought motor with which the cell starts
 motor cell M42P,motor cell,M42P,6,,takes the place of the bought motor with which the cell starts
@@ -55,4 +59,4 @@ motor cell M42B,motor cell,M42B,4,,takes the place of the bought motor with whic
 motor cell M36F,motor cell,M36F,2,,takes the place of the bought motor with which the cell starts
 motor cell M57,motor cell,M57,1,,takes the place of the bought motor with which the cell starts
 motor cell M60,motor cell,M60,1,,takes the place of the bought motor with which the cell starts
-tray lift M57B,tray lift,M57B,3,,"one for each lift of design/Lift, turns the long screw"
+tray lift M57B,tray lift,M57B,1,,turns the long screw of design/Lift
