@@ -314,6 +314,12 @@ pub fn list() -> Vec<Fault> {
         "first_line.table",
     );
     plant(
+        "a step drive of a cell that is taken away twice",
+        "Electrical/Cells/replaces.csv",
+        first(is("item", "CL57E-4A"), set("pieces", "7")),
+        "cost.cell_lumps",
+    );
+    plant(
         "a load cell between two plates without a seat",
         "Units/feeds.csv",
         keep(|r| !r["name"].contains("cell_seat")),

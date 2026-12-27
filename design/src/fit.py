@@ -670,7 +670,7 @@ def main():
         o['used_in'].add(x['machine'])
     for pn, k in (
         ('PLY17', 5),
-    ):  # floor of the aisle: ten panels of film-faced plywood on 13 mm packers, screwed down, with anti-slip strips. Galvanised grating cost 1,590 USD
+    ):  # floor of the aisle: twelve panels of film-faced plywood on 13 mm packers, screwed down, with anti-slip strips. Galvanised grating cost 1,590 USD
         b = BOOK[pn]
         O[pn] = dict(
             maker=b['maker'],

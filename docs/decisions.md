@@ -4,6 +4,8 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-28 | The floor of the aisle goes on to 26 mm before the lift. Whoever works at the motor cell steps down into the bay of the lift | A person has to reach the hatches of lathe cell and gauge cell. The hall side has a post of the frame in front of one hatch | A mock-up shows that 456 mm of free floor are too narrow |
+| 2026-12-28 | Only the datum press gets a load cell. Twelve others are left out | No program reads them, and the blocks round them would carry the force past the cell | Something has to be weighed: F183 |
 | 2026-12-28 | The first line makes its distance sensors and the 32 light gates of the storage, and buys force cells, metal switches and the other gates | Ours do not fit the holders of today. New holders for the force buttons would save US$105, for the metal switches about US$490. The heads of the 32 gates are drawn | F127 is solved for a further kind: its holders are drawn and checked, and N22 has set the first sensors |
 | 2026-12-28 | The back door of the guard stands at the left end, not in the middle. The left end of the guard is 3.1 m high | Two cabinets stood behind the old door. The steps to the aisle lift a person by 0.9 m, and the old guard ended at the height of the hip there | design/Papers/Floor_plan.md |
 | 2026-12-28 | The back wall of the mill cell closes the line, with a mouth of steel strips round it | People load pallets while the line runs. A door there would stop the line each time | The person who signs the guard |

@@ -8,6 +8,7 @@ import copy
 import re
 
 import buying
+import first_frame
 import first_make
 import first_order
 import first_wire
@@ -324,6 +325,8 @@ def frame(P, X, B):
     for r in X['Frame/openings.csv']:
         if r['opens_to'].startswith('hall') and (not r['through'] or min(f(r[k]) for k in ('room_left', 'room_right', 'room_above')) < 0):  # fmt: skip
             bad.append(f"openings.csv: {r['cell']} {r['hatch']} does not fit through the guard")
+        if r['opens_to'].startswith('aisle') and f(r['past_the_floor_mm']) > first_frame.REACH and f(r['room_before_mm']) < first_frame.STAND:  # fmt: skip
+            bad.append(f"openings.csv: nobody reaches {r['cell']} {r['hatch']}")
     G = {r['opening']: r for r in X['Frame/guard.csv']}
     for r in table('inputs/guard_openings.csv'):
         g = G.get(r['id'])
@@ -576,6 +579,16 @@ def plant(P, X, B, build):
         ('line and cells are too much for the building', lambda Y: put(Y, E + 'phases.csv', dict(together_A='41'))),
         ('a machine stands where a cell does', lambda Y: put(Y, 'Frame/cells.csv', dict(stands_in_the_way='N19'))),
         ('a hatch does not fit through the guard', lambda Y: put(Y, 'Frame/openings.csv', dict(room_left='-3'), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
+        (
+            'a hatch that nobody reaches',
+            lambda Y: put(
+                Y,
+                'Frame/openings.csv',
+                dict(past_the_floor_mm='748', room_before_mm='350'),
+                cell='^Lathe',
+                hatch='^Hatch 2$',
+            ),
+        ),
         ('a hatch without a way through the guard', lambda Y: put(Y, 'Frame/openings.csv', dict(through=''), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
         ('the mouth of the mill cell is left out', lambda Y: put(Y, 'Frame/guard.csv', dict(in_the_first_line='leave it out'), made_for='^Mill')),  # fmt: skip
         ('a part that only a wire cuts is forgotten', lambda Y: Y['Making/wire_shop.csv'].pop(3)),

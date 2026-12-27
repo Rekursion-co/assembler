@@ -103,12 +103,18 @@ def replaced(B):
     p = next(p for p in B['plans'] if p.cell.name == 'Motors')
     steps = sum(d['material'] in celldevices.STEP for d in p.cell.parts if d['make'] == 'buy')
     small = 'small drive for a motor without brushes'
-    for item, n, table, why in (
-        ('CL57E-4A', -(-steps // 4), 'Motors/inputs/starters.csv', f'{steps} step motors, column drive. The new list has the same number of drives, but most of them are our D4'),
-        (small, sum(d['item'] == small for d in p.cell.devices), 'Motors/inputs/starters.csv', 'the price of the M36 there has its drive in it'),
+    # and so do milling.rs and turning.rs, from the parts and the axes of those cells
+    mill = sum(r['make'] == 'buy' and r['material'][:3] in ('M42', 'M57') for r in celldevices.rd('Mill/data/parts.csv'))
+    lathe = sum(not r['motor'].startswith('M60') for r in celldevices.rd('Lathe/data/axes.csv'))
+    now = 'step motors, one drive for four. The new list has the drives one by one, and where no axis can fall it is our D4'
+    for cell, item, n, table, why in (
+        ('Motors', 'CL57E-4A', -(-steps // 4), 'Motors/inputs/starters.csv', f'{steps} {now}'),
+        ('Motors', small, sum(d['item'] == small for d in p.cell.devices), 'Motors/inputs/starters.csv', 'the price of the M36 there has its drive in it'),
+        ('Mill', 'CL57E-4A', -(-mill // 4), 'Mill/data/parts.csv', f'{mill} {now}'),
+        ('Lathe', 'CL57E-4A', -(-lathe // 4), 'Lathe/data/axes.csv', f'{lathe} {now}'),
     ):  # fmt: skip
         each = float(B['prices'][item]['usd'])
-        out.append(dict(cell='Motors', table=table, item=item, pieces=n, usd_each=each, usd=round(n * each, 2), why=why))  # fmt: skip
+        out.append(dict(cell=cell, table=table, item=item, pieces=n, usd_each=each, usd=round(n * each, 2), why=why))  # fmt: skip
     return out
 
 
@@ -127,7 +133,7 @@ def doors():
         if r['kind'] == 'mouth':
             out.append((f'mouth, {r["side"]}', 'no switch: it is always open. Behind it both hatches of the mill cell have a lock each', 'cells, see the mill cell'))  # fmt: skip
     if any('gate' in g for g in gates):
-        out.append(('gate at the east end of the aisle', 'no switch: it keeps people from falling 830 mm and falls shut by a spring', 'none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off'))  # fmt: skip
+        out.append(('gate at the east end of the aisle', 'no switch: it keeps people from falling 863 mm and falls shut by a spring', 'none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off'))  # fmt: skip
     return out
 
 

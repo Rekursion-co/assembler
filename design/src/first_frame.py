@@ -12,13 +12,26 @@ import re
 
 import framemodes
 import guard
+import neighbours
 import numpy as np
 import openings as openings_
 import rails
 from first_places import CELLS, H, f, say, table
 
 FLOOR, FLOOR_END = openings_.FLOOR, openings_.LAST_X  # the grating of the aisle
-REACH = 700.0  # mm that a person reaches sideways past the end of the floor with a tray in the hand (assumption)
+REACH = 600.0  # mm that a person reaches sideways past the end of the floor with a tray in the hand, as in openings.py
+STAND = 440.0  # mm of free floor that a person needs between a cell and the lift: a chest with thick clothes is 340 mm deep. Assumed
+SOLE = 60.0  # top of the sole plate of the lift
+
+
+@functools.lru_cache(maxsize=None)
+def bay():
+    """y of the lift N01 at its two ends, over all its parts that stand higher than its rails: (nearest to the front when pushed back, nearest to the back when pushed to the front)."""
+    B = neighbours.full('N01')
+    lift = (B[:, :, 1, 2] > SOLE + 100) & (B[:, :, 0, 0] > 4796)
+    a = np.where(lift, B[:, :, 0, 1], np.inf).min(1)
+    b = np.where(lift, B[:, :, 1, 1], -np.inf).max(1)
+    return float(a.max()), float(b.min())
 
 
 @functools.lru_cache(maxsize=None)
@@ -182,6 +195,20 @@ def frame_parts(P):
     return out
 
 
+def inside(c, n, p, q):
+    """A hatch towards the aisle: does a person reach it from the floor, or from the bay of the lift?"""
+    far = max(float(p[0] + q[0]) / 2 - FLOOR_END, 0)
+    front = float(p[1]) < 1500
+    ends = [b[2 if front else 1][1] for b in cell_boxes(c)]
+    room = bay()[0] - max(ends) if front else min(ends) - bay()[1]
+    if far <= REACH:
+        how = f'from the floor of the aisle{f", {far:.0f} mm sideways past its end" if far else ""}'
+    else:
+        how = f'from the bay of the lift: the lift is down and pushed to the {"back" if front else "front"}, the loose step hangs in the bay, the main switch is locked. {room:.0f} mm of free floor, the middle of the hatch {(p[2] + q[2]) / 2 - SOLE:.0f} mm above it'
+    p, q = p.tolist(), q.tolist()
+    return dict(cell=c, hatch=n, opens_to='aisle, inside the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(p[2], 1), z1=round(q[2], 1), width=round(q[0] - p[0], 1), height=round(q[2] - p[2], 1), through='', room_left='', room_right='', room_above='', past_the_floor_mm=round(far), room_before_mm=round(room), needs=f'{how}. A door of the guard is open while somebody stands there')  # fmt: skip
+
+
 def openings(P):
     """Openings that the guard needs: every hatch of a cell on the side of the hall. The hatches towards the aisle lie inside the guard."""
     lo, hi, g0, g1 = hall()
@@ -201,16 +228,16 @@ def openings(P):
     post = [(a, b) for n, _, a, b in frame() if b[1] > hi[1] - 80 and a[1] > hi[1] - 80]
     for c, n, p, q, back in H_:
         if not back:
-            p, q = p.tolist(), q.tolist()
-            far = max((p[0] + q[0]) / 2 - FLOOR_END, 0)
-            out.append(dict(cell=c, hatch=n, opens_to='aisle, inside the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(p[2], 1), z1=round(q[2], 1), width=round(q[0] - p[0], 1), height=round(q[2] - p[2], 1), through='', room_left='', room_right='', room_above='', past_the_floor_mm=round(far), needs=f"{'a way to reach it' if far > REACH else 'care'}: the floor of the aisle ends {far:.0f} mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"))  # fmt: skip
+            out.append(inside(c, n, p, q))
             continue
         T.append((c, n, p, q))
+    a, b = (np.array([q[k] for q in cell_boxes('Motors')]) for k in (1, 2))
+    out.insert(0, inside('Motors', 'open front', np.array([FLOOR_END + REACH, b[:, 1].max(), 915.0]), b.max(0)))  # fmt: skip
     back = [r for r in table('inputs/guard_openings.csv') if r['side'] == 'back' and r['kind'] == 'mouth']
     for c, n, p, q in sorted(T, key=lambda t: t[2][0]):
         g = next((r for r in back if r['for'] == c and f(r['from']) < q[0] and f(r['to']) > p[0]), None)
         room = [p[0] - f(g['from']), f(g['to']) - q[0], p[2] - f(g['z0']), f(g['z1']) - q[2]] if g else [0] * 4
-        out.append(dict(cell=c, hatch=n, opens_to='hall, through the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(p[2], 1), z1=round(q[2], 1), width=round(q[0] - p[0], 1), height=round(q[2] - p[2], 1), through=g['id'] if g else '', room_left=round(room[0], 1), room_right=round(room[1], 1), room_above=round(room[3], 1), past_the_floor_mm=0, needs=f"{g['kind']} {g['id']} of Frame/guard_extra.csv" if g else 'an opening that the guard does not have'))  # fmt: skip
+        out.append(dict(cell=c, hatch=n, opens_to='hall, through the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(p[2], 1), z1=round(q[2], 1), width=round(q[0] - p[0], 1), height=round(q[2] - p[2], 1), through=g['id'] if g else '', room_left=round(room[0], 1), room_right=round(room[1], 1), room_above=round(room[3], 1), past_the_floor_mm=0, room_before_mm='', needs=f"{g['kind']} {g['id']} of Frame/guard_extra.csv" if g else 'an opening that the guard does not have'))  # fmt: skip
     return out
 
 
