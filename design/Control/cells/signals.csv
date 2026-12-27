@@ -67,7 +67,7 @@ Mill,Tool setter,di,,,,,,,,3,The cutter does not touch the setter: it is broken 
 Mill,Pallet sensor,di,,,,,,,,3,No pallet lies in front of the arm or it lies crooked: look into the store,The level in front of the arm is not empty: look into the store
 Mill,Pallet seated,di,,,,,,,,3,The pallet does not touch the end of the lips: look for chips under it,The sensor shows a pallet on the empty table: look for chips on it
 Mill,Clamp motor current,current,5200,,,,,,,4,The bars do not press the pallet up: look for chips between pallet and lips,The clamp presses although it is open: look for chips
-Motors,Laser source power,dial,10,,3.76,,,,off,,The laser was asked for more than 300 W: the job must not run. Somebody has to correct laser_W in the tables,
+Motors,Laser source power,dial,3.74,,3.76,,,,off,,The laser was asked for more than 300 W: the job must not run. Somebody has to correct laser_W in the tables,
 Motors,Laser source beam,do,,,,,,,off,,,
 Motors,Laser source ready,di,,,,,,,,10,The laser is not ready: look at its own display,
 Motors,Laser source fault,di,,,,,,,,1,The laser shows no fault signal,The laser reports a fault: read its own display

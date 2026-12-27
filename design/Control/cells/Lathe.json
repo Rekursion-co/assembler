@@ -6,7 +6,7 @@
 "signals":{
 "Cell may run":{"kind":"di","at":["Lathe","M3",12],"most_s":2.0,"say":"The safety controller holds the cell: shut every hatch and press Reset at the cell"},
 "Power is on":{"kind":"di","at":["Lathe","M3",13],"most_s":3.0,"say":"A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors"},
-"Cabinet thermometer":{"kind":"ai","at":["Lathe","M4",2],"full":100.0,"low":2.0,"high":55.0,"most_s":5.0,"say":"The cabinet is too hot or its thermometer is broken: look at the cabinet fan"},
+"Cabinet thermometer":{"kind":"ai","at":["Lathe","M4",2],"full":100.0,"low":2.0,"high":55.0,"most_s":5.0,"say":"The cabinet is too hot or its thermometer is broken: look at the cabinet fan","range":"4-20"},
 "Cabinet fan":{"kind":"do","at":["Lathe","M5",14],"stop":"off"},
 "Work light":{"kind":"do","at":["Lathe","M5",16],"stop":"keep"},
 "Stack light red":{"kind":"do","at":["Lathe","M5",11],"stop":"keep"},
@@ -16,7 +16,7 @@
 "Turret lock":{"kind":"do","at":["Lathe","M3",1],"stop":"off"},
 "Turret pin sensor":{"kind":"di","at":["Lathe","M5",2],"most_s":2.0,"say":"The pin of the turret does not stand in its hole: turn the turret by hand to the next place and look for chips","say_off":"The pin of the turret does not come out: look for chips"},
 "Touch probe":{"kind":"di","at":["Lathe","M3",9],"most_s":3.0,"say":"The probe does not touch the work: the part is missing or the probe is broken","say_off":"The probe shows a touch with nothing there: clean it"},
-"Gauge":{"kind":"ai","at":["Lathe","M4",1],"full":2000.0,"low":-990.0,"high":990.0,"most_s":5.0,"say":"The gauge of the rest gives no sound reading: clean its two feelers"},
+"Gauge":{"kind":"ai","at":["Lathe","M4",1],"full":2000.0,"low":-990.0,"high":990.0,"most_s":5.0,"say":"The gauge of the rest gives no sound reading: clean its two feelers","range":"4-20"},
 "Pump motor run":{"kind":"do","at":["Lathe","M5",9],"most_s":8.0,"stop":"off","proof":["Pump motor turns","Coolant flow"]},
 "Pump motor turns":{"kind":"turns","at":["Lathe","M3",10],"rests":0.0,"most_s":8.0,"say":"The coolant pump does not turn: look at the pump and its drive","say_off":"The coolant pump shows turns although it is off: somebody has to check its wire"},
 "Coolant flow":{"kind":"di","at":["Lathe","M3",16],"rests":0.0,"most_s":8.0,"say":"No coolant flows: look at the hose and the filter. Dry grinding burns the steel","say_off":"The coolant sensor shows flow although the pump stands: somebody has to check it"},

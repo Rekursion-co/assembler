@@ -446,7 +446,7 @@ BLIND = [
     ),
     (
         'Motors',
-        'Leak test current shows 0 all the time',
+        'Leak test current(: wire broken| shows 0 all the time)',
         'NOTHING: a loose test wire lets a bad winding pass. A resistor in the test circuit is needed',
     ),
     ('Gauge', 'Air pressure stuck at 1', 'no second sensor: the pump never starts and nothing blows'),

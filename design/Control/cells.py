@@ -637,10 +637,15 @@ class Unit(R.Machine):
         if k == 'heat':
             v = s.bus.temp(at)
             return v if -20 < v < 1300 else None  # a broken wire shows the highest value
-        u = s.bus.level(at)
+        u, full = s.bus.level(at), q['full']
+        if (
+            q.get('range') == 'volt'
+        ):  # mV, 0 to 5 V for the whole range. A broken wire shows 0, so the lowest good value has to be higher
+            return u / 5000 * full if u < 5400 else None
+        if q.get('range') == 'mA':
+            return u / 1000  # mV at the resistor of 1 kohm
         if not WIRE[0] <= u <= WIRE[1]:
             return None
-        full = q['full']
         return (u - 12000) / 8000 * full if q.get('low', 0) <= -0.2 * full else (u - 4000) / 16000 * full
 
     def good(s, r, v):
@@ -696,12 +701,13 @@ class Unit(R.Machine):
     def _dial(s, r, new):
         q = s.sig[r['what']]
         if r['value'] > q.get('high', 9e9):  # the last gate before the output, whoever asked
-            s.bus.dial(tuple(q['at']), 0.0)
+            s.bus.dial(tuple(q['at']), 0.0)  # nothing asks for more than 20 mA either, see min() below
             return s.fail(q | dict(what=r['what']))
         if q['kind'] == 'spindle':
             s.bus.spin(tuple(q['at']), r['value'])
         else:
-            s.bus.dial(tuple(q['at']), 20.0 * r['value'] / q['full'])
+            u = r['value'] / q['full']
+            s.bus.dial(tuple(q['at']), min(4 + 16 * u if q['range'] == '4-20' else 20 * u, 20.0))
         (s.lit.add if r['value'] else s.lit.discard)(r['what'])
         return True
 

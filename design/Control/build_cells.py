@@ -116,6 +116,14 @@ def axes(t):
     return dict(units)
 
 
+def span(c):
+    """What the module shows for this channel. Words of channels.csv. Only 4 to 20 mA shows a broken wire. Where the list names no range, 4 to 20 mA is assumed."""
+    s = c['signal']
+    if '0 to 10 V' in s:
+        return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: 20 mA over 500 ohm
+    return 'mA' if s.endswith(' mA') and '4 to 20' not in s else '4-20'
+
+
 def signals(t):
     """Signal -> what it is, where it hangs, what it has to show."""
     ch = names(t)
@@ -151,7 +159,16 @@ def signals(t):
                 q[k] = r[k]
         if r['proof']:
             q['proof'] = r['proof'].split(';')
+        if r['kind'] in ('ai', 'dial'):
+            q['range'] = span(ch[n])
         out[n] = q
+    if 'Laser source power' in out:  # a resistor turns the current of the output into volts: 20 mA are not 10 V there
+        q, d = out['Laser source power'], dev.get('Laser limit resistor', {}).get('note', '')
+        top = re.search(r'20 mA at most: that is ([\d.]+) V or ([\d.]+) W of ([\d.]+) W', d)
+        if not top:
+            t.wrong('devices.csv does not say how many volts the limit resistor of the laser gives')
+        elif abs(q['full'] - float(top[1])) > 0.005 or t.values['laser_W'] > 1.005 * float(top[2]):
+            t.wrong(f"laser: 20 mA are {top[1]} V and {top[2]} W, cells/signals.csv says {q['full']} V, process.csv wants {t.values['laser_W']:g} W")  # fmt: skip
     left = {r['channel'] for r in t.left}
     for n in ch:
         if n not in out and n not in left and ch[n]['device'] not in axis:
@@ -577,7 +594,48 @@ def text(q):
     return f.getvalue()
 
 
+def test():
+    """Mistakes in the tables, one after the other. Each has to be named."""
+    row = lambda L, **k: next(r for r in L if all(r[a] == b for a, b in k.items()))
+    drop = lambda L, **k: L.remove(row(L, **k))
+    F = [
+        ('a signal gets another name in the wiring', 'Gauge', lambda t: row(t.channels, device='Suction switch').update(device='Air switch')),
+        ('an output is wired where an input should be', 'Mill', lambda t: row(t.channels, device='Tool setter').update(kind='do')),
+        ('a channel that nobody uses and nobody explains', 'Lathe', lambda t: drop(t.left, channel='Touch probe')),
+        ('a reason for a channel that is not there', 'Gauge', lambda t: row(t.left, channel='Camera').update(channel='Kamera')),
+        ('nobody drives an axis', 'Mill', lambda t: drop(t.how, axis='Lift')),
+        ('an axis of another cell', 'Gauge', lambda t: t.how.append(row(t.how, axis='X') | dict(axis='Turret'))),
+        ('no motor for an axis', 'Lathe', lambda t: [t.devices.remove(d) for d in [d for d in t.devices if d['axis'] == 'B']]),
+        ('the home switch of an axis is missing', 'Motors', lambda t: drop(t.devices, axis='Cut X', kind='home switch')),
+        ('a proof that does not exist', 'Gauge', lambda t: row(t.signals, signal='Fan run').update(proof='Fan spins')),
+        ('a rule for a signal that does not exist', 'Motors', lambda t: row(t.steps, name='Strip sensor', do='prove').update(name='Sheet sensor')),
+        ('a rule for a step that nobody played', 'Gauge', lambda t: row(t.steps, what='pads close', do='squeeze').update(what='pads shut')),
+        ('a rule for an axis that does not exist', 'Gauge', lambda t: row(t.steps, axis='Grip', do='squeeze').update(axis='Gripper')),
+        ('a signal that no rule looks at', 'Lathe', lambda t: [t.steps.remove(r) for r in [r for r in t.steps if r['name'] == 'Coolant level']]),
+        ('the laser set to 500 W', 'Motors', lambda t: t.values.update(laser_W=500.0)),
+        ('the resistor of the laser changed', 'Motors', lambda t: row(t.devices, name='Laser limit resistor').update(note=row(t.devices, name='Laser limit resistor')['note'].replace('3.74 V', '5.6 V'))),
+        ('the resistor of the laser left out', 'Motors', lambda t: drop(t.devices, name='Laser limit resistor')),
+        ('two units in one step', 'Motors', lambda t: next(r for r in t.moves if r['to'].startswith('Press Z')).update(to='Press Z=5;Grind Z=5')),
+        ('a list that moves an unknown axis', 'Gauge', lambda t: t.moves[-1].update(to='Q=5')),
+    ]  # fmt: skip
+    miss = []
+    for name, c, f in F:
+        t = Tables(c)
+        f(t)
+        try:
+            build(t)
+        except (KeyError, ValueError, StopIteration, TypeError) as e:
+            t.said.append(f'{type(e).__name__} {e}')  # it stops, so nothing wrong is written
+        t.said or miss.append(name)
+        if '-v' in sys.argv:
+            print(f'{name}: {t.said[:1]}')
+    print(f'build_cells.py: {len(F) - len(miss)} of {len(F)} planted mistakes noticed', *miss)
+    return 1 if miss else 0
+
+
 def main():
+    if '--test' in sys.argv:
+        return test()
     bad = []
     for c in CELLS:
         t = Tables(c)

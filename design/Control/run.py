@@ -3,6 +3,7 @@ python run.py --templates            writes site.json and cameras.csv to be fill
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
+python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge): says what is still missing before it can run on hardware, see cellbus.py
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
 python run.py --test                 the whole program against simulated hardware in real time, with stops, lost cables and a program that hangs
 The first start, step by step: START.md
@@ -534,6 +535,11 @@ def main():
         return 1 if test() else 0
     if '--backup' in sys.argv:
         return backup(sys.argv[sys.argv.index('--backup') + 1])
+    if {*only} & {'Motors', 'Mill', 'Lathe', 'Gauge'}:
+        import cellbus
+
+        cellbus.main()
+        return 1  # until cellbus.lacks() is empty no cell gets power from this program
     if not (H / 'site.json').exists() or not (H / 'cameras.csv').exists():
         print('first: python run.py --templates, then fill in site.json and cameras.csv')
         return 1

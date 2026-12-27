@@ -1,6 +1,8 @@
 """The four cells without hardware: drives with following error, home switches, spindles, fans, air, heaters, parts, tools and people. For test_cells.py and a try at home:
 
-python simcell.py Gauge     plays one job of a cell on this computer and prints what happens
+python simcell.py Gauge              the page of the cell on this computer with simulated hardware, ten times faster than real. Press Go. The person at the hatch is played too
+python simcell.py Gauge --speed 1    in real time
+python simcell.py Gauge --once       without the page: prints what happens until the list is finished
 
 Faults are planted here: a stuck signal, a blocked axis, a dead fan, an empty tray. The program does not know about them, it only sees its signals.
 Not exact physics: times and stiffness are chosen near what the tables say, so that every order has something to wait for.
@@ -185,7 +187,8 @@ class CellBus:
 
     def dial(s, a, mA):
         c, n = s.at[a]
-        s.w[c].set[n] = mA / 20 * s.w[c].q['signals'][n]['full']
+        q = s.w[c].q['signals'][n]
+        s.w[c].set[n] = (max(mA - 4, 0) / 16 if q['range'] == '4-20' else mA / 20) * q['full']
 
     def spin(s, a, rpm):
         c, n = s.at[a]
@@ -207,6 +210,8 @@ class CellBus:
             return w.wire[n]
         v = w.shown(n)
         full = q['full']
+        if q.get('range', '4-20') != '4-20':
+            return v / full * 5000 if q['range'] == 'volt' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
 
     def temp(s, a):
@@ -617,3 +622,69 @@ def up(plant, bus, dt=0.02, sec=60.0, only=None):
         plant.tick(dt)
         t += dt
     return all(m.state == 'READY' for m in M)
+
+
+def demo(cell):
+    """Jobs to look at: what was played on the computer, small enough to wait for."""
+    q = cells.load(cell)
+    if cell == 'Mill':
+        L = [dict(name=f'pallet {i + 1}', dry=True, cutters=c) for i, c in enumerate((['E10', 'D8'], ['T4'], ['P']))]
+        return [('three pallets without material', dict(list='mill', pieces=3, par=dict(metal='alu', rpm=6000, pallets=L)))]  # fmt: skip
+    if cell == 'Motors':
+        w = next(w for w in q['work'] if w[1] == 'M42B')
+        return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, turns=1, grind_bore=8, grind_rotor=8)))]
+    return [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
+
+
+def main():
+    import time, panel, screen, shop
+
+    names = [c for c in cells.CELLS if c in sys.argv]
+    if not names:
+        print(__doc__)
+        return 1
+    speed = float(sys.argv[sys.argv.index('--speed') + 1]) if '--speed' in sys.argv else 10.0
+    once, dt = '--once' in sys.argv, 0.05
+    P, B, K, man = world(names)
+    S = {c: shop.shop(K[c]) for c in names}
+    for c in names:
+        for name, spec in demo(c):
+            S[c].add(name, spec)
+        B.w[c].tray = 2 if S[c].L and S[c].L[0]['spec']['par'].get('metal') == ('alu' if c == 'Lathe' else 'steel') else 1  # fmt: skip
+    old, page = {}, None
+    if once:
+        up(P, B, dt)
+        for s in S.values():
+            s.going = True
+    else:
+        page = screen.Screen(P, cells={c: panel.Panel(K[c], S[c]) for c in names})
+        print(f'simulated hardware. Page only on this computer: http://127.0.0.1:{page.serve(8080)}')
+        for c in names:
+            B.w[c].ok = True  # the blue button at the cell
+    n = time.monotonic()
+    while not once or any(s.run() or s.next() for s in S.values()):
+        P.tick(dt)
+        for c in names:
+            S[c].tick(dt)
+            man.tick(K[c])
+            r = next((r for r in S[c].L if r['state'] == 'waits'), None)
+            if r and not S[c].run():  # the person also changes the tray when the next job has another metal
+                B.w[c].tray = 1 if (r['spec']['par'].get('metal', 'alu') != 'steel') == (c != 'Lathe') else 2
+        for m in P.m.values():
+            w = m.state, m.job, m.words()
+            if w != old.get(m.name) and once:
+                print(f'{B.now:8.1f} s  {m.name}: {w[2][0]}' + (f' ({w[2][1]})' if w[2][1] else ''))
+            old[m.name] = w
+        if once and any(m.latch for m in P.m.values()):
+            break
+        if page:
+            page.tick()
+            n += dt / speed
+            time.sleep(max(0.0, n - time.monotonic()))
+    for c in names:
+        print(f'{c}: {S[c].count()}, simulated')
+    return 0 if all(s.count()['left'] == 0 for s in S.values()) else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
