@@ -42,6 +42,6 @@ full_kg,20,kg,"heaviest full pallet. Arm, store and Y drive are counted for this
 turn_mm,120,mm,one more clamp for each full 120 mm of a blank
 bar_N,8000,N,"M5x20 of 12.9 at 7 Nm, half of what it can bear"
 dry,0.15,x,friction of steel on aluminium (assumption)
-joint,100,N/um,"stiffness of a bar against sliding on the pallet, for each screw M5. Low guess for about 2 cm2 of milled metal pressed together with 8,000 N. Trial P28 bends a pallet"
+joint,100,N/um,"stiffness of a bar against sliding on the pallet, for each screw M5. Low guess for about 2 cm2 of milled metal pressed together with 8,000 N. Trial P31 bends a pallet"
 key_Nm,6.6,Nm,"a key of 3 mm breaks above this, ISO 2936"
 holes_left,0.83,x,"stiffness that the holes leave in their layer, from a plane finite element model of the pattern: 0.80 to 0.86"

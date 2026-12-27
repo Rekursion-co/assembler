@@ -673,7 +673,7 @@ fn putting(c: &Cell, d: &Design) -> Vec<Finding> {
         most("fitting.bad_axes", "Bad axes that pass the run-in", round(100.0 * missed, 1), "%", 10.0)
             .worst(format!("{:.2} % of the good ones are handed back", 100.0 * back))
             .basis("friction from the current of the motor, play and home switch with the probe, 100,000 good and bad axes")
-            .note("How bad a bad axis is, is an assumption. Trial P27"),
+            .note("How bad a bad axis is, is an assumption. Trial P30"),
         most("fitting.again", "Axes that the cell hands back to a person", round(100.0 * sum, 1), "%", 100.0 * told)
             .worst(format!("{:.1} % bad ones, {:.1} % for a screw that did not find its hole", 100.0 * g("bad_axes"), 100.0 * lost))
             .basis("rails, screws and run-in together. Limit: the expected count of inputs/people.csv"),

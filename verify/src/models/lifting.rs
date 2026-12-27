@@ -204,7 +204,7 @@ fn held(c: &Cell, d: &Design) -> Vec<Finding> {
         press.see((weight + rub) / area, format!("{n}, {:.0} N", weight + rub));
         let screw = c.bounds(&format!("{n} screw"));
         let free = (screw.1[2] - screw.0[2]) / 1000.0;
-        let axis = c.axes.iter().find(|a| &a.name == n).unwrap();
+        let axis = c.axes.iter().find(|a| a.name == *n).unwrap();
         let rpm = axis.row.f("speed") / axis.row.f("per_turn") * 60.0;
         // bar held in a bearing pair at the top and guided in the coupling: 15.4 = (4.73 + 3.93) / 2 squared, between both cases
         let i = PI / 64.0 * (core / 1000.0).powi(4);
@@ -287,7 +287,7 @@ fn people(c: &Cell, d: &Design) -> Vec<Finding> {
         // a person leans on the narrow side at 1.1 m. Four posts with their anchors and the mast hold
         let roof = c.bounds(&format!("{n} roof"));
         let deep = roof.1[v] - roof.0[v];
-        let own: f64 = c.parts.iter().filter(|q| q.name.starts_with(n.as_ref() as &str)).map(|q| q.kg).sum();
+        let own: f64 = c.parts.iter().filter(|q| q.name.starts_with(n)).map(|q| q.kg).sum();
         let holds = own * G * deep / 2.0 + 4000.0 * deep * 0.8; // one anchor M10 in tension on each side, 4 kN
         stand.see(holds / (p(d, "lean_N") * 1100.0), n.to_string());
     }

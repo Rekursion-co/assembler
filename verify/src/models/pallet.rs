@@ -267,7 +267,7 @@ fn strength(d: &Design, all: &[Loaded]) -> Finding {
     least("milling.clamp_strength", "Strength of grooves, threads, screws, jaws and blanks over the force of the clamps", low.value(), "x", 1.2)
         .worst(low.at)
         .basis(format!("{force:.0} N for a clamp, all of it through the grooves, {bar:.0} N for a screw M5. Plate EN AW-6082 T651, bars and jaws of C45, tempered. {}", all_of.join(", ")))
-        .note("By hand, without a torque key, a person can pull harder. Trial P28 measures it")
+        .note("By hand, without a torque key, a person can pull harder. Trial P31 measures it")
 }
 
 /// A row presses its bar away while the next row is still empty. Do the screws of the bar keep it down?

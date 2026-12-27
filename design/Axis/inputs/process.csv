@@ -1,7 +1,7 @@
 name,value,unit,basis
 grip_N,40,N,force of each jaw
 friction,0.15,x,"hard anodised aluminium on aluminium or steel with a trace of oil"
-push_N,8,N,"a pulley, plate or carriage on its way onto a shaft or rail. Sliding fits. Assumption, trial P26"
+push_N,8,N,"a pulley, plate or carriage on its way onto a shaft or rail. Sliding fits. Assumption, trial P29"
 press_N,150,N,"a pair of bearings of 17 or 22 mm into a block H6. Most need less than 50 N. Above this force the cell stops and calls. Assumption"
 block_Nm,13.7,Nm,"static moment that a block MGN12C carries when it is tilted, catalogue value"
 tray_kg,15,kg,heaviest full tray
@@ -38,7 +38,7 @@ fit_mm,6,mm,diameter of that shaft
 wedge_mu,0.12,x,"friction, greased. A part that is tilted by more than play / diameter / friction jams"
 nest_tilt_mm,0.04,mm,"plus or minus, height of a nest over 40 mm"
 jaw_tilt_mrad,1,mrad,"one sigma, part between the jaws"
-bow_mm,0.05,mm,"bow of a rail of 300 mm before it is screwed down, to the side. Longer ones are bent more, with the square. Assumption, trial P26"
+bow_mm,0.05,mm,"bow of a rail of 300 mm before it is screwed down, to the side. Longer ones are bent more, with the square. Assumption, trial P29"
 edge_um,8,um,"plus or minus, how straight the ground edge in the nest is. A straight edge of 700 mm of the second best class is sold with 11 um in all. Guess for ours"
 beside_um,200,um,"the middle of the jaws stands this far beside the line of the driver, so that they press the rail against the edge"
 slip_N,30,N,"one sigma, a screw drags the rail to the side with this force while it is tightened: a tenth of the friction under its head. Assumption"
@@ -54,7 +54,7 @@ step_feet_mm,0.3,mm,"plus or minus, height of the cell on its feet"
 step_sag_mm,0.4,mm,"the lift gives way under a full tray, plus or minus"
 tray_edge_mm,2,mm,chamfer at both ends of a tray and of each strip
 drag_Nm,0.06,Nm,friction of a good axis at its motor
-drag_spread,0.18,x,"one sigma of good axes among each other, as a share. Assumption, trial P27"
+drag_spread,0.18,x,"one sigma of good axes among each other, as a share. Assumption, trial P30"
 current_Nm,0.004,Nm,"one sigma, torque read from the current of the motor, mean of a whole way"
 drag_limit,1.6,x,an axis that needs more than this times the usual torque is handed back
 drag_bad,1.4,x,"a drive whose bearings are pressed too hard, or that lies askew, needs at least this. Assumption"

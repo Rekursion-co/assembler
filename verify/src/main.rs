@@ -29,6 +29,7 @@ linear                  the same for our own linear unit of design/Linear
 lathe                   the same for the lathe cell of design/Lathe
 gauge                   the same for the gauge cell of design/Gauge
 axis                    the same for the axis cell of design/Axis
+lift                    the same for the tray lift of design/Lift
 motors                  the motors that the factory makes, writes design/Motors/data
 oven [--search]         the solder recipe in the simulated oven. --search looks for a better one, --picture draws it";
 

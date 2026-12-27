@@ -45,8 +45,8 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 
 ## What is not known yet
 
-- **The safety circuit is a proposal.** Somebody who may judge machines has to sign the lock, the brake and the way from the door to the cell (F161).
-- **The friction of the thread is from tables.** Grease and shaking change it. It has to be measured with the real rod (F162).
+- **The safety circuit is a proposal.** Somebody who may judge machines has to sign the lock, the brake and the way from the door to the cell (F169).
+- **The friction of the thread is from tables.** Grease and shaking change it. It has to be measured with the real rod (F170).
 - **A threaded rod is not as straight as a ground screw.** The model counts it as straight. The nut has 0.1 mm of room to follow it.
 - There are no drawings with tolerances, no wiring and no control program.
 - A person still needs a working platform with a rail to repair the cell up there.

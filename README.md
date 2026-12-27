@@ -30987,7 +30987,7 @@ endsolid assembler
 
 | | Today |
 |---|---|
-| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[162 findings](planning/findings.csv) from reviews: 53 open, 32 solved on paper and waiting for a test, 77 solved. 19 that are not solved could hurt somebody<!-- /findings --> |
+| Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[163 findings](planning/findings.csv) from reviews: 54 open, 32 solved on paper and waiting for a test, 77 solved. 19 that are not solved could hurt somebody<!-- /findings --> |
 | Evidence | Every machine is at level [E1, simulated](evals/README.md#evidence). No part of the line has been tested on a bench |
 | Price of the parts | <!-- price -->US$160,478 as a middle estimate with 20 % reserve, limit US$162,075. 34% of all money rests on guesses<!-- /price --> |
 | Our own electronics | <!-- boards -->With our own boards and sensors the parts of a line cost US$142,360, 11 % less. [How that is worked out](planning/price_with_boards.csv)<!-- /boards -->. Drawn and calculated, not built |

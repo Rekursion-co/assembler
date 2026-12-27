@@ -76,7 +76,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 | Who lifts that? | Nobody. The hatch is only 0.3 m above the floor, where 7 to 10 kg at arm's length is the guide. A small lifting table stands at the hatch and the pallet slides onto it. The heaviest blank weighs 8.8 kg |
 | What do six pallets cost? | About US$880 before freight and reserve: pallets US$276, 32 bars with all clamps US$256, boards and keys US$75, lifting table US$280. The old guess was US$647 without a table |
 
-The plan still counts 2 minutes for a person to clamp a blank. With these bars 75 seconds may be enough. That would save 53 hours, about US$2,400 for a line, but we do not count it before trial P28 has measured it.
+The plan still counts 2 minutes for a person to clamp a blank. With these bars 75 seconds may be enough. That would save 53 hours, about US$2,400 for a line, but we do not count it before trial P31 has measured it.
 
 Pallets, bars and jaws fit into the mill cell, so later sets need no other machine. That is not simulated yet. Eleven pallets with high blanks need an empty place above them in the store.
 
@@ -111,7 +111,7 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 - **It can hurt people.** Hatch lock, stop circuit and the strength of the housing against a broken cutter are not designed ([F113](../../planning/findings.csv)).
 - **It can burn.** Fine aluminium dust with sparks or rust from steel burns very hot (F112).
 - Drawings, wiring, a control program and the drilling programs are missing (F115). Some prices are guesses (F116).
-- Trials P16 to P18 and P28 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. Until they pass, the three used mills stay in the plan.
+- Trials P16 to P18 and P31 in [trials.csv](../../planning/trials.csv) test the clamps, the stiffness and the size of real parts. Until they pass, the three used mills stay in the plan.
 - P19 and P20 test the own fan and the own spindle (F119, F121). Until then the bought ones stay.
 
 ## Files
