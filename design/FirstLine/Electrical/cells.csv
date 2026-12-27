@@ -1,5 +1,5 @@
-cell,state,circuit,supply,feeds,full_W,input_A,leakage_mA,breaker,phase,residual_device
-Motors,open: design/Motors/electrical/circuits.csv is not there yet,,,,,,,,,
-Mill,open: design/Mill/electrical/circuits.csv is not there yet,,supply 48 V 1500 W of the spindle; supply 48 V 500 W of the suction,,,,,,,
-Lathe,open: design/Lathe/electrical/circuits.csv is not there yet,,supply 48 V 1000 W,,,,,,,
-Gauge,open: design/Gauge/electrical/circuits.csv is not there yet,,supply 48 V 240 W,,,,,,,
+cell,state,circuit,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,phase,contactors,cable_mm2
+Motors,open: design/Motors/electrical/circuits.csv is not there yet,,,,,,,,,,,,
+Mill,open: design/Mill/electrical/circuits.csv is not there yet,,,,,,,,,,,,
+Lathe,open: design/Lathe/electrical/circuits.csv is not there yet,,,,,,,,,,,,
+Gauge,open: design/Gauge/electrical/circuits.csv is not there yet,,,,,,,,,,,,

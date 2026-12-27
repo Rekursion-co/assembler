@@ -16,7 +16,7 @@ import re
 import all_cells
 import buying
 import schedule
-from first_places import H, f, owner, say, table
+from first_places import H, f, owner, say, table, there
 
 CREWS = (4, 5, 6, 7)
 CAP = dict(
@@ -182,7 +182,23 @@ def cabinet_work(T):
         n, k = len(W) - len(out_), len(out_)
         m = h['device_min'] * (len(here) - len(term)) + h['terminal_min'] * len(term) + h['wire_inside_min'] * n + h['cable_core_min'] * k  # fmt: skip
         out.append(dict(cabinet=c, what=name, devices=len(here) - len(term), terminals=len(term), wires_inside=n, cores_from_outside=k, hours=round(m / 60 + h['cabinet_test_h'], 1), who='electrician, or a trained person under one'))  # fmt: skip
+    p = 'Electrical/Cells/layout.csv'
+    if there(p):  # the cabinet of the four cells, as soon as its lists are there
+        here = table(p)
+        term = [r for r in here if 'terminal' in r['kind'] and 'fuse' not in r['kind']]
+        W = table('Electrical/Cells/wires.csv')
+        inside = [w for w in W if w['cable'] == 'cabinet']
+        m = h['device_min'] * (len(here) - len(term)) + h['terminal_min'] * len(term) + h['wire_inside_min'] * len(inside) + h['cable_core_min'] * (len(W) - len(inside))  # fmt: skip
+        out.append(dict(cabinet='cells', what='the four cells', devices=len(here) - len(term), terminals=len(term), wires_inside=len(inside), cores_from_outside=len(W) - len(inside), hours=round(m / 60 + h['cabinet_test_h'], 1), who='electrician, or a trained person under one'))  # fmt: skip
     return out
+
+
+def cell_wires(c, axes):
+    """Hours to wire one cell: from its list of wires, or an assumption for each axis until that is there."""
+    h, p = hours(), f'{c}/electrical/wires.csv'
+    if not there(p):
+        return axes * h['wire_h'] + h['safety_h']
+    return len(table(p)) * h['wire_inside_min'] / 60 + h['safety_h']
 
 
 def cable_work(T):
@@ -272,7 +288,7 @@ def before(P, B, T, G, R, info):
         if c == 'Gauge':
             need.append('Lathe proof')
         put(c + ' build', f'Put the cell {c} together: {len(L)} parts, {ax} axes', 'assembler', 2, len(L) * fit / 60 + ax * h['axis_h'], need, lambda r, c=c: r['group'] == f'cell {c}', book=f'{c}/data/parts.csv {c}/data/screws.csv {c}/data/held.csv')  # fmt: skip
-        put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, ax * h['wire_h'] + h['safety_h'], [c + ' build'], book='./Electrical/cells.csv')  # fmt: skip
+        put(c + ' wiring', f'Wire the cell {c} and test its safety circuit', 'electrician', 1, cell_wires(c, ax), [c + ' build'] + ['Cabinet cells'] * there('Electrical/Cells/layout.csv'), lambda r: r['group'] == 'wiring of the cells', book='./Electrical/cells.csv')  # fmt: skip
         put(c + ' proof', f'First moves of the cell {c}, then its trials', 'assembler', 1, h['run_in_h'], [c + ' wiring'], proof=proofs[c], book='../planning/trials.csv')  # fmt: skip
         prev['cell'] = c + ' build'
     m = sum(B.motors.values())
@@ -285,8 +301,9 @@ def before(P, B, T, G, R, info):
     put('Boards', f'Test {say(n)} own boards and sensors, build the bench N22', 'electrician', 1, n * h['board_min'] / 60 + h['bench_n22_h'], [], lambda r: r['group'] in ('own boards', 'bench N22'), proof='findings F123 to F135. D4 has run 100 hours beside a bought drive', book='../electronics/README.md')  # fmt: skip
     for r in cable_work(T)[:2]:
         put('Cables 10 m' if 'make' in r['work'] else 'Drive plugs', f"{r['work'][0].upper()}{r['work'][1:]}: {r['pieces']} pieces", 'assembler', 1, r['hours'], [], lambda q: q['item'].startswith('CS-') or 'plug' in q['item'], proof='every core rings through, 500 V against the shield', book='./Electrical/cables.csv')  # fmt: skip
-    for r in cabinet_work(T):
-        put(f"Cabinet {r['cabinet']}", f"Build cabinet {r['cabinet']}: {r['devices']} devices, {r['terminals']} terminals, {r['wires_inside']} wires inside", 'electrician', 1, r['hours'], ['Boards'], lambda q: q['group'] == 'control' and q['how'] != 'made here', proof='design/Papers/Electrician, signed by the electrician', book='./Electrical/connections.csv ./Electrical/layout.csv')  # fmt: skip
+    for r in sorted(cabinet_work(T), key=lambda r: r['cabinet'] != 'cells'):  # the cells need theirs first
+        own = r['cabinet'] == 'cells'
+        put(f"Cabinet {r['cabinet']}", f"Build cabinet {r['cabinet']}: {r['devices']} devices, {r['terminals']} terminals, {r['wires_inside']} wires inside", 'electrician', 1, r['hours'], [] if own else ['Boards'], lambda q, own=own: q['group'] == ('wiring of the cells' if own else 'control') and q['how'] != 'made here', proof='design/Papers/Electrician, signed by the electrician', book='Electrical/Cells/wires.csv Electrical/Cells/layout.csv' if own else './Electrical/connections.csv ./Electrical/layout.csv')  # fmt: skip
     # list scheduling: longest way first is not needed, the order of the list is the order of the work
     W = Days(None)
     free = {k: [buying.dates() and dt.date.fromisoformat(D['second_order'])] * int(h[k + 's']) for k in ('machinist', 'assembler', 'electrician')}  # fmt: skip

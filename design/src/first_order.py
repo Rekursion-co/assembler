@@ -15,7 +15,7 @@ import buying
 import first_frame
 import first_wire
 import slidein
-from first_places import H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
+from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
 
 RESERVE = rust('RESERVE')
 EXTRA = (rust('FREIGHT') + rust('SPARES')) / 100
@@ -1024,11 +1024,42 @@ def rows(B):
                 if not x['quantity']:
                     continue
             out.append(x)
+    wires = cell_wiring()
+    for t in table('inputs/first_wiring.csv') if wires else []:
+        for r in out:
+            if (r['group'], r['item']) == ('cell ' + t['cell'], t['item']):
+                r['open'] = f'{LUMP} "wiring of the cells"'
+    out += wires
+    for r in out:
+        if answers().get(r['source']) in buying.DEAD:
+            r['open'] = '; '.join(x for x in (r['open'], 'this page did not open: look for the part again') if x)
     return out
 
 
 def cabinet_terminals(T):
     return sum(r['kind'] == 'terminal' and r['state'] == 'in place' for r in T['layout'])
+
+
+WIRING, LUMP = 'Electrical/Cells/buying.csv', 'a lump sum: do not order it, the single parts stand in the group'
+LATER = 'wiring of the cells, not in the price plan'
+
+
+def cell_wiring():
+    """The single parts of the four cells' wiring, as soon as design/src/cellwires.py has written them.
+
+    The price plan has lump sums for them. Which of the two counts is for the price plan to say, so these lines stay out of the sum.
+    """
+    out = []
+    for r in table(WIRING) if there(WIRING) else []:
+        if not f(r['usd_each']):
+            continue  # comes with another part
+        link = re.search(r'https?://[^\s,]+', r['basis'] + ' ' + r['source'])
+        own = r['part_number'].startswith(('electronics/', 'input board of'))
+        known = next((o for o in table('Parts/to_order.csv') if o['part_number'] == r['part_number'] and o['source']), None)  # fmt: skip
+        src = link[0] if link else known['source'] if known else ''
+        loose = r['item'].startswith(('cable ', 'single wires', 'terminal', 'fuse terminal', 'earth bar'))
+        out.append(dict(group='wiring of the cells', item=r['item'], what=r['note'], quantity=f(r['quantity']), unit=r['unit'], who=r['cell'] + ' cell' if r['cell'] in CELLS else 'all four cells', how='board' if own else 'catalogue' if src else 'by need' if loose else 'ask', maker=known['maker'] if known else site(src) or 'every shop', part_number=r['part_number'], specification=r['part_number'] + '. ' + r['source'], file=WIRING, source=src, seen='search' if 'search result' in r['source'] else 'page' if src else '', second_source='', note=r['source'], open='' if src or loose or own else 'no shop chosen yet', each_USD=f(r['usd_each']), line_USD=f(r['usd']), with_freight_and_reserve_USD='', price_is=r['basis'], in_the_plan=LATER))  # fmt: skip
+    return out
 
 
 @functools.lru_cache(maxsize=None)

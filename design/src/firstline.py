@@ -156,7 +156,7 @@ def build(P, out=HOME, days=True):
     X['changes.csv'] = changes(B)
     X['order_plan.csv'] = G
     X['order_dates.csv'] = dates
-    for k in ('circuits', 'groups', 'feeds', 'drives', 'rails', 'heaters', 'layout', 'empty', 'connections', 'terminals', 'earth', 'cables', 'heat', 'cells'):  # fmt: skip
+    for k in ('circuits', 'groups', 'feeds', 'drives', 'rails', 'heaters', 'layout', 'empty', 'connections', 'terminals', 'earth', 'cables', 'heat', 'cells', 'phases'):  # fmt: skip
         v = T[k]
         if k == 'groups':
             v = [dict(group_of_the_study=a, breaker_now=b, what='stays' if a == b else 'its supply is left out, its drives hang on the other one') for a, b in v.items()]  # fmt: skip
@@ -260,7 +260,7 @@ def readme(P, X, fact, out):
         f"- **Empty places.** {len(waits)} places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.",  # fmt: skip
         f"- **Order the cells before or after their trials?** The dates count on ordering them on {day('Order everything')}, before trials P12 to P16, P21, P22, P24 and P25 have passed. Whoever waits for the trials starts the clock later by the same time. Nobody has decided this yet, and no list has the parts for these trials.",  # fmt: skip
         '- **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.',
-        '- **Circuits of the cells.** ' + ('They stand in [cells.csv](Electrical/cells.csv).' if not any(r['state'].startswith('open') for r in X['Electrical/cells.csv']) else 'Not there yet for every cell: [cells.csv](Electrical/cells.csv) says which are open.'),  # fmt: skip
+        '- **Circuits of the cells.** ' + ('They stand in [cells.csv](Electrical/cells.csv), with a cabinet of their own.' if not any(r['state'].startswith('open') for r in X['Electrical/cells.csv']) else 'Not there yet for every cell: [cells.csv](Electrical/cells.csv) says which are open.') + (f" Their single parts cost US${sum(f(r['line_USD']) for r in O if r['in_the_plan'] == first_order.LATER):,.0f} without freight and are not in the sum above. They take the place of lump sums that are in it, and those say so in the column open." if any(r['in_the_plan'] == first_order.LATER for r in O) else ''),  # fmt: skip
         '- **An option more?** `python design/src/firstline.py --with E-Storage --out ../with-storage` writes the same lists with it.',  # fmt: skip
         '- **Is this up to date?** `python design/src/firstline.py --check`',
         '',

@@ -71,6 +71,9 @@ def buyable(P, X, B):
     """Every line can be ordered: number, shop or file, date, somebody who uses it."""
     bad = []
     answers = first_order.answers()
+    lumps = [r for r in X['order.csv'] if r['open'].startswith(first_order.LUMP)]
+    if any(r['group'] == 'wiring of the cells' for r in X['order.csv']) and len(lumps) != len(table('inputs/first_wiring.csv')):  # fmt: skip
+        bad.append(f'order.csv: {len(lumps)} lump sums are marked, inputs/first_wiring.csv has others too')
     for r in X['order.csv']:
         n, how = f"order.csv {r['no']} {r['item']}", r['how']
         if how not in HOW:
@@ -294,6 +297,13 @@ def loads(P, X, B):
             and f(fuse[r['feed']]['fuse_A']) != f(r['protection_A'])
         ):
             bad.append(f"terminals.csv: the fuse of {r['feed']} is not the one of feeds.csv")
+    for r in E('phases'):
+        if f(r['together_A']) > f(r['breaker_of_the_building_A']):
+            bad.append(f"phases.csv: {r['phase']} carries {r['together_A']} A, the building gives {r['breaker_of_the_building_A']}")  # fmt: skip
+    for r in E('cells'):
+        m = re.search(r'\d+', r['breaker'])
+        if m and f(r['full_A']) > int(m[0]):
+            bad.append(f"cells.csv: {r['circuit']} draws {r['full_A']} A behind {r['breaker']}")
     way = [k for k, n in C.Counter((r['block'], r['number']) for r in E('terminals')).items() if n > 1]
     bad += [f'terminals.csv: two fuses in {b} {n}' for b, n in way]
     return bad
@@ -555,6 +565,7 @@ def plant(P, X, B, build):
         ('all circuits on one phase', lambda Y: [r.update(phase='L1') for r in Y[E + 'circuits.csv']]),
         ('one residual device for everything', lambda Y: [r.update(residual_device='R1') for r in Y[E + 'circuits.csv'] if r['phase'] == 'L1']),  # fmt: skip
         ('a breaker that is too small', lambda Y: put(Y, E + 'circuits.csv', dict(input_A='14'), breaker='^C10')),
+        ('line and cells are too much for the building', lambda Y: put(Y, E + 'phases.csv', dict(together_A='41'))),
         ('a machine stands where a cell does', lambda Y: put(Y, 'Frame/cells.csv', dict(stands_in_the_way='N19'))),
         ('a hatch is larger than its opening', lambda Y: put(Y, 'Frame/openings.csv', dict(width='100'), hatch='^' + re.escape(hall['hatch']))),  # fmt: skip
         ('the new panels leave a gap', lambda Y: put(Y, 'Frame/panels.csv', dict(width='500'), no=X['Frame/panels.csv'][-1]['no'])),  # fmt: skip

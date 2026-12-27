@@ -176,6 +176,7 @@ def design(P):
     T['cables'] = cables(P, T)
     T['heat'] = heat(T)
     T['cells'] = cells()
+    T['phases'] = sums(T)
     return T
 
 
@@ -436,17 +437,34 @@ def kinds(W, row=True):
     return C.Counter((w[0], bare(w[1]), bare(w[3]), f'{f(w[5]):g}' if re.match(r'[\d.]+$', str(w[5])) else w[5], w[6]) for w in W)  # fmt: skip
 
 
+CELL_LIST = 'Electrical/Cells/circuits.csv'  # the cabinet of the four cells, made by cellwires.py
+BUILDING = 32.0  # A on each phase: the breaker of the building that design/Electrical/Cells counts on
+
+
 def cells():
-    """The four cells have their own cabinets. Their circuits stand beside each cell, and the line only gives them a way to the mains."""
+    """The four cells have a cabinet of their own. The line only gives it a way to the mains."""
     out = []
+    keys = ('circuit', 'feeds', 'what', 'load_A', 'full_A', 'leakage_mA', 'breaker', 'behind', 'residual_device', 'phase', 'contactors', 'cable_mm2')  # fmt: skip
+    for r in table(CELL_LIST) if there(CELL_LIST) else []:
+        out.append(dict(cell=r['cell'], state='from design/' + CELL_LIST) | {k: r[k] for k in keys} | dict(residual_device=r['residual_device'] + ' in the cells cabinet'))  # fmt: skip
     for c in CELLS:
         p = f'{c}/electrical/circuits.csv'
-        L = table(p) if there(p) else []
-        for r in L:
-            out.append(dict(cell=c, state='from ' + 'design/' + p) | {k: r.get(k, '') for k in ('circuit', 'supply', 'feeds', 'full_W', 'input_A', 'leakage_mA', 'breaker', 'phase', 'residual_device')})  # fmt: skip
-        if not L:
-            S = [r for r in table(f'{c}/inputs/more.csv') if r['item'].startswith('supply')] if there(f'{c}/inputs/more.csv') else []  # fmt: skip
-            out.append(dict(cell=c, state=f'open: design/{p} is not there yet', circuit='', supply='; '.join(r['item'] for r in S), feeds='', full_W='', input_A='', leakage_mA='', breaker='', phase='', residual_device=''))  # fmt: skip
+        if any(r['cell'] == c for r in out):
+            continue
+        for r in table(p) if there(p) else []:
+            out.append(dict(cell=c, state='from design/' + p) | {k: r[k] for k in keys} | dict(residual_device=r['residual_device'] + ' in the cells cabinet'))  # fmt: skip
+        if not there(p):
+            out.append(dict(cell=c, state=f'open: design/{p} is not there yet') | dict.fromkeys(keys, ''))
+    return out
+
+
+def sums(T):
+    """The mains, line and cells together, each supply at its limit."""
+    out = []
+    for p in ('L1', 'L2', 'L3'):
+        a = sum(f(r['input_A']) for r in T['circuits'] if r['phase'] == p)
+        b = sum(f(r['full_A']) for r in T['cells'] if r['phase'] == p)
+        out.append(dict(phase=p, line_A=round(a, 1), cells_A=round(b, 1), together_A=round(a + b, 1), breaker_of_the_building_A=BUILDING, state='with all cells' if not any(r['state'].startswith('open') for r in T['cells']) else 'cells are open'))  # fmt: skip
     return out
 
 
