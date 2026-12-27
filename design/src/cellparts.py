@@ -1,0 +1,426 @@
+"""The parts of a cell as a workshop sees them: which holes, threads, bores and pockets each made part gets, and which fits. Read by cellsheets.py and cellorder.py.
+
+A cell is drawn as boxes and round bars, with a list of screws and a list of what else holds the parts (design/Motors/src/kit.py). The holes for the screws are not in
+the shapes. Here every screw is followed through the parts that it joins. The last part gets the thread, the parts before it a clearance hole, and the first one a round
+pocket when the head is sunk. A bearing, shaft or rail beside a bore or a face decides about its fit. Nothing here knows the name of a single part.
+"""
+
+import ast, collections as C, csv, math, pathlib, re, sys
+
+sys.dont_write_bytecode = True
+import numpy as np
+
+import fits
+
+H = pathlib.Path(__file__).resolve().parents[1]
+CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
+N = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if abs(v) > 0.004 else '0'
+
+
+def literal(file, name):
+    """A table of numbers out of another script, without running that script."""
+    for q in ast.parse((H / 'src' / file).read_text(encoding='utf-8')).body:
+        if isinstance(q, ast.Assign) and any(getattr(t, 'id', '') == name for t in q.targets):
+            return ast.literal_eval(q.value)
+    raise KeyError(f'{file} has no table {name}')
+
+
+DRILL = literal('sheets.py', 'DRILL')  # screw: core hole
+GRIP = literal('fixings.py', 'GRIP')  # clamping force that the joints of the line count on, thread in aluminium
+LEAD = literal('fixings.py', 'LEAD')  # a blind hole is this much deeper than its thread
+LENGTHS = literal('fixings.py', 'LENGTHS')  # stocked lengths, ISO 4762
+STEEL_NM = literal('release.py', 'TORQUE')  # thread in steel
+CLEAR = {2: 2.4, 2.5: 2.9, 3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9.0, 10: 11.0}  # ISO 273, medium
+HEAD = {3: 5.5, 4: 7.0, 5: 8.5, 6: 10.0, 8: 13.0}  # ISO 4762
+POCKET = {**literal('fixings.py', 'POCKET'), 8: 15.0}
+LENGTHS[8] = (12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100)
+LEAD[8] = 2.5
+SOFT = ('PETG', 'POM', 'PTFE', 'GPO', 'polyurethane')  # a thread in it does not last
+DENSITY = {  # g/cm3
+    'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
+    'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
+}  # fmt: skip
+CUT = ('mill', 'bar', 'turn')  # made by taking metal away
+WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'eight': 8, 'ten': 10}
+NAMED = re.compile(
+    r'\bM\d+|\bscrews?\b|\brivets?\b|\banchors?\b|\bstraps?\b|\bbrackets?\b|\bangles?\b|\bhinge\b|\bpins?\b|\bpinned\b|\bkey\b|\bclips?\b|\bclipped\b|\bthread\b|\bband\b'
+)
+OWN_THREAD = re.compile(r'\bM(\d+) ?x ?([\d.]+)\b(?! *mm)')  # M72 x 1.5: a thread on the part itself
+
+
+def torque(M, material):
+    """Nm. Steel holds the full torque. Everything else gets the clamping force that the joints of the line count on."""
+    if re.match(r'[SC]\d', material) and M in STEEL_NM:
+        return STEEL_NM[M]
+    return round(0.2 * GRIP[M] * M / 1000, 1) if M in GRIP else None
+
+
+class Shape:
+    def __init__(s, r):
+        s.lo = np.array([float(r[k]) for k in ('x0', 'y0', 'z0')])
+        s.hi = np.array([float(r[k]) for k in ('x1', 'y1', 'z1')])
+        s.rod = r['shape'] == 'rod'
+        s.r, s.inner, s.k = float(r['r'] or 0), float(r['inner'] or 0), None
+        s.c = (s.lo + s.hi) / 2
+        if s.rod:
+            s.k = int(np.argmax(s.hi - s.lo))
+        e = np.array([s.r if s.rod and i != s.k else 0.0 for i in range(3)])
+        s.min, s.max = s.lo - e, s.hi + e
+        s.size = s.max - s.min
+
+    def has(s, P, tight=0.0):
+        """Which points lie in it. tight > 0: only those that lie deeper inside."""
+        if not s.rod:
+            return np.all((P > s.lo + tight) & (P < s.hi - tight), axis=1)
+        i, j = [q for q in range(3) if q != s.k]
+        d = np.hypot(P[:, i] - s.c[i], P[:, j] - s.c[j])
+        t = P[:, s.k]
+        inside = (t > s.lo[s.k] + tight) & (t < s.hi[s.k] - tight) & (d < s.r - tight)
+        return inside & (d > s.inner + tight) if s.inner else inside
+
+    def cross(s, p, k):
+        """Where a line along axis k through p runs in it."""
+        o = [q for q in range(3) if q != k]
+        if not s.rod or s.k == k:
+            if s.rod:
+                d = math.dist([p[q] for q in o], [s.c[q] for q in o])
+                ok = d < s.r and (not s.inner or d > s.inner)
+            else:
+                ok = all(s.lo[q] < p[q] < s.hi[q] for q in o)
+            return [(s.lo[k], s.hi[k])] if ok else []
+        m = next(q for q in o if q != s.k)
+        if not s.lo[s.k] < p[s.k] < s.hi[s.k] or abs(p[m] - s.c[m]) >= s.r:
+            return []
+        h = math.sqrt(s.r**2 - (p[m] - s.c[m]) ** 2)
+        if s.inner > abs(p[m] - s.c[m]):
+            g = math.sqrt(s.inner**2 - (p[m] - s.c[m]) ** 2)
+            return [(s.c[k] - h, s.c[k] - g), (s.c[k] + g, s.c[k] + h)]
+        return [(s.c[k] - h, s.c[k] + h)]
+
+
+class Part:
+    def __init__(s, r):
+        s.no, s.name, s.group, s.make, s.material, s.note = int(r['no']), *(
+            r[k] for k in ('name', 'group', 'make', 'material', 'note')
+        )
+        s.listed_kg, s.usd = float(r['kg'] or 0), r['usd']
+        s.add, s.cut, s.bought = [], [], r['make'] == 'buy'
+        s.holes, s.bores, s.pins, s.pockets, s.seats = [], [], [], [], []
+
+    def close(s):
+        s.lo = np.min([q.min for q in s.add], axis=0)
+        s.hi = np.max([q.max for q in s.add], axis=0)
+        s.size = s.hi - s.lo
+
+    def has(s, P, tight=0.0):
+        P = np.atleast_2d(np.asarray(P, float))
+        out = np.zeros(len(P), bool)
+        near = np.all((P > s.lo + tight) & (P < s.hi - tight), axis=1)
+        if near.any():
+            Q = P[near]
+            a = np.zeros(len(Q), bool)
+            for q in s.add:
+                a |= q.has(Q, tight)
+            for q in s.cut:
+                a &= ~q.has(Q, -tight)
+            out[near] = a
+        return out
+
+    def spans(s, p, k):
+        """Pieces of the line along axis k through p that lie in the metal, joined where two shapes touch."""
+        if any(not s.lo[q] <= p[q] <= s.hi[q] for q in range(3) if q != k):
+            return []
+        A = [v for q in s.add for v in q.cross(p, k)]
+        B = [v for q in s.cut for v in q.cross(p, k)]
+        z = sorted({v for q in A + B for v in q})
+        out = []
+        for a, b in zip(z, z[1:]):
+            m = (a + b) / 2
+            if b - a > 1e-6 and any(u < m < v for u, v in A) and not any(u < m < v for u, v in B):
+                if out and a - out[-1][1] < 1e-6:
+                    out[-1][1] = b
+                else:
+                    out.append([a, b])
+        return out
+
+
+class Hole:
+    """One step of a hole. a, b: from and to along the axis in the world, w: +1 or -1, the way of the screw."""
+
+    def __init__(s, kind, part, k, w, c, a, b, d, M=0, screw=None, through=False, thread=0.0, other=''):
+        s.kind, s.part, s.k, s.w, s.c, s.a, s.b, s.d = kind, part, k, w, np.array(c, float), min(a, b), max(a, b), d
+        s.M, s.screw, s.through, s.thread, s.other = M, screw, through, thread, other
+        s.fit, s.near = '', ''
+
+
+class Screw:
+    def __init__(s, i, r):
+        s.i, s.M, s.size, s.long, s.sink = i, float(r['size'][1:]), r['size'], float(r['long']), float(r['sink'])
+        s.M = int(s.M) if s.M == int(s.M) else s.M
+        s.at = np.array([float(r[k]) for k in 'xyz'])
+        way = [int(float(v)) for v in r['way'].split()]
+        s.k = next(q for q in range(3) if way[q])
+        s.w = way[s.k]
+        s.names = r['parts'].split(' + ')
+        s.text = f"{s.size}x{s.long:g}"
+
+    def to(s, t):
+        """Place on the axis, t mm behind the point where the head sits before it is sunk."""
+        p = s.at.copy()
+        p[s.k] += s.w * t
+        return p
+
+
+class Cell:
+    def __init__(s, name):
+        s.name, d = name, f'{name}/data'
+        s.parts = [Part(r) for r in rd(f'{d}/parts.csv')]
+        s.by = {p.name: p for p in s.parts}
+        for r in rd(f'{d}/shapes.csv'):
+            q = Shape(r)
+            (s.by[r['name']].add if r['what'] == 'add' else s.by[r['name']].cut).append(q)
+        [p.close() for p in s.parts]
+        s.screws = [Screw(i, r) for i, r in enumerate(rd(f'{d}/screws.csv'), 1)]
+        s.held = rd(f'{d}/held.csv')
+        s.around = [tuple(float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')) for r in rd(f'{d}/around.csv')]
+        s.points = []
+        s.facts = rd('inputs/cell_bought.csv')
+        s.ties = C.defaultdict(list)
+        for r in s.held:
+            s.ties[r['part']].append((r['by'], r['how'], True))
+            s.ties[r['by']].append((r['part'], r['how'], False))
+        s.follow()
+        s.bored()
+        s.pocketed()
+        s.railed()
+
+    def point(s, kind, parts, what, do, weight, count=1):
+        s.points.append(dict(kind=kind, parts=parts, what=what, do=do, weight=weight, count=count))
+
+    def fact(s, p):
+        return next((r for r in s.facts if p.bought and p.material.startswith(r['item'])), None)
+
+    # ---------------------------------------------------------------- the screws
+
+    def follow(s):
+        for q in s.screws:
+            P = [s.by[n] for n in q.names]
+            tip = q.sink + q.long
+            q.spans = []
+            for p in P:
+                L = [sorted(((a - q.at[q.k]) * q.w, (b - q.at[q.k]) * q.w)) for a, b in p.spans(q.at, q.k)]
+                q.spans.append([v for v in sorted(L) if v[1] > 0.05 and v[0] < tip - 0.05])
+            q.bite = q.head = q.gap = None
+            if not q.spans[0]:
+                s.point('screw beside its part', [P[0].name], f'{q.text} does not meet it', 'Move the screw', 1)
+                continue
+            first = q.spans[0][0]
+            q.head = first[0]  # 0: the head stands on the part
+            q.under = first[1] - q.sink
+            on = lambda t: q.at[q.k] + q.w * t
+            for i, (p, L) in enumerate(zip(P, q.spans)):
+                last = i == len(P) - 1
+                if not last:
+                    if i == 0 and q.sink > 0.01:
+                        s.hole('head', p, q, on(first[0]), on(q.sink), POCKET[q.M])
+                    for a, b in L:
+                        a = max(a, q.sink) if i == 0 else a
+                        if b > a + 0.01:
+                            s.hole('clear', p, q, on(a), on(b), CLEAR[q.M], through=True)
+                elif L:
+                    a, b = L[0]
+                    q.bite, q.free = min(tip, b) - a, b - tip
+                    need = min(tip, b) - a + 1.0
+                    deep = need + LEAD[q.M]
+                    through = deep > b - a - 1.0
+                    if p.bought:
+                        s.hole('thread', p, q, on(a), on(min(tip, b)), DRILL[q.M], thread=q.bite)
+                    elif through:
+                        s.hole('thread', p, q, on(a), on(b), DRILL[q.M], through=True, thread=b - a)
+                    else:
+                        s.hole('thread', p, q, on(a), on(a + deep), DRILL[q.M], thread=need)
+                    prev = q.spans[i - 1]
+                    q.gap = a - prev[-1][1] if prev else None
+
+    def hole(s, kind, p, q, a, b, d, **k):
+        h = Hole(kind, p, q.k, q.w, q.at, a, b, d, q.M, q, **k)
+        h.other = ' and '.join(n for n in q.names if n != p.name)
+        p.holes.append(h)
+
+    # ---------------------------------------------------------------- bores, shafts and their fits
+
+    def touch(s, p, k, c, r, lo, hi):
+        """From and to where a round face of radius r has metal on its outside, and the share of the turn that has it."""
+        z = sorted({v for q in p.add + p.cut for v in (q.min[k], q.max[k]) if lo < v < hi} | {lo, hi})
+        out = []
+        i, j = [q for q in range(3) if q != k]
+        g = np.radians(np.arange(0, 360, 10) + 3)
+        for a, b in zip(z, z[1:]):
+            if b - a < 0.02:
+                continue
+            P = np.zeros((len(g), 3))
+            P[:, i], P[:, j], P[:, k] = c[i] + (r + 0.08) * np.cos(g), c[j] + (r + 0.08) * np.sin(g), (a + b) / 2
+            f = p.has(P).mean()
+            if f > 0.02:
+                if out and a - out[-1][1] < 0.02 and abs(f - out[-1][2]) < 0.01:
+                    out[-1][1] = b
+                else:
+                    out.append([a, b, f])
+        return out
+
+    def mates(s, p, k, c, a, b):
+        """Round shapes of other parts on the same axis: (part, outer radius, inner radius, from, to)."""
+        out = []
+        o = [q for q in range(3) if q != k]
+        for m in s.parts:
+            if m is p or any(m.lo[q] > c[q] + 0.1 or m.hi[q] < c[q] - 0.1 for q in o) or m.lo[k] > b or m.hi[k] < a:
+                continue
+            for q in m.add:
+                if q.rod and q.k == k and all(abs(q.c[v] - c[v]) < 0.06 for v in o):
+                    u, v = max(a, q.lo[k]), min(b, q.hi[k])
+                    if v - u > 0.4:
+                        bore = [e.r for e in m.cut if e.rod and e.k == k and all(abs(e.c[w] - c[w]) < 0.06 for w in o)]
+                        out.append((m, q.r, q.inner or max([e for e in bore if e < q.r] or [0.0]), u, v))
+            for e in m.cut:  # a bore in a plate: everything outside of it is metal
+                if e.rod and e.k == k and all(abs(e.c[v] - c[v]) < 0.06 for v in o):
+                    u, v = max(a, e.lo[k], m.lo[k]), min(b, e.hi[k], m.hi[k])
+                    if v - u > 0.4 and not any(w[0] is m and w[2] == e.r for w in out):
+                        out.append((m, math.inf, e.r, u, v))
+        return out
+
+    def how(s, a, b):
+        return ', '.join(t for n, t, _ in s.ties[a] if n == b)
+
+    def fit(s, p, k, c, r, a, b, hollow):
+        """(nominal diameter, fit or nothing, what sits there)"""
+        best = None
+        for m, ro, ri, u, v in s.mates(p, k, c, a, b):
+            gap = r - ro if hollow else (ri - r if ri else math.inf)
+            if -0.06 < gap < 2.0 and (best is None or (round(gap, 2), -(v - u)) < best[0]):
+                best = (round(gap, 2), -(v - u)), m, ro if hollow else ri
+        if best is None:
+            for m, *_ in s.mates(p, k, c, a, b):
+                if hollow and m.bought and any({p.name, m.name} <= set(q.names) for q in s.screws):
+                    return 2 * r, ' +0.1/0', f'the collar of {m.name} goes in'
+            return 2 * r, '', ''
+        (gap, _), m, ro = best
+        how = s.how(p.name, m.name)
+        if gap > 0.06:
+            # a small play is lost if both sizes may be wrong by the general tolerance
+            limit = '' if gap > 0.3 else ' +0.1/0' if hollow else ' 0/-0.1'
+            return 2 * r, limit, f'free for {m.name}, {N(2 * gap)} play'
+        # one of the two is drawn a little smaller so that they do not collide. Both are named after the round size
+        d = next((v for v in (2 * r, 2 * ro) if abs(v - round(v)) < 0.011), 2 * r)
+        if not hollow:
+            code = 'h6'  # all shafts are h6, the bore decides how tight it gets
+        elif 'bearing' in m.material and re.search(r'bearing 7|P5|P4|hybrid', m.material):
+            code = 'H6'
+        elif re.search(r'press', how):
+            code = 'N7'
+        elif re.search(r'turn|slide|runs', how):
+            code = 'G7'
+        else:
+            code = 'H7'
+        if re.search(r'cast|weld', how):
+            code = ''
+        return d, code if d <= 180 else '', m.name
+
+    def bored(s):
+        for p in s.parts:
+            if p.bought:
+                continue
+            seen = set()
+            for q in p.cut:
+                if q.rod:
+                    s.round(p, q.k, q.c, q.r, q.lo[q.k], q.hi[q.k], True, seen)
+            for q in p.add:
+                if q.rod:
+                    s.round(p, q.k, q.c, q.r, q.lo[q.k], q.hi[q.k], False, seen)
+                    if q.inner:
+                        s.round(p, q.k, q.c, q.inner, q.lo[q.k], q.hi[q.k], True, seen)
+
+    def round(s, p, k, c, r, a, b, hollow, seen):
+        lo, hi = max(a, p.lo[k]), min(b, p.hi[k])
+        if hi - lo < 0.02:
+            return
+        if hollow:
+            for u, v, f in s.touch(p, k, c, r, lo, hi):
+                key = (k, *np.round(c, 2)[[q for q in range(3) if q != k]], round(r, 2), round(u, 2), round(v, 2))
+                if key in seen:
+                    continue
+                seen.add(key)
+                h = Hole('bore', p, k, 1, c, u, v, 2 * r, through=u < p.lo[k] + 0.02 and v > p.hi[k] - 0.02)
+                d, h.fit, h.near = s.fit(p, k, c, r, u, v, True)
+                h.open, h.name = f < 0.97, d
+                p.bores.append(h)
+        else:
+            h = Hole('pin', p, k, 1, c, lo, hi, 2 * r)
+            d, h.fit, h.near = s.fit(p, k, c, r, lo, hi, False)
+            h.open, h.name = False, d
+            p.pins.append(h)
+
+    # ---------------------------------------------------------------- pockets and slots
+
+    def pocketed(s):
+        for p in s.parts:
+            if p.bought:
+                continue
+            for q in p.cut:
+                if q.rod:
+                    continue
+                lo, hi = np.maximum(q.lo, p.lo), np.minimum(q.hi, p.hi)
+                if np.any(hi - lo < 0.02):
+                    continue
+                walls = {}
+                for k in range(3):
+                    i, j = [v for v in range(3) if v != k]
+                    U, V = np.meshgrid(*(np.linspace(lo[v] + 0.1, hi[v] - 0.1, 13) for v in (i, j)))
+                    for w, x in ((-1, lo[k] - 0.15), (1, hi[k] + 0.15)):
+                        P = np.zeros((U.size, 3))
+                        P[:, i], P[:, j], P[:, k] = U.ravel(), V.ravel(), x
+                        walls[k, w] = float(p.has(P).mean())
+                open_ = [('-+'[w > 0]) + 'xyz'[k] for (k, w), f in walls.items() if f < 0.02]
+                p.pockets.append({'lo': lo, 'hi': hi, 'wall': walls, 'radius': None, 'from': open_})
+
+    # ---------------------------------------------------------------- faces that carry rails and blocks
+
+    def railed(s):
+        """Faces of made parts that a rail or a block lies on: [part, axis across, height, side, rail part, axis along]."""
+        for m in s.parts:
+            if not m.bought or not re.match(r'(rail|block) ', m.material):
+                continue
+            for q in s.screws:
+                if m.name not in q.names:
+                    continue
+                other = [s.by[n] for n in q.names if n != m.name and not s.by[n].bought]
+                for p in other:
+                    face = None
+                    if abs(m.lo[q.k] - p.hi[q.k]) < 0.05:
+                        face = p.hi[q.k], 1
+                    elif abs(m.hi[q.k] - p.lo[q.k]) < 0.05:
+                        face = p.lo[q.k], -1
+                    else:  # a step or a pocket in the part
+                        for x, w in ((m.lo[q.k], 1), (m.hi[q.k], -1)):
+                            t = q.at.copy()
+                            o = [v for v in range(3) if v != q.k]
+                            t[o] = np.clip(q.at[o] + 4.0, m.lo[o] + 0.5, m.hi[o] - 0.5)
+                            t[q.k] = x - w * 0.2
+                            if p.has(t)[0]:
+                                face = x, w
+                    if face and not any(e[0] is m and e[1] == q.k for e in p.seats):
+                        L = m.size.copy()
+                        L[q.k] = 0
+                        p.seats.append((m, q.k, *face, int(np.argmax(L))))
+
+
+if __name__ == '__main__':
+    for n in CELLS:
+        c = Cell(n)
+        made = [p for p in c.parts if not p.bought]
+        print(
+            n,
+            len(made), 'made', sum(len(p.holes) for p in made), 'holes', sum(len(p.bores) for p in made), 'bores',
+            C.Counter(h.fit for p in made for h in p.bores + p.pins), sum(len(p.pockets) for p in made), 'pockets',
+            sum(len(p.seats) for p in made), 'seats', c.points,
+        )  # fmt: skip

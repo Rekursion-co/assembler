@@ -1,0 +1,773 @@
+"""Everything a workshop needs to make and put together the cells Motors, Mill, Lathe and Gauge. Made from their tables, written into design/<cell>/build.
+
+    python cellsheets.py            all four cells
+    python cellsheets.py Lathe      one cell
+    python cellsheets.py --check    says which saved files are old. Needs no FreeCAD: the drawings carry a fingerprint of what they were made from
+
+drawings.pdf    one sheet for each made part, equal parts share one. Drawn like the sheets of the brackets, with the same code (sheets.py)
+holes.csv       every hole, thread and bore          cut_list.csv    raw stock, who makes it, mass to buy
+sequence.csv    order of assembly                     inspection.csv  sizes that matter, limits and tool
+open_points.csv what cannot be made or fastened as drawn, with a proposal
+README.md       what is there and in which order to use it
+
+cellparts.py finds holes and fits, cellorder.py the order, cellpoints.py the open points, cellsolid.py builds the solids in FreeCAD. cellsheetcheck.py reads the finished files
+back and compares them with the tables. It shares no code with these. Nothing here depends on the name or number of a part: run it again when a cell has changed.
+"""
+
+import collections as C, concurrent.futures as cf, csv, hashlib, io, json, math, os, pathlib, re, subprocess, sys, tempfile
+
+sys.dont_write_bytecode = True
+import numpy as np
+
+import cellorder as co, cellparts as cp, cellpoints as pt, cutlist as cl, fits, inspection as ins, sheets
+
+H = cp.H
+N = cp.N
+WORKERS = int(os.environ.get('SHEET_WORKERS', '3'))
+GRADE = {'EN AW-6082': 'EN AW-6082-T6', 'EN AW-5754': 'EN AW-5754-H22', 'S275': 'S275JR', 'C45': 'C45 bright', 'brass': 'brass CW614N', 'PETG': 'PETG', 'mineral': 'mineral casting', 'GPO-3': 'GPO-3 glass laminate'}  # fmt: skip
+FAMILY = {'EN': 'aluminium', 'S2': 'steel', 'C4': 'steel', 'br': 'steel'}  # brass comes in the thicknesses of steel
+WAY = {(0, 1): '+x', (0, -1): '-x', (1, 1): '+y', (1, -1): '-y', (2, 1): '+z', (2, -1): '-z'}
+KIND = {'head': 'counterbore', 'clear': 'clearance', 'thread': 'thread', 'bore': 'bore'}
+
+
+def limit(text, file, words):
+    """Sizes that a machine of the line can take, out of the tables of the plan."""
+    for r in csv.DictReader(open(H.parent / 'planning' / file, encoding='utf-8-sig', newline='')):
+        m = re.search(words, ' '.join(v or '' for v in r.values()))
+        if m:
+            return [float(v) for v in m.groups()]
+    sys.exit(f'planning/{file} does not say any more what the {text} takes: /{words}/')
+
+
+LIMIT = dict(
+    mill=limit('mill cell', 'first_line.csv', r'blanks up to (\d+) x (\d+) x (\d+) mm'),
+    lathe=limit('lathe cell', 'first_line.csv', r'turned parts up to (\d+) mm thick and (\d+) mm long'),
+    printer=limit('printer', 'self_build.csv', r'prints up to (\d+) x (\d+) x (\d+) mm'),
+    folder=limit('sheet press', 'self_build.csv', r'folds sheets of (\d+) x (\d+) mm'),
+)
+
+# ---------------------------------------------------------------- one sheet for equal parts
+
+
+def local(p):
+    """The part in its own corner, with its holes: what the solid is built from."""
+    L = lambda v: [round(float(x), 3) + 0.0 for x in v]
+    named = {
+        (h.k, *L(h.c[[v for v in range(3) if v != h.k]]), round(h.d, 3)): h.name
+        for h in p.bores + p.pins
+        if re.match(r'[A-Zh]\d', h.fit)
+    }
+
+    def body(q, grow):
+        r, inner = q.r, q.inner
+        if q.rod:
+            o = [v for v in range(3) if v != q.k]
+            r = named.get((q.k, *L(q.c[o]), round(2 * q.r, 3)), 2 * q.r) / 2
+            inner = named.get((q.k, *L(q.c[o]), round(2 * q.inner, 3)), 2 * q.inner) / 2 if q.inner else 0
+        return ['rod' if q.rod else 'box', L(q.lo - p.lo), L(q.hi - p.lo), round(r, 3), round(inner, 3), q.k]
+
+    add, cut = [body(q, 0) for q in p.add], [body(q, 1) for q in p.cut]
+    for h in p.holes:
+        lo = h.c - p.lo
+        hi = lo.copy()
+        lo[h.k], hi[h.k] = h.a - p.lo[h.k], h.b - p.lo[h.k]
+        cut.append(['rod', L(lo), L(hi), round(h.d / 2, 3), 0, h.k])
+    return dict(add=add, cut=cut)
+
+
+def family(cell):
+    """Made parts in groups of equal ones: same shape, same holes, same fits, standing the same way."""
+    G = C.OrderedDict()
+    for p in cell.parts:
+        if p.bought:
+            continue
+        p.solid = local(p)
+        fit = sorted((h.kind, h.k, h.fit, *(round(float(v), 2) for v in h.c - p.lo)) for h in p.bores + p.pins)
+        seat = sorted((str(m.material), k, round(float(x - p.lo[k]), 2), w) for m, k, x, w, _ in p.seats)
+        key = json.dumps(
+            [p.make, p.material, p.note, sorted(map(str, p.solid['add'])), sorted(map(str, p.solid['cut'])), fit, seat]
+        )
+        G.setdefault(key, []).append(p)
+    return list(G.values())
+
+
+def solids(cells, holes=True):
+    """Features and views of every solid, from FreeCAD. Kept by content, only what has changed is built again."""
+    keep = pathlib.Path(tempfile.gettempdir()) / 'assembler_cell_solids'
+    keep.mkdir(exist_ok=True)
+    code = b''.join((H / 'src' / f).read_bytes() for f in ('cellsolid.py', 'partgeo.py'))
+    out, todo = {}, {}
+    for key, s in cells.items():
+        f = keep / (hashlib.sha256(json.dumps(s, sort_keys=True).encode() + code).hexdigest()[:32] + '.json')
+        out[key] = f
+        if not f.exists():
+            todo[f.stem] = s
+    if todo:
+        with tempfile.TemporaryDirectory() as t:
+            T = pathlib.Path(t)
+            (T / 'list.json').write_text(json.dumps(todo), encoding='utf-8')
+            n = min(WORKERS, len(todo))
+            Q = [
+                subprocess.Popen(
+                    [
+                        sheets.FC,
+                        '-B',
+                        '-W',
+                        'ignore',
+                        str(H / 'src/cellsolid.py'),
+                        str(i),
+                        str(n),
+                        str(T / 'list.json'),
+                        str(T / f'{i}.json'),
+                    ],
+                    stdout=subprocess.DEVNULL,
+                    stderr=open(T / f'{i}.err', 'w'),
+                )
+                for i in range(n)
+            ]
+            bad = [q.wait() for q in Q]
+            if any(bad):
+                sys.exit('FreeCAD: ' + ' '.join((T / f'{i}.err').read_text()[-400:] for i in range(n)))
+            for i in range(n):
+                for k, F in json.loads((T / f'{i}.json').read_text()).items():
+                    if 'error' in F:
+                        sys.exit(f"a solid cannot be built: {F['error']}, {str(todo[k])[:300]}")
+                    (keep / f'{k}.json').write_text(json.dumps(F))
+    return {k: json.loads(f.read_text()) for k, f in out.items()}
+
+
+# ---------------------------------------------------------------- the lines of the table on a sheet
+
+
+def size(h):
+    if h.kind == 'head':
+        return f'Ø{N(h.d)} for the head of {h.screw.size}, {N(h.b - h.a)} deep'
+    if h.kind == 'clear':
+        return f'Ø{N(h.d)} for {h.screw.size}'
+    if h.kind == 'thread':
+        return f'{h.screw.size}-6H, thread {N(h.thread)} long, drill {N(h.d)}'
+    near = f', {h.near}' if h.near else ''
+    if re.match(r'[A-Zh]\d', h.fit):
+        return f'Ø{N(h.name)} {h.fit} ({fits.text(h.name, h.fit)}){near}'
+    return f'Ø{N(h.d)}{h.fit}{near}'
+
+
+def lines(p, F):
+    """The table of the sheet: rounds as the solid has them, named after what the cell uses them for. Then pockets, then faces under rails."""
+    R = sheets.rows(F, '')
+    known = p.holes + p.bores + p.pins
+    found = set()
+    for r in R:
+        if 'axis' not in r:
+            continue
+        k = 'xyz'.index(r['axis'])
+        o = [v for v in range(3) if v != k]
+        for h in known:
+            c = h.c - p.lo
+            a, b = h.a - p.lo[k], h.b - p.lo[k]
+            if h.k != k or min(b, r['b']) - max(a, r['a']) < min(0.15, 0.5 * (b - a)):
+                continue
+            d = h.name if h.kind in ('bore', 'pin') and re.match(r'[A-Zh]\d', h.fit) else h.d
+            if r['kind'] == 'slot':
+                if abs(d - r['d']) < 0.03 and any(math.dist(c[o], r[e]) < 0.05 for e in 'pq'):
+                    found.add(id(h))
+                continue
+            if (
+                abs(d - r.get('d', -9)) > 0.03
+                or max(abs(c[v] - r['at'][v]) for v in o) > 0.03
+                or (h.kind == 'pin') != r['what'].startswith('outside')
+            ):
+                continue
+            found.add(id(h))
+            if 'by' in r:
+                continue
+            thru = r['a'] < 0.02 and r['b'] > F['size'][k] - 0.02
+            r['by'], r['what'] = h, ('outside ' if h.kind == 'pin' else '') + size(h) + (
+                ', through' if thru and h.kind != 'pin' else ''
+            )
+            if r['kind'] in ('open hole', 'round') and h.kind != 'pin':
+                r['what'] += ', open at the side'
+        if 'by' not in r and r['kind'] in ('hole', 'open hole', 'outside'):
+            r['what'] = (
+                ('outside ' if r['kind'] == 'outside' else '')
+                + f"Ø{N(r['d'])}"
+                + (', open at the side' if r['kind'] == 'open hole' else '')
+            )
+    p.lost = [h for h in known if id(h) not in found]
+    n = len(R)
+    for q in p.pockets:
+        n += 1
+        a, b = q['lo'] - p.lo, q['hi'] - p.lo
+        open_ = q['from']
+        thru = [w[1] for w in open_ if w[0] == '+' and '-' + w[1] in open_]
+        name = 'hollow, right through along ' + thru[0] if q.get('tube') else 'opening, right through along ' + ' and '.join(thru) if thru else 'pocket, open to ' + ' '.join(open_) if open_ else 'hollow inside'  # fmt: skip
+        r = q['radius']
+        corner = (
+            f', corners R{N(r)} or less' if r else ', corners drilled free, a square part sits there' if r == 0 else ''
+        )
+        R.append(
+            dict(
+                n=n,
+                kind='pocket',
+                what=name + ': ' + ', '.join(f"{'xyz'[v]} {N(a[v])} to {N(b[v])}" for v in range(3)) + corner,
+            )
+        )
+    S = C.defaultdict(list)
+    for m, k, x, w, along in p.seats:
+        S[k, round(float(x - p.lo[k]), 2), along, 'rail' if m.material.startswith('rail') else 'block'].append(m)
+    for (k, x, along, what), M in sorted(S.items(), key=str):
+        n += 1
+        tol = parallel(M[0])
+        two = f', all of them level within {N3(tol)}' if len(M) > 1 and tol else ''
+        R.append(
+            dict(
+                n=n,
+                kind='seat',
+                what=f"face across {'xyz'[k]} at {N(x)} under {len(M)} {M[0].material}: flat within {0.02 if what == 'rail' else 0.03}, Ra 1.6{two}",
+            )
+        )
+    return R
+
+
+N3 = lambda v: f'{v:.3f}'.rstrip('0').rstrip('.')
+FACTS = cp.rd('inputs/cell_bought.csv')
+
+
+def parallel(m):
+    return next((float(f['parallel_mm']) for f in FACTS if m.material.startswith(f['item']) and f['parallel_mm']), None)
+
+
+def describe(cell, Q, F):
+    p = Q[0]
+    ties = C.OrderedDict()
+    for by, how, down in cell.ties[p.name]:
+        ties.setdefault((down, how), []).append(by)
+    ties = [
+        ('on ' if down else 'carries ')
+        + ', '.join(L[:6])
+        + (f' and {len(L) - 6} more' if len(L) > 6 else '')
+        + f': {how}'
+        for (down, how), L in ties.items()
+    ]
+    kg = F['volume'] * cp.DENSITY[p.material] * 1e-6
+    text = [f"Mass {kg:.3g} kg.", p.note.rstrip('.') + '.' if p.note else '']
+    if ties:
+        text.append('Without screws: ' + '; '.join(ties) + '.')
+    if any(re.match(r'[A-Z]\d', h.fit) for h in p.bores) or p.seats:
+        text.append('Bores with a fit and faces under rails in one clamping, 0.02 to each other.')
+    word = {'print': ', printed', 'turn': ', turned', 'sheet': ', sheet', 'cast': ', cast'}.get(p.make, '')
+    return dict(
+        key=f'{cell.name} {p.no:03d} {p.name}',
+        mat=GRADE.get(p.material, p.material) + word,
+        qty=len(Q),
+        use='Parts: ' + ', '.join(f'{q.no} {q.name}' for q in Q) + '.',
+        text=' '.join(t for t in text if t),
+        file='cells',
+        kind='cell',
+        kg=kg,
+    )
+
+
+def turning(p, F, R, d):
+    if (
+        p.make in cp.CUT
+        and sheets.turned(F, d['mat']) is not None
+        and not any(q['kind'] == 'pocket' and 'tube' in q for q in R)
+    ):
+        try:
+            return sheets.lathe(F, R, d)
+        except (ValueError, StopIteration, KeyError):  # a shape that no list of steps fits, the table says it all
+            return []
+    return []
+
+
+# ---------------------------------------------------------------- the tables
+
+
+def holes_table(cell, page):
+    out = []
+    for p in cell.parts:
+        L = [(h, h.kind) for h in p.holes] + [(h, 'bore') for h in p.bores]
+        for h, kind in sorted(L, key=lambda q: (q[0].k, tuple(np_round(q[0].c - p.lo)), q[0].a)):
+            c = h.c - p.lo
+            first = h.a if h.w > 0 else h.b
+            c[h.k] = first - p.lo[h.k]
+            fit = h.fit if re.match(r'[A-Zh]\d', h.fit) else ''
+            out.append(
+                dict(
+                    part_no=p.no, part=p.name, page=page.get(p.name, ''), who='bought, must have it' if p.bought else 'make',
+                    x=N(c[0]), y=N(c[1]), z=N(c[2]), way=WAY[h.k, h.w], dia=N(h.name if fit else h.d), depth=N(h.b - h.a),
+                    through='yes' if h.through else 'no', kind=KIND[kind], thread=h.screw.size if kind == 'thread' else '',
+                    thread_mm=N(h.thread) if kind == 'thread' else '', fit=fit, screw_row=h.screw.i if h.screw else '', use=h.other or h.near,
+                )
+            )  # fmt: skip
+    for i, r in enumerate(out, 1):
+        r['no'] = i
+    return [dict(no=r.pop('no'), **r) for r in out]
+
+
+np_round = lambda v: [round(float(x), 2) for x in v]
+
+
+def flat(p):
+    """Thickness and flat size of a folded sheet: base plate plus the walls that stand on it. The workshop corrects it for its own bend radius."""
+    walls = []  # (thickness, axis, lower corner, upper corner)
+    if p.cut and any(q.rod is False for q in p.cut) and not any(q.rod for q in p.add):
+        for q in p.pockets:
+            for (k, w), f in q['wall'].items():
+                if f > 0.3:
+                    t = (q['lo'][k] - p.lo[k]) if w < 0 else (p.hi[k] - q['hi'][k])
+                    walls.append((float(t), k, w))
+        t = min((w[0] for w in walls if w[0] > 0.2), default=min(p.size))
+        thin = [w for w in walls if w[0] < 6]
+        if not thin or min(p.size) < 6:
+            return min(p.size), sorted(p.size)[1:]
+        a = sorted(range(3), key=lambda k: -sum(1 for w in thin if w[1] == k))
+        base = next((k for k in a if sum(1 for w in thin if w[1] == k) == 1), None)
+        if base is None:  # a tube: unrolled round its open axis
+            k = a[-1]
+            o = [v for v in range(3) if v != k]
+            return t, sorted((p.size[k], 2 * sum(p.size[v] for v in o)))
+        o = [v for v in range(3) if v != base]
+        return t, sorted(p.size[v] + sum(p.size[base] for w in thin if w[1] == v) for v in o)
+    if len(p.add) == 1 or any(q.rod for q in p.add):
+        s = sorted(p.size)
+        return s[0], s[1:]
+    # flat walls that stand on a base: each side of the base grows by the height of the wall on it
+    base = max(p.add, key=lambda q: np.prod(sorted(q.size)[1:]))
+    n = int(np.argmin(base.size))
+    grow = {(k, w): 0.0 for k in range(3) for w in (0, 1)}
+    for q in p.add:
+        k = int(np.argmin(q.size))
+        if q is not base and k != n:
+            w = int(q.c[k] > base.c[k])
+            grow[k, w] = max(grow[k, w], float(q.size[n]))
+    t = min(float(min(q.size)) for q in p.add)
+    return t, sorted(float(p.size[k]) + grow[k, 0] + grow[k, 1] for k in range(3) if k != n)
+
+
+def cut_list(cell, G, page, kg):
+    out = []
+    for Q in G:
+        p = Q[0]
+        s = sorted(float(v) for v in p.size)
+        dens = cp.DENSITY[p.material] * 1e-6
+        fam = next((f for k, f in FAMILY.items() if p.material.startswith(k)), 'plastic')
+        rods = [q for q in p.add if q.rod]
+        k = rods[0].k if rods else 0
+        o = [v for v in range(3) if v != k]
+        big = max((q.r for q in rods), default=0)
+        round_ = rods and all(q.rod and q.k == k and math.dist(q.c[o], rods[0].c[o]) < 0.05 for q in p.add)
+        tube = next((q for q in p.pockets if q.get('tube')), None)
+        t = w = ln = ''
+        more = ''
+        if p.make == 'cast' and p.material == 'mineral':
+            form, work, buy = 'poured', 'poured in place or in a mould, 5 % for waste', kg[p.name] * 1.05
+            first = later = 'on site, by hand'
+        elif p.make == 'print':
+            form, work, buy = 'filament', '15 % for supports and waste (assumption)', kg[p.name] * 1.15
+            first = 'workshop outside: 3D printing'
+            later = 'H-Polymer' if all(a <= b for a, b in zip(s, sorted(LIMIT['printer']))) else first
+        elif p.make == 'sheet':
+            t, (w, ln) = flat(p)
+            t = cl.up(t, cl.PLATE[fam]) or t
+            form, work = 'sheet', (
+                'flat size, the workshop corrects it for its bend radius' if min(p.size) > t + 0.1 else 'cut to size'
+            )
+            buy = t * w * ln * dens
+            first = 'workshop outside: laser cutting and folding'
+            later = (
+                'H-Form-press folds it, cut outside'
+                if w <= min(LIMIT['folder']) and ln <= max(LIMIT['folder']) and t <= 1.01
+                else first
+            )
+        elif tube is not None:
+            along = next(v for v in range(3) if tube['wall'][v, -1] < 0.02 and tube['wall'][v, 1] < 0.02)
+            o = [v for v in range(3) if v != along]
+            wall = min(min(float(tube['lo'][v] - p.lo[v]), float(p.hi[v] - tube['hi'][v])) for v in o)
+            a, b = sorted((float(p.size[v]) for v in o), reverse=True)
+            form, t, w, ln = f'tube {N(a)} x {N(b)} x {N(wall)}', wall, b, float(p.size[along]) + 2
+            work, buy = 'sawn 2 mm longer, both ends milled', 2 * wall * (a + b - 2 * wall) * ln * dens
+            first, later = 'metal dealer, then a workshop outside: milling', 'workshop outside: milling'
+        elif round_ and cl.up(2 * big, cl.ROUND):
+            t, ln = cl.up(2 * big, cl.ROUND), float(p.size[k]) + 2
+            form, work, buy = 'round', 'sawn, 2 mm longer to turn', math.pi / 4 * t * t * ln * dens
+            first = 'workshop outside: turning'
+            later = (
+                'lathe cell'
+                if t <= LIMIT['lathe'][0] and ln <= LIMIT['lathe'][1] and p.material in ('C45', 'S275')
+                else first
+            )
+        else:
+            t, w, ln = s
+            u = cl.up(t, cl.PLATE[fam])
+            form = 'flat' if w <= 60 and ln > 1.5 * w else 'plate'
+            work = 'sawn to size, 0/+0.5'
+            if u is None:
+                u, work = t, 'no plate so thick, saw it from a block'
+            if u - t > 0.02:
+                work += f', finished size {" x ".join(N(v) for v in s)}'
+            t, buy = u, u * w * ln * dens
+            plain = not (p.holes or p.bores or p.pockets or len(p.add) > 1)
+            first = 'metal dealer, cut to length' if p.make == 'bar' and plain else 'workshop outside: milling'
+            fit_ = all(a <= b for a, b in zip(sorted((t, w, ln)), sorted(LIMIT['mill']))) and fam != 'plastic'
+            later = first if plain and p.make == 'bar' else 'mill cell' if fit_ else 'workshop outside: milling'
+            if round_:
+                first = first if first.endswith('milling') else first
+                work += ', then turned'
+                first, later = 'workshop outside: turning', 'workshop outside: turning'
+        if any(re.search('weld', how) for by, how, _ in cell.ties[p.name]):
+            more = '; '.join(dict.fromkeys(f'{by}: {how}' for by, how, down in cell.ties[p.name] if 'weld' in how))
+            first += ', welding'
+            later = first if 'mill cell' not in later else 'mill cell, welding outside'
+        out.append(
+            dict(
+                page=page[p.name], parts=' + '.join(q.name for q in Q), pieces=len(Q), material=GRADE.get(p.material, p.material), form=form,
+                thickness_or_diameter_mm=t and N(t), width_mm=w and N(w), length_mm=ln and N(ln), cut=work,
+                finished_kg=f'{kg[p.name]:.4g}', buy_kg=f'{buy * len(Q):.4g}', first_line=first, later_lines=later, note=more,
+            )
+        )  # fmt: skip
+    return [dict(no=f'{cell.name[0:2].upper()}{i:03d}', **r) for i, r in enumerate(out, 1)]
+
+
+def sequence(cell, R, steps):
+    out = []
+    for i, s in enumerate(steps, 1):
+        p = R.P[s['head']]
+        G = C.OrderedDict()
+        for j in s['joints']:
+            if j.screw:
+                last = cell.by[j.screw.names[-1]]
+                nm = cp.torque(
+                    j.screw.M,
+                    (
+                        last.material
+                        if not last.bought
+                        else 'S275' if re.match(r'rail|block|[SC]\d', last.material) else 'bought'
+                    ),
+                )
+                G.setdefault((j.screw.text, nm, co.KEY[j.screw.M][0]), []).append(j.screw)
+        on = C.OrderedDict()
+        for j in s['joints']:
+            for q in j.parts:
+                if q not in s['parts']:
+                    on[R.P[q].name if not j.by or q != co.GROUND else j.by] = 1
+        rows = [q for L in G.values() for q in L]
+        no = [q for q in rows if s['reach'][q.i] is None]
+        how = dict.fromkeys(s['reach'][q.i] for q in rows if s['reach'][q.i])
+        wall = dict.fromkeys(n for q in no for n in co.names(R, s['wall'][q.i]))
+        early = dict.fromkeys(n for q in rows for n in co.names(R, s['early'][q.i]) if s['reach'][q.i])
+        held = '; '.join(
+            dict.fromkeys(
+                f'{j.by}: {j.how}' if j.how else 'nothing holds it, see open_points.csv'
+                for j in s['joints']
+                if not j.screw
+            )
+        )
+        note = []
+        if early:
+            note.append(f"put these screws into their holes before {' and '.join(early)} is in place")
+        if 'first' not in s and s['way'] is None:
+            note.append(
+                'no straight way in along x, y or z: '
+                + ' and '.join(co.names(R, s['blocks'])[:4])
+                + ' in the way, turn or tilt it'
+            )
+        if p.listed_kg >= 16 or sum(R.P[q].listed_kg for q in s['parts']) >= 16:
+            note.append('heavy, two people or a hoist')
+        others = [R.P[q].name for q in s['parts'] if q != s['head']]
+        out.append(
+            dict(
+                step=i,
+                where='bench' if s['bench'] else 'cell',
+                do='lay down' if 'first' in s else 'mount' if not others else 'mount the group',
+                part=p.name,
+                item=p.material if p.bought else '',
+                with_parts=' + '.join(others),
+                fastened_to=' + '.join(on),
+                screws=', '.join(f'{len(L)} x {t}' for (t, _, _), L in G.items()),
+                screw_rows=' '.join(str(q.i) for q in sorted(rows, key=lambda q: q.i)),
+                torque_Nm=' / '.join('ask' if v is None else f'{v:g}' for v in dict.fromkeys(nm for _, nm, _ in G)),
+                tool=', '.join(dict.fromkeys(f'hex key {k:g}' for _, _, k in G)),
+                key_reaches=(
+                    ''
+                    if not rows
+                    else 'yes' if not no else 'no' if len(no) == len(rows) else f'{len(rows) - len(no)} of {len(rows)}'
+                ),
+                key_way=', '.join(how),
+                in_the_way=' + '.join(wall),
+                held_by=held,
+                comes_from='' if 'first' in s or s['way'] is None else co.FROM[s['way']],
+                kg=f"{sum(R.P[q].listed_kg for q in s['parts']):.3g}",
+                note='. '.join(note),
+            )
+        )
+    return out
+
+
+def inspect(cell, G, page, table):
+    out = []
+
+    def add(group, where, part, n, what, size_, up, low, tool, many, wrong, place=''):
+        f = ins.f
+        out.append(
+            dict(
+                group=group, sheet=where, part=part, pieces=n, what=what, size=f(size_) if size_ != '' else '', upper_mm=f(up), lower_mm=f(low), tool=tool or 'NO TOOL',
+                how_many=many, if_wrong=ins.WRONG[wrong], place=place, minutes=round(ins.MINUTES[group] * n, 1),
+            )
+        )  # fmt: skip
+
+    line = {}
+    for Q in G:
+        for r in table[Q[0].name]:
+            if 'by' in r:
+                line[id(r['by'])] = r['n']
+    for Q in G:
+        p = Q[0]
+        done = set()
+        for h in p.bores + p.pins:
+            if not re.match(r'[A-Zh]\d', h.fit):
+                continue
+            inside = h.kind == 'bore'
+            up, low = (v / 1000 for v in fits.limits(h.name, h.fit))
+            near = cell.by.get(h.near)
+            seat = inside and near is not None and 'bearing' in near.material
+            at = f"{N(h.a - p.lo[h.k])} to {N(h.b - p.lo[h.k])} along {'xyz'[h.k]}"
+            key = h.kind, round(h.name, 2), h.fit, at, line.get(id(h))
+            if key in done:
+                continue
+            done.add(key)
+            where = f"drawings.pdf, page {page[p.name]}" + (f', line {line[id(h)]}' if id(h) in line else '')
+            tool = (
+                ins.tool(h.name, up, low, inside)
+                or ('inner micrometer with three points' if inside else 'outside micrometer') + ', 100 to 180 mm'
+            )
+            add(1 if seat else 3 if inside else 4, where, p.name, len(Q), f"{'bore' if inside else 'outside'} Ø{N(h.name)} {h.fit}, {h.near}", h.name, up, low, tool, 'all' if seat or not inside else 'the first and last of each part', 'seat' if seat and h.fit[0] == 'H' else 'loose' if seat else 'dowel' if inside else 'shaft', at)  # fmt: skip
+            # height of a bearing over the face that its block stands on
+            foot = next((q for q in p.holes if q.kind == 'thread' and q.k != h.k), None) if seat else None
+            if foot is not None:
+                x = p.lo[foot.k] if foot.w > 0 else p.hi[foot.k]
+                add(5, where, p.name, len(Q), f"middle of the bore Ø{N(h.name)} over the foot, along {'xyz'[foot.k]}", abs(float(h.c[foot.k] - x)), 0.02, -0.02, 'dial indicator on the surface plate', 'all', 'depth', at)  # fmt: skip
+        for q in p.seats:
+            if q[0].material.startswith('rail'):
+                add(2, f'drawings.pdf, page {page[p.name]}', p.name, len(Q), f"face under {q[0].name}, across {'xyz'[q[1]]} at {N(q[2] - p.lo[q[1]])}: flat over its whole length", '', 0.02, 0, 'dial indicator on the surface plate', 'all', 'rail')  # fmt: skip
+    # sizes that show only when the parts are together
+    rails = [(m, k, x, w, a) for p in cell.parts for m, k, x, w, a in p.seats if m.material.startswith('rail')]
+    for i, (m, k, x, w, a) in enumerate(rails):
+        for n, k2, x2, w2, a2 in rails[i + 1 :]:
+            if m is n or (m.group, k, w, a, m.material) != (n.group, k2, w2, a2, n.material) or abs(x - x2) > 0.6:
+                continue
+            o = 3 - k - a
+            if min(m.hi[a], n.hi[a]) - max(m.lo[a], n.lo[a]) < 0.8 * m.size[a] or abs(m.c_(o) - n.c_(o)) > 600:
+                continue
+            tol = parallel(m)
+            add(2, 'after assembly', f'{m.name} + {n.name}', 1, f"distance of the two rails along {'xyz'[o]}, the same over the whole length", abs(m.c_(o) - n.c_(o)), tol, -tol, 'dial indicator on the surface plate', 'all', 'rail', 'indicator on a carriage of the first rail')  # fmt: skip
+    S = []
+    for p in cell.parts:
+        for h in p.bores:
+            b = cell.by.get(h.near)
+            if b is not None and 'bearing' in b.material and re.match(r'[A-Z]\d', h.fit):
+                S.append((p, h, b))
+    L = C.defaultdict(list)
+    for p, h, b in S:
+        o = [v for v in range(3) if v != h.k]
+        L[h.k, *np_round(h.c[o])].append((p, h, b))
+    for (k, *_), M in sorted(L.items()):
+        M.sort(key=lambda q: q[1].a)
+        if len(M) > 1 and M[-1][1].b - M[0][1].a < 2000:
+            a, b = M[0], M[-1]
+            add(1, 'after assembly', ' + '.join(dict.fromkeys(q[0].name for q in M)), 1, f"bearing seats of one shaft along {'xyz'[k]} in line", '', 0.02, 0, 'ground rod through both bores', 'all', 'loose', f'first and last seat, {N(b[1].a - a[1].b)} mm apart')  # fmt: skip
+            mid = lambda q: float(q[2].lo[k] + q[2].hi[k]) / 2
+            add(5, 'after assembly', f'{a[2].name} + {b[2].name}', 1, f"distance between the bearings, middle to middle, along {'xyz'[k]}", mid(b) - mid(a), 0.1, -0.1, 'height gauge on the surface plate', 'all', 'depth')  # fmt: skip
+    W = [p for p in cell.parts if p.bought and p.material.startswith('worm')]
+    for wheel in (p for p in W if 'set' in p.material.split(' of ')[0]):
+        r = next((q for q in wheel.add if q.rod), None)
+        for worm in (p for p in W if ' of ' in p.material):
+            q = next((q for q in worm.add if q.rod), None)
+            if r and q and r.k != q.k:
+                o = 3 - r.k - q.k
+                d = abs(float(r.c[o] - q.c[o]))
+                if (
+                    abs(d - r.r - q.r) < 0.5 * q.r + 1.5
+                    and abs(r.c[q.k] - q.c[q.k]) < worm.size[q.k] / 2
+                    and abs(r.c[r.k] - q.c[r.k]) < r.r / 2
+                    and wheel.group != 'x'
+                ):
+                    add(5, 'after assembly', f'{wheel.name} + {worm.name}', 1, f"distance of the two axes along {'xyz'[o]}. The limits are an assumption, the sheet of the set decides", d, 0.05, 0, 'height gauge on the surface plate', 'all', 'depth')  # fmt: skip
+    out.sort(key=lambda r: r['group'])
+    return [dict(no=f'{cell.name[0]}{i:03d}', **r) for i, r in enumerate(out, 1)]
+
+
+cp.Part.c_ = lambda s, k: float(s.lo[k] + s.hi[k]) / 2
+
+
+def readme(cell, G, T, pages):
+    W = C.Counter()
+    for r in T['open_points.csv']:
+        W[str(r['weight'])] += 1
+    made = sum(len(Q) for Q in G)
+    buy = sum(float(r['buy_kg']) for r in T['cut_list.csv'])
+    no = [r for r in T['sequence.csv'] if r['key_reaches'] not in ('', 'yes')]
+    kinds = C.Counter(r['kind'] for r in T['open_points.csv'] if str(r['weight']) == '1')
+    words = [r for r in T['open_points.csv'] if r['kind'] == 'fixing only in words']
+    L = [
+        f'# Building the {cell.name.lower().rstrip("s")} cell',
+        '',
+        'Drawings and tables for a workshop, calculated from the tables in [../data](../data). **Nothing has been built, and no competent person has signed a sheet.** '
+        'Do not order parts before the open points of weight 1 are closed.',
+        '',
+        'All files here are written by `python design/src/cellsheets.py` and read back by `python design/src/cellsheetcheck.py`. Change the cell, not these files.',
+        '',
+        '## In this order',
+        '',
+        '| | File | What it is for |',
+        '|---:|---|---|',
+        f'| 1 | [open_points.csv](open_points.csv) | {len(T["open_points.csv"])} places that do not work yet or need a decision, each with a proposal |',
+        f'| 2 | [cut_list.csv](cut_list.csv) | Raw stock for {made} made parts, {buy:,.0f} kg to buy, and who makes them |',
+        f'| 3 | [drawings.pdf](drawings.pdf) | {len(G)} sheets for {made} parts, equal parts share one ({pages} pages) |',
+        f'| 4 | [holes.csv](holes.csv) | The {sum(r["who"] == "make" for r in T["holes.csv"]):,} holes and bores to make, and {sum(r["who"] != "make" for r in T["holes.csv"]):,} that the bought parts must have |',
+        f'| 5 | [inspection.csv](inspection.csv) | {len(T["inspection.csv"])} sizes to measure, with limits and tool |',
+        f'| 6 | [sequence.csv](sequence.csv) | {len(T["sequence.csv"])} steps to put {len(cell.parts)} parts together, with screws, torque and key |',
+        '',
+        'All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.',
+        '',
+        '## Still open',
+        '',
+        f'- **{W["1"]} points stop the making or the assembly** (weight 1)'
+        + (': ' + ', '.join(f'{k} ({n})' for k, n in kinds.most_common()) if kinds else '')
+        + '.',
+        f'- {W["2"]} points have to be settled before parts are ordered (weight 2), {W["3"]} are worth a look (weight 3).',
+        (
+            f'- In {len(no)} steps of the sequence a key does not reach all screws.'
+            if no
+            else '- A key reaches every screw in the order of the sequence.'
+        ),
+        f'- {len(words)} fixings exist in words only, such as "two M4". Their holes are on no sheet.',
+        '- Threads in bought parts are taken from the screws. Compare them with the maker\'s sheet before ordering.',
+        '- Not covered: cables, hoses, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.',
+        '- A competent person has to check and sign the sheets, the fits and the torque values.',
+        '',
+    ]
+    return '\n'.join(L)
+
+
+# ---------------------------------------------------------------- one cell
+
+
+def text_of(rows):
+    f = io.StringIO()
+    w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')
+    w.writeheader()
+    w.writerows(rows)
+    return f.getvalue()
+
+
+FILES = ('open_points.csv', 'cut_list.csv', 'drawings.pdf', 'holes.csv', 'inspection.csv', 'sequence.csv', 'README.md')
+FROM = ('parts', 'shapes', 'screws', 'held', 'around')
+CODE = (
+    'cellsheets',
+    'cellparts',
+    'cellorder',
+    'cellpoints',
+    'cellsolid',
+    'partgeo',
+    'sheets',
+    'fits',
+    'cutlist',
+    'inspection',
+    'fixings',
+    'release',
+)
+sha = lambda b: hashlib.sha256(b.replace(b'\r\n', b'\n')).hexdigest()[:32]
+
+
+def made_from(name):
+    """Fingerprints of the tables and scripts behind the files of one cell, and of the files themselves."""
+    out = [dict(what='table', file=f'{name}/data/{f}.csv') for f in FROM]
+    out += [dict(what='table', file='inputs/cell_bought.csv')]
+    out += [dict(what='script', file=f'src/{f}.py') for f in CODE]
+    out += [dict(what='made', file=f'{name}/build/{f}') for f in FILES]
+    for r in out:
+        p = H / r['file']
+        r['sha256'] = sha(p.read_bytes()) if p.exists() else 'missing'
+    return out
+
+
+def one(name):
+    """Writes all files of one cell and returns a line about them."""
+    import fitz
+
+    to = H / name / 'build'
+    to.mkdir(exist_ok=True)
+    cell = cp.Cell(name)
+    G = family(cell)
+    made = {q.name: Q[0].name for Q in G for q in Q}
+    F = solids({Q[0].name: Q[0].solid for Q in G})
+    R, steps, free, why = co.order(cell)
+    # the list has the mass without holes
+    solid = {}
+    for n, m in made.items():
+        drilled = sum(math.pi / 4 * h.d**2 * (h.b - h.a) for h in cell.by[n].holes)
+        solid[n] = dict(pieces=F[m]['pieces'], volume=F[m]['volume'] + drilled)
+    points = pt.look(cell, R, free, why, solid)
+    doc, page, table, kg = fitz.open(), {}, {}, {}
+    for Q in G:
+        p, f = Q[0], F[Q[0].name]
+        d = describe(cell, Q, f)
+        rows = table[p.name] = lines(p, f)
+        n = sheets.sheet(doc, d, f, rows, turning(p, f, rows, d))
+        for q in Q:
+            page[q.name], kg[q.name] = n, d['kg']
+        for h in p.lost:
+            points.append(dict(kind='hole lost', parts=[p.name], what=f'{size(h)} lies where the part has no metal', do='Look at the shape or at the screw', weight=1, count=1, place=''))  # fmt: skip
+    doc.set_metadata(dict(title=f'{name} cell, made parts', creationDate='', modDate=''))
+    pages = len(doc)
+    doc.save(to / 'drawings.pdf', garbage=3, deflate=True, no_new_id=True)
+    for s in steps:
+        if 'first' not in s and s['way'] is None:
+            points.append(dict(kind='no straight way in', parts=[R.P[s['head']].name], what='cannot move in along x, y or z: ' + ' and '.join(co.names(R, s['blocks'])[:4]) + ' in the way', do='Try it with the solids, tilted or turned. If it does not go, split one of the parts', weight=3, count=1, place=''))  # fmt: skip
+    points.sort(key=lambda q: (q['weight'], q['kind'], q['parts']))
+    T = {
+        'open_points.csv': [
+            dict(no=f'{name[0]}{i:03d}', weight=q['weight'], kind=q['kind'], parts=' + '.join(q['parts']), count=q['count'], what=q['what'], proposal=q['do'], place=q.get('place', ''))
+            for i, q in enumerate(points, 1)
+        ],
+        'cut_list.csv': cut_list(cell, G, page, kg),
+        'holes.csv': holes_table(cell, page),
+        'inspection.csv': inspect(cell, G, page, table),
+        'sequence.csv': sequence(cell, R, steps),
+    }  # fmt: skip
+    for f, rows in T.items():
+        (to / f).write_text(text_of(rows), encoding='utf-8', newline='\n')
+    (to / 'README.md').write_text(readme(cell, G, T, pages), encoding='utf-8', newline='\n')
+    (to / 'made_from.csv').write_text(text_of(made_from(name)), encoding='utf-8', newline='\n')
+    W = C.Counter(q['weight'] for q in points)
+    return (
+        f"{name}: {len(made)} made parts on {len(G)} sheets, {pages} pages, {(to / 'drawings.pdf').stat().st_size / 1e6:.1f} MB | holes {len(T['holes.csv'])} | steps {len(steps)}"
+        f" | sizes to measure {len(T['inspection.csv'])} | open points {W[1]} stop it, {W[2]} to settle, {W[3]} to look at"
+    )
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    todo = [a for a in sys.argv[1:] if not a.startswith('--')] or list(cp.CELLS)
+    if '--check' in sys.argv:
+        old = []
+        for name in todo:
+            f = H / name / 'build/made_from.csv'
+            was = (
+                {r['file']: r['sha256'] for r in csv.DictReader(open(f, encoding='utf-8', newline=''))}
+                if f.exists()
+                else {}
+            )
+            bad = [r['file'] for r in made_from(name) if was.get(r['file']) != r['sha256']]
+            old += bad
+            print(f'{name}: ' + ('up to date' if not bad else 'changed since it was made: ' + ', '.join(bad)))
+        return bool(old)
+    with cf.ProcessPoolExecutor(min(WORKERS, len(todo))) as ex:
+        [print(t, flush=True) for t in ex.map(one, todo)]
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
