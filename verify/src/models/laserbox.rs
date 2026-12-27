@@ -66,7 +66,7 @@ fn light(d: &Design, c: &Cell) -> (f64, String, usize) {
     let near: Vec<usize> = (0..c.parts.len())
         .filter(|i| {
             let q = &c.parts[*i];
-            q.lo[0] < 4950.0 && q.hi[0] > 4300.0 && q.hi[2] > 450.0 && q.lo[2] < 1360.0
+            !q.is_loop() && q.lo[0] < 4950.0 && q.hi[0] > 4300.0 && q.hi[2] > 450.0 && q.lo[2] < 1360.0
         })
         .collect();
     let back: Vec<f64> = (c.parts.iter())

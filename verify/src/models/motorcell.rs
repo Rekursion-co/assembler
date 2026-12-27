@@ -194,6 +194,11 @@ impl Part {
         Part { name: name.into(), group: group.into(), add, cut, lo, hi, kg }
     }
 
+    /// Room of a loop of cables and no body.
+    pub fn is_loop(&self) -> bool {
+        self.name.starts_with("Loop ")
+    }
+
     pub fn solid(&self, p: P3) -> bool {
         self.has(p, 0.0)
     }
@@ -353,12 +358,23 @@ impl Cell {
             let s = shapes.entry(r["no"].into()).or_default();
             if &r["what"] == "add" { s.0.push(Shape::read(r)) } else { s.1.push(Shape::read(r)) }
         }
-        let parts: Vec<Part> = (d.rows(&format!("{folder}/data/parts.csv")).iter())
+        let mut parts: Vec<Part> = (d.rows(&format!("{folder}/data/parts.csv")).iter())
             .map(|r| {
                 let (add, cut) = shapes.remove(&r["no"]).unwrap_or_else(|| panic!("{} has no shape", &r["name"]));
                 Part::new(&r["name"], &r["group"], add, cut, r.f("kg"))
             })
             .collect();
+        // the room of each loop of cables is a body of the group that carries it. Only what it leads to may enter
+        for r in d.rows_if(&format!("{folder}/data/loops.csv")).iter().flat_map(|t| t.iter()) {
+            let rooms = d.rows(&format!("{folder}/data/loop_rooms.csv"));
+            let add: Vec<Shape> = (rooms.iter())
+                .filter(|q| q["loop"] == r["loop"])
+                .map(|q| Shape::Box { lo: [q.f("x0"), q.f("y0"), q.f("z0")], hi: [q.f("x1"), q.f("y1"), q.f("z1")] })
+                .collect();
+            if !add.is_empty() {
+                parts.push(Part::new(&r["loop"], &r["carried_by"], add, vec![], 0.0));
+            }
+        }
         let axes: Vec<Axis> = (d.rows(&format!("{folder}/data/axes.csv")).iter())
             .map(|r| Axis {
                 name: r["axis"].into(),
@@ -489,7 +505,13 @@ impl Cell {
 
 /// Bodies that are meant to share a place, with the reason.
 fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
-    d.rows(&c.table("inputs/may_touch.csv")).iter().map(|r| (r["a"].into(), r["b"].into())).collect()
+    let mut list: Vec<(String, String)> =
+        d.rows(&c.table("inputs/may_touch.csv")).iter().map(|r| (r["a"].into(), r["b"].into())).collect();
+    for r in d.rows_if(&c.table("data/loops.csv")).iter().flat_map(|t| t.iter()) {
+        let own = c.parts.iter().filter(|p| p.group == r["group"] && !p.is_loop());
+        list.extend(own.map(|p| (r["loop"].to_string(), p.name.clone())));
+    }
+    list
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
@@ -622,7 +644,8 @@ pub fn loose(c: &Cell, d: &Design) -> Vec<String> {
         }
         i += 1;
     }
-    let mut bad: Vec<String> = c.parts.iter().filter(|p| !seen.contains(&p.name)).map(|p| p.name.clone()).collect();
+    let mut bad: Vec<String> =
+        c.parts.iter().filter(|p| !seen.contains(&p.name) && !p.is_loop()).map(|p| p.name.clone()).collect();
     bad.extend(
         seen.iter().skip(2).filter(|n| !c.parts.iter().any(|p| &p.name == *n)).map(|n| format!("{n} is no part")),
     );
