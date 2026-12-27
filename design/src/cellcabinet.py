@@ -1,0 +1,201 @@
+"""Where every device of the four cells sits: in the cabinet that the cell has, or in the fourth big cabinet beside the line, the cells cabinet.
+
+Breakers, contactors, 24 V supplies and the safety circuit go into the cells cabinet: only there they stand together behind a door with a key. The rest goes into the cabinet of the cell, row by row, as long as there is room. What finds no room goes to the cells cabinet as well.
+"""
+
+import re
+
+from cabinets import DEEP, FAN_M3H, INSIDE_C, PLATE, ROOM_C, SIZE
+
+CF = 'cells cabinet'
+MARGIN = 15  # mm between the wall of a cell cabinet and its plate. Assumption
+WALL = 10  # mm lost in depth for sheet, plate and door
+SIDE = 30  # mm for the duct at the side
+DUCT = 40  # height of a duct under a row
+# width, height, depth, free above, free below, W of loss, source
+SIZES = SIZE | {
+    'NDR-120': (40, 125.2, 113.5, 40, 20, None, 'Mean Well data sheet'),
+    'NDR-240': (63, 125.2, 113.5, 40, 20, None, 'Mean Well data sheet'),
+    'UHP-500-48': (81, 233, 31, 10, 10, None, 'Mean Well brochure, upright'),
+    'UHP-500-48 lying': (233, 81, 31, 15, 15, None, 'the same on its side'),
+    'UHP-1000-48': (115, 240, 41, 10, 10, None, 'Mean Well catalogue, upright'),
+    'UHP-1500-48': (140, 310, 41, 10, 10, None, 'the larger one of two sources, 310 x 115 and 290 x 140, upright'),
+    'D4': (39, 160, 135, 10, 10, None, 'electronics/D4/README.md, upright on an angle'),
+    'D4 flat': (120, 160, 30, 10, 10, None, 'electronics/D4/README.md, flat on spacers'),
+    'ODrive Pro': (70, 100, 45, 15, 15, None, 'assumption, with its heat sink'),
+    'ODrive S1': (70, 80, 40, 15, 15, None, 'assumption, with its heat sink'),
+    'small drive': (76, 118, 35, 5, 5, 3, 'assumption'),
+    'LC1D09BD': (45, 77, 95, 10, 10, 5.4, 'Schneider data sheet'),
+    'AF09': (45, 86, 77, 10, 10, 2, 'ABB data sheet'),
+    'electronic relay': (45, 100, 90, 20, 20, 9, 'assumption, with its heat sink'),
+    'module': (71, 91, 60, 5, 5, 2, 'assumption, as DIO8 module'),
+    'input board': (100, 80, 30, 5, 5, 1, 'assumption'),
+    'temperature controller': (48, 48, 90, 5, 5, 2, 'usual size'),
+    'relay board 4': (75, 90, 60, 5, 5, 2, 'assumption'),
+    'converter': (32, 125, 102, 20, 20, 1, 'usual size of a 60 W converter'),
+    'brake resistor': (50, 100, 30, 40, 15, None, 'assumption'),
+    'fuse terminal': (8.2, 62, 57, 5, 5, 0.3, 'usual size of a terminal for a blade fuse'),
+    'bus terminal': (12, 60, 45, 5, 5, 0, 'usual size'),
+}
+
+
+def kind_of(d):
+    """Which line of SIZES a device takes. None: it does not sit on a plate."""
+    i, n = d['item'], d['name']
+    if d['kind'] == 'supply':
+        if 'converter' in n:
+            return 'converter'
+        return d['part_number'] if d['part_number'].startswith('UHP') else d['part_number'].rsplit('-', 1)[0]
+    if d['kind'] == 'drive':
+        if d['part']:
+            return None  # the drawings have it beside its motor
+        return 'small drive' if n.endswith(' drive') else i
+    if d['kind'] == 'module':
+        return {'IB': 'input board', 'TC1': 'temperature controller', 'BUS': 'bus terminal', 'USB': None}.get(i, 'module')  # fmt: skip
+    if n == 'KB':
+        return 'relay board 16' if '16' in d['part_number'] else 'relay board 4'
+    if n.startswith('Heater contactor'):
+        return 'AF09'
+    if n.endswith('heater relay'):
+        return 'electronic relay'
+    if n.endswith('brake resistor'):
+        return 'brake resistor'
+    return None
+
+
+class Shelves:
+    """Rows from the top, each with a duct below. A thing goes into the first row with room."""
+
+    def __init__(s, name, width, height, depth, keep=0, duct=DUCT):
+        s.name, s.width, s.height, s.depth, s.keep, s.duct = name, width, height, depth, keep, duct
+        s.y, s.rows, s.items = height, [], []
+
+    def put(s, name, kind, gap=5):
+        w, h, d, up, down = SIZES[kind][:5]
+        if d > s.depth:
+            if kind == 'D4':
+                return s.put(name, 'D4 flat', gap)
+            return False
+        need = h + up + down
+        gap = 0 if kind in ('breaker 1P+N', 'residual current breaker', 'terminal', 'mains terminal') else gap
+        row = next((r for r in s.rows if need <= r['high'] and r['x'] + w <= s.width - SIDE), None)
+        if not row:
+            if w > s.width - 2 * SIDE or s.y - need < s.keep:
+                return False
+            row = dict(x=SIDE, top=s.y, high=need)
+            s.rows.append(row)
+            s.y -= need + s.duct
+        s.items.append(dict(cabinet=s.name, device=name, kind=kind, x=round(row['x'], 1), y=round(row['top'] - row['high'] + down, 1), width=w, height=h, depth=d))  # fmt: skip
+        row['x'] += w + gap
+        return True
+
+    def terminals(s, names):
+        """Terminals and fuse terminals, [(name, kind)], on rows of 70 mm at the bottom. Returns how many found no room."""
+        x, y = SIDE, s.keep - 66
+        for i, (n, kind) in enumerate(names):
+            w, h, d = SIZES[kind][:3]
+            if x + w > s.width - SIDE:
+                x, y = SIDE, y - 70
+            if y < 0:
+                return len(names) - i
+            s.items.append(dict(cabinet=s.name, device=n, kind=kind, x=round(x, 1), y=y, width=w, height=h, depth=d))
+            x += w
+        return 0
+
+
+def plate(cell):
+    n = next(n for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.box)
+    lo, hi = cell.box[n]
+    a, b, c = (hi[i] - lo[i] for i in range(3))
+    m = MARGIN if c > 200 else 5  # a small box: the boards stand on its floor
+    return n, max(a, b) - 2 * m, c - 2 * m, min(a, b) - WALL
+
+
+def big():
+    return Shelves(CF, PLATE[0], PLATE[1], DEEP, keep=3 * 70)
+
+
+def arrange(cells, front):
+    """front: {cell: part beside its buttons}. Returns {cell: {device: 'cabinet' or CF or point}} and the shelves by name."""
+    big_ = big()
+    # flat things go to the two side walls, which are 300 mm deep, as in the power cabinet
+    walls = [Shelves(f'{CF}, {x} wall', 250, PLATE[1], 100, duct=25) for x in ('left', 'right')]
+    out, shelves = {}, {CF: big_} | {s.name: s for s in walls}
+
+    def cf(n, k):
+        flat = SIZES[k][2] <= 60 and not k.startswith(('fuse', 'terminal'))
+        ways = [k, k + ' lying'] if k + ' lying' in SIZES else [k]
+        return any(s.put(n, w) for w in ways for s in ([*walls, big_] if flat else [big_, *walls]))
+
+    big_.put('XP', 'breaker C50 3P+N')
+    for n, c in enumerate(cells, 1):
+        big_.put(f'FB{n}0', 'breaker 1P+N')
+        big_.put(f'R{n}', 'residual current breaker')
+        k = sum(d['kind'] == 'supply' and float(d['volts']) == 230 or 'servo' in d['item'] and d['kind'] == 'drive' for d in cells[c].devices)  # fmt: skip
+        for i in range(k):
+            big_.put(f'FB{n}{i + 1}', 'breaker 1P+N')
+        if 'Laser source' in {d['name'] for d in cells[c].devices}:
+            big_.put('FB50', 'breaker 1P+N')
+            big_.put('R5', 'residual current breaker')
+    for n, c in enumerate(cells, 1):
+        laser = 'Laser source' in {d['name'] for d in cells[c].devices}
+        for i in (1, 2, 3, 4) if laser else (1, 2):
+            big_.put(f'K{n}{i}', 'LC1D09BD')
+    for m in ('A10', 'A11', 'A12', 'A13', 'A14'):
+        big_.put(m, 'MOSAIC M1S')
+    for n, c in enumerate(cells, 1):
+        laser = 'Laser source' in {d['name'] for d in cells[c].devices}
+        for i in (5,) if laser else (3, 4, 5):
+            big_.put(f'K{n}{i}', 'relay 4 changeover')
+    big_.put('G0', 'NDR-240')
+    cf('PC4', 'small computer')
+    cf('A20', 'RS485 port 8 lines')
+    for c, cell in cells.items():
+        name, w, h, deep = plate(cell)
+        own = Shelves(f'{c}: {name}', w, h, deep, keep=70 if h > 200 else 0)
+        shelves[own.name] = own
+        at = {}
+        things = [(d['name'], kind_of(d)) for d in cell.devices]
+        if any(d['kind'] == 'heater' for d in cell.devices):
+            things += [('Q1', 'DC breaker 16 A'), ('Q2', 'DC breaker 16 A')]
+        mains = lambda k: k and (k.startswith('NDR') or k == 'AF09')
+        # first the drives and the 48 V supplies: their cables are the thick ones
+        order = lambda t: (0 if t[1] in ('CL57E-4A', 'D4', 'A6-EC servo drive') else 1 if t[1].startswith(('UHP', 'ODrive')) else 2, -SIZES[t[1]][1] - SIZES[t[1]][3])  # fmt: skip
+        for n, k in sorted((t for t in things if t[1]), key=order):
+            if mains(k) or not own.put(n, k):
+                if not cf(f'{c} {n}', k):
+                    for s in shelves.values():
+                        print(s.name, round(s.y), [(r['high'], r['x']) for r in s.rows], [i['device'] for i in s.items])
+                    raise SystemExit(f'{c}: no room for {n} ({k}) in the cells cabinet')
+                at[n] = CF
+            else:
+                at[n] = 'cabinet'
+        for d in cell.devices:
+            n = d['name']
+            if n in at:
+                continue
+            near = d['near']
+            if near == 'control' or d['kind'] == 'module':
+                at[n] = 'cabinet'
+                continue
+            if near == 'front':
+                near = front[c]
+            p = (cell.place(d['part']) if d['part'] else None) or cell.place(near)
+            if p is None:
+                raise SystemExit(f'{c}: "{n}" stands near "{near}", and data/shapes.csv has no such part')
+            at[n] = p
+        for f in ('F1', 'F2', 'F3'):  # fuse terminals stand on the rows of the terminals
+            at[f] = 'cabinet' if h > 200 else CF
+        lo, hi = (min(b[0][i] for b in cell.box.values()) for i in range(3)), (max(b[1][i] for b in cell.box.values()) for i in range(3))  # fmt: skip
+        lo, hi = tuple(lo), tuple(hi)
+        at |= {'cell frame': tuple(lo), 'cell frame 2': (hi[0], hi[1], lo[2]), 'PE': 'cabinet', 'PEC': CF}
+        out[c] = at
+    return out, shelves
+
+
+def heat(loss, shelf, fans):
+    """Air inside at full work: loss in W, outer walls 5.5 W/m2K, fans of FAN_M3H. Same rule as cabinets.py."""
+    b, h, t = shelf.width / 1000 + 0.05, shelf.height / 1000 + 0.05, max(shelf.depth / 1000, 0.1)
+    wall = 5.5 * (b * h + 2 * h * t + b * t)
+    air = fans * FAN_M3H * 0.34  # Wh/m3K
+    return dict(cabinet=shelf.name, loss_W=round(loss), walls_W_K=round(wall, 1), fans=fans, air_m3_h=fans * FAN_M3H, inside_C=round(ROOM_C + loss / (wall + air), 1), limit_C=INSIDE_C)  # fmt: skip

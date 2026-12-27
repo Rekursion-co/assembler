@@ -1,0 +1,290 @@
+"""The safety circuit of the four cells: a controller of their own beside the one of the line, its contacts, its wires and its logic.
+
+The controller of the line (Electrical/Safety) has no free input and no free output. Two ways were open: four expansion modules on it, or a second controller of the same make.
+The second one costs about the same, leaves the program of the line as it was checked, and dies in a power cut without taking the door locks of the line along.
+The line tells it "the line may run" over two contacts that exist: pole 4 of K5 (drops at once) and the row of K1 and K2 (drops 1.5 s later).
+
+Terminals: manual of the MOSAIC, 8540780 rev. 45 of 13/06/2025, page 21 (M1S), page 24 (MI8O2), page 40 and 41 (speed). MV0: data sheet of AutomationDirect.
+https://cdn.automationdirect.com/static/manuals/mosaic/manual.pdf https://cdn.automationdirect.com/static/specs/mosaicmv0.pdf
+"""
+
+MODULES = (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2'), ('A12', 'MI8O2'), ('A13', 'MI8O2'), ('A14', 'MV0'))
+CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+WARN_S = 5.0  # horn of the line: its two signals may differ for this long at each start
+PLUS = {'X24A': 'controller', 'X24B': 'contacts and locks'}  # two fuses behind the supply G0
+ZERO = ('X0C', '0')
+
+
+class Controller:
+    """Hands out inputs, outputs and status terminals. Two channels of a pair stand on one module and see different test outputs."""
+
+    def __init__(s):
+        s.pairs = [(m, a, a + 1) for m, k in MODULES[:4] for a in (17, 19, 21, 23)]
+        s.single = None
+        s.outs = [(m, a, a + 1, f) for m, k in MODULES[:4] for a, f in ((5, 7), (9, 11))]
+        s.state = [(m, t) for m, k in MODULES[:4] for t in ((12,) if k == 'MOSAIC M1S' else (8, 12))]
+        s.used = 0
+
+    def take(s, what, name):
+        if not what:
+            raise SystemExit(
+                f'the safety controller of the cells has no terminal left for {name}. Add a module to MODULES in cellsafe.py: MI8 for inputs, MO2 for outputs, MI8O2 is at its limit of four with the nodes 0 to 3'
+            )
+        return what.pop(0)
+
+    def pair(s, name):
+        s.used += 2
+        return s.take(s.pairs, name)
+
+    def one(s, name):
+        s.used += 1
+        if not s.single:
+            m, a, b = s.take(s.pairs, name)
+            s.single = [(m, a), (m, b)]
+        return s.single.pop(0)
+
+    def tests(s, pair):
+        """Test outputs 1 and 2 for the first pair of a module, 3 and 4 for the second, and so on."""
+        m, a, _ = pair
+        k = 13 if (a - 17) // 2 % 2 == 0 else 15
+        return (m, str(k)), (m, str(k + 1))
+
+
+def design(cells, setting):
+    """cells: {name: Cell with .devices}. Returns (common rows, {cell: rows}, contacts, logic, outputs). A row: (device, terminal, device, terminal, cable or '', mm2, use)."""
+    ctl = Controller()
+    W, K, L = {c: [] for c in ('', *cells)}, {c: [] for c in ('', *cells)}, {c: [] for c in ('', *cells)}
+    strip = dict(n=0)
+
+    def x():
+        strip['n'] += 1
+        return 'XA', str(strip['n'])
+
+    def w(c, a, b, use, cable='', mm2=None):
+        W[c].append((*a, *b, cable, mm2 or (0.5 if cable else 1.0), use))
+
+    def chain(c, start, items, end, use, mm2=None):
+        """Contacts in a row over the strip XA. items: (device, terminal, terminal, cable)"""
+        here = x()
+        w(c, start, here, use, mm2=mm2)
+        for d, a, b, cable in items:
+            w(c, here, (d, a), use, cable, mm2)
+            here = x()
+            w(c, (d, b), here, use, cable, mm2)
+        w(c, here, end, use, mm2=mm2)
+
+    plus = lambda p: (p, '+')
+    kinds = {c: {d['name']: d for d in cells[c].devices if d['safety'] == 'yes'} for c in cells}
+
+    # common: supply, stop buttons, signals of the line
+    for m, k in MODULES:
+        w('', plus('X24A'), (m, '1'), f'supply of {m}')
+        w('', (m, '4'), ZERO, f'supply of {m}')
+    for n, (m, k) in enumerate(MODULES[1:4]):  # node number of a module, manual page 39
+        for bit, t in ((1, '2'), (2, '3')):
+            if n & bit:
+                w('', (m, '1'), (m, t), f'node number {n} of {m}')
+    stop = ctl.pair('stop buttons')
+    for k, t in enumerate(ctl.tests(stop)):
+        a, b = ('11', '12') if not k else ('21', '22')
+        chain(
+            '',
+            t,
+            [(f'{c} Stop button', a, b, f'WS {c}') for c in cells],
+            (stop[0], str(stop[1 + k])),
+            f'stop buttons, chain {"AB"[k]}',
+        )
+    for c in cells:
+        for a, b in (('11', '12'), ('21', '22')):
+            K[''].append((f'{c} Stop button', a, b, 1, f'{c} Stop button'))
+    line = ctl.pair('signals of the line')
+    w('', plus('X24B'), ('power K5', '41'), 'the line may run, contact 1', 'WK5')
+    w('', ('power K5', '44'), (line[0], str(line[1])), 'the line may run, contact 1', 'WK5')
+    w('', ('power K2', '14'), (line[0], str(line[2])), 'the line may run, contact 2', 'WK2')
+    w('', ('power X0', '0'), ZERO, 'one zero for both controllers, on earth in the power cabinet only', 'WK2', 1.5)
+    K[''] += [('power K5', '41', '44', 1, 'line'), ('power K2', '13', '14', 1, 'line')]
+    q = [f'{line[0]}:{line[i]}' for i in (1, 2)]
+    e = [f'{stop[0]}:{stop[i]}' for i in (1, 2)]
+    L[''] += [
+        ('ES', 'E-STOP', ' '.join(e), 3, 'ms filter', 'no stop button of a cell pressed'),
+        ('DIFF', 'XOR', ' '.join(q), '', '', 'the two signals of the line differ'),
+        (
+            'LATE',
+            'DELAY rising edge',
+            'DIFF',
+            WARN_S + 3,
+            's',
+            'they differ for longer than the horn of the line sounds',
+        ),
+        ('LBAD', 'SR FLIP FLOP', 'LATE', '', '', 'one of them hangs. Only switching the supply off clears this'),
+        ('LGOOD', 'NOT', 'LBAD', '', '', ''),
+        (
+            'LINE',
+            'AND',
+            ' '.join(q) + ' LGOOD',
+            '',
+            '',
+            'doors of the line shut, no stop there, no smoke, horn is over',
+        ),
+    ]
+
+    # pairs first, so that every pair stands on one module
+    inputs = {}
+    for c in cells:
+        have = kinds[c]
+        locks = [d for d in have if have[d]['kind'] == 'lock' and 'guard locking' in have[d]['item'] + have[d]['note']]
+        hatch = [d for d in have if d.startswith('Hatch switch')]
+        other = [d for d in have if have[d]['kind'] == 'lock' and d not in locks + hatch]
+        inputs[c] = dict(locks=locks, groups=[[d] for d in locks] + ([hatch] if hatch else []) + [[d] for d in other])
+        inputs[c]['pairs'] = [ctl.pair(f'{c} {g[0]}') for g in inputs[c]['groups']]
+    for c in cells:
+        have = kinds[c]
+        inputs[c]['reset'] = ctl.one(f'{c} reset')
+        inputs[c]['open'] = ctl.one(f'{c} open button') if 'Open button' in have else None
+
+    out = {}
+    for n, c in enumerate(cells, 1):
+        I, have, p = inputs[c], kinds[c], 'MFLG'[n - 1] + '_'
+        k = [f'K{n}{i}' for i in range(1, 6)]
+        out[c] = dict(power=k[:2], unlock=[], beam=[], may=k[4], locks=I['locks'], inputs=I)
+        good, gates = ['ES'], {}
+        for g, pair in zip(I['groups'], I['pairs']):
+            lock = g[0] in I['locks']
+            name = (
+                p + 'HATCHES'
+                if len(g) > 1
+                else p + g[0].upper().replace(' LOCK', '').replace(' SWITCH', '').replace(' ', '')
+            )
+            gates[g[0]] = name
+            for i, t in enumerate(ctl.tests(pair)):
+                a, b = (('door 1', 'door 2') if not i else ('bolt 1', 'bolt 2')) if lock else (f'{i + 1}1', f'{i + 1}2')
+                chain(
+                    c,
+                    t,
+                    [(d, a, b, f'WB {d}') for d in g],
+                    (pair[0], str(pair[1 + i])),
+                    f'{g[0] if len(g) == 1 else "four hatch switches"}, channel {i + 1}',
+                )
+                K[c] += [(d, a, b, 1, d + (' bolt' if lock and i else '')) for d in g]
+            what = (
+                'hatch shut (door contact) and bolt in (lock contact)'
+                if lock
+                else 'every hatch shut' if len(g) > 1 else have[g[0]]['note'].split('. ')[0]
+            )
+            L[c].append((name, 'E-GATE', f'{pair[0]}:{pair[1]} {pair[0]}:{pair[2]}', 3, 'ms filter', what))
+        r, o = I['reset'], I['open']
+        beam = [gates[d] for d in gates if 'aser' in d or 'leaf' in d]
+        zero = []
+        if 'Wheel speed sensor 1' in have:
+            small = gates['Small wheel switch']
+            lo, hi, z = (setting(c, q) for q in ('large_rpm_max', 'small_rpm_max', 'zero_Hz'))
+            L[c] += [
+                (
+                    p + 'SPEED',
+                    'SPEED CONTROL',
+                    f'A14:7 A14:11 {small}',
+                    f'{lo:g}/{hi:g}',
+                    '1/min',
+                    'wheel under its limit. The higher limit only with the cover of the small wheel on',
+                ),
+                (p + 'ZERO', 'STAND STILL', 'A14:7 A14:11', z, 'Hz', 'the wheel stands'),
+            ]
+            good.append(p + 'SPEED')
+            zero = [p + 'ZERO']
+            for i, t in ((1, (5, 6, 7)), (2, (9, 10, 11))):
+                d = f'Wheel speed sensor {i}'
+                for a, b in zip(t, ('+', '-', 'out')):
+                    w(c, ('A14', str(a)), (d, b), d, f'WB {d}', 0.34)
+        good += [v for d, v in gates.items() if d != 'Small wheel switch' and 'leaf' not in d]
+        if o:
+            chain(
+                c,
+                plus('X24B'),
+                [('Open button', '11', '12', 'WO')],
+                (o[0], str(o[1])),
+                'open button not pressed',
+            )
+            K[c] += [('Open button', '11', '12', 1, 'Open button'), ('Open button', '13', '14', 0, 'Open button')]
+            good.append(f'{o[0]}:{o[1]}')
+        L[c] += [
+            (p + 'OK', 'AND', ' '.join(good), '', '', 'nothing speaks against a start'),
+            (p + 'RST', 'USER RESTART MONITORED', f'{p}OK {r[0]}:{r[1]}', '', '', 'the blue button was pressed and let go after that'),  # fmt: skip
+            (p + 'RUN', 'AND', f'{p}RST LINE', '', '', 'the cell may run'),
+            (p + ('COAST' if zero else 'POWER'), 'DELAY falling edge', p + 'RUN', setting(c, 'coast_s'), 's', 'the drives brake under control before power goes'),  # fmt: skip
+        ]
+        if zero:
+            L[c].append((p + 'POWER', 'AND', f'{p}COAST {p}SPEED', '', '', 'a wheel that is too fast loses power at once, without that delay'))  # fmt: skip
+        m, a, b, f = ctl.take(ctl.outs, f'{c} contactors')
+        for t, q in ((a, k[0]), (b, k[1])):
+            w(c, (m, str(t)), (q, 'A1'), f'coil {q}')
+            w(c, (q, 'A2'), ZERO, f'coil {q}')
+        w(c, plus('X24B'), (k[0], '21'), 'both contactors open')
+        w(c, (k[0], '22'), (k[1], '21'), 'both contactors open')
+        w(c, (k[1], '22'), (m, str(f)), 'both contactors open')
+        L[c].append((p + 'KF', 'OSSD DOUBLE', f'{m}:{a} {m}:{b} {p}POWER {m}:{f}', 0.3, 's external K delay', f'outputs of {k[0]} and {k[1]}, their mirror contacts on terminal {f}. The value is its ERROR OUT'))  # fmt: skip
+        K[c] += [(q, a_, b_, rest, q) for q in k[:2] for a_, b_, rest in (('13', '14', 0), ('21', '22', 1))]
+        before_reset = plus('X24B')
+        m, a, b, f = ctl.take(ctl.outs, f'{c} second pair')
+        for t, q in ((a, k[2]), (b, k[3])):
+            w(c, (m, str(t)), (q, 'A1'), f'coil {q}')
+            w(c, (q, 'A2'), ZERO, f'coil {q}')
+        if I['locks']:
+            out[c]['unlock'] = k[2:4]
+            w(c, plus('X24B'), (k[2], '11'), 'both lock relays dropped out')
+            w(c, (k[2], '12'), (k[3], '11'), 'both lock relays dropped out')
+            w(c, (k[3], '12'), (m, str(f)), 'both lock relays dropped out')
+            before_reset = (k[3], '12')
+            L[c] += [
+                (p + 'OFF', 'NOT', p + 'POWER', '', '', ''),
+                (p + 'STILL', 'DELAY rising edge', p + 'OFF', setting(c, 'wait_s'), 's', 'longer than anything runs down without a brake'),  # fmt: skip
+                (p + 'ASK', 'NOT', f'{o[0]}:{o[1]}', '', '', 'the open button is held'),
+                (p + 'GOOD', 'NOT', p + 'KF', '', '', 'both contactors have really opened'),
+                (p + 'FREE', 'AND', ' '.join([p + 'STILL', p + 'ASK', p + 'GOOD', *zero]), '', '', 'the locks may get current'),  # fmt: skip
+                (p + 'UF', 'OSSD DOUBLE', f'{m}:{a} {m}:{b} {p}FREE {m}:{f}', 0.3, 's external K delay', f'outputs of {k[2]} and {k[3]}'),  # fmt: skip
+            ]
+            for q in k[2:4]:
+                K[c] += [(q, '11', '12', 1, q), (q, '21', '24', 0, q)]
+            u = 'current for the solenoids: contactors, button, two relays, then a cable of its own'
+            chain(c, (k[1], '22'), [('Open button', '13', '14', 'WO')], (k[2], '21'), u)
+            w(c, (k[2], '24'), (k[3], '21'), u)
+            for d in I['locks']:
+                y, z = x(), x()
+                w(c, (k[3], '24'), y, u)
+                w(c, y, (d, 'E1'), f'solenoid of {d}, alone in a cable with earthed screen', f'WY {d}')
+                w(c, (d, 'E2'), z, f'solenoid of {d}, zero', f'WB {d}')
+                w(c, z, ZERO, f'solenoid of {d}, zero')
+        else:
+            out[c]['beam'] = k[2:4]
+            w(c, plus('X24B'), (k[2], '21'), 'both laser contactors open')
+            w(c, (k[2], '22'), (k[3], '21'), 'both laser contactors open')
+            w(c, (k[3], '22'), (m, str(f)), 'both laser contactors open')
+            L[c] += [
+                (p + 'BEAM', 'AND', ' '.join([p + 'RUN', *beam]), '', '', 'the laser may have mains: box shut'),
+                (p + 'LF', 'OSSD DOUBLE', f'{m}:{a} {m}:{b} {p}BEAM {m}:{f}', 0.3, 's external K delay', f'outputs of the laser contactors {k[2]} and {k[3]}, without any delay'),  # fmt: skip
+            ]
+            K[c] += [(q, a_, b_, rest, q) for q in k[2:4] for a_, b_, rest in (('13', '14', 0), ('21', '22', 1))]
+        m, t = ctl.take(ctl.state, f'{c} may run')
+        w(c, (m, str(t)), (k[4], 'A1'), 'the cell may run, for the program')
+        w(c, (k[4], 'A2'), ZERO, 'the cell may run, for the program')
+        L[c].append((p + 'ST', 'STATUS', f'{m}:{t} {p}RUN', '', '', f'relay {k[4]}. It drops at once, so the program stops the axes while power is still on'))  # fmt: skip
+        K[c].append((k[4], '11', '14', 0, k[4]))
+        chain(c, before_reset, [('Reset button', '13', '14', 'WR')], (r[0], str(r[1])), 'reset')
+        K[c].append(('Reset button', '13', '14', 0, 'Reset button'))
+    free = dict(
+        inputs=2 * len(ctl.pairs) + len(ctl.single or []),
+        output_pairs=len(ctl.outs),
+        status=len(ctl.state),
+        inputs_used=ctl.used,
+    )
+    return dict(wires=W, contacts=K, logic=L, out=out, free=free, strip=strip['n'])
+
+
+if __name__ == '__main__':
+    import celldevices
+
+    S = {(r['cell'], r['key']): float(r['value']) for r in celldevices.rd('inputs/cell_electric.csv') if r['unit'] != 'part'}  # fmt: skip
+    R = design({c: celldevices.build(c) for c in celldevices.CELLS}, lambda c, k: S[c, k])
+    print(R['free'], R['strip'], {c: len(v) for c, v in R['wires'].items()})
+    for c in R['logic']:
+        for r in R['logic'][c]:
+            print(c, r[:5])

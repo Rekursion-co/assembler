@@ -289,10 +289,14 @@ def build(name):
                 d.update(driven_by='drive of the motor beside it', signal='angle to the drive')
         elif s == 'heater':
             d.update(driven_by='electronic relay of its zone', signal='see its zone')
-        elif s in ('safety', 'lock', 'switched'):
+        elif s in ('safety', 'lock', 'switched', 'mains', 'heatsafe'):
             d.update(
-                driven_by='safety controller' if s != 'switched' else '24 V behind both contactors of the cell',
-                signal='see safety/wiring.csv',
+                driven_by={
+                    'switched': '24 V behind both contactors of the cell',
+                    'mains': 'behind the laser contactors',
+                    'heatsafe': 'limits of the temperature',
+                }.get(s, 'safety controller'),
+                signal='see logic.csv and wires.csv' if s in ('safety', 'lock') else 'none',
             )
         elif s in ('none', ''):
             d.update(driven_by='', signal='')
@@ -347,6 +351,11 @@ def boxes(cell, D, mods, drives, prices, add):
         p = prices.get(kind, {})
         n = sum(1 for d in D if d['kind'] == 'motor' and re.match(rf'{u}[. ]', d['driven_by']))
         add(name=u, kind='drive', volts=230 if 'servo' in kind else 48, watts=round(0.05 * sum(number(d['watts']) for d in D if d['kind'] == 'motor' and re.match(rf'{u}[. ]', d['driven_by'])) + 3, 1), signal=f'{kind}, {n} of its motors are used', safe_state='its mains or 48 V are cut by two contactors' if 'servo' not in kind else 'stays on with the pump', safety='no', part=box if (box := boxed(cell, D, u, kind)) else '', added='' if box else 'yes', item=kind, part_number=p.get('part_number', ''), usd=p.get('usd', ''), price_basis=p.get('basis', ''), near='control', note=p.get('source', ''))  # fmt: skip
+    n = sum(d['kind'] == 'brake' and 'CL57' in d['driven_by'] for d in D)
+    if n:  # the D4 has outputs for brakes, the bought drive has not
+        it = 'relay board for brakes' + ('' if n > 4 else ', 4 relays')
+        p = prices[it]
+        add(name='KB', kind='other', volts=24, watts=0, amps=0.25 * n, signal='none', driven_by='the drives, one output for each brake', safe_state='brakes shut', safety='no', added='yes', item=it, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near='control', note=f'opens {n} brakes. Its 24 V goes away in a stop')  # fmt: skip
     for i, m in enumerate(mods, 1):
         p = prices.get(m['type'], {})
         add(name=f'M{i}', kind='module', volts=24, watts=p.get('watts', '') or 2, driven_by='RS485 or USB of the computer', signal=f"{m['type']}, {len(m['used'])} channels used, see channels.csv", safe_state='outputs off', safety='no', added='yes', item=m['type'], part_number=p.get('part_number', ''), usd=p.get('usd', ''), price_basis=p.get('basis', ''), near='control', note=p.get('source', ''))  # fmt: skip

@@ -3,8 +3,8 @@ stop button 2 NC,Schneider,XALK178FH7,42.62,similar,"design/inputs/prices.csv, E
 reset button blue 1 NO,Schneider,XB5AW36B5 in box 3SU1801,38.07,similar,"design/inputs/prices.csv, Reset buttons: EUR 42.40 with 19 % tax"
 open button 1 NC and 1 NO,Eaton,216522,20.2,similar,"design/inputs/prices.csv, Reset buttons: EUR 22.50 with 19 % tax"
 stack light three colours 24 V,any,stack light 24 V red yellow green,39.99,similar,"design/inputs/prices.csv, Signal lamp red and green with horn"
-lamp yellow 24 V,any,pilot lamp 22 mm yellow 24 V,8,guess,"not looked up"
-PT1000 with screw,any,"PT1000, M4 screw, 2 m",8,guess,"not looked up"
+lamp yellow 230 V,any,pilot lamp 22 mm yellow 230 V,8,guess,"not looked up"
+PT1000 with transmitter 4 to 20 mA,any,"PT1000, M4 screw, 0 to 100 C, 4 to 20 mA",18,guess,"not looked up"
 filter fan 120 mm 24 V,any,filter fan 120 mm 24 V,41.71,exact,design/data/cost_lines.csv
 inductive sensor PR08-2DP,Autonics,PR08-2DP,21.87,exact,design/data/cost_lines.csv
 inductive sensor for safe speed 1 kHz,Autonics,PR08-2DP,21.87,exact,"design/data/cost_lines.csv. PNP, normally open, 1 kHz: ReeR has to say whether it fits their speed module"
@@ -50,3 +50,24 @@ supply 48 V 1000 W,Mean Well,UHP-1000-48,266,exact,design/Lathe/inputs/more.csv
 supply 48 V 1500 W,Mean Well,UHP-1500-48,400,similar,design/Mill/inputs/more.csv
 supply 24 V 240 W,Mean Well,NDR-240-24,69,similar,"its brother NDR-240-48 costs about US$69, design/Gauge/inputs/more.csv"
 guard locking switch SLC-F spring lock,Bernstein,SLC-F-024-11/11-R4 6018200001 with actuator,169,similar,"TME US$161.09 for the switch and EUR 7.10 for the actuator. https://www.tme.com/us/en-us/details/6018200001/standard-safety-switches/bernstein-ag/slc-f-024-11-11-r4/ read in a search result, seen 28 December 2026"
+contactor for the heaters,ABB,AF09-30-01-11,37.12,exact,design/data/cost_lines.csv
+converter 24 V to 12 V,Mean Well,DDR-60G-12,31.94,similar,design/data/cost_lines.csv
+brake resistor of an ODrive,ODrive,"50 W, 2 ohm",20,guess,not looked up
+relay board for brakes,any,"16 channel relay board, 24 V",5.71,exact,design/data/cost_lines.csv
+fuse block 12,Jaycar,SZ2032,23.55,exact,design/data/cost_lines.csv
+DC breaker 16 A,any,DC breaker 16 A,8.89,similar,design/data/cost_lines.csv
+earth bar 24 screws,Tesla,NB-24,11.63,exact,design/data/cost_lines.csv
+MOSAIC M1S,ReeR,1100062 with memory card,403.66,exact,"planning/swaps.csv: EUR 337.04 at TME and US$43.50 for the card. Cable and program are those of the line"
+MI8O2,ReeR,1100010,381,exact,"AutomationDirect, read in a search result, seen 28 December 2026"
+MV0,ReeR,MOSAIC-MV0,459,exact,"https://cdn.automationdirect.com/static/specs/mosaicmv0.pdf seen 28 December 2026. Another page said US$405"
+LC1D09BD,Schneider,LC1D09BD,70.06,similar,"EUR 78.02 with 19 % tax at https://www.buerklin.com/en/Contactor-LC1D09BD/p/06N4418 read in a search result, seen 28 December 2026"
+relay 4 changeover,any,relay 4 changeover 24 V DC with socket and diode,15.61,similar,design/data/cost_lines.csv
+breaker C32 3P+N,any,MCB C32 3P+N,29.95,similar,"design/data/cost_lines.csv, C50 of the same kind"
+breaker 1P+N,any,MCB C10 C16 or C20 1P+N,5.76,similar,design/data/cost_lines.csv
+residual current breaker,any,2 pole 40 A 30 mA type A,19.38,exact,design/data/cost_lines.csv
+cells cabinet,RS PRO,775-5381,387.47,exact,"design/data/cost_lines.csv, the same as the other three"
+small computer,Radxa,RADXA-X4,142.63,exact,design/data/cost_lines.csv
+RS485 port 8 lines,any,USB to 8 x RS485,60,guess,"the line has one, its price is in design/data/cost_lines.csv under another name"
+two resistors of 374 ohm,any,"374 ohm, 0.25 W, 1 %",0.2,guess,not looked up
+small drive resistor 500 ohm,any,"500 ohm, 0.25 W",0.1,guess,not looked up
+"relay board for brakes, 4 relays",any,"4 channel relay board, 24 V",4,guess,"the board with 16 costs US$5.71, design/data/cost_lines.csv"
