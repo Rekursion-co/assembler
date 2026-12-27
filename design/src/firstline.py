@@ -284,6 +284,10 @@ def readme(P, X, fact, out):
     return '\n'.join(line)
 
 
+# These answered 403, 429 or nothing when they were asked by hand
+SHUT = {'uk.rs-online.com', 'ie.rs-online.com', 'au.rs-online.com', 'homedepot.com', 'zyltech.com', 'motion.com', 'uswatersystems.com', 'diy.com', 'riegler.de'}  # fmt: skip
+
+
 def links():
     """The pages of the study stand in inputs/links.csv, here are those that only the cells and boards have."""
     P = Places()
@@ -291,9 +295,18 @@ def links():
     old = {r['link']: r for r in table('inputs/first_links.csv')} if there('inputs/first_links.csv') else {}
     U = {r['source'] for r in R if r['source'].startswith('http')} - {r['link'] for r in table('inputs/links.csv')}
     new = {u for u in U if u not in old or old[u]['answer'] in first_order.buying.DEAD}
-    got = {u: dict(link=u, answer=a, title=t, opened=dt.date.today()) for u, a, t in first_order.buying.open_links(new)}
+    # A shop that refuses programs is not asked again with its other pages
+    shop, all_ = first_order.site, [*table('inputs/links.csv'), *old.values()]
+    shut = {shop(r['link']) for r in all_ if r['answer'] == 'refused'} - {
+        shop(r['link']) for r in all_ if r['answer'] == '200'
+    }
+    got = {u: dict(link=u, answer='refused', title='not opened: this shop refuses programs', opened='') for u in new if shop(u) in shut | SHUT}  # fmt: skip
+    got |= {
+        u: dict(link=u, answer=a, title=t, opened=dt.date.today())
+        for u, a, t in first_order.buying.open_links(new - set(got))
+    }
     (H / 'inputs/first_links.csv').write_text(text([got.get(u) or old[u] for u in sorted(U)]), encoding='utf-8', newline='\n')  # fmt: skip
-    print(f'{len(new)} pages opened:', dict(C.Counter(r['answer'] for r in got.values())))
+    print(f'{len(new)} new pages:', dict(C.Counter(r['answer'] for r in got.values())))
 
 
 def main():

@@ -184,7 +184,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 183,Cutter motor drive,H1,Cutter motor,H1,WE Cutter motor,core 3,0.14,3.4,5,0.02,0.38,no,angle of Cutter motor
 184,Cutter motor drive,H2,Cutter motor,H2,WE Cutter motor,core 4,0.14,3.4,5,0.02,0.38,no,angle of Cutter motor
 185,Cutter motor drive,H3,Cutter motor,H3,WE Cutter motor,core 5,0.14,3.4,5,0.02,0.38,no,angle of Cutter motor
-186,M4,1,Cutter motor drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
+186,M4,1,Cutter motor drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 187,M5,9,Cutter motor drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 188,Cutter motor drive,PG,M5,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pulses, 1 for each turn"
 189,F2,3,Brush motor drive,+,cabinet,blue,0.75,0.8,24,2.4,0.42,no,24 V of Brush motor drive
@@ -197,7 +197,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 196,Brush motor drive,H1,Brush motor,H1,WE Brush motor,core 3,0.14,3.0,5,0.02,0.33,no,angle of Brush motor
 197,Brush motor drive,H2,Brush motor,H2,WE Brush motor,core 4,0.14,3.0,5,0.02,0.33,no,angle of Brush motor
 198,Brush motor drive,H3,Brush motor,H3,WE Brush motor,core 5,0.14,3.0,5,0.02,0.33,no,angle of Brush motor
-199,M4,2,Brush motor drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
+199,M4,2,Brush motor drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 200,M5,10,Brush motor drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 201,Brush motor drive,PG,M5,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pulses, 1 for each turn"
 202,F1,3,Fan drive,+,cabinet,blue,0.75,0.8,24,1.4,0.24,no,24 V of Fan drive

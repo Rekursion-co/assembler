@@ -76,6 +76,9 @@ def buying(B):
         c = p.cell.name
         for item, k in sorted(C.Counter(d['item'] for d in p.cell.devices if d['added'] == 'yes' and d['usd'] != '').items()):  # fmt: skip
             line(c, item, k)
+        k = sum('speed, 0 to 5 V' in d['signal'] for d in p.cell.devices)
+        if k:
+            line(c, 'small drive resistor 249 ohm', k, note='turns the 0 to 20 mA of the module into 0 to 5 V')
         cables(c, p.numbered)
         line(c, 'single wires and ends', 1)
         line(c, 'earth bar 24 screws', 1)
@@ -104,7 +107,9 @@ def replaced(B):
     steps = sum(d['material'] in celldevices.STEP for d in p.cell.parts if d['make'] == 'buy')
     small = 'small drive for a motor without brushes'
     # and so do milling.rs and turning.rs, from the parts and the axes of those cells
-    mill = sum(r['make'] == 'buy' and r['material'][:3] in ('M42', 'M57') for r in celldevices.rd('Mill/data/parts.csv'))
+    mill = sum(
+        r['make'] == 'buy' and r['material'][:3] in ('M42', 'M57') for r in celldevices.rd('Mill/data/parts.csv')
+    )
     lathe = sum(not r['motor'].startswith('M60') for r in celldevices.rd('Lathe/data/axes.csv'))
     now = 'step motors, one drive for four. The new list has the drives one by one, and where no axis can fall it is our D4'
     for cell, item, n, table, why in (

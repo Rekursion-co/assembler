@@ -86,7 +86,7 @@ W Press thermocouple,Press thermocouple,M5,2,0.22,1.8,,"C, cable of the same met
 W Oven thermocouple,Oven thermocouple,M6,2,0.22,1.5,,"C, cable of the same metals as the thermocouple"
 WM Spindle motor,Spindle motor drive,Spindle motor,3,0.75,1.8,"yes, on earth at the drive",motor cable of Spindle motor
 WE Spindle motor,Spindle motor drive,Spindle motor,5,0.14,1.8,"yes, on earth at the drive",angle of Spindle motor
-WS Spindle motor drive,M2,Spindle motor drive,3,0.5,5.1,,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
+WS Spindle motor drive,M2,Spindle motor drive,3,0.5,5.1,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 W Wire brake,Wire brake,X1C,2,0.34,4.1,,"pull, 0 to 20 mA"
 W Cutter drive,XsensorsC,Cutter drive,7,0.5,3.8,,"place, 4 to 20 mA"
 W Load cell,M8,Load cell,4,0.25,3.6,,g

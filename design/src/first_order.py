@@ -918,15 +918,29 @@ def wiring(B):
             v = B.rows[keys[0]]
             v['each_USD'] -= whole / v['quantity']
         B.put('wiring', keys[0], 0 if small else -B.rows[keys[0]]['quantity'], -whole, CELL, r['why'])
+    prices = {r['item']: r for r in table('inputs/cell_prices.csv')}
+    study_ = {r['part_number']: r for r in table('Parts/to_order.csv')} | {r['item']: r for r in table('Parts/to_order.csv')}  # fmt: skip
     for r in table(WIRING):
         if not f(r['usd_each']):
             continue  # comes with another part
+        p = prices.get(r['item'], dict(maker='any', open=''))
         link_ = re.search(r'https?://[^\s,]+', r['basis'] + ' ' + r['source'])
         own = r['part_number'].startswith(('electronics/', 'input board of'))
-        known = next((o for o in table('Parts/to_order.csv') if o['part_number'] == r['part_number'] and o['source']), None)  # fmt: skip
-        src = link_[0] if link_ else known['source'] if known else ''
-        loose = r['item'].startswith(('cable ', 'single wires', 'terminal', 'fuse terminal', 'earth bar'))
-        B.add('wiring', f(r['quantity']), f(r['usd_each']), CELL, who=r['cell'] + ' cell' if r['cell'] in CELLS else 'all four cells', group='wiring of the cells', item=r['item'], what=r['note'], unit=r['unit'], how='board' if own else 'catalogue' if src else 'by need' if loose else 'ask', maker=known['maker'] if known else site(src) or 'every shop', part_number=r['part_number'], specification=r['part_number'] + '. ' + r['source'], file=WIRING, source=src, seen='search' if 'search result' in r['source'] else 'page' if src else '', note=r['source'], open='' if src or loose or own else 'no shop chosen yet', price_is=r['basis'])  # fmt: skip
+        known = {} if link_ or own else study_.get(r['part_number'], {})
+        src = link_[0] if link_ else known.get('source', '')
+        loose = r['item'].startswith(('cable ', 'single wires', 'terminal', 'fuse terminal', 'earth bar', 'small drive resistor'))  # fmt: skip
+        question = p['open'].startswith(ASK)
+        maker = known.get('maker') or ('' if p['maker'] in ('any', 'own') else p['maker']) or site(src) or 'every shop'
+        how = 'ask' if question else 'board' if own else 'standard' if maker.startswith('any to this') else 'catalogue' if src else 'by need' if loose else 'ask'  # fmt: skip
+        for number, n in breakers() if r['item'] == 'breaker 1P+N' else [(r['part_number'], f(r['quantity']))]:
+            B.add('wiring', n, f(r['usd_each']), CELL, who=r['cell'] + ' cell' if r['cell'] in CELLS else 'all four cells', group='wiring of the cells', item=r['item'], what=r['note'], unit=r['unit'], how=how, maker=maker, part_number=number, specification='; '.join(x for x in (known.get('specification'), number + '. ' + r['source']) if x), file=WIRING, source=src, seen='search' if 'search result' in r['source'] else known.get('seen') or ('page' if src else ''), note=r['source'], open=p['open'] or ('no shop chosen yet' if how == 'ask' else ''), price_is=r['basis'])  # fmt: skip
+
+
+def breakers():
+    """The breakers of the cells by size: one for each circuit and one in front of each cell."""
+    R = table('Electrical/Cells/circuits.csv')
+    n = C.Counter(r['breaker'] for r in R) + C.Counter(b.split()[-1] for b in {r['behind'] for r in R} if b)
+    return [(f'NXB-63 1P+N {k}', v) for k, v in sorted(n.items())]
 
 
 def order(P, T):
@@ -961,6 +975,7 @@ NOT_HERE = (
     'Used lathe',
     'Turning holders and inserts',
 )  # the lathe cell belongs to the first line and brings its own tools
+ASK = 'ask: '  # an open point that starts so is a question to a shop, ready to be copied into a mail
 LATE = 'comes too late from the maker'  # an open point that somebody has to decide, not a slip of the list
 HEAD = ('no', 'group', 'item', 'what', 'quantity', 'unit', 'who', 'how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'open', 'each_USD', 'line_USD', 'with_freight_and_reserve_USD', 'price_is', 'in_the_plan', 'trial', 'first_pieces', 'supplier', 'order_on', 'latest_order')  # fmt: skip
 KEEP = ('how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'price_is')
@@ -1000,7 +1015,8 @@ def complete(r):
         r.update(how='standard', maker='any to this standard')
     if r['how'] == 'shop':
         here, other = r['open'].startswith('made here'), 'in the price of' in r['open'] or r['open'].startswith('with')
-        r['how'] = 'made here' if here else 'with another line' if other else 'catalogue' if r['source'] and r['part_number'] else 'ask'  # fmt: skip
+        loose = r['open'].startswith('any shop')
+        r['how'] = 'ask' if r['open'].startswith(ASK) else 'made here' if here else 'with another line' if other else 'by need' if loose else 'catalogue' if r['source'] and r['part_number'] else 'ask'  # fmt: skip
         if here:
             r['file'] = r['file'] or f"{r['group'][5:]}/data/parts.csv"
         r['open'] = r['open'] or ('' if r['part_number'] else 'the page shows no number: compare the text')

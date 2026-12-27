@@ -132,7 +132,7 @@ no,name,group,make,material,size,kg,usd,note
 131,Powder,powder,buy,powder,103.6x103.6x58,0.3,0,"floats while air flows, a stack may enter it"
 132,Powder rim,base,print,PETG,115.8x115.8x16,0.0202,,sucks the dust away
 133,Oven wall,base,sheet,S275,120x120x93,0.4077,,
-134,Oven wool,base,buy,ceramic fibre insulation,116.6x116.6x93,0.1,12.76,
+134,Oven wool,base,buy,ceramic fibre insulation,116.6x116.6x93,0.1,20.4,
 135,Oven liner,base,sheet,S275,89.6x89.6x85,0.2224,,
 136,Heater 5,base,buy,heater cartridge,9.9x9.9x60,0.03,1.5,
 137,Heater 6,base,buy,heater cartridge,9.9x9.9x60,0.03,1.5,
@@ -398,7 +398,7 @@ no,name,group,make,material,size,kg,usd,note
 397,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
 398,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
 399,Air pump cradle,base,mill,EN AW-6082,252x128x28,2.4386,,
-400,Air tank,base,buy,air tank 5 l,400x100x100,3.0,185.7,
+400,Air tank,base,buy,air tank 5 l,400x100x100,3.0,74.3,
 401,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
 402,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
 403,Riser,base,print,PETG,100x14x352,0.4,,"hoses, fibre and cables go up in front of the shelf edge"

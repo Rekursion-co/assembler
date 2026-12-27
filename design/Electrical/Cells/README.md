@@ -39,7 +39,7 @@ The controller of the line has 0 free inputs and 0 free outputs. The four cells 
 | door, back | `B2`, lock with two contacts and a coded tag | line, A1 inputs 21 and 22 |
 | door, left end | `B3`, lock with two contacts and a coded tag | line, A1 inputs 23 and 24 |
 | mouth, back | no switch: it is always open. Behind it both hatches of the mill cell have a lock each | cells, see the mill cell |
-| gate at the east end of the aisle | no switch: it keeps people from falling 830 mm and falls shut by a spring | none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off |
+| gate at the east end of the aisle | no switch: it keeps people from falling 863 mm and falls shut by a spring | none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off |
 
 Which number belongs to which side is a proposal, in the order front, back, left end. The tables of the line only number the doors. An open door of the line stops the line and all four cells.
 
@@ -61,11 +61,11 @@ The cells cabinet has 2 fans of 55 m³/h.
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 2,803 | 1,528 | 1,275 |
-| Mill | 2,053 | 1,554 | 499 |
-| Lathe | 1,968 | 1,438 | 530 |
-| Gauge | 1,398 | 593 | 805 |
-| all four | 4,574 | 0 | 4,574 |
-| **sum** | **12,797** | 5,114 | **7,683** |
+| Motors | 2,936 | 1,528 | 1,408 |
+| Mill | 2,143 | 1,554 | 589 |
+| Lathe | 2,042 | 1,438 | 604 |
+| Gauge | 1,483 | 593 | 889 |
+| all four | 4,660 | 0 | 4,660 |
+| **sum** | **13,264** | 5,114 | **8,150** |
 
-[buying.csv](buying.csv) has every line. 21 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.
+[buying.csv](buying.csv) has every line. 17 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

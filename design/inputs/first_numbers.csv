@@ -26,7 +26,7 @@ Gauge,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
 Gauge,ball screw 1210,product/984,,,1610 and not 1210: 16 mm round
 Gauge,bearing 6001,6001 2RS,,,
 Gauge,bearing 688 pair,688 2RS,,,
-Gauge,bearing 7001 pair,,,,the page shows a bearing with 15 mm bore: take 7001AC-P5 of the motor cell
+Gauge,bearing 7001 pair,7001ACDB-P5,,,"a matched pair, back to back. The page has a filter: choose 12 mm bore"
 Gauge,belt GT3 6 mm,product/10,,,"2 mm pitch: pulleys and belt of one profile, length from the drawing"
 Gauge,belt GT3 9 mm,product/359,,,"2 mm pitch: pulleys and belt of one profile, length from the drawing"
 Gauge,block HGH15CA,HGH15CA,,,
@@ -39,27 +39,27 @@ Gauge,control box,KX 1550.000,,,200 x 400 and not 138 x 353 mm: check the place
 Gauge,controller,,"fanless N100, 2 x i226-V",,with any small touch screen
 Gauge,coupling,product/1043,,,19 x 20 and not 25 x 25 mm
 Gauge,coupling small,product/354,,,bores from the drawing
-Gauge,filter box,,,,size of the filter not checked
-Gauge,glass scale 1 m,,,,"1000 mm with 1 um: ask, no price seen"
-Gauge,glass scale 370,,,,"1 um, not the 5 um type of the same page"
+Gauge,filter box,,,,"ask: What are the outside sizes of one HEPA filter in mm, what is its class in EN 1822, and how much pressure does it take at 40 m³/h? We look for two pieces of 130 x 130 mm or a little less, class H13."
+Gauge,glass scale 1 m,,,,"ask: Please quote one glass scale SINO KA300 (or equal), 1 µm, TTL 5 V, reading length 1,020 mm, with its reading head and 3 m of cable. Please send a drawing with all outside sizes. Do you also sell an open steel tape scale of 1,000 mm, not higher than 4 mm, with a reading head for 1 µm and TTL 5 V?"
+Gauge,glass scale 370,"KA300, 1 um, TTL 5 V",,,"the shape has to change: 25 x 34 mm and 476 mm long, drawn are 12 x 22 and 455 mm"
 Gauge,guard lock,SLC-F-024-11/11-R4 + 6018200001,,https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002,the page shows the magnet type SLC-M: ask for the spring type
-Gauge,hatch hinge,,,,not chosen
-Gauge,hatch sheet,LM-16112-006,,,
+Gauge,hatch hinge,328-9644,,,"1,020 x 20 x 0.8 mm, one strip is enough. The search showed no price for this width"
+Gauge,hatch sheet,794-129,,,two sheets for four hatches. The rest makes one hatch more
 Gauge,hose 28 mm,106988,,,32 and not 28 mm
 Gauge,lock key,ACS-1 + 3911742390,,https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002,
 Gauge,narrow jaws,,,,made here
 Gauge,nut 1204,1204ABN,,,
 Gauge,nut 1210,product/984,,,in the price of the screw
 Gauge,nylon brush,p42759,,,grit not given
-Gauge,own screw 8 x 2,,,,the lathe cell makes it later: first one is a bought trapezoidal screw Tr8x2
+Gauge,own screw 8 x 2,Zyltech T8x2,,,"the next length over 255 and 535 mm, cut here. Not the kind with four starts and 8 mm lead"
 Gauge,own strain gauge probe,BF350-3AA + HX711,,,
-Gauge,plate with master rings,,,,rings DIN 2250 C with calibration: ask
+Gauge,plate with master rings,,,,"ask: Please quote three plain setting rings DIN 2250 form C, 16, 25 and 40 mm, each with a certificate that states the measured diameter and its uncertainty (1 µm at two sigma or better). Price for each and time?"
 Gauge,pulley GT3 20,product/1865,,,2 mm pitch
 Gauge,pulley GT3 50,product/1626,,,2 mm pitch
 Gauge,pulley GT3 80,product/1865,,,2 mm pitch
 Gauge,rail HGR15,HGR15,,,length from the drawing
 Gauge,rail HGR15 long,TGR15R,,,block and rail of one maker
-Gauge,reading head,,,,comes with the glass scale
+Gauge,reading head,,,,in the price of the glass scale 370
 Gauge,rubber foot low,DVA.4-30-20-M8-20-70,,,
 Gauge,screw 8 x 2 left and right,LS0802-300Bi,,,
 Gauge,screws and pins,M3x16,,,sizes and pieces in the screw list of the cell
@@ -72,10 +72,10 @@ Lathe,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
 Lathe,ball screw 1610,product/984,,,"standard ends, not our drawing"
 Lathe,bearing 6001,6001 2RS,,,
 Lathe,bearing 688 pair,688 2RS,,,
-Lathe,bearing 7001 pair,,,,the page shows a bearing with 15 mm bore: take 7001AC-P5 of the motor cell
+Lathe,bearing 7001 pair,7001AC-P5,,,the line counts single bearings. The page has a filter: choose 12 mm bore
 Lathe,bearing 7004 P5,7004 C,,,
 Lathe,bearing 7010 P5,7010C P5,,,
-Lathe,belt GT3 9 mm,product/105,,,HTD 3M: pulleys of the same profile
+Lathe,belt GT3 9 mm,357-3MGT-09,,,"the motor has to sit 99.4 mm from the spindle, drawn are 97 mm: slots in its plate"
 Lathe,belt GT3 long,product/105,,,HTD 3M: pulleys of the same profile
 Lathe,block HGH15CA,HGH15CA,,,
 Lathe,block HGH20CA,HGH20CA,,,
@@ -83,49 +83,50 @@ Lathe,boring bar,C08K-SCLCR06 + CCMT060204,,,
 Lathe,bronze pads,product/448,,,size from the drawing
 Lathe,cabinet flat,KX 1579.000,,,300 x 800 and not 400 x 700 mm: check the place
 Lathe,carbide inserts and drills,CCMT060204 + MGMN200,,,
-Lathe,collet nut ER40,,,,the page does not say that it has a bearing ring
+Lathe,collet nut ER40,3900-0649,,,the title says bearing type: ask whether the ring turns on balls
 Lathe,collets ER40 and ER20,er40d10,,,above 26 mm not seen
-Lathe,coolant filter,,,,a cartridge of plastic in place of paper
+Lathe,coolant filter,551-USWS-2510-20,,,"the housing of 10 inch and the magnet are bought with it. The shape has to change: about 130 mm round and 300 mm high, drawn are 56 and 140 mm. Magnet 25x20x3 with it"
 Lathe,coupling,product/1043,,,19 x 20 and not 25 x 25 mm
 Lathe,coupling small,product/354,,,bores from the drawing
 Lathe,diameter gauge,P2002 M + BB-ADS1220,,,
 Lathe,diamond dresser,3903-0083,,,
-Lathe,disc springs 20,,,,a pack of 100: ask for single ones
+Lathe,disc springs 20,M36302.420.0015,,,"the shape has to change: 40 mm outside, drawn are 28 mm. Nobody makes a disc spring of 28 mm with a bore of 20"
 Lathe,drill sleeve,C12 ER11M L100,,,
 Lathe,fixed centre,3900-5056,,,cone MT1 and not a round shank of 12 mm
-Lathe,glass scale,,,,"1000 mm with 1 um: ask, no price seen"
+Lathe,glass scale,KA300 with 1 um and 770 mm,,,"the shape has to change: 25 x 34 mm and 876 mm long, drawn are 16 x 26 and 1,069 mm. State 1 µm in the order, the page also sells 5 µm"
 Lathe,hard bar for a first try,product/920,,,
 Lathe,hatch with lock,SLC-M + ACS-1 + LM-16112-006,,,
-Lathe,large wheels,,,,size and grit of design/Lathe
+Lathe,large wheels,,,,"ask: Please quote seven grinding wheels, shape 1, 150 x 10 mm with a bore of 20 or 32 mm, sintered aluminium oxide, grit 120, hardness J, vitrified bond, for 40 m/s, for hardened steel of 60 HRC. Price for one and for seven, smallest order and time?"
 Lathe,lock solenoid,MQ8-Z45B,,,the pin is made here
 Lathe,magnet,,,,part of our own motor M60: in the price of its material
-Lathe,master pins 6 to 10 mm,,,,
+Lathe,master pins 6 to 10 mm,483940,,,"one pin each of 6, 7, 8, 9 and 10 mm. The page did not say for which number of pieces each price is"
 Lathe,nut 1204,1204ABN,,,
 Lathe,nut 1610,1610ABN,,,in the price of the screw
-Lathe,own screw 8 x 2,,,,the lathe cell makes it later: first one is a bought trapezoidal screw Tr8x2
+Lathe,own screw 8 x 2,Zyltech T8x2,,,"the next length over 163 mm, cut here. Not the kind with four starts and 8 mm lead"
 Lathe,planetary gearbox 10:1,MG17-G10,,,
-Lathe,pulley GT3 20,product/1282,,,HTD 3M
+Lathe,pulley GT3 20,GPA20GT,,,"GT2 profile with 3 mm pitch, as the large pulley"
 Lathe,pulley GT3 24,product/171,,,HTD 3M
-Lathe,pulley GT3 80,,,,"GT2 profile, the belt is HTD 3M: take a pulley of the same profile"
+Lathe,pulley GT3 80,80-3GT09-2A x 8MM,,,"GT2 profile with 3 mm pitch, as the small pulley and the belt of the work. The bore of 8 mm is turned out to 50 mm here"
 Lathe,pump head,7059327,,,a whole pump: ask for the head alone
 Lathe,radiator 120 mm,1148833,,,
 Lathe,rail HGR15,HGR15,,,length from the drawing
 Lathe,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
+Lathe,round parts of the cell from a workshop,,,,"ask: Please quote six turned parts of C45 to our drawings, one of each: work spindle 64 x 210 mm with a bore of 27 mm, snout 40 x 284 mm with a bore of 18 mm, two shafts of 25 mm, 122 and 130 mm long, shaft 20 x 73 mm, pin 8 x 26 mm. We grind the bearing seats ourselves: please leave 0.3 mm there. Price for each and time?"
 Lathe,rubber foot M10,DVA.4-40-20-M10-23-70,,,
 Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
 Lathe,second tray,,,,made here
 Lathe,shaft nut M20,KM-4,,,
-Lathe,small wheels,,,,size and grit of design/Lathe
+Lathe,small wheels,,,,"ask: Please quote eight small grinding wheels, shape 1, 36 x 10 mm with a bore of 8 to 10 mm, sintered aluminium oxide, grit 120, hardness J, vitrified bond, for at least 16,000 turns a minute (30 m/s). Price, smallest order and time?"
 Lathe,tool holder,SCLCR-1010-06 + CCMT060204,,,
 Lathe,touch probe,CDN-8,,,"repeats to 10 um, 2 um are wanted"
 Lathe,worm of the set,SW1-R1,,,in the price of the worm set
 Lathe,worm set 40:1,BG1-40R1 + SW1-R1,,,
-Mill,air hose 10 m,,,,"PU hose 8 x 5.5 mm for 8 bar, any shop. Length estimated"
+Mill,air hose 10 m,"PUN-H-8X1,25-TBL-25",,,"a roll of 25 m, about 10 m are used here"
 Mill,air inlet set,GCYE-BFR-2000,,https://jlcmc.com/product/s/G03/GKCG/blch-solenoid-valve-pilot-2-bit-3-bit-5-way-4v200,"ball valve and check valve G1/4 for 8 bar, any shop"
 Mill,angle sensor,AS5047P + C962063,,,board and magnet of the sensor are not in this price
 Mill,ball screw 1204,product/614,,,"standard ends, not our drawing"
 Mill,ball screw 1610,1610_800KF,,,"standard ends, not our drawing"
-Mill,bars with clamps,,,,"sum of steel, pins and screws: sizes in the parts list"
+Mill,bars with clamps,,,,made here: sizes in design/Mill/inputs/pallet.csv
 Mill,bearing 6001,6001-2RS,,,
 Mill,bearing 688 pair,688-2RS,,,
 Mill,bearing 7000 pair,7000ACDB-P5,,,
@@ -137,7 +138,7 @@ Mill,block HGH15CA,HGH15CA,,,
 Mill,block HGH20CA,HGH20CA,,,
 Mill,boards and keys of the pallets,05074702001,,,plastic strips are not in this price
 Mill,cabinet flat,H7910,,,200 and not 112 mm deep: check the place
-Mill,chip bins,,,,a steel bin with a lid: a bin made for burning waste costs AUD 603
+Mill,chip bins,,,,"made here: bin 234 x 233 x 520 mm of part 203, twice, and a lid for each that is not drawn yet (F112 wants a closed bin)"
 Mill,class D fire extinguisher,MYR9945890J,,,ask for the Australian approval
 Mill,coupling,CXGA,,,bores from the drawing
 Mill,coupling small,CXGA,,,bores from the drawing
@@ -146,21 +147,23 @@ Mill,drive 48 V 40 A,ODrive S1,,https://shop.odriverobotics.com/products/odrive-
 Mill,filter panel,6.907-662,,,frame and spark mesh are made here
 Mill,hatch with lock,SLC-M,,,frame of the hatch is not in this price
 Mill,levelling foot M16,DABC,,,
-Mill,lifting table at the hatch,,,,no maker chosen
+Mill,lifting table at the hatch,DJYYSJPTCCS4IXENHV0,,,the rollers on it are not chosen
 Mill,magnet,,,,part of our own motor M60: in the price of its material
 Mill,nut 1204,product/614,,,in the price of the screw
 Mill,nut 1610,product/984,,,in the price of the screw
 Mill,oil mist unit,8401-0199,,,has no valve: 10 ml an hour to be tested
 Mill,pallets,,,,"made here from plate, sizes in design/Mill/data/pallet.csv"
+Mill,pin screws of the bars,ISO 4028 M6x12 45H,,,boxes of 100 or 500
 Mill,planetary gearbox 10:1,TQMG17,,,the link shows the type with 15 arc minutes: ask for the one with 30
 Mill,pulley GT3 24,product/171,,,HTD 3M
 Mill,radiator 120 mm,672498,,,
 Mill,rail HGR15,HGR15,,,length from the drawing
 Mill,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell
-Mill,spindle shaft,,,,to a drawing: ask for a quote
+Mill,screws of the bars,ISO 4762 M5x20 12.9,,,a box of 200
+Mill,spindle shaft,,,,"ask: Please quote one spindle shaft of C45 to our drawing: 50 mm at the nose, 202 mm long, hardened and ground, inner cone ISO 20, two bearing seats of 35 mm and one of 17 mm, for 21,000 turns a minute, balanced, with a gripper for the pull stud (1,800 N). Which hardness and which runout of the cone against the seats do you promise? Price for one and for two, and time?"
 Mill,suction nozzle,KBE2807720K,,,
-Mill,tie rod M16,,,,"grade not stated, not 8.8. The anchor plate is not in this price"
+Mill,tie rod M16,M20230.160.1000,,,"four rods of 1 m, cut to 646 mm. The anchor plate is not in this price"
 Mill,tool clip ISO 20,iso20-fork,,,
 Mill,tool holder ISO 20 ER16,1496,,,
 Mill,tool setter,tool-setter,,,
@@ -168,10 +171,10 @@ Mill,valve set,41103 + GCYE-BFR-2000 + 4V210-08,,,the dryer is for 8.6 bar only
 Mill,worm of the set,CALH,,,in the price of the worm set
 Mill,worm set 30:1,CALG,,,
 Mill,worm set 40:1,CALG,,,
-Motors,air branch,,,,"tee and ball valve G1/4 for 8 bar, any shop"
+Motors,air branch,,,,any shop: tee and ball valve G1/4 for 8 bar
 Motors,air dryer and valve set,41103 + GCYE-BFR-2000 + 4V210-08,,,the dryer is for 8.6 bar only
-Motors,air pump head,,,,marketplace offer without a number: ask for flow and pressure before buying
-Motors,air tank 5 l,,,,11 l and not 5 l: check the place in the cell
+Motors,air pump head,,,,"ask: Please quote the head of an oil-free piston compressor without its motor, two stages if possible: how many litres a minute does it deliver at 8 bar, at which speed, and how much torque does it need at the shaft? Shaft diameter, outside sizes, weight, noise and price?"
+Motors,air tank 5 l,101541,,,"the shape has to change: 184 mm round and 210 mm long, drawn are 100 and 400 mm, which hold 3.1 l only. Ask the inspector whether a tank with the European mark is enough"
 Motors,ball screw 1202,BPGF-C7-12-2,,,length and turned ends to the drawing
 Motors,ball screw 1204,product/614,,,"standard ends, not our drawing"
 Motors,bearing 6001,6001-2RS,,,
@@ -183,37 +186,37 @@ Motors,block MGN12C,MGN12C,,,
 Motors,block MGN9C,MGN9C,,,
 Motors,cabinet 600x400x210,H7910,,,200 and not 210 mm deep
 Motors,camera,product/1636,,,a lens for close view is not in this price
-Motors,ceramic fibre insulation,,,,
+Motors,ceramic fibre insulation,RCF-BLT-1260/MTR,,,"25 mm thick, one metre"
 Motors,coupling,CXGA,,,bores from the drawing
 Motors,crossed roller ring RU42,RU42UUCC0P5,,,
 Motors,electromagnet 60 mm,EM237-24-212,,,
 Motors,feed rolls,BACA + ATHB,,,"own build from shafts, bearings and springs"
 Motors,fibre laser 800 W,YDFLC-800-L-A,,,order it only after finding F109 is closed: a steady run at 300 W and a stop input
-Motors,filter box,,,,"size, flow and spark trap are not stated: ask"
+Motors,filter box,,,,"ask: Please quote a filter box for the fume of a laser that cuts thin electrical steel with 300 W: not larger than 300 x 300 x 500 mm, with a spark trap in front, a cartridge of class M and an H13 filter behind it, and a thread G1/4 for a pressure switch. How many m³/h may pass, and what does it take in Pa when it is new and when it has to be changed?"
 Motors,first coil of strip,,,,with the strip of the motors
-Motors,first wire and powder,,,,"wire with the wire of the motors, 1 kg of epoxy powder"
+Motors,first wire and powder,,,,"ask: Please quote 1 kg of epoxy powder for the slots of electric motors, for a fluidised bed, class F (155 °C) or better, cured at 180 to 200 °C, for example MCP-5260 or 3M Scotchcast 5230N. What is the smallest pack? (The wire comes with the wire of the motors.)"
 Motors,grinding wheels CBN,552820-10,,,"3 mm shank, sizes to be checked"
 Motors,heater cartridge,CHeater10D80L,,,"110 V and 80 mm long, the drawing has 24 V and 60 mm: ask for the right one"
-Motors,laser cutting head,,,,ask for optics with 50 mm collimator and 80 mm focus
-Motors,laser signs and glasses,,,,EN 207 mark for 1080 nm on the glasses
+Motors,laser cutting head,,,,"ask: Please quote a fibre laser cutting head for 1 kW with QBH input, collimator 50 mm and focus lens 80 mm, height sensor with an output of 0 to 10 V, gas up to 10 bar, for steel sheet of 0.35 mm, and ten nozzles of 0.5 mm. Is a collimator of 50 mm possible in your small head? Price, size, weight and time?"
+Motors,laser signs and glasses,"MSE PRO, 900 to 1100 nm, OD 8+",,,two pairs and two labels. The mark of EN 207 must name 1080 nm
 Motors,load cell 5 kg,HX711,,,sold out on the day: a second shop stands in the text
 Motors,load coupling set,CXHG,,,the 14 mm shaft needs a larger one
-Motors,needle set,,,,ask for the outside sizes
+Motors,needle set,,,,"ask: Please quote straight winding needles of tungsten carbide, polished inside, with round edges, about 12 mm long, two of each, outside / inside in mm: 1.58 / 1.05, 1.5 / 1.0, 1.5 / 0.85, 1.3 / 0.85, 1.2 / 0.8, 1.0 / 0.6, 0.55 / 0.38 and 0.5 / 0.32. Which sizes do you have and which can you make? Smallest order?"
 Motors,needle thrust ring AXK5070,AXK5070 + AS5070,,,
 Motors,nut 1204,1204ABN,,,
 Motors,planetary gearbox 10:1,TQMG17,,,the link shows the type with 15 arc minutes: ask for the one with 30
 Motors,porous plate,46-100,,,pore size not stated
-Motors,powder,,,,in the first fill
+Motors,powder,,,,with: first wire and powder
 Motors,pulley,product/171,,,HTD 3M
 Motors,rail MGN9,MGN9,,,
 Motors,screws and pins,DIN 912,,,sizes and pieces in the screw list of the cell
 Motors,"small brushless motor with drive, takes the place of M36",42BLS-052 + BLD70B,,,frame 42 and not 36 mm
-Motors,small tools,,,,wheels and needles stand in lines of their own as well: do not buy twice
+Motors,small tools,,,,with the question for the laser cutting head: its nozzles have to fit
 Motors,spring contacts,C5157273,,,
 Motors,straightener rolls,BACA + 688,,,own build from shafts and bearings
 Motors,strip coil,,,,with: the line of the strip
 Motors,syringe 10 ml,638,,,
 Motors,thermocouple,KTC-05M3,,,
 Motors,wire brake,MT-400,,,for wire of 0.08 to 0.25 mm: ask for the size up to 0.8 mm
-Motors,wire guide pulley,,,,ask for a small number
+Motors,wire guide pulley,,,,"ask: Please quote ten ceramic wire guide pulleys (99 % aluminium oxide), 16 mm outside, about 6 mm wide, for enamelled wire of 0.17 to 0.8 mm, with a ball bearing. Do you sell ten pieces?"
 Motors,wire spool,,,,with: the line of the wire

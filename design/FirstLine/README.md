@@ -6,7 +6,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,326 lines, **US$140,888** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,331 lines, **US$141,564** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Motors on drives | 132, on 6 supplies of 48 V. The numbers of the whole line stay, so 103 places in the cabinets are empty |
 | Before the clock | 2027-02-22 to 2027-05-28: workshop, cells, motors, cabinets. The goods alone would allow 2027-04-12 |
 | Days on the clock | 23.9 in 19 of 20 simulated runs with 5 people, 19.7 without any fault |
@@ -17,7 +17,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 | Step | What | Files | Who | Proven before the next step |
 |---|---|---|---|---|
 | 1 | Prepare the hall: floor, mains supply, way out for the fumes | [Floor plan](../Papers/Floor_plan.md), [Papers/Electrician](../Papers/Electrician/README.md), [Fumes](../Papers/Fumes.md) | manager, licensed electrician | The electrician has signed that the supply of the building is enough for the line and the four cells. The consultant has read the hazards |
-| 2 | Send the quotes, order the trial pieces and the long lines on 2027-01-04 | [order.csv](order.csv), [order_plan.csv](order_plan.csv) | manager | Every shop has answered. 122 lines still say "ask": each needs a part number |
+| 2 | Send the quotes, order the trial pieces and the long lines on 2027-01-04 | [order.csv](order.csv), [order_plan.csv](order_plan.csv) | manager | Every shop has answered. 14 lines still say "ask": each needs a part number |
 | 3 | Make the trials, then order the rest by 2027-02-23 | [trials.csv](../Papers/trials.csv), [order_dates.csv](order_dates.csv) | technician | Each trial has passed. If a trial fails, buy the part of the study instead: `changes.csv` names it |
 | 4 | Set up the used mills, saw and welder (2027-02-22) | [order.csv](order.csv), group workshop-buy | machinist | One test part from each machine measures as drawn. A machinist has reviewed the milling programs (F04), which are held back until then |
 | 5 | Build the motor cell first. It cannot make its own motors, so its first ones are bought | [Plan/before.csv](Plan/before.csv), [Motors](../Motors/README.md) | machinist, assembler, electrician | Trials P12 to P15 of planning/trials.csv, laser safety signed (F107) |
