@@ -232,7 +232,7 @@ def kinds(cell, long):
     par = {}
     for w in q['work']:
         par.setdefault(w[1], w[2])
-    return [(l, dict(list=l, par=par[l] | SMALL), 1) for l in L]
+    return [(l, dict(list=l, par=(par.get(l) or par[l.removesuffix('B')]) | SMALL), 1) for l in L]
 
 
 def covered(rig, spec, P):
