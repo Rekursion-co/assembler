@@ -145,10 +145,9 @@ Lift screw 2,Lift bearing 2,shoulder and nut
 Lift nut 2,Lift screw 2,runs on it
 Lift coupling 2,Lift motor 2,clamped
 Supply tray,floor,on four rubber feet
-Air pump cradle,Supply tray,four M5 and rubber
-Air pump head,Air pump cradle,four M5
-Air pump motor,Air pump head,flange with four M4
-Air tank,Supply tray,two straps on two stands
+Air inlet foot,Supply tray,two M5 from below
+Air inlet,Air inlet foot,two M5
+Air hose,Air inlet,plugged in
 Water tank,Supply tray,four M4
 Radiator,Water tank,two brackets
 Radiator shroud,Radiator,four M4

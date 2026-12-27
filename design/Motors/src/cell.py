@@ -1193,7 +1193,8 @@ def floor(c):
     g = 'floor'
     p = c.add('Floor plate', 'base', box(4806, 5894, 90, 700, 20, 28), 'mill', AL)
     c.hold(p, 'floor', 'on six rubber feet')
-    s = c.buy('Laser source', 'base', box(4830, 5312, 120, 540, 29, 209), 'fibre laser 300 W')
+    # a source made for welding, set to 300 W. Its fans blow along y, so 100 mm stay free on both sides
+    s = c.buy('Laser source', 'base', box(4850, 5138, 200, 457, 29, 158.5), 'fibre laser 800 W')
     cab = c.buy('Cell cabinet', 'base', box(4830, 5430, 120, 330, 230, 630), 'cabinet 600x400x210')
     legs = c.add(
         'Cabinet frame', 'base', [box(4808, 4828, 110, 340, 28, 640), box(5432, 5452, 110, 340, 28, 640)], 'mill', AL
@@ -1215,6 +1216,14 @@ def floor(c):
     c.hold(t, p, 'two straps')
     v = c.buy('Air dryer and valves', 'base', box(5740, 5860, 450, 560, 60, 260), 'air dryer and valve set')
     c.hold(v, p, 'on a small stand')
+    b = c.buy(
+        'Air branch',
+        'base',
+        box(5862, 5890, 480, 530, 100, 150),
+        'air branch',
+        note='ball valve and hose to the mill cell',
+    )
+    c.hold(b, v, 'screwed into its last block')
     duct = c.add(
         'Riser',
         'base',

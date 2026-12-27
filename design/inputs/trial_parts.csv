@@ -16,4 +16,4 @@ T14,control,"2-channel pulse counter, RS485",1
 T18,central,Safety controller.*|Door switches.*|Emergency stop buttons.*,1
 T18,control,AF09-30-01-11|LC1D25BD,2
 T19,order,JKK.*,1
-T20,order,EG17-.*|EG23-.*|TG40-.*,2
+T20,order,EG17-.*|MGL17-.*|EG23-.*|TG40-.*,2

@@ -683,6 +683,33 @@ pub fn list() -> Vec<Fault> {
         "step_drive.faults",
     );
     plant(
+        "the loose gearbox on the print head",
+        "Parts/mechanics.csv",
+        first(|r| &r["axis"] == "H-Polymer/X1" && &r["role"] == "gearbox", set("part_number", "MGL17-G5")),
+        "gearboxes.play",
+    );
+    plant(
+        "gearboxes with four times the play",
+        "inputs/gearboxes.csv",
+        every(times("play_arcmin", 4.0)),
+        "gearboxes.play",
+    );
+    plant(
+        "a printer lift with three times the weight and force",
+        "data/axes.csv",
+        first(is("axis", "N16/Z6"), |r: &mut Row| {
+            times("moved_kg", 3.0)(r);
+            times("force_N", 3.0)(r);
+        }),
+        "gearboxes.load",
+    );
+    plant(
+        "a gearbox for a short shaft",
+        "inputs/gearboxes.csv",
+        first(is("name", "MGL17-G5"), set("shaft_to_mm", "10.5")),
+        "gearboxes.fit",
+    );
+    plant(
         "brakes that hold nearly nothing",
         "../physics/motors.csv",
         every(times("brake_Nm", 0.02)),
@@ -1125,6 +1152,9 @@ pub fn list() -> Vec<Fault> {
     plant("a stack that cools five times as fast", process, value("cool_W_m2K", 5.0), "motormaking.powder_heat");
     plant("a wheel that takes four times as much", process, value("grind_mm3_s", 4.0), "motormaking.grind_power");
     plant("a nozzle twice as wide", process, value("nozzle", 2.0), "motormaking.air");
+    plant("a mist nozzle of 1 mm in the mill cell", process, value("mist_mm", 2.5), "motormaking.air_low");
+    plant("a laser that takes 4 kW", process, value("laser_mains_W", 1.45), "motormaking.power");
+    plant("a laser with the beam of a thick fibre", process, value("laser_m2", 5.0), "motormaking.focus");
     plant("needles without a blade", "Motors/inputs/needles.csv", every(set("blade", "0")), "motormaking.needle_free");
     plant("an air gap of 0.03 mm", step, every(times("gap", 0.5)), "motormaking.rotor_free");
     plant("powder that cures for two hours", process, value("cure_s", 4.0), "motormaking.set_days");
@@ -1718,6 +1748,27 @@ fn gauge() -> Vec<Fault> {
     );
     plant("the bed of the gauge cell ends early", axes, first(is("axis", "X"), more("high", -60.0)), "gauging.reach");
     plant("a gauge cell half as heavy again", "Gauge/data/on_shelf.csv", every(times("kg", 1.5)), "gauging.shelf");
+    plant(
+        "a hook of the hatch bar that stands 20 mm beside its place",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Lock bar" && r.f("z1") == 1418.0 && r.f("x0") > 5400.0 && r.f("x0") < 5440.0 {
+                more("x0", 20.0)(r);
+                more("x1", 20.0)(r);
+            }
+        }),
+        "gauging.hooks",
+    );
+    plant(
+        "a hatch bar of half the thickness",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Lock bar" && &r["what"] == "add" {
+                more("y0", 3.0)(r);
+            }
+        }),
+        "gauging.pull",
+    );
     plant("pads with a film of oil", process, value("friction", 0.6), "gauging.hold");
     plant("a screw of the jaws that slides too well", process, value("screw_mu", 0.6), "gauging.lock");
     plant("a cone that runs 0.14 mm too far beside the edge", process, value("beside_mm", 1.05), "gauging.edge_low");
