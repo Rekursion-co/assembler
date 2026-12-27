@@ -4,11 +4,27 @@
 use std::collections::{BTreeMap, HashMap};
 use std::f64::consts::PI;
 
-use super::chatter::{Cutter, RESERVE, feed, mills, press};
+use super::chatter::{Cutter, RESERVE, feed, mills_of, press};
 use super::motorcell::{Cell, margins};
 use super::pallet::{loaded, size};
 use crate::judge::{Finding, Worst, least, most, none, round};
 use crate::table::{Design, Row, list, num, re};
+
+/// A mill whose work is judged: its folder, the start of the names of its checks, and the table that says what lies on it.
+#[derive(Clone, Copy)]
+pub struct Work {
+    pub folder: &'static str,
+    pub area: &'static str,
+    pub plan: &'static str,
+}
+
+const CELL: Work = Work { folder: "Mill", area: "milling", plan: "pallets" };
+
+impl Work {
+    fn rows(&self, d: &Design, name: &str) -> crate::table::Rows {
+        d.rows(&format!("{}/data/{name}.csv", self.folder))
+    }
+}
 
 pub fn process(d: &Design, name: &str) -> f64 {
     let rows = d.rows("Mill/inputs/process.csv");
@@ -26,13 +42,25 @@ pub fn tooth_force(t: &Cutter, m: &Row, r: &Row, wide: f64, deep: f64) -> (f64, 
     (f, f * m.f("radial"))
 }
 
-/// Forces of the cuts on spindle and clamps.
-fn forces(d: &Design) -> Vec<Finding> {
+/// Power of a cut at full feed in W. w: share of the diameter, deep in mm.
+fn watts(m: &Row, t: &Cutter, rpm: f64, w: f64, deep: f64) -> f64 {
+    let chip = 0.6 * feed(t, m, rpm) * 60.0 / rpm / t.flutes * t.lead.to_radians().sin();
+    press(m, chip) * 1e-6 * (w * t.dia * deep * feed(t, m, rpm)) / 1000.0
+}
+
+/// Depth in mm that the spindle can pull at full feed with the share of its torque and power that a program may use.
+pub fn pulls(d: &Design, m: &Row, t: &Cutter, rpm: f64, w: f64) -> f64 {
     let p = |n: &str| process(d, n);
-    let table = d.rows("Mill/data/depths.csv");
+    p("use") * p("spindle_W").min(p("spindle_Nm") * rpm * PI / 30.0) / watts(m, t, rpm, w, 1.0)
+}
+
+/// The hardest cut that the depths allow: torque over that of the spindle, watts, and push across in N.
+pub fn hardest(d: &Design, k: Work) -> (Worst, Worst, Worst) {
+    let p = |n: &str| process(d, n);
+    let table = k.rows(d, "depths");
     let metals = d.rows("Mill/inputs/metals.csv");
     let (mut torque, mut power, mut push) = (Worst::most(), Worst::most(), Worst::most());
-    for t in mills(d) {
+    for t in mills_of(d, k.folder) {
         for m in metals.iter() {
             let Some(r) = table.iter().find(|r| r["cutter"] == *t.id && r["metal"] == m["metal"]) else { continue };
             let rpm = r.f("rpm");
@@ -52,15 +80,19 @@ fn forces(d: &Design) -> Vec<Finding> {
                 let (f, _) = tooth_force(&t, m, r, w, deep);
                 // of three teeth no more than two cut at once
                 push.see(f * side * if w > 0.5 { 2.0 } else { 1.0 }, at(w));
-                let watt = press(m, 0.6 * feed(&t, m, rpm) * 60.0 / rpm / t.flutes * t.lead.to_radians().sin())
-                    * 1e-6
-                    * (w * t.dia * deep * feed(&t, m, rpm))
-                    / 1000.0;
+                let watt = watts(m, &t, rpm, w, deep);
                 power.see(watt, at(w));
                 torque.see(watt / (rpm * PI / 30.0) / p("spindle_Nm"), at(w));
             }
         }
     }
+    (torque, power, push)
+}
+
+/// Forces of the cuts on spindle and clamps.
+fn forces(d: &Design) -> Vec<Finding> {
+    let p = |n: &str| process(d, n);
+    let (torque, power, push) = hardest(d, CELL);
     // clamps: the motor turns a worm, the worm a shaft with cams, they press the pallet up against two lips
     let motor =
         d.rows("Motors/data/motors.csv").iter().find(|r| &r["motor"] == "M42").map_or(f64::NAN, |r| r.f("hold_Nm"))
@@ -88,7 +120,8 @@ fn drives(c: &Cell, d: &Design) -> Finding {
     let low = margins(c, d, &|a| match a.name.as_str() {
         "X" => (300.0, 0.0, None),
         "Y" => (300.0, pallet, None),
-        "Z" => (250.0, 0.0, None),
+        // an end mill pulls the spindle down, or a drill pushes it up against its own weight
+        "Z" => (f64::max(250.0, process(d, "drill_N") - 2.0 * 9.81 * c.load("Z")), 0.0, None),
         // a motor on each side: half of the pallets, less half of what the motor itself would count twice
         "Lift" => (0.0, (3.0 * pallet - c.load("Lift")) / 2.0, None),
         "Arm" => (pallet * 9.81 * 0.15 * 0.125, 0.0, Some(pallet * 0.125 * 0.125)),
@@ -97,7 +130,7 @@ fn drives(c: &Cell, d: &Design) -> Finding {
     });
     least("milling.axes", "Torque of an unlucky own motor over the hardest move of each axis", low.value(), "x", 1.3)
         .worst(low.at)
-        .basis("300 N of cutting force, pallets of 20 kg, curves of design/Motors/data/motors.csv")
+        .basis("300 N of cutting force, 550 N of a drill, pallets of 20 kg, curves of design/Motors/data/motors.csv")
 }
 
 /// Times of the played moves against those that the plan counts for a change of cutter and of pallet.
@@ -245,12 +278,12 @@ fn pallets(d: &Design) -> Vec<Finding> {
     ]
 }
 
-/// What the cell costs and what it saves.
-fn price(d: &Design) -> Vec<Finding> {
+/// Price of the mill cell in US$ with freight and reserve, and that of its parts and material alone.
+pub fn cost(d: &Design) -> (f64, f64) {
     let more = d.rows("Mill/inputs/more.csv");
     let kg = |n: &str| more.iter().find(|r| &r["item"] == n).unwrap_or_else(|| panic!("no price of {n}")).f("usd");
     let lines = d.rows("data/cost_lines.csv");
-    let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
+    let drive = lines.iter().find(|l| &l["name"] == "CL57E-4A").expect("price of a drive").f("each_USD");
     let (mut parts, mut steps) = (0.0, 0.0);
     for r in d.rows("Mill/data/parts.csv").iter() {
         parts += match &r["make"] {
@@ -264,9 +297,16 @@ fn price(d: &Design) -> Vec<Finding> {
     let set: f64 = d.rows("Mill/inputs/cutters.csv").iter().map(|r| r.f("usd")).sum();
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();
     let sets = more.iter().find(|r| &r["how"] == "cutters").map_or(1.0, |r| r.f("pieces"));
-    let drives = (steps / 4.0_f64).ceil() * listed("CL57E-4A").f("each_USD");
+    let drives = (steps / 4.0_f64).ceil() * drive;
     // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line
-    let cell = (parts + extra + set * sets + drives) * 1.2 * 1.127;
+    ((parts + extra + set * sets + drives) * 1.2 * 1.127, parts + drives)
+}
+
+/// What the cell costs and what it saves.
+fn price(d: &Design) -> Vec<Finding> {
+    let (cell, bare) = cost(d);
+    let lines = d.rows("data/cost_lines.csv");
+    let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
     let total =
         d.rows("data/cost_parts_only.csv").iter().find(|r| &r["what"] == "Total").map_or(f64::NAN, |r| r.f("mid_USD"));
     let cases = d.rows("Mill/data/saving.csv");
@@ -278,7 +318,7 @@ fn price(d: &Design) -> Vec<Finding> {
     let gain = before.f("pay_usd") - after.f("pay_usd") + third;
     vec![
         most("milling.price_line", "Price of the parts of one line with the mill cell", round(total + cell, 0), "USD", 162_075.0)
-            .worst(format!("the cell alone US${cell:.0}, of it US${:.0} for parts and material", parts + drives))
+            .worst(format!("the cell alone US${cell:.0}, of it US${bare:.0} for parts and material"))
             .basis("data/cost_parts_only.csv and data/parts.csv, with freight and 20 % reserve")
             .note("Over the limit of A$250,000. The limit counts parts and leaves out workshop and work, where the cell saves (finding F111)"),
         least("milling.saving", "Pay and used mill that the cell saves over its own price", round(gain / cell, 2), "x", 1.0)
@@ -295,13 +335,19 @@ fn price(d: &Design) -> Vec<Finding> {
 }
 
 /// Two circuits: one for the spindle, one for the rest.
-fn supply(d: &Design) -> Finding {
+pub fn supply(d: &Design, k: Work) -> Finding {
     let spindle = process(d, "use") * process(d, "spindle_W") / 0.85;
     let rest = 450.0 + 300.0 + 90.0 + 60.0 + 9.0 * 25.0; // suction, air, water cooler, control, motors
-    most("milling.power", "Power on the busier of the two circuits of the cell", spindle.max(rest), "W", 2944.0)
-        .worst(format!("spindle {spindle:.0} W, suction, air and motors {rest:.0} W"))
-        .basis("16 A at 230 V, used to 80 %")
-        .note("Heat of the cell is not in the model of the hall yet (finding F105)")
+    most(
+        &format!("{}.power", k.area),
+        "Power on the busier of the two circuits of the mill",
+        spindle.max(rest),
+        "W",
+        2944.0,
+    )
+    .worst(format!("spindle {spindle:.0} W, suction, air and motors {rest:.0} W"))
+    .basis("16 A at 230 V, used to 80 %")
+    .note("Its heat is not in the model of the hall yet (finding F105)")
 }
 
 // --- the programs themselves
@@ -314,6 +360,7 @@ pub struct Cutting {
     pub grid: f64,
     pub faults: Vec<String>,
     pub seconds: f64,
+    pub hops: f64, // mm of fast moves, counted in `seconds` with 200 mm/s
     pub loads: Vec<Load>,
 }
 
@@ -338,7 +385,7 @@ pub fn play(text: &str, grid: f64, depth: &dyn Fn(&str) -> Option<f64>, end: Opt
     let mut tools: HashMap<String, (f64, String)> = HashMap::new();
     let (mut radius, mut most_, mut name) = (0.0, None, String::new());
     let mut at = [-20.0, -20.0, 50.0];
-    let (mut fast, mut rate, mut seconds) = (true, 1.0, 0.0);
+    let (mut fast, mut rate, mut seconds, mut hops) = (true, 1.0, 0.0, 0.0);
     let mut faults: Vec<String> = vec![];
     let mut thick: BTreeMap<String, HashMap<(usize, usize), f64>> = BTreeMap::new(); // cells where a pass is too deep, for each cutter
     let mut loads: Vec<Load> = vec![];
@@ -381,6 +428,7 @@ pub fn play(text: &str, grid: f64, depth: &dyn Fn(&str) -> Option<f64>, end: Opt
         }
         let whole = (0..3).map(|i| (to[i] - at[i]).powi(2)).sum::<f64>().sqrt();
         seconds += if fast { whole / 200.0 } else { whole / rate * 60.0 };
+        hops += if fast { whole } else { 0.0 };
         // a long cut in pieces of one radius, or air at its ends would make it look narrow
         let pieces =
             if !fast && to[2] == at[2] && to[2] < 0.0 { (whole / radius).floor().max(1.0) as usize } else { 1 };
@@ -405,9 +453,19 @@ pub fn play(text: &str, grid: f64, depth: &dyn Fn(&str) -> Option<f64>, end: Opt
                 let hi = |i: usize, n: usize| (((at[i].max(to[i]) + see) / grid).ceil().max(0.0) as usize).min(n);
                 let (dx, dy) = (to[0] - at[0], to[1] - at[1]);
                 let q = dx * dx + dy * dy;
+                let (j0, j1) = (lo(1), hi(1, ny));
                 for i in lo(0)..hi(0, nx) {
-                    for j in lo(1)..hi(1, ny) {
-                        let (gx, gy) = ((i as f64 + 0.5) * grid - at[0], (j as f64 + 0.5) * grid - at[1]);
+                    let gx = (i as f64 + 0.5) * grid - at[0];
+                    // of a slanting way only the cells beside it
+                    let (j0, j1) = if dx.abs() > 1e-6 {
+                        let (mid, half) = (at[1] + gx * dy / dx, see * q.sqrt() / dx.abs() + grid);
+                        let j = |y: f64| (y / grid).clamp(0.0, ny as f64) as usize;
+                        (j0.max(j(mid - half)), j1.min(j(mid + half) + 1))
+                    } else {
+                        (j0, j1)
+                    };
+                    for j in j0..j1 {
+                        let gy = (j as f64 + 0.5) * grid - at[1];
                         let t = if q > 0.0 { ((gx * dx + gy * dy) / q).clamp(0.0, 1.0) } else { 0.0 };
                         let off = (gx - t * dx).powi(2) + (gy - t * dy).powi(2);
                         if off > radius * radius {
@@ -453,7 +511,7 @@ pub fn play(text: &str, grid: f64, depth: &dyn Fn(&str) -> Option<f64>, end: Opt
     }
     faults.sort();
     faults.dedup();
-    Cutting { block, deep, wide: ny, grid, faults, seconds, loads }
+    Cutting { block, deep, wide: ny, grid, faults, seconds, hops, loads }
 }
 
 /// Cells away from walls where two programs differ by more than 0.1 mm: too deep, and metal that stays, in mm3.
@@ -482,23 +540,37 @@ pub fn differ(old: &Cutting, new: &Cutting) -> (f64, f64) {
     (over, left)
 }
 
-/// Plays the converted programs of Mill/proof beside the programs that they come from, and saves what it saw.
+/// Plays the converted programs of a mill, in `proof`, beside the programs that they come from, and saves what it saw.
 /// The programs themselves are not in the repository (finding F04). The numbers here cannot be run on a machine.
-pub fn prove(d: &Design) {
-    let (table, work) = (d.rows("Mill/data/depths.csv"), d.rows("Mill/data/work.csv"));
-    let names: Vec<String> = list(&d.path("Mill/proof")).into_iter().filter(|n| n.ends_with(".nc")).collect();
-    assert!(!names.is_empty(), "no programs: python design/Mill/src/work.py");
+pub fn prove(d: &Design, folder: &str) {
+    let file = |name: &str| format!("{folder}/{name}");
+    let (table, work) = (d.rows(&file("data/depths.csv")), d.rows(&file("data/work.csv")));
+    let fast = d.rows(&file("inputs/process.csv")).iter().find(|r| &r["name"] == "fast").expect("fast").f("value");
+    let mut names: Vec<String> = list(&d.path(&file("proof"))).into_iter().filter(|n| n.ends_with(".nc")).collect();
+    names.sort(); // the table keeps this order
+    assert!(!names.is_empty(), "no programs: python design/{folder}/src/work.py");
     type Loads = BTreeMap<(String, String, u32, u32, bool), f64>;
     let next = std::sync::atomic::AtomicUsize::new(0);
+    // the longest first, so that nobody waits for them at the end
+    let mut order: Vec<usize> = (0..names.len()).collect();
+    let size = |n: &str| std::fs::metadata(d.path(&file("proof")).join(n)).map_or(0, |m| m.len());
+    order.sort_by_cached_key(|i| std::cmp::Reverse(size(&names[*i])));
     let one = |n: &String| -> (String, Loads) {
         let row = work.iter().find(|r| r["program"].ends_with(&format!("/{n}"))).expect("a row of work.csv");
         let deepest = |t: &str| {
             let r = table.iter().find(|r| &r["cutter"] == t && r["metal"] == row["metal"])?;
             Some(RESERVE * r.f("d3")) // the thinnest cut may be the deepest
         };
-        let grid = if row.f("x").max(row.f("y")) > 200.0 { 0.25 } else { 0.15 };
+        let long = row.f("x").max(row.f("y"));
+        let grid = if long > 800.0 {
+            0.4
+        } else if long > 200.0 {
+            0.25
+        } else {
+            0.15
+        };
         let old = play(&d.text(&format!("Outlines/{n}")), grid, &|_| None, None, false);
-        let text = d.text(&format!("Mill/proof/{n}"));
+        let text = d.text(&file(&format!("proof/{n}")));
         let new = play(&text, grid, &deepest, None, false);
         let mut new = play(&text, grid, &deepest, Some(&new), false);
         if !new.faults.is_empty() {
@@ -511,7 +583,7 @@ pub fn prove(d: &Design) {
             &row["program"],
             &row["metal"],
             cut,
-            new.seconds,
+            new.seconds + new.hops / fast - new.hops / 200.0,
             &row["seconds"],
             new.faults.join(" and ")
         );
@@ -529,14 +601,14 @@ pub fn prove(d: &Design) {
         (line, loads)
     };
     let mut got: Vec<(usize, (String, Loads))> = std::thread::scope(|s| {
-        let run: Vec<_> = (0..12)
+        let run: Vec<_> = (0..14)
             .map(|_| {
                 s.spawn(|| {
                     let mut mine = vec![];
                     loop {
                         let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-                        let Some(n) = names.get(i) else { return mine };
-                        mine.push((i, one(n)));
+                        let Some(&i) = order.get(i) else { return mine };
+                        mine.push((i, one(&names[i])));
                     }
                 })
             })
@@ -550,7 +622,7 @@ pub fn prove(d: &Design) {
         lines += &line;
         loads.into_iter().for_each(|(k, way)| *all.entry(k).or_default() += way);
     }
-    std::fs::write(d.path("Mill/data/proof.csv"), lines).expect("proof.csv");
+    std::fs::write(d.path(&file("data/proof.csv")), lines).expect("proof.csv");
     let mut text = String::from("cutter,metal,wide,deep,wall,way_mm\n");
     for ((cutter, metal, wide, deep, wall), way) in &all {
         text += &format!(
@@ -560,26 +632,27 @@ pub fn prove(d: &Design) {
             *wall as u8
         );
     }
-    std::fs::write(d.path("Mill/data/loads.csv"), text).expect("loads.csv");
+    std::fs::write(d.path(&file("data/loads.csv")), text).expect("loads.csv");
     println!("{} programs played, {} kinds of load", names.len(), all.len());
 }
 
 /// What `prove` saw: same shape, no pass too deep, no fast move into the metal, no cutter overloaded.
-fn programs(d: &Design) -> Vec<Finding> {
-    let table = d.rows("Mill/data/depths.csv");
-    let work = d.rows("Mill/data/work.csv");
+pub fn programs(d: &Design, k: Work) -> Vec<Finding> {
+    let id = |what: &str| format!("{}.{what}", k.area);
+    let table = k.rows(d, "depths");
+    let work = k.rows(d, "work");
     let metals = d.rows("Mill/inputs/metals.csv");
-    let cutters = mills(d);
+    let cutters = mills_of(d, k.folder);
     let (off_mm, most_mpa) = (process(d, "off_mm"), process(d, "cutter_MPa"));
     let mut bad = vec![];
     let (mut over, mut left, mut time) = (Worst::most(), Worst::most(), Worst::most());
-    let proof = d.rows("Mill/data/proof.csv");
+    let proof = k.rows(d, "proof");
     // every program that the plan puts on a pallet and that mills an outline
     let kinds: HashMap<&str, &str> = work.iter().map(|r| (&r["program"], &r["kind"])).collect();
-    let pallets = d.rows("Mill/data/pallets.csv");
+    let pallets = k.rows(d, k.plan);
     let used: std::collections::BTreeSet<&str> = pallets
         .iter()
-        .flat_map(|r| r["programs"].split('|').map(|q| q.split('@').next().unwrap()))
+        .flat_map(|r| r["programs"].split(['|', '+']).map(|q| q.split('@').next().unwrap()))
         .filter(|n| kinds.get(n) == Some(&"outline"))
         .collect();
     let played: HashMap<&str, &Row> = proof.iter().map(|r| (&r["program"], r)).collect();
@@ -602,7 +675,7 @@ fn programs(d: &Design) -> Vec<Finding> {
         time.see(r.f("played_s") / now, *n);
     }
     // loads of each cutter in each metal
-    let loads = d.rows("Mill/data/loads.csv");
+    let loads = k.rows(d, "loads");
     let (mut calm, mut aside, mut bend) = (Worst::most(), Worst::most(), Worst::most());
     for t in &cutters {
         for m in metals.iter() {
@@ -650,31 +723,98 @@ fn programs(d: &Design) -> Vec<Finding> {
     let wrong = work.iter().filter(|r| r.f("over_mm3") > 5.0).map(|r| r["program"].to_string()).collect::<Vec<_>>();
     let many = used.len();
     vec![
-        none("milling.programs", "Faults in converted programs", "faults", &bad, 4)
-            .basis(format!("all {many} outline programs on the pallets, cut by a reader of its own on a grid of 0.15 or 0.25 mm, places in doubt on 0.05 or 0.1 mm: fast moves into metal, passes deeper than the limit. Foils thinner than that do not count"))
+        none(&id("programs"), "Faults in converted programs", "faults", &bad, 4)
+            .basis(format!("all {many} outline programs of the plan, cut by a reader of its own on a grid of 0.15 or 0.25 mm, places in doubt on 0.05 or 0.1 mm: fast moves into metal, passes deeper than the limit. Foils thinner than that do not count"))
             .note("The programs are held back (finding F04), data/proof.csv keeps the result. To play them again: verify mill proof"),
-        most("milling.same_shape", "Metal that a converted program takes too much", over.value(), "mm³", 5.0)
+        most(&id("same_shape"), "Metal that a converted program takes too much", over.value(), "mm³", 5.0)
             .worst(over.at)
             .basis("old and new program cut on the same grid, cells beside a wall left out"),
-        most("milling.left", "Metal that a converted program leaves, share of what it should cut", left.value(), "x", 0.05)
+        most(&id("left"), "Metal that a converted program leaves, share of what it should cut", left.value(), "x", 0.05)
             .worst(left.at)
             .basis("the same. Less than 20 mm³ does not count. The planner gives a part to the cell below 0.03"),
-        most("milling.time", "Way over feed of a converted program over its time in the plan", time.value(), "x", 1.0)
+        most(&id("time"), "Way over feed of a converted program over its time in the plan", time.value(), "x", 1.0)
             .worst(time.at)
             .basis("the plan also counts starts, stops and corners, so it must be the longer one"),
-        most("milling.calm", "Depth of a pass over the depth at which chatter begins, as wide as it really is", calm.value(), "x", 1.0)
+        most(&id("calm"), "Depth of a pass over the depth at which chatter begins, as wide as it really is", calm.value(), "x", 1.0)
             .worst(calm.at)
             .basis("data/loads.csv, limits of data/depths.csv. 2 % of the way of each cutter, the hardest corners, left out")
             .note("The planner aims at 0.7 and looks at a whole lap. In corners the cut is wider for a moment"),
-        most("milling.aside", "How far the hardest tooth pushes the cutter aside over what is allowed", aside.value(), "x", 1.5)
+        most(&id("aside"), "How far the hardest tooth pushes the cutter aside over what is allowed", aside.value(), "x", 1.5)
             .worst(aside.at)
             .basis("the same. 0.05 mm along a wall that stays, 0.15 mm elsewhere. In corners half as much again"),
-        most("milling.bending", "Bending stress in a cutter", bend.value(), "N/mm²", most_mpa)
+        most(&id("bending"), "Bending stress in a cutter", bend.value(), "N/mm²", most_mpa)
             .worst(bend.at)
             .basis("the same. Solid carbide, core of 0.8 of the diameter, a quarter of its strength (assumption)"),
-        none("milling.too_much", "Programs that cut into the finished part, of all converted ones", "programs", &wrong, 3)
-            .basis("data/work.csv: both cut on a grid by design/Mill/src/work.py"),
+        none(&id("too_much"), "Programs that cut into the finished part, of all converted ones", "programs", &wrong, 3)
+            .basis(format!("data/work.csv: both cut on a grid by design/{}/src/work.py", k.folder)),
     ]
+}
+
+/// Do the clamps or the vice hold every blank on the bed, or does it tip or slide under the hardest cut?
+pub fn hold(d: &Design, k: Work) -> Finding {
+    let p = |n: &str| process(d, n);
+    let (table, metals, cutters) = (k.rows(d, "depths"), d.rows("Mill/inputs/metals.csv"), mills_of(d, k.folder));
+    let mut force: HashMap<(String, String), f64> = HashMap::new();
+    for t in &cutters {
+        for m in metals.iter() {
+            let Some(r) = table.iter().find(|r| r["cutter"] == *t.id && r["metal"] == m["metal"]) else { continue };
+            let side = (1.0 + (m.f("radial") * t.lead.to_radians().sin()).powi(2)).sqrt();
+            let mut most = 0.0f64;
+            for (w, name) in
+                [(1.0, "d100"), (0.8, "d80"), (0.6, "d60"), (0.35, "d35"), (0.2, "d20"), (0.1, "d10"), (0.03, "d3")]
+            {
+                let off = if t.feed || w > 0.1 { 3.0 * p("off_mm") } else { p("off_mm") };
+                let (f, _) = tooth_force(t, m, r, w, 1.0);
+                let deep = (RESERVE * r.f(name)).min(off * r.f("tip") * 1000.0 / (f * side)).min(10.0);
+                most = most.max(f * side * deep * if w > 0.5 { 2.0 } else { 1.0 });
+            }
+            force.insert((t.id.clone(), m["metal"].into()), most);
+        }
+    }
+    let work = k.rows(d, "work");
+    let by: HashMap<&str, &Row> = work.iter().map(|r| (&r["program"], r)).collect();
+    let own = d.rows(&format!("{}/inputs/process.csv", k.folder));
+    let mut low = Worst::least();
+    for r in k.rows(d, k.plan).iter() {
+        for q in r["programs"].split('|') {
+            let name = q.split('@').next().unwrap();
+            let Some(w) = by.get(name).filter(|w| &w["kind"] == "outline") else { continue };
+            let (a, b, z) = (w.f("x").max(w.f("y")), w.f("x").min(w.f("y")), w.f("z"));
+            // in a vice: one pair of jaws, and the blank stands on a step in them
+            let vice = w.get("held") == Some("vice");
+            let own = |n: &str| own.iter().find(|r| &r["name"] == n).expect("a value of clamps or vice").f("value");
+            let (press, high) = if vice {
+                (own("vice_N"), own("vice_mm"))
+            } else {
+                (own("clamp_N") * ((a + p("gap")) / own("clamp_each")).floor().max(1.0), own("clamp_mm"))
+            };
+            for c in w["cutters"].split_whitespace().filter_map(|c| c.split(':').next()) {
+                let Some(t) = cutters.iter().find(|t| t.id == c) else { continue };
+                // the longer cutters begin where the next shorter one ends
+                let above = cutters
+                    .iter()
+                    .filter(|o| o.dia == t.dia && o.reach < t.reach - 1.0)
+                    .map(|o| o.reach)
+                    .fold(0.0, f64::max);
+                let f = force[&(t.id.clone(), w["metal"].to_string())];
+                let lever = (z - above).max(4.0);
+                // friction on both sides, and the height of the clamp, hold the blank down
+                let tip = press * (p("clamp_mu") * b + high / 2.0) / (f * lever);
+                let slide = press * 2.0 * p("clamp_mu") / f;
+                low.see(tip.min(slide), format!("{name} with {c}, {b:.0} mm wide and {z:.0} mm high, {f:.0} N"));
+            }
+        }
+    }
+    least(
+        &format!("{}.hold", k.area),
+        "Hold of the clamps on a pallet over the hardest cut at the top of a blank",
+        low.value(),
+        "x",
+        1.99,
+    )
+    .worst(low.at)
+    .basis("wedge clamps of M4 at 4,000 N (makers name 6,600 N), one for each 40 mm of length, friction 0.2, 5 mm high")
+    .note("Calculated only. F04 says what happens if a blank comes loose. Trial P16 pulls on clamped blanks")
 }
 
 pub fn run(d: &Design) -> Vec<Finding> {
@@ -684,8 +824,8 @@ pub fn run(d: &Design) -> Vec<Finding> {
     out.push(handling(&c, d));
     out.push(accuracy(d));
     out.extend(pallets(d));
-    out.push(supply(d));
-    out.extend(programs(d));
+    out.push(supply(d, CELL));
+    out.extend(programs(d, CELL));
     out.extend(super::pallet::run(d));
     out.extend(price(d));
     out

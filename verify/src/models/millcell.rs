@@ -14,13 +14,13 @@ fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
 }
 
 /// Stiffness, vibrations and safe depths, for people who change the design.
-pub fn stiff(d: &Design) {
+pub fn stiff(d: &Design, k: &super::chatter::Machine) {
     use super::chatter::*;
     use std::f64::consts::TAU;
-    let c = Cell::of(d, "Mill");
+    let c = Cell::of(d, k.folder);
     for t in mills(d).iter().filter(|t| ["E10", "H10X"].contains(&t.id.as_str())) {
-        for s in stands(t) {
-            let f = frame(&c, s, t, &USUAL);
+        for s in (k.stands)(t) {
+            let f = (k.frame)(&c, s, t, &USUAL);
             let um = |v: [f64; 3]| v.map(|x| format!("{:.1}", 1e-6 / x)).join(" ");
             let mut w: Vec<[f64; 4]> = f.swings();
             println!(
@@ -62,7 +62,14 @@ pub fn stiff(d: &Design) {
         }
     }
     let mut text = String::from("cutter,metal,rpm,tip,d3,d10,d20,d35,d60,d80,d100\n");
-    for s in safe(&c, d) {
+    let (cutters, metals) = (mills_of(d, k.folder), d.rows("Mill/inputs/metals.csv"));
+    for mut s in safe(k, &c, d) {
+        // what the frame allows, but no more than the spindle can pull
+        let t = cutters.iter().find(|t| t.id == s.cutter).expect("a cutter");
+        let m = metals.iter().find(|m| m["metal"] == s.metal).expect("a metal");
+        let rpm = s.rpm.round();
+        s.limit = s.limit.min(super::milling::pulls(d, m, t, rpm, 1.0) / RESERVE);
+        s.narrow.iter_mut().for_each(|n| n.1 = n.1.min(super::milling::pulls(d, m, t, rpm, n.0) / RESERVE));
         let row: Vec<_> = s.narrow.iter().map(|n| format!("{:.3}", n.1)).collect();
         text += &format!("{},{},{:.0},{:.3},{},{:.3}\n", s.cutter, s.metal, s.rpm, s.tip, row.join(","), s.limit);
         let narrow = s.narrow.iter().map(|n| format!("{:.0}%: {:.2}", n.0 * 100.0, n.1)).collect::<Vec<_>>().join("  ");
@@ -75,7 +82,7 @@ pub fn stiff(d: &Design) {
             s.limit
         );
     }
-    std::fs::write(d.path("Mill/data/depths.csv"), text).expect("depths.csv");
+    std::fs::write(d.path(&format!("{}/data/depths.csv", k.folder)), text).expect("depths.csv");
 }
 
 /// Every fault on a line of its own.

@@ -1,0 +1,431 @@
+size,long,x,y,z,way,sink,parts
+M5,25,-464.0,1767.0,753.0,0 0 -1,6,Foot left + Y block
+M5,25,-464.0,1803.0,753.0,0 0 -1,6,Foot left + Y block
+M5,25,-432.0,1767.0,753.0,0 0 -1,6,Foot left + Y block
+M5,25,-432.0,1803.0,753.0,0 0 -1,6,Foot left + Y block
+M5,25,-464.0,2026.0,753.0,0 0 -1,6,Foot left + Y block 2
+M5,25,-464.0,2062.0,753.0,0 0 -1,6,Foot left + Y block 2
+M5,25,-432.0,2026.0,753.0,0 0 -1,6,Foot left + Y block 2
+M5,25,-432.0,2062.0,753.0,0 0 -1,6,Foot left + Y block 2
+M6,45,-553.0,1892.0,753.0,0 0 -1,6,Foot left + Y nut housing left
+M6,45,-553.0,1928.0,753.0,0 0 -1,6,Foot left + Y nut housing left
+M6,45,-513.0,1892.0,753.0,0 0 -1,6,Foot left + Y nut housing left
+M6,45,-513.0,1928.0,753.0,0 0 -1,6,Foot left + Y nut housing left
+M6,25,-551.0,1952.0,632.0,0 -1 0,0,Y nut left + Y nut housing left
+M6,25,-551.0,1952.0,668.0,0 -1 0,0,Y nut left + Y nut housing left
+M6,25,-515.0,1952.0,632.0,0 -1 0,0,Y nut left + Y nut housing left
+M6,25,-515.0,1952.0,668.0,0 -1 0,0,Y nut left + Y nut housing left
+M5,25,394.0,1767.0,753.0,0 0 -1,6,Foot right + Y block 3
+M5,25,394.0,1803.0,753.0,0 0 -1,6,Foot right + Y block 3
+M5,25,426.0,1767.0,753.0,0 0 -1,6,Foot right + Y block 3
+M5,25,426.0,1803.0,753.0,0 0 -1,6,Foot right + Y block 3
+M5,25,394.0,2026.0,753.0,0 0 -1,6,Foot right + Y block 4
+M5,25,394.0,2062.0,753.0,0 0 -1,6,Foot right + Y block 4
+M5,25,426.0,2026.0,753.0,0 0 -1,6,Foot right + Y block 4
+M5,25,426.0,2062.0,753.0,0 0 -1,6,Foot right + Y block 4
+M6,45,475.0,1892.0,753.0,0 0 -1,6,Foot right + Y nut housing right
+M6,45,475.0,1928.0,753.0,0 0 -1,6,Foot right + Y nut housing right
+M6,45,515.0,1892.0,753.0,0 0 -1,6,Foot right + Y nut housing right
+M6,45,515.0,1928.0,753.0,0 0 -1,6,Foot right + Y nut housing right
+M6,25,477.0,1952.0,632.0,0 -1 0,0,Y nut right + Y nut housing right
+M6,25,477.0,1952.0,668.0,0 -1 0,0,Y nut right + Y nut housing right
+M6,25,513.0,1952.0,632.0,0 -1 0,0,Y nut right + Y nut housing right
+M6,25,513.0,1952.0,668.0,0 -1 0,0,Y nut right + Y nut housing right
+M5,16,-450.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-390.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-330.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-270.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-210.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-150.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-90.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-30.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,30.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,90.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,150.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,210.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,270.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,330.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,390.0,1847.5,932.0,0 1 0,9,X rail + Beam
+M5,16,-450.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,-390.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,-330.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,-270.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,-210.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,-150.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,-90.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,-30.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,30.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,90.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,150.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,210.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,270.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,330.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,16,390.0,1847.5,1138.0,0 1 0,9,X rail 2 + Beam
+M5,20,-560.0,1970.0,761.0,0 0 -1,0,Chain arm + Foot left
+M5,20,-550.0,2010.0,761.0,0 0 -1,0,Chain arm + Foot left
+M5,25,-518.0,1888.0,1015.0,1 0 0,0,X drive block + Beam
+M5,25,-518.0,1888.0,1055.0,1 0 0,0,X drive block + Beam
+M5,25,-518.0,1908.0,1015.0,1 0 0,0,X drive block + Beam
+M5,25,-518.0,1908.0,1055.0,1 0 0,0,X drive block + Beam
+M5,16,-530.0,1820.43,1011.43,-1 0 0,0.0,X drive block + X motor
+M5,16,-530.0,1820.43,1058.57,-1 0 0,0.0,X drive block + X motor
+M5,16,-530.0,1867.57,1011.43,-1 0 0,0.0,X drive block + X motor
+M5,16,-530.0,1867.57,1058.57,-1 0 0,0.0,X drive block + X motor
+M5,16,429.0,1856.0,993.0,0 1 0,0.0,X end block + Beam
+M5,16,429.0,1856.0,1077.0,0 1 0,0.0,X end block + Beam
+M5,25,-73.0,1810.0,916.0,0 1 0,6,X carriage + X block
+M5,25,-73.0,1810.0,948.0,0 1 0,6,X carriage + X block
+M5,25,-37.0,1810.0,916.0,0 1 0,6,X carriage + X block
+M5,25,-37.0,1810.0,948.0,0 1 0,6,X carriage + X block
+M5,25,37.0,1810.0,916.0,0 1 0,6,X carriage + X block 2
+M5,25,37.0,1810.0,948.0,0 1 0,6,X carriage + X block 2
+M5,25,73.0,1810.0,916.0,0 1 0,6,X carriage + X block 2
+M5,25,73.0,1810.0,948.0,0 1 0,6,X carriage + X block 2
+M5,25,-73.0,1810.0,1122.0,0 1 0,6,X carriage + X block 3
+M5,25,-73.0,1810.0,1154.0,0 1 0,6,X carriage + X block 3
+M5,25,-37.0,1810.0,1122.0,0 1 0,6,X carriage + X block 3
+M5,25,-37.0,1810.0,1154.0,0 1 0,6,X carriage + X block 3
+M5,25,37.0,1810.0,1122.0,0 1 0,6,X carriage + X block 4
+M5,25,37.0,1810.0,1154.0,0 1 0,6,X carriage + X block 4
+M5,25,73.0,1810.0,1122.0,0 1 0,6,X carriage + X block 4
+M5,25,73.0,1810.0,1154.0,0 1 0,6,X carriage + X block 4
+M5,50,-36.0,1810.0,1257.5,0 1 0,5,X carriage + X carriage top
+M5,50,36.0,1810.0,1257.5,0 1 0,5,X carriage + X carriage top
+M5,40,-66.0,1810.0,1242.0,0 1 0,5,X carriage + X gusset
+M5,40,66.0,1810.0,1242.0,0 1 0,5,X carriage + X gusset 2
+M5,25,-17.0,1810.0,1012.0,0 1 0,6,X carriage + X nut housing
+M5,25,-17.0,1810.0,1058.0,0 1 0,6,X carriage + X nut housing
+M5,25,-3.0,1810.0,1012.0,0 1 0,6,X carriage + X nut housing
+M5,25,-3.0,1810.0,1058.0,0 1 0,6,X carriage + X nut housing
+M5,25,34.0,1844.0,1016.0,-1 0 0,5,X nut + X nut housing
+M5,25,34.0,1844.0,1054.0,-1 0 0,5,X nut + X nut housing
+M4,16,-34.0,1795.0,932.0,0 1 0,7,Z rail + X carriage
+M4,16,-34.0,1795.0,992.0,0 1 0,7,Z rail + X carriage
+M4,16,-34.0,1795.0,1052.0,0 1 0,7,Z rail + X carriage
+M4,16,-34.0,1795.0,1112.0,0 1 0,7,Z rail + X carriage
+M4,16,-34.0,1795.0,1172.0,0 1 0,7,Z rail + X carriage
+M4,16,-34.0,1795.0,1232.0,0 1 0,7,Z rail + X carriage
+M4,20,-47.0,1762.0,1009.0,0 1 0,4.5,Z slide + Z block
+M4,20,-47.0,1762.0,1035.0,0 1 0,4.5,Z slide + Z block
+M4,20,-21.0,1762.0,1009.0,0 1 0,4.5,Z slide + Z block
+M4,20,-21.0,1762.0,1035.0,0 1 0,4.5,Z slide + Z block
+M4,20,-47.0,1762.0,1152.0,0 1 0,4.5,Z slide + Z block 2
+M4,20,-47.0,1762.0,1178.0,0 1 0,4.5,Z slide + Z block 2
+M4,20,-21.0,1762.0,1152.0,0 1 0,4.5,Z slide + Z block 2
+M4,20,-21.0,1762.0,1178.0,0 1 0,4.5,Z slide + Z block 2
+M4,16,34.0,1795.0,932.0,0 1 0,7,Z rail 2 + X carriage
+M4,16,34.0,1795.0,992.0,0 1 0,7,Z rail 2 + X carriage
+M4,16,34.0,1795.0,1052.0,0 1 0,7,Z rail 2 + X carriage
+M4,16,34.0,1795.0,1112.0,0 1 0,7,Z rail 2 + X carriage
+M4,16,34.0,1795.0,1172.0,0 1 0,7,Z rail 2 + X carriage
+M4,16,34.0,1795.0,1232.0,0 1 0,7,Z rail 2 + X carriage
+M4,20,21.0,1762.0,1009.0,0 1 0,4.5,Z slide + Z block 3
+M4,20,21.0,1762.0,1035.0,0 1 0,4.5,Z slide + Z block 3
+M4,20,47.0,1762.0,1009.0,0 1 0,4.5,Z slide + Z block 3
+M4,20,47.0,1762.0,1035.0,0 1 0,4.5,Z slide + Z block 3
+M4,20,21.0,1762.0,1152.0,0 1 0,4.5,Z slide + Z block 4
+M4,20,21.0,1762.0,1178.0,0 1 0,4.5,Z slide + Z block 4
+M4,20,47.0,1762.0,1152.0,0 1 0,4.5,Z slide + Z block 4
+M4,20,47.0,1762.0,1178.0,0 1 0,4.5,Z slide + Z block 4
+M5,40,-11.5,1835.0,1277.0,0 -1 0,5,X carriage + Z bearing housing
+M5,40,11.5,1835.0,1277.0,0 -1 0,5,X carriage + Z bearing housing
+M5,30,-14.0,1762.0,1100.0,0 1 0,5,Z slide + Z nut bracket
+M5,30,14.0,1762.0,1100.0,0 1 0,5,Z slide + Z nut bracket
+M4,16,-16.0,1796.0,1123.0,0 0 -1,0,Z nut + Z nut bracket
+M4,16,16.0,1796.0,1123.0,0 0 -1,0,Z nut + Z nut bracket
+M3,20,-15.5,1854.5,1250.0,0 0 1,0,X carriage top + Z motor
+M3,20,-15.5,1885.5,1250.0,0 0 1,0,X carriage top + Z motor
+M3,20,15.5,1854.5,1250.0,0 0 1,0,X carriage top + Z motor
+M3,20,15.5,1885.5,1250.0,0 0 1,0,X carriage top + Z motor
+M6,80,-45.0,1692.0,997.5,0 1 0,0,Spindle clamp + Z slide
+M6,80,45.0,1692.0,997.5,0 1 0,0,Spindle clamp + Z slide
+M6,80,-45.0,1692.0,1169.5,0 1 0,0,Spindle clamp 2 + Z slide
+M6,80,45.0,1692.0,1169.5,0 1 0,0,Spindle clamp 2 + Z slide
+M5,20,-512.0,1940.0,996.0,1 0 0,0,Disc arm + Beam
+M5,20,-512.0,1940.0,1060.0,1 0 0,0,Disc arm + Beam
+M5,20,-512.0,1992.0,996.0,1 0 0,0,Disc arm + Beam
+M5,20,-512.0,1992.0,1060.0,1 0 0,0,Disc arm + Beam
+M4,20,-518.345,1626.655,1080.0,0 0 1,0,Disc arm + Disc gearbox
+M4,20,-518.345,1657.345,1080.0,0 0 1,0,Disc arm + Disc gearbox
+M4,20,-487.655,1626.655,1080.0,0 0 1,0,Disc arm + Disc gearbox
+M4,20,-487.655,1657.345,1080.0,0 0 1,0,Disc arm + Disc gearbox
+M5,25,-514.0,1642.0,954.0,0 0 1,3,Tool disc + Disc hub
+M5,25,-492.0,1642.0,954.0,0 0 1,3,Tool disc + Disc hub
+M5,32,39.0,1753.5,960.0,0 0 1,0,Head stop + Spindle clamp
+M5,30,-448.0,336.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,396.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,456.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,516.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,576.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,636.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,696.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,756.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,816.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,876.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,936.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,996.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1056.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1116.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1176.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1236.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1296.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1356.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1416.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1476.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1536.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1596.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1656.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1716.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1776.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1836.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1896.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,1956.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2016.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2076.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2136.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2196.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2256.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2316.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2376.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2436.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2496.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2556.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2616.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2676.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2736.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2796.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2856.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2916.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,2976.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,3036.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,3096.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,3156.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,3216.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,3276.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M5,30,-448.0,3336.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
+M6,45,-570.0,304.0,616.0,1 0 0,36,Y drive block left + Side beam left
+M6,45,-570.0,304.0,684.0,1 0 0,36,Y drive block left + Side beam left
+M6,45,-570.0,374.0,616.0,1 0 0,36,Y drive block left + Side beam left
+M6,45,-570.0,374.0,684.0,1 0 0,36,Y drive block left + Side beam left
+M5,16,-556.57,308.0,626.43,0 -1 0,0.0,Y drive block left + Y motor left
+M5,16,-556.57,308.0,673.57,0 -1 0,0.0,Y drive block left + Y motor left
+M5,16,-509.43,308.0,626.43,0 -1 0,0.0,Y drive block left + Y motor left
+M5,16,-509.43,308.0,673.57,0 -1 0,0.0,Y drive block left + Y motor left
+M6,45,-564.0,3292.0,630.5,1 0 0,30,Y end block left + Side beam left
+M6,45,-564.0,3292.0,669.5,1 0 0,30,Y end block left + Side beam left
+M5,30,410.0,336.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,396.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,456.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,516.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,576.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,636.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,696.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,756.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,816.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,876.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,936.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,996.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1056.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1116.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1176.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1236.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1296.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1356.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1416.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1476.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1536.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1596.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1656.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1716.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1776.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1836.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1896.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,1956.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2016.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2076.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2136.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2196.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2256.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2316.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2376.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2436.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2496.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2556.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2616.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2676.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2736.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2796.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2856.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2916.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,2976.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,3036.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,3096.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,3156.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,3216.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,3276.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M5,30,410.0,3336.0,715.5,0 0 -1,9,Y rail right + Y rail seat right + Side beam right
+M6,45,532.0,304.0,616.0,-1 0 0,36,Y drive block right + Side beam right
+M6,45,532.0,304.0,684.0,-1 0 0,36,Y drive block right + Side beam right
+M6,45,532.0,374.0,616.0,-1 0 0,36,Y drive block right + Side beam right
+M6,45,532.0,374.0,684.0,-1 0 0,36,Y drive block right + Side beam right
+M5,16,471.43,308.0,626.43,0 -1 0,0.0,Y drive block right + Y motor right
+M5,16,471.43,308.0,673.57,0 -1 0,0.0,Y drive block right + Y motor right
+M5,16,518.57,308.0,626.43,0 -1 0,0.0,Y drive block right + Y motor right
+M5,16,518.57,308.0,673.57,0 -1 0,0.0,Y drive block right + Y motor right
+M6,45,526.0,3292.0,630.5,-1 0 0,30,Y end block right + Side beam right
+M6,45,526.0,3292.0,669.5,-1 0 0,30,Y end block right + Side beam right
+M6,20,-388.0,301.0,650.0,-1 0 0,0,Tube end + Side beam left
+M6,20,-388.0,301.0,674.0,-1 0 0,0,Tube end + Side beam left
+M6,20,-388.0,411.0,650.0,-1 0 0,0,Tube end + Side beam left
+M6,20,-388.0,411.0,674.0,-1 0 0,0,Tube end + Side beam left
+M6,20,350.0,301.0,650.0,1 0 0,0,Tube end 2 + Side beam right
+M6,20,350.0,301.0,674.0,1 0 0,0,Tube end 2 + Side beam right
+M6,20,350.0,411.0,650.0,1 0 0,0,Tube end 2 + Side beam right
+M6,20,350.0,411.0,674.0,1 0 0,0,Tube end 2 + Side beam right
+M6,20,-388.0,497.0,650.0,-1 0 0,0,Tube end 3 + Side beam left
+M6,20,-388.0,497.0,674.0,-1 0 0,0,Tube end 3 + Side beam left
+M6,20,-388.0,607.0,650.0,-1 0 0,0,Tube end 3 + Side beam left
+M6,20,-388.0,607.0,674.0,-1 0 0,0,Tube end 3 + Side beam left
+M6,20,350.0,497.0,650.0,1 0 0,0,Tube end 4 + Side beam right
+M6,20,350.0,497.0,674.0,1 0 0,0,Tube end 4 + Side beam right
+M6,20,350.0,607.0,650.0,1 0 0,0,Tube end 4 + Side beam right
+M6,20,350.0,607.0,674.0,1 0 0,0,Tube end 4 + Side beam right
+M6,20,-388.0,732.0,650.0,-1 0 0,0,Tube end 5 + Side beam left
+M6,20,-388.0,732.0,674.0,-1 0 0,0,Tube end 5 + Side beam left
+M6,20,-388.0,842.0,650.0,-1 0 0,0,Tube end 5 + Side beam left
+M6,20,-388.0,842.0,674.0,-1 0 0,0,Tube end 5 + Side beam left
+M6,20,350.0,732.0,650.0,1 0 0,0,Tube end 6 + Side beam right
+M6,20,350.0,732.0,674.0,1 0 0,0,Tube end 6 + Side beam right
+M6,20,350.0,842.0,650.0,1 0 0,0,Tube end 6 + Side beam right
+M6,20,350.0,842.0,674.0,1 0 0,0,Tube end 6 + Side beam right
+M6,20,-388.0,967.0,650.0,-1 0 0,0,Tube end 7 + Side beam left
+M6,20,-388.0,967.0,674.0,-1 0 0,0,Tube end 7 + Side beam left
+M6,20,-388.0,1077.0,650.0,-1 0 0,0,Tube end 7 + Side beam left
+M6,20,-388.0,1077.0,674.0,-1 0 0,0,Tube end 7 + Side beam left
+M6,20,350.0,967.0,650.0,1 0 0,0,Tube end 8 + Side beam right
+M6,20,350.0,967.0,674.0,1 0 0,0,Tube end 8 + Side beam right
+M6,20,350.0,1077.0,650.0,1 0 0,0,Tube end 8 + Side beam right
+M6,20,350.0,1077.0,674.0,1 0 0,0,Tube end 8 + Side beam right
+M6,20,-388.0,1227.0,650.0,-1 0 0,0,Tube end 9 + Side beam left
+M6,20,-388.0,1227.0,674.0,-1 0 0,0,Tube end 9 + Side beam left
+M6,20,-388.0,1337.0,650.0,-1 0 0,0,Tube end 9 + Side beam left
+M6,20,-388.0,1337.0,674.0,-1 0 0,0,Tube end 9 + Side beam left
+M6,20,350.0,1227.0,650.0,1 0 0,0,Tube end 10 + Side beam right
+M6,20,350.0,1227.0,674.0,1 0 0,0,Tube end 10 + Side beam right
+M6,20,350.0,1337.0,650.0,1 0 0,0,Tube end 10 + Side beam right
+M6,20,350.0,1337.0,674.0,1 0 0,0,Tube end 10 + Side beam right
+M6,20,-388.0,1487.0,650.0,-1 0 0,0,Tube end 11 + Side beam left
+M6,20,-388.0,1487.0,674.0,-1 0 0,0,Tube end 11 + Side beam left
+M6,20,-388.0,1597.0,650.0,-1 0 0,0,Tube end 11 + Side beam left
+M6,20,-388.0,1597.0,674.0,-1 0 0,0,Tube end 11 + Side beam left
+M6,20,350.0,1487.0,650.0,1 0 0,0,Tube end 12 + Side beam right
+M6,20,350.0,1487.0,674.0,1 0 0,0,Tube end 12 + Side beam right
+M6,20,350.0,1597.0,650.0,1 0 0,0,Tube end 12 + Side beam right
+M6,20,350.0,1597.0,674.0,1 0 0,0,Tube end 12 + Side beam right
+M6,20,-388.0,1747.0,650.0,-1 0 0,0,Tube end 13 + Side beam left
+M6,20,-388.0,1747.0,674.0,-1 0 0,0,Tube end 13 + Side beam left
+M6,20,-388.0,1857.0,650.0,-1 0 0,0,Tube end 13 + Side beam left
+M6,20,-388.0,1857.0,674.0,-1 0 0,0,Tube end 13 + Side beam left
+M6,20,350.0,1747.0,650.0,1 0 0,0,Tube end 14 + Side beam right
+M6,20,350.0,1747.0,674.0,1 0 0,0,Tube end 14 + Side beam right
+M6,20,350.0,1857.0,650.0,1 0 0,0,Tube end 14 + Side beam right
+M6,20,350.0,1857.0,674.0,1 0 0,0,Tube end 14 + Side beam right
+M6,20,-388.0,1945.0,650.0,-1 0 0,0,Tube end 15 + Side beam left
+M6,20,-388.0,1945.0,674.0,-1 0 0,0,Tube end 15 + Side beam left
+M6,20,-388.0,2055.0,650.0,-1 0 0,0,Tube end 15 + Side beam left
+M6,20,-388.0,2055.0,674.0,-1 0 0,0,Tube end 15 + Side beam left
+M6,20,350.0,1945.0,650.0,1 0 0,0,Tube end 16 + Side beam right
+M6,20,350.0,1945.0,674.0,1 0 0,0,Tube end 16 + Side beam right
+M6,20,350.0,2055.0,650.0,1 0 0,0,Tube end 16 + Side beam right
+M6,20,350.0,2055.0,674.0,1 0 0,0,Tube end 16 + Side beam right
+M6,20,-388.0,2089.0,650.0,-1 0 0,0,Tube end 17 + Side beam left
+M6,20,-388.0,2089.0,674.0,-1 0 0,0,Tube end 17 + Side beam left
+M6,20,-388.0,2199.0,650.0,-1 0 0,0,Tube end 17 + Side beam left
+M6,20,-388.0,2199.0,674.0,-1 0 0,0,Tube end 17 + Side beam left
+M6,20,350.0,2089.0,650.0,1 0 0,0,Tube end 18 + Side beam right
+M6,20,350.0,2089.0,674.0,1 0 0,0,Tube end 18 + Side beam right
+M6,20,350.0,2199.0,650.0,1 0 0,0,Tube end 18 + Side beam right
+M6,20,350.0,2199.0,674.0,1 0 0,0,Tube end 18 + Side beam right
+M6,20,-388.0,2445.0,650.0,-1 0 0,0,Tube end 19 + Side beam left
+M6,20,-388.0,2445.0,674.0,-1 0 0,0,Tube end 19 + Side beam left
+M6,20,-388.0,2555.0,650.0,-1 0 0,0,Tube end 19 + Side beam left
+M6,20,-388.0,2555.0,674.0,-1 0 0,0,Tube end 19 + Side beam left
+M6,20,350.0,2445.0,650.0,1 0 0,0,Tube end 20 + Side beam right
+M6,20,350.0,2445.0,674.0,1 0 0,0,Tube end 20 + Side beam right
+M6,20,350.0,2555.0,650.0,1 0 0,0,Tube end 20 + Side beam right
+M6,20,350.0,2555.0,674.0,1 0 0,0,Tube end 20 + Side beam right
+M6,20,-388.0,2801.0,650.0,-1 0 0,0,Tube end 21 + Side beam left
+M6,20,-388.0,2801.0,674.0,-1 0 0,0,Tube end 21 + Side beam left
+M6,20,-388.0,2911.0,650.0,-1 0 0,0,Tube end 21 + Side beam left
+M6,20,-388.0,2911.0,674.0,-1 0 0,0,Tube end 21 + Side beam left
+M6,20,350.0,2801.0,650.0,1 0 0,0,Tube end 22 + Side beam right
+M6,20,350.0,2801.0,674.0,1 0 0,0,Tube end 22 + Side beam right
+M6,20,350.0,2911.0,650.0,1 0 0,0,Tube end 22 + Side beam right
+M6,20,350.0,2911.0,674.0,1 0 0,0,Tube end 22 + Side beam right
+M5,25,-280.0,552.0,743.0,0 0 -1,8,Table plate + Table tube
+M5,25,-95.0,552.0,743.0,0 0 -1,8,Table plate + Table tube
+M5,25,95.0,552.0,743.0,0 0 -1,8,Table plate + Table tube
+M5,25,280.0,552.0,743.0,0 0 -1,8,Table plate + Table tube
+M5,25,-280.0,787.0,743.0,0 0 -1,8,Table plate + Table tube 2
+M5,25,-95.0,787.0,743.0,0 0 -1,8,Table plate + Table tube 2
+M5,25,95.0,787.0,743.0,0 0 -1,8,Table plate + Table tube 2
+M5,25,280.0,787.0,743.0,0 0 -1,8,Table plate + Table tube 2
+M5,25,-280.0,1002.0,743.0,0 0 -1,8,Table plate + Table tube 3
+M5,25,-95.0,1002.0,743.0,0 0 -1,8,Table plate + Table tube 3
+M5,25,95.0,1002.0,743.0,0 0 -1,8,Table plate + Table tube 3
+M5,25,280.0,1002.0,743.0,0 0 -1,8,Table plate + Table tube 3
+M5,25,-280.0,1042.0,743.0,0 0 -1,8,Table plate 2 + Table tube 3
+M5,25,-95.0,1042.0,743.0,0 0 -1,8,Table plate 2 + Table tube 3
+M5,25,95.0,1042.0,743.0,0 0 -1,8,Table plate 2 + Table tube 3
+M5,25,280.0,1042.0,743.0,0 0 -1,8,Table plate 2 + Table tube 3
+M5,25,-280.0,1282.0,743.0,0 0 -1,8,Table plate 2 + Table tube 4
+M5,25,-95.0,1282.0,743.0,0 0 -1,8,Table plate 2 + Table tube 4
+M5,25,95.0,1282.0,743.0,0 0 -1,8,Table plate 2 + Table tube 4
+M5,25,280.0,1282.0,743.0,0 0 -1,8,Table plate 2 + Table tube 4
+M5,25,-280.0,1522.0,743.0,0 0 -1,8,Table plate 2 + Table tube 5
+M5,25,-95.0,1522.0,743.0,0 0 -1,8,Table plate 2 + Table tube 5
+M5,25,95.0,1522.0,743.0,0 0 -1,8,Table plate 2 + Table tube 5
+M5,25,280.0,1522.0,743.0,0 0 -1,8,Table plate 2 + Table tube 5
+M5,25,-280.0,1562.0,743.0,0 0 -1,8,Table plate 3 + Table tube 5
+M5,25,-95.0,1562.0,743.0,0 0 -1,8,Table plate 3 + Table tube 5
+M5,25,95.0,1562.0,743.0,0 0 -1,8,Table plate 3 + Table tube 5
+M5,25,280.0,1562.0,743.0,0 0 -1,8,Table plate 3 + Table tube 5
+M5,25,-280.0,1802.0,743.0,0 0 -1,8,Table plate 3 + Table tube 6
+M5,25,-95.0,1802.0,743.0,0 0 -1,8,Table plate 3 + Table tube 6
+M5,25,95.0,1802.0,743.0,0 0 -1,8,Table plate 3 + Table tube 6
+M5,25,280.0,1802.0,743.0,0 0 -1,8,Table plate 3 + Table tube 6
+M5,25,-280.0,2000.0,743.0,0 0 -1,8,Table plate 3 + Table tube 7
+M5,25,-95.0,2000.0,743.0,0 0 -1,8,Table plate 3 + Table tube 7
+M5,25,95.0,2000.0,743.0,0 0 -1,8,Table plate 3 + Table tube 7
+M5,25,280.0,2000.0,743.0,0 0 -1,8,Table plate 3 + Table tube 7
+M5,25,-280.0,2144.0,743.0,0 0 -1,8,Table plate 4 + Table tube 8
+M5,25,-95.0,2144.0,743.0,0 0 -1,8,Table plate 4 + Table tube 8
+M5,25,95.0,2144.0,743.0,0 0 -1,8,Table plate 4 + Table tube 8
+M5,25,280.0,2144.0,743.0,0 0 -1,8,Table plate 4 + Table tube 8
+M5,25,-280.0,2480.0,743.0,0 0 -1,8,Table plate 4 + Table tube 9
+M5,25,-95.0,2480.0,743.0,0 0 -1,8,Table plate 4 + Table tube 9
+M5,25,95.0,2480.0,743.0,0 0 -1,8,Table plate 4 + Table tube 9
+M5,25,280.0,2480.0,743.0,0 0 -1,8,Table plate 4 + Table tube 9
+M5,25,-280.0,2520.0,743.0,0 0 -1,8,Table plate 5 + Table tube 9
+M5,25,-95.0,2520.0,743.0,0 0 -1,8,Table plate 5 + Table tube 9
+M5,25,95.0,2520.0,743.0,0 0 -1,8,Table plate 5 + Table tube 9
+M5,25,280.0,2520.0,743.0,0 0 -1,8,Table plate 5 + Table tube 9
+M5,25,-280.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
+M5,25,-95.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
+M5,25,95.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
+M5,25,280.0,2856.0,743.0,0 0 -1,8,Table plate 5 + Table tube 10
+M5,25,-248.0,235.0,892.0,0 0 -1,0,Rack comb + Rack upright
+M5,25,-248.0,298.0,892.0,0 0 -1,0,Rack comb + Rack upright
+M5,18,-229.0,326.0,728.0,0 0 -1,0,Rack upright + Front tube
+M5,18,-229.0,372.0,728.0,0 0 -1,0,Rack upright + Front tube
+M5,25,338.0,235.0,892.0,0 0 -1,0,Rack comb + Rack upright 2
+M5,25,338.0,298.0,892.0,0 0 -1,0,Rack comb + Rack upright 2
+M5,18,319.0,326.0,728.0,0 0 -1,0,Rack upright 2 + Front tube
+M5,18,319.0,372.0,728.0,0 0 -1,0,Rack upright 2 + Front tube
+M5,18,-301.5,376.0,728.0,0 0 -1,0,Setter post + Front tube
+M3,20,-304.0,419.0,784.0,0 0 -1,2,Tool setter + Setter post
+M3,20,-304.0,431.0,784.0,0 0 -1,2,Tool setter + Setter post
+M4,14,-858.6,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,14,-858.6,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,14,-827.4,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,14,-827.4,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor

@@ -4,14 +4,14 @@ Can an Assembler build an Assembler? **Not today.** These are the numbers from `
 
 | Question | Today | Kind of number |
 |---|---|---|
-| Made parts that fit into one of its own machines | <!-- fit -->78 %<!-- /fit --> | Size only. An upper limit |
+| Made parts that fit into one of its own machines | <!-- fit -->96 %<!-- /fit --> | Size only. An upper limit |
 | Screws of a size that N11 can drive (up to M3) | <!-- screws -->10 %<!-- /screws --> | Size only. An upper limit |
 | Price of the parts that is raw material | <!-- raw -->22 %<!-- /raw --> | Estimate |
 | Parts of itself that it has really made | 0 | Nothing has been built |
 
 ## What stands in the way
 
-- **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. An outside mill makes them today.
+- **Its mill is not built.** H-Mill-drill travels 84 x 70 x 35 mm, too little for three of five made parts. The [mill cell](../design/Mill/README.md) takes most of the others, but it exists only as files and in the simulation. The same is true for the [long mill](../design/LongMill/README.md), which takes parts up to 2.4 m. Together they would make 98 % of the milled and drilled pieces. An outside mill makes them today.
 - **It cannot turn shafts.** H-Turning only parts short spacers. A [lathe cell](../design/Lathe/README.md) that turns and grinds exists as files and in the simulation.
 - **It cannot weld, lift or wire itself.** People do that.
 - **It buys its electronics.** Drives, input boxes and converters come from a few makers. The added module [N21](../design/Modules/N21/README.md) and two [boards of our own](../electronics/README.md) are drawn to change that.

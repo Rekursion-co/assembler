@@ -39,7 +39,7 @@ flowchart TD
 | Who breaks the edges and measures the parts? | People today. [`design/Gauge`](../design/Gauge/README.md) takes over the parts that fit: `cell.py` draws the cell, `program.py` plays the moves, `work.py` picks and times the work. In `design/src/schedule.py` a case with a place `GAUGE` uses it. The plan of the line does not |
 | Who puts the axes together? | People today. [`design/Axis`](../design/Axis/README.md) takes over the steps that a robot can do: `cell.py` draws the cell, `program.py` plays the moves, `work.py` counts the steps and times the work. In `design/src/schedule.py` a case with a place `AXES` uses it. The plan of the line does not |
 | How do trays get up to a cell high in the line? | [`design/Lift`](../design/Lift/README.md): `inputs/places.csv` says where a lift stands, `cell.py` draws it |
-| How does it mill its own parts? | [`design/Mill`](../design/Mill/README.md): `cell.py` draws the cell, `work.py` turns the milling programs into programs for it, `plan.py` fills the pallets |
+| How does it mill its own parts? | [`design/Mill`](../design/Mill/README.md): `cell.py` draws the cell, `work.py` turns the milling programs into programs for it, `plan.py` fills the pallets. [`design/LongMill`](../design/LongMill/README.md) does the same for parts up to 2.4 m |
 | Which bought part, and does it fit? | `fit.py` with `inputs/choice.txt` |
 | Where does each camera stand, and is its target in the picture? | `sight.py` with `inputs/sights.csv` |
 | Which signal shows that a part is held, that air flows, that the energy is off? | `watches.py` with `inputs/watches.csv` |

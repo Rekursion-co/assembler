@@ -96,6 +96,8 @@ control,mains cable 5 x 10 mm2,standard,any Australian cable shop,AS/NZS 5000.1 
 control,mains cable 3 x 1\.5 mm2,standard,any Australian cable shop,AS/NZS 3191 H05VV-F,"3 x 1.5 mm2, flexible, 300/500 V",,,page,,quantity in metres
 control,single wire 2\.5 mm2,standard,any Australian cable shop,AS/NZS 5000.1 V-90 single core,"2.5 mm2 stranded, 0.6/1 kV: brown, blue, red and black in equal lengths",,,page,,quantity in metres
 control,earth wire 6 mm2,standard,any Australian cable shop,AS/NZS 5000.1 V-90 single core,"6 mm2 stranded, green and yellow",,,page,,quantity in metres
+control,CS-10MB?,made here,made here,\0,"10 m of shielded motor cable with 4 wires for 2.5 A, 6 wires if the motor has a brake, about 7 mm round, and 10 m of shielded encoder cable with 4 pairs, about 6 mm round. The plugs of motor and drive are fitted here",,,page,,"the kind of cable is not chosen yet, see finding F166"
+control,drawing in README,made here,made here,vacuum tank,"square aluminium tube 60 x 60 x 3 mm, 110 mm long, two bonded caps, 0.3 L",,,page,,
 control,earth bar 25 screws,made here,made here,earth bar,"copper flat CW004A 25 x 5 x 420 mm, 25 holes tapped M6 in one row, pitch 16 mm, first hole 18 mm from the end, two holes 7 mm for the fixing 9 mm from each end",,,page,,
 control,ring lug M6 6 mm2,standard,any,DIN 46237 ring lug 6-6,"insulated ring lug, 4 to 6 mm2, hole for M6, with a toothed washer DIN 6797 A 6.4",,,page,,
 control,ferrule (\S+) mm2,standard,any,DIN 46228-4 ferrule,"insulated ferrule for \1 mm2, 8 mm long (12 mm from 4 mm2 up), by the bag",,,page,,

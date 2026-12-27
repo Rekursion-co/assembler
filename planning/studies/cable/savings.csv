@@ -1,0 +1,28 @@
+side,name,quantity,unit,each_USD,USD,basis
+bought today,CS-3M,10.0,,9.53,95.00,exact
+bought today,CS-3MB,4.0,,13.8087,55.00,similar
+bought today,CS-5M,50.0,,11.21,560.00,exact
+bought today,CS-5MB,55.0,,18.3404,1009.00,similar
+bought today,power cable 2 x 0.75 mm2,92.0,,1.4263,131.00,guess
+bought today,power cable 4 x 0.75 mm2,353.0,,1.4263,503.00,guess
+bought today,power cable 5 x 0.75 mm2,21.0,,2.2042,46.00,guess
+bought today,power cable 6 x 0.75 mm2,2.0,,2.2042,4.00,guess
+bought today,signal cable 2 x 0.25 mm2,27.0,,0.9076,25.00,guess
+bought today,signal cable 3 x 0.25 mm2,387.0,,0.5964,231.00,similar
+bought today,signal cable 4 x 0.25 mm2,14.0,,0.9076,13.00,guess
+bought today,signal cable 5 x 0.25 mm2,61.0,,0.9076,55.00,guess
+bought today,signal cable 6 x 0.25 mm2,5.0,,0.9076,5.00,guess
+bought today,signal cable 8 x 0.25 mm2,8.0,,1.9449,16.00,guess
+bought today,control cable 4 x 0.22 mm2,1300.0,,0.1977,218.45,exact
+made by the cable maker,copper strand,45.9,kg,16,734.08,guess
+made by the cable maker,soft PVC for cables,61.5,kg,3,184.62,guess
+made by the cable maker,contacts 43030-0001,7108,,0.0118,83.87,exact
+made by the cable maker,plug housing 4 pins,53,,0.0369,1.96,exact
+made by the cable maker,plug housing 6 pins,42,,0.0384,1.61,exact
+made by the cable maker,plug housing 8 pins,832,,0.0537,44.68,exact
+made by the cable maker,plug housing 10 pins,21,,0.0675,1.42,exact
+made by the cable maker,plug housing 12 pins,141,,0.0701,9.88,exact
+made by the cable maker,"socket for the leads of a motor, with contacts",400,,0.1,40.00,guess
+made by the cable maker,ferrules,566,,0.0259,14.66,guess
+saved,"for one line, before freight and reserve",,,,1849.67,
+for comparison,"cheap round cable by the roll and the same plugs, all ends made by hand",,,,1529.55,exact

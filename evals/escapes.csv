@@ -101,3 +101,4 @@ F136,calibrate,"The card and the sensors of its test were made up from their lis
 F137,modules,"It knew only boards with one chip. Nobody asked whether a good panel passes the limits of its own test plan","modules runs every test plan, finisher.panels reads the panels again"
 F140,step_drive.any_start,"It tried 12 places of the rotor. None of them was the one opposite to the first field. GitHub noticed it by chance, because its computer gave other numbers","step_drive.any_place, step_drive.start_drop"
 F143,loading,It looked only for parts that stand straight in the way and wrote down that the bar must be tilted. Nobody tried whether tilting it is enough,"loading, which now moves the bar along its slanting way (inputs/loading_ways.csv)"
+F152,milling.axes,"It loaded the up and down axis with 250 N, a guess for milling. Nobody had asked how hard a drill pushes","milling.axes and long_milling.axes, which now count with the most push of a drill that the plan allows"

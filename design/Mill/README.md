@@ -36,18 +36,18 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 
 | Question | Answer |
 |---|---|
-| How many parts can it make? | 1,888 of 2,711 milled or drilled pieces, 70 %. 614 are too big for it, 107 find no safe place for a clamp, 102 fail for another reason |
-| How long does it take for one line? | 12.6 days, day and night. 225 hours of that are cutting |
+| How many parts can it make? | 1,889 of 2,711 milled or drilled pieces, 70 %. 614 are too big for it, 106 find no safe place for a clamp, 102 fail for another reason |
+| How long does it take for one line? | 12.7 days, day and night. 226 hours of that are cutting |
 | Does anything collide? | No, in 2,648 moves with every cutter and the largest blanks |
-| Do its programs cut the right shape? | Yes, in all 987 outline programs of the plan, checked by a second reader. None cuts into the part. The drilling programs are only timed, not converted |
+| Do its programs cut the right shape? | Yes, in all 992 outline programs of the plan, checked by a second reader. None cuts into the part. The drilling programs are only timed, not converted |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
-| Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,683 clamps has its place |
+| Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,694 clamps has its place |
 | What does it cost? | About US$11,600 with freight and 20 % reserve |
-| What does it save? | About US$16,300 for the first line: one used mill (US$10,400) and pay (US$5,900) |
+| What does it save? | About US$16,500 for the first line: one used mill (US$10,400) and pay (US$6,200) |
 | Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.8 days at the latest, with three used mills after 28.3 |
 
-**It does not replace the people.** They still clamp and turn 4,212 blanks, 159 hours for one line. The two larger used mills stay too, for the parts that are too big.
+**It does not replace the people.** They still clamp and turn 4,224 blanks, 160 hours for one line. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
 **With motor cell and mill cell the line is about US$10,000 above its price limit.** The limit of US$162,075 counts parts and leaves out workshop and pay, and those are the two places where the cell saves. The owner has to decide ([F111](../../planning/findings.csv)).
 
@@ -68,8 +68,8 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 4,212 blanks on 285 pallets, with 1,019 rows. The old plan had 329 pallets and left no room for clamps between the rows |
-| What did not fit? | 107 pieces. Most are thin plates or have holes so close to two edges that a tool would touch a bar |
+| Does every blank find a place? | Yes, 4,224 blanks on 286 pallets, with 1,023 rows. The old plan had 329 pallets and left no room for clamps between the rows |
+| What did not fit? | 106 pieces. Most are thin plates or have holes so close to two edges that a tool would touch a bar |
 | Is it strong enough? | Each clamp pushes with 4,000 N. The weakest part is the side of a 2 mm thin blank, 1.27 times stronger than needed, then the grooves and the jaw, 1.3 times |
 | Can one full row tip its bar? | No. The screws hold 1.5 times more, also while the next row is empty |
 | What does a full pallet weigh? | 8 kg empty, 14 kg for half of them, 20 kg at most. The plan stops there |

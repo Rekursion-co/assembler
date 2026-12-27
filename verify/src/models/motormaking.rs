@@ -528,10 +528,15 @@ fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
             .worst(format!("US${material:.0} against US${bought:.0}, {steel:.0} kg of strip, {copper:.1} kg of wire"))
             .basis("inputs/material.csv and motor_parts.csv, mostly guesses. Bought: data/cost_lines.csv")
             .note("Work of the people is not counted"),
+        // price_line stands over its limit already, so this one has to notice a cell that gets dearer
+        most("motormaking.paid", "Lines until the motors that need not be bought have paid for the cell", cell / (bought - material), "lines", 1.5)
+            .worst(format!("cell US${cell:.0}, motors US${:.0} cheaper for each line", bought - material))
+            .basis("the same prices, before freight and reserve on both sides")
+            .note("Work of the people is not counted"),
         most("motormaking.price_line", "Price of the parts of one line with the motor cell and own motors", round(line, 0), "USD", 162_075.0)
             .worst(format!("cell US${cell:.0}, of it US${first:.0} for its first motors and US${drives:.0} for step drives"))
             .basis("data/cost_parts_only.csv, with freight and 20 % reserve on what is added and left out")
-            .note("Holds if the cell is built first and makes the motors of its own line. Laser and cutting head are guesses (finding F109)"),
+            .note("Over the limit since the 81 motor cables made here are counted (finding F111). Laser and cutting head are guesses (F109)"),
     ]
 }
 

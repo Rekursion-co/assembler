@@ -24,6 +24,11 @@ impl Row {
         self.at(name).is_some()
     }
 
+    /// The text in a column that not every table has.
+    pub fn get(&self, name: &str) -> Option<&str> {
+        self.at(name).map(|i| self.cells[i].as_str())
+    }
+
     /// The number in a column, 0 if there is none.
     pub fn f(&self, name: &str) -> f64 {
         num(&self[name])
