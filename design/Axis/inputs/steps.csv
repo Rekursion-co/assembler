@@ -1,0 +1,35 @@
+role,min_each,poor,expected,best,screws,pushes,clamps,cell,people
+rail,20,0.7,0.85,0.95,rail,0,0,"presses the rail against a ground edge beside each screw, turns every screw in with a set torque, measures the line",lay bar and rail in the nest
+carriage,5,0.4,0.6,0.8,0,1,0,pushes the block from its shipping rail onto the rail,"check the end seals, grease"
+rail bar,6,0,0,0,0,0,0,,screw the bar to the body of the machine from behind
+ball screw and nut,20,0.2,0.35,0.5,0,1,0,"holds the screw while the bearings go on, runs it in","screw the nut holder to the moving part, set both blocks in line"
+screw bearing,4,0.5,0.75,0.9,0,1,0,presses the pair into its block with a measured force,"grease it, lay it in the nest"
+free screw bearing,4,0,0,0.5,0,1,0,,"retaining ring, free block"
+bearing block,6,0,0.15,0.3,0,0,0,holds it while bearing and motor plate go on,screw it to the body of the machine
+coupling,6,0.3,0.5,0.8,0,1,2,turns both clamp screws to their torque,"glue the sleeve, set the gap"
+motor plate,8,0.5,0.7,0.9,0,1,0,pushes it against block and motor. Its screws are small parts,plug the motor in
+pulley,5,0.4,0.65,0.85,0,0.5,1,"pushes the pair with its belt on both shafts, turns the clamp screws",lay the belt round the pair in the nest
+belt,6,0.2,0.4,0.6,0,0,0,"pushes the motor back until the belt is tight, then turns the four screws",lay it round the pulleys
+belt cover,2,0.6,0.9,1,0,1,0,puts it on,
+pulley shaft,4,0.2,0.4,0.6,0,1,0,through its bearings,glue the sleeve
+bearing sleeve,5,0,0,0,0,0,0,,glue it and let it set for a day
+pulley bearing,2,0.5,0.75,0.9,0,1,0,presses it in,
+linear unit,25,0.1,0.2,0.3,0,0,0,"motor side, run-in, home switch, record",screw it to the body of the machine
+rack,15,0.2,0.4,0.6,rack,0,0,screws the rack to its bar,screw the bar to the body
+pinion,6,0.3,0.5,0.8,0,1,1,"pushes it on the shaft, turns the clamp screw",set the play against the rack
+gearbox,10,0.2,0.35,0.5,8,0,0,four screws to the motor and four to its plate,screw the plate to the machine
+reducing bush,2,0.3,0.5,0.8,0,1,0,pushes it into the pinion,
+small part,0.3,0.4,0.6,0.8,1,0,0,"screws, nuts and shims of the steps above",the rest
+idler pulley,6,0,0,0,0,0,0,,in the machine
+belt clamps,8,0,0,0,0,0,0,,in the machine
+whole actuator,8,0,0,0,0,0,0,,"comes complete, is only screwed on"
+output hub,6,0,0,0,0,0,0,,in the machine
+centring ring,1,0,0,0,0,0,0,,in the machine
+straight rail,15,0.2,0.35,0.5,0,0,0,rail straight on its bar,set the bar in the machine
+straight linear unit,15,0,0,0,0,0,0,,"set it in the machine, with the record in hand"
+straight rack,15,0.1,0.25,0.4,0,0,0,rack straight on its bar,set the bar in the machine
+straight ball screw and nut,15,0,0,0,0,0,0,,set both blocks in line
+bracket made carriage,8,0.3,0.5,0.7,4,1,0,screws it to the block of the rail,screw it to the moving part
+bracket made nut,8,0.2,0.35,0.5,0,0,0,holds it while the nut is run in,screw it to the moving part
+bracket made motor,8,0.2,0.35,0.5,4,0,0,turns the screws at the motor,screw it to the machine
+bracket plain carriage,3,0.3,0.5,0.7,4,0,0,turns the screws in the block of the rail,

@@ -1,0 +1,25 @@
+a,b,why
+Probe actuator,Probe rod,the rod runs into its actuator
+Upright bit,rail,the bit stands in the head of a screw in the rail
+Upright bit,bracket,the same in the bracket
+Upright bit,rack,the same in the rack
+Upright bit,base,the same in the base
+Upright bit,coupling,the same in the coupling
+Upright bit,pulleys with belt,the same in the hub of a pulley
+Upright bit,pinion,the same in the hub of the pinion
+Upright bit,Spare bit,one bit takes the place of the other
+Side bit,screw,the socket goes over the end of the shaft
+Side bit,lock nut,the socket holds the nut
+Side bit,motor plate,the bit stands in the head of a screw
+Side bit,plate of the motor,the same
+Side bit,cover,the same
+lock nut,screw,runs on its thread
+Jaw,rail,the jaws hold it
+Jaw,rack,the jaws hold it
+Probe,rail,the ball touches
+Probe,nut holder,the ball touches
+Probe,carriage of the unit,the ball touches
+pulleys with belt,screw,sit on the shaft
+pulleys with belt,motor,sit on the shaft
+pulleys with belt,motor plate,sit on the shaft
+Shutter wheel,Shutter,the wheel rolls on it

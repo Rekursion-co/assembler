@@ -1,0 +1,81 @@
+name,value,unit,basis
+grip_N,40,N,force of each jaw
+friction,0.15,x,"hard anodised aluminium on aluminium or steel with a trace of oil"
+push_N,8,N,"a pulley, plate or carriage on its way onto a shaft or rail. Sliding fits. Assumption, trial P26"
+press_N,150,N,"a pair of bearings of 17 or 22 mm into a block H6. Most need less than 50 N. Above this force the cell stops and calls. Assumption"
+block_Nm,13.7,Nm,"static moment that a block MGN12C carries when it is tilted, catalogue value"
+tray_kg,15,kg,heaviest full tray
+tray_friction,0.2,x,aluminium on POM
+least_Nm,0.3,Nm,"smallest torque, M2"
+rail_Nm,1.9,Nm,"M3 of class 12.9 in a steel bar. Makers of rails name 1.96 Nm for steel and 0.98 Nm for aluminium"
+most_Nm,2.8,Nm,"largest torque, M4 as in the drawings of the axes. M5 stays with people: it needs 5.5 Nm, more than the bought gear carries"
+gear_Nm,5,Nm,most that the maker of the gear 10:1 allows
+ring_gain,0.02,x,"one sigma, error of the torque ring after it was checked with a weight on a lever"
+ring_zero_Nm,0.008,Nm,"one sigma, zero of the ring. It is read before every screw"
+bit_Nm,0.03,x,"one sigma, friction of gears, bevel wheels and bearings after the ring, share of the torque"
+settle_x,0.03,x,"one sigma, what a joint loses while the bit is still in it"
+torque_least,0.85,x,least torque over the asked one that counts as tight
+height_mm,0.06,mm,"one sigma, height of a good head: nests, parts and the slide of the driver"
+height_limit_mm,0.25,mm,a head that ends further away from its place is reported
+high_low_mm,0.2,mm,"a screw that is crossed, tilted or too long stands at least this high"
+high_most_mm,3,mm,and at most this
+strip_share,0.6,x,"a stripped thread carries at most this share of the torque"
+bad_thread,0.5,share,"of the bad screws are stripped, the others stand too high. Assumption"
+look_mm,0.03,mm,"one sigma, place of a hole in the picture"
+path_mm,0.02,mm,"one sigma, two axes that move together"
+nest_mm,0.08,mm,"plus or minus, a part in its nest. The lying driver cannot see its holes and has to trust the nest"
+bore_mm,0.05,mm,"plus or minus, place of a hole in its part"
+wobble_deg,0.6,deg,"one sigma, a screw hangs a little askew on its bit"
+screw_mm,12,mm,length of the screw that hangs
+runout_mm,0.05,mm,"plus or minus, bit in its holder"
+catch_mm,0.5,mm,"a screw M3 finds its hole if its tip is nearer than this: 0.25 mm of play and 0.25 mm of chamfer"
+retry,2,pieces,"the cell looks for a hole this many times more, a little beside"
+beside_mm,0.25,mm,this far beside
+rest_s,1,s,"at each screw: the last turn goes slowly, and the torque is read"
+set_down_N,30,N,force of a bit on its screw
+clear_um,6,um,"least play of the fits that are pushed: 5 to 8 mm, bore H6 on a shaft g5 or h5 that is not at its limit"
+fit_mm,6,mm,diameter of that shaft
+wedge_mu,0.12,x,"friction, greased. A part that is tilted by more than play / diameter / friction jams"
+nest_tilt_mm,0.04,mm,"plus or minus, height of a nest over 40 mm"
+jaw_tilt_mrad,1,mrad,"one sigma, part between the jaws"
+bow_mm,0.05,mm,"bow of a rail of 300 mm before it is screwed down, to the side. Longer ones are bent more, with the square. Assumption, trial P26"
+edge_um,8,um,"plus or minus, how straight the ground edge in the nest is. A straight edge of 700 mm of the second best class is sold with 11 um in all. Guess for ours"
+beside_um,200,um,"the middle of the jaws stands this far beside the line of the driver, so that they press the rail against the edge"
+slip_N,30,N,"one sigma, a screw drags the rail to the side with this force while it is tightened: a tenth of the friction under its head. Assumption"
+clip_N,30,N,"a leaf spring at each end of the nest presses the rail against the edge"
+hold_mm,48,mm,the jaws press this far from the screw
+rail_step_mm,20,mm,between two screws of a rail MGN9 or MGN12
+straight_um,50,um,"straight within 0.05 mm, what design/src/mechs.py asks of people"
+bar_mm,20,mm,width of the bar under a rail
+bar_high_mm,8,mm,its height
+shake_mms2,6,mm/s2,hardest shaking of the frame in normal work
+step_lift_mm,0.5,mm,"plus or minus, height of the strips of the lift"
+step_feet_mm,0.3,mm,"plus or minus, height of the cell on its feet"
+step_sag_mm,0.4,mm,"the lift gives way under a full tray, plus or minus"
+tray_edge_mm,2,mm,chamfer at both ends of a tray and of each strip
+drag_Nm,0.06,Nm,friction of a good axis at its motor
+drag_spread,0.18,x,"one sigma of good axes among each other, as a share. Assumption, trial P27"
+current_Nm,0.004,Nm,"one sigma, torque read from the current of the motor, mean of a whole way"
+drag_limit,1.6,x,an axis that needs more than this times the usual torque is handed back
+drag_bad,1.4,x,"a drive whose bearings are pressed too hard, or that lies askew, needs at least this. Assumption"
+drag_worst,5,x,and at most this
+play_um,8,um,"one sigma of good axes: they have next to no play"
+probe_um,4,um,"one sigma, two touches"
+play_limit_um,35,um,an axis with more play is handed back
+play_bad_um,30,um,"a loose nut or clamp gives at least this play. Assumption"
+play_worst_um,300,um,and at most this
+home_mm,0.2,mm,"plus or minus, home switch of a good axis"
+bad_axes,0.02,share,axes that are put together badly. Assumption
+screw_s,21,s,"one screw: fetch, find, turn, up. From the played moves"
+rail_screw_s,22,s,"the same while the jaws press the rail against its edge, from the played moves"
+clamp_s,9,s,one clamp screw
+push_s,22,s,"one part: fetch, carry, push on, let go"
+bit_s,14,s,one change of the bit
+bits,1,pieces,changes for one axis
+tray_s,90,s,"a tray in and another out, with the lift and the shutter"
+look_s,30,s,ten pictures of a tray
+map_s,40,s,the probe runs along a rail
+runin_s,300,s,"the finished axis runs over its way twenty times, then the probe measures its play and its home position"
+ready,0.8,share,of the time in which the cell works
+paid_lines,2,lines,the cell has to pay for itself within this many lines
+frame_kg,150,kg,"most that the frame carries for this place, agreed for all cells of the second round"

@@ -1,0 +1,19 @@
+item,pieces,usd,how,source
+aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
+steel,0,2.6,kg,the same
+trays,3,18,cell,"three more trays, 3.5 kg of aluminium each, so that people fill them while the cell works. Own parts"
+plugs of the trays,5,9,cell,"contact plate, cables and two plugs on each tray"
+nests,81,2.5,cell,"plastic nests for each kind of axis, printed, about 100 g. Guess"
+screw plates and combs,10,4,cell,own parts
+ground edges,4,22,cell,"steel strip 1.5 x 20 x 640 mm on an aluminium bar, for four widths of rail. Guess"
+step drives,3,42,cell,"three boards for four motors each, as electronics/D4. Guess for the parts"
+drive for the motor under test,1,90,cell,"for the servo motors of the axes, up to 400 W, with a readable current. Guess"
+controller,1,95,cell,"small computer with a touch screen, as in the line"
+input board,1,35,cell,"probe, two torque rings, switches, temperature"
+supply 48 V 240 W,1,58,cell,"Mean Well without a fan. Guess"
+stop relay and locks,1,120,cell,guess
+cables,1,110,cell,guess
+screws and pins,1,60,cell,guess
+bits,8,2,line,a bit lasts for 2000 screws. Guess
+"grease, wipes, labels",1,25,line,guess
+share of the lift,1,490,lift,"what design/Lift costs more so that it also reaches this cell"

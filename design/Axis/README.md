@@ -1,0 +1,166 @@
+# The axis cell
+
+A small robot that puts the straight axes of the machines together: rail, carriage, screw, bearing and motor plate. It turns every screw with a set torque, runs the finished axis in and writes a record. Until now people do all of it by hand. **It has only been simulated. Nothing has been built, and it has not turned a single screw yet.** Do not order parts from these files.
+
+![Computer drawing of the axis cell without its housing: four legs, a table with two places for trays, a portal with gripper, two screwdrivers and a probe, and the hook that fetches a tray from the lift](../../docs/media/axis-cell.jpg)
+
+It stands in the south-west over the crane of [N18](../Machines/N18/README.md), 2 m above the floor, where nothing stood before. A lift outside the guard brings the trays up (`design/Lift`). It weighs 81 kg, and 107 kg with two full trays.
+
+## Why this comes next
+
+For the first line, people need about 428 hours for the axes and drives of its machines. That is more than for any other work at the benches. We looked at it step by step, instead of guessing a share:
+
+| | Hours for one line |
+|---|---:|
+| Everything at axes and drives | 428 |
+| Small bought sliders, turning drives and feeders. The cell takes none of them | 128 |
+| The rest: 300 hours at straight axes. Of these the cell takes | **90** |
+| Work that comes new: filling nests and trays, plugging in, emptying, doing some again | 27 |
+| **Hours that really fall away** | **63** |
+
+That is 15 % of the 428 hours. A first guess was 60 %. It was four times too high.
+
+### Step by step
+
+Nobody has measured these minutes. So there are three counts: a poor one, the expected one and the best one.
+
+| Step | By hand, hours | Poor | Expected | Best | What stays with people |
+|---|---:|---:|---:|---:|---|
+| Rail onto its bar | 27.3 | 17.0 | 21.5 | 24.1 | Lay both in the nest |
+| Bracket onto the carriage | 18.7 | 4.8 | 8.1 | 11.4 | Screw it to the machine |
+| Motor plate | 11.5 | 4.9 | 6.9 | 8.9 | Plug the motor in |
+| Make the rail straight | 21.0 | 3.7 | 6.7 | 9.5 | Set the bar straight in the machine |
+| Ball screw and nut | 19.3 | 3.5 | 6.2 | 8.8 | Screw the nut holder on, set both blocks in line |
+| Pulleys | 10.4 | 3.5 | 5.7 | 7.5 | Lay the belt round them |
+| Bearings of the screw | 7.7 | 3.5 | 5.3 | 6.4 | Grease |
+| Bought linear unit | 29.2 | 2.4 | 4.8 | 7.3 | Screw it to the machine |
+| Carriage onto the rail | 7.3 | 2.6 | 4.1 | 5.5 | Check the seals |
+| Coupling | 9.7 | 2.4 | 4.0 | 6.3 | Glue the sleeve, set the gap |
+| Everything else | 137.9 | 8.3 | 16.2 | 24.2 | Bars, bodies, gluing, setting in the machine |
+| **Taken from people** | **300.0** | **56.6** | **89.5** | **119.8** | |
+| Parts, screws and shims into nests and plates | | 11.1 | 8.0 | 5.7 | |
+| Trays filled, carried, emptied, motors plugged in | | 25.7 | 15.3 | 8.2 | |
+| Axes that come back, done again by hand | | 9.2 | 3.5 | 1.4 | |
+| **Work round the cell** | | **46.0** | **26.8** | **15.3** | |
+| **Falls away in a line** | | **10.6** | **62.8** | **104.5** | |
+| The first line only: somebody watches the first axis of each kind | | 32.9 | 20.2 | 10.8 | |
+
+All steps are in [data/steps.csv](data/steps.csv). The shares have their reasons in [inputs/steps.csv](inputs/steps.csv), the minutes round the cell in [inputs/people.csv](inputs/people.csv).
+
+## How it works
+
+1. **Load.** A person lays the parts of one or two axes into plastic nests on a tray and stands the screws in a plate with holes. The tray goes into the lift.
+2. **Fetch.** A hook pulls the tray in. There are two places: one tray waits while the other is worked on.
+3. **Look.** A camera finds the holes.
+4. **Set the rail.** The jaws press it against a ground edge in the nest, right beside each screw. The driver turns the screw until a ring has measured the right torque.
+5. **Push on.** Carriage, bearings, motor plate, pulleys and cover. The motor feels the force. If something sticks, the cell stops and does not push harder.
+6. **Screw from the side.** A second driver lies flat and turns the screws at the end of the axis.
+7. **Run in.** The motor of the axis is plugged into the tray. The cell drives it to and fro twenty times, reads the friction from its current, and touches the carriage with a probe to find play and home position. A record goes with the axis.
+
+![The same cell while it pushes a motor plate against the bearing block and the motor](../../docs/media/axis-drive.jpg)
+
+It works with the bought parts that the plan of a line has today and with our own [linear units](../Linear/README.md). Each kind of axis needs its own set of nests, 81 kinds in a line. They are printed.
+
+## What fits
+
+| | |
+|---|---|
+| Tray | 690 x 300 mm, 15 kg with everything on it |
+| Longest rail | 640 mm |
+| Screws | M3 and M4, from above and from one end |
+| Axes in one line | 141, of 81 kinds |
+
+**M5 and larger stay with people.** They need 5.5 Nm, more than the bought gear may carry. The lying driver reaches 3.5 Nm.
+
+## What the simulation shows
+
+| Question | Answer |
+|---|---|
+| How long does it take for one line? | 44 hours, or 2.7 days with two shifts |
+| Does anything collide? | No, in 1,025 moves with six trays |
+| How straight does a rail get? | Within 31 µm in the nest. 50 are allowed |
+| And after it was taken out? | Up to 73 µm. The bar under it is thin and bends. So people set the bar straight in the machine |
+| How tight are the screws? | 99 of 100 get at least 86 % of their torque |
+| Does the bit find the hole? | All but 5 of 100,000 |
+| How many bad screws does it miss? | 1 of 100. It cannot see a screw that is 2 mm too short |
+| How many badly built axes pass the run-in? | 6 of 100 |
+| How many axes come back to people? | 4 of 100 |
+| What happens when the lift stands a little too high? | The tray still slides over a step 1.7 times as high as all errors together |
+| Do the neighbours disturb it? | Hardly. The tools move less than 0.1 µm |
+
+## What it costs and saves
+
+| | US$ |
+|---|---:|
+| The cell, with freight and 20 % reserve | 3,478 |
+| What the lift costs more so that it reaches this cell | 490 |
+| Bits, grease and wipes for one line | 55 |
+
+What a line pays for work, with the cheapest crew that is ready in 30 days in 19 of 20 plans. Both sides may choose their crew:
+
+| | Without the gauge cell | With the [gauge cell](../Gauge/README.md) |
+|---|---:|---:|
+| By hand | 185,431, crew of 6, 28.4 days | 180,264, crew of 6, 28.8 days |
+| With the axis cell, first line | 181,796, crew of 5, 29.7 days | 178,641, crew of 6, 28.3 days |
+| With the axis cell, later lines | 180,902, crew of 5, 29.8 days | 175,912, crew of 5, 29.9 days |
+| With the axis cell, poor count, later lines | 185,340, crew of 6, 28.4 days | 179,866, crew of 6, 28.7 days |
+| **Saved at the first line, after bits and grease** | **3,580** | **1,568** |
+| **Saved at each later line** | **4,474** | **4,297** |
+
+**So it pays for itself in one to two lines, if the expected count is right.** If the poor count is right, it never does.
+
+**The saving is not certain.** Much of it comes from needing five people at the benches instead of six. With five and no axis cell a line takes 30.5 to 30.7 days, with the cell 29.8 to 29.9, and we ask for 30. 60 plans cannot tell half a day for certain. If the crew stays the same on both sides, a later line saves only about US$1,600 to 3,500, and it can take three lines until the cell is paid.
+
+**It replaces no bought part.** Its price comes on top of the parts of a line, which stand above their limit already ([F111](../../planning/findings.csv)).
+
+## What people still do
+
+- **Everything round it**: lay parts into nests, fill trays, plug motors in, take axes out.
+- **Bodies.** They screw bars, blocks and brackets to the machines and set two rails parallel.
+- **Glue.** Sleeves have to set for a day.
+- **Long axes** over 640 mm, small sliders that are only screwed on, turning drives and feeders.
+- **Screws from M5** and screws that no driver can reach from above or from the end.
+- **Rework.** The cell only says what is wrong.
+
+## What still comes from outside
+
+Rails, ball screws, bearings, two gears, bevel wheels, a camera, step drives, a servo drive and the control. Motors come from the [motor cell](../Motors/README.md): twelve, in four kinds.
+
+## Before anybody builds it
+
+- **Its value rests on assumed minutes.** Time a person who fills ten trays and builds ten axes by hand before anybody orders a part (F152).
+- **It can hurt people.** The jaws, the hook and the shutter pinch. The motor of the axis under test runs inside. No safety circuit knows the hatches or the way to the lift (F153). It stands 2 m high, and people reach it only from outside with a ladder.
+- **It may set rails worse than calculated.** The bow of new rails, the drag of a screw, the ground edge and the torque ring are assumptions (F154). Trial P26 checks them by hand on one nest, trial P27 the limits of the run-in on good and bad axes.
+- Drawings, wiring, nests and a control program are missing (F155). Many prices are guesses.
+- It stands on the base plate of N18 and shakes with it. Until the trials pass, the plan keeps the people.
+
+## Files
+
+| Path | What |
+|---|---|
+| [inputs/process.csv](inputs/process.csv) | Every assumption about screws, forces, rails and the run-in, with its reason. Change these |
+| [inputs/steps.csv](inputs/steps.csv) and [people.csv](inputs/people.csv) | What the cell takes of each step, and what people need round it |
+| [inputs/](inputs) | Prices, and which parts may touch |
+| `src/cell.py` | Parts, screws and axes of the cell |
+| `src/program.py` | The moves with six trays |
+| `src/work.py` | The count of steps, the hours of the cell, and 60 plans of the line for each case |
+| `src/draw.py` | The pictures |
+| [data/](data) | Generated, do not change |
+
+```sh
+python design/Axis/src/cell.py                 # parts, screws, axes
+python design/Axis/src/program.py              # moves
+python design/Axis/src/work.py --quick         # the count of steps
+python design/Axis/src/work.py                 # and the plans of the line, a quarter of an hour
+cd verify
+cargo run --release -- axis                    # collisions, screws, straightness, run-in, time, price
+cargo run --release -- axis stiff              # how far the tools give, and how they swing
+```
+
+## Sources
+
+- Hours for the axes: `MIN` in `design/src/mechs.py` and [time.csv](../Stages/time.csv). They are estimates too
+- Torque for rail screws: table of a rail maker (THK), M3 1.96 Nm in steel and 0.98 Nm in aluminium, M4 4.12 and 2.06 Nm
+- Gear 10:1 for a 42 mm motor: 5 Nm at most, US$35 with a motor (ozrobotics.com, 17HS15-1584S-MG10)
+- The lift: `design/Lift` of the same round. Its price is shared, this is the part of the axis cell
+- Every other value has its reason in [process.csv](inputs/process.csv). Where it says guess or assumption, nobody has measured it

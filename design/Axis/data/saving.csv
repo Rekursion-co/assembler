@@ -1,0 +1,25 @@
+gauge_cell,case,crew,runs,days_p95,assembler_h,pay_usd,cell_days,best
+no,by hand,4,60,36.4,1263,185713,0.0,
+no,by hand,5,60,30.5,1282,184231,0.0,
+no,by hand,6,60,28.4,1313,185431,0.0,yes
+no,"expected, first line",4,60,35.5,1212,183186,1.8,
+no,"expected, first line",5,60,29.7,1234,181796,1.8,yes
+no,"expected, first line",6,60,28.4,1270,184321,1.8,
+no,"expected, later lines",4,60,35.3,1184,181671,1.8,
+no,"expected, later lines",5,60,29.8,1209,180902,1.8,yes
+no,"expected, later lines",6,60,27.8,1252,183797,1.8,
+no,"poor, later lines",4,60,35.9,1246,184798,1.8,
+no,"poor, later lines",5,60,30.4,1269,183569,1.8,
+no,"poor, later lines",6,60,28.4,1302,185340,1.8,yes
+yes,by hand,4,60,36.3,1264,180725,0.0,
+yes,by hand,5,60,30.7,1286,179421,0.0,
+yes,by hand,6,60,28.8,1307,180264,0.0,yes
+yes,"expected, first line",4,60,35.7,1212,178171,1.8,
+yes,"expected, first line",5,60,30.4,1235,177222,1.8,
+yes,"expected, first line",6,60,28.3,1263,178641,1.8,yes
+yes,"expected, later lines",4,60,35.4,1189,177204,1.8,
+yes,"expected, later lines",5,60,29.9,1213,175912,1.8,yes
+yes,"expected, later lines",6,60,28.3,1240,178105,1.8,
+yes,"poor, later lines",4,60,35.8,1253,180210,1.8,
+yes,"poor, later lines",5,60,30.6,1274,178916,1.8,
+yes,"poor, later lines",6,60,28.7,1294,179866,1.8,yes

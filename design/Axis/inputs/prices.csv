@@ -1,0 +1,37 @@
+item,usd,kg,how,source
+M42,6,0.375,made,"own motor of design/Motors, material only"
+M42P,4,0.16,made,"own motor, material only"
+M57,17,1.2,made,"own motor, material only"
+A15,9,0.06,made,"own small actuator of design/Motors with 50 mm of way, material only"
+rail HGR15 beam,20,1.14,guess,0.79 m. The same makers as in design/Mill/inputs/prices.csv
+rail HGR15 long,25,1.81,guess,1.25 m
+rail MGN12,8,0.11,similar,"US$20 for 300 mm, design/data/cost_lines.csv"
+rail MGN12 long,26,0.57,similar,"0.88 m. US$20 for 300 mm, longer ones cost less for each mm"
+block HGH15CA,11,0.18,guess,the same makers
+block MGN12C,12,0.034,similar,design/data/cost_lines.csv
+ball screw 1204,26,0.7,guess,"rolled, C7, with turned ends, 0.8 m"
+nut 1204,8,0.13,guess,part of the screw set
+ball screw 1210,30,0.7,guess,"rolled, C7, with turned ends, 0.8 m"
+nut 1210,10,0.16,guess,part of the screw set
+own screw 8 x 2,3,0.07,made,"ground by the lathe cell with a cast nut, design/Linear. The first cell starts with a trapezoidal screw"
+screw 8 x 2 left and right,9,0.07,guess,"two halves of our own screw glued into a sleeve, or a trapezoidal pair"
+bearing 685 pair,3,0.004,guess,5 x 11 x 5
+bearing 688 pair,3,0.01,guess,
+bearing 7001 pair,12,0.042,guess,"angular contact, two pieces"
+coupling,9,0.05,guess,design/inputs/prices.csv
+coupling small,5,0.02,guess,
+pulley GT3 20,4,0.02,guess,
+idler GT3 20,4,0.02,guess,runs on two small bearings
+belt GT3 6 mm,2,0.005,guess,one line for each run of a loop
+belt GT3 long,4,0.01,guess,"2 m, one line for each run"
+planetary gear 10:1,24,0.24,similar,"42 mm, 5 Nm at most, 30 arcmin. With a motor it is sold for US$35, ozrobotics.com, model 17HS15-1584S-MG10"
+bevel gears 1:1,14,0.05,guess,"module 1, 20 teeth, hardened, a pair"
+bit holder,7,0.03,guess,"1/4 inch, magnet and ball"
+bit,2,0.007,guess,"hexagon, S2 steel, 1/4 inch"
+torque ring,12,0.05,guess,"own part: four foil gauges on a thin ring that holds the gear against turning, a converter with 24 bits"
+own strain gauge probe,28,0.08,guess,"as in design/Gauge/inputs/prices.csv, smaller body"
+camera with ring light,59,0.06,similar,"US$49 for the cameras of the line, design/data/cost_lines.csv, and a ring of light diodes"
+rubber foot low,4,0.06,guess,"rubber and steel, 32 mm round, 19 mm high, set by a screw"
+control box,60,2.4,guess,sheet box. The electronics in it are in more.csv
+hatch with lock,60,0.9,guess,"polycarbonate 5 mm, lock with a magnet"
+contact block,9,0.05,guess,twelve sprung pins for 3 A

@@ -1,0 +1,510 @@
+"""Writes the moves of the axis cell: data/moves.csv, data/pieces.csv and data/around.csv.
+
+python design/Axis/src/program.py [--check]. The checks in verify/ play these moves and look for collisions and for moves beyond the end
+of an axis. Played: a tray as full as it may be on its way from the lift and back, a rail of 472 mm on its bar, a screw drive with
+its motor beside it, a bought linear unit with its motor beside it, a rack with a gear motor, and the ways of our own linear unit.
+"""
+
+import sys
+
+import cell
+import numpy as np
+from cell import (
+    BAR,
+    BIT,
+    C0,
+    CY,
+    GRIP,
+    HOME,
+    OPEN,
+    OUT,
+    PALLET,
+    PLACE,
+    PROBE,
+    SHAFT,
+    SHUT,
+    SIDE,
+    STRIP,
+    TIP,
+    UP,
+    XL,
+    XT,
+    YN,
+    YS,
+)
+from kit import write
+
+P = PALLET
+OFF = {'Gripper': GRIP, 'Upright': UP, 'Side': SIDE, 'Probe': PROBE}
+FREE = 2461.0  # the gripper goes no lower: its motor passes over the motors of the neighbour axis
+LEAST, MOST = 134.0, 748.0  # ends of the way of the carriage
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return f'box {min(x0, x1):g} {min(y0, y1):g} {min(z0, z1):g} {max(x0, x1):g} {max(y0, y1):g} {max(z0, z1):g}'
+
+
+def rod(way, a, b, r, start, end):
+    p = {'x': (start, a, b, end, a, b), 'y': (a, start, b, a, end, b), 'z': (a, b, start, a, b, end)}[way]
+    return 'rod ' + ' '.join(f'{v:g}' for v in p) + f' {r:g}'
+
+
+def plate(x0, x1, y0, y1, z0, z1, holes=()):
+    """A plate across y with square holes (x, z, half width), cut into boxes."""
+    xs = sorted({x0, x1, *(x + s * h for x, _, h in holes for s in (-1, 1))})
+    zs = sorted({z0, z1, *(z + s * h for _, z, h in holes for s in (-1, 1))})
+    return [
+        box(a, b, y0, y1, u, v)
+        for a, b in zip(xs, xs[1:])
+        for u, v in zip(zs, zs[1:])
+        if not any(abs((a + b) / 2 - x) < h and abs((u + v) / 2 - z) < h for x, z, h in holes)
+    ]
+
+
+class Program:
+    """All pieces are laid down while the table stands at the lift, x is counted from the middle of the tray."""
+
+    def __init__(self, name):
+        self.name, self.rows, self.sizes = name, [], []
+        self.z = dict.fromkeys(OFF, 0.0)
+
+    def do(self, what, station, to=None, piece='', act='', by=''):
+        text = ';'.join(f'{k}={round(v, 3) + 0.0:g}' for k, v in (to or {}).items())
+        self.rows.append(dict(motor=self.name, step=len(self.rows) + 1, station=station, what=what, to=text, act=act, piece=piece, by=by))  # fmt: skip
+
+    def lay(self, piece, bodies, kg, on='X'):
+        self.sizes.append(dict(motor=self.name, piece=piece, shape='bodies', bodies='|'.join(bodies), kg=round(kg, 3)))
+        self.do('lies ready', 'load', piece=piece, act='make', by='0 0 0')
+        self.do('lies ready', 'load', piece=piece, act='put', by=on)
+
+    def tray(self, far=0.0):
+        s = [
+            box(XL - 150, XL + 150, YS + far, YN + far, STRIP, P),
+            rod('x', BAR + far, STRIP + 20, 3, XL - 38, XL + 38),
+        ]
+        return s + [box(XL + d * 32, XL + d * 38, 756 + far, YN + far, P, 2450) for d in (-1, 1)]
+
+    # --- the tools
+
+    def up(self, tool, station):
+        if self.z[tool]:
+            self.do('up', station, {tool: 0.0})
+        self.z[tool] = 0.0
+
+    def go(self, what, station, tool, x, y, **more):
+        """Tool over the point x of the tray, y. All tools are up."""
+        self.do(what, station, {'X': XT - XL - x, 'Y': y - OFF[tool] - CY} | more)
+
+    def down(self, what, station, tool, z):
+        """The lowest point of the tool to the height z. Of the lying driver it is the line of its bit."""
+        self.z[tool] = z - TIP - (15 if tool == 'Side' else 0)
+        self.do(what, station, {tool: self.z[tool]})
+
+    def jaws(self, what, station, half):
+        self.do(what, station, {'Grip': OPEN - half, 'Grip B': OPEN - half})
+
+    def take(self, piece, x, y, half, station, z=FREE, wide=4.0):
+        self.go(f'over the {piece}', station, 'Gripper', x, y, **{'Grip': max(OPEN - half - wide, 0), 'Grip B': max(OPEN - half - wide, 0)})  # fmt: skip
+        self.down('down', station, 'Gripper', z)
+        self.jaws('jaws close', station, half)
+        self.do(f'takes the {piece}', station, piece=piece, act='put', by='Gripper')
+        self.half = half
+
+    def leave(self, piece, station, wide=4.0):
+        self.do(f'leaves the {piece}', station, piece=piece, act='put', by='X')
+        self.jaws('jaws open', station, min(self.half + wide, OPEN))
+        self.up('Gripper', station)
+
+    def along(self, what, station, tool, y):
+        self.do(what, station, {'Y': y - OFF[tool] - CY})
+
+    def pick(self, n, station, upright=True, magazine=(0.0, 0.0)):
+        """A screw out of the plate in the tray. Upright ones stand 9 mm apart, lying ones in a comb whose face looks outwards."""
+        x, y = magazine
+        if upright:
+            self.go('over the next screw', station, 'Upright', x + 9 * (n % 5), y + 9 * (n // 5))
+            self.down('bit into the screw', station, 'Upright', 2457)
+            self.up('Upright', station)
+        else:
+            self.go('before the next screw', station, 'Side', x + 11 * (n % 6), y - BIT - 14)
+            self.down('down', station, 'Side', 2473 - 11 * (n // 6))
+            self.along('bit into the screw', station, 'Side', y - BIT + 1)
+            self.along('back', station, 'Side', y - BIT - 14)
+            self.up('Side', station)
+
+    def turn(self, tool, station, turns, start=[0]):  # noqa: B006
+        start[0] = 0 if len(self.rows) < 5 else start[0]
+        self.do('turns the screw until its torque is right', station, {f'{tool} turn': 360.0 * turns * (1 if start[0] % 2 == 0 else 0)})  # fmt: skip
+        start[0] += 1
+
+    def screw_down(self, x, y, z, station, turns=12):
+        """The bit carries the screw down. z: where the point of the bit ends."""
+        self.go('over the hole', station, 'Upright', x, y)
+        self.down('screw to its hole', station, 'Upright', z + 8)
+        self.down('follows the screw', station, 'Upright', z)
+        self.turn('Upright', station, turns)
+        self.up('Upright', station)
+
+    def screw_in(self, x, y, z, station, turns=14):
+        """The lying driver: y is where the point of its bit ends."""
+        self.go('before the hole', station, 'Side', x, y - BIT - 26)
+        self.down('down', station, 'Side', z)
+        self.along('screw to its hole', station, 'Side', y - BIT - 10)
+        self.along('follows the screw', station, 'Side', y - BIT)
+        self.turn('Side', station, turns)
+        self.along('back', station, 'Side', y - BIT - 26)
+        self.up('Side', station)
+
+    def bit(self, tool, station):
+        """Changes the bit at the rack on the left edge of the table."""
+        x, y = C0 - 310 - 22 - XL, 270.0
+        self.go('over the rack of bits', station, tool, x, y)
+        self.down('bit down into its hole', station, tool, 2446)
+        self.up(tool, station)
+        self.go('over the next bit', station, tool, x, y + 60)
+        self.down('takes the bit', station, tool, 2461)
+        self.up(tool, station)
+
+
+def start(name, contents=True):
+    p = Program(name)
+    p.do('home', 'load', {'X': 0.0, 'Y': 0.0, 'Pull': 0.0, 'Shutter': 0.0})
+    if contents:
+        p.lay('tray', p.tray(), 5.0)
+    return p
+
+
+def full_tray():
+    """A tray that is as full as it may be: up to 80 mm over its lower side, over all of its length but the end with the bar."""
+    p = start('full tray', False)
+    far = OUT
+    p.do('shutter opens', 'load', {'Shutter': SHUT})
+    p.do('hook goes out', 'load', {'Pull': OUT})
+    p.lay('tray', [*p.tray(far), box(XL - 146, XL + 146, YS + far, 742 + far, P, TIP - 0.2)], 11.5, 'base')
+    p.do('hook down over the bar', 'load', {'Hook': -13.0})
+    p.do('holds the tray', 'load', piece='tray', act='put', by='Hook')
+    p.do('pulls it in', 'load', {'Pull': 0.0})
+    p.do('tray lies on the table', 'load', piece='tray', act='put', by='X')
+    p.do('hook up', 'load', {'Hook': 0.0})
+    p.do('shutter closes', 'load', {'Shutter': 0.0})
+    for y in (LEAST - CY, MOST - CY):
+        p.do('carriage to the end', 'load', {'Y': y})
+        p.do('table to its left end', 'load', {'X': -599.0})
+        p.do('table to its right end', 'load', {'X': 28.0})
+    p.do('table to the lift', 'load', {'X': 0.0})
+    p.do('hook down over the bar', 'load', {'Hook': -13.0})
+    p.do('shutter opens', 'load', {'Shutter': SHUT})
+    p.do('holds the tray', 'load', piece='tray', act='put', by='Hook')
+    p.do('pushes it out', 'load', {'Pull': OUT})
+    p.do('tray lies on the lift', 'load', piece='tray', act='put', by='base')
+    p.do('hook up', 'load', {'Hook': 0.0})
+    p.do('hook comes in', 'load', {'Pull': 0.0})
+    p.do('shutter closes', 'load', {'Shutter': 0.0})
+    return p
+
+
+def neighbour(p, x, y0=330.0, y1=700.0):
+    """Another axis lies beside it, with a motor of 40 mm."""
+    p.lay('other axis in the tray', [box(XL + x - 20, XL + x + 20, y0, y1, P, SHAFT + 20)], 2.0)
+
+
+def rail_unit():
+    """Rail of 472 mm on its bar. Beside each screw the jaws press the rail against a ground edge. Then block and bracket."""
+    p, x, h = start('rail 472 mm'), XL - 70, 'rail'
+    bar, top = 2460.5, 2467.0
+    y0, y1 = 200.0, 672.0
+    p.lay('nest', [box(x - 14, x + 14, a, a + 20, P, bar - 8) for a in (222, 422, 632)] + [box(x - 14, x + 14, 138, 198, P, bar), box(x - 4.5, x + 4.5, 140, 199.4, bar, top)], 0.3)  # fmt: skip
+    p.lay(
+        'straight edge',
+        [box(x - 26, x - 14.2, y0, y1, P, bar), box(x - 26, x - 4.5, y0, y1, bar + 0.05, bar + 1.55)],
+        0.35,
+    )
+    p.lay('spring clips', [box(x + 4.5, x + 26, a, a + 8, bar + 0.05, bar + 1.6) for a in (y0, y1 - 8)], 0.02)
+    p.lay('bar', [box(x - 10, x + 10, y0, y1, bar - 8, bar)], 0.57)
+    p.lay('rail', [box(x - 4.5, x + 4.5, y0, y1, bar, top)], 0.18)
+    p.lay('block', [box(x - 10, x - 4.8, 146, 176, bar + 2.2, 2470.5), box(x + 4.8, x + 10, 146, 176, bar + 2.2, 2470.5), box(x - 10, x + 10, 146, 176, top + 0.3, 2470.5)], 0.02)  # fmt: skip
+    xb, yb = XL + 10, 170.0
+    p.lay('nest of the bracket', [box(xb - 20, xb + 20, yb - 25, yb + 25, P, 2458)], 0.05)
+    p.lay('bracket', [box(xb - 22, xb + 22, yb - 32, yb + 32, 2458, 2476)], 0.14)
+    m = (90.0, 150.0)
+    p.lay('screw plate', [box(XL + 80, XL + 136, 140, 200, P, 2456)], 0.15)
+    neighbour(p, 95)
+    ys = [y0 + 5 + 20 * i for i in range(24)]
+    # from the far end to the near one: the jaws always hold the side that is still free
+    order = [y for y in ys if y - 48 >= y0 + 9]
+    for n, y in enumerate(reversed(ys)):
+        p.pick(n, h, magazine=m)
+        p.go('over the hole', h, 'Upright', -70, y, **{'Grip': OPEN - 8.5, 'Grip B': OPEN - 8.5})
+        if y in order:
+            p.down('jaws beside the rail', h, 'Gripper', bar + 1.8)
+            p.jaws('press the rail against its edge', h, 4.5)
+        p.down('screw to its hole', h, 'Upright', top + 8)
+        p.down('follows the screw', h, 'Upright', top - 3)
+        p.turn('Upright', h, 10)
+        p.up('Upright', h)
+        if y in order:
+            p.jaws('jaws open', h, 8.5)
+            p.up('Gripper', h)
+    # the probe runs along the side of the rail
+    p.go('probe beside the rail', h, 'Probe', -70 + 8, y0 + 6)
+    p.down('probe down', h, 'Probe', 2464)
+    p.do('touches the rail', h, {'X': XT - XL + 70 - 5.5})
+    p.along('along the rail', h, 'Probe', y1 - 6)
+    p.do('back', h, {'X': XT - XL + 70 - 8})
+    p.up('Probe', h)
+    p.take('block', -70, 161, 10, h, 2463)
+    p.along('pushes it onto the rail', h, 'Gripper', 300)
+    p.leave('block', h)
+    p.take('bracket', 10, yb, 22, h, 2464)
+    p.up('Gripper', h)
+    p.go('over the block', h, 'Gripper', -70, 300)
+    p.down('down', h, 'Gripper', 2464 + 2470.5 - 2458)
+    p.leave('bracket', h)
+    for n, (a, b) in enumerate(((-7.5, -5), (7.5, -5), (7.5, 5), (-7.5, 5))):
+        p.pick(n + 24, h, magazine=m)
+        p.screw_down(-70 + a, 300 + b, 2482, h, 8)
+    p.go('home', h, 'Upright', -70, 450)
+    return p
+
+
+def screw_drive():
+    """Drive with a ball screw 8 x 5, 368 mm long. Its motor stands beside it. Everything is pushed in one direction, away from the lift side."""
+    p, h, xs, xm = start('screw drive 368 mm'), 'drive', 35.0, -10.0
+    s, m, z, f = XL + xs, XL + xm, SHAFT, 310.0  # f: face of the block
+    p.lay('nest', [box(s - 20, s + 20, f, f + 20, P, z - 20), box(m - 20, m + 20, f + 6, f + 120, P, z - 20), box(s - 20, s + 20, f + 30, 630, P, z - 20), box(s - 8, s + 8, 632, 642, P, z - 5),
+                   box(s - 6, s + 6, 170, 182, P, z - 11), box(XL + 0, XL + 25, 134, 142, P, z - 20), box(XL + 0, XL + 25, 114, 126, P, z - 10.6), box(XL + 0, XL + 25, 84, 108, P, z - 20)], 0.5)  # fmt: skip
+    p.lay('fixed block', plate(s - 20, s + 20, f, f + 20, z - 20, z + 20, [(s, z, 11.2)]), 0.07)
+    p.lay('screw', [rod('y', s, z, 4.8, f + 14, 656), rod('y', s, z, 4, f - 22, f + 14)], 0.3)
+    p.lay('nut holder', plate(s - 20, s + 20, f + 40, f + 56, z - 20, z + 20, [(s, z, 5.3)]), 0.1)
+    p.lay('motor', [box(m - 20, m + 20, f, f + 129, z - 20, z + 20), rod('y', m, z, 2.5, f - 30, f)], 0.7)
+    p.lay('bearing pair', plate(s - 7.7, s + 7.7, 169, 183, z - 7.7, z + 7.7, [(s, z, 4.1)]), 0.02)
+    x0, x1 = XL - 30, XL + 55
+    p.lay('motor plate', plate(x0, x1, 134, 142, z - 20, z + 20, [(m, z, 11), (s, z, 9.2)]), 0.05)
+    p.lay('pulleys with belt', [box(m - 10.5, m - 2.6, 114, 126, z - 10.5, z + 10.5), box(m + 2.6, s - 4.1, 114, 126, z - 10.5, z + 10.5), box(s + 4.1, s + 10.5, 114, 126, z - 10.5, z + 10.5)], 0.06)  # fmt: skip
+    p.lay('cover', [box(x0, x1, 82, 84, z - 20, z + 20), box(x0, x0 + 2, 84, 110, z - 20, z + 20), box(x1 - 2, x1, 84, 110, z - 20, z + 20), box(x0 + 2, x1 - 2, 84, 110, z + 18, z + 20)], 0.02)  # fmt: skip
+    comb = (-125.0, 262.0)
+    p.lay('screw comb', [box(XL - 135, XL - 60, 262, 280, P, 2481)], 0.1)
+    p.lay('lock nut', [rod('y', XL - 52, z, 6.5, 256, 262)], 0.01)
+    p.lay('stand of the lock nut', [box(XL - 58, XL - 46, 262.2, 280, P, 2481)], 0.02)
+    # bearing pair: onto the shaft, then the closed jaws push it into the block
+    p.take('bearing pair', xs, 176, 7.7, h)
+    p.up('Gripper', h)
+    p.go('before the shaft', h, 'Gripper', xs, f - 34)
+    p.down('down', h, 'Gripper', FREE)
+    p.along('onto the shaft', h, 'Gripper', f - 8.5)
+    p.leave('bearing pair', h)
+    p.go('behind the bearings', h, 'Gripper', xs, f - 26, **{'Grip': OPEN - 5.5, 'Grip B': OPEN - 5.5})
+    p.down('down', h, 'Gripper', FREE)
+    p.do('pushes with the closed jaws', h, piece='bearing pair', act='put', by='Gripper')
+    p.along('presses them into the block', h, 'Gripper', f - 10.5)
+    p.do('bearings sit in the block', h, piece='bearing pair', act='put', by='X')
+    p.along('back', h, 'Gripper', f - 26)
+    p.up('Gripper', h)
+    # lock nut
+    p.bit('Upright', h)
+    p.go('before the lock nut', h, 'Side', -52, 256 - BIT - 12)
+    p.down('down', h, 'Side', z)
+    p.along('socket over the nut', h, 'Side', 256 - BIT)
+    p.do('nut sticks to the magnet', h, piece='lock nut', act='put', by='Side')
+    p.along('back', h, 'Side', 256 - BIT - 14)
+    p.up('Side', h)
+    p.go('before the shaft', h, 'Side', xs, f - 50 - BIT)
+    p.down('down', h, 'Side', z)
+    p.along('nut onto the thread', h, 'Side', f - 20 - BIT)
+    p.turn('Side', h, 14)
+    p.along('follows the nut', h, 'Side', f - 10 - BIT)
+    p.do('nut is tight', h, piece='lock nut', act='gone')
+    p.along('back', h, 'Side', f - 50 - BIT)
+    p.up('Side', h)
+    # motor plate, eight screws
+    mid = (XL - 30 + XL + 55) / 2 - XL
+    p.take('motor plate', mid, 138, 42.5, h, wide=3)
+    p.up('Gripper', h)
+    p.go('before the shafts', h, 'Gripper', mid, f - 41)
+    p.down('down', h, 'Gripper', FREE)
+    p.along('against block and motor', h, 'Gripper', f - 4)
+    p.leave('motor plate', h, 3)
+    for n, (x, q) in enumerate([(xs + a * 9.7, z + b * 9.7) for a in (-1, 1) for b in (1, -1)] + [(xm + a * 16.3, z + b * 16.3) for a in (-1, 1) for b in (1, -1)]):  # fmt: skip
+        p.pick(n, h, False, comb)
+        p.screw_in(x, f - 8, q, h)
+    # both pulleys with their belt, two clamp screws from above
+    p.take('pulleys with belt', 12.5, 120, 33, h)
+    p.up('Gripper', h)
+    p.go('before the shafts', h, 'Gripper', 12.5, f - 38 - 8)
+    p.down('down', h, 'Gripper', FREE)
+    p.along('onto both shafts', h, 'Gripper', f - 8 - 8)
+    p.leave('pulleys with belt', h)
+    for x in (xm, xs):
+        p.go('over the clamp screw', h, 'Upright', x, f - 15)
+        p.down('bit into the clamp screw', h, 'Upright', z + 8.5)
+        p.turn('Upright', h, 1)
+        p.up('Upright', h)
+    # cover with one long screw
+    p.take('cover', mid, 98, 42.5, h, wide=3)
+    p.up('Gripper', h)
+    p.go('before the pulleys', h, 'Gripper', mid, f - 8 - 14 - 42)
+    p.down('down', h, 'Gripper', FREE)
+    p.along('over the pulleys', h, 'Gripper', f - 8 - 12)
+    p.leave('cover', h, 3)
+    p.pick(8, h, False, comb)
+    p.screw_in(12.5, f - 36, z, h, 20)
+    # run-in with its own motor: the probe feels the nut before and after a turn back
+    p.go('probe before the nut', h, 'Probe', xs, f + 26)
+    p.down('probe down', h, 'Probe', z + 6)
+    p.along('touches the nut', h, 'Probe', f + 39)
+    p.along('back', h, 'Probe', f + 26)
+    p.up('Probe', h)
+    p.go('home', h, 'Upright', 0, 450)
+    return p
+
+
+def bought_unit():
+    """Bought unit with a rail of 300 mm. Its motor plate with the glued sleeve is wider than the jaws and is laid in its place by hand."""
+    p, h, xs, xm = start('linear unit 300 mm'), 'unit', 55.0, 1.0
+    s, m, z, f = XL + xs, XL + xm, SHAFT, 300.0
+    p.lay('nest', [box(s - 28, s + 28, f + 20, f + 40, P, z - 18), box(s - 28, s + 28, f + 260, f + 280, P, z - 18), box(m - 18, m + 18, f + 6, f + 120, P, z - 20), box(XL + 12, XL + 32, 118, 130, P, z - 10.6)], 0.4)  # fmt: skip
+    p.lay('unit', [box(s - 30, s - 9, f, f + 340, z - 18, z + 15), box(s + 9, s + 30, f, f + 340, z - 18, z + 15), box(s - 9, s + 9, f + 40, f + 340, z - 18, z + 15), box(s - 9, s + 9, f, f + 40, z - 18, z - 11)], 1.9)  # fmt: skip
+    p.lay('carriage of the unit', [box(s - 25, s + 25, f + 80, f + 160, z + 15.5, z + 19)], 0.3)
+    p.lay('coupling', [rod('y', s, z, 9.4, f + 6, f + 34)], 0.03)
+    p.lay('motor', [box(m - 20, m + 20, f, f + 129, z - 20, z + 20), rod('y', m, z, 2.5, f - 30, f)], 0.7)
+    p.lay('motor plate', [box(m - 21, m - 11, f - 8, f, z - 22, z + 22), box(m + 11, s + 29, f - 8, f, z - 22, z + 22), box(m - 11, m + 11, f - 8, f, z + 11, z + 22), box(m - 11, m + 11, f - 8, f, z - 22, z - 11),
+                          rod('y', s, z, 4, f - 32, f - 8)], 0.13)  # fmt: skip
+    p.lay('pulleys with belt', [box(m - 10.5, m - 2.6, 118, 130, z - 10.5, z + 10.5), box(m + 2.6, s - 4.1, 118, 130, z - 10.5, z + 10.5), box(s + 4.1, s + 10.5, 118, 130, z - 10.5, z + 10.5)], 0.06)  # fmt: skip
+    comb = (-125.0, 262.0)
+    p.lay('screw comb', [box(XL - 135, XL - 60, 262, 280, P, 2481)], 0.1)
+    for y in (f + 11, f + 29):
+        p.go('over the clamp screw of the coupling', h, 'Upright', xs, y)
+        p.down('bit through the window', h, 'Upright', z + 7.5)
+        p.turn('Upright', h, 1)
+        p.up('Upright', h)
+    for n, (x, q) in enumerate([(xs + a * 15, z + b * 14) for a in (-1, 1) for b in (1, -1)] + [(xm + a * 16.3, z + b * 16.3) for a in (-1, 1) for b in (1, -1)]):  # fmt: skip
+        p.pick(n, h, False, comb)
+        p.screw_in(x, f - 8, q, h)
+    p.take('pulleys with belt', (xs + xm) / 2, 124, 37.5, h)
+    p.up('Gripper', h)
+    p.go('before the shafts', h, 'Gripper', (xs + xm) / 2, f - 46)
+    p.down('down', h, 'Gripper', FREE)
+    p.along('onto both shafts', h, 'Gripper', f - 16)
+    p.leave('pulleys with belt', h)
+    for x in (xm, xs):
+        p.go('over the clamp screw', h, 'Upright', x, f - 15)
+        p.down('bit into the clamp screw', h, 'Upright', z + 8.5)
+        p.turn('Upright', h, 1)
+        p.up('Upright', h)
+    # run-in: the unit moves its carriage, the probe feels it
+    p.go('probe before the carriage', h, 'Probe', xs, f + 66)
+    p.down('probe down', h, 'Probe', z + 17)
+    p.along('touches the carriage', h, 'Probe', f + 79)
+    p.along('back', h, 'Probe', f + 66)
+    p.up('Probe', h)
+    p.go('home', h, 'Upright', 0, 450)
+    return p
+
+
+def rack_unit():
+    """Rack of 459 mm on its bar, and a gear motor on its plate with the pinion."""
+    p, h, x = start('rack 459 mm'), 'rack', XL - 90
+    low, y0 = 2456.0, 190.0
+    p.lay('nest', [box(x - 9, x + 9, a, a + 20, P, low - 8) for a in (210, 410, 600)], 0.2)
+    p.lay('bar', [box(x - 10, x + 10, y0, y0 + 459, low - 8, low)], 0.5)
+    p.lay('rack', [box(x - 5, x + 5, y0, y0 + 459, low, low + 12)], 0.42)
+    m = (100.0, 150.0)
+    p.lay('screw plate', [box(XL + 90, XL + 146, 140, 200, P, 2456)], 0.15)
+    ys = [y0 + 12 + 72.5 * i for i in range(7)]
+    order = [y for y in ys if y - 48 >= y0 + 9]
+    for n, y in enumerate(reversed(ys)):
+        p.pick(n, h, magazine=m)
+        p.go('over the hole', h, 'Upright', -90, y, **{'Grip': OPEN - 9, 'Grip B': OPEN - 9})
+        if y in order:
+            p.down('jaws beside the rack', h, 'Gripper', FREE)
+            p.jaws('press the rack against its edge', h, 5)
+        p.down('screw to its hole', h, 'Upright', low + 20)
+        p.down('follows the screw', h, 'Upright', low + 8)
+        p.turn('Upright', h, 10)
+        p.up('Upright', h)
+        if y in order:
+            p.jaws('jaws open', h, 9)
+            p.up('Gripper', h)
+    # gear motor: its shaft looks to the lift side, the pinion is pushed on
+    s, z, f = XL + 20, SHAFT, 300.0
+    p.lay(
+        'gear motor', [box(s - 21, s + 21, f + 8, f + 220, z - 20.6, z + 20.6), rod('y', s, z, 4, f - 20, f + 8)], 1.2
+    )
+    p.lay('nest of the motor', [box(s - 21, s + 21, f + 20, f + 200, P, z - 20.7), box(s - 6, s + 6, 150, 162, P, z - 11.1)], 0.2)  # fmt: skip
+    p.lay('plate of the motor', plate(s - 30, s + 30, f, f + 8, z - 25, z + 21, [(s, z, 11.2)]), 0.06)
+    p.lay('pinion', plate(s - 11, s + 11, 150, 162, z - 11, z + 11, [(s, z, 4.1)]), 0.03)
+    comb = 68.0
+    p.lay('screw comb', [box(XL + 60, XL + 110, 262, 280, P, 2481)], 0.1)
+    for n, (a, b) in enumerate(((-1, 1), (-1, -1), (1, 1), (1, -1))):
+        p.go('before the next screw', h, 'Side', comb + 11 * n, 262 - BIT - 14)
+        p.down('down', h, 'Side', 2473)
+        p.along('bit into the screw', h, 'Side', 262 - BIT + 1)
+        p.along('back', h, 'Side', 262 - BIT - 14)
+        p.up('Side', h)
+        p.screw_in(20 + a * 15.5, f, z + b * 15.5, h)
+    p.take('pinion', 20, 156, 11, h)
+    p.up('Gripper', h)
+    p.go('before the shaft', h, 'Gripper', 20, f - 35)
+    p.down('down', h, 'Gripper', FREE)
+    p.along('onto the shaft', h, 'Gripper', f - 10)
+    p.leave('pinion', h)
+    p.go('over the clamp screw', h, 'Upright', 20, f - 10)
+    p.down('bit into the clamp screw', h, 'Upright', z + 9)
+    p.turn('Upright', h, 1)
+    p.up('Upright', h)
+    p.go('home', h, 'Upright', 0, 450)
+    return p
+
+
+def own_unit():
+    """Base of our own unit upside down on its two ways, twelve screws from above. The lathe cell grinds the ways after that."""
+    p, h, x, y0, low = start('own unit 370 mm'), 'own unit', XL - 60, 200.0, 2456.0
+    p.lay('nest', [box(x + d * 27.6 - 5, x + d * 27.6 + 5, y0 + 43, y0 + 327, P, low - 10) for d in (-1, 1)], 0.3)
+    p.lay(
+        'ways', [box(x + d * 27.6 - 3.7, x + d * 27.6 + 3.7, y0 + 43, y0 + 327, low - 10, low) for d in (-1, 1)], 0.27
+    )
+    p.lay('base', [box(x - 30, x + 30, y0, y0 + 370, low, low + 8)], 1.37)
+    m = (90.0, 150.0)
+    p.lay('screw plate', [box(XL + 80, XL + 136, 140, 200, P, 2456)], 0.15)
+    neighbour(p, 95)
+    for n, (d, y) in enumerate([(d, y0 + 55 + 53.6 * i) for d in (-1, 1) for i in range(6)]):
+        p.pick(n, h, magazine=m)
+        p.go('over the hole', h, 'Upright', -60 + d * 27.6, y)
+        p.down('screw to its hole', h, 'Upright', low + 14)
+        p.down('follows the screw', h, 'Upright', low + 5)
+        p.turn('Upright', h, 16)
+        p.up('Upright', h)
+    p.go('home', h, 'Upright', 0, 450)
+    return p
+
+
+def surroundings():
+    """The bodies of the factory round the place."""
+    sys.path.insert(0, str(HOME.parent / 'Motors/src'))
+    import around
+
+    around.NEAR = np.array([[340, -130, 1900], [1900, 940, 2900]], float)
+    around.main()
+
+
+def main():
+    all_ = [full_tray(), rail_unit(), screw_drive(), bought_unit(), rack_unit(), own_unit()]
+    write('data/moves.csv', [r for p in all_ for r in p.rows])
+    write('data/pieces.csv', [r for p in all_ for r in p.sizes])
+    print(sum(len(p.rows) for p in all_), 'moves')
+    surroundings()
+
+
+def check():
+    """Writes everything again and says which saved file was old. Leaves the newest files."""
+    names = [HOME / 'data' / f'{n}.csv' for n in ('moves', 'pieces', 'around')]
+    read = lambda n: n.read_bytes().replace(b'\r', b'') if n.exists() else b''  # noqa: E731
+    before = {n: read(n) for n in names}
+    main()
+    old = [n.name for n in names if read(n) != before[n]]
+    print('files of the axis program that were old:', ', '.join(old) or 'none')
+    return cell.check() or bool(old)
+
+
+if __name__ == '__main__':
+    sys.exit(check() if '--check' in sys.argv else main())

@@ -1,0 +1,153 @@
+part,by,how
+Bed tube west south,Sill,"welded, then the seats of the rails are milled"
+Bed tube east south,Sill,"welded, then the seats of the rails are milled"
+Bed tube west north,Sill,"welded, then the seats of the rails are milled"
+Bed tube east north,Sill,"welded, then the seats of the rails are milled"
+End beam,Bed tube east south,welded
+Leg,Bed tube west south,welded
+Foot,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
+Leg,Foot,set by its screw until all four carry
+Leg gusset,Leg,welded
+Leg 2,Bed tube east south,welded
+Foot 2,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
+Leg 2,Foot 2,set by its screw until all four carry
+Leg gusset 2,Leg 2,welded
+Leg 3,Bed tube west north,welded
+Foot 3,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
+Leg 3,Foot 3,set by its screw until all four carry
+Leg gusset 3,Leg 3,welded
+Leg 4,Bed tube east north,welded
+Foot 4,shelf,"stands on the tunnel over one of its bearers, with a bolt through it"
+Leg 4,Foot 4,set by its screw until all four carry
+Leg gusset 4,Leg 4,welded
+Leg brace,Leg,welded
+Leg brace 2,Leg 2,welded
+Table block,Table rail,runs on it
+Table block 2,Table rail,runs on it
+Table block 3,Table rail,runs on it
+Table block 4,Table rail 2,runs on it
+Table block 5,Table rail 2,runs on it
+Table block 6,Table rail 2,runs on it
+Table strip,Table,glued and pinned
+Table strip 2,Table,glued and pinned
+Contact block,Stop,two M3
+Table strip 3,Table,glued and pinned
+Table strip 4,Table,glued and pinned
+Contact block 2,Stop,two M3
+Guide,Table,M3 from below
+Guide 2,Table,M3 from below
+Guide 3,Table,M3 from below
+Spare bit,Bit rack,stands in it
+Spare bit 2,Bit rack,stands in it
+Spare bit 3,Bit rack,stands in it
+Spare bit 4,Bit rack,stands in it
+Spare bit 5,Bit rack,stands in it
+X nut,X screw,runs on it
+X bearing left,X bearing block left,pressed in
+X screw,X bearing left,slides in it
+X bearing right,X bearing block right,"pressed in, held by a ring"
+X screw,X bearing right,shoulder and nut
+X coupling,X motor,clamped on the shaft
+Tray,Table,"lies on two strips, a spring and the stop hold it"
+Carriage block,Beam rail,runs on it
+Carriage block 2,Beam rail,runs on it
+Carriage block 3,Beam rail 2,runs on it
+Carriage block 4,Beam rail 2,runs on it
+Y nut,Y screw,runs on it
+Y bearing,Y bearing block south,pressed in
+Y screw,Y bearing,clamped between two nuts
+Y bearing 2,Y bearing block north,pressed in
+Y screw,Y bearing 2,clamped between two nuts
+Y pulley,Y screw,clamped
+Y motor pulley,Y motor,clamped
+Y belt,Y pulley,runs on it
+Y belt 2,Y pulley,runs on it
+Gripper block,Gripper rail,runs on it
+Gripper block 2,Gripper rail,runs on it
+Gripper nut,Gripper screw,runs on it
+Gripper bearing,Gripper bearing block,pressed in
+Gripper screw,Gripper bearing,clamped between two nuts
+Gripper pulley,Gripper screw,clamped
+Gripper motor pulley,Gripper lift motor,clamped
+Gripper belt,Gripper pulley,runs on it
+Gripper belt 2,Gripper pulley,runs on it
+Jaw screw block,Gripper body,two M4 along x into the body
+Jaw screw bearing,Jaw screw block,"pressed in, held by a lid"
+Jaw screw,Jaw screw bearing,"clamped between a shoulder and a nut, without play"
+Jaw screw bush,Gripper body,two M3 in its end
+Grip motor plate,Jaw screw bush,two M4 along x into the body
+Grip motor,Grip motor plate,four M3
+Grip coupling,Grip motor,clamped
+Jaw block,Jaw rail,runs on it
+Jaw,Jaw screw,runs on it
+Jaw block 2,Jaw rail,runs on it
+Jaw 2,Jaw screw,runs on it
+Upright block,Upright rail,runs on it
+Upright block 2,Upright rail,runs on it
+Upright nut,Upright screw,runs on it
+Upright bearing,Upright bearing block,pressed in
+Upright screw,Upright bearing,clamped between two nuts
+Upright pulley,Upright screw,clamped
+Upright motor pulley,Upright lift motor,clamped
+Upright belt,Upright pulley,runs on it
+Upright belt 2,Upright pulley,runs on it
+Upright motor,Upright gear,four long M3
+Upright torque ring,Upright bracket,three M3
+Upright bit holder,Upright gear,clamped on the shaft of the gear
+Upright bit,Upright bit holder,magnet and ball
+Side block,Side rail,runs on it
+Side block 2,Side rail,runs on it
+Side nut,Side screw,runs on it
+Side bearing,Side bearing block,pressed in
+Side screw,Side bearing,clamped between two nuts
+Side pulley,Side screw,clamped
+Side motor pulley,Side lift motor,clamped
+Side belt,Side pulley,runs on it
+Side belt 2,Side pulley,runs on it
+Side motor,Side gear,four long M3
+Side torque ring,Side bracket,three M3
+Side head,Side torque ring,screwed to the ring
+Side bevel gears,Side head,on two small bearings each
+Side bit holder,Side bevel gears,on the shaft of the second wheel
+Side bit,Side bit holder,magnet and ball
+Probe actuator,Probe holder,two M3
+Probe rod,Probe holder,slides in a bush
+Probe body,Probe rod,thread M6
+Probe,Probe body,thread M3
+Camera,Camera arm,two M3
+Porch arm,Bed tube east south,welded
+Porch strip,Porch arm,glued and pinned
+Porch arm 2,Bed tube east south,welded
+Porch strip 2,Porch arm 2,glued and pinned
+Puller post south,Bed tube east south,welded
+Puller post north,Bed tube east north,welded
+Puller beam,Puller post south,two M5 into nuts in the tube
+Puller beam,Puller post north,two M5 into nuts in the tube
+Puller block,Puller rail,runs on it
+Hook actuator,Puller car,two M3
+Hook,Puller car,slides in its slot
+Pull motor bracket,Puller beam,two M4 from the side
+Pull motor,Pull motor bracket,four M3 from below
+Pull pulley,Pull motor,clamped
+Pull idler,Puller beam,on a pin
+Pull belt,Pull pulley,"runs on it, clamped to the car"
+Pull belt 2,Pull pulley,"runs on it, clamped to the car"
+Housing floor,Bed tube west south,angles and rivets
+Housing front,Housing floor,rivets and a felt edge
+Housing back,Housing floor,rivets and a felt edge
+Housing left,Housing front,rivets
+Housing right,Housing front,rivets
+Housing roof left,Housing front,rivets
+Housing roof right,Housing front,rivets
+Housing hood,Housing front,rivets
+Housing hood left,Housing front,rivets
+Housing hood right,Housing front,rivets
+Hatch,Housing front,"hinge above, opened from outside with a ladder"
+Shutter,Housing front,runs in two plastic guides
+Shutter guide,Housing front,rivets
+Shutter guide 2,Housing front,rivets
+Shutter guide 3,Housing front,rivets
+Shutter bracket,Puller post south,welded
+Shutter motor,Shutter bracket,four M3 from below
+Shutter wheel,Shutter motor,clamped on the shaft
+Control box,Bed tube east south,two straps

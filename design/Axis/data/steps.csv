@@ -1,0 +1,72 @@
+step,by_hand_h,poor,expected,best
+linear unit,29.17,2.42,4.83,7.25
+rail,27.33,17.03,21.53,24.07
+straight rail,21.0,3.65,6.65,9.5
+ball screw and nut,19.33,3.53,6.18,8.83
+bracket made carriage,17.73,4.48,7.67,10.73
+straight linear unit,17.5,0.0,0.0,0.0
+bracket made unit,14.53,0.0,0.0,0.0
+motor plate,11.47,4.93,6.91,8.88
+bracket made rail,11.47,0.0,0.0,0.0
+pulley,10.42,3.53,5.74,7.51
+coupling,9.7,2.37,3.95,6.32
+bearing block,8.5,0.0,1.17,2.34
+rail bar,8.3,0.0,0.0,0.0
+screw bearing,7.73,3.53,5.3,6.36
+belt,7.7,1.14,2.28,3.42
+carriage,7.33,2.6,4.1,5.47
+whole actuator,6.8,0.0,0.0,0.0
+bracket made fixed block,6.67,0.0,0.0,0.0
+gearbox,6.33,0.63,1.28,1.83
+rack,5.5,0.85,2.0,3.0
+bracket made nut,5.47,1.04,1.82,2.6
+small part,4.33,1.51,2.27,3.02
+bracket made rack,3.33,0.0,0.0,0.0
+bracket made motor,2.67,0.43,0.89,1.27
+bracket made free block,2.4,0.0,0.0,0.0
+bearing sleeve,2.33,0.0,0.0,0.0
+pinion,2.2,0.51,1.0,1.6
+belt cover,2.03,1.06,1.59,1.77
+pulley shaft,1.87,0.28,0.56,0.84
+pulley bearing,1.87,0.7,1.05,1.26
+free screw bearing,1.8,0.0,0.0,0.83
+belt clamps,1.33,0.0,0.0,0.0
+idler pulley,1.1,0.0,0.0,0.0
+bracket made belt clamp,1.07,0.0,0.0,0.0
+bracket made pulley block,1.07,0.0,0.0,0.0
+bracket plain rail,1.0,0.0,0.0,0.0
+bracket plain carriage,0.95,0.29,0.47,0.67
+bracket plain nut,0.85,0.0,0.0,0.0
+whole drive,0.8,0.0,0.0,0.0
+straight ball screw and nut,0.75,0.0,0.0,0.0
+straight rack,0.75,0.05,0.12,0.2
+bracket plain free block,0.45,0.0,0.0,0.0
+centring ring,0.42,0.0,0.0,0.0
+shaft bearing,0.4,0.0,0.0,0.0
+idler bearing,0.4,0.0,0.0,0.0
+bracket plain fixed block,0.4,0.0,0.0,0.0
+bracket plain rack,0.4,0.0,0.0,0.0
+reducing bush,0.37,0.07,0.17,0.27
+bracket plain unit,0.35,0.0,0.0,0.0
+gearhead ring,0.3,0.0,0.0,0.0
+line shaft,0.2,0.0,0.0,0.0
+control board,0.2,0.0,0.0,0.0
+bracket made tie to carriage of Y linear motor1,0.13,0.0,0.0,0.0
+bracket made tie to Home switch,0.13,0.0,0.0,0.0
+bracket made tie to unit of X motor,0.13,0.0,0.0,0.0
+bracket made tie to the new piece,0.13,0.0,0.0,0.0
+bracket made tie to Fork tie,0.13,0.0,0.0,0.0
+bracket made tie to Registration scope,0.13,0.0,0.0,0.0
+bracket made tie to DatumEye,0.13,0.0,0.0,0.0
+rack and pinion,0.1,0.0,0.0,0.0
+second brake,0.1,0.0,0.0,0.0
+tool carriage,0.1,0.0,0.0,0.0
+bracket plain tie to Seat switch,0.05,0.0,0.0,0.0
+bracket plain tie to Web0,0.05,0.0,0.0,0.0
+bracket plain tie to Web1,0.05,0.0,0.0,0.0
+bracket plain tie to Offset,0.05,0.0,0.0,0.0
+bracket plain tie to the new piece,0.05,0.0,0.0,0.0
+bracket plain motor,0.05,0.0,0.0,0.0
+bracket plain tie to H-Datum-fixture_strap strap,0.05,0.0,0.0,0.0
+bracket plain tie to drawbar,0.05,0.0,0.0,0.0
+bracket plain tie to Belt dog,0.05,0.0,0.0,0.0
