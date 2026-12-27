@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F161, F169 and F173 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112, F113, F144, F145, F148, F149, F161, F169 and F173, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F161, F169, F173 and F182 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112, F113, F144, F145, F148, F149, F161, F169 and F173, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
 
 | Finding | What is missing |
 |---|---|
@@ -34,6 +34,7 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140,
 | F149 Aluminium dust and steel dust in the gauge cell | A hose, a filter and a brush for each metal, suction that is watched, and a competent person who judges the dust |
 | F161 The axis cell is not in the safety circuit and stands 2 m high | Locks in two channels for hatch, shutter and lift that stop all motors, also the one under test, signed. A platform in place of a ladder. The cell stays unplugged until then |
 | F169 The lock and the brake of the tray lift are not in the safety circuit | A stop circuit that cuts the motor when the door is open, and a drawing that shows what a hand can reach, both signed. The lift stays unplugged until then |
+| F182 The door to the aisle opened against its own steps | Door, steps and the higher guard are drawn and calculated. A competent person has to sign steps and railing |
 | F140 A hanging axis on our step drive D4 can fall when it is switched on | The program now catches the rotor from every place, in the simulation only. 100 starts on a bench. Until then no axis that hangs runs on a D4 |
 | F173 Without its encoder plug a hanging axis falls when our step drive switches it on | D4 has to see that the encoder is there before it opens the brake, tried in the simulation and 20 times on a bench. Until then no axis that hangs runs on a D4 |
 

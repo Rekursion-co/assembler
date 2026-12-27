@@ -447,8 +447,9 @@ def wire(R, W, lab, pid, u, c, I):
     )
 
 
-# --- central cabinets: north side, outside the enclosure, Position of the middle, room for motors (28 drives of 39 mm in two rows)
-CAB = {'D1': (1300, 3400, 1350, 112), 'D2': (2900, 3400, 1350, 112)}
+# --- central cabinets: north side, outside the enclosure, on the stands of guard.py. Position of the middle, room for motors (28 drives of 39 mm in two rows)
+# To their left the back door of the guard opens, to their right people load the mill cell: src/floor.py checks it
+CAB = {'D1': (1420, 3400, 1350, 112), 'D2': (2900, 3400, 1350, 112)}
 POWER = (4300, 3400, 1350)
 STEPS = (3.0, 5.0, 10.0)  # cable lengths sold, m
 

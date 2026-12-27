@@ -1760,6 +1760,16 @@ fn gauge() -> Vec<Fault> {
         "gauging.hooks",
     );
     plant(
+        "an arm of the key made of 0.7 mm sheet",
+        shapes,
+        every(|r| {
+            if &r["name"] == "Key arm" {
+                more("y1", -4.3)(r);
+            }
+        }),
+        "gauging.pull",
+    );
+    plant(
         "a hatch bar of half the thickness",
         shapes,
         every(|r| {

@@ -2,6 +2,7 @@ id,tier,needs,command,area,question,blind_spot
 plant,quick,python,Control/build_plant.py,control,Can the control plan be built from the design tables?,Axes missing from the plan were not reported. Model process.axes_commanded now does that
 sweep,quick,rust,sweep,motion,Does anything collide during the recorded moves?,"Parts are boxes. Nothing bends, and cables and hoses are not in the model. It notices 431 of 1,070 moves that go 40 mm too far. The others end in free space or at a body that `stages`, `units` or `feeds` looks at"
 guard,quick,python,src/guard.py,safety,Is the guard complete and stiff enough?,Does not test the door switches
+floorplan,quick,python,src/floor.py --check,safety,"Can every door of the guard and of the cabinets open, does everything round the line have a place, and are the hoses long enough?","No room has been measured, and the sizes of both extractors are assumed"
 places,quick,python,src/slidein.py,mechanical,Does every small actuator have a mechanism with room for it?,Did not test whether the slide stays in its guide. Model tolerance.guide_engagement now does
 forces,quick,python,src/forces.py,motion,Is each process force within what its drive can give?,Process forces are calculated and not measured
 safety,quick,python,src/safety.py,safety,"Do stop times, brakes and failure rates meet their targets?",Uses published figures. safetylogic plays the circuit itself
@@ -25,7 +26,7 @@ stepdrive,quick,python,Control/test_drive_setup.py,control,Are both makes of the
 screen,quick,python,Control/screen.py --test,control,Does the operator page work?,
 release,quick,python,Control/release.py --test,safety,Does the line stay off as long as one signature is missing or no longer valid?,Trusts the names that are typed in. Whoever wants to can remove the lock
 check,standard,python,src/check.py,whole design,Do all tables agree with each other? Plants 17 faults of its own,Only the relations somebody thought of
-neighbours,standard,python,src/neighbours.py,motion,Can neighbouring machines collide or lock each other out?,
+neighbours,standard,python,src/neighbours.py,motion,"Can neighbouring machines collide or lock each other out, and does any move meet the guard?",
 drawings,standard,release,src/drawcheck.py,making,Do 1016 drawing sheets agree with the solids?,"Machine parts and frame only. Brackets, drive parts, holders, slides, units and feeds are in the check sheets"
 sheets,full,release,src/sheetcheck.py --dry,making,"Does every line of the 1715 sheets of brackets, drive parts, holders, slides, units and feeds agree with the solid, and is every bore, step, fit and thread on them?",Whether a size needs a limit where the tables name none
 sheetfaults,full,release,src/sheetcheck.py --test,making,Does the check of those sheets notice 11 kinds of planted faults?,Same author as the sheets. The two share no code
@@ -98,6 +99,7 @@ madeproduct,standard,rust,madeproduct,physics,Does one product get through the w
 motorcell,quick,python,Motors/src/program.py --check,mechanical,Do the saved parts and moves of the motor cell belong to the scripts that write them?,Only that they are the newest. The models motorcell and motormaking look whether they work
 millcell,quick,python,Mill/src/program.py --check,mechanical,Do the saved parts and moves of the mill cell belong to the scripts that write them?,Only that they are the newest. The models millcell and milling look whether they work
 longmill,quick,python,LongMill/src/program.py --check,mechanical,Do the saved parts and moves of the long mill belong to the scripts that write them?,"Only that they are the newest. The models longmill, long_chatter and long_milling look whether they work"
+shoplist,quick,python,Mill/src/shop.py --check,making,"Does every outlined part belong to one of our two mills or to the order list of a shop, with a reason?","Not whether a shop takes the order, and no quote has been asked for"
 extractor,quick,python,Extractor/src/cell.py --check,mechanical,Do the saved parts of the extractor belong to the script that writes them?,Only that they are the newest. The models extractor and fast look whether it works
 lathecell,quick,python,Lathe/src/program.py --check,mechanical,Do the saved parts and moves of the lathe cell belong to the scripts that write them?,Only that they are the newest. The model turning looks whether they work
 gaugecell,quick,python,Gauge/src/program.py --check,mechanical,Do the saved parts and moves of the gauge cell belong to the scripts that write them?,Only that they are the newest. The model gauging looks whether they work
