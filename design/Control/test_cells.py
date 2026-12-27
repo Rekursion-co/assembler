@@ -371,7 +371,7 @@ def drops(film, n, seed):
         rig = film.before(t)
         while rig.B.now < t:
             rig.tick()
-        if rig.cell.visit:
+        if rig.cell.visit or not rig.S.run():  # before the tank is full no job has begun, so there is nothing to drop
             continue
         for m in rig.cell.m.values():
             m.stop = True

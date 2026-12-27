@@ -667,7 +667,8 @@ class Unit(R.Machine):
         if f or s.state != 'RUN' or s.latch:
             return f
         for n, g in s.guards.items():
-            if s.t < g['from'] or s.good(g, s.sees(n)):
+            good = s.good(g, s.sees(n))  # looks in any case: pulses are counted from the first moment on
+            if good or s.t < g['from']:
                 g['bad'] = 0.0
                 continue
             g['bad'] += s.dt
@@ -723,7 +724,10 @@ class Unit(R.Machine):
         return s.good(r, s.sees(r['what'])) or s._late(r) and s.fail(r)
 
     def _guard(s, r, new):
-        s.guards[r['what']] = r | {'bad': 0.0, 'from': s.t + r.get('grace', 0.0)}
+        g = r.get('grace', 0.0)
+        if s.sig.get(r['what'], {}).get('kind') == 'turns' and r.get('want') and not s.sees(r['what']):
+            g = max(g, STILL)  # nobody has counted its pulses until now, the last one may be old
+        s.guards[r['what']] = r | {'bad': 0.0, 'from': s.t + g}
         return True
 
     def _free(s, r, new):
@@ -796,11 +800,13 @@ class Unit(R.Machine):
     def _squeeze(s, r, new):
         """Creeps on until the motor needs its current: the part is held. Stays there."""
         z0 = s.planned(s.job, s.k)[r['axis']]
-        if (
-            new and s.re and not s.moving
-        ):  # after a stop: from where the part holds the axis, not from where it wanted to go
+        if new and not s.moving:
             a = s.cfg['axes'][r['axis']]
-            s.goal[r['axis']] = round(s.bus.position(a['drives'][0]) / a['per_mm'], 3)
+            at = round(s.bus.position(a['drives'][0]) / a['per_mm'], 3)
+            if s.re or abs(at - s.goal[r['axis']]) > 0.1:
+                s.goal[r['axis']] = (
+                    at  # after a stop: from where the part holds the axis, not from where it wanted to go
+                )
         z = s.goal[r['axis']]
         v = s.sees(r['what'])
         if v is None or r.get('high') is not None and v > r['high']:
@@ -950,10 +956,11 @@ class Unit(R.Machine):
         s.regs, s.guards = {}, {}
 
     def _reference(s):
-        a = s.cfg['axes'][s.refs[0]]
+        n = s.refs[0]
+        a = s.cfg['axes'][n]
         d = a['drives'][0]
-        if s.phase > 2 and s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm']) > 0.3:
-            return  # the power went away on the last piece: it stands, but not at home. The stop follows in the next round
+        if s.phase and s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm'] - s.moving.get(n, 0.0)) > 0.3:
+            return  # the power went away on this piece: it stands, but not where it was sent. The stop follows in the next round
         super()._reference()
 
     def _run(s, seq):
