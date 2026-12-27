@@ -769,6 +769,24 @@ fn count(d: &Design, case: &str) -> (BTreeMap<String, Hours>, usize) {
     (out, kinds.len())
 }
 
+/// Price of the cell in US$ with freight and reserve, of its share of the lift, and of what it wears out for one line.
+pub fn cost(d: &Design) -> [f64; 3] {
+    let more = d.rows("Axis/inputs/more.csv");
+    let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));
+    let mut parts = 0.0;
+    for r in d.rows("Axis/data/parts.csv").iter() {
+        parts += match &r["make"] {
+            "buy" => r.f("usd").max(0.0),
+            _ if r["material"].starts_with("EN AW") => r.f("kg") * kg("aluminium") * 1.4,
+            _ => r.f("kg") * kg("steel") * 1.4,
+        };
+    }
+    let sum = |how: &str| more.iter().filter(|r| &r["how"] == how).map(|r| r.f("pieces") * r.f("usd")).sum::<f64>();
+    // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line. The lift has them in its price
+    let whole = 1.2 * 1.127;
+    [(parts + sum("cell")) * whole, sum("lift"), sum("line") * whole]
+}
+
 fn work(c: &Cell, d: &Design) -> Vec<Finding> {
     let g = |n: &str| p(d, n);
     // the played moves against the seconds of the list
@@ -825,21 +843,8 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
     }
     let all: f64 = d.rows("Stages/time.csv").iter().map(|r| r.f("fit_h")).sum();
     // price
-    let more = d.rows("Axis/inputs/more.csv");
-    let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));
-    let mut parts = 0.0;
-    for r in d.rows("Axis/data/parts.csv").iter() {
-        parts += match &r["make"] {
-            "buy" => r.f("usd").max(0.0),
-            _ if r["material"].starts_with("EN AW") => r.f("kg") * kg("aluminium") * 1.4,
-            _ => r.f("kg") * kg("steel") * 1.4,
-        };
-    }
-    let sum = |how: &str| more.iter().filter(|r| &r["how"] == how).map(|r| r.f("pieces") * r.f("usd")).sum::<f64>();
-    // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line. The lift has them in its price
-    let whole = 1.2 * 1.127;
-    let cell = (parts + sum("cell")) * whole;
-    let price = cell + sum("lift");
+    let [cell, lift, wear] = cost(d);
+    let price = cell + lift;
     // both sides with the crew that is cheapest for them
     let runs = d.rows("Axis/data/saving.csv");
     let pay = |gauge: &str, case: &str| {
@@ -850,7 +855,7 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
     let mut lines = Worst::most();
     let mut each = vec![];
     for gauge in ["no", "yes"] {
-        let saves = |case: &str| pay(gauge, "by hand") - pay(gauge, case) - sum("line") * whole;
+        let saves = |case: &str| pay(gauge, "by hand") - pay(gauge, case) - wear;
         let (first, later) = (saves("expected, first"), saves("expected, later"));
         let n = if first >= price { price / first } else { 1.0 + (price - first) / later };
         let with = if gauge == "yes" { "with" } else { "without" };
@@ -873,7 +878,7 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
             .worst(format!("{cell_h:.0} h, ready {:.0} % of the time", 100.0 * g("ready")))
             .basis("two trays wait in it at most, so it works little at night. Limit: a third of the time in which a line is built"),
         most("fitting.parts_price", "Price of the axis cell with its share of the lift", round(price, 0), "US$", 4500.0)
-            .worst(format!("US${cell:.0} for the cell, US${:.0} for the lift", sum("lift")))
+            .worst(format!("US${cell:.0} for the cell, US${lift:.0} for the lift"))
             .basis("data/parts.csv and inputs/more.csv, with freight and 20 % reserve. Many prices are guesses")
             .note("It replaces no bought part, so it comes on top of the parts of a line (finding F111)"),
         most("fitting.saving", "Lines until the pay that is saved covers the price", lines.value().map(|v| round(v, 2)), "lines", g("paid_lines"))

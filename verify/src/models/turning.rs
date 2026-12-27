@@ -841,7 +841,9 @@ fn work(d: &Design) -> Vec<Finding> {
     ]
 }
 
-fn price(d: &Design) -> Vec<Finding> {
+/// Price of the cell in US$, of the bought units and screws that fall away, and of the material for our own. All with
+/// freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line.
+pub fn cost(d: &Design) -> [f64; 3] {
     let more = d.rows("Lathe/inputs/more.csv");
     let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));
     let lines = d.rows("data/cost_lines.csv");
@@ -859,12 +861,19 @@ fn price(d: &Design) -> Vec<Finding> {
         steps += (!a["motor"].starts_with("M60")) as u8 as f64;
     }
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();
-    // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line
     let whole = 1.2 * 1.127;
     let cell = (parts + extra + (steps / 4.0_f64).ceil() * listed("CL57E-4A").f("each_USD")) * whole;
     let bill = d.rows("Linear/data/bill.csv");
     let sum = |n: &str| bill.iter().map(|r| r.f(n)).sum::<f64>() * whole;
-    let (bought, material) = (sum("bought_usd"), sum("material_usd"));
+    [cell, sum("bought_usd"), sum("material_usd")]
+}
+
+fn price(d: &Design) -> Vec<Finding> {
+    let [cell, bought, material] = cost(d);
+    let whole = 1.2 * 1.127;
+    let lines = d.rows("data/cost_lines.csv");
+    let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
+    let bill = d.rows("Linear/data/bill.csv");
     let units = bill.iter().filter(|r| &r["kind"] == "unit").count() as f64;
     let screws = bill.len() as f64 - units;
     let g = |n: &str| p(d, n);

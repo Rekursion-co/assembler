@@ -291,7 +291,11 @@ fn accept(d: &Design, done: &[Done], old: &BTreeMap<String, Row>, bad: &HashSet<
     no.is_empty()
 }
 
-fn write<const N: usize>(path: &std::path::Path, head: &[&str; N], lines: impl Iterator<Item = impl AsRef<[String]>>) {
+pub fn write<const N: usize>(
+    path: &std::path::Path,
+    head: &[&str; N],
+    lines: impl Iterator<Item = impl AsRef<[String]>>,
+) {
     let mut w = csv::Writer::from_path(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     w.write_record(head).unwrap();
     lines.for_each(|l| w.write_record(l.as_ref()).unwrap());

@@ -468,8 +468,30 @@ fn winding(d: &Design, all: &[Core]) -> Vec<Finding> {
     ]
 }
 
-/// Price of the material of one set, and of the whole line that makes its motors itself.
-fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
+/// Prices before freight and reserve in US$, and masses in kg.
+struct Money {
+    cell: f64,
+    first: f64,  // of the cell: its first motors
+    drives: f64, // of the cell: step drives
+    material: f64,
+    bought: f64, // motors that need not be bought
+    steel: f64,
+    copper: f64,
+}
+
+impl Money {
+    /// What a line costs more with the cell. Freight, duty and spares of 12.7 % and the reserve of 20 % go with the parts.
+    fn more(&self) -> f64 {
+        (self.cell + self.material - self.bought) * 1.2 * 1.127
+    }
+}
+
+/// What a line costs more, with freight and reserve, when the cell stands in it and makes its motors.
+pub fn more(d: &Design) -> f64 {
+    money(d, &cores(d)).more()
+}
+
+fn money(d: &Design, all: &[Core]) -> Money {
     let p = |n: &str| process(d, n);
     let parts = d.rows("Motors/inputs/motor_parts.csv");
     let metal = d.rows("Motors/inputs/material.csv");
@@ -518,11 +540,16 @@ fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
     }
     let more: f64 = metal.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("usd")).sum();
     let drives = (steps / 4.0_f64).ceil() * listed("CL57E-4A");
-    let cell = cell + more + first + drives;
+    Money { cell: cell + more + first + drives, first, drives, material, bought, steel, copper }
+}
+
+/// Price of the material of one set, and of the whole line that makes its motors itself.
+fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
+    let m = money(d, all);
+    let Money { cell, first, drives, material, bought, steel, copper } = m;
     let total =
         d.rows("data/cost_parts_only.csv").iter().find(|r| &r["what"] == "Total").map_or(f64::NAN, |r| r.f("mid_USD"));
-    // freight, duty and spares of 12.7 % and the reserve of 20 % go with the parts
-    let line = total + (cell + material - bought) * 1.2 * 1.127;
+    let line = total + m.more();
     vec![
         most("motormaking.price_set", "Material for all motors of one line over the price of the bought ones", material / bought, "x", 0.8)
             .worst(format!("US${material:.0} against US${bought:.0}, {steel:.0} kg of strip, {copper:.1} kg of wire"))
@@ -533,7 +560,7 @@ fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
             .worst(format!("cell US${cell:.0}, motors US${:.0} cheaper for each line", bought - material))
             .basis("the same prices, before freight and reserve on both sides")
             .note("Work of the people is not counted"),
-        most("motormaking.price_line", "Price of the parts of one line with the motor cell and own motors", round(line, 0), "USD", 162_075.0)
+        most("motormaking.price_line", "Price of the parts of one line with the motor cell, own motors and no other cell", round(line, 0), "USD", 162_075.0)
             .worst(format!("cell US${cell:.0}, of it US${first:.0} for its first motors and US${drives:.0} for step drives"))
             .basis("data/cost_parts_only.csv, with freight and 20 % reserve on what is added and left out")
             .note("Over the limit since the 81 motor cables made here are counted (finding F111). Laser and cutting head are guesses (F109)"),

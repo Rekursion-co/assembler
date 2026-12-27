@@ -771,6 +771,24 @@ fn forces(c: &Cell, d: &Design) -> Vec<Finding> {
 
 // --- time and price
 
+/// Price of the cell in US$ with freight and reserve, and that of what it wears out for one line.
+pub fn cost(d: &Design) -> (f64, f64) {
+    let more = d.rows("Gauge/inputs/more.csv");
+    let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));
+    let mut parts = 0.0;
+    for r in d.rows("Gauge/data/parts.csv").iter() {
+        parts += match &r["make"] {
+            "buy" => r.f("usd").max(0.0),
+            _ if r["material"].starts_with("EN AW") => r.f("kg") * kg("aluminium") * 1.4,
+            _ => r.f("kg") * kg("steel") * 1.4,
+        };
+    }
+    let sum = |how: &str| more.iter().filter(|r| &r["how"] == how).map(|r| r.f("pieces") * r.f("usd")).sum::<f64>();
+    // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line
+    let whole = 1.2 * 1.127;
+    ((parts + sum("cell")) * whole, sum("line") * whole)
+}
+
 /// Seconds for one part: fetch, look, air, two sides, corners, turning over, ten touches.
 fn seconds(d: &Design, s: &Size, holes: f64) -> f64 {
     let g = |n: &str| p(d, n);
@@ -850,22 +868,9 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
     let cases = d.rows("Gauge/data/saving.csv");
     let case = |n: &str| cases.iter().find(|r| r["case"].starts_with(n));
     let line = case("gauge").map_or(f64::NAN, |r| r.f("days_p95"));
-    let more = d.rows("Gauge/inputs/more.csv");
-    let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));
-    let mut parts = 0.0;
-    for r in d.rows("Gauge/data/parts.csv").iter() {
-        parts += match &r["make"] {
-            "buy" => r.f("usd").max(0.0),
-            _ if r["material"].starts_with("EN AW") => r.f("kg") * kg("aluminium") * 1.4,
-            _ => r.f("kg") * kg("steel") * 1.4,
-        };
-    }
-    let sum = |how: &str| more.iter().filter(|r| &r["how"] == how).map(|r| r.f("pieces") * r.f("usd")).sum::<f64>();
-    // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line
-    let whole = 1.2 * 1.127;
-    let cell = (parts + sum("cell")) * whole;
+    let (cell, wear) = cost(d);
     let pay = |n: &str| case(n).map_or(f64::NAN, |r| r.f("pay_usd"));
-    let saves = pay("by hand") - pay("gauge") - sum("line") * whole;
+    let saves = pay("by hand") - pay("gauge") - wear;
     vec![
         most(
             "gauging.pace",

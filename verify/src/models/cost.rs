@@ -1,9 +1,12 @@
 //! Cost: does the price stay inside the limit, does it cover everything that is wired, and how much of it is a guess?
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+use std::sync::Arc;
 
+use super::{fitting, gauging, milling, motormaking, turning};
 use crate::judge::{Finding, least, most, none};
-use crate::table::{Design, found, num, re};
+use crate::runner;
+use crate::table::{Design, Edit, found, num, re};
 
 const LIMIT: f64 = 162_075.0; // US dollars, set by the owner as 250,000 Australian dollars. Parts of one line, without tools, workshop and work
 
@@ -129,8 +132,152 @@ fn module_pays(d: &Design) -> Finding {
     }
 }
 
+/// One step on the way from the line that buys everything to the line that is planned.
+struct Step {
+    state: &'static str, // planned: decided by the owner. proof first: decided, but a finding forbids it today. open: not decided
+    what: String,
+    usd: f64, // with freight and reserve. Below zero: the line gets cheaper
+    needs: &'static str,
+}
+
+/// Every cell and every board that changes the price of the parts, each from its own tables.
+fn steps(d: &Design) -> Vec<Step> {
+    let all = d.rows("data/cost_parts_only.csv");
+    let bought = all.iter().find(|r| &r["what"] == "Total").map_or(f64::NAN, |r| r.f("mid_USD"));
+    // reserve of 20 % on everything, freight, duty and spares of 17 % on what comes ready-made
+    let ready = 1.2 * 1.17;
+    let from = |file: &str, name: &str| {
+        let t = d.rows(file);
+        t.iter().find(|r| &r["name"] == name).map_or(f64::NAN, |r| r.f("value"))
+    };
+    let saves = |kind: &str| from(&format!("../electronics/{kind}/savings.csv"), "saving.first_factory_USD") * ready;
+    let n22: f64 = (d.rows("Modules/N22/price.csv").iter().filter(|r| &r["group"] != "total"))
+        .map(|r| r.f("USD") * if &r["group"] == "bought" { ready } else { 1.2 })
+        .sum();
+    // D4 may not carry an axis that can fall before F140 is solved. One such axis keeps the whole bought drive
+    let up: BTreeSet<String> =
+        d.rows("data/axes.csv").iter().filter(|a| &a["dir"] == "z").map(|a| a["axis"].into()).collect();
+    let mut drives: BTreeMap<String, bool> = BTreeMap::new();
+    for r in d.rows("Electrical/drives.csv").iter().filter(|r| r["motor"].starts_with("CS-")) {
+        let one = r["drive"].rsplit_once('.').map_or(&r["drive"], |(a, _)| a);
+        *drives.entry(one.into()).or_default() |= up.contains(&r["axis"]);
+    }
+    let falls = drives.values().filter(|f| **f).count() as f64;
+    let lines = d.rows("data/cost_lines.csv");
+    let old = lines.iter().find(|l| &l["name"] == "CL57E-4A").map_or(f64::NAN, |l| l.f("each_USD"));
+    let table = "../electronics/D4/savings.csv";
+    let ours = from(table, "d4.first_factory_USD") / from(table, "boards.all");
+    // the brake relays and the brake choppers stay as long as one bought drive needs them, and one board is a spare
+    let safe = ((drives.len() as f64 - falls) * (old - ours) - ours) * ready;
+    // the same cells with our board at the place of each bought drive
+    let own = d.with(
+        "data/cost_lines.csv",
+        Edit::Rows(Arc::new(move |t| {
+            t.iter_mut().filter(|r| &r["name"] == "CL57E-4A").for_each(|r| r.set("each_USD", ours));
+        })),
+    );
+    let lathe = |d: &Design| {
+        let [cell, bought, material] = turning::cost(d);
+        cell + material - bought
+    };
+    let axis = |d: &Design| {
+        let [cell, lift, _] = fitting::cost(d);
+        cell + lift
+    };
+    let big = |d: &Design| motormaking::more(d) + milling::cost(d).0;
+    let step = |state, what: &str, usd, needs| Step { state, what: what.into(), usd, needs };
+    vec![
+        step("planned", "Everything bought, no cell", bought, "prices of data/cost_lines.csv confirmed"),
+        step("planned", "Motor cell, and the motors that it makes", motormaking::more(d), "trials P12 to P15"),
+        step("planned", "Mill cell", milling::cost(d).0, "trials P16 to P18"),
+        step("planned", "Gauge cell", gauging::cost(d).0, "trials P24 and P25"),
+        step("planned", "Axis cell with its share of the tray lift", axis(d), "trials P29 and P30"),
+        step("planned", "Rail boards R1", -saves("R1"), "findings F124, F126 and F139"),
+        step(
+            "planned",
+            &format!("Step drives D4 where no axis can fall, {} of {}", drives.len() as f64 - falls, drives.len()),
+            -safe,
+            "findings F123, F124, F125 and F126",
+        ),
+        step(
+            "planned",
+            "Our own sensors, and N22 that calibrates them",
+            n22 - saves("T1") - saves("G1") - saves("I1") - saves("F1"),
+            "findings F127 to F135",
+        ),
+        step(
+            "proof first",
+            &format!("Step drives D4 for the other {falls}, and no more brake relays and choppers"),
+            safe - saves("D4"),
+            "finding F140: an axis can fall. Also F141 and F142",
+        ),
+        step("proof first", "Step drives D4 in motor cell and mill cell", big(&own) - big(d), "finding F140"),
+        step(
+            "open",
+            "Lathe cell with our own linear units and screws",
+            lathe(&own),
+            "trials P21 to P23, and a plan of the line with all five cells",
+        ),
+        step("open", "The axis cell waits for the second line", -axis(d), "the owner decides (F111)"),
+    ]
+}
+
+/// The steps as a table, each with the price of the line after it.
+fn plan(d: &Design) -> Vec<[String; 5]> {
+    let mut sum = 0.0;
+    (steps(d).iter())
+        .map(|s| {
+            sum += s.usd;
+            [s.state.into(), s.what.clone(), format!("{:.0}", s.usd), format!("{sum:.0}"), s.needs.into()]
+        })
+        .collect()
+}
+
+const TABLE: &str = "../planning/price_plan.csv";
+const HEAD: [&str; 5] = ["state", "what", "change_USD", "line_USD", "needs"];
+
+/// Writes the table of the steps.
+pub fn write(d: &Design) -> bool {
+    let rows = plan(d);
+    rows.iter().for_each(|r| println!("{:12}{:>8}{:>9}  {}", r[0], r[2], r[3], r[1]));
+    runner::write(&d.path(TABLE), &HEAD, rows.into_iter());
+    true
+}
+
+/// The planned line against the limit, once as far as it is allowed today and once with every step that is decided.
+fn planned(d: &Design) -> Vec<Finding> {
+    let all = steps(d);
+    let sum = |states: &[&str]| all.iter().filter(|s| states.contains(&s.state)).map(|s| s.usd).sum::<f64>();
+    let (today, whole) = (sum(&["planned"]), sum(&["planned", "proof first"]));
+    let rows = plan(d);
+    let told = d.rows(TABLE);
+    let mut bad: Vec<String> = (rows.iter().zip(told.iter()))
+        .filter(|(a, b)| HEAD.iter().zip(a.iter()).any(|(h, v)| &b[*h] != v.as_str()))
+        .map(|(a, _)| a[1].clone())
+        .collect();
+    if rows.len() != told.len() {
+        bad.push(format!("{} lines, {} expected", told.len(), rows.len()));
+    }
+    vec![
+        most(
+            "cost.plan_line",
+            "Price of the parts of one line with four cells and all our own boards and sensors",
+            crate::judge::round(whole, 0),
+            "USD",
+            LIMIT,
+        )
+        .worst(format!("US${today:.0} as long as no axis that can fall may run on our step drive"))
+        .basis("every cell and every board from its own table, with freight and reserve. planning/price_plan.csv has the steps")
+        .note("Cells: motor, mill, gauge and axis cell with tray lift. The limit stays (docs/decisions.md). What is left over is finding F111"),
+        none("cost.plan_table", "Lines of the price plan that are not up to date", "lines", &bad, 3)
+            .basis("planning/price_plan.csv against the same sum worked out here. `verify price` writes it"),
+    ]
+}
+
 pub fn run(d: &Design) -> Vec<Finding> {
-    vec![total(d), cables(d), unpriced(d), sourced(d), module_pays(d), sensors_pay(d)]
+    let mut out = vec![total(d), cables(d), unpriced(d), sourced(d), module_pays(d), sensors_pay(d)];
+    out.extend(planned(d));
+    out
 }
 
 #[cfg(test)]
@@ -143,10 +290,12 @@ mod tests {
         let d = Design::here();
         for f in run(&d) {
             println!("{}", f.line());
-            assert_ne!(f.status, Status::Fail, "{} {}", f.id, f.worst);
+            // the plan is over the limit, and that is known: finding F111. Everything else has to be right
+            assert!(f.status != Status::Fail || f.id == "cost.plan_line", "{} {}", f.id, f.worst);
         }
-        let mine: Vec<_> = faults::list().into_iter().filter(|f| f.notices == "cost.sourced").collect();
-        assert_eq!(mine.len(), 2);
+        let mine: Vec<_> =
+            faults::list().into_iter().filter(|f| ["cost.sourced", "cost.plan_table"].contains(&f.notices)).collect();
+        assert_eq!(mine.len(), 4);
         for f in mine {
             let after = run(&d.with(f.table, f.change.clone()));
             let hit = after.iter().find(|r| r.id == f.notices).expect("a result with that name");

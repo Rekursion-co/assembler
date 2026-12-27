@@ -317,10 +317,10 @@ fn price(d: &Design) -> Vec<Finding> {
     let third = listed("Third used mill, smaller").f("each_USD");
     let gain = before.f("pay_usd") - after.f("pay_usd") + third;
     vec![
-        most("milling.price_line", "Price of the parts of one line with the mill cell", round(total + cell, 0), "USD", 162_075.0)
+        most("milling.price_line", "Price of the parts of one line with the mill cell and no other", round(total + cell, 0), "USD", 162_075.0)
             .worst(format!("the cell alone US${cell:.0}, of it US${bare:.0} for parts and material"))
             .basis("data/cost_parts_only.csv and data/parts.csv, with freight and 20 % reserve")
-            .note("Over the limit of A$250,000. The limit counts parts and leaves out workshop and work, where the cell saves (finding F111)"),
+            .note("Over the limit of A$250,000. The limit counts parts and leaves out workshop and work, where the cell saves. cost.plan_line adds all cells up (finding F111)"),
         least("milling.saving", "Pay and used mill that the cell saves over its own price", round(gain / cell, 2), "x", 1.0)
             .worst(format!(
                 "US${:.0} of pay and US${third:.0} for the third used mill, against US${cell:.0}",

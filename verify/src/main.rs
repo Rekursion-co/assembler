@@ -30,6 +30,7 @@ lathe                   the same for the lathe cell of design/Lathe
 gauge                   the same for the gauge cell of design/Gauge
 axis                    the same for the axis cell of design/Axis
 lift                    the same for the tray lift of design/Lift
+price                   the price of a line step by step with cells and own boards, writes planning/price_plan.csv
 motors                  the motors that the factory makes, writes design/Motors/data
 oven [--search]         the solder recipe in the simulated oven. --search looks for a better one, --picture draws it";
 
@@ -96,6 +97,7 @@ fn main() -> ExitCode {
         }
         "axis" => models::fitting::every(&d),
         "motors" => models::maker::write(&d),
+        "price" => models::cost::write(&d),
         "oven" => oven(&d, rest),
         _ => {
             eprintln!("{HELP}");

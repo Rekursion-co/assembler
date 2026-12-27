@@ -1,0 +1,13 @@
+state,what,change_USD,line_USD,needs
+planned,"Everything bought, no cell",160478,160478,prices of data/cost_lines.csv confirmed
+planned,"Motor cell, and the motors that it makes",3834,164312,trials P12 to P15
+planned,Mill cell,11584,175896,trials P16 to P18
+planned,Gauge cell,3618,179514,trials P24 and P25
+planned,Axis cell with its share of the tray lift,3968,183482,trials P29 and P30
+planned,Rail boards R1,-7471,176011,"findings F124, F126 and F139"
+planned,"Step drives D4 where no axis can fall, 14 of 51",-1347,174664,"findings F123, F124, F125 and F126"
+planned,"Our own sensors, and N22 that calibrates them",-4797,169867,findings F127 to F135
+proof first,"Step drives D4 for the other 37, and no more brake relays and choppers",-4503,165364,finding F140: an axis can fall. Also F141 and F142
+proof first,Step drives D4 in motor cell and mill cell,-871,164494,finding F140
+open,Lathe cell with our own linear units and screws,-1600,162893,"trials P21 to P23, and a plan of the line with all five cells"
+open,The axis cell waits for the second line,-3968,158926,the owner decides (F111)

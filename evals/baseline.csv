@@ -62,6 +62,8 @@ control,PASS,,,
 cost.cables_counted,PASS,0,lower,
 cost.module_pays,PASS,6.2764,higher,
 cost.parts_total,PASS,160478,lower,
+cost.plan_line,FAIL,164494,lower,F111
+cost.plan_table,PASS,0,lower,
 cost.sensors_pay,PASS,6.2464,higher,
 cost.sourced,PASS,0,lower,
 cost.unpriced,PASS,0,lower,

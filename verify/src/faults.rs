@@ -292,6 +292,18 @@ pub fn list() -> Vec<Fault> {
         "process.axes_commanded",
     );
     plant("price goes up by a tenth", "data/cost_parts_only.csv", every(times("mid_USD", 1.1)), "cost.parts_total");
+    plant(
+        "a mill cell that got dearer after the plan",
+        "Mill/inputs/more.csv",
+        every(times("usd", 1.5)),
+        "cost.plan_table",
+    );
+    plant(
+        "a cell left out of the price plan",
+        "../planning/price_plan.csv",
+        keep(|r| !r["what"].starts_with("Motor cell")),
+        "cost.plan_table",
+    );
 
     plant(
         "board finisher with poor cameras",
