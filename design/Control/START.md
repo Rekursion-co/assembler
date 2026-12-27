@@ -106,6 +106,32 @@ The page is at `http://<control computer>:8080`. It offers *nominal* and the way
 
 **The first hot run of the oven:** no board, a person beside it, a fire blanket at hand. Then one bare board with a thermocouple on it. Compare the curve with the data sheet of your paste and change `../inputs/recipes.csv`. The curve in the file is the usual window for SAC305 paste and has been tried in the simulation only.
 
+## 8. The four cells beside the line
+
+The motor, mill, lathe and gauge cell run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it.
+
+```sh
+python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
+python simcell.py Mill --once    # the same without the page, prints what happens
+python test_cells.py             # about two minutes: jobs, stops, planted faults. --long takes about half an hour
+python cellbus.py --test         # every wire of the lists through made-up modules
+```
+
+| On the page | What it does |
+|---|---|
+| *Go*, *Pause the list* | The next job starts by itself, or not |
+| *Done here* | You have done what the page asked for. Needed again after each visit |
+| *Go on*, *Drop this job* | After a stop. A dropped job is scrap: the page says what to take out, then the axes go home over ways that were played before |
+| *It is good*, *Scrap*, *Make it again* | For a piece that the program cannot judge, for example after a power cut in its last second |
+
+**When the page asks you to open a hatch:** press *Open* at the cell, wait until the lock may open, press it again, hold it and pull. At the gauge cell one bar holds all four hatches: push it 30 mm back. Afterwards shut everything, slide the bar home, press the blue button at the cell and *Done here* on the page.
+
+**The air comes from the motor cell.** The mill has no pump. When the pressure is too low the mill waits three minutes, then it stops and says so. The laser starts no cut below 7 bar.
+
+**A job is refused** when its moves have not gone through the collision check. The list on the page says how many, and why. After a change of the tables of a cell: `python build_cells.py`.
+
+**Milling programs** are not in the repository (finding F04). Name their folder when the list is filled: `shop.first_line('path/to/programs')`.
+
 ## After a stop
 
 | What you see | What you do |
