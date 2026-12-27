@@ -1,0 +1,22 @@
+cell,table,item,pieces,usd_each,usd,why
+Motors,Motors/inputs/material.csv,control and safety,1.0,717.3,717.3,"module, two door switches, stop relay and supply: each of them stands in the new list"
+Motors,Motors/inputs/material.csv,cables,1.0,97.24,97.24,every cable stands in the new list
+Mill,Mill/inputs/more.csv,control and safety,1.0,393.4,393.4,"module, stop relay, stop button and supply"
+Mill,Mill/inputs/more.csv,cables,1.0,97.24,97.24,the same
+Mill,Mill/inputs/more.csv,drive of the spindle,1.0,229.0,229.0,the same drive
+Mill,Mill/inputs/more.csv,supply 48 V 1500 W of the spindle,1.0,400.0,400.0,the same supply
+Mill,Mill/inputs/more.csv,supply 48 V 500 W of the suction,1.0,93.89,93.89,the same supply
+Lathe,Lathe/inputs/more.csv,drive of the wheel,1.0,229.0,229.0,the same drive
+Lathe,Lathe/inputs/more.csv,drive of the work,1.0,149.0,149.0,the same drive
+Lathe,Lathe/inputs/more.csv,supply 48 V 1000 W,1.0,266.0,266.0,the same supply
+Lathe,Lathe/inputs/more.csv,control and safety,1.0,420.0,420.0,"module, stop relay, stop button"
+Lathe,Lathe/inputs/more.csv,cables,1.0,146.7,146.7,every cable stands in the new list
+Gauge,Gauge/inputs/more.csv,step drive D4,1.0,38.97,38.97,the same drive
+Gauge,Gauge/inputs/more.csv,step drive CL57E-4A,1.0,113.59,113.59,the same drive
+Gauge,Gauge/inputs/more.csv,drives of cutter and brush,2.0,15.0,30.0,the same two drives
+Gauge,Gauge/inputs/more.csv,input board,1.0,35.0,35.0,the same board
+Gauge,Gauge/inputs/more.csv,supply 48 V 240 W,1.0,75.45,75.45,a supply of 500 W takes its place
+Gauge,Gauge/inputs/more.csv,stop relay and locks,1.0,159.0,159.0,stop relay and stop button
+Gauge,Gauge/inputs/more.csv,cables,1.0,141.4,141.4,every cable stands in the new list
+Motors,Motors/inputs/starters.csv,CL57E-4A,6,113.59,681.54,"21 step motors, column drive. The new list has the same number of drives, but most of them are our D4"
+Motors,Motors/inputs/starters.csv,small drive for a motor without brushes,2,16.0,32.0,the price of the M36 there has its drive in it

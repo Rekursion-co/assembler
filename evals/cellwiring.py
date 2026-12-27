@@ -1,0 +1,453 @@
+"""Checks the electric design of the four cells from its tables alone, without the code that wrote them.
+
+python evals/cellwiring.py         one line for each mistake, exit code 1 if there is one
+python evals/cellwiring.py --test  plants mistakes and fails if one of them is not noticed
+
+It asks: Has every wire two ends that exist? Is every device connected, with plus and zero? Has every channel its wire? Does each fuse protect its wire? Do voltage drop, leakage, phases and heat stay under their limits?
+Does everything sit in a cabinet, side by side and with a terminal for each wire? Is there a way for the mains around a contactor? Does a hanging axis have a drive that may carry it?
+What it cannot see: a wrong name of a terminal at a part whose leaflet nobody has read, and a length that the real way of a cable does not have.
+"""
+
+import ast
+import collections as C
+import copy
+import csv
+import pathlib
+import re
+import sys
+
+D = pathlib.Path(__file__).resolve().parents[1] / 'design'
+rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')))
+CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+SHARED = 'Electrical/Cells'
+tree = ast.parse((D / 'src/electrical.py').read_text(encoding='utf-8'))
+AMP = {0.14: 1, 0.22: 1.5} | next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'AMP' for t in n.targets))  # fmt: skip
+RHO = 0.0195  # ohm mm2/m, copper at 50 C
+DROP = {230: 2.5, 48: 4.0, 24: 4.0, 12: 5.0}
+WAGO = 2  # wires in one terminal
+FILTER_A = 36
+RCD_MA, RCD_SHARE = 30, 0.35  # a residual current device may trip from half of its value on
+COPPER_W = 15
+num = lambda x: float(x) if x not in ('', None, 'cable') else 0.0
+STATES = {
+    'Cell may run',
+    'Power is on',
+    'Laser has mains',
+    'Heaters are cut',
+}  # contacts of other devices, no device of their own
+BAR = re.compile(r'^(X24[ABK]|X0C|XP|PE|PEC|power .*)$')
+INSIDE = re.compile(
+    r'^(K\d\d|A\d\d|FB\d\d|R\d|F\d|G0|XP|XA|X0C?|X1C?|X24[ABK]|X\w+|PEC?|PC4|A20|SW|Q\d|KB|cell frame.*|power .*|(Motors|Mill|Lathe|Gauge) U\d)$'
+)  # the network goes on to the drive of the next cell
+
+
+def load():
+    T = {}
+    for c in (*CELLS, SHARED):
+        base = c if c == SHARED else f'{c}/electrical'
+        T[c] = {k: rd(f'{base}/{k}.csv') for k in ('devices', 'wires', 'circuits', 'fuses', 'layout', 'contacts')}
+        for k in ('channels', 'terminals') if c != SHARED else ('heat',):
+            T[c][k] = rd(f'{base}/{k}.csv')
+    T['line'] = rd('Electrical/circuits.csv')
+    T['codes'] = rd('inputs/cell_codes.csv')
+    T['guard'] = rd('Frame/guard.csv')
+    T['line locks'] = rd('Electrical/Safety/contacts.csv')
+    T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'(^|[a-z] )[Hh]atch( \d+)?$', p['name'])] for c in CELLS}  # fmt: skip
+    T['axes'] = {c: {a['axis']: a for a in rd(f'{c}/data/axes.csv')} for c in CELLS}
+    T['parts'] = {c: {p['name'] for p in rd(f'{c}/data/parts.csv')} for c in CELLS}
+    T['building'] = next(float(r['value']) for r in rd('inputs/cell_electric.csv') if r['key'] == 'building_A')
+    return T
+
+
+class Joined:
+    def __init__(s, pairs=()):
+        s.up = {}
+        for a, b in pairs:
+            s.join(a, b)
+
+    def top(s, p):
+        q = p
+        while s.up.get(q, q) != q:
+            q = s.up[q]
+        while s.up.get(p, p) != q:  # the next question goes straight there
+            s.up[p], p = q, s.up.get(p, p)
+        return q
+
+    def join(s, a, b):
+        a, b = s.top(a), s.top(b)
+        if a != b:
+            s.up[a] = b
+
+
+def ends(w):
+    """Both ends of a wire. All clamps of a bar and both clamps of a comb are one point, a fuse with its bar is not."""
+    out = []
+    for e in ('from', 'to'):
+        d, t = w[e + '_device'], w[e + '_terminal']
+        if BAR.match(d) and d != 'XP':
+            t = 'bar'
+        elif re.match(r'X(?!A$|1C?$|P$)', d):
+            t = 'bar'
+        elif re.match(r'F\d$', d) and t.startswith('zero'):
+            t = 'zero'
+        out.append((d, t))
+    return out
+
+
+def check(T):
+    bad = []
+    say = lambda c, x: bad.append(f'{c}: {x}')
+    shared = {d['name'] for d in T[SHARED]['devices']}
+    allw = [(c, w) for c in (*CELLS, SHARED) for w in T[c]['wires']]
+    placed = {i['device'] for c in (*CELLS, SHARED) for i in T[c]['layout']}
+    for c in (*CELLS, SHARED):
+        own = {d['name'] for d in T[c]['devices']} | {f['block'] for f in T[c]['fuses']} | T['parts'].get(c, set())
+        if c == SHARED:
+            own |= {f'{x} Stop button' for x in CELLS} | {'cells cabinet door', 'cells cabinet mounting plate', 'cells cabinet housing'}  # fmt: skip
+        seen = set()
+        for i, w in enumerate(T[c]['wires'], 1):
+            n = w['wire']
+            if n in seen or int(n) != i:
+                say(c, f'wire {n} is numbered twice or out of order')
+            seen.add(n)
+            for e in ('from', 'to'):
+                d, t = w[e + '_device'], w[e + '_terminal']
+                if not d or not t:
+                    say(c, f'wire {n} has an end without a name')
+                elif d not in own | shared and not INSIDE.match(d):
+                    say(c, f'wire {n} ends at {d}, which nobody knows')
+            if (w['from_device'], w['from_terminal']) == (w['to_device'], w['to_terminal']):
+                say(c, f'wire {n} begins and ends at the same terminal')
+            if not num(w['length_m']) > 0:
+                say(c, f'wire {n} has no length')
+            if w['mm2'] != 'cable' and num(w['mm2']) not in AMP:
+                say(c, f'wire {n} has no usual cross-section')
+            a, q, v = num(w['amps']), num(w['mm2']), num(w['volts'])
+            if q and a:
+                if a > AMP[q]:
+                    say(c, f'wire {n} carries {a} A on {q} mm2')
+                drop = 200 * num(w['length_m']) * RHO * a / q / v
+                if v in DROP and drop > DROP[v]:
+                    say(c, f'wire {n} loses {drop:.1f} % of {v:.0f} V')
+
+    # every device has its wires
+    for c in CELLS:
+        at = C.defaultdict(set)
+        for _, w in [(c, w) for w in T[c]['wires']] + [x for x in allw if x[0] == SHARED]:
+            for d, t in ((w['from_device'], w['from_terminal']), (w['to_device'], w['to_terminal'])):
+                at[d.removeprefix(c + ' ') if d == f'{c} Stop button' else d].add(t)
+        net = Joined([ends(w) for w in T[c]['wires']])
+        back = {net.top((w[e + '_device'], w[e + '_terminal'])) for w in T[c]['wires'] for e in ('from', 'to') if re.fullmatch(r'M\d+', w[e + '_device'])}  # fmt: skip
+        zero = back | {
+            net.top(e) for w in T[c]['wires'] for e in ends(w) if e[0] in ('X0', 'X0C') or e[1] in ('-V', 'zero')
+        }
+        for d in T[c]['devices']:
+            n = d['name']
+            if n in STATES or not d['volts'] and d['kind'] == 'other':
+                continue
+            if d['signal'].startswith('reading head') or d['kind'] == 'encoder' and not num(d['watts']):
+                continue  # no cable of its own
+            least = 1 if d['item'] in ('USB', 'usb') or d['kind'] == 'camera' or d['item'] == 'BUS' else 2
+            if d['item'] == 'USB':
+                continue  # the ports of the computer
+            if len(at[n]) < least:
+                say(c, f'{n} has {len(at[n])} connected terminals')
+            elif d['volts'] == '24' and num(d['watts']) >= 1 and d['kind'] in ('valve', 'lamp', 'fan', 'pump', 'motor', 'brake', 'module'):  # fmt: skip
+                if n + ' drive' in at or d['item'] == 'BUS':
+                    continue
+                if not any(net.top((n, t if n != 'X' else 'bar')) in zero for t in at[n]):
+                    say(c, f'{n} has no way back to zero')
+        for r in T[c]['channels']:
+            m, k = r['module'], r['channel']
+            if r['type'] in ('USB', 'CAN', 'BUS'):
+                continue
+            if not any(t == k or re.match(rf'{k}(\D|$)', t) for t in at[m]):
+                say(c, f'channel {m}.{k} for {r["device"]} has no wire')
+        for d in T[c]['devices']:  # F140, F173
+            if d['kind'] == 'motor' and T['axes'][c].get(d['axis'], {}).get('brake') == 'yes':
+                if 'D4' in d['driven_by']:
+                    say(c, f'{d["name"]} can fall and hangs on our own drive')
+                if f'{d["name"]} brake' not in at:
+                    say(c, f'the brake of {d["name"]} has no wire')
+
+    # fuses and breakers against the wires behind them
+    for c in (*CELLS, SHARED):
+        W = [w for w in T[c]['wires'] if w['mm2'] != 'cable']
+        net = Joined([ends(w) for w in W if num(w['volts']) in (24, 48, 12)])
+        for f in T[c]['fuses']:
+            a = num(f['amps'])
+            p = (f['block'], f['fuse'].split(':')[1]) if ':' in f['fuse'] else (f['fuse'], '2')
+            if num(f['load_A']) > a:
+                say(c, f'fuse {f["fuse"]} is smaller than its load')
+            hit = [w for w in W if num(w['volts']) in (24, 48) and any(net.top(e) == net.top(p) for e in ends(w))]
+            if not hit:
+                say(c, f'fuse {f["fuse"]} feeds nothing')
+            for w in hit:
+                if AMP[num(w['mm2'])] < a:
+                    say(c, f'fuse {f["fuse"]} of {a} A does not protect wire {w["wire"]} of {w["mm2"]} mm2')
+    C_ = [r for c in CELLS for r in T[c]['circuits']] + [r for r in T[SHARED]['circuits'] if r['circuit'] == 'FB00']
+    for r in C_:
+        size = float(r['breaker'][1:])
+        if num(r['full_A']) > size:
+            say(r['cell'], f'{r["circuit"]} has a breaker smaller than its load')
+        if AMP[num(r['cable_mm2'])] < size:
+            say(r['cell'], f'{r["breaker"]} of {r["circuit"]} does not protect {r["cable_mm2"]} mm2')
+        for w in T.get(r['cell'], T[SHARED])['wires']:
+            if (w['from_device'], w['from_terminal'][:1]) in ((r['circuit'], '2'), (r['circuit'], 'N')) and w['to_device'][:2] != 'FB' and AMP[num(w['mm2'])] < size:  # fmt: skip
+                say(r['cell'], f'wire {w["wire"]} behind {r["circuit"]} is too thin')
+    for c in CELLS:
+        for size, rows in (
+            (r['behind'], [x for x in T[c]['circuits'] if x['behind'] == r['behind']]) for r in T[c]['circuits']
+        ):
+            if size and sum(num(x['full_A']) for x in rows) > float(size.split(' C')[1]):
+                say(c, f'{size} is smaller than the sum behind it')
+        for w in T[c]['wires']:
+            if w['volts'] in ('230', '230.0') and w['from_device'][0] in 'RKF' and w['use'] in ('to the residual current device', 'to everything that a stop switches off', 'both contactors in series', 'comb bar'):  # fmt: skip
+                if AMP[num(w['mm2'])] < float(T[c]['circuits'][0]['behind'].split(' C')[1]):
+                    say(c, f'wire {w["wire"]} is too thin for the breaker of the cell')
+    leak = C.Counter()
+    for r in C_:
+        leak[r['residual_device']] += num(r['leakage_mA'])
+    for k, v in leak.items():
+        if v > RCD_MA * RCD_SHARE:
+            say(SHARED, f'{k} sees {v} mA of leakage, {RCD_MA * RCD_SHARE:.1f} are planned at most')
+
+    # phases
+    ph = C.Counter()
+    for r in T['line']:
+        ph[r['phase']] += num(r['input_A'])
+    for r in C_:
+        if r['phase'] not in ('L1', 'L2', 'L3'):
+            say(r['cell'], f'{r["circuit"]} has no phase')
+        ph[r['phase']] += num(r['full_A'])
+    for k, v in ph.items():
+        if v > min(T['building'], FILTER_A):
+            say(SHARED, f'{k} carries {v:.1f} A, the building gives {T["building"]:g}')
+
+    # ways of the mains: without one of the two contactors nothing that a stop switches off may have mains
+    for c in CELLS:
+        W = [w for w in T[c]['wires'] if num(w['volts']) == 230]
+        off = [d['name'] for d in T[c]['devices'] if 'goes off in a stop' in d['signal'] or 'servo' in d['item']]
+        groups = [(['power'], off)]
+        if any(d['name'] == 'Laser source' for d in T[c]['devices']):
+            groups += [(['laser'], ['Laser source', 'Laser lamp']), (['heat'], [d['name'] for d in T[c]['devices'] if 'heaters, goes off' in d['signal']])]  # fmt: skip
+        no = CELLS.index(c) + 1
+        poles = {
+            'power': [f'K{no}1', f'K{no}2'],
+            'laser': [f'K{no}3', f'K{no}4'],
+            'heat': ['Heater contactor 1', 'Heater contactor 2'],
+        }
+        for (kind,), devices in groups:
+            for out in (None, *poles[kind]):
+                net = Joined([ends(w) for w in W])
+                for w in W:
+                    for d, t in ends(w):
+                        for x, y in (('1/L1', '2/T1'), ('3/L2', '4/T2'), ('1', '2'), ('3', '4'), ('N', "N'")):
+                            if d != out and re.match(r'(K\d\d|FB|R\d|Heater contactor|Laser isolator)', d):
+                                net.join((d, x), (d, y))
+                live = {net.top(e) for w in W for e in ends(w) if e[0] == 'XP'}
+                for d in devices:
+                    got = [t for w in W for e, t in ends(w) if e == d and net.top((e, t)) in live]
+                    if out and got:
+                        say(c, f'{d} has mains although {out} is open')
+                    if not out and len(set(got)) < 2:
+                        say(c, f'{d} never gets both poles of the mains')
+
+    # cables of the solenoids hold nothing else
+    for c in CELLS:
+        use = C.defaultdict(set)
+        for w in T[c]['wires']:
+            if w['cable'].startswith('WY'):
+                use[w['cable']].add(w['use'].split(',')[0].split(':')[0])
+        for d in T[c]['devices']:
+            if d['kind'] == 'lock' and 'guard locking' in d['note'] and f'WY {d["name"]}' not in use:
+                say(c, f'the solenoid of {d["name"]} has no cable of its own')
+        for k, u in use.items():
+            if any('solenoid' not in x for x in u):
+                say(c, f'cable {k} holds more than the current of a solenoid')
+
+    # ways to the danger: every door of the guard has a lock, every hatch of a cell a lock or a board of springs, and all of them stand in the contacts
+    locks = {r['device'] for r in T['line locks'] if re.fullmatch(r'B\d', r['device'])}
+    doors = [r for r in T['guard'] if r['kind'] == 'door']
+    if len(locks) != len(doors):
+        say('line', f'the guard has {len(doors)} doors and the safety circuit {len(locks)} locks')
+    for c in CELLS:
+        watched = {r['device'] for r in T[c]['contacts']}
+        for h in T['hatches'][c]:
+            no = re.search(r'( \d+)?$', h)[0]
+            if not {f'{h} lock', f'Contact board{no}'} & watched:
+                say(c, f'nothing watches {h}')
+
+    # boards of the hatches
+    pairs = [tuple(sorted((int(r['spring_a']), int(r['spring_b'])))) for r in T['codes']]
+    if len(set(pairs)) < len(pairs):
+        say('Gauge', 'two hatches have a pair of springs in common')
+    by = C.defaultdict(list)
+    for r, p in zip(T['codes'], pairs):
+        by[r['hatch']] += p
+        if p[1] - p[0] < 2:
+            say('Gauge', f'hatch {r["hatch"]}: springs {p} are neighbours, a chip could join them')
+    for h, p in by.items():
+        if len(set(p)) != 4 or not set(p) <= set(range(1, 7)):
+            say('Gauge', f'hatch {h}: its two channels share a spring')
+    if len(by) != sum(bool(re.fullmatch(r'Contact board( \d+)?', d['name'])) for d in T['Gauge']['devices']):
+        say('Gauge', 'inputs/cell_codes.csv has another number of hatches than the drawings')
+
+    # places
+    room = C.defaultdict(dict)
+    for c in (*CELLS, SHARED):
+        for i in T[c]['layout']:
+            room[i['cabinet']][i['device']] = tuple(num(i[k]) for k in ('x', 'y', 'width', 'height'))
+    plates = {'cells cabinet': (750, 1150)}
+    for cab, items in room.items():
+        L = sorted(items.items(), key=lambda t: t[1][0])
+        for a, (n, (x, y, w, h)) in enumerate(L):
+            if x < 0 or y < 0 or cab in plates and (x + w > plates[cab][0] or y + h > plates[cab][1]):
+                say(cab, f'{n} hangs over the edge of the plate')
+            for m, (x2, y2, w2, h2) in L[a + 1 :]:
+                if x2 >= x + w - 0.05:
+                    break
+                if y < y2 + h2 - 0.05 and y2 < y + h - 0.05:
+                    say(cab, f'{n} and {m} stand in the same place')
+    for c in CELLS:
+        for t in T[c]['terminals']:
+            if t['strip'].startswith(('XA', 'X0C', 'PE')):
+                continue
+            n = f"{t['strip']}:{t['terminal']}"
+            if not {n, f'{c} {n}'} & {i['device'] for i in T[c]['layout']} and t['terminal'] not in ('bar', 'zero bar'):  # fmt: skip
+                say(c, f'terminal {n} stands in no cabinet')
+        use = C.Counter()
+        for w in T[c]['wires']:
+            for d, t in ((w['from_device'], w['from_terminal']), (w['to_device'], w['to_terminal'])):
+                if not BAR.match(d) and not w['use'].startswith('jumper') and not re.match(r'F\d$', d):
+                    use[d, t] += 1
+        for (d, t), k in use.items():
+            if k > WAGO and not (t in ('+V', '-V', 'DC+', 'DC-')):
+                say(c, f'{k} wires in terminal {d}:{t}')
+    whole = Joined([ends(w) for _, w in allw])
+    for d in T[SHARED]['devices']:
+        n = d['name']
+        if d['volts'] == '24' and num(d['watts']):
+            mine = [e for _, w in allw for e in ends(w) if e[0] == n]
+            if not any(whole.top(e) == whole.top(('X0C', 'bar')) for e in mine):
+                say(SHARED, f'{n} has no way back to zero')
+        if re.fullmatch(r'(A1\d|K\d\d|R\d|G0|PC4|A20)', n) and n not in placed:
+            say(SHARED, f'{n} stands in no cabinet')
+        if re.fullmatch(r'(A1\d|K\d\d|G0|PC4|A20|R\d)', n) and sum(n in (w['from_device'], w['to_device']) for _, w in allw) < 2:  # fmt: skip
+            say(SHARED, f'{n} is not connected')
+    clamps = sum(i['device'].startswith('X0C:') for i in T[SHARED]['layout'])
+    ends_ = sum(e == 'X0C' for _, w in allw for e in (w['from_device'], w['to_device']))
+    if ends_ > WAGO * clamps:
+        say(SHARED, f'{ends_} wires want zero and there are {clamps} terminals')
+
+    # heat: the losses of the table must cover what the devices say, and the air stays under its limit
+    for h in T[SHARED]['heat']:
+        inside = 30 + num(h['loss_W']) / (num(h['walls_W_K']) + num(h['air_m3_h']) * 0.34)
+        if inside > num(h['limit_C']):
+            say(h['cabinet'], f'{inside:.0f} C inside')
+    drives = {c: sum(num(d['watts']) for d in T[c]['devices'] if d['kind'] == 'drive' and d['added']) for c in CELLS}
+    if sum(num(h['loss_W']) for h in T[SHARED]['heat']) < sum(drives.values()) + COPPER_W:
+        say(SHARED, 'the table of heat has less than the drives alone')
+    return bad
+
+
+def plants():
+    """[(what, change of the tables)]"""
+
+    def wire(c, **k):
+        """First wire with these ends."""
+        return lambda T: next(w for w in T[c]['wires'] if all(re.fullmatch(v, w[x]) for x, v in k.items()))
+
+    def put(find, **k):
+        return lambda T: find(T).update(k)
+
+    def lose(c, test):
+        def f(T):
+            keep = [w for w in T[c]['wires'] if not test(w)]
+            assert len(keep) < len(T[c]['wires'])
+            for i, w in enumerate(keep, 1):
+                w['wire'] = str(i)
+            T[c]['wires'] = keep
+
+        return f
+
+    def row(c, table, key, value, **k):
+        return lambda T: next(r for r in T[c][table] if r[key] == value).update(k)
+
+    def bypass(T):
+        w = dict(next(w for w in T['Mill']['wires'] if w['to_device'] == 'K22' and w['to_terminal'] == '1/L1'))
+        T['Mill']['wires'].append(dict(w, wire=str(len(T['Mill']['wires']) + 1), to_terminal='2/T1'))
+
+    def hang(T):
+        d = next(
+            d
+            for d in T['Gauge']['devices']
+            if d['kind'] == 'motor' and T['axes']['Gauge'].get(d['axis'], {}).get('brake') == 'yes'
+        )
+        d['driven_by'] = d['driven_by'].replace('CL57E-4A', 'D4')
+
+    def move(T):
+        a, b = T[SHARED]['layout'][3:5]
+        b.update(cabinet=a['cabinet'], x=a['x'], y=a['y'])
+
+    def one_phase(T):
+        for c in CELLS:
+            for r in T[c]['circuits']:
+                r['phase'] = 'L1'
+
+    return [
+        ('an end without a name', put(wire('Mill', to_device='XA'), to_terminal='')),
+        ('a wire to a device that does not exist', put(wire('Lathe', to_device='X0C?'), to_device='B77')),
+        ('a sensor without wires', lose('Motors', lambda w: 'Wire sensor' in (w['from_device'], w['to_device']))),
+        ('a valve without zero', lose('Mill', lambda w: w['from_device'] == 'Air vent' and w['from_terminal'] == '-')),
+        ('a channel without a wire', lose('Gauge', lambda w: re.fullmatch(r'M\d', w['to_device']) and w['to_terminal'] == '1')),  # fmt: skip
+        ('a thin wire behind a large fuse', put(wire('Motors', use='48 V of U1', from_device='F3'), mm2='0.5')),
+        ('a thin wire behind a breaker', put(wire('Mill', from_device='FB21', from_terminal='2'), mm2='0.75')),
+        ('a cable that is ten times as long', put(wire('Lathe', use='48 V of U3.*'), length_m='60')),
+        ('a fuse smaller than its load', row('Motors', 'fuses', 'fuse', 'F1:2', amps='1.0')),
+        ('too much leakage behind one residual device', row('Motors', 'circuits', 'circuit', 'FB12', leakage_mA='9')),
+        ('all cells on one phase', one_phase),
+        ('a breaker smaller than its load', row('Motors', 'circuits', 'circuit', 'FB50', breaker='C10')),
+        ('mains around a contactor', bypass),
+        ('the laser on the wrong side of its contactors', put(wire('Motors', to_device='Laser isolator', to_terminal='1'), from_device='K13', from_terminal='1/L1')),  # fmt: skip
+        ('heater supply not behind its second contactor', put(wire('Motors', from_device='Heater contactor 2', from_terminal='2/T1'), from_device='Heater contactor 1')),  # fmt: skip
+        ('a hanging axis on our own drive', hang),
+        ('a brake without its wires', lose('Gauge', lambda w: w['from_device'].endswith(' brake') or w['to_device'].endswith(' brake'))),  # fmt: skip
+        ('two devices in one place', move),
+        ('a terminal in no cabinet', lambda T: T['Motors'].update(layout=[i for i in T['Motors']['layout'] if i['device'] != 'X0:3'])),  # fmt: skip
+        ('three wires in one terminal', put(wire('Lathe', to_device='X1C?', to_terminal='2|3'), to_terminal='1')),
+        ('two springs of one channel side by side', lambda T: T['codes'][0].update(spring_b='2')),
+        ('the same board at two hatches', lambda T: T['codes'][2].update(spring_a='1', spring_b='3')),
+        ('a solenoid in the cable of the contacts', put(wire('Mill', to_terminal='E1'), cable='WB Pallet hatch lock')),
+        ('a fourth door in the guard', lambda T: T['guard'].append(dict(T['guard'][3], side='right end'))),
+        ('a new hatch that nobody watches', lambda T: T['hatches']['Mill'].append('Side hatch')),
+        ('a cabinet that gets too hot', lambda T: T[SHARED]['heat'][2].update(loss_W='600')),
+        ('a controller that is not connected', lose(SHARED, lambda w: 'A20' in (w['from_device'], w['to_device']))),
+    ]
+
+
+def main():
+    T = load()
+    bad = check(T)
+    if '--test' in sys.argv:
+        found = 0
+        for name, change in plants():
+            X = copy.deepcopy(T)
+            change(X)
+            new = [b for b in check(X) if b not in bad]
+            found += bool(new)
+            print(f'{name}:', new[0] if new else 'NOT NOTICED')
+        print(f'{found} of {len(plants())} planted mistakes noticed')
+        return found < len(plants())
+    for b in bad[:60]:
+        print(b)
+    W = [w for c in (*CELLS, SHARED) for w in T[c]['wires']]
+    drop = max(num(w['drop_pct']) for w in W)
+    print(
+        f'{len(W)} wires, {sum(len(T[c]["devices"]) for c in (*CELLS, SHARED))} devices, largest drop {drop} %, mistakes {len(bad)}'
+    )
+    return bool(bad)
+
+
+if __name__ == '__main__':
+    sys.exit(main())
