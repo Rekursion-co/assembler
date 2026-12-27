@@ -27,10 +27,10 @@ cells cabinet,Gauge G1,NDR-240,575,553.8,63,125.2,113.5
 cells cabinet,Gauge G2,NDR-120,643,553.8,40,125.2,113.5
 cells cabinet,Gauge Fan drive,small drive,116,245.8,76,118,35
 cells cabinet,Gauge Air pump motor drive,small drive,197,245.8,76,118,35
-cells cabinet,Gauge M4,module,418.5,764,71,91,60
-cells cabinet,Gauge M5,module,494.5,764,71,91,60
-cells cabinet,Gauge M6,module,570.5,764,71,91,60
-cells cabinet,Gauge M7,module,646.5,764,71,91,60
+cells cabinet,Gauge M4,module,446.0,764,71,91,60
+cells cabinet,Gauge M5,module,522.0,764,71,91,60
+cells cabinet,Gauge M6,module,598.0,764,71,91,60
+cells cabinet,Gauge M7,module,278,245.8,71,91,60
 cells cabinet,Gauge F1:1,fuse terminal,54.6,144,8.2,62,57
 cells cabinet,Gauge F1:2,fuse terminal,62.8,144,8.2,62,57
 cells cabinet,Gauge F1:3,fuse terminal,71.0,144,8.2,62,57

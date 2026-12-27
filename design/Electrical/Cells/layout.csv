@@ -43,23 +43,24 @@ cells cabinet,A11,MOSAIC M1S,57.5,769,22.5,99,115
 cells cabinet,A12,MOSAIC M1S,85.0,769,22.5,99,115
 cells cabinet,A13,MOSAIC M1S,112.5,769,22.5,99,115
 cells cabinet,A14,MOSAIC M1S,140.0,769,22.5,99,115
+cells cabinet,A15,MOSAIC M1S,167.5,769,22.5,99,115
 cells cabinet,K15,relay 4 changeover,530,923,27,80,80
 cells cabinet,K23,relay 4 changeover,562,923,27,80,80
 cells cabinet,K24,relay 4 changeover,594,923,27,80,80
 cells cabinet,K25,relay 4 changeover,626,923,27,80,80
 cells cabinet,K33,relay 4 changeover,658,923,27,80,80
 cells cabinet,K34,relay 4 changeover,690,923,27,80,80
-cells cabinet,K35,relay 4 changeover,167.5,764,27,80,80
-cells cabinet,K43,relay 4 changeover,199.5,764,27,80,80
-cells cabinet,K44,relay 4 changeover,231.5,764,27,80,80
-cells cabinet,K45,relay 4 changeover,263.5,764,27,80,80
+cells cabinet,K35,relay 4 changeover,195.0,764,27,80,80
+cells cabinet,K43,relay 4 changeover,227.0,764,27,80,80
+cells cabinet,K44,relay 4 changeover,259.0,764,27,80,80
+cells cabinet,K45,relay 4 changeover,291.0,764,27,80,80
 cells cabinet,G0,NDR-240,30,553.8,63,125.2,113.5
 cells cabinet,Motors G1,NDR-120,98,553.8,40,125.2,113.5
 cells cabinet,Motors G2,NDR-240,143,553.8,63,125.2,113.5
 cells cabinet,Motors Oven heater relay,electronic relay,211,553.8,45,100,90
-cells cabinet,Motors Heater contactor 1,AF09,295.5,769,45,86,77
-cells cabinet,Motors Heater contactor 2,AF09,345.5,769,45,86,77
-cells cabinet,Motors Q2,DC breaker 16 A,395.5,764,18,85,70
+cells cabinet,Motors Heater contactor 1,AF09,323.0,769,45,86,77
+cells cabinet,Motors Heater contactor 2,AF09,373.0,769,45,86,77
+cells cabinet,Motors Q2,DC breaker 16 A,423.0,764,18,85,70
 cells cabinet,Mill G1,NDR-240,261,553.8,63,125.2,113.5
 cells cabinet,Mill G2,NDR-120,329,553.8,40,125.2,113.5
 cells cabinet,Lathe G1,NDR-240,374,553.8,63,125.2,113.5
@@ -71,10 +72,10 @@ cells cabinet,Gauge G1,NDR-240,575,553.8,63,125.2,113.5
 cells cabinet,Gauge G2,NDR-120,643,553.8,40,125.2,113.5
 cells cabinet,Gauge Fan drive,small drive,116,245.8,76,118,35
 cells cabinet,Gauge Air pump motor drive,small drive,197,245.8,76,118,35
-cells cabinet,Gauge M4,module,418.5,764,71,91,60
-cells cabinet,Gauge M5,module,494.5,764,71,91,60
-cells cabinet,Gauge M6,module,570.5,764,71,91,60
-cells cabinet,Gauge M7,module,646.5,764,71,91,60
+cells cabinet,Gauge M4,module,446.0,764,71,91,60
+cells cabinet,Gauge M5,module,522.0,764,71,91,60
+cells cabinet,Gauge M6,module,598.0,764,71,91,60
+cells cabinet,Gauge M7,module,278,245.8,71,91,60
 cells cabinet,F0:1,fuse terminal,30,144,8.2,62,57
 cells cabinet,F0:2,fuse terminal,38.2,144,8.2,62,57
 cells cabinet,F0:3,fuse terminal,46.4,144,8.2,62,57
@@ -221,98 +222,103 @@ cells cabinet,X0C:40,terminal,123.6,74,5.2,45,45
 cells cabinet,X0C:41,terminal,128.8,74,5.2,45,45
 cells cabinet,X0C:42,terminal,134.0,74,5.2,45,45
 cells cabinet,X0C:43,terminal,139.2,74,5.2,45,45
-cells cabinet,XA:1,terminal,144.4,74,5.2,45,45
-cells cabinet,XA:2,terminal,149.6,74,5.2,45,45
-cells cabinet,XA:3,terminal,154.8,74,5.2,45,45
-cells cabinet,XA:4,terminal,160.0,74,5.2,45,45
-cells cabinet,XA:5,terminal,165.2,74,5.2,45,45
-cells cabinet,XA:6,terminal,170.4,74,5.2,45,45
-cells cabinet,XA:7,terminal,175.6,74,5.2,45,45
-cells cabinet,XA:8,terminal,180.8,74,5.2,45,45
-cells cabinet,XA:9,terminal,186.0,74,5.2,45,45
-cells cabinet,XA:10,terminal,191.2,74,5.2,45,45
-cells cabinet,XA:11,terminal,196.4,74,5.2,45,45
-cells cabinet,XA:12,terminal,201.6,74,5.2,45,45
-cells cabinet,XA:13,terminal,206.8,74,5.2,45,45
-cells cabinet,XA:14,terminal,212.0,74,5.2,45,45
-cells cabinet,XA:15,terminal,217.2,74,5.2,45,45
-cells cabinet,XA:16,terminal,222.4,74,5.2,45,45
-cells cabinet,XA:17,terminal,227.6,74,5.2,45,45
-cells cabinet,XA:18,terminal,232.8,74,5.2,45,45
-cells cabinet,XA:19,terminal,238.0,74,5.2,45,45
-cells cabinet,XA:20,terminal,243.2,74,5.2,45,45
-cells cabinet,XA:21,terminal,248.4,74,5.2,45,45
-cells cabinet,XA:22,terminal,253.6,74,5.2,45,45
-cells cabinet,XA:23,terminal,258.8,74,5.2,45,45
-cells cabinet,XA:24,terminal,264.0,74,5.2,45,45
-cells cabinet,XA:25,terminal,269.2,74,5.2,45,45
-cells cabinet,XA:26,terminal,274.4,74,5.2,45,45
-cells cabinet,XA:27,terminal,279.6,74,5.2,45,45
-cells cabinet,XA:28,terminal,284.8,74,5.2,45,45
-cells cabinet,XA:29,terminal,290.0,74,5.2,45,45
-cells cabinet,XA:30,terminal,295.2,74,5.2,45,45
-cells cabinet,XA:31,terminal,300.4,74,5.2,45,45
-cells cabinet,XA:32,terminal,305.6,74,5.2,45,45
-cells cabinet,XA:33,terminal,310.8,74,5.2,45,45
-cells cabinet,XA:34,terminal,316.0,74,5.2,45,45
-cells cabinet,XA:35,terminal,321.2,74,5.2,45,45
-cells cabinet,XA:36,terminal,326.4,74,5.2,45,45
-cells cabinet,XA:37,terminal,331.6,74,5.2,45,45
-cells cabinet,XA:38,terminal,336.8,74,5.2,45,45
-cells cabinet,XA:39,terminal,342.0,74,5.2,45,45
-cells cabinet,XA:40,terminal,347.2,74,5.2,45,45
-cells cabinet,XA:41,terminal,352.4,74,5.2,45,45
-cells cabinet,XA:42,terminal,357.6,74,5.2,45,45
-cells cabinet,XA:43,terminal,362.8,74,5.2,45,45
-cells cabinet,XA:44,terminal,368.0,74,5.2,45,45
-cells cabinet,XA:45,terminal,373.2,74,5.2,45,45
-cells cabinet,XA:46,terminal,378.4,74,5.2,45,45
-cells cabinet,XA:47,terminal,383.6,74,5.2,45,45
-cells cabinet,XA:48,terminal,388.8,74,5.2,45,45
-cells cabinet,XA:49,terminal,394.0,74,5.2,45,45
-cells cabinet,XA:50,terminal,399.2,74,5.2,45,45
-cells cabinet,XA:51,terminal,404.4,74,5.2,45,45
-cells cabinet,XA:52,terminal,409.6,74,5.2,45,45
-cells cabinet,XA:53,terminal,414.8,74,5.2,45,45
-cells cabinet,XA:54,terminal,420.0,74,5.2,45,45
-cells cabinet,XA:55,terminal,425.2,74,5.2,45,45
-cells cabinet,XA:56,terminal,430.4,74,5.2,45,45
-cells cabinet,XA:57,terminal,435.6,74,5.2,45,45
-cells cabinet,XA:58,terminal,440.8,74,5.2,45,45
-cells cabinet,XA:59,terminal,446.0,74,5.2,45,45
-cells cabinet,XA:60,terminal,451.2,74,5.2,45,45
-cells cabinet,XA:61,terminal,456.4,74,5.2,45,45
-cells cabinet,XA:62,terminal,461.6,74,5.2,45,45
-cells cabinet,XA:63,terminal,466.8,74,5.2,45,45
-cells cabinet,XA:64,terminal,472.0,74,5.2,45,45
-cells cabinet,XA:65,terminal,477.2,74,5.2,45,45
-cells cabinet,XA:66,terminal,482.4,74,5.2,45,45
-cells cabinet,XA:67,terminal,487.6,74,5.2,45,45
-cells cabinet,XA:68,terminal,492.8,74,5.2,45,45
-cells cabinet,XA:69,terminal,498.0,74,5.2,45,45
-cells cabinet,XA:70,terminal,503.2,74,5.2,45,45
-cells cabinet,XA:71,terminal,508.4,74,5.2,45,45
-cells cabinet,XA:72,terminal,513.6,74,5.2,45,45
-cells cabinet,XA:73,terminal,518.8,74,5.2,45,45
-cells cabinet,XA:74,terminal,524.0,74,5.2,45,45
-cells cabinet,XA:75,terminal,529.2,74,5.2,45,45
-cells cabinet,XA:76,terminal,534.4,74,5.2,45,45
-cells cabinet,XA:77,terminal,539.6,74,5.2,45,45
-cells cabinet,XA:78,terminal,544.8,74,5.2,45,45
-cells cabinet,XA:79,terminal,550.0,74,5.2,45,45
-cells cabinet,XA:80,terminal,555.2,74,5.2,45,45
-cells cabinet,XA:81,terminal,560.4,74,5.2,45,45
-cells cabinet,XA:82,terminal,565.6,74,5.2,45,45
-cells cabinet,XA:83,terminal,570.8,74,5.2,45,45
-cells cabinet,XA:84,terminal,576.0,74,5.2,45,45
-cells cabinet,XA:85,terminal,581.2,74,5.2,45,45
-cells cabinet,XA:86,terminal,586.4,74,5.2,45,45
-cells cabinet,XA:87,terminal,591.6,74,5.2,45,45
-cells cabinet,XA:88,terminal,596.8,74,5.2,45,45
-cells cabinet,XA:89,terminal,602.0,74,5.2,45,45
-cells cabinet,XA:90,terminal,607.2,74,5.2,45,45
-cells cabinet,XA:91,terminal,612.4,74,5.2,45,45
-cells cabinet,XA:92,terminal,617.6,74,5.2,45,45
+cells cabinet,X0C:44,terminal,144.4,74,5.2,45,45
+cells cabinet,XA:1,terminal,149.6,74,5.2,45,45
+cells cabinet,XA:2,terminal,154.8,74,5.2,45,45
+cells cabinet,XA:3,terminal,160.0,74,5.2,45,45
+cells cabinet,XA:4,terminal,165.2,74,5.2,45,45
+cells cabinet,XA:5,terminal,170.4,74,5.2,45,45
+cells cabinet,XA:6,terminal,175.6,74,5.2,45,45
+cells cabinet,XA:7,terminal,180.8,74,5.2,45,45
+cells cabinet,XA:8,terminal,186.0,74,5.2,45,45
+cells cabinet,XA:9,terminal,191.2,74,5.2,45,45
+cells cabinet,XA:10,terminal,196.4,74,5.2,45,45
+cells cabinet,XA:11,terminal,201.6,74,5.2,45,45
+cells cabinet,XA:12,terminal,206.8,74,5.2,45,45
+cells cabinet,XA:13,terminal,212.0,74,5.2,45,45
+cells cabinet,XA:14,terminal,217.2,74,5.2,45,45
+cells cabinet,XA:15,terminal,222.4,74,5.2,45,45
+cells cabinet,XA:16,terminal,227.6,74,5.2,45,45
+cells cabinet,XA:17,terminal,232.8,74,5.2,45,45
+cells cabinet,XA:18,terminal,238.0,74,5.2,45,45
+cells cabinet,XA:19,terminal,243.2,74,5.2,45,45
+cells cabinet,XA:20,terminal,248.4,74,5.2,45,45
+cells cabinet,XA:21,terminal,253.6,74,5.2,45,45
+cells cabinet,XA:22,terminal,258.8,74,5.2,45,45
+cells cabinet,XA:23,terminal,264.0,74,5.2,45,45
+cells cabinet,XA:24,terminal,269.2,74,5.2,45,45
+cells cabinet,XA:25,terminal,274.4,74,5.2,45,45
+cells cabinet,XA:26,terminal,279.6,74,5.2,45,45
+cells cabinet,XA:27,terminal,284.8,74,5.2,45,45
+cells cabinet,XA:28,terminal,290.0,74,5.2,45,45
+cells cabinet,XA:29,terminal,295.2,74,5.2,45,45
+cells cabinet,XA:30,terminal,300.4,74,5.2,45,45
+cells cabinet,XA:31,terminal,305.6,74,5.2,45,45
+cells cabinet,XA:32,terminal,310.8,74,5.2,45,45
+cells cabinet,XA:33,terminal,316.0,74,5.2,45,45
+cells cabinet,XA:34,terminal,321.2,74,5.2,45,45
+cells cabinet,XA:35,terminal,326.4,74,5.2,45,45
+cells cabinet,XA:36,terminal,331.6,74,5.2,45,45
+cells cabinet,XA:37,terminal,336.8,74,5.2,45,45
+cells cabinet,XA:38,terminal,342.0,74,5.2,45,45
+cells cabinet,XA:39,terminal,347.2,74,5.2,45,45
+cells cabinet,XA:40,terminal,352.4,74,5.2,45,45
+cells cabinet,XA:41,terminal,357.6,74,5.2,45,45
+cells cabinet,XA:42,terminal,362.8,74,5.2,45,45
+cells cabinet,XA:43,terminal,368.0,74,5.2,45,45
+cells cabinet,XA:44,terminal,373.2,74,5.2,45,45
+cells cabinet,XA:45,terminal,378.4,74,5.2,45,45
+cells cabinet,XA:46,terminal,383.6,74,5.2,45,45
+cells cabinet,XA:47,terminal,388.8,74,5.2,45,45
+cells cabinet,XA:48,terminal,394.0,74,5.2,45,45
+cells cabinet,XA:49,terminal,399.2,74,5.2,45,45
+cells cabinet,XA:50,terminal,404.4,74,5.2,45,45
+cells cabinet,XA:51,terminal,409.6,74,5.2,45,45
+cells cabinet,XA:52,terminal,414.8,74,5.2,45,45
+cells cabinet,XA:53,terminal,420.0,74,5.2,45,45
+cells cabinet,XA:54,terminal,425.2,74,5.2,45,45
+cells cabinet,XA:55,terminal,430.4,74,5.2,45,45
+cells cabinet,XA:56,terminal,435.6,74,5.2,45,45
+cells cabinet,XA:57,terminal,440.8,74,5.2,45,45
+cells cabinet,XA:58,terminal,446.0,74,5.2,45,45
+cells cabinet,XA:59,terminal,451.2,74,5.2,45,45
+cells cabinet,XA:60,terminal,456.4,74,5.2,45,45
+cells cabinet,XA:61,terminal,461.6,74,5.2,45,45
+cells cabinet,XA:62,terminal,466.8,74,5.2,45,45
+cells cabinet,XA:63,terminal,472.0,74,5.2,45,45
+cells cabinet,XA:64,terminal,477.2,74,5.2,45,45
+cells cabinet,XA:65,terminal,482.4,74,5.2,45,45
+cells cabinet,XA:66,terminal,487.6,74,5.2,45,45
+cells cabinet,XA:67,terminal,492.8,74,5.2,45,45
+cells cabinet,XA:68,terminal,498.0,74,5.2,45,45
+cells cabinet,XA:69,terminal,503.2,74,5.2,45,45
+cells cabinet,XA:70,terminal,508.4,74,5.2,45,45
+cells cabinet,XA:71,terminal,513.6,74,5.2,45,45
+cells cabinet,XA:72,terminal,518.8,74,5.2,45,45
+cells cabinet,XA:73,terminal,524.0,74,5.2,45,45
+cells cabinet,XA:74,terminal,529.2,74,5.2,45,45
+cells cabinet,XA:75,terminal,534.4,74,5.2,45,45
+cells cabinet,XA:76,terminal,539.6,74,5.2,45,45
+cells cabinet,XA:77,terminal,544.8,74,5.2,45,45
+cells cabinet,XA:78,terminal,550.0,74,5.2,45,45
+cells cabinet,XA:79,terminal,555.2,74,5.2,45,45
+cells cabinet,XA:80,terminal,560.4,74,5.2,45,45
+cells cabinet,XA:81,terminal,565.6,74,5.2,45,45
+cells cabinet,XA:82,terminal,570.8,74,5.2,45,45
+cells cabinet,XA:83,terminal,576.0,74,5.2,45,45
+cells cabinet,XA:84,terminal,581.2,74,5.2,45,45
+cells cabinet,XA:85,terminal,586.4,74,5.2,45,45
+cells cabinet,XA:86,terminal,591.6,74,5.2,45,45
+cells cabinet,XA:87,terminal,596.8,74,5.2,45,45
+cells cabinet,XA:88,terminal,602.0,74,5.2,45,45
+cells cabinet,XA:89,terminal,607.2,74,5.2,45,45
+cells cabinet,XA:90,terminal,612.4,74,5.2,45,45
+cells cabinet,XA:91,terminal,617.6,74,5.2,45,45
+cells cabinet,XA:92,terminal,622.8,74,5.2,45,45
+cells cabinet,XA:93,terminal,628.0,74,5.2,45,45
+cells cabinet,XA:94,terminal,633.2,74,5.2,45,45
+cells cabinet,XA:95,terminal,638.4,74,5.2,45,45
+cells cabinet,XA:96,terminal,643.6,74,5.2,45,45
 "cells cabinet, left wall",PC4,small computer,30,1000,130,140,45
 "cells cabinet, left wall",A20,RS485 port 8 lines,30,869,100,91,40
 "cells cabinet, left wall",Motors G4,UHP-1000-48,30,589,115,240,41

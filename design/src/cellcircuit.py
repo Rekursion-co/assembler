@@ -9,7 +9,7 @@ import math
 import re
 
 import celldevices
-import cellsafe
+import cellducts
 from electrical_sizes import AMP, FUSES, RHO
 
 BK, BL, PE, DC, DZ = 'black', 'light blue', 'green-yellow', 'blue', 'white-blue'
@@ -20,7 +20,7 @@ PIN = {1: (1, 7), 2: (2, 8), 3: (15, 21), 4: (16, 22)}  # inputs and outputs of 
 BREAKER = {'supply 24 V 120 W': 'C10', 'supply 24 V 240 W': 'C10', 'supply 24 V 480 W': 'C10', 'supply 48 V 500 W': 'C10', 'supply 48 V 1000 W': 'C16', 'supply 48 V 1500 W': 'C16'}  # fmt: skip
 EFF = {24: 0.90, 48: 0.95}  # NDR and UHP, Mean Well data sheets, rounded down
 METAL = re.compile(
-    r'Housing (front|roof|left|right|back)|Roof|Cabinet door|Air tank|Chip bin|Cabinet foot'
+    r'Housing (front|roof|left|right|back)|Roof|Cabinet door|Air tank|Chip bin|Cabinet foot|Drawer front|Back channel|Riser( \d+)?|Smoke duct'
 )  # sheets that come off, and loose metal
 num = lambda x: float(x) if x not in ('', None) else 0.0
 
@@ -41,6 +41,7 @@ class Plan:
         s.cell, s.no, s.home, s.set = cell, no, home, setting
         s.W, s.fuses, s.circuits, s.comb, s.count = [], [], [], {}, C.Counter()
         s.dev = {d['name']: d for d in cell.devices}
+        s.ducts = cellducts.read(cell) if hasattr(cell, 'box') else None
         s.cab = next(cell.at[n] for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.at)
         s.cf = tuple(setting('*', f'cabinet_{k}') for k in 'xyz')
         s.pc = tuple(setting('*', f'power_{k}') for k in 'xyz')
@@ -62,8 +63,11 @@ class Plan:
         a, b = s.place(a), s.place(b)
         if a == b and isinstance(a, str):
             return 0.8 if a == CF else 0.5  # over the ducts of one cabinet, usual value
-        way = sum(abs(p - q) for p, q in zip(s.point(a), s.point(b))) / 1000
-        far = CF in (a, b) or 'power cabinet' in (a, b)
+        if a in (CF, 'power cabinet'):
+            a, b = b, a
+        far = b in (CF, 'power cabinet')
+        p, q = s.point(a), s.point(b)
+        way = (s.ducts.way(q, p, far) if s.ducts else cellducts.apart(p, q)) / 1000
         return round(way * 1.1 + (1.5 if far else 0.6), 1)
 
     def w(s, a, b, colour, use, mm2=0.5, volts=24, amps=0.0, cable='', safety='no'):
@@ -622,6 +626,6 @@ def build(cell, no, home, setting, safety, last):
     for n in sorted(cell.at):
         if METAL.fullmatch(n):
             p.home[n] = cell.at[n]
-            p.earth(n, 'lug', 6)
+            p.earth(n, 'spring' if n == 'Drawer front' else 'lug', 6)
     p.w(('PE', 'main'), ('PEC', f'main {no}'), PE, 'earth of the cell', 10, 0, cable='WPE cell')
     return p, network(p, last)

@@ -6,6 +6,7 @@ A11,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,exact
 A12,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,exact
 A13,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,exact
 A14,speed of the grinding wheel,24,3,0.13,yes,MV0,MOSAIC-MV0,459,exact
+A15,8 inputs,24,3,0.13,yes,MI8,1100020,332,exact
 K11,"contactor of the Motors cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K12,"contactor of the Motors cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K13,"contactor of the laser source, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar

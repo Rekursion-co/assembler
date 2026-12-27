@@ -59,6 +59,7 @@ DC breaker 16 A,any,DC breaker 16 A,8.89,similar,design/data/cost_lines.csv
 earth bar 24 screws,Tesla,NB-24,11.63,exact,design/data/cost_lines.csv
 MOSAIC M1S,ReeR,1100062 with memory card,403.66,exact,"planning/swaps.csv: EUR 337.04 at TME and US$43.50 for the card. Cable and program are those of the line"
 MI8O2,ReeR,1100010,381,exact,"AutomationDirect, read in a search result, seen 28 December 2026"
+MI8,ReeR,1100020,332,exact,"https://cdn.automationdirect.com/static/specs/mosaicmi8.pdf seen 28 December 2026"
 MV0,ReeR,MOSAIC-MV0,459,exact,"https://cdn.automationdirect.com/static/specs/mosaicmv0.pdf seen 28 December 2026. Another page said US$405"
 LC1D09BD,Schneider,LC1D09BD,70.06,similar,"EUR 78.02 with 19 % tax at https://www.buerklin.com/en/Contactor-LC1D09BD/p/06N4418 read in a search result, seen 28 December 2026"
 relay 4 changeover,any,relay 4 changeover 24 V DC with socket and diode,15.61,similar,design/data/cost_lines.csv

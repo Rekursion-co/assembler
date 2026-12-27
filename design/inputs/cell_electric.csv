@@ -11,6 +11,7 @@ Motors,front,Door frame,part,side of the aisle
 Motors,coast_s,1.5,s,"as for the line, longest stop there 0.71 s"
 Motors,run_down_s,4,s,"assumption: grinding wheel of 0.05 kg on a small motor, 9 J, friction 0.005 Nm. Has to stay under the time in which the doors of the line are locked. Measure it"
 Motors,wait_s,0,s,"no hatch with a lock: the doors of the line guard the open side of the cell"
+Motors,gland_hose_mm,8,mm,"outside of the hose for the cutting air. Assumption: no table names it. It has to be black, a clear one lets the light out"
 Mill,front,Pallet hatch,part,"side outside the guard, where a person loads the pallets"
 Mill,coast_s,3,s,"spindle_W and speed_up_s in design/Mill/inputs/process.csv: 2 s to stop the spindle, and a margin of one half"
 Mill,run_down_s,25,s,"calculated: shaft, holder and cutter 0.00016 kgm2 at 24000 rpm hold 505 J. Friction 0.016 Nm is an assumption. Measure it"

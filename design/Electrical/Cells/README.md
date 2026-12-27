@@ -24,7 +24,7 @@ Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3
 
 ## Safety controller
 
-The controller of the line has 0 free inputs and 0 free outputs. The four cells need 31 inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: MOSAIC M1S, MI8O2, MI8O2, MI8O2, MV0, US$2,006. Four expansion modules MI8O2 and an MV0 on the controller of the line would cost US$1,983 and would open its checked program again.
+The controller of the line has 0 free inputs and 0 free outputs. The four cells need 33 inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: MOSAIC M1S, MI8O2, MI8O2, MI8O2, MV0, MI8, US$2,338. Four expansion modules MI8O2, an MI8 and an MV0 on the controller of the line would cost US$2,315 and would open its checked program again.
 
 - The line tells it over two contacts that it may run: pole 4 of `K5` (terminals 41 and 44, free until now) and terminal 14 of `K2`. If the two disagree for longer than 8 s, the cells stop until the supply is switched off and on. These wires and the breaker of the feed are the only change in the power cabinet.
 - A stop button of a cell stops the four cells and not the line. Its plate has to say so. A stop button of the line stops everything.
@@ -39,7 +39,7 @@ The controller of the line has 0 free inputs and 0 free outputs. The four cells 
 | door, back | `B2`, lock with two contacts and a coded tag | line, A1 inputs 21 and 22 |
 | door, left end | `B3`, lock with two contacts and a coded tag | line, A1 inputs 23 and 24 |
 | mouth, back | no switch: it is always open. Behind it both hatches of the mill cell have a lock each | cells, see the mill cell |
-| gate at the east end of the aisle | no switch: it keeps people from falling 830 mm and falls shut by a spring | none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off |
+| gate at the east end of the aisle | no switch: it keeps people from falling 863 mm and falls shut by a spring | none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off |
 
 Which number belongs to which side is a proposal, in the order front, back, left end. The tables of the line only number the doors. An open door of the line stops the line and all four cells.
 
@@ -49,7 +49,7 @@ Which number belongs to which side is a proposal, in the order front, back, left
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| cells cabinet | 410 | 2 | 38.7 | 45 |
+| cells cabinet | 413 | 2 | 38.8 | 45 |
 | Motors: Cell cabinet | 69 | 1 | 33.2 | 45 |
 | Mill: Cabinet | 235 | 1 | 40.3 | 45 |
 | Lathe: Cabinet | 126 | 1 | 35.9 | 45 |
@@ -61,11 +61,11 @@ The cells cabinet has 2 fans of 55 m³/h.
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 2,803 | 1,528 | 1,275 |
+| Motors | 3,065 | 1,528 | 1,537 |
 | Mill | 2,053 | 1,554 | 499 |
 | Lathe | 1,968 | 1,438 | 530 |
 | Gauge | 1,398 | 593 | 805 |
-| all four | 4,574 | 0 | 4,574 |
-| **sum** | **12,797** | 5,114 | **7,683** |
+| all four | 4,909 | 0 | 4,909 |
+| **sum** | **13,393** | 5,114 | **8,280** |
 
 [buying.csv](buying.csv) has every line. 21 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

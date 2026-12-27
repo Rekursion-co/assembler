@@ -88,9 +88,9 @@ Motors: Cell cabinet,Xvalves:1,terminal,452.4,4,5.2,45,45
 cells cabinet,Motors G1,NDR-120,98,553.8,40,125.2,113.5
 cells cabinet,Motors G2,NDR-240,143,553.8,63,125.2,113.5
 cells cabinet,Motors Oven heater relay,electronic relay,211,553.8,45,100,90
-cells cabinet,Motors Heater contactor 1,AF09,295.5,769,45,86,77
-cells cabinet,Motors Heater contactor 2,AF09,345.5,769,45,86,77
-cells cabinet,Motors Q2,DC breaker 16 A,395.5,764,18,85,70
+cells cabinet,Motors Heater contactor 1,AF09,323.0,769,45,86,77
+cells cabinet,Motors Heater contactor 2,AF09,373.0,769,45,86,77
+cells cabinet,Motors Q2,DC breaker 16 A,423.0,764,18,85,70
 cells cabinet,Motors X1C:1,terminal,397.4,144,5.2,45,45
 cells cabinet,Motors X1C:2,terminal,402.6,144,5.2,45,45
 cells cabinet,Motors X1C:3,terminal,407.8,144,5.2,45,45

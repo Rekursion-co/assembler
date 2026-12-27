@@ -107,8 +107,8 @@ no,name,group,make,material,size,kg,usd,note
 106,Light hood,base,sheet,S275,50x120x283,0.7899,,"black inside, open below. Smoke, cables and air hose turn twice in it"
 107,Fibre ring,base,print,POM-C,12x56x28,0.0103,,"black, two halves that close round the collimator"
 108,Fibre ring 2,base,print,POM-C,12x56x28,0.0103,,"black, two halves that close round the collimator"
-109,Cable gland,base,print,POM-C,12x23x156,0.0531,,"black, two halves with 9 holes for two cables each, foam rubber between them"
-110,Cable gland 2,base,print,POM-C,12x23x156,0.0531,,"black, two halves with 9 holes for two cables each, foam rubber between them"
+109,Cable gland,base,print,POM-C,12x23x156,0.0519,,"black, two halves with 12 holes in their seam, the first one with 5 more. One cable in each, foam rubber round it"
+110,Cable gland 2,base,print,POM-C,12x23x156,0.0536,,"black, two halves with 12 holes in their seam, the first one with 5 more. One cable in each, foam rubber round it"
 111,Door leaf,door,sheet,EN AW-5754,256x3.1x164,0.1701,,slides up in front of the frame. Its folded upper edge closes the gap for the light. Matt black paint
 112,Door guide,base,print,POM-C,6x8x355,0.024,,black
 113,Door guide 2,base,print,POM-C,6x8x355,0.024,,black

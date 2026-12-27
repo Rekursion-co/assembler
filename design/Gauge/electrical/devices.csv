@@ -31,7 +31,7 @@ Pad motor,motor,Pad,48,7,1.4,U1.3 CL57E-4A,"EtherCAT: wanted place and enable, o
 Pad motor encoder,encoder,Pad,5,0.3,0.06,U1.3 CL57E-4A,A and B to the drive,,no,Pad motor,"inside the motor, in its cable",,in the motor,,,,Pad motor
 Pad home,home switch,Pad,24,0,0.01,U1.3 CL57E-4A home,"24 V at the home place, in, read by the drive",,no,,lever switch at one end of the slide,yes,micro switch SS-01GL,SS-01GL,2.18,exact,Pad motor
 Filter box,other,,,,,,,,no,Filter box,no wire of its own. Its suction is watched,,filter box,,,,Filter box
-Fan,fan,,24,30,1.4,"Fan drive, M5 DIO8 11, M5 DIO8 3","run, out (M5 DIO8 11); turns, in (M5 DIO8 3)",no current,no,Fan,"as M36, a fan wheel of 108 mm. Assumption",,M36F,,,,Fan
+Fan,fan,,24,30,1.4,"Fan drive, M5 DIO8 11, M5 DIO8 3","run, out (M5 DIO8 11); turns, in (M5 DIO8 3)",no current,no,Fan,"as M36, with a fan wheel of about 100 mm. Assumption",,M36F,,,,Fan
 Fan drive,drive,,24,3,,,see its motor,no current,no,,inputs/more.csv of the gauge cell counts two of them for cutter and brush,yes,small drive for a motor without brushes,BLD-70B,16,similar,control
 Control box,other,,,,,,,,no,Control box,holds the electric parts,,control box,,,,Control box
 Air pump motor,pump,,24,35,1.6,"Air pump motor drive, M5 DIO8 12, M5 DIO8 4","run, out (M5 DIO8 12); turns, in (M5 DIO8 4)",no current,no,Air pump motor,"as M36, with a pump head. Assumption",,M36P,,,,Air pump motor

@@ -8,8 +8,9 @@ start and again while the cell runs. Then somebody presses a stop button, the li
 3. power never comes back without the blue button. Only after a stop of the line it does, because the line has its own reset and its own horn
 4. power never comes while a hatch is open or a stop button is in
 5. a contactor or a contact of the line that hangs is noticed before the next start, a lock relay before the next start with the blue button
-6. the laser loses its mains within 0.3 s when leaf or cover opens, and never has mains while one of them is open
+6. the laser loses its mains within 0.3 s when leaf, cover or scrap drawer opens, and never has mains while one of them is open
 7. the heaters lose their mains when a zone gets too hot, whatever part hangs
+8. a contact that hangs at one switch of the laser box is not forgotten when somebody opens and shuts another one
 
 A key that breaks off inside its lock is not among the faults: one lock for one hatch cannot see that, a person has to accept it (EN ISO 14119).
 
@@ -36,11 +37,13 @@ EXTRA_S = 0.6  # filter, bus of the controller (44 ms, manual) and contactors, r
 BEAM_S = 0.3
 SPEED_S = 2.0  # time in which the speed module sees that its two sensors differ, manual page 40
 LINE_LATE_S = 1.5  # K2 of the line drops later than K5, design/Electrical/Safety/logic.csv
-JOBS = 3
+JOBS = 2
 PLUS = {'X24A', 'X24B', 'LINE24'}
-MODULES = ('A10', 'A11', 'A12', 'A13', 'A14')
-TESTS = {'13', '14', '15', '16'}
-OUT = {'5', '6', '8', '9', '10', '12'}
+MODULES = ('A10', 'A11', 'A12', 'A13', 'A14', 'A15')
+TESTS = {f'{m}:{t}' for m in MODULES[:4] for t in (13, 14, 15, 16)} | {
+    f'A15:{t}' for t in (9, 10, 11, 12)
+}  # A15 is the MI8, manual page 26
+OUT = {f'{m}:{t}' for m in MODULES[:4] for t in (5, 6, 8, 9, 10, 12)}
 SCREENED = 'WY'  # cables of one core with an earthed screen: a hurt core touches zero before it can touch 24 V
 
 
@@ -60,7 +63,7 @@ class Net:
             return '0'
         if d == 'line feed':
             return 'LINE24'
-        if d in MODULES[:4] and t in TESTS | OUT or d == 'A14' and t in ('5', '6', '9', '10') or t == 'out':
+        if f'{d}:{t}' in TESTS | OUT or d == 'A14' and t in ('5', '6', '9', '10') or t == 'out':
             return f'{d}:{t}'
         return None
 
@@ -130,10 +133,10 @@ class Circuit:
             s.button[k] = next((b for b in s.buttons if s.same(b, k)), s.buttons[0])
         s.boards = sorted(b for b in by if b.startswith('Contact board'))
         s.leaf = sorted(b for b in by if 'leaf' in b)
-        s.cover = sorted(b for b in by if 'cover' in b)
+        s.cover = sorted(b for b in by if 'cover' in b or 'drawer' in b)
         # what each input must see: taken from the healthy circuit at rest, this is what the program of the controller is told
         n = Net(s.wires)(frozenset(((d, a), (d, b)) for d, a, b, rest, w in s.contacts if rest))
-        s.tests = {p: {x for x in v if x.split(':')[-1] in TESTS and x[:2] == 'A1'} for p, v in n.items()}
+        s.tests = {p: set(v & TESTS) for p, v in n.items()}
 
     def same(s, button, lock):
         """Do wires alone lead from the contact of this button to this solenoid?"""
@@ -474,6 +477,23 @@ def play(c, p, fault, demand):
     return finish(c, p, out, t0), p.power and (not c.beam or p.log[-1][2])
 
 
+def forgotten(c, f, two):
+    """Rule 8. A contact hangs at one switch of the laser box. Its switch opens and shuts, then another one. Names the switches after which the laser has mains again."""
+    if f[0] != 'contact' or not f[1][1] or f[1][0][0] not in c.leaf + c.cover:
+        return []
+    out, own = [], f[1][0][0]
+    for other in c.leaf + c.cover:
+        if other != own:
+            p = begin(c, f, True, two)
+            press(p, own, 1.0)
+            press(p, other, 1.0)
+            start(p)
+            p.settle(p.t + 2)
+            if p.log[-1][2]:
+                out.append(other)
+    return out
+
+
 def finish(c, p, out, t0):
     """Rule 2 over the whole story."""
     on = p.since(1, 0)
@@ -561,6 +581,8 @@ def check(c, short=False, part=0, parts=1):
                     (broken if no < 8 else notes)[f'{no}: {text} ({d[0]} {d[1]})' if no < 8 else text] += 1
         if f[0] == 'stuck' and f[1][1] and f[1][0] in c.power + c.unlock + c.beam and blue:
             broken[f'5: {f[1][0]} does not drop out and the cell starts again'] += 1
+        for other in forgotten(c, f, two):
+            broken[f'8: {f[1][0][0]} hangs, and that is forgotten when {other} opens'] += 1
         R.append((name, dict(broken), dict(notes), runs, again))
         if short and (broken or f[0] == 'none' and (again < 2 * len(DD) or notes)):
             break
@@ -670,6 +692,17 @@ def wrong():
 
         return f
 
+    def one_row(c):  # the drawer in one row with the cover, no inputs of its own
+        cover, drawer = 'Laser cover switch', 'Scrap drawer switch'
+        keep = [w for w in c.wires if drawer not in w]
+        for a, b in (('11', '12'), ('21', '22')):
+            last = next(w[2:] for w in keep if w[:2] == (cover, b))
+            i, w = next((i, w) for i, w in enumerate(keep) if w[:2] == last)
+            keep[i] = (*last, drawer, a)
+            keep.append((drawer, b, *w[2:]))
+        c.wires, c.cables, c.numbers = keep, ['cabinet'] * len(keep), ['?'] * len(keep)
+        c.logic = [(a, b, ' '.join(x for x in i.split() if x != 'M_SCRAPDRAWER'), v) for a, b, i, v in c.logic if a != 'M_SCRAPDRAWER']  # fmt: skip
+
     return [
         ('solenoid not fed over the contactors, and its relays without a delay', 'Gauge', both(direct('K42', 'XA'), logic('G_STILL', value='0.1'))),  # fmt: skip
         ('lock relays do not ask whether power is off', 'Gauge', logic('G_FREE', inputs='G_ASK')),
@@ -682,8 +715,11 @@ def wrong():
         ('solenoid in a cable without a screen', 'Mill', cables('WY', 'WZ')),
         ('the cell does not ask the line', 'Motors', logic('M_RUN', inputs='M_RST')),
         ('nobody watches the two signals of the line', 'Gauge', logic('LATE', value='999')),
-        ('the leaf does not switch the laser off', 'Motors', logic('M_BEAM', inputs='M_RUN M_LASERCOVER')),
+        ('the leaf does not switch the laser off', 'Motors', logic('M_BEAM', inputs='M_RUN M_LASERCOVER M_SCRAPDRAWER')),
         ('the cover does not switch the laser off', 'Motors', closed('Laser cover switch')),
+        ('the scrap drawer does not switch the laser off', 'Motors', closed('Scrap drawer switch')),
+        ('after the scrap drawer the laser needs no blue button', 'Motors', lambda c: logic('M_OK', inputs=next(r[2] for r in c.logic if r[0] == 'M_OK').replace(' M_SCRAPDRAWER', ''))(c)),  # fmt: skip
+        ('drawer and cover in one row', 'Motors', one_row),
         ('limit of the small wheel for the large one', 'Lathe', logic('L_SPEED', value='17600/17600')),
         ('a wheel that is too fast keeps power for the time of a soft stop', 'Lathe', logic('L_POWER', inputs='L_COAST')),  # fmt: skip
         ('no wait and no standstill before the lock', 'Lathe', both(logic('L_FREE', inputs='L_STILL L_ASK L_GOOD'), logic('L_STILL', value='5'))),  # fmt: skip
