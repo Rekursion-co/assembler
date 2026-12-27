@@ -1,0 +1,15 @@
+name,block,inputs,value,unit,meaning
+F_PALLETHATCH,E-GATE,A11:17 A11:18,3,ms filter,hatch shut (door contact) and bolt in (lock contact)
+F_CHIPHATCH,E-GATE,A11:19 A11:20,3,ms filter,hatch shut (door contact) and bolt in (lock contact)
+F_OK,AND,ES F_PALLETHATCH F_CHIPHATCH A13:19,,,nothing speaks against a start
+F_RST,USER RESTART MONITORED,F_OK A13:18,,,the blue button was pressed and let go after that
+F_RUN,AND,F_RST LINE,,,the cell may run
+F_POWER,DELAY falling edge,F_RUN,3.0,s,the drives brake under control before power goes
+F_KF,OSSD DOUBLE,A11:5 A11:6 F_POWER A11:7,0.3,s external K delay,"outputs of K21 and K22, their mirror contacts on terminal 7. The value is its ERROR OUT"
+F_OFF,NOT,F_POWER,,,
+F_STILL,DELAY rising edge,F_OFF,50.0,s,longer than anything runs down without a brake
+F_ASK,NOT,A13:19,,,the open button is held
+F_GOOD,NOT,F_KF,,,both contactors have really opened
+F_FREE,AND,F_STILL F_ASK F_GOOD,,,the locks may get current
+F_UF,OSSD DOUBLE,A11:9 A11:10 F_FREE A11:11,0.3,s external K delay,outputs of K23 and K24
+F_ST,STATUS,A11:8 F_RUN,,,"relay K25. It drops at once, so the program stops the axes while power is still on"

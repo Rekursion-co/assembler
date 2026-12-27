@@ -1,0 +1,12 @@
+cell,hatch,opens_to,x0,x1,z0,z1,width,height,through,room_left,room_right,room_above,past_the_floor_mm,room_before_mm,needs
+Motors,open front,"aisle, inside the guard",5380,5912.3,915,1355.5,532.3,440.5,,,,,866,456,"from the bay of the lift: the lift is down and pushed to the back, the loose step hangs in the bay, the main switch is locked. 456 mm of free floor, the middle of the hatch 1075 mm above it. A door of the guard is open while somebody stands there"
+Lathe,Hatch,"aisle, inside the guard",4782.5,4948.5,1450.5,1814.5,166,364,,,,,86,478,"from the floor of the aisle, 86 mm sideways past its end. A door of the guard is open while somebody stands there"
+Lathe,Hatch 2,"aisle, inside the guard",5027.5,5193.5,1450.5,1814.5,166,364,,,,,330,478,"from the floor of the aisle, 330 mm sideways past its end. A door of the guard is open while somebody stands there"
+Lathe,Hatch 3,"aisle, inside the guard",5272.5,5438.5,1450.5,1814.5,166,364,,,,,576,478,"from the floor of the aisle, 576 mm sideways past its end. A door of the guard is open while somebody stands there"
+Gauge,Hatch,"aisle, inside the guard",4780.5,4946.5,1425.5,1799.5,166,374,,,,,84,458,"from the floor of the aisle, 84 mm sideways past its end. A door of the guard is open while somebody stands there"
+Gauge,Hatch 2,"aisle, inside the guard",5025.5,5191.5,1425.5,1799.5,166,374,,,,,328,458,"from the floor of the aisle, 328 mm sideways past its end. A door of the guard is open while somebody stands there"
+Gauge,Hatch 3,"aisle, inside the guard",5270.5,5436.5,1425.5,1799.5,166,374,,,,,574,458,"from the floor of the aisle, 574 mm sideways past its end. A door of the guard is open while somebody stands there"
+Gauge,Hatch 4,"aisle, inside the guard",5515.5,5681.5,1425.5,1799.5,166,374,,,,,818,458,"from the bay of the lift: the lift is down and pushed to the front, the loose step hangs in the bay, the main switch is locked. 458 mm of free floor, the middle of the hatch 1552 mm above it. A door of the guard is open while somebody stands there"
+Mill,Cabinet door,"hall, through the guard",4799,4914,76,784,115,708,G3,9.5,990,16,0,,mouth G3 of Frame/guard_extra.csv
+Mill,Chip hatch,"hall, through the guard",4916,5164,32,746,248,714,G3,126.5,740,54,0,,mouth G3 of Frame/guard_extra.csv
+Mill,Pallet hatch,"hall, through the guard",5349.5,5864,266,434,514.5,168,G3,560,40,366,0,,mouth G3 of Frame/guard_extra.csv

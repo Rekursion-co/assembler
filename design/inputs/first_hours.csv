@@ -1,0 +1,25 @@
+name,value,unit,basis
+hours_a_day,8,h,assumption: one shift before the clock of the line starts
+days_a_week,5,days,assumption
+machinists,2,people,"assumption: one at the mills, one at saw and grinder"
+assemblers,3,people,assumption
+electricians,1,people,"assumption: a licensed electrician, or a person trained for this work under one"
+mills,3,machines,"the used mills of the workshop, design/data/cost_lines.csv"
+heavy,2,times,assumption: a part of a cell takes twice as long as the mean milled part of the line. It weighs more and has more threads
+axis_h,4,h,assumption: set one axis of a cell straight with an indicator
+wire_h,1,h,"assumption: wire one motor, sensor group or valve of a cell"
+safety_h,16,h,"assumption: safety circuit of one cell, with its test in two channels"
+run_in_h,24,h,assumption: first moves and settings of one cell by a person
+wire_inside_min,2,min,"finding F167: a panel shop needs about this for one wire, cut, ferrules, number and both screws. Assumed"
+cable_core_min,1.5,min,"assumption: strip, ferrule, number and screw one core of a cable that comes in from outside"
+device_min,6,min,"assumption: mark, drill or clip on and label one device of a cabinet"
+terminal_min,0.5,min,"assumption: snap on and number one terminal"
+cabinet_test_h,6,h,"assumption: look at every wire, measure earth and insulation, switch on for the first time. For each cabinet"
+long_cable_min,13.3,min,"finding F166: about 18 hours for 81 cables of 10 m, cut, plugs at the motor end, test"
+drive_end_min,4,min,assumption: plugs of the drive on one bought cable of 3 or 5 m
+pull_cable_min,8,min,"assumption: lay one cable from a cabinet to its place, two people"
+unit_h,1,h,"trial P21 measures it: one person puts one linear unit together, design/Linear/README.md"
+board_min,10,min,assumption: look at one board and test it on the bench before it goes in
+bench_n22_h,24,h,assumption: build the calibrating bench N22 and compare it with its references
+wear_days,14,days,trial P23: a nut runs day and night
+runs,40,runs,as many as in design/src/all_cells.py

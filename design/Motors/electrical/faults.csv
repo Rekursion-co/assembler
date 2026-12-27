@@ -1,0 +1,204 @@
+fault,dangerous,other_effect,noticed
+"K11 does not drop out, all contacts",no,,when this part is used next
+K11 does not pull in,no,,at the next start
+"K12 does not drop out, all contacts",no,,when this part is used next
+K12 does not pull in,no,,at the next start
+"K13 does not drop out, all contacts",no,,at the next start
+K13 does not pull in,no,,at the next start
+"K14 does not drop out, all contacts",no,,at the next start
+K14 does not pull in,no,,at the next start
+"K15 does not drop out, all contacts",no,,only by the yearly test of every contact
+K15 does not pull in,no,,only by the yearly test of every contact
+output A10:10 stays at 24 V,no,,at the next start
+output A10:12 stays at 24 V,no,,only by the yearly test of every contact
+output A10:5 stays at 24 V,no,,when this part is used next
+output A10:6 stays at 24 V,no,,when this part is used next
+output A10:9 stays at 24 V,no,,at the next start
+Motors Stop button contact 11-12 always closed,no,,when this part is used next
+Motors Stop button contact 11-12 always open,no,,at the next start
+Motors Stop button contact 21-22 always closed,no,,when this part is used next
+Motors Stop button contact 21-22 always open,no,,at the next start
+Mill Stop button contact 11-12 always closed,no,,when this part is used next
+Mill Stop button contact 11-12 always open,no,,at the next start
+Mill Stop button contact 21-22 always closed,no,,when this part is used next
+Mill Stop button contact 21-22 always open,no,,at the next start
+Lathe Stop button contact 11-12 always closed,no,,only by the yearly test of every contact
+Lathe Stop button contact 11-12 always open,no,,at the next start
+Lathe Stop button contact 21-22 always closed,no,,only by the yearly test of every contact
+Lathe Stop button contact 21-22 always open,no,,at the next start
+Gauge Stop button contact 11-12 always closed,no,,only by the yearly test of every contact
+Gauge Stop button contact 11-12 always open,no,,at the next start
+Gauge Stop button contact 21-22 always closed,no,,only by the yearly test of every contact
+Gauge Stop button contact 21-22 always open,no,,at the next start
+power K5 contact 41-44 always closed,no,,when this part is used next
+power K5 contact 41-44 always open,no,,at the next start
+power K2 contact 13-14 always closed,no,,when this part is used next
+power K2 contact 13-14 always open,no,,at the next start
+Door leaf switch contact 11-12 always closed,no,,when this part is used next
+Door leaf switch contact 11-12 always open,no,,at the next start
+Door leaf switch contact 21-22 always closed,no,,when this part is used next
+Door leaf switch contact 21-22 always open,no,,at the next start
+Laser cover switch contact 11-12 always closed,no,,when this part is used next
+Laser cover switch contact 11-12 always open,no,,at the next start
+Laser cover switch contact 21-22 always closed,no,,when this part is used next
+Laser cover switch contact 21-22 always open,no,,at the next start
+K11 contact 13-14 always closed,no,,only by the yearly test of every contact
+K11 contact 13-14 always open,no,,only by the yearly test of every contact
+K11 contact 21-22 always closed,no,,only by the yearly test of every contact
+K11 contact 21-22 always open,no,,when this part is used next
+K12 contact 13-14 always closed,no,,only by the yearly test of every contact
+K12 contact 13-14 always open,no,,only by the yearly test of every contact
+K12 contact 21-22 always closed,no,,only by the yearly test of every contact
+K12 contact 21-22 always open,no,,when this part is used next
+K13 contact 13-14 always closed,no,,only by the yearly test of every contact
+K13 contact 13-14 always open,no,,only by the yearly test of every contact
+K13 contact 21-22 always closed,no,,only by the yearly test of every contact
+K13 contact 21-22 always open,no,,at the next start
+K14 contact 13-14 always closed,no,,only by the yearly test of every contact
+K14 contact 13-14 always open,no,,only by the yearly test of every contact
+K14 contact 21-22 always closed,no,,only by the yearly test of every contact
+K14 contact 21-22 always open,no,,at the next start
+K15 contact 11-14 always closed,no,,only by the yearly test of every contact
+K15 contact 11-14 always open,no,,only by the yearly test of every contact
+Reset button contact 13-14 always closed,no,,when this part is used next
+Reset button contact 13-14 always open,no,,when this part is used next
+"wire 35 broken, X24A:+ to A10:1",no,,at the next start
+"wire 36 broken, A10:4 to X0C:0",no,,at the next start
+"wire 37 broken, X24A:+ to A11:1",no,,at the next start
+"wire 38 broken, A11:4 to X0C:0",no,,at the next start
+"wire 39 broken, X24A:+ to A12:1",no,,at the next start
+"wire 40 broken, A12:4 to X0C:0",no,,at the next start
+"wire 41 broken, X24A:+ to A13:1",no,,at the next start
+"wire 42 broken, A13:4 to X0C:0",no,,at the next start
+"wire 43 broken, X24A:+ to A14:1",no,,at the next start
+"wire 44 broken, A14:4 to X0C:0",no,,at the next start
+"wire 45 broken, A12:1 to A12:2",no,,only by the yearly test of every contact
+"wire 46 broken, A13:1 to A13:3",no,,only by the yearly test of every contact
+"wire 47 broken, A10:13 to XA:1",no,,at the next start
+"wire 48 broken, XA:1 to Motors Stop button:11",no,,at the next start
+"wire 49 broken, Motors Stop button:12 to XA:2",no,,at the next start
+"wire 50 broken, XA:2 to Mill Stop button:11",no,,at the next start
+"wire 51 broken, Mill Stop button:12 to XA:3",no,,at the next start
+"wire 52 broken, XA:3 to Lathe Stop button:11",no,,at the next start
+"wire 53 broken, Lathe Stop button:12 to XA:4",no,,at the next start
+"wire 54 broken, XA:4 to Gauge Stop button:11",no,,at the next start
+"wire 55 broken, Gauge Stop button:12 to XA:5",no,,at the next start
+"wire 56 broken, XA:5 to A10:17",no,,at the next start
+"wire 57 broken, A10:14 to XA:6",no,,at the next start
+"wire 58 broken, XA:6 to Motors Stop button:21",no,,at the next start
+"wire 59 broken, Motors Stop button:22 to XA:7",no,,at the next start
+"wire 60 broken, XA:7 to Mill Stop button:21",no,,at the next start
+"wire 61 broken, Mill Stop button:22 to XA:8",no,,at the next start
+"wire 62 broken, XA:8 to Lathe Stop button:21",no,,at the next start
+"wire 63 broken, Lathe Stop button:22 to XA:9",no,,at the next start
+"wire 64 broken, XA:9 to Gauge Stop button:21",no,,at the next start
+"wire 65 broken, Gauge Stop button:22 to XA:10",no,,at the next start
+"wire 66 broken, XA:10 to A10:18",no,,at the next start
+"wire 67 broken, X24B:+ to power K5:41",no,,at the next start
+"wire 68 broken, power K5:44 to A10:19",no,,at the next start
+"wire 69 broken, power K2:14 to A10:20",no,,at the next start
+"wire 70 broken, power X0:0 to X0C:0",no,,at the next start
+"wire 611 broken, A10:13 to XA:11",no,,at the next start
+"wire 612 broken, XA:11 to Door leaf switch:11",no,,at the next start
+"wire 613 broken, Door leaf switch:12 to XA:12",no,,at the next start
+"wire 614 broken, XA:12 to A10:21",no,,at the next start
+"wire 615 broken, A10:14 to XA:13",no,,at the next start
+"wire 616 broken, XA:13 to Door leaf switch:21",no,,at the next start
+"wire 617 broken, Door leaf switch:22 to XA:14",no,,at the next start
+"wire 618 broken, XA:14 to A10:22",no,,at the next start
+"wire 619 broken, A10:15 to XA:15",no,,at the next start
+"wire 620 broken, XA:15 to Laser cover switch:11",no,,at the next start
+"wire 621 broken, Laser cover switch:12 to XA:16",no,,at the next start
+"wire 622 broken, XA:16 to A10:23",no,,at the next start
+"wire 623 broken, A10:16 to XA:17",no,,at the next start
+"wire 624 broken, XA:17 to Laser cover switch:21",no,,at the next start
+"wire 625 broken, Laser cover switch:22 to XA:18",no,,at the next start
+"wire 626 broken, XA:18 to A10:24",no,,at the next start
+"wire 627 broken, A10:5 to K11:A1",no,,at the next start
+"wire 628 broken, K11:A2 to X0C:0",no,,at the next start
+"wire 629 broken, A10:6 to K12:A1",no,,at the next start
+"wire 630 broken, K12:A2 to X0C:0",no,,at the next start
+"wire 631 broken, X24B:+ to K11:21",no,,when this part is used next
+"wire 632 broken, K11:22 to K12:21",no,,when this part is used next
+"wire 633 broken, K12:22 to A10:7",no,,when this part is used next
+"wire 634 broken, A10:9 to K13:A1",no,,at the next start
+"wire 635 broken, K13:A2 to X0C:0",no,,at the next start
+"wire 636 broken, A10:10 to K14:A1",no,,at the next start
+"wire 637 broken, K14:A2 to X0C:0",no,,at the next start
+"wire 638 broken, X24B:+ to K13:21",no,,at the next start
+"wire 639 broken, K13:22 to K14:21",no,,at the next start
+"wire 640 broken, K14:22 to A10:11",no,,at the next start
+"wire 641 broken, A10:12 to K15:A1",no,,only by the yearly test of every contact
+"wire 642 broken, K15:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 643 broken, X24B:+ to XA:19",no,,when this part is used next
+"wire 644 broken, XA:19 to Reset button:13",no,,when this part is used next
+"wire 645 broken, Reset button:14 to XA:20",no,,when this part is used next
+"wire 646 broken, XA:20 to A13:17",no,,when this part is used next
+Motors Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Motors Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Motors Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Motors Stop button:22 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:22 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:22 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:22 touches X24B:+ (24 V),no,,at the next start
+power K5:41 touches X24B:+ (24 V),no,,only by the yearly test of every contact
+power K5:44 touches X24B:+ (24 V),no,,when this part is used next
+power K2:14 touches X24B:+ (24 V),no,,when this part is used next
+Door leaf switch:11 touches X24B:+ (24 V),no,,at the next start
+Door leaf switch:12 touches X24B:+ (24 V),no,,at the next start
+Door leaf switch:21 touches X24B:+ (24 V),no,,at the next start
+Door leaf switch:22 touches X24B:+ (24 V),no,,at the next start
+Laser cover switch:11 touches X24B:+ (24 V),no,,at the next start
+Laser cover switch:12 touches X24B:+ (24 V),no,,at the next start
+Laser cover switch:21 touches X24B:+ (24 V),no,,at the next start
+Laser cover switch:22 touches X24B:+ (24 V),no,,at the next start
+Reset button:13 touches X24B:+ (24 V),no,,only by the yearly test of every contact
+Reset button:14 touches X24B:+ (24 V),no,,when this part is used next
+Door leaf switch:11 touches Door leaf switch:12,no,,when this part is used next
+Door leaf switch:11 touches Door leaf switch:21,no,,at the next start
+Door leaf switch:11 touches Door leaf switch:22,no,,at the next start
+Door leaf switch:12 touches Door leaf switch:21,no,,at the next start
+Door leaf switch:12 touches Door leaf switch:22,no,,at the next start
+Door leaf switch:21 touches Door leaf switch:22,no,,when this part is used next
+Laser cover switch:11 touches Laser cover switch:12,no,,when this part is used next
+Laser cover switch:11 touches Laser cover switch:21,no,,at the next start
+Laser cover switch:11 touches Laser cover switch:22,no,,at the next start
+Laser cover switch:12 touches Laser cover switch:21,no,,at the next start
+Laser cover switch:12 touches Laser cover switch:22,no,,at the next start
+Laser cover switch:21 touches Laser cover switch:22,no,,when this part is used next
+power K2:14 touches power X0:0,no,,at the next start
+power K5:41 touches power K5:44,no,,when this part is used next
+Reset button:13 touches Reset button:14,no,,when this part is used next
+Gauge Stop button:11 touches Gauge Stop button:12,no,,only by the yearly test of every contact
+Gauge Stop button:11 touches Gauge Stop button:21,no,,at the next start
+Gauge Stop button:11 touches Gauge Stop button:22,no,,at the next start
+Gauge Stop button:12 touches Gauge Stop button:21,no,,at the next start
+Gauge Stop button:12 touches Gauge Stop button:22,no,,at the next start
+Gauge Stop button:21 touches Gauge Stop button:22,no,,only by the yearly test of every contact
+Lathe Stop button:11 touches Lathe Stop button:12,no,,only by the yearly test of every contact
+Lathe Stop button:11 touches Lathe Stop button:21,no,,at the next start
+Lathe Stop button:11 touches Lathe Stop button:22,no,,at the next start
+Lathe Stop button:12 touches Lathe Stop button:21,no,,at the next start
+Lathe Stop button:12 touches Lathe Stop button:22,no,,at the next start
+Lathe Stop button:21 touches Lathe Stop button:22,no,,only by the yearly test of every contact
+Mill Stop button:11 touches Mill Stop button:12,no,,when this part is used next
+Mill Stop button:11 touches Mill Stop button:21,no,,at the next start
+Mill Stop button:11 touches Mill Stop button:22,no,,at the next start
+Mill Stop button:12 touches Mill Stop button:21,no,,at the next start
+Mill Stop button:12 touches Mill Stop button:22,no,,at the next start
+Mill Stop button:21 touches Mill Stop button:22,no,,when this part is used next
+Motors Stop button:11 touches Motors Stop button:12,no,,when this part is used next
+Motors Stop button:11 touches Motors Stop button:21,no,,at the next start
+Motors Stop button:11 touches Motors Stop button:22,no,,at the next start
+Motors Stop button:12 touches Motors Stop button:21,no,,at the next start
+Motors Stop button:12 touches Motors Stop button:22,no,,at the next start
+Motors Stop button:21 touches Motors Stop button:22,no,,when this part is used next

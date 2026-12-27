@@ -1,0 +1,29 @@
+kind,step,plan_USD,here_USD,difference_USD,lines_changed,why
+step of the plan,"Everything bought, every place of the study, no cell",159214,159213.79,-0.21,836,
+step of the plan,"19 places wait whose job a cell does, or that nothing uses",-27988,-27987.62,0.38,225,
+step of the plan,6 options that only other products need are left out,-7163,-7163.32,-0.32,111,
+step of the plan,"Motor cell, and the motors that it makes",3708,3708.30,0.30,163,
+step of the plan,Mill cell,11899,11898.90,-0.10,67,
+step of the plan,Gauge cell,4566,4566.04,0.04,75,
+step of the plan,Lathe cell with our own linear units and screws,4984,4983.83,-0.17,136,
+step of the plan,"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",10188,10188.89,0.89,256,
+step of the plan,Rail boards R1,-4781,-4781.30,-0.30,15,
+step of the plan,"Step drives D4 where no axis can fall, 18 of 41",-1704,-1704.00,0.00,2,
+step of the plan,"Our own sensors, and N22 that calibrates them",-723,-723.37,-0.37,43,
+step of the plan,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,-1662.12,-0.12,4,
+step of the plan,Wires of the motor brakes from the reel,-292,-291.62,0.38,4,
+step of the plan,"Not needed in the first line: three motor supplies, one test bench and a computer that was a spare twice",-1032,-1032.26,-0.26,3,
+step of the plan,The same safety controller and a smaller mains filter,-584,-584.25,-0.25,4,
+step of the plan,The same gears and rack from a catalogue that costs less,-1110,-1110.49,-0.49,4,
+step of the plan,Twelve load cells that no program reads,-634,-634.30,-0.30,3,
+step of the plan,Plates and sills on the floor on which nobody stands,-1751,-1750.67,0.33,2,
+sum,The plan: planning/price_plan.csv,145133,145134.43,1.43,,
+correction,Short actuators taken away at the price of long ones,,26.52,26.52,1,line by line in changes.csv
+correction,"Bought motors, units and screws taken away with the freight share of a cell",,-536.55,-536.55,74,line by line in changes.csv
+correction,Terminals of the rails that wait taken away twice,,204.34,204.34,1,line by line in changes.csv
+correction,"Small parts, belts, holders and bands that only a waiting place needs",,-3129.54,-3129.54,141,line by line in changes.csv
+correction,"Whole bars, whole pieces",,294.82,294.82,74,line by line in changes.csv
+correction,Control parts counted again for the circuits of the first line,,-1185.54,-1185.54,37,line by line in changes.csv
+correction,Every line in cents: the price list has whole dollars,,13.75,13.75,792,line by line in changes.csv
+correction,What no list of the study has: plugs and whole reels for the motor cables of 10 m,,66.04,66.04,7,line by line in changes.csv
+sum,To order: order.csv,145133,140888.27,-4244.73,,"with freight, spares and reserve, in US$"

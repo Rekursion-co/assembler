@@ -1,0 +1,11 @@
+device,terminal_a,terminal_b,closed_at_rest,worked_by
+Motors Stop button,11,12,yes,Motors Stop button
+Motors Stop button,21,22,yes,Motors Stop button
+Mill Stop button,11,12,yes,Mill Stop button
+Mill Stop button,21,22,yes,Mill Stop button
+Lathe Stop button,11,12,yes,Lathe Stop button
+Lathe Stop button,21,22,yes,Lathe Stop button
+Gauge Stop button,11,12,yes,Gauge Stop button
+Gauge Stop button,21,22,yes,Gauge Stop button
+power K5,41,44,yes,line
+power K2,13,14,yes,line

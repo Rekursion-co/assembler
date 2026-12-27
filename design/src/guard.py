@@ -121,6 +121,9 @@ def bodies():
     return out
 
 
+STEP = 'loose step for the bay of the lift'
+
+
 def steps():
     """Platform before the door at the left end and four steps, all of it made here."""
     n = 5  # rises
@@ -172,7 +175,7 @@ def steps():
             2,
             'tube 25x25x2.5',
             1100,
-            'on the deck beam at x 4362, where the floor drops by 830 mm. Two M8 each',
+            'on the deck beam at x 4745, where the floor drops by 863 mm to the sole plate of the lift. Two M8 each',
         ),
         (
             'gate at the east end of the aisle',
@@ -181,6 +184,17 @@ def steps():
             'tube 25x25x2.5',
             1190,
             'welded, hangs on two hinges with a spring and falls shut',
+        ),
+        (STEP, 'leg', 4, 'tube 25x25x2.5', 580, 'two frames, welded. The upper tread lies 575 mm above the sole plate'),
+        (STEP, 'tie', 6, 'tube 25x25x2.5', 370, 'welded between the frames, two of them under each tread'),
+        (STEP, 'tread', 2, 'form plywood 17', 420, '420 x 280, rough side up, at 288 and 575 mm, four M6x40 each'),
+        (
+            STEP,
+            'hook',
+            2,
+            'sheet 1.5',
+            120,
+            'the step hangs on the gate. The gate shuts only when the step is out of the bay of the lift',
         ),
     ]
     # one person with a load stands on one spot: 1.5 kN, ISO 14122-3
@@ -194,6 +208,7 @@ def steps():
     string = F * slope / 4 * (run / slope) / POST['W']
     rail = 300.0 * 1100 / TUBE['W']  # 300 N at the top of one post
     sag = F * L**3 / 48 / 2.05e5 / I
+    ply = F * 370 / 4 / (280 * 17**2 / 6)  # tread of the loose step, form plywood F17
     return rows, [
         ('steps: angle, degrees', math.degrees(math.atan2(FLOOR, run)), 45.0),
         ('steps: rise mm', rise, 225.0),
@@ -203,6 +218,8 @@ def steps():
         ('steps: stress of a stringer, MPa', string, 235 / 1.5),
         ('steps: stress of a railing post, MPa', rail, 235.0 / 1.0),
         ('steps: a tread bends by, mm', sag, 6.0),
+        ('loose step: stress of a tread of plywood, MPa', ply, 17 / 1.5),
+        ('loose step: the largest rise, mm', max(FLOOR - 60 - 575, 575 - 288, 288), 300.0),
     ]
 
 

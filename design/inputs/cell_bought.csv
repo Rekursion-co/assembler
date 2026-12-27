@@ -1,0 +1,8 @@
+item,pitch,head_mm,sunk_mm,hole_mm,screw,across,thread_mm,parallel_mm,basis
+rail MGN12,25,6,4.5,3.5,M3,,,0.009,"HIWIN MG catalogue, MGNR12R: holes every 25 mm, head 6 x 4.5, hole 3.5. Parallel within: table 2-4-6, preload Z0"
+rail HGR15,60,7.5,5.3,4.5,M4,,,0.025,"HIWIN table 3.9 of the HG rails, HGR15R: holes every 60 mm, head 7.5 x 5.3, hole 4.5. Parallel within: assumption for preload Z0, to be checked in the catalogue"
+rail HGR20,60,9.5,8.5,6,M5,,,0.025,"HIWIN table 3.9 of the HG rails, HGR20R: holes every 60 mm, head 9.5 x 8.5, hole 6. Parallel within: assumption for preload Z0, to be checked in the catalogue"
+block MGN12H,20,,,,M3,20,3.5,,"as OWN in design/src/fixings.py"
+block MGN12C,15,,,,M3,20,3.5,,"as OWN in design/src/fixings.py"
+block HGH15CA,26,,,,M4,26,5,,"as OWN in design/src/fixings.py"
+block HGH20CA,36,,,,M5,32,6,,"HIWIN HG catalogue, HGH20CA: four M5 x 6, 36 along and 32 across"
