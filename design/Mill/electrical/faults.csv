@@ -1,0 +1,256 @@
+fault,dangerous,other_effect,noticed
+"K21 does not drop out, all contacts",no,the hatch stays locked,at the next start
+K21 does not pull in,no,,at the next start
+"K22 does not drop out, all contacts",no,the hatch stays locked,at the next start
+K22 does not pull in,no,,at the next start
+"K23 does not drop out, all contacts",no,the hatch stays locked,when this part is used next
+K23 does not pull in,no,the hatch stays locked,when this part is used next
+"K24 does not drop out, all contacts",no,the hatch stays locked,when this part is used next
+K24 does not pull in,no,the hatch stays locked,when this part is used next
+"K25 does not drop out, all contacts",no,,only by the yearly test of every contact
+K25 does not pull in,no,,only by the yearly test of every contact
+output A11:10 stays at 24 V,no,the hatch stays locked,when this part is used next
+output A11:5 stays at 24 V,no,the hatch stays locked,at the next start
+output A11:6 stays at 24 V,no,the hatch stays locked,at the next start
+output A11:8 stays at 24 V,no,,only by the yearly test of every contact
+output A11:9 stays at 24 V,no,the hatch stays locked,when this part is used next
+Motors Stop button contact 11-12 always closed,no,,only by the yearly test of every contact
+Motors Stop button contact 11-12 always open,no,,at the next start
+Motors Stop button contact 21-22 always closed,no,,only by the yearly test of every contact
+Motors Stop button contact 21-22 always open,no,,at the next start
+Mill Stop button contact 11-12 always closed,no,,when this part is used next
+Mill Stop button contact 11-12 always open,no,,at the next start
+Mill Stop button contact 21-22 always closed,no,,when this part is used next
+Mill Stop button contact 21-22 always open,no,,at the next start
+Lathe Stop button contact 11-12 always closed,no,,when this part is used next
+Lathe Stop button contact 11-12 always open,no,,at the next start
+Lathe Stop button contact 21-22 always closed,no,,when this part is used next
+Lathe Stop button contact 21-22 always open,no,,at the next start
+Gauge Stop button contact 11-12 always closed,no,,only by the yearly test of every contact
+Gauge Stop button contact 11-12 always open,no,,at the next start
+Gauge Stop button contact 21-22 always closed,no,,only by the yearly test of every contact
+Gauge Stop button contact 21-22 always open,no,,at the next start
+power K5 contact 41-44 always closed,no,,when this part is used next
+power K5 contact 41-44 always open,no,,at the next start
+power K2 contact 13-14 always closed,no,,when this part is used next
+power K2 contact 13-14 always open,no,,at the next start
+Pallet hatch lock contact door 1-door 2 always closed,no,,when this part is used next
+Pallet hatch lock contact door 1-door 2 always open,no,,at the next start
+Pallet hatch lock contact bolt 1-bolt 2 always closed,no,,when this part is used next
+Pallet hatch lock contact bolt 1-bolt 2 always open,no,,at the next start
+Chip hatch lock contact door 1-door 2 always closed,no,,when this part is used next
+Chip hatch lock contact door 1-door 2 always open,no,,at the next start
+Chip hatch lock contact bolt 1-bolt 2 always closed,no,,when this part is used next
+Chip hatch lock contact bolt 1-bolt 2 always open,no,,at the next start
+Open button contact 11-12 always closed,no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button contact 11-12 always open,no,,at the next start
+Open button contact 13-14 always closed,no,,when this part is used next
+Open button contact 13-14 always open,no,the hatch stays locked,when this part is used next
+Open button 2 contact 11-12 always closed,no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button 2 contact 11-12 always open,no,,at the next start
+Open button 2 contact 13-14 always closed,no,,when this part is used next
+Open button 2 contact 13-14 always open,no,the hatch stays locked,when this part is used next
+K21 contact 13-14 always closed,no,,only by the yearly test of every contact
+K21 contact 13-14 always open,no,,only by the yearly test of every contact
+K21 contact 21-22 always closed,no,,only by the yearly test of every contact
+K21 contact 21-22 always open,no,the hatch stays locked,at the next start
+K22 contact 13-14 always closed,no,,only by the yearly test of every contact
+K22 contact 13-14 always open,no,,only by the yearly test of every contact
+K22 contact 21-22 always closed,no,,only by the yearly test of every contact
+K22 contact 21-22 always open,no,the hatch stays locked,at the next start
+K23 contact 11-12 always closed,no,,only by the yearly test of every contact
+K23 contact 11-12 always open,no,the hatch stays locked,when this part is used next
+K23 contact 21-24 always closed,no,,only by the yearly test of every contact
+K23 contact 21-24 always open,no,the hatch stays locked,when this part is used next
+K24 contact 11-12 always closed,no,,only by the yearly test of every contact
+K24 contact 11-12 always open,no,the hatch stays locked,when this part is used next
+K24 contact 21-24 always closed,no,,only by the yearly test of every contact
+K24 contact 21-24 always open,no,the hatch stays locked,when this part is used next
+K25 contact 11-14 always closed,no,,only by the yearly test of every contact
+K25 contact 11-14 always open,no,,only by the yearly test of every contact
+Reset button contact 13-14 always closed,no,,when this part is used next
+Reset button contact 13-14 always open,no,,when this part is used next
+"wire 35 broken, X24A:+ to A10:1",no,the hatch stays locked,at the next start
+"wire 36 broken, A10:4 to X0C:0",no,the hatch stays locked,at the next start
+"wire 37 broken, X24A:+ to A11:1",no,the hatch stays locked,at the next start
+"wire 38 broken, A11:4 to X0C:0",no,the hatch stays locked,at the next start
+"wire 39 broken, X24A:+ to A12:1",no,the hatch stays locked,at the next start
+"wire 40 broken, A12:4 to X0C:0",no,the hatch stays locked,at the next start
+"wire 41 broken, X24A:+ to A13:1",no,the hatch stays locked,at the next start
+"wire 42 broken, A13:4 to X0C:0",no,the hatch stays locked,at the next start
+"wire 43 broken, X24A:+ to A14:1",no,the hatch stays locked,at the next start
+"wire 44 broken, A14:4 to X0C:0",no,the hatch stays locked,at the next start
+"wire 45 broken, A12:1 to A12:2",no,,only by the yearly test of every contact
+"wire 46 broken, A13:1 to A13:3",no,,only by the yearly test of every contact
+"wire 47 broken, A10:13 to XA:1",no,,at the next start
+"wire 48 broken, XA:1 to Motors Stop button:11",no,,at the next start
+"wire 49 broken, Motors Stop button:12 to XA:2",no,,at the next start
+"wire 50 broken, XA:2 to Mill Stop button:11",no,,at the next start
+"wire 51 broken, Mill Stop button:12 to XA:3",no,,at the next start
+"wire 52 broken, XA:3 to Lathe Stop button:11",no,,at the next start
+"wire 53 broken, Lathe Stop button:12 to XA:4",no,,at the next start
+"wire 54 broken, XA:4 to Gauge Stop button:11",no,,at the next start
+"wire 55 broken, Gauge Stop button:12 to XA:5",no,,at the next start
+"wire 56 broken, XA:5 to A10:17",no,,at the next start
+"wire 57 broken, A10:14 to XA:6",no,,at the next start
+"wire 58 broken, XA:6 to Motors Stop button:21",no,,at the next start
+"wire 59 broken, Motors Stop button:22 to XA:7",no,,at the next start
+"wire 60 broken, XA:7 to Mill Stop button:21",no,,at the next start
+"wire 61 broken, Mill Stop button:22 to XA:8",no,,at the next start
+"wire 62 broken, XA:8 to Lathe Stop button:21",no,,at the next start
+"wire 63 broken, Lathe Stop button:22 to XA:9",no,,at the next start
+"wire 64 broken, XA:9 to Gauge Stop button:21",no,,at the next start
+"wire 65 broken, Gauge Stop button:22 to XA:10",no,,at the next start
+"wire 66 broken, XA:10 to A10:18",no,,at the next start
+"wire 67 broken, X24B:+ to power K5:41",no,,at the next start
+"wire 68 broken, power K5:44 to A10:19",no,,at the next start
+"wire 69 broken, power K2:14 to A10:20",no,,at the next start
+"wire 70 broken, power X0:0 to X0C:0",no,,at the next start
+"wire 308 broken, A11:13 to XA:21",no,,at the next start
+"wire 309 broken, XA:21 to Pallet hatch lock:door 1",no,,at the next start
+"wire 310 broken, Pallet hatch lock:door 2 to XA:22",no,,at the next start
+"wire 311 broken, XA:22 to A11:17",no,,at the next start
+"wire 312 broken, A11:14 to XA:23",no,,at the next start
+"wire 313 broken, XA:23 to Pallet hatch lock:bolt 1",no,,at the next start
+"wire 314 broken, Pallet hatch lock:bolt 2 to XA:24",no,,at the next start
+"wire 315 broken, XA:24 to A11:18",no,,at the next start
+"wire 316 broken, A11:15 to XA:25",no,,at the next start
+"wire 317 broken, XA:25 to Chip hatch lock:door 1",no,,at the next start
+"wire 318 broken, Chip hatch lock:door 2 to XA:26",no,,at the next start
+"wire 319 broken, XA:26 to A11:19",no,,at the next start
+"wire 320 broken, A11:16 to XA:27",no,,at the next start
+"wire 321 broken, XA:27 to Chip hatch lock:bolt 1",no,,at the next start
+"wire 322 broken, Chip hatch lock:bolt 2 to XA:28",no,,at the next start
+"wire 323 broken, XA:28 to A11:20",no,,at the next start
+"wire 324 broken, X24B:+ to XA:29",no,,at the next start
+"wire 325 broken, XA:29 to Open button:11",no,,at the next start
+"wire 326 broken, Open button:12 to XA:30",no,,at the next start
+"wire 327 broken, XA:30 to Open button 2:11",no,,at the next start
+"wire 328 broken, Open button 2:12 to XA:31",no,,at the next start
+"wire 329 broken, XA:31 to A13:19",no,,at the next start
+"wire 330 broken, A11:5 to K21:A1",no,,at the next start
+"wire 331 broken, K21:A2 to X0C:0",no,,at the next start
+"wire 332 broken, A11:6 to K22:A1",no,,at the next start
+"wire 333 broken, K22:A2 to X0C:0",no,,at the next start
+"wire 334 broken, X24B:+ to K21:21",no,the hatch stays locked,at the next start
+"wire 335 broken, K21:22 to K22:21",no,the hatch stays locked,at the next start
+"wire 336 broken, K22:22 to A11:7",no,the hatch stays locked,at the next start
+"wire 337 broken, A11:9 to K23:A1",no,the hatch stays locked,when this part is used next
+"wire 338 broken, K23:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 339 broken, A11:10 to K24:A1",no,the hatch stays locked,when this part is used next
+"wire 340 broken, K24:A2 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 341 broken, X24B:+ to K23:11",no,the hatch stays locked,when this part is used next
+"wire 342 broken, K23:12 to K24:11",no,the hatch stays locked,when this part is used next
+"wire 343 broken, K24:12 to A11:11",no,the hatch stays locked,when this part is used next
+"wire 344 broken, K22:22 to K23:21",no,the hatch stays locked,when this part is used next
+"wire 345 broken, K23:24 to K24:21",no,the hatch stays locked,when this part is used next
+"wire 346 broken, K24:24 to XA:32",no,the hatch stays locked,when this part is used next
+"wire 347 broken, XA:32 to Open button:13",no,the hatch stays locked,when this part is used next
+"wire 348 broken, Open button:14 to XA:33",no,the hatch stays locked,when this part is used next
+"wire 349 broken, XA:33 to Pallet hatch lock:E1",no,the hatch stays locked,when this part is used next
+"wire 350 broken, Pallet hatch lock:E2 to XA:34",no,the hatch stays locked,when this part is used next
+"wire 351 broken, XA:34 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 352 broken, XA:32 to XA:35",no,the hatch stays locked,when this part is used next
+"wire 353 broken, XA:35 to Open button 2:13",no,the hatch stays locked,when this part is used next
+"wire 354 broken, Open button 2:14 to XA:36",no,the hatch stays locked,when this part is used next
+"wire 355 broken, XA:36 to Chip hatch lock:E1",no,the hatch stays locked,when this part is used next
+"wire 356 broken, Chip hatch lock:E2 to XA:37",no,the hatch stays locked,when this part is used next
+"wire 357 broken, XA:37 to X0C:0",no,the hatch stays locked,when this part is used next
+"wire 358 broken, A11:8 to K25:A1",no,,only by the yearly test of every contact
+"wire 359 broken, K25:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 360 broken, K24:12 to XA:38",no,,when this part is used next
+"wire 361 broken, XA:38 to Reset button:13",no,,when this part is used next
+"wire 362 broken, Reset button:14 to XA:39",no,,when this part is used next
+"wire 363 broken, XA:39 to A13:18",no,,when this part is used next
+Motors Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Motors Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:11 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:12 touches X24B:+ (24 V),no,,at the next start
+Motors Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Motors Stop button:22 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Mill Stop button:22 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Lathe Stop button:22 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:21 touches X24B:+ (24 V),no,,at the next start
+Gauge Stop button:22 touches X24B:+ (24 V),no,,at the next start
+power K5:41 touches X24B:+ (24 V),no,,only by the yearly test of every contact
+power K5:44 touches X24B:+ (24 V),no,,when this part is used next
+power K2:14 touches X24B:+ (24 V),no,,when this part is used next
+Pallet hatch lock:door 1 touches X24B:+ (24 V),no,,at the next start
+Pallet hatch lock:door 2 touches X24B:+ (24 V),no,,at the next start
+Pallet hatch lock:bolt 1 touches X24B:+ (24 V),no,,at the next start
+Pallet hatch lock:bolt 2 touches X24B:+ (24 V),no,,at the next start
+Chip hatch lock:door 1 touches X24B:+ (24 V),no,,at the next start
+Chip hatch lock:door 2 touches X24B:+ (24 V),no,,at the next start
+Chip hatch lock:bolt 1 touches X24B:+ (24 V),no,,at the next start
+Chip hatch lock:bolt 2 touches X24B:+ (24 V),no,,at the next start
+Open button:11 touches X24B:+ (24 V),no,,only by the yearly test of every contact
+Open button:12 touches X24B:+ (24 V),no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button 2:11 touches X24B:+ (24 V),no,the cell does not stop; the hatch stays locked,when this part is used next
+Open button 2:12 touches X24B:+ (24 V),no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button:13 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
+Open button:14 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
+Pallet hatch lock:E1 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
+Pallet hatch lock:E2 touches X24B:+ (24 V),no,the hatch stays locked,at the next start
+Open button 2:13 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
+Open button 2:14 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
+Chip hatch lock:E1 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
+Chip hatch lock:E2 touches X24B:+ (24 V),no,the hatch stays locked,at the next start
+Reset button:13 touches X24B:+ (24 V),no,the hatch stays locked,when this part is used next
+Reset button:14 touches X24B:+ (24 V),no,,when this part is used next
+Chip hatch lock:door 1 touches Chip hatch lock:door 2,no,,when this part is used next
+Chip hatch lock:door 1 touches Chip hatch lock:bolt 1,no,,at the next start
+Chip hatch lock:door 1 touches Chip hatch lock:bolt 2,no,,at the next start
+Chip hatch lock:door 1 touches Chip hatch lock:E2,no,,at the next start
+Chip hatch lock:door 2 touches Chip hatch lock:bolt 1,no,,at the next start
+Chip hatch lock:door 2 touches Chip hatch lock:bolt 2,no,,at the next start
+Chip hatch lock:door 2 touches Chip hatch lock:E2,no,,at the next start
+Chip hatch lock:bolt 1 touches Chip hatch lock:bolt 2,no,,when this part is used next
+Chip hatch lock:bolt 1 touches Chip hatch lock:E2,no,,at the next start
+Chip hatch lock:bolt 2 touches Chip hatch lock:E2,no,,at the next start
+Pallet hatch lock:door 1 touches Pallet hatch lock:door 2,no,,when this part is used next
+Pallet hatch lock:door 1 touches Pallet hatch lock:bolt 1,no,,at the next start
+Pallet hatch lock:door 1 touches Pallet hatch lock:bolt 2,no,,at the next start
+Pallet hatch lock:door 1 touches Pallet hatch lock:E2,no,,at the next start
+Pallet hatch lock:door 2 touches Pallet hatch lock:bolt 1,no,,at the next start
+Pallet hatch lock:door 2 touches Pallet hatch lock:bolt 2,no,,at the next start
+Pallet hatch lock:door 2 touches Pallet hatch lock:E2,no,,at the next start
+Pallet hatch lock:bolt 1 touches Pallet hatch lock:bolt 2,no,,when this part is used next
+Pallet hatch lock:bolt 1 touches Pallet hatch lock:E2,no,,at the next start
+Pallet hatch lock:bolt 2 touches Pallet hatch lock:E2,no,,at the next start
+power K2:14 touches power X0:0,no,,at the next start
+power K5:41 touches power K5:44,no,,when this part is used next
+Open button:11 touches Open button:12,no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button 2:11 touches Open button 2:12,no,the hatch stays locked; the cell does not stop,when this part is used next
+Reset button:13 touches Reset button:14,no,,when this part is used next
+Gauge Stop button:11 touches Gauge Stop button:12,no,,only by the yearly test of every contact
+Gauge Stop button:11 touches Gauge Stop button:21,no,,at the next start
+Gauge Stop button:11 touches Gauge Stop button:22,no,,at the next start
+Gauge Stop button:12 touches Gauge Stop button:21,no,,at the next start
+Gauge Stop button:12 touches Gauge Stop button:22,no,,at the next start
+Gauge Stop button:21 touches Gauge Stop button:22,no,,only by the yearly test of every contact
+Lathe Stop button:11 touches Lathe Stop button:12,no,,when this part is used next
+Lathe Stop button:11 touches Lathe Stop button:21,no,,at the next start
+Lathe Stop button:11 touches Lathe Stop button:22,no,,at the next start
+Lathe Stop button:12 touches Lathe Stop button:21,no,,at the next start
+Lathe Stop button:12 touches Lathe Stop button:22,no,,at the next start
+Lathe Stop button:21 touches Lathe Stop button:22,no,,when this part is used next
+Mill Stop button:11 touches Mill Stop button:12,no,,when this part is used next
+Mill Stop button:11 touches Mill Stop button:21,no,,at the next start
+Mill Stop button:11 touches Mill Stop button:22,no,,at the next start
+Mill Stop button:12 touches Mill Stop button:21,no,,at the next start
+Mill Stop button:12 touches Mill Stop button:22,no,,at the next start
+Mill Stop button:21 touches Mill Stop button:22,no,,when this part is used next
+Motors Stop button:11 touches Motors Stop button:12,no,,only by the yearly test of every contact
+Motors Stop button:11 touches Motors Stop button:21,no,,at the next start
+Motors Stop button:11 touches Motors Stop button:22,no,,at the next start
+Motors Stop button:12 touches Motors Stop button:21,no,,at the next start
+Motors Stop button:12 touches Motors Stop button:22,no,,at the next start
+Motors Stop button:21 touches Motors Stop button:22,no,,only by the yearly test of every contact
+Open button:13 touches Open button:14,no,,when this part is used next
+Open button 2:13 touches Open button 2:14,no,,when this part is used next

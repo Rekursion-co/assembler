@@ -124,7 +124,7 @@ def cell(B, p, n):
     why = ['stop button', 'the line (its doors, stop buttons, smoke)', 'a hatch' if o['locks'] else 'the cover of the laser box'] + ['a wheel that turns too fast'] * (c == 'Lathe')  # fmt: skip
     T += [f'- What stops the cell: {", ".join(why)}. The program stops the axes at once. {s("coast_s"):g} s later {pw} cut motors, brakes, valves{" and heaters" if c == "Motors" else ""}.']  # fmt: skip
     if o['locks']:
-        T += [f'- Open: press "open". The cell stops. {s("wait_s"):g} s after the contactors have dropped the lock can get current: press "open" again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.']  # fmt: skip
+        T += [f'- Open: press the open button beside the hatch. The cell stops. {s("wait_s"):g} s after the contactors have dropped the lock can get current: press the button again, hold it and {"push the bar back" if c == "Gauge" else "pull"}. Then the hatch has to be opened and shut once, or the blue button does nothing.']  # fmt: skip
     T += ['- Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.']  # fmt: skip
     if o['beam']:
         T += [f'- Laser: `{o["beam"][0]}` and `{o["beam"][1]}` in series cut the 230 V of the source as soon as the leaf or the cover opens, without a delay. The leaf lets the laser start again by itself, because no person fits behind it. The cover needs the blue button. The yellow lamp hangs on the same two wires. The enable input of the source is used by the program only and is never trusted.']  # fmt: skip
@@ -139,7 +139,7 @@ def cell(B, p, n):
     T += [f'{i}. {x}' for i, x in enumerate((
         'Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.',
         'Cabinets after [layout.csv](layout.csv), then the wires of [wires.csv](wires.csv) from the first line on. Tick each one off. Each end gets the number of its wire.',
-        'Cables after [cables.csv](cables.csv).' + (' The solenoid of a lock has a cable of its own with one core in use: its screen and all other cores go on earth in the cells cabinet.' if o['locks'] else ''),
+        'Cables after [cables.csv](cables.csv).' + (' Cables with a name in WY carry the current that opens a lock. They hold nothing else: screen and unused cores go on earth in the cells cabinet.' if o['locks'] else ''),
         'Fuses last, one after the other: [fuses.csv](fuses.csv).',
     ), 1)]  # fmt: skip
     T += ['', '## Tests before the first start', '']

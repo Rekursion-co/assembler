@@ -255,7 +255,8 @@ def build(name):
                 d['safe_state'] = 'no current, the brake holds'
                 d['note'] = 'can fall: bought drive only until F140 and F173 have passed on a bench. ' + d['note']
             add(**d)
-            add(**{**d, 'name': name_ + ' encoder', 'kind': 'encoder', 'volts': 5, 'watts': 0.3, 'amps': 0.06, 'signal': 'A and B to the drive', 'safe_state': '', 'note': 'inside the motor, in its cable', 'item': 'in the motor', 'part_number': '', 'usd': '', 'price_basis': ''})  # fmt: skip
+            if name_ != 'Motor under test':  # it is only tried without its encoder
+                add(**{**d, 'name': name_ + ' encoder', 'kind': 'encoder', 'volts': 5, 'watts': 0.3, 'amps': 0.06, 'signal': 'A and B to the drive', 'safe_state': '', 'note': 'inside the motor, in its cable', 'item': 'in the motor', 'part_number': '', 'usd': '', 'price_basis': ''})  # fmt: skip
             if ax and ax['brake'] == 'yes':
                 add(**{**d, 'name': name_ + ' brake', 'kind': 'brake', 'volts': 24, 'watts': BRAKE_W, 'amps': BRAKE_W / 24, 'driven_by': f'{u}.{c} {kind} brake', 'signal': 'opens with the enable of the drive, out', 'safe_state': 'shut by a spring without current', 'safety': 'yes', 'note': 'its 24 V goes through both contactors of the cell', 'item': 'in the motor'})  # fmt: skip
             last = [t[0] for t in motors if t[3] == axis]

@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-146 devices, 661 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+145 devices, 658 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -11,9 +11,9 @@
 | FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 0.58 | 0.4 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 0.83 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.46 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
-| FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
-| FB15 | servo drive of Air pump motor | L2 | 2.4 | 1.63 | C16 | R1 | 1.5 mm², 5.1 m | K11 and K12 in series |
-| FB50 | fibre laser. The program and a resistor hold it at 300 W of light | L3 | 12.2 | 4.57 | C16 | R5 | 1.5 mm², 6.2 m | K13 and K14 in series, then a lockable isolator |
+| FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
+| FB15 | servo drive of Air pump motor | L2 | 2.4 | 1.63 | C16 | R1 | 2.5 mm², 5.1 m | K11 and K12 in series |
+| FB50 | fibre laser. The program and a resistor hold it at 300 W of light | L3 | 12.2 | 4.57 | C16 | R5 | 2.5 mm², 6.2 m | K13 and K14 in series, then a lockable isolator |
 
 In front of them stands FB10, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
 

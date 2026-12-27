@@ -5,6 +5,8 @@ Chip hatch lock,door 1,door 2,yes,Chip hatch lock
 Chip hatch lock,bolt 1,bolt 2,yes,Chip hatch lock bolt
 Open button,11,12,yes,Open button
 Open button,13,14,no,Open button
+Open button 2,11,12,yes,Open button 2
+Open button 2,13,14,no,Open button 2
 K21,13,14,no,K21
 K21,21,22,yes,K21
 K22,13,14,no,K22

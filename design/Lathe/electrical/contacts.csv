@@ -9,6 +9,10 @@ Small wheel switch,11,12,yes,Small wheel switch
 Small wheel switch,21,22,yes,Small wheel switch
 Open button,11,12,yes,Open button
 Open button,13,14,no,Open button
+Open button 2,11,12,yes,Open button 2
+Open button 2,13,14,no,Open button 2
+Open button 3,11,12,yes,Open button 3
+Open button 3,13,14,no,Open button 3
 K31,13,14,no,K31
 K31,21,22,yes,K31
 K32,13,14,no,K32

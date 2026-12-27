@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-82 devices, 373 wires, 11 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+83 devices, 376 wires, 11 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -11,7 +11,7 @@
 | FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.68 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB22 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L1 | 0.58 | 0.16 | C10 | R2 | 1.5 mm², 0.8 m | K21 and K22 in series |
 | FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.83 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
-| FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.41 | C16 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
+| FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.41 | C16 | R2 | 2.5 mm², 5.2 m | K21 and K22 in series |
 | FB25 | UHP-500-48: Suction motor, goes off in a stop | L1 | 2.29 | 2.29 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 
 In front of them stands FB20, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
@@ -25,7 +25,7 @@ These found no room there and stand in the cells cabinet: G1, G2, KB.
 ## Safety circuit
 
 - What stops the cell: stop button, the line (its doors, stop buttons, smoke), a hatch. The program stops the axes at once. 3 s later `K21` and `K22` cut motors, brakes, valves.
-- Open: press "open". The cell stops. 50 s after the contactors have dropped the lock can get current: press "open" again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
+- Open: press the open button beside the hatch. The cell stops. 50 s after the contactors have dropped the lock can get current: press the button again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
@@ -34,7 +34,7 @@ These found no room there and stand in the cells cabinet: G1, G2, KB.
 
 1. Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.
 2. Cabinets after [layout.csv](layout.csv), then the wires of [wires.csv](wires.csv) from the first line on. Tick each one off. Each end gets the number of its wire.
-3. Cables after [cables.csv](cables.csv). The solenoid of a lock has a cable of its own with one core in use: its screen and all other cores go on earth in the cells cabinet.
+3. Cables after [cables.csv](cables.csv). Cables with a name in WY carry the current that opens a lock. They hold nothing else: screen and unused cores go on earth in the cells cabinet.
 4. Fuses last, one after the other: [fuses.csv](fuses.csv).
 
 ## Tests before the first start

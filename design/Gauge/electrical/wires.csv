@@ -1,24 +1,24 @@
 wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,volts,amps,drop_pct,safety,use
 1,XP,L3,FB40,1,cabinet,black,6,0.8,230,4.03,0.01,no,feed of the Gauge cell
 2,XP,N,FB40,N,cabinet,light blue,6,0.8,230,4.03,0.01,no,feed of the Gauge cell
-3,FB40,2,R4,1,cabinet,black,1.5,0.8,230,4.03,0.04,no,to the residual current device
-4,FB40,N',R4,N,cabinet,light blue,1.5,0.8,230,4.03,0.04,no,to the residual current device
-5,R4,2,K41,1/L1,cabinet,black,1.5,0.8,230,2.87,0.03,no,to everything that a stop switches off
-6,R4,N',K41,3/L2,cabinet,light blue,1.5,0.8,230,2.87,0.03,no,to everything that a stop switches off
-7,K41,2/T1,K42,1/L1,cabinet,black,1.5,0.8,230,2.87,0.03,no,both contactors in series
-8,K41,4/T2,K42,3/L2,cabinet,light blue,1.5,0.8,230,2.87,0.03,no,both contactors in series
-9,R4,2,FB41,1,cabinet,black,1.5,0.8,230,1.16,0.01,no,comb bar
-10,R4,N',FB41,N,cabinet,light blue,1.5,0.8,230,1.16,0.01,no,comb bar
+3,FB40,2,R4,1,cabinet,black,2.5,0.8,230,4.03,0.02,no,to the residual current device
+4,FB40,N',R4,N,cabinet,light blue,2.5,0.8,230,4.03,0.02,no,to the residual current device
+5,R4,2,K41,1/L1,cabinet,black,2.5,0.8,230,2.87,0.02,no,to everything that a stop switches off
+6,R4,N',K41,3/L2,cabinet,light blue,2.5,0.8,230,2.87,0.02,no,to everything that a stop switches off
+7,K41,2/T1,K42,1/L1,cabinet,black,2.5,0.8,230,2.87,0.02,no,both contactors in series
+8,K41,4/T2,K42,3/L2,cabinet,light blue,2.5,0.8,230,2.87,0.02,no,both contactors in series
+9,R4,2,FB41,1,cabinet,black,2.5,0.8,230,1.16,0.01,no,comb bar
+10,R4,N',FB41,N,cabinet,light blue,2.5,0.8,230,1.16,0.01,no,comb bar
 11,FB41,2,G1,L,cabinet,black,1.5,0.8,230,1.16,0.01,no,mains of G1
 12,FB41,N',G1,N,cabinet,light blue,1.5,0.8,230,1.16,0.01,no,mains of G1
 13,G1,PE,PEC,1,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-14,K42,2/T1,FB42,1,cabinet,black,1.5,0.8,230,2.87,0.03,no,comb bar
-15,K42,4/T2,FB42,N,cabinet,light blue,1.5,0.8,230,2.87,0.03,no,comb bar
+14,K42,2/T1,FB42,1,cabinet,black,2.5,0.8,230,2.87,0.02,no,comb bar
+15,K42,4/T2,FB42,N,cabinet,light blue,2.5,0.8,230,2.87,0.02,no,comb bar
 16,FB42,2,G2,L,cabinet,black,1.5,0.8,230,0.58,0.01,no,mains of G2
 17,FB42,N',G2,N,cabinet,light blue,1.5,0.8,230,0.58,0.01,no,mains of G2
 18,G2,PE,PEC,2,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-19,FB42,1,FB43,1,cabinet,black,1.5,0.8,230,2.87,0.03,no,comb bar
-20,FB42,N,FB43,N,cabinet,light blue,1.5,0.8,230,2.87,0.03,no,comb bar
+19,FB42,1,FB43,1,cabinet,black,2.5,0.8,230,2.87,0.02,no,comb bar
+20,FB42,N,FB43,N,cabinet,light blue,2.5,0.8,230,2.87,0.02,no,comb bar
 21,FB43,2,G3,L,cabinet,black,1.5,0.8,230,2.29,0.02,no,mains of G3
 22,FB43,N',G3,N,cabinet,light blue,1.5,0.8,230,2.29,0.02,no,mains of G3
 23,G3,PE,PEC,3,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
@@ -273,38 +273,38 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 272,M3,3 clock,Shake sensor,clock,W Shake sensor,core 4,0.14,1.5,5,0.05,0.42,no,mm/s2
 273,XoutputsC,2.2,Work light,+,W Work light,core 1,0.5,4.2,24,0.42,0.57,no,light
 274,Work light,-,M7,11,W Work light,core 2,0.5,4.2,24,0.42,0.57,no,light
-275,A12,13,XA,67,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 1"
-276,XA,67,Lock,door 1,WB Lock,core 1,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 1"
-277,Lock,door 2,XA,68,WB Lock,core 2,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 1"
-278,XA,68,A12,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 1"
-279,A12,14,XA,69,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 2"
-280,XA,69,Lock,bolt 1,WB Lock,core 3,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 2"
-281,Lock,bolt 2,XA,70,WB Lock,core 4,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 2"
-282,XA,70,A12,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 2"
-283,A12,15,XA,71,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 1"
-284,XA,71,Contact board,1,WB Contact board,core 1,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 1"
-285,Contact board,3,XA,72,WB Contact board,core 2,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 1"
-286,XA,72,Contact board 2,1,WB Contact board 2,core 1,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 1"
-287,Contact board 2,4,XA,73,WB Contact board 2,core 2,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 1"
-288,XA,73,Contact board 3,1,WB Contact board 3,core 1,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 1"
-289,Contact board 3,5,XA,74,WB Contact board 3,core 2,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 1"
-290,XA,74,Contact board 4,2,WB Contact board 4,core 1,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 1"
-291,Contact board 4,5,XA,75,WB Contact board 4,core 2,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 1"
-292,XA,75,A12,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 1"
-293,A12,16,XA,76,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 2"
-294,XA,76,Contact board,2,WB Contact board,core 3,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 2"
-295,Contact board,4,XA,77,WB Contact board,core 4,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 2"
-296,XA,77,Contact board 2,2,WB Contact board 2,core 3,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 2"
-297,Contact board 2,6,XA,78,WB Contact board 2,core 4,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 2"
-298,XA,78,Contact board 3,3,WB Contact board 3,core 3,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 2"
-299,Contact board 3,6,XA,79,WB Contact board 3,core 4,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 2"
-300,XA,79,Contact board 4,4,WB Contact board 4,core 3,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 2"
-301,Contact board 4,6,XA,80,WB Contact board 4,core 4,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 2"
-302,XA,80,A12,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 2"
-303,X24B,+,XA,81,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-304,XA,81,Open button,11,WO,core 1,0.5,4.0,24,0.12,0.16,yes,open button not pressed
-305,Open button,12,XA,82,WO,core 2,0.5,4.0,24,0.12,0.16,yes,open button not pressed
-306,XA,82,A13,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+275,A12,13,XA,71,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 1"
+276,XA,71,Lock,door 1,WB Lock,core 1,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 1"
+277,Lock,door 2,XA,72,WB Lock,core 2,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 1"
+278,XA,72,A12,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 1"
+279,A12,14,XA,73,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 2"
+280,XA,73,Lock,bolt 1,WB Lock,core 3,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 2"
+281,Lock,bolt 2,XA,74,WB Lock,core 4,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 2"
+282,XA,74,A12,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 2"
+283,A12,15,XA,75,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 1"
+284,XA,75,Contact board,1,WB Contact board,core 1,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 1"
+285,Contact board,3,XA,76,WB Contact board,core 2,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 1"
+286,XA,76,Contact board 2,1,WB Contact board 2,core 1,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 1"
+287,Contact board 2,4,XA,77,WB Contact board 2,core 2,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 1"
+288,XA,77,Contact board 3,1,WB Contact board 3,core 1,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 1"
+289,Contact board 3,5,XA,78,WB Contact board 3,core 2,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 1"
+290,XA,78,Contact board 4,2,WB Contact board 4,core 1,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 1"
+291,Contact board 4,5,XA,79,WB Contact board 4,core 2,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 1"
+292,XA,79,A12,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 1"
+293,A12,16,XA,80,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 2"
+294,XA,80,Contact board,2,WB Contact board,core 3,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 2"
+295,Contact board,4,XA,81,WB Contact board,core 4,0.5,3.8,24,0.12,0.15,yes,"four hatches, channel 2"
+296,XA,81,Contact board 2,2,WB Contact board 2,core 3,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 2"
+297,Contact board 2,6,XA,82,WB Contact board 2,core 4,0.5,3.5,24,0.12,0.14,yes,"four hatches, channel 2"
+298,XA,82,Contact board 3,3,WB Contact board 3,core 3,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 2"
+299,Contact board 3,6,XA,83,WB Contact board 3,core 4,0.5,3.3,24,0.12,0.13,yes,"four hatches, channel 2"
+300,XA,83,Contact board 4,4,WB Contact board 4,core 3,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 2"
+301,Contact board 4,6,XA,84,WB Contact board 4,core 4,0.5,3.0,24,0.12,0.12,yes,"four hatches, channel 2"
+302,XA,84,A12,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"four hatches, channel 2"
+303,X24B,+,XA,85,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+304,XA,85,Open button,11,WO Open button,core 1,0.5,4.0,24,0.12,0.16,yes,open button not pressed
+305,Open button,12,XA,86,WO Open button,core 2,0.5,4.0,24,0.12,0.16,yes,open button not pressed
+306,XA,86,A13,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
 307,A13,5,K41,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K41
 308,K41,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K41
 309,A13,6,K42,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K42
@@ -319,21 +319,21 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 318,X24B,+,K43,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
 319,K43,12,K44,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
 320,K44,12,A13,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-321,K42,22,XA,83,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-322,XA,83,Open button,13,WO,core 3,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-323,Open button,14,XA,84,WO,core 4,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-324,XA,84,K43,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+321,K42,22,XA,87,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+322,XA,87,Open button,13,WO Open button,core 3,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+323,Open button,14,XA,88,WO Open button,core 4,0.5,4.0,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+324,XA,88,K43,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 325,K43,24,K44,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-326,K44,24,XA,85,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-327,XA,85,Lock,E1,WY Lock,core 1,0.5,3.4,24,0.12,0.14,yes,"solenoid of Lock, alone in a cable with earthed screen"
-328,Lock,E2,XA,86,WB Lock,core 5,0.5,3.4,24,0.12,0.14,yes,"solenoid of Lock, zero"
-329,XA,86,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Lock, zero"
+326,K44,24,XA,89,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+327,XA,89,Lock,E1,WY Lock,core 1,0.5,3.4,24,0.12,0.14,yes,"solenoid of Lock, alone in a cable with earthed screen"
+328,Lock,E2,XA,90,WB Lock,core 5,0.5,3.4,24,0.12,0.14,yes,"solenoid of Lock, zero"
+329,XA,90,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Lock, zero"
 330,A12,8,K45,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
 331,K45,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-332,K44,12,XA,87,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-333,XA,87,Reset button,13,WR,core 1,0.5,4.0,24,0.12,0.16,yes,reset
-334,Reset button,14,XA,88,WR,core 2,0.5,4.0,24,0.12,0.16,yes,reset
-335,XA,88,A13,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+332,K44,12,XA,91,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+333,XA,91,Reset button,13,WR,core 1,0.5,4.0,24,0.12,0.16,yes,reset
+334,Reset button,14,XA,92,WR,core 2,0.5,4.0,24,0.12,0.16,yes,reset
+335,XA,92,A13,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 336,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,1.2,0,0.0,,no,earth
 337,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,2.5,0,0.0,,no,earth
 338,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.8,0,0.0,,no,earth
@@ -342,5 +342,5 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 341,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.2,0,0.0,,no,earth
 342,Housing roof,lug,PE,7,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
 343,PE,main,PEC,main 4,WPE cell,green-yellow,10,4.5,0,0.0,,no,earth of the cell
-344,U2,OUT,U1,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive
+344,Lathe U2,OUT,U1,IN,WN U1,core 1,cable,5.0,5,0.0,,no,EtherCAT from drive to drive
 345,U1,OUT,U2,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive

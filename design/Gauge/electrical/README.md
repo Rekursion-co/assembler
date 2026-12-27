@@ -23,7 +23,7 @@ These found no room there and stand in the cells cabinet: Air pump motor drive, 
 ## Safety circuit
 
 - What stops the cell: stop button, the line (its doors, stop buttons, smoke), a hatch. The program stops the axes at once. 1.5 s later `K41` and `K42` cut motors, brakes, valves.
-- Open: press "open". The cell stops. 10 s after the contactors have dropped the lock can get current: press "open" again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
+- Open: press the open button beside the hatch. The cell stops. 10 s after the contactors have dropped the lock can get current: press the button again, hold it and push the bar back. Then the hatch has to be opened and shut once, or the blue button does nothing.
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
 
 ### One lock for four hatches: is that enough?
@@ -57,7 +57,7 @@ What the mechanics have and what they still need:
 
 1. Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.
 2. Cabinets after [layout.csv](layout.csv), then the wires of [wires.csv](wires.csv) from the first line on. Tick each one off. Each end gets the number of its wire.
-3. Cables after [cables.csv](cables.csv). The solenoid of a lock has a cable of its own with one core in use: its screen and all other cores go on earth in the cells cabinet.
+3. Cables after [cables.csv](cables.csv). Cables with a name in WY carry the current that opens a lock. They hold nothing else: screen and unused cores go on earth in the cells cabinet.
 4. Fuses last, one after the other: [fuses.csv](fuses.csv).
 
 ## Tests before the first start

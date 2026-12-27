@@ -14,6 +14,7 @@ from electrical_sizes import AMP, FUSES, RHO
 
 BK, BL, PE, DC, DZ = 'black', 'light blue', 'green-yellow', 'blue', 'white-blue'
 CF = 'cells cabinet'
+HOME = 2.5  # mm2 behind a breaker of 16 A or more. The table of the line allows 1.5 just so, the usual rule is 2.5
 SMALL = 0.34  # mm2 of a sensor cable
 PIN = {1: (1, 7), 2: (2, 8), 3: (15, 21), 4: (16, 22)}  # inputs and outputs of the CL57E-4A for motor 1 to 4
 BREAKER = {'supply 24 V 120 W': 'C10', 'supply 24 V 240 W': 'C10', 'supply 24 V 480 W': 'C10', 'supply 48 V 500 W': 'C10', 'supply 48 V 1000 W': 'C16', 'supply 48 V 1500 W': 'C16'}  # fmt: skip
@@ -172,7 +173,7 @@ def mains(p):
         rows.append(dict(name=d['name'], to=d['name'], load=a, full=num(m['amps']), off=True, what=f'servo drive of {m["name"]}', breaker='C16', leak=3.5, terms=('L1', 'L3')))  # fmt: skip
     total = sum(r['full'] for r in rows)
     main = next(f'C{a}' for a in (16, 20, 25) if a >= 1.15 * total)
-    m = area(total, 1, 230, 0.03, float(main[1:]))
+    m = max(HOME, area(total, 1, 230, 0.03, float(main[1:])))
     p.w(('XP', f'L of {c}'), (f'FB{n}0', '1'), BK, f'feed of the {c} cell', 6, 230, total)
     p.w(('XP', 'N'), (f'FB{n}0', 'N'), BL, f'feed of the {c} cell', 6, 230, total)
     p.w((f'FB{n}0', '2'), (f'R{n}', '1'), BK, 'to the residual current device', m, 230, total)
@@ -193,7 +194,10 @@ def mains(p):
         p.w(b, (f, 'N'), BL, 'comb bar', m, 230, stop if r['off'] else r['full'])
         last[r['off']] = ((f, '1'), (f, 'N'))
         a, b = (f, '2'), (f, "N'")
-        q = max(1.5, area(r['full'], p.length(f, r['to']), 230, 0.025, float(r['breaker'][1:])))
+        q = max(
+            1.5 if r['breaker'] == 'C10' else HOME,
+            area(r['full'], p.length(f, r['to']), 230, 0.025, float(r['breaker'][1:])),
+        )
         cable = f'W {r["to"]}'
         if heat:
             for k in ('Heater contactor 1', 'Heater contactor 2'):
@@ -208,13 +212,15 @@ def mains(p):
             p.w(('PEC', f'{r["to"]}'), (r['to'], 'PE'), PE, f'mains of {r["to"]}', q, 0, cable=cable)
         p.circuits.append(circuit(p, f, r['to'], r['what'], r['load'], r['full'], r['leak'], r['breaker'], f'R{n}', f'{ka} and {kb} in series' + (', then both heater contactors' if heat else '') if r['off'] else 'none, stays on in a stop', q, p.length(f, r['to'])))  # fmt: skip
     p.main = (f'FB{n}0', main, total)
+    for c_ in p.circuits:
+        c_['behind'] = f'FB{n}0 {main}'
     laser = p.dev.get('Laser source')
     if laser:
         k3, k4, a = f'K{n}3', f'K{n}4', num(laser['amps'])
         p.w(('XP', 'L of the laser'), ('FB50', '1'), BK, 'laser', 6, 230, a)
         p.w(('XP', 'N'), ('FB50', 'N'), BL, 'laser', 6, 230, a)
         way = [('FB50', '2', "N'"), ('R5', '1', 'N'), ('R5', '2', "N'"), (k3, '1/L1', '3/L2'), (k3, '2/T1', '4/T2'), (k4, '1/L1', '3/L2'), (k4, '2/T1', '4/T2'), ('Laser isolator', '1', '3')]  # fmt: skip
-        q = area(a, p.length(k4, 'Laser isolator'), 230, 0.025, 16)
+        q = max(HOME, area(a, p.length(k4, 'Laser isolator'), 230, 0.025, 16))
         for (d, x, y), (e, u, v) in zip(way[::2], way[1::2]):
             safe = 'yes' if d.startswith('K') else 'no'
             p.w((d, x), (e, u), BK, 'mains of the laser source', q, 230, a, cable='W laser')
@@ -243,6 +249,7 @@ def circuit(p, name, to, what, load, full, leak, breaker, rcd, switched, mm2, le
         full_A=round(full, 2),
         leakage_mA=leak,
         breaker=breaker,
+        behind='',
         residual_device=rcd,
         contactors=switched,
         cable_mm2=mm2,
@@ -458,7 +465,19 @@ def wire_signal(p, d, m, typ, k, kind, text):
     if kind == 'ao':
         t = 'power in' if n == 'Laser source' else 'place in'
         p.sig(n, t, end, text + (', 20 mA through 187 ohm at the source are 3.74 V' if n == 'Laser source' else ''), cable='W laser signals' if n == 'Laser source' else '')  # fmt: skip
-        return p.sig(n, 'signal zero', (m, 'AGND'), text, cable='W laser signals' if n == 'Laser source' else '')
+        k = 'XAGND' + ('C' if where == CF else '')  # the module has one clamp for all signal zeros
+        if not p.count[k]:
+            p.w((m, 'AGND'), p.tooth('XAGND', where), DC, 'zero of the analog outputs', 0.5, 24, 0.02)
+        return p.w(
+            (n, 'signal zero'),
+            p.tooth('XAGND', where),
+            '',
+            text,
+            SMALL,
+            24,
+            0.02,
+            cable='W laser signals' if n == 'Laser source' else '',
+        )
     if kind == 'tc':
         for x in '+-':
             p.w((n, x), (m, f'{k}{x}'), '', f'{text}, cable of the same metals as the thermocouple', 0.22, 0)
@@ -478,7 +497,7 @@ def wire_signal(p, d, m, typ, k, kind, text):
         return p.w(('PC4', f'USB {p.no}{k}'), (n, 'USB'), 'cable', text, 'cable', 5, cable=f'W {n}')
     if kind == 'ser':
         for x in 'AB':
-            p.w((m, x), (n, 'RS485 ' + x), '', text, 0.25, 5, cable='W laser bus')
+            p.w((m, f'{k} {x}'), (n, 'RS485 ' + x), '', text, 0.25, 5, cable='W laser bus')
         return None
     for x in ('5 V', '0 V') + (('A', 'B', 'Z') if kind == 'ttl' else ('data', 'clock')):
         p.w((m, f'{k} {x}'), (n, x), '', text, 0.14, 5, 0.05)
@@ -512,12 +531,12 @@ def heaters(p):
         p.w(p.tooth('X48Z', 'cabinet'), (g, '-V'), BK, f'{z} heaters, zero', 4, 48, a, cable=f'W48 {z}')
     # coils: contactor 1 on the limits of both controllers, contactor 2 on both thermostats. 24 V that a stop takes away
     tc = [(f'M{i}', m['type']) for i, m in enumerate(p.cell.modules, 1) if m['type'] == 'TC1']
-    here = p.plus('heater limits', p.place(tc[0][0]))
+    here = p.plus('limits', p.place(tc[0][0]))
     for m, _ in tc:
         p.w(here, (m, 'AL1'), DC, 'limits of the temperature controllers', 0.75, 24, 0.1, safety='yes')
         here = (m, 'AL2')
     p.w(here, ('Heater contactor 1', 'A1'), DC, 'limits of the temperature controllers', 0.75, 24, 0.1, cable='W heat limit', safety='yes')  # fmt: skip
-    here = p.plus('heater limits', 'cabinet')
+    here = p.plus('limits', 'cabinet')
     for t in ('Press thermostat', 'Oven thermostat'):
         p.w(here, (t, '1'), DC, 'thermostats that a person resets', 0.75, 24, 0.1, cable=f'W {t}', safety='yes')
         here = (t, '2')
@@ -535,21 +554,31 @@ def extras(p):
         p.w((c, 'in -'), p.tooth('X0', p.place(c)), DZ, 'converter for 12 V', 0.75, 24, 0.35)
         for d in p.cell.devices:
             if d['kind'] == 'motor' and num(d['volts']) == 12:
-                p.w((c, 'out +'), (d['name'], '+'), '', '12 V of the small lift', 0.5, 12, num(d['amps']))
-                p.w((c, 'out -'), (d['name'], '-'), '', '12 V of the small lift', 0.5, 12, num(d['amps']))
+                for x, k in (('+', 'X12'), ('-', 'X12Z')):
+                    if not p.count[k]:
+                        p.w((c, f'out {x}'), p.tooth(k, p.place(c)), BK, '12 V of the small lift', 0.75, 12, 0.5)
+                    p.w(p.tooth(k, p.place(c)), (d['name'], x), '', '12 V of the small lift', 0.5, 12, num(d['amps']))
     if 'Laser limit resistor' in D:
         for x, t in (('1', 'power in'), ('2', 'signal zero')):
             p.w(('Laser limit resistor', x), ('Laser source', t), '', 'in the plug of the source: 20 mA give 3.74 V', 0.34, 5, 0.02, cable='plug')  # fmt: skip
 
 
 def network(p, last):
-    """EtherCAT from drive to drive. last: (device, terminal) where the chain of the cell before ends."""
+    """EtherCAT from drive to drive. last: (device, terminal, place) where the chain of the cell before ends."""
     for d in p.cell.devices:
         if d['kind'] == 'drive' and re.fullmatch(r'U\d+', d['name']) and 'ODrive' not in d['item']:
-            p.home.setdefault(last[0], CF if last[0] == 'PC4' else p.home.get(last[0], CF))
-            p.w(last, (d['name'], 'IN'), 'cable', 'EtherCAT from drive to drive', 'cable', 5, cable=f'WN {d["name"]}')
-            last = (d['name'], 'OUT')
-    return last
+            p.home[last[0]] = last[2]
+            p.w(
+                last[:2],
+                (d['name'], 'IN'),
+                'cable',
+                'EtherCAT from drive to drive',
+                'cable',
+                5,
+                cable=f'WN {d["name"]}',
+            )
+            last = (d['name'], 'OUT', p.place(d['name']))
+    return (f'{p.cell.name} {last[0]}', *last[1:2], p.point(last[2]) if last[2] != CF else CF)
 
 
 def build(cell, no, home, setting, safety, last):
@@ -568,7 +597,7 @@ def build(cell, no, home, setting, safety, last):
         'outputs': ('on', load(lambda d: d['kind'] in ('lamp', 'fan') and num(d['volts']) == 24 and d['item'] != 'M36F' and d['name'] + ' drive' not in p.dev) + 0.1),  # fmt: skip
         'brakes': ('off', 0.25 * sum(d['kind'] == 'brake' for d in D) + 0.02 * sum(d['kind'] == 'home switch' for d in D)),  # fmt: skip
         'valves': ('off', load(lambda d: d['kind'] == 'valve' or d['name'] == 'Turret lock' or 'converter' in d['name']) + 0.05),  # fmt: skip
-        'heater limits': ('off', 0.25),
+        'limits': ('off', 0.25),
     }
     p.first_bus = next((i for i, m in enumerate(cell.modules, 1) if m['type'] not in ('USB', 'CAN')), 0)
     p.last_bus = None

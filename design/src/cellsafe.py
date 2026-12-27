@@ -146,7 +146,14 @@ def design(cells, setting):
     for c in cells:
         have = kinds[c]
         inputs[c]['reset'] = ctl.one(f'{c} reset')
-        inputs[c]['open'] = ctl.one(f'{c} open button') if 'Open button' in have else None
+        I = inputs[c]
+        I['buttons'] = sorted(d for d in have if d.startswith('Open button'))
+        I['open'] = ctl.one(f'{c} open button') if I['buttons'] else None
+        # the lock whose hatch stands nearest to the button
+        names = [have[b]['near'] for b in I['buttons']]
+        I['locks'].sort(key=lambda d: names.index(have[d]['part']) if have[d]['part'] in names else 9)
+        if len(I['buttons']) != len(I['locks']):
+            raise SystemExit(f'{c}: {len(I["locks"])} locks need as many open buttons in inputs/cell_added.csv, there are {len(I["buttons"])}')  # fmt: skip
 
     out = {}
     for n, c in enumerate(cells, 1):
@@ -207,11 +214,12 @@ def design(cells, setting):
             chain(
                 c,
                 plus('X24B'),
-                [('Open button', '11', '12', 'WO')],
+                [(b, '11', '12', f'WO {b}') for b in I['buttons']],
                 (o[0], str(o[1])),
                 'open button not pressed',
             )
-            K[c] += [('Open button', '11', '12', 1, 'Open button'), ('Open button', '13', '14', 0, 'Open button')]
+            for b in I['buttons']:
+                K[c] += [(b, '11', '12', 1, b), (b, '13', '14', 0, b)]
             good.append(f'{o[0]}:{o[1]}')
         L[c] += [
             (p + 'OK', 'AND', ' '.join(good), '', '', 'nothing speaks against a start'),
@@ -252,11 +260,26 @@ def design(cells, setting):
             for q in k[2:4]:
                 K[c] += [(q, '11', '12', 1, q), (q, '21', '24', 0, q)]
             u = 'current for the solenoids: contactors, button, two relays, then a cable of its own'
-            chain(c, (k[1], '22'), [('Open button', '13', '14', 'WO')], (k[2], '21'), u)
+            one = len(I['locks']) == 1
+            if one:  # the button before the relays: a short in its cable meets two open contacts
+                b = I['buttons'][0]
+                chain(c, (k[1], '22'), [(b, '13', '14', f'WO {b}')], (k[2], '21'), u)
+            else:
+                w(c, (k[1], '22'), (k[2], '21'), u)
             w(c, (k[2], '24'), (k[3], '21'), u)
-            for d in I['locks']:
-                y, z = x(), x()
-                w(c, (k[3], '24'), y, u)
+            before = None
+            for b, d in zip(I['buttons'], I['locks']):
+                if one:
+                    y = x()
+                    w(c, (k[3], '24'), y, u)
+                else:  # each hatch has its button, behind the relays, so in a cable of its own with an earthed screen
+                    y, z = x(), x()
+                    w(c, before or (k[3], '24'), y, 'jumper between two terminals' if before else u)
+                    before = y
+                    w(c, y, (b, '13'), u, f'WY {b}')
+                    w(c, (b, '14'), z, u, f'WY {b}')
+                    y = z
+                z = x()
                 w(c, y, (d, 'E1'), f'solenoid of {d}, alone in a cable with earthed screen', f'WY {d}')
                 w(c, (d, 'E2'), z, f'solenoid of {d}, zero', f'WB {d}')
                 w(c, z, ZERO, f'solenoid of {d}, zero')

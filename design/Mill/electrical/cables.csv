@@ -1,6 +1,6 @@
 cable,from,to,cores,mm2,length_m,screen,use
 W G3,FB23,G3,3,1.5,5.2,,mains of G3
-W G4,FB24,G4,3,1.5,5.2,,mains of G4
+W G4,FB24,G4,3,2.5,5.2,,mains of G4
 W G5,FB25,G5,3,1.5,5.2,,mains of G5
 WM Z motor,U1,Z motor,6,0.75,4.0,"yes, on earth at the drive","motor cable of Z motor, screened"
 WE Z motor,U1,Z motor encoder,6,0.14,1.9,"yes, on earth at the drive",encoder of Z motor
@@ -64,8 +64,11 @@ W Work light,Xoutputs,Work light,2,0.5,1.7,,light
 W Air vent,Xvalves,Air vent,2,0.5,1.5,,"open while both contactors are in, vents in a stop"
 WB Pallet hatch lock,XA,Pallet hatch lock,5,0.5,4.9,,"Pallet hatch lock, channel 1"
 WB Chip hatch lock,XA,Chip hatch lock,5,0.5,5.5,,"Chip hatch lock, channel 1"
-WO,XA,Open button,4,0.5,4.9,,open button not pressed
+WO Open button,XA,Open button,2,0.5,4.9,,open button not pressed
+WO Open button 2,XA,Open button 2,2,0.5,5.5,,open button not pressed
+WY Open button,XA,Open button,2,0.5,4.9,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
 WY Pallet hatch lock,XA,Pallet hatch lock,1,0.5,4.9,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Pallet hatch lock, alone in a cable with earthed screen"
+WY Open button 2,XA,Open button 2,2,0.5,5.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
 WY Chip hatch lock,XA,Chip hatch lock,1,0.5,5.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Chip hatch lock, alone in a cable with earthed screen"
 WR,XA,Reset button,2,0.5,4.9,,reset
 WPE cell frame,cell frame,PE,1,6,1.6,,earth
@@ -78,4 +81,4 @@ WPE Housing left,Housing left,PE,1,6,0.7,,earth
 WPE Housing right,Housing right,PE,1,6,1.9,,earth
 WPE Housing roof,Housing roof,PE,1,6,1.7,,earth
 WPE cell,PE,PEC,1,10,5.2,,earth of the cell
-WN U1,U7,U1,1,cable,5.2,"yes, on earth at the drive",EtherCAT from drive to drive
+WN U1,Motors U7,U1,1,cable,3.5,"yes, on earth at the drive",EtherCAT from drive to drive

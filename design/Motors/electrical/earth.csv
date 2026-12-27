@@ -2,10 +2,10 @@ part,at,bar,screw,mm2,length_m,wire,how
 G1,PE,PEC,1,1.5,0.8,13,terminal of the device
 G2,PE,PEC,2,1.5,0.8,18,terminal of the device
 G3,PE,PEC,3,1.5,0.8,23,terminal of the device
-G4,PE,PEC,4,1.5,0.8,32,terminal of the device
-U7,PE,PEC,U7,1.5,5.1,37,terminal of the device
-Laser isolator,PE,PEC,laser,1.5,5.6,48,terminal of the device
-Laser isolator,PE,Laser source,PE,1.5,0.6,51,terminal of the device
+G4,PE,PEC,4,2.5,0.8,32,terminal of the device
+U7,PE,PEC,U7,2.5,5.1,37,terminal of the device
+Laser isolator,PE,PEC,laser,2.5,5.6,48,terminal of the device
+Laser isolator,PE,Laser source,PE,2.5,0.6,51,terminal of the device
 U1,housing,PE,1,2.5,0.5,58,terminal of the device
 U2,housing,PE,2,2.5,0.5,128,terminal of the device
 U3,housing,PE,3,2.5,0.5,184,terminal of the device
@@ -13,11 +13,11 @@ U4,housing,PE,4,2.5,0.5,238,terminal of the device
 U5,housing,PE,5,2.5,0.5,283,terminal of the device
 U6,housing,PE,6,2.5,0.5,339,terminal of the device
 U7,PE,Air pump motor,PE,0.75,1.8,372,terminal of the device
-cell frame,M6,PE,7,6,2.1,650,"ring lug M6 and toothed washer, paint taken off"
-cell frame 2,M6,PE,8,6,2.6,651,"ring lug M6 and toothed washer, paint taken off"
-Air tank,lug,PE,9,6,2.0,652,"ring lug M6 and toothed washer, paint taken off"
-Roof,lug,PE,10,6,2.4,653,"ring lug M6 and toothed washer, paint taken off"
-PEC,main 1,PE,main,10,5.1,654,terminal of the device
+cell frame,M6,PE,7,6,2.1,647,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,8,6,2.6,648,"ring lug M6 and toothed washer, paint taken off"
+Air tank,lug,PE,9,6,2.0,649,"ring lug M6 and toothed washer, paint taken off"
+Roof,lug,PE,10,6,2.4,650,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 1,PE,main,10,5.1,651,terminal of the device
 door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

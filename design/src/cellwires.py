@@ -184,7 +184,7 @@ def strip_name(d):
     if d.startswith('F'):
         return {'F1': 'fuses of 24 V that stays on', 'F2': 'fuses of 24 V that a stop cuts', 'F3': 'fuses of 48 V', 'F0': 'fuses of G0'}[d]  # fmt: skip
     base = d[:-1] if d.endswith('C') else d
-    return {'X0': 'zero of 24 V', 'X1': 'signals from the field'}.get(base) or '24 V, group ' + base[1:] if not base.startswith('X48') else '48 V behind the heater relay'  # fmt: skip
+    return {'X0': 'zero of 24 V', 'X1': 'signals from the field', 'X12': '12 V', 'X12Z': 'zero of 12 V', 'XAGND': 'zero of the analog outputs'}.get(base) or '24 V, group ' + base[1:] if not base.startswith('X48') else '48 V behind the heater relay'  # fmt: skip
 
 
 def number_wires(W, start=1):
@@ -247,7 +247,7 @@ def build_all():
     cells = {c: celldevices.build(c) for c in celldevices.CELLS}
     at, shelves = cellcabinet.arrange(cells, {c: S[c, 'front'] for c in cells})
     R = cellsafe.design(cells, setting)
-    plans, last = [], ('PC4', 'LAN2')
+    plans, last = [], ('PC4', 'LAN2', cellcabinet.CF)
     for n, (c, cell) in enumerate(cells.items(), 1):
         p, last = cellcircuit.build(cell, n, dict(at[c]), setting, R['wires'][c], last)
         plans.append(p)

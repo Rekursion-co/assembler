@@ -1,19 +1,19 @@
-circuit,cell,feeds,what,load_A,full_A,leakage_mA,breaker,residual_device,contactors,cable_mm2,length_m,drop_pct,phase
-FB11,Motors,G1,"NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on",0.4,0.58,1.0,C10,R1,"none, stays on in a stop",1.5,0.8,0.01,L2
-FB12,Motors,G2,"NDR-240-24: brakes, valves and small motors, goes off in a stop",0.83,1.16,1.0,C10,R1,K11 and K12 in series,1.5,0.8,0.01,L2
-FB13,Motors,G3,"UHP-500-48: step motors, goes off in a stop",1.46,2.29,0.75,C10,R1,K11 and K12 in series,1.5,0.8,0.02,L2
-FB14,Motors,G4,"UHP-1000-48: heaters, goes off in a stop",3.66,4.58,0.75,C16,R1,"K11 and K12 in series, then both heater contactors",1.5,0.8,0.04,L2
-FB15,Motors,U7,servo drive of Air pump motor,1.63,2.4,3.5,C16,R1,K11 and K12 in series,1.5,5.1,0.14,L2
-FB50,Motors,Laser source,fibre laser. The program and a resistor hold it at 300 W of light,4.57,12.2,3.5,C16,R5,"K13 and K14 in series, then a lockable isolator",1.5,6.2,0.86,L3
-FB21,Mill,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.68,1.16,1.0,C10,R2,"none, stays on in a stop",1.5,0.8,0.01,L1
-FB22,Mill,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.16,0.58,1.0,C10,R2,K21 and K22 in series,1.5,0.8,0.01,L1
-FB23,Mill,G3,"UHP-500-48: step motors, goes off in a stop",0.83,2.29,0.75,C10,R2,K21 and K22 in series,1.5,5.2,0.13,L1
-FB24,Mill,G4,"UHP-1500-48: Spindle motor, goes off in a stop",6.41,6.86,0.75,C16,R2,K21 and K22 in series,1.5,5.2,0.4,L1
-FB25,Mill,G5,"UHP-500-48: Suction motor, goes off in a stop",2.29,2.29,0.75,C10,R2,K21 and K22 in series,1.5,5.2,0.13,L1
-FB31,Lathe,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.71,1.16,1.0,C10,R3,"none, stays on in a stop",1.5,0.8,0.01,L2
-FB32,Lathe,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.18,0.58,1.0,C10,R3,K31 and K32 in series,1.5,0.8,0.01,L2
-FB33,Lathe,G3,"UHP-1000-48: all motors, goes off in a stop",3.58,4.58,0.75,C16,R3,K31 and K32 in series,1.5,0.8,0.04,L2
-FB41,Gauge,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.71,1.16,1.0,C10,R4,"none, stays on in a stop",1.5,0.8,0.01,L3
-FB42,Gauge,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.47,0.58,1.0,C10,R4,K41 and K42 in series,1.5,0.8,0.01,L3
-FB43,Gauge,G3,"UHP-500-48: step motors, goes off in a stop",0.47,2.29,0.75,C10,R4,K41 and K42 in series,1.5,0.8,0.02,L3
-FB00,all four,G0,"safety circuit, computer and fans of the cells cabinet, stays on",0.6,1.2,1.0,C10,R0,"none, stays on in a stop",2.5,1,0.01,L1
+circuit,cell,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,contactors,cable_mm2,length_m,drop_pct,phase
+FB11,Motors,G1,"NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on",0.4,0.58,1.0,C10,FB10 C16,R1,"none, stays on in a stop",1.5,0.8,0.01,L2
+FB12,Motors,G2,"NDR-240-24: brakes, valves and small motors, goes off in a stop",0.83,1.16,1.0,C10,FB10 C16,R1,K11 and K12 in series,1.5,0.8,0.01,L2
+FB13,Motors,G3,"UHP-500-48: step motors, goes off in a stop",1.46,2.29,0.75,C10,FB10 C16,R1,K11 and K12 in series,1.5,0.8,0.02,L2
+FB14,Motors,G4,"UHP-1000-48: heaters, goes off in a stop",3.66,4.58,0.75,C16,FB10 C16,R1,"K11 and K12 in series, then both heater contactors",2.5,0.8,0.02,L2
+FB15,Motors,U7,servo drive of Air pump motor,1.63,2.4,3.5,C16,FB10 C16,R1,K11 and K12 in series,2.5,5.1,0.08,L2
+FB50,Motors,Laser source,fibre laser. The program and a resistor hold it at 300 W of light,4.57,12.2,3.5,C16,,R5,"K13 and K14 in series, then a lockable isolator",2.5,6.2,0.51,L3
+FB21,Mill,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.68,1.16,1.0,C10,FB20 C16,R2,"none, stays on in a stop",1.5,0.8,0.01,L1
+FB22,Mill,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.16,0.58,1.0,C10,FB20 C16,R2,K21 and K22 in series,1.5,0.8,0.01,L1
+FB23,Mill,G3,"UHP-500-48: step motors, goes off in a stop",0.83,2.29,0.75,C10,FB20 C16,R2,K21 and K22 in series,1.5,5.2,0.13,L1
+FB24,Mill,G4,"UHP-1500-48: Spindle motor, goes off in a stop",6.41,6.86,0.75,C16,FB20 C16,R2,K21 and K22 in series,2.5,5.2,0.24,L1
+FB25,Mill,G5,"UHP-500-48: Suction motor, goes off in a stop",2.29,2.29,0.75,C10,FB20 C16,R2,K21 and K22 in series,1.5,5.2,0.13,L1
+FB31,Lathe,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.71,1.16,1.0,C10,FB30 C16,R3,"none, stays on in a stop",1.5,0.8,0.01,L2
+FB32,Lathe,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.18,0.58,1.0,C10,FB30 C16,R3,K31 and K32 in series,1.5,0.8,0.01,L2
+FB33,Lathe,G3,"UHP-1000-48: all motors, goes off in a stop",3.58,4.58,0.75,C16,FB30 C16,R3,K31 and K32 in series,2.5,0.8,0.02,L2
+FB41,Gauge,G1,"NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on",0.71,1.16,1.0,C10,FB40 C16,R4,"none, stays on in a stop",1.5,0.8,0.01,L3
+FB42,Gauge,G2,"NDR-120-24: brakes, valves and small motors, goes off in a stop",0.47,0.58,1.0,C10,FB40 C16,R4,K41 and K42 in series,1.5,0.8,0.01,L3
+FB43,Gauge,G3,"UHP-500-48: step motors, goes off in a stop",0.47,2.29,0.75,C10,FB40 C16,R4,K41 and K42 in series,1.5,0.8,0.02,L3
+FB00,all four,G0,"safety circuit, computer and fans of the cells cabinet, stays on",0.6,1.2,1.0,C10,,R0,"none, stays on in a stop",2.5,1,0.01,L1

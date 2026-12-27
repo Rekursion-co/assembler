@@ -20,22 +20,22 @@ F3,zero bar,cabinet,fuses of 48 V,35,zero of G3
 PE,1,cabinet,earth bar in the cabinet of the cell,38,earth
 PE,2,cabinet,earth bar in the cabinet of the cell,106,earth
 PE,3,cabinet,earth bar in the cabinet of the cell,164,earth
-PE,4,cabinet,earth bar in the cabinet of the cell,361,earth
-PE,5,cabinet,earth bar in the cabinet of the cell,362,earth
-PE,6,cabinet,earth bar in the cabinet of the cell,363,earth
-PE,7,cabinet,earth bar in the cabinet of the cell,364,earth
-PE,8,cabinet,earth bar in the cabinet of the cell,365,earth
-PE,9,cabinet,earth bar in the cabinet of the cell,366,earth
-PE,10,cabinet,earth bar in the cabinet of the cell,367,earth
-PE,11,cabinet,earth bar in the cabinet of the cell,368,earth
-PE,12,cabinet,earth bar in the cabinet of the cell,369,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,370,earth of the cell
+PE,4,cabinet,earth bar in the cabinet of the cell,364,earth
+PE,5,cabinet,earth bar in the cabinet of the cell,365,earth
+PE,6,cabinet,earth bar in the cabinet of the cell,366,earth
+PE,7,cabinet,earth bar in the cabinet of the cell,367,earth
+PE,8,cabinet,earth bar in the cabinet of the cell,368,earth
+PE,9,cabinet,earth bar in the cabinet of the cell,369,earth
+PE,10,cabinet,earth bar in the cabinet of the cell,370,earth
+PE,11,cabinet,earth bar in the cabinet of the cell,371,earth
+PE,12,cabinet,earth bar in the cabinet of the cell,372,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,373,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,G3,cells cabinet,earth bar in the cells cabinet,23,mains of G3
 PEC,G4,cells cabinet,earth bar in the cells cabinet,28,mains of G4
 PEC,G5,cells cabinet,earth bar in the cells cabinet,33,mains of G5
-PEC,main 2,cells cabinet,earth bar in the cells cabinet,370,earth of the cell
+PEC,main 2,cells cabinet,earth bar in the cells cabinet,373,earth of the cell
 X home,1,cabinet,"24 V, group  home",123,X home
 X home,2,cabinet,"24 V, group  home",124,X home
 X motor,A+,cabinet,"24 V, group  motor",113,"motor cable of X motor, screened"
@@ -59,7 +59,7 @@ X0,8,cabinet,zero of 24 V,211 222,supply of M4
 X0,9,cabinet,zero of 24 V,234 287,"24 V of Water pump drive, zero"
 X0,10,cabinet,zero of 24 V,291 295,1 while the drawbar stands high and holds a tool
 X0,11,cabinet,zero of 24 V,307,"open while both contactors are in, vents in a stop"
-X0C,0,cells cabinet,zero of 24 V in the cells cabinet,329 331 336 338 350 354 356,coil K21
+X0C,0,cells cabinet,zero of 24 V in the cells cabinet,331 333 338 340 351 357 359,coil K21
 X1,1,cabinet,signals from the field,219 220,touched
 X1,2,cabinet,signals from the field,272 273,1 above 6 bar on the side of the mill
 X1,3,cabinet,signals from the field,275 276,1 while air flows through the filter
@@ -81,14 +81,15 @@ XA,27,cells cabinet,strip of the safety circuit,320 321,"Chip hatch lock, channe
 XA,28,cells cabinet,strip of the safety circuit,322 323,"Chip hatch lock, channel 2"
 XA,29,cells cabinet,strip of the safety circuit,324 325,open button not pressed
 XA,30,cells cabinet,strip of the safety circuit,326 327,open button not pressed
-XA,31,cells cabinet,strip of the safety circuit,342 343,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,32,cells cabinet,strip of the safety circuit,344 345,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,33,cells cabinet,strip of the safety circuit,347 348,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,34,cells cabinet,strip of the safety circuit,349 350,"solenoid of Pallet hatch lock, zero"
-XA,35,cells cabinet,strip of the safety circuit,351 352,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-XA,36,cells cabinet,strip of the safety circuit,353 354,"solenoid of Chip hatch lock, zero"
-XA,37,cells cabinet,strip of the safety circuit,357 358,reset
-XA,38,cells cabinet,strip of the safety circuit,359 360,reset
+XA,31,cells cabinet,strip of the safety circuit,328 329,open button not pressed
+XA,32,cells cabinet,strip of the safety circuit,346 347 352,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,33,cells cabinet,strip of the safety circuit,348 349,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,34,cells cabinet,strip of the safety circuit,350 351,"solenoid of Pallet hatch lock, zero"
+XA,35,cells cabinet,strip of the safety circuit,352 353,jumper between two terminals
+XA,36,cells cabinet,strip of the safety circuit,354 355,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+XA,37,cells cabinet,strip of the safety circuit,356 357,"solenoid of Chip hatch lock, zero"
+XA,38,cells cabinet,strip of the safety circuit,360 361,reset
+XA,39,cells cabinet,strip of the safety circuit,362 363,reset
 Xbrakes,1,cabinet,"24 V, group brakes",53 54,24 V for brakes
 Xbrakes,2,cabinet,"24 V, group brakes",59 71,Z home
 Xbrakes,3,cabinet,"24 V, group brakes",87 102,Lift home 1

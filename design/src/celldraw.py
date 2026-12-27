@@ -35,6 +35,8 @@ def page(title, n):
 
 def pole(a, b):
     """Both ends of one pole of a contactor, 3/L2 and 4/T2. Other devices have no such names."""
+    if a[:1] == 'N' or b[:1] == 'N' or 'PE' in (a, b):
+        return False
     p, q = (re.match(r'(\d)/[LT]\d$', x) for x in (a, b))
     return not (p and q) or int(q[1]) == int(p[1]) + 1
 

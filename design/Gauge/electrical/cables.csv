@@ -58,7 +58,7 @@ WB Contact board,XA,Contact board,4,0.5,3.8,,"four hatches, channel 1"
 WB Contact board 2,XA,Contact board 2,4,0.5,3.5,,"four hatches, channel 1"
 WB Contact board 3,XA,Contact board 3,4,0.5,3.3,,"four hatches, channel 1"
 WB Contact board 4,XA,Contact board 4,4,0.5,3.0,,"four hatches, channel 1"
-WO,XA,Open button,4,0.5,4.0,,open button not pressed
+WO Open button,XA,Open button,4,0.5,4.0,,open button not pressed
 WY Lock,XA,Lock,1,0.5,3.4,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Lock, alone in a cable with earthed screen"
 WR,XA,Reset button,2,0.5,4.0,,reset
 WPE cell frame,cell frame,PE,1,6,1.2,,earth
@@ -69,3 +69,4 @@ WPE Housing left,Housing left,PE,1,6,0.9,,earth
 WPE Housing right,Housing right,PE,1,6,2.2,,earth
 WPE Housing roof,Housing roof,PE,1,6,1.7,,earth
 WPE cell,PE,PEC,1,10,4.5,,earth of the cell
+WN U1,Lathe U2,U1,1,cable,5.0,"yes, on earth at the drive",EtherCAT from drive to drive

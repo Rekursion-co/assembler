@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-63 devices, 325 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+65 devices, 332 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|---|
 | FB31 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 1.16 | 0.71 | C10 | R3 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB32 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L2 | 0.58 | 0.18 | C10 | R3 | 1.5 mm², 0.8 m | K31 and K32 in series |
-| FB33 | UHP-1000-48: all motors, goes off in a stop | L2 | 4.58 | 3.58 | C16 | R3 | 1.5 mm², 0.8 m | K31 and K32 in series |
+| FB33 | UHP-1000-48: all motors, goes off in a stop | L2 | 4.58 | 3.58 | C16 | R3 | 2.5 mm², 0.8 m | K31 and K32 in series |
 
 In front of them stands FB30, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
 
@@ -23,7 +23,7 @@ These found no room there and stand in the cells cabinet: G1, G2, G3, M2, M3, M4
 ## Safety circuit
 
 - What stops the cell: stop button, the line (its doors, stop buttons, smoke), a hatch, a wheel that turns too fast. The program stops the axes at once. 3 s later `K31` and `K32` cut motors, brakes, valves.
-- Open: press "open". The cell stops. 60 s after the contactors have dropped the lock can get current: press "open" again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
+- Open: press the open button beside the hatch. The cell stops. 60 s after the contactors have dropped the lock can get current: press the button again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
 - Wheel: limit 4400 1/min, and 17600 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.
 
@@ -33,7 +33,7 @@ These found no room there and stand in the cells cabinet: G1, G2, G3, M2, M3, M4
 
 1. Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.
 2. Cabinets after [layout.csv](layout.csv), then the wires of [wires.csv](wires.csv) from the first line on. Tick each one off. Each end gets the number of its wire.
-3. Cables after [cables.csv](cables.csv). The solenoid of a lock has a cable of its own with one core in use: its screen and all other cores go on earth in the cells cabinet.
+3. Cables after [cables.csv](cables.csv). Cables with a name in WY carry the current that opens a lock. They hold nothing else: screen and unused cores go on earth in the cells cabinet.
 4. Fuses last, one after the other: [fuses.csv](fuses.csv).
 
 ## Tests before the first start

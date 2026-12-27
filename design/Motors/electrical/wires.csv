@@ -1,55 +1,55 @@
 wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,volts,amps,drop_pct,safety,use
 1,XP,L2,FB10,1,cabinet,black,6,0.8,230,11.0,0.02,no,feed of the Motors cell
 2,XP,N,FB10,N,cabinet,light blue,6,0.8,230,11.0,0.02,no,feed of the Motors cell
-3,FB10,2,R1,1,cabinet,black,1.5,0.8,230,11.0,0.1,no,to the residual current device
-4,FB10,N',R1,N,cabinet,light blue,1.5,0.8,230,11.0,0.1,no,to the residual current device
-5,R1,2,K11,1/L1,cabinet,black,1.5,0.8,230,10.42,0.09,no,to everything that a stop switches off
-6,R1,N',K11,3/L2,cabinet,light blue,1.5,0.8,230,10.42,0.09,no,to everything that a stop switches off
-7,K11,2/T1,K12,1/L1,cabinet,black,1.5,0.8,230,10.42,0.09,no,both contactors in series
-8,K11,4/T2,K12,3/L2,cabinet,light blue,1.5,0.8,230,10.42,0.09,no,both contactors in series
-9,R1,2,FB11,1,cabinet,black,1.5,0.8,230,0.58,0.01,no,comb bar
-10,R1,N',FB11,N,cabinet,light blue,1.5,0.8,230,0.58,0.01,no,comb bar
+3,FB10,2,R1,1,cabinet,black,2.5,0.8,230,11.0,0.06,no,to the residual current device
+4,FB10,N',R1,N,cabinet,light blue,2.5,0.8,230,11.0,0.06,no,to the residual current device
+5,R1,2,K11,1/L1,cabinet,black,2.5,0.8,230,10.42,0.06,no,to everything that a stop switches off
+6,R1,N',K11,3/L2,cabinet,light blue,2.5,0.8,230,10.42,0.06,no,to everything that a stop switches off
+7,K11,2/T1,K12,1/L1,cabinet,black,2.5,0.8,230,10.42,0.06,no,both contactors in series
+8,K11,4/T2,K12,3/L2,cabinet,light blue,2.5,0.8,230,10.42,0.06,no,both contactors in series
+9,R1,2,FB11,1,cabinet,black,2.5,0.8,230,0.58,0.0,no,comb bar
+10,R1,N',FB11,N,cabinet,light blue,2.5,0.8,230,0.58,0.0,no,comb bar
 11,FB11,2,G1,L,cabinet,black,1.5,0.8,230,0.58,0.01,no,mains of G1
 12,FB11,N',G1,N,cabinet,light blue,1.5,0.8,230,0.58,0.01,no,mains of G1
 13,G1,PE,PEC,1,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-14,K12,2/T1,FB12,1,cabinet,black,1.5,0.8,230,10.42,0.09,no,comb bar
-15,K12,4/T2,FB12,N,cabinet,light blue,1.5,0.8,230,10.42,0.09,no,comb bar
+14,K12,2/T1,FB12,1,cabinet,black,2.5,0.8,230,10.42,0.06,no,comb bar
+15,K12,4/T2,FB12,N,cabinet,light blue,2.5,0.8,230,10.42,0.06,no,comb bar
 16,FB12,2,G2,L,cabinet,black,1.5,0.8,230,1.16,0.01,no,mains of G2
 17,FB12,N',G2,N,cabinet,light blue,1.5,0.8,230,1.16,0.01,no,mains of G2
 18,G2,PE,PEC,2,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-19,FB12,1,FB13,1,cabinet,black,1.5,0.8,230,10.42,0.09,no,comb bar
-20,FB12,N,FB13,N,cabinet,light blue,1.5,0.8,230,10.42,0.09,no,comb bar
+19,FB12,1,FB13,1,cabinet,black,2.5,0.8,230,10.42,0.06,no,comb bar
+20,FB12,N,FB13,N,cabinet,light blue,2.5,0.8,230,10.42,0.06,no,comb bar
 21,FB13,2,G3,L,cabinet,black,1.5,0.8,230,2.29,0.02,no,mains of G3
 22,FB13,N',G3,N,cabinet,light blue,1.5,0.8,230,2.29,0.02,no,mains of G3
 23,G3,PE,PEC,3,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-24,FB13,1,FB14,1,cabinet,black,1.5,0.8,230,10.42,0.09,no,comb bar
-25,FB13,N,FB14,N,cabinet,light blue,1.5,0.8,230,10.42,0.09,no,comb bar
+24,FB13,1,FB14,1,cabinet,black,2.5,0.8,230,10.42,0.06,no,comb bar
+25,FB13,N,FB14,N,cabinet,light blue,2.5,0.8,230,10.42,0.06,no,comb bar
 26,FB14,2,Heater contactor 1,1/L1,cabinet,black,2.5,0.8,230,4.58,0.02,no,mains of the heater supply
 27,FB14,N',Heater contactor 1,3/L2,cabinet,light blue,2.5,0.8,230,4.58,0.02,no,mains of the heater supply
 28,Heater contactor 1,2/T1,Heater contactor 2,1/L1,cabinet,black,2.5,0.8,230,4.58,0.02,no,mains of the heater supply
 29,Heater contactor 1,4/T2,Heater contactor 2,3/L2,cabinet,light blue,2.5,0.8,230,4.58,0.02,no,mains of the heater supply
-30,Heater contactor 2,2/T1,G4,L,cabinet,black,1.5,0.8,230,4.58,0.04,no,mains of G4
-31,Heater contactor 2,4/T2,G4,N,cabinet,light blue,1.5,0.8,230,4.58,0.04,no,mains of G4
-32,G4,PE,PEC,4,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-33,FB14,1,FB15,1,cabinet,black,1.5,0.8,230,10.42,0.09,no,comb bar
-34,FB14,N,FB15,N,cabinet,light blue,1.5,0.8,230,10.42,0.09,no,comb bar
-35,FB15,2,U7,L1,W U7,core 1,1.5,5.1,230,2.4,0.14,no,mains of U7
-36,FB15,N',U7,L3,W U7,core 2,1.5,5.1,230,2.4,0.14,no,mains of U7
-37,PEC,U7,U7,PE,W U7,green-yellow,1.5,5.1,0,0.0,,no,mains of U7
+30,Heater contactor 2,2/T1,G4,L,cabinet,black,2.5,0.8,230,4.58,0.02,no,mains of G4
+31,Heater contactor 2,4/T2,G4,N,cabinet,light blue,2.5,0.8,230,4.58,0.02,no,mains of G4
+32,G4,PE,PEC,4,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
+33,FB14,1,FB15,1,cabinet,black,2.5,0.8,230,10.42,0.06,no,comb bar
+34,FB14,N,FB15,N,cabinet,light blue,2.5,0.8,230,10.42,0.06,no,comb bar
+35,FB15,2,U7,L1,W U7,core 1,2.5,5.1,230,2.4,0.08,no,mains of U7
+36,FB15,N',U7,L3,W U7,core 2,2.5,5.1,230,2.4,0.08,no,mains of U7
+37,PEC,U7,U7,PE,W U7,green-yellow,2.5,5.1,0,0.0,,no,mains of U7
 38,XP,L3,FB50,1,cabinet,black,6,0.8,230,12.2,0.03,no,laser
 39,XP,N,FB50,N,cabinet,light blue,6,0.8,230,12.2,0.03,no,laser
-40,FB50,2,R5,1,cabinet,black,1.5,0.8,230,12.2,0.11,no,mains of the laser source
-41,FB50,N',R5,N,cabinet,light blue,1.5,0.8,230,12.2,0.11,no,mains of the laser source
-42,R5,2,K13,1/L1,cabinet,black,1.5,0.8,230,12.2,0.11,no,mains of the laser source
-43,R5,N',K13,3/L2,cabinet,light blue,1.5,0.8,230,12.2,0.11,no,mains of the laser source
-44,K13,2/T1,K14,1/L1,cabinet,black,1.5,0.8,230,12.2,0.11,no,mains of the laser source
-45,K13,4/T2,K14,3/L2,cabinet,light blue,1.5,0.8,230,12.2,0.11,no,mains of the laser source
-46,K14,2/T1,Laser isolator,1,W laser,core 1,1.5,5.6,230,12.2,0.77,no,mains of the laser source
-47,K14,4/T2,Laser isolator,3,W laser,core 2,1.5,5.6,230,12.2,0.77,no,mains of the laser source
-48,PEC,laser,Laser isolator,PE,W laser,green-yellow,1.5,5.6,0,0.0,,no,mains of the laser source
-49,Laser isolator,2,Laser source,L,W laser 2,core 1,1.5,0.6,230,12.2,0.08,no,mains of the laser source
-50,Laser isolator,4,Laser source,N,W laser 2,core 2,1.5,0.6,230,12.2,0.08,no,mains of the laser source
-51,Laser isolator,PE,Laser source,PE,W laser 2,green-yellow,1.5,0.6,0,0,,no,mains of the laser source
+40,FB50,2,R5,1,cabinet,black,2.5,0.8,230,12.2,0.07,no,mains of the laser source
+41,FB50,N',R5,N,cabinet,light blue,2.5,0.8,230,12.2,0.07,no,mains of the laser source
+42,R5,2,K13,1/L1,cabinet,black,2.5,0.8,230,12.2,0.07,no,mains of the laser source
+43,R5,N',K13,3/L2,cabinet,light blue,2.5,0.8,230,12.2,0.07,no,mains of the laser source
+44,K13,2/T1,K14,1/L1,cabinet,black,2.5,0.8,230,12.2,0.07,no,mains of the laser source
+45,K13,4/T2,K14,3/L2,cabinet,light blue,2.5,0.8,230,12.2,0.07,no,mains of the laser source
+46,K14,2/T1,Laser isolator,1,W laser,core 1,2.5,5.6,230,12.2,0.46,no,mains of the laser source
+47,K14,4/T2,Laser isolator,3,W laser,core 2,2.5,5.6,230,12.2,0.46,no,mains of the laser source
+48,PEC,laser,Laser isolator,PE,W laser,green-yellow,2.5,5.6,0,0.0,,no,mains of the laser source
+49,Laser isolator,2,Laser source,L,W laser 2,core 1,2.5,0.6,230,12.2,0.05,no,mains of the laser source
+50,Laser isolator,4,Laser source,N,W laser 2,core 2,2.5,0.6,230,12.2,0.05,no,mains of the laser source
+51,Laser isolator,PE,Laser source,PE,W laser 2,green-yellow,2.5,0.6,0,0,,no,mains of the laser source
 52,K14,2/T1,Laser lamp,1,W Laser lamp,core 1,1.5,4.7,230,0.01,0.0,no,lamp: the laser has mains
 53,K14,4/T2,Laser lamp,2,W Laser lamp,core 2,1.5,4.7,230,0.01,0.0,no,lamp: the laser has mains
 54,G3,+V,F3,bar,W G3 out,core 1,4.0,5.1,48,6.62,0.69,no,48 V of G3
@@ -423,8 +423,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 422,X1C,2,M1,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
 423,Stacker lift,place in,X1C,3,W Stacker lift,core 2,0.34,4.9,24,0.02,0.05,no,"place, 4 to 20 mA"
 424,X1C,3,M2,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-425,Stacker lift,signal zero,X1C,4,W Stacker lift,core 3,0.34,4.9,24,0.02,0.05,no,"place, 4 to 20 mA"
-426,X1C,4,M2,AGND,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+425,M2,AGND,XAGNDC,1.1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,zero of the analog outputs
+426,Stacker lift,signal zero,XAGNDC,1.2,W Stacker lift,core 3,0.34,4.9,24,0.02,0.05,no,"place, 4 to 20 mA"
 427,F2,2,XvalvesC,1.1,W Xvalves,core 1,0.75,5.1,24,1.29,1.43,no,24 V for valves
 428,X0,11.1,X0C,5.2,W Xvalves,core 2,0.75,5.1,24,1.29,1.43,no,zero for valves
 429,XvalvesC,1.2,M3,1 COM,cabinet,blue,0.75,0.8,24,0.5,0.09,no,hold
@@ -448,215 +448,212 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 447,M2,2,Spindle motor drive,SV,WS Spindle motor drive,core 1,0.5,5.1,24,0.02,0.03,no,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
 448,Spindle motor drive,PG,M3,9,WS Spindle motor drive,core 2,0.5,5.1,24,0.02,0.03,no,"pulses, 1 for each turn"
 449,M7,9,Spindle motor drive,EN,WS Spindle motor drive,core 3,0.5,5.1,24,0.02,0.03,no,run
-450,Wire brake,place in,X1C,5,W Wire brake,core 1,0.34,4.1,24,0.02,0.04,no,"pull, 0 to 20 mA"
-451,X1C,5,M2,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pull, 0 to 20 mA"
-452,Wire brake,signal zero,X1C,6,W Wire brake,core 2,0.34,4.1,24,0.02,0.04,no,"pull, 0 to 20 mA"
-453,X1C,6,M2,AGND,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pull, 0 to 20 mA"
-454,XsensorsC,2.1,Cutter drive,+,W Cutter drive,core 1,0.34,3.8,24,0.5,0.91,no,"place, 4 to 20 mA"
-455,Cutter drive,-,X0C,6.2,W Cutter drive,core 2,0.34,3.8,24,0.5,0.91,no,"place, 4 to 20 mA"
-456,Cutter drive,out,X1C,7,W Cutter drive,core 3,0.34,3.8,24,0.02,0.04,no,"place, 4 to 20 mA"
-457,X1C,7,M1,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-458,Cutter drive,place in,X1C,8,W Cutter drive,core 4,0.34,3.8,24,0.02,0.04,no,"place, 4 to 20 mA"
-459,X1C,8,M2,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-460,Cutter drive,signal zero,X1C,9,W Cutter drive,core 5,0.34,3.8,24,0.02,0.04,no,"place, 4 to 20 mA"
-461,X1C,9,M2,AGND,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-462,M8,1E+,Load cell,E+,W Load cell,core 1,0.25,3.6,5,0.02,0.22,no,g
-463,M8,1E-,Load cell,E-,W Load cell,core 2,0.25,3.6,5,0.02,0.22,no,g
-464,M8,1S+,Load cell,S+,W Load cell,core 3,0.25,3.6,5,0.02,0.22,no,g
-465,M8,1S-,Load cell,S-,W Load cell,core 4,0.25,3.6,5,0.02,0.22,no,g
-466,XsensorsC,2.2,Contact drive,+,W Contact drive,core 1,0.34,3.6,24,0.5,0.86,no,"place, 4 to 20 mA"
-467,Contact drive,-,X0C,7.1,W Contact drive,core 2,0.34,3.6,24,0.5,0.86,no,"place, 4 to 20 mA"
-468,Contact drive,out,X1C,10,W Contact drive,core 3,0.34,3.6,24,0.02,0.03,no,"place, 4 to 20 mA"
-469,X1C,10,M1,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-470,Contact drive,place in,X1C,11,W Contact drive,core 4,0.34,3.6,24,0.02,0.03,no,"place, 4 to 20 mA"
-471,X1C,11,M2,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-472,Contact drive,signal zero,X1C,12,W Contact drive,core 5,0.34,3.6,24,0.02,0.03,no,"place, 4 to 20 mA"
-473,X1C,12,M2,AGND,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-474,XsensorsC,3.1,Hand drive,+,W Hand drive,core 1,0.34,3.7,24,0.5,0.88,no,"place, 4 to 20 mA"
-475,Hand drive,-,X0C,7.2,W Hand drive,core 2,0.34,3.7,24,0.5,0.88,no,"place, 4 to 20 mA"
-476,Hand drive,out,X1C,13,W Hand drive,core 3,0.34,3.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-477,X1C,13,M1,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-478,Hand drive,place in,X1C,14,W Hand drive,core 4,0.34,3.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-479,X1C,14,M2,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-480,Hand drive,signal zero,X1C,15,W Hand drive,core 5,0.34,3.7,24,0.02,0.04,no,"place, 4 to 20 mA"
-481,X1C,15,M2,AGND,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
-482,Laser source,power in,X1C,16,W laser signals,core 1,0.34,5.6,24,0.02,0.05,no,"power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
-483,X1C,16,M2,7,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
-484,Laser source,signal zero,X1C,17,W laser signals,core 2,0.34,5.6,24,0.02,0.05,no,"power, 0 to 10 V, never above 38 %"
-485,X1C,17,M2,AGND,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"power, 0 to 10 V, never above 38 %"
-486,Laser source,ready,X1C,18,W laser signals,core 3,0.34,5.6,24,0.02,0.05,no,ready
-487,X1C,18,M3,10,cabinet,blue,0.5,0.8,24,0.02,0.01,no,ready
-488,Laser source,fault,X1C,19,W laser signals,core 4,0.34,5.6,24,0.02,0.05,no,fault
-489,X1C,19,M3,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,fault
-490,Laser source,beam,X1C,20,W laser signals,core 5,0.34,5.6,24,0.02,0.05,no,beam asked
-491,X1C,20,M7,10,cabinet,blue,0.5,0.8,24,0.02,0.01,no,beam asked
-492,M9,A,Laser source,RS485 A,W laser bus,core 1,0.25,5.6,5,0.0,,no,state
-493,M9,B,Laser source,RS485 B,W laser bus,core 2,0.25,5.6,5,0.0,,no,state
-494,F2,4,Filter fan drive,+,W Filter fan drive,core 1,0.75,5.1,24,2.4,2.65,no,24 V of Filter fan drive
-495,Filter fan drive,-,X0,12.1,W Filter fan drive,core 2,0.75,5.1,24,2.4,2.65,no,"24 V of Filter fan drive, zero"
-496,Filter fan drive,U,Filter fan,U,WM Filter fan,core 1,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
-497,Filter fan drive,V,Filter fan,V,WM Filter fan,core 2,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
-498,Filter fan drive,W,Filter fan,W,WM Filter fan,core 3,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
-499,Filter fan drive,5 V,Filter fan,5 V,WE Filter fan,core 1,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
-500,Filter fan drive,0 V,Filter fan,0 V,WE Filter fan,core 2,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
-501,Filter fan drive,H1,Filter fan,H1,WE Filter fan,core 3,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
-502,Filter fan drive,H2,Filter fan,H2,WE Filter fan,core 4,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
-503,Filter fan drive,H3,Filter fan,H3,WE Filter fan,core 5,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
-504,M2,8,Filter fan drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
-505,Filter fan drive,PG,M3,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pulses, 1 for each turn"
-506,M7,11,Filter fan drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
-507,XvalvesC,2.1,Air dryer and valves cutting air,+,W Air dryer and valves cutting air,core 1,0.5,4.4,24,0.13,0.19,no,open
-508,Air dryer and valves cutting air,-,M7,12,W Air dryer and valves cutting air,core 2,0.5,4.4,24,0.13,0.19,no,open
-509,XvalvesC,2.2,Air dryer and valves powder air,+,W Air dryer and valves powder air,core 1,0.5,4.4,24,0.13,0.19,no,open
-510,Air dryer and valves powder air,-,M7,13,W Air dryer and valves powder air,core 2,0.5,4.4,24,0.13,0.19,no,open
-511,XvalvesC,3.1,Air dryer and valves glue air,+,W Air dryer and valves glue air,core 1,0.5,4.4,24,0.13,0.19,no,open
-512,Air dryer and valves glue air,-,M7,14,W Air dryer and valves glue air,core 2,0.5,4.4,24,0.13,0.19,no,open
-513,F1,4,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.1,24,0.55,0.61,no,24 V for outputs
-514,X0,12.2,X0C,8.1,W Xoutputs,core 2,0.75,5.1,24,0.55,0.61,no,zero for outputs
-515,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.6,24,0.2,0.3,no,"red, stopped by a fault"
-516,Stack light,red,M7,15,W Stack light,core 2,0.5,4.6,24,0.2,0.3,no,"red, stopped by a fault"
-517,Stack light,yellow,M7,16,W Stack light,core 3,0.5,4.6,24,0.2,0.3,no,"yellow, wants a person"
-518,Stack light,green,M10,9,W Stack light,core 4,0.5,4.6,24,0.2,0.3,no,"green, works"
-519,XsensorsC,3.2,K15,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-520,K15,14,M3,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-521,XsensorsC,4.1,K11,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-522,K11,14,K12,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-523,K12,14,M3,14,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-524,XsensorsC,4.2,Cabinet thermometer,+,W XsensorsC,core 1,0.34,5.1,24,0.02,0.05,no,C
-525,Cabinet thermometer,out,X1C,21,W Cabinet thermometer,core 1,0.34,5.1,24,0.02,0.05,no,C
-526,X1C,21,M1,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
-527,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,5.1,24,0.25,0.41,no,run
-528,Cabinet fan,-,M10,10,W Cabinet fan,core 1,0.5,5.1,24,0.25,0.41,no,run
-529,XsensorsC,5.1,Strip sensor,+,W Strip sensor,core 1,0.34,5.0,24,0.02,0.05,no,1 while there is strip under the sensor
-530,Strip sensor,-,X0C,8.2,W Strip sensor,core 2,0.34,5.0,24,0.02,0.05,no,1 while there is strip under the sensor
-531,Strip sensor,out,X1C,22,W Strip sensor,core 3,0.34,5.0,24,0.02,0.05,no,1 while there is strip under the sensor
-532,X1C,22,M3,15,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while there is strip under the sensor
-533,XsensorsC,5.2,Wire sensor,+,W Wire sensor,core 1,0.34,3.7,24,0.02,0.04,no,pulses while the wire runs over its pulley
-534,Wire sensor,-,X0C,9.1,W Wire sensor,core 2,0.34,3.7,24,0.02,0.04,no,pulses while the wire runs over its pulley
-535,Wire sensor,out,X1C,23,W Wire sensor,core 3,0.34,3.7,24,0.02,0.04,no,pulses while the wire runs over its pulley
-536,X1C,23,M3,16,cabinet,blue,0.5,0.8,24,0.02,0.01,no,pulses while the wire runs over its pulley
-537,XsensorsC,6.1,K13,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both laser contactors are closed
-538,K13,14,K14,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both laser contactors are closed
-539,K14,14,M7,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both laser contactors are closed
-540,Press thermostat,2,M7,2,W Press thermostat,core 1,0.34,4.6,24,0.02,0.04,no,1 while cooler than 250 C
-541,Oven thermostat,2,M7,3,W Oven thermostat,core 1,0.34,4.4,24,0.02,0.04,no,1 while cooler than 250 C
-542,XsensorsC,6.2,Air pressure,+,W Air pressure,core 1,0.34,4.4,24,0.02,0.04,no,"bar, 0 to 10"
-543,Air pressure,-,X0C,9.2,W Air pressure,core 2,0.34,4.4,24,0.02,0.04,no,"bar, 0 to 10"
-544,Air pressure,out,X1C,24,W Air pressure,core 3,0.34,4.4,24,0.02,0.04,no,"bar, 0 to 10"
-545,X1C,24,M1,7,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"bar, 0 to 10"
-546,XsensorsC,7.1,Suction switch,1,W Suction switch,core 1,0.34,4.7,24,0.02,0.04,no,1 while the filter fan draws air
-547,Suction switch,2,X1C,25,W Suction switch,core 2,0.34,4.7,24,0.02,0.04,no,1 while the filter fan draws air
-548,X1C,25,M7,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the filter fan draws air
-549,Spring contacts,stack,Leak test,stack,W Leak test,core 1,0.34,0.7,48,0.0,0.0,no,current from the winding to the stack
-550,Leak test,+ out,Spring contacts,winding,W Spring contacts,core 5,0.34,0.7,48,0.0,0.0,no,48 V over 100 kohm on the winding
-551,Leak test,current,X1C,26,W Leak test,core 2,0.34,3.6,24,0.02,0.03,no,"current to earth, mA"
-552,X1C,26,M1,8,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"current to earth, mA"
-553,F3,7,M3,2 COM,W F3,core 1,0.75,5.1,48,0.01,0.01,no,puts 48 V over 100 kohm on the winding
-554,M3,2 NO,Leak test,+,W Leak test,core 3,0.75,3.6,48,0.01,0.0,no,puts 48 V over 100 kohm on the winding
-555,XoutputsC,2.2,Press heater relay,+,W XoutputsC,core 2,0.5,5.1,24,0.02,0.03,no,"heat, on and off every two seconds"
-556,Press heater relay,-,M10,11,W Press heater relay,core 1,0.5,5.1,24,0.02,0.03,no,"heat, on and off every two seconds"
-557,XoutputsC,3.1,Oven heater relay,+,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"heat, on and off every two seconds"
-558,Oven heater relay,-,M10,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"heat, on and off every two seconds"
-559,XsensorsC,7.2,Heater contactor 1,21,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both heater contactors have dropped out
-560,Heater contactor 1,22,Heater contactor 2,21,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both heater contactors have dropped out
-561,Heater contactor 2,22,M7,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both heater contactors have dropped out
-562,G4,+V,Q1,1,W48 Press,core 1,4,5.1,48,8.4,0.87,no,Press heaters
-563,Q1,2,Press heater relay,1,cabinet,black,2.5,0.5,48,8.4,0.14,no,Press heaters
-564,Press heater relay,2,X48P,1.1,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
-565,X48P,1.2,Heater,1,W Heater,core 1,1.5,2.0,48,2.1,0.23,no,"Press heaters, silicone and glass, 250 C"
-566,Heater,2,X48Z,1.1,W Heater,core 2,1.5,2.0,48,2.1,0.23,no,"Press heaters, silicone and glass, 250 C"
-567,X48P,2.1,X48P,2.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
-568,X48P,3.1,Heater 2,1,W Heater 2,core 1,1.5,2.1,48,2.1,0.24,no,"Press heaters, silicone and glass, 250 C"
-569,Heater 2,2,X48Z,1.2,W Heater 2,core 2,1.5,2.1,48,2.1,0.24,no,"Press heaters, silicone and glass, 250 C"
-570,X48P,3.2,X48P,4.1,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
-571,X48P,4.2,Heater 3,1,W Heater 3,core 1,1.5,1.8,48,2.1,0.2,no,"Press heaters, silicone and glass, 250 C"
-572,Heater 3,2,X48Z,2.1,W Heater 3,core 2,1.5,1.8,48,2.1,0.2,no,"Press heaters, silicone and glass, 250 C"
-573,X48P,5.1,X48P,5.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
-574,X48P,6.1,Heater 4,1,W Heater 4,core 1,1.5,1.9,48,2.1,0.22,no,"Press heaters, silicone and glass, 250 C"
-575,Heater 4,2,X48Z,2.2,W Heater 4,core 2,1.5,1.9,48,2.1,0.22,no,"Press heaters, silicone and glass, 250 C"
-576,X48Z,3.1,G4,-V,W48 Press,core 2,4,5.1,48,8.4,0.87,no,"Press heaters, zero"
-577,G4,+V,Q2,1,cabinet,black,4,0.8,48,8.4,0.14,no,Oven heaters
-578,Q2,2,Oven heater relay,1,cabinet,black,2.5,0.8,48,8.4,0.22,no,Oven heaters
-579,Oven heater relay,2,X48O,1.1,W Oven heater relay,core 1,2.5,5.1,48,8.4,1.39,no,"Oven heaters, link"
-580,X48O,1.2,Heater 5,1,W Heater 5,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-581,Heater 5,2,X48Z,3.2,W Heater 5,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-582,X48O,2.1,X48O,2.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Oven heaters, link"
-583,X48O,3.1,Heater 6,1,W Heater 6,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-584,Heater 6,2,X48Z,4.1,W Heater 6,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-585,X48O,3.2,X48O,4.1,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Oven heaters, link"
-586,X48O,4.2,Heater 7,1,W Heater 7,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-587,Heater 7,2,X48Z,4.2,W Heater 7,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-588,X48O,5.1,X48O,5.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Oven heaters, link"
-589,X48O,6.1,Heater 8,1,W Heater 8,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-590,Heater 8,2,X48Z,5.1,W Heater 8,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
-591,X48Z,5.2,G4,-V,W48 Oven,core 1,4,5.1,48,8.4,0.87,no,"Oven heaters, zero"
-592,F2,5,Xheater limits,1.1,cabinet,blue,0.75,0.5,24,0.25,0.03,no,24 V for heater limits
-593,Xheater limits,1.2,M5,AL1,cabinet,blue,0.75,0.5,24,0.1,0.01,yes,limits of the temperature controllers
-594,M5,AL2,M6,AL1,cabinet,blue,0.75,0.5,24,0.1,0.01,yes,limits of the temperature controllers
-595,M6,AL2,Heater contactor 1,A1,W heat limit,core 1,0.75,5.1,24,0.1,0.11,yes,limits of the temperature controllers
-596,Xheater limits,2.1,Press thermostat,1,W Press thermostat,core 2,0.75,1.8,24,0.1,0.04,yes,thermostats that a person resets
-597,Press thermostat,2,Oven thermostat,1,W Oven thermostat,core 2,0.75,0.9,24,0.1,0.02,yes,thermostats that a person resets
-598,Oven thermostat,2,Heater contactor 2,A1,W heat limit 2,core 1,0.75,4.4,24,0.1,0.1,yes,thermostats that a person resets
-599,Heater contactor 1,A2,X0C,10.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,yes,coil
-600,Heater contactor 2,A2,X0C,10.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,yes,coil
-601,F2,2,Xvalves,1.1,cabinet,blue,0.75,0.5,24,1.29,0.14,no,24 V for valves
-602,Xvalves,1.2,12 V converter,in +,cabinet,blue,0.75,0.5,24,0.35,0.04,no,converter for 12 V
-603,12 V converter,in -,X0,13.1,cabinet,white-blue,0.75,0.5,24,0.35,0.04,no,converter for 12 V
-604,12 V converter,out +,Stacker lift,+,W Stacker lift,core 4,0.5,2.3,12,0.5,0.75,no,12 V of the small lift
-605,12 V converter,out -,Stacker lift,-,W Stacker lift,core 5,0.5,2.3,12,0.5,0.75,no,12 V of the small lift
-606,12 V converter,out +,Cutter drive,+,W Cutter drive,core 6,0.5,1.9,12,0.5,0.62,no,12 V of the small lift
-607,12 V converter,out -,Cutter drive,-,W Cutter drive,core 7,0.5,1.9,12,0.5,0.62,no,12 V of the small lift
-608,12 V converter,out +,Contact drive,+,W Contact drive,core 6,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
-609,12 V converter,out -,Contact drive,-,W Contact drive,core 7,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
-610,12 V converter,out +,Hand drive,+,W Hand drive,core 6,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
-611,12 V converter,out -,Hand drive,-,W Hand drive,core 7,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
-612,Laser limit resistor,1,Laser source,power in,plug,core 1,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
-613,Laser limit resistor,2,Laser source,signal zero,plug,core 2,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
-614,A10,13,XA,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
-615,XA,11,Door leaf switch,11,WB Door leaf switch,core 1,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 1"
-616,Door leaf switch,12,XA,12,WB Door leaf switch,core 2,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 1"
-617,XA,12,A10,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
-618,A10,14,XA,13,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
-619,XA,13,Door leaf switch,21,WB Door leaf switch,core 3,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 2"
-620,Door leaf switch,22,XA,14,WB Door leaf switch,core 4,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 2"
-621,XA,14,A10,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
-622,A10,15,XA,15,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
-623,XA,15,Laser cover switch,11,WB Laser cover switch,core 1,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 1"
-624,Laser cover switch,12,XA,16,WB Laser cover switch,core 2,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 1"
-625,XA,16,A10,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
-626,A10,16,XA,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
-627,XA,17,Laser cover switch,21,WB Laser cover switch,core 3,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 2"
-628,Laser cover switch,22,XA,18,WB Laser cover switch,core 4,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 2"
-629,XA,18,A10,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
-630,A10,5,K11,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K11
-631,K11,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K11
-632,A10,6,K12,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K12
-633,K12,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K12
-634,X24B,+,K11,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-635,K11,22,K12,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-636,K12,22,A10,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-637,A10,9,K13,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K13
-638,K13,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K13
-639,A10,10,K14,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K14
-640,K14,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K14
-641,X24B,+,K13,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both laser contactors open
-642,K13,22,K14,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both laser contactors open
-643,K14,22,A10,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both laser contactors open
-644,A10,12,K15,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-645,K15,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-646,X24B,+,XA,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-647,XA,19,Reset button,13,WR,core 1,0.5,4.6,24,0.12,0.19,yes,reset
-648,Reset button,14,XA,20,WR,core 2,0.5,4.6,24,0.12,0.19,yes,reset
-649,XA,20,A13,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-650,cell frame,M6,PE,7,WPE cell frame,green-yellow,6,2.1,0,0.0,,no,earth
-651,cell frame 2,M6,PE,8,WPE cell frame 2,green-yellow,6,2.6,0,0.0,,no,earth
-652,Air tank,lug,PE,9,WPE Air tank,green-yellow,6,2.0,0,0.0,,no,earth
-653,Roof,lug,PE,10,WPE Roof,green-yellow,6,2.4,0,0.0,,no,earth
-654,PE,main,PEC,main 1,WPE cell,green-yellow,10,5.1,0,0.0,,no,earth of the cell
-655,PC4,LAN2,U1,IN,WN U1,core 1,cable,5.1,5,0.0,,no,EtherCAT from drive to drive
-656,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-657,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-658,U3,OUT,U4,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-659,U4,OUT,U5,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-660,U5,OUT,U6,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-661,U6,OUT,U7,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+450,Wire brake,place in,X1C,4,W Wire brake,core 1,0.34,4.1,24,0.02,0.04,no,"pull, 0 to 20 mA"
+451,X1C,4,M2,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pull, 0 to 20 mA"
+452,Wire brake,signal zero,XAGNDC,2.1,W Wire brake,core 2,0.34,4.1,24,0.02,0.04,no,"pull, 0 to 20 mA"
+453,XsensorsC,2.1,Cutter drive,+,W Cutter drive,core 1,0.34,3.8,24,0.5,0.91,no,"place, 4 to 20 mA"
+454,Cutter drive,-,X0C,6.2,W Cutter drive,core 2,0.34,3.8,24,0.5,0.91,no,"place, 4 to 20 mA"
+455,Cutter drive,out,X1C,5,W Cutter drive,core 3,0.34,3.8,24,0.02,0.04,no,"place, 4 to 20 mA"
+456,X1C,5,M1,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+457,Cutter drive,place in,X1C,6,W Cutter drive,core 4,0.34,3.8,24,0.02,0.04,no,"place, 4 to 20 mA"
+458,X1C,6,M2,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+459,Cutter drive,signal zero,XAGNDC,2.2,W Cutter drive,core 5,0.34,3.8,24,0.02,0.04,no,"place, 4 to 20 mA"
+460,M8,1E+,Load cell,E+,W Load cell,core 1,0.25,3.6,5,0.02,0.22,no,g
+461,M8,1E-,Load cell,E-,W Load cell,core 2,0.25,3.6,5,0.02,0.22,no,g
+462,M8,1S+,Load cell,S+,W Load cell,core 3,0.25,3.6,5,0.02,0.22,no,g
+463,M8,1S-,Load cell,S-,W Load cell,core 4,0.25,3.6,5,0.02,0.22,no,g
+464,XsensorsC,2.2,Contact drive,+,W Contact drive,core 1,0.34,3.6,24,0.5,0.86,no,"place, 4 to 20 mA"
+465,Contact drive,-,X0C,7.1,W Contact drive,core 2,0.34,3.6,24,0.5,0.86,no,"place, 4 to 20 mA"
+466,Contact drive,out,X1C,7,W Contact drive,core 3,0.34,3.6,24,0.02,0.03,no,"place, 4 to 20 mA"
+467,X1C,7,M1,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+468,Contact drive,place in,X1C,8,W Contact drive,core 4,0.34,3.6,24,0.02,0.03,no,"place, 4 to 20 mA"
+469,X1C,8,M2,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+470,Contact drive,signal zero,XAGNDC,3.1,W Contact drive,core 5,0.34,3.6,24,0.02,0.03,no,"place, 4 to 20 mA"
+471,XsensorsC,3.1,Hand drive,+,W Hand drive,core 1,0.34,3.7,24,0.5,0.88,no,"place, 4 to 20 mA"
+472,Hand drive,-,X0C,7.2,W Hand drive,core 2,0.34,3.7,24,0.5,0.88,no,"place, 4 to 20 mA"
+473,Hand drive,out,X1C,9,W Hand drive,core 3,0.34,3.7,24,0.02,0.04,no,"place, 4 to 20 mA"
+474,X1C,9,M1,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+475,Hand drive,place in,X1C,10,W Hand drive,core 4,0.34,3.7,24,0.02,0.04,no,"place, 4 to 20 mA"
+476,X1C,10,M2,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"place, 4 to 20 mA"
+477,Hand drive,signal zero,XAGNDC,3.2,W Hand drive,core 5,0.34,3.7,24,0.02,0.04,no,"place, 4 to 20 mA"
+478,Laser source,power in,X1C,11,W laser signals,core 1,0.34,5.6,24,0.02,0.05,no,"power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
+479,X1C,11,M2,7,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
+480,Laser source,signal zero,XAGNDC,4.1,W laser signals,core 2,0.34,5.6,24,0.02,0.05,no,"power, 0 to 10 V, never above 38 %"
+481,Laser source,ready,X1C,12,W laser signals,core 3,0.34,5.6,24,0.02,0.05,no,ready
+482,X1C,12,M3,10,cabinet,blue,0.5,0.8,24,0.02,0.01,no,ready
+483,Laser source,fault,X1C,13,W laser signals,core 4,0.34,5.6,24,0.02,0.05,no,fault
+484,X1C,13,M3,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,fault
+485,Laser source,beam,X1C,14,W laser signals,core 5,0.34,5.6,24,0.02,0.05,no,beam asked
+486,X1C,14,M7,10,cabinet,blue,0.5,0.8,24,0.02,0.01,no,beam asked
+487,M9,1 A,Laser source,RS485 A,W laser bus,core 1,0.25,5.6,5,0.0,,no,state
+488,M9,1 B,Laser source,RS485 B,W laser bus,core 2,0.25,5.6,5,0.0,,no,state
+489,F2,4,Filter fan drive,+,W Filter fan drive,core 1,0.75,5.1,24,2.4,2.65,no,24 V of Filter fan drive
+490,Filter fan drive,-,X0,12.1,W Filter fan drive,core 2,0.75,5.1,24,2.4,2.65,no,"24 V of Filter fan drive, zero"
+491,Filter fan drive,U,Filter fan,U,WM Filter fan,core 1,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
+492,Filter fan drive,V,Filter fan,V,WM Filter fan,core 2,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
+493,Filter fan drive,W,Filter fan,W,WM Filter fan,core 3,0.75,4.4,24,2.4,2.29,no,motor cable of Filter fan
+494,Filter fan drive,5 V,Filter fan,5 V,WE Filter fan,core 1,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
+495,Filter fan drive,0 V,Filter fan,0 V,WE Filter fan,core 2,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
+496,Filter fan drive,H1,Filter fan,H1,WE Filter fan,core 3,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
+497,Filter fan drive,H2,Filter fan,H2,WE Filter fan,core 4,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
+498,Filter fan drive,H3,Filter fan,H3,WE Filter fan,core 5,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
+499,M2,8,Filter fan drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
+500,Filter fan drive,PG,M3,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pulses, 1 for each turn"
+501,M7,11,Filter fan drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
+502,XvalvesC,2.1,Air dryer and valves cutting air,+,W Air dryer and valves cutting air,core 1,0.5,4.4,24,0.13,0.19,no,open
+503,Air dryer and valves cutting air,-,M7,12,W Air dryer and valves cutting air,core 2,0.5,4.4,24,0.13,0.19,no,open
+504,XvalvesC,2.2,Air dryer and valves powder air,+,W Air dryer and valves powder air,core 1,0.5,4.4,24,0.13,0.19,no,open
+505,Air dryer and valves powder air,-,M7,13,W Air dryer and valves powder air,core 2,0.5,4.4,24,0.13,0.19,no,open
+506,XvalvesC,3.1,Air dryer and valves glue air,+,W Air dryer and valves glue air,core 1,0.5,4.4,24,0.13,0.19,no,open
+507,Air dryer and valves glue air,-,M7,14,W Air dryer and valves glue air,core 2,0.5,4.4,24,0.13,0.19,no,open
+508,F1,4,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.1,24,0.55,0.61,no,24 V for outputs
+509,X0,12.2,X0C,8.1,W Xoutputs,core 2,0.75,5.1,24,0.55,0.61,no,zero for outputs
+510,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.6,24,0.2,0.3,no,"red, stopped by a fault"
+511,Stack light,red,M7,15,W Stack light,core 2,0.5,4.6,24,0.2,0.3,no,"red, stopped by a fault"
+512,Stack light,yellow,M7,16,W Stack light,core 3,0.5,4.6,24,0.2,0.3,no,"yellow, wants a person"
+513,Stack light,green,M10,9,W Stack light,core 4,0.5,4.6,24,0.2,0.3,no,"green, works"
+514,XsensorsC,3.2,K15,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+515,K15,14,M3,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+516,XsensorsC,4.1,K11,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+517,K11,14,K12,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+518,K12,14,M3,14,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+519,XsensorsC,4.2,Cabinet thermometer,+,W XsensorsC,core 1,0.34,5.1,24,0.02,0.05,no,C
+520,Cabinet thermometer,out,X1C,15,W Cabinet thermometer,core 1,0.34,5.1,24,0.02,0.05,no,C
+521,X1C,15,M1,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
+522,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,5.1,24,0.25,0.41,no,run
+523,Cabinet fan,-,M10,10,W Cabinet fan,core 1,0.5,5.1,24,0.25,0.41,no,run
+524,XsensorsC,5.1,Strip sensor,+,W Strip sensor,core 1,0.34,5.0,24,0.02,0.05,no,1 while there is strip under the sensor
+525,Strip sensor,-,X0C,8.2,W Strip sensor,core 2,0.34,5.0,24,0.02,0.05,no,1 while there is strip under the sensor
+526,Strip sensor,out,X1C,16,W Strip sensor,core 3,0.34,5.0,24,0.02,0.05,no,1 while there is strip under the sensor
+527,X1C,16,M3,15,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while there is strip under the sensor
+528,XsensorsC,5.2,Wire sensor,+,W Wire sensor,core 1,0.34,3.7,24,0.02,0.04,no,pulses while the wire runs over its pulley
+529,Wire sensor,-,X0C,9.1,W Wire sensor,core 2,0.34,3.7,24,0.02,0.04,no,pulses while the wire runs over its pulley
+530,Wire sensor,out,X1C,17,W Wire sensor,core 3,0.34,3.7,24,0.02,0.04,no,pulses while the wire runs over its pulley
+531,X1C,17,M3,16,cabinet,blue,0.5,0.8,24,0.02,0.01,no,pulses while the wire runs over its pulley
+532,XsensorsC,6.1,K13,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both laser contactors are closed
+533,K13,14,K14,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both laser contactors are closed
+534,K14,14,M7,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both laser contactors are closed
+535,Press thermostat,2,M7,2,W Press thermostat,core 1,0.34,4.6,24,0.02,0.04,no,1 while cooler than 250 C
+536,Oven thermostat,2,M7,3,W Oven thermostat,core 1,0.34,4.4,24,0.02,0.04,no,1 while cooler than 250 C
+537,XsensorsC,6.2,Air pressure,+,W Air pressure,core 1,0.34,4.4,24,0.02,0.04,no,"bar, 0 to 10"
+538,Air pressure,-,X0C,9.2,W Air pressure,core 2,0.34,4.4,24,0.02,0.04,no,"bar, 0 to 10"
+539,Air pressure,out,X1C,18,W Air pressure,core 3,0.34,4.4,24,0.02,0.04,no,"bar, 0 to 10"
+540,X1C,18,M1,7,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"bar, 0 to 10"
+541,XsensorsC,7.1,Suction switch,1,W Suction switch,core 1,0.34,4.7,24,0.02,0.04,no,1 while the filter fan draws air
+542,Suction switch,2,X1C,19,W Suction switch,core 2,0.34,4.7,24,0.02,0.04,no,1 while the filter fan draws air
+543,X1C,19,M7,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the filter fan draws air
+544,Spring contacts,stack,Leak test,stack,W Leak test,core 1,0.34,0.7,48,0.0,0.0,no,current from the winding to the stack
+545,Leak test,+ out,Spring contacts,winding,W Spring contacts,core 5,0.34,0.7,48,0.0,0.0,no,48 V over 100 kohm on the winding
+546,Leak test,current,X1C,20,W Leak test,core 2,0.34,3.6,24,0.02,0.03,no,"current to earth, mA"
+547,X1C,20,M1,8,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"current to earth, mA"
+548,F3,7,M3,2 COM,W F3,core 1,0.75,5.1,48,0.01,0.01,no,puts 48 V over 100 kohm on the winding
+549,M3,2 NO,Leak test,+,W Leak test,core 3,0.75,3.6,48,0.01,0.0,no,puts 48 V over 100 kohm on the winding
+550,XoutputsC,2.2,Press heater relay,+,W XoutputsC,core 2,0.5,5.1,24,0.02,0.03,no,"heat, on and off every two seconds"
+551,Press heater relay,-,M10,11,W Press heater relay,core 1,0.5,5.1,24,0.02,0.03,no,"heat, on and off every two seconds"
+552,XoutputsC,3.1,Oven heater relay,+,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"heat, on and off every two seconds"
+553,Oven heater relay,-,M10,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"heat, on and off every two seconds"
+554,XsensorsC,7.2,Heater contactor 1,21,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both heater contactors have dropped out
+555,Heater contactor 1,22,Heater contactor 2,21,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both heater contactors have dropped out
+556,Heater contactor 2,22,M7,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both heater contactors have dropped out
+557,G4,+V,Q1,1,W48 Press,core 1,4,5.1,48,8.4,0.87,no,Press heaters
+558,Q1,2,Press heater relay,1,cabinet,black,2.5,0.5,48,8.4,0.14,no,Press heaters
+559,Press heater relay,2,X48P,1.1,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
+560,X48P,1.2,Heater,1,W Heater,core 1,1.5,2.0,48,2.1,0.23,no,"Press heaters, silicone and glass, 250 C"
+561,Heater,2,X48Z,1.1,W Heater,core 2,1.5,2.0,48,2.1,0.23,no,"Press heaters, silicone and glass, 250 C"
+562,X48P,2.1,X48P,2.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
+563,X48P,3.1,Heater 2,1,W Heater 2,core 1,1.5,2.1,48,2.1,0.24,no,"Press heaters, silicone and glass, 250 C"
+564,Heater 2,2,X48Z,1.2,W Heater 2,core 2,1.5,2.1,48,2.1,0.24,no,"Press heaters, silicone and glass, 250 C"
+565,X48P,3.2,X48P,4.1,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
+566,X48P,4.2,Heater 3,1,W Heater 3,core 1,1.5,1.8,48,2.1,0.2,no,"Press heaters, silicone and glass, 250 C"
+567,Heater 3,2,X48Z,2.1,W Heater 3,core 2,1.5,1.8,48,2.1,0.2,no,"Press heaters, silicone and glass, 250 C"
+568,X48P,5.1,X48P,5.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Press heaters, link"
+569,X48P,6.1,Heater 4,1,W Heater 4,core 1,1.5,1.9,48,2.1,0.22,no,"Press heaters, silicone and glass, 250 C"
+570,Heater 4,2,X48Z,2.2,W Heater 4,core 2,1.5,1.9,48,2.1,0.22,no,"Press heaters, silicone and glass, 250 C"
+571,X48Z,3.1,G4,-V,W48 Press,core 2,4,5.1,48,8.4,0.87,no,"Press heaters, zero"
+572,G4,+V,Q2,1,cabinet,black,4,0.8,48,8.4,0.14,no,Oven heaters
+573,Q2,2,Oven heater relay,1,cabinet,black,2.5,0.8,48,8.4,0.22,no,Oven heaters
+574,Oven heater relay,2,X48O,1.1,W Oven heater relay,core 1,2.5,5.1,48,8.4,1.39,no,"Oven heaters, link"
+575,X48O,1.2,Heater 5,1,W Heater 5,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+576,Heater 5,2,X48Z,3.2,W Heater 5,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+577,X48O,2.1,X48O,2.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Oven heaters, link"
+578,X48O,3.1,Heater 6,1,W Heater 6,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+579,Heater 6,2,X48Z,4.1,W Heater 6,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+580,X48O,3.2,X48O,4.1,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Oven heaters, link"
+581,X48O,4.2,Heater 7,1,W Heater 7,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+582,Heater 7,2,X48Z,4.2,W Heater 7,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+583,X48O,5.1,X48O,5.2,cabinet,black,2.5,0.5,48,8.4,0.14,no,"Oven heaters, link"
+584,X48O,6.1,Heater 8,1,W Heater 8,core 1,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+585,Heater 8,2,X48Z,5.1,W Heater 8,core 2,1.5,1.5,48,2.1,0.17,no,"Oven heaters, silicone and glass, 250 C"
+586,X48Z,5.2,G4,-V,W48 Oven,core 1,4,5.1,48,8.4,0.87,no,"Oven heaters, zero"
+587,F2,5,Xlimits,1.1,cabinet,blue,0.75,0.5,24,0.25,0.03,no,24 V for limits
+588,Xlimits,1.2,M5,AL1,cabinet,blue,0.75,0.5,24,0.1,0.01,yes,limits of the temperature controllers
+589,M5,AL2,M6,AL1,cabinet,blue,0.75,0.5,24,0.1,0.01,yes,limits of the temperature controllers
+590,M6,AL2,Heater contactor 1,A1,W heat limit,core 1,0.75,5.1,24,0.1,0.11,yes,limits of the temperature controllers
+591,Xlimits,2.1,Press thermostat,1,W Press thermostat,core 2,0.75,1.8,24,0.1,0.04,yes,thermostats that a person resets
+592,Press thermostat,2,Oven thermostat,1,W Oven thermostat,core 2,0.75,0.9,24,0.1,0.02,yes,thermostats that a person resets
+593,Oven thermostat,2,Heater contactor 2,A1,W heat limit 2,core 1,0.75,4.4,24,0.1,0.1,yes,thermostats that a person resets
+594,Heater contactor 1,A2,X0C,10.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,yes,coil
+595,Heater contactor 2,A2,X0C,10.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,yes,coil
+596,F2,2,Xvalves,1.1,cabinet,blue,0.75,0.5,24,1.29,0.14,no,24 V for valves
+597,Xvalves,1.2,12 V converter,in +,cabinet,blue,0.75,0.5,24,0.35,0.04,no,converter for 12 V
+598,12 V converter,in -,X0,13.1,cabinet,white-blue,0.75,0.5,24,0.35,0.04,no,converter for 12 V
+599,12 V converter,out +,X12,1.1,cabinet,black,0.75,0.5,12,0.5,0.11,no,12 V of the small lift
+600,X12,1.2,Stacker lift,+,W Stacker lift,core 4,0.5,2.3,12,0.5,0.75,no,12 V of the small lift
+601,12 V converter,out -,X12Z,1.1,cabinet,black,0.75,0.5,12,0.5,0.11,no,12 V of the small lift
+602,X12Z,1.2,Stacker lift,-,W Stacker lift,core 5,0.5,2.3,12,0.5,0.75,no,12 V of the small lift
+603,X12,2.1,Cutter drive,+,W Cutter drive,core 6,0.5,1.9,12,0.5,0.62,no,12 V of the small lift
+604,X12Z,2.1,Cutter drive,-,W Cutter drive,core 7,0.5,1.9,12,0.5,0.62,no,12 V of the small lift
+605,X12,2.2,Contact drive,+,W Contact drive,core 6,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
+606,X12Z,2.2,Contact drive,-,W Contact drive,core 7,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
+607,X12,3.1,Hand drive,+,W Hand drive,core 6,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
+608,X12Z,3.1,Hand drive,-,W Hand drive,core 7,0.5,2.1,12,0.5,0.68,no,12 V of the small lift
+609,Laser limit resistor,1,Laser source,power in,plug,core 1,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
+610,Laser limit resistor,2,Laser source,signal zero,plug,core 2,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
+611,A10,13,XA,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
+612,XA,11,Door leaf switch,11,WB Door leaf switch,core 1,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 1"
+613,Door leaf switch,12,XA,12,WB Door leaf switch,core 2,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 1"
+614,XA,12,A10,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
+615,A10,14,XA,13,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
+616,XA,13,Door leaf switch,21,WB Door leaf switch,core 3,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 2"
+617,Door leaf switch,22,XA,14,WB Door leaf switch,core 4,0.5,4.6,24,0.12,0.19,yes,"Door leaf switch, channel 2"
+618,XA,14,A10,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
+619,A10,15,XA,15,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
+620,XA,15,Laser cover switch,11,WB Laser cover switch,core 1,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 1"
+621,Laser cover switch,12,XA,16,WB Laser cover switch,core 2,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 1"
+622,XA,16,A10,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
+623,A10,16,XA,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
+624,XA,17,Laser cover switch,21,WB Laser cover switch,core 3,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 2"
+625,Laser cover switch,22,XA,18,WB Laser cover switch,core 4,0.5,4.7,24,0.12,0.19,yes,"Laser cover switch, channel 2"
+626,XA,18,A10,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
+627,A10,5,K11,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K11
+628,K11,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K11
+629,A10,6,K12,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K12
+630,K12,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K12
+631,X24B,+,K11,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+632,K11,22,K12,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+633,K12,22,A10,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+634,A10,9,K13,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K13
+635,K13,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K13
+636,A10,10,K14,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K14
+637,K14,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K14
+638,X24B,+,K13,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both laser contactors open
+639,K13,22,K14,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both laser contactors open
+640,K14,22,A10,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both laser contactors open
+641,A10,12,K15,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+642,K15,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+643,X24B,+,XA,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+644,XA,19,Reset button,13,WR,core 1,0.5,4.6,24,0.12,0.19,yes,reset
+645,Reset button,14,XA,20,WR,core 2,0.5,4.6,24,0.12,0.19,yes,reset
+646,XA,20,A13,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+647,cell frame,M6,PE,7,WPE cell frame,green-yellow,6,2.1,0,0.0,,no,earth
+648,cell frame 2,M6,PE,8,WPE cell frame 2,green-yellow,6,2.6,0,0.0,,no,earth
+649,Air tank,lug,PE,9,WPE Air tank,green-yellow,6,2.0,0,0.0,,no,earth
+650,Roof,lug,PE,10,WPE Roof,green-yellow,6,2.4,0,0.0,,no,earth
+651,PE,main,PEC,main 1,WPE cell,green-yellow,10,5.1,0,0.0,,no,earth of the cell
+652,PC4,LAN2,U1,IN,WN U1,core 1,cable,5.1,5,0.0,,no,EtherCAT from drive to drive
+653,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+654,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+655,U3,OUT,U4,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+656,U4,OUT,U5,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+657,U5,OUT,U6,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+658,U6,OUT,U7,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive

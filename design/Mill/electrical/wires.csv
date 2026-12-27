@@ -24,9 +24,9 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 23,PEC,G3,G3,PE,W G3,green-yellow,1.5,5.2,0,0.0,,no,mains of G3
 24,FB23,1,FB24,1,cabinet,black,2.5,0.8,230,12.02,0.07,no,comb bar
 25,FB23,N,FB24,N,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,comb bar
-26,FB24,2,G4,L,W G4,core 1,1.5,5.2,230,6.86,0.4,no,mains of G4
-27,FB24,N',G4,N,W G4,core 2,1.5,5.2,230,6.86,0.4,no,mains of G4
-28,PEC,G4,G4,PE,W G4,green-yellow,1.5,5.2,0,0.0,,no,mains of G4
+26,FB24,2,G4,L,W G4,core 1,2.5,5.2,230,6.86,0.24,no,mains of G4
+27,FB24,N',G4,N,W G4,core 2,2.5,5.2,230,6.86,0.24,no,mains of G4
+28,PEC,G4,G4,PE,W G4,green-yellow,2.5,5.2,0,0.0,,no,mains of G4
 29,FB24,1,FB25,1,cabinet,black,2.5,0.8,230,12.02,0.07,no,comb bar
 30,FB24,N,FB25,N,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,comb bar
 31,FB25,2,G5,L,W G5,core 1,1.5,5.2,230,2.29,0.13,no,mains of G5
@@ -323,52 +323,55 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 322,Chip hatch lock,bolt 2,XA,28,WB Chip hatch lock,core 4,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
 323,XA,28,A11,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
 324,X24B,+,XA,29,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-325,XA,29,Open button,11,WO,core 1,0.5,4.9,24,0.12,0.2,yes,open button not pressed
-326,Open button,12,XA,30,WO,core 2,0.5,4.9,24,0.12,0.2,yes,open button not pressed
-327,XA,30,A13,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-328,A11,5,K21,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K21
-329,K21,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K21
-330,A11,6,K22,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K22
-331,K22,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K22
-332,X24B,+,K21,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-333,K21,22,K22,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-334,K22,22,A11,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-335,A11,9,K23,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K23
-336,K23,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K23
-337,A11,10,K24,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K24
-338,K24,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K24
-339,X24B,+,K23,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-340,K23,12,K24,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-341,K24,12,A11,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-342,K22,22,XA,31,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-343,XA,31,Open button,13,WO,core 3,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-344,Open button,14,XA,32,WO,core 4,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-345,XA,32,K23,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-346,K23,24,K24,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-347,K24,24,XA,33,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-348,XA,33,Pallet hatch lock,E1,WY Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, alone in a cable with earthed screen"
-349,Pallet hatch lock,E2,XA,34,WB Pallet hatch lock,core 5,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, zero"
-350,XA,34,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Pallet hatch lock, zero"
-351,K24,24,XA,35,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-352,XA,35,Chip hatch lock,E1,WY Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, alone in a cable with earthed screen"
-353,Chip hatch lock,E2,XA,36,WB Chip hatch lock,core 5,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, zero"
-354,XA,36,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Chip hatch lock, zero"
-355,A11,8,K25,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-356,K25,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-357,K24,12,XA,37,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-358,XA,37,Reset button,13,WR,core 1,0.5,4.9,24,0.12,0.2,yes,reset
-359,Reset button,14,XA,38,WR,core 2,0.5,4.9,24,0.12,0.2,yes,reset
-360,XA,38,A13,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-361,cell frame,M6,PE,4,WPE cell frame,green-yellow,6,1.6,0,0.0,,no,earth
-362,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.8,0,0.0,,no,earth
-363,Cabinet door,lug,PE,6,WPE Cabinet door,green-yellow,6,1.1,0,0.0,,no,earth
-364,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.0,0,0.0,,no,earth
-365,Chip bin,lug,PE,8,WPE Chip bin,green-yellow,6,1.2,0,0.0,,no,earth
-366,Housing front,lug,PE,9,WPE Housing front,green-yellow,6,1.7,0,0.0,,no,earth
-367,Housing left,lug,PE,10,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
-368,Housing right,lug,PE,11,WPE Housing right,green-yellow,6,1.9,0,0.0,,no,earth
-369,Housing roof,lug,PE,12,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
-370,PE,main,PEC,main 2,WPE cell,green-yellow,10,5.2,0,0.0,,no,earth of the cell
-371,U7,OUT,U1,IN,WN U1,core 1,cable,5.2,5,0.0,,no,EtherCAT from drive to drive
-372,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
-373,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+325,XA,29,Open button,11,WO Open button,core 1,0.5,4.9,24,0.12,0.2,yes,open button not pressed
+326,Open button,12,XA,30,WO Open button,core 2,0.5,4.9,24,0.12,0.2,yes,open button not pressed
+327,XA,30,Open button 2,11,WO Open button 2,core 1,0.5,5.5,24,0.12,0.22,yes,open button not pressed
+328,Open button 2,12,XA,31,WO Open button 2,core 2,0.5,5.5,24,0.12,0.22,yes,open button not pressed
+329,XA,31,A13,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+330,A11,5,K21,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K21
+331,K21,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K21
+332,A11,6,K22,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K22
+333,K22,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K22
+334,X24B,+,K21,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+335,K21,22,K22,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+336,K22,22,A11,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+337,A11,9,K23,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K23
+338,K23,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K23
+339,A11,10,K24,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K24
+340,K24,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K24
+341,X24B,+,K23,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+342,K23,12,K24,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+343,K24,12,A11,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+344,K22,22,K23,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+345,K23,24,K24,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+346,K24,24,XA,32,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+347,XA,32,Open button,13,WY Open button,core 1,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+348,Open button,14,XA,33,WY Open button,core 2,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+349,XA,33,Pallet hatch lock,E1,WY Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, alone in a cable with earthed screen"
+350,Pallet hatch lock,E2,XA,34,WB Pallet hatch lock,core 5,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, zero"
+351,XA,34,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Pallet hatch lock, zero"
+352,XA,32,XA,35,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
+353,XA,35,Open button 2,13,WY Open button 2,core 1,0.5,5.5,24,0.12,0.22,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+354,Open button 2,14,XA,36,WY Open button 2,core 2,0.5,5.5,24,0.12,0.22,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+355,XA,36,Chip hatch lock,E1,WY Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, alone in a cable with earthed screen"
+356,Chip hatch lock,E2,XA,37,WB Chip hatch lock,core 5,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, zero"
+357,XA,37,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Chip hatch lock, zero"
+358,A11,8,K25,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+359,K25,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+360,K24,12,XA,38,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+361,XA,38,Reset button,13,WR,core 1,0.5,4.9,24,0.12,0.2,yes,reset
+362,Reset button,14,XA,39,WR,core 2,0.5,4.9,24,0.12,0.2,yes,reset
+363,XA,39,A13,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+364,cell frame,M6,PE,4,WPE cell frame,green-yellow,6,1.6,0,0.0,,no,earth
+365,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.8,0,0.0,,no,earth
+366,Cabinet door,lug,PE,6,WPE Cabinet door,green-yellow,6,1.1,0,0.0,,no,earth
+367,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.0,0,0.0,,no,earth
+368,Chip bin,lug,PE,8,WPE Chip bin,green-yellow,6,1.2,0,0.0,,no,earth
+369,Housing front,lug,PE,9,WPE Housing front,green-yellow,6,1.7,0,0.0,,no,earth
+370,Housing left,lug,PE,10,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
+371,Housing right,lug,PE,11,WPE Housing right,green-yellow,6,1.9,0,0.0,,no,earth
+372,Housing roof,lug,PE,12,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
+373,PE,main,PEC,main 2,WPE cell,green-yellow,10,5.2,0,0.0,,no,earth of the cell
+374,Motors U7,OUT,U1,IN,WN U1,core 1,cable,3.5,5,0.0,,no,EtherCAT from drive to drive
+375,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+376,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
