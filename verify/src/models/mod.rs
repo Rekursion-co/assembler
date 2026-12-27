@@ -32,6 +32,7 @@ pub mod motion;
 pub mod motorcell;
 pub mod motormaking;
 pub mod nest_bench;
+pub mod pallet;
 pub mod panel;
 pub mod panel_stand;
 pub mod process;

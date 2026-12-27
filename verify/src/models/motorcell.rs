@@ -376,7 +376,7 @@ fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
     list.iter().any(|(p, q)| (fits(a, p) && fits(b, q)) || (fits(b, p) && fits(a, q)))
 }
 
-fn standing(c: &Cell, d: &Design) -> Vec<String> {
+pub fn standing(c: &Cell, d: &Design) -> Vec<String> {
     let (at, list) = (c.home(), may(c, d));
     let poses = c.poses(&at);
     let mut bad = vec![];
@@ -394,7 +394,7 @@ fn standing(c: &Cell, d: &Design) -> Vec<String> {
 
 // --- screws and what holds the parts
 
-fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
+pub fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
     let by: HashMap<&str, &Part> = c.parts.iter().map(|p| (p.name.as_str(), p)).collect();
     let mut bad = vec![];
     let mut lines: Vec<(P3, P3, f64, String)> = vec![];
@@ -477,7 +477,7 @@ fn screws(c: &Cell, d: &Design) -> (Vec<String>, usize) {
 }
 
 /// Every part must hang on the shelf or the floor through screws, clamps and slides.
-fn loose(c: &Cell, d: &Design) -> Vec<String> {
+pub fn loose(c: &Cell, d: &Design) -> Vec<String> {
     let mut near: HashMap<String, Vec<String>> = HashMap::new();
     let mut tie = |a: &str, b: &str| {
         near.entry(a.into()).or_default().push(b.into());

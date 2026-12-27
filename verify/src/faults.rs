@@ -1241,6 +1241,49 @@ pub fn list() -> Vec<Fault> {
         "milling.programs",
     );
     plant("clamps on the pallets with half of the force", process, value("clamp_N", 0.5), "milling.hold");
+    // pallet, bars and clamps
+    let pallet = "Mill/inputs/pallet.csv";
+    let size = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    let clamps = "Mill/data/clamps.csv";
+    plant("a bar stands between two grooves", clamps, first(any, more("bar", 2.0)), "milling.clamp_places");
+    plant("a row has one clamp for all its blanks", clamps, first(any, set("clamps", "1:50")), "milling.clamp_places");
+    plant(
+        "the screws of a bar miss their threads",
+        clamps,
+        every(set("screws", "80 160 240 320 400")),
+        "milling.clamp_places",
+    );
+    plant(
+        "high blanks stand under another pallet",
+        "Mill/data/pallets.csv",
+        every(set("empty_above", "0")),
+        "milling.clamp_places",
+    );
+    plant("grooves half a millimetre wider", pallet, size("groove_wide", 1.24), "milling.clamp_strength");
+    plant("threads in the pallet only 3 mm long", pallet, size("thread_mm", 0.23), "milling.clamp_strength");
+    plant("a screw M5 of a bar turned with twice the force", pallet, size("bar_N", 2.0), "milling.clamp_strength");
+    plant("clamp screws of 8 mm", pallet, size("screw_long", 0.67), "milling.clamp_strength");
+    plant("a jaw with 1 mm of steel under its screw", pallet, size("dog_mm", 1.2), "milling.clamp_strength");
+    plant("a key of a softer steel", pallet, size("key_Nm", 0.8), "milling.clamp_strength");
+    plant("the screws of the bars at half of their force", pallet, size("bar_N", 0.5), "milling.bar_tips");
+    plant("a jaw that moves less than from groove to groove", pallet, size("stroke", 0.7), "milling.clamp_stroke");
+    plant("bars 1 mm higher", pallet, size("bar_high", 1.09), "milling.clamp_clear");
+    plant("blanks a fifth higher", "Mill/data/work.csv", every(times("z", 1.2)), "milling.pallet_kg");
+    let items = "Mill/inputs/more.csv";
+    plant(
+        "no lifting table at the hatch",
+        items,
+        keep(|r| &r["item"] != "lifting table at the hatch"),
+        "milling.lifting",
+    );
+    plant("bars that slide on the pallet", pallet, size("joint", 0.01), "milling.pallet_bends");
+    plant("too few bars", items, first(is("item", "bars with clamps"), times("pieces", 0.8)), "milling.clamp_stock");
+    plant(
+        "a screw of the front stop beside it",
+        "Mill/pallet/data/screws.csv",
+        first(any, more("y", -6.0)),
+        "milling.pallet_drawn",
+    );
     all.extend(lathe());
     all.extend(gauge());
     all.extend(lift());

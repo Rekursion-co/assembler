@@ -6,16 +6,17 @@ use std::f64::consts::PI;
 
 use super::chatter::{Cutter, RESERVE, feed, mills, press};
 use super::motorcell::{Cell, margins};
+use super::pallet::{loaded, size};
 use crate::judge::{Finding, Worst, least, most, none, round};
-use crate::table::{Design, Row, list, num, numbers, re};
+use crate::table::{Design, Row, list, num, re};
 
-fn process(d: &Design, name: &str) -> f64 {
+pub fn process(d: &Design, name: &str) -> f64 {
     let rows = d.rows("Mill/inputs/process.csv");
     rows.iter().find(|r| &r["name"] == name).unwrap_or_else(|| panic!("no value {name}")).f("value")
 }
 
 /// Largest force along and across the cut, N, of one tooth that takes layers as deep as the table allows.
-fn tooth_force(t: &Cutter, m: &Row, r: &Row, wide: f64, deep: f64) -> (f64, f64) {
+pub fn tooth_force(t: &Cutter, m: &Row, r: &Row, wide: f64, deep: f64) -> (f64, f64) {
     let rpm = r.f("rpm");
     let wide = wide.max(0.01);
     let lead = t.lead.to_radians().sin();
@@ -160,38 +161,28 @@ fn accuracy(d: &Design) -> Finding {
 fn pallets(d: &Design) -> Vec<Finding> {
     let p = |n: &str| process(d, n);
     let (rows, work) = (d.rows("Mill/data/pallets.csv"), d.rows("Mill/data/work.csv"));
-    let by: HashMap<&str, &Row> = work.iter().map(|r| (&r["program"], r)).collect();
     let mut bad = vec![];
     let (mut busy, mut people, mut hours, mut chips) = (0.0, 0.0, [0.0; 2], [0.0; 2]);
-    let mut made: BTreeMap<&str, usize> = BTreeMap::new();
-    for r in rows.iter() {
+    let mut made: BTreeMap<String, usize> = BTreeMap::new();
+    for (l, r) in loaded(d).iter().zip(rows.iter()) {
         let steel = &r["metal"] == "steel";
-        let mut boxes: Vec<[f64; 4]> = vec![];
-        for q in r["programs"].split('|') {
-            let (name, at) = q.split_once('@').unwrap();
-            let Some(w) = by.get(name) else {
-                bad.push(format!("pallet {}: {name} is not in work.csv", &r["pallet"]));
-                continue;
-            };
-            *made.entry(name).or_default() += 1;
+        for (i, q) in l.blanks.iter().enumerate() {
+            let (name, w) = (q.name.as_str(), &q.work);
+            *made.entry(name.to_string()).or_default() += 1;
             if w["metal"] != r["metal"] {
                 bad.push(format!("pallet {}: steel and aluminium together", &r["pallet"]));
             }
-            let at = numbers(at, &[',']);
-            let (a, b) = (w.f("x").max(w.f("y")), w.f("x").min(w.f("y")));
-            let room = if &w["kind"] == "outline" { (468.0, 236.0) } else { (500.0, 240.0) };
-            if at[0] + a > room.0 + 0.6 || at[1] + b > room.1 + 0.6 {
+            // a cutter of 10 mm must pass beside blanks that are milled all round
+            let side = if &w["kind"] == "outline" { 16.0 } else { 0.0 };
+            if q.u < side || q.u + q.a > size(d, "long") - side || q.v < 0.0 || q.v + q.b > size(d, "wide") {
                 bad.push(format!("pallet {}: {name} stands over the edge", &r["pallet"]));
             }
-            let mine = [at[0], at[1], at[0] + a, at[1] + b];
-            let gap = p("gap") - 1.1; // places are rounded
-            if boxes
-                .iter()
-                .any(|o| mine[0] < o[2] + gap && o[0] < mine[2] + gap && mine[1] < o[3] + gap && o[1] < mine[3] + gap)
-            {
+            let gap = p("gap") - 0.05;
+            if l.blanks[..i].iter().any(|o| {
+                q.u < o.u + o.a + gap && o.u < q.u + q.a + gap && q.v < o.v + o.b + gap && o.v < q.v + q.b + gap
+            }) {
                 bad.push(format!("pallet {}: {name} stands too close to another blank", &r["pallet"]));
             }
-            boxes.push(mine);
             hours[steel as usize] += w.f("seconds") / 3600.0;
             chips[steel as usize] += w.f("cut_mm3") / 1e6;
         }
@@ -199,8 +190,10 @@ fn pallets(d: &Design) -> Vec<Finding> {
         if tools.len() > 15 {
             bad.push(format!("pallet {}: {} cutters for 15 places", &r["pallet"], tools.len()));
         }
-        busy +=
-            r.f("cut_s") + p("swap_s") + (tools.len() as f64 + 1.0) * p("change_s") + boxes.len() as f64 * p("probe_s");
+        busy += r.f("cut_s")
+            + p("swap_s")
+            + (tools.len() as f64 + 1.0) * p("change_s")
+            + l.blanks.len() as f64 * p("probe_s");
         people += r.f("people_s") / 3600.0;
     }
     for r in d.rows("Mill/data/parts_in_reach.csv").iter() {
@@ -209,7 +202,7 @@ fn pallets(d: &Design) -> Vec<Finding> {
             .iter()
             .filter(|w| w["part"] == r["part"] && w["program"].starts_with(&r["source"]) && w.f("seconds") > 0.0);
         for w in sides {
-            let n = made.get(&w["program"]).copied().unwrap_or(0);
+            let n = made.get(&w["program"] as &str).copied().unwrap_or(0);
             if n != r.f("pieces") as usize {
                 bad.push(format!("{}: on {n} pallets, needed {}", &w["program"], &r["pieces"]));
             }
@@ -684,65 +677,6 @@ fn programs(d: &Design) -> Vec<Finding> {
     ]
 }
 
-/// Do the clamps hold every blank on its pallet, or does it tip or slide under the hardest cut?
-fn hold(d: &Design) -> Finding {
-    let p = |n: &str| process(d, n);
-    let (table, metals, cutters) = (d.rows("Mill/data/depths.csv"), d.rows("Mill/inputs/metals.csv"), mills(d));
-    let mut force: HashMap<(String, String), f64> = HashMap::new();
-    for t in &cutters {
-        for m in metals.iter() {
-            let Some(r) = table.iter().find(|r| r["cutter"] == *t.id && r["metal"] == m["metal"]) else { continue };
-            let side = (1.0 + (m.f("radial") * t.lead.to_radians().sin()).powi(2)).sqrt();
-            let mut most = 0.0f64;
-            for (w, name) in
-                [(1.0, "d100"), (0.8, "d80"), (0.6, "d60"), (0.35, "d35"), (0.2, "d20"), (0.1, "d10"), (0.03, "d3")]
-            {
-                let off = if t.feed || w > 0.1 { 3.0 * p("off_mm") } else { p("off_mm") };
-                let (f, _) = tooth_force(t, m, r, w, 1.0);
-                let deep = (RESERVE * r.f(name)).min(off * r.f("tip") * 1000.0 / (f * side)).min(10.0);
-                most = most.max(f * side * deep * if w > 0.5 { 2.0 } else { 1.0 });
-            }
-            force.insert((t.id.clone(), m["metal"].into()), most);
-        }
-    }
-    let work = d.rows("Mill/data/work.csv");
-    let by: HashMap<&str, &Row> = work.iter().map(|r| (&r["program"], r)).collect();
-    let mut low = Worst::least();
-    for r in d.rows("Mill/data/pallets.csv").iter() {
-        for q in r["programs"].split('|') {
-            let name = q.split('@').next().unwrap();
-            let Some(w) = by.get(name).filter(|w| &w["kind"] == "outline") else { continue };
-            let (a, b, z) = (w.f("x").max(w.f("y")), w.f("x").min(w.f("y")), w.f("z"));
-            let press = p("clamp_N") * ((a + p("gap")) / p("clamp_each")).floor().max(1.0);
-            for c in w["cutters"].split_whitespace().filter_map(|c| c.split(':').next()) {
-                let Some(t) = cutters.iter().find(|t| t.id == c) else { continue };
-                // the longer cutters begin where the next shorter one ends
-                let above = cutters
-                    .iter()
-                    .filter(|o| o.dia == t.dia && o.reach < t.reach - 1.0)
-                    .map(|o| o.reach)
-                    .fold(0.0, f64::max);
-                let f = force[&(t.id.clone(), w["metal"].to_string())];
-                let lever = (z - above).max(4.0);
-                // friction on both sides, and the height of the clamp, hold the blank down
-                let tip = press * (p("clamp_mu") * b + p("clamp_mm") / 2.0) / (f * lever);
-                let slide = press * 2.0 * p("clamp_mu") / f;
-                low.see(tip.min(slide), format!("{name} with {c}, {b:.0} mm wide and {z:.0} mm high, {f:.0} N"));
-            }
-        }
-    }
-    least(
-        "milling.hold",
-        "Hold of the clamps on a pallet over the hardest cut at the top of a blank",
-        low.value(),
-        "x",
-        1.99,
-    )
-    .worst(low.at)
-    .basis("wedge clamps of M4 at 4,000 N (makers name 6,600 N), one for each 40 mm of length, friction 0.2, 5 mm high")
-    .note("Calculated only. F04 says what happens if a blank comes loose. Trial P16 pulls on clamped blanks")
-}
-
 pub fn run(d: &Design) -> Vec<Finding> {
     let c = Cell::of(d, "Mill");
     let mut out = forces(d);
@@ -752,7 +686,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
     out.extend(pallets(d));
     out.push(supply(d));
     out.extend(programs(d));
-    out.push(hold(d));
+    out.extend(super::pallet::run(d));
     out.extend(price(d));
     out
 }
