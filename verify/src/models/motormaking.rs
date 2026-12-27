@@ -398,20 +398,21 @@ fn tools(d: &Design, cell: &Cell, all: &[Core]) -> Vec<Finding> {
 
 /// Lowest pressure over the atmosphere in bar. flow and mist in m³ of free air a second, gives in W at the pump.
 fn low_air(d: &Design, flow: f64, mist: f64, gives: f64) -> f64 {
-    let p = |n: &str| process(d, n);
-    let (step, tank) = (0.05, p("tank_l") * 1e-3);
-    let (mut bar, mut low, mut runs) = (p("pump_on_bar"), f64::INFINITY, true);
+    // read once: every look into a table with a planted fault builds it again
+    let [tank, on, full, seal, change, pause] =
+        ["tank_l", "pump_on_bar", "air_bar", "seal_l_min", "release_l", "release_s"].map(|n| process(d, n));
+    let (step, tank) = (0.05, tank * 1e-3);
+    let (mut bar, mut low, mut runs) = (on, f64::INFINITY, true);
     for i in 0..(4.0 * 3600.0 / step) as usize {
-        let t = i as f64 * step;
-        if bar < p("pump_on_bar") {
+        if bar < on {
             runs = true;
-        } else if bar > p("air_bar") {
+        } else if bar > full {
             runs = false;
         }
         let into = if runs { gives * 0.35 / (1e5 * (bar + 1.0).ln()) } else { 0.0 };
-        let mut out = flow * (bar + 1.0) / (p("air_bar") + 1.0) + mist + p("seal_l_min") / 60e3;
-        if t % p("release_s") < 0.5 {
-            out += p("release_l") * 1e-3 / 0.5;
+        let mut out = flow * (bar + 1.0) / (full + 1.0) + mist + seal / 60e3;
+        if (i as f64 * step) % pause < 0.5 {
+            out += change * 1e-3 / 0.5;
         }
         bar = (bar + (into - out) * step / tank).max(0.0);
         low = low.min(bar);

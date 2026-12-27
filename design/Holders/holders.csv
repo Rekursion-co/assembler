@@ -1,7 +1,7 @@
 no,machine,item,part_number,holder,result,size,wall,screws,fixing,load_N,material,quantity,volume_cm3,solid
 H001,A-Datum-press,Depth readhead,KA800MC,beside,block with arm,4x25x35,,0,bonded or clamped with its part,35.0,"nylon PA12, printed",1,3.32,clean
 H002,A-Datum-press,Latching magnet,1266215,in,pocket block,18x16x16,,2,bore 1 bond 1,35.0,"nylon PA12, printed",1,3.95,clean
-H003,A-Datum-press,Load cell,FX293X-040B-0010-L,in,pocket block,28x28x13,,0,bonded or clamped with its part,35.0,"aluminium 6082, milled",1,8.05,clean
+H003,A-Datum-press,Load cell,FX293X-100A-0200-L,in,unit of its own,28x28x13,,0,"unit A-Datum-press_cell_seat: housing, plunger and cover, Units/feeds.pdf",35.0,see the unit,1,,"no file, see fixing"
 H004,A-Datum-press,Seat switch,E2S-W15 1M,in,pocket block,12x24x26,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,6.84,clean
 H005,A-Lead-comb,Electric gripper L,EPG02,in,screwed angle,24x26x56,,2,"2 M4 x 12 into comb backplate web 0, 2 screws into the threads in the side of the gripper: take their places from the gripper",35.0,"aluminium 6082, milled",1,10.16,clean
 H006,A-Lead-comb,Electric gripper R,EPG02,in,screwed angle,24x26x56,,2,"2 M4 x 12 into comb backplate web 4, 2 screws into the threads in the side of the gripper: take their places from the gripper",35.0,"aluminium 6082, milled",1,11.98,clean

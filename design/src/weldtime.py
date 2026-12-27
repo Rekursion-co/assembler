@@ -63,6 +63,16 @@ def main():
         add(
             'GUARD', r['no'], f"{r['kind']} {r['side']}", (n * 2 - 4) * 2 * 0.05 + 4 * 0.1, n
         )  # tubes 25 x 25, all round at every joint
+    L = [r for r in rd('Frame/guard_extra.csv') if r['from'].startswith(('SHS', 'tube', 'sheet 1.5'))]
+    round_ = {'S': 0.16, 't': 0.1, 's': 0.2}  # m of seam at one end of a tube, or in all corners of a hood
+    n = sum(int(r['number']) for r in L)
+    add(
+        'GUARD',
+        'extra',
+        'steps, gate, cabinet stands, hoods',
+        sum(2 * int(r['number']) * round_[r['from'][0]] for r in L),
+        n,
+    )
     with open(H / 'data/weld_time.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, out[0], lineterminator='\n')
         w.writeheader()

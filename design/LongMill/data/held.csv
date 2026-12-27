@@ -205,10 +205,9 @@ Chip tray 2,Post,"slides on two angles, comes out below the doors"
 Chip tray 3,Post,"slides on two angles, comes out below the doors"
 Chip tray 4,Post,"slides on two angles, comes out below the doors"
 Supply tray,floor,on four rubber feet
-Air pump cradle,Supply tray,four M5 and rubber
-Air pump head,Air pump cradle,four M5
-Air pump motor,Air pump head,flange with four M4
-Air tank,Supply tray,two straps on two stands
+Air inlet foot,Supply tray,two M5 from below
+Air inlet,Air inlet foot,two M5
+Air hose,Air inlet,plugged in
 Water tank,Supply tray,four M4
 Radiator,Water tank,two brackets
 Radiator shroud,Radiator,four M4

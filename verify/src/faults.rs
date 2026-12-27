@@ -314,6 +314,36 @@ pub fn list() -> Vec<Fault> {
         "first_line.table",
     );
     plant(
+        "a load cell between two plates without a seat",
+        "Units/feeds.csv",
+        keep(|r| !r["name"].contains("cell_seat")),
+        "load_cells.path",
+    );
+    plant(
+        "a load cell of 44 N in a press of 350 N",
+        "Parts/choice.csv",
+        first(is("part_number", "FX293X-100A-0200-L"), set("part_number", "FX293X-040B-0010-L")),
+        "load_cells.range",
+    );
+    plant(
+        "a limit just above the signal of an empty nest",
+        "inputs/watches.csv",
+        first(is("limit", "1000 to 5000"), set("limit", "600 to 5000")),
+        "load_cells.signal",
+    );
+    plant(
+        "a load cell more that nobody reads",
+        "../planning/swaps.csv",
+        first(is("name", "DYHW-108-H3.5-20kg"), set("pieces", "1")),
+        "load_cells.unread",
+    );
+    plant(
+        "a sensor that nobody has decided to make or to buy",
+        "../planning/first_sensors.csv",
+        keep(|r| &r["place"] != "N02"),
+        "first_line.table",
+    );
+    plant(
         "a machine of the first product waits",
         first_line,
         first(is("place", "N16"), set("state", "waits")),

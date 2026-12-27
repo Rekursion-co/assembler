@@ -16,7 +16,7 @@ i, n = int(sys.argv[1]), int(sys.argv[2])
 S = json.loads((H / 'shapes.json').read_text())
 R = {
     r['no']: r
-    for r in csv.DictReader(open(H / ('holders.csv' if F == 'Holders' else 'adapters.csv'), encoding='utf-8'))
+    for r in csv.DictReader(open(H / ('adapters.csv' if F == 'Stages' else 'holders.csv'), encoding='utf-8'))
 }
 out = []
 

@@ -10,6 +10,7 @@ use crate::judge::{Finding, least, most, none};
 use crate::table::{Design, Edit, Row, found, num, numbers, re};
 
 const TABLE: &str = "../planning/first_line.csv";
+const SENSORS: &str = "../planning/first_sensors.csv"; // ours, bought or none, for each place of our own sensors in the first line
 const LINES: &str = "data/cost_lines.csv";
 /// Reserve of 20 % on everything. Freight and duty of 9 % (planning/freight.csv) and spares of 5 % on what comes ready-made.
 pub const RESERVE: f64 = 1.2;
@@ -41,8 +42,8 @@ const MODULES: [(&str, &str); 12] = [
 /// Cable that is bought over cable that is planned, and area that is anodised over the area of the list.
 const SPARE: f64 = 1.1;
 const ANODISE: f64 = 1.07;
-/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 40 m of hose at 17.27, of 1,618.
-const HOOD: f64 = (16.50 + 40.0 / 12.0 * 17.27) / 1618.0;
+/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 45 m of hose at 17.27, of 1,704.
+const HOOD: f64 = (16.50 + 45.0 / 12.0 * 17.27) / 1704.0;
 /// Own circuit boards of a single machine, design/Boards.
 const BOARDS: [(&str, &str); 2] =
     [("C-Forge-verification", "C-Forge-golden-bridge"), ("C-Offline-controls", "C-Offline-spring-connector")];
@@ -303,6 +304,15 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
     let lines = d.rows(LINES);
     let price = |n: &str| lines.iter().find(|l| &l["name"] == n).map_or(f64::NAN, |l| l.f("each_USD"));
     let docks = |m: &str, n: f64| if m == "N02" && wait.contains("N02-D") { n * GROUP / DOCKS } else { 0.0 };
+    let sensors = d.rows(SENSORS);
+    let buys = |kind: &str, r: &Row| {
+        (sensors.iter()).any(|s| {
+            s["kind"] == *kind
+                && s["place"] == r["machine"]
+                && s["item"] == r["item"]
+                && ["bought", "none"].contains(&&s["first_line"])
+        })
+    };
     match kind {
         "R1" => {
             let modules = ["26244", "25821", "26211", "Modbus RTU Relay (D)", "DDR-60G-12", "DDR-15G-5"];
@@ -325,8 +335,11 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
         "T1" | "G1" => {
             let (mut old, mut n) = (0.0, 0.0);
             for r in d.rows(&format!("../electronics/{kind}/use.csv")).iter().filter(|r| &r["use"] == "yes") {
-                let q =
-                    if wait.contains(&r["machine"]) { r.f("quantity") } else { docks(&r["machine"], r.f("quantity")) };
+                let q = if wait.contains(&r["machine"]) || buys(kind, r) {
+                    r.f("quantity")
+                } else {
+                    docks(&r["machine"], r.f("quantity"))
+                };
                 old += q * price(&r["old"]);
                 n += q * r["sensors"].split(' ').count() as f64;
             }
@@ -335,8 +348,11 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
         _ => {
             let (mut old, mut n) = (0.0, 0.0);
             for r in d.rows(&format!("../electronics/{kind}/fit.csv")).iter().filter(|r| &r["fits"] != "no") {
-                let q =
-                    if wait.contains(&r["machine"]) { r.f("quantity") } else { docks(&r["machine"], r.f("quantity")) };
+                let q = if wait.contains(&r["machine"]) || buys(kind, r) {
+                    r.f("quantity")
+                } else {
+                    docks(&r["machine"], r.f("quantity"))
+                };
                 old += q * price(&r["bought"]);
                 n += q;
             }
@@ -484,6 +500,30 @@ pub fn run(d: &Design) -> Vec<Finding> {
         }
     }
 
+    // each of our own sensors: made or bought in the first line, and nobody forgotten
+    let sensors = d.rows(SENSORS);
+    for (kind, file, column, no) in [
+        ("T1", "use", "use", "no"),
+        ("G1", "use", "use", "no"),
+        ("I1", "fit", "fits", "no"),
+        ("F1", "fit", "fits", "no"),
+    ] {
+        let places = d.rows(&format!("../electronics/{kind}/{file}.csv"));
+        let here = |r: &&Row| r[column] != *no && !wait.contains(&r["machine"]);
+        for r in places.iter().filter(here) {
+            let said = (sensors.iter())
+                .filter(|s| s["kind"] == *kind && s["place"] == r["machine"] && s["item"] == r["item"])
+                .filter(|s| ["ours", "bought", "none"].contains(&&s["first_line"]) && !s["why"].is_empty())
+                .count();
+            if said != 1 {
+                bad.push(format!("{kind} at {} {}: {said} words in first_sensors.csv", &r["machine"], &r["item"]));
+            }
+        }
+        if sensors.iter().filter(|s| s["kind"] == *kind).count() != places.iter().filter(here).count() {
+            bad.push(format!("first_sensors.csv has places of {kind} that nothing else knows"));
+        }
+    }
+
     // nobody who stays may need one that waits
     let mut need: Vec<String> = vec![];
     for r in d.rows("inputs/line.csv").iter() {
@@ -556,7 +596,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
 
     vec![
         none("first_line.table", "Faults in the table of machines that the first line has", "faults", &bad, 3)
-            .basis("planning/first_line.csv against planning/machines.csv"),
+            .basis("planning/first_line.csv against planning/machines.csv, first_sensors.csv against use.csv and fit.csv"),
         none("first_line.needed", "Places that wait although something needs them", "faults", &need, 3)
             .basis("inputs/line.csv, interlocks of Control/plant.json, needs in study/Continuity/graph.csv"),
         none("first_line.adds_up", "Lines of the price list of which the machines use more than there is", "lines", &over, 3)
