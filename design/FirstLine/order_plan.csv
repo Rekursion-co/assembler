@@ -40,11 +40,11 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-02-22,2027-03-08,,2027-03-11,14,Shops in the USA,USA,P12 P13 P14 P15,,9,939,7,10,"assumed, ask in the quote",laser signs and glasses; grinding wheels CBN; air pump head
 2027-02-22,2027-03-08,,2027-03-11,14,Shops in Europe,Europe,P12 P13 P14 P15,,5,199,7,10,"assumed, ask in the quote",wire brake; needle thrust ring AXK5070; isolator 2 pole 20 A lockable
 2027-02-22,2027-03-05,,2027-03-14,11,Boards from a board maker,China,P12 P13 P14 P15,,1,5,10,7,"assumed, ask in the quote",spring contacts
-2027-02-22,2027-03-17,,2027-03-02,23,Shops in Australia,Australia,P12 P13 P14 P15,,68,6106,5,3,"assumed, ask in the quote",fibre laser 800 W; LC1D09BD; cells cabinet
+2027-02-22,2027-03-17,,2027-03-02,23,Shops in Australia,Australia,P12 P13 P14 P15,,68,6256,5,3,"assumed, ask in the quote",fibre laser 800 W; LC1D09BD; cells cabinet
 2027-02-22,2027-02-22,,2027-03-10,0,Metal merchant,Australia,P12 P13 P14 P15,,10,807,14,2,"assumed, ask in the quote","EN AW-6082, stock; S275, stock; EN AW-5754, stock"
 2027-02-22,2027-03-11,,2027-03-12,17,Waveshare,China,P12 P13 P14 P15,,5,159,5,10,"assumed, ask in the quote",DIO8; RS485 port 8 lines; RL8
 2027-02-22,2027-03-05,,2027-03-18,11,Shops in China,China,P12 P13 P14 P15,,4,362,5,16,"assumed, ask in the quote",small computer; LC3; small drive for a motor without brushes
-2027-02-22,2027-02-26,,2027-03-25,4,Makers in Europe,Europe,P12 P13 P14 P15,,12,3018,21,10,"assumed, ask in the quote",MI8O2; MV0; MOSAIC M1S
+2027-02-22,2027-02-26,,2027-03-25,4,Makers in Europe,Europe,P12 P13 P14 P15,,13,3464,21,10,"assumed, ask in the quote",MI8O2; MV0; MOSAIC M1S
 2027-02-22,2027-03-12,,2027-03-11,18,Dealers in the USA and Canada,USA,P12 P13 P14 P15,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
 2027-02-23,2027-03-01,2027-01-05,2027-04-01,6,"miniballscrew or KGG, screws to drawing",China,T10,2027-01-04,1,150,25,10,10 to 18 working days on the page of the maker,10 x 10 ball screw to drawing
 2027-02-23,2027-03-05,,2027-03-26,10,Makers in Europe,Europe,T18,2027-01-04,1,0,21,10,"assumed, ask in the quote",Door switches with guard lock: guard loc

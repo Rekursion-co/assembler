@@ -24,7 +24,7 @@ Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3
 
 ## Safety controller
 
-The controller of the line has 0 free inputs and 0 free outputs. The four cells need 31 inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: MOSAIC M1S, MI8O2, MI8O2, MI8O2, MV0, US$2,006. Four expansion modules MI8O2 and an MV0 on the controller of the line would cost US$1,983 and would open its checked program again.
+The controller of the line has 0 free inputs and 0 free outputs. The four cells need 33 inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: MOSAIC M1S, MI8O2, MI8O2, MI8O2, MV0, MI8, US$2,338. Four expansion modules MI8O2, an MI8 and an MV0 on the controller of the line would cost US$2,315 and would open its checked program again.
 
 - The line tells it over two contacts that it may run: pole 4 of `K5` (terminals 41 and 44, free until now) and terminal 14 of `K2`. If the two disagree for longer than 8 s, the cells stop until the supply is switched off and on. These wires and the breaker of the feed are the only change in the power cabinet.
 - A stop button of a cell stops the four cells and not the line. Its plate has to say so. A stop button of the line stops everything.
@@ -49,7 +49,7 @@ Which number belongs to which side is a proposal, in the order front, back, left
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| cells cabinet | 410 | 2 | 38.7 | 45 |
+| cells cabinet | 413 | 2 | 38.8 | 45 |
 | Motors: Cell cabinet | 69 | 1 | 33.2 | 45 |
 | Mill: Cabinet | 235 | 1 | 40.3 | 45 |
 | Lathe: Cabinet | 126 | 1 | 35.9 | 45 |
@@ -61,11 +61,11 @@ The cells cabinet has 2 fans of 55 m³/h.
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 2,936 | 1,528 | 1,408 |
+| Motors | 3,197 | 1,528 | 1,669 |
 | Mill | 2,143 | 1,554 | 589 |
 | Lathe | 2,042 | 1,438 | 604 |
 | Gauge | 1,483 | 593 | 889 |
-| all four | 4,660 | 0 | 4,660 |
-| **sum** | **13,264** | 5,114 | **8,150** |
+| all four | 4,995 | 0 | 4,995 |
+| **sum** | **13,861** | 5,114 | **8,747** |
 
-[buying.csv](buying.csv) has every line. 17 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.
+[buying.csv](buying.csv) has every line. 18 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

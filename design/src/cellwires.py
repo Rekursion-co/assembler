@@ -63,7 +63,7 @@ def shared_devices(R, cells, prices):
     add('cells cabinet', 'cells cabinet', 'steel cabinet 1200 x 800 x 300 mm with mounting plate')
     add('power FC', 'breaker C32 3P+N', 'in the power cabinet, between the filter and its contactors: feed of the cells cabinet', 230)  # fmt: skip
     for m, k in cellsafe.MODULES:
-        add(m, k, 'safety controller of the four cells' if k == 'MOSAIC M1S' else 'speed of the grinding wheel' if k == 'MV0' else '8 inputs, 2 double outputs', watts=3, amps=0.13, safety='yes')  # fmt: skip
+        add(m, k, 'safety controller of the four cells' if k == 'MOSAIC M1S' else 'speed of the grinding wheel' if k == 'MV0' else '8 inputs' if k == 'MI8' else '8 inputs, 2 double outputs', watts=3, amps=0.13, safety='yes')  # fmt: skip
     for n, c in enumerate(cells, 1):
         o = R['out'][c]
         for k in o['power']:
@@ -313,6 +313,10 @@ def files(B=None):
         out[e + 'fuses.csv'] = text(p.fuses)
         out[e + 'wires.csv'] = text(p.numbered)
         out[e + 'cables.csv'] = text(cables(p.numbered))
+        if p.ducts:
+            p.gland, p.spare = p.ducts.through(cables(p.numbered), lambda d: p.point(p.place(d)), B['setting'](c, 'gland_hose_mm'))  # fmt: skip
+            out[e + 'gland.csv'] = text(p.gland)
+            B['misfits'] += [f'{c}: no hole in the cable gland for {r["cable"]}, {r["outside_mm"]} mm' for r in p.gland if r['hole_mm'] == 'none']  # fmt: skip
         out[e + 'terminals.csv'] = text(terminals(p, p.numbered))
         out[e + 'contacts.csv'] = text(contacts(c), head_k)
         out[e + 'logic.csv'] = text(logic(c), head_l)

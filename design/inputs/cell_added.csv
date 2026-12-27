@@ -10,6 +10,7 @@ Motors,Strip sensor,limit,,Feed roll,inductive sensor PR08-2DP,24,0.3,0.013,"di:
 Motors,Wire sensor,limit,,Wire guide,inductive sensor PR08-2DP,24,0.3,0.013,"di:pulses while the wire runs over its pulley",,no,a broken wire would spoil a stator without anybody seeing it
 Motors,Door leaf switch,lock,,Door leaf,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,the laser box is open to the line when the leaf is up
 Motors,Laser cover switch,lock,,Roof,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,"the roof of the box comes off for cleaning. IEC 60825-1 asks for a safety interlock at such a cover"
+Motors,Scrap drawer switch,lock,,Drawer floor,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,"the scrap drawer comes out through the front wall and leaves an open hole into the laser box. The switch stands behind the drawer on the deck, its magnet on the back of the drawer: in front there is no room for it between the feed walls"
 Motors,Laser isolator,button,,Laser source,isolator 2 pole 20 A lockable,230,0,0,none,off and locked,yes,keeps the laser off until the laser safety officer has signed. Takes a padlock
 Motors,Laser lamp,lamp,,Roof,lamp yellow 230 V,230,2,0.01,mains,lit while the laser has mains,no,"hangs on the same two wires as the laser source, so it cannot lie"
 Motors,Laser has mains,other,,control,,24,0,0.01,"di:1 while both laser contactors are closed","0: no beam is asked",no,auxiliary contacts of both laser contactors

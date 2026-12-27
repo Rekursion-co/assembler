@@ -10,10 +10,12 @@ SIGN = 'Everything here is calculated and drawn, nothing is built. It does not r
 OPEN = {  # what a person still has to do, by cell
     'Motors': (
         'The laser source: its maker has not confirmed the stop input (F109) and does not publish the plug. Ask for the pins, for the time until it is ready after its mains come back, for how long light can still come out after the mains are cut, and whether the source stands about 750 cuts of its mains for one line.',
-        'A laser safety officer has to measure the light outside the closed box at 1080 nm at full power, at the slit of the leaf, at the holes for hoses and fibre and at the roof, and the time from the opening of a switch until the light is gone. Until then the isolator of the laser stays locked.',
+        'A laser safety officer has to measure the light outside the closed box at 1080 nm at full power, at the slit of the strip, at leaf, scrap drawer and roof, at the cable gland and where fibre and smoke go out, and the time from the opening of a switch until the light is gone. Until then the isolator of the laser stays locked.',
         'The grinding wheel of this cell has no lock of its own. Measure its run-down without a drive: it has to stand before the doors of the line open.',
         'Heater cartridges for 48 V are not on the shelf anywhere, see [the motor cell](../README.md).',
-        'The air tank stays under pressure in a stop, because it feeds two cells. It needs a safety valve and a valve that empties it by hand. No table of the cell has them.',
+        'The air tank stays under pressure in a stop, because it feeds two cells. Empty it at its drain before any work on the air.',
+        'The switch of the scrap drawer has no screws in the drawings yet. Its place: on the deck behind the drawer, x 4382 to 4418, y 68 to 81, z 929 to 955, the magnet on the back of the drawer, 6 mm in front of it. The maker allows 8 mm for a sure contact, but the drawer is steel behind the magnet: try it. The front of the drawer sits on two screws that the switch does not see: they need a head for a special tool.',
+        'The black hose of 8 mm for the cutting air, and the cables of camera and switches: take the outside of the bought ones before the cable gland is printed.',
     ),
     'Mill': (
         'Measure the run-down of the spindle from 24,000 rpm without its drive. The hatches stay locked for twice the calculated time.',
@@ -44,7 +46,10 @@ def earth(p):
             a, b = (w['from_device'], w['from_terminal']), (w['to_device'], w['to_terminal'])
             if a[0].startswith('PE'):
                 a, b = b, a
-            rows.append(dict(part=a[0], at=a[1], bar=b[0], screw=b[1], mm2=w['mm2'], length_m=w['length_m'], wire=w['wire'], how='ring lug M6 and toothed washer, paint taken off' if a[1] in ('lug', 'M6', 'bolt') else 'terminal of the device'))  # fmt: skip
+            how = 'ring lug M6 and toothed washer, paint taken off' if a[1] in ('lug', 'M6', 'bolt') else 'terminal of the device'  # fmt: skip
+            if a[1] == 'spring':
+                how = 'bronze spring on a feed wall that presses on the bare edge of the drawer front. The wire ends at the spring, so the drawer comes out without a wire'
+            rows.append(dict(part=a[0], at=a[1], bar=b[0], screw=b[1], mm2=w['mm2'], length_m=w['length_m'], wire=w['wire'], how=how))  # fmt: skip
     rows += [
         dict(part=n, at='housing', bar='PE', screw='door strap', mm2=6, length_m=0.3, wire='', how='flat strap from the door to the plate')  # fmt: skip
         for n in ('door of the cabinet', 'mounting plate of the cabinet')
@@ -171,15 +176,19 @@ def cell(B, p, n):
         T += [f'These found no room there and stand in the cells cabinet: {", ".join(away)}.', '']
     T += ['## Safety circuit', '']
     pw = f'`{o["power"][0]}` and `{o["power"][1]}`'
-    why = ['stop button', 'the line (its doors, stop buttons, smoke)', 'a hatch' if o['locks'] else 'the cover of the laser box'] + ['a wheel that turns too fast'] * (c == 'Lathe')  # fmt: skip
+    why = ['stop button', 'the line (its doors, stop buttons, smoke)', 'a hatch' if o['locks'] else 'the cover or the scrap drawer of the laser box'] + ['a wheel that turns too fast'] * (c == 'Lathe')  # fmt: skip
     T += [f'- What stops the cell: {", ".join(why)}. The program stops the axes at once. {s("coast_s"):g} s later {pw} cut motors, brakes, valves{" and heaters" if c == "Motors" else ""}.']  # fmt: skip
     if o['locks']:
         T += [f'- Open: press the open button beside the hatch. The cell stops. {s("wait_s"):g} s after the contactors have dropped the lock can get current: press the button again, hold it and {"push the bar back" if c == "Gauge" else "pull"}. Then the hatch has to be opened and shut once, or the blue button does nothing.']  # fmt: skip
-    T += ['- Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.']  # fmt: skip
+    T += [f'- Start: only with the blue button, after {"the hatch is" if o["locks"] else "cover and drawer are"} shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.']  # fmt: skip
     if o['beam']:
-        T += [f'- Laser: `{o["beam"][0]}` and `{o["beam"][1]}` in series cut the 230 V of the source as soon as the leaf or the cover opens, without a delay. The leaf lets the laser start again by itself, because no person fits behind it. The cover needs the blue button. The yellow lamp hangs on the same two wires. The enable input of the source is used by the program only and is never trusted.']  # fmt: skip
+        T += [f'- Laser: `{o["beam"][0]}` and `{o["beam"][1]}` in series cut the 230 V of the source as soon as leaf, cover or scrap drawer opens, without a delay. The leaf lets the laser start again by itself, because no person fits behind it. Cover and drawer need the blue button. The yellow lamp hangs on the same two wires. The enable input of the source is used by the program only and is never trusted.']  # fmt: skip
+        T += ['- Cover and scrap drawer stop the whole cell, heaters too. So empty the drawer between two jobs, and press the blue button when it is in again.']  # fmt: skip
+        T += ['- Leaf, cover and drawer have two inputs each. In one row with the cover, a contact that hangs there would be forgotten as soon as somebody opens the drawer (ISO/TR 24119). `python evals/cellsafety.py` plays that.']  # fmt: skip
         T += ['- The housing is meant to make the source a class 1 product after IEC 60825-1. Whether it does is for the laser safety officer to say.']  # fmt: skip
         T += ['- Heaters: the limit of the temperature controllers opens one contactor, two thermostats with a reset by hand open the other.']  # fmt: skip
+    if p.ducts:
+        T += gland(p)
     if c == 'Lathe':
         T += [f'- Wheel: limit {s("large_rpm_max"):g} 1/min, and {s("small_rpm_max"):g} 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.']  # fmt: skip
     if c == 'Gauge':
@@ -205,7 +214,7 @@ def cell(B, p, n):
     if c == 'Gauge':
         tests += ['Hold the board of each hatch in front of the springs of the next one: the cell must not start. Lay foil over all six springs: it must not start either.']  # fmt: skip
     if o['beam']:
-        tests += ['Laser contactors with a lamp in place of the source: leaf up, cover off, stop button. Only then connect the source, and only with the laser safety officer.', 'Press heaters: hold each thermostat in hot air and see the second contactor drop.']  # fmt: skip
+        tests += ['Laser contactors with a lamp in place of the source: leaf up, cover off, drawer out, stop button. Pull one wire of each switch: the lamp stays off until it is back. Only then connect the source, and only with the laser safety officer.', 'Press heaters: hold each thermostat in hot air and see the second contactor drop.']  # fmt: skip
     if c == 'Lathe':
         tests += ['Take one wheel sensor off while the wheel turns slowly: the cell stops.']
     tests += [
@@ -215,6 +224,19 @@ def cell(B, p, n):
     T += ['', '## Still open', ''] + ['- ' + x for x in OPEN[c]]
     T += ['- Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.', '']  # fmt: skip
     return '\n'.join(T)
+
+
+def gland(p):
+    return [
+        '',
+        '### Cables into the laser box',
+        '',
+        'All other cables come up in the nearest riser behind the shelf and run along the back channel. Into the box they go through the cable gland: **one cable in each hole**, black foam rubber round it, or light gets out beside it. The thin ones in the first half have to go through before their plugs are on.',  # fmt: skip
+        '',
+        *table([(r['z'], r['hole_mm'], r['half'], r['cable'], r['outside_mm'], r['what']) for r in p.gland], ('z of the hole, mm', 'hole, mm', 'where', 'cable', 'outside, mm', 'what')),  # fmt: skip
+        '',
+        f'{p.spare or "No"} hole is free. The outsides are calculated from cores and cross-sections. [gland.csv](gland.csv) is the same table.',
+    ]
 
 
 def gauge():
@@ -256,11 +278,11 @@ def settings(B):
         '',
         '**Not loaded, not tested, not released.**',
         '',
-        f'- Units: {", ".join(f"{m} {k}" for m, k in cellsafe.MODULES)}. The three MI8O2 have the node numbers 0, 1 and 2.',
-        '- E-STOP and E-GATE: two closed contacts, simultaneity 500 ms, no manual reset in the block, no test at start-up. Test outputs: first pair of a module 13 and 14, second pair 15 and 16, and so on.',
+        f'- Units: {", ".join(f"{m} {k}" for m, k in cellsafe.MODULES)}. The three MI8O2 have the node numbers 0, 1 and 2, the MI8 is node 0 of its own kind.',
+        '- E-STOP and E-GATE: two closed contacts, simultaneity 500 ms, no manual reset in the block, no test at start-up. Test outputs: first pair of a module 13 and 14, second pair 15 and 16, and so on. On the MI8 they are 9 to 12.',
         '- OSSD DOUBLE: reset automatic, external K time monitoring on. Terminals 7 and 11 are their feedback.',
         '- Terminals 8 and 12 are status outputs. They are not safe and only tell the program that a cell may run.',
-        f'- Free: {R["free"]["inputs"]} input, {R["free"]["output_pairs"]} double outputs, {R["free"]["status"]} status outputs.',
+        f'- Free: {R["free"]["inputs"]} inputs, {R["free"]["pairs"]} pairs among them, {R["free"]["output_pairs"]} double outputs, {R["free"]["status"]} status outputs.',
         '',
     ]
     for c, rows in R['logic'].items():
@@ -291,7 +313,7 @@ def shared(B):
         gone[r['cell']] += r['usd']
     rows = [(c['cell'] if c['circuit'] != 'FB50' else 'laser', c['phase']) for c in B['circuits']]
     laser = next(c for c in B['circuits'] if c['circuit'] == 'FB50')
-    own, four = sum(usd(k) for _, k in cellsafe.MODULES), 4 * usd('MI8O2') + usd('MV0')
+    own, four = sum(usd(k) for _, k in cellsafe.MODULES), 4 * usd('MI8O2') + usd('MI8') + usd('MV0')
     T = ['# Cells cabinet', '', f'> {SIGN}', '']
     T += [
         'A fourth steel cabinet, 1200 x 800 x 300 mm like the other three. It feeds the motor, mill, lathe and gauge cell, holds their contactors and their safety controller, and whatever found no room in the small cabinets of the cells.',
@@ -318,7 +340,7 @@ def shared(B):
         '## Safety controller',
         '',
         f'The controller of the line has 0 free inputs and 0 free outputs. The four cells need {R["free"]["inputs_used"]} inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: {", ".join(k for _, k in cellsafe.MODULES)}, US${own:,.0f}. '
-        f'Four expansion modules MI8O2 and an MV0 on the controller of the line would cost US${four:,.0f} and would open its checked program again.',
+        f'Four expansion modules MI8O2, an MI8 and an MV0 on the controller of the line would cost US${four:,.0f} and would open its checked program again.',
         '',
         '- The line tells it over two contacts that it may run: pole 4 of `K5` (terminals 41 and 44, free until now) and terminal 14 of `K2`. If the two disagree for longer than 8 s, the cells stop until the supply is switched off and on. These wires and the breaker of the feed are the only change in the power cabinet.',
         '- A stop button of a cell stops the four cells and not the line. Its plate has to say so. A stop button of the line stops everything.',

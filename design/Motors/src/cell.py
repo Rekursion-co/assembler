@@ -708,9 +708,12 @@ def traps(c, d, east, front):
     for r, z in zip(ring, (1277, 1323)):
         for y in (78, 122):
             c.screw('M3', 16, (4651.5, y, z), (-1, 0, 0), [r, east], sink=3)
-    bores = [
-        rod('x', 145, 1066 + 16 * i, r, 4639, 4652) for i, r in enumerate((3.5, 3.5, 3.5, 3.5, 3.5, 4.5, 4.5, 4.5, 4.5))
-    ]
+    # one hole for each cable, or light gets through beside it. Which one goes where: electrical/gland.csv
+    bores, z = [], 1062.0
+    for wide in (8.2, 7, 7, 7, 7, 6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 5.4):
+        bores.append(rod('x', 145, round(z + 4.3 + wide / 2, 1), wide / 2, 4639, 4652))
+        z += 4.3 + wide
+    bores += [rod('x', 134, 1082 + 24 * i, 2.5, 4639, 4652) for i in range(5)]  # thin cables without a plug
     for y0, y1 in ((122, 145), (145, 168)):
         g = c.add(
             'Cable gland',
@@ -718,8 +721,8 @@ def traps(c, d, east, front):
             box(4639.5, 4651.5, y0, y1, 1052, 1208),
             'print',
             'POM-C',
-            cut=bores,
-            note='black, two halves with 9 holes for two cables each, foam rubber between them',
+            cut=[b for b in bores if y0 <= b[2] + b[7] and b[2] - b[7] <= y1],
+            note='black, two halves with 12 holes in their seam, the first one with 5 more. One cable in each, foam rubber round it',
         )
         for z in (1057, 1203):
             c.screw('M3', 16, (4651.5, (y0 + y1) / 2, z), (-1, 0, 0), [g, east], sink=3)
