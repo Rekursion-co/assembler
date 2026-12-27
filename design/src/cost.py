@@ -79,9 +79,8 @@ def main():
             add('Bought parts of the machines', 'order', n, w[:200], q)
     # 2 motors and control terminals
     for x in rd('Electrical/terminals_to_buy.csv'):
-        if x['maker'] != 'made here' and (
-            x['part_number'] == 'PSE541-M5' or x['part_number'] not in {o['part_number'] for o in rd('Parts/order.csv')}
-        ):
+        # what is 'made here' counts too: its price is the wire and the plugs
+        if x['part_number'] == 'PSE541-M5' or x['part_number'] not in {o['part_number'] for o in rd('Parts/order.csv')}:
             for n, w, q in buying.split(x['part_number'], x['what'], float(x['quantity'])):
                 add('Motors, control and wiring', 'control', n, w[:200], q)
     for x in P:  # whole-job items: quantity stands in the price table
