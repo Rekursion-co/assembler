@@ -1,76 +1,77 @@
-item,maker,part_number,usd,basis,source
-stop button 2 NC,Schneider,XALK178FH7,42.62,similar,"design/inputs/prices.csv, Emergency stop buttons"
-reset button blue 1 NO,Schneider,XB5AW36B5 in box 3SU1801,38.07,similar,"design/inputs/prices.csv, Reset buttons: EUR 42.40 with 19 % tax"
-open button 1 NC and 1 NO,Eaton,216522,20.2,similar,"design/inputs/prices.csv, Reset buttons: EUR 22.50 with 19 % tax"
-stack light three colours 24 V,any,stack light 24 V red yellow green,39.99,similar,"design/inputs/prices.csv, Signal lamp red and green with horn"
-lamp yellow 230 V,any,pilot lamp 22 mm yellow 230 V,8,guess,"not looked up"
-PT1000 with transmitter 4 to 20 mA,any,"PT1000, M4 screw, 0 to 100 C, 4 to 20 mA",18,guess,"not looked up"
-filter fan 120 mm 24 V,any,filter fan 120 mm 24 V,41.71,exact,design/data/cost_lines.csv
-inductive sensor PR08-2DP,Autonics,PR08-2DP,21.87,exact,design/data/cost_lines.csv
-inductive sensor for safe speed 1 kHz,Autonics,PR08-2DP,21.87,exact,"design/data/cost_lines.csv. PNP, normally open, 1 kHz: ReeR has to say whether it fits their speed module"
-inductive sensor E2S-W15,Omron,E2S-W15 1M,27.35,similar,design/data/cost_lines.csv
-micro switch SS-01GL,Omron,SS-01GL,2.18,exact,design/data/cost_lines.csv
-coded magnetic switch 2 NC,IDEM,MPC-114105,114,exact,"2 NC and 1 NO, 24 V, cable 2 m, with its magnet. https://cdn.automationdirect.com/static/specs/idemnccodedmagss.pdf read in a search result, seen 28 December 2026"
-isolator 2 pole 20 A lockable,any,isolator 2P 20 A in a box,18,guess,"not looked up"
-thermostat with manual reset 250 C,any,KSD301-R 250 C,16.99,similar,"the type for 160 C, one piece. https://www.ebay.com/itm/265542545369 read in a search result, seen 28 December 2026"
-thermostat 70 C,any,KSD301 70 C,5,guess,"not looked up"
-pressure sensor 0 to 10 bar,any,"0 to 10 bar, 4 to 20 mA, G1/4",20,guess,"not looked up"
-pressure switch 0 to 10 bar with contact,any,"1 to 10 bar, changeover, G1/4",25,guess,"kind seen at https://tameson.com/products/psl-e-n-1-10-oc-fp-1-to-10bar-spdt-steel-pressure-switch-g1-4inch-42vac-flat-connector, price not"
-pressure switch 20-200 Pa,Dwyer,ADPS-08-2-N,28.8,similar,design/data/cost_lines.csv
-valve 3/2 G1/4 24 V,any,3V210-08 24 V,8,guess,"its brother 4V210-08 costs US$4.33, design/Motors/inputs/prices.csv"
-valve 24 V 5 mm hose,SMC,V114-5G,31.29,exact,"design/inputs/prices.csv, valve 24 V. The gauge cell has two of another make in inputs/more.csv"
-flow switch 1 l/min,any,"G1/4, reed contact, 1 l/min",11.09,similar,"https://www.harfington.com/products/p-1108245 read in a search result, seen 28 December 2026"
-float switch,any,float switch with reed contact,5,guess,"not looked up"
-LED strip 24 V,any,"LED strip 24 V, 0.5 m, in a profile",10,guess,"not looked up"
-resistors of the leak test,any,"100 kohm and 1 kohm, 1 W",1,guess,"not looked up"
-encoder 14 bit on its board,own,MT6835 on own board,9,guess,"chip US$4.91, design/Motors/inputs/prices.csv, and a small board"
-acceleration sensor on a board,any,ADXL355 on a board,40,guess,"not looked up"
-small drive for a motor without brushes,any,BLD-70B,16,similar,"design/Motors/inputs/starters.csv, RobotDigg product 1233"
-electronic relay 100 V 40 A,Sensata Crydom,D1D40,83.05,exact,design/data/cost_lines.csv
-CL57E-4A,Lichuan,CL57E-4A,113.59,similar,"design/data/cost_lines.csv. Four motors each"
-D4,own,electronics/D4,38.97,similar,"electronics/D4/README.md, from a board house. Four motors each"
-A6-EC servo drive,StepperOnline,part of A6-EC400H2A1-M17,0,exact,comes with the motor of the pump
-ODrive Pro,ODrive,ODrive Pro,229,exact,design/Mill/inputs/more.csv
-ODrive S1,ODrive,ODrive S1,149,exact,design/Lathe/inputs/more.csv
-DIO8,Waveshare,26244,22.87,exact,"design/data/cost_lines.csv. The board R1 can take its place"
-RL8,Waveshare,Modbus RTU Relay (D),33.29,exact,design/data/cost_lines.csv
-AI8,Waveshare,25821,24.99,exact,design/data/cost_lines.csv
-AO8,Waveshare,26211,18.97,exact,design/data/cost_lines.csv
-LC3,any,"4-channel load cell transmitter, RS485",57.95,similar,design/data/cost_lines.csv
-TC1,any,"temperature controller 48x48, RS485",80.91,exact,design/data/cost_lines.csv
-ENC2,any,"2-channel pulse counter, RS485",75.99,similar,design/data/cost_lines.csv
-CAN,any,USB to CAN adapter,25,guess,"not looked up. The ODrive has no EtherCAT"
-USB,any,port of the computer,0,exact,no part of its own
-BUS,any,RS485 terminal block,2.14,exact,design/data/cost_lines.csv
-IB,own,input board of design/Gauge/inputs/more.csv,35,similar,"sensors, probe, scales, two temperatures, acceleration"
-supply 24 V 120 W,Mean Well,NDR-120-24,30,exact,"https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220 read in a search result, seen 28 December 2026"
-supply 24 V 480 W,Mean Well,NDR-480-24,108.5,exact,design/data/cost_lines.csv
-supply 48 V 500 W,Mean Well,UHP-500-48,93.89,exact,design/Mill/inputs/more.csv
-supply 48 V 1000 W,Mean Well,UHP-1000-48,266,exact,design/Lathe/inputs/more.csv
-supply 48 V 1500 W,Mean Well,UHP-1500-48,400,similar,design/Mill/inputs/more.csv
-supply 24 V 240 W,Mean Well,NDR-240-24,69,similar,"its brother NDR-240-48 costs about US$69, design/Gauge/inputs/more.csv"
-guard locking switch SLC-F spring lock,Bernstein,SLC-F-024-11/11-R4 6018200001 with actuator,169,similar,"TME US$161.09 for the switch and EUR 7.10 for the actuator. https://www.tme.com/us/en-us/details/6018200001/standard-safety-switches/bernstein-ag/slc-f-024-11-11-r4/ read in a search result, seen 28 December 2026"
-contactor for the heaters,ABB,AF09-30-01-11,37.12,exact,design/data/cost_lines.csv
-converter 24 V to 12 V,Mean Well,DDR-60G-12,31.94,similar,design/data/cost_lines.csv
-brake resistor of an ODrive,ODrive,"50 W, 2 ohm",20,guess,not looked up
-relay board for brakes,any,"16 channel relay board, 24 V",5.71,exact,design/data/cost_lines.csv
-fuse block 12,Jaycar,SZ2032,23.55,exact,design/data/cost_lines.csv
-DC breaker 16 A,any,DC breaker 16 A,8.89,similar,design/data/cost_lines.csv
-earth bar 24 screws,Tesla,NB-24,11.63,exact,design/data/cost_lines.csv
-MOSAIC M1S,ReeR,1100062 with memory card,403.66,exact,"planning/swaps.csv: EUR 337.04 at TME and US$43.50 for the card. Cable and program are those of the line"
-MI8O2,ReeR,1100010,381,exact,"AutomationDirect, read in a search result, seen 28 December 2026"
-MV0,ReeR,MOSAIC-MV0,459,exact,"https://cdn.automationdirect.com/static/specs/mosaicmv0.pdf seen 28 December 2026. Another page said US$405"
-LC1D09BD,Schneider,LC1D09BD,70.06,similar,"EUR 78.02 with 19 % tax at https://www.buerklin.com/en/Contactor-LC1D09BD/p/06N4418 read in a search result, seen 28 December 2026"
-relay 4 changeover,any,relay 4 changeover 24 V DC with socket and diode,15.61,similar,design/data/cost_lines.csv
-breaker C32 3P+N,any,MCB C32 3P+N,29.95,similar,"design/data/cost_lines.csv, C50 of the same kind"
-breaker 1P+N,any,MCB C10 C16 or C20 1P+N,5.76,similar,design/data/cost_lines.csv
-residual current breaker,any,2 pole 40 A 30 mA type A,19.38,exact,design/data/cost_lines.csv
-cells cabinet,RS PRO,775-5381,387.47,exact,"design/data/cost_lines.csv, the same as the other three"
-small computer,Radxa,RADXA-X4,142.63,exact,design/data/cost_lines.csv
-RS485 port 8 lines,any,USB to 8 x RS485,60,guess,"the line has one, its price is in design/data/cost_lines.csv under another name"
-two resistors of 374 ohm,any,"374 ohm, 0.25 W, 1 %",0.2,guess,not looked up
-small drive resistor 500 ohm,any,"500 ohm, 0.25 W",0.1,guess,not looked up
-"relay board for brakes, 4 relays",any,"4 channel relay board, 24 V",4,guess,"the board with 16 costs US$5.71, design/data/cost_lines.csv"
-terminal,any,"terminal 2.5 mm2, two wires",0.6,guess,not looked up
-fuse terminal,any,terminal for a blade fuse with its fuse,5,guess,not looked up
-single wires and ends,any,"wires, ends, labels, ducts and rails of one cabinet",60,guess,not looked up
+item,maker,part_number,usd,basis,source,open
+stop button 2 NC,Schneider,XALK178F,61.54,exact,"GBP 48.23 without tax. Yellow box, red head of 40 mm, turn to release, two contacts that are forced open. The number XALK178FH7 of the study costs US$98.69 at DigiKey, and its US$42.62 belong to another list. https://uk.rs-online.com/web/p/emergency-stop-push-buttons/3308587 read in a search result, seen 28 December 2026",
+reset button blue 1 NO,Schneider,XB5AW36B5 + XALD01,43.68,exact,"button EUR 28.60 with 19 % tax, empty box with one hole of 22 mm EUR 16.84 without tax at https://ie.rs-online.com/web/p/control-station-enclosures/2762488 read in a search result, seen 28 December 2026",
+open button 1 NC and 1 NO,Eaton,216522,20.20,exact,"M22-D-G-X1/KC11/I, green, one contact of each kind, in its box. EUR 22.50 with 19 % tax. https://buerklin.com/en/p/eaton/control-devices-in-housings/216522/82P0124 read in a search result, seen 28 December 2026",
+stack light three colours 24 V,VXB,1148-3795,88.00,similar,"red, orange, green, 24 V, less than 2 W, foldable foot. The page shows US$59.99 as the regular price and US$88.00 as the sale price: the higher one is taken. The lamp of US$39.99 in design/inputs/prices.csv has two colours only. Towers of known makers cost US$240 to 700. https://vxb.com/products/24vdc-led-signal-tower-alarm-with-red-orange-and-g seen 28 December 2026",the page shows no size
+lamp yellow 230 V,RS PRO,763-7952,5.18,exact,"22 mm, LED, yellow, 230 V AC, IP65. EUR 4.85 without tax. Schneider XB5AVM5 is orange. https://ie.rs-online.com/web/p/products/7637952 read in a search result, seen 28 December 2026",
+PT1000 with transmitter 4 to 20 mA,Adafruit,3290 + SBW PT100 0 to 100 C,17.23,similar,"sensor of 4 x 30 mm on 1 m of cable US$11.95 https://www.adafruit.com/products/3290 and transmitter 4 to 20 mA, two for US$10.55 https://www.ebay.com/itm/286700465474 read in a search result, seen 28 December 2026. It is a PT100, because the cheap transmitter is made for that: the module sees the same current. One of a known maker costs about US$90, without the sensor",a sleeve of 4 mm and no screw M4: it needs a hole and a clip. Put the sensors of the gauge cell in one bath and set them equal
+filter fan 120 mm 24 V,Leipole,FK5522.024,41.71,exact,design/data/cost_lines.csv. https://elit.ee/product@FK5522.024.html seen 24 December 2026,
+inductive sensor PR08-2DP,Autonics,PR08-2DP,21.87,exact,design/data/cost_lines.csv,
+inductive sensor for safe speed 1 kHz,Autonics,PR08-2DP,21.87,exact,"design/data/cost_lines.csv. PNP, normally open, 1 kHz: ReeR has to say whether it fits their speed module",
+inductive sensor E2S-W15,Omron,E2S-W15 1M,27.35,similar,design/data/cost_lines.csv,
+micro switch SS-01GL,Omron,SS-01GL,2.18,exact,design/data/cost_lines.csv,
+coded magnetic switch 2 NC,IDEM,MPC-114105,114,exact,"2 NC and 1 NO, 24 V, cable 2 m, with its magnet. https://cdn.automationdirect.com/static/specs/idemnccodedmagss.pdf read in a search result, seen 28 December 2026",
+isolator 2 pole 20 A lockable,British General,CPRSD220,17.00,exact,"2 poles, 20 A, IP65, red and yellow handle that takes a padlock. GBP 15.99 with 20 % tax. https://www.screwfix.com/p/british-general-cprsd220-20a-2-pole-rotary-isolator-no/866XF read in a search result, seen 28 December 2026",
+thermostat with manual reset 250 C,any,KSD301-R 250 C,16.99,similar,"the type for 160 C, one piece. https://www.ebay.com/itm/265542545369 read in a search result, seen 28 December 2026","ask: Do you have the thermostat KSD301-R with manual reset that opens at 250 °C, closed when cold, 10 A at 250 V, with two ears for screws? What do 2 pieces cost? The shops show it up to 160 °C only."
+thermostat 70 C,Unique Bargains,KSD301 70 C normally closed,9.65,similar,"opens at 70 C, closes at about 55 C, 10 A. 9.65, the currency is not said. https://www.newegg.ca/unique-bargains-ksd301/p/0J6-0013-00627 read in a search result, seen 28 December 2026",
+pressure sensor 0 to 10 bar,RS PRO,797-5018,94.51,similar,"0 to 10 bar over the air, G1/4, 4 to 20 mA, 9 to 32 V. The price is that of its sister 084-8918, GBP 74.07 without tax. L-com PT211-102DW costs US$198. https://uk.rs-online.com/p/pressure-sensors/7975018 read in a search result, seen 28 December 2026",look at the price before the order
+pressure switch 0 to 10 bar with contact,Tameson,PSL-E-N-1-10-OC-FP,25,guess,"1 to 10 bar, changeover contact, G1/4. Its page is known, its price not. https://tameson.com/products/psl-e-n-1-10-oc-fp-1-to-10bar-spdt-steel-pressure-switch-g1-4inch-42vac-flat-connector",look at the price before the order
+pressure switch 20-200 Pa,Dwyer,ADPS-08-2-N,31.97,exact,"0.08 to 1.20 inch of water = 20 to 300 Pa, changeover contact. https://www.supplyhouse.com/Dwyer-ADPS-08-2-N-Adjustable-Differential-Pressure-Switch-w-M20-Connection-08-1-20-W-C read in a search result, seen 28 December 2026",
+valve 3/2 G1/4 24 V,Airtac,"3V210-08-NC, 24 V DC, thread G",25.54,similar,"shut without current, then the outlet is open to the air, 1.5 to 8 bar. US$21 to 26 in four shops. https://www.airtacs.com/products/airtac-3v200-pneumatic-solenoid-air-valve-3v21008ncb read in a search result, seen 28 December 2026. The US$8 before came from the 4V210-08","three threads are sold: order G1/4, not NPT"
+valve 24 V 5 mm hose,SMC,V114-5G,31.29,exact,"design/inputs/prices.csv, valve 24 V. The gauge cell has two of another make in inputs/more.csv",
+flow switch 1 l/min,any,"G1/4, reed contact, 1 l/min",11.09,similar,"https://www.harfington.com/products/p-1108245 read in a search result, seen 28 December 2026",
+float switch,RS PRO,051-9232,11.71,exact,"polypropylene, upright, closes when it floats, 0.3 m of cable. AUD 18.07 without tax. https://au.rs-online.com/web/p/products/519232 read in a search result, seen 28 December 2026",
+LED strip 24 V,IDEC,LBL500 24 WW O 300,17.15,similar,"500 x 16 mm, aluminium profile with a cover, 24 V. GBP 16.13 with 20 % tax. https://pro.maplin.co.uk/products/idec-500mm-x-16mm-24vdc-warm-white-aluminium-led-strip-light-lbl500-24-ww-o-300 read in a search result, seen 28 December 2026","warm white, and the page does not say whether it is tight: keep it out of the spray"
+resistors of the leak test,Yageo,MFR1WSFTE52-100K + MFR1WSFTE52-1K,1.05,similar,"1 W, 1 %. 20 pieces are the smallest order, US$0.0262 each. https://www.lcsc.com/product-image/C172914.html read in a search result, seen 28 December 2026. The number with 1K follows the pattern of the maker, its page was not found",
+encoder 14 bit on its board,ams OSRAM,AS5048A-TS_EK_AB,18.76,exact,"14 bit, SPI, 3.3 or 5 V, ready board. AUD 28.94 without tax. Takes the place of an own board with an MT6835, which nobody has drawn. https://au.rs-online.com/web/p/sensor-development-tools/2018309 read in a search result, seen 28 December 2026",
+acceleration sensor on a board,Analog Devices,EVAL-ADXL355Z,46.74,exact,"US$46.74 at Mouser. https://www.digikey.com.au/en/products/detail/analog-devices-inc/EVAL-ADXL355Z/6557295 read in a search result, seen 28 December 2026",runs on 3.3 V and not on 5 V
+small drive for a motor without brushes,RobotDigg,BLD70B,16,similar,"12 to 24 V, 0.05 to 3 A, speed by 0 to 5 V. Price from design/Motors/inputs/starters.csv. https://www.robotdigg.com/product/1233 seen 28 December 2026",
+electronic relay 100 V 40 A,Sensata Crydom,D1D40,83.05,exact,design/data/cost_lines.csv,
+CL57E-4A,Lichuan,CL57E-4A,113.59,similar,design/data/cost_lines.csv. Four motors each,
+D4,own,electronics/D4,38.97,similar,"electronics/D4/README.md, from a board house. Four motors each",
+A6-EC servo drive,StepperOnline,part of A6-EC400H2A1-M17,0,exact,comes with the motor of the pump,
+ODrive Pro,ODrive,ODrive Pro,229,exact,"design/Mill/inputs/more.csv. https://shop.odriverobotics.com/products/odrive-pro read in a search result, seen 28 December 2026",
+ODrive S1,ODrive,ODrive S1,149,exact,"design/Lathe/inputs/more.csv. https://shop.odriverobotics.com/products/odrive-s1 read in a search result, seen 28 December 2026",
+DIO8,Waveshare,26244,22.87,exact,design/data/cost_lines.csv. The board R1 can take its place,
+RL8,Waveshare,Modbus RTU Relay (D),33.29,exact,design/data/cost_lines.csv,
+AI8,Waveshare,25821,24.99,exact,design/data/cost_lines.csv,
+AO8,Waveshare,26419,18.97,exact,"Modbus RTU Analog Output 8CH, 0 to 20 mA. The number 26211 is its sister (B) with 0 to 10 V: that one would lift the limit of the laser, which counts on 20 mA. https://www.waveshare.com/modbus-rtu-analog-output-8ch.htm seen 28 December 2026",
+LC3,as in the listing,item 1005012638609861,57.95,similar,"4 load cells, RS485. design/data/cost_lines.csv. https://www.aliexpress.com/item/1005012638609861.html read in a search result, seen 28 December 2026",
+TC1,Autonics,TK4S-T4RN,80.91,exact,"48 x 48 mm, type K, relay, alarm, RS485. design/data/cost_lines.csv. https://www.xonelec.com/mpn/autonics/tk4st4rn read in a search result, seen 28 December 2026",
+ENC2,Wayjun,WJ168,75.99,similar,"counter for A and B signals, RS485. design/data/cost_lines.csv. https://www.made-in-china.com/video-channel/wjsignal_qRbpsBgJJGWQ_Advanced-Encoder-Signal-Input-Module-for-Modbus-RTU-Conversion-Compact-Modbus-RTU-Module.html read in a search result, seen 28 December 2026",state in the order: inputs for 5 V TTL
+CAN,ODrive,USB-CAN Adapter,37,exact,"made by the maker of the drives, Linux knows it without a driver. https://shop.odriverobotics.com/products/usb-can-adapter read in a search result, seen 28 December 2026",
+USB,any,port of the computer,0,exact,no part of its own,
+BUS,any to this standard,IEC 60947-7-1 rail terminal 2.5 mm2,2.14,exact,"two push-in terminals, 4 wires each. design/data/cost_lines.csv. https://au.rs-online.com/web/p/din-rail-terminal-blocks/6879436 read in a search result, seen 28 December 2026",
+IB,own,input board of design/Gauge/inputs/more.csv,35,similar,"sensors, probe, scales, two temperatures, acceleration",
+supply 24 V 120 W,Mean Well,NDR-120-24,30,exact,"https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220 read in a search result, seen 28 December 2026",
+supply 24 V 480 W,Mean Well,NDR-480-24,108.5,exact,design/data/cost_lines.csv,
+supply 48 V 500 W,Mean Well,UHP-500-48,93.89,exact,"design/Mill/inputs/more.csv. https://www.masterelectronics.com/en/mean-well/uhp50048-50057318.html read in a search result, seen 28 December 2026",
+supply 48 V 1000 W,Mean Well,UHP-1000-48,266,exact,"design/Lathe/inputs/more.csv. https://www.jameco.com/z/UHP-1000-48-MEAN-WELL-48VDC-21A-1008W-Slim-Type-Enclosed-Switching-Power-Supply-with-PFC-Function_2284487.html read in a search result, seen 28 December 2026",
+supply 48 V 1500 W,Mean Well,UHP-1500-48,397,similar,"about US$397, another shop US$426.88. https://azcus.digikey.com/en/products/detail/mean-well-usa-inc/UHP-1500-48/10443887 read in a search result, seen 28 December 2026",the page did not open on 28 December 2026: look for the number at the shop
+supply 24 V 240 W,Mean Well,NDR-240-24,55.50,exact,for one piece. https://www.masterelectronics.com/en/mean-well/ndr24024-48253671.html seen 28 December 2026,
+guard locking switch SLC-F spring lock,Bernstein,SLC-F-024-11/11-R4 6018200001 with actuator,169,similar,"TME US$161.09 for the switch and EUR 7.10 for the actuator. https://www.tme.com/us/en-us/details/6018200001/standard-safety-switches/bernstein-ag/slc-f-024-11-11-r4/ read in a search result, seen 28 December 2026",
+contactor for the heaters,ABB,AF09-30-01-11,37.12,exact,design/data/cost_lines.csv,
+converter 24 V to 12 V,Mean Well,DDR-60G-12,31.94,similar,design/data/cost_lines.csv,
+brake resistor of an ODrive,ODrive,"set of 8 brake resistors, 2 ohm, 50 W",10.15,exact,half of a set for EUR 19.00: one set serves both cells. https://eu.odriverobotics.com/shop/set-of-8-brake-resistors seen 28 December 2026,one set for the mill cell and the lathe cell together
+relay board for brakes,Elecbee,EB0046506,5.71,exact,"16 channel relay board, 24 V, each input works when it is pulled to 0 V. design/data/cost_lines.csv. https://www.elecbee.com/en-28847-16-Channel-24V-Relay-Module-LM2596-With-Optocoupler-Protection-Low-Level-Trigger-For-Auduino read in a search result, seen 28 December 2026",
+fuse block 12,Jaycar,SZ2032,23.55,exact,design/data/cost_lines.csv,
+DC breaker 16 A,any,DC breaker 16 A,8.89,similar,design/data/cost_lines.csv,
+earth bar 24 screws,Tesla,NB-24,11.63,exact,design/data/cost_lines.csv,
+MOSAIC M1S,ReeR,1100062 with memory card,403.66,exact,"planning/swaps.csv: EUR 337.04 at TME and US$43.50 for the card. Cable and program are those of the line. https://www.automationdirect.com/pn/MOSAIC-M1S read in a search result, seen 28 December 2026",
+MI8O2,ReeR,1100010,381,similar,"AutomationDirect MOSAIC-MI8O2: two search results, US$381 and US$336. The higher one is taken. https://cdn.automationdirect.com/static/specs/mosaicmi8o2.pdf read in a search result, seen 28 December 2026",
+MI8,ReeR,1100020,332,exact,"https://cdn.automationdirect.com/static/specs/mosaicmi8.pdf seen 28 December 2026",
+MV0,ReeR,MOSAIC-MV0,459,exact,https://cdn.automationdirect.com/static/specs/mosaicmv0.pdf seen 28 December 2026. Another page said US$405,
+LC1D09BD,Schneider,LC1D09BD,70.06,similar,"EUR 78.02 with 19 % tax at https://www.buerklin.com/en/Contactor-LC1D09BD/p/06N4418 read in a search result, seen 28 December 2026",
+relay 4 changeover,Finder,55.34.9.024 with socket and diode,15.61,similar,design/data/cost_lines.csv. https://www.reichelt.com/de/en/industrial-relay-4xum-250-v-5-a-24-v-fin-55-34-9-24v-p13326.html seen 28 December 2026,
+breaker C32 3P+N,CHINT,NXB-63 3P+N C32,29.95,similar,"design/data/cost_lines.csv, C50 of the same kind. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026",
+breaker 1P+N,CHINT,NXB-63 1P+N,5.76,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,
+residual current breaker,Chint,200210,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",
+cells cabinet,RS PRO,775-5381,387.47,exact,"design/data/cost_lines.csv, the same as the other three",
+small computer,Radxa,RADXA-X4,265.99,similar,"8 GB. Memory became dear: US$79.96 in 2024, US$265.99 in April 2026. The US$142.63 of the study are older. https://www.cnx-software.com/2026/04/28/what-a-difference-two-years-make-comparing-sbc-prices-in-2024-and-2026/ seen 28 December 2026",the page compares prices: look at the shop before the order
+RS485 port 8 lines,Waveshare,28214,35.99,exact,"USB TO 8CH RS485, each line apart from the others. https://www.waveshare.com/usb-to-8ch-rs485.htm seen 24 December 2026",
+two resistors of 374 ohm,Vishay,MRS25000C3740FCT00,0.2,similar,"0.6 W, 1 %. The page names no price. https://www.lcsc.com/product-detail/C1235805.html seen 28 December 2026",
+small drive resistor 249 ohm,Vishay,MRS25000C2490FCT00,0.2,guess,"0.6 W, 1 %. The drive BLD70B takes 0 to 5 V as its speed, so 249 ohm and not 500. The number follows the pattern of the maker, its page was not opened",ask for the price with the resistors of 374 ohm
+"relay board for brakes, 4 relays",Kubii,3272496008359,4.36,exact,"4 channel relay module, order the type for 24 V. EUR 4.90 with 20 % tax. https://www.kubii.com/en/modulos-reles/1974-4-channel-relay-module-24v-3272496008359.html read in a search result, seen 28 December 2026",
+terminal,any,"terminal 2.5 mm2, two wires",0.6,guess,not looked up,
+fuse terminal,any,terminal for a blade fuse with its fuse,5,guess,not looked up,
+single wires and ends,any,"wires, ends, labels, ducts and rails of one cabinet",60,guess,not looked up,

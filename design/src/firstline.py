@@ -15,6 +15,7 @@ import datetime as dt
 import io
 import os
 import pathlib
+import re
 import sys
 
 import first_check
@@ -84,8 +85,8 @@ def changes(B):
     return [dict(step=word[c['step']], group=c['group'], item=c['item'], pieces=say(c['pieces']), USD=round(c['USD'], 2), with_freight_and_reserve_USD=round(c['with_all_USD'], 2), why=c['why']) for c in B.changes if c['step'] != 'all']  # fmt: skip
 
 
-def earlier(R, G, pre, D):
-    """The goods of a cell must be here before the cell is built, not before the clock starts."""
+def earlier(R, G, pre, D, clock):
+    """The goods of a cell must be here before the cell is built, and the pieces of a trial before the trial, not before the clock starts."""
     start = {r['task']: r['start'] for r in pre}
     goods_in = dt.timedelta(int(D['goods_in_days']))
     lead = {(g['supplier'], str(g['order_on'])): g['arrives'] - g['order_on'] for g in G}
@@ -95,9 +96,18 @@ def earlier(R, G, pre, D):
             continue
         g = r['group']
         c = g[5:] if g.startswith('cell ') else ''
-        need = start[c + (' parts' if r['how'] == 'list' else ' build')] if c else start['Line motors'] if g == 'own motors' else start['Units'] if g == 'own units' else start['Boards'] if g in ('own boards', 'bench N22') else start['W1'] if g == 'workshop-buy' else None  # fmt: skip
+        need = start[c + (' parts' if r['how'] in ('list', 'made here') else ' build')] if c else start['Line motors'] if g == 'own motors' else start['Units'] if g == 'own units' else start['Boards'] if g in ('own boards', 'bench N22') else start['W1'] if g == 'workshop-buy' else None  # fmt: skip
+        wait = goods_in
+        if g == 'wiring of the cells':
+            c = r['who'].removesuffix(' cell')
+            need = start['Cabinet cells' if c in ('Motors', 'all four cells') else c + ' wiring']
+        runs = [start[t] for t in r['trial'].split() if t in start and r['first_pieces'] >= r['quantity']]
+        if runs and str(r['order_on']) == D['first_order']:
+            need, wait = min(runs), dt.timedelta(1)
+        if not need and r['latest_order'] == first_order.LAST:
+            need = clock
         if need:
-            d = need - goods_in - lead[r['supplier'], str(r['order_on'])]
+            d = need - wait - lead[r['supplier'], str(r['order_on'])]
             r['latest_order'] = max(min(d, r['latest_order']), r['order_on'])
         who[r['supplier'], str(r['order_on'])].append(r['latest_order'])
     for g in G:
@@ -119,18 +129,26 @@ def line_days(P, out):
     return None
 
 
+def other_way(P, B, T, R, info):
+    """The day when the clock would start if the switch cells_before_trials stood the other way."""
+    R = [dict(r) for r in R]
+    G, when, _, _, held = first_order.plan(R, not first_order.cells_first())
+    return first_days.start_day(G, when, first_days.before(P, B, T, G, R, info, held))[0]
+
+
 def build(P, out=HOME, days=True):
     """(files, book, tables): files is {name: rows}."""
     T = first_wire.design(P)
     B = first_order.order(P, T)
     R = first_order.rows(B)
-    G, when, lost, no_part = first_order.plan(R)
+    G, when, lost, no_part, held = first_order.plan(R)
     crews = line_days(P, out) or (first_days.cases(P) if days else [])
     crew = min((r for r in crews), key=lambda r: f(r['pay_USD']))['crew'] if crews else 6
     r_, L, info = first_days.line(P, int(crew))
-    pre = first_days.before(P, B, T, G, R, info)
+    pre = first_days.before(P, B, T, G, R, info, held)
+    G.sort(key=lambda g: g['order_on'])
     first, goods, ready, last = first_days.start_day(G, when, pre)
-    earlier(R, G, pre, first_days.buying.dates())
+    earlier(R, G, pre, first_days.buying.dates(), first)
     M = first_make.design(P, B)
     F = first_frame.design(P)
     dates = [dict(r) for r in when if r['needs']]
@@ -138,9 +156,9 @@ def build(P, out=HOME, days=True):
     before = lambda t, n: task[t]['start'] - dt.timedelta(n)
     for r in dates:
         if r['what'].startswith('Earliest start'):
-            r.update(what='Earliest start of the clock if only the goods counted', needs='all deliveries counted and measured')  # fmt: skip
+            r.update(date=goods, what='Earliest start of the clock if only the goods counted', needs='all deliveries counted and measured')  # fmt: skip
         elif r['what'].startswith('Order the trial pieces'):
-            r['needs'] = r['needs'].split(';')[0]
+            r['needs'] = r['needs'].split(';')[0] + '. trial_order.csv has every piece, those of P12 to P33 as well'
         elif r['what'].startswith('Workshop machines tested'):
             r['date'] = task['W1']['end']
         elif r['what'].startswith(
@@ -153,6 +171,10 @@ def build(P, out=HOME, days=True):
     for c in CELLS:
         t = next(r for r in pre if r['task'] == c + ' proof')
         add(t['end'], f'The cell {c} is proven and works', t['must_be_proven'])
+        rest = [r for r in held if r['group'] == 'cell ' + c]
+        if rest:
+            why = f"trials {' '.join(first_order.waits_for(rest[0]))} have passed. {len(rest)} lines, about US${sum(f(r['line_USD']) for r in rest):,.0f}"  # fmt: skip
+            add(rest[0]['order_on'], f'Order the rest of the cell {c}', why)
     add(first, 'The clock of the line starts', f'the last task before it is: {last}')
     dates.sort(key=lambda r: str(r['date']))
     X = C.OrderedDict()
@@ -161,6 +183,7 @@ def build(P, out=HOME, days=True):
     X['changes.csv'] = changes(B)
     X['order_plan.csv'] = G
     X['order_dates.csv'] = dates
+    X['trial_order.csv'] = first_order.trial_order(R)
     for k in ('circuits', 'groups', 'feeds', 'drives', 'rails', 'heaters', 'layout', 'empty', 'connections', 'terminals', 'earth', 'cables', 'heat', 'cells', 'phases'):  # fmt: skip
         v = T[k]
         if k == 'groups':
@@ -169,6 +192,7 @@ def build(P, out=HOME, days=True):
     for k in ('places', 'cells', 'openings', 'guard', 'frame_parts', 'loose'):
         X[f'Frame/{k}.csv'] = F[k]
     X['Plan/before.csv'] = pre
+    X['Plan/trials.csv'] = first_days.trials(R, G, pre, held)
     X['Plan/line.csv'] = L
     X['Plan/crews.csv'] = crews
     X['Plan/cabinets.csv'] = first_days.cabinet_work(T)
@@ -176,7 +200,7 @@ def build(P, out=HOME, days=True):
     for k, n in (('cut', 'cut_list'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop')):  # fmt: skip
         X[f'Making/{n}.csv'] = M[k]
     X = C.OrderedDict((k, v) for k, v in X.items() if v)
-    facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']))  # fmt: skip
+    facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']), other=other_way(P, B, T, R, info))  # fmt: skip
     return X, B, T, facts
 
 
@@ -231,10 +255,23 @@ def readme(P, X, fact, out):
         else ''
     )
     waits = [r for r in X['Frame/places.csv'] if r['now'] != 'in place']
+    fast = first_order.cells_first()
+    mills = ', '.join(
+        sorted(r['trial'] for r in X['Plan/trials.csv'] if r['start'] and re.search('W1|P16|P21', r['after']))
+    )
+    late_cells = '' if fast else 'The parts of a cell are ordered when its own trials have passed. '
+    trial = [r for r in X['trial_order.csv'] if r['trials'].startswith('P') or ' P' in r['trials']]
+    more = sum(f(r['line_USD']) for r in O if r['group'] == first_order.TRIAL)
+    rest = {r['cell']: r['ordered_on'] for r in X['Plan/trials.csv'] if r['cell'] and r['ordered_on']}
+    risk = '`cells_before_trials` in design/inputs/first_hours.csv'
+    if fast:
+        way = f"- **The cells are ordered before their trials have passed**, because {risk} says yes. A trial that fails then costs parts that nobody needs. With no, the clock would start on {fact['other']}. The owner decides."  # fmt: skip
+    else:
+        way = f"- **The trials come before the cells.** {len(trial)} lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P33, for about US${sum(f(r['about_USD']) for r in trial):,.0f}. US${more:,.0f} of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: {', '.join(f'{k} {v}' for k, v in sorted(rest.items(), key=lambda x: str(x[1])))}. Who sets {risk} to yes orders the cells on {day('Order everything')}: the clock then starts on {fact['other']} and not on {fact['first']}, but a trial that fails costs parts that nobody needs. The owner decides."  # fmt: skip
     S = [
         ('Prepare the hall: floor, mains supply, way out for the fumes', up('Floor plan', 'design/Papers/Floor_plan.md') + ', ' + up('Papers/Electrician', 'design/Papers/Electrician/README.md') + ', ' + up('Fumes', 'design/Papers/Fumes.md'), 'manager, licensed electrician', 'The electrician has signed that the supply of the building is enough for the line and the four cells. The consultant has read the hazards'),  # fmt: skip
-        (f"Send the quotes, order the trial pieces and the long lines on {day('Order the trial')}", here('order.csv', 'order.csv') + ', ' + here('order_plan.csv', 'order_plan.csv'), 'manager', f'Every shop has answered. {ask} lines still say "ask": each needs a part number'),  # fmt: skip
-        (f"Make the trials, then order the rest by {day('Main order')}" if any(r['what'].startswith('Main order') for r in X['order_dates.csv']) else 'Make the trials, then order the rest', up('trials.csv', 'design/Papers/trials.csv') + ', ' + here('order_dates.csv', 'order_dates.csv'), 'technician', 'Each trial has passed. If a trial fails, buy the part of the study instead: `changes.csv` names it'),  # fmt: skip
+        (f"Send the quotes, order the trial pieces and the long lines on {day('Order the trial')}", here('trial_order.csv', 'trial_order.csv') + ', ' + here('order.csv', 'order.csv') + ', ' + here('order_plan.csv', 'order_plan.csv'), 'manager', f'Every shop has answered. {ask} lines say "ask": the question to send stands in the column open'),  # fmt: skip
+        (f"Make the trials ({mills} need the used mills of step 4), then order the rest by {day('Main order')}" if any(r['what'].startswith('Main order') for r in X['order_dates.csv']) else 'Make the trials, then order the rest', up('trials.csv', 'design/Papers/trials.csv') + ', ' + here('trials of the cells', 'Plan/trials.csv') + ', ' + here('order_dates.csv', 'order_dates.csv'), 'technician', f'Each trial has passed. {late_cells}If a trial fails, buy the part of the study instead: `changes.csv` names it'),  # fmt: skip
         (f"Set up the used mills, saw and welder ({pre['W1']['start']})", here('order.csv', 'order.csv') + ', group workshop-buy', 'machinist', 'One test part from each machine measures as drawn. A machinist has reviewed the milling programs (F04), which are held back until then'),  # fmt: skip
         ('Build the motor cell first. It cannot make its own motors, so its first ones are bought', here('Plan/before.csv', 'Plan/before.csv') + ', ' + up('Motors', 'design/Motors/README.md'), 'machinist, assembler, electrician', pre['Motors proof']['must_be_proven']),  # fmt: skip
         ('Build mill cell, lathe cell and gauge cell in this order, with motors from the motor cell', up('Mill', 'design/Mill/README.md') + ', ' + up('Lathe', 'design/Lathe/README.md') + ', ' + up('Gauge', 'design/Gauge/README.md'), 'the same', '; '.join(pre[k + ' proof']['must_be_proven'] for k in ('Mill', 'Lathe', 'Gauge'))),  # fmt: skip
@@ -258,7 +295,7 @@ def readme(P, X, fact, out):
         '|---|---|',
         f"| To order | {len(O):,} lines, **US${f(total):,.0f}** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |",  # fmt: skip
         f"| Motors on drives | {len(drives)}, on {len(sup)} supplies of 48 V. The numbers of the whole line stay, so {len(X['Electrical/empty.csv'])} places in the cabinets are empty |",  # fmt: skip
-        f"| Before the clock | {pre['W1']['start']} to {fact['ready']}: workshop, cells, motors, cabinets. The goods alone would allow {fact['goods']} |",  # fmt: skip
+        f"| Before the clock | {min(r['start'] for r in pre.values())} to {fact['ready']}: trials, workshop, cells, motors, cabinets. The goods alone would allow {fact['goods']} |",  # fmt: skip
         f"| Days on the clock | {c.get('p95_days', '?')} in 19 of 20 simulated runs with {fact['crew']} people, {fact['days']:.1f} without any fault |",  # fmt: skip
         f"| Cables and cabinets | {cable:.0f} and {cab:.0f} hours of work, assumed minutes in design/inputs/first_hours.csv |",
         '',
@@ -272,7 +309,7 @@ def readme(P, X, fact, out):
         '',
         f"- **Empty places.** {len(waits)} places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.",  # fmt: skip
         *late,
-        f"- **Order the cells before or after their trials?** The dates count on ordering them on {day('Order everything')}, before trials P12 to P16, P21, P22, P24 and P25 have passed. Whoever waits for the trials starts the clock later by the same time. Nobody has decided this yet, and no list has the parts for these trials.",  # fmt: skip
+        way,
         f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill.{plastic} Nobody has quoted yet.",  # fmt: skip
         '- **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, ' + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
         '- **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.',
@@ -284,6 +321,10 @@ def readme(P, X, fact, out):
     return '\n'.join(line)
 
 
+# These answered 403, 429 or nothing when they were asked by hand
+SHUT = {'uk.rs-online.com', 'ie.rs-online.com', 'au.rs-online.com', 'homedepot.com', 'zyltech.com', 'motion.com', 'uswatersystems.com', 'diy.com', 'riegler.de'}  # fmt: skip
+
+
 def links():
     """The pages of the study stand in inputs/links.csv, here are those that only the cells and boards have."""
     P = Places()
@@ -291,9 +332,18 @@ def links():
     old = {r['link']: r for r in table('inputs/first_links.csv')} if there('inputs/first_links.csv') else {}
     U = {r['source'] for r in R if r['source'].startswith('http')} - {r['link'] for r in table('inputs/links.csv')}
     new = {u for u in U if u not in old or old[u]['answer'] in first_order.buying.DEAD}
-    got = {u: dict(link=u, answer=a, title=t, opened=dt.date.today()) for u, a, t in first_order.buying.open_links(new)}
+    # A shop that refuses programs is not asked again with its other pages
+    shop, all_ = first_order.site, [*table('inputs/links.csv'), *old.values()]
+    shut = {shop(r['link']) for r in all_ if r['answer'] == 'refused'} - {
+        shop(r['link']) for r in all_ if r['answer'] == '200'
+    }
+    got = {u: dict(link=u, answer='refused', title='not opened: this shop refuses programs', opened='') for u in new if shop(u) in shut | SHUT}  # fmt: skip
+    got |= {
+        u: dict(link=u, answer=a, title=t, opened=dt.date.today())
+        for u, a, t in first_order.buying.open_links(new - set(got))
+    }
     (H / 'inputs/first_links.csv').write_text(text([got.get(u) or old[u] for u in sorted(U)]), encoding='utf-8', newline='\n')  # fmt: skip
-    print(f'{len(new)} pages opened:', dict(C.Counter(r['answer'] for r in got.values())))
+    print(f'{len(new)} new pages:', dict(C.Counter(r['answer'] for r in got.values())))
 
 
 def main():

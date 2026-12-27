@@ -29,11 +29,11 @@ no,name,group,make,material,size,kg,usd,note
 28,Work spindle bearing,base,buy,bearing 7010 P5,16x80x80,0.26,99.99,
 29,Work spindle bearing 2,base,buy,bearing 7010 P5,16x80x80,0.26,99.99,
 30,Work spindle bearing 3,base,buy,bearing 6010,16x80x80,0.26,4.28,
-31,Collet nut,C,buy,collet nut ER40,24x63x63,0.35,19.08,
+31,Collet nut,C,buy,collet nut ER40,24x63x63,0.35,28.59,
 32,Work pulley,C,buy,pulley GT3 80,20x76x76,0.2,28.81,
 33,Work motor,base,buy,M60F,115x59.6x59.6,0.96,50.5,
-34,Motor pulley,base,buy,pulley GT3 20,20x19x19,0.02,2,
-35,Work belt,base,buy,belt GT3 9 mm,10x18x46,0.01,6,drawn as the space between the pulleys
+34,Motor pulley,base,buy,pulley GT3 20,20x19x19,0.02,27.25,
+35,Work belt,base,buy,belt GT3 9 mm,10x18x46,0.01,14.43,drawn as the space between the pulleys
 36,Z drive block,base,mill,EN AW-6082,62x80x143,0.71,,
 37,Z motor,base,buy,M57,95x56.4x56.4,1.2,31.9,
 38,Z coupling,base,buy,coupling,24x25x25,0.05,2.286,
@@ -48,7 +48,7 @@ no,name,group,make,material,size,kg,usd,note
 47,Z block 4,Z,buy,block HGH20CA,77.5x44x25.4,0.3,12,
 48,Z nut housing,Z,mill,EN AW-6082,36x52x47,0.176,,
 49,Z nut,Z,buy,nut 1610,46x48x40,0.25,0,
-50,Glass scale,base,buy,glass scale,1069x16x26,0.8,215,"on the front of the bed, sealed"
+50,Glass scale,base,buy,glass scale,1069x16x26,0.8,148,"on the front of the bed, sealed"
 51,Scale arm,Z,mill,EN AW-6082,32x16x46,0.0636,,carries the reading head
 52,Cross slide,X,mill,S275,199x166x16,4.1491,,
 53,Cross rail,Z,buy,rail HGR15,15x392x15,0.56,12,
@@ -91,7 +91,7 @@ no,name,group,make,material,size,kg,usd,note
 90,Turret pads,X,buy,bronze pads,4x88x64,0.01,2.4,
 91,Turret disc,Turret,mill,S275,40x120x120,2.0,,84 mm of its middle is relieved behind. The ring outside runs on four pads
 92,Turret shaft,Turret,turn,C45,73x20x20,0.18,,
-93,Turret springs,Turret,buy,disc springs 20,7x28x28,0.02,26.26,
+93,Turret springs,Turret,buy,disc springs 20,7x28x28,0.02,9.18,
 94,Turret nut,Turret,buy,shaft nut M20,6x28x28,0.03,4.02,
 95,Turret bearing,X,buy,bearing 6004,12x42x42,0.07,1.99,
 96,Turret bearing 2,X,buy,bearing 6004,12x42x42,0.07,1.99,
@@ -115,7 +115,7 @@ no,name,group,make,material,size,kg,usd,note
 114,Rest motor plate,Z,mill,EN AW-6082,44x6x43.5,0.0246,,
 115,Rest motor,Z,buy,M42P,42.4x41x42.4,0.16,10.2,under a cover against coolant
 116,Rest coupling,Z,buy,coupling small,12x11.5x12,0.02,1.6,
-117,Rest screw,Z,buy,own screw 8 x 2,8x162.5x8,0.05,3,
+117,Rest screw,Z,buy,own screw 8 x 2,8x162.5x8,0.05,10,
 118,Gauge,Rest,buy,EN AW-6082,13.8x108x28,0.12,795.1,"own body with leaf springs, two small inductive probes. Shows the diameter while the wheel cuts"
 119,Tail plate,Tail,mill,S275,100x310x20,4.867,,
 120,Tail block,Tail,buy,block HGH20CA,77.5x44x25.4,0.3,12,
@@ -132,14 +132,14 @@ no,name,group,make,material,size,kg,usd,note
 131,Tail pulley,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
 132,Tail idler,base,buy,pulley GT3 24,24x24x20,0.02,2.1,
 133,Idler pin,base,turn,C45,8x8x26,0.0103,,shoulder screw M6 in the bed
-134,Tail belt,base,buy,belt GT3 long,1135x1x9,0.06,6,
-135,Tail belt 2,base,buy,belt GT3 long,1135x1x9,0.06,6,
+134,Tail belt,base,buy,belt GT3 long,1135x1x9,0.06,9,
+135,Tail belt 2,base,buy,belt GT3 long,1135x1x9,0.06,9,
 136,Belt clamp,Tail,mill,EN AW-6082,40x16.5x46,0.0638,,
 137,Pan,base,sheet,EN AW-5754,1070x222x2,1.2685,,slopes by 2 degrees to the tank
 138,Coolant tank,base,sheet,EN AW-5754,680x210x62,1.3303,,"8 litres at 60 mm, water with 4 % of synthetic concentrate"
 139,Pump head,base,buy,pump head,80x70x60,0.6,162,
 140,Pump motor,base,buy,M36P,27x36x36,0.16,25.7,
-141,Coolant filter,base,buy,coolant filter,140x56x56,0.4,40.54,
+141,Coolant filter,base,buy,coolant filter,140x56x56,0.4,39.54,
 142,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
 143,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,
 144,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay"

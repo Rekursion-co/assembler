@@ -134,7 +134,7 @@ def turntable(c, name, x, note):
 
 def cut(c):
     """Strip from a coil, cut by laser, and an arm that stacks the sheets on two nests."""
-    d = deck(c, 'Cut', 4335, 4636, 45, 640, [box(4335, 4460, 640, 780, FLOOR, DECK)])
+    d = deck(c, 'Cut', 4333.6, 4636, 45, 640, [box(4333.6, 4460, 640, 780, FLOOR, DECK)])
     x = 4400.0
     # coil on a pin between two cheeks
     coil = c.buy('Strip coil', 'coil', rod('x', 690, 1190, 150, x - 31, x + 31, 75), 'strip coil')
@@ -197,11 +197,28 @@ def cut(c):
     upper = c.add(
         'Press roll',
         'base',
-        [rod('x', 520, 1050, 9.9, 4364, 4436), rod('x', 520, 1050, 4.9, 4350, 4448)],
+        [
+            rod('x', 520, 1050, 9.9, 4364, 4436),
+            rod('x', 520, 1050, 4.9, 4350, 4448),
+            rod('x', 520, 1050, 10.4, 4362.3, 4368),
+            rod('x', 520, 1050, 10.4, 4432, 4437.7),
+        ],
         'bar',
         'C45',
-        note='turns in its place, springs press it down',
+        note='turns in its place, springs press it down. Its two collars close the gap beside the strip for the light',
     )
+    for x0, x1 in ((4362.2, 4363.9), (4436.1, 4437.8)):
+        s = c.add('Light washer', 'rolls', rod('x', 520, 1030, 9.4, x0, x1, 5), 'print', 'POM-C', note='black')
+        c.hold(s, rolls, 'pushed on the shaft')
+    s = c.add(
+        'Light disc',
+        'rolls',
+        rod('x', 520, 1030, 14, 4451, 4452.7, 5),
+        'print',
+        'POM-C',
+        note='black, covers the hole of the shaft in the wall',
+    )
+    c.hold(s, rolls, 'pushed on the shaft')
     c.hold(rolls, 'Feed wall', 'in two bearings')
     c.hold(upper, 'Feed wall', 'in two bearings in slots')
     st = c.buy(
@@ -210,8 +227,8 @@ def cut(c):
         [box(4362, 4438, 545, 595, 1010, 1036), box(4362, 4438, 545, 595, 1044, 1070)],
         'straightener rolls',
     )
-    c.screw('M4', 16, (4352, 570, 1022), (1, 0, 0), ['Feed wall', st])
-    c.screw('M4', 16, (4448, 570, 1022), (-1, 0, 0), ['Feed wall 2', st])
+    c.screw('M4', 16, (4352, 570, 1022), (1, 0, 0), ['Feed wall', st], sink=4)
+    c.screw('M4', 16, (4448, 570, 1022), (-1, 0, 0), ['Feed wall 2', st], sink=4)
     mb = c.add(
         'Feed motor plate',
         'base',
@@ -278,22 +295,32 @@ def cut(c):
     funnel = c.add(
         'Cut funnel',
         'base',
-        box(4362, 4438, 393, 467, 960, 1029.5),
+        box(4362, 4438, 393, 467, 1000, 1029.5),
         'sheet',
         'S275',
-        cut=box(4363, 4437, 394, 466, 959, 1031),
+        cut=box(4363, 4437, 394, 466, 999, 1031),
     )
     c.hold(funnel, 'Cut table wall', 'folded edge, two M3')
-    # scrap
-    c.add(
-        'Scrap box',
+    # scrap and slag fall into a drawer. It comes out to the front below the coil, where a person can reach it.
+    # its floor also stops the beam, which is 9 mm wide down there
+    plate = c.add('Drawer floor', 'base', box(4366, 4434, 100, 488, 928, 936), 'mill', AL, note='stops the beam')
+    tray = c.add(
+        'Scrap drawer',
         'base',
-        box(4358, 4442, 100, 340, DECK, 1025),
+        box(4366, 4434, 100, 488, 936, 998),
         'sheet',
         'S275',
-        cut=box(4359, 4441, 101, 339, DECK + 1, 1026),
+        cut=box(4367, 4433, 101, 487, 935, 999),
     )
-    c.hold('Scrap box', d, 'stands in two rails, pulled out to the west')
+    c.hold(tray, plate, 'folded edge, eight rivets')
+    front = c.add('Drawer front', 'base', box(4362.5, 4437.5, 493.7, 505.7, 927.5, 1003), 'mill', AL)
+    for dx in (-22, 22):
+        c.screw('M4', 20, (x + dx, 505.7, 932), (0, -1, 0), [front, plate], sink=4)
+    grip = c.add('Drawer handle', 'base', box(4380, 4420, 505.7, 525, 950, 962), 'print', 'POM-C', note='black')
+    for dx in (-12, 12):
+        c.screw('M4', 16, (x + dx, 493.7, 956), (0, 1, 0), [front, grip], sink=4)
+    c.hold(plate, d, 'slides on it between the walls of the table')
+    c.hold(front, 'Front wall', 'two magnets hold it shut, a switch in the safety circuit knows it')
     # head: stage along y, on it a short one along x
     p = Place((x, 45, 1152), '+y', '+x', '+z')
     base, car = c.stage(
@@ -310,18 +337,10 @@ def cut(c):
         note='path of the laser and way out of the light',
     )
     for x0, x1 in ((4346, 4356), (4444, 4454)):
-        west = x0 < x
-        w = c.add(
-            'Cut head wall',
-            'base',
-            box(x0, x1, 80, 305, DECK, 1152),
-            'mill',
-            AL,
-            cut=box(x0 - 1, x1 + 1, 79, 291, DECK - 1, 1028) if west else (),
-        )
+        w = c.add('Cut head wall', 'base', box(x0, x1, 80, 305, DECK, 1152), 'mill', AL)
         for y in (90, 190, 295):
             c.screw('M4', 20, ((x0 + x1) / 2, y, 1164), (0, 0, -1), [base, w], sink=4)
-        for y in (298,) if west else (95, 190, 290):
+        for y in (95, 190, 290):
             c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, w], sink=5)
     c0 = 45 + 24 + 48  # south end of the bridge
     east = 4535.5
@@ -349,7 +368,7 @@ def cut(c):
     arm = c.add(
         'Head arm',
         'Cut head',
-        [box(xm - 24, xm + 24, c0 - 30, hy - 26, 1258, 1274), box(x - 35, x + 35, hy - 60, hy + 20, 1258, 1274)],
+        [box(xm - 24, xm + 24, c0 - 30, hy - 26, 1258, 1274), box(x - 33, x + 35, hy - 60, hy + 20, 1258, 1274)],
         'mill',
         AL,
         cut=box(x - 25.2, x + 25.2, hy - 25.2, hy + 27, 1257, 1275),
@@ -357,16 +376,83 @@ def cut(c):
     for dx in (-17, 17):
         for dy in (-10, 58):
             c.screw('M4', 16, (xm + dx, c0 + dy, 1274), (0, 0, -1), [arm, car2], sink=8)
+    # The fibre does not move: it would need a bend of 200 mm and the box has 50 mm above the head. The beam leaves
+    # its fixed lens parallel, 7 mm wide, and three mirrors bring it to the lens of the head:
+    # from the lens to the west, along y to the bridge, along x to the head, down
     head = c.buy(
         'Laser head',
         'Cut head',
-        [box(x - 25, x + 25, hy - 25, hy + 25, 1075, 1300), rod('z', x, hy, 6, 1041, 1075)],
+        [box(x - 25, x + 25, hy - 25, hy + 25, 1075, 1276), rod('z', x, hy, 6, 1041, 1075)],
         'laser cutting head',
+        note='lens, window, nozzle and height sensor, without its collimator',
     )
-    lug = c.add('Head clamp', 'Cut head', box(x - 25, x + 25, hy - 40, hy - 25, 1274, 1296), 'mill', AL)
+    lug = c.add('Head clamp', 'Cut head', box(x - 25, x + 25, hy - 40, hy - 25, 1236, 1258), 'mill', AL)
     for dx in (-15, 15):
-        c.screw('M4', 20, (x + dx, hy - 33, 1258), (0, 0, 1), [arm, lug], sink=4)
-        c.screw('M4', 20, (x + dx * 0.4, hy - 40, 1289), (0, 1, 0), [lug, head], sink=2)
+        c.screw('M4', 20, (x + dx, hy - 33, 1274), (0, 0, -1), [arm, lug], sink=8)
+        c.screw('M4', 20, (x + dx * 0.4, hy - 40, 1244), (0, 1, 0), [lug, head], sink=2)
+    bx, by, bz = 4497.0, 100.0, 1300.0  # the beam turns here
+    bend = 'beam bender with mirror 25 mm'
+    m3 = c.buy('Head mirror', 'Cut head', box(x - 23, x + 23, hy - 23, hy + 23, 1277, 1323), bend)
+    c.hold(m3, head, 'four M4 into the flange on top of the head')
+    marm = c.add(
+        'Mirror arm',
+        'Cut bridge',
+        [box(4474, 4511, 167, 195, 1217, 1277), box(4474, 4511, 195, hy + 23, 1261, 1277)],
+        'mill',
+        AL,
+        note='carries the second mirror beside the head',
+    )
+    for dx in (4482, 4503):
+        c.screw('M5', 25, (dx, 181, 1205), (0, 0, 1), [base2, marm], sink=0)
+    m2 = c.buy('Bridge mirror', 'Cut bridge', box(bx - 23, bx + 23, hy - 23, hy + 23, 1277, 1323), bend)
+    for dy in (-14, 14):
+        c.screw('M4', 20, (4492.5, hy + dy, 1261), (0, 0, 1), [marm, m2], sink=6)
+    post = c.add('Optics post', 'base', box(4545, 4585, 75, 125, DECK, 1265), 'mill', AL)
+    table = c.add('Optics plate', 'base', box(4474, 4634, 75, 125, 1265, 1277), 'mill', AL)
+    for y in (85, 115):
+        c.screw('M5', 25, (4565, y, FLOOR), (0, 0, 1), [d, post], sink=5)
+        c.screw('M5', 25, (4552, y, 1277), (0, 0, -1), [table, post], sink=6)
+    m1 = c.buy('Fixed mirror', 'base', box(bx - 23, bx + 23, by - 23, by + 23, 1277, 1323), bend)
+    for dy in (-14, 14):
+        c.screw('M4', 16, (bx, by + dy, 1265), (0, 0, 1), [table, m1], sink=4)
+    col = c.buy('Collimator', 'base', rod('x', by, bz, 17.5, 4530, 4655), 'collimator of the laser cutting head')
+    low = c.add(
+        'Collimator seat',
+        'base',
+        box(4592, 4622, 72, 128, 1277, 1299.7),
+        'mill',
+        AL,
+        cut=rod('x', by, bz, 17.5, 4591, 4623),
+    )
+    cap = c.add(
+        'Collimator cap',
+        'base',
+        box(4592, 4622, 72, 128, 1300.3, 1323),
+        'mill',
+        AL,
+        cut=rod('x', by, bz, 17.5, 4591, 4623),
+    )
+    for y in (76.5, 123.5):
+        c.screw('M4', 40, (4607, y, 1323), (0, 0, -1), [cap, low], sink=6)
+    for px_ in (4597, 4617):
+        c.screw('M4', 16, (px_, by, 1265), (0, 0, 1), [table, low], sink=4)
+    c.hold(col, low, 'clamped by its cap')
+    fibre = c.buy(
+        'Laser fibre',
+        'base',
+        [
+            rod('x', by, bz, 15, 4655, 4730),
+            box(4730, 4830, by - 5, by + 5, 1268, 1305),
+            box(4830, 4903, by - 5, by + 5, 1190, 1280),
+            box(4898, 4935, by - 5, by + 5, 1100, 1200),
+            box(4925, 4935, 70, by + 5, 1000, 1100),
+            box(4925, 4935, 26, 80, 928, 1000),
+            box(4925, 4935, 15, 35, 640, 928),
+        ],
+        'beam delivery',
+        note='plug and fibre in its way behind the press: two bends of 200 mm, then down behind the shelf. It never moves',
+    )
+    c.hold(fibre, col, 'plug of the maker')
     # stacking arm
     px, py = 4485.0, 300.0
     post = c.add(
@@ -473,38 +559,72 @@ def cut(c):
             c.screw('M5', 25, (nx + r0 * a0, ny, FLOOR), (0, 0, 1), [d, n], sink=5)
     # light-tight walls. The coil and the feed stand outside, the strip comes in through a slit
     wall = lambda n, *b, cut=(): c.add(
-        n, 'base', box(*b), 'sheet', 'S275', cut=cut, note='closes the light of the laser in'
+        n, 'base', box(*b), 'sheet', 'S275', cut=cut, note='matt black paint with soot inside, closes the light of the laser in'
     )
-    w1 = wall('West wall', 4332, 4333.5, 45, 493.5, DECK, 1354)
-    w2 = wall('East wall', 4638, 4639.5, 45, 525, FLOOR, 1354)
+    w1 = wall('West wall', 4332, 4333.5, 43, 493.5, FLOOR, 1354)
+    w2 = wall(
+        'East wall',
+        4638,
+        4639.5,
+        43,
+        525,
+        FLOOR,
+        1354,
+        cut=[
+            rod('x', by, bz, 18, 4637, 4641),
+            rod('x', 78, 1235, 25.3, 4637, 4641),
+            box(4637, 4641, 128, 162, 1060, 1200),
+        ],
+    )
     w3 = wall('Back wall', 4333.5, 4638, 43, 44.5, FLOOR, 1354)
-    w5 = wall('Front wall', 4333.5, 4449, 492, 493.5, DECK, 1354, cut=box(4366, 4434, 491, 494, 1036, 1044))
-    w6 = wall('Feed side wall', 4449, 4450.5, 492, 604, DECK, 1354, cut=rod('x', 520, 1030, 6, 4448, 4452))
+    w5 = wall(
+        'Front wall',
+        4333.5,
+        4449,
+        492,
+        493.5,
+        DECK,
+        1354,
+        cut=[box(4367, 4433, 491, 494, 1038.5, 1041.5), box(4365, 4435, 491, 494, 926, 999)],
+    )
+    w6 = wall('Feed side wall', 4449, 4450.5, 492, 602.5, DECK, 1354, cut=rod('x', 520, 1030, 6, 4448, 4452))
     w7 = wall('Corner wall', 4638, 4700, 525, 526.5, DECK, 1354)
-    w8 = wall('Press side wall', 4700, 4701.5, 525, 604, DECK, 1354)
-    w9 = wall('Door frame', 4450.5, 4700, 602.5, 604, DECK, 1354, cut=box(4452, 4699, 602, 605, 1012, 1166))
+    w8 = wall('Press side wall', 4700, 4701.5, 525, 602.5, DECK, 1354)
+    w9 = wall('Door frame', 4441, 4709, 602.5, 604, DECK, 1354, cut=box(4452, 4699, 602, 605, 1012, 1166))
     w4 = c.add(
         'Roof',
         'base',
-        [box(4333.5, 4638, 44.5, 525, 1354, 1355.5), box(4450.5, 4700, 525, 604, 1354, 1355.5)],
+        [box(4332, 4639.5, 43, 525, 1354, 1355.5), box(4449, 4709, 525, 604, 1354, 1355.5)],
         'sheet',
         'S275',
-        cut=box(4333, 4449, 493.5, 526, 1353, 1356),
+        cut=box(4331, 4449, 493.5, 526, 1353, 1356),
+        note='matt black paint with soot inside. It comes off for cleaning, a switch in the safety circuit knows it',
     )
     for w, by in ((w1, d), (w2, d), (w3, d), (w5, d), (w6, d), (w7, w2), (w8, w7), (w9, w8), (w4, w2)):
         c.hold(w, by, 'folded edge with M3 every 80 mm')
+    traps(c, d, w2, w5)
     leaf = c.add(
         'Door leaf',
         'door',
-        box(4447, 4703, 606, 607.5, 1006, 1170),
+        [box(4447, 4703, 606, 607.5, 1006, 1170), box(4447, 4703, 604.4, 606, 1168.2, 1170)],
         'sheet',
         'EN AW-5754',
-        note='slides up in front of the frame',
+        note='slides up in front of the frame. Its folded upper edge closes the gap for the light. Matt black paint',
     )
     for x0, x1 in ((4441, 4447), (4703, 4709)):
-        g = c.add('Door guide', 'base', box(x0, x1, 604, 612, 990, 1345), 'print', 'POM-C')
+        g = c.add('Door guide', 'base', box(x0, x1, 604, 612, 990, 1345), 'print', 'POM-C', note='black')
         c.hold(g, w9, 'M3 every 60 mm')
     c.hold(leaf, g, 'slides in the guide')
+    sill = c.add(
+        'Door sill',
+        'base',
+        [box(4447, 4703, 604, 611, 996, 1005), box(4447, 4703, 608.5, 611, 1005, 1011)],
+        'mill',
+        AL,
+        note='matt black paint. The leaf ends in its groove, so no light comes out below',
+    )
+    for px_ in (4490, 4575, 4660):
+        c.screw('M3', 6, (px_, 602.5, 999), (0, 1, 0), [w9, sill])
     dm = c.buy('Door motor', 'base', rod('x', 618, 1340, 9.9, 4640, 4669), 'M20')
     c.hold(dm, w9, 'clamp with two M3, a cord drum of 10 mm lifts the leaf')
     c.axis(
@@ -526,6 +646,86 @@ def cut(c):
     )
     cam = c.buy('Camera', 'base', box(4600, 4630, 300, 330, 1300, 1340), 'camera', note='sees both nests')
     c.hold(cam, w2, 'two M3')
+
+
+def traps(c, d, east, front):
+    """What keeps the light in where strip, pipes, cables and fibre go through the walls."""
+    lips = [box(4352, 4366.5, 493.5, 499.7, 1010, 1041), box(4433.5, 4448, 493.5, 499.7, 1010, 1041)]
+    lips += [box(4362.3, 4366.5, 499.7, 519, 1010, 1041), box(4433.5, 4437.7, 499.7, 519, 1010, 1041)]
+    rolls = [rod('x', 520, 1030, 10, 4350, 4450), rod('x', 520, 1050, 10.9, 4350, 4450)]
+    low = c.add(
+        'Slit block',
+        'base',
+        [box(4366.5, 4433.5, 493.5, 519, 1010, 1038.9), *lips],
+        'mill',
+        AL,
+        cut=rolls,
+        note='matt black paint, black anodising shines at 1080 nm. The strip runs through 2 mm of air to the rolls, which close the way',
+    )
+    up = c.add(
+        'Slit cover',
+        'base',
+        [box(4352, 4448, 493.5, 499.7, 1041, 1066), box(4362.3, 4437.7, 499.7, 520, 1041, 1066)],
+        'mill',
+        AL,
+        cut=rolls[1],
+        note='matt black paint',
+    )
+    for b, z in ((low, 1022), (up, 1058)):
+        for x in (4380, 4420):
+            c.screw('M3', 12, (x, 492, z), (0, 1, 0), [front, b])
+    fill = c.add(
+        'Deck filler',
+        'base',
+        [box(4636.2, 4676.8, 525.2, 606, FLOOR, DECK), box(4676.8, 4709, 560.3, 606, FLOOR, DECK)],
+        'mill',
+        AL,
+        note='closes the floor below the walls',
+    )
+    c.hold(fill, 'shelf', 'two M5 into the shelf panel')
+    hood = c.add(
+        'Light hood',
+        'base',
+        box(4588, 4638, 50, 170, 980, 1263),
+        'sheet',
+        'S275',
+        cut=box(4589.5, 4639, 51.5, 168.5, 979, 1261.5),
+        note='black inside, open below. Smoke, cables and air hose turn twice in it',
+    )
+    c.hold(hood, east, 'folded edge, eight M3')
+    ring = [
+        c.add(
+            'Fibre ring',
+            'base',
+            b,
+            'print',
+            'POM-C',
+            cut=rod('x', 100, 1300, 17.5, 4639, 4652),
+            note='black, two halves that close round the collimator',
+        )
+        for b in (box(4639.5, 4651.5, 72, 128, 1272, 1300), box(4639.5, 4651.5, 72, 128, 1300, 1328))
+    ]
+    for r, z in zip(ring, (1277, 1323)):
+        for y in (78, 122):
+            c.screw('M3', 16, (4651.5, y, z), (-1, 0, 0), [r, east], sink=3)
+    # one hole for each cable, or light gets through beside it. Which one goes where: electrical/gland.csv
+    bores, z = [], 1062.0
+    for wide in (8.2, 7, 7, 7, 7, 6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 5.4):
+        bores.append(rod('x', 145, round(z + 4.3 + wide / 2, 1), wide / 2, 4639, 4652))
+        z += 4.3 + wide
+    bores += [rod('x', 134, 1082 + 24 * i, 2.5, 4639, 4652) for i in range(5)]  # thin cables without a plug
+    for y0, y1 in ((122, 145), (145, 168)):
+        g = c.add(
+            'Cable gland',
+            'base',
+            box(4639.5, 4651.5, y0, y1, 1052, 1208),
+            'print',
+            'POM-C',
+            cut=[b for b in bores if y0 <= b[2] + b[7] and b[2] - b[7] <= y1],
+            note='black, two halves with 12 holes in their seam, the first one with 5 more. One cable in each, foam rubber round it',
+        )
+        for z in (1057, 1203):
+            c.screw('M3', 16, (4651.5, (y0 + y1) / 2, z), (-1, 0, 0), [g, east], sink=3)
 
 
 def press(c):
@@ -1191,7 +1391,7 @@ def port(c):
 def floor(c):
     """What makes noise, heat and dust stands on the floor below the shelf."""
     g = 'floor'
-    p = c.add('Floor plate', 'base', box(4806, 5894, 90, 700, 20, 28), 'mill', AL)
+    p = c.add('Floor plate', 'base', box(4806, 5894, 90, 800, 20, 28), 'mill', AL)
     c.hold(p, 'floor', 'on six rubber feet')
     # a source made for welding, set to 300 W. Its fans blow along y, so 100 mm stay free on both sides
     s = c.buy('Laser source', 'base', box(4850, 5138, 200, 457, 29, 158.5), 'fibre laser 800 W')
@@ -1204,7 +1404,7 @@ def floor(c):
     c.hold(legs, p, 'eight M6')
     f = c.buy('Filter box', 'base', box(5480, 5780, 120, 420, 28, 528), 'filter box')
     c.hold(f, p, 'four M6')
-    fan = c.buy('Filter fan', 'base', box(5580, 5680, 220, 320, 530, 570), 'M36', note='M36F, printed wheel')
+    fan = c.buy('Filter fan', 'base', box(5570, 5690, 210, 330, 530, 570), 'M36', note='M36F, printed wheel')
     c.hold(fan, f, 'four M4')
     h = c.buy('Air pump head', 'base', box(5480, 5640, 450, 570, 60, 220), 'air pump head')
     m = c.buy('Air pump motor', 'base', box(5642, 5719, 480, 540, 110, 170), 'M60')
@@ -1212,8 +1412,20 @@ def floor(c):
     c.hold(sk, p, 'on four rubber feet')
     c.hold(h, sk, 'four M5')
     c.hold(m, h, 'flange with four M4')
-    t = c.buy('Air tank', 'base', rod('x', 640, 110, 50, 5480, 5880), 'air tank 5 l')
+    t = c.buy('Air tank', 'base', rod('x', 690, 132, 100, 5480, 5880), 'air tank 11 l')
     c.hold(t, p, 'two straps')
+    sv = c.buy(
+        'Safety valve', 'base', rod('z', 5560, 690, 10, 232, 282), 'safety valve 8.5 bar', note='cannot be shut off'
+    )
+    c.hold(sv, t, 'screwed into the tank')
+    dr = c.buy(
+        'Tank drain',
+        'base',
+        box(5880, 5893, 683, 697, 32, 60),
+        'drain valve G1/4',
+        note='a person lets the water out once a week',
+    )
+    c.hold(dr, t, 'at its lowest place')
     v = c.buy('Air dryer and valves', 'base', box(5740, 5860, 450, 560, 60, 260), 'air dryer and valve set')
     c.hold(v, p, 'on a small stand')
     b = c.buy(
@@ -1224,16 +1436,66 @@ def floor(c):
         note='ball valve and hose to the mill cell',
     )
     c.hold(b, v, 'screwed into its last block')
-    duct = c.add(
-        'Riser',
+    # cables, hoses and smoke go up behind the shelf, where 32 mm are free between the posts and before the guard
+    sheet = 'EN AW-5754'
+    for x0, x1 in ((5025, 5193), (5350, 5438)):
+        r = c.add(
+            'Riser',
+            'base',
+            box(x0, x1, 6, 34, 640, 1100),
+            'sheet',
+            sheet,
+            cut=box(x0 + 1, x1 - 1, 7, 33, 639, 1101),
+            note='cables and air hoses of the stations',
+        )
+        c.hold(r, 'shelf', 'three M4 into its rear bar')
+    ch = c.add(
+        'Back channel',
         'base',
-        box(4810, 4910, 870, 884, 560, 912),
-        'print',
-        'PETG',
-        kg=0.4,
-        note='hoses, fibre and cables go up in front of the shelf edge',
+        box(4660, 5885, 42, 58, 1010, 1205),
+        'sheet',
+        sheet,
+        cut=[
+            box(4659, 5886, 43, 57, 1011, 1204),
+            box(5025, 5193, 41, 44, 1020, 1100),
+            box(5350, 5438, 41, 44, 1020, 1100),
+            box(4665, 5880, 56, 59, 1190, 1206),
+        ],
+        note='cables run to the stations behind them and come out at the upper edge',
     )
-    c.hold(duct, 'shelf', 'clipped on the edge')
+    c.hold(ch, 'shelf', 'on the upright bands behind the stations')
+    s = c.add(
+        'Smoke duct',
+        'base',
+        [box(4800, 4900, 6, 34, 455, 1262), box(4800, 4852, 34, 105, 1208, 1262), box(4800, 4900, 34, 92, 455, 507)],
+        'sheet',
+        sheet,
+        cut=[
+            box(4801, 4899, 7, 33, 456, 1261),
+            box(4801, 4851, 32, 104, 1209, 1261),
+            box(4801, 4899, 32, 91, 456, 506),
+            rod('x', 78, 1235, 25, 4799, 4802),
+            rod('x', 64, 481, 25, 4898, 4901),
+        ],
+        note='flat duct behind the shelf, 25 cm2',
+    )
+    c.hold(s, 'shelf', 'three M4 into its rear bar')
+    a = c.buy(
+        'Smoke hose',
+        'base',
+        rod('x', 78, 1235, 25, 4638, 4801, 23.5),
+        'aluminium pipe 50 mm, flexible',
+        note='from the laser box to the duct',
+    )
+    c.hold(a, s, 'clip at both ends')
+    b = c.buy(
+        'Smoke hose',
+        'base',
+        [rod('x', 64, 481, 25, 4899, 5505, 23.5), rod('y', 5480 + 50, 481, 25, 39, 120, 23.5)],
+        'aluminium pipe 50 mm, flexible',
+        note='from the duct to the filter box',
+    )
+    c.hold(b, f, 'clip at both ends')
 
 
 def build():

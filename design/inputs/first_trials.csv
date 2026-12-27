@@ -1,0 +1,23 @@
+trial,cell,when,after,days,hand_hours,holds_back,why
+P12,Motors,before the cells,,2,12,(cell Motors|own motors|wiring Motors|wiring all four): .*,"measure teeth, burr and kerf of 40 pieces. The time of the laser shop stands in its delivery. Assumption"
+P13,Motors,before the cells,P12,3,20,(cell Motors|own motors|wiring Motors|wiring all four): .*,"press, coat, cure and test five stacks. Assumption"
+P14,Motors,before the cells,P13,3,24,(cell Motors|own motors|wiring Motors|wiring all four): .*,"three stators by hand, 22 turns on each pole. Assumption"
+P15,Motors,before the cells,P14,5,32,(cell Motors|own motors|wiring Motors|wiring all four): .*,"put two motors together, four speeds, two hours warm for each. Assumption"
+P22,Lathe,before the cells,,14,8,(cell Lathe|own units|wiring Lathe): .*,"12 days more than the delivery of the work says, because the bars travel first. Then we read the results. Assumption"
+P33,Mill,before the cells,W1,1,6,(cell Mill|wiring Mill): .*,"ten times from 8 to 7 bar, one pocket on a used mill. Assumption"
+P16,Mill,before the cells,W1,3,20,(cell Mill|wiring Mill): .*,"one of the used mills makes the first bars, the plate and the blanks. Assumption"
+P31,Mill,before the cells,P16,2,16,(cell Mill|wiring Mill): .*,"one pallet and four bars from a used mill, 20 blanks three times. Assumption"
+P21,Lathe,before the cells,W1,3,20,(cell Lathe|own units|wiring Lathe): .*,"a grinding shop makes ways, screw and wheels, as the trial allows while the lathe cell does not exist. A used mill makes the carriage. Assumption"
+P23,Lathe,before the cells,P21,11,8,,"336 hours day and night with a look each day. It decides the plastic of the nuts and not the cell, so no order waits for it, but the clock does"
+P32,,before the cells,W1,12,12,order: goBILDA 3501,"a used mill makes the blocks. Lead, whipping, then 336 hours day and night. The other bought screws wait for it"
+P24,Gauge,before the cells,W1,4,28,(cell Gauge|wiring Gauge): .*,"the probe is clamped to a used mill. 25 readings, a pause, 25 readings. Assumption"
+P25,Gauge,before the cells,W1,3,20,(cell Gauge|wiring Gauge): .*,"plates sawn and milled in the workshop, then moved by hand along the cone. Assumption"
+P17,Mill,with the finished cell,,,,,hits the cutters of the finished cell
+P18,Mill,with the finished cell,,,,,mills ten parts in the finished cell
+P19,Motors,with the finished cell,,,,,"the motor cell makes the motor M60F of this fan. Until it has passed, the bought extractors stay"
+P20,Mill,with the finished cell,,,,,"the motor cell makes the motor M60S, and the mill cell cuts the last ten parts of this trial. Until it has passed, a bought spindle has to stand in the cell"
+P26,,later: long mill,,,,,no part of the first line
+P27,,later: long mill,,,,,no part of the first line
+P28,,later: long mill,,,,,no part of the first line
+P29,,later: axis cell,,,,,no part of the first line
+P30,,later: axis cell,,,,,no part of the first line

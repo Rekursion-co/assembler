@@ -6,11 +6,11 @@ For the program MOSAIC Safety Designer (free from the maker). Type it in once, c
 
 **Not loaded, not tested, not released.**
 
-- Units: A10 MOSAIC M1S, A11 MI8O2, A12 MI8O2, A13 MI8O2, A14 MV0. The three MI8O2 have the node numbers 0, 1 and 2.
-- E-STOP and E-GATE: two closed contacts, simultaneity 500 ms, no manual reset in the block, no test at start-up. Test outputs: first pair of a module 13 and 14, second pair 15 and 16, and so on.
+- Units: A10 MOSAIC M1S, A11 MI8O2, A12 MI8O2, A13 MI8O2, A14 MV0, A15 MI8. The three MI8O2 have the node numbers 0, 1 and 2, the MI8 is node 0 of its own kind.
+- E-STOP and E-GATE: two closed contacts, simultaneity 500 ms, no manual reset in the block, no test at start-up. Test outputs: first pair of a module 13 and 14, second pair 15 and 16, and so on. On the MI8 they are 9 to 12.
 - OSSD DOUBLE: reset automatic, external K time monitoring on. Terminals 7 and 11 are their feedback.
 - Terminals 8 and 12 are status outputs. They are not safe and only tell the program that a cell may run.
-- Free: 1 input, 0 double outputs, 3 status outputs.
+- Free: 7 inputs, 3 pairs among them, 0 double outputs, 3 status outputs.
 
 ## For all cells
 
@@ -29,12 +29,13 @@ For the program MOSAIC Safety Designer (free from the maker). Type it in once, c
 |---|---|---|---|---|
 | M_DOORLEAF | E-GATE | A10:21 A10:22 | 3 ms filter | the laser box is open to the line when the leaf is up |
 | M_LASERCOVER | E-GATE | A10:23 A10:24 | 3 ms filter | the roof of the box comes off for cleaning |
-| M_OK | AND | ES M_LASERCOVER |  | nothing speaks against a start |
+| M_SCRAPDRAWER | E-GATE | A15:5 A15:6 | 3 ms filter | the scrap drawer comes out through the front wall and leaves an open hole into the laser box |
+| M_OK | AND | ES M_LASERCOVER M_SCRAPDRAWER |  | nothing speaks against a start |
 | M_RST | USER RESTART MONITORED | M_OK A13:17 |  | the blue button was pressed and let go after that |
 | M_RUN | AND | M_RST LINE |  | the cell may run |
 | M_POWER | DELAY falling edge | M_RUN | 1.5 s | the drives brake under control before power goes |
 | M_KF | OSSD DOUBLE | A10:5 A10:6 M_POWER A10:7 | 0.3 s external K delay | outputs of K11 and K12, their mirror contacts on terminal 7. The value is its ERROR OUT |
-| M_BEAM | AND | M_RUN M_DOORLEAF M_LASERCOVER |  | the laser may have mains: box shut |
+| M_BEAM | AND | M_RUN M_DOORLEAF M_LASERCOVER M_SCRAPDRAWER |  | the laser may have mains: box shut |
 | M_LF | OSSD DOUBLE | A10:9 A10:10 M_BEAM A10:11 | 0.3 s external K delay | outputs of the laser contactors K13 and K14, without any delay |
 | M_ST | STATUS | A10:12 M_RUN |  | relay K15. It drops at once, so the program stops the axes while power is still on |
 

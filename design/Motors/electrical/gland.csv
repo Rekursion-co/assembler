@@ -1,0 +1,18 @@
+cable,what,outside_mm,hole_mm,y,z,half
+air hose of the cutting head,"black, from the valve for the cutting air",8.0,8.2,145.0,1070.4,seam
+WM Cut X motor,4 x 0.75 mm2,6.8,7.0,145.0,1082.3,seam
+WM Cut Y motor,4 x 0.75 mm2,6.8,7.0,145.0,1093.6,seam
+WM Feed motor,4 x 0.75 mm2,6.8,7.0,145.0,1104.9,seam
+WM Stacker motor,4 x 0.75 mm2,6.8,7.0,145.0,1116.2,seam
+W Stacker lift,5 x 0.5 mm2,6.2,6.4,145.0,1127.2,seam
+WE Cut X motor,6 x 0.14 mm2,6.0,6.4,145.0,1137.9,seam
+WE Cut Y motor,6 x 0.14 mm2,6.0,6.4,145.0,1148.6,seam
+WE Feed motor,6 x 0.14 mm2,6.0,6.4,145.0,1159.3,seam
+WE Stacker motor,6 x 0.14 mm2,6.0,6.4,145.0,1170.0,seam
+WB Scrap drawer switch,4 x 0.5 mm2,5.7,6.4,145.0,1180.7,seam
+W Camera,USB,5.0,5.4,145.0,1190.9,seam
+W Laser head,3 x 0.34 mm2,4.8,5.0,134.0,1082.0,first
+W Stacker turn home,3 x 0.34 mm2,4.8,5.0,134.0,1106.0,first
+W Stacker magnet,2 x 0.75 mm2,4.8,5.0,134.0,1130.0,first
+W Cut X home,2 x 0.34 mm2,4.2,5.0,134.0,1154.0,first
+W Cut Y home,2 x 0.34 mm2,4.2,5.0,134.0,1178.0,first

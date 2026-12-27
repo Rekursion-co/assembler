@@ -5,6 +5,7 @@ Breakers, contactors, 24 V supplies and the safety circuit go into the cells cab
 
 import re
 
+import cellsafe
 from cabinets import DEEP, FAN_M3H, INSIDE_C, PLATE, ROOM_C, SIZE
 
 CF = 'cells cabinet'
@@ -53,7 +54,7 @@ def kind_of(d):
     if d['kind'] == 'module':
         return {'IB': 'input board', 'TC1': 'temperature controller', 'BUS': 'bus terminal', 'USB': None}.get(i, 'module')  # fmt: skip
     if n == 'KB':
-        return 'relay board 16' if '16' in d['part_number'] else 'relay board 4'
+        return 'relay board 4' if d['item'].endswith('4 relays') else 'relay board 16'
     if n.startswith('Heater contactor'):
         return 'AF09'
     if n.endswith('heater relay'):
@@ -146,7 +147,7 @@ def arrange(cells, front):
         laser = 'Laser source' in {d['name'] for d in cells[c].devices}
         for i in (1, 2, 3, 4) if laser else (1, 2):
             big_.put(f'K{n}{i}', 'LC1D09BD')
-    for m in ('A10', 'A11', 'A12', 'A13', 'A14'):
+    for m, _ in cellsafe.MODULES:
         big_.put(m, 'MOSAIC M1S')
     for n, c in enumerate(cells, 1):
         laser = 'Laser source' in {d['name'] for d in cells[c].devices}

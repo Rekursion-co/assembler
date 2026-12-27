@@ -4,13 +4,23 @@ The controller of the line (Electrical/Safety) has no free input and no free out
 The second one costs about the same, leaves the program of the line as it was checked, and dies in a power cut without taking the door locks of the line along.
 The line tells it "the line may run" over two contacts that exist: pole 4 of K5 (drops at once) and the row of K1 and K2 (drops 1.5 s later).
 
-Terminals: manual of the MOSAIC, 8540780 rev. 45 of 13/06/2025, page 21 (M1S), page 24 (MI8O2), page 40 and 41 (speed). MV0: data sheet of AutomationDirect.
+Terminals: manual of the MOSAIC, 8540780 rev. 45 of 13/06/2025, page 21 (M1S), page 24 (MI8O2), page 26 (MI8), page 40 and 41 (speed). MV0: data sheet of AutomationDirect.
 https://cdn.automationdirect.com/static/manuals/mosaic/manual.pdf https://cdn.automationdirect.com/static/specs/mosaicmv0.pdf
 """
 
 import celldevices
 
-MODULES = (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2'), ('A12', 'MI8O2'), ('A13', 'MI8O2'), ('A14', 'MV0'))
+MODULES = (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2'), ('A12', 'MI8O2'), ('A13', 'MI8O2'), ('A14', 'MV0'), ('A15', 'MI8'))
+INPUT = {
+    'MOSAIC M1S': (17, 19, 21, 23),
+    'MI8O2': (17, 19, 21, 23),
+    'MI8': (5, 7, 13, 15),
+}  # first terminal of each pair
+TEST = {'MOSAIC M1S': 13, 'MI8O2': 13, 'MI8': 9}  # first of the four test outputs
+OUTPUT = ('MOSAIC M1S', 'MI8O2')
+LAST = (
+    'Scrap drawer switch',
+)  # came after the others and takes what is left, so the inputs of the other cells keep their terminals
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 WARN_S = 5.0  # horn of the line: its two signals may differ for this long at each start
 PLUS = {'X24A': 'controller', 'X24B': 'contacts and locks'}  # two fuses behind the supply G0
@@ -21,16 +31,17 @@ class Controller:
     """Hands out inputs, outputs and status terminals. Two channels of a pair stand on one module and see different test outputs."""
 
     def __init__(s):
-        s.pairs = [(m, a, a + 1) for m, k in MODULES[:4] for a in (17, 19, 21, 23)]
+        s.kind = dict(MODULES)
+        s.pairs = [(m, a, a + 1) for m, k in MODULES for a in INPUT.get(k, ())]
         s.single = None
-        s.outs = [(m, a, a + 1, f) for m, k in MODULES[:4] for a, f in ((5, 7), (9, 11))]
-        s.state = [(m, t) for m, k in MODULES[:4] for t in ((12,) if k == 'MOSAIC M1S' else (8, 12))]
+        s.outs = [(m, a, a + 1, f) for m, k in MODULES if k in OUTPUT for a, f in ((5, 7), (9, 11))]
+        s.state = [(m, t) for m, k in MODULES if k in OUTPUT for t in ((12,) if k == 'MOSAIC M1S' else (8, 12))]
         s.used = 0
 
     def take(s, what, name):
         if not what:
             raise SystemExit(
-                f'the safety controller of the cells has no terminal left for {name}. Add a module to MODULES in cellsafe.py: MI8 for inputs, MO2 for outputs, MI8O2 is at its limit of four with the nodes 0 to 3'
+                f'the safety controller of the cells has no terminal left for {name}. Add a module to MODULES in cellsafe.py: MI8 for inputs, MO2 for outputs, at most four of one kind'
             )
         return what.pop(0)
 
@@ -48,7 +59,7 @@ class Controller:
     def tests(s, pair):
         """Test outputs 1 and 2 for the first pair of a module, 3 and 4 for the second, and so on."""
         m, a, _ = pair
-        k = 13 if (a - 17) // 2 % 2 == 0 else 15
+        k = TEST[s.kind[m]] + 2 * (INPUT[s.kind[m]].index(a) % 2)
         return (m, str(k)), (m, str(k + 1))
 
 
@@ -82,7 +93,9 @@ def design(cells, setting):
     for m, k in MODULES:
         w('', plus('X24A'), (m, '1'), f'supply of {m}')
         w('', (m, '4'), ZERO, f'supply of {m}')
-    for n, (m, k) in enumerate(MODULES[1:4]):  # node number of a module, manual page 39
+    for n, m in enumerate(
+        m for m, k in MODULES if k == 'MI8O2'
+    ):  # node number among modules of one kind, manual page 39
         for bit, t in ((1, '2'), (2, '3')):
             if n & bit:
                 w('', (m, '1'), (m, t), f'node number {n} of {m}')
@@ -142,7 +155,7 @@ def design(cells, setting):
         hatch = [d for d in have if d.startswith('Contact board')]  # six springs at each hatch
         other = [d for d in have if have[d]['kind'] == 'lock' and d not in locks + hatch]
         inputs[c] = dict(locks=locks, groups=[[d] for d in locks] + ([hatch] if hatch else []) + [[d] for d in other])
-        inputs[c]['pairs'] = [ctl.pair(f'{c} {g[0]}') for g in inputs[c]['groups']]
+        inputs[c]['pairs'] = [None if g[0] in LAST else ctl.pair(f'{c} {g[0]}') for g in inputs[c]['groups']]
     for c in cells:
         have = kinds[c]
         inputs[c]['reset'] = ctl.one(f'{c} reset')
@@ -154,6 +167,10 @@ def design(cells, setting):
         I['locks'].sort(key=lambda d: names.index(have[d]['part']) if have[d]['part'] in names else 9)
         if len(I['buttons']) != len(I['locks']):
             raise SystemExit(f'{c}: {len(I["locks"])} locks need as many open buttons in inputs/cell_added.csv, there are {len(I["buttons"])}')  # fmt: skip
+
+    for c in cells:
+        I = inputs[c]
+        I['pairs'] = [q or ctl.pair(f'{c} {g[0]}') for g, q in zip(I['groups'], I['pairs'])]
 
     out = {}
     for n, c in enumerate(cells, 1):
@@ -187,7 +204,7 @@ def design(cells, setting):
             )
             L[c].append((name, 'E-GATE', f'{pair[0]}:{pair[1]} {pair[0]}:{pair[2]}', 3, 'ms filter', what))
         r, o = I['reset'], I['open']
-        beam = [gates[d] for d in gates if 'aser' in d or 'leaf' in d]
+        beam = list(gates.values())  # only used in the cell of the laser: every switch of its box
         zero = []
         if 'Wheel speed sensor 1' in have:
             small = gates['Small wheel switch']
@@ -302,6 +319,7 @@ def design(cells, setting):
         K[c].append(('Reset button', '13', '14', 0, 'Reset button'))
     free = dict(
         inputs=2 * len(ctl.pairs) + len(ctl.single or []),
+        pairs=len(ctl.pairs),
         output_pairs=len(ctl.outs),
         status=len(ctl.state),
         inputs_used=ctl.used,

@@ -1,38 +1,39 @@
 name,what,volts,watts,amps,safety,item,part_number,usd,price_basis
 cells cabinet,steel cabinet 1200 x 800 x 300 mm with mounting plate,24,0.0,0.0,no,cells cabinet,775-5381,387.47,exact
-power FC,"in the power cabinet, between the filter and its contactors: feed of the cells cabinet",230,0.0,0.0,no,breaker C32 3P+N,MCB C32 3P+N,29.95,similar
+power FC,"in the power cabinet, between the filter and its contactors: feed of the cells cabinet",230,0.0,0.0,no,breaker C32 3P+N,NXB-63 3P+N C32,29.95,similar
 A10,safety controller of the four cells,24,3,0.13,yes,MOSAIC M1S,1100062 with memory card,403.66,exact
-A11,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,exact
-A12,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,exact
-A13,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,exact
+A11,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,similar
+A12,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,similar
+A13,"8 inputs, 2 double outputs",24,3,0.13,yes,MI8O2,1100010,381,similar
 A14,speed of the grinding wheel,24,3,0.13,yes,MV0,MOSAIC-MV0,459,exact
+A15,8 inputs,24,3,0.13,yes,MI8,1100020,332,exact
 K11,"contactor of the Motors cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K12,"contactor of the Motors cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K13,"contactor of the laser source, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K14,"contactor of the laser source, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
-K15,tells the program that the Motors cell may run,24,0.9,0.04,no,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-R1,residual current device of the Motors cell,230,0.0,0.0,no,residual current breaker,2 pole 40 A 30 mA type A,19.38,exact
+K15,tells the program that the Motors cell may run,24,0.9,0.04,no,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+R1,residual current device of the Motors cell,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
 K21,"contactor of the Mill cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K22,"contactor of the Mill cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
-K23,"lock relay of the Mill cell, two in series",24,0.9,0.04,yes,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-K24,"lock relay of the Mill cell, two in series",24,0.9,0.04,yes,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-K25,tells the program that the Mill cell may run,24,0.9,0.04,no,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-R2,residual current device of the Mill cell,230,0.0,0.0,no,residual current breaker,2 pole 40 A 30 mA type A,19.38,exact
+K23,"lock relay of the Mill cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K24,"lock relay of the Mill cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K25,tells the program that the Mill cell may run,24,0.9,0.04,no,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+R2,residual current device of the Mill cell,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
 K31,"contactor of the Lathe cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K32,"contactor of the Lathe cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
-K33,"lock relay of the Lathe cell, two in series",24,0.9,0.04,yes,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-K34,"lock relay of the Lathe cell, two in series",24,0.9,0.04,yes,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-K35,tells the program that the Lathe cell may run,24,0.9,0.04,no,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-R3,residual current device of the Lathe cell,230,0.0,0.0,no,residual current breaker,2 pole 40 A 30 mA type A,19.38,exact
+K33,"lock relay of the Lathe cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K34,"lock relay of the Lathe cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K35,tells the program that the Lathe cell may run,24,0.9,0.04,no,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+R3,residual current device of the Lathe cell,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
 K41,"contactor of the Gauge cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
 K42,"contactor of the Gauge cell, two in series",24,5.4,0.23,yes,LC1D09BD,LC1D09BD,70.06,similar
-K43,"lock relay of the Gauge cell, two in series",24,0.9,0.04,yes,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-K44,"lock relay of the Gauge cell, two in series",24,0.9,0.04,yes,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-K45,tells the program that the Gauge cell may run,24,0.9,0.04,no,relay 4 changeover,relay 4 changeover 24 V DC with socket and diode,15.61,similar
-R4,residual current device of the Gauge cell,230,0.0,0.0,no,residual current breaker,2 pole 40 A 30 mA type A,19.38,exact
-R5,residual current device of the laser,230,0.0,0.0,no,residual current breaker,2 pole 40 A 30 mA type A,19.38,exact
-G0,"safety circuit, computer and fans of this cabinet, stays on",230,0.0,0.0,no,supply 24 V 240 W,NDR-240-24,69,similar
-PC4,runs the four cells. Assumption: one for all. The gauge cell has its own screen in inputs/more.csv,24,20,0.85,no,small computer,RADXA-X4,142.63,exact
-A20,one line for the modules of each cell,24,2,0.1,no,RS485 port 8 lines,USB to 8 x RS485,60,guess
-cells cabinet fan 1,"in the door, blows through a filter",24,6,0.25,no,filter fan 120 mm 24 V,filter fan 120 mm 24 V,41.71,exact
-cells cabinet fan 2,"in the door, blows through a filter",24,6,0.25,no,filter fan 120 mm 24 V,filter fan 120 mm 24 V,41.71,exact
+K43,"lock relay of the Gauge cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K44,"lock relay of the Gauge cell, two in series",24,0.9,0.04,yes,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+K45,tells the program that the Gauge cell may run,24,0.9,0.04,no,relay 4 changeover,55.34.9.024 with socket and diode,15.61,similar
+R4,residual current device of the Gauge cell,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
+R5,residual current device of the laser,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
+G0,"safety circuit, computer and fans of this cabinet, stays on",230,0.0,0.0,no,supply 24 V 240 W,NDR-240-24,55.50,exact
+PC4,runs the four cells. Assumption: one for all. The gauge cell has its own screen in inputs/more.csv,24,20,0.85,no,small computer,RADXA-X4,265.99,similar
+A20,one line for the modules of each cell,24,2,0.1,no,RS485 port 8 lines,28214,35.99,exact
+cells cabinet fan 1,"in the door, blows through a filter",24,6,0.25,no,filter fan 120 mm 24 V,FK5522.024,41.71,exact
+cells cabinet fan 2,"in the door, blows through a filter",24,6,0.25,no,filter fan 120 mm 24 V,FK5522.024,41.71,exact

@@ -9,3 +9,5 @@ chips,back into the room,566,150,0.3,0,2.5,0,entry and exit
 mill,nozzle and hose,141,50,2.5,3,2.5,0,"20 m/s carries aluminium chips. 2.5: nozzle, and chips that the air speeds up"
 mill,spark trap and loaded filter,141,100,0,0,0,500,assumption
 mill,grille to the outside of the cell,141,80,0,0,2.5,0,entry and exit
+smoke,pipe and flat duct,30,47,3.6,5,2.5,0,"laser box of the motor cell to its filter box"
+smoke,spark trap and loaded filter,30,100,0,0,0,300,assumption

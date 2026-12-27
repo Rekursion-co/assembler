@@ -8,13 +8,13 @@ M1,AI8,RS485 line 1,1,6,in,ai,Cabinet thermometer,C
 M1,AI8,RS485 line 1,1,7,in,ai,Air pressure,"bar, 0 to 10"
 M1,AI8,RS485 line 1,1,8,in,ai,Leak test,"current to earth, mA"
 M2,AO8,RS485 line 1,2,1,out,ao,Stacker lift,"place, 4 to 20 mA"
-M2,AO8,RS485 line 1,2,2,out,ao,Spindle motor,"speed, 0 to 10 V"
+M2,AO8,RS485 line 1,2,2,out,ao,Spindle motor,"speed, 0 to 5 V"
 M2,AO8,RS485 line 1,2,3,out,ao,Wire brake,"pull, 0 to 20 mA"
 M2,AO8,RS485 line 1,2,4,out,ao,Cutter drive,"place, 4 to 20 mA"
 M2,AO8,RS485 line 1,2,5,out,ao,Contact drive,"place, 4 to 20 mA"
 M2,AO8,RS485 line 1,2,6,out,ao,Hand drive,"place, 4 to 20 mA"
 M2,AO8,RS485 line 1,2,7,out,ao,Laser source,"power, 0 to 10 V, never above 38 %"
-M2,AO8,RS485 line 1,2,8,out,ao,Filter fan,"speed, 0 to 10 V"
+M2,AO8,RS485 line 1,2,8,out,ao,Filter fan,"speed, 0 to 5 V"
 M3,RL8,RS485 line 1,3,1,out,rl,Stacker magnet,hold
 M3,RL8,RS485 line 1,3,2,out,rl,Leak test,puts 48 V over 100 kohm on the winding
 M3,RL8,RS485 line 1,3,9,in,di,Spindle motor,"pulses, 1 for each turn"

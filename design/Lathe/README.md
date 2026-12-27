@@ -73,9 +73,10 @@ The cell is part of the first line and is made before the other cells, because i
 
 ## Before anybody builds it
 
-- **It can hurt people.** A grinding wheel that bursts throws pieces at 30 m/s. The housing is only calculated, the hatch is not in the safety circuit ([F144](../../planning/findings.csv)).
+- **It can hurt people.** A grinding wheel that bursts throws pieces at 30 m/s. The housing is only calculated. The hatches have locks and a [safety circuit](electrical/README.md), and nobody who may judge them has signed ([F144](../../planning/findings.csv)).
 - **It can burn.** Wet aluminium chips give off hydrogen, and with steel dust they burn very hot. Each metal needs its own tray and its own coolant, and nothing checks that yet (F145).
-- Drawings, wiring and a control program are missing (F147). Many prices are guesses.
+- Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv). Many prices are guesses.
+- A person loads it from the floor of the aisle, which now ends 26 mm before the lift N01.
 - Trial P21 builds the first linear unit, P22 looks for burnt steel, P23 wears out a nut. The plan counts on them. If one fails, the first line needs the used lathe and the bought units again.
 
 ## Files

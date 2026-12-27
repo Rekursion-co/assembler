@@ -22,6 +22,7 @@ DEAD = re.compile(
     r'|planetary|bit$|syringe|load coupling|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
     r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
+    r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$)',
     re.I,
 )
