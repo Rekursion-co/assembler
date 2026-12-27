@@ -1,0 +1,727 @@
+"""The program of the four cells against simulated hardware (simcell.py): every kind of job, the played places, stops at random moments and the way back, planted faults.
+
+python test_cells.py               the default, about two minutes with three processes
+python test_cells.py --long        every played list, every fault, 60 stops for each cell
+python test_cells.py Gauge         one cell, with one line for each fault
+
+What this cannot see: whether real switches, drives and glue behave like the simulated ones. Nothing here has moved a motor.
+"""
+
+import copy, csv, json, math, multiprocessing, pathlib, random, re, sys, tempfile, time, collections as C
+
+sys.dont_write_bytecode = True
+H = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(H))
+import build_cells, cells, jobs, runtime as R, shop, simcell
+
+DT = 0.05
+rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
+SMALL = dict(sheets=2, turns=1, grind_bore=8, grind_rotor=8)
+NC = """(TEST PLATE)
+(OUTLINE, BLOCK 100 X 60 X 20)
+G17 G21 G40 G49 G80 G90
+(T1 MILL 10 E10)
+T1 M6
+S9000 M3
+G0 G54 X-20. Y-20.
+G43 H1 Z10. M8
+G0 Z5.
+G0 X-5.5 Y0
+G0 Z0.5
+G1 Z-2. F900
+G1 X105.5 F2000
+G1 Y65.5
+G1 X-5.5
+G1 Y0
+G0 Z5.
+G0 X30 Y30
+G1 Z0 F900
+G3 X30 Y30 I8. J0 Z-4
+G3 X30 Y30 I8. J0
+G0 Z5.
+(T2 DRILL 3.3 D3.3)
+T2 M6
+S8000 M3
+G0 X10 Y10
+G0 Z2
+G1 Z-20 F600
+G0 Z2
+M30
+"""
+
+
+_order = cells.Unit.order
+
+
+def told(s, r, new):
+    """The orders of a unit are written down, so that a fault can be planted just before the first one that has to notice it."""
+    if new and getattr(s.bus, 'told', None):
+        s.bus.told(s, r)
+    return _order(s, r, new)
+
+
+def fresh(s, memo):
+    """The records of a copied machine: the last line of each unit is all that a new start needs."""
+    j = R.Journal(None)
+    j.mem = copy.deepcopy(s.mem)
+    return j
+
+
+cells.Unit.order = told
+R.Journal.__deepcopy__ = fresh
+
+
+# --- the played places, read from moves.csv and not through the generator ---
+def places(cell):
+    """List -> places of all driven axes after each row, from home."""
+    p = H.parent / cell / 'data'
+    home = {r['axis']: float(r['home']) for r in rd(p / 'axes.csv')}
+    unit = {r['axis']: r['unit'] for r in rd(H / 'cells/axes.csv') if r['cell'] == cell and r['how'] == 'drive'}
+    out, at = {}, {}
+    for r in rd(p / 'moves.csv'):
+        L = out.setdefault(r['motor'], [])
+        if not L:
+            at = dict.fromkeys((f'{u}/{n}' for n, u in unit.items()), 0.0)
+        for k, v in (q.split('=') for q in r['to'].split(';') if q):
+            if k in unit:
+                at[f'{unit[k]}/{k}'] = float(v) - home[k]
+        L.append(dict(at))
+    return out
+
+
+def same(m, a, b, wide=0.0):
+    for n, z in a.items():
+        q = m.cfg['axes'][n]
+        if q.get('feed') or q.get('turns') == 'free':
+            continue
+        d = z - b[n]
+        if abs(math.remainder(d, 360.0) if q.get('round') else d) > q['creep'] + 0.06 + wide:
+            return False
+    return True
+
+
+class Rig:
+    """A cell with its person and its list, and a record of all places at which a unit has finished a move. The places come from the drives, not from the program."""
+
+    def __init__(s, cell, tray=1, seed=1, fault=None):
+        s.P, s.B, s.K, s.man = simcell.world([cell] if isinstance(cell, str) else cell, seed=seed)
+        s.name = cell if isinstance(cell, str) else cell[0]
+        s.cell, s.w = s.K[s.name], s.B.w[s.name]
+        s.w.tray = tray
+        s.S = shop.shop(s.cell)
+        s.seen, s.last, s.used, s.moves = [], {}, [], []
+        s.watch()
+        fault and fault(s)
+        simcell.up(s.P, s.B, DT)
+
+    def watch(s):
+        s.B.told = lambda m, r: s.used.append((s.B.now, m.unit, r['do'], r.get('what', ''), r))
+
+    def add(s, name, spec):
+        return s.S.add(name, spec)
+
+    def tick(s, dt=DT):
+        s.P.tick(dt)
+        s.S.tick(dt)
+        s.man.tick(s.cell)
+        for m in s.cell.m.values():
+            k = m.job, m.k
+            old = s.last.get(m.unit)
+            if m.moving and old != (k, 'moves'):
+                s.moves += [(s.B.now, n) for n in m.moving]
+                s.last[m.unit] = k, 'moves'
+            elif old and old[1] == 'moves' and k != old[0]:
+                s.last[m.unit] = k, ''
+                at = {n: s.B.d[a['drives'][0]]['p'] / a['per_mm'] for n, a in m.cfg['axes'].items()}
+                s.seen.append((m.unit, old[0][0], old[0][1], at))
+
+    def run(s, most=6000.0, until=None):
+        """'' when the list is finished, or what is wrong."""
+        t = s.B.now
+        while s.S.run() or s.S.home or s.S.going and s.S.next():
+            s.tick()
+            if until and until():
+                return ''
+            bad = s.bad()
+            if bad:
+                return bad
+            if s.S.said:
+                return s.S.said
+            if s.B.now - t > most:
+                return f'not finished after {most:.0f} s: ' + '; '.join(f'{m.name} {m.words()}' for m in s.cell.m.values() if m.job)
+        return ''
+
+    def bad(s):
+        """The sentence of the first unit that stopped by itself."""
+        for m in s.cell.m.values():
+            if m.state in ('FAULT', 'NEED_PERSON') and (m.latch or m.fault) or m.latch:
+                return f'{m.name}: {m.latch or m.fault}'
+        return ''
+
+    def anew(s):
+        """The program was ended and is started again. It knows only what stands in its files. The machine stands where it is."""
+        cfg = cells.config([s.name], s.P.m[next(iter(s.P.m))].short)
+        d = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
+        j = d / 'records'
+        j.write_text(''.join(json.dumps(r) + '\n' for r in s.P.j.mem.values()), encoding='utf-8', newline='\n')
+        L = json.loads(json.dumps(s.S.L))
+        s.B.cfg = cfg
+        s.P = simcell.Plant(cfg, s.B, j)
+        simcell.join(s.P, s.B)
+        s.cell = cells.Cell(s.name, s.P)
+        s.K = {s.name: s.cell}
+        s.man.plant = s.P
+        old, s.S = s.S, shop.shop(s.cell)
+        s.S.L, s.S.going = L, old.going
+        s.S.found()
+        s.last = {}
+
+    def go_on(s, most=120.0):
+        """A person resets, looks at the axes that the page names, starts and presses Go on."""
+        t = s.B.now
+        while s.B.now - t < most:
+            for m in s.cell.m.values():
+                if m.state in ('SAFE_OFF', 'FAULT', 'NEED_PERSON'):
+                    s.w.shut = s.w.ok = s.w.mains = True
+                    m.reset = m.reset or m.wish <= 0
+                elif m.state == 'STANDBY':
+                    m.start = True
+                elif m.state == 'READY':
+                    [m.seen(n) for n in list(m.check)]
+                    if m.hold:
+                        m.go_on()
+            s.tick()
+            if all(m.state in ('RUN', 'READY') and not m.hold and not m.check for m in s.cell.m.values()):
+                return True
+        return False
+
+
+# --- kinds of jobs ---
+def folder():
+    d = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
+    (d / 'plate.txt').write_text(NC, encoding='utf-8')  # made up here: real programs are held back, finding F04
+    return d
+
+
+def kinds(cell, long):
+    """(name, spec, tray): every kind of job of a cell."""
+    q = cells.load(cell)
+    if cell == 'Gauge':
+        L = q['played'] if long else ['bearing block', 'plate with the master rings', 'smallest part']
+        return [(l, dict(list=l, par=dict(metal='alu')), 1) for l in L] + [('steel', dict(list=L[0], par=dict(metal='steel')), 2)]
+    if cell == 'Lathe':
+        L = q['played'] if long else ['longest screw', 'short part, thick', 'ways of the shortest unit']
+        real = {}
+        for name, key, par, *_ in q['work']:
+            if par.get('passes') and key not in q['played']:
+                real.setdefault(key.split()[0], (f'real {key}', dict(list=key, par=par | dict(passes=6)), 1))
+        return [(l, dict(list=l, par=dict(metal='alu' if l.startswith('short part') else 'steel')), 2 if l.startswith('short part') else 1) for l in L] + list(real.values())  # fmt: skip
+    if cell == 'Mill':
+        B = list(jobs.blocks(q)['tool'])
+        d = str(folder())
+        out = [('from programs', dict(list='mill', pieces=1, par=dict(metal='alu', pallets=[dict(name='pallet 1', cutters=['E10', 'D3.3'], programs=['plate.txt@10,10', 'plate.txt@200,30,90'], nc=d)])), 1)]  # fmt: skip
+        few = [B[:16], B[16:], ['E10', 'P']] if long else [['E10', 'D8'], ['T4'], ['P', 'H10X']]
+        out.append(('every cutter' if long else 'three pallets', dict(list='mill', pieces=3, par=dict(metal='steel', rpm=6000, pallets=[dict(name=f'pallet {i}', dry=True, cutters=c) for i, c in enumerate(few)])), 2))  # fmt: skip
+        return out
+    L = q['played'] if long else ['M42B']
+    par = {}
+    for w in q['work']:
+        par.setdefault(w[1], w[2])
+    return [(l, dict(list=l, par=par[l] | SMALL), 1) for l in L]
+
+
+def covered(rig, spec, P):
+    """'' or the first played place that the drives did not reach, or a place that was never played."""
+    q = rig.cell.q
+    name = spec['list']
+    if name not in P:
+        return ''
+    for u, m in rig.cell.m.items():
+        if not m.cfg['axes']:
+            continue
+        rows = [at for at, r in zip(P[name], q['lists'][name]) if r[7] == u and r[3]]
+        want = [{n: z for n, z in at.items() if n in m.cfg['axes']} for at in rows]
+        got = [at for v, *_, at in rig.seen if v == u]
+        i = 0
+        for w in want:
+            old = dict.fromkeys(w, 0.0) if not i else got[i - 1]
+            if same(m, w, old):
+                continue
+            while i < len(got) and not same(m, w, got[i]):
+                i += 1
+            if i == len(got):
+                return f'{m.name} never came to {w}'
+            i += 1
+    return ''
+
+
+def runs(cell, long):
+    """Every kind of job from start to end. Every played place is reached in its order, and the program never says that something is wrong."""
+    out, P = [], places(cell)
+    K = kinds(cell, long)
+    for name, spec, tray in K:
+        rig = Rig(cell, tray)
+        why = rig.add(name, spec)
+        rig.S.going = True
+        why = why or rig.run() or covered(rig, spec, P)
+        n = rig.S.count()
+        if not why and (n['done'] != spec.get('pieces', 1) or n['scrap'] or n['left']):
+            why = f'counted {n}'
+        out += [f'{cell}, {name}: {why}'] if why else []
+    return len(K), out
+
+
+# --- one long play with copies of the machine on the way ---
+class Film:
+    """A job from start to end, with a copy of everything at many moments, so that a fault or a stop can begin anywhere without playing the start again."""
+
+    def __init__(s, cell, spec, tray, each):
+        s.cell, s.spec = cell, spec
+        rig = Rig(cell, tray)
+        rig.add('job', spec)
+        rig.S.going = True
+        s.at, last = [], -99.0
+        while not s.at or rig.S.run() or rig.S.next():
+            if rig.B.now - last >= each and not rig.cell.visit:
+                rig.B.told = None
+                s.at.append((rig.B.now, copy.deepcopy(rig)))
+                rig.watch()
+                last = rig.B.now
+            rig.tick()
+            bad = rig.bad()
+            if bad:
+                raise RuntimeError(f'{cell}: {bad}')
+        s.used, s.moves, s.seen, s.end = rig.used, rig.moves, rig.seen, rig.B.now
+
+    def before(s, t):
+        """A copy of the last moment before t."""
+        rig = copy.deepcopy(max((q for q in s.at if q[0] < t), key=lambda q: q[0], default=s.at[0])[1])
+        rig.used = []
+        rig.watch()
+        return rig
+
+
+# --- stops on the way ---
+def stops(film, n, seed):
+    """Stop, open hatch, power cut or a new start of the program at random moments, then the way back: the same places come afterwards in the same order."""
+    rng, bad = random.Random(seed), []
+    kind = C.Counter()
+    for i in range(n):
+        t = rng.uniform(1.0, film.end - 2.0)
+        rig = film.before(t)
+        while rig.B.now < t:
+            rig.tick()
+        if rig.cell.visit:
+            continue
+        how = ('stop', 'hatch', 'mains', 'new start')[i % 4]
+        kind[how] += 1
+        n0 = len(rig.seen)
+        if how == 'stop':
+            for m in rig.cell.m.values():
+                m.stop = True
+        elif how == 'hatch':
+            rig.w.shut = False
+        else:
+            rig.w.mains = False
+        for _ in range(int(rng.uniform(1.0, 4.0) / DT)):
+            rig.tick()
+        on = [k for k, q in rig.w.out.items() if q and rig.cell.q['signals'][k].get('stop') == 'off']
+        if on:
+            bad.append(f'{film.cell}, {how} at {t:.1f} s: still on: {on}')
+        if how == 'new start':
+            rig.anew()
+        lost = [m for m in rig.cell.m.values() if m.hold and 'nobody knows' in m.hold]
+        if not rig.go_on():
+            bad.append(f'{film.cell}, {how} at {t:.1f} s: does not go on: ' + '; '.join(f'{m.name} {m.words()}' for m in rig.cell.m.values() if m.state != 'READY'))  # fmt: skip
+            continue
+        if lost:
+            continue
+        goal = n0 + 6
+        why = rig.run(900.0, lambda: len(rig.seen) >= goal)
+        if why:
+            bad.append(f'{film.cell}, {how} at {t:.1f} s: {why}')
+            continue
+        for u in rig.cell.m:
+            a = [q for q in film.seen if q[0] == u]
+            b = [q for q in rig.seen if q[0] == u]
+            for x, y in zip(a, b):
+                if x[2] != y[2] or not same(rig.cell.m[u], x[3], y[3]):
+                    bad.append(f'{film.cell}, {how} at {t:.1f} s: {u} went to another place after the stop, step {y[2]}')
+                    break
+    return sum(kind.values()), bad
+
+
+def drops(film, n, seed):
+    """The job is dropped on the way: a person takes the pieces out, and the unit finds the way home over played places."""
+    rng, bad, home = random.Random(seed), [], 0
+    for i in range(n):
+        t = rng.uniform(5.0, film.end - 5.0)
+        rig = film.before(t)
+        while rig.B.now < t:
+            rig.tick()
+        if rig.cell.visit:
+            continue
+        for m in rig.cell.m.values():
+            m.stop = True
+        for _ in range(60):
+            rig.tick()
+        why = rig.S.drop()
+        rig.S.going = False
+        for m in rig.cell.m.values():
+            m.hold = ''
+        why = why or ('' if rig.go_on() else 'does not get ready') or rig.run(900.0)
+        far = [n_ for m in rig.cell.m.values() for n_, z in m.goal.items() if abs(z) > 0.1 and not m.cfg['axes'][n_].get('turns') and not m.cfg['axes'][n_].get('feed')]  # fmt: skip
+        if why and 'hand mode' in why:
+            continue  # it says so and waits for a person
+        home += 1
+        if why or far:
+            bad.append(f'{film.cell}, dropped at {t:.1f} s: {why or far}')
+    return home, bad
+
+
+# --- planted faults ---
+# Faults that no sensor of the cells shows, and what shows them instead. Everything else has to be noticed. (cell or *, words of the name, why)
+BLIND = [
+    ('*', 'Work light has no effect', 'a person sees that it is dark'),
+    ('*', 'Stack light .* has no effect', 'a person sees it, the page says the same'),
+    ('*', 'Cabinet fan has no effect', 'only when the cabinet gets too warm: its thermometer stops the cell'),
+    ('Gauge', 'Puff valve has no effect', 'no sensor: chips stay in the hole, and the ball touches them'),
+    ('Lathe', 'Seal air has no effect', 'no sensor: coolant creeps into the bearings of the spindle'),
+    ('Lathe', 'Coolant level stuck at 1', 'the flow switch stops the wheel when the tank is empty'),
+    ('Mill', 'Air valves cone air has no effect', 'no sensor: a chip in the cone shows in the length of the cutter, if it lies thick'),
+    ('Mill', 'Air valves seal air has no effect', 'no sensor: oil mist and dust creep into the bearings of the spindle'),
+    ('Mill', 'Oil mist unit has no effect', 'no sensor: the cutter gets hot in steel and wears out sooner'),
+    ('Mill', 'Filter thermostat stuck at 1', 'nothing: somebody has to warm it now and then and look'),
+    ('Mill', 'Air pressure stuck at 1', 'without air no tool comes free, and Tool released shows it'),
+    ('Gauge', 'Air pressure stuck at 1', 'no second sensor: the pump never starts and nothing blows'),
+    ('Gauge', 'Cutter air valve has no effect', 'no sensor: the cutter gets warm and wears out sooner'),
+]
+
+
+ALSO = {'Turret lock': ['Turret pin sensor']}  # another signal shows it
+
+
+def plan(film):
+    """Every fault that this cell can have: (name, how to plant it, when it has to be there, words of which one must be in the sentence)."""
+    q, out = film.at[0][1].cell.q, []
+    sig, w0 = q['signals'], film.at[0][1].w
+
+    def first(n, wrong):
+        """The first order that sees a value that does not fit. A guard counts from its beginning."""
+        return next((t for t, _, do, what, r in film.used if what == n and do in ('prove', 'guard', 'within', 'squeeze', 'touch') and wrong(do, r)), None)  # fmt: skip
+
+    def add(name, plant, t, *words):
+        out.append((name, plant, t, words))
+
+    stick = lambda n, v: lambda rig: rig.w.stuck.update({n: v})
+    for n, s in sig.items():
+        k = s['kind']
+        if n in ('Cell may run', 'Power is on', 'Cabinet thermometer'):
+            continue
+        if k in ('di', 'turns'):
+            for v in (0, 1):
+                t = first(n, lambda do, r: do in ('prove', 'guard') and bool(r['want']) != bool(v) or do == 'touch' and not v)
+                if t is None and v == 0 and any(do == 'keep' and n in sig[what].get('proof', ()) for _, _, do, what, _ in film.used):
+                    t = 0.0
+                if t is None and ' code ' in n:
+                    continue  # shows only with the other tray: tray() plants it
+                add(f'{n} stuck at {v}', stick(n, ('pulses' if v else False) if k == 'turns' else bool(v)), t, n)
+        elif k in ('ai', 'current', 'lag', 'spindle'):
+            band = lambda v: lambda do, r: do in ('within', 'guard') and not r.get('low', -9e9) <= v <= r.get('high', 9e9) or do in ('squeeze', 'touch') and v < r['low'] or do == 'squeeze' and r.get('high') is not None and v > r['high']  # fmt: skip
+            for v in (0.0, s['full']):
+                t = first(n, band(v))
+                if t is None and k in ('spindle', 'lag') and v:
+                    continue  # nobody turns it on in this job
+                add(f'{n} shows {v:g} all the time', stick(n, v), t, n)
+            if k == 'ai':
+                t = first(n, lambda do, r: True)
+                add(f'{n}: wire broken', lambda rig, n=n: rig.w.wire.update({n: 0}), t, n)
+        elif k == 'heat':
+            add(f'{n}: wire broken', lambda rig, n=n: rig.w.wire.update({n.split()[0] + ' heater': 1}), 5.0, n.split()[0] + ' heater')
+        elif k in ('do', 'dial'):
+            t = 0.0 if any(do == 'keep' and what == n for _, _, do, what, _ in film.used) else next((t for t, _, do, what, r in film.used if what == n and do in ('put', 'dial') and r.get('v') != 'off' and r.get('value', 1)), None)  # fmt: skip
+            see = [n, *ALSO.get(n, ()), *s.get('proof', ()), *(p for e, x in sig.items() if x.get('enable') == n for p in x.get('proof', ()))]
+            add(f'{n} has no effect', lambda rig, n=n: rig.w.dead.add(n), t, *see)
+    # drives
+    axes = {n: a for u in q['units'].values() for n, a in u.items()}
+    for n, a in axes.items():
+        T = [t for t, x in film.moves if x == n]
+        short = n.split('/')[1]
+        if T:
+            block = lambda rig, a=a: [rig.B.d[d].update(stuck=True) for d in a['drives']]
+            add(f'{short} is blocked', block, T[0], short)
+            fail = lambda rig, a=a: rig.B.d[a['drives'][0]].update(err='overload')
+            add(f'the drive of {short} reports a fault', fail, T[-1], short, 'drive')
+        if a.get('edge') is not None:
+            add(f'the home switch of {short} is dead', lambda rig, n=n: rig.w.dead.add(f'{n} home'), 'cold', short)
+        if len(a['drives']) > 1 and T:
+            add(f'one of two drives of {short} is blocked', lambda rig, a=a: rig.B.d[a['drives'][1]].update(stuck=True), T[0], short)
+    # what is missing, broken or open
+    at = lambda what: next((t for t, _, d, x, r in film.used if x == what and (d == 'prove' and r['want'] or d in ('squeeze', 'touch') or d == 'within' and sig[what]['kind'] == 'ai')), None)  # fmt: skip
+    gone = lambda *g: lambda rig: rig.w.gone.update(g)
+    for name, g, t, words in GONE[film.cell]:
+        add(name, gone(g), at(t) if t in sig else t, *words)
+    for n, s in sig.items():
+        if s['kind'] in ('spindle', 'dial') and any(what == n and do == 'dial' and r['value'] for _, _, do, what, r in film.used):
+            t = next(t for t, _, do, what, r in film.used if what == n and do == 'dial' and r['value'])
+            if s['kind'] == 'spindle':
+                add(f'{n} is too slow', lambda rig, n=n: rig.w.slip.update({n: 0.6}), t, n)
+                add(f'{n} runs too fast', lambda rig, n=n: rig.w.slip.update({n: 1.4}), t, n)
+                add(f'{n} falls back while it works', lambda rig, n=n: rig.w.slip.update({n: 0.5}), t + 30.0, n)
+    for i, f in enumerate((0.2, 0.5, 0.8)):
+        add(f'a hatch opens, {i + 1}', lambda rig: setattr(rig.w, 'shut', False), film.end * f, 'hatch')
+        add(f'the mains fail, {i + 1}', lambda rig: setattr(rig.w, 'mains', False), film.end * f, 'contactor', 'safety controller')
+    for name, plant, t, words in MORE.get(film.cell, lambda f: [])(film):
+        add(name, plant, t, *words)
+    return out
+
+
+GONE = dict(
+    Gauge=[
+        ('the part is missing', 'part', 'Grip motor current', ['Grip', 'part']),
+        ('the hose of the suction is off', 'hose', 'Suction switch', ['Suction switch']),
+    ],
+    Lathe=[
+        ('the work is missing', 'part', 'Tail motor current', ['work', 'Tail']),
+        ('the hose of the coolant is off', 'hose', 'Coolant flow', ['Coolant']),
+        ('no coolant in the tank', 'coolant', 0.0, ['Coolant']),
+    ],
+    Mill=[
+        ('the pallet is missing', 'pallet', 'Pallet sensor', ['Pallet', 'pallet']),
+        ('the pallet lies crooked', 'crooked', 'Pallet seated', ['Pallet', 'pallet']),
+        ('a cutter is not in its clip', 'tool', 'Tool held', ['Tool held']),
+        ('a cutter broke', 'broken', 'Tool setter', ['setter']),
+        ('fire in the filter', 'fire', 0.0, ['Filter thermostat']),
+        ('no water for the spindle', 'water', 'Spindle water', ['Spindle water']),
+        ('the hose of the suction is off', 'hose', 'Suction switch', ['Suction switch']),
+    ],
+    Motors=[
+        ('no sheet under the magnet', 'sheet', 'Stacker lift lag', ['Stacker', 'sheet']),
+        ('the strip is at its end', 'strip', 'Strip sensor', ['Strip sensor']),
+        ('the laser has a fault', 'laser', 'Laser source fault', ['Laser source']),
+        ('the leaf of the laser box stands open', 'leaf', 'Laser has mains', ['Laser has mains']),
+        ('the laser head stands too high', 'flat', 'Laser head', ['Laser head']),
+        ('the hand grips nothing', 'part', 'Hand drive lag', ['Hand drive lag']),
+        ('the wire is torn', 'wire', 'Wire sensor', ['Wire sensor']),
+        ('a screw is missing', 'screw', 'Driver motor current', ['Driver']),
+        ('the motor has no torque', 'torque', 'Load cell', ['Load cell']),
+    ],
+)
+
+
+def more_motors(film):
+    used = lambda n, do: next(t for t, _, d, x, r in film.used if x == n and d in do)
+    beam = used('Laser source beam', ('put',))
+
+    def power(rig):
+        """Somebody asks for 500 W in place of 300 W, although the tables of the cell do not allow it."""
+        for m in rig.cell.m.values():
+            for L in m.cfg['recipe'].values():
+                for r in (r for q in L.values() for r in q if r['what'] == 'Laser source power' and r.get('value')):
+                    r['value'] = 5.0
+
+    def empty(rig):
+        rig.w.leak, rig.w.bar = 0.2, 6.5
+
+    return [
+        ('no air before a cut', empty, used('Laser head', ('within',)), ['Air pressure']),
+        ('the air goes away during the cut', lambda rig: setattr(rig.w, 'leak', 2.0), beam, ['Air pressure']),
+        ('the power of the laser is set too high', power, beam - 0.2, ['300 W']),
+        ('the heater of the press is open', lambda rig: rig.w.dead.add('Press heater relay'), 45.0, ['Press heater']),
+        ('the relay of the press heater sticks', lambda rig: rig.w.stuck.update({'Press heater relay': True}), film.end * 0.5, ['Press']),
+        ('the relay of the oven heater sticks', lambda rig: rig.w.stuck.update({'Oven heater relay': True}), film.end * 0.5, ['Oven']),
+    ]
+
+
+def more_mill(film):
+    n = [t for t, _, d, x, r in film.used if x == 'Air pressure' and d == 'prove']
+    low = lambda v: lambda rig: setattr(rig.w, 'air', lambda: v)
+
+    def blind(rig):
+        rig.w.stuck['Air pressure'] = True
+        rig.w.air = lambda: 0.0
+
+    return [
+        ('no air, and its switch stuck at 1', blind, n[1], ['Tool released', 'Tool held']),
+        ('the motor cell is switched off, no air at the start', low(0.0), 0.0, ['Air pressure']),
+        ('too little air before a tool change', low(5.8), n[1], ['Air pressure']),
+        *tray('Bin code')(film),
+    ]
+
+
+def other(rig):
+    rig.w.tray = 2 if rig.w.tray == 1 else 1
+
+
+def tray(n):
+    """A code that always shows its tray is noticed as soon as the other tray stands in."""
+
+    def both(film):
+        nr = film.at[0][1].w.tray
+
+        def lies(rig):
+            rig.w.stuck[f'{n} {nr}'] = True
+            other(rig)
+
+        def dumb(rig):
+            rig.w.stuck[f'{n} {3 - nr}'] = False
+            other(rig)
+
+        return [
+            ('the wrong tray', other, 0.0, [n]),
+            (f'the wrong tray, and {n} {nr} stuck at 1', lies, 0.0, [n]),
+            (f'the wrong tray, and {n} {3 - nr} stuck at 0', dumb, 0.0, [n]),
+        ]
+
+    return both
+
+
+def more_lathe(film):
+    out = tray('Tray code')(film)
+    t = next((t for t, _, do, x, r in film.used if x == 'Coolant flow' and do == 'prove' and r['want']), None)
+    if t is not None:
+
+        def dry(rig):
+            rig.w.stuck['Coolant level'] = True
+            rig.w.gone.add('coolant')
+
+        out.append(('no coolant, and its level switch stuck at 1', dry, t, ['Coolant flow']))
+    return out
+
+
+MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=tray('Cassette code'))
+
+
+def plant(film, fault, wait=420.0):
+    """'' when the cell stopped safely and said something true, or what went wrong."""
+    name, put, t, words = fault
+    if t == 'cold':  # it is there before the cell is switched on
+        rig, t = Rig(film.cell, film.at[0][1].w.tray, fault=put), 0.0
+        rig.add('job', film.spec)
+        rig.S.going = True
+    else:
+        rig = film.before(t)
+        put(rig)
+    while rig.B.now < t + wait:
+        rig.tick()
+        opened = not rig.w.power() and not rig.cell.visit  # a visit was planned and tells nothing
+        if rig.bad() or opened or rig.S.said:
+            break
+        if not (rig.S.run() or rig.S.next()):
+            return 'the job was finished and nobody noticed'
+    else:
+        return f'nothing happened for {wait:.0f} s'
+    said = rig.bad() or rig.S.said
+    for _ in range(int(3.0 / DT)):
+        rig.tick()
+    said = said or '; '.join(' '.join(m.words()) for m in rig.cell.m.values())
+    if not any(x in said for x in words):
+        return f'the sentence does not name it: {said}'
+    bad = [m for m in rig.cell.m.values() if m.latch or m.fault or opened]
+    for m in bad:
+        if m.state in ('RUN', 'READY') or any(rig.B.enabled(d) for a in m.cfg['axes'].values() for d in a['drives']):
+            return f'{m.name} still has power: {m.state}'
+        for k in m.lit:
+            if rig.cell.q['signals'][k].get('stop') == 'off':
+                return f'{k} is still on'
+    film.said[name] = said
+    return ''
+
+
+def faults(film, share=1, shift=0):
+    film.said = {}
+    out, F = [], []
+    film.blind, film.none = [], []
+    for f in plan(film):
+        why = next((w for c, n, w in BLIND if c in ('*', film.cell) and re.fullmatch(n, f[0])), None)
+        film.blind.append((f[0], why)) if why else film.none.append(f[0]) if f[2] is None else F.append(f)
+    F = F[shift::share]
+    film.plan = F
+    for f in F:
+        why = plant(film, f)
+        if why:
+            out.append(f'{film.cell}, {f[0]}: {why}')
+    return len(F), out
+
+
+# --- the queue ---
+def queue(cell):
+    """Counts, refuses what was never played, and keeps its list over a new start."""
+    out = []
+    d = folder() / 'list'
+    rig = Rig(cell)
+    rig.S = shop.shop(rig.cell, d)
+    n = rig.S.first_line() if hasattr(rig.S, 'first_line') else None
+    q = rig.cell.q
+    if n and n['can'] + n['cannot'] != len(q['work']) and cell != 'Mill':
+        out.append(f'{cell}: {n} of {len(q["work"])} jobs')
+    if not rig.S.add('x', dict(list='never played', par={})):
+        out.append(f'{cell}: takes a job that was never played')
+    again = shop.shop(rig.cell, d)
+    if [r['state'] for r in again.L] != [r['state'] for r in rig.S.L]:
+        out.append(f'{cell}: the list on the disk is another one')
+    return n, out
+
+
+# --- all together ---
+FILM = dict(
+    Gauge=[('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1, 2.0)],
+    Lathe=[
+        ('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1, 2.0),
+        ('short part, thick', dict(list='short part, thick', par=dict(metal='alu')), 2, 2.0),
+    ],
+    Mill=[('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2, 2.0)],  # fmt: skip
+    Motors=[('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545) | SMALL), 1, 12.0)],
+)
+
+
+def work(job):
+    cell, what, long, show = job
+    t = time.time()
+    out = dict(cell=cell, what=what, n=0, bad=[], text='')
+    if what == 'runs':
+        out['n'], out['bad'] = runs(cell, long)
+    elif what == 'queue':
+        n, out['bad'] = queue(cell)
+        out['n'], out['text'] = 1, str(n)
+    else:
+        i = int(what)
+        film = Film(cell, *FILM[cell][i][1:3], FILM[cell][i][3])
+        a, bad = stops(film, 60 if long else 16, 7 + i)
+        b, bad2 = drops(film, 20 if long else 5, 11 + i)
+        n, bad3 = faults(film) if long or cell != 'Motors' else faults(film, 3)
+        out.update(n=n, plan=[f[0] for f in film.plan], none=film.none, stops=a, drops=b, bad=bad + bad2 + bad3, name=FILM[cell][i][0])
+        if show:
+            out['text'] = '\n'.join(f'  {k}: {v}' for k, v in [*film.said.items(), *((n, f'NOT SEEN, {w}') for n, w in film.blind)])  # fmt: skip
+    out['s'] = time.time() - t
+    return out
+
+
+def main():
+    long, show = '--long' in sys.argv, [c for c in cells.CELLS if c in sys.argv]
+    names = show or cells.CELLS
+    J = [(c, str(i), long, bool(show)) for c in names for i in range(len(FILM[c]))]
+    J += [(c, w, long, bool(show)) for c in names for w in ('runs', 'queue')]
+    bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
+    with multiprocessing.get_context('spawn').Pool(3) as pool:
+        for r in pool.imap_unordered(work, J):
+            bad += r['bad']
+            if r['what'] == 'runs':
+                print(f"{r['cell']}: {r['n']} kinds of jobs from start to end, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'queue':
+                print(f"{r['cell']}: the list of work {r['text']}")
+            else:
+                none[r['cell']].append(set(r['none']))
+                seen[r['cell']] |= set(r['plan'])
+                miss = sum(1 for b in r['bad'] if b.split(', ', 1)[1].split(':')[0])
+                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {r['stops']} stops, {r['drops']} dropped jobs, {miss} wrong ({r['s']:.0f} s)")  # fmt: skip
+                r['text'] and print(r['text'])
+    for c, L in none.items():  # a signal that one kind of job does not use must be used by another one
+        bad += [f'{c}, {n}: no order of any job looks at it' for n in sorted(set.intersection(*L) - seen[c])]
+    print(*bad, sep='\n')
+    print('test_cells.py:', 'all fine' if not bad else f'{len(bad)} wrong')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

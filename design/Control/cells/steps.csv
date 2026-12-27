@@ -91,6 +91,7 @@ Mill,,,start,,,,,,spin,Suction motor,9000,,,,
 Mill,,,hatch,hatch opens,,,,before,person,,,,,,"Take the finished pallet out of the store and push {pallet} in. Shut the hatch"
 Mill,,,swap,pallet down on the pin,,,,after,prove,Pallet sensor,1,,,,
 Mill,,,swap,clamped,,,,before,prove,Pallet seated,1,,,,
+Mill,,,swap,clamped,,,,before,prove,Pallet sensor,0,,,,
 Mill,,,swap,clamped,,,,after,squeeze,Clamp motor current,0.3,clamp_N*0.9,,,
 Mill,,,swap,clamped,,,,after,guard,Clamp motor current,,clamp_N*0.6,,,The bars do not hold the pallet any more: stop and look at the clamp
 Mill,,,swap,clamped,,,,after,guard,Pallet seated,1,,,,

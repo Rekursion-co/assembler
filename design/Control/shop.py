@@ -342,7 +342,7 @@ class Flow(Shop):
         go = {n: z for n, z in m.goal.items() if n not in still}
         if any(abs(z - spec['at'][n]) > A[n]['creep'] + 0.05 for n, z in go.items()):
             w = cells.ways(q, c['unit'], r['spec']['list'])
-            here = {n: go[n] for n in w.names}
+            here = w.snap({n: go[n] for n in w.names}, {n: A[n]['creep'] for n in w.names})
             way = w.route(here, {n: spec['at'][n] for n in w.names})
             if way is None:
                 return f'no played way from where it stands to the start of row {c["a"] + 1}'

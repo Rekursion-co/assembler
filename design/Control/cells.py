@@ -17,6 +17,7 @@ import runtime as R, jobs, track
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
+BESIDE = 5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
 TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
 STILL = 1.2  # s without a pulse: it stands
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
@@ -25,9 +26,16 @@ LIFT_S = 0.6
 WHOLE = ('person', 'ask', 'stay')  # orders that wait for somebody and have no time limit
 
 
+class Table(dict):
+    """The file of a cell. Nobody changes it, so copies of a machine share it."""
+
+    def __deepcopy__(s, memo):
+        return s
+
+
 @functools.lru_cache(None)
 def load(cell, folder=None):
-    q = json.loads((pathlib.Path(folder or H / 'cells') / f'{cell}.json').read_text(encoding='utf-8'))
+    q = Table(json.loads((pathlib.Path(folder or H / 'cells') / f'{cell}.json').read_text(encoding='utf-8')))
     q['ways'] = {}
     return q
 
@@ -97,6 +105,9 @@ class Ways:
         s.rooms = s.boxes(rooms)
         s.graph = None
 
+    def __deepcopy__(s, memo):
+        return s
+
     def _fold(s, v):
         v = round(v - s.fold[1], 3) % s.fold[2]
         return 0.0 if v > s.fold[2] - 0.05 else v
@@ -163,6 +174,19 @@ class Ways:
                         if w < near[a].get(b, 9e9):
                             near[a][b] = w
         s.graph = N, near
+
+    def snap(s, a, creep):
+        """The played place that belongs to a. An axis that stopped on a force stands a little beside it, at most its creep."""
+        np = s.np
+        if s.plain:
+            return Ways(s.names, s.plain).snap(a, creep)
+        A, w = (np.array([q[n] for n in s.names], float) for q in (a, creep))
+        j = np.where(s.on(A, w + TIGHT))[0]
+        if not len(j) or s.on(A, np.full(len(w), TIGHT)).any():
+            return a
+        F = np.array([s._foot(i, A[None])[0] for i in j])
+        f = F[abs(F - A).sum(1).argmin()]
+        return a | {n: float(z) for n, z, c in zip(s.names, f, w) if c}
 
     def route(s, a, b):
         """Shortest way over played pieces from a to b, as places after a. None: there is none."""
@@ -456,6 +480,8 @@ class Notes:
         s.j, s.unit = j, unit
 
     def __getattr__(s, n):
+        if n == 'j' or n.startswith('__'):
+            raise AttributeError(n)  # a copy is being made
         return getattr(s.j, n)
 
     def put(s, **r):
@@ -468,12 +494,13 @@ class Unit(R.Machine):
         s.sig = s.q['signals']
         s.cell = None
         s.spec = None
-        s.guards, s.regs, s.pulse = {}, {}, {}
+        s.guards, s.regs, s.pulse, s.reg_t = {}, {}, {}, {}
         s.lit = set()  # outputs that stay on only while the unit works
         s.tau = 0.0
         s.run = None  # the way that several axes go together just now
         s.re = None  # orders that come first after a stop
         s.re_new = True
+        s.swing = None  # the axis that was on its way over its home switch when the unit stopped
         s.lifted = None
         s.marks = []
         s.results = []
@@ -490,7 +517,7 @@ class Unit(R.Machine):
         if spec and r.get('job'):
             s.job, s.k, s.trail = r['job'], r['step'], None
             s.cooked = [s.k, r.get('order', 0), None]
-            s.tau = r.get('tau', 0.0)
+            s.tau, s.swing = r.get('tau', 0.0), r.get('swing')
             s.marks, s.results = r.get('marks', []), r.get('results', [])
             s.acted = s.k
             s.hold = 'the program was started anew in the middle of this job'
@@ -540,6 +567,7 @@ class Unit(R.Machine):
             tau=round(s.run.now if s.run else s.tau, 4),
             marks=s.marks[-4:],
             results=s.results,
+            swing=s.swing,
         )
 
     def way(s, m):
@@ -570,11 +598,15 @@ class Unit(R.Machine):
             if off and inside(at, [(lo, hi)]):
                 go = [p for p in ({**at, off: node[off]}, node) if any(abs(p[n] - at[n]) > 0.004 for n in p)]
                 break
-        L = s.ways.route(go[-1] if go else at, dict.fromkeys(at, 0.0))
+        L = s.ways.route(go[-1] if go else s.ways.snap(at, s.slack), dict.fromkeys(at, 0.0))
         if L is None:
             return None
         turn = {n for n, a in A.items() if a.get('feed') or a.get('turns') == 'free'}
         return dict(list=s.spec['list'], par=s.spec.get('par', {}), home=True, route=go + L, at={n: 0.0 if n in turn else z for n, z in s.goal.items()})  # fmt: skip
+
+    @property
+    def slack(s):
+        return {n: s.cfg['axes'][n]['creep'] for n in s.ways.names}
 
     def lost(s):
         L = s.cfg['moves'].get(s.job) or ()
@@ -888,6 +920,14 @@ class Unit(R.Machine):
                     s.lit.discard(n)
         s.regs, s.guards = {}, {}
 
+    def _run(s, seq):
+        if s.swing and not s.refs and s.job != R.BY_HAND:
+            A = s.cfg['axes']
+            s.goal[s.swing] = 0.0  # it stands beside its home by the swing at most, and swings again now
+            s.refs = [n for n, a in A.items() if 'edge' in a and abs(s.goal[n]) < 0.1 and (n == s.swing or any(s.bus.unsure(d) for d in a['drives']))]  # fmt: skip
+            s.phase = 0
+        super()._run(seq)
+
     # --- moves ---
     def veto(s, to):
         if s.job == R.BY_HAND:
@@ -898,15 +938,28 @@ class Unit(R.Machine):
         a = {n: plan[n] if abs(plan[n] - s.goal[n]) <= A[n]['creep'] + 0.05 else s.goal[n] for n in s.ways.names}
         b = a | {n: z for n, z in to.items() if n in a}
         m = L[s.k]
+        if s.k == 0 and (s.spec or {}).get('route'):
+            a = s.ways.snap(a, s.slack)
+            b = a | {n: z for n, z in to.items() if n in a}
         if 'way' in m:
             box = [m['way']['room']] if 'room' in m['way'] else s.rooms
             if not box or not all(
                 inside(p, box) for p in (a, b, *(dict(zip(s.way(m).names, p)) for p in s.way(m).points))
             ):
                 return 'this way leaves the room that was played on the computer: the job must not run'
-        elif not s.ways.free(a, b, dict.fromkeys(a, TIGHT)):
+        elif not s.ways.free(a, b, dict.fromkeys(a, TIGHT)) and not s.beside(plan, a, b):
             return f"{m['what']}: this way was never played on the computer, the job must not run"
         return s.cell.clear(s, m) if s.cell else ''
+
+    def beside(s, plan, a, b):
+        """After a stop on the way. Each axis runs out on its own ramp, so the unit may stand a little beside its line. From there to the end it only comes nearer to the line."""
+        p = {n: plan[n] for n in a}
+        far = sum((b[n] - p[n]) ** 2 for n in a)
+        if not far:
+            return False
+        u = min(max(sum((a[n] - p[n]) * (b[n] - p[n]) for n in a) / far, 0.0), 1.0)
+        off = max(abs(p[n] + u * (b[n] - p[n]) - a[n]) - s.slack[n] for n in a)
+        return off <= BESIDE and s.ways.free(p, b, dict.fromkeys(a, TIGHT))
 
     def send(s, to, m):
         s.run = None
@@ -946,7 +999,12 @@ class Unit(R.Machine):
         was, job, k, on = s.state, s.job, s.k, bool(s.moving)
         if s.cell:
             s.cell.before(s, safe)
+        refs = list(s.refs or ()) if was == 'RUN' else []
+        if refs:
+            s.swing = refs[0]  # goes into the record of a stop
         super().tick(safe, dt)
+        if was == s.state == 'RUN' and not s.refs:
+            s.swing = None
         if s.state == 'RUN' and s.k != k:
             s.tau, s.run = 0.0, None
         if s.run and not s.moving:
@@ -976,6 +1034,12 @@ class Unit(R.Machine):
                     s._dial(dict(what=n, value=0.6 * s.sig[n]['full'] if v < low else 0.0), True)
                 else:
                     s._put(dict(what=n, v='on' if v < low else 'off'), True)
+                s.reg_t[n] = s.t
+            for p in s.sig[n].get('proof') or ([n] if s.sig[n]['kind'] == 'spindle' else []):
+                q = s.sig[p]
+                late = n in s.lit and s.t - s.reg_t.get(n, s.t) > q.get('most_s', 8.0)
+                if late and (s.sees(p) or 0) < (0.3 * q['full'] if q['kind'] == 'spindle' else 1):
+                    s.latch = s.latch or f"{q['say']} ({p})"
 
     def words(s):
         """State in words, and the next thing for a person: (state, sentence)."""
@@ -1114,7 +1178,7 @@ class Cell:
         v = s.visit
         if v['unit'] is not m:
             return False
-        if v['opened'] and v['done']:
+        if v['opened'] and v['done'] and all(q.state in ('READY', 'RUN') for q in s.m.values()):
             s.visit = None
             return True
         if m.release and not v['opened']:

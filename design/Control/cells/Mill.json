@@ -95,6 +95,7 @@
 {"station":"hatch","what":"hatch opens","when":"before","do":"person","say":"Take the finished pallet out of the store and push {pallet} in. Shut the hatch"},
 {"station":"swap","what":"pallet down on the pin","when":"after","do":"prove","name":"Pallet sensor","value":"1"},
 {"station":"swap","what":"clamped","when":"before","do":"prove","name":"Pallet seated","value":"1"},
+{"station":"swap","what":"clamped","when":"before","do":"prove","name":"Pallet sensor","value":"0"},
 {"station":"swap","what":"clamped","when":"after","do":"squeeze","name":"Clamp motor current","value":"0.3","low":"clamp_N*0.9"},
 {"station":"swap","what":"clamped","when":"after","do":"guard","name":"Clamp motor current","low":"clamp_N*0.6","say":"The bars do not hold the pallet any more: stop and look at the clamp"},
 {"station":"swap","what":"clamped","when":"after","do":"guard","name":"Pallet seated","value":"1"},

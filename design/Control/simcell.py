@@ -32,7 +32,7 @@ class CellBus:
                 w.axis[n] = a
                 w.unit[n] = m
                 for d in a['drives']:
-                    s.d[d] = C.defaultdict(float, p=0.0, dem=0.0, e=0.0, plan=None, rest=None, on=False, want=False, br=True, brat=-9.0, stuck=False, err='', axis=n, cell=c['cell'], per=a['per_mm'], sure=True, met=None, edge=a.get('edge'))  # fmt: skip
+                    s.d[d] = C.defaultdict(float, p=0.0, dem=0.0, e=0.0, plan=None, rest=None, on=False, want=False, br=True, brat=-9.0, stuck=False, err='', axis=n, cell=c['cell'], per=a['per_mm'], sure=a.get('edge') is None, met=None, edge=a.get('edge'))  # fmt: skip
                     s.ref[d] = (a.get('edge') or 0.0) * a['per_mm']
         for c, w in s.w.items():
             for n, q in w.q['signals'].items():
@@ -237,6 +237,7 @@ class World:
         s.rpm = C.defaultdict(float)
         s.hot = {}
         s.stuck, s.wire, s.dead = {}, {}, set()  # signal -> value, signal -> uA, outputs without effect
+        s.slip = {}  # spindle -> share of the speed that it really reaches
         s.gone = set()  # part, tool, strip, wire, screw, pallet, cap: what is missing
         s.shut, s.ok, s.mains = True, False, True
         s.bar = dict(Gauge=0.0, Motors=4.0).get(name, 0.0)
@@ -275,6 +276,7 @@ class World:
         for n, q in s.q['signals'].items():
             if q['kind'] in ('dial', 'spindle'):
                 want = s.set[n] if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable'])) else 0.0
+                want *= s.slip.get(n, 1.0)
                 up = q['full'] / 4 * dt
                 s.rpm[n] += max(-up, min(up, want - s.rpm[n]))
         if s.name == 'Gauge':
@@ -365,7 +367,7 @@ class World:
     # --- what the signals show ---
     def shown(s, n):
         if n in s.stuck:
-            return s.stuck[n]
+            return s.bus.rng.random() < 0.5 if s.stuck[n] == 'pulses' else s.stuck[n]
         q = s.q['signals'][n]
         if n == 'Cell may run':
             return s.ok and s.shut
@@ -420,7 +422,7 @@ class World:
         if n == 'Turret pin sensor':
             return not s.on('Turret lock', 0.1) and abs(math.remainder(s.z('Lathe/Turret'), 60)) < 1.0
         if n == 'Coolant flow':
-            return s.on('Pump motor run', 1.0) and 'hose' not in s.gone
+            return s.on('Pump motor run', 1.0) and not {'hose', 'coolant'} & s.gone
         if n == 'Coolant level':
             return 'coolant' not in s.gone
         if n.startswith('Tray code'):
