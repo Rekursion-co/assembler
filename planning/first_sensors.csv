@@ -1,0 +1,37 @@
+place,item,kind,instead_of,first_line,why
+H-Assembly-jig,gap sensor-120,T1,HG-C1030-P,ours,"base plate and adapter are drawn, electronics/T1/parts"
+H-Assembly-jig,gap sensor120,T1,HG-C1030-P,ours,"base plate and adapter are drawn, electronics/T1/parts"
+H-Form-press,Thickness laser,T1,HG-C1030-P,ours,"base plate and adapter are drawn, electronics/T1/parts"
+S-Reference-witness,Optical comparator,T1,ILD1220-50,ours,"base plate and adapter are drawn, electronics/T1/parts"
+E-Drive,Index head,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
+N01,Part eye,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
+N09,Part eye,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
+N10,Part eye,G1,EX-14A-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
+N02,Beam sender and receiver,G1,EX-19B-PN,ours,32 pairs. Their head is drawn: electronics/G1/holders
+N13,Gap eye0 and Gap eye1,G1,EX-19B-PN,bought,"a longer pocket fits, but nobody has drawn it. One gate saves about US$20"
+A-Datum-press,Seat switch,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+A-Service-holder,load stopnew-1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+A-Service-holder,load stopnew1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+A-Service-holder,load stopold-1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+A-Service-holder,load stopold1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+E-Drive,Park sensor,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+E-Drive,Seat sensor,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+H-Finger-jig,lock sensor-1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+H-Finger-jig,lock sensor1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+H-Stock-saw,Encoded stop,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+L-Dispatch-station,Home switch,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+N11,tray sensor,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+N18,End sensor-1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+N18,End sensor1,I1,E2S-W15 1M,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+A-Service-holder,R7,I1,PR08-2DP,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+E-Drive,R2,I1,PR08-2DP,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+H-Assembly-jig,R7,I1,PR08-2DP,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+N11,R4,I1,PR08-2DP,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
+A-Datum-press,Load cell,F1,FX293X-040B-0010-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+H-Form-press,Load cell,F1,FX293X-100A-0200-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+L-Issue-rack,scale,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+N03,loadCell,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+N14,force cell,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+S-Reference-witness,Balance-100,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+S-Reference-witness,Balance0,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+S-Reference-witness,Balance100,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
