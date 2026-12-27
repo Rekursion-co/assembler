@@ -204,6 +204,19 @@ def more(V):
         at('band clamp 12 mm')[r['machine']] += 1
     for r in table('Stages/glued.csv'):
         at('toughened epoxy')[r['machine']] += 1 / 10
+    first = {l['name']: i for i, l in reversed(list(enumerate(cost_lines()))) if l['group'] == 'material' and 'net weight' in l['what']}  # fmt: skip
+    for who, p in (('Bench', 'Stations/Bench'), ('Winding', 'Stations/Winding'), ('frame', 'Frame')):
+        light = {r['no'] for r in table('Frame/light.csv')}
+        for r in table(p + '/parts.csv'):
+            if who == 'frame':
+                if r['make'] in ('BUY', 'UNIT') or r['no'] in light:
+                    continue
+                n, w = metal(r['grade'], nums(r['size']))
+                V[first[n]][who] += f(r['kg']) * w
+            else:  # the rule of cost.py: a plate for all aluminium, and S275 for every steel with a grade
+                m = r['material']
+                n = 'aluminium cut to size' if m.startswith(('EN AW', 'alu')) else 'S275JR' if m[:1] == 'S' and 'x' not in m else m  # fmt: skip
+                V[first[n]][who] += f(r['kg_each']) * (f(r['quantity']) or 1) * (1.08 if 'cut to' in n else 1.25)
     share = C.Counter()
     for r in table('Stages/adapters.csv'):
         share[r['machine']] += f(r['volume_cm3'])
@@ -619,12 +632,25 @@ def sensors(B):
         n = sum(new.values())
         if n:
             B.add('sensors', n, each, READY, who=names(new), group='own boards', item=title[k], what=f"the price of each carries its share of the spares: {say(val(S, 'boards.all') - val(S, 'boards.factory'))} for {say(val(S, 'boards.factory'))}", how='board', maker='any board maker, files here', part_number=k, specification='panel with parts from a board house, put together here', file=f'../electronics/{k}/parts.csv ../electronics/{k}/made', source=savings('R1')['board.bare_USD']['source'], seen='page', price_is='similar')  # fmt: skip
+    more_ = {r['name']: r for r in table('Modules/N22/purchased.csv')}
+    known = {l['name']: i for i, l in reversed(list(enumerate(L)))}
+    kg = [r for r in table('Modules/N22/price.csv') if r['group'] == 'material']
+    B.add('sensors', 1, sum(f(r['USD']) for r in kg), RES, who='calibrating bench N22', group='bench N22', item='plate and bar of the bench N22', unit='lot', what=f'{len(kg)} parts made here', how='list', maker='metal merchant', file='Modules/N22/parts.csv', specification='grades and sizes in the parts list, saw cuts with 25 % more', price_is='similar')  # fmt: skip
     for r in table('Modules/N22/price.csv'):
-        if r['group'] == 'total':
+        if r['group'] != 'bought':
             continue
-        b = r['group'] == 'bought'
-        q = f(r['quantity'])
-        B.add('sensors', q, f(r['USD']) / q, READY if b else RES, who='calibrating bench N22', group='bench N22', item=r['name'].replace('_', ' '), what='' if b else 'material of a part made here', how='shop' if b else 'list', part_number=r['name'] if b else '', file='Modules/N22/README.md', specification=r['name'].replace('_', ' '), price_is=r['basis'])  # fmt: skip
+        q, p = f(r['quantity']), more_.get(r['name'], {})
+        u = link(p.get('source', ''))
+        o = to_order(known[r['name']]) if r['name'] in known else {}
+        code = re.fullmatch(r'(?:[A-Z]\w+ )?([A-Z\d][\w-]*\d[\w-]*)\b.*', r['name'])
+        x = dict(how='by need', maker='any shop')
+        if p.get('source', '').startswith('electronics/'):
+            x = dict(how='board', maker='any board maker, files here', part_number=r['name'][:2], file=f'../{p["source"]} ../electronics/{r["name"][:2]}/made')  # fmt: skip
+        elif o:
+            x = {c: o[c] for c in ('how', 'maker', 'part_number', 'source', 'seen', 'second_source')}
+        elif u:
+            x = dict(how='catalogue', maker=site(u), part_number=code[1] if code else r['name'], source=u, seen='page')
+        B.add('sensors', q, f(r['USD']) / q, READY, who='calibrating bench N22', group='bench N22', item=r['name'], unit=p.get('unit') or 'pieces', what=p.get('what', ''), specification=f"{r['name']}. {p.get('what', '')}", price_is=r['basis'], **x)  # fmt: skip
 
 
 def names(N):
@@ -657,7 +683,10 @@ def swaps(B):
                 rest -= q
             k, who, grp = CELL, f"{r['list']} cell", f"cell {r['list']}"
         if new:
-            B.add(step, n, new, k, who=who or f"in place of {r['name']}", group=grp, item=r['new_part'].split(', ')[0], what=f"in place of {r['name']}", how='shop', specification=r['new_part'], source=r['source'] if r['source'].startswith('http') else '', seen=r['seen'], price_is='similar', note=r['needs'], swap=r['name'])  # fmt: skip
+            name = r['new_part'].split(', ')[0]
+            name = B.swapped if name == 'the same screw' else name  # the row before says which one
+            B.swapped = name
+            B.add(step, n, new, k, who=who or f"in place of {r['name']}", group=grp, item=name, what=f"in place of {r['name']}", how='shop', specification=r['new_part'], source=r['source'] if r['source'].startswith('http') else '', seen=r['seen'], price_is='similar', note=r['needs'], swap=r['name'])  # fmt: skip
 
 
 def to_order(i):
@@ -669,8 +698,14 @@ def rows_of(cache={}):
     """{price line: rows of Parts/to_order.csv}. Both lists have one order. A kit has several rows for one price."""
     if not cache:
         L, i = cost_lines(), 0
+        n = C.Counter((l['group'], l['name']) for l in L)
+        fits = lambda l, r: l['group'] == r['group'] and (
+            r['item'].startswith(l['name'] + ': ')
+            or r['item'] == l['name']
+            and (n[l['group'], l['name']] == 1 or l['what'] == r['what'])
+        )
         for r in table('Parts/to_order.csv'):
-            while not (L[i]['group'] == r['group'] and (L[i]['name'] == r['item'] or r['item'].startswith(L[i]['name'] + ': '))):  # fmt: skip
+            while not fits(L[i], r):
                 i += 1
             cache.setdefault(i, []).append(r)
     return cache
@@ -800,3 +835,154 @@ def order(P, T):
     correct(B, U, V, T)
     B.U, B.V = U, V
     return B
+
+
+# ---------------------------------------------------------------- the list that somebody orders from
+
+HEAD = ('no', 'group', 'item', 'what', 'quantity', 'unit', 'who', 'how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'open', 'each_USD', 'line_USD', 'with_freight_and_reserve_USD', 'price_is', 'in_the_plan', 'trial', 'first_pieces', 'supplier', 'order_on', 'latest_order')  # fmt: skip
+KEEP = ('how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'price_is')
+
+
+def site(u):
+    m = re.match(r'https?://(?:www\.)?([^/]+)', u or '')
+    return m[1] if m else ''
+
+
+def number_of(r):
+    """The row of inputs/first_numbers.csv for a part of a cell."""
+    c = r['group'][5:] if r['group'].startswith('cell ') else ''
+    T = [t for t in table('inputs/first_numbers.csv') if t['item'] == r['item']]
+    return next((t for t in T if t['cell'] == c), None) or next((t for t in T if not t['cell']), None)
+
+
+def flat(s):
+    return re.sub(r'\s+', ' ', s).lower()
+
+
+def complete(r):
+    """Shop, part number and what is still open for a line that the study does not have."""
+    t = number_of(r)
+    r.setdefault('open', '')
+    if t:
+        r['open'] = t['open']
+        if t['like']:
+            i = next(i for i, l in enumerate(cost_lines()) if l['name'] == t['like'])
+            o = to_order(i)
+            for k in ('maker', 'part_number', 'source', 'seen', 'second_source'):
+                r[k] = o[k]
+            r['how'] = o['how']
+            r['specification'] = '; '.join(x for x in (o['specification'], r['specification']) if x)
+        else:
+            r['part_number'] = t['part_number']
+            r['source'] = t['link'] or r['source']
+    if r['how'] == 'shop' and r['part_number'][:3] in ('DIN', 'ISO'):
+        r.update(how='standard', maker='any to this standard')
+    if r['how'] == 'shop':
+        here, other = r['open'].startswith('made here'), 'in the price of' in r['open'] or r['open'].startswith('with')
+        r['how'] = 'made here' if here else 'with another line' if other else 'catalogue' if r['source'] and r['part_number'] else 'ask'  # fmt: skip
+        if here:
+            r['file'] = r['file'] or f"{r['group'][5:]}/data/parts.csv"
+        r['open'] = r['open'] or ('' if r['part_number'] else 'the page shows no number: compare the text')
+        r['maker'] = r['maker'] or site(r['source']) or 'ask'
+        r['seen'] = r['seen'] or ('page' if r['source'] else '')
+        if 'read in' in r['specification']:
+            r['seen'] = 'search'
+    elif r['how'] == 'list' and not r['maker']:
+        r['maker'] = 'parts for our own motors' if r['group'] == 'own motors' and not r['source'] else site(r['source']) or 'metal merchant'  # fmt: skip
+        r['seen'] = 'page' if r['source'] else ''
+    elif r['how'] == 'made here':
+        r['maker'] = 'parts for our own motors'
+        r['how'] = 'list'
+    if r.get('swap'):
+        r['part_number'] = r['part_number'] or r['item']
+        r['file'] = '../planning/swaps.csv'
+    return r
+
+
+def words(B, key, r):
+    """Who uses this line, with pieces."""
+    if key[0] == 'new':
+        return r['who']
+    i, P = key[1], B.P
+    N = C.Counter()
+    for w, n in [*B.U[i].items(), *B.V[i].items()]:
+        if not P.waits(w):
+            N[' '.join(x for x in w.split() if x not in P.wait)] += n
+    l = cost_lines()[i]
+    some = {'frame': 'frame of the line', 'Bench': 'solder bench'}
+    t = names(C.Counter({some.get(w, w): n for w, n in N.items()}))
+    if t and l['group'] == 'material' and l['name'].startswith('ISO'):
+        rest = f(l['quantity']) - sum(B.U[i].values())
+        t += f', frame and stages {say(rest)}' if rest > 0.5 else ''
+    if r.get('rule'):
+        t = '; '.join(x for x in (t, r['rule']) if x)
+    if t:
+        return t
+    if l['group'] == 'material':
+        return 'frame of the line' if l['name'].startswith(('frame', 'ISO')) else 'solder bench'
+    return dict(control='the three cabinets', central='the whole line', engineering='the whole line', contract='the whole line', order='frame, spare metres of a bar').get(l['group'], 'the machines that work')  # fmt: skip
+
+
+def rows(B):
+    """Lines of order.csv. The lines of the study keep their order, a kit keeps its parts."""
+    out = []
+    for key, r in B.rows.items():
+        if r['quantity'] < 1e-6 and not (r['counted'] != 'yes'):
+            continue
+        q = r['quantity']
+        base = dict(group=r['group'], what=r['what'], unit=r['unit'], who=words(B, key, r) if r['counted'] == 'yes' else '', each_USD=round(r['each_USD'], 4), line_USD=round(r['line_USD'], 2), with_freight_and_reserve_USD=round(r['all_USD'], 2) if r['counted'] == 'yes' else '', in_the_plan=r['counted'], open='', item=r['item'], quantity=q)  # fmt: skip
+        if key[0] == 'new':
+            r = complete(dict(r))
+            out.append(base | {k: r[k] for k in KEEP} | dict(open=r['open'], unit=r['unit']))
+            continue
+        l = cost_lines()[key[1]]
+        T = rows_of().get(key[1], [])
+        if T and T[0]['item'] != l['name']:  # the price of a kit stands once, above its parts
+            out.append(base | dict.fromkeys(KEEP, '') | dict(quantity=1, unit='kit', how='kit', maker='several, see the lines below', specification='one price for the lines below', price_is='similar', each_USD=round(r['line_USD'], 2)))  # fmt: skip
+        if key[1] not in rows_of() and not r['each_USD']:
+            continue  # HTD5M belt: the same metres stand in the next line
+        for o in rows_of().get(key[1], [dict.fromkeys((*KEEP, 'item', 'what', 'unit', 'line_USD'), '') | dict(item=l['name'], how='by need', maker='every shop', specification=l['what'])]):  # fmt: skip
+            kit = o['item'] != l['name']
+            x = base | {k: o[k] for k in KEEP}
+            if kit:
+                x.update(item=o['item'], what=o['what'], unit=o['unit'], quantity=kit_pieces(B, l, o), line_USD='', each_USD='', with_freight_and_reserve_USD='')  # fmt: skip
+                if not x['quantity']:
+                    continue
+            out.append(x)
+    return out
+
+
+def kit_pieces(B, l, o):
+    """Pieces of one part of a kit. Gates and hose go down with the ducts, and the parts of the winding station go with it."""
+    q, P = f(o['quantity']), B.P
+    part = o['item'].split(': ', 1)[1]
+    if l['name'] == 'Extraction':
+        n = sum(1 for r in table('Electrical/process_watch.csv') if r['by'] == 'duct' and P.waits(r['machine']))
+        q -= n if part.startswith('gate') or 'gate' in part else 40 / 12 * n if 'hose' in part else 0
+    elif l['name'].startswith('Bench and Winding') and P.waits('Winding'):
+        here = {r['item'] if 'item' in r else r['name'] for r in table('Stations/Bench/purchased.csv')}
+        q = q if any(part in h or h in part for h in here) else 0
+    return round(q, 3)
+
+
+# ---------------------------------------------------------------- dates
+
+
+def shops():
+    """Delivery times: those of the cells first, then those of the study, whose last line takes every maker."""
+    return table('inputs/first_shops.csv') + table('inputs/suppliers.csv')
+
+
+def plan(R):
+    """Order dates by the rule of buying.py. (rows by supplier, days, what has no supplier)"""
+    T = table('inputs/trial_parts.csv')
+    L = [r for r in R if r['how'] not in ('kit', 'with another line') and r['maker'] != 'made here' and r['how'] != 'made here']  # fmt: skip
+    for r in R:
+        r.update(supplier='', order_on='', latest_order='')
+        t = [t for t in T if t['group'] == r['group'] and re.fullmatch(t['match'], r['item'].split(': ')[0])]
+        r['trial'] = ' '.join(x['trial'] for x in t)
+        r['first_pieces'] = min(r['quantity'], max(int(x['pieces']) for x in t)) if t else ''
+    here = [t for t in T if any(t['trial'] in r['trial'].split() and t['group'] == r['group'] for r in L)]
+    left_out = [t for t in T if t not in here]
+    G, days, lost = buying.plan(L, buying.dates(), shops(), here)
+    return G, days, lost, left_out
