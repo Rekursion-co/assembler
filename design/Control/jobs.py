@@ -1,13 +1,10 @@
-"""How the jobs of the four cells are put together from played moves, and the list of work of each cell.
+"""How the jobs of the four cells are put together from played moves.
 
 A job is a short description (spec): the played list, which rows of it, and what differs from job to job. The records on the disk keep only that.
 rows() makes the played rows again from it, always the same, so that a job can go on after the program was started anew.
 """
 
-import csv, json, math, pathlib, re, collections as C
-
-H = pathlib.Path(__file__).resolve().parent
-OTHER = {'alu': 'steel', 'steel': 'alu'}
+import math, pathlib, re
 
 
 def params(q, spec):
@@ -52,6 +49,8 @@ def params(q, spec):
 
 # --- the rows of a job ---
 def rows(q, unit, spec):
+    if spec.get('home'):
+        return [[0, 'home', 'way home', dict(p), '', '', '', unit] for p in spec['route']]
     f = dict(Mill=mill, Lathe=lathe, Motors=motors).get(q['cell'])
     out = f(q, unit, spec) if f else None
     if out is not None:
@@ -319,34 +318,113 @@ def _gcode(path, ids):
 
 
 def motors(q, unit, spec):
-    """One piece of the played list, from row a to row b. More than one sheet: the played pair is repeated and the stack grows."""
+    """One piece of the played list, from row a to row b. The list shows one sheet, one turn of wire and one stroke of the wheel: here they are repeated."""
     if 'rows' not in spec:
-        return None
+        return []
     a, b = spec['rows']
-    L = [r for r in q['lists'][spec['list']][a:b] if r[7] == unit]
-    if spec.get('route'):
-        L = [[0, 'way', 'along played ways', dict(p), '', '', '', unit] for p in spec['route']] + L
-    n = spec.get('par', {}).get('sheets', 0)
-    i = next((i for i, r in enumerate(L) if r[2] == 'head over the strip'), None)
-    if unit == 'cut' and n and i is not None:
-        j = next(i for i, r in enumerate(L) if r[2] == 'stacker back over the strip')
-        e = max(i for i, r in enumerate(L[:j]) if r[2] == 'strip moves on')
-        loop, out = L[i - 1 : e + 1], L[: i - 1]
-        thick = q['values']['sheet']
-        for k in range(n):
-            for r in loop:
+    p = spec.get('par', {})
+    L = [[*r[:3], dict(r[3]), *r[4:]] for r in q['lists'][spec['list']][a:b] if r[7] == unit]
+    way = [[0, 'way', 'along played ways', dict(to), '', '', '', unit] for to in spec.get('route', ())]
+    if unit == 'cut' and p.get('sheets') and any(r[2] == 'head over the strip' for r in L):
+        i = next(i for i, r in enumerate(L) if r[2] == 'stacker aside')
+        e = max(i for i, r in enumerate(L) if r[2] == 'strip moves on') + 1
+        out, thick = L[:i], q['values']['sheet'] / 0.96
+        for k in range(p['sheets']):  # the stacks grow, so each sheet stops a little higher
+            for r in L[i:e]:
                 r = [*r[:3], dict(r[3]), *r[4:]]
                 if r[2].startswith('sheet down'):
                     r[3]['cut/Stacker lift'] = round(r[3]['cut/Stacker lift'] - k * thick, 3)
                 out.append(r)
-        L = out + L[e + 1 :]
-    return L
+        L = out + L[e:]
+    if unit == 'wind' and p.get('turns'):
+        i = next(i for i, r in enumerate(L) if r[2] == 'down through the slot')
+        e = next(i for i, r in enumerate(L) if r[2] == 'round the tooth above') + 1
+        out, pitch, C_ = L[:i], 360.0 / p['slots'], 'wind/Wind C'
+        for tooth in range(p['slots']):
+            on = lambda r: [*r[:3], {n: round(v + tooth * pitch, 3) if n == C_ else v for n, v in r[3].items()}, *r[4:]]
+            if tooth:
+                out.append([L[1][0], 'wind', 'to the next tooth', on(L[1])[3], '', '', '', unit])
+            for _ in range(p['turns']):
+                out += [on(r) for r in L[i:e]]
+        L = out + L[e:]
+    if unit == 'grind':
+        k = 'grind_bore' if any(r[2] == 'wheel in' for r in L) else 'grind_rotor'
+        if k in p:  # a stroke every 8 s, the table turns on
+            s = max(1, math.ceil(p[k] / 8.0))
+            i = next(i for i, r in enumerate(L) if r[2] == 'along the bore')
+            L = L[:i] + [[*r[:3], dict(r[3]), *r[4:]] for _ in range(s) for r in L[i : i + 2]] + L[i + 2 :]
+            L = [[*r, None, dict(grind_s=8.0, grind_turns=1)] for r in L]
+    return way + L
+
+
+def pose(q, name, row):
+    """Where the played list has all axes before this row."""
+    key = name, row
+    if key not in q.setdefault('poses', {}):
+        at = {n: 0.0 for u in q['units'].values() for n in u}
+        for r in q['lists'][name][:row]:
+            at.update(r[3])
+        q['poses'][key] = {n: 0.0 if a.get('feed') or a.get('turns') == 'free' else at[n] for u in q['units'].values() for n, a in u.items()}  # fmt: skip
+    return q['poses'][key]
+
+
+def phases(q, name):
+    """The played list of a motor cut into pieces that one unit does without a break: a trip of the hand from empty to empty, or the work of one station.
+
+    Each has: unit, rows a to b, stations that it touches, what has to be finished before, and which stations are free for the next motor afterwards.
+    """
+    if name in q.setdefault('phases', {}):
+        return q['phases'][name]
+    L, cut, holds = q['lists'][name], [], set()
+    for i, r in enumerate(L):
+        if not cut or cut[-1]['unit'] != r[7] or r[7] == 'hand' and not holds and r[1] != L[i - 1][1] and r[2] in ('lift', 'caps come from the port') and L[i - 1][2] != 'caps come from the port':  # fmt: skip
+            cut.append(dict(unit=r[7], a=i, at=set()))
+        cut[-1]['b'] = i + 1
+        cut[-1]['at'].add('port' if r[2] == 'rotor waits in the port' else 'cut' if r[1] == 'contour' else r[1])
+        if r[4] == 'take' and r[6] == 'hand':
+            holds.add(r[5])
+        elif r[4] in ('put', 'gone'):
+            holds.discard(r[5])
+        cut[-1]['full'] = r[7] == 'hand' and bool(holds)
+    for i, c in enumerate(cut):
+        c['at'].discard('hand')
+        c['after'] = [
+            k for k in range(i) if cut[k]['at'] & c['at'] or not k
+        ]  # the first one waits for the tools of this motor
+        c['free'] = []
+        j = next((k for k in range(i - 1, -1, -1) if cut[k]['unit'] == 'hand'), None)
+        c['next'] = (
+            c['unit'] == 'hand' and j is not None and cut[j]['full']
+        )  # the hand still holds the piece of the trip before
+        if c['next']:
+            c['after'] = sorted({*c['after'], *range(j, i)})
+    place = {}  # piece -> station where it lies
+    full = []
+    for i, c in enumerate(cut):
+        for r in L[c['a'] : c['b']]:
+            if r[4] in ('make', 'put'):
+                place[r[5]] = 'hand' if r[6] == 'hand' else 'cut' if r[1] == 'contour' else r[1]
+            elif r[4] == 'take':
+                place[r[5]] = 'hand'
+            elif r[4] == 'gone':
+                place.pop(r[5], None)
+        full.append({s for p, s in place.items() if not p.startswith(('carrier', 'tool'))})
+    for i, c in enumerate(cut):
+        for s in c['at']:
+            later = next((k for k in range(i + 1, len(cut)) if s in cut[k]['at']), None)
+            if s not in full[i] and not (
+                later and cut[later]['unit'] == s
+            ):  # a station that still shuts its door is not free yet
+                c['free'].append(s)
+    cut[-1]['free'] = sorted(
+        {*cut[-1]['free'], *cut[-1]['at']}
+    )  # the finished motor waits in the port: the queue asks for it
+    q['phases'][name] = cut
+    return cut
 
 
 def rooms(q, unit, spec):
-    """Boxes in which a job may move freely because the played list went round them."""
-    import cells
-
+    """Boxes in which a job may move freely because the played list went round them, and the place where it came in: (low, high, place)."""
     out = []
     L = q['lists'].get(spec['list'], ())
     A = [n for n, a in q['units'][unit].items() if not a.get('round') and not a.get('feed')]
@@ -365,100 +443,5 @@ def rooms(q, unit, spec):
                 out.append(box)
                 box = []
             at = new
-        out = [({n: min(p[n] for p in b) for n in A}, {n: max(p[n] for p in b) for n in A}) for b in out]
+        out = [({n: min(p[n] for p in b) for n in A}, {n: max(p[n] for p in b) for n in A}, b[0]) for b in out]
     return out
-
-
-# --- the list of work ---
-WORD = dict(waits='waits', runs='runs', done='done', scrap='scrap', refused='cannot be made yet', stopped='stopped')
-
-
-class Shop:
-    """The list of work of one cell, on the disk like the list of the line. Counts pieces, scrap and time."""
-
-    def __init__(s, cell, path=None):
-        s.cell = cell
-        s.path = pathlib.Path(path) if path else None
-        s.L = []
-        s.now = 0.0
-        if s.path and s.path.exists():
-            for l in s.path.read_text(encoding='utf-8').splitlines():
-                try:
-                    r = json.loads(l)
-                except ValueError:
-                    continue  # a line cut short by a power cut
-                if r['nr'] < len(s.L):
-                    s.L[r['nr']].update(r)
-                else:
-                    s.L.append(r)
-
-    def keep(s, r):
-        if s.path:
-            with open(s.path, 'a', encoding='utf-8', newline='\n') as f:
-                f.write(json.dumps(r) + '\n')
-
-    def add(s, name, spec, minutes=0.0):
-        """'' or why this job cannot be made."""
-        why = s.fits(spec)
-        r = dict(
-            nr=len(s.L),
-            name=name,
-            spec=spec,
-            state='refused' if why else 'waits',
-            why=why,
-            minutes=minutes,
-            seconds=0.0,
-        )
-        s.L.append(r)
-        s.keep(r)
-        return why
-
-    def fits(s, spec):
-        """Only what was played on the computer, or lies between two played lists, may run."""
-        import cells
-
-        q = s.cell.q
-        if spec['list'] not in q['lists'] and not (spec['list'] == 'mill' and spec['par'].get('cutters')):
-            return 'its moves have not gone through the collision check yet'
-        if spec['list'] in q['lists'] and spec['list'] not in q['played']:
-            why = cells.between(q, spec['list'])
-            if why:
-                return why
-        try:
-            for u in s.cell.m:
-                if q['cell'] != 'Motors':
-                    cells.make(q, u, spec)
-        except (ValueError, KeyError, OSError, StopIteration, IndexError) as e:
-            return f'{type(e).__name__}: {e}'
-        return ''
-
-    def first_line(s):
-        """All work that the first line needs from this cell, cells/<Cell>.json."""
-        n = C.Counter()
-        for name, key, par, minutes, _ in s.cell.q['work']:
-            par = {k: v for k, v in par.items() if k != 'programs'} | (
-                {'pallet': name} if s.cell.name == 'Mill' else {}
-            )
-            n[bool(s.add(name, dict(list=key or name, par=par), minutes))] += 1
-        return dict(can=n[False], cannot=n[True])
-
-    def state(s, r, state, why=''):
-        r.update(state=state, why=why)
-        s.keep(
-            {k: r[k] for k in ('nr', 'state', 'why', 'seconds')}
-            | ({'results': r['results']} if r.get('results') else {})
-        )
-
-    def next(s, *states):
-        return next((r for r in s.L if r['state'] in (states or ('waits',))), None)
-
-    def count(s):
-        n = C.Counter(r['state'] for r in s.L)
-        return dict(
-            pieces=n['done'],
-            scrap=n['scrap'],
-            left=n['waits'] + n['runs'],
-            refused=n['refused'],
-            hours=round(sum(r['seconds'] for r in s.L) / 3600, 2),
-            planned_h=round(sum(r['minutes'] for r in s.L if r['state'] == 'waits') / 60, 1),
-        )

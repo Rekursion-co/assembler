@@ -8,7 +8,5 @@ Lathe,Gauge,"its reading corrects the next pass. That needs the first ground scr
 Lathe,Touch probe,used in the list of short parts only after the collet jaws are known
 Motors,Camera,no picture program for the strip exists yet. The height of the stack proves each sheet
 Motors,Laser source state,the interface of the source is not published. Its two contacts ready and fault are used
-Motors,Press thermocouple,a sensor of a heater
-Motors,Oven thermocouple,a sensor of a heater
 Motors,Press heater relay,the relay of a heater
 Motors,Oven heater relay,the relay of a heater

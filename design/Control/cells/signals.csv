@@ -90,8 +90,8 @@ Motors,Oven thermostat,di,,,,,,,,2,The oven is hotter than 250 C: its heat is cu
 Motors,Heaters may heat,di,,,,,,,,3,A contactor of the heaters is open: look at the temperature controller and at the thermostats,
 Motors,Press heater relay,do,,,,,,,off,,,
 Motors,Oven heater relay,do,,,,,,,off,,,
-Motors,Press thermocouple,heat,400,,,,,,,,,
-Motors,Oven thermocouple,heat,400,,,,,,,,,
+Motors,Press thermocouple,heat,400,,,,,,,900,The plates of the press are too hot or too cold,
+Motors,Oven thermocouple,heat,400,,,,,,,900,The oven is too hot or too cold,
 Motors,Press Z motor current,current,3600,,,,,,,6,The press does not reach its force: the stack is missing or too low,The press shows a force although it is up: look for something that is stuck
 Motors,Spindle motor speed,dial,24000,,,Spindle motor pulses,Spindle motor run,,off,10,,
 Motors,Spindle motor run,do,,,,,,,off,,,

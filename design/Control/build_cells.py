@@ -102,6 +102,7 @@ def axes(t):
         switch = any(d['axis'] == r['axis'] and d['kind'] == 'home switch' for d in t.devices)
         if r['round'] == 'yes':
             c['round'] = True
+            c['turns'] = 'whole'  # after a job it forgets its whole turns
             if not switch:
                 c.update(turns='free', limits=[-1e9, 1e9])
         elif r['round'] == 'feed':
@@ -360,14 +361,43 @@ def work(t, units):
             if r['takes'] == 'yes'
         ]
     if t.cell == 'Motors':
-        out = []
-        for r in rd(D / t.cell / 'inputs/replaces.csv'):
-            if r['made'] and r['first_line'] != 'buy':
-                out += [
-                    [f"{r['made']} {i + 1} for {r['bought']}", r['made'], {}, 0, 0] for i in range(int(r['pieces']))
-                ]
-        return out
+        return motors(t)
     return lathe(t, units)
+
+
+def motors(t):
+    """One entry for each motor of the first line that is made and not bought. The played list of its core, how many sheets and turns, and the times that depend on its size.
+    verify/src/models/motormaking.rs counts the same way."""
+    p, P = D / 'Motors/inputs', t.values
+    core = {}
+    for r in rd(p / 'step_motors.csv'):
+        f = lambda k: float(r[k])
+        core[r['motor']] = dict(stack=f('units') * (2 * f('cap') + f('apart')), bore=f('rotor') + f('gap'), rotor=f('rotor'), slots=8, turns=int(f('turns')))  # fmt: skip
+    for r in rd(p / 'magnet_motors.csv'):
+        f = lambda k: float(r[k])
+        core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')))  # fmt: skip
+    played = {r['motor'] for r in t.moves}
+    out = []
+    for r in rd(p / 'replaces.csv'):
+        if not r['made'] or r['first_line'] == 'buy':
+            continue
+        made = r['made'].replace('A15', 'M15')
+        # another letter is another winding or cable of the same core. A brake makes the motor longer, so it needs a list of its own
+        key = made if made in played or made + 'B' in played else made[:-1]
+        c = core.get(key) or core.get(key.removesuffix('B'))
+        if c is None:
+            t.wrong(f"no core for the motor {r['made']}")
+            continue
+        half = c['stack'] / 2000
+        flow = P['through_W_mK'] / (7650 * 460)  # steel sheet, kg/m3 and J/kgK
+        left = (P['plate_C'] - P['bond_C']) / (P['plate_C'] - 25)
+        through = half * half / flow * 4 / math.pi**2 * math.log(4 / math.pi / left)
+        grind = [
+            round(2 * math.pi * c[k] * c['stack'] * P['grind_stock'] / P['grind_mm3_s'], 1) for k in ('bore', 'rotor')
+        ]
+        par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * 0.96 / P['sheet']), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
+        out += [[f"{r['made']} {i + 1} for {r['bought']}", key, par, 0, 0] for i in range(int(r['pieces']))]
+    return out
 
 
 def lathe(t, units):

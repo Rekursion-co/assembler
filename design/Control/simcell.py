@@ -17,20 +17,6 @@ LAG = 0.012  # s that a drive runs behind
 ROOM = 25.0
 
 
-def config(names=cells.CELLS, short=1.0, folder=None):
-    """The machines of these cells as runtime.py wants them."""
-    out = {}
-    for c in names:
-        q = cells.load(c, folder)
-        for u, A in q['units'].items():
-            n = c if len(q['units']) == 1 else f'{c} {u}'
-            H_ = {
-                k: v for k, v in q['heaters'].items() if k.split()[0].lower() == dict(press='press', coat='oven').get(u)
-            }
-            out[n] = dict(cell=c, unit=u, axes={k: dict(v) for k, v in A.items()}, moves={}, inputs=[], outputs=[], recipe={}, heaters=H_, short=short, folder=folder)  # fmt: skip
-    return dict(machines=out, interlocks=[])
-
-
 class CellBus:
     def __init__(s, cfg, seed=1, dt=0.02):
         s.cfg, s.now, s.rng = cfg, 0.0, random.Random(seed)
@@ -38,12 +24,15 @@ class CellBus:
         s.w = {}
         s.at = {}
         for m, c in cfg['machines'].items():
-            w = s.w.setdefault(c['cell'], World(s, c['cell'], cells.load(c['cell'], c.get('folder'))))
+            if c['cell'] not in s.w:
+                s.w[c['cell']] = World(s, c['cell'], cells.load(c['cell'], c.get('folder')))
+            w = s.w[c['cell']]
+            w.slow = max(c.get('short', 1.0), 0.03)
             for n, a in c['axes'].items():
                 w.axis[n] = a
                 w.unit[n] = m
                 for d in a['drives']:
-                    s.d[d] = C.defaultdict(float, p=0.0, dem=0.0, e=0.0, plan=None, on=False, want=False, br=True, brat=-9.0, stuck=False, err='', axis=n, cell=c['cell'], per=a['per_mm'], sure=True, met=None, edge=a.get('edge'))  # fmt: skip
+                    s.d[d] = C.defaultdict(float, p=0.0, dem=0.0, e=0.0, plan=None, rest=None, on=False, want=False, br=True, brat=-9.0, stuck=False, err='', axis=n, cell=c['cell'], per=a['per_mm'], sure=True, met=None, edge=a.get('edge'))  # fmt: skip
                     s.ref[d] = (a.get('edge') or 0.0) * a['per_mm']
         for c, w in s.w.items():
             for n, q in w.q['signals'].items():
@@ -59,9 +48,21 @@ class CellBus:
         s.now += dt
         for w in s.w.values():
             w.step(dt)
+        power = {n: w.power() for n, w in s.w.items()}
         for k, d in s.d.items():
+            if d['plan'] is None and d['rest'] == (
+                d['on'],
+                d['want'],
+                d['err'],
+                d['stuck'],
+                d['p'],
+                d['dem'],
+                d['e'],
+                power[d['cell']],
+            ):
+                continue  # nothing has changed since it came to rest
             w = s.w[d['cell']]
-            if not w.power():
+            if not power[d['cell']]:
                 d['on'], d['since'], d['plan'] = False, 0.0, None
                 if d['edge'] is not None:
                     d['sure'] = False
@@ -85,6 +86,8 @@ class CellBus:
                         d['plan'] = None
             elif d['on'] is False:
                 d['dem'] = d['p'] + d['e']
+                if not d['want'] or d['err'] or not power[d['cell']]:
+                    d['rest'] = (d['on'], d['want'], d['err'], d['stuck'], d['p'], d['dem'], d['e'], power[d['cell']])
                 continue
             if d['stuck'] or not d['on']:
                 continue
@@ -97,6 +100,8 @@ class CellBus:
             d['p'] += (to - d['p']) * (1 - math.exp(-dt / LAG))
             if abs(d['p'] - to) < 0.002 * d['per']:
                 d['p'] = to
+                if stop is None and d['plan'] is None:
+                    d['rest'] = (d['on'], d['want'], d['err'], d['stuck'], d['p'], d['dem'], d['e'], power[d['cell']])
             if d['edge'] is not None and not w.blind(d['axis']):
                 e = d['edge'] * d['per']
                 if (old - e) * (d['p'] - e) <= 0 and old != d['p']:
@@ -498,6 +503,33 @@ class World:
         return 0.0
 
 
+class Plant(R.Plant):
+    """Units that stand ready without a job change nothing: here they are asked only now and then. That makes a long play three times as fast."""
+
+    turn = 0
+
+    def tick(s, dt=R.TICK):
+        s.bus.step(dt)
+        s.turn += 1
+        for m in s.m.values():
+            w = s.bus.w[m.cfg['cell']]
+            seen = w.power(), w.shut, w.ok
+            if (
+                s.turn % 10
+                and not m.job
+                and m.state == 'READY'
+                and not (m.stop or m.latch or m.hand)
+                and getattr(m, 'saw', None) == seen
+            ):
+                m.t += dt
+                continue
+            m.saw = seen
+            try:
+                m.tick(True, dt)
+            except Exception as e:
+                m.broke(e)
+
+
 class Person:
     """Does what the page asks for: opens the cell, does the work, shuts it, presses the buttons. In no hurry: a second for each thing."""
 
@@ -530,9 +562,9 @@ class Person:
 
 def world(names, short=0.02, journal=None, folder=None, dt=0.02, seed=1, cells_=None):
     """Plant, bus, cells and person, ready to be switched on."""
-    cfg = config(names, short, folder)
+    cfg = cells.config(names, short, folder)
     bus = CellBus(cfg, seed, dt)
-    plant = R.Plant(cfg, bus, journal)
+    plant = Plant(cfg, bus, journal)
     join(plant, bus)
     out = {c: cells.Cell(c, plant) for c in names}
     return plant, bus, out, Person(plant, bus)
