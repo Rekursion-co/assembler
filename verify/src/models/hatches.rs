@@ -6,6 +6,7 @@ use super::motorcell::{Cell, Part};
 use crate::judge::{Finding, Worst, least, none, round};
 use crate::table::Design;
 
+const SHEAR: f64 = 0.6 * 800.0; // N/mm², screws of class 8.8 across their thread
 const YIELD: (f64, f64) = (275.0, 250.0); // N/mm², S275 up to 16 mm and EN AW-6082 T6
 
 /// A part and its numbered sisters: "Hatch" and "Hatch 2", not "Hatch rail".
@@ -50,6 +51,34 @@ fn covered(bar: &Part, rail: &Part, by: f64) -> [f64; 2] {
         }
     }
     area
+}
+
+/// The arm stands on the bar and carries the key. A push along the bar bends it and turns it on its screws.
+fn key_arm(d: &Design, arm: Option<&Part>, key: &Part, push: f64) -> [(&'static str, f64); 2] {
+    let names = ["the arm of the key", "the screws of the key arm"];
+    let screws = d.rows("Gauge/data/screws.csv");
+    let mine: Vec<_> = screws.iter().filter(|s| s["parts"].split(" + ").any(|q| q == "Key arm")).collect();
+    let mine: Vec<_> = mine.iter().filter(|s| s["parts"].contains("Lock bar")).collect();
+    let (Some(arm), false) = (arm, mine.is_empty()) else { return [(names[0], 0.0), (names[1], 0.0)] };
+    let n = mine.len() as f64;
+    let mid = |k: &str| mine.iter().map(|s| s.f(k)).sum::<f64>() / n;
+    let (x0, z0) = (mid("x"), mid("z"));
+    let turn = push * ((key.lo[2] + key.hi[2]) / 2.0 - z0);
+    let (thick, wide) = (arm.hi[1] - arm.lo[1], arm.hi[0] - arm.lo[0]);
+    let polar: f64 = mine.iter().map(|s| (s.f("x") - x0).powi(2) + (s.f("z") - z0).powi(2)).sum();
+    let hardest = (mine.iter())
+        .map(|s| {
+            let area = match &s["size"] {
+                "M3" => 5.03,
+                "M4" => 8.78,
+                "M5" => 14.2,
+                _ => f64::NAN,
+            };
+            let along = push / n + turn * (s.f("z") - z0).abs() / polar;
+            along.hypot(turn * (s.f("x") - x0) / polar) / area
+        })
+        .fold(0.0, f64::max);
+    [(names[0], YIELD.0 / (turn / (thick * wide * wide / 6.0))), (names[1], SHEAR / hardest)]
 }
 
 const HOOKS: &str = "Hatches of the gauge cell that the bar does not hold or does not let go";
@@ -149,7 +178,11 @@ pub fn run(c: &Cell, d: &Design, show: usize) -> Vec<Finding> {
         let deep = r.hi[1] - r.lo[1] - 3.0;
         low.see(YIELD.1 / (pull * (b - a) / 4.0 / (strip * deep * deep / 6.0)), format!("{}, the rail", r.name));
     }
-    low.see(1500.0 / p(d, "bar_push_N"), "the lock, when somebody pushes the bar");
+    let push = p(d, "bar_push_N");
+    low.see(1500.0 / push, "the lock, when somebody pushes the bar");
+    for (name, v) in key_arm(d, one("Key arm"), key, push) {
+        low.see(v, name);
+    }
     let strong = least(
         "gauging.pull",
         "Strength of the locked bar, its hooks and the rails over a hard pull on a hatch",
