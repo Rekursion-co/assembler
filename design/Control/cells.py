@@ -1,0 +1,1003 @@
+"""Runs the four cells Motors, Mill, Lathe and Gauge from a list of jobs, with the same program as all other machines (runtime.py).
+
+What is the same: the state table, the drives, the records on the disk, hand mode, the way back step by step.
+What a cell adds: signals with a sentence for the person, proofs after each step, watched conditions while it works, ways of several axes, going on after a stop with the tool lifted off,
+and a gate that lets no axis take a way that was not played before in the collision check (moves.csv) or tried as a way home (build_cells.py --ways).
+
+Data: cells/<Cell>.json, written by build_cells.py. Nothing about a cell stands in this file except how its jobs are put together (jobs.py part at the end).
+Never yet run on hardware. Tests: test_cells.py with the simulated hardware of simcell.py.
+"""
+
+import ast, functools, json, math, operator, pathlib, re, sys, collections as C
+
+sys.dont_write_bytecode = True
+H = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(H))
+import runtime as R, track
+
+CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
+TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
+STILL = 1.2  # s without a pulse: it stands
+BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
+WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
+LIFT_S = 0.6
+WHOLE = ('person', 'ask', 'stay')  # orders that wait for somebody and have no time limit
+
+
+@functools.lru_cache(None)
+def load(cell, folder=None):
+    q = json.loads((pathlib.Path(folder or H / 'cells') / f'{cell}.json').read_text(encoding='utf-8'))
+    q['ways'] = {}
+    return q
+
+
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+
+def calc(t, values):
+    """A number of steps.csv: digits, names of process.csv or of the job, + - * / and brackets."""
+
+    def f(e):
+        if isinstance(e, ast.Constant):
+            return float(e.value)
+        if isinstance(e, ast.Name):
+            return float(values[e.id])
+        if isinstance(e, ast.UnaryOp) and isinstance(e.op, ast.USub):
+            return -f(e.operand)
+        return OPS[type(e.op)](f(e.left), f(e.right))
+
+    return f(ast.parse(str(t), mode='eval').body)
+
+
+def fill(t, par):
+    return re.sub(r'\{(\w+)\}', lambda m: str(par[m[1]]), t)
+
+
+# --- ways that were played ---
+class Ways:
+    """Straight pieces between places of all axes of a unit. A move is allowed when both ends lie on the same piece."""
+
+    def __init__(s, names, pieces, rooms=()):
+        import numpy as np
+
+        s.np, s.names = np, list(names)
+        L = sorted({(tuple(a), tuple(b)) for a, b in pieces if a != b})
+        s.P = np.array([a for a, _ in L], float).reshape(-1, len(s.names))
+        s.D = np.array([b for _, b in L], float).reshape(-1, len(s.names)) - s.P
+        s.L2 = (s.D**2).sum(1)
+        s.rooms = [(np.array(a), np.array(b)) for a, b in rooms]
+        s.graph = None
+
+    def on(s, p, slack):
+        """Which pieces pass through this place."""
+        np = s.np
+        if not len(s.P):
+            return np.zeros(0, bool)
+        u = np.clip(((p - s.P) * s.D).sum(1) / s.L2, 0, 1)
+        return (abs(s.P + u[:, None] * s.D - p) <= slack).all(1)
+
+    def free(s, a, b, slack):
+        np = s.np
+        a, b, w = (np.array([q[n] for n in s.names], float) for q in (a, b, slack))
+        if (abs(a - b) <= w).all():
+            return True
+        if (s.on(a, w) & s.on(b, w)).any():
+            return True
+        return any((lo - w <= p).all() and (p <= hi + w).all() for lo, hi in s.rooms for p in (a,)) and any(
+            (lo - w <= a).all() and (a <= hi + w).all() and (lo - w <= b).all() and (b <= hi + w).all()
+            for lo, hi in s.rooms
+        )
+
+    def _graph(s):
+        np = s.np
+        N = np.unique(np.round(np.vstack([s.P, s.P + s.D]), 3), axis=0)
+        near = C.defaultdict(dict)
+        tight = np.full(len(s.names), 0.02)
+        lies = np.array([s.on(p, tight) for p in N])  # node x piece
+        for i in range(len(s.P)):
+            j = np.where(lies[:, i])[0]
+            u = (N[j] - s.P[i]) @ s.D[i]
+            for x, a in enumerate(j):
+                for y, b in enumerate(j):
+                    if a != b:
+                        w = float(abs(N[a] - N[b]).max()) + 40.0  # each stop costs time
+                        if w < near[a].get(b, 9e9):
+                            near[a][b] = w
+        s.graph = N, near
+
+    def route(s, a, b):
+        """Shortest way over played pieces from a to b, as places after a. None: there is none."""
+        import heapq
+
+        np = s.np
+        s.graph or s._graph()
+        N, near = s.graph
+        A, B = (np.array([q[n] for n in s.names], float) for q in (a, b))
+        w = np.full(len(s.names), TIGHT)
+        ends = {}
+        for k, p in (('a', A), ('b', B)):
+            on = s.on(p, w)
+            ends[k] = {
+                j for i in np.where(on)[0] for j in np.where((abs(s._foot(i, N) - N) <= 0.02).all(1))[0].tolist()
+            }
+            if (on & s.on(B if k == 'a' else A, w)).any():
+                return [dict(b)]
+        if not ends['a'] or not ends['b']:
+            return None
+        best = {j: float(abs(N[j] - A).max()) for j in ends['a']}
+        come, heap = {}, [(v, j) for j, v in best.items()]
+        heapq.heapify(heap)
+        while heap:
+            v, j = heapq.heappop(heap)
+            if v > best[j]:
+                continue
+            if j in ends['b']:
+                L = [j]
+                while L[-1] in come:
+                    L.append(come[L[-1]])
+                out = [dict(zip(s.names, map(float, N[j]))) for j in L[::-1]]
+                return [p for p in out if max(abs(p[n] - a[n]) for n in p) > 0.02] + [dict(b)]
+            for k, c in near[j].items():
+                if v + c < best.get(k, 9e9) - 1e-9:
+                    best[k], come[k] = v + c, j
+                    heapq.heappush(heap, (v + c, k))
+        return None
+
+    def _foot(s, i, N):
+        np = s.np
+        u = np.clip(((N - s.P[i]) @ s.D[i]) / s.L2[i], 0, 1)
+        return s.P[i] + u[:, None] * s.D[i]
+
+
+def pieces(q, unit, lists):
+    """All straight pieces that this unit went in the given lists, without axes that turn something round."""
+    A = {n: a for n, a in q['units'][unit].items() if not a.get('round') and not a.get('feed')}
+    out = []
+    for name in lists:
+        at = dict.fromkeys(A, 0.0)
+        for r in q['lists'][name]:
+            if r[7] == unit and r[3]:
+                new = at | {n: v for n, v in r[3].items() if n in A}
+                out.append((tuple(at.values()), tuple(new.values())))
+                at = new
+        for job, to in q['links']:
+            if re.fullmatch(job, name) or name not in q['played']:
+                new = at | {n: v for n, v in to.items() if n in A}
+                out.append((tuple(at.values()), tuple(new.values())))
+                at = new
+    return list(A), out
+
+
+def ways(q, unit):
+    if unit not in q['ways']:
+        q['ways'][unit] = Ways(*pieces(q, unit, q['played']))
+    return q['ways'][unit]
+
+
+def between(q, name):
+    """Is every place of this list between the places of played lists with the same steps? '' or why not."""
+    L = q['lists'][name]
+    like = [
+        q['lists'][p]
+        for p in q['played']
+        if len(q['lists'][p]) == len(L) and all(a[1:3] == b[1:3] and a[4] == b[4] for a, b in zip(L, q['lists'][p]))
+    ]
+    if not like:
+        return f'no list with the steps of {name} was played'
+    A = {n: a for u in q['units'].values() for n, a in u.items()}
+    for i, r in enumerate(L):
+        for n, v in r[3].items():
+            if A[n].get('round'):
+                continue
+            w = [p[i][3][n] for p in like if n in p[i][3]]
+            if not w or not min(w) - 0.05 <= v <= max(w) + 0.05:
+                return f"{name}, step {i + 1} {r[2]}: {n.split('/')[1]} {v:g} lies outside of what was played, {min(w, default=0):g} to {max(w, default=0):g}"
+    return ''
+
+
+# --- from played rows to moves and orders ---
+CHANGE = ('feed', 'time', 'turns', 'lift')
+
+
+class Maker:
+    """Turns rows of a played list into the moves and orders of one unit."""
+
+    def __init__(s, q, unit, name, par):
+        s.q, s.unit, s.par = q, unit, par
+        s.sig, s.A = q['signals'], q['units'][unit]
+        s.val = q['values'] | {k: v for k, v in par.items() if isinstance(v, (int, float))}
+        s.rules = [
+            r
+            for r in q['rules']
+            if r.get('unit', unit) == unit and re.fullmatch(r.get('job', '.*'), name) and (not r.get('if') or par.get(r['if']))  # fmt: skip
+        ]
+        s.moves, s.orders, s.names = [], C.defaultdict(list), []
+        s.is_on, s.speed = set(), {}
+        s.at = dict.fromkeys(s.A, 0.0)
+
+    def fit(s, r, row):
+        return (
+            re.fullmatch(r.get('station', '.*'), row[1])
+            and re.fullmatch(r.get('what', '.*'), row[2])
+            and re.fullmatch(r.get('act', '.*'), row[4])
+            and (not r.get('axis') or f"{s.unit}/{r['axis']}" in row[3])
+        )
+
+    def say(s, r, q, on=1):
+        return fill(r.get('say') or q.get('say' if on else 'say_off') or q.get('say') or '', s.par | dict(name=r.get('name', '')))  # fmt: skip
+
+    def seconds(s, to):
+        t = 0.3
+        for n, v in to.items():
+            a, d = s.A[n], abs(v - s.at[n])
+            t = max(t, 1.875 * d / (PACE * a['v']), math.sqrt(5.7735 * d / (PACE * a['a'])))
+        return round(t, 3)
+
+    def proofs(s, X, on, r):
+        """What has to be seen after switching X, and what is watched from then on."""
+        q, out = s.sig[X], []
+        for p in q.get('proof', ()):
+            g = s.sig[p]
+            if on:
+                out += [dict(do='prove', what=p, want=1, most=q.get('most_s', g.get('most_s', 5)), say=g.get('say', '')), dict(do='guard', what=p, want=1, say=g.get('say', ''))]  # fmt: skip
+            elif g.get('rests') == 0:
+                out.append(dict(do='prove', what=p, want=0, most=15.0, say=g.get('say_off', '')))
+        return out
+
+    def expand(s, r):
+        """One rule of steps.csv as orders for the unit."""
+        d, X = r['do'], fill(r.get('name', ''), s.par)
+        v = calc(fill(r['value'], s.par), s.val) if 'value' in r and d != 'keep' else None
+        lo, hi = (calc(r[k], s.val) if k in r else None for k in ('low', 'high'))
+        q = s.sig.get(X, {})
+        most = float(r['most_s']) if 'most_s' in r else q.get('most_s', 5.0)
+        if d == 'on':
+            if X in s.is_on:
+                return []
+            s.is_on.add(X)
+            rest = [o for p in s.proofs(X, 0, r) for o in [p]]
+            return [*rest, dict(do='put', what=X, v='on'), *s.proofs(X, 1, r)]
+        if d == 'off':
+            if X not in s.is_on:
+                return []
+            s.is_on.discard(X)
+            return [*(dict(do='free', what=p) for p in q.get('proof', ())), dict(do='put', what=X, v='off'), *s.proofs(X, 0, r)]  # fmt: skip
+        if d == 'spin':
+            if s.speed.get(X, 0.0) == v:
+                return []
+            old, s.speed[X] = s.speed.get(X, 0.0), v
+            own = [X] if q['kind'] == 'spindle' else []
+            free = [dict(do='free', what=p) for p in own + q.get('proof', [])]
+            on = [dict(do='put', what=q['enable'], v='on' if v else 'off')] if 'enable' in q else []
+            if not v:
+                still = [dict(do='within', what=X, low=-60.0, high=60.0, most=40.0, say=q['say_off'])] if own else []
+                return [*free, dict(do='dial', what=X, value=0.0), *on, *still, *s.proofs(X, 0, r)]
+            rest = [] if old else s.proofs(X, 0, r)
+            speed = [dict(do='within', what=X, low=0.96 * v, high=1.04 * v, most=q.get('most_s', 15.0), say=q['say']), dict(do='guard', what=X, low=0.8 * v, high=1.12 * v, say=q['say'])] if own else []  # fmt: skip
+            return [*free, *rest, dict(do='dial', what=X, value=v), *on, *speed, *s.proofs(X, 1, r)]
+        if d == 'prove':
+            return [dict(do=d, what=X, want=int(v), most=most, say=s.say(r, q, v))]
+        if d in ('guard', 'watch'):
+            band = {} if v is not None else dict(low=lo if lo is not None else q.get('low', -9e9), high=hi if hi is not None else q.get('high', 9e9))  # fmt: skip
+            want = {} if v is None else dict(want=int(v))
+            return [dict(do='guard', what=X, say=s.say(r, q, 1 if v is None else v), **want, **band, **(dict(grace=4.0) if d == 'watch' else {}))]  # fmt: skip
+        if d == 'free':
+            return [dict(do=d, what=X)]
+        if d == 'within':
+            return [dict(do=d, what=X, low=lo if lo is not None else q['low'], high=hi if hi is not None else q['high'], most=most, say=s.say(r, q))]  # fmt: skip
+        if d == 'dial':
+            return [dict(do=d, what=X, value=v)]
+        if d == 'keep':
+            return [dict(do=d, what=X, by=r['value'], low=lo, high=hi)]
+        if d in ('touch', 'squeeze'):
+            n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
+            a, b = s.moved[n]
+            return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, low=lo, high=hi, say=s.say(r, q))]
+        if d in ('measure', 'verdict'):
+            return [dict(do=d, what=X or r['name'], value=v, say=s.say(r, q))]
+        if d == 'wait':
+            return [dict(do=d, what=X, value=v)]
+        if d == 'heat':
+            return [dict(do=d, what=X, value=v, rate=1.5, most=1800.0)]
+        if d in WHOLE:
+            return [dict(do=d, what=X, say=s.say(r, q))]
+        raise ValueError(f'unknown rule {d}')
+
+    def put(s, r, k):
+        s.orders[k] += s.expand(r)
+
+    def edge(s, which):
+        for r in s.rules:
+            if r.get('station') == which:
+                s.put(r, len(s.moves))
+
+    def row(s, row):
+        """One played row: orders before it, the move, orders after it. row[8], if there, is a way of several pieces."""
+        fit = [r for r in s.rules if r.get('station') not in ('start', 'end') and s.fit(r, row)]
+        for r in fit:
+            if r.get('when') == 'before' and r['do'] not in CHANGE:
+                s.put(r, len(s.moves))
+        to = {n: v for n, v in row[3].items() if n in s.A}
+        way = row[8] if len(row) > 8 else None
+        m = dict(step=row[0], what=f'{row[1]}: {row[2]}')
+        last = getattr(s, 'moved', {})
+        s.moved = {n: (s.at[n], v) for n, v in to.items()}
+        if not any(a != b for a, b in s.moved.values()):
+            s.moved = last if to else s.moved or last
+        for r in fit:
+            if r['do'] not in CHANGE:
+                continue
+            v = calc(fill(r['value'], s.par), s.val)
+            n = f"{s.unit}/{r['name']}" if 'name' in r else ''
+            if r['do'] == 'turns':
+                to[n] = s.at[n] + 360.0 * v
+            elif r['do'] == 'lift':
+                m['lift'] = [n, v]
+            else:
+                m[r['do']] = v
+        if way is None:
+            to = {n: v for n, v in to.items() if abs(v - s.at[n]) > 1e-6 or s.A[n].get('feed')}
+        if to:
+            m |= dict(to=to, seconds=s.seconds(to))
+            if way:
+                m['way'] = way
+            elif 'feed' in m:
+                d = math.sqrt(sum((v - s.at[n]) ** 2 for n, v in to.items() if s.A[n]['unit'] == 'mm')) or max(abs(v - s.at[n]) for n, v in to.items())  # fmt: skip
+                m['seconds'] = max(m['seconds'], round(track.even_time(d, m['feed'], 400.0)[0], 3))
+                m['long'] = d
+            elif 'time' in m:
+                m['seconds'] = max(m['seconds'], m['time'])
+            s.moves.append(m)
+            s.at.update({n: 0.0 if s.A[n].get('feed') else v for n, v in to.items()})
+        for r in fit:
+            if r.get('when') == 'after' and r['do'] not in CHANGE:
+                s.put(r, len(s.moves))
+            if r['do'] == 'watch':
+                s.orders[len(s.moves)].append(dict(do='free', what=fill(r['name'], s.par)))
+
+    def done(s):
+        return dict(moves=s.moves, recipe={str(k): v for k, v in s.orders.items() if v}, end=dict(s.at))
+
+
+def make(q, unit, spec):
+    """The moves and orders of a job. spec: what the queue and the records keep: list, rows, parameters."""
+    m = Maker(q, unit, spec['list'], params(q, spec))
+    rows = JOBS.get(q['cell'], plain)(q, unit, spec)
+    if 'at' in spec:
+        m.at.update(spec['at'])
+    m.edge('start')
+    for r in rows:
+        m.row(r)
+    m.edge('end')
+    return m.done()
+
+
+def plain(q, unit, spec):
+    """The rows as they were played, and the way home."""
+    L = [r for r in q['lists'][spec['list']] if r[7] == unit]
+    a, b = spec.get('rows', (0, len(L)))
+    out = L[a:b]
+    if 'rows' not in spec:
+        out += [[0, 'home', 'way home', dict(to), '', '', '', unit] for job, to in q['links'] if spec['list'] not in q['played'] or re.fullmatch(job, spec['list'])]  # fmt: skip
+    return out
+
+
+# --- one unit of a cell ---
+class Notes:
+    """The records of a unit: each line also keeps the order and the place on a way at which it stands."""
+
+    def __init__(s, j, unit):
+        s.j, s.unit = j, unit
+
+    def __getattr__(s, n):
+        return getattr(s.j, n)
+
+    def put(s, **r):
+        return s.j.put(**r, **s.unit.keeps_())
+
+
+class Unit(R.Machine):
+    def __init__(s, name, cfg, bus, journal, learned=None):
+        s.q, s.unit = load(cfg['cell'], cfg.get('folder')), cfg['unit']
+        s.sig = s.q['signals']
+        s.cell = None
+        s.spec = None
+        s.guards, s.regs, s.pulse = {}, {}, {}
+        s.lit = set()  # outputs that stay on only while the unit works
+        s.tau = 0.0
+        s.run = None  # the way that several axes go together just now
+        s.re = None  # orders that come first after a stop
+        s.re_new = True
+        s.lifted = None
+        s.marks = []
+        s.results = []
+        s.began = 0.0
+        s.nominal = None
+        s.short = cfg.get('short', 1.0)  # tests: share of all waiting times
+        r = journal.mem.get(name) or {}
+        spec = r.get('spec')
+        if spec and r.get('job'):
+            s.fit(r['job'], spec, cfg)
+        super().__init__(name, cfg, bus, journal, learned)
+        s.j = Notes(journal, s)
+        s.sure = all(not a.get('edge') for a in cfg['axes'].values())
+        if spec and r.get('job'):
+            s.job, s.k, s.trail = r['job'], r['step'], None
+            s.cooked = [s.k, r.get('order', 0), None]
+            s.tau = r.get('tau', 0.0)
+            s.marks, s.results = r.get('marks', []), r.get('results', [])
+            s.acted = s.k
+            s.hold = 'the program was started anew in the middle of this job'
+            s.cut = True
+            s.re = s.again_()
+            if s.check and s.lost():
+                s.hold = 'nobody knows where the tool stood on its way: take the work out and bring the axes home'
+
+    def fit(s, job, spec, cfg=None):
+        """Takes a job into the lists of the base class."""
+        cfg = cfg or s.cfg
+        s.spec = spec
+        q = make(s.q, s.unit, spec)
+        cfg['moves'] = {job: q['moves']}
+        cfg['recipe'] = {job: q['recipe']}
+        cfg['products'] = [job]
+        s.end = q['end']
+        L = spec['list']
+        s.ways = ways(s.q, s.unit) if L in s.q['played'] else Ways(*pieces(s.q, s.unit, [L]))
+        s.ways = Ways(s.ways.names, [], []) if not len(s.ways.names) else s.ways
+        s.rooms = spec_rooms(s.q, s.unit, spec)
+
+    def give(s, job, spec):
+        """A new job. '' or why not."""
+        if s.job or s.state != 'READY' or s.hand or s.check:
+            return 'not ready'
+        s.fit(job, spec)
+        s.guards, s.regs, s.marks, s.results = {}, {}, [], []
+        s.tau, s.run, s.re, s.lifted = 0.0, None, None, None
+        s.nominal = None
+        return ''
+
+    def keeps_(s):
+        if not s.job or s.job == R.BY_HAND:
+            return dict(spec=None)
+        return dict(
+            spec=s.spec,
+            order=s.cooked[1] if s.cooked[0] == s.k else 0,
+            tau=round(s.run.now if s.run else s.tau, 4),
+            marks=s.marks[-4:],
+            results=s.results,
+        )
+
+    def lost(s):
+        L = s.cfg['moves'].get(s.job) or ()
+        return s.k < len(L) and ('way' in L[s.k] or 'lift' in L[s.k])
+
+    # --- signals ---
+    def sees(s, n):
+        """What a signal shows now, in its own unit. None: no believable value, for example a broken wire."""
+        q = s.sig[n]
+        k, at = q['kind'], tuple(q['at'])
+        if k in ('di', 'do'):
+            return bool(s.bus.read(at))
+        if k == 'turns':
+            v, p = bool(s.bus.read(at)), s.pulse.get(n)
+            if p is None or p[0] != v:
+                s.pulse[n] = [v, s.t if p else -9.0]
+            return s.t - s.pulse[n][1] < STILL
+        if k == 'current':
+            return s.bus.load(at[1]) * q['full']
+        if k == 'lag':
+            return s.bus.lag(at[1])
+        if k == 'spindle':
+            return s.bus.speed(at)
+        u = s.bus.level(at)
+        if not WIRE[0] <= u <= WIRE[1]:
+            return None
+        full = q['full']
+        return (u - 12000) / 8000 * full if q.get('low', 0) <= -0.2 * full else (u - 4000) / 16000 * full
+
+    def good(s, r, v):
+        return v is not None and (bool(v) == bool(r['want']) if 'want' in r else r['low'] <= v <= r['high'])
+
+    def shown(s, n):
+        v = s.sees(n)
+        return 'no signal' if v is None else ('on' if v else 'off') if isinstance(v, bool) else f'{v:.3g}'
+
+    def fail(s, r):
+        """Stops with one sentence that says what to do."""
+        v = s.sees(r['what']) if r.get('what') in s.sig else 0
+        wire = f"{r['what']} gives no signal: its wire is broken or its module is off. Somebody has to check it"
+        s.latch = s.latch or (wire if v is None else f"{r['say']} ({r['what']})")
+        return False
+
+    def fault_now(s):
+        f = super().fault_now()
+        if f or s.state != 'RUN' or s.latch:
+            return f
+        for n, g in s.guards.items():
+            if s.t < g['from'] or s.good(g, s.sees(n)):
+                g['bad'] = 0.0
+                continue
+            g['bad'] += s.dt
+            if g['bad'] > BLINK:
+                s.fail(g)
+                return s.latch
+        return ''
+
+    # --- orders ---
+    def order(s, r, new):
+        if new:
+            s.began = s.t
+            s.nominal = None
+            if s.sig.get(r.get('what'), {}).get('kind') == 'turns':
+                s.pulse.pop(r['what'], None)
+        done = getattr(s, '_' + r['do'])(r, new)
+        if done and s.re is None:
+            s.saved = s.cooked[1] + 1
+        return done
+
+    def _late(s, r):
+        return s.t - s.began > r.get('most', 5.0)
+
+    def _put(s, r, new):
+        n = r['what']
+        s.bus.write(tuple(s.sig[n]['at']), r['v'])
+        (s.lit.add if r['v'] == 'on' else s.lit.discard)(n)
+        s.pause = s.t + 0.1
+        return True
+
+    def _dial(s, r, new):
+        q = s.sig[r['what']]
+        if q['kind'] == 'spindle':
+            s.bus.spin(tuple(q['at']), r['value'])
+        else:
+            s.bus.dial(tuple(q['at']), 20.0 * r['value'] / q['full'])
+        (s.lit.add if r['value'] else s.lit.discard)(r['what'])
+        return True
+
+    def _prove(s, r, new):
+        s.doing = f"waits for {r['what']}"
+        ok = s.good(r, s.sees(r['what']))
+        if s.sig[r['what']]['kind'] == 'turns' and not r['want'] and s.t - s.began < STILL + 0.1:
+            return False  # it takes a moment to see that nothing turns
+        return ok or s._late(r) and s.fail(r)
+
+    def _within(s, r, new):
+        s.doing = f"waits for {r['what']}"
+        return s.good(r, s.sees(r['what'])) or s._late(r) and s.fail(r)
+
+    def _guard(s, r, new):
+        s.guards[r['what']] = r | {'bad': 0.0, 'from': s.t + r.get('grace', 0.0)}
+        return True
+
+    def _free(s, r, new):
+        s.guards.pop(r['what'], None)
+        return True
+
+    def _keep(s, r, new):
+        s.regs[r['what']] = r
+        return True
+
+    def _wait(s, r=None, new=None):
+        if r is None:  # the base class has a step of the same name
+            return super()._wait()
+        return s.t - s.began >= r['value'] * s.short
+
+    def _ask(s, r, new):
+        s.since = 0.0
+        if s.at_wait != r['say']:
+            s.at_wait, s.release = r['say'], False
+            return False
+        if s.release:
+            s.release, s.at_wait = False, ''
+            return True
+        return False
+
+    def _person(s, r, new):
+        return s.cell.visited(s, r)
+
+    def _stay(s, r, new):
+        s.doing = r['what']
+        return s.cell is None or s.cell.over
+
+    def _touch(s, r, new):
+        """Creeps on until the signal comes, keeps how far that was, and goes back to the played place."""
+        z0 = s.planned(s.job, s.k)[r['axis']]
+        if s.nominal is None:
+            s.nominal = dict(got=None)
+        q = s.nominal
+        z = s.goal[r['axis']]
+        if q['got'] is None:
+            v = s.sees(r['what'])
+            if v is None:
+                return s.fail(r)
+            hit = v if isinstance(v, bool) else v >= r['low']
+            if hit and not isinstance(v, bool) and r.get('high') is not None and v > r['high']:
+                s.latch = f"The part stands closer than it may: look how it lies ({r['what']})"
+                return False
+            if hit:
+                q['got'] = r['way'] * (z - z0) - (0.0 if isinstance(v, bool) or s.sig[r['what']]['kind'] == 'lag' else v)  # fmt: skip
+                s.marks.append(round(q['got'], 4))
+            elif r['way'] * (z - z0) >= r['reach'] - 1e-6:
+                return s.fail(r)
+            else:
+                step = max(r['reach'] / 8, 0.05)
+                s._go({r['axis']: z + r['way'] * min(step, r['reach'] - r['way'] * (z - z0))}, 0.2)
+                s.seek = True
+                return False
+        if abs(z - z0) > 0.004:
+            s._go({r['axis']: z0}, 0.2)
+            s.seek = True
+            return False
+        return True
+
+    def _squeeze(s, r, new):
+        """Creeps on until the motor needs its current: the part is held. Stays there."""
+        z0 = s.planned(s.job, s.k)[r['axis']]
+        z = s.goal[r['axis']]
+        v = s.sees(r['what'])
+        if v is None or r.get('high') is not None and v > r['high']:
+            return s.fail(r)
+        if v >= r['low']:
+            return True
+        if r['way'] * (z - z0) >= r['reach'] - 1e-6:
+            return s.fail(r)
+        s._go({r['axis']: z + r['way'] * min(max(r['reach'] / 10, 0.02), r['reach'] - r['way'] * (z - z0))}, 0.2)
+        s.seek = True
+        return False
+
+    def _measure(s, r, new):
+        """The last two touches of a bore. Both go the same amount too far when the bore is too large."""
+        if len(s.marks) >= 2:
+            d = round(s.marks[-1] + s.marks[-2], 4)
+            s.results.append(dict(what=r['what'], off=d, ok=abs(d) <= r['value']))
+            s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=d, ok=abs(d) <= r['value'])
+        return True
+
+    def _verdict(s, r, new):
+        v = s.sees(r['what'])
+        if v is None:
+            return s.fail(r)
+        s.results.append(dict(what=r['what'], off=round(v, 4), ok=v <= r['value'], why=r['say']))
+        s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=v, ok=v <= r['value'])
+        return True
+
+    def _lift(s, r, new):
+        """The tool leaves the work before anything turns, and comes back when it turns."""
+        n, z = r['axis'], r['to']
+        if abs(s.goal[n] - z) < 0.004:
+            return True
+        s._go({n: z}, LIFT_S)
+        s.seek = True
+        return False
+
+    def _join(s, r, new):
+        """Back to the exact place on the way at which it was left."""
+        to = {n: z for n, z in r['to'].items() if abs(z - s.goal[n]) > 0.004}
+        if not to:
+            return True
+        s._go(to, LIFT_S)
+        s.seek = True
+        return False
+
+    # --- after a stop ---
+    def standing_orders(s):
+        """What was switched on, turned and watched at this place of the list."""
+        on, dial, guard, regs = {}, {}, {}, {}
+        Q = s.cfg['recipe'].get(s.job, {})
+        for k in range(s.k + 1):
+            L = Q.get(str(k), ())
+            for r in L[: s.cooked[1]] if k == s.k and s.cooked[0] == s.k else () if k == s.k else L:
+                if r['do'] == 'put':
+                    on[r['what']] = r['v']
+                elif r['do'] == 'dial':
+                    dial[r['what']] = r['value']
+                elif r['do'] == 'guard':
+                    guard[r['what']] = r
+                elif r['do'] == 'free':
+                    guard.pop(r['what'], None)
+                elif r['do'] == 'keep':
+                    regs[r['what']] = r
+        return on, {n: v for n, v in dial.items() if v}, guard, regs
+
+    def again_(s):
+        """The orders that bring back everything before the job goes on: conditions first, then the tool off the work, then what turns, then back."""
+        on, dial, guard, regs = s.standing_orders()
+        own = {p for n in [*dial, *(n for n, v in on.items() if v == 'on')] for p in [n, *s.sig[n].get('proof', ())]}
+        late = lambda r: dict(r, do='prove' if 'want' in r else 'within', most=20.0)
+        first = [*regs.values(), *(q for n, g in guard.items() if n not in own for q in (late(g), g))]
+        enable = {s.sig[n].get('enable') for n in dial}
+        put = [dict(do='put', what=n, v='on') for n, v in on.items() if v == 'on' and n not in enable]
+        turn = [o for n, v in dial.items() for o in [dict(do='dial', what=n, value=v), *([dict(do='put', what=s.sig[n]['enable'], v='on')] if 'enable' in s.sig[n] else [])]]  # fmt: skip
+        proof = [q for n, g in guard.items() if n in own for q in (late(g), g)]
+        slow = [p for p in proof if s.sig[p['what']]['kind'] == 'spindle']
+        for p in slow:  # not only fast enough to be allowed: at its speed
+            if p['do'] == 'within':
+                p.update(low=0.96 * dial.get(p['what'], 0), high=1.04 * dial.get(p['what'], 0))
+        L = s.cfg['moves'].get(s.job) or []
+        m = L[s.k] if s.k < len(L) else {}
+        off, back = [], []
+        inside = s.tau > 0 or any(abs(s.goal[n] - s.planned(s.job, s.k)[n]) > 0.004 for n in m.get('to', ()))
+        if m.get('lift') and dial and inside:
+            n, by = m['lift']
+            z = s.goal[n] + by if 'way' in m else by
+            lo, hi = s.cfg['axes'][n]['limits']
+            off = [dict(do='lift', what='', axis=n, to=min(max(z, lo), hi))]
+        if m.get('way') and s.tau > 0:
+            w = way_of(m['way'])
+            back = [dict(do='join', what='', to=dict(zip(w.names, w.place(s.tau))))]
+        elif off:
+            back = [dict(do='lift', what='', axis=off[0]['axis'], to=s.goal[off[0]['axis']])]
+        return [*first, *off, *put, *turn, *proof, *back] or None
+
+    def _cook(s):
+        if s.re is not None:
+            while s.re:
+                new, s.re_new = s.re_new, False
+                s.since = 0.0
+                if not s.order(s.re[0], new):
+                    return True
+                s.re.pop(0)
+                s.re_new = True
+                if s.moving:
+                    return True
+            s.re = None
+        n = s.cooked[1]
+        busy = super()._cook()
+        if s.cooked[1] != n and s.job:
+            s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), out=[])
+        return busy
+
+    def _quiet(s):
+        """Any stop: everything that turns, cuts or blows goes off. What holds a part stays."""
+        for n in list(s.lit):
+            q = s.sig[n]
+            if q.get('stop') == 'off':
+                if q['kind'] in ('dial', 'spindle'):
+                    s._dial(dict(what=n, value=0.0), True)
+                else:
+                    s.bus.write(tuple(q['at']), 'off')
+                    s.lit.discard(n)
+        s.regs = {}
+
+    # --- moves ---
+    def veto(s, to):
+        if s.job == R.BY_HAND:
+            return ''
+        L = s.cfg['moves'][s.job]
+        plan = s.planned(s.job, s.k)
+        A = s.cfg['axes']
+        a = {n: plan[n] if abs(plan[n] - s.goal[n]) <= A[n]['creep'] + 0.05 else s.goal[n] for n in s.ways.names}
+        b = a | {n: z for n, z in to.items() if n in a}
+        m = L[s.k]
+        if 'way' in m:
+            if not s.rooms or not all(inside(p, s.rooms) for p in (a, b)):
+                return 'this way leaves the room that was played on the computer: the job must not run'
+        elif not s.ways.free(a, b, dict.fromkeys(a, TIGHT)):
+            return f"{m['what']}: this way was never played on the computer, the job must not run"
+        return s.cell.clear(s, m) if s.cell else ''
+
+    def send(s, to, m):
+        s.run = None
+        if s.job != R.BY_HAND and 'way' in m:
+            w = way_of(m['way'])
+            w.begin(s.tau)
+            s.run = w
+            s.limit = 1.5 * (w.seconds - w.now) + 10.0
+            for i, n in enumerate(w.names):
+                a = s.cfg['axes'][n]
+                [s.bus.follow(d, w, i, a['per_mm']) for d in a['drives']]
+        elif s.job != R.BY_HAND and 'feed' in m and m.get('long'):
+            left = max(abs(z - s.goal[n]) / max(abs(z - s.planned(s.job, s.k)[n]), 1e-9) for n, z in to.items())
+            sec, ramp = track.even_time(m['long'] * min(left, 1.0), m['feed'], 400.0)
+            sec = max(sec, m['seconds'] * min(left, 1.0), 0.05)
+            s.limit = 1.5 * sec + 5.0
+            for n, z in to.items():
+                a = s.cfg['axes'][n]
+                [s.bus.move(d, z * a['per_mm'], sec, abs(z - s.goal[n]) * a['per_mm'], ramp) for d in a['drives']]
+        else:
+            super().send(to, m)
+
+    def _turned(s):
+        if s.spec and 'rows' in s.spec:
+            for n, a in s.cfg['axes'].items():  # part of a list: only what turns freely starts anew
+                if a.get('turns') == 'free' and abs(s.goal[n]) > 0.004:
+                    [s.bus.correct(d, s.goal[n] * a['per_mm']) for d in a['drives']]
+                    s.goal[n] = 0.0
+        else:
+            super()._turned()
+
+    # --- the round ---
+    def tick(s, safe, dt=R.TICK):
+        if s.sig and 'Cell may run' in s.sig:
+            safe = safe and s.sees('Cell may run') and s.sees('Power is on')
+        was, job, k, on = s.state, s.job, s.k, bool(s.moving)
+        if s.cell:
+            s.cell.before(s, safe)
+        super().tick(safe, dt)
+        if s.state == 'RUN' and s.k != k:
+            s.tau, s.run = 0.0, None
+        if s.run and not s.moving:
+            s.tau = s.run.now if s.run.now < s.run.seconds else 0.0
+        if was == 'RUN' and s.state != 'RUN':
+            s._quiet()
+            s.stopped = True
+        if s.state not in ('RUN', 'READY') and s.job and s.job != R.BY_HAND and not s.moving:
+            if s.run:
+                s.tau, s.run = s.run.now, None
+                s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), broken=True)
+            s.re, s.re_new = 'soon', True
+        if s.re == 'soon' and s.state == 'READY':
+            s.re = s.again_()
+        if s.cell:
+            s.cell.after(s, was)
+        if job and not s.job and job != R.BY_HAND and s.state == 'READY':
+            s._quiet()
+            s.guards = {}
+            s.j.put(machine=s.name, job=None, step=0, at=dict(s.goal))
+        for n, r in s.regs.items() if s.state == 'RUN' else ():
+            v = s.sees(r['by'])
+            low, high = (r['low'], r['high']) if r.get('low') is not None else (0.5, 0.5)
+            v = float(v) if v is not None else high + 1
+            if v < low and n not in s.lit or v > high and n in s.lit:
+                if s.sig[n]['kind'] == 'spindle':
+                    s._dial(dict(what=n, value=0.6 * s.sig[n]['full'] if v < low else 0.0), True)
+                else:
+                    s._put(dict(what=n, v='on' if v < low else 'off'), True)
+
+    def words(s):
+        """State in words, and the next thing for a person: (state, sentence)."""
+        f = s.latch or s.fault
+        if s.cell and s.cell.visit and s.cell.visit['unit'] is s:
+            return 'waiting for a person', s.cell.visit['say'] + (
+                '. Press Open at the cell first' if not s.cell.visit['opened'] else '. Then press Reset at the cell and Done here'  # fmt: skip
+            )
+        if s.at_wait:
+            return 'waiting for a person', s.at_wait + '. Then press Done here'
+        if s.state == 'SAFE_OFF':
+            n = 'Cell may run' if not s.sees('Cell may run') else 'Power is on'
+            return 'off', s.sig[n]['say'] if not (s.sees('Cell may run') and s.sees('Power is on')) else 'Press Reset'
+        if s.state in ('FAULT', 'NEED_PERSON'):
+            return 'fault', advice(f) + '. Then press Reset'
+        if s.check:
+            return 'stopped', 'Look whether these stand where the page says: ' + ', '.join(n.split('/')[1] for n in s.check)  # fmt: skip
+        if s.hold:
+            return 'stopped', f'{s.hold}. Press Go on or Drop'
+        if s.state == 'RUN':
+            if s.refs:
+                return 'homing', ''
+            if s.re:
+                return 'recovery after a stop', s.doing
+            return ('start checks' if not s.k and s.cooked[1] < len(s.cfg['recipe'].get(s.job, {}).get('0', ())) else 'running'), s.doing  # fmt: skip
+        return dict(STANDBY='off', ENERGISE='start checks', READY='ready').get(s.state, 'stopping'), (
+            'Press Start' if s.state == 'STANDBY' else ''
+        )
+
+
+def advice(f):
+    """A fault of the base class as one sentence that says what to do."""
+    n = f.split(':')[0].split('/')[-1]
+    if 'lags behind' in f or 'not finished in the time' in f and '/' in f:
+        return f'{n} is blocked or its motor is too weak: look what is in its way ({f})'
+    if 'home switch' in f or 'away from where' in f:
+        return f'{n} does not find its home switch: look at the switch and at the place of the axis ({f})'
+    if 'reports' in f:
+        return f'The drive of {n} has a fault: look at its cable and switch the cell off and on ({f})'
+    if 'sides are' in f:
+        return f'The two sides of {n} do not stand level: set them straight in hand mode ({f})'
+    if '°C' in f or 'warm' in f:
+        return f'{n}: the heater or its sensor is broken, call somebody ({f})'
+    return f
+
+
+def inside(p, rooms):
+    return any(all(lo.get(n, -9e9) - TIGHT <= z <= hi.get(n, 9e9) + TIGHT for n, z in p.items()) for lo, hi in rooms)
+
+
+_WAYS = {}
+
+
+def way_of(w):
+    """A way of a move: names, points and feeds, or the name under which a job has left it."""
+    if isinstance(w, track.Track):
+        return w
+    k = id(w)
+    if k not in _WAYS:
+        _WAYS[k] = track.Track(w['names'], w['points'], w['feeds'], w['accel'], w.get('corner', 0.02)), w
+    return _WAYS[k][0]
+
+
+def room_of(rows, names, start):
+    """The smallest box round all places of these played rows."""
+    at, P = dict(start), []
+    for r in rows:
+        at |= {n: v for n, v in r[3].items() if n in at}
+        P.append({n: at[n] for n in names})
+    return {n: min(p[n] for p in P) for n in names}, {n: max(p[n] for p in P) for n in names}
+
+
+# --- one cell ---
+class Cell:
+    """The units of a cell together: who may enter where, hatches opened on purpose, the lamp, and the list of jobs."""
+
+    def __init__(s, name, plant):
+        s.name, s.plant, s.q = name, plant, load(name)
+        s.m = {m.unit: m for m in plant.m.values() if getattr(m, 'spec', 0) != 0 and m.cfg.get('cell') == name}
+        for m in s.m.values():
+            m.cell = s
+        s.visit = None
+        s.over = False
+        s.lamp = {}
+
+    def clear(s, m, move):
+        return ''
+
+    def quiet(s, m):
+        """Nobody else in the cell has work in his hands."""
+        return all(o is m or not o.job or s.staying(o) for o in s.m.values())
+
+    @staticmethod
+    def staying(o):
+        L = o.cfg['recipe'].get(o.job, {}).get(str(o.k), ())
+        return o.cooked[1] < len(L) and L[o.cooked[1]]['do'] == 'stay'
+
+    # --- a person opens a hatch because the job asks for it ---
+    def visited(s, m, r):
+        if s.visit is None:
+            m.doing = 'waits until the cell is quiet'
+            if s.quiet(m):
+                s.visit = dict(unit=m, say=r['say'], opened=False, done=False)
+                m.release = False
+            return False
+        v = s.visit
+        if v['unit'] is not m:
+            return False
+        if v['opened'] and v['done']:
+            s.visit = None
+            return True
+        if m.release and not v['opened']:
+            m.release = False
+            m.latch = 'No hatch was opened, or the safety controller did not notice it: press Open at the cell. If it was open somebody has to check the switches'
+        return False
+
+    def done(s):
+        """The person has pressed Done on the page."""
+        for m in s.m.values():
+            if m.at_wait:
+                m.release = True
+        if s.visit:
+            s.visit['unit'].release = True
+            s.visit['done'] = s.visit['opened']
+
+    def before(s, m, safe):
+        v = s.visit
+        if not v:
+            return
+        if not safe:
+            v['opened'] = True
+        elif v['done']:  # the person has shut the hatches, pressed Reset at the cell and Done on the page
+            m.reset = m.state in ('SAFE_OFF', 'FAULT')
+            m.start = m.state == 'STANDBY'
+            m.looked_at = set(m.cfg['axes'])  # and has seen that nothing was pushed
+
+    def after(s, m, was):
+        if s.visit and s.visit['opened'] and m.job:
+            m.hold = ''
+            m.refs = [] if m.k else m.refs
+            m.check = {n: w for n, w in m.check.items() if 'power was away' not in w}
+
+    def lights(s):
+        """Red: a fault. Yellow: a person is wanted. Green: it works."""
+        if 'Stack light red' not in s.q['signals']:
+            return
+        W = [m.words()[0] for m in s.m.values()]
+        want = dict(red='fault' in W, yellow=any(w in ('waiting for a person', 'stopped') for w in W), green='running' in W)  # fmt: skip
+        want = {f'Stack light {k}': v for k, v in want.items()}
+        for n in ('Work light', 'Cabinet fan'):
+            if n in s.q['signals']:
+                want[n] = any(m.state not in ('SAFE_OFF', 'STANDBY') for m in s.m.values())
+        for n, v in want.items():
+            if s.lamp.get(n) != v:
+                s.lamp[n] = v
+                s.plant.bus.write(tuple(s.q['signals'][n]['at']), 'on' if v else 'off')

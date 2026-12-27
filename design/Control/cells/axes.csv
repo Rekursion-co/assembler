@@ -1,0 +1,53 @@
+cell,unit,axis,how,round,creep,reason
+Gauge,Gauge,Z,drive,no,0.3,lifts first when the axes look for home
+Gauge,Gauge,X,drive,no,0.6,the ball touches with it
+Gauge,Gauge,Y,drive,no,0.6,the ball touches with it
+Gauge,Gauge,C,drive,no,0,
+Gauge,Gauge,Turn,drive,no,0,
+Gauge,Gauge,Pad,drive,no,3,presses until the motor needs its current
+Gauge,Gauge,Grip,drive,no,2,closes until the motor needs its current
+Gauge,Gauge,Grip B,Grip,no,2,one motor and one screw move both jaws
+Lathe,Lathe,X,drive,no,0.1,the wheel leaves the work first
+Lathe,Lathe,Z,drive,no,0.5,
+Lathe,Lathe,Tail,drive,no,1,
+Lathe,Lathe,Rest,drive,no,0,
+Lathe,Lathe,B,drive,no,0,
+Lathe,Lathe,Turret,drive,no,0,
+Lathe,Lathe,C,drive,yes,0,a round bar sweeps nothing new when it turns
+Mill,Mill,Z,drive,no,2.5,spindle up first
+Mill,Mill,Clamp,drive,no,0.4,presses until the motor needs its current
+Mill,Mill,Y,drive,no,0,
+Mill,Mill,X,drive,no,0,
+Mill,Mill,Disc,drive,no,0,
+Mill,Mill,Arm,drive,no,0,
+Mill,Mill,Lift,drive,no,0,
+Mill,Mill,Pallet,Arm,no,0,the arm pulls the pallet. It has no drive
+Mill,Mill,Out,person,no,0,a person pulls the pallet out
+Mill,Mill,Hatch,person,no,0,opened by a person
+Motors,cut,Stacker lift,drive,no,1,the magnet leaves the stack first
+Motors,cut,Cut Y,drive,no,0,
+Motors,cut,Cut X,drive,no,0,
+Motors,cut,Stacker turn,drive,no,0,
+Motors,cut,Door,drive,no,0,
+Motors,cut,Cut feed,drive,feed,0,the strip counts from zero after each move
+Motors,press,Press Z,drive,no,4,presses until the motor needs its current
+Motors,grind,Grind Z,drive,no,0,the wheel comes out of the bore first
+Motors,grind,Grind X,drive,no,0,
+Motors,grind,Grind C,drive,yes,0,a round stack sweeps nothing new when it turns
+Motors,wind,Wind Z,drive,no,0,the needle comes out of the slot first
+Motors,wind,Wind X,drive,no,0,
+Motors,wind,Wind C,drive,no,0,
+Motors,join,Join Z,drive,no,4,presses until the motor needs its current
+Motors,join,Join X,drive,no,0,
+Motors,join,Join C,drive,no,0,
+Motors,join,Join driver,drive,yes,400,a screw driver
+Motors,test,Test contacts,drive,no,1.5,presses until the actuator falls behind
+Motors,test,Test load,drive,yes,0,a shaft
+Motors,hand,Runner Z,drive,no,0,the arm lifts first
+Motors,hand,Runner arm,drive,no,0,
+Motors,hand,Runner wrist,drive,no,0,
+Motors,hand,Runner X,drive,no,0,
+Motors,hand,Runner finger 1,drive,no,2,closes until the actuator falls behind
+Motors,hand,Runner finger 2,Runner finger 1,no,2,both fingers on one drive with a pinion
+Motors,cut,Coil,none,no,0,pulled by the strip
+Motors,grind,Grind spindle,none,no,0,a spindle: its speed counts and not its place

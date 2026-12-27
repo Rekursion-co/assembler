@@ -1,0 +1,505 @@
+"""Writes cells/<Cell>.json for the four cells Motors, Mill, Lathe and Gauge: axes with their drives, signals with their channels, the played moves and the work.
+
+python build_cells.py            writes the files
+python build_cells.py --check    says whether a saved file is old
+python build_cells.py --ways     tries the ways home of links.csv with a box round every part, one minute
+python build_cells.py --test     plants faults in the tables, each has to be noticed
+
+Sources: design/<Cell>/data/axes.csv, moves.csv, work.csv or pallets.csv, inputs/process.csv, electrical/devices.csv and channels.csv.
+Tables for people, in cells/: axes.csv (which program unit moves an axis), signals.csv (what a signal has to show and what to say when it does not),
+steps.csv (what is switched and proved at which played step), links.csv (the way home after a list), left.csv (channels that no step uses, with the reason).
+"""
+
+import csv, importlib, io, json, math, pathlib, re, sys, collections as C
+
+sys.dont_write_bytecode = True
+H = pathlib.Path(__file__).resolve().parent
+D = H.parent
+CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+STEPMOTOR, SPINDLE = 4000, 8192  # counts of one turn: step motor with 1000 lines, motor on an ODrive
+EDGE = 1.5  # mm or degrees from home, on the side to which the axis travels: there the home switch changes
+OWN = {('coat', 'cures'): 'coat'}  # rows without an axis that belong to a unit of their own
+rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
+z = lambda v: round(v, 4) + 0.0
+
+
+class Tables:
+    """Everything one cell is made from. The test changes these tables in memory."""
+
+    def __init__(s, cell):
+        s.cell = cell
+        p = D / cell
+        s.axes = rd(p / 'data/axes.csv')
+        s.moves = rd(p / 'data/moves.csv')
+        s.values = {r['name']: float(r['value']) for r in rd(p / 'inputs/process.csv')}
+        s.devices = rd(p / 'electrical/devices.csv')
+        s.channels = rd(p / 'electrical/channels.csv')
+        own = lambda f: [r for r in rd(H / 'cells' / f) if r['cell'] in (cell, '*')]
+        s.how, s.signals, s.steps, s.links, s.left = map(own, ('axes.csv', 'signals.csv', 'steps.csv', 'links.csv', 'left.csv'))  # fmt: skip
+        s.said = []
+
+    def wrong(s, t):
+        s.said.append(f'{s.cell}: {t}')
+
+
+def to(text):
+    return {k: float(v) for k, v in (q.split('=') for q in text.split(';') if q)}
+
+
+# --- drives and channels ---
+def drive_of(cell, d):
+    """'U2.2 D4' becomes the name of a drive on the bus. A small actuator hangs on two analog channels."""
+    a = d['driven_by'].split()
+    if re.fullmatch(r'U\d+\.\d', a[0]):
+        return f'{cell}-{a[0]}', 'servo'
+    if re.fullmatch(r'U\d+', a[0]):
+        return f'{cell}-{a[0]}.1', 'servo'
+    return f"{cell}/{d['name']}", 'small'
+
+
+def names(t):
+    """Name of each channel: the device, and one word of the signal where a device has more than one."""
+    n = C.Counter(r['device'] for r in t.channels)
+    out = {}
+    for r in t.channels:
+        word = re.split(r'[ ,]', r['signal'])[0]
+        k = r['device'] if n[r['device']] == 1 else f"{r['device']} {word}"
+        if k in out:
+            k += ' ' + r['direction']
+        out[k] = r
+    return out
+
+
+def axes(t):
+    """Unit -> axis -> configuration, in the order in which the axes look for their home switches."""
+    A = {r['axis']: r for r in t.axes}
+    how = {r['axis']: r for r in t.how}
+    for n in A.keys() - how.keys():
+        t.wrong(f'cells/axes.csv does not say who moves {n}')
+    for n in how.keys() - A.keys():
+        t.wrong(f'axis {n} of cells/axes.csv is not in the cell')
+    units = C.defaultdict(dict)
+    for r in t.how:
+        a = A.get(r['axis'])
+        if a is None or r['how'] != 'drive':
+            continue
+        motors = [d for d in t.devices if d['axis'] == r['axis'] and d['kind'] == 'motor']
+        if not motors:
+            t.wrong(f"no motor in devices.csv for the axis {r['axis']}")
+            continue
+        D_ = [drive_of(t.cell, d) for d in motors]
+        kind = D_[0][1]
+        home = float(a['home'])
+        lo, hi = float(a['low']) - home, float(a['high']) - home
+        c = dict(drives=[q[0] for q in D_], kind=kind, unit='mm' if a['kind'] == 'slide' else 'degree', home=home)
+        counts = 100.0 * float(a['per_turn']) if kind == 'small' else SPINDLE if motors[0]['driven_by'].startswith('U3 ODrive') else STEPMOTOR  # fmt: skip
+        c['per_mm'] = round(counts / float(a['per_turn']), 5)
+        c['limits'] = [z(lo - 0.02), z(hi + 0.02)]
+        c['v'], c['a'] = float(a['speed']), float(a['accel'])
+        c['creep'] = float(r['creep'])
+        if kind == 'small':
+            c.update(stroke=z(hi - lo), speed=c['v'], inpos=0.35)
+        switch = any(d['axis'] == r['axis'] and d['kind'] == 'home switch' for d in t.devices)
+        if r['round'] == 'yes':
+            c['round'] = True
+            if not switch:
+                c.update(turns='free', limits=[-1e9, 1e9])
+        elif r['round'] == 'feed':
+            c.update(feed=True, limits=[-1e9, 1e9])
+        if switch:
+            e = EDGE if hi >= 2.5 or hi >= -lo else -EDGE
+            c['edge'] = e if max(hi, -lo) >= 3.5 else math.copysign(1.0, e)
+        elif kind == 'servo' and r['round'] == 'no':
+            t.wrong(f"axis {r['axis']} has no home switch and is not free to turn")
+        units[r['unit']][f"{r['unit']}/{r['axis']}"] = c
+    return dict(units)
+
+
+def signals(t):
+    """Signal -> what it is, where it hangs, what it has to show."""
+    ch = names(t)
+    dev = {d['name']: d for d in t.devices}
+    axis = {d['name'] for d in t.devices if d['axis']}
+    out = {}
+    for r in t.signals:
+        n = r['signal']
+        q = dict(kind=r['kind'])
+        if r['kind'] in ('current', 'lag'):
+            d = dev.get(n.rsplit(' ', 1)[0]) or next((x for x in t.devices if x['axis'] == n.rsplit(' ', 1)[0]), None)
+            if d is None or d['kind'] not in ('motor',):
+                t.wrong(f'signal {n}: no such motor in devices.csv')
+                continue
+            q['at'] = ['drive', drive_of(t.cell, d)[0]]
+        elif n in ch:
+            c = ch[n]
+            q['at'] = [t.cell, c['module'], int(c['channel'])]
+            fits = dict(di='di', turns='di', do='do rl', dial='ao', ai='ai br', ib='own', spindle='can', heat='tc')
+            if c['kind'] not in fits[r['kind']].split() and not (r['kind'] == 'di' and c['kind'] == 'di'):
+                t.wrong(f"signal {n} is {r['kind']} in cells/signals.csv and {c['kind']} in channels.csv")
+        elif r['kind'] == 'spindle' and n in dev:
+            q['at'] = ['drive', drive_of(t.cell, dev[n])[0]]
+        else:
+            if r['cell'] != '*':
+                t.wrong(f'signal {n} of cells/signals.csv is in no channel of the cell')
+            continue
+        for k in ('full', 'low', 'high', 'rests', 'most_s'):
+            if r[k]:
+                q[k] = float(r[k])
+        for k in ('enable', 'stop', 'say', 'say_off'):
+            if r[k]:
+                q[k] = r[k]
+        if r['proof']:
+            q['proof'] = r['proof'].split(';')
+        out[n] = q
+    left = {r['channel'] for r in t.left}
+    for n in ch:
+        if n not in out and n not in left and ch[n]['device'] not in axis:
+            t.wrong(f'channel {n} is used by no step and cells/left.csv does not say why')
+    for n in left:
+        if n not in ch:
+            t.wrong(f'cells/left.csv names {n}, which is no channel')
+    for n, q in out.items():
+        for p in [*q.get('proof', ()), *([q['enable']] if 'enable' in q else ())]:
+            if p not in out:
+                t.wrong(f'signal {n} is proved by {p}, which does not exist')
+    return out
+
+
+def heaters(t):
+    """Name -> relay, thermocouple and power, from devices.csv."""
+    out = {}
+    ch = names(t)
+    limit = {'Press': 250.0, 'Oven': 250.0}
+    for n in ('Press', 'Oven'):
+        r, s = ch.get(f'{n} heater relay'), ch.get(f'{n} thermocouple')
+        if not r or not s:
+            continue
+        own = [d for d in t.devices if d['kind'] == 'heater' and d['near'] and d['near'].lower().startswith(n.lower())]
+        W = [float(d['watts']) for d in t.devices if d['kind'] == 'heater']
+        out[f'{n} heater'] = dict(
+            main=[r['module'], int(r['channel'])],
+            power=[r['module'], int(r['channel'])],
+            sensors=[[s['module'], int(s['channel'])]] * 2,
+            limit=limit[n],
+            watts=sum(float(d['watts']) for d in own) or sum(W) / 2,
+        )
+    return out
+
+
+# --- the played moves ---
+def played(t, units, moves=None):
+    """job -> rows [step, station, what, {axis: place from home}, act, piece, by, unit]."""
+    A = {r['axis']: r for r in t.axes}
+    how = {r['axis']: r for r in t.how}
+    unit = {r['axis']: r['unit'] for r in t.how}
+    out, last, seen = {}, {}, set()
+    for r in moves or t.moves:
+        job = r['motor']
+        L = out.setdefault(job, [])
+        move, u = {}, None
+        place = to(r['to'])
+        for n, v in place.items():
+            q = how.get(n)
+            if q is None:
+                if n not in seen:
+                    t.wrong(f'the list {job} moves {n}, which nobody drives')
+                seen.add(n)
+                continue
+            if q['how'] == 'drive':
+                move[f"{q['unit']}/{n}"] = z(v - float(A[n]['home']))
+                if u not in (None, q['unit']):
+                    t.wrong(f"{job} step {r['step']}: two units move in one step")
+                u = q['unit']
+            elif q['how'] not in ('person', 'none') and n + job not in seen:
+                lead = place.get(q['how'])
+                if lead is None or A[n]['motor'] != 'none' and abs(lead - v) > 0.01:
+                    t.wrong(f"{job} step {r['step']}: {n} does not move together with {q['how']}")
+                    seen.add(n + job)
+        u = (
+            u
+            or OWN.get((r['station'], r['what']))
+            or last.get(job)
+            or (next(iter(units)) if len(units) == 1 else 'hand')
+        )
+        last[job] = u
+        L.append([int(r['step']), r['station'], r['what'], move, r['act'], r['piece'], r['by'], u])
+    return out
+
+
+def links(t):
+    out = []
+    for r in t.links:
+        A = {a['axis']: a for a in t.axes}
+        unit = {q['axis']: q for q in t.how}
+        out.append([r['job'], {f"{unit[n]['unit']}/{n}": z(v - float(A[n]['home'])) for n, v in to(r['to']).items() if unit[n]['how'] == 'drive'}])  # fmt: skip
+    return out
+
+
+# --- the way home is not in moves.csv: tried here with boxes round every part ---
+class Bodies:
+    """Boxes round all shapes of the cell, moved like the axes move them. Coarser than the check in verify/, never finer."""
+
+    def __init__(s, t):
+        import numpy as np
+
+        s.np = np
+        s.t = t
+        s.A = {a['axis']: a for a in t.axes}
+        s.of = {a['group']: a for a in t.axes}
+        part = {r['name']: r['group'] for r in rd(D / t.cell / 'data/parts.csv')}
+        s.box = []
+        for r in rd(D / t.cell / 'data/shapes.csv'):
+            if r['what'] != 'add':
+                continue
+            a = [float(r[k]) for k in ('x0', 'y0', 'z0')]
+            b = [float(r[k]) for k in ('x1', 'y1', 'z1')]
+            if r['shape'] == 'rod':
+                e = float(r['r'])
+                w = [abs(q - p) for p, q in zip(a, b)]
+                L = math.hypot(*w) or 1.0
+                m = [e * math.sqrt(max(1 - (q / L) ** 2, 0)) for q in w]
+                a, b = [min(p, q) - k for p, q, k in zip(a, b, m)], [max(p, q) + k for p, q, k in zip(a, b, m)]
+            s.box.append((r['name'], part[r['name']], np.minimum(a, b), np.maximum(a, b)))
+        for r in rd(D / t.cell / 'data/around.csv'):
+            s.box.append((r['of'], 'base', np.array([float(r[k]) for k in ('x0', 'y0', 'z0')]), np.array([float(r[k]) for k in ('x1', 'y1', 'z1')])))  # fmt: skip
+
+    def pose(s, g, at):
+        np = s.np
+        a = s.of.get(g)
+        if a is None:
+            return np.eye(3), np.zeros(3)
+        R, q = s.pose(a['on'], at)
+        w = np.array([float(v) for v in a['way'].split()])
+        v = at[a['axis']]
+        if a['kind'] == 'slide':
+            return R, q + R @ (w * v)
+        c, n = math.cos(math.radians(v)), math.sin(math.radians(v))
+        K = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
+        T = np.eye(3) + n * K + (1 - c) * K @ K
+        p = np.array([float(x) for x in a['at'].split()])
+        return R @ T, q + R @ (p - T @ p)
+
+    def touching(s, at):
+        """Pairs of parts whose boxes overlap here."""
+        np = s.np
+        P = {g: s.pose(g, at) for g in {b[1] for b in s.box}}
+        lo, hi = [], []
+        for _, g, a, b in s.box:
+            R, q = P[g]
+            m, e = (a + b) / 2, (b - a) / 2
+            m, e = R @ m + q, abs(R) @ e
+            lo.append(m - e)
+            hi.append(m + e)
+        lo, hi = np.array(lo), np.array(hi)
+        out = set()
+        for i, (n, g, *_) in enumerate(s.box):
+            if g == 'base':
+                continue
+            j = np.where((lo[i] < hi - 0.05).all(1) & (lo < hi[i] - 0.05).all(1))[0]
+            out |= {(n, s.box[k][0]) for k in j if s.box[k][1] != g}
+        return out
+
+    def way(s, a, b, base):
+        """Pairs that come together on the way from a to b and are not together at a place that was played."""
+        n = max(2, int(max(abs(b[k] - a[k]) / (3.0 if s.A[k]['kind'] == 'slide' else 2.0) for k in a)))
+        new = set()
+        for i in range(1, n + 1):
+            new |= s.touching({k: a[k] + (b[k] - a[k]) * i / n for k in a}) - base
+        return new
+
+
+def try_links(t):
+    """The way home after every list, with boxes. Gives the pairs that would touch."""
+    B = Bodies(t)
+    out, done = [], set()
+    jobs = C.defaultdict(list)
+    [jobs[r['motor']].append(r) for r in t.moves]
+    for job, rows in jobs.items():
+        at = {a: float(q['home']) for a, q in B.A.items()}
+        base = B.touching(at)
+        done_ = []
+        for r in rows:
+            p = to(r['to'])
+            if p:
+                done_.append((at, at | p))
+                at = at | p
+        key = json.dumps(at, sort_keys=True)
+        if key in done:
+            continue
+        done.add(key)
+        base |= B.touching(at)
+        for r in t.links:
+            if re.fullmatch(r['job'], job):
+                new = at | to(r['to'])
+                back = any(all(abs(p[k] - new[k]) + abs(q[k] - at[k]) < 0.01 for k in at) for p, q in done_)
+                hit = () if back else B.way(at, new, base)  # a played move backwards needs no boxes
+                out += [f"{job}, home by {r['to']}: {a} and {b}" for a, b in sorted(hit)]
+                at = new
+    return out
+
+
+# --- the work ---
+def work(t, units):
+    """What the first line needs from this cell: [name, list, parameters, minutes of the cell, minutes of a person]."""
+    p = D / t.cell / 'data'
+    if t.cell == 'Mill':
+        return [
+            [f"pallet {r['pallet']}", 'mill', dict(metal=r['metal'], cutters=r['cutters'].split(), programs=r['programs'].split('|')), round((float(r['cut_s']) + float(r['other_s'])) / 60, 1), round(float(r['people_s']) / 60, 1)]  # fmt: skip
+            for r in rd(p / 'pallets.csv')
+        ]
+    if t.cell == 'Gauge':
+        return [
+            [
+                f"{r['kind']} {r['name']}",
+                '',
+                {},
+                round(float(r['cell_s'] or 0) / 60, 1),
+                round(float(r['hand_s'] or 0) / 60, 1),
+            ]
+            for r in rd(p / 'parts_in_reach.csv')
+            if r['takes'] == 'yes'
+        ]
+    if t.cell == 'Motors':
+        out = []
+        for r in rd(D / t.cell / 'inputs/replaces.csv'):
+            if r['made'] and r['first_line'] != 'buy':
+                out += [
+                    [f"{r['made']} {i + 1} for {r['bought']}", r['made'], {}, 0, 0] for i in range(int(r['pieces']))
+                ]
+        return out
+    return lathe(t, units)
+
+
+def lathe(t, units):
+    """Screws and ways of units get their own lists from the program that also wrote the played ones."""
+    src = D / 'Lathe/src'
+    sys.path.insert(0, str(src))
+    program, sums = importlib.import_module('program'), importlib.import_module('work')
+    out, t.more = [], {}
+    P = sums.P
+    for i, r in enumerate(rd(D / 'Lathe/data/work.csv')):
+        n = int(float(r['pieces'] or 1))
+        if r['work'] == 'screw':
+            d, lead = (float(v) for v in r['size'].split(' x '))
+            long = float(r['long_mm'])
+            tilt = -round(math.degrees(math.atan(lead / math.pi / (d - sums.DEEP))), 1)
+            key = f'screw {d:g} x {lead:g} x {long:g}'
+            if key not in t.more:
+                t.more[key] = program.shaft(key, long, d, tilt)
+            par = dict(metal='steel', wheel='large wheel', d=d, lead=lead, long=long, work=f'the bar {d:g} mm, {long:g} mm long', holder='the slim holder', passes=sums.passes(sums.DEEP, P['ae_mm'], P['left_mm']) * sums.STARTS[lead])  # fmt: skip
+        elif r['work'] in ('way', 'ways'):
+            nominal = float(r['long_mm'])
+            key = f'ways {nominal:g}'
+            if key not in t.more:
+                t.more[key] = program.ways(key, nominal)
+            par = dict(metal='steel', wheel='small wheel', long=nominal, work=f'the base plate of {nominal:g} mm', holder='the beam', passes=sums.passes(P['way_left_mm'], P['way_ae_mm']))  # fmt: skip
+        else:
+            key, par = '', {}
+        out += [[f"{r['work']} {r['what']} {r['size']}".strip() + (f' ({k + 1})' if n > 1 else ''), key, par, float(r['cell_min'] or 0), float(r['people_min'] or 0)] for k in range(n)]  # fmt: skip
+    t.more = {k: v.rows for k, v in t.more.items()}
+    return out
+
+
+# --- all together ---
+def rules(t, sig, units, lists):
+    """Every rule has to know its signals and has to fit at least one played step, otherwise it is forgotten without anybody noticing."""
+    A = {n.split('/')[1] for u in units.values() for n in u}
+    fit = lambda pat, v: not pat or re.fullmatch(pat, v)
+    keep = []
+    for r in t.steps:
+        n, d = r['name'], r['do']
+        n0 = re.sub(r'\{\w+\}', '1', n)
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'keep', 'free', 'verdict', 'watch') and n0 not in sig:  # fmt: skip
+            t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
+        if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
+            t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
+        if r['axis'] and r['axis'] not in A:
+            t.wrong(f"rule {r['station']} | {r['what']}: no axis {r['axis']}")
+        if r['station'] not in ('start', 'end') and r['what'] not in ('cuts',):
+            if not any(
+                fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
+                for L in lists.values()
+                for q in L
+            ):
+                t.wrong(f"rule {r['station']} | {r['what']} | {r['do']} {n} fits no played step")
+        keep.append({k: v for k, v in r.items() if v and k != 'cell'})
+    used = ' '.join(r['name'] + ' ' + r['value'] for r in t.steps) + ' '.join(' '.join(q.get('proof', ())) + ' ' + q.get('enable', '') for q in sig.values())  # fmt: skip
+    for n in sig:
+        base = re.sub(r'\d$', '', n)
+        if n not in used and base not in used and not any(r['signal'] == n and r['cell'] == '*' for r in t.signals) and sig[n]['kind'] != 'heat':  # fmt: skip
+            if not any(l['channel'] == n for l in t.left):
+                t.wrong(f'signal {n} is used by no rule')
+    return keep
+
+
+def busy(t):
+    p = D / t.cell / 'data/busy.csv'
+    return sorted({q for r in rd(p) for q in to(r['to'])}) if p.exists() else []
+
+
+def build(t):
+    u = axes(t)
+    for r in t.how:
+        u.setdefault(r['unit'], {})
+    if t.cell == 'Motors':
+        u = dict(hall={}, **u)
+        u.setdefault('coat', {})
+    sig = signals(t)
+    lists = played(t, u)
+    W = work(t, u)
+    if getattr(t, 'more', None):
+        lists |= {k: v for k, v in played(t, u, [r for L in t.more.values() for r in L]).items()}
+    first = {r['motor'] for r in t.moves}
+    return dict(
+        cell=t.cell,
+        units=u,
+        signals=sig,
+        heaters=heaters(t),
+        values=t.values,
+        rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first}),
+        links=links(t),
+        played=sorted(first),
+        lists=lists,
+        work=W,
+    )
+
+
+def text(q):
+    """One line for each entry, so that a change shows as a small difference."""
+    f = io.StringIO()
+    d = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+    f.write('{\n')
+    for i, (k, v) in enumerate(q.items()):
+        f.write(f'{d(k)}:')
+        if isinstance(v, dict):
+            f.write('{\n' + ',\n'.join(f'{d(a)}:{d(b)}' for a, b in v.items()) + '\n}')
+        elif isinstance(v, list) and k != 'played':
+            f.write('[\n' + ',\n'.join(d(a) for a in v) + '\n]')
+        else:
+            f.write(d(v))
+        f.write(',\n' if i + 1 < len(q) else '\n')
+    f.write('}\n')
+    return f.getvalue()
+
+
+def main():
+    bad = []
+    for c in CELLS:
+        t = Tables(c)
+        s = text(build(t))
+        bad += t.said
+        p = H / 'cells' / f'{c}.json'
+        if '--check' in sys.argv:
+            if not p.exists() or p.read_text(encoding='utf-8') != s:
+                bad.append(f'cells/{c}.json is old: python build_cells.py')
+        elif not t.said:
+            p.write_text(s, encoding='utf-8', newline='\n')
+            print(f'cells/{c}.json {len(s) / 1000:.0f} kB')
+        if '--ways' in sys.argv and t.links:
+            bad += [f'{c}: the way home touches: {h}' for h in try_links(t)]
+    print(*(bad or ['build_cells.py: all fine']), sep='\n')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

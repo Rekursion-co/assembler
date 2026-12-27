@@ -689,6 +689,8 @@ class Machine:
                     s.reached = s.t
                 done = s.reached is not None and s.t - s.reached >= r.get('hold', 0.0)
                 s.doing = f'{n}: {T:.0f} of {z:.0f} °C'
+            elif r['do'] != 'cool':
+                done = s.order(r, new)
             else:
                 if new and n in s.hot:
                     h = s.cfg['heaters'][n]
@@ -699,11 +701,27 @@ class Machine:
                 s.doing = f'{n} cools: {max(a, b):.0f}, goes on at {z:.0f} °C'
             if not done:
                 if s.t - s.cooked[2] > r.get('most', z + 60.0):
-                    s.latch = f'takes too long. {s.doing}'
+                    s.latch = s.latch or f'takes too long. {s.doing}'
                 return True
             s.cooked = [s.k, s.cooked[1] + 1, None]
         s.doing = ''
         return bool(L) and s.t < s.pause
+
+    # --- what the units of the cells do in their own way, see cells.py ---
+    def order(s, r, new):
+        """An order of a recipe that only a cell knows. True when it is done."""
+        raise ValueError(f"unknown order {r['do']}")
+
+    def veto(s, to):
+        """Why this move must not start now, or ''."""
+        return ''
+
+    def send(s, to, m):
+        """Gives the drives their order. Both sides of a gantry get it in the same round."""
+        for n, z in to.items():
+            a = s.cfg['axes'][n]
+            D = a['drives'] if s.side is None or s.job != BY_HAND else [a['drives'][s.side]]
+            [s.bus.move(d, z * a['per_mm'], m['seconds'], abs(z - s.goal[n]) * a['per_mm']) for d in D]
 
     def _go(s, to, sec):
         """A small move outside the list."""
@@ -1082,6 +1100,10 @@ class Machine:
                 if not lo - 0.01 - more <= z <= hi + 0.01 + more:
                     s.latch = f'{n}: target {z} outside {lo} to {hi}'
                     return
+            no = s.veto(to)
+            if no:
+                s.latch = no
+                return
             if any(s.heat.get(n, 0.0) > HOT for n in m['to']):
                 s.cool = True
             if s.ticket is None:  # on the disk first, then the move
@@ -1103,10 +1125,16 @@ class Machine:
             s._share(to, m['seconds'])
             s.limit = 3 * m['seconds'] + 3 if all(s.cfg['axes'][n]['kind'] != 'hand' for n in m['to']) else 900.0
             s.since = 0.0  # a person gets a quarter of an hour
-            for n, z in to.items():  # both sides of a gantry get the order in the same round
-                a = s.cfg['axes'][n]
-                D = a['drives'] if s.side is None or s.job != BY_HAND else [a['drives'][s.side]]
-                [s.bus.move(d, z * a['per_mm'], m['seconds'], abs(z - s.goal[n]) * a['per_mm']) for d in D]
+            s.send(to, m)
+
+
+def kind(cfg):
+    """A unit of a cell has its own class, all other machines share one."""
+    if 'cell' not in cfg:
+        return Machine
+    import cells
+
+    return cells.Unit
 
 
 class Plant:
@@ -1117,7 +1145,7 @@ class Plant:
         s.eyes = eyes
         s.live = live
         s.j = Journal(journal, live)
-        s.m = {n: Machine(n, c, bus, s.j, learned) for n, c in cfg['machines'].items()}
+        s.m = {n: kind(c)(n, c, bus, s.j, learned) for n, c in cfg['machines'].items()}
         s.pairs = [tuple(p) for p in cfg['interlocks']]
         [setattr(m, 'eyes', eyes) for m in s.m.values()]
 

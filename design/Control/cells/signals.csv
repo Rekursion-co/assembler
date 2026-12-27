@@ -1,0 +1,109 @@
+cell,signal,kind,full,low,high,proof,enable,rests,stop,most_s,say,say_off
+*,Cell may run,di,,,,,,,,2,The safety controller holds the cell: shut every hatch and press Reset at the cell,
+*,Power is on,di,,,,,,,,3,A contactor of the cell is not closed: press Reset at the cell. If it stays open somebody has to check the contactors,
+*,Cabinet thermometer,ai,100,2,55,,,,,5,The cabinet is too hot or its thermometer is broken: look at the cabinet fan,
+*,Cabinet fan,do,,,,,,,off,,,
+*,Work light,do,,,,,,,keep,,,
+*,Stack light red,do,,,,,,,keep,,,
+*,Stack light yellow,do,,,,,,,keep,,,
+*,Stack light green,do,,,,,,,keep,,,
+Gauge,Fan run,do,,,,Fan turns;Suction switch,,,off,8,The dust fan does not run,
+Gauge,Fan turns,turns,,,,,,0,,8,The dust fan does not turn: look at the fan and its drive,The dust fan shows turns although it is off: somebody has to check its wire
+Gauge,Suction switch,di,,,,,,0,,8,"No air through the dust cassette: it is full, or the hose is off",The suction switch shows air although the fan stands: somebody has to check the switch
+Gauge,Air pump motor run,do,,,,,,,off,,,
+Gauge,Air pump motor turns,turns,,,,,,,,8,The air pump does not turn: look at the pump and its drive,The air pump shows turns although it is off: somebody has to check its wire
+Gauge,Air pressure,di,,,,,,,,90,The air bottle does not fill: look at the pump and for a leak,
+Gauge,Cassette code 1,di,,,,,,,,2,Put in the dust cassette for aluminium and take the other one out,The cassette for aluminium shows although steel is on the list: put in the one for steel. If it is in the switch is broken
+Gauge,Cassette code 2,di,,,,,,,,2,Put in the dust cassette for steel and take the other one out,The cassette for steel shows although aluminium is on the list: put in the one for aluminium. If it is in the switch is broken
+Gauge,Cutter motor speed,dial,12000,,,Cutter motor pulses,Cutter motor run,,off,8,,
+Gauge,Cutter motor run,do,,,,,,,off,,,
+Gauge,Cutter motor pulses,turns,,,,,,0,,8,The cutter does not turn: look for a jam,The cutter still turns although it is off: wait and call somebody if it does not stop
+Gauge,Brush motor speed,dial,3000,,,Brush motor pulses,Brush motor run,,off,8,,
+Gauge,Brush motor run,do,,,,,,,off,,,
+Gauge,Brush motor pulses,turns,,,,,,0,,8,The brush does not turn: look for a jam,The brush still turns although it is off: wait and call somebody if it does not stop
+Gauge,Puff valve,do,,,,,,,off,,,
+Gauge,Cutter air valve,do,,,,,,,off,,,
+Gauge,Probe body,ib,2,-0.02,1.2,,,,,3,The ball does not touch: the part lies wrong or the probe is broken. Take the part out and look at the ball,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken
+Gauge,Shake sensor,ib,100,-0.5,8,,,,,30,The shelf shakes too much for measuring: wait until the neighbour is quiet and go on,
+Gauge,Part thermometer,ai,50,10,35,,,,,5,The room is too warm or too cold for measuring or the thermometer of the part is broken,
+Gauge,Master thermometer,ai,50,10,35,,,,,5,The room is too warm or too cold for measuring or the thermometer of the master is broken,
+Gauge,Grip motor current,current,180,,,,,,,4,No part between the jaws: look whether it lies on its place and take out what is loose,The jaws press although they are open: look for something that is stuck between them
+Gauge,Pad motor current,current,110,,,,,,,4,The pads do not hold the part: take it out by hand,The pads press although they are open: look for something that is stuck
+Lathe,Spindle motor,spindle,17000,,,,,,off,15,The wheel does not come to its speed or runs away from it: the wheel must not touch the work. Look at spindle and wheel,The wheel still turns although it is off: keep the hatches shut and call somebody
+Lathe,Turret lock,do,,,,,,,off,,,
+Lathe,Turret pin sensor,di,,,,,,,,2,The pin of the turret does not stand in its hole: turn the turret by hand to the next place and look for chips,The pin of the turret does not come out: look for chips
+Lathe,Touch probe,di,,,,,,,,3,The probe does not touch the work: the part is missing or the probe is broken,The probe shows a touch with nothing there: clean it
+Lathe,Gauge,ai,2000,-990,990,,,,,5,The gauge of the rest gives no sound reading: clean its two feelers,
+Lathe,Pump motor run,do,,,,Pump motor turns;Coolant flow,,,off,8,,
+Lathe,Pump motor turns,turns,,,,,,0,,8,The coolant pump does not turn: look at the pump and its drive,The coolant pump shows turns although it is off: somebody has to check its wire
+Lathe,Coolant flow,di,,,,,,0,,8,No coolant flows: look at the hose and the filter. Dry grinding burns the steel,The coolant sensor shows flow although the pump stands: somebody has to check it
+Lathe,Coolant level,di,,,,,,,,2,Too little coolant in the tank: fill it up,
+Lathe,Radiator fan run,do,,,,Radiator fan turns,,,off,8,,
+Lathe,Radiator fan turns,turns,,,,,,0,,8,The fan of the radiator does not turn: look at the fan and its drive,The fan of the radiator shows turns although it is off: somebody has to check its wire
+Lathe,Tray code 1,di,,,,,,,,2,Put in the tray for grinding steel and take the other one out,The tray for steel shows although aluminium is on the list: put in the one for aluminium. If it is in the switch is broken
+Lathe,Tray code 2,di,,,,,,,,2,Put in the tray for turning aluminium and take the other one out,The tray for aluminium shows although steel is on the list: put in the one for steel. If it is in the switch is broken
+Lathe,Seal air,do,,,,,,,keep,,,
+Lathe,Tail motor current,current,400,,,,,,,4,The centre of the tail does not press on the work: the work is missing or too short,The tail presses although it stands back: look for something that is stuck
+Lathe,Work motor current,current,20,-1,14,,,,,3,The work motor needs far too much current: look for a jam and for a blunt tool,
+Mill,Spindle motor,spindle,25000,,,,,,off,12,The spindle does not come to its speed or runs away from it: look at spindle and cutter,The spindle still turns although it is off: keep the hatches shut and call somebody
+Mill,Suction motor,spindle,12000,,,Suction switch,,,off,12,The suction fan does not come to its speed: look at the fan,The suction fan still turns although it is off
+Mill,Suction switch,di,,,,,,0,,10,"No air through the filter: it is full, or the hose is off",The suction switch shows air although the fan stands: somebody has to check the switch
+Mill,Filter thermostat,di,,,,,,,,2,The filter is hotter than 70 C: there may be a fire in it. Keep the hatches shut and call somebody,
+Mill,Bin code 1,di,,,,,,,,2,Put in the chip bin for aluminium and take the other one out,The bin for aluminium shows although steel is on the list: put in the one for steel. If it is in the switch is broken
+Mill,Bin code 2,di,,,,,,,,2,Put in the chip bin for steel and take the other one out,The bin for steel shows although aluminium is on the list: put in the one for aluminium. If it is in the switch is broken
+Mill,Air pressure,di,,,,,,,,5,The air of the mill is gone. The supply stands in the motor cell: look at its pump and at the hose between the cells,
+Mill,Water pump run,do,,,,Water pump turns;Spindle water,,,off,8,,
+Mill,Water pump turns,turns,,,,,,0,,8,The water pump does not turn: look at the pump and its drive,The water pump shows turns although it is off: somebody has to check its wire
+Mill,Spindle water,di,,,,,,0,,8,No water flows through the spindle: look at the hoses and fill up the water,The water sensor shows flow although the pump stands: somebody has to check it
+Mill,Radiator fan run,do,,,,Radiator fan turns,,,off,8,,
+Mill,Radiator fan turns,turns,,,,,,0,,8,The fan of the radiator does not turn: look at the fan and its drive,The fan of the radiator shows turns although it is off: somebody has to check its wire
+Mill,Air valves drawbar,do,,,,Tool released,,,off,3,,
+Mill,Air valves cone air,do,,,,,,,off,,,
+Mill,Air valves seal air,do,,,,,,,keep,,,
+Mill,Oil mist unit,do,,,,,,,off,,,
+Mill,Tool released,di,,,,,,,,3,The drawbar does not go down: look at the air and at the valve. Do not pull at the tool,The drawbar does not come up: look at the valve. The tool is not held
+Mill,Tool held,di,,,,,,,,3,The spindle holds no tool: the place in the disc is empty or the tool sits wrong. Look into the disc,The drawbar shows a held tool although it is pushed down: somebody has to check the sensor
+Mill,Tool setter,di,,,,,,,,3,The cutter does not touch the setter: it is broken or it is the wrong one. Look into the spindle,The setter shows a touch with nothing there: clean it
+Mill,Pallet sensor,di,,,,,,,,3,No pallet lies in front of the arm or it lies crooked: look into the store,The level in front of the arm is not empty: look into the store
+Mill,Pallet seated,di,,,,,,,,3,The pallet does not touch the end of the lips: look for chips under it,The sensor shows a pallet on the empty table: look for chips on it
+Mill,Clamp motor current,current,5200,,,,,,,4,The bars do not press the pallet up: look for chips between pallet and lips,The clamp presses although it is open: look for chips
+Motors,Laser source power,dial,10,,,,,,off,,,
+Motors,Laser source beam,do,,,,,,,off,,,
+Motors,Laser source ready,di,,,,,,,,10,The laser is not ready: look at its own display,
+Motors,Laser source fault,di,,,,,,,,1,The laser shows no fault signal,The laser reports a fault: read its own display
+Motors,Laser has mains,di,,,,,,,,5,A contactor of the laser is open: the leaf or the roof of the box is not shut or the isolator is off,
+Motors,Laser head,ai,10,0.4,1.6,,,,,3,The cutting head stands too far from the sheet or too near: the strip is not flat or the nozzle is dirty,
+Motors,Air dryer and valves cutting air,do,,,,,,,off,,,
+Motors,Air dryer and valves powder air,do,,,,,,,off,,,
+Motors,Air dryer and valves glue air,do,,,,,,,off,,,
+Motors,Air pump motor,spindle,3000,,,,,,off,10,The air pump does not come to its speed: look at the pump and its drive,The air pump still turns although it is off
+Motors,Air pressure,ai,10,7.8,9.9,,,,,600,The air supply has less than 8 bar or more than it may: look at the pump and for a leak. The mill lives from it too,
+Motors,Filter fan speed,dial,3000,,,Filter fan pulses;Suction switch,Filter fan run,,off,8,,
+Motors,Filter fan run,do,,,,,,,off,,,
+Motors,Filter fan pulses,turns,,,,,,0,,8,The filter fan does not turn: look at the fan and its drive,The filter fan shows turns although it is off: somebody has to check its wire
+Motors,Suction switch,di,,,,,,0,,8,"No air through the fume filter: it is full, or the hose is off",The suction switch shows air although the fan stands: somebody has to check the switch
+Motors,Strip sensor,di,,,,,,,,2,No strip under the sensor: the coil is empty. Thread a new one,
+Motors,Stacker magnet,do,,,,,,,off,,,
+Motors,Stacker lift lag,lag,2,,,,,,,3,The magnet does not come down on a stack of the right height: a sheet is missing or two stick together. Count the sheets,The lift of the magnet hangs behind: look for something in its way
+Motors,Press thermostat,di,,,,,,,,2,The press is hotter than 250 C: its heat is cut off. Let it cool and look for the cause,
+Motors,Oven thermostat,di,,,,,,,,2,The oven is hotter than 250 C: its heat is cut off. Let it cool and look for the cause,
+Motors,Heaters may heat,di,,,,,,,,3,A contactor of the heaters is open: look at the temperature controller and at the thermostats,
+Motors,Press heater relay,do,,,,,,,off,,,
+Motors,Oven heater relay,do,,,,,,,off,,,
+Motors,Press thermocouple,heat,400,,,,,,,,,
+Motors,Oven thermocouple,heat,400,,,,,,,,,
+Motors,Press Z motor current,current,3600,,,,,,,6,The press does not reach its force: the stack is missing or too low,The press shows a force although it is up: look for something that is stuck
+Motors,Spindle motor speed,dial,24000,,,Spindle motor pulses,Spindle motor run,,off,10,,
+Motors,Spindle motor run,do,,,,,,,off,,,
+Motors,Spindle motor pulses,turns,,,,,,0,,10,The grinding wheel does not turn: look for a jam,The grinding wheel still turns although it is off: wait and call somebody if it does not stop
+Motors,Wire brake,dial,20,,,,,,off,,,
+Motors,Wire sensor,turns,,,,,,,,3,The wire does not run: it is torn or the spool is empty. This stator is scrap,The wire runs although the needle stands
+Motors,Cutter drive place out,dial,30,,,,,,off,,,
+Motors,Cutter drive place,ai,30,,,,,,,4,The wire cutter does not reach its place: look for a jam,The wire cutter does not go back: look for a jam
+Motors,Join Z motor current,current,700,,,,,,,5,The pin does not reach its force: a part is missing under it,The head of the joining place shows a force although it is up: look for something that is stuck
+Motors,Driver motor current,current,3,,,,,,,8,A screw is missing or does not bite: look at the motor on the table,The driver shows a torque although it is free
+Motors,Contact drive lag,lag,2,,,,,,,3,The contacts do not touch the plug of the motor: the motor lies wrong,The contacts hang behind: look for something in their way
+Motors,Leak test puts,do,,,,,,,off,,,
+Motors,Leak test current,ai,1,-0.01,0.05,,,,,3,The leak test gives no sound reading: look at its wires,
+Motors,Load cell,ai,2000,,,,,,,5,The motor gives no torque or far too much: look at its plug and at the coupling,The load cell shows a load with nothing on it: look at the coupling
+Motors,Hand drive lag,lag,3,,,,,,,3,The hand holds nothing: look whether the piece lies on its place and take out what is loose,The fingers hang behind although they are open: look for something that is stuck
