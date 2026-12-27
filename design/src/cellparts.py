@@ -129,6 +129,9 @@ class Part:
         s.lo = np.min([q.min for q in s.add], axis=0)
         s.hi = np.max([q.max for q in s.add], axis=0)
         s.size = s.hi - s.lo
+        s.org = (
+            s.lo.copy()
+        )  # corner that the sheets measure from. cellsheets.py moves it where a cut takes the corner away
 
     def has(s, P, tight=0.0):
         P = np.atleast_2d(np.asarray(P, float))
@@ -420,7 +423,48 @@ class Cell:
                         P[:, i], P[:, j], P[:, k] = U.ravel(), V.ravel(), x
                         walls[k, w] = float(p.has(P).mean())
                 open_ = [('-+'[w > 0]) + 'xyz'[k] for (k, w), f in walls.items() if f < 0.02]
-                p.pockets.append({'lo': lo, 'hi': hi, 'wall': walls, 'radius': None, 'from': open_})
+                p.pockets.append(
+                    {'lo': lo, 'hi': hi, 'wall': walls, 'radius': None, 'from': open_, 'play': s.play(p, lo, hi, walls)}
+                )
+
+    def play(s, p, lo, hi, walls):
+        """What sits in a pocket or slot between two walls: [axis, width, limit, part, play, from, to]. The least play for each axis."""
+        best = {}
+        if p.make == 'cast':
+            return []
+        for m in s.parts:
+            if m is p or m.make == 'cast' or np.any((m.hi < lo + 0.1) | (m.lo > hi - 0.1)):
+                continue
+            E = [e for e in m.add if np.all((e.max > lo + 0.1) & (e.min < hi - 0.1))]
+            if not E:
+                continue
+            a, b = np.min([e.min for e in E], 0), np.max([e.max for e in E], 0)
+            for k in range(3):
+                free = float(hi[k] - lo[k] - b[k] + a[k])
+                if a[k] < lo[k] - 0.06 or b[k] > hi[k] + 0.06 or free > 0.62 or min(walls[k, -1], walls[k, 1]) < 0.3:
+                    continue
+                if k in best and best[k][4] <= free:
+                    continue
+                best[k] = [
+                    k,
+                    float(hi[k] - lo[k]),
+                    ' +0.1/0' if free > 0.06 else ' +0.05/0',
+                    m.name,
+                    max(0.0, free),
+                    float(a[k]),
+                    float(b[k]),
+                ]
+                pin = next(
+                    (
+                        h
+                        for h in m.pins
+                        if h.k != k and not h.fit and len(E) == 1 and E[0].rod and abs(h.d - 2 * E[0].r) < 0.01
+                    ),
+                    None,
+                )
+                if pin and free > 0.06:
+                    pin.fit, pin.near = ' 0/-0.1', f'runs in {p.name}, {N(free)} play'
+        return [best[k] for k in sorted(best)]
 
     # ---------------------------------------------------------------- faces that carry rails and blocks
 
@@ -451,6 +495,94 @@ class Cell:
                         L = m.size.copy()
                         L[q.k] = 0
                         p.seats.append((m, q.k, *face, int(np.argmax(L))))
+
+
+def slides(cell):
+    """Made parts that slide on pins in their own slots: how far they go, and what lies beside their way. Boxes only."""
+    out = []
+    for r in cell.held:
+        p = cell.by[r['part']]
+        if p.bought or not re.search(r'\bslides?\b', r['how']):
+            continue
+        way = []
+        for q in p.pockets:
+            for k, *_ in q['play']:
+                for m in cell.parts:
+                    if m is p or len(m.add) == 0 or not m.add[0].rod or m.add[0].lean or m.add[0].k == k:
+                        continue
+                    e, a = m.add[0], 3 - k - m.add[0].k
+                    if np.all((e.max > q['lo'] + 0.1) & (e.min < q['hi'] - 0.1)) and q['hi'][a] - q['lo'][a] > 1.2 * (
+                        q['hi'][k] - q['lo'][k]
+                    ):
+                        way.append((a, float(e.min[a] - q['lo'][a]), float(q['hi'][a] - e.max[a]), k, e.k, m))
+        if not way:
+            continue
+        a, k, n = way[0][0], way[0][3], way[0][4]  # along its way, across it, through the plate
+        up, down = min(w[1] for w in way), min(w[2] for w in way)
+        with_it, todo = {p.name}, [p.name]  # what is screwed or fixed to it goes with it
+        while todo:
+            x = todo.pop()
+            for o in [m for q in cell.screws if x in q.names for m in q.names] + [
+                b for b, h, _ in cell.ties[x] if not re.search(r'\bslides?\b|hangs', h)
+            ]:
+                if o in cell.by and o not in with_it:
+                    with_it.add(o)
+                    todo.append(o)
+        near = []
+        for t, end in ((0.0, 'as drawn'), (up if up > down else -down, 'at the other end')):
+            for m in cell.parts:
+                if m.name in with_it or m.bought or any(m is w[5] for w in way):
+                    continue
+                gaps = []
+                for e in p.add:
+                    for f in m.add:
+                        lo, hi = e.min.copy(), e.max.copy()
+                        lo[a], hi[a] = lo[a] + t, hi[a] + t
+                        g = np.maximum(lo - f.max, f.min - hi)
+                        if 0 <= g[n] <= 3.5 and g[k] < -0.5:
+                            gaps.append((float(g[a]), float(g[n]), float(min(hi[k], f.max[k]) - max(lo[k], f.min[k]))))
+                if not gaps:
+                    continue
+                over = [g for g in gaps if g[0] < -0.5]
+                near.append(
+                    dict(
+                        part=m.name,
+                        end=end,
+                        free=min(g[0] for g in gaps),
+                        apart=min(g[1] for g in over or gaps),
+                        laps=max((g[2] for g in over), default=0.0),
+                    )
+                )
+        out.append(
+            dict(part=p, along=a, across=k, through=n, up=up, down=down, pins=[w[5].name for w in way], near=near)
+        )
+    return out
+
+
+def mouths(cell):
+    """Bought parts that something is put into: play on two sides. The key of a lock, for instance."""
+    out = []
+    for m in cell.parts:
+        if not m.bought or re.match(r'(rail|block|worm)', m.material):
+            continue
+        for q in m.cut:
+            if q.rod:
+                continue
+            for p in cell.parts:
+                if (
+                    p is m
+                    or re.search('runs|slides|belt|cast|clip', cell.how(p.name, m.name) + cell.how(m.name, p.name))
+                    or cell.how(p.name, m.name)
+                    or cell.how(m.name, p.name)
+                ):
+                    continue
+                E = [e for e in p.add if np.all((e.max > q.lo + 0.1) & (e.min < q.hi - 0.1))]
+                for e in E:
+                    g = [(float(e.min[k] - q.lo[k]), float(q.hi[k] - e.max[k])) for k in range(3)]
+                    K = [k for k in range(3) if min(g[k]) > 0.02 and sum(g[k]) < 2.0]
+                    if len(K) == 2:
+                        out.append((p, m, [(k, *g[k]) for k in K]))
+    return out
 
 
 if __name__ == '__main__':

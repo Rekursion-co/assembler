@@ -85,7 +85,7 @@ def family(cell):
             continue
         p.solid = local(p)
         fit = sorted((h.kind, h.k, h.fit, *(round(float(v), 2) for v in h.c - p.lo)) for h in p.bores + p.pins)
-        fit += [(e['fit'], e['name']) for e in p.leans]
+        fit += [(e['fit'], e['name']) for e in p.leans] + [(k, w, up) for q in p.pockets for k, w, up, *_ in q['play']]
         seat = sorted((str(m.material), k, round(float(x - p.lo[k]), 2), w) for m, k, x, w, _ in p.seats)
         key = json.dumps(
             [p.make, p.material, p.note, sorted(map(str, p.solid['add'])), sorted(map(str, p.solid['cut'])), fit, seat]
@@ -166,8 +166,8 @@ def lines(p, F):
         k = 'xyz'.index(r['axis'])
         o = [v for v in range(3) if v != k]
         for h in known:
-            c = h.c - p.lo
-            a, b = h.a - p.lo[k], h.b - p.lo[k]
+            c = h.c - p.org
+            a, b = h.a - p.org[k], h.b - p.org[k]
             if h.k != k or min(b, r['b']) - max(a, r['a']) < min(0.15, 0.5 * (b - a)):
                 continue
             d = h.name if h.kind in ('bore', 'pin') and re.match(r'[A-Zh]\d', h.fit) else h.d
@@ -203,6 +203,7 @@ def lines(p, F):
                 r
                 for r in R
                 if r['kind'] == 'other'
+                and 'lean' not in r  # two bores may lie on one line
                 and r['what'].startswith(f"bore Ø{N(e['name'])}")
                 and 'leans' in r['what']
                 and beside(r['what'], e['q'], p)
@@ -217,7 +218,7 @@ def lines(p, F):
     n = len(R)
     for q in p.pockets:
         n += 1
-        a, b = q['lo'] - p.lo, q['hi'] - p.lo
+        a, b = q['lo'] - p.org, q['hi'] - p.org
         open_ = q['from']
         thru = [w[1] for w in open_ if w[0] == '+' and '-' + w[1] in open_]
         name = 'hollow, right through along ' + thru[0] if q.get('tube') else 'opening, right through along ' + ' and '.join(thru) if thru else 'pocket, open to ' + ' '.join(open_) if open_ else 'hollow inside'  # fmt: skip
@@ -228,13 +229,21 @@ def lines(p, F):
         R.append(
             dict(
                 n=n,
+                pocket=q,
                 kind='pocket',
-                what=name + ': ' + ', '.join(f"{'xyz'[v]} {N(a[v])} to {N(b[v])}" for v in range(3)) + corner,
+                what=name
+                + ': '
+                + ', '.join(f"{'xyz'[v]} {N(a[v])} to {N(b[v])}" for v in range(3))
+                + corner
+                + ''.join(
+                    f". {N(w)}{up} along {'xyz'[k]}, {near}" + (f' has {N(g)} play' if g > 0.06 else ' sits in it')
+                    for k, w, up, near, g, *_ in q['play']
+                ),
             )
         )
     S = C.defaultdict(list)
     for m, k, x, w, along in p.seats:
-        S[k, round(float(x - p.lo[k]), 2), along, 'rail' if m.material.startswith('rail') else 'block'].append(m)
+        S[k, round(float(x - p.org[k]), 2), along, 'rail' if m.material.startswith('rail') else 'block'].append(m)
     for (k, x, along, what), M in sorted(S.items(), key=str):
         n += 1
         tol = parallel(M[0])
@@ -268,7 +277,8 @@ def lean(e):
 def beside(what, q, p):
     """Is this the bore of the line? Its middle has to lie on the axis of the shape."""
     a, b = (np.array([float(v) for v in t.split(',')]) for t in re.findall(r'\(([-\d., ]+)\)', what)[-2:])
-    return np.linalg.norm(np.cross((a + b) / 2 - (q.lo - p.lo), q.d)) < 0.05
+    m = (a + b) / 2 - (q.lo - p.org)
+    return np.linalg.norm(np.cross(m, q.d)) < 0.05 and 0 < m @ q.d < q.long
 
 
 def describe(cell, Q, F):
@@ -284,7 +294,7 @@ def describe(cell, Q, F):
         for (down, how), L in ties.items()
     ]
     kg = F['volume'] * cp.DENSITY[p.material] * 1e-6
-    text = [f"Mass {kg:.3g} kg.", p.note.rstrip('.') + '.' if p.note else '']
+    text = [f"Mass {kg:.3g} kg.", p.note[:1].upper() + p.note[1:].rstrip('.') + '.' if p.note else '']
     if ties:
         text.append('Without screws: ' + '; '.join(ties) + '.')
     if any(re.match(r'[A-Z]\d', h.fit) for h in p.bores) or p.seats:
@@ -322,10 +332,10 @@ def holes_table(cell, page):
     out = []
     for p in cell.parts:
         L = [(h, h.kind) for h in p.holes] + [(h, 'bore') for h in p.bores]
-        for h, kind in sorted(L, key=lambda q: (q[0].k, tuple(np_round(q[0].c - p.lo)), q[0].a)):
-            c = h.c - p.lo
+        for h, kind in sorted(L, key=lambda q: (q[0].k, tuple(np_round(q[0].c - p.org)), q[0].a)):
+            c = h.c - p.org
             first = h.a if h.w > 0 else h.b
-            c[h.k] = first - p.lo[h.k]
+            c[h.k] = first - p.org[h.k]
             fit = h.fit if re.match(r'[A-Zh]\d', h.fit) else ''
             out.append(
                 dict(
@@ -337,7 +347,7 @@ def holes_table(cell, page):
             )  # fmt: skip
         for e in p.leans:
             q = e['q']
-            a, b = q.lo - p.lo, q.hi - p.lo
+            a, b = q.lo - p.org, q.hi - p.org
             inside = p.has(
                 np.linspace(q.lo, q.hi, 200)
                 + 1.01
@@ -573,6 +583,14 @@ def sequence(cell, R, steps, page):
     return out
 
 
+WRONG = {
+    **ins.WRONG,
+    'slot': 'Too narrow: mill or file it again. Too wide: make the part again if the other part rattles in it',
+    'equal': 'Grind the thicker ones down to the thinnest, as a set',
+    'slide': 'Look for the part that is off its size, set the parts again, then let it go from end to end by hand ten times',
+}
+
+
 def inspect(cell, G, page, table):
     out = []
 
@@ -581,7 +599,7 @@ def inspect(cell, G, page, table):
         out.append(
             dict(
                 group=group, sheet=where, part=part, pieces=n, what=what, size=f(size_) if size_ != '' else '', upper_mm=f(up), lower_mm=f(low), tool=tool or 'NO TOOL',
-                how_many=many, if_wrong=ins.WRONG[wrong], place=place, minutes=round(ins.MINUTES[group] * n, 1),
+                how_many=many, if_wrong=WRONG[wrong], place=place, minutes=round(ins.MINUTES[group] * n, 1),
             )
         )  # fmt: skip
 
@@ -600,7 +618,7 @@ def inspect(cell, G, page, table):
             up, low = (v / 1000 for v in fits.limits(h.name, h.fit))
             near = cell.by.get(h.near)
             seat = inside and near is not None and 'bearing' in near.material
-            at = f"{N(h.a - p.lo[h.k])} to {N(h.b - p.lo[h.k])} along {'xyz'[h.k]}"
+            at = f"{N(h.a - p.org[h.k])} to {N(h.b - p.org[h.k])} along {'xyz'[h.k]}"
             key = h.kind, round(h.name, 2), h.fit, at, line.get(id(h))
             if key in done:
                 continue
@@ -622,7 +640,48 @@ def inspect(cell, G, page, table):
                 add(3, f"drawings.pdf, page {page[p.name]}" + (f", line {e['line']}" if 'line' in e else ''), p.name, len(Q), f"bore Ø{N(e['name'])} {e['fit']}, {e['near']}, leaning", e['name'], up, low, ins.tool(e['name'], up, low, True), 'the first and last of each part', 'dowel')  # fmt: skip
         for q in p.seats:
             if q[0].material.startswith('rail'):
-                add(2, f'drawings.pdf, page {page[p.name]}', p.name, len(Q), f"face under {q[0].name}, across {'xyz'[q[1]]} at {N(q[2] - p.lo[q[1]])}: flat over its whole length", '', 0.02, 0, 'dial indicator on the surface plate', 'all', 'rail')  # fmt: skip
+                add(2, f'drawings.pdf, page {page[p.name]}', p.name, len(Q), f"face under {q[0].name}, across {'xyz'[q[1]]} at {N(q[2] - p.org[q[1]])}: flat over its whole length", '', 0.02, 0, 'dial indicator on the surface plate', 'all', 'rail')  # fmt: skip
+        for i, q in enumerate(q for q in p.pockets if q['play']):
+            for k, w, up, near, g, *_ in q['play']:
+                n = next(r['n'] for r in table[p.name] if r.get('pocket') is q)
+                a, b = (float(v) for v in up.split('/'))
+                add(3, f'drawings.pdf, page {page[p.name]}, line {n}', p.name, len(Q), f"width along {'xyz'[k]} for {near}, {N(g)} play", w, a, b, 'caliper', 'the first and last of each part', 'slot')  # fmt: skip
+    for m in cp.slides(cell):
+        p, x = m['part'], 'xyz'[m['along']]
+        go = max(m['up'], m['down'])
+        add(5, 'after assembly', p.name, 1, f"way of the slide along {x}, from stop to stop on {len(m['pins'])} pins", m['up'] + m['down'], 0.3, -0.3, 'caliper', 'all', 'slide', f"drawn {N(m['down'])} mm from one end and {N(m['up'])} mm from the other")  # fmt: skip
+        near = C.OrderedDict()
+        for o in m['near']:
+            near.setdefault((o['end'], round(o['free'], 2), round(o['apart'], 2), round(o['laps'], 2)), []).append(
+                o['part']
+            )
+        for (end, free, apart, laps), N_ in near.items():
+            where = end if end == 'as drawn' else f'moved by {N(go)} mm to the other end'
+            who = f'{p.name} + ' + ' + '.join(N_)
+            if free < -0.5:
+                add(5, 'after assembly', who, len(N_), f"gap between them along {'xyz'[m['through']]}, {where}", apart, 0.5, -min(0.5, apart), 'feeler gauge', 'all', 'slide')  # fmt: skip
+                add(5, 'after assembly', who, len(N_), f"how far one stands behind the other along {'xyz'[m['across']]}, {where}", laps, 1.0, -1.0, 'caliper', 'all', 'slide')  # fmt: skip
+            else:
+                add(5, 'after assembly', who, len(N_), f"least room beside it along {x}, {where}: the two must pass each other", free, 1.0, -min(1.0, free / 2), 'caliper', 'all', 'slide')  # fmt: skip
+    for p, m, K in cp.mouths(cell):
+        for k, a, b in K:
+            add(5, 'after assembly', f'{p.name} + {m.name}', 1, f"play of {p.name} in {m.name} along {'xyz'[k]}, on each side. Set it before the screws are tight", min(a, b), 0.1 + max(a, b) - min(a, b), -min(a, b) / 2, 'feeler gauge', 'all', 'slide')  # fmt: skip
+    twin = {q.name: Q for Q in G for q in Q}
+    seen = set()
+    for q in cell.screws:  # equal pieces between the same two parts
+        for n in q.names[1:-1]:
+            Q = twin.get(n, [])
+            same = [
+                o.name
+                for o in Q
+                if any(
+                    o.name in w.names[1:-1] and (w.names[0], w.names[-1], w.k) == (q.names[0], q.names[-1], q.k)
+                    for w in cell.screws
+                )
+            ]
+            if len(same) > 1 and (tuple(same), q.k) not in seen:
+                seen.add((tuple(same), q.k))
+                add(3, f'drawings.pdf, page {page[n]}', ' + '.join(same), len(same), f"thickness along {'xyz'[q.k]}, all of them equal: {q.names[-1]} rests on them", float(cell.by[n].size[q.k]), 0.05, -0.05, 'outside micrometer', 'all', 'equal')  # fmt: skip
     # sizes that show only when the parts are together
     rails = [(m, k, x, w, a) for p in cell.parts for m, k, x, w, a in p.seats if m.material.startswith('rail')]
     for i, (m, k, x, w, a) in enumerate(rails):
@@ -775,6 +834,9 @@ def one(name):
     G = family(cell)
     made = {q.name: Q[0].name for Q in G for q in Q}
     F = solids({Q[0].name: Q[0].solid for Q in G})
+    for Q in G:
+        for q in Q:
+            q.org = q.lo + F[Q[0].name]['corner']
     R, steps, free, why = co.order(cell)
     # the list has the mass without holes
     solid = {}
@@ -798,6 +860,10 @@ def one(name):
     for s in steps:
         if 'first' not in s and s['way'] is None:
             points.append(dict(kind='no straight way in', parts=[R.P[s['head']].name], what='cannot move in along x, y or z: ' + ' and '.join(co.names(R, s['blocks'])[:4]) + ' in the way', do='Try it with the solids, tilted or turned. If it does not go, split one of the parts', weight=3, count=1, place=''))  # fmt: skip
+    for m in cp.slides(cell):
+        for o in m['near']:
+            if -0.5 <= o['free'] < 1.0:
+                points.append(dict(kind='little room beside a slide', parts=[m['part'].name, o['part']], what=f"{'as drawn' if o['end'] == 'as drawn' else 'moved to the other stop'}, only {N(max(0, o['free']))} mm along {'xyz'[m['along']]} stay between the two, and they have to pass each other", do='Give it 2 mm: shorten the slot, or cut back one of the two', weight=2, count=1, place=''))  # fmt: skip
     points.sort(key=lambda q: (q['weight'], q['kind'], q['parts']))
     T = {
         'open_points.csv': [

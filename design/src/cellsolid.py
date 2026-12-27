@@ -27,9 +27,12 @@ def one(p):
     s = s.cut(B) if B else s
     n = len(s.Solids)
     s = g.whole(s.Solids[0]) if n == 1 else s
+    corner = [round(v, 3) + 0.0 for v in g.box(s)[:3]]
+    s.translate(
+        V(*(-v for v in corner))
+    )  # a cut may take the corner away. All sizes count from the corner that is left
     F = g.features(s)
-    F['pieces'], F['views'] = n, g.lines(s)
-    F['corner'] = g.box(s)[:3]
+    F['pieces'], F['views'], F['corner'] = n, g.lines(s), corner
     return F
 
 

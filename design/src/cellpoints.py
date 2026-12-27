@@ -16,6 +16,9 @@ N = cp.N
 WAY = {(0, 1): '+x', (0, -1): '-x', (1, 1): '+y', (1, -1): '-y', (2, 1): '+z', (2, -1): '-z'}
 RADII = (0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10)
 SAY = {'thread': 'thread', 'clear': 'through hole', 'head': 'pocket for the head'}
+SHAPE = re.compile(
+    r'\b(cone (?=1:|for)|slopes?\b|grooves?\b|relieved|rounded|narrow gap|blades|pocketed|two halves|O-rings|slots?\b|shoulder)'
+)
 RING = np.radians(np.arange(0, 360, 15) + 2)
 
 
@@ -28,7 +31,7 @@ def ring(k, c, r, t):
 
 
 def spot(p, x):
-    return ' '.join(f'{a} {N(v)}' for a, v in zip('xyz', np.asarray(x) - p.lo))
+    return ' '.join(f'{a} {N(v)}' for a, v in zip('xyz', np.asarray(x) - p.org))
 
 
 def together(L):
@@ -62,7 +65,11 @@ def look(cell, R, free, why, solid):
         name = f'{q.text}, row {q.i} of screws.csv'
         last = P[-1]
         for p, v in zip(P, q.spans):
-            if not v and p is not P[0]:
+            o = [k for k in range(3) if k != q.k]
+            hole = any(
+                c.rod and c.k == q.k and math.dist(c.c[o], q.at[o]) < 0.3 and 0 <= 2 * c.r - q.M < 2 for c in p.cut
+            )
+            if not v and p is not P[0] and not (p.bought and hole):  # a hole that the maker has drilled
                 add(
                     'screw beside its part',
                     q.names,
@@ -440,7 +447,31 @@ def look(cell, R, free, why, solid):
                 'Name length and place of the thread in the shape',
                 2,
             )
+        for said in (t for t in re.split(r'[,.;] ', p.note) if SHAPE.search(t)):
+            add(
+                'shape only in words',
+                [p.name],
+                f'the note says "{said.strip()}". Compare the sheet with it: the shapes of the cell are boxes and rounds only',
+                'Add it to the shapes, or write its sizes into the note',
+                2,
+            )
     # ---------------------------------------------------------------- what holds the parts
+    welded = {}
+    for r in cell.held:
+        if 'weld' in r['how'] and r['by'] in by:
+            a, b = welded.setdefault(r['part'], {r['part']}), welded.setdefault(r['by'], {r['by']})
+            a |= b
+            for n in a:
+                welded[n] = a
+    for g in {id(g): g for g in welded.values()}.values():
+        names = sorted(g, key=lambda n: by[n].no)
+        add(
+            'weld without a drawing',
+            names[:4] + ([f'{len(names) - 4} more'] if len(names) > 4 else []),
+            f'{len(names)} parts are welded together. Size and order of the welds are on no sheet, and the sheets show the finished sizes, without metal to spare for milling after the weld',
+            'Draw the welded group with its welds and add 2 mm to the faces that are milled afterwards',
+            2,
+        )
     for i in free:
         add(
             'held by nothing',
@@ -456,6 +487,8 @@ def look(cell, R, free, why, solid):
             pair = {a.name, b.name if b else ''}
             if any(pair <= set(q.names) for q in cell.screws):
                 continue
+            if b and any(t[3] == b.name for c in a.pockets for t in c['play']):
+                continue  # it runs in a slot that is drawn
             n = re.search(
                 r'\b(' + '|'.join(cp.WORDS) + r')\b(?=[^,]*\b(?:M\d|screw|rivet|pin|anchor|strap|bracket|angle|clip))',
                 r['how'],
