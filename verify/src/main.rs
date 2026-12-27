@@ -85,6 +85,7 @@ fn main() -> ExitCode {
             true
         }
         "gauge" => models::gauging::every(&d),
+        "lift" => models::lifting::every(&d),
         "motors" => models::maker::write(&d),
         "oven" => oven(&d, rest),
         _ => {

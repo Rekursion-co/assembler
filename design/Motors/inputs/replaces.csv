@@ -55,3 +55,4 @@ motor cell M42B,motor cell,M42B,4,,takes the place of the bought motor with whic
 motor cell M36F,motor cell,M36F,2,,takes the place of the bought motor with which the cell starts
 motor cell M57,motor cell,M57,1,,takes the place of the bought motor with which the cell starts
 motor cell M60,motor cell,M60,1,,takes the place of the bought motor with which the cell starts
+tray lift M57B,tray lift,M57B,3,,"one for each lift of design/Lift, turns the long screw"

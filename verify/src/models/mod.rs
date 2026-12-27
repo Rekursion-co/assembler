@@ -19,6 +19,7 @@ pub mod force_button;
 pub mod gauging;
 pub mod gerber;
 pub mod heat;
+pub mod lifting;
 pub mod light_gate;
 pub mod linear;
 pub mod maker;
@@ -50,7 +51,7 @@ pub mod vision;
 pub type Model = fn(&Design) -> Vec<Finding>;
 
 /// In the order of models/results.csv.
-pub const ALL: [(&str, Model); 34] = [
+pub const ALL: [(&str, Model); 35] = [
     ("motion", motion::run),
     ("structure", structure::run),
     ("heat", heat::run),
@@ -85,6 +86,7 @@ pub const ALL: [(&str, Model); 34] = [
     ("linear", linear::run),
     ("turning", turning::run),
     ("gauging", gauging::run),
+    ("lifting", lifting::run),
 ];
 
 /// Runs the models of some areas, or all if none is named, side by side.

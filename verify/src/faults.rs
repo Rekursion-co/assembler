@@ -1243,6 +1243,7 @@ pub fn list() -> Vec<Fault> {
     plant("clamps on the pallets with half of the force", process, value("clamp_N", 0.5), "milling.hold");
     all.extend(lathe());
     all.extend(gauge());
+    all.extend(lift());
     all.extend(rail_board());
     all.extend(models::distance::faults());
     all.extend(models::light_gate::faults());
@@ -1344,6 +1345,67 @@ fn lathe() -> Vec<Fault> {
 }
 
 /// Faults of the gauge cell, design/Gauge.
+fn lift() -> Vec<Fault> {
+    let mut all = vec![];
+    let mut plant = |name, table, change, notices| {
+        all.push(Fault { name, table, change: Edit::Rows(change), notices });
+    };
+    let (shapes, screws, held) = ("Lift/data/shapes.csv", "Lift/data/screws.csv", "Lift/data/held.csv");
+    let (axes, places) = ("Lift/data/axes.csv", "Lift/inputs/places.csv");
+    let process = "Lift/inputs/process.csv";
+    let value = |name: &'static str, k: f64| first(is("name", name), times("value", k));
+    // one body of the lift wider, thinner or higher
+    let body = |part: &'static str, what: &'static str, side: &'static str, by: f64| {
+        every(move |r| {
+            if r["name"].ends_with(part) && &r["what"] == what {
+                let z = r.f(side) + by;
+                r.set(side, format!("{z}"));
+            }
+        })
+    };
+    plant("a beam of the lift that runs into the mast", shapes, body("beam", "add", "x1", 30.0), "lifting.overlap");
+    plant("screws of the lift 14 mm shorter", screws, every(more("long", -14.0)), "lifting.screws");
+    plant("nobody welds the arms of the lift on", held, keep(|r| !r["part"].contains(" arm")), "lifting.loose");
+    plant(
+        "the gear lift goes 90 mm too high for the opening",
+        "Lift/data/around.csv",
+        every(|r| {
+            if &r["of"] == "guard" {
+                let y = r.f("y0") - 20.0;
+                r.set("y0", format!("{y}"));
+                let x = r.f("x1") + 12.0;
+                r.set("x1", format!("{x}"));
+            }
+        }),
+        "lifting.collisions",
+    );
+    plant("a mast that ends early", axes, every(more("high", -40.0)), "lifting.reach");
+    plant("shoes with three times the play", process, value("shoe_play_mm", 3.0), "lifting.level");
+    plant(
+        "arms as low as a flat bar",
+        shapes,
+        every(|r| {
+            if r["name"].contains(" arm") && &r["what"] == "add" {
+                r.set("z0", "883");
+            }
+        }),
+        "lifting.lean",
+    );
+    plant("a mast that nobody ties to the frame", process, value("tie_N_per_m", 0.001), "lifting.sway");
+    plant("shoes that stick", process, value("shoe_friction", 8.0), "lifting.torque");
+    plant("a thread with too much oil", process, value("friction_low", 0.6), "lifting.stays");
+    plant("a screw with two starts", process, value("pitch_mm", 2.0), "lifting.climb");
+    plant("a nut of tin", process, value("bronze_MPa", 0.1), "lifting.nut");
+    plant("a lift that runs twice as fast", axes, every(times("speed", 2.0)), "lifting.whip");
+    plant("a catch nut like a washer", shapes, body("catch nut", "add", "z1", -15.0), "lifting.catch");
+    plant("a door that reaches 300 mm higher", shapes, body("door", "add", "z1", 300.0), "lifting.reach_in");
+    plant("a tray for two people", places, every(more("most_kg", 6.0)), "lifting.hand");
+    plant("four people lean on it", process, value("lean_N", 4.0), "lifting.stand");
+    plant("less money set aside for the lift", process, value("set_aside_usd", 0.8), "lifting.price");
+    plant("a lift that creeps", axes, every(times("speed", 0.6)), "lifting.trip");
+    all
+}
+
 fn gauge() -> Vec<Fault> {
     let mut all = vec![];
     let mut plant = |name, table, change, notices| {

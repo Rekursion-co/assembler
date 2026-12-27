@@ -1,0 +1,12 @@
+item,usd,kg,how,source
+M57B,24,1.75,made,"own motor with a brake, material only, as in design/Mill"
+coupling,9,0.05,guess,design/inputs/prices.csv
+threaded rod M16,9,2.05,guess,"DIN 975, 1.6 m, ends turned by the lathe cell. A trapezoidal screw of this length costs US$76 at roton.com and does not hold itself as well"
+bronze nut M16,6,0.12,guess,"turned from bronze bar, 24 mm long"
+catch nut M16,4,0.09,guess,"steel, 16 mm long, never touches while the bronze nut is good"
+bearing 7001 pair,6,0.021,guess,angular contact. One line for each bearing
+bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
+stud anchor,2,0.09,guess,"M10 x 90 for concrete, design/data/cost_lines.csv has the same for the frame"
+metal switch I1,5,0.04,made,"own switch of electronics/I1, parts only"
+door lock,38,0.35,guess,"switch with two contacts that open by force, held shut by a spring bolt with a solenoid"
+control box small,24,0.6,guess,"sheet box, relay with forced contacts, terminals. The drive is one place on the board of the cell above"

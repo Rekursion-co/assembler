@@ -1,0 +1,4 @@
+place,side,middle_mm,tray_up_mm,tray_long_mm,tray_wide_mm,tray_high_mm,most_kg,serves
+Axis lift,front,1196,2340,840,300,80,15,design/Axis on the top shelf in the south-west
+Cable lift,front,5024,2340,400,300,60,10,design/Cable on the top shelf in the south-east
+Gear lift,right end,2540,1950,400,300,60,10,design/Gear on the shelf at 1853 mm in the north-east

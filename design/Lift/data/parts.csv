@@ -1,0 +1,155 @@
+no,name,group,make,material,size,kg,usd,note
+1,Axis lift foot,base,laser,S275,300x300x10,7.0352,,
+2,Axis lift mast,base,bar,S275,80x80x2370,17.1906,,tube 80 x 80 x 3
+3,Axis lift anchor,base,buy,stud anchor,10x10x26,0.09,2,
+4,Axis lift anchor 2,base,buy,stud anchor,10x10x26,0.09,2,
+5,Axis lift anchor 3,base,buy,stud anchor,10x10x26,0.09,2,
+6,Axis lift anchor 4,base,buy,stud anchor,10x10x26,0.09,2,
+7,Axis lift slide front,Axis lift,mill,EN AW-6082,10x120x340,1.1016,,
+8,Axis lift slide back,Axis lift,mill,EN AW-6082,10x120x340,1.1016,,
+9,Axis lift slide left,Axis lift,mill,EN AW-6082,88x16x340,1.2925,,
+10,Axis lift shoe,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
+11,Axis lift shoe 2,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
+12,Axis lift slide right,Axis lift,mill,EN AW-6082,88x16x340,1.2925,,
+13,Axis lift shoe 3,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
+14,Axis lift shoe 4,Axis lift,mill,POM-C,50x3.9x50,0.0137,,
+15,Axis lift shoe 5,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
+16,Axis lift shoe 6,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
+17,Axis lift shoe 7,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
+18,Axis lift shoe 8,Axis lift,mill,POM-C,3.9x50x50,0.0137,,
+19,Axis lift beam,Axis lift,bar,EN AW-6082,40x828x40,0.9926,,tube 40 x 40 x 3
+20,Axis lift arm,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
+21,Axis lift strip,Axis lift,mill,POM-C,10x835x10,0.1177,,
+22,Axis lift strip 2,Axis lift,mill,POM-C,10x835x10,0.1177,,
+23,Axis lift arm 2,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
+24,Axis lift arm 3,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
+25,Axis lift arm 4,Axis lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
+26,Axis lift side guide,Axis lift,sheet,S275,4x828x32,0.832,,
+27,Axis lift side guide 2,Axis lift,sheet,S275,4x828x32,0.832,,
+28,Axis lift ball stop,Axis lift,mill,POM-C,20x20x9,0.0051,,"sprung ball, holds the tray with 15 N"
+29,Axis lift screw,base,buy,threaded rod M16,16x16x2066,2.64,9,
+30,Axis lift head,base,mill,S275,150x80x12,1.1304,,
+31,Axis lift head block,base,mill,EN AW-6082,50x52x26,0.1393,,
+32,Axis lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,6,
+33,Axis lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,6,
+34,Axis lift motor bracket,base,mill,S275,74x64x8,0.2247,,
+35,Axis lift motor,base,buy,M57B,56.4x56.4x133,1.75,24,
+36,Axis lift coupling,base,buy,coupling,25x25x26,0.05,9,
+37,Axis lift nut housing,Axis lift,mill,EN AW-6082,54x56x80,0.5192,,
+38,Axis lift nut,Axis lift,buy,bronze nut M16,28x28x24,0.12,6,
+39,Axis lift catch nut,Axis lift,buy,catch nut M16,28x28x16,0.09,4,4 mm under the bronze nut. A metal switch sees when the gap gets smaller than 2.5 mm
+40,Axis lift gap switch,Axis lift,buy,metal switch I1,18x18x20,0.04,5,
+41,Axis lift low switch,base,buy,metal switch I1,18x18x20,0.04,5,
+42,Axis lift post,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+43,Axis lift post 2,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+44,Axis lift post 3,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+45,Axis lift post 4,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+46,Axis lift wall out,base,sheet,plywood,599x9x2440,8.1447,,
+47,Axis lift wall left,base,sheet,plywood,9x881x2440,12.5754,,
+48,Axis lift wall right,base,sheet,plywood,9x881x2440,12.5754,,
+49,Axis lift roof,base,sheet,plywood,599x890x9,3.1187,,
+50,Axis lift wall in,base,sheet,S275,581x1.5x300,1.653,,
+51,Axis lift door,base,sheet,polycarbonate,328x9x208,0.7368,,
+52,Axis lift door lock,base,buy,door lock,34x34x80,0.35,38,
+53,Axis lift control box,base,buy,control box small,90x100x100,0.6,24,
+54,Cable lift foot,base,laser,S275,300x300x10,7.0352,,
+55,Cable lift mast,base,bar,S275,80x80x2370,17.1906,,tube 80 x 80 x 3
+56,Cable lift anchor,base,buy,stud anchor,10x10x26,0.09,2,
+57,Cable lift anchor 2,base,buy,stud anchor,10x10x26,0.09,2,
+58,Cable lift anchor 3,base,buy,stud anchor,10x10x26,0.09,2,
+59,Cable lift anchor 4,base,buy,stud anchor,10x10x26,0.09,2,
+60,Cable lift slide front,Cable lift,mill,EN AW-6082,10x120x340,1.1016,,
+61,Cable lift slide back,Cable lift,mill,EN AW-6082,10x120x340,1.1016,,
+62,Cable lift slide left,Cable lift,mill,EN AW-6082,88x16x340,1.2925,,
+63,Cable lift shoe,Cable lift,mill,POM-C,50x3.9x50,0.0137,,
+64,Cable lift shoe 2,Cable lift,mill,POM-C,50x3.9x50,0.0137,,
+65,Cable lift slide right,Cable lift,mill,EN AW-6082,88x16x340,1.2925,,
+66,Cable lift shoe 3,Cable lift,mill,POM-C,50x3.9x50,0.0137,,
+67,Cable lift shoe 4,Cable lift,mill,POM-C,50x3.9x50,0.0137,,
+68,Cable lift shoe 5,Cable lift,mill,POM-C,3.9x50x50,0.0137,,
+69,Cable lift shoe 6,Cable lift,mill,POM-C,3.9x50x50,0.0137,,
+70,Cable lift shoe 7,Cable lift,mill,POM-C,3.9x50x50,0.0137,,
+71,Cable lift shoe 8,Cable lift,mill,POM-C,3.9x50x50,0.0137,,
+72,Cable lift beam,Cable lift,bar,EN AW-6082,40x388x40,0.4651,,tube 40 x 40 x 3
+73,Cable lift arm,Cable lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
+74,Cable lift strip,Cable lift,mill,POM-C,10x395x10,0.0557,,
+75,Cable lift strip 2,Cable lift,mill,POM-C,10x395x10,0.0557,,
+76,Cable lift arm 2,Cable lift,bar,EN AW-6082,311x40x30,0.3224,,tube 40 x 30 x 3
+77,Cable lift side guide,Cable lift,sheet,S275,4x388x32,0.3899,,
+78,Cable lift side guide 2,Cable lift,sheet,S275,4x388x32,0.3899,,
+79,Cable lift ball stop,Cable lift,mill,POM-C,20x20x9,0.0051,,"sprung ball, holds the tray with 15 N"
+80,Cable lift screw,base,buy,threaded rod M16,16x16x2066,2.64,9,
+81,Cable lift head,base,mill,S275,150x80x12,1.1304,,
+82,Cable lift head block,base,mill,EN AW-6082,50x52x26,0.1393,,
+83,Cable lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,6,
+84,Cable lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,6,
+85,Cable lift motor bracket,base,mill,S275,74x64x8,0.2247,,
+86,Cable lift motor,base,buy,M57B,56.4x56.4x133,1.75,24,
+87,Cable lift coupling,base,buy,coupling,25x25x26,0.05,9,
+88,Cable lift nut housing,Cable lift,mill,EN AW-6082,54x56x80,0.5192,,
+89,Cable lift nut,Cable lift,buy,bronze nut M16,28x28x24,0.12,6,
+90,Cable lift catch nut,Cable lift,buy,catch nut M16,28x28x16,0.09,4,4 mm under the bronze nut. A metal switch sees when the gap gets smaller than 2.5 mm
+91,Cable lift gap switch,Cable lift,buy,metal switch I1,18x18x20,0.04,5,
+92,Cable lift low switch,base,buy,metal switch I1,18x18x20,0.04,5,
+93,Cable lift post,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+94,Cable lift post 2,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+95,Cable lift post 3,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+96,Cable lift post 4,base,bar,S275,25x25x2470,4.3626,,tube 25 x 25 x 2.5
+97,Cable lift wall out,base,sheet,plywood,599x9x2440,8.1833,,
+98,Cable lift wall left,base,sheet,plywood,9x441x2440,6.2948,,
+99,Cable lift wall right,base,sheet,plywood,9x441x2440,6.2948,,
+100,Cable lift roof,base,sheet,plywood,599x450x9,1.5769,,
+101,Cable lift wall in,base,sheet,S275,581x1.5x300,1.7283,,
+102,Cable lift door,base,sheet,polycarbonate,328x9x188,0.666,,
+103,Cable lift door lock,base,buy,door lock,34x34x60,0.35,38,
+104,Cable lift control box,base,buy,control box small,90x90x100,0.6,24,
+105,Gear lift foot,base,laser,S275,300x300x10,7.0352,,
+106,Gear lift mast,base,bar,S275,80x80x1980,14.3617,,tube 80 x 80 x 3
+107,Gear lift anchor,base,buy,stud anchor,10x10x26,0.09,2,
+108,Gear lift anchor 2,base,buy,stud anchor,10x10x26,0.09,2,
+109,Gear lift anchor 3,base,buy,stud anchor,10x10x26,0.09,2,
+110,Gear lift anchor 4,base,buy,stud anchor,10x10x26,0.09,2,
+111,Gear lift slide front,Gear lift,mill,EN AW-6082,120x10x340,1.1016,,
+112,Gear lift slide back,Gear lift,mill,EN AW-6082,120x10x340,1.1016,,
+113,Gear lift slide left,Gear lift,mill,EN AW-6082,16x88x340,1.2925,,
+114,Gear lift shoe,Gear lift,mill,POM-C,3.9x50x50,0.0137,,
+115,Gear lift shoe 2,Gear lift,mill,POM-C,3.9x50x50,0.0137,,
+116,Gear lift slide right,Gear lift,mill,EN AW-6082,16x88x340,1.2925,,
+117,Gear lift shoe 3,Gear lift,mill,POM-C,3.9x50x50,0.0137,,
+118,Gear lift shoe 4,Gear lift,mill,POM-C,3.9x50x50,0.0137,,
+119,Gear lift shoe 5,Gear lift,mill,POM-C,50x3.9x50,0.0137,,
+120,Gear lift shoe 6,Gear lift,mill,POM-C,50x3.9x50,0.0137,,
+121,Gear lift shoe 7,Gear lift,mill,POM-C,50x3.9x50,0.0137,,
+122,Gear lift shoe 8,Gear lift,mill,POM-C,50x3.9x50,0.0137,,
+123,Gear lift beam,Gear lift,bar,EN AW-6082,388x40x40,0.4651,,tube 40 x 40 x 3
+124,Gear lift arm,Gear lift,bar,EN AW-6082,40x311x30,0.3224,,tube 40 x 30 x 3
+125,Gear lift strip,Gear lift,mill,POM-C,395x10x10,0.0557,,
+126,Gear lift strip 2,Gear lift,mill,POM-C,395x10x10,0.0557,,
+127,Gear lift arm 2,Gear lift,bar,EN AW-6082,40x311x30,0.3224,,tube 40 x 30 x 3
+128,Gear lift side guide,Gear lift,sheet,S275,388x4x32,0.3899,,
+129,Gear lift side guide 2,Gear lift,sheet,S275,388x4x32,0.3899,,
+130,Gear lift ball stop,Gear lift,mill,POM-C,20x20x9,0.0051,,"sprung ball, holds the tray with 15 N"
+131,Gear lift screw,base,buy,threaded rod M16,16x16x1676,2.15,9,
+132,Gear lift head,base,mill,S275,80x150x12,1.1304,,
+133,Gear lift head block,base,mill,EN AW-6082,52x50x26,0.1393,,
+134,Gear lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,6,
+135,Gear lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,6,
+136,Gear lift motor bracket,base,mill,S275,64x74x8,0.2247,,
+137,Gear lift motor,base,buy,M57B,56.4x56.4x133,1.75,24,
+138,Gear lift coupling,base,buy,coupling,25x25x26,0.05,9,
+139,Gear lift nut housing,Gear lift,mill,EN AW-6082,56x54x80,0.5192,,
+140,Gear lift nut,Gear lift,buy,bronze nut M16,28x28x24,0.12,6,
+141,Gear lift catch nut,Gear lift,buy,catch nut M16,28x28x16,0.09,4,4 mm under the bronze nut. A metal switch sees when the gap gets smaller than 2.5 mm
+142,Gear lift gap switch,Gear lift,buy,metal switch I1,18x18x20,0.04,5,
+143,Gear lift low switch,base,buy,metal switch I1,18x18x20,0.04,5,
+144,Gear lift post,base,bar,S275,25x25x2080,3.6738,,tube 25 x 25 x 2.5
+145,Gear lift post 2,base,bar,S275,25x25x2080,3.6738,,tube 25 x 25 x 2.5
+146,Gear lift post 3,base,bar,S275,25x25x2080,3.6738,,tube 25 x 25 x 2.5
+147,Gear lift post 4,base,bar,S275,25x25x2080,3.6738,,tube 25 x 25 x 2.5
+148,Gear lift wall out,base,sheet,plywood,9x599x2050,6.8167,,
+149,Gear lift wall left,base,sheet,plywood,441x9x2050,5.2887,,
+150,Gear lift wall right,base,sheet,plywood,441x9x2050,5.2887,,
+151,Gear lift roof,base,sheet,plywood,450x599x9,1.5769,,
+152,Gear lift door,base,sheet,polycarbonate,9x328x188,0.666,,
+153,Gear lift door lock,base,buy,door lock,34x34x60,0.35,38,
+154,Gear lift control box,base,buy,control box small,90x90x100,0.6,24,

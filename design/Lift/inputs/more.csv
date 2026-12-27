@@ -1,0 +1,9 @@
+item,pieces,usd,how,source
+EN AW-6082,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
+S275,0,2.6,kg,the same
+POM-C,0,16,kg,design/data/cost_lines.csv
+plywood,0,2.5,kg,"17 mm form plywood costs US$1.7 a kg in design/data/cost_lines.csv, 9 mm a little more"
+polycarbonate,0,9.6,kg,design/data/cost_lines.csv
+screws and rivet nuts,1,18,set,guess
+cable to the cell above,4,1.4,metre,design/data/cost_lines.csv
+sprung balls and pins,1,6,set,guess

@@ -383,6 +383,7 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
         ("Mill", "mill cell", 1.0),
         ("Lathe", "lathe cell", 1.0),
         ("Gauge", "gauge cell", 1.0),
+        ("Lift", "tray lift", 1.0),
         ("Motors", "motor cell", 1.0),
         ("Extractor", "shop", 2.0),
     ] {
@@ -407,7 +408,7 @@ fn all_replaced(d: &Design) -> Vec<Finding> {
     }
     vec![
         none("maker.none_bought", "Motors of axes, hand stations, cells and extractors without a made one in replaces.csv", "kinds", &bad, 5)
-            .basis(format!("{all} places of data/motor_space.csv, Stations/*/purchased.csv and the parts of the motor cell, mill cell, lathe cell, gauge cell and extractors"))
+            .basis(format!("{all} places of data/motor_space.csv, Stations/*/purchased.csv and the parts of the motor cell, mill cell, lathe cell, gauge cell, tray lifts and extractors"))
             .note("Motors inside bought appliances: fast.none_hidden"),
     ]
 }

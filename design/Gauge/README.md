@@ -4,7 +4,7 @@ A small arm that breaks the sharp edges of parts and measures them. Until now pe
 
 ![Computer drawing of the gauge cell without its housing: two trays, probe, cutter, brush, the clamp that turns parts over, and the arm that holds a plate over the cutter](../../docs/media/gauge-cell.jpg)
 
-It stands on the last long shelf in the north-east that was free, above the motor cell, and weighs about 89 kg. So the Assembler needs no second machine for it.
+It stands on a long shelf in the north-east that was free, above the motor cell, and weighs about 89 kg. So the Assembler needs no second machine for it.
 
 ## Why this comes next
 
