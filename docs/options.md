@@ -4,7 +4,7 @@ Made by `python tools/options.py`. Change [first_line.csv](../planning/first_lin
 
 The first line is built without these machines, because its first product needs none of them. Each one is fully drawn. You can add it when you order the line, or later: its place in the frame, its drawings and its wiring stay as they are.
 
-**Everything here is calculated. Nothing has been built.** Prices are for parts with freight and 20 % reserve, on top of US$130,402 for the first line.
+**Everything here is calculated. Nothing has been built.** Prices are for parts with freight and 20 % reserve, on top of US$131,368 for the first line.
 
 | Option | What it adds | Without it | Adds, US$ |
 |---|---|---|---:|

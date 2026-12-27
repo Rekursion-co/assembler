@@ -1,0 +1,9 @@
+name,x,y,wide,deep,high,free_side,free_mm,basis,why
+Cells cabinet,6250,1500,300,800,1200,+x,1400,assumed,"supplies, contactors and safety controller of the four cells (Electrical/Cells). The right end of the guard has no door"
+Lifting table,5607,3520,560,860,720,+y,800,offer,"stands before the pallet hatch of the mill cell, a full pallet slides onto it (Mill/inputs/more.csv)"
+Steps and platform,-1253,1500,2400,1100,923,-x,1000,Frame/guard_extra.csv,"way up to the floor of the aisle, 923 mm above the slab"
+Extractor for fumes,-700,2720,900,500,1600,-x,600,"size assumed, measure it","only fumes. A pipe leads the air outside, at least 3 m from any window (Papers/Fumes.md)"
+Extractor for chips,-700,3420,900,500,1600,-x,600,"size assumed, measure it","only chips. The bag comes off to the left"
+Water separator,-450,3920,400,400,650,-x,600,inputs/kits_to_buy.csv,"for fine aluminium dust, in the hose before the extractor for chips"
+Solder bench,-900,300,1200,600,900,-y,1000,inputs/kits_to_buy.csv,"hood on the bench. One damper gives the air either to this bench or to the glue bench"
+Glue bench,-2700,300,1200,600,900,-y,1000,inputs/kits_to_buy.csv,"hood on the bench, nothing hot on it"

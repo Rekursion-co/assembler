@@ -41,8 +41,8 @@ const MODULES: [(&str, &str); 12] = [
 /// Cable that is bought over cable that is planned, and area that is anodised over the area of the list.
 const SPARE: f64 = 1.1;
 const ANODISE: f64 = 1.07;
-/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 40 m of hose at 17.27, of 1,618.
-const HOOD: f64 = (16.50 + 40.0 / 12.0 * 17.27) / 1618.0;
+/// Share of the extraction that hangs on one hood: a gate of 16.50 AUD and a twelfth of 45 m of hose at 17.27, of 1,704.
+const HOOD: f64 = (16.50 + 45.0 / 12.0 * 17.27) / 1704.0;
 /// Own circuit boards of a single machine, design/Boards.
 const BOARDS: [(&str, &str); 2] =
     [("C-Forge-verification", "C-Forge-golden-bridge"), ("C-Offline-controls", "C-Offline-spring-connector")];

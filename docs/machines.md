@@ -25,7 +25,7 @@ The line itself. Trays travel past these stations.
 | [N13](../design/Machines/N13/README.md) Rail setting jig | Lays two halves and a rail against a master and clamps them so that a new machine is straight. | 34 | 1 | E1 | F132 |
 | [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20, F164, F179 |
 | [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 40 | 4 | E1 | F140, F164 |
-| [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54, F164, F171, F179 |
+| [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54, F164, F179 |
 | [N17](../design/Machines/N17/README.md) Tray port | Passes trays through a closed gate between the room and the line. | 28 | 5 | E1 |  |
 | [N18](../design/Machines/N18/README.md) Board loader | Takes boards through a small air lock and presents them to printer, placer and oven. | 72 | 7 | E1 |  |
 | [N19](../design/Machines/N19/README.md) Tray sealer | Peels the old label, turns the lid locks and puts a new serial label on. | 46 | 7 | E1 |  |

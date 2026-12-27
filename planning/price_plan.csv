@@ -1,25 +1,25 @@
 state,what,change_USD,line_USD,needs
-planned,"Everything bought, every place of the study, no cell",156876,156876,prices of data/cost_lines.csv confirmed
-planned,"19 places wait whose job a cell does, or that nothing uses",-27956,128921,planning/first_line.csv: the proof of whoever takes over
-planned,6 options that only other products need are left out,-7163,121757,docs/options.md: what each one adds and costs
-planned,"Motor cell, and the motors that it makes",3708,125466,trials P12 to P15
-planned,Mill cell,11899,137365,trials P16 to P18
-planned,Gauge cell,4566,141931,trials P24 and P25
-planned,Lathe cell with our own linear units and screws,4984,146914,trials P21 to P23
-planned,Rail boards R1,-4781,142133,"findings F124, F126 and F139"
-planned,"Step drives D4 where no axis can fall, 18 of 41",-1704,140429,"findings F123, F124, F125 and F126"
-planned,"Our own sensors, and N22 that calibrates them",-1418,139011,findings F127 to F135
-planned,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,137349,"trials P23 and P32: wear of the nut, error of the thread"
-planned,Wires of the motor brakes from the reel,-292,137058,planning/swaps.csv
-planned,"Not needed in the first line: three motor supplies, one test bench and a computer that was a spare twice",-1032,136025,a new list of circuits for the first line
-planned,The same safety controller and a smaller mains filter,-584,135441,planning/swaps.csv
-planned,The same gears and rack from a catalogue that costs less,-1110,134331,"finding F164: rack and gear of N01 have other holes and no clamping bushing, so their seats are drawn again"
-proof first,"Step drives D4 for the other 23, and no more brake relays and choppers",-2886,131445,findings F140 and F173: an axis can fall. Also F141 and F142
-proof first,"Step drives D4 in motor cell, mill cell and lathe cell",-1043,130402,findings F140 and F173
-option,Dry pattern bench (C-Dry-pattern-bench),884,131285,docs/options.md
-option,Receiver test adapter (C-Receiver-adapter),662,131064,docs/options.md
-option,Power module check (E-Conversion),859,131261,docs/options.md
-option,Distribution panel check (E-Distribution),956,131357,docs/options.md
-option,Battery module check (E-Storage),796,131198,docs/options.md
-option,Recovery bench (L-Recovery-bench),905,131306,docs/options.md
-open,Axis cell with its share of the tray lift,4549,134951,decided for the second line. Trials P29 and P30
+planned,"Everything bought, every place of the study, no cell",157875,157875,prices of data/cost_lines.csv confirmed
+planned,"19 places wait whose job a cell does, or that nothing uses",-27988,129887,planning/first_line.csv: the proof of whoever takes over
+planned,6 options that only other products need are left out,-7163,122724,docs/options.md: what each one adds and costs
+planned,"Motor cell, and the motors that it makes",3708,126432,trials P12 to P15
+planned,Mill cell,11899,138331,trials P16 to P18
+planned,Gauge cell,4566,142897,trials P24 and P25
+planned,Lathe cell with our own linear units and screws,4984,147881,trials P21 to P23
+planned,Rail boards R1,-4781,143100,"findings F124, F126 and F139"
+planned,"Step drives D4 where no axis can fall, 18 of 41",-1704,141396,"findings F123, F124, F125 and F126"
+planned,"Our own sensors, and N22 that calibrates them",-1418,139978,findings F127 to F135
+planned,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,138316,"trials P23 and P32: wear of the nut, error of the thread"
+planned,Wires of the motor brakes from the reel,-292,138024,planning/swaps.csv
+planned,"Not needed in the first line: three motor supplies, one test bench and a computer that was a spare twice",-1032,136992,a new list of circuits for the first line
+planned,The same safety controller and a smaller mains filter,-584,136408,planning/swaps.csv
+planned,The same gears and rack from a catalogue that costs less,-1110,135297,"finding F164: rack and gear of N01 have other holes and no clamping bushing, so their seats are drawn again"
+proof first,"Step drives D4 for the other 23, and no more brake relays and choppers",-2886,132412,findings F140 and F173: an axis can fall. Also F141 and F142
+proof first,"Step drives D4 in motor cell, mill cell and lathe cell",-1043,131368,findings F140 and F173
+option,Dry pattern bench (C-Dry-pattern-bench),884,132252,docs/options.md
+option,Receiver test adapter (C-Receiver-adapter),662,132031,docs/options.md
+option,Power module check (E-Conversion),859,132228,docs/options.md
+option,Distribution panel check (E-Distribution),956,132324,docs/options.md
+option,Battery module check (E-Storage),796,132165,docs/options.md
+option,Recovery bench (L-Recovery-bench),905,132273,docs/options.md
+open,Axis cell with its share of the tray lift,4549,135917,decided for the second line. Trials P29 and P30
