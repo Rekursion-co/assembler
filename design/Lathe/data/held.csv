@@ -33,7 +33,7 @@ Work spindle,Work spindle bearing 2,shoulder and nut
 Work spindle bearing 3,Head plate rear,pressed in
 Work spindle,Work spindle bearing 3,shoulder and nut
 Collet nut,Work spindle,thread
-Work pulley,Work spindle,clamped
+Work pulley,Work spindle,glued with retaining compound
 Motor pulley,Work motor,clamped
 Work belt,Motor pulley,runs on it
 Z coupling,Z motor,clamped on the shaft
@@ -47,7 +47,6 @@ Z block 2,Bed rail,runs on it
 Z block 3,Bed rail,runs on it
 Z block 4,Bed rail,runs on it
 Z nut,Z screw,runs on it
-Glass scale,Bed,four M4
 Cross block,Cross rail,runs on it
 Cross block 2,Cross rail,runs on it
 Cross block 3,Cross rail 2,runs on it
@@ -63,9 +62,7 @@ Tilt shaft,Tilt bearing 2,runs in it
 Tilt wheel,Tilt shaft,key
 Tilt worm,Tilt motor,pinned on the shaft
 Spindle arm,Tilt shaft,cone and screw M8
-Spindle strap,Spindle clamp,"two screws M6 x 50 from the front, gap 0.5 mm"
 Grinding spindle,Spindle clamp,clamped round
-Spindle strap 2,Spindle clamp 2,"two screws M6 x 50 from the front, gap 0.5 mm"
 Grinding spindle,Spindle clamp 2,clamped round
 Wheel bearing,Grinding spindle,pressed in
 Wheel shaft,Wheel bearing,shoulder and nut
@@ -73,15 +70,20 @@ Wheel bearing 2,Grinding spindle,pressed in
 Wheel shaft,Wheel bearing 2,shoulder and nut
 Spindle motor,Grinding spindle,glued in
 Spindle magnets,Wheel shaft,glued on flats and wound round
-Spindle rear bearing,Grinding spindle,"slides, pushed by a wave spring"
-Spindle cap,Grinding spindle,thread M60 x 1
+Spindle rear plate,Grinding spindle,"lies against its shoulder, the cap presses on it"
+Spindle rear bearing,Spindle rear plate,"slides, pushed by a wave spring"
+Speed disc,Wheel shaft,pressed on the shaft
+Wheel speed sensor 1,Grinding spindle,thread M8 x 1 and a nut
+Wheel speed sensor 2,Grinding spindle,thread M8 x 1 and a nut
+Spindle cap,Grinding spindle,thread M62 x 1
+Turret bearing seat,Turret housing,pressed in
 Turret pads,Turret front plate,"glued into flat holes, then faced in one clamping"
 Turret disc,Turret shaft,"one piece with a flange, four M5"
 Turret springs,Turret shaft,"pushed on, 800 N"
 Turret nut,Turret shaft,thread M20 x 1
 Turret bearing,Turret housing,pressed in
 Turret shaft,Turret bearing,runs in it
-Turret bearing 2,Turret housing,pressed in
+Turret bearing 2,Turret bearing seat,pressed in
 Turret shaft,Turret bearing 2,runs in it
 Turret wheel,Turret shaft,key
 Turret worm,Turret motor,pinned on the shaft
@@ -92,7 +94,6 @@ Tool drill,Turret disc,one M5
 Tool thread,Turret disc,two M5
 Touch probe,Turret disc,one M4
 Rest block,Rest rail,runs on it
-Rest motor,Rest motor plate,"four M3 x 10 from the side of the base, before the plate is fixed"
 Rest coupling,Rest motor,clamped
 Rest screw,Rest coupling,"clamped, the bearings of the motor hold it"
 Rest nut,Rest screw,runs on it
@@ -105,17 +106,17 @@ Snout,Tail body,"glued in, in line with the headstock"
 Tail centre,Snout,slides in it
 Diamond,Dresser holder,M6
 Dresser holder,Snout,clamped by a band round the snout
-Tail gearbox,Belt bracket,four M3 from above
 Tail motor,Tail gearbox,four M3
 Tail pulley,Tail gearbox,clamped
 Idler pin,Bed,thread in a welded nut
 Tail idler,Idler pin,two small ball bearings inside
 Tail belt,Tail pulley,runs on it
 Tail belt 2,Tail pulley,runs on it
+Tail belt 2,Belt clamp,clamped in the slot
 Coolant tank,Tray,"stands on it, slides out to the aisle"
 Pan,Coolant tank,hangs on its rim and on the bed
+Filter bracket,Tray,"two M6 with nuts through the tray, sealed"
 Pump head,Tray,on rubber
-Coolant filter,Tray,on rubber
 Radiator,Tray,on rubber
 Pump motor,Pump head,four M3
 Radiator fan,Radiator,printed shroud
