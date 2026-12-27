@@ -11,7 +11,7 @@ no,name,group,make,material,size,kg,usd,note
 10,Shim,base,turn,EN AW-6082,1x16x16,0.0002,,ground until the bearings run without play
 11,End block,base,mill,EN AW-6082,18x60x36.5,0.0978,,
 12,End bearing,base,buy,bearing 688,5x16x16,0.0036,0.45,
-13,Carriage,carriage,mill,EN AW-6082,70x44x33.5,0.1821,,"upper side with four M5, 10 deep, 30 x 30 apart"
+13,Carriage,carriage,mill,EN AW-6082,70x44x33.5,0.1704,,"upper side with four M5, 10 deep, 30 x 30 apart"
 14,Nut,carriage,cast,plastic with PTFE,29x16x16,0.0057,,"cast into the carriage round the screw, which is waxed"
 15,Stud,carriage,turn,C45,7.6x7.6x22.6,0.0043,,"thread M5, socket in the head"
 16,Wheel,carriage,turn,C45,19x19x9.8,0.0112,,turned and ground on the lathe cell from bar 20 mm

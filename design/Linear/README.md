@@ -15,7 +15,7 @@ A slide with a lead screw that takes the place of the bought unit KK60. It has t
 | Studs of two wheels | Thin necks that bend like springs. They keep the wheels pressed on when a wheel is out of round or the unit gets warm |
 | Base, blocks and carriage | Milled in the [mill cell](../Mill/README.md) |
 
-The version with 300 mm has 40 parts and 22 screws and weighs 2.4 kg.
+The version with 300 mm has 40 parts and 21 screws and weighs 2.4 kg.
 
 ## Where it fits
 

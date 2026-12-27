@@ -18,7 +18,7 @@ import fitz
 import numpy as np
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = 'Motors', 'Mill', 'Lathe', 'Gauge'
+CELLS = 'Motors', 'Mill', 'Lathe', 'Gauge', 'Linear'
 FILES = 'open_points.csv', 'cut_list.csv', 'holes.csv', 'inspection.csv', 'sequence.csv'
 FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9}  # ISO 273, medium
 CORE = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8}
@@ -37,6 +37,7 @@ WEIGHT = {
     'PT': 2.2,
     'po': 1.2,
     'PU': 1.2,
+    'pl': 1.6,
 }
 # ISO 286-2, limits in micrometres: up to this diameter, H6, H7, N7, G7. h6 is H6 the other way round
 ISO = [

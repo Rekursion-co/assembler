@@ -1,0 +1,50 @@
+step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,key_reaches,key_way,in_the_way,held_by,comes_from,kg,note
+1,bench,lay down,Base,"drawings.pdf, page 1",,,,,,,,,,,,1.37,
+2,bench,lay down,Motor block,"drawings.pdf, page 4",,,,,,,,,,,,0.204,
+3,bench,press in,Screw bearing,bearing 688,,Motor block,,,,,,,,Motor block: pressed in,the right,0.0036,
+4,bench,press in,Screw bearing 2,bearing 688,,Motor block,,,,,,,,Motor block: pressed in,the right,0.0036,
+5,bench,mount,Screw,"drawings.pdf, page 5",,Screw bearing + Screw bearing 2,,,,,,,,Screw bearing: between shoulder and ring; Screw bearing 2: between shoulder and ring,the right,0.191,
+6,bench,lay down,Bearing lid,"drawings.pdf, page 6",,,,,,,,,,,,0.0036,
+7,bench,press in,Shim,"drawings.pdf, page 7",,Bearing lid,,,,,,,,Bearing lid: pressed on the outer ring by the lid,above,0.0002,
+8,bench,mount the group,Bearing lid,"drawings.pdf, page 6",Shim,Motor block,3 x M3x8,17 18 19,1,hex key 2.5,yes,"long arm in the screw, short arm in the screw",,,the right,0.0038,
+9,bench,mount the group,Motor block,"drawings.pdf, page 4",Screw + Screw bearing + Screw bearing 2 + Bearing lid + Shim,Base,4 x M5x20,13 14 15 16,4.8,hex key 4,yes,long arm in the screw,,,above,0.407,
+10,bench,lay down,End block,"drawings.pdf, page 8",,,,,,,,,,,,0.0978,
+11,bench,press in,End bearing,bearing 688,,End block,,,,,,,,End block: pressed in,the right,0.0036,
+12,bench,mount the group,End block,"drawings.pdf, page 8",End bearing,Base,2 x M5x20,20 21,4.8,hex key 4,yes,long arm in the screw,,,the right,0.101,
+13,bench,mount,Way right,"drawings.pdf, page 3",,Base,6 x M3x12,7 8 9 10 11 12,1.2,hex key 2.5,yes,long arm in the screw,,,above,0.133,
+14,bench,mount,Way left,"drawings.pdf, page 2",,Base,6 x M3x12,1 2 3 4 5 6,1.2,hex key 2.5,yes,long arm in the screw,,,above,0.133,
+15,cell,mount the group,Base,"drawings.pdf, page 1",Way left + Way right + Motor block + Screw + Screw bearing + Screw bearing 2 + Bearing lid + Shim + End block + End bearing,floor,,,,,,,,floor: screws M5 x 100 of the machine,above,2.15,
+16,bench,lay down,Carriage,"drawings.pdf, page 9",,,,,,,,,,,,0.17,
+17,bench,pour in,Nut,"drawings.pdf, page 10",,Carriage,,,,,,,,Carriage: cast into two grooves,the left,0.0057,
+18,bench,glue in,Wiper 4,felt,,Carriage,,,,,,,,Carriage: glued,above,0,
+19,bench,glue in,Wiper 3,felt,,Carriage,,,,,,,,Carriage: glued,above,0,
+20,bench,glue in,Wiper 2,felt,,Carriage,,,,,,,,Carriage: glued,above,0,
+21,bench,glue in,Wiper,felt,,Carriage,,,,,,,,Carriage: glued,above,0,
+22,cell,mount the group,Carriage,"drawings.pdf, page 9",Nut + Wiper + Wiper 2 + Wiper 3 + Wiper 4,Screw,,,,,,,,Screw: runs on it,the right,0.176,
+23,cell,mount,Eccentric stud 2,"drawings.pdf, page 14",,Carriage,,,,,,,,Carriage: clamped by its nut,,0.0073,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
+24,bench,lay down,Wheel 4,"drawings.pdf, page 12",,,,,,,,,,,,0.0112,
+25,bench,press in,Wheel bearing 7,bearing MR106,,Wheel 4,,,,,,,,Wheel bearing 7: pressed on,above,0.001,
+26,bench,press in,Wheel bearing 8,bearing MR106,,Wheel 4,,,,,,,,Wheel bearing 8: pressed on,above,0.001,
+27,cell,mount the group,Wheel 4,"drawings.pdf, page 12",Wheel bearing 7 + Wheel bearing 8,Eccentric stud 2,,,,,,,,Eccentric stud 2: pushed on,,0.0132,"no straight way in along x, y or z: Eccentric stud 2 in the way, turn or tilt it"
+28,cell,mount,Stud 2,"drawings.pdf, page 11",,Carriage,,,,,,,,"Carriage: thread M5, 12 mm deep",,0.0043,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
+29,bench,lay down,Wheel 3,"drawings.pdf, page 12",,,,,,,,,,,,0.0112,
+30,bench,press in,Wheel bearing 5,bearing MR106,,Wheel 3,,,,,,,,Wheel bearing 5: pressed on,above,0.001,
+31,bench,press in,Wheel bearing 6,bearing MR106,,Wheel 3,,,,,,,,Wheel bearing 6: pressed on,above,0.001,
+32,cell,mount the group,Wheel 3,"drawings.pdf, page 12",Wheel bearing 5 + Wheel bearing 6,Stud 2,,,,,,,,Stud 2: pushed on,,0.0132,"no straight way in along x, y or z: Stud 2 in the way, turn or tilt it"
+33,cell,mount,Eccentric stud,"drawings.pdf, page 14",,Carriage,,,,,,,,Carriage: clamped by its nut,,0.0073,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
+34,bench,lay down,Wheel 2,"drawings.pdf, page 12",,,,,,,,,,,,0.0112,
+35,bench,press in,Wheel bearing 3,bearing MR106,,Wheel 2,,,,,,,,Wheel bearing 3: pressed on,above,0.001,
+36,bench,press in,Wheel bearing 4,bearing MR106,,Wheel 2,,,,,,,,Wheel bearing 4: pressed on,above,0.001,
+37,cell,mount the group,Wheel 2,"drawings.pdf, page 12",Wheel bearing 3 + Wheel bearing 4,Eccentric stud,,,,,,,,Eccentric stud: pushed on,,0.0132,"no straight way in along x, y or z: Eccentric stud in the way, turn or tilt it"
+38,cell,mount,Stud,"drawings.pdf, page 11",,Carriage,,,,,,,,"Carriage: thread M5, 12 mm deep",,0.0043,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
+39,bench,lay down,Wheel,"drawings.pdf, page 12",,,,,,,,,,,,0.0112,
+40,bench,press in,Wheel bearing,bearing MR106,,Wheel,,,,,,,,Wheel bearing: pressed on,above,0.001,
+41,bench,press in,Wheel bearing 2,bearing MR106,,Wheel,,,,,,,,Wheel bearing 2: pressed on,above,0.001,
+42,cell,mount the group,Wheel,"drawings.pdf, page 12",Wheel bearing + Wheel bearing 2,Stud,,,,,,,,Stud: pushed on,,0.0132,"no straight way in along x, y or z: Way left and Stud in the way, turn or tilt it"
+43,cell,mount,Spacer 4,"drawings.pdf, page 13",,Eccentric stud 2,,,,,,,,Eccentric stud 2: pushed on,,0.0004,"no straight way in along x, y or z: Wheel bearing 8 in the way, turn or tilt it"
+44,cell,mount,Spacer 3,"drawings.pdf, page 13",,Stud 2,,,,,,,,Stud 2: pushed on,,0.0004,"no straight way in along x, y or z: Wheel bearing 6 in the way, turn or tilt it"
+45,cell,mount,Spacer 2,"drawings.pdf, page 13",,Eccentric stud,,,,,,,,Eccentric stud: pushed on,,0.0004,"no straight way in along x, y or z: Wheel bearing 4 in the way, turn or tilt it"
+46,cell,mount,Spacer,"drawings.pdf, page 13",,Stud,,,,,,,,Stud: pushed on,,0.0004,"no straight way in along x, y or z: Wheel bearing 2 in the way, turn or tilt it"
+47,cell,mount,Ring,retaining ring 8,,Screw,,,,,,,,Screw: snapped into its groove,the left,0.0002,
+48,cell,mount,Stud nut 2,"drawings.pdf, page 15",,Eccentric stud 2,,,,,,,,Eccentric stud 2: thread,above,0.0013,
+49,cell,mount,Stud nut,"drawings.pdf, page 15",,Eccentric stud,,,,,,,,Eccentric stud: thread,above,0.0013,

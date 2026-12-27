@@ -14,6 +14,7 @@ import fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+UNITS = ('Linear',)  # our own linear unit, two cells of the first line stand on it
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 N = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if abs(v) > 0.004 else '0'
 
@@ -39,7 +40,7 @@ LEAD[8] = 2.5
 SOFT = ('PETG', 'POM', 'PTFE', 'GPO', 'polyurethane')  # a thread in it does not last
 DENSITY = {  # g/cm3
     'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
-    'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
+    'plastic with PTFE': 1.6, 'felt': 0.3, 'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
 }  # fmt: skip
 CUT = ('mill', 'bar', 'turn')  # made by taking metal away
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'eight': 8, 'ten': 10}

@@ -795,7 +795,8 @@ def readme(cell, G, T, pages):
     kinds = C.Counter(r['kind'] for r in T['open_points.csv'] if str(r['weight']) == '1')
     words = [r for r in T['open_points.csv'] if r['kind'] == 'fixing only in words']
     L = [
-        f'# Building the {cell.name.lower().rstrip("s")} cell',
+        '# Building '
+        + ('our own linear unit' if cell.name in cp.UNITS else f'the {cell.name.lower().rstrip("s")} cell'),
         '',
         'Drawings and tables for a workshop, calculated from the tables in [../data](../data). **Nothing has been built, and no competent person has signed a sheet.** '
         'Do not order parts before the open points of weight 1 are closed.',
@@ -952,7 +953,7 @@ def one(name):
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    todo = [a for a in sys.argv[1:] if not a.startswith('--')] or list(cp.CELLS)
+    todo = [a for a in sys.argv[1:] if not a.startswith('--')] or [*cp.CELLS, *cp.UNITS]
     if '--check' in sys.argv:
         old = []
         for name in todo:
