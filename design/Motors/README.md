@@ -43,8 +43,8 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | Does anything in the cell collide? | No, in 8,516 moves for ten motors, with the other stations at work |
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
-| What does it cost? | Material for the 295 motors of the line about US$6,700 against US$14,100 for bought motors. The cell costs about US$10,200 |
-| Does the line stay below its price limit? | No. With this cell alone it costs US$2,200 more than the limit, and the laser has no quote. [The price with all cells](../../planning/price_plan.csv), finding [F111](../../planning/findings.csv) |
+| What does it cost? | The cell costs about US$12,600 before freight and reserve, US$6,000 of it for the laser. In the first line its motors save US$6,400 of bought parts, so it pays for itself after about two lines |
+| Does the line stay below its price limit? | Yes, because other machines wait for the second line. [Every step](../../planning/price_plan.csv). The maker of the laser has not answered yet ([F109](../../planning/findings.csv)) |
 
 The magnetic model is within 10 % of a published motor and within 6 % of a field calculation with Elmer ([proof/](proof)).
 
@@ -66,7 +66,7 @@ Motor cores must stop eddy currents. Thin insulated sheets do that, solid printe
 ## Before anybody builds it
 
 - **The laser can blind.** Its safety circuit is not designed ([F107](../../planning/findings.csv)). It stays unplugged until a laser safety officer has signed.
-- Drawings, wiring and a control program are missing (F108), and main prices are guesses (F109).
+- Drawings, wiring and a control program are missing (F108), and the laser waits for a written answer (F109).
 - Trials P12 to P15 in [trials.csv](../../planning/trials.csv) make two motors of 42 mm. Until they pass, all motors stay on the buying list.
 - **Fast wheels and rotors can burst** (F119). Trial P19 turns them too fast in a closed steel box first. P20 tests the spindle.
 

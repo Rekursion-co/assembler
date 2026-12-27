@@ -41,7 +41,7 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 | Can an arm reach from the door into the cell? | No. The way is 1.8 times as long as an arm |
 | Does it fall over if somebody leans on it? | No, 6.7 times as much is needed |
 | How long does a trip take? | 2.5 minutes |
-| What does it cost? | About US$480, with own parts at the price of their material. The price of the axis cell counts US$490 for it |
+| What does it cost? | About US$610, with own parts at the price of their material. The price of the axis cell counts US$620 for it |
 
 ## What is not known yet
 

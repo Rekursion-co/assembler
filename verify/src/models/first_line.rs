@@ -384,7 +384,7 @@ fn without(d: &Design, wait: &BTreeSet<String>) -> Design {
         };
         motors.insert(r["bought"].to_string() + &r["made"], n);
     }
-    let rows = |f: Arc<dyn Fn(&mut Vec<Row>) + Send + Sync>| Edit::Rows(f);
+    let rows = |f: crate::table::Change| Edit::Rows(f);
     let mut out = d.with(LINES, {
         let less = less.clone();
         rows(Arc::new(move |t| {

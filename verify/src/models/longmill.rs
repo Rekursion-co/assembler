@@ -540,7 +540,7 @@ pub fn cost(d: &Design) -> (f64, String) {
     let drives = (steps / 4.0_f64).ceil() * drive;
     let all = (parts + metal + tools + extra + drives) * super::first_line::CELL;
     let text = format!(
-        "bought parts US${parts:.0}, metal and sand US${metal:.0}, cutters US${tools:.0}, drives US${drives:.0}, the rest US${extra:.0}, then 12.7 % freight and spares and 20 % reserve"
+        "bought parts US${parts:.0}, metal and sand US${metal:.0}, cutters US${tools:.0}, drives US${drives:.0}, the rest US${extra:.0}, then 10.5 % freight and spares and 20 % reserve"
     );
     (all, text)
 }
@@ -574,7 +574,7 @@ fn saving(d: &Design) -> Vec<Finding> {
     vec![
         most("long_milling.price", "Two mill cells and two long mills over the three used mills that they replace", round(new / old, 2), "x", 1.1)
             .worst(format!("US${new:.0} against US${old:.0}. One long mill US${each:.0}: {what}"))
-            .basis("data/parts.csv, inputs/prices.csv and inputs/more.csv, most prices are guesses. Used mills with holders, cutters, probe, two vices, and half of moving and connecting")
+            .basis("data/parts.csv, inputs/prices.csv and inputs/more.csv. Used mills with holders, cutters, probe, two vices, and half of moving and connecting")
             .note("They cost more (finding F159). What they bring is a workshop without used machines. Outside the limit for the parts of a line (finding F111)"),
         most("long_milling.pay", "Pay for a line without a used mill, over that with the mill cell and two used mills", round(none.f("pay_usd") / used.f("pay_usd"), 3), "x", 1.02)
             .worst(format!("US${} against US${}. Machinist {} h against {} h", &none["pay_usd"], &used["pay_usd"], &none["machinist_h"], &used["machinist_h"]))

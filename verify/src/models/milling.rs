@@ -299,7 +299,7 @@ pub fn cost(d: &Design) -> (f64, f64) {
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();
     let sets = more.iter().find(|r| &r["how"] == "cutters").map_or(1.0, |r| r.f("pieces"));
     let drives = (steps / 4.0_f64).ceil() * drive;
-    // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line
+    // freight, duty and spares of 10.5 % and the reserve of 20 %, as for the line
     ((parts + extra + set * sets + drives) * super::first_line::CELL, parts + drives)
 }
 

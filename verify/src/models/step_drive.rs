@@ -864,8 +864,8 @@ mod tests {
         let found = run(&Design::here());
         found.iter().for_each(|f| println!("{}  {} | {}", f.line(), f.worst, f.note));
         let not = |s: Status| found.iter().filter(|f| f.status == s).map(|f| f.id.as_str()).collect::<Vec<_>>();
-        // F141
-        assert_eq!(not(Status::Fail), ["step_drive.belt_lag"]);
+        // F141 and F177
+        assert_eq!(not(Status::Fail), ["step_drive.belt_lag", "step_drive.backwards"]);
         assert_eq!(not(Status::NoData), ["step_drive.processor"]);
     }
 }

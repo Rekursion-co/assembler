@@ -92,9 +92,9 @@ It works with the bought parts that the plan of a line has today and with our ow
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 3,478 |
-| The lift for its trays | 490 |
-| Bits, grease and wipes for one line | 55 |
+| The cell, with freight and 20 % reserve | 3,930 |
+| The lift for its trays | 620 |
+| Bits, grease and wipes for one line | 70 |
 
 What a line pays for work, with the cheapest crew that is ready in 30 days in 19 of 20 plans. Both sides may choose their crew:
 

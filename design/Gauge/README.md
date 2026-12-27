@@ -64,9 +64,9 @@ Nothing is clamped by hand, and no part needs its own fixture. Aluminium and ste
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 3,620 |
+| The cell, with freight and 20 % reserve | 5,070 |
 | Pay that one line saves | 6,030 |
-| Cutters, brushes and filters for one line | 240 |
+| Cutters, brushes and filters for one line | 550 |
 
 So it pays for itself with the first line, and the line is ready a little earlier (27.7 instead of 28.3 days, 19 of 20 times).
 

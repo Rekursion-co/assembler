@@ -43,7 +43,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
 | Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,694 clamps has its place |
-| What does it cost? | About US$11,600 with freight and 20 % reserve |
+| What does it cost? | About US$12,500 with freight and 20 % reserve |
 | What does it save? | About US$16,500 for the first line: one used mill (US$10,400) and pay (US$6,200) |
 | Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.8 days at the latest, with three used mills after 28.3 |
 

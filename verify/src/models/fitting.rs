@@ -782,7 +782,7 @@ pub fn cost(d: &Design) -> [f64; 3] {
         };
     }
     let sum = |how: &str| more.iter().filter(|r| &r["how"] == how).map(|r| r.f("pieces") * r.f("usd")).sum::<f64>();
-    // freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line. The lift has them in its price
+    // freight, duty and spares of 10.5 % and the reserve of 20 %, as for the line. The lift has them in its price
     let whole = super::first_line::CELL;
     [(parts + sum("cell")) * whole, sum("lift"), sum("line") * whole]
 }

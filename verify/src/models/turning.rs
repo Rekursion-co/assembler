@@ -842,7 +842,7 @@ fn work(d: &Design) -> Vec<Finding> {
 }
 
 /// Price of the cell in US$, of the bought units and screws that fall away, and of the material for our own. All with
-/// freight, duty and spares of 12.7 % and the reserve of 20 %, as for the line.
+/// freight, duty and spares of 10.5 % and the reserve of 20 %, as for the line.
 pub fn cost(d: &Design) -> [f64; 3] {
     let more = d.rows("Lathe/inputs/more.csv");
     let kg = |n: &str| more.iter().find(|r| &r["item"] == n).map_or(f64::NAN, |r| r.f("usd"));

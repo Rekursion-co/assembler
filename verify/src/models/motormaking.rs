@@ -481,7 +481,7 @@ struct Money {
 }
 
 impl Money {
-    /// What a line costs more with the cell. Freight, duty and spares of 12.7 % and the reserve of 20 % go with the parts.
+    /// What a line costs more with the cell. Freight, duty and spares of 10.5 % and the reserve of 20 % go with the parts.
     fn more(&self) -> f64 {
         (self.cell + self.material - self.bought) * super::first_line::CELL
     }
