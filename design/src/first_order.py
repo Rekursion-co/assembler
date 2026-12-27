@@ -7,6 +7,7 @@ Then follow the corrections: what the price plan leaves in the sum although only
 READY, RES and CELL are the shares for freight, spares and reserve. They stand in verify/src/models/first_line.rs."""
 
 import collections as C
+import datetime as dt
 import functools
 import math
 import re
@@ -22,6 +23,7 @@ READY, RES, CELL = RESERVE * (1 + EXTRA), RESERVE, RESERVE * (1 + 0.75 * EXTRA)
 BOUGHT = ('Bought parts of the machines', 'Motors, control and wiring')
 PARTS = BOUGHT + ('Material and fasteners', 'Contract-made parts')
 EARLY = 'Early delivery'
+TRIAL = 'trials'  # group of the pieces that only a trial needs
 OUTSIDE = {'fill': 'first fill of materials, not in the price plan', 'workshop-buy': 'workshop, not in the price plan'}
 MODULE = {
     'DIO8': '26244',
@@ -936,6 +938,19 @@ def wiring(B):
             B.add('wiring', n, f(r['usd_each']), CELL, who=r['cell'] + ' cell' if r['cell'] in CELLS else 'all four cells', group='wiring of the cells', item=r['item'], what=r['note'], unit=r['unit'], how=how, maker=maker, part_number=number, specification='; '.join(x for x in (known.get('specification'), number + '. ' + r['source']) if x), file=WIRING, source=src, seen='search' if 'search result' in r['source'] else known.get('seen') or ('page' if src else ''), note=r['source'], open=p['open'] or ('no shop chosen yet' if how == 'ask' else ''), price_is=r['basis'])  # fmt: skip
 
 
+def pieces(B):
+    """What only a trial of a cell needs: inputs/trial_pieces.csv. The price plan does not have it, like the first fill."""
+    for r in table('inputs/trial_pieces.csv'):
+        key = ('new', B.new)
+        B.new += 1
+        n, each = f(r['pieces']), f(r['usd'])
+        src = link(r['source'])
+        # the shop decides how long it takes, as with the parts of the cells
+        maker = 'ask' if r['how'] == 'ask' else 'made here' if r['how'] == 'made here' else site(src) or 'any shop'
+        note = '; '.join(x for x in (r['maker'] and f"{r['maker']} {r['part_number']}", r['what'], r['source']) if x)
+        B.rows[key] = dict.fromkeys(KEEP, '') | dict(group=TRIAL, item=r['item'], what=f"trial {r['trial']}", unit=r['unit'], quantity=n, each_USD=each, line_USD=n * each, all_USD=0.0, who='', counted='trial pieces, not in the price plan', how=r['how'], maker=maker, part_number=r['part_number'], specification=note, source=src, seen='search' if 'search result' in r['source'] else 'page' if src else '', price_is=r['basis'], open=r['open'], trial=r['trial'])  # fmt: skip
+
+
 def breakers():
     """The breakers of the cells by size: one for each circuit and one in front of each cell."""
     R = table('Electrical/Cells/circuits.csv')
@@ -958,6 +973,7 @@ def order(P, T):
     drive(B, 'lathe', 'Lathe', math.ceil(n / 4), f'{n} step motors')
     linear(B)
     wiring(B)
+    pieces(B)
     rail_boards(B)
     step_drives(B)
     sensors(B)
@@ -996,8 +1012,8 @@ def number_of(r):
 def complete(r):
     """Shop, part number and what is still open for a line that the study does not have."""
     r.setdefault('open', '')
-    if r['group'] == 'wiring of the cells':
-        return r  # everything about it stands in buying.csv
+    if r['group'] in ('wiring of the cells', TRIAL):
+        return r  # everything about it stands in its table
     t = number_of(r)
     if t:
         r['open'] = t['open']
@@ -1030,6 +1046,8 @@ def complete(r):
     elif r['how'] == 'made here':
         r['maker'] = 'parts for our own motors'
         r['how'] = 'list'
+    if r['how'] == 'made here' and r['maker'] == 'ask':
+        r['maker'] = 'any board maker' if 'board' in r['item'] else 'metal merchant'  # who sells what it is made of
     if r.get('swap'):
         r['part_number'] = r['part_number'] or r['item']
         r['file'] = '../planning/swaps.csv'
@@ -1138,16 +1156,112 @@ def shops():
     return table('inputs/first_shops.csv') + table('inputs/suppliers.csv')
 
 
-def plan(R):
-    """Order dates by the rule of buying.py. (rows by supplier, days, what has no supplier)"""
+def cells_first():
+    """The switch of the owner: may the cells be ordered before their trials have passed?"""
+    v = next(r['value'] for r in table('inputs/first_hours.csv') if r['name'] == 'cells_before_trials')
+    if v not in ('yes', 'no'):
+        raise SystemExit(f'inputs/first_hours.csv: cells_before_trials is {v}, it knows yes and no')
+    return v == 'yes'
+
+
+def label(r):
+    """The name by which inputs/first_trials.csv calls a line."""
+    g = (
+        r['group']
+        if r['group'] != 'wiring of the cells'
+        else f"wiring {r['who'].removesuffix(' cell').removesuffix(' cells')}"
+    )
+    return f"{g}: {r['item']}"
+
+
+def waits_for(r):
+    """The trials that must have passed before this line is ordered."""
+    return sorted((t['trial'] for t in table('inputs/first_trials.csv') if t['holds_back'] and re.fullmatch(t['holds_back'], label(r))), key=lambda t: int(t[1:]))  # fmt: skip
+
+
+def seller(r):
+    return next((s for s in shops() if re.fullmatch(s['match'], r['maker']) and re.fullmatch(s['part'] or '.*', r['item'])), None)  # fmt: skip
+
+
+def comes(day, s):
+    """The day when something is here that is ordered on this day."""
+    return buying.arrives(day, int(s['make_days']), int(s['ship_days']), s['origin'] == 'China', buying.dates())
+
+
+def bring(G, L, day, trial=''):
+    """Orders these lines on one day, with one row for each supplier in the list of orders."""
+    by = C.OrderedDict()
+    for r in L:
+        s = seller(r)
+        by.setdefault(s['name'], (s, []))[1].append(r)
+    for s, Q in by.values():
+        if s['origin'] == 'here':
+            continue
+        here = comes(day, s)
+        for r in Q:
+            r.update(supplier=s['name'], order_on=day, latest_order=LAST)
+        G.append(dict(order_on=day, latest_order=LAST, before_the_holiday='', arrives=here, spare_days='', supplier=s['name'], origin=s['origin'], waits_for=trial, trial_pieces_on='', lines=len(Q), about_USD=round(sum(f(r['line_USD']) for r in Q)), make_days=s['make_days'], ship_days=s['ship_days'], times_are=s['basis'], biggest='; '.join(r['item'][:40] for r in sorted(Q, key=lambda r: -f(r['line_USD']))[:3])))  # fmt: skip
+
+
+LAST = dt.date(2099, 1, 1)  # firstline.py puts the real last day here when it knows the days of the work
+
+
+def plan(R, fast=None):
+    """Order dates by the rule of buying.py: (rows by supplier, days, what has no supplier, trials without a part, what waits for a trial of the cells).
+
+    The pieces of the trials P12 to P33 are ordered on the first day. What a cell needs besides waits until its trials have passed, or goes with
+    everything else when cells_before_trials says yes. fast asks for one of the two ways whatever the switch says."""
+    fast = cells_first() if fast is None else fast
     T = table('inputs/trial_parts.csv')
-    L = [r for r in R if r['how'] not in ('kit', 'with another line') and r['maker'] != 'made here' and r['how'] != 'made here']  # fmt: skip
+    first = dt.date.fromisoformat(buying.dates()['first_order'])
+    L = [r for r in R if r['how'] not in ('kit', 'with another line') and not r['maker'].startswith('made here')]
     for r in R:
         r.update(supplier='', order_on='', latest_order='')
         t = [t for t in T if t['group'] == r['group'] and re.fullmatch(t['match'], r['item'].split(': ')[0])]
+        if r['group'] == TRIAL:
+            r['trial'], r['first_pieces'] = r['what'].split()[-1], r['quantity']
+            continue
         r['trial'] = ' '.join(x['trial'] for x in t)
         r['first_pieces'] = min(r['quantity'], max(int(x['pieces']) for x in t)) if t else ''
+    whole = [
+        r for r in L if 'P' in r['trial'] and r['first_pieces'] >= r['quantity']
+    ]  # nothing is left to be ordered later
+    held = [] if fast else [r for r in L if r not in whole and waits_for(r)]
+    rest = [r for r in L if r not in whole and r not in held]
     here = [t for t in T if any(t['trial'] in r['trial'].split() and t['group'] == r['group'] for r in L)]
     left_out = [t for t in T if t not in here]
-    G, days, lost = buying.plan(L, buying.dates(), shops(), here)
-    return G, days, lost, left_out
+    G, days, lost = buying.plan(rest, buying.dates(), shops(), [t for t in here if t['trial'].startswith('T')])
+    bring(G, whole, first, 'nothing: pieces of the trials P12 to P33')
+    return G, days, lost, left_out, held
+
+
+def pass_on(G, held, done):
+    """Orders what waited only for trials that have passed by now. done is {trial: last day}. Gives back what still waits."""
+    left, ready = [], C.OrderedDict()
+    week = int(next(r['value'] for r in table('inputs/first_hours.csv') if r['name'] == 'days_a_week'))
+    for r in held:
+        w = waits_for(r)
+        if all(t in done for t in w):
+            ready.setdefault((max(done[t] for t in w), ' '.join(w)), []).append(r)
+        else:
+            left.append(r)
+    for (day, w), L in ready.items():
+        day += dt.timedelta(1)
+        while day.weekday() >= week:
+            day += dt.timedelta(1)
+        bring(G, L, day, w)
+    return left
+
+
+def trial_order(R):
+    """The first pieces of every trial, one row for each line of order.csv, so that somebody can order them alone."""
+    first = dt.date.fromisoformat(buying.dates()['first_order'])
+    out = []
+    for no, r in enumerate(R, 1):
+        if not r['trial']:
+            continue
+        s, n = seller(r), r['first_pieces']
+        home = r['how'] == 'with another line' or r['maker'].startswith('made here') or s['origin'] == 'here'
+        out.append(dict(trials=r['trial'], line_of_order=no, item=r['item'], pieces=n, unit=r['unit'], of=r['quantity'], how=r['how'], maker=r['maker'], part_number=r['part_number'], source=r['source'], each_USD=r['each_USD'], about_USD=round(n * f(r['each_USD']), 2), in_the_plan=r['in_the_plan'], order_on='' if home else first, arrives='' if home else comes(first, s), supplier='' if home else s['name'], open=r['open']))  # fmt: skip
+    key = lambda r: min((t[0] != 'P', int(t[1:])) for t in r['trials'].split())
+    return sorted(out, key=lambda r: (key(r), r['line_of_order']))

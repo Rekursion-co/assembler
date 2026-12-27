@@ -398,7 +398,7 @@ no,name,group,make,material,size,kg,usd,note
 397,Air pump head,base,buy,air pump head,160x120x160,2.6,149.3,
 398,Air pump motor,base,buy,M60,77x60x60,0.92,112.944,
 399,Air pump cradle,base,mill,EN AW-6082,252x128x28,2.4386,,
-400,Air tank,base,buy,air tank 5 l,400x100x100,3.0,74.3,
+400,Air tank,base,buy,air tank 5 l,400x100x100,3.0,185.7,
 401,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
 402,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
 403,Riser,base,print,PETG,100x14x352,0.4,,"hoses, fibre and cables go up in front of the shelf edge"

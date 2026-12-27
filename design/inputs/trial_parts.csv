@@ -17,3 +17,35 @@ T18,central,Safety controller.*|Door switches.*|Emergency stop buttons.*,1
 T18,control,AF09-30-01-11|LC1D25BD,2
 T19,order,JKK.*,1
 T20,order,EG17-.*|MGL17-.*|EG23-.*|TG40-.*,2
+P13,cell Motors,first wire and powder|thermocouple,1
+P13,cell Motors,heater cartridge,4
+P13,central,Insulation tester .*,1
+P13,control,"temperature controller 48x48, RS485|NDR-480-24",1
+P13,wiring of the cells,electronic relay 100 V 40 A,1
+P14,cell Motors,needle set,1
+P14,own motors,enamelled copper wire,5
+P14,central,Insulation tester .*,1
+P15,own motors,(bearings|magnets|shaft|caps|electronics|other) for motor M42,2
+P15,bench N22,17HS19-2004-ME1K,1
+P15,control,CL57E-4A|NDR-480-48,1
+P16,cell Mill,bars with clamps,2
+P16,cell Mill,pin screws of the bars,46
+P16,cell Mill,screws of the bars,12
+P16,cell Mill,boards and keys of the pallets,1
+P21,own units,bearing MR106,8
+P21,own units,bearing 688,3
+P21,own units,retaining ring 8,1
+P21,order,JKK60-5-C-300-A1-F0,1
+P24,cell Gauge,own strain gauge probe|glass scale 370|plate with master rings,1
+P25,cell Gauge,cone cutter,1
+P31,cell Mill,pallets,1
+P31,cell Mill,bars with clamps,4
+P31,cell Mill,pin screws of the bars,92
+P31,cell Mill,screws of the bars,35
+P31,cell Mill,boards and keys of the pallets,1
+P32,order,goBILDA 3501,1
+P32,cell Motors,42CME08-BZ,1
+P32,control,CL57E-4A|CS-3M|NDR-480-48,1
+P32,order,BCUC-706-DF,2
+P32,order,606ZZ|CXJH-C-D19-d5-e5|MGN9 rail 353 mm|MGN9C carriage,1
+P33,cell Mill,oil mist unit,1

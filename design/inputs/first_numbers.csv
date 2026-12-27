@@ -174,7 +174,7 @@ Mill,worm set 40:1,CALG,,,
 Motors,air branch,,,,any shop: tee and ball valve G1/4 for 8 bar
 Motors,air dryer and valve set,41103 + GCYE-BFR-2000 + 4V210-08,,,the dryer is for 8.6 bar only
 Motors,air pump head,,,,"ask: Please quote the head of an oil-free piston compressor without its motor, two stages if possible: how many litres a minute does it deliver at 8 bar, at which speed, and how much torque does it need at the shaft? Shaft diameter, outside sizes, weight, noise and price?"
-Motors,air tank 5 l,101541,,,"the shape has to change: 184 mm round and 210 mm long, drawn are 100 and 400 mm, which hold 3.1 l only. Ask the inspector whether a tank with the European mark is enough"
+Motors,air tank 5 l,,,,"ask: Please send a drawing of your auxiliary air receiver of 11 litres with all outside sizes, its weight, its threads and its highest pressure. Does it carry the mark of AS 1210? Do you have one of 5 litres with that mark? Price and time?"
 Motors,ball screw 1202,BPGF-C7-12-2,,,length and turned ends to the drawing
 Motors,ball screw 1204,product/614,,,"standard ends, not our drawing"
 Motors,bearing 6001,6001-2RS,,,

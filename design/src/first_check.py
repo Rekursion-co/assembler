@@ -448,7 +448,61 @@ def making(P, X, B):
     return bad
 
 
-RULES = (money, buyable, numbers, complete, nobody_who_waits, wired, counted, loads, frame, days, making)
+def trialled(P, X, B):
+    """The pieces of the trials come first, and what a cell needs besides is ordered when its trials have passed, unless the owner says otherwise."""
+    bad, first = [], buying.dates()['first_order']
+    T = {r['trial']: r for r in X['Plan/trials.csv']}
+    plan = {r['trial']: r for r in table('inputs/first_trials.csv')}
+    known = [r['id'] for r in table('../planning/trials.csv') if r['id'][0] == 'P' and 12 <= int(r['id'][1:]) <= 33]
+    bad += [f'inputs/first_trials.csv: nobody says when {t} is made' for t in known if t not in plan]
+    bad += [f'trials.csv: {t} is missing' for t in plan if t not in T]
+    task = {r['task']: r for r in X['Plan/before.csv']}
+    order = {r['no']: r for r in X['order.csv']}
+    here = C.defaultdict(list)
+    for r in X['trial_order.csv']:
+        o = order.get(r['line_of_order'])
+        if not o or o['item'] != r['item'] or o['trial'] != r['trials'] or f(o['first_pieces']) != f(r['pieces']):
+            bad.append(f"trial_order.csv: {r['item']} is not line {r['line_of_order']} of order.csv")
+        if f(r['pieces']) <= 0 or r['supplier'] and r['order_on'] != first:
+            bad.append(f"trial_order.csv: {r['pieces']} x {r['item']} on {r['order_on'] or 'no day'}")
+        for t in r['trials'].split():
+            here[t].append(r)
+    lost = {o['no'] for o in order.values() if o['trial']} - {r['line_of_order'] for r in X['trial_order.csv']}
+    bad += [f"trial_order.csv: {order[k]['item']} for {order[k]['trial']} is missing" for k in sorted(lost)]
+    for r in table('inputs/trial_parts.csv'):
+        if r['trial'][0] == 'P' and not any(
+            re.fullmatch(r['match'], x['item'].split(': ')[0]) for x in here[r['trial']]
+        ):
+            bad.append(f"inputs/trial_parts.csv: {r['trial']} finds no {r['match']} in {r['group']}")
+    bad += [f"trial_order.csv: {r['trial']} lost {r['item']}" for r in table('inputs/trial_pieces.csv') if not any(x['item'] == r['item'] for x in here[r['trial']])]  # fmt: skip
+    for t, r in plan.items():
+        run = task.get(t)
+        if r['when'] != 'before the cells':
+            continue
+        if not run or T.get(t, run).get('start') != run['start']:
+            bad.append(f'before.csv: nobody makes the trial {t}')
+            continue
+        late = [x['item'] for x in here[t] if x['arrives'] and x['arrives'] >= run['start']]
+        bad += [f"before.csv: {t} starts on {run['start']}, before {i} is here" for i in late]
+    for c in CELLS:
+        if not any(r['cell'] == c and r['holds_back'] for r in plan.values()):
+            bad.append(f'inputs/first_trials.csv: no trial stands before the cell {c}')
+    fast = first_order.cells_first()
+    for r in order.values():
+        w = first_order.waits_for(r)
+        if not w or not r['order_on'] or 'P' in r['trial'] and f(r['first_pieces']) >= f(r['quantity']):
+            continue
+        end = max(task[t]['end'] for t in w if t in task)
+        if not fast and r['order_on'] <= end:
+            bad.append(f"order.csv {r['no']} {r['item']}: is ordered on {r['order_on']}, its trials end on {end}")
+        if fast and r['order_on'] > buying.dates()['second_order'] and 'T' not in r['trial']:
+            bad.append(
+                f"order.csv {r['no']} {r['item']}: waits until {r['order_on']}, but the cells do not wait for trials"
+            )
+    return bad
+
+
+RULES = (money, buyable, numbers, complete, nobody_who_waits, wired, counted, loads, frame, days, making, trialled)
 
 
 def errors(P, X, B):
@@ -595,6 +649,13 @@ def plant(P, X, B, build):
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('a used lathe although the lathe cell is here', lambda Y: put(Y, 'order.csv', dict(item='Used lathe'), group='^workshop')),  # fmt: skip
         ('a cell is built before its motors are made', lambda Y: put(Y, 'Plan/before.csv', dict(start='2027-02-01'), task='^Mill build')),  # fmt: skip
+        ('a cell is ordered before its trials', lambda Y: put(Y, 'order.csv', dict(order_on='2027-01-11'), group='^cell Mill', order_on='^2027-0[2-9]')),  # fmt: skip
+        ('the wires of a cell are ordered before its trials', lambda Y: put(Y, 'order.csv', dict(order_on='2027-01-11'), group='^wiring', who='^Gauge', order_on='^2027-0[2-9]')),  # fmt: skip
+        ('a trial without its pieces', lambda Y: [Y['trial_order.csv'].remove(r) for r in list(Y['trial_order.csv']) if r['trials'] == 'P24']),  # fmt: skip
+        ('a trial starts before its pieces are here', lambda Y: [put(Y, k, dict(start='2027-01-05'), **{c: '^P12$'}) for k, c in (('Plan/before.csv', 'task'), ('Plan/trials.csv', 'trial'))]),  # fmt: skip
+        ('nobody makes a trial', lambda Y: drop(Y, 'Plan/before.csv', task='^P25$')),
+        ('a trial gets too few pieces', lambda Y: put(Y, 'trial_order.csv', dict(pieces='0.5'), trials='P16')),
+        ('a piece of a trial is ordered too late', lambda Y: put(Y, 'trial_order.csv', dict(order_on='2027-02-22'), trials='P13', supplier='.')),  # fmt: skip
         ('no hours for a cabinet', lambda Y: drop(Y, 'Plan/cabinets.csv', cabinet='^D2')),
         ('no hours for the motor cables', lambda Y: put(Y, 'Plan/cable_hours.csv', dict(pieces='0', hours='0'))),
         ('no plugs for the motor cables', lambda Y: drop(Y, 'order.csv', item='^plug housing.*motor end')),
@@ -612,12 +673,24 @@ def plant(P, X, B, build):
         fault(Y)
         if not errors(P, Y, B):
             blind.append(name)
-    # an option more, and three faults in that
-    free = [p for p in P.options if p in P.wait]
-    n = len(F)
-    if free:
+    # the switch of the owner the other way round: these lists must be wrong then, and those that are made with it must be clean
+    way = first_order.cells_first
+    first_order.cells_first = lambda fast=not way(): fast
+    try:
+        n = len(F) + 2
+        if not errors(P, X, B):
+            blind.append('the switch for the trials is turned, and the old dates stay')
         from firstline import back, text
 
+        Z, B3, _, _ = build(P, days=False)
+        bad = [b for b in errors(P, {k: back(text(v)) for k, v in Z.items()}, B3)]
+        if bad:
+            blind.append(f'the lists with the switch the other way are not clean: {bad[0]}')
+    finally:
+        first_order.cells_first = way
+    # an option more, and three faults in that
+    free = [p for p in P.options if p in P.wait]
+    if free:
         P2 = Places((*P.extra, *free[-2:]))
         Z, B2, _, _ = build(P2, days=False)
         X2 = {k: back(text(v)) for k, v in Z.items()}
