@@ -167,9 +167,7 @@ fn worse(now: &Done, old: Option<&Row>) -> bool {
     }
     match (status, now.value) {
         (Status::Fail, Some(a)) if !old["value"].is_empty() => {
-            let b = old.f("value");
-            let slack = 0.005 * b.abs() + 1e-6;
-            if now.better == "lower" { a > b + slack } else { a < b - slack }
+            crate::judge::slips(old.f("value"), a, now.better == "lower")
         }
         _ => false,
     }

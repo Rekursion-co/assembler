@@ -775,12 +775,21 @@ fn trouble(all: &[Axis]) -> Vec<Finding> {
 
 pub fn run(d: &Design) -> Vec<Finding> {
     let all = axes(d);
-    let mut out = moves(d, &all);
-    out.extend(spread(&all));
-    if d.wants("step_drive.any_place") || d.wants("step_drive.start_drop") {
+    // somebody who looks at one result, as each planted fault does, waits only for the part that gives it
+    let look = |ids: &[&str]| ids.iter().any(|i| d.wants(&format!("step_drive.{i}")));
+    let mut out = vec![];
+    if look(&["lag", "rest", "ready", "amps", "open_loop", "faults", "belt_lag", "belt_faults", "bus_stop"]) {
+        out.extend(moves(d, &all));
+    }
+    if look(&["any_start"]) {
+        out.extend(spread(&all));
+    }
+    if look(&["any_place", "start_drop"]) {
         out.extend(places(&all));
     }
-    out.extend(trouble(&all));
+    if look(&["blocked", "encoder_out", "backwards", "no_motor", "stop_drop", "bus_drop", "line_cut", "bus_lower"]) {
+        out.extend(trouble(&all));
+    }
     out.push(missing(
         "step_drive.processor",
         "Time that the processor needs for one period of 40 us",

@@ -277,10 +277,12 @@ fn bought_screws(d: &Design) -> Vec<Finding> {
         .filter(|r| r["name"].ends_with("ball screw to drawing"))
         .map(|r| r.f("pieces"))
         .sum();
-    let known = |v: Option<f64>| v.filter(|_| swapped == n);
     let what = "bought lead screw, 8 mm, lead 8 mm, for long ball screws";
     vec![
-        least("linear.bought_nut_hours", "Hours until the cast nut on a bought lead screw has 0.05 mm of play", known(hours.value()), "h", u("min_hours"))
+        most("linear.bought_count", "Long screws in the plan of bought parts that no axis here asks for, or the other way", (swapped - n).abs(), "screws", 0.0)
+            .worst(format!("{swapped:.0} in planning/swaps.csv, {n:.0} in Stages/ball_screws.csv"))
+            .basis("the three results below hold for the screws that were counted here"),
+        least("linear.bought_nut_hours", "Hours until the cast nut on a bought lead screw has 0.05 mm of play", hours.value(), "h", u("min_hours"))
             .worst(hours.at)
             .basis(format!("{what}. Three times the wear of the ground screw"))
             .note("Wear and the error of the rolled thread are not measured (trial P32). The control program corrects the error of each screw"),

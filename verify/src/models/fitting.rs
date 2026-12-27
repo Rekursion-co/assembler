@@ -879,7 +879,7 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
             .basis("two trays wait in it at most, so it works little at night. Limit: a third of the time in which a line is built"),
         most("fitting.parts_price", "Price of the axis cell with its share of the lift", round(price, 0), "US$", 4500.0)
             .worst(format!("US${cell:.0} for the cell, US${lift:.0} for the lift"))
-            .basis("data/parts.csv and inputs/more.csv, with freight and 20 % reserve. Many prices are guesses")
+            .basis("data/parts.csv and inputs/more.csv, with freight and 20 % reserve")
             .note("It replaces no bought part, so it comes on top of the parts of a line (finding F111)"),
         most("fitting.saving", "Lines until the pay that is saved covers the price", lines.value().map(|v| round(v, 2)), "lines", g("paid_lines"))
             .worst(lines.at)

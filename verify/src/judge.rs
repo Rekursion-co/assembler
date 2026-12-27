@@ -43,6 +43,12 @@ pub struct Finding {
     pub note: String,
 }
 
+/// Did a value that fails already get worse? Half a percent is not worth a word.
+pub fn slips(before: f64, after: f64, lower: bool) -> bool {
+    let slack = 0.005 * before.abs() + 1e-6;
+    if lower { after > before + slack } else { after < before - slack }
+}
+
 /// At most this much.
 pub fn most(id: &str, question: &str, value: impl Into<Option<f64>>, unit: &str, limit: f64) -> Finding {
     judge(id, question, value.into(), unit, limit, true)

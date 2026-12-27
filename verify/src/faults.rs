@@ -291,7 +291,15 @@ pub fn list() -> Vec<Fault> {
         }),
         "process.axes_commanded",
     );
-    plant("price goes up by a tenth", "data/cost_parts_only.csv", every(times("mid_USD", 1.1)), "cost.parts_total");
+    plant(
+        "all prices go up by a fifth",
+        "data/cost_lines.csv",
+        every(|r| {
+            times("mid_USD", 1.2)(r);
+            times("each_USD", 1.2)(r);
+        }),
+        "cost.parts_total",
+    );
     plant(
         "a mill cell that got dearer after the plan",
         "Mill/inputs/more.csv",
@@ -350,7 +358,7 @@ pub fn list() -> Vec<Fault> {
         "a long screw swapped that must stay",
         swaps,
         first(is("name", "10 x 10 ball screw to drawing"), set("pieces", "4")),
-        "linear.bought_nut_hours",
+        "linear.bought_count",
     );
     plant(
         "sea freight at twice the weight, booked as before",
@@ -1658,7 +1666,16 @@ fn lift() -> Vec<Fault> {
     plant("a door that reaches 700 mm higher", shapes, body("door", "add", "z1", 700.0), "lifting.reach_in");
     plant("a tray for two people", places, every(more("most_kg", 6.0)), "lifting.hand");
     plant("four people lean on it", process, value("lean_N", 4.0), "lifting.stand");
-    plant("less money set aside for the lift", process, value("set_aside_usd", 0.8), "lifting.price");
+    plant(
+        "bought parts of the lift at twice the price",
+        "Lift/data/parts.csv",
+        every(|r| {
+            if !r["usd"].is_empty() {
+                times("usd", 2.0)(r)
+            }
+        }),
+        "lifting.price",
+    );
     plant("a lift that creeps", axes, every(times("speed", 0.6)), "lifting.trip");
     all
 }
@@ -2014,8 +2031,13 @@ pub struct Caught {
 }
 
 impl Caught {
+    /// The result fails now. If it failed before too, it has to be worse, by the same rule that stops a push (runner.rs).
     pub fn yes(&self) -> bool {
-        self.after.status == Status::Fail && self.before.status != Status::Fail
+        let worse = match (self.before.value, self.after.value) {
+            (Some(b), Some(a)) => crate::judge::slips(b, a, self.after.lower),
+            _ => false,
+        };
+        self.after.status == Status::Fail && (self.before.status != Status::Fail || worse)
     }
 
     pub fn line(&self) -> String {
@@ -2184,6 +2206,21 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
 mod tests {
     use super::*;
 
+    #[test]
+    fn a_fault_counts_only_if_its_result_gets_worse() {
+        let see = |before: Option<f64>, after: Option<f64>| {
+            let f = |v| crate::judge::most("a.b", "", v, "", 1.0);
+            Caught { name: "", notices: "a.b", before: f(before), after: f(after) }.yes()
+        };
+        assert!(see(Some(0.5), Some(2.0)));
+        assert!(see(Some(2.0), Some(3.0)));
+        assert!(!see(Some(2.0), Some(2.0)));
+        assert!(!see(Some(2.0), Some(1.5)));
+        assert!(!see(Some(0.5), Some(0.9)));
+        assert!(!see(Some(0.5), None));
+        assert!(!see(Some(2.0), None));
+    }
+
     /// Each planted fault names a result. The model that is asked again must be the one that gives it.
     #[test]
     fn every_fault_finds_its_result() {
@@ -2206,10 +2243,15 @@ mod tests {
         let all: Vec<Fault> = list().into_iter().filter(|f| f.notices.starts_with("step_")).collect();
         assert!(all.len() > 8);
         for f in all {
-            let bad = d.with(f.table, f.change.clone());
+            let bad = d.with(f.table, f.change.clone()).only(f.notices);
             let area = models::area_of(f.notices);
             let get = |d: &Design| area(d).into_iter().find(|r| r.id == f.notices).expect("a result with that name");
-            assert_ne!(get(&d).status, Status::Fail, "{} fails without a fault", f.notices);
+            assert_ne!(
+                get(&Design::here().only(f.notices)).status,
+                Status::Fail,
+                "{} fails without a fault",
+                f.notices
+            );
             assert_eq!(get(&bad).status, Status::Fail, "nobody notices: {}", f.name);
         }
     }
