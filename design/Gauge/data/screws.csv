@@ -291,3 +291,35 @@ M4,25,5936.0,2218.0,1441.0,-1 0 0,3,Side wall + Pad screw block
 M4,25,5936.0,2218.0,1459.0,-1 0 0,3,Side wall + Pad screw block
 M4,25,5936.0,2736.0,1441.0,-1 0 0,3,Side wall + Pad screw block 2
 M4,25,5936.0,2736.0,1459.0,-1 0 0,3,Side wall + Pad screw block 2
+M4,10,4791.5,2153.5,1430.0,0 -1 0,1.5,Hatch + Hatch rail
+M4,10,4839.5,2153.5,1433.0,0 -1 0,1.5,Hatch + Hatch rail
+M4,10,4887.5,2153.5,1433.0,0 -1 0,1.5,Hatch + Hatch rail
+M4,10,4935.5,2153.5,1430.0,0 -1 0,1.5,Hatch + Hatch rail
+M3,10,4859.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block
+M3,10,4899.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block
+M4,10,5036.5,2153.5,1430.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
+M4,10,5084.5,2153.5,1433.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
+M4,10,5132.5,2153.5,1433.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
+M4,10,5180.5,2153.5,1430.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
+M3,10,5104.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 2
+M3,10,5144.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 2
+M4,10,5281.5,2153.5,1430.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
+M4,10,5329.5,2153.5,1433.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
+M4,10,5377.5,2153.5,1433.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
+M4,10,5425.5,2153.5,1430.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
+M3,10,5349.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 3
+M3,10,5389.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 3
+M4,10,5526.5,2153.5,1430.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
+M4,10,5574.5,2153.5,1433.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
+M4,10,5622.5,2153.5,1433.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
+M4,10,5670.5,2153.5,1430.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
+M3,10,5594.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 4
+M3,10,5634.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 4
+M5,50,4645.0,2150.0,1546.6,0 1 0,0.0,Housing front + Lock spacer + Lock + Lock nut plate
+M5,50,4675.0,2150.0,1546.6,0 1 0,0.0,Housing front + Lock spacer + Lock + Lock nut plate
+M5,50,4645.0,2150.0,1690.6,0 1 0,0.0,Housing front + Lock spacer 2 + Lock + Lock nut plate
+M5,50,4675.0,2150.0,1690.6,0 1 0,0.0,Housing front + Lock spacer 2 + Lock + Lock nut plate
+M5,10,4667.0,2138.0,1396.0,0 1 0,0.0,Lock bar + Key arm
+M5,10,4693.0,2138.0,1396.0,0 1 0,0.0,Lock bar + Key arm
+M4,16,4686.5,2144.2,1523.0,0 1 0,0.0,Key arm + Key carrier
+M4,16,4695.5,2144.2,1523.0,0 1 0,0.0,Key arm + Key carrier

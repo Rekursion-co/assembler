@@ -30,6 +30,9 @@ PINION = {
     )
     for r in rd(H / 'inputs/pinions.csv')
 }  # part number: force in N at the pitch circle that the tooth root and the tooth flank take, page of the maker
+GEAR = {
+    r['axis']: r['gearbox'] for r in rd(H / 'inputs/gear_play.csv')
+}  # small gearbox of the rack drives, by the play that the axis may have
 LAST = {r['part_number']: r for r in rd(H / 'Parts/last_parts.csv')}
 CAT = {r['part_number']: r for r in A + B + D + list(LAST.values())}
 KHK = 'https://catalog.khkgears.us/item/racks/steel-racks-sr/sr1-500'
@@ -56,6 +59,7 @@ LOW = {
     'CALB-C2-JQ-1.0-500-GA': JL + 'C06/CALB/straight-rack',
     'CCLD-S1W-DF-1.0-20-B10-B10': JL + 'C06/CCLD/standard-spur-gear-pressure-angle-20-module-1',
     'MGN': 'https://robotdigg.com/product/766',
+    'MGL17': 'https://www.stepperonline.co.uk/mgl-series-planetary-gearbox-gear-ratio-5-1-backlash-30arc-min-for-5mm-shaft-standard-nema-17-stepper-motor-mgl17-g5.html',
     'EG17': 'https://www.omc-stepperonline.com/nema-17-eg-series-planetary-gearbox',
     'EG23': 'https://www.omc-stepperonline.com/nema-23-eg-series-planetary-gearbox',
     'TG40': SO + '40mm-tg-series-planetary-gearbox',
@@ -560,8 +564,12 @@ def main():
                     ang = 'right-angle' in s['arrangement']
                     i = int(s['arrangement'].split(':')[0])
                     pn = (
-                        f"ABR42-{i}-S2-P2, 8 mm bore" if ang else f'TG40-G{i}' if s['motor'][0] == 'A' else f'EG17-G{i}'
+                        f"ABR42-{i}-S2-P2, 8 mm bore"
+                        if ang
+                        else f'TG40-G{i}' if s['motor'][0] == 'A' else GEAR.get(x['axis'], f'EG17-G{i}')
                     )
+                    small = pn.startswith(('EG17', 'MGL17'))
+                    assert not small or pn.endswith(f'-G{i}'), (x['axis'], pn, i)
                     L = float(s['stroke']) + 24
                     (x['axis'], it) in BACKED and add(
                         x,
@@ -586,7 +594,7 @@ def main():
                         src('CALB-C2-JQ-1.0-500-GA'),
                     )
                     hard = load > 0.9 * PINION['CCLD-S1W-DF-1.0-20-B10-B10'][1]
-                    assert not hard or pn.startswith('EG17') and load < PINION['SSG1-20'][1], (x['axis'], load, pn)
+                    assert not hard or small and load < PINION['SSG1-20'][1], (x['axis'], load, pn)
                     pin = 'SSG1-20' if hard else 'CCLD-S1W-DF-1.0-20-B10-B10'
                     add(
                         x,
@@ -609,7 +617,7 @@ def main():
                             else 'tooth bending 5.75 Nm. The maker rates the soft tooth flank at 0.33 Nm (33 N) for continuous running: grease it, look at it every month'
                         ),
                     )
-                    if pn.startswith('EG17') and not hard:
+                    if small and not hard:
                         add(
                             x,
                             it,

@@ -36,16 +36,78 @@ Housing roof,5279.8,2551.8,0.6072
 Housing roof,5469.4,2551.8,0.6072
 Housing roof,5659.0,2551.8,0.6072
 Housing roof,5848.7,2551.8,0.6072
-Housing front,4710.8,2151.0,0.2504
-Housing front,4900.5,2151.0,0.2504
-Housing front,5090.1,2151.0,0.2504
-Housing front,5279.8,2151.0,0.2504
-Housing front,5469.4,2151.0,0.2504
-Housing front,5659.0,2151.0,0.2504
-Housing front,5848.7,2151.0,0.2504
-Hatch,4863.5,2151.0,0.9
-Hatch 2,5108.5,2151.0,0.9
-Hatch 3,5353.5,2151.0,0.9
-Hatch 4,5598.5,2151.0,0.9
+Housing front,4710.8,2151.0,0.2484
+Housing front,4900.5,2151.0,0.2484
+Housing front,5090.1,2151.0,0.2484
+Housing front,5279.8,2151.0,0.2484
+Housing front,5469.4,2151.0,0.2484
+Housing front,5659.0,2151.0,0.2484
+Housing front,5848.7,2151.0,0.2484
+Lock bar,4751.6,2141.0,0.2352
+Lock bar,4968.9,2141.0,0.2352
+Lock bar,5186.2,2141.0,0.2352
+Lock bar,5403.6,2141.0,0.2352
+Lock bar,5620.9,2141.0,0.2352
+Lock bar pin,4741.0,2143.5,0.012
+Lock bar pin 2,4986.0,2143.5,0.012
+Lock bar pin 3,5231.0,2143.5,0.012
+Lock bar pin 4,5476.0,2143.5,0.012
+Lock bar pin 5,5721.0,2143.5,0.012
+Lock bar knob,4655.0,2128.0,0.02
+Hatch,4863.5,2151.0,0.42
+Hatch hinge,4863.5,2147.5,0.05
+Hatch rail,4863.5,2136.2,0.1917
+Bridge board,4879.5,2147.7,0.002
+Contact block,4879.5,2156.0,0.0132
+Spring contact,4864.5,2156.1,0.0002
+Spring contact 2,4870.5,2156.1,0.0002
+Spring contact 3,4876.5,2156.1,0.0002
+Spring contact 4,4882.5,2156.1,0.0002
+Spring contact 5,4888.5,2156.1,0.0002
+Spring contact 6,4894.5,2156.1,0.0002
+Contact board,4879.5,2162.8,0.002
+Hatch 2,5108.5,2151.0,0.42
+Hatch hinge 2,5108.5,2147.5,0.05
+Hatch rail 2,5108.5,2136.2,0.1917
+Bridge board 2,5124.5,2147.7,0.002
+Contact block 2,5124.5,2156.0,0.0132
+Spring contact 7,5109.5,2156.1,0.0002
+Spring contact 8,5115.5,2156.1,0.0002
+Spring contact 9,5121.5,2156.1,0.0002
+Spring contact 10,5127.5,2156.1,0.0002
+Spring contact 11,5133.5,2156.1,0.0002
+Spring contact 12,5139.5,2156.1,0.0002
+Contact board 2,5124.5,2162.8,0.002
+Hatch 3,5353.5,2151.0,0.42
+Hatch hinge 3,5353.5,2147.5,0.05
+Hatch rail 3,5353.5,2136.2,0.1917
+Bridge board 3,5369.5,2147.7,0.002
+Contact block 3,5369.5,2156.0,0.0132
+Spring contact 13,5354.5,2156.1,0.0002
+Spring contact 14,5360.5,2156.1,0.0002
+Spring contact 15,5366.5,2156.1,0.0002
+Spring contact 16,5372.5,2156.1,0.0002
+Spring contact 17,5378.5,2156.1,0.0002
+Spring contact 18,5384.5,2156.1,0.0002
+Contact board 3,5369.5,2162.8,0.002
+Hatch 4,5598.5,2151.0,0.42
+Hatch hinge 4,5598.5,2147.5,0.05
+Hatch rail 4,5598.5,2136.2,0.1917
+Bridge board 4,5614.5,2147.7,0.002
+Contact block 4,5614.5,2156.0,0.0132
+Spring contact 19,5599.5,2156.1,0.0002
+Spring contact 20,5605.5,2156.1,0.0002
+Spring contact 21,5611.5,2156.1,0.0002
+Spring contact 22,5617.5,2156.1,0.0002
+Spring contact 23,5623.5,2156.1,0.0002
+Spring contact 24,5629.5,2156.1,0.0002
+Contact board 4,5614.5,2162.8,0.002
+Lock,4660.0,2174.0,0.484
+Lock nut plate,4660.0,2198.0,0.2057
+Lock spacer,4660.0,2156.5,0.0102
+Lock spacer 2,4660.0,2156.5,0.0102
+Key arm,4680.0,2146.7,0.2229
+Key carrier,4701.0,2168.1,0.0398
+Lock key,4684.4,2178.5,0.03
 parts in the trays,4863.5,2390,6.0
 parts in the trays,5108.5,2390,6.0
