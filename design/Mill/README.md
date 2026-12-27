@@ -49,7 +49,7 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 
 **It does not replace the people.** They still clamp and turn 4,224 blanks, 160 hours for one line. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
-**With motor cell and mill cell the line is about US$10,000 above its price limit.** The limit of US$162,075 counts parts and leaves out workshop and pay, and those are the two places where the cell saves. The owner has to decide ([F111](../../planning/findings.csv)).
+**The cell takes the line over its price limit.** With it alone the parts cost US$172,100, about US$10,000 above the limit of US$162,075, and with the motor cell as well US$175,900. The limit leaves out workshop and pay, and those are the two places where this cell saves. The limit stays, and our own boards and sensors shall make up for most of it: [every step of the price](../../planning/price_plan.csv), finding [F111](../../planning/findings.csv).
 
 ## Pallets, bars and clamps
 

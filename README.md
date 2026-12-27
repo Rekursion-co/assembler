@@ -30990,7 +30990,7 @@ endsolid assembler
 | Design | 56 types of machine on one shared line, drawn to the last screw. <!-- findings -->[172 findings](planning/findings.csv) from reviews: 62 open, 32 solved on paper and waiting for a test, 78 solved. 21 that are not solved could hurt somebody<!-- /findings --> |
 | Evidence | Every machine is at level [E1, simulated](evals/README.md#evidence). No part of the line has been tested on a bench |
 | Price of the parts | <!-- price -->US$160,478 as a middle estimate with 20 % reserve, limit US$162,075. 34% of all money rests on guesses<!-- /price --> |
-| Our own electronics | <!-- boards -->With our own boards and sensors the parts of a line cost US$142,360, 11 % less. [How that is worked out](planning/price_with_boards.csv)<!-- /boards -->. Drawn and calculated, not built |
+| Our own electronics | <!-- boards -->With our own boards and sensors the parts of a line without our cells cost US$142,360, 11 % less. [How that is worked out](planning/price_with_boards.csv)<!-- /boards -->. Drawn and calculated, not built |
 | Time to build one | <!-- days -->26.9 days in the middle and 28.5 in the worst of 200 calculated runs with breakdowns, scrap and repeated tests<!-- /days -->, once all parts are on the floor. Seven people, and a workshop that runs round the clock |
 | Makes itself? | [Not yet](docs/self-build.md). By size alone, about <!-- fit -->96 %<!-- /fit --> of the made parts would fit into its own machines |
 

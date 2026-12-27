@@ -44,7 +44,7 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
 | What does it cost? | Material for the 295 motors of the line about US$6,700 against US$14,100 for bought motors. The cell costs about US$10,200 |
-| Does the line stay below its price limit? | No. With this cell it costs US$2,200 more than the limit, and the laser has no quote ([F111](../../planning/findings.csv)) |
+| Does the line stay below its price limit? | No. With this cell alone it costs US$2,200 more than the limit, and the laser has no quote. [The price with all cells](../../planning/price_plan.csv), finding [F111](../../planning/findings.csv) |
 
 The magnetic model is within 10 % of a published motor and within 6 % of a field calculation with Elmer ([proof/](proof)).
 

@@ -82,7 +82,7 @@ def state():
         raw=own['money_as_material'],
         findings=f"[{len(F)} findings](planning/findings.csv) from reviews: {n['open']} open, {n['proof']} solved on paper and waiting for a test, {n['fixed']} solved. {danger} that are not solved could hurt somebody",
         price=f"US${int(total):,} as a middle estimate with 20 % reserve, limit US$162,075. {money('guess') / money(''):.0%} of all money rests on guesses",
-        boards=f"With our own {what} the parts of a line cost US${int(ours['parts_USD']):,}, {float(ours['less_pct']):.0f} % less. [How that is worked out](planning/price_with_boards.csv)",
+        boards=f"With our own {what} the parts of a line without our cells cost US${int(ours['parts_USD']):,}, {float(ours['less_pct']):.0f} % less. [How that is worked out](planning/price_with_boards.csv)",
         days=f"{d['median_days']} days in the middle and {d['worst_days']} in the worst of {d['runs']} calculated runs with breakdowns, scrap and repeated tests",
     )
     for name, keys in {
