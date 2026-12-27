@@ -1,0 +1,10 @@
+case,crew,runs,days_p95,pay_usd
+"by hand, three used mills",4,40,35.8,185446
+"by hand, three used mills",5,40,30.5,183966
+"by hand, three used mills",6,40,28.5,185422
+"mill cell and gauge cell, two used mills",4,40,36.6,181789
+"mill cell and gauge cell, two used mills",5,40,30.7,179783
+"mill cell and gauge cell, two used mills",6,40,27.8,181286
+"mill cell, gauge cell and axis cell, two used mills",4,40,35.4,178012
+"mill cell, gauge cell and axis cell, two used mills",5,40,29.8,176970
+"mill cell, gauge cell and axis cell, two used mills",6,40,27.7,177263
