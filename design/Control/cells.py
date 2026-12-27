@@ -982,7 +982,9 @@ class Unit(R.Machine):
         f = s.latch or s.fault
         if s.cell and s.cell.visit and s.cell.visit['unit'] is s:
             return 'waiting for a person', s.cell.visit['say'] + (
-                '. Press Open at the cell first' if not s.cell.visit['opened'] else '. Then press Reset at the cell and Done here'  # fmt: skip
+                '. Press Open at the cell, wait until the lock may open, press it again, hold it and pull'
+                if not s.cell.visit['opened']
+                else '. Then press the blue button at the cell and Done here'
             )
         if s.at_wait:
             return 'waiting for a person', s.at_wait + '. Then press Done here'

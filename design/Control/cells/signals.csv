@@ -87,7 +87,7 @@ Motors,Stacker magnet,do,,,,,,,off,,,
 Motors,Stacker lift lag,lag,2,,,,,,,3,The magnet does not come down on a stack of the right height: a sheet is missing or two stick together. Count the sheets,The lift of the magnet hangs behind: look for something in its way
 Motors,Press thermostat,di,,,,,,,,2,The press is hotter than 250 C: its heat is cut off. Let it cool and look for the cause,
 Motors,Oven thermostat,di,,,,,,,,2,The oven is hotter than 250 C: its heat is cut off. Let it cool and look for the cause,
-Motors,Heaters may heat,di,,,,,,,,3,A contactor of the heaters is open: look at the temperature controller and at the thermostats,
+Motors,Heaters are cut,di,,,,,,,,3,"The wire of this signal is broken, or nobody has looked at the heater contactors: somebody has to check them",The contactors of the heaters are open: look at the temperature controllers and press the button on the thermostats when they are cold
 Motors,Press heater relay,do,,,,,,,off,,,
 Motors,Oven heater relay,do,,,,,,,off,,,
 Motors,Press thermocouple,heat,400,,,,,,,900,The plates of the press are too hot or too cold,

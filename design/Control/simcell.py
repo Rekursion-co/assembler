@@ -486,8 +486,8 @@ class World:
             return 'strip' not in s.gone
         if n.endswith('thermostat'):
             return s.hot[n.split()[0] + ' heater'] < 250
-        if n == 'Heaters may heat':
-            return s.power()
+        if n == 'Heaters are cut':
+            return not s.power()
         if n == 'Press Z motor current':
             return s.beyond('press/Press Z', 'hot plate down', 0.5) * 1500 if 'part' not in s.gone else 0.0
         if n == 'Join Z motor current':

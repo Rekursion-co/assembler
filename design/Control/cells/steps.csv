@@ -127,8 +127,8 @@ Motors,hall,,start,,,,,,spin,Filter fan speed,2400,,,,
 Motors,hall,,start,,,,,,keep,Air pump motor,Air pressure,pump_on_bar,air_bar,,
 Motors,hall,,start,,,,,,within,Air pressure,,7.0,9.5,600,The air tank does not fill: look at the pump and for a leak. The mill lives from it too
 Motors,hall,,start,,,,,,guard,Air pressure,,5,9.5,30,The air tank gets empty although the pump runs or the pressure is too high: look at the pump and for a leak. The mill lives from it too
-Motors,hall,,start,,,,,,prove,Heaters may heat,1,,,,
-Motors,hall,,start,,,,,,guard,Heaters may heat,1,,,,
+Motors,hall,,start,,,,,,prove,Heaters are cut,0,,,,
+Motors,hall,,start,,,,,,guard,Heaters are cut,0,,,,
 Motors,hall,,start,,,,,,heat,Press heater,plate_C,,,,
 Motors,hall,,start,,,,,,heat,Oven heater,bond_C,,,,
 Motors,hall,,start,,,,,,"stay","air, suction and heat are there",,,,,
@@ -163,8 +163,8 @@ Motors,cut,,cut,sheet down on the .*,,,,after,wait,the magnet lets go,0.3,,,,
 Motors,cut,,cut,strip moves on,,,,after,prove,Strip sensor,1,,,,
 Motors,press,,start,,,,,,prove,Press thermostat,1,,,,
 Motors,press,,start,,,,,,guard,Press thermostat,1,,,,
-Motors,press,,start,,,,,,prove,Heaters may heat,1,,,,
-Motors,press,,start,,,,,,guard,Heaters may heat,1,,,,
+Motors,press,,start,,,,,,prove,Heaters are cut,0,,,,
+Motors,press,,start,,,,,,guard,Heaters are cut,0,,,,
 Motors,press,,start,,,,,,within,Press Z motor current,,-60,150,,The press shows a force although it is up: look for something that is stuck
 Motors,press,,press,hot plate down,,,,before,within,Press thermocouple,,plate_C-10,plate_C+15,900,The plates of the press do not come to their temperature: look at the heater
 Motors,press,,press,hot plate down,,,,before,guard,Press thermocouple,,plate_C-25,plate_C+20,,The plates of the press got too cold or too hot while a stack was in it: this stack is scrap
@@ -175,8 +175,8 @@ Motors,press,,press,hot plate up,,,,before,free,Press Z motor current,,,,,
 Motors,press,,press,hot plate up,,,,before,free,Press thermocouple,,,,,
 Motors,coat,,start,,,,,,prove,Oven thermostat,1,,,,
 Motors,coat,,start,,,,,,guard,Oven thermostat,1,,,,
-Motors,coat,,start,,,,,,prove,Heaters may heat,1,,,,
-Motors,coat,,start,,,,,,guard,Heaters may heat,1,,,,
+Motors,coat,,start,,,,,,prove,Heaters are cut,0,,,,
+Motors,coat,,start,,,,,,guard,Heaters are cut,0,,,,
 Motors,coat,,coat,cures,,,,before,within,Oven thermocouple,,bond_C-15,bond_C+15,900,The oven does not come to its temperature: look at the heater
 Motors,coat,,coat,cures,,,,before,guard,Oven thermocouple,,bond_C-30,bond_C+20,,The oven got too cold or too hot: the powder may not be hard. Look at this stack
 Motors,coat,,coat,cures,,,,before,wait,the powder cures,{cure_s},,,,

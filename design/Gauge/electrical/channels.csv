@@ -1,33 +1,33 @@
-module,type,channel,direction,kind,device,signal
-M1,ENC2,1,in,ttl,X scale,um
-M1,ENC2,2,in,ttl,Y scale,um
-M2,USB,1,in,usb,Camera,picture
-M3,IB,1,in,own,Probe body,"three directions, um"
-M3,IB,2,in,enc,Wrist angle sensor,"turn of the wrist, deg"
-M3,IB,3,in,own,Shake sensor,mm/s2
-M4,AO8,1,out,ao,Cutter motor,"speed, 0 to 10 V"
-M4,AO8,2,out,ao,Brush motor,"speed, 0 to 10 V"
-M5,DIO8,1,in,di,Cutter motor,"pulses, 1 for each turn"
-M5,DIO8,2,in,di,Brush motor,"pulses, 1 for each turn"
-M5,DIO8,3,in,di,Fan,turns
-M5,DIO8,4,in,di,Air pump motor,turns
-M5,DIO8,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-M5,DIO8,6,in,di,Power is on,1 while both contactors of the cell are closed
-M5,DIO8,7,in,di,Air pressure,1 above 1.5 bar
-M5,DIO8,8,in,di,Suction switch,1 while the fan draws air through the cassette
-M5,DIO8,9,out,do,Cutter motor,run
-M5,DIO8,10,out,do,Brush motor,run
-M5,DIO8,11,out,do,Fan,run
-M5,DIO8,12,out,do,Air pump motor,run
-M5,DIO8,13,out,do,Stack light,"red, stopped by a fault"
-M5,DIO8,14,out,do,Stack light,"yellow, wants a person"
-M5,DIO8,15,out,do,Stack light,"green, works"
-M5,DIO8,16,out,do,Cabinet fan,run
-M6,AI8,1,in,ai,Cabinet thermometer,C
-M6,AI8,2,in,ai,Part thermometer,C
-M6,AI8,3,in,ai,Master thermometer,C
-M7,DIO8,1,in,di,Cassette code 1,1 when the cassette for aluminium is in
-M7,DIO8,2,in,di,Cassette code 2,1 when the cassette for steel is in
-M7,DIO8,9,out,do,Puff valve,open
-M7,DIO8,10,out,do,Cutter air valve,open
-M7,DIO8,11,out,do,Work light,light
+module,type,bus,address,channel,direction,kind,device,signal
+M1,ENC2,RS485 line 4,1,1,in,ttl,X scale,um
+M1,ENC2,RS485 line 4,1,2,in,ttl,Y scale,um
+M2,USB,USB,2,1,in,usb,Camera,picture
+M3,IB,RS485 line 4,3,1,in,own,Probe body,"three directions, um"
+M3,IB,RS485 line 4,3,2,in,enc,Wrist angle sensor,"turn of the wrist, deg"
+M3,IB,RS485 line 4,3,3,in,own,Shake sensor,mm/s2
+M4,AO8,RS485 line 4,4,1,out,ao,Cutter motor,"speed, 0 to 10 V"
+M4,AO8,RS485 line 4,4,2,out,ao,Brush motor,"speed, 0 to 10 V"
+M5,DIO8,RS485 line 4,5,1,in,di,Cutter motor,"pulses, 1 for each turn"
+M5,DIO8,RS485 line 4,5,2,in,di,Brush motor,"pulses, 1 for each turn"
+M5,DIO8,RS485 line 4,5,3,in,di,Fan,turns
+M5,DIO8,RS485 line 4,5,4,in,di,Air pump motor,turns
+M5,DIO8,RS485 line 4,5,5,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M5,DIO8,RS485 line 4,5,6,in,di,Power is on,1 while both contactors of the cell are closed
+M5,DIO8,RS485 line 4,5,7,in,di,Air pressure,1 above 1.5 bar
+M5,DIO8,RS485 line 4,5,8,in,di,Suction switch,1 while the fan draws air through the cassette
+M5,DIO8,RS485 line 4,5,9,out,do,Cutter motor,run
+M5,DIO8,RS485 line 4,5,10,out,do,Brush motor,run
+M5,DIO8,RS485 line 4,5,11,out,do,Fan,run
+M5,DIO8,RS485 line 4,5,12,out,do,Air pump motor,run
+M5,DIO8,RS485 line 4,5,13,out,do,Stack light,"red, stopped by a fault"
+M5,DIO8,RS485 line 4,5,14,out,do,Stack light,"yellow, wants a person"
+M5,DIO8,RS485 line 4,5,15,out,do,Stack light,"green, works"
+M5,DIO8,RS485 line 4,5,16,out,do,Cabinet fan,run
+M6,AI8,RS485 line 4,6,1,in,ai,Cabinet thermometer,C
+M6,AI8,RS485 line 4,6,2,in,ai,Part thermometer,C
+M6,AI8,RS485 line 4,6,3,in,ai,Master thermometer,C
+M7,DIO8,RS485 line 4,7,1,in,di,Cassette code 1,1 when the cassette for aluminium is in
+M7,DIO8,RS485 line 4,7,2,in,di,Cassette code 2,1 when the cassette for steel is in
+M7,DIO8,RS485 line 4,7,9,out,do,Puff valve,open
+M7,DIO8,RS485 line 4,7,10,out,do,Cutter air valve,open
+M7,DIO8,RS485 line 4,7,11,out,do,Work light,light
