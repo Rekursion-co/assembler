@@ -4,6 +4,12 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-28 | The plan counts a laser made for welding, used at 300 W, as an assumption | The owner decided it. It costs US$2,036 in place of US$6,024, and by calculation its beam is fine enough. Nobody orders it before its maker has answered in writing | F109 |
+| 2026-12-28 | One bar and one lock hold all four hatches of the gauge cell, and hidden contacts tell whether each is shut | Any open hatch stops the same arm, so four locks did one job. The lock holds without power | F148: somebody who may judge it refuses the contacts |
+| 2026-12-28 | The lathe cell joins the first line | It makes screws, shafts and 630 turned parts, and the used lathe falls away | Trials P21 to P23 |
+| 2026-12-28 | Rack drives that may have 0.2 mm of play get a cheaper gearbox with 30 arc minutes. The print head, the axis that a camera corrects and all gearboxes bolted by their front keep the one with 15 | It has the same length and takes the same motor shaft. The rule is in design/inputs/gear_play.csv | F179 and trial T20 |
+| 2026-12-28 | Motor cell and mill cell share one air pump. The mill cell gets an inlet with a valve, a check valve and a regulator | The pump has 1.26 times the power that both need, if the oil mist has a nozzle of 0.4 mm | F180 and trial P33 |
+| 2026-12-28 | Six kinds of machines that only other products need are options. A user can add each with one command | The first product needs none of them. They cost US$5,100 together | docs/options.md |
 | 2026-12-28 | The limit for the parts of one line is US$150,000, freight, spare parts and 20 % reserve included | Set by the owner. The plan stands at about US$143,000 with what is allowed today and at US$139,000 once our step drive may move axes that can fall | cost.plan_line changes. The steps are in planning/price_plan.csv |
 | 2026-12-28 | 16 of the 56 kinds of machines, 8 docks and a hand station wait for the second line. Their drawings stay | A cell or another machine does their job, or nothing in the plan uses them. That takes about US$26,500 off. The first product needs none of them, the test of the line checks it | The proof in planning/first_line.csv fails, or a product needs one |
 | 2026-12-28 | The axis cell waits for the second line | It saves the least of the four cells, and in the first line hardly more than it costs | F160, and trials P29 and P30 |
