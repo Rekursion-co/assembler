@@ -1,0 +1,50 @@
+# Floor plan
+
+Made by `python design/src/floor.py`. Nothing has been built, and nobody has measured a room. Change the places in [inputs/floor.csv](../inputs/floor.csv).
+
+![The line from above, with its guard, doors, cabinets, extractors and benches](../../docs/media/floor.jpg)
+
+The guard takes 6.1 x 3.2 m. With everything round it and the floor that has to stay free the line needs **11.3 x 6.8 m**. The workshop with its saws and welding table and the store for material need their own room.
+
+x runs along the line, y across it, both in mm from the corner of the frame. The back is where the cabinets stand.
+
+| What | x | y | Height | Keep free |
+|---|---|---|---:|---|
+| Cabinet D1 | 1,020 to 1,820 | 3,250 to 3,550 | 1,950 | 1,400 mm on its back side: its door opens away from the line and is as wide as the cabinet |
+| Cabinet D2 | 2,500 to 3,300 | 3,250 to 3,550 | 1,950 | 1,400 mm on its back side: its door opens away from the line and is as wide as the cabinet |
+| Power cabinet | 3,900 to 4,700 | 3,250 to 3,550 | 1,950 | 1,400 mm on its back side: its door opens away from the line and is as wide as the cabinet |
+| Cells cabinet | 6,100 to 6,400 | 1,100 to 1,900 | 1,200 | 1,400 mm on its right side: supplies, contactors and safety controller of the four cells (Electrical/Cells). The right end of the guard has no door |
+| Lifting table | 5,327 to 5,887 | 3,090 to 3,950 | 720 | 800 mm on its back side: stands before the pallet hatch of the mill cell, a full pallet slides onto it (Mill/inputs/more.csv) |
+| Steps and platform | -2,453 to -53 | 950 to 2,050 | 923 | 1,000 mm on its left side: way up to the floor of the aisle, 923 mm above the slab |
+| Extractor for fumes | -1,150 to -250 | 2,470 to 2,970 | 1,600 | 600 mm on its left side: only fumes. A pipe leads the air outside, at least 3 m from any window (Papers/Fumes.md) |
+| Extractor for chips | -1,150 to -250 | 3,170 to 3,670 | 1,600 | 600 mm on its left side: only chips. The bag comes off to the left |
+| Water separator | -650 to -250 | 3,720 to 4,120 | 650 | 600 mm on its left side: for fine aluminium dust, in the hose before the extractor for chips |
+| Solder bench | -1,500 to -300 | 0 to 600 | 900 | 1,000 mm on its front side: hood on the bench. One damper gives the air either to this bench or to the glue bench |
+| Glue bench | -3,300 to -2,100 | 0 to 600 | 900 | 1,000 mm on its front side: hood on the bench, nothing hot on it |
+
+## Doors of the guard
+
+| Door | Leads to | Free floor before it |
+|---|---|---|
+| front | the front racks | 1,014 x 1,814 mm |
+| back | the back racks | 1,014 x 1,814 mm |
+| left end | the floor of the aisle, over the steps. It starts 954 mm above the slab, and the guard is 3,124 mm high there | 1,837 x 1,037 mm, on the platform |
+
+The mouth in the back is no door. There the back wall of the mill cell closes the line, and its hatches have locks of their own.
+
+## Hoses of the extractors
+
+| Extractor | For | Hoods | Hose, m | Longest way, m |
+|---|---|---:|---:|---|
+| Extractor for fumes | every line | 7 | 23.5 | 9.6 to N06 |
+| Extractor for fumes | the first line | 6 | 21.3 | 9.4 to C-Board-production |
+| Extractor for chips | every line | 5 | 18.1 | 11.7 to H-Finishing |
+| Extractor for chips | the first line | 1 | 6.4 | 6.4 to H-Stock-saw |
+
+The hoses go up to 2.85 m, run above the frame and come down outside the guard. Lengths are calculated along the axes with 10 % more. The buying list has 45 m. [Fumes.md](Fumes.md) says what each hood needs.
+
+## Before anybody drills the floor
+
+- An electrician confirms the free floor before the cabinets.
+- Look for the way out in a fire, for windows near the outlet of the fumes, and for the load that the floor may carry: [frame drawings](../Frame/README.md) say what stands on each foot.
+- Measure both extractors. Their sizes are assumed.

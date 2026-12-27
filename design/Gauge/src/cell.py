@@ -521,16 +521,18 @@ def hatches(c, g, front, doors):
         box(LOCK + 16, LOCK + 16 - 27.4, y - 4.85, y + 4.85, z - 3, z + 3),
         box(LOCK + 16, LOCK + 60.1, y - 7.5, y + 7.5, z - 1.5, z + 1.5),
     ]
-    holes = [rod('y', LOCK + x, h, 2.6, 2160, 2197) for x in (-15, 15) for h in (low, top)]
-    lock = c.buy('Lock', g, body, 'guard lock', cut=[*holes, box(LOCK + 16, LOCK - 14, y - 5.2, y + 5.2, z - 3.4, z + 3.4)], note='locked by a spring, 24 V open it. Also locked without power')  # fmt: skip
-    plate = c.add('Lock nut plate', g, box(LOCK - 21, LOCK + 21, 2196, 2200, LTOP - 156, LTOP), 'mill', ST)
+    lock = c.buy('Lock', g, body, 'guard lock', cut=[box(LOCK + 16, LOCK - 14, y - 5.2, y + 5.2, z - 3.4, z + 3.4)], note='locked by a spring, 24 V open it. Also locked without power')  # fmt: skip
     for h in (low, top):
         s = c.add('Lock spacer', g, box(LOCK - 21, LOCK + 21, 2152, 2161, h - 5, h + 5), 'mill', AL)
+        n = c.add(
+            'Lock nut bar', g, box(LOCK - 21, LOCK + 21, 2196, 2205, h - 7, h + 5), 'mill', ST, note='two threads M5'
+        )
         for x in (-15, 15):
-            c.screw('M5', 50, (LOCK + x, 2150, h), (0, 1, 0), [front, s, lock, plate])
+            c.screw('M5', 55, (LOCK + x, 2150, h), (0, 1, 0), [front, s, lock, n])
     arm = c.add('Key arm', g, box(4660, 4700, y1 + 0.2, 2149.2, 1388, 1530), 'mill', ST)
-    for x in (4667, 4693):
-        c.screw('M5', 10, (x, y0, 1396), (0, 1, 0), [bar, arm])
+    for x in (4667, 4693):  # low heads DIN 7984, set flush into the arm, because the front is 0.8 mm away
+        for h in (1391, 1400.5):
+            c.screw('M4', 8, (x, 2149.2, h), (0, -1, 0), [arm, bar], sink=2.9)
     carrier = c.add(
         'Key carrier',
         g,
@@ -591,7 +593,10 @@ def on_shelf(c):
         k = max(1, round((p['hi'][0] - p['lo'][0]) / 200))
         for i in range(k):
             x = p['lo'][0] + (i + 0.5) * (p['hi'][0] - p['lo'][0]) / k
-            rows.append(dict(name=p['name'], x=round(x, 1), y=round(mid(p, 1), 1), kg=round(p['kg'] / k, 4)))
+            # bar, hatches and lock hang on the front, which stands on the edge of the shelf at 2151
+            rows.append(
+                dict(name=p['name'], x=round(x, 1), y=round(max(mid(p, 1), 2151.0), 1), kg=round(p['kg'] / k, 4))
+            )
     rows.append(dict(name='parts in the trays', x=TRAY_IN, y=2390, kg=6.0))
     rows.append(dict(name='parts in the trays', x=TRAY_OUT, y=2390, kg=6.0))
     write('data/on_shelf.csv', rows)
