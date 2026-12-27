@@ -89,13 +89,15 @@ def places(cell):
     return out
 
 
-def same(m, a, b, wide=0.0):
+def same(m, a, b, wide=0.0, slots=1):
+    """slots: the list shows one tooth, the job winds all of them, so the winder may stand at any slot."""
     for n, z in a.items():
         q = m.cfg['axes'][n]
         if q.get('feed') or q.get('turns') == 'free':
             continue
         d = z - b[n]
-        if abs(math.remainder(d, 360.0) if q.get('round') else d) > q['creep'] + 0.06 + wide:
+        whole = 360.0 / slots if n == 'wind/Wind C' else 360.0
+        if abs(math.remainder(d, whole) if q.get('round') or whole < 360 else d) > q['creep'] + 0.06 + wide:
             return False
     return True
 
@@ -234,26 +236,29 @@ def kinds(cell, long):
 
 
 def covered(rig, spec, P):
-    """'' or the first played place that the drives did not reach, or a place that was never played."""
-    q = rig.cell.q
-    name = spec['list']
+    """'' or the first played place that the drives did not reach in its order. In the motor cell each piece of the list keeps its order, the pieces of different units overlap."""
+    q, name = rig.cell.q, spec['list']
     if name not in P:
         return ''
-    for u, m in rig.cell.m.items():
-        if not m.cfg['axes']:
-            continue
-        rows = [at for at, r in zip(P[name], q['lists'][name]) if r[7] == u and r[3]]
-        want = [{n: z for n, z in at.items() if n in m.cfg['axes']} for at in rows]
-        got = [at for v, *_, at in rig.seen if v == u]
-        i = 0
+    slots = spec['par'].get('slots', 1)
+    if q['cell'] == 'Motors':
+        todo = [(c['unit'], c['a'], c['b'], f'0.{i} ') for i, c in enumerate(jobs.phases(q, name))]
+    else:
+        todo = [(u, 0, len(P[name]), '') for u in q['units']]
+    for u, a, b, job in todo:
+        m = rig.cell.m[u]
+        only = lambda at: {n: z for n, z in at.items() if n in m.cfg['axes']}
+        want = [only(P[name][k]) for k in range(a, b) if q['lists'][name][k][7] == u and q['lists'][name][k][3]]
+        got = [at for v, j, _, at in rig.seen if v == u and j.startswith(job)]
+        old, i = only(P[name][a - 1]) if a else dict.fromkeys(m.cfg['axes'], 0.0), 0
         for w in want:
-            old = dict.fromkeys(w, 0.0) if not i else got[i - 1]
-            if same(m, w, old):
+            if same(m, w, old, 0.0, slots):
                 continue
-            while i < len(got) and not same(m, w, got[i]):
+            while i < len(got) and not same(m, w, got[i], 0.0, slots):
                 i += 1
             if i == len(got):
                 return f'{m.name} never came to {w}'
+            old = got[i]
             i += 1
     return ''
 
@@ -530,7 +535,7 @@ def plan(film):
     # drives
     born = {}  # a unit goes over its home switches when it gets its first job
     for t, u, *_ in film.used:
-        born.setdefault(u, max(0.0, t - 16.0))
+        born.setdefault(u, max(0.0, t - 4.0 - 4.0 * len(q['units'][u])))
     axes = {n: a for u in q['units'].values() for n, a in u.items()}
     for n, a in axes.items():
         T = [t for t, x in film.moves if x == n]
@@ -800,9 +805,10 @@ def work(job):
     else:
         i = int(what)
         film = Film(cell, *FILM[cell][i][1:3], FILM[cell][i][3])
-        a, bad = stops(film, 60 if long else 16, 7 + i)
-        b, bad2 = drops(film, 20 if long else 5, 11 + i)
-        n, bad3 = faults(film) if long or cell != 'Motors' else faults(film, 3)
+        slow = cell == 'Motors'  # the short test plants every fourth of its faults, --long all
+        a, bad = stops(film, 60 if long else 8 if slow else 16, 7 + i)
+        b, bad2 = drops(film, 20 if long else 3 if slow else 5, 11 + i)
+        n, bad3 = faults(film) if long or not slow else faults(film, 4)
         bad += [f'{cell}, {FILM[cell][i][0]}: {film.why}'] if film.why else []
         out.update(
             n=n,
@@ -822,7 +828,8 @@ def work(job):
 def main():
     long, show = '--long' in sys.argv, [c for c in cells.CELLS if c in sys.argv]
     names = show or cells.CELLS
-    J = [(c, str(i), long, bool(show)) for c in names for i in range(len(FILM[c]))]
+    J = [(c, str(i), long, bool(show)) for c in reversed(names) for i in range(len(FILM[c]))]
+    J.sort(key=lambda j: j[0] != 'Motors')  # the slowest first
     J += [(c, 'runs', long, bool(show)) for c in names if c != 'Motors']
     if 'Motors' in names and long:  # the short test has its one motor in FILM
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
