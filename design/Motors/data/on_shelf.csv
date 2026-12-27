@@ -1,5 +1,5 @@
 name,x,y,kg
-Cut deck,4485.5,412.5,6.3697
+Cut deck,4484.8,412.5,6.403
 Strip coil,4400.0,690.0,17.4
 Coil hub,4400.0,690.0,0.35
 Coil pin,4400.0,690.0,0.1452
@@ -9,7 +9,10 @@ Strip,4400.0,400.0,0.1
 Feed wall,4357.0,550.0,0.4089
 Feed wall 2,4443.0,550.0,0.4089
 Feed roll,4404.0,520.0,0.7
-Press roll,4399.0,520.0,0.2321
+Press roll,4399.0,520.0,0.2625
+Light washer,4363.0,520.0,0.0005
+Light washer 2,4437.0,520.0,0.0005
+Light disc,4451.9,520.0,0.0013
 Straightener,4400.0,570.0,0.9
 Feed motor plate,4468.0,528.5,0.0896
 Feed motor foot,4481.0,528.5,0.0551
@@ -18,8 +21,11 @@ Feed belt,4457.0,520.0,0.05
 Cut grid,4400.0,430.0,0.2004
 Cut table wall,4356.0,430.0,0.3642
 Cut table wall 2,4444.0,430.0,0.3642
-Cut funnel,4400.0,430.0,0.1615
-Scrap box,4400.0,220.0,0.6486
+Cut funnel,4400.0,430.0,0.0685
+Drawer floor,4400.0,294.0,0.5699
+Scrap drawer,4400.0,294.0,0.4419
+Drawer front,4400.0,499.7,0.1835
+Drawer handle,4400.0,515.4,0.0131
 Cut Y base plate,4400.0,187.0,0.8258
 Cut Y motor,4400.0,67.0,0.16
 Cut Y motor plate,4400.0,73.0,0.0277
@@ -38,7 +44,7 @@ Cut Y rail 2,4438.0,210.5,0.1229
 Cut Y block 2,4438.0,141.0,0.054
 Cut Y nut housing,4400.0,143.0,0.0597
 Cut Y nut,4400.0,140.0,0.13
-Cut head wall,4351.0,192.5,0.7915
+Cut head wall,4351.0,192.5,1.3669
 Cut head wall 2,4449.0,192.5,1.3669
 Cut X base plate,4423.5,141.0,0.6159
 Cut X motor,4513.5,141.0,0.16
@@ -58,9 +64,18 @@ Cut X rail 2,4400.0,179.0,0.0838
 Cut X block 2,4407.5,179.0,0.054
 Cut X nut housing,4405.5,141.0,0.0597
 Cut X nut,4408.5,141.0,0.13
-Head arm,4400.0,223.5,0.6142
+Head arm,4401.0,223.5,0.6073
 Laser head,4400.0,340.0,1.4
 Head clamp,4400.0,307.5,0.0445
+Head mirror,4400.0,340.0,0.25
+Mirror arm,4492.5,265.0,0.4364
+Bridge mirror,4497.0,340.0,0.25
+Optics post,4565.0,100.0,1.8252
+Optics plate,4554.0,100.0,0.2592
+Fixed mirror,4497.0,100.0,0.25
+Collimator,4592.5,100.0,0.5
+Collimator seat,4607.0,100.0,0.025
+Collimator cap,4607.0,100.0,0.025
 Stacker table,4486.0,298.0,0.0666
 Stacker wall,4487.0,265.0,0.2219
 Stacker wall 2,4487.0,331.0,0.2219
@@ -76,18 +91,27 @@ Stacker rod,4485.0,455.3,0.066
 Stacker magnet,4485.0,455.3,0.35
 Rotor nest,4485.0,455.0,0.3202
 Stator nest,4570.0,430.0,1.0586
-West wall,4332.8,269.2,2.255
-East wall,4638.8,285.0,2.4812
+West wall,4332.8,268.2,2.3287
+East wall,4638.8,284.0,2.3999
 Back wall,4485.8,43.8,1.574
-Front wall,4391.2,492.8,0.5743
-Feed side wall,4449.8,548.0,0.5618
+Front wall,4391.2,492.8,0.519
+Feed side wall,4449.8,547.2,0.5543
 Corner wall,4669.0,525.8,0.3117
-Press side wall,4700.8,564.5,0.3972
-Door frame,4575.2,603.2,0.8066
-Roof,4516.8,324.2,1.9107
-Door leaf,4575.0,606.8,0.1681
+Press side wall,4700.8,563.8,0.3897
+Door frame,4575.0,603.2,0.8996
+Roof,4520.5,323.5,1.9423
+Slit block,4400.0,506.2,0.0
+Slit cover,4400.0,506.8,0.0467
+Deck filler,4672.6,565.6,0.154
+Light hood,4613.0,110.0,0.7899
+Fibre ring,4645.5,100.0,0.0103
+Fibre ring 2,4645.5,100.0,0.0103
+Cable gland,4645.5,133.5,0.0531
+Cable gland 2,4645.5,156.5,0.0531
+Door leaf,4575.0,606.0,0.1701
 Door guide,4444.0,608.0,0.024
 Door guide 2,4706.0,608.0,0.024
+Door sill,4575.0,607.5,0.0539
 Door motor,4654.5,618.0,0.03
 Camera,4615.0,315.0,0.05
 Press deck,4772.0,310.0,3.078
@@ -389,3 +413,5 @@ Hand block 2,5136.4,770.0,0.016
 Finger foot 2,5136.4,770.0,0.0094
 Finger 2,5128.0,770.0,0.0264
 Port tray,4523.0,748.0,0.55
+Back channel,5272.5,50.0,1.1605
+Smoke hose,4719.5,78.0,0.2

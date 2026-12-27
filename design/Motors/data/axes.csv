@@ -1,11 +1,11 @@
 axis,group,on,kind,way,at,low,high,home,motor,per_turn,speed,accel,gear,brake,eff,note,moved_kg
 Coil,coil,base,turn,1 0 0,0 690 1190,-360,360,0,none,360,40,100,1.0,no,0.9,"pulled by the strip, a felt brake keeps it tight",17.75
-Cut feed,rolls,base,turn,1 0 0,0 520 1030,-1000000.0,1000000.0,0,M42,360,1200,12000,1.0,no,0.9,one turn feeds 59.7 mm of strip,0.7
-Cut Y,Cut bridge,base,slide,0 1 0,0 0 0,-0.0,124.0,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser and way out of the light,4.392
-Cut X,Cut head,Cut bridge,slide,-1 0 0,0 0 0,-32,32,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser,2.496
+Cut feed,rolls,base,turn,1 0 0,0 520 1030,-1000000.0,1000000.0,0,M42,360,1200,12000,1.0,no,0.9,one turn feeds 59.7 mm of strip,0.702
+Cut Y,Cut bridge,base,slide,0 1 0,0 0 0,-0.0,124.0,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser and way out of the light,5.321
+Cut X,Cut head,Cut bridge,slide,-1 0 0,0 0 0,-32,32,0,M42P,4.0,80,4000,1.0,no,0.9,path of the laser,2.74
 Stacker turn,Stacker,base,turn,0 0 1,4485 300 0,-40,40,-33.18,M42,360,240,1200,1.0,no,1.0,+33.2 degrees: over the strip. 0: rotors. -33.2: stators,0.698
 Stacker lift,Stacker lift,Stacker,slide,0 0 -1,0 0 0,0,58,0,A15,2.0,60,1000,1.0,no,0.5,"downwards, with a steep screw",0.471
-Door,door,base,slide,0 0 1,0 0 0,0,160,0,M20,31.4,150,500,1.0,no,0.8,cord on a drum,0.168
+Door,door,base,slide,0 0 1,0 0 0,0,160,0,M20,31.4,150,500,1.0,no,0.8,cord on a drum,0.17
 Press Z,Press head,base,slide,0 0 -1,0 0 0,-0.0,158.0,0,M57B,2.0,40,300,1.0,yes,0.9,bonds with 2.6 kN,2.557
 Grind Z,Grind head,base,slide,0 0 -1,0 0 0,-0.0,190.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,moves the wheel along the bore,3.013
 Grind C,Grind table,base,turn,0 0 1,5212 430 0,-360,360,0,M42,360,720,3600,1.0,no,1.0,turns the work piece while it is ground,0.448
