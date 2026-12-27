@@ -1,0 +1,238 @@
+cell,item,part_number,like,link,open
+,air bottle and valves,91005 + 4V110-M5,,,how many valves: two are assumed
+,bearing 6000,6000 2RS,,,
+,bearing 6002,6002 2RS,,,
+,bearing 6004,6004 2RS,,,
+,bearing 6005,6005 2RS,,,
+,bearing 6010,6010 2RS,,,
+,bearing 608,608ZZ,,,
+,bearing 688,,688ZZ,,
+,bearing MR106,,bearing MR106,,
+,block MGN12H,,carriage MGN12H,,
+,CL57E-4A,,CL57E-4A,,
+,CS-3M and 3 m of two-pair cable from the reel at 0.31 a metre,CS-3M,,,the same reel of 305 m
+,CS-5M and 5 m of two-pair cable from the reel at 0.31 a metre,CS-5M,,,"the cable CS-5M stands beside the one with brake wires in the list of the study, the reel has 305 m for all of them"
+,goBILDA 3501,3501,,,"quantity in screws: two screws from each bar of 950 mm, so 5 bars for all 9. The nuts are cast here (trials P23 and P32)"
+,JLCMC CALP-2.0-1000,CALP-2.0-1000,,,"finding F164: other holes, 4 mm wider and 1 mm lower"
+,JLCMC CCLU-C2-C-1.0-20-B8-B-P8,CCLU-C2-C-1.0-20-B8-B-P8,,,finding F164: other holes and no clamping bushing
+,rail MGN12,,"rail MGN12, 300 mm",,length from the drawing
+,rail MGN12 long,,"rail MGN12, 1500 mm",,length from the drawing
+,retaining ring 8,DIN 471,,,
+,Schaffner FN3280H-36-33,FN3280H-36-33,,,needs a breaker of 32 A for the line in the building
+,the same ReeR MOSAIC M1S for EUR 337.04 at TME,MOSAIC M1S + MCM + CSU,,,
+Gauge,air pump head,product/778,,,pressure not checked against 1.5 bar
+Gauge,ball knob 20,DIN 319,,,
+Gauge,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
+Gauge,ball screw 1210,product/984,,,1610 and not 1210: 16 mm round
+Gauge,bearing 6001,6001 2RS,,,
+Gauge,bearing 688 pair,688 2RS,,,
+Gauge,bearing 7001 pair,,,,the page shows a bearing with 15 mm bore: take 7001AC-P5 of the motor cell
+Gauge,belt GT3 6 mm,product/10,,,"2 mm pitch: pulleys and belt of one profile, length from the drawing"
+Gauge,belt GT3 9 mm,product/359,,,"2 mm pitch: pulleys and belt of one profile, length from the drawing"
+Gauge,block HGH15CA,HGH15CA,,,
+Gauge,block MGN12C,MGN12C,,https://www.robotdigg.com/product/689,
+Gauge,bridge board,,,,"made here: own drawing, a small order at a board house"
+Gauge,cables,,,,lengths assumed until the list of cables of the cell is there
+Gauge,camera with ring light,,IMX335-USB,,the ring of light diodes is made here
+Gauge,cone cutter,208097-10,,,four edges and not two
+Gauge,contact board,,,,"made here: own drawing, the same order"
+Gauge,control box,KX 1550.000,,,200 x 400 and not 138 x 353 mm: check the place
+Gauge,controller,,"fanless N100, 2 x i226-V",,with any small touch screen
+Gauge,coupling,product/1043,,,19 x 20 and not 25 x 25 mm
+Gauge,coupling small,product/354,,,bores from the drawing
+Gauge,drives of cutter and brush,,,,listing without a maker: try one first
+Gauge,filter box,,,,size of the filter not checked
+Gauge,glass scale 1 m,,,,"1000 mm with 1 um: ask, no price seen"
+Gauge,glass scale 370,,,,"1 um, not the 5 um type of the same page"
+Gauge,guard lock,SLC-F-024-11/11-R4 + 6018200001,,https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002,the page shows the magnet type SLC-M: ask for the spring type
+Gauge,hatch hinge,,,,not chosen
+Gauge,hatch sheet,LM-16112-006,,,
+Gauge,hose 28 mm,106988,,,32 and not 28 mm
+Gauge,input board,,,,not chosen
+Gauge,lock key,ACS-1 + 3911742390,,https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002,
+Gauge,narrow jaws,,,,made here
+Gauge,nut 1204,1204ABN,,,
+Gauge,nut 1210,product/984,,,in the price of the screw
+Gauge,nylon brush,p42759,,,grit not given
+Gauge,own screw 8 x 2,,,,the lathe cell makes it later: first one is a bought trapezoidal screw Tr8x2
+Gauge,own strain gauge probe,BF350-3AA + HX711,,,
+Gauge,plate with master rings,,,,rings DIN 2250 C with calibration: ask
+Gauge,pulley GT3 20,product/1865,,,2 mm pitch
+Gauge,pulley GT3 50,product/1626,,,2 mm pitch
+Gauge,pulley GT3 80,product/1865,,,2 mm pitch
+Gauge,rail HGR15,HGR15,,,length from the drawing
+Gauge,rail HGR15 long,TGR15R,,,block and rail of one maker
+Gauge,reading head,,,,comes with the glass scale
+Gauge,rubber foot low,DVA.4-30-20-M8-20-70,,,
+Gauge,screw 8 x 2 left and right,LS0802-300Bi,,,
+Gauge,screws and pins,M3x16,,,sizes and pieces in the screw list of the cell
+Gauge,second tray set,,,,made here
+Gauge,shaft collet,ER11,,,
+Gauge,spring contact,P75-E2,,,
+Gauge,step drive CL57E-4A,,CL57E-4A,,
+Gauge,step drive D4,D4,,,the same board as in the line
+Gauge,stop relay and locks,PSR-MS60 + XALK178F,,,
+Gauge,supply 48 V 240 W,UHP-350-48,,,
+Gauge,worm of the set,SW1-R1,,,in the price of the worm set
+Gauge,worm set 40:1,BG1-40R1 + SW1-R1,,,
+Lathe,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
+Lathe,ball screw 1610,product/984,,,"standard ends, not our drawing"
+Lathe,bearing 6001,6001 2RS,,,
+Lathe,bearing 688 pair,688 2RS,,,
+Lathe,bearing 7001 pair,,,,the page shows a bearing with 15 mm bore: take 7001AC-P5 of the motor cell
+Lathe,bearing 7004 P5,7004 C,,,
+Lathe,bearing 7010 P5,7010C P5,,,
+Lathe,belt GT3 9 mm,product/105,,,HTD 3M: pulleys of the same profile
+Lathe,belt GT3 long,product/105,,,HTD 3M: pulleys of the same profile
+Lathe,block HGH15CA,HGH15CA,,,
+Lathe,block HGH20CA,HGH20CA,,,
+Lathe,boring bar,C08K-SCLCR06 + CCMT060204,,,
+Lathe,bronze pads,product/448,,,size from the drawing
+Lathe,cabinet flat,KX 1579.000,,,300 x 800 and not 400 x 700 mm: check the place
+Lathe,cables,,,,lengths assumed until the list of cables of the cell is there
+Lathe,carbide inserts and drills,CCMT060204 + MGMN200,,,
+Lathe,collet nut ER40,,,,the page does not say that it has a bearing ring
+Lathe,collets ER40 and ER20,er40d10,,,above 26 mm not seen
+Lathe,control and safety,,,https://www.automation24.com/safety-relays,as in the mill cell: PSR-MS60 and XALK178F
+Lathe,coolant filter,,,,a cartridge of plastic in place of paper
+Lathe,coupling,product/1043,,,19 x 20 and not 25 x 25 mm
+Lathe,coupling small,product/354,,,bores from the drawing
+Lathe,diameter gauge,P2002 M + BB-ADS1220,,,
+Lathe,diamond dresser,3903-0083,,,
+Lathe,disc springs 20,,,,a pack of 100: ask for single ones
+Lathe,drill sleeve,C12 ER11M L100,,,
+Lathe,drive of the wheel,ODrive Pro,,https://shop.odriverobotics.com/products/odrive-pro,"the shop refuses programs, open the page by hand"
+Lathe,drive of the work,ODrive S1,,,
+Lathe,fixed centre,3900-5056,,,cone MT1 and not a round shank of 12 mm
+Lathe,glass scale,,,,"1000 mm with 1 um: ask, no price seen"
+Lathe,hard bar for a first try,product/920,,,
+Lathe,hatch with lock,SLC-M + ACS-1 + LM-16112-006,,,
+Lathe,large wheels,,,,size and grit of design/Lathe
+Lathe,lock solenoid,MQ8-Z45B,,,the pin is made here
+Lathe,magnet,,,,part of our own motor M60: in the price of its material
+Lathe,master pins 6 to 10 mm,,,,
+Lathe,nut 1204,1204ABN,,,
+Lathe,nut 1610,1610ABN,,,in the price of the screw
+Lathe,own screw 8 x 2,,,,the lathe cell makes it later: first one is a bought trapezoidal screw Tr8x2
+Lathe,planetary gearbox 10:1,MG17-G10,,,
+Lathe,pulley GT3 20,product/1282,,,HTD 3M
+Lathe,pulley GT3 24,product/171,,,HTD 3M
+Lathe,pulley GT3 80,,,,"GT2 profile, the belt is HTD 3M: take a pulley of the same profile"
+Lathe,pump head,7059327,,,a whole pump: ask for the head alone
+Lathe,radiator 120 mm,1148833,,,
+Lathe,rail HGR15,HGR15,,,length from the drawing
+Lathe,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
+Lathe,rubber foot M10,DVA.4-40-20-M10-23-70,,,
+Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
+Lathe,second tray,,,,made here
+Lathe,shaft nut M20,KM-4,,,
+Lathe,small wheels,,,,size and grit of design/Lathe
+Lathe,supply 48 V 1000 W,UHP-1000-48,,,
+Lathe,tool holder,SCLCR-1010-06 + CCMT060204,,,
+Lathe,touch probe,CDN-8,,,"repeats to 10 um, 2 um are wanted"
+Lathe,worm of the set,SW1-R1,,,in the price of the worm set
+Lathe,worm set 40:1,BG1-40R1 + SW1-R1,,,
+Mill,air hose 10 m,,,,"PU hose 8 x 5.5 mm for 8 bar, any shop. Length estimated"
+Mill,air inlet set,GCYE-BFR-2000,,https://jlcmc.com/product/s/G03/GKCG/blch-solenoid-valve-pilot-2-bit-3-bit-5-way-4v200,"ball valve and check valve G1/4 for 8 bar, any shop"
+Mill,angle sensor,AS5047P + C962063,,,board and magnet of the sensor are not in this price
+Mill,ball screw 1204,product/614,,,"standard ends, not our drawing"
+Mill,ball screw 1610,1610_800KF,,,"standard ends, not our drawing"
+Mill,bars with clamps,,,,"sum of steel, pins and screws: sizes in the parts list"
+Mill,bearing 6001,6001-2RS,,,
+Mill,bearing 688 pair,688-2RS,,,
+Mill,bearing 7000 pair,7000ACDB-P5,,,
+Mill,bearing 7001 pair,7001AC-P5,,,the line counts single bearings
+Mill,bearing 7003 hybrid,7003 ACE/HCP4A,,,trader: ask for a proof of the maker
+Mill,bearing 7007 hybrid,7007 ACDGA/HCP4A,,,trader: ask for a proof of the maker
+Mill,belt GT3 9 mm,product/303,,,"HTD 3M: pulleys of the same profile, length from the drawing"
+Mill,block HGH15CA,HGH15CA,,,
+Mill,block HGH20CA,HGH20CA,,,
+Mill,boards and keys of the pallets,05074702001,,,plastic strips are not in this price
+Mill,cabinet flat,H7910,,,200 and not 112 mm deep: check the place
+Mill,cables,8723,,,lengths assumed until the list of cables of the cell is there
+Mill,chip bins,,,,a steel bin with a lid: a bin made for burning waste costs AUD 603
+Mill,class D fire extinguisher,MYR9945890J,,,ask for the Australian approval
+Mill,control and safety,PSR-MS60 + XALK178F,,https://www.automation24.com/safety-relays,EtherCAT module with 16 inputs and 16 outputs: any maker
+Mill,coupling,CXGA,,,bores from the drawing
+Mill,coupling small,CXGA,,,bores from the drawing
+Mill,disc springs,ATKK,,,"28 mm, 1.5 mm thick"
+Mill,drive 48 V 40 A,ODrive S1,,https://shop.odriverobotics.com/products/odrive-s1,"the shop refuses programs, open the page by hand"
+Mill,drive of the spindle,ODrive Pro,,https://shop.odriverobotics.com/products/odrive-pro,"the shop refuses programs, open the page by hand"
+Mill,filter panel,6.907-662,,,frame and spark mesh are made here
+Mill,hatch with lock,SLC-M,,,frame of the hatch is not in this price
+Mill,levelling foot M16,DABC,,,
+Mill,lifting table at the hatch,,,,no maker chosen
+Mill,magnet,,,,part of our own motor M60: in the price of its material
+Mill,nut 1204,product/614,,,in the price of the screw
+Mill,nut 1610,product/984,,,in the price of the screw
+Mill,oil mist unit,8401-0199,,,has no valve: 10 ml an hour to be tested
+Mill,pallets,,,,"made here from plate, sizes in design/Mill/data/pallet.csv"
+Mill,planetary gearbox 10:1,TQMG17,,,the link shows the type with 15 arc minutes: ask for the one with 30
+Mill,pulley GT3 24,product/171,,,HTD 3M
+Mill,radiator 120 mm,672498,,,
+Mill,rail HGR15,HGR15,,,length from the drawing
+Mill,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
+Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell
+Mill,spindle shaft,,,,to a drawing: ask for a quote
+Mill,suction nozzle,KBE2807720K,,,
+Mill,supply 48 V 1500 W of the spindle,UHP-1500-48,,,"no page of a shop yet, price from the maker and dealers"
+Mill,supply 48 V 500 W of the suction,UHP-500-48,,,
+Mill,tie rod M16,,,,"grade not stated, not 8.8. The anchor plate is not in this price"
+Mill,tool clip ISO 20,iso20-fork,,,
+Mill,tool holder ISO 20 ER16,1496,,,
+Mill,tool setter,tool-setter,,,
+Mill,valve set,41103 + GCYE-BFR-2000 + 4V210-08,,,the dryer is for 8.6 bar only
+Mill,worm of the set,CALH,,,in the price of the worm set
+Mill,worm set 30:1,CALG,,,
+Mill,worm set 40:1,CALG,,,
+Motors,air branch,,,,"tee and ball valve G1/4 for 8 bar, any shop"
+Motors,air dryer and valve set,41103 + GCYE-BFR-2000 + 4V210-08,,,the dryer is for 8.6 bar only
+Motors,air pump head,,,,marketplace offer without a number: ask for flow and pressure before buying
+Motors,air tank 5 l,,,,11 l and not 5 l: check the place in the cell
+Motors,ball screw 1202,BPGF-C7-12-2,,,length and turned ends to the drawing
+Motors,ball screw 1204,product/614,,,"standard ends, not our drawing"
+Motors,bearing 6001,6001-2RS,,,
+Motors,bearing 7001 B,7001AC-P5,,,contact angle 25 and not 40 degrees: check the press force
+Motors,belt drive set GT2,product/261 + product/285,,,"belt 6 mm and pulleys 9 mm wide: take both alike, length from the drawing"
+Motors,belt GT3 9 mm,product/60,,,HTD 3M: pulleys of the same profile
+Motors,bit,product/128,,,size from the drawing
+Motors,block MGN12C,MGN12C,,,
+Motors,block MGN9C,MGN9C,,,
+Motors,cabinet 600x400x210,H7910,,,200 and not 210 mm deep
+Motors,cables,8723,,,lengths assumed until the list of cables of the cell is there
+Motors,camera,product/1636,,,a lens for close view is not in this price
+Motors,ceramic fibre insulation,,,,
+Motors,control and safety,G9SB-3010 + UHP-500-48,,,
+Motors,coupling,CXGA,,,bores from the drawing
+Motors,crossed roller ring RU42,RU42UUCC0P5,,,
+Motors,electromagnet 60 mm,EM237-24-212,,,
+Motors,feed rolls,BACA + ATHB,,,"own build from shafts, bearings and springs"
+Motors,fibre laser 800 W,YDFLC-800-L-A,,,order it only after finding F109 is closed: a steady run at 300 W and a stop input
+Motors,filter box,,,,"size, flow and spark trap are not stated: ask"
+Motors,first coil of strip,,,,with the strip of the motors
+Motors,first wire and powder,,,,"wire with the wire of the motors, 1 kg of epoxy powder"
+Motors,grinding wheels CBN,552820-10,,,"3 mm shank, sizes to be checked"
+Motors,heater cartridge,CHeater10D80L,,,"110 V and 80 mm long, the drawing has 24 V and 60 mm: ask for the right one"
+Motors,laser cutting head,,,,ask for optics with 50 mm collimator and 80 mm focus
+Motors,laser signs and glasses,,,,EN 207 mark for 1080 nm on the glasses
+Motors,load cell 5 kg,HX711,,,sold out on the day: a second shop stands in the text
+Motors,load coupling set,CXHG,,,the 14 mm shaft needs a larger one
+Motors,needle set,,,,ask for the outside sizes
+Motors,needle thrust ring AXK5070,AXK5070 + AS5070,,,
+Motors,nut 1204,1204ABN,,,
+Motors,planetary gearbox 10:1,TQMG17,,,the link shows the type with 15 arc minutes: ask for the one with 30
+Motors,porous plate,46-100,,,pore size not stated
+Motors,powder,,,,in the first fill
+Motors,pulley,product/171,,,HTD 3M
+Motors,rail MGN9,MGN9,,,
+Motors,screws and pins,DIN 912,,,sizes and pieces in the screw list of the cell
+Motors,"small brushless motor with drive, takes the place of M36",42BLS-052 + BLD70B,,,frame 42 and not 36 mm
+Motors,small tools,,,,wheels and needles stand in lines of their own as well: do not buy twice
+Motors,spring contacts,C5157273,,,
+Motors,straightener rolls,BACA + 688,,,own build from shafts and bearings
+Motors,strip coil,,,,with: the line of the strip
+Motors,syringe 10 ml,638,,,
+Motors,thermocouple,KTC-05M3,,,
+Motors,wire brake,MT-400,,,for wire of 0.08 to 0.25 mm: ask for the size up to 0.8 mm
+Motors,wire guide pulley,,,,ask for a small number
+Motors,wire spool,,,,with: the line of the wire

@@ -1,0 +1,7 @@
+name,block,inputs,value,unit,meaning
+ES,E-STOP,A10:17 A10:18,3,ms filter,no stop button of a cell pressed
+DIFF,XOR,A10:19 A10:20,,,the two signals of the line differ
+LATE,DELAY rising edge,DIFF,8.0,s,they differ for longer than the horn of the line sounds
+LBAD,SR FLIP FLOP,LATE,,,one of them hangs. Only switching the supply off clears this
+LGOOD,NOT,LBAD,,,
+LINE,AND,A10:19 A10:20 LGOOD,,,"doors of the line shut, no stop there, no smoke, horn is over"

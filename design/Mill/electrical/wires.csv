@@ -1,0 +1,377 @@
+wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,volts,amps,drop_pct,safety,use
+1,XP,L1,FB20,1,cabinet,black,6,0.8,230,13.18,0.03,no,feed of the Mill cell
+2,XP,N,FB20,N,cabinet,light blue,6,0.8,230,13.18,0.03,no,feed of the Mill cell
+3,FB20,2,R2,1,cabinet,black,2.5,0.8,230,13.18,0.07,no,to the residual current device
+4,FB20,N',R2,N,cabinet,light blue,2.5,0.8,230,13.18,0.07,no,to the residual current device
+5,R2,2,K21,1/L1,cabinet,black,2.5,0.8,230,12.02,0.07,no,to everything that a stop switches off
+6,R2,N',K21,3/L2,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,to everything that a stop switches off
+7,K21,2/T1,K22,1/L1,cabinet,black,2.5,0.8,230,12.02,0.07,no,both contactors in series
+8,K21,4/T2,K22,3/L2,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,both contactors in series
+9,R2,2,FB21,1,cabinet,black,2.5,0.8,230,1.16,0.01,no,comb bar
+10,R2,N',FB21,N,cabinet,light blue,2.5,0.8,230,1.16,0.01,no,comb bar
+11,FB21,2,G1,L,cabinet,black,1.5,0.8,230,1.16,0.01,no,mains of G1
+12,FB21,N',G1,N,cabinet,light blue,1.5,0.8,230,1.16,0.01,no,mains of G1
+13,G1,PE,PEC,1,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
+14,K22,2/T1,FB22,1,cabinet,black,2.5,0.8,230,12.02,0.07,no,comb bar
+15,K22,4/T2,FB22,N,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,comb bar
+16,FB22,2,G2,L,cabinet,black,1.5,0.8,230,0.58,0.01,no,mains of G2
+17,FB22,N',G2,N,cabinet,light blue,1.5,0.8,230,0.58,0.01,no,mains of G2
+18,G2,PE,PEC,2,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
+19,FB22,1,FB23,1,cabinet,black,2.5,0.8,230,12.02,0.07,no,comb bar
+20,FB22,N,FB23,N,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,comb bar
+21,FB23,2,G3,L,W G3,core 1,1.5,5.2,230,2.29,0.13,no,mains of G3
+22,FB23,N',G3,N,W G3,core 2,1.5,5.2,230,2.29,0.13,no,mains of G3
+23,PEC,G3,G3,PE,W G3,green-yellow,1.5,5.2,0,0.0,,no,mains of G3
+24,FB23,1,FB24,1,cabinet,black,2.5,0.8,230,12.02,0.07,no,comb bar
+25,FB23,N,FB24,N,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,comb bar
+26,FB24,2,G4,L,W G4,core 1,2.5,5.2,230,6.86,0.24,no,mains of G4
+27,FB24,N',G4,N,W G4,core 2,2.5,5.2,230,6.86,0.24,no,mains of G4
+28,PEC,G4,G4,PE,W G4,green-yellow,2.5,5.2,0,0.0,,no,mains of G4
+29,FB24,1,FB25,1,cabinet,black,2.5,0.8,230,12.02,0.07,no,comb bar
+30,FB24,N,FB25,N,cabinet,light blue,2.5,0.8,230,12.02,0.07,no,comb bar
+31,FB25,2,G5,L,W G5,core 1,1.5,5.2,230,2.29,0.13,no,mains of G5
+32,FB25,N',G5,N,W G5,core 2,1.5,5.2,230,2.29,0.13,no,mains of G5
+33,PEC,G5,G5,PE,W G5,green-yellow,1.5,5.2,0,0.0,,no,mains of G5
+34,G3,+V,F3,bar,cabinet,black,4.0,0.5,48,3.79,0.04,no,48 V of G3
+35,G3,-V,F3,zero bar,cabinet,black,4.0,0.5,48,3.79,0.04,no,zero of G3
+36,F3,1,U1,VDC,cabinet,black,0.75,0.5,48,5.0,0.27,no,48 V of U1
+37,F3,zero 1,U1,GND,cabinet,black,0.75,0.5,48,5.0,0.27,no,"48 V of U1, zero"
+38,U1,housing,PE,1,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
+39,U1,13 DICOM,X0,1.1,cabinet,white-blue,1.0,0.5,24,0.0,,no,inputs see 24 V as on
+40,U1,11 DOCOM,X0,1.2,cabinet,white-blue,1.0,0.5,24,0.0,,no,zero of the brake outputs
+41,U1,MOTOR 1 A+,Z motor,A+,WM Z motor,core 1,0.75,1.9,48,3.0,0.62,no,"motor cable of Z motor, screened"
+42,U1,MOTOR 1 A-,Z motor,A-,WM Z motor,core 2,0.75,1.9,48,3.0,0.62,no,"motor cable of Z motor, screened"
+43,U1,MOTOR 1 B+,Z motor,B+,WM Z motor,core 3,0.75,1.9,48,3.0,0.62,no,"motor cable of Z motor, screened"
+44,U1,MOTOR 1 B-,Z motor,B-,WM Z motor,core 4,0.75,1.9,48,3.0,0.62,no,"motor cable of Z motor, screened"
+45,U1,ENC 1 5 V,Z motor encoder,5 V,WE Z motor,core 1,0.14,1.9,5,0.06,0.64,no,encoder of Z motor
+46,U1,ENC 1 0 V,Z motor encoder,0 V,WE Z motor,core 2,0.14,1.9,5,0.06,0.64,no,encoder of Z motor
+47,U1,ENC 1 A+,Z motor encoder,A+,WE Z motor,core 3,0.14,1.9,5,0.06,0.64,no,encoder of Z motor
+48,U1,ENC 1 A-,Z motor encoder,A-,WE Z motor,core 4,0.14,1.9,5,0.06,0.64,no,encoder of Z motor
+49,U1,ENC 1 B+,Z motor encoder,B+,WE Z motor,core 5,0.14,1.9,5,0.06,0.64,no,encoder of Z motor
+50,U1,ENC 1 B-,Z motor encoder,B-,WE Z motor,core 6,0.14,1.9,5,0.06,0.64,no,encoder of Z motor
+51,G2,+V,F2,bar,W G2 out,core 1,2.5,5.2,24,1.38,0.46,no,24 V of G2
+52,G2,-V,X0,2.1,W G2 out,core 2,2.5,5.2,24,1.38,0.46,no,zero of G2
+53,F2,1,Xbrakes,1.1,cabinet,blue,0.75,0.5,24,0.93,0.1,no,24 V for brakes
+54,Xbrakes,1.2,KB,24V,W Xbrakes,core 1,1.0,5.2,24,0.93,0.79,no,"relay board, off in a stop"
+55,KB,0V,X0,2.2,W KB,core 1,1.0,5.2,24,0.93,0.79,no,relay board
+56,U1,7 1DO1,KB,IN1,W U1,core 1,0.5,5.2,24,0.0,,no,the drive opens its brake itself
+57,KB,NO1,Z motor brake,+,WM Z motor,core 5,0.5,4.0,24,0.25,0.33,no,brake of Z motor
+58,Z motor brake,-,X0,3.1,WM Z motor,core 6,0.5,1.9,24,0.25,0.15,no,brake of Z motor
+59,Xbrakes,2.1,Z home,1,W Z home,core 1,0.34,1.9,24,0.02,0.02,no,Z home
+60,Z home,2,U1,1 1DI1,W Z home,core 2,0.34,1.9,24,0.02,0.02,no,Z home
+61,U1,MOTOR 4 A+,Arm motor,A+,WM Arm motor,core 1,0.75,1.7,48,3.0,0.55,no,"motor cable of Arm motor, screened"
+62,U1,MOTOR 4 A-,Arm motor,A-,WM Arm motor,core 2,0.75,1.7,48,3.0,0.55,no,"motor cable of Arm motor, screened"
+63,U1,MOTOR 4 B+,Arm motor,B+,WM Arm motor,core 3,0.75,1.7,48,3.0,0.55,no,"motor cable of Arm motor, screened"
+64,U1,MOTOR 4 B-,Arm motor,B-,WM Arm motor,core 4,0.75,1.7,48,3.0,0.55,no,"motor cable of Arm motor, screened"
+65,U1,ENC 4 5 V,Arm motor encoder,5 V,WE Arm motor,core 1,0.14,1.7,5,0.06,0.57,no,encoder of Arm motor
+66,U1,ENC 4 0 V,Arm motor encoder,0 V,WE Arm motor,core 2,0.14,1.7,5,0.06,0.57,no,encoder of Arm motor
+67,U1,ENC 4 A+,Arm motor encoder,A+,WE Arm motor,core 3,0.14,1.7,5,0.06,0.57,no,encoder of Arm motor
+68,U1,ENC 4 A-,Arm motor encoder,A-,WE Arm motor,core 4,0.14,1.7,5,0.06,0.57,no,encoder of Arm motor
+69,U1,ENC 4 B+,Arm motor encoder,B+,WE Arm motor,core 5,0.14,1.7,5,0.06,0.57,no,encoder of Arm motor
+70,U1,ENC 4 B-,Arm motor encoder,B-,WE Arm motor,core 6,0.14,1.7,5,0.06,0.57,no,encoder of Arm motor
+71,Xbrakes,2.2,Arm home,+,W Arm home,core 1,0.34,1.7,24,0.02,0.02,no,Arm home
+72,Arm home,out,U1,16 4DI1,W Arm home,core 2,0.34,1.7,24,0.02,0.02,no,Arm home
+73,Arm home,-,X0,3.2,W Arm home,core 3,0.34,1.7,24,0.02,0.02,no,Arm home
+74,U1,MOTOR 2 A+,Lift motor,A+,WM Lift motor,core 1,0.75,1.6,48,3.0,0.52,no,"motor cable of Lift motor, screened"
+75,U1,MOTOR 2 A-,Lift motor,A-,WM Lift motor,core 2,0.75,1.6,48,3.0,0.52,no,"motor cable of Lift motor, screened"
+76,U1,MOTOR 2 B+,Lift motor,B+,WM Lift motor,core 3,0.75,1.6,48,3.0,0.52,no,"motor cable of Lift motor, screened"
+77,U1,MOTOR 2 B-,Lift motor,B-,WM Lift motor,core 4,0.75,1.6,48,3.0,0.52,no,"motor cable of Lift motor, screened"
+78,U1,ENC 2 5 V,Lift motor encoder,5 V,WE Lift motor,core 1,0.14,1.6,5,0.06,0.53,no,encoder of Lift motor
+79,U1,ENC 2 0 V,Lift motor encoder,0 V,WE Lift motor,core 2,0.14,1.6,5,0.06,0.53,no,encoder of Lift motor
+80,U1,ENC 2 A+,Lift motor encoder,A+,WE Lift motor,core 3,0.14,1.6,5,0.06,0.53,no,encoder of Lift motor
+81,U1,ENC 2 A-,Lift motor encoder,A-,WE Lift motor,core 4,0.14,1.6,5,0.06,0.53,no,encoder of Lift motor
+82,U1,ENC 2 B+,Lift motor encoder,B+,WE Lift motor,core 5,0.14,1.6,5,0.06,0.53,no,encoder of Lift motor
+83,U1,ENC 2 B-,Lift motor encoder,B-,WE Lift motor,core 6,0.14,1.6,5,0.06,0.53,no,encoder of Lift motor
+84,U1,8 2DO1,KB,IN2,W U1,core 2,0.5,5.2,24,0.0,,no,the drive opens its brake itself
+85,KB,NO2,Lift motor brake,+,WM Lift motor,core 5,0.5,4.7,24,0.25,0.38,no,brake of Lift motor
+86,Lift motor brake,-,X0,4.1,WM Lift motor,core 6,0.5,1.6,24,0.25,0.13,no,brake of Lift motor
+87,Xbrakes,3.1,Lift home 1,1,W Lift home 1,core 1,0.34,1.6,24,0.02,0.02,no,Lift home 1
+88,Lift home 1,2,U1,2 2DI1,W Lift home 1,core 2,0.34,1.6,24,0.02,0.02,no,Lift home 1
+89,U1,MOTOR 3 A+,Lift motor 2,A+,WM Lift motor 2,core 1,0.75,2.3,48,3.0,0.75,no,"motor cable of Lift motor 2, screened"
+90,U1,MOTOR 3 A-,Lift motor 2,A-,WM Lift motor 2,core 2,0.75,2.3,48,3.0,0.75,no,"motor cable of Lift motor 2, screened"
+91,U1,MOTOR 3 B+,Lift motor 2,B+,WM Lift motor 2,core 3,0.75,2.3,48,3.0,0.75,no,"motor cable of Lift motor 2, screened"
+92,U1,MOTOR 3 B-,Lift motor 2,B-,WM Lift motor 2,core 4,0.75,2.3,48,3.0,0.75,no,"motor cable of Lift motor 2, screened"
+93,U1,ENC 3 5 V,Lift motor 2 encoder,5 V,WE Lift motor 2,core 1,0.14,2.3,5,0.06,0.77,no,encoder of Lift motor 2
+94,U1,ENC 3 0 V,Lift motor 2 encoder,0 V,WE Lift motor 2,core 2,0.14,2.3,5,0.06,0.77,no,encoder of Lift motor 2
+95,U1,ENC 3 A+,Lift motor 2 encoder,A+,WE Lift motor 2,core 3,0.14,2.3,5,0.06,0.77,no,encoder of Lift motor 2
+96,U1,ENC 3 A-,Lift motor 2 encoder,A-,WE Lift motor 2,core 4,0.14,2.3,5,0.06,0.77,no,encoder of Lift motor 2
+97,U1,ENC 3 B+,Lift motor 2 encoder,B+,WE Lift motor 2,core 5,0.14,2.3,5,0.06,0.77,no,encoder of Lift motor 2
+98,U1,ENC 3 B-,Lift motor 2 encoder,B-,WE Lift motor 2,core 6,0.14,2.3,5,0.06,0.77,no,encoder of Lift motor 2
+99,U1,21 3DO1,KB,IN3,W U1,core 3,0.5,5.2,24,0.0,,no,the drive opens its brake itself
+100,KB,NO3,Lift motor 2 brake,+,WM Lift motor 2,core 5,0.5,4.0,24,0.25,0.33,no,brake of Lift motor 2
+101,Lift motor 2 brake,-,X0,4.2,WM Lift motor 2,core 6,0.5,2.3,24,0.25,0.19,no,brake of Lift motor 2
+102,Xbrakes,3.2,Lift home 2,1,W Lift home 2,core 1,0.34,2.3,24,0.02,0.02,no,Lift home 2
+103,Lift home 2,2,U1,15 3DI1,W Lift home 2,core 2,0.34,2.3,24,0.02,0.02,no,Lift home 2
+104,F3,2,U2,SUPPLY 3 and 4,cabinet,black,0.75,0.5,48,5.0,0.27,no,48 V of U2
+105,F3,zero 2,U2,SUPPLY 6 and 7,cabinet,black,0.75,0.5,48,5.0,0.27,no,"48 V of U2, zero"
+106,U2,housing,PE,2,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
+107,G1,+V,F1,bar,W G1 out,core 1,2.5,5.2,24,5.88,1.99,no,24 V of G1
+108,G1,-V,X0,5.1,W G1 out,core 2,2.5,5.2,24,5.88,1.99,no,zero of G1
+109,F1,1,Xdrives,1.1,cabinet,blue,0.75,0.5,24,0.3,0.03,no,24 V for drives
+110,Xdrives,1.2,U2,SUPPLY 5,cabinet,blue,1.0,0.5,24,0.15,0.01,no,"electronics of the drive, stays on"
+111,Xbrakes,4.1,U2,SUPPLY 2,cabinet,blue,1.0,0.5,24,0.3,0.02,no,"brakes and home switches, off in a stop"
+112,U2,SUPPLY 8,X0,5.2,cabinet,white-blue,1.0,0.5,24,0.45,0.04,no,zero of 24 V
+113,U2,MOTOR 4 A+,X motor,A+,WM X motor,core 1,0.75,1.0,48,3.95,0.43,no,"motor cable of X motor, screened"
+114,U2,MOTOR 4 A-,X motor,A-,WM X motor,core 2,0.75,1.0,48,3.95,0.43,no,"motor cable of X motor, screened"
+115,U2,MOTOR 4 B+,X motor,B+,WM X motor,core 3,0.75,1.0,48,3.95,0.43,no,"motor cable of X motor, screened"
+116,U2,MOTOR 4 B-,X motor,B-,WM X motor,core 4,0.75,1.0,48,3.95,0.43,no,"motor cable of X motor, screened"
+117,U2,ENC 4 5 V,X motor encoder,5 V,WE X motor,core 1,0.14,1.0,5,0.06,0.33,no,encoder of X motor
+118,U2,ENC 4 0 V,X motor encoder,0 V,WE X motor,core 2,0.14,1.0,5,0.06,0.33,no,encoder of X motor
+119,U2,ENC 4 A+,X motor encoder,A+,WE X motor,core 3,0.14,1.0,5,0.06,0.33,no,encoder of X motor
+120,U2,ENC 4 A-,X motor encoder,A-,WE X motor,core 4,0.14,1.0,5,0.06,0.33,no,encoder of X motor
+121,U2,ENC 4 B+,X motor encoder,B+,WE X motor,core 5,0.14,1.0,5,0.06,0.33,no,encoder of X motor
+122,U2,ENC 4 B-,X motor encoder,B-,WE X motor,core 6,0.14,1.0,5,0.06,0.33,no,encoder of X motor
+123,U2,ENC 4 24 V,X home,1,W X home,core 1,0.34,1.0,24,0.02,0.01,no,X home
+124,X home,2,U2,ENC 4 home,W X home,core 2,0.34,1.0,24,0.02,0.01,no,X home
+125,U2,MOTOR 1 A+,Clamp motor,A+,WM Clamp motor,core 1,0.75,1.6,48,3.0,0.52,no,"motor cable of Clamp motor, screened"
+126,U2,MOTOR 1 A-,Clamp motor,A-,WM Clamp motor,core 2,0.75,1.6,48,3.0,0.52,no,"motor cable of Clamp motor, screened"
+127,U2,MOTOR 1 B+,Clamp motor,B+,WM Clamp motor,core 3,0.75,1.6,48,3.0,0.52,no,"motor cable of Clamp motor, screened"
+128,U2,MOTOR 1 B-,Clamp motor,B-,WM Clamp motor,core 4,0.75,1.6,48,3.0,0.52,no,"motor cable of Clamp motor, screened"
+129,U2,ENC 1 5 V,Clamp motor encoder,5 V,WE Clamp motor,core 1,0.14,1.6,5,0.06,0.53,no,encoder of Clamp motor
+130,U2,ENC 1 0 V,Clamp motor encoder,0 V,WE Clamp motor,core 2,0.14,1.6,5,0.06,0.53,no,encoder of Clamp motor
+131,U2,ENC 1 A+,Clamp motor encoder,A+,WE Clamp motor,core 3,0.14,1.6,5,0.06,0.53,no,encoder of Clamp motor
+132,U2,ENC 1 A-,Clamp motor encoder,A-,WE Clamp motor,core 4,0.14,1.6,5,0.06,0.53,no,encoder of Clamp motor
+133,U2,ENC 1 B+,Clamp motor encoder,B+,WE Clamp motor,core 5,0.14,1.6,5,0.06,0.53,no,encoder of Clamp motor
+134,U2,ENC 1 B-,Clamp motor encoder,B-,WE Clamp motor,core 6,0.14,1.6,5,0.06,0.53,no,encoder of Clamp motor
+135,U2,ENC 1 24 V,Clamp home 1,1,W Clamp home 1,core 1,0.34,1.6,24,0.02,0.02,no,Clamp home 1
+136,Clamp home 1,2,U2,ENC 1 home,W Clamp home 1,core 2,0.34,1.6,24,0.02,0.02,no,Clamp home 1
+137,U2,MOTOR 2 A+,Clamp motor 2,A+,WM Clamp motor 2,core 1,0.75,2.0,48,3.0,0.65,no,"motor cable of Clamp motor 2, screened"
+138,U2,MOTOR 2 A-,Clamp motor 2,A-,WM Clamp motor 2,core 2,0.75,2.0,48,3.0,0.65,no,"motor cable of Clamp motor 2, screened"
+139,U2,MOTOR 2 B+,Clamp motor 2,B+,WM Clamp motor 2,core 3,0.75,2.0,48,3.0,0.65,no,"motor cable of Clamp motor 2, screened"
+140,U2,MOTOR 2 B-,Clamp motor 2,B-,WM Clamp motor 2,core 4,0.75,2.0,48,3.0,0.65,no,"motor cable of Clamp motor 2, screened"
+141,U2,ENC 2 5 V,Clamp motor 2 encoder,5 V,WE Clamp motor 2,core 1,0.14,2.0,5,0.06,0.67,no,encoder of Clamp motor 2
+142,U2,ENC 2 0 V,Clamp motor 2 encoder,0 V,WE Clamp motor 2,core 2,0.14,2.0,5,0.06,0.67,no,encoder of Clamp motor 2
+143,U2,ENC 2 A+,Clamp motor 2 encoder,A+,WE Clamp motor 2,core 3,0.14,2.0,5,0.06,0.67,no,encoder of Clamp motor 2
+144,U2,ENC 2 A-,Clamp motor 2 encoder,A-,WE Clamp motor 2,core 4,0.14,2.0,5,0.06,0.67,no,encoder of Clamp motor 2
+145,U2,ENC 2 B+,Clamp motor 2 encoder,B+,WE Clamp motor 2,core 5,0.14,2.0,5,0.06,0.67,no,encoder of Clamp motor 2
+146,U2,ENC 2 B-,Clamp motor 2 encoder,B-,WE Clamp motor 2,core 6,0.14,2.0,5,0.06,0.67,no,encoder of Clamp motor 2
+147,U2,ENC 2 24 V,Clamp home 2,1,W Clamp home 2,core 1,0.34,2.0,24,0.02,0.02,no,Clamp home 2
+148,Clamp home 2,2,U2,ENC 2 home,W Clamp home 2,core 2,0.34,2.0,24,0.02,0.02,no,Clamp home 2
+149,U2,MOTOR 3 A+,Disc motor,A+,WM Disc motor,core 1,0.75,1.4,48,3.0,0.46,no,"motor cable of Disc motor, screened"
+150,U2,MOTOR 3 A-,Disc motor,A-,WM Disc motor,core 2,0.75,1.4,48,3.0,0.46,no,"motor cable of Disc motor, screened"
+151,U2,MOTOR 3 B+,Disc motor,B+,WM Disc motor,core 3,0.75,1.4,48,3.0,0.46,no,"motor cable of Disc motor, screened"
+152,U2,MOTOR 3 B-,Disc motor,B-,WM Disc motor,core 4,0.75,1.4,48,3.0,0.46,no,"motor cable of Disc motor, screened"
+153,U2,ENC 3 5 V,Disc motor encoder,5 V,WE Disc motor,core 1,0.14,1.4,5,0.06,0.47,no,encoder of Disc motor
+154,U2,ENC 3 0 V,Disc motor encoder,0 V,WE Disc motor,core 2,0.14,1.4,5,0.06,0.47,no,encoder of Disc motor
+155,U2,ENC 3 A+,Disc motor encoder,A+,WE Disc motor,core 3,0.14,1.4,5,0.06,0.47,no,encoder of Disc motor
+156,U2,ENC 3 A-,Disc motor encoder,A-,WE Disc motor,core 4,0.14,1.4,5,0.06,0.47,no,encoder of Disc motor
+157,U2,ENC 3 B+,Disc motor encoder,B+,WE Disc motor,core 5,0.14,1.4,5,0.06,0.47,no,encoder of Disc motor
+158,U2,ENC 3 B-,Disc motor encoder,B-,WE Disc motor,core 6,0.14,1.4,5,0.06,0.47,no,encoder of Disc motor
+159,U2,ENC 3 24 V,Disc home,+,W Disc home,core 1,0.34,1.4,24,0.02,0.01,no,Disc home
+160,Disc home,out,U2,ENC 3 home,W Disc home,core 2,0.34,1.4,24,0.02,0.01,no,Disc home
+161,Disc home,-,U2,ENC 3 0 V,W Disc home,core 3,0.34,1.4,24,0.02,0.01,no,Disc home
+162,F3,3,U3,SUPPLY 3 and 4,cabinet,black,0.75,0.5,48,5.0,0.27,no,48 V of U3
+163,F3,zero 3,U3,SUPPLY 6 and 7,cabinet,black,0.75,0.5,48,5.0,0.27,no,"48 V of U3, zero"
+164,U3,housing,PE,3,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
+165,Xdrives,2.1,U3,SUPPLY 5,cabinet,blue,1.0,0.5,24,0.15,0.01,no,"electronics of the drive, stays on"
+166,Xbrakes,4.2,U3,SUPPLY 2,cabinet,blue,1.0,0.5,24,0.3,0.02,no,"brakes and home switches, off in a stop"
+167,U3,SUPPLY 8,X0,6.1,cabinet,white-blue,1.0,0.5,24,0.45,0.04,no,zero of 24 V
+168,U3,MOTOR 1 A+,Y motor,A+,WM Y motor,core 1,0.75,2.1,48,3.95,0.9,no,"motor cable of Y motor, screened"
+169,U3,MOTOR 1 A-,Y motor,A-,WM Y motor,core 2,0.75,2.1,48,3.95,0.9,no,"motor cable of Y motor, screened"
+170,U3,MOTOR 1 B+,Y motor,B+,WM Y motor,core 3,0.75,2.1,48,3.95,0.9,no,"motor cable of Y motor, screened"
+171,U3,MOTOR 1 B-,Y motor,B-,WM Y motor,core 4,0.75,2.1,48,3.95,0.9,no,"motor cable of Y motor, screened"
+172,U3,ENC 1 5 V,Y motor encoder,5 V,WE Y motor,core 1,0.14,2.1,5,0.06,0.7,no,encoder of Y motor
+173,U3,ENC 1 0 V,Y motor encoder,0 V,WE Y motor,core 2,0.14,2.1,5,0.06,0.7,no,encoder of Y motor
+174,U3,ENC 1 A+,Y motor encoder,A+,WE Y motor,core 3,0.14,2.1,5,0.06,0.7,no,encoder of Y motor
+175,U3,ENC 1 A-,Y motor encoder,A-,WE Y motor,core 4,0.14,2.1,5,0.06,0.7,no,encoder of Y motor
+176,U3,ENC 1 B+,Y motor encoder,B+,WE Y motor,core 5,0.14,2.1,5,0.06,0.7,no,encoder of Y motor
+177,U3,ENC 1 B-,Y motor encoder,B-,WE Y motor,core 6,0.14,2.1,5,0.06,0.7,no,encoder of Y motor
+178,U3,ENC 1 24 V,Y home,1,W Y home,core 1,0.34,2.1,24,0.02,0.02,no,Y home
+179,Y home,2,U3,ENC 1 home,W Y home,core 2,0.34,2.1,24,0.02,0.02,no,Y home
+180,G4,+V,U4,DC+,cabinet,black,6,0.5,48,29.17,0.2,no,"48 V of U4, the supply limits it to 36 A"
+181,G4,-V,U4,DC-,cabinet,black,6,0.5,48,29.17,0.2,no,"48 V of U4, zero"
+182,U4,motor A,Spindle motor,A,WM Spindle motor,core 1,6,1.7,48,31.0,0.71,no,"motor cable of Spindle motor, screened"
+183,U4,motor B,Spindle motor,B,WM Spindle motor,core 2,6,1.7,48,31.0,0.71,no,"motor cable of Spindle motor, screened"
+184,U4,motor C,Spindle motor,C,WM Spindle motor,core 3,6,1.7,48,31.0,0.71,no,"motor cable of Spindle motor, screened"
+185,U4,encoder 5 V,Spindle sensor,5 V,WE Spindle sensor,core 1,0.14,1.8,5,0.05,0.5,no,angle of Spindle motor
+186,U4,encoder 0 V,Spindle sensor,0 V,WE Spindle sensor,core 2,0.14,1.8,5,0.05,0.5,no,angle of Spindle motor
+187,U4,encoder CS,Spindle sensor,CS,WE Spindle sensor,core 3,0.14,1.8,5,0.05,0.5,no,angle of Spindle motor
+188,U4,encoder SCK,Spindle sensor,SCK,WE Spindle sensor,core 4,0.14,1.8,5,0.05,0.5,no,angle of Spindle motor
+189,U4,encoder MISO,Spindle sensor,MISO,WE Spindle sensor,core 5,0.14,1.8,5,0.05,0.5,no,angle of Spindle motor
+190,U4,encoder MOSI,Spindle sensor,MOSI,WE Spindle sensor,core 6,0.14,1.8,5,0.05,0.5,no,angle of Spindle motor
+191,U4,brake R,Spindle brake resistor,R,cabinet,black,2.5,0.5,48,0.4,0.01,no,"brake resistor, 25 A for a moment"
+192,U4,brake S,Spindle brake resistor,S,cabinet,black,2.5,0.5,48,0.4,0.01,no,"brake resistor, 25 A for a moment"
+193,G5,+V,U5,DC+,cabinet,black,1.5,0.5,48,10.42,0.28,no,"48 V of U5, the supply limits it to 12 A"
+194,G5,-V,U5,DC-,cabinet,black,1.5,0.5,48,10.42,0.28,no,"48 V of U5, zero"
+195,U5,motor A,Suction motor,A,WM Suction motor,core 1,1.5,1.3,48,11.0,0.77,no,"motor cable of Suction motor, screened"
+196,U5,motor B,Suction motor,B,WM Suction motor,core 2,1.5,1.3,48,11.0,0.77,no,"motor cable of Suction motor, screened"
+197,U5,motor C,Suction motor,C,WM Suction motor,core 3,1.5,1.3,48,11.0,0.77,no,"motor cable of Suction motor, screened"
+198,F1,2,Xmodules,1.1,cabinet,blue,0.75,0.5,24,0.45,0.05,no,24 V for modules
+199,Xmodules,1.2,M1,+,cabinet,blue,0.75,0.5,24,0.1,0.01,no,supply of M1
+200,M1,-,X0,6.2,cabinet,white-blue,0.75,0.5,24,0.1,0.01,no,supply of M1
+201,PC4,USB 2,M1,USB,W USB CAN,core 1,cable,5.2,5,0.0,,no,CAN adapter
+202,Xmodules,2.1,M2,+,cabinet,blue,0.75,0.5,24,0.1,0.01,no,supply of M2
+203,M2,-,X0,7.1,cabinet,white-blue,0.75,0.5,24,0.1,0.01,no,supply of M2
+204,A20,2A,M2,A,W bus,core 1,0.25,5.2,5,0.0,,no,"RS485 line 2, address 2"
+205,A20,2B,M2,B,W bus,core 2,0.25,5.2,5,0.0,,no,"RS485 line 2, address 2"
+206,Xmodules,2.2,M3,+,cabinet,blue,0.75,0.5,24,0.1,0.01,no,supply of M3
+207,M3,-,X0,7.2,cabinet,white-blue,0.75,0.5,24,0.1,0.01,no,supply of M3
+208,M2,A,M3,A,cabinet,white,0.25,0.5,5,0.0,,no,"RS485 line 2, address 3"
+209,M2,B,M3,B,cabinet,brown,0.25,0.5,5,0.0,,no,"RS485 line 2, address 3"
+210,Xmodules,3.1,M4,+,cabinet,blue,0.75,0.5,24,0.1,0.01,no,supply of M4
+211,M4,-,X0,8.1,cabinet,white-blue,0.75,0.5,24,0.1,0.01,no,supply of M4
+212,M3,A,M4,A,cabinet,white,0.25,0.5,5,0.0,,no,"RS485 line 2, address 4"
+213,M3,B,M4,B,cabinet,brown,0.25,0.5,5,0.0,,no,"RS485 line 2, address 4"
+214,M1,CANH,U4,CANH,cabinet,blue,0.25,0.5,5,0.0,,no,speed
+215,M1,CANL,U4,CANL,cabinet,blue,0.25,0.5,5,0.0,,no,speed
+216,M1,GND,U4,GND,cabinet,blue,0.25,0.5,5,0.0,,no,speed
+217,F1,3,Xsensors,1.1,cabinet,blue,0.75,0.5,24,0.56,0.06,no,24 V for sensors
+218,Xsensors,1.2,Tool setter,1,W Tool setter,core 1,0.34,1.4,24,0.02,0.01,no,touched
+219,Tool setter,2,X1,1,W Tool setter,core 2,0.34,1.4,24,0.02,0.01,no,touched
+220,X1,1,M2,1,cabinet,blue,0.5,0.5,24,0.02,0.0,no,touched
+221,F1,4,Radiator fan drive,+,cabinet,blue,0.75,0.5,24,1.4,0.15,no,24 V of Radiator fan drive
+222,Radiator fan drive,-,X0,8.2,cabinet,white-blue,0.75,0.5,24,1.4,0.15,no,"24 V of Radiator fan drive, zero"
+223,Radiator fan drive,U,Radiator fan,U,WM Radiator fan,core 1,0.75,1.2,24,1.4,0.36,no,motor cable of Radiator fan
+224,Radiator fan drive,V,Radiator fan,V,WM Radiator fan,core 2,0.75,1.2,24,1.4,0.36,no,motor cable of Radiator fan
+225,Radiator fan drive,W,Radiator fan,W,WM Radiator fan,core 3,0.75,1.2,24,1.4,0.36,no,motor cable of Radiator fan
+226,Radiator fan drive,5 V,Radiator fan,5 V,WE Radiator fan,core 1,0.14,1.2,5,0.02,0.13,no,angle of Radiator fan
+227,Radiator fan drive,0 V,Radiator fan,0 V,WE Radiator fan,core 2,0.14,1.2,5,0.02,0.13,no,angle of Radiator fan
+228,Radiator fan drive,H1,Radiator fan,H1,WE Radiator fan,core 3,0.14,1.2,5,0.02,0.13,no,angle of Radiator fan
+229,Radiator fan drive,H2,Radiator fan,H2,WE Radiator fan,core 4,0.14,1.2,5,0.02,0.13,no,angle of Radiator fan
+230,Radiator fan drive,H3,Radiator fan,H3,WE Radiator fan,core 5,0.14,1.2,5,0.02,0.13,no,angle of Radiator fan
+231,M2,9,Radiator fan drive,EN,cabinet,blue,0.5,0.5,24,0.02,0.0,no,run
+232,Radiator fan drive,PG,M2,2,cabinet,blue,0.5,0.5,24,0.02,0.0,no,turns
+233,F1,5,Water pump drive,+,cabinet,blue,0.75,0.5,24,1.6,0.17,no,24 V of Water pump drive
+234,Water pump drive,-,X0,9.1,cabinet,white-blue,0.75,0.5,24,1.6,0.17,no,"24 V of Water pump drive, zero"
+235,Water pump drive,U,Water pump,U,WM Water pump,core 1,0.75,1.1,24,1.6,0.38,no,motor cable of Water pump
+236,Water pump drive,V,Water pump,V,WM Water pump,core 2,0.75,1.1,24,1.6,0.38,no,motor cable of Water pump
+237,Water pump drive,W,Water pump,W,WM Water pump,core 3,0.75,1.1,24,1.6,0.38,no,motor cable of Water pump
+238,Water pump drive,5 V,Water pump,5 V,WE Water pump,core 1,0.14,1.1,5,0.02,0.12,no,angle of Water pump
+239,Water pump drive,0 V,Water pump,0 V,WE Water pump,core 2,0.14,1.1,5,0.02,0.12,no,angle of Water pump
+240,Water pump drive,H1,Water pump,H1,WE Water pump,core 3,0.14,1.1,5,0.02,0.12,no,angle of Water pump
+241,Water pump drive,H2,Water pump,H2,WE Water pump,core 4,0.14,1.1,5,0.02,0.12,no,angle of Water pump
+242,Water pump drive,H3,Water pump,H3,WE Water pump,core 5,0.14,1.1,5,0.02,0.12,no,angle of Water pump
+243,M2,10,Water pump drive,EN,cabinet,blue,0.5,0.5,24,0.02,0.0,no,run
+244,Water pump drive,PG,M2,3,cabinet,blue,0.5,0.5,24,0.02,0.0,no,turns
+245,F2,2,Xvalves,1.1,cabinet,blue,0.75,0.5,24,0.7,0.08,no,24 V for valves
+246,Xvalves,1.2,Air valves drawbar,+,W Air valves drawbar,core 1,0.5,1.5,24,0.13,0.06,no,let the tool go
+247,Air valves drawbar,-,M2,11,W Air valves drawbar,core 2,0.5,1.5,24,0.13,0.06,no,let the tool go
+248,Xvalves,2.1,Air valves cone air,+,W Air valves cone air,core 1,0.5,1.5,24,0.13,0.06,no,open
+249,Air valves cone air,-,M2,12,W Air valves cone air,core 2,0.5,1.5,24,0.13,0.06,no,open
+250,Xvalves,2.2,Air valves seal air,+,W Air valves seal air,core 1,0.5,1.5,24,0.13,0.06,no,open
+251,Air valves seal air,-,M2,13,W Air valves seal air,core 2,0.5,1.5,24,0.13,0.06,no,open
+252,Xvalves,3.1,Oil mist unit,+,W Oil mist unit,core 1,0.5,1.3,24,0.13,0.05,no,open
+253,Oil mist unit,-,M2,14,W Oil mist unit,core 2,0.5,1.3,24,0.13,0.05,no,open
+254,U4,CANH,U5,CANH,cabinet,blue,0.25,0.5,5,0.0,,no,speed
+255,U4,CANL,U5,CANL,cabinet,blue,0.25,0.5,5,0.0,,no,speed
+256,U4,GND,U5,GND,cabinet,blue,0.25,0.5,5,0.0,,no,speed
+257,F1,6,Xoutputs,1.1,cabinet,blue,0.75,0.5,24,0.97,0.11,no,24 V for outputs
+258,Xoutputs,1.2,Stack light,+,W Stack light,core 1,0.5,2.0,24,0.2,0.13,no,"red, stopped by a fault"
+259,Stack light,red,M2,15,W Stack light,core 2,0.5,2.0,24,0.2,0.13,no,"red, stopped by a fault"
+260,Stack light,yellow,M2,16,W Stack light,core 3,0.5,2.0,24,0.2,0.13,no,"yellow, wants a person"
+261,Stack light,green,M3,9,W Stack light,core 4,0.5,2.0,24,0.2,0.13,no,"green, works"
+262,Xsensors,2.1,K25,11,W state,core 1,0.5,5.2,24,0.02,0.03,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+263,K25,14,M2,4,W state,core 2,0.5,5.2,24,0.02,0.03,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+264,Xsensors,2.2,K21,13,W state,core 3,0.5,5.2,24,0.02,0.03,no,1 while both contactors of the cell are closed
+265,K21,14,K22,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+266,K22,14,M2,5,W state,core 4,0.5,5.2,24,0.02,0.03,no,1 while both contactors of the cell are closed
+267,Xsensors,3.1,Cabinet thermometer,+,cabinet,,0.34,0.5,24,0.02,0.0,no,C
+268,Cabinet thermometer,out,M4,1,cabinet,blue,0.5,0.5,24,0.02,0.0,no,C
+269,Xoutputs,2.1,Cabinet fan,+,cabinet,blue,0.5,0.5,24,0.25,0.04,no,run
+270,Cabinet fan,-,M3,10,cabinet,blue,0.5,0.5,24,0.25,0.04,no,run
+271,Xsensors,3.2,Air pressure,1,W Air pressure,core 1,0.34,1.5,24,0.02,0.01,no,1 above 6 bar on the side of the mill
+272,Air pressure,2,X1,2,W Air pressure,core 2,0.34,1.5,24,0.02,0.01,no,1 above 6 bar on the side of the mill
+273,X1,2,M2,6,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 above 6 bar on the side of the mill
+274,Xsensors,4.1,Suction switch,1,W Suction switch,core 1,0.34,1.4,24,0.02,0.01,no,1 while air flows through the filter
+275,Suction switch,2,X1,3,W Suction switch,core 2,0.34,1.4,24,0.02,0.01,no,1 while air flows through the filter
+276,X1,3,M2,7,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while air flows through the filter
+277,Xsensors,4.2,Filter thermostat,1,W Filter thermostat,core 1,0.34,1.4,24,0.02,0.01,no,1 while the filter is cooler than 70 C
+278,Filter thermostat,2,X1,4,W Filter thermostat,core 2,0.34,1.4,24,0.02,0.01,no,1 while the filter is cooler than 70 C
+279,X1,4,M2,8,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the filter is cooler than 70 C
+280,Xsensors,5.1,Bin code 1,1,W Bin code 1,core 1,0.34,1.2,24,0.02,0.01,no,1 when the bin for aluminium stands in
+281,Bin code 1,2,X1,5,W Bin code 1,core 2,0.34,1.2,24,0.02,0.01,no,1 when the bin for aluminium stands in
+282,X1,5,M3,1,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the bin for aluminium stands in
+283,Xsensors,5.2,Bin code 2,1,W Bin code 2,core 1,0.34,1.2,24,0.02,0.01,no,1 when the bin for steel stands in
+284,Bin code 2,2,X1,6,W Bin code 2,core 2,0.34,1.2,24,0.02,0.01,no,1 when the bin for steel stands in
+285,X1,6,M3,2,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the bin for steel stands in
+286,Xsensors,6.1,Tool released,+,W Tool released,core 1,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
+287,Tool released,-,X0,9.2,W Tool released,core 2,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
+288,Tool released,out,X1,7,W Tool released,core 3,0.34,1.9,24,0.02,0.02,no,1 while the drawbar is pushed down
+289,X1,7,M3,3,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the drawbar is pushed down
+290,Xsensors,6.2,Tool held,+,W Tool held,core 1,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
+291,Tool held,-,X0,10.1,W Tool held,core 2,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
+292,Tool held,out,X1,8,W Tool held,core 3,0.34,1.9,24,0.02,0.02,no,1 while the drawbar stands high and holds a tool
+293,X1,8,M3,4,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while the drawbar stands high and holds a tool
+294,Xsensors,7.1,Pallet sensor,+,W Pallet sensor,core 1,0.34,1.8,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
+295,Pallet sensor,-,X0,10.2,W Pallet sensor,core 2,0.34,1.8,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
+296,Pallet sensor,out,X1,9,W Pallet sensor,core 3,0.34,1.8,24,0.02,0.02,no,1 while a pallet lies on the level in front of the arm
+297,X1,9,M3,5,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while a pallet lies on the level in front of the arm
+298,Xsensors,7.2,Pallet seated,1,W Pallet seated,core 1,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
+299,Pallet seated,2,X1,10,W Pallet seated,core 2,0.34,1.5,24,0.02,0.01,no,1 when the pallet touches the end of the lips
+300,X1,10,M3,6,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 when the pallet touches the end of the lips
+301,Xsensors,8.1,Spindle water,1,W Spindle water,core 1,0.34,1.1,24,0.02,0.01,no,1 while water flows
+302,Spindle water,2,X1,11,W Spindle water,core 2,0.34,1.1,24,0.02,0.01,no,1 while water flows
+303,X1,11,M3,7,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while water flows
+304,Xoutputs,2.2,Work light,+,W Work light,core 1,0.5,1.7,24,0.42,0.23,no,light
+305,Work light,-,M3,11,W Work light,core 2,0.5,1.7,24,0.42,0.23,no,light
+306,Xvalves,3.2,Air vent,+,W Air vent,core 1,0.5,1.5,24,0.13,0.06,yes,"open while both contactors are in, vents in a stop"
+307,Air vent,-,X0,11.1,W Air vent,core 2,0.5,1.5,24,0.13,0.06,yes,"open while both contactors are in, vents in a stop"
+308,A11,13,XA,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
+309,XA,21,Pallet hatch lock,door 1,WB Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
+310,Pallet hatch lock,door 2,XA,22,WB Pallet hatch lock,core 2,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
+311,XA,22,A11,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
+312,A11,14,XA,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 2"
+313,XA,23,Pallet hatch lock,bolt 1,WB Pallet hatch lock,core 3,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 2"
+314,Pallet hatch lock,bolt 2,XA,24,WB Pallet hatch lock,core 4,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 2"
+315,XA,24,A11,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 2"
+316,A11,15,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 1"
+317,XA,25,Chip hatch lock,door 1,WB Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 1"
+318,Chip hatch lock,door 2,XA,26,WB Chip hatch lock,core 2,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 1"
+319,XA,26,A11,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 1"
+320,A11,16,XA,27,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
+321,XA,27,Chip hatch lock,bolt 1,WB Chip hatch lock,core 3,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
+322,Chip hatch lock,bolt 2,XA,28,WB Chip hatch lock,core 4,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
+323,XA,28,A11,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
+324,X24B,+,XA,29,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+325,XA,29,Open button,11,WO Open button,core 1,0.5,4.9,24,0.12,0.2,yes,open button not pressed
+326,Open button,12,XA,30,WO Open button,core 2,0.5,4.9,24,0.12,0.2,yes,open button not pressed
+327,XA,30,Open button 2,11,WO Open button 2,core 1,0.5,5.5,24,0.12,0.22,yes,open button not pressed
+328,Open button 2,12,XA,31,WO Open button 2,core 2,0.5,5.5,24,0.12,0.22,yes,open button not pressed
+329,XA,31,A13,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+330,A11,5,K21,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K21
+331,K21,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K21
+332,A11,6,K22,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K22
+333,K22,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K22
+334,X24B,+,K21,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+335,K21,22,K22,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+336,K22,22,A11,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+337,A11,9,K23,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K23
+338,K23,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K23
+339,A11,10,K24,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K24
+340,K24,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K24
+341,X24B,+,K23,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+342,K23,12,K24,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+343,K24,12,A11,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+344,K22,22,K23,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+345,K23,24,K24,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+346,K24,24,XA,32,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+347,XA,32,Open button,13,WY Open button,core 1,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+348,Open button,14,XA,33,WY Open button,core 2,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+349,XA,33,Pallet hatch lock,E1,WY Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, alone in a cable with earthed screen"
+350,Pallet hatch lock,E2,XA,34,WB Pallet hatch lock,core 5,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, zero"
+351,XA,34,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Pallet hatch lock, zero"
+352,XA,32,XA,35,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
+353,XA,35,Open button 2,13,WY Open button 2,core 1,0.5,5.5,24,0.12,0.22,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+354,Open button 2,14,XA,36,WY Open button 2,core 2,0.5,5.5,24,0.12,0.22,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+355,XA,36,Chip hatch lock,E1,WY Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, alone in a cable with earthed screen"
+356,Chip hatch lock,E2,XA,37,WB Chip hatch lock,core 5,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, zero"
+357,XA,37,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Chip hatch lock, zero"
+358,A11,8,K25,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+359,K25,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+360,K24,12,XA,38,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+361,XA,38,Reset button,13,WR,core 1,0.5,4.9,24,0.12,0.2,yes,reset
+362,Reset button,14,XA,39,WR,core 2,0.5,4.9,24,0.12,0.2,yes,reset
+363,XA,39,A13,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+364,cell frame,M6,PE,4,WPE cell frame,green-yellow,6,1.6,0,0.0,,no,earth
+365,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.8,0,0.0,,no,earth
+366,Cabinet door,lug,PE,6,WPE Cabinet door,green-yellow,6,1.1,0,0.0,,no,earth
+367,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.0,0,0.0,,no,earth
+368,Chip bin,lug,PE,8,WPE Chip bin,green-yellow,6,1.2,0,0.0,,no,earth
+369,Housing front,lug,PE,9,WPE Housing front,green-yellow,6,1.7,0,0.0,,no,earth
+370,Housing left,lug,PE,10,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
+371,Housing right,lug,PE,11,WPE Housing right,green-yellow,6,1.9,0,0.0,,no,earth
+372,Housing roof,lug,PE,12,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
+373,PE,main,PEC,main 2,WPE cell,green-yellow,10,5.2,0,0.0,,no,earth of the cell
+374,Motors U7,OUT,U1,IN,WN U1,core 1,cable,3.5,5,0.0,,no,EtherCAT from drive to drive
+375,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+376,U2,OUT,U3,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive

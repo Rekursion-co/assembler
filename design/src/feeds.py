@@ -631,6 +631,69 @@ def scale():
     return [m]
 
 
+def cell_seat():
+    """The one load cell that the control program of the first line reads. The block of the study was screwed between nose and slide and carried the force itself."""
+    x, y = 1000.0, 2292.5
+    m = one(
+        'A-Datum-press_cell_seat',
+        'A-Datum-press',
+        'Load cell',
+        'ram',
+        'The nose pushes on a plunger, the plunger on the button of the cell, and the cell on the slide. No other way for the force: 0.2 mm of air stay between nose and cover. The cell stands 890 N, the drive may push with 350 N.',
+        [],
+    )
+    m.replaces = []  # the cell stays on the order list, Parts/choice.csv
+    S3 = [
+        (x + 10.4, y - 10.4),
+        (x + 10.4, y + 10.4),
+        (x - 10.4, y + 10.4),
+    ]  # the fourth corner has a screw of a bracket
+    m.add(
+        'housing',
+        cut(
+            box(x - 14, x + 14, y - 14, y + 14, 638.4, 648),
+            hz(20.0, x, y, 638, 645.4),
+            box(x, x + 15, y - 4, y + 4, 638, 645.4),
+            *(hz(3.4, *p, 638, 649) for p in S3),
+        ),
+        AL + ', milled',
+        'Seat for the cell, 7 mm deep, its floor flat to 0.02 mm. The slot lets the cable out.',
+    )
+    m.add('cell', hz(19.7, x, y, 640.45, 645.4), BU, '', buy=True)
+    m.add(
+        'plunger',
+        cut(
+            fuse(hz(19.6, x, y, 638.45, 640.45), hz(11.98, x, y, 635.0, 638.46)),
+            hz(4.2, x, y, 634, 639.2),
+        ),
+        'steel C45, turned',
+        'M5 thread for the stud of the nose, 4 mm deep. Turn the upper face last: it lies on the button. Grease the shaft.',
+    )
+    m.add(
+        'cover',
+        cut(
+            box(x - 14, x + 14, y - 14, y + 14, 635.2, 638.4),
+            hz(12.03, x, y, 634, 640),
+            *(hz(3.4, *p, 634, 640) for p in S3),
+            *(Part.makeCone(3.6, 1.7, 1.9, V(*p, 635.19)) for p in S3),
+        ),
+        'steel, bright flat 30x4',
+        'Guides the plunger and holds it when the ram goes up. The heads sit 0.4 mm deep, so that a screw M3x16 takes 3.6 mm of thread in the slide.',
+    )
+    m.may |= {('plunger', 'cell'), ('plunger', 'cover')}
+    m.screws['M3x16 countersunk'] += 3
+    [m.hole('Driven slide', 'z', (*p, 648.0), 2.5, 4.2, 'M3 thread, 4 deep, seat of the load cell') for p in S3]
+    m.hole(
+        'Exchange nose',
+        'z',
+        (x, y, 635.0),
+        5.0,
+        3.8,
+        'stud M5 only 3.8 long: it must not touch the floor of the plunger',
+    )
+    return [m]
+
+
 def oven_fan():
     x, y = 1000.0, 2403.75
     f = F(2, x, y)
@@ -3848,6 +3911,7 @@ FEEDS = [
     scrap_belts,
     forks,
     scale,
+    cell_seat,
     oven_fan,
     chip_feeder,
     cups,
