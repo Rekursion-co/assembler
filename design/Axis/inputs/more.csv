@@ -3,17 +3,17 @@ aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
 steel,0,2.6,kg,the same
 trays,3,18,cell,"three more trays, 3.5 kg of aluminium each, so that people fill them while the cell works. Own parts"
 plugs of the trays,5,9,cell,"contact plate, cables and two plugs on each tray"
-nests,81,2.5,cell,"plastic nests for each kind of axis, printed, about 100 g. Guess"
+nests,81,1.6,cell,"similar: 100 g of PETG, ThriftyMake US$15.99 per kg. Material only. https://www.matterhackers.com/store/c/thriftymake-filament/thriftymake-petg seen 28 December 2026"
 screw plates and combs,10,4,cell,own parts
-ground edges,4,22,cell,"steel strip 1.5 x 20 x 640 mm on an aluminium bar, for four widths of rail. Guess"
-step drives,3,42,cell,"three boards for four motors each, as electronics/D4. Guess for the parts"
-drive for the motor under test,1,90,cell,"for the servo motors of the axes, up to 400 W, with a readable current. Guess"
+ground edges,4,36.29,cell,"similar: Two plates of ground tool steel 1.5x100x500 GBP 43.99 without tax, cut into strips for four edges, and 0.69 kg of aluminium each at 48.9 PLN per kg (ebmia.pl). 500 long, so two pieces for 640. https://cromwell.co.uk/shop/materials-maintenance-and-standard-parts/ground-flat-stock/1-5mmx100mmx500mm-groundflat-stock/p/IND4133210L seen 28 December 2026"
+step drives,3,38.97,cell,"similar: Our own board D4 from electronics/D4: US$38.97 at a board house, from its parts list read on 2026-12-26. I checked four main parts on lcsc.com, three agree. The bare board and the assembly are similar prices. https://www.lcsc.com/product-detail/C2970837.html seen 28 December 2026"
+drive for the motor under test,1,149,cell,"similar: ODrive S1, 48 V, reads the current. US$149.00 read in a search result, the shop itself refused automated reading. https://shop.odriverobotics.com/products/odrive-s1 seen 28 December 2026"
 controller,1,95,cell,"small computer with a touch screen, as in the line"
 input board,1,35,cell,"probe, two torque rings, switches, temperature"
-supply 48 V 240 W,1,58,cell,"Mean Well without a fan. Guess"
-stop relay and locks,1,120,cell,guess
-cables,1,110,cell,guess
-screws and pins,1,60,cell,guess
-bits,8,2,line,a bit lasts for 2000 screws. Guess
-"grease, wipes, labels",1,25,line,guess
-share of the lift,1,490,lift,"what design/Lift costs more so that it also reaches this cell"
+supply 48 V 240 W,1,75.45,cell,"similar: Mean Well UHP-350-48, no fan, 350 W and not 240 W, 312 PLN net. NDR-240-48 was seen at US$69 in a search result only. https://www.ebmia.pl/zasilacze-impulsowe/268324-zasilacz-impulsowy-uhp-350-48-meanwell-350w-48v-73a.html seen 28 December 2026"
+stop relay and locks,1,159,cell,"similar: Sum: Phoenix PSR-MS60 stop relay EUR 118.30 and stop button Schneider XALK178F EUR 30.30, automation24, without tax. The locks stand in the hatch lines and are not counted again. https://www.automation24.com/safety-relays seen 28 December 2026"
+cables,1,166,cell,"similar: Sum for 11 motors with 3 m each, 5 sensor cables, 5 m of mains: shielded LIYCY 4x0.75 8.15 and 4x0.5 8.79 PLN net per m for each motor; M8 sensor cables Murrelektronik EUR 5.00 (2 m) or 6.40 (5 m), automation24; mains cable OMY 3x1.5 3.33 PLN per m. Lengths ar. https://www.ebmia.pl/sterownicze/42812-przewod-ekranowany-liycy-4x05mm2.html seen 28 December 2026"
+screws and pins,1,52.39,cell,"similar: As Gauge (packs at ebmia.pl, net PLN: M3x16 5.43, M4x20 9.52, M5x25 34.33, M6x20 38.69 for 100 each, pins 2.5x20 16.62 and 5x32 29.28 for 100, washers 5), and M4x14 10.30, M4x18 12.56, pins 6x45 45.40. How many are needed is not in the batch, the packs are my . https://www.ebmia.pl/m3-m14/56812-sruba-din-912-m4x20-klasa-88-stal-bez-pokrycia.html seen 28 December 2026"
+bits,8,1.85,line,"similar: Wera box of 20 bits GBP 21.72 without tax, read in a search result, shared by the 15 bits of the two lines. Hexalobular in the box, ours is hexagon. https://uk.rs-online.com/web/p/screwdriver-bit-sets/2666046 seen 28 December 2026"
+"grease, wipes, labels",1,37.28,line,"similar: Sum: grease 400 g 34.47 PLN net; 200 wipes EcoTech A$26.92 without GST, au.rs-online.com; 2000 labels 57x32 A$19.50, taken as with GST, inkstation.com.au. The last two read in a search result. https://www.ebmia.pl/smary-stale/197393-smar-litowy-400g-kartusz-cx-80.html seen 28 December 2026"
+share of the lift,1,490,lift,what design/Lift costs more so that it also reaches this cell

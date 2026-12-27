@@ -10,7 +10,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GROUPS = ('order', 'slides', 'control', 'central', 'material', 'contract')
-RESERVE, FREIGHT = 1.2, 1.17  # freight only on what is bought ready-made
+RESERVE, FREIGHT = 1.2, 1.14  # freight, duty and spare parts, only on what is bought ready-made: planning/freight.csv
 
 
 def read(path):

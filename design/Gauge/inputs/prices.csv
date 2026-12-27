@@ -1,49 +1,49 @@
 item,usd,kg,how,source
-M42,6,0.375,made,"own motor of design/Motors, material only"
-M42P,4,0.16,made,"own motor, material only"
-M57,17,1.2,made,"own motor, material only"
-M36P,12,0.16,made,"own motor with a bought pump head, material only"
-M36F,6,0.12,made,"own motor with a printed wheel, material only"
-rail HGR15,12,0.56,guess,the same makers
+M42,15,0.375,made,"own motor of design/Motors, material only"
+M42P,10.2,0.16,made,"own motor, material only"
+M57,31.9,1.2,made,"own motor, material only"
+M36P,25.7,0.16,made,"own motor with a bought pump head, material only"
+M36F,20.3,0.12,made,"own motor with a printed wheel, material only"
+rail HGR15,12,0.56,similar,"RobotDigg HGR15 500 mm, US$12.00. Length of ours not given in the batch, 0.56 kg. https://www.robotdigg.com/product/1122/HGR15,-HGR20,-HGR25,-HGR30-Linear-Rail-or-matching-Carriage seen 28 December 2026"
 rail MGN12,8,0.07,similar,"US$20 for 300 mm, design/data/cost_lines.csv"
 rail MGN12 long,18,0.33,similar,"US$20 for 300 mm, longer ones cost less for each mm"
-block HGH15CA,11,0.18,guess,the same makers
+block HGH15CA,11.8,0.18,exact,"RobotDigg HGH15CA, US$11.80. https://www.robotdigg.com/product/1122/HGR15,-HGR20,-HGR25,-HGR30-Linear-Rail-or-matching-Carriage seen 28 December 2026"
 block MGN12H,12,0.054,exact,design/data/cost_lines.csv
 block MGN12C,12,0.034,similar,design/data/cost_lines.csv
-ball screw 1204,24,0.3,guess,"rolled, C7, with turned ends"
-nut 1204,8,0.13,guess,part of the screw set
+ball screw 1204,14,0.3,similar,"RobotDigg BS1204-L400 with standard turned ends, US$14.00. Length of ours not in the batch, 0.3 kg. https://www.robotdigg.com/product/614/1204-Ball-Screw-with-standard-Machined-Ends seen 28 December 2026"
+nut 1204,12,0.13,similar,"one price for this part in every cell. Seen as well: US$12.0, RobotDigg 1204ABN, nut only, US$12.00. https://www.robotdigg.com/product/219/1204-Ball-Screw-with-Anti-backlash-Nut seen 28 December 2026"
 own screw 8 x 2,3,0.05,made,"ground by the cell itself with a cast nut, design/Linear. The first cell starts with a trapezoidal screw"
-bearing 7001 pair,6,0.021,guess,angular contact. One line for each bearing
-bearing 688 pair,3,0.01,guess,
-bearing 6005,4,0.08,guess,25 x 47 x 12
-bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
-coupling,9,0.05,guess,design/inputs/prices.csv
-coupling small,5,0.02,guess,
-pulley GT3 20,4,0.02,guess,
-pulley GT3 80,12,0.2,guess,aluminium
-belt GT3 9 mm,4,0.01,guess,
-worm set 40:1,16,0.07,guess,module 1
-worm of the set,0,0.02,guess,comes with the wheel
-M36,6,0.102,made,"own motor, material only"
-M42B,9,0.55,made,"own motor with a brake, material only"
-rubber foot low,4,0.06,guess,"rubber and steel, 32 mm round, 19 mm high, set by a screw"
-rail HGR15 long,24,1.72,guess,1.19 m. The same makers as in design/Mill/inputs/prices.csv
-ball screw 1210,34,1.0,guess,"rolled, C7, with turned ends, 1.2 m. A glass scale reads the carriage"
-nut 1210,10,0.16,guess,part of the screw set
-screw 8 x 2 left and right,9,0.09,guess,"two halves of our own screw glued into a sleeve, or a trapezoidal pair"
-pulley GT3 50,7,0.05,guess,"aluminium, 25.5 mm round"
-belt GT3 6 mm,4,0.01,guess,
-bearing 6000,2,0.02,guess,10 x 26 x 8
-glass scale 1 m,95,0.8,similar,as in design/Lathe/inputs/prices.csv
-glass scale 370,85,0.5,guess,"0.5 um, measures 370 mm. Its errors are taken out with the master rings"
-reading head,0,0.05,guess,comes with the scale
+bearing 7001 pair,9,0.021,similar,"one price for this part in every cell. Seen as well: US$9.0, RobotDigg 7002 P4, 15 mm bore and not 12, US$9.00 each, one line for each bearing. VXB 7001B costs US$19.99. https://www.robotdigg.com/product/1204/Spindle-motor-bearing-7002-or-7005-P4 seen 28 December 2026"
+bearing 688 pair,0.6,0.01,similar,"one price for this part in every cell. Seen as well: US$1.21, 688 2RS no name, 2.50 PLN net each, two. https://www.ebmia.pl/lozyska-kulkowe-zwykle/37893-lozysko-kulkowe-zwykle-618-8-688-2rs-8x16x5.html seen 28 December 2026"
+bearing 6005,2.09,0.08,exact,"FLT 6005 2RS, 8.63 PLN net. https://www.ebmia.pl/lozyska-kulkowe-zwykle/70574-lozysko-kulkowe-zwykle-6005-2rs-flt-25x47x12.html seen 28 December 2026"
+bearing 6001,0.45,0.02,similar,"one price for this part in every cell. Seen as well: US$1.35, FLT 6001 2RS, 5.60 PLN net. https://www.ebmia.pl/lozyska-kulkowe-zwykle/80429-lozysko-kulkowe-zwykle-6001-2rs-flt-12x28x8.html seen 28 December 2026"
+coupling,2.286,0.05,similar,"one price for this part in every cell. Seen as well: US$4.8, RobotDigg single disc coupling D19 L20, bores 5, 6.35 or 8 to 8, US$4.80. Ours is drawn 25 x 25. https://www.robotdigg.com/product/1043/Single-or-dual-disk-type-flexible-coupling seen 28 December 2026"
+coupling small,1.6,0.02,similar,"RobotDigg clamping coupling D20 L25, US$1.60. https://www.robotdigg.com/product/354/Flexible-Clamping-Coupler-D20L25 seen 28 December 2026"
+pulley GT3 20,1.4,0.02,exact,"RobotDigg 2 mm pitch, 20 teeth, bore 5 or 8, for 9 mm belt US$1.40, for 6 mm US$1.20. The drawing radius of 6.5 to 7 mm says 2 mm pitch. https://www.robotdigg.com/product/1865/Voron-3D-Printer-black-anodized-16,-20,-64-and-80-tooth-GT2-pulley seen 28 December 2026"
+pulley GT3 80,4.8,0.2,exact,"RobotDigg 2 mm pitch, 80 teeth, bore 5, for 9 mm belt, US$4.80. https://www.robotdigg.com/product/1865/Voron-3D-Printer-black-anodized-16,-20,-64-and-80-tooth-GT2-pulley seen 28 December 2026"
+belt GT3 9 mm,2,0.01,similar,"RobotDigg open belt GT2 9 mm, US$2.00 for 1 m. One metre for each line taken, length not in the batch. https://www.robotdigg.com/product/359/9mm-wide-open-ended-GT2-belt seen 28 December 2026"
+worm set 40:1,23.88,0.07,similar,"one price for this part in every cell. Seen as well: US$89.58, KHK bronze wheel BG1-40R1 US$67.39 plus steel worm SW1-R1 US$22.19, both at Zoro, both read in search results. A maker of good name, no cheaper set seen. https://www.zoro.com/khk-usa-bronze-worm-wheels-bg1-40r1/i/G204671393 seen 28 December 2026"
+worm of the set,0,0.02,exact,counted in the line worm set 40:1. https://www.zoro.com/khk-usa-ground-and-machined-steel-worms-sw1-r1/i/G304671507 seen 28 December 2026
+M36,19.4,0.102,made,"own motor, material only"
+M42B,19.7,0.55,made,"own motor with a brake, material only"
+rubber foot low,1.26,0.06,similar,"DVA.4-30-20-M8-20-70, rubber on steel, 30 mm round and not 32, 20 high, M8 stud, 5.20 PLN net. https://www.ebmia.pl/wibroizolatory-dva4-trzpien-gwintowany/82869-wibroizolator-dva4-30-20-m8-20-70-trzpien-gwintowany.html seen 28 December 2026"
+rail HGR15 long,42.18,1.72,similar,"LWP Wagney TGR15R 1500 mm, 174.40 PLN net, whole bar to be cut to 1.25 or 1.19 m. https://www.ebmia.pl/szyny-liniowe-tgr-r/259584-szyna-liniowa-tgr15r-1500-mm-lwp-wagney.html seen 28 December 2026"
+ball screw 1210,36,1.0,similar,"RobotDigg 1610, 1200 mm with turned ends and nut, US$36.00. No 1210 found, 16 mm round and not 12. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026"
+nut 1210,0,0.16,similar,"comes with the screw line, set price of the 1610 taken there. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026"
+screw 8 x 2 left and right,25,0.09,similar,"RobotDigg LS0802-300Bi, Tr8x2 left and right, 300 mm, US$25.00, to be cut to 256 and 177 mm. https://www.robotdigg.com/product/1718/Bidirectional-lead-screw-or-ball-screw seen 28 December 2026"
+pulley GT3 50,2.9,0.05,similar,"RobotDigg pulley 50 teeth, 2 mm pitch, US$2.90. The list says 25.5 mm round, the drawing has 31.8 mm. https://www.robotdigg.com/product/1626/50-tooth-2GT-timing-pulley seen 28 December 2026"
+belt GT3 6 mm,1.2,0.01,similar,"RobotDigg open belt GT2 6 mm, 10 m for US$12.00. One metre for each line taken, length not in the batch. https://www.robotdigg.com/product/10/Open-Ended-6mm-Width-GT2-Belt seen 28 December 2026"
+bearing 6000,1.12,0.02,exact,"FLT 6000 2RS, 4.62 PLN net. https://www.ebmia.pl/lozyska-kulkowe-zwykle/80434-lozysko-kulkowe-zwykle-6000-2rs-flt-10x26x8.html seen 28 December 2026"
+glass scale 1 m,215,0.8,similar,"1000 mm with 5 um costs about US$205 on a marketplace. With 1 um, which we need, 5 % more, as at 400 mm. No price seen for this length with 1 um: ask. https://www.ebay.de/itm/155401606621 seen 28 December 2026"
+glass scale 370,154.1,0.5,similar,"1 um, for 50 to 450 mm, US$154.05, read in a search result. The 5 um type for US$146.01 is not good enough: gauging counts on 0.4 um inside the lines. https://www.ebay.de/itm/155401606621 seen 28 December 2026"
+reading head,0,0.05,similar,comes with the line glass scale 370. https://www.walmart.com/ip/High-PrecisionLinear-Scale-5micron-Linear-Encoder-400mm-Optical-Linear-Ruler/6862164406 seen 28 December 2026
 camera with ring light,59,0.06,similar,"US$49 for the cameras of the line, design/data/cost_lines.csv, and a ring of light diodes"
-own strain gauge probe,28,0.12,guess,"own body, four foil gauges, a converter with 24 bits, a stem with a ruby ball of 2 mm for US$15"
-shaft collet,8,0.03,guess,for a shaft of 5 mm and a shank of 5 or 6 mm
-cone cutter,14,0.01,guess,"carbide, 90 degrees, two edges, 10 mm. One of them wears out in a line, spares in more.csv"
-nylon brush,7,0.03,guess,"nylon with grit 240, 60 x 12 mm. One for aluminium, one for steel"
-filter box,46,1.6,guess,"printed box with two pleated cassettes H13, 130 x 130 mm"
-control box,60,2.4,guess,sheet box. The electronics in it are in more.csv
-hose 28 mm,9,0.3,guess,"smooth inside, conducts"
-air pump head,24,0.4,guess,"membrane, 1.5 bar, for short puffs from a bottle of 0.5 l"
-hatch with lock,60,0.9,guess,"polycarbonate 5 mm, lock with a magnet"
+own strain gauge probe,48.91,0.12,similar,"Sum: four gauges BF350-3AA EUR 1.88 each with 25.5 % tax, partco.fi, and an HX711 board with 24 bits US$11.50, sparkfun.com, read in a search result; stylus M2 with a ruby ball of 2 mm US$31.00, shop.hexagonmi.com, read in a search result. Not US$15 as in the . https://www.partco.fi/en/electronic-components/sensors/strain-gauges/19333-bf350-3aa.html seen 28 December 2026"
+shaft collet,13.68,0.03,similar,"Adapter ER11 to ER11 43.32 PLN net and two ER11 collets US$1.60 each, RobotDigg. Joins two shanks, a simple bore would be cheaper. https://www.ebmia.pl/adaptery-er/266896-adapter-przedluzka-er11-er11.html seen 28 December 2026"
+cone cutter,39.65,0.01,similar,"Holex deburring mill, carbide, 90 degrees, 10 mm, US$39.65 read in a search result. Four edges and not two. With two edges Garant costs US$101.99. https://www.zoro.com/holex-solid-carbide-deburring-mill-90-deg-uncoated-10-mm-208097-10/i/G514423217/ seen 28 December 2026"
+nylon brush,3.5,0.03,similar,"Abracs nylon wheel brush 75 mm on a 6 mm shank, GBP 2.74 without tax. Grit not given on the page. A 63 mm brush with grit 240 costs US$14.13 (Dico, read in a search result). https://www.toolstation.com/abracs-nylon-filament-wheel-brush/p42759 seen 28 December 2026"
+filter box,85.99,1.6,similar,"Sum: two Prusa HEPA filters US$35.00 each read in a search result, 1 kg of PETG US$15.99 for the printed box. Size of the filter not checked. https://www.prusa3d.com/en/product/hepa-filter seen 28 December 2026"
+control box,55.86,2.4,similar,"Rittal KX 1550.000 E-Box, sheet steel, 200x400x120 mm with door, EUR 52.20 plus tax. Ours is 138x353x110. https://www.automation24.com/steel-enclosures seen 28 December 2026"
+hose 28 mm,63.03,0.3,similar,"Metabo antistatic hose 32 mm, whole piece of 4 m GBP 49.29, read in a search result, taken as without tax. No short piece of 28 mm found. https://www.misterworker.com/en-gb/metabo/suction-hose-quick-o-32mm-l-4-m-anti-static/106988.html seen 28 December 2026"
+air pump head,18,0.4,similar,"RobotDigg small membrane pump 24 V, US$18.00, with its motor. Pressure not checked against 1.5 bar. https://www.robotdigg.com/product/778/Miniature-Diaphragm-Pump seen 28 December 2026"
+hatch with lock,171.2,0.9,similar,"Sum: Bernstein SLC-M guard locking switch EUR 143.50 and actuator ACS-1 EUR 7.10, automation24, without tax. Coded by the actuator shape only; polycarbonate 5 mm EUR 46.13 without tax for 0.6 m2, metalxact.com LM-16112-006, 0.062 m2; frame of 20x20 profile 18.. https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002 seen 28 December 2026"

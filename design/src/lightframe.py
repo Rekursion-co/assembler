@@ -16,22 +16,24 @@ base = lambda n: re.sub(r'[-\d. ]+$', '', n)
 E = 210e3
 FY = dict(flat=250.0, sheet=250.0, tube=350.0)
 G = 9.81
+# prices: shops in Australia without GST, seen 28 December 2026: ezimetal.com.au (75x50x3, 30x30x3, 40x40x3, 40x20), steelmart.com.au (100x100x9, 100x50x6, 20x5). Nobody stocks 40x20: this is the price of 50x20, sawn to 40
 # stock: name -> (kg per m or per m2, bar length m, AUD per m or per m2, area mm2, second moment mm4, half height mm)
 STOCK = {
-    'SHS 100x100x9': (23.5, 8.0, 56.82, 3000, 4.08e6, 50.0),
-    'RHS 100x50x6': (12.0, 8.0, 29.02, 1530, 1.71e6, 50.0),
-    'RHS 75x50x3': (5.42, 8.0, 15.6, 690, 0.56e6, 37.5),
-    'SHS 30x30x3': (2.36, 6.5, 6.8, 301, 3.5e4, 15.0),
-    'SHS 40x40x3': (3.30, 6.5, 8.9, 421, 9.3e4, 20.0),
-    'flat 40x20': (6.28, 6.0, 14.5, 800, 2.67e4, 10.0),
-    'flat 20x5': (0.785, 6.0, 2.2, 100, 3.3e3, 10.0),
-    'sheet 2': (15.7, 0, 41.0, 0, 0, 0),
-    'sheet 5': (39.25, 0, 98.0, 0, 0, 0),
-    'plate 6': (47.1, 0, 118.0, 0, 0, 0),
-    'plate 8': (62.8, 0, 157.0, 0, 0, 0),
+    'SHS 100x100x9': (23.5, 8.0, 91.48, 3000, 4.08e6, 50.0),
+    'RHS 100x50x6': (12.0, 8.0, 44.43, 1530, 1.71e6, 50.0),
+    'RHS 75x50x3': (5.42, 8.0, 16.85, 690, 0.56e6, 37.5),
+    'SHS 30x30x3': (2.36, 8.0, 7.34, 301, 3.5e4, 15.0),
+    'SHS 40x40x3': (3.30, 8.0, 10.26, 421, 9.3e4, 20.0),
+    'flat 40x20': (6.28, 6.0, 23.27, 800, 2.67e4, 10.0),
+    'flat 20x5': (0.785, 6.0, 2.74, 100, 3.3e3, 10.0),
+    'sheet 2': (15.7, 0, 47.1, 0, 0, 0),
+    'sheet 5': (39.25, 0, 117.8, 0, 0, 0),
+    'plate 6': (47.1, 0, 141.3, 0, 0, 0),
+    'plate 8': (62.8, 0, 188.4, 0, 0, 0),
     'angle 50x50x5': (3.77, 6.0, 9.8, 480, 1.1e5, 14.0),  # price assumed: 2.60 AUD per kg like the tubes
 }
-SHEET = f'sheet, bought cut to size, {2.5 * AUD:.2f} USD per kg'
+SHEET_KG = 3.0  # AUD per kg: whole sheets at 2.55 to 2.70 in the same shops, and 15 % left over between the pieces
+SHEET = f'sheet, bought cut to size, {SHEET_KG * AUD:.2f} USD per kg'
 
 
 def ribbed(b, L, n, t=2.0, h=20.0, w=5.0):
@@ -303,8 +305,8 @@ def main():
                     unit='m2',
                     buy=round(sum(v), 2),
                     kg=round(sum(v) * k),
-                    each_USD=round(k * 2.5 * AUD, 2),
-                    total_USD=round(sum(v) * k * 2.5 * AUD),
+                    each_USD=round(k * SHEET_KG * AUD, 2),
+                    total_USD=round(sum(v) * k * SHEET_KG * AUD),
                     basis=SHEET,
                 )
             )

@@ -1,71 +1,71 @@
 item,usd,kg,how,source
-M42,6,0.37,made,"own motor, material only. The first set is bought: 17HS19, US$18.75"
-M42B,9,0.55,made,"own motor with brake, material only"
-M42P,4,0.16,made,"own motor, material only"
-M57,17,1.17,made,"own motor, material only"
-M57B,24,1.55,made,"own motor with brake, material only"
-M60,26,0.92,made,"own motor, material only"
-M20,3,0.03,made,"own motor, material only"
-M36,5,0.10,made,"own motor, material only"
-A15,9,0.06,made,"own actuator, material only"
+M42,15,0.37,made,"own motor, material only. The first set is bought: 17HS19, US$18.75"
+M42B,19.7,0.55,made,"own motor with brake, material only"
+M42P,10.2,0.16,made,"own motor, material only"
+M57,31.9,1.17,made,"own motor, material only"
+M57B,42.4,1.55,made,"own motor with brake, material only"
+M60,112.944,0.92,exact,"bought servo kit A6-EC400H2A1-M17 with its drive, same flange, price of design/data/cost_lines.csv. Our own M60 takes US$616 of material, US$512 of it for its drive"
+M20,18.6,0.03,made,"own motor, material only"
+M36,19.4,0.10,made,"own motor, material only"
+A15,15.8,0.06,made,"own actuator, material only"
 rail MGN12,9,0.2,similar,"US$35 a metre, design/inputs/prices.csv"
-rail MGN9,8,0.04,guess,robotdigg.com
+rail MGN9,8,0.04,similar,RobotDigg MGN9 100 mm rail with one MGN9C carriage US$8. Length 100 mm taken from the weight. https://www.robotdigg.com/product/531 seen 28 December 2026
 block MGN12H,11.95,0.054,exact,"robotdigg.com, design/inputs/prices.csv"
-block MGN12C,10,0.034,guess,the same maker
-block MGN9C,9,0.016,guess,the same maker
-ball screw 1202,24,0.3,guess,"with turned ends, static load at least 5 kN"
-ball screw 1204,22,0.3,guess,with turned ends
-nut 1204,8,0.13,guess,part of the screw set
-bearing 7001 B,6,0.021,guess,"angular contact, takes the force of the press"
-bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
-bearing 608,1,0.012,guess,
-crossed roller ring RU42,58,0.09,guess,"20 x 41 x 12 mm, takes the tilt of the arm"
-needle thrust ring AXK5070,4,0.03,guess,"50 x 70 x 3 mm, with two washers"
-coupling,9,0.03,guess,design/inputs/prices.csv
-planetary gearbox 10:1,34,0.25,guess,flange 42 mm
-belt GT2,3,0.02,guess,
-belt GT3 9 mm,12,0.09,guess,open length 2.3 m
-pulley,6,0.03,guess,
-fibre laser 300 W,3600,22,guess,"single mode, air cooled, 1070 nm. Quote needed"
-laser cutting head,520,1.4,guess,"50 mm collimator, 80 mm focus, nozzle 0.5 mm. Quote needed"
-beam delivery,0,0.6,guess,fibre of the source
-protective window set,60,0.05,guess,ten windows
-electromagnet 60 mm,28,0.35,guess,24 V with pulse that takes the magnetism away
-feed rolls,45,0.7,guess,hardened pair with spring
-straightener rolls,40,0.9,guess,five rolls
+block MGN12C,11,0.034,exact,RobotDigg MGN12C US$11 each. https://www.robotdigg.com/product/689 seen 28 December 2026
+block MGN9C,3.6,0.016,exact,"MGN9C US$10.80 each. 2 of the 3 come with the two rail sets, so 1 x 10.80 over 3. https://www.robotdigg.com/product/689 seen 28 December 2026"
+ball screw 1202,46.47,0.3,similar,"JLCMC BPGF-C7-12-2, C7, turned ends and nut, ""from"" price for the shortest length 150 mm; longer ones cost more. Check the static load: 5 kN is much for 2 mm lead. https://jlcmc.com/product/s/B04/BPGF-C7-12/rolled-ball-screw-with-12mm-shaft-diameter-c7-precision-standard-nut seen 28 December 2026"
+ball screw 1204,13,0.3,similar,"RobotDigg 1204 with machined ends and anti-backlash nut: L300 US$13, L400 US$14. Rolled; the turned ends are their standard ends, not our drawing. The nut is in the price. https://www.robotdigg.com/product/614 seen 28 December 2026"
+nut 1204,12,0.13,similar,"one price for this part in every cell. Seen as well: US$2.4, The nut comes with the screw. 10 nuts for 8 screws: 2 extra 1204ABN at US$12 = US$24 over 10. https://www.robotdigg.com/product/219 seen 28 December 2026"
+bearing 7001 B,1.446,0.021,similar,JLCMC 7001AC-P5 US$1.4455. Contact angle AC (25 degree) and not B (40 degree): check the press force. https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026
+bearing 6001,0.45,0.02,exact,RobotDigg 6001-2RS US$0.45. JLCMC 6001DDU US$0.197. https://www.robotdigg.com/product/428 seen 28 December 2026
+bearing 608,0.1489,0.012,exact,JLCMC 608ZZ US$0.149. https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover seen 28 December 2026
+crossed roller ring RU42,22.63,0.09,exact,JLCMC RU42UUCC0P5 US$22.63. https://jlcmc.com/product/b/C15/BR8493/crossed-roller-bearings seen 28 December 2026
+needle thrust ring AXK5070,7.563,0.03,exact,"AXK5070 cage GBP 3.54 + two washers AS5070 at GBP 1.19, ex VAT, budget brand. https://www.simplybearings.co.uk/products/axk5070-eu seen 28 December 2026"
+coupling,2.286,0.03,similar,"one price for this part in every cell. Seen as well: US$2.216, JLCMC CXGA disc coupling, clamping, D26 US$2.216 (D19 1.967, D29 2.286). Dearer choice: RobotDigg DFC34 US$6.40. https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing seen 28 December 2026"
+planetary gearbox 10:1,22.17,0.25,similar,"OYO TQMG17 10:1, NEMA 17, 30 arc-min, US$22.17. With 15 arc-min (TQEG17-G10) US$45.54. https://oyostepper.com/goods-950-PLE-Series-Planetary-Gearbox-Gear-Ratio-10-1-Backlash-15-Arcmin-for-Nema-17-Stepper-Motor.html seen 28 December 2026"
+belt GT2,0.85,0.02,similar,"RobotDigg endless GT2 belt 330 to 396 mm, 6 mm, US$0.85. Quantity 0. https://www.robotdigg.com/product/285 seen 28 December 2026"
+belt GT3 9 mm,19,0.09,similar,"RobotDigg open belt 3M 9 mm, steel cords, sold as 10 m roll US$19; 2.3 m used. Profile HTD 3M, pulleys to match. https://www.robotdigg.com/product/60 seen 28 December 2026"
+pulley,2.1,0.03,similar,"RobotDigg 3M, 24 teeth, 9 mm belt, US$2.10. Size not named in the list. https://www.robotdigg.com/product/171 seen 28 December 2026"
+fibre laser 300 W,6024,22,similar,"MAX MFSC-300W, true CW, air cooled, QBH, US$6,024. The page says single MODULE; single MODE and beam quality are not stated: ask before buying. The maker lists a ""single mode 300 W CW"", M2 below 1.4, at US$100,000 for a minimum of ten, not clear if for all (ma. https://www.wavetopsign.com/products/wavetopsign-max-mfsc-300w-single-module-cw-fiber-laser-source-220v-fiber-laser-module-for-3d-printing-laser-marking-machine seen 28 December 2026"
+laser cutting head,498,1.4,similar,"Mini QBH head, manual focus, height sensor, US$498; focal lengths not stated. Second seller: WSX KC15A 2 kW, 100 mm focus, US$455 at alleriastore.com. None found with 50 mm collimator and 80 mm focus: ask for the optics. https://www.wavetopsign.com/products/wavetopsign-raytools-bm111-0-3-3kw-f155mm-auto-focusing-fiber-laser-cutting-head seen 28 December 2026"
+beam delivery,0,0.6,similar,The fibre with QBH plug is part of the source. Quantity 0. https://www.wavetopsign.com/products/wavetopsign-max-mfsc-300w-single-module-cw-fiber-laser-source-220v-fiber-laser-module-for-3d-printing-laser-marking-machine seen 28 December 2026
+protective window set,40,0.05,similar,Cloudray JGS1 windows US$4 to 16 each by size; ten at the lowest price. Quantity 0. https://www.cloudraylaser.com/products/cloudray-hc-jgs1-fused-silica-fiber-laser-protective-windows seen 28 December 2026
+electromagnet 60 mm,67.64,0.35,exact,"APW EM237-24-212, 60 mm, 24 V, 86 kg hold, US$67.64. The pulse that takes the magnetism away is a matter of the driver. https://apwcompany.com/products/em237-24-212-round-electromagnet-2-37-inch-dia-24-volts-dc-holding-190-lbs seen 28 December 2026"
+feed rolls,5.907,0.7,similar,"Own build, sum: two hardened stainless shafts D18 at US$1.2145 (""from"" price, shortest length) + four bearings 6001 at 0.45 (RobotDigg) + two die springs at 0.84 (JLCMC ATHB). Frame not in it. No finished pair found. https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance seen 28 December 2026"
+straightener rolls,7.322,0.9,similar,"Own build, sum: five hardened stainless shafts D15 at US$0.8644 (""from"" price, shortest length) + ten bearings 688 at 0.30 (RobotDigg). Frame not in it. Finished five-roll units are for wire: US$148 to 215 on eBay. https://jlcmc.com/product/s/B08/BACA/linear-shaft-solid-straight-g6-tolerance seen 28 December 2026"
 strip coil,0,17.4,material,see inputs/material.csv
 wire spool,0,0.8,material,DIN 80
-heater cartridge,9,0.03,guess,100 W 24 V
-thermocouple,8,0.01,guess,type K
-temperature limiter,55,0.1,guess,as K8AK-TH11S of the factory
-ceramic fibre insulation,12,0.1,guess,
-porous plate,18,0.05,guess,sintered PE 20 um
+heater cartridge,1.5,0.03,similar,"RobotDigg CHeater10D80L, 10 x 80 mm, 150 W but 110 V, US$1.50. No 24 V 100 W cartridge of 10 x 60 mm found; 24 V 50/65 W 6 mm costs US$0.95 (product/1997); RS PRO 60 mm 100 W 120 V GBP 14.77. https://www.robotdigg.com/product/556 seen 28 December 2026"
+thermocouple,2.4,0.01,similar,RobotDigg type K probe KTC-05M3 US$2.40 (KTC-10M6 US$1.00). https://www.robotdigg.com/product/58 seen 28 December 2026
+temperature limiter,249.4,0.1,exact,"Omron K8AK-TH11S 24 V, GBP 195.25 ex VAT for one, read in the search result. Quantity 0. https://www.digikey.co.uk/en/products/detail/omron-automation-and-safety/K8AK-TH11S-24VAC-DC/4987620 seen 28 December 2026"
+ceramic fibre insulation,12.76,0.1,similar,"Vitcas blanket 1260 C, 610 mm wide, by the metre, GBP 11.99 incl. = 9.99 ex VAT. https://shop.vitcas.com/ceramic-fibre-blanket-ceramic-insulation-mtr.html seen 28 December 2026"
+porous plate,64.45,0.05,similar,"Porous PE sheet 305 x 305 x 2.5 mm US$64.45, smallest amount sold; two layers give 5 mm. Pore size not stated. The sheet is enough for four plates. Bel-Art 460 x 460 costs US$150 to 229. https://www.geneseesci.com/product/46-100-porous-plastic-sheet-white-100-thick-x-12-1-sq-foot-unit/ seen 28 December 2026"
 powder,0,0.3,material,epoxy powder
-grinding wheels CBN,95,0.02,guess,set of five sizes
-belt drive set GT2,14,0.05,guess,two pulleys and belt
-needle set,40,0.01,guess,0.8 to 1.6 mm outside
-wire brake,65,0.35,guess,magnetic hysteresis brake with dancer arm
-wire guide pulley,5,0.01,guess,ceramic
-syringe 10 ml,3,0.02,guess,retaining adhesive
-bit,4,0.02,guess,
-load coupling set,35,0.05,guess,elastic star for every shaft size
-load cell 5 kg,8,0.03,guess,with amplifier
-encoder 14 bit,9,0.02,guess,MT6835 on a board of our own
-spring contacts,18,0.01,guess,
-air pump head,140,2.6,guess,"oil-free, two stages, 8 bar, without motor. Quote needed"
-air tank 5 l,45,3.0,guess,AS 1210 mark needed
-air dryer and valve set,85,0.9,guess,
-filter box,190,7.0,guess,"HEPA H13 with spark trap, 200 m3/h"
-hose,25,0.6,guess,
+grinding wheels CBN,193,0.02,similar,"Garant set of 10 electroplated CBN points, 3 mm shank, US$192.99, read in the search result. Sizes to be checked; single points US$15 to 42 (2 mm and 8 mm seen). No set of five found. https://www.zoro.com/garant-10-pc-cbn-grinding-point-set-552820-10/i/G014420167 seen 28 December 2026"
+belt drive set GT2,3.25,0.05,similar,"RobotDigg two 20 tooth 9 mm GT2 pulleys at US$1.20 + endless GT2 belt 330 to 396 mm US$0.85 (product/285, 6 mm wide). Length not named in the list. https://www.robotdigg.com/product/261 seen 28 December 2026"
+needle set,35.88,0.01,similar,"Six carbide winding nozzles at US$5.98 (range 5.98 to 7.98), marketplace, read in the search result. Sizes of 0.5 to 1.6 mm outside have to be asked for. Six is my count from the list of needles. https://china.org.ru/product/60388217893 seen 28 December 2026"
+wire brake,132.2,0.35,similar,"Tensioner MT-400 with magnetic brake and dancer arm, US$132.19, but for wire of 0.08 to 0.25 mm; for 0.3 to 0.8 mm the MTA-600 class costs US$150 to 175. Marketplace, read in search results. https://www.ebay.de/itm/145428153969 seen 28 December 2026"
+wire guide pulley,3.2,0.01,similar,"Ceramic guide pulley of 99 % Al2O3 for winding machines, US$1.00 to 3.20, from 100 pieces, marketplace, read in the search result; upper price taken. https://china.org.ru/product/62077239163 seen 28 December 2026"
+syringe 10 ml,13.94,0.02,similar,"Loctite 638, 10 ml, GBP 10.91 ex VAT. A bottle and not a syringe; grade not named in the list. US$20.44 at TestEquity. https://www.silmid.com/adhesives/Retaining-Compounds/Loctite-638-Acrylic-Adhesive-10ml-Bottle/ seen 28 December 2026"
+bit,1.8,0.02,similar,"RobotDigg set of five ball nose hex keys US$1.80, to be cut to a bit. Size not named in the list. https://www.robotdigg.com/product/128 seen 28 December 2026"
+load coupling set,5.349,0.05,similar,"JLCMC CXHG jaw coupling D20 with star, US$1.7829, taken three times for shafts 5, 6 and 8 mm. The 14 mm shaft needs a larger one, price not shown. https://jlcmc.com/product/s/C01/CXHG/economical-jaw-coupling-screw-fixed-clamping seen 28 December 2026"
+load cell 5 kg,9.99,0.03,exact,"5 kg bar cell with HX711, US$9.99, sold out today. Second: Joy-it cell GBP 4.09 ex VAT (rapidonline.com) + HX711 GBP 3.50 (thepihut.com). https://shillehtek.com/products/load-cell-5kg-hx711-arduino-esp32-kit seen 28 December 2026"
+encoder 14 bit,4.913,0.02,similar,"Chip MT6835 only, LCSC C2932578: US$4.91 for one, 3.93 at 30, 3.56 at 100. Board and magnet not in it. Quantity 0. https://www.lcsc.com/product-image/C2932578.html seen 28 December 2026"
+spring contacts,5.304,0.01,similar,"Six spring pins LCSC C5157273, 1 A, 9 mm, US$0.884 for one. Number of pins not named in the list: six assumed. 2.5 A type C5221291 US$0.17. https://www.lcsc.com/product-image/C5157273.html seen 28 December 2026"
+air pump head,149.3,2.6,similar,"Oil-free compressor head 8 bar, US$149.29 without freight, marketplace, read in the search result (page refuses robots). Flow and number of stages not stated. Others of this kind US$124 to 145. 48 V oil-free pumps of a brand (Thomas 2775) cost US$981 with moto. https://www.ebay.com/itm/156389874383 seen 28 December 2026"
+air tank 5 l,185.7,3.0,similar,"Peerless 11 l, maker of AS 1210 vessels, AUD 315 incl. GST = 286.36 ex. No 5 l tank with the AS 1210 mark found. Without that mark: 4 l aluminium AUD 200 (airbagman.com.au AC9011). https://www.peerlessproducts.com.au/products/auxillery-air-receiver-tank seen 28 December 2026"
+air dryer and valve set,32.13,0.9,similar,"Sum: inline desiccant dryer Tru-Flate 41103 US$12.89 (Zoro, 8.6 bar only) + filter regulator GCYE-BFR-2000 6.25 + three 4V210-08 24 V DC at 4.33 (JLCMC). The list does not say what is in the set. Dryer for 10 bar: Wilkerson X03-02 US$223. https://jlcmc.com/product/s/G03/GKCG/blch-solenoid-valve-pilot-2-bit-3-bit-5-way-4v200 seen 28 December 2026"
+filter box,111.9,7.0,similar,"H13 cartridge 320x320x150, NZD 139, with metal box for 150 to 250 mm pipe, NZD 100; taken as incl. 15 % GST. Marketplace. No spark trap in it, flow not stated. Finished H13 extractors cost US$770 and more (BOFA). https://www.trademe.co.nz/a/marketplace/building-renovation/heating-cooling/heating-systems/listing/5700104563 seen 28 December 2026"
+hose,26.92,0.6,similar,"Prosiflex PU hose 50 mm, 5 m, GBP 21.07 ex VAT, read in the search result. Size and length not named in the list. Quantity 0. https://uk.rs-online.com/web/p/flexible-ducting/0271395 seen 28 December 2026"
 fan wheel,2,0.05,guess,printed
 step drive CL57E-4A,113.59,0.8,exact,design/inputs/prices.csv
 supply 48 V 480 W,108,1.0,exact,"NDR-480-48, design/inputs/prices.csv"
 supply 24 V 480 W,89,1.0,similar,"NDR-480-24, design/inputs/prices.csv"
-servo drive C5-E-2-21,250,0.3,guess,"Nanotec, price unknown. Quote needed"
-bus terminals,160,0.4,guess,EtherCAT coupler with 16 inputs and 16 outputs
-cabinet 600x400x210,110,14.0,guess,painted steel
-camera,60,0.05,guess,looks at the cut edge
-laser safety window,70,0.1,guess,OD6 at 1070 nm
-door switch,38,0.1,guess,"coded, two channels"
-screws and small parts,120,1.0,guess,for the whole cell
-motor board,2.5,0.01,guess,per driven actuator
+servo drive C5-E-2-21,512.1,0.3,exact,"Maker price US$512.10 for one, in the page data. Twice the guess; it also drives M60 and M60B. https://www.nanotec.com/us/en/products/2645-c5-e-2-21-motor-controller-drive-for-ethercat-or-usb seen 28 December 2026"
+bus terminals,140.7,0.4,similar,"EtherCAT module EC2A-IO16, 16 in and 16 out, US$140.73, read in the search result, sold from China. Beckhoff: EK1100 163.39 (octopart) + EL1809 123.33 (powermatic.net) + EL2809. Quantity 0. https://www.newegg.com/p/1W7-00W1-01WS5 seen 28 December 2026"
+cabinet 600x400x210,112,14.0,similar,"Altronics H7910 600x400x200 steel IP66, AUD 190 each at 2 or more incl. GST = 172.73 ex. 200 and not 210 mm deep. Counted with the one of the Mill. https://www.altronics.com.au/product/h7910-400x200x600mm-ip66-lockable-steel-utility-wall-cabinet seen 28 December 2026"
+camera,32,0.05,similar,Raspberry Pi camera module US$32. Lens for close view not in it. https://www.robotdigg.com/product/1636 seen 28 December 2026
+laser safety window,128,0.1,similar,"Edmund LS14 DBY 100 x 200 mm, OD over 6 at 925 to 1070 nm, US$128, read in the search result. Size not named in the list. Quantity 0. https://www.edmundoptics.com/p/laser-safety-window-ls14-dby-100-x-200mm/53136/ seen 28 December 2026"
+door switch,132.9,0.1,similar,"Telemecanique XCSDMP coded magnetic switch with actuator, GBP 104.03 ex VAT, read in the search result. Simple type Bernstein NO/NC GBP 45.61. Quantity 0. https://uk.rs-online.com/web/p/non-contact-safety-switches/1799882 seen 28 December 2026"
+screws and small parts,18.35,1.0,similar,660 screws DIN 912 at the M6x35 price of US$0.0278 (JLCMC; M4 and M5 about 0.017). Dearer in small packs of a local shop. Quantity 0. https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw seen 28 December 2026
+motor board,5.396,0.01,similar,"Main chips only, LCSC price for one: CH32V203 0.89 + SN65HVD75 0.93 + TPS54331 0.28 + TMC2209 2.90 + board 0.40 (JLCPCB US$2 for five). Quantity 0. https://www.lcsc.com/product-image/C2150710.html seen 28 December 2026"

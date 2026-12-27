@@ -1,49 +1,49 @@
 item,usd,kg,how,source
-M42,6,0.375,made,"own motor of design/Motors, material only"
-M42B,9,0.55,made,"own motor with brake, material only"
-M57,17,1.2,made,"own motor, material only"
-M60,26,0.92,made,"own motor, material only"
+M42,15,0.375,made,"own motor of design/Motors, material only"
+M42B,19.7,0.55,made,"own motor with brake, material only"
+M57,31.9,1.2,made,"own motor, material only"
+M60,112.944,0.92,exact,"bought servo kit A6-EC400H2A1-M17 with its drive, same flange, price of design/data/cost_lines.csv. Our own M60 takes US$616 of material, US$512 of it for its drive"
 rail HGR20,28,2.2,similar,"US$331 for two pieces of 1260 mm HGR25 of a brand, design/data/cost_lines.csv. HGR20 of the usual makers costs a third"
-rail HGR15,18,1.45,guess,the same makers
-block HGH20CA,14,0.3,guess,the same makers
-block HGH15CA,11,0.18,guess,the same makers
-ball screw 1610,38,1.15,guess,"rolled, C7, with turned ends"
-ball screw 1204,24,0.3,guess,"rolled, C7, with turned ends"
-nut 1610,14,0.25,guess,part of the screw set
-nut 1204,8,0.13,guess,part of the screw set
-bearing 7001 pair,6,0.021,guess,angular contact. One line for each bearing
-bearing 7000 pair,6,0.019,guess,angular contact. One line for both
-bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
-bearing 688 pair,3,0.01,guess,
-coupling,9,0.05,guess,design/inputs/prices.csv
-coupling small,5,0.02,guess,
-pulley GT3 24,5,0.02,guess,
-belt GT3 9 mm,4,0.01,guess,
-planetary gearbox 10:1,34,0.25,guess,flange 42 mm
-worm set 30:1,14,0.05,guess,module 1
-worm set 40:1,16,0.07,guess,module 1
-worm of the set,0,0.02,guess,comes with the wheel
-levelling foot M16,6,0.3,guess,
-tie rod M16,7,1.2,guess,"threaded rod 8.8, nut and anchor plate"
-suction nozzle,12,0.1,guess,with a short brush
-tool setter,60,0.05,guess,"switch with a hard face, repeats to 2 um"
-tool clip ISO 20,6,0.02,guess,"EUR 35 for a brand clip, damencnc.com, a tenth of it for the usual plastic one"
-air pump head,140,2.6,guess,"oil-free, 8 bar, without motor. As in design/Motors/inputs/prices.csv"
-air tank 5 l,45,3.0,guess,as in design/Motors/inputs/prices.csv
-valve set,70,0.6,guess,"dryer, regulator, three valves 24 V"
-oil mist unit,60,0.8,guess,"ester oil, 10 ml an hour"
-cabinet flat,120,14.0,guess,112 mm deep
-hatch with lock,95,1.6,guess,"polycarbonate 6 mm, lock with solenoid"
-M60S,40,0.96,made,"own motor for the spindle, material only"
-M60F,30,0.97,made,"own motor for fans, material only"
-M36P,12,0.16,made,"own motor with a bought pump head, material only"
-M36F,6,0.12,made,"own motor with a printed wheel, material only"
+rail HGR15,24,1.45,exact,"RobotDigg HGR15, 1 m, US$24 (600 mm US$14). 1 m taken from the weight of 1.45 kg. https://www.robotdigg.com/product/1122 seen 28 December 2026"
+block HGH20CA,12,0.3,exact,RobotDigg HGH20CA US$12 each. https://www.robotdigg.com/product/1122 seen 28 December 2026
+block HGH15CA,11.8,0.18,exact,RobotDigg HGH15CA US$11.80 each. https://www.robotdigg.com/product/1122 seen 28 December 2026
+ball screw 1610,29,1.15,similar,"RobotDigg 1610_800KF, 800 mm, machined ends, with nut, US$29. Rolled, class not stated. https://www.robotdigg.com/product/984 seen 28 December 2026"
+ball screw 1204,13,0.3,similar,"RobotDigg 1204 with machined ends and nut, L300 US$13, L400 US$14. Rolled, class not stated. With stated C7: JLCMC BPGF-C7-12-4 from US$45.59 with nut. https://www.robotdigg.com/product/614 seen 28 December 2026"
+nut 1610,0,0.25,similar,In the price of the screw set. One alone US$10 (product/1181). https://www.robotdigg.com/product/984 seen 28 December 2026
+nut 1204,0,0.13,similar,In the price of the screw set. One alone US$12 (product/219). https://www.robotdigg.com/product/614 seen 28 December 2026
+bearing 7001 pair,9,0.021,similar,"one price for this part in every cell. Seen as well: US$1.4455, JLCMC 7001AC-P5 US$1.4455 for one bearing; as a matched pair 7001ACDB-P5 US$2.34, half 1.17. The line counts single bearings. https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026"
+bearing 7000 pair,2.182,0.019,exact,JLCMC matched pair 7000ACDB-P5 US$2.18. https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026
+bearing 6001,0.45,0.02,exact,RobotDigg 6001-2RS US$0.45. JLCMC 6001DDU US$0.197. https://www.robotdigg.com/product/428 seen 28 December 2026
+bearing 688 pair,0.6,0.01,exact,"RobotDigg 688-2RS US$0.30 each, two for a pair. https://www.robotdigg.com/product/232 seen 28 December 2026"
+coupling,2.286,0.05,similar,"one price for this part in every cell. Seen as well: US$2.2864, JLCMC CXGA disc coupling, clamping, D29 US$2.286. https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing seen 28 December 2026"
+coupling small,1.6,0.02,similar,"one price for this part in every cell. Seen as well: US$1.967, JLCMC CXGA disc coupling, clamping, D19 US$1.967. https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing seen 28 December 2026"
+pulley GT3 24,2.1,0.02,similar,"RobotDigg 24 teeth for 9 mm belt US$2.10, profile HTD 3M; JLCMC 3GT pulleys cost about the same. https://www.robotdigg.com/product/171 seen 28 December 2026"
+belt GT3 9 mm,0.8,0.01,similar,"RobotDigg endless HTD3M 9 mm, 240 to 264 mm, US$0.80. Length guessed from the weight. https://www.robotdigg.com/product/303 seen 28 December 2026"
+planetary gearbox 10:1,22.17,0.25,similar,"OYO TQMG17 10:1, NEMA 17, 30 arc-min, US$22.17. With 15 arc-min (TQEG17-G10) US$45.54. https://oyostepper.com/goods-950-PLE-Series-Planetary-Gearbox-Gear-Ratio-10-1-Backlash-15-Arcmin-for-Nema-17-Stepper-Motor.html seen 28 December 2026"
+worm set 30:1,20.7,0.05,similar,JLCMC module 1: wheel 15.6488 + worm 5.0491 (page CALH/worm). https://jlcmc.com/product/s/C06/CALG/worm-gear seen 28 December 2026
+worm set 40:1,23.88,0.07,similar,"one price for this part in every cell. Seen as well: US$23.8756, JLCMC module 1: wheel 18.8265 + worm 5.0491 (page CALH/worm). https://jlcmc.com/product/s/C06/CALG/worm-gear seen 28 December 2026"
+worm of the set,0,0.02,similar,In the price of the worm sets (US$5.05 of each). https://jlcmc.com/product/s/C06/CALH/worm seen 28 December 2026
+levelling foot M16,6.92,0.3,similar,"JLCMC heavy foot with ball, D60 M16 L100 US$6.92. A light one DABA-D60-M16-L100 costs US$1.41. https://jlcmc.com/product/s/D16/DABC/all-metal-with-bearing-base-foot-cup-fixed-type-heavy-load seen 28 December 2026"
+tie rod M16,2.846,1.2,similar,"Bunnings M16 rod galvanised 2,700 mm AUD 17.80 incl. GST, cut in four of 646 mm + two nuts at US$0.11 (JLCMC). Grade not stated, not 8.8. Anchor plate not in it. 8.8 rod of Wuerth AUD 26.30 at schnap.com.au, length not shown. https://www.bunnings.com.au/products/building-hardware/fasteners-fixings/nuts-bolts/threaded-rod seen 28 December 2026"
+suction nozzle,5.353,0.1,similar,"Crevice nozzle 38 mm, GBP 4.19 ex VAT, read in the search result. No brush. https://www.cromwell.co.uk/shop/cleaning-and-hygiene/parts-and-accessories/3238aa-42-38mm-crevice-tool-to-suit-kbe2793170k/p/KBE2807720K seen 28 December 2026"
+tool setter,79.99,0.05,similar,"PwnCNC, 24 V, repeats to 1 um as stated, US$79.99. https://pwncnc.com/products/tool-setter seen 28 December 2026"
+tool clip ISO 20,6,0.02,exact,Plastic ISO20 fork US$6 each. https://idcwoodcraft.com/products/iso20-fork seen 28 December 2026
+air pump head,149.3,2.6,similar,"Oil-free compressor head 8 bar, US$149.29 without freight, marketplace, read in the search result (page refuses robots). Flow and number of stages not stated. Others of this kind US$124 to 145. Same part as in the other cell. https://www.ebay.com/itm/156389874383 seen 28 December 2026"
+air tank 5 l,185.7,3.0,similar,"Peerless 11 l, maker of AS 1210 vessels, AUD 315 incl. GST = 286.36 ex. No 5 l tank with the AS 1210 mark found. Without that mark: 4 l aluminium AUD 200 (airbagman.com.au AC9011). https://www.peerlessproducts.com.au/products/auxillery-air-receiver-tank seen 28 December 2026"
+valve set,32.13,0.6,similar,"Sum: inline desiccant dryer Tru-Flate 41103 US$12.89 (Zoro, 8.6 bar only) + filter regulator GCYE-BFR-2000 6.25 + three 4V210-08 24 V DC at 4.33 (JLCMC). https://jlcmc.com/product/s/G03/GKCG/blch-solenoid-valve-pilot-2-bit-3-bit-5-way-4v200 seen 28 December 2026"
+oil mist unit,69.95,0.8,similar,"Precise 8401-0199 mist sprayer US$69.95, no solenoid valve. With 24 V valve US$149.95 (vxb.com YS-BPV-3000). 10 ml an hour to be tested. https://www.penntoolco.com/precise-cnc-mist-coolant-sprayer-8401-0199 seen 28 December 2026"
+cabinet flat,112,14.0,similar,"Altronics H7910 600x400x200 steel IP66, AUD 172.73 ex GST at 2 or more. 200 and not 112 mm deep. https://www.altronics.com.au/product/h7910-400x200x600mm-ip66-lockable-steel-utility-wall-cabinet seen 28 December 2026"
+hatch with lock,179.5,1.6,similar,"lock with actuator US$161.20 (Bernstein SLC-M, EUR 150.60 at automation24.com) and polycarbonate 300 x 300 x 6 for AUD 31 with GST. Frame not in it. https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002 seen 28 December 2026"
+M60S,46.8,0.96,made,"own motor for the spindle, material only"
+M60F,50.5,0.97,made,"own motor for fans, material only"
+M36P,25.7,0.16,made,"own motor with a bought pump head, material only"
+M36F,20.3,0.12,made,"own motor with a printed wheel, material only"
 spindle shaft,380,0.75,guess,"hardened and ground to a drawing with its cone, with the gripper for the pull stud. Quote needed"
-bearing 7007 hybrid,130,0.14,guess,"35 x 62 x 14, ceramic balls, P4, of a cheap maker. A brand asks US$611 even with steel balls, motion.com seen 26 December 2026"
-bearing 7003 hybrid,80,0.03,guess,"17 x 35 x 10, ceramic balls, P4, the same"
+bearing 7007 hybrid,130.7,0.14,similar,"SKDIN, designation 7007 ACDGA/HCP4A, hybrid P4, 25 degree, US$130.72 for one. 15 degree type 7007 CD/HCP4A US$179.01. Trader page: ask for proof of the maker. https://www.skdin.com/products/productid-7007%20ACDGA/HCP4A seen 28 December 2026"
+bearing 7003 hybrid,84.68,0.03,similar,"SKDIN, designation 7003 ACE/HCP4A, hybrid P4, 25 degree, US$84.68 for one. ABEC-5 hybrid (one grade lower) US$49.99 at vxb.com. https://www.skdin.com/products/productid-7003%20ACE/HCP4A seen 28 December 2026"
 magnets of the M60S,0,0.077,made,part of the motor
-angle sensor,18,0.01,guess,"AS5047P on a small board, up to 28,000 rpm by its data sheet"
-disc springs,12,0.13,guess,"24 pieces 28 x 14.2 x 1.5, DIN 2093"
-radiator 120 mm,28,0.5,guess,
-filter panel,40,0.8,guess,"230 x 176 x 35 mm, polyester, with a spark mesh"
+angle sensor,4.889,0.01,similar,"Chip AS5047P only, LCSC C962063 US$4.89 for one. Board and magnet not in it. Quantity 0. https://www.lcsc.com/product-image/C962063.html seen 28 December 2026"
+disc springs,3.365,0.13,similar,JLCMC D28 t1.5 US$0.1402 x 24. https://jlcmc.com/product/s/A04/ATKK/disc-springs seen 28 December 2026
+radiator 120 mm,28.88,0.5,similar,"one price for this part in every cell. Seen as well: US$28.8787, Alphacool ST30 full copper 120x30, AUD 49 incl. GST in the page data = 44.55 ex (the search showed AUD 79 before). https://www.ple.com.au/products/672498/alphacool-nexxxos-st30-full-copper-120mm-radiator seen 28 December 2026"
+filter panel,81.27,0.8,similar,"Kaercher flat pleated PES filter, class M, washable, 6.907-662, AUD 137.90 incl. GST = 125.36 ex (Bunnings AUD 114 in the search result). Close in size, frame and spark mesh to be made. https://www.kaercher.com/au/online-shop/accessory/wet-dry-flat-pleated-filter-pes-fibre-material-with-ptfe-coating-blue-label-69076620.html seen 28 December 2026"
 drive 48 V 40 A,149,0.05,exact,"ODrive S1, shop.odriverobotics.com seen 26 December 2026"

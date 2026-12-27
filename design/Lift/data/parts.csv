@@ -1,10 +1,10 @@
 no,name,group,make,material,size,kg,usd,note
 1,Axis lift foot,base,laser,S275,300x300x10,7.0352,,
 2,Axis lift mast,base,bar,S275,80x80x2455,17.8071,,tube 80 x 80 x 3
-3,Axis lift anchor,base,buy,stud anchor,10x10x26,0.09,2,
-4,Axis lift anchor 2,base,buy,stud anchor,10x10x26,0.09,2,
-5,Axis lift anchor 3,base,buy,stud anchor,10x10x26,0.09,2,
-6,Axis lift anchor 4,base,buy,stud anchor,10x10x26,0.09,2,
+3,Axis lift anchor,base,buy,stud anchor,10x10x26,0.09,0.4196,
+4,Axis lift anchor 2,base,buy,stud anchor,10x10x26,0.09,0.4196,
+5,Axis lift anchor 3,base,buy,stud anchor,10x10x26,0.09,0.4196,
+6,Axis lift anchor 4,base,buy,stud anchor,10x10x26,0.09,0.4196,
 7,Axis lift slide front,Axis lift,mill,EN AW-6082,10x120x340,1.1016,,
 8,Axis lift slide back,Axis lift,mill,EN AW-6082,10x120x340,1.1016,,
 9,Axis lift slide left,Axis lift,mill,EN AW-6082,88x16x340,1.2925,,
@@ -27,17 +27,17 @@ no,name,group,make,material,size,kg,usd,note
 26,Axis lift side guide,Axis lift,sheet,S275,4x678x32,0.6813,,
 27,Axis lift side guide 2,Axis lift,sheet,S275,4x678x32,0.6813,,
 28,Axis lift ball stop,Axis lift,mill,POM-C,20x20x9,0.0051,,"sprung ball, holds the tray with 15 N"
-29,Axis lift screw,base,buy,threaded rod M16,16x16x2151,2.75,9,
+29,Axis lift screw,base,buy,threaded rod M16,16x16x2151,2.75,10.02,
 30,Axis lift head,base,mill,S275,150x80x12,1.1304,,
 31,Axis lift head block,base,mill,EN AW-6082,50x52x26,0.1393,,
-32,Axis lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,6,
-33,Axis lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,6,
+32,Axis lift head bearing,base,buy,bearing 7001 pair,28x28x8,0.021,9,
+33,Axis lift head bearing 2,base,buy,bearing 7001 pair,28x28x8,0.021,9,
 34,Axis lift motor bracket,base,mill,S275,74x64x8,0.2247,,
-35,Axis lift motor,base,buy,M57B,56.4x56.4x133,1.75,24,
-36,Axis lift coupling,base,buy,coupling,25x25x26,0.05,9,
+35,Axis lift motor,base,buy,M57B,56.4x56.4x133,1.75,42.4,
+36,Axis lift coupling,base,buy,coupling,25x25x26,0.05,2.286,
 37,Axis lift nut housing,Axis lift,mill,EN AW-6082,54x56x80,0.5192,,
-38,Axis lift nut,Axis lift,buy,bronze nut M16,28x28x24,0.12,6,
-39,Axis lift catch nut,Axis lift,buy,catch nut M16,28x28x16,0.09,4,4 mm under the bronze nut. A metal switch sees when the gap gets smaller than 2.5 mm
+38,Axis lift nut,Axis lift,buy,bronze nut M16,28x28x24,0.12,14.18,
+39,Axis lift catch nut,Axis lift,buy,catch nut M16,28x28x16,0.09,0.1116,4 mm under the bronze nut. A metal switch sees when the gap gets smaller than 2.5 mm
 40,Axis lift gap switch,Axis lift,buy,metal switch I1,18x18x20,0.04,5,
 41,Axis lift low switch,base,buy,metal switch I1,18x18x20,0.04,5,
 42,Axis lift post,base,bar,S275,25x25x2555,4.5128,,tube 25 x 25 x 2.5
@@ -50,5 +50,5 @@ no,name,group,make,material,size,kg,usd,note
 49,Axis lift roof,base,sheet,plywood,599x740x9,2.5931,,
 50,Axis lift wall in,base,sheet,S275,581x1.5x385,2.1667,,
 51,Axis lift door,base,sheet,polycarbonate,328x9x208,0.7368,,
-52,Axis lift door lock,base,buy,door lock,34x34x80,0.35,38,
-53,Axis lift control box,base,buy,control box small,90x100x100,0.6,24,
+52,Axis lift door lock,base,buy,door lock,34x34x80,0.35,161.2,
+53,Axis lift control box,base,buy,control box small,90x100x100,0.6,32.11,

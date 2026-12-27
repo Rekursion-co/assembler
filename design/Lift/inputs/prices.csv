@@ -1,12 +1,12 @@
 item,usd,kg,how,source
-M57B,24,1.75,made,"own motor with a brake, material only, as in design/Mill"
-coupling,9,0.05,guess,design/inputs/prices.csv
-threaded rod M16,9,2.05,guess,"DIN 975, 1.6 m, ends turned by the lathe cell. A trapezoidal screw of this length costs US$76 at roton.com and does not hold itself as well"
-bronze nut M16,6,0.12,guess,"turned from bronze bar, 24 mm long"
-catch nut M16,4,0.09,guess,"steel, 16 mm long, never touches while the bronze nut is good"
-bearing 7001 pair,6,0.021,guess,angular contact. One line for each bearing
-bearing 6001,2.5,0.02,guess,design/inputs/prices.csv
-stud anchor,2,0.09,guess,"M10 x 90 for concrete, design/data/cost_lines.csv has the same for the frame"
+M57B,42.4,1.75,made,"own motor with a brake, material only, as in design/Mill"
+coupling,2.286,0.05,similar,"one price for this part in every cell. Seen as well: US$2.2864, JLCMC CXGA disc coupling, clamping, D29 US$2.286. https://jlcmc.com/product/s/C01/CXGA/economical-diaphragm-coupling-screw-clamping-type-anodizing seen 28 December 2026"
+threaded rod M16,10.02,2.05,similar,"Bunnings M16 rod galvanised 2,440 mm AUD 17 incl. GST = 15.45 ex. The list says 1.6 m, the parts table of the lift says 2,151 mm. Galvanised thread is rough: look for a plain or zinc plated one. https://www.bunnings.com.au/products/building-hardware/fasteners-fixings/nuts-bolts/threaded-rod seen 28 December 2026"
+bronze nut M16,14.18,0.12,similar,"Material only: PB1 bar 31.7 mm GBP 369.92 per m ex VAT, 30 mm of it, read in the search result. A shop will ask for a minimum length. https://www.metals4u.co.uk/materials/bronze/bronze-pb1-round-bar seen 28 December 2026"
+catch nut M16,0.1116,0.09,similar,JLCMC hexagon nut M16 US$0.1116. Standard height is about 15 and not 16 mm. https://jlcmc.com/product/s/E04/EMLA/hex-nut-standard-thin-thickened-coarse-fine-thread seen 28 December 2026
+bearing 7001 pair,9,0.021,similar,"one price for this part in every cell. Seen as well: US$1.4455, JLCMC 7001AC-P5 US$1.4455 for one bearing. The line counts single bearings. https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026"
+bearing 6001,0.45,0.02,exact,RobotDigg 6001-2RS US$0.45. Quantity 0. https://www.robotdigg.com/product/428 seen 28 December 2026
+stud anchor,0.4196,0.09,similar,"Zinc through bolt 10x90, AUD 64.73 per 100 as shown, taken ex GST, sold out today. Sold in hundreds: the rest serves the frame. Dearer: Powers M10x90 galvanised AUD 117.92 for 50. https://www.atom.com.au/products/anchor-wedge-through-bolt-zinc-10-x-90mm seen 28 December 2026"
 metal switch I1,5,0.04,made,"own switch of electronics/I1, parts only"
-door lock,38,0.35,guess,"switch with two contacts that open by force, held shut by a spring bolt with a solenoid"
-control box small,24,0.6,guess,"sheet box, relay with forced contacts, terminals. The drive is one place on the board of the cell above"
+door lock,161.2,0.35,similar,"Bernstein SLC-M with actuator, EUR 150.60 without tax, spring locks, 24 V opens. https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002 seen 28 December 2026"
+control box small,32.11,0.6,similar,"Finder 7S relay with forced contacts, 24 V, NZD 58.12 ex GST, read in the search result + about US$0.80 of steel for the box. Terminals not priced. https://nz.rs-online.com/web/p/force-guided-relays/0494858 seen 28 December 2026"

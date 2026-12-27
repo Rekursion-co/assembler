@@ -1,13 +1,13 @@
 item,usd_per_kg,usd,how,source
-strip,3.6,,kg,"M270-35A with bonding varnish, slit to 72 mm, small order. Guess, quote needed"
-wire,16,,kg,"round copper wire grade 1, 155 °C. Guess"
-aluminium,5.2,,kg,"cut to size, AUD 8.1 a kg in design/inputs/prices.csv"
-steel,2.6,,kg,"plate and bar, guess"
+strip,4.4,,kg,"35H300 coil, 0.35 mm, C5 coating, US$3.90 to 4.40 per kg, upper end taken. Next grade down, price list of 2025. Bonding varnish and slitting to 72 mm are not in it: ask for a quote. Bulk 35W300 US$0.5 to 1.5 from 500 kg, marketplace. https://www.huaxiao-alloy.com/blog/how-much-does-electrical-steel-cost.html seen 28 December 2026"
+wire,20.8,,kg,"Essex Soderon FS/155, AWG 24 = 0.51 mm, single build, 10 lb spool US$94.35, read in the search result. Smaller sizes cost more per kg. In 500 g spools EUR 42 to 64 per kg (Buerklin). https://www.electro-wind.com/wpgrp-magnet-winding-wire/l/wcond-copper/wmodel-soderon-fs-155/wsize-24 seen 28 December 2026"
+aluminium,5.2,,kg,"cut to size, AUD 8.1 a kg, see aluminium in design/inputs/prices.csv"
+steel,1.361,,kg,"Estimate on the page of a steel importer, plate AUD 1,650 to 2,100 per t, upper end taken; sections up to 2,400. Bought in small cut pieces it costs clearly more. https://camasteel.com/?p=8077 seen 28 December 2026"
 print,14,,kg,"PETG at AUD 21 a kg, design/inputs/prices.csv"
 first coil of strip,,63,cell,17 kg on the machine
 first wire and powder,,45,cell,"six spools, 1 kg of epoxy powder"
-screws and pins,,60,cell,660 screws. Guess
-control and safety,,420,cell,"bus terminals, door switches of the laser, stop relay, supplies. Guess"
-cables,,160,cell,guess
-laser signs and glasses,,120,cell,"the housing is closed, the glasses are for service. Guess"
-small tools,,140,cell,"wheels, needles, bits and nozzles for the first set. Guess"
+screws and pins,,18.35,cell,660 screws DIN 912 at the M6x35 price of US$0.0278 (JLCMC; M4 and M5 about 0.017). Pins not in it. In packs of a local shop several times as much. https://jlcmc.com/product/s/E02/ELDC/din-912-hex-socket-cap-screw seen 28 December 2026
+control and safety,,717.3,cell,"Sum: EtherCAT module 16/16 US$140.73 (newegg.com) + two coded door switches at GBP 104.03 + two-channel stop relay Omron G9SB-3010 EUR 202.77 (RS) + supply UHP-500-48 US$93.89; all read in search results. Cheaper single-channel relay Dold LG5924 GBP 142.03, no. https://ie.rs-online.com/web/p/safety-relays/7579301 seen 28 December 2026"
+cables,,97.24,cell,"Three 100 m reels of shielded 2-pair cable at AUD 50 ex GST. The length is my assumption, the list names none. Plugs and thicker supply wires not in it. https://www.accesscomms.com.au/av-security-control-cable/2-pair-shielded-multi-purpose-cable-belden-8723-equivalent-100m-reel/ seen 28 December 2026"
+laser signs and glasses,,133.6,cell,"Sum: two pairs of OD6+ glasses for 1064 nm at GBP 47.99 incl. VAT (Freemascot, page of 2024) + two class 4 labels at US$15.71, read in search results. Check the EN 207 mark at 1070 nm; a second offer costs US$109.48 a pair. https://www.safetysign.com/products/50100/caution-class-4-invisible-laser-label seen 28 December 2026"
+small tools,,142.1,cell,"Sum: five CBN points at US$14.89 (Zoro) + six needles at 5.98 (marketplace) + ten laser nozzles at about 3 (Cloudray, 2.00 to 3.50) + hex keys 1.80. Wheels and needles are also lines of their own in the list: counted twice?. https://www.cloudraylaser.com/products/cloudray-hc-jgs1-fused-silica-fiber-laser-protective-windows seen 28 December 2026"

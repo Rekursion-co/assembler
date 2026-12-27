@@ -1,9 +1,9 @@
 item,usd,kg,how,source
-M60F,30,0.97,made,"own motor, material only, design/Motors/inputs/motor_parts.csv"
+M60F,50.5,0.97,made,"own motor, material only, design/Motors/inputs/motor_parts.csv"
 shaft of the motor,0,0.05,made,part of the motor
 drive 48 V 40 A,149,0.05,exact,"ODrive S1, shop.odriverobotics.com seen 26 December 2026"
-supply 48 V 750 W,215,1.1,guess,"Mean Well UHP-750-48, no fan inside. The larger UHP-1500-48 costs US$351 to 427"
-filter cartridge,45,0.9,guess,"polyester, class M, 1.5 m2 or more, can be washed"
+supply 48 V 750 W,216.5,1.1,exact,"Mean Well UHP-750-48, TRC, US$216.51 for one. Master Electronics and DigiKey US$193.80, read in search results only (pages refuse robots). https://www.trcelectronics.com/products/mean-well-uhp-750-48 seen 28 December 2026"
+filter cartridge,35,0.9,similar,"Polyester cartridge for Vacmaster US$35, read in the search result; class and area not stated. With class M: Kaercher flat PES filter 0.95 m2 at AUD 114 to 138, Metabo polyester M set of two US$229. https://www.beyondtools.com/collections/filter-cartridges-cassettes-other-accessories seen 28 December 2026"
 pressure switch,14,0.05,similar,"20 to 200 Pa, design/inputs/buy_as.csv"
-rubber foot,1.5,0.03,guess,
-seal,3,0.05,guess,foam strip
+rubber foot,0.49,0.03,similar,"Rubber foot with 40 mm base, US$0.49 for one, read in the search result. https://www.newark.com/c/fasteners-mechanical/fasteners-fixings/spacers-feet/feet/prl/results/2 seen 28 December 2026"
+seal,1.35,0.05,similar,"JLCMC EPDM edge strip US$0.6749 (""from"" price, shortest length), two pieces. Foam strip not found with a price. Quantity 0. https://jlcmc.com/product/s/D15/DTMJ/sealing-strip-self-clamping-vertical-direction seen 28 December 2026"

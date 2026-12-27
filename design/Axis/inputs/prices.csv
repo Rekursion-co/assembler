@@ -1,37 +1,37 @@
 item,usd,kg,how,source
-M42,6,0.375,made,"own motor of design/Motors, material only"
-M42P,4,0.16,made,"own motor, material only"
-M57,17,1.2,made,"own motor, material only"
-A15,9,0.06,made,"own small actuator of design/Motors with 50 mm of way, material only"
-rail HGR15 beam,20,1.14,guess,0.79 m. The same makers as in design/Mill/inputs/prices.csv
-rail HGR15 long,25,1.81,guess,1.25 m
+M42,15,0.375,made,"own motor of design/Motors, material only"
+M42P,10.2,0.16,made,"own motor, material only"
+M57,31.9,1.2,made,"own motor, material only"
+A15,15.8,0.06,made,"own small actuator of design/Motors with 50 mm of way, material only"
+rail HGR15 beam,24,1.14,similar,"RobotDigg HGR15 1000 mm, US$24.00, whole bar to be cut to 0.79 m. https://www.robotdigg.com/product/1122/HGR15,-HGR20,-HGR25,-HGR30-Linear-Rail-or-matching-Carriage seen 28 December 2026"
+rail HGR15 long,42.18,1.81,similar,"LWP Wagney TGR15R 1500 mm, 174.40 PLN net, whole bar to be cut to 1.25 or 1.19 m. https://www.ebmia.pl/szyny-liniowe-tgr-r/259584-szyna-liniowa-tgr15r-1500-mm-lwp-wagney.html seen 28 December 2026"
 rail MGN12,8,0.11,similar,"US$20 for 300 mm, design/data/cost_lines.csv"
 rail MGN12 long,26,0.57,similar,"0.88 m. US$20 for 300 mm, longer ones cost less for each mm"
-block HGH15CA,11,0.18,guess,the same makers
+block HGH15CA,11.8,0.18,exact,"RobotDigg HGH15CA, US$11.80. https://www.robotdigg.com/product/1122/HGR15,-HGR20,-HGR25,-HGR30-Linear-Rail-or-matching-Carriage seen 28 December 2026"
 block MGN12C,12,0.034,similar,design/data/cost_lines.csv
-ball screw 1204,26,0.7,guess,"rolled, C7, with turned ends, 0.8 m"
-nut 1204,8,0.13,guess,part of the screw set
-ball screw 1210,30,0.7,guess,"rolled, C7, with turned ends, 0.8 m"
-nut 1210,10,0.16,guess,part of the screw set
+ball screw 1204,43.43,0.7,exact,"SFU1204 800 mm with turned ends and nut, 179.60 PLN net. So the line nut 1204 of this cell is already in it. https://www.ebmia.pl/sruby-kulowe-sfu1204-z-obrobka/270076-sruba-kulowa-z-nakretka-sfu1204-0800mm-z-obrobka-pod-bloki-lozyskujace.html seen 28 December 2026"
+nut 1204,0,0.13,exact,"comes with the screw line of this cell, set price. https://www.ebmia.pl/sruby-kulowe-sfu1204-z-obrobka/270076-sruba-kulowa-z-nakretka-sfu1204-0800mm-z-obrobka-pod-bloki-lozyskujace.html seen 28 December 2026"
+ball screw 1210,29,0.7,similar,"RobotDigg 1610, 800 mm with turned ends and nut, US$29.00. No 1210 found, 16 mm round and not 12. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026"
+nut 1210,0,0.16,similar,"comes with the screw line, set price of the 1610 taken there. https://www.robotdigg.com/product/984/1605,-1610-or-2005-ballscrew-with-machined-ends-and-the-Nut seen 28 December 2026"
 own screw 8 x 2,3,0.07,made,"ground by the lathe cell with a cast nut, design/Linear. The first cell starts with a trapezoidal screw"
-screw 8 x 2 left and right,9,0.07,guess,"two halves of our own screw glued into a sleeve, or a trapezoidal pair"
-bearing 685 pair,3,0.004,guess,5 x 11 x 5
-bearing 688 pair,3,0.01,guess,
-bearing 7001 pair,12,0.042,guess,"angular contact, two pieces"
-coupling,9,0.05,guess,design/inputs/prices.csv
-coupling small,5,0.02,guess,
-pulley GT3 20,4,0.02,guess,
-idler GT3 20,4,0.02,guess,runs on two small bearings
-belt GT3 6 mm,2,0.005,guess,one line for each run of a loop
-belt GT3 long,4,0.01,guess,"2 m, one line for each run"
+screw 8 x 2 left and right,25,0.07,similar,"RobotDigg LS0802-300Bi, Tr8x2 left and right, 300 mm, US$25.00, to be cut to 256 and 177 mm. https://www.robotdigg.com/product/1718/Bidirectional-lead-screw-or-ball-screw seen 28 December 2026"
+bearing 685 pair,1.01,0.004,exact,"685 2RS 5x11x5 no name, 2.08 PLN net each, two. https://www.ebmia.pl/lozyska-kulkowe-zwykle/97037-lozysko-kulkowe-zwykle-618-5-685-2rs-5x11x5.html seen 28 December 2026"
+bearing 688 pair,0.6,0.01,similar,"one price for this part in every cell. Seen as well: US$1.21, 688 2RS no name, 2.50 PLN net each, two. https://www.ebmia.pl/lozyska-kulkowe-zwykle/37893-lozysko-kulkowe-zwykle-618-8-688-2rs-8x16x5.html seen 28 December 2026"
+bearing 7001 pair,9,0.042,similar,"one price for this part in every cell. Seen as well: US$18.0, RobotDigg 7002 P4, 15 mm bore and not 12, US$9.00 each, two. VXB 7001B costs US$19.99 each. https://www.robotdigg.com/product/1204/Spindle-motor-bearing-7002-or-7005-P4 seen 28 December 2026"
+coupling,2.286,0.05,similar,"one price for this part in every cell. Seen as well: US$4.8, RobotDigg single disc coupling D19 L20, bores 5, 6.35 or 8 to 8, US$4.80. Ours is drawn 25 x 25. https://www.robotdigg.com/product/1043/Single-or-dual-disk-type-flexible-coupling seen 28 December 2026"
+coupling small,1.6,0.02,similar,"RobotDigg clamping coupling D20 L25, US$1.60. https://www.robotdigg.com/product/354/Flexible-Clamping-Coupler-D20L25 seen 28 December 2026"
+pulley GT3 20,1.4,0.02,exact,"RobotDigg 2 mm pitch, 20 teeth, bore 5 or 8, for 9 mm belt US$1.40, for 6 mm US$1.20. The drawing radius of 6.5 to 7 mm says 2 mm pitch. https://www.robotdigg.com/product/1865/Voron-3D-Printer-black-anodized-16,-20,-64-and-80-tooth-GT2-pulley seen 28 December 2026"
+idler GT3 20,1.6,0.02,exact,"RobotDigg 2GT idler 20 teeth with bearings, for 6 mm belt, US$1.60. https://www.robotdigg.com/product/637/2GT-idler-pulley-w/-bearings-16-or-20-tooth-for-6mm-belt seen 28 December 2026"
+belt GT3 6 mm,1.2,0.005,similar,"RobotDigg open belt GT2 6 mm, 10 m for US$12.00. One metre for each line taken, length not in the batch. https://www.robotdigg.com/product/10/Open-Ended-6mm-Width-GT2-Belt seen 28 December 2026"
+belt GT3 long,2.4,0.01,similar,"RobotDigg open belt GT2 6 mm, 10 m for US$12.00, 2 m each. https://www.robotdigg.com/product/10/Open-Ended-6mm-Width-GT2-Belt seen 28 December 2026"
 planetary gear 10:1,24,0.24,similar,"42 mm, 5 Nm at most, 30 arcmin. With a motor it is sold for US$35, ozrobotics.com, model 17HS15-1584S-MG10"
-bevel gears 1:1,14,0.05,guess,"module 1, 20 teeth, hardened, a pair"
-bit holder,7,0.03,guess,"1/4 inch, magnet and ball"
-bit,2,0.007,guess,"hexagon, S2 steel, 1/4 inch"
-torque ring,12,0.05,guess,"own part: four foil gauges on a thin ring that holds the gear against turning, a converter with 24 bits"
-own strain gauge probe,28,0.08,guess,"as in design/Gauge/inputs/prices.csv, smaller body"
+bevel gears 1:1,2.4,0.05,similar,"RobotDigg module 1, 20 teeth, bore 8, US$1.20 each, two. Page read does not say hardened. https://www.robotdigg.com/product/1374/20-tooth-8mm-bore-bevel-gear seen 28 December 2026"
+bit holder,14.91,0.03,exact,"Wera Rapidaptor 1/4 inch with magnet, 57 mm, GBP 13.99 with 20 % tax, read in a search result. https://www.screwfix.com/p/wera-rapidaptor-1-4-hex-magnetic-bit-holder-57mm/604fp seen 28 December 2026"
+bit,1.85,0.007,similar,"Wera box of 20 bits GBP 21.72 without tax, read in a search result, shared by the 15 bits of the two lines. Hexalobular in the box, ours is hexagon. https://uk.rs-online.com/web/p/screwdriver-bit-sets/2666046 seen 28 December 2026"
+torque ring,17.91,0.05,similar,"Sum: four gauges BF350-3AA EUR 1.88 each with 25.5 % tax, partco.fi, and an HX711 board with 24 bits US$11.50, sparkfun.com, read in a search result. The ring is our own part. https://www.partco.fi/en/electronic-components/sensors/strain-gauges/19333-bf350-3aa.html seen 28 December 2026"
+own strain gauge probe,48.91,0.08,similar,"Sum: four gauges BF350-3AA EUR 1.88 each with 25.5 % tax, partco.fi, and an HX711 board with 24 bits US$11.50, sparkfun.com, read in a search result; stylus M2 with a ruby ball of 2 mm US$31.00, shop.hexagonmi.com, read in a search result. Not US$15 as in the . https://www.partco.fi/en/electronic-components/sensors/strain-gauges/19333-bf350-3aa.html seen 28 December 2026"
 camera with ring light,59,0.06,similar,"US$49 for the cameras of the line, design/data/cost_lines.csv, and a ring of light diodes"
-rubber foot low,4,0.06,guess,"rubber and steel, 32 mm round, 19 mm high, set by a screw"
-control box,60,2.4,guess,sheet box. The electronics in it are in more.csv
-hatch with lock,60,0.9,guess,"polycarbonate 5 mm, lock with a magnet"
-contact block,9,0.05,guess,twelve sprung pins for 3 A
+rubber foot low,1.26,0.06,similar,"DVA.4-30-20-M8-20-70, rubber on steel, 30 mm round and not 32, 20 high, M8 stud, 5.20 PLN net. https://www.ebmia.pl/wibroizolatory-dva4-trzpien-gwintowany/82869-wibroizolator-dva4-30-20-m8-20-70-trzpien-gwintowany.html seen 28 December 2026"
+control box,55.86,2.4,similar,"Rittal KX 1550.000 E-Box, sheet steel, 200x400x120 mm with door, EUR 52.20 plus tax. Ours is 138x353x110. https://www.automation24.com/steel-enclosures seen 28 December 2026"
+hatch with lock,171.3,0.9,similar,"Sum: Bernstein SLC-M guard locking switch EUR 143.50 and actuator ACS-1 EUR 7.10, automation24, without tax. Coded by the actuator shape only; polycarbonate 5 mm EUR 46.13 without tax for 0.6 m2, metalxact.com LM-16112-006, 0.064 m2; frame of 20x20 profile 18.. https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002 seen 28 December 2026"
+contact block,19.68,0.05,similar,"Twelve P100 sprung pins for 3 A at US$1.64 each, Newark, read in a search result. Body not in it. https://www.newark.com/c/test-measurement/test-connectors-ic-test-clips/spring-loaded-contacts-probes/prl/results seen 28 December 2026"

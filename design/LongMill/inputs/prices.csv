@@ -1,12 +1,12 @@
 item,usd,kg,how,source
-rail HGR20 3 m,78,6.6,guess,"US$331 for two pieces of 1260 mm HGR25 of a brand, design/data/cost_lines.csv. HGR20 of the usual makers costs a third for each metre"
-ball screw 2525 3 m,190,10.2,guess,"rolled, C7, 3 m with turned ends, 25 mm for one turn"
-nut 2525,28,0.75,guess,part of the screw set
-bearing 7203 pair,7,0.065,guess,angular contact 17 x 40 x 12. One line for each bearing
-bearing 6202,2.5,0.045,guess,design/inputs/prices.csv
-coupling 8 to 15,12,0.09,guess,
-rubber pad,1.5,0.01,guess,
-cable chain 1 m,16,0.5,guess,"plastic, 25 x 57 mm inside"
-cable chain 3 m,42,1.6,guess,the same
-hatch with lock,120,6.0,guess,"hood of sheet steel 1.5 mm, two hinges, lock with solenoid"
-door with lock,185,11.0,guess,"polycarbonate 6 mm of 1.1 m2, frame, rollers, lock with solenoid"
+rail HGR20 3 m,93.14,6.6,similar,"LWP Wagney TGR20R 2500 mm, 320.94 PLN net, taken per metre for 3 m. https://www.ebmia.pl/szyny-liniowe-tgr-r/266309-szyna-liniowa-tgr20r-2500-mm-lwp-wagney.html seen 28 December 2026"
+ball screw 2525 3 m,392.2,10.2,exact,"TBI SSR 2525 F C7, rolled, EUR 75.06 per m from 6 m, 3 m each, plus turned ends EUR 101.74 fixed (BK20/FK20) and 39.56 free (BF20). Ends are the shop standard, not for 7203 and 6202. https://www.tuli-shop.com/tbi-motion-ball-screw-ssr-2525-f-c7-for-sfs-sfh seen 28 December 2026"
+nut 2525,115.1,0.75,exact,"TBI SFS02525-2.8, EUR 107.52 each from 2. https://www.tuli-shop.com/ball-nuts-sfs seen 28 December 2026"
+bearing 7203 pair,4.35,0.065,exact,"FLT 7203 B, 17.98 PLN net each, one line for each bearing. https://www.ebmia.pl/lozysko-kulkowe-skosne/214577-lozysko-skosne-jednorzedowe-7203-b-flt-17x40x12.html seen 28 December 2026"
+bearing 6202,2.03,0.045,exact,"FLT 6202 2RS, 8.41 PLN net. https://www.ebmia.pl/lozyska-kulkowe-zwykle/80416-lozysko-kulkowe-zwykle-6202-2rs-flt-15x35x11.html seen 28 December 2026"
+coupling 8 to 15,4.4,0.09,exact,"RobotDigg BSFC0815D30L35, US$4.40. https://www.robotdigg.com/product/1542/Ball-Screw-Flexible-Coupling-8-12,-8-15,-8-20,-14-20，14-16 seen 28 December 2026"
+rubber pad,0.75,0.01,similar,"DVA.1-15-20-M4 rubber with studs, 3.12 PLN net. Size of ours not given. https://www.ebmia.pl/wibroizolatory-dva1-szpilki-gwintowane/82450-wibroizolator-dva1-15-20-m4-10-70-szpilki-gwintowane.html seen 28 December 2026"
+cable chain 1 m,14.5,0.5,exact,"Wagney 25x57 R55, 59.96 PLN net per m. https://www.ebmia.pl/prowadniki-przewodow/213510-prowadnik-przewodow-25x57-r55-otwarty-prowadnik-kablowy-do-frezarki-cnc-wagney.html seen 28 December 2026"
+cable chain 3 m,43.5,1.6,exact,"Wagney 25x57 R55, 59.96 PLN net per m, 3 m. https://www.ebmia.pl/prowadniki-przewodow/213510-prowadnik-przewodow-25x57-r55-otwarty-prowadnik-kablowy-do-frezarki-cnc-wagney.html seen 28 December 2026"
+hatch with lock,277.5,6.0,similar,"Sum: Bernstein SLC-M guard locking switch EUR 143.50 and actuator ACS-1 EUR 7.10, automation24, without tax. Coded by the actuator shape only; Rittal KX 1579 sheet steel box 300x800x155 EUR 108.70 in place of the hood of 700x240x120. Its door stands in for the. https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002 seen 28 December 2026"
+door with lock,304.7,11.0,similar,"Sum: Bernstein SLC-M guard locking switch EUR 143.50 and actuator ACS-1 EUR 7.10, automation24, without tax. Coded by the actuator shape only; polycarbonate 6 mm EUR 59.29 without tax for 0.6 m2, metalxact.com LM-16112-007, 1.15 m2; frame of 20x20 profile 18.7. https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002 seen 28 December 2026"
