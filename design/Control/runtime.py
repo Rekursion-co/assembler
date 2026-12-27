@@ -1097,6 +1097,8 @@ class Machine:
                 lo, hi = a['limits']
                 # the hard ends lie 3 mm outside, a turning servo has none
                 more = 0.0 if n not in pair else 9.0 if a['kind'] == 'servo' and a['unit'] == 'degree' else 1.5
+                if s.job == BY_HAND and n in s.check:
+                    more = 1e9  # nobody knows its place, so its count says nothing about its ends. jog() lets it through too
                 if not lo - 0.01 - more <= z <= hi + 0.01 + more:
                     s.latch = f'{n}: target {z} outside {lo} to {hi}'
                     return

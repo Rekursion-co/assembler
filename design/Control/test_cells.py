@@ -161,13 +161,20 @@ class Rig:
                 return f'{m.name}: {m.words()[1] if m.state in ("FAULT", "NEED_PERSON") else cells.advice(m.latch)}'  # fmt: skip
         return ''
 
-    def anew(s):
-        """The program was ended and is started again. It knows only what stands in its files. The machine stands where it is."""
+    def out(s):
+        """The whole computer goes out at once, also in the middle of a move: the drives hear nothing any more and stop where they are."""
+        for d in s.B.d.values():
+            d['plan'] = None
+        s.w.mains = False
+
+    def anew(s, L=None):
+        """The program was ended and is started again. It knows only what stands in its files. The machine stands where it is. L: the list as it stood in its file."""
         cfg = cells.config([s.name], s.P.m[next(iter(s.P.m))].short)
         d = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
         j = d / 'records'
         j.write_text(''.join(json.dumps(r) + '\n' for r in s.P.j.mem.values()), encoding='utf-8', newline='\n')
-        L = json.loads(json.dumps(s.S.L))
+        L = json.loads(json.dumps(s.S.L)) if L is None else L
+        s.w.modules_start()
         s.B.cfg = cfg
         s.P = simcell.Plant(cfg, s.B, j)
         simcell.join(s.P, s.B)
@@ -190,13 +197,66 @@ class Rig:
                 elif m.state == 'STANDBY':
                     m.start = True
                 elif m.state == 'READY':
-                    [m.seen(n) for n in list(m.check)]
+                    for n in list(m.check):  # an honest person: measures first
+                        if m.stray:
+                            assert m.seen(n) or n not in m.stray, f'{n}: a place that nobody knows was confirmed'
+                            continue
+                        off = s.off(m, n)
+                        if abs(off) > 0.5:
+                            raise RuntimeError(f'{n} stands {off:.2f} beside the place that the page asks for')
+                        m.seen(n)
+                    if any(q.stray for q in s.cell.m.values()):
+                        return (
+                            'stray' if all(q.state == 'READY' for q in s.cell.m.values()) else s.tick() or s.go_on(most)
+                        )
                     if m.hold:
                         m.go_on()
             s.tick()
             if all(m.state in ('RUN', 'READY') and not m.hold and not m.check for m in s.cell.m.values()):
                 return True
         return False
+
+    def off(s, m, n):
+        """How far an axis really stands from where the program believes it to be."""
+        a = m.cfg['axes'][n]
+        by = s.B.d[a['drives'][0]]['p'] / a['per_mm'] - m.goal[n]
+        return (by + 180) % 360 - 180 if a.get('round') else by
+
+    def rescue(s):
+        """What the page asks for when nobody knows where an axis stands: drop the job, take the pieces out, bring the axes home in hand mode. '' or what went wrong."""
+        lost = [m for m in s.cell.m.values() if m.stray]
+        why = s.S.drop() if s.S.run() else ''
+        t = s.B.now
+        while not why and s.S.home and not s.S.home['asked']:
+            s.tick()
+            if s.B.now - t > 600:
+                return 'nobody was asked to take the pieces out'
+        for m in s.cell.m.values():
+            [m.seen(n) for n in list(m.check) if abs(s.off(m, n)) < 0.5]
+        for m in lost:
+            why = why or m.by_hand(True)
+            for n, a in m.cfg['axes'].items():
+                if a.get('turns') == 'free' or a.get('feed'):
+                    continue
+                while not why:  # the person looks at the mark, not at the number on the page
+                    z = s.B.d[a['drives'][0]]['p'] / a['per_mm']
+                    z = (z + 180) % 360 - 180 if a.get('round') else z
+                    if abs(z) < 0.05:
+                        break
+                    why = m.jog(n, max(-10.0, min(10.0, -z)))
+                    while not why and (m.job or m.moving or m.state != 'READY'):
+                        s.tick()
+                        why = s.bad()
+                why = why or m.at_home(n) or ''
+            why = why or m.by_hand(False)
+        if why:
+            return why
+        while s.S.home or any(m.job and m.unit != 'hall' for m in s.cell.m.values()):
+            s.tick()
+            if s.bad() or s.B.now - t > 3000:
+                return s.bad() or 'does not get home: ' + s.S.said
+        far = [n for m in s.cell.m.values() for n, a in m.cfg['axes'].items() if a.get('turns') != 'free' and not a.get('feed') and abs(s.off(m, n) + (0 if a.get('round') else m.goal[n])) > 0.5]  # fmt: skip
+        return f'not at home: {far}' if far else ''
 
 
 # --- kinds of jobs ---
@@ -289,13 +349,19 @@ class Film:
         rig.add('job', spec)
         rig.S.going = True
         s.at, last = [], -99.0
+        s.turns, was = [], None  # moments at which the list changed
         while not s.at or rig.S.run() or rig.S.next():
             if rig.B.now - last >= each and not rig.cell.visit:
                 rig.B.told = None
                 s.at.append((rig.B.now, copy.deepcopy(rig)))
                 rig.watch()
                 last = rig.B.now
+            t = rig.B.now
             rig.tick()
+            now = [(r['state'], dict(r.get('chunks', {}))) for r in rig.S.L]
+            if now != was:
+                s.turns.append(t)
+            was = now
             bad = rig.bad()
             if bad:
                 raise RuntimeError(f'{cell}: {bad}')
@@ -323,7 +389,7 @@ def stops(film, n, seed):
             rig.tick()
         if rig.cell.visit:
             continue
-        how = ('stop', 'hatch', 'mains', 'new start')[i % 4]
+        how = ('stop', 'hatch', 'mains', 'new start', 'all out')[i % 5]
         kind[how] += 1
         n0 = len(rig.seen)
         if how == 'stop':
@@ -331,6 +397,9 @@ def stops(film, n, seed):
                 m.stop = True
         elif how == 'hatch':
             rig.w.shut = False
+        elif how == 'all out':
+            rig.out()
+            rig.anew()
         else:
             rig.w.mains = False
         for _ in range(int(rng.uniform(1.0, 4.0) / DT)):
@@ -341,7 +410,13 @@ def stops(film, n, seed):
         if how == 'new start':
             rig.anew()
         lost = [m for m in rig.cell.m.values() if m.hold and 'nobody knows' in m.hold]
-        if not rig.go_on():
+        went = rig.go_on()
+        if went == 'stray':
+            why = rig.rescue()
+            bad += [f'{film.cell}, {how} at {t:.1f} s, way home: {why}'] if why else []
+            kind['home by hand'] += 1
+            continue
+        if not went:
             bad.append(f'{film.cell}, {how} at {t:.1f} s: does not go on: ' + '; '.join(f'{m.name} {m.words()}' for m in rig.cell.m.values() if m.state != 'READY'))  # fmt: skip
             continue
         if lost:
@@ -360,7 +435,79 @@ def stops(film, n, seed):
                         f'{film.cell}, {how} at {t:.1f} s: {u} went to another place after the stop, step {y[2]}'
                     )
                     break
-    return sum(kind.values()), bad
+    film.kinds = kind
+    return sum(kind.values()) - kind['home by hand'], bad
+
+
+def edges(film, each=1):
+    """The program ends exactly when a piece of work begins or ends: before the list has written it down, and after it. A unit writes first, then the list. Nothing may be left out and nothing done twice."""
+    bad, n = [], 0
+    for t in film.turns[::each]:
+        for how in ('only the unit has written', 'both have written'):
+            rig = film.before(t + 1e-6)
+            while rig.B.now < t - 1e-6:
+                rig.tick()
+            if rig.cell.visit:
+                continue
+            n += 1
+            n0, L = len(rig.seen), json.loads(json.dumps(rig.S.L))
+            rig.tick()
+            rig.out()
+            rig.anew(L if how.startswith('only') else None)
+            for _ in range(20):
+                rig.tick()
+            went = rig.go_on()
+            if went == 'stray':
+                why = rig.rescue()
+                bad += [f'{film.cell}, new start at {t:.2f} s, {how}, way home: {why}'] if why else []
+                continue
+            why = '' if went else 'does not go on'
+            why = why or rig.run(1500.0, lambda: len(rig.seen) >= n0 + 6)
+            for r in rig.S.L:
+                if r['state'] in ('look', 'scrap', 'refused'):
+                    why = why or f"{r['state']}: {r['why']}"
+                why = why or next((q['why'] for q in r['results'] if not q['ok']), '')
+            for u in rig.cell.m:
+                a, b = ([q for q in x.seen if q[0] == u] for x in (film, rig))
+                if any(x[2] != y[2] or not same(rig.cell.m[u], x[3], y[3]) for x, y in zip(a, b)):
+                    why = why or f'{u} went to another place'
+            if why:
+                bad.append(f'{film.cell}, new start at {t:.2f} s, {how}: {why}')
+    return n, bad
+
+
+def over(film):
+    """Somebody stops the cell and takes a unit over in hand mode. The step that it was doing must never count as done."""
+    bad = []
+    for part in (0.3, 0.5, 0.7):
+        rig = film.before(film.end * part)
+        while rig.cell.visit or not any(m.job and m.k and m.unit != 'hall' for m in rig.cell.m.values()):
+            rig.tick()
+        for m in rig.cell.m.values():
+            m.stop = True
+        for _ in range(80):
+            rig.tick()
+        m = next(m for m in rig.cell.m.values() if m.job and m.unit != 'hall')
+        r = rig.S.run()[0]
+        had = dict(r.get('chunks', {}))
+        why = m.by_hand(True)
+        for _ in range(20):
+            rig.tick()
+        if why or r['state'] != 'scrap' or r.get('chunks', {}) != had:
+            bad.append(
+                f"{film.cell}, {m.unit} taken over by hand at {film.end * part:.0f} s: the job counts as {r['state']} {why}"
+            )
+    return bad
+
+
+def full(kind):
+    """A motor of the first line in its real size: all sheets, all turns, the whole time of grinding. The other tests use small ones."""
+    rig = Rig('Motors')
+    par = next(w[2] for w in rig.cell.q['work'] if w[1] == kind)
+    rig.add('full size', dict(list=kind, par=par))
+    rig.S.going = True
+    why = rig.run(40000.0) or ('' if rig.S.count()['done'] == 1 else str(rig.S.count()))
+    return [f'{kind} in its real size: {why}'] if why else []
 
 
 def drops(film, n, seed):
@@ -799,6 +946,8 @@ def work(job):
     out = dict(cell=cell, what=what, n=0, bad=[], text='')
     if what.startswith('runs'):
         out['n'], out['bad'] = runs(cell, long, what[5:] or None)
+    elif what.startswith('full'):
+        out['n'], out['bad'] = 1, full(what[5:])
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -808,6 +957,8 @@ def work(job):
         slow = cell == 'Motors'  # the short test plants every fourth of its faults, --long all
         a, bad = stops(film, 60 if long else 8 if slow else 16, 7 + i)
         b, bad2 = drops(film, 20 if long else 3 if slow else 5, 11 + i)
+        e, bad4 = edges(film, 1 if long or not slow else 9)
+        bad += bad4 + over(film)
         n, bad3 = faults(film) if long or not slow else faults(film, 4)
         bad += [f'{cell}, {FILM[cell][i][0]}: {film.why}'] if film.why else []
         out.update(
@@ -816,6 +967,7 @@ def work(job):
             none=film.none,
             blind=[n for n, _ in film.blind],
             stops=a,
+            edges=e,
             drops=b,
             bad=bad + bad2 + bad3,
             name=FILM[cell][i][0],
@@ -834,6 +986,7 @@ def main():
     J += [(c, 'runs', long, bool(show)) for c in names if c != 'Motors']
     if 'Motors' in names and long:  # the short test has its one motor in FILM
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
+        J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
     J += [(c, 'queue', long, bool(show)) for c in names]
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
@@ -844,6 +997,8 @@ def main():
                 print(
                     f"{r['cell']}{r['what'][4:]}: {r['n']} kinds of jobs from start to end, {len(r['bad'])} wrong ({r['s']:.0f} s)"
                 )
+            elif r['what'].startswith('full'):
+                print(f"Motors{r['what'][4:]} in its real size, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'queue':
                 print(f"{r['cell']}: the list of work {r['text']}")
             else:
@@ -852,7 +1007,7 @@ def main():
                 total += r['n']
                 blind |= {(r['cell'], b) for b in r['blind']}
                 miss = sum(1 for b in r['bad'] if b.split(', ', 1)[1].split(':')[0])
-                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {len(r['blind'])} more that no sensor shows, {r['stops']} stops, {r['drops']} dropped jobs, {miss} wrong ({r['s']:.0f} s)")  # fmt: skip
+                print(f"{r['cell']}, {r['name']}: {r['n']} planted faults, {len(r['blind'])} more that no sensor shows, {r['stops']} stops, {r['edges']} new starts between two records, {r['drops']} dropped jobs, {miss} wrong ({r['s']:.0f} s)")  # fmt: skip
                 r['text'] and print(r['text'])
     for c, L in none.items():  # a signal that one kind of job does not use must be used by another one
         bad += [f'{c}, {n}: no order of any job looks at it' for n in sorted(set.intersection(*L) - seen[c])]

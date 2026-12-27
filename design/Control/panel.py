@@ -106,7 +106,7 @@ class Panel:
             s.S.going = True
             return next((w for w in why if w), '')
         elif a == 'cell seen':
-            [m.seen(n) for m in M for n in list(m.check)]
+            return next((w for w in [m.seen(n) for m in M for n in list(m.check)] if w), '')
         elif a == 'cell drop':
             s.S.going = False
             return s.S.drop(s.S.run()[0]['nr'])

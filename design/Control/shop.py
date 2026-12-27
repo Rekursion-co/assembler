@@ -93,8 +93,17 @@ class Shop:
         """After a new start: the units know from their own records what they were doing."""
         m = next(iter(s.cell.m.values()))
         for r in s.L:
-            if r['state'] == 'runs' and not (m.job and (m.spec or {}).get('nr') == r['nr']):
+            has = m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')
+            if r['state'] == 'waits' and has:
+                s.set(r, 'runs')
+            elif r['state'] == 'runs' and not m.job and s.ended(m, r['nr']):
+                m.results = m.ended['results']  # finished: the next round counts it
+            elif r['state'] == 'runs' and not has:
                 s.set(r, 'look', 'the program stopped just when this job began or ended: look whether the piece is finished, then press Done or Again')  # fmt: skip
+
+    def ended(s, m, nr, chunk=None):
+        q = m.ended or {}
+        return (q.get('nr'), q.get('chunk')) == (nr, chunk)
 
     # --- the list ---
     def keep(s, r):
@@ -176,7 +185,11 @@ class Shop:
             why = m.give(name, spec)
         except (ValueError, OSError, KeyError) as e:
             return str(e)
-        return why or ('' if s.plant.ask(m.name, name) else 'the unit does not take the job: look at its page')
+        if why or not s.plant.ask(m.name, name):
+            return why or 'the unit does not take the job: look at its page'
+        if 'nr' in spec:  # in the record before the list says that it runs: a job without a record has never begun
+            m.j.put(machine=m.name, job=m.job, step=0, at=dict(m.goal))
+        return ''
 
     def tick(s, dt):
         s.now += dt
@@ -188,6 +201,8 @@ class Shop:
             if m.state == 'RUN' or s.cell.visit:
                 r['seconds'] = round(r['seconds'] + dt, 3)
             r['results'] = list(m.results)
+            if m.job is None and not s.ended(m, r['nr']):
+                return s.off(r)
             if m.job is None and m.state == 'READY':
                 bad = [q for q in r['results'] if not q['ok']]
                 s.set(
@@ -213,6 +228,8 @@ class Shop:
         if any(m.state in ('RUN', 'STOPPING') for m in M):
             return 'press Stop first'
         s.cell.visit = None
+        if 'hall' in s.cell.m:
+            s.cell.m['hall'].hold = ''  # air and heat hold no piece: nothing to look at
         s.home = dict(nr=r['nr'], units=[m.unit for m in M], asked=False, places=s.places(r))
         for m in M:
             m.re, m.run, m.tau = None, None, 0.0
@@ -220,6 +237,11 @@ class Shop:
             m.guards = {}
         s.set(r, 'scrap', 'dropped by a person')
         return ''
+
+    def off(s, r):
+        """A unit no longer has its job, and it did not finish it: somebody has taken it over in hand mode. Without this look the step would count as done."""
+        s.going = False
+        s.drop(r['nr'])
 
     def places(s, r):
         return s.cell.name
@@ -239,7 +261,7 @@ class Shop:
                 h['asked'] = True
             return
         for m in M:
-            if m.job or m.state != 'READY' or s.cell.visit:
+            if m.job or m.state != 'READY' or s.cell.visit or m.hand or m.stray:
                 return
             if all(abs(z) < 0.1 for n, z in m.goal.items() if not s.cell.q['units'][m.unit][n].get('feed')):
                 continue
@@ -281,13 +303,19 @@ class Flow(Shop):
         s.port = False  # a finished motor lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         for r in s.L:
+            has = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')]  # fmt: skip
+            if r['state'] == 'waits' and has:
+                r.update(state='runs', chunks={})
             if r['state'] == 'runs':
-                for u, m in s.cell.m.items():
-                    if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home'):
-                        r['chunks'][str(m.spec['chunk'])] = 'runs'
+                for m in has:
+                    r['chunks'][str(m.spec['chunk'])] = 'runs'
                 for k, v in r['chunks'].items():
                     m = s.cell.m[jobs.phases(s.cell.q, r['spec']['list'])[int(k)]['unit']]
                     if v == 'runs' and not (m.job and m.spec.get('nr') == r['nr'] and m.spec.get('chunk') == int(k)):
+                        if not s.ended(m, r['nr'], int(k)):  # neither begun nor finished: must not happen
+                            r['results'].append(dict(what=k, off=0.0, ok=False, why='the record has a gap: nobody knows whether every step of this motor was done'))  # fmt: skip
+                        else:
+                            r['results'] += m.ended['results']
                         r['chunks'][k] = 'done'  # its unit has finished it, only this list did not hear of it any more
                 s.port = s.port or r.get('port', False)
 
@@ -405,7 +433,12 @@ class Flow(Shop):
             L = jobs.phases(q, r['spec']['list'])
             for k, v in list(r['chunks'].items()):
                 m = M[L[int(k)]['unit']]
-                if v == 'runs' and m.job is None and m.state == 'READY' and m.spec and m.spec.get('chunk') == int(k) and m.spec.get('nr') == r['nr']:  # fmt: skip
+                if v == 'runs' and m.job is None and not s.ended(m, r['nr'], int(k)):
+                    if not any(q.state in ('RUN', 'STOPPING') for q in M.values() if q.job and q.unit != 'hall'):
+                        s.off(r)
+                    s.going = False
+                    break
+                if v == 'runs' and m.job is None and m.state == 'READY':
                     r['chunks'][k] = 'done'
                     r['results'] += m.results
                     if L[int(k)]['unit'] == 'hand' and 'port' in L[int(k)]['at']:

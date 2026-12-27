@@ -105,6 +105,8 @@ def axes(t):
             c['turns'] = 'whole'  # after a job it forgets its whole turns
             if not switch:
                 c.update(turns='free', limits=[-1e9, 1e9])
+            elif any(q['do'] == 'turns' and q['name'] == r['axis'] for q in t.steps):
+                c['limits'] = [-1e9, 1e9]  # it goes on turning during the work, much further than it was played
         elif r['round'] == 'feed':
             c.update(feed=True, limits=[-1e9, 1e9])
         if switch:

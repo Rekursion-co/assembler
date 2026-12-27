@@ -128,6 +128,8 @@ python cellbus.py --test         # every wire of the lists through made-up modul
 
 **The air comes from the motor cell.** The mill has no pump. When the pressure is too low the mill waits three minutes, then it stops and says so. The laser starts no cut below 7 bar.
 
+**When the whole computer goes out in the middle of a move,** nobody knows where that axis stands. The page then does not take a *Yes*. Press *Drop this job*, take the pieces out, switch on hand mode of the unit that the page names, bring the axis to its home mark with the buttons, press *It stands on its home mark*, bring the other axes home and end hand mode. After a power cut at the drives alone the program still sees where they stop, and the job goes on.
+
 **A job is refused** when its moves have not gone through the collision check. The list on the page says how many, and why. After a change of the tables of a cell: `python build_cells.py`.
 
 **Milling programs** are not in the repository (finding F04). Name their folder when the list is filled: `shop.first_line('path/to/programs')`.

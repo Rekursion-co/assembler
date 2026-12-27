@@ -510,10 +510,16 @@ class Unit(R.Machine):
         s.nominal = None
         s.short = cfg.get('short', 1.0)  # tests: share of all waiting times
         r = journal.mem.get(name) or {}
+        s.ended = r.get(
+            'ended'
+        )  # the last job that came to its end, and what it measured: the list may not have heard of it
         spec = r.get('spec')
         if spec and r.get('job'):
             s.fit(r['job'], spec, cfg)
+        elif (s.ended or {}).get('spec'):  # it may stand away from home: the last list knows the way
+            s.fit('the last job', s.ended['spec'], cfg)
         super().__init__(name, cfg, bus, journal, learned)
+        s.astray(r)
         s.j = Notes(journal, s)
         s.sure = all(not a.get('edge') for a in cfg['axes'].values())
         if spec and r.get('job'):
@@ -529,6 +535,43 @@ class Unit(R.Machine):
                 s.cooked, s.re = [-1, 0, None], None
             if s.check and s.lost():
                 s.hold = 'nobody knows where the tool stood on its way: take the work out and bring the axes home'
+
+    def astray(s, r):
+        """The program or the whole computer went out in the middle of a move: the record knows the start and the end of it, and the axis stands somewhere between."""
+        s.stray = {}  # axis -> what to say. Nobody can confirm its place, only its home mark helps
+        s.fresh = set()  # small drives measure their own place
+        if r.get('broken'):
+            return  # the old program still saw where everything came to a stop
+        for n in {*(r.get('to') or ()), r.get('swing')} & s.goal.keys():
+            a = s.cfg['axes'][n]
+            s.check.pop(n, None)
+            if a['kind'] == 'small':
+                s.fresh.add(n)
+            elif a.get('turns') != 'free':  # what turns freely may stand anywhere
+                s.stray[n] = s.check[n] = 'the program went out while it moved: nobody knows where it stands'
+
+    def seen(s, n):
+        if n in s.stray:
+            return f'{s.stray[n]}. Bring it to its home mark in hand mode'
+        return super().seen(n)
+
+    def at_home(s, n):
+        super().at_home(n)
+        s.stray.pop(n, None)
+
+    def by_hand(s, on):
+        why = super().by_hand(on)
+        if on and not why:
+            for n in [
+                n for n in s.stray if s.cfg['axes'][n].get('feed')
+            ]:  # a strip has no home mark: what was fed in is new now
+                s.stray.pop(n), s.check.pop(n, None)
+        return why
+
+    def _go(s, to, sec):
+        if s.job and s.job != R.BY_HAND:  # first the record, then the move, like the moves of the list
+            s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), to=dict(to), out=[])
+        super()._go(to, sec)
 
     def fit(s, job, spec, cfg=None):
         """Takes a job into the lists of the base class."""
@@ -564,9 +607,10 @@ class Unit(R.Machine):
 
     def keeps_(s):
         if not s.job or s.job == R.BY_HAND:
-            return dict(spec=None)
+            return dict(spec=None, ended=s.ended)
         return dict(
             spec=s.spec,
+            ended=s.ended,
             order=s.cooked[1] if s.cooked[0] == s.k else 0,
             tau=round(s.run.now if s.run else s.tau, 4),
             marks=s.marks[-4:],
@@ -606,6 +650,8 @@ class Unit(R.Machine):
         if L is None:
             return None
         turn = {n for n, a in A.items() if a.get('feed') or a.get('turns') == 'free'}
+        table = {n: 360.0 * round(z / 360) for n, z in s.goal.items() if A[n].get('turns') == 'whole' and n not in at}  # it may turn anywhere, so it is in no way  # fmt: skip
+        L = [*L, table] if any(abs(z - s.goal[n]) > 0.1 for n, z in table.items()) else L
         return dict(list=s.spec['list'], par=s.spec.get('par', {}), home=True, route=go + L, at={n: 0.0 if n in turn else z for n, z in s.goal.items()})  # fmt: skip
 
     @property
@@ -1043,11 +1089,18 @@ class Unit(R.Machine):
         if s.cell:
             s.cell.before(s, safe)
         refs = list(s.refs or ()) if was == 'RUN' else []
-        if refs:
-            s.swing = refs[0]  # goes into the record of a stop
+        if refs and s.swing != refs[0]:
+            s.swing = refs[0]  # goes into the record, before it swings far
+            s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), out=[])
+        for n in s.fresh if s.state != 'READY' else ():
+            s.goal[n] = round(s.bus.position(s.cfg['axes'][n]['drives'][0]) / s.cfg['axes'][n]['per_mm'], 3)
+        if s.state == 'READY':
+            s.fresh = set()
         super().tick(safe, dt)
-        if was == s.state == 'RUN' and not s.refs:
+        if was == s.state == 'RUN' and not s.refs and s.swing:
             s.swing = None
+            if s.job:
+                s.j.put(machine=s.name, job=s.job, step=s.k, at=dict(s.goal), **(dict(to=dict(s.moving)) if s.moving else {}), out=[])  # fmt: skip
         if s.state == 'RUN' and s.k != k:
             s.tau, s.run = 0.0, None
         if s.run and not s.moving:
@@ -1067,6 +1120,9 @@ class Unit(R.Machine):
         if job and not s.job and job != R.BY_HAND and s.state == 'READY':
             s._quiet()
             s.guards = {}
+            s.ended = dict(
+                nr=(s.spec or {}).get('nr'), chunk=(s.spec or {}).get('chunk'), results=s.results, spec=s.spec
+            )
             s.j.put(machine=s.name, job=None, step=0, at=dict(s.goal))
         for n, r in s.regs.items() if s.state == 'RUN' else ():
             v = s.sees(r['by'])
@@ -1100,6 +1156,12 @@ class Unit(R.Machine):
             return 'off', s.sig[n]['say'] if not (s.sees('Cell may run') and s.sees('Power is on')) else 'Press Reset'
         if s.state in ('FAULT', 'NEED_PERSON'):
             return 'fault', advice(f) + '. Then press Reset'
+        if s.stray:
+            L = ', '.join(n.split('/')[1] for n in s.stray)
+            if any(s.cfg['axes'][n].get('feed') for n in s.stray):
+                return 'stopped', f'The program went out while {L} moved, and nobody knows how much came in. Press Drop, then switch hand mode of {s.unit} on and off'  # fmt: skip
+            first = '' if s.spec and s.spec.get('home') else 'Press Drop. When the pieces are out, '
+            return 'stopped', f'The program went out while {L} moved, and nobody knows where it stands. {first}Switch on hand mode of {s.unit}, bring {L} to the home mark with its buttons, press It stands on its home mark, bring the other axes home and end hand mode'  # fmt: skip
         if s.check:
             return 'stopped', 'Look whether these stand where the page says: ' + ', '.join(n.split('/')[1] for n in s.check)  # fmt: skip
         if s.hold:

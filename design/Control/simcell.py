@@ -113,6 +113,8 @@ class CellBus:
                     d['met'] = e + d['e']
 
     def here(s, k, z):
+        if s.w[s.d[k]['cell']].axis[s.d[k]['axis']]['kind'] == 'small':
+            return  # it measures its own place, bus.Bus.here leaves it out too
         s.d[k]['e'] = z - s.d[k]['p']
         s.d[k]['dem'] = z
 
@@ -268,6 +270,13 @@ class World:
 
     def power(s):
         return s.ok and s.shut and s.mains
+
+    def modules_start(s):
+        """A new start of the program puts every output off and every analog output to zero, modbus.Module.start."""
+        for n, v in s.out.items():
+            if v:
+                s.out[n], s.when[n] = False, s.bus.now
+        s.set.clear()
 
     def put(s, n, v):
         if s.out.get(n, False) != v:
