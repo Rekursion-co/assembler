@@ -543,5 +543,5 @@ if __name__ == '__main__':
         got = [test(n) for n in names]
         print(f'planted faults noticed: {sum(g for g, _ in got)} of {sum(n for _, n in got)}')
         sys.exit(any(g < n for g, n in got))
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(2) as pool:
         sys.exit(sum(check(n, '--still' in sys.argv, pool) for n in names) > 0)

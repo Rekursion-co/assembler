@@ -93,7 +93,7 @@ no,name,group,make,material,size,kg,usd,note
 92,Press deck,base,mill,EN AW-6082,190x500x12,3.078,,
 93,Press Z base plate,base,mill,EN AW-6082,108x12x314,1.0987,,
 94,Press Z motor,base,buy,M57B,56.4x56.4x131,1.55,42.4,
-95,Press Z motor plate,base,mill,EN AW-6082,58.4x44.7x8,0.0314,,
+95,Press Z motor plate,base,mill,EN AW-6082,58.4x44.7x8,0.0326,,
 96,Press Z coupling,base,buy,coupling,25x25x20,0.03,2.286,
 97,Press Z ball screw,base,buy,ball screw 1202,12x12x290,0.2795,46.47,
 98,Press Z bearing block,base,mill,EN AW-6082,44x34x16,0.0211,,

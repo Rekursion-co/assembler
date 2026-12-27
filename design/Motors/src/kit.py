@@ -58,7 +58,25 @@ def volume(s, lo=None, hi=None):
     d = [max(q - p, 0) for p, q in zip(a, b)]
     if s[0] == 'box':
         return d[0] * d[1] * d[2]
+    k = max(range(3), key=lambda i: abs(s[4 + i] - s[1 + i]))
+    i, j = (q for q in range(3) if q != k)
+    if lo and any(
+        s[1 + q] - s[7] < lo[q] - 1e-6 or s[1 + q] + s[7] > hi[q] + 1e-6 for q in (i, j)
+    ):  # part of the circle lies outside
+        return d[k] * (inside(s[7], s[1 + i], s[1 + j], lo[i], hi[i], lo[j], hi[j]) - inside(s[8], s[1 + i], s[1 + j], lo[i], hi[i], lo[j], hi[j]))  # fmt: skip
     return math.pi * (s[7] ** 2 - s[8] ** 2) * max(d)
+
+
+def inside(r, x, y, x0, x1, y0, y1, n=400):
+    """Area of a circle that lies in a rectangle, in n strips."""
+    a, b = max(x0, x - r), min(x1, x + r)
+    if r <= 0 or b <= a:
+        return 0.0
+    w, area = (b - a) / n, 0.0
+    for k in range(n):
+        h = math.sqrt(max(r * r - (a + (k + 0.5) * w - x) ** 2, 0))
+        area += w * max(min(y1, y + h) - max(y0, y - h), 0)
+    return area
 
 
 def raster(long, pitch, apart, edge=5.0):
@@ -167,10 +185,10 @@ class Cell:
         """Held without a screw: pressed, clamped, glued, hung in."""
         self.held.append(dict(part=part, by=by, how=how))
 
-    def cover(self, name, group, axis, end, way, mid, half, block):
+    def cover(self, name, group, axis, end, way, mid, half, block, at=(13.5, 15.0)):
         """Ring that presses the two bearings of a drive against the step in their block. axis: the ball screw. end: where the
         block ends on it, the bearings end 0.5 mm deeper. way: +1 or -1, from the block to the cover. mid: the ball screw in the two
-        other directions. half: from there to the four sides of the cover."""
+        other directions. half: from there to the four sides of the cover. at: from there to its screws."""
         k = 'xyz'.index(axis)
         i, j = (q for q in range(3) if q != k)
 
@@ -184,8 +202,8 @@ class Cell:
         sides = [v for q in zip(near, far) for v in sorted(q)]
         part = self.add(name, group, [box(*sides), rod(axis, *mid, 13.9, *sorted((end, end - 0.5 * way)))], 'mill', 'EN AW-6082',
                         cut=rod(axis, *mid, 12, end - 6, end + 6), note='its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it')  # fmt: skip
-        for u in (-13.5, 13.5):
-            for v in (-15, 15):
+        for u in (-at[0], at[0]):
+            for v in (-at[1], at[1]):
                 self.screw(
                     'M3',
                     10,
