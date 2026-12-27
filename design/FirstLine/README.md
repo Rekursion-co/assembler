@@ -16,7 +16,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | Step | What | Files | Who | Proven before the next step |
 |---|---|---|---|---|
-| 1 | Prepare the hall: floor, mains supply, way out for the fumes | [Floor plan](../Papers/Floor_plan.md), [Papers/Electrician](../Papers/Electrician/README.md), [Fumes](../Papers/Fumes.md) | manager, licensed electrician | The electrician has signed that the building can carry the three cabinets. The consultant has read the hazards |
+| 1 | Prepare the hall: floor, mains supply, way out for the fumes | [Floor plan](../Papers/Floor_plan.md), [Papers/Electrician](../Papers/Electrician/README.md), [Fumes](../Papers/Fumes.md) | manager, licensed electrician | The electrician has signed that the supply of the building is enough for the line and the four cells. The consultant has read the hazards |
 | 2 | Send the quotes, order the trial pieces and the long lines on 2027-01-04 | [order.csv](order.csv), [order_plan.csv](order_plan.csv) | manager | Every shop has answered. 44 lines still say "ask": each needs a part number |
 | 3 | Make the trials, then order the rest by 2027-02-23 | [trials.csv](../Papers/trials.csv), [order_dates.csv](order_dates.csv) | technician | Each trial has passed. If a trial fails, buy the part of the study instead: `changes.csv` names it |
 | 4 | Set up the used mills, saw and welder (2027-02-22) | [order.csv](order.csv), group workshop-buy | machinist | One test part from each machine measures as drawn. A machinist has reviewed the milling programs (F04), which are held back until then |
