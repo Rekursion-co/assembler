@@ -1,0 +1,52 @@
+item,maker,part_number,usd,basis,source
+stop button 2 NC,Schneider,XALK178FH7,42.62,similar,"design/inputs/prices.csv, Emergency stop buttons"
+reset button blue 1 NO,Schneider,XB5AW36B5 in box 3SU1801,38.07,similar,"design/inputs/prices.csv, Reset buttons: EUR 42.40 with 19 % tax"
+open button 1 NC and 1 NO,Eaton,216522,20.2,similar,"design/inputs/prices.csv, Reset buttons: EUR 22.50 with 19 % tax"
+stack light three colours 24 V,any,stack light 24 V red yellow green,39.99,similar,"design/inputs/prices.csv, Signal lamp red and green with horn"
+lamp yellow 24 V,any,pilot lamp 22 mm yellow 24 V,8,guess,"not looked up"
+PT1000 with screw,any,"PT1000, M4 screw, 2 m",8,guess,"not looked up"
+filter fan 120 mm 24 V,any,filter fan 120 mm 24 V,41.71,exact,design/data/cost_lines.csv
+inductive sensor PR08-2DP,Autonics,PR08-2DP,21.87,exact,design/data/cost_lines.csv
+inductive sensor for safe speed 1 kHz,Autonics,PR08-2DP,21.87,exact,"design/data/cost_lines.csv. PNP, normally open, 1 kHz: ReeR has to say whether it fits their speed module"
+inductive sensor E2S-W15,Omron,E2S-W15 1M,27.35,similar,design/data/cost_lines.csv
+micro switch SS-01GL,Omron,SS-01GL,2.18,exact,design/data/cost_lines.csv
+coded magnetic switch 2 NC,IDEM,MPC-114105,114,exact,"2 NC and 1 NO, 24 V, cable 2 m, with its magnet. https://cdn.automationdirect.com/static/specs/idemnccodedmagss.pdf read in a search result, seen 28 December 2026"
+isolator 2 pole 20 A lockable,any,isolator 2P 20 A in a box,18,guess,"not looked up"
+thermostat with manual reset 250 C,any,KSD301-R 250 C,16.99,similar,"the type for 160 C, one piece. https://www.ebay.com/itm/265542545369 read in a search result, seen 28 December 2026"
+thermostat 70 C,any,KSD301 70 C,5,guess,"not looked up"
+pressure sensor 0 to 10 bar,any,"0 to 10 bar, 4 to 20 mA, G1/4",20,guess,"not looked up"
+pressure switch 0 to 10 bar with contact,any,"1 to 10 bar, changeover, G1/4",25,guess,"kind seen at https://tameson.com/products/psl-e-n-1-10-oc-fp-1-to-10bar-spdt-steel-pressure-switch-g1-4inch-42vac-flat-connector, price not"
+pressure switch 20-200 Pa,Dwyer,ADPS-08-2-N,28.8,similar,design/data/cost_lines.csv
+valve 3/2 G1/4 24 V,any,3V210-08 24 V,8,guess,"its brother 4V210-08 costs US$4.33, design/Motors/inputs/prices.csv"
+valve 24 V 5 mm hose,SMC,V114-5G,31.29,exact,"design/inputs/prices.csv, valve 24 V. The gauge cell has two of another make in inputs/more.csv"
+flow switch 1 l/min,any,"G1/4, reed contact, 1 l/min",11.09,similar,"https://www.harfington.com/products/p-1108245 read in a search result, seen 28 December 2026"
+float switch,any,float switch with reed contact,5,guess,"not looked up"
+LED strip 24 V,any,"LED strip 24 V, 0.5 m, in a profile",10,guess,"not looked up"
+resistors of the leak test,any,"100 kohm and 1 kohm, 1 W",1,guess,"not looked up"
+encoder 14 bit on its board,own,MT6835 on own board,9,guess,"chip US$4.91, design/Motors/inputs/prices.csv, and a small board"
+acceleration sensor on a board,any,ADXL355 on a board,40,guess,"not looked up"
+small drive for a motor without brushes,any,BLD-70B,16,similar,"design/Motors/inputs/starters.csv, RobotDigg product 1233"
+electronic relay 100 V 40 A,Sensata Crydom,D1D40,83.05,exact,design/data/cost_lines.csv
+CL57E-4A,Lichuan,CL57E-4A,113.59,similar,"design/data/cost_lines.csv. Four motors each"
+D4,own,electronics/D4,38.97,similar,"electronics/D4/README.md, from a board house. Four motors each"
+A6-EC servo drive,StepperOnline,part of A6-EC400H2A1-M17,0,exact,comes with the motor of the pump
+ODrive Pro,ODrive,ODrive Pro,229,exact,design/Mill/inputs/more.csv
+ODrive S1,ODrive,ODrive S1,149,exact,design/Lathe/inputs/more.csv
+DIO8,Waveshare,26244,22.87,exact,"design/data/cost_lines.csv. The board R1 can take its place"
+RL8,Waveshare,Modbus RTU Relay (D),33.29,exact,design/data/cost_lines.csv
+AI8,Waveshare,25821,24.99,exact,design/data/cost_lines.csv
+AO8,Waveshare,26211,18.97,exact,design/data/cost_lines.csv
+LC3,any,"4-channel load cell transmitter, RS485",57.95,similar,design/data/cost_lines.csv
+TC1,any,"temperature controller 48x48, RS485",80.91,exact,design/data/cost_lines.csv
+ENC2,any,"2-channel pulse counter, RS485",75.99,similar,design/data/cost_lines.csv
+CAN,any,USB to CAN adapter,25,guess,"not looked up. The ODrive has no EtherCAT"
+USB,any,port of the computer,0,exact,no part of its own
+BUS,any,RS485 terminal block,2.14,exact,design/data/cost_lines.csv
+IB,own,input board of design/Gauge/inputs/more.csv,35,similar,"sensors, probe, scales, two temperatures, acceleration"
+supply 24 V 120 W,Mean Well,NDR-120-24,30,exact,"https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220 read in a search result, seen 28 December 2026"
+supply 24 V 480 W,Mean Well,NDR-480-24,108.5,exact,design/data/cost_lines.csv
+supply 48 V 500 W,Mean Well,UHP-500-48,93.89,exact,design/Mill/inputs/more.csv
+supply 48 V 1000 W,Mean Well,UHP-1000-48,266,exact,design/Lathe/inputs/more.csv
+supply 48 V 1500 W,Mean Well,UHP-1500-48,400,similar,design/Mill/inputs/more.csv
+supply 24 V 240 W,Mean Well,NDR-240-24,69,similar,"its brother NDR-240-48 costs about US$69, design/Gauge/inputs/more.csv"
+guard locking switch SLC-F spring lock,Bernstein,SLC-F-024-11/11-R4 6018200001 with actuator,169,similar,"TME US$161.09 for the switch and EUR 7.10 for the actuator. https://www.tme.com/us/en-us/details/6018200001/standard-safety-switches/bernstein-ag/slc-f-024-11-11-r4/ read in a search result, seen 28 December 2026"
