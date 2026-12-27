@@ -104,6 +104,9 @@ class CellBus:
                     d['rest'] = (d['on'], d['want'], d['err'], d['stuck'], d['p'], d['dem'], d['e'], power[d['cell']])
             if d['edge'] is not None and not w.blind(d['axis']):
                 e = d['edge'] * d['per']
+                if w.axis[d['axis']].get('round'):  # it comes by once in every turn
+                    turn = 360.0 * d['per']
+                    e += turn * round((d['p'] - e) / turn)
                 if (old - e) * (d['p'] - e) <= 0 and old != d['p']:
                     d['met'] = e + d['e']
 
