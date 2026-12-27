@@ -680,6 +680,12 @@ pub fn list() -> Vec<Fault> {
         every(times("brake_Nm", 0.02)),
         "step_drive.stop_drop",
     );
+    plant(
+        "a hundred times the load when a hanging axis is switched on",
+        "data/axes.csv",
+        every(times("moved_kg", 100.0)),
+        "step_drive.start_drop",
+    );
     plant("motors of the step drives draw 5 A more", "data/axes.csv", every(more("run_A", 5.0)), "step_board.board_C");
     plant(
         "measuring resistors of D4 not in its parts list",

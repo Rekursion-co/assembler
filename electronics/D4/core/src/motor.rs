@@ -4,6 +4,8 @@
 //! 1. Is there a winding, and what is its inductance? Two short pulses of voltage.
 //! 2. Which way does the encoder count, and where does the rotor stand? A field pulls the rotor, turns forth until the encoder has seen it, and
 //!    back. Friction holds the rotor behind the field once on each side, so the middle is right.
+//!    An axis with a brake may hang. When its brake opens, the rotor can stand anywhere, also opposite to the field, and then the load turns
+//!    it to the next place where it can rest. There it must not swing on. So the field leans against every fast movement (`lean`).
 //! 3. How far does the load pull the rotor away from the field? The same place with less current.
 //! 4. How fast does one ampere speed up the axis? A push and a stop, three times.
 //!
@@ -28,6 +30,15 @@ const LIGHT: f32 = 180.0;
 const SLOW: f32 = 0.05;
 /// Fastest target that is still believed, counts/s: 4000 turns a minute.
 pub const TOP: f32 = 266_667.0;
+
+/// How the field leans against a rotor that has just been let go, while nobody knows yet where it stands. It stands back by this share of the
+/// way that the rotor goes in the time since it began to move in this direction, at most in `LEAN_TIME` s. So a heavy rotor, which swings
+/// slowly, gets more of it than a light one. More than `LEAN_MOST` turns of the field would pull the wrong way.
+const LEAN: f32 = 0.7;
+const LEAN_TIME: f32 = 0.002;
+const LEAN_MOST: f32 = 0.3;
+/// Slower movements, counts/s, are left alone, or the steps of the encoder would keep a light rotor humming.
+const LEAN_FROM: f32 = 1000.0;
 
 const fn ms(t: u32) -> u32 {
     t * RATE / 1000
@@ -64,7 +75,7 @@ pub enum Trouble {
     Backwards,
     /// The control program asked for a jump.
     Jump,
-    /// The load took the rotor along, past the next place where it could rest in the field.
+    /// The load took the rotor along, past the next place where it could rest in the field. Or the encoder of a hanging axis counts backwards.
     Slipped,
 }
 
@@ -72,6 +83,8 @@ pub enum Trouble {
 enum Phase {
     Off,
     Coil,
+    Catch,
+    Round,
     Side,
     Settle,
     Forth,
@@ -82,6 +95,7 @@ enum Phase {
     Push,
     Stop,
     Run,
+    Short,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -92,6 +106,8 @@ pub struct Setting {
     pub peak: f32,
     /// Counts for one turn.
     pub counts: i32,
+    /// There is a brake, so the axis may hang.
+    pub brake: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -130,6 +146,9 @@ pub struct Motor {
     pub iq: f32,
     pub volts: f32,
     // start-up
+    /// The rotor moves up, and for how many periods it has done so.
+    up: bool,
+    flow: u32,
     begin: [f32; 2],
     seen: [f32; 2],
     from: i32,
@@ -167,6 +186,11 @@ fn field(count: i32, counts: i32) -> f32 {
     ((count.rem_euclid(counts) * POLES) % counts) as f32 / counts as f32
 }
 
+/// What the dead time of the drivers takes from the supply, as a share of it.
+fn gap(amps: f32) -> f32 {
+    DEAD * within(amps * 8.0, 1.0)
+}
+
 impl Motor {
     pub const fn new() -> Self {
         Motor {
@@ -194,6 +218,8 @@ impl Motor {
             id: 0.0,
             iq: 0.0,
             volts: 0.0,
+            up: false,
+            flow: 0,
             begin: [0.0; 2],
             seen: [0.0; 2],
             from: 0,
@@ -233,6 +259,12 @@ impl Motor {
         (self.id, self.iq, self.volts) = (0.0, 0.0, 0.0);
     }
 
+    /// Both windings shorted: the rotor turns against its own current. That holds nothing, but a load goes down slowly until its brake has shut.
+    pub fn short(&mut self) {
+        self.go(Phase::Short);
+        self.trouble = None;
+    }
+
     /// Follows the targets of the control program.
     pub fn running(&self) -> bool {
         self.phase == Phase::Run
@@ -240,7 +272,8 @@ impl Motor {
 
     /// The motor holds the axis with a field, so the brake may open.
     pub fn holds(&self) -> bool {
-        !matches!(self.phase, Phase::Off | Phase::Coil) && !(self.phase == Phase::Side && self.tick < ms(20))
+        !matches!(self.phase, Phase::Off | Phase::Coil | Phase::Short)
+            && !(matches!(self.phase, Phase::Side | Phase::Catch) && self.tick < ms(20))
     }
 
     /// Place in counts.
@@ -353,9 +386,22 @@ impl Motor {
         self.weak = (self.weak + 30.0 * T * (most - 1.5 - size)).clamp(-3.0, 0.0);
         let (sn, cs) = sin_cos(angle + we * 1.5 * T * core::f32::consts::FRAC_1_PI * 0.5);
         let (va, vb) = (k * (vd * cs - vq * sn), k * (vd * sn + vq * cs));
-        let gap = |i: f32| DEAD * within(i * 8.0, 1.0);
         let u = 1.0 / s.bus.max(10.0);
         Power { a: within(va * u + gap(s.a), DUTY + 0.02), b: within(vb * u + gap(s.b), DUTY + 0.02), on: true }
+    }
+
+    /// This cannot go on. A bridge that is off lets a load fall freely, so an axis with a brake shorts its motor until the brake has shut.
+    fn refuse(&mut self, why: Trouble, s: &Sense, set: &Setting) -> Power {
+        self.stop();
+        if set.brake {
+            self.short();
+        }
+        self.trouble = Some(why);
+        self.shorted(s, set)
+    }
+
+    fn shorted(&self, s: &Sense, set: &Setting) -> Power {
+        if set.brake { Power { a: gap(s.a), b: gap(s.b), on: true } } else { Power::default() }
     }
 
     /// Stiffness of the control in rad/s, its damping (2 would do for a rigid load), and the speed of the observer.
@@ -383,6 +429,7 @@ impl Motor {
                 Phase::Run | Phase::Rest => self.stiff(set).2,
                 Phase::Push => (12.0 / (t as f32 * T)).min(1500.0), // a heavy axis moves slowly, and its speed drowns in the steps of the encoder
                 Phase::Stop => (12.0 / self.swing).min(1500.0),
+                _ if set.brake => 2500.0,
                 _ if self.swings > 0.0 => 10.0 * self.swings,
                 _ => 1500.0,
             }
@@ -393,23 +440,47 @@ impl Motor {
             self.watch(s.count, w);
         }
         // from any place it is half a period to the field, and a swing never carries a rotor to the next one. Only a load that falls does
-        if matches!(self.phase, Phase::Side | Phase::Settle)
-            && !set.open
-            && abs(s.count.wrapping_sub(self.from) as f32 * turns) > 1.0
-        {
-            self.trouble = Some(Trouble::Slipped);
-            self.stop();
-            return Power::default();
+        let looks = match self.phase {
+            Phase::Side | Phase::Settle | Phase::Catch | Phase::Round => true,
+            Phase::Forth | Phase::Back | Phase::Full | Phase::Less => set.brake,
+            _ => false,
+        };
+        if looks && !set.open && abs(s.count.wrapping_sub(self.from) as f32 * turns) > 1.0 {
+            return self.refuse(Trouble::Slipped, s, set);
         }
         match self.phase {
             Phase::Off => Power::default(),
             Phase::Coil => self.coil(s, set),
+            Phase::Short => self.shorted(s, set),
             Phase::Side | Phase::Settle if set.open => {
                 if t >= ms(80) && s.free {
                     self.go(Phase::Run);
                     self.here(s.count);
                 }
                 self.current(s, field(self.base, set.counts), 0.0, full, 0.0)
+            }
+            // the brake opens. The rotor goes to where the field and the load let it rest
+            Phase::Catch => {
+                let lean = self.lean(s.count, turns, set);
+                if !s.free {
+                    self.tick = t.min(ms(25)); // the brake is still shut
+                    self.still = 0;
+                } else if self.rests(ms(30)) {
+                    self.go(Phase::Round);
+                    (self.from, self.still) = (s.count, 0);
+                }
+                self.current(s, -0.25 - lean, 0.0, full, 0.0)
+            }
+            // a quarter of a period further, so that the rotor cannot rest opposite to the field
+            Phase::Round => {
+                let lean = self.lean(s.count, turns, set);
+                let to = 0.25 * (t as f32 / ms(40) as f32 - 1.0).min(0.0);
+                if self.rests(ms(50)) {
+                    self.from = s.count;
+                    self.behind = 0.0;
+                    self.go(Phase::Forth);
+                }
+                self.current(s, to - lean, 0.0, full, 0.0)
             }
             // from the side to the start, so that the rotor cannot rest opposite to the field
             Phase::Side => {
@@ -437,24 +508,22 @@ impl Motor {
             Phase::Forth => {
                 self.swing = (t as f32 / ms(200) as f32).min(1.0);
                 let n = s.count.wrapping_sub(self.from) as f32 * turns;
-                let calm = self.calm(s.count, turns);
+                let lean = self.lean(s.count, turns, set);
                 if self.swing > 0.1 && self.swing <= 0.2 {
                     self.behind -= n / ms(20) as f32;
                 }
                 if n > 0.3 {
                     self.go(Phase::Back);
                 } else if n < -0.12 || t >= ms(300) {
-                    self.trouble = Some(if n < -0.12 { Trouble::Backwards } else { Trouble::Silent });
-                    self.stop();
-                    return Power::default();
+                    return self.refuse(if n < -0.12 { Trouble::Backwards } else { Trouble::Silent }, s, set);
                 }
-                self.current(s, self.swing - calm, 0.0, full, 0.0)
+                self.current(s, self.swing - lean, 0.0, full, 0.0)
             }
             Phase::Back | Phase::Full | Phase::Less => {
                 let (phase, i) = (self.phase, if self.phase == Phase::Less { 0.7 * full } else { full });
                 let u = if phase == Phase::Back { (self.swing - t as f32 / ms(200) as f32).max(0.0) } else { 0.0 };
                 let place = s.count.wrapping_sub(self.from) as f32;
-                let calm = self.calm(s.count, turns);
+                let lean = self.lean(s.count, turns, set);
                 if phase == Phase::Back {
                     if u > 0.1 && u <= 0.2 {
                         self.behind += place * turns / ms(20) as f32;
@@ -489,7 +558,7 @@ impl Motor {
                         }
                     }
                 }
-                self.current(s, u - calm, 0.0, i, 0.0)
+                self.current(s, u - lean, 0.0, i, 0.0)
             }
             Phase::Rest => {
                 self.calm(s.count, turns);
@@ -571,7 +640,13 @@ impl Motor {
                     self.go(Phase::Run);
                 } else {
                     self.from = s.count;
-                    self.go(Phase::Side);
+                    if set.brake && !set.open {
+                        // all axes with a brake swing fast. The simulation catches them with ten times the inertia too
+                        (self.x, self.d, self.flow, self.swings) = (0.5, 0.0, 0, 2.0 * LIGHT);
+                        self.go(Phase::Catch);
+                    } else {
+                        self.go(Phase::Side);
+                    }
                 }
             }
             _ => {}
@@ -611,6 +686,22 @@ impl Motor {
             self.still += 1;
         }
         if self.swings == 0.0 || self.swings > LIGHT { 0.0 } else { within(1.4 * self.v * turns / self.swings, 0.12) }
+    }
+
+    /// How far the field has to stand back from its place against the movement of the rotor, turns.
+    ///
+    /// A rotor that stood opposite to the field arrives at its place with the work of the field and of the load. Without `lean` only friction
+    /// takes that out, and a heavy load goes on to the next place, and the next.
+    fn lean(&mut self, count: i32, turns: f32, set: &Setting) -> f32 {
+        let calm = self.calm(count, turns);
+        if !set.brake {
+            return calm;
+        }
+        let up = self.v > 0.0;
+        self.flow = if up == self.up { self.flow + 1 } else { 0 };
+        self.up = up;
+        let fast = self.v - within(self.v, LEAN_FROM);
+        within(LEAN * (self.flow as f32 * T).min(LEAN_TIME) * fast * turns, LEAN_MOST)
     }
 
     /// The rotor has come to rest, or it never will.

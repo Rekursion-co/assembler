@@ -87,6 +87,7 @@ impl Table {
             open: self.loop_kind == 1,
             peak: (self.milliamp as f32 * 0.001).min(MOST),
             counts: self.counts.max(crate::motor::POLES as u16) as i32,
+            brake: self.brake != 0,
         }
     }
 }
@@ -197,6 +198,18 @@ impl Axis {
         self.state = State::Closing;
     }
 
+    /// The motor does not know its field, so it cannot hold. The brake shuts, and until it has shut the shorted motor slows the load down.
+    fn lower(&mut self, code: u16) {
+        if self.table.brake == 0 {
+            return self.drop_dead(code);
+        }
+        self.blame(code);
+        self.brake = false;
+        self.motor.short();
+        self.time = 0;
+        self.state = State::Closing;
+    }
+
     /// The network is gone.
     pub fn alone(&mut self) {
         match self.state {
@@ -271,14 +284,6 @@ impl Axis {
         if self.heat > MOST * MOST - STEADY * STEADY {
             return self.give_up(error::CURRENT);
         }
-        if let Some(t) = self.motor.trouble {
-            self.drop_dead(match t {
-                Trouble::NoMotor => error::NO_MOTOR,
-                Trouble::Silent | Trouble::Backwards => error::ENCODER,
-                Trouble::Jump => error::JUMP,
-                Trouble::Slipped => error::LAG,
-            });
-        }
         if self.motor.running() && !set.open && self.state == State::Enabled {
             self.late = if abs(self.motor.lag()) > self.table.lag as f32 { self.late + 1 } else { 0 };
             if self.late > ms(2) {
@@ -292,12 +297,12 @@ impl Axis {
         let rise = c & !self.last;
         self.last = c;
         let (off, ready, run) = (c & 0x06 != 0x06, c & 0x0F == 0x06, c & 0x0F == 0x0F);
-        if self.motor.trouble.is_some() && self.state != State::Fault {
-            self.drop_dead(match self.motor.trouble {
-                Some(Trouble::NoMotor) => error::NO_MOTOR,
-                Some(Trouble::Jump) => error::JUMP,
-                _ => error::ENCODER,
-            });
+        if let Some(t) = self.motor.trouble.filter(|_| self.state != State::Fault) {
+            match t {
+                Trouble::NoMotor => self.drop_dead(error::NO_MOTOR),
+                Trouble::Jump => self.drop_dead(error::JUMP),
+                Trouble::Silent | Trouble::Backwards | Trouble::Slipped => self.lower(error::ENCODER),
+            }
         }
         match self.state {
             State::Fault => {

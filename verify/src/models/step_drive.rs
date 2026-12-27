@@ -119,8 +119,14 @@ impl Move {
     }
 }
 
+/// What happens at a start: the time until each motor is enabled, NaN if it never is, and the furthest that it turns until then, rad.
+struct Begun {
+    ready: [f64; 4],
+    moved: [f64; 4],
+}
+
 /// Settings as the control program sends them, then power on and enable.
-fn start(axes: &[&Axis], change: impl Fn(&mut Rig)) -> (Rig, [f64; 4]) {
+fn start(axes: &[&Axis], change: impl Fn(&mut Rig)) -> (Rig, Begun) {
     let mut rig = Rig::new(std::array::from_fn(|k| {
         axes.get(k).map_or(Stepper { wired: false, ..Stepper::default() }, |a| a.stepper())
     }));
@@ -136,13 +142,14 @@ fn start(axes: &[&Axis], change: impl Fn(&mut Rig)) -> (Rig, [f64; 4]) {
     }
     change(&mut rig);
     rig.wait(0.02);
-    let ready = enable(&mut rig, axes.len());
-    (rig, ready)
+    let begun = enable(&mut rig, axes.len());
+    (rig, begun)
 }
 
-/// Works the control word as the control program does. Gives the time until each motor is enabled, NaN if it never is.
-fn enable(rig: &mut Rig, n: usize) -> [f64; 4] {
+/// Works the control word as the control program does.
+fn enable(rig: &mut Rig, n: usize) -> Begun {
     let (from, mut ready) = (rig.t, [f64::NAN; 4]);
+    let (places, mut moved) = (rig.motors.each_ref().map(|m| m.q), [0.0f64; 4]);
     while rig.t < from + 3.0 && ready[..n].iter().any(|t| t.is_nan()) {
         for k in 0..n {
             let (status, place, _) = rig.status(k);
@@ -160,9 +167,14 @@ fn enable(rig: &mut Rig, n: usize) -> [f64; 4] {
                 rig.targets[k] = place as f64;
             }
         }
-        rig.wait(CYCLE);
+        for _ in 0..(CYCLE / PERIOD).round() as usize {
+            rig.period();
+            for k in 0..n {
+                moved[k] = moved[k].max((rig.motors[k].q - places[k]).abs());
+            }
+        }
     }
-    ready
+    Begun { ready, moved }
 }
 
 #[derive(Clone, Debug)]
@@ -180,7 +192,7 @@ struct Run {
 
 /// Four axes on one board make their hardest move forth and back at the same time.
 fn race(axes: &[&Axis], change: impl Fn(&mut Rig)) -> (Vec<Run>, Rig) {
-    let (mut rig, ready) = start(axes, change);
+    let (mut rig, Begun { ready, .. }) = start(axes, change);
     let moves: Vec<Move> = axes.iter().map(|a| Move::new(a.rpm * TAU / 60.0, a.alpha)).collect();
     let longest = moves.iter().map(|m| m.time).fold(0.0, f64::max);
     let zero = rig.targets;
@@ -426,30 +438,41 @@ const PLACES: [f64; 18] = [
     0.0, 0.083, 0.167, 0.25, 0.333, 0.417, 0.44, 0.47, 0.485, 0.5, 0.515, 0.53, 0.56, 0.583, 0.667, 0.75, 0.833, 0.917,
 ];
 
+/// The axes that hang start from this many places more, spread evenly.
+const BETWEEN: usize = 100;
+
+/// Its weight would pull the axis down if nothing held it.
+fn hangs(a: &Axis) -> bool {
+    a.m.weight > a.m.drag && setting(&a.m.kind).1
+}
+
 /// The hardest axes and all that hang start from each of these places. Which do not get ready, and how far does a hanging one go down?
 fn places(all: &[Axis]) -> Vec<Finding> {
     let mut some = hardest(all);
     some.retain(|a| setting(&a.m.kind).1);
-    for a in all.iter().filter(|a| a.m.weight > a.m.drag && setting(&a.m.kind).1) {
+    for a in all.iter().filter(|a| hangs(a)) {
         if !some.iter().any(|o| o.m.axis == a.m.axis) {
             some.push(a);
         }
     }
     let count = some.len();
-    let jobs: Vec<(f64, Vec<&Axis>)> =
-        PLACES.iter().flat_map(|p| fours(&some).into_iter().map(move |v| (*p, v))).collect();
+    let heavy: Vec<&Axis> = some.iter().filter(|a| hangs(a)).copied().collect();
+    let between = (0..BETWEEN).map(|k| (k as f64 + 0.37) / BETWEEN as f64);
+    let jobs: Vec<(f64, Vec<&Axis>)> = (PLACES.iter().flat_map(|p| fours(&some).into_iter().map(move |v| (*p, v))))
+        .chain(between.flat_map(|p| fours(&heavy).into_iter().map(move |v| (p, v))))
+        .collect();
     let (mut bad, mut n) = (vec![], 0);
     let mut drop = Worst::most();
     for found in side_by_side(jobs, |(p, four)| {
         let from = ((p - 0.25) * TAU - Stepper::default().skew) / 50.0; // the first field stands at -0.25 periods
-        let (rig, ready) = start(&four, |r| {
+        let (rig, begun) = start(&four, |r| {
             for m in &mut r.motors {
                 (m.q, m.load[0]) = (from, from);
             }
         });
         let each = four.iter().enumerate().map(|(k, a)| {
-            let way = a.m.mm((rig.motors[k].q - from).abs());
-            (a.m.axis.clone(), p, ready[k].is_nan(), rig.status(k).2, if a.m.weight > a.m.drag { way } else { 0.0 })
+            let way = if hangs(a) { a.m.mm(begun.moved[k]) } else { 0.0 };
+            (a.m.axis.clone(), p, begun.ready[k].is_nan(), rig.status(k).2, way)
         });
         each.collect::<Vec<_>>()
     }) {
@@ -470,7 +493,11 @@ fn places(all: &[Axis]) -> Vec<Finding> {
             6,
         )
         .basis(SIM)
-        .note(format!("{n} starts: {count} axes, the hardest and all that hang, at {} places", PLACES.len())),
+        .note(format!(
+            "{n} starts: {count} axes, the hardest and all that hang, at {} places, and the {} that hang at {BETWEEN} more",
+            PLACES.len(),
+            heavy.len()
+        )),
         most(
             "step_drive.start_drop",
             "How far a hanging axis moves at most while its motor looks for the field",
@@ -768,14 +795,77 @@ mod tests {
     use super::*;
     use crate::judge::Status;
 
+    /// Slower still, so only on request: the axes that hang start with other loads, other friction and other brakes than the tables say.
+    /// None may fail or move by more than 1.5 mm.
+    #[test]
+    #[ignore]
+    fn hanging_axes_start_with_other_loads() {
+        let all = axes(&Design::here());
+        let mut heavy: Vec<&Axis> = vec![];
+        for a in all.iter().filter(|a| hangs(a)) {
+            if !heavy.iter().any(|o| o.m.axis == a.m.axis) {
+                heavy.push(a);
+            }
+        }
+        type Change = fn(&mut Stepper);
+        let changes: [(&str, Change); 19] = [
+            ("as it is", |_| ()),
+            ("brake opens in 2 ms", |m| m.opens = 0.002),
+            ("brake opens in 20 ms", |m| m.opens = 0.02),
+            ("brake opens in 80 ms", |m| m.opens = 0.08),
+            ("brake opens in 160 ms", |m| m.opens = 0.16),
+            ("weight x 1.5", |m| m.weight *= 1.5),
+            ("weight x 2", |m| m.weight *= 2.0),
+            ("weight pulls the other way", |m| m.weight *= -1.0),
+            ("friction x 0.3", |m| m.drag *= 0.3),
+            ("friction x 2", |m| m.drag *= 2.0),
+            ("inertia x 0.6", |m| m.j *= 0.6),
+            ("inertia x 3", |m| m.j *= 3.0),
+            ("inertia x 10", |m| m.j *= 10.0),
+            ("no detent", |m| m.detent = 0.0),
+            ("detent x 2.5", |m| m.detent *= 2.5),
+            ("torque x 0.8", |m| m.k *= 0.8),
+            ("inductance x 0.6", |m| m.henry *= 0.6),
+            ("inductance x 1.5", |m| m.henry *= 1.5),
+            ("weight x 1.5, friction x 0.3, brake in 2 ms", |m| {
+                m.weight *= 1.5;
+                m.drag *= 0.3;
+                m.opens = 0.002;
+            }),
+        ];
+        let jobs: Vec<(usize, usize, Vec<&Axis>)> = (0..changes.len())
+            .flat_map(|c| (0..24).map(move |p| (c, p)))
+            .flat_map(|(c, p)| fours(&heavy).into_iter().map(move |v| (c, p, v)))
+            .collect();
+        let bad: Vec<String> = side_by_side(jobs, |(c, p, four)| {
+            let from = (p as f64 + 0.3) / 24.0 * TAU / 50.0;
+            let (rig, begun) = start(&four, |r| {
+                for m in &mut r.motors {
+                    (m.q, m.load[0]) = (from, from);
+                    changes[c].1(m);
+                }
+            });
+            let each = four.iter().enumerate().filter_map(|(k, a)| {
+                let way = a.m.mm(begun.moved[k]);
+                let good = way <= 1.5 && !begun.ready[k].is_nan() && rig.status(k).2 == 0;
+                (!good).then(|| format!("{} at {p}, {}: {way:.2} mm", a.m.axis, changes[c].0))
+            });
+            each.collect::<Vec<_>>()
+        })
+        .into_iter()
+        .flatten()
+        .collect();
+        assert!(bad.is_empty(), "{bad:#?}");
+    }
+
     /// Slow: about 200 moves with the firmware in the loop.
     #[test]
     fn firmware_holds_the_axes_of_the_factory() {
         let found = run(&Design::here());
         found.iter().for_each(|f| println!("{}  {} | {}", f.line(), f.worst, f.note));
         let not = |s: Status| found.iter().filter(|f| f.status == s).map(|f| f.id.as_str()).collect::<Vec<_>>();
-        // F141, and F140: a danger. The way of a hanging axis is 3 mm with the guard of the drive, and was 62 without
-        assert_eq!(not(Status::Fail), ["step_drive.belt_lag", "step_drive.any_place", "step_drive.start_drop"]);
+        // F141
+        assert_eq!(not(Status::Fail), ["step_drive.belt_lag"]);
         assert_eq!(not(Status::NoData), ["step_drive.processor"]);
     }
 }

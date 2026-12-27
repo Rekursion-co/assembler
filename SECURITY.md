@@ -34,7 +34,7 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140,
 | F149 Aluminium dust and steel dust in the gauge cell | A hose, a filter and a brush for each metal, suction that is watched, and a competent person who judges the dust |
 | F161 The axis cell is not in the safety circuit and stands 2 m high | Locks in two channels for hatch, shutter and lift that stop all motors, also the one under test, signed. A platform in place of a ladder. The cell stays unplugged until then |
 | F169 The lock and the brake of the tray lift are not in the safety circuit | A stop circuit that cuts the motor when the door is open, and a drawing that shows what a hand can reach, both signed. The lift stays unplugged until then |
-| F140 A hanging axis on our step drive D4 can fall when it is switched on | A change of its program that holds the rotor from every place. Until then no axis that hangs runs on a D4 |
+| F140 A hanging axis on our step drive D4 can fall when it is switched on | The program now catches the rotor from every place, in the simulation only. 100 starts on a bench. Until then no axis that hangs runs on a D4 |
 
 `design/Control/run.py` refuses to run on real hardware until the hazard list, the settings of the safety controller, the tests of the electrician and tests V1 to V10 are signed. `python design/Control/release.py` lists these 20 signatures. The review of the milling programs (F04) is not one of them. Do not remove that lock to try something. Use the [bench test](design/Control/START.md) for one machine instead.
 
