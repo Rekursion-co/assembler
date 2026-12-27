@@ -88,6 +88,7 @@ OWN = {
     ('N01', 'Second lift brake'): 'ring plate for the brake flange, its own holes',
     ('A-Datum-press', 'Driven slide'): 'plate under the slide, its own holes',
     ('N20', 'Level eye'): 'glued flat on the outside of End1 over a 10 mm hole, drilled at assembly',
+    ('A-Datum-press', 'Load cell'): 'unit A-Datum-press_cell_seat: housing, plunger and cover, Units/feeds.pdf',
     ('N12', 'LWorm'): 'plate under the gearbox feet, its own holes',
 }
 # Holders drawn by hand: centre of the part they are drawn for, blocks (low corner, high corner), what they are glued to
@@ -226,7 +227,12 @@ def job(a):
         light = float(LOAD.get((m, x['item']), 0) or 0) <= 35  # a glued foot is enough: at least 150 mm2
         own_ = next((v for (a_, b_), v in OWN.items() if a_ == m and x['item'].startswith(b_)), '')
         if own_:
-            r.update(result='flat plate, own holes', fixing=own_, size='x'.join(f'{v:.0f}' for v in S[1] - S[0]))
+            unit = own_.startswith('unit ')
+            r.update(
+                result='unit of its own' if unit else 'flat plate, own holes',
+                fixing=own_,
+                size='x'.join(f'{v:.0f}' for v in S[1] - S[0]),
+            )
             out.append((r, None))
             continue
         if dims is None:
@@ -716,12 +722,16 @@ def main():
         r['load_N'] = load.get((r['machine'], r['item']), {}).get('mount_load_N', '')
         r['quantity'] = 32 if r['machine'] == 'N02' else 1
         r['material'] = (
-            'aluminium 6082, milled'
-            if float(r['load_N'] or 0) > 45
-            or r['result'] == 'screwed angle'
-            or r['result'][:4] == 'flat'
-            or x['type'] in ('M10', 'M14', 'L1', 'L2', 'L3', 'L4', 'H20')
-            else 'nylon PA12, printed'
+            'see the unit'
+            if r['result'] == 'unit of its own'
+            else (
+                'aluminium 6082, milled'
+                if float(r['load_N'] or 0) > 45
+                or r['result'] == 'screwed angle'
+                or r['result'][:4] == 'flat'
+                or x['type'] in ('M10', 'M14', 'L1', 'L2', 'L3', 'L4', 'H20')
+                else 'nylon PA12, printed'
+            )
         )
     D = H / 'Holders'
     D.mkdir(exist_ok=True)

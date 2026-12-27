@@ -55,6 +55,7 @@ N16:SPI camera | IMX708-M12 + CIL122-F2.0-M12A650 + CE09777 | in | 1 | Takes eac
 H-Polymer:IR and profile | MLX90614ESF-BCI-000-TU @10x10x5 | in | 1 | Bare sensor. Its pulse output goes through a filter to an analogue input
 V7 | OPTCSMALT15SF0505 | in | 1 | Head only. Its electronics hang in the cable
 L1 | FX293X-040B-0010-L | in | 1 | Button between two guided plates
+A-Datum-press:Load cell | FX293X-100A-0200-L | in | 1 | 890 N. The press pushes with up to 350 N, the cell of 44 N of the study would break. It sits in the unit A-Datum-press_cell_seat
 C-Forge-verification:force cell | DYHW-108-H3.5-10kg | in | 1 |
 E-Linear:force bridge | FX293X-100A-0050-L | in | 1 |
 S-Reference-witness:Balance# | FX293X-100A-0050-L | in | 1 |

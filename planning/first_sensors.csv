@@ -27,11 +27,11 @@ A-Service-holder,R7,I1,PR08-2DP,bought,longer than the bought switch and sees me
 E-Drive,R2,I1,PR08-2DP,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
 H-Assembly-jig,R7,I1,PR08-2DP,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
 N11,R4,I1,PR08-2DP,bought,longer than the bought switch and sees metal within 8 mm behind its coil. 14 new holders and 4 carriers would save about US$490
-A-Datum-press,Load cell,F1,FX293X-040B-0010-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
-H-Form-press,Load cell,F1,FX293X-100A-0200-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
-L-Issue-rack,scale,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
-N03,loadCell,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
-N14,force cell,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
-S-Reference-witness,Balance-100,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
-S-Reference-witness,Balance0,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
-S-Reference-witness,Balance100,F1,FX293X-100A-0050-L,bought,"its rim needs a new holder of hard metal at 8 places, and it would save about US$105 in all"
+A-Datum-press,Load cell,F1,FX293X-100A-0200-L,bought,"the only load cell that the program reads. Its seat is drawn for the bought cell, and ours would save about US$25"
+H-Form-press,Load cell,F1,FX293X-100A-0200-L,none,"no program reads it, and the block round it would carry the force past the cell: F183"
+L-Issue-rack,scale,F1,FX293X-100A-0050-L,none,"no program reads it, and the block round it would carry the force past the cell: F183"
+N03,loadCell,F1,FX293X-100A-0050-L,none,"no program reads it, and the block round it would carry the force past the cell: F183"
+N14,force cell,F1,FX293X-100A-0050-L,none,"no program reads it, and the block round it would carry the force past the cell: F183"
+S-Reference-witness,Balance-100,F1,FX293X-100A-0050-L,none,"no program reads it, and the block round it would carry the force past the cell: F183"
+S-Reference-witness,Balance0,F1,FX293X-100A-0050-L,none,"no program reads it, and the block round it would carry the force past the cell: F183"
+S-Reference-witness,Balance100,F1,FX293X-100A-0050-L,none,"no program reads it, and the block round it would carry the force past the cell: F183"

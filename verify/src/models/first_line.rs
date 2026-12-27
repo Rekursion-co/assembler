@@ -10,7 +10,7 @@ use crate::judge::{Finding, least, most, none};
 use crate::table::{Design, Edit, Row, found, num, numbers, re};
 
 const TABLE: &str = "../planning/first_line.csv";
-const SENSORS: &str = "../planning/first_sensors.csv"; // which of our own sensors the first line has, and where it buys
+const SENSORS: &str = "../planning/first_sensors.csv"; // ours, bought or none, for each place of our own sensors in the first line
 const LINES: &str = "data/cost_lines.csv";
 /// Reserve of 20 % on everything. Freight and duty of 9 % (planning/freight.csv) and spares of 5 % on what comes ready-made.
 pub const RESERVE: f64 = 1.2;
@@ -307,7 +307,10 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
     let sensors = d.rows(SENSORS);
     let buys = |kind: &str, r: &Row| {
         (sensors.iter()).any(|s| {
-            s["kind"] == *kind && s["place"] == r["machine"] && s["item"] == r["item"] && &s["first_line"] == "bought"
+            s["kind"] == *kind
+                && s["place"] == r["machine"]
+                && s["item"] == r["item"]
+                && ["bought", "none"].contains(&&s["first_line"])
         })
     };
     match kind {
@@ -510,7 +513,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
         for r in places.iter().filter(here) {
             let said = (sensors.iter())
                 .filter(|s| s["kind"] == *kind && s["place"] == r["machine"] && s["item"] == r["item"])
-                .filter(|s| ["ours", "bought"].contains(&&s["first_line"]) && !s["why"].is_empty())
+                .filter(|s| ["ours", "bought", "none"].contains(&&s["first_line"]) && !s["why"].is_empty())
                 .count();
             if said != 1 {
                 bad.push(format!("{kind} at {} {}: {said} words in first_sensors.csv", &r["machine"], &r["item"]));
