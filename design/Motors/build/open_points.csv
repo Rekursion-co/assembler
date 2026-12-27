@@ -1,255 +1,107 @@
 no,weight,kind,parts,count,what,proposal,place
-M001,1,bearing can creep along its bore,Press Z bearing + Press Z bearing block,1,"bearing 7001 B: no step, ring or cover on either side, only the fit H6 holds it, and this kind has to be clamped at both ends",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M002,1,bearing can creep along its bore,Press Z bearing 2 + Press Z bearing block 2,1,"bearing 7001 B: no step, ring or cover on either side, only the fit H6 holds it, and this kind has to be clamped at both ends",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M003,1,block holes do not match,Runner block + Runner plate,2,"block MGN12H has four M3, 20 x 20 mm apart. Drawn are 2 M3, 0 x 20 mm",Use the holes of the maker,
-M004,1,block holes do not match,Runner block 2 + Runner plate,2,"block MGN12H has four M3, 20 x 20 mm apart. Drawn are 2 M3, 0 x 20 mm",Use the holes of the maker,
-M005,1,block holes do not match,Runner block 3 + Runner plate,2,"block MGN12H has four M3, 20 x 20 mm apart. Drawn are 2 M3, 0 x 20 mm",Use the holes of the maker,
-M006,1,block holes do not match,Runner block 4 + Runner plate,2,"block MGN12H has four M3, 20 x 20 mm apart. Drawn are 2 M3, 0 x 20 mm",Use the holes of the maker,
-M007,1,head hits a neighbour,Feed wall 2 + Straightener + Feed side wall,1,the head of M4x16 stands 4 mm out of Feed wall 2 and into Feed side wall,"Sink the head 4 mm deep, or give Feed side wall a pocket","M4x16, row 10 of screws.csv"
-M008,1,head hits a neighbour,Finger foot + Hand block + Finger,1,the head of M3x8 stands 1 mm out of Finger foot and into Finger,"Sink the head 3 mm deep, or give Finger a pocket","M3x8, row 655 of screws.csv"
-M009,1,head hits a neighbour,Finger foot 2 + Hand block 2 + Finger 2,1,the head of M3x8 stands 1 mm out of Finger foot 2 and into Finger 2,"Sink the head 3 mm deep, or give Finger 2 a pocket","M3x8, row 656 of screws.csv"
-M010,1,head hits a neighbour,Join X nut + Join X nut housing + Join X bearing block,2,the head of M5x16 stands 5 mm out of Join X nut and into Join X bearing block,"Sink the head 5 mm deep, or give Join X bearing block a pocket","M5x16, row 517 of screws.csv; M5x16, row 520 of screws.csv"
-M011,1,head hits a neighbour,Load plate + Test upper wall + Test wall,2,the head of M4x16 stands 4 mm out of Load plate and into Test wall,"Sink the head 4 mm deep, or give Test wall a pocket","M4x16, row 538 of screws.csv; M4x16, row 541 of screws.csv"
-M012,1,head hits a neighbour,Load plate + Test upper wall 2 + Test wall 2,2,the head of M4x16 stands 4 mm out of Load plate and into Test wall 2,"Sink the head 4 mm deep, or give Test wall 2 a pocket","M4x16, row 544 of screws.csv; M4x16, row 547 of screws.csv"
-M013,1,head hits a neighbour,Shoulder plate + Shoulder gearbox + Shoulder bearing,2,the head of M3x14 stands 3 mm out of Shoulder plate and into Shoulder bearing,"Sink the head 3 mm deep, or give Shoulder bearing a pocket","M3x14, row 638 of screws.csv; M3x14, row 639 of screws.csv"
-M014,1,head hits a neighbour,Stacker lift clamp + Stacker lift + Stacker slide rail,2,the head of M3x12 stands 3 mm out of Stacker lift clamp and into Stacker slide rail,"Sink the head 3 mm deep, or give Stacker slide rail a pocket","M3x12, row 122 of screws.csv; M3x12, row 123 of screws.csv"
-M015,1,no key reaches,Grind X base plate + Grind X bearing block + Grind Z carriage,2,"M5x25: no order of assembly found. Grind Z carriage is in the way, and it cannot come later because Grind X bearing block would then be in the way of its own screws","A hole Ø6.5 through Grind Z carriage in line with the screw, or screw from the other side",row 279 of screws.csv; row 280 of screws.csv
-M016,1,no key reaches,Grind Z carriage + Grind Z block + Grind X base plate,2,"M3x10: no order of assembly found. Grind X base plate is in the way, and it cannot come later because Grind Z carriage and Grind Z block and Grind Z block 2 and Grind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Grind X base plate in line with the screw, or screw from the other side",row 227 of screws.csv; row 228 of screws.csv
-M017,1,no key reaches,Grind Z carriage + Grind Z block 2 + Grind X base plate,2,"M3x10: no order of assembly found. Grind X base plate is in the way, and it cannot come later because Grind Z carriage and Grind Z block 2 and Grind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Grind X base plate in line with the screw, or screw from the other side",row 229 of screws.csv; row 230 of screws.csv
-M018,1,no key reaches,Grind Z carriage + Grind Z block 3 + Grind X base plate,2,"M3x10: no order of assembly found. Grind X base plate is in the way, and it cannot come later because Grind Z carriage and Grind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Grind X base plate in line with the screw, or screw from the other side",row 239 of screws.csv; row 240 of screws.csv
-M019,1,no key reaches,Grind Z carriage + Grind Z block 4 + Grind X base plate,2,"M3x10: no order of assembly found. Grind X base plate is in the way, and it cannot come later because Grind Z carriage and Grind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Grind X base plate in line with the screw, or screw from the other side",row 241 of screws.csv; row 242 of screws.csv
-M020,1,no key reaches,Grind Z carriage + Grind Z nut housing + Grind X base plate,4,"M4x16: no order of assembly found. Grind X base plate is in the way, and it cannot come later because Grind Z carriage and Grind X bearing block would then be in the way of its own screws","A hole Ø5 through Grind X base plate in line with the screw, or screw from the other side",row 244 of screws.csv; row 245 of screws.csv; row 247 of screws.csv; row 248 of screws.csv
-M021,1,no key reaches,Load plate + Test wall + Test upper wall,2,"M4x16: no order of assembly found. Test upper wall is in the way, and it cannot come later because Test wall would then be in the way of its own screws","A hole Ø5 through Test upper wall in line with the screw, or screw from the other side",row 537 of screws.csv; row 540 of screws.csv
-M022,1,no key reaches,Load plate + Test wall 2 + Test upper wall 2,2,"M4x16: no order of assembly found. Test upper wall 2 is in the way, and it cannot come later because Test wall 2 would then be in the way of its own screws","A hole Ø5 through Test upper wall 2 in line with the screw, or screw from the other side",row 543 of screws.csv; row 546 of screws.csv
-M023,1,no key reaches,Wind X base plate + Wind X bearing block + Wind Z carriage,2,"M5x25: no order of assembly found. Wind Z carriage is in the way, and it cannot come later because Wind X bearing block would then be in the way of its own screws","A hole Ø6.5 through Wind Z carriage in line with the screw, or screw from the other side",row 388 of screws.csv; row 389 of screws.csv
-M024,1,no key reaches,Wind Z carriage + Wind Z block + Wind X base plate,2,"M3x10: no order of assembly found. Wind X base plate is in the way, and it cannot come later because Wind Z carriage and Wind Z block and Wind Z block 2 and Wind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Wind X base plate in line with the screw, or screw from the other side",row 336 of screws.csv; row 337 of screws.csv
-M025,1,no key reaches,Wind Z carriage + Wind Z block 2 + Wind X base plate,2,"M3x10: no order of assembly found. Wind X base plate is in the way, and it cannot come later because Wind Z carriage and Wind Z block 2 and Wind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Wind X base plate in line with the screw, or screw from the other side",row 338 of screws.csv; row 339 of screws.csv
-M026,1,no key reaches,Wind Z carriage + Wind Z block 3 + Wind X base plate,2,"M3x10: no order of assembly found. Wind X base plate is in the way, and it cannot come later because Wind Z carriage and Wind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Wind X base plate in line with the screw, or screw from the other side",row 348 of screws.csv; row 349 of screws.csv
-M027,1,no key reaches,Wind Z carriage + Wind Z block 4 + Wind X base plate,2,"M3x10: no order of assembly found. Wind X base plate is in the way, and it cannot come later because Wind Z carriage and Wind X bearing block would then be in the way of its own screws","A hole Ø4.5 through Wind X base plate in line with the screw, or screw from the other side",row 350 of screws.csv; row 351 of screws.csv
-M028,1,no key reaches,Wind Z carriage + Wind Z nut housing + Wind X base plate,4,"M4x16: no order of assembly found. Wind X base plate is in the way, and it cannot come later because Wind Z carriage and Wind X bearing block would then be in the way of its own screws","A hole Ø5 through Wind X base plate in line with the screw, or screw from the other side",row 353 of screws.csv; row 354 of screws.csv; row 356 of screws.csv; row 357 of screws.csv
-M029,1,part falls apart,Cabinet frame,1,its shapes make 2 pieces that do not touch,"Join the shapes, or list the pieces as parts of their own",
-M030,1,rail holes do not match,Cut X rail + Cut X rail bar,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 93 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M031,1,rail holes do not match,Cut X rail 2 + Cut X rail bar 2,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 93 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M032,1,rail holes do not match,Cut Y rail + Cut Y rail bar,3,"rail MGN12 has a hole every 25 mm, the 3 screws stand 70.5 and 82.5 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M033,1,rail holes do not match,Cut Y rail 2 + Cut Y rail bar 2,3,"rail MGN12 has a hole every 25 mm, the 3 screws stand 70.5 and 82.5 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M034,1,rail holes do not match,Grind X rail + Grind X rail bar,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 69 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M035,1,rail holes do not match,Grind X rail 2 + Grind X rail bar 2,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 69 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M036,1,rail holes do not match,Grind Z rail + Grind Z rail bar,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 79.7 and 91.7 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M037,1,rail holes do not match,Grind Z rail 2 + Grind Z rail bar 2,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 79.7 and 91.7 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M038,1,rail holes do not match,Join X rail + Join X rail bar,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 85 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M039,1,rail holes do not match,Join X rail 2 + Join X rail bar 2,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 85 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M040,1,rail holes do not match,Join Z rail + Join Z rail bar,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 79.7 and 91.7 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M041,1,rail holes do not match,Join Z rail 2 + Join Z rail bar 2,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 79.7 and 91.7 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M042,1,rail holes do not match,Press Z rail + Press Z rail bar,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 69 and 81 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M043,1,rail holes do not match,Press Z rail 2 + Press Z rail bar 2,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 69 and 81 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M044,1,rail holes do not match,Runner Z rail + Runner Z rail bar,3,"rail MGN12 has a hole every 25 mm, the 3 screws stand 105.5 and 117.5 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M045,1,rail holes do not match,Runner Z rail 2 + Runner Z rail bar 2,3,"rail MGN12 has a hole every 25 mm, the 3 screws stand 105.5 and 117.5 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M046,1,rail holes do not match,Runner rail + Runner beam,11,"rail MGN12 has a hole every 25 mm, the 11 screws stand 120 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M047,1,rail holes do not match,Runner rail 2 + Runner beam,11,"rail MGN12 has a hole every 25 mm, the 11 screws stand 120 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M048,1,rail holes do not match,Wind X rail + Wind X rail bar,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 69 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M049,1,rail holes do not match,Wind X rail 2 + Wind X rail bar 2,2,"rail MGN12 has a hole every 25 mm, the 2 screws stand 69 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M050,1,rail holes do not match,Wind Z rail + Wind Z rail bar,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 79.7 and 91.7 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M051,1,rail holes do not match,Wind Z rail 2 + Wind Z rail bar 2,4,"rail MGN12 has a hole every 25 mm, the 4 screws stand 79.7 and 91.7 mm apart",Put the screws on a raster of 25 mm. Order the rail with the first hole at the place on the sheet,
-M052,2,bearing can creep along its bore,Cut X bearing + Cut X bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M053,2,bearing can creep along its bore,Cut X bearing 2 + Cut X bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M054,2,bearing can creep along its bore,Cut Y bearing + Cut Y bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M055,2,bearing can creep along its bore,Cut Y bearing 2 + Cut Y bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M056,2,bearing can creep along its bore,Grind X bearing + Grind X bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M057,2,bearing can creep along its bore,Grind X bearing 2 + Grind X bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M058,2,bearing can creep along its bore,Grind Z bearing + Grind Z bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M059,2,bearing can creep along its bore,Grind Z bearing 2 + Grind Z bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M060,2,bearing can creep along its bore,Join X bearing + Join X bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M061,2,bearing can creep along its bore,Join X bearing 2 + Join X bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M062,2,bearing can creep along its bore,Join Z bearing + Join Z bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M063,2,bearing can creep along its bore,Join Z bearing 2 + Join Z bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M064,2,bearing can creep along its bore,Runner Z bearing + Runner Z bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M065,2,bearing can creep along its bore,Runner Z bearing 2 + Runner Z bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M066,2,bearing can creep along its bore,Spindle bearing + Spindle housing,1,"bearing 608: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M067,2,bearing can creep along its bore,Wind X bearing + Wind X bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M068,2,bearing can creep along its bore,Wind X bearing 2 + Wind X bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M069,2,bearing can creep along its bore,Wind Z bearing + Wind Z bearing block,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M070,2,bearing can creep along its bore,Wind Z bearing 2 + Wind Z bearing block 2,1,"bearing 6001: no step, ring or cover on either side, only the fit N7 holds it",Leave a step of 1 mm at one end of the bore and hold the other end with a ring or a plate,
-M071,2,clamp without a slit,Grind disc + Grind table motor,1,"""clamped on the shaft"", and the bore Ø5 is a closed ring: tightening the screws does not press on Grind table motor","Cut a slit through one side and set a screw across it, or split the part into two halves",x 45 y 45 z 0
-M072,2,clamp without a slit,Join disc + Join table motor,1,"""clamped on the shaft"", and the bore Ø5 is a closed ring: tightening the screws does not press on Join table motor","Cut a slit through one side and set a screw across it, or split the part into two halves",x 45 y 45 z 0
-M073,2,clamp without a slit,Joiner plate + Glue syringe,1,"""clamped in its bore"", and the bore Ø16.2 is a closed ring: tightening the screws does not press on Glue syringe","Cut a slit through one side and set a screw across it, or split the part into two halves",x 11 y 74 z 0
-M074,2,clamp without a slit,Palm + Wrist motor,1,"""clamped on the shaft"", and the bore Ø5 is a closed ring: tightening the screws does not press on Wrist motor","Cut a slit through one side and set a screw across it, or split the part into two halves",x 52 y 12 z 0
-M075,2,clamp without a slit,Stacker hub + Stacker motor,1,"""clamped on the shaft"", and the bore Ø5 is a closed ring: tightening the screws does not press on Stacker motor","Cut a slit through one side and set a screw across it, or split the part into two halves",x 14 y 14 z 0
-M076,2,clamp without a slit,Wind disc + Wind table motor,1,"""clamped on the shaft"", and the bore Ø5 is a closed ring: tightening the screws does not press on Wind table motor","Cut a slit through one side and set a screw across it, or split the part into two halves",x 45 y 45 z 0
-M077,2,fixing only in words,Air pump head + Air pump cradle,4,"""four M5"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M078,2,fixing only in words,Air tank + Floor plate,2,"""two straps"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M079,2,fixing only in words,Back wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M080,2,fixing only in words,Cabinet frame + Floor plate,8,"""eight M6"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M081,2,fixing only in words,Camera + East wall,2,"""two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M082,2,fixing only in words,Carrier + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M083,2,fixing only in words,Carrier 2 + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M084,2,fixing only in words,Carrier 3 + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M085,2,fixing only in words,Carrier 4 + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M086,2,fixing only in words,Cell cabinet + Cabinet frame,8,"""eight M6 from the sides"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M087,2,fixing only in words,Coat deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M088,2,fixing only in words,Coil hub + Coil pin,1,"""turns on the pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M089,2,fixing only in words,Coil pin + Coil cheek,1,"""lies in the bore, a clip at each end"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M090,2,fixing only in words,Coil pin + Coil cheek 2,1,"""lies in the bore, a clip at each end"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M091,2,fixing only in words,Contact drive + Contact post,2,"""clamp with two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M092,2,fixing only in words,Corner wall + East wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M093,2,fixing only in words,Cut deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M094,2,fixing only in words,Cut funnel + Cut table wall,2,"""folded edge, two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M095,2,fixing only in words,Cutter drive + Cutter post,2,"""clamp with two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M096,2,fixing only in words,Door frame + Press side wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M097,2,fixing only in words,Door guide + Door frame,1,"""M3 every 60 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M098,2,fixing only in words,Door guide 2 + Door frame,1,"""M3 every 60 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M099,2,fixing only in words,Door motor + Door frame,2,"""clamp with two M3, a cord drum of 10 mm lifts the leaf"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M100,2,fixing only in words,East wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M101,2,fixing only in words,Feed side wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M102,2,fixing only in words,Filter box + Floor plate,4,"""four M6"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M103,2,fixing only in words,Finger + Finger foot,2,"""two M3 from above before the block is fitted"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M104,2,fixing only in words,Finger 2 + Finger foot 2,2,"""two M3 from above before the block is fitted"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M105,2,fixing only in words,Front wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M106,2,fixing only in words,Grind deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M107,2,fixing only in words,Grind hood + Grind hood leg,2,"""two M3 from above"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M108,2,fixing only in words,Heater + Upper hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M109,2,fixing only in words,Heater 2 + Upper hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M110,2,fixing only in words,Heater 3 + Lower hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M111,2,fixing only in words,Heater 4 + Lower hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M112,2,fixing only in words,Heater 5 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M113,2,fixing only in words,Heater 6 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M114,2,fixing only in words,Heater 7 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M115,2,fixing only in words,Heater 8 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M116,2,fixing only in words,Join deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M117,2,fixing only in words,Laser source + Floor plate,4,"""four M5 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M118,2,fixing only in words,Load cell + Test upper wall 2,2,"""two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M119,2,fixing only in words,Oven thermocouple + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M120,2,fixing only in words,Oven wall + Coat deck,3,"""three M4 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M121,2,fixing only in words,Port tray + shelf,2,"""two pins"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M122,2,fixing only in words,Powder pot + Coat deck,3,"""three M4 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M123,2,fixing only in words,Press deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M124,2,fixing only in words,Press side wall + Corner wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M125,2,fixing only in words,Press thermocouple + Lower hot plate,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M126,2,fixing only in words,Riser + shelf,1,"""clipped on the edge"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M127,2,fixing only in words,Roof + East wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M128,2,fixing only in words,Runner beam + shelf,1,"""M6 every 200 mm into the shelf panels"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M129,2,fixing only in words,Runner gusset + Runner Z base plate,3,"""three M4 from the side into the column"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M130,2,fixing only in words,Runner gusset 2 + Runner Z base plate,3,"""three M4 from the side into the column"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M131,2,fixing only in words,Runner idler + Runner idler plate,1,"""turns on an M5"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M132,2,fixing only in words,Runner motor + Runner motor plate,4,"""four M3 on an angle"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M133,2,fixing only in words,Shoulder bearing + Shoulder plate,4,"""clamp ring with four M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M134,2,fixing only in words,Spool pin + Wind deck,1,"""one M5 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M135,2,fixing only in words,Stacker slide block + Stacker lift clamp,2,"""two M3 from the side"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M136,2,fixing only in words,Test deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M137,2,fixing only in words,West wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M138,2,fixing only in words,Wind deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M139,2,fixing only in words,Wind riser + Wind disc,2,"""magnets and two pins"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M140,2,fixing only in words,Wire guide + Wire guide post,1,"""turns on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
-M141,2,held but not touching,Air pump head + Air pump cradle,1,"""four M5"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
-M142,2,held but not touching,Air pump motor + Air pump head,1,"""flange with four M4"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
-M143,2,held but not touching,Air tank + Floor plate,1,"""two straps"", but 32 mm of air lie between the two",Move them together or name the part that really holds it,
-M144,2,held but not touching,Camera + East wall,1,"""two M3"", but 8 mm of air lie between the two",Move them together or name the part that really holds it,
-M145,2,held but not touching,Door guide + Door frame,1,"""M3 every 60 mm"", but 3.5 mm of air lie between the two",Move them together or name the part that really holds it,
-M146,2,held but not touching,Door guide 2 + Door frame,1,"""M3 every 60 mm"", but 3 mm of air lie between the two",Move them together or name the part that really holds it,
-M147,2,held but not touching,Door motor + Door frame,1,"""clamp with two M3, a cord drum of 10 mm lifts the leaf"", but 4.1 mm of air lie between the two",Move them together or name the part that really holds it,
-M148,2,held but not touching,East wall + Cut deck,1,"""folded edge with M3 every 80 mm"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
-M149,2,held but not touching,Filter fan + Filter box,1,"""four M4"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
-M150,2,held but not touching,Load cell + Test upper wall 2,1,"""two M3"", but 27 mm of air lie between the two",Move them together or name the part that really holds it,
-M151,2,held but not touching,West wall + Cut deck,1,"""folded edge with M3 every 80 mm"", but 1.5 mm of air lie between the two",Move them together or name the part that really holds it,
-M152,2,hole breaks out,Cut X base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 172 y 37.85 z 0; x 172 y 70.15 z 0
-M153,2,hole breaks out,Cut Y base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 37.85 y 4 z 0; x 70.15 y 4 z 0
-M154,2,hole breaks out,Finger foot,2,pocket Ø6.5 for the head of M3: 21% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 8.67 y 17.3 z 0; x 21.67 y 17.3 z 0
-M155,2,hole breaks out,Finger foot 2,2,pocket Ø6.5 for the head of M3: 21% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 8.67 y 17.3 z 0; x 21.68 y 17.3 z 0
-M156,2,hole breaks out,Grind X base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 4 y 0 z 37.85; x 4 y 0 z 70.15
-M157,2,hole breaks out,Grind Z base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 37.85 y 0 z 342; x 70.15 y 0 z 342
-M158,2,hole breaks out,Join X base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 4 y 0 z 37.85; x 4 y 0 z 70.15
-M159,2,hole breaks out,Join Z base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 37.85 y 0 z 342; x 70.15 y 0 z 342
-M160,2,hole breaks out,Press Z base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 30.8 y 0 z 310; x 77.2 y 0 z 310
-M161,2,hole breaks out,Runner Z base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 37.85 y 12 z 302; x 70.15 y 12 z 302
-M162,2,hole breaks out,Stacker wall,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 6 y 0 z 133; x 54 y 0 z 133
-M163,2,hole breaks out,Stacker wall 2,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 6 y 10 z 133; x 54 y 10 z 133
-M164,2,hole breaks out,Wind X base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 4 y 0 z 37.85; x 4 y 0 z 70.15
-M165,2,hole breaks out,Wind Z base plate,2,pocket Ø8 for the head of M4: 4% of its wall is missing,"Move the screw, or mill the pocket open to the edge and say so",x 37.85 y 0 z 342; x 70.15 y 0 z 342
-M166,2,length not in stock,Palm + Hand drive,2,M3x14 is no usual length of ISO 4762,Take 12 or 16 mm and sink the head to suit,"M3x14, row 652 of screws.csv; M3x14, row 653 of screws.csv"
-M167,2,length not in stock,Shoulder plate + Shoulder gearbox,2,M3x14 is no usual length of ISO 4762,Take 12 or 16 mm and sink the head to suit,"M3x14, row 638 of screws.csv; M3x14, row 639 of screws.csv"
-M168,2,length not in stock,Spindle plate + Spindle motor,2,M3x14 is no usual length of ISO 4762,Take 12 or 16 mm and sink the head to suit,"M3x14, row 317 of screws.csv; M3x14, row 318 of screws.csv"
-M169,2,thin wall beside a hole,Cut X bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 8 y 6 z -12; x 8 y 38 z -12
-M170,2,thin wall beside a hole,Cut X bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 7 y 6 z -12; x 7 y 38 z -12
-M171,2,thin wall beside a hole,Cut Y bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y 8 z -12; x 38 y 8 z -12
-M172,2,thin wall beside a hole,Cut Y bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y 7 z -12; x 38 y 7 z -12
-M173,2,thin wall beside a hole,Grind X bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 8 y -12 z 6; x 8 y -12 z 38
-M174,2,thin wall beside a hole,Grind X bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 7 y -12 z 6; x 7 y -12 z 38
-M175,2,thin wall beside a hole,Grind Z bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 8; x 38 y -12 z 8
-M176,2,thin wall beside a hole,Grind Z bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 7; x 38 y -12 z 7
-M177,2,thin wall beside a hole,Join X bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 8 y -12 z 6; x 8 y -12 z 38
-M178,2,thin wall beside a hole,Join X bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 7 y -12 z 6; x 7 y -12 z 38
-M179,2,thin wall beside a hole,Join Z bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 8; x 38 y -12 z 8
-M180,2,thin wall beside a hole,Join Z bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 7; x 38 y -12 z 7
-M181,2,thin wall beside a hole,Press Z bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 8; x 38 y -12 z 8
-M182,2,thin wall beside a hole,Press Z bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 7; x 38 y -12 z 7
-M183,2,thin wall beside a hole,Runner Z bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y 43 z 8; x 38 y 43 z 8
-M184,2,thin wall beside a hole,Runner Z bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y 42 z 7; x 38 y 42 z 7
-M185,2,thin wall beside a hole,Runner plate,4,pocket Ø6.5 for the head of M3: less than 0.5 mm of metal beside it,Move the screw a little,x 3.7 y 16 z 0; x 3.7 y 66 z 0; x 120.3 y 16 z 0; x 120.3 y 66 z 0
-M186,2,thin wall beside a hole,Shoulder plate,2,hole Ø3.4 for M3: less than 0.8 mm of metal beside it,Move the screw a little,x 30 y 12 z 0; x 30 y 40 z 0
-M187,2,thin wall beside a hole,Wind X bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 8 y -12 z 6; x 8 y -12 z 38
-M188,2,thin wall beside a hole,Wind X bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 7 y -12 z 6; x 7 y -12 z 38
-M189,2,thin wall beside a hole,Wind Z bearing block,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 8; x 38 y -12 z 8
-M190,2,thin wall beside a hole,Wind Z bearing block 2,2,thread M5: less than 1.25 mm of metal beside it,Move the screw a little,x 6 y -12 z 7; x 38 y -12 z 7
-M191,2,thread in plastic,Coat deck + Carrier rack,4,M4x20 cuts its thread into POM-C,"Press in a brass insert M4, or a nut on the other side","M4x20, row 205 of screws.csv; M4x20, row 206 of screws.csv; M4x20, row 207 of screws.csv; M4x20, row 208 of screws.csv"
-M192,2,two holes meet,Arm end,2,the pocket for the head of M4 and the pocket for the head of M4 are 0 mm apart,Move one of the two screws,x 10 y 13 z 0 and x 18 y 13 z 0; x 10 y 31 z 0 and x 18 y 31 z 0
-M193,2,two holes meet,Cut Y carriage,2,the pocket for the head of M3 and the thread of M5 are 0.04 mm apart,Move one of the two screws,x 26 y 34 z 10 and x 24 y 39 z 22; x 82 y 14 z 10 and x 84 y 9 z 22
-M194,2,two holes meet,Grind X base plate,2,the through hole of M5 and the pocket for the head of M5 are 0.14 mm apart,Move one of the two screws,x 38 y 0 z 70 and x 34 y 12 z 76.8; x 34 y 12 z 76.8 and x 38 y 0 z 70
-M195,2,two holes meet,Wind X base plate,2,the through hole of M5 and the pocket for the head of M5 are 0.14 mm apart,Move one of the two screws,x 38 y 0 z 70 and x 34 y 12 z 76.8; x 34 y 12 z 76.8 and x 38 y 0 z 70
-M196,3,block held by too few screws,Cut X block + Cut X carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M197,3,block held by too few screws,Cut X block 2 + Cut X carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M198,3,block held by too few screws,Cut Y block + Cut Y carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M199,3,block held by too few screws,Cut Y block 2 + Cut Y carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M200,3,block held by too few screws,Grind X block + Grind X carriage,1,2 of the four M3 of block MGN12C are used,"Draw all four, or say why two are enough",
-M201,3,block held by too few screws,Grind X block 2 + Grind X carriage,1,2 of the four M3 of block MGN12C are used,"Draw all four, or say why two are enough",
-M202,3,block held by too few screws,Grind Z block + Grind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M203,3,block held by too few screws,Grind Z block 2 + Grind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M204,3,block held by too few screws,Grind Z block 3 + Grind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M205,3,block held by too few screws,Grind Z block 4 + Grind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M206,3,block held by too few screws,Join X block + Join X carriage,1,2 of the four M3 of block MGN12C are used,"Draw all four, or say why two are enough",
-M207,3,block held by too few screws,Join X block 2 + Join X carriage,1,2 of the four M3 of block MGN12C are used,"Draw all four, or say why two are enough",
-M208,3,block held by too few screws,Join Z block + Join Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M209,3,block held by too few screws,Join Z block 2 + Join Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M210,3,block held by too few screws,Join Z block 3 + Join Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M211,3,block held by too few screws,Join Z block 4 + Join Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M212,3,block held by too few screws,Press Z block + Press Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M213,3,block held by too few screws,Press Z block 2 + Press Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M214,3,block held by too few screws,Press Z block 3 + Press Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M215,3,block held by too few screws,Press Z block 4 + Press Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M216,3,block held by too few screws,Runner Z block + Runner Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M217,3,block held by too few screws,Runner Z block 2 + Runner Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M218,3,block held by too few screws,Runner Z block 3 + Runner Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M219,3,block held by too few screws,Runner Z block 4 + Runner Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M220,3,block held by too few screws,Wind X block + Wind X carriage,1,2 of the four M3 of block MGN12C are used,"Draw all four, or say why two are enough",
-M221,3,block held by too few screws,Wind X block 2 + Wind X carriage,1,2 of the four M3 of block MGN12C are used,"Draw all four, or say why two are enough",
-M222,3,block held by too few screws,Wind Z block + Wind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M223,3,block held by too few screws,Wind Z block 2 + Wind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M224,3,block held by too few screws,Wind Z block 3 + Wind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M225,3,block held by too few screws,Wind Z block 4 + Wind Z carriage,1,2 of the four M3 of block MGN12H are used,"Draw all four, or say why two are enough",
-M226,3,held but not touching,Air branch + Air dryer and valves,1,"""screwed into its last block"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
-M227,3,held but not touching,Air dryer and valves + Floor plate,1,"""on a small stand"", but 32 mm of air lie between the two",Move them together or name the part that really holds it,
-M228,3,held but not touching,Air pump cradle + Floor plate,1,"""on four rubber feet"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
-M229,3,held but not touching,Runner belt + Runner motor,1,"""on its pulley, clamped under the plate"", but 22 mm of air lie between the two",Move them together or name the part that really holds it,
-M230,3,held but not touching,Spring contacts + Contact drive,1,"""on the rod of the drive"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
-M231,3,mass on the list is wrong,Coil hub,1,"parts.csv says 0.35 kg, the shape without its holes has 1.36 kg",Let the list take the mass from the shape,
-M232,3,mass on the list is wrong,Head arm,1,"parts.csv says 0.614 kg, the shape without its holes has 0.544 kg",Let the list take the mass from the shape,
-M233,3,mass on the list is wrong,Port tray,1,"parts.csv says 0.55 kg, the shape without its holes has 0.66 kg",Let the list take the mass from the shape,
-M234,3,mass on the list is wrong,Press roll,1,"parts.csv says 0.232 kg, the shape without its holes has 0.189 kg",Let the list take the mass from the shape,
-M235,3,mass on the list is wrong,Riser,1,"parts.csv says 0.4 kg, the shape without its holes has 0.626 kg",Let the list take the mass from the shape,
-M236,3,mass on the list is wrong,Strip nest,1,"parts.csv says 1.81 kg, the shape without its holes has 1.38 kg",Let the list take the mass from the shape,
-M237,3,no straight way in,Coil hub,1,"cannot move in along x, y or z: Coil cheek 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M238,3,no straight way in,Feed belt,1,"cannot move in along x, y or z: Feed motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M239,3,no straight way in,Feed roll,1,"cannot move in along x, y or z: Feed wall 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M240,3,no straight way in,Grind X coupling,1,"cannot move in along x, y or z: Grind X bearing in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M241,3,no straight way in,Grind Z motor,1,"cannot move in along x, y or z: Grind Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M242,3,no straight way in,Grind table motor,1,"cannot move in along x, y or z: Grind table in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M243,3,no straight way in,Join X coupling,1,"cannot move in along x, y or z: Join X bearing in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M244,3,no straight way in,Join Z motor,1,"cannot move in along x, y or z: Join Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M245,3,no straight way in,Join table motor,1,"cannot move in along x, y or z: Join table in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M246,3,no straight way in,Load motor,1,"cannot move in along x, y or z: Load plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M247,3,no straight way in,Press Z motor,1,"cannot move in along x, y or z: Press Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M248,3,no straight way in,Press roll,1,"cannot move in along x, y or z: Feed wall 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M249,3,no straight way in,Runner Z coupling,1,"cannot move in along x, y or z: Runner Z bearing in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M250,3,no straight way in,Stacker rod,1,"cannot move in along x, y or z: Stacker arm in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M251,3,no straight way in,Strip coil,1,"cannot move in along x, y or z: Coil cheek 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M252,3,no straight way in,Wind X coupling,1,"cannot move in along x, y or z: Wind X bearing in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M253,3,no straight way in,Wind Z motor,1,"cannot move in along x, y or z: Wind Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-M254,3,no straight way in,Wind table motor,1,"cannot move in along x, y or z: Wind table in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M001,1,head hits a neighbour,Feed wall 2 + Straightener + Feed side wall,1,the head of M4x16 stands 4 mm out of Feed wall 2 and into Feed side wall,"Sink the head 4 mm deep, or give Feed side wall a pocket","M4x16, row 10 of screws.csv"
+M002,2,fixing only in words,Air pump head + Air pump cradle,4,"""four M5"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M003,2,fixing only in words,Air tank + Floor plate,2,"""two straps"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M004,2,fixing only in words,Back wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M005,2,fixing only in words,Camera + East wall,2,"""two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M006,2,fixing only in words,Carrier + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M007,2,fixing only in words,Carrier 2 + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M008,2,fixing only in words,Carrier 3 + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M009,2,fixing only in words,Carrier 4 + Carrier rack,1,"""hangs in its hole on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M010,2,fixing only in words,Cell cabinet + Cabinet frame,4,"""four M6 from the side"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M011,2,fixing only in words,Cell cabinet + Cabinet frame 2,4,"""four M6 from the side"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M012,2,fixing only in words,Coat deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M013,2,fixing only in words,Coil hub + Coil pin,1,"""turns on the pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M014,2,fixing only in words,Coil pin + Coil cheek,1,"""lies in the bore, a clip at each end"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M015,2,fixing only in words,Coil pin + Coil cheek 2,1,"""lies in the bore, a clip at each end"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M016,2,fixing only in words,Contact drive + Contact post,2,"""clamp with two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M017,2,fixing only in words,Corner wall + East wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M018,2,fixing only in words,Cut deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M019,2,fixing only in words,Cut funnel + Cut table wall,2,"""folded edge, two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M020,2,fixing only in words,Cutter drive + Cutter post,2,"""clamp with two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M021,2,fixing only in words,Door frame + Press side wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M022,2,fixing only in words,Door guide + Door frame,1,"""M3 every 60 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M023,2,fixing only in words,Door guide 2 + Door frame,1,"""M3 every 60 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M024,2,fixing only in words,Door motor + Door frame,2,"""clamp with two M3, a cord drum of 10 mm lifts the leaf"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M025,2,fixing only in words,East wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M026,2,fixing only in words,Feed side wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M027,2,fixing only in words,Filter box + Floor plate,4,"""four M6"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M028,2,fixing only in words,Front wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M029,2,fixing only in words,Grind deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M030,2,fixing only in words,Grind hood + Grind hood leg,2,"""two M3 from above"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M031,2,fixing only in words,Heater + Upper hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M032,2,fixing only in words,Heater 2 + Upper hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M033,2,fixing only in words,Heater 3 + Lower hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M034,2,fixing only in words,Heater 4 + Lower hot plate,1,"""pushed into its bore, a clip holds it"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M035,2,fixing only in words,Heater 5 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M036,2,fixing only in words,Heater 6 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M037,2,fixing only in words,Heater 7 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M038,2,fixing only in words,Heater 8 + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M039,2,fixing only in words,Join deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M040,2,fixing only in words,Laser source + Floor plate,4,"""four M5 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M041,2,fixing only in words,Load cell + Test upper wall 2,2,"""two M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M042,2,fixing only in words,Oven thermocouple + Oven liner,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M043,2,fixing only in words,Oven wall + Coat deck,3,"""three M4 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M044,2,fixing only in words,Port tray + shelf,2,"""two pins"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M045,2,fixing only in words,Powder pot + Coat deck,3,"""three M4 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M046,2,fixing only in words,Press deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M047,2,fixing only in words,Press side wall + Corner wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M048,2,fixing only in words,Press thermocouple + Lower hot plate,1,"""clip"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M049,2,fixing only in words,Riser + shelf,1,"""clipped on the edge"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M050,2,fixing only in words,Roof + East wall,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M051,2,fixing only in words,Runner beam + shelf,1,"""M6 every 200 mm into the shelf panels"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M052,2,fixing only in words,Runner idler + Runner idler plate,1,"""turns on an M5"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M053,2,fixing only in words,Runner motor + Runner motor plate,4,"""four M3 on an angle"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M054,2,fixing only in words,Shoulder bearing + Shoulder plate,4,"""clamp ring with four M3"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M055,2,fixing only in words,Spool pin + Wind deck,1,"""one M5 from below"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M056,2,fixing only in words,Stacker slide block + Stacker lift clamp,2,"""two M3 from the side"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M057,2,fixing only in words,Test deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M058,2,fixing only in words,West wall + Cut deck,1,"""folded edge with M3 every 80 mm"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M059,2,fixing only in words,Wind deck + shelf,4,"""four M6 into the shelf panel, Frame/light.csv"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M060,2,fixing only in words,Wind riser + Wind disc,2,"""magnets and two pins"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M061,2,fixing only in words,Wire guide + Wire guide post,1,"""turns on a pin"": no hole on any sheet, because no list says where",Add the screws or pins to the cell,
+M062,2,held but not touching,Air pump head + Air pump cradle,1,"""four M5"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
+M063,2,held but not touching,Air pump motor + Air pump head,1,"""flange with four M4"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
+M064,2,held but not touching,Air tank + Floor plate,1,"""two straps"", but 32 mm of air lie between the two",Move them together or name the part that really holds it,
+M065,2,held but not touching,Camera + East wall,1,"""two M3"", but 8 mm of air lie between the two",Move them together or name the part that really holds it,
+M066,2,held but not touching,Door guide + Door frame,1,"""M3 every 60 mm"", but 3.5 mm of air lie between the two",Move them together or name the part that really holds it,
+M067,2,held but not touching,Door guide 2 + Door frame,1,"""M3 every 60 mm"", but 3 mm of air lie between the two",Move them together or name the part that really holds it,
+M068,2,held but not touching,Door motor + Door frame,1,"""clamp with two M3, a cord drum of 10 mm lifts the leaf"", but 4.1 mm of air lie between the two",Move them together or name the part that really holds it,
+M069,2,held but not touching,East wall + Cut deck,1,"""folded edge with M3 every 80 mm"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
+M070,2,held but not touching,Filter fan + Filter box,1,"""four M4"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
+M071,2,held but not touching,Load cell + Test upper wall 2,1,"""two M3"", but 27 mm of air lie between the two",Move them together or name the part that really holds it,
+M072,2,held but not touching,West wall + Cut deck,1,"""folded edge with M3 every 80 mm"", but 1.5 mm of air lie between the two",Move them together or name the part that really holds it,
+M073,2,thread in plastic,Coat deck + Carrier rack,4,M4x20 cuts its thread into POM-C,"Press in a brass insert M4, or a nut on the other side","M4x20, row 233 of screws.csv; M4x20, row 234 of screws.csv; M4x20, row 235 of screws.csv; M4x20, row 236 of screws.csv"
+M074,3,held but not touching,Air branch + Air dryer and valves,1,"""screwed into its last block"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
+M075,3,held but not touching,Air dryer and valves + Floor plate,1,"""on a small stand"", but 32 mm of air lie between the two",Move them together or name the part that really holds it,
+M076,3,held but not touching,Air pump cradle + Floor plate,1,"""on four rubber feet"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
+M077,3,held but not touching,Runner belt + Runner motor,1,"""on its pulley, clamped under the plate"", but 22 mm of air lie between the two",Move them together or name the part that really holds it,
+M078,3,held but not touching,Spring contacts + Contact drive,1,"""on the rod of the drive"", but 2 mm of air lie between the two",Move them together or name the part that really holds it,
+M079,3,mass on the list is wrong,Coil hub,1,"parts.csv says 0.35 kg, the shape without its holes has 1.36 kg",Let the list take the mass from the shape,
+M080,3,mass on the list is wrong,Head arm,1,"parts.csv says 0.614 kg, the shape without its holes has 0.544 kg",Let the list take the mass from the shape,
+M081,3,mass on the list is wrong,Port tray,1,"parts.csv says 0.55 kg, the shape without its holes has 0.66 kg",Let the list take the mass from the shape,
+M082,3,mass on the list is wrong,Press roll,1,"parts.csv says 0.232 kg, the shape without its holes has 0.189 kg",Let the list take the mass from the shape,
+M083,3,mass on the list is wrong,Riser,1,"parts.csv says 0.4 kg, the shape without its holes has 0.626 kg",Let the list take the mass from the shape,
+M084,3,mass on the list is wrong,Strip nest,1,"parts.csv says 1.81 kg, the shape without its holes has 1.38 kg",Let the list take the mass from the shape,
+M085,3,no straight way in,Coil hub,1,"cannot move in along x, y or z: Coil cheek 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M086,3,no straight way in,Feed belt,1,"cannot move in along x, y or z: Feed motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M087,3,no straight way in,Feed roll,1,"cannot move in along x, y or z: Feed wall 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M088,3,no straight way in,Grind X coupling,1,"cannot move in along x, y or z: Grind X bearing block and Grind X bearing in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M089,3,no straight way in,Grind Z motor,1,"cannot move in along x, y or z: Grind Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M090,3,no straight way in,Grind thrust ring,1,"cannot move in along x, y or z: Grind table motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M091,3,no straight way in,Join X coupling,1,"cannot move in along x, y or z: Join X motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M092,3,no straight way in,Join Z motor,1,"cannot move in along x, y or z: Join Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M093,3,no straight way in,Join thrust ring,1,"cannot move in along x, y or z: Join table motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M094,3,no straight way in,Load motor,1,"cannot move in along x, y or z: Load plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M095,3,no straight way in,Press Z bearing ring,1,"cannot move in along x, y or z: Press Z bearing block in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M096,3,no straight way in,Press Z bearing ring 2,1,"cannot move in along x, y or z: Press Z bearing block 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M097,3,no straight way in,Press Z coupling,1,"cannot move in along x, y or z: Press Z motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M098,3,no straight way in,Press Z motor,1,"cannot move in along x, y or z: Press Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M099,3,no straight way in,Press roll,1,"cannot move in along x, y or z: Feed wall 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M100,3,no straight way in,Runner Z coupling,1,"cannot move in along x, y or z: Runner Z motor and Runner Z ball screw in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M101,3,no straight way in,Stacker motor,1,"cannot move in along x, y or z: Stacker table in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M102,3,no straight way in,Stacker rod,1,"cannot move in along x, y or z: Stacker arm in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M103,3,no straight way in,Strip coil,1,"cannot move in along x, y or z: Coil cheek 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M104,3,no straight way in,Wind X coupling,1,"cannot move in along x, y or z: Wind X bearing block and Wind X bearing in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M105,3,no straight way in,Wind Z motor,1,"cannot move in along x, y or z: Wind Z motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+M106,3,no straight way in,Wind thrust ring,1,"cannot move in along x, y or z: Wind table motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",

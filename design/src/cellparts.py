@@ -231,6 +231,8 @@ class Cell:
             for p in P:
                 L = [sorted(((a - q.at[q.k]) * q.w, (b - q.at[q.k]) * q.w)) for a, b in p.spans(q.at, q.k)]
                 q.spans.append([v for v in sorted(L) if v[1] > 0.05 and v[0] < tip - 0.05])
+            if len(P) == 1:  # it closes a slit: the head on one side of it, the thread on the other
+                P, q.spans = P * 2, [q.spans[0][:1], q.spans[0][1:]]
             q.bite = q.head = q.gap = None
             if not q.spans[0]:
                 s.point('screw beside its part', [P[0].name], f'{q.text} does not meet it', 'Move the screw', 1)
@@ -261,7 +263,7 @@ class Cell:
                     else:
                         s.hole('thread', p, q, on(a), on(a + deep), DRILL[q.M], thread=need)
                     prev = q.spans[i - 1]
-                    q.gap = a - prev[-1][1] if prev else None
+                    q.gap = a - prev[-1][1] if prev and len(q.names) > 1 else None
 
     def hole(s, kind, p, q, a, b, d, **k):
         h = Hole(kind, p, q.k, q.w, q.at, a, b, d, q.M, q, **k)
@@ -326,6 +328,8 @@ class Cell:
             return 2 * r, '', ''
         (gap, _), m, ro = best
         how = s.how(p.name, m.name)
+        if hollow and 'retaining ring' in m.material:  # DIN 472: H12 for the groove, the ring springs into it
+            return 2 * r, ' +0.2/0', f'groove for {m.name}'
         if gap > 0.06:
             # a small play is lost if both sizes may be wrong by the general tolerance
             limit = '' if gap > 0.3 else ' +0.1/0' if hollow else ' 0/-0.1'

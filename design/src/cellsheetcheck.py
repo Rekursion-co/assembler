@@ -206,6 +206,9 @@ class Tables:
         [p.done() for p in s.items]
         s.bolts = [Bolt(i, r) for i, r in enumerate(T['screws'], 1)]
         s.held = T['held']
+        for b in s.bolts:
+            b.grips = {r['part'] for r in s.held if len(b.names) == 1 and r['by'] == b.names[0]}
+            b.grips |= {r['by'] for r in s.held if len(b.names) == 1 and r['part'] == b.names[0]}
         s.walls = [[float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')] for r in T['around']]
         s.facts = table(H / 'inputs/cell_bought.csv')
         s.made = [p for p in s.items if p.make != 'buy']
@@ -218,18 +221,20 @@ class Tables:
         P = b.at + np.outer(T, b.way)
         b.span = {}
         reach = -1.0
-        for n, name in enumerate(b.names):
-            last = n == len(b.names) - 1
+        slit = len(b.names) == 1  # head and thread in one part, with a slit between them
+        walk = b.names * 2 if slit else b.names
+        for n, name in enumerate(walk):
+            last = n == len(walk) - 1
             on = s.by[name].metal(P)
             e = np.diff(np.concatenate([[0], on.astype(int), [0]]))
             R = [(T[a], T[z - 1]) for a, z in zip(np.nonzero(e > 0)[0], np.nonzero(e < 0)[0])]
             R = [q for q in R if q[1] - q[0] > 0.1 and q[0] < b.sink + b.long and q[1] > reach]
             if not R:
                 continue
-            if last:
+            if last or slit:
                 R = R[:1]
             b.span[name] = R
-            reach = R[-1][1] - 0.05
+            reach = R[-1][1] + (0.05 if slit else -0.05)
             for a, z in R:
                 if last:
                     s.holes[name].append(dict(kind='thread', bolt=b, a=a, z=z, tip=b.sink + b.long))
@@ -805,7 +810,7 @@ def sequence(t, F, S, world):
             text[b.text] += 1
             if any(x not in group for x in b.names):
                 say(f'screw {i} needs {[x for x in b.names if x not in group]}, which comes later')
-            if not set(b.names) & set(names):
+            if not {*b.names, *b.grips} & set(names):
                 say(f'screw {i} has nothing to do with it')
             q = t.by[b.names[-1]].material
             own = t.by[b.names[-1]].make != 'buy'
