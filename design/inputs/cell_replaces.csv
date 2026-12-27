@@ -1,0 +1,20 @@
+cell,table,item,why
+Motors,Motors/inputs/material.csv,control and safety,"module, two door switches, stop relay and supply: each of them stands in the new list"
+Motors,Motors/inputs/material.csv,cables,every cable stands in the new list
+Mill,Mill/inputs/more.csv,control and safety,"module, stop relay, stop button and supply"
+Mill,Mill/inputs/more.csv,cables,the same
+Mill,Mill/inputs/more.csv,drive of the spindle,the same drive
+Mill,Mill/inputs/more.csv,supply 48 V 1500 W of the spindle,the same supply
+Mill,Mill/inputs/more.csv,supply 48 V 500 W of the suction,the same supply
+Lathe,Lathe/inputs/more.csv,drive of the wheel,the same drive
+Lathe,Lathe/inputs/more.csv,drive of the work,the same drive
+Lathe,Lathe/inputs/more.csv,supply 48 V 1000 W,the same supply
+Lathe,Lathe/inputs/more.csv,control and safety,"module, stop relay, stop button"
+Lathe,Lathe/inputs/more.csv,cables,every cable stands in the new list
+Gauge,Gauge/inputs/more.csv,step drive D4,the same drive
+Gauge,Gauge/inputs/more.csv,step drive CL57E-4A,the same drive
+Gauge,Gauge/inputs/more.csv,drives of cutter and brush,the same two drives
+Gauge,Gauge/inputs/more.csv,input board,the same board
+Gauge,Gauge/inputs/more.csv,supply 48 V 240 W,a supply of 500 W takes its place
+Gauge,Gauge/inputs/more.csv,stop relay and locks,"stop relay and stop button"
+Gauge,Gauge/inputs/more.csv,cables,every cable stands in the new list

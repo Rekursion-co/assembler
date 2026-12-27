@@ -1,0 +1,5 @@
+cell,state,circuit,feeds,what,load_A,full_A,leakage_mA,breaker,behind,residual_device,phase,contactors,cable_mm2
+Motors,open: design/Motors/electrical/circuits.csv is not there yet,,,,,,,,,,,,
+Mill,open: design/Mill/electrical/circuits.csv is not there yet,,,,,,,,,,,,
+Lathe,open: design/Lathe/electrical/circuits.csv is not there yet,,,,,,,,,,,,
+Gauge,open: design/Gauge/electrical/circuits.csv is not there yet,,,,,,,,,,,,

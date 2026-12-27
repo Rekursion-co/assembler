@@ -1,0 +1,77 @@
+cable,from,to,cores,mm2,length_m,screen,use
+W G2 out,G2,F3,4,4.0,5.0,,48 V of G2
+W G1 out,G1,F1,2,2.5,5.0,,24 V of G1
+WM Tilt motor,U1,Tilt motor,4,0.75,1.6,"yes, on earth at the drive","motor cable of Tilt motor, screened"
+WE Tilt motor,U1,Tilt motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of Tilt motor
+W B home,U1,B home,3,0.34,1.6,,B home
+WM Turret motor,U1,Turret motor,4,0.75,1.3,"yes, on earth at the drive","motor cable of Turret motor, screened"
+WE Turret motor,U1,Turret motor encoder,6,0.14,1.3,"yes, on earth at the drive",encoder of Turret motor
+W Turret home,U1,Turret home,3,0.34,1.3,,Turret home
+WM Rest motor,U1,Rest motor,4,0.75,1.6,"yes, on earth at the drive","motor cable of Rest motor, screened"
+WE Rest motor,U1,Rest motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of Rest motor
+W Rest home,U1,Rest home,2,0.34,1.6,,Rest home
+WM Tail motor,U1,Tail motor,4,0.75,2.6,"yes, on earth at the drive","motor cable of Tail motor, screened"
+WE Tail motor,U1,Tail motor encoder,6,0.14,2.6,"yes, on earth at the drive",encoder of Tail motor
+W Tail home,U1,Tail home,2,0.34,2.6,,Tail home
+WM Z motor,U2,Z motor,4,0.75,2.5,"yes, on earth at the drive","motor cable of Z motor, screened"
+WE Z motor,U2,Z motor encoder,6,0.14,2.5,"yes, on earth at the drive",encoder of Z motor
+W Z home,U2,Z home,2,0.34,2.5,,Z home
+WM X motor,U2,X motor,4,0.75,1.6,"yes, on earth at the drive","motor cable of X motor, screened"
+WE X motor,U2,X motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of X motor
+W X home,U2,X home,2,0.34,1.6,,X home
+W48 U3,G2,U3,2,1.5,5.0,,"48 V of U3, the supply limits it to 3 A"
+WM Work motor,U3,Work motor,3,1.5,1.1,"yes, on earth at the drive","motor cable of Work motor, screened"
+W48 U4,G2,U4,2,6,5.0,,"48 V of U4, the supply limits it to 3 A"
+WM Spindle motor,U4,Spindle motor,3,6,1.5,"yes, on earth at the drive","motor cable of Spindle motor, screened"
+W USB CAN,PC4,M1,1,cable,5.0,,CAN adapter
+W Xmodules,F1,XmodulesC,2,0.75,5.0,,24 V for modules
+W Glass scale,M2,Glass scale,5,0.14,4.0,,um
+W Xvalves,F2,XvalvesC,2,0.75,5.0,,24 V for valves
+W Turret lock,M3,Turret lock,2,0.75,4.6,,pin out
+W Xsensors,F1,XsensorsC,2,0.75,5.0,,24 V for sensors
+W Touch probe,XsensorsC,Touch probe,2,0.34,4.5,,touched
+W Gauge,XsensorsC,Gauge,3,0.34,4.2,,"diameter against the master, um"
+WM Pump motor,Pump motor drive,Pump motor,3,0.75,2.4,"yes, on earth at the drive",motor cable of Pump motor
+WE Pump motor,Pump motor drive,Pump motor,5,0.14,2.4,"yes, on earth at the drive",angle of Pump motor
+WS Pump motor drive,Pump motor drive,M3,2,0.5,5.0,,turns
+W Radiator fan drive,F1,Radiator fan drive,2,0.75,5.0,,24 V of Radiator fan drive
+WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,3.1,"yes, on earth at the drive",motor cable of Radiator fan
+WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,3.1,"yes, on earth at the drive",angle of Radiator fan
+W Xoutputs,F1,XoutputsC,2,0.75,5.0,,24 V for outputs
+W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
+W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.0,,C
+W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.0,,C
+W XoutputsC,XoutputsC,Cabinet fan,1,0.5,5.0,,run
+W Cabinet fan,Cabinet fan,M5,1,0.5,5.0,,run
+W Tray code 1,XsensorsC,Tray code 1,2,0.34,3.9,,1 when the tray for grinding steel stands in
+W Tray code 2,XsensorsC,Tray code 2,2,0.34,3.9,,1 when the tray for turning aluminium stands in
+W Coolant flow,XsensorsC,Coolant flow,2,0.34,3.3,,1 while coolant flows
+W Coolant level,XsensorsC,Coolant level,2,0.34,3.7,,1 while there is enough coolant
+W Turret pin sensor,XsensorsC,Turret pin sensor,3,0.34,4.6,,1 when the pin stands in its hole
+W Seal air,XvalvesC,Seal air,2,0.5,4.2,,open
+W Work light,XoutputsC,Work light,2,0.5,4.3,,light
+WB Hatch lock,XA,Hatch lock,5,0.5,4.0,,"Hatch lock, channel 1"
+WB Hatch 2 lock,XA,Hatch 2 lock,5,0.5,3.8,,"Hatch 2 lock, channel 1"
+WB Hatch 3 lock,XA,Hatch 3 lock,5,0.5,3.5,,"Hatch 3 lock, channel 1"
+WB Small wheel switch,XA,Small wheel switch,4,0.5,4.2,,"Small wheel switch, channel 1"
+WB Wheel speed sensor 1,A14,Wheel speed sensor 1,3,0.34,4.2,,Wheel speed sensor 1
+WB Wheel speed sensor 2,A14,Wheel speed sensor 2,3,0.34,4.2,,Wheel speed sensor 2
+WO Open button,XA,Open button,2,0.5,4.0,,open button not pressed
+WO Open button 2,XA,Open button 2,2,0.5,3.8,,open button not pressed
+WO Open button 3,XA,Open button 3,2,0.5,3.5,,open button not pressed
+WY Open button,XA,Open button,2,0.5,4.0,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Hatch lock,XA,Hatch lock,1,0.5,4.0,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch lock, alone in a cable with earthed screen"
+WY Open button 2,XA,Open button 2,2,0.5,3.8,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Hatch 2 lock,XA,Hatch 2 lock,1,0.5,3.8,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch 2 lock, alone in a cable with earthed screen"
+WY Open button 3,XA,Open button 3,2,0.5,3.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Hatch 3 lock,XA,Hatch 3 lock,1,0.5,3.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch 3 lock, alone in a cable with earthed screen"
+WR,XA,Reset button,2,0.5,4.0,,reset
+WPE cell frame,cell frame,PE,1,6,1.3,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,3.0,,earth
+WPE Housing back,Housing back,PE,1,6,1.9,,earth
+WPE Housing front,Housing front,PE,1,6,2.0,,earth
+WPE Housing left,Housing left,PE,1,6,0.7,,earth
+WPE Housing right,Housing right,PE,1,6,2.4,,earth
+WPE Housing roof,Housing roof,PE,1,6,1.8,,earth
+WPE cell,PE,PEC,1,10,5.0,,earth of the cell
+WN U1,Mill U3,U1,1,cable,4.8,"yes, on earth at the drive",EtherCAT from drive to drive

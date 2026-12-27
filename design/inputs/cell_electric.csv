@@ -1,0 +1,29 @@
+cell,key,value,unit,basis
+*,cabinet_x,6250,mm,"middle of the cells cabinet: outside the right end of the guard, which has no door. Assumption: the main layout has to keep 800 x 300 mm of floor free there"
+*,cabinet_y,1500,mm,the same
+*,cabinet_z,1350,mm,the height of the other three cabinets
+*,power_x,4300,mm,"middle of the power cabinet, POWER in design/src/electrical.py"
+*,power_y,3400,mm,the same
+*,power_z,1350,mm,the same
+*,building_A,32,A,"breaker of the building in front of the line. The filter of 36 A that planning/swaps.csv plans needs it"
+*,line_wait_s,15,s,"how long the line keeps its doors locked after its contactors have opened and the longest stop is over, see design/src/safetycircuit.py"
+Motors,front,Door frame,part,side of the aisle
+Motors,coast_s,1.5,s,"as for the line, longest stop there 0.71 s"
+Motors,run_down_s,4,s,"assumption: grinding wheel of 0.05 kg on a small motor, 9 J, friction 0.005 Nm. Has to stay under the time in which the doors of the line are locked. Measure it"
+Motors,wait_s,0,s,"no hatch with a lock: the doors of the line guard the open side of the cell"
+Mill,front,Pallet hatch,part,"side outside the guard, where a person loads the pallets"
+Mill,coast_s,3,s,"spindle_W and speed_up_s in design/Mill/inputs/process.csv: 2 s to stop the spindle, and a margin of one half"
+Mill,run_down_s,25,s,"calculated: shaft, holder and cutter 0.00016 kgm2 at 24000 rpm hold 505 J. Friction 0.016 Nm is an assumption. Measure it"
+Mill,wait_s,50,s,"twice the run-down. The drive may have failed, then nothing brakes the spindle"
+Lathe,front,Hatch,part,side of the aisle
+Lathe,coast_s,3,s,"the wheel of 0.8 kg holds 180 J at 3820 rpm. The drive takes it out in 2 s through the brake resistor"
+Lathe,run_down_s,30,s,"calculated: wheel 0.00225 kgm2, friction 0.03 Nm is an assumption. Measure it"
+Lathe,wait_s,60,s,twice the run-down. The speed module must see standstill as well
+Lathe,large_rpm_max,4400,rpm,"15 % over the 3820 rpm of a new large wheel of 150 mm at 30 m/s. That is 34.6 m/s, wheels are sold for 40"
+Lathe,small_rpm_max,17600,rpm,"10 % over the 16000 rpm of the small wheel of 36 mm, 33.2 m/s"
+Lathe,teeth,2,pieces,"of the disc on the wheel shaft: 293 Hz at 17600 rpm for each tooth, so 587 Hz. The sensor follows 1 kHz, the module 5 kHz"
+Lathe,zero_Hz,1,Hz,"lowest threshold of the speed module: 30 rpm"
+Gauge,front,Hatch,part,side of the aisle
+Gauge,coast_s,1.5,s,as for the line
+Gauge,run_down_s,4,s,"assumption: brush of 75 mm, 0.00002 kgm2 at 9000 rpm, 9 J, friction 0.005 Nm. Measure it"
+Gauge,wait_s,10,s,more than twice the run-down

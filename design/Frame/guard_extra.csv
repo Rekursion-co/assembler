@@ -16,8 +16,12 @@ steps,handrail of the steps,4,tube 25x25x2.5,1361,two on each side
 steps,toe board,2,sheet 1.5,1400,100 mm high on both long sides
 steps,deck,1,form plywood 17,1400,"1400 x 1100, rough side up, 12 M6x40"
 steps,tread,4,sheet 3,1000,"blank 360 wide, folded down 40 mm at both edges, strip that does not slip, four M8x20"
-gate at the east end of the aisle,post,2,tube 25x25x2.5,1100,"on the deck beam at x 4362, where the floor drops by 830 mm. Two M8 each"
+gate at the east end of the aisle,post,2,tube 25x25x2.5,1100,"on the deck beam at x 4745, where the floor drops by 863 mm to the sole plate of the lift. Two M8 each"
 gate at the east end of the aisle,rail,3,tube 25x25x2.5,1190,"welded, hangs on two hinges with a spring and falls shut"
+loose step for the bay of the lift,leg,4,tube 25x25x2.5,580,"two frames, welded. The upper tread lies 575 mm above the sole plate"
+loose step for the bay of the lift,tie,6,tube 25x25x2.5,370,"welded between the frames, two of them under each tread"
+loose step for the bay of the lift,tread,2,form plywood 17,420,"420 x 280, rough side up, at 288 and 575 mm, four M6x40 each"
+loose step for the bay of the lift,hook,2,sheet 1.5,120,the step hangs on the gate. The gate shuts only when the step is out of the bay of the lift
 cabinet stand,post,8,SHS 40x40x3,1910,"two for each of four cabinets, cap on top"
 cabinet stand,foot,8,SHS 40x40x3,500,"welded under the post, lies under the cabinet, two anchors M10x90"
 cabinet stand,cross bar,8,SHS 40x40x3,660,"at the four holes of the cabinet, two M8 rivet nuts each"
