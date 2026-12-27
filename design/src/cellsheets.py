@@ -371,6 +371,10 @@ np_round = lambda v: [round(float(x), 2) for x in v]
 
 def flat(p):
     """Thickness and flat size of a folded sheet: base plate plus the walls that stand on it. The workshop corrects it for its own bend radius."""
+    n = int(np.argmin(p.size))
+    if all(not q.rod and abs(q.size[n] - p.size[n]) < 0.01 for q in p.add):  # one flat sheet, whatever is cut out of it
+        s = sorted(float(v) for v in p.size)
+        return s[0], s[1:]
     walls = []  # (thickness, axis, lower corner, upper corner)
     if p.cut and any(q.rod is False for q in p.cut) and not any(q.rod for q in p.add):
         for q in p.pockets:
@@ -522,6 +526,17 @@ def sequence(cell, R, steps, page):
             for q in j.parts:
                 if q not in s['parts']:
                     on[R.P[q].name if not j.by or q != co.GROUND else j.by] = 1
+        loose = ''
+        if not on and 'first' not in s:  # its screws come with a part that is mounted later
+            for q in cell.screws:
+                if any(R.no[n] in s['parts'] for n in q.names):
+                    on.update((n, 1) for n in q.names if s['there'] >> R.no[n] & 1)
+                    later = [n for n in q.names if R.no[n] not in s['parts'] and not s['there'] >> R.no[n] & 1]
+                    loose = loose or (
+                        f"only put in place, {q.text} hold it as soon as {' and '.join(later)} is there"
+                        if later
+                        else ''
+                    )
         rows = [q for L in G.values() for q in L]
         no = [q for q in rows if s['reach'][q.i] is None]
         how = dict.fromkeys(s['reach'][q.i] for q in rows if s['reach'][q.i])
@@ -535,6 +550,8 @@ def sequence(cell, R, steps, page):
             )
         )
         note = []
+        if loose:
+            note.append(loose)
         if early:
             note.append(f"put these screws into their holes before {' and '.join(early)} is in place")
         if 'first' not in s and s['way'] is None:
@@ -591,6 +608,19 @@ WRONG = {
 }
 
 
+def under(Q, seat):
+    """What lies on the same face of all the equal parts."""
+    p, (_, k, x, w, _) = Q[0], seat
+    return list(
+        dict.fromkeys(
+            m.name
+            for o in Q
+            for m, k2, x2, w2, _ in o.seats
+            if (k, w) == (k2, w2) and abs((x2 - o.lo[k]) - (x - p.lo[k])) < 0.05
+        )
+    )
+
+
 def inspect(cell, G, page, table):
     out = []
 
@@ -640,7 +670,7 @@ def inspect(cell, G, page, table):
                 add(3, f"drawings.pdf, page {page[p.name]}" + (f", line {e['line']}" if 'line' in e else ''), p.name, len(Q), f"bore Ø{N(e['name'])} {e['fit']}, {e['near']}, leaning", e['name'], up, low, ins.tool(e['name'], up, low, True), 'the first and last of each part', 'dowel')  # fmt: skip
         for q in p.seats:
             if q[0].material.startswith('rail'):
-                add(2, f'drawings.pdf, page {page[p.name]}', p.name, len(Q), f"face under {q[0].name}, across {'xyz'[q[1]]} at {N(q[2] - p.org[q[1]])}: flat over its whole length", '', 0.02, 0, 'dial indicator on the surface plate', 'all', 'rail')  # fmt: skip
+                add(2, f'drawings.pdf, page {page[p.name]}', p.name, len(Q), f"face under {', '.join(under(Q, q))}, across {'xyz'[q[1]]} at {N(q[2] - p.org[q[1]])}: flat over its whole length", '', 0.02, 0, 'dial indicator on the surface plate', 'all', 'rail')  # fmt: skip
         for i, q in enumerate(q for q in p.pockets if q['play']):
             for k, w, up, near, g, *_ in q['play']:
                 n = next(r['n'] for r in table[p.name] if r.get('pocket') is q)

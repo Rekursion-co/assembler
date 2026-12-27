@@ -58,7 +58,7 @@ class Ground:
         return out
 
 
-def bar(r, a, b, u, v, w, step=3.0):
+def bar(r, a, b, u, v, w, step=0.8):  # sheets of 1 mm must not slip between two points
     """Points of a round bar from a to b (3-vectors in the frame of the screw)."""
     a, b = np.array(a, float), np.array(b, float)
     L = np.linalg.norm(b - a)
@@ -114,7 +114,7 @@ class Reach:
             blade = np.concatenate(
                 [
                     bar(r, *up(q.M / 2 + BLADE), u, v, w),
-                    bar(GRIPS, [0, 0, q.M / 2 + BLADE], [0, 0, q.M / 2 + BLADE + HANDLE], u, v, w, 8.0),
+                    bar(GRIPS, [0, 0, q.M / 2 + BLADE], [0, 0, q.M / 2 + BLADE + HANDLE], u, v, w),
                 ]
             )
             S.append(('straight driver', blade, None))
@@ -407,6 +407,7 @@ def order(cell):
                 if j.screw and not reach[id(j)]
             }
             what['early'] = {j.screw.i: j.screw.in_way & m for j in cross if j.screw}
+            what['there'] = m & ~sum(1 << i for i in g)
             what['blocks'] = (
                 0
                 if way

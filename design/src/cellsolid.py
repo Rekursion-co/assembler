@@ -26,13 +26,14 @@ def one(p):
     s = A[0].multiFuse(A[1:]) if len(A) > 1 else A[0]
     s = s.cut(B) if B else s
     n = len(s.Solids)
+    volume = s.Volume  # joining split faces has turned a face inside out once, the volume was wrong after it
     s = g.whole(s.Solids[0]) if n == 1 else s
     corner = [round(v, 3) + 0.0 for v in g.box(s)[:3]]
     s.translate(
         V(*(-v for v in corner))
     )  # a cut may take the corner away. All sizes count from the corner that is left
     F = g.features(s)
-    F['pieces'], F['views'], F['corner'] = n, g.lines(s), corner
+    F['pieces'], F['views'], F['corner'], F['volume'] = n, g.lines(s), corner, round(volume, 1)
     return F
 
 
