@@ -47,3 +47,5 @@ disc springs,3.365,0.13,similar,JLCMC D28 t1.5 US$0.1402 x 24. https://jlcmc.com
 radiator 120 mm,28.88,0.5,similar,"one price for this part in every cell. Seen as well: US$28.8787, Alphacool ST30 full copper 120x30, AUD 49 incl. GST in the page data = 44.55 ex (the search showed AUD 79 before). https://www.ple.com.au/products/672498/alphacool-nexxxos-st30-full-copper-120mm-radiator seen 28 December 2026"
 filter panel,81.27,0.8,similar,"Kaercher flat pleated PES filter, class M, washable, 6.907-662, AUD 137.90 incl. GST = 125.36 ex (Bunnings AUD 114 in the search result). Close in size, frame and spark mesh to be made. https://www.kaercher.com/au/online-shop/accessory/wet-dry-flat-pleated-filter-pes-fibre-material-with-ptfe-coating-blue-label-69076620.html seen 28 December 2026"
 drive 48 V 40 A,149,0.05,exact,"ODrive S1, shop.odriverobotics.com seen 26 December 2026"
+felt strip,2,0.02,guess,"felt 3 mm, self adhesive, 0.3 m of a roll. No price seen, assumption"
+strap loop,1,0.02,guess,"webbing 30 mm, 0.2 m, and two rivets. No price seen, assumption"

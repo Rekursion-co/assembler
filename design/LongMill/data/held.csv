@@ -216,7 +216,14 @@ Water pump,Water tank,two M4 and rubber
 Oil mist unit,Supply tray,two M4
 Chip rack,floor,two anchors M8
 Chip bin,Chip rack,slides on it
+Chip inlet,Chip rack,welded
+Chip bin flap,Chip bin,"hangs on two wire rings at its upper edge, the air pushes it open"
+Chip bin lid,Chip bin,lies in it with its edge
+Chip bin guide,Chip bin lid,spot welded
+Chip bin slide,Chip bin guide,"slides in it, under the felt"
+Chip bin strap,Chip bin slide,two rivets
 Suction case,Chip rack,four M5
+Chip bin felt,Suction case,glued
 Suction filter,Suction case,slides in from the hatch
 Suction inlet,Suction case,"six rivets, sealed"
 Suction motor plate,Suction case,four angles
