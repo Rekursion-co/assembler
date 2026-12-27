@@ -113,7 +113,7 @@ What a line pays for work, with the cheapest crew that is ready in 30 days in 19
 
 **With the other cells.** We also planned one line with the [mill cell](../Mill/README.md), the gauge cell and this cell at work together, and with two used mills instead of three. In 19 of 20 plans six people are ready after 27.5 days, and the line costs US$177,200 of pay. Five people need 29.7 days for the same money. By hand it takes six people, 28.5 days and US$185,400, and without the axis cell six people, 28.3 days and US$181,400. If two [long mills](../LongMill/README.md) and a second mill cell replace the used mills too, it is 27.5 days and US$175,400. The numbers are in [all_cells.csv](../data/all_cells.csv), from `python design/src/all_cells.py`.
 
-**It replaces no bought part.** Its price comes on top of the parts of a line, which stand above their limit already ([F111](../../planning/findings.csv)).
+**It replaces no bought part.** Its price would come on top of the parts of a line. So it waits for the second line ([decision](../../docs/decisions.md)).
 
 ## What people still do
 

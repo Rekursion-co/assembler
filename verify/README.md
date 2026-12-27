@@ -49,7 +49,8 @@ Some checks also write a table of the design, for example the prices. Those stay
 | [making.rs](src/models/making.rs) | Workshop | Grip in the vice, thread drills, parts without drawing, travel of the mill, screws through two threads, frame lists |
 | [process.rs](src/models/process.rs) | The work itself | Axes nobody moves, saw feed, vacuum, consumables |
 | [vision.rs](src/models/vision.rs) | Cameras | Width of the picture, sharpness and fineness from the lens equation, targets, lenses on the buying list |
-| [cost.rs](src/models/cost.rs) | Money | Price against the limit of US$162,075, without cells and with all of them, cables nobody counted, lines without a price |
+| [cost.rs](src/models/cost.rs) | Money | Price against the limit of US$150,000: everything bought, and the first line step by step with cells, own boards and cheaper parts. Cables nobody counted, lines without a price |
+| [first_line.rs](src/models/first_line.rs) | The machines that wait for the second line | What each bought part is for, whether the ones that stay can do the work, motor supplies, freight and duty |
 | [step_board.rs](src/models/step_board.rs), [step_drive.rs](src/models/step_drive.rs) | The step drive D4 | Heat, short circuits, torque at speed, files for the board maker, and all axes of the factory with the real firmware in the loop |
 | [distance.rs](src/models/distance.rs), [light_gate.rs](src/models/light_gate.rs), [sensor_board.rs](src/models/sensor_board.rs) | Our own sensors T1 and G1 | Files for the board maker, prices, eye safety, light budget, and every place of the design with rays, speckle and the real firmware in the loop |
 | [metal_switch.rs](src/models/metal_switch.rs), [force_button.rs](src/models/force_button.rs), [calibrator.rs](src/models/calibrator.rs) | Our own sensors I1 and F1, and the card C1 | Field of flat coils, bending of the caps, amplifier in time steps, and the calibration with the real programs of card and sensor |

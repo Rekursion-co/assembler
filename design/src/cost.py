@@ -31,8 +31,8 @@ def main():
                 used.add((group, r['match']))
                 each = float(r['price'])
                 cut = re.search(r'MGNR-?\d+-?R0?(\d+)|rail (\d+) mm', name)
-                if cut:
-                    each = each * int(cut[1] or cut[2]) / 1000 + 5  # rails are priced per metre and per cut
+                if cut and r['note'].startswith('per metre and per cut'):
+                    each = each * int(cut[1] or cut[2]) / 1000 + 5  # one row for rails of any length
                 return each * FX[r['currency']], r['basis'], r['source'], r['note']
         return None
 

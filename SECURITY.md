@@ -10,7 +10,7 @@ Examples: a clamping that lets go, a stop that does not stop, a wire without a f
 
 ### Dangers that are not solved yet
 
-Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F161 and F169 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112, F113, F140, F144, F145, F148, F149, F161 and F169, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
+Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140, F144, F145, F148, F149, F161, F169 and F173 in [planning/findings.csv](planning/findings.csv). The files hold an answer to each except F107, F112, F113, F144, F145, F148, F149, F161, F169 and F173, which are still to be designed. For the others a person who may judge it is missing, or a test with real parts:
 
 | Finding | What is missing |
 |---|---|
@@ -35,6 +35,7 @@ Findings F04, F25, F28, F30, F54, F56, F107, F112, F113, F114, F119, F128, F140,
 | F161 The axis cell is not in the safety circuit and stands 2 m high | Locks in two channels for hatch, shutter and lift that stop all motors, also the one under test, signed. A platform in place of a ladder. The cell stays unplugged until then |
 | F169 The lock and the brake of the tray lift are not in the safety circuit | A stop circuit that cuts the motor when the door is open, and a drawing that shows what a hand can reach, both signed. The lift stays unplugged until then |
 | F140 A hanging axis on our step drive D4 can fall when it is switched on | The program now catches the rotor from every place, in the simulation only. 100 starts on a bench. Until then no axis that hangs runs on a D4 |
+| F173 Without its encoder plug a hanging axis falls when our step drive switches it on | D4 has to see that the encoder is there before it opens the brake, tried in the simulation and 20 times on a bench. Until then no axis that hangs runs on a D4 |
 
 `design/Control/run.py` refuses to run on real hardware until the hazard list, the settings of the safety controller, the tests of the electrician and tests V1 to V10 are signed. `python design/Control/release.py` lists these 20 signatures. The review of the milling programs (F04) is not one of them. Do not remove that lock to try something. Use the [bench test](design/Control/START.md) for one machine instead.
 

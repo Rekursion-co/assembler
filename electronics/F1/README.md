@@ -42,7 +42,7 @@ The error of a bought FX29 without a tare is larger: its zero may lie anywhere f
 
 ## How it is made
 
-1. Three caps of [cap.pdf](cap.pdf): `cap_44`, `cap_222`, `cap_890`. H-Mill-drill cuts them from rod of 19.05 mm. The thickness of the plate is the range: 0.40, 0.80 and 1.70 mm, ±0.02 mm. The calibration takes off what is left.
+1. Three caps of [cap.pdf](cap.pdf): `cap_44`, `cap_222`, `cap_890`. A workshop cuts them from rod of 19.05 mm for the first line. H-Mill-drill can do it later, but it waits for the second line, and the mill cell is not exact enough. The thickness of the plate is the range: 0.40, 0.80 and 1.70 mm, ±0.02 mm. The calibration takes off what is left.
 2. Panel through N16, N08 and N21. N21 puts the cap out of a pocket onto three pads with paste, see [cap.csv](cap.csv). All is soldered in one go in the oven.
 3. N21 loads `f1test` into each button, reads both frequencies and the supply, then loads the program of its range. The names of the test plans are F1_44, F1_222 and F1_MIX.
 4. A person breaks the panel apart.

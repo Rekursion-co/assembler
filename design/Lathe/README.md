@@ -61,7 +61,7 @@ After 84 hours of people who put units together, each line saves about **US$3,00
 
 **It does not make the line faster.** The people at the lathe were not what the line waited for. The pay falls by less than US$900.
 
-It improves the price of the parts, which stands above its limit because of the mill cell ([F111](../../planning/findings.csv)). It does not solve that.
+In the first line it hardly changes the price of the parts, because bought lead screws take the place of the longest ball screws there and 16 kinds of machines wait. It stays an open choice in [price_plan.csv](../../planning/price_plan.csv).
 
 ## What still comes from outside
 

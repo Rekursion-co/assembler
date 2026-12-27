@@ -322,6 +322,16 @@ def rail():
 T = line.table()
 
 
+def first():
+    """The first line leaves machines out. None of them may be one that the product needs."""
+    import run
+
+    here = set(run.first_line())
+    c = config(True)
+    b = [f'{n} is missing in the first line' for n in c['machines'] if n not in here]
+    return b, f"{len(here)} machines, {len(c['machines'])} of them for this product"
+
+
 def edit(step, **w):
     L = copy.deepcopy(T)
     next(r for r in L if r['step'] == step).update(w)
@@ -360,7 +370,7 @@ FAULTY = {
     'does not wait for N18': dict(sender=Hasty),
     'does not wait for the end': dict(sender=Loose),
 }
-CASES = dict(good=good, verdict=verdict, dropped=dropped, restart=restart, asleep=asleep, rail=rail)
+CASES = dict(good=good, verdict=verdict, dropped=dropped, restart=restart, asleep=asleep, rail=rail, first=first)
 
 
 def case(n):

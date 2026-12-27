@@ -317,9 +317,9 @@ fn steps(full: &Design, d: &Design) -> Vec<Step> {
             "proof first",
             &format!("Step drives D4 for the other {falls}, and no more brake relays and choppers"),
             safe - saves("D4"),
-            "finding F140: an axis can fall. Also F141 and F142",
+            "findings F140 and F173: an axis can fall. Also F141 and F142",
         ),
-        step("proof first", "Step drives D4 in motor cell and mill cell", big(&own) - big(d), "finding F140"),
+        step("proof first", "Step drives D4 in motor cell and mill cell", big(&own) - big(d), "findings F140 and F173"),
     ]);
     out
 }
@@ -403,11 +403,13 @@ fn planned(d: &Design) -> Vec<Finding> {
         most(
             "cost.plan_line",
             "Price of the parts of the first line with three cells and all our own boards and sensors",
-            crate::judge::round(whole, 0),
+            crate::judge::round(today.max(whole), 0),
             "USD",
             LIMIT,
         )
-        .worst(format!("US${today:.0} as long as no axis that can fall may run on our step drive"))
+        .worst(format!(
+            "US${today:.0} as long as no axis that can fall may run on our step drive, US${whole:.0} once it may"
+        ))
         .basis("every cell and every board from its own table, with freight and reserve. planning/price_plan.csv has the steps")
         .note("Cells: motor, mill and gauge cell. The axis cell comes with the second line (docs/decisions.md)"),
         none("cost.plan_table", "Lines of the price plan that are not up to date", "lines", &bad, 3)
@@ -431,8 +433,7 @@ mod tests {
         let d = Design::here();
         for f in run(&d) {
             println!("{}", f.line());
-            // the plan is over the limit, and that is known: finding F111. Everything else has to be right
-            assert!(f.status != Status::Fail || f.id == "cost.plan_line", "{} {}", f.id, f.worst);
+            assert!(f.status != Status::Fail, "{} {}", f.id, f.worst);
         }
         let mine: Vec<_> =
             faults::list().into_iter().filter(|f| ["cost.sourced", "cost.plan_table"].contains(&f.notices)).collect();

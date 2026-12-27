@@ -42,6 +42,23 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
       - run: cargo run --release --locked -- run --tier standard --skip faults
+  tables:
+    # The tables that the program writes, for people whose computer does not let them run it
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo build --release --locked
+      - run: cargo run --release --locked -- models
+      - run: cargo run --release --locked -- price
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tables
+          path: |
+            verify/results.csv
+            planning/price_plan.csv
+          if-no-files-found: error
   faults:
     # Plants every fault of verify/src/faults.rs, one after the other. Each has to be noticed
     runs-on: ubuntu-latest

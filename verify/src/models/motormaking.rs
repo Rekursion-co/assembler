@@ -559,9 +559,9 @@ fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
             0.8,
         )
         .worst(format!("US${material:.0} against US${bought:.0}, {steel:.0} kg of strip, {copper:.1} kg of wire"))
-        .basis("inputs/material.csv and motor_parts.csv, mostly guesses. Bought: data/cost_lines.csv")
+        .basis("inputs/material.csv and motor_parts.csv. Bought: data/cost_lines.csv")
         .note("Work of the people is not counted"),
-        // price_line stands over its limit already, so this one has to notice a cell that gets dearer
+        // price_line has room under its limit, so this one has to notice a cell that gets dearer
         most(
             "motormaking.paid",
             "Lines until the motors that need not be bought have paid for the cell",
@@ -583,7 +583,7 @@ fn price(d: &Design, all: &[Core]) -> Vec<Finding> {
             "cell US${cell:.0}, of it US${first:.0} for its first motors and US${drives:.0} for step drives"
         ))
         .basis("data/cost_parts_only.csv, with freight and 20 % reserve on what is added and left out")
-        .note("Laser and cutting head: finding F109"),
+        .note("The laser waits for a written answer: finding F109"),
     ]
 }
 

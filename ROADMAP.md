@@ -22,7 +22,7 @@ They are also bench-sized, cheap and useful even if the big line is never built.
 
 These limits stay unless the [decision log](docs/decisions.md) says otherwise.
 
-- Parts for one line cost at most US$162,075, without machine tools, workshop and work.
+- Parts for one line cost at most US$150,000, without machine tools, workshop and work. That is the first line, where [some places wait](planning/first_line.csv).
 - One line is built in under 30 days once all parts are on the floor.
 - Nobody is inside the guard while a drive has power.
 

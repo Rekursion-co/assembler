@@ -70,7 +70,7 @@ Nothing is clamped by hand, and no part needs its own fixture. Aluminium and ste
 
 So it pays for itself with the first line, and the line is ready a little earlier (27.7 instead of 28.3 days, 19 of 20 times).
 
-**It replaces no bought part.** Its price comes on top of the parts of a line, which stand above their limit already ([F111](../../planning/findings.csv)). What it takes away is hand work and the need for people who can measure to a few micrometres.
+**It replaces no bought part.** Its price comes on top of the parts of a line ([every step](../../planning/price_plan.csv)). In the first line it does the job of H-Finishing, which waits. What it takes away is hand work and the need for people who can measure to a few micrometres.
 
 ## What people still do
 

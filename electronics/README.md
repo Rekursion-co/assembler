@@ -19,7 +19,7 @@ Five more belong to the module [N22](../design/Modules/N22/README.md), which cal
 | [F1 force button](F1/README.md) | load buttons of 44 to 890 N | 35 |
 | [C1 calibrator card](C1/README.md) | nothing, it measures and calibrates in N22 | 1 |
 
-R1 and D4 make the parts of one line about US$13,300 cheaper, freight and reserve included. [price_with_boards.csv](../planning/price_with_boards.csv) has the sum with and without N21. The first line buys its boards assembled, because N21 comes after it. Later lines get them from the line before, which saves another US$900. Our own sensors save US$4,800 more, with the whole N22 paid from it.
+R1 and D4 make the parts of one full line about US$12,600 cheaper, freight and reserve included. [price_with_boards.csv](../planning/price_with_boards.csv) has the sum with and without N21. The first line buys its boards assembled, because N21 comes after it. Later lines get them from the line before, which saves another US$900. Our own sensors save US$4,700 more, with the whole N22 paid from it.
 
 Both answer on the bus like the parts they replace. The control program does not have to change, each machine can change over alone, and the bought part stays the way back.
 
@@ -45,16 +45,16 @@ The numbers are in [rules.csv](rules.csv). Programs read them from there.
 
 ## The plan for the first line
 
-The limit for the parts of a line stays, so the first line shall get these boards and sensors ([decision](../docs/decisions.md)). [price_plan.csv](../planning/price_plan.csv) shows what each step changes. All amounts are with freight and reserve.
+The first line shall get these boards and sensors ([decision](../docs/decisions.md)). It has fewer machines than the full line, so it needs 44 drives and not 51. [price_plan.csv](../planning/price_plan.csv) shows what each step changes. All amounts are with freight and reserve.
 
 | | Do this | It is good when | If it fails, the price goes up by |
 |---|---|---|---:|
-| 1 | Solve F140 to F142 in the program of D4. This needs only a computer. The change for F140 is written, F141 and F142 are open | `step_drive.any_place`, `step_drive.start_drop` and `step_drive.belt_lag` pass | US$5,400, 37 of 51 drives and those of two cells stay bought |
+| 1 | Solve F140 to F142 in the program of D4. This needs only a computer. The change for F140 is written, F141 and F142 are open | `step_drive.any_place`, `step_drive.start_drop` and `step_drive.belt_lag` pass | US$4,100, 27 of 44 drives and those of two cells stay bought |
 | 2 | Draw the new holders for I1, F1 and G1, and the places of T1 (F127, F133) | The collision checks pass | the sensors of step 5 |
 | 3 | Order one small lot: one R1, one D4, a panel of each sensor, the card C1 and the parts of N22. Test each on a bench | Every step of its read-me is done, and F126 and F134 are closed. Somebody has signed for the lid of N22 (F128) | |
 | 4 | Change one machine without an axis that can fall. Keep its bought parts beside it | It has run for 100 hours, and F124 and F131 are closed | |
-| 5 | Order R1 for all rails, D4 for the 14 drives without such an axis, and the sensors | | US$7,500 for R1, US$1,300 for D4, US$4,800 for the sensors |
-| 6 | Let an axis that can fall start 100 times on a bench, over something soft. Until then its catch is only simulated (F140). Then order D4 for the other 37 drives | It never moved by more than 1.5 mm | as in step 1 |
+| 5 | Order R1 for all rails, D4 for the 17 drives without such an axis, and the sensors | | US$5,300 for R1, US$1,600 for D4, US$1,700 for the sensors |
+| 6 | Let D4 see that the encoder is there before it opens a brake (F173). Then let an axis that can fall start 100 times on a bench, over something soft. Until then its catch is only simulated (F140). Then order D4 for the other 27 drives | It never moved by more than 1.5 mm | as in step 1 |
 
 **On the day when the control parts have to be ordered, everything that has not passed is bought.** The bought parts fit without a change of the control program. Steps 1 and 2 can begin now, and nobody has set a date for the first lot.
 

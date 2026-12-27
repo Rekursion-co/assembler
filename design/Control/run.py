@@ -31,11 +31,17 @@ SITE = dict(
     records='records/journal.jsonl',
     page=8080,
     installed=[],
-    note='installed: names of the machines whose drives and modules are connected now. Empty = all. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
+    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
 )
 CAM = ('name', 'machine', 'camera', 'computer', 'device', 'exposure')
 ALIVE = 0.3  # s without a sign of life from the program before the axes are braked
 FRESH = 0.3  # s: an older answer of the safety input counts as stopped
+
+
+def first_line():
+    """Machines of the first line. The places that wait for the second one stand in planning/first_line.csv."""
+    waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] == 'waits'}
+    return [m for m in json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines'] if m not in waits]
 
 
 def templates():
@@ -45,7 +51,8 @@ def templates():
         (
             H / 'site.json',
             lambda f: f.write_text(
-                json.dumps(SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}'), indent=1), encoding='utf-8'
+                json.dumps(SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line()), indent=1),
+                encoding='utf-8',
             ),
         ),
         (H / 'cameras.csv', cams),

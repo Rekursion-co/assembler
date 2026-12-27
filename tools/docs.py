@@ -68,7 +68,15 @@ def state():
     danger = sum(f['state'] != 'fixed' and f['severity'] == 'danger' for f in F)
     total = next(r['mid_USD'] for r in read('design/data/cost_parts_only.csv') if r['what'] == 'Total')
     lines = read('design/data/cost_lines.csv')
-    money = lambda b: sum(float(r['mid_USD']) for r in lines if b in ('', r['basis']))
+    bought = ('order', 'slides', 'control', 'central', 'material', 'contract')
+    money = lambda b: sum(float(r['mid_USD']) for r in lines if r['group'] in bought and b in ('', r['basis']))
+    # the price after the last planned step, and after the last one that a finding still forbids
+    plan = {
+        r['state']: round(float(r['line_USD']), -3) for r in read('planning/price_plan.csv') if r['state'] != 'open'
+    }
+    plan = {k: int(v) for k, v in plan.items()}
+    share = money('guess') / money('')
+    guess = f'{share:.0%}' if share > 0.01 else 'Less than 1 %'
     d = next(r for r in read('design/data/schedule_cases.csv') if r['case'].startswith('Plan with'))
     ours = {r['what']: r for r in read('planning/price_with_boards.csv')}
     ours = next((r for w, r in ours.items() if w.startswith('The same, with our own sensors')), None) or next(
@@ -81,7 +89,7 @@ def state():
         screws=own['screws_in_reach'],
         raw=own['money_as_material'],
         findings=f"[{len(F)} findings](planning/findings.csv) from reviews: {n['open']} open, {n['proof']} solved on paper and waiting for a test, {n['fixed']} solved. {danger} that are not solved could hurt somebody",
-        price=f"US${int(total):,} as a middle estimate with 20 % reserve, limit US$162,075. {money('guess') / money(''):.0%} of all money rests on guesses",
+        price=f"About US${plan['planned']:,} for the first line with the boards that our findings allow today, with freight and 20 % reserve. The limit is US$150,000. US${plan['proof first']:,} once our step drive may also move axes that can fall. [Every step](planning/price_plan.csv). With all machines and everything bought it would be US${int(total):,}. {guess} of the money for parts rests on guesses, the rest on prices from shops. Nobody has quoted",
         boards=f"With our own {what} the parts of a line without our cells cost US${int(ours['parts_USD']):,}, {float(ours['less_pct']):.0f} % less. [How that is worked out](planning/price_with_boards.csv)",
         days=f"{d['median_days']} days in the middle and {d['worst_days']} in the worst of {d['runs']} calculated runs with breakdowns, scrap and repeated tests",
     )
