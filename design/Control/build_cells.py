@@ -372,9 +372,7 @@ def work(t, units):
 
 def lathe(t, units):
     """Screws and ways of units get their own lists from the program that also wrote the played ones."""
-    src = D / 'Lathe/src'
-    sys.path.insert(0, str(src))
-    program, sums = importlib.import_module('program'), importlib.import_module('work')
+    program, sums = own('Lathe', 'program'), own('Lathe', 'work')
     out, t.more = [], {}
     P = sums.P
     for i, r in enumerate(rd(D / 'Lathe/data/work.csv')):
@@ -415,7 +413,7 @@ def rules(t, sig, units, lists):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
         if r['axis'] and r['axis'] not in A:
             t.wrong(f"rule {r['station']} | {r['what']}: no axis {r['axis']}")
-        if r['station'] not in ('start', 'end') and r['what'] not in ('cuts',):
+        if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again'):
             if not any(
                 fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
                 for L in lists.values()
@@ -430,6 +428,73 @@ def rules(t, sig, units, lists):
             if not any(l['channel'] == n for l in t.left):
                 t.wrong(f'signal {n} is used by no rule')
     return keep
+
+
+def own(cell, name):
+    """A program of a cell. All cells use the same file names, so nothing of the cell before may stay loaded."""
+    src = str(D / cell / 'src')
+    if sys.path[0] != src:
+        sys.path.insert(0, src)
+        for n in ('program', 'work', 'cell', 'kit', 'plan', 'pallet'):
+            sys.modules.pop(n, None)
+    return importlib.import_module(name)
+
+
+def mill(t):
+    """Where a milling program has its corner, and for each cutter how far it reaches and where it meets the setter."""
+    g = own('Mill', 'program')
+    touch = {}
+    for i, r in enumerate(t.moves):
+        if r['what'] == 'spindle clamps' and r['act'] == 'gone':
+            now = r['piece'].removeprefix('tool ')
+        if r['what'] == 'touches it':
+            touch[now] = to(r['to'])['Z'] - float(next(a['home'] for a in t.axes if a['axis'] == 'Z'))
+    home = {a['axis']: float(a['home']) for a in t.axes}
+    return dict(
+        reach={q[0]: q[2] for q in g.cutters()},
+        setter_Z={k: round(v, 3) for k, v in touch.items()},
+        deck=g.DECK - 310.0,  # over the setter, program.py measure()
+        spoil=g.SPOIL,
+        corner_x=round(g.XP - g.WORK[0] / 2 - g.XS - home['X'], 3),
+        corner_y=round(g.YS + g.WORK[1] / 2 - g.YT - home['Y'], 3),
+    )
+
+
+def apart(t):
+    """While the arm of the mill stands at home, the store with its shelves and pallets keeps to one side of a plane and everything else to the other.
+    So a cutter may work at any height of the shelves, also where the played list had another one."""
+    B = Bodies(t)
+    at = {a: float(q['home']) for a, q in B.A.items()}
+    lift, rest = 9e9, -9e9
+    wide = max(float(r['y']) for r in rd(D / t.cell / 'data/pieces.csv') if r['shape'] == 'pallet')
+    swap = next(to(r['to'])['Y'] for r in t.moves if r['what'] == 'table to the store')
+    store = next(float(r['by'].split()[1]) for r in t.moves if r['act'] == 'make' and r['piece'].startswith('pallet'))
+    for n, g, a, b in B.box:
+        if g == 'Lift':
+            lift = min(lift, a[1])
+    lift = min(lift, store - wide / 2)
+    x = [(a[0], b[0]) for _, g, a, b in B.box if g == 'Lift']
+    x = min(q[0] for q in x), max(q[1] for q in x)
+    seen = set()
+    for r in t.moves:
+        at.update(to(r['to']))
+        key = tuple(round(at[k], 2) for k in ('X', 'Z', 'Y', 'Disc', 'Arm', 'Clamp', 'Pallet'))
+        if at['Arm'] or key in seen:
+            continue
+        seen.add(key)
+        P = {g: B.pose(g, at) for g in {b[1] for b in B.box}}
+        for _, g, a, b in B.box:
+            if g in ('X', 'Z', 'Table', 'Disc', 'Arm', 'Clamp', 'Pallet'):
+                R, q = P[g]
+                m, e = R @ (a + b) / 2 + q, abs(R) @ (b - a) / 2
+                if m[0] - e[0] < x[1] and m[0] + e[0] > x[0]:
+                    rest = max(rest, m[1] + e[1])
+        rest = max(rest, store - 250.0 + at['Pallet'] + at['Y'] - swap + wide / 2)
+    if lift - rest < 5.0:
+        t.wrong(
+            f'the store and the rest are only {lift - rest:.1f} mm apart while the arm stands at home: every height of the shelves has to be played'
+        )
+    return ['Mill/Lift', 'Mill/Arm']
 
 
 def busy(t):
@@ -455,7 +520,7 @@ def build(t):
         units=u,
         signals=sig,
         heaters=heaters(t),
-        values=t.values,
+        values=t.values | (mill(t) | dict(apart=apart(t)) if t.cell == 'Mill' else {}),
         rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
         played=sorted(first),

@@ -58,12 +58,19 @@ def fill(t, par):
 class Ways:
     """Straight pieces between places of all axes of a unit. A move is allowed when both ends lie on the same piece."""
 
-    def __init__(s, names, pieces, rooms=(), fold=None):
-        """fold: an axis with equal places all round, its first place and the angle between two: the tool disc of the mill."""
+    def __init__(s, names, pieces, rooms=(), fold=None, apart=None):
+        """fold: an axis with equal places all round, its first place and the angle between two: the tool disc of the mill.
+        apart: (axis, other): while the other one stands at home, a plane separates this axis from everything else (build_cells.py proves it).
+        """
         import numpy as np
 
-        s.np, s.names, s.fold = np, list(names), fold
-        s.turning = None
+        s.np, s.names, s.fold, s.apart = np, list(names), fold, apart
+        s.turning, s.plain = None, None
+        if fold or apart:
+            s.plain = list(pieces)
+        if apart:
+            l, m = (s.names.index(n) for n in apart)
+            pieces = [tuple((*p[:l], 0.0, *p[l + 1 :]) for p in (a, b)) if a[m] == b[m] == 0 and a[l] == b[l] else (a, b) for a, b in pieces]  # fmt: skip
         if fold:
             i = s.names.index(fold[0])
             on = lambda p: (*p[:i], s._fold(p[i]), *p[i + 1 :])
@@ -94,6 +101,10 @@ class Ways:
         return (abs(s.P + u[:, None] * s.D - p) <= slack).all(1)
 
     def free(s, a, b, slack):
+        if s.apart:
+            l, m = s.apart
+            if max(abs(a[m]), abs(b[m])) <= slack[m] and abs(a[l] - b[l]) <= slack[l]:
+                a, b = a | {l: 0.0}, b | {l: 0.0}
         if s.fold:
             n = s.fold[0]
             far = abs(a[n] - b[n]) > 1.5
@@ -102,7 +113,11 @@ class Ways:
                 w = tuple(slack[k] for k in s.names)
                 at, to = (tuple(q[k] for k in s.names) for q in (a, b))
                 near = lambda p, q: all(abs(x - y) <= z for x, y, z in zip(p, q, w))
-                return s.turning.free(a, b, slack) if at != to and not near(at, to) else any(near(at, p) for p, _ in s.still)
+                return (
+                    s.turning.free(a, b, slack)
+                    if at != to and not near(at, to)
+                    else any(near(at, p) for p, _ in s.still)
+                )
         return s._free(a, b, slack)
 
     def _free(s, a, b, slack):
@@ -142,6 +157,8 @@ class Ways:
         import heapq
 
         np = s.np
+        if s.plain:
+            return Ways(s.names, s.plain).route(a, b)
         s.graph or s._graph()
         N, near = s.graph
         A, B = (np.array([q[n] for n in s.names], float) for q in (a, b))
@@ -206,7 +223,7 @@ def ways(q, unit):
         if q['cell'] == 'Mill':
             place = jobs.blocks(q)['place']
             fold = 'Mill/Disc', place[0], place[0] - place[1]
-        q['ways'][unit] = Ways(*pieces(q, unit, q['played']), fold=fold)
+        q['ways'][unit] = Ways(*pieces(q, unit, q['played']), fold=fold, apart=q['values'].get('apart'))
     return q['ways'][unit]
 
 
@@ -239,7 +256,7 @@ class Maker:
     """Turns rows of a played list into the moves and orders of one unit."""
 
     def __init__(s, q, unit, name, par):
-        s.q, s.unit, s.par = q, unit, par
+        s.q, s.unit, s.par, s.base = q, unit, par, par
         s.sig, s.A = q['signals'], q['units'][unit]
         s.val = q['values'] | {k: v for k, v in par.items() if isinstance(v, (int, float))}
         s.rules = [
@@ -332,8 +349,8 @@ class Maker:
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
             return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, low=lo, high=hi, say=s.say(r, q))]
-        if d in ('measure', 'verdict'):
-            return [dict(do=d, what=X or r['name'], value=v, say=s.say(r, q))]
+        if d in ('measure', 'verdict', 'same'):
+            return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
             return [dict(do=d, what=X, value=v)]
         if d == 'heat':
@@ -346,18 +363,22 @@ class Maker:
         s.orders[k] += s.expand(r)
 
     def edge(s, which):
+        s.par = s.base
         for r in s.rules:
             if r.get('station') == which:
                 s.put(r, len(s.moves))
 
     def row(s, row):
-        """One played row: orders before it, the move, orders after it. row[8], if there, is a way of several pieces."""
+        """One played row: orders before it, the move, orders after it. row[8]: a way of several pieces. row[9]: names that hold only for this row."""
+        s.par = s.base | (row[9] if len(row) > 9 and row[9] else {})
         fit = [r for r in s.rules if r.get('station') not in ('start', 'end') and s.fit(r, row)]
         for r in fit:
             if r.get('when') == 'before' and r['do'] not in CHANGE:
                 s.put(r, len(s.moves))
         to = {n: v for n, v in row[3].items() if n in s.A}
         way = row[8] if len(row) > 8 else None
+        if way and any(n not in s.A for n in way['names']):
+            raise ValueError(f'{row[2]}: this unit does not move all axes of the way')
         m = dict(step=row[0], what=f'{row[1]}: {row[2]}')
         last = getattr(s, 'moved', {})
         s.moved = {n: (s.at[n], v) for n, v in to.items()}
@@ -495,6 +516,11 @@ class Unit(R.Machine):
             marks=s.marks[-4:],
             results=s.results,
         )
+
+    def way(s, m):
+        """The way of a move. A milling program goes as much lower as the setter found the cutter shorter."""
+        w = m['way']
+        return way_of(w, -s.marks[-1] if w.get('zero') and s.marks else 0.0)
 
     def lost(s):
         L = s.cfg['moves'].get(s.job) or ()
@@ -685,6 +711,14 @@ class Unit(R.Machine):
             s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=d, ok=abs(d) <= r['value'])
         return True
 
+    def _same(s, r, new):
+        """The last two touches found the same place: the cutter is as long as before its work."""
+        d = abs(s.marks[-1] - s.marks[-2]) if len(s.marks) > 1 else 0.0
+        if d <= r['value']:
+            return True
+        s.latch = f"{r['say']} ({d:.2f} mm shorter)"
+        return False
+
     def _verdict(s, r, new):
         v = s.sees(r['what'])
         if v is None:
@@ -755,7 +789,7 @@ class Unit(R.Machine):
             lo, hi = s.cfg['axes'][n]['limits']
             off = [dict(do='lift', what='', axis=n, to=min(max(z, lo), hi))]
         if m.get('way') and s.tau > 0:
-            w = way_of(m['way'])
+            w = s.way(m)
             back = [dict(do='join', what='', to=dict(zip(w.names, w.place(s.tau))))]
         elif off:
             back = [dict(do='lift', what='', axis=off[0]['axis'], to=s.goal[off[0]['axis']])]
@@ -802,7 +836,10 @@ class Unit(R.Machine):
         b = a | {n: z for n, z in to.items() if n in a}
         m = L[s.k]
         if 'way' in m:
-            if not s.rooms or not all(inside(p, s.rooms) for p in (a, b)):
+            box = [m['way']['room']] if 'room' in m['way'] else s.rooms
+            if not box or not all(
+                inside(p, box) for p in (a, b, *(dict(zip(s.way(m).names, p)) for p in s.way(m).points))
+            ):
                 return 'this way leaves the room that was played on the computer: the job must not run'
         elif not s.ways.free(a, b, dict.fromkeys(a, TIGHT)):
             return f"{m['what']}: this way was never played on the computer, the job must not run"
@@ -811,7 +848,7 @@ class Unit(R.Machine):
     def send(s, to, m):
         s.run = None
         if s.job != R.BY_HAND and 'way' in m:
-            w = way_of(m['way'])
+            w = s.way(m)
             w.begin(s.tau)
             s.run = w
             s.limit = 1.5 * (w.seconds - w.now) + 10.0
@@ -928,13 +965,17 @@ def inside(p, rooms):
 _WAYS = {}
 
 
-def way_of(w):
-    """A way of a move: names, points and feeds, or the name under which a job has left it."""
-    if isinstance(w, track.Track):
-        return w
-    k = id(w)
+def way_of(w, by=0.0):
+    """The track of a move. by: the axis 'zero' goes so much higher between its first two and last two points."""
+    k = id(w), by
     if k not in _WAYS:
-        _WAYS[k] = track.Track(w['names'], w['points'], w['feeds'], w['accel'], w.get('corner', 0.02)), w
+        P = w['points']
+        if by:
+            i, top = w['names'].index(w['zero']), P[0][w['names'].index(w['zero'])]
+            P = [*P[:2], *((*p[:i], min(p[i] + by, top), *p[i + 1 :]) for p in P[2:-2]), *P[-2:]]
+        if len(_WAYS) > 50:
+            _WAYS.clear()
+        _WAYS[k] = track.Track(w['names'], P, w['feeds'], w['accel'], w.get('corner', 0.02)), w
     return _WAYS[k][0]
 
 

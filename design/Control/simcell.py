@@ -24,7 +24,9 @@ def config(names=cells.CELLS, short=1.0, folder=None):
         q = cells.load(c, folder)
         for u, A in q['units'].items():
             n = c if len(q['units']) == 1 else f'{c} {u}'
-            H_ = {k: v for k, v in q['heaters'].items() if k.split()[0].lower() == dict(press='press', coat='oven').get(u)}
+            H_ = {
+                k: v for k, v in q['heaters'].items() if k.split()[0].lower() == dict(press='press', coat='oven').get(u)
+            }
             out[n] = dict(cell=c, unit=u, axes={k: dict(v) for k, v in A.items()}, moves={}, inputs=[], outputs=[], recipe={}, heaters=H_, short=short, folder=folder)  # fmt: skip
     return dict(machines=out, interlocks=[])
 
@@ -271,7 +273,11 @@ class World:
             s.bar = min(s.bar + (0.25 * dt if s.on('Air pump motor run') else 0.0), 2.5)
             s.bar = max(0.0, s.bar - (0.05 * dt if s.on('Puff valve') else 0.0) - s.leak * dt)
         if s.name == 'Motors':
-            s.bar += (0.08 * dt if s.rpm['Air pump motor'] > 900 else 0.0) - s.leak * dt - (0.03 * dt if s.on('Air dryer and valves cutting air') else 0.0)
+            s.bar += (
+                (0.08 * dt if s.rpm['Air pump motor'] > 900 else 0.0)
+                - s.leak * dt
+                - (0.03 * dt if s.on('Air dryer and valves cutting air') else 0.0)
+            )
             s.bar = max(0.0, s.bar)
             for n, T in s.hot.items():
                 P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
@@ -369,7 +375,9 @@ class World:
     def _turns(s, n):
         run = n.rsplit(' ', 1)[0] + ' run'
         if n == 'Wire sensor':
-            return 'wire' not in s.gone and any(s.bus.d[d]['plan'] for a in ('wind/Wind Z', 'wind/Wind C', 'wind/Wind X') for d in s.axis[a]['drives'])
+            return 'wire' not in s.gone and any(
+                s.bus.d[d]['plan'] for a in ('wind/Wind Z', 'wind/Wind C', 'wind/Wind X') for d in s.axis[a]['drives']
+            )
         dial = n.rsplit(' ', 1)[0] + ' speed'
         return s.rpm[dial] > 50 if dial in s.q['signals'] else s.on(run, 0.3)
 
@@ -412,7 +420,9 @@ class World:
         if n == 'Tail motor current':
             m = s.m('Lathe/Tail')
             z = next((q['to']['Lathe/Tail'] for q in m.cfg['moves'].get(m.job, ()) if 'centre into' in q['what']), None)
-            return 0.0 if 'part' in s.gone or z is None or not s._tail() else max(0.0, z - s.z('Lathe/Tail') - 0.1) * 200
+            return (
+                0.0 if 'part' in s.gone or z is None or not s._tail() else max(0.0, z - s.z('Lathe/Tail') - 0.1) * 200
+            )
         if n == 'Work motor current':
             return 3.0 if any(s.bus.d[d]['plan'] for d in s.axis['Lathe/C']['drives']) else 0.2
         return 0.0

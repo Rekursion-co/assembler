@@ -39,7 +39,6 @@ def params(q, spec):
     if cell == 'Mill':
         p.update(code=1 if metal == 'alu' else 2, other=2 if metal == 'alu' else 1)
         p.setdefault('pallet', 'the next pallet')
-        p.setdefault('rpm', 12000 if metal == 'alu' else 6000)
     if cell == 'Motors':
         p.setdefault('motor', spec['list'].split(',')[0])
         p.setdefault('powder', True)
@@ -114,57 +113,64 @@ def blocks(q):
     """The played lists of the mill cut into pieces: each shelf to the hatch, onto the table and back, each cutter from its place in the disc and back."""
     if 'blocks' in q:
         return q['blocks']
-    out = dict(hatch={}, fetch={}, store={}, tool={}, place=[])
+    out = dict(hatch=[], fetch=[], store=[], tool={}, place=[])
+    MARK = {'shelf to the hatch': 'hatch', 'table to the store': 'swap', 'table away, spindle to the disc': 'tool'}
     for name in q['played']:
         L = q['lists'][name]
-        hatch, start = [], None
-        shelf = 0
-        for i, r in enumerate(L):
-            if r[1] == 'hatch':
-                hatch.append(r)
-                if r[2] == 'hatch closes':
-                    out['hatch'].setdefault(len([k for k in out['hatch']]) if name == q['played'][0] else 9, hatch)
-                    hatch = []
-            if r[2] == 'table away, spindle to the disc' or r[1] == 'swap' and start and L[start][1] == 'change':
-                if start is not None and L[start][2] == 'table away, spindle to the disc':
-                    t = next(x[5] for x in L[start:i] if x[2] == 'spindle clamps')
-                    out['tool'].setdefault(t.removeprefix('tool '), L[start:i])
-                    if len(out['place']) < 16:
-                        out['place'].append(L[start][3]['Mill/Disc'])
-                start = i
-            if r[1] == 'swap' and (i == 0 or L[i - 1][1] != 'swap' or L[i - 1][2] == 'arm back'):
-                start = i
-            if r[1] == 'swap' and r[2] in ('clamped', 'arm back'):
-                out['fetch' if r[2] == 'clamped' else 'store'].setdefault(shelf, L[start : i + 1])
-                shelf += r[2] == 'arm back'
-                start = i + 1 if r[2] == 'clamped' else None
-    out['hatch'].pop(9, None)
+        at = [i for i, r in enumerate(L) if r[2] in MARK] + [len(L)]
+        for a, b in zip(at, at[1:]):
+            B, k = L[a:b], MARK[L[a][2]]
+            if k == 'swap':
+                k = 'fetch' if B[-1][2] == 'clamped' else 'store'
+            if k == 'tool':
+                t = next(r[5] for r in B if r[2] == 'spindle clamps' and r[4] == 'gone')
+                out['tool'].setdefault(t.removeprefix('tool '), B)
+                if len(out['place']) < 16:
+                    out['place'].append(B[0][3]['Mill/Disc'])
+            elif len(out[k]) < 3:
+                out[k].append(B)
     q['blocks'] = out
     return out
 
 
 def mill(q, unit, spec):
-    """One pallet: in through the hatch, onto the table, one cutter after the other, back. Cutters stand in the disc in the order of the list."""
+    """One filling of the store, up to three pallets: in through the hatch, onto the table, one cutter after the other, back.
+
+    The three belong together because the shelves were played in this order. Cutters stand in the disc in the order of the list.
+    """
     p = spec.get('par', {})
-    if 'cutters' not in p:
+    if 'pallets' not in p:
         return None
     B, out = blocks(q), []
-    s = p.get('shelf', 0)
-    out += B['hatch'][s] + B['fetch'][s]
-    for k, c in enumerate(p['cutters']):
-        T = [[*r[:3], dict(r[3]), *r[4:]] for r in B['tool'][c]]
-        by = B['place'][k] - T[0][3]['Mill/Disc']
-        for r in T:
-            if 'Mill/Disc' in r[3]:
-                r[3]['Mill/Disc'] = round(r[3]['Mill/Disc'] + by, 3)
-        at = [i for i, r in enumerate(T) if r[1] == 'mill']
-        way = cutting(q, spec, c, T[at[0] : at[-1] + 1])
-        if way:
-            T[at[0] + 1 : at[-1] + 1] = [[T[at[0]][0], 'mill', 'cuts', way['to'], '', '', '', unit, way]]
-        if p.get('check_again', True) and c != 'P':
-            T = again(T)
-        out += T
-    out += B['store'][s]
+    if len(p['pallets']) > 3:
+        raise ValueError('the store has three shelves')
+    for k, L in enumerate(
+        B['hatch']
+    ):  # the shelves go up to the top one as in the played list, a person comes only where a pallet is missing
+        if k < len(p['pallets']):
+            out += [r + [None, dict(pallet=p['pallets'][k]['name'])] for r in L]
+        else:
+            out += L[:1]
+    for s, one in enumerate(p['pallets']):
+        out += B['fetch'][s]
+        if len(one['cutters']) > 16:
+            raise ValueError(f"{one['name']} needs {len(one['cutters'])} cutters and the disc holds 16")
+        for k, c in enumerate(one['cutters']):
+            T = [[*r[:3], dict(r[3]), *r[4:]] for r in B['tool'][c]]
+            by = B['place'][k] - T[0][3]['Mill/Disc']
+            for r in T:
+                if 'Mill/Disc' in r[3]:
+                    r[3]['Mill/Disc'] = round(r[3]['Mill/Disc'] + by, 3)
+            at = [i for i, r in enumerate(T) if r[1] == 'mill']
+            way, more = cutting(q, one, c, T[at[0] : at[-1] + 1])
+            if way:
+                T[at[0] + 1 : at[-1] + 1] = [[T[at[0]][0], 'mill', 'cuts', way['to'], '', '', '', unit, way]]
+            if p.get('check_again', True) and c != 'P':
+                T = again(T)
+            out += [[*r, *[None] * (9 - len(r)), more | dict(cutter=c, pallet=one['name'])] for r in T]
+        out += B['store'][s]
+    for s in range(len(p['pallets']), 3):
+        out += [r for r in B['fetch'][s] if r[2] == 'shelf above the pin']  # home was only tried from the top shelf
     return out + home(q, unit, q['played'][0])
 
 
@@ -172,109 +178,144 @@ def again(T):
     """After its work every cutter goes over the setter once more: a broken one is found before the next cutter works in its chips."""
     i = next(i for i, r in enumerate(T) if r[2] == 'beside the disc')
     a = next(i for i, r in enumerate(T) if r[1] == 'measure')
-    return T[: i + 1] + T[a : a + 3] + [T[i]] + T[i + 1 :]
+    M = [[*r[:2], {'touches it': 'touches it again'}.get(r[2], r[2]), *r[3:]] for r in T[a : a + 3]]
+    return T[: i + 1] + M + [T[i]] + T[i + 1 :]
 
 
-def cutting(q, spec, cutter, played):
-    """The way of the cutter from the milling programs of this pallet. '' if there is none: then the played envelope is run."""
-    prog = spec['par'].get('nc')
-    if not prog:
-        return None
-    import cells, track
+def cutting(q, one, cutter, played):
+    """The way of the cutter from the milling programs of this pallet, and its speed. A dry run has none: then the played envelope is run."""
+    if one.get('dry'):
+        return None, {}
+    import track
 
-    folder, names = pathlib.Path(prog), spec['par'].get('programs', [])
-    lo, hi = room(q, played)
-    P, F = [], []
-    top = hi['Mill/Z']
-    for t in names:
+    v, names = q['values'], ['Mill/X', 'Mill/Y', 'Mill/Z']
+    lo, hi = room(played)
+    touch, top, fast = v['setter_Z'][cutter], hi['Mill/Z'], v['fast'] / 2
+    P, F, S = [], [], set()
+    for t in one['programs']:
         f, _, at = t.partition('@')
-        x0, y0 = (float(v) for v in (at or '0,0').split(',')[:2])
-        for block in gcode(folder / f):
-            if block['tool'] != cutter:
+        x0, y0, *turn = (float(w) for w in at.split(','))
+        block, tools = gcode(pathlib.Path(one['nc']) / f, v['reach'])
+        for b in tools:
+            if b['tool'] != cutter:
                 continue
-            for x, y, z, feed in block['way']:
-                P.append((lo['Mill/X'] + x0 + x, hi['Mill/Y'] - y0 - y, spec['par'].get('table', lo['Mill/Z']) + z))
-                F.append(feed or q['values']['fast'])
+            S.add(b['speed'])
+            deep = max(
+                v['deck'] + block[2] - v['reach'][cutter], v['deck'] - v['spoil'] + 1
+            )  # not deeper than the flutes, never into the pallet
+            for x, y, z_, feed in b['way']:
+                x, y = (x0 + block[1] - y, y0 + x) if turn else (x0 + x, y0 + y)
+                tip = v['deck'] + block[2] + z_
+                p = (lo0(v, 'x') + x, lo0(v, 'y') - y, min(touch + tip, top))
+                if tip < deep - 0.01 or any(not lo[n] - 0.01 <= w <= hi[n] + 0.01 for n, w in zip(names[:2], p)):
+                    raise ValueError(
+                        f"{one['name']}, {f}: {cutter} goes to x {x:.1f}, y {y:.1f}, z {z_:.1f}, outside of the room that was played"
+                    )
+                P.append(p)
+                F.append(feed)
     if not P:
-        return None
-    first, last = played[0][3], {}
+        raise ValueError(f"{one['name']}: no program uses the cutter {cutter}, but the list of the pallet has it")
+    if len(S) > 1 or not v['spindle_rpm_min'] <= max(S) <= v['spindle_rpm_max']:
+        raise ValueError(f"{one['name']}, {cutter}: the speeds {sorted(S)} are not the same or not possible")
+    at = {}
     for r in played:
-        last |= r[3]
-    a = (first['Mill/X'], first['Mill/Y'], top)
-    b = (last['Mill/X'], last['Mill/Y'], top)
+        at |= {n: z for n, z in r[3].items() if n in names}
+    a = (played[0][3]['Mill/X'], played[0][3]['Mill/Y'], top)
+    b = (at['Mill/X'], at['Mill/Y'], top)
     pts = [a, (*P[0][:2], top), *P, (*P[-1][:2], top), b]
-    feeds = [q['values']['fast'] / 2] * 2 + F[1:] + [q['values']['fast'] / 2] * 2
-    names = ['Mill/X', 'Mill/Y', 'Mill/Z']
-    for p in pts:
-        if not cells.inside(dict(zip(names, p)), [(lo, hi)]):
-            raise ValueError(f"{cutter}: the program goes to {', '.join(f'{v:.1f}' for v in p)}, outside of the room that was played")
-    feeds = [min(f, q['values']['feed_max'], q['values']['fast']) for f in feeds]
-    w = dict(names=names, points=pts, feeds=feeds, accel=q['values']['accel'] / 2, corner=q['values']['corner'])
-    w['to'] = dict(zip(names, b))
-    track.Track(w['names'], w['points'], w['feeds'], w['accel'], w['corner'])  # refuses a way it cannot run
-    return w
+    feeds = [min(f or fast, fast) for f in [0, *F, 0, 0]]
+    low = min(p[2] for p in P)
+    w = dict(
+        names=names,
+        points=pts,
+        feeds=feeds,
+        accel=v['accel'] / 2,
+        corner=v['corner'],
+        zero='Mill/Z',
+        to=dict(zip(names, b)),
+    )
+    w['room'] = [lo | {'Mill/Z': low - ZERO}, hi | {'Mill/Z': top}]
+    track.Track(names, pts, feeds, w['accel'], w['corner'])  # refuses a way it cannot run
+    return w, dict(rpm=max(S))
 
 
-def room(q, played):
+ZERO = 2.0  # mm that a cutter may be longer or shorter than the table says, the setter measures it
+
+
+def lo0(v, a):
+    return v['corner_' + a]
+
+
+def room(played):
     """The smallest box round all played places of one cutter."""
-    at, P = {}, []
+    at, P = {'Mill/Z': played[-1][3]['Mill/Z']}, []
     for r in played:
         at |= {n: v for n, v in r[3].items() if n in ('Mill/X', 'Mill/Y', 'Mill/Z')}
-        if len(at) == 3:
-            P.append(dict(at))
-    P[0] = P[0] | {'Mill/Z': 87.0}
+        P.append(dict(at))
     return {n: min(p[n] for p in P) for n in P[0]}, {n: max(p[n] for p in P) for n in P[0]}
 
 
-def gcode(path):
-    """Blocks of one tool each: straight pieces, full arcs as short pieces, drilling as down and up. Only what our own programs use, anything else is refused."""
-    out, at, mode, feed, last, arc = [], dict(X=0.0, Y=0.0, Z=5.0), 0, 0.0, None, None
-    for n, l in enumerate(pathlib.Path(path).read_text(encoding='utf-8').splitlines(), 1):
-        l = re.sub(r'\(.*?\)|;.*', '', l).strip().upper()
-        W = re.findall(r'([A-Z])\s*(-?[\d.]+)', l)
-        if not W or l.startswith('%'):
-            continue
-        D = {k: float(v) for k, v in W if k not in 'GM'}
+_READ = {}
+
+
+def gcode(path, ids):
+    """(size of the blank, blocks of one cutter each): only what the programs of this cell use, anything else is refused."""
+    path = pathlib.Path(path)
+    key = str(path), path.stat().st_mtime_ns
+    if key not in _READ:
+        _READ[key] = _gcode(path, ids)
+    return _READ[key]
+
+
+def _gcode(path, ids):
+    text = path.read_text(encoding='utf-8')
+    m = re.search(r'BLOCK ([\d.]+) X ([\d.]+) X ([\d.]+)', text)
+    if not m:
+        raise ValueError(f'{path.name}: no line says how large the blank is')
+    block = tuple(float(v) for v in m.groups())
+    names = {t: rest.split()[-1] for t, rest in re.findall(r'\((T\d+) ([^)]+)\)', text)}
+    out, at, mode, feed = [], dict(X=-20.0, Y=-20.0, Z=50.0), 0, 0.0
+    for n, line in enumerate(text.splitlines(), 1):
+        line = re.sub(r'\(.*?\)|;.*', '', line).strip().upper()
+        W = re.findall(r'([A-Z])\s*(-?\d*\.?\d+)', line)
+        D = {k: float(v) for k, v in W if k not in 'GMT'}
         G = [float(v) for k, v in W if k == 'G']
-        M = [int(float(v)) for k, v in W if k == 'M']
-        if 'T' in re.findall('[A-Z]', l) or 6 in M:
-            t = re.search(r'T(\d+)', l)
-            out.append(dict(tool=t and 'T' + t[1], way=[]))
-        for g in G:
-            if g in (0, 1, 2, 3, 80, 81, 83):
-                mode = int(g)
-            elif g not in (17, 21, 40, 49, 54, 90, 94, 91, 28, 43):
-                raise ValueError(f'{path}: line {n}: G{g:g} is not known')
+        if any(k == 'M' and float(v) == 6 for k, v in W):
+            t = 'T' + next(str(int(float(v))) for k, v in W if k == 'T')
+            if names.get(t) not in ids:
+                raise ValueError(
+                    f'{path.name}: {t} is not a cutter of this cell. The program was written for another mill'
+                )
+            out.append(dict(tool=names[t], speed=0.0, way=[]))
+            mode = 0
         if 91 in G or 28 in G:
-            continue
-        feed = D.get('F', feed * 60) / 60
-        new = at | {k: D[k] for k in 'XYZ' if k in D}
+            break
+        for g in G:
+            if g in (0, 1, 2, 3):
+                mode = int(g)
+            elif g not in (17, 21, 40, 43, 49, 54, 80, 90, 94):
+                raise ValueError(f'{path.name}, line {n}: G{g:g} is not known here')
+        if 'S' in D and out:
+            out[-1]['speed'] = D['S']
+        feed = D.get('F', feed)
         if not out or not any(k in D for k in 'XYZ'):
             continue
+        new = at | {k: D[k] for k in 'XYZ' if k in D}
         way = out[-1]['way']
         if mode in (0, 1):
-            way.append((new['X'], new['Y'], new['Z'], feed if mode else 0.0))
-        elif mode in (2, 3):
+            way.append((new['X'], new['Y'], new['Z'], feed / 60 if mode else 0.0))
+        else:
             cx, cy = at['X'] + D.get('I', 0.0), at['Y'] + D.get('J', 0.0)
             r, a0 = math.hypot(at['X'] - cx, at['Y'] - cy), math.atan2(at['Y'] - cy, at['X'] - cx)
-            a1 = math.atan2(new['Y'] - cy, new['X'] - cx)
-            turn = (a1 - a0) % (2 * math.pi) or 2 * math.pi
-            turn = turn if mode == 3 else turn - 2 * math.pi or -2 * math.pi
-            k = max(8, int(abs(turn) * r / 1.0))
-            way += [(cx + r * math.cos(a0 + turn * i / k), cy + r * math.sin(a0 + turn * i / k), at['Z'] + (new['Z'] - at['Z']) * i / k, feed) for i in range(1, k + 1)]  # fmt: skip
-        else:
-            up = D.get('R', at['Z'])
-            way += [(new['X'], new['Y'], up, 0.0), (new['X'], new['Y'], new['Z'], feed), (new['X'], new['Y'], up, 0.0)]
-            new['Z'] = up
+            turn = (math.atan2(new['Y'] - cy, new['X'] - cx) - a0) % (2 * math.pi)
+            turn = (turn if turn > 1e-6 else 2 * math.pi) if mode == 3 else turn - 2 * math.pi
+            k = max(12, math.ceil(abs(turn) * r / 1.0))
+            way += [(cx + r * math.cos(a0 + turn * i / k), cy + r * math.sin(a0 + turn * i / k), at['Z'] + (new['Z'] - at['Z']) * i / k, feed / 60) for i in range(1, k + 1)]  # fmt: skip
         at = new
-    names = {}
-    for l in pathlib.Path(path).read_text(encoding='utf-8').splitlines():
-        m = re.match(r'\(\s*(T\d+)\s+([A-Z][\w.]*)', l)
-        if m:
-            names[m[1]] = m[2]
-    for b in out:
-        b['tool'] = names.get(b['tool'], b['tool'])
-    return out
+    for b in out:  # the start next to the blank is only for the other mill: here the way comes from above
+        while b['way'] and b['way'][0][:2] == (-20.0, -20.0):
+            b['way'].pop(0)
+    return block, out
 
 
 def motors(q, unit, spec):
@@ -313,17 +354,18 @@ def rooms(q, unit, spec):
         at, box = dict.fromkeys(A, 0.0), []
         for i, r in enumerate(L):
             new = at | {n: v for n, v in r[3].items() if n in A}
-            if r[2] in ('thread', 'along the way') or r[2] == 'back' and L[i - 1][2] in ('thread', 'along the way', 'back') and box:
+            if (
+                r[2] in ('thread', 'along the way')
+                or r[2] == 'back'
+                and L[i - 1][2] in ('thread', 'along the way', 'back')
+                and box
+            ):
                 box += [at, new]
             elif box:
                 out.append(box)
                 box = []
             at = new
         out = [({n: min(p[n] for p in b) for n in A}, {n: max(p[n] for p in b) for n in A}) for b in out]
-    if q['cell'] == 'Mill':
-        B = blocks(q)
-        for T in B['tool'].values():
-            out.append(room(q, [r for r in T if r[1] == 'mill']))
     return out
 
 
@@ -358,7 +400,15 @@ class Shop:
     def add(s, name, spec, minutes=0.0):
         """'' or why this job cannot be made."""
         why = s.fits(spec)
-        r = dict(nr=len(s.L), name=name, spec=spec, state='refused' if why else 'waits', why=why, minutes=minutes, seconds=0.0)
+        r = dict(
+            nr=len(s.L),
+            name=name,
+            spec=spec,
+            state='refused' if why else 'waits',
+            why=why,
+            minutes=minutes,
+            seconds=0.0,
+        )
         s.L.append(r)
         s.keep(r)
         return why
@@ -386,13 +436,18 @@ class Shop:
         """All work that the first line needs from this cell, cells/<Cell>.json."""
         n = C.Counter()
         for name, key, par, minutes, _ in s.cell.q['work']:
-            par = {k: v for k, v in par.items() if k != 'programs'} | ({'pallet': name} if s.cell.name == 'Mill' else {})
+            par = {k: v for k, v in par.items() if k != 'programs'} | (
+                {'pallet': name} if s.cell.name == 'Mill' else {}
+            )
             n[bool(s.add(name, dict(list=key or name, par=par), minutes))] += 1
         return dict(can=n[False], cannot=n[True])
 
     def state(s, r, state, why=''):
         r.update(state=state, why=why)
-        s.keep({k: r[k] for k in ('nr', 'state', 'why', 'seconds')} | ({'results': r['results']} if r.get('results') else {}))
+        s.keep(
+            {k: r[k] for k in ('nr', 'state', 'why', 'seconds')}
+            | ({'results': r['results']} if r.get('results') else {})
+        )
 
     def next(s, *states):
         return next((r for r in s.L if r['state'] in (states or ('waits',))), None)

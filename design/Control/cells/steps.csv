@@ -106,8 +106,9 @@ Mill,,,change,down over the tool,,,,after,off,Air valves cone air,,,,,
 Mill,,,change,spindle clamps,gone,,,before,off,Air valves drawbar,,,,,
 Mill,,,change,spindle clamps,gone,,,before,prove,Tool held,1,,,,
 Mill,,,change,spindle clamps,gone,,,before,guard,Tool held,1,,,,The tool in the spindle is loose: keep the hatches shut until the spindle stands
-Mill,,,measure,touches it,,,,before,prove,Tool setter,0,,,,
-Mill,,,measure,touches it,,,,after,touch,Tool setter,1.5,,,,
+Mill,,,measure,touches it.*,,,,before,prove,Tool setter,0,,,,
+Mill,,,measure,touches it.*,,,,after,touch,Tool setter,1.5,,,,Cutter {cutter} does not touch the setter: it is broken or it is not in its holder. Take the pallet out and look at it
+Mill,,,measure,touches it again,,,,after,same,,0.05,,,,Cutter {cutter} got shorter while it worked: a tooth is broken. Look at the last blanks and change it
 Mill,,,mill,to the corner|cuts,,,,before,spin,Spindle motor,{rpm},,,,
 Mill,,,mill,to the corner|cuts,,,steel,before,on,Oil mist unit,,,,,
 Mill,,,mill,cuts,,,,before,lift,Z,5,,,,

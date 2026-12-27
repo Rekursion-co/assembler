@@ -67,7 +67,14 @@
 "stops":0.9,
 "day_h":24.0,
 "worm_eff":0.35,
-"warm_K":5.0
+"warm_K":5.0,
+"reach":{"E10":22.0,"E10L":45.0,"E10M":60.0,"E10X":75.0,"H10":22.0,"H10L":45.0,"H10M":60.0,"H10X":75.0,"E6":13.0,"E6X":30.0,"E4":11.0,"E4X":22.0,"E3X":16.0,"E2X":12.0,"C10":5.0,"D2":24.0,"D2.5":30.0,"D3.3":45.0,"D4.2":45.0,"D4.5":80.0,"D5":86.0,"D5.5":62.0,"D6.5":70.0,"D8":100.0,"T3":10.0,"T4":13.0,"T6":18.0,"T8":22.0,"R":20.0,"B":40.0,"P":40.0},
+"setter_Z":{"E10":-80.0,"E10L":-58.0,"E10M":-45.0,"E10X":-30.0,"H10":-80.0,"H10L":-58.0,"H10M":-45.0,"H10X":-30.0,"E6":-86.0,"E6X":-74.0,"E4":-86.0,"E4X":-82.0,"E3X":-86.0,"E2X":-88.0,"C10":-80.0,"D2":-80.0,"D2.5":-70.0,"D3.3":-56.0,"D4.2":-56.0,"D4.5":-20.0,"D5":-15.0,"D5.5":-38.0,"D6.5":-30.0,"D8":0.0,"T3":-88.0,"T4":-88.0,"T6":-85.0,"T8":-80.0,"R":-70.0,"B":-60.0,"P":-60.0},
+"deck":3.0,
+"spoil":5.0,
+"corner_x":-234.0,
+"corner_y":90.0,
+"apart":["Mill/Lift","Mill/Arm"]
 },
 "rules":[
 {"station":"start","do":"prove","name":"Bin code {code}","value":"1"},
@@ -103,8 +110,9 @@
 {"station":"change","what":"spindle clamps","act":"gone","when":"before","do":"off","name":"Air valves drawbar"},
 {"station":"change","what":"spindle clamps","act":"gone","when":"before","do":"prove","name":"Tool held","value":"1"},
 {"station":"change","what":"spindle clamps","act":"gone","when":"before","do":"guard","name":"Tool held","value":"1","say":"The tool in the spindle is loose: keep the hatches shut until the spindle stands"},
-{"station":"measure","what":"touches it","when":"before","do":"prove","name":"Tool setter","value":"0"},
-{"station":"measure","what":"touches it","when":"after","do":"touch","name":"Tool setter","value":"1.5"},
+{"station":"measure","what":"touches it.*","when":"before","do":"prove","name":"Tool setter","value":"0"},
+{"station":"measure","what":"touches it.*","when":"after","do":"touch","name":"Tool setter","value":"1.5","say":"Cutter {cutter} does not touch the setter: it is broken or it is not in its holder. Take the pallet out and look at it"},
+{"station":"measure","what":"touches it again","when":"after","do":"same","value":"0.05","say":"Cutter {cutter} got shorter while it worked: a tooth is broken. Look at the last blanks and change it"},
 {"station":"mill","what":"to the corner|cuts","when":"before","do":"spin","name":"Spindle motor","value":"{rpm}"},
 {"station":"mill","what":"to the corner|cuts","if":"steel","when":"before","do":"on","name":"Oil mist unit"},
 {"station":"mill","what":"cuts","when":"before","do":"lift","name":"Z","value":"5"},
