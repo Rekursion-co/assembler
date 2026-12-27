@@ -32,7 +32,6 @@ Gauge,belt GT3 9 mm,product/359,,,"2 mm pitch: pulleys and belt of one profile, 
 Gauge,block HGH15CA,HGH15CA,,,
 Gauge,block MGN12C,MGN12C,,https://www.robotdigg.com/product/689,
 Gauge,bridge board,,,,"made here: own drawing, a small order at a board house"
-Gauge,cables,,,,lengths assumed until the list of cables of the cell is there
 Gauge,camera with ring light,,IMX335-USB,,the ring of light diodes is made here
 Gauge,cone cutter,208097-10,,,four edges and not two
 Gauge,contact board,,,,"made here: own drawing, the same order"
@@ -40,7 +39,6 @@ Gauge,control box,KX 1550.000,,,200 x 400 and not 138 x 353 mm: check the place
 Gauge,controller,,"fanless N100, 2 x i226-V",,with any small touch screen
 Gauge,coupling,product/1043,,,19 x 20 and not 25 x 25 mm
 Gauge,coupling small,product/354,,,bores from the drawing
-Gauge,drives of cutter and brush,,,,listing without a maker: try one first
 Gauge,filter box,,,,size of the filter not checked
 Gauge,glass scale 1 m,,,,"1000 mm with 1 um: ask, no price seen"
 Gauge,glass scale 370,,,,"1 um, not the 5 um type of the same page"
@@ -48,7 +46,6 @@ Gauge,guard lock,SLC-F-024-11/11-R4 + 6018200001,,https://www.automation24.com/e
 Gauge,hatch hinge,,,,not chosen
 Gauge,hatch sheet,LM-16112-006,,,
 Gauge,hose 28 mm,106988,,,32 and not 28 mm
-Gauge,input board,,,,not chosen
 Gauge,lock key,ACS-1 + 3911742390,,https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002,
 Gauge,narrow jaws,,,,made here
 Gauge,nut 1204,1204ABN,,,
@@ -69,10 +66,6 @@ Gauge,screws and pins,M3x16,,,sizes and pieces in the screw list of the cell
 Gauge,second tray set,,,,made here
 Gauge,shaft collet,ER11,,,
 Gauge,spring contact,P75-E2,,,
-Gauge,step drive CL57E-4A,,CL57E-4A,,
-Gauge,step drive D4,D4,,,the same board as in the line
-Gauge,stop relay and locks,PSR-MS60 + XALK178F,,,
-Gauge,supply 48 V 240 W,UHP-350-48,,,
 Gauge,worm of the set,SW1-R1,,,in the price of the worm set
 Gauge,worm set 40:1,BG1-40R1 + SW1-R1,,,
 Lathe,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
@@ -89,11 +82,9 @@ Lathe,block HGH20CA,HGH20CA,,,
 Lathe,boring bar,C08K-SCLCR06 + CCMT060204,,,
 Lathe,bronze pads,product/448,,,size from the drawing
 Lathe,cabinet flat,KX 1579.000,,,300 x 800 and not 400 x 700 mm: check the place
-Lathe,cables,,,,lengths assumed until the list of cables of the cell is there
 Lathe,carbide inserts and drills,CCMT060204 + MGMN200,,,
 Lathe,collet nut ER40,,,,the page does not say that it has a bearing ring
 Lathe,collets ER40 and ER20,er40d10,,,above 26 mm not seen
-Lathe,control and safety,,,https://www.automation24.com/safety-relays,as in the mill cell: PSR-MS60 and XALK178F
 Lathe,coolant filter,,,,a cartridge of plastic in place of paper
 Lathe,coupling,product/1043,,,19 x 20 and not 25 x 25 mm
 Lathe,coupling small,product/354,,,bores from the drawing
@@ -101,8 +92,6 @@ Lathe,diameter gauge,P2002 M + BB-ADS1220,,,
 Lathe,diamond dresser,3903-0083,,,
 Lathe,disc springs 20,,,,a pack of 100: ask for single ones
 Lathe,drill sleeve,C12 ER11M L100,,,
-Lathe,drive of the wheel,ODrive Pro,,https://shop.odriverobotics.com/products/odrive-pro,"the shop refuses programs, open the page by hand"
-Lathe,drive of the work,ODrive S1,,,
 Lathe,fixed centre,3900-5056,,,cone MT1 and not a round shank of 12 mm
 Lathe,glass scale,,,,"1000 mm with 1 um: ask, no price seen"
 Lathe,hard bar for a first try,product/920,,,
@@ -127,7 +116,6 @@ Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
 Lathe,second tray,,,,made here
 Lathe,shaft nut M20,KM-4,,,
 Lathe,small wheels,,,,size and grit of design/Lathe
-Lathe,supply 48 V 1000 W,UHP-1000-48,,,
 Lathe,tool holder,SCLCR-1010-06 + CCMT060204,,,
 Lathe,touch probe,CDN-8,,,"repeats to 10 um, 2 um are wanted"
 Lathe,worm of the set,SW1-R1,,,in the price of the worm set
@@ -149,15 +137,12 @@ Mill,block HGH15CA,HGH15CA,,,
 Mill,block HGH20CA,HGH20CA,,,
 Mill,boards and keys of the pallets,05074702001,,,plastic strips are not in this price
 Mill,cabinet flat,H7910,,,200 and not 112 mm deep: check the place
-Mill,cables,8723,,,lengths assumed until the list of cables of the cell is there
 Mill,chip bins,,,,a steel bin with a lid: a bin made for burning waste costs AUD 603
 Mill,class D fire extinguisher,MYR9945890J,,,ask for the Australian approval
-Mill,control and safety,PSR-MS60 + XALK178F,,https://www.automation24.com/safety-relays,EtherCAT module with 16 inputs and 16 outputs: any maker
 Mill,coupling,CXGA,,,bores from the drawing
 Mill,coupling small,CXGA,,,bores from the drawing
 Mill,disc springs,ATKK,,,"28 mm, 1.5 mm thick"
 Mill,drive 48 V 40 A,ODrive S1,,https://shop.odriverobotics.com/products/odrive-s1,"the shop refuses programs, open the page by hand"
-Mill,drive of the spindle,ODrive Pro,,https://shop.odriverobotics.com/products/odrive-pro,"the shop refuses programs, open the page by hand"
 Mill,filter panel,6.907-662,,,frame and spark mesh are made here
 Mill,hatch with lock,SLC-M,,,frame of the hatch is not in this price
 Mill,levelling foot M16,DABC,,,
@@ -175,8 +160,6 @@ Mill,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the dr
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell
 Mill,spindle shaft,,,,to a drawing: ask for a quote
 Mill,suction nozzle,KBE2807720K,,,
-Mill,supply 48 V 1500 W of the spindle,UHP-1500-48,,,"no page of a shop yet, price from the maker and dealers"
-Mill,supply 48 V 500 W of the suction,UHP-500-48,,,
 Mill,tie rod M16,,,,"grade not stated, not 8.8. The anchor plate is not in this price"
 Mill,tool clip ISO 20,iso20-fork,,,
 Mill,tool holder ISO 20 ER16,1496,,,
@@ -199,10 +182,8 @@ Motors,bit,product/128,,,size from the drawing
 Motors,block MGN12C,MGN12C,,,
 Motors,block MGN9C,MGN9C,,,
 Motors,cabinet 600x400x210,H7910,,,200 and not 210 mm deep
-Motors,cables,8723,,,lengths assumed until the list of cables of the cell is there
 Motors,camera,product/1636,,,a lens for close view is not in this price
 Motors,ceramic fibre insulation,,,,
-Motors,control and safety,G9SB-3010 + UHP-500-48,,,
 Motors,coupling,CXGA,,,bores from the drawing
 Motors,crossed roller ring RU42,RU42UUCC0P5,,,
 Motors,electromagnet 60 mm,EM237-24-212,,,

@@ -74,9 +74,8 @@ def buyable(P, X, B):
     bad = []
     answers = first_order.answers()
     bad += [f"order.csv {r['no']}: the lathe cell takes the place of {r['item']}" for r in X['order.csv'] if r['item'] in first_order.NOT_HERE]  # fmt: skip
-    if any(r['group'] == 'wiring of the cells' for r in X['order.csv']):
-        said = {(r['group'][5:], r['item']) for r in X['order.csv'] if r['open'].startswith(first_order.LUMP)}
-        bad += [f'order.csv: {i} of the cell {c} is a lump sum and does not say so' for c, i in sorted(first_order.lumps() - said)]  # fmt: skip
+    lump = {(r['cell'], r['item']) for r in table(first_order.LUMPS)}
+    bad += [f"order.csv {r['no']}: {r['item']} is a lump sum, its parts stand in the wiring of the cells" for r in X['order.csv'] if (r['group'][5:], r['item']) in lump]  # fmt: skip
     for r in X['order.csv']:
         n, how = f"order.csv {r['no']} {r['item']}", r['how']
         if how not in HOW:
@@ -592,7 +591,7 @@ def plant(P, X, B, build):
         ('a hatch without a way through the guard', lambda Y: put(Y, 'Frame/openings.csv', dict(through=''), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
         ('the mouth of the mill cell is left out', lambda Y: put(Y, 'Frame/guard.csv', dict(in_the_first_line='leave it out'), made_for='^Mill')),  # fmt: skip
         ('a part that only a wire cuts is forgotten', lambda Y: Y['Making/wire_shop.csv'].pop(3)),
-        ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^open')),  # fmt: skip
+        ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip
         ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
         ('a used lathe although the lathe cell is here', lambda Y: put(Y, 'order.csv', dict(item='Used lathe'), group='^workshop')),  # fmt: skip
         ('a cell is built before its motors are made', lambda Y: put(Y, 'Plan/before.csv', dict(start='2027-02-01'), task='^Mill build')),  # fmt: skip

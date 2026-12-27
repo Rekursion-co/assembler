@@ -16,12 +16,13 @@ planned,"Not needed in the first line: three motor supplies, one test bench and 
 planned,The same safety controller and a smaller mains filter,-584,148629,planning/swaps.csv
 planned,The same gears and rack from a catalogue that costs less,-1110,147518,"finding F164: rack and gear of N01 have other holes and no clamping bushing, so their seats are drawn again"
 planned,Twelve load cells that no program reads,-634,146884,"finding F183: seats like the one of A-Datum-press, before anything is weighed"
-proof first,"Step drives D4 for the other 23, and no more brake relays and choppers",-2886,143999,findings F140 and F173: an axis can fall. Also F141 and F142
-proof first,Step drives D4 for the last 4 drives of the cells,-379,143619,findings F140 and F173
-option,Dry pattern bench (C-Dry-pattern-bench),884,144503,docs/options.md
-option,Receiver test adapter (C-Receiver-adapter),662,144282,docs/options.md
-option,Power module check (E-Conversion),859,144478,docs/options.md
-option,Distribution panel check (E-Distribution),956,144575,docs/options.md
-option,Battery module check (E-Storage),796,144416,docs/options.md
-option,Recovery bench (L-Recovery-bench),905,144524,docs/options.md
-open,Axis cell with its share of the tray lift,4549,148168,decided for the second line. Trials P29 and P30
+planned,Plates and sills on the floor on which nobody stands,-1751,145133,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
+proof first,"Step drives D4 for the other 23, and no more brake relays and choppers",-2886,142248,findings F140 and F173: an axis can fall. Also F141 and F142
+proof first,Step drives D4 for the last 4 drives of the cells,-379,141869,findings F140 and F173
+option,Dry pattern bench (C-Dry-pattern-bench),884,142752,docs/options.md
+option,Receiver test adapter (C-Receiver-adapter),662,142531,docs/options.md
+option,Power module check (E-Conversion),859,142728,docs/options.md
+option,Distribution panel check (E-Distribution),956,142824,docs/options.md
+option,Battery module check (E-Storage),796,142665,docs/options.md
+option,Recovery bench (L-Recovery-bench),905,142773,docs/options.md
+open,Axis cell with its share of the tray lift,4549,146418,decided for the second line. Trials P29 and P30

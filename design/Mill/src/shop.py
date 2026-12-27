@@ -12,7 +12,7 @@ WHY = (  # words of the simulation, what the shop does about it
     ('cutter too long', 'deep corner: wire, or a spark with an electrode where the floor is closed'),
     ('too slim to hold', 'thin part: wire it out of a thicker block, then no clamp has to hold it'),
     ('by hand', 'thread or hole at an awkward place: mill, then tap by hand'),
-    ('too big', 'larger than our beds: a mill with 1,000 mm of travel'),
+    ('too big', 'larger or taller than our beds take: a mill with 1,000 mm of travel'),
 )
 
 

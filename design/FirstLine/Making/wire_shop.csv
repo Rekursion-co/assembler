@@ -1,9 +1,9 @@
 part,name,place,pieces,material,cut,block_mm,made_by,what,drawing
-H-Assembly-jig_035,H-Assembly-jig_035,H-Assembly-jig,1,EN AW-6082-T6,C0664,520x90x10,first used mill of the workshop,"larger than our beds: a mill with 1,000 mm of travel",Machines/H-Assembly-jig/drawings.pdf
-N01_040,N01_040,N01,1,EN AW-6082-T6,C1251,800x800x54,first used mill of the workshop,"larger than our beds: a mill with 1,000 mm of travel",Machines/N01/drawings.pdf
-J428,J428_N16_Y_linear_motor_R,N16,1,S275JR,C1732,218x146.2x58,first used mill of the workshop,"larger than our beds: a mill with 1,000 mm of travel",Stages/brackets.pdf
-feeds_N16_print_bar_clamp_strip,feeds_N16_print_bar_clamp_strip,N16,1,S235 bright flat,C1437,174x11.13x15.3,first used mill of the workshop,"larger than our beds: a mill with 1,000 mm of travel",Units/feeds.pdf
-C-Passive-scanner_024,C-Passive-scanner_024,C-Passive-scanner,1,POM-C natural,C1405,320x110x18,open,"plastic, so no wire cuts it: somebody has to decide between a round corner and a water jet",Machines/C-Passive-scanner/drawings.pdf
+H-Assembly-jig_035,H-Assembly-jig_035,H-Assembly-jig,1,EN AW-6082-T6,C0664,520x90x10,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Machines/H-Assembly-jig/drawings.pdf
+N01_040,N01_040,N01,1,EN AW-6082-T6,C1251,800x800x54,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Machines/N01/drawings.pdf
+J428,J428_N16_Y_linear_motor_R,N16,1,S275JR,C1732,218x146.2x58,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Stages/brackets.pdf
+feeds_N16_print_bar_clamp_strip,feeds_N16_print_bar_clamp_strip,N16,1,S235 bright flat,C1437,174x11.13x15.3,first used mill of the workshop,"larger or taller than our beds take: a mill with 1,000 mm of travel",Units/feeds.pdf
+C-Passive-scanner_024,C-Passive-scanner_024,C-Passive-scanner,1,POM-C natural,C1405,320x110x18,mill cell and hand,"plastic, so no wire cuts it. The mill cell cuts it with the E4, then a person squares the inner corners with a chisel, 0.5 mm at a time",Machines/C-Passive-scanner/drawings.pdf
 J031,J031_C-Board-production_Brake_lift_stage-1,C-Board-production,1,EN AW-6082-T6,C1194,86x60.45x40.65,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
 C-Passive-scanner_Z3_Load_servo0_housing,C-Passive-scanner_Z3_Load_servo0_housing,C-Passive-scanner,1,EN AW-6082-T6,C0387,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf
 C-Passive-scanner_Z4_Load_servo1_housing,C-Passive-scanner_Z4_Load_servo1_housing,C-Passive-scanner,1,EN AW-6082-T6,C0387,18x18x58,shop with a wire,narrow slot: wire,Slides/drawings.pdf

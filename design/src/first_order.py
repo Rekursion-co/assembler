@@ -643,8 +643,8 @@ def sensors(B):
             m, q = r['machine'], f(r['quantity'])
             if P.waits(m):
                 continue
-            if choice(k, r).startswith('bought'):
-                if choice(k, r) != 'bought':
+            if choice(k, r).startswith(('bought', 'none')):
+                if choice(k, r) not in ('bought', 'none'):
                     price_ = next(f(l['each_USD']) for l in L if l['name'] == (r.get('old') or r['bought']) and l['part'] in PARTS)  # fmt: skip
                     B.other[m] += q * (price_ - each) * READY
                 continue
@@ -899,7 +899,34 @@ SHARES = ('Extraction', 'Bench and Winding stations, bought parts')  # one job w
 def factor_of(key, r):
     if key[0] == 'line':
         return factor(cost_lines()[key[1]])
-    return CELL if r['group'].startswith(('cell', 'own motors', 'own units')) else READY
+    return CELL if r['group'].startswith(('cell', 'own motors', 'own units', 'wiring of the cells')) else READY
+
+
+WIRING, LUMPS = 'Electrical/Cells/buying.csv', 'Electrical/Cells/replaces.csv'
+
+
+def wiring(B):
+    """The lump sums for wiring fall out of the cells, and the single parts of design/src/cellwires.py take their place."""
+    for r in table(LUMPS):
+        small = r['item'].startswith('small drive')  # its price is a part of the price of a small motor
+        name = 'small brushless motor with drive' if small else r['item']
+        keys = [k for k, v in B.rows.items() if v['group'] == f"cell {r['cell']}" and v['item'].startswith(name)]
+        if not keys:
+            raise SystemExit(f"{LUMPS}: the cell {r['cell']} has no {r['item']} to take away")
+        whole = f(r['usd']) if small else B.rows[keys[0]]['line_USD']
+        if small:
+            v = B.rows[keys[0]]
+            v['each_USD'] -= whole / v['quantity']
+        B.put('wiring', keys[0], 0 if small else -B.rows[keys[0]]['quantity'], -whole, CELL, r['why'])
+    for r in table(WIRING):
+        if not f(r['usd_each']):
+            continue  # comes with another part
+        link_ = re.search(r'https?://[^\s,]+', r['basis'] + ' ' + r['source'])
+        own = r['part_number'].startswith(('electronics/', 'input board of'))
+        known = next((o for o in table('Parts/to_order.csv') if o['part_number'] == r['part_number'] and o['source']), None)  # fmt: skip
+        src = link_[0] if link_ else known['source'] if known else ''
+        loose = r['item'].startswith(('cable ', 'single wires', 'terminal', 'fuse terminal', 'earth bar'))
+        B.add('wiring', f(r['quantity']), f(r['usd_each']), CELL, who=r['cell'] + ' cell' if r['cell'] in CELLS else 'all four cells', group='wiring of the cells', item=r['item'], what=r['note'], unit=r['unit'], how='board' if own else 'catalogue' if src else 'by need' if loose else 'ask', maker=known['maker'] if known else site(src) or 'every shop', part_number=r['part_number'], specification=r['part_number'] + '. ' + r['source'], file=WIRING, source=src, seen='search' if 'search result' in r['source'] else 'page' if src else '', note=r['source'], open='' if src or loose or own else 'no shop chosen yet', price_is=r['basis'])  # fmt: skip
 
 
 def order(P, T):
@@ -916,6 +943,7 @@ def order(P, T):
     n = sum(not r['motor'].startswith('M60') for r in table('Lathe/data/axes.csv'))
     drive(B, 'lathe', 'Lathe', math.ceil(n / 4), f'{n} step motors')
     linear(B)
+    wiring(B)
     rail_boards(B)
     step_drives(B)
     sensors(B)
@@ -952,8 +980,10 @@ def number_of(r):
 
 def complete(r):
     """Shop, part number and what is still open for a line that the study does not have."""
-    t = number_of(r)
     r.setdefault('open', '')
+    if r['group'] == 'wiring of the cells':
+        return r  # everything about it stands in buying.csv
+    t = number_of(r)
     if t:
         r['open'] = t['open']
         if t['like']:
@@ -1048,11 +1078,6 @@ def rows(B):
                 if not x['quantity']:
                     continue
             out.append(x)
-    wires = cell_wiring()
-    for r in out if wires else []:
-        if (r['group'][5:], r['item']) in lumps() and r['group'].startswith('cell '):
-            r['open'] = f'{LUMP} "wiring of the cells"'
-    out += wires
     for r in out:
         if answers().get(r['source']) in buying.DEAD:
             r['open'] = '; '.join(x for x in (r['open'], 'this page did not open: look for the part again') if x)
@@ -1061,34 +1086,6 @@ def rows(B):
 
 def cabinet_terminals(T):
     return sum(r['kind'] == 'terminal' and r['state'] == 'in place' for r in T['layout'])
-
-
-WIRING, LUMP = 'Electrical/Cells/buying.csv', 'a lump sum: do not order it, the single parts stand in the group'
-LATER = 'wiring of the cells, not in the price plan'
-
-
-def lumps():
-    """(cell, item) of every line of the cells that the single parts of the wiring replace: inputs/cell_replaces.csv, and what it does not name."""
-    T = [r for p in ('inputs/cell_replaces.csv', 'inputs/first_wiring.csv') if there(p) for r in table(p)]
-    return {(r['cell'], r['item']) for r in T}
-
-
-def cell_wiring():
-    """The single parts of the four cells' wiring, as soon as design/src/cellwires.py has written them.
-
-    The price plan has lump sums for them. Which of the two counts is for the price plan to say, so these lines stay out of the sum.
-    """
-    out = []
-    for r in table(WIRING) if there(WIRING) else []:
-        if not f(r['usd_each']):
-            continue  # comes with another part
-        link = re.search(r'https?://[^\s,]+', r['basis'] + ' ' + r['source'])
-        own = r['part_number'].startswith(('electronics/', 'input board of'))
-        known = next((o for o in table('Parts/to_order.csv') if o['part_number'] == r['part_number'] and o['source']), None)  # fmt: skip
-        src = link[0] if link else known['source'] if known else ''
-        loose = r['item'].startswith(('cable ', 'single wires', 'terminal', 'fuse terminal', 'earth bar'))
-        out.append(dict(group='wiring of the cells', item=r['item'], what=r['note'], quantity=f(r['quantity']), unit=r['unit'], who=r['cell'] + ' cell' if r['cell'] in CELLS else 'all four cells', how='board' if own else 'catalogue' if src else 'by need' if loose else 'ask', maker=known['maker'] if known else site(src) or 'every shop', part_number=r['part_number'], specification=r['part_number'] + '. ' + r['source'], file=WIRING, source=src, seen='search' if 'search result' in r['source'] else 'page' if src else '', second_source='', note=r['source'], open='' if src or loose or own else 'no shop chosen yet', each_USD=f(r['usd_each']), line_USD=f(r['usd']), with_freight_and_reserve_USD='', price_is=r['basis'], in_the_plan=LATER))  # fmt: skip
-    return out
 
 
 @functools.lru_cache(maxsize=None)

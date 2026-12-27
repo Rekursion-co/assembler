@@ -206,11 +206,13 @@ def wire_shop(P, made):
     for r in table(WIRE):
         m = M.get(bare(r['part']))
         if m:
-            large = r['what_for_the_shop'].startswith('larger than our beds')
+            large = r['what_for_the_shop'].startswith('larger or taller than our beds')
             # a wire cuts with sparks, so the part has to carry current
             plastic = 'wire' in r['what_for_the_shop'] and not METAL.match(m['material'])
-            who = 'first used mill of the workshop' if large else 'open' if plastic else 'shop with a wire'
-            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['block_mm'], made_by=who, what='plastic, so no wire cuts it: somebody has to decide between a round corner and a water jet' if plastic else r['what_for_the_shop'], drawing=m['drawing']))  # fmt: skip
+            who = (
+                'first used mill of the workshop' if large else 'mill cell and hand' if plastic else 'shop with a wire'
+            )
+            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['block_mm'], made_by=who, what='plastic, so no wire cuts it. The mill cell cuts it with the E4, then a person squares the inner corners with a chisel, 0.5 mm at a time' if plastic else r['what_for_the_shop'], drawing=m['drawing']))  # fmt: skip
     return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
 
 

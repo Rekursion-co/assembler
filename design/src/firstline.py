@@ -35,6 +35,7 @@ STEPS = {  # step of first_order.py -> how its row in planning/price_plan.csv be
     'mill': 'Mill cell',
     'gauge': 'Gauge cell',
     'lathe': 'Lathe cell',
+    'wiring': 'Cabinets, wires and safety circuit of the four cells',
     'R1': 'Rail boards R1',
     'D4': 'Step drives D4 where',
     'sensors': 'Our own sensors',
@@ -223,8 +224,12 @@ def readme(P, X, fact, out):
     slow = [r for r in O if first_order.LATE in r['open']]
     late = [f"- **Too late from the maker.** {', '.join(f'{f(r['quantity']):g} x {r['part_number']}' for r in slow)}: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127)."] if slow else []  # fmt: skip
     wire = X['Making/wire_shop.csv']
-    n = sum(r['made_by'] == 'open' for r in wire)
-    plastic = f' {n} of them is plastic, which no wire cuts: that is open.' if n else ''
+    n = sum(r['made_by'] == 'mill cell and hand' for r in wire)
+    plastic = (
+        f' {n} of them is plastic, which no wire cuts: the mill cell cuts it and a person squares its corners.'
+        if n
+        else ''
+    )
     waits = [r for r in X['Frame/places.csv'] if r['now'] != 'in place']
     S = [
         ('Prepare the hall: floor, mains supply, way out for the fumes', up('Floor plan', 'design/Papers/Floor_plan.md') + ', ' + up('Papers/Electrician', 'design/Papers/Electrician/README.md') + ', ' + up('Fumes', 'design/Papers/Fumes.md'), 'manager, licensed electrician', 'The electrician has signed that the supply of the building is enough for the line and the four cells. The consultant has read the hazards'),  # fmt: skip
@@ -271,7 +276,7 @@ def readme(P, X, fact, out):
         f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill.{plastic} Nobody has quoted yet.",  # fmt: skip
         '- **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, ' + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
         '- **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.',
-        '- **Circuits of the cells.** ' + ('They stand in [cells.csv](Electrical/cells.csv), with a cabinet of their own.' if not any(r['state'].startswith('open') for r in X['Electrical/cells.csv']) else 'Not there yet for every cell: [cells.csv](Electrical/cells.csv) says which are open.') + (f" Their single parts cost US${sum(f(r['line_USD']) for r in O if r['in_the_plan'] == first_order.LATER):,.0f} without freight and are not in the sum above. They take the place of lump sums that are in it, and those say so in the column open." if any(r['in_the_plan'] == first_order.LATER for r in O) else ''),  # fmt: skip
+        '- **Circuits of the cells.** ' + ('They stand in [cells.csv](Electrical/cells.csv), with a cabinet of their own.' if not any(r['state'].startswith('open') for r in X['Electrical/cells.csv']) else 'Not there yet for every cell: [cells.csv](Electrical/cells.csv) says which are open.'),  # fmt: skip
         '- **An option more?** `python design/src/firstline.py --with E-Storage --out ../with-storage` writes the same lists with it.',  # fmt: skip
         '- **Is this up to date?** `python design/src/firstline.py --check`',
         '',
