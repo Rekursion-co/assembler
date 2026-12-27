@@ -106,6 +106,8 @@
 {"station":"load","what":"centre into the .*","when":"after","do":"guard","name":"Tail motor current","low":"20","say":"The centre does not press on the work any more: the work is loose. Look at it before anything turns"},
 {"station":"load","what":"tail lets go","when":"before","do":"free","name":"Tail motor current"},
 {"station":"load","what":"tail lets go","when":"after","do":"within","name":"Tail motor current","low":"-20","high":"40","say":"The centre sticks in the work: loosen it by hand"},
+{"station":"home","what":"way home","axis":"Tail","when":"before","do":"free","name":"Tail motor current"},
+{"station":"home","what":"way home","axis":"Tail","when":"after","do":"within","name":"Tail motor current","low":"-20","high":"40","say":"The centre sticks in the work: loosen it by hand"},
 {"station":".*","axis":"Turret","when":"before","do":"on","name":"Turret lock"},
 {"station":".*","axis":"Turret","when":"before","do":"prove","name":"Turret pin sensor","value":"0"},
 {"station":".*","axis":"Turret","when":"after","do":"off","name":"Turret lock"},

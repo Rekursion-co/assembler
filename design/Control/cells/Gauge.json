@@ -119,7 +119,9 @@
 "least_s":60.0,
 "people_again_s":180.0,
 "usd_h":34.0,
-"quiet_mms2":8.0
+"quiet_mms2":8.0,
+"hatch_pull_N":1000.0,
+"bar_push_N":500.0
 },
 "rules":[
 {"station":"start","if":"first","do":"person","say":"Lay {part} on the first tray, empty the second tray, shut all four hatches"},

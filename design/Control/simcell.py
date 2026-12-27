@@ -1,0 +1,552 @@
+"""The four cells without hardware: drives with following error, home switches, spindles, fans, air, heaters, parts, tools and people. For test_cells.py and a try at home:
+
+python simcell.py Gauge     plays one job of a cell on this computer and prints what happens
+
+Faults are planted here: a stuck signal, a blocked axis, a dead fan, an empty tray. The program does not know about them, it only sees its signals.
+Not exact physics: times and stiffness are chosen near what the tables say, so that every order has something to wait for.
+"""
+
+import json, math, pathlib, random, sys, collections as C
+
+sys.dont_write_bytecode = True
+H = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(H))
+import cells, runtime as R, track
+
+LAG = 0.012  # s that a drive runs behind
+ROOM = 25.0
+
+
+def config(names=cells.CELLS, short=1.0, folder=None):
+    """The machines of these cells as runtime.py wants them."""
+    out = {}
+    for c in names:
+        q = cells.load(c, folder)
+        for u, A in q['units'].items():
+            n = c if len(q['units']) == 1 else f'{c} {u}'
+            H_ = {k: v for k, v in q['heaters'].items() if k.split()[0].lower() == dict(press='press', coat='oven').get(u)}
+            out[n] = dict(cell=c, unit=u, axes={k: dict(v) for k, v in A.items()}, moves={}, inputs=[], outputs=[], recipe={}, heaters=H_, short=short, folder=folder)  # fmt: skip
+    return dict(machines=out, interlocks=[])
+
+
+class CellBus:
+    def __init__(s, cfg, seed=1, dt=0.02):
+        s.cfg, s.now, s.rng = cfg, 0.0, random.Random(seed)
+        s.d, s.ref = {}, {}
+        s.w = {}
+        s.at = {}
+        for m, c in cfg['machines'].items():
+            w = s.w.setdefault(c['cell'], World(s, c['cell'], cells.load(c['cell'], c.get('folder'))))
+            for n, a in c['axes'].items():
+                w.axis[n] = a
+                w.unit[n] = m
+                for d in a['drives']:
+                    s.d[d] = C.defaultdict(float, p=0.0, dem=0.0, e=0.0, plan=None, on=False, want=False, br=True, brat=-9.0, stuck=False, err='', axis=n, cell=c['cell'], per=a['per_mm'], sure=True, met=None, edge=a.get('edge'))  # fmt: skip
+                    s.ref[d] = (a.get('edge') or 0.0) * a['per_mm']
+        for c, w in s.w.items():
+            for n, q in w.q['signals'].items():
+                s.at[tuple(q['at'])] = (c, n)
+            for n, h in w.q['heaters'].items():
+                w.hot[n] = ROOM
+                for k in ('power', 'main'):
+                    s.at[(c, *h[k])] = (c, f'{n} relay')
+                s.at[(c, *h['sensors'][0])] = (c, n)
+
+    # --- drives ---
+    def step(s, dt):
+        s.now += dt
+        for w in s.w.values():
+            w.step(dt)
+        for k, d in s.d.items():
+            w = s.w[d['cell']]
+            if not w.power():
+                d['on'], d['since'], d['plan'] = False, 0.0, None
+                if d['edge'] is not None:
+                    d['sure'] = False
+            elif d['want'] and not d['err'] and not d['on']:
+                d['since'] += dt
+                d['on'] = d['since'] > 0.15
+            elif not d['want'] or d['err']:
+                d['on'], d['since'], d['plan'] = False, 0.0, None
+            q = d['plan']
+            if q:
+                if q[0] == 'track':
+                    _, t, i, per = q
+                    d['dem'] = t.place(t.run(s.now))[i] * per
+                    if t.over():
+                        d['plan'] = None
+                else:
+                    _, a, z, t0, T, r = q
+                    u = min((s.now - t0) / T, 1.0)
+                    d['dem'] = a + (z - a) * (track.even(u, r) if r is not None else 10 * u**3 - 15 * u**4 + 6 * u**5)
+                    if u >= 1.0:
+                        d['plan'] = None
+            elif d['on'] is False:
+                d['dem'] = d['p'] + d['e']
+                continue
+            if d['stuck'] or not d['on']:
+                continue
+            to = d['dem'] - d['e']
+            stop = w.stop(d['axis'])
+            if stop is not None:
+                z = stop[0] * d['per']
+                to = min(to, z) if stop[1] > 0 else max(to, z)
+            old = d['p']
+            d['p'] += (to - d['p']) * (1 - math.exp(-dt / LAG))
+            if abs(d['p'] - to) < 0.002 * d['per']:
+                d['p'] = to
+            if d['edge'] is not None and not w.blind(d['axis']):
+                e = d['edge'] * d['per']
+                if (old - e) * (d['p'] - e) <= 0 and old != d['p']:
+                    d['met'] = e + d['e']
+
+    def here(s, k, z):
+        s.d[k]['e'] = z - s.d[k]['p']
+        s.d[k]['dem'] = z
+
+    def position(s, k):
+        return s.d[k]['p'] + s.d[k]['e']
+
+    def demand(s, k):
+        return s.d[k]['dem']
+
+    def standstill(s, k):
+        return s.d[k]['plan'] is None and (s.d[k]['stuck'] or not s.d[k]['on'] or abs(s.d[k]['dem'] - s.position(k)) < 0.03 * s.d[k]['per'] or s.w[s.d[k]['cell']].stop(s.d[k]['axis']) is not None)  # fmt: skip
+
+    def torque(s, k, on):
+        s.d[k]['want'] = on
+
+    def enabled(s, k):
+        return s.d[k]['on']
+
+    def brake(s, k, open_):
+        d = s.d[k]
+        if open_ == d['br']:
+            d['br'], d['brat'] = not open_, s.now
+
+    def brake_set(s, k):
+        return s.d[k]['br'] and s.now - s.d[k]['brat'] > 0.04
+
+    def move(s, k, z, sec, dist, ramp=None):
+        d = s.d[k]
+        d['plan'] = 'go', d['dem'], z, s.now, max(sec, 0.02), ramp
+
+    def follow(s, k, way, i, per):
+        s.d[k]['plan'] = 'track', way, i, per
+
+    def halt(s, k):
+        d = s.d[k]
+        if d['plan'] and d['plan'][0] == 'track':
+            d['plan'][1].stopping = True
+        else:
+            d['plan'] = None
+
+    def correct(s, k, by):
+        d = s.d[k]
+        d['e'] -= by
+        d['dem'] -= by
+        d['sure'] = True
+
+    def unsure(s, k):
+        return s.d[k]['edge'] is not None and not s.d[k]['sure']
+
+    def met(s, k, new=False):
+        if new:
+            s.d[k]['met'] = None
+        return s.d[k]['met']
+
+    def error(s, k):
+        return s.d[k]['err']
+
+    def clear(s, k):
+        if s.d[k].get('once'):
+            s.d[k]['err'] = ''
+
+    def safety(s):
+        return True
+
+    # --- signals ---
+    def write(s, a, v):
+        if a in s.at:
+            c, n = s.at[a]
+        else:
+            c, n = s.at[(a[0].split()[0], *a[1:])]
+        s.w[c].put(n, v == 'on')
+
+    def dial(s, a, mA):
+        c, n = s.at[a]
+        s.w[c].set[n] = mA / 20 * s.w[c].q['signals'][n]['full']
+
+    def spin(s, a, rpm):
+        c, n = s.at[a]
+        s.w[c].set[n] = rpm
+
+    def speed(s, a):
+        c, n = s.at[a]
+        return s.w[c].shown(n)
+
+    def read(s, a):
+        c, n = s.at[a]
+        return s.w[c].shown(n)
+
+    def level(s, a):
+        c, n = s.at[a]
+        w = s.w[c]
+        q = w.q['signals'][n]
+        if n in w.wire:
+            return w.wire[n]
+        v = w.shown(n)
+        full = q['full']
+        return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
+
+    def temp(s, a):
+        c, n = s.at[(a[0].split()[0], *a[1:])]
+        w = s.w[c]
+        return 1370.0 if n in w.wire else w.hot[n] + s.rng.uniform(-0.2, 0.2)
+
+    def load(s, k):
+        d = s.d[k]
+        w = s.w[d['cell']]
+        n = next((n for n, q in w.q['signals'].items() if q['at'] == ['drive', k] and q['kind'] == 'current'), None)
+        return w.shown(n) / w.q['signals'][n]['full'] if n else 0.0
+
+    def lag(s, k):
+        d = s.d[k]
+        n = next((n for n, q in s.w[d['cell']].q['signals'].items() if q['at'] == ['drive', k]), None)
+        w = s.w[d['cell']]
+        return w.stuck[n] if n in w.stuck else abs(d['dem'] - s.position(k)) / d['per']
+
+
+class World:
+    """What happens in one cell: air, suction, speeds, parts, tools, people."""
+
+    def __init__(s, bus, name, q):
+        s.bus, s.name, s.q = bus, name, q
+        s.axis, s.unit = {}, {}
+        s.out, s.when, s.set = {}, {}, C.defaultdict(float)
+        s.rpm = C.defaultdict(float)
+        s.hot = {}
+        s.stuck, s.wire, s.dead = {}, {}, set()  # signal -> value, signal -> uA, outputs without effect
+        s.gone = set()  # part, tool, strip, wire, screw, pallet, cap: what is missing
+        s.shut, s.ok, s.mains = True, False, True
+        s.bar = dict(Gauge=0.0, Motors=4.0).get(name, 0.0)
+        s.air = lambda: 7.5  # the mill takes its air from the motor cell: join() sets this
+        s.leak = 0.0
+        s.tray = 1
+        s.filled = {}
+        s.tool = None
+        s.hangs = s.table = False
+        s.e = 0.03
+        s.size = 0.0
+        s.slow = 1.0  # tests: share of the warming time
+
+    # helpers
+    def m(s, n):
+        return s.plant.m[s.unit[n]]
+
+    def z(s, n):
+        a = s.axis[n]
+        return s.bus.d[a['drives'][0]]['p'] / a['per_mm']
+
+    def power(s):
+        return s.ok and s.shut and s.mains
+
+    def put(s, n, v):
+        if s.out.get(n, False) != v:
+            s.out[n], s.when[n] = v, s.bus.now
+
+    def on(s, n, after=0.0):
+        """The output is on for so long, and what hangs on it works."""
+        return s.power() and s.out.get(n, False) and n not in s.dead and s.bus.now - s.when.get(n, -9) >= after
+
+    def step(s, dt):
+        if not s.shut:
+            s.ok = False
+        for n, q in s.q['signals'].items():
+            if q['kind'] in ('dial', 'spindle'):
+                want = s.set[n] if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable'])) else 0.0
+                up = q['full'] / 4 * dt
+                s.rpm[n] += max(-up, min(up, want - s.rpm[n]))
+        if s.name == 'Gauge':
+            s.bar = min(s.bar + (0.25 * dt if s.on('Air pump motor run') else 0.0), 2.5)
+            s.bar = max(0.0, s.bar - (0.05 * dt if s.on('Puff valve') else 0.0) - s.leak * dt)
+        if s.name == 'Motors':
+            s.bar += (0.08 * dt if s.rpm['Air pump motor'] > 900 else 0.0) - s.leak * dt - (0.03 * dt if s.on('Air dryer and valves cutting air') else 0.0)
+            s.bar = max(0.0, s.bar)
+            for n, T in s.hot.items():
+                P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
+                s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
+        if s.name == 'Mill':
+            s._tool()
+
+    def _tool(s):
+        """The clip gives its tool to the spindle when the drawbar comes up there, and takes it back when it goes down."""
+        X, Z, D = s.z('Mill/X'), s.z('Mill/Z'), s.z('Mill/Disc')
+        place = round((30.481 - D) / 22.5) % 16
+        free = s.on('Air valves drawbar', 0.2) and s.air() > 5.5
+        if abs(X + 342.071) < 1 and abs(Z - 40) < 1:
+            if not free and s.tool is None and s.filled.get(place, 'tool' not in s.gone):
+                s.tool, s.filled[place] = place, False
+            elif free and s.tool is not None:
+                s.tool, s.filled[place] = None, True
+        a, L = s.z('Mill/Arm'), s.z('Mill/Lift') % 130
+        if a > 179:
+            s.hangs = L < 4 and 'pallet' not in s.gone
+            s.table = False
+        elif a < 1 and s.hangs:
+            s.table, s.hangs = True, False
+        if s.table and a > 1:
+            s.table, s.hangs = False, True
+
+    # --- contact with parts ---
+    def last(s, n):
+        """The last move of the unit of this axis that went to its end, and where the drawing has the axis now."""
+        m = s.m(n)
+        L = m.cfg['moves'].get(m.job) or ()
+        if not m.job or not L or not m.k:
+            return '', 0.0, 1
+        q = L[min(m.k, len(L)) - 1]
+        z = m.planned(m.job, m.k).get(n, 0.0)
+        z0 = m.planned(m.job, m.k - 1).get(n, 0.0) if m.k else 0.0
+        return q['what'].split(': ')[-1], z, 1 if z >= z0 else -1
+
+    def beyond(s, n, pat, e):
+        """How far this axis stands behind the face of the part, mm."""
+        w, z, way = s.last(n)
+        if not w.startswith(pat):
+            return 0.0
+        return max(0.0, way * (s.z(n) - z) - e)
+
+    def stop(s, n):
+        """A weak actuator stops at the part: (place, side)."""
+        a = s.axis[n]
+        if a['kind'] != 'small' or s.unit[n] not in s.plant.m:
+            return None
+        w, z, way = s.last(n)
+        if n == 'cut/Stacker lift' and w.startswith('sheet down') and 'sheet' not in s.gone:
+            return z + 0.05, 1
+        if n == 'hand/Runner finger 1' and s.held():
+            return s.held()
+        if n == 'test/Test contacts' and w == 'contacts' and 'part' not in s.gone:
+            return z + 0.05, 1
+        return None
+
+    def held(s):
+        """The fingers stand at a piece: after a grip until they open."""
+        m = s.m('hand/Runner finger 1')
+        L = m.cfg['moves'].get(m.job) or ()
+        n = 'hand/Runner finger 1'
+        at, out = dict.fromkeys(m.goal, 0.0) | m.spec.get('at', {}) if m.spec else {}, None
+        for q in L[: m.k]:
+            if n in q['to']:
+                way = 1 if q['to'][n] >= at.get(n, 0) else -1
+                out = (q['to'][n] + way * 0.05, way) if q['what'].endswith('grip') and 'part' not in s.gone else None
+            at |= q['to']
+        s.grips = out if m.job else getattr(s, 'grips', None)
+        return s.grips
+
+    def blind(s, n):
+        return f'{n} home' in s.dead
+
+    # --- what the signals show ---
+    def shown(s, n):
+        if n in s.stuck:
+            return s.stuck[n]
+        q = s.q['signals'][n]
+        if n == 'Cell may run':
+            return s.ok and s.shut
+        if n == 'Power is on':
+            return s.power()
+        if n == 'Cabinet thermometer':
+            return 31.0
+        k = q['kind']
+        if k == 'spindle':
+            return s.rpm[n]
+        if k == 'turns':
+            return s._turns(n) and s.bus.rng.random() < 0.5
+        return getattr(s, '_' + s.name)(n)
+
+    def _turns(s, n):
+        run = n.rsplit(' ', 1)[0] + ' run'
+        if n == 'Wire sensor':
+            return 'wire' not in s.gone and any(s.bus.d[d]['plan'] for a in ('wind/Wind Z', 'wind/Wind C', 'wind/Wind X') for d in s.axis[a]['drives'])
+        dial = n.rsplit(' ', 1)[0] + ' speed'
+        return s.rpm[dial] > 50 if dial in s.q['signals'] else s.on(run, 0.3)
+
+    def _Gauge(s, n):
+        if n == 'Suction switch':
+            return s.on('Fan run', 1.0) and 'hose' not in s.gone
+        if n == 'Air pressure':
+            return s.bar > 1.5
+        if n.startswith('Cassette code'):
+            return s.tray == int(n[-1])
+        if n == 'Probe body':
+            for a in ('Gauge/X', 'Gauge/Y'):
+                w, z, way = s.last(a)
+                m = s.m(a)
+                if w.startswith('touches') and a in m.cfg['moves'][m.job][m.k - 1]['to']:
+                    return s.beyond(a, 'touches', s.e * way + s.size) + s.bus.rng.uniform(0, 0.001)
+            return 0.0
+        if n == 'Shake sensor':
+            return 1.5
+        if n.endswith('thermometer'):
+            return 21.0
+        if n == 'Grip motor current':
+            L = s.m('Gauge/Grip')
+            G = max((q['to'].get('Gauge/Grip', 0) for q in L.cfg['moves'].get(L.job, ()) if 'way home' not in q['what']), default=0)  # fmt: skip
+            return 0.0 if 'part' in s.gone or not G else max(0.0, s.z('Gauge/Grip') - G - 0.3) * 80
+        if n == 'Pad motor current':
+            L = s.m('Gauge/Pad')
+            G = max((q['to'].get('Gauge/Pad', 0) for q in L.cfg['moves'].get(L.job, ())), default=0)
+            return 0.0 if 'part' in s.gone or not G else max(0.0, s.z('Gauge/Pad') - G - 0.5) * 35
+
+    def _Lathe(s, n):
+        if n == 'Turret pin sensor':
+            return not s.on('Turret lock', 0.1) and abs(math.remainder(s.z('Lathe/Turret'), 60)) < 1.0
+        if n == 'Coolant flow':
+            return s.on('Pump motor run', 1.0) and 'hose' not in s.gone
+        if n == 'Coolant level':
+            return 'coolant' not in s.gone
+        if n.startswith('Tray code'):
+            return s.tray == int(n[-1])
+        if n == 'Tail motor current':
+            m = s.m('Lathe/Tail')
+            z = next((q['to']['Lathe/Tail'] for q in m.cfg['moves'].get(m.job, ()) if 'centre into' in q['what']), None)
+            return 0.0 if 'part' in s.gone or z is None or not s._tail() else max(0.0, z - s.z('Lathe/Tail') - 0.1) * 200
+        if n == 'Work motor current':
+            return 3.0 if any(s.bus.d[d]['plan'] for d in s.axis['Lathe/C']['drives']) else 0.2
+        return 0.0
+
+    def _tail(s):
+        """The centre presses after it went into the work until it goes back."""
+        m = s.m('Lathe/Tail')
+        L = m.cfg['moves'][m.job]
+        i = next(i for i, q in enumerate(L) if 'centre into' in q['what'])
+        j = next((x for x, q in enumerate(L) if x > i and 'Lathe/Tail' in q['to']), len(L))
+        return i < m.k <= j
+
+    def _Mill(s, n):
+        down = s.on('Air valves drawbar', 0.2) and s.air() > 5.5
+        if n == 'Tool released':
+            return down
+        if n == 'Tool held':
+            return not down and s.tool is not None
+        if n == 'Tool setter':
+            return s.beyond('Mill/Z', 'touches it', 0.3) > 0 and 'broken' not in s.gone
+        if n == 'Air pressure':
+            return s.air() > 6.0
+        if n.startswith('Bin code'):
+            return s.tray == int(n[-1])
+        if n == 'Filter thermostat':
+            return 'fire' not in s.gone
+        if n == 'Suction switch':
+            return s.rpm['Suction motor'] > 5000 and 'hose' not in s.gone
+        if n == 'Spindle water':
+            return s.on('Water pump run', 1.0) and 'water' not in s.gone
+        if n == 'Pallet sensor':
+            return 'pallet' not in s.gone and s.z('Mill/Arm') > 170
+        if n == 'Pallet seated':
+            return s.table and 'crooked' not in s.gone
+        if n == 'Clamp motor current':
+            return max(0.0, s.z('Mill/Clamp') - 2.7) * 9000 if s.table else 0.0
+        return 0.0
+
+    def _Motors(s, n):
+        if n == 'Laser has mains':
+            return s.power() and s.z('cut/Door') < 1.0 and 'leaf' not in s.gone
+        if n == 'Laser source ready':
+            return s.power() and 'laser' not in s.gone
+        if n == 'Laser source fault':
+            return 'laser' in s.gone
+        if n == 'Laser head':
+            return 0.98 if 'flat' not in s.gone else 2.4
+        if n == 'Air pressure':
+            return s.bar
+        if n == 'Suction switch':
+            return s.rpm['Filter fan speed'] > 1000 and 'hose' not in s.gone
+        if n == 'Strip sensor':
+            return 'strip' not in s.gone
+        if n.endswith('thermostat'):
+            return s.hot[n.split()[0] + ' heater'] < 250
+        if n == 'Heaters may heat':
+            return s.power()
+        if n == 'Press Z motor current':
+            return s.beyond('press/Press Z', 'hot plate down', 0.5) * 1500 if 'part' not in s.gone else 0.0
+        if n == 'Join Z motor current':
+            return s.beyond('join/Join Z', 'pin down', 0.5) * 400 if 'part' not in s.gone else 0.0
+        if n == 'Driver motor current':
+            return s.beyond('join/Join driver', 'screws', 30) * 0.02 if 'screw' not in s.gone else 0.0
+        if n == 'Cutter drive place':
+            return s.rpm['Cutter drive place out']
+        if n == 'Leak test current':
+            return (0.005 if 'leak' not in s.gone else 0.04) if s.on('Leak test puts') else 0.0
+        if n == 'Load cell':
+            m = s.m('test/Test load')
+            L = m.cfg['moves'].get(m.job, ())
+            run = m.moving and m.k < len(L) and L[m.k]['what'].endswith('runs')
+            return 900.0 if run and 'torque' not in s.gone else 0.0
+        return 0.0
+
+
+class Person:
+    """Does what the page asks for: opens the cell, does the work, shuts it, presses the buttons. In no hurry: a second for each thing."""
+
+    def __init__(s, plant, bus):
+        s.plant, s.bus = plant, bus
+        s.t = {}
+        s.said = []
+
+    def tick(s, cell):
+        w = s.bus.w[cell.name]
+        t = s.bus.now
+        if t < s.t.get(cell.name, 0):
+            return
+        s.t[cell.name] = t + 0.5
+        v = cell.visit
+        ask = any(m.at_wait for m in cell.m.values())
+        if v and not v['opened']:
+            s.said.append(v['say'])
+            w.shut = False
+        elif v and not w.shut:
+            w.shut = True
+        elif v and not w.ok:
+            w.ok = True
+        elif v and not v['done']:
+            cell.done()
+        elif ask:
+            s.said += [m.at_wait for m in cell.m.values() if m.at_wait]
+            cell.done()
+
+
+def world(names, short=0.02, journal=None, folder=None, dt=0.02, seed=1, cells_=None):
+    """Plant, bus, cells and person, ready to be switched on."""
+    cfg = config(names, short, folder)
+    bus = CellBus(cfg, seed, dt)
+    plant = R.Plant(cfg, bus, journal)
+    join(plant, bus)
+    out = {c: cells.Cell(c, plant) for c in names}
+    return plant, bus, out, Person(plant, bus)
+
+
+def join(plant, bus):
+    for w in bus.w.values():
+        w.plant = plant
+    if 'Motors' in bus.w and 'Mill' in bus.w:
+        bus.w['Mill'].air = lambda: bus.w['Motors'].bar
+
+
+def up(plant, bus, dt=0.02, sec=60.0, only=None):
+    """A person switches the cells on: Reset at the cell, Reset and Start on the page."""
+    for w in bus.w.values():
+        w.shut, w.ok = True, True
+    M = [m for m in plant.m.values() if only is None or m.name in only]
+    t = 0.0
+    while t < sec and any(m.state != 'READY' for m in M):
+        for m in M:
+            if m.state in ('SAFE_OFF', 'FAULT', 'NEED_PERSON'):
+                m.reset = m.reset or m.wish <= 0
+            elif m.state == 'STANDBY':
+                m.start = True
+        plant.tick(dt)
+        t += dt
+    return all(m.state == 'READY' for m in M)

@@ -13,7 +13,7 @@ import ast, functools, json, math, operator, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, track
+import runtime as R, jobs, track
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
@@ -58,16 +58,32 @@ def fill(t, par):
 class Ways:
     """Straight pieces between places of all axes of a unit. A move is allowed when both ends lie on the same piece."""
 
-    def __init__(s, names, pieces, rooms=()):
+    def __init__(s, names, pieces, rooms=(), fold=None):
+        """fold: an axis with equal places all round, its first place and the angle between two: the tool disc of the mill."""
         import numpy as np
 
-        s.np, s.names = np, list(names)
+        s.np, s.names, s.fold = np, list(names), fold
+        s.turning = None
+        if fold:
+            i = s.names.index(fold[0])
+            on = lambda p: (*p[:i], s._fold(p[i]), *p[i + 1 :])
+            turns = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) > 1.5]
+            pieces = [(on(a), on(b)) for a, b in pieces if abs(a[i] - b[i]) <= 1.5]
+            s.turning = Ways(names, turns)
+            s.still = {(a, b) for a, b in turns if a == b} | {(a, a) for a, b in turns}
         L = sorted({(tuple(a), tuple(b)) for a, b in pieces if a != b})
         s.P = np.array([a for a, _ in L], float).reshape(-1, len(s.names))
         s.D = np.array([b for _, b in L], float).reshape(-1, len(s.names)) - s.P
         s.L2 = (s.D**2).sum(1)
-        s.rooms = [(np.array(a), np.array(b)) for a, b in rooms]
+        s.rooms = s.boxes(rooms)
         s.graph = None
+
+    def _fold(s, v):
+        v = round(v - s.fold[1], 3) % s.fold[2]
+        return 0.0 if v > s.fold[2] - 0.05 else v
+
+    def boxes(s, rooms):
+        return [tuple(s.np.array([q[n] for n in s.names], float) for q in r) for r in rooms]
 
     def on(s, p, slack):
         """Which pieces pass through this place."""
@@ -78,16 +94,31 @@ class Ways:
         return (abs(s.P + u[:, None] * s.D - p) <= slack).all(1)
 
     def free(s, a, b, slack):
+        if s.fold:
+            n = s.fold[0]
+            far = abs(a[n] - b[n]) > 1.5
+            a, b = a | {n: s._fold(a[n])}, b | {n: s._fold(b[n])}
+            if far:  # the disc turns: only where it turned when it was played
+                w = tuple(slack[k] for k in s.names)
+                at, to = (tuple(q[k] for k in s.names) for q in (a, b))
+                near = lambda p, q: all(abs(x - y) <= z for x, y, z in zip(p, q, w))
+                return s.turning.free(a, b, slack) if at != to and not near(at, to) else any(near(at, p) for p, _ in s.still)
+        return s._free(a, b, slack)
+
+    def _free(s, a, b, slack):
         np = s.np
         a, b, w = (np.array([q[n] for n in s.names], float) for q in (a, b, slack))
         if (abs(a - b) <= w).all():
             return True
         if (s.on(a, w) & s.on(b, w)).any():
             return True
-        return any((lo - w <= p).all() and (p <= hi + w).all() for lo, hi in s.rooms for p in (a,)) and any(
-            (lo - w <= a).all() and (a <= hi + w).all() and (lo - w <= b).all() and (b <= hi + w).all()
-            for lo, hi in s.rooms
-        )
+        N = np.unique(np.vstack([s.P, s.P + s.D]), axis=0) if len(s.P) else np.zeros((0, len(a)))
+        u = ((N - a) @ (b - a)) / ((b - a) ** 2).sum()  # one move over several played pieces that lie in one line
+        j = np.where((abs(a + u[:, None] * (b - a) - N) <= w).all(1) & (u > 0) & (u < 1))[0]
+        L = [a, *N[j[np.argsort(u[j])]], b]
+        if len(L) > 2 and all((s.on(p, w) & s.on(q, w)).any() for p, q in zip(L, L[1:])):
+            return True
+        return any(((lo - w <= a) & (a <= hi + w) & (lo - w <= b) & (b <= hi + w)).all() for lo, hi in s.rooms)
 
     def _graph(s):
         np = s.np
@@ -171,7 +202,11 @@ def pieces(q, unit, lists):
 
 def ways(q, unit):
     if unit not in q['ways']:
-        q['ways'][unit] = Ways(*pieces(q, unit, q['played']))
+        fold = None
+        if q['cell'] == 'Mill':
+            place = jobs.blocks(q)['place']
+            fold = 'Mill/Disc', place[0], place[0] - place[1]
+        q['ways'][unit] = Ways(*pieces(q, unit, q['played']), fold=fold)
     return q['ways'][unit]
 
 
@@ -281,12 +316,15 @@ class Maker:
         if d in ('guard', 'watch'):
             band = {} if v is not None else dict(low=lo if lo is not None else q.get('low', -9e9), high=hi if hi is not None else q.get('high', 9e9))  # fmt: skip
             want = {} if v is None else dict(want=int(v))
-            return [dict(do='guard', what=X, say=s.say(r, q, 1 if v is None else v), **want, **band, **(dict(grace=4.0) if d == 'watch' else {}))]  # fmt: skip
+            more = dict(grace=4.0) if d == 'watch' else dict(allow=float(r['most_s'])) if 'most_s' in r else {}
+            return [dict(do='guard', what=X, say=s.say(r, q, 1 if v is None else v), **want, **band, **more)]
         if d == 'free':
             return [dict(do=d, what=X)]
         if d == 'within':
             return [dict(do=d, what=X, low=lo if lo is not None else q['low'], high=hi if hi is not None else q['high'], most=most, say=s.say(r, q))]  # fmt: skip
         if d == 'dial':
+            if v > q.get('high', 9e9):
+                raise ValueError(q['say'])
             return [dict(do=d, what=X, value=v)]
         if d == 'keep':
             return [dict(do=d, what=X, by=r['value'], low=lo, high=hi)]
@@ -361,26 +399,14 @@ class Maker:
 
 
 def make(q, unit, spec):
-    """The moves and orders of a job. spec: what the queue and the records keep: list, rows, parameters."""
-    m = Maker(q, unit, spec['list'], params(q, spec))
-    rows = JOBS.get(q['cell'], plain)(q, unit, spec)
-    if 'at' in spec:
-        m.at.update(spec['at'])
+    """The moves and orders of a job. spec: what the queue and the records keep: list, rows, parameters. See jobs.py."""
+    m = Maker(q, unit, spec['list'], jobs.params(q, spec))
+    m.at.update(spec.get('at', {}))
     m.edge('start')
-    for r in rows:
+    for r in jobs.rows(q, unit, spec):
         m.row(r)
     m.edge('end')
     return m.done()
-
-
-def plain(q, unit, spec):
-    """The rows as they were played, and the way home."""
-    L = [r for r in q['lists'][spec['list']] if r[7] == unit]
-    a, b = spec.get('rows', (0, len(L)))
-    out = L[a:b]
-    if 'rows' not in spec:
-        out += [[0, 'home', 'way home', dict(to), '', '', '', unit] for job, to in q['links'] if spec['list'] not in q['played'] or re.fullmatch(job, spec['list'])]  # fmt: skip
-    return out
 
 
 # --- one unit of a cell ---
@@ -444,9 +470,10 @@ class Unit(R.Machine):
         cfg['products'] = [job]
         s.end = q['end']
         L = spec['list']
-        s.ways = ways(s.q, s.unit) if L in s.q['played'] else Ways(*pieces(s.q, s.unit, [L]))
-        s.ways = Ways(s.ways.names, [], []) if not len(s.ways.names) else s.ways
-        s.rooms = spec_rooms(s.q, s.unit, spec)
+        s.rooms = jobs.rooms(s.q, s.unit, spec)
+        s.ways = ways(s.q, s.unit) if L in s.q['played'] or L == 'mill' else Ways(*pieces(s.q, s.unit, [L]))
+        s.ways.rooms = s.ways.boxes(s.rooms) if s.q['cell'] == 'Lathe' else []
+        s.last = None
 
     def give(s, job, spec):
         """A new job. '' or why not."""
@@ -478,7 +505,7 @@ class Unit(R.Machine):
         """What a signal shows now, in its own unit. None: no believable value, for example a broken wire."""
         q = s.sig[n]
         k, at = q['kind'], tuple(q['at'])
-        if k in ('di', 'do'):
+        if k == 'di':
             return bool(s.bus.read(at))
         if k == 'turns':
             v, p = bool(s.bus.read(at)), s.pulse.get(n)
@@ -506,7 +533,7 @@ class Unit(R.Machine):
 
     def fail(s, r):
         """Stops with one sentence that says what to do."""
-        v = s.sees(r['what']) if r.get('what') in s.sig else 0
+        v = s.sees(r['what']) if s.sig.get(r.get('what'), {'kind': 'do'})['kind'] not in ('do', 'dial') else 0
         wire = f"{r['what']} gives no signal: its wire is broken or its module is off. Somebody has to check it"
         s.latch = s.latch or (wire if v is None else f"{r['say']} ({r['what']})")
         return False
@@ -520,7 +547,7 @@ class Unit(R.Machine):
                 g['bad'] = 0.0
                 continue
             g['bad'] += s.dt
-            if g['bad'] > BLINK:
+            if g['bad'] > g.get('allow', BLINK):
                 s.fail(g)
                 return s.latch
         return ''
@@ -530,7 +557,7 @@ class Unit(R.Machine):
         if new:
             s.began = s.t
             s.nominal = None
-            if s.sig.get(r.get('what'), {}).get('kind') == 'turns':
+            if r['do'] == 'prove' and s.sig.get(r.get('what'), {}).get('kind') == 'turns':
                 s.pulse.pop(r['what'], None)
         done = getattr(s, '_' + r['do'])(r, new)
         if done and s.re is None:
@@ -549,6 +576,9 @@ class Unit(R.Machine):
 
     def _dial(s, r, new):
         q = s.sig[r['what']]
+        if r['value'] > q.get('high', 9e9):  # the last gate before the output, whoever asked
+            s.bus.dial(tuple(q['at']), 0.0)
+            return s.fail(q | dict(what=r['what']))
         if q['kind'] == 'spindle':
             s.bus.spin(tuple(q['at']), r['value'])
         else:
@@ -759,7 +789,7 @@ class Unit(R.Machine):
                 else:
                     s.bus.write(tuple(q['at']), 'off')
                     s.lit.discard(n)
-        s.regs = {}
+        s.regs, s.guards = {}, {}
 
     # --- moves ---
     def veto(s, to):
@@ -906,15 +936,6 @@ def way_of(w):
     if k not in _WAYS:
         _WAYS[k] = track.Track(w['names'], w['points'], w['feeds'], w['accel'], w.get('corner', 0.02)), w
     return _WAYS[k][0]
-
-
-def room_of(rows, names, start):
-    """The smallest box round all places of these played rows."""
-    at, P = dict(start), []
-    for r in rows:
-        at |= {n: v for n, v in r[3].items() if n in at}
-        P.append({n: at[n] for n in names})
-    return {n: min(p[n] for p in P) for n in names}, {n: max(p[n] for p in P) for n in names}
 
 
 # --- one cell ---

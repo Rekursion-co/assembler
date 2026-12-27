@@ -456,7 +456,7 @@ def build(t):
         signals=sig,
         heaters=heaters(t),
         values=t.values,
-        rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first}),
+        rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
         played=sorted(first),
         lists=lists,

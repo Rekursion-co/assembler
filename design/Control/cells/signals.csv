@@ -51,7 +51,7 @@ Mill,Suction switch,di,,,,,,0,,10,"No air through the filter: it is full, or the
 Mill,Filter thermostat,di,,,,,,,,2,The filter is hotter than 70 C: there may be a fire in it. Keep the hatches shut and call somebody,
 Mill,Bin code 1,di,,,,,,,,2,Put in the chip bin for aluminium and take the other one out,The bin for aluminium shows although steel is on the list: put in the one for steel. If it is in the switch is broken
 Mill,Bin code 2,di,,,,,,,,2,Put in the chip bin for steel and take the other one out,The bin for steel shows although aluminium is on the list: put in the one for aluminium. If it is in the switch is broken
-Mill,Air pressure,di,,,,,,,,5,The air of the mill is gone. The supply stands in the motor cell: look at its pump and at the hose between the cells,
+Mill,Air pressure,di,,,,,,,,180,Too little air for three minutes. The mill has no pump: switch the motor cell on or look at its pump and at the hose between the cells,
 Mill,Water pump run,do,,,,Water pump turns;Spindle water,,,off,8,,
 Mill,Water pump turns,turns,,,,,,0,,8,The water pump does not turn: look at the pump and its drive,The water pump shows turns although it is off: somebody has to check its wire
 Mill,Spindle water,di,,,,,,0,,8,No water flows through the spindle: look at the hoses and fill up the water,The water sensor shows flow although the pump stands: somebody has to check it
@@ -67,7 +67,7 @@ Mill,Tool setter,di,,,,,,,,3,The cutter does not touch the setter: it is broken 
 Mill,Pallet sensor,di,,,,,,,,3,No pallet lies in front of the arm or it lies crooked: look into the store,The level in front of the arm is not empty: look into the store
 Mill,Pallet seated,di,,,,,,,,3,The pallet does not touch the end of the lips: look for chips under it,The sensor shows a pallet on the empty table: look for chips on it
 Mill,Clamp motor current,current,5200,,,,,,,4,The bars do not press the pallet up: look for chips between pallet and lips,The clamp presses although it is open: look for chips
-Motors,Laser source power,dial,10,,,,,,off,,,
+Motors,Laser source power,dial,10,,3.76,,,,off,,The laser was asked for more than 300 W: the job must not run. Somebody has to correct laser_W in the tables,
 Motors,Laser source beam,do,,,,,,,off,,,
 Motors,Laser source ready,di,,,,,,,,10,The laser is not ready: look at its own display,
 Motors,Laser source fault,di,,,,,,,,1,The laser shows no fault signal,The laser reports a fault: read its own display
@@ -77,7 +77,7 @@ Motors,Air dryer and valves cutting air,do,,,,,,,off,,,
 Motors,Air dryer and valves powder air,do,,,,,,,off,,,
 Motors,Air dryer and valves glue air,do,,,,,,,off,,,
 Motors,Air pump motor,spindle,3000,,,,,,off,10,The air pump does not come to its speed: look at the pump and its drive,The air pump still turns although it is off
-Motors,Air pressure,ai,10,7.8,9.9,,,,,600,The air supply has less than 8 bar or more than it may: look at the pump and for a leak. The mill lives from it too,
+Motors,Air pressure,ai,10,7.0,9.5,,,,,180,The air tank has too little air or too much: look at the pump and for a leak. The mill lives from it too,
 Motors,Filter fan speed,dial,3000,,,Filter fan pulses;Suction switch,Filter fan run,,off,8,,
 Motors,Filter fan run,do,,,,,,,off,,,
 Motors,Filter fan pulses,turns,,,,,,0,,8,The filter fan does not turn: look at the fan and its drive,The filter fan shows turns although it is off: somebody has to check its wire
