@@ -422,7 +422,7 @@ def wire_signal(p, d, m, typ, k, kind, text):
             for x in ('5 V', '0 V', 'H1', 'H2', 'H3'):
                 p.w((small, x), (n, x), '', f'angle of {n}', 0.14, 5, 0.02, cable=f'WE {n}')
         t = {'do': 'EN', 'ao': 'SV', 'di': 'PG'}[kind]
-        return p.w((small, t) if kind == 'di' else end, end if kind == 'di' else (small, t), DC, text + (', over 500 ohm: 20 mA give 10 V' if kind == 'ao' else ''), 0.5, 24, 0.02, cable=f'WS {small}')  # fmt: skip
+        return p.w((small, t) if kind == 'di' else end, end if kind == 'di' else (small, t), DC, text + (', over 249 ohm: 20 mA give 5 V' if kind == 'ao' else ''), 0.5, 24, 0.02, cable=f'WS {small}')  # fmt: skip
     if kind == 'di':
         if n == 'Laser source':
             return p.sig(n, text.split(',')[0], end, text, cable='W laser signals')

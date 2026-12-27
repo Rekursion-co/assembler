@@ -445,7 +445,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 444,Spindle motor drive,H1,Spindle motor,H1,WE Spindle motor,core 3,0.14,1.8,5,0.02,0.2,no,angle of Spindle motor
 445,Spindle motor drive,H2,Spindle motor,H2,WE Spindle motor,core 4,0.14,1.8,5,0.02,0.2,no,angle of Spindle motor
 446,Spindle motor drive,H3,Spindle motor,H3,WE Spindle motor,core 5,0.14,1.8,5,0.02,0.2,no,angle of Spindle motor
-447,M2,2,Spindle motor drive,SV,WS Spindle motor drive,core 1,0.5,5.1,24,0.02,0.03,no,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
+447,M2,2,Spindle motor drive,SV,WS Spindle motor drive,core 1,0.5,5.1,24,0.02,0.03,no,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 448,Spindle motor drive,PG,M3,9,WS Spindle motor drive,core 2,0.5,5.1,24,0.02,0.03,no,"pulses, 1 for each turn"
 449,M7,9,Spindle motor drive,EN,WS Spindle motor drive,core 3,0.5,5.1,24,0.02,0.03,no,run
 450,Wire brake,place in,X1C,4,W Wire brake,core 1,0.34,4.1,24,0.02,0.04,no,"pull, 0 to 20 mA"
@@ -497,7 +497,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 496,Filter fan drive,H1,Filter fan,H1,WE Filter fan,core 3,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
 497,Filter fan drive,H2,Filter fan,H2,WE Filter fan,core 4,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
 498,Filter fan drive,H3,Filter fan,H3,WE Filter fan,core 5,0.14,4.4,5,0.02,0.49,no,angle of Filter fan
-499,M2,8,Filter fan drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 10 V, over 500 ohm: 20 mA give 10 V"
+499,M2,8,Filter fan drive,SV,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 500,Filter fan drive,PG,M3,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pulses, 1 for each turn"
 501,M7,11,Filter fan drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 502,XvalvesC,2.1,Air dryer and valves cutting air,+,W Air dryer and valves cutting air,core 1,0.5,4.4,24,0.13,0.19,no,open

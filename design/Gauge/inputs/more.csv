@@ -1,7 +1,7 @@
 item,pieces,usd,how,source
 aluminium,0,5.2,kg,"cut to size, as in design/Mill/inputs/more.csv"
 steel,0,2.6,kg,the same
-plate with master rings,1,397.7,cell,"similar: Sum for five rings DIN 2250 C: ring EUR 60.84 with tax each, Fortis 35 mm on ebay.de read in a search result, plus calibration EUR 23.20 each (Hoffmann page, which hides the price of the ring). Steel plate and step of 14 mm not in it. https://www.hoffmann-group.com/AT/de/hoa/p/484030-25 seen 28 December 2026"
+plate with master rings,1,238.3,cell,"similar: Sum for the three rings of src/program.py, 16, 25 and 40 mm, DIN 2250 C: EUR 60.84 with tax for one (Fortis 35 mm on ebay.de, read in a search result) and EUR 23.20 for its certificate (Hoffmann page, which hides the price of the ring). Five were counted before. The steel plate is not in it. https://www.hoffmann-group.com/AT/de/hoa/p/484030-25 seen 28 December 2026"
 narrow jaws,1,14,cell,"second pair, own part"
 second tray set,1,60,cell,"four more trays with mats, so that parts wait outside. Own parts"
 step drive D4,1,38.97,cell,"similar: Our own board D4 from electronics/D4: US$38.97 at a board house, from its parts list read on 2026-12-26. I checked four main parts on lcsc.com, three agree. The bare board and the assembly are similar prices. https://www.lcsc.com/product-detail/C2970837.html seen 28 December 2026"

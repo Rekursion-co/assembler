@@ -575,7 +575,8 @@ def main():
     m2 = sum(a['m2'] for a in A)
     paid = next(float(r['quantity']) for r in R if r['item'] == 'Clear anodising')
     n, blind = selftest(R, limits, links, exists, mech, order)
-    tried = rd('inputs/trial_parts.csv')
+    # T1 to T20 belong to the whole line. P12 to P33 are trials of the cells, which only design/FirstLine buys
+    tried = [t for t in rd('inputs/trial_parts.csv') if t['trial'].startswith('T')]
     for r in R:
         t = [t for t in tried if t['group'] == r['group'] and re.fullmatch(t['match'], r['item'].split(': ')[0])]
         r['trial'] = ' '.join(x['trial'] for x in t)
