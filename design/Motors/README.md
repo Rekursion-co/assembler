@@ -1,6 +1,6 @@
 # The motor cell
 
-A cell inside the Assembler that makes the motors of the Assembler: 339 of them, from sheet steel, copper wire, magnets, bearings and chips. That includes the motors of the [mill cell](../Mill/README.md), of the [extractors](../Extractor/README.md) and of the next motor cell. **It has only been simulated. Nothing has been built, and no motor has turned yet.** Do not order parts from these files.
+A cell inside the Assembler that makes the motors of the Assembler: 373 of them, from sheet steel, copper wire, magnets, bearings and chips. That includes the motors of the [mill cell](../Mill/README.md), of the [lathe cell](../Lathe/README.md), of the [gauge cell](../Gauge/README.md), of the [axis cell](../Axis/README.md) with its [lift](../Lift/README.md), of the [extractors](../Extractor/README.md) and of the next motor cell. **It has only been simulated. Nothing has been built, and no motor has turned yet.** Do not order parts from these files.
 
 ![Computer drawing of the motor cell without its roof and front walls](../../docs/media/motor-cell.jpg)
 
@@ -22,15 +22,15 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 
 | Motor | Replaces | Holding torque, unlucky motor | Pieces |
 |---|---|---|---|
-| M42, M42B with brake | step motors of 42 mm | 0.47 Nm | 205 |
-| M42P, 24 mm long | short step motor of 42 mm, winding station | 0.16 Nm | 9 |
-| M57, M57B with brake | step motors of 57 mm | 1.49 Nm | 15 |
+| M42, M42B with brake | step motors of 42 mm | 0.47 Nm | 217 |
+| M42P, 24 mm long | short step motor of 42 mm, winding station | 0.16 Nm | 17 |
+| M57, M57B with brake | step motors of 57 mm | 1.49 Nm | 19 |
 | M60, M60B with brake | servos of 100 and 400 W | 1.42 Nm | 7 |
-| M60F, up to 12,000 rpm | motors inside bought extractors | 0.79 Nm | 3 |
-| M60S, up to 24,000 rpm | motor inside a bought spindle | 0.77 Nm | 1 |
-| M36 | pumps, fans and worm gear motors | 0.080 Nm | 32 |
+| M60F, up to 12,000 rpm | motors inside bought extractors | 0.79 Nm | 4 |
+| M60S, up to 24,000 rpm | motor inside a bought spindle | 0.77 Nm | 2 |
+| M36 | pumps, fans and worm gear motors | 0.080 Nm | 38 |
 | M20 | hollow shaft motor, label roll, slides of the winding station | 0.019 Nm | 6 |
-| M15, M15L | motors in 57 small actuators and 4 grippers | 0.018 and 0.032 Nm | 61 |
+| M15, M15L | motors in 57 small actuators and 4 grippers | 0.018 and 0.032 Nm | 63 |
 
 "Unlucky" means a wider air gap, weaker magnets, more losses, and a model that is 10 % too good. All curves: [made.csv](data/made.csv) and [motors.csv](data/motors.csv).
 
@@ -41,10 +41,10 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
 | Does anything in the cell collide? | No, in 8,516 moves for ten motors, with the other stations at work |
-| How long does one set take? | 13 days with 8 % scrap. The goal is 27 days |
+| How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
 | What does it cost? | Material for the 295 motors of the line about US$6,700 against US$14,100 for bought motors. The cell costs about US$10,200 |
-| Does the line stay below its price limit? | Yes, with only US$400 to spare, and the laser has no quote |
+| Does the line stay below its price limit? | No. With this cell it costs US$2,200 more than the limit, and the laser has no quote ([F111](../../planning/findings.csv)) |
 
 The magnetic model is within 10 % of a published motor and within 6 % of a field calculation with Elmer ([proof/](proof)).
 

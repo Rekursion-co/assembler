@@ -22,8 +22,8 @@ def main():
         kind, *v = b.split()
         more.append((dict(zip(('x0', 'y0', 'z0', 'x1', 'y1', 'z1', 'r'), v + ['0'])) | {'shape': kind}, TRAY))
     motor.draw(HOME.parents[1] / 'docs/media/tray-lift.jpg', HIDE, [
-        ((1196, -300, 985), 'full tray'), ((1450, -500, 2350), 'mast'), ((1535, -512, 1600), 'screw that holds itself'), ((1535, -512, 210), 'motor with brake'),
-        ((1535, -512, 740), 'nut and catch nut'), ((1360, -560, 600), 'slide'), ((1196, -970, 1000), 'door'),
+        ((1196, -250, 985), 'full tray'), ((1450, -500, 2350), 'mast'), ((1535, -437, 1600), 'screw that holds itself'), ((1535, -437, 210), 'motor with brake'),
+        ((1535, -437, 740), 'nut and catch nut'), ((1360, -437, 600), 'slide'), ((1196, -780, 1000), 'door'),
     ], HOME, (32, 20), more, halo=True)  # fmt: skip
 
 

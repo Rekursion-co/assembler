@@ -10,22 +10,22 @@ The line itself. Trays travel past these stations.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102, F132, F142 |
+| [N01](../design/Machines/N01/README.md) Lift and shuttle | Carries trays between all machines on a mast with a 1.8 m lift and a moving fork. | 90 | 6 | E1 | F98, F102, F132, F142, F156 |
 | [N02](../design/Machines/N02/README.md) Dock bay | Receives a tray from the shuttle, locks it and proves that it sits on all three feet. | 29 | 1 | E1 | F132 |
-| [N03](../design/Machines/N03/README.md) Sheet feeder | Peels one sheet off a stack, weighs it and lays it on the dock. | 29 | 2 | E1 |  |
+| [N03](../design/Machines/N03/README.md) Sheet feeder | Peels one sheet off a stack, weighs it and lays it on the dock. | 29 | 2 | E1 | F156 |
 | [N04](../design/Machines/N04/README.md) Sheet aligner | Pushes a sheet against two edges, measures it and locks it on its carrier. | 31 | 5 | E1 |  |
-| [N05](../design/Machines/N05/README.md) Tool changer | Takes a used cutter out of the spindle and puts a new one in. | 49 | 3 | E1 |  |
+| [N05](../design/Machines/N05/README.md) Tool changer | Takes a used cutter out of the spindle and puts a new one in. | 49 | 3 | E1 | F156 |
 | [N06](../design/Machines/N06/README.md) Chip shaker | Grips a part, turns it over and sweeps the chips out of it. | 27 | 4 | E1 | F15 |
 | [N07](../design/Machines/N07/README.md) Lead maker | Feeds wire, cuts it, strips both ends and crimps a terminal on each. | 43 | 10 | E1 | F43, F122 |
 | [N08](../design/Machines/N08/README.md) Placing machine | Takes small electronic parts from tape by vacuum, turns them and places them on a board. | 64 | 6 | E1 | F15, F20, F38, F54 |
-| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54, F97, F104, F132 |
-| [N10](../design/Machines/N10/README.md) Part release station | Bends a flexible print sheet until the finished part lets go, then cleans the sheet. | 34 | 6 | E1 | F132 |
+| [N09](../design/Machines/N09/README.md) Soldering oven | Heats one board through its soldering curve, cools it and checks the joints. | 51 | 4 | E1 | F30, F39, F54, F97, F104, F132, F156 |
+| [N10](../design/Machines/N10/README.md) Part release station | Bends a flexible print sheet until the finished part lets go, then cleans the sheet. | 34 | 6 | E1 | F132, F156 |
 | [N11](../design/Machines/N11/README.md) Screwdriver | Takes small screws from a feeder by vacuum, finds the thread and drives them. | 30 | 4 | E1 | F20, F42 |
 | [N12](../design/Machines/N12/README.md) Lifting legs | Raises and lowers a heavy machine evenly on four synchronised screw jacks. | 32 | 0 | E1 |  |
 | [N13](../design/Machines/N13/README.md) Rail setting jig | Lays two halves and a rail against a master and clamps them so that a new machine is straight. | 34 | 1 | E1 | F132 |
-| [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20 |
-| [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 40 | 4 | E1 | F140 |
-| [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54 |
+| [N14](../design/Machines/N14/README.md) Panel handler | Lifts frame panels by vacuum, seats them for joining and carries the result away. | 42 | 3 | E1 | F20, F156 |
+| [N15](../design/Machines/N15/README.md) Coolant station | Weighs a coolant pouch, connects it without drips, doses it and takes the waste back. | 40 | 4 | E1 | F140, F156 |
+| [N16](../design/Machines/N16/README.md) Paste printer | Clamps a board under a stencil, prints solder paste and measures its height. | 51 | 8 | E1 | F18, F47, F54, F156, F163 |
 | [N17](../design/Machines/N17/README.md) Tray port | Passes trays through a closed gate between the room and the line. | 28 | 5 | E1 |  |
 | [N18](../design/Machines/N18/README.md) Board loader | Takes boards through a small air lock and presents them to printer, placer and oven. | 72 | 7 | E1 |  |
 | [N19](../design/Machines/N19/README.md) Tray sealer | Peels the old label, turns the lid locks and puts a new serial label on. | 46 | 7 | E1 |  |
@@ -37,8 +37,8 @@ Turn raw metal and plastic into parts.
 
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
-| [H-Assembly-jig](../design/Machines/H-Assembly-jig/README.md) Frame splice jig | Pulls two frame pieces together with a keyed splice and drives its captive screws in quarter turns. | 35 | 6 | E1 | F130 |
-| [H-Datum-fixture](../design/Machines/H-Datum-fixture/README.md) Pallet datum fixture | Lifts a machining pallet by vacuum, finds its zero points and compares it with a reference. | 30 | 2 | E1 | F47, F130, F140 |
+| [H-Assembly-jig](../design/Machines/H-Assembly-jig/README.md) Frame splice jig | Pulls two frame pieces together with a keyed splice and drives its captive screws in quarter turns. | 35 | 6 | E1 | F130, F156 |
+| [H-Datum-fixture](../design/Machines/H-Datum-fixture/README.md) Pallet datum fixture | Lifts a machining pallet by vacuum, finds its zero points and compares it with a reference. | 30 | 2 | E1 | F47, F130, F140, F156 |
 | [H-Finger-jig](../design/Machines/H-Finger-jig/README.md) Gripper finger tester | Pushes and pulls new gripper fingers and proves that their pads hold. | 30 | 3 | E1 |  |
 | [H-Finishing](../design/Machines/H-Finishing/README.md) Edge finisher | Scrapes the burr off both edges of a plate and catches the chips in a sealed box. | 22 | 3 | E1 | F122 |
 | [H-Form-press](../design/Machines/H-Form-press/README.md) Sheet folding press | Picks one sheet, seats it on two edges, clamps it and folds it by wiping. | 41 | 4 | E1 | F130 |

@@ -4,7 +4,7 @@ A small robot that puts the straight axes of the machines together: rail, carria
 
 ![Computer drawing of the axis cell without its housing: four legs, a table with two places for trays, a portal with gripper, two screwdrivers and a probe, and the hook that fetches a tray from the lift](../../docs/media/axis-cell.jpg)
 
-It stands in the south-west over the crane of [N18](../Machines/N18/README.md), 2 m above the floor, where nothing stood before. A lift outside the guard brings the trays up (`design/Lift`). It weighs 81 kg, and 107 kg with two full trays.
+It stands in the south-west over the crane of [N18](../Machines/N18/README.md), 2 m above the floor, where nothing stood before. A [lift](../Lift/README.md) outside the guard brings the trays up. It weighs 81 kg, and 107 kg with two full trays.
 
 ## Why this comes next
 
@@ -93,7 +93,7 @@ It works with the bought parts that the plan of a line has today and with our ow
 | | US$ |
 |---|---:|
 | The cell, with freight and 20 % reserve | 3,478 |
-| What the lift costs more so that it reaches this cell | 490 |
+| The lift for its trays | 490 |
 | Bits, grease and wipes for one line | 55 |
 
 What a line pays for work, with the cheapest crew that is ready in 30 days in 19 of 20 plans. Both sides may choose their crew:
@@ -162,5 +162,5 @@ cargo run --release -- axis stiff              # how far the tools give, and how
 - Hours for the axes: `MIN` in `design/src/mechs.py` and [time.csv](../Stages/time.csv). They are estimates too
 - Torque for rail screws: table of a rail maker (THK), M3 1.96 Nm in steel and 0.98 Nm in aluminium, M4 4.12 and 2.06 Nm
 - Gear 10:1 for a 42 mm motor: 5 Nm at most, US$35 with a motor (ozrobotics.com, 17HS15-1584S-MG10)
-- The lift: `design/Lift` of the same round. Its price is shared, this is the part of the axis cell
+- The lift: [design/Lift](../Lift/README.md)
 - Every other value has its reason in [process.csv](inputs/process.csv). Where it says guess or assumption, nobody has measured it
