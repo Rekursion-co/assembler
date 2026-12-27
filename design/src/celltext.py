@@ -92,6 +92,23 @@ def buying(B):
     return L
 
 
+def replaced(B):
+    """{cell: US$} of the lump sums in the lists of the cells that the new list takes the place of."""
+    out = C.Counter()
+    for r in celldevices.rd('inputs/cell_replaces.csv'):
+        row = next((q for q in celldevices.rd(r['table']) if q['item'] == r['item']), None)
+        if not row:
+            continue  # it is gone already
+        out[r['cell']] += float(row['usd']) * float(row.get('pieces') or 1)
+    # the price of the motor cell counts one bought drive for four step motors, and a drive with each small motor
+    p = next(p for p in B['plans'] if p.cell.name == 'Motors')
+    steps = sum(d['material'] in celldevices.STEP for d in p.cell.parts if d['make'] == 'buy')
+    out['Motors'] += -(-steps // 4) * float(B['prices']['CL57E-4A']['usd'])
+    small = 'small drive for a motor without brushes'
+    out['Motors'] += sum(d['item'] == small for d in p.cell.devices) * float(B['prices'][small]['usd'])
+    return out
+
+
 def wires_by_cable(W):
     R = {}
     for w in W:
@@ -134,6 +151,10 @@ def cell(B, p, n):
         T += [f'- Wheel: limit {s("large_rpm_max"):g} 1/min, and {s("small_rpm_max"):g} 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.']  # fmt: skip
     if c == 'Gauge':
         T += gauge()
+    ask = [(d['name'], d['safe_state'][3:] or 'no start', d['signal'].split(',')[0]) for d in p.cell.devices if d['safe_state'].startswith('0: ') and d['name'] != 'Cell may run' or 'code' in d['name'] and d['kind'] == 'limit']  # fmt: skip
+    if ask:
+        T += ['', '### What the program has to ask', '', 'These signals are not part of the safety circuit. The program reads them before each start and while the cell works, and stops the cell itself.', '']  # fmt: skip
+        T += table([(n, s_, w) for n, s_, w in ask], ('signal', 'without it', 'what it tells'))
     T += ['', '[logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.', '']  # fmt: skip
     T += ['## Order of work', '']
     T += [f'{i}. {x}' for i, x in enumerate((
@@ -232,6 +253,7 @@ def shared(B):
     by = C.Counter()
     for r in buy:
         by[r['cell']] += r['usd']
+    gone = replaced(B)
     rows = [(c['cell'] if c['circuit'] != 'FB50' else 'laser', c['phase']) for c in B['circuits']]
     laser = next(c for c in B['circuits'] if c['circuit'] == 'FB50')
     own, four = sum(usd(k) for _, k in cellsafe.MODULES), 4 * usd('MI8O2') + usd('MV0')
@@ -249,7 +271,7 @@ def shared(B):
         '',
         f'- "At their limit" means every supply gives all it can and the laser takes 2.8 kW, all at once. The fullest phase then has {top:.1f} A. '
         + (
-            f'That is under the breaker of {limit:g} A in the building and under the filter of 36 A. **No rule is needed that keeps two things from running together.**'
+            f'That is under the breaker of {limit:g} A in the building and under the filter of 36 A. **No rule is needed that keeps two things from running together.** The margin is only {limit - top:.1f} A. The laser stands in it with its full {laser["full_A"]:.1f} A, although a resistor holds it at about {laser["load_A"]:.1f} A.'
             if top < limit
             else f'**That is above the breaker of {limit:g} A in the building: laser and mill must not run at full power together.**'
         ),
@@ -278,9 +300,9 @@ def shared(B):
         '',
         '## What it costs',
         '',
-        *table([(k, f'{v:,.0f}') for k, v in by.items()] + [('**sum**', f'**{sum(by.values()):,.0f}**')], ('for', 'US$')),
+        *table([(k, f'{v:,.0f}', f'{gone[k]:,.0f}', f'{v - gone[k]:,.0f}') for k, v in by.items()] + [('**sum**', f'**{sum(by.values()):,.0f}**', f'{sum(gone.values()):,.0f}', f'**{sum(by.values()) - sum(gone.values()):,.0f}**')], ('for', 'new list, US$', 'takes the place of, US$', 'more than before, US$')),
         '',
-        f'[buying.csv](buying.csv) has every line. {sum(r["usd"] for r in buy if r["basis"] == "guess") / sum(by.values()) * 100:.0f} % of the sum is guessed. Freight and tax are not in it. Some lines replace a lump sum in inputs/more.csv of a cell, see the column item there.',
+        f'[buying.csv](buying.csv) has every line. {sum(r["usd"] for r in buy if r["basis"] == "guess") / sum(by.values()) * 100:.0f} % of the sum is guessed. Freight and tax are not in it. [cell_replaces.csv](../../inputs/cell_replaces.csv) names the lines of the cells that fall away.',
         '',
     ]  # fmt: skip
     return '\n'.join(T)

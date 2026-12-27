@@ -37,42 +37,38 @@ cells cabinet,Gauge F1:3,fuse terminal,71.0,144,8.2,62,57
 cells cabinet,Gauge F1:4,fuse terminal,79.2,144,8.2,62,57
 cells cabinet,Gauge F1:5,fuse terminal,87.4,144,8.2,62,57
 cells cabinet,Gauge F1:6,fuse terminal,95.6,144,8.2,62,57
-cells cabinet,Gauge F1:bar,fuse terminal,103.8,144,8.2,62,57
-cells cabinet,Gauge F2:1,fuse terminal,112.0,144,8.2,62,57
-cells cabinet,Gauge F2:2,fuse terminal,120.2,144,8.2,62,57
-cells cabinet,Gauge F2:3,fuse terminal,128.4,144,8.2,62,57
-cells cabinet,Gauge F2:4,fuse terminal,136.6,144,8.2,62,57
-cells cabinet,Gauge F2:bar,fuse terminal,144.8,144,8.2,62,57
-cells cabinet,Gauge F3:1,fuse terminal,153.0,144,8.2,62,57
-cells cabinet,Gauge F3:2,fuse terminal,161.2,144,8.2,62,57
-cells cabinet,Gauge F3:bar,fuse terminal,169.4,144,8.2,62,57
-cells cabinet,Gauge F3:zero 1,fuse terminal,177.6,144,8.2,62,57
-cells cabinet,Gauge F3:zero 2,fuse terminal,185.8,144,8.2,62,57
-cells cabinet,Gauge F3:zero bar,fuse terminal,194.0,144,8.2,62,57
-cells cabinet,Gauge X1C:1,terminal,202.2,144,5.2,45,45
-cells cabinet,Gauge X1C:2,terminal,207.4,144,5.2,45,45
-cells cabinet,Gauge X1C:3,terminal,212.6,144,5.2,45,45
-cells cabinet,Gauge X1C:4,terminal,217.8,144,5.2,45,45
-cells cabinet,Gauge X1C:5,terminal,223.0,144,5.2,45,45
-cells cabinet,Gauge X1C:6,terminal,228.2,144,5.2,45,45
-cells cabinet,Gauge X1C:7,terminal,233.4,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:1,terminal,238.6,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:2,terminal,243.8,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:3,terminal,249.0,144,5.2,45,45
-cells cabinet,Gauge XbrakesC:4,terminal,254.2,144,5.2,45,45
-cells cabinet,Gauge XdrivesC:1,terminal,259.4,144,5.2,45,45
-cells cabinet,Gauge XmodulesC:1,terminal,264.6,144,5.2,45,45
-cells cabinet,Gauge XmodulesC:2,terminal,269.8,144,5.2,45,45
-cells cabinet,Gauge XmodulesC:3,terminal,275.0,144,5.2,45,45
-cells cabinet,Gauge XoutputsC:1,terminal,280.2,144,5.2,45,45
-cells cabinet,Gauge XoutputsC:2,terminal,285.4,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:1,terminal,290.6,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:2,terminal,295.8,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:3,terminal,301.0,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:4,terminal,306.2,144,5.2,45,45
-cells cabinet,Gauge XsensorsC:5,terminal,311.4,144,5.2,45,45
-cells cabinet,Gauge XvalvesC:1,terminal,316.6,144,5.2,45,45
-cells cabinet,Gauge XvalvesC:2,terminal,321.8,144,5.2,45,45
+cells cabinet,Gauge F2:1,fuse terminal,103.8,144,8.2,62,57
+cells cabinet,Gauge F2:2,fuse terminal,112.0,144,8.2,62,57
+cells cabinet,Gauge F2:3,fuse terminal,120.2,144,8.2,62,57
+cells cabinet,Gauge F2:4,fuse terminal,128.4,144,8.2,62,57
+cells cabinet,Gauge F3:1,fuse terminal,136.6,144,8.2,62,57
+cells cabinet,Gauge F3:2,fuse terminal,144.8,144,8.2,62,57
+cells cabinet,Gauge F3:zero 1,terminal,153.0,144,5.2,45,45
+cells cabinet,Gauge F3:zero 2,terminal,158.2,144,5.2,45,45
+cells cabinet,Gauge X1C:1,terminal,163.4,144,5.2,45,45
+cells cabinet,Gauge X1C:2,terminal,168.6,144,5.2,45,45
+cells cabinet,Gauge X1C:3,terminal,173.8,144,5.2,45,45
+cells cabinet,Gauge X1C:4,terminal,179.0,144,5.2,45,45
+cells cabinet,Gauge X1C:5,terminal,184.2,144,5.2,45,45
+cells cabinet,Gauge X1C:6,terminal,189.4,144,5.2,45,45
+cells cabinet,Gauge X1C:7,terminal,194.6,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:1,terminal,199.8,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:2,terminal,205.0,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:3,terminal,210.2,144,5.2,45,45
+cells cabinet,Gauge XbrakesC:4,terminal,215.4,144,5.2,45,45
+cells cabinet,Gauge XdrivesC:1,terminal,220.6,144,5.2,45,45
+cells cabinet,Gauge XmodulesC:1,terminal,225.8,144,5.2,45,45
+cells cabinet,Gauge XmodulesC:2,terminal,231.0,144,5.2,45,45
+cells cabinet,Gauge XmodulesC:3,terminal,236.2,144,5.2,45,45
+cells cabinet,Gauge XoutputsC:1,terminal,241.4,144,5.2,45,45
+cells cabinet,Gauge XoutputsC:2,terminal,246.6,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:1,terminal,251.8,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:2,terminal,257.0,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:3,terminal,262.2,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:4,terminal,267.4,144,5.2,45,45
+cells cabinet,Gauge XsensorsC:5,terminal,272.6,144,5.2,45,45
+cells cabinet,Gauge XvalvesC:1,terminal,277.8,144,5.2,45,45
+cells cabinet,Gauge XvalvesC:2,terminal,283.0,144,5.2,45,45
 "cells cabinet, right wall",Gauge Cutter motor drive,small drive,30,86,76,118,35
 "cells cabinet, right wall",Gauge Brush motor drive,small drive,111,86,76,118,35
 "cells cabinet, right wall",Gauge M1,module,106,239,71,91,60

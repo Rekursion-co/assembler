@@ -273,11 +273,13 @@ def layout(B):
     for p in B['plans']:
         c = p.cell.name
         for t in terminals(p, p.numbered):
-            if t['strip'] in ('XA', 'X0C', 'PE', 'PEC') or t['strip'].startswith('PE'):
+            if t['strip'] in ('XA', 'X0C', 'PE', 'PEC') or t['terminal'] in ('bar', 'zero bar'):
                 continue
             place = cellcabinet.CF if t['stands_in'] == cellcabinet.CF else next(n for n in B['shelves'] if n.startswith(c + ':'))  # fmt: skip
             name = f"{c} {t['strip']}:{t['terminal']}" if place == cellcabinet.CF else f"{t['strip']}:{t['terminal']}"
-            seen[place].append((name, 'fuse terminal' if t['strip'].startswith('F') else 'terminal'))
+            seen[place].append(
+                (name, 'fuse terminal' if t['strip'].startswith('F') and t['terminal'].isdigit() else 'terminal')
+            )
     for t in range(B['safe']['strip']):
         seen[cellcabinet.CF].append((f'XA:{t + 1}', 'terminal'))
     zeros = sum(w[e] == 'X0C' for p in [*B['plans'], B['common']] for w in p.numbered for e in ('from_device', 'to_device'))  # fmt: skip

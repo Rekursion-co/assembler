@@ -27,6 +27,18 @@ These found no room there and stand in the cells cabinet: G1, G2, G3, M2, M3, M4
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
 - Wheel: limit 4400 1/min, and 17600 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.
 
+### What the program has to ask
+
+These signals are not part of the safety circuit. The program reads them before each start and while the cell works, and stops the cell itself.
+
+| signal | without it | what it tells |
+|---|---|---|
+| Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
+| Tray code 1 | no start | 1 when the tray for grinding steel stands in |
+| Tray code 2 | no start | 1 when the tray for turning aluminium stands in |
+| Coolant flow | no grinding | 1 while coolant flows |
+| Turret pin sensor | no cut | 1 when the pin stands in its hole |
+
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
 ## Order of work

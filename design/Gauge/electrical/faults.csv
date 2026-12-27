@@ -215,7 +215,7 @@ Contact board 3:6 touches X24B:+ (24 V),no,,at the next start
 Contact board 4:4 touches X24B:+ (24 V),no,,at the next start
 Contact board 4:6 touches X24B:+ (24 V),no,,at the next start
 Open button:11 touches X24B:+ (24 V),no,,only by the yearly test of every contact
-Open button:12 touches X24B:+ (24 V),no,the cell does not stop; the hatch stays locked,when this part is used next
+Open button:12 touches X24B:+ (24 V),no,the hatch stays locked; the cell does not stop,when this part is used next
 Open button:13 touches X24B:+ (24 V),no,the hatch stays locked,at the next start
 Open button:14 touches X24B:+ (24 V),no,the hatch stays locked,when this part is used next
 Lock:E1 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next

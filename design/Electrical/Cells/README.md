@@ -16,7 +16,7 @@ Its place is an assumption: outside the right end of the guard, middle at x 6250
 
 Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3, supply of the safety circuit on L1.
 
-- "At their limit" means every supply gives all it can and the laser takes 2.8 kW, all at once. The fullest phase then has 31.5 A. That is under the breaker of 32 A in the building and under the filter of 36 A. **No rule is needed that keeps two things from running together.**
+- "At their limit" means every supply gives all it can and the laser takes 2.8 kW, all at once. The fullest phase then has 31.5 A. That is under the breaker of 32 A in the building and under the filter of 36 A. **No rule is needed that keeps two things from running together.** The margin is only 0.5 A. The laser stands in it with its full 12.2 A, although a resistor holds it at about 4.6 A.
 - The program holds the laser at 300 W of light, about 4.6 A. The wires, the breaker and the contactors stand the full 2.8 kW.
 - The filter FN3280H-36-33 of planning/swaps.csv is enough. The breaker of the building has to be 32 A, C curve, three phases with N.
 - The feed to this cabinet has a breaker of its own, C32 3P+N, in the power cabinet between the filter and the contactors of the line. So a stop of the line does not cut it by force: the cells stop over their own contactors.
@@ -47,13 +47,13 @@ The cells cabinet has 2 fans of 55 m³/h.
 
 ## What it costs
 
-| for | US$ |
-|---|---|
-| Motors | 2,803 |
-| Mill | 2,053 |
-| Lathe | 1,968 |
-| Gauge | 1,398 |
-| all four | 4,711 |
-| **sum** | **12,934** |
+| for | new list, US$ | takes the place of, US$ | more than before, US$ |
+|---|---|---|---|
+| Motors | 2,803 | 1,528 | 1,275 |
+| Mill | 2,053 | 1,214 | 840 |
+| Lathe | 1,968 | 1,211 | 757 |
+| Gauge | 1,398 | 593 | 805 |
+| all four | 4,574 | 0 | 4,574 |
+| **sum** | **12,797** | 4,546 | **8,251** |
 
-[buying.csv](buying.csv) has every line. 22 % of the sum is guessed. Freight and tax are not in it. Some lines replace a lump sum in inputs/more.csv of a cell, see the column item there.
+[buying.csv](buying.csv) has every line. 21 % of the sum is guessed. Freight and tax are not in it. [cell_replaces.csv](../../inputs/cell_replaces.csv) names the lines of the cells that fall away.

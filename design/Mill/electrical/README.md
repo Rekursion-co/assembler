@@ -28,6 +28,20 @@ These found no room there and stand in the cells cabinet: G1, G2, KB.
 - Open: press the open button beside the hatch. The cell stops. 50 s after the contactors have dropped the lock can get current: press the button again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
 
+### What the program has to ask
+
+These signals are not part of the safety circuit. The program reads them before each start and while the cell works, and stops the cell itself.
+
+| signal | without it | what it tells |
+|---|---|---|
+| Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
+| Air pressure | no start and no tool change | 1 above 6 bar on the side of the mill |
+| Suction switch | no cut | 1 while air flows through the filter |
+| Bin code 1 | no start | 1 when the bin for aluminium stands in |
+| Bin code 2 | no start | 1 when the bin for steel stands in |
+| Tool held | the spindle must not turn | 1 while the drawbar stands high and holds a tool |
+| Spindle water | the spindle stops | 1 while water flows |
+
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
 ## Order of work

@@ -51,6 +51,17 @@ What the mechanics have and what they still need:
 - Needed: a small lip or brush above the springs. They sit at the lower edge, where chips fall.
 - Needed: a hatch that is open by more than 2 mm must leave the springs. Set their stroke when the board is drawn.
 
+### What the program has to ask
+
+These signals are not part of the safety circuit. The program reads them before each start and while the cell works, and stops the cell itself.
+
+| signal | without it | what it tells |
+|---|---|---|
+| Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
+| Suction switch | cutter and brush stop | 1 while the fan draws air through the cassette |
+| Cassette code 1 | no start | 1 when the cassette for aluminium is in |
+| Cassette code 2 | no start | 1 when the cassette for steel is in |
+
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
 ## Order of work

@@ -207,7 +207,8 @@ class Plant:
         d, t = next(iter(x)).split(':')
         if t != 'out' or s.hung('sensor', d) is not None:
             return 0.0
-        feed = n.get((d, '+'), frozenset()) & {'A14:5', 'A14:9'} and n.get((d, '-'), frozenset()) & {'A14:6', 'A14:10'}
+        plus, zero = (n.get((d, k), frozenset()) for k in '+-')
+        feed = plus & {'A14:5', 'A14:9'} and zero & {'A14:6', 'A14:10'} and not plus & zero and not zero & PLUS
         return s.rpm / 60 * s.c.teeth if feed else 0.0
 
     def bits(s, n):
@@ -597,7 +598,7 @@ def heat(rows=None, contacts=None):
             for d, tt in limit.items():
                 if len(tt) == 2 and (zone[d] != hot or (kind, what) == ('welded', d)):
                     pairs.append(tuple((d, t) for t in sorted(tt)))
-            plus = [e for p in pairs for e in p if e[0].startswith('Xheater')]
+            plus = [e for p in pairs for e in p if e[0].startswith('Xlimits')]  # the comb of the fuse for these coils
             pairs += [(plus[0], e) for e in plus]
             if kind == '24 V':
                 pairs.append((what[1], plus[0]))

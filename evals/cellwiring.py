@@ -63,9 +63,12 @@ class Joined:
             s.join(a, b)
 
     def top(s, p):
-        while s.up.get(p, p) != p:
-            p = s.up[p]
-        return p
+        q = p
+        while s.up.get(q, q) != q:
+            q = s.up[q]
+        while s.up.get(p, p) != q:  # the next question goes straight there
+            s.up[p], p = q, s.up.get(p, p)
+        return q
 
     def join(s, a, b):
         a, b = s.top(a), s.top(b)
@@ -296,7 +299,7 @@ def check(T):
             if t['strip'].startswith(('XA', 'X0C', 'PE')):
                 continue
             n = f"{t['strip']}:{t['terminal']}"
-            if not {n, f'{c} {n}'} & {i['device'] for i in T[c]['layout']} and t['terminal'] not in ('bar', 'zero bar') and 'zero' not in t['terminal']:  # fmt: skip
+            if not {n, f'{c} {n}'} & {i['device'] for i in T[c]['layout']} and t['terminal'] not in ('bar', 'zero bar'):  # fmt: skip
                 say(c, f'terminal {n} stands in no cabinet')
         use = C.Counter()
         for w in T[c]['wires']:

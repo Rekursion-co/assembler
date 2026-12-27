@@ -31,6 +31,16 @@ These found no room there and stand in the cells cabinet: Filter fan drive, G1, 
 - The housing is meant to make the source a class 1 product after IEC 60825-1. Whether it does is for the laser safety officer to say.
 - Heaters: the limit of the temperature controllers opens one contactor, two thermostats with a reset by hand open the other.
 
+### What the program has to ask
+
+These signals are not part of the safety circuit. The program reads them before each start and while the cell works, and stops the cell itself.
+
+| signal | without it | what it tells |
+|---|---|---|
+| Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
+| Laser has mains | no beam is asked | 1 while both laser contactors are closed |
+| Suction switch | no cut and no grinding | 1 while the filter fan draws air |
+
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
 ## Order of work
