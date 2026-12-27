@@ -390,7 +390,7 @@ no,name,group,make,material,size,kg,usd,note
 389,Finger 2,finger 2,mill,EN AW-6082,8x20x61,0.0264,,
 390,Port tray,base,print,PETG,106x196x25,0.55,,"kits for eight motors: caps, shafts, magnets, bearings, boards, screws"
 391,Floor plate,base,mill,EN AW-6082,1088x610x8,14.3355,,
-392,Laser source,base,buy,fibre laser 300 W,482x420x180,22.0,6024,
+392,Laser source,base,buy,fibre laser 800 W,288x257x129.5,12.0,2036,
 393,Cell cabinet,base,buy,cabinet 600x400x210,600x210x400,14.0,112,
 394,Cabinet frame,base,mill,EN AW-6082,644x230x612,15.2021,,
 395,Filter box,base,buy,filter box,300x300x500,7.0,111.9,
@@ -400,4 +400,5 @@ no,name,group,make,material,size,kg,usd,note
 399,Air pump cradle,base,mill,EN AW-6082,252x128x28,2.4386,,
 400,Air tank,base,buy,air tank 5 l,400x100x100,3.0,185.7,
 401,Air dryer and valves,base,buy,air dryer and valve set,120x110x200,0.9,32.13,
-402,Riser,base,print,PETG,100x14x352,0.4,,"hoses, fibre and cables go up in front of the shelf edge"
+402,Air branch,base,buy,air branch,28x50x50,0.1,7,ball valve and hose to the mill cell
+403,Riser,base,print,PETG,100x14x352,0.4,,"hoses, fibre and cables go up in front of the shelf edge"

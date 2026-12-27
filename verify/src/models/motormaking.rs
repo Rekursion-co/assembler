@@ -318,7 +318,11 @@ fn tools(d: &Design, cell: &Cell, all: &[Core]) -> Vec<Finding> {
     let hole = PI / 4.0 * (p("nozzle") * 1e-3).powi(2);
     let bar = (p("air_bar") + 1.0) * 1e5;
     let flow = 0.0404 * bar * hole * 0.9 / 293f64.sqrt() / 1.2; // m³/s of free air
-    let pump = 1e5 * flow * p("air_use") * (p("air_bar") + 1.0).ln() / 0.35;
+    let work = 1e5 * (p("air_bar") + 1.0).ln() / 0.35; // J for each m³ of free air
+    let mist = flow * (p("mist_mm") / p("nozzle")).powi(2) * (p("mist_bar") + 1.0) / (p("air_bar") + 1.0);
+    let change = p("release_l") * 1e-3 / p("release_s");
+    let mill = mist + change + p("seal_l_min") / 60e3;
+    let pump = work * (flow * p("air_use") + mill);
     let m60 = own.iter().find(|r| &r["motor"] == "M60").expect("an M60");
     // for good a servo gives the torque of its rated current, 70 % of the short-time current
     let gives =
@@ -358,10 +362,73 @@ fn tools(d: &Design, cell: &Cell, all: &[Core]) -> Vec<Finding> {
             1.5,
         )
         .basis("40 J for each mm³ of steel, unlucky M36 at 8,000 rpm"),
-        least("motormaking.air", "Power of the air pump motor over the need of the nozzle", gives / pump, "x", 1.2)
-            .worst(format!("{:.0} l/min of free air, {pump:.0} W", flow * 60e3 * p("air_use")))
-            .basis("sonic flow through the nozzle, pump with 35 % efficiency"),
+        least(
+            "motormaking.air",
+            "Power of the air pump motor over the need of motor cell and mill cell",
+            gives / pump,
+            "x",
+            1.2,
+        )
+        .worst(format!(
+            "{:.0} l/min of free air for the laser, {:.0} for the mill cell, {pump:.0} W",
+            flow * 60e3 * p("air_use"),
+            mill * 60e3
+        ))
+        .basis("sonic flow through both nozzles, pump with 35 % efficiency")
+        .note("The oil mist never stops here. Its unit has to be measured, trial P33"),
+        least(
+            "motormaking.air_low",
+            "Lowest pressure in the air tank while both cells take all they can, over that of a tool change",
+            low_air(d, flow, mist, gives) / p("release_bar"),
+            "x",
+            1.1,
+        )
+        .basis("four hours in steps of 0.05 s: laser cuts without a pause, mist on, a tool change each minute")
+        .note("The pump needs less power for each litre at a lower pressure, so the tank finds a level by itself"),
+        least(
+            "motormaking.focus",
+            "Error of the height that the focus of the laser allows over the one that it has",
+            focus(d),
+            "x",
+            1.5,
+        )
+        .basis("Gaussian beam with the beam quality of the maker, no wider than the kerf at both faces of the sheet"),
     ]
+}
+
+/// Lowest pressure over the atmosphere in bar. flow and mist in m³ of free air a second, gives in W at the pump.
+fn low_air(d: &Design, flow: f64, mist: f64, gives: f64) -> f64 {
+    let p = |n: &str| process(d, n);
+    let (step, tank) = (0.05, p("tank_l") * 1e-3);
+    let (mut bar, mut low, mut runs) = (p("pump_on_bar"), f64::INFINITY, true);
+    for i in 0..(4.0 * 3600.0 / step) as usize {
+        let t = i as f64 * step;
+        if bar < p("pump_on_bar") {
+            runs = true;
+        } else if bar > p("air_bar") {
+            runs = false;
+        }
+        let into = if runs { gives * 0.35 / (1e5 * (bar + 1.0).ln()) } else { 0.0 };
+        let mut out = flow * (bar + 1.0) / (p("air_bar") + 1.0) + mist + p("seal_l_min") / 60e3;
+        if t % p("release_s") < 0.5 {
+            out += p("release_l") * 1e-3 / 0.5;
+        }
+        bar = (bar + (into - out) * step / tank).max(0.0);
+        low = low.min(bar);
+    }
+    low
+}
+
+/// How far the sheet may be from the focus until the beam at its far face is as wide as the kerf, over the error of the height.
+fn focus(d: &Design) -> f64 {
+    let p = |n: &str| process(d, n);
+    let spot = p("laser_core") * p("lens_out") / p("lens_in");
+    let long = PI * (spot / 2.0).powi(2) / (p("laser_m2") * p("laser_nm") * 1e-6); // Rayleigh length in mm
+    let wide = p("kerf") / spot;
+    if wide <= 1.0 {
+        return 0.0;
+    }
+    (long * (wide * wide - 1.0).sqrt() - p("sheet") / 2.0) / p("height_mm")
 }
 
 fn heat(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> Vec<Finding> {
@@ -383,7 +450,8 @@ fn heat(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> Vec<Finding
         slow.see(t / 60.0, &c.name);
         heater.see(p("press_heater_W") / (kg * HEAT * (p("bond_C") - 25.0) / t), &c.name);
     }
-    let watts = p("laser_W") / p("laser_eff") + 2.0 * p("press_heater_W") * 0.6 + 300.0 + p("others_W");
+    // the laser hangs on a circuit of its own, which must stand all that the source can take
+    let watts = p("laser_mains_W").max(2.0 * p("press_heater_W") * 0.6 + 300.0 + p("others_W"));
     vec![
         least(
             "motormaking.powder_heat",
@@ -412,12 +480,12 @@ fn heat(d: &Design, all: &[Core], works: &BTreeMap<String, Work>) -> Vec<Finding
         .basis("heat capacity of the steel over the time that the heat needs to get in"),
         most(
             "motormaking.power",
-            "Power of the cell with laser, heaters and pump at the same time",
+            "Power of the fuller one of the two circuits of the cell",
             watts,
             "W",
             p("supply_W"),
         )
-        .basis("heaters switched on 60 % of the time, pump 300 W. One circuit with 16 A at 80 %")
+        .basis("the laser at full power on the first, heaters for 60 % of the time, pump and the rest on the second. 16 A at 80 %")
         .note("Heat of the cell in the room is not in the model of the hall yet"),
     ]
 }

@@ -1,0 +1,17 @@
+axis,gearbox,allowed_mm,why
+E-Distribution/Z2,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Goes 60 mm down and back
+H-Assembly-jig/Y2,MGL17-G5,0.2,"assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. One way out, one way back, no place between"
+H-Assembly-jig/Z5,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. The driver presses down with 60 N and takes up the play
+H-Datum-fixture/Z2,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Moves by 8 mm and more
+H-Polymer/X1,EG17-G5,0.05,The print head goes back and forth. Play shows in every layer
+N03/Z2,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Lifts and puts down
+N05/X1,EG17-G5,0.05,"Feeds to a length. Not looked at more closely, so the exact gearbox stays"
+N06/Y2,EG17-G5,0.05,"Not looked at more closely, so the exact gearbox stays"
+N09/Y1,MGL17-G5,0.2,"assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. The fork carries a loose board, and the camera of the solder joints sees 3 mm more than it must on each side"
+N09/Z2,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Opens and shuts the gate
+N09/Z3,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Lifts the fork by 15 mm
+N10/Z5,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Lifts the nest in steps of 3 mm and more
+N14/Y2,EG17-G5,0.05,A camera corrects this axis to 0.1 mm. Half of that is left for the gears
+N14/Z3,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Rubber suction cups give way by more
+N15/Z4,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. Lifts and puts down
+N16/Z6,MGL17-G5,0.2,assumption: less than the 0.3 mm that ISO 2768-m allows on a milled size of 30 to 120 mm. The blade and the weight press it down all the time
