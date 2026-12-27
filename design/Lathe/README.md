@@ -52,23 +52,23 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 
 | | US$ |
 |---|---:|
-| The cell, with freight and 20 % reserve | 7,930 |
-| Bought units and screws that fall away in one line | 8,580 |
+| The cell, with freight and 20 % reserve | 8,300 |
+| Bought units and screws that fall away in one line | 8,580, and 4,250 in the first one |
 | Material for our own units and screws | 1,520 |
 | Used lathe with its tools that falls away once | 8,360 |
 
-After 84 hours of people who put units together, each line saves about **US$2,900**. In the first line the used lathe falls away too, so the cell saves 1.4 times what it costs.
+After 84 hours of people who put units together, a whole line saves about **US$2,900**. The first line uses fewer of these units, so there the cell saves only about US$440 after 51 hours of people. But the used lathe falls away too. Together that is about 1.06 times the price of the cell: in the first line it costs as much as a used lathe, and it pays back with the second one.
 
 **It does not make the line faster.** The people at the lathe were not what the line waited for. The pay falls by less than US$900.
 
-In the first line it hardly changes the price of the parts, because bought lead screws take the place of the longest ball screws there and 16 kinds of machines wait. It stays an open choice in [price_plan.csv](../../planning/price_plan.csv).
+The cell is part of the first line and is made before the other cells, because it turns their shafts. It raises the price of the parts there ([price_plan.csv](../../planning/price_plan.csv)): bought lead screws take the place of the longest ball screws, and 17 kinds of machines wait, so fewer bought units fall away. The used lathe that the workshop would need instead costs more than that.
 
 ## What still comes from outside
 
 - **29 turned parts** thicker than 30 mm. A workshop makes them. The saving above already counts US$45 for each.
 - **20 linear units and 9 ball screws** where load, wear or torque is too much for our own ones.
 - **Hardened round bar, wheels, bearings, collets, rails, the glass scale, drives.**
-- **Round parts of the first cell.** It cannot turn its own. A used lathe or a workshop makes them, and that price is not in the table ([F147](../../planning/findings.csv)).
+- **Six round parts of the first cell.** It cannot turn its own. A workshop makes them for about US$45 each, a guess that the table counts.
 - **Motors** come from the [motor cell](../Motors/README.md), ten of them, in seven kinds.
 
 ## Before anybody builds it
@@ -76,7 +76,7 @@ In the first line it hardly changes the price of the parts, because bought lead 
 - **It can hurt people.** A grinding wheel that bursts throws pieces at 30 m/s. The housing is only calculated, the hatch is not in the safety circuit ([F144](../../planning/findings.csv)).
 - **It can burn.** Wet aluminium chips give off hydrogen, and with steel dust they burn very hot. Each metal needs its own tray and its own coolant, and nothing checks that yet (F145).
 - Drawings, wiring and a control program are missing (F147). Many prices are guesses.
-- Trial P21 builds the first linear unit, P22 looks for burnt steel, P23 wears out a nut. Until they pass, the used lathe and the bought units stay in the plan.
+- Trial P21 builds the first linear unit, P22 looks for burnt steel, P23 wears out a nut. The plan counts on them. If one fails, the first line needs the used lathe and the bought units again.
 
 ## Files
 

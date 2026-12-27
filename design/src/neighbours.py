@@ -1,11 +1,11 @@
-"""Machine against machine. Every recorded move of every machine is swept past the parts of all other machines that never move, and past the
+"""Machine against machine, and against the guard. Every recorded move of every machine is swept past the parts of all other machines that never move, and past the
 frame. Such a hit is real whatever the timing. Moving against moving parts depends on timing and is left to the interlock (control.py).
 """
 
 import json, pathlib, sys, collections as C
 
 sys.dont_write_bytecode = True
-import numpy as np, rails
+import numpy as np, guard, rails
 from brackets import box
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -110,6 +110,42 @@ def full(m):
     return np.stack([B.min(2), B.max(2)], 2)
 
 
+def against_guard():
+    """Every machine with its rails, brackets and motors through every recorded move, and every cell as it stands, against the guard with its hoods."""
+    import csv
+
+    G = guard.bodies()
+    lo, hi = (np.array([b[k] for b in G], float) for k in (1, 2))
+    g = json.loads((H / 'data/source.json').read_text())
+    d, M = rails.mounts()
+    bad, tests = {}, 0
+    for m in sorted(n for n in g if n in d and n in M):
+        V = full(m)
+        i, j = np.array(g[m]['moves'] or [(0, 0)]).T
+        a, b = np.minimum(V[i, :, 0], V[j, :, 0]).reshape(-1, 3), np.maximum(V[i, :, 1], V[j, :, 1]).reshape(-1, 3)
+        # only what comes near the guard at all
+        near = (a[:, 0] < guard.outline()[0] + 95) | (b[:, 0] > guard.outline()[1] - 95) | (a[:, 1] < guard.outline()[2] + 95) | (b[:, 1] > guard.outline()[3] - 95)  # fmt: skip
+        a, b = a[near], b[near]
+        for z in range(0, len(a), 20000):
+            dep = (np.minimum(b[z : z + 20000, None], hi) - np.maximum(a[z : z + 20000, None], lo)).min(2)
+            tests += dep.size
+            for k in np.unique(np.where(dep > 0.5)[1]):
+                bad[m, G[k][0]] = max(bad.get((m, G[k][0]), 0), round(float(dep[:, k].max()), 1))
+    for cell in ('Motors', 'Mill', 'Lathe', 'Gauge', 'Axis'):
+        L = []
+        for r in csv.DictReader(open(H / cell / 'data/shapes.csv', encoding='utf-8')):
+            if r['what'] == 'add':
+                p, q = (np.array([float(r[k + e]) for k in 'xyz']) for e in '01')
+                R = 0.0 if r['shape'] == 'box' else float(r['r'] or 0) * (np.abs(q - p) < 1e-6)
+                L.append((np.minimum(p, q) - R, np.maximum(p, q) + R))
+        a, b = (np.array([v[k] for v in L]) for k in (0, 1))
+        dep = (np.minimum(b[:, None], hi) - np.maximum(a[:, None], lo)).min(2)
+        tests += dep.size
+        for k in np.unique(np.where(dep > 0.5)[1]):
+            bad[cell + ' cell', G[k][0]] = round(float(dep[:, k].max()), 1)
+    return bad, tests, len(G)
+
+
 def parked(a, b):
     """Positions in which a is clear of everything b ever reaches, and the other way round."""
     A, B = full(a), full(b)
@@ -201,4 +237,6 @@ if __name__ == '__main__':
         '| pairs with nowhere to wait',
         len(none),
     )
-    sys.exit(1 if h or none else 0)
+    past, tests, n = against_guard()
+    print(f'guard: {n} bodies, {tests / 1e6:.1f} million box tests | meets', past or 'nothing')
+    sys.exit(1 if h or none or past else 0)
