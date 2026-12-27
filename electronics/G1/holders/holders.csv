@@ -1,0 +1,3 @@
+no,instead_of,machine,item,variant,result,size,fixing,hold,material,quantity,light_y,light_z
+G1,H126,N02,Beam sender,S,head with an open pocket,12x14x86,"sunk 1, as H126",tape under the board and two cable ties 2.5 mm,"nylon PA12 black, printed",32,2130.15,549.7
+G2,H125,N02,Beam receiver,R,head with an open pocket,12x14x86,"sunk 1, as H125",tape under the board and two cable ties 2.5 mm,"nylon PA12 black, printed",32,2130.15,549.7
