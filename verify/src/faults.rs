@@ -683,6 +683,33 @@ pub fn list() -> Vec<Fault> {
         "step_drive.faults",
     );
     plant(
+        "the loose gearbox on the print head",
+        "Parts/mechanics.csv",
+        first(|r| &r["axis"] == "H-Polymer/X1" && &r["role"] == "gearbox", set("part_number", "MGL17-G5")),
+        "gearboxes.play",
+    );
+    plant(
+        "gearboxes with four times the play",
+        "inputs/gearboxes.csv",
+        every(times("play_arcmin", 4.0)),
+        "gearboxes.play",
+    );
+    plant(
+        "a printer lift with three times the weight and force",
+        "data/axes.csv",
+        first(is("axis", "N16/Z6"), |r: &mut Row| {
+            times("moved_kg", 3.0)(r);
+            times("force_N", 3.0)(r);
+        }),
+        "gearboxes.load",
+    );
+    plant(
+        "a gearbox for a short shaft",
+        "inputs/gearboxes.csv",
+        first(is("name", "MGL17-G5"), set("shaft_to_mm", "10.5")),
+        "gearboxes.fit",
+    );
+    plant(
         "brakes that hold nearly nothing",
         "../physics/motors.csv",
         every(times("brake_Nm", 0.02)),

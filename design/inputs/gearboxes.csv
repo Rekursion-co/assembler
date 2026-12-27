@@ -1,0 +1,3 @@
+name,ratio,play_arcmin,efficiency,most_Nm,most_rpm,radial_N,length_mm,shaft_from_mm,shaft_to_mm,front,source
+EG17-G5,5,15,0.96,9,2000,,55,,,drawing read: centring 25 h7 and 4 x M4 on 35 mm,https://static.maritex.eu/file/display/l1h4Xp5GakUbRTROEAjuJoXW9Piq181v/EG17-G5.pdf
+MGL17-G5,5,30,0.90,9,2000,300,55,21.5,25,not known: only for axes that hold the gearbox by its body,https://www.stepperonline.co.uk/mgl-series-planetary-gearbox-gear-ratio-5-1-backlash-30arc-min-for-5mm-shaft-standard-nema-17-stepper-motor-mgl17-g5.html
