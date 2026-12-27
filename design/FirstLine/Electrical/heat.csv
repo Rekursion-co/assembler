@@ -1,0 +1,4 @@
+cabinet,loss_W,air_needed_m3_h,fans,air_of_the_fans_m3_h,room_C,inside_C_with_fans,limit_C,basis
+D1,277,57,2,110,30,37.8,45,"motors 1013 W together, supplies at 92 %, drives lose 5 % and 3 W each (assumption, measure in test T1)"
+D2,239,49,2,110,30,36.7,45,"motors 788 W together, supplies at 92 %, drives lose 5 % and 3 W each (assumption, measure in test T1)"
+power,415,86,2,110,30,41.7,45,"24 V supplies 2355 W x 0.7 at 94 %, heater supply 897 W at 90 %"

@@ -1,0 +1,345 @@
+no,name,size,grade,kg,x,y,z,carries,first_line
+001,Nest spacer,242x502x3,EN AW-6082-T651,0.984,50,2140,2429,N02,stays
+002,Nest spacer,242x502x3,EN AW-6082-T651,0.984,50,2140,2539,N02,stays
+003,Nest spacer,242x502x3,EN AW-6082-T651,0.984,50,2140,2649,N02,stays
+004,Nest spacer,242x502x3,EN AW-6082-T651,0.984,302,2140,2429,N02,stays
+005,Nest spacer,242x502x3,EN AW-6082-T651,0.984,302,2140,2539,N02,stays
+006,Nest spacer,242x502x3,EN AW-6082-T651,0.984,302,2140,2649,N02,stays
+007,Nest spacer,242x502x3,EN AW-6082-T651,0.984,50,2140,1960,N02,stays
+008,Nest spacer,242x502x3,EN AW-6082-T651,0.984,50,2140,2070,N02,stays
+009,Nest spacer,242x502x3,EN AW-6082-T651,0.984,50,2140,2180,N02,stays
+010,Nest spacer,242x502x3,EN AW-6082-T651,0.984,302,2140,1960,N02,stays
+011,Nest spacer,242x502x3,EN AW-6082-T651,0.984,302,2140,2070,N02,stays
+012,Nest spacer,242x502x3,EN AW-6082-T651,0.984,302,2140,2180,N02,stays
+013,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2300,358,2429,"N02, N02-D",stays
+014,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2300,358,2539,"N02, N02-D",stays
+015,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2300,358,2649,N02-D,can be left out
+016,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2552,358,2429,"H-Datum-fixture, N02-D",can be left out
+017,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2552,358,2539,N02-D,can be left out
+018,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2552,358,2649,N02-D,can be left out
+019,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2300,358,1960,N02,stays
+020,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2300,358,2070,N02,stays
+021,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2300,358,2180,N02,stays
+022,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2552,358,1960,"N02, N02-D",stays
+023,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2552,358,2070,"N02, N02-D",stays
+024,Nest spacer,242x502x3,EN AW-6082-T651,0.984,2552,358,2180,N02-D,can be left out
+185,Mast dock,1190x40x50,S275JR,18.683,4770,1100,0,N01,stays
+186,Mast dock,1190x40x50,S275JR,18.683,4770,1860,0,N01,stays
+187,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,40,180,84,nobody,can be left out
+188,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,195,0,nobody,can be left out
+189,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,570,0,nobody,can be left out
+190,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,40,620,84,nobody,can be left out
+191,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,635,0,nobody,can be left out
+192,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,1010,0,nobody,can be left out
+193,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,40,1060,84,nobody,can be left out
+194,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,1075,0,nobody,can be left out
+195,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,1450,0,nobody,can be left out
+196,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,40,1500,84,nobody,can be left out
+197,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,1515,0,nobody,can be left out
+198,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,1890,0,nobody,can be left out
+199,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,40,1940,84,nobody,can be left out
+200,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,1955,0,nobody,can be left out
+201,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,2330,0,nobody,can be left out
+202,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,40,2380,84,nobody,can be left out
+203,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,2395,0,nobody,can be left out
+204,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,40,2770,0,nobody,can be left out
+205,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,470,180,84,nobody,can be left out
+206,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,195,0,nobody,can be left out
+207,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,570,0,nobody,can be left out
+208,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,470,620,84,nobody,can be left out
+209,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,635,0,nobody,can be left out
+210,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,1010,0,nobody,can be left out
+211,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,470,1060,84,nobody,can be left out
+212,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,1075,0,nobody,can be left out
+213,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,1450,0,nobody,can be left out
+214,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,470,1500,84,nobody,can be left out
+215,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,1515,0,nobody,can be left out
+216,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,1890,0,nobody,can be left out
+217,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,470,1940,84,nobody,can be left out
+218,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,1955,0,nobody,can be left out
+219,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,2330,0,nobody,can be left out
+220,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,470,2380,84,nobody,can be left out
+221,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,2395,0,nobody,can be left out
+222,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,470,2770,0,nobody,can be left out
+223,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,900,180,84,nobody,can be left out
+224,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,195,0,nobody,can be left out
+225,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,570,0,nobody,can be left out
+226,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,900,620,84,nobody,can be left out
+227,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,635,0,nobody,can be left out
+228,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,1010,0,nobody,can be left out
+229,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,900,1060,84,nobody,can be left out
+230,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,1075,0,nobody,can be left out
+231,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,1450,0,nobody,can be left out
+232,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,900,1500,84,nobody,can be left out
+233,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,1515,0,nobody,can be left out
+234,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,1890,0,nobody,can be left out
+235,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,900,1940,84,nobody,can be left out
+236,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,1955,0,nobody,can be left out
+237,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,2330,0,nobody,can be left out
+238,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,900,2380,84,nobody,can be left out
+239,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,2395,0,nobody,can be left out
+240,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,900,2770,0,nobody,can be left out
+241,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1330,180,84,nobody,can be left out
+242,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,195,0,nobody,can be left out
+243,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,570,0,nobody,can be left out
+244,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1330,620,84,nobody,can be left out
+245,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,635,0,nobody,can be left out
+246,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,1010,0,nobody,can be left out
+247,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1330,1060,84,nobody,can be left out
+248,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,1075,0,nobody,can be left out
+249,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,1450,0,nobody,can be left out
+250,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1330,1500,84,nobody,can be left out
+251,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,1515,0,nobody,can be left out
+252,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,1890,0,nobody,can be left out
+253,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1330,1940,84,nobody,can be left out
+254,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,1955,0,nobody,can be left out
+255,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,2330,0,nobody,can be left out
+256,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1330,2380,84,nobody,can be left out
+257,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,2395,0,nobody,can be left out
+258,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1330,2770,0,nobody,can be left out
+259,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1760,180,84,nobody,can be left out
+260,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,195,0,nobody,can be left out
+261,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,570,0,nobody,can be left out
+262,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1760,620,84,nobody,can be left out
+263,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,635,0,nobody,can be left out
+264,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,1010,0,nobody,can be left out
+265,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1760,1060,84,nobody,can be left out
+266,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,1075,0,nobody,can be left out
+267,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,1450,0,nobody,can be left out
+268,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1760,1500,84,nobody,can be left out
+269,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,1515,0,nobody,can be left out
+270,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,1890,0,nobody,can be left out
+271,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1760,1940,84,nobody,can be left out
+272,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,1955,0,nobody,can be left out
+273,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,2330,0,nobody,can be left out
+274,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,1760,2380,84,nobody,can be left out
+275,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,2395,0,nobody,can be left out
+276,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,1760,2770,0,nobody,can be left out
+277,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2190,180,84,nobody,can be left out
+278,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,195,0,nobody,can be left out
+279,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,570,0,nobody,can be left out
+280,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2190,620,84,nobody,can be left out
+281,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,635,0,nobody,can be left out
+282,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,1010,0,nobody,can be left out
+283,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2190,1060,84,nobody,can be left out
+284,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,1075,0,nobody,can be left out
+285,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,1450,0,nobody,can be left out
+286,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2190,1500,84,nobody,can be left out
+287,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,1515,0,nobody,can be left out
+288,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,1890,0,nobody,can be left out
+289,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2190,1940,84,nobody,can be left out
+290,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,1955,0,nobody,can be left out
+291,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,2330,0,nobody,can be left out
+292,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2190,2380,84,nobody,can be left out
+293,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,2395,0,nobody,can be left out
+294,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2190,2770,0,nobody,can be left out
+295,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2620,180,84,nobody,can be left out
+296,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,195,0,nobody,can be left out
+297,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,570,0,nobody,can be left out
+298,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2620,620,84,nobody,can be left out
+299,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,635,0,nobody,can be left out
+300,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,1010,0,nobody,can be left out
+301,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2620,1060,84,nobody,can be left out
+302,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,1075,0,nobody,can be left out
+303,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,1450,0,nobody,can be left out
+304,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2620,1500,84,nobody,can be left out
+305,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,1515,0,nobody,can be left out
+306,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,1890,0,nobody,can be left out
+307,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2620,1940,84,nobody,can be left out
+308,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,1955,0,nobody,can be left out
+309,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,2330,0,nobody,can be left out
+310,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,2620,2380,84,nobody,can be left out
+311,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,2395,0,nobody,can be left out
+312,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,2620,2770,0,nobody,can be left out
+313,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3050,180,84,nobody,can be left out
+314,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,195,0,nobody,can be left out
+315,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,570,0,nobody,can be left out
+316,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3050,620,84,nobody,can be left out
+317,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,635,0,nobody,can be left out
+318,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,1010,0,nobody,can be left out
+319,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3050,1060,84,nobody,can be left out
+320,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,1075,0,nobody,can be left out
+321,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,1450,0,nobody,can be left out
+322,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3050,1500,84,nobody,can be left out
+323,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,1515,0,nobody,can be left out
+324,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,1890,0,nobody,can be left out
+325,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3050,1940,84,nobody,can be left out
+326,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,1955,0,nobody,can be left out
+327,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,2330,0,nobody,can be left out
+328,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3050,2380,84,nobody,can be left out
+329,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,2395,0,nobody,can be left out
+330,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3050,2770,0,nobody,can be left out
+331,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3480,180,84,nobody,can be left out
+332,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,195,0,nobody,can be left out
+333,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,570,0,nobody,can be left out
+334,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3480,620,84,nobody,can be left out
+335,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,635,0,nobody,can be left out
+336,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,1010,0,nobody,can be left out
+337,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3480,1060,84,nobody,can be left out
+338,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,1075,0,nobody,can be left out
+339,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,1450,0,nobody,can be left out
+340,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3480,1500,84,nobody,can be left out
+341,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,1515,0,nobody,can be left out
+342,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,1890,0,nobody,can be left out
+343,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3480,1940,84,nobody,can be left out
+344,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,1955,0,nobody,can be left out
+345,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,2330,0,nobody,can be left out
+346,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3480,2380,84,nobody,can be left out
+347,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,2395,0,nobody,can be left out
+348,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3480,2770,0,nobody,can be left out
+349,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3910,180,84,Motors,stays
+350,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,195,0,Motors,stays
+351,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,570,0,Motors,stays
+352,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3910,620,84,Motors,stays
+353,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,635,0,Motors,stays
+354,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,1010,0,Motors,stays
+355,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3910,1060,84,nobody,can be left out
+356,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,1075,0,nobody,can be left out
+357,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,1450,0,nobody,can be left out
+358,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3910,1500,84,nobody,can be left out
+359,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,1515,0,nobody,can be left out
+360,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,1890,0,nobody,can be left out
+361,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3910,1940,84,nobody,can be left out
+362,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,1955,0,nobody,can be left out
+363,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,2330,0,nobody,can be left out
+364,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,3910,2380,84,nobody,can be left out
+365,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,2395,0,nobody,can be left out
+366,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,3910,2770,0,nobody,can be left out
+367,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,4340,180,84,Motors,stays
+368,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,195,0,Motors,stays
+369,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,570,0,Motors,stays
+370,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,4340,620,84,"Motors, N01",stays
+371,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,635,0,"Motors, N01",stays
+372,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,1010,0,"Motors, N01",stays
+373,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,4340,1060,84,N01,stays
+374,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,1075,0,N01,stays
+375,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,1450,0,N01,stays
+376,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,4340,1500,84,N01,stays
+377,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,1515,0,N01,stays
+378,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,1890,0,N01,stays
+379,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,4340,1940,84,N01,stays
+380,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,1955,0,N01,stays
+381,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,2330,0,N01,stays
+382,Nest plate,430x440x5,"steel, S250 sheet and S350 tube",7.43,4340,2380,84,nobody,can be left out
+383,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,2395,0,nobody,can be left out
+384,Bed sill,430x50x75,"steel, S250 sheet and S350 tube",2.53,4340,2770,0,nobody,can be left out
+567,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2140,2332,N02,stays
+568,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2636,2332,N02,stays
+569,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2140,2332,N02,stays
+570,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2636,2332,N02,stays
+571,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2140,2442,N02,stays
+572,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2636,2442,N02,stays
+573,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2140,2442,N02,stays
+574,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2636,2442,N02,stays
+575,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2140,2552,N02,stays
+576,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2636,2552,N02,stays
+577,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2140,2552,N02,stays
+578,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2636,2552,N02,stays
+579,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2140,2332,N02,stays
+580,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2636,2332,N02,stays
+581,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2140,2332,N02,stays
+582,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2636,2332,N02,stays
+583,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2140,2442,N02,stays
+584,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2636,2442,N02,stays
+585,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2140,2442,N02,stays
+586,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2636,2442,N02,stays
+587,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2140,2552,N02,stays
+588,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2636,2552,N02,stays
+589,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2140,2552,N02,stays
+590,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2636,2552,N02,stays
+591,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2140,1863,N02,stays
+592,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2636,1863,N02,stays
+593,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2140,1863,N02,stays
+594,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2636,1863,N02,stays
+595,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2140,1973,N02,stays
+596,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2636,1973,N02,stays
+597,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2140,1973,N02,stays
+598,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2636,1973,N02,stays
+599,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2140,2083,N02,stays
+600,Drawer post,6x6x97,EN AW-6082-T651,0.0094,50,2636,2083,N02,stays
+601,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2140,2083,N02,stays
+602,Drawer post,6x6x97,EN AW-6082-T651,0.0094,286,2636,2083,N02,stays
+603,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2140,1863,N02,stays
+604,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2636,1863,N02,stays
+605,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2140,1863,N02,stays
+606,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2636,1863,N02,stays
+607,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2140,1973,N02,stays
+608,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2636,1973,N02,stays
+609,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2140,1973,N02,stays
+610,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2636,1973,N02,stays
+611,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2140,2083,N02,stays
+612,Drawer post,6x6x97,EN AW-6082-T651,0.0094,302,2636,2083,N02,stays
+613,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2140,2083,N02,stays
+614,Drawer post,6x6x97,EN AW-6082-T651,0.0094,538,2636,2083,N02,stays
+615,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,358,2332,N02,stays
+616,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,854,2332,N02,stays
+617,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,358,2332,N02,stays
+618,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,854,2332,N02,stays
+619,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,358,2442,N02,stays
+620,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,854,2442,N02,stays
+621,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,358,2442,N02,stays
+622,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,854,2442,N02,stays
+623,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,358,2552,N02-D,can be left out
+624,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,854,2552,N02-D,can be left out
+625,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,358,2552,N02-D,can be left out
+626,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,854,2552,N02-D,can be left out
+627,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,358,2332,N02-D,can be left out
+628,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,854,2332,N02-D,can be left out
+629,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,358,2332,N02-D,can be left out
+630,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,854,2332,N02-D,can be left out
+631,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,358,2442,N02-D,can be left out
+632,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,854,2442,N02-D,can be left out
+633,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,358,2442,N02-D,can be left out
+634,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,854,2442,N02-D,can be left out
+635,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,358,2552,N02-D,can be left out
+636,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,854,2552,N02-D,can be left out
+637,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,358,2552,N02-D,can be left out
+638,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,854,2552,N02-D,can be left out
+639,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,358,1863,N02,stays
+640,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,854,1863,N02,stays
+641,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,358,1863,N02,stays
+642,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,854,1863,N02,stays
+643,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,358,1973,N02,stays
+644,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,854,1973,N02,stays
+645,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,358,1973,N02,stays
+646,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,854,1973,N02,stays
+647,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,358,2083,N02,stays
+648,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2300,854,2083,N02,stays
+649,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,358,2083,N02,stays
+650,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2536,854,2083,N02,stays
+651,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,358,1863,N02,stays
+652,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,854,1863,N02,stays
+653,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,358,1863,N02,stays
+654,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,854,1863,N02,stays
+655,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,358,1973,N02,stays
+656,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,854,1973,N02,stays
+657,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,358,1973,N02,stays
+658,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,854,1973,N02,stays
+659,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,358,2083,N02-D,can be left out
+660,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2552,854,2083,N02-D,can be left out
+661,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,358,2083,N02-D,can be left out
+662,Drawer post,6x6x97,EN AW-6082-T651,0.0094,2788,854,2083,N02-D,can be left out
+793,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,50,2140,2322,N02,stays
+794,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,50,2140,2432,N02,stays
+795,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,50,2140,2542,N02,stays
+796,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,302,2140,2322,N02,stays
+797,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,302,2140,2432,N02,stays
+798,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,302,2140,2542,N02,stays
+799,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,50,2140,1853,N02,stays
+800,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,50,2140,1963,N02,stays
+801,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,50,2140,2073,N02,stays
+802,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,302,2140,1853,N02,stays
+803,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,302,2140,1963,N02,stays
+804,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,302,2140,2073,N02,stays
+805,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2300,358,2322,N02,stays
+806,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2300,358,2432,"N02, N02-D",stays
+807,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2300,358,2542,"N02, N02-D",stays
+808,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2552,358,2322,"H-Datum-fixture, N02-D",can be left out
+809,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2552,358,2432,"H-Datum-fixture, N02-D",can be left out
+810,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2552,358,2542,N02-D,can be left out
+811,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2300,358,1853,N02,stays
+812,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2300,358,1963,N02,stays
+813,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2300,358,2073,N02,stays
+814,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2552,358,1853,N02,stays
+815,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2552,358,1963,"N02, N02-D",stays
+816,Lock plate under a nest,242x502x10,EN AW-6082-T651,3.28,2552,358,2073,"N02, N02-D",stays
