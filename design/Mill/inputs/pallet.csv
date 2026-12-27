@@ -1,0 +1,47 @@
+name,value,unit,basis
+long,500,mm,"along x, side u in the tables. Outside sizes, edges for the lips and groove for the arm as before"
+wide,240,mm,"along y, side v in the tables"
+high,25,mm,
+groove_first,3,mm,v of the first groove across the pallet
+raster,4,mm,"from groove to groove, and so between the places of a bar"
+groove_wide,2.1,mm,"cutter E2X, 2 mm"
+groove_deep,1.2,mm,
+hole_first_u,40,mm,first column of threads M5 for the bars
+hole_first_v,23,mm,"bar that closes a row of 6 mm, the smallest"
+hole_each,20,mm,from column to column
+holes,22,columns,
+families,4,columns,"columns stand 4 mm further back one after the other, so a thread comes every 16 mm in each column. Every fourth column fits a place of a bar"
+thread_mm,13,mm,length of thread M5 in the pallet
+clamp_first,30,mm,u of the first clamp of a bar
+clamp_each,20,mm,from clamp to clamp
+clamps,23,pieces,in one bar
+bar_long,460,mm,the cell can mill it itself
+bar_deep,14,mm,
+bar_high,12,mm,"over the pallet. The board is 5 mm, and no program comes lower than 8 mm over the underside of its blank"
+rib_high,1,mm,"three ribs under the bar, in the grooves"
+rib_wide,1.9,mm,
+pocket_deep,4,mm,the jaw goes back into it
+pocket_wide,12.4,mm,
+stop_deep,10,mm,fixed bar along the front edge
+stop_screws,11,pieces,M5 in every second column
+jaw_wide,12,mm,
+jaw_deep,4,mm,
+jaw_top,11.9,mm,over the pallet
+dog_mm,2.5,mm,how deep the pin of the screw sits in the jaw
+screw_long,12,mm,"M6 with a pin of 4 x 3 mm, ISO 4028. Key 3 mm"
+screw_axis,6.6,mm,over the pallet
+stroke,5.5,mm,of a jaw
+row_mm,1.2,mm,by how much blanks of one row may differ in depth
+play,0.2,mm,between a jaw that is all the way back and the largest blank
+row_clamps,7,pieces,"most clamps of one row, because the bar must hold them alone while the next row is empty"
+board,5,mm,strips of hard plastic under the blanks
+thin,2,mm,"a thinner blank ends below the screw, and the jaw would tilt over it"
+crush,190,N/mm2,"most pressure of a jaw on a blank. Both metals yield at 235 or more"
+clear,0.9,mm,least height of any tool over the bars
+full_kg,20,kg,"heaviest full pallet. Arm, store and Y drive are counted for this"
+turn_mm,120,mm,one more clamp for each full 120 mm of a blank
+bar_N,8000,N,"M5x20 of 12.9 at 7 Nm, half of what it can bear"
+dry,0.15,x,friction of steel on aluminium (assumption)
+joint,100,N/um,"stiffness of a bar against sliding on the pallet, for each screw M5. Low guess for about 2 cm2 of milled metal pressed together with 8,000 N. Trial P28 bends a pallet"
+key_Nm,6.6,Nm,"a key of 3 mm breaks above this, ISO 2936"
+holes_left,0.83,x,"stiffness that the holes leave in their layer, from a plane finite element model of the pattern: 0.80 to 0.86"

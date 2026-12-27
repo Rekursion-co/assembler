@@ -608,19 +608,22 @@ def press_on(c, metal):
     return most
 
 
-def holds(r):
-    """Do the clamps of the pallet hold this blank twice as hard as the cutters push? r: a row of work.csv."""
-    a, b, z = max(float(r['x']), float(r['y'])), min(float(r['x']), float(r['y'])), float(r['z'])
-    have = P['clamp_N'] * max(1, (a + P['gap']) // P['clamp_each'])
+def need(r, across, high, face):
+    """Force in N of all clamps together that holds this blank twice as hard as the cutters push. r: a row of work.csv.
+    across: from the stop to the clamps. high: height of the block. face: height on which a clamp touches it. All in mm.
+    """
+    most = 0.0
     for q in r['cutters'].split():
         c = next(c for c in CUTTERS if c['id'] == q.split(':')[0])
+        if (c['id'], r['metal']) not in DEPTHS:
+            continue  # drills push down
         above = max(
             (o['reach'] for o in MILLS + FAST if o['dia'] == c['dia'] and o['reach'] < c['reach'] - 1), default=0.0
         )
         f = 2 * press_on(c, r['metal'])
-        if have * (P['clamp_mu'] * b + P['clamp_mm'] / 2) < f * max(4.0, z - above) or have * 2 * P['clamp_mu'] < f:
-            return False
-    return True
+        # friction on both sides, and the height of the clamp, hold the blank down
+        most = max(most, f * max(4.0, high - above) / (P['clamp_mu'] * across + face / 2), f / (2 * P['clamp_mu']))
+    return most
 
 
 # --- all programs
