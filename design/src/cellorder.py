@@ -391,9 +391,9 @@ def order(cell):
                     abs(R.P[q].lo[2] - R.P[i].hi[2]) < 1.0
                     for j in live
                     for i in j.parts
-                    if i in g and i != GROUND
+                    if j.screw is None and i in g and i != GROUND
                     for q in j.parts
-                    if q not in g and q != GROUND
+                    if q not in g and q != GROUND and kg[q] >= 5
                 )
                 score = (
                     under,

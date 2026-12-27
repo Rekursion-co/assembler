@@ -19,6 +19,7 @@ SAY = {'thread': 'thread', 'clear': 'through hole', 'head': 'pocket for the head
 SHAPE = re.compile(
     r'\b(cone (?=1:|for)|slopes?\b|grooves?\b|relieved|rounded|narrow gap|blades|pocketed|two halves|O-rings|slots?\b|shoulder)'
 )
+ISO4762 = 5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100
 RING = np.radians(np.arange(0, 360, 15) + 2)
 
 
@@ -159,9 +160,14 @@ def look(cell, R, free, why, solid):
             add(
                 'length not in stock',
                 q.names,
-                f'{q.text} is no usual length of ISO 4762',
+                f'{q.text} is '
+                + (
+                    'a length that no other machine of the line uses'
+                    if q.long in ISO4762
+                    else 'no usual length of ISO 4762'
+                ),
                 f'Take {" or ".join(str(v) for v in near)} mm and sink the head to suit',
-                2,
+                3 if q.long in ISO4762 else 2,
                 name,
             )
         if q.sink < q.M - 0.05:  # the head stands out of the face

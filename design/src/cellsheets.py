@@ -892,6 +892,7 @@ def one(name):
     import fitz
 
     to = H / name / 'build'
+    sheets.ISSUE = sheets.ISSUE.replace('Issue B', 'Issue A')  # the first issue of these sheets
     to.mkdir(exist_ok=True)
     cell = cp.Cell(name)
     G = family(cell)
