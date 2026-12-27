@@ -53,11 +53,11 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 | | US$ |
 |---|---:|
 | The cell, with freight and 20 % reserve | 8,300 |
-| Bought units and screws that fall away in one line | 8,580 |
+| Bought units and screws that fall away in one line | 8,580, and 4,250 in the first one |
 | Material for our own units and screws | 1,520 |
 | Used lathe with its tools that falls away once | 8,360 |
 
-After 84 hours of people who put units together, each line saves about **US$2,900**. In the first line the used lathe falls away too, so the cell saves 1.35 times what it costs.
+After 84 hours of people who put units together, a whole line saves about **US$2,900**. The first line uses fewer of these units, so there the cell saves only about US$440 after 51 hours of people. But the used lathe falls away too. Together that is about 1.06 times the price of the cell: in the first line it costs as much as a used lathe, and it pays back with the second one.
 
 **It does not make the line faster.** The people at the lathe were not what the line waited for. The pay falls by less than US$900.
 
