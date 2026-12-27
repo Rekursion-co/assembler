@@ -797,16 +797,8 @@ Rail boards R1,own boards,"relay for the oven fan, spacers and screws of the boa
 "Our own sensors, and N22 that calibrates them",order,HG-C1030-P,-3,-754.08,-1031.58,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",order,ILD1220-50,-1,-502.24,-687.06,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",own boards,gap sensor T1,4,437.54,598.55,
-"Our own sensors, and N22 that calibrates them",order,EX-14A-PN,-4,-82.96,-113.48,our own light gate G1
-"Our own sensors, and N22 that calibrates them",order,EX-19B-PN,-25,-648.30,-886.87,our own light gate G1
-"Our own sensors, and N22 that calibrates them",own boards,light gate G1,54,306.19,418.87,
-"Our own sensors, and N22 that calibrates them",order,E2S-W15 1M,-14,-382.92,-523.84,our own inductive feeler I1
-"Our own sensors, and N22 that calibrates them",control,PR08-2DP,-6,-131.22,-179.51,our own inductive feeler I1
-"Our own sensors, and N22 that calibrates them",own boards,inductive feeler I1,20,158.34,216.61,
-"Our own sensors, and N22 that calibrates them",order,FX293X-040B-0010-L,-1,-20.45,-27.98,our own force cell F1
-"Our own sensors, and N22 that calibrates them",order,FX293X-100A-0200-L,-1,-32.00,-43.78,our own force cell F1
-"Our own sensors, and N22 that calibrates them",order,FX293X-100A-0050-L,-9,-184.05,-251.78,our own force cell F1
-"Our own sensors, and N22 that calibrates them",own boards,force cell F1,11,159.42,218.08,
+"Our own sensors, and N22 that calibrates them",order,EX-19B-PN,-24,-622.37,-851.40,our own light gate G1
+"Our own sensors, and N22 that calibrates them",own boards,light gate G1,48,272.17,372.33,
 "Our own sensors, and N22 that calibrates them",bench N22,plate and bar of the bench N22,1,73.18,87.82,
 "Our own sensors, and N22 that calibrates them",bench N22,rail MGN12 300 mm with carriage MGN12H,1,24.00,32.83,
 "Our own sensors, and N22 that calibrates them",bench N22,rail MGN12 100 mm,1,8.50,11.63,

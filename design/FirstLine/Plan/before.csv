@@ -1,5 +1,5 @@
 task,what,who,hours,start,end,after,goods_here,last_goods_from,must_be_proven,file
-Boards,"Test 149 own boards and sensors, build the bench N22",1 x electrician,48.8,2027-02-15,2027-02-23,,2027-02-08,"Rails, HIWIN or equal",findings F123 to F135. D4 has run 100 hours beside a bought drive,../electronics/README.md
+Boards,"Test 112 own boards and sensors, build the bench N22",1 x electrician,42.7,2027-02-15,2027-02-22,,2027-02-08,"Rails, HIWIN or equal",findings F123 to F135. D4 has run 100 hours beside a bought drive,../electronics/README.md
 W1,"Set up the used mills, saw and welder, make one test part on each",2 x machinist,40,2027-02-22,2027-02-24,,2027-02-13,Used machines and tools,the test part measures as drawn,./order.csv
 Motors parts,Make the parts of the cell Motors: 205 pieces,2 x machinist,70.7,2027-02-25,2027-03-03,W1,2027-01-27,Metal merchant,,Motors/data/parts.csv
 Motors build,"Put the cell Motors together: 403 parts, 27 axes",2 x assembler,209,2027-03-04,2027-03-23,Motors parts,2027-02-08,"Rails, HIWIN or equal",,Motors/data/parts.csv Motors/data/screws.csv Motors/data/held.csv

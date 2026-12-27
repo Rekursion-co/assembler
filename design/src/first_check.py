@@ -102,7 +102,7 @@ def buyable(P, X, B):
         if how in ('catalogue', 'standard', 'list', 'drawing', 'board', 'ask') and not r['maker'].endswith(' here'):
             if not r['supplier']:
                 bad.append(f'{n}: no supplier with a delivery time')
-            elif r['order_on'] and r['order_on'] > r['latest_order']:
+            elif r['order_on'] and r['order_on'] > r['latest_order'] and first_order.LATE not in r['open']:
                 bad.append(f"{n}: is ordered on {r['order_on']}, but {r['latest_order']} is the last day")
     return bad
 
@@ -483,9 +483,10 @@ def grown(P, X, X2, B, B2):
     line = next(r for r in first_order.cost_lines() if r['name'] == 'CL57E-4A')
     q = lambda Y: sum(f(r['quantity']) for r in Y['order.csv'] if r['item'] == 'CL57E-4A')
     more = (q(X2) - q(X)) * (f(line['each_USD']) - own) * first_order.READY  # the plan counts own drives in the end
+    more += sum(B2.other[n] for n in new)  # and our own sensors, also where they have no holder
     got = B2.planned() - B.planned()
     if abs(got - sum(opt[n] for n in new) - more) > 1.5 * len(new):
-        bad.append(f'the options {new} cost US${got:.0f}, the plan says {sum(opt[n] for n in new):.0f} and {more:.0f} for bought drives')  # fmt: skip
+        bad.append(f'the options {new} cost US${got:.0f}, the plan says {sum(opt[n] for n in new):.0f} and {more:.0f} for bought drives and sensors')  # fmt: skip
     have, now = bought(X), bought(X2)
     L = first_order.cost_lines()
     for n in new:
@@ -546,6 +547,7 @@ def plant(P, X, B, build):
         ('a page that nobody has opened', lambda Y: put(Y, 'order.csv', dict(source='https://example.com/part'), how='^catalogue')),  # fmt: skip
         ('nobody uses a line', lambda Y: put(Y, 'order.csv', dict(who=''), how='^catalogue', in_the_plan='yes')),
         ('a drawing that is not there', lambda Y: put(Y, 'order.csv', dict(file='Stages/nowhere.pdf'), how='^list')),
+        ('nobody says that a line comes too late', lambda Y: put(Y, 'order.csv', dict(open=''), open='^' + first_order.LATE)),  # fmt: skip
         ('a line is ordered too late', lambda Y: put(Y, 'order.csv', dict(order_on='2027-12-01'), how='^catalogue')),
         ('a wrong price', lambda Y: put(Y, 'order.csv', dict(line_USD='9999'), how='^catalogue', line_USD=r'^\d{2,}')),
         ('a line costs more than the sum knows', lambda Y: put(Y, 'order.csv', dict(with_freight_and_reserve_USD='9999'), how='^catalogue')),  # fmt: skip

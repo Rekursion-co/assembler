@@ -6,7 +6,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,115 lines, **US$132,374** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,118 lines, **US$133,069** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Motors on drives | 132, on 6 supplies of 48 V. The numbers of the whole line stay, so 103 places in the cabinets are empty |
 | Before the clock | 2027-02-22 to 2027-06-03: workshop, cells, motors, cabinets. The goods alone would allow 2027-04-12 |
 | Days on the clock | 23.9 in 19 of 20 simulated runs with 5 people, 19.7 without any fault |
@@ -34,6 +34,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 ## Good to know
 
 - **Empty places.** 25 places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.
+- **Too late from the maker.** 1 x FX293X-040B-0010-L, 9 x FX293X-100A-0050-L, 1 x FX293X-100A-0200-L: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127).
 - **Order the cells before or after their trials?** The dates count on ordering them on 2027-01-11, before trials P12 to P16, P21, P22, P24 and P25 have passed. Whoever waits for the trials starts the clock later by the same time. Nobody has decided this yet, and no list has the parts for these trials.
 - **Parts that leave the workshop.** No cutter of ours finishes 35 parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill. 1 of them is plastic, which no wire cuts: that is open. Nobody has quoted yet.
 - **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, [the list of the whole line](../Parts/to_order.csv) has a used one.

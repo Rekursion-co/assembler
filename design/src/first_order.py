@@ -617,11 +617,21 @@ def step_drives(B):
     B.add('D4', len(safe) + 1, each, READY, who='drives ' + ', '.join(safe) + ' and one spare', group='own boards', item='step drive D4', what='four axes, only where no axis can fall', how='board', maker='any board maker, files here', part_number='D4', specification='bare board, parts and assembly in one order, with plugs, braking resistor and spacers', file='../electronics/D4/parts.csv ../electronics/D4/made', source=savings('R1')['board.bare_USD']['source'], seen='page', price_is='similar')  # fmt: skip
 
 
+CHOICE = '../planning/first_sensors.csv'  # which places have a holder for our own sensor. The others get the bought one
+
+
+def choice(kind, r):
+    """ours or bought. For a place of an option nobody has chosen yet: ours only where no new holder has to be drawn."""
+    said = {(s['kind'], s['place'], s['item']): s['first_line'] for s in table(CHOICE)}
+    return said.get((kind, r['machine'], r['item'])) or ('ours, no choice yet' if r['fits'] == 'yes' else 'bought, no choice yet')  # fmt: skip
+
+
 def sensors(B):
     """Our own gap sensors, light gates and feelers, and the bench that calibrates them."""
     P = B.P
     L = cost_lines()
     title = dict(T1='gap sensor T1', G1='light gate G1', I1='inductive feeler I1', F1='force cell F1')
+    B.other = C.Counter()  # US$ that the plan does not know: it counts our own sensors at places without a choice
     for k in ('T1', 'G1', 'I1', 'F1'):
         S = savings(k)
         old, new = C.OrderedDict(), C.Counter()
@@ -632,6 +642,11 @@ def sensors(B):
         for r in rows:
             m, q = r['machine'], f(r['quantity'])
             if P.waits(m):
+                continue
+            if choice(k, r).startswith('bought'):
+                if choice(k, r) != 'bought':
+                    price_ = next(f(l['each_USD']) for l in L if l['name'] == (r.get('old') or r['bought']) and l['part'] in PARTS)  # fmt: skip
+                    B.other[m] += q * (price_ - each) * READY
                 continue
             if m == 'N02':
                 q *= P.stations() / STATIONS
@@ -918,6 +933,7 @@ NOT_HERE = (
     'Used lathe',
     'Turning holders and inserts',
 )  # the lathe cell belongs to the first line and brings its own tools
+LATE = 'comes too late from the maker'  # an open point that somebody has to decide, not a slip of the list
 HEAD = ('no', 'group', 'item', 'what', 'quantity', 'unit', 'who', 'how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'open', 'each_USD', 'line_USD', 'with_freight_and_reserve_USD', 'price_is', 'in_the_plan', 'trial', 'first_pieces', 'supplier', 'order_on', 'latest_order')  # fmt: skip
 KEEP = ('how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'price_is')
 

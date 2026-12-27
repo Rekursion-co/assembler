@@ -102,6 +102,10 @@ def earlier(R, G, pre, D):
     for g in G:
         g['latest_order'] = min(who[g['supplier'], str(g['order_on'])])
         g['spare_days'] = (g['latest_order'] - g['order_on']).days
+    here = {(g['supplier'], str(g['order_on'])): g['arrives'] for g in G}
+    for r in R:
+        if r['order_on'] and r['latest_order'] < r['order_on']:
+            r['open'] = '; '.join(x for x in (f"{first_order.LATE}, on {here[r['supplier'], str(r['order_on'])]}: buy it only from the stock of a dealer", r['open']) if x)  # fmt: skip
 
 
 def line_days(P, out):
@@ -216,6 +220,8 @@ def readme(P, X, fact, out):
     drives, sup = X['Electrical/drives.csv'], [
         r for r in X['Electrical/circuits.csv'] if r['supply'].startswith('48 V 480')
     ]
+    slow = [r for r in O if first_order.LATE in r['open']]
+    late = [f"- **Too late from the maker.** {', '.join(f'{f(r['quantity']):g} x {r['part_number']}' for r in slow)}: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127)."] if slow else []  # fmt: skip
     wire = X['Making/wire_shop.csv']
     n = sum(r['made_by'] == 'open' for r in wire)
     plastic = f' {n} of them is plastic, which no wire cuts: that is open.' if n else ''
@@ -260,6 +266,7 @@ def readme(P, X, fact, out):
         '## Good to know',
         '',
         f"- **Empty places.** {len(waits)} places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.",  # fmt: skip
+        *late,
         f"- **Order the cells before or after their trials?** The dates count on ordering them on {day('Order everything')}, before trials P12 to P16, P21, P22, P24 and P25 have passed. Whoever waits for the trials starts the clock later by the same time. Nobody has decided this yet, and no list has the parts for these trials.",  # fmt: skip
         f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill.{plastic} Nobody has quoted yet.",  # fmt: skip
         '- **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, ' + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip

@@ -1,7 +1,7 @@
 date,what,needs
 2026-12-28,Ask for quotes with Papers/Quotes,permission to send them
-2027-01-04,"Order the trial pieces of Papers/trials.csv by air, and the lines with a long delivery time",11 suppliers for the trials
-2027-01-11,Order everything that waits for no trial,"987 lines, about US$108,506, and used machines and tools for about US$52,473"
+2027-01-04,"Order the trial pieces of Papers/trials.csv by air, and the lines with a long delivery time",12 suppliers for the trials
+2027-01-11,Order everything that waits for no trial,"987 lines, about US$108,777, and used machines and tools for about US$52,473"
 2027-01-16,"Last day for the lines from China that wait for no trial: ordered later, they leave after the holiday",column before_the_holiday of Parts/order_plan.csv gives the day of each supplier
 2027-01-30,Factories in China stop,"30 January to 25 February taken; the guides differ, ask each maker"
 2027-02-03,Consultant starts on Papers/hazards.csv and the safety concept,contract
@@ -18,3 +18,4 @@ date,what,needs
 2027-05-03,The cell Lathe is proven and works,"trials P21 and P22, hatch in the safety circuit (F144)"
 2027-05-20,The cell Gauge is proven and works,"trials P24 and P25, hatches in the safety circuit (F148)"
 2027-06-07,The clock of the line starts,the last task before it is: Nut wear
+2027-09-27,Start of the 30 days if the maker has to make those lines,TE load cells from the maker 2027-09-20
