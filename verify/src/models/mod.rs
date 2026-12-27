@@ -20,6 +20,7 @@ pub mod fitting;
 pub mod force_button;
 pub mod gauging;
 pub mod gerber;
+pub mod hatches;
 pub mod heat;
 pub mod lifting;
 pub mod light_gate;

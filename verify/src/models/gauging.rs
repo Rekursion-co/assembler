@@ -27,6 +27,9 @@ fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
     if wants(&["shelf"]) {
         out.push(shelf(&c, d));
     }
+    if wants(&["hooks", "pull"]) {
+        out.extend(super::hatches::run(&c, d, limit));
+    }
     if wants(&["hold", "lock"]) {
         out.extend(hold(d));
     }
@@ -43,7 +46,7 @@ fn look_at(d: &Design, limit: usize) -> Vec<Finding> {
     out
 }
 
-fn p(d: &Design, name: &str) -> f64 {
+pub fn p(d: &Design, name: &str) -> f64 {
     d.rows("Gauge/inputs/process.csv").iter().find(|r| &r["name"] == name).map_or(f64::NAN, |r| r.f("value"))
 }
 
@@ -364,7 +367,23 @@ fn frame(c: &Cell, kg: f64, out: f64, soft: f64) -> Arm {
             g.mass(near, p, q.kg, std::array::from_fn(|i| (q.hi[i] - q.lo[i]) / 1000.0));
         }
     };
-    let loose = ["Dock", "Tray", "Filter", "Fan", "Control", "Housing", "Hatch", "Hose", "Foot", "Tool plate rib"];
+    let loose = [
+        "Dock",
+        "Tray",
+        "Filter",
+        "Fan",
+        "Control",
+        "Housing",
+        "Hatch",
+        "Hose",
+        "Foot",
+        "Tool plate rib",
+        "Lock",
+        "Key",
+        "Bridge",
+        "Contact",
+        "Spring",
+    ];
     hang("base", &[base, under, toe], &loose, [0.0; 3]);
     hang("X", &[car, low, high], &["Column rib"], [0.0; 3]);
     hang("Z", &[slide, full], &["Arm rib", "Y base plate"], [0.0, 0.0, dz]);

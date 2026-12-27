@@ -853,14 +853,13 @@ def supply(c, bed):
     g = 'base'
     tray = c.add('Supply tray', g, box(4918, 5166, 2150, 2560, 10, 14), 'sheet', ST)
     c.hold(tray, 'floor', 'on four rubber feet')
-    h = c.buy('Air pump head', g, box(4930, 5050, 2160, 2320, 24, 184), 'air pump head')
-    m = c.buy('Air pump motor', g, box(4960, 5020, 2321, 2398, 74, 134), 'M60')
-    k = c.add('Air pump cradle', g, box(4928, 5052, 2158, 2400, 14, 24), 'mill', AL)
-    c.hold(k, tray, 'four M5 and rubber')
-    c.hold(h, k, 'four M5')
-    c.hold(m, h, 'flange with four M4')
-    t = c.buy('Air tank', g, rod('y', 4980, 258, 55, 2156, 2556), 'air tank 5 l')
-    c.hold(t, tray, 'two straps on two stands')
+    # the pump of the motor cell feeds this cell too. The check valve keeps the air here when that cell takes much at once
+    i = c.buy('Air inlet', g, box(4930, 5040, 2158, 2208, 24, 104), 'air inlet set', note='ball valve to lock, check valve, pressure regulator')  # fmt: skip
+    k = c.add('Air inlet foot', g, box(4928, 5042, 2156, 2210, 14, 24), 'mill', AL)
+    c.hold(k, tray, 'two M5 from below')
+    c.hold(i, k, 'two M5')
+    h = c.buy('Air hose', g, rod('x', 2165, 64, 4, 4790, 4930), 'air hose 10 m', note='from the tank of the motor cell, with the cables over the frame')  # fmt: skip
+    c.hold(h, i, 'plugged in')
     cooler(c, g, tray)
     v = c.buy('Air valves', g, box(5110, 5160, 2160, 2400, 60, 200), 'valve set')
     c.hold(v, bed, 'on the side of the bed')
@@ -878,12 +877,13 @@ def supply(c, bed):
     # housing: closes the cell against the line. In the back it has a hatch for pallets, one for chips and one for the cabinet
     for n, s in (
         ('front', box(4798, 5990, 2141, 2142.5, 10, 790)),
-        ('left', box(4797, 4798.5, 2143, 2920, 10, 790)),
+        ('left', box(4797, 4798.5, 2143, 2920, 10, 790)),  # the air hose passes through it
         ('right', box(5990, 5991.5, 2141, 2920, 10, 790)),
         ('roof', box(4798, 5899, 2178, 2922, 888.5, 890)),
         ('low roof', box(5899, 5990, 2143, 2920, 791, 792.5)),
     ):
-        p = c.add(f'Housing {n}', g, s, 'sheet', ST, note='sheet 1.5 mm with a felt edge')
+        cut = rod('x', 2165, 64, 5, 4796, 4800) if n == 'left' else []
+        p = c.add(f'Housing {n}', g, s, 'sheet', ST, cut=cut, note='sheet 1.5 mm with a felt edge')
         c.hold(p, 'floor' if 'roof' not in n else 'shelf', 'clamped on the frame of the line with rubber')
     for n, s, cut in (
         (
