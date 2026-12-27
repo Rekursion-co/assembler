@@ -119,7 +119,8 @@ LIGHT = dict(CELL='cell', LONG='long')  # own light mills: the place in the plan
 class Milled(float):
     """Seconds at a mill of the workshop. `cell`: seconds in the mill cell of design/Mill, for parts that fit on its pallets.
     `long`: seconds in the long mill of design/LongMill, for the parts that do not.
-    Used only if a case gives the plan a place CELL or LONG, which then helps the mills. The plan of the line has none."""
+    Used only if a case gives the plan a place CELL or LONG, which then helps the mills. The plan of the line has none.
+    """
 
     cell = long = None
 
@@ -443,11 +444,7 @@ def run(D, cfg, seed=0, log=None):
                     [
                         ('TRANSFER', 300.0 / cfg['tray']),
                         ('SAWB' if cfg['saws'] == 'split' else 'SAW', 120.0),
-                        (
-                            ('MILL', x['mill_s'][i_])
-                            if a_ < 0
-                            else ('TURN' if a_ < x['lathe'] else 'MILL', little)
-                        ),
+                        (('MILL', x['mill_s'][i_]) if a_ < 0 else ('TURN' if a_ < x['lathe'] else 'MILL', little)),
                         ('FINISH', 300.0 * cfg['tumble']),
                         ('INSPECT', 30.0),
                         ('TRANSFER', 300.0 / cfg['tray']),
