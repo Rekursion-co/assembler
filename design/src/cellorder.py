@@ -184,7 +184,13 @@ class Reach:
                 else:
                     g.append(np.linspace(a, b, int(np.clip((b - a) / 4, 3, 14)) + 1))
             M = np.array(np.meshgrid(*g, indexing='ij')).reshape(3, -1).T
-            if q.rod:
+            if q.lean:
+                e = np.cross(q.d, [1.0, 0, 0] if abs(q.d[0]) < 0.9 else [0, 1.0, 0])
+                e /= np.linalg.norm(e)
+                a = np.radians(np.arange(0, 360, 30))[:, None]
+                R = (q.r - 0.15) * (np.cos(a) * e + np.sin(a) * np.cross(q.d, e))
+                M = np.concatenate([M] + [q.lo + q.d * t + R for t in np.linspace(0.15, q.long - 0.15, 9)])
+            elif q.rod:
                 # a grid misses the edge of a round, there it has to be exact
                 i, j = [v for v in range(3) if v != q.k]
                 t = np.linspace(q.lo[q.k] + 0.15, q.hi[q.k] - 0.15, 5)
@@ -219,7 +225,9 @@ class Reach:
             return any(look(v) for q in box for v in (q[k] + 0.15, q[k + 3] - 0.15))
         for q in b.add + b.cut:
             e = -0.15 if q in b.cut else 0.15
-            if q.rod and q.k != k:
+            if q.lean:
+                ends = np.linspace(q.min[k] + e, q.max[k] - e, 9)
+            elif q.rod and q.k != k:
                 m = next(v for v in range(3) if v not in (k, q.k))
                 h = np.sqrt(np.maximum(q.r**2 - (Q[:, m] - q.c[m]) ** 2, 0))
                 ends = [q.c[k] - h + e, q.c[k] + h - e]

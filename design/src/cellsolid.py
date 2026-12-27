@@ -12,13 +12,13 @@ V = FreeCAD.Vector
 
 
 def body(q):
-    """q: kind, lower corner, upper corner, radius, inner radius, axis"""
-    kind, lo, hi, r, inner, k = q
+    """q: kind, lower corner or start, upper corner or end, radius, inner radius"""
+    kind, lo, hi, r, inner = q
     if kind == 'box':
         return Part.makeBox(*(b - a for a, b in zip(lo, hi)), V(*lo))
-    way = V(*(1.0 if i == k else 0.0 for i in range(3)))
-    s = Part.makeCylinder(r, hi[k] - lo[k], V(*lo), way)
-    return s.cut(Part.makeCylinder(inner, hi[k] - lo[k], V(*lo), way)) if inner else s
+    way = V(*hi) - V(*lo)
+    s = Part.makeCylinder(r, way.Length, V(*lo), way)
+    return s.cut(Part.makeCylinder(inner, way.Length, V(*lo), way)) if inner else s
 
 
 def one(p):

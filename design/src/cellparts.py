@@ -63,16 +63,27 @@ class Shape:
         s.rod = r['shape'] == 'rod'
         s.r, s.inner, s.k = float(r['r'] or 0), float(r['inner'] or 0), None
         s.c = (s.lo + s.hi) / 2
+        L = s.hi - s.lo
+        s.lean = (
+            s.rod and int(np.sum(np.abs(L) > 0.01)) > 1
+        )  # a round bar or hole that is not along x, y or z. Its k stays None
         if s.rod:
-            s.k = int(np.argmax(s.hi - s.lo))
-        e = np.array([s.r if s.rod and i != s.k else 0.0 for i in range(3)])
-        s.min, s.max = s.lo - e, s.hi + e
+            s.long = float(np.linalg.norm(L))
+            s.d = L / s.long
+            if not s.lean:
+                s.k = int(np.argmax(L))
+        e = s.r * np.sqrt(np.maximum(0, 1 - s.d**2)) if s.rod else np.zeros(3)
+        s.min, s.max = np.minimum(s.lo, s.hi) - e, np.maximum(s.lo, s.hi) + e
         s.size = s.max - s.min
 
     def has(s, P, tight=0.0):
         """Which points lie in it. tight > 0: only those that lie deeper inside."""
         if not s.rod:
             return np.all((P > s.lo + tight) & (P < s.hi - tight), axis=1)
+        if s.lean:
+            t = (P - s.lo) @ s.d
+            d = np.linalg.norm(P - s.lo - t[:, None] * s.d, axis=1)
+            return (t > tight) & (t < s.long - tight) & (d < s.r - tight) & (d > (s.inner + tight if s.inner else -1))
         i, j = [q for q in range(3) if q != s.k]
         d = np.hypot(P[:, i] - s.c[i], P[:, j] - s.c[j])
         t = P[:, s.k]
@@ -82,6 +93,12 @@ class Shape:
     def cross(s, p, k):
         """Where a line along axis k through p runs in it."""
         o = [q for q in range(3) if q != k]
+        if s.lean:  # fine steps are enough, no screw of the cells depends on it
+            t = np.arange(s.min[k], s.max[k] + 0.02, 0.02)
+            P = np.tile(np.asarray(p, float), (len(t), 1))
+            P[:, k] = t
+            on = np.diff(np.concatenate([[0], s.has(P).astype(int), [0]]))
+            return [(t[a], t[b - 1]) for a, b in zip(np.nonzero(on > 0)[0], np.nonzero(on < 0)[0]) if b - a > 1]
         if not s.rod or s.k == k:
             if s.rod:
                 d = math.dist([p[q] for q in o], [s.c[q] for q in o])
@@ -106,7 +123,7 @@ class Part:
         )
         s.listed_kg, s.usd = float(r['kg'] or 0), r['usd']
         s.add, s.cut, s.bought = [], [], r['make'] == 'buy'
-        s.holes, s.bores, s.pins, s.pockets, s.seats = [], [], [], [], []
+        s.holes, s.bores, s.pins, s.pockets, s.seats, s.leans = [], [], [], [], [], []
 
     def close(s):
         s.lo = np.min([q.min for q in s.add], axis=0)
@@ -332,13 +349,35 @@ class Cell:
                 continue
             seen = set()
             for q in p.cut:
-                if q.rod:
+                if q.lean:
+                    s.leaning(p, q)
+                elif q.rod:
                     s.round(p, q.k, q.c, q.r, q.lo[q.k], q.hi[q.k], True, seen)
             for q in p.add:
-                if q.rod:
+                if q.rod and not q.lean:
                     s.round(p, q.k, q.c, q.r, q.lo[q.k], q.hi[q.k], False, seen)
                     if q.inner:
                         s.round(p, q.k, q.c, q.inner, q.lo[q.k], q.hi[q.k], True, seen)
+
+    def leaning(s, p, q):
+        """A bore that leans: what sits in it gives it its size."""
+        best = None
+        for m in s.parts:
+            for e in m.add if m is not p else ():
+                if (
+                    e.lean
+                    and abs(e.d @ q.d) > 0.99999
+                    and np.linalg.norm(np.cross(e.c - q.lo, q.d)) < 0.06
+                    and e.max[2] > q.min[2]
+                    and e.min[2] < q.max[2]
+                ):
+                    gap = round(q.r - e.r, 2)
+                    if -0.06 < gap < 2.0 and (best is None or gap < best[0]):
+                        best = gap, m, e.r
+        d, fit, near = 2 * q.r, '', best[1].name if best else ''
+        if best and best[0] <= 0.06:
+            d, fit = next((v for v in (2 * q.r, 2 * best[2]) if abs(v - round(v)) < 0.011), d), 'H7'
+        p.leans.append(dict(q=q, name=d, fit=fit, near=near))
 
     def round(s, p, k, c, r, a, b, hollow, seen):
         lo, hi = max(a, p.lo[k]), min(b, p.hi[k])

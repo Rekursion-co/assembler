@@ -60,18 +60,20 @@ def local(p):
 
     def body(q, grow):
         r, inner = q.r, q.inner
-        if q.rod:
+        if q.lean:
+            r = next((e['name'] / 2 for e in p.leans if e['q'] is q), r)
+        elif q.rod:
             o = [v for v in range(3) if v != q.k]
             r = named.get((q.k, *L(q.c[o]), round(2 * q.r, 3)), 2 * q.r) / 2
             inner = named.get((q.k, *L(q.c[o]), round(2 * q.inner, 3)), 2 * q.inner) / 2 if q.inner else 0
-        return ['rod' if q.rod else 'box', L(q.lo - p.lo), L(q.hi - p.lo), round(r, 3), round(inner, 3), q.k]
+        return ['rod' if q.rod else 'box', L(q.lo - p.lo), L(q.hi - p.lo), round(r, 3), round(inner, 3)]
 
     add, cut = [body(q, 0) for q in p.add], [body(q, 1) for q in p.cut]
     for h in p.holes:
         lo = h.c - p.lo
         hi = lo.copy()
         lo[h.k], hi[h.k] = h.a - p.lo[h.k], h.b - p.lo[h.k]
-        cut.append(['rod', L(lo), L(hi), round(h.d / 2, 3), 0, h.k])
+        cut.append(['rod', L(lo), L(hi), round(h.d / 2, 3), 0])
     return dict(add=add, cut=cut)
 
 
@@ -83,6 +85,7 @@ def family(cell):
             continue
         p.solid = local(p)
         fit = sorted((h.kind, h.k, h.fit, *(round(float(v), 2) for v in h.c - p.lo)) for h in p.bores + p.pins)
+        fit += [(e['fit'], e['name']) for e in p.leans]
         seat = sorted((str(m.material), k, round(float(x - p.lo[k]), 2), w) for m, k, x, w, _ in p.seats)
         key = json.dumps(
             [p.make, p.material, p.note, sorted(map(str, p.solid['add'])), sorted(map(str, p.solid['cut'])), fit, seat]
@@ -193,7 +196,24 @@ def lines(p, F):
                 + f"Ø{N(r['d'])}"
                 + (', open at the side' if r['kind'] == 'open hole' else '')
             )
-    p.lost = [h for h in known if id(h) not in found]
+    p.lost = [size(h) for h in known if id(h) not in found]
+    for e in p.leans:
+        q = next(
+            (
+                r
+                for r in R
+                if r['kind'] == 'other'
+                and r['what'].startswith(f"bore Ø{N(e['name'])}")
+                and 'leans' in r['what']
+                and beside(r['what'], e['q'], p)
+            ),
+            None,
+        )
+        if q is None:
+            p.lost.append(f"leaning bore Ø{N(e['name'])}")
+        else:
+            e['line'], q['lean'] = q['n'], e
+            q['what'] = q['what'].replace(f"bore Ø{N(e['name'])}", 'bore ' + lean(e), 1)
     n = len(R)
     for q in p.pockets:
         n += 1
@@ -235,6 +255,20 @@ FACTS = cp.rd('inputs/cell_bought.csv')
 
 def parallel(m):
     return next((float(f['parallel_mm']) for f in FACTS if m.material.startswith(f['item']) and f['parallel_mm']), None)
+
+
+def lean(e):
+    return (
+        f"Ø{N(e['name'])}"
+        + (f" {e['fit']} ({fits.text(e['name'], e['fit'])})" if e['fit'] else '')
+        + (f", {e['near']}" if e['near'] else '')
+    )
+
+
+def beside(what, q, p):
+    """Is this the bore of the line? Its middle has to lie on the axis of the shape."""
+    a, b = (np.array([float(v) for v in t.split(',')]) for t in re.findall(r'\(([-\d., ]+)\)', what)[-2:])
+    return np.linalg.norm(np.cross((a + b) / 2 - (q.lo - p.lo), q.d)) < 0.05
 
 
 def describe(cell, Q, F):
@@ -301,6 +335,22 @@ def holes_table(cell, page):
                     thread_mm=N(h.thread) if kind == 'thread' else '', fit=fit, screw_row=h.screw.i if h.screw else '', use=h.other or h.near,
                 )
             )  # fmt: skip
+        for e in p.leans:
+            q = e['q']
+            a, b = q.lo - p.lo, q.hi - p.lo
+            inside = p.has(
+                np.linspace(q.lo, q.hi, 200)
+                + 1.01
+                * q.r
+                * np.cross(q.d, np.eye(3)[int(np.argmin(np.abs(q.d)))])
+                / np.linalg.norm(np.cross(q.d, np.eye(3)[int(np.argmin(np.abs(q.d)))]))
+            )
+            out.append(
+                dict(
+                    part_no=p.no, part=p.name, page=page.get(p.name, ''), who='make', x=N(a[0]), y=N(a[1]), z=N(a[2]), way=' '.join(f'{v + 0.0:.4g}' for v in q.d), dia=N(e['name']),
+                    depth=N(q.long), through='no' if inside[0] or inside[-1] else 'yes', kind='bore', thread='', thread_mm='', fit=e['fit'], screw_row='', use=e['near'],
+                )
+            )  # fmt: skip
     for i, r in enumerate(out, 1):
         r['no'] = i
     return [dict(no=r.pop('no'), **r) for r in out]
@@ -353,7 +403,7 @@ def cut_list(cell, G, page, kg):
         s = sorted(float(v) for v in p.size)
         dens = cp.DENSITY[p.material] * 1e-6
         fam = next((f for k, f in FAMILY.items() if p.material.startswith(k)), 'plastic')
-        rods = [q for q in p.add if q.rod]
+        rods = [q for q in p.add if q.rod and not q.lean]
         k = rods[0].k if rods else 0
         o = [v for v in range(3) if v != k]
         big = max((q.r for q in rods), default=0)
@@ -430,7 +480,17 @@ def cut_list(cell, G, page, kg):
     return [dict(no=f'{cell.name[0:2].upper()}{i:03d}', **r) for i, r in enumerate(out, 1)]
 
 
-def sequence(cell, R, steps):
+DO = (
+    ('weld', 'weld on'),
+    ('cast in|poured', 'pour in'),
+    ('glue', 'glue in'),
+    ('press', 'press in'),
+    ('solder', 'solder on'),
+    ('rivet', 'rivet on'),
+)
+
+
+def sequence(cell, R, steps, page):
     out = []
     for i, s in enumerate(steps, 1):
         p = R.P[s['head']]
@@ -480,9 +540,17 @@ def sequence(cell, R, steps):
             dict(
                 step=i,
                 where='bench' if s['bench'] else 'cell',
-                do='lay down' if 'first' in s else 'mount' if not others else 'mount the group',
+                do=(
+                    'lay down'
+                    if 'first' in s
+                    else (
+                        'mount the group'
+                        if others
+                        else next((d for t, d in DO if not rows and re.search(t, held)), 'mount')
+                    )
+                ),
                 part=p.name,
-                item=p.material if p.bought else '',
+                item=p.material if p.bought else f'drawings.pdf, page {page[p.name]}',
                 with_parts=' + '.join(others),
                 fastened_to=' + '.join(on),
                 screws=', '.join(f'{len(L)} x {t}' for (t, _, _), L in G.items()),
@@ -548,6 +616,10 @@ def inspect(cell, G, page, table):
             if foot is not None:
                 x = p.lo[foot.k] if foot.w > 0 else p.hi[foot.k]
                 add(5, where, p.name, len(Q), f"middle of the bore Ø{N(h.name)} over the foot, along {'xyz'[foot.k]}", abs(float(h.c[foot.k] - x)), 0.02, -0.02, 'dial indicator on the surface plate', 'all', 'depth', at)  # fmt: skip
+        for e in p.leans:
+            if e['fit']:
+                up, low = (v / 1000 for v in fits.limits(e['name'], e['fit']))
+                add(3, f"drawings.pdf, page {page[p.name]}" + (f", line {e['line']}" if 'line' in e else ''), p.name, len(Q), f"bore Ø{N(e['name'])} {e['fit']}, {e['near']}, leaning", e['name'], up, low, ins.tool(e['name'], up, low, True), 'the first and last of each part', 'dowel')  # fmt: skip
         for q in p.seats:
             if q[0].material.startswith('rail'):
                 add(2, f'drawings.pdf, page {page[p.name]}', p.name, len(Q), f"face under {q[0].name}, across {'xyz'[q[1]]} at {N(q[2] - p.lo[q[1]])}: flat over its whole length", '', 0.02, 0, 'dial indicator on the surface plate', 'all', 'rail')  # fmt: skip
@@ -718,8 +790,8 @@ def one(name):
         n = sheets.sheet(doc, d, f, rows, turning(p, f, rows, d))
         for q in Q:
             page[q.name], kg[q.name] = n, d['kg']
-        for h in p.lost:
-            points.append(dict(kind='hole lost', parts=[p.name], what=f'{size(h)} lies where the part has no metal', do='Look at the shape or at the screw', weight=1, count=1, place=''))  # fmt: skip
+        for t in p.lost:
+            points.append(dict(kind='hole lost', parts=[p.name], what=f'{t} lies where the part has no metal', do='Look at the shape or at the screw', weight=1, count=1, place=''))  # fmt: skip
     doc.set_metadata(dict(title=f'{name} cell, made parts', creationDate='', modDate=''))
     pages = len(doc)
     doc.save(to / 'drawings.pdf', garbage=3, deflate=True, no_new_id=True)
@@ -735,7 +807,7 @@ def one(name):
         'cut_list.csv': cut_list(cell, G, page, kg),
         'holes.csv': holes_table(cell, page),
         'inspection.csv': inspect(cell, G, page, table),
-        'sequence.csv': sequence(cell, R, steps),
+        'sequence.csv': sequence(cell, R, steps, page),
     }  # fmt: skip
     for f, rows in T.items():
         (to / f).write_text(text_of(rows), encoding='utf-8', newline='\n')
