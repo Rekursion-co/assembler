@@ -22,6 +22,7 @@ import collections as C
 import concurrent.futures as cf
 import copy
 import csv
+import io
 import itertools
 import pathlib
 import re
@@ -734,12 +735,24 @@ def main():
         bad = [(n, list(b)) for n, b, *_ in R if b]
         fine = R[0][3] == R[0][4] == 2 * len(demands(Circuit(name))) and not R[0][2]
         hidden = [r for r in R[1:] if r[3] > 0 and r[4] == r[3] and not r[2]]
+        f = io.StringIO()
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['fault', 'dangerous', 'other_effect', 'noticed'])
+        for n, b, o, runs, again in R[1:]:
+            seen = 'at the next start'
+            if not runs:
+                seen = 'at once, the cell does not start'
+            elif again == runs and not o:
+                seen = 'only by the yearly test of every contact'
+            elif again:
+                seen = 'when this part is used next'
+            w.writerow([n, '; '.join(sorted(b)) or 'no', '; '.join(sorted(o)), seen])
+        path = D / name / 'electrical/faults.csv'
         if '--write' in sys.argv:
-            with open(D / name / 'electrical/faults.csv', 'w', newline='', encoding='utf-8') as f:
-                w = csv.writer(f, lineterminator='\n')
-                w.writerow(['fault', 'dangerous', 'other_effect', 'noticed'])
-                for n, b, o, runs, again in R[1:]:
-                    w.writerow([n, '; '.join(b) or 'no', '; '.join(o), 'at once, the cell does not start' if not runs else 'only by the yearly test of every contact' if again == runs and not o else 'when this part is used next' if again else 'at the next start'])  # fmt: skip
+            path.write_text(f.getvalue(), encoding='utf-8', newline='\n')
+        elif not path.exists() or path.read_text(encoding='utf-8') != f.getvalue():
+            print(f'{name}: faults.csv is old, run this with --write')
+            fail = True
         for n, b in bad[:20]:
             print('DANGER', name, n, '|', '; '.join(b[:3]))
         print(f'{name}: {len(R) - 1} single faults, {sum(r[3] for r in R)} stories, without a fault {"all right" if fine else "WRONG " + str(R[0])} | dangerous faults {len(bad)} | faults that only the yearly test shows {len(hidden)}')  # fmt: skip

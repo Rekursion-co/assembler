@@ -332,6 +332,7 @@ def files(B=None):
     out[s + 'layout.csv'] = text([i for k, v in B['shelves'].items() if k.startswith(cellcabinet.CF) for i in v.items])
     out[s + 'heat.csv'] = text(B['heat'])
     out[s + 'buying.csv'] = text(celltext.buying(B))
+    out[s + 'replaces.csv'] = text(celltext.replaced(B))
     out[s + 'settings.md'] = celltext.settings(B)
     out[s + 'README.md'] = celltext.shared(B)
     return out

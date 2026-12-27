@@ -50,6 +50,9 @@ def load():
             T[c][k] = rd(f'{base}/{k}.csv')
     T['line'] = rd('Electrical/circuits.csv')
     T['codes'] = rd('inputs/cell_codes.csv')
+    T['guard'] = rd('Frame/guard.csv')
+    T['line locks'] = rd('Electrical/Safety/contacts.csv')
+    T['hatches'] = {c: [p['name'] for p in rd(f'{c}/data/parts.csv') if re.search(r'(^|[a-z] )[Hh]atch( \d+)?$', p['name'])] for c in CELLS}  # fmt: skip
     T['axes'] = {c: {a['axis']: a for a in rd(f'{c}/data/axes.csv')} for c in CELLS}
     T['parts'] = {c: {p['name'] for p in rd(f'{c}/data/parts.csv')} for c in CELLS}
     T['building'] = next(float(r['value']) for r in rd('inputs/cell_electric.csv') if r['key'] == 'building_A')
@@ -263,6 +266,18 @@ def check(T):
             if any('solenoid' not in x for x in u):
                 say(c, f'cable {k} holds more than the current of a solenoid')
 
+    # ways to the danger: every door of the guard has a lock, every hatch of a cell a lock or a board of springs, and all of them stand in the contacts
+    locks = {r['device'] for r in T['line locks'] if re.fullmatch(r'B\d', r['device'])}
+    doors = [r for r in T['guard'] if r['kind'] == 'door']
+    if len(locks) != len(doors):
+        say('line', f'the guard has {len(doors)} doors and the safety circuit {len(locks)} locks')
+    for c in CELLS:
+        watched = {r['device'] for r in T[c]['contacts']}
+        for h in T['hatches'][c]:
+            no = re.search(r'( \d+)?$', h)[0]
+            if not {f'{h} lock', f'Contact board{no}'} & watched:
+                say(c, f'nothing watches {h}')
+
     # boards of the hatches
     pairs = [tuple(sorted((int(r['spring_a']), int(r['spring_b'])))) for r in T['codes']]
     if len(set(pairs)) < len(pairs):
@@ -404,6 +419,8 @@ def plants():
         ('two springs of one channel side by side', lambda T: T['codes'][0].update(spring_b='2')),
         ('the same board at two hatches', lambda T: T['codes'][2].update(spring_a='1', spring_b='3')),
         ('a solenoid in the cable of the contacts', put(wire('Mill', to_terminal='E1'), cable='WB Pallet hatch lock')),
+        ('a fourth door in the guard', lambda T: T['guard'].append(dict(T['guard'][3], side='right end'))),
+        ('a new hatch that nobody watches', lambda T: T['hatches']['Mill'].append('Side hatch')),
         ('a cabinet that gets too hot', lambda T: T[SHARED]['heat'][2].update(loss_W='600')),
         ('a controller that is not connected', lose(SHARED, lambda w: 'A20' in (w['from_device'], w['to_device']))),
     ]

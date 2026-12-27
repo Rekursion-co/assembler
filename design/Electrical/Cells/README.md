@@ -4,7 +4,7 @@
 
 A fourth steel cabinet, 1200 x 800 x 300 mm like the other three. It feeds the motor, mill, lathe and gauge cell, holds their contactors and their safety controller, and whatever found no room in the small cabinets of the cells.
 
-Its place is an assumption: outside the right end of the guard, middle at x 6250, y 1500, z 1350 mm. Cable lengths follow from it.
+Its place is an assumption: outside the right end of the guard, middle at x 6250, y 1500, z 1350 mm. Cable lengths follow from it. The [floor plan](../../Papers/Floor_plan.md) keeps 1,400 mm free before its door, and `python design/src/floor.py --check` tests that.
 
 ## Phases
 
@@ -31,6 +31,18 @@ The controller of the line has 0 free inputs and 0 free outputs. The four cells 
 - An open door of the line stops the cells too. That is on the safe side: the hatches have locks of their own. The person who signs may allow the closed cells to go on.
 - The controller has no battery. In a power cut all contactors open and all locks stay shut: they are locked by a spring. They open by hand with the key release of the lock.
 
+## Ways through the guard
+
+| way | what watches it | controller and inputs |
+|---|---|---|
+| door, front | `B1`, lock with two contacts and a coded tag | line, A1 inputs 19 and 20 |
+| door, back | `B2`, lock with two contacts and a coded tag | line, A1 inputs 21 and 22 |
+| door, left end | `B3`, lock with two contacts and a coded tag | line, A1 inputs 23 and 24 |
+| mouth, back | no switch: it is always open. Behind it both hatches of the mill cell have a lock each | cells, see the mill cell |
+| gate at the east end of the aisle | no switch: it keeps people from falling 830 mm and falls shut by a spring | none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off |
+
+Which number belongs to which side is a proposal, in the order front, back, left end. The tables of the line only number the doors. An open door of the line stops the line and all four cells.
+
 [settings.md](settings.md) has every block and value. `python evals/cellsafety.py` plays every single fault through it, `python evals/cellwiring.py` checks the wires.
 
 ## Heat
@@ -56,4 +68,4 @@ The cells cabinet has 2 fans of 55 m³/h.
 | all four | 4,574 | 0 | 4,574 |
 | **sum** | **12,797** | 4,546 | **8,251** |
 
-[buying.csv](buying.csv) has every line. 21 % of the sum is guessed. Freight and tax are not in it. [cell_replaces.csv](../../inputs/cell_replaces.csv) names the lines of the cells that fall away.
+[buying.csv](buying.csv) has every line. 21 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

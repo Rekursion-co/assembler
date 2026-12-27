@@ -93,19 +93,41 @@ def buying(B):
 
 
 def replaced(B):
-    """{cell: US$} of the lump sums in the lists of the cells that the new list takes the place of."""
-    out = C.Counter()
+    """Lump sums in the lists of the cells that the new list takes the place of. usd is the sum of the line, before freight and reserve."""
+    out = []
     for r in celldevices.rd('inputs/cell_replaces.csv'):
         row = next((q for q in celldevices.rd(r['table']) if q['item'] == r['item']), None)
-        if not row:
-            continue  # it is gone already
-        out[r['cell']] += float(row['usd']) * float(row.get('pieces') or 1)
-    # the price of the motor cell counts one bought drive for four step motors, and a drive with each small motor
+        n, each = (float(row.get('pieces') or 1), float(row['usd'])) if row else (0, 0)
+        out.append(dict(cell=r['cell'], table=r['table'], item=r['item'], pieces=n, usd_each=each, usd=round(n * each, 2), why=r['why'] if row else 'not in that table any more'))  # fmt: skip
+    # verify/src/models/motormaking.rs counts one bought drive for four step motors, and starters.csv a drive with each small motor
     p = next(p for p in B['plans'] if p.cell.name == 'Motors')
     steps = sum(d['material'] in celldevices.STEP for d in p.cell.parts if d['make'] == 'buy')
-    out['Motors'] += -(-steps // 4) * float(B['prices']['CL57E-4A']['usd'])
     small = 'small drive for a motor without brushes'
-    out['Motors'] += sum(d['item'] == small for d in p.cell.devices) * float(B['prices'][small]['usd'])
+    for item, n, table, why in (
+        ('CL57E-4A', -(-steps // 4), 'Motors/inputs/starters.csv', f'{steps} step motors, column drive. The new list has the same number of drives, but most of them are our D4'),
+        (small, sum(d['item'] == small for d in p.cell.devices), 'Motors/inputs/starters.csv', 'the price of the M36 there has its drive in it'),
+    ):  # fmt: skip
+        each = float(B['prices'][item]['usd'])
+        out.append(dict(cell='Motors', table=table, item=item, pieces=n, usd_each=each, usd=round(n * each, 2), why=why))  # fmt: skip
+    return out
+
+
+def doors():
+    """Every way through the guard and what watches it. The tables of the line number the locks of its doors and name no side."""
+    panels = [r for r in celldevices.rd('Frame/guard.csv') if r['kind'] in ('door', 'mouth')]
+    locks = sorted({r['device'] for r in celldevices.rd('Electrical/Safety/contacts.csv') if r['device'][0] == 'B'})
+    gates = {r['item'] if 'item' in r else next(iter(r.values())) for r in celldevices.rd('Frame/guard_extra.csv')}
+    order = {'front': 0, 'back': 1, 'left end': 2}
+    out, left = [], list(locks)
+    for r in sorted((r for r in panels if r['kind'] == 'door'), key=lambda r: order.get(r['side'], 9)):
+        b = left.pop(0) if left else 'NONE'
+        n = int(b[1:]) if b != 'NONE' else 0
+        out.append((f'door, {r["side"]}', f'`{b}`, lock with two contacts and a coded tag', f'line, A1 inputs {17 + 2 * n} and {18 + 2 * n}'))  # fmt: skip
+    for r in panels:
+        if r['kind'] == 'mouth':
+            out.append((f'mouth, {r["side"]}', 'no switch: it is always open. Behind it both hatches of the mill cell have a lock each', 'cells, see the mill cell'))  # fmt: skip
+    if any('gate' in g for g in gates):
+        out.append(('gate at the east end of the aisle', 'no switch: it keeps people from falling 830 mm and falls shut by a spring', 'none. It stands inside the guard: nobody gets there without opening a locked door of the line, and then everything is off'))  # fmt: skip
     return out
 
 
@@ -253,7 +275,9 @@ def shared(B):
     by = C.Counter()
     for r in buy:
         by[r['cell']] += r['usd']
-    gone = replaced(B)
+    gone = C.Counter()
+    for r in replaced(B):
+        gone[r['cell']] += r['usd']
     rows = [(c['cell'] if c['circuit'] != 'FB50' else 'laser', c['phase']) for c in B['circuits']]
     laser = next(c for c in B['circuits'] if c['circuit'] == 'FB50')
     own, four = sum(usd(k) for _, k in cellsafe.MODULES), 4 * usd('MI8O2') + usd('MV0')
@@ -261,7 +285,7 @@ def shared(B):
     T += [
         'A fourth steel cabinet, 1200 x 800 x 300 mm like the other three. It feeds the motor, mill, lathe and gauge cell, holds their contactors and their safety controller, and whatever found no room in the small cabinets of the cells.',
         '',
-        f'Its place is an assumption: outside the right end of the guard, middle at x {S("*", "cabinet_x"):g}, y {S("*", "cabinet_y"):g}, z {S("*", "cabinet_z"):g} mm. Cable lengths follow from it.',
+        f'Its place is an assumption: outside the right end of the guard, middle at x {S("*", "cabinet_x"):g}, y {S("*", "cabinet_y"):g}, z {S("*", "cabinet_z"):g} mm. Cable lengths follow from it. The [floor plan](../../Papers/Floor_plan.md) keeps 1,400 mm free before its door, and `python design/src/floor.py --check` tests that.',
         '',
         '## Phases',
         '',
@@ -290,6 +314,12 @@ def shared(B):
         '- An open door of the line stops the cells too. That is on the safe side: the hatches have locks of their own. The person who signs may allow the closed cells to go on.',
         '- The controller has no battery. In a power cut all contactors open and all locks stay shut: they are locked by a spring. They open by hand with the key release of the lock.',
         '',
+        '## Ways through the guard',
+        '',
+        *table(doors(), ('way', 'what watches it', 'controller and inputs')),
+        '',
+        'Which number belongs to which side is a proposal, in the order front, back, left end. The tables of the line only number the doors. An open door of the line stops the line and all four cells.',
+        '',
         '[settings.md](settings.md) has every block and value. `python evals/cellsafety.py` plays every single fault through it, `python evals/cellwiring.py` checks the wires.',
         '',
         '## Heat',
@@ -302,7 +332,7 @@ def shared(B):
         '',
         *table([(k, f'{v:,.0f}', f'{gone[k]:,.0f}', f'{v - gone[k]:,.0f}') for k, v in by.items()] + [('**sum**', f'**{sum(by.values()):,.0f}**', f'{sum(gone.values()):,.0f}', f'**{sum(by.values()) - sum(gone.values()):,.0f}**')], ('for', 'new list, US$', 'takes the place of, US$', 'more than before, US$')),
         '',
-        f'[buying.csv](buying.csv) has every line. {sum(r["usd"] for r in buy if r["basis"] == "guess") / sum(by.values()) * 100:.0f} % of the sum is guessed. Freight and tax are not in it. [cell_replaces.csv](../../inputs/cell_replaces.csv) names the lines of the cells that fall away.',
+        f'[buying.csv](buying.csv) has every line. {sum(r["usd"] for r in buy if r["basis"] == "guess") / sum(by.values()) * 100:.0f} % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.',
         '',
     ]  # fmt: skip
     return '\n'.join(T)

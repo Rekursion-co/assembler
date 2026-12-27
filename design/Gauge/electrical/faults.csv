@@ -54,7 +54,7 @@ Contact board 3 contact 3-6 always closed,no,,when this part is used next
 Contact board 3 contact 3-6 always open,no,,at the next start
 Contact board 4 contact 4-6 always closed,no,,when this part is used next
 Contact board 4 contact 4-6 always open,no,,at the next start
-Open button contact 11-12 always closed,no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button contact 11-12 always closed,no,the cell does not stop; the hatch stays locked,when this part is used next
 Open button contact 11-12 always open,no,,at the next start
 Open button contact 13-14 always closed,no,,only by the yearly test of every contact
 Open button contact 13-14 always open,no,the hatch stays locked,when this part is used next
@@ -215,7 +215,7 @@ Contact board 3:6 touches X24B:+ (24 V),no,,at the next start
 Contact board 4:4 touches X24B:+ (24 V),no,,at the next start
 Contact board 4:6 touches X24B:+ (24 V),no,,at the next start
 Open button:11 touches X24B:+ (24 V),no,,only by the yearly test of every contact
-Open button:12 touches X24B:+ (24 V),no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button:12 touches X24B:+ (24 V),no,the cell does not stop; the hatch stays locked,when this part is used next
 Open button:13 touches X24B:+ (24 V),no,the hatch stays locked,at the next start
 Open button:14 touches X24B:+ (24 V),no,the hatch stays locked,when this part is used next
 Lock:E1 touches X0C:0 (its earthed screen),no,the hatch stays locked,when this part is used next
@@ -258,7 +258,7 @@ Lock:bolt 1 touches Lock:E2,no,,at the next start
 Lock:bolt 2 touches Lock:E2,no,,at the next start
 power K2:14 touches power X0:0,no,,at the next start
 power K5:41 touches power K5:44,no,,when this part is used next
-Open button:11 touches Open button:12,no,the hatch stays locked; the cell does not stop,when this part is used next
+Open button:11 touches Open button:12,no,the cell does not stop; the hatch stays locked,when this part is used next
 Open button:11 touches Open button:13,no,the hatch stays locked,at the next start
 Open button:11 touches Open button:14,no,the hatch stays locked,when this part is used next
 Open button:12 touches Open button:13,no,the hatch stays locked,at the next start
