@@ -704,6 +704,18 @@ pub fn list() -> Vec<Fault> {
         "gearboxes.load",
     );
     plant(
+        "the old rack, 1 mm higher, on the seat of the new one",
+        "inputs/racks.csv",
+        every(set("pitch_line_mm", "20.9")),
+        "gearboxes.mesh",
+    );
+    plant(
+        "threads for a rack with other holes",
+        "inputs/racks.csv",
+        every(set("hole_pitch_mm", "180")),
+        "gearboxes.rack",
+    );
+    plant(
         "a gearbox for a short shaft",
         "inputs/gearboxes.csv",
         first(is("name", "MGL17-G5"), set("shaft_to_mm", "10.5")),

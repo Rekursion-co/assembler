@@ -1396,8 +1396,8 @@ ADD = {
         dict(
             id='A3',
             name='Travel rack',
-            size=[1005.3, 25, 20],
-            centre=[1000, 2572.5, 470],
+            size=[1005.3, 24, 24],
+            centre=[1000, 2574.0, 472],  # pitch line 22 mm over the back, 25.1 mm beside the axis of the pinion
             material='bought',
             group='fixed',
             to=['Sole plate'],
