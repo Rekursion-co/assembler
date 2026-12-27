@@ -314,6 +314,12 @@ pub fn list() -> Vec<Fault> {
         "first_line.table",
     );
     plant(
+        "a sensor that nobody has decided to make or to buy",
+        "../planning/first_sensors.csv",
+        keep(|r| &r["place"] != "N02"),
+        "first_line.table",
+    );
+    plant(
         "a machine of the first product waits",
         first_line,
         first(is("place", "N16"), set("state", "waits")),
