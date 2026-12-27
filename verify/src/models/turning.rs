@@ -9,7 +9,7 @@ use super::beams::{ALUMINIUM, CARBIDE, Grid, MINERAL, Metal, P3, STEEL, Section}
 use super::motorcell::{Cell, margins, shapes, tell};
 use crate::judge::{Finding, Worst, least, most, round};
 use crate::physics::values::Dice;
-use crate::table::{Design, num, numbers};
+use crate::table::{Design, Row, num, numbers};
 
 pub fn run(d: &Design) -> Vec<Finding> {
     look_at(d, 4)
@@ -863,9 +863,21 @@ pub fn cost(d: &Design) -> [f64; 3] {
     let extra: f64 = more.iter().filter(|r| &r["how"] == "cell").map(|r| r.f("pieces") * r.f("usd")).sum();
     let whole = super::first_line::CELL;
     let cell = (parts + extra + (steps / 4.0_f64).ceil() * listed("CL57E-4A").f("each_USD")) * whole;
-    let bill = d.rows("Linear/data/bill.csv");
+    let bill = first_bill(d);
     let sum = |n: &str| bill.iter().map(|r| r.f(n)).sum::<f64>() * whole;
     [cell, sum("bought_usd"), sum("material_usd")]
+}
+
+/// The own units and screws that the first line really uses: not those of machines that it is built without, and not those where a
+/// bought lead screw is planned.
+fn first_bill(d: &Design) -> Vec<Row> {
+    let here = in_first_line(d);
+    d.rows("Linear/data/bill.csv").iter().filter(|r| here(&r["axis"])).cloned().collect()
+}
+
+fn in_first_line(d: &Design) -> impl Fn(&str) -> bool {
+    let (away, led) = (super::first_line::away(d), super::linear::led_by_lead_screws(d));
+    move |axis| !away.contains(axis.split('/').next().unwrap_or("")) && !led.contains(axis)
 }
 
 fn price(d: &Design) -> Vec<Finding> {
@@ -873,14 +885,18 @@ fn price(d: &Design) -> Vec<Finding> {
     let whole = super::first_line::CELL;
     let lines = d.rows("data/cost_lines.csv");
     let listed = |n: &str| lines.iter().find(|l| &l["name"] == n).unwrap_or_else(|| panic!("no price of {n}"));
-    let bill = d.rows("Linear/data/bill.csv");
+    let whole_bill = d.rows("Linear/data/bill.csv").len() as f64;
+    let (bill, here) = (first_bill(d), in_first_line(d));
     let units = bill.iter().filter(|r| &r["kind"] == "unit").count() as f64;
     let screws = bill.len() as f64 - units;
     let g = |n: &str| p(d, n);
     let list = d.rows("Lathe/data/work.csv");
     let hours = (units * g("unit_people_min") + screws * g("nut_people_min") + units * g("unit_mill_min") * 0.15)
         / 60.0
-        + list.iter().filter(|r| ["screw", "ways"].contains(&&r["work"])).map(|r| r.f("people_min")).sum::<f64>()
+        + (list.iter().filter(|r| ["screw", "ways"].contains(&&r["work"])))
+            .filter(|r| here(r["what"].split(' ').next().unwrap_or("")))
+            .map(|r| r.f("people_min"))
+            .sum::<f64>()
             / 60.0;
     let pay = lines
         .iter()
@@ -894,14 +910,14 @@ fn price(d: &Design) -> Vec<Finding> {
     let lathe = listed("Used lathe").f("each_USD") + listed("Turning holders and inserts").f("each_USD");
     let used = d.rows("Linear/data/choice.csv").iter().filter(|r| &r["own"] == "yes").count() as f64;
     vec![
-        least("turning.parts_price", "Bought units and screws that fall away over the price of the cell and of their material", round(bought / (cell + material), 2), "x", 1.0)
+        least("turning.parts_price", "Bought units and screws that fall away in the first line over the price of the cell and of their material", round(bought / (cell + material), 2), "x", 1.0)
             .worst(format!("US${bought:.0} bought before, US${cell:.0} for the cell, US${material:.0} of material"))
             .basis("Linear/data/bill.csv and data/parts.csv, with freight and 20 % reserve")
             .note("Counts in the price of the parts of a line (finding F111). Work is in turning.saving"),
         least("turning.saving", "What the first line saves over the price of the cell, with all pay", round((each + lathe) / cell, 2), "x", 1.0)
             .worst(format!("US${each:.0} for each line after {hours:.0} h of people, US${lathe:.0} for the used lathe, against US${cell:.0}"))
             .basis("pay for putting units together, grinding and parts from outside is taken off"),
-        most("turning.count", "Axes that are chosen but not in the bill, or the other way", (used - bill.len() as f64).abs(), "axes", 0.0)
+        most("turning.count", "Axes that are chosen but not in the bill, or the other way", (used - whole_bill).abs(), "axes", 0.0)
             .basis("Linear/data/choice.csv against Linear/data/bill.csv"),
     ]
 }

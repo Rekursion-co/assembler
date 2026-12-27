@@ -39,8 +39,8 @@ FRESH = 0.3  # s: an older answer of the safety input counts as stopped
 
 
 def first_line():
-    """Machines of the first line. The places that wait for the second one stand in planning/first_line.csv."""
-    waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] == 'waits'}
+    """Machines of the first line. planning/first_line.csv names the places that wait for the second one, and the options that can be added."""
+    waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] in ('waits', 'option')}
     return [m for m in json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines'] if m not in waits]
 
 

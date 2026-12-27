@@ -22,7 +22,7 @@ Both must end with `wrong 0`, and say that the machines stop in less than 0.5 s 
 | Packages | `python -m pip install pysoem==1.1.12 pyserial==3.5` and the ones from `requirements.txt` |
 | Right to use the network card | Run as root, or `sudo setcap cap_net_raw,cap_net_admin=ep $(readlink -f $(which python))` |
 | Settings | `python run.py --templates`, then fill in `site.json` and `cameras.csv` |
-| Which machines are there | `installed` in `site.json`. It starts with the 40 machines of the first line. The other 16 wait for the second line, see [first_line.csv](../../planning/first_line.csv). Add a name when its machine stands in the line |
+| Which machines are there | `installed` in `site.json`. It starts with the 33 machines of the first line. 17 others wait for the second line, and 6 are [options](../../docs/options.md), see [first_line.csv](../../planning/first_line.csv). Add a name when its machine stands in the line |
 | Code for the page | `site.json` holds a random `page_code`. The page asks for it before it takes an order. *Stop* works without it. If you empty it, the page answers only on this computer |
 | Start by itself | Copy `factory.service` to `/etc/systemd/system/`, set the folder and the user in it, `systemctl enable factory` |
 

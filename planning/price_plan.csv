@@ -1,23 +1,29 @@
 state,what,change_USD,line_USD,needs
 planned,"Everything bought, every place of the study, no cell",157210,157210,prices of data/cost_lines.csv confirmed
-planned,"18 places wait whose job a cell does, or that nothing uses",-26537,130673,planning/first_line.csv: the proof of whoever takes over
-planned,"Motor cell, and the motors that it makes",8199,138872,trials P12 to P15
-planned,Mill cell,12464,151336,trials P16 to P18
-planned,Gauge cell,5073,156409,trials P24 and P25
-planned,Rail boards R1,-5336,151073,"findings F124, F126 and F139"
-planned,"Step drives D4 where no axis can fall, 17 of 44",-1606,149467,"findings F123, F124, F125 and F126"
-planned,"Our own sensors, and N22 that calibrates them",-1748,147719,findings F127 to F135
-planned,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,146057,"trials P23 and P32: wear of the nut, error of the thread"
-planned,Wires of the motor brakes from the reel,-337,145719,planning/swaps.csv
-planned,"Not needed in the first line: three motor supplies, one test bench and a computer that was a spare twice",-1032,144687,a new list of circuits for the first line
-planned,The same safety controller and a smaller mains filter,-584,144103,planning/swaps.csv
-planned,The same gears and rack from a catalogue that costs less,-1110,142992,"finding F164: rack and gear of N01 have other holes and no clamping bushing, so their seats are drawn again"
-proof first,"Step drives D4 for the other 27, and no more brake relays and choppers",-3277,139715,findings F140 and F173: an axis can fall. Also F141 and F142
-proof first,Step drives D4 in motor cell and mill cell,-854,138862,findings F140 and F173
-open,6 machines that only other products need wait too,-5485,133377,the owner decides: planning/first_line.csv says what each one can do
-open,Lathe cell with our own linear units and screws,869,139730,"trials P21 to P23, and a plan of the line with all five cells"
-open,Axis cell with its share of the tray lift,4549,143411,decided for the second line. Trials P29 and P30
-open,A cheaper laser source in the motor cell,-5288,133574,"the maker writes that it cuts and runs steadily at 300 W, and that it has a stop input (F109)"
-open,Smaller gearboxes with more play,-406,138456,"30 arc minutes of play in place of 15, and another flange: check every axis that uses one"
-open,One lock for the four hatches of the gauge cell,-641,138220,"a drawing of the bar, and finding F148"
-open,One air supply for motor cell and mill cell,-587,138274,a measurement of the air that the oil mist unit of the mill cell takes
+planned,"19 places wait whose job a cell does, or that nothing uses",-28000,129210,planning/first_line.csv: the proof of whoever takes over
+planned,6 options that only other products need are left out,-7186,122024,docs/options.md: what each one adds and costs
+planned,"Motor cell, and the motors that it makes",8987,131011,trials P12 to P15
+planned,Mill cell,12464,143476,trials P16 to P18
+planned,Gauge cell,5073,148549,trials P24 and P25
+planned,Lathe cell with our own linear units and screws,4626,153175,trials P21 to P23
+planned,Rail boards R1,-4781,148393,"findings F124, F126 and F139"
+planned,"Step drives D4 where no axis can fall, 18 of 41",-1704,146689,"findings F123, F124, F125 and F126"
+planned,"Our own sensors, and N22 that calibrates them",-1418,145271,findings F127 to F135
+planned,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,143609,"trials P23 and P32: wear of the nut, error of the thread"
+planned,Wires of the motor brakes from the reel,-292,143318,planning/swaps.csv
+planned,"Not needed in the first line: three motor supplies, one test bench and a computer that was a spare twice",-1032,142285,a new list of circuits for the first line
+planned,The same safety controller and a smaller mains filter,-584,141701,planning/swaps.csv
+planned,The same gears and rack from a catalogue that costs less,-1110,140591,"finding F164: rack and gear of N01 have other holes and no clamping bushing, so their seats are drawn again"
+planned,A cheaper laser source in the motor cell,-5288,135303,"the maker writes that it cuts and runs steadily at 300 W, and that it has a stop input (F109)"
+planned,Smaller gearboxes with more play,-383,134919,"30 arc minutes of play in place of 15, and another flange: check every axis that uses one"
+planned,One lock for the four hatches of the gauge cell,-641,134278,"a drawing of the bar, and finding F148"
+planned,One air supply for motor cell and mill cell,-587,133691,a measurement of the air that the oil mist unit of the mill cell takes
+proof first,"Step drives D4 for the other 23, and no more brake relays and choppers",-2886,130805,findings F140 and F173: an axis can fall. Also F141 and F142
+proof first,"Step drives D4 in motor cell, mill cell and lathe cell",-1043,129762,findings F140 and F173
+option,Dry pattern bench (C-Dry-pattern-bench),884,130646,docs/options.md
+option,Receiver test adapter (C-Receiver-adapter),662,130424,docs/options.md
+option,Power module check (E-Conversion),859,130621,docs/options.md
+option,Distribution panel check (E-Distribution),955,130717,docs/options.md
+option,Battery module check (E-Storage),796,130558,docs/options.md
+option,Recovery bench (L-Recovery-bench),905,130666,docs/options.md
+open,Axis cell with its share of the tray lift,4549,134311,decided for the second line. Trials P29 and P30

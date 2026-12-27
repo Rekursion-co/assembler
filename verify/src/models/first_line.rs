@@ -54,6 +54,13 @@ pub fn places(d: &Design, state: &str) -> BTreeSet<String> {
     d.rows(TABLE).iter().filter(|r| &r["state"] == state).map(|r| r["place"].into()).collect()
 }
 
+/// Every place that the first line is built without: what waits, and the options that nobody has asked for yet.
+pub fn away(d: &Design) -> BTreeSet<String> {
+    let mut all = places(d, "waits");
+    all.extend(places(d, "option"));
+    all
+}
+
 /// Is this line one that comes ready-made? Freight, duty and spares are counted on those only.
 fn ready(line: &Row) -> bool {
     ["Bought parts of the machines", "Motors, control and wiring"].contains(&&line["part"])
@@ -340,7 +347,7 @@ fn board_saves(d: &Design, kind: &str, wait: &BTreeSet<String>, drives_gone: f64
 
 /// The first line as it is planned: some places wait, and some motors come as a bought kit although the motor cell could make them.
 pub fn first(d: &Design) -> Design {
-    without(d, &places(d, "waits")).with(
+    without(d, &away(d)).with(
         "Motors/inputs/replaces.csv",
         Edit::Rows(Arc::new(|t| {
             t.iter_mut().filter(|r| r.get("first_line") == Some("buy")).for_each(|r| r.set("pieces", 0));
@@ -349,18 +356,18 @@ pub fn first(d: &Design) -> Design {
 }
 
 /// The same design with a longer list of places that wait.
-pub fn waiting(d: &Design, wait: &BTreeSet<String>) -> Design {
-    let wait = wait.clone();
+pub fn working(d: &Design, place: &str) -> Design {
+    let place = place.to_string();
     d.with(
         TABLE,
         Edit::Rows(Arc::new(move |t| {
-            t.iter_mut().filter(|r| wait.contains(&r["place"])).for_each(|r| r.set("state", "waits"));
+            t.iter_mut().filter(|r| r["place"] == place).for_each(|r| r.set("state", "works"));
         })),
     )
 }
 
 /// The same design without the places of a list: shorter price list, fewer motors, drives and own boards.
-fn without(d: &Design, wait: &BTreeSet<String>) -> Design {
+pub fn without(d: &Design, wait: &BTreeSet<String>) -> Design {
     let lines = d.rows(LINES);
     let less = gone(d, wait);
     let whole = total(&lines, |i| less[i]);
@@ -446,7 +453,7 @@ pub fn prices(d: &Design) -> BTreeMap<String, f64> {
 
 pub fn run(d: &Design) -> Vec<Finding> {
     let table = d.rows(TABLE);
-    let wait = places(d, "waits");
+    let wait = away(d);
     let machines = d.rows("../planning/machines.csv");
     let mut bad: Vec<String> = vec![];
     for m in machines.iter() {
@@ -455,11 +462,14 @@ pub fn run(d: &Design) -> Vec<Finding> {
             bad.push(format!("{} stands {n} times in the table", &m["id"]));
         }
     }
-    let cells = ["mill cell", "motor cell", "gauge cell"];
+    let cells = ["mill cell", "motor cell", "gauge cell", "lathe cell"];
     for r in table.iter() {
         let known = ["N02-D", "Winding"].contains(&&r["place"]) || machines.iter().any(|m| m["id"] == r["place"]);
-        if !known || !["waits", "could wait", "works"].contains(&&r["state"]) {
+        if !known || !["waits", "option", "works"].contains(&&r["state"]) {
             bad.push(format!("{}: unknown place or state", &r["place"]));
+        }
+        if &r["state"] == "option" && (r["why"].is_empty() || r["what_gets_worse"].is_empty()) {
+            bad.push(format!("the option {} does not say what it adds", &r["place"]));
         }
         if &r["state"] == "waits" {
             let heirs: Vec<&str> = r["job_goes_to"].split(", ").filter(|h| !h.is_empty()).collect();
