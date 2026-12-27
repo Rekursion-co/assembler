@@ -17,7 +17,9 @@ import runtime as R, jobs, track
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
-BESIDE = 5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
+BESIDE = (
+    5.0  # mm or degrees: so far from its line may an axis stand after a stop. Assumed, to be measured on the machine
+)
 TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
 STILL = 1.2  # s without a pulse: it stands
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
@@ -523,6 +525,8 @@ class Unit(R.Machine):
             s.hold = 'the program was started anew in the middle of this job'
             s.cut = True
             s.re = s.again_()
+            if 'heaters' in cfg and cfg['heaters']:  # who heats begins from the front, as after any stop
+                s.cooked, s.re = [-1, 0, None], None
             if s.check and s.lost():
                 s.hold = 'nobody knows where the tool stood on its way: take the work out and bring the axes home'
 
@@ -746,6 +750,12 @@ class Unit(R.Machine):
         s.doing = r['what']
         return s.cell is None or s.cell.over
 
+    def _hall(s, r, new):
+        """After a stop the common fan and pump start first: they prove their sensors at rest, and a station would take that for a fault."""
+        s.doing = f"waits for {r['what']}"
+        m = s.cell and s.cell.m.get('hall')
+        return not m or not m.job or s.cell.staying(m)
+
     def _touch(s, r, new):
         """Creeps on until the signal comes, keeps how far that was, and goes back to the played place."""
         z0 = s.planned(s.job, s.k)[r['axis']]
@@ -780,6 +790,11 @@ class Unit(R.Machine):
     def _squeeze(s, r, new):
         """Creeps on until the motor needs its current: the part is held. Stays there."""
         z0 = s.planned(s.job, s.k)[r['axis']]
+        if (
+            new and s.re and not s.moving
+        ):  # after a stop: from where the part holds the axis, not from where it wanted to go
+            a = s.cfg['axes'][r['axis']]
+            s.goal[r['axis']] = round(s.bus.position(a['drives'][0]) / a['per_mm'], 3)
         z = s.goal[r['axis']]
         v = s.sees(r['what'])
         if v is None or r.get('high') is not None and v > r['high']:
@@ -865,11 +880,19 @@ class Unit(R.Machine):
         own = {p for n in [*dial, *(n for n, v in on.items() if v == 'on')] for p in [n, *s.sig[n].get('proof', ())]}
         late = lambda r: dict(r, do='prove' if 'want' in r else 'within', most=20.0)
         press = lambda n: [s.pressed[n]] if n in s.pressed else []  # without power the force went away
-        first = [*regs.values(), *(q for n, g in guard.items() if n not in own for q in (*press(n), late(g), g))]
+        hall = [dict(do='hall', what='air, suction and heat')] if s.unit != 'hall' and 'hall' in s.q['units'] else []
+        first = [
+            *hall,
+            *regs.values(),
+            *(q for n, g in guard.items() if n not in own and 'grace' not in g for q in (*press(n), late(g), g)),
+        ]
         enable = {s.sig[n].get('enable') for n in dial}
         put = [dict(do='put', what=n, v='on') for n, v in on.items() if v == 'on' and n not in enable]
         turn = [o for n, v in dial.items() for o in [dict(do='dial', what=n, value=v), *([dict(do='put', what=s.sig[n]['enable'], v='on')] if 'enable' in s.sig[n] else [])]]  # fmt: skip
         proof = [q for n, g in guard.items() if n in own for q in (late(g), g)]
+        watch = [
+            g for n, g in guard.items() if n not in own and 'grace' in g
+        ]  # they show something only while the axis moves
         slow = [p for p in proof if s.sig[p['what']]['kind'] == 'spindle']
         for p in slow:  # not only fast enough to be allowed: at its speed
             if p['do'] == 'within':
@@ -888,7 +911,7 @@ class Unit(R.Machine):
             back = [dict(do='join', what='', to=dict(zip(w.names, w.place(s.tau))))]
         elif off:
             back = [dict(do='lift', what='', axis=off[0]['axis'], to=s.goal[off[0]['axis']])]
-        return [*first, *off, *put, *turn, *proof, *back] or None
+        return [*first, *off, *put, *turn, *proof, *back, *watch] or None
 
     def _cook(s):
         if s.re is not None:
@@ -920,11 +943,18 @@ class Unit(R.Machine):
                     s.lit.discard(n)
         s.regs, s.guards = {}, {}
 
+    def _reference(s):
+        a = s.cfg['axes'][s.refs[0]]
+        d = a['drives'][0]
+        if s.phase > 2 and s.bus.standstill(d) and abs(s.bus.position(d) / a['per_mm']) > 0.3:
+            return  # the power went away on the last piece: it stands, but not at home. The stop follows in the next round
+        super()._reference()
+
     def _run(s, seq):
         if s.swing and not s.refs and s.job != R.BY_HAND:
             A = s.cfg['axes']
-            s.goal[s.swing] = 0.0  # it stands beside its home by the swing at most, and swings again now
-            s.refs = [n for n, a in A.items() if 'edge' in a and abs(s.goal[n]) < 0.1 and (n == s.swing or any(s.bus.unsure(d) for d in a['drives']))]  # fmt: skip
+            # it stands beside its home by the swing at most, and swings again now
+            s.refs = [n for n, a in A.items() if 'edge' in a and (n == s.swing or abs(s.goal[n]) < 0.1 and any(s.bus.unsure(d) for d in a['drives']))]  # fmt: skip
             s.phase = 0
         super()._run(seq)
 

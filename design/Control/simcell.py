@@ -237,6 +237,8 @@ class World:
         s.rpm = C.defaultdict(float)
         s.hot = {}
         s.stuck, s.wire, s.dead = {}, {}, set()  # signal -> value, signal -> uA, outputs without effect
+        s.cut = [0.0, 0.0]  # seconds along the outline of a sheet, and seconds of them with beam and air
+        s.sheet = False  # a sheet hangs at the magnet
         s.slip = {}  # spindle -> share of the speed that it really reaches
         s.gone = set()  # part, tool, strip, wire, screw, pallet, cap: what is missing
         s.shut, s.ok, s.mains = True, False, True
@@ -277,7 +279,7 @@ class World:
             if q['kind'] in ('dial', 'spindle'):
                 want = s.set[n] if s.power() and n not in s.dead and ('enable' not in q or s.on(q['enable'])) else 0.0
                 want *= s.slip.get(n, 1.0)
-                up = q['full'] / 4 * dt
+                up = q['full'] * (1.0 if n == 'Laser source power' else dt / 4)  # light needs no time
                 s.rpm[n] += max(-up, min(up, want - s.rpm[n]))
         if s.name == 'Gauge':
             s.bar = min(s.bar + (0.25 * dt if s.on('Air pump motor run') else 0.0), 2.5)
@@ -289,11 +291,29 @@ class World:
                 - (0.03 * dt if s.on('Air dryer and valves cutting air') else 0.0)
             )
             s.bar = max(0.0, s.bar)
+            s._sheet(dt)
             for n, T in s.hot.items():
                 P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
         if s.name == 'Mill':
             s._tool()
+
+    def _sheet(s, dt):
+        """A sheet comes free only when beam and air went along its whole outline, and moves only with the magnet."""
+        m = s.plant.m.get('Motors cut') if s.plant else None
+        if m is None:
+            return
+        L = m.cfg['moves'].get(m.job) or ()
+        w = L[m.k]['what'].split(': ')[-1] if m.k < len(L) else ''
+        if w == 'head over the strip':
+            s.cut = [0.0, 0.0]
+        elif w == 'cuts' and m.moving:
+            s.cut[0] += dt
+            s.cut[1] += dt * (s.on('Laser source beam') and s.rpm['Laser source power'] > 3 and s.on('Air dryer and valves cutting air'))  # fmt: skip
+        elif w == 'magnet up' and m.moving and s.last('cut/Stacker lift')[0] == 'magnet down':
+            s.sheet = s.sheet or s.on('Stacker magnet', 0.2) and s.cut[1] > 0.9 * s.cut[0] > 0 and 'sheet' not in s.gone
+        elif w == 'stacker over the strip':
+            s.sheet = False
 
     def _tool(s):
         """The clip gives its tool to the spindle when the drawbar comes up there, and takes it back when it goes down."""
@@ -339,7 +359,7 @@ class World:
         if a['kind'] != 'small' or s.unit[n] not in s.plant.m:
             return None
         w, z, way = s.last(n)
-        if n == 'cut/Stacker lift' and w.startswith('sheet down') and 'sheet' not in s.gone:
+        if n == 'cut/Stacker lift' and w.startswith('sheet down') and s.sheet:
             return z + 0.05, 1
         if n == 'hand/Runner finger 1' and s.held():
             return s.held()

@@ -37,6 +37,33 @@ def part(q, spec, c):
     return dict(list=spec['list'], rows=[c['a'], c['b']], par=spec.get('par', {}), at={n: z for n, z in jobs.pose(q, spec['list'], c['a']).items() if n in A})  # fmt: skip
 
 
+def first_line(q, nc=None):
+    """The work of this cell for the first line, in the order in which it is done: [(name, spec, minutes)].
+    One metal after the other, because each has its own tray for dust or chips, and the same size again and again, because then no tool changes.
+    nc: folder of the milling programs. They are not in the repository, finding F04."""
+    W = q['work']
+    if q['cell'] == 'Mill':  # one filling of the store has three pallets of one metal
+        out, new = [], None
+        for name, _, par, minutes, _ in W:
+            if new is None or new['metal'] != par['metal'] or len(new['pallets']) == 3:
+                new = dict(metal=par['metal'], pallets=[], nc=str(nc) if nc else '')
+                out.append([[], dict(list='mill', pieces=0, par=new), 0.0])
+            new['pallets'].append(dict(name=name, cutters=par['cutters'], programs=par['programs']))
+            out[-1][0].append(name)
+            out[-1][1]['pieces'] += 1
+            out[-1][2] += minutes
+        return [(', '.join(n), spec, round(m, 1)) for n, spec, m in out]
+    first = {}
+    key = lambda w: (w[2].get('metal', ''), w[2].get('wheel', ''), w[2].get('d', w[1]), w[2].get('lead', 0))
+    for w in W:
+        first.setdefault(key(w), len(first))
+    metal = {}
+    for w in W:
+        metal.setdefault(w[2].get('metal', ''), len(metal))
+    L = sorted(W, key=lambda w: (metal[w[2].get('metal', '')], first[key(w)]))
+    return [(name, dict(list=l, par=par), minutes) for name, l, par, minutes, _ in L]
+
+
 def shop(cell, path=None):
     return (Flow if cell.q['cell'] == 'Motors' else Shop)(cell, path)
 
@@ -89,6 +116,19 @@ class Shop:
             {k: r[k] for k in ('nr', 'state', 'why', 'seconds', 'results')}
             | ({'chunks': r['chunks']} if 'chunks' in r else {})
         )
+
+    def first_line(s, nc=None):
+        """Puts the work of the first line on the list. Jobs that cannot run yet are refused with the reason, so nobody waits for them."""
+        seen, n = {}, C.Counter()
+        for name, spec, minutes in first_line(s.cell.q, nc):
+            k = json.dumps(spec, sort_keys=True)
+            if k not in seen:
+                none = s.cell.q['cell'] == 'Mill' and not nc
+                seen[k] = 'the milling programs are not here: name their folder (finding F04)' if none else None
+                seen[k] = seen[k] or fits(s.cell.q, spec)
+            s.add(name, spec, minutes, seen[k])
+            n[seen[k]] += spec.get('pieces', 1)
+        return dict(can=n.pop('', 0), cannot=sum(n.values()), why=dict(n.most_common(4)))
 
     def again(s, nr):
         """The same piece once more, for example after scrap."""

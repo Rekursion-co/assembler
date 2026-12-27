@@ -176,6 +176,7 @@
 {"unit":"grind","station":"grind","what":"along the bore","when":"before","do":"turns","name":"Grind C","value":"{grind_turns}"},
 {"unit":"grind","station":"grind","what":"along the bore","when":"before","do":"time","value":"{grind_s}"},
 {"unit":"grind","station":"grind","what":"wheel home","when":"after","do":"spin","name":"Spindle motor speed","value":"0"},
+{"unit":"wind","station":"start","do":"prove","name":"Wire sensor","value":"0"},
 {"unit":"wind","station":"wind","what":"needle over the bore","when":"before","do":"dial","name":"Wire brake","value":"6"},
 {"unit":"wind","station":"wind","what":"down through the slot","when":"before","do":"guard","name":"Wire sensor","value":"1"},
 {"unit":"wind","station":"wind","what":"needle back over the bore","when":"before","do":"free","name":"Wire sensor"},

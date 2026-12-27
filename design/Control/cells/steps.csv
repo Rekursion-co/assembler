@@ -187,6 +187,7 @@ Motors,grind,,grind,wheel in|wheel beside the rotor,,,,before,spin,Spindle motor
 Motors,grind,,grind,along the bore,,,,before,turns,Grind C,{grind_turns},,,,
 Motors,grind,,grind,along the bore,,,,before,time,,{grind_s},,,,
 Motors,grind,,grind,wheel home,,,,after,spin,Spindle motor speed,0,,,,
+Motors,wind,,start,,,,,,prove,Wire sensor,0,,,,
 Motors,wind,,wind,needle over the bore,,,,before,dial,Wire brake,6,,,,
 Motors,wind,,wind,down through the slot,,,,before,guard,Wire sensor,1,,,,
 Motors,wind,,wind,needle back over the bore,,,,before,free,Wire sensor,,,,,
