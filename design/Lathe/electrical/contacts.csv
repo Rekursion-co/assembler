@@ -1,0 +1,21 @@
+device,terminal_a,terminal_b,closed_at_rest,worked_by
+Hatch lock,door 1,door 2,yes,Hatch lock
+Hatch lock,bolt 1,bolt 2,yes,Hatch lock bolt
+Hatch 2 lock,door 1,door 2,yes,Hatch 2 lock
+Hatch 2 lock,bolt 1,bolt 2,yes,Hatch 2 lock bolt
+Hatch 3 lock,door 1,door 2,yes,Hatch 3 lock
+Hatch 3 lock,bolt 1,bolt 2,yes,Hatch 3 lock bolt
+Small wheel switch,11,12,yes,Small wheel switch
+Small wheel switch,21,22,yes,Small wheel switch
+Open button,11,12,yes,Open button
+Open button,13,14,no,Open button
+K31,13,14,no,K31
+K31,21,22,yes,K31
+K32,13,14,no,K32
+K32,21,22,yes,K32
+K33,11,12,yes,K33
+K33,21,24,no,K33
+K34,11,12,yes,K34
+K34,21,24,no,K34
+K35,11,14,no,K35
+Reset button,13,14,no,Reset button

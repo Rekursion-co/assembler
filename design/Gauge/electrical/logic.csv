@@ -1,0 +1,15 @@
+name,block,inputs,value,unit,meaning
+G_LOCK,E-GATE,A12:21 A12:22,3,ms filter,hatch shut (door contact) and bolt in (lock contact)
+G_HATCHES,E-GATE,A12:23 A12:24,3,ms filter,every hatch shut
+G_OK,AND,ES G_LOCK G_HATCHES A13:23,,,nothing speaks against a start
+G_RST,USER RESTART MONITORED,G_OK A13:22,,,the blue button was pressed and let go after that
+G_RUN,AND,G_RST LINE,,,the cell may run
+G_POWER,DELAY falling edge,G_RUN,1.5,s,the drives brake under control before power goes
+G_KF,OSSD DOUBLE,A13:5 A13:6 G_POWER A13:7,0.3,s external K delay,"outputs of K41 and K42, their mirror contacts on terminal 7. The value is its ERROR OUT"
+G_OFF,NOT,G_POWER,,,
+G_STILL,DELAY rising edge,G_OFF,10.0,s,longer than anything runs down without a brake
+G_ASK,NOT,A13:23,,,the open button is held
+G_GOOD,NOT,G_KF,,,both contactors have really opened
+G_FREE,AND,G_STILL G_ASK G_GOOD,,,the locks may get current
+G_UF,OSSD DOUBLE,A13:9 A13:10 G_FREE A13:11,0.3,s external K delay,outputs of K43 and K44
+G_ST,STATUS,A12:8 G_RUN,,,"relay K45. It drops at once, so the program stops the axes while power is still on"

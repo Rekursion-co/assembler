@@ -1,0 +1,22 @@
+part,at,bar,screw,mm2,length_m,wire,how
+G1,PE,PEC,1,1.5,0.8,13,terminal of the device
+G2,PE,PEC,2,1.5,0.8,18,terminal of the device
+G3,PE,PEC,G3,1.5,5.2,23,terminal of the device
+G4,PE,PEC,G4,1.5,5.2,28,terminal of the device
+G5,PE,PEC,G5,1.5,5.2,33,terminal of the device
+U1,housing,PE,1,2.5,0.5,38,terminal of the device
+U2,housing,PE,2,2.5,0.5,106,terminal of the device
+U3,housing,PE,3,2.5,0.5,164,terminal of the device
+cell frame,M6,PE,4,6,1.6,361,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,5,6,2.8,362,"ring lug M6 and toothed washer, paint taken off"
+Cabinet door,lug,PE,6,6,1.1,363,"ring lug M6 and toothed washer, paint taken off"
+Cabinet foot,lug,PE,7,6,1.0,364,"ring lug M6 and toothed washer, paint taken off"
+Chip bin,lug,PE,8,6,1.2,365,"ring lug M6 and toothed washer, paint taken off"
+Housing front,lug,PE,9,6,1.7,366,"ring lug M6 and toothed washer, paint taken off"
+Housing left,lug,PE,10,6,0.7,367,"ring lug M6 and toothed washer, paint taken off"
+Housing right,lug,PE,11,6,1.9,368,"ring lug M6 and toothed washer, paint taken off"
+Housing roof,lug,PE,12,6,1.7,369,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 2,PE,main,10,5.2,370,terminal of the device
+door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
+mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
+every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

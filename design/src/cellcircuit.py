@@ -8,6 +8,7 @@ import collections as C
 import math
 import re
 
+import celldevices
 import cellsafe
 from electrical_sizes import AMP, FUSES, RHO
 
@@ -226,7 +227,9 @@ def mains(p):
         ):  # behind the contactors and before the isolator: lit whenever the source could have mains
             p.w((k4, '2/T1'), ('Laser lamp', '1'), BK, 'lamp: the laser has mains', 1.5, 230, 0.01)
             p.w((k4, '4/T2'), ('Laser lamp', '2'), BL, 'lamp: the laser has mains', 1.5, 230, 0.01)
-        W = 300 / 0.33 / 230  # laser_W and laser_eff of inputs/process.csv
+        # mains at the light that the program sets, in proportion to the full light. Assumption: the maker gives only the full figure
+        q_ = {r['name'] if 'name' in r else r['what']: r['value'] for r in celldevices.rd('Motors/inputs/process.csv')}
+        W = num(q_['laser_mains_W']) * num(q_['laser_W']) / float(re.search(r'(\d+) W', laser['item'])[1]) / 230
         p.circuits.append(circuit(p, 'FB50', 'Laser source', 'fibre laser. The program and a resistor hold it at 300 W of light', W, a, 3.5, 'C16', 'R5', f'{k3} and {k4} in series, then a lockable isolator', q, p.length(k4, 'Laser isolator') + p.length('Laser isolator', 'Laser source')))  # fmt: skip
 
 
@@ -482,8 +485,6 @@ def wire_signal(p, d, m, typ, k, kind, text):
 
 
 def celldevices_steady(d):
-    import celldevices
-
     return celldevices.steady(d)
 
 

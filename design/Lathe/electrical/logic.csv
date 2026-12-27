@@ -1,0 +1,20 @@
+name,block,inputs,value,unit,meaning
+L_HATCH,E-GATE,A11:21 A11:22,3,ms filter,hatch shut (door contact) and bolt in (lock contact)
+L_HATCH2,E-GATE,A11:23 A11:24,3,ms filter,hatch shut (door contact) and bolt in (lock contact)
+L_HATCH3,E-GATE,A12:17 A12:18,3,ms filter,hatch shut (door contact) and bolt in (lock contact)
+L_SMALLWHEEL,E-GATE,A12:19 A12:20,3,ms filter,"the small wheel may turn at 16000 rpm, the large one bursts there"
+L_SPEED,SPEED CONTROL,A14:7 A14:11 L_SMALLWHEEL,4400/17600,1/min,wheel under its limit. The higher limit only with the cover of the small wheel on
+L_ZERO,STAND STILL,A14:7 A14:11,1.0,Hz,the wheel stands
+L_OK,AND,ES L_SPEED L_HATCH L_HATCH2 L_HATCH3 A13:21,,,nothing speaks against a start
+L_RST,USER RESTART MONITORED,L_OK A13:20,,,the blue button was pressed and let go after that
+L_RUN,AND,L_RST LINE,,,the cell may run
+L_COAST,DELAY falling edge,L_RUN,3.0,s,the drives brake under control before power goes
+L_POWER,AND,L_COAST L_SPEED,,,"a wheel that is too fast loses power at once, without that delay"
+L_KF,OSSD DOUBLE,A12:5 A12:6 L_POWER A12:7,0.3,s external K delay,"outputs of K31 and K32, their mirror contacts on terminal 7. The value is its ERROR OUT"
+L_OFF,NOT,L_POWER,,,
+L_STILL,DELAY rising edge,L_OFF,60.0,s,longer than anything runs down without a brake
+L_ASK,NOT,A13:21,,,the open button is held
+L_GOOD,NOT,L_KF,,,both contactors have really opened
+L_FREE,AND,L_STILL L_ASK L_GOOD L_ZERO,,,the locks may get current
+L_UF,OSSD DOUBLE,A12:9 A12:10 L_FREE A12:11,0.3,s external K delay,outputs of K33 and K34
+L_ST,STATUS,A11:12 L_RUN,,,"relay K35. It drops at once, so the program stops the axes while power is still on"

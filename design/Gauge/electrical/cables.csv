@@ -1,0 +1,71 @@
+cable,from,to,cores,mm2,length_m,screen,use
+WM Z motor,U1,Z motor,6,0.75,4.2,"yes, on earth at the drive","motor cable of Z motor, screened"
+WE Z motor,U1,Z motor encoder,6,0.14,4.2,"yes, on earth at the drive",encoder of Z motor
+W XbrakesC,XbrakesC,KB,1,1.0,4.5,,"relay board, off in a stop"
+W KB,KB,X0C,1,1.0,4.5,,relay board
+W U1,U1,KB,1,0.5,4.5,,the drive opens its brake itself
+W Z home,XbrakesC,Z home,2,0.34,4.2,,Z home
+WM Grip motor,U1,Grip motor,4,0.75,3.9,"yes, on earth at the drive","motor cable of Grip motor, screened"
+WE Grip motor,U1,Grip motor encoder,6,0.14,3.9,"yes, on earth at the drive",encoder of Grip motor
+W Grip home,XbrakesC,Grip home,2,0.34,3.9,,Grip home
+WM Turner motor,U1,Turner motor,4,0.75,3.0,"yes, on earth at the drive","motor cable of Turner motor, screened"
+WE Turner motor,U1,Turner motor encoder,6,0.14,3.0,"yes, on earth at the drive",encoder of Turner motor
+W Turn home,XbrakesC,Turn home,3,0.34,3.0,,Turn home
+WM Pad motor,U1,Pad motor,4,0.75,2.7,"yes, on earth at the drive","motor cable of Pad motor, screened"
+WE Pad motor,U1,Pad motor encoder,6,0.14,2.7,"yes, on earth at the drive",encoder of Pad motor
+W Pad home,XbrakesC,Pad home,2,0.34,2.7,,Pad home
+WM X motor,U2,X motor,4,0.75,4.8,"yes, on earth at the drive","motor cable of X motor, screened"
+WE X motor,U2,X motor encoder,6,0.14,4.8,"yes, on earth at the drive",encoder of X motor
+W X home,U2,X home,2,0.34,4.8,,X home
+WM Y motor,U2,Y motor,4,0.75,4.2,"yes, on earth at the drive","motor cable of Y motor, screened"
+WE Y motor,U2,Y motor encoder,6,0.14,4.2,"yes, on earth at the drive",encoder of Y motor
+W Y home,U2,Y home,2,0.34,4.2,,Y home
+WM Wrist motor,U2,Wrist motor,4,0.75,4.0,"yes, on earth at the drive","motor cable of Wrist motor, screened"
+WE Wrist motor,U2,Wrist motor encoder,6,0.14,4.0,"yes, on earth at the drive",encoder of Wrist motor
+W C home,U2,C home,3,0.34,4.0,,C home
+W Xmodules,F1,Xmodules,2,0.75,4.5,,24 V for modules
+W bus,M1,M3,4,0.25,4.5,"yes, on earth at the drive","RS485 line 4, address 3"
+W X scale,M1,X scale,5,0.14,4.2,,um
+W Y scale,M1,Y scale,5,0.14,3.9,,um
+W Camera,PC4,Camera,1,cable,4.0,,picture
+W Probe body,M3,Probe body,4,0.14,1.5,,"three directions, um"
+WM Cutter motor,Cutter motor drive,Cutter motor,3,0.75,3.4,"yes, on earth at the drive",motor cable of Cutter motor
+WE Cutter motor,Cutter motor drive,Cutter motor,5,0.14,3.4,"yes, on earth at the drive",angle of Cutter motor
+WM Brush motor,Brush motor drive,Brush motor,3,0.75,3.0,"yes, on earth at the drive",motor cable of Brush motor
+WE Brush motor,Brush motor drive,Brush motor,5,0.14,3.0,"yes, on earth at the drive",angle of Brush motor
+WM Fan,Fan drive,Fan,3,0.75,4.3,"yes, on earth at the drive",motor cable of Fan
+WE Fan,Fan drive,Fan,5,0.14,4.3,"yes, on earth at the drive",angle of Fan
+WM Air pump motor,Air pump motor drive,Air pump motor,3,0.75,3.9,"yes, on earth at the drive",motor cable of Air pump motor
+WE Air pump motor,Air pump motor drive,Air pump motor,5,0.14,3.9,"yes, on earth at the drive",angle of Air pump motor
+W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
+W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,4.5,,C
+W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,4.5,,C
+W XoutputsC,XoutputsC,Cabinet fan,1,0.5,4.5,,run
+W Cabinet fan,Cabinet fan,M5,1,0.5,4.5,,run
+W Puff valve,XvalvesC,Puff valve,2,0.5,3.9,,open
+W Cutter air valve,XvalvesC,Cutter air valve,2,0.5,3.9,,open
+W Air pressure,XsensorsC,Air pressure,2,0.34,3.9,,1 above 1.5 bar
+W Suction switch,XsensorsC,Suction switch,2,0.34,4.1,,1 while the fan draws air through the cassette
+W Cassette code 1,XsensorsC,Cassette code 1,2,0.34,4.1,,1 when the cassette for aluminium is in
+W Cassette code 2,XsensorsC,Cassette code 2,2,0.34,4.1,,1 when the cassette for steel is in
+W Wrist angle sensor,M3,Wrist angle sensor,4,0.14,1.6,,"turn of the wrist, deg"
+W Part thermometer,XsensorsC,Part thermometer,2,0.34,4.1,,C
+W Master thermometer,XsensorsC,Master thermometer,2,0.34,3.6,,C
+W Shake sensor,M3,Shake sensor,4,0.14,1.5,,mm/s2
+W Work light,XoutputsC,Work light,2,0.5,4.2,,light
+WB Lock,XA,Lock,5,0.5,3.4,,"Lock, channel 1"
+WB Contact board,XA,Contact board,4,0.5,3.8,,"four hatches, channel 1"
+WB Contact board 2,XA,Contact board 2,4,0.5,3.5,,"four hatches, channel 1"
+WB Contact board 3,XA,Contact board 3,4,0.5,3.3,,"four hatches, channel 1"
+WB Contact board 4,XA,Contact board 4,4,0.5,3.0,,"four hatches, channel 1"
+WO,XA,Open button,4,0.5,4.0,,open button not pressed
+WY Lock,XA,Lock,1,0.5,3.4,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Lock, alone in a cable with earthed screen"
+WR,XA,Reset button,2,0.5,4.0,,reset
+WPE cell frame,cell frame,PE,1,6,1.2,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,2.5,,earth
+WPE Housing back,Housing back,PE,1,6,1.8,,earth
+WPE Housing front,Housing front,PE,1,6,1.9,,earth
+WPE Housing left,Housing left,PE,1,6,0.9,,earth
+WPE Housing right,Housing right,PE,1,6,2.2,,earth
+WPE Housing roof,Housing roof,PE,1,6,1.7,,earth
+WPE cell,PE,PEC,1,10,4.5,,earth of the cell

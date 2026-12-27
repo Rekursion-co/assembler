@@ -69,6 +69,7 @@ class Shelves:
     def __init__(s, name, width, height, depth, keep=0, duct=DUCT):
         s.name, s.width, s.height, s.depth, s.keep, s.duct = name, width, height, depth, keep, duct
         s.y, s.rows, s.items = height, [], []
+        s.side = SIDE if height > 200 else SIDE / 2  # a small box has no ducts
 
     def put(s, name, kind, gap=5):
         w, h, d, up, down = SIZES[kind][:5]
@@ -78,11 +79,11 @@ class Shelves:
             return False
         need = h + up + down
         gap = 0 if kind in ('breaker 1P+N', 'residual current breaker', 'terminal', 'mains terminal') else gap
-        row = next((r for r in s.rows if need <= r['high'] and r['x'] + w <= s.width - SIDE), None)
+        row = next((r for r in s.rows if need <= r['high'] and r['x'] + w <= s.width - s.side), None)
         if not row:
-            if w > s.width - 2 * SIDE or s.y - need < s.keep:
+            if w > s.width - 2 * s.side or s.y - need < s.keep:
                 return False
-            row = dict(x=SIDE, top=s.y, high=need)
+            row = dict(x=s.side, top=s.y, high=need)
             s.rows.append(row)
             s.y -= need + s.duct
         s.items.append(dict(cabinet=s.name, device=name, kind=kind, x=round(row['x'], 1), y=round(row['top'] - row['high'] + down, 1), width=w, height=h, depth=d))  # fmt: skip
@@ -91,11 +92,13 @@ class Shelves:
 
     def terminals(s, names):
         """Terminals and fuse terminals, [(name, kind)], on rows of 70 mm at the bottom. Returns how many found no room."""
-        x, y = SIDE, s.keep - 66
+        x, y = s.side, s.keep - 66
+        if not s.keep and s.rows:  # small box: beside the boards
+            x, y = s.rows[-1]['x'], 10
         for i, (n, kind) in enumerate(names):
             w, h, d = SIZES[kind][:3]
-            if x + w > s.width - SIDE:
-                x, y = SIDE, y - 70
+            if x + w > s.width - s.side:
+                x, y = s.side, y - 70
             if y < 0:
                 return len(names) - i
             s.items.append(dict(cabinet=s.name, device=n, kind=kind, x=round(x, 1), y=y, width=w, height=h, depth=d))
@@ -127,7 +130,9 @@ def arrange(cells, front):
         ways = [k, k + ' lying'] if k + ' lying' in SIZES else [k]
         return any(s.put(n, w) for w in ways for s in ([*walls, big_] if flat else [big_, *walls]))
 
-    big_.put('XP', 'breaker C50 3P+N')
+    big_.put('XP', 'breaker C50 3P+N')  # as large as the four clamps of the feed
+    big_.put('FB00', 'breaker 1P+N')
+    big_.put('R0', 'residual current breaker')
     for n, c in enumerate(cells, 1):
         big_.put(f'FB{n}0', 'breaker 1P+N')
         big_.put(f'R{n}', 'residual current breaker')
@@ -164,8 +169,6 @@ def arrange(cells, front):
         for n, k in sorted((t for t in things if t[1]), key=order):
             if mains(k) or not own.put(n, k):
                 if not cf(f'{c} {n}', k):
-                    for s in shelves.values():
-                        print(s.name, round(s.y), [(r['high'], r['x']) for r in s.rows], [i['device'] for i in s.items])
                     raise SystemExit(f'{c}: no room for {n} ({k}) in the cells cabinet')
                 at[n] = CF
             else:

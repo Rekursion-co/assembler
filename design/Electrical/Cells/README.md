@@ -1,0 +1,59 @@
+# Cells cabinet
+
+> Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
+
+A fourth steel cabinet, 1200 x 800 x 300 mm like the other three. It feeds the motor, mill, lathe and gauge cell, holds their contactors and their safety controller, and whatever found no room in the small cabinets of the cells.
+
+Its place is an assumption: outside the right end of the guard, middle at x 6250, y 1500, z 1350 mm. Cable lengths follow from it.
+
+## Phases
+
+| phase | line, A | cells at their limit, A | sum, A | sum with the cells at usual work, A |
+|---|---|---|---|---|
+| L1 | 15.9 | 14.4 | 30.3 | 26.9 |
+| L2 | 14.1 | 17.3 | 31.4 | 26.6 |
+| L3 | 15.3 | 16.2 | 31.5 | 21.5 |
+
+Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3, supply of the safety circuit on L1.
+
+- "At their limit" means every supply gives all it can and the laser takes 2.8 kW, all at once. The fullest phase then has 31.5 A. That is under the breaker of 32 A in the building and under the filter of 36 A. **No rule is needed that keeps two things from running together.**
+- The program holds the laser at 300 W of light, about 4.6 A. The wires, the breaker and the contactors stand the full 2.8 kW.
+- The filter FN3280H-36-33 of planning/swaps.csv is enough. The breaker of the building has to be 32 A, C curve, three phases with N.
+- The feed to this cabinet has a breaker of its own, C32 3P+N, in the power cabinet between the filter and the contactors of the line. So a stop of the line does not cut it by force: the cells stop over their own contactors.
+- C32 behind 32 A in the building does not sort faults: a short in this cabinet may open the breaker of the building. The electrician decides whether the feed gets C25.
+
+## Safety controller
+
+The controller of the line has 0 free inputs and 0 free outputs. The four cells need 31 inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: MOSAIC M1S, MI8O2, MI8O2, MI8O2, MV0, US$2,006. Four expansion modules MI8O2 and an MV0 on the controller of the line would cost US$1,983 and would open its checked program again.
+
+- The line tells it over two contacts that it may run: pole 4 of `K5` (terminals 41 and 44, free until now) and terminal 14 of `K2`. If the two disagree for longer than 8 s, the cells stop until the supply is switched off and on. These wires and the breaker of the feed are the only change in the power cabinet.
+- A stop button of a cell stops the four cells and not the line. Its plate has to say so. A stop button of the line stops everything.
+- An open door of the line stops the cells too. That is on the safe side: the hatches have locks of their own. The person who signs may allow the closed cells to go on.
+- The controller has no battery. In a power cut all contactors open and all locks stay shut: they are locked by a spring. They open by hand with the key release of the lock.
+
+[settings.md](settings.md) has every block and value. `python evals/cellsafety.py` plays every single fault through it, `python evals/cellwiring.py` checks the wires.
+
+## Heat
+
+| cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
+|---|---|---|---|---|
+| cells cabinet | 410 | 2 | 38.7 | 45 |
+| Motors: Cell cabinet | 69 | 1 | 33.2 | 45 |
+| Mill: Cabinet | 235 | 1 | 40.3 | 45 |
+| Lathe: Cabinet | 126 | 1 | 35.9 | 45 |
+| Gauge: Control box | 3 | 0 | 33.7 | 45 |
+
+The cells cabinet has 2 fans of 55 m³/h.
+
+## What it costs
+
+| for | US$ |
+|---|---|
+| Motors | 2,790 |
+| Mill | 2,017 |
+| Lathe | 1,916 |
+| Gauge | 1,398 |
+| all four | 4,707 |
+| **sum** | **12,828** |
+
+[buying.csv](buying.csv) has every line. 22 % of the sum is guessed. Freight and tax are not in it. Some lines replace a lump sum in inputs/more.csv of a cell, see the column item there.

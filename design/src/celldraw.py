@@ -1,5 +1,7 @@
 """Draws schematic.pdf of a cell from its tables, in the style of Electrical/Safety/circuit.pdf: a path of wires is a line of boxes."""
 
+import re
+
 import matplotlib
 
 matplotlib.use('Agg')
@@ -31,6 +33,12 @@ def page(title, n):
     return f, a
 
 
+def pole(a, b):
+    """Both ends of one pole of a contactor, 3/L2 and 4/T2. Other devices have no such names."""
+    p, q = (re.match(r'(\d)/[LT]\d$', x) for x in (a, b))
+    return not (p and q) or int(q[1]) == int(p[1]) + 1
+
+
 def paths(W):
     """Wires that follow each other end to end become one line. At a comb or a bar the line ends."""
     out, line = [], []
@@ -39,7 +47,7 @@ def paths(W):
         if line:
             z = line[-1]
             same = z['to_device'] == a[0] and z['use'] == w['use']
-            if same and (z['to_terminal'] == a[1] or not a[0].startswith(OPEN)):
+            if same and (z['to_terminal'] == a[1] or not a[0].startswith(OPEN) and pole(z['to_terminal'], a[1])):
                 line.append(w)
                 continue
             out.append(line)
@@ -47,14 +55,27 @@ def paths(W):
     return out + [line] if line else out
 
 
-def row(a, y, line):
-    a.text(10, y + 4.6, line[0]['use'][:110], fontsize=6, color='tab:blue')
+def rows(lines, wide=6):
+    """Puts short lines side by side: [[(first column, line)]]"""
+    out, col = [], 99
+    for line in lines:
+        if col + len(line) + 1 > wide:
+            out.append([])
+            col = 0
+        out[-1].append((col, line))
+        col += len(line) + 1
+    return out
+
+
+def row(a, y, line, col=0):
+    left = 10 + 66 * col
+    a.text(left, y + 4.6, line[0]['use'][: 55 * (len(line) + 1)], fontsize=6, color='tab:blue')
     ends = [(line[0]['from_device'], line[0]['from_terminal'])]
     for w in line:
         if ends[-1][1] != w['from_terminal']:
             ends[-1] = (ends[-1][0], f"{ends[-1][1]} | {w['from_terminal']}")
         ends.append((w['to_device'], w['to_terminal']))
-    x = 10
+    x = left
     for i, (d, t) in enumerate(ends):
         red = d[0] == 'K' and d[1:].isdigit() or d.startswith('Heater contactor')
         a.add_patch(Rectangle((x, y - 3), 34, 6.5, fill=False, lw=1.2 if d[0] in 'AK' else 0.6, ec='tab:red' if red else 'black'))  # fmt: skip
@@ -97,12 +118,13 @@ def draw(path, name, W, logic, shelves):
         for title, mine in GROUPS:
             part = [w for w in left if mine(w)]
             left = [w for w in left if not mine(w)]
-            flat = [ln[s : s + 5] for ln in paths(part) for s in range(0, len(ln), 5)]
+            flat = rows([ln[s : s + 5] for ln in paths(part) for s in range(0, len(ln), 5)])
             for s in range(0, len(flat), 24):
                 no += 1
                 f, a = page(f'{name}: {title}', no)
-                for r, line in enumerate(flat[s : s + 24]):
-                    row(a, 270 - r * 10.8, line)
+                for r, lines in enumerate(flat[s : s + 24]):
+                    for col, line in lines:
+                        row(a, 270 - r * 10.8, line, col)
                 pdf.savefig(f)
                 plt.close(f)
         for s in range(0, len(logic), 23):

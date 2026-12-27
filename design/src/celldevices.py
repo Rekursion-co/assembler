@@ -21,7 +21,8 @@ DEAD = re.compile(
     r'(strip coil|feed rolls|straightener|belt|coupling|ball screw|own screw|screw \d|bearing|rail |block |nut |porous|powder|ceramic|grinding wheel|wire spool|wire guide'
     r'|planetary|bit$|syringe|load coupling|pulley|crossed roller|air pump head|air tank|levelling|tie rod|magnet$|disc springs|suction nozzle|worm|tool clip|radiator|rubber foot'
     r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
-    r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without)',
+    r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
+    r'|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$)',
     re.I,
 )
 STEP = {  # motor: current at 48 V in the winding, ohm of both windings, W of iron at 1,000 rpm, all from Motors/data/made.csv
@@ -127,7 +128,6 @@ def rows(cell):
     items = rd('inputs/cell_items.csv')
     added = [r for r in rd('inputs/cell_added.csv') if r['cell'] in ('*', cell.name)]
     known = {p['name'] for p in cell.parts}
-    one_lock = any(r['name'] == 'Lock' for r in added)
     out, strange = [], []
     for p in cell.parts:
         if p['make'] != 'buy':
@@ -145,8 +145,6 @@ def rows(cell):
                 strange.append(f"{p['name']} ({p['material']})")
             continue
         for i in hit:
-            if i['kind'] == 'lock' and i['signals'] == 'lock' and one_lock:
-                continue  # one lock and a bar hold all hatches of this cell
             axis = (
                 motor_axis(cell, p)
                 if i['kind'] in ('motor', 'fan', 'pump') and re.match(r'[MA]\d\d', p['material'])
@@ -350,7 +348,7 @@ def boxes(cell, D, mods, drives, prices, add):
     for u, kind in drives.items():
         p = prices.get(kind, {})
         n = sum(1 for d in D if d['kind'] == 'motor' and re.match(rf'{u}[. ]', d['driven_by']))
-        add(name=u, kind='drive', volts=230 if 'servo' in kind else 48, watts=round(0.05 * sum(number(d['watts']) for d in D if d['kind'] == 'motor' and re.match(rf'{u}[. ]', d['driven_by'])) + 3, 1), signal=f'{kind}, {n} of its motors are used', safe_state='its mains or 48 V are cut by two contactors' if 'servo' not in kind else 'stays on with the pump', safety='no', part=box if (box := boxed(cell, D, u, kind)) else '', added='' if box else 'yes', item=kind, part_number=p.get('part_number', ''), usd=p.get('usd', ''), price_basis=p.get('basis', ''), near='control', note=p.get('source', ''))  # fmt: skip
+        add(name=u, kind='drive', volts=230 if 'servo' in kind else 48, watts=round(0.05 * sum(number(d['watts']) for d in D if d['kind'] == 'motor' and re.match(rf'{u}[. ]', d['driven_by'])) + 3, 1), signal=f'{kind}, {n} of its motors are used', safe_state='its mains or 48 V are cut by two contactors', safety='no', part=box if (box := boxed(cell, D, u, kind)) else '', added='' if box else 'yes', item=kind, part_number=p.get('part_number', ''), usd=p.get('usd', ''), price_basis=p.get('basis', ''), near='control', note=p.get('source', ''))  # fmt: skip
     n = sum(d['kind'] == 'brake' and 'CL57' in d['driven_by'] for d in D)
     if n:  # the D4 has outputs for brakes, the bought drive has not
         it = 'relay board for brakes' + ('' if n > 4 else ', 4 relays')

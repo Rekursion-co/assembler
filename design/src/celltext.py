@@ -1,0 +1,286 @@
+"""Texts and small tables of the electric design of the four cells: README files, settings of the safety controller, earth, phases, what to buy. Called by cellwires.py."""
+
+import collections as C
+
+import cellcabinet
+import celldevices
+import cellsafe
+
+SIGN = 'Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.'
+OPEN = {  # what a person still has to do, by cell
+    'Motors': (
+        'The laser source: its maker has not confirmed the stop input (F109) and does not publish the plug. Ask for the pins, for the time until it is ready after its mains come back, for how long light can still come out after the mains are cut, and whether the source stands about 750 cuts of its mains for one line.',
+        'A laser safety officer has to measure the light outside the closed box at 1080 nm at full power, at the slit of the leaf, at the holes for hoses and fibre and at the roof, and the time from the opening of a switch until the light is gone. Until then the isolator of the laser stays locked.',
+        'The grinding wheel of this cell has no lock of its own. Measure its run-down without a drive: it has to stand before the doors of the line open.',
+        'Heater cartridges for 48 V are not on the shelf anywhere, see [the motor cell](../README.md).',
+        'The air tank stays under pressure in a stop, because it feeds two cells. It needs a safety valve and a valve that empties it by hand. No table of the cell has them.',
+    ),
+    'Mill': (
+        'Measure the run-down of the spindle from 24,000 rpm without its drive. The hatches stay locked for twice the calculated time.',
+        'The spindle gives its energy back in a brake resistor. Its size is an assumption.',
+        'Each hatch has one lock and nothing else that sees it. If the key of the lock breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to each hatch (EN ISO 14119). Fix the key with screws that need a special tool.',
+        'A stop empties the air of the mill behind its valve. The hose from the motor cell stays full: shut and lock the ball valve of the inlet set before any work on the air.',
+    ),
+    'Lathe': (
+        'Measure the run-down of the wheel and of the work spindle without a drive. Only the wheel has sensors for standstill, the work spindle has the time alone.',
+        'Ask ReeR whether the sensor PR08-2DP suits their speed module: they ask for two of the same kind with a mean time to failure above 70 years.',
+        'The disc on the wheel shaft with two teeth of 110 degrees, and two sensors 90 degrees apart, are not drawn yet. With them at least one sensor sees metal in every position.',
+        'Drive the wheel to 5 % above each limit on purpose, with the hatches locked, and see the power go.',
+        'The same key as at the mill: one lock at each hatch, no second switch.',
+    ),
+    'Gauge': (
+        'The boards in the hatches are not drawn yet. [cell_codes.csv](../../inputs/cell_codes.csv) says which pads each of them joins.',
+        'If the key of the bar breaks off inside the lock, the bar can move while the lock still says locked. The springs then cut the power as soon as a hatch opens, but cutter and brush run down in front of a hand. The person who signs has to accept this or ask for a second switch at the bar.',
+        'Four hatches in one row can hide a fault of one of them, see above. Open each hatch alone once a month.',
+        'The control box takes the input board and little more. Drives and supplies of this cell stand in the cells cabinet, so its motor cables are long.',
+    ),
+}
+
+
+def earth(p):
+    rows = []
+    for w in p.numbered:
+        if w['colour'] == 'green-yellow':
+            a, b = (w['from_device'], w['from_terminal']), (w['to_device'], w['to_terminal'])
+            if a[0].startswith('PE'):
+                a, b = b, a
+            rows.append(dict(part=a[0], at=a[1], bar=b[0], screw=b[1], mm2=w['mm2'], length_m=w['length_m'], wire=w['wire'], how='ring lug M6 and toothed washer, paint taken off' if a[1] in ('lug', 'M6', 'bolt') else 'terminal of the device'))  # fmt: skip
+    rows += [
+        dict(part=n, at='housing', bar='PE', screw='door strap', mm2=6, length_m=0.3, wire='', how='flat strap from the door to the plate')  # fmt: skip
+        for n in ('door of the cabinet', 'mounting plate of the cabinet')
+    ]
+    rows.append(dict(part='every other metal part of the cell', at='its screws', bar='cell frame', screw='', mm2='', length_m='', wire='', how='toothed washers. Measure: less than 0.1 ohm to the bar'))  # fmt: skip
+    return rows
+
+
+def balance(B):
+    return [*B['circuits'], *B['common'].circuits]
+
+
+def buying(B):
+    """Everything that the electric design adds to the lists of the cells. usd is the sum of the line."""
+    P, L = B['prices'], []
+
+    def line(cell, item, n, unit='pieces', price=None, note=''):
+        p = P[item] if price is None else dict(part_number=item, usd=price, basis='guess', source='0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half')  # fmt: skip
+        L.append(dict(cell=cell, item=item, part_number=p['part_number'], quantity=round(n, 1), unit=unit, usd_each=p['usd'], usd=round(n * float(p['usd']), 2), basis=p['basis'], source=p['source'], note=note))  # fmt: skip
+
+    def cables(cell, W):
+        by = C.Counter()
+        for r in wires_by_cable(W):
+            by[r['cores'] * r['mm2'], r['cores'], r['mm2']] += r['m'] * 1.1
+        for (_, k, q), m in sorted(by.items()):
+            line(cell, f'cable {k} x {q:g} mm2', m, 'm', round(0.30 + 0.35 * k * q, 2))
+
+    for p in B['plans']:
+        c = p.cell.name
+        for item, k in sorted(C.Counter(d['item'] for d in p.cell.devices if d['added'] == 'yes' and d['usd'] != '').items()):  # fmt: skip
+            line(c, item, k)
+        cables(c, p.numbered)
+        line(c, 'single wires and ends', 1)
+        line(c, 'earth bar 24 screws', 1)
+    for item, k in sorted(C.Counter(d['item'] for d in B['shared']).items()):
+        line('all four', item, k)
+    line('all four', 'residual current breaker', 1, note='R0 of the supply G0')
+    line('all four', 'breaker 1P+N', len(balance(B)) + len(B['plans']), note='one for each circuit and one in front of each cell')  # fmt: skip
+    items = [i for s in B['shelves'].values() for i in s.items]
+    for k in ('terminal', 'fuse terminal'):
+        line('all four', k, sum(i['kind'] == k for i in items))
+    line('all four', 'earth bar 24 screws', 2)
+    line('all four', 'single wires and ends', 1)
+    cables('all four', B['common'].numbered)
+    return L
+
+
+def wires_by_cable(W):
+    R = {}
+    for w in W:
+        if w['cable'] not in ('cabinet', 'plug') and w['mm2'] != 'cable':
+            r = R.setdefault(w['cable'], dict(cores=0, mm2=0, m=0))
+            r['cores'] += 1
+            r['mm2'], r['m'] = max(r['mm2'], w['mm2']), max(r['m'], w['length_m'])
+    return R.values()
+
+
+def table(rows, head):
+    return ['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(str(x) for x in r) + ' |' for r in rows]  # fmt: skip
+
+
+def cell(B, p, n):
+    c, o, s = p.cell.name, B['safe']['out'][p.cell.name], lambda k: B['setting'](p.cell.name, k)
+    own = next(k for k in B['shelves'] if k.startswith(c + ':'))
+    heat = next(h for h in B['heat'] if h['cabinet'] == own)
+    away = sorted(i['device'][len(c) + 1 :] for x in B['shelves'].values() for i in x.items if i['device'].startswith(c + ' ') and ':' not in i['device'])  # fmt: skip
+    T = [f'# Electric design of the {c.lower()} cell', '', f'> {SIGN}', '']
+    T += [f'{len(p.cell.devices)} devices, {len(p.numbered)} wires, {len(p.fuses)} fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.', '']  # fmt: skip
+    T += ['## Feed', '']
+    T += table([(r['circuit'], r['what'], r['phase'], r['full_A'], r['load_A'], r['breaker'], r['residual_device'], f"{r['cable_mm2']} mm², {r['length_m']} m", r['contactors']) for r in p.circuits], ('circuit', 'what', 'phase', 'A at its limit', 'A at usual work', 'breaker', 'residual device', 'cable', 'contactors'))  # fmt: skip
+    T += ['', f'In front of them stands {p.main[0]}, {p.main[1]}. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.', '']  # fmt: skip
+    T += ['## Cabinet', '', f"{own.split(': ')[1]}: {heat['loss_W']} W of heat, {heat['inside_C']} °C inside at 30 °C in the room with {heat['fans']} fan(s). Limit {heat['limit_C']} °C.", '']  # fmt: skip
+    if away:
+        T += [f'These found no room there and stand in the cells cabinet: {", ".join(away)}.', '']
+    T += ['## Safety circuit', '']
+    pw = f'`{o["power"][0]}` and `{o["power"][1]}`'
+    why = ['stop button', 'the line (its doors, stop buttons, smoke)', 'a hatch' if o['locks'] else 'the cover of the laser box'] + ['a wheel that turns too fast'] * (c == 'Lathe')  # fmt: skip
+    T += [f'- What stops the cell: {", ".join(why)}. The program stops the axes at once. {s("coast_s"):g} s later {pw} cut motors, brakes, valves{" and heaters" if c == "Motors" else ""}.']  # fmt: skip
+    if o['locks']:
+        T += [f'- Open: press "open". The cell stops. {s("wait_s"):g} s after the contactors have dropped the lock can get current: press "open" again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.']  # fmt: skip
+    T += ['- Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.']  # fmt: skip
+    if o['beam']:
+        T += [f'- Laser: `{o["beam"][0]}` and `{o["beam"][1]}` in series cut the 230 V of the source as soon as the leaf or the cover opens, without a delay. The leaf lets the laser start again by itself, because no person fits behind it. The cover needs the blue button. The yellow lamp hangs on the same two wires. The enable input of the source is used by the program only and is never trusted.']  # fmt: skip
+        T += ['- The housing is meant to make the source a class 1 product after IEC 60825-1. Whether it does is for the laser safety officer to say.']  # fmt: skip
+        T += ['- Heaters: the limit of the temperature controllers opens one contactor, two thermostats with a reset by hand open the other.']  # fmt: skip
+    if c == 'Lathe':
+        T += [f'- Wheel: limit {s("large_rpm_max"):g} 1/min, and {s("small_rpm_max"):g} 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.']  # fmt: skip
+    if c == 'Gauge':
+        T += gauge()
+    T += ['', '[logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.', '']  # fmt: skip
+    T += ['## Order of work', '']
+    T += [f'{i}. {x}' for i, x in enumerate((
+        'Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.',
+        'Cabinets after [layout.csv](layout.csv), then the wires of [wires.csv](wires.csv) from the first line on. Tick each one off. Each end gets the number of its wire.',
+        'Cables after [cables.csv](cables.csv).' + (' The solenoid of a lock has a cable of its own with one core in use: its screen and all other cores go on earth in the cells cabinet.' if o['locks'] else ''),
+        'Fuses last, one after the other: [fuses.csv](fuses.csv).',
+    ), 1)]  # fmt: skip
+    T += ['', '## Tests before the first start', '']
+    tests = ['Without mains: earth, no connection between L, N and earth, insulation of the 230 V side at 500 V with the supplies unplugged (AS/NZS 3000).']  # fmt: skip
+    tests += ['Residual devices with a tester at 30 mA, and the loop impedance at the last supply.', 'Supplies alone: 24 V and 48 V with all fuses out. Then one fuse after the other.']  # fmt: skip
+    tests += [f'Contactors by hand: take one of {pw} out of action. The cell must still stop with the other one, and it must not start again.']  # fmt: skip
+    if o['locks']:
+        tests += ['Pull one wire of each lock channel. The cell stops. Take the mains away while the hatch is locked: it must stay locked. If it opens, the lock is the wrong kind (SLC-M): it has to be the SLC-F.']  # fmt: skip
+    if c == 'Gauge':
+        tests += ['Hold the board of each hatch in front of the springs of the next one: the cell must not start. Lay foil over all six springs: it must not start either.']  # fmt: skip
+    if o['beam']:
+        tests += ['Laser contactors with a lamp in place of the source: leaf up, cover off, stop button. Only then connect the source, and only with the laser safety officer.', 'Press heaters: hold each thermostat in hot air and see the second contactor drop.']  # fmt: skip
+    if c == 'Lathe':
+        tests += ['Take one wheel sensor off while the wheel turns slowly: the cell stops.']
+    tests += [
+        'Phases, breakers and the full load together with the line: see the [cells cabinet](../../Electrical/Cells).'
+    ]
+    T += [f'{i}. {x}' for i, x in enumerate(tests, 1)]
+    T += ['', '## Still open', ''] + ['- ' + x for x in OPEN[c]]
+    T += ['- Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.', '']  # fmt: skip
+    return '\n'.join(T)
+
+
+def gauge():
+    R = celldevices.rd('inputs/cell_codes.csv')
+    pair = lambda h, k: next(f'{r["spring_a"]} and {r["spring_b"]}' for r in R if (r['hatch'], r['channel']) == (h, k))
+    return [
+        '',
+        '### One lock for four hatches: is that enough?',
+        '',
+        'The bar with its lock alone is not enough: the lock sees the bar and not the hatches. With a hatch wide open the bar still slides to its place. The springs alone are not enough either: they see an open hatch but do not hold it while the cutter runs down. Together they do both, in two channels each:',  # fmt: skip
+        '',
+        '- `Lock`: channel 1 is its door contact (the key of the bar is in), channel 2 its lock contact (the bolt is in).',
+        '- `Contact board` to `Contact board 4`: six springs at each hatch. The board in the hatch joins one pair of them for each channel. The four hatches stand in a row in both channels.',
+        '- The two groups have **inputs of their own** and the program joins them. In one common row every opening would open the contacts of the lock first, both channels would drop together, and a chip that bridges two springs would never be noticed.',
+        '- Four hatches in one row still hide a fault when a second hatch is opened after the faulty one (ISO/TR 24119). So this circuit is meant for performance level d at most, and each hatch has to be opened alone once a month.',
+        '',
+        *table(
+            [(h, pair(h, '1'), pair(h, '2')) for h in sorted({r['hatch'] for r in R})],
+            ('hatch', 'channel 1: springs', 'channel 2: springs'),
+        ),
+        '',
+        'Neighbours never belong to the same channel: a chip between them joins channel 1 and 2, and the test pulses of the controller show it. Foil over all six does the same. No pair stands twice, so the board of one hatch closes no channel at another.',
+        '',
+        'What the mechanics have and what they still need:',
+        '',
+        '- Drawn: the hooks let go after 27 mm of the 30 mm, long after the key has left the bolt of the lock. The pull of a person is calculated in `verify` (`gauging.pull`).',
+        '- Needed: the key and its arm on screws that need a special tool, and two pins once the key is set in its slots. No spare key near the cell.',
+        '- Needed: a small lip or brush above the springs. They sit at the lower edge, where chips fall.',
+        '- Needed: a hatch that is open by more than 2 mm must leave the springs. Set their stroke when the board is drawn.',
+    ]
+
+
+def settings(B):
+    R, T = B['safe'], ['# Settings of the safety controller of the cells', '']
+    T += [
+        f'> {SIGN}',
+        '',
+        'For the program MOSAIC Safety Designer (free from the maker). Type it in once, compare it line by line with a second person, let the program test it, print its report and write its checksum here: `________`.',
+        '',
+        '**Not loaded, not tested, not released.**',
+        '',
+        f'- Units: {", ".join(f"{m} {k}" for m, k in cellsafe.MODULES)}. The three MI8O2 have the node numbers 0, 1 and 2.',
+        '- E-STOP and E-GATE: two closed contacts, simultaneity 500 ms, no manual reset in the block, no test at start-up. Test outputs: first pair of a module 13 and 14, second pair 15 and 16, and so on.',
+        '- OSSD DOUBLE: reset automatic, external K time monitoring on. Terminals 7 and 11 are their feedback.',
+        '- Terminals 8 and 12 are status outputs. They are not safe and only tell the program that a cell may run.',
+        f'- Free: {R["free"]["inputs"]} input, {R["free"]["output_pairs"]} double outputs, {R["free"]["status"]} status outputs.',
+        '',
+    ]
+    for c, rows in R['logic'].items():
+        T += [f'## {c or "For all cells"}', '', *table([(a, b, i, f'{v} {u}'.strip(), m) for a, b, i, v, u, m in rows], ('name', 'block', 'connected to', 'value', 'what it means')), '']  # fmt: skip
+    T += [
+        '## To ask the maker before ordering',
+        '',
+        '- The coil of the LC1D09BD on an output: the same question as for the contactors of the line, see [the settings of the line](../Safety/settings.md).',
+        '- The sensor PR08-2DP on the MV0.',
+        '',
+    ]
+    return '\n'.join(T)
+
+
+def shared(B):
+    R, S, usd = B['safe'], B['setting'], lambda k: float(B['prices'][k]['usd'])
+    g = next(c for c in B['common'].circuits if c['circuit'] == 'FB00')
+    f = {k: v + (g['full_A'] if k == B['low'] else 0) for k, v in B['full'].items()}
+    u = {k: v + (g['load_A'] if k == B['low'] else 0) for k, v in B['usual'].items()}
+    top, limit = max(f.values()), S('*', 'building_A')
+    heat = next(h for h in B['heat'] if h['cabinet'] == cellcabinet.CF)
+    buy = buying(B)
+    by = C.Counter()
+    for r in buy:
+        by[r['cell']] += r['usd']
+    rows = [(c['cell'] if c['circuit'] != 'FB50' else 'laser', c['phase']) for c in B['circuits']]
+    laser = next(c for c in B['circuits'] if c['circuit'] == 'FB50')
+    own, four = sum(usd(k) for _, k in cellsafe.MODULES), 4 * usd('MI8O2') + usd('MV0')
+    T = ['# Cells cabinet', '', f'> {SIGN}', '']
+    T += [
+        'A fourth steel cabinet, 1200 x 800 x 300 mm like the other three. It feeds the motor, mill, lathe and gauge cell, holds their contactors and their safety controller, and whatever found no room in the small cabinets of the cells.',
+        '',
+        f'Its place is an assumption: outside the right end of the guard, middle at x {S("*", "cabinet_x"):g}, y {S("*", "cabinet_y"):g}, z {S("*", "cabinet_z"):g} mm. Cable lengths follow from it.',
+        '',
+        '## Phases',
+        '',
+        *table([(k, round(B['line'][k], 1), round(f[k] - B['line'][k], 1), round(f[k], 1), round(u[k], 1)) for k in f], ('phase', 'line, A', 'cells at their limit, A', 'sum, A', 'sum with the cells at usual work, A')),
+        '',
+        'Who hangs where: ' + ', '.join(f'{c} on {p}' for c, p in dict.fromkeys(rows)) + f', supply of the safety circuit on {B["low"]}.',
+        '',
+        f'- "At their limit" means every supply gives all it can and the laser takes 2.8 kW, all at once. The fullest phase then has {top:.1f} A. '
+        + (
+            f'That is under the breaker of {limit:g} A in the building and under the filter of 36 A. **No rule is needed that keeps two things from running together.**'
+            if top < limit
+            else f'**That is above the breaker of {limit:g} A in the building: laser and mill must not run at full power together.**'
+        ),
+        f'- The program holds the laser at 300 W of light, about {laser["load_A"]:.1f} A. The wires, the breaker and the contactors stand the full 2.8 kW.',
+        '- The filter FN3280H-36-33 of planning/swaps.csv is enough. The breaker of the building has to be 32 A, C curve, three phases with N.',
+        '- The feed to this cabinet has a breaker of its own, C32 3P+N, in the power cabinet between the filter and the contactors of the line. So a stop of the line does not cut it by force: the cells stop over their own contactors.',
+        '- C32 behind 32 A in the building does not sort faults: a short in this cabinet may open the breaker of the building. The electrician decides whether the feed gets C25.',
+        '',
+        '## Safety controller',
+        '',
+        f'The controller of the line has 0 free inputs and 0 free outputs. The four cells need {R["free"]["inputs_used"]} inputs, 8 double outputs, 4 status outputs and a speed module. So they get their own: {", ".join(k for _, k in cellsafe.MODULES)}, US${own:,.0f}. '
+        f'Four expansion modules MI8O2 and an MV0 on the controller of the line would cost US${four:,.0f} and would open its checked program again.',
+        '',
+        '- The line tells it over two contacts that it may run: pole 4 of `K5` (terminals 41 and 44, free until now) and terminal 14 of `K2`. If the two disagree for longer than 8 s, the cells stop until the supply is switched off and on. These wires and the breaker of the feed are the only change in the power cabinet.',
+        '- A stop button of a cell stops the four cells and not the line. Its plate has to say so. A stop button of the line stops everything.',
+        '- An open door of the line stops the cells too. That is on the safe side: the hatches have locks of their own. The person who signs may allow the closed cells to go on.',
+        '- The controller has no battery. In a power cut all contactors open and all locks stay shut: they are locked by a spring. They open by hand with the key release of the lock.',
+        '',
+        '[settings.md](settings.md) has every block and value. `python evals/cellsafety.py` plays every single fault through it, `python evals/cellwiring.py` checks the wires.',
+        '',
+        '## Heat',
+        '',
+        *table([(h['cabinet'], h['loss_W'], h['fans'], h['inside_C'], h['limit_C']) for h in B['heat']], ('cabinet', 'loss, W', 'fans', '°C inside at 30 °C outside', 'limit, °C')),
+        '',
+        f'The cells cabinet has {heat["fans"]} fans of 55 m³/h.',
+        '',
+        '## What it costs',
+        '',
+        *table([(k, f'{v:,.0f}') for k, v in by.items()] + [('**sum**', f'**{sum(by.values()):,.0f}**')], ('for', 'US$')),
+        '',
+        f'[buying.csv](buying.csv) has every line. {sum(r["usd"] for r in buy if r["basis"] == "guess") / sum(by.values()) * 100:.0f} % of the sum is guessed. Freight and tax are not in it. Some lines replace a lump sum in inputs/more.csv of a cell, see the column item there.',
+        '',
+    ]  # fmt: skip
+    return '\n'.join(T)

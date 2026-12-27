@@ -19,10 +19,12 @@ import cellcabinet
 import cellcircuit
 import celldevices
 import cellsafe
+import celltext
 from electrical_sizes import RCD_MA, RCD_SHARE
 
 H = pathlib.Path(__file__).resolve().parents[1]
 SHARED = 'Electrical/Cells'
+G0_A = 1.2  # A from the mains that a supply of 240 W takes at its limit
 NAMES = {
     'XA': 'strip of the safety circuit',
     'X0C': 'zero of 24 V in the cells cabinet',
@@ -88,7 +90,7 @@ class Stub:
         s.name, s.devices, s.modules, s.at = 'cells cabinet', devices, [], {'Cabinet': at}
 
 
-def shared_wires(R, cells, at, setting, devices, needs):
+def shared_wires(R, cells, at, setting, devices, needs, low):
     """Feed of the cabinet, supply G0, stop buttons and the signals of the line."""
     dev = [dict(d, kind='other', driven_by='', signal='', part='', near='') for d in devices]
     home = {f'{c} Stop button': at[c]['Stop button'] for c in cells} | {d['name']: cellcabinet.CF for d in devices if d['name'] != 'power FC'}  # fmt: skip
@@ -101,12 +103,14 @@ def shared_wires(R, cells, at, setting, devices, needs):
         p.w(('power FC', str(2 * i)), ('XP', x), BL if x == 'N' else BK, 'feed of the cells cabinet, cable 5 x 6 mm2', 6, 230, top, cable='W FC')  # fmt: skip
     p.w(('power PE', 'cells'), ('PEC', 'main'), PE, 'feed of the cells cabinet, cable 5 x 6 mm2', 6, 0, cable='W FC')
     p.w(('power PE', 'bond'), ('PEC', 'main bond'), PE, 'earth of the cells cabinet', 10, 0, cable='WPE cells cabinet')  # fmt: skip
-    p.w(('XP', 'L1'), ('FB00', '1'), BK, 'supply G0', 6, 230, 1.2)
-    p.w(('XP', 'N'), ('FB00', 'N'), BL, 'supply G0', 6, 230, 1.2)
-    p.w(('FB00', '2'), ('R0', '1'), BK, 'supply G0', 2.5, 230, 1.2)
-    p.w(('FB00', "N'"), ('R0', 'N'), BL, 'supply G0', 2.5, 230, 1.2)
-    p.w(('R0', '2'), ('G0', 'L'), BK, 'supply G0', 2.5, 230, 1.2)
-    p.w(('R0', "N'"), ('G0', 'N'), BL, 'supply G0', 2.5, 230, 1.2)
+    g0 = cellcircuit.circuit(p, 'FB00', 'G0', 'safety circuit, computer and fans of the cells cabinet, stays on', G0_A / 2, G0_A, 1.0, 'C10', 'R0', 'none, stays on in a stop', 2.5, 1)  # fmt: skip
+    p.circuits.append(dict(g0, cell='all four', phase=low))
+    p.w(('XP', low), ('FB00', '1'), BK, 'supply G0', 6, 230, G0_A)
+    p.w(('XP', 'N'), ('FB00', 'N'), BL, 'supply G0', 6, 230, G0_A)
+    p.w(('FB00', '2'), ('R0', '1'), BK, 'supply G0', 2.5, 230, G0_A)
+    p.w(('FB00', "N'"), ('R0', 'N'), BL, 'supply G0', 2.5, 230, G0_A)
+    p.w(('R0', '2'), ('G0', 'L'), BK, 'supply G0', 2.5, 230, G0_A)
+    p.w(('R0', "N'"), ('G0', 'N'), BL, 'supply G0', 2.5, 230, G0_A)
     p.earth('G0', 'PE')
     for d in ('door', 'mounting plate', 'housing'):
         p.home[f'cells cabinet {d}'] = cellcabinet.CF
@@ -252,9 +256,15 @@ def build_all():
     for r in celldevices.rd('Electrical/circuits.csv'):
         line[r['phase']] += float(r['input_A'])
     circuits, full, usual = phases(plans, dict(sorted(line.items())))
-    own = {k: full[k] - line[k] for k in full}
-    sp, g0 = shared_wires(R, cells, at, setting, shared, list(own.values()))
-    return dict(cells=cells, at=at, shelves=shelves, safe=R, plans=plans, shared=shared, line=line, circuits=circuits, full=full, usual=usual, own=own, common=sp, g0=g0, setting=setting, S=S, prices=prices, last=last)  # fmt: skip
+    for p in plans:  # now the terminals of the feed can say their phase
+        for w in p.W:
+            if w['from_terminal'].startswith('L of '):
+                name = 'FB50' if 'laser' in w['from_terminal'] else p.circuits[0]['circuit']
+                w['from_terminal'] = next(c['phase'] for c in p.circuits if c['circuit'] == name)
+    low = min(full, key=full.get)  # the supply of the safety circuit goes where there is most room
+    own = {k: full[k] - line[k] + (G0_A if k == low else 0) for k in full}
+    sp, g0 = shared_wires(R, cells, at, setting, shared, list(own.values()), low)
+    return dict(cells=cells, at=at, shelves=shelves, safe=R, plans=plans, shared=shared, line=line, circuits=circuits, full=full, usual=usual, own=own, common=sp, g0=g0, setting=setting, S=S, prices=prices, last=last, low=low)  # fmt: skip
 
 
 def layout(B):
@@ -282,8 +292,6 @@ def layout(B):
 
 def files(B=None):
     """{path below design/: text of the file}"""
-    import celltext
-
     B = B or build_all()
     out = {}
     for p in [*B['plans'], B['common']]:

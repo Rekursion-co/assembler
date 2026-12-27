@@ -8,6 +8,8 @@ Terminals: manual of the MOSAIC, 8540780 rev. 45 of 13/06/2025, page 21 (M1S), p
 https://cdn.automationdirect.com/static/manuals/mosaic/manual.pdf https://cdn.automationdirect.com/static/specs/mosaicmv0.pdf
 """
 
+import celldevices
+
 MODULES = (('A10', 'MOSAIC M1S'), ('A11', 'MI8O2'), ('A12', 'MI8O2'), ('A13', 'MI8O2'), ('A14', 'MV0'))
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 WARN_S = 5.0  # horn of the line: its two signals may differ for this long at each start
@@ -128,12 +130,16 @@ def design(cells, setting):
         ),
     ]
 
+    codes = {}  # which springs belong to a channel at each hatch
+    for r in celldevices.rd('inputs/cell_codes.csv'):
+        codes[int(r['hatch']), int(r['channel'])] = (r['spring_a'], r['spring_b'])
+
     # pairs first, so that every pair stands on one module
     inputs = {}
     for c in cells:
         have = kinds[c]
         locks = [d for d in have if have[d]['kind'] == 'lock' and 'guard locking' in have[d]['item'] + have[d]['note']]
-        hatch = [d for d in have if d.startswith('Hatch switch')]
+        hatch = [d for d in have if d.startswith('Contact board')]  # six springs at each hatch
         other = [d for d in have if have[d]['kind'] == 'lock' and d not in locks + hatch]
         inputs[c] = dict(locks=locks, groups=[[d] for d in locks] + ([hatch] if hatch else []) + [[d] for d in other])
         inputs[c]['pairs'] = [ctl.pair(f'{c} {g[0]}') for g in inputs[c]['groups']]
@@ -158,14 +164,15 @@ def design(cells, setting):
             gates[g[0]] = name
             for i, t in enumerate(ctl.tests(pair)):
                 a, b = (('door 1', 'door 2') if not i else ('bolt 1', 'bolt 2')) if lock else (f'{i + 1}1', f'{i + 1}2')
+                ends = {d: codes[j, i + 1] if d.startswith('Contact board') else (a, b) for j, d in enumerate(g, 1)}
                 chain(
                     c,
                     t,
-                    [(d, a, b, f'WB {d}') for d in g],
+                    [(d, *ends[d], f'WB {d}') for d in g],
                     (pair[0], str(pair[1 + i])),
-                    f'{g[0] if len(g) == 1 else "four hatch switches"}, channel {i + 1}',
+                    f'{g[0] if len(g) == 1 else "four hatches"}, channel {i + 1}',
                 )
-                K[c] += [(d, a, b, 1, d + (' bolt' if lock and i else '')) for d in g]
+                K[c] += [(d, *ends[d], 1, d + (' bolt' if lock and i else '')) for d in g]
             what = (
                 'hatch shut (door contact) and bolt in (lock contact)'
                 if lock
@@ -280,8 +287,6 @@ def design(cells, setting):
 
 
 if __name__ == '__main__':
-    import celldevices
-
     S = {(r['cell'], r['key']): float(r['value']) for r in celldevices.rd('inputs/cell_electric.csv') if r['unit'] != 'part'}  # fmt: skip
     R = design({c: celldevices.build(c) for c in celldevices.CELLS}, lambda c, k: S[c, k])
     print(R['free'], R['strip'], {c: len(v) for c, v in R['wires'].items()})

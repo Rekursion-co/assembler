@@ -1,0 +1,71 @@
+wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,volts,amps,drop_pct,safety,use
+1,power Z1,L1',power FC,1,cabinet,black,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
+2,power FC,2,XP,L1,W FC,core 1,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+3,power Z1,L2',power FC,3,cabinet,black,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
+4,power FC,4,XP,L2,W FC,core 2,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+5,power Z1,L3',power FC,5,cabinet,black,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
+6,power FC,6,XP,L3,W FC,core 3,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+7,power Z1,N',power FC,7,cabinet,light blue,6,0.5,230,17.33,0.02,no,"from the filter, before the contactors of the line"
+8,power FC,8,XP,N,W FC,core 4,6,5.7,230,17.33,0.28,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+9,power PE,cells,PEC,main,W FC,green-yellow,6,5.7,0,0.0,,no,"feed of the cells cabinet, cable 5 x 6 mm2"
+10,power PE,bond,PEC,main bond,WPE cells cabinet,green-yellow,10,5.7,0,0.0,,no,earth of the cells cabinet
+11,XP,L1,FB00,1,cabinet,black,6,0.8,230,1.2,0.0,no,supply G0
+12,XP,N,FB00,N,cabinet,light blue,6,0.8,230,1.2,0.0,no,supply G0
+13,FB00,2,R0,1,cabinet,black,2.5,0.8,230,1.2,0.01,no,supply G0
+14,FB00,N',R0,N,cabinet,light blue,2.5,0.8,230,1.2,0.01,no,supply G0
+15,R0,2,G0,L,cabinet,black,2.5,0.8,230,1.2,0.01,no,supply G0
+16,R0,N',G0,N,cabinet,light blue,2.5,0.8,230,1.2,0.01,no,supply G0
+17,G0,PE,PEC,1,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
+18,cells cabinet door,bolt,PEC,2,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
+19,cells cabinet mounting plate,bolt,PEC,3,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
+20,cells cabinet housing,bolt,PEC,4,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
+21,G0,+V,F0,bar,cabinet,blue,2.5,0.8,24,5.89,0.31,no,24 V of G0
+22,G0,-V,X0C,0,cabinet,white-blue,2.5,0.8,24,5.89,0.31,no,zero of G0
+23,F0,1,X24A,+,cabinet,blue,1.0,0.8,24,3.35,0.44,no,"24 V for safety controller, coils of contactors and relays"
+24,F0,2,X24B,+,cabinet,blue,1.0,0.8,24,1.09,0.14,no,"24 V for contacts, feedback, solenoids of one cell"
+25,F0,3,X24K,+,cabinet,blue,1.0,0.8,24,1.45,0.19,no,"24 V for computer, bus and fans"
+26,X24K,+,PC4,+,cabinet,blue,1.0,0.8,24,0.85,0.11,no,supply of PC4
+27,PC4,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.85,0.11,no,supply of PC4
+28,X24K,+,A20,+,cabinet,blue,1.0,0.8,24,0.1,0.01,no,supply of A20
+29,A20,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.1,0.01,no,supply of A20
+30,X24K,+,cells cabinet fan 1,+,cabinet,blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 1
+31,cells cabinet fan 1,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 1
+32,X24K,+,cells cabinet fan 2,+,cabinet,blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 2
+33,cells cabinet fan 2,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,no,supply of cells cabinet fan 2
+34,PC4,USB 9,A20,USB,cabinet,cable,cable,0.8,5,0.0,,no,RS485 ports
+35,X24A,+,A10,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
+36,A10,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
+37,X24A,+,A11,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A11
+38,A11,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A11
+39,X24A,+,A12,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A12
+40,A12,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A12
+41,X24A,+,A13,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A13
+42,A13,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A13
+43,X24A,+,A14,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A14
+44,A14,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A14
+45,A12,1,A12,2,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,node number 1 of A12
+46,A13,1,A13,3,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,node number 2 of A13
+47,A10,13,XA,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
+48,XA,1,Motors Stop button,11,WS Motors,core 1,0.5,4.6,24,0.12,0.19,yes,"stop buttons, chain A"
+49,Motors Stop button,12,XA,2,WS Motors,core 2,0.5,4.6,24,0.12,0.19,yes,"stop buttons, chain A"
+50,XA,2,Mill Stop button,11,WS Mill,core 1,0.5,4.9,24,0.12,0.2,yes,"stop buttons, chain A"
+51,Mill Stop button,12,XA,3,WS Mill,core 2,0.5,4.9,24,0.12,0.2,yes,"stop buttons, chain A"
+52,XA,3,Lathe Stop button,11,WS Lathe,core 1,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain A"
+53,Lathe Stop button,12,XA,4,WS Lathe,core 2,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain A"
+54,XA,4,Gauge Stop button,11,WS Gauge,core 1,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain A"
+55,Gauge Stop button,12,XA,5,WS Gauge,core 2,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain A"
+56,XA,5,A10,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
+57,A10,14,XA,6,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
+58,XA,6,Motors Stop button,21,WS Motors,core 3,0.5,4.6,24,0.12,0.19,yes,"stop buttons, chain B"
+59,Motors Stop button,22,XA,7,WS Motors,core 4,0.5,4.6,24,0.12,0.19,yes,"stop buttons, chain B"
+60,XA,7,Mill Stop button,21,WS Mill,core 3,0.5,4.9,24,0.12,0.2,yes,"stop buttons, chain B"
+61,Mill Stop button,22,XA,8,WS Mill,core 4,0.5,4.9,24,0.12,0.2,yes,"stop buttons, chain B"
+62,XA,8,Lathe Stop button,21,WS Lathe,core 3,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain B"
+63,Lathe Stop button,22,XA,9,WS Lathe,core 4,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain B"
+64,XA,9,Gauge Stop button,21,WS Gauge,core 3,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain B"
+65,Gauge Stop button,22,XA,10,WS Gauge,core 4,0.5,4.0,24,0.12,0.16,yes,"stop buttons, chain B"
+66,XA,10,A10,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
+67,X24B,+,power K5,41,WK5,core 1,0.5,5.7,24,0.12,0.23,yes,"the line may run, contact 1"
+68,power K5,44,A10,19,WK5,core 2,0.5,5.7,24,0.12,0.23,yes,"the line may run, contact 1"
+69,power K2,14,A10,20,WK2,core 1,0.5,5.7,24,0.12,0.23,yes,"the line may run, contact 2"
+70,power X0,0,X0C,0,WK2,core 2,1.5,5.7,24,0.38,0.23,yes,"one zero for both controllers, on earth in the power cabinet only"
