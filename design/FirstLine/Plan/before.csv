@@ -1,11 +1,11 @@
 task,what,who,hours,start,end,after,goods_here,last_goods_from,must_be_proven,file
 Boards,"Test 149 own boards and sensors, build the bench N22",1 x electrician,48.8,2027-02-15,2027-02-23,,2027-02-08,"Rails, HIWIN or equal",findings F123 to F135. D4 has run 100 hours beside a bought drive,../electronics/README.md
 W1,"Set up the used mills, saw and welder, make one test part on each",2 x machinist,40,2027-02-22,2027-02-24,,2027-02-13,Used machines and tools,the test part measures as drawn,./order.csv
-Motors parts,Make the parts of the cell Motors: 205 pieces,2 x machinist,70.8,2027-02-25,2027-03-03,W1,2027-01-27,Metal merchant,,Motors/data/parts.csv
+Motors parts,Make the parts of the cell Motors: 205 pieces,2 x machinist,70.7,2027-02-25,2027-03-03,W1,2027-01-27,Metal merchant,,Motors/data/parts.csv
 Motors build,"Put the cell Motors together: 403 parts, 27 axes",2 x assembler,209,2027-03-04,2027-03-23,Motors parts,2027-02-08,"Rails, HIWIN or equal",,Motors/data/parts.csv Motors/data/screws.csv Motors/data/held.csv
-Mill parts,"Make the parts of the cell Mill: 94 pieces. 8 turned parts come from a shop: Clamp shaft, Clamp cam, Clamp cam 2, Clamp shaft 2, Clamp cam 3, Clamp cam 4, Arm shaft, Disc hub",2 x machinist,32.5,2027-03-04,2027-03-08,Motors parts,2027-02-02,Small parts of our own motors,,Mill/data/parts.csv
+Mill parts,"Make the parts of the cell Mill: 94 pieces. 8 turned parts come from a shop: Clamp shaft, Clamp cam, Clamp cam 2, Clamp shaft 2, Clamp cam 3, Clamp cam 4, Arm shaft, Disc hub",2 x machinist,32.4,2027-03-04,2027-03-08,Motors parts,2027-02-02,Small parts of our own motors,,Mill/data/parts.csv
 Lathe parts,"Make the parts of the cell Lathe: 51 pieces. 6 turned parts come from a shop: Work spindle, Tilt shaft, Wheel shaft, Turret shaft, Snout, Idler pin",2 x machinist,17.6,2027-03-09,2027-03-10,Mill parts,2027-02-02,Small parts of our own motors,,Lathe/data/parts.csv
-Gauge parts,Make the parts of the cell Gauge: 87 pieces. 12 turned parts come from the lathe cell,2 x machinist,30.1,2027-03-11,2027-03-12,Lathe parts,2027-02-02,Small parts of our own motors,,Gauge/data/parts.csv
+Gauge parts,Make the parts of the cell Gauge: 88 pieces. 12 turned parts come from the lathe cell,2 x machinist,30.3,2027-03-11,2027-03-12,Lathe parts,2027-02-02,Small parts of our own motors,,Gauge/data/parts.csv
 Motors wiring,Wire the cell Motors and test its safety circuit,1 x electrician,43,2027-03-24,2027-03-31,Motors build,,,,./Electrical/cells.csv
 Cables 10 m,Make motor cables of 10 m: 50 pieces,1 x assembler,11.1,2027-03-24,2027-03-25,,2027-03-17,Leadshine and Lichuan,"every core rings through, 500 V against the shield",./Electrical/cables.csv
 Drive plugs,Plugs of the drive on bought motor cables: 79 pieces,1 x assembler,5.3,2027-03-24,2027-03-24,,2027-03-17,Leadshine and Lichuan,"every core rings through, 500 V against the shield",./Electrical/cables.csv
@@ -23,7 +23,7 @@ Lathe wiring,Wire the cell Lathe and test its safety circuit,1 x electrician,23,
 Lathe proof,"First moves of the cell Lathe, then its trials",1 x assembler,24,2027-04-29,2027-05-03,Lathe wiring,,,"trials P21 and P22, hatch in the safety circuit (F144)",../planning/trials.csv
 Gauge motors,Motor cell makes 11 motors for the cell Gauge,1 x assembler,2.8,2027-05-04,2027-05-04,Motors proof,,,,Motors/README.md
 Units,Lathe cell makes 32 linear units and 22 ground screws,1 x assembler,67,2027-05-04,2027-05-24,Lathe proof,2027-02-02,JLCMC,trial P21 on the first unit,./Making/own_units.csv
-Gauge build,"Put the cell Gauge together: 236 parts, 8 axes",2 x assembler,91.1,2027-05-05,2027-05-12,"Gauge parts, Gauge motors, Lathe build, Lathe proof",2027-02-08,"Rails, HIWIN or equal",,Gauge/data/parts.csv Gauge/data/screws.csv Gauge/data/held.csv
+Gauge build,"Put the cell Gauge together: 237 parts, 8 axes",2 x assembler,91.4,2027-05-05,2027-05-12,"Gauge parts, Gauge motors, Lathe build, Lathe proof",2027-02-08,"Rails, HIWIN or equal",,Gauge/data/parts.csv Gauge/data/screws.csv Gauge/data/held.csv
 Gauge wiring,Wire the cell Gauge and test its safety circuit,1 x electrician,24,2027-05-13,2027-05-17,Gauge build,,,,./Electrical/cells.csv
 Line motors,"Motor cell makes 195 motors, pumps, fans and small drives of the line",1 x assembler,19.5,2027-05-13,2027-05-27,"Motors proof, Gauge motors",2027-02-08,Magnet steel and wire,trial P15 for each kind: at least 80 % of the torque of the bought motor,./Making/own_motors.csv
 Gauge proof,"First moves of the cell Gauge, then its trials",1 x assembler,24,2027-05-18,2027-05-20,Gauge wiring,,,"trials P24 and P25, hatches in the safety circuit (F148)",../planning/trials.csv

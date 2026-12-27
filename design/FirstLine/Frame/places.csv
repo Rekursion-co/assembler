@@ -2,27 +2,27 @@ place,name,now,state,stands,x0,y0,z0,x1,y1,z1,stations,closed_to_the_hall_by,wha
 A-Datum-press,Datum press,in place,works,front,3246,159,1853,3638,860,2275,1,guard panel front 4,
 A-Lead-comb,Lead comb,in place,works,back,2810,2134,2322,3242,2714,2732,1,guard panel back 3-4,
 A-Regrip-cradle,Regrip cradle,empty,waits,back,2620,2112,1853,3052,2939,2265,1,guard panel back 3-4,nothing towards the hall
-A-Service-holder,Service holder,in place,works,back,4011,2140,1384,4243,2897,1754,1,guard panel back 4-5,
+A-Service-holder,Service holder,in place,works,back,4011,2140,1384,4243,2897,1754,1,guard panel back 5,
 C-Board-production,Board carrier transfer,in place,works,front,1559,41,915,2071,860,1246,1,guard panel front 2-3,
 C-Dry-pattern-bench,Dry pattern bench,empty,option,back,3252,2140,2322,3614,2592,2560,1,guard panel back 4,nothing towards the hall
 C-Forge-verification,Board contact scanner,empty,waits,front,3447,508,915,3789,860,1087,1,guard panel front 4,nothing towards the hall
 C-Offline-controls,Control memory exchange,empty,waits,back,3062,2140,1853,3454,2861,2243,1,guard panel back 4,nothing towards the hall
 C-Passive-scanner,Board resistance scanner,in place,works,back,50,2140,1384,702,2969,1648,1,guard panel back 1,
-C-Receiver-adapter,Receiver test adapter,empty,option,back,3498,2140,1384,4001,2432,1728,1,guard panel back 4,nothing towards the hall
-E-Conversion,Power module check,empty,option,back,3624,2136,2322,3927,2720,2739,1,guard panel back 4,nothing towards the hall
+C-Receiver-adapter,Receiver test adapter,empty,option,back,3498,2140,1384,4001,2432,1728,1,guard panel back 4-5,nothing towards the hall
+E-Conversion,Power module check,empty,option,back,3624,2136,2322,3927,2720,2739,1,guard panel back 4-5,nothing towards the hall
 E-Distribution,Distribution panel check,empty,option,back,3456,2140,915,3788,2852,1319,1,guard panel back 4,nothing towards the hall
 E-Drive,Motor drive check,in place,works,back,2328,2140,2322,2800,2652,2560,1,guard panel back 3,
 E-Harness,Cable harness check,in place,works,front,2573,335,915,3025,860,1325,1,guard panel front 3-4,
 E-Linear,Linear motor check,empty,waits,back,3464,2140,1853,3776,2611,2253,1,guard panel back 4,nothing towards the hall
 E-Metrology,Rotation gauge,empty,waits,front,3799,222,915,4059,860,1305,1,guard panel front 4-5,nothing towards the hall
-E-Rotary,Rotary motor check,empty,waits,back,3937,2140,2322,4189,2818,2712,1,guard panel back 4-5,nothing towards the hall
+E-Rotary,Rotary motor check,empty,waits,back,3937,2140,2322,4189,2818,2712,1,guard panel back 5,nothing towards the hall
 E-Storage,Battery module check,empty,option,front,2804,128,1853,3236,860,2279,1,guard panel front 3-4,nothing towards the hall
-E-Winder,Coil winder,empty,waits,back,1959,2140,1853,2610,2712,2093,1,guard panel back 2-3,nothing towards the hall
-H-Assembly-jig,Frame splice jig,in place,works,back,1941,2140,1384,2443,2792,1547,1,guard panel back 2-3,
+E-Winder,Coil winder,empty,waits,back,1959,2140,1853,2610,2712,2093,1,guard panel back 3,nothing towards the hall
+H-Assembly-jig,Frame splice jig,in place,works,back,1941,2140,1384,2443,2792,1547,1,guard panel back 3,
 H-Datum-fixture,Pallet datum fixture,empty,waits,front,2772,328,2322,3538,860,2717,1,guard panel front 3-4,nothing towards the hall
 H-Finger-jig,Gripper finger tester,in place,works,front,4069,628,915,4251,860,1109,1,guard panel front 5,
 H-Finishing,Edge finisher,empty,waits,front,3035,76,915,3437,860,1186,1,guard panel front 4,"cap the hose end of its duct, nothing towards the hall"
-H-Form-press,Sheet folding press,in place,works,back,2925,2140,1384,3347,2952,1784,1,guard panel back 3-4,
+H-Form-press,Sheet folding press,in place,works,back,2925,2140,1384,3347,2952,1784,1,guard panel back 4,
 H-Mill-drill,Mill and drill,empty,waits,back,1216,2140,1853,2128,2732,2263,1,guard panel back 2-3,"cap the hose end of its duct, nothing towards the hall"
 H-Polymer,3D printer,in place,works,back,964,2140,915,1780,2762,1329,1,guard panel back 1-2,
 H-Stock-saw,Stock saw,in place,works,back,164,2140,915,960,2852,1285,1,guard panel back 1,
@@ -34,7 +34,7 @@ L-Recovery-bench,Recovery bench,empty,option,back,712,2140,1384,1493,2842,1811,1
 N01,Lift and shuttle,in place,works,aisle,4541,860,0,5897,2140,2757,1,guard,
 N02,Dock bay,in place,works,back,50,358,1853,2794,2642,2758,24,guard panel back 1-3,
 N02-D,Dock bay,empty,waits,front,2300,358,2073,2794,860,2758,8,guard panel front 3,nothing towards the hall
-N03,Sheet feeder,in place,works,back,2453,1941,1384,2915,2752,1801,1,guard panel back 3,
+N03,Sheet feeder,in place,works,back,2453,1941,1384,2915,2752,1801,1,guard panel back 3-4,
 N04,Sheet aligner,in place,works,front,690,88,1384,1524,860,1804,1,guard panel front 1-2,
 N05,Tool changer,empty,waits,front,3940,618,1853,5836,860,2209,1,guard panel front 4-6,nothing towards the hall
 N06,Chip shaker,empty,waits,front,2080,53,1384,2562,860,1707,1,guard panel front 3,"cap the hose end of its duct, nothing towards the hall"

@@ -8,6 +8,7 @@ import copy
 import re
 
 import buying
+import first_make
 import first_order
 import first_wire
 from first_make import trace
@@ -71,6 +72,7 @@ def buyable(P, X, B):
     """Every line can be ordered: number, shop or file, date, somebody who uses it."""
     bad = []
     answers = first_order.answers()
+    bad += [f"order.csv {r['no']}: the lathe cell takes the place of {r['item']}" for r in X['order.csv'] if r['item'] in first_order.NOT_HERE]  # fmt: skip
     lumps = [r for r in X['order.csv'] if r['open'].startswith(first_order.LUMP)]
     if any(r['group'] == 'wiring of the cells' for r in X['order.csv']) and len(lumps) != len(table('inputs/first_wiring.csv')):  # fmt: skip
         bad.append(f'order.csv: {len(lumps)} lump sums are marked, inputs/first_wiring.csv has others too')
@@ -310,7 +312,7 @@ def loads(P, X, B):
 
 
 def frame(P, X, B):
-    """The cells stand free, every hatch has an opening, and the new panels fill the place of the old ones."""
+    """The cells stand free, every hatch fits through the guard, and the guard has no opening for a place that waits."""
     bad = []
     for r in X['Frame/cells.csv']:
         if r['stands_in_the_way']:
@@ -319,25 +321,14 @@ def frame(P, X, B):
             bad.append(f"cells.csv: {r['cell']} is {r['to_the_next_cell_mm']} mm beside the next cell")
     if {r['cell'] for r in X['Frame/cells.csv']} != set(CELLS):
         bad.append('cells.csv: a cell is missing')
-    G = [r for r in table('Frame/guard.csv') if r['side'] == 'back']
-    new = X.get('Frame/panels.csv', [])
-    if new:
-        a = min(f(r['stands_at']) for r in new)
-        b = max(f(r['stands_at']) + f(r['width']) for r in new)
-        no = {r['no'] for r in new}
-        old = [r for r in G if r['no'] in no]
-        c = min(f(r['stands_at']) for r in old)
-        d = max(f(r['stands_at']) + f(r['width']) for r in old)
-        if abs(a - c) > 6 or abs(b - d) > 6:
-            bad.append(f'panels.csv: the new panels reach from {a:g} to {b:g}, the old ones from {c:g} to {d:g}')
-    hall = [r for r in X['Frame/openings.csv'] if r['opens_to'].startswith('hall')]
-    if len(X.get('Frame/collar.csv', [])) != len(hall):
-        bad.append('collar.csv: an opening towards the hall has no collar')
-    for r in hall:
-        if f(r['width']) < f(r['x1']) - f(r['x0']) or f(r['height']) < f(r['z1']) - f(r['z0']) - 0.1:
-            bad.append(f"openings.csv: {r['hatch']} is larger than its opening")
-        if not any(r['hatch'] in q['openings'] for q in new):
-            bad.append(f"panels.csv: no panel has the opening for {r['hatch']}")
+    for r in X['Frame/openings.csv']:
+        if r['opens_to'].startswith('hall') and (not r['through'] or min(f(r[k]) for k in ('room_left', 'room_right', 'room_above')) < 0):  # fmt: skip
+            bad.append(f"openings.csv: {r['cell']} {r['hatch']} does not fit through the guard")
+    G = {r['opening']: r for r in X['Frame/guard.csv']}
+    for r in table('inputs/guard_openings.csv'):
+        g = G.get(r['id'])
+        if not g or (g['in_the_first_line'] == 'make it') != (r['for'] in P.work or r['for'] in CELLS):
+            bad.append(f"guard.csv: the opening {r['id']} for {r['for']} is not as the places need it")
     here = {r['place'] for r in X['Frame/places.csv'] if r['now'] == 'in place'}
     lost = {p for p in P.work if p != 'N02-D'} - here
     bad += [f'places.csv: {p} works, but its place is empty' for p in sorted(lost)]
@@ -432,6 +423,21 @@ def making(P, X, B):
     for n, R in X.items():
         if any('.nc' in str(v).split('/')[-1].split(' ')[0][-4:] for r in R for v in r.values() if v):
             bad.append(f'{n}: names a milling program, and they are held back (F04)')
+    by = {r['part']: r for r in parts}
+    shop = {r['name']: r for r in X['Making/wire_shop.csv']}
+    for r in table(first_make.WIRE):
+        p, q = by.get(first_make.bare(r['part'])), shop.pop(r['part'], None)
+        if bool(p) != bool(q):
+            bad.append(f"wire_shop.csv: {r['part']} is {'forgotten' if p else 'for a place that waits'}")
+        elif q and (q['pieces'] != p['pieces'] or q['material'] != p['material']):
+            bad.append(f"wire_shop.csv: {r['part']} differs from parts.csv")
+        if p and (r['metal'] == 'steel') != bool(
+            first_make.METAL.match(p['material']) and not p['material'].startswith('EN AW')
+        ):
+            bad.append(f"{first_make.WIRE}: {r['part']} is {r['metal']}, parts.csv says {p['material']}")
+        if q and q['made_by'] == 'shop with a wire' and not first_make.METAL.match(q['material']):
+            bad.append(f"wire_shop.csv: {r['part']} is {q['material']}, no wire cuts that")
+    bad += [f'wire_shop.csv: nobody asked for {n}' for n in shop]
     axes = {r['axis'] for r in X['Making/own_units.csv']}
     for r in table('Linear/data/bill.csv'):
         w = owner(r['axis'].split('/')[0])
@@ -567,9 +573,13 @@ def plant(P, X, B, build):
         ('a breaker that is too small', lambda Y: put(Y, E + 'circuits.csv', dict(input_A='14'), breaker='^C10')),
         ('line and cells are too much for the building', lambda Y: put(Y, E + 'phases.csv', dict(together_A='41'))),
         ('a machine stands where a cell does', lambda Y: put(Y, 'Frame/cells.csv', dict(stands_in_the_way='N19'))),
-        ('a hatch is larger than its opening', lambda Y: put(Y, 'Frame/openings.csv', dict(width='100'), hatch='^' + re.escape(hall['hatch']))),  # fmt: skip
-        ('the new panels leave a gap', lambda Y: put(Y, 'Frame/panels.csv', dict(width='500'), no=X['Frame/panels.csv'][-1]['no'])),  # fmt: skip
-        ('an opening without a collar', lambda Y: Y['Frame/collar.csv'].pop()),
+        ('a hatch does not fit through the guard', lambda Y: put(Y, 'Frame/openings.csv', dict(room_left='-3'), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
+        ('a hatch without a way through the guard', lambda Y: put(Y, 'Frame/openings.csv', dict(through=''), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
+        ('the mouth of the mill cell is left out', lambda Y: put(Y, 'Frame/guard.csv', dict(in_the_first_line='leave it out'), made_for='^Mill')),  # fmt: skip
+        ('a part that only a wire cuts is forgotten', lambda Y: Y['Making/wire_shop.csv'].pop(3)),
+        ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^open')),  # fmt: skip
+        ('a part for the shop has another number of pieces', lambda Y: put(Y, 'Making/wire_shop.csv', dict(pieces='3'), pieces='^14$')),  # fmt: skip
+        ('a used lathe although the lathe cell is here', lambda Y: put(Y, 'order.csv', dict(item='Used lathe'), group='^workshop')),  # fmt: skip
         ('a cell is built before its motors are made', lambda Y: put(Y, 'Plan/before.csv', dict(start='2027-02-01'), task='^Mill build')),  # fmt: skip
         ('no hours for a cabinet', lambda Y: drop(Y, 'Plan/cabinets.csv', cabinet='^D2')),
         ('no hours for the motor cables', lambda Y: put(Y, 'Plan/cable_hours.csv', dict(pieces='0', hours='0'))),

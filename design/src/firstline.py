@@ -161,14 +161,14 @@ def build(P, out=HOME, days=True):
         if k == 'groups':
             v = [dict(group_of_the_study=a, breaker_now=b, what='stays' if a == b else 'its supply is left out, its drives hang on the other one') for a, b in v.items()]  # fmt: skip
         X[f'Electrical/{k}.csv'] = v
-    for k in ('places', 'cells', 'openings', 'panels', 'collar', 'frame_parts', 'loose'):
+    for k in ('places', 'cells', 'openings', 'guard', 'frame_parts', 'loose'):
         X[f'Frame/{k}.csv'] = F[k]
     X['Plan/before.csv'] = pre
     X['Plan/line.csv'] = L
     X['Plan/crews.csv'] = crews
     X['Plan/cabinets.csv'] = first_days.cabinet_work(T)
     X['Plan/cable_hours.csv'] = first_days.cable_work(T)
-    for k, n in (('cut', 'cut_list'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs')):  # fmt: skip
+    for k, n in (('cut', 'cut_list'), ('parts', 'parts'), ('machines', 'machines'), ('own_units', 'own_units'), ('own_motors', 'own_motors'), ('jigs', 'jigs'), ('wire_shop', 'wire_shop')):  # fmt: skip
         X[f'Making/{n}.csv'] = M[k]
     X = C.OrderedDict((k, v) for k, v in X.items() if v)
     facts = dict(first=first, goods=goods, ready=ready, last=last, days=r_['days'], crew=int(crew), lost=lost, no_part=no_part, gone=len(M['gone']))  # fmt: skip
@@ -207,7 +207,6 @@ def readme(P, X, fact, out):
     crew = {int(r['crew']): r for r in X.get('Plan/crews.csv', [])}
     c = crew.get(fact['crew'], {})
     total = plan[-1]['here_USD']
-    planned = next(r for r in plan if r['kind'] == 'sum')
     ask = sum(r['how'] == 'ask' for r in O)
     here = lambda n, p: f'[{n}]({p})'
     up = lambda n, p: f"[{n}]({pathlib.PurePosixPath(os.path.relpath(H.parent / p, out).replace(os.sep, '/')) if out.drive == H.drive else p})"  # fmt: skip
@@ -217,9 +216,12 @@ def readme(P, X, fact, out):
     drives, sup = X['Electrical/drives.csv'], [
         r for r in X['Electrical/circuits.csv'] if r['supply'].startswith('48 V 480')
     ]
+    wire = X['Making/wire_shop.csv']
+    n = sum(r['made_by'] == 'open' for r in wire)
+    plastic = f' {n} of them is plastic, which no wire cuts: that is open.' if n else ''
     waits = [r for r in X['Frame/places.csv'] if r['now'] != 'in place']
     S = [
-        ('Prepare the hall: floor, mains supply, way out for the fumes', up('Papers/Electrician', 'design/Papers/Electrician/README.md') + ', ' + up('Fumes', 'design/Papers/Fumes.md'), 'manager, licensed electrician', 'The electrician has signed that the building can carry the three cabinets. The consultant has read the hazards'),  # fmt: skip
+        ('Prepare the hall: floor, mains supply, way out for the fumes', up('Floor plan', 'design/Papers/Floor_plan.md') + ', ' + up('Papers/Electrician', 'design/Papers/Electrician/README.md') + ', ' + up('Fumes', 'design/Papers/Fumes.md'), 'manager, licensed electrician', 'The electrician has signed that the building can carry the three cabinets. The consultant has read the hazards'),  # fmt: skip
         (f"Send the quotes, order the trial pieces and the long lines on {day('Order the trial')}", here('order.csv', 'order.csv') + ', ' + here('order_plan.csv', 'order_plan.csv'), 'manager', f'Every shop has answered. {ask} lines still say "ask": each needs a part number'),  # fmt: skip
         (f"Make the trials, then order the rest by {day('Main order')}" if any(r['what'].startswith('Main order') for r in X['order_dates.csv']) else 'Make the trials, then order the rest', up('trials.csv', 'design/Papers/trials.csv') + ', ' + here('order_dates.csv', 'order_dates.csv'), 'technician', 'Each trial has passed. If a trial fails, buy the part of the study instead: `changes.csv` names it'),  # fmt: skip
         (f"Set up the used mills, saw and welder ({pre['W1']['start']})", here('order.csv', 'order.csv') + ', group workshop-buy', 'machinist', 'One test part from each machine measures as drawn. A machinist has reviewed the milling programs (F04), which are held back until then'),  # fmt: skip
@@ -229,7 +231,7 @@ def readme(P, X, fact, out):
         (f"Make {long_['pieces']} motor cables of 10 m, build and wire the three cabinets ({cab:.0f} hours)", here('cable_hours.csv', 'Plan/cable_hours.csv') + ', ' + here('cabinets.csv', 'Plan/cabinets.csv') + ', ' + here('layout.csv', 'Electrical/layout.csv') + ', ' + here('connections.csv', 'Electrical/connections.csv'), 'assembler, electrician', 'Every wire is checked against the list, earth and insulation are measured and signed'),  # fmt: skip
         (f"Start the clock on {fact['first']}. Saw, mill and measure the parts, put up frame, floor and crane", here('cut_list.csv', 'Making/cut_list.csv') + ', ' + here('parts.csv', 'Making/parts.csv') + ', ' + here('line.csv', 'Plan/line.csv'), f"crew of {fact['crew']}, machinist, helper", 'Frame level and anchored, P10 on the loaded frame'),  # fmt: skip
         (f"Build {len(X['Making/machines.csv']) - 1} kinds of machines and put them in their places. The other places stay empty", here('machines.csv', 'Making/machines.csv') + ', ' + here('places.csv', 'Frame/places.csv'), 'assembler', 'Each machine has passed its test on the bench'),  # fmt: skip
-        ('Close the guard with the two new panels behind the mill cell', here('panels.csv', 'Frame/panels.csv') + ', ' + here('collar.csv', 'Frame/collar.csv') + ', ' + here('openings.csv', 'Frame/openings.csv'), 'assembler', 'Line V6 of the validation plan'),  # fmt: skip
+        ('Build and close the guard: panels, doors, hoods, the mouth behind the mill cell, the steps to the aisle', up('guard.csv', 'design/Frame/guard.csv') + ', ' + up('guard_extra.csv', 'design/Frame/guard_extra.csv') + ', ' + here('openings.csv', 'Frame/openings.csv'), 'assembler', 'Line V6 of the validation plan'),  # fmt: skip
         ('Pull the cables, connect the machines and the mains', here('cables.csv', 'Electrical/cables.csv') + ', ' + here('feeds.csv', 'Electrical/feeds.csv') + ', ' + here('earth.csv', 'Electrical/earth.csv'), 'assembler, licensed electrician', 'The electrician has signed the tests in Papers/Electrician'),  # fmt: skip
         ('Prove the safety functions, then move each machine slowly and alone', up('Validation plan', 'design/Papers/Validation_plan.md') + ', ' + up('Hazards to sign', 'design/Papers/Hazards_to_sign.md'), 'safety consultant, technician', 'Every line of validation.csv is signed. Nobody runs the line before that'),  # fmt: skip
         ('Dry run without parts, then the first product SB8', up('Hand steps', 'design/Papers/Hand_steps_SB8.md'), 'technician', 'The board SB8 passes its test'),  # fmt: skip
@@ -243,7 +245,7 @@ def readme(P, X, fact, out):
         '',
         '| | |',
         '|---|---|',
-        f"| To order | {len(O):,} lines, **US${f(total):,.0f}** with freight, spares and reserve. The price plan says US${f(planned['plan_USD']):,.0f}, [price.csv](price.csv) explains the difference |",  # fmt: skip
+        f"| To order | {len(O):,} lines, **US${f(total):,.0f}** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |",  # fmt: skip
         f"| Motors on drives | {len(drives)}, on {len(sup)} supplies of 48 V. The numbers of the whole line stay, so {len(X['Electrical/empty.csv'])} places in the cabinets are empty |",  # fmt: skip
         f"| Before the clock | {pre['W1']['start']} to {fact['ready']}: workshop, cells, motors, cabinets. The goods alone would allow {fact['goods']} |",  # fmt: skip
         f"| Days on the clock | {c.get('p95_days', '?')} in 19 of 20 simulated runs with {fact['crew']} people, {fact['days']:.1f} without any fault |",  # fmt: skip
@@ -259,6 +261,8 @@ def readme(P, X, fact, out):
         '',
         f"- **Empty places.** {len(waits)} places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.",  # fmt: skip
         f"- **Order the cells before or after their trials?** The dates count on ordering them on {day('Order everything')}, before trials P12 to P16, P21, P22, P24 and P25 have passed. Whoever waits for the trials starts the clock later by the same time. Nobody has decided this yet, and no list has the parts for these trials.",  # fmt: skip
+        f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill.{plastic} Nobody has quoted yet.",  # fmt: skip
+        '- **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, ' + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
         '- **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.',
         '- **Circuits of the cells.** ' + ('They stand in [cells.csv](Electrical/cells.csv), with a cabinet of their own.' if not any(r['state'].startswith('open') for r in X['Electrical/cells.csv']) else 'Not there yet for every cell: [cells.csv](Electrical/cells.csv) says which are open.') + (f" Their single parts cost US${sum(f(r['line_USD']) for r in O if r['in_the_plan'] == first_order.LATER):,.0f} without freight and are not in the sum above. They take the place of lump sums that are in it, and those say so in the column open." if any(r['in_the_plan'] == first_order.LATER for r in O) else ''),  # fmt: skip
         '- **An option more?** `python design/src/firstline.py --with E-Storage --out ../with-storage` writes the same lists with it.',  # fmt: skip

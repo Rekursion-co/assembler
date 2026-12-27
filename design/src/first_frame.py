@@ -1,7 +1,8 @@
 """Frame and guard of the first line. Called by firstline.py. World in mm: x along the aisle, y from the aisle door to the back, z up.
 
 A place stays empty when its machine waits. This says who stands where, that the four cells touch nobody, what closes the line towards the hall,
-which openings the guard needs for the hatches of the mill cell, and which parts of the frame carry nobody."""
+which hatches of the cells need a way through the guard, and which parts of the frame carry nobody. guard.py draws the guard itself.
+"""
 
 import collections as C
 import functools
@@ -18,11 +19,6 @@ from first_places import CELLS, H, f, say, table
 
 FLOOR, FLOOR_END = openings_.FLOOR, openings_.LAST_X  # the grating of the aisle
 REACH = 700.0  # mm that a person reaches sideways past the end of the floor with a tray in the hand (assumption)
-MARGIN = 20.0  # mm of air round a hatch that swings out through the guard
-SHEET = 2.0  # collar between cell and guard
-AIR = 4.0  # the collar must not touch the cell: the cell shakes while it cuts
-PITCH = 150.0  # screws of the collar
-PLATE = 1.94  # US$ for a kg of sheet cut to size, as in Frame/light_cuts.csv
 
 
 @functools.lru_cache(maxsize=None)
@@ -207,78 +203,26 @@ def openings(P):
         if not back:
             p, q = p.tolist(), q.tolist()
             far = max((p[0] + q[0]) / 2 - FLOOR_END, 0)
-            out.append(dict(cell=c, hatch=n, opens_to='aisle, inside the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(p[2], 1), z1=round(q[2], 1), width=round(q[0] - p[0], 1), height=round(q[2] - p[2], 1), panels='', left=0, right=0, past_the_floor_mm=round(far), needs=f"{'a way to reach it' if far > REACH else 'care'}: the floor of the aisle ends {far:.0f} mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"))  # fmt: skip
+            out.append(dict(cell=c, hatch=n, opens_to='aisle, inside the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(p[2], 1), z1=round(q[2], 1), width=round(q[0] - p[0], 1), height=round(q[2] - p[2], 1), through='', room_left='', room_right='', room_above='', past_the_floor_mm=round(far), needs=f"{'a way to reach it' if far > REACH else 'care'}: the floor of the aisle ends {far:.0f} mm before its middle, and the lift N01 moves there. A guard door is open while somebody stands in the aisle"))  # fmt: skip
             continue
         T.append((c, n, p, q))
-    T.sort(key=lambda t: t[2][0])
-    G = []  # hatches side by side get one opening
-    for c, n, p, q in T:
-        if G and G[-1][0] == c and p[0] - G[-1][3][0] < 2 * MARGIN:
-            _, m, p0, q0 = G[-1]
-            G[-1] = (c, f'{m} and {n[0].lower() + n[1:]}', np.minimum(p, p0), np.maximum(q, q0))
-        else:
-            G.append((c, n, p, q))
-    for c, n, p, q in G:
-        left = min([MARGIN] + [p[0] - b[0] - 1 for a, b in post if b[0] <= p[0] and a[2] < q[2] and b[2] > p[2]])
-        right = min([MARGIN] + [a[0] - q[0] - 1 for a, b in post if a[0] >= q[0] and a[2] < q[2] and b[2] > p[2]])
-        p, q, left, right = p.tolist(), q.tolist(), float(left), float(right)
-        z0, z1 = max(p[2] - MARGIN, 0), q[2] + MARGIN
-        no = sorted({panel('back', x) for x in (p[0], q[0])})
-        out.append(dict(cell=c, hatch=n, opens_to='hall, through the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(z0, 1), z1=round(z1, 1), width=round(q[0] - p[0] + left + right, 1), height=round(z1 - z0, 1), panels=' '.join(f'back {i}' for i in no), left=round(left, 1), right=round(right, 1), past_the_floor_mm=0, needs='an opening with a collar'))  # fmt: skip
+    back = [r for r in table('inputs/guard_openings.csv') if r['side'] == 'back' and r['kind'] == 'mouth']
+    for c, n, p, q in sorted(T, key=lambda t: t[2][0]):
+        g = next((r for r in back if r['for'] == c and f(r['from']) < q[0] and f(r['to']) > p[0]), None)
+        room = [p[0] - f(g['from']), f(g['to']) - q[0], p[2] - f(g['z0']), f(g['z1']) - q[2]] if g else [0] * 4
+        out.append(dict(cell=c, hatch=n, opens_to='hall, through the guard', x0=round(p[0], 1), x1=round(q[0], 1), z0=round(p[2], 1), z1=round(q[2], 1), width=round(q[0] - p[0], 1), height=round(q[2] - p[2], 1), through=g['id'] if g else '', room_left=round(room[0], 1), room_right=round(room[1], 1), room_above=round(room[3], 1), past_the_floor_mm=0, needs=f"{g['kind']} {g['id']} of Frame/guard_extra.csv" if g else 'an opening that the guard does not have'))  # fmt: skip
     return out
 
 
-def new_panels(P):
-    """The two guard panels at the back of the mill cell, divided so that no upright stands before a hatch, and the collar that closes the way from the opening into the line."""
-    O = [r for r in openings(P) if r['opens_to'].startswith('hall')]
-    if not O:
-        return [], []
-    lo, hi, g0, g1 = hall()
-    G = [r for r in table('Frame/guard.csv') if r['side'] == 'back']
-    first = min(int(r['panels'].split()[1]) for r in O)
-    start = f(next(r['stands_at'] for r in G if int(r['no']) == first)) + g0[0]
-    end = f(G[-1]['stands_at']) + f(G[-1]['width']) + 4 + g0[0]
-    a = min(r['x0'] - r['left'] for r in O) - guard_tube() - 6
-    split = math.floor((a - 4) / 10) * 10
-    P2 = []
-    for i, (x0, x1) in enumerate(((start, split), (split + 4, end - 4))):
-        w = round(x1 - x0)
-        inside = [r for r in O if x0 < r['x0'] < x1]
-        P2.append(dict(side='back', no=first + i, kind='panel', width=w, height=guard.HIGH - guard.FOOT, stands_at=round(x0 - g0[0]), replaces=f'panel back {first + i} of design/Frame/guard.csv', plywood=f'{w - 6} x {guard.LOW - guard.FOOT} x 17', window=f'{w - 6} x {guard.HIGH - guard.LOW + 6} x 3', openings='; '.join(f"{r['hatch']}: {r['width']:g} x {r['height']:g} from x {r['x0'] - r['left']:g}, z {r['z0']:g}" for r in inside), note='the lower tube stops at an opening that reaches below it, an upright of the same tube on each side carries it' if inside else ''))  # fmt: skip
-    back = max(q[2][1] for q in cell_boxes('Mill'))
-    deep = g1[1] - back - AIR
-    collar = []
-    for r in O:
-        floor = r['z0'] < guard.FOOT
-        side = r['height'] * 2 + r['width'] * (1 if floor else 2)
-        kg = float(side * (deep + 25) * SHEET * 7.85e-6)
-        n = 2 * sum(math.ceil(v / PITCH) for v in (r['height'], r['width'] / (2 if floor else 1)))
-        collar.append(dict(cell=r['cell'], hatch=r['hatch'], opening=f"{r['width']:g} x {r['height']:g}", collar=f"{deep:.0f} mm deep, flange 25 mm, sheet {SHEET:g} mm steel, {'three sides, open to the floor' if floor else 'four sides'}", length_mm=round(side), kg=round(kg, 2), screws=f'{n} x ISO 7380-2 M6x20 with rivet nuts M6 in the tubes', pieces=n, USD=round(kg * PLATE * 1.12 + n * 0.0778 * 2, 2)))  # fmt: skip
-    return P2, collar
-
-
-def guard_tube():
-    return 25.0
-
-
-def to_buy(P):
-    """Steel and screws that the openings add to the list of design/Frame/guard_buy.csv."""
-    panels, collar = new_panels(P)
-    if not collar:
-        return []
-    O = [r for r in openings(P) if r['opens_to'].startswith('hall')]
-    tube = sum(2 * (r['z1'] - 0 if r['z0'] < guard.FOOT else guard.LOW - guard.FOOT) + 2 * r['width'] for r in O) / 1000
-    bars = math.ceil(tube / guard.TUBE['bar'])
-    each = next(f(r['each_USD']) for r in table('Frame/guard_buy.csv') if r['what'].startswith('steel tube'))
-    kg = sum(r['kg'] for r in collar) * 1.12
-    n = sum(r['pieces'] for r in collar)
-    return [
-        dict(item='steel tube 25 x 25 x 2.5, 6.5 m', quantity=bars, unit='pieces', each=each, what=f'uprights and rails of the two openings, {tube:.1f} m'),  # fmt: skip
-        dict(item='steel sheet 2 mm, cut to strips', quantity=round(kg, 1), unit='kg', each=PLATE, what='collars between the mill cell and the guard, sizes in the list'),  # fmt: skip
-        dict(item='ISO 7380-2 M6x20 with rivet nut M6', quantity=n, unit='pieces', each=0.16, what='collars on the tubes of the guard'),  # fmt: skip
-    ]
+def guard_list(P):
+    """The openings of the guard: whoever needs one works here, or that panel stays whole."""
+    out = []
+    for r in table('inputs/guard_openings.csv'):
+        needed = r['for'] in P.work or r['for'] in CELLS
+        no = panel(r['side'], (f(r['from']) + f(r['to'])) / 2)
+        out.append(dict(opening=r['id'], side=r['side'], piece=no, kind=r['kind'], made_for=r['for'], in_the_first_line='make it' if needed else 'leave it out, the panel stays whole', why=r['why'], file='Frame/guard_extra.csv'))  # fmt: skip
+    return out
 
 
 def design(P):
-    panels, collar = new_panels(P)
-    return dict(places=places(P), cells=cells(P), frame_parts=frame_parts(P), loose=loose(P), openings=openings(P), panels=panels, collar=collar)  # fmt: skip
+    return dict(places=places(P), cells=cells(P), frame_parts=frame_parts(P), loose=loose(P), openings=openings(P), guard=guard_list(P))  # fmt: skip

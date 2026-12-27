@@ -189,6 +189,31 @@ def own_motors(B):
     return sorted(out, key=lambda r: r['motor'])
 
 
+WIRE = 'Mill/data/shop.csv'  # Mill/src/shop.py: the outlined parts that no cutter of ours finishes
+
+
+METAL = re.compile(r'EN AW|S\d|C\d|X\d|\d+Cr')
+
+
+def bare(name):
+    """Brackets and holders carry only their number in parts.csv: J031_C-Board-production_Brake_lift_stage-1 is J031."""
+    return re.sub(r'^([JH]\d{3})_.*', r'\1', name)
+
+
+def wire_shop(P, made):
+    """What leaves the workshop: for a shop with a wire, or for the first used mill where our own beds are too short."""
+    M, out = {r['part']: r for r in made}, []
+    for r in table(WIRE):
+        m = M.get(bare(r['part']))
+        if m:
+            large = r['what_for_the_shop'].startswith('larger than our beds')
+            # a wire cuts with sparks, so the part has to carry current
+            plastic = 'wire' in r['what_for_the_shop'] and not METAL.match(m['material'])
+            who = 'first used mill of the workshop' if large else 'open' if plastic else 'shop with a wire'
+            out.append(dict(part=m['part'], name=r['part'], place=m['place'], pieces=m['pieces'], material=m['material'], cut=m['cut'], block_mm=r['block_mm'], made_by=who, what='plastic, so no wire cuts it: somebody has to decide between a round corner and a water jet' if plastic else r['what_for_the_shop'], drawing=m['drawing']))  # fmt: skip
+    return sorted(out, key=lambda r: (r['made_by'], r['place'], r['part']))
+
+
 def jigs(P):
     """Drill jigs of the study, for the places that work."""
     out = []
@@ -204,4 +229,4 @@ def jigs(P):
 def design(P, B):
     cut, gone = cut_list(P)
     made = parts(P, cut)
-    return dict(cut=cut, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P))  # fmt: skip
+    return dict(cut=cut, gone=gone, parts=made, machines=machines(P, made), own_units=own_units(B), own_motors=own_motors(B), jigs=jigs(P), wire_shop=wire_shop(P, made))  # fmt: skip

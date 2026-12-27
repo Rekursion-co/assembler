@@ -158,7 +158,7 @@ step,group,item,pieces,USD,with_freight_and_reserve_USD,why
 "19 places wait whose job a cell does, or that nothing uses",control,ring lug M6 6 mm2,-100,-22.31,-30.52,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",control,bus cable 2 x 2 x 0.25 mm2,-40.194,-12.44,-17.02,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",central,"Rails, ducts, terminals, labels",-18,-303.40,-415.05,"only for A-Regrip-cradle, C-Forge-verification, C-Offline-controls, E-Linear, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N02-D, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
-"19 places wait whose job a cell does, or that nothing uses",central,Extraction,-0.229,-240.09,-328.44,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N20"
+"19 places wait whose job a cell does, or that nothing uses",central,Extraction,-0.238,-263.41,-360.35,"only for H-Finishing, H-Mill-drill, H-Turning, N06, N20"
 "19 places wait whose job a cell does, or that nothing uses",contract,Clear anodising,-13.083,-169.64,-203.56,"only for A-Regrip-cradle, E-Metrology, E-Rotary, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "19 places wait whose job a cell does, or that nothing uses",contract,"Bench and Winding stations, bought parts",-0.74,-409.27,-491.12,only for Winding
 "19 places wait whose job a cell does, or that nothing uses",contract,Circuit boards,-2,-116.69,-140.03,"only for C-Forge-verification, C-Offline-controls"
@@ -627,7 +627,7 @@ Gauge cell,cell Gauge,"POM-C, stock",0.083,0.22,0.29,
 Gauge cell,cell Gauge,"polyurethane, stock",0.01,0.03,0.03,
 Gauge cell,cell Gauge,"PETG, stock",0.464,1.21,1.60,
 Gauge cell,cell Gauge,"EN AW-5754, stock",15.525,80.73,107.05,
-Gauge cell,cell Gauge,"S275, stock",2.33,6.06,8.03,
+Gauge cell,cell Gauge,"S275, stock",2.142,5.57,7.39,
 Gauge cell,cell Gauge,plate with master rings,1,397.70,527.35,
 Gauge cell,cell Gauge,narrow jaws,1,14.00,18.56,
 Gauge cell,cell Gauge,second tray set,1,60.00,79.56,
@@ -717,6 +717,7 @@ Lathe cell with our own linear units and screws,cell Lathe,second tray,1,45.00,5
 Lathe cell with our own linear units and screws,cell Lathe,master pins 6 to 10 mm,1,36.00,47.74,
 Lathe cell with our own linear units and screws,cell Lathe,hard bar for a first try,1,10.50,13.92,
 Lathe cell with our own linear units and screws,cell Lathe,screws and pins,1,59.03,78.27,
+Lathe cell with our own linear units and screws,cell Lathe,round parts of the cell from a workshop,6,270.00,358.02,
 Lathe cell with our own linear units and screws,cell Lathe,CL57E-4A,2,227.18,301.24,
 Lathe cell with our own linear units and screws,order,BPGF-C5-10-10-142,-1,-51.86,-68.77,the lathe cell makes it for A-Service-holder/Z5
 Lathe cell with our own linear units and screws,order,JKK60-5-C-300-A1-F5,-1,-66.03,-87.56,the lathe cell makes it for C-Board-production/X1
@@ -1556,8 +1557,8 @@ correction: every line in cents: the price list has whole dollars,control,spiral
 correction: every line in cents: the price list has whole dollars,control,"flat cable FFC 10 x 1 mm, 254 mm",0,-0.34,-0.46,cents
 correction: every line in cents: the price list has whole dollars,control,adapter FFC 1 mm to pins,0,0.10,0.13,cents
 correction: every line in cents: the price list has whole dollars,control,P-clip 12 mm,0,0.21,0.28,cents
-correction: every line in cents: the price list has whole dollars,central,Closed guard round the line,0,-0.31,-0.42,cents
-correction: every line in cents: the price list has whole dollars,central,Extraction,0,-0.05,-0.07,cents
+correction: every line in cents: the price list has whole dollars,central,Closed guard round the line,0,-0.08,-0.10,cents
+correction: every line in cents: the price list has whole dollars,central,Extraction,0,-0.30,-0.41,cents
 correction: every line in cents: the price list has whole dollars,central,Test benches,0,0.40,0.54,cents
 correction: every line in cents: the price list has whole dollars,contract,Clear anodising,0,0.23,0.28,cents
 correction: every line in cents: the price list has whole dollars,contract,Paint and oil for the steel,0,-0.18,-0.22,cents
@@ -1565,6 +1566,7 @@ correction: every line in cents: the price list has whole dollars,contract,"Benc
 correction: every line in cents: the price list has whole dollars,central,Emergency stop buttons,0,-0.28,-0.38,cents
 correction: every line in cents: the price list has whole dollars,central,Reset buttons and personal locks,0,-0.41,-0.56,cents
 correction: every line in cents: the price list has whole dollars,contract,Circuit boards,0,0.47,0.56,cents
+correction: every line in cents: the price list has whole dollars,contract,Wire cutting of the parts that no cutter reaches,0,0.11,0.13,cents
 correction: every line in cents: the price list has whole dollars,engineering,Early delivery of one of each part for the trials,0,-0.31,-0.37,cents
 correction: every line in cents: the price list has whole dollars,central,Resistors and converters of the resistance meters,0,-0.27,-0.37,cents
 correction: every line in cents: the price list has whole dollars,central,"Insulation tester 250 V, hand held",0,0.02,0.02,cents
@@ -1981,13 +1983,10 @@ correction: every line in cents: the price list has whole dollars,slides,strain 
 correction: every line in cents: the price list has whole dollars,slides,spring plunger M6,0,0.36,0.49,cents
 correction: every line in cents: the price list has whole dollars,slides,band clamp 12 mm,0,0.16,0.22,cents
 correction: every line in cents: the price list has whole dollars,slides,toughened epoxy,0,0.50,0.68,cents
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",control,CS-10M,0,-251.79,-344.45,made here from the reels below
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",control,CS-10MB,0,-407.16,-556.99,made here from the reels below
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",control,encoder cable Cat5e FTP stranded 305 m,2,450.83,616.73,whole reels
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",control,"motor cable 2 pairs shielded, 0.34 mm2, 300 m",2,175.04,239.46,whole reels
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",control,"motor cable 2 pairs shielded, 0.34 mm2, 100 m",2,64.83,88.69,whole reels
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",control,"plug housing 3.0 mm, 8 pins, motor end",110,5.91,8.08,plugs that no list had
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",control,"crimp terminal for the plug, 0.2 to 0.5 mm2",900,10.62,14.53,plugs that no list had
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",material,"steel tube 25 x 25 x 2.5, 6.5 m",1,12.64,15.17,openings for its hatches
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",material,"steel sheet 2 mm, cut to strips",7.1,13.77,16.53,openings for its hatches
-"correction: what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m",material,ISO 7380-2 M6x20 with rivet nut M6,28,4.48,5.38,openings for its hatches
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10M,0,-251.79,-344.45,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,CS-10MB,0,-407.16,-556.99,made here from the reels below
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,encoder cable Cat5e FTP stranded 305 m,2,450.83,616.73,whole reels
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 300 m",2,175.04,239.46,whole reels
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"motor cable 2 pairs shielded, 0.34 mm2, 100 m",2,64.83,88.69,whole reels
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"plug housing 3.0 mm, 8 pins, motor end",110,5.91,8.08,plugs that no list had
+correction: what no list of the study has: plugs and whole reels for the motor cables of 10 m,control,"crimp terminal for the plug, 0.2 to 0.5 mm2",900,10.62,14.53,plugs that no list had

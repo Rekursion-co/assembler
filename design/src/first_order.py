@@ -12,7 +12,6 @@ import math
 import re
 
 import buying
-import first_frame
 import first_wire
 import slidein
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
@@ -57,6 +56,15 @@ def metal(grade, size):
     if s[1] > 40 and (s[0] <= 25 or s[0] <= 35 and s[1] > 250):
         return 'aluminium cut to size', 1.08
     return 'aluminium bar', 1.25
+
+
+def hood():
+    """Share of the extraction that hangs on one hood: its gate and its part of the hose, as in first_line.rs. The numbers stand in the note of the price."""
+    r = next(r for r in table('inputs/prices.csv') if r['match'] == 'Extraction')
+    t = ' '.join(r.values())
+    hose, metre = re.search(r'([\d.]+) m of hose at ([\d.]+)', t).groups()
+    gates, gate = re.search(r'([\d.]+) gates at ([\d.]+)', t).groups()
+    return (f(gate) + f(hose) / f(gates) * f(metre)) / f(r['price'])
 
 
 def uses():
@@ -170,7 +178,7 @@ def uses():
     for r in table('Electrical/process_watch.csv'):
         if r['by'] == 'duct':
             take('control', 'pressure switch 20-200 Pa', r['machine'], 1)
-            U[known['central', 'Extraction']][r['machine']] += (16.5 + 40 / 12 * 17.27) / 1618  # one gate and its hose, as in first_line.rs  # fmt: skip
+            U[known['central', 'Extraction']][r['machine']] += hood()
     for m in ('C-Forge-verification', 'C-Offline-controls'):
         take('contract', 'Circuit boards', m, 1)
     money = lambda s: sum(f(r['quantity']) * f(r['each_AUD']) for r in table(f'Stations/{s}/purchased.csv'))
@@ -258,7 +266,7 @@ CORRECT = C.OrderedDict(
     whole='whole bars, whole pieces',
     cabinets='control parts counted again for the circuits of the first line',
     rounding='every line in cents: the price list has whole dollars',
-    added='what no list of the study has: openings in the guard, plugs and whole reels for the motor cables of 10 m',
+    added='what no list of the study has: plugs and whole reels for the motor cables of 10 m',
 )
 
 
@@ -867,8 +875,6 @@ def added(B, T):
     h, c = M['plug housing'][0], M['crimp'][0]
     line(h, math.ceil(round(n * PLUGS * SPARE, 6)), f'{n} motor cables of 10 m, {PLUGS} each', 'plugs that no list had')
     line(c, math.ceil(round(n * PLUGS * WAYS * SPARE / 100, 6)) * 100, f'{n} motor cables of 10 m, {PLUGS * WAYS} each', 'plugs that no list had')  # fmt: skip
-    for r in first_frame.to_buy(B.P):
-        B.add('added', r['quantity'], r['each'], RES, who='guard behind the mill cell', why='openings for its hatches', group='material', item=r['item'], what=r['what'], unit=r['unit'], how='list', maker='any screw shop' if r['item'].startswith('ISO') else 'metal merchant', file='./Frame/collar.csv ./Frame/panels.csv', specification=r['what'], price_is='similar')  # fmt: skip
 
 
 KITS = ('Rails, ducts, terminals, labels', 'Rails, ducts and terminals of the three cabinets')
@@ -908,10 +914,10 @@ def order(P, T):
 
 # ---------------------------------------------------------------- the list that somebody orders from
 
-ONLY_IF = {  # design/Lathe/README.md: they stay in the plan until the trials have passed
-    'Used lathe': 'only if the lathe cell fails trial P21 or P22, it takes the place of this machine',
-    'Turning holders and inserts': 'only with the used lathe',
-}
+NOT_HERE = (
+    'Used lathe',
+    'Turning holders and inserts',
+)  # the lathe cell belongs to the first line and brings its own tools
 HEAD = ('no', 'group', 'item', 'what', 'quantity', 'unit', 'who', 'how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'open', 'each_USD', 'line_USD', 'with_freight_and_reserve_USD', 'price_is', 'in_the_plan', 'trial', 'first_pieces', 'supplier', 'order_on', 'latest_order')  # fmt: skip
 KEEP = ('how', 'maker', 'part_number', 'specification', 'file', 'source', 'seen', 'second_source', 'note', 'price_is')
 
@@ -996,10 +1002,10 @@ def rows(B):
     """Lines of order.csv. The lines of the study keep their order, a kit keeps its parts."""
     out = []
     for key, r in B.rows.items():
-        if r['quantity'] < 1e-6 and not (r['counted'] != 'yes'):
+        if r['quantity'] < 1e-6 and not (r['counted'] != 'yes') or r['item'] in NOT_HERE:
             continue
         q = r['quantity']
-        base = dict(group=r['group'], what=r['what'], unit=r['unit'], who=words(B, key, r) if r['counted'] == 'yes' else '', each_USD=round(r['each_USD'], 4), line_USD=round(r['line_USD'], 2), with_freight_and_reserve_USD=round(r['all_USD'], 2) if r['counted'] == 'yes' else '', in_the_plan=r['counted'], open=ONLY_IF.get(r['item'], ''), item=r['item'], quantity=q)  # fmt: skip
+        base = dict(group=r['group'], what=r['what'], unit=r['unit'], who=words(B, key, r) if r['counted'] == 'yes' else '', each_USD=round(r['each_USD'], 4), line_USD=round(r['line_USD'], 2), with_freight_and_reserve_USD=round(r['all_USD'], 2) if r['counted'] == 'yes' else '', in_the_plan=r['counted'], open='', item=r['item'], quantity=q)  # fmt: skip
         if key[0] == 'new':
             r = complete(dict(r))
             out.append(base | {k: r[k] for k in KEEP} | dict(open=r['open'], unit=r['unit']))
@@ -1019,6 +1025,8 @@ def rows(B):
                 x.update(quantity=1, unit='lot', each_USD=x['line_USD'], item='Bench station, bought parts' if B.P.waits('Winding') else x['item'])  # fmt: skip
             if l['name'] in ('CS-10M', 'CS-10MB'):
                 x.update(file='./Electrical/cables.csv', source='', seen='', note='nothing to buy in this line: cable and plugs stand in lines of their own')  # fmt: skip
+            if l['name'].startswith('Wire cutting'):
+                x.update(unit='lot', who='parts that no cutter of ours reaches', how='list', maker='any shop with a wire', part_number='', specification='material, block and drawing of each part stand in the list', file='./Making/wire_shop.csv', seen='', open='nobody has quoted. Parts for the first used mill stand in the same list')  # fmt: skip
             if kit:
                 x.update(item=o['item'], what=o['what'], unit=o['unit'], quantity=kit_pieces(B, l, o, r), line_USD='', each_USD='', with_freight_and_reserve_USD='')  # fmt: skip
                 if not x['quantity']:
