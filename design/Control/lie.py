@@ -13,6 +13,8 @@ SHIFT = 0.6  # mm, so far beside its played place the arm may go: up to there th
 TILT = 0.3  # degrees that a part may stand askew between the jaws. More means that something lies between. Assumption
 MOVED = 0.05  # mm, more says that the ball no longer stands where the first piece has found it
 FAR = 100.0  # mm: at this distance the angle weighs as much as the shift
+LOW = 0.6  # mm, the same for the height of the arm where no ring sets the depth of the cut
+SPAN = 20.0  # mm along the part, from there on two touches of the lower side say how much it hangs down at one end. Nearer ones would only magnify their errors
 
 
 class Beside(Exception):
@@ -66,12 +68,12 @@ def sides(P):
 
 
 def holes(P):
-    """(middle, direction, how far the middle lies beside its place in this direction) of each hole that was touched on two opposite sides."""
+    """(middle, direction, how far the middle lies beside its place in this direction, how far from the middle the ball stood) of each hole that was touched on two opposite sides."""
     out = []
     for i, a in enumerate(P):
         for b in P[:i]:
             if a['hole'] and b['hole'] and like(a['hole'], b['hole'], 1.0) and like(a['n'], [-v for v in b['n']]):
-                out.append((a['hole'], a['n'], (b['got'] - a['got']) / 2))
+                out.append((a['hole'], a['n'], (b['got'] - a['got']) / 2, math.dist(a['h'], a['hole'])))
     return out
 
 
@@ -79,7 +81,7 @@ def fit(P):
     """(across, along, angle in radians) of the whole part, least squares. The outside decides, holes only help where it says nothing. What no touch says stays zero."""
     row = lambda h, n: (-n[0], -n[1], (n[0] * h[1] - n[1] * h[0]) / FAR)
     L = [(row(q['h'], q['n']), q['got']) for q in P if q['hole'] is None]
-    L += [([0.01 * v for v in row(h, n)], -0.01 * m) for h, n, m in holes(P)]
+    L += [([0.01 * v for v in row(h, n)], -0.01 * m) for h, n, m, _ in holes(P)]
     M = [[sum(a[i] * a[j] for a, _ in L) + (1e-7 if i == j else 0.0) for j in range(3)] + [sum(a[i] * g for a, g in L)] for i in range(3)]  # fmt: skip
     for i in range(3):
         k = max(range(i, 3), key=lambda k: abs(M[k][i]))
@@ -130,6 +132,28 @@ def check(faces, straight, sure):
     return P, lies
 
 
+def near(P, cut, apart):
+    """The touched sides whose edge the cone follows here. raised: the cone cuts with a thinner part of itself, so it runs that much nearer.
+    Round a corner it belongs to both sides, and there the corner is where the two of them meet. Without this the way would jump by what each side is off.
+    """
+    by = apart - cut.get('raised', 0.0)
+    out = []
+    for g in sides(P):
+        n = g[0]['n']
+        far = dot(cut['h'], n) - dot(g[0]['h'], n)
+        if any(abs(dot(n, t)) < 0.03 and abs(far - by) < 0.5 or min(map(abs, t)) > 0.03 and dot(n, cut['h']) > 0 and by - 3.0 < far < by + 0.5 for t in cut.get('along', ())):  # fmt: skip
+            out.append(g)
+    return out
+
+
+def rim(P, cut, apart):
+    """The touched hole into which the cone goes, or round whose edge it runs inside."""
+    by, h = apart - cut.get('raised', 0.0), cut['h']
+    return [
+        q for q in holes(P) if (like(q[0], h, 1.0) if cut.get('hole') else abs(math.dist(q[0], h) - q[3] + by) < 0.3)
+    ]
+
+
 def aside(faces, cut, apart, straight=0.08, sure=True):
     """How far the cone has to go beside its played place, in the hand. cut: h, where it stands. along: directions of the edges that it follows there. hole: it goes into a hole.
     apart: how much farther from the face the middle of the cone runs than the ball stood.
@@ -137,17 +161,13 @@ def aside(faces, cut, apart, straight=0.08, sure=True):
     P, lies = check(faces, straight, sure)
     h = cut['h']
     x, y = at(lies, h)
-    if cut.get('hole'):
-        for mid, n, m in holes(P):
-            if like(mid, h, 1.0):
-                r = m - dot(n, at(lies, mid))
-                x, y = x + r * n[0], y + r * n[1]
-    for t in cut.get('along', ()):
-        for g in sides(P):
-            n = g[0]['n']
-            if abs(dot(n, t)) < 0.03 and abs(dot(h, n) - dot(g[0]['h'], n) - apart) < 0.5:
-                r = sum(rest(q, lies) for q in g) / len(g)
-                x, y = x - r * n[0], y - r * n[1]
+    inner = rim(P, cut, apart)
+    for mid, n, m, _ in inner:
+        r = m - dot(n, at(lies, mid))
+        x, y = x + r * n[0], y + r * n[1]
+    for g in [] if inner else near(P, cut, apart):
+        n, r = g[0]['n'], sum(rest(q, lies) for q in g) / len(g)
+        x, y = x - r * n[0], y - r * n[1]
     if math.hypot(x, y) > SHIFT:
         raise Beside(f'The part lies {math.hypot(x, y):.2f} mm beside its place in the hand: take it out and lay it against the stops of the tray')  # fmt: skip
     return x, y
@@ -156,11 +176,45 @@ def aside(faces, cut, apart, straight=0.08, sure=True):
 def blind(faces, cut, apart):
     """Has nobody touched an edge that the cone follows here, or a hole and the sides that say where it is?"""
     P = seen(faces)
-    if cut.get('hole'):
-        at_ = [n for m, n, _ in holes(P) if like(m, cut['h'], 1.0)] + [q['n'] for q in P if q['hole'] is None]
+    inner = rim(P, cut, apart)
+    if cut.get('hole') or inner:
+        at_ = [q[1] for q in inner] + [q['n'] for q in P if q['hole'] is None]
         return not all(any(abs(n[i]) > 0.7 for n in at_) for i in (0, 1))
-    near = lambda n, h: abs(dot(cut['h'], n) - dot(h, n) - apart) < 0.5
-    return not all(any(abs(dot(g[0]['n'], t)) < 0.03 and near(g[0]['n'], g[0]['h']) for g in sides(P)) for t in cut['along'])  # fmt: skip
+    G = near(P, cut, apart)
+    return not all(any(abs(dot(g[0]['n'], t)) < 0.03 for g in G) or G and min(map(abs, t)) > 0.03 for t in cut['along'])
+
+
+def bent(lows):
+    """How far the places of one face lie from a straight line along the part, the highest to the lowest."""
+    m, slope, u = level(lows)
+    r = [g - m - slope * (q[1] - u) for q, g in lows]
+    return max(r) - min(r)
+
+
+def level(lows):
+    """(mean, slope along the part, where the mean lies) of what the ball has found at the lower side."""
+    m, U = sum(g for _, g in lows) / len(lows), [q[1] for q, _ in lows]
+    u = sum(U) / len(U)
+    if max(U) - min(U) < SPAN:
+        return m, 0.0, u
+    return m, sum((q[1] - u) * (g - m) for q, g in lows) / sum((v - u) ** 2 for v in U), u
+
+
+def under(lows, h, high, straight=0.08):
+    """How much higher than planned the arm has to stand at a cut whose depth it sets itself. lows: places of the lower side in the hand, and how much farther than drawn the arm went down until the ball touched there.
+    h: where the cone stands in the hand. high: how much higher over the ball than drawn it stands. The first piece has shown that.
+    """
+    if not lows:
+        raise Beside('Nobody has touched the lower side of the part, so nobody knows how deep the cone would cut')
+    m, slope, u = level(lows)
+    if abs(math.degrees(math.atan(slope))) > TILT:
+        raise Beside(f'The part hangs {math.degrees(math.atan(slope)):+.2f} degrees down at one end: take it out, clean the jaws and lay it flat into the tray')  # fmt: skip
+    if bent(lows) > 2 * straight:
+        raise Beside(f'The lower side of the part is {bent(lows):.2f} mm from flat: look for a burr or a chip below')
+    z = high - m - slope * (h[1] - u)
+    if abs(z) > LOW:
+        raise Beside(f"The lower side of the part lies {abs(z - high):.2f} mm too {'low' if z > high else 'high'}: take it out and lay it flat into the tray")  # fmt: skip
+    return z
 
 
 def regrip(faces, a, b, line, pad):
@@ -246,9 +300,9 @@ class Part:
             touch([m[0], m[1] - 5 * k], [0, k], m, 0.0, k * d)
         return L
 
-    def cuts(s):
-        """(cut, how far the cone has to go) for the four edges and the hole."""
-        out = []
+    def cuts(s, on=0.0):
+        """(cut, how far the cone has to go) for the four edges, the corners and the edge of the hole. on: mm that the hand holds it farther along."""
+        out, side = [], lambda c, n: (c | dict(h=(h := [c['h'][0], c['h'][1] + on])), n, s.off(h, n))
         for n in s.more:
             t = [abs(n[1]), abs(n[0])]
             for w in (-0.4, 0.4):
@@ -256,7 +310,14 @@ class Part:
                     n[0] * (s.wide / 2 + 2.7) + t[0] * w * s.wide,
                     n[1] * (s.long / 2 + 2.7) + t[1] * w * s.long,
                 ]
-                out.append((dict(h=h, along=[t]), n, s.off(h, n)))
+                out.append(side(dict(h=h, along=[t]), n))
+        for a in (1, -1):  # round a corner, where the two edges meet
+            for b in (1, -1):
+                h = [a * (s.wide / 2 + 1.9), b * (s.long / 2 + 1.9)]
+                out += [side(dict(h=h, along=[[0.7071, -0.7071 * a * b]]), n) for n in ((a, 0), (0, b))]
+        h = [s.hole[0][0] + 2.3, s.hole[0][1] + 2.4 + on]  # and round the edge of the hole, 3.3 mm from its middle
+        out.append((dict(h=h, along=[[0.7071, -0.7071]]), (0, 1), at(s.lies, h)[1] + s.hole[1][1]))
+        out.append((dict(h=[h[0] + 0.9 * 0.69, h[1] + 0.9 * 0.72], along=[[0.7071, -0.7071]], raised=0.9), (0, 1), at(s.lies, h)[1] + s.hole[1][1]))  # fmt: skip
         return out
 
 
@@ -293,11 +354,7 @@ def test():
         return q
 
     def worst(F, q):
-        out = 0.0
-        for c, k, _ in q.cuts():
-            h = [c['h'][0], c['h'][1] + 30.0]
-            out = max(out, abs(dot(aside(F, c | dict(h=h), 1.7), k) - q.off(h, k)))
-        return out
+        return max(abs(dot(aside(F, c, 1.7), k) - w) for c, k, w in q.cuts(30.0))
 
     # sound parts: the edges are found to a few um
     a, b, c, d = 0.0, 0.0, 0.0, 0.0

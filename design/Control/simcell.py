@@ -19,7 +19,8 @@ STAR, CONE = (0.03, -0.02), (
     -0.04,
     0.05,
 )  # mm along X and Y that ball and cone of the gauge cell stand beside their drawn places
-LIES = dict(across=0.08, along=-0.06, askew=0.0004, wide=0.05, long=-0.04, hole=0.03, pad=0.05)
+HIGH = 0.3  # mm that the ring stands higher over the ball than drawn while nothing presses on it: its stop
+LIES = dict(across=0.08, along=-0.06, askew=0.0004, wide=0.05, long=-0.04, hole=0.03, pad=0.05, low=0.12, tilt=0.0004)
 LAG = 0.012  # s that a drive runs behind
 ROOM = 25.0
 DELAY = (
@@ -38,7 +39,7 @@ class CellBus:
         s.cal = dict(
             give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()},
             angle={'Wrist angle sensor': [[c, round(wrist(c), 2)] for c in (-90, 0, 90, 180)]},
-            place=dict(ball=list(STAR), cone=list(CONE)),
+            place=dict(ball=list(STAR), cone=list(CONE), high=HIGH),
         )
         s.d, s.ref = {}, {}
         s.w = {}
@@ -302,6 +303,7 @@ class World:
         s.hangs = s.table = False
         s.star, s.cone = dict(zip('XY', STAR)), dict(zip('XY', CONE))
         s.size = 0.0
+        s.high = HIGH
         s.hang = None  # mm before its end at which a way down puts the part on the ball of the probe
         s.felt = C.deque([(-9.0, 0.0)], 50)  # when the push at the ball has changed, and to what
         s.calm = -9.0  # since when it is the same
@@ -311,9 +313,14 @@ class World:
         s.slid = C.defaultdict(float)  # mm that an axis has slipped behind its motor
         s.faces = None, []
         # how the part lies in the hand: across, along (mm), askew (radians), wide, long (mm more than drawn), hole (mm that its holes stand off along it).
-        # pad: how far the fixed pad stands behind its place
+        # pad: how far the fixed pad stands behind its place. low: mm that its lower side lies higher than drawn, tilt: and so much more for each mm along the hand
         s.lies = C.defaultdict(float, LIES)
         s.sides = {}  # step -> direction in the hand to which the edge that is cut there looks, angle of the wrist
+        s.deep, s.over = {}, (
+            None,
+            {},
+        )  # step -> how much less deep than it should the cone has cut, mm: (least, most). mm over the ring by step, as the list says
+        s.temp = dict(Part=21.0, Master=21.0)
         s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
@@ -461,6 +468,9 @@ class World:
                     n = max(L[j]['to'], key=lambda n: abs(b[n] - a[n]))
                     way = 1 if b[n] > a[n] else -1
                     d = (way, 0) if n[-1] == 'X' else (0, -way)
+                    if n == 'Gauge/Z':
+                        F.append((n, b[n] - s.up(s.from_hand('ball', b)[1]), way, None))
+                        continue
                     e = 0.0 if w.endswith('ring') else s.behind(j, 'ball', b, d, w.endswith('hole'))
                     F.append((n, b[n] + way * e, way, w.endswith('ring')))
                 elif w == 'probe: down':
@@ -468,16 +478,33 @@ class World:
             s.faces = (id(L), i), F
         out = 0.0, 'X'
         for n, z, way, ring in s.faces[1]:
-            if n == 'Gauge/Z':
+            if ring is None:  # the lower side or a floor comes down on it
+                v = z - s.z(n)
+            elif n == 'Gauge/Z':
                 v = 0.0 if s.hang is None else s.hang - abs(s.z(n) - z)
             else:
                 v = way * (s.true(n) - z) - (s.star[n[-1]] * way + s.size)
             out = max(out, (v, n[-1]))
         return out
 
+    def up(s, u):
+        """mm that the lower side of the real part lies higher than drawn, so far along the hand."""
+        return s.lies['low'] + s.lies['tilt'] * u
+
+    def ringless(s, m, k):
+        """mm that the list wants between the ring and the part at the step of now. Read from the list and not from what the program has made of it."""
+        L = m.cfg['moves'].get(m.job) or ()
+        if s.over[0] != id(L):
+            by, out = 0.0, {}
+            for r in s.q['lists'][m.spec['list']]:
+                by = ((r[9] if len(r) > 9 else {}).get('raised', 0.0) if r[1] != 'cutter' or not r[2].startswith('along') else by)  # fmt: skip
+                out[r[0]] = by
+            s.over = id(L), out
+        return s.over[1].get(L[k].get('step'), 0.0)
+
     def from_hand(s, tool, at):
         """Place of a tool of the bench in the hand (across, along), and the angle of the hand."""
-        P, c = s.q['place'], math.radians(at['Gauge/C'])
+        P, c = s.q['stand'], math.radians(at['Gauge/C'])
         x, y = P[tool][0] - P['hand'][0] - at['Gauge/X'], P[tool][1] - P['hand'][1] + at['Gauge/Y']
         return x * math.cos(c) + y * math.sin(c), y * math.cos(c) - x * math.sin(c)
 
@@ -504,16 +531,26 @@ class World:
         real = {n: s.true(n) - s.cone[n[-1]] for n in ('Gauge/X', 'Gauge/Y')} | {'Gauge/C': s.z('Gauge/C')}
         (v, u), (v0, u0) = s.from_hand('cone', real), s.from_hand('cone', a)
         if w.endswith('hole'):
+            if m.moving:
+                return  # it still comes down
             x, y = s.moved(m.k, v0, u0, True)
             off = math.hypot(v - v0 - x, u - u0 - y)
         elif m.moving:
             v1, u1 = s.from_hand('cone', m.planned(m.job, m.k + 1))
             x, y = s.moved(m.k, v, u, False)
-            off = math.copysign(v - v0 - x, (v - v0 - x) * v0) if abs(u1 - u0) > abs(v1 - v0) else math.copysign(u - u0 - y, (u - u0 - y) * u0)  # fmt: skip
-            s.sides[m.k] = (math.copysign(1, v0), 0.0) if abs(u1 - u0) > abs(v1 - v0) else (0.0, math.copysign(1, u0)), a['Gauge/C']  # fmt: skip
+            n = u1 - u0, v0 - v1  # square to the way, away from the part
+            k = math.copysign(1 / math.hypot(*n), n[0] * (v0 + v1) + n[1] * (u0 + u1))
+            off = k * ((v - v0 - x) * n[0] + (u - u0 - y) * n[1])
+            s.sides[m.k] = tuple(round(k * q, 3) + 0.0 for q in n), a['Gauge/C']
         else:
             return
         k = m.k if m.moving else m.k - 1
+        less = s.z('Gauge/Z') - a['Gauge/Z'] + s.up(u) - s.high
+        less = less if s.ringless(m, k) else max(less, 0.0)  # the ring goes along with the part, as far as its stop
+        lo, hi = s.deep.get(k, (less, less))
+        s.deep[k] = min(lo, less), max(hi, less)
+        if abs(less) > 0.15:
+            s.harm = s.harm or f'the chamfer is spoiled: the cone cuts {-less:+.2f} mm too deep'
         lo, hi = s.offs.get(k, (off, off))
         s.offs[k] = min(lo, off), max(hi, off)
         if abs(off) > 0.15:  # of 0.3 mm
@@ -694,7 +731,7 @@ class World:
         if n == 'Shake sensor':
             return 1.5
         if n.endswith('thermometer'):
-            return 21.0
+            return s.temp[n.split()[0]]
         if n == 'Grip motor current':
             L = s.m('Gauge/Grip')
             G = max((q['to'].get('Gauge/Grip', 0) for q in L.cfg['moves'].get(L.job, ()) if 'way home' not in q['what']), default=0)  # fmt: skip

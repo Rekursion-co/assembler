@@ -1166,7 +1166,7 @@ def coils(long):
 
 
 # --- how the part lies in the hand of the gauge cell ---
-LIE = dict(across=0.0, along=0.0, askew=0.0, wide=0.0, long=0.0, hole=0.0, pad=0.0)
+LIE = dict(across=0.0, along=0.0, askew=0.0, wide=0.0, long=0.0, hole=0.0, pad=0.0, low=0.0, tilt=0.0)
 
 
 def piece(lies, name='bearing block', rig=None, metal='alu'):
@@ -1221,12 +1221,12 @@ def lying(part):
         ):  # the first four of them run round the side that lay below at the start
             if (n_, round(c)) in name:
                 off.setdefault(name[n_, round(c)], sum(rig.w.offs[k]) / 2)
-        told = dict(ball=got.get('ball beside its place'), shown=got.get('length'), length=0.0) | {k: round((0.3 - v) / 0.05) * 0.05 for k, v in off.items()}  # fmt: skip
-        out = cellbench.first(has, lambda kind, text, *more: told.get(more[0]) if more else None, 0.08)
+        told = dict(high=3.0 + simcell.HIGH, ball=got.get('ball beside its place'), shown=got.get('length'), length=0.0) | {k: round((0.3 - v) / 0.05) * 0.05 for k, v in off.items()}  # fmt: skip
+        out = cellbench.first(has, lambda kind, text, *more: told.get(more[0]) if more else None, 0.08, 3.0)
         want = dict(ball=simcell.STAR, cone=simcell.CONE)
         if why or out or any(abs(a - b) > 0.03 for k in want for a, b in zip(has['place'][k], want[k])):
             bad.append(f'Gauge, first piece: {why} {out} found {has.get("place")}, it is {want}, told {told}')
-        fair = dict(ball=0.0, shown=0.0, length=0.0) | dict.fromkeys(
+        fair = dict(high=3.3, ball=0.0, shown=0.0, length=0.0) | dict.fromkeys(
             ('side near', 'side far', 'end near', 'end far'), 0.3
         )
         for what, more in (
@@ -1237,10 +1237,12 @@ def lying(part):
             ('the length was read 1 mm wrong', {'length': 1.0}),
             ('the ball stands half a millimetre off', {'ball': 0.5}),
             ('a number was left out', {'ball': None}),
+            ('the ring stands as low as it is drawn', {'high': 3.0}),
+            ('the ring stands far too high', {'high': 3.8}),
         ):  # fmt: skip
             n += 1
             old = {}
-            if not cellbench.first(old, lambda kind, text, *more_: (fair | more).get(more_[0]) if more_ else None, 0.08) or old:  # fmt: skip # noqa: B023
+            if not cellbench.first(old, lambda kind, text, *more_: (fair | more).get(more_[0]) if more_ else None, 0.08, 3.0) or old:  # fmt: skip # noqa: B023
                 bad.append(f'Gauge, first piece, not noticed: {what}')
         rig.B.cal = rig.B.cal | has
         _, why, (lo, hi) = piece({}, rig=rig)

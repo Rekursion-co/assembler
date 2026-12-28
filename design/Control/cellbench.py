@@ -653,7 +653,7 @@ WIDE = 0.3  # mm, the chamfer of the drawing: cone_mm less beside_mm in design/G
 FAR = 0.4  # mm that cutter or ball may stand beside their places. More is no tolerance but a mistake
 
 
-def first(has, ask, straight):
+def first(has, ask, straight, over):
     """What a person has measured at the first piece, and what the page says about it. Nothing moves here. The faults, empty when has['place'] is new.
     A cutter that stands beside its place makes the chamfer wider where the part looks to one side and narrower where it looks to the other.
     The ball touches both ends from the same side, so its error along Y shows as length. Along X the program sees it by itself.
@@ -663,6 +663,7 @@ def first(has, ask, straight):
     q = {
         k: ask('piece', text, k)
         for k, text in (
+            ('high', f'Put a dial gauge on a stand onto the tool plate. How many mm higher than the top of the ball does the ring round the cone stand, while nothing touches the two? Drawn are {over:g} mm, and its stop has to let it stand 0.1 to 0.5 mm higher'),
             ('ball', 'The page says about this part: ball beside its place. How many mm, with its sign?'),
             ('shown', 'The page says about this part: length. How many mm, with its sign?'),
             ('length', 'Measure its length with a micrometer or a caliper of 0.01 mm. How many mm longer than drawn is it? Shorter: with minus'),
@@ -680,6 +681,9 @@ def first(has, ask, straight):
         bad.append(f'the chamfers are {sum(w.values()) / 4:.2f} mm wide on average and not {WIDE:g}: the ring under the cone stands at the wrong height')  # fmt: skip
     if abs(w['end near'] - w['end far']) > 2 * straight:
         bad.append('the chamfers of the two ends differ by more than the program can leave: measure again, or the part has moved in the jaws')  # fmt: skip
+    high = round(q['high'] - over, 3)
+    if not 0.1 <= high <= 0.5:
+        bad.append(f"the ring stands {q['high']:g} mm over the ball. Right are {over + 0.1:g} to {over + 0.5:g}: lower, and a part that hangs a little higher does not reach it. Set the stop of the cutter slide")  # fmt: skip
     if bad:
         return bad
     old = has.get('place') or dict(ball=(0.0, 0.0), cone=(0.0, 0.0))
@@ -688,7 +692,7 @@ def first(has, ask, straight):
     cone = old['cone'][0] - (w['side near'] - w['side far']) / 2, old['cone'][1] + y + WIDE - (w['end near'] + w['end far']) / 2  # fmt: skip
     if max(map(abs, ball + cone)) > FAR:
         return [f'ball {ball[0]:+.2f} {ball[1]:+.2f}, cutter {cone[0]:+.2f} {cone[1]:+.2f} mm beside their drawn places: that is too much, somebody has to set them']  # fmt: skip
-    has['place'] = dict(ball=[round(v, 4) for v in ball], cone=[round(v, 4) for v in cone], at=STAMP())
+    has['place'] = dict(ball=[round(v, 4) for v in ball], cone=[round(v, 4) for v in cone], high=high, at=STAMP())
     return []
 
 
@@ -1216,7 +1220,8 @@ def main():
         return test([c for c in cells.CELLS if c in a] or cells.CELLS)
     if a == ['Gauge', 'first']:
         f, has = H / 'bench_Gauge.json', cellbus.bench('Gauge')
-        bad = first(has, asking, cells.load('Gauge')['place']['straight'])
+        q = cells.load('Gauge')['stand']
+        bad = first(has, asking, q['straight'], q['over'])
         if not bad:
             f.write_text(json.dumps(has, indent=1, ensure_ascii=False), encoding='utf-8')
         print(*(bad or [f"ball {has['place']['ball']}, cutter {has['place']['cone']} mm beside their drawn places. Cut a second piece and measure it again: all chamfers have to be 0.2 to 0.4 mm"]), sep='\n')  # fmt: skip
