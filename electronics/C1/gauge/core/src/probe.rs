@@ -16,7 +16,7 @@ const JUMP: i32 = 5_000;
 const STILL: i32 = 500;
 const TOUCH: i32 = 50_000;
 /// nm along x, y and z. Straight down the star breaks earlier.
-pub const FAR: [i32; 3] = [1_200_000, 1_200_000, 900_000];
+pub const FAR: [i32; 3] = [900_000, 900_000, 900_000];
 /// nm: so near to zero ends "too far".
 const BACK: i32 = 20_000;
 /// nm: closer to zero than this the ball counts as free and the zero may follow.

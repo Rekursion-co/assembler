@@ -146,7 +146,7 @@ Each fault was planted alone in the simulation. The real driver of the control p
 | supply wire of the probe broken | open wire | 21 ms |
 | return wire of the probe broken | open wire | 21 ms |
 | one gauge torn | open wire | 70 ms |
-| ball pushed too far from the side | too far | 254 ms |
+| ball pushed too far from the side | too far | 190 ms |
 | ball pushed too far straight down | too far | 200 ms |
 | converter silent | silent | 52 ms |
 | converter repeats its numbers | stuck | 135 ms |

@@ -6,7 +6,7 @@ wire of the pair at rest broken,open wire,300,169
 supply wire of the probe broken,open wire,300,21
 return wire of the probe broken,open wire,300,21
 one gauge torn,open wire,300,70
-ball pushed too far from the side,too far,300,254
+ball pushed too far from the side,too far,300,190
 ball pushed too far straight down,too far,300,200
 converter silent,silent,100,52
 converter repeats its numbers,stuck,200,135

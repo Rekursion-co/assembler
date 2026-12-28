@@ -657,7 +657,7 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
                 + flat(g("path_mm"))
                 + flat(lever)
                 + flat(g("runout_mm"));
-            g("cone_mm") - g("beside_mm") + off - side + (flat(0.5) + 0.5) * g("ring_worn_mm")
+            g("aim_mm") + off - side + (flat(0.5) + 0.5) * g("ring_worn_mm")
         })
         .collect();
     v.sort_by(f64::total_cmp);
