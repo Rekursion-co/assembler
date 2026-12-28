@@ -382,7 +382,7 @@ no,name,group,make,material,size,kg,usd,note
 381,Leak test,base,buy,resistors of the leak test,15x26x40,0.02,,"a small box with two resistors, its price stands with the wiring. Its size is an assumption"
 382,Contact drive,base,buy,A15,15x82x18,0.06,15.8,
 383,Spring contacts,contacts,buy,spring contacts,16x12x18,0.01,5.304,
-384,Contact tail,contacts,sheet,EN AW-6082,16x48x2,0.0041,,"carries the cable of the contacts back over the drive, away from the motor"
+384,Contact tail,contacts,sheet,EN AW-5754,16x48x8.5,0.0035,,"bent twice. Carries the cable of the contacts back over the drive, away from the motor"
 385,Runner beam,base,bar,EN AW-6082,1260x60x30,6.1236,,
 386,Runner rail,base,buy,rail MGN12,1260x12x8,0.8,9,
 387,Runner rail 2,base,buy,rail MGN12,1260x12x8,0.8,9,

@@ -630,7 +630,9 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 381,Leak test,add,box,5799,272,1000,5814,298,1040,0,0
 382,Contact drive,add,box,5779.5,270,1078,5794.5,352,1096,0,0
 383,Spring contacts,add,box,5779,354,1078,5795,366,1096,0,0
-384,Contact tail,add,box,5779,316,1096.5,5795,364,1098.5,0,0
+384,Contact tail,add,box,5779,354,1096,5795,364,1097.5,0,0
+384,Contact tail,add,box,5779,354,1097.5,5795,355.5,1103,0,0
+384,Contact tail,add,box,5779,316,1103,5795,355.5,1104.5,0,0
 385,Runner beam,add,box,4600,790,915,5860,850,945,0,0
 386,Runner rail,add,box,4600,796,945,5860,808,953,0,0
 387,Runner rail 2,add,box,4600,832,945,5860,844,953,0,0
