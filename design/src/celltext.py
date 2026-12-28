@@ -39,6 +39,8 @@ OPEN = {  # what a person still has to do, by cell
         'If the key of the bar breaks off inside the lock, the bar can move while the lock still says locked. The springs then cut the power as soon as a hatch opens, but cutter and brush run down in front of a hand. The person who signs has to accept this or ask for a second switch at the bar.',
         'Four hatches in one row can hide a fault of one of them, see above. Open each hatch alone once a month.',
         'The control box takes the input board and little more. Drives and supplies of this cell stand in the cells cabinet, so its motor cables are long.',
+        'The input board is the card C1 with a program of its own, [electronics/C1/gauge](../../../electronics/C1/gauge). It lies flat on four spacers, and the rail of the terminals is on the wall above it. Its right edge and its lower edge stay free: there are its terminals. Take R49 off before the shake sensor is connected. That sensor gets 3.3 V, never 5 V.',
+        'The screen of the probe cable ends at the input board only. At the probe it is cut back and covered.',
     ),
 }
 

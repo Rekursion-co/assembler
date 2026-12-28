@@ -121,7 +121,7 @@ The last 3 mm before a touch are slow. When a part stands too close, the ball me
 
 ## Wiring
 
-[wiring.csv](wiring.csv) has every wire, its terminal and what is printed beside it. `chain.py` compares it with the netlist of C1.
+[wiring.csv](wiring.csv) has every wire, its terminal and what is printed beside it. `chain.py` compares it with the netlist of C1 and with the wire lists of the gauge cell, design/Gauge/electrical.
 
 - Probe: six cores and a screen instead of four cores. The screen ends at the card.
 - Shake sensor EVAL-ADXL355Z: 3.3 V, never 5 V. At the sensor SCLK/VSSIO and MISO/ASEL go to 0 V. It has no protection against swapped wires.

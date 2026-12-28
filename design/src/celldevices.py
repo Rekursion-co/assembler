@@ -25,6 +25,7 @@ DEAD = re.compile(
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
     r'|hard washer|wide washer|plain bush|spring plunger'
+    r'|of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
     r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
 )
@@ -139,9 +140,9 @@ def rows(cell):
     known = {p['name'] for p in cell.parts}
     out, strange, drawn = [], [], {}
     for p in cell.parts:
-        if p['make'] != 'buy':
-            continue
         named = [i for i in items if i['match'].startswith('name:') and re.fullmatch(i['match'][5:], p['name'])]
+        if p['make'] != 'buy' and not named:  # a sensor of our own is known by its body
+            continue
         own = [r for r in added if r['name'] == p['name']]
         hit = named or [
             i for i in items if not i['match'].startswith('name:') and re.fullmatch(i['match'], p['material'])
@@ -411,7 +412,7 @@ def supplies(cell, D):
             raise SystemExit(f'{cell.name}: no supply for {load:.0f} W at {volts} V')
         out.append((f'G{len(out) + 1}', kind, what, load))
 
-    low = lambda d: v(d, 24) or v(d, 12) or v(d, 5)
+    low = lambda d: v(d, 24) or v(d, 12) or v(d, 5) or v(d, 3.3)
     one(24, 'electronics, sensors, lamps, fans and pumps, stays on', w(lambda d: low(d) and steady(d)) + 3 * len(cell_drives(D)), 1.0)  # fmt: skip
     one(24, 'brakes, valves and small motors, goes off in a stop', w(lambda d: low(d) and not steady(d)))
     fast = [d for d in D if d['kind'] == 'motor' and v(d, 48) and 'ODrive' in d['driven_by']]

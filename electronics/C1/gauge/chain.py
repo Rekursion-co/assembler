@@ -27,6 +27,7 @@ import program as P  # noqa: E402
 import star as St  # noqa: E402
 
 BALL_Z = 1498.0  # middle of the ball in the gauge cell
+CARD = 'M3'  # its name in the wire lists of the gauge cell
 SAME_PRICE = {  # name in price.csv: name in design/Gauge/inputs/prices.csv and how many ours it holds
     'strain gauge': ('eight strain gauges', 8),
     'stylus': ('stylus M2 with a ball of 2 mm', 1),
@@ -775,8 +776,34 @@ def cell_faults(q, shapes, screws):
     return bad
 
 
+def cell_wires(W, wires):
+    """Do the wire lists of the gauge cell lead the same wires to the same terminals of the card, at the right voltage?"""
+    ours = {}
+    for r in (r for r in W if r['wire'] != 'screen'):  # the screens stand in cables.csv
+        known = '' if r['cable'] in ('bus', 'supply') else r['cable']
+        ours[r['terminal']] = known, r['wire'], {'A33': 3.3, '5VS': 5.0, 'L24IN': 24.0}.get(r['net'])
+    theirs = {}
+    for r in wires:
+        for a, b in (('from', 'to'), ('to', 'from')):
+            if r[f'{a}_device'] == CARD:
+                x = re.search(r'X\d+\.\d', r[f'{a}_terminal'])[0]
+                theirs[x] = r[f'{b}_device'], r[f'{b}_terminal'], float(r['volts'])
+    bad = []
+    for x in sorted(ours.keys() | theirs.keys()):
+        if x not in theirs or x not in ours:
+            bad.append(f'terminal {x} has a wire only in {"wiring.csv" if x in ours else "design/Gauge/electrical"}')
+            continue
+        (device, wire, volts), (far, at, seen) = ours[x], theirs[x]
+        if device and (device, wire) != (far, at):
+            bad.append(f'terminal {x}: {device} {wire} here, {far} {at} in design/Gauge/electrical')
+        if volts and abs(volts - seen) > 0.01:
+            bad.append(f'terminal {x}: {volts:g} V here, {seen:g} V in design/Gauge/electrical')
+    return bad
+
+
 def check_cell(t, bad):
     bad += cell_faults(t.q, *drawn())
+    bad += cell_wires(rows(HERE / 'wiring.csv'), rows(ROOT / 'design/Gauge/electrical/wires.csv'))
     return []
 
 
@@ -988,6 +1015,18 @@ def test(t):
 
         return run
 
+    def listed(which, **new):
+        def run():
+            wires = rows(ROOT / 'design/Gauge/electrical/wires.csv')
+            hit = [r for r in wires if CARD in (r['from_device'], r['to_device']) and which(r)]
+            if not hit:
+                raise RuntimeError('this planted mistake changes nothing')
+            for r in hit:
+                r.update(new)
+            return cell_wires(rows(HERE / 'wiring.csv'), wires)
+
+        return run
+
     few = lambda t, bad: check_touches(t, bad, 3)  # noqa: E731
     one = lambda name: lambda t, bad: check_faults(t, bad, name)  # noqa: E731
     cases = [
@@ -1052,6 +1091,12 @@ def test(t):
             lambda: cell_faults(t.q, [r for r in drawn()[0] if r['name'] != 'Probe ring 2'], drawn()[1]),
         ),
         ('one screw of the rim less', lambda: cell_faults(t.q, drawn()[0], drawn()[1][1:])),
+        ('5 V at the shake sensor in the cell', listed(lambda r: r['to_device'] == 'Shake sensor', volts='5')),
+        (
+            'arm 1 at the terminal of arm 3 in the cell',
+            listed(lambda r: r['to_terminal'] == 'arm 1', from_terminal='1 X11.3 S+'),
+        ),
+        ('no wire B from the rail to the card', listed(lambda r: r['to_terminal'] == 'X2.2 B', to_device='XB')),
         (
             'stylus dearer in the list of the cell',
             lambda: price([r | dict(each_USD='25') if 'stylus' in r['name'] else r for r in rows(HERE / 'price.csv')])[

@@ -28,7 +28,7 @@ W bus,M1,M3,4,0.25,4.5,"yes, on earth at the drive","RS485 line 4, address 3"
 W X scale,M1,X scale,5,0.14,4.1,,um
 W Y scale,M1,Y scale,5,0.14,3.8,,um
 W Camera,PC4,Camera,1,cable,4.0,,picture
-W Probe body,M3,Probe body,4,0.14,1.5,,"three directions, um"
+W Probe body,M3,Probe body,6,0.14,1.5,"yes, on earth at terminal X10.2 of the input board only","three directions, um"
 WM Cutter motor,Cutter motor drive,Cutter motor,3,0.75,3.4,"yes, on earth at the drive",motor cable of Cutter motor
 WE Cutter motor,Cutter motor drive,Cutter motor,5,0.14,3.4,"yes, on earth at the drive",angle of Cutter motor
 WM Brush motor,Brush motor drive,Brush motor,3,0.75,3.0,"yes, on earth at the drive",motor cable of Brush motor

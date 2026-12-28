@@ -14,10 +14,10 @@ Lathe,Lathe/inputs/more.csv,cables,1.0,146.7,146.7,every cable stands in the new
 Gauge,Gauge/inputs/more.csv,step drive D4,1.0,38.97,38.97,the same drive
 Gauge,Gauge/inputs/more.csv,step drive CL57E-4A,1.0,113.59,113.59,the same drive
 Gauge,Gauge/inputs/more.csv,drives of cutter and brush,2.0,15.0,30.0,the same two drives
-Gauge,Gauge/inputs/more.csv,input board,1.0,35.0,35.0,the same board
+Gauge,Gauge/inputs/more.csv,input board,1.0,70.98,70.98,the same board
 Gauge,Gauge/inputs/more.csv,supply 48 V 240 W,1.0,75.45,75.45,a supply of 500 W takes its place
 Gauge,Gauge/inputs/more.csv,stop relay and locks,1.0,159.0,159.0,stop relay and stop button
-Gauge,Gauge/inputs/more.csv,cables,1.0,141.4,141.4,every cable stands in the new list
+Gauge,Gauge/inputs/more.csv,cables,1.0,142.9,142.9,every cable stands in the new list
 Motors,Motors/inputs/starters.csv,CL57E-4A,6,113.59,681.54,"21 step motors, one drive for four. The new list has the drives one by one, and where no axis can fall it is our D4"
 Motors,Motors/inputs/starters.csv,small drive for a motor without brushes,2,16.0,32.0,the price of the M36 there has its drive in it
 Mill,Mill/data/parts.csv,CL57E-4A,3,113.59,340.77,"9 step motors, one drive for four. The new list has the drives one by one, and where no axis can fall it is our D4"

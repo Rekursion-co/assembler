@@ -78,7 +78,7 @@ Gauge,spring contact,P75-E2,,,
 Gauge,star of the probe,,,,"cut or etched from electronics/C1/gauge/parts/star.dxf, spring steel 1.4310 of 0.2 mm"
 Gauge,strip of the probe,,,,"electronics/C1/gauge/parts/strip.dxf, out of the sheet of the star"
 Gauge,stylus M2 with a ball of 2 mm,A-5000-3603,,,
-Gauge,terminal rail,IEC 60715 35 x 7.5,,,120 mm of it
+Gauge,terminal rail,rail 35 x 7.5 of IEC 60715,,,120 mm of it
 Gauge,worm of the set,SW1-R1,,,in the price of the worm set
 Gauge,worm set 40:1,BG1-40R1 + SW1-R1,,,
 Lathe,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
