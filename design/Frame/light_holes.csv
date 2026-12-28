@@ -777,8 +777,6 @@ no,name,joint,face,x,y,z,drill_mm,how
 052,Shelf panel,FRAME-51-486,+z,305.0,795.0,22.0,4.5,"through, counterbore 8 x 4.4"
 052,Shelf panel,FRAME-51-479,+z,403.0,33.0,22.0,4.5,"through, counterbore 8 x 4.4"
 052,Shelf panel,FRAME-51-486,+z,403.0,819.0,22.0,4.5,"through, counterbore 8 x 4.4"
-053,Shelf panel,FRAME-52-747,+y,333.5,828.0,10,3.3,thread M4 x 7
-053,Shelf panel,FRAME-52-747,+y,394.5,828.0,10,3.3,thread M4 x 7
 053,Shelf panel,FRAME-52-479,+z,7.0,9.0,22.0,4.5,"through, counterbore 8 x 4.4"
 053,Shelf panel,FRAME-52-479,+z,37.0,33.0,22.0,4.5,"through, counterbore 8 x 4.4"
 053,Shelf panel,FRAME-52-479,+z,69.0,11.0,22.0,4.5,"through, counterbore 8 x 4.4"
@@ -789,7 +787,6 @@ no,name,joint,face,x,y,z,drill_mm,how
 053,Shelf panel,FRAME-52-155,+z,224.0,795.0,22.0,4.5,"through, counterbore 8 x 4.4"
 053,Shelf panel,FRAME-29-52,-y,147.5,0,10,3.3,thread M4 x 7
 053,Shelf panel,FRAME-29-52,-y,160.5,0,10,3.3,thread M4 x 7
-054,Shelf panel,FRAME-53-748,+y,229.5,828.0,10,3.3,thread M4 x 7
 054,Shelf panel,FRAME-53-480,+z,7.0,9.0,22.0,4.5,"through, counterbore 8 x 4.4"
 054,Shelf panel,FRAME-53-480,+z,43.0,33.0,22.0,4.5,"through, counterbore 8 x 4.4"
 054,Shelf panel,FRAME-53-480,+z,79.0,9.0,22.0,4.5,"through, counterbore 8 x 4.4"
@@ -937,8 +934,6 @@ no,name,joint,face,x,y,z,drill_mm,how
 068,Shelf panel,FRAME-67-155,+z,148.0,795.0,22.0,4.5,"through, counterbore 8 x 4.4"
 068,Shelf panel,FRAME-67-155,+z,206.0,816.0,22.0,4.5,"through, counterbore 8 x 4.4"
 068,Shelf panel,FRAME-67-155,+z,224.0,33.0,22.0,4.5,"through, counterbore 8 x 4.4"
-068,Shelf panel,FRAME-67-772,-y,333.5,0.0,10,3.3,thread M4 x 7
-068,Shelf panel,FRAME-67-772,-y,394.5,0.0,10,3.3,thread M4 x 7
 069,Shelf panel,FRAME-39-68,+y,167.5,828,10,3.3,thread M4 x 7
 069,Shelf panel,FRAME-39-68,+y,180.5,828,10,3.3,thread M4 x 7
 069,Shelf panel,FRAME-68-494,+z,7.0,9.0,22.0,4.5,"through, counterbore 8 x 4.4"
@@ -949,7 +944,6 @@ no,name,joint,face,x,y,z,drill_mm,how
 069,Shelf panel,FRAME-68-156,+z,168.0,795.0,22.0,4.5,"through, counterbore 8 x 4.4"
 069,Shelf panel,FRAME-68-156,+z,226.0,816.0,22.0,4.5,"through, counterbore 8 x 4.4"
 069,Shelf panel,FRAME-68-156,+z,244.0,33.0,22.0,4.5,"through, counterbore 8 x 4.4"
-069,Shelf panel,FRAME-68-773,-y,229.5,0.0,10,3.3,thread M4 x 7
 070,Shelf panel,FRAME-40-69,+y,373.5,828,10,3.3,thread M4 x 7
 070,Shelf panel,FRAME-40-69,+y,386.5,828,10,3.3,thread M4 x 7
 070,Shelf panel,FRAME-69-495,+z,7.0,9.0,22.0,4.5,"through, counterbore 8 x 4.4"

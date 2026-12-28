@@ -7,7 +7,7 @@ K2 does not pull in,no,,at the next start
 K3 does not pull in,no,door stays locked,when this part is used next
 "K5 does not drop out, all contacts",no,,only by the yearly test of every contact
 K5 does not pull in,no,,only by the yearly test of every contact
-"K6 does not drop out, all contacts",no,the line does not stop: smoke; the line does not stop: open; door stays locked,when this part is used next
+"K6 does not drop out, all contacts",no,the line does not stop: smoke; door stays locked; the line does not stop: open,when this part is used next
 K6 does not pull in,no,,at the next start
 output on terminal 5 stays at 24 V,no,door stays locked,at the next start
 output on terminal 6 stays at 24 V,no,door stays locked,at the next start
@@ -43,7 +43,7 @@ B1 contact 21-22 always closed,no,,when this part is used next
 B1 contact 21-22 always open,no,,at the next start
 R1 contact 13-14 always closed,no,,when this part is used next
 R1 contact 13-14 always open,no,,when this part is used next
-OA1 contact 11-12 always closed,no,the line does not stop: open; door stays locked,when this part is used next
+OA1 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
 OA1 contact 11-12 always open,no,,at the next start
 OA1 contact 13-14 always closed,no,,only by the yearly test of every contact
 OA1 contact 13-14 always open,no,door stays locked,when this part is used next
@@ -61,7 +61,7 @@ OA2 contact 11-12 always closed,no,the line does not stop: open; door stays lock
 OA2 contact 11-12 always open,no,,at the next start
 OA2 contact 13-14 always closed,no,,only by the yearly test of every contact
 OA2 contact 13-14 always open,no,door stays locked,when this part is used next
-OI2 contact 11-12 always closed,no,the line does not stop: open; door stays locked,when this part is used next
+OI2 contact 11-12 always closed,no,door stays locked; the line does not stop: open,when this part is used next
 OI2 contact 11-12 always open,no,,at the next start
 OI2 contact 13-14 always closed,no,,only by the yearly test of every contact
 OI2 contact 13-14 always open,no,door stays locked,when this part is used next
@@ -379,16 +379,16 @@ F4:11 touches X24S:+ (24 V),no,,only by the yearly test of every contact
 F4:12 touches X24S:+ (24 V),no,the line does not stop: smoke,when this part is used next
 OA1:11 touches X24S:+ (24 V),no,,only by the yearly test of every contact
 OA1:12 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
-OI1:11 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
+OI1:11 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
 OI1:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
 OA2:11 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
-OA2:12 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
+OA2:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
 OI2:11 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
 OI2:12 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
-OA3:11 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
+OA3:11 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
 OA3:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
 OI3:11 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
-OI3:12 touches X24S:+ (24 V),no,the line does not stop: open; door stays locked,when this part is used next
+OI3:12 touches X24S:+ (24 V),no,door stays locked; the line does not stop: open,when this part is used next
 R1:13 touches X24S:+ (24 V),no,,only by the yearly test of every contact
 R1:14 touches X24S:+ (24 V),no,,when this part is used next
 R2:13 touches X24S:+ (24 V),no,,only by the yearly test of every contact
@@ -523,37 +523,37 @@ H3:green touches H3:0,no,,at the next start
 H3:horn touches H3:red,no,,only by the yearly test of every contact
 H3:horn touches H3:0,no,,at the next start
 H3:red touches H3:0,no,,at the next start
-OA1:11 touches OA1:12,no,the line does not stop: open; door stays locked,when this part is used next
+OA1:11 touches OA1:12,no,door stays locked; the line does not stop: open,when this part is used next
 OA1:11 touches OA1:13,no,,only by the yearly test of every contact
 OA1:11 touches OA1:14,no,,only by the yearly test of every contact
 OA1:12 touches OA1:13,no,door stays locked,when this part is used next
 OA1:12 touches OA1:14,no,door stays locked,when this part is used next
 OA1:13 touches OA1:14,no,,only by the yearly test of every contact
-OA2:11 touches OA2:12,no,the line does not stop: open; door stays locked,when this part is used next
+OA2:11 touches OA2:12,no,door stays locked; the line does not stop: open,when this part is used next
 OA2:11 touches OA2:13,no,door stays locked,when this part is used next
 OA2:11 touches OA2:14,no,,only by the yearly test of every contact
 OA2:12 touches OA2:13,no,door stays locked,when this part is used next
 OA2:12 touches OA2:14,no,door stays locked,when this part is used next
 OA2:13 touches OA2:14,no,,only by the yearly test of every contact
-OA3:11 touches OA3:12,no,the line does not stop: open; door stays locked,when this part is used next
+OA3:11 touches OA3:12,no,door stays locked; the line does not stop: open,when this part is used next
 OA3:11 touches OA3:13,no,door stays locked,when this part is used next
 OA3:11 touches OA3:14,no,,only by the yearly test of every contact
 OA3:12 touches OA3:13,no,door stays locked,when this part is used next
 OA3:12 touches OA3:14,no,door stays locked,when this part is used next
 OA3:13 touches OA3:14,no,,only by the yearly test of every contact
-OI1:11 touches OI1:12,no,the line does not stop: open; door stays locked,when this part is used next
+OI1:11 touches OI1:12,no,door stays locked; the line does not stop: open,when this part is used next
 OI1:11 touches OI1:13,no,door stays locked,when this part is used next
 OI1:11 touches OI1:14,no,door stays locked,when this part is used next
 OI1:12 touches OI1:13,no,door stays locked,when this part is used next
 OI1:12 touches OI1:14,no,door stays locked,when this part is used next
 OI1:13 touches OI1:14,no,,only by the yearly test of every contact
-OI2:11 touches OI2:12,no,the line does not stop: open; door stays locked,when this part is used next
+OI2:11 touches OI2:12,no,door stays locked; the line does not stop: open,when this part is used next
 OI2:11 touches OI2:13,no,door stays locked,when this part is used next
 OI2:11 touches OI2:14,no,,only by the yearly test of every contact
 OI2:12 touches OI2:13,no,door stays locked,when this part is used next
 OI2:12 touches OI2:14,no,door stays locked,when this part is used next
 OI2:13 touches OI2:14,no,,only by the yearly test of every contact
-OI3:11 touches OI3:12,no,the line does not stop: open; door stays locked,when this part is used next
+OI3:11 touches OI3:12,no,door stays locked; the line does not stop: open,when this part is used next
 OI3:11 touches OI3:13,no,door stays locked,when this part is used next
 OI3:11 touches OI3:14,no,,only by the yearly test of every contact
 OI3:12 touches OI3:13,no,door stays locked,when this part is used next

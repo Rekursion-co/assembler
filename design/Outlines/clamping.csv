@@ -207,7 +207,6 @@ H-Turning_X1_Feed_motor_nut_o_xp.nc,28x28x16,16.0,10.0,8.0
 H-Turning_Z4_Guided_electric_lift_motor_plate_o_zp.nc,92x60x8,8.0,16.0,8.0
 H-Turning_Z4_Guided_electric_lift_nut_o_zp.nc,28x28x16,16.0,10.0,8.0
 H-Turning_Z4_Guided_electric_lift_rail_o_yn.nc,146.9x20x8,0.5,10.0,8.5
-H003_A-Datum-press_Load_cell_o_xn.nc,28x13x28,19.9,4.0,8.1
 H005_A-Lead-comb_Electric_gripper_L_o_xp.nc,56x26x24.3,19.4,16.0,8.9
 H006_A-Lead-comb_Electric_gripper_R_o_xn.nc,56x26x24.3,18.0,16.0,8.3
 H011_A-Regrip-cradle_nest-1_sense_o_xn.nc,24x8x12,5.7,10.0,8.3
@@ -1119,6 +1118,7 @@ S-Service-cassette_Y2_PlugDrive_motor_plate_o_yn.nc,91.4x60x8,8.0,10.0,8.0
 S-Service-cassette_Z3_BrakeLift_coupling_housing_o_zp.nc,42.3x42.3x40,40.0,16.0,8.0
 S-Service-cassette_Z3_BrakeLift_coupling_housing_o_xp.nc,42.3x40x42.3,33.9,10.0,8.4
 S-Service-cassette_Z3_BrakeLift_nut_o_zp.nc,40x40x16,16.0,16.0,8.0
+feeds_A-Datum-press_cell_seat_housing_o_zp.nc,28x28x9.6,7.0,10.0,8.6
 feeds_A-Datum-press_guide_back_plate_o_yp.nc,125x44x15,3.0,16.0,12.0
 feeds_C-Receiver_matrix_angle_1_o_zn.nc,16x16x14,12.0,10.0,8.0
 feeds_C-Receiver_matrix_angle_2_o_zn.nc,16x16x14,12.0,10.0,8.0
@@ -1135,8 +1135,10 @@ feeds_N01_F4_a_plate_outer_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_F4_b_plate_inner_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_F4_b_plate_outer_o_xp.nc,93.2x42x6,6.0,16.0,8.0
 feeds_N01_brake_plate_flange_o_xn.nc,123x105x8,2.5,4.0,8.5
-feeds_N01_stub_shaft_stub_shaft_o_zp.nc,32x31.969x98,98.0,16.0,20.0
-feeds_N01_stub_shaft_stub_shaft_o_zn.nc,32x31.969x98,98.0,16.0,20.0
+feeds_N01_stub_shaft_bearing_plate_o_zn.nc,92x53.4x14,14.0,16.0,8.0
+feeds_N01_stub_shaft_bearing_plate_o_zp.nc,92x53.4x14,14.0,10.0,8.0
+feeds_N01_stub_shaft_stub_shaft_o_zp.nc,32x31.969x99,99.0,16.0,20.0
+feeds_N01_stub_shaft_stub_shaft_o_zn.nc,32x31.969x99,99.0,16.0,20.0
 feeds_N07_F12_a_cheek_o_xp.nc,130x78x5,5.0,10.0,8.0
 feeds_N07_F12_a_table_o_xp.nc,78x23.8x26,11.5,10.0,14.5
 feeds_N07_F12_b_cheek_o_xp.nc,130x78x5,5.0,10.0,8.0

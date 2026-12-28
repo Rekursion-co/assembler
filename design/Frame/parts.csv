@@ -51,8 +51,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 050,Shelf panel,49,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,500,4
 051,Shelf panel,50,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,360,10
 052,Shelf panel,51,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,540,8
-053,Shelf panel,52,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,846,12
-054,Shelf panel,53,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,482,11
+053,Shelf panel,52,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.83,primer and one coat,mechanical,846,10
+054,Shelf panel,53,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,482,10
 055,Shelf panel,54,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,557,14
 056,Shelf panel,55,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,527,12
 057,Shelf panel,56,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,11
@@ -66,8 +66,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 065,Shelf panel,64,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,404,8
 066,Shelf panel,65,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,527,10
 067,Shelf panel,66,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,534,8
-068,Shelf panel,67,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,548,12
-069,Shelf panel,68,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,11
+068,Shelf panel,67,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,548,10
+069,Shelf panel,68,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,10
 070,Shelf panel,69,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,14
 071,Shelf panel,70,MAKE,"steel, S250 sheet and S350 tube",410x828x22,12.24,primer and one coat,mechanical,300,12
 072,Shelf panel,71,MAKE,"steel, S250 sheet and S350 tube",196x828x22,6.18,primer and one coat,mechanical,300,11
@@ -679,8 +679,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 678,Nose web 573.0,744,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 679,Nose web 574.0,745,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 680,Nose web 575.0,746,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
-681,Nose web 576.0,747,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
-682,Nose web 577.0,748,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+681,Nose web 576.0,747,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+682,Nose web 577.0,748,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
 683,Nose web 578.0,749,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 684,Nose web 579.0,750,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
 685,Nose web 580.0,751,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
@@ -704,8 +704,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 703,Nose web 598.0,769,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
 704,Nose web 599.0,770,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 705,Nose web 600.0,771,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
-706,Nose web 601.0,772,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
-707,Nose web 602.0,773,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+706,Nose web 601.0,772,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+707,Nose web 602.0,773,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,1
 708,Nose web 603.0,774,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 709,Nose web 604.0,775,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
 710,Nose web 605.0,776,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
@@ -823,6 +823,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 822,Walkway panel 6,905,BUY,purchased,646x626x30,13.7656,none,mechanical,300.0,0
 823,Walkway panel 7,906,BUY,purchased,1286x626x30,27.4034,none,mechanical,300.0,0
 824,Walkway panel 8,907,BUY,purchased,1286x626x30,27.4034,none,mechanical,300.0,0
-825,Walkway panel 9,908,BUY,purchased,812x626x30,17.3029,none,mechanical,300.0,0
-826,Walkway panel 10,909,BUY,purchased,812x626x30,17.3029,none,mechanical,300.0,0
-827,Floor slab,B001,MAKE,S275JR,6964x3992x150,0.0,zinc phosphate and oil,mechanical,4025.0,0
+825,Walkway panel 9,908,BUY,purchased,766x626x30,16.3227,none,mechanical,300.0,0
+826,Walkway panel 10,909,BUY,purchased,766x626x30,16.3227,none,mechanical,300.0,0
+827,Walkway panel 11,910,BUY,purchased,460x626x30,9.8022,none,mechanical,300.0,0
+828,Walkway panel 12,911,BUY,purchased,460x626x30,9.8022,none,mechanical,300.0,0
+829,Floor slab,B001,MAKE,S275JR,6964x3992x150,0.0,zinc phosphate and oil,mechanical,4025.0,0

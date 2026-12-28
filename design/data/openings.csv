@@ -38,11 +38,11 @@ N06,south,work,0.52,160x120x10,2241,2401,1639,1649,4,0,,,,745,717,"stand, with t
 N07,north,wire,0.01,240x2x2,1812,2052,2448,2450,26,0,,,,0,1526,stand in the 460 mm gap beside the tunnel
 N08,south,frame,0.76,190x145x29,401,591,1071,1100,0,30,,,,745,119,"kneel, with tongs or a hand-held suction cup"
 N09,north,load,0.76,190x145x30,785,975,1982,2012,0,3,,,,82,1057,stand in the 460 mm gap beside the tunnel
-N10,north,nest,0.68,100x80x60,4373,4473,1510,1570,0,0,,,,108,588,"stand, reach 61 mm sideways past the end of the floor"
+N10,north,nest,0.68,100x80x60,4373,4473,1510,1570,0,0,,,,108,588,stand
 N11,south,tray,1.98,130x236x60,3392,3522,2412,2472,0,0,,,,220,1490,stand
 N12,south,none,,,,,,,,,,,,,,
 N13,north,rail,2.44,480x110x40,780,1260,2342,2382,0,0,,,,74,1420,stand in the 460 mm gap beside the tunnel
-N14,north,left,0.83,240x80x16,4514,4754,2448,2464,0,0,,,,765,1526,"stand, with tongs or a hand-held suction cup, reach 272 mm sideways past the end of the floor"
+N14,north,left,0.83,240x80x16,4514,4754,2448,2464,0,0,,,,765,1526,"stand, with tongs or a hand-held suction cup"
 N15,north,pack,4.18,190x199x110,3145,3335,1045,1155,0,0,,,,0,123,kneel
 N16,south,load,0.76,190x145x29,556,746,1555,1584,13,30,J427 Y linear motor R rack,,,305,603,"kneel, turn or tilt it past J427 Y linear motor R rack"
 N18,south,load,4.68,200x480x65,2001,2201,2090,2155,0,30,,,,0,1138,stand in the 460 mm gap beside the tunnel

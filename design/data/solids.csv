@@ -1,5 +1,5 @@
 module,solids,drilled_parts,holes,faults
-A-Datum-press,28,19,129,0
+A-Datum-press,28,20,133,1
 A-Lead-comb,56,22,160,0
 A-Regrip-cradle,47,36,172,0
 A-Service-holder,55,17,133,0
@@ -18,7 +18,7 @@ E-Metrology,29,18,127,0
 E-Rotary,40,19,129,0
 E-Storage,34,24,130,0
 E-Winder,31,15,132,0
-Frame,826,671,5084,0
+Frame,828,671,5072,0
 H-Assembly-jig,39,17,171,0
 H-Datum-fixture,35,14,103,1
 H-Finger-jig,39,9,56,0
@@ -32,7 +32,7 @@ L-Dispatch-station,26,25,147,0
 L-Issue-rack,24,10,129,0
 L-Lot-gate,22,16,112,0
 L-Recovery-bench,28,26,194,0
-N01,100,69,567,0
+N01,100,69,573,0
 N02,29,20,98,0
 N03,30,25,179,1
 N04,33,19,152,0
