@@ -47,6 +47,18 @@ WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'eight'
 NAMED = re.compile(
     r'\bM\d+|\bscrews?\b|\brivets?\b|\banchors?\b|\bstraps?\b|\bbrackets?\b|\bangles?\b|\bhinge\b|\bpins?\b|\bpinned\b|\bkey\b|\bclips?\b|\bclipped\b|\bthread\b|\bband\b'
 )
+IN_WORDS = ' thread '
+PITCH = {'M3': 0.5, 'M4': 0.7, 'M5': 0.8, 'M6': 1.0, 'M8': 1.25, 'M10': 1.5}  # ISO 261, coarse
+
+
+def core(name):
+    """Core hole of a thread: its name less the pitch, ISO 965. Pipe threads as in ISO 7 and ASME B1.20.1."""
+    if name in ('G1/4', 'NPT 1/4', 'G1/8'):
+        return {'G1/4': 11.8, 'NPT 1/4': 11.1, 'G1/8': 8.8}[name]
+    M, _, p = name.partition(' x ')
+    return float(M[1:]) - (float(p) if p else PITCH[M])
+
+
 OWN_THREAD = re.compile(r'\bM(\d+) ?x ?([\d.]+)\b(?! *mm)')  # M72 x 1.5: a thread on the part itself
 
 
@@ -329,6 +341,9 @@ class Cell:
             return 2 * r, '', ''
         (gap, _), m, ro = best
         how = s.how(p.name, m.name)
+        own = re.search(r'\bthread ((?:M\d+(?: x [\d.]+)?|G\d/\d|NPT \d/\d))', how)
+        if own and gap < 1.2:
+            return 2 * r, IN_WORDS + own[1], m.name
         if hollow and 'retaining ring' in m.material:  # DIN 472: H12 for the groove, the ring springs into it
             return 2 * r, ' +0.2/0', f'groove for {m.name}'
         if gap > 0.06:

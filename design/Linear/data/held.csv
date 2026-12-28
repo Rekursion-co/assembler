@@ -14,26 +14,26 @@ Wheel,Wheel bearing,pressed on
 Wheel bearing 2,Stud,pushed on
 Wheel,Wheel bearing 2,pressed on
 Spacer,Stud,pushed on
-Stud,Carriage,"thread M5, 12 mm deep"
+Stud,Carriage,"thread M5, 12 mm deep, 3 Nm and thread lock of medium strength"
 Wheel bearing 3,Eccentric stud,pushed on
 Wheel 2,Wheel bearing 3,pressed on
 Wheel bearing 4,Eccentric stud,pushed on
 Wheel 2,Wheel bearing 4,pressed on
 Spacer 2,Eccentric stud,pushed on
-Stud nut,Eccentric stud,thread
+Stud nut,Eccentric stud,"thread M6 x 0.75, turned until the preload is right, then a drop of thread lock of low strength"
 Eccentric stud,Carriage,clamped by its nut
 Wheel bearing 5,Stud 2,pushed on
 Wheel 3,Wheel bearing 5,pressed on
 Wheel bearing 6,Stud 2,pushed on
 Wheel 3,Wheel bearing 6,pressed on
 Spacer 3,Stud 2,pushed on
-Stud 2,Carriage,"thread M5, 12 mm deep"
+Stud 2,Carriage,"thread M5, 12 mm deep, 3 Nm and thread lock of medium strength"
 Wheel bearing 7,Eccentric stud 2,pushed on
 Wheel 4,Wheel bearing 7,pressed on
 Wheel bearing 8,Eccentric stud 2,pushed on
 Wheel 4,Wheel bearing 8,pressed on
 Spacer 4,Eccentric stud 2,pushed on
-Stud nut 2,Eccentric stud 2,thread
+Stud nut 2,Eccentric stud 2,"thread M6 x 0.75, turned until the preload is right, then a drop of thread lock of low strength"
 Eccentric stud 2,Carriage,clamped by its nut
 Wiper,Carriage,glued
 Wiper 2,Carriage,glued

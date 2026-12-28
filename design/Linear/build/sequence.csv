@@ -26,7 +26,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 25,bench,press in,Wheel bearing 7,bearing MR106,,Wheel 4,,,,,,,,Wheel bearing 7: pressed on,above,0.001,
 26,bench,press in,Wheel bearing 8,bearing MR106,,Wheel 4,,,,,,,,Wheel bearing 8: pressed on,above,0.001,
 27,cell,mount the group,Wheel 4,"drawings.pdf, page 12",Wheel bearing 7 + Wheel bearing 8,Eccentric stud 2,,,,,,,,Eccentric stud 2: pushed on,,0.0132,"no straight way in along x, y or z: Eccentric stud 2 in the way, turn or tilt it"
-28,cell,mount,Stud 2,"drawings.pdf, page 11",,Carriage,,,,,,,,"Carriage: thread M5, 12 mm deep",,0.0043,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
+28,cell,mount,Stud 2,"drawings.pdf, page 11",,Carriage,,,,,,,,"Carriage: thread M5, 12 mm deep, 3 Nm and thread lock of medium strength",,0.0043,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
 29,bench,lay down,Wheel 3,"drawings.pdf, page 12",,,,,,,,,,,,0.0112,
 30,bench,press in,Wheel bearing 5,bearing MR106,,Wheel 3,,,,,,,,Wheel bearing 5: pressed on,above,0.001,
 31,bench,press in,Wheel bearing 6,bearing MR106,,Wheel 3,,,,,,,,Wheel bearing 6: pressed on,above,0.001,
@@ -36,7 +36,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 35,bench,press in,Wheel bearing 3,bearing MR106,,Wheel 2,,,,,,,,Wheel bearing 3: pressed on,above,0.001,
 36,bench,press in,Wheel bearing 4,bearing MR106,,Wheel 2,,,,,,,,Wheel bearing 4: pressed on,above,0.001,
 37,cell,mount the group,Wheel 2,"drawings.pdf, page 12",Wheel bearing 3 + Wheel bearing 4,Eccentric stud,,,,,,,,Eccentric stud: pushed on,,0.0132,"no straight way in along x, y or z: Eccentric stud in the way, turn or tilt it"
-38,cell,mount,Stud,"drawings.pdf, page 11",,Carriage,,,,,,,,"Carriage: thread M5, 12 mm deep",,0.0043,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
+38,cell,mount,Stud,"drawings.pdf, page 11",,Carriage,,,,,,,,"Carriage: thread M5, 12 mm deep, 3 Nm and thread lock of medium strength",,0.0043,"no straight way in along x, y or z: Carriage in the way, turn or tilt it"
 39,bench,lay down,Wheel,"drawings.pdf, page 12",,,,,,,,,,,,0.0112,
 40,bench,press in,Wheel bearing,bearing MR106,,Wheel,,,,,,,,Wheel bearing: pressed on,above,0.001,
 41,bench,press in,Wheel bearing 2,bearing MR106,,Wheel,,,,,,,,Wheel bearing 2: pressed on,above,0.001,
@@ -46,5 +46,5 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 45,cell,mount,Spacer 2,"drawings.pdf, page 13",,Eccentric stud,,,,,,,,Eccentric stud: pushed on,,0.0004,"no straight way in along x, y or z: Wheel bearing 4 in the way, turn or tilt it"
 46,cell,mount,Spacer,"drawings.pdf, page 13",,Stud,,,,,,,,Stud: pushed on,,0.0004,"no straight way in along x, y or z: Wheel bearing 2 in the way, turn or tilt it"
 47,cell,mount,Ring,retaining ring 8,,Screw,,,,,,,,Screw: snapped into its groove,the left,0.0002,
-48,cell,mount,Stud nut 2,"drawings.pdf, page 15",,Eccentric stud 2,,,,,,,,Eccentric stud 2: thread,above,0.0013,
-49,cell,mount,Stud nut,"drawings.pdf, page 15",,Eccentric stud,,,,,,,,Eccentric stud: thread,above,0.0013,
+48,cell,mount,Stud nut 2,"drawings.pdf, page 15",,Eccentric stud 2,,,,,,,,"Eccentric stud 2: thread M6 x 0.75, turned until the preload is right, then a drop of thread lock of low strength",above,0.0013,
+49,cell,mount,Stud nut,"drawings.pdf, page 15",,Eccentric stud,,,,,,,,"Eccentric stud: thread M6 x 0.75, turned until the preload is right, then a drop of thread lock of low strength",above,0.0013,
