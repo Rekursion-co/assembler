@@ -1,0 +1,5 @@
+no,instead_of,machine,item,variant,result,size,fixing,hold,material,quantity,light
+T1,H076,H-Assembly-jig,gap sensor-120,T30,head with a plate,44x19x57,bore 1,"2 screws M3 x 25 with nuts through slots of 4 mm, plate at +y","nylon PA12 black, printed",1,882.6 2305.0 482.0
+T2,H077,H-Assembly-jig,gap sensor120,T30,head with a plate,44x19x57,bore 1,"2 screws M3 x 25 with nuts through slots of 4 mm, plate at +y","nylon PA12 black, printed",1,1122.6 2305.0 482.0
+T3,H098,H-Form-press,Thickness laser,T30,head with a plate,52x26x37,bore 1,"1 screw M3 x 25 with a nut, and glue on the plate, through slots of 4 mm, plate at +z","nylon PA12 black, printed",1,995.5 2342.4 591.0
+T4,H198,S-Reference-witness,Optical comparator,T60,head with a plate,46x30x83,thread 2,"2 screws M3 x 25 with nuts through slots of 4 mm, plate at +y","nylon PA12 black, printed",1,1000.0 2240.0 627.0

@@ -47,7 +47,7 @@ A gate is 32 x 10 x 4.8 mm with its wires, the bought one 14.5 mm long. Each pla
 
 So **34 of 36 pairs and 6 of 13 surface gates.** The other nine keep the bought one.
 
-**The first line uses the 32 pairs of N02 only.** Their two heads are drawn: [holders](holders/holders.csv), made by `python src/gateholder.py` in `design/`. A head stands on the same screw as the one of today. The board lies in a pocket that is open towards the beam, on tape, and two cable ties hold it. For the other places nobody has drawn a head, and each would save about US$20. [first_sensors.csv](../../planning/first_sensors.csv) says which sensors the first line makes and which it buys.
+**The first line uses the 32 pairs of N02 only.** Their two heads and a hood for the receiver are drawn: [holders](holders/holders.csv), made by `python src/gateholder.py` in `design/`. A head stands on the same screw as the one of today. The board lies in a pocket that is open towards the beam, on tape, and two cable ties hold it. For the other places nobody has drawn a head, and each would save about US$20. [first_sensors.csv](../../planning/first_sensors.csv) says which sensors the first line makes and which it buys.
 
 These figures are for the weakest lamp in its data sheet, 3 mm beside the line. [A maker of light gates](https://bannerengineering.com/ca/en/company/expert-insights/what-is-excess-gain-how-to-use.html) advises 5 times for a slightly dirty place and 10 times for a dirty one.
 
@@ -98,7 +98,7 @@ From [verify/src/models/light_gate.rs](../../verify/src/models/light_gate.rs), w
 
 | Fails | What to do |
 |---|---|
-| `light_gate.full`: a filament lamp blinds it at half the light that the bought one bears | Turn it away from such lamps, or print a hood |
+| `light_gate.full`: a filament lamp blinds it at half the light that the bought one bears | At N02 a printed hood keeps lamps under the ceiling out of the eye ([holders](holders/holders.csv)). Elsewhere turn it away from such lamps |
 | `light_gate.supplies`: white lamps with a bad electronic supply hide a weak beam from 403 lx on | The same. How much light such lamps send at 940 nm is assumed |
 
 **No data:** a measured piece of any kind, six kinds of parts without a figure for the oven, the tape of the terminal, lamp and eye, surge from drives on the same rail, water, the matt share of real surfaces.

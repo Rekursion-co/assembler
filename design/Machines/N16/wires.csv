@@ -16,4 +16,4 @@ W014,SPI projector,37,strobe or lamp,DIO8,4,9,signal,2,0.25,0.88,24,0.4,0.23
 W015,SPI camera,38,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,4,signal,0,0.25,1.01,24,0.02,0.01
 W016,Vacuum pump,,vacuum pump,RL8,5,1,power,4,0.75,0.87,24,1.2,0.23
 W017,Vacuum valve,,valve with position switch,DIO8,4,10,signal,5,0.25,0.87,24,0.25,0.14
-W018,Vacuum level,,"transmitter, 4 to 20 mA",AI8,3,5,shielded signal,4,0.25,0.87,24,0.05,0.03
+W018,Vacuum level,,"vacuum sensor, 1 to 5 V",AI8,3,5,shielded signal,4,0.25,0.87,24,0.05,0.03

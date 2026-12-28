@@ -10,5 +10,5 @@ W008,N10/Z7a braked shoe cylinder,4,"setpoint, position, 12 V, 0 V",AO8,2,2,shie
 W009,N10/Z7b braked shoe cylinder,4,"setpoint, position, 12 V, 0 V",AO8,2,3,shielded signal,5,0.25,0.86,12,0.25,0.28
 W010,latching magnet-1,21,"electropermanent magnet, pulsed on and off, holds without power",RL8,4,1,power,5,0.75,1.14,24,0.5,0.12
 W011,latching magnet1,58,"electropermanent magnet, pulsed on and off, holds without power",RL8,4,3,power,5,0.75,1.14,24,0.5,0.12
-W012,vision IR,7,"transmitter, 4 to 20 mA",AI8,3,4,shielded signal,4,0.25,0.88,24,0.05,0.03
+W012,vision IR,7,"infrared thermometer, 4 to 20 mA",AI8,3,4,shielded signal,4,0.25,0.88,24,0.05,0.03
 W013,Part eye,W1,"sensor or switch, 24 V PNP, three wires",RL8,4,11,signal,3,0.25,0.62,24,0.02,0.01

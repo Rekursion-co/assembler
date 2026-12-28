@@ -3,6 +3,7 @@
 The four cells of the line are the first set. The machines of the second line have sets of their own, because the controller and the cabinet of the first one are full,
 and because nobody should have to open its checked program for a machine that comes later.
 A cell keeps its number for good: it stands in the names of its contactors, breakers and residual current device, and says which line of the RS485 port it has.
+Each cell has a network port of the computer for itself: its program runs alone, and a cell without power stops no other one. The four ports of PC4 are taken, so the second line has a computer of its own.
 """
 
 import dataclasses
@@ -18,10 +19,16 @@ class Set:
     modules: tuple  # of the safety controller, from left to right
     fans: int = 2
     supply: str = 'supply 24 V 240 W'  # for the safety circuit and the fans
-    line: bool = True  # hangs on the feed and on the stop of the line, and has the computer
+    line: bool = True  # hangs on the feed and on the stop of the line
+    computer: str = 'PC4'
+    host: str = 'cells cabinet'  # the cabinet in which the computer and its RS485 port stand
+    ports: int = 1  # network port of the first cell, the others follow
 
     def number(s, cell):
         return s.numbers[s.cells.index(cell)]
+
+    def lan(s, cell):
+        return s.ports + s.cells.index(cell)
 
     @property
     def together(s):
@@ -54,6 +61,8 @@ SETS = (
         fans=1,
         supply='supply 24 V 120 W',
         line=False,
+        computer='PC5',
+        host='axis cabinet',
     ),
 )
 ALL = tuple(c for s in SETS for c in s.cells)

@@ -13,6 +13,7 @@ import math
 import re
 
 import buying
+import first_own
 import first_wire
 import slidein
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
@@ -604,15 +605,12 @@ def rail_boards(B):
 def step_drives(B):
     """Our own step drive D4, only where no axis of the drive can fall."""
     P, S = B.P, savings('D4')
-    up = {r['axis'] for r in table('data/axes.csv') if r['dir'] == 'z'}
-    falls, who = C.defaultdict(bool), C.defaultdict(set)
+    kind, who = first_wire.makes(P), C.defaultdict(set)
     for r in table('Electrical/drives.csv'):
-        if r['motor'].startswith('CS-') and not P.waits(owner(r['machine'])):
-            u = r['drive'].rsplit('.', 1)[0]
-            falls[u] |= r['axis'] in up
-            who[u].add(owner(r['machine']))
-    safe = sorted(u for u, x in falls.items() if not x)
-    B.d4, B.falls = safe, sorted(u for u, x in falls.items() if x)
+        if '.' in r['drive'] and not P.waits(owner(r['machine'])):
+            who[r['drive'].partition('.')[0]].add(owner(r['machine']))
+    safe = sorted(u for u, k in kind.items() if k == 'D4')
+    B.d4, B.falls = safe, sorted(u for u, k in kind.items() if k == 'CL57E-4A')
     i = find('control', 'CL57E-4A')
     each = val(S, 'd4.first_factory_USD') / val(S, 'boards.all')
     B.put('D4', ('line', i), -len(safe), -len(safe) * f(cost_lines()[i]['each_USD']), READY, 'our own drive D4: ' + ', '.join(safe))  # fmt: skip
@@ -834,6 +832,8 @@ def correct(B, U, V, T):
     i = find('central', KITS[1])
     n = f(next(o['quantity'] for o in rows_of()[i] if o['item'].endswith('rail terminals'))) - cabinet_terminals(T)
     B.put('cabinets', ('line', i), 0, -n * each_terminal(S), READY, f'{say(n)} rail terminals fewer in the cabinets')
+    ends = first_own.feed_terminals([r['rail'] for r in table('Electrical/rails.csv') if B.P.rail(r['rail'])])
+    B.add('cabinets', 4 * len(ends), each_terminal(S), READY, who=names(C.Counter(owner(x) for x in ends)), group='own boards', item='rail terminals for the feed of the boards R1', what='four on each rail: the feed cable has 0.75 mm2, the plug of R1 takes at most 0.5', how='standard', maker='any to this standard', part_number='IEC 60947-7-1 rail terminal 2.5 mm2', specification='2 wires, 5.2 mm wide, grey', price_is='similar')  # fmt: skip
     # 5 whole pieces
     for key, r in B.rows.items():
         if r['counted'] != 'yes' or r['unit'] not in ('pieces', 'sets', 'piece') or r['item'].startswith(EARLY):

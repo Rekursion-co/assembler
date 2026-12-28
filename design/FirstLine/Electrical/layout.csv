@@ -11,24 +11,24 @@ D1,D1-01,CL57E-4A,plate,45,746.8,39,148,94,250,in place
 D1,D1-02,CL57E-4A,plate,89,746.8,39,148,94,250,in place
 D1,D1-03,CL57E-4A,plate,133,746.8,39,148,94,250,in place
 D1,D1-04,CL57E-4A,plate,177,746.8,39,148,94,250,in place
-D1,D1-05,CL57E-4A,plate,221,746.8,39,148,94,250,in place
-D1,D1-06,CL57E-4A,plate,265,746.8,39,148,94,250,in place
+D1,D1-05,D4,plate,221,746.8,39,160,135,250,in place
+D1,D1-06,D4,plate,265,746.8,39,160,135,250,in place
 D1,D1-07,CL57E-4A,plate,309,746.8,39,148,94,250,in place
 D1,D1-08,CL57E-4A,plate,353,746.8,39,148,94,250,in place
 D1,D1-09,CL57E-4A,plate,397,746.8,39,148,94,250,in place
 D1,D1-10,CL57E-4A,plate,441,746.8,39,148,94,250,in place
-D1,D1-11,CL57E-4A,plate,485,746.8,39,148,94,250,in place
+D1,D1-11,D4,plate,485,746.8,39,160,135,250,in place
 D1,D1-12,CL57E-4A,plate,529,746.8,39,148,94,250,in place
 D1,D1-13,CL57E-4A,plate,45,518.8,39,148,94,250,in place
-D1,D1-14,CL57E-4A,plate,89,518.8,39,148,94,250,in place
+D1,D1-14,D4,plate,89,518.8,39,160,135,250,in place
 D1,D1-15,CL57E-4A,plate,133,518.8,39,148,94,250,in place
-D1,D1-16,CL57E-4A,plate,177,518.8,39,148,94,250,in place
+D1,D1-16,D4,plate,177,518.8,39,160,135,250,in place
 D1,D1-17,CL57E-4A,plate,221,518.8,39,148,94,250,in place
-D1,D1-18,CL57E-4A,plate,265,518.8,39,148,94,250,in place
-D1,D1-19,CL57E-4A,plate,309,518.8,39,148,94,250,in place
+D1,D1-18,D4,plate,265,518.8,39,160,135,250,in place
+D1,D1-19,D4,plate,309,518.8,39,160,135,250,in place
 D1,D1-20,CL57E-4A,plate,353,518.8,39,148,94,250,in place
 D1,D1-21,CL57E-4A,plate,397,518.8,39,148,94,250,in place
-D1,D1-22,CL57E-4A,plate,441,518.8,39,148,94,250,in place
+D1,D1-22,D4,plate,441,518.8,39,160,135,250,in place
 D1,D1-23,CL57E-4A,plate,485,518.8,39,148,94,250,in place
 D1,D1-24,CL57E-4A,plate,529,518.8,39,148,94,250,empty
 D1,D1-25,A6-EC servo drive,plate,45,263.8,55,170,180,250,empty
@@ -97,9 +97,9 @@ D1,XH:6,terminal,plate,71.0,158.8,5.2,45,45,250,in place
 D1,XH:7,terminal,plate,76.2,158.8,5.2,45,45,250,in place
 D1,XH:8,terminal,plate,81.4,158.8,5.2,45,45,250,empty
 D1,XH:9,terminal,plate,86.6,158.8,5.2,45,45,250,empty
-D1,XH:10,terminal,plate,91.8,158.8,5.2,45,45,250,in place
-D1,XH:11,terminal,plate,97.0,158.8,5.2,45,45,250,in place
-D1,XH:12,terminal,plate,102.2,158.8,5.2,45,45,250,in place
+D1,XH:10,terminal,plate,91.8,158.8,5.2,45,45,250,empty
+D1,XH:11,terminal,plate,97.0,158.8,5.2,45,45,250,empty
+D1,XH:12,terminal,plate,102.2,158.8,5.2,45,45,250,empty
 D1,XH:13,terminal,plate,107.4,158.8,5.2,45,45,250,in place
 D1,XH:14,terminal,plate,112.6,158.8,5.2,45,45,250,in place
 D1,XH:15,terminal,plate,117.8,158.8,5.2,45,45,250,in place
@@ -109,29 +109,29 @@ D1,XH:18,terminal,plate,133.4,158.8,5.2,45,45,250,in place
 D1,XH:19,terminal,plate,138.6,158.8,5.2,45,45,250,empty
 D1,XH:20,terminal,plate,143.8,158.8,5.2,45,45,250,in place
 D1,XH:21,terminal,plate,149.0,158.8,5.2,45,45,250,in place
-D1,XH:22,terminal,plate,154.2,158.8,5.2,45,45,250,in place
+D1,XH:22,terminal,plate,154.2,158.8,5.2,45,45,250,empty
 D1,XH:23,terminal,plate,159.4,158.8,5.2,45,45,250,in place
 D1,XH:24,terminal,plate,164.6,158.8,5.2,45,45,250,in place
 D1,XH:25,terminal,plate,169.8,158.8,5.2,45,45,250,in place
 D1,XH:26,terminal,plate,175.0,158.8,5.2,45,45,250,in place
 D1,XH:27,terminal,plate,180.2,158.8,5.2,45,45,250,in place
-D1,XH:28,terminal,plate,185.4,158.8,5.2,45,45,250,in place
+D1,XH:28,terminal,plate,185.4,158.8,5.2,45,45,250,empty
 D1,XH:29,terminal,plate,190.6,158.8,5.2,45,45,250,in place
 D1,XH:30,terminal,plate,195.8,158.8,5.2,45,45,250,in place
 D1,XH:31,terminal,plate,201.0,158.8,5.2,45,45,250,in place
-D1,XH:32,terminal,plate,206.2,158.8,5.2,45,45,250,in place
+D1,XH:32,terminal,plate,206.2,158.8,5.2,45,45,250,empty
 D1,XH:33,terminal,plate,211.4,158.8,5.2,45,45,250,in place
 D1,XH:34,terminal,plate,216.6,158.8,5.2,45,45,250,in place
 D1,XH:35,terminal,plate,221.8,158.8,5.2,45,45,250,in place
-D1,XH:36,terminal,plate,227.0,158.8,5.2,45,45,250,in place
-D1,XH:37,terminal,plate,232.2,158.8,5.2,45,45,250,in place
-D1,XH:38,terminal,plate,237.4,158.8,5.2,45,45,250,in place
+D1,XH:36,terminal,plate,227.0,158.8,5.2,45,45,250,empty
+D1,XH:37,terminal,plate,232.2,158.8,5.2,45,45,250,empty
+D1,XH:38,terminal,plate,237.4,158.8,5.2,45,45,250,empty
 D1,XH:39,terminal,plate,242.6,158.8,5.2,45,45,250,in place
 D1,XH:40,terminal,plate,247.8,158.8,5.2,45,45,250,in place
 D1,XH:41,terminal,plate,253.0,158.8,5.2,45,45,250,in place
 D1,XH:42,terminal,plate,258.2,158.8,5.2,45,45,250,in place
 D1,XH:43,terminal,plate,263.4,158.8,5.2,45,45,250,in place
-D1,XH:44,terminal,plate,268.6,158.8,5.2,45,45,250,in place
+D1,XH:44,terminal,plate,268.6,158.8,5.2,45,45,250,empty
 D1,XH:45,terminal,plate,273.8,158.8,5.2,45,45,250,in place
 D1,XH:46,terminal,plate,279.0,158.8,5.2,45,45,250,in place
 D1,XH:47,terminal,plate,284.2,158.8,5.2,45,45,250,empty
@@ -180,7 +180,7 @@ D1,XZ:41,terminal,plate,502.6,158.8,5.2,45,45,250,in place
 D1,XZ:42,terminal,plate,507.8,158.8,5.2,45,45,250,in place
 D1,XZ:43,terminal,plate,513.0,158.8,5.2,45,45,250,in place
 D1,XZ:44,terminal,plate,518.2,158.8,5.2,45,45,250,in place
-D1,XZ:45,terminal,plate,523.4,158.8,5.2,45,45,250,in place
+D1,XZ:45,terminal,plate,523.4,158.8,5.2,45,45,250,empty
 D1,XZ:46,terminal,plate,528.6,158.8,5.2,45,45,250,in place
 D1,XZ:47,terminal,plate,533.8,158.8,5.2,45,45,250,in place
 D1,XZ:48,terminal,plate,539.0,158.8,5.2,45,45,250,empty
@@ -205,7 +205,7 @@ D2,D2-03,CL57E-4A,plate,133,746.8,39,148,94,250,in place
 D2,D2-04,CL57E-4A,plate,177,746.8,39,148,94,250,empty
 D2,D2-05,CL57E-4A,plate,221,746.8,39,148,94,250,empty
 D2,D2-06,CL57E-4A,plate,265,746.8,39,148,94,250,empty
-D2,D2-07,CL57E-4A,plate,309,746.8,39,148,94,250,in place
+D2,D2-07,D4,plate,309,746.8,39,160,135,250,in place
 D2,D2-08,CL57E-4A,plate,353,746.8,39,148,94,250,in place
 D2,D2-09,CL57E-4A,plate,397,746.8,39,148,94,250,empty
 D2,D2-10,CL57E-4A,plate,441,746.8,39,148,94,250,empty
@@ -213,19 +213,19 @@ D2,D2-11,CL57E-4A,plate,485,746.8,39,148,94,250,empty
 D2,D2-12,CL57E-4A,plate,529,746.8,39,148,94,250,empty
 D2,D2-13,CL57E-4A,plate,573,746.8,39,148,94,250,empty
 D2,D2-14,CL57E-4A,plate,617,746.8,39,148,94,250,in place
-D2,D2-15,CL57E-4A,plate,45,518.8,39,148,94,250,in place
-D2,D2-16,CL57E-4A,plate,89,518.8,39,148,94,250,in place
-D2,D2-17,CL57E-4A,plate,133,518.8,39,148,94,250,in place
+D2,D2-15,D4,plate,45,518.8,39,160,135,250,in place
+D2,D2-16,D4,plate,89,518.8,39,160,135,250,in place
+D2,D2-17,D4,plate,133,518.8,39,160,135,250,in place
 D2,D2-18,CL57E-4A,plate,177,518.8,39,148,94,250,in place
 D2,D2-19,CL57E-4A,plate,221,518.8,39,148,94,250,empty
-D2,D2-20,CL57E-4A,plate,265,518.8,39,148,94,250,in place
+D2,D2-20,D4,plate,265,518.8,39,160,135,250,in place
 D2,D2-21,CL57E-4A,plate,309,518.8,39,148,94,250,in place
 D2,D2-22,CL57E-4A,plate,353,518.8,39,148,94,250,in place
 D2,D2-23,CL57E-4A,plate,397,518.8,39,148,94,250,in place
-D2,D2-24,CL57E-4A,plate,441,518.8,39,148,94,250,in place
-D2,D2-25,CL57E-4A,plate,485,518.8,39,148,94,250,in place
-D2,D2-26,CL57E-4A,plate,529,518.8,39,148,94,250,in place
-D2,D2-27,CL57E-4A,plate,573,518.8,39,148,94,250,in place
+D2,D2-24,D4,plate,441,518.8,39,160,135,250,in place
+D2,D2-25,D4,plate,485,518.8,39,160,135,250,in place
+D2,D2-26,D4,plate,529,518.8,39,160,135,250,in place
+D2,D2-27,D4,plate,573,518.8,39,160,135,250,in place
 D2,D2-28,A6-EC servo drive,plate,45,238.8,55,170,180,250,empty
 D2,D2-29,A6-EC servo drive,plate,105,238.8,55,170,180,250,in place
 D2,V:D2-29,braking resistor,plate,165,288.8,50,70,30,250,in place
@@ -255,8 +255,8 @@ D2,XM:21,terminal,plate,454.0,301.3,5.2,45,45,250,in place
 D2,XM:22,terminal,plate,459.2,301.3,5.2,45,45,250,in place
 D2,XM:23,terminal,plate,464.4,301.3,5.2,45,45,250,in place
 D2,XM:24,terminal,plate,469.6,301.3,5.2,45,45,250,in place
-D2,XM:25,terminal,plate,474.8,301.3,5.2,45,45,250,in place
-D2,XM:26,terminal,plate,480.0,301.3,5.2,45,45,250,in place
+D2,XM:25,terminal,plate,474.8,301.3,5.2,45,45,250,empty
+D2,XM:26,terminal,plate,480.0,301.3,5.2,45,45,250,empty
 D2,D2-F1+:1,terminal,plate,485.2,301.3,5.2,45,45,250,in place
 D2,D2-F1+:2,terminal,plate,490.4,301.3,5.2,45,45,250,in place
 D2,D2-F1+:3,terminal,plate,495.6,301.3,5.2,45,45,250,in place
@@ -324,17 +324,17 @@ D2,XH:26,terminal,plate,175.0,133.8,5.2,45,45,250,empty
 D2,XH:27,terminal,plate,180.2,133.8,5.2,45,45,250,empty
 D2,XH:28,terminal,plate,185.4,133.8,5.2,45,45,250,in place
 D2,XH:29,terminal,plate,190.6,133.8,5.2,45,45,250,in place
-D2,XH:30,terminal,plate,195.8,133.8,5.2,45,45,250,in place
-D2,XH:31,terminal,plate,201.0,133.8,5.2,45,45,250,in place
-D2,XH:32,terminal,plate,206.2,133.8,5.2,45,45,250,in place
-D2,XH:33,terminal,plate,211.4,133.8,5.2,45,45,250,in place
-D2,XH:34,terminal,plate,216.6,133.8,5.2,45,45,250,in place
+D2,XH:30,terminal,plate,195.8,133.8,5.2,45,45,250,empty
+D2,XH:31,terminal,plate,201.0,133.8,5.2,45,45,250,empty
+D2,XH:32,terminal,plate,206.2,133.8,5.2,45,45,250,empty
+D2,XH:33,terminal,plate,211.4,133.8,5.2,45,45,250,empty
+D2,XH:34,terminal,plate,216.6,133.8,5.2,45,45,250,empty
 D2,XH:35,terminal,plate,221.8,133.8,5.2,45,45,250,in place
 D2,XH:36,terminal,plate,227.0,133.8,5.2,45,45,250,in place
 D2,XH:37,terminal,plate,232.2,133.8,5.2,45,45,250,empty
 D2,XH:38,terminal,plate,237.4,133.8,5.2,45,45,250,empty
 D2,XH:39,terminal,plate,242.6,133.8,5.2,45,45,250,empty
-D2,XH:40,terminal,plate,247.8,133.8,5.2,45,45,250,in place
+D2,XH:40,terminal,plate,247.8,133.8,5.2,45,45,250,empty
 D2,XH:41,terminal,plate,253.0,133.8,5.2,45,45,250,in place
 D2,XH:42,terminal,plate,258.2,133.8,5.2,45,45,250,in place
 D2,XH:43,terminal,plate,263.4,133.8,5.2,45,45,250,in place
@@ -343,12 +343,12 @@ D2,XH:45,terminal,plate,273.8,133.8,5.2,45,45,250,in place
 D2,XH:46,terminal,plate,279.0,133.8,5.2,45,45,250,in place
 D2,XH:47,terminal,plate,284.2,133.8,5.2,45,45,250,in place
 D2,XH:48,terminal,plate,289.4,133.8,5.2,45,45,250,empty
-D2,XH:49,terminal,plate,294.6,133.8,5.2,45,45,250,in place
-D2,XH:50,terminal,plate,299.8,133.8,5.2,45,45,250,in place
+D2,XH:49,terminal,plate,294.6,133.8,5.2,45,45,250,empty
+D2,XH:50,terminal,plate,299.8,133.8,5.2,45,45,250,empty
 D2,XH:51,terminal,plate,305.0,133.8,5.2,45,45,250,empty
-D2,XH:52,terminal,plate,310.2,133.8,5.2,45,45,250,in place
+D2,XH:52,terminal,plate,310.2,133.8,5.2,45,45,250,empty
 D2,XH:53,terminal,plate,315.4,133.8,5.2,45,45,250,empty
-D2,XH:54,terminal,plate,320.6,133.8,5.2,45,45,250,in place
+D2,XH:54,terminal,plate,320.6,133.8,5.2,45,45,250,empty
 D2,XZ:1,terminal,plate,325.8,133.8,5.2,45,45,250,in place
 D2,XZ:2,terminal,plate,331.0,133.8,5.2,45,45,250,in place
 D2,XZ:3,terminal,plate,336.2,133.8,5.2,45,45,250,in place
@@ -383,13 +383,13 @@ D2,XZ:31,terminal,plate,481.8,133.8,5.2,45,45,250,in place
 D2,XZ:32,terminal,plate,487.0,133.8,5.2,45,45,250,in place
 D2,XZ:33,terminal,plate,492.2,133.8,5.2,45,45,250,in place
 D2,XZ:34,terminal,plate,497.4,133.8,5.2,45,45,250,in place
-D2,XZ:35,terminal,plate,502.6,133.8,5.2,45,45,250,in place
+D2,XZ:35,terminal,plate,502.6,133.8,5.2,45,45,250,empty
 D2,XZ:36,terminal,plate,507.8,133.8,5.2,45,45,250,in place
-D2,XZ:37,terminal,plate,513.0,133.8,5.2,45,45,250,in place
+D2,XZ:37,terminal,plate,513.0,133.8,5.2,45,45,250,empty
 D2,XZ:38,terminal,plate,518.2,133.8,5.2,45,45,250,in place
 D2,XZ:39,terminal,plate,523.4,133.8,5.2,45,45,250,in place
 D2,XZ:40,terminal,plate,528.6,133.8,5.2,45,45,250,empty
-D2,XZ:41,terminal,plate,533.8,133.8,5.2,45,45,250,in place
+D2,XZ:41,terminal,plate,533.8,133.8,5.2,45,45,250,empty
 D2,XZ:42,terminal,plate,539.0,133.8,5.2,45,45,250,in place
 D2,XZ:43,terminal,plate,544.2,133.8,5.2,45,45,250,in place
 D2,XZ:44,terminal,plate,549.4,133.8,5.2,45,45,250,in place
@@ -402,18 +402,18 @@ D2,XZ:50,terminal,plate,580.6,133.8,5.2,45,45,250,in place
 D2,XZ:51,terminal,plate,585.8,133.8,5.2,45,45,250,in place
 D2,XZ:52,terminal,plate,591.0,133.8,5.2,45,45,250,empty
 D2,XZ:53,terminal,plate,596.2,133.8,5.2,45,45,250,in place
-D2,XZ:54,terminal,plate,601.4,133.8,5.2,45,45,250,in place
-D2,XZ:55,terminal,plate,606.6,133.8,5.2,45,45,250,in place
+D2,XZ:54,terminal,plate,601.4,133.8,5.2,45,45,250,empty
+D2,XZ:55,terminal,plate,606.6,133.8,5.2,45,45,250,empty
 D2,XZ:56,terminal,plate,611.8,133.8,5.2,45,45,250,in place
-D2,XZ:57,terminal,plate,617.0,133.8,5.2,45,45,250,in place
+D2,XZ:57,terminal,plate,617.0,133.8,5.2,45,45,250,empty
 D2,XZ:58,terminal,plate,622.2,133.8,5.2,45,45,250,in place
-D2,XZ:59,terminal,plate,627.4,133.8,5.2,45,45,250,in place
+D2,XZ:59,terminal,plate,627.4,133.8,5.2,45,45,250,empty
 D2,PE1,bar with 24 screws,plate,45,58.8,233,25,30,250,in place
 D2,PE2,bar with 24 screws,plate,283,58.8,233,25,30,250,in place
 D2,KB1,relay board 16,side wall,60,1035,180,90,60,250,in place
 D2,KB2,relay board 16,side wall,60,930,180,90,60,250,in place
 D2,KB3,relay board 16,side wall,60,825,180,90,60,250,in place
-D2,KB4,relay board 16,side wall,60,720,180,90,60,250,in place
+D2,KB4,relay board 16,side wall,60,720,180,90,60,250,empty
 power,F0,breaker C50 3P+N,plate,45,1060.0,72,85,70,250,in place
 power,R1,residual current breaker,plate,117,1060.0,36,85,70,250,in place
 power,R2,residual current breaker,plate,153,1060.0,36,85,70,250,in place
@@ -586,3 +586,27 @@ power,PC3,small computer,side wall,60,675,130,140,45,250,in place
 power,SW1,network switch 16 ports,side wall,60,480,100,180,30,250,in place
 power,G:P-H1,RSP-1000-48,side wall,60,170,127,295,41,250,in place
 power,Z1,mains filter,right wall,60,850,110,250,90,250,in place
+D1,XM:22,terminal,plate,572.1,326.3,5.2,45,45,250,in place
+D1,XM:23,terminal,plate,577.3,326.3,5.2,45,45,250,in place
+D1,XB:1,terminal,plate,550.7,158.8,5.2,45,45,250,in place
+D1,XB:2,terminal,plate,555.9,158.8,5.2,45,45,250,in place
+D1,XB:3,terminal,plate,561.1,158.8,5.2,45,45,250,in place
+D1,XB:4,terminal,plate,566.3,158.8,5.2,45,45,250,in place
+D1,XB:5,terminal,plate,571.5,158.8,5.2,45,45,250,in place
+D1,XK:1,terminal,plate,576.7,158.8,5.2,45,45,250,in place
+D1,XK:2,terminal,plate,581.9,158.8,5.2,45,45,250,in place
+D1,XK:3,terminal,plate,587.1,158.8,5.2,45,45,250,in place
+D1,XK:4,terminal,plate,592.3,158.8,5.2,45,45,250,in place
+D1,XK:5,terminal,plate,597.5,158.8,5.2,45,45,250,in place
+D2,XM:27,terminal,plate,689.3,301.3,5.2,45,45,250,in place
+D2,XM:28,terminal,plate,694.5,301.3,5.2,45,45,250,in place
+D2,XB:1,terminal,plate,639.1,133.8,5.2,45,45,250,in place
+D2,XB:2,terminal,plate,644.3,133.8,5.2,45,45,250,in place
+D2,XB:3,terminal,plate,649.5,133.8,5.2,45,45,250,in place
+D2,XB:4,terminal,plate,654.7,133.8,5.2,45,45,250,in place
+D2,XB:5,terminal,plate,659.9,133.8,5.2,45,45,250,in place
+D2,XK:1,terminal,plate,665.1,133.8,5.2,45,45,250,in place
+D2,XK:2,terminal,plate,670.3,133.8,5.2,45,45,250,in place
+D2,XK:3,terminal,plate,675.5,133.8,5.2,45,45,250,in place
+D2,XK:4,terminal,plate,680.7,133.8,5.2,45,45,250,in place
+D2,XK:5,terminal,plate,685.9,133.8,5.2,45,45,250,in place

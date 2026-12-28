@@ -50,16 +50,16 @@ K65 contact 11-14 always closed,no,,only by the yearly test of every contact
 K65 contact 11-14 always open,no,,only by the yearly test of every contact
 Reset button contact 13-14 always closed,no,,when this part is used next
 Reset button contact 13-14 always open,no,,when this part is used next
-"wire 24 broken, X24A:+ to A10:1",no,the hatch stays locked,at the next start
-"wire 25 broken, A10:4 to X0C:0",no,the hatch stays locked,at the next start
-"wire 26 broken, A10:13 to XA:1",no,,at the next start
-"wire 27 broken, XA:1 to Lift Stop button:11",no,,at the next start
-"wire 28 broken, Lift Stop button:12 to XA:2",no,,at the next start
-"wire 29 broken, XA:2 to A10:17",no,,at the next start
-"wire 30 broken, A10:14 to XA:3",no,,at the next start
-"wire 31 broken, XA:3 to Lift Stop button:21",no,,at the next start
-"wire 32 broken, Lift Stop button:22 to XA:4",no,,at the next start
-"wire 33 broken, XA:4 to A10:18",no,,at the next start
+"wire 32 broken, X24A:+ to A10:1",no,the hatch stays locked,at the next start
+"wire 33 broken, A10:4 to X0C:0",no,the hatch stays locked,at the next start
+"wire 34 broken, A10:13 to XA:1",no,,at the next start
+"wire 35 broken, XA:1 to Lift Stop button:11",no,,at the next start
+"wire 36 broken, Lift Stop button:12 to XA:2",no,,at the next start
+"wire 37 broken, XA:2 to A10:17",no,,at the next start
+"wire 38 broken, A10:14 to XA:3",no,,at the next start
+"wire 39 broken, XA:3 to Lift Stop button:21",no,,at the next start
+"wire 40 broken, Lift Stop button:22 to XA:4",no,,at the next start
+"wire 41 broken, XA:4 to A10:18",no,,at the next start
 "wire 73 broken, A10:15 to XA:5",no,,at the next start
 "wire 74 broken, XA:5 to Axis lift door lock:door 1",no,,at the next start
 "wire 75 broken, Axis lift door lock:door 2 to XA:6",no,,at the next start

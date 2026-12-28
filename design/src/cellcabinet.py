@@ -42,6 +42,8 @@ SIZES = SIZE | {
     'relay board 4': (75, 90, 60, 5, 5, 2, 'assumption'),
     'converter': (32, 125, 102, 20, 20, 1, 'usual size of a 60 W converter'),
     'brake resistor': (50, 100, 30, 40, 15, None, 'assumption'),
+    'USB hub 4 ports': (90, 40, 15, 10, 10, 1, 'assumption, held by a cable tie'),
+    'USB network adapter': (70, 25, 16, 10, 10, 1, 'assumption, held by a cable tie'),
     'fuse terminal': (8.2, 62, 57, 5, 5, 0.3, 'usual size of a terminal for a blade fuse'),
     'bus terminal': (12, 60, 45, 5, 5, 0, 'usual size'),
 }
@@ -165,8 +167,12 @@ def arrange(cells, front, set_=cellsets.CELLS):
         for i in (5,) if laser else (3, 4, 5):
             big_.put(f'K{n}{i}', 'relay 4 changeover')
     big_.put('G0', 'NDR-240')
-    if set_.line:
-        cf('PC4', 'small computer')
+    if set_.host == set_.cabinet:
+        cf(set_.computer, 'small computer')
+        cf('G12', 'converter')
+        if set_.line:
+            cf('H4', 'USB hub 4 ports')
+            cf('N4', 'USB network adapter')
         cf('A20', 'RS485 port 8 lines')
     for c, cell in cells.items():
         box, own = plate(cell), None

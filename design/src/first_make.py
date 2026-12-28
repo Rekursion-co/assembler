@@ -20,6 +20,19 @@ SHARED = {  # drawings of parts that do not stand on the sheets of their machine
 
 
 @functools.lru_cache(maxsize=None)
+def heads():
+    """The heads of our own sensors in the first line: number -> its row, with the holder it replaces and its sheet."""
+    ours = {(r['place'], r['item']) for r in table('../planning/first_sensors.csv') if r['first_line'] == 'ours'}
+    out = {}
+    for k in ('G1', 'T1'):
+        for r in table(f'../electronics/{k}/holders/holders.csv'):
+            item = 'Beam sender and receiver' if r['machine'] == 'N02' else r['item']
+            if (r['machine'], item) in ours:
+                out[f"{k}-{r['no']}"] = {**r, 'file': f'../electronics/{k}/holders/holders.pdf'}
+    return out
+
+
+@functools.lru_cache(maxsize=None)
 def known():
     """name in the cut list -> (place, pieces in the whole line, drawing)"""
     K = {}
@@ -27,6 +40,8 @@ def known():
         K[f"bracket {r['no']}"] = r['machine'], 1, SHARED['bracket ']
     for r in table('Holders/holders.csv'):
         K[f"holder {r['no']}"] = r['machine'], int(r['quantity']), SHARED['holder ']
+    for no, r in heads().items():
+        K[f'head {no}'] = r['machine'], int(r['quantity']), r['file']
     for p, d in (('Slides/slides.csv', 'Slides/drawings.pdf'), ('Slides/own.csv', 'Slides/drawings.pdf'), ('Units/units.csv', 'Units/units.pdf'), ('Units/feeds.csv', 'Units/feeds.pdf')):  # fmt: skip
         for r in table(p):
             K[r['name']] = r['machine'], int(float(r.get('number') or 1)), d
@@ -82,7 +97,7 @@ def cut_list(P):
 
 def key(name):
     """The other lists write the same part in three ways."""
-    return re.sub(r'^(bracket|holder) ', '', name).split('/')[0].replace(' ', '_')
+    return re.sub(r'^(bracket|holder|head) ', '', name).split('/')[0].replace(' ', '_')
 
 
 def number(r):
@@ -119,8 +134,12 @@ def others():
     for r in table('Frame/parts.csv'):
         if r['make'] == 'MAKE':
             yield f"Frame {r['no']}", r['grade']
+    old = {r['instead_of'] for r in heads().values()}
     for r in table('Holders/holders.csv'):
-        yield f"holder {r['no']}", r['material']
+        if r['no'] not in old:
+            yield f"holder {r['no']}", r['material']
+    for no, r in heads().items():
+        yield f'head {no}', r['material']
     for r in table('Stages/stageparts.csv'):
         yield r['name'], r['note'].split(',')[0]
     for p in ('Slides/slides.csv', 'Slides/own.csv', 'Units/units.csv', 'Units/feeds.csv'):

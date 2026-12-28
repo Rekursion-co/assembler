@@ -12,7 +12,7 @@ H010,A-Regrip-cradle,hook1 probe,E2S-W15 1M,in,pocket block,10x22x20,,1,sunk 1,1
 H011,A-Regrip-cradle,nest-1 sense,E2S-W15 1M,in,pocket block,12x24x8,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,1.57,clean
 H012,A-Regrip-cradle,nest1 sense,E2S-W15 1M,in,pocket block,12x24x8,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,1.57,clean
 H013,A-Service-holder,camera-1,IMX335-USB,in,block with arm,74x24x76,,1,bore 1,10.0,"nylon PA12, printed",1,8.01,clean
-H014,A-Service-holder,camera1,IMX335-USB,in,glued pad,24x26x70,,1,glued to receiver,10.0,"nylon PA12, printed",1,11.38,clean
+H014,A-Service-holder,camera1,IMX335-USB,in,glued pad,24x26x72,,1,glued to receiver,10.0,"nylon PA12, printed",1,11.26,clean
 H015,A-Service-holder,load stopnew-1,E2S-W15 1M,in,pocket block,10x6x26,,1,sunk 1,35.0,"nylon PA12, printed",1,0.76,clean
 H016,A-Service-holder,load stopnew1,E2S-W15 1M,in,pocket block,10x6x26,,1,sunk 1,35.0,"nylon PA12, printed",1,0.76,clean
 H017,A-Service-holder,load stopold-1,E2S-W15 1M,in,pocket block,10x6x26,,1,sunk 1,35.0,"nylon PA12, printed",1,0.76,clean
@@ -29,11 +29,11 @@ H027,C-Dry-pattern-bench,edge reader,IMX335-USB,in,taped on,,,1,1 mm mounting ta
 H028,C-Dry-pattern-bench,telecentric,IMX335-USB,in,glued pad,20x35x13,,0,glued to X saddle,10.0,"nylon PA12, printed",1,9.4,clean
 H029,C-Dry-pattern-bench,vision,IMX335-USB,in,block with arm,25x24x10,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,5.34,clean
 H030,C-Dry-pattern-bench,web encoder,AS5600-14,in,pocket block,12x18x140,,4,thread 2 sunk 1 bore 1,10.0,"nylon PA12, printed",1,22.77,clean
-H031,C-Forge-verification,depth gauge,HG-C1030-P,beside,block with arm,44x44x36,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,6.93,clean
+H031,C-Forge-verification,depth gauge,HG-C1030-P,beside,block with arm,44x45x36,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,7.24,clean
 H032,C-Forge-verification,force cell,DYHW-108-H3.5-10kg,in,pocket block,18x28x5,,0,bonded or clamped with its part,35.0,"aluminium 6082, milled",1,2.27,clean
 H033,C-Forge-verification,independent recorder,DEV-16771,in,pocket block,90x48x40,,2,bore 2,110.0,"aluminium 6082, milled",1,152.08,clean
 H034,C-Forge-verification,pattern driver,DEV-16771,in,pocket block,90x48x40,,2,bore 2,110.0,"aluminium 6082, milled",1,152.08,clean
-H035,C-Forge-verification,vision,IMX335-USB,in,block with arm,25x41x60,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,9.69,clean
+H035,C-Forge-verification,vision,IMX335-USB,in,block with arm,25x73x53,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,10.31,clean
 H036,C-Offline-controls,Controller0,SC1111,beside,block with arm,70x65x35,,6,bond 4 bore 2,10.0,"nylon PA12, printed",1,20.16,clean
 H037,C-Offline-controls,Controller1,RADXA-X4,beside,block with arm,70x65x40,,6,bond 4 bore 2,10.0,"nylon PA12, printed",1,21.49,clean
 H038,C-Offline-controls,Flux probe,DRV5055A4QLPG,in,pocket block,8x12x16,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,1.49,clean
@@ -60,11 +60,11 @@ H058,E-Harness,Electric gripper R,EPG02,in,screwed angle,24x26x56,,2,"2 M4 x 12 
 H059,E-Harness,line camera,IMX335-USB,in,taped on,,,2,1 mm mounting tape to beam web 3,10.0,"nylon PA12, printed",1,,"no file, see fixing"
 H060,E-Linear,force bridge,FX293X-100A-0050-L,in,pocket block,15x20x20,,2,bore 1 thread 1,35.0,"aluminium 6082, milled",1,5.16,clean
 H061,E-Linear,optical gap and Hall head,DRV5055A4QLPG,in,pocket block,17x40x181,,2,thread 2,10.0,"nylon PA12, printed",1,122.88,clean
-H062,E-Metrology,face laser,ILD1220-10,beside,glued pad,46x68x42,,0,glued to stalk60,10.0,"nylon PA12, printed",1,18.51,clean
-H063,E-Metrology,index camera,IMX335-USB,in,glued pad,28x72x92,,0,glued to boom,10.0,"nylon PA12, printed",1,27.46,clean
+H062,E-Metrology,face laser,ILD1220-10,beside,glued pad,46x68x42,,0,glued to stalk60,10.0,"nylon PA12, printed",1,18.04,clean
+H063,E-Metrology,index camera,IMX335-USB,in,glued pad,28x74x90,,0,glued to boom,10.0,"nylon PA12, printed",1,27.25,clean
 H064,E-Metrology,lower centre and braked bearings,CRBH258AUUT1,in,pocket block,104x104x24,,2,sunk 2,110.0,"aluminium 6082, milled",1,243.74,clean
-H065,E-Metrology,radial laser-80,ILD1220-10,beside,block with arm,26x35x50,,1,bore 1,10.0,"nylon PA12, printed",1,6.13,clean
-H066,E-Metrology,radial laser60,ILD1220-10,beside,block with arm,26x52x34,,1,bore 1,10.0,"nylon PA12, printed",1,6.02,clean
+H065,E-Metrology,radial laser-80,ILD1220-10,beside,block with arm,23x49x34,,1,bore 1,10.0,"nylon PA12, printed",1,5.04,clean
+H066,E-Metrology,radial laser60,ILD1220-10,beside,block with arm,21x52x46,,1,bore 1,10.0,"nylon PA12, printed",1,7.94,clean
 H067,E-Rotary,braked bearing cassette,CRBH258AUUT1,in,pocket block,104x104x24,,2,sunk 2,110.0,"aluminium 6082, milled",1,243.74,clean
 H068,E-Rotary,radial Hall pair,DRV5055A4QLPG,in,pocket block,14x12x56,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,9.37,clean
 H069,E-Rotary,rim gauge,DRV5055A4QLPG,in,pocket block,14x12x20,,1,thread 1,10.0,"nylon PA12, printed",1,3.28,clean
@@ -74,17 +74,17 @@ H072,E-Storage,Latching magnet1,1266240,in,pocket block,34x50x22,,0,bonded or cl
 H073,E-Storage,Seat sensor plate,E2S-W15 1M,in,pocket block,160x100x10,,6,bore 6,10.0,"nylon PA12, printed",1,157.37,clean
 H074,E-Storage,Telemetry imager,IMX335-USB,in,block with arm,32x30x26,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,7.9,clean
 H075,E-Winder,Load eye,FX293X-040B-0010-L,in,pocket block,24x20x20,,1,bore 1,10.0,"nylon PA12, printed",1,6.56,clean
-H076,H-Assembly-jig,gap sensor-120,HG-C1030-P,beside,block with arm,32x18x60,,1,bore 1,10.0,"nylon PA12, printed",1,5.39,clean
-H077,H-Assembly-jig,gap sensor120,HG-C1030-P,beside,block with arm,32x18x60,,1,bore 1,10.0,"nylon PA12, printed",1,5.39,clean
+H076,H-Assembly-jig,gap sensor-120,HG-C1030-P,beside,block with arm,44x19x63,,1,bore 1,10.0,"nylon PA12, printed",1,7.59,clean
+H077,H-Assembly-jig,gap sensor120,HG-C1030-P,beside,block with arm,44x19x63,,1,bore 1,10.0,"nylon PA12, printed",1,7.59,clean
 H078,H-Assembly-jig,load cell-120,DYHW-108-H3.5-20kg,in,pocket block,28x6x12,,2,bore 2,35.0,"aluminium 6082, milled",1,1.4,clean
 H079,H-Assembly-jig,load cell120,DYHW-108-H3.5-20kg,in,pocket block,28x6x12,,2,bore 2,35.0,"aluminium 6082, milled",1,1.4,clean
 H080,H-Assembly-jig,magnetic holder-25,1266240,in,pocket block,20x22x68,,1,thread 1,35.0,"nylon PA12, printed",1,21.52,clean
 H081,H-Assembly-jig,magnetic holder25,1266240,in,pocket block,20x22x68,,1,thread 1,35.0,"nylon PA12, printed",1,21.52,clean
 H082,H-Datum-fixture,Comparator0,HG-C1030-P,beside,taped on,,,1,1 mm mounting tape to Gripper,35.0,"nylon PA12, printed",1,,"no file, see fixing"
 H083,H-Datum-fixture,Comparator1,HG-C1030-P,beside,taped on,,,1,1 mm mounting tape to Gripper,35.0,"nylon PA12, printed",1,,"no file, see fixing"
-H084,H-Datum-fixture,Comparator2,HG-C1030-P,beside,block with arm,59x34x29,,1,thread 1,35.0,"nylon PA12, printed",1,6.91,clean
-H085,H-Datum-fixture,Fiducial camera-1,IMX335-USB,in,block with arm,42x25x30,,1,thread 1,10.0,"nylon PA12, printed",1,7.27,clean
-H086,H-Datum-fixture,Fiducial camera1,IMX335-USB,in,block with arm,42x25x30,,1,thread 1,10.0,"nylon PA12, printed",1,7.27,clean
+H084,H-Datum-fixture,Comparator2,HG-C1030-P,beside,block with arm,59x34x30,,1,thread 1,35.0,"nylon PA12, printed",1,7.0,clean
+H085,H-Datum-fixture,Fiducial camera-1,IMX335-USB,in,block with arm,76x25x23,,1,thread 1,10.0,"nylon PA12, printed",1,8.03,clean
+H086,H-Datum-fixture,Fiducial camera1,IMX335-USB,in,block with arm,76x25x23,,1,thread 1,10.0,"nylon PA12, printed",1,8.03,clean
 H087,H-Datum-fixture,Load cell0,FX293X-100A-0200-L,in,pocket block,36x36x68,,3,bore 2 thread 1,44.1,"aluminium 6082, milled",1,80.02,clean
 H088,H-Datum-fixture,Load cell1,FX293X-100A-0200-L,in,pocket block,36x36x68,,3,bore 2 thread 1,38.8,"aluminium 6082, milled",1,80.02,clean
 H089,H-Datum-fixture,Load cell2,FX293X-100A-0200-L,in,pocket block,36x36x68,,3,thread 1 bore 2,182.8,"aluminium 6082, milled",1,79.99,clean
@@ -96,7 +96,7 @@ H094,H-Finishing,Witness optics,IMX335-USB,in,block with arm,24x24x51,,2,bond 2,
 H095,H-Form-press,Angle camera,IMX335-USB,in,block with arm,82x180x136,,2,thread 2,10.0,"nylon PA12, printed",1,67.21,clean
 H096,H-Form-press,Datum probe,D2MQ-1,in,pocket block,14x30x3,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,1.09,clean
 H097,H-Form-press,Load cell,FX293X-100A-0200-L,in,pocket block,38x122x10,,0,bonded or clamped with its part,39.6,"aluminium 6082, milled",1,44.22,clean
-H098,H-Form-press,Thickness laser,HG-C1030-P,beside,block with arm,58x36x41,,1,bore 1,10.0,"nylon PA12, printed",1,9.76,clean
+H098,H-Form-press,Thickness laser,HG-C1030-P,beside,block with arm,58x36x42,,1,bore 1,10.0,"nylon PA12, printed",1,9.89,clean
 H099,H-Mill-drill,Part eye,EX-14A-PN,in,block with arm,18x24x16,,2,bore 2 thread 2,10.0,"nylon PA12, printed",1,5.28,clean
 H100,H-Polymer,IR and profile,MLX90614ESF-BCI-000-TU,in,pocket block,24x24x19,,0,bonded or clamped with its part,35.0,"nylon PA12, printed",1,10.38,clean
 H101,H-Polymer,Shutter hoist motor,RM-ASMO-05Y,in,block with arm,85x41x40,,2,thread 2,10.0,"nylon PA12, printed",1,98.96,clean
@@ -104,14 +104,14 @@ H102,H-Polymer,heater,ACC02HTR41740,in,pocket block,26x24x22,,1,sunk 1,35.0,"nyl
 H103,H-Stock-saw,EPM coupler,1266240,in,pocket block,50x20x22,,0,bonded or clamped with its part,98.6,"aluminium 6082, milled",1,5.36,clean
 H104,H-Stock-saw,Encoded stop,E2S-W15 1M,in,pocket block,11x29x26,,2,bore 2,10.0,"nylon PA12, printed",1,5.51,clean
 H105,H-Stock-saw,Lot and length camera,IMX335-USB,in,block with arm,87x30x60,,2,thread 2,10.0,"nylon PA12, printed",1,60.75,clean
-H106,H-Turning,Optical gauge,HG-C1030-P,beside,block with arm,44x44x188,,2,bore 1 bond 1,10.0,"nylon PA12, printed",1,300.49,clean
+H106,H-Turning,Optical gauge,HG-C1030-P,beside,block with arm,44x44x188,,2,bore 1 bond 1,10.0,"nylon PA12, printed",1,300.34,clean
 H107,L-Dispatch-station,Home switch,E2S-W15 1M,in,pocket block,40x15x10,,0,bonded or clamped with its part,10.0,"nylon PA12, printed",1,5.33,clean
 H108,L-Dispatch-station,Imager,IMX335-USB,in,taped on,,,2,1 mm mounting tape to Arm,10.0,"nylon PA12, printed",1,,"no file, see fixing"
 H109,L-Dispatch-station,Journal controller,SC1176,in,pocket block,90x134x44,,6,bore 6,110.0,"aluminium 6082, milled",1,457.61,clean
 H110,L-Dispatch-station,Strobe,LED-BAR-28,beside,block with arm,4x8x28,,2,bond 2,10.0,"nylon PA12, printed",1,0.96,clean
 H111,L-Issue-rack,code imager,IMX335-USB,beside,block with arm,32x25x66,,1,bore 1,10.0,"nylon PA12, printed",1,8.12,clean
 H112,L-Issue-rack,scale,FX293X-100A-0050-L,in,pocket block,360x120x20,,15,bore 15,209.0,"aluminium 6082, milled",1,844.25,clean
-H113,L-Lot-gate,Reader,IMX335-USB,beside,block with arm,28x54x32,,2,thread 2,10.0,"nylon PA12, printed",1,22.48,clean
+H113,L-Lot-gate,Reader,IMX335-USB,beside,block with arm,28x54x31,,2,thread 2,10.0,"nylon PA12, printed",1,22.02,clean
 H114,L-Lot-gate,Receipt controller,SC1176,in,pocket block,64x140x65,,6,bore 6,110.0,"aluminium 6082, milled",1,503.65,clean
 H115,L-Recovery-bench,6061 scale,FX293X-040B-0010-L,in,pocket block,104x104x100,,15,bore 9 thread 6,17.4,"aluminium 6082, milled",1,1035.19,clean
 H116,L-Recovery-bench,Code and witness camera,IMX335-USB,in,block with arm,44x54x165,,2,bore 2,10.0,"nylon PA12, printed",1,205.2,clean

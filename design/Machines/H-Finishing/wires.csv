@@ -7,4 +7,4 @@ W005,H-Finishing/Z3 Braked plunge,12,"motor and encoder cable, with brake wires,
 W006,Witness optics,17,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,1.15,24,0.02,0.01
 W007,Vacuum pump,,vacuum pump,RL8,3,1,power,4,0.75,0.83,24,1.2,0.22
 W008,Vacuum valve,,valve with position switch,DIO8,2,9,signal,5,0.25,0.83,24,0.25,0.13
-W009,Vacuum level,,"transmitter, 4 to 20 mA",AI8,4,1,shielded signal,4,0.25,0.83,24,0.05,0.03
+W009,Vacuum level,,"vacuum sensor, 1 to 5 V",AI8,4,1,shielded signal,4,0.25,0.83,24,0.05,0.03

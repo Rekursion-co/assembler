@@ -45,8 +45,8 @@ W007,Code reader,1,brown,+,24L+,load
 W007,Code reader,2,white,-,M2:DO9,"load, zero from the output"
 W008,Seat laser,1,brown,+,24L+,supply
 W008,Seat laser,2,blue,-,0V,supply
-W008,Seat laser,3,white,signal +,M3:AI3+,4 to 20 mA
-W008,Seat laser,4,green,signal -,M3:AI3-,4 to 20 mA
+W008,Seat laser,3,white,signal +,M3:AI3+,0 to 5 V
+W008,Seat laser,4,green,signal -,M3:AI3-,0 to 5 V
 rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
 rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
 rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics

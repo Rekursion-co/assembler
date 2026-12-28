@@ -55,8 +55,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 54,F1,1,XmodulesC,1.1,cabinet,blue,0.75,0.8,24,0.15,0.03,no,24 V for modules
 55,XmodulesC,1.2,M1,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M1
 56,M1,-,X0C,4.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M1
-57,cells cabinet A20,6A,M1,A,W bus,core 1,0.25,9.7,5,0.0,,no,"RS485 line 6, address 1"
-58,cells cabinet A20,6B,M1,B,W bus,core 2,0.25,9.7,5,0.0,,no,"RS485 line 6, address 1"
+57,A20,6A,M1,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 6, address 1"
+58,A20,6B,M1,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 6, address 1"
 59,F1,2,XsensorsC,1.1,cabinet,blue,0.75,0.8,24,0.3,0.05,no,24 V for sensors
 60,XsensorsC,1.2,K65,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
 61,K65,14,M1,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
@@ -123,4 +123,4 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 122,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,4.2,0,0.0,,no,earth
 123,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,4.4,0,0.0,,no,earth
 124,PE,main,PEC,main 6,cabinet,green-yellow,10,0.8,0,0.0,,no,earth of the cell
-125,Gauge U2,OUT,U1,IN,WN U1,core 1,cable,9.7,5,0.0,,no,EtherCAT from drive to drive
+125,PC5,LAN 1,U1,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive

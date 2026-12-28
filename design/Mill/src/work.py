@@ -18,6 +18,7 @@ Their programs go to drilling/. drillproof.py plays them and compares every hole
 import concurrent.futures as cf
 import csv
 import math
+import os
 import pathlib
 import re
 import sys
@@ -332,7 +333,7 @@ def plan(tools, block, metal, title):
         own = sorted((c for c in MILLS if c['dia'] == d), key=lambda c: c['reach'])
         # One way of work for each length of cutter, or a cutter would come into a block before the one above it is clear
         got = {c['id']: [[], [], [], []] for c in own}
-        for z0, z1, areas in all_:
+        for z0, z1, areas, _ in all_:
             mask = left.setdefault((z0, z1), np.ones((len(X), len(Y)), bool))
             solid = shapely.union_all([a for a, z in zip(keep, ends) if z <= z1 + 0.01])
             for segs, area, _ in areas:
@@ -862,27 +863,34 @@ def jobs(write, every=map):
 
 
 def main():
-    out = HOME / 'proof'
+    out, only = HOME / 'proof', set(sys.argv[1:])  # names of programs: the others keep their rows and files
     for d in (out, HOME / 'drilling'):
         d.mkdir(exist_ok=True)
         for old in d.glob('*.nc'):
-            old.unlink()
-    with cf.ProcessPoolExecutor(12) as ex:
-        J = jobs(str(out), ex.map)
+            if not only or old.name in only:
+                old.unlink()
+    with cf.ProcessPoolExecutor(int(os.environ.get('WORKERS', 12))) as ex:
+        J = [j for j in jobs(str(out), ex.map) if not only or j[0].split('/')[-1] in only]
         J.sort(key=lambda j: -len(j[4]))  # the longest first and one by one, so that nobody waits for them at the end
         rows = [
             q for n in (1, 16) for q in ex.map(one, [j for j in J if ('(OUTLINE' in j[4]) == (n == 1)], chunksize=n)
         ]
+    if only:
+        old = {r['program']: r for r in table(HOME / 'data/work.csv')}
+        rows = [{k: str(v) for k, v in r.items()} for r in rows]
+        print('rows that changed:', *(r['program'] for r in rows if old.get(r['program']) != r))
+        rows = list((old | {r['program']: r for r in rows}).values())
     rows.sort(key=lambda r: r['program'])
     with open(HOME / 'data/work.csv', 'w', newline='', encoding='utf8') as f:
         w = csv.DictWriter(f, list(rows[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
-    good = [r for r in rows if r['seconds']]
+    v = lambda r, k: float(r[k] or 0)  # noqa: E731
+    good = [r for r in rows if v(r, 'seconds')]
     print(
-        f'{len(rows)} programs, {len(good)} for the cell, {sum(r["seconds"] * r["pieces"] for r in good) / 3600:.0f} h of cutting'
+        f'{len(rows)} programs, {len(good)} for the cell, {sum(v(r, "seconds") * v(r, "pieces") for r in good) / 3600:.0f} h of cutting'
     )
-    print('takes too much:', sum(r['over_mm3'] > 5 for r in good), '| leaves metal:', sum(r['left_mm3'] > max(20, 0.03 * r['cut_mm3']) for r in good if r['kind'] == 'outline'))  # fmt: skip
+    print('takes too much:', sum(v(r, 'over_mm3') > 5 for r in good), '| leaves metal:', sum(v(r, 'left_mm3') > max(20, 0.03 * v(r, 'cut_mm3')) for r in good if r['kind'] == 'outline'))  # fmt: skip
 
 
 if __name__ == '__main__':

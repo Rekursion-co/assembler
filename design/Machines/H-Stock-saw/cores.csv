@@ -4,7 +4,7 @@ W001,exhaust watch,2,white,out,M2:DI1,signal
 W002,H-Stock-saw/X1 Index motor,1,brown,+,12V,supply 12 V
 W002,H-Stock-saw/X1 Index motor,2,blue,-,0V,supply
 W002,H-Stock-saw/X1 Index motor,3,white,position reference,M3:AO1,wanted position
-W002,H-Stock-saw/X1 Index motor,4,green,position,M4:AI1,measured position
+W002,H-Stock-saw/X1 Index motor,4,green,position,M4:AI1+,measured position
 W002,H-Stock-saw/X1 Index motor,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W008,EPM coupler,1,white,+1,M5:RL1,"load, plus from the relay"
 W008,EPM coupler,2,green,+2,M5:RL2,"load, plus from the relay"
@@ -38,9 +38,10 @@ rail,on the rail,21,white-blue,0V,M5:-,supply of the module
 rail,on the rail,22,white,M4:A,M5:A,"RS485, twisted pair from module to module"
 rail,on the rail,23,brown,M4:B,M5:B,"RS485, twisted pair from module to module"
 rail,on the rail,24,white-blue,0V,M5:COM,"common of the inputs, so that 24 V counts as on"
-rail,on the rail,25,blue,24S+,M5:COM1,common contact for EPM coupler
-rail,on the rail,26,blue,24S+,M5:COM2,common contact for EPM coupler
-rail,on the rail,27,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,28,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,29,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,30,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,25,white-blue,0V,M4:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,26,blue,24S+,M5:COM1,common contact for EPM coupler
+rail,on the rail,27,blue,24S+,M5:COM2,common contact for EPM coupler
+rail,on the rail,28,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,29,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,30,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,31,white-blue,G12:out-,0V,24 to 12 V converter 60 W

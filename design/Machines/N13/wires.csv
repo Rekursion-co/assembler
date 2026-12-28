@@ -4,4 +4,4 @@ W002,Gap eye0,12,"sensor or switch, 24 V PNP, three wires",DIO8,4,1,signal,3,0.2
 W003,Gap eye1,16,"sensor or switch, 24 V PNP, three wires",DIO8,4,2,signal,3,0.25,0.75,24,0.02,0.01
 W004,Vacuum pump,,vacuum pump,RL8,5,1,power,4,0.75,0.91,24,1.2,0.24
 W005,Vacuum valve,,valve with position switch,DIO8,4,9,signal,5,0.25,0.91,24,0.25,0.15
-W006,Vacuum level,,"transmitter, 4 to 20 mA",AI8,3,2,shielded signal,4,0.25,0.91,24,0.05,0.03
+W006,Vacuum level,,"vacuum sensor, 1 to 5 V",AI8,3,2,shielded signal,4,0.25,0.91,24,0.05,0.03

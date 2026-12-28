@@ -16,6 +16,7 @@ D2,D2-13,CL57E-4A,plate,573,746.8,39,148,"motors of H-Datum-fixture, H-Finishing
 D2,D2-19,CL57E-4A,plate,221,518.8,39,148,"motors of N05, N06"
 D2,D2-28,A6-EC servo drive,plate,45,238.8,55,170,motors of H-Turning
 D2,V:D2-F2,braking clamp,plate,285,273.8,60,100,D2-F1 feeds its drives
+D2,KB4,relay board 16,side wall,60,720,180,90,nothing hangs on it yet
 power,FB:D2-F2,breaker 1P+N,plate,423,1060.0,18,85,nothing hangs on it yet
 power,FB:D2-F5,breaker 1P+N,plate,477,1060.0,18,85,nothing hangs on it yet
 power,F1 way 2,blade fuse 1 A,in its block,,,,,"C-Dry-pattern-bench logic, rail C-Dry-pattern-bench"
@@ -66,6 +67,7 @@ power,F12 way 2,blade fuse 2 A,in its block,,,,,"E-Storage switched, rail E-Stor
 power,F12 way 4,blade fuse 1 A,in its block,,,,,"L-Recovery-bench switched, rail L-Recovery-bench"
 power,F12 way 5,blade fuse 7.5 A,in its block,,,,,"N02-D switched, rail N02-D"
 power,F12 way 6,blade fuse 1 A,in its block,,,,,"N05 switched, rail N05"
+power,F12 way 11,blade fuse 3 A,in its block,,,,,"D2 brakes 4, relay board 4 in D2"
 D1,D1-04.2,output of a drive,on its drive,,,,,motor H-Mill-drill/X1a X servo way-1
 D1,D1-04.3,output of a drive,on its drive,,,,,motor H-Mill-drill/X1b X servo way1
 D1,D1-04.4,output of a drive,on its drive,,,,,motor H-Mill-drill/X2 Clamp drive

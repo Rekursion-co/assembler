@@ -22,17 +22,19 @@ Gauge: Control box,X0:1,terminal,183.4,50.0,5.2,45,45
 Gauge: Control box,XB:1,terminal,188.6,50.0,5.2,45,45
 Gauge: Control box,XB:2,terminal,193.8,50.0,5.2,45,45
 Gauge: Control box,Xmodules:1,terminal,199.0,50.0,5.2,45,45
-cells cabinet,Gauge U2,D4,537,543.8,39,160,135
-cells cabinet,Gauge U1,CL57E-4A,581,543.8,39,148,94
+cells cabinet,Gauge U2,D4,574,543.8,39,160,135
+cells cabinet,Gauge U1,CL57E-4A,618,543.8,39,148,94
 cells cabinet,Gauge G3,UHP-500-48,30,250.8,81,233,31
-cells cabinet,Gauge G1,NDR-240,625,553.8,63,125.2,113.5
-cells cabinet,Gauge G2,NDR-120,116,260.8,40,125.2,113.5
-cells cabinet,Gauge Fan drive,small drive,161,245.8,76,118,35
-cells cabinet,Gauge Air pump motor drive,small drive,242,245.8,76,118,35
+cells cabinet,Gauge G1,NDR-240,116,260.8,63,125.2,113.5
+cells cabinet,Gauge G2,NDR-120,662,553.8,40,125.2,113.5
+cells cabinet,Gauge Cutter motor drive,small drive,184,245.8,76,118,35
+cells cabinet,Gauge Brush motor drive,small drive,265,245.8,76,118,35
+cells cabinet,Gauge Fan drive,small drive,346,245.8,76,118,35
+cells cabinet,Gauge Air pump motor drive,small drive,427,245.8,76,118,35
 cells cabinet,Gauge M4,module,446.0,764,71,91,60
 cells cabinet,Gauge M5,module,522.0,764,71,91,60
 cells cabinet,Gauge M6,module,598.0,764,71,91,60
-cells cabinet,Gauge M7,module,323,245.8,71,91,60
+cells cabinet,Gauge M7,module,508,245.8,71,91,60
 cells cabinet,Gauge F1:1,fuse terminal,54.6,144,8.2,62,57
 cells cabinet,Gauge F1:2,fuse terminal,62.8,144,8.2,62,57
 cells cabinet,Gauge F1:3,fuse terminal,71.0,144,8.2,62,57
@@ -71,6 +73,4 @@ cells cabinet,Gauge XsensorsC:4,terminal,267.4,144,5.2,45,45
 cells cabinet,Gauge XsensorsC:5,terminal,272.6,144,5.2,45,45
 cells cabinet,Gauge XvalvesC:1,terminal,277.8,144,5.2,45,45
 cells cabinet,Gauge XvalvesC:2,terminal,283.0,144,5.2,45,45
-"cells cabinet, right wall",Gauge Cutter motor drive,small drive,30,86,76,118,35
-"cells cabinet, right wall",Gauge Brush motor drive,small drive,111,86,76,118,35
-"cells cabinet, right wall",Gauge M1,module,106,239,71,91,60
+"cells cabinet, right wall",Gauge M1,module,106,113,71,91,60

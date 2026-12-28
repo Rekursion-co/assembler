@@ -9,7 +9,7 @@ import collections as C, csv, functools, itertools, json, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
 import numpy as np
-import trace
+import aim, trace
 from brackets import box, swept
 
 H = pathlib.Path(__file__).resolve().parents[1]
@@ -412,12 +412,14 @@ def one(a, chip='IMX335-USB', lamp=False):
                         )
                     for r1 in np.arange(12, r_ - 11, 3):
                         M = mid - D * r1
-                        if not free(M - 6, M + 6) or not clear(F, [(M, mid, o, k, 0)]):
+                        if not clear(F, [(M, mid, o, k, 0)]):
                             continue
                         for ax in o:
                             for e in (-1, 1):
                                 E = np.zeros(3)
                                 E[ax] = e
+                                if not free(*aim.seat(M, E, D)):
+                                    continue
                                 F2 = M + E * (r_ - r1)
                                 for c, big, z in bodies(F2, E, ax):
                                     B = np.minimum(M, F2) - 5 * (1 - abs(E)), np.maximum(M, F2) + 5 * (1 - abs(E))

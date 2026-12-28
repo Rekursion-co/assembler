@@ -37,6 +37,9 @@ def on_board(cable, wire):
     return f"{r['terminal']} {r['printed'].split(', ')[-1]}"
 
 
+PLUG = 0.5  # mm2, the thickest wire for the contacts of our own drive D4: Molex 43030-0001
+
+
 def area(amps, length, volts, drop, fuse=0.0):
     """Smallest wire that carries the current with a margin of a quarter, keeps the drop and stands its fuse."""
     return next(a for a, i in AMP.items() if i >= max(1.25 * amps, fuse) and 2 * length * RHO * amps / a <= drop * volts)  # fmt: skip
@@ -50,13 +53,13 @@ class Plan:
     """The wires of one cell. home: {device: place}, place is the cells cabinet, 'cabinet' of the cell, or a point (x, y, z)."""
 
     def __init__(s, cell, no, home, setting, set_=cellsets.CELLS):
-        s.cell, s.no, s.home, s.set = cell, no, home, setting
+        s.cell, s.no, s.home, s.set, s.team = cell, no, home, setting, set_
         s.big = set_.cabinet  # name of the cabinet that the cells of a set share
         s.feed_mm2 = 6 if set_.line else 2.5
-        s.port = 'A20'  # the RS485 port
-        if not set_.line:  # it stands beside the computer in the cabinet of the first set
-            s.port = f'{cellsets.CELLS.cabinet} A20'
-            home[s.port] = tuple(setting('*', f'cabinet_{k}') for k in 'xyz')
+        s.port, s.computer = 'A20', set_.computer  # the port is the one for RS485
+        if set_.host != set_.cabinet:  # they stand in the cabinet of another set
+            s.port, s.computer = f'{set_.host} A20', f'{set_.host} {set_.computer}'
+            home |= {k: tuple(setting(set_.host, f'cabinet_{x}') for x in 'xyz') for k in (s.port, s.computer)}
         s.W, s.fuses, s.circuits, s.comb, s.count = [], [], [], {}, C.Counter()
         s.dev = {d['name']: d for d in cell.devices}
         s.ducts = cellducts.read(cell) if hasattr(cell, 'box') else None
@@ -70,7 +73,7 @@ class Plan:
             return s.home[d]
         if d.startswith('power '):
             return 'power cabinet'
-        if re.match(r'(K\d\d|A1\d|XA|X0C|X24A|X24B|XP|R\d|FB|G0|PC4|A20|SW)', d):
+        if re.match(r'(K\d\d|A1\d|XA|X0C|X24A|X24B|XP|R\d|FB|G0|G12|PC\d|H4|N4|A20|SW)', d):
             return s.big
         raise KeyError(f'{s.cell.name}: where is {d}?')
 
@@ -290,20 +293,25 @@ def drives(p):
         mine = [d for d in D if d['driven_by'].startswith((n + '.', n + ' ')) and d['kind'] == 'motor']
         where = p.place(n)
         if kind in ('CL57E-4A', 'D4'):
-            amps = sum(num(m['watts']) for m in mine) / 48
-            f, a = p.feed(f'48 V of {n}', '48', max(amps, 5.0))  # four motors that speed up together
-            q = area(5.0, p.length(f[0], n), 48, 0.04, a)
-            t = ('VDC', 'GND') if kind == 'CL57E-4A' else ('SUPPLY 3 and 4', 'SUPPLY 6 and 7')
-            p.w(f, (n, t[0]), BK, f'48 V of {n}', q, 48, 5.0, cable=f'W48 {n}')
-            p.w((f[0], f'zero {f[1]}'), (n, t[1]), BK, f'48 V of {n}, zero', q, 48, 5.0, cable=f'W48 {n}')
+            amps, D4 = sum(num(m['watts']) for m in mine) / 48, kind == 'D4'
+            most = 4.0 if D4 else 5.0  # A, four motors that speed up together
+            f, a = p.feed(f'48 V of {n}', '48', max(amps, most))
+            if D4:  # its contacts take 0.5 mm2, so 48 V and zero come on two each. One alone still stands the fuse
+                for x, y in ((3, 6), (4, 7)):
+                    p.w(f, (n, f'SUPPLY {x}'), BK, f'48 V of {n}', PLUG, 48, most / 2, cable=f'W48 {n}')
+                    p.w((f[0], f'zero {f[1]}'), (n, f'SUPPLY {y}'), BK, f'48 V of {n}, zero', PLUG, 48, most / 2, cable=f'W48 {n}')  # fmt: skip
+            else:
+                q = area(most, p.length(f[0], n), 48, 0.04, a)
+                p.w(f, (n, 'VDC'), BK, f'48 V of {n}', q, 48, most, cable=f'W48 {n}')
+                p.w((f[0], f'zero {f[1]}'), (n, 'GND'), BK, f'48 V of {n}, zero', q, 48, most, cable=f'W48 {n}')
             p.earth(n, 'housing')
             if kind == 'CL57E-4A':
                 p.w((n, '13 DICOM'), p.tooth('X0', where), DZ, 'inputs see 24 V as on', 1.0, cable=f'W24 {n}')
                 p.w((n, '11 DOCOM'), p.tooth('X0', where), DZ, 'zero of the brake outputs', 1.0, cable=f'W24 {n}')
             else:
-                p.w(p.plus('drives', where), (n, 'SUPPLY 5'), DC, 'electronics of the drive, stays on', 1.0, 24, 0.15)
-                p.w(p.plus('brakes', where), (n, 'SUPPLY 2'), DC, 'brakes and home switches, off in a stop', 1.0, 24, 0.3)  # fmt: skip
-                p.w((n, 'SUPPLY 8'), p.tooth('X0', where), DZ, 'zero of 24 V', 1.0, 24, 0.45)
+                p.w(p.plus('drives', where), (n, 'SUPPLY 5'), DC, 'electronics of the drive, stays on', PLUG, 24, 0.15)
+                p.w(p.plus('brakes', where), (n, 'SUPPLY 2'), DC, 'brakes and home switches, off in a stop', PLUG, 24, 0.3)  # fmt: skip
+                p.w((n, 'SUPPLY 8'), p.tooth('X0', where), DZ, 'zero of 24 V', PLUG, 24, 0.45)
             for m in mine:
                 axis_wires(p, n, kind, int(m['driven_by'][len(n) + 1]), m)
         elif 'servo' in kind:
@@ -343,11 +351,20 @@ def axis_wires(p, n, kind, k, m):
         name == 'Motor under test'
     ):  # no motor of its own: the drive goes to the relay that joins it to the spring contacts
         for x in ('A+', 'A-', 'B+', 'B-'):
-            p.w((n, f'MOTOR {k} {x}'), (name, x), BK, 'to the motor that is tested', 0.75, 48, 1.4, cable='W test')
+            p.w(
+                (n, f'MOTOR {k} {x}'),
+                (name, x),
+                BK,
+                'to the motor that is tested',
+                PLUG if D4 else 0.75,
+                48,
+                1.4,
+                cable='W test',
+            )
         return
     amps = num(m['amps'])
     q = area(amps, p.length(n, name), 48, 0.05)
-    q = max(q, 0.75)
+    q = max(q, PLUG if D4 else 0.75)
     for x in ('A+', 'A-', 'B+', 'B-'):
         p.w((n, f'MOTOR {k} {x}'), (name, x), '', f'motor cable of {name}, screened', q, 48, amps, cable=f'WM {name}')
     for x in ('5 V', '0 V', 'A+', 'A-', 'B+', 'B-'):
@@ -529,7 +546,7 @@ def wire_signal(p, d, m, typ, k, kind, text):
         p.can = d['driven_by'].split()[0]
         return None
     if kind == 'usb':
-        return p.w(('PC4', f'USB {p.no}{k}'), (n, 'USB'), 'cable', text, 'cable', 5, cable=f'W {n}')
+        return p.w(('H4', f'USB {p.no}'), (n, 'USB'), 'cable', text, 'cable', 5, cable=f'W {n}')
     if kind == 'ser':
         for x in 'AB':
             p.w((m, f'{k} {x}'), (n, 'RS485 ' + x), '', text, 0.25, 5, cable='W laser bus')
@@ -607,8 +624,9 @@ def extras(p):
             p.w(('Laser limit resistor', x), ('Laser source', t), '', 'in the plug of the source: 20 mA give 3.74 V', 0.34, 5, 0.02, cable='plug')  # fmt: skip
 
 
-def network(p, last):
-    """EtherCAT from drive to drive. last: (device, terminal, place) where the chain of the cell before ends."""
+def network(p):
+    """EtherCAT from drive to drive, a line of its own for each cell: its program runs alone, and a cell without power stops no other one."""
+    last = (p.computer, f'LAN {p.team.lan(p.cell.name)}', p.place(p.computer))
     for d in p.cell.devices:
         if d['kind'] == 'drive' and re.fullmatch(r'U\d+', d['name']) and 'ODrive' not in d['item']:
             p.home[last[0]] = last[2]
@@ -622,11 +640,10 @@ def network(p, last):
                 cable=f'WN {d["name"]}',
             )
             last = (d['name'], 'OUT', p.place(d['name']))
-    return (f'{p.cell.name} {last[0]}', *last[1:2], p.point(last[2]) if last[2] != p.big else p.big)
 
 
-def build(cell, no, home, setting, safety, last, set_=cellsets.CELLS):
-    """safety: (wires of cellsafe for this cell). Returns the plan and the end of the network chain."""
+def build(cell, no, home, setting, safety, set_=cellsets.CELLS):
+    """safety: (wires of cellsafe for this cell). Returns the plan."""
     p = Plan(cell, no, home, setting, set_)
     p.done, p.fused = set(), {}
     D = cell.devices
@@ -668,4 +685,5 @@ def build(cell, no, home, setting, safety, last, set_=cellsets.CELLS):
             p.home[n] = cell.at[n]
             p.earth(n, 'spring' if n == 'Drawer front' else 'lug', 6)
     p.w(('PE', 'main'), ('PEC', f'main {no}'), PE, 'earth of the cell', 10, 0, cable='WPE cell')
-    return p, network(p, last)
+    network(p)
+    return p

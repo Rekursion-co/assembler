@@ -15,20 +15,28 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 14,axis cabinet door,bolt,PEC,2,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
 15,axis cabinet mounting plate,bolt,PEC,3,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
 16,axis cabinet housing,bolt,PEC,4,cabinet,green-yellow,6,0.8,0,0.0,,no,earth
-17,G0,+V,F0,bar,cabinet,blue,2.5,0.8,24,1.39,0.07,no,24 V of G0
-18,G0,-V,X0C,0,cabinet,white-blue,2.5,0.8,24,1.39,0.07,no,zero of G0
+17,G0,+V,F0,bar,cabinet,blue,2.5,0.8,24,2.44,0.13,no,24 V of G0
+18,G0,-V,X0C,0,cabinet,white-blue,2.5,0.8,24,2.44,0.13,no,zero of G0
 19,F0,1,X24A,+,cabinet,blue,1.0,0.8,24,0.71,0.09,no,"24 V for safety controller, coils of contactors and relays"
 20,F0,2,X24B,+,cabinet,blue,1.0,0.8,24,0.43,0.06,no,"24 V for contacts, feedback, solenoids of one cell"
-21,F0,3,X24K,+,cabinet,blue,1.0,0.8,24,0.25,0.03,no,24 V for fans
-22,X24K,+,axis cabinet fan 1,+,cabinet,blue,1.0,0.8,24,0.25,0.03,no,supply of axis cabinet fan 1
-23,axis cabinet fan 1,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,no,supply of axis cabinet fan 1
-24,X24A,+,A10,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
-25,A10,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
-26,A10,13,XA,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
-27,XA,1,Lift Stop button,11,WS Lift,core 1,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain A"
-28,Lift Stop button,12,XA,2,WS Lift,core 2,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain A"
-29,XA,2,A10,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
-30,A10,14,XA,3,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
-31,XA,3,Lift Stop button,21,WS Lift,core 3,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain B"
-32,Lift Stop button,22,XA,4,WS Lift,core 4,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain B"
-33,XA,4,A10,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
+21,F0,3,X24K,+,cabinet,blue,1.0,0.8,24,1.3,0.17,no,24 V for fans
+22,X24K,+,G12,in +,cabinet,blue,1.0,0.8,24,0.95,0.12,no,supply of G12
+23,G12,in -,X0C,0,cabinet,white-blue,1.0,0.8,24,0.95,0.12,no,supply of G12
+24,X24K,+,A20,+,cabinet,blue,1.0,0.8,24,0.1,0.01,no,supply of A20
+25,A20,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.1,0.01,no,supply of A20
+26,X24K,+,axis cabinet fan 1,+,cabinet,blue,1.0,0.8,24,0.25,0.03,no,supply of axis cabinet fan 1
+27,axis cabinet fan 1,-,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,no,supply of axis cabinet fan 1
+28,G12,out +,PC5,12 V +,cabinet,blue,1.0,0.8,12,1.7,0.44,no,"supply of the computer, over a cable with its plug"
+29,G12,out -,PC5,12 V -,cabinet,white-blue,1.0,0.8,12,1.7,0.44,no,"supply of the computer, over a cable with its plug"
+30,PC5,USB 1,A20,USB,cabinet,cable,cable,0.8,5,0.0,,no,RS485 ports
+31,power SW1,5,PC5,LAN 4,WN axis cabinet,core 1,cable,9.6,5,0.0,,no,network of the house
+32,X24A,+,A10,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
+33,A10,4,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,supply of A10
+34,A10,13,XA,1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
+35,XA,1,Lift Stop button,11,WS Lift,core 1,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain A"
+36,Lift Stop button,12,XA,2,WS Lift,core 2,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain A"
+37,XA,2,A10,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain A"
+38,A10,14,XA,3,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"
+39,XA,3,Lift Stop button,21,WS Lift,core 3,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain B"
+40,Lift Stop button,22,XA,4,WS Lift,core 4,0.5,3.3,24,0.12,0.13,yes,"stop buttons, chain B"
+41,XA,4,A10,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"stop buttons, chain B"

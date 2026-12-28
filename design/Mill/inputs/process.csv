@@ -28,3 +28,7 @@ stops,0.90,share,of the time in which the cell is ready
 day_h,24,h,the cell works day and night
 worm_eff,0.35,share,"worm set 30:1 of the clamps, greased. Holds without current"
 warm_K,5,K,blank warmer than at the check
+floor_mm,120,mm,"slab of a workshop that lies on the ground, assumption. An upper floor swings much more: measure there"
+floor_GPa,25,GPa,"concrete, a low usual value"
+soil_MN_m3,30,MN/m3,"bedding of the slab, medium sand 30 to 80, usual table"
+floor_um,5,um,"most that the floor may move beside the paste printer, a tenth of the smallest gap that it prints (choice)"

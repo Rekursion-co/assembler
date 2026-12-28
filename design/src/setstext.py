@@ -20,6 +20,7 @@ STOPS = {  # what stops a cell besides its stop button and its lock
 }
 LOCKED = {'Lift': 'The lock gets no current while the shutter of the axis cell is open.'}
 DOOR = {'Lift': 'door'}
+PORTS = 'Port 2 waits for the axis cell and port 3 for the long mill. '
 
 
 def name(c):
@@ -90,7 +91,7 @@ def shared(B):
     controller = sum(float(B['prices'][k]['usd']) for _, k in S.modules)
     T = [f'# {S.cabinet[0].upper()}{S.cabinet[1:]}', '', f'> {SIGN}', '']
     T += [
-        f'A steel cabinet of 1200 x 800 x 300 mm like the others. It feeds {who} and holds contactors, safety controller, drives and supplies.',
+        f'A steel cabinet of 1200 x 800 x 300 mm like the others. It feeds {who} and holds computer, contactors, safety controller, drives and supplies.',
         '',
         f'Its place is an assumption: middle at x {set_("cabinet_x"):g}, y {set_("cabinet_y"):g}, z {set_("cabinet_z"):g} mm. Cable lengths follow from it. The door needs 1,000 mm of free floor before it.',
         '',
@@ -103,7 +104,7 @@ def shared(B):
         '',
         '## Computer and network',
         '',
-        f'The small computer `PC4` in the {first.cabinet} runs these machines too. The drives hang at the end of its EtherCAT chain, behind the last drive of the four cells. The modules hang on {"line" if len(S.numbers) == 1 else "the lines"} {" and ".join(map(str, S.numbers))} of its RS485 port `A20`, free until now. If the electronics of the {first.cabinet} are switched off, these machines stand as well.',
+        f'The small computer `{S.computer}` runs the machines of the second line. It is the same as `PC4` in the {first.cabinet}, whose four ports are taken. Each machine has a network port of its own, so one pulled plug stops only one of them: {", ".join(f"port {S.lan(c)} {name(c)}" for c in S.cells)}. {PORTS}Port 4 goes to the network switch of the line in the power cabinet: over it the pages of the machines reach the network of the house. The modules hang on {"line" if len(S.numbers) == 1 else "the lines"} {" and ".join(map(str, S.numbers))} of the RS485 port `A20`.',
         '',
         '## Safety controller',
         '',

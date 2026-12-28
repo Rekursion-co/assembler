@@ -2,12 +2,12 @@ wire,device,core,colour,device_terminal,rail_terminal,use
 W002,N04/X2 X cam box,1,brown,+,12V,supply 12 V
 W002,N04/X2 X cam box,2,blue,-,0V,supply
 W002,N04/X2 X cam box,3,white,position reference,M2:AO1,wanted position
-W002,N04/X2 X cam box,4,green,position,M3:AI1,measured position
+W002,N04/X2 X cam box,4,green,position,M3:AI1+,measured position
 W002,N04/X2 X cam box,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W004,N04/Y5 Y cam box,1,brown,+,12V,supply 12 V
 W004,N04/Y5 Y cam box,2,blue,-,0V,supply
 W004,N04/Y5 Y cam box,3,white,position reference,M2:AO2,wanted position
-W004,N04/Y5 Y cam box,4,green,position,M3:AI2,measured position
+W004,N04/Y5 Y cam box,4,green,position,M3:AI2+,measured position
 W004,N04/Y5 Y cam box,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W006,switch magnet,1,white,+1,M4:RL1,"load, plus from the relay"
 W006,switch magnet,2,green,+2,M4:RL2,"load, plus from the relay"
@@ -41,9 +41,11 @@ rail,on the rail,15,white-blue,0V,M4:-,supply of the module
 rail,on the rail,16,white,M3:A,M4:A,"RS485, twisted pair from module to module"
 rail,on the rail,17,brown,M3:B,M4:B,"RS485, twisted pair from module to module"
 rail,on the rail,18,white-blue,0V,M4:COM,"common of the inputs, so that 24 V counts as on"
-rail,on the rail,19,blue,24S+,M4:COM1,common contact for switch magnet
-rail,on the rail,20,blue,24S+,M4:COM2,common contact for switch magnet
-rail,on the rail,21,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,22,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,23,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,24,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,19,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,20,white-blue,0V,M3:AI2-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,21,blue,24S+,M4:COM1,common contact for switch magnet
+rail,on the rail,22,blue,24S+,M4:COM2,common contact for switch magnet
+rail,on the rail,23,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,24,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,25,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,26,white-blue,G12:out-,0V,24 to 12 V converter 60 W

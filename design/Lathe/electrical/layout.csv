@@ -41,8 +41,8 @@ Lathe: Cabinet,Xbrakes:2,terminal,221.2,4,5.2,45,45
 Lathe: Cabinet,Xdrives:1,terminal,226.4,4,5.2,45,45
 Lathe: Cabinet,Xdrives:2,terminal,231.6,4,5.2,45,45
 Lathe: Cabinet,Xmodules:1,terminal,236.8,4,5.2,45,45
-cells cabinet,Lathe G1,NDR-240,424,553.8,63,125.2,113.5
-cells cabinet,Lathe G2,NDR-120,492,553.8,40,125.2,113.5
+cells cabinet,Lathe G1,NDR-240,461,553.8,63,125.2,113.5
+cells cabinet,Lathe G2,NDR-120,529,553.8,40,125.2,113.5
 cells cabinet,Lathe X1C:1,terminal,288.2,144,5.2,45,45
 cells cabinet,Lathe X1C:2,terminal,293.4,144,5.2,45,45
 cells cabinet,Lathe X1C:3,terminal,298.6,144,5.2,45,45
@@ -64,9 +64,9 @@ cells cabinet,Lathe XsensorsC:5,terminal,376.6,144,5.2,45,45
 cells cabinet,Lathe XsensorsC:6,terminal,381.8,144,5.2,45,45
 cells cabinet,Lathe XvalvesC:1,terminal,387.0,144,5.2,45,45
 cells cabinet,Lathe XvalvesC:2,terminal,392.2,144,5.2,45,45
-"cells cabinet, right wall",Lathe G3,UHP-1000-48,30,649,115,240,41
-"cells cabinet, right wall",Lathe Radiator fan drive,small drive,30,491,76,118,35
-"cells cabinet, right wall",Lathe M2,module,111,491,71,91,60
-"cells cabinet, right wall",Lathe M3,module,30,365,71,91,60
-"cells cabinet, right wall",Lathe M4,module,106,365,71,91,60
-"cells cabinet, right wall",Lathe M5,module,30,239,71,91,60
+"cells cabinet, right wall",Lathe G3,UHP-1000-48,30,523,115,240,41
+"cells cabinet, right wall",Lathe Radiator fan drive,small drive,30,365,76,118,35
+"cells cabinet, right wall",Lathe M2,module,111,365,71,91,60
+"cells cabinet, right wall",Lathe M3,module,30,239,71,91,60
+"cells cabinet, right wall",Lathe M4,module,106,239,71,91,60
+"cells cabinet, right wall",Lathe M5,module,30,113,71,91,60
