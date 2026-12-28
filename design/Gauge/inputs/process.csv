@@ -41,6 +41,8 @@ brush_s,4,s,for one upright corner
 brush_steel_x,2,x,twice as slow for steel
 settle_s,1,s,the arm comes to rest before each touch
 read_s,0.3,s,"time over which the probe is read, from the simulated cell of the control program"
+row_s,0.3,s,"shortest time that the control program gives one move, also a very short one. Rows along one edge are joined to one way"
+next_s,0.07,s,"from the end of one move to the start of the next, from the simulated cell of the control program"
 touch_s,6.6,s,"one touch with its way there and back, without the rest and the reading. With settle_s and read_s 7.9 s, from the simulated cell of the control program with real waiting times"
 hole_s,5,s,"one hole over the cone, there and back"
 side_s,5,s,"one edge over the cone, there and back, without the way along it"

@@ -57,12 +57,18 @@ def feeds(rows, metal):
 
 
 def lasts(rows, metal):
-    """Seconds for the whole list, with a rest before each touch and the time to read the probe."""
-    out, rest = 0.0, float(P['settle_s']) + float(P['read_s'])
+    """Seconds for the whole list, with a rest before each touch and the time to read the probe. The control program joins the rows along one
+    edge to a single way without a stop. Every other row takes it at least `row_s`, also a very short one, and it needs `next_s` to begin the next.
+    """
+    out, rest, before = 0.0, float(P['settle_s']) + float(P['read_s']), ''
     for r, q, v in zip(rows, ways(rows), feeds(rows, metal)):
+        goes_on = r['what'] == before == 'along the edge'
+        before = r['what']
         if v:
-            out += math.hypot(q.get('X', 0), q.get('Y', 0), q.get('Z', 0)) / v
+            way = math.hypot(q.get('X', 0), q.get('Y', 0), q.get('Z', 0))
+            t = way / v + (0 if goes_on else v / AXES['X'][1])
         else:
-            out += max((seconds(d, *AXES[k]) for k, d in q.items()), default=0.0)
+            t = max((seconds(d, *AXES[k]) for k, d in q.items()), default=0.0)
+        out += t if goes_on or not q else max(t, float(P['row_s'])) + float(P['next_s'])
         out += rest * r['what'].startswith('touches')
     return out
