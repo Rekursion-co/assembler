@@ -21,8 +21,8 @@ SIZES = f'{BORE} {DEPTH} {FLAT}'
 LOWS = [(15, 160 + u) for u in (-33, -16, 0, 16, 33)]
 
 
-def made_up():
-    """Rows like those of the planner, as dicts of texts."""
+def made_up(floor=-69.95):
+    """Rows like those of the planner, as dicts of texts. floor: where the list looks for the floor of the pocket."""
     old = [r for r in csv.DictReader(open(partlists.GAUGE / 'data/moves.csv', encoding='utf-8-sig')) if r['motor'] == 'bearing block']  # fmt: skip
     L = []
 
@@ -76,7 +76,7 @@ def made_up():
             continue
         add(r['station'], what, to, **more)
         if grip == 3 and what == 'up' and L[-2]['what'] == 'to the middle':
-            for z, w in ((-69.95, 'floor'), (-56, 'lower side')) * 2:
+            for z, w in ((floor, 'floor'), (-56, 'lower side')) * 2:
                 below(f'touches the {w}', 0, 160, z, DEPTH)
             grip = 4
     return L
@@ -341,22 +341,23 @@ def sizes():
     first = next(int(r['step']) for r in made_up() if r['size'] == BORE)
     base = {}
 
-    def rig_at(metal):
+    def rig_at(metal, floor=-69.95):
         """The cell just before the first touch of the bore."""
-        if metal not in base:
+        if (metal, floor) not in base:
+            table(made_up(floor))
             rig, m = T.Rig('Gauge'), None
             rig.w.lies.update(T.LIE)
             rig.w.tray = 2 if metal == 'steel' else 1
             rig.add('job', dict(list=NAME, par=dict(SPEC['par'], metal=metal)))
             rig.S.going, m = True, rig.cell.m['Gauge']
             bad.extend(filter(None, [rig.run(until=lambda: m.job and m.k < len(L := m.cfg['moves'][m.job]) and L[m.k]['step'] >= first - 1)]))  # fmt: skip
-            base[metal] = rig
-        return copy.deepcopy(base[metal])
+            base[metal, floor] = rig
+        return copy.deepcopy(base[metal, floor])
 
-    def run(what, size, word, *, ring=0.0, minutes=0.0, warm=(20.0, 20.0), par=None, metal='alu', kind='bore', deeper=0.0, deep=0.0, hours=0.0, masters=True):  # fmt: skip
+    def run(what, size, word, *, ring=0.0, minutes=0.0, warm=(20.0, 20.0), par=None, metal='alu', kind='bore', deeper=0.0, deep=0.0, hours=0.0, masters=True, **more):  # fmt: skip
         nonlocal n
         n += 1
-        rig = rig_at(metal)
+        rig = rig_at(metal, **more)
         rig.w.deeper = deeper
         rig.B.cal['masters'] = simcell.MASTERS if masters else None
         m = rig.cell.m['Gauge']
@@ -401,6 +402,29 @@ def sizes():
     pocket('nobody has measured the step in the plate', 0.0, 'by hand', deep=None)
     pocket('the step was measured two days ago', 0.0, 'by hand', hours=48)
     pocket('a warm part looks deeper than it is', 0.0215, 'good', warm=(35.0, 20.0))
+    # solid and list have 14.00, the inspection plan and the milling program 13.95: the plan counts, and the ball meets the floor 0.05 mm sooner
+    pocket('a pocket as deep as the plan wants, less deep than the solid', -0.05, 'good', floor=-70)
+    pocket('a pocket milled as deep as the solid', 0.0, 'bad', floor=-70)
+    seen, judged = len(bad), cells.Unit.judged
+
+    def by_solid(s):
+        """Planted: the size of the solid counts and not that of the plan."""
+        T = s.q['sizes']
+        s.q['sizes'] = T | {DEPTH: T[DEPTH] | dict(size=14.0)}
+        try:
+            return judged(s)
+        finally:
+            s.q['sizes'] = T
+
+    cells.Unit.judged = by_solid
+    pocket('planted', -0.05, 'good', floor=-70)
+    pocket('planted', 0.0, 'bad', floor=-70)
+    cells.Unit.judged = judged
+    if len(bad) - seen < 2:
+        bad.append('planted: a pocket is judged by the solid and not by the inspection plan, and nothing shows it')
+    else:
+        del bad[seen:]
+    table(made_up())
     assert T_ == cells.load('Gauge')['sizes'][BORE]
     return n, bad
 
