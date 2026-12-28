@@ -86,6 +86,7 @@ jobs:
           - Control/simwire.py --test
           - Control/simwire.py --live
           - Control/build_cells.py --ways
+          - Control/cellbench.py --test
           - Lathe/src/turned.py --check
           - Lathe/src/turned.py --test
     steps:
