@@ -251,11 +251,11 @@ class Rig:
             why = why or m.by_hand(False)
         if why:
             return why
-        while s.S.home or any(m.job and m.unit != 'hall' for m in s.cell.m.values()):
+        while s.S.home or any(m.job and not m.hold and m.unit != 'hall' for m in s.cell.m.values()):
             s.tick()
             if s.bad() or s.B.now - t > 3000:
                 return s.bad() or 'does not get home: ' + s.S.said
-        far = [n for m in s.cell.m.values() for n, a in m.cfg['axes'].items() if a.get('turns') != 'free' and not a.get('feed') and abs(s.off(m, n) + (0 if a.get('round') else m.goal[n])) > 0.5]  # fmt: skip
+        far = [n for m in s.cell.m.values() if not s.S.stays(m) for n, a in m.cfg['axes'].items() if a.get('turns') != 'free' and not a.get('feed') and abs(s.off(m, n) + (0 if a.get('round') else m.goal[n])) > 0.5]  # fmt: skip
         return f'not at home: {far}' if far else ''
 
 
@@ -397,6 +397,22 @@ def strayed(film, rig):
     return ''
 
 
+def by_hand(film, rig):
+    """The way back when nobody knows where an axis stands. The other motors are finished afterwards as if nothing had happened."""
+    started = len(rig.S.run())
+    why = rig.rescue()
+    if why or film.n == 1:
+        return why
+    rig.S.going = False
+    why = ('' if rig.go_on() is True else 'does not go on') or rig.run(12000.0)
+    c = rig.S.count()
+    if (
+        why or c['done'] + c['scrap'] < started or c['scrap'] > 2
+    ):  # at most two units stand at a place that nobody knows
+        return why or f'{started} motors were on the way, counted {c}'
+    return ''
+
+
 def stops(film, n, seed):
     """Stop, open hatch, power cut or a new start of the program at random moments, then the way back: the same places come afterwards in the same order."""
     rng, bad = random.Random(seed), []
@@ -431,7 +447,7 @@ def stops(film, n, seed):
         lost = [m for m in rig.cell.m.values() if m.hold and 'nobody knows' in m.hold]
         went = rig.go_on()
         if went == 'stray':
-            why = rig.rescue()
+            why = by_hand(film, rig)
             bad += [f'{film.cell}, {how} at {t:.1f} s, way home: {why}'] if why else []
             kind['home by hand'] += 1
             continue
@@ -470,7 +486,7 @@ def edges(film, each=1):
                 rig.tick()
             went = rig.go_on()
             if went == 'stray':
-                why = rig.rescue()
+                why = by_hand(film, rig)
                 bad += [f'{film.cell}, new start at {t:.2f} s, {how}, way home: {why}'] if why else []
                 continue
             why = '' if went else 'does not go on'
@@ -543,6 +559,9 @@ def drops(film, n, seed):
         if not why and (n_['scrap'] != 1 or n_['done'] < started - 1):
             why = f'one motor was dropped, {started} were on the way, counted {n_}'
         far = [n_ for m in rig.cell.m.values() for n_, z in m.goal.items() if abs(z) > 0.1 and not m.cfg['axes'][n_].get('turns') and not m.cfg['axes'][n_].get('feed')]  # fmt: skip
+        far = (
+            far if film.n == 1 else []
+        )  # the other motors were finished, and after work a station may stand anywhere on its list
         if why and 'hand mode' in why:
             continue  # it says so and waits for a person
         home += 1
@@ -973,6 +992,16 @@ def work(job):
         out['n'], out['bad'] = runs(cell, long, what[5:] or None)
     elif what.startswith('full'):
         out['n'], out['bad'] = 1, full(what[5:])
+    elif what.startswith('several'):
+        kind = what[8:]
+        name, spec, tray, each = FILM[cell][0]
+        film = Film(cell, spec, tray, each, 3)
+        out['bad'] = [film.why] if film.why else []
+        n, bad = stops(film, 60, 72) if kind == 'stops' else drops(film, 20, 71) if kind == 'drops' else edges(film, 2)
+        if kind == 'stops':
+            n += film.kinds['home by hand']
+        out['n'], out['text'] = n, dict(stops='stops', drops='dropped jobs').get(kind, 'new starts between two records')
+        out['bad'] += bad
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -1012,6 +1041,7 @@ def main():
     if 'Motors' in names and long:  # the short test has its one motor in FILM
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
+        J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
     J += [(c, 'queue', long, bool(show)) for c in names]
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
@@ -1024,6 +1054,8 @@ def main():
                 )
             elif r['what'].startswith('full'):
                 print(f"Motors{r['what'][4:]} in its real size, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'].startswith('several'):
+                print(f"Motors, three motors in the list: {r['n']} {r['text']}, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'queue':
                 print(f"{r['cell']}: the list of work {r['text']}")
             else:

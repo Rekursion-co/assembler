@@ -1283,7 +1283,12 @@ class Cell:
 
     def quiet(s, m):
         """Nobody else in the cell has work in his hands."""
-        return all(o is m or not o.job or s.staying(o) for o in s.m.values())
+        return all(o is m or not o.job or s.staying(o) or s.held(o) for o in s.m.values())
+
+    @staticmethod
+    def held(o):
+        """It stands and waits for Go on or Drop: a person may come in, and it does not go on by itself afterwards."""
+        return bool(o.hold) and o.state == 'READY' and not o.moving
 
     @staticmethod
     def staying(o):
@@ -1295,7 +1300,13 @@ class Cell:
         if s.visit is None:
             m.doing = QUIET
             if s.quiet(m):
-                s.visit = dict(unit=m, say=r['say'], opened=False, done=False)
+                s.visit = dict(
+                    unit=m,
+                    say=r['say'],
+                    opened=False,
+                    done=False,
+                    held={o.unit for o in s.m.values() if o.unit != 'hall' and s.held(o)},
+                )
                 m.release = False
             return False
         v = s.visit
@@ -1330,7 +1341,7 @@ class Cell:
             m.looked_at = set(m.cfg['axes'])  # and has seen that nothing was pushed
 
     def after(s, m, was):
-        if s.visit and s.visit['opened'] and m.job:
+        if s.visit and s.visit['opened'] and m.job and m.unit not in s.visit['held']:
             m.hold = ''
             m.refs = [] if m.k else m.refs
             m.check = {n: w for n, w in m.check.items() if 'power was away' not in w}

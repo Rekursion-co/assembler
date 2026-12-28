@@ -230,7 +230,10 @@ class Shop:
         s.cell.visit = None
         if 'hall' in s.cell.m:
             s.cell.m['hall'].hold = ''  # air and heat hold no piece: nothing to look at
-        s.home = dict(nr=r['nr'], units=[m.unit for m in M], asked=False, places=s.places(r))
+        old = (
+            s.home['places'] + ' and ' if s.home and not s.home['asked'] else ''
+        )  # nobody has taken out the pieces of the one before
+        s.home = dict(nr=r['nr'], units=[m.unit for m in M], asked=False, places=old + s.places(r))
         for m in M:
             m.re, m.run, m.tau = None, None, 0.0
             m.drop()
@@ -270,10 +273,13 @@ class Shop:
                 h['asked'] = True
             return
         for m in M:
-            if m.job or m.state != 'READY' or s.cell.visit or m.hand or m.stray:
+            if s.cell.visit or m.hand or m.stray:
                 return
-            if s.stays(m):
+            nr = (m.spec or {}).get('nr') if m.job else None
+            if s.stays(m) or nr not in (None, h['nr']):  # it stands in the work of another motor and waits for Go on
                 continue
+            if m.job or m.state != 'READY':
+                return
             if all(abs(z) < 0.1 for n, z in m.goal.items() if not s.cell.q['units'][m.unit][n].get('feed')):
                 continue
             spec = m.way_home()
