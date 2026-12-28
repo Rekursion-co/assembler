@@ -172,7 +172,7 @@ no,name,group,make,material,size,kg,usd,note
 171,Filter nut 2,base,buy,nut M6,12x12x6,0.0025,0.05,
 172,Radiator,base,buy,radiator 120 mm,120x28x120,0.5,28.88,
 173,Radiator fan,base,buy,M36F,108x39x108,0.12,20.3,
-174,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay"
+174,Cabinet,base,buy,cabinet flat,112x700x400,14.0,116.3,"drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below"
 175,Housing left,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
 176,Housing right,base,sheet,EN AW-5754,16x816x436,1.9582,,sheet
 177,Housing back,base,sheet,EN AW-5754,1496x15.5x436,2.7327,,sheet
@@ -230,3 +230,9 @@ no,name,group,make,material,size,kg,usd,note
 229,Housing filter cover,base,sheet,EN AW-5754,138x2x364,0.2682,,its screws stay in it
 230,Filter cover bar,base,bar,EN AW-6082,132x8x16,0.0456,,
 231,Filter cover bar 2,base,bar,EN AW-6082,132x8x16,0.0456,,
+232,Cable bar,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+233,Cable bar 2,base,bar,EN AW-6082,20x68x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+234,Cable foam,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+235,Cable foam 2,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+236,Cable foam 3,base,buy,foam strip 25x20,20x60x25,0.004,0.6,
+237,Cable foam 4,base,buy,foam strip 25x20,20x60x25,0.004,0.6,

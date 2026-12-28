@@ -170,6 +170,34 @@ def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far,
     return lock, k
 
 
+FOAM = 25.0  # a strip of foam is 25 mm high and 20 mm deep
+
+
+def cable_entry(c, wall, place, wide, layers, thick, through=()):
+    """Opening for the cables that come into a cell from outside, with strips of soft foam between two bars. The cables lie between the strips.
+
+    place: the middle of the opening on that face of the wall where the bars stand, u along the bars, v up, w away from the wall. thick: of the wall.
+    through: (part, from, to) of other sheets with the same opening, measured along w. The strips fill the opening without cables. With them
+    they are pressed together by up to a third. The upper bar comes off, so plugs up to the size of the opening go through.
+    """
+    h = layers * FOAM / 2
+    for n, a, b in ((wall, -thick - 1, 1), *through):
+        c.names[n]['cut'].append(place.box(-wide / 2, wide / 2, -h, h, a, b))
+    bars = []
+    for s in (-1, 1):
+        v = sorted((s * h, s * (h + 10)))
+        q = c.add('Cable bar', 'base', place.box(-wide / 2 - 4, wide / 2 + 4, *v, 0, 20), 'bar', 'EN AW-6082', note='The upper one comes off: lay the cables between the strips of foam, then screw it on again')  # fmt: skip
+        for u in (-wide / 2 + 3, wide / 2 - 3):
+            c.screw('M3', 10, place.point(u, s * (h + 5), -thick), place.way('w'), [wall, q])
+        bars.append(q)
+    under = bars[0]
+    for i in range(layers):
+        f = c.buy('Cable foam', 'base', place.box(-wide / 2, wide / 2, i * FOAM - h, (i + 1) * FOAM - h, 0, 20), 'foam strip 25x20')  # fmt: skip
+        c.hold(f, under, 'clamped between the two bars')
+        under = f
+    return bars
+
+
 class Cell:
     def __init__(self):
         self.parts, self.screws, self.held, self.axes, self.names = [], [], [], [], {}

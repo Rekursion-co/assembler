@@ -1152,26 +1152,26 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1151,246,Chip rack,85,make,29,25,0,+z,9,6,no,bore,,,,,
 1152,246,Chip rack,85,make,213,25,0,+z,9,6,no,bore,,,,,
 1153,247,Chip inlet,86,make,19,0,19,+y,35,56.5,yes,bore,,,,,
-1154,251,Chip bin slide,90,make,106.5,68.5,15,+y,3.3,1.5,no,bore,,,H7,,Rivets strap
-1155,251,Chip bin slide,90,make,120.5,68.5,15,+y,3.3,1.5,no,bore,,,H7,,Rivets strap
+1154,251,Chip bin slide,90,make,106.5,68.5,15,+y,3.3,1.5,no,bore,,,,,Rivets strap
+1155,251,Chip bin slide,90,make,120.5,68.5,15,+y,3.3,1.5,no,bore,,,,,Rivets strap
 1156,254,Suction case,91,make,0,103,30,+x,4.5,1.5,yes,clearance,,,,341,Suction motor plate
 1157,254,Suction case,91,make,0,103,150,+x,4.5,1.5,yes,clearance,,,,342,Suction motor plate
-1158,254,Suction case,91,make,0,159,30,+x,3.3,1.5,no,bore,,,H7,,Rivets inlet
-1159,254,Suction case,91,make,0,159,90,+x,3.3,1.5,no,bore,,,H7,,Rivets inlet
-1160,254,Suction case,91,make,0,159,150,+x,3.3,1.5,no,bore,,,H7,,Rivets inlet
-1161,254,Suction case,91,make,232.5,159,30,+x,3.3,1.5,no,bore,,,H7,,Rivets inlet 2
-1162,254,Suction case,91,make,232.5,159,90,+x,3.3,1.5,no,bore,,,H7,,Rivets inlet 2
-1163,254,Suction case,91,make,232.5,159,150,+x,3.3,1.5,no,bore,,,H7,,Rivets inlet 2
+1158,254,Suction case,91,make,0,159,30,+x,3.3,1.5,no,bore,,,,,Rivets inlet
+1159,254,Suction case,91,make,0,159,90,+x,3.3,1.5,no,bore,,,,,Rivets inlet
+1160,254,Suction case,91,make,0,159,150,+x,3.3,1.5,no,bore,,,,,Rivets inlet
+1161,254,Suction case,91,make,232.5,159,30,+x,3.3,1.5,no,bore,,,,,Rivets inlet 2
+1162,254,Suction case,91,make,232.5,159,90,+x,3.3,1.5,no,bore,,,,,Rivets inlet 2
+1163,254,Suction case,91,make,232.5,159,150,+x,3.3,1.5,no,bore,,,,,Rivets inlet 2
 1164,254,Suction case,91,make,234,103,30,-x,4.5,1.5,yes,clearance,,,,343,Suction motor plate
 1165,254,Suction case,91,make,234,103,150,-x,4.5,1.5,yes,clearance,,,,344,Suction motor plate
-1166,254,Suction case,91,make,16,0,16,+y,7,1.5,no,bore,,,H7,,Suction nut
-1167,254,Suction case,91,make,16,0,164,+y,7,1.5,no,bore,,,H7,,Suction nut 2
-1168,254,Suction case,91,make,218,0,16,+y,7,1.5,no,bore,,,H7,,Suction nut 3
-1169,254,Suction case,91,make,218,0,164,+y,7,1.5,no,bore,,,H7,,Suction nut 4
-1170,254,Suction case,91,make,48,119,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1171,254,Suction case,91,make,48,139,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1172,254,Suction case,91,make,48,219,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1173,254,Suction case,91,make,70,93,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
+1166,254,Suction case,91,make,16,0,16,+y,7,1.5,no,bore,,,,,Suction nut
+1167,254,Suction case,91,make,16,0,164,+y,7,1.5,no,bore,,,,,Suction nut 2
+1168,254,Suction case,91,make,218,0,16,+y,7,1.5,no,bore,,,,,Suction nut 3
+1169,254,Suction case,91,make,218,0,164,+y,7,1.5,no,bore,,,,,Suction nut 4
+1170,254,Suction case,91,make,48,119,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1171,254,Suction case,91,make,48,139,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1172,254,Suction case,91,make,48,219,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1173,254,Suction case,91,make,70,93,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
 1174,254,Suction case,91,make,75,25,178.5,+z,10,1.5,no,bore,,,,,
 1175,254,Suction case,91,make,75,39,178.5,+z,10,1.5,no,bore,,,,,
 1176,254,Suction case,91,make,75,53,178.5,+z,10,1.5,no,bore,,,,,
@@ -1200,20 +1200,20 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1199,254,Suction case,91,make,159,39,178.5,+z,10,1.5,no,bore,,,,,
 1200,254,Suction case,91,make,159,53,178.5,+z,10,1.5,no,bore,,,,,
 1201,254,Suction case,91,make,159,67,178.5,+z,10,1.5,no,bore,,,,,
-1202,254,Suction case,91,make,164,93,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1203,254,Suction case,91,make,186,119,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1204,254,Suction case,91,make,186,139,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1205,254,Suction case,91,make,186,219,178.5,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
+1202,254,Suction case,91,make,164,93,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1203,254,Suction case,91,make,186,119,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1204,254,Suction case,91,make,186,139,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1205,254,Suction case,91,make,186,219,178.5,+z,3.3,1.5,no,bore,,,,,Rivets outlet
 1206,255,Suction nut,,"bought, must have it",3.5,0,3.5,+y,4.2,10,no,thread,M5,10,,337,Chip rack
 1207,256,Suction nut 2,,"bought, must have it",3.5,0,3.5,+y,4.2,10,no,thread,M5,10,,338,Chip rack
 1208,257,Suction nut 3,,"bought, must have it",3.5,0,3.5,+y,4.2,10,no,thread,M5,10,,339,Chip rack
 1209,258,Suction nut 4,,"bought, must have it",3.5,0,3.5,+y,4.2,10,no,thread,M5,10,,340,Chip rack
-1210,262,Suction inlet,93,make,0,19,28,+x,3.3,3,no,bore,,,H7,,Rivets inlet
-1211,262,Suction inlet,93,make,0,19,88,+x,3.3,3,no,bore,,,H7,,Rivets inlet
-1212,262,Suction inlet,93,make,0,19,148,+x,3.3,3,no,bore,,,H7,,Rivets inlet
-1213,262,Suction inlet,93,make,228,19,28,+x,3.3,3,no,bore,,,H7,,Rivets inlet 2
-1214,262,Suction inlet,93,make,228,19,88,+x,3.3,3,no,bore,,,H7,,Rivets inlet 2
-1215,262,Suction inlet,93,make,228,19,148,+x,3.3,3,no,bore,,,H7,,Rivets inlet 2
+1210,262,Suction inlet,93,make,0,19,28,+x,3.3,3,no,bore,,,,,Rivets inlet
+1211,262,Suction inlet,93,make,0,19,88,+x,3.3,3,no,bore,,,,,Rivets inlet
+1212,262,Suction inlet,93,make,0,19,148,+x,3.3,3,no,bore,,,,,Rivets inlet
+1213,262,Suction inlet,93,make,228,19,28,+x,3.3,3,no,bore,,,,,Rivets inlet 2
+1214,262,Suction inlet,93,make,228,19,88,+x,3.3,3,no,bore,,,,,Rivets inlet 2
+1215,262,Suction inlet,93,make,228,19,148,+x,3.3,3,no,bore,,,,,Rivets inlet 2
 1216,262,Suction inlet,93,make,115.5,0,88,+y,73,14,no,bore,,,,,
 1217,265,Suction motor plate,94,make,0,4,28,+x,3.3,10.9,no,thread,M4,9.5,,341,Suction case
 1218,265,Suction motor plate,94,make,0,4,148,+x,3.3,10.9,no,thread,M4,9.5,,342,Suction case
@@ -1237,122 +1237,130 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 1236,267,Suction wheel,95,make,59,29,59,+y,82,3,no,bore,,,,,"free for Suction inlet, 3 play"
 1237,267,Suction wheel,95,make,59,32,59,+y,82,7,no,bore,,,,,"free for Suction inlet, 3 play"
 1238,268,Suction washer,96,make,11,2,11,-y,5.5,2,yes,clearance,,,,349,Suction motor
-1239,270,Suction outlet,97,make,6,31,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1240,270,Suction outlet,97,make,6,51,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1241,270,Suction outlet,97,make,6,131,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1242,270,Suction outlet,97,make,28,5,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1243,270,Suction outlet,97,make,122,5,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1244,270,Suction outlet,97,make,144,31,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1245,270,Suction outlet,97,make,144,51,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
-1246,270,Suction outlet,97,make,144,131,0,+z,3.3,1.5,no,bore,,,H7,,Rivets outlet
+1239,270,Suction outlet,97,make,6,31,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1240,270,Suction outlet,97,make,6,51,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1241,270,Suction outlet,97,make,6,131,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1242,270,Suction outlet,97,make,28,5,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1243,270,Suction outlet,97,make,122,5,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1244,270,Suction outlet,97,make,144,31,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1245,270,Suction outlet,97,make,144,51,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
+1246,270,Suction outlet,97,make,144,131,0,+z,3.3,1.5,no,bore,,,,,Rivets outlet
 1247,273,Cabinet foot,98,make,20,25,0,+z,9,3,no,bore,,,,,
 1248,273,Cabinet foot,98,make,20,683,0,+z,9,3,no,bore,,,,,
 1249,273,Cabinet foot,98,make,88,25,0,+z,9,3,no,bore,,,,,
 1250,273,Cabinet foot,98,make,88,683,0,+z,9,3,no,bore,,,,,
 1251,275,Housing left,100,make,0,22,54,+x,10,1.5,yes,bore,,,,,"free for Air hose, 2 play"
-1252,279,Housing back left,104,make,38,0,56,+y,6,3,yes,bore,,,H7,,Door nut
-1253,279,Housing back left,104,make,78,0,56,+y,6,3,yes,bore,,,H7,,Door nut 2
-1254,279,Housing back left,104,make,132,0,13,+y,4.5,3,yes,clearance,,,,378,Pivot block 2
-1255,279,Housing back left,104,make,132,0,745,+y,4.5,3,yes,clearance,,,,374,Pivot block
-1256,279,Housing back left,104,make,142,0,13,+y,4.5,3,yes,clearance,,,,380,Pivot block 2
-1257,279,Housing back left,104,make,142,0,745,+y,4.5,3,yes,clearance,,,,376,Pivot block
-1258,282,Housing back high,107,make,41,0,10,+y,4.5,3,yes,clearance,,,,350,Hinge bar
-1259,282,Housing back high,107,make,131,0,10,+y,4.5,3,yes,clearance,,,,351,Hinge bar
-1260,282,Housing back high,107,make,381,0,10,+y,4.5,3,yes,clearance,,,,358,Hinge bar 2
-1261,282,Housing back high,107,make,471,0,10,+y,4.5,3,yes,clearance,,,,359,Hinge bar 2
-1262,283,Pallet hatch,,"bought, must have it",36.5,6,160.5,-y,3.4,6,yes,clearance,,,,353,Hatch hinge leaf and Hinge nut
-1263,283,Pallet hatch,,"bought, must have it",86.5,6,160.5,-y,3.4,6,yes,clearance,,,,355,Hatch hinge leaf and Hinge nut 2
-1264,283,Pallet hatch,,"bought, must have it",136.5,6,160.5,-y,3.4,6,yes,clearance,,,,357,Hatch hinge leaf and Hinge nut 3
-1265,283,Pallet hatch,,"bought, must have it",242.5,0,12,+y,4.5,6,yes,clearance,,,,372,Pallet key arm
-1266,283,Pallet hatch,,"bought, must have it",270.5,0,12,+y,4.5,6,yes,clearance,,,,373,Pallet key arm
-1267,283,Pallet hatch,,"bought, must have it",376.5,6,160.5,-y,3.4,6,yes,clearance,,,,361,Hatch hinge leaf 2 and Hinge nut 4
-1268,283,Pallet hatch,,"bought, must have it",426.5,6,160.5,-y,3.4,6,yes,clearance,,,,363,Hatch hinge leaf 2 and Hinge nut 5
-1269,283,Pallet hatch,,"bought, must have it",476.5,6,160.5,-y,3.4,6,yes,clearance,,,,365,Hatch hinge leaf 2 and Hinge nut 6
-1270,284,Hinge bar,108,make,10,7,5.5,-y,2.5,7,yes,thread,M3,7,,352,Hatch hinge
-1271,284,Hinge bar,108,make,15,0,5.5,+y,3.3,7,yes,thread,M4,7,,350,Housing back high
-1272,284,Hinge bar,108,make,60,7,5.5,-y,2.5,7,yes,thread,M3,7,,354,Hatch hinge
-1273,284,Hinge bar,108,make,105,0,5.5,+y,3.3,7,yes,thread,M4,7,,351,Housing back high
-1274,284,Hinge bar,108,make,110,7,5.5,-y,2.5,7,yes,thread,M3,7,,356,Hatch hinge
-1275,285,Hatch hinge,,"bought, must have it",10,2,5.5,-y,3.4,2,yes,clearance,,,,352,Hinge bar
-1276,285,Hatch hinge,,"bought, must have it",60,2,5.5,-y,3.4,2,yes,clearance,,,,354,Hinge bar
-1277,285,Hatch hinge,,"bought, must have it",110,2,5.5,-y,3.4,2,yes,clearance,,,,356,Hinge bar
-1278,286,Hatch hinge leaf,,"bought, must have it",10,2,6.5,-y,3.4,2,yes,clearance,,,,353,Pallet hatch and Hinge nut
-1279,286,Hatch hinge leaf,,"bought, must have it",60,2,6.5,-y,3.4,2,yes,clearance,,,,355,Pallet hatch and Hinge nut 2
-1280,286,Hatch hinge leaf,,"bought, must have it",110,2,6.5,-y,3.4,2,yes,clearance,,,,357,Pallet hatch and Hinge nut 3
-1281,287,Hinge nut,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,353,Hatch hinge leaf and Pallet hatch
-1282,288,Hinge nut 2,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,355,Hatch hinge leaf and Pallet hatch
-1283,289,Hinge nut 3,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,357,Hatch hinge leaf and Pallet hatch
-1284,290,Hinge bar 2,108,make,10,7,5.5,-y,2.5,7,yes,thread,M3,7,,360,Hatch hinge 2
-1285,290,Hinge bar 2,108,make,15,0,5.5,+y,3.3,7,yes,thread,M4,7,,358,Housing back high
-1286,290,Hinge bar 2,108,make,60,7,5.5,-y,2.5,7,yes,thread,M3,7,,362,Hatch hinge 2
-1287,290,Hinge bar 2,108,make,105,0,5.5,+y,3.3,7,yes,thread,M4,7,,359,Housing back high
-1288,290,Hinge bar 2,108,make,110,7,5.5,-y,2.5,7,yes,thread,M3,7,,364,Hatch hinge 2
-1289,291,Hatch hinge 2,,"bought, must have it",10,2,5.5,-y,3.4,2,yes,clearance,,,,360,Hinge bar 2
-1290,291,Hatch hinge 2,,"bought, must have it",60,2,5.5,-y,3.4,2,yes,clearance,,,,362,Hinge bar 2
-1291,291,Hatch hinge 2,,"bought, must have it",110,2,5.5,-y,3.4,2,yes,clearance,,,,364,Hinge bar 2
-1292,292,Hatch hinge leaf 2,,"bought, must have it",10,2,6.5,-y,3.4,2,yes,clearance,,,,361,Pallet hatch and Hinge nut 4
-1293,292,Hatch hinge leaf 2,,"bought, must have it",60,2,6.5,-y,3.4,2,yes,clearance,,,,363,Pallet hatch and Hinge nut 5
-1294,292,Hatch hinge leaf 2,,"bought, must have it",110,2,6.5,-y,3.4,2,yes,clearance,,,,365,Pallet hatch and Hinge nut 6
-1295,293,Hinge nut 4,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,361,Hatch hinge leaf 2 and Pallet hatch
-1296,294,Hinge nut 5,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,363,Hatch hinge leaf 2 and Pallet hatch
-1297,295,Hinge nut 6,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,365,Hatch hinge leaf 2 and Pallet hatch
-1298,296,Pallet lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,368,Pallet lock plate
-1299,296,Pallet lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,369,Pallet lock plate
-1300,296,Pallet lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,366,Pallet lock plate
-1301,296,Pallet lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,367,Pallet lock plate
-1302,297,Pallet lock plate,109,make,5.3,11,17,-z,4.2,12.6,no,thread,M5,11,,368,Pallet lock
-1303,297,Pallet lock plate,109,make,5.3,41,17,-z,4.2,12.6,no,thread,M5,11,,369,Pallet lock
-1304,297,Pallet lock plate,109,make,149.3,11,17,-z,4.2,12.6,no,thread,M5,11,,366,Pallet lock
-1305,297,Pallet lock plate,109,make,149.3,41,17,-z,4.2,12.6,no,thread,M5,11,,367,Pallet lock
-1306,298,Pallet key arm,110,make,6,0,79,+y,3.3,12.4,no,thread,M4,11,,372,Pallet hatch
-1307,298,Pallet key arm,110,make,20,57,7.5,+y,3.3,8,yes,thread,M4,8,,370,Pallet lock key
-1308,298,Pallet key arm,110,make,20,57,37.5,+y,3.3,8,yes,thread,M4,8,,371,Pallet lock key
-1309,298,Pallet key arm,110,make,20,57,14,+y,3,5.1,no,bore,,,N7,,Pallet lock key pin
-1310,298,Pallet key arm,110,make,20,57,31,+y,3,5.1,no,bore,,,N7,,Pallet lock key pin 2
-1311,298,Pallet key arm,110,make,34,0,79,+y,3.3,12.4,no,thread,M4,11,,373,Pallet hatch
-1312,299,Pallet lock key,,"bought, must have it",10,43.4,5,+y,4.5,6,yes,clearance,,,,370,Pallet key arm
-1313,299,Pallet lock key,,"bought, must have it",10,43.4,35,+y,4.5,6,yes,clearance,,,,371,Pallet key arm
-1314,302,Chip hatch,,"bought, must have it",14,0,14.5,+y,4.5,6,yes,clearance,,,,379,Pivot ear 2
-1315,302,Chip hatch,,"bought, must have it",14,0,699.5,+y,4.5,6,yes,clearance,,,,375,Pivot ear
-1316,302,Chip hatch,,"bought, must have it",24,0,14.5,+y,4.5,6,yes,clearance,,,,381,Pivot ear 2
-1317,302,Chip hatch,,"bought, must have it",24,0,699.5,+y,4.5,6,yes,clearance,,,,377,Pivot ear
-1318,302,Chip hatch,,"bought, must have it",269.5,0,357,+y,4.5,6,yes,clearance,,,,386,Chip lock key and Chip key bar
-1319,302,Chip hatch,,"bought, must have it",299.5,0,357,+y,4.5,6,yes,clearance,,,,387,Chip lock key and Chip key bar
-1320,303,Pivot block,111,make,16,0,7,+y,3.3,11.4,no,thread,M4,10,,374,Housing back left
-1321,303,Pivot block,111,make,26,0,7,+y,3.3,11.4,no,thread,M4,10,,376,Housing back left
-1322,303,Pivot block,111,make,7,12,0,+z,5,14,yes,bore,,,N7,,Pivot pin
-1323,304,Pivot ear,112,make,16,0,15.5,+y,3.3,12,yes,thread,M4,12,,375,Chip hatch
-1324,304,Pivot ear,112,make,26,0,15.5,+y,3.3,12,yes,thread,M4,12,,377,Chip hatch
-1325,304,Pivot ear,112,make,7,5,0,+z,5,31,yes,bore,,,G7,,Pivot pin
-1326,306,Pivot block 2,111,make,16,0,7,+y,3.3,11.4,no,thread,M4,10,,378,Housing back left
-1327,306,Pivot block 2,111,make,26,0,7,+y,3.3,11.4,no,thread,M4,10,,380,Housing back left
-1328,306,Pivot block 2,111,make,7,12,0,+z,5,14,yes,bore,,,N7,,Pivot pin 2
-1329,307,Pivot ear 2,112,make,16,0,15.5,+y,3.3,12,yes,thread,M4,12,,379,Chip hatch
-1330,307,Pivot ear 2,112,make,26,0,15.5,+y,3.3,12,yes,thread,M4,12,,381,Chip hatch
-1331,307,Pivot ear 2,112,make,7,5,0,+z,5,31,yes,bore,,,G7,,Pivot pin 2
-1332,309,Chip lock,,"bought, must have it",44,6,42.6,-x,5.5,35,yes,clearance,,,,384,Chip lock plate
-1333,309,Chip lock,,"bought, must have it",44,6,186.6,-x,5.5,35,yes,clearance,,,,382,Chip lock plate
-1334,309,Chip lock,,"bought, must have it",44,36,42.6,-x,5.5,35,yes,clearance,,,,385,Chip lock plate
-1335,309,Chip lock,,"bought, must have it",44,36,186.6,-x,5.5,35,yes,clearance,,,,383,Chip lock plate
-1336,310,Chip lock plate,113,make,17,6,5.3,-x,4.2,12.6,no,thread,M5,11,,384,Chip lock
-1337,310,Chip lock plate,113,make,17,6,149.3,-x,4.2,12.6,no,thread,M5,11,,382,Chip lock
-1338,310,Chip lock plate,113,make,17,36,5.3,-x,4.2,12.6,no,thread,M5,11,,385,Chip lock
-1339,310,Chip lock plate,113,make,17,36,149.3,-x,4.2,12.6,no,thread,M5,11,,383,Chip lock
-1340,311,Chip key bar,114,make,5,0,10,+y,3.3,10,yes,thread,M4,10,,386,Chip lock key and Chip hatch
-1341,311,Chip key bar,114,make,11.5,0,10,+y,3,5.1,no,bore,,,N7,,Chip lock key pin
-1342,311,Chip key bar,114,make,28.5,0,10,+y,3,5.1,no,bore,,,N7,,Chip lock key pin 2
-1343,311,Chip key bar,114,make,35,0,10,+y,3.3,10,yes,thread,M4,10,,387,Chip lock key and Chip hatch
-1344,312,Chip lock key,,"bought, must have it",5,42.9,10,+y,4.5,6,yes,clearance,,,,386,Chip hatch and Chip key bar
-1345,312,Chip lock key,,"bought, must have it",35,42.9,10,+y,4.5,6,yes,clearance,,,,387,Chip hatch and Chip key bar
-1346,315,Cabinet door,115,make,37,0,700,+y,3.3,2,yes,bore,,,H7,,Rivets door
-1347,315,Cabinet door,115,make,37,0,713,+y,3.3,2,yes,bore,,,H7,,Rivets door
-1348,315,Cabinet door,115,make,37,2,12,-y,4.5,2,yes,clearance,,,,388,Door nut
-1349,315,Cabinet door,115,make,77,0,700,+y,3.3,2,yes,bore,,,H7,,Rivets door 2
-1350,315,Cabinet door,115,make,77,0,713,+y,3.3,2,yes,bore,,,H7,,Rivets door 2
-1351,315,Cabinet door,115,make,77,2,12,-y,4.5,2,yes,clearance,,,,389,Door nut 2
-1352,316,Door tongue,116,make,10,4.5,6,+y,3.3,1.5,no,bore,,,H7,,Rivets door
-1353,316,Door tongue,116,make,10,4.5,19,+y,3.3,1.5,no,bore,,,H7,,Rivets door
-1354,318,Door nut,,"bought, must have it",3,11,3,-y,3.3,8,no,thread,M4,8,,388,Cabinet door
-1355,319,Door tongue 2,116,make,10,4.5,6,+y,3.3,1.5,no,bore,,,H7,,Rivets door 2
-1356,319,Door tongue 2,116,make,10,4.5,19,+y,3.3,1.5,no,bore,,,H7,,Rivets door 2
-1357,321,Door nut 2,,"bought, must have it",3,11,3,-y,3.3,8,no,thread,M4,8,,389,Cabinet door
+1252,275,Housing left,100,make,1.5,460,5,-x,3.4,1.5,yes,clearance,,,,390,Cable bar
+1253,275,Housing left,100,make,1.5,460,65,-x,3.4,1.5,yes,clearance,,,,392,Cable bar 2
+1254,275,Housing left,100,make,1.5,514,5,-x,3.4,1.5,yes,clearance,,,,391,Cable bar
+1255,275,Housing left,100,make,1.5,514,65,-x,3.4,1.5,yes,clearance,,,,393,Cable bar 2
+1256,279,Housing back left,104,make,38,0,63,+y,6,3,yes,bore,,,,,Door nut
+1257,279,Housing back left,104,make,78,0,63,+y,6,3,yes,bore,,,,,Door nut 2
+1258,279,Housing back left,104,make,132,0,20,+y,4.5,3,yes,clearance,,,,378,Pivot block 2
+1259,279,Housing back left,104,make,132,0,752,+y,4.5,3,yes,clearance,,,,374,Pivot block
+1260,279,Housing back left,104,make,142,0,20,+y,4.5,3,yes,clearance,,,,380,Pivot block 2
+1261,279,Housing back left,104,make,142,0,752,+y,4.5,3,yes,clearance,,,,376,Pivot block
+1262,282,Housing back high,107,make,41,0,10,+y,4.5,3,yes,clearance,,,,350,Hinge bar
+1263,282,Housing back high,107,make,131,0,10,+y,4.5,3,yes,clearance,,,,351,Hinge bar
+1264,282,Housing back high,107,make,381,0,10,+y,4.5,3,yes,clearance,,,,358,Hinge bar 2
+1265,282,Housing back high,107,make,471,0,10,+y,4.5,3,yes,clearance,,,,359,Hinge bar 2
+1266,283,Pallet hatch,,"bought, must have it",36.5,6,160.5,-y,3.4,6,yes,clearance,,,,353,Hatch hinge leaf and Hinge nut
+1267,283,Pallet hatch,,"bought, must have it",86.5,6,160.5,-y,3.4,6,yes,clearance,,,,355,Hatch hinge leaf and Hinge nut 2
+1268,283,Pallet hatch,,"bought, must have it",136.5,6,160.5,-y,3.4,6,yes,clearance,,,,357,Hatch hinge leaf and Hinge nut 3
+1269,283,Pallet hatch,,"bought, must have it",242.5,0,12,+y,4.5,6,yes,clearance,,,,372,Pallet key arm
+1270,283,Pallet hatch,,"bought, must have it",270.5,0,12,+y,4.5,6,yes,clearance,,,,373,Pallet key arm
+1271,283,Pallet hatch,,"bought, must have it",376.5,6,160.5,-y,3.4,6,yes,clearance,,,,361,Hatch hinge leaf 2 and Hinge nut 4
+1272,283,Pallet hatch,,"bought, must have it",426.5,6,160.5,-y,3.4,6,yes,clearance,,,,363,Hatch hinge leaf 2 and Hinge nut 5
+1273,283,Pallet hatch,,"bought, must have it",476.5,6,160.5,-y,3.4,6,yes,clearance,,,,365,Hatch hinge leaf 2 and Hinge nut 6
+1274,284,Hinge bar,108,make,10,7,5.5,-y,2.5,7,yes,thread,M3,7,,352,Hatch hinge
+1275,284,Hinge bar,108,make,15,0,5.5,+y,3.3,7,yes,thread,M4,7,,350,Housing back high
+1276,284,Hinge bar,108,make,60,7,5.5,-y,2.5,7,yes,thread,M3,7,,354,Hatch hinge
+1277,284,Hinge bar,108,make,105,0,5.5,+y,3.3,7,yes,thread,M4,7,,351,Housing back high
+1278,284,Hinge bar,108,make,110,7,5.5,-y,2.5,7,yes,thread,M3,7,,356,Hatch hinge
+1279,285,Hatch hinge,,"bought, must have it",10,2,5.5,-y,3.4,2,yes,clearance,,,,352,Hinge bar
+1280,285,Hatch hinge,,"bought, must have it",60,2,5.5,-y,3.4,2,yes,clearance,,,,354,Hinge bar
+1281,285,Hatch hinge,,"bought, must have it",110,2,5.5,-y,3.4,2,yes,clearance,,,,356,Hinge bar
+1282,286,Hatch hinge leaf,,"bought, must have it",10,2,6.5,-y,3.4,2,yes,clearance,,,,353,Pallet hatch and Hinge nut
+1283,286,Hatch hinge leaf,,"bought, must have it",60,2,6.5,-y,3.4,2,yes,clearance,,,,355,Pallet hatch and Hinge nut 2
+1284,286,Hatch hinge leaf,,"bought, must have it",110,2,6.5,-y,3.4,2,yes,clearance,,,,357,Pallet hatch and Hinge nut 3
+1285,287,Hinge nut,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,353,Hatch hinge leaf and Pallet hatch
+1286,288,Hinge nut 2,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,355,Hatch hinge leaf and Pallet hatch
+1287,289,Hinge nut 3,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,357,Hatch hinge leaf and Pallet hatch
+1288,290,Hinge bar 2,108,make,10,7,5.5,-y,2.5,7,yes,thread,M3,7,,360,Hatch hinge 2
+1289,290,Hinge bar 2,108,make,15,0,5.5,+y,3.3,7,yes,thread,M4,7,,358,Housing back high
+1290,290,Hinge bar 2,108,make,60,7,5.5,-y,2.5,7,yes,thread,M3,7,,362,Hatch hinge 2
+1291,290,Hinge bar 2,108,make,105,0,5.5,+y,3.3,7,yes,thread,M4,7,,359,Housing back high
+1292,290,Hinge bar 2,108,make,110,7,5.5,-y,2.5,7,yes,thread,M3,7,,364,Hatch hinge 2
+1293,291,Hatch hinge 2,,"bought, must have it",10,2,5.5,-y,3.4,2,yes,clearance,,,,360,Hinge bar 2
+1294,291,Hatch hinge 2,,"bought, must have it",60,2,5.5,-y,3.4,2,yes,clearance,,,,362,Hinge bar 2
+1295,291,Hatch hinge 2,,"bought, must have it",110,2,5.5,-y,3.4,2,yes,clearance,,,,364,Hinge bar 2
+1296,292,Hatch hinge leaf 2,,"bought, must have it",10,2,6.5,-y,3.4,2,yes,clearance,,,,361,Pallet hatch and Hinge nut 4
+1297,292,Hatch hinge leaf 2,,"bought, must have it",60,2,6.5,-y,3.4,2,yes,clearance,,,,363,Pallet hatch and Hinge nut 5
+1298,292,Hatch hinge leaf 2,,"bought, must have it",110,2,6.5,-y,3.4,2,yes,clearance,,,,365,Pallet hatch and Hinge nut 6
+1299,293,Hinge nut 4,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,361,Hatch hinge leaf 2 and Pallet hatch
+1300,294,Hinge nut 5,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,363,Hatch hinge leaf 2 and Pallet hatch
+1301,295,Hinge nut 6,,"bought, must have it",3,4,3,-y,2.5,4,no,thread,M3,4,,365,Hatch hinge leaf 2 and Pallet hatch
+1302,296,Pallet lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,368,Pallet lock plate
+1303,296,Pallet lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,369,Pallet lock plate
+1304,296,Pallet lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,366,Pallet lock plate
+1305,296,Pallet lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,367,Pallet lock plate
+1306,297,Pallet lock plate,109,make,5.3,11,17,-z,4.2,12.6,no,thread,M5,11,,368,Pallet lock
+1307,297,Pallet lock plate,109,make,5.3,41,17,-z,4.2,12.6,no,thread,M5,11,,369,Pallet lock
+1308,297,Pallet lock plate,109,make,149.3,11,17,-z,4.2,12.6,no,thread,M5,11,,366,Pallet lock
+1309,297,Pallet lock plate,109,make,149.3,41,17,-z,4.2,12.6,no,thread,M5,11,,367,Pallet lock
+1310,298,Pallet key arm,110,make,6,0,79,+y,3.3,12.4,no,thread,M4,11,,372,Pallet hatch
+1311,298,Pallet key arm,110,make,20,57,7.5,+y,3.3,8,yes,thread,M4,8,,370,Pallet lock key
+1312,298,Pallet key arm,110,make,20,57,37.5,+y,3.3,8,yes,thread,M4,8,,371,Pallet lock key
+1313,298,Pallet key arm,110,make,20,57,14,+y,3,5.1,no,bore,,,N7,,Pallet lock key pin
+1314,298,Pallet key arm,110,make,20,57,31,+y,3,5.1,no,bore,,,N7,,Pallet lock key pin 2
+1315,298,Pallet key arm,110,make,34,0,79,+y,3.3,12.4,no,thread,M4,11,,373,Pallet hatch
+1316,299,Pallet lock key,,"bought, must have it",10,43.4,5,+y,4.5,6,yes,clearance,,,,370,Pallet key arm
+1317,299,Pallet lock key,,"bought, must have it",10,43.4,35,+y,4.5,6,yes,clearance,,,,371,Pallet key arm
+1318,302,Chip hatch,,"bought, must have it",14,0,14.5,+y,4.5,6,yes,clearance,,,,379,Pivot ear 2
+1319,302,Chip hatch,,"bought, must have it",14,0,699.5,+y,4.5,6,yes,clearance,,,,375,Pivot ear
+1320,302,Chip hatch,,"bought, must have it",24,0,14.5,+y,4.5,6,yes,clearance,,,,381,Pivot ear 2
+1321,302,Chip hatch,,"bought, must have it",24,0,699.5,+y,4.5,6,yes,clearance,,,,377,Pivot ear
+1322,302,Chip hatch,,"bought, must have it",269.5,0,357,+y,4.5,6,yes,clearance,,,,386,Chip lock key and Chip key bar
+1323,302,Chip hatch,,"bought, must have it",299.5,0,357,+y,4.5,6,yes,clearance,,,,387,Chip lock key and Chip key bar
+1324,303,Pivot block,111,make,16,0,7,+y,3.3,11.4,no,thread,M4,10,,374,Housing back left
+1325,303,Pivot block,111,make,26,0,7,+y,3.3,11.4,no,thread,M4,10,,376,Housing back left
+1326,303,Pivot block,111,make,7,12,0,+z,5,14,yes,bore,,,N7,,Pivot pin
+1327,304,Pivot ear,112,make,16,0,15.5,+y,3.3,12,yes,thread,M4,12,,375,Chip hatch
+1328,304,Pivot ear,112,make,26,0,15.5,+y,3.3,12,yes,thread,M4,12,,377,Chip hatch
+1329,304,Pivot ear,112,make,7,5,0,+z,5,31,yes,bore,,,G7,,Pivot pin
+1330,306,Pivot block 2,111,make,16,0,7,+y,3.3,11.4,no,thread,M4,10,,378,Housing back left
+1331,306,Pivot block 2,111,make,26,0,7,+y,3.3,11.4,no,thread,M4,10,,380,Housing back left
+1332,306,Pivot block 2,111,make,7,12,0,+z,5,14,yes,bore,,,N7,,Pivot pin 2
+1333,307,Pivot ear 2,112,make,16,0,15.5,+y,3.3,12,yes,thread,M4,12,,379,Chip hatch
+1334,307,Pivot ear 2,112,make,26,0,15.5,+y,3.3,12,yes,thread,M4,12,,381,Chip hatch
+1335,307,Pivot ear 2,112,make,7,5,0,+z,5,31,yes,bore,,,G7,,Pivot pin 2
+1336,309,Chip lock,,"bought, must have it",44,6,42.6,-x,5.5,35,yes,clearance,,,,384,Chip lock plate
+1337,309,Chip lock,,"bought, must have it",44,6,186.6,-x,5.5,35,yes,clearance,,,,382,Chip lock plate
+1338,309,Chip lock,,"bought, must have it",44,36,42.6,-x,5.5,35,yes,clearance,,,,385,Chip lock plate
+1339,309,Chip lock,,"bought, must have it",44,36,186.6,-x,5.5,35,yes,clearance,,,,383,Chip lock plate
+1340,310,Chip lock plate,113,make,17,6,5.3,-x,4.2,12.6,no,thread,M5,11,,384,Chip lock
+1341,310,Chip lock plate,113,make,17,6,149.3,-x,4.2,12.6,no,thread,M5,11,,382,Chip lock
+1342,310,Chip lock plate,113,make,17,36,5.3,-x,4.2,12.6,no,thread,M5,11,,385,Chip lock
+1343,310,Chip lock plate,113,make,17,36,149.3,-x,4.2,12.6,no,thread,M5,11,,383,Chip lock
+1344,311,Chip key bar,114,make,5,0,10,+y,3.3,10,yes,thread,M4,10,,386,Chip lock key and Chip hatch
+1345,311,Chip key bar,114,make,11.5,0,10,+y,3,5.1,no,bore,,,N7,,Chip lock key pin
+1346,311,Chip key bar,114,make,28.5,0,10,+y,3,5.1,no,bore,,,N7,,Chip lock key pin 2
+1347,311,Chip key bar,114,make,35,0,10,+y,3.3,10,yes,thread,M4,10,,387,Chip lock key and Chip hatch
+1348,312,Chip lock key,,"bought, must have it",5,42.9,10,+y,4.5,6,yes,clearance,,,,386,Chip hatch and Chip key bar
+1349,312,Chip lock key,,"bought, must have it",35,42.9,10,+y,4.5,6,yes,clearance,,,,387,Chip hatch and Chip key bar
+1350,315,Cabinet door,115,make,37,0,700,+y,3.3,2,yes,bore,,,,,Rivets door
+1351,315,Cabinet door,115,make,37,0,713,+y,3.3,2,yes,bore,,,,,Rivets door
+1352,315,Cabinet door,115,make,37,2,12,-y,4.5,2,yes,clearance,,,,388,Door nut
+1353,315,Cabinet door,115,make,77,0,700,+y,3.3,2,yes,bore,,,,,Rivets door 2
+1354,315,Cabinet door,115,make,77,0,713,+y,3.3,2,yes,bore,,,,,Rivets door 2
+1355,315,Cabinet door,115,make,77,2,12,-y,4.5,2,yes,clearance,,,,389,Door nut 2
+1356,316,Door tongue,116,make,10,4.5,6,+y,3.3,1.5,no,bore,,,,,Rivets door
+1357,316,Door tongue,116,make,10,4.5,19,+y,3.3,1.5,no,bore,,,,,Rivets door
+1358,318,Door nut,,"bought, must have it",3,11,3,-y,3.3,8,no,thread,M4,8,,388,Cabinet door
+1359,319,Door tongue 2,116,make,10,4.5,6,+y,3.3,1.5,no,bore,,,,,Rivets door 2
+1360,319,Door tongue 2,116,make,10,4.5,19,+y,3.3,1.5,no,bore,,,,,Rivets door 2
+1361,321,Door nut 2,,"bought, must have it",3,11,3,-y,3.3,8,no,thread,M4,8,,389,Cabinet door
+1362,322,Cable bar,117,make,20,7,5,-x,2.5,10.5,no,thread,M3,9.5,,390,Housing left
+1363,322,Cable bar,117,make,20,61,5,-x,2.5,10.5,no,thread,M3,9.5,,391,Housing left
+1364,323,Cable bar 2,117,make,20,7,5,-x,2.5,10.5,no,thread,M3,9.5,,392,Housing left
+1365,323,Cable bar 2,117,make,20,61,5,-x,2.5,10.5,no,thread,M3,9.5,,393,Housing left

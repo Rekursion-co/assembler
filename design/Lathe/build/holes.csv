@@ -1,24 +1,24 @@
 no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,screw_row,use
-1,1,Tray,1,make,0,12,52,+x,3.3,2,no,bore,,,H7,,Rivets tray
-2,1,Tray,1,make,0,735,52,+x,3.3,2,no,bore,,,H7,,Rivets tray
-3,1,Tray,1,make,0,790,52,+x,3.3,2,no,bore,,,H7,,Rivets tray
-4,1,Tray,1,make,1498,60,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-5,1,Tray,1,make,1498,260,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-6,1,Tray,1,make,1498,460,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-7,1,Tray,1,make,1498,630,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-8,1,Tray,1,make,1498,780,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+1,1,Tray,1,make,0,12,52,+x,3.3,2,no,bore,,,,,Rivets tray
+2,1,Tray,1,make,0,735,52,+x,3.3,2,no,bore,,,,,Rivets tray
+3,1,Tray,1,make,0,790,52,+x,3.3,2,no,bore,,,,,Rivets tray
+4,1,Tray,1,make,1498,60,52,+x,3.3,2,no,bore,,,,,Rivets tray 2
+5,1,Tray,1,make,1498,260,52,+x,3.3,2,no,bore,,,,,Rivets tray 2
+6,1,Tray,1,make,1498,460,52,+x,3.3,2,no,bore,,,,,Rivets tray 2
+7,1,Tray,1,make,1498,630,52,+x,3.3,2,no,bore,,,,,Rivets tray 2
+8,1,Tray,1,make,1498,780,52,+x,3.3,2,no,bore,,,,,Rivets tray 2
 9,1,Tray,1,make,116,823,52,-y,4.5,2,yes,clearance,,,,255,Front nut
-10,1,Tray,1,make,156,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+10,1,Tray,1,make,156,0,52,+y,3.3,2,no,bore,,,,,Rivets tray 3
 11,1,Tray,1,make,206,823,52,-y,4.5,2,yes,clearance,,,,256,Front nut 2
 12,1,Tray,1,make,361,823,52,-y,4.5,2,yes,clearance,,,,257,Front nut 3
-13,1,Tray,1,make,406,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+13,1,Tray,1,make,406,0,52,+y,3.3,2,no,bore,,,,,Rivets tray 3
 14,1,Tray,1,make,606,823,52,-y,4.5,2,yes,clearance,,,,258,Front nut 4
-15,1,Tray,1,make,656,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+15,1,Tray,1,make,656,0,52,+y,3.3,2,no,bore,,,,,Rivets tray 3
 16,1,Tray,1,make,851,823,52,-y,4.5,2,yes,clearance,,,,259,Front nut 5
-17,1,Tray,1,make,906,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+17,1,Tray,1,make,906,0,52,+y,3.3,2,no,bore,,,,,Rivets tray 3
 18,1,Tray,1,make,1116,823,52,-y,4.5,2,yes,clearance,,,,260,Front nut 6
-19,1,Tray,1,make,1156,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
-20,1,Tray,1,make,1386,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+19,1,Tray,1,make,1156,0,52,+y,3.3,2,no,bore,,,,,Rivets tray 3
+20,1,Tray,1,make,1386,0,52,+y,3.3,2,no,bore,,,,,Rivets tray 3
 21,1,Tray,1,make,1386,823,52,-y,4.5,2,yes,clearance,,,,261,Front nut 7
 22,1,Tray,1,make,1342.5,685,0,+z,6,2,no,bore,,,N7,,Filter stud
 23,1,Tray,1,make,1422.5,685,0,+z,6,2,no,bore,,,N7,,Filter stud 2
@@ -871,209 +871,217 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 870,167,Filter bracket,63,make,85,0,401,+y,6.6,8,yes,clearance,,,,254,Coolant filter
 871,167,Filter bracket,63,make,20,28,0,+z,6.6,8,no,bore,,,,,"free for Filter stud, 0.6 play"
 872,167,Filter bracket,63,make,100,28,0,+z,6.6,8,no,bore,,,,,"free for Filter stud 2, 0.6 play"
-873,175,Housing left,64,make,0,8.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray
-874,175,Housing left,64,make,0,731.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray
-875,175,Housing left,64,make,0,786.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray
-876,175,Housing left,64,make,0,7.5,84,+x,3.3,2,no,bore,,,H7,,Rivets back
-877,175,Housing left,64,make,0,7.5,189,+x,3.3,2,no,bore,,,H7,,Rivets back
-878,175,Housing left,64,make,0,7.5,294,+x,3.3,2,no,bore,,,H7,,Rivets back
-879,175,Housing left,64,make,0,7.5,399,+x,3.3,2,no,bore,,,H7,,Rivets back
-880,176,Housing right,65,make,14,7.5,84,+x,3.3,2,no,bore,,,H7,,Rivets back 2
-881,176,Housing right,65,make,14,7.5,189,+x,3.3,2,no,bore,,,H7,,Rivets back 2
-882,176,Housing right,65,make,14,7.5,294,+x,3.3,2,no,bore,,,H7,,Rivets back 2
-883,176,Housing right,65,make,14,7.5,399,+x,3.3,2,no,bore,,,H7,,Rivets back 2
-884,176,Housing right,65,make,14,56.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-885,176,Housing right,65,make,14,256.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-886,176,Housing right,65,make,14,456.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-887,176,Housing right,65,make,14,626.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-888,176,Housing right,65,make,14,776.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
-889,177,Housing back,66,make,2,9,84,+x,3.3,1.5,no,bore,,,H7,,Rivets back
-890,177,Housing back,66,make,2,9,189,+x,3.3,1.5,no,bore,,,H7,,Rivets back
-891,177,Housing back,66,make,2,9,294,+x,3.3,1.5,no,bore,,,H7,,Rivets back
-892,177,Housing back,66,make,2,9,399,+x,3.3,1.5,no,bore,,,H7,,Rivets back
-893,177,Housing back,66,make,1492.5,9,84,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
-894,177,Housing back,66,make,1492.5,9,189,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
-895,177,Housing back,66,make,1492.5,9,294,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
-896,177,Housing back,66,make,1492.5,9,399,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
-897,177,Housing back,66,make,154,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
-898,177,Housing back,66,make,404,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
-899,177,Housing back,66,make,654,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
-900,177,Housing back,66,make,904,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
-901,177,Housing back,66,make,1154,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
-902,177,Housing back,66,make,1384,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
-903,178,Housing roof,67,make,114,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 8
-904,178,Housing roof,67,make,214,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 9
-905,178,Housing roof,67,make,1114,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 10
-906,178,Housing roof,67,make,1214,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 11
-907,179,Housing front,68,make,114,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut
-908,179,Housing front,68,make,114,1.5,428,-y,4.5,1.5,yes,clearance,,,,262,Front nut 8
-909,179,Housing front,68,make,204,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 2
-910,179,Housing front,68,make,214,1.5,428,-y,4.5,1.5,yes,clearance,,,,263,Front nut 9
-911,179,Housing front,68,make,359,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 3
-912,179,Housing front,68,make,369.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,266,Hatch hinge and Hinge strip and Hinge bar
-913,179,Housing front,68,make,401.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,268,Hatch hinge and Hinge strip and Hinge bar
-914,179,Housing front,68,make,437.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,270,Hatch hinge and Hinge strip and Hinge bar
-915,179,Housing front,68,make,469.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,272,Hatch hinge and Hinge strip and Hinge bar
-916,179,Housing front,68,make,604,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 4
-917,179,Housing front,68,make,614.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,280,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
-918,179,Housing front,68,make,646.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,282,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
-919,179,Housing front,68,make,682.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,284,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
-920,179,Housing front,68,make,714.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,286,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
-921,179,Housing front,68,make,849,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 5
-922,179,Housing front,68,make,859.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,294,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
-923,179,Housing front,68,make,891.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,296,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
-924,179,Housing front,68,make,927.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,298,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
-925,179,Housing front,68,make,959.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,300,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
-926,179,Housing front,68,make,1114,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 6
-927,179,Housing front,68,make,1114,1.5,428,-y,4.5,1.5,yes,clearance,,,,264,Front nut 10
-928,179,Housing front,68,make,1214,1.5,428,-y,4.5,1.5,yes,clearance,,,,265,Front nut 11
-929,179,Housing front,68,make,1330.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,308,Housing filter cover and Filter cover bar
-930,179,Housing front,68,make,1330.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,311,Housing filter cover and Filter cover bar 2
-931,179,Housing front,68,make,1380.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,309,Housing filter cover and Filter cover bar
-932,179,Housing front,68,make,1380.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,312,Housing filter cover and Filter cover bar 2
-933,179,Housing front,68,make,1384,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 7
-934,179,Housing front,68,make,1430.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,310,Housing filter cover and Filter cover bar
-935,179,Housing front,68,make,1430.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,313,Housing filter cover and Filter cover bar 2
-936,180,Front nut,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,255,Tray
-937,181,Front nut 2,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,256,Tray
-938,182,Front nut 3,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,257,Tray
-939,183,Front nut 4,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,258,Tray
-940,184,Front nut 5,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,259,Tray
-941,185,Front nut 6,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,260,Tray
-942,186,Front nut 7,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,261,Tray
-943,187,Front nut 8,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,262,Housing front
-944,188,Front nut 9,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,263,Housing front
-945,189,Front nut 10,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,264,Housing front
-946,190,Front nut 11,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,265,Housing front
-947,191,Hatch,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,278,Hatch lock key and Hatch key bar
-948,191,Hatch,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,279,Hatch lock key and Hatch key bar
-949,191,Hatch,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,267,Hatch hinge and Hinge plate
-950,191,Hatch,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,269,Hatch hinge and Hinge plate
-951,191,Hatch,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,271,Hatch hinge and Hinge plate
-952,191,Hatch,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,273,Hatch hinge and Hinge plate
-953,192,Hatch hinge,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,267,Hatch and Hinge plate
-954,192,Hatch hinge,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,266,Hinge strip and Housing front and Hinge bar
-955,192,Hatch hinge,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,269,Hatch and Hinge plate
-956,192,Hatch hinge,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,268,Hinge strip and Housing front and Hinge bar
-957,192,Hatch hinge,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,271,Hatch and Hinge plate
-958,192,Hatch hinge,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,270,Hinge strip and Housing front and Hinge bar
-959,192,Hatch hinge,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,273,Hatch and Hinge plate
-960,192,Hatch hinge,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,272,Hinge strip and Housing front and Hinge bar
-961,193,Hinge strip,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,266,Hatch hinge and Housing front and Hinge bar
-962,193,Hinge strip,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,268,Hatch hinge and Housing front and Hinge bar
-963,193,Hinge strip,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,270,Hatch hinge and Housing front and Hinge bar
-964,193,Hinge strip,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,272,Hatch hinge and Housing front and Hinge bar
-965,194,Hinge bar,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,266,Hatch hinge and Hinge strip and Housing front
-966,194,Hinge bar,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,268,Hatch hinge and Hinge strip and Housing front
-967,194,Hinge bar,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,270,Hatch hinge and Hinge strip and Housing front
-968,194,Hinge bar,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,272,Hatch hinge and Hinge strip and Housing front
-969,195,Hinge plate,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,267,Hatch hinge and Hatch
-970,195,Hinge plate,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,269,Hatch hinge and Hatch
-971,195,Hinge plate,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,271,Hatch hinge and Hatch
-972,195,Hinge plate,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,273,Hatch hinge and Hatch
-973,196,Hatch lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,276,Hatch lock plate
-974,196,Hatch lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,277,Hatch lock plate
-975,196,Hatch lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,274,Hatch lock plate
-976,196,Hatch lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,275,Hatch lock plate
-977,197,Hatch lock plate,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,276,Hatch lock
-978,197,Hatch lock plate,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,277,Hatch lock
-979,197,Hatch lock plate,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,274,Hatch lock
-980,197,Hatch lock plate,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,275,Hatch lock
-981,198,Hatch key bar,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,278,Hatch lock key and Hatch
-982,198,Hatch key bar,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,279,Hatch lock key and Hatch
-983,198,Hatch key bar,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin
-984,198,Hatch key bar,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 2
-985,199,Hatch lock key,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,278,Hatch and Hatch key bar
-986,199,Hatch lock key,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,279,Hatch and Hatch key bar
-987,202,Hatch 2,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,292,Hatch lock key 2 and Hatch key bar 2
-988,202,Hatch 2,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,293,Hatch lock key 2 and Hatch key bar 2
-989,202,Hatch 2,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,281,Hatch hinge 2 and Hinge plate 2
-990,202,Hatch 2,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,283,Hatch hinge 2 and Hinge plate 2
-991,202,Hatch 2,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,285,Hatch hinge 2 and Hinge plate 2
-992,202,Hatch 2,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,287,Hatch hinge 2 and Hinge plate 2
-993,203,Hatch hinge 2,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,281,Hatch 2 and Hinge plate 2
-994,203,Hatch hinge 2,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,280,Hinge strip 2 and Housing front and Hinge bar 2
-995,203,Hatch hinge 2,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,283,Hatch 2 and Hinge plate 2
-996,203,Hatch hinge 2,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,282,Hinge strip 2 and Housing front and Hinge bar 2
-997,203,Hatch hinge 2,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,285,Hatch 2 and Hinge plate 2
-998,203,Hatch hinge 2,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,284,Hinge strip 2 and Housing front and Hinge bar 2
-999,203,Hatch hinge 2,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,287,Hatch 2 and Hinge plate 2
-1000,203,Hatch hinge 2,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,286,Hinge strip 2 and Housing front and Hinge bar 2
-1001,204,Hinge strip 2,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,280,Hatch hinge 2 and Housing front and Hinge bar 2
-1002,204,Hinge strip 2,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,282,Hatch hinge 2 and Housing front and Hinge bar 2
-1003,204,Hinge strip 2,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,284,Hatch hinge 2 and Housing front and Hinge bar 2
-1004,204,Hinge strip 2,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,286,Hatch hinge 2 and Housing front and Hinge bar 2
-1005,205,Hinge bar 2,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,280,Hatch hinge 2 and Hinge strip 2 and Housing front
-1006,205,Hinge bar 2,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,282,Hatch hinge 2 and Hinge strip 2 and Housing front
-1007,205,Hinge bar 2,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,284,Hatch hinge 2 and Hinge strip 2 and Housing front
-1008,205,Hinge bar 2,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,286,Hatch hinge 2 and Hinge strip 2 and Housing front
-1009,206,Hinge plate 2,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,281,Hatch hinge 2 and Hatch 2
-1010,206,Hinge plate 2,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,283,Hatch hinge 2 and Hatch 2
-1011,206,Hinge plate 2,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,285,Hatch hinge 2 and Hatch 2
-1012,206,Hinge plate 2,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,287,Hatch hinge 2 and Hatch 2
-1013,207,Hatch lock 2,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,290,Hatch lock plate 2
-1014,207,Hatch lock 2,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,291,Hatch lock plate 2
-1015,207,Hatch lock 2,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,288,Hatch lock plate 2
-1016,207,Hatch lock 2,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,289,Hatch lock plate 2
-1017,208,Hatch lock plate 2,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,290,Hatch lock 2
-1018,208,Hatch lock plate 2,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,291,Hatch lock 2
-1019,208,Hatch lock plate 2,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,288,Hatch lock 2
-1020,208,Hatch lock plate 2,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,289,Hatch lock 2
-1021,209,Hatch key bar 2,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,292,Hatch lock key 2 and Hatch 2
-1022,209,Hatch key bar 2,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,293,Hatch lock key 2 and Hatch 2
-1023,209,Hatch key bar 2,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 3
-1024,209,Hatch key bar 2,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 4
-1025,210,Hatch lock key 2,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,292,Hatch 2 and Hatch key bar 2
-1026,210,Hatch lock key 2,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,293,Hatch 2 and Hatch key bar 2
-1027,213,Hatch 3,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,306,Hatch lock key 3 and Hatch key bar 3
-1028,213,Hatch 3,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,307,Hatch lock key 3 and Hatch key bar 3
-1029,213,Hatch 3,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,295,Hatch hinge 3 and Hinge plate 3
-1030,213,Hatch 3,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,297,Hatch hinge 3 and Hinge plate 3
-1031,213,Hatch 3,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,299,Hatch hinge 3 and Hinge plate 3
-1032,213,Hatch 3,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,301,Hatch hinge 3 and Hinge plate 3
-1033,214,Hatch hinge 3,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,295,Hatch 3 and Hinge plate 3
-1034,214,Hatch hinge 3,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,294,Hinge strip 3 and Housing front and Hinge bar 3
-1035,214,Hatch hinge 3,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,297,Hatch 3 and Hinge plate 3
-1036,214,Hatch hinge 3,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,296,Hinge strip 3 and Housing front and Hinge bar 3
-1037,214,Hatch hinge 3,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,299,Hatch 3 and Hinge plate 3
-1038,214,Hatch hinge 3,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,298,Hinge strip 3 and Housing front and Hinge bar 3
-1039,214,Hatch hinge 3,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,301,Hatch 3 and Hinge plate 3
-1040,214,Hatch hinge 3,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,300,Hinge strip 3 and Housing front and Hinge bar 3
-1041,215,Hinge strip 3,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,294,Hatch hinge 3 and Housing front and Hinge bar 3
-1042,215,Hinge strip 3,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,296,Hatch hinge 3 and Housing front and Hinge bar 3
-1043,215,Hinge strip 3,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,298,Hatch hinge 3 and Housing front and Hinge bar 3
-1044,215,Hinge strip 3,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,300,Hatch hinge 3 and Housing front and Hinge bar 3
-1045,216,Hinge bar 3,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,294,Hatch hinge 3 and Hinge strip 3 and Housing front
-1046,216,Hinge bar 3,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,296,Hatch hinge 3 and Hinge strip 3 and Housing front
-1047,216,Hinge bar 3,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,298,Hatch hinge 3 and Hinge strip 3 and Housing front
-1048,216,Hinge bar 3,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,300,Hatch hinge 3 and Hinge strip 3 and Housing front
-1049,217,Hinge plate 3,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,295,Hatch hinge 3 and Hatch 3
-1050,217,Hinge plate 3,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,297,Hatch hinge 3 and Hatch 3
-1051,217,Hinge plate 3,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,299,Hatch hinge 3 and Hatch 3
-1052,217,Hinge plate 3,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,301,Hatch hinge 3 and Hatch 3
-1053,218,Hatch lock 3,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,304,Hatch lock plate 3
-1054,218,Hatch lock 3,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,305,Hatch lock plate 3
-1055,218,Hatch lock 3,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,302,Hatch lock plate 3
-1056,218,Hatch lock 3,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,303,Hatch lock plate 3
-1057,219,Hatch lock plate 3,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,304,Hatch lock 3
-1058,219,Hatch lock plate 3,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,305,Hatch lock 3
-1059,219,Hatch lock plate 3,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,302,Hatch lock 3
-1060,219,Hatch lock plate 3,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,303,Hatch lock 3
-1061,220,Hatch key bar 3,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,306,Hatch lock key 3 and Hatch 3
-1062,220,Hatch key bar 3,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,307,Hatch lock key 3 and Hatch 3
-1063,220,Hatch key bar 3,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 5
-1064,220,Hatch key bar 3,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 6
-1065,221,Hatch lock key 3,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,306,Hatch 3 and Hatch key bar 3
-1066,221,Hatch lock key 3,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,307,Hatch 3 and Hatch key bar 3
-1067,229,Housing filter cover,74,make,19,2,12,-y,4.5,2,yes,clearance,,,,308,Housing front and Filter cover bar
-1068,229,Housing filter cover,74,make,19,2,352,-y,4.5,2,yes,clearance,,,,311,Housing front and Filter cover bar 2
-1069,229,Housing filter cover,74,make,69,2,12,-y,4.5,2,yes,clearance,,,,309,Housing front and Filter cover bar
-1070,229,Housing filter cover,74,make,69,2,352,-y,4.5,2,yes,clearance,,,,312,Housing front and Filter cover bar 2
-1071,229,Housing filter cover,74,make,119,2,12,-y,4.5,2,yes,clearance,,,,310,Housing front and Filter cover bar
-1072,229,Housing filter cover,74,make,119,2,352,-y,4.5,2,yes,clearance,,,,313,Housing front and Filter cover bar 2
-1073,230,Filter cover bar,75,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,308,Housing filter cover and Housing front
-1074,230,Filter cover bar,75,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,309,Housing filter cover and Housing front
-1075,230,Filter cover bar,75,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,310,Housing filter cover and Housing front
-1076,231,Filter cover bar 2,75,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,311,Housing filter cover and Housing front
-1077,231,Filter cover bar 2,75,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,312,Housing filter cover and Housing front
-1078,231,Filter cover bar 2,75,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,313,Housing filter cover and Housing front
+873,175,Housing left,64,make,0,8.5,50,+x,3.3,2,no,bore,,,,,Rivets tray
+874,175,Housing left,64,make,0,34.5,299,+x,3.4,2,yes,clearance,,,,314,Cable bar
+875,175,Housing left,64,make,0,34.5,409,+x,3.4,2,yes,clearance,,,,316,Cable bar 2
+876,175,Housing left,64,make,0,88.5,299,+x,3.4,2,yes,clearance,,,,315,Cable bar
+877,175,Housing left,64,make,0,88.5,409,+x,3.4,2,yes,clearance,,,,317,Cable bar 2
+878,175,Housing left,64,make,0,731.5,50,+x,3.3,2,no,bore,,,,,Rivets tray
+879,175,Housing left,64,make,0,786.5,50,+x,3.3,2,no,bore,,,,,Rivets tray
+880,175,Housing left,64,make,0,7.5,84,+x,3.3,2,no,bore,,,,,Rivets back
+881,175,Housing left,64,make,0,7.5,189,+x,3.3,2,no,bore,,,,,Rivets back
+882,175,Housing left,64,make,0,7.5,294,+x,3.3,2,no,bore,,,,,Rivets back
+883,175,Housing left,64,make,0,7.5,399,+x,3.3,2,no,bore,,,,,Rivets back
+884,176,Housing right,65,make,14,7.5,84,+x,3.3,2,no,bore,,,,,Rivets back 2
+885,176,Housing right,65,make,14,7.5,189,+x,3.3,2,no,bore,,,,,Rivets back 2
+886,176,Housing right,65,make,14,7.5,294,+x,3.3,2,no,bore,,,,,Rivets back 2
+887,176,Housing right,65,make,14,7.5,399,+x,3.3,2,no,bore,,,,,Rivets back 2
+888,176,Housing right,65,make,14,56.5,50,+x,3.3,2,no,bore,,,,,Rivets tray 2
+889,176,Housing right,65,make,14,256.5,50,+x,3.3,2,no,bore,,,,,Rivets tray 2
+890,176,Housing right,65,make,14,456.5,50,+x,3.3,2,no,bore,,,,,Rivets tray 2
+891,176,Housing right,65,make,14,626.5,50,+x,3.3,2,no,bore,,,,,Rivets tray 2
+892,176,Housing right,65,make,14,776.5,50,+x,3.3,2,no,bore,,,,,Rivets tray 2
+893,177,Housing back,66,make,2,9,84,+x,3.3,1.5,no,bore,,,,,Rivets back
+894,177,Housing back,66,make,2,9,189,+x,3.3,1.5,no,bore,,,,,Rivets back
+895,177,Housing back,66,make,2,9,294,+x,3.3,1.5,no,bore,,,,,Rivets back
+896,177,Housing back,66,make,2,9,399,+x,3.3,1.5,no,bore,,,,,Rivets back
+897,177,Housing back,66,make,1492.5,9,84,+x,3.3,1.5,no,bore,,,,,Rivets back 2
+898,177,Housing back,66,make,1492.5,9,189,+x,3.3,1.5,no,bore,,,,,Rivets back 2
+899,177,Housing back,66,make,1492.5,9,294,+x,3.3,1.5,no,bore,,,,,Rivets back 2
+900,177,Housing back,66,make,1492.5,9,399,+x,3.3,1.5,no,bore,,,,,Rivets back 2
+901,177,Housing back,66,make,154,0,50,+y,3.3,1.5,no,bore,,,,,Rivets tray 3
+902,177,Housing back,66,make,404,0,50,+y,3.3,1.5,no,bore,,,,,Rivets tray 3
+903,177,Housing back,66,make,654,0,50,+y,3.3,1.5,no,bore,,,,,Rivets tray 3
+904,177,Housing back,66,make,904,0,50,+y,3.3,1.5,no,bore,,,,,Rivets tray 3
+905,177,Housing back,66,make,1154,0,50,+y,3.3,1.5,no,bore,,,,,Rivets tray 3
+906,177,Housing back,66,make,1384,0,50,+y,3.3,1.5,no,bore,,,,,Rivets tray 3
+907,178,Housing roof,67,make,114,816,6,+y,6,1.5,no,bore,,,,,Front nut 8
+908,178,Housing roof,67,make,214,816,6,+y,6,1.5,no,bore,,,,,Front nut 9
+909,178,Housing roof,67,make,1114,816,6,+y,6,1.5,no,bore,,,,,Front nut 10
+910,178,Housing roof,67,make,1214,816,6,+y,6,1.5,no,bore,,,,,Front nut 11
+911,179,Housing front,68,make,114,0,50,+y,6,1.5,yes,bore,,,,,Front nut
+912,179,Housing front,68,make,114,1.5,428,-y,4.5,1.5,yes,clearance,,,,262,Front nut 8
+913,179,Housing front,68,make,204,0,50,+y,6,1.5,yes,bore,,,,,Front nut 2
+914,179,Housing front,68,make,214,1.5,428,-y,4.5,1.5,yes,clearance,,,,263,Front nut 9
+915,179,Housing front,68,make,359,0,50,+y,6,1.5,yes,bore,,,,,Front nut 3
+916,179,Housing front,68,make,369.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,266,Hatch hinge and Hinge strip and Hinge bar
+917,179,Housing front,68,make,401.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,268,Hatch hinge and Hinge strip and Hinge bar
+918,179,Housing front,68,make,437.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,270,Hatch hinge and Hinge strip and Hinge bar
+919,179,Housing front,68,make,469.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,272,Hatch hinge and Hinge strip and Hinge bar
+920,179,Housing front,68,make,604,0,50,+y,6,1.5,yes,bore,,,,,Front nut 4
+921,179,Housing front,68,make,614.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,280,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+922,179,Housing front,68,make,646.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,282,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+923,179,Housing front,68,make,682.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,284,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+924,179,Housing front,68,make,714.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,286,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+925,179,Housing front,68,make,849,0,50,+y,6,1.5,yes,bore,,,,,Front nut 5
+926,179,Housing front,68,make,859.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,294,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+927,179,Housing front,68,make,891.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,296,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+928,179,Housing front,68,make,927.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,298,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+929,179,Housing front,68,make,959.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,300,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+930,179,Housing front,68,make,1114,0,50,+y,6,1.5,yes,bore,,,,,Front nut 6
+931,179,Housing front,68,make,1114,1.5,428,-y,4.5,1.5,yes,clearance,,,,264,Front nut 10
+932,179,Housing front,68,make,1214,1.5,428,-y,4.5,1.5,yes,clearance,,,,265,Front nut 11
+933,179,Housing front,68,make,1330.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,308,Housing filter cover and Filter cover bar
+934,179,Housing front,68,make,1330.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,311,Housing filter cover and Filter cover bar 2
+935,179,Housing front,68,make,1380.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,309,Housing filter cover and Filter cover bar
+936,179,Housing front,68,make,1380.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,312,Housing filter cover and Filter cover bar 2
+937,179,Housing front,68,make,1384,0,50,+y,6,1.5,yes,bore,,,,,Front nut 7
+938,179,Housing front,68,make,1430.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,310,Housing filter cover and Filter cover bar
+939,179,Housing front,68,make,1430.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,313,Housing filter cover and Filter cover bar 2
+940,180,Front nut,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,255,Tray
+941,181,Front nut 2,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,256,Tray
+942,182,Front nut 3,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,257,Tray
+943,183,Front nut 4,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,258,Tray
+944,184,Front nut 5,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,259,Tray
+945,185,Front nut 6,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,260,Tray
+946,186,Front nut 7,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,261,Tray
+947,187,Front nut 8,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,262,Housing front
+948,188,Front nut 9,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,263,Housing front
+949,189,Front nut 10,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,264,Housing front
+950,190,Front nut 11,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,265,Housing front
+951,191,Hatch,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,278,Hatch lock key and Hatch key bar
+952,191,Hatch,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,279,Hatch lock key and Hatch key bar
+953,191,Hatch,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,267,Hatch hinge and Hinge plate
+954,191,Hatch,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,269,Hatch hinge and Hinge plate
+955,191,Hatch,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,271,Hatch hinge and Hinge plate
+956,191,Hatch,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,273,Hatch hinge and Hinge plate
+957,192,Hatch hinge,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,267,Hatch and Hinge plate
+958,192,Hatch hinge,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,266,Hinge strip and Housing front and Hinge bar
+959,192,Hatch hinge,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,269,Hatch and Hinge plate
+960,192,Hatch hinge,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,268,Hinge strip and Housing front and Hinge bar
+961,192,Hatch hinge,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,271,Hatch and Hinge plate
+962,192,Hatch hinge,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,270,Hinge strip and Housing front and Hinge bar
+963,192,Hatch hinge,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,273,Hatch and Hinge plate
+964,192,Hatch hinge,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,272,Hinge strip and Housing front and Hinge bar
+965,193,Hinge strip,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,266,Hatch hinge and Housing front and Hinge bar
+966,193,Hinge strip,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,268,Hatch hinge and Housing front and Hinge bar
+967,193,Hinge strip,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,270,Hatch hinge and Housing front and Hinge bar
+968,193,Hinge strip,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,272,Hatch hinge and Housing front and Hinge bar
+969,194,Hinge bar,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,266,Hatch hinge and Hinge strip and Housing front
+970,194,Hinge bar,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,268,Hatch hinge and Hinge strip and Housing front
+971,194,Hinge bar,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,270,Hatch hinge and Hinge strip and Housing front
+972,194,Hinge bar,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,272,Hatch hinge and Hinge strip and Housing front
+973,195,Hinge plate,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,267,Hatch hinge and Hatch
+974,195,Hinge plate,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,269,Hatch hinge and Hatch
+975,195,Hinge plate,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,271,Hatch hinge and Hatch
+976,195,Hinge plate,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,273,Hatch hinge and Hatch
+977,196,Hatch lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,276,Hatch lock plate
+978,196,Hatch lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,277,Hatch lock plate
+979,196,Hatch lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,274,Hatch lock plate
+980,196,Hatch lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,275,Hatch lock plate
+981,197,Hatch lock plate,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,276,Hatch lock
+982,197,Hatch lock plate,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,277,Hatch lock
+983,197,Hatch lock plate,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,274,Hatch lock
+984,197,Hatch lock plate,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,275,Hatch lock
+985,198,Hatch key bar,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,278,Hatch lock key and Hatch
+986,198,Hatch key bar,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,279,Hatch lock key and Hatch
+987,198,Hatch key bar,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin
+988,198,Hatch key bar,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 2
+989,199,Hatch lock key,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,278,Hatch and Hatch key bar
+990,199,Hatch lock key,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,279,Hatch and Hatch key bar
+991,202,Hatch 2,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,292,Hatch lock key 2 and Hatch key bar 2
+992,202,Hatch 2,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,293,Hatch lock key 2 and Hatch key bar 2
+993,202,Hatch 2,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,281,Hatch hinge 2 and Hinge plate 2
+994,202,Hatch 2,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,283,Hatch hinge 2 and Hinge plate 2
+995,202,Hatch 2,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,285,Hatch hinge 2 and Hinge plate 2
+996,202,Hatch 2,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,287,Hatch hinge 2 and Hinge plate 2
+997,203,Hatch hinge 2,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,281,Hatch 2 and Hinge plate 2
+998,203,Hatch hinge 2,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,280,Hinge strip 2 and Housing front and Hinge bar 2
+999,203,Hatch hinge 2,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,283,Hatch 2 and Hinge plate 2
+1000,203,Hatch hinge 2,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,282,Hinge strip 2 and Housing front and Hinge bar 2
+1001,203,Hatch hinge 2,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,285,Hatch 2 and Hinge plate 2
+1002,203,Hatch hinge 2,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,284,Hinge strip 2 and Housing front and Hinge bar 2
+1003,203,Hatch hinge 2,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,287,Hatch 2 and Hinge plate 2
+1004,203,Hatch hinge 2,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,286,Hinge strip 2 and Housing front and Hinge bar 2
+1005,204,Hinge strip 2,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,280,Hatch hinge 2 and Housing front and Hinge bar 2
+1006,204,Hinge strip 2,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,282,Hatch hinge 2 and Housing front and Hinge bar 2
+1007,204,Hinge strip 2,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,284,Hatch hinge 2 and Housing front and Hinge bar 2
+1008,204,Hinge strip 2,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,286,Hatch hinge 2 and Housing front and Hinge bar 2
+1009,205,Hinge bar 2,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,280,Hatch hinge 2 and Hinge strip 2 and Housing front
+1010,205,Hinge bar 2,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,282,Hatch hinge 2 and Hinge strip 2 and Housing front
+1011,205,Hinge bar 2,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,284,Hatch hinge 2 and Hinge strip 2 and Housing front
+1012,205,Hinge bar 2,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,286,Hatch hinge 2 and Hinge strip 2 and Housing front
+1013,206,Hinge plate 2,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,281,Hatch hinge 2 and Hatch 2
+1014,206,Hinge plate 2,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,283,Hatch hinge 2 and Hatch 2
+1015,206,Hinge plate 2,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,285,Hatch hinge 2 and Hatch 2
+1016,206,Hinge plate 2,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,287,Hatch hinge 2 and Hatch 2
+1017,207,Hatch lock 2,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,290,Hatch lock plate 2
+1018,207,Hatch lock 2,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,291,Hatch lock plate 2
+1019,207,Hatch lock 2,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,288,Hatch lock plate 2
+1020,207,Hatch lock 2,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,289,Hatch lock plate 2
+1021,208,Hatch lock plate 2,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,290,Hatch lock 2
+1022,208,Hatch lock plate 2,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,291,Hatch lock 2
+1023,208,Hatch lock plate 2,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,288,Hatch lock 2
+1024,208,Hatch lock plate 2,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,289,Hatch lock 2
+1025,209,Hatch key bar 2,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,292,Hatch lock key 2 and Hatch 2
+1026,209,Hatch key bar 2,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,293,Hatch lock key 2 and Hatch 2
+1027,209,Hatch key bar 2,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 3
+1028,209,Hatch key bar 2,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 4
+1029,210,Hatch lock key 2,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,292,Hatch 2 and Hatch key bar 2
+1030,210,Hatch lock key 2,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,293,Hatch 2 and Hatch key bar 2
+1031,213,Hatch 3,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,306,Hatch lock key 3 and Hatch key bar 3
+1032,213,Hatch 3,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,307,Hatch lock key 3 and Hatch key bar 3
+1033,213,Hatch 3,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,295,Hatch hinge 3 and Hinge plate 3
+1034,213,Hatch 3,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,297,Hatch hinge 3 and Hinge plate 3
+1035,213,Hatch 3,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,299,Hatch hinge 3 and Hinge plate 3
+1036,213,Hatch 3,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,301,Hatch hinge 3 and Hinge plate 3
+1037,214,Hatch hinge 3,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,295,Hatch 3 and Hinge plate 3
+1038,214,Hatch hinge 3,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,294,Hinge strip 3 and Housing front and Hinge bar 3
+1039,214,Hatch hinge 3,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,297,Hatch 3 and Hinge plate 3
+1040,214,Hatch hinge 3,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,296,Hinge strip 3 and Housing front and Hinge bar 3
+1041,214,Hatch hinge 3,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,299,Hatch 3 and Hinge plate 3
+1042,214,Hatch hinge 3,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,298,Hinge strip 3 and Housing front and Hinge bar 3
+1043,214,Hatch hinge 3,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,301,Hatch 3 and Hinge plate 3
+1044,214,Hatch hinge 3,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,300,Hinge strip 3 and Housing front and Hinge bar 3
+1045,215,Hinge strip 3,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,294,Hatch hinge 3 and Housing front and Hinge bar 3
+1046,215,Hinge strip 3,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,296,Hatch hinge 3 and Housing front and Hinge bar 3
+1047,215,Hinge strip 3,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,298,Hatch hinge 3 and Housing front and Hinge bar 3
+1048,215,Hinge strip 3,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,300,Hatch hinge 3 and Housing front and Hinge bar 3
+1049,216,Hinge bar 3,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,294,Hatch hinge 3 and Hinge strip 3 and Housing front
+1050,216,Hinge bar 3,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,296,Hatch hinge 3 and Hinge strip 3 and Housing front
+1051,216,Hinge bar 3,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,298,Hatch hinge 3 and Hinge strip 3 and Housing front
+1052,216,Hinge bar 3,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,300,Hatch hinge 3 and Hinge strip 3 and Housing front
+1053,217,Hinge plate 3,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,295,Hatch hinge 3 and Hatch 3
+1054,217,Hinge plate 3,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,297,Hatch hinge 3 and Hatch 3
+1055,217,Hinge plate 3,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,299,Hatch hinge 3 and Hatch 3
+1056,217,Hinge plate 3,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,301,Hatch hinge 3 and Hatch 3
+1057,218,Hatch lock 3,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,304,Hatch lock plate 3
+1058,218,Hatch lock 3,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,305,Hatch lock plate 3
+1059,218,Hatch lock 3,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,302,Hatch lock plate 3
+1060,218,Hatch lock 3,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,303,Hatch lock plate 3
+1061,219,Hatch lock plate 3,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,304,Hatch lock 3
+1062,219,Hatch lock plate 3,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,305,Hatch lock 3
+1063,219,Hatch lock plate 3,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,302,Hatch lock 3
+1064,219,Hatch lock plate 3,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,303,Hatch lock 3
+1065,220,Hatch key bar 3,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,306,Hatch lock key 3 and Hatch 3
+1066,220,Hatch key bar 3,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,307,Hatch lock key 3 and Hatch 3
+1067,220,Hatch key bar 3,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 5
+1068,220,Hatch key bar 3,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 6
+1069,221,Hatch lock key 3,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,306,Hatch 3 and Hatch key bar 3
+1070,221,Hatch lock key 3,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,307,Hatch 3 and Hatch key bar 3
+1071,229,Housing filter cover,74,make,19,2,12,-y,4.5,2,yes,clearance,,,,308,Housing front and Filter cover bar
+1072,229,Housing filter cover,74,make,19,2,352,-y,4.5,2,yes,clearance,,,,311,Housing front and Filter cover bar 2
+1073,229,Housing filter cover,74,make,69,2,12,-y,4.5,2,yes,clearance,,,,309,Housing front and Filter cover bar
+1074,229,Housing filter cover,74,make,69,2,352,-y,4.5,2,yes,clearance,,,,312,Housing front and Filter cover bar 2
+1075,229,Housing filter cover,74,make,119,2,12,-y,4.5,2,yes,clearance,,,,310,Housing front and Filter cover bar
+1076,229,Housing filter cover,74,make,119,2,352,-y,4.5,2,yes,clearance,,,,313,Housing front and Filter cover bar 2
+1077,230,Filter cover bar,75,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,308,Housing filter cover and Housing front
+1078,230,Filter cover bar,75,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,309,Housing filter cover and Housing front
+1079,230,Filter cover bar,75,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,310,Housing filter cover and Housing front
+1080,231,Filter cover bar 2,75,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,311,Housing filter cover and Housing front
+1081,231,Filter cover bar 2,75,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,312,Housing filter cover and Housing front
+1082,231,Filter cover bar 2,75,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,313,Housing filter cover and Housing front
+1083,232,Cable bar,76,make,0,7,5,+x,2.5,10,no,thread,M3,9,,314,Housing left
+1084,232,Cable bar,76,make,0,61,5,+x,2.5,10,no,thread,M3,9,,315,Housing left
+1085,233,Cable bar 2,76,make,0,7,5,+x,2.5,10,no,thread,M3,9,,316,Housing left
+1086,233,Cable bar 2,76,make,0,61,5,+x,2.5,10,no,thread,M3,9,,317,Housing left

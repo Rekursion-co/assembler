@@ -312,3 +312,7 @@ M4,10,5876.5,863.0,1468.0,0 -1 0,0.0,Housing filter cover + Housing front + Filt
 M4,10,5776.5,863.0,1808.0,0 -1 0,0.0,Housing filter cover + Housing front + Filter cover bar 2
 M4,10,5826.5,863.0,1808.0,0 -1 0,0.0,Housing filter cover + Housing front + Filter cover bar 2
 M4,10,5876.5,863.0,1808.0,0 -1 0,0.0,Housing filter cover + Housing front + Filter cover bar 2
+M3,10,4446.0,78.0,1685.0,1 0 0,0.0,Housing left + Cable bar
+M3,10,4446.0,132.0,1685.0,1 0 0,0.0,Housing left + Cable bar
+M3,10,4446.0,78.0,1795.0,1 0 0,0.0,Housing left + Cable bar 2
+M3,10,4446.0,132.0,1795.0,1 0 0,0.0,Housing left + Cable bar 2

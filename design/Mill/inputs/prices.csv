@@ -65,3 +65,4 @@ dowel pin 5x24,0.15,0.0037,guess,"ISO 8734, hardened, sold in bags. No price see
 dowel pin 5x32,0.2,0.0049,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
 band clip 80 to 100,1.5,0.03,guess,"band of 12 mm with a worm screw, stainless, DIN 3017. No price seen, assumption"
 screw M3x16,0.05,0.001,guess,"ISO 7380, sold in bags. No price seen, assumption"
+foam strip 25x20,0.6,0.004,guess,"60 mm of a strip of EPDM foam, 25 wide and 20 high, sold by the metre. Seen as sponge strip 25 x 20 mm at hinscha.com, the price for one metre is an assumption"

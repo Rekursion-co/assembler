@@ -1,0 +1,5 @@
+case,kind,what,box,why
+line runs,housing,line,-28 -56 0 6056 3056 2200,"nobody is inside the guard while the line has power, and the line and this cell are switched off together"
+*,guard,guard and frame of the line,,"the cell has no housing of its own, only the box of the laser"
+line runs,wall,top of the guard,-200 -200 2200 6200 3200 2202,"nobody reaches over a guard of 2,200 mm: guard.py, after table 2 of the standard"
+line runs,danger,every axis,,

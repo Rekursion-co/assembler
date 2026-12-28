@@ -429,3 +429,7 @@ M3,20,4687.5,2187.0,1519.5,0 -1 0,22,Key carrier + Key arm
 M3,20,4697.2,2187.0,1524.5,0 -1 0,22,Key carrier + Key arm
 M4,12,4705.0,2178.5,1510.8,0 0 1,0.0,Lock key + Key carrier
 M4,12,4715.0,2178.5,1510.8,0 0 1,0.0,Lock key + Key carrier
+M3,10,4637.0,2950.0,1551.0,0 1 0,0.0,Housing back + Cable bar
+M3,10,4691.0,2950.0,1551.0,0 1 0,0.0,Housing back + Cable bar
+M3,10,4637.0,2950.0,1661.0,0 1 0,0.0,Housing back + Cable bar 2
+M3,10,4691.0,2950.0,1661.0,0 1 0,0.0,Housing back + Cable bar 2
