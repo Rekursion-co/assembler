@@ -733,7 +733,7 @@ def test():
     drop = lambda L, **k: L.remove(row(L, **k))
     F = [
         ('a signal gets another name in the wiring', 'Gauge', lambda t: row(t.channels, device='Suction switch').update(device='Air switch')),
-        ('the wire list has caught up with coming.csv', 'Motors', lambda t: t.listed.extend(dict(r) for r in t.coming)),
+        ('the wire list has caught up with coming.csv', 'Motors', lambda t: t.coming.append(dict(t.listed[0]))),
         ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update(channel='6')),
         ('an output is wired where an input should be', 'Mill', lambda t: row(t.channels, device='Tool setter').update(kind='do')),
         ('a channel that nobody uses and nobody explains', 'Lathe', lambda t: drop(t.left, channel='Touch probe')),
