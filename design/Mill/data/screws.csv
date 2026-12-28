@@ -314,3 +314,17 @@ M4,12,5021.4,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5021.4,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5052.6,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5052.6,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M5,45,5784.3,2964.0,239.0,0 0 -1,0.0,Pallet lock + Pallet lock plate
+M5,45,5784.3,2994.0,239.0,0 0 -1,0.0,Pallet lock + Pallet lock plate
+M5,45,5640.3,2964.0,239.0,0 0 -1,0.0,Pallet lock + Pallet lock plate
+M5,45,5640.3,2994.0,239.0,0 0 -1,0.0,Pallet lock + Pallet lock plate
+M4,12,5606.0,3011.0,206.5,0 1 0,0.0,Pallet lock key + Pallet key arm
+M4,12,5606.0,3011.0,236.5,0 1 0,0.0,Pallet lock key + Pallet key arm
+M4,16,5592.0,2954.0,278.0,0 1 0,0.0,Pallet hatch + Pallet key arm
+M4,16,5620.0,2954.0,278.0,0 1 0,0.0,Pallet hatch + Pallet key arm
+M5,45,5218.0,2901.5,567.3,-1 0 0,0.0,Chip lock + Chip lock plate
+M5,45,5218.0,2931.5,567.3,-1 0 0,0.0,Chip lock + Chip lock plate
+M5,45,5218.0,2901.5,423.3,-1 0 0,0.0,Chip lock + Chip lock plate
+M5,45,5218.0,2931.5,423.3,-1 0 0,0.0,Chip lock + Chip lock plate
+M4,20,5185.5,2948.0,389.0,0 1 0,0.0,Chip lock key + Chip hatch + Chip key bar
+M4,20,5215.5,2948.0,389.0,0 1 0,0.0,Chip lock key + Chip hatch + Chip key bar

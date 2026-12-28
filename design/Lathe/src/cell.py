@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME.parent / 'Motors/src'))
 import kit  # noqa: E402
-from kit import Cell, block, box, rod, table, write  # noqa: E402
+from kit import Cell, Place, block, box, hatch_lock, rod, table, write  # noqa: E402
 
 kit.HOME = HOME
 kit.DENSITY.update({'mineral': 2.3, 'magnet': 7.5, 'rubber': 1.2, 'polycarbonate': 1.2})
@@ -562,6 +562,22 @@ def supply(c, tray):
             for x in (4779, 5024, 5269):
                 d = c.buy('Hatch', g, box(x + 3.5, x + 169.5, 857.5, 862.5, 1450.5, 1814.5), 'hatch with lock')
                 c.hold(d, q, 'hinge above, between two webs of the shelf')
+                # The rest passes above 1546 and leaves no room there. So the lock lies in the lower edge of the opening, over the tank
+                k = Place((x + 213, 820, 1460), '-x', '+y', '+z')
+                leg = [box(x + 58, x + 213, 799, 856, 1452, 1460.1), box(x + 58, x + 213, 852, 856, 1449, 1453), box(x + 58, x + 213, 852, 859.5, 1400, 1449.5)]  # fmt: skip
+                hatch_lock(
+                    c,
+                    'Hatch lock',
+                    k,
+                    g,
+                    leg,
+                    q,
+                    SHEET,
+                    d,
+                    g,
+                    37.5,
+                    ('Hatch key bar', k.box(173.7, 193.7, 42.5, 52.5, 6.5, 46.5), 20),
+                )
             # a guard with screws and not a hatch: nobody has to come here while the cell works
             w = c.add('Housing filter cover', g, box(xf - 69, xf + 69, 861, 863, 1456, 1820), 'sheet', SHEET, note='its screws stay in it')  # fmt: skip
             for z in (1468, 1808):

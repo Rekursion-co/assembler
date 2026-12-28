@@ -247,7 +247,7 @@ def service(c):
     t = Cell()
     t.names['x'] = None
     head.supply(t, 'Supply tray')
-    keep = {p['name'] for p in t.parts if not p['name'].startswith(('Housing', 'Pallet hatch', 'Chip hatch', 'Cabinet door'))}  # fmt: skip
+    keep = {p['name'] for p in t.parts if not p['name'].startswith(('Housing', 'Pallet', 'Chip hatch', 'Chip lock', 'Chip key', 'Cabinet door'))}  # fmt: skip
     d = (-5896.0, 0.0, -DOWN)  # so far to the left that the chip bin passes the post of the house when it comes out
     for p in t.parts:
         if p['name'] in keep:

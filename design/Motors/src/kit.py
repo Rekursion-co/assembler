@@ -136,6 +136,40 @@ class Place:
         return ('rod', *lo, *hi, r, inner)
 
 
+def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far, bar):
+    """Lock of a hatch that swings, with its key. The price of both stands with the hatch.
+
+    place: u along the lock from its cable end to its head, v out of its mouth towards the key, w away from its plate. far: v of the face that carries
+    the key. bar: (name, shapes, long) of the part that takes the threads of the key. hatch: the part between key and bar, or nothing.
+    A hatch turns, so it needs the radius actuator ACR-1. The straight ACS-1 is made for 800 mm and more. The maker's drawing of the ACR-1 has not been
+    seen: its body here is the room that it may take."""
+    b, r, key, high = place.box, place.rod, 183.7, 26.5
+    body = [b(0, 161.6, -21, 21, 9, 44), b(14, 134, -21, 21, 0, 9), b(161.6, 192, -15, 15, 10.6, 44)]
+    mouth = b(key - 3.4, key + 3.4, -14, 16, high - 5.2, high + 5.2)
+    lock = c.add(name, group, body, 'buy', 'guard lock body', cut=[mouth], kg=0.484, note='SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it')  # fmt: skip
+    pads = [b(u - 5, u + 5, -21, 21, -0.1, 9) for u in (5.4, 149.4)]
+    q = c.add(f'{name} plate', group, [*pads, *plate], 'mill', material, note='one piece or welded from three')
+    c.hold(q, wall, 'welded')
+    for u in (5.4, 149.4):
+        for v in (-15, 15):
+            c.screw('M5', 45, place.point(u, v, 44), [-n for n in place.way('w')], [lock, q])
+    title, shapes, long = bar
+    pins = [high - 8.5, high + 8.5]
+    holes = [r('v', key, w, 1.5, far - 7, far + (11.1 if hatch else 5.1)) for w in pins]
+    k = c.add(title, moving, shapes, 'mill', 'EN AW-6082', cut=holes)
+    if hatch:
+        c.names[hatch]['cut'] += [r('v', key, w, 1.5, far - 7, far + 6.1) for w in pins]
+    e = c.add(f'{name} key', moving, [b(key - 3, key + 3, -11.4, far - 6, high - 4.85, high + 4.85), b(key - 10, key + 10, far - 6, far, high - 20, high + 20)],
+              'buy', 'radius actuator', cut=holes, kg=0.04, note='ACR-1, in the price of the hatch. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set')  # fmt: skip
+    for w in (high - 15, high + 15):
+        c.screw('M4', long, place.point(key, far - 6, w), place.way('v'), [e, *([hatch] if hatch else []), k])
+    for w in pins:
+        t = 11 if hatch else 5
+        i = c.buy(f'{name} key pin', moving, r('v', key, w, 1.5, far - 5, far + t), f'dowel pin 3x{t + 5}')
+        c.hold(i, k, 'pressed in')
+    return lock, k
+
+
 class Cell:
     def __init__(self):
         self.parts, self.screws, self.held, self.axes, self.names = [], [], [], [], {}

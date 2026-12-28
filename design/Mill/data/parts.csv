@@ -229,10 +229,22 @@ no,name,group,make,material,size,kg,usd,note
 228,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
 229,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
 230,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
-231,Housing back left,base,sheet,S275,552x3x780,4.1071,,
+231,Housing back left,base,sheet,S275,552x3x780,4.0796,,
 232,Housing back right,base,sheet,S275,36x3x780,0.6613,,
 233,Housing back low,base,sheet,S275,512x3x260,3.135,,
 234,Housing back high,base,sheet,S275,512x3x360,4.3407,,
 235,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,179.5,
-236,Chip hatch,base,buy,polycarbonate,248x6x714,1.2749,179.5,
-237,Cabinet door,base,sheet,S275,115x2x708,1.2783,,
+236,Pallet lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+237,Pallet lock plate,base,mill,S275,154.7x47x17,0.5223,,one piece or welded from three
+238,Pallet key arm,Hatch,mill,EN AW-6082,40x65x89,0.1996,,
+239,Pallet lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,,"ACR-1, in the price of the hatch. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+240,Pallet lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+241,Pallet lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+242,Chip hatch,base,buy,polycarbonate,312x6x714,1.6039,179.5,
+243,Chip lock,base,buy,guard lock body,44x42x192,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+244,Chip lock plate,base,mill,S275,17x54.5x154.7,0.5961,,one piece or welded from three
+245,Chip key bar,base,mill,EN AW-6082,40x10x20,0.0214,,
+246,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,,"ACR-1, in the price of the hatch. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+247,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+248,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+249,Cabinet door,base,sheet,S275,115x2x708,1.2783,,

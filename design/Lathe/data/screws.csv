@@ -234,6 +234,24 @@ M4,30,5693.0,200.0,1586.0,0 0 -1,8,Tail plate + Belt clamp
 M4,30,5717.0,200.0,1586.0,0 0 -1,8,Tail plate + Belt clamp
 M6,20,5801.5,697.0,1787.0,0 1 0,0,Filter bracket + Coolant filter
 M6,20,5851.5,697.0,1787.0,0 1 0,0,Filter bracket + Coolant filter
+M5,45,4986.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
+M5,45,4986.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
+M5,45,4842.6,805.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
+M5,45,4842.6,835.0,1504.0,0 0 -1,0.0,Hatch lock + Hatch lock plate
+M4,20,4808.3,851.5,1471.5,0 1 0,0.0,Hatch lock key + Hatch + Hatch key bar
+M4,20,4808.3,851.5,1501.5,0 1 0,0.0,Hatch lock key + Hatch + Hatch key bar
+M5,45,5231.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
+M5,45,5231.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
+M5,45,5087.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
+M5,45,5087.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 2 + Hatch lock plate 2
+M4,20,5053.3,851.5,1471.5,0 1 0,0.0,Hatch lock key 2 + Hatch 2 + Hatch key bar 2
+M4,20,5053.3,851.5,1501.5,0 1 0,0.0,Hatch lock key 2 + Hatch 2 + Hatch key bar 2
+M5,45,5476.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
+M5,45,5476.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
+M5,45,5332.6,805.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
+M5,45,5332.6,835.0,1504.0,0 0 -1,0.0,Hatch lock 3 + Hatch lock plate 3
+M4,20,5298.3,851.5,1471.5,0 1 0,0.0,Hatch lock key 3 + Hatch 3 + Hatch key bar 3
+M4,20,5298.3,851.5,1501.5,0 1 0,0.0,Hatch lock key 3 + Hatch 3 + Hatch key bar 3
 M4,10,5776.5,863.0,1468.0,0 -1 0,0.0,Housing filter cover + Housing front + Filter cover bar
 M4,10,5826.5,863.0,1468.0,0 -1 0,0.0,Housing filter cover + Housing front + Filter cover bar
 M4,10,5876.5,863.0,1468.0,0 -1 0,0.0,Housing filter cover + Housing front + Filter cover bar

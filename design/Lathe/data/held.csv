@@ -127,5 +127,14 @@ Housing back,Tray,rivets and a felt edge
 Housing roof,Tray,rivets and a felt edge
 Housing front,Tray,rivets and a felt edge
 Hatch,Housing front,"hinge above, between two webs of the shelf"
+Hatch lock plate,Housing front,welded
+Hatch lock key pin,Hatch key bar,pressed in
+Hatch lock key pin 2,Hatch key bar,pressed in
 Hatch 2,Housing front,"hinge above, between two webs of the shelf"
+Hatch lock plate 2,Housing front,welded
+Hatch lock key pin 3,Hatch key bar 2,pressed in
+Hatch lock key pin 4,Hatch key bar 2,pressed in
 Hatch 3,Housing front,"hinge above, between two webs of the shelf"
+Hatch lock plate 3,Housing front,welded
+Hatch lock key pin 5,Hatch key bar 3,pressed in
+Hatch lock key pin 6,Hatch key bar 3,pressed in

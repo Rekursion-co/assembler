@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME.parent / 'Motors/src'))
 import kit  # noqa: E402
-from kit import Cell, block, box, rod, table  # noqa: E402
+from kit import Cell, Place, block, box, hatch_lock, rod, table  # noqa: E402
 
 kit.HOME = HOME
 kit.DENSITY.update({'mineral': 2.3, 'magnet': 7.5, 'EPDM': 1.2, 'carbide': 14.5})
@@ -937,6 +937,7 @@ def supply(c, bed):
             'back left',
             box(4798, 5350, 2950, 2953, 10, 790),
             [
+                box(5178, 5223, 2949, 2954, 376, 402),  # the key of the chip hatch
                 box(4918, 5162, 2949, 2954, 36, 744),
                 box(4977, 5097, 2949, 2954, 748, 786),
                 box(4800, 4912, 2949, 2954, 78, 782),
@@ -951,7 +952,13 @@ def supply(c, bed):
     a = c.add(
         'Pallet hatch', 'Hatch', box(5349.5, 5864, 2954, 2960, 266, 434), 'buy', 'polycarbonate', item='hatch with lock'
     )
-    c.hold(a, 'Housing back high', 'hinge and lock with interlock')
+    c.hold(a, 'Housing back high', 'hinge above')
+    # The store leaves no room behind the wall. So this lock lies outside below the hatch, inside the mouth of the guard
+    k = Place((XP + 183.7, 2979, 195), '-x', '+y', '+z')
+    arm = [box(XP - 20, XP + 20, 2960, 3025, 268, 288), box(XP - 20, XP + 20, 3017, 3025, 199, 268.1)]
+    _, q = hatch_lock(c, 'Pallet lock', k, g, [box(XP + 29, XP + 183.7, 2953, 3000, 187, 195.1)], 'Housing back low', ST, None, 'Hatch', 38, ('Pallet key arm', arm, 12))  # fmt: skip
+    for x in (XP - 14, XP + 14):
+        c.screw('M4', 16, (x, 2954, 278), (0, 1, 0), [a, q])
     c.axis(
         'Hatch',
         'Hatch',
@@ -968,8 +975,10 @@ def supply(c, bed):
         speed=90,
         accel=200,
     )
-    a = c.add('Chip hatch', g, box(4916, 5164, 2954, 2960, 32, 746), 'buy', 'polycarbonate', item='hatch with lock')
-    c.hold(a, 'Housing back left', 'hinge and lock with interlock')
+    a = c.add('Chip hatch', g, box(4916, 5228, 2954, 2960, 32, 746), 'buy', 'polycarbonate', item='hatch with lock')
+    c.hold(a, 'Housing back left', 'hinge at its left edge')
+    k = Place((5174, 2916.5, 572.7), '-z', '+y', '+x')
+    hatch_lock(c, 'Chip lock', k, g, [box(5166, 5174.1, 2895.5, 2950, 418, 572.7)], 'Housing back left', ST, a, g, 37.5, ('Chip key bar', k.box(173.7, 193.7, 43.5, 53.5, 6.5, 46.5), 20))  # fmt: skip
     a = c.add('Cabinet door', g, box(4799, 4914, 2954, 2956, 76, 784), 'sheet', ST)
     c.hold(a, 'Housing back left', 'four screws with a slot')
 

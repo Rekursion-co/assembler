@@ -182,6 +182,12 @@ Housing back left,floor,"on the frame of the line, behind an opening of the guar
 Housing back right,floor,"on the frame of the line, behind an opening of the guard"
 Housing back low,floor,"on the frame of the line, behind an opening of the guard"
 Housing back high,floor,"on the frame of the line, behind an opening of the guard"
-Pallet hatch,Housing back high,hinge and lock with interlock
-Chip hatch,Housing back left,hinge and lock with interlock
+Pallet hatch,Housing back high,hinge above
+Pallet lock plate,Housing back low,welded
+Pallet lock key pin,Pallet key arm,pressed in
+Pallet lock key pin 2,Pallet key arm,pressed in
+Chip hatch,Housing back left,hinge at its left edge
+Chip lock plate,Housing back left,welded
+Chip lock key pin,Chip key bar,pressed in
+Chip lock key pin 2,Chip key bar,pressed in
 Cabinet door,Housing back left,four screws with a slot

@@ -504,6 +504,7 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 229,Housing roof,add,box,4798,2178,888.5,5899,2922,890,0,0
 230,Housing low roof,add,box,5899,2143,791,5990,2920,792.5,0,0
 231,Housing back left,add,box,4798,2950,10,5350,2953,790,0,0
+231,Housing back left,cut,box,5178,2949,376,5223,2954,402,0,0
 231,Housing back left,cut,box,4918,2949,36,5162,2954,744,0,0
 231,Housing back left,cut,box,4977,2949,748,5097,2954,786,0,0
 231,Housing back left,cut,box,4800,2949,78,4912,2954,782,0,0
@@ -511,5 +512,40 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 233,Housing back low,add,box,5350,2950,10,5862,2953,270,0,0
 234,Housing back high,add,box,5350,2950,430,5862,2953,790,0,0
 235,Pallet hatch,add,box,5349.5,2954,266,5864,2960,434,0,0
-236,Chip hatch,add,box,4916,2954,32,5164,2960,746,0,0
-237,Cabinet door,add,box,4799,2954,76,4914,2956,784,0,0
+236,Pallet lock,add,box,5628.1,2958,204,5789.7,3000,239,0,0
+236,Pallet lock,add,box,5655.7,2958,195,5775.7,3000,204,0,0
+236,Pallet lock,add,box,5597.7,2964,205.6,5628.1,2994,239,0,0
+236,Pallet lock,cut,box,5602.6,2965,216.3,5609.4,2995,226.7,0,0
+237,Pallet lock plate,add,box,5779.3,2958,194.9,5789.3,3000,204,0,0
+237,Pallet lock plate,add,box,5635.3,2958,194.9,5645.3,3000,204,0,0
+237,Pallet lock plate,add,box,5635,2953,187,5789.7,3000,195.1,0,0
+238,Pallet key arm,add,box,5586,2960,268,5626,3025,288,0,0
+238,Pallet key arm,add,box,5586,3017,199,5626,3025,268.1,0,0
+238,Pallet key arm,cut,rod,5606,3010,213,5606,3022.1,213,1.5,0
+238,Pallet key arm,cut,rod,5606,3010,230,5606,3022.1,230,1.5,0
+239,Pallet lock key,add,box,5603,2967.6,216.65,5609,3011,226.35,0,0
+239,Pallet lock key,add,box,5596,3011,201.5,5616,3017,241.5,0,0
+239,Pallet lock key,cut,rod,5606,3010,213,5606,3022.1,213,1.5,0
+239,Pallet lock key,cut,rod,5606,3010,230,5606,3022.1,230,1.5,0
+240,Pallet lock key pin,add,rod,5606,3012,213,5606,3022,213,1.5,0
+241,Pallet lock key pin 2,add,rod,5606,3012,230,5606,3022,230,1.5,0
+242,Chip hatch,add,box,4916,2954,32,5228,2960,746,0,0
+242,Chip hatch,cut,rod,5192,2947,389,5192,2960.1,389,1.5,0
+242,Chip hatch,cut,rod,5209,2947,389,5209,2960.1,389,1.5,0
+243,Chip lock,add,box,5183,2895.5,411.1,5218,2937.5,572.7,0,0
+243,Chip lock,add,box,5174,2895.5,438.7,5183,2937.5,558.7,0,0
+243,Chip lock,add,box,5184.6,2901.5,380.7,5218,2931.5,411.1,0,0
+243,Chip lock,cut,box,5195.3,2902.5,385.6,5205.7,2932.5,392.4,0,0
+244,Chip lock plate,add,box,5173.9,2895.5,562.3,5183,2937.5,572.3,0,0
+244,Chip lock plate,add,box,5173.9,2895.5,418.3,5183,2937.5,428.3,0,0
+244,Chip lock plate,add,box,5166,2895.5,418,5174.1,2950,572.7,0,0
+245,Chip key bar,add,box,5180.5,2960,379,5220.5,2970,399,0,0
+245,Chip key bar,cut,rod,5192,2947,389,5192,2965.1,389,1.5,0
+245,Chip key bar,cut,rod,5209,2947,389,5209,2965.1,389,1.5,0
+246,Chip lock key,add,box,5195.65,2905.1,386,5205.35,2948,392,0,0
+246,Chip lock key,add,box,5180.5,2948,379,5220.5,2954,399,0,0
+246,Chip lock key,cut,rod,5192,2947,389,5192,2965.1,389,1.5,0
+246,Chip lock key,cut,rod,5209,2947,389,5209,2965.1,389,1.5,0
+247,Chip lock key pin,add,rod,5192,2949,389,5192,2965,389,1.5,0
+248,Chip lock key pin 2,add,rod,5209,2949,389,5209,2965,389,1.5,0
+249,Cabinet door,add,box,4799,2954,76,4914,2956,784,0,0

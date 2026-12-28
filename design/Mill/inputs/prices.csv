@@ -49,3 +49,5 @@ filter panel,81.27,0.8,similar,"Kaercher flat pleated PES filter, class M, washa
 drive 48 V 40 A,149,0.05,exact,"ODrive S1, shop.odriverobotics.com seen 26 December 2026"
 felt strip,2,0.02,guess,"felt 3 mm, self adhesive, 0.3 m of a roll. No price seen, assumption"
 strap loop,1,0.02,guess,"webbing 30 mm, 0.2 m, and two rivets. No price seen, assumption"
+dowel pin 3x16,0.1,0.0009,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
+dowel pin 3x10,0.1,0.0006,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"

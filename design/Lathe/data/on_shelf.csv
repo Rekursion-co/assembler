@@ -54,8 +54,26 @@ Housing front,5407.1,860.2,0.2429
 Housing front,5620.3,860.2,0.2429
 Housing front,5833.4,860.2,0.2429
 Hatch,4865.5,860.0,0.6
+Hatch lock,4896.0,820.0,0.484
+Hatch lock plate,4914.5,829.2,0.3717
+Hatch key bar,4808.3,867.5,0.0214
+Hatch lock key,4808.3,833.0,0.04
+Hatch lock key pin,4808.3,860.5,0.0009
+Hatch lock key pin 2,4808.3,860.5,0.0009
 Hatch 2,5110.5,860.0,0.6
+Hatch lock 2,5141.0,820.0,0.484
+Hatch lock plate 2,5159.5,829.2,0.3717
+Hatch key bar 2,5053.3,867.5,0.0214
+Hatch lock key 2,5053.3,833.0,0.04
+Hatch lock key pin 3,5053.3,860.5,0.0009
+Hatch lock key pin 4,5053.3,860.5,0.0009
 Hatch 3,5355.5,860.0,0.6
+Hatch lock 3,5386.0,820.0,0.484
+Hatch lock plate 3,5404.5,829.2,0.3717
+Hatch key bar 3,5298.3,867.5,0.0214
+Hatch lock key 3,5298.3,833.0,0.04
+Hatch lock key pin 5,5298.3,860.5,0.0009
+Hatch lock key pin 6,5298.3,860.5,0.0009
 Housing filter cover,5826.5,862.0,0.2682
 Filter cover bar,5826.5,855.5,0.0456
 Filter cover bar 2,5826.5,855.5,0.0456

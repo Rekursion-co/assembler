@@ -8,4 +8,4 @@ Y,Table,base,slide,0 1 0,0 0 0,-154.0,155.0,0,M57,10.0,200,2000,1.0,no,0.9,table
 Disc,Disc,base,turn,0 0 1,5145 2322 0,0,360,0,M42,36.0,180,360,1.0,no,0.9,tool disc,2.144
 Out,Out,Lift,slide,0 1 0,0 0 0,0,260,0,none,1.0,300,1000,1.0,no,0.9,not a drive: a person pulls a pallet out through the hatch,0
 Lift,Lift,base,slide,0 0 1,0 0 0,0,268,0,M42B,4.0,50,300,1.0,yes,0.9,"store of the pallets, a motor on each side",11.167
-Hatch,Hatch,base,turn,1 0 0,0 2960 434,0,100,0,none,1.0,90,200,1.0,no,0.9,opened by a person while the lock allows it,0.622
+Hatch,Hatch,base,turn,1 0 0,0 2960 434,0,100,0,none,1.0,90,200,1.0,no,0.9,opened by a person while the lock allows it,0.863

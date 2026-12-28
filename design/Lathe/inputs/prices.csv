@@ -62,3 +62,4 @@ grinding wheel 150,12.76,0.35,similar,"Norton T1 150x20x20 37C 120 K, 52.76 PLN 
 grinding wheel 36,5.1,0.03,similar,"Hoffmann 32x32x10 aluminium oxide, EUR 5.72, taken as with 20 % tax. 32 mm wide and not 10. https://www.hoffmann-group.com/BG/en/soltec/p/595034- seen 28 December 2026"
 inductive sensor M8,0,0.05,exact,"Its price stands with the wiring, design/inputs/cell_prices.csv, US$21.87. Autonics PR08-2DP, PNP, 2 mm, M8 x 1, body 30 mm long in the lists of dealers, price of design/data/cost_lines.csv. Its weight with 2 m of cable is an assumption"
 reading head,0,0.05,similar,comes with the glass scale
+dowel pin 3x16,0.1,0.0009,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
