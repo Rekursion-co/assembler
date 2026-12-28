@@ -24,7 +24,6 @@ CAP = dict(
     MILL=3, CELL=1, GAUGE=1
 )  # docs/decisions.md: the first line keeps its used mills. The lathe cell takes the place of the used lathe
 BENCHES = 3  # planning/swaps.csv leaves one of the four out
-PEOPLE_AT_LATHE = 0.3  # share of its time in which the lathe cell needs a person, design/Lathe/data/saving.csv
 LIMIT = 30.0
 
 
@@ -37,7 +36,8 @@ def hours():
 def whole():
     """The work of the whole line, with the shares of the cells."""
     all_cells.init()
-    schedule.HAND['TURN'] = PEOPLE_AT_LATHE
+    # share of its time in which the lathe cell needs a person: design/Lathe/src/work.py counts it from the turned parts
+    schedule.HAND['TURN'] = next(f(r['people']) for r in table('Lathe/data/saving.csv') if r['case'] == 'lathe cell')
     return all_cells.D
 
 
@@ -165,8 +165,9 @@ def lathe_hours(own, P):
         ax = r['what'].split(' ')[0]
         if r['work'] in ('screw', 'ways') and ax not in ways:
             continue
-        m += f(r['cell_min']) * f(r['pieces']) / 60
-        p += f(r['people_min']) * f(r['pieces']) / 60
+        n = f(r['first_line'] if r['work'] == 'turned' else r['pieces'])
+        m += f(r['cell_min']) * n / 60
+        p += f(r['people_min']) * n / 60
     units = sum(r['kind'] == 'unit' for r in own)
     return m, p + units * hours()['unit_h'], units
 

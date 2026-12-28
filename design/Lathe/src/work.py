@@ -56,7 +56,7 @@ def ways(nominal):
 
 
 def turned():
-    """Turned parts from data/turned.csv: one row for those that the cell makes, one for each reason why others go elsewhere.
+    """Turned parts from data/turned.csv: one row for those that the cell makes, one for each reason why others go elsewhere. "outside" is a workshop that wants money, "laser" is the cutter of the line.
     pieces counts all machines of the line and the four cells, first_line only the machines that are built first."""
     L = rows('Lathe/data/turned.csv')
     n = lambda q, k='pieces': sum(int(r[k]) for r in q)
@@ -65,7 +65,7 @@ def turned():
     out = [dict(work='turned', what='parts of the line', size='up to 30', pieces=n(yes), cell_min=mean(yes, 'cell_min'), people_min=mean(yes, 'people_min'), first_line=n(yes, 'first_line'))]  # fmt: skip
     for kind in sorted({r['kind'] for r in L} - {''}, key=lambda k: (-n([r for r in L if r['kind'] == k]), k)):
         q = [r for r in L if r['kind'] == kind]
-        out.append(dict(work='outside', what=kind, pieces=n(q), cell_min=0, people_min=0, first_line=n(q, 'first_line')))  # fmt: skip
+        out.append(dict(work='laser' if 'laser' in kind else 'outside', what=kind, pieces=n(q), cell_min=0, people_min=0, first_line=n(q, 'first_line')))  # fmt: skip
     return out
 
 

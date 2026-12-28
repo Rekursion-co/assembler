@@ -28,7 +28,6 @@ dress_mm,0.03,mm,off the radius at each dressing
 dress_s,45,s,"from the played moves, rounded up"
 people_screw_min,5,min,"a person puts one bar in, takes the screw out and wipes it"
 people_way_min,8,min,a person screws one base on the beam and takes it off
-people_turned,0.3,share,"of the time of a turned part a person stands at the cell. At the used lathe it is 0.5. Guess: turret, probe and collet do the rest"
 bore_mm,26,mm,thickest bar through the spindle
 slug_mm,30,mm,"thickest piece in the largest collet ER40, only from the front"
 slug_long_mm,95,mm,longest piece that stands out without the tail

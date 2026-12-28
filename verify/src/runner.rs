@@ -15,7 +15,17 @@ use crate::{faults, geometry, models};
 const TIERS: [&str; 3] = ["quick", "standard", "full"];
 const ALONE: [&str; 3] = ["realtime", "realpath", "cellstart"]; // must have the computer for themselves
 const LONG: [&str; 12] = [
-    "made", "madeproduct", "bench", "drivers", "vision", "feeds", "oneproduct", "together", "broken", "cellcontrol", "cellcontrol_long",
+    "made",
+    "madeproduct",
+    "bench",
+    "drivers",
+    "vision",
+    "feeds",
+    "oneproduct",
+    "together",
+    "broken",
+    "cellcontrol",
+    "cellcontrol_long",
     "cellhardware",
 ]; // begin first
 
