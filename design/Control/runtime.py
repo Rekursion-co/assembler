@@ -1002,6 +1002,10 @@ class Machine:
                 [s.bus.correct(d, by * a['per_mm']) for d in a['drives']]
                 s.goal[n] = round(s.goal[n] - by, 3)
 
+    def over(s, n, a, m, pair):
+        """How far past the end of its played way an axis may go when a camera or a touch has corrected its place. The hard ends lie 3 mm outside, a turning servo has none."""
+        return 0.0 if n not in pair else 9.0 if a['kind'] == 'servo' and a['unit'] == 'degree' else 1.5
+
     def found(s, to, m):
         """A cell that has touched its part goes to where the part really is."""
         return to
@@ -1102,8 +1106,7 @@ class Machine:
             for n, z in to.items():
                 a = s.cfg['axes'][n]
                 lo, hi = a['limits']
-                # the hard ends lie 3 mm outside, a turning servo has none
-                more = 0.0 if n not in pair else 9.0 if a['kind'] == 'servo' and a['unit'] == 'degree' else 1.5
+                more = s.over(n, a, m, pair)
                 if s.job == BY_HAND and n in s.check:
                     more = 1e9  # nobody knows its place, so its count says nothing about its ends. jog() lets it through too
                 if not lo - 0.01 - more <= z <= hi + 0.01 + more:
