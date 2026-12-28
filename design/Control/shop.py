@@ -71,9 +71,10 @@ def first_line(q, nc=None):
         q['cell'] == 'Gauge'
     ):  # what the probe shows drifts, so a bore of the inspection plan wants the master rings just before
         rings, L_ = next(w for w in W if w[1].startswith('plate with')), L
-        L = [w for w in L_ if w[1] in q['played']]
+        own = [w for w in L_ if w[1] in q['played']]  # the masters and the first piece
+        L = own[:]
         for w in L_:
-            if w not in L[:2]:
+            if w not in own:
                 bore = any(q['sizes'][n]['kind'] == 'bore' for n in w[2].get('sizes', '').split() if n in q['sizes'])
                 L += [rings, w] if bore and not q['lists'].why(w[1]) else [w]
     return [(name, dict(list=l, par=par), minutes) for name, l, par, minutes, _ in L]
@@ -223,9 +224,10 @@ class Shop:
                 return s.off(r)
             if m.job is None and m.state == 'READY':
                 bad = [q for q in r['results'] if not q['ok']]
+                own = r['spec']['list'] in s.cell.q.get('stand', {}).get('masters', ())  # nobody throws a master away
                 s.set(
                     r,
-                    'scrap' if bad else 'done',
+                    'done' if not bad else 'look' if own else 'scrap',
                     '; '.join(q.get('why') or f"{q['what']} is {q['off']:+.3f} mm off" for q in bad or [q for q in r['results'] if 'hand' in q]),  # fmt: skip
                 )
             return

@@ -27,7 +27,7 @@ The 19,100 are an upper bound: nine tenths of all edges and all measuring. What 
 2. **Measure the outside.** Two jaws hold the part over a probe that stands still. That also tells where the edges really are.
 3. **Break the edges.** The arm moves the part along a small cone. A plastic ring round the cone touches the part, so the chamfer is always as deep as the ring allows. A brush rounds the upright corners.
 4. **Turn over.** Two pads hold the part, the jaws let go, and the pads turn it.
-5. **Measure the sizes of the inspection plan.** The same probe touches a ring of known size before and after. Only the difference counts, so slow errors fall out.
+5. **Measure the sizes of the inspection plan.** The same probe touches a bore of known size in the [master plate](masterplate/README.md) before and after. Only the difference counts, so slow errors fall out.
 6. **Sort.** Good parts go to the second tray. A part with a doubtful or wrong size goes back to the first one, with a note for a person.
 
 ![The same cell while two pads hold a part and the arm waits above it](../../docs/media/gauge-turn.jpg)
@@ -114,7 +114,7 @@ The surface plate, the micrometers and the tumbler are still bought.
 
 ## What still comes from outside
 
-Rails, ball screws, bearings, a glass scale, a camera, rings with a certificate, cutters, brushes, drives and the control. Motors come from the [motor cell](../Motors/README.md): eleven, in seven kinds.
+Rails, ball screws, bearings, a glass scale, a camera, a [master plate](masterplate/README.md) with a certificate, cutters, brushes, drives and the control. Motors come from the [motor cell](../Motors/README.md): eleven, in seven kinds.
 
 ## Before anybody builds it
 
@@ -148,6 +148,7 @@ Rails, ball screws, bearings, a glass scale, a camera, rings with a certificate,
 | [data/parts_in_reach.csv](data/parts_in_reach.csv) | From each job of the plan to its part and its list |
 | [data/proved.csv](data/proved.csv) | Result and check sum of each proof. The control refuses a list that is not in it |
 | [data/](data) | Generated, do not change |
+| [masterplate/](masterplate/README.md) | Sheet, sizes to measure and care of the plate that every bore and depth is compared with |
 
 ```sh
 python design/Gauge/src/cell.py                # parts, screws, axes

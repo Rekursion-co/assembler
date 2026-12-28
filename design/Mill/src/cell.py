@@ -376,13 +376,13 @@ def spindle(c, g):
     top = c.add('Cylinder lid', g, [r(36, 280, 285), r(37.5, 285, 300)], 'mill', AL, note='connections for air')
     for q, on, how in (
         (low, body, 'shoulder in the housing'),
-        (mid, low, 'pressed on it by the lid'),
-        (top, body, 'thread M75 x 1.5'),
+        (mid, low, 'pressed on it by the lid, a film of silicone between'),
+        (top, body, 'thread M75 x 1.5, a film of silicone on the edge of the wall below'),
     ):
         c.hold(q, on, how)
     for z in (232, 264):
-        q = c.add('Piston', g, [r(33.9, z, z + 12), r(10, 215 if z < 250 else 244.2, z)], 'mill', AL, note='1 mm away from the drawbar while the spindle turns, a light spring lifts it')  # fmt: skip
-        c.hold(q, low if z < 250 else mid, 'runs in it')
+        q = c.add('Piston', g, [r(33.9, z, z + 12), r(10, 215 if z < 250 else 244.2, z)], 'mill', AL, note='1 mm away from the drawbar while the spindle turns, a light wave spring below lifts it')  # fmt: skip
+        c.hold(q, low if z < 250 else mid, 'runs in it, one O-ring 60 x 3.5 round it and one 20 x 2.5 round its rod')
     plug = c.add('Spindle connections', g, [box(XS - 11.5, XS + 11.5, YS - 52, YS - 34.6, NOSE + 92.5, NOSE + 134.5)], 'mill', AL, cut=box(XS - 12, XS + 12, YS - 53, YS - 38.2, NOSE + 107, NOSE + 120), note='water in and out, plug of the motor and of the sensor')  # fmt: skip
     c.hold(plug, body, 'a band clip of 12 mm round the housing presses it on its O-ring')
     # no screw here: the wall is 5.5 mm thin, and behind it the water runs

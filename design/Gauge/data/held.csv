@@ -90,7 +90,15 @@ Probe,Probe stem,"thread M2 x 0.4, 3.2 mm long"
 Probe cap,Probe stem,Ø4 H7/h6 and a drop of retaining compound
 Probe gauges,Probe star,"glued with cyanoacrylate for strain gauges, on both sides at the same place"
 Probe gauges,Probe strip,"glued with cyanoacrylate for strain gauges, on both sides at the same place"
-Cutter block,Cutter rail,"runs on it, a spring lifts it with 2 N up to a stop"
+Cutter block,Cutter rail,runs on it. The lift spring pushes it up to the head of the stop screw
+Stop foot,Tool plate,"stands on it, the weight of the slide keeps it down. The rail behind it keeps it from turning"
+Stop nut,Stop foot,"thread M3, locks the stop screw on it. Flat spanner 5.5, at most 3.5 mm thick, from the front"
+Spring shim,Stop nut,"lies on it, the lift spring keeps it down"
+Spring shim 2,Spring shim,"lies on it, the lift spring keeps it down"
+Spring seat,Spring shim 2,"lies on it, the lift spring keeps it down"
+Lift spring,Spring seat,"stands on it, in the bore of the holder, 22.5 long instead of 38.1: 4.7 N"
+Stop screw,Stop foot,"thread M3, locked by the stop nut"
+Stop cover,Cutter holder,pressed in by hand until it is flush
 Cutter collet,Cutter motor,clamped on the shaft
 Cutter,Cutter collet,clamped
 Ring holder,Cutter holder,"thread M26 x 1, sets how far the cone stands out, then a drop of thread lock of low strength"
