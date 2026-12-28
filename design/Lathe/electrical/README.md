@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-65 devices, 332 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+66 devices, 332 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -62,7 +62,7 @@ These signals are not part of the safety circuit. The program reads them before 
 
 - Measure the run-down of the wheel and of the work spindle without a drive. Only the wheel has sensors for standstill, the work spindle has the time alone.
 - Ask ReeR whether the sensor PR08-2DP suits their speed module: they ask for two of the same kind with a mean time to failure above 70 years.
-- The disc on the wheel shaft with two teeth of 110 degrees, and two sensors 90 degrees apart, are not drawn yet. With them at least one sensor sees metal in every position.
+- Turn the wheel by hand through one turn and look at both speed sensors: at least one of them has to see metal in every position. Set each 1.2 mm from the teeth.
 - Drive the wheel to 5 % above each limit on purpose, with the hatches locked, and see the power go.
-- The same key as at the mill: one lock at each hatch, no second switch.
+- The same as at the mill: one lock at each hatch, no second switch, and the radius actuator as its key.
 - Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.

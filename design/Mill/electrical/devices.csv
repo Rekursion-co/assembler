@@ -2,13 +2,13 @@ name,kind,axis,volts,watts,amps,driven_by,signal,safe_state,safety,part,note,add
 X motor,motor,X,48,34,3.95,U2.4 D4,"EtherCAT: wanted place and enable, out; actual place, current and status, in. mm","no current, the axis stands",no,X motor,design/Motors/data/made.csv,,M57,,,,X motor
 X motor encoder,encoder,X,5,0.3,0.06,U2.4 D4,A and B to the drive,,no,X motor,"inside the motor, in its cable",,in the motor,,,,X motor
 X home,home switch,X,24,0,0.01,U2.4 D4 home,"24 V at the home place, in, read by the drive",,no,,lever switch at one end of the slide,yes,micro switch SS-01GL,SS-01GL,2.18,exact,X motor
-Z motor,motor,Z,48,27,3,U1.1 CL57E-4A,"EtherCAT: wanted place and enable, out; actual place, current and status, in. mm","no current, the brake holds",no,Z motor,can fall: bought drive only until F140 and F173 have passed on a bench. design/Motors/data/made.csv,,M42B,,,,Z motor
+Z motor,motor,Z,48,28,3,U1.1 CL57E-4A,"EtherCAT: wanted place and enable, out; actual place, current and status, in. mm","no current, the brake holds",no,Z motor,can fall: bought drive only until F140 and F173 have passed on a bench. design/Motors/data/made.csv,,M42B,,,,Z motor
 Z motor encoder,encoder,Z,5,0.3,0.06,U1.1 CL57E-4A,A and B to the drive,,no,Z motor,"inside the motor, in its cable",,in the motor,,,,Z motor
 Z motor brake,brake,Z,24,6.0,0.25,U1.1 CL57E-4A brake,"opens with the enable of the drive, out",shut by a spring without current,yes,Z motor,its 24 V goes through both contactors of the cell,,in the motor,,,,Z motor
 Z home,home switch,Z,24,0,0.01,U1.1 CL57E-4A home,"24 V at the home place, in, read by the drive",,no,,lever switch at one end of the slide,yes,micro switch SS-01GL,SS-01GL,2.18,exact,Z motor
 Spindle motor,motor,,48,1400,31.0,"U4 ODrive Pro, M1 CAN 1","CAN: wanted speed or place, out; speed, current, fault, in. turns/s","no current, runs down behind a locked hatch",no,Spindle motor,drive_A and supply_W in design/Motors/inputs/fast.csv,,M60S,,,,Spindle motor
 Spindle sensor,encoder,,5,0.3,0.05,drive of the motor beside it,angle to the drive,,no,Spindle sensor,"magnet ring, read by the drive of the motor",,GPO-3,,,,Spindle sensor
-Y motor,motor,Y,48,32,3.95,U3.1 D4,"EtherCAT: wanted place and enable, out; actual place, current and status, in. mm","no current, the axis stands",no,Y motor,design/Motors/data/made.csv,,M57,,,,Y motor
+Y motor,motor,Y,48,31,3.95,U3.1 D4,"EtherCAT: wanted place and enable, out; actual place, current and status, in. mm","no current, the axis stands",no,Y motor,design/Motors/data/made.csv,,M57,,,,Y motor
 Y motor encoder,encoder,Y,5,0.3,0.06,U3.1 D4,A and B to the drive,,no,Y motor,"inside the motor, in its cable",,in the motor,,,,Y motor
 Y home,home switch,Y,24,0,0.01,U3.1 D4 home,"24 V at the home place, in, read by the drive",,no,,lever switch at one end of the slide,yes,micro switch SS-01GL,SS-01GL,2.18,exact,Y motor
 Clamp motor,motor,Clamp,48,11,3,U2.1 D4,"EtherCAT: wanted place and enable, out; actual place, current and status, in. mm","no current, the axis stands",no,Clamp motor,design/Motors/data/made.csv,,M42,,,,Clamp motor
@@ -69,7 +69,7 @@ Spindle brake resistor,other,,48,20,0.4,,,cold,no,,the spindle gives back 505 J 
 Work light,lamp,,24,10,0.42,M3 DIO8 11,"light, out (M3 DIO8 11)",dark,no,,window in the hatch,yes,LED strip 24 V,LBL500 24 WW O 300,17.15,similar,Housing roof
 U1,drive,,48,7.0,,,"CL57E-4A, 4 of its motors are used",its mains or 48 V are cut by two contactors,no,,design/data/cost_lines.csv. Four motors each,yes,CL57E-4A,CL57E-4A,113.59,similar,control
 U2,drive,,48,6.6,,,"D4, 4 of its motors are used",its mains or 48 V are cut by two contactors,no,,"electronics/D4/README.md, from a board house. Four motors each",yes,D4,electronics/D4,38.97,similar,control
-U3,drive,,48,4.6,,,"D4, 1 of its motors are used",its mains or 48 V are cut by two contactors,no,,"electronics/D4/README.md, from a board house. Four motors each",yes,D4,electronics/D4,38.97,similar,control
+U3,drive,,48,4.5,,,"D4, 1 of its motors are used",its mains or 48 V are cut by two contactors,no,,"electronics/D4/README.md, from a board house. Four motors each",yes,D4,electronics/D4,38.97,similar,control
 U4,drive,,48,73.0,,,"ODrive Pro, 1 of its motors are used",its mains or 48 V are cut by two contactors,no,,"design/Mill/inputs/more.csv. https://shop.odriverobotics.com/products/odrive-pro read in a search result, seen 28 December 2026",yes,ODrive Pro,ODrive Pro,229,exact,control
 U5,drive,,48,28.0,,,"ODrive S1, 1 of its motors are used",its mains or 48 V are cut by two contactors,no,Suction drive,"design/Lathe/inputs/more.csv. https://shop.odriverobotics.com/products/odrive-s1 read in a search result, seen 28 December 2026",,ODrive S1,ODrive S1,149,exact,control
 KB,other,,24,0,0.75,"the drives, one output for each brake",none,brakes shut,no,,opens 3 brakes. Its 24 V goes away in a stop,yes,"relay board for brakes, 4 relays",3272496008359,4.36,exact,control

@@ -22,8 +22,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 21,FB43,2,G3,L,cabinet,black,1.5,0.8,230,2.29,0.02,no,mains of G3
 22,FB43,N',G3,N,cabinet,light blue,1.5,0.8,230,2.29,0.02,no,mains of G3
 23,G3,PE,PEC,3,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-24,G3,+V,F3,bar,cabinet,black,4.0,0.8,48,2.12,0.03,no,48 V of G3
-25,G3,-V,F3,zero bar,cabinet,black,4.0,0.8,48,2.12,0.03,no,zero of G3
+24,G3,+V,F3,bar,cabinet,black,4.0,0.8,48,2.1,0.03,no,48 V of G3
+25,G3,-V,F3,zero bar,cabinet,black,4.0,0.8,48,2.1,0.03,no,zero of G3
 26,F3,1,U1,VDC,cabinet,black,0.75,0.8,48,5.0,0.43,no,48 V of U1
 27,F3,zero 1,U1,GND,cabinet,black,0.75,0.8,48,5.0,0.43,no,"48 V of U1, zero"
 28,U1,housing,PEC,4,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
@@ -95,18 +95,18 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 94,XdrivesC,1.2,U2,SUPPLY 5,cabinet,blue,1.0,0.8,24,0.15,0.02,no,"electronics of the drive, stays on"
 95,XbrakesC,4.1,U2,SUPPLY 2,cabinet,blue,1.0,0.8,24,0.3,0.04,no,"brakes and home switches, off in a stop"
 96,U2,SUPPLY 8,X0C,4.2,cabinet,white-blue,1.0,0.8,24,0.45,0.06,no,zero of 24 V
-97,U2,MOTOR 2 A+,X motor,A+,WM X motor,core 1,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-98,U2,MOTOR 2 A-,X motor,A-,WM X motor,core 2,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-99,U2,MOTOR 2 B+,X motor,B+,WM X motor,core 3,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-100,U2,MOTOR 2 B-,X motor,B-,WM X motor,core 4,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-101,U2,ENC 2 5 V,X motor encoder,5 V,WE X motor,core 1,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-102,U2,ENC 2 0 V,X motor encoder,0 V,WE X motor,core 2,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-103,U2,ENC 2 A+,X motor encoder,A+,WE X motor,core 3,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-104,U2,ENC 2 A-,X motor encoder,A-,WE X motor,core 4,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-105,U2,ENC 2 B+,X motor encoder,B+,WE X motor,core 5,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-106,U2,ENC 2 B-,X motor encoder,B-,WE X motor,core 6,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-107,U2,ENC 2 24 V,X home,1,W X home,core 1,0.34,4.8,24,0.02,0.05,no,X home
-108,X home,2,U2,ENC 2 home,W X home,core 2,0.34,4.8,24,0.02,0.05,no,X home
+97,U2,MOTOR 2 A+,X motor,A+,WM X motor,core 1,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+98,U2,MOTOR 2 A-,X motor,A-,WM X motor,core 2,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+99,U2,MOTOR 2 B+,X motor,B+,WM X motor,core 3,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+100,U2,MOTOR 2 B-,X motor,B-,WM X motor,core 4,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+101,U2,ENC 2 5 V,X motor encoder,5 V,WE X motor,core 1,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+102,U2,ENC 2 0 V,X motor encoder,0 V,WE X motor,core 2,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+103,U2,ENC 2 A+,X motor encoder,A+,WE X motor,core 3,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+104,U2,ENC 2 A-,X motor encoder,A-,WE X motor,core 4,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+105,U2,ENC 2 B+,X motor encoder,B+,WE X motor,core 5,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+106,U2,ENC 2 B-,X motor encoder,B-,WE X motor,core 6,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+107,U2,ENC 2 24 V,X home,1,W X home,core 1,0.34,4.9,24,0.02,0.05,no,X home
+108,X home,2,U2,ENC 2 home,W X home,core 2,0.34,4.9,24,0.02,0.05,no,X home
 109,U2,MOTOR 3 A+,Y motor,A+,WM Y motor,core 1,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
 110,U2,MOTOR 3 A-,Y motor,A-,WM Y motor,core 2,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
 111,U2,MOTOR 3 B+,Y motor,B+,WM Y motor,core 3,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
@@ -159,16 +159,16 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 158,M7,-,X0C,7.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M7
 159,M6,A,M7,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 4, address 7"
 160,M6,B,M7,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 4, address 7"
-161,M1,1 5 V,X scale,5 V,W X scale,core 1,0.14,4.2,5,0.05,1.17,no,um
-162,M1,1 0 V,X scale,0 V,W X scale,core 2,0.14,4.2,5,0.05,1.17,no,um
-163,M1,1 A,X scale,A,W X scale,core 3,0.14,4.2,5,0.05,1.17,no,um
-164,M1,1 B,X scale,B,W X scale,core 4,0.14,4.2,5,0.05,1.17,no,um
-165,M1,1 Z,X scale,Z,W X scale,core 5,0.14,4.2,5,0.05,1.17,no,um
-166,M1,2 5 V,Y scale,5 V,W Y scale,core 1,0.14,3.9,5,0.05,1.09,no,um
-167,M1,2 0 V,Y scale,0 V,W Y scale,core 2,0.14,3.9,5,0.05,1.09,no,um
-168,M1,2 A,Y scale,A,W Y scale,core 3,0.14,3.9,5,0.05,1.09,no,um
-169,M1,2 B,Y scale,B,W Y scale,core 4,0.14,3.9,5,0.05,1.09,no,um
-170,M1,2 Z,Y scale,Z,W Y scale,core 5,0.14,3.9,5,0.05,1.09,no,um
+161,M1,1 5 V,X scale,5 V,W X scale,core 1,0.14,4.1,5,0.05,1.14,no,um
+162,M1,1 0 V,X scale,0 V,W X scale,core 2,0.14,4.1,5,0.05,1.14,no,um
+163,M1,1 A,X scale,A,W X scale,core 3,0.14,4.1,5,0.05,1.14,no,um
+164,M1,1 B,X scale,B,W X scale,core 4,0.14,4.1,5,0.05,1.14,no,um
+165,M1,1 Z,X scale,Z,W X scale,core 5,0.14,4.1,5,0.05,1.14,no,um
+166,M1,2 5 V,Y scale,5 V,W Y scale,core 1,0.14,3.8,5,0.05,1.06,no,um
+167,M1,2 0 V,Y scale,0 V,W Y scale,core 2,0.14,3.8,5,0.05,1.06,no,um
+168,M1,2 A,Y scale,A,W Y scale,core 3,0.14,3.8,5,0.05,1.06,no,um
+169,M1,2 B,Y scale,B,W Y scale,core 4,0.14,3.8,5,0.05,1.06,no,um
+170,M1,2 Z,Y scale,Z,W Y scale,core 5,0.14,3.8,5,0.05,1.06,no,um
 171,PC4,USB 41,Camera,USB,W Camera,core 1,cable,4.0,5,0.0,,no,picture
 172,M3,1 5 V,Probe body,5 V,W Probe body,core 1,0.14,1.5,5,0.05,0.42,no,"three directions, um"
 173,M3,1 0 V,Probe body,0 V,W Probe body,core 2,0.14,1.5,5,0.05,0.42,no,"three directions, um"
@@ -336,10 +336,10 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 335,XA,96,A13,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 336,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,1.2,0,0.0,,no,earth
 337,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,2.5,0,0.0,,no,earth
-338,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.8,0,0.0,,no,earth
+338,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
 339,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,1.9,0,0.0,,no,earth
 340,Housing left,lug,PE,5,WPE Housing left,green-yellow,6,0.9,0,0.0,,no,earth
-341,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.2,0,0.0,,no,earth
+341,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.1,0,0.0,,no,earth
 342,Housing roof,lug,PE,7,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
 343,PE,main,PEC,main 4,WPE cell,green-yellow,10,4.5,0,0.0,,no,earth of the cell
 344,Lathe U2,OUT,U1,IN,WN U1,core 1,cable,5.0,5,0.0,,no,EtherCAT from drive to drive

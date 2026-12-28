@@ -52,8 +52,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 51,Laser isolator,PE,Laser source,PE,W laser 2,green-yellow,2.5,0.6,0,0,,no,mains of the laser source
 52,K14,2/T1,Laser lamp,1,W Laser lamp,core 1,1.5,6.8,230,0.01,0.0,no,lamp: the laser has mains
 53,K14,4/T2,Laser lamp,2,W Laser lamp,core 2,1.5,6.8,230,0.01,0.0,no,lamp: the laser has mains
-54,G3,+V,F3,bar,W G3 out,core 1,4.0,5.1,48,6.62,0.69,no,48 V of G3
-55,G3,-V,F3,zero bar,W G3 out,core 2,4.0,5.1,48,6.62,0.69,no,zero of G3
+54,G3,+V,F3,bar,W G3 out,core 1,4.0,5.1,48,6.6,0.68,no,48 V of G3
+55,G3,-V,F3,zero bar,W G3 out,core 2,4.0,5.1,48,6.6,0.68,no,zero of G3
 56,F3,1,U1,VDC,cabinet,black,0.75,0.5,48,5.0,0.27,no,48 V of U1
 57,F3,zero 1,U1,GND,cabinet,black,0.75,0.5,48,5.0,0.27,no,"48 V of U1, zero"
 58,U1,housing,PE,1,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth
@@ -609,30 +609,30 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 608,X12Z,3.1,Hand drive,-,W Hand drive,core 7,0.5,2.4,12,0.5,0.78,no,12 V of the small lift
 609,Laser limit resistor,1,Laser source,power in,plug,core 1,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
 610,Laser limit resistor,2,Laser source,signal zero,plug,core 2,0.34,0.6,5,0.02,0.03,no,in the plug of the source: 20 mA give 3.74 V
-611,A10,13,XA,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
-612,XA,11,Door leaf switch,11,WB Door leaf switch,core 1,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 1"
-613,Door leaf switch,12,XA,12,WB Door leaf switch,core 2,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 1"
-614,XA,12,A10,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
-615,A10,14,XA,13,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
-616,XA,13,Door leaf switch,21,WB Door leaf switch,core 3,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 2"
-617,Door leaf switch,22,XA,14,WB Door leaf switch,core 4,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 2"
-618,XA,14,A10,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
-619,A10,15,XA,15,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
-620,XA,15,Laser cover switch,11,WB Laser cover switch,core 1,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 1"
-621,Laser cover switch,12,XA,16,WB Laser cover switch,core 2,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 1"
-622,XA,16,A10,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
-623,A10,16,XA,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
-624,XA,17,Laser cover switch,21,WB Laser cover switch,core 3,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 2"
-625,Laser cover switch,22,XA,18,WB Laser cover switch,core 4,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 2"
-626,XA,18,A10,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
-627,A15,9,XA,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 1"
-628,XA,19,Scrap drawer switch,11,WB Scrap drawer switch,core 1,0.5,7.0,24,0.12,0.28,yes,"Scrap drawer switch, channel 1"
-629,Scrap drawer switch,12,XA,20,WB Scrap drawer switch,core 2,0.5,7.0,24,0.12,0.28,yes,"Scrap drawer switch, channel 1"
-630,XA,20,A15,5,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 1"
-631,A15,10,XA,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 2"
-632,XA,21,Scrap drawer switch,21,WB Scrap drawer switch,core 3,0.5,7.0,24,0.12,0.28,yes,"Scrap drawer switch, channel 2"
-633,Scrap drawer switch,22,XA,22,WB Scrap drawer switch,core 4,0.5,7.0,24,0.12,0.28,yes,"Scrap drawer switch, channel 2"
-634,XA,22,A15,6,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 2"
+611,A15,9,XA,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 1"
+612,XA,11,Scrap drawer switch,11,WB Scrap drawer switch,core 1,0.5,6.8,24,0.12,0.28,yes,"Scrap drawer switch, channel 1"
+613,Scrap drawer switch,12,XA,12,WB Scrap drawer switch,core 2,0.5,6.8,24,0.12,0.28,yes,"Scrap drawer switch, channel 1"
+614,XA,12,A15,5,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 1"
+615,A15,10,XA,13,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 2"
+616,XA,13,Scrap drawer switch,21,WB Scrap drawer switch,core 3,0.5,6.8,24,0.12,0.28,yes,"Scrap drawer switch, channel 2"
+617,Scrap drawer switch,22,XA,14,WB Scrap drawer switch,core 4,0.5,6.8,24,0.12,0.28,yes,"Scrap drawer switch, channel 2"
+618,XA,14,A15,6,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Scrap drawer switch, channel 2"
+619,A10,13,XA,15,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
+620,XA,15,Door leaf switch,11,WB Door leaf switch,core 1,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 1"
+621,Door leaf switch,12,XA,16,WB Door leaf switch,core 2,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 1"
+622,XA,16,A10,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 1"
+623,A10,14,XA,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
+624,XA,17,Door leaf switch,21,WB Door leaf switch,core 3,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 2"
+625,Door leaf switch,22,XA,18,WB Door leaf switch,core 4,0.5,7.3,24,0.12,0.3,yes,"Door leaf switch, channel 2"
+626,XA,18,A10,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Door leaf switch, channel 2"
+627,A10,15,XA,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
+628,XA,19,Laser cover switch,11,WB Laser cover switch,core 1,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 1"
+629,Laser cover switch,12,XA,20,WB Laser cover switch,core 2,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 1"
+630,XA,20,A10,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 1"
+631,A10,16,XA,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
+632,XA,21,Laser cover switch,21,WB Laser cover switch,core 3,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 2"
+633,Laser cover switch,22,XA,22,WB Laser cover switch,core 4,0.5,6.8,24,0.12,0.28,yes,"Laser cover switch, channel 2"
+634,XA,22,A10,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Laser cover switch, channel 2"
 635,A10,5,K11,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K11
 636,K11,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K11
 637,A10,6,K12,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K12

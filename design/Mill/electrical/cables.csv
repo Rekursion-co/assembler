@@ -72,7 +72,7 @@ WY Open button 2,XA,Open button 2,2,0.5,5.5,"yes, and it is on earth in the cell
 WY Chip hatch lock,XA,Chip hatch lock,1,0.5,5.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Chip hatch lock, alone in a cable with earthed screen"
 WR,XA,Reset button,2,0.5,4.9,,reset
 WPE cell frame,cell frame,PE,1,6,1.6,,earth
-WPE cell frame 2,cell frame 2,PE,1,6,2.8,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,2.9,,earth
 WPE Cabinet door,Cabinet door,PE,1,6,1.1,,earth
 WPE Cabinet foot,Cabinet foot,PE,1,6,1.0,,earth
 WPE Chip bin,Chip bin,PE,1,6,1.2,,earth

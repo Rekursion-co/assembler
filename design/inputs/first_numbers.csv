@@ -19,6 +19,10 @@ cell,item,part_number,like,link,open
 ,rail MGN12 long,,"rail MGN12, 1500 mm",,length from the drawing
 ,retaining ring 8,DIN 471,,,
 ,Schaffner FN3280H-36-33,FN3280H-36-33,,,needs a breaker of 32 A for the line in the building
+,dowel pin 3x10,ISO 8734 3x10 m6 hardened,,,
+,dowel pin 3x16,ISO 8734 3x16 m6 hardened,,,
+,dowel pin 4x10,ISO 8734 4x10 m6 hardened,,,
+,retaining ring 28,DIN 472 28x1.2,,,
 ,the same ReeR MOSAIC M1S for EUR 337.04 at TME,MOSAIC M1S + MCM + CSU,,,
 Gauge,air pump head,product/778,,,pressure not checked against 1.5 bar
 Gauge,ball knob 20,DIN 319,,,
@@ -50,10 +54,12 @@ Gauge,lock key,ACS-1 + 3911742390,,https://www.automation24.com/electromagnetic-
 Gauge,narrow jaws,,,,made here
 Gauge,nut 1204,1204ABN,,,
 Gauge,nut 1210,product/984,,,in the price of the screw
+Gauge,nut M3,ISO 10511 M3 thin self locking,,,with a washer ISO 7089 under each
 Gauge,nylon brush,p42759,,,grit not given
 Gauge,own screw 8 x 2,Zyltech T8x2,,,"the next length over 255 and 535 mm, cut here. Not the kind with four starts and 8 mm lead"
 Gauge,own strain gauge probe,BF350-3AA + HX711,,,
 Gauge,plate with master rings,,,,"ask: Please quote three plain setting rings DIN 2250 form C, 16, 25 and 40 mm, each with a certificate that states the measured diameter and its uncertainty (1 µm at two sigma or better). Price for each and time?"
+Gauge,press-in stud M3x15,,,,ask: Please quote 20 studs M3 x 15 with a flush head that are pressed into aluminium sheet of 2 mm. Please send the size of the hole and the smallest distance to an edge: we have 5.6 mm
 Gauge,pulley GT3 20,product/1865,,,2 mm pitch
 Gauge,pulley GT3 50,product/1626,,,2 mm pitch
 Gauge,pulley GT3 80,product/1865,,,2 mm pitch
@@ -96,6 +102,7 @@ Lathe,fixed centre,3900-5056,,,cone MT1 and not a round shank of 12 mm
 Lathe,glass scale,KA300 with 1 um and 770 mm,,,"state 1 µm in the order, the page also sells 5 µm"
 Lathe,hard bar for a first try,product/920,,,
 Lathe,hatch with lock,SLC-F-024-11/11-R4 + LM-16112-006,,,the shops show the magnet type SLC-M: ask for the spring type 6018200001
+Lathe,inductive sensor M8,,,,with the wiring of the cells: line inductive sensor for safe speed 1 kHz
 Lathe,large wheels,,,,"ask: Please quote seven grinding wheels, shape 1, 150 x 10 mm with a bore of 20 or 32 mm, sintered aluminium oxide, grit 120, hardness J, vitrified bond, for 40 m/s, for hardened steel of 60 HRC. Price for one and for seven, smallest order and time?"
 Lathe,lock solenoid,MQ8-Z45B,,,the pin is made here
 Lathe,magnet,,,,part of our own motor M60: in the price of its material
@@ -112,6 +119,7 @@ Lathe,radiator 120 mm,1148833,,,
 Lathe,radius actuator,ACR-1 + 3911742398,,,"ask: Please quote five radius actuators ACR-1 (3911742398) for the safety switch SLC-F-024-11/11-R4 (6018200001). Please send a drawing with all sizes and the places of the holes, say how far the blade swings, and confirm the smallest radius of 150 mm"
 Lathe,rail HGR15,HGR15,,,length from the drawing
 Lathe,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
+Lathe,reading head,,,,in the price of the glass scale
 Lathe,round parts of the cell from a workshop,,,,"ask: Please quote six turned parts of C45 to our drawings, one of each: work spindle 64 x 210 mm with a bore of 27 mm, snout 40 x 284 mm with a bore of 18 mm, two shafts of 25 mm, 122 and 130 mm long, shaft 20 x 73 mm, pin 8 x 26 mm. We grind the bearing seats ourselves: please leave 0.3 mm there. Price for each and time?"
 Lathe,rubber foot M10,DVA.4-40-20-M10-23-70,,,
 Lathe,screws and pins,M10x12,,,sizes and pieces in the screw list of the cell
@@ -145,6 +153,7 @@ Mill,coupling,CXGA,,,bores from the drawing
 Mill,coupling small,CXGA,,,bores from the drawing
 Mill,disc springs,ATKK,,,"28 mm, 1.5 mm thick"
 Mill,drive 48 V 40 A,ODrive S1,,https://shop.odriverobotics.com/products/odrive-s1,"the shop refuses programs, open the page by hand"
+Mill,felt strip,,,,"any shop: felt 3 mm thick, self adhesive, 0.3 m"
 Mill,filter panel,6.907-662,,,frame and spark mesh are made here
 Mill,hatch with lock,SLC-F-024-11/11-R4,,,the shops show the magnet type SLC-M: ask for the spring type 6018200001. The frame of the hatch is not in this price
 Mill,levelling foot M16,DABC,,,
@@ -164,6 +173,7 @@ Mill,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the dr
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell
 Mill,screws of the bars,ISO 4762 M5x20 12.9,,,a box of 200
 Mill,spindle shaft,,,,"ask: Please quote one spindle shaft of C45 to our drawing: 50 mm at the nose, 202 mm long, hardened and ground, inner cone ISO 20, two bearing seats of 35 mm and one of 17 mm, for 21,000 turns a minute, balanced, with a gripper for the pull stud (1,800 N). Which hardness and which runout of the cone against the seats do you promise? Price for one and for two, and time?"
+Mill,strap loop,,,,"any shop: webbing 30 mm wide, 0.2 m, and two rivets"
 Mill,suction nozzle,KBE2807720K,,,
 Mill,tie rod M16,M20230.160.1000,,,"four rods of 1 m, cut to 646 mm. The anchor plate is not in this price"
 Mill,tool clip ISO 20,iso20-fork,,,

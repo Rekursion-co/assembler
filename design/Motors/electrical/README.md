@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|---|
 | FB11 | NDR-120-24: electronics, sensors, lamps, fans and pumps, stays on | L2 | 0.58 | 0.4 | C10 | R1 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB12 | NDR-240-24: brakes, valves and small motors, goes off in a stop | L2 | 1.16 | 0.83 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
-| FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.46 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
+| FB13 | UHP-500-48: step motors, goes off in a stop | L2 | 2.29 | 1.45 | C10 | R1 | 1.5 mm², 0.8 m | K11 and K12 in series |
 | FB14 | UHP-1000-48: heaters, goes off in a stop | L2 | 4.58 | 3.66 | C16 | R1 | 2.5 mm², 0.8 m | K11 and K12 in series, then both heater contactors |
 | FB15 | servo drive of Air pump motor | L2 | 2.4 | 1.63 | C16 | R1 | 2.5 mm², 5.1 m | K11 and K12 in series |
 | FB50 | fibre laser. The program and a resistor hold it at 300 W of light | L3 | 12.2 | 4.57 | C16 | R5 | 2.5 mm², 6.2 m | K13 and K14 in series, then a lockable isolator |
@@ -95,6 +95,6 @@ These signals are not part of the safety circuit. The program reads them before 
 - The grinding wheel of this cell has no lock of its own. Measure its run-down without a drive: it has to stand before the doors of the line open.
 - Heater cartridges for 48 V are not on the shelf anywhere, see [the motor cell](../README.md).
 - The air tank stays under pressure in a stop, because it feeds two cells. Empty it at its drain before any work on the air.
-- The switch of the scrap drawer has no screws in the drawings yet. Its place: on the deck behind the drawer, x 4382 to 4418, y 68 to 81, z 929 to 955, the magnet on the back of the drawer, 6 mm in front of it. The maker allows 8 mm for a sure contact, but the drawer is steel behind the magnet: try it. The front of the drawer sits on two screws that the switch does not see: they need a head for a special tool.
+- The switch of the scrap drawer stands on a foot behind the drawer, its magnet 6 mm in front of it on the back of the drawer. The maker allows 8 mm for a sure contact, but the drawer is steel behind the magnet: try it. The switch does not see whether the front of the drawer is on it. Two screws hold the front and need a hex key: never run the laser without it.
 - The black hose of 8 mm for the cutting air, and the cables of camera and switches: take the outside of the bought ones before the cable gland is printed.
 - Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.

@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-74 devices, 345 wires, 12 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+75 devices, 345 wires, 12 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -10,13 +10,13 @@
 |---|---|---|---|---|---|---|---|---|
 | FB41 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L3 | 1.16 | 0.71 | C10 | R4 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB42 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L3 | 0.58 | 0.47 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
-| FB43 | UHP-500-48: step motors, goes off in a stop | L3 | 2.29 | 0.47 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
+| FB43 | UHP-500-48: step motors, goes off in a stop | L3 | 2.29 | 0.46 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
 
 In front of them stands FB40, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
 
 ## Cabinet
 
-Control box: 3 W of heat, 33.7 °C inside at 30 °C in the room with 0 fan(s). Limit 45 °C.
+Control box: 3 W of heat, 33.9 °C inside at 30 °C in the room with 0 fan(s). Limit 45 °C.
 
 These found no room there and stand in the cells cabinet: Air pump motor drive, Brush motor drive, Cutter motor drive, Fan drive, G1, G2, G3, M1, M4, M5, M6, M7, U1, U2.
 
@@ -44,12 +44,12 @@ The bar with its lock alone is not enough: the lock sees the bar and not the hat
 
 Neighbours never belong to the same channel: a chip between them joins channel 1 and 2, and the test pulses of the controller show it. Foil over all six does the same. No pair stands twice, so the board of one hatch closes no channel at another.
 
-What the mechanics have and what they still need:
+What the mechanics have:
 
-- Drawn: the hooks let go after 27 mm of the 30 mm, long after the key has left the bolt of the lock. The pull of a person is calculated in `verify` (`gauging.pull`).
-- Needed: the key and its arm on screws that need a special tool, and two pins once the key is set in its slots. No spare key near the cell.
-- Needed: a small lip or brush above the springs. They sit at the lower edge, where chips fall.
-- Needed: a hatch that is open by more than 2 mm must leave the springs. Set their stroke when the board is drawn.
+- The hooks let go after 27 mm of the 30 mm, long after the key has left the bolt of the lock. The pull of a person is calculated in `verify` (`gauging.pull`).
+- The key and its arm sit on six and two screws and on two pins each. The heads have to be of a kind that only turns one way, and the holes for the pins are drilled when the key is set in its slot. No spare key near the cell.
+- A lip stands above the springs. Chips that fall past an open hatch land on it.
+- The boards are in [bridge/](../bridge). Press the springs in so far that a free tip stands 2.5 to 3.5 mm out of the front. The board of a closed hatch pushes it back to 1.5 mm, so a hatch that is open by more than 2 mm leaves the springs. Try it with a feeler gauge.
 
 ### What the program has to ask
 
@@ -83,7 +83,7 @@ These signals are not part of the safety circuit. The program reads them before 
 
 ## Still open
 
-- The boards in the hatches are not drawn yet. [cell_codes.csv](../../inputs/cell_codes.csv) says which pads each of them joins.
+- The boards in the hatches are drawn in [bridge/](../bridge). Bare copper turns dark: tin it, and measure each board with an ohmmeter before it is glued in. Then hold each hatch in front of the springs of the next one: the cell must not start.
 - If the key of the bar breaks off inside the lock, the bar can move while the lock still says locked. The springs then cut the power as soon as a hatch opens, but cutter and brush run down in front of a hand. The person who signs has to accept this or ask for a second switch at the bar.
 - Four hatches in one row can hide a fault of one of them, see above. Open each hatch alone once a month.
 - The control box takes the input board and little more. Drives and supplies of this cell stand in the cells cabinet, so its motor cables are long.

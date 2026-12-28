@@ -128,9 +128,9 @@ W Heater 8,X48O,Heater 8,2,1.5,2.3,,"Oven heaters, silicone and glass, 250 C"
 W48 Oven,X48Z,G4,1,4,5.1,,"Oven heaters, zero"
 W heat limit,M6,Heater contactor 1,1,0.75,5.1,,limits of the temperature controllers
 W heat limit 2,Oven thermostat,Heater contactor 2,1,0.75,6.4,,thermostats that a person resets
+WB Scrap drawer switch,XA,Scrap drawer switch,4,0.5,6.8,,"Scrap drawer switch, channel 1"
 WB Door leaf switch,XA,Door leaf switch,4,0.5,7.3,,"Door leaf switch, channel 1"
 WB Laser cover switch,XA,Laser cover switch,4,0.5,6.8,,"Laser cover switch, channel 1"
-WB Scrap drawer switch,XA,Scrap drawer switch,4,0.5,7.0,,"Scrap drawer switch, channel 1"
 WR,XA,Reset button,2,0.5,7.3,,reset
 WPE cell frame,cell frame,PE,1,6,2.2,,earth
 WPE cell frame 2,cell frame 2,PE,1,6,2.6,,earth

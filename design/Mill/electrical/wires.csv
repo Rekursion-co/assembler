@@ -363,7 +363,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 362,Reset button,14,XA,43,WR,core 2,0.5,4.9,24,0.12,0.2,yes,reset
 363,XA,43,A13,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 364,cell frame,M6,PE,4,WPE cell frame,green-yellow,6,1.6,0,0.0,,no,earth
-365,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.8,0,0.0,,no,earth
+365,cell frame 2,M6,PE,5,WPE cell frame 2,green-yellow,6,2.9,0,0.0,,no,earth
 366,Cabinet door,lug,PE,6,WPE Cabinet door,green-yellow,6,1.1,0,0.0,,no,earth
 367,Cabinet foot,lug,PE,7,WPE Cabinet foot,green-yellow,6,1.0,0,0.0,,no,earth
 368,Chip bin,lug,PE,8,WPE Chip bin,green-yellow,6,1.2,0,0.0,,no,earth

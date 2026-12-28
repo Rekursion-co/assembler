@@ -4,6 +4,7 @@ Z motor,motor,Z,48,21,3.95,U2.2 D4,"EtherCAT: wanted place and enable, out; actu
 Z motor encoder,encoder,Z,5,0.3,0.06,U2.2 D4,A and B to the drive,,no,Z motor,"inside the motor, in its cable",,in the motor,,,,Z motor
 Z home,home switch,Z,24,0,0.01,U2.2 D4 home,"24 V at the home place, in, read by the drive",,no,,lever switch at one end of the slide,yes,micro switch SS-01GL,SS-01GL,2.18,exact,Z motor
 Glass scale,encoder,,5,0.8,0.15,M2 ENC2 1,"um, in (M2 ENC2 1)",,no,Glass scale,TTL square wave,,glass scale,,,,Glass scale
+Reading head,encoder,,5,0,0,,,,no,Reading head,"reading head of the scale beside it, one cable",,reading head,,,,Reading head
 X motor,motor,X,48,14,3,U2.1 D4,"EtherCAT: wanted place and enable, out; actual place, current and status, in. mm","no current, the axis stands",no,X motor,design/Motors/data/made.csv,,M42,,,,X motor
 X motor encoder,encoder,X,5,0.3,0.06,U2.1 D4,A and B to the drive,,no,X motor,"inside the motor, in its cable",,in the motor,,,,X motor
 X home,home switch,X,24,0,0.01,U2.1 D4 home,"24 V at the home place, in, read by the drive",,no,,lever switch at one end of the slide,yes,micro switch SS-01GL,SS-01GL,2.18,exact,X motor
@@ -11,6 +12,8 @@ Tilt motor,motor,B,48,15,3,U1.3 D4,"EtherCAT: wanted place and enable, out; actu
 Tilt motor encoder,encoder,B,5,0.3,0.06,U1.3 D4,A and B to the drive,,no,Tilt motor,"inside the motor, in its cable",,in the motor,,,,Tilt motor
 B home,home switch,B,24,0.3,0.013,U1.3 D4 home,"24 V at the home place, in, read by the drive",,no,,turning axis: a sensor without contact,yes,inductive sensor PR08-2DP,PR08-2DP,21.87,exact,Tilt motor
 Spindle motor,motor,,48,1400,31.0,"U4 ODrive Pro, M1 CAN 2","CAN: wanted speed or place, out; speed, current, fault, in. turns/s","no current, runs down behind a locked hatch",no,Spindle motor,drive_A and supply_W in design/Motors/inputs/fast.csv,,M60S,,,,Spindle motor
+Wheel speed sensor 1,encoder,,24,0.3,0.013,safety controller,see logic.csv and wires.csv,no pulses: counts as a fault,yes,Wheel speed sensor 1,sees a disc with two teeth on the wheel shaft. The speed module compares both sensors,,inductive sensor for safe speed 1 kHz,,,,Grinding spindle
+Wheel speed sensor 2,encoder,,24,0.3,0.013,safety controller,see logic.csv and wires.csv,no pulses: counts as a fault,yes,Wheel speed sensor 2,the second channel,,inductive sensor for safe speed 1 kHz,,,,Grinding spindle
 Turret motor,motor,Turret,48,15,3,U1.4 D4,"EtherCAT: wanted place and enable, out; actual place, current and status, in. degrees","no current, the axis stands",no,Turret motor,design/Motors/data/made.csv,,M42,,,,Turret motor
 Turret motor encoder,encoder,Turret,5,0.3,0.06,U1.4 D4,A and B to the drive,,no,Turret motor,"inside the motor, in its cable",,in the motor,,,,Turret motor
 Turret home,home switch,Turret,24,0.3,0.013,U1.4 D4 home,"24 V at the home place, in, read by the drive",,no,,turning axis: a sensor without contact,yes,inductive sensor PR08-2DP,PR08-2DP,21.87,exact,Turret motor
@@ -41,8 +44,6 @@ Cabinet fan,fan,,24,6,0.25,M5 DIO8 14,"run, out (M5 DIO8 14)",off,no,,takes the 
 Open button,button,,24,0.5,0.02,safety controller,see logic.csv and wires.csv,,yes,,asks for a stop and then opens the lock of the hatch beside it while it is held. Each hatch has its own,yes,open button 1 NC and 1 NO,216522,20.20,exact,Hatch
 Open button 2,button,,24,0.5,0.02,safety controller,see logic.csv and wires.csv,,yes,,the same for hatch 2,yes,open button 1 NC and 1 NO,216522,20.20,exact,Hatch 2
 Open button 3,button,,24,0.5,0.02,safety controller,see logic.csv and wires.csv,,yes,,the same for hatch 3,yes,open button 1 NC and 1 NO,216522,20.20,exact,Hatch 3
-Wheel speed sensor 1,encoder,,24,0.3,0.013,safety controller,see logic.csv and wires.csv,no pulses: counts as a fault,yes,,sees a disc with two teeth on the wheel shaft. The speed module compares both sensors,yes,inductive sensor for safe speed 1 kHz,PR08-2DP,21.87,exact,Grinding spindle
-Wheel speed sensor 2,encoder,,24,0.3,0.013,safety controller,see logic.csv and wires.csv,no pulses: counts as a fault,yes,,the second channel,yes,inductive sensor for safe speed 1 kHz,PR08-2DP,21.87,exact,Grinding spindle
 Small wheel switch,lock,,24,0.2,0.01,safety controller,see logic.csv and wires.csv,open: the limit of the large wheel counts,yes,,"the small wheel may turn at 16000 rpm, the large one bursts there. Its magnet sits in the cover of the small wheel",yes,coded magnetic switch 2 NC,MPC-114105,114,exact,Grinding spindle
 Tray code 1,limit,,24,0,0.01,M3 RL8 14,"1 when the tray for grinding steel stands in, in (M3 RL8 14)",,no,,finding F145: aluminium and steel dust must not meet,yes,micro switch SS-01GL,SS-01GL,2.18,exact,Tray
 Tray code 2,limit,,24,0,0.01,M3 RL8 15,"1 when the tray for turning aluminium stands in, in (M3 RL8 15)",,no,,both 0: no tray. Both 1: a fault,yes,micro switch SS-01GL,SS-01GL,2.18,exact,Tray

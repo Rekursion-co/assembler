@@ -1,9 +1,9 @@
 cable,from,to,cores,mm2,length_m,screen,use
 W G2 out,G2,F3,4,4.0,5.0,,48 V of G2
 W G1 out,G1,F1,2,2.5,5.0,,24 V of G1
-WM Tilt motor,U1,Tilt motor,4,0.75,1.6,"yes, on earth at the drive","motor cable of Tilt motor, screened"
-WE Tilt motor,U1,Tilt motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of Tilt motor
-W B home,U1,B home,3,0.34,1.6,,B home
+WM Tilt motor,U1,Tilt motor,4,0.75,1.5,"yes, on earth at the drive","motor cable of Tilt motor, screened"
+WE Tilt motor,U1,Tilt motor encoder,6,0.14,1.5,"yes, on earth at the drive",encoder of Tilt motor
+W B home,U1,B home,3,0.34,1.5,,B home
 WM Turret motor,U1,Turret motor,4,0.75,1.3,"yes, on earth at the drive","motor cable of Turret motor, screened"
 WE Turret motor,U1,Turret motor encoder,6,0.14,1.3,"yes, on earth at the drive",encoder of Turret motor
 W Turret home,U1,Turret home,3,0.34,1.3,,Turret home
@@ -13,9 +13,9 @@ W Rest home,U1,Rest home,2,0.34,1.6,,Rest home
 WM Tail motor,U1,Tail motor,4,0.75,2.6,"yes, on earth at the drive","motor cable of Tail motor, screened"
 WE Tail motor,U1,Tail motor encoder,6,0.14,2.6,"yes, on earth at the drive",encoder of Tail motor
 W Tail home,U1,Tail home,2,0.34,2.6,,Tail home
-WM Z motor,U2,Z motor,4,0.75,2.5,"yes, on earth at the drive","motor cable of Z motor, screened"
-WE Z motor,U2,Z motor encoder,6,0.14,2.5,"yes, on earth at the drive",encoder of Z motor
-W Z home,U2,Z home,2,0.34,2.5,,Z home
+WM Z motor,U2,Z motor,4,0.75,2.4,"yes, on earth at the drive","motor cable of Z motor, screened"
+WE Z motor,U2,Z motor encoder,6,0.14,2.4,"yes, on earth at the drive",encoder of Z motor
+W Z home,U2,Z home,2,0.34,2.4,,Z home
 WM X motor,U2,X motor,4,0.75,1.6,"yes, on earth at the drive","motor cable of X motor, screened"
 WE X motor,U2,X motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of X motor
 W X home,U2,X home,2,0.34,1.6,,X home
@@ -67,7 +67,7 @@ WY Open button 3,XA,Open button 3,2,0.5,3.5,"yes, and it is on earth in the cell
 WY Hatch 3 lock,XA,Hatch 3 lock,1,0.5,3.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch 3 lock, alone in a cable with earthed screen"
 WR,XA,Reset button,2,0.5,4.0,,reset
 WPE cell frame,cell frame,PE,1,6,1.3,,earth
-WPE cell frame 2,cell frame 2,PE,1,6,3.0,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,3.1,,earth
 WPE Housing back,Housing back,PE,1,6,1.9,,earth
 WPE Housing front,Housing front,PE,1,6,2.0,,earth
 WPE Housing left,Housing left,PE,1,6,0.7,,earth
