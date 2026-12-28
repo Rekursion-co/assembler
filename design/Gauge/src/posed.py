@@ -73,7 +73,7 @@ class Posed:
             out = [circle(x, y, d) for x, y, u, v, d in holes if u < m < v]
             P = A.difference(unary_union(out)) if out else A
             if hasattr(P, 'geoms'):  # the wall of a bore and the same arc in the outline leave crumbs between them
-                P = G.MultiPolygon([q for q in P.geoms if q.area > 0.5])
+                P = G.MultiPolygon([q for q in P.geoms if not q.buffer(-0.04).is_empty])
             if s.slabs and s.slabs[-1][2].equals(P):
                 s.slabs[-1] = (s.slabs[-1][0], b, P)
             else:
