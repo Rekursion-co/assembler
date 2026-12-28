@@ -420,6 +420,15 @@ class Machine:
         s.state = 'FAULT'
         s.since = 0.0
 
+    def _speed(s, d, z):
+        """Speed of the wanted place, over a whole round at least. After a late round the next one follows at once, the place is still the old one, and the axis would seem to stand."""
+        t, last, v = s.was.get(d, (0.0, z, 0.0))
+        t += s.dt
+        if t > 0.9 * TICK:
+            t, last, v = 0.0, z, abs(z - last) / t
+        s.was[d] = t, last, v
+        return v
+
     def fault_now(s):
         for n, a in s.cfg['axes'].items():
             for d in a['drives']:
@@ -428,8 +437,7 @@ class Machine:
                     s.looked_at.discard(n)
                     return f'{n}: drive {d} reports {e}'
                 z = s.bus.demand(d)
-                v = abs(z - s.was.get(d, z)) / s.dt
-                s.was[d] = z  # a drive runs behind by about 15 ms of travel at speed
+                v = s._speed(d, z)  # a drive runs behind by about 15 ms of travel at speed
                 if n in s.moving and abs(z - s.bus.position(d)) / a['per_mm'] > FOLLOW + 0.015 * v / a['per_mm']:
                     return f'{n}: drive {d} lags behind'
             p = [s.bus.position(d) / a['per_mm'] for d in a['drives']]
