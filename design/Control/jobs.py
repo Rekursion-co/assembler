@@ -327,6 +327,29 @@ def _gcode(path, ids):
     return block, out
 
 
+FILL = 0.96  # share of steel in a pressed stack: varnish, burr and waves are the rest. Assumption, as in design/Motors
+
+
+def sheets(q, par):
+    """Height that each sheet of the stack takes, in mm. par['sheet']: (from this sheet on, what the micrometer showed). A coil can end in the middle: the next one fills up what is left."""
+    new = q['values']['sheet']
+    gap = new / FILL - new
+    if not par.get('sheet'):
+        return [new + gap] * par['sheets']
+    out = []
+    for k, t in par['sheet']:
+        least = int(len(out) > k or not out)  # a sheet that is on its way is finished
+        del out[k:]
+        out += [t + gap] * max(least, round((par['high'] - sum(out)) / (t + gap)))
+    return out
+
+
+def lies(q, name, row, station):
+    """The piece that lies in this station before this row of the played list."""
+    L = [r[5] for r in q['lists'][name][:row] if r[1] == station and r[4] == 'put' and not r[5].startswith('carrier')]
+    return L[-1] if L else 'stack'
+
+
 def motors(q, unit, spec):
     """One piece of the played list, from row a to row b. The list shows one sheet, one turn of wire and one stroke of the wheel: here they are repeated."""
     if 'rows' not in spec:
@@ -338,12 +361,12 @@ def motors(q, unit, spec):
     if unit == 'cut' and p.get('sheets') and any(r[2] == 'head over the strip' for r in L):
         i = next(i for i, r in enumerate(L) if r[2] == 'stacker aside')
         e = max(i for i, r in enumerate(L) if r[2] == 'strip moves on') + 1
-        out, thick = L[:i], q['values']['sheet'] / 0.96
-        for k in range(p['sheets']):  # the stacks grow, so each sheet stops a little higher
+        out, T = L[:i], sheets(q, p)
+        for k in range(len(T)):  # the stacks grow, so each sheet stops a little higher
             for r in L[i:e]:
                 r = [*r[:3], dict(r[3]), *r[4:]]
                 if r[2].startswith('sheet down'):
-                    r[3]['cut/Stacker lift'] = round(r[3]['cut/Stacker lift'] - k * thick, 3)
+                    r[3]['cut/Stacker lift'] = round(r[3]['cut/Stacker lift'] - sum(T[:k]), 3)
                 out.append(r)
         L = out + L[e:]
     if unit == 'wind' and p.get('turns'):

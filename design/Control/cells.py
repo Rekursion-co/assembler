@@ -439,7 +439,13 @@ class Maker:
         if d == 'press':
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
-            return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, short=s.held_back, reach=v, more=hi, say=s.say(r, q), early=s.say(dict(name=X), q, 0))]  # fmt: skip
+            tall, high = s.par.get('tall', 0.0), s.par.get('high', 0.0)
+            piece = s.par.get('piece', '')
+            return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, short=s.held_back, travel=v, wide=lo, more=hi, tall=tall, high=high, piece=piece, say=s.say(r, q), early=s.say(dict(name=X), q, 0))]  # fmt: skip
+        if d == 'coil':
+            return [dict(do=d, what=X, value=v, low=lo, high=hi, judge=False, say=s.say(r, q), most=9e9)]
+        if d == 'count':
+            return [dict(do=d, what=X)]
         if d in ('measure', 'verdict', 'same'):
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
@@ -490,8 +496,8 @@ class Maker:
                 r['do'] == 'short'
             ):  # stops so far before the played place. The rest is for the order that feels its way
                 n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
+                s.held_back = v = v + s.par.get('tall', 0.0)  # a higher stack is met sooner
                 to[n] -= math.copysign(v, to[n] - s.at[n])
-                s.held_back = v
             else:
                 m[r['do']] = v
         if way is None:
@@ -779,6 +785,8 @@ class Unit(R.Machine):
         """Stops with one sentence that says what to do."""
         v = s.sees(r['what']) if s.sig.get(r.get('what'), {'kind': 'do'})['kind'] not in ('do', 'dial') else 0
         wire = f"{r['what']} gives no signal: its wire is broken or its module is off. Somebody has to check it"
+        if s.cell and r.get('what') == s.q.get('coil'):  # the coil is empty: the next one has another thickness
+            s.cell.thread(None)
         s.latch = s.latch or (wire if v is None else f"{r['say']} ({r['what']})")
         return False
 
@@ -910,6 +918,35 @@ class Unit(R.Machine):
         s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=v, ok=ok)
         return True
 
+    def _coil(s, r, new):
+        """The thickness of a new coil decides how many sheets a stack gets and where the press meets it, so nothing goes on without it."""
+        s.since = 0.0
+        c = s.cell
+        if c is None:
+            return True
+        if c.coil is None:
+            if s.number is not r:
+                s.at_wait, s.release, s.wants, s.typed = r['say'], False, r, None
+            if not s.release or s.typed is None:
+                return False
+            c.thread(s.typed)
+            s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=s.typed, ok=True)
+        if s.wants is r:  # or another unit has asked for the same coil and got it
+            s.wants, s.at_wait, s.release = None, '', False
+        par = s.spec.get('par', {})
+        old = par.get('sheet', [])
+        if s.unit == 'cut' and 'high' in par and (not old or old[-1][1] != c.coil):
+            n = (
+                sum(q['what'].endswith('strip moves on') for q in s.cfg['moves'][s.job][: s.k]) + 1
+            ) // 2  # it moves twice for each sheet
+            s.fit(s.job, s.spec | dict(par=par | dict(sheet=[q for q in old if q[0] < n] + [[n, c.coil]])))
+        return True
+
+    def _count(s, r, new):
+        T = jobs.sheets(s.q, s.spec['par'])
+        s.results.append(dict(what=r['what'], off=0.0, ok=True, n=len(T), high=round(sum(T), 3)))
+        return True
+
     def _person(s, r, new):
         return s.cell.visited(s, r)
 
@@ -979,8 +1016,8 @@ class Unit(R.Machine):
         return False
 
     def _press(s, r, new):
-        """Presses on springs that stand under load: slowly on until their switch comes, then a little further. Where that has to happen is counted from the place where the work begins.
-        So a missing sheet and something that lies in between are noticed. give: how far the press itself bends until then, from the bench test.
+        """Presses on springs that stand under load: slowly on until their switch comes, then a little further. Where that has to happen is counted from the height that the work has to have.
+        So a missing sheet and something that lies in between are noticed, and the place of the switch is the measured height. give: how far the press itself bends until then, from the bench test.
         """
         n = r['axis']
         if new and not s.moving:
@@ -997,11 +1034,16 @@ class Unit(R.Machine):
                 return s.fail(dict(r, say=r['early']))
             if on:
                 return True  # after a stop: the screw and the brake have kept the springs down
-        q = s.nominal
+        q, due = s.nominal, r['travel'] - r['tall']
         if q['got'] is None and on:
+            if far < due - r['wide'] - 1e-6:
+                return s.fail(dict(r, say=r['early']))
             q['got'] = far
-            s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=round(far, 3), ok=True)
-        end = r['reach'] if q['got'] is None else min(q['got'] + r['more'], r['reach'] + r['more'])
+            high = round(r['high'] + r['travel'] - far, 3)
+            s.j.note(machine=s.name, job=s.job, step=s.k, check=r['piece'] or r['what'], value=high, ok=True)
+            if r['piece']:
+                s.results.append(dict(what=r['piece'], off=round(high - r['high'], 3), ok=True, high=high))
+        end = due + r['wide'] if q['got'] is None else q['got'] + r['more']
         if far < end - 1e-6:
             step = 0.03 if q['got'] is None else r['more']
             s._go({n: z + r['way'] * min(step, end - far)}, 0.2)
@@ -1406,8 +1448,16 @@ class Cell:
         for m in s.m.values():
             m.cell = s
         s.visit = None
+        s.coil = (
+            None  # mm, what the micrometer showed on the sheet of the coil that is in now. None: nobody has typed it
+        )
+        s.keep = lambda mm: None  # the list of jobs puts it on the disk
         s.over = False
         s.lamp = {}
+
+    def thread(s, mm):
+        s.coil = mm
+        s.keep(mm)
 
     def clear(s, m, move):
         """The last gate in the motor cell: the hand reaches only into a station that stands as it was played, and no station moves round the hand."""

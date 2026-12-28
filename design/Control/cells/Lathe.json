@@ -88,6 +88,7 @@
 "last_mm":0.05,
 "last_feed_mm":0.05
 },
+"coil":"",
 "rules":[
 {"station":"start","do":"prove","name":"Tray code {code}","value":"1"},
 {"station":"start","do":"prove","name":"Tray code {other}","value":"0"},

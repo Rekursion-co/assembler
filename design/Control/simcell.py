@@ -13,7 +13,7 @@ import bisect, json, math, pathlib, random, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, runtime as R, track, turn
+import cells, jobs, runtime as R, track, turn
 
 LAG = 0.012  # s that a drive runs behind
 ROOM = 25.0
@@ -240,7 +240,6 @@ class CellBus:
 
 
 # Springs under the work of the motor cell that stand under load (design/Motors). bends: N for each mm that press and screw give way, assumed until the bench test has found it.
-SHORT = 0.5  # mm that the move stops before the work, cells/steps.csv
 SPRING = dict(
     Press=dict(axis='press/Press Z', what='hot plate down', up='hot plate up', load=2400.0, rate=720.0, switch=0.25, stop=0.9, bends=20000.0, need=2500.0, top=3100.0),
     Join=dict(axis='join/Join Z', what='pin down', up='pin up', load=456.0, rate=285.0, switch=0.2, stop=1.1, bends=5000.0, need=500.0, top=800.0),
@@ -258,6 +257,10 @@ class World:
         s.rpm = C.defaultdict(float)
         s.hot = {}
         s.stuck, s.wire, s.dead = {}, {}, set()  # signal -> value, signal -> uA, outputs without effect
+        s.coil, s.laid = (
+            0.352,
+            {},
+        )  # mm, the real sheet of the coil that is in. The sheets that lie in the stack of each motor
         s.cut = [0.0, 0.0]  # seconds along the outline of a sheet, and seconds of them with beam and air
         s.sheet = False  # a sheet hangs at the magnet
         s.slip = {}  # spindle -> share of the speed that it really reaches
@@ -354,6 +357,8 @@ class World:
             s.sheet = s.sheet or s.on('Stacker magnet', 0.2) and s.cut[1] > 0.9 * s.cut[0] > 0 and 'sheet' not in s.gone
         elif w == 'stacker over the strip':
             s.sheet = False
+        elif w == 'magnet up' and s.sheet and s.last('cut/Stacker lift')[0].endswith('stators'):
+            s.laid.setdefault(m.spec.get('nr'), {})[m.k] = s.coil
 
     def _bar(s, dt):
         """A turned part: chips only with coolant and a bar that turns. The place of the slide in a last cut decides what the part has in the end."""
@@ -383,6 +388,8 @@ class World:
     def typed(s, m):
         """What an honest person reads from the micrometer."""
         r, dice = m.number, s.bus.rng
+        if r['do'] == 'coil':
+            return round(s.coil + dice.uniform(-0.002, 0.002), 3)
         if not r['judge']:
             s.err = dice.uniform(-0.05, 0.05)
             return round(r['value'] + 2 * s.err + dice.uniform(-0.002, 0.002), 3)
@@ -447,12 +454,14 @@ class World:
         q = SPRING[k]
         m = s.m(q['axis'])
         L = m.cfg['moves'].get(m.job) or ()
-        z = next((x['to'][q['axis']] for x in L if x['what'].endswith(q['what']) and q['axis'] in x['to']), None)
+        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']] if x[2] == q['what']), None) if L else None
         load = q['load'] * s.soft.get(k, 1.0)
         rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
         if z is None or 'stack' in s.gone:
             return rest, 0.0
-        x = max(0.0, s.z(q['axis']) - z - SHORT + s.thick)
+        par, new = m.spec['par'], s.q['values']['sheet']
+        high = sum(t + new / jobs.FILL - new for t in s.laid.get(m.spec.get('nr'), {}).values())
+        x = max(0.0, s.z(q['axis']) - z + high - par['high'] + s.thick)
         p = min(max((q['bends'] * x - load) / (q['bends'] + q['rate']), rest), q['stop'])
         return p, max(q['bends'] * (x - p), 0.0)
 
@@ -731,7 +740,7 @@ def demo(cell):
         return [('three pallets without material', dict(list='mill', pieces=3, par=dict(metal='alu', rpm=6000, pallets=L)))]  # fmt: skip
     if cell == 'Motors':
         w = next(w for w in q['work'] if w[1] == 'M42B')
-        return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, turns=1, grind_bore=8, grind_rotor=8)))]
+        return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)))]
     out = [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
     turned = [(w[0], dict(list=w[1], par=w[2])) for w in q['work'] if w[1] in q.get('turned', ())]
     return out + turned[:2]
