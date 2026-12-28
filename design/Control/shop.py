@@ -221,7 +221,7 @@ class Shop:
 
     def drop(s, nr=None):
         """The job on the way becomes scrap. '' or why not now."""
-        r = s.L[nr] if nr is not None else next(iter(s.run()), None)
+        r = s.L[nr] if nr is not None else s.hit()
         if r is None or r['state'] != 'runs':
             return 'nothing to drop'
         M = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr']]
@@ -237,6 +237,15 @@ class Shop:
             m.guards = {}
         s.set(r, 'scrap', 'dropped by a person')
         return ''
+
+    def hit(s):
+        """The job that has to be dropped when nobody names one: the one whose unit stands at an unknown place, or the first one."""
+        nr = next((m.spec['nr'] for m in s.cell.m.values() if m.stray and m.spec and 'nr' in m.spec), None)
+        return next((r for r in s.run() if r['nr'] == nr), next(iter(s.run()), None))
+
+    def stays(s, m):
+        """This unit does not go home after a dropped job, because it holds a piece of another one."""
+        return False
 
     def off(s, r):
         """A unit no longer has its job, and it did not finish it: somebody has taken it over in hand mode. Without this look the step would count as done."""
@@ -263,6 +272,8 @@ class Shop:
         for m in M:
             if m.job or m.state != 'READY' or s.cell.visit or m.hand or m.stray:
                 return
+            if s.stays(m):
+                continue
             if all(abs(z) < 0.1 for n, z in m.goal.items() if not s.cell.q['units'][m.unit][n].get('feed')):
                 continue
             spec = m.way_home()
@@ -297,9 +308,6 @@ class Flow(Shop):
     MOST = 4  # motors on the way
 
     def found(s):
-        s.last = next(
-            (r['spec']['list'] for r in reversed(s.L) if r['state'] in ('done', 'scrap') and r['seconds']), ''
-        )
         s.port = False  # a finished motor lies in the port
         s.works = C.Counter()  # seconds that each unit worked
         for r in s.L:
@@ -318,6 +326,7 @@ class Flow(Shop):
                             r['results'] += m.ended['results']
                         r['chunks'][k] = 'done'  # its unit has finished it, only this list did not hear of it any more
                 s.port = s.port or r.get('port', False)
+        s.last = next((r['spec']['list'] for r in reversed(s.L) if r.get('chunks', {}).get('0') == 'done'), '')
 
     def places(s, r):
         L = jobs.phases(s.cell.q, r['spec']['list'])
@@ -325,8 +334,8 @@ class Flow(Shop):
             ', '.join(sorted(q for q, nr in s.claims().items() if nr == r['nr'])) + ' and the hand' if L else 'the cell'
         )
 
-    def claims(s, more=None):
-        """Station -> motor that has a piece there. more: chunks that are counted as started, (nr, chunk)."""
+    def claims(s, more=None, over=False):
+        """Station -> motor that has a piece there. more: chunks that are counted as started, (nr, chunk). over: as it will be when everything that works now has ended."""
         out = {}
         for r in s.run():
             L = jobs.phases(s.cell.q, r['spec']['list'])
@@ -337,7 +346,7 @@ class Flow(Shop):
                 if L[i].get('full'):
                     j = next(j for j in range(i + 1, len(L)) if L[j]['unit'] == 'hand')
                     out |= {q: r['nr'] for q in L[j]['at'] if j not in seen}
-                if r['chunks'].get(str(i)) == 'done':
+                if over or r['chunks'].get(str(i)) == 'done':
                     for q in L[i]['free']:
                         if out.get(q) == r['nr'] and not any(
                             k > i and q in L[k]['at'] and q not in L[k]['free'] for k in seen
@@ -346,12 +355,14 @@ class Flow(Shop):
         return out
 
     def safe(s, nr, i):
-        """Can all motors on the way still be finished one after the other when this piece starts now?"""
-        held = s.claims((nr, i))
+        """Can all motors on the way still be finished one after the other when this piece starts now? What works already has all its stations and ends by itself, so the moment after it counts."""
+        held = s.claims((nr, i), over=True)
         left = {}
         for r in s.run():
             L = jobs.phases(s.cell.q, r['spec']['list'])
-            left[r['nr']] = {q for k, c in enumerate(L) if r['chunks'].get(str(k)) != 'done' for q in c['at']}
+            left[r['nr']] = {
+                q for k, c in enumerate(L) if str(k) not in r['chunks'] and (r['nr'], k) != (nr, i) for q in c['at']
+            }
         while left:
             ok = next((n for n, need in left.items() if all(held.get(q, n) == n for q in need)), None)
             if ok is None:
@@ -359,6 +370,9 @@ class Flow(Shop):
             del left[ok]
             held = {q: n for q, n in held.items() if n != ok}
         return True
+
+    def stays(s, m):
+        return s.must() is not None if m.unit == 'hand' else m.unit in s.claims()
 
     def touched(s):
         """Stations into which the hand reaches now."""
@@ -441,12 +455,13 @@ class Flow(Shop):
                 if v == 'runs' and m.job is None and m.state == 'READY':
                     r['chunks'][k] = 'done'
                     r['results'] += m.results
+                    if k == '0':  # the tools and the strip for this kind of motor are in the stations now
+                        s.last = r['spec']['list']
                     if L[int(k)]['unit'] == 'hand' and 'port' in L[int(k)]['at']:
                         s.port = r['port'] = int(k) == len(L) - 1
                     s.set(r, 'runs')
             if len(r['chunks']) == len(L) and all(v == 'done' for v in r['chunks'].values()):
                 bad = [w for w in r['results'] if not w['ok']]
-                s.last = r['spec']['list']
                 s.set(r, 'scrap' if bad else 'done', '; '.join(w['why'] for w in bad))
         hall = M['hall']
         busy = bool(s.run()) or s.going and s.next() is not None or bool(s.home)

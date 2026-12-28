@@ -80,6 +80,8 @@ class Panel:
         if a == 'cell drop':
             if not s.S.run():
                 return 'nothing to drop'
+            if x is not None and x not in [r['nr'] for r in s.S.run()]:
+                return 'this job is not on the way'
             if any(m.state in ('RUN', 'STOPPING') for m in s.cell.m.values() if m.job):
                 return 'press Stop first'
         return ''
@@ -109,7 +111,7 @@ class Panel:
             return next((w for w in [m.seen(n) for m in M for n in list(m.check)] if w), '')
         elif a == 'cell drop':
             s.S.going = False
-            return s.S.drop(s.S.run()[0]['nr'])
+            return s.S.drop(x)
         elif a == 'cell done':
             s.cell.done()
         elif a in ('list go', 'list pause'):

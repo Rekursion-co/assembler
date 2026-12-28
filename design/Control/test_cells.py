@@ -343,10 +343,12 @@ def runs(cell, long, only=None):
 class Film:
     """A job from start to end, with a copy of everything at many moments, so that a fault or a stop can begin anywhere without playing the start again."""
 
-    def __init__(s, cell, spec, tray, each):
-        s.cell, s.spec = cell, spec
+    def __init__(s, cell, spec, tray, each, n=1):
+        """n: so many of the same job in the list. The motor cell works on several at once."""
+        s.cell, s.spec, s.n = cell, spec, n
         rig = Rig(cell, tray)
-        rig.add('job', spec)
+        for _ in range(n):
+            rig.add('job', spec)
         rig.S.going = True
         s.at, last = [], -99.0
         s.turns, was = [], None  # moments at which the list changed
@@ -367,7 +369,8 @@ class Film:
                 raise RuntimeError(f'{cell}: {bad}')
         s.used, s.moves, s.seen, s.end = rig.used, rig.moves, rig.seen, rig.B.now
         n = rig.S.count()
-        s.why = covered(rig, spec, places(cell)) or ('' if n['done'] == spec.get('pieces', 1) else f'counted {n}')
+        s.why = '' if n['done'] == s.n * spec.get('pieces', 1) else f'counted {n}'
+        s.why = s.why or (covered(rig, spec, places(cell)) if s.n == 1 else '')
 
     def before(s, t):
         """A copy of the last moment before t."""
@@ -378,6 +381,22 @@ class Film:
 
 
 # --- stops on the way ---
+def strayed(film, rig):
+    """'' when every unit went to the same places as without the stop. With several motors on the way a stop may change whose turn is next, so each step of each job is looked up by itself."""
+    if film.n == 1:
+        for u in rig.cell.m:
+            a, b = ([q for q in x.seen if q[0] == u] for x in (film, rig))
+            for x, y in zip(a, b):
+                if x[2] != y[2] or not same(rig.cell.m[u], x[3], y[3]):
+                    return f'{u} went to another place after the stop, step {y[2]}'
+        return ''
+    at = {q[:3]: q[3] for q in film.seen}
+    for q in rig.seen:
+        if q[:3] in at and not same(rig.cell.m[q[0]], at[q[:3]], q[3]):
+            return f'{q[0]} went to another place after the stop, job {q[1]} step {q[2]}'
+    return ''
+
+
 def stops(film, n, seed):
     """Stop, open hatch, power cut or a new start of the program at random moments, then the way back: the same places come afterwards in the same order."""
     rng, bad = random.Random(seed), []
@@ -426,15 +445,8 @@ def stops(film, n, seed):
         if why:
             bad.append(f'{film.cell}, {how} at {t:.1f} s: {why}')
             continue
-        for u in rig.cell.m:
-            a = [q for q in film.seen if q[0] == u]
-            b = [q for q in rig.seen if q[0] == u]
-            for x, y in zip(a, b):
-                if x[2] != y[2] or not same(rig.cell.m[u], x[3], y[3]):
-                    bad.append(
-                        f'{film.cell}, {how} at {t:.1f} s: {u} went to another place after the stop, step {y[2]}'
-                    )
-                    break
+        far = strayed(film, rig)
+        bad += [f'{film.cell}, {how} at {t:.1f} s: {far}'] if far else []
     film.kinds = kind
     return sum(kind.values()) - kind['home by hand'], bad
 
@@ -467,10 +479,7 @@ def edges(film, each=1):
                 if r['state'] in ('look', 'scrap', 'refused'):
                     why = why or f"{r['state']}: {r['why']}"
                 why = why or next((q['why'] for q in r['results'] if not q['ok']), '')
-            for u in rig.cell.m:
-                a, b = ([q for q in x.seen if q[0] == u] for x in (film, rig))
-                if any(x[2] != y[2] or not same(rig.cell.m[u], x[3], y[3]) for x, y in zip(a, b)):
-                    why = why or f'{u} went to another place'
+            why = why or strayed(film, rig)
             if why:
                 bad.append(f'{film.cell}, new start at {t:.2f} s, {how}: {why}')
     return n, bad
@@ -524,11 +533,15 @@ def drops(film, n, seed):
             m.stop = True
         for _ in range(60):
             rig.tick()
+        started = len(rig.S.run())
         why = rig.S.drop()
         rig.S.going = False
         for m in rig.cell.m.values():
             m.hold = ''
-        why = why or ('' if rig.go_on() else 'does not get ready') or rig.run(900.0)
+        why = why or ('' if rig.go_on() else 'does not get ready') or rig.run(900.0 if film.n == 1 else 12000.0)
+        n_ = rig.S.count()
+        if not why and (n_['scrap'] != 1 or n_['done'] < started - 1):
+            why = f'one motor was dropped, {started} were on the way, counted {n_}'
         far = [n_ for m in rig.cell.m.values() for n_, z in m.goal.items() if abs(z) > 0.1 and not m.cfg['axes'][n_].get('turns') and not m.cfg['axes'][n_].get('feed')]  # fmt: skip
         if why and 'hand mode' in why:
             continue  # it says so and waits for a person
