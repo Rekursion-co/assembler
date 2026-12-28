@@ -1,13 +1,13 @@
 cable,from,to,cores,mm2,length_m,screen,use
-WM Axis lift motor,U1,Axis lift motor,6,0.75,4.0,"yes, on earth at the drive","motor cable of Axis lift motor, screened"
-WE Axis lift motor,U1,Axis lift motor encoder,6,0.14,4.0,"yes, on earth at the drive",encoder of Axis lift motor
-W Axis lift home,XbrakesC,Axis lift home,3,0.34,3.7,,Axis lift home
-W Axis lift tray sensor,XsensorsC,Axis lift tray sensor,3,0.34,3.3,,1 while the steel pad in the floor of a tray lies above it
-W Axis lift gap switch,XsensorsC,Axis lift gap switch,3,0.34,3.5,,1 while the catch nut stands far enough below the bronze nut
-WB Axis lift door lock,XA,Axis lift door lock,5,0.5,3.3,,"Axis lift door lock, channel 1"
-WB Shutter switch,XA,Shutter switch,4,0.5,3.6,,"Shutter switch, channel 1"
-WO Open button,XA,Open button,4,0.5,3.5,,open button not pressed
-WY Axis lift door lock,XA,Axis lift door lock,1,0.5,3.3,"yes, and it is on earth in the axis cabinet: a hurt core blows the fuse and opens no lock","solenoid of Axis lift door lock, alone in a cable with earthed screen"
-WR,XA,Reset button,2,0.5,3.3,,reset
-WPE cell frame,cell frame,PE,1,6,4.2,,earth
-WPE cell frame 2,cell frame 2,PE,1,6,4.4,,earth
+WM Axis lift motor,U1,Axis lift motor,6,0.75,3.5,"yes, on earth at the drive","motor cable of Axis lift motor, screened"
+WE Axis lift motor,U1,Axis lift motor encoder,6,0.14,3.5,"yes, on earth at the drive",encoder of Axis lift motor
+W Axis lift home,XbrakesC,Axis lift home,3,0.34,3.3,,Axis lift home
+W Axis lift tray sensor,XsensorsC,Axis lift tray sensor,3,0.34,3.5,,1 while the steel pad in the floor of a tray lies above it
+W Axis lift gap switch,XsensorsC,Axis lift gap switch,3,0.34,3.0,,1 while the catch nut stands far enough below the bronze nut
+WB Axis lift door lock,XA,Axis lift door lock,5,0.5,3.5,,"Axis lift door lock, channel 1"
+WB Shutter switch,XA,Shutter switch,4,0.5,3.8,,"Shutter switch, channel 1"
+WO Open button,XA,Open button,4,0.5,3.3,,open button not pressed
+WY Axis lift door lock,XA,Axis lift door lock,1,0.5,3.5,"yes, and it is on earth in the axis cabinet: a hurt core blows the fuse and opens no lock","solenoid of Axis lift door lock, alone in a cable with earthed screen"
+WR,XA,Reset button,2,0.5,3.5,,reset
+WPE cell frame,cell frame,PE,1,6,4.8,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,3.8,,earth

@@ -99,7 +99,7 @@ def shared(B):
         '',
         f'- The breaker of the building has hardly 1 A to spare when the line and its cells take all they can ([{first.cabinet}](../{first.folder.split("/")[-1]}/README.md)). So this cabinet has a **plug of its own**: 230 V, {plug:g} A. Everything at its limit takes {full:.1f} A, {sum(B["usual"].values()):.1f} A at usual work.',
         '- The safety controller of the four cells is full, and its checked program stays as it is.',
-        f'- The socket must hang on a breaker of its own, not on the one of the line. Behind it stands the main switch, which takes a padlock.',
+        f'- The socket must hang on a breaker of its own, not on the one of the line. It comes down from the ceiling over the cabinet, so no cable crosses the floor before the lift or a door of the guard. Behind it stands the main switch, which takes a padlock.',
         f'- The line does not stop these machines, and they do not stop the line. They stand outside the guard or above it and have housings, locks and stop buttons of their own. **The person who signs has to agree to this**, and the plates of the stop buttons have to say which machine they stop.',
         '',
         '## Computer and network',

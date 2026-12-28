@@ -28,12 +28,12 @@ Gauge,front,Hatch,part,side of the aisle
 Gauge,coast_s,1.5,s,as for the line
 Gauge,run_down_s,4,s,"assumption: brush of 75 mm, 0.00002 kgm2 at 9000 rpm, 9 J, friction 0.005 Nm. Measure it"
 Gauge,wait_s,10,s,more than twice the run-down
-axis cabinet,cabinet_x,560,mm,"middle of the cabinet of tray lift and axis cell: outside the guard, left of the lift, its back to the guard. Assumption: the main layout has to keep 800 x 300 mm of floor free there and 1,000 mm before its door"
-axis cabinet,cabinet_y,-230,mm,the same
+axis cabinet,cabinet_x,2030,mm,"middle of the cabinet of the second line: outside the guard, right of the lift, its back 4 mm off the guard. The place comes from design/src/floor.py"
+axis cabinet,cabinet_y,-235,mm,the same
 axis cabinet,cabinet_z,1350,mm,the height of the other cabinets
-axis cabinet,plug_x,-1500,mm,"assumption: a socket for 230 V and 10 A at the wall, 2 m beside the cabinet"
-axis cabinet,plug_y,-230,mm,the same
-axis cabinet,plug_z,300,mm,the same
+axis cabinet,plug_x,2030,mm,"assumption: a socket for 230 V and 10 A that comes down from the ceiling over the cabinet, so no cable crosses the floor before the lift or a door of the guard"
+axis cabinet,plug_y,-235,mm,the same
+axis cabinet,plug_z,2300,mm,the same
 axis cabinet,plug_A,10,A,"plug and socket of the building, AS/NZS 3112. The sum of everything at its limit has to stay below it"
 Lift,front,Axis lift door,part,"side of a person who brings a tray"
 Lift,coast_s,0.5,s,"the slide moves with 10 mm/s and stops within 0.2 s at 50 mm/s2, data/axes.csv"
