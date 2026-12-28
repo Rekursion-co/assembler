@@ -220,7 +220,7 @@ SET = (
     (0x28, 0x04, 0),
     (0x2D, 0x00, 0),
 )  # reset; 2 g; 250 a second; go. Last: ms of rest
-READ_MS, GONE_MS, AGAIN_MS = 3, 100, 500
+READ_MS, GONE_MS, AGAIN_MS = 1, 100, 500
 BLOCK, BLOCKS = 32, 8
 G = 256_000  # steps for one g
 S_SILENT, S_OTHER, S_STUCK, S_TILT, S_FRESH = (1 << i for i in range(5))
@@ -265,6 +265,8 @@ class Shake:
         elif s.step == len(SET):
             s.other = tuple(data[:3]) != ID
             s.step, s.wait_until = (0, now + AGAIN_MS) if s.other else (s.step + 1, now + READ_MS)
+            if not s.other:
+                s.heard = now  # it has 0.1 s for its first values, or it would be set up again and again
         else:
             s.wait_until = now + READ_MS
             if data[0] & 1:

@@ -55,6 +55,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gauge-core"
+version = "0.1.0"
+dependencies = [
+ "c1-core",
+ "sense",
+]
+
+[[package]]
 name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"

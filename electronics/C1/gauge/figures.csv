@@ -23,6 +23,6 @@ push until the axis rests,0.812,mm
 left of a drift of 0.4 um a minute,0.016,um
 "light touch of 4 um for 5 s, error",0.015,um
 shaking of 0 mm/s2 is shown as,0,mm/s2
-shaking of 3 mm/s2 is shown as,3.2,mm/s2
+shaking of 3 mm/s2 is shown as,3.1,mm/s2
 shaking of 8 mm/s2 is shown as,8.2,mm/s2
 shaking of 20 mm/s2 is shown as,20.2,mm/s2

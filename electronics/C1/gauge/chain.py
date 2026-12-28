@@ -416,7 +416,12 @@ def faults(t, only=''):
                 hit = values[0] is None and w[[9, 12, 13][channel - 1]] >> BITS[channel].index(reason) & 1
             seen = b.ms - t0 if hit else None
         others = channel == 0 or all(b.card.words()[2] >> c - 1 & 1 for c in (1, 2, 3) if c != channel)
-        out.append((name, reason, most, seen, before, others))
+        # repaired: everything has to come back without a new start
+        b.fault, b.moved, b.card.c.known = set(), np.zeros(3), True
+        b.ball = lambda ms: ('x', 0.0)
+        b.run(2500)
+        back = all(read(b, c) is not None for c in (1, 2, 3))
+        out.append((name, reason, most, seen, before and others, back))
     return out
 
 
@@ -629,9 +634,14 @@ def check_rest(t, bad):
 
 def check_faults(t, bad, only=''):
     F = faults(t, only)
-    for n, r, m, s, before, others in F:
-        if s is None or not before or not others:
-            bad.append(f'{n}: ' + ('not noticed' if s is None else 'a sound sensor is called broken'))
+    for n, r, m, s, sound, back in F:
+        if s is None or not sound or not back:
+            why = (
+                'not noticed'
+                if s is None
+                else 'does not come back after the repair' if sound else 'a sound sensor is called broken'
+            )
+            bad.append(f'{n}: {why}')
     return [(n, r, m, '' if s is None else round(s)) for n, r, m, s, _, _ in F]
 
 
@@ -771,6 +781,7 @@ def test(t):
         ('a silent converter allowed', program(one('converter silent'), SILENT_MS=10**9)),
         ('a bent star allowed', program(one('star bent'), WANDER=10**9)),
         ('any shake sensor allowed', program(one('another kind'), ID=(0xAD, 0x1D, 0xFF))),
+        ('shake sensor never set up again', program(one('sensor stands'), AGAIN_MS=10**9)),
         (
             'noise of the shake sensor not taken off',
             method(P.Constants, '__init__', lambda f: lambda s, *a, **k: f(s, *a, **k | dict(floor=0)), check_lines),

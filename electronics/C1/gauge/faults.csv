@@ -14,9 +14,9 @@ converter repeats its numbers,stuck,200,135
 no constants in the memory,no constants,10,5
 shake sensor does not answer,silent,700,102
 "shake sensor of another kind, seen at the next start",other sensor,1500,5
-shake sensor stands still,silent,700,107
-shake sensor repeats its numbers,stuck,100,47
-shake sensor hangs loose,tilted,1200,316
+shake sensor stands still,silent,700,102
+shake sensor repeats its numbers,stuck,100,42
+shake sensor hangs loose,tilted,1200,391
 wire of the wrist sensor broken,silent,40,21
 magnet of the wrist gone,sensor says error,20,5
 pulses of the wrist sensor too short,wrong length,20,5

@@ -3,12 +3,13 @@ name = "c1-chip"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "Programs of the processor on the calibrator card C1: the one for work and the one for the test stand"
+description = "Programs of the processor on the calibrator card C1: for the nest of N22, for the probe of the gauge cell, and for the test stand"
 license = "Apache-2.0"
 publish = false
 
 [dependencies]
 c1-core = { path = "../core" }
+gauge-core = { path = "../gauge/core" }
 sense = { path = "../../sense" }
 r1-chip = { path = "../../R1/chip" } # same processor: clocks, RS485, watchdog
 cortex-m = { version = "=0.7.10", features = ["critical-section-single-core"] }
@@ -19,6 +20,10 @@ test = false
 
 [[bin]]
 name = "c1"
+test = false
+
+[[bin]]
+name = "c1gauge"
 test = false
 
 [[bin]]
