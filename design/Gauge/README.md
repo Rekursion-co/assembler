@@ -75,7 +75,7 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 | How much hand work falls away? | 33 of about 350 hours for edges and measuring |
 | How much of the measuring does it take over? | 226 of 1,092 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
 | Does anything collide? | No. 1,725 lists for real parts with 716,089 moves were checked. A second program played ten of the hardest again |
-| Does the camera find a part? | In 28 of 36 drawn trays, at most 0.04 mm and 0.07 degrees off. It gave the other 8 to a person and took no part for another one |
+| Does the camera find a part? | In 29 of 36 drawn trays, at most 0.04 mm and 0.1 degrees off. It gave the other 7 to a person and took no part for another one |
 | How wide is a chamfer? | 0.14 to 0.49 mm in 998 of 1,000 places. 0.1 to 0.5 are allowed |
 | How exact is a bore of 22 mm? | 1.9 µm, 19 of 20 times |
 | How many bad sizes does it pass? | At worst 109 in a million. The parts that come in are assumed to have 2,700 |
