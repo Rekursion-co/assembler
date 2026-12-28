@@ -202,6 +202,10 @@ class Wires(B.Bus):
         q = s.mod[s._at(a)]
         return q.di[(a[2] - 1) % 8] and not q.lost
 
+    def lost(s, a):
+        """The module does not answer: what it shows is no news."""
+        return bool(s.mod[s._at(a)].lost)
+
     def reads(s, a):
         """How often this input has been read."""
         return s.mod[s._at(a)].n

@@ -461,7 +461,7 @@ class Maker:
         v = calc(fill(r['value'], s.par), s.val) if 'value' in r and d != 'keep' else None
         lo, hi = (calc(fill(r[k], s.par), s.val) if k in r else None for k in ('low', 'high'))
         q = s.sig.get(X, {})
-        most = float(r['most_s']) if 'most_s' in r else q.get('most_s', 5.0)
+        most = calc(r['most_s'], s.val) if 'most_s' in r else q.get('most_s', 5.0)
         if d == 'on':
             if X in s.is_on:
                 return []
@@ -469,7 +469,7 @@ class Maker:
             rest = [o for p in s.proofs(X, 0, r) for o in [p]]
             return [*rest, dict(do='put', what=X, v='on'), *s.proofs(X, 1, r)]
         if d == 'off':
-            if X not in s.is_on:
+            if X not in s.is_on and r.get('station') != 'start':  # from the job before it may still be on
                 return []
             s.is_on.discard(X)
             return [*(dict(do='free', what=p) for p in q.get('proof', ())), dict(do='put', what=X, v='off'), *s.proofs(X, 0, r)]  # fmt: skip
@@ -491,7 +491,9 @@ class Maker:
         if d in ('guard', 'watch'):
             band = {} if v is not None else dict(low=lo if lo is not None else q.get('low', -9e9), high=hi if hi is not None else q.get('high', 9e9))  # fmt: skip
             want = {} if v is None else dict(want=int(v))
-            more = dict(grace=4.0) if d == 'watch' else dict(allow=float(r['most_s'])) if 'most_s' in r else {}
+            more = dict(grace=4.0) if d == 'watch' else dict(allow=calc(r['most_s'], s.val)) if 'most_s' in r else {}
+            if v is not None and lo is not None:  # it shows something only while the axis moves. low: s until it has to
+                more['grace'] = lo
             return [dict(do='guard', what=X, say=s.say(r, q, 1 if v is None else v), **want, **band, **more)]
         if d == 'free':
             return [dict(do=d, what=X)]
@@ -543,7 +545,7 @@ class Maker:
             a, b = s.moved[n]
             tall, high = s.par.get('tall', 0.0), s.par.get('high', 0.0)
             piece = s.par.get('piece', '')
-            return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, short=s.held_back, travel=v, wide=lo, more=hi, tall=tall, high=high, piece=piece, say=s.say(r, q), early=s.say(dict(name=X), q, 0))]  # fmt: skip
+            return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, short=s.held_back, travel=v, wide=lo, more=hi, tall=tall, high=high, piece=piece, say=s.say(r, q), early=s.say(r if 'say' in r else dict(name=X), q, 0))]  # fmt: skip
         if d == 'coil':
             return [dict(do=d, what=X, value=v, low=lo, high=hi, judge=False, say=s.say(r, q), most=9e9)]
         if d == 'count':
@@ -555,6 +557,10 @@ class Maker:
             return [dict(do=d, what=X, value=v, ring=f'{d_:g}', say=s.say(r, q))]
         if d == 'measure' and s.place:
             return [dict(do=d, what=X, value=v, line=s.line, say=s.say(r, q))]
+        if d == 'verdict' and lo is not None:
+            return [dict(do=d, what=X, low=lo, high=hi, say=s.say(r, q))]
+        if d == 'least':
+            return [dict(do=d, what=X, low=lo, begin=True, say=s.say(r, q))]
         if d in ('measure', 'verdict', 'same', 'step', 'chart'):
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
@@ -656,6 +662,8 @@ class Maker:
                 s.put(r, len(s.moves))
             if r['do'] == 'watch':
                 s.orders[len(s.moves)].append(dict(do='free', what=fill(r['name'], s.par)))
+            if r['do'] == 'least' and to:
+                s.orders[len(s.moves)] += [q | dict(begin=False) for q in s.expand(r)]
 
     def done(s):
         return dict(moves=s.moves, recipe={str(k): v for k, v in s.orders.items() if v}, end=dict(s.at))
@@ -725,6 +733,7 @@ class Unit(R.Machine):
         s.swing = None  # the axis that was on its way over its home switch when the unit stopped
         s.lifted = None
         s.marks = []
+        s.peak = {}  # signal -> the most that it has shown since the order 'least'
         s.base = {}  # axis -> what its glass scale showed at home, less the place of the motor
         s.wants = s.typed = None  # the size that a person has to type, and what was typed
         s.results = []
@@ -839,7 +848,7 @@ class Unit(R.Machine):
         s.fit(job, spec)
         if spec.get('home') or 'at' in spec:
             s.trail = None  # the job begins where the unit stands
-        s.guards, s.regs, s.marks, s.results = {}, {}, [], []
+        s.guards, s.regs, s.marks, s.results, s.peak = {}, {}, [], [], {}
         s.faces, s.front, s.first, s.unseen, s.lows, s.sized = [], None, False, set(), [], {}
         s.tau, s.run, s.re, s.lifted = 0.0, None, None, None
         s.nominal = s.wants = None
@@ -998,6 +1007,8 @@ class Unit(R.Machine):
                 return s.latch
         else:
             s.beam = None
+        for n in s.peak:
+            s.peak[n] = max(s.peak[n], abs(s.sees(n) or 0.0))
         for n, g in s.guards.items():
             if g['do'] == 'feel':
                 if s.felt(n, g):
@@ -1092,6 +1103,14 @@ class Unit(R.Machine):
     def _free(s, r, new):
         s.guards.pop(r['what'], None)
         return True
+
+    def _least(s, r, new):
+        """A sensor that lives shows something while the axis moves. One that always says nothing would never say that something is wrong."""
+        if r['begin']:
+            s.peak[r['what']] = 0.0
+            return True
+        top = s.peak.pop(r['what'], None)
+        return top is None or top >= r['low'] or s.fail(r)  # None: the program was started anew on the way
 
     def _feel(s, r, new):
         """From now on the probe is watched until the axis has arrived. rest: so far may the ball be pushed at the end of the way."""
@@ -1631,8 +1650,9 @@ class Unit(R.Machine):
         v = s.sees(r['what'])
         if v is None:
             return s.fail(r)
-        s.results.append(dict(what=r['what'], off=round(v, 4), ok=v <= r['value'], why=r['say']))
-        s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=v, ok=v <= r['value'])
+        ok = r['low'] <= v <= r['high'] if 'low' in r else v <= r['value']
+        s.results.append(dict(what=r['what'], off=round(v, 4), ok=ok, why=r['say']))
+        s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=v, ok=ok)
         return True
 
     def _lift(s, r, new):

@@ -273,6 +273,7 @@ class Rig(Hard, test_cells.Rig):
         s.K = {cell: s.cell}
         s.man = simcell.Person(P_, s.B)
         s.S = shop.shop(s.cell)
+        s.S.care.rest()
         s.seen, s.last, s.used, s.moves = [], {}, [], []
         assert s.go_on() is True, s.bad()
 
@@ -297,7 +298,7 @@ SHORT = dict(
     Gauge=('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1),
     Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
     Mill=('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2),  # fmt: skip
-    Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545) | test_cells.SMALL), 1),  # fmt: skip
+    Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545, pull_N=13.24) | test_cells.SMALL), 1),  # fmt: skip
 )
 
 

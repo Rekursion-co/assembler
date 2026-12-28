@@ -336,8 +336,11 @@ class CellBench(bench.Bench):
             old = bool(s.see(n))
             for v in (not old, old) if q['kind'] == 'di' else (True, False):
                 how = ('Turn or pull by hand what it counts' if v else 'Let it stand') if q['kind'] == 'turns' else f"Make it show {'on' if v else 'off'}: hold a target there, block it or pull its plug"  # fmt: skip
+                if v and 'bench' in q:
+                    how = q['bench']
                 s.person('make', f'{n}: {how}. Then Enter', n, v)
-                if not s.within(n, 3.0, lambda x: x is not None and bool(x) == v):  # noqa: B023
+                # what counts pulses says only after some readings that it stands
+                if not s.within(n, max(3.0, q['most_s'] if q['kind'] == 'turns' else 0.0), lambda x: x is not None and bool(x) == v):  # noqa: B023  # fmt: skip
                     s.fault(f"{n} does not show {'on' if v else 'off'}")
                     break
 
@@ -350,12 +353,21 @@ class CellBench(bench.Bench):
             v, full = s.see(n), q['full']
             text = f"{n}: the program sees {'nothing' if v is None else format(v, '.4g')}. "
             if v is not None and abs(v) < 0.05 * full:
-                r = s.person('load', f'{text}Put a known load on it, about a third of {full:g}: a weight, a voltage, a resistor. How much is it, in the same unit', n)  # fmt: skip
+                how = (
+                    q.get('bench')
+                    or f'Put a known load on it, about a third of {full:g}: a weight, a voltage, a resistor'
+                )
+                r = s.person('load', f'{text}{how}. How much is it, in the same unit', n)
                 s.wait(1.0)
                 v = s.see(n)
                 s.person('unload', f'{n}: take the load away again. Then Enter', n)
             else:
-                r = s.person('read', f'{text}What does your own instrument say, in the same unit (0 to {full:g})', n)
+                r = s.person(
+                    'read',
+                    f"{text}{q['bench'] + '. ' if 'bench' in q else ''}"
+                    + f'What does your own instrument say, in the same unit (0 to {full:g})',
+                    n,
+                )
             if v is None or r is None or abs(v - r) > 0.03 * full or abs(r) < 0.05 * full:
                 s.fault(f"{n} shows {'nothing: its wire is broken' if v is None else format(v, '.4g')}, a person measures {r}")  # fmt: skip
 
@@ -375,6 +387,8 @@ class CellBench(bench.Bench):
         for p in rests:
             if not s.within(p, 15.0, lambda v: v is False):
                 return s.fault(f'{p} is on although {n} is off')
+        if 'bench' in q:
+            text += '. ' + q['bench']
         start()
         s.wait(1.0)  # one round of the slowest line, and a relay
         for p in P:
