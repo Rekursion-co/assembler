@@ -944,7 +944,12 @@ FILES = (
     'sequence.csv',
     'README.md',
 )
-OURS = ('cell_fixings', 'cell_sizes', 'cell_welds', 'cell_questions')  # tables for all cells: only the rows of this cell count
+OURS = (
+    'cell_fixings',
+    'cell_sizes',
+    'cell_welds',
+    'cell_questions',
+)  # tables for all cells: only the rows of this cell count
 FROM = ('parts', 'shapes', 'screws', 'held', 'around')
 CODE = (
     'cellsheets',
@@ -1036,6 +1041,8 @@ def one(name):
     for f, rows in T.items():
         if rows:
             (to / f).write_text(text_of(rows), encoding='utf-8', newline='\n')
+        elif f == 'open_points.csv':  # its page points at it: an empty list says more than no list
+            (to / f).write_text('no,weight,kind,parts,count,what,proposal,place\n', encoding='utf-8', newline='\n')
         elif (to / f).exists():  # this cell has no weld, or no hole to mark
             (to / f).unlink()
     (to / 'README.md').write_text(readme(cell, G, T, pages), encoding='utf-8', newline='\n')

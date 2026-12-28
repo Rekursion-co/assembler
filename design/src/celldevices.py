@@ -23,7 +23,10 @@ DEAD = re.compile(
     r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
-    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$)',
+    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
+    r'|hard washer|wide washer|plain bush|spring plunger|die spring|compression spring|felt '
+    r'|of the probe$|strain gauges$|stylus|card C1$|board spacer|terminal rail$'
+    r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
 )
 STEP = {  # motor: current at 48 V in the winding, ohm of both windings, W of iron at 1,000 rpm, all from Motors/data/made.csv
@@ -64,6 +67,7 @@ MODULE = {  # kind of signal: module, first channel, number of channels. The sam
     'do': (('DIO8', 9, 8),),
     'rl': (('RL8', 1, 8),),
     'ai': (('AI8', 1, 8),),
+    'av': (('AI8', 1, 8),),  # sends volts. It gets a module of its own, whose inputs are set to 0 to 5 V
     'ao': (('AO8', 1, 8),),
     'br': (('LC3', 1, 4),),
     'tc': (('TC1', 1, 1),),
@@ -74,11 +78,14 @@ MODULE = {  # kind of signal: module, first channel, number of channels. The sam
     'enc': (('IB', 1, 16),),
     'ttl': (('ENC2', 1, 2),),
 }
-IN = {'di', 'ai', 'br', 'tc', 'usb', 'own', 'enc', 'ttl', 'ser'}
+IN = {'di', 'ai', 'av', 'br', 'tc', 'usb', 'own', 'enc', 'ttl', 'ser'}
 
 
 def number(x):
     return float(x) if x else 0.0
+
+
+WALLS = ('West wall', 'East wall', 'Back wall', 'Front wall', 'Feed side wall', 'Press side wall', 'Door frame', 'Roof')
 
 
 class Cell:
@@ -91,6 +98,8 @@ class Cell:
         for r in rd(f'{name}/data/shapes.csv'):
             if r['what'] != 'add':
                 continue
+            if r['name'] in box and r['name'] in WALLS:
+                continue  # the folded edges reach into the box, the wall stands where its sheet stands
             lo, hi = box.setdefault(r['name'], ([9e9] * 3, [-9e9] * 3))
             for i, k in enumerate('xyz'):
                 lo[i] = min(lo[i], float(r[k + '0']))
@@ -129,15 +138,18 @@ def rows(cell):
     items = rd('inputs/cell_items.csv')
     added = [r for r in rd('inputs/cell_added.csv') if r['cell'] in ('*', cell.name)]
     known = {p['name'] for p in cell.parts}
-    out, strange = [], []
+    out, strange, drawn = [], [], {}
     for p in cell.parts:
-        if p['make'] != 'buy':
-            continue
         named = [i for i in items if i['match'].startswith('name:') and re.fullmatch(i['match'][5:], p['name'])]
+        if p['make'] != 'buy' and not named:  # a sensor of our own is known by its body
+            continue
         own = [r for r in added if r['name'] == p['name']]
         hit = named or [
             i for i in items if not i['match'].startswith('name:') and re.fullmatch(i['match'], p['material'])
         ]
+        if own and own[0]['kind'] == 'limit':  # it keeps the place of its row, so that a new switch moves no channel
+            drawn[p['name']] = p
+            continue
         if own:  # the drawings have it now
             out.append((p['name'], own[0], p, own[0]['axis']))
             continue
@@ -157,8 +169,8 @@ def rows(cell):
             f'{cell.name}: bought parts that no table knows: {", ".join(strange)}. Say in design/inputs/cell_items.csv what they need, or in celldevices.py that they have no wire'
         )
     for r in added:
-        if r['name'] not in known:
-            out.append((r['name'], r, None, r['axis']))
+        if r['name'] not in known or r['name'] in drawn:
+            out.append((r['name'], r, drawn.get(r['name']), r['axis']))
     return out
 
 
@@ -198,7 +210,10 @@ def build(name):
     level = [t for t in motors if t not in hang]
     level.sort(key=lambda t: t[0])
     bought = -(-len(hang) // 4)
-    order = hang + level
+    # only the D4 tells its torque, so a motor whose force the program wants to see does not fill up a bought drive
+    force = {r['signal'].removesuffix(' current') for r in rd('Control/cells/signals.csv') if r['cell'] == name and r['kind'] == 'current'}  # fmt: skip
+    fill = [t for t in level if t[0] not in force][: 4 * bought - len(hang)]
+    order = hang + fill + [t for t in level if t not in fill]
     unit = {}
     for n, t in enumerate(order[: 4 * bought]):
         unit[t[0]] = (f'U{n // 4 + 1}', n % 4 + 1, 'CL57E-4A')
@@ -210,7 +225,10 @@ def build(name):
     D = []
 
     def chan(kind, text, device):
+        volts, kind = kind == 'av', 'ai' if kind == 'av' else kind
         for i, m in enumerate(mods):
+            if m['volts'] != volts:
+                continue
             for typ, first, n in MODULE[kind]:
                 if m['type'] == typ:
                     k = next((c for c in range(first, first + n) if c not in m['used']), None)
@@ -218,7 +236,7 @@ def build(name):
                         m['used'][k] = (device, kind, text)
                         return f'M{i + 1} {typ} {k}'
         typ, first, n = MODULE[kind][0]
-        mods.append(dict(type=typ, used={first: (device, kind, text)}))
+        mods.append(dict(type=typ, used={first: (device, kind, text)}, volts=volts))
         return f'M{len(mods)} {typ} {first}'
 
     def add(**k):
@@ -394,7 +412,7 @@ def supplies(cell, D):
             raise SystemExit(f'{cell.name}: no supply for {load:.0f} W at {volts} V')
         out.append((f'G{len(out) + 1}', kind, what, load))
 
-    low = lambda d: v(d, 24) or v(d, 12) or v(d, 5)
+    low = lambda d: v(d, 24) or v(d, 12) or v(d, 5) or v(d, 3.3)
     one(24, 'electronics, sensors, lamps, fans and pumps, stays on', w(lambda d: low(d) and steady(d)) + 3 * len(cell_drives(D)), 1.0)  # fmt: skip
     one(24, 'brakes, valves and small motors, goes off in a stop', w(lambda d: low(d) and not steady(d)))
     fast = [d for d in D if d['kind'] == 'motor' and v(d, 48) and 'ODrive' in d['driven_by']]

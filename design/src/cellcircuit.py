@@ -5,8 +5,11 @@ Terminal names of the CL57E-4A as in cabinets.py, of the D4 from electronics/D4/
 """
 
 import collections as C
+import csv
 import math
+import pathlib
 import re
+import sys
 
 import celldevices
 import cellducts
@@ -23,6 +26,15 @@ METAL = re.compile(
     r'Housing (front|roof|left|right|back)|Roof|Cabinet door|Air tank|Chip bin|Cabinet foot|Drawer front|Back channel|Riser( \d+)?|Smoke duct'
 )  # sheets that come off, and loose metal
 num = lambda x: float(x) if x not in ('', None) else 0.0
+# the input board is our own card, and its folder says which wire goes into which of its terminals
+with open(pathlib.Path(__file__).resolve().parents[2] / 'electronics/C1/gauge/wiring.csv', encoding='utf-8') as f:
+    BOARD = [r for r in csv.DictReader(f)]
+
+
+def on_board(cable, wire):
+    """Terminal of the input board with the words printed beside it."""
+    r = next(r for r in BOARD if (r['cable'], r['wire']) == (cable, wire))
+    return f"{r['terminal']} {r['printed'].split(', ')[-1]}"
 
 
 def area(amps, length, volts, drop, fuse=0.0):
@@ -367,15 +379,24 @@ def signals(p):
         where = p.place(n)
         if t == 'USB':
             continue
+        own = t == 'IB'
         if t != 'BUS':
-            p.w(p.plus('modules', where), (n, '+'), DC, f'supply of {n}', 0.75, 24, 0.1)
-            p.w((n, '-'), p.tooth('X0', where), DZ, f'supply of {n}', 0.75, 24, 0.1)
+            a, b = (on_board('supply', '24 V'), on_board('supply', '0 V')) if own else '+-'
+            p.w(p.plus('modules', where), (n, a), DC, f'supply of {n}', 0.75, 24, 0.1)
+            p.w((n, b), p.tooth('X0', where), DZ, f'supply of {n}', 0.75, 24, 0.1)
         for x in 'AB' if t != 'CAN' else ():
-            p.w(('A20' if i == p.first_bus else p.last_bus, f'{p.no}{x}' if i == p.first_bus else x), (n, x), 'white' if x == 'A' else 'brown', f'RS485 line {p.no}, address {i}', 0.25, 5, cable='W bus')  # fmt: skip
+            colour, what = 'white' if x == 'A' else 'brown', f'RS485 line {p.no}, address {i}'
+            last = ('A20', f'{p.no}{x}') if i == p.first_bus else p.bus[x]
+            last = p.tooth(*last) if last[0] == 'XB' else last
+            to = p.bus[x] = (n, x)
+            if own and x == 'A':
+                to, p.bus[x] = (n, on_board('bus', 'A in')), (n, on_board('bus', 'A out'))
+            elif own:  # one terminal for B on the card, so its three wires meet on the rail
+                to, p.bus[x] = p.tooth('XB', where), ('XB', where)
+                p.w(p.tooth('XB', where), (n, on_board('bus', 'B')), colour, what, 0.25, 5)
+            p.w(last, to, colour, what, 0.25, 5, cable='W bus')
         if t == 'CAN':
             p.w(('PC4', f'USB {p.no}'), (n, 'USB'), 'cable', 'CAN adapter', 'cable', 5, cable='W USB CAN')
-        else:
-            p.last_bus = n
     for d in D:
         for m, typ, k, kind, text in use.get(d['name'], ()):
             wire_signal(p, d, m, typ, k, kind, text)
@@ -462,6 +483,10 @@ def wire_signal(p, d, m, typ, k, kind, text):
             )
             p.w((n, '+ out'), ('Spring contacts', 'winding'), '', '48 V over 100 kohm on the winding', SMALL, 48, 0.001)
             return p.sig(n, 'current', end, text)
+        if num(d['volts']) == 5:  # it stands 5.25 V at most
+            for x in '+-':
+                p.w(('5 V converter', f'out {x}'), (n, x), '', text, SMALL, 5, 0.02)
+            return p.sig(n, 'out', end, text)
         p.w(p.plus('sensors', where), (n, '+'), '', text, SMALL, 24, max(a, 0.02))
         if num(d['watts']) >= 0.5:
             p.w((n, '-'), p.tooth('X0', where), '', text, SMALL, 24, max(a, 0.02))
@@ -503,7 +528,11 @@ def wire_signal(p, d, m, typ, k, kind, text):
         for x in 'AB':
             p.w((m, f'{k} {x}'), (n, 'RS485 ' + x), '', text, 0.25, 5, cable='W laser bus')
         return None
-    for x in ('5 V', '0 V') + (('A', 'B', 'Z') if kind == 'ttl' else ('data', 'clock')):
+    if typ == 'IB':
+        for r in (r for r in BOARD if r['cable'] == n and r['wire'] != 'screen'):
+            p.w((m, f"{k} {on_board(n, r['wire'])}"), (n, r['wire']), '', text, 0.14, num(d['volts']), a)
+        return p.count[f'W {n}'] or sys.exit(f'electronics/C1/gauge/wiring.csv has no wires for {n}')
+    for x in ('5 V', '0 V', 'A', 'B', 'Z'):
         p.w((m, f'{k} {x}'), (n, x), '', text, 0.14, 5, 0.05)
 
 
@@ -550,7 +579,7 @@ def heaters(p):
 
 
 def extras(p):
-    """12 V converter, stacker, resistor of the laser, network."""
+    """Converters for 12 V and 5 V, stacker, resistor of the laser, network."""
     D = p.dev
     if '12 V converter' in D:
         c = '12 V converter'
@@ -562,6 +591,11 @@ def extras(p):
                     if not p.count[k]:
                         p.w((c, f'out {x}'), p.tooth(k, p.place(c)), BK, '12 V of the small lift', 0.75, 12, 0.5)
                     p.w(p.tooth(k, p.place(c)), (d['name'], x), '', '12 V of the small lift', 0.5, 12, num(d['amps']))
+    if '5 V converter' in D:
+        c = '5 V converter'
+        p.w(p.plus('modules', p.place(c)), (c, 'in +'), DC, 'converter for 5 V', 0.75, 24, 0.02)
+        for x in ('in -', 'out -'):  # one zero with the module that reads the signal
+            p.w((c, x), p.tooth('X0', p.place(c)), DZ, 'converter for 5 V', 0.75, 24, 0.02)
     if 'Laser limit resistor' in D:
         for x, t in (('1', 'power in'), ('2', 'signal zero')):
             p.w(('Laser limit resistor', x), ('Laser source', t), '', 'in the plug of the source: 20 mA give 3.74 V', 0.34, 5, 0.02, cable='plug')  # fmt: skip
@@ -604,7 +638,7 @@ def build(cell, no, home, setting, safety, last):
         'limits': ('off', 0.25),
     }
     p.first_bus = next((i for i, m in enumerate(cell.modules, 1) if m['type'] not in ('USB', 'CAN')), 0)
-    p.last_bus = None
+    p.bus = {}  # where the line goes on: device and terminal
 
     def test48():
         f, a = p.feed('48 V of the leak test', '48', 0.1)

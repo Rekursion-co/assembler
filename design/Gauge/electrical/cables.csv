@@ -1,34 +1,34 @@
 cable,from,to,cores,mm2,length_m,screen,use
+WM X motor,U1,X motor,4,0.75,4.9,"yes, on earth at the drive","motor cable of X motor, screened"
+WE X motor,U1,X motor encoder,6,0.14,4.9,"yes, on earth at the drive",encoder of X motor
+W X home,XbrakesC,X home,2,0.34,4.9,,X home
 WM Z motor,U1,Z motor,6,0.75,4.2,"yes, on earth at the drive","motor cable of Z motor, screened"
 WE Z motor,U1,Z motor encoder,6,0.14,4.2,"yes, on earth at the drive",encoder of Z motor
 W XbrakesC,XbrakesC,KB,1,1.0,4.5,,"relay board, off in a stop"
 W KB,KB,X0C,1,1.0,4.5,,relay board
 W U1,U1,KB,1,0.5,4.5,,the drive opens its brake itself
 W Z home,XbrakesC,Z home,2,0.34,4.2,,Z home
-WM Grip motor,U1,Grip motor,4,0.75,3.9,"yes, on earth at the drive","motor cable of Grip motor, screened"
-WE Grip motor,U1,Grip motor encoder,6,0.14,3.9,"yes, on earth at the drive",encoder of Grip motor
-W Grip home,XbrakesC,Grip home,2,0.34,3.9,,Grip home
+WM Wrist motor,U1,Wrist motor,4,0.75,4.0,"yes, on earth at the drive","motor cable of Wrist motor, screened"
+WE Wrist motor,U1,Wrist motor encoder,6,0.14,4.0,"yes, on earth at the drive",encoder of Wrist motor
+W C home,XbrakesC,C home,3,0.34,4.0,,C home
 WM Turner motor,U1,Turner motor,4,0.75,3.0,"yes, on earth at the drive","motor cable of Turner motor, screened"
 WE Turner motor,U1,Turner motor encoder,6,0.14,3.0,"yes, on earth at the drive",encoder of Turner motor
 W Turn home,XbrakesC,Turn home,3,0.34,3.0,,Turn home
-WM Pad motor,U1,Pad motor,4,0.75,2.7,"yes, on earth at the drive","motor cable of Pad motor, screened"
-WE Pad motor,U1,Pad motor encoder,6,0.14,2.7,"yes, on earth at the drive",encoder of Pad motor
-W Pad home,XbrakesC,Pad home,2,0.34,2.7,,Pad home
-WM X motor,U2,X motor,4,0.75,4.9,"yes, on earth at the drive","motor cable of X motor, screened"
-WE X motor,U2,X motor encoder,6,0.14,4.9,"yes, on earth at the drive",encoder of X motor
-W X home,U2,X home,2,0.34,4.9,,X home
 WM Y motor,U2,Y motor,4,0.75,4.2,"yes, on earth at the drive","motor cable of Y motor, screened"
 WE Y motor,U2,Y motor encoder,6,0.14,4.2,"yes, on earth at the drive",encoder of Y motor
 W Y home,U2,Y home,2,0.34,4.2,,Y home
-WM Wrist motor,U2,Wrist motor,4,0.75,4.0,"yes, on earth at the drive","motor cable of Wrist motor, screened"
-WE Wrist motor,U2,Wrist motor encoder,6,0.14,4.0,"yes, on earth at the drive",encoder of Wrist motor
-W C home,U2,C home,3,0.34,4.0,,C home
+WM Grip motor,U2,Grip motor,4,0.75,3.9,"yes, on earth at the drive","motor cable of Grip motor, screened"
+WE Grip motor,U2,Grip motor encoder,6,0.14,3.9,"yes, on earth at the drive",encoder of Grip motor
+W Grip home,U2,Grip home,2,0.34,3.9,,Grip home
+WM Pad motor,U2,Pad motor,4,0.75,2.7,"yes, on earth at the drive","motor cable of Pad motor, screened"
+WE Pad motor,U2,Pad motor encoder,6,0.14,2.7,"yes, on earth at the drive",encoder of Pad motor
+W Pad home,U2,Pad home,2,0.34,2.7,,Pad home
 W Xmodules,F1,Xmodules,2,0.75,4.5,,24 V for modules
 W bus,M1,M3,4,0.25,4.5,"yes, on earth at the drive","RS485 line 4, address 3"
 W X scale,M1,X scale,5,0.14,4.1,,um
 W Y scale,M1,Y scale,5,0.14,3.8,,um
 W Camera,PC4,Camera,1,cable,4.0,,picture
-W Probe body,M3,Probe body,4,0.14,1.5,,"three directions, um"
+W Probe body,M3,Probe body,6,0.14,1.5,"yes, on earth at terminal X10.2 of the input board only","three directions, um"
 WM Cutter motor,Cutter motor drive,Cutter motor,3,0.75,3.4,"yes, on earth at the drive",motor cable of Cutter motor
 WE Cutter motor,Cutter motor drive,Cutter motor,5,0.14,3.4,"yes, on earth at the drive",angle of Cutter motor
 WM Brush motor,Brush motor drive,Brush motor,3,0.75,3.0,"yes, on earth at the drive",motor cable of Brush motor
@@ -64,7 +64,7 @@ WR,XA,Reset button,2,0.5,4.0,,reset
 WPE cell frame,cell frame,PE,1,6,1.2,,earth
 WPE cell frame 2,cell frame 2,PE,1,6,2.5,,earth
 WPE Housing back,Housing back,PE,1,6,1.9,,earth
-WPE Housing front,Housing front,PE,1,6,1.9,,earth
+WPE Housing front,Housing front,PE,1,6,1.8,,earth
 WPE Housing left,Housing left,PE,1,6,0.9,,earth
 WPE Housing right,Housing right,PE,1,6,2.1,,earth
 WPE Housing roof,Housing roof,PE,1,6,1.7,,earth

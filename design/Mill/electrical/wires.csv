@@ -32,8 +32,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 31,FB25,2,G5,L,W G5,core 1,1.5,5.2,230,2.29,0.13,no,mains of G5
 32,FB25,N',G5,N,W G5,core 2,1.5,5.2,230,2.29,0.13,no,mains of G5
 33,PEC,G5,G5,PE,W G5,green-yellow,1.5,5.2,0,0.0,,no,mains of G5
-34,G3,+V,F3,bar,cabinet,black,4.0,0.5,48,3.79,0.04,no,48 V of G3
-35,G3,-V,F3,zero bar,cabinet,black,4.0,0.5,48,3.79,0.04,no,zero of G3
+34,G3,+V,F3,bar,cabinet,black,4.0,0.5,48,3.81,0.04,no,48 V of G3
+35,G3,-V,F3,zero bar,cabinet,black,4.0,0.5,48,3.81,0.04,no,zero of G3
 36,F3,1,U1,VDC,cabinet,black,0.75,0.5,48,5.0,0.27,no,48 V of U1
 37,F3,zero 1,U1,GND,cabinet,black,0.75,0.5,48,5.0,0.27,no,"48 V of U1, zero"
 38,U1,housing,PE,1,cabinet,green-yellow,2.5,0.5,0,0.0,,no,earth

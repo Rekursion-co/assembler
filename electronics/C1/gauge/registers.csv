@@ -1,0 +1,30 @@
+register,words,name,unit,access,least,most,what
+0x0000,1,mark,,R,,,"0x4942. The control program takes nothing from a card that shows another number"
+0x0001,1,version,,R,,,"1. Version of these registers"
+0x0002,1,state,bits,R,,,"bit 0 the probe is sound, 1 the shake sensor, 2 the wrist sensor, 3 the ball is still and the mean is whole, 4 the last round alone lies 0.05 mm from zero, 5 a zero was taken since the start"
+0x0003,1,x,0.1 um,R,,,"place of the ball, mean of the last 0.2 s, with a sign"
+0x0004,1,y,0.1 um,R,,,the same
+0x0005,1,z,0.1 um,R,,,"the same. A part that presses from above gives a number below zero"
+0x0006,1,shaking,0.1 mm/s2,R,,,"swing of the acceleration over the last second, in the direction where it is largest"
+0x0007,1,wrist,0.01 deg,R,,,"0 to 35999, mean of 64 ms"
+0x0008,1,readings,,R,,,"counts up with every round of the three arms, about 165 a second. The control program looks whether it goes on"
+0x0009,1,probe_faults,bits,R,,,"bit 0 a wire is open or a gauge torn, 1 pushed too far, until the ball is back within 0.02 mm, 2 converter silent, 3 converter repeats its numbers, 4 zero lies more than 0.06 mm from the kept one, 5 no constants in the flash, 6 no zero yet"
+0x000A,1,wires,bits,R,,,"inputs at which a wire or a gauge is open: bit 0 to 2 arm 1 to 3, 3 pair at rest. 15 after the start until each was looked at"
+0x000B,1,spread,nm,R,,,between the older and the newer half of the mean
+0x000C,1,shake_faults,bits,R,,,"bit 0 silent, 1 another sensor, 2 repeats its numbers, 3 does not feel 0.9 to 1.1 g, 4 less than a second of values"
+0x000D,1,wrist_faults,bits,R,,,"bit 0 no pulses, 1 the sensor does not trust itself, 2 pulses of a wrong length, 3 no mean yet"
+0x000E,2,arm_1,steps,R,,,"raw number of the converter, for setting up. Every number of two registers has its high half first and is written whole"
+0x0010,2,arm_2,steps,R,,,the same
+0x0012,2,arm_3,steps,R,,,the same
+0x0014,1,rounds,,R,,,"rounds in the mean, 32 when it is whole"
+0x0015,1,gravity,mm/s2,R,,,"what the shake sensor feels at rest, about 9807"
+0x0106,1,tare,,W,1,1,"the place of now becomes 0. Refused with code 4 when the ball moves or lies more than 0.06 mm from the kept zero"
+0x0107,1,new_zero,,W,1,1,"for setting up: the place of now becomes the zero that is kept, wherever it lies"
+0x0600,18,slopes,nm,RW,-2000000,2000000,"nine numbers of two registers: x, y and z for 65536 steps of arm 1, 2 and 3. See constants.csv"
+0x0612,6,bends,nm3 / 2^64,RW,-50000000,50000000,"three numbers: how the line of x, y and z bends"
+0x0618,6,zeros,steps,RW,-8388607,8388607,"three numbers: kept zero of the arms"
+0x061E,1,floor,steps2,RW,0,65535,"own noise of the shake sensor. 2560 stands for 1.9 mm/s2"
+0x2000,1,speed,,RW,5,5,"115200 baud, cannot be changed"
+0x4000,1,address,,RW,1,247,"3 as delivered, holds at once"
+0x5000,1,keep,,W,18754,18754,"0x4942 writes the constants and the address into the flash"
+0x8000,1,program,,R,,,version of the program in hundredths

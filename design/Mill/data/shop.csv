@@ -33,7 +33,7 @@ N04_Y5_Y_cam_box_slider_camY,N04,yes,1,steel,14x16.5x18.5,outline and solid N04_
 N10_X1_force_gripper_housing,N10,yes,1,aluminium or plastic: see the cut list,138x62.2x20,outline and solid N10_X1_force_gripper_housing,"thread or hole at an awkward place: mill, then tap by hand",955
 S-Dry-exchange_006,S-Dry-exchange,no,1,aluminium or plastic: see the cut list,144x150x64,outline and solid S-Dry-exchange_006,"larger or taller than our beds take: a mill with 1,000 mm of travel",160
 feeds_E-Winder_coupler_sleeve,E-Winder,no,1,steel,40x10x12,outline and solid feeds_E-Winder_coupler_sleeve,narrow slot: wire,0
-feeds_N01_stub_shaft_stub_shaft,N01,yes,1,steel,32x31.97x98,outline and solid feeds_N01_stub_shaft_stub_shaft,corner that no cutter fills: wire,1260
+feeds_N01_stub_shaft_stub_shaft,N01,yes,1,steel,32x31.97x99,outline and solid feeds_N01_stub_shaft_stub_shaft,corner that no cutter fills: wire,1381
 feeds_N09_F4_coil_frame,N09,yes,1,steel,132x83x24.4,outline and solid feeds_N09_F4_coil_frame,deep narrow hole or slot: start hole and wire,16262
 feeds_N12_jacks_tube_L,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_L,"thin part: wire it out of a thicker block, then no clamp has to hold it",0
 feeds_N12_jacks_tube_R,N12,yes,1,aluminium or plastic: see the cut list,50x50x85,outline and solid feeds_N12_jacks_tube_R,"thin part: wire it out of a thicker block, then no clamp has to hold it",0

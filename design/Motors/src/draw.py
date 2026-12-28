@@ -1,5 +1,6 @@
 """Draws the motor cell from data/shapes.csv, without its roof and front walls: docs/media/motor-cell.jpg."""
 
+import collections
 import colorsys
 import csv
 import pathlib
@@ -41,9 +42,27 @@ def solid(r):
     return p, out
 
 
+def left_out(names, hide, home):
+    """Parts that are not drawn: those that `hide` names, and what hangs on nothing else, or its screws would float in the air."""
+    gone = {n for n in names if any(h in n.lower() for h in hide)}
+    beside = collections.defaultdict(set)
+    for file, two in (('held', lambda r: (r['part'], r['by'])), ('screws', lambda r: r['parts'].split(' + '))):
+        f = home / f'data/{file}.csv'
+        for r in csv.DictReader(open(f, encoding='utf-8', newline='')) if f.exists() else ():
+            L = [n for n in two(r) if n in names]
+            for n in L:
+                beside[n] |= set(L) - {n}
+    more = True
+    while more:
+        more = {n for n in names if n not in gone and beside[n] and beside[n] <= gone}
+        gone |= more
+    return gone
+
+
 def draw(out, hide, texts, home=HOME, seen=(-22, 32), more=(), halo=False):
     """texts: (point, text). seen: turn and tilt of the view in degrees. more: (shape, colour) besides the parts."""
     parts = {p['no']: p for p in rows('parts.csv', home)}
+    gone = left_out({p['name'] for p in parts.values()}, hide, home)
     groups = sorted({p['group'] for p in parts.values()} - {'base'})
     tint = {g: colorsys.hls_to_rgb(i * 0.618 % 1, 0.58, 0.5) for i, g in enumerate(groups)}
     turn, tilt = np.radians(seen)
@@ -54,7 +73,7 @@ def draw(out, hide, texts, home=HOME, seen=(-22, 32), more=(), halo=False):
     shown = []
     for r in rows('shapes.csv', home):
         p = parts[r['no']]
-        if r['what'] == 'cut' or any(h in p['name'].lower() for h in hide):
+        if r['what'] == 'cut' or p['name'] in gone:
             continue
         base = {'buy': (0.45, 0.47, 0.52), 'print': (0.93, 0.6, 0.25)}.get(p['make'], (0.8, 0.82, 0.85))
         shown.append((*solid(r), tint.get(p['group'], base)))

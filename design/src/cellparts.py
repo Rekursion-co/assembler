@@ -83,8 +83,9 @@ class Shape:
         if s.rod:
             s.long = float(np.linalg.norm(L))
             s.d = L / s.long
-            if not s.lean:
-                s.k = int(np.argmax(L))
+            if not s.lean:  # some are written from the far end to the near one
+                s.k = int(np.argmax(np.abs(L)))
+                s.lo, s.hi = np.minimum(s.lo, s.hi), np.maximum(s.lo, s.hi)
         e = s.r * np.sqrt(np.maximum(0, 1 - s.d**2)) if s.rod else np.zeros(3)
         s.min, s.max = np.minimum(s.lo, s.hi) - e, np.maximum(s.lo, s.hi) + e
         s.size = s.max - s.min
@@ -289,7 +290,9 @@ class Cell:
         """From and to where a round face of radius r has metal on its outside, and the share of the turn that has it."""
         ends = {v for q in p.add + p.cut for v in (q.min[k], q.max[k])}
         # a pin across a ring only meets metal between the inner and the outer face of the ring
-        ends |= {q.c[k] + v for q in p.add if q.rod and q.inner and q.k != k and not q.lean for v in (-q.inner, q.inner)}
+        ends |= {
+            q.c[k] + v for q in p.add if q.rod and q.inner and q.k != k and not q.lean for v in (-q.inner, q.inner)
+        }
         z = sorted({v for v in ends if lo < v < hi} | {lo, hi})
         out = []
         i, j = [q for q in range(3) if q != k]

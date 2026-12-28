@@ -651,8 +651,12 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
     let mut v: Vec<f64> = (0..100_000)
         .map(|_| {
             let mut flat = |a: f64| (2.0 * dice.roll() - 1.0) * a;
-            let off =
-                flat(g("find_mm")) + flat(g("sides_mm")) + flat(g("path_mm")) + flat(lever) + flat(g("runout_mm"));
+            let off = flat(g("find_mm"))
+                + flat(g("first_mm"))
+                + flat(g("sides_mm"))
+                + flat(g("path_mm"))
+                + flat(lever)
+                + flat(g("runout_mm"));
             g("cone_mm") - g("beside_mm") + off - side + (flat(0.5) + 0.5) * g("ring_worn_mm")
         })
         .collect();
@@ -682,7 +686,7 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
     vec![
         least("gauging.edge_low", "Smallest chamfer, 999 of 1000 are wider", round(v[100], 2), "mm", g("edge_low_mm"))
             .worst(format!("the cut pushes the arm {:.0} um aside", side * 1000.0))
-            .basis("touches, straightness of the edge, path, angle, wear of the ring and runout, 100,000 draws"),
+            .basis("touches, first piece, straightness of the edge, path, angle, wear of the ring and runout, 100,000 draws"),
         most("gauging.edge_high", "Widest chamfer, 999 of 1000 are smaller", round(v[99_899], 2), "mm", g("edge_high_mm"))
             .basis("the same draws. The drawings ask for 0.3 mm"),
         most(

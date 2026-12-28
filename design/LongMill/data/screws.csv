@@ -161,8 +161,10 @@ M4,20,-518.345,1626.655,1080.0,0 0 1,0,Disc arm + Disc gearbox
 M4,20,-518.345,1657.345,1080.0,0 0 1,0,Disc arm + Disc gearbox
 M4,20,-487.655,1626.655,1080.0,0 0 1,0,Disc arm + Disc gearbox
 M4,20,-487.655,1657.345,1080.0,0 0 1,0,Disc arm + Disc gearbox
-M5,25,-514.0,1642.0,954.0,0 0 1,3,Tool disc + Disc hub
-M5,25,-492.0,1642.0,954.0,0 0 1,3,Tool disc + Disc hub
+M5,25,-512.0,1633.0,954.0,0 0 1,3,Tool disc + Disc hub
+M5,25,-512.0,1651.0,954.0,0 0 1,3,Tool disc + Disc hub
+M5,25,-494.0,1633.0,954.0,0 0 1,3,Tool disc + Disc hub
+M5,25,-494.0,1651.0,954.0,0 0 1,3,Tool disc + Disc hub
 M5,32,39.0,1753.5,960.0,0 0 1,0,Head stop + Spindle clamp
 M5,30,-448.0,336.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
 M5,30,-448.0,396.0,715.5,0 0 -1,9,Y rail left + Y rail seat left + Side beam left
@@ -437,9 +439,36 @@ M5,18,319.0,372.0,728.0,0 0 -1,0,Rack upright 2 + Front tube
 M5,18,-301.5,376.0,728.0,0 0 -1,0,Setter post + Front tube
 M3,20,-304.0,419.0,784.0,0 0 -1,2,Tool setter + Setter post
 M3,20,-304.0,431.0,784.0,0 0 -1,2,Tool setter + Setter post
-M5,16,-825.0,1517.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
-M5,16,-825.0,1573.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
-M4,12,-874.6,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,-874.6,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,-843.4,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
-M4,12,-843.4,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M5,12,-954.0,1503.0,10.0,0 0 1,0.0,Supply tray + Air inlet foot
+M5,12,-874.0,1503.0,10.0,0 0 1,0.0,Supply tray + Air inlet foot
+M5,16,-828.0,1517.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
+M5,16,-828.0,1573.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
+M4,10,-954.0,1748.0,10.0,0 0 1,0.0,Supply tray + Tank insert
+M4,10,-954.0,1855.0,10.0,0 0 1,0.0,Supply tray + Tank insert 2
+M4,10,-880.0,1748.0,10.0,0 0 1,0.0,Supply tray + Tank insert 3
+M4,10,-880.0,1855.0,10.0,0 0 1,0.0,Supply tray + Tank insert 4
+M4,8,-969.5,1722.0,20.0,0 1 0,0.0,Radiator bracket + Tank insert 5
+M3,8,-969.5,1722.0,73.5,0 1 0,0.0,Radiator bracket + Radiator
+M4,8,-864.5,1722.0,20.0,0 1 0,0.0,Radiator bracket 2 + Tank insert 6
+M3,8,-864.5,1722.0,73.5,0 1 0,0.0,Radiator bracket 2 + Radiator
+M3,10,-969.5,1756.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,10,-969.5,1756.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,10,-864.5,1756.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,10,-864.5,1756.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,8,-917.0,1778.0,140.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,8,-917.0,1778.0,112.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,8,-903.0,1778.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,8,-931.0,1778.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M5,16,-963.0,2020.0,582.0,0 1 0,0.0,Chip rack + Suction nut
+M5,16,-963.0,2020.0,730.0,0 1 0,0.0,Chip rack + Suction nut 2
+M5,16,-761.0,2020.0,582.0,0 1 0,0.0,Chip rack + Suction nut 3
+M5,16,-761.0,2020.0,730.0,0 1 0,0.0,Chip rack + Suction nut 4
+M4,10,-979.0,2129.0,596.0,1 0 0,0.0,Suction case + Suction motor plate
+M4,10,-979.0,2129.0,716.0,1 0 0,0.0,Suction case + Suction motor plate
+M4,10,-745.0,2129.0,596.0,-1 0 0,0.0,Suction case + Suction motor plate
+M4,10,-745.0,2129.0,716.0,-1 0 0,0.0,Suction case + Suction motor plate
+M4,12,-877.6,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,12,-877.6,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,12,-846.4,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
+M4,12,-846.4,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M5,16,-862.0,2154.0,656.0,0 -1 0,0.0,Suction washer + Suction motor

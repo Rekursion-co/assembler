@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|---|
 | FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.68 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB22 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L1 | 0.58 | 0.16 | C10 | R2 | 1.5 mm², 0.8 m | K21 and K22 in series |
-| FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.83 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
+| FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.84 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 | FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.41 | C16 | R2 | 2.5 mm², 5.2 m | K21 and K22 in series |
 | FB25 | UHP-500-48: Suction motor, goes off in a stop | L1 | 2.29 | 2.29 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 
@@ -43,6 +43,23 @@ These signals are not part of the safety circuit. The program reads them before 
 | Spindle water | the spindle stops | 1 while water flows |
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
+
+
+## Cables that move
+
+6 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
+
+| to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
+|---|---|---|---|---|---|---|---|
+| X | base | 1 | loop in spiral wrap | 60.0 | 540 | 3 mm of strap, side -y at 5531 2516 721 | 11 mm of strap, side -z at 5479 2691 685 |
+| Z | X | 1 | loop in spiral wrap | 60.0 | 336 | 22 mm of strap, side -x at 5657 2360 523 | 3 mm of strap, side +y at 5684 2489 522 |
+| Lift | base | 1 | chain 10 x 10, bend 38 | 38.0 | 313 | 10 mm of strap, side +x at 5337 2858 267 | 8 mm of strap, side +y at 5323 2946 401 |
+| Table | base | 10 | chain 18 x 50, bend 55 | 55.0 | 387 | 4 mm of strap, side -x at 5874 2402 294 | 22 mm of strap, side -z at 5907 2403 161 |
+| X | base | 12 | chain 35 x 50, bend 100 | 100.0 | 665 | 27 mm of strap, side -y at 5622 2600 822 | 29 mm of strap, side +z at 5571 2834 874 |
+| Z | X | 9 | loop in spiral wrap | 77.7 | 392 | 39 mm of strap, side +x at 5564 2320 680 | 15 mm of strap, side -x at 5519 2472 676 |
+
+A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
+
 
 ## Order of work
 

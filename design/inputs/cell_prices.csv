@@ -42,7 +42,7 @@ ENC2,Wayjun,WJ168,75.99,similar,"counter for A and B signals, RS485. design/data
 CAN,ODrive,USB-CAN Adapter,37,exact,"made by the maker of the drives, Linux knows it without a driver. https://shop.odriverobotics.com/products/usb-can-adapter read in a search result, seen 28 December 2026",
 USB,any,port of the computer,0,exact,no part of its own,
 BUS,any to this standard,IEC 60947-7-1 rail terminal 2.5 mm2,2.14,exact,"two push-in terminals, 4 wires each. design/data/cost_lines.csv. https://au.rs-online.com/web/p/din-rail-terminal-blocks/6879436 read in a search result, seen 28 December 2026",
-IB,own,input board of design/Gauge/inputs/more.csv,35,similar,"sensors, probe, scales, two temperatures, acceleration",
+IB,own,electronics/C1 with the program of electronics/C1/gauge,70.98,similar,"one of two from a board house, electronics/C1/price.csv",
 supply 24 V 120 W,Mean Well,NDR-120-24,30,exact,"https://www.digikey.com/en/products/detail/mean-well-usa-inc/NDR-120-24/7705220 read in a search result, seen 28 December 2026",
 supply 24 V 480 W,Mean Well,NDR-480-24,108.5,exact,design/data/cost_lines.csv,
 supply 48 V 500 W,Mean Well,UHP-500-48,93.89,exact,"design/Mill/inputs/more.csv. https://www.masterelectronics.com/en/mean-well/uhp50048-50057318.html read in a search result, seen 28 December 2026",
@@ -52,6 +52,7 @@ supply 24 V 240 W,Mean Well,NDR-240-24,55.50,exact,for one piece. https://www.ma
 guard locking switch SLC-F spring lock,Bernstein,SLC-F-024-11/11-R4 6018200001 with actuator,169,similar,"TME US$161.09 for the switch and EUR 7.10 for the actuator ACS-1, which fits the sliding bar of the gauge cell. The hatches of mill and lathe swing and need the ACR-1, price not seen. https://www.tme.com/us/en-us/details/6018200001/standard-safety-switches/bernstein-ag/slc-f-024-11-11-r4/ read in a search result, seen 28 December 2026",
 contactor for the heaters,ABB,AF09-30-01-11,37.12,exact,design/data/cost_lines.csv,
 converter 24 V to 12 V,Mean Well,DDR-60G-12,31.94,similar,design/data/cost_lines.csv,
+converter 24 V to 5 V,Mean Well,DDR-15G-5,18.76,similar,design/data/cost_lines.csv,
 brake resistor of an ODrive,ODrive,"set of 8 brake resistors, 2 ohm, 50 W",10.15,exact,half of a set for EUR 19.00: one set serves both cells. https://eu.odriverobotics.com/shop/set-of-8-brake-resistors seen 28 December 2026,one set for the mill cell and the lathe cell together
 relay board for brakes,Elecbee,EB0046506,5.71,exact,"16 channel relay board, 24 V, each input works when it is pulled to 0 V. design/data/cost_lines.csv. https://www.elecbee.com/en-28847-16-Channel-24V-Relay-Module-LM2596-With-Optocoupler-Protection-Low-Level-Trigger-For-Auduino read in a search result, seen 28 December 2026",
 fuse block 12,Jaycar,SZ2032,23.55,exact,design/data/cost_lines.csv,

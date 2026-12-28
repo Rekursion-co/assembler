@@ -36,18 +36,18 @@ The machine is small and light, so it is soft: 2.5 to 8 N/µm at the cutter, whe
 
 | Question | Answer |
 |---|---|
-| How many parts can it make? | 1,889 of 2,711 milled or drilled pieces, 70 %. 614 are too big for it, 106 find no safe place for a clamp, 102 fail for another reason |
-| How long does it take for one line? | 12.7 days, day and night. 226 hours of that are cutting |
+| How many parts can it make? | 1,890 of 2,712 milled or drilled pieces, 70 %. 614 are too big for it, 106 find no safe place for a clamp, 102 fail for another reason |
+| How long does it take for one line? | 11.9 days, day and night. 220 hours of that are cutting |
 | Does anything collide? | No, in 2,648 moves with every cutter and the largest blanks |
-| Do its programs cut the right shape? | Yes, in all 992 outline programs of the plan, checked by a second reader. None cuts into the part. The drilling programs are only timed, not converted |
+| Do its programs cut the right shape? | Yes, in all outline programs of the plan and in all 3,693 drilling programs with 32,196 holes. Second readers play them and compare them with the programs of the line. None cuts into the part. 1,544 holes stay for a person, and each program names them |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping |
 | How exact is it? | Inside the general tolerance (ISO 2768-m) with little reserve on the smallest sizes. Bearing seats and pin holes are measured by a person |
-| Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,694 clamps has its place |
+| Do the clamps hold? | Twice as strong as the hardest cut. Each of the 5,679 clamps has its place |
 | What does it cost? | About US$12,500 with freight and 20 % reserve |
-| What does it save? | About US$16,500 for the first line: one used mill (US$10,400) and pay (US$6,200) |
-| Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 26.8 days at the latest, with three used mills after 28.3 |
+| What does it save? | About US$16,000 for the first line: one used mill (US$10,400) and pay (US$5,700) |
+| Is the line ready sooner? | Slightly. In 19 of 20 calculated runs it is done after 27.3 days at the latest, with three used mills after 27.8 |
 
-**It does not replace the people.** They still clamp and turn 4,224 blanks, 160 hours for one line. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
+**It does not replace the people.** They still clamp and turn 4,217 blanks, 160 hours for one line. Two used mills stay too, for the parts that are too big. The [long mill](../LongMill/README.md) is drawn to take their place.
 
 **It makes the parts of a line dearer, not cheaper.** The limit of US$150,000 leaves out workshop and pay, and those are the two places where this cell saves. In the first line it also does the job of H-Mill-drill, H-Datum-fixture, N05 and N20, and with the gauge cell that of N06. Those five wait for the second line: [first_line.csv](../../planning/first_line.csv), [every step of the price](../../planning/price_plan.csv).
 
@@ -68,7 +68,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 4,224 blanks on 286 pallets, with 1,023 rows. The old plan had 329 pallets and left no room for clamps between the rows |
+| Does every blank find a place? | Yes, 4,217 blanks on 285 pallets, with 1,018 rows. The old plan had 329 pallets and left no room for clamps between the rows |
 | What did not fit? | 106 pieces. Most are thin plates or have holes so close to two edges that a tool would touch a bar |
 | Is it strong enough? | Each clamp pushes with 4,000 N. The weakest part is the side of a 2 mm thin blank, 1.27 times stronger than needed, then the grooves and the jaw, 1.3 times |
 | Can one full row tip its bar? | No. The screws hold 1.5 times more, also while the next row is empty |
@@ -125,13 +125,14 @@ Suction and water cooler have own motors too: an M60F with a wheel of 118 mm, an
 | `src/program.py` | Every move of pallets and cutters, and the largest milling moves |
 | `src/work.py` | Turns the outline programs of the line into programs for this cell, and times all of them |
 | `src/pallet.py`, `src/draw_pallet.py` | Pallet, bars and clamps from the sizes in `inputs/pallet.csv`, and their two pictures. Tables in [pallet/](pallet) |
+| `src/drillproof.py` | A second reader for the drilling programs: compares every hole with the program of the line, writes `data/drilled.csv`. `--test` plants 14 faults |
 | `src/flanks.py` | How low each program comes beside its blank, so that no cutter meets a bar |
 | `src/plan.py` | Packs the blanks on pallets, but only those whose programs passed the second reader, and gives each clamp its place |
 | `src/saving.py` | Plans the line 240 times with and without the cell |
 | `src/draw.py` | The picture above |
 | [data/](data) | Generated, do not change |
 
-The milling programs themselves are held back until a machinist has reviewed them (F04). [proof.csv](data/proof.csv) and [loads.csv](data/loads.csv) hold what the check measured in them.
+The programs for milling and drilling are held back until a machinist has reviewed them (F04). [proof.csv](data/proof.csv) and [loads.csv](data/loads.csv) hold what the check measured in them.
 
 ```sh
 python design/Mill/src/program.py --check              # writes parts and moves again
@@ -141,7 +142,7 @@ cargo run --release -- models millcell chatter milling
 cargo run --release -- mill stiff                      # after a change of the machine: writes the safe depths
 ```
 
-After `mill stiff`, or when the programs of the line change, run `work.py`, `verify mill proof`, `flanks.py`, `plan.py` and `saving.py` in this order. It takes about fifteen minutes and needs the programs of the line (`design/rebuild.sh`).
+After `mill stiff`, or when the programs of the line change, run `work.py`, `verify mill proof`, `drillproof.py`, `flanks.py`, `plan.py`, `saving.py` and `shop.py` in this order. It takes about fifteen minutes and needs the programs of the line (`design/rebuild.sh`).
 
 ## Sources
 

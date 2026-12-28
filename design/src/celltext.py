@@ -39,6 +39,8 @@ OPEN = {  # what a person still has to do, by cell
         'If the key of the bar breaks off inside the lock, the bar can move while the lock still says locked. The springs then cut the power as soon as a hatch opens, but cutter and brush run down in front of a hand. The person who signs has to accept this or ask for a second switch at the bar.',
         'Four hatches in one row can hide a fault of one of them, see above. Open each hatch alone once a month.',
         'The control box takes the input board and little more. Drives and supplies of this cell stand in the cells cabinet, so its motor cables are long.',
+        'The input board is the card C1 with a program of its own, [electronics/C1/gauge](../../../electronics/C1/gauge). It lies flat on four spacers, and the rail of the terminals is on the wall above it. Its right edge and its lower edge stay free: there are its terminals. Take R49 off before the shake sensor is connected. That sensor gets 3.3 V, never 5 V.',
+        'The screen of the probe cable ends at the input board only. At the probe it is cut back and covered.',
     ),
 }
 
@@ -85,7 +87,7 @@ def moving(cell, line):
         line(cell, 'strap 20 x 2 mm', sum(v + 30 for v in straps) / 1000, 'm', note=f'{len(straps)} straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each')  # fmt: skip
     for r in celldevices.rd('inputs/cell_leads.csv'):
         if r['cell'] == cell and r['outside_mm']:
-            thick = '4 mm2' in r['why']
+            thick = ' 4 mm2' in r['why']
             line(cell, 'soft wire silicone 4 mm2' if thick else 'soft cable silicone, thin', (3 if thick else 1) * float(r['length_m']), 'm', note=r['cable'] + ': ' + r['why'])  # fmt: skip
             if thick:
                 line(cell, 'plug and socket, 3 wires 40 A', 1, note=r['cable'])
@@ -219,7 +221,6 @@ def cell(B, p, n):
         T += ['- Heaters: the limit of the temperature controllers opens one contactor, two thermostats with a reset by hand open the other.']  # fmt: skip
     if p.ducts:
         T += gland(p)
-    T += loops(c)
     if c == 'Lathe':
         T += [f'- Wheel: limit {s("large_rpm_max"):g} 1/min, and {s("small_rpm_max"):g} 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.']  # fmt: skip
     if c == 'Gauge':
@@ -229,6 +230,7 @@ def cell(B, p, n):
         T += ['', '### What the program has to ask', '', 'These signals are not part of the safety circuit. The program reads them before each start and while the cell works, and stops the cell itself.', '']  # fmt: skip
         T += table([(n, s_, w) for n, s_, w in ask], ('signal', 'without it', 'what it tells'))
     T += ['', '[logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.', '']  # fmt: skip
+    T += loops(c) + ['']
     T += ['## Order of work', '']
     T += [f'{i}. {x}' for i, x in enumerate((
         'Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.',

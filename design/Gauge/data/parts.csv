@@ -131,167 +131,186 @@ no,name,group,make,material,size,kg,usd,note
 130,Tray pin 3,base,buy,dowel pin 5x16,5x5x13,0.0025,0.15,
 131,Tray pin 4,base,buy,dowel pin 5x16,5x5x13,0.0025,0.15,
 132,Probe stand,base,turn,EN AW-6082,40x40x25,0.0848,,
-133,Probe body,base,buy,S275,38x38x22,0.12,48.91,own body: a star of three thin arms with strain gauges carries the stem
-134,Probe,base,turn,C45,4x4x42,0.0025,,stem of hard metal with a ruby ball of 2 mm
-135,Master stand,base,mill,EN AW-6082,40x140x25,0.378,,
-136,Cutter stand,base,mill,EN AW-6082,60x40x67,0.1892,,
-137,Cutter rail,base,buy,rail MGN12,12x8x60,0.07,8,
-138,Cutter block,base,buy,block MGN12C,27x10x34.7,0.034,12,
-139,Cutter holder,base,mill,EN AW-6082,44x48x36,0.0602,,
-140,Cutter motor,base,buy,M36,36x35.5x45,0.102,19.4,
-141,Cutter collet,base,buy,shaft collet,13x13x23,0.03,13.68,
-142,Cutter,base,buy,cone cutter,8.8x8.8x35,0.01,39.65,
-143,Ring holder,base,turn,EN AW-6082,26x26x38.5,0.0273,,
-144,Ring,base,turn,POM-C,18x18x8,0.0018,,"touches the part, so the cone always cuts to the same depth"
-145,Brush stand,base,mill,EN AW-6082,50x50x37,0.1319,,
-146,Brush motor,base,buy,M36,36x36x50,0.102,19.4,
-147,Brush collet,base,buy,shaft collet,14x14x17,0.03,13.68,
-148,Brush,base,buy,nylon brush,60x60x12,0.03,3.5,
-149,Turner block,base,mill,EN AW-6082,50x44x115,0.575,,
-150,Turner plate,base,mill,EN AW-6082,107x6x115,0.1862,,holds the front bearing in its bore
-151,Turner shaft,Turn,turn,C45,16x70x16,0.046,,
-152,Turner bearing,base,buy,bearing 6000,26x8x26,0.02,1.12,
-153,Turner bearing 2,base,buy,bearing 6000,26x8x26,0.02,1.12,
-154,Front pad,Turn,mill,polyurethane,14x2x14,0.0004,,
-155,Turner motor,base,buy,M42,42.3x70.2x42.3,0.375,15,
-156,Turner wheel,Turn,buy,pulley GT3 80,50.8x11x50.8,0.2,4.8,
-157,Turner pulley,base,buy,pulley GT3 20,13x11x13,0.02,1.4,
-158,Turner belt,base,buy,belt GT3 9 mm,58x9x1.2,0.01,2,
-159,Turner belt 2,base,buy,belt GT3 9 mm,58x9x1.2,0.01,2,
-160,Side wall,base,mill,EN AW-6082,12x561x130,2.3629,,
-161,Pad rail,base,buy,rail MGN12 long,8x531x12,0.33,18,
-162,Pad block,Pad,buy,block MGN12H,10x45.4x27,0.054,12,
-163,Pad carriage,Pad,mill,EN AW-6082,19x46x99,0.1224,,with a cast thread
-164,Pad arm,Pad,mill,EN AW-6082,111x11.5x30,0.0972,,
-165,Pad bearing,Pad,buy,bearing 688 pair,16x10x16,0.01,0.6,
-166,Back pad,Pad,turn,C45,15x16x15,0.0119,,turns freely
-167,Back pad face,Pad,mill,polyurethane,14x2x14,0.0004,,
-168,Pad screw,base,buy,own screw 8 x 2,8x535x8,0.05,10,
-169,Pad screw block,base,mill,EN AW-6082,34x11x28,0.0183,,
-170,Pad screw bearing,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
-171,Pad screw block 2,base,mill,EN AW-6082,34x11x28,0.0183,,
-172,Pad screw bearing 2,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
-173,Pad motor plate,base,mill,EN AW-6082,44x6x44,0.025,,
-174,Pad motor,base,buy,M42P,42.3x40x42.3,0.16,10.2,
-175,Pad coupling,base,buy,coupling small,14x20x14,0.02,1.6,
-176,Filter box,base,buy,filter box,138x158x110,1.6,85.99,"one cassette for aluminium, one for steel. A pin tells the control which one is in"
-177,Fan,base,buy,M36F,108x39x108,0.12,20.3,
-178,Control box,base,buy,control box,138x330x110,2.4,55.86,input board and terminals. The drives stand in the cells cabinet
-179,Hose,base,buy,hose 28 mm,824x244x28,0.3,63.03,
-180,Hose clip,base,print,PETG,10x47x32,0.0076,,
-181,Hose clip 2,base,print,PETG,10x47x32,0.0076,,
-182,Nozzle,base,print,PETG,42x90x60,0.0884,,"beside the cutter, a second branch goes to the brush"
-183,Brush nozzle,base,print,PETG,47x234x76,0.2431,,
-184,Air pump,base,buy,air pump head,75x80x50,0.4,18,
-185,Air pump motor,base,buy,M36P,27x36x36,0.16,25.7,
-186,Puff valve,base,buy,valve 24 V 5 mm hose,15x45x50,0.06,,"its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen"
-187,Cutter air valve,base,buy,valve 24 V 5 mm hose,15x45x50,0.06,,"its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen"
-188,Shake sensor,base,buy,acceleration sensor on a board,24x24x10,0.01,,"beside the probe, its price stands with the wiring. Its size of 24 x 24 mm with a cover is an assumption"
-189,Housing left,base,sheet,EN AW-5754,15.5x798x436,1.5235,,
-190,Housing right,base,sheet,EN AW-5754,29.5x798x436,1.5235,,
-191,Housing back,base,sheet,EN AW-5754,1324.5x15.5x436,2.3885,,
-192,Housing roof,base,sheet,EN AW-5754,1327.5x799.5x1.5,4.2507,,
-193,Housing front,base,sheet,EN AW-5754,1327.5x16x436,1.2062,,
-194,Lock bar,base,sheet,S275,1086.5x6x37.5,1.1528,,"cut from one sheet of 6 mm, then the back of its hooks is milled"
-195,Lock bar pin,base,turn,S275,14x13x14,0.012,,
-196,Lock bar pin 2,base,turn,S275,14x13x14,0.012,,
-197,Lock bar pin 3,base,turn,S275,14x13x14,0.012,,
-198,Lock bar pin 4,base,turn,S275,14x13x14,0.012,,
-199,Lock bar pin 5,base,turn,S275,14x13x14,0.012,,
-200,Lock bar knob,base,buy,ball knob 20,20x26x20,0.02,1.99,with a stud M5x16
-201,Hatch,base,buy,hatch sheet,166x5x374,0.42,20.84,
-202,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
-203,Hinge strip,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-204,Hinge bar,base,bar,EN AW-6082,120x8x10,0.0259,,
-205,Hinge plate,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-206,Hatch rail,base,mill,EN AW-6082,166x24.5x34,0.1901,,
-207,Bridge board,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
-208,Contact block,base,mill,POM-C,55x15.7x19,0.0159,,
-209,Contact stud,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-210,Contact nut,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-211,Contact stud 2,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-212,Contact nut 2,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-213,Spring contact,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-214,Spring contact 2,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-215,Spring contact 3,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-216,Spring contact 4,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-217,Spring contact 5,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-218,Spring contact 6,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-219,Contact board,base,buy,contact board,36x1.6x12,0.002,1,
-220,Hatch 2,base,buy,hatch sheet,166x5x374,0.42,20.84,
-221,Hatch hinge 2,base,buy,hatch hinge,120x2x20,0.05,16.95,
-222,Hinge strip 2,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-223,Hinge bar 2,base,bar,EN AW-6082,120x8x10,0.0259,,
-224,Hinge plate 2,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-225,Hatch rail 2,base,mill,EN AW-6082,166x24.5x34,0.1901,,
-226,Bridge board 2,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
-227,Contact block 2,base,mill,POM-C,55x15.7x19,0.0159,,
-228,Contact stud 3,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-229,Contact nut 3,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-230,Contact stud 4,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-231,Contact nut 4,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-232,Spring contact 7,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-233,Spring contact 8,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-234,Spring contact 9,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-235,Spring contact 10,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-236,Spring contact 11,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-237,Spring contact 12,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-238,Contact board 2,base,buy,contact board,36x1.6x12,0.002,1,
-239,Hatch 3,base,buy,hatch sheet,166x5x374,0.42,20.84,
-240,Hatch hinge 3,base,buy,hatch hinge,120x2x20,0.05,16.95,
-241,Hinge strip 3,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-242,Hinge bar 3,base,bar,EN AW-6082,120x8x10,0.0259,,
-243,Hinge plate 3,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-244,Hatch rail 3,base,mill,EN AW-6082,166x24.5x34,0.1901,,
-245,Bridge board 3,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
-246,Contact block 3,base,mill,POM-C,55x15.7x19,0.0159,,
-247,Contact stud 5,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-248,Contact nut 5,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-249,Contact stud 6,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-250,Contact nut 6,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-251,Spring contact 13,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-252,Spring contact 14,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-253,Spring contact 15,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-254,Spring contact 16,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-255,Spring contact 17,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-256,Spring contact 18,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-257,Contact board 3,base,buy,contact board,36x1.6x12,0.002,1,
-258,Hatch 4,base,buy,hatch sheet,166x5x374,0.42,20.84,
-259,Hatch hinge 4,base,buy,hatch hinge,120x2x20,0.05,16.95,
-260,Hinge strip 4,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
-261,Hinge bar 4,base,bar,EN AW-6082,120x8x10,0.0259,,
-262,Hinge plate 4,base,bar,EN AW-6082,120x6x9.5,0.0185,,
-263,Hatch rail 4,base,mill,EN AW-6082,166x24.5x34,0.1901,,
-264,Bridge board 4,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
-265,Contact block 4,base,mill,POM-C,55x15.7x19,0.0159,,
-266,Contact stud 7,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-267,Contact nut 7,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-268,Contact stud 8,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
-269,Contact nut 8,base,buy,nut M3,6x2.4x6,0.0004,0.03,
-270,Spring contact 19,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-271,Spring contact 20,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-272,Spring contact 21,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-273,Spring contact 22,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-274,Spring contact 23,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-275,Spring contact 24,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
-276,Contact board 4,base,buy,contact board,36x1.6x12,0.002,1,
-277,Lock,base,buy,guard lock,42x44x192,0.484,153.6,"locked by a spring, 24 V open it. Also locked without power"
-278,Lock spacer,base,mill,EN AW-6082,42x9x10,0.0102,,
-279,Lock nut bar,base,mill,S275,42x14.5x12,0.0574,,two threads M5
-280,Lock spacer 2,base,mill,EN AW-6082,42x9x10,0.0102,,
-281,Lock nut bar 2,base,mill,S275,42x14.5x12,0.0574,,two threads M5
-282,Key arm,base,mill,S275,40x5x142,0.222,,drill it for its pins together with the bar
-283,Key arm pin,base,buy,dowel pin 4x10,4x10x4,0.001,0.1,
-284,Key arm pin 2,base,buy,dowel pin 4x10,4x10x4,0.001,0.1,
-285,Key carrier,base,mill,EN AW-6082,39x37.8x16.2,0.0468,,"all screws of the key, its carrier and its arm get heads that only turn one way. Drill it for the pins when the key is set"
-286,Lock key,base,buy,lock key,71.5x15x6,0.03,7.6,
-287,Key pin,base,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
-288,Key pin 2,base,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
-289,Rivets roof,base,buy,blind rivet 3.2x6,6.4x726.4x7,0.004,0.15,5 pieces
-290,Rivets back,base,buy,blind rivet 3.2x6,6.4x7x362.4,0.0032,0.12,4 pieces
-291,Rivets front,base,buy,blind rivet 3.2x6,6.4x7.5x362.4,0.0032,0.12,4 pieces
-292,Rivets roof 2,base,buy,blind rivet 3.2x6,6.4x726.4x7,0.004,0.15,5 pieces
-293,Rivets back 2,base,buy,blind rivet 3.2x6,6.4x7x362.4,0.0032,0.12,4 pieces
-294,Rivets front 2,base,buy,blind rivet 3.2x6,6.4x7.5x362.4,0.0032,0.12,4 pieces
-295,Rivets roof 3,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces
-296,Rivets roof 4,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces
+133,Probe body,base,turn,EN AW-6082,38x38x14.3,0.0293,,"the upper recess is the stop of the star: turn it in one go with the seat of the ring, 0.95 +0/-0.05 deep. The passage below is 4.6 high and the cable 4.9 to 5.2 mm thick, so the stand holds it"
+134,Probe ring,base,buy,ring of the probe,38x38x1.5,0.007,0.5,cut from electronics/C1/gauge/parts/ring.dxf
+135,Probe star,base,buy,star of the probe,38x38x0.2,0.001,0.5,cut from electronics/C1/gauge/parts/star.dxf
+136,Probe ring 2,base,buy,ring of the probe,38x38x1.5,0.007,0.5,cut from electronics/C1/gauge/parts/ring.dxf
+137,Probe cover,base,turn,EN AW-6082,38x38x4.5,0.012,,
+138,Probe stem,base,turn,C45,7x7x26.5,0.0019,,"two flats for a spanner of 3.2 mm: hold it there when the stylus is screwed in, or the star takes the torque"
+139,Probe hub plate,base,buy,hub plate of the probe,21x21x1.5,0.001,0.3,cut from electronics/C1/gauge/parts/hub.dxf
+140,Probe hub plate 2,base,buy,hub plate of the probe,21x21x1.5,0.001,0.3,cut from electronics/C1/gauge/parts/hub.dxf
+141,Probe nut,base,buy,nut M3,6x6x2.4,0.0004,0.03,
+142,Probe,base,buy,stylus M2 with a ball of 2 mm,3x3x24.2,0.0006,31,
+143,Probe cap,base,turn,POM-C,12x12x1.5,0.0002,,
+144,Probe board,base,buy,board of the probe,24.4x24.4x1.6,0.001,1,cut and milled from electronics/C1/gauge/parts/board.dxf
+145,Probe strip,base,buy,strip of the probe,5x13.5x0.2,0.0001,0,"cut from electronics/C1/gauge/parts/strip.dxf, out of the sheet of the star"
+146,Probe gauges,base,buy,eight strain gauges,16.6x16.5x9.5,0.0005,12.8,
+147,Master stand,base,mill,EN AW-6082,40x140x25,0.378,,
+148,Cutter stand,base,mill,EN AW-6082,60x40x67,0.1892,,
+149,Cutter rail,base,buy,rail MGN12,12x8x60,0.07,8,
+150,Cutter block,base,buy,block MGN12C,27x10x34.7,0.034,12,
+151,Cutter holder,base,mill,EN AW-6082,44x48x36,0.0602,,
+152,Cutter motor,base,buy,M36,36x35.5x45,0.102,19.4,
+153,Cutter collet,base,buy,shaft collet,13x13x23,0.03,13.68,
+154,Cutter,base,buy,cone cutter,8.8x8.8x35,0.01,39.65,
+155,Ring holder,base,turn,EN AW-6082,26x26x38.5,0.0273,,
+156,Ring,base,turn,POM-C,18x18x8,0.0018,,"touches the part, so the cone always cuts to the same depth"
+157,Brush stand,base,mill,EN AW-6082,50x50x37,0.1319,,
+158,Brush motor,base,buy,M36,36x36x50,0.102,19.4,
+159,Brush collet,base,buy,shaft collet,14x14x17,0.03,13.68,
+160,Brush,base,buy,nylon brush,60x60x12,0.03,3.5,
+161,Turner block,base,mill,EN AW-6082,50x44x115,0.575,,
+162,Turner plate,base,mill,EN AW-6082,107x6x115,0.1862,,holds the front bearing in its bore
+163,Turner shaft,Turn,turn,C45,16x70x16,0.046,,
+164,Turner bearing,base,buy,bearing 6000,26x8x26,0.02,1.12,
+165,Turner bearing 2,base,buy,bearing 6000,26x8x26,0.02,1.12,
+166,Front pad,Turn,mill,polyurethane,14x2x14,0.0004,,
+167,Turner motor,base,buy,M42,42.3x70.2x42.3,0.375,15,
+168,Turner wheel,Turn,buy,pulley GT3 80,50.8x11x50.8,0.2,4.8,
+169,Turner pulley,base,buy,pulley GT3 20,13x11x13,0.02,1.4,
+170,Turner belt,base,buy,belt GT3 9 mm,58x9x1.2,0.01,2,
+171,Turner belt 2,base,buy,belt GT3 9 mm,58x9x1.2,0.01,2,
+172,Side wall,base,mill,EN AW-6082,12x561x130,2.3629,,
+173,Pad rail,base,buy,rail MGN12 long,8x531x12,0.33,18,
+174,Pad block,Pad,buy,block MGN12H,10x45.4x27,0.054,12,
+175,Pad carriage,Pad,mill,EN AW-6082,19x46x99,0.1224,,with a cast thread
+176,Pad arm,Pad,mill,EN AW-6082,111x11.5x30,0.0972,,
+177,Pad bearing,Pad,buy,bearing 688 pair,16x10x16,0.01,0.6,
+178,Back pad,Pad,turn,C45,15x16x15,0.0119,,turns freely
+179,Back pad face,Pad,mill,polyurethane,14x2x14,0.0004,,
+180,Pad screw,base,buy,own screw 8 x 2,8x535x8,0.05,10,
+181,Pad screw block,base,mill,EN AW-6082,34x11x28,0.0183,,
+182,Pad screw bearing,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
+183,Pad screw block 2,base,mill,EN AW-6082,34x11x28,0.0183,,
+184,Pad screw bearing 2,base,buy,bearing 688 pair,16x10x16,0.01,0.6,
+185,Pad motor plate,base,mill,EN AW-6082,44x6x44,0.025,,
+186,Pad motor,base,buy,M42P,42.3x40x42.3,0.16,10.2,
+187,Pad coupling,base,buy,coupling small,14x20x14,0.02,1.6,
+188,Filter box,base,buy,filter box,138x158x110,1.6,85.99,"one cassette for aluminium, one for steel. A pin tells the control which one is in"
+189,Fan,base,buy,M36F,108x39x108,0.12,20.3,
+190,Control box,base,buy,control box,138x330x110,2.4,55.86,"input board and terminals, its lid is not drawn. The drives stand in the cells cabinet"
+191,Input board,base,buy,card C1,120x160x15,0.12,0,"electronics/C1/gauge, its price stands in inputs/more.csv"
+192,Board spacer,base,buy,board spacer M3x12,5.5x5.5x12,0.002,0.15,
+193,Board spacer 2,base,buy,board spacer M3x12,5.5x5.5x12,0.002,0.15,
+194,Board spacer 3,base,buy,board spacer M3x12,5.5x5.5x12,0.002,0.15,
+195,Board spacer 4,base,buy,board spacer M3x12,5.5x5.5x12,0.002,0.15,
+196,Terminal rail,base,buy,terminal rail,7.5x120x35,0.04,1,
+197,Rivets terminal rail,base,buy,blind rivet 3.2x6,6.5x96.4x6.4,0.0016,0.06,2 pieces
+198,Hose,base,buy,hose 28 mm,824x244x28,0.3,63.03,
+199,Hose clip,base,print,PETG,10x47x32,0.0076,,
+200,Hose clip 2,base,print,PETG,10x47x32,0.0076,,
+201,Nozzle,base,print,PETG,42x90x60,0.0884,,"beside the cutter, a second branch goes to the brush"
+202,Brush nozzle,base,print,PETG,47x234x76,0.2431,,
+203,Air pump,base,buy,air pump head,75x80x50,0.4,18,
+204,Air pump motor,base,buy,M36P,27x36x36,0.16,25.7,
+205,Puff valve,base,buy,valve 24 V 5 mm hose,15x45x50,0.06,,"its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen"
+206,Cutter air valve,base,buy,valve 24 V 5 mm hose,15x45x50,0.06,,"its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen"
+207,Shake sensor,base,buy,acceleration sensor on a board,24x24x10,0.01,,"beside the probe, its price stands with the wiring. Its size of 24 x 24 mm with a cover is an assumption"
+208,Housing left,base,sheet,EN AW-5754,15.5x798x436,1.5235,,
+209,Housing right,base,sheet,EN AW-5754,29.5x798x436,1.5235,,
+210,Housing back,base,sheet,EN AW-5754,1324.5x15.5x436,2.3885,,
+211,Housing roof,base,sheet,EN AW-5754,1327.5x799.5x1.5,4.2507,,
+212,Housing front,base,sheet,EN AW-5754,1327.5x16x436,1.2062,,
+213,Lock bar,base,sheet,S275,1086.5x6x37.5,1.1528,,"cut from one sheet of 6 mm, then the back of its hooks is milled"
+214,Lock bar pin,base,turn,S275,14x13x14,0.012,,
+215,Lock bar pin 2,base,turn,S275,14x13x14,0.012,,
+216,Lock bar pin 3,base,turn,S275,14x13x14,0.012,,
+217,Lock bar pin 4,base,turn,S275,14x13x14,0.012,,
+218,Lock bar pin 5,base,turn,S275,14x13x14,0.012,,
+219,Lock bar knob,base,buy,ball knob 20,20x26x20,0.02,1.99,with a stud M5x16
+220,Hatch,base,buy,hatch sheet,166x5x374,0.42,20.84,
+221,Hatch hinge,base,buy,hatch hinge,120x2x20,0.05,16.95,
+222,Hinge strip,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+223,Hinge bar,base,bar,EN AW-6082,120x8x10,0.0259,,
+224,Hinge plate,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+225,Hatch rail,base,mill,EN AW-6082,166x24.5x34,0.1901,,
+226,Bridge board,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
+227,Contact block,base,mill,POM-C,55x15.7x19,0.0159,,
+228,Contact stud,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+229,Contact nut,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+230,Contact stud 2,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+231,Contact nut 2,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+232,Spring contact,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+233,Spring contact 2,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+234,Spring contact 3,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+235,Spring contact 4,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+236,Spring contact 5,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+237,Spring contact 6,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+238,Contact board,base,buy,contact board,36x1.6x12,0.002,1,
+239,Hatch 2,base,buy,hatch sheet,166x5x374,0.42,20.84,
+240,Hatch hinge 2,base,buy,hatch hinge,120x2x20,0.05,16.95,
+241,Hinge strip 2,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+242,Hinge bar 2,base,bar,EN AW-6082,120x8x10,0.0259,,
+243,Hinge plate 2,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+244,Hatch rail 2,base,mill,EN AW-6082,166x24.5x34,0.1901,,
+245,Bridge board 2,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
+246,Contact block 2,base,mill,POM-C,55x15.7x19,0.0159,,
+247,Contact stud 3,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+248,Contact nut 3,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+249,Contact stud 4,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+250,Contact nut 4,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+251,Spring contact 7,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+252,Spring contact 8,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+253,Spring contact 9,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+254,Spring contact 10,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+255,Spring contact 11,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+256,Spring contact 12,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+257,Contact board 2,base,buy,contact board,36x1.6x12,0.002,1,
+258,Hatch 3,base,buy,hatch sheet,166x5x374,0.42,20.84,
+259,Hatch hinge 3,base,buy,hatch hinge,120x2x20,0.05,16.95,
+260,Hinge strip 3,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+261,Hinge bar 3,base,bar,EN AW-6082,120x8x10,0.0259,,
+262,Hinge plate 3,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+263,Hatch rail 3,base,mill,EN AW-6082,166x24.5x34,0.1901,,
+264,Bridge board 3,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
+265,Contact block 3,base,mill,POM-C,55x15.7x19,0.0159,,
+266,Contact stud 5,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+267,Contact nut 5,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+268,Contact stud 6,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+269,Contact nut 6,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+270,Spring contact 13,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+271,Spring contact 14,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+272,Spring contact 15,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+273,Spring contact 16,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+274,Spring contact 17,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+275,Spring contact 18,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+276,Contact board 3,base,buy,contact board,36x1.6x12,0.002,1,
+277,Hatch 4,base,buy,hatch sheet,166x5x374,0.42,20.84,
+278,Hatch hinge 4,base,buy,hatch hinge,120x2x20,0.05,16.95,
+279,Hinge strip 4,base,sheet,EN AW-5754,120x1.5x10,0.0048,,
+280,Hinge bar 4,base,bar,EN AW-6082,120x8x10,0.0259,,
+281,Hinge plate 4,base,bar,EN AW-6082,120x6x9.5,0.0185,,
+282,Hatch rail 4,base,mill,EN AW-6082,166x24.5x34,0.1901,,
+283,Bridge board 4,base,buy,bridge board,38x1.6x9.5,0.002,1,"own board, design/Gauge/bridge. The number of the board is the number of the hatch"
+284,Contact block 4,base,mill,POM-C,55x15.7x19,0.0159,,
+285,Contact stud 7,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+286,Contact nut 7,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+287,Contact stud 8,base,buy,press-in stud M3x15,3x15x3,0.001,0.2,
+288,Contact nut 8,base,buy,nut M3,6x2.4x6,0.0004,0.03,
+289,Spring contact 19,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+290,Spring contact 20,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+291,Spring contact 21,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+292,Spring contact 22,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+293,Spring contact 23,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+294,Spring contact 24,base,buy,spring contact,1.3x15.1x1.3,0.0002,0.21,
+295,Contact board 4,base,buy,contact board,36x1.6x12,0.002,1,
+296,Lock,base,buy,guard lock,42x44x192,0.484,153.6,"locked by a spring, 24 V open it. Also locked without power"
+297,Lock spacer,base,mill,EN AW-6082,42x9x10,0.0102,,
+298,Lock nut bar,base,mill,S275,42x14.5x12,0.0574,,two threads M5
+299,Lock spacer 2,base,mill,EN AW-6082,42x9x10,0.0102,,
+300,Lock nut bar 2,base,mill,S275,42x14.5x12,0.0574,,two threads M5
+301,Key arm,base,mill,S275,40x5x142,0.222,,drill it for its pins together with the bar
+302,Key arm pin,base,buy,dowel pin 4x10,4x10x4,0.001,0.1,
+303,Key arm pin 2,base,buy,dowel pin 4x10,4x10x4,0.001,0.1,
+304,Key carrier,base,mill,EN AW-6082,39x37.8x16.2,0.0468,,"all screws of the key, its carrier and its arm get heads that only turn one way. Drill it for the pins when the key is set"
+305,Lock key,base,buy,lock key,71.5x15x6,0.03,7.6,
+306,Key pin,base,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
+307,Key pin 2,base,buy,dowel pin 3x10,3x3x10,0.0006,0.1,
+308,Rivets roof,base,buy,blind rivet 3.2x6,6.4x726.4x7,0.004,0.15,5 pieces
+309,Rivets back,base,buy,blind rivet 3.2x6,6.4x7x362.4,0.0032,0.12,4 pieces
+310,Rivets front,base,buy,blind rivet 3.2x6,6.4x7.5x362.4,0.0032,0.12,4 pieces
+311,Rivets roof 2,base,buy,blind rivet 3.2x6,6.4x726.4x7,0.004,0.15,5 pieces
+312,Rivets back 2,base,buy,blind rivet 3.2x6,6.4x7x362.4,0.0032,0.12,4 pieces
+313,Rivets front 2,base,buy,blind rivet 3.2x6,6.4x7.5x362.4,0.0032,0.12,4 pieces
+314,Rivets roof 3,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces
+315,Rivets roof 4,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces

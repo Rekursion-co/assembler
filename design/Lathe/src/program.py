@@ -1,16 +1,17 @@
 """Writes the moves of the lathe cell: data/moves.csv, data/pieces.csv and data/around.csv.
 
 python design/Lathe/src/program.py [--check]. The checks in verify/ play these moves and look for collisions and for moves beyond
-the end of an axis. Played: the longest and the shortest screw from the bar, the ways of the longest and the shortest unit, short
-parts from a bar with every tool of the turret, and the dressing of both wheels.
+the end of an axis. Played: the longest, the shortest and the steepest screw from the bar, the ways of the longest and the shortest
+unit, short parts from a bar with every tool of the turret, and the dressing of both wheels.
 """
 
 import csv
+import math
 import sys
 
 import numpy as np
 import cell
-from cell import DRESS, DRILL, HOME, PX, PY, REACH, SMALL, STATIONS, TOOL_X, TOOL_Y, TT, WHEEL, XN, YC, ZC
+from cell import DRESS, DRILL, HOME, PX, PY, REACH, SHANK, SMALL, STATIONS, TOOL_X, TOOL_Y, TT, WHEEL, XN, YC, ZC
 from kit import write
 
 LINEAR = HOME.parent / 'Linear'
@@ -201,8 +202,8 @@ def short(name, d, long):
         i = STATIONS.index(name_)
         p.do('away to turn the turret', 'turn', p.z(end + 60 - TOOL_X) | p.x(YC - 140))
         p.do(f'{name_} to the work', 'turn', p.place(i))
-        # tips of the tools stand 23 mm left of the middle of the disc, the probe 12 mm, the drill 70 mm
-        tip = {'drill': -70.0, 'bore': -70.0, 'probe': -12.0}.get(name_, -23.0)
+        # tips of the tools stand 23 mm left of the middle of the disc, the probe 9 mm, the drill 70 mm
+        tip = {'drill': -70.0, 'bore': -70.0, 'probe': SHANK}.get(name_, -23.0)
         go = lambda x: p.z(x - TOOL_X - tip)  # noqa: B023, E731
         if name_ in ('drill', 'bore'):
             line = YC - TOOL_Y - DRILL
@@ -237,10 +238,17 @@ def surroundings():
 def main():
     rows = [r for r in csv.DictReader(open(LINEAR / 'data/choice.csv', encoding='utf8')) if r['own'] == 'yes' and r['kind'] == 'unit']  # fmt: skip
     sizes = sorted({float(r['rail_mm']) for r in rows})
+    read = lambda n: list(csv.DictReader(open(LINEAR / n, encoding='utf8')))  # noqa: E731
+    deep = next(float(r['value']) for r in read('inputs/unit.csv') if r['name'] == 'thread_deep')
+    tilt = lambda d, lead: -round(math.degrees(math.atan(lead / math.pi / (d - deep))), 1)  # noqa: E731
+    screws = [(float(r['long_mm']), *map(float, r['size'].split(' x '))) for r in read('data/bill.csv')]
+    short_ = min(screws, key=lambda s: (s[0], tilt(*s[1:])))
+    steep = min(screws, key=lambda s: (tilt(*s[1:]), -s[0]))
     all_ = [
         shaft('longest screw', sizes[-1] + 22 + 16, 10, -19.2),
         shaft('longest screw, worn wheel', sizes[-1] + 22 + 16, 10, -4.0, WORN),
-        shaft('shortest screw', 90.0, 8, -4.6),
+        shaft('shortest screw', short_[0], short_[1], tilt(*short_[1:])),  # the tail goes nowhere further left
+        shaft('steepest screw', steep[0], steep[1], tilt(*steep[1:])),  # and the wheel tilts nowhere further
         ways('ways of the longest unit', sizes[-1]),
         ways('ways of the shortest unit', sizes[0]),
         short('short part, thick', 26, 90.0),

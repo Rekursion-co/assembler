@@ -1,0 +1,442 @@
+part,source,pieces,first_line,material,size,list,bar,tools,measured,by_hand,cell_min,people_min,why_not,kind
+A-Lead-comb_Z3_braked_Z_servo_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+A-Lead-comb_Z3_braked_Z_servo_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+A-Regrip-cradle_Z6_Z_braked_screw_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+C-Board-production_Y2_Y_motor_guide-1_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+C-Board-production_Y2_Y_motor_guide-1_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+C-Board-production_Z3_Brake_lift_stage-1_centring_ring,drawing,1,1,aluminium,35.4 x 3,,,,,,,,thicker than 30 mm,too thick
+C-Forge-verification_X1_X_linear_motor_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+C-Forge-verification_X1_X_linear_motor_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+C-Offline-controls_Y1_Brake_belt_axis0_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+C-Offline-controls_Y1_Brake_belt_axis0_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+C-Offline-controls_Y1_Brake_belt_axis1_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+C-Passive-scanner_Y1_Linear_motor_trackL_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+C-Passive-scanner_Y1_Linear_motor_trackL_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+C-Passive-scanner_Y1_Linear_motor_trackR_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+C-Passive-scanner_Y1_Linear_motor_trackR_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+C-Receiver-adapter_Y1_linear_motor-1_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+C-Receiver-adapter_Y1_linear_motor-1_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+C-Receiver-adapter_Y1_linear_motor1_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+C-Receiver-adapter_Y1_linear_motor1_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+E-Distribution_Z2_Braked_guided_ram_reducing_bush_0,drawing,1,0,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+E-Drive_Y1_Brake_screw_stage_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+E-Harness_Z3_mast_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+E-Harness_Z3_mast_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+E-Linear_X1_F240_X_motor_rail_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+E-Linear_X1_F240_X_motor_rail_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+E-Linear_Y2_Y_servo_guide_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+E-Linear_Y2_Y_servo_guide_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+E-Storage_Z3_Braked_screw_Z_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Assembly-jig_Y2_linear_motor_reducing_bush_1,drawing,1,1,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+H-Datum-fixture_Y1_Servo_rail_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+H-Datum-fixture_Y1_Servo_rail_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+H-Mill-drill_X1_X_servo_way-1_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Mill-drill_X1_X_servo_way1_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Mill-drill_X2_Clamp_drive_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Mill-drill_Y3_Y_servo_way-1_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Mill-drill_Z4_Braked_servo_Z_centring_ring,drawing,1,0,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Polymer_X1_X_stage_reducing_bush_3,drawing,1,1,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+H-Polymer_Y2_transfer_drive-1_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+H-Polymer_Y2_transfer_drive-1_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+H-Polymer_Y2_transfer_drive1_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+H-Polymer_Y2_transfer_drive1_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+H-Stock-saw_Y2_Lock_screw-177_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Stock-saw_Y2_Lock_screw-234_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+H-Stock-saw_Z5_Z_screw_column_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+H-Stock-saw_Z5_Z_screw_column_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+L-Recovery-bench_Z3_Braked_rack_drive_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+L-Recovery-bench_Z3_Braked_rack_drive_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N01_X3_jaw_drive1_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N01_Y5_linear_motor-1_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N01_Y5_linear_motor1_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N01_Z6_braked_servo_line_shaft_4,drawing,1,1,steel,15 x 190,turned 15 x 190 e4df1b,15.0,turning tool,,,1.41,3.0,,
+N04_Z7_probe_slide_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N05_X1_Feed_servo_reducing_bush_5,drawing,1,0,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N05_Y3_Y_servo_way_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+N05_Y3_Y_servo_way_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N06_Y2_Y_belt_way-1_reducing_bush_6,drawing,1,0,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N06_Y2_Y_belt_way1_reducing_bush_7,drawing,1,0,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N08_Y2_draw_servo_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+N08_Y2_draw_servo_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N09_Y1_Linear_motor_trackL_reducing_bush_8,drawing,1,1,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N09_Y1_Linear_motor_trackR_reducing_bush_9,drawing,1,1,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N09_Z2_Gate_servo_reducing_bush_10,drawing,1,1,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N10_Y3_servo_rail1_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+N10_Y3_servo_rail1_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N10_Z6_guided_lift1_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+N10_Z6_guided_lift1_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N11_X1_X_servo_rail_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+N11_X1_X_servo_rail_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N14_X1_X_motor_bearing_sleeve,drawing,1,1,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+N14_X1_X_motor_pulley_shaft,drawing,1,1,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N14_Y2_-408_linear_motor_reducing_bush_11,drawing,1,1,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N14_Y2_408_linear_motor_reducing_bush_12,drawing,1,1,steel,10 x 12,,,,,,,,Ø10 with a slit,"holes, slots or flats beside the middle"
+N15_Y2_belt_axis_centring_ring,drawing,1,0,aluminium,35.4 x 3,,,,,,,,thicker than 30 mm,too thick
+N15_Y3_guided_cam_drive_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+N15_Y3_guided_cam_drive_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+N16_X1_X_drive_L_centring_ring,drawing,1,1,aluminium,35.4 x 3,,,,,,,,thicker than 30 mm,too thick
+N16_Y4_Print_rail_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N18_Z4_Cross_wedge-1_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N18_Z4_Cross_wedge1_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N19_Z3_Cascade_1_0_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+N19_Z4_Cascade_0_0_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+S-Dry-exchange_X1_entry_slide_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+S-Dry-exchange_X1_entry_slide_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+S-Dry-exchange_X2_exit_slide_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+S-Dry-exchange_X2_exit_slide_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+S-Dry-exchange_Y3_Brake_linear_motor_Y_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+S-Dry-exchange_Y3_Brake_linear_motor_Y_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+S-Reference-witness_X1_Linear_motor_track_centring_ring,drawing,1,1,aluminium,29.9 x 3,turned 29.9 x 3 212d9f,30.0,"turning tool, drill 10, boring bar 8",Ø22,,2.69,6.5,,
+S-Service-cassette_Y1_DrivePinion_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+S-Service-cassette_Y1_DrivePinion_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+S-Service-cassette_Y2_PlugDrive_bearing_sleeve,drawing,1,0,aluminium,28 x 16,turned 28 x 16 3d6a41,30,"turning tool, drill 10, boring bar 8","Ø28, Ø28, Ø16",,3.72,8.0,,
+S-Service-cassette_Y2_PlugDrive_pulley_shaft,drawing,1,0,steel,8 x 51,turned 8 x 51 330931,8.0,turning tool,,,1.15,3.0,,
+S-Service-cassette_Z3_BrakeLift_centring_ring,drawing,1,0,aluminium,35.4 x 3,,,,,,,,thicker than 30 mm,too thick
+units_E-Drive_R2_end_washer,drawing,1,1,steel,20 x 2.3,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_E-Drive_R2_tube,drawing,1,1,aluminium,36 x 56,,,,,,,,thicker than 30 mm,too thick
+units_E-Drive_R2_sleeve_1,drawing,1,1,steel,16 x 6,turned 16 x 6 e01222,16.0,"turning tool, drill 8, boring bar 6",Ø12,,3.02,6.5,,
+units_E-Drive_R2_sleeve_2,drawing,1,1,steel,16 x 46,,,,,,,,"a bore of 12 mm, 48 mm deep: the boring bar would chatter",too long or deep for its thickness
+units_E-Drive_R2_spindle,drawing,1,1,steel,15 x 99,,,,,,,,"too thin for its length: it gives way by 12 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
+units_E-Winder_R7_end_washer,drawing,1,0,steel,20 x 2.3,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_E-Winder_R7_tube,drawing,1,0,aluminium,36 x 21.8,,,,,,,,thicker than 30 mm,too thick
+units_E-Winder_R7_sleeve_1,drawing,1,0,steel,16 x 6.1,turned 16 x 6.1 516e8c,16.0,"turning tool, drill 8, boring bar 6",Ø12,,3.03,6.5,,
+units_E-Winder_R7_sleeve_2,drawing,1,0,steel,16 x 11.8,turned 16 x 11.8 b62798,16.0,"turning tool, drill 8, boring bar 6",Ø12,,3.5,5.5,,
+units_E-Winder_R7_shaft,drawing,1,0,steel,24 x 43.1,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
+units_E-Winder_R9_capstan,drawing,1,0,steel,14 x 43.5,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+units_E-Winder_R9_tyre,drawing,1,0,rubber,20 x 12.8,,,,,,,,rubber is not turned in the cell,rubber or laminate
+units_E-Winder_R9_pinch_pin,drawing,1,0,steel,10 x 29,,,,,,,,the outside is not known from 15 to 29; then at the mill,"holes, slots or flats beside the middle"
+units_E-Winder_R9_pinch_roll,drawing,1,0,rubber,18 x 12.8,,,,,,,,rubber is not turned in the cell,rubber or laminate
+units_E-Winder_F11_turntable,drawing,1,0,aluminium,98 x 17.5,,,,,,,,thicker than 30 mm,too thick
+units_C-Dry-pattern-bench_R4_journal,drawing,1,0,steel,14.5 x 42.5,turned 14.5 x 42.5 1449cf,14.5,"turning tool, drill 4.2","Ø12, Ø12",1 x M5,3.78,7.5,,
+units_C-Dry-pattern-bench_R4_end_washer,drawing,1,0,steel,20 x 2.3,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_A-Regrip-cradle_R7_hub,drawing,1,0,steel,32.6 x 22.2,,,,,,,,thicker than 30 mm,too thick
+units_A-Regrip-cradle_R7_cap,drawing,1,0,steel,32.8 x 1.4,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_A-Regrip-cradle_R7_shim,drawing,1,0,steel,36.9 x 0.9,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_A-Regrip-cradle_R7_shim_inner,drawing,1,0,steel,32.6 x 0.9,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_E-Metrology_R3_tip,drawing,1,0,steel,12.5 x 10.1,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+units_E-Rotary_R3_shoe,drawing,1,0,steel,42 x 8.1,,,,,,,,thicker than 30 mm,too thick
+units_A-Service-holder_R7_jaw-1_spindle,drawing,1,1,steel,8 x 80,,,,,,,,"Ø6 h6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+units_A-Service-holder_R7_jaw1_spindle,drawing,1,1,steel,8 x 80,,,,,,,,"Ø6 h6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+units_H-Assembly-jig_R7_-25_spacer,drawing,1,1,aluminium,11.9 x 13.1,turned 11.9 x 13.1 d1bbb9,11.9,turning tool,,,0.87,3.0,,
+units_H-Assembly-jig_R7_-25_sleeve,drawing,1,1,steel,9.6 x 13.1,turned 9.6 x 13.1 162d1e,12,"turning tool, drill 7.8, reamer 8 H7",,,2.55,5.0,,
+units_H-Assembly-jig_R7_-25_spindle,drawing,1,1,steel,9.6 x 89.3,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+units_H-Assembly-jig_R7_-25_sleeve_2,drawing,1,1,steel,9 x 39.9,turned 9 x 39.9 38434b,9.0,turning tool,,,0.93,3.0,,
+units_H-Assembly-jig_R7_-25_end_washer,drawing,1,1,steel,14 x 1.6,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_H-Assembly-jig_R7_25_spacer,drawing,1,1,aluminium,11.9 x 13.1,turned 11.9 x 13.1 d1bbb9,11.9,turning tool,,,0.87,3.0,,
+units_H-Assembly-jig_R7_25_sleeve,drawing,1,1,steel,9.6 x 13.1,turned 9.6 x 13.1 162d1e,12,"turning tool, drill 7.8, reamer 8 H7",,,2.55,5.0,,
+units_H-Assembly-jig_R7_25_spindle,drawing,1,1,steel,9.6 x 89.3,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+units_H-Assembly-jig_R7_25_sleeve_2,drawing,1,1,steel,9 x 39.9,turned 9 x 39.9 38434b,9.0,turning tool,,,0.93,3.0,,
+units_H-Assembly-jig_R7_25_end_washer,drawing,1,1,steel,14 x 1.6,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_H-Form-press_R4_hub,drawing,1,1,steel,30 x 12.3,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_H-Mill-drill_R5_sleeve_1,drawing,1,0,steel,13 x 19,,,,,,,,"a bore of 10 mm, 21 mm deep: no boring bar goes into the drilled hole and stays calm",too long or deep for its thickness
+units_H-Mill-drill_R5_sleeve_2,drawing,1,0,steel,13 x 3.5,turned 13 x 3.5 161519,14.0,"turning tool, drill 8, boring bar 6",Ø10,,2.58,6.5,,
+units_H-Stock-saw_R6_arbor,drawing,1,1,steel,44 x 120.5,,,,,,,,thicker than 30 mm,too thick
+units_H-Stock-saw_R6_flange,drawing,1,1,steel,44 x 6,,,,,,,,thicker than 30 mm,too thick
+units_H-Stock-saw_R6_sleeve,drawing,1,1,steel,21 x 22,,,,,,,,"3 tools for holes on one side (drill 8, drill 10, boring bar 8), the turret has two sleeves",needs a sixth tool
+units_H-Stock-saw_R6_sleeve_2,drawing,1,1,steel,20 x 5.2,turned 20 x 5.2 b13183,20.0,"turning tool, drill 8, boring bar 6","Ø17, Ø15",,4.23,6.5,,
+units_H-Stock-saw_R6_end_washer,drawing,1,1,steel,22 x 2.8,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_H-Turning_R5_spindle,drawing,1,0,steel,74 x 96.8,,,,,,,,thicker than 30 mm,too thick
+units_H-Turning_R5_sleeve,drawing,1,0,steel,37 x 35.6,,,,,,,,thicker than 30 mm,too thick
+units_H-Turning_R5_sleeve_2,drawing,1,0,steel,37 x 11,,,,,,,,thicker than 30 mm,too thick
+units_H-Turning_R5_end_washer,drawing,1,0,steel,44 x 2.4,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_N06_R4_jaw-1_spacer,drawing,1,0,steel,23.9 x 2.5,,,,,,,,"only 1.5 mm to hold it for the other side, 2 are needed",too short or thin to hold
+units_N06_R4_jaw-1_sleeve,drawing,1,0,steel,18 x 2.5,,,,,,,,"only 1.5 mm to hold it for the other side, 2 are needed",too short or thin to hold
+units_N06_R4_jaw-1_sleeve_2,drawing,1,0,steel,18 x 0.6,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_N06_R4_jaw-1_shaft,drawing,1,0,steel,34 x 26,,,,,,,,thicker than 30 mm,too thick
+units_N06_R4_jaw-1_end_washer,drawing,1,0,steel,19 x 1.5,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_N06_R4_jaw1_spacer,drawing,1,0,steel,23.9 x 2.5,,,,,,,,"only 1.5 mm to hold it for the other side, 2 are needed",too short or thin to hold
+units_N06_R4_jaw1_sleeve,drawing,1,0,steel,18 x 2.5,,,,,,,,"only 1.5 mm to hold it for the other side, 2 are needed",too short or thin to hold
+units_N06_R4_jaw1_sleeve_2,drawing,1,0,steel,18 x 0.6,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_N06_R4_jaw1_shaft,drawing,1,0,steel,34 x 26,,,,,,,,thicker than 30 mm,too thick
+units_N06_R4_jaw1_end_washer,drawing,1,0,steel,19 x 1.5,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_N07_R11_mandrel_hub,drawing,1,1,steel,70 x 114,,,,,,,,thicker than 30 mm,too thick
+units_N11_R4_spindle,drawing,1,1,steel,9.6 x 81.8,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+units_N11_R4_sleeve_1,drawing,1,1,steel,9.4 x 24,turned 9.4 x 24 1e9f47,9.4,turning tool,,,0.94,3.0,,
+units_N11_R4_sleeve_2,drawing,1,1,steel,11 x 25,turned 11 x 25 917f54,12.0,"turning tool, drill 7.8, reamer 8 H7",,,2.88,5.0,,
+units_N11_R4_end_washer,drawing,1,1,steel,12 x 1.6,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+units_N19_outerkey_key,drawing,1,1,steel,14 x 40,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
+units_N19_innerkey_key,drawing,1,1,steel,14 x 40,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
+units_N19_camkey_key,drawing,1,1,steel,8 x 43.2,,,,,,,,"Ø5 h6 allows 4.0 um either way, the cell keeps 5.1 um",a fit that the cell does not hold
+units_N19_camkey_bush,drawing,1,1,bronze,8 x 12.1,turned 8 x 12.1 863179,8.0,turning tool,,,0.9,3.0,,
+units_N19_camkey_washer,drawing,1,1,steel,9 x 1.2,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+feeds_N12_jacks_rod,drawing,1,1,steel,12 x 584,turned 12 x 584 3245fc,12.0,turning tool,,,1.25,3.0,,
+feeds_N12_jacks_hub,drawing,1,1,steel,24 x 35,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
+feeds_N17_X1_roller_1,drawing,1,1,POM,23 x 11,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+feeds_N17_X1_roller_1_spacer_1,drawing,1,1,steel,8 x 8.2,turned 8 x 8.2 aec429,8.0,"turning tool, drill 5.2",,,1.42,4.5,,
+feeds_N17_X1_roller_1_spacer_2,drawing,1,1,steel,8 x 8.2,turned 8 x 8.2 aec429,8.0,"turning tool, drill 5.2",,,1.42,4.5,,
+feeds_N17_X1_roller_1_pin,drawing,1,1,steel,5 x 47.6,turned 5 x 47.6 c760d6,5.0,turning tool,,,1.08,3.0,,
+feeds_N17_X1_roller_2,drawing,1,1,POM,23 x 11,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+feeds_N17_X1_roller_2_spacer_1,drawing,1,1,steel,8 x 8.2,turned 8 x 8.2 aec429,8.0,"turning tool, drill 5.2",,,1.42,4.5,,
+feeds_N17_X1_roller_2_spacer_2,drawing,1,1,steel,8 x 8.2,turned 8 x 8.2 aec429,8.0,"turning tool, drill 5.2",,,1.42,4.5,,
+feeds_N17_X1_roller_2_pin,drawing,1,1,steel,5 x 47.6,turned 5 x 47.6 c760d6,5.0,turning tool,,,1.08,3.0,,
+feeds_N17_X1_idler,drawing,1,1,POM,23 x 11,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+feeds_N17_X1_idler_spacer,drawing,1,1,steel,8 x 7.5,turned 8 x 7.5 a0b2ca,8.0,"turning tool, drill 5.2",,,1.42,4.5,,
+feeds_E-Conversion_Y1_idler,drawing,1,0,POM,23 x 11,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+feeds_E-Conversion_Y1_idler_spacer,drawing,1,0,steel,8 x 3,turned 8 x 3 941948,8.0,"turning tool, drill 5.2",,,1.38,4.5,,
+feeds_N18_X1_idler,drawing,1,1,POM,23 x 11,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+feeds_N18_X1_idler_spacer,drawing,1,1,steel,8 x 6.5,turned 8 x 6.5 a4760b,8.0,"turning tool, drill 5.2",,,1.41,4.5,,
+feeds_N20_Y2_a_guide_post,drawing,1,0,steel,6 x 38,turned 6 x 38 c28f81,6.0,"turning tool, drill 3.3",,1 x M4,1.49,4.5,,
+feeds_N20_Y2_a_idler,drawing,1,0,POM,23 x 11,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+feeds_N20_Y2_a_idler_spacer,drawing,1,0,steel,8 x 3.5,turned 8 x 3.5 a6ac7d,8.0,"turning tool, drill 5.2",,,1.39,4.5,,
+feeds_N20_Y2_b_guide_post,drawing,1,0,steel,6 x 38,turned 6 x 38 c28f81,6.0,"turning tool, drill 3.3",,1 x M4,1.49,4.5,,
+feeds_N20_Y2_b_idler,drawing,1,0,POM,23 x 11,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+feeds_N20_Y2_b_idler_spacer,drawing,1,0,steel,8 x 3.5,turned 8 x 3.5 a6ac7d,8.0,"turning tool, drill 5.2",,,1.39,4.5,,
+feeds_N17_F5_a_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N17_F5_a_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N17_F5_b_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N17_F5_b_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F6_0a_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F6_0a_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F6_0b_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F6_0b_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F6_1a_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F6_1a_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F6_1b_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F6_1b_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F6_2a_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F6_2a_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F6_2b_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F6_2b_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F7_a_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F7_a_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F7_c_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F7_c_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F7_b_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F7_b_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N18_F7_d_tail_roller,drawing,1,1,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N18_F7_d_tail_axle,drawing,1,1,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N11_Y2_a_tail_roller,drawing,1,1,POM,12.65 x 17,,,,,,,,"Ø10 H7 allows 7.5 um either way, the cell keeps 8.4 um",a fit that the cell does not hold
+feeds_N11_Y2_a_tail_axle,drawing,1,1,steel,6 x 19,turned 6 x 19 6e86b5,6.0,"turning tool, drill 3.3",,1 x M4,1.57,4.5,,
+feeds_N11_Y2_b_tail_roller,drawing,1,1,POM,12.65 x 17,,,,,,,,"Ø10 H7 allows 7.5 um either way, the cell keeps 8.4 um",a fit that the cell does not hold
+feeds_N11_Y2_b_tail_axle,drawing,1,1,steel,6 x 19,turned 6 x 19 6e86b5,6.0,"turning tool, drill 3.3",,1 x M4,1.57,4.5,,
+feeds_N20_X1_a_tail_roller,drawing,1,0,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N20_X1_a_tail_axle,drawing,1,0,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N20_X1_b_tail_roller,drawing,1,0,POM,15.85 x 26,,,,,,,,"Ø13 H7 allows 9.0 um either way, the cell keeps 9.4 um",a fit that the cell does not hold
+feeds_N20_X1_b_tail_axle,drawing,1,0,steel,6 x 28,turned 6 x 28 17ec04,6.0,"turning tool, drill 3.3",,2 x M4,1.89,6.0,,
+feeds_N01_F4_a_drive_roller,drawing,1,1,rubber,15.1 x 28,,,,,,,,degrease the core; then at the mill,"holes, slots or flats beside the middle"
+feeds_N01_F4_a_tip_roller,drawing,1,1,steel,13.2 x 23.2,turned 13.2 x 23.2 88fced,14.0,"turning tool, drill 7.8, reamer 8 H7",,,2.78,5.0,,
+feeds_N01_F4_a_snub_roller,drawing,1,1,POM,10 x 24,turned 10 x 24 3706a5,10.0,"turning tool, drill 4.1",,,1.48,3.5,,
+feeds_N01_F4_b_drive_roller,drawing,1,1,rubber,15.1 x 28,,,,,,,,degrease the core; then at the mill,"holes, slots or flats beside the middle"
+feeds_N01_F4_b_tip_roller,drawing,1,1,steel,13.2 x 23.2,turned 13.2 x 23.2 88fced,14.0,"turning tool, drill 7.8, reamer 8 H7",,,2.78,5.0,,
+feeds_N01_F4_b_snub_roller,drawing,1,1,POM,10 x 24,turned 10 x 24 3706a5,10.0,"turning tool, drill 4.1",,,1.48,3.5,,
+feeds_N17_scale_puck_1,drawing,1,1,aluminium,34 x 12,,,,,,,,thicker than 30 mm,too thick
+feeds_N17_scale_puck_2,drawing,1,1,aluminium,34 x 12,,,,,,,,thicker than 30 mm,too thick
+feeds_N17_scale_puck_3,drawing,1,1,aluminium,34 x 12,,,,,,,,thicker than 30 mm,too thick
+feeds_N17_scale_puck_4,drawing,1,1,aluminium,34 x 12,,,,,,,,thicker than 30 mm,too thick
+feeds_N17_scale_guide_pin_1,drawing,1,1,steel,14 x 28,turned 14 x 28 e69956,14.0,"turning tool, drill 3.3",,1 x M4,5.49,5.5,,
+feeds_N17_scale_guide_pin_2,drawing,1,1,steel,14 x 28,turned 14 x 28 e69956,14.0,"turning tool, drill 3.3",,1 x M4,5.49,5.5,,
+feeds_A-Datum-press_cell_seat_plunger,drawing,1,1,steel,19.6 x 5.45,turned 19.6 x 5.45 41cac5,22,"turning tool, drill 4.2",,1 x M5,3.36,5.5,,
+feeds_N09_F4_well,drawing,1,1,steel,80 x 26,,,,,,,,"flat part, the laser of the mill cell or a shop cuts it","flat, for the laser"
+feeds_N08_F6_shaft,drawing,1,1,steel,8 x 215,turned 8 x 215 bce4ef,8.0,turning tool,,,1.15,3.0,,
+feeds_H-Polymer_F7_axle_-1,drawing,1,1,steel,8 x 98,turned 8 x 98 fb9588,8.0,turning tool,,,1.15,3.0,,
+feeds_H-Polymer_F7_axle_1,drawing,1,1,steel,8 x 98,turned 8 x 98 fb9588,8.0,turning tool,,,1.15,3.0,,
+feeds_N07_press_a_ram,drawing,1,1,steel,48 x 109,,,,,,,,thicker than 30 mm,too thick
+feeds_N07_press_b_ram,drawing,1,1,steel,48 x 109,,,,,,,,thicker than 30 mm,too thick
+feeds_N07_F12_a_pin_wheel,drawing,1,1,steel,12.4 x 8.5,,,,,,,,drill for the pins and press them in; then at the mill,"holes, slots or flats beside the middle"
+feeds_N07_F12_b_pin_wheel,drawing,1,1,steel,12.4 x 8.5,,,,,,,,drill for the pins and press them in; then at the mill,"holes, slots or flats beside the middle"
+feeds_N07_F13_hub,drawing,1,1,steel,20 x 41,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
+feeds_N07_F13_tyre,drawing,1,1,rubber,30 x 34,,,,,,,,rubber is not turned in the cell,rubber or laminate
+feeds_N07_F13_roll_pin,drawing,1,1,steel,12 x 38.5,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+feeds_N07_F13_idle_roll,drawing,1,1,POM,30 x 30,,,,,,,,"Ø16 H7 allows 9.0 um either way, the cell keeps 10.3 um",a fit that the cell does not hold
+feeds_N19_F8_roll_pin,drawing,1,1,steel,5 x 40,turned 5 x 40 f7902c,5.0,turning tool,,,1.08,3.0,,
+feeds_N19_F8_press_roller,drawing,1,1,POM,9.4 x 23,turned 9.4 x 23 b9af81,10.0,turning tool,,,1.61,4.0,,
+feeds_N13_toggle_0_pin,drawing,1,1,steel,6 x 30,turned 6 x 30 141bdb,6.0,turning tool,,,1.1,3.0,,
+feeds_N13_toggle_0_cam,drawing,1,1,steel,14 x 18,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
+feeds_N13_toggle_0_stop_pin,drawing,1,1,steel,3 x 12.1,turned 3 x 12.1 b53609,3.0,turning tool,,,1.02,3.0,,
+feeds_N13_toggle_1_pin,drawing,1,1,steel,6 x 30,turned 6 x 30 141bdb,6.0,turning tool,,,1.1,3.0,,
+feeds_N13_toggle_1_cam,drawing,1,1,steel,14 x 18,,,,,,,,then at the mill,"holes, slots or flats beside the middle"
+feeds_N13_toggle_1_stop_pin,drawing,1,1,steel,3 x 12.1,turned 3 x 12.1 b53609,3.0,turning tool,,,1.02,3.0,,
+feeds_N15_feedsocket_face,drawing,1,0,aluminium,18 x 35,turned 18 x 35 ed6cd9,18.0,"turning tool, drill 5, boring bar 4",,1 x M12x1,2.92,5.0,,
+feeds_N15_returnsocket_face,drawing,1,0,aluminium,24 x 35,turned 24 x 35 286352,24.0,"turning tool, drill 8, boring bar 6",,1 x M12x1,3.46,5.0,,
+feeds_N01_stub_shaft_stub_shaft,drawing,1,1,steel,32 x 99,,,,,,,,thicker than 30 mm,too thick
+feeds_N01_stub_shaft_distance_ring,drawing,1,1,steel,26 x 5,turned 26 x 5 4298a0,28.0,"turning tool, drill 8, boring bar 6",,,6.05,5.0,,
+feeds_reducing_bush_bush,drawing,2,2,steel,5 x 12,,,,,,,,Ø5 with a slit,"holes, slots or flats beside the middle"
+own_N17_Z4_pin_R,drawing,1,1,steel,8 x 44,turned 8 x 44 b93ac8,8.0,"turning tool, drill 3.3",,1 x M4,1.54,4.5,,
+own_N17_Z4_bush_R,drawing,1,1,bronze,11 x 26,turned 11 x 26 72e907,11.0,turning tool,,,0.9,3.0,,
+own_N17_Z4_pin_L,drawing,1,1,steel,8 x 44,turned 8 x 44 b93ac8,8.0,"turning tool, drill 3.3",,1 x M4,1.54,4.5,,
+own_N17_Z4_bush_L,drawing,1,1,bronze,11 x 26,turned 11 x 26 72e907,11.0,turning tool,,,0.9,3.0,,
+own_N07_Y3_rod_945,drawing,1,1,steel,5 x 36,turned 5 x 36 f0c917,5.0,turning tool,,,1.08,3.0,,
+own_N07_Y3_rod_1105,drawing,1,1,steel,5 x 36,turned 5 x 36 f0c917,5.0,turning tool,,,1.08,3.0,,
+own_N16_Z5_bush_-6,drawing,1,1,bronze,10 x 36.3,turned 10 x 36.3 b723cf,10.0,turning tool,,,0.88,3.0,,
+own_N16_Z5_post_-6,drawing,1,1,steel,8 x 39,turned 8 x 39 139f60,8.0,"turning tool, drill 4.2",,1 x M5,1.53,4.5,,
+own_N16_Z5_bush_32,drawing,1,1,bronze,10 x 36.3,turned 10 x 36.3 b723cf,10.0,turning tool,,,0.88,3.0,,
+own_N16_Z5_post_32,drawing,1,1,steel,8 x 39,turned 8 x 39 139f60,8.0,"turning tool, drill 4.2",,1 x M5,1.53,4.5,,
+own_N16_Z5_shaft_a,drawing,1,1,steel,6 x 103,turned 6 x 103 6c329f,6.0,turning tool,,,1.1,3.0,,
+own_N16_Z5_bearing_a0,drawing,1,1,bronze,8 x 5.8,turned 8 x 5.8 3c9056,8.0,turning tool,,,0.89,4.0,,
+own_N16_Z5_bearing_a1,drawing,1,1,bronze,8 x 5.8,turned 8 x 5.8 3c9056,8.0,turning tool,,,0.89,4.0,,
+own_N16_Z5_shaft_b,drawing,1,1,steel,6 x 103,turned 6 x 103 6c329f,6.0,turning tool,,,1.1,3.0,,
+own_N16_Z5_bearing_b0,drawing,1,1,bronze,8 x 5.8,turned 8 x 5.8 3c9056,8.0,turning tool,,,0.89,4.0,,
+own_N16_Z5_bearing_b1,drawing,1,1,bronze,8 x 5.8,turned 8 x 5.8 3c9056,8.0,turning tool,,,0.89,4.0,,
+own_N16_R7_pivot,drawing,1,1,steel,8 x 20.8,turned 8 x 20.8 f73cfd,8.0,turning tool,,,1.15,3.0,,
+own_N16_R7_pivot_bush,drawing,1,1,bronze,10 x 7.8,turned 10 x 7.8 f8b26a,10.0,turning tool,,,0.88,4.0,,
+H-Finger-jig 024,machine,1,1,steel,4 x 11,turned 4 x 11 64310c,4.0,turning tool,,,1.05,4.0,,
+H-Finger-jig 025,machine,1,1,steel,4 x 11,turned 4 x 11 64310c,4.0,turning tool,,,1.05,4.0,,
+N19 017,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,,
+N19 019,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,,
+N19 020,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,,
+N19 021,machine,1,1,steel,4 x 7,turned 4 x 7 469225,4.0,turning tool,,,1.05,4.0,,
+A-Lead-comb 013,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+A-Lead-comb 014,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+A-Lead-comb 015,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+A-Lead-comb 016,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 010,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 011,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 012,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 013,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 014,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 015,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 016,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+E-Harness 017,machine,1,1,steel,4 x 10,turned 4 x 10 0c3e9a,4.0,turning tool,,,1.05,4.0,,
+C-Board-production 016,machine,1,1,steel,4 x 13.6,turned 4 x 13.6 87d83f,4.0,turning tool,,,1.17,3.0,,
+C-Board-production 017,machine,1,1,steel,4 x 13.6,turned 4 x 13.6 87d83f,4.0,turning tool,,,1.17,3.0,,
+A-Service-holder 001,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+A-Service-holder 003,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+A-Service-holder 005,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+A-Service-holder 007,machine,1,1,steel,5 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+H-Mill-drill 023,machine,1,0,steel,5 x 50,turned 5 x 50 19f5f2,5.0,turning tool,,,1.08,3.0,,
+H-Assembly-jig 023,machine,1,1,steel,5.5 x 3,turned 5.5 x 3 12379b,8,turning tool,,,1.39,4.0,,
+H-Assembly-jig 024,machine,1,1,steel,5.5 x 3,turned 5.5 x 3 12379b,8,turning tool,,,1.39,4.0,,
+E-Conversion 004,machine,1,0,steel,6 x 14,turned 6 x 14 b6349a,6.0,turning tool,,,1.1,3.0,,
+E-Conversion 005,machine,1,0,steel,6 x 14,turned 6 x 14 b6349a,6.0,turning tool,,,1.1,3.0,,
+E-Conversion 006,machine,1,0,steel,6 x 14,turned 6 x 14 b6349a,6.0,turning tool,,,1.1,3.0,,
+E-Conversion 007,machine,1,0,steel,6 x 14,turned 6 x 14 b6349a,6.0,turning tool,,,1.1,3.0,,
+H-Finishing 007,machine,1,0,steel,6 x 12,turned 6 x 12 1658c1,6.0,turning tool,,,1.1,3.0,,
+C-Passive-scanner 025,machine,1,1,steel,6 x 32,turned 6 x 32 3936fa,6.0,turning tool,,,1.1,3.0,,
+C-Passive-scanner 026,machine,1,1,steel,6 x 32,turned 6 x 32 3936fa,6.0,turning tool,,,1.1,3.0,,
+C-Passive-scanner 027,machine,1,1,steel,6 x 32,turned 6 x 32 3936fa,6.0,turning tool,,,1.1,3.0,,
+C-Passive-scanner 028,machine,1,1,steel,6 x 32,turned 6 x 32 3936fa,6.0,turning tool,,,1.1,3.0,,
+N19 015,machine,1,1,steel,8 x 7,,,,,,,,1 hole beside the middle or across,"holes, slots or flats beside the middle"
+N05 012,machine,1,0,steel,6.6 x 24,turned 6.6 x 24 3c0995,8.0,"turning tool, drill 2.4, flat drill 4.4",,,2.74,5.0,,
+N05 015,machine,1,0,steel,6.6 x 24,turned 6.6 x 24 3c0995,8.0,"turning tool, drill 2.4, flat drill 4.4",,,2.74,5.0,,
+N02 006,machine,32,24,steel,10 x 41,turned 10 x 41 a253bf,10.0,"turning tool, drill 2.05",,1 x M2.5,1.55,4.5,,
+H-Datum-fixture 010,machine,1,0,steel,11.98 x 17,turned 11.98 x 17 a111cc,11.98,"turning tool, drill 3.4, flat drill 6.5",,,1.93,4.0,,
+C-Dry-pattern-bench 002,machine,1,0,steel,12 x 20,turned 12 x 20 ac3c4c,12.0,"turning tool, drill 3.4, flat drill 6.5",,,1.95,4.0,,
+C-Dry-pattern-bench 003,machine,1,0,steel,12 x 20,turned 12 x 20 ac3c4c,12.0,"turning tool, drill 3.4, flat drill 6.5",,,1.95,4.0,,
+C-Dry-pattern-bench 004,machine,1,0,steel,12 x 25,turned 12 x 25 59f63a,12.0,turning tool,,,1.25,3.0,,
+C-Dry-pattern-bench 017,machine,1,0,steel,12 x 25,turned 12 x 25 59f63a,12.0,turning tool,,,1.25,3.0,,
+C-Dry-pattern-bench 018,machine,1,0,steel,12 x 25,turned 12 x 25 59f63a,12.0,turning tool,,,1.25,3.0,,
+C-Dry-pattern-bench 022,machine,1,0,steel,12 x 20,turned 12 x 20 ac3c4c,12.0,"turning tool, drill 3.4, flat drill 6.5",,,1.95,4.0,,
+C-Dry-pattern-bench 023,machine,1,0,steel,12 x 20,turned 12 x 20 ac3c4c,12.0,"turning tool, drill 3.4, flat drill 6.5",,,1.95,4.0,,
+N13 024,machine,1,1,steel,12 x 38,turned 12 x 38 2309eb,12.0,"turning tool, drill 3.4, flat drill 6.5",,,2.05,4.0,,
+N13 025,machine,1,1,steel,12 x 38,turned 12 x 38 2309eb,12.0,"turning tool, drill 3.4, flat drill 6.5",,,2.05,4.0,,
+N02 022,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
+N02 023,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
+N02 024,machine,32,24,steel,14 x 3,turned 14 x 3 1cb254,14.0,"turning tool, drill 3.4, countersink of 90 degrees",,,1.93,5.0,,
+A-Datum-press 018,machine,1,1,steel,14 x 23.5,,,,,,,,a hole that is wider inside than at both ends,a groove
+N05 022,machine,1,0,steel,14 x 16,turned 14 x 16 19f758,14.0,"turning tool, drill 1.6, drill 2.5",,"1 x M2, 1 x M3",2.03,6.0,,
+N05 029,machine,1,0,steel,14 x 16,turned 14 x 16 19f758,14.0,"turning tool, drill 1.6, drill 2.5",,"1 x M2, 1 x M3",2.03,6.0,,
+N12 001,machine,1,1,steel,14 x 56,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
+N12 003,machine,1,1,steel,14 x 56,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
+N01 056,machine,1,1,steel,15 x 274,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
+N01 064,machine,1,1,steel,15 x 274,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
+A-Datum-press 017,machine,1,1,steel,18 x 16,turned 18 x 16 7f853a,18.0,turning tool,,,1.62,3.0,,
+N13 012,machine,1,1,steel,20 x 8,turned 20 x 8 60fbdb,20.0,"turning tool, drill 4.5, flat drill 8",,,2.32,5.0,,
+N13 013,machine,1,1,steel,20 x 8,turned 20 x 8 60fbdb,20.0,"turning tool, drill 4.5, flat drill 8",,,2.32,5.0,,
+H-Datum-fixture 007,machine,1,0,steel,20 x 16,turned 20 x 16 402f81,20.0,"turning tool, drill 4.5, flat drill 8",,,2.38,4.0,,
+H-Datum-fixture 008,machine,1,0,steel,20 x 16,turned 20 x 16 402f81,20.0,"turning tool, drill 4.5, flat drill 8",,,2.38,4.0,,
+H-Datum-fixture 009,machine,1,0,steel,20 x 16,turned 20 x 16 91d571,20.0,"turning tool, drill 5.5, boring bar 4",,,2.99,4.0,,
+E-Metrology 006,machine,1,0,steel,24 x 6,,,,,,,,2 holes beside the middle or across,"holes, slots or flats beside the middle"
+E-Rotary 015,machine,1,0,steel,24 x 6,,,,,,,,4 holes beside the middle or across,"holes, slots or flats beside the middle"
+N05 033,machine,1,0,steel,26 x 10,turned 26 x 10 5704f3,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
+N05 034,machine,1,0,steel,26 x 10,turned 26 x 10 5704f3,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
+N05 035,machine,1,0,steel,26 x 10,turned 26 x 10 5704f3,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
+N05 036,machine,1,0,steel,26 x 10,turned 26 x 10 5704f3,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
+N05 037,machine,1,0,steel,26 x 10,turned 26 x 10 5704f3,28.0,"turning tool, drill 3.4, flat drill 6.5",,,3.79,5.0,,
+E-Metrology 021,machine,1,0,steel,32 x 31,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 034,machine,1,0,steel,32 x 32,,,,,,,,thicker than 30 mm,too thick
+A-Datum-press 022,machine,1,1,steel,36 x 236,,,,,,,,thicker than 30 mm,too thick
+A-Datum-press 023,machine,1,1,steel,36 x 236,,,,,,,,thicker than 30 mm,too thick
+S-Reference-witness 019,machine,1,1,steel,40 x 50.68,,,,,,,,thicker than 30 mm,too thick
+E-Metrology 010,machine,1,0,steel,46 x 6,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 026,machine,1,0,steel,46 x 6,,,,,,,,thicker than 30 mm,too thick
+E-Winder 016,machine,1,0,steel,48 x 6,,,,,,,,thicker than 30 mm,too thick
+L-Recovery-bench 016,machine,1,0,steel,68 x 4,,,,,,,,thicker than 30 mm,too thick
+H-Turning 018,machine,1,0,steel,78 x 25,,,,,,,,thicker than 30 mm,too thick
+E-Drive 018,machine,1,1,steel,90 x 12,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 005,machine,1,0,steel,108 x 6,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 025,machine,1,0,steel,108 x 6,,,,,,,,thicker than 30 mm,too thick
+E-Metrology 003,machine,1,0,steel,122 x 8,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 003,machine,1,0,steel,122 x 8,,,,,,,,thicker than 30 mm,too thick
+A-Lead-comb 010,machine,1,1,copper,2 x 240,,,,,,,,"thinner than the smallest collet, 3 mm",too short or thin to hold
+E-Harness 009,machine,1,1,copper,2 x 240,,,,,,,,"thinner than the smallest collet, 3 mm",too short or thin to hold
+N07 017,machine,1,1,copper,2 x 240,,,,,,,,"thinner than the smallest collet, 3 mm",too short or thin to hold
+H-Polymer 012,machine,1,1,copper,5 x 13.35,turned 5 x 13.35 ae1a48,5.0,turning tool,,1 x M2.5,1.08,4.0,,
+E-Winder 029,machine,1,0,copper,100 x 80,,,,,,,,thicker than 30 mm,too thick
+C-Dry-pattern-bench 027,machine,1,0,aluminium,60 x 160,,,,,,,,thicker than 30 mm,too thick
+E-Metrology 004,machine,1,0,aluminium,90 x 6,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 004,machine,1,0,aluminium,90 x 6,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 014,machine,1,0,laminate,108 x 2,,,,,,,,thicker than 30 mm,too thick
+E-Rotary 016,machine,1,0,laminate,108 x 2,,,,,,,,thicker than 30 mm,too thick
+E-Conversion 013,machine,1,0,rubber,5 x 15.75,,,,,,,,rubber is not turned in the cell,rubber or laminate
+E-Conversion 014,machine,1,0,rubber,5 x 15.75,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 007,machine,1,0,rubber,10 x 86.5,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 008,machine,1,0,rubber,10 x 86.5,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 005,machine,1,0,rubber,10 x 167,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N15 006,machine,1,0,rubber,10 x 167,,,,,,,,rubber is not turned in the cell,rubber or laminate
+N12 013,machine,1,1,rubber,12 x 43,,,,,,,,rubber is not turned in the cell,rubber or laminate
+L-Issue-rack 009,machine,1,1,rubber,34 x 19,,,,,,,,thicker than 30 mm,too thick
+C-Dry-pattern-bench 009,machine,1,0,rubber,40 x 160,,,,,,,,thicker than 30 mm,too thick
+C-Dry-pattern-bench 026,machine,1,0,rubber,40 x 160,,,,,,,,thicker than 30 mm,too thick
+N16 007,machine,1,1,POM,10 x 18,turned 10 x 18 249ca9,10.0,"turning tool, drill 2.9, flat drill 5",,,1.69,4.0,,
+N16 008,machine,1,1,POM,10 x 18,turned 10 x 18 249ca9,10.0,"turning tool, drill 2.9, flat drill 5",,,1.69,4.0,,
+N16 009,machine,1,1,POM,10 x 18,turned 10 x 18 249ca9,10.0,"turning tool, drill 2.9, flat drill 5",,,1.69,4.0,,
+N16 010,machine,1,1,POM,10 x 18,turned 10 x 18 249ca9,10.0,"turning tool, drill 2.9, flat drill 5",,,1.69,4.0,,
+C-Dry-pattern-bench 008,machine,1,0,POM,70 x 160,,,,,,,,thicker than 30 mm,too thick
+L-Recovery-bench 015,machine,1,0,POM,72 x 70,,,,,,,,thicker than 30 mm,too thick
+E-Winder 026,machine,1,0,POM,84 x 4,,,,,,,,thicker than 30 mm,too thick
+Motors Coil pin,cell,1,0,steel,16 x 92,turned 16 x 92 e1e2a3,18.0,turning tool,Ø16,,8.27,5.5,,
+Motors Press roll,cell,1,0,steel,20.8 x 98,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Motors Stacker hub,cell,1,0,aluminium,28 x 16,,,,,,,,4 holes beside the middle or across,"holes, slots or flats beside the middle"
+Motors Stacker rod,cell,1,0,steel,10 x 107,turned 10 x 107 85bc24,10.0,"turning tool, drill 3.3",,2 x M4,2.07,6.0,,
+Motors Rotor nest,cell,1,0,aluminium,44 x 78,,,,,,,,thicker than 30 mm,too thick
+Motors Stator nest,cell,1,0,aluminium,80 x 78,,,,,,,,thicker than 30 mm,too thick
+Motors Door drum,cell,1,0,aluminium,12 x 9,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Motors Powder pot,cell,1,0,aluminium,110 x 93,,,,,,,,thicker than 30 mm,too thick
+Motors Oven floor,cell,1,0,steel,86.8 x 6,,,,,,,,thicker than 30 mm,too thick
+Motors Grind disc,cell,2,0,steel,90 x 9,,,,,,,,thicker than 30 mm,too thick
+Motors Spindle housing,cell,1,0,aluminium,34 x 44,,,,,,,,thicker than 30 mm,too thick
+Motors Quill,cell,1,0,steel,8 x 122,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Motors Wind disc,cell,1,0,steel,90 x 9,,,,,,,,thicker than 30 mm,too thick
+Motors Wind riser,cell,1,0,aluminium,88 x 16,,,,,,,,thicker than 30 mm,too thick
+Motors Spool pin,cell,1,0,steel,16 x 223,,,,,,,,"too thin for its length: it gives way by 86 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
+Motors Press pin,cell,1,0,steel,16 x 45,turned 16 x 45 ff8fc9,16.0,"turning tool, drill 4.2",,1 x M5,1.93,4.5,,
+Motors Torque sleeve,cell,4,0,aluminium,8 x 12.3,turned 8 x 12.3 c32c52,8.0,"turning tool, drill 5.5",,,1.28,3.5,,
+Mill Spindle,cell,1,0,steel,80 x 300,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle nut,cell,1,0,steel,72 x 4.9,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle spacer inner,cell,1,0,steel,40 x 17,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle spacer outer,cell,1,0,steel,62 x 17,,,,,,,,thicker than 30 mm,too thick
+Mill Water sleeve,cell,1,0,aluminium,68.9 x 65,,,,,,,,thicker than 30 mm,too thick
+Mill Spindle back plate,cell,1,0,steel,68.9 x 28.5,,,,,,,,thicker than 30 mm,too thick
+Mill Drawbar,cell,1,0,steel,28 x 180,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Mill Cylinder floor,cell,1,0,aluminium,72 x 34,,,,,,,,thicker than 30 mm,too thick
+Mill Cylinder wall,cell,1,0,aluminium,72 x 30,,,,,,,,thicker than 30 mm,too thick
+Mill Cylinder lid,cell,1,0,aluminium,75 x 20,,,,,,,,thicker than 30 mm,too thick
+Mill Piston,cell,1,0,aluminium,67.8 x 29,,,,,,,,thicker than 30 mm,too thick
+Mill Piston 2,cell,1,0,aluminium,67.8 x 31.8,,,,,,,,thicker than 30 mm,too thick
+Mill Clamp shaft,cell,2,0,steel,20 x 209,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
+Mill Clamp cam,cell,4,0,steel,21.6 x 10,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole; it turns round two lines","holes, slots or flats beside the middle"
+Mill Arm shaft,cell,1,0,steel,16 x 90,turned 16 x 90 63908c,18.0,turning tool,Ø16,,8.08,5.5,,
+Mill Disc hub,cell,1,0,aluminium,34 x 112,,,,,,,,thicker than 30 mm,too thick
+Mill Chip inlet,cell,1,0,steel,38 x 56.5,,,,,,,,thicker than 30 mm,too thick
+Mill Suction washer,cell,1,0,steel,22 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Lathe Work spindle,cell,1,0,steel,64 x 224,,,,,,,,thicker than 30 mm,too thick
+Lathe Tilt shaft,cell,1,0,steel,25 x 122,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
+Lathe Grinding spindle,cell,1,0,steel,74 x 130,,,,,,,,thicker than 30 mm,too thick
+Lathe Wheel shaft,cell,1,0,steel,25 x 137.5,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
+Lathe Spindle rear plate,cell,1,0,steel,62 x 21.5,,,,,,,,thicker than 30 mm,too thick
+Lathe Speed disc,cell,1,0,steel,44 x 8,,,,,,,,thicker than 30 mm,too thick
+Lathe Spindle cap,cell,1,0,aluminium,64.8 x 6.5,,,,,,,,thicker than 30 mm,too thick
+Lathe Turret bearing seat,cell,1,0,aluminium,48 x 15,,,,,,,,thicker than 30 mm,too thick
+Lathe Turret disc,cell,1,0,steel,120 x 40,,,,,,,,thicker than 30 mm,too thick
+Lathe Turret shaft,cell,1,0,steel,42 x 82.4,,,,,,,,thicker than 30 mm,too thick
+Lathe Snout,cell,1,0,steel,40 x 289,,,,,,,,thicker than 30 mm,too thick
+Lathe Idler pin,cell,1,0,steel,8 x 32,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Gauge Wrist shaft,cell,1,0,steel,25 x 53,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
+Gauge Probe stand,cell,1,0,aluminium,40 x 25,,,,,,,,thicker than 30 mm,too thick
+Gauge Probe,cell,1,0,steel,4 x 42,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Gauge Ring holder,cell,1,0,aluminium,26 x 38.5,,,,,,,,"a bore of 18 mm, 40.5 mm deep: the boring bar would chatter",too long or deep for its thickness
+Gauge Ring,cell,1,0,POM,26 x 8,turned 26 x 8 bb2984,28.0,"turning tool, drill 10, boring bar 8",,,2.31,5.0,,
+Gauge Turner shaft,cell,1,0,steel,16 x 70,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Gauge Front pad,cell,2,0,rubber,14 x 2,,,,,,,,rubber is not turned in the cell,rubber or laminate
+Gauge Back pad,cell,1,0,steel,15 x 16,,,,,,,,"only 3.3 mm to hold it for the other side, 5 are needed",too short or thin to hold
+Gauge Lock bar pin,cell,5,0,steel,14 x 13,turned 14 x 13 aaf4bb,14.0,"turning tool, drill 4.2",,1 x M5,2.24,4.5,,

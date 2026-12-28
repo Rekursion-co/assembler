@@ -37,6 +37,9 @@ class SimDrive:
         s.base = 0.0
         s.sw = lambda: False
         s.gone = False  # base: true place when the counter was at 0. sw: home switch. gone: no power
+        s.mode = 8  # 9: keeps a speed
+        s.v, s.jam, s.push = 0.0, False, lambda: 0.0  # counts/s. push: load on the shaft in 0.1 % of its torque
+        s.soft = 0.0  # counts that it gives way under its whole torque
 
     def round(s, b):
         c, target = struct.unpack(RX, b)
@@ -64,7 +67,14 @@ class SimDrive:
         on = s.st == 0x27
         s.brake = not on
         s.tq = 0
+        if s.mode == 9:
+            to = target - s.base if on and not s.jam else 0.0
+            s.v += max(-13000.0, min(13000.0, to - s.v)) * (1 if on or s.jam else 0.02)
+            s.p += s.v * CYCLE
+            n = (int(round(s.p - s.base)) + 2**31) % 2**32 - 2**31
+            return struct.pack(TX, s.st, n, s.err, 0)
         if on:
+            target -= s.push() / 1000 * s.soft
             want = min(max(target, s.lo), s.hi)
             s.tq = min(1000, int(100 + abs(target - want) / 200))
             s.p += (want - s.p) * (0.75 - s.drag)
@@ -86,9 +96,11 @@ class SimDrive:
 
 
 class SimMaster:
-    def __init__(s, D):
+    def __init__(s, D, torque=()):
+        """torque: names of motors whose drive sends it with every answer, also for the other motors on it."""
         s.D = D
         s.units = layout(D)
+        s.tell = [bool(set(torque) & set(u)) for u in s.units]
         s.cut = 0
         s.n = 0
         s.k = struct.calcsize(RX), struct.calcsize(TX)
@@ -104,13 +116,16 @@ class SimMaster:
             return [None] * len(B), 0
         R = []
         k, t = s.k
-        for u, b in zip(s.units, B):
+        for u, b, more in zip(s.units, B, s.tell):
             assert len(b) == k * len(u)
             L = [s.D[n] for n in u if n]
+            tail = lambda n: struct.pack('<h', round(s.D[n].push() if n else 0)) if more else b''
             R.append(
                 None
                 if any(d.lost or d.gone for d in L)
-                else b''.join(s.D[n].round(b[i * k : i * k + k]) if n else bytes(t) for i, n in enumerate(u))
+                else b''.join(
+                    (s.D[n].round(b[i * k : i * k + k]) if n else bytes(t)) + tail(n) for i, n in enumerate(u)
+                )
             )
         return R, 3 * sum(r is not None for r in R)
 
@@ -127,6 +142,20 @@ class SimModule:
         s.ana = lambda i: 0
         s.silent = False
         s.now = lambda: 0.0
+        s.digits = 1  # of the temperature controller
+        s.sound, s.frozen, s.kept = (
+            7,
+            False,
+            None,
+        )  # of our own input board: which sensors are sound, and whether it repeats its last answer
+        s.board = lambda: (
+            0,
+            0,
+            round(1e4 * s.ana(0)),
+            round(10 * s.ana(1)),
+            round(100 * s.ana(2)),
+            8 + 32,
+        )  # x, y, z, shaking, angle, bits 3 to 5
 
     def tick(s):
         for i, u in enumerate(s.until):
@@ -163,6 +192,30 @@ class SimModule:
         if fc == 4 and s.kind == 'AI8' and a + n <= 8:
             V = [int(min(max(s.ana(i), 0), 20000 if s.range[i] in (2, 3) else 5000)) for i in range(a, a + n)]
             return fc, struct.pack(f'>B{n}H', 2 * n, *V)
+        if fc == 4 and s.kind == 'TC1' and 0x3E8 <= a and a + n <= 0x3F0:  # as the maker of the TK4S prints it
+            v = s.ana(0)
+            v = v if abs(v) >= 30000 else v if s.digits else round(v / 10)
+            return fc, struct.pack(f'>B{n}h', 2 * n, *[v, s.digits, 0, 0, 0, 0, 0, 0][a - 0x3E8 : a - 0x3E8 + n])
+        if fc == 4 and s.kind == 'IB' and a + n <= 9:
+            if not s.frozen or s.kept is None:
+                *V, bits = s.board()
+                s.kept = [
+                    0x4942,
+                    1,
+                    s.sound | bits,
+                    *V,
+                    int(s.now() * 165 + 0.5) % 30000,
+                ]  # 165 rounds of its three arms a second
+            v = s.kept
+            return fc, struct.pack(f'>B{n}H', 2 * n, *(x & 0xFFFF for x in v[a : a + n]))
+        if fc == 3 and s.kind == 'ENC2' and a + n <= 4:  # made up: its maker has not published a list of its registers
+            v = [x for i in range(2) for x in struct.unpack('>HH', struct.pack('>i', round(s.ana(i))))]
+            return fc, struct.pack(f'>B{n}H', 2 * n, *v[a : a + n])
+        if (
+            fc == 3 and s.kind == 'LC3' and a + n <= 8
+        ):  # made up: nobody knows its real registers yet. Load cells of the 56 machines, no cell has this module
+            v = [x for i in range(4) for x in struct.unpack('>HH', struct.pack('>i', round(s.ana(i))))]
+            return fc, struct.pack(f'>B{n}H', 2 * n, *v[a : a + n])
         if fc == 4 and s.kind == 'TC1' and a + n <= 2:
             return fc, struct.pack(f'>B{n}h', 2 * n, *(s.ana(i) for i in range(a, a + n)))
         if fc == 3 and s.kind == 'AI8' and 0x1000 <= a and a + n <= 0x1008:
@@ -174,6 +227,103 @@ class SimModule:
         return bad(1 if fc not in (1, 2, 3, 4, 5, 6, 15, 16) else 2)
 
 
+class SimODrive:
+    """A drive on the CAN line, after the tables of the maker, written on its own and not with the numbers of odrive.py. inertia: s from rest to 300 turns/s with all its current."""
+
+    def __init__(s, node, hw, scale=1000, inertia=1.0):
+        s.node, s.hw, s.scale, s.inertia, s.protocol = node, hw, scale, inertia, 2
+        s.stuck = s.dark = s.deaf = s.off = False
+        s.gain, s.mute, s.top, s.watch = 1.0, set(), 50.0, 0.25
+        s.start()
+
+    def start(s):
+        s.state, s.err, s.why, s.x, s.v, s.want, s.ff, s.mode, s.fed, s.t = 1, 0, 0, 0.0, 0.0, 0.0, 0.0, 0, 0.0, 0.0
+
+    def cut(s, off):
+        """Without power it forgets its turns. The wheel runs down."""
+        s.off = off
+        if not off:
+            s.start()
+
+    def fault(s, bits):
+        s.err, s.why, s.state = bits, bits, 1
+
+    def take(s, i, d, ask):
+        if i >> 5 != s.node or s.off or s.dark or s.deaf:
+            return []
+        c = i & 31
+        back = lambda f, *v: [(i, struct.pack('<' + f, *v))]
+        if ask:
+            return back('8B', s.protocol, *s.hw, 0, 6, 11, 0) if c == 0 else back('II', s.err, s.why) if c == 3 else []
+        if c == 7:
+            n = struct.unpack('<I', d)[0]
+            if n == 8 and not s.err or n == 1:
+                s.state, s.fed = n, 0.0
+        elif c == 11:
+            s.mode = struct.unpack('<II', d)[0]
+        elif c == 12:
+            p, v, _ = struct.unpack('<fhh', d)
+            s.want, s.ff, s.fed = p, v / s.scale, 0.0
+        elif c == 13:
+            s.want, s.fed = struct.unpack('<ff', d)[0], 0.0
+        elif c == 15:
+            s.top = struct.unpack('<ff', d)[0]
+        elif c == 24:
+            s.err = s.why = 0
+        elif c == 25 and s.state == 1:
+            s.x = struct.unpack('<f', d)[0]
+        return []
+
+    def step(s, dt):
+        s.t += dt
+        s.fed += dt
+        if s.state == 8 and s.fed > s.watch:
+            s.state, s.why = 1, 0x1000000
+        a = 300.0 / s.inertia * dt
+        if s.stuck:
+            s.v = 0.0
+        elif s.state == 8 and not s.off:
+            to = s.want * s.gain if s.mode == 2 else s.ff + 25.0 * (s.want - s.x)
+            to = min(max(to, -s.top * 1.5), s.top * 1.5)
+            s.v += min(max(to - s.v, -a * 10), a * 10)
+        else:
+            s.v -= s.v * min(dt / 6.0, 1.0)
+        s.x += s.v * dt
+        if s.off or s.dark:
+            return []
+        out = []
+        n = round(s.t / dt)
+        say = lambda c, f, *v: c in s.mute or out.append((s.node << 5 | c, struct.pack('<' + f, *v)))
+        n % max(round(0.1 / dt), 1) or say(1, 'IBBBB', s.err, s.state, 0, 0, 0)
+        say(9, 'ff', s.x, s.v)
+        n % 5 or say(20, 'ff', 0.0, 2.0 + abs(s.v) / 50 if s.state == 8 else 0.0)
+        return out
+
+
+class SimCan:
+    """The line with its drives. lose: share of frames that vanish, which a real line only does while a plug is loose."""
+
+    def __init__(s, drives, seed=4):
+        import random
+
+        s.D, s.box, s.lose, s.rng = list(drives), [], 0.0, random.Random(seed)
+
+    def send(s, i, data=b'', ask=False):
+        assert i < 0x800 and len(data) <= 8
+        if s.rng.random() >= s.lose:
+            [s.box.extend(d.take(i, data, ask)) for d in s.D]
+        return any(not d.off and not d.dark for d in s.D)
+
+    def recv(s):
+        out, s.box = [f for f in s.box if s.rng.random() >= s.lose], []
+        return out
+
+    def step(s, dt):
+        for _ in range(max(1, round(dt / 0.004))):
+            for d in s.D:
+                s.box += d.step(0.004)
+
+
 def switch(on):
     """The module of the safety input: its first input follows on()."""
     m = SimModule('DIO8')
@@ -181,17 +331,22 @@ def switch(on):
     return m
 
 
-class SimPort:
-    """One line with its modules. drop and spoil: share of answers that vanish or arrive wrong."""
+TURN = 0.005  # s until a module begins to answer. Assumption, only the maker of the TK4S gives it: 5 ms at least
 
-    def __init__(s, M, rng, drop=0.0, spoil=0.0):
+
+class SimPort:
+    """One line with its modules. drop and spoil: share of answers that vanish or arrive wrong. used: seconds that the line was busy."""
+
+    def __init__(s, M, rng, drop=0.0, spoil=0.0, baud=115200):
         s.M, s.rng, s.drop, s.spoil, s.buf = M, rng, drop, spoil, b''
+        s.char, s.used, s.wait = 11 / baud, 0.0, 0.02 if baud > 50000 else 0.03
 
     def flush(s):
         s.buf = b''
 
     def write(s, q):
         assert crc(q[:-2]) == q[-2:]
+        s.used += (len(q) + 7) * s.char + TURN  # with 3.5 characters of silence before and after
         m = s.M.get(q[0])
         if m is None or m.silent or s.rng.random() < s.drop:
             return
@@ -205,6 +360,7 @@ class SimPort:
 
     def read(s, n):
         r, s.buf = s.buf[:n], s.buf[n:]
+        s.used += len(r) * s.char if len(r) == n else s.wait  # modbus.Port waits so long for the rest
         return r
 
 

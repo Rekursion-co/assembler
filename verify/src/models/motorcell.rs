@@ -569,6 +569,13 @@ impl Cell {
         (p.lo, p.hi)
     }
 
+    /// Thickness of a sheet along one direction. Its first shape is the flat sheet, the folded edges come after it.
+    pub fn thick(&self, name: &str, i: usize) -> f64 {
+        let p = self.parts.iter().find(|p| p.name == name).unwrap_or_else(|| panic!("no part {name}"));
+        let (lo, hi) = p.add[0].bounds();
+        hi[i] - lo[i]
+    }
+
     /// What hangs on an axis, kg.
     pub fn load(&self, group: &str) -> f64 {
         let own: f64 = self.parts.iter().filter(|p| p.group == group).map(|p| p.kg).sum();
@@ -1182,7 +1189,7 @@ pub fn process(d: &Design, name: &str) -> f64 {
 /// Torque that the hardest move of each axis needs over what an unlucky motor of our own gives.
 fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
     let extra: HashMap<&str, f64> = // process force in N, or torque in Nm at the axis
-        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.12), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
+        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.203), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
     let heaviest = d.rows("Motors/data/pieces.csv").iter().map(|r| r.f("kg")).fold(0.0, f64::max);
     let mut slip = Worst::least();
     let low = margins(c, d, &|a| {

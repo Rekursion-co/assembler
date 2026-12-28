@@ -1,0 +1,22 @@
+cable,wire,terminal,printed,net,other_end,note
+Probe body,supply,X9.1,"981 N, E+",A33,upper gauge of all four pairs,"3.3 V"
+Probe body,return,X9.2,"981 N, E-",GND,lower gauge of all four pairs,
+Probe body,arm 1,X9.3,"981 N, S+",S1P,between the two gauges of arm 1,
+Probe body,arm 2,X10.1,"981 N, S-",S1N,between the two gauges of arm 2,
+Probe body,arm 3,X11.3,"49 N, S+",S2P,between the two gauges of arm 3,
+Probe body,pair at rest,X12.1,"49 N, S-",S2N,between the two gauges that nothing bends,
+Probe body,screen,X10.2,"981 N, 0",GND,open at the probe,"at the card only"
+Shake sensor,3.3 V,X11.1,"49 N, E+",A33,VDD and VDDIO,never 5 V
+Shake sensor,0 V,X11.2,"49 N, E-",GND,"VSS, VSSIO, SCLK/VSSIO and MISO/ASEL","joins its pins at the sensor. Address 0x1D"
+Shake sensor,SDA,X6.1,"NEST, 4",CAL,MOSI/SDA,"C1 pulls it up to 3.3 V"
+Shake sensor,SCL,X7.3,"SCALE, A",SA,CS/SCL,"only after R49 has been taken off"
+Wrist angle sensor,5 V,X7.1,"SCALE, +5V",5VS,5V,
+Wrist angle sensor,0 V,X7.2,"SCALE, 0",GND,GND,
+Wrist angle sensor,PWM,X8.2,"SCALE, Z",SZ,PWM,
+Wrist angle sensor,spare,X8.3,"SCALE, 0",GND,open,
+bus,A in,X2.1,"RS485, A",A,M1 A,
+bus,A out,X3.1,"RS485, A",A,M4 A,
+bus,B,X2.2,"RS485, B",B,terminals XB on the rail: M1 B and M4 B,"C1 has one terminal for B"
+bus,screen,X2.3,"RS485, 0",GND,,"earth of the drive, as the cable list says. Only the inner 0 V if the makers of the other modules ask for it"
+supply,24 V,X1.1,+24V,L24IN,terminal block X modules,
+supply,0 V,X1.2,0,GND,terminal block X0,

@@ -45,8 +45,50 @@ def start(make, device, told=None):
         e.STEP_DRIVE = was
 
 
+def listing(unit, facts):
+    """What a drive was told to exchange: (objects to it, objects from it, mode of each motor), each object with its length in bits."""
+    v = {}
+    put = lambda a, b, x, k: v.__setitem__((a, b), x)
+    e.setup(put, put, unit, facts)
+    out = []
+    for sm in (0x1C12, 0x1C13):
+        L = []
+        for i in range(v[sm, 0]):
+            p = v[sm, i + 1]
+            if v[p, 0] > 12:
+                return f'{v[p, 0]} entries in {p:X}h, 12 fit'
+            L += [v[p, k + 1] for k in range(v[p, 0])]
+        out.append(L)
+    return *out, [v[0x6060 + 0x800 * k, 0] for k in range(len(unit))]
+
+
+def cells_too(bad):
+    """The drives of the cells: a pump that keeps a speed, and drives that send the torque of their motors."""
+    import cellbus, struct
+
+    n = 0
+    for c in cellbus.cells.CELLS:
+        F = cellbus.facts(c)
+        for u in e.layout(list(F)):
+            n += 1
+            got = listing(u, F)
+            pump, tells = u[0] and F[u[0]].get('task') == 'speed', any(x and F[x].get('torque') for x in u)
+            to, back = [(0x6040, 16), (0x60FF if pump else 0x607A, 32)], [(0x6041, 16), (0x6064, 32), (0x603F, 16), (0x60FD, 32)] + [(0x6077, 16)] * tells  # fmt: skip
+            want = tuple([(a + 0x800 * k << 16) + b for k in range(len(u)) for a, b in L] for L in (to, back))
+            if got[:2] != want or got[2] != [9 if pump else 8] * len(u):
+                bad.append(f'{c}, {u}: {got}')
+            bits = sum(v & 0xFF for v in want[1]) // 8
+            if bits != len(u) * (struct.calcsize(e.TX) + 2 * tells):
+                bad.append(f'{c}, {u}: {bits} bytes on the wire')
+    F = {'P-U7': dict(motor='A6', brake='no', task='speed')}
+    if listing(['P-U7'], {'P-U7': F['P-U7'] | dict(task='place')}) == listing(['P-U7'], F):
+        bad.append('a pump that gets places instead of a speed was not found')
+    return n
+
+
 def main():
     bad = []
+    k = cells_too(bad)
     for make in e.STEP:
         said = start(make, Device(make))
         if said:
@@ -66,7 +108,9 @@ def main():
         L = e.layout(names, places)
         if len(L) != want or [n for u in L for n in u if n] != names or any(len(u) not in (1, places) for u in L):
             bad.append(f'layout with {places} motors on a drive: {L}')
-    print(f'settings of the step drives: {len(e.STEP)} makers, 8 faulty drives, wrong {len(bad)}')
+    print(
+        f'settings of the step drives: {len(e.STEP)} makers, 9 faulty drives, {k} drives of the cells, wrong {len(bad)}'
+    )
     [print('  ', x) for x in bad]
     return bad
 

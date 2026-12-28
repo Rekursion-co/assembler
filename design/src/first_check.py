@@ -28,7 +28,8 @@ def money(P, X, B):
     bad, R = [], X['price.csv']
     if not P.extra:
         for r in R:
-            if r['kind'] == 'step of the plan' and abs(f(r['difference_USD'])) > 1:
+            # the plan rounds to a dollar, the lists round each price to a cent before they count the pieces
+            if r['kind'] == 'step of the plan' and abs(f(r['difference_USD'])) > max(1, 2e-4 * abs(f(r['plan_USD']))):
                 bad.append(f"price.csv: {r['step']} is {r['here_USD']} and not {r['plan_USD']}")
         n = sum(r['state'] == 'planned' for r in table('../planning/price_plan.csv'))
         if sum(r['kind'] == 'step of the plan' for r in R) != n:
@@ -593,7 +594,9 @@ def plant(P, X, B, build):
     }
     chosen = {r['part_number'] for r in table('Parts/choice.csv') if r['machine'] in P.work}
     sensor = next(r['item'] for r in X['order.csv'] if r['item'] in chosen - taken and f(r['quantity']) > 2)
-    hall = next(r for r in X['Frame/openings.csv'] if r['opens_to'].startswith('hall'))
+    # every hatch opens to the aisle today, so the faults turn one round to the hall
+    hall = X['Frame/openings.csv'][0]
+    out = dict(opens_to='hall, through the guard', through='yes', room_left='40', room_right='40', room_above='40')
     F = [
         ('a line of the order is lost', lambda Y: drop(Y, 'order.csv', item=f'^{re.escape(sensor)}$')),
         ('one sensor too few', lambda Y: put(Y, 'order.csv', dict(quantity='1'), item=f'^{re.escape(sensor)}$')),
@@ -631,7 +634,7 @@ def plant(P, X, B, build):
         ('a breaker that is too small', lambda Y: put(Y, E + 'circuits.csv', dict(input_A='14'), breaker='^C10')),
         ('line and cells are too much for the building', lambda Y: put(Y, E + 'phases.csv', dict(together_A='41'))),
         ('a machine stands where a cell does', lambda Y: put(Y, 'Frame/cells.csv', dict(stands_in_the_way='N19'))),
-        ('a hatch does not fit through the guard', lambda Y: put(Y, 'Frame/openings.csv', dict(room_left='-3'), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
+        ('a hatch does not fit through the guard', lambda Y: put(Y, 'Frame/openings.csv', out | dict(room_left='-3'), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
         (
             'a hatch that nobody reaches',
             lambda Y: put(
@@ -642,7 +645,7 @@ def plant(P, X, B, build):
                 hatch='^Hatch 2$',
             ),
         ),
-        ('a hatch without a way through the guard', lambda Y: put(Y, 'Frame/openings.csv', dict(through=''), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
+        ('a hatch without a way through the guard', lambda Y: put(Y, 'Frame/openings.csv', out | dict(through=''), hatch='^' + re.escape(hall['hatch']), cell=hall['cell'])),  # fmt: skip
         ('the mouth of the mill cell is left out', lambda Y: put(Y, 'Frame/guard.csv', dict(in_the_first_line='leave it out'), made_for='^Mill')),  # fmt: skip
         ('a part that only a wire cuts is forgotten', lambda Y: Y['Making/wire_shop.csv'].pop(3)),
         ('a plastic part goes to the wire', lambda Y: put(Y, 'Making/wire_shop.csv', dict(made_by='shop with a wire'), made_by='^mill cell')),  # fmt: skip

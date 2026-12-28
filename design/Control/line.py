@@ -184,7 +184,7 @@ class Line:
                 got[l['check']] = got.get(l['check'], True) and l['ok'] is True
         return ', '.join(k for k in r['check'].split('|') if k and not got.get(k))
 
-    def tick(s):
+    def tick(s, dt=0.0):
         for r in s.T if s.unit else ():
             n = r['step']
             q = s.st[n]

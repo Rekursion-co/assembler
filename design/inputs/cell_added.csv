@@ -6,7 +6,7 @@ cell,name,kind,axis,near,item,volts,watts,amps,signals,safe_state,safety,why
 *,Power is on,other,,control,,24,0,0.01,di:1 while both contactors of the cell are closed,0: no axis is enabled,no,"closed contacts of both contactors in series"
 *,Cabinet thermometer,thermometer,,control,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,the cabinet is small and warm
 *,Cabinet fan,fan,,control,filter fan 120 mm 24 V,24,6,0.25,"do:run",off,no,takes the heat of drives and supplies away
-Motors,Strip sensor,limit,,Feed roll,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while there is strip under the sensor",,no,the feed must not run without strip
+Motors,Strip sensor,limit,,Strip sensor,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while there is strip under the sensor",,no,the feed must not run without strip
 Motors,Wire sensor,limit,,Wire guide,inductive sensor PR08-2DP,24,0.3,0.013,"di:pulses while the wire runs over its pulley",,no,a broken wire would spoil a stator without anybody seeing it
 Motors,Door leaf switch,lock,,Door leaf switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,the laser box is open to the line when the leaf is up
 Motors,Laser cover switch,lock,,Laser cover switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,"the roof of the box comes off for cleaning. IEC 60825-1 asks for a safety interlock at such a cover"
@@ -59,7 +59,7 @@ Gauge,Cassette code 2,limit,,Filter box,micro switch SS-01GL,24,0,0.01,"di:1 whe
 Gauge,Wrist angle sensor,encoder,,Wrist,encoder 14 bit on its board,5,0.2,0.05,"enc:turn of the wrist, deg",,no,axes.csv: angle sensor on the wheel
 Gauge,Part thermometer,thermometer,,Tray in,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,"warm_K in inputs/process.csv counts on two sensors"
 Gauge,Master thermometer,thermometer,,Probe body,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,the second one
-Gauge,Shake sensor,probe,,Shake sensor,acceleration sensor on a board,5,0.05,0.01,"own:mm/s2",,no,"quiet_mms2 in inputs/process.csv: the cell measures only while the shelf is quiet"
+Gauge,Shake sensor,probe,,Shake sensor,acceleration sensor on a board,3.3,0.03,0.01,"own:mm/s2",,no,"quiet_mms2 in inputs/process.csv: the cell measures only while the shelf is quiet"
 Gauge,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
 Motors,Laser limit resistor,other,,Laser source,two resistors of 374 ohm,10,0.1,0.02,none,,no,"both between the power input of the source and its zero. The output gives 20 mA at most: that is 3.74 V or 299 W of 800 W, whatever the program says. If one breaks off, 598 W are possible"
 Motors,Press heater relay,other,,control,electronic relay 100 V 40 A,48,8,8.4,"do:heat, on and off every two seconds",off,no,"sets the heat of the four press heaters. The contactors only stop it"
@@ -68,3 +68,6 @@ Motors,Heaters are cut,other,,control,,24,0,0.01,"di:1 while both heater contact
 Motors,Heater contactor 1,other,,control,contactor for the heaters,24,2,0.09,heatsafe,open,yes,"its coil hangs on the limit contacts of the two temperature controllers"
 Motors,Heater contactor 2,other,,control,contactor for the heaters,24,2,0.09,heatsafe,open,yes,"its coil hangs on the two thermostats that a person has to reset"
 Motors,12 V converter,supply,,control,converter 24 V to 12 V,24,0,0.35,none,off,no,"for the small lift of the stacker"
+Motors,Press spring switch,limit,,Press spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the springs under the press give 2.6 kN or more",,no,"no drive of the cell can tell the force of the press"
+Motors,Join spring switch,limit,,Join spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the press pin pushes with 0.5 kN or more",,no,"no drive of the cell can tell the force of the press pin"
+Motors,5 V converter,supply,,control,converter 24 V to 5 V,24,0,0.02,none,off,no,"for the button that weighs the torque in the nest. Its signal is a share of these 5 V, so weigh it again after the converter was changed"

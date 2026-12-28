@@ -123,7 +123,7 @@ def split(name, what, quantity):
 def screws():
     """All screws by standard and size, with the washers."""
     N = C.Counter()
-    for p in [*glob.glob(str(H / 'Machines/*/screws.csv')), str(H / 'Frame/screws.csv')]:
+    for p in [*sorted(glob.glob(str(H / 'Machines/*/screws.csv'))), str(H / 'Frame/screws.csv')]:
         for r in rd(p):
             N[f"{STYLE[r['style']]} M{r['M']}x{r['L']}"] += 32 if 'N02' in p else 1
     for r in rd('Stages/fixings.csv'):

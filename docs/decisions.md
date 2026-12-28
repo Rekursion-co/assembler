@@ -4,6 +4,7 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-28 | Correction to the line about the lathe cell below: it makes 364 of the 579 turned parts of a whole line and 241 of the 330 of the first one, not 630. Whether it stays in the first line is open | Each drawing was looked at. 81 parts of the first line would come from a workshop, for US$4,830 at a guessed price. With them the cell brings back about half of its price in the first line | The owner decides. `python design/Lathe/src/turned.py --what-if` shows what would let more parts in |
 | 2026-12-28 | The fibre of the laser stands still in the motor cell. Three mirrors guide the beam to the head | The fibre needs a bend of 200 mm and the box is 440 mm high. A fibre that moves would also wear | F109: the maker names a smaller bend, or a head whose two halves come apart is not sold |
 | 2026-12-28 | Scrap of the laser falls into a drawer that comes out at the front. Its floor stops the beam. A switch cuts the laser when it is open | Nobody could reach the old box. The switch has an input pair of its own, so that a broken contact at the roof cannot hide behind it | The laser safety officer refuses it |
 | 2026-12-28 | The trial pieces of the cells are ordered before the cells | A failed trial would leave parts that nobody needs. It moves the start of the clock from May to June 2027 | The owner sets cells_before_trials in design/inputs/first_hours.csv to yes |

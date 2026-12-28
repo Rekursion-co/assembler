@@ -370,8 +370,10 @@ def main():
     if '--check' in a:
         for k, t in files.items():
             p = out / k
-            if not p.exists() or p.read_text(encoding='utf-8') != t:
-                bad.append(f'{k} is not up to date')
+            old = p.read_text(encoding='utf-8') if p.exists() else ''
+            if old != t:
+                a_, b_ = next(((a, b) for a, b in zip(old.splitlines(), t.splitlines()) if a != b), ('', 'another number of lines'))  # fmt: skip
+                bad.append(f'{k} is not up to date. It says {a_[:240]} and should say {b_[:240]}')
         there = {str(p.relative_to(out)).replace(os.sep, '/') for p in out.rglob('*') if p.is_file()}
         bad += [f'{k}: nobody writes this file' for k in sorted(there - set(files))]
     else:

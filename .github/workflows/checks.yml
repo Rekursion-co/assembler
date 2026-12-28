@@ -27,8 +27,22 @@ jobs:
           key: rust-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
           restore-keys: rust-
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
-      # the jobs standard and faults run the checks at the same time
+      # the jobs rust-tests, standard and faults run the checks at the same time
       - run: python -B tools/preflight.py --no-checks
+  rust-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: tests-${{ hashFiles('Cargo.lock', 'verify/src/**') }}
+          restore-keys: tests-
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked
   standard:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -60,20 +74,43 @@ jobs:
             planning/price_plan.csv
           if-no-files-found: error
   faults:
-    # Plants every fault of verify/src/faults.rs, one after the other. Each has to be noticed. Four jobs share them
+    # Plants every fault of verify/src/faults.rs, one after the other. Each has to be noticed. Six jobs share them
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        share: [1, 2, 3, 4]
+        share: [1, 2, 3, 4, 5, 6]
     env:
-      FAULT_SHARE: ${{ matrix.share }}/4
+      FAULT_SHARE: ${{ matrix.share }}/6
     steps:
       - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
       - run: cargo run --release --locked -- run --only faults
+  cells:
+    # The long checks of the four cells. In evals/registry.csv they stand on the tier full, which nothing else here runs. They need no Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - Control/test_cells.py
+          - Control/simwire.py --test
+          - Control/simwire.py --live
+          - Control/build_cells.py --ways
+          - Control/cellbench.py --test
+          - Lathe/src/turned.py --check
+          - Lathe/src/turned.py --test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -B design/${{ matrix.check }}
   rail-board:
     # The only place where the program of the board R1 is built for its chip. Nobody has run it on a chip yet
     runs-on: ubuntu-latest
@@ -214,7 +251,7 @@ jobs:
         run: |
           mkdir -p ../bin
           tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
-          for p in c1 c1test; do
+          for p in c1 c1gauge c1test; do
             "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
           done
           ls -l ../bin

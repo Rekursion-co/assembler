@@ -22,6 +22,7 @@ edge_mm,0.3,mm,"what the drawings ask for: edges broken 0.3"
 edge_low_mm,0.1,mm,"smallest that still counts as broken. ISO 2768-m has no line below 0.5 mm, this is our own limit"
 edge_high_mm,0.5,mm,largest that is accepted
 find_mm,0.03,mm,"where the edge is: the ball touches each side twice, the edge between is taken as straight. Plus or minus"
+first_mm,0.04,mm,"what the first piece leaves of the places of ball and cutter: four chamfers read with a loupe to 0.05 mm, cellbench.py Gauge first. Plus or minus, calculated"
 sides_mm,0.05,mm,"how far a sawn or milled edge is from straight between two touches. Plus or minus"
 path_mm,0.03,mm,"two axes that move together, plus or minus"
 angle_deg,0.02,deg,"angle of the wrist, corrected with the two touches of each side. Plus or minus"
@@ -80,6 +81,6 @@ batch,14,pieces,parts on a tray. From the sizes: 1 large or 40 small ones
 least_s,60,s,"the cell takes a part only if it saves a person this much. With all parts that fit, it works twice as long, saves the same pay, and the line waits for it"
 people_again_s,180,s,a person measures one size again by hand
 usd_h,34,US$/h,"wage of a helper, design/src/schedule.py"
-quiet_mms2,8,mm/s2,"the cell measures only while a sensor on the tool plate sees less than this. A hard start of a neighbour shakes the shelf ten times as much, for a second or two"
+quiet_mms2,9,mm/s2,"the cell measures only while a sensor on the tool plate sees less than this. A hard start of a neighbour shakes the shelf ten times as much, for a second or two"
 hatch_pull_N,1000,N,"a person pulls hard at a locked hatch with both hands. Assumption"
 bar_push_N,500,N,"a person pushes the locked bar at its knob. Assumption"

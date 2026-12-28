@@ -1538,14 +1538,14 @@ tools 1 at 60 mm,502,change,changes hands,,gone,tool in the spindle D2,
 tools 1 at 60 mm,503,change,changes hands,,make,tool D2,-384.071 512 970
 tools 1 at 60 mm,504,change,changes hands,,put,tool D2,Disc
 tools 1 at 60 mm,505,change,up,Z=87,,,
-tools 2 at 130 mm,1,store,stands ready,,make,tool D5,-365 1642 970
-tools 2 at 130 mm,2,store,stands ready,,put,tool D5,Disc
-tools 2 at 130 mm,3,store,stands ready,,make,tool D5.5,-375.505 1694.81 970
-tools 2 at 130 mm,4,store,stands ready,,put,tool D5.5,Disc
-tools 2 at 130 mm,5,store,stands ready,,make,tool D6.5,-405.419 1739.58 970
-tools 2 at 130 mm,6,store,stands ready,,put,tool D6.5,Disc
-tools 2 at 130 mm,7,store,stands ready,,make,tool D8,-450.19 1769.5 970
-tools 2 at 130 mm,8,store,stands ready,,put,tool D8,Disc
+tools 2 at 130 mm,1,store,stands ready,,make,tool D5.5,-365 1642 970
+tools 2 at 130 mm,2,store,stands ready,,put,tool D5.5,Disc
+tools 2 at 130 mm,3,store,stands ready,,make,tool D6.5,-375.505 1694.81 970
+tools 2 at 130 mm,4,store,stands ready,,put,tool D6.5,Disc
+tools 2 at 130 mm,5,store,stands ready,,make,tool D8,-405.419 1739.58 970
+tools 2 at 130 mm,6,store,stands ready,,put,tool D8,Disc
+tools 2 at 130 mm,7,store,stands ready,,make,tool T2,-450.19 1769.5 970
+tools 2 at 130 mm,8,store,stands ready,,put,tool T2,Disc
 tools 2 at 130 mm,9,store,stands ready,,make,tool T3,-503 1780 970
 tools 2 at 130 mm,10,store,stands ready,,put,tool T3,Disc
 tools 2 at 130 mm,11,store,stands ready,,make,tool T4,-555.81 1769.5 970
@@ -1591,7 +1591,7 @@ tools 2 at 130 mm,50,store,stands ready,,make,work,0 1742 768
 tools 2 at 130 mm,51,store,stands ready,,put,work,base
 tools 2 at 130 mm,52,change,spindle to the disc,Z=87,,,
 tools 2 at 130 mm,53,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,54,change,over the tool,Disc=7.981;X=-384.071,,,
+tools 2 at 130 mm,54,change,over the tool,Disc=30.481;X=-384.071,,,
 tools 2 at 130 mm,55,change,down over the tool,Z=40,,,
 tools 2 at 130 mm,56,change,changes hands,,gone,tool D5.5,
 tools 2 at 130 mm,57,change,changes hands,,make,tool in the spindle D5.5,-384.071 425 970
@@ -1609,7 +1609,7 @@ tools 2 at 130 mm,68,mill,across the blank,X=0;Y=-1140,,,
 tools 2 at 130 mm,69,mill,up,Z=87,,,
 tools 2 at 130 mm,70,change,up,Z=87,,,
 tools 2 at 130 mm,71,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,72,change,beside the disc,X=-304.071;Disc=7.981,,,
+tools 2 at 130 mm,72,change,beside the disc,X=-304.071;Disc=30.481,,,
 tools 2 at 130 mm,73,change,down,Z=40,,,
 tools 2 at 130 mm,74,change,into the clip,X=-384.071,,,
 tools 2 at 130 mm,75,change,changes hands,,gone,tool in the spindle D5.5,
@@ -1618,7 +1618,7 @@ tools 2 at 130 mm,77,change,changes hands,,put,tool D5.5,Disc
 tools 2 at 130 mm,78,change,up,Z=87,,,
 tools 2 at 130 mm,79,change,spindle to the disc,Z=87,,,
 tools 2 at 130 mm,80,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,81,change,over the tool,Disc=345.481;X=-384.071,,,
+tools 2 at 130 mm,81,change,over the tool,Disc=7.981;X=-384.071,,,
 tools 2 at 130 mm,82,change,down over the tool,Z=40,,,
 tools 2 at 130 mm,83,change,changes hands,,gone,tool D6.5,
 tools 2 at 130 mm,84,change,changes hands,,make,tool in the spindle D6.5,-384.071 425 970
@@ -1636,7 +1636,7 @@ tools 2 at 130 mm,95,mill,across the blank,X=0;Y=-1140,,,
 tools 2 at 130 mm,96,mill,up,Z=87,,,
 tools 2 at 130 mm,97,change,up,Z=87,,,
 tools 2 at 130 mm,98,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,99,change,beside the disc,X=-304.071;Disc=345.481,,,
+tools 2 at 130 mm,99,change,beside the disc,X=-304.071;Disc=7.981,,,
 tools 2 at 130 mm,100,change,down,Z=40,,,
 tools 2 at 130 mm,101,change,into the clip,X=-384.071,,,
 tools 2 at 130 mm,102,change,changes hands,,gone,tool in the spindle D6.5,
@@ -1644,11 +1644,11 @@ tools 2 at 130 mm,103,change,changes hands,,make,tool D6.5,-384.071 425 970
 tools 2 at 130 mm,104,change,changes hands,,put,tool D6.5,Disc
 tools 2 at 130 mm,105,change,up,Z=87,,,
 tools 2 at 130 mm,106,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,107,change,over the tool,Disc=300.481;X=-384.071,,,
+tools 2 at 130 mm,107,change,over the tool,Disc=322.981;X=-384.071,,,
 tools 2 at 130 mm,108,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,109,change,changes hands,,gone,tool T3,
-tools 2 at 130 mm,110,change,changes hands,,make,tool in the spindle T3,-384.071 425 970
-tools 2 at 130 mm,111,change,changes hands,,put,tool in the spindle T3,Z
+tools 2 at 130 mm,109,change,changes hands,,gone,tool T2,
+tools 2 at 130 mm,110,change,changes hands,,make,tool in the spindle T2,-384.071 425 970
+tools 2 at 130 mm,111,change,changes hands,,put,tool in the spindle T2,Z
 tools 2 at 130 mm,112,change,out of the clip,X=-304.071,,,
 tools 2 at 130 mm,113,change,up,Z=87,,,
 tools 2 at 130 mm,114,measure,bridge to the setter,X=-300;Y=-1287,,,
@@ -1661,19 +1661,19 @@ tools 2 at 130 mm,120,mill,across the blank,X=300;Y=-1040,,,
 tools 2 at 130 mm,121,mill,across the blank,X=0;Y=-1140,,,
 tools 2 at 130 mm,122,mill,up,Z=87,,,
 tools 2 at 130 mm,123,change,up,Z=87,,,
-tools 2 at 130 mm,124,change,beside the disc,X=-304.071;Disc=300.481,,,
+tools 2 at 130 mm,124,change,beside the disc,X=-304.071;Disc=322.981,,,
 tools 2 at 130 mm,125,change,down,Z=40,,,
 tools 2 at 130 mm,126,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,127,change,changes hands,,gone,tool in the spindle T3,
-tools 2 at 130 mm,128,change,changes hands,,make,tool T3,-384.071 572 970
-tools 2 at 130 mm,129,change,changes hands,,put,tool T3,Disc
+tools 2 at 130 mm,127,change,changes hands,,gone,tool in the spindle T2,
+tools 2 at 130 mm,128,change,changes hands,,make,tool T2,-384.071 572 970
+tools 2 at 130 mm,129,change,changes hands,,put,tool T2,Disc
 tools 2 at 130 mm,130,change,up,Z=87,,,
 tools 2 at 130 mm,131,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,132,change,over the tool,Disc=277.981;X=-384.071,,,
+tools 2 at 130 mm,132,change,over the tool,Disc=300.481;X=-384.071,,,
 tools 2 at 130 mm,133,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,134,change,changes hands,,gone,tool T4,
-tools 2 at 130 mm,135,change,changes hands,,make,tool in the spindle T4,-384.071 572 970
-tools 2 at 130 mm,136,change,changes hands,,put,tool in the spindle T4,Z
+tools 2 at 130 mm,134,change,changes hands,,gone,tool T3,
+tools 2 at 130 mm,135,change,changes hands,,make,tool in the spindle T3,-384.071 572 970
+tools 2 at 130 mm,136,change,changes hands,,put,tool in the spindle T3,Z
 tools 2 at 130 mm,137,change,out of the clip,X=-304.071,,,
 tools 2 at 130 mm,138,change,up,Z=87,,,
 tools 2 at 130 mm,139,measure,bridge to the setter,X=-300;Y=-1287,,,
@@ -1686,238 +1686,263 @@ tools 2 at 130 mm,145,mill,across the blank,X=300;Y=-1040,,,
 tools 2 at 130 mm,146,mill,across the blank,X=0;Y=-1140,,,
 tools 2 at 130 mm,147,mill,up,Z=87,,,
 tools 2 at 130 mm,148,change,up,Z=87,,,
-tools 2 at 130 mm,149,change,beside the disc,X=-304.071;Disc=277.981,,,
+tools 2 at 130 mm,149,change,beside the disc,X=-304.071;Disc=300.481,,,
 tools 2 at 130 mm,150,change,down,Z=40,,,
 tools 2 at 130 mm,151,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,152,change,changes hands,,gone,tool in the spindle T4,
-tools 2 at 130 mm,153,change,changes hands,,make,tool T4,-384.071 572 970
-tools 2 at 130 mm,154,change,changes hands,,put,tool T4,Disc
+tools 2 at 130 mm,152,change,changes hands,,gone,tool in the spindle T3,
+tools 2 at 130 mm,153,change,changes hands,,make,tool T3,-384.071 572 970
+tools 2 at 130 mm,154,change,changes hands,,put,tool T3,Disc
 tools 2 at 130 mm,155,change,up,Z=87,,,
 tools 2 at 130 mm,156,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,157,change,over the tool,Disc=255.481;X=-384.071,,,
+tools 2 at 130 mm,157,change,over the tool,Disc=277.981;X=-384.071,,,
 tools 2 at 130 mm,158,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,159,change,changes hands,,gone,tool T6,
-tools 2 at 130 mm,160,change,changes hands,,make,tool in the spindle T6,-384.071 572 970
-tools 2 at 130 mm,161,change,changes hands,,put,tool in the spindle T6,Z
+tools 2 at 130 mm,159,change,changes hands,,gone,tool T4,
+tools 2 at 130 mm,160,change,changes hands,,make,tool in the spindle T4,-384.071 572 970
+tools 2 at 130 mm,161,change,changes hands,,put,tool in the spindle T4,Z
 tools 2 at 130 mm,162,change,out of the clip,X=-304.071,,,
 tools 2 at 130 mm,163,change,up,Z=87,,,
 tools 2 at 130 mm,164,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,165,measure,touches it,Z=-85,,,
+tools 2 at 130 mm,165,measure,touches it,Z=-88,,,
 tools 2 at 130 mm,166,measure,up,Z=87,,,
 tools 2 at 130 mm,167,mill,to the corner,X=-300;Y=-1140,,,
-tools 2 at 130 mm,168,mill,down,Z=25,,,
-tools 2 at 130 mm,169,mill,up,Z=25,,,
+tools 2 at 130 mm,168,mill,down,Z=22,,,
+tools 2 at 130 mm,169,mill,up,Z=22,,,
 tools 2 at 130 mm,170,mill,across the blank,X=300;Y=-1040,,,
 tools 2 at 130 mm,171,mill,across the blank,X=0;Y=-1140,,,
 tools 2 at 130 mm,172,mill,up,Z=87,,,
 tools 2 at 130 mm,173,change,up,Z=87,,,
-tools 2 at 130 mm,174,change,beside the disc,X=-304.071;Disc=255.481,,,
+tools 2 at 130 mm,174,change,beside the disc,X=-304.071;Disc=277.981,,,
 tools 2 at 130 mm,175,change,down,Z=40,,,
 tools 2 at 130 mm,176,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,177,change,changes hands,,gone,tool in the spindle T6,
-tools 2 at 130 mm,178,change,changes hands,,make,tool T6,-384.071 572 970
-tools 2 at 130 mm,179,change,changes hands,,put,tool T6,Disc
+tools 2 at 130 mm,177,change,changes hands,,gone,tool in the spindle T4,
+tools 2 at 130 mm,178,change,changes hands,,make,tool T4,-384.071 572 970
+tools 2 at 130 mm,179,change,changes hands,,put,tool T4,Disc
 tools 2 at 130 mm,180,change,up,Z=87,,,
 tools 2 at 130 mm,181,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,182,change,over the tool,Disc=232.981;X=-384.071,,,
+tools 2 at 130 mm,182,change,over the tool,Disc=255.481;X=-384.071,,,
 tools 2 at 130 mm,183,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,184,change,changes hands,,gone,tool T8,
-tools 2 at 130 mm,185,change,changes hands,,make,tool in the spindle T8,-384.071 572 970
-tools 2 at 130 mm,186,change,changes hands,,put,tool in the spindle T8,Z
+tools 2 at 130 mm,184,change,changes hands,,gone,tool T6,
+tools 2 at 130 mm,185,change,changes hands,,make,tool in the spindle T6,-384.071 572 970
+tools 2 at 130 mm,186,change,changes hands,,put,tool in the spindle T6,Z
 tools 2 at 130 mm,187,change,out of the clip,X=-304.071,,,
 tools 2 at 130 mm,188,change,up,Z=87,,,
 tools 2 at 130 mm,189,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,190,measure,touches it,Z=-80,,,
+tools 2 at 130 mm,190,measure,touches it,Z=-85,,,
 tools 2 at 130 mm,191,measure,up,Z=87,,,
 tools 2 at 130 mm,192,mill,to the corner,X=-300;Y=-1140,,,
-tools 2 at 130 mm,193,mill,down,Z=30,,,
-tools 2 at 130 mm,194,mill,up,Z=30,,,
+tools 2 at 130 mm,193,mill,down,Z=25,,,
+tools 2 at 130 mm,194,mill,up,Z=25,,,
 tools 2 at 130 mm,195,mill,across the blank,X=300;Y=-1040,,,
 tools 2 at 130 mm,196,mill,across the blank,X=0;Y=-1140,,,
 tools 2 at 130 mm,197,mill,up,Z=87,,,
 tools 2 at 130 mm,198,change,up,Z=87,,,
-tools 2 at 130 mm,199,change,beside the disc,X=-304.071;Disc=232.981,,,
+tools 2 at 130 mm,199,change,beside the disc,X=-304.071;Disc=255.481,,,
 tools 2 at 130 mm,200,change,down,Z=40,,,
 tools 2 at 130 mm,201,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,202,change,changes hands,,gone,tool in the spindle T8,
-tools 2 at 130 mm,203,change,changes hands,,make,tool T8,-384.071 572 970
-tools 2 at 130 mm,204,change,changes hands,,put,tool T8,Disc
+tools 2 at 130 mm,202,change,changes hands,,gone,tool in the spindle T6,
+tools 2 at 130 mm,203,change,changes hands,,make,tool T6,-384.071 572 970
+tools 2 at 130 mm,204,change,changes hands,,put,tool T6,Disc
 tools 2 at 130 mm,205,change,up,Z=87,,,
 tools 2 at 130 mm,206,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,207,change,over the tool,Disc=210.481;X=-384.071,,,
+tools 2 at 130 mm,207,change,over the tool,Disc=232.981;X=-384.071,,,
 tools 2 at 130 mm,208,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,209,change,changes hands,,gone,tool R,
-tools 2 at 130 mm,210,change,changes hands,,make,tool in the spindle R,-384.071 572 970
-tools 2 at 130 mm,211,change,changes hands,,put,tool in the spindle R,Z
+tools 2 at 130 mm,209,change,changes hands,,gone,tool T8,
+tools 2 at 130 mm,210,change,changes hands,,make,tool in the spindle T8,-384.071 572 970
+tools 2 at 130 mm,211,change,changes hands,,put,tool in the spindle T8,Z
 tools 2 at 130 mm,212,change,out of the clip,X=-304.071,,,
 tools 2 at 130 mm,213,change,up,Z=87,,,
 tools 2 at 130 mm,214,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,215,measure,touches it,Z=-70,,,
+tools 2 at 130 mm,215,measure,touches it,Z=-80,,,
 tools 2 at 130 mm,216,measure,up,Z=87,,,
 tools 2 at 130 mm,217,mill,to the corner,X=-300;Y=-1140,,,
-tools 2 at 130 mm,218,mill,down,Z=40,,,
-tools 2 at 130 mm,219,mill,up,Z=40,,,
+tools 2 at 130 mm,218,mill,down,Z=30,,,
+tools 2 at 130 mm,219,mill,up,Z=30,,,
 tools 2 at 130 mm,220,mill,across the blank,X=300;Y=-1040,,,
 tools 2 at 130 mm,221,mill,across the blank,X=0;Y=-1140,,,
 tools 2 at 130 mm,222,mill,up,Z=87,,,
 tools 2 at 130 mm,223,change,up,Z=87,,,
-tools 2 at 130 mm,224,change,beside the disc,X=-304.071;Disc=210.481,,,
+tools 2 at 130 mm,224,change,beside the disc,X=-304.071;Disc=232.981,,,
 tools 2 at 130 mm,225,change,down,Z=40,,,
 tools 2 at 130 mm,226,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,227,change,changes hands,,gone,tool in the spindle R,
-tools 2 at 130 mm,228,change,changes hands,,make,tool R,-384.071 572 970
-tools 2 at 130 mm,229,change,changes hands,,put,tool R,Disc
+tools 2 at 130 mm,227,change,changes hands,,gone,tool in the spindle T8,
+tools 2 at 130 mm,228,change,changes hands,,make,tool T8,-384.071 572 970
+tools 2 at 130 mm,229,change,changes hands,,put,tool T8,Disc
 tools 2 at 130 mm,230,change,up,Z=87,,,
 tools 2 at 130 mm,231,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,232,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,233,change,over the tool,Disc=187.981;X=-384.071,,,
-tools 2 at 130 mm,234,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,235,change,changes hands,,gone,tool B,
-tools 2 at 130 mm,236,change,changes hands,,make,tool in the spindle B,-384.071 425 970
-tools 2 at 130 mm,237,change,changes hands,,put,tool in the spindle B,Z
-tools 2 at 130 mm,238,change,out of the clip,X=-304.071,,,
-tools 2 at 130 mm,239,change,up,Z=87,,,
-tools 2 at 130 mm,240,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,241,measure,touches it,Z=-60,,,
-tools 2 at 130 mm,242,measure,up,Z=87,,,
-tools 2 at 130 mm,243,mill,to the corner,X=-300;Y=-1140,,,
-tools 2 at 130 mm,244,mill,down,Z=50,,,
-tools 2 at 130 mm,245,mill,up,Z=50,,,
-tools 2 at 130 mm,246,mill,across the blank,X=300;Y=1200,,,
-tools 2 at 130 mm,247,mill,across the blank,X=0;Y=30,,,
-tools 2 at 130 mm,248,mill,across the blank,X=-300;Y=1200,,,
-tools 2 at 130 mm,249,mill,up,Z=87,,,
-tools 2 at 130 mm,250,change,up,Z=87,,,
-tools 2 at 130 mm,251,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,252,change,beside the disc,X=-304.071;Disc=187.981,,,
-tools 2 at 130 mm,253,change,down,Z=40,,,
-tools 2 at 130 mm,254,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,255,change,changes hands,,gone,tool in the spindle B,
-tools 2 at 130 mm,256,change,changes hands,,make,tool B,-384.071 425 970
-tools 2 at 130 mm,257,change,changes hands,,put,tool B,Disc
-tools 2 at 130 mm,258,change,up,Z=87,,,
-tools 2 at 130 mm,259,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,260,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,261,change,over the tool,Disc=165.481;X=-384.071,,,
-tools 2 at 130 mm,262,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,263,change,changes hands,,gone,tool P,
-tools 2 at 130 mm,264,change,changes hands,,make,tool in the spindle P,-384.071 425 970
-tools 2 at 130 mm,265,change,changes hands,,put,tool in the spindle P,Z
-tools 2 at 130 mm,266,change,out of the clip,X=-304.071,,,
-tools 2 at 130 mm,267,change,up,Z=87,,,
-tools 2 at 130 mm,268,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,269,measure,touches it,Z=-60,,,
-tools 2 at 130 mm,270,measure,up,Z=87,,,
-tools 2 at 130 mm,271,mill,to the corner,X=-300;Y=-1140,,,
-tools 2 at 130 mm,272,mill,down,Z=50,,,
-tools 2 at 130 mm,273,mill,up,Z=50,,,
-tools 2 at 130 mm,274,mill,across the blank,X=300;Y=-1040,,,
-tools 2 at 130 mm,275,mill,across the blank,X=0;Y=-1140,,,
-tools 2 at 130 mm,276,mill,up,Z=87,,,
-tools 2 at 130 mm,277,change,up,Z=87,,,
-tools 2 at 130 mm,278,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,279,change,beside the disc,X=-304.071;Disc=165.481,,,
-tools 2 at 130 mm,280,change,down,Z=40,,,
-tools 2 at 130 mm,281,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,282,change,changes hands,,gone,tool in the spindle P,
-tools 2 at 130 mm,283,change,changes hands,,make,tool P,-384.071 425 970
-tools 2 at 130 mm,284,change,changes hands,,put,tool P,Disc
-tools 2 at 130 mm,285,change,up,Z=87,,,
-tools 2 at 130 mm,286,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,287,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,288,change,over the tool,Disc=97.981;X=-384.071,,,
-tools 2 at 130 mm,289,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,290,change,changes hands,,gone,tool E6L,
-tools 2 at 130 mm,291,change,changes hands,,make,tool in the spindle E6L,-384.071 425 970
-tools 2 at 130 mm,292,change,changes hands,,put,tool in the spindle E6L,Z
-tools 2 at 130 mm,293,change,out of the clip,X=-304.071,,,
-tools 2 at 130 mm,294,change,up,Z=87,,,
-tools 2 at 130 mm,295,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,296,measure,touches it,Z=-54,,,
-tools 2 at 130 mm,297,measure,up,Z=87,,,
-tools 2 at 130 mm,298,mill,to the corner,X=-303.6;Y=-1143.6,,,
-tools 2 at 130 mm,299,mill,down,Z=56,,,
-tools 2 at 130 mm,300,mill,down beside the blank,Z=4,,,
-tools 2 at 130 mm,301,mill,round the blank,X=303.6;Y=-1143.6,,,
-tools 2 at 130 mm,302,mill,round the blank,X=-303.6;Y=-1143.6,,,
-tools 2 at 130 mm,303,mill,up,Z=56,,,
-tools 2 at 130 mm,304,mill,across the blank,X=300;Y=-1040,,,
-tools 2 at 130 mm,305,mill,across the blank,X=0;Y=-1140,,,
-tools 2 at 130 mm,306,mill,up,Z=87,,,
-tools 2 at 130 mm,307,change,up,Z=87,,,
-tools 2 at 130 mm,308,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,309,change,beside the disc,X=-304.071;Disc=97.981,,,
-tools 2 at 130 mm,310,change,down,Z=40,,,
-tools 2 at 130 mm,311,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,312,change,changes hands,,gone,tool in the spindle E6L,
-tools 2 at 130 mm,313,change,changes hands,,make,tool E6L,-384.071 425 970
-tools 2 at 130 mm,314,change,changes hands,,put,tool E6L,Disc
-tools 2 at 130 mm,315,change,up,Z=87,,,
-tools 2 at 130 mm,316,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,317,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,318,change,over the tool,Disc=75.481;X=-384.071,,,
-tools 2 at 130 mm,319,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,320,change,changes hands,,gone,tool E4L,
-tools 2 at 130 mm,321,change,changes hands,,make,tool in the spindle E4L,-384.071 425 970
-tools 2 at 130 mm,322,change,changes hands,,put,tool in the spindle E4L,Z
-tools 2 at 130 mm,323,change,out of the clip,X=-304.071,,,
-tools 2 at 130 mm,324,change,up,Z=87,,,
-tools 2 at 130 mm,325,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,326,measure,touches it,Z=-64,,,
-tools 2 at 130 mm,327,measure,up,Z=87,,,
-tools 2 at 130 mm,328,mill,to the corner,X=-302.6;Y=-1142.6,,,
-tools 2 at 130 mm,329,mill,down,Z=46,,,
-tools 2 at 130 mm,330,mill,down beside the blank,Z=4,,,
-tools 2 at 130 mm,331,mill,round the blank,X=302.6;Y=-1142.6,,,
-tools 2 at 130 mm,332,mill,round the blank,X=-302.6;Y=-1142.6,,,
-tools 2 at 130 mm,333,mill,up,Z=46,,,
-tools 2 at 130 mm,334,mill,across the blank,X=300;Y=-1040,,,
-tools 2 at 130 mm,335,mill,across the blank,X=0;Y=-1140,,,
-tools 2 at 130 mm,336,mill,up,Z=87,,,
-tools 2 at 130 mm,337,change,up,Z=87,,,
-tools 2 at 130 mm,338,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,339,change,beside the disc,X=-304.071;Disc=75.481,,,
-tools 2 at 130 mm,340,change,down,Z=40,,,
-tools 2 at 130 mm,341,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,342,change,changes hands,,gone,tool in the spindle E4L,
-tools 2 at 130 mm,343,change,changes hands,,make,tool E4L,-384.071 425 970
-tools 2 at 130 mm,344,change,changes hands,,put,tool E4L,Disc
-tools 2 at 130 mm,345,change,up,Z=87,,,
-tools 2 at 130 mm,346,change,spindle to the disc,Z=87,,,
-tools 2 at 130 mm,347,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,348,change,over the tool,Disc=52.981;X=-384.071,,,
-tools 2 at 130 mm,349,change,down over the tool,Z=40,,,
-tools 2 at 130 mm,350,change,changes hands,,gone,tool D8S,
-tools 2 at 130 mm,351,change,changes hands,,make,tool in the spindle D8S,-384.071 425 970
-tools 2 at 130 mm,352,change,changes hands,,put,tool in the spindle D8S,Z
-tools 2 at 130 mm,353,change,out of the clip,X=-304.071,,,
-tools 2 at 130 mm,354,change,up,Z=87,,,
-tools 2 at 130 mm,355,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 130 mm,356,measure,touches it,Z=-38,,,
-tools 2 at 130 mm,357,measure,up,Z=87,,,
-tools 2 at 130 mm,358,mill,to the corner,X=-300;Y=-1140,,,
-tools 2 at 130 mm,359,mill,down,Z=72,,,
-tools 2 at 130 mm,360,mill,up,Z=72,,,
-tools 2 at 130 mm,361,mill,across the blank,X=300;Y=-1040,,,
-tools 2 at 130 mm,362,mill,across the blank,X=0;Y=-1140,,,
-tools 2 at 130 mm,363,mill,up,Z=87,,,
-tools 2 at 130 mm,364,change,up,Z=87,,,
-tools 2 at 130 mm,365,change,bridge to the front,Y=-1287,,,
-tools 2 at 130 mm,366,change,beside the disc,X=-304.071;Disc=52.981,,,
-tools 2 at 130 mm,367,change,down,Z=40,,,
-tools 2 at 130 mm,368,change,into the clip,X=-384.071,,,
-tools 2 at 130 mm,369,change,changes hands,,gone,tool in the spindle D8S,
-tools 2 at 130 mm,370,change,changes hands,,make,tool D8S,-384.071 425 970
-tools 2 at 130 mm,371,change,changes hands,,put,tool D8S,Disc
-tools 2 at 130 mm,372,change,up,Z=87,,,
-tools 2 at 120 mm,1,store,stands ready,,make,tool D5,-365 1642 970
-tools 2 at 120 mm,2,store,stands ready,,put,tool D5,Disc
-tools 2 at 120 mm,3,store,stands ready,,make,tool D5.5,-375.505 1694.81 970
-tools 2 at 120 mm,4,store,stands ready,,put,tool D5.5,Disc
-tools 2 at 120 mm,5,store,stands ready,,make,tool D6.5,-405.419 1739.58 970
-tools 2 at 120 mm,6,store,stands ready,,put,tool D6.5,Disc
-tools 2 at 120 mm,7,store,stands ready,,make,tool D8,-450.19 1769.5 970
-tools 2 at 120 mm,8,store,stands ready,,put,tool D8,Disc
+tools 2 at 130 mm,232,change,over the tool,Disc=210.481;X=-384.071,,,
+tools 2 at 130 mm,233,change,down over the tool,Z=40,,,
+tools 2 at 130 mm,234,change,changes hands,,gone,tool R,
+tools 2 at 130 mm,235,change,changes hands,,make,tool in the spindle R,-384.071 572 970
+tools 2 at 130 mm,236,change,changes hands,,put,tool in the spindle R,Z
+tools 2 at 130 mm,237,change,out of the clip,X=-304.071,,,
+tools 2 at 130 mm,238,change,up,Z=87,,,
+tools 2 at 130 mm,239,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 130 mm,240,measure,touches it,Z=-70,,,
+tools 2 at 130 mm,241,measure,up,Z=87,,,
+tools 2 at 130 mm,242,mill,to the corner,X=-300;Y=-1140,,,
+tools 2 at 130 mm,243,mill,down,Z=40,,,
+tools 2 at 130 mm,244,mill,up,Z=40,,,
+tools 2 at 130 mm,245,mill,across the blank,X=300;Y=-1040,,,
+tools 2 at 130 mm,246,mill,across the blank,X=0;Y=-1140,,,
+tools 2 at 130 mm,247,mill,up,Z=87,,,
+tools 2 at 130 mm,248,change,up,Z=87,,,
+tools 2 at 130 mm,249,change,beside the disc,X=-304.071;Disc=210.481,,,
+tools 2 at 130 mm,250,change,down,Z=40,,,
+tools 2 at 130 mm,251,change,into the clip,X=-384.071,,,
+tools 2 at 130 mm,252,change,changes hands,,gone,tool in the spindle R,
+tools 2 at 130 mm,253,change,changes hands,,make,tool R,-384.071 572 970
+tools 2 at 130 mm,254,change,changes hands,,put,tool R,Disc
+tools 2 at 130 mm,255,change,up,Z=87,,,
+tools 2 at 130 mm,256,change,spindle to the disc,Z=87,,,
+tools 2 at 130 mm,257,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,258,change,over the tool,Disc=187.981;X=-384.071,,,
+tools 2 at 130 mm,259,change,down over the tool,Z=40,,,
+tools 2 at 130 mm,260,change,changes hands,,gone,tool B,
+tools 2 at 130 mm,261,change,changes hands,,make,tool in the spindle B,-384.071 425 970
+tools 2 at 130 mm,262,change,changes hands,,put,tool in the spindle B,Z
+tools 2 at 130 mm,263,change,out of the clip,X=-304.071,,,
+tools 2 at 130 mm,264,change,up,Z=87,,,
+tools 2 at 130 mm,265,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 130 mm,266,measure,touches it,Z=-60,,,
+tools 2 at 130 mm,267,measure,up,Z=87,,,
+tools 2 at 130 mm,268,mill,to the corner,X=-300;Y=-1140,,,
+tools 2 at 130 mm,269,mill,down,Z=50,,,
+tools 2 at 130 mm,270,mill,up,Z=50,,,
+tools 2 at 130 mm,271,mill,across the blank,X=300;Y=1200,,,
+tools 2 at 130 mm,272,mill,across the blank,X=0;Y=30,,,
+tools 2 at 130 mm,273,mill,across the blank,X=-300;Y=1200,,,
+tools 2 at 130 mm,274,mill,up,Z=87,,,
+tools 2 at 130 mm,275,change,up,Z=87,,,
+tools 2 at 130 mm,276,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,277,change,beside the disc,X=-304.071;Disc=187.981,,,
+tools 2 at 130 mm,278,change,down,Z=40,,,
+tools 2 at 130 mm,279,change,into the clip,X=-384.071,,,
+tools 2 at 130 mm,280,change,changes hands,,gone,tool in the spindle B,
+tools 2 at 130 mm,281,change,changes hands,,make,tool B,-384.071 425 970
+tools 2 at 130 mm,282,change,changes hands,,put,tool B,Disc
+tools 2 at 130 mm,283,change,up,Z=87,,,
+tools 2 at 130 mm,284,change,spindle to the disc,Z=87,,,
+tools 2 at 130 mm,285,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,286,change,over the tool,Disc=165.481;X=-384.071,,,
+tools 2 at 130 mm,287,change,down over the tool,Z=40,,,
+tools 2 at 130 mm,288,change,changes hands,,gone,tool P,
+tools 2 at 130 mm,289,change,changes hands,,make,tool in the spindle P,-384.071 425 970
+tools 2 at 130 mm,290,change,changes hands,,put,tool in the spindle P,Z
+tools 2 at 130 mm,291,change,out of the clip,X=-304.071,,,
+tools 2 at 130 mm,292,change,up,Z=87,,,
+tools 2 at 130 mm,293,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 130 mm,294,measure,touches it,Z=-60,,,
+tools 2 at 130 mm,295,measure,up,Z=87,,,
+tools 2 at 130 mm,296,mill,to the corner,X=-300;Y=-1140,,,
+tools 2 at 130 mm,297,mill,down,Z=50,,,
+tools 2 at 130 mm,298,mill,up,Z=50,,,
+tools 2 at 130 mm,299,mill,across the blank,X=300;Y=-1040,,,
+tools 2 at 130 mm,300,mill,across the blank,X=0;Y=-1140,,,
+tools 2 at 130 mm,301,mill,up,Z=87,,,
+tools 2 at 130 mm,302,change,up,Z=87,,,
+tools 2 at 130 mm,303,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,304,change,beside the disc,X=-304.071;Disc=165.481,,,
+tools 2 at 130 mm,305,change,down,Z=40,,,
+tools 2 at 130 mm,306,change,into the clip,X=-384.071,,,
+tools 2 at 130 mm,307,change,changes hands,,gone,tool in the spindle P,
+tools 2 at 130 mm,308,change,changes hands,,make,tool P,-384.071 425 970
+tools 2 at 130 mm,309,change,changes hands,,put,tool P,Disc
+tools 2 at 130 mm,310,change,up,Z=87,,,
+tools 2 at 130 mm,311,change,spindle to the disc,Z=87,,,
+tools 2 at 130 mm,312,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,313,change,over the tool,Disc=97.981;X=-384.071,,,
+tools 2 at 130 mm,314,change,down over the tool,Z=40,,,
+tools 2 at 130 mm,315,change,changes hands,,gone,tool E6L,
+tools 2 at 130 mm,316,change,changes hands,,make,tool in the spindle E6L,-384.071 425 970
+tools 2 at 130 mm,317,change,changes hands,,put,tool in the spindle E6L,Z
+tools 2 at 130 mm,318,change,out of the clip,X=-304.071,,,
+tools 2 at 130 mm,319,change,up,Z=87,,,
+tools 2 at 130 mm,320,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 130 mm,321,measure,touches it,Z=-54,,,
+tools 2 at 130 mm,322,measure,up,Z=87,,,
+tools 2 at 130 mm,323,mill,to the corner,X=-303.6;Y=-1143.6,,,
+tools 2 at 130 mm,324,mill,down,Z=56,,,
+tools 2 at 130 mm,325,mill,down beside the blank,Z=4,,,
+tools 2 at 130 mm,326,mill,round the blank,X=303.6;Y=-1143.6,,,
+tools 2 at 130 mm,327,mill,round the blank,X=-303.6;Y=-1143.6,,,
+tools 2 at 130 mm,328,mill,up,Z=56,,,
+tools 2 at 130 mm,329,mill,across the blank,X=300;Y=-1040,,,
+tools 2 at 130 mm,330,mill,across the blank,X=0;Y=-1140,,,
+tools 2 at 130 mm,331,mill,up,Z=87,,,
+tools 2 at 130 mm,332,change,up,Z=87,,,
+tools 2 at 130 mm,333,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,334,change,beside the disc,X=-304.071;Disc=97.981,,,
+tools 2 at 130 mm,335,change,down,Z=40,,,
+tools 2 at 130 mm,336,change,into the clip,X=-384.071,,,
+tools 2 at 130 mm,337,change,changes hands,,gone,tool in the spindle E6L,
+tools 2 at 130 mm,338,change,changes hands,,make,tool E6L,-384.071 425 970
+tools 2 at 130 mm,339,change,changes hands,,put,tool E6L,Disc
+tools 2 at 130 mm,340,change,up,Z=87,,,
+tools 2 at 130 mm,341,change,spindle to the disc,Z=87,,,
+tools 2 at 130 mm,342,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,343,change,over the tool,Disc=75.481;X=-384.071,,,
+tools 2 at 130 mm,344,change,down over the tool,Z=40,,,
+tools 2 at 130 mm,345,change,changes hands,,gone,tool E4L,
+tools 2 at 130 mm,346,change,changes hands,,make,tool in the spindle E4L,-384.071 425 970
+tools 2 at 130 mm,347,change,changes hands,,put,tool in the spindle E4L,Z
+tools 2 at 130 mm,348,change,out of the clip,X=-304.071,,,
+tools 2 at 130 mm,349,change,up,Z=87,,,
+tools 2 at 130 mm,350,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 130 mm,351,measure,touches it,Z=-64,,,
+tools 2 at 130 mm,352,measure,up,Z=87,,,
+tools 2 at 130 mm,353,mill,to the corner,X=-302.6;Y=-1142.6,,,
+tools 2 at 130 mm,354,mill,down,Z=46,,,
+tools 2 at 130 mm,355,mill,down beside the blank,Z=4,,,
+tools 2 at 130 mm,356,mill,round the blank,X=302.6;Y=-1142.6,,,
+tools 2 at 130 mm,357,mill,round the blank,X=-302.6;Y=-1142.6,,,
+tools 2 at 130 mm,358,mill,up,Z=46,,,
+tools 2 at 130 mm,359,mill,across the blank,X=300;Y=-1040,,,
+tools 2 at 130 mm,360,mill,across the blank,X=0;Y=-1140,,,
+tools 2 at 130 mm,361,mill,up,Z=87,,,
+tools 2 at 130 mm,362,change,up,Z=87,,,
+tools 2 at 130 mm,363,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,364,change,beside the disc,X=-304.071;Disc=75.481,,,
+tools 2 at 130 mm,365,change,down,Z=40,,,
+tools 2 at 130 mm,366,change,into the clip,X=-384.071,,,
+tools 2 at 130 mm,367,change,changes hands,,gone,tool in the spindle E4L,
+tools 2 at 130 mm,368,change,changes hands,,make,tool E4L,-384.071 425 970
+tools 2 at 130 mm,369,change,changes hands,,put,tool E4L,Disc
+tools 2 at 130 mm,370,change,up,Z=87,,,
+tools 2 at 130 mm,371,change,spindle to the disc,Z=87,,,
+tools 2 at 130 mm,372,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,373,change,over the tool,Disc=52.981;X=-384.071,,,
+tools 2 at 130 mm,374,change,down over the tool,Z=40,,,
+tools 2 at 130 mm,375,change,changes hands,,gone,tool D8S,
+tools 2 at 130 mm,376,change,changes hands,,make,tool in the spindle D8S,-384.071 425 970
+tools 2 at 130 mm,377,change,changes hands,,put,tool in the spindle D8S,Z
+tools 2 at 130 mm,378,change,out of the clip,X=-304.071,,,
+tools 2 at 130 mm,379,change,up,Z=87,,,
+tools 2 at 130 mm,380,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 130 mm,381,measure,touches it,Z=-38,,,
+tools 2 at 130 mm,382,measure,up,Z=87,,,
+tools 2 at 130 mm,383,mill,to the corner,X=-300;Y=-1140,,,
+tools 2 at 130 mm,384,mill,down,Z=72,,,
+tools 2 at 130 mm,385,mill,up,Z=72,,,
+tools 2 at 130 mm,386,mill,across the blank,X=300;Y=-1040,,,
+tools 2 at 130 mm,387,mill,across the blank,X=0;Y=-1140,,,
+tools 2 at 130 mm,388,mill,up,Z=87,,,
+tools 2 at 130 mm,389,change,up,Z=87,,,
+tools 2 at 130 mm,390,change,bridge to the front,Y=-1287,,,
+tools 2 at 130 mm,391,change,beside the disc,X=-304.071;Disc=52.981,,,
+tools 2 at 130 mm,392,change,down,Z=40,,,
+tools 2 at 130 mm,393,change,into the clip,X=-384.071,,,
+tools 2 at 130 mm,394,change,changes hands,,gone,tool in the spindle D8S,
+tools 2 at 130 mm,395,change,changes hands,,make,tool D8S,-384.071 425 970
+tools 2 at 130 mm,396,change,changes hands,,put,tool D8S,Disc
+tools 2 at 130 mm,397,change,up,Z=87,,,
+tools 2 at 120 mm,1,store,stands ready,,make,tool D5.5,-365 1642 970
+tools 2 at 120 mm,2,store,stands ready,,put,tool D5.5,Disc
+tools 2 at 120 mm,3,store,stands ready,,make,tool D6.5,-375.505 1694.81 970
+tools 2 at 120 mm,4,store,stands ready,,put,tool D6.5,Disc
+tools 2 at 120 mm,5,store,stands ready,,make,tool D8,-405.419 1739.58 970
+tools 2 at 120 mm,6,store,stands ready,,put,tool D8,Disc
+tools 2 at 120 mm,7,store,stands ready,,make,tool T2,-450.19 1769.5 970
+tools 2 at 120 mm,8,store,stands ready,,put,tool T2,Disc
 tools 2 at 120 mm,9,store,stands ready,,make,tool T3,-503 1780 970
 tools 2 at 120 mm,10,store,stands ready,,put,tool T3,Disc
 tools 2 at 120 mm,11,store,stands ready,,make,tool T4,-555.81 1769.5 970
@@ -1965,17 +1990,17 @@ tools 2 at 120 mm,52,change,spindle to the disc,Z=87,,,
 tools 2 at 120 mm,53,change,bridge to the front,Y=-1287,,,
 tools 2 at 120 mm,54,change,over the tool,Disc=30.481;X=-384.071,,,
 tools 2 at 120 mm,55,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,56,change,changes hands,,gone,tool D5,
-tools 2 at 120 mm,57,change,changes hands,,make,tool in the spindle D5,-384.071 425 970
-tools 2 at 120 mm,58,change,changes hands,,put,tool in the spindle D5,Z
+tools 2 at 120 mm,56,change,changes hands,,gone,tool D5.5,
+tools 2 at 120 mm,57,change,changes hands,,make,tool in the spindle D5.5,-384.071 425 970
+tools 2 at 120 mm,58,change,changes hands,,put,tool in the spindle D5.5,Z
 tools 2 at 120 mm,59,change,out of the clip,X=-304.071,,,
 tools 2 at 120 mm,60,change,up,Z=87,,,
 tools 2 at 120 mm,61,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,62,measure,touches it,Z=-15,,,
+tools 2 at 120 mm,62,measure,touches it,Z=-38,,,
 tools 2 at 120 mm,63,measure,up,Z=87,,,
 tools 2 at 120 mm,64,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,65,mill,down,Z=85,,,
-tools 2 at 120 mm,66,mill,up,Z=85,,,
+tools 2 at 120 mm,65,mill,down,Z=62,,,
+tools 2 at 120 mm,66,mill,up,Z=62,,,
 tools 2 at 120 mm,67,mill,across the blank,X=300;Y=-1100,,,
 tools 2 at 120 mm,68,mill,across the blank,X=0;Y=-1200,,,
 tools 2 at 120 mm,69,mill,up,Z=87,,,
@@ -1984,25 +2009,25 @@ tools 2 at 120 mm,71,change,bridge to the front,Y=-1287,,,
 tools 2 at 120 mm,72,change,beside the disc,X=-304.071;Disc=30.481,,,
 tools 2 at 120 mm,73,change,down,Z=40,,,
 tools 2 at 120 mm,74,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,75,change,changes hands,,gone,tool in the spindle D5,
-tools 2 at 120 mm,76,change,changes hands,,make,tool D5,-384.071 425 970
-tools 2 at 120 mm,77,change,changes hands,,put,tool D5,Disc
+tools 2 at 120 mm,75,change,changes hands,,gone,tool in the spindle D5.5,
+tools 2 at 120 mm,76,change,changes hands,,make,tool D5.5,-384.071 425 970
+tools 2 at 120 mm,77,change,changes hands,,put,tool D5.5,Disc
 tools 2 at 120 mm,78,change,up,Z=87,,,
 tools 2 at 120 mm,79,change,spindle to the disc,Z=87,,,
 tools 2 at 120 mm,80,change,bridge to the front,Y=-1287,,,
 tools 2 at 120 mm,81,change,over the tool,Disc=7.981;X=-384.071,,,
 tools 2 at 120 mm,82,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,83,change,changes hands,,gone,tool D5.5,
-tools 2 at 120 mm,84,change,changes hands,,make,tool in the spindle D5.5,-384.071 425 970
-tools 2 at 120 mm,85,change,changes hands,,put,tool in the spindle D5.5,Z
+tools 2 at 120 mm,83,change,changes hands,,gone,tool D6.5,
+tools 2 at 120 mm,84,change,changes hands,,make,tool in the spindle D6.5,-384.071 425 970
+tools 2 at 120 mm,85,change,changes hands,,put,tool in the spindle D6.5,Z
 tools 2 at 120 mm,86,change,out of the clip,X=-304.071,,,
 tools 2 at 120 mm,87,change,up,Z=87,,,
 tools 2 at 120 mm,88,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,89,measure,touches it,Z=-38,,,
+tools 2 at 120 mm,89,measure,touches it,Z=-30,,,
 tools 2 at 120 mm,90,measure,up,Z=87,,,
 tools 2 at 120 mm,91,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,92,mill,down,Z=62,,,
-tools 2 at 120 mm,93,mill,up,Z=62,,,
+tools 2 at 120 mm,92,mill,down,Z=70,,,
+tools 2 at 120 mm,93,mill,up,Z=70,,,
 tools 2 at 120 mm,94,mill,across the blank,X=300;Y=-1100,,,
 tools 2 at 120 mm,95,mill,across the blank,X=0;Y=-1200,,,
 tools 2 at 120 mm,96,mill,up,Z=87,,,
@@ -2011,306 +2036,304 @@ tools 2 at 120 mm,98,change,bridge to the front,Y=-1287,,,
 tools 2 at 120 mm,99,change,beside the disc,X=-304.071;Disc=7.981,,,
 tools 2 at 120 mm,100,change,down,Z=40,,,
 tools 2 at 120 mm,101,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,102,change,changes hands,,gone,tool in the spindle D5.5,
-tools 2 at 120 mm,103,change,changes hands,,make,tool D5.5,-384.071 425 970
-tools 2 at 120 mm,104,change,changes hands,,put,tool D5.5,Disc
+tools 2 at 120 mm,102,change,changes hands,,gone,tool in the spindle D6.5,
+tools 2 at 120 mm,103,change,changes hands,,make,tool D6.5,-384.071 425 970
+tools 2 at 120 mm,104,change,changes hands,,put,tool D6.5,Disc
 tools 2 at 120 mm,105,change,up,Z=87,,,
 tools 2 at 120 mm,106,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,107,change,bridge to the front,Y=-1287,,,
-tools 2 at 120 mm,108,change,over the tool,Disc=345.481;X=-384.071,,,
-tools 2 at 120 mm,109,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,110,change,changes hands,,gone,tool D6.5,
-tools 2 at 120 mm,111,change,changes hands,,make,tool in the spindle D6.5,-384.071 425 970
-tools 2 at 120 mm,112,change,changes hands,,put,tool in the spindle D6.5,Z
-tools 2 at 120 mm,113,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,114,change,up,Z=87,,,
-tools 2 at 120 mm,115,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,116,measure,touches it,Z=-30,,,
-tools 2 at 120 mm,117,measure,up,Z=87,,,
-tools 2 at 120 mm,118,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,119,mill,down,Z=70,,,
-tools 2 at 120 mm,120,mill,up,Z=70,,,
-tools 2 at 120 mm,121,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,122,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,123,mill,up,Z=87,,,
-tools 2 at 120 mm,124,change,up,Z=87,,,
-tools 2 at 120 mm,125,change,bridge to the front,Y=-1287,,,
-tools 2 at 120 mm,126,change,beside the disc,X=-304.071;Disc=345.481,,,
-tools 2 at 120 mm,127,change,down,Z=40,,,
-tools 2 at 120 mm,128,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,129,change,changes hands,,gone,tool in the spindle D6.5,
-tools 2 at 120 mm,130,change,changes hands,,make,tool D6.5,-384.071 425 970
-tools 2 at 120 mm,131,change,changes hands,,put,tool D6.5,Disc
-tools 2 at 120 mm,132,change,up,Z=87,,,
-tools 2 at 120 mm,133,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,134,change,over the tool,Disc=300.481;X=-384.071,,,
-tools 2 at 120 mm,135,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,136,change,changes hands,,gone,tool T3,
-tools 2 at 120 mm,137,change,changes hands,,make,tool in the spindle T3,-384.071 425 970
-tools 2 at 120 mm,138,change,changes hands,,put,tool in the spindle T3,Z
-tools 2 at 120 mm,139,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,140,change,up,Z=87,,,
-tools 2 at 120 mm,141,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,142,measure,touches it,Z=-88,,,
-tools 2 at 120 mm,143,measure,up,Z=87,,,
-tools 2 at 120 mm,144,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,145,mill,down,Z=12,,,
-tools 2 at 120 mm,146,mill,up,Z=12,,,
-tools 2 at 120 mm,147,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,148,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,149,mill,up,Z=87,,,
-tools 2 at 120 mm,150,change,up,Z=87,,,
-tools 2 at 120 mm,151,change,beside the disc,X=-304.071;Disc=300.481,,,
-tools 2 at 120 mm,152,change,down,Z=40,,,
-tools 2 at 120 mm,153,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,154,change,changes hands,,gone,tool in the spindle T3,
-tools 2 at 120 mm,155,change,changes hands,,make,tool T3,-384.071 512 970
-tools 2 at 120 mm,156,change,changes hands,,put,tool T3,Disc
-tools 2 at 120 mm,157,change,up,Z=87,,,
-tools 2 at 120 mm,158,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,159,change,over the tool,Disc=277.981;X=-384.071,,,
-tools 2 at 120 mm,160,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,161,change,changes hands,,gone,tool T4,
-tools 2 at 120 mm,162,change,changes hands,,make,tool in the spindle T4,-384.071 512 970
-tools 2 at 120 mm,163,change,changes hands,,put,tool in the spindle T4,Z
-tools 2 at 120 mm,164,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,165,change,up,Z=87,,,
-tools 2 at 120 mm,166,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,167,measure,touches it,Z=-88,,,
-tools 2 at 120 mm,168,measure,up,Z=87,,,
-tools 2 at 120 mm,169,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,170,mill,down,Z=12,,,
-tools 2 at 120 mm,171,mill,up,Z=12,,,
-tools 2 at 120 mm,172,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,173,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,174,mill,up,Z=87,,,
-tools 2 at 120 mm,175,change,up,Z=87,,,
-tools 2 at 120 mm,176,change,beside the disc,X=-304.071;Disc=277.981,,,
-tools 2 at 120 mm,177,change,down,Z=40,,,
-tools 2 at 120 mm,178,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,179,change,changes hands,,gone,tool in the spindle T4,
-tools 2 at 120 mm,180,change,changes hands,,make,tool T4,-384.071 512 970
-tools 2 at 120 mm,181,change,changes hands,,put,tool T4,Disc
-tools 2 at 120 mm,182,change,up,Z=87,,,
-tools 2 at 120 mm,183,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,184,change,over the tool,Disc=255.481;X=-384.071,,,
-tools 2 at 120 mm,185,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,186,change,changes hands,,gone,tool T6,
-tools 2 at 120 mm,187,change,changes hands,,make,tool in the spindle T6,-384.071 512 970
-tools 2 at 120 mm,188,change,changes hands,,put,tool in the spindle T6,Z
-tools 2 at 120 mm,189,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,190,change,up,Z=87,,,
-tools 2 at 120 mm,191,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,192,measure,touches it,Z=-85,,,
-tools 2 at 120 mm,193,measure,up,Z=87,,,
-tools 2 at 120 mm,194,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,195,mill,down,Z=15,,,
-tools 2 at 120 mm,196,mill,up,Z=15,,,
-tools 2 at 120 mm,197,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,198,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,199,mill,up,Z=87,,,
-tools 2 at 120 mm,200,change,up,Z=87,,,
-tools 2 at 120 mm,201,change,beside the disc,X=-304.071;Disc=255.481,,,
-tools 2 at 120 mm,202,change,down,Z=40,,,
-tools 2 at 120 mm,203,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,204,change,changes hands,,gone,tool in the spindle T6,
-tools 2 at 120 mm,205,change,changes hands,,make,tool T6,-384.071 512 970
-tools 2 at 120 mm,206,change,changes hands,,put,tool T6,Disc
-tools 2 at 120 mm,207,change,up,Z=87,,,
-tools 2 at 120 mm,208,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,209,change,over the tool,Disc=232.981;X=-384.071,,,
-tools 2 at 120 mm,210,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,211,change,changes hands,,gone,tool T8,
-tools 2 at 120 mm,212,change,changes hands,,make,tool in the spindle T8,-384.071 512 970
-tools 2 at 120 mm,213,change,changes hands,,put,tool in the spindle T8,Z
-tools 2 at 120 mm,214,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,215,change,up,Z=87,,,
-tools 2 at 120 mm,216,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,217,measure,touches it,Z=-80,,,
-tools 2 at 120 mm,218,measure,up,Z=87,,,
-tools 2 at 120 mm,219,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,220,mill,down,Z=20,,,
-tools 2 at 120 mm,221,mill,up,Z=20,,,
-tools 2 at 120 mm,222,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,223,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,224,mill,up,Z=87,,,
-tools 2 at 120 mm,225,change,up,Z=87,,,
-tools 2 at 120 mm,226,change,beside the disc,X=-304.071;Disc=232.981,,,
-tools 2 at 120 mm,227,change,down,Z=40,,,
-tools 2 at 120 mm,228,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,229,change,changes hands,,gone,tool in the spindle T8,
-tools 2 at 120 mm,230,change,changes hands,,make,tool T8,-384.071 512 970
-tools 2 at 120 mm,231,change,changes hands,,put,tool T8,Disc
-tools 2 at 120 mm,232,change,up,Z=87,,,
-tools 2 at 120 mm,233,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,234,change,over the tool,Disc=210.481;X=-384.071,,,
-tools 2 at 120 mm,235,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,236,change,changes hands,,gone,tool R,
-tools 2 at 120 mm,237,change,changes hands,,make,tool in the spindle R,-384.071 512 970
-tools 2 at 120 mm,238,change,changes hands,,put,tool in the spindle R,Z
-tools 2 at 120 mm,239,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,240,change,up,Z=87,,,
-tools 2 at 120 mm,241,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,242,measure,touches it,Z=-70,,,
-tools 2 at 120 mm,243,measure,up,Z=87,,,
-tools 2 at 120 mm,244,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,245,mill,down,Z=30,,,
-tools 2 at 120 mm,246,mill,up,Z=30,,,
-tools 2 at 120 mm,247,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,248,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,249,mill,up,Z=87,,,
-tools 2 at 120 mm,250,change,up,Z=87,,,
-tools 2 at 120 mm,251,change,beside the disc,X=-304.071;Disc=210.481,,,
-tools 2 at 120 mm,252,change,down,Z=40,,,
-tools 2 at 120 mm,253,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,254,change,changes hands,,gone,tool in the spindle R,
-tools 2 at 120 mm,255,change,changes hands,,make,tool R,-384.071 512 970
-tools 2 at 120 mm,256,change,changes hands,,put,tool R,Disc
-tools 2 at 120 mm,257,change,up,Z=87,,,
-tools 2 at 120 mm,258,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,259,change,over the tool,Disc=187.981;X=-384.071,,,
-tools 2 at 120 mm,260,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,261,change,changes hands,,gone,tool B,
-tools 2 at 120 mm,262,change,changes hands,,make,tool in the spindle B,-384.071 512 970
-tools 2 at 120 mm,263,change,changes hands,,put,tool in the spindle B,Z
-tools 2 at 120 mm,264,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,265,change,up,Z=87,,,
-tools 2 at 120 mm,266,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,267,measure,touches it,Z=-60,,,
-tools 2 at 120 mm,268,measure,up,Z=87,,,
-tools 2 at 120 mm,269,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,270,mill,down,Z=40,,,
-tools 2 at 120 mm,271,mill,up,Z=40,,,
-tools 2 at 120 mm,272,mill,across the blank,X=300;Y=1200,,,
-tools 2 at 120 mm,273,mill,across the blank,X=0;Y=0,,,
-tools 2 at 120 mm,274,mill,across the blank,X=-300;Y=1200,,,
-tools 2 at 120 mm,275,mill,up,Z=87,,,
-tools 2 at 120 mm,276,change,up,Z=87,,,
-tools 2 at 120 mm,277,change,beside the disc,X=-304.071;Disc=187.981,,,
-tools 2 at 120 mm,278,change,down,Z=40,,,
-tools 2 at 120 mm,279,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,280,change,changes hands,,gone,tool in the spindle B,
-tools 2 at 120 mm,281,change,changes hands,,make,tool B,-384.071 2912 970
-tools 2 at 120 mm,282,change,changes hands,,put,tool B,Disc
-tools 2 at 120 mm,283,change,up,Z=87,,,
-tools 2 at 120 mm,284,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,285,change,over the tool,Disc=165.481;X=-384.071,,,
-tools 2 at 120 mm,286,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,287,change,changes hands,,gone,tool P,
-tools 2 at 120 mm,288,change,changes hands,,make,tool in the spindle P,-384.071 2912 970
-tools 2 at 120 mm,289,change,changes hands,,put,tool in the spindle P,Z
-tools 2 at 120 mm,290,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,291,change,up,Z=87,,,
-tools 2 at 120 mm,292,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,293,measure,touches it,Z=-60,,,
-tools 2 at 120 mm,294,measure,up,Z=87,,,
-tools 2 at 120 mm,295,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,296,mill,down,Z=40,,,
-tools 2 at 120 mm,297,mill,up,Z=40,,,
-tools 2 at 120 mm,298,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,299,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,300,mill,up,Z=87,,,
-tools 2 at 120 mm,301,change,up,Z=87,,,
-tools 2 at 120 mm,302,change,beside the disc,X=-304.071;Disc=165.481,,,
-tools 2 at 120 mm,303,change,down,Z=40,,,
-tools 2 at 120 mm,304,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,305,change,changes hands,,gone,tool in the spindle P,
-tools 2 at 120 mm,306,change,changes hands,,make,tool P,-384.071 512 970
-tools 2 at 120 mm,307,change,changes hands,,put,tool P,Disc
-tools 2 at 120 mm,308,change,up,Z=87,,,
-tools 2 at 120 mm,309,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,310,change,bridge to the front,Y=-1287,,,
-tools 2 at 120 mm,311,change,over the tool,Disc=97.981;X=-384.071,,,
-tools 2 at 120 mm,312,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,313,change,changes hands,,gone,tool E6L,
-tools 2 at 120 mm,314,change,changes hands,,make,tool in the spindle E6L,-384.071 425 970
-tools 2 at 120 mm,315,change,changes hands,,put,tool in the spindle E6L,Z
-tools 2 at 120 mm,316,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,317,change,up,Z=87,,,
-tools 2 at 120 mm,318,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,319,measure,touches it,Z=-54,,,
-tools 2 at 120 mm,320,measure,up,Z=87,,,
-tools 2 at 120 mm,321,mill,to the corner,X=-303.6;Y=-1203.6,,,
-tools 2 at 120 mm,322,mill,down,Z=46,,,
-tools 2 at 120 mm,323,mill,down beside the blank,Z=-6,,,
-tools 2 at 120 mm,324,mill,round the blank,X=303.6;Y=-1203.6,,,
-tools 2 at 120 mm,325,mill,round the blank,X=-303.6;Y=-1203.6,,,
-tools 2 at 120 mm,326,mill,up,Z=46,,,
-tools 2 at 120 mm,327,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,328,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,329,mill,up,Z=87,,,
-tools 2 at 120 mm,330,change,up,Z=87,,,
-tools 2 at 120 mm,331,change,bridge to the front,Y=-1287,,,
-tools 2 at 120 mm,332,change,beside the disc,X=-304.071;Disc=97.981,,,
-tools 2 at 120 mm,333,change,down,Z=40,,,
-tools 2 at 120 mm,334,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,335,change,changes hands,,gone,tool in the spindle E6L,
-tools 2 at 120 mm,336,change,changes hands,,make,tool E6L,-384.071 425 970
-tools 2 at 120 mm,337,change,changes hands,,put,tool E6L,Disc
-tools 2 at 120 mm,338,change,up,Z=87,,,
-tools 2 at 120 mm,339,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,340,change,over the tool,Disc=75.481;X=-384.071,,,
-tools 2 at 120 mm,341,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,342,change,changes hands,,gone,tool E4L,
-tools 2 at 120 mm,343,change,changes hands,,make,tool in the spindle E4L,-384.071 425 970
-tools 2 at 120 mm,344,change,changes hands,,put,tool in the spindle E4L,Z
-tools 2 at 120 mm,345,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,346,change,up,Z=87,,,
-tools 2 at 120 mm,347,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,348,measure,touches it,Z=-64,,,
-tools 2 at 120 mm,349,measure,up,Z=87,,,
-tools 2 at 120 mm,350,mill,to the corner,X=-302.6;Y=-1202.6,,,
-tools 2 at 120 mm,351,mill,down,Z=36,,,
-tools 2 at 120 mm,352,mill,down beside the blank,Z=-6,,,
-tools 2 at 120 mm,353,mill,round the blank,X=302.6;Y=-1202.6,,,
-tools 2 at 120 mm,354,mill,round the blank,X=-302.6;Y=-1202.6,,,
-tools 2 at 120 mm,355,mill,up,Z=36,,,
-tools 2 at 120 mm,356,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,357,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,358,mill,up,Z=87,,,
-tools 2 at 120 mm,359,change,up,Z=87,,,
-tools 2 at 120 mm,360,change,beside the disc,X=-304.071;Disc=75.481,,,
-tools 2 at 120 mm,361,change,down,Z=40,,,
-tools 2 at 120 mm,362,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,363,change,changes hands,,gone,tool in the spindle E4L,
-tools 2 at 120 mm,364,change,changes hands,,make,tool E4L,-384.071 512 970
-tools 2 at 120 mm,365,change,changes hands,,put,tool E4L,Disc
-tools 2 at 120 mm,366,change,up,Z=87,,,
-tools 2 at 120 mm,367,change,spindle to the disc,Z=87,,,
-tools 2 at 120 mm,368,change,bridge to the front,Y=-1287,,,
-tools 2 at 120 mm,369,change,over the tool,Disc=52.981;X=-384.071,,,
-tools 2 at 120 mm,370,change,down over the tool,Z=40,,,
-tools 2 at 120 mm,371,change,changes hands,,gone,tool D8S,
-tools 2 at 120 mm,372,change,changes hands,,make,tool in the spindle D8S,-384.071 425 970
-tools 2 at 120 mm,373,change,changes hands,,put,tool in the spindle D8S,Z
-tools 2 at 120 mm,374,change,out of the clip,X=-304.071,,,
-tools 2 at 120 mm,375,change,up,Z=87,,,
-tools 2 at 120 mm,376,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 120 mm,377,measure,touches it,Z=-38,,,
-tools 2 at 120 mm,378,measure,up,Z=87,,,
-tools 2 at 120 mm,379,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 120 mm,380,mill,down,Z=62,,,
-tools 2 at 120 mm,381,mill,up,Z=62,,,
-tools 2 at 120 mm,382,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 120 mm,383,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 120 mm,384,mill,up,Z=87,,,
-tools 2 at 120 mm,385,change,up,Z=87,,,
-tools 2 at 120 mm,386,change,bridge to the front,Y=-1287,,,
-tools 2 at 120 mm,387,change,beside the disc,X=-304.071;Disc=52.981,,,
-tools 2 at 120 mm,388,change,down,Z=40,,,
-tools 2 at 120 mm,389,change,into the clip,X=-384.071,,,
-tools 2 at 120 mm,390,change,changes hands,,gone,tool in the spindle D8S,
-tools 2 at 120 mm,391,change,changes hands,,make,tool D8S,-384.071 425 970
-tools 2 at 120 mm,392,change,changes hands,,put,tool D8S,Disc
-tools 2 at 120 mm,393,change,up,Z=87,,,
-tools 2 at 60 mm,1,store,stands ready,,make,tool D5,-365 1642 970
-tools 2 at 60 mm,2,store,stands ready,,put,tool D5,Disc
-tools 2 at 60 mm,3,store,stands ready,,make,tool D5.5,-375.505 1694.81 970
-tools 2 at 60 mm,4,store,stands ready,,put,tool D5.5,Disc
-tools 2 at 60 mm,5,store,stands ready,,make,tool D6.5,-405.419 1739.58 970
-tools 2 at 60 mm,6,store,stands ready,,put,tool D6.5,Disc
-tools 2 at 60 mm,7,store,stands ready,,make,tool D8,-450.19 1769.5 970
-tools 2 at 60 mm,8,store,stands ready,,put,tool D8,Disc
+tools 2 at 120 mm,107,change,over the tool,Disc=322.981;X=-384.071,,,
+tools 2 at 120 mm,108,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,109,change,changes hands,,gone,tool T2,
+tools 2 at 120 mm,110,change,changes hands,,make,tool in the spindle T2,-384.071 425 970
+tools 2 at 120 mm,111,change,changes hands,,put,tool in the spindle T2,Z
+tools 2 at 120 mm,112,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,113,change,up,Z=87,,,
+tools 2 at 120 mm,114,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,115,measure,touches it,Z=-88,,,
+tools 2 at 120 mm,116,measure,up,Z=87,,,
+tools 2 at 120 mm,117,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,118,mill,down,Z=12,,,
+tools 2 at 120 mm,119,mill,up,Z=12,,,
+tools 2 at 120 mm,120,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,121,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,122,mill,up,Z=87,,,
+tools 2 at 120 mm,123,change,up,Z=87,,,
+tools 2 at 120 mm,124,change,beside the disc,X=-304.071;Disc=322.981,,,
+tools 2 at 120 mm,125,change,down,Z=40,,,
+tools 2 at 120 mm,126,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,127,change,changes hands,,gone,tool in the spindle T2,
+tools 2 at 120 mm,128,change,changes hands,,make,tool T2,-384.071 512 970
+tools 2 at 120 mm,129,change,changes hands,,put,tool T2,Disc
+tools 2 at 120 mm,130,change,up,Z=87,,,
+tools 2 at 120 mm,131,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,132,change,over the tool,Disc=300.481;X=-384.071,,,
+tools 2 at 120 mm,133,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,134,change,changes hands,,gone,tool T3,
+tools 2 at 120 mm,135,change,changes hands,,make,tool in the spindle T3,-384.071 512 970
+tools 2 at 120 mm,136,change,changes hands,,put,tool in the spindle T3,Z
+tools 2 at 120 mm,137,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,138,change,up,Z=87,,,
+tools 2 at 120 mm,139,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,140,measure,touches it,Z=-88,,,
+tools 2 at 120 mm,141,measure,up,Z=87,,,
+tools 2 at 120 mm,142,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,143,mill,down,Z=12,,,
+tools 2 at 120 mm,144,mill,up,Z=12,,,
+tools 2 at 120 mm,145,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,146,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,147,mill,up,Z=87,,,
+tools 2 at 120 mm,148,change,up,Z=87,,,
+tools 2 at 120 mm,149,change,beside the disc,X=-304.071;Disc=300.481,,,
+tools 2 at 120 mm,150,change,down,Z=40,,,
+tools 2 at 120 mm,151,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,152,change,changes hands,,gone,tool in the spindle T3,
+tools 2 at 120 mm,153,change,changes hands,,make,tool T3,-384.071 512 970
+tools 2 at 120 mm,154,change,changes hands,,put,tool T3,Disc
+tools 2 at 120 mm,155,change,up,Z=87,,,
+tools 2 at 120 mm,156,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,157,change,over the tool,Disc=277.981;X=-384.071,,,
+tools 2 at 120 mm,158,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,159,change,changes hands,,gone,tool T4,
+tools 2 at 120 mm,160,change,changes hands,,make,tool in the spindle T4,-384.071 512 970
+tools 2 at 120 mm,161,change,changes hands,,put,tool in the spindle T4,Z
+tools 2 at 120 mm,162,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,163,change,up,Z=87,,,
+tools 2 at 120 mm,164,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,165,measure,touches it,Z=-88,,,
+tools 2 at 120 mm,166,measure,up,Z=87,,,
+tools 2 at 120 mm,167,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,168,mill,down,Z=12,,,
+tools 2 at 120 mm,169,mill,up,Z=12,,,
+tools 2 at 120 mm,170,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,171,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,172,mill,up,Z=87,,,
+tools 2 at 120 mm,173,change,up,Z=87,,,
+tools 2 at 120 mm,174,change,beside the disc,X=-304.071;Disc=277.981,,,
+tools 2 at 120 mm,175,change,down,Z=40,,,
+tools 2 at 120 mm,176,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,177,change,changes hands,,gone,tool in the spindle T4,
+tools 2 at 120 mm,178,change,changes hands,,make,tool T4,-384.071 512 970
+tools 2 at 120 mm,179,change,changes hands,,put,tool T4,Disc
+tools 2 at 120 mm,180,change,up,Z=87,,,
+tools 2 at 120 mm,181,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,182,change,over the tool,Disc=255.481;X=-384.071,,,
+tools 2 at 120 mm,183,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,184,change,changes hands,,gone,tool T6,
+tools 2 at 120 mm,185,change,changes hands,,make,tool in the spindle T6,-384.071 512 970
+tools 2 at 120 mm,186,change,changes hands,,put,tool in the spindle T6,Z
+tools 2 at 120 mm,187,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,188,change,up,Z=87,,,
+tools 2 at 120 mm,189,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,190,measure,touches it,Z=-85,,,
+tools 2 at 120 mm,191,measure,up,Z=87,,,
+tools 2 at 120 mm,192,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,193,mill,down,Z=15,,,
+tools 2 at 120 mm,194,mill,up,Z=15,,,
+tools 2 at 120 mm,195,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,196,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,197,mill,up,Z=87,,,
+tools 2 at 120 mm,198,change,up,Z=87,,,
+tools 2 at 120 mm,199,change,beside the disc,X=-304.071;Disc=255.481,,,
+tools 2 at 120 mm,200,change,down,Z=40,,,
+tools 2 at 120 mm,201,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,202,change,changes hands,,gone,tool in the spindle T6,
+tools 2 at 120 mm,203,change,changes hands,,make,tool T6,-384.071 512 970
+tools 2 at 120 mm,204,change,changes hands,,put,tool T6,Disc
+tools 2 at 120 mm,205,change,up,Z=87,,,
+tools 2 at 120 mm,206,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,207,change,over the tool,Disc=232.981;X=-384.071,,,
+tools 2 at 120 mm,208,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,209,change,changes hands,,gone,tool T8,
+tools 2 at 120 mm,210,change,changes hands,,make,tool in the spindle T8,-384.071 512 970
+tools 2 at 120 mm,211,change,changes hands,,put,tool in the spindle T8,Z
+tools 2 at 120 mm,212,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,213,change,up,Z=87,,,
+tools 2 at 120 mm,214,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,215,measure,touches it,Z=-80,,,
+tools 2 at 120 mm,216,measure,up,Z=87,,,
+tools 2 at 120 mm,217,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,218,mill,down,Z=20,,,
+tools 2 at 120 mm,219,mill,up,Z=20,,,
+tools 2 at 120 mm,220,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,221,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,222,mill,up,Z=87,,,
+tools 2 at 120 mm,223,change,up,Z=87,,,
+tools 2 at 120 mm,224,change,beside the disc,X=-304.071;Disc=232.981,,,
+tools 2 at 120 mm,225,change,down,Z=40,,,
+tools 2 at 120 mm,226,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,227,change,changes hands,,gone,tool in the spindle T8,
+tools 2 at 120 mm,228,change,changes hands,,make,tool T8,-384.071 512 970
+tools 2 at 120 mm,229,change,changes hands,,put,tool T8,Disc
+tools 2 at 120 mm,230,change,up,Z=87,,,
+tools 2 at 120 mm,231,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,232,change,over the tool,Disc=210.481;X=-384.071,,,
+tools 2 at 120 mm,233,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,234,change,changes hands,,gone,tool R,
+tools 2 at 120 mm,235,change,changes hands,,make,tool in the spindle R,-384.071 512 970
+tools 2 at 120 mm,236,change,changes hands,,put,tool in the spindle R,Z
+tools 2 at 120 mm,237,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,238,change,up,Z=87,,,
+tools 2 at 120 mm,239,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,240,measure,touches it,Z=-70,,,
+tools 2 at 120 mm,241,measure,up,Z=87,,,
+tools 2 at 120 mm,242,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,243,mill,down,Z=30,,,
+tools 2 at 120 mm,244,mill,up,Z=30,,,
+tools 2 at 120 mm,245,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,246,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,247,mill,up,Z=87,,,
+tools 2 at 120 mm,248,change,up,Z=87,,,
+tools 2 at 120 mm,249,change,beside the disc,X=-304.071;Disc=210.481,,,
+tools 2 at 120 mm,250,change,down,Z=40,,,
+tools 2 at 120 mm,251,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,252,change,changes hands,,gone,tool in the spindle R,
+tools 2 at 120 mm,253,change,changes hands,,make,tool R,-384.071 512 970
+tools 2 at 120 mm,254,change,changes hands,,put,tool R,Disc
+tools 2 at 120 mm,255,change,up,Z=87,,,
+tools 2 at 120 mm,256,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,257,change,over the tool,Disc=187.981;X=-384.071,,,
+tools 2 at 120 mm,258,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,259,change,changes hands,,gone,tool B,
+tools 2 at 120 mm,260,change,changes hands,,make,tool in the spindle B,-384.071 512 970
+tools 2 at 120 mm,261,change,changes hands,,put,tool in the spindle B,Z
+tools 2 at 120 mm,262,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,263,change,up,Z=87,,,
+tools 2 at 120 mm,264,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,265,measure,touches it,Z=-60,,,
+tools 2 at 120 mm,266,measure,up,Z=87,,,
+tools 2 at 120 mm,267,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,268,mill,down,Z=40,,,
+tools 2 at 120 mm,269,mill,up,Z=40,,,
+tools 2 at 120 mm,270,mill,across the blank,X=300;Y=1200,,,
+tools 2 at 120 mm,271,mill,across the blank,X=0;Y=0,,,
+tools 2 at 120 mm,272,mill,across the blank,X=-300;Y=1200,,,
+tools 2 at 120 mm,273,mill,up,Z=87,,,
+tools 2 at 120 mm,274,change,up,Z=87,,,
+tools 2 at 120 mm,275,change,beside the disc,X=-304.071;Disc=187.981,,,
+tools 2 at 120 mm,276,change,down,Z=40,,,
+tools 2 at 120 mm,277,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,278,change,changes hands,,gone,tool in the spindle B,
+tools 2 at 120 mm,279,change,changes hands,,make,tool B,-384.071 2912 970
+tools 2 at 120 mm,280,change,changes hands,,put,tool B,Disc
+tools 2 at 120 mm,281,change,up,Z=87,,,
+tools 2 at 120 mm,282,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,283,change,over the tool,Disc=165.481;X=-384.071,,,
+tools 2 at 120 mm,284,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,285,change,changes hands,,gone,tool P,
+tools 2 at 120 mm,286,change,changes hands,,make,tool in the spindle P,-384.071 2912 970
+tools 2 at 120 mm,287,change,changes hands,,put,tool in the spindle P,Z
+tools 2 at 120 mm,288,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,289,change,up,Z=87,,,
+tools 2 at 120 mm,290,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,291,measure,touches it,Z=-60,,,
+tools 2 at 120 mm,292,measure,up,Z=87,,,
+tools 2 at 120 mm,293,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,294,mill,down,Z=40,,,
+tools 2 at 120 mm,295,mill,up,Z=40,,,
+tools 2 at 120 mm,296,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,297,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,298,mill,up,Z=87,,,
+tools 2 at 120 mm,299,change,up,Z=87,,,
+tools 2 at 120 mm,300,change,beside the disc,X=-304.071;Disc=165.481,,,
+tools 2 at 120 mm,301,change,down,Z=40,,,
+tools 2 at 120 mm,302,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,303,change,changes hands,,gone,tool in the spindle P,
+tools 2 at 120 mm,304,change,changes hands,,make,tool P,-384.071 512 970
+tools 2 at 120 mm,305,change,changes hands,,put,tool P,Disc
+tools 2 at 120 mm,306,change,up,Z=87,,,
+tools 2 at 120 mm,307,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,308,change,bridge to the front,Y=-1287,,,
+tools 2 at 120 mm,309,change,over the tool,Disc=97.981;X=-384.071,,,
+tools 2 at 120 mm,310,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,311,change,changes hands,,gone,tool E6L,
+tools 2 at 120 mm,312,change,changes hands,,make,tool in the spindle E6L,-384.071 425 970
+tools 2 at 120 mm,313,change,changes hands,,put,tool in the spindle E6L,Z
+tools 2 at 120 mm,314,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,315,change,up,Z=87,,,
+tools 2 at 120 mm,316,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,317,measure,touches it,Z=-54,,,
+tools 2 at 120 mm,318,measure,up,Z=87,,,
+tools 2 at 120 mm,319,mill,to the corner,X=-303.6;Y=-1203.6,,,
+tools 2 at 120 mm,320,mill,down,Z=46,,,
+tools 2 at 120 mm,321,mill,down beside the blank,Z=-6,,,
+tools 2 at 120 mm,322,mill,round the blank,X=303.6;Y=-1203.6,,,
+tools 2 at 120 mm,323,mill,round the blank,X=-303.6;Y=-1203.6,,,
+tools 2 at 120 mm,324,mill,up,Z=46,,,
+tools 2 at 120 mm,325,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,326,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,327,mill,up,Z=87,,,
+tools 2 at 120 mm,328,change,up,Z=87,,,
+tools 2 at 120 mm,329,change,bridge to the front,Y=-1287,,,
+tools 2 at 120 mm,330,change,beside the disc,X=-304.071;Disc=97.981,,,
+tools 2 at 120 mm,331,change,down,Z=40,,,
+tools 2 at 120 mm,332,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,333,change,changes hands,,gone,tool in the spindle E6L,
+tools 2 at 120 mm,334,change,changes hands,,make,tool E6L,-384.071 425 970
+tools 2 at 120 mm,335,change,changes hands,,put,tool E6L,Disc
+tools 2 at 120 mm,336,change,up,Z=87,,,
+tools 2 at 120 mm,337,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,338,change,over the tool,Disc=75.481;X=-384.071,,,
+tools 2 at 120 mm,339,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,340,change,changes hands,,gone,tool E4L,
+tools 2 at 120 mm,341,change,changes hands,,make,tool in the spindle E4L,-384.071 425 970
+tools 2 at 120 mm,342,change,changes hands,,put,tool in the spindle E4L,Z
+tools 2 at 120 mm,343,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,344,change,up,Z=87,,,
+tools 2 at 120 mm,345,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,346,measure,touches it,Z=-64,,,
+tools 2 at 120 mm,347,measure,up,Z=87,,,
+tools 2 at 120 mm,348,mill,to the corner,X=-302.6;Y=-1202.6,,,
+tools 2 at 120 mm,349,mill,down,Z=36,,,
+tools 2 at 120 mm,350,mill,down beside the blank,Z=-6,,,
+tools 2 at 120 mm,351,mill,round the blank,X=302.6;Y=-1202.6,,,
+tools 2 at 120 mm,352,mill,round the blank,X=-302.6;Y=-1202.6,,,
+tools 2 at 120 mm,353,mill,up,Z=36,,,
+tools 2 at 120 mm,354,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,355,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,356,mill,up,Z=87,,,
+tools 2 at 120 mm,357,change,up,Z=87,,,
+tools 2 at 120 mm,358,change,beside the disc,X=-304.071;Disc=75.481,,,
+tools 2 at 120 mm,359,change,down,Z=40,,,
+tools 2 at 120 mm,360,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,361,change,changes hands,,gone,tool in the spindle E4L,
+tools 2 at 120 mm,362,change,changes hands,,make,tool E4L,-384.071 512 970
+tools 2 at 120 mm,363,change,changes hands,,put,tool E4L,Disc
+tools 2 at 120 mm,364,change,up,Z=87,,,
+tools 2 at 120 mm,365,change,spindle to the disc,Z=87,,,
+tools 2 at 120 mm,366,change,bridge to the front,Y=-1287,,,
+tools 2 at 120 mm,367,change,over the tool,Disc=52.981;X=-384.071,,,
+tools 2 at 120 mm,368,change,down over the tool,Z=40,,,
+tools 2 at 120 mm,369,change,changes hands,,gone,tool D8S,
+tools 2 at 120 mm,370,change,changes hands,,make,tool in the spindle D8S,-384.071 425 970
+tools 2 at 120 mm,371,change,changes hands,,put,tool in the spindle D8S,Z
+tools 2 at 120 mm,372,change,out of the clip,X=-304.071,,,
+tools 2 at 120 mm,373,change,up,Z=87,,,
+tools 2 at 120 mm,374,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 120 mm,375,measure,touches it,Z=-38,,,
+tools 2 at 120 mm,376,measure,up,Z=87,,,
+tools 2 at 120 mm,377,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 120 mm,378,mill,down,Z=62,,,
+tools 2 at 120 mm,379,mill,up,Z=62,,,
+tools 2 at 120 mm,380,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 120 mm,381,mill,across the blank,X=0;Y=-1200,,,
+tools 2 at 120 mm,382,mill,up,Z=87,,,
+tools 2 at 120 mm,383,change,up,Z=87,,,
+tools 2 at 120 mm,384,change,bridge to the front,Y=-1287,,,
+tools 2 at 120 mm,385,change,beside the disc,X=-304.071;Disc=52.981,,,
+tools 2 at 120 mm,386,change,down,Z=40,,,
+tools 2 at 120 mm,387,change,into the clip,X=-384.071,,,
+tools 2 at 120 mm,388,change,changes hands,,gone,tool in the spindle D8S,
+tools 2 at 120 mm,389,change,changes hands,,make,tool D8S,-384.071 425 970
+tools 2 at 120 mm,390,change,changes hands,,put,tool D8S,Disc
+tools 2 at 120 mm,391,change,up,Z=87,,,
+tools 2 at 60 mm,1,store,stands ready,,make,tool D5.5,-365 1642 970
+tools 2 at 60 mm,2,store,stands ready,,put,tool D5.5,Disc
+tools 2 at 60 mm,3,store,stands ready,,make,tool D6.5,-375.505 1694.81 970
+tools 2 at 60 mm,4,store,stands ready,,put,tool D6.5,Disc
+tools 2 at 60 mm,5,store,stands ready,,make,tool D8,-405.419 1739.58 970
+tools 2 at 60 mm,6,store,stands ready,,put,tool D8,Disc
+tools 2 at 60 mm,7,store,stands ready,,make,tool T2,-450.19 1769.5 970
+tools 2 at 60 mm,8,store,stands ready,,put,tool T2,Disc
 tools 2 at 60 mm,9,store,stands ready,,make,tool T3,-503 1780 970
 tools 2 at 60 mm,10,store,stands ready,,put,tool T3,Disc
 tools 2 at 60 mm,11,store,stands ready,,make,tool T4,-555.81 1769.5 970
@@ -2357,17 +2380,17 @@ tools 2 at 60 mm,51,store,stands ready,,put,work,base
 tools 2 at 60 mm,52,change,spindle to the disc,Z=87,,,
 tools 2 at 60 mm,53,change,over the tool,Disc=30.481;X=-384.071,,,
 tools 2 at 60 mm,54,change,down over the tool,Z=40,,,
-tools 2 at 60 mm,55,change,changes hands,,gone,tool D5,
-tools 2 at 60 mm,56,change,changes hands,,make,tool in the spindle D5,-384.071 425 970
-tools 2 at 60 mm,57,change,changes hands,,put,tool in the spindle D5,Z
+tools 2 at 60 mm,55,change,changes hands,,gone,tool D5.5,
+tools 2 at 60 mm,56,change,changes hands,,make,tool in the spindle D5.5,-384.071 425 970
+tools 2 at 60 mm,57,change,changes hands,,put,tool in the spindle D5.5,Z
 tools 2 at 60 mm,58,change,out of the clip,X=-304.071,,,
 tools 2 at 60 mm,59,change,up,Z=87,,,
 tools 2 at 60 mm,60,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 60 mm,61,measure,touches it,Z=-15,,,
+tools 2 at 60 mm,61,measure,touches it,Z=-38,,,
 tools 2 at 60 mm,62,measure,up,Z=87,,,
 tools 2 at 60 mm,63,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 60 mm,64,mill,down,Z=25,,,
-tools 2 at 60 mm,65,mill,up,Z=25,,,
+tools 2 at 60 mm,64,mill,down,Z=2,,,
+tools 2 at 60 mm,65,mill,up,Z=2,,,
 tools 2 at 60 mm,66,mill,across the blank,X=300;Y=-1100,,,
 tools 2 at 60 mm,67,mill,across the blank,X=0;Y=-1200,,,
 tools 2 at 60 mm,68,mill,up,Z=87,,,
@@ -2375,24 +2398,24 @@ tools 2 at 60 mm,69,change,up,Z=87,,,
 tools 2 at 60 mm,70,change,beside the disc,X=-304.071;Disc=30.481,,,
 tools 2 at 60 mm,71,change,down,Z=40,,,
 tools 2 at 60 mm,72,change,into the clip,X=-384.071,,,
-tools 2 at 60 mm,73,change,changes hands,,gone,tool in the spindle D5,
-tools 2 at 60 mm,74,change,changes hands,,make,tool D5,-384.071 512 970
-tools 2 at 60 mm,75,change,changes hands,,put,tool D5,Disc
+tools 2 at 60 mm,73,change,changes hands,,gone,tool in the spindle D5.5,
+tools 2 at 60 mm,74,change,changes hands,,make,tool D5.5,-384.071 512 970
+tools 2 at 60 mm,75,change,changes hands,,put,tool D5.5,Disc
 tools 2 at 60 mm,76,change,up,Z=87,,,
 tools 2 at 60 mm,77,change,spindle to the disc,Z=87,,,
 tools 2 at 60 mm,78,change,over the tool,Disc=7.981;X=-384.071,,,
 tools 2 at 60 mm,79,change,down over the tool,Z=40,,,
-tools 2 at 60 mm,80,change,changes hands,,gone,tool D5.5,
-tools 2 at 60 mm,81,change,changes hands,,make,tool in the spindle D5.5,-384.071 512 970
-tools 2 at 60 mm,82,change,changes hands,,put,tool in the spindle D5.5,Z
+tools 2 at 60 mm,80,change,changes hands,,gone,tool D6.5,
+tools 2 at 60 mm,81,change,changes hands,,make,tool in the spindle D6.5,-384.071 512 970
+tools 2 at 60 mm,82,change,changes hands,,put,tool in the spindle D6.5,Z
 tools 2 at 60 mm,83,change,out of the clip,X=-304.071,,,
 tools 2 at 60 mm,84,change,up,Z=87,,,
 tools 2 at 60 mm,85,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 60 mm,86,measure,touches it,Z=-38,,,
+tools 2 at 60 mm,86,measure,touches it,Z=-30,,,
 tools 2 at 60 mm,87,measure,up,Z=87,,,
 tools 2 at 60 mm,88,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 60 mm,89,mill,down,Z=2,,,
-tools 2 at 60 mm,90,mill,up,Z=2,,,
+tools 2 at 60 mm,89,mill,down,Z=10,,,
+tools 2 at 60 mm,90,mill,up,Z=10,,,
 tools 2 at 60 mm,91,mill,across the blank,X=300;Y=-1100,,,
 tools 2 at 60 mm,92,mill,across the blank,X=0;Y=-1200,,,
 tools 2 at 60 mm,93,mill,up,Z=87,,,
@@ -2400,66 +2423,66 @@ tools 2 at 60 mm,94,change,up,Z=87,,,
 tools 2 at 60 mm,95,change,beside the disc,X=-304.071;Disc=7.981,,,
 tools 2 at 60 mm,96,change,down,Z=40,,,
 tools 2 at 60 mm,97,change,into the clip,X=-384.071,,,
-tools 2 at 60 mm,98,change,changes hands,,gone,tool in the spindle D5.5,
-tools 2 at 60 mm,99,change,changes hands,,make,tool D5.5,-384.071 512 970
-tools 2 at 60 mm,100,change,changes hands,,put,tool D5.5,Disc
+tools 2 at 60 mm,98,change,changes hands,,gone,tool in the spindle D6.5,
+tools 2 at 60 mm,99,change,changes hands,,make,tool D6.5,-384.071 512 970
+tools 2 at 60 mm,100,change,changes hands,,put,tool D6.5,Disc
 tools 2 at 60 mm,101,change,up,Z=87,,,
 tools 2 at 60 mm,102,change,spindle to the disc,Z=87,,,
 tools 2 at 60 mm,103,change,over the tool,Disc=345.481;X=-384.071,,,
 tools 2 at 60 mm,104,change,down over the tool,Z=40,,,
-tools 2 at 60 mm,105,change,changes hands,,gone,tool D6.5,
-tools 2 at 60 mm,106,change,changes hands,,make,tool in the spindle D6.5,-384.071 512 970
-tools 2 at 60 mm,107,change,changes hands,,put,tool in the spindle D6.5,Z
+tools 2 at 60 mm,105,change,changes hands,,gone,tool D8,
+tools 2 at 60 mm,106,change,changes hands,,make,tool in the spindle D8,-384.071 512 970
+tools 2 at 60 mm,107,change,changes hands,,put,tool in the spindle D8,Z
 tools 2 at 60 mm,108,change,out of the clip,X=-304.071,,,
 tools 2 at 60 mm,109,change,up,Z=87,,,
 tools 2 at 60 mm,110,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 60 mm,111,measure,touches it,Z=-30,,,
+tools 2 at 60 mm,111,measure,touches it,Z=0,,,
 tools 2 at 60 mm,112,measure,up,Z=87,,,
 tools 2 at 60 mm,113,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 60 mm,114,mill,down,Z=10,,,
-tools 2 at 60 mm,115,mill,up,Z=10,,,
-tools 2 at 60 mm,116,mill,across the blank,X=300;Y=-1100,,,
-tools 2 at 60 mm,117,mill,across the blank,X=0;Y=-1200,,,
-tools 2 at 60 mm,118,mill,up,Z=87,,,
-tools 2 at 60 mm,119,change,up,Z=87,,,
-tools 2 at 60 mm,120,change,beside the disc,X=-304.071;Disc=345.481,,,
-tools 2 at 60 mm,121,change,down,Z=40,,,
-tools 2 at 60 mm,122,change,into the clip,X=-384.071,,,
-tools 2 at 60 mm,123,change,changes hands,,gone,tool in the spindle D6.5,
-tools 2 at 60 mm,124,change,changes hands,,make,tool D6.5,-384.071 512 970
-tools 2 at 60 mm,125,change,changes hands,,put,tool D6.5,Disc
-tools 2 at 60 mm,126,change,up,Z=87,,,
-tools 2 at 60 mm,127,change,spindle to the disc,Z=87,,,
-tools 2 at 60 mm,128,change,over the tool,Disc=322.981;X=-384.071,,,
-tools 2 at 60 mm,129,change,down over the tool,Z=40,,,
-tools 2 at 60 mm,130,change,changes hands,,gone,tool D8,
-tools 2 at 60 mm,131,change,changes hands,,make,tool in the spindle D8,-384.071 512 970
-tools 2 at 60 mm,132,change,changes hands,,put,tool in the spindle D8,Z
-tools 2 at 60 mm,133,change,out of the clip,X=-304.071,,,
-tools 2 at 60 mm,134,change,up,Z=87,,,
-tools 2 at 60 mm,135,measure,bridge to the setter,X=-300;Y=-1287,,,
-tools 2 at 60 mm,136,measure,touches it,Z=0,,,
-tools 2 at 60 mm,137,measure,up,Z=87,,,
-tools 2 at 60 mm,138,mill,to the corner,X=-300;Y=-1200,,,
-tools 2 at 60 mm,139,mill,down,Z=40,,,
-tools 2 at 60 mm,140,mill,up,Z=40,,,
-tools 2 at 60 mm,141,mill,across the blank,X=300;Y=1200,,,
-tools 2 at 60 mm,142,mill,across the blank,X=0;Y=0,,,
-tools 2 at 60 mm,143,mill,across the blank,X=-300;Y=1200,,,
+tools 2 at 60 mm,114,mill,down,Z=40,,,
+tools 2 at 60 mm,115,mill,up,Z=40,,,
+tools 2 at 60 mm,116,mill,across the blank,X=300;Y=1200,,,
+tools 2 at 60 mm,117,mill,across the blank,X=0;Y=0,,,
+tools 2 at 60 mm,118,mill,across the blank,X=-300;Y=1200,,,
+tools 2 at 60 mm,119,mill,up,Z=87,,,
+tools 2 at 60 mm,120,change,up,Z=87,,,
+tools 2 at 60 mm,121,change,beside the disc,X=-304.071;Disc=345.481,,,
+tools 2 at 60 mm,122,change,down,Z=40,,,
+tools 2 at 60 mm,123,change,into the clip,X=-384.071,,,
+tools 2 at 60 mm,124,change,changes hands,,gone,tool in the spindle D8,
+tools 2 at 60 mm,125,change,changes hands,,make,tool D8,-384.071 2912 970
+tools 2 at 60 mm,126,change,changes hands,,put,tool D8,Disc
+tools 2 at 60 mm,127,change,up,Z=87,,,
+tools 2 at 60 mm,128,change,spindle to the disc,Z=87,,,
+tools 2 at 60 mm,129,change,over the tool,Disc=322.981;X=-384.071,,,
+tools 2 at 60 mm,130,change,down over the tool,Z=40,,,
+tools 2 at 60 mm,131,change,changes hands,,gone,tool T2,
+tools 2 at 60 mm,132,change,changes hands,,make,tool in the spindle T2,-384.071 2912 970
+tools 2 at 60 mm,133,change,changes hands,,put,tool in the spindle T2,Z
+tools 2 at 60 mm,134,change,out of the clip,X=-304.071,,,
+tools 2 at 60 mm,135,change,up,Z=87,,,
+tools 2 at 60 mm,136,measure,bridge to the setter,X=-300;Y=-1287,,,
+tools 2 at 60 mm,137,measure,touches it,Z=-88,,,
+tools 2 at 60 mm,138,measure,up,Z=87,,,
+tools 2 at 60 mm,139,mill,to the corner,X=-300;Y=-1200,,,
+tools 2 at 60 mm,140,mill,down,Z=-48,,,
+tools 2 at 60 mm,141,mill,up,Z=-48,,,
+tools 2 at 60 mm,142,mill,across the blank,X=300;Y=-1100,,,
+tools 2 at 60 mm,143,mill,across the blank,X=0;Y=-1200,,,
 tools 2 at 60 mm,144,mill,up,Z=87,,,
 tools 2 at 60 mm,145,change,up,Z=87,,,
 tools 2 at 60 mm,146,change,beside the disc,X=-304.071;Disc=322.981,,,
 tools 2 at 60 mm,147,change,down,Z=40,,,
 tools 2 at 60 mm,148,change,into the clip,X=-384.071,,,
-tools 2 at 60 mm,149,change,changes hands,,gone,tool in the spindle D8,
-tools 2 at 60 mm,150,change,changes hands,,make,tool D8,-384.071 2912 970
-tools 2 at 60 mm,151,change,changes hands,,put,tool D8,Disc
+tools 2 at 60 mm,149,change,changes hands,,gone,tool in the spindle T2,
+tools 2 at 60 mm,150,change,changes hands,,make,tool T2,-384.071 512 970
+tools 2 at 60 mm,151,change,changes hands,,put,tool T2,Disc
 tools 2 at 60 mm,152,change,up,Z=87,,,
 tools 2 at 60 mm,153,change,spindle to the disc,Z=87,,,
 tools 2 at 60 mm,154,change,over the tool,Disc=300.481;X=-384.071,,,
 tools 2 at 60 mm,155,change,down over the tool,Z=40,,,
 tools 2 at 60 mm,156,change,changes hands,,gone,tool T3,
-tools 2 at 60 mm,157,change,changes hands,,make,tool in the spindle T3,-384.071 2912 970
+tools 2 at 60 mm,157,change,changes hands,,make,tool in the spindle T3,-384.071 512 970
 tools 2 at 60 mm,158,change,changes hands,,put,tool in the spindle T3,Z
 tools 2 at 60 mm,159,change,out of the clip,X=-304.071,,,
 tools 2 at 60 mm,160,change,up,Z=87,,,

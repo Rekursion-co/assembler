@@ -33,6 +33,8 @@ Gauge,belt GT3 6 mm,product/10,,,"2 mm pitch: pulleys and belt of one profile, l
 Gauge,belt GT3 9 mm,product/359,,,"2 mm pitch: pulleys and belt of one profile, length from the drawing"
 Gauge,block HGH15CA,HGH15CA,,,
 Gauge,block MGN12C,MGN12C,,https://www.robotdigg.com/product/689,
+Gauge,board of the probe,,,,"made here: electronics/C1/gauge/parts/board.dxf, cut from a piece of laminate by the mill cell"
+Gauge,board spacer M3x12,,,,any with thread M3 at both ends
 Gauge,bridge board,,,,"made here: own drawing, design/Gauge/bridge, cut from a piece of laminate by the mill cell"
 Gauge,camera with ring light,,IMX335-USB,,the ring of light diodes is made here
 Gauge,cone cutter,208097-10,,,four edges and not two
@@ -41,6 +43,7 @@ Gauge,control box,KX 1550.000,,,200 x 400 and not 138 x 353 mm: check the place
 Gauge,controller,,"fanless N100, 2 x i226-V",,with any small touch screen
 Gauge,coupling,product/1043,,,19 x 20 and not 25 x 25 mm
 Gauge,coupling small,product/354,,,bores from the drawing
+Gauge,eight strain gauges,BF350-3AA,,,
 Gauge,filter box,,,,"ask: What are the outside sizes of one HEPA filter in mm, what is its class in EN 1822, and how much pressure does it take at 40 m³/h? We look for two pieces of 130 x 130 mm or a little less, class H13."
 Gauge,glass scale 1 m,,,,"ask: Please quote one glass scale SINO KA300-970 (or equal), 1 µm, TTL 5 V, reading length 970 mm, 1,076 mm long, 25 x 34.5 mm, with its reading head and 3 m of cable. Please send a drawing with all outside sizes"
 Gauge,glass scale 370,"KA200-360, 1 um, TTL 5 V",,,"the page shows the KA300: ask for the slim KA200-360, 16 x 16 mm and 463 mm long"
@@ -48,6 +51,7 @@ Gauge,guard lock,SLC-F-024-11/11-R4 + 6018200001,,https://www.automation24.com/e
 Gauge,hatch hinge,328-9644,,,"1,020 x 20 x 0.8 mm, one strip is enough. The search showed no price for this width"
 Gauge,hatch sheet,794-129,,,two sheets for four hatches. The rest makes one hatch more
 Gauge,hose 28 mm,106988,,,32 and not 28 mm
+Gauge,hub plate of the probe,,,,"cut from electronics/C1/gauge/parts/hub.dxf, sheet S235 of 1.5 mm"
 Gauge,lock key,ACS-1 + 3911742390,,https://www.automation24.com/electromagnetic-switch-with-guard-locking-bernstein-slc-m-024-11-11-r4-6018200002,
 Gauge,narrow jaws,,,,made here
 Gauge,nut 1204,1204ABN,,,
@@ -55,7 +59,6 @@ Gauge,nut 1210,product/984,,,in the price of the screw
 Gauge,nut M3,ISO 10511 M3 thin self locking,,,with a washer ISO 7089 under each
 Gauge,nylon brush,p42759,,,grit not given
 Gauge,own screw 8 x 2,Zyltech T8x2,,,"the next length over 255 and 535 mm, cut here. Not the kind with four starts and 8 mm lead"
-Gauge,own strain gauge probe,BF350-3AA + HX711,,,
 Gauge,plate with master rings,,,,"ask: Please quote three plain setting rings DIN 2250 form C, 16, 25 and 40 mm, each with a certificate that states the measured diameter and its uncertainty (1 µm at two sigma or better). Price for each and time?"
 Gauge,press-in stud M3x15,,,,ask: Please quote 20 studs M3 x 15 with a flush head that are pressed into aluminium sheet of 2 mm. Please send the size of the hole and the smallest distance to an edge: we have 5.6 mm
 Gauge,pulley GT3 20,product/1865,,,2 mm pitch
@@ -64,6 +67,7 @@ Gauge,pulley GT3 80,product/1865,,,2 mm pitch
 Gauge,rail HGR15,HGR15,,,length from the drawing
 Gauge,rail HGR15 long,TGR15R,,,block and rail of one maker
 Gauge,reading head,,,,in the price of the glass scale 370
+Gauge,ring of the probe,,,,"cut from electronics/C1/gauge/parts/ring.dxf, sheet S235 of 1.5 mm"
 Gauge,rubber foot low,DVA.4-30-20-M8-20-70,,,
 Gauge,screw 8 x 2 left and right,LS0802-300Bi,,,
 Gauge,screws and pins,M3x16,,,sizes and pieces in the screw list of the cell
@@ -71,6 +75,10 @@ Gauge,second tray set,,,,made here
 Gauge,shaft collet,ER11,,,
 Gauge,slip ring 12 wires,1195,,https://www.adafruit.com/product/1195,measure it before the bore of the wrist shaft is turned
 Gauge,spring contact,P75-E2,,,
+Gauge,star of the probe,,,,"cut or etched from electronics/C1/gauge/parts/star.dxf, spring steel 1.4310 of 0.2 mm"
+Gauge,strip of the probe,,,,"electronics/C1/gauge/parts/strip.dxf, out of the sheet of the star"
+Gauge,stylus M2 with a ball of 2 mm,A-5000-3603,,,
+Gauge,terminal rail,rail 35 x 7.5 of IEC 60715,,,120 mm of it
 Gauge,worm of the set,SW1-R1,,,in the price of the worm set
 Gauge,worm set 40:1,BG1-40R1 + SW1-R1,,,
 Lathe,ball screw 1204,BS1204-L400,,,"standard ends, not our drawing"
@@ -212,7 +220,6 @@ Motors,grinding wheels CBN,552820-10,,,"3 mm shank, sizes to be checked"
 Motors,heater cartridge,CHeater10D80L,,,"110 V and 80 mm long, the drawing has 24 V and 60 mm: ask for the right one"
 Motors,laser cutting head,,,,"ask: Please quote a fibre laser cutting head for 1 kW with QBH input, collimator 50 mm and focus lens 80 mm, whose two halves can be used apart, because three mirrors for 1080 nm stand between them, height sensor with an output of 0 to 10 V, gas up to 10 bar, for steel sheet of 0.35 mm, and ten nozzles of 0.5 mm. Is a collimator of 50 mm possible in your small head? Price, size, weight and time?"
 Motors,laser signs and glasses,"MSE PRO, 900 to 1100 nm, OD 8+",,,two pairs and two labels. The mark of EN 207 must name 1080 nm
-Motors,load cell 5 kg,HX711,,,sold out on the day: a second shop stands in the text
 Motors,load coupling set,CXHG,,,the 14 mm shaft needs a larger one
 Motors,needle set,,,,"ask: Please quote straight winding needles of tungsten carbide, polished inside, with round edges, about 12 mm long, two of each, outside / inside in mm: 1.58 / 1.05, 1.5 / 1.0, 1.5 / 0.85, 1.3 / 0.85, 1.2 / 0.8, 1.0 / 0.6, 0.55 / 0.38 and 0.5 / 0.32. Which sizes do you have and which can you make? Smallest order?"
 Motors,needle thrust ring AXK5070,AXK5070 + AS5070,,,
