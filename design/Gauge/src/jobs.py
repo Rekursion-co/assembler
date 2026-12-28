@@ -35,7 +35,7 @@ JOBS, PROVED = HOME / 'data/jobs.csv', HOME / 'data/proved.csv'
 WORST = {'data/moves.csv': 'data/worst_moves.csv', 'data/pieces.csv': 'data/worst_pieces.csv'}
 FEW, SHARE = 3.0, 0.01  # mm and share of the edges that may stay without calling the part partly done. Assumption
 KEEP = pathlib.Path(tempfile.gettempdir()) / 'assembler_gauge_jobs'
-PLANNER, CELL = ('src/plan.py', 'src/posed.py', 'src/same.py'), (
+PLANNER, CELL = ('src/plan.py', 'src/posed.py', 'src/steady.py'), (
     'src/cell.py',
     'data/shapes.csv',
     'data/parts.csv',
