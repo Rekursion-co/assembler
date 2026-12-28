@@ -1,7 +1,7 @@
 """The whole chain of the touch probe, calculated: ball, star of three arms, gauges, converter, program of the card, registers, driver of the control computer.
 
 The program of the card runs as its twin in program.py. The driver is the real one, design/Control/cellbus.py.
-python chain.py           works everything out and writes budget.csv, figures.csv, faults.csv, constants.csv, star.svg, core/tests/same.txt and the tables in README.md
+python chain.py           works everything out and writes budget.csv, figures.csv, faults.csv, constants.csv, star.svg, parts/*.dxf, core/tests/same.txt and the tables in README.md
 python chain.py --check   says whether the saved files are old and whether every limit is met
 python chain.py --test    changes the program, the wiring and the probe in ways that are wrong. Each has to be noticed
 """
@@ -26,6 +26,18 @@ sys.path[:0] = [str(HERE), str(ROOT / 'design/Control')]
 import program as P  # noqa: E402
 import star as St  # noqa: E402
 
+BALL_Z = 1498.0  # middle of the ball in the gauge cell
+SAME_PRICE = {  # name in price.csv: name in design/Gauge/inputs/prices.csv and how many ours it holds
+    'strain gauge': ('eight strain gauges', 8),
+    'stylus': ('stylus M2 with a ball of 2 mm', 1),
+    'star': ('star of the probe', 1),
+    'ring': ('ring of the probe', 1),
+    'plate of the hub': ('hub plate of the probe', 1),
+    'board': ('board of the probe', 1),
+    'glue': ('glue for strain gauges', 1),
+    'epoxy': ('epoxy of two parts', 1),
+    'ten sheets': ('spring steel sheet 0.2 mm', 1),
+}
 STEPS = 128 * 2**23  # steps of the converter for 1 V/V
 WAYS = {'x': (1, 0, 0), 'x back': (-1, 0, 0), 'y': (0, 1, 0), 'y back': (0, -1, 0), 'down': (0, 0, -1)}
 
@@ -52,7 +64,8 @@ class Truth:
     """What the three arms show for a push along one of the ways, as curves through points of the star."""
 
     def __init__(s, q):
-        s.q, s.star = q, St.Star(q, 1498.0 - q['star_z_mm'])
+        s.q, s.star = q, St.Star(q, BALL_Z - q['star_z_mm'])
+        s.lever = BALL_Z - q['star_z_mm']
         at = np.array([0.1, 0.25, 0.4, 0.55, 0.7, 0.9, 1.2, 1.5])
         s.curve, s.force = {}, {}
         for n, way in WAYS.items():
@@ -64,6 +77,7 @@ class Truth:
             s.curve[n] = digits(s.curve[n])
         s.slope = digits(s.star.slope())
         s.breaks = s.star.breaks_at(WAYS['down'])
+        s.breaks_aside = min(s.star.breaks_at(WAYS[w], 6.0) for w in ('x', 'y'))
 
     def arms(s, way, a):
         a = min(a, 1.6)
@@ -533,8 +547,14 @@ def price(P_):
     """The price list against that of the card."""
     card = next(float(r['value']) for r in rows(HERE.parent / 'price.csv') if r['name'] == 'board.each_USD')
     bad = [] if abs(float(P_[0]['each_USD']) - card) < 0.005 else [f'price.csv: the card costs US${card} now']
+    cell = {r['item']: r for r in rows(ROOT / 'design/Gauge/inputs/prices.csv')}
+    for ours, (theirs, pieces) in SAME_PRICE.items():
+        each = next((float(r['each_USD']) for r in P_ if r['name'].startswith(ours)), 0.0)
+        if theirs not in cell or abs(pieces * each - float(cell[theirs]['usd'])) > 0.005:
+            bad.append(f'price.csv and design/Gauge/inputs/prices.csv do not agree about: {theirs}')
     return bad, {
-        g: sum(float(r['count']) * float(r['each_USD']) for r in P_ if r['group'] == g) for g in ('card', 'probe')
+        g: sum(float(r['count']) * float(r['each_USD']) for r in P_ if r['group'] == g)
+        for g in ('card', 'probe', 'once')
     }
 
 
@@ -553,8 +573,9 @@ def written(files, sums):
         + [f'| {n} | {r} | {s} ms |' for n, r, _, s in get('faults.csv')],
         'price': ['| | US$ |', '|---|---|']
         + [
-            f'| the card, its splice and the better cable | {sums["card"]:.2f} |',
-            f'| the probe | {sums["probe"]:.2f} |',
+            f'| the card, two terminals and the better cable | {sums["card"]:.2f} |',
+            f'| gauges, stylus, sheet parts and board of the probe | {sums["probe"]:.2f} |',
+            f'| glue and sheet, bought once and enough for many probes | {sums["once"]:.2f} |',
         ],
     }
     for n, lines in parts.items():
@@ -672,6 +693,17 @@ def check_star(t, bad):
     dents = {w: [1000 * St.dent(f, t.q[m], t.q) for m in ('ring_MPa', 'aluminium_MPa')] for w, f in force.items()}
     if force['down'] > 10:
         bad.append(f'the ball presses with {force["down"]:.1f} N')
+    bad += St.faults(t.q)
+    if t.q['stop_mm'] > t.breaks:
+        bad.append(f'the stop is {t.q["stop_mm"]:.2f} mm away and the steel reaches its limit at {t.breaks:.2f} mm')
+    if t.q['stop_mm'] < max(t.q['push_mm'], P.FAR[2] / 1e6):
+        bad.append('the hub meets its stop before the card says that the push is too far')
+    corner = max(math.hypot(*p) for p in St.flats(t.q)['hub'][0].exterior.coords)
+    aside = t.q['stop_mm'] / corner * t.lever
+    if aside > t.breaks_aside:
+        bad.append(
+            f'a push from the side ends at the stop after {aside:.1f} mm, the star breaks at {t.breaks_aside:.1f} mm'
+        )
     return [
         ('push from the side, force', force['x'], 'N'),
         ('push straight down, force', force['down'], 'N'),
@@ -682,9 +714,70 @@ def check_star(t, bad):
             'um',
         ),
         ('push straight down at which the steel reaches its limit', t.breaks, 'mm'),
+        ('push from the side at which the hub meets its stop', aside, 'mm'),
+        ('push from the side at which the steel reaches its limit', t.breaks_aside, 'mm'),
         ('smallest slit of the star', slit, 'mm'),
         ('arms reach from the middle', far, 'mm'),
     ]
+
+
+def drawn():
+    """Shapes and screws of the probe as design/Gauge draws them."""
+    data = ROOT / 'design/Gauge/data'
+    return [r for r in rows(data / 'shapes.csv') if r['name'].split(' ')[0] == 'Probe'], [r for r in rows(data / 'screws.csv') if 'Probe star' in r['parts']]  # fmt: skip
+
+
+def cell_faults(q, shapes, screws):
+    """What the drawing of the gauge cell has otherwise than the calculation."""
+    num = lambda r: [float(r[k]) for k in ('x0', 'y0', 'z0', 'x1', 'y1', 'z1', 'r', 'inner')]  # noqa: E731
+    of = lambda name, what='add': [num(r) for r in shapes if r['name'] == name and r['what'] == what]  # noqa: E731
+    bad = []
+
+    def same(what, is_, should, off=0.005):
+        if abs(is_ - should) > off:
+            bad.append(f'design/Gauge: {what} is {is_:.3f}, calculated with {should:.3f}')
+
+    want = 'body', 'cover', 'star', 'ring', 'ring 2', 'hub plate', 'hub plate 2', 'strip', 'board', 'nut', 'stem'
+    gone = [n for n in want if not of(f'Probe {n}')]
+    if gone or not of('Probe'):
+        return [f'design/Gauge does not draw: {", ".join(gone) or "the stylus"}']
+    z, half, plate = q['star_z_mm'], q['arm_thick_mm'] / 2, q['plate_mm']
+    low = z - half - plate
+    body = max(of('Probe body'), key=lambda r: r[6])
+    x, y = body[:2]
+    same('radius of the body', body[6], q['body_r_mm'])
+    for n, a, b in (('star', z - half, z + half), ('ring', low, z - half), ('hub plate', low, z - half), ('ring 2', z + half, z + half + plate), ('hub plate 2', z + half, z + half + plate)):  # fmt: skip
+        r = of(f'Probe {n}')[0]
+        same(f'lower side of the {n}', r[2], a)
+        same(f'upper side of the {n}', r[5], b)
+    corner = max(math.hypot(*p) for p in St.flats(q)['hub'][0].exterior.coords)
+    seats = [r for r in of('Probe body', 'cut') if r[6] > corner and r[5] > low]
+    same('way of the hub to its stop', low - max((r[2] for r in seats), default=-99), q['stop_mm'])
+    tip = max(r[5] for r in of('Probe'))
+    same('middle of the ball', tip - q['ball_mm'], BALL_Z)
+    # nut and stem go down with the hub, and the board lies below them
+    under = min(r[2] for n in ('Probe nut', 'Probe stem') for r in of(n)) - q['stop_mm']
+    if under < max(r[5] for r in of('Probe board')) + 0.3:
+        bad.append('design/Gauge: stem or nut meet the board before the hub meets its stop')
+    holes = [r[:2] for r in of('Probe body', 'cut') if r[6] and abs(r[6] - 0.8) < 0.01]
+    places = lambda P_: sorted((round(a, 2), round(b, 2)) for a, b in P_)  # noqa: E731
+    far = lambda A, B: len(A) != len(B) or any(
+        math.dist(a, b) > 0.03 for a, b in zip(places(A), places(B))
+    )  # noqa: E731
+    if far(holes, [(x + a, y + b) for a, b in St.holes(q)]):
+        bad.append('design/Gauge: the holes for the wires of the arms are at other places')
+    if far([(float(r['x']), float(r['y'])) for r in screws], [(x + a, y + b) for a, b in St.screws(q)]):
+        bad.append('design/Gauge: the screws of the rim are at other places')
+    a, b, c, d = St.flats(q)['strip'][0].bounds
+    strip = of('Probe strip')[0]
+    for n, is_, should in zip(('left', 'near', 'right', 'far'), (strip[0] - x, strip[1] - y, strip[3] - x, strip[4] - y), (a, b, c, d)):  # fmt: skip
+        same(f'{n} edge of the strip', is_, should)
+    return bad
+
+
+def check_cell(t, bad):
+    bad += cell_faults(t.q, *drawn())
+    return []
 
 
 def check_budget(t, bad):
@@ -776,13 +869,14 @@ def work(t):
         ['push', 'part', 'um_one_sigma'], [(a, n, f'{v:.3f}') for a, n, v in check_budget(t, bad)]
     )
     figures = []
-    for check in (check_star, check_touches, check_approach, check_creep, check_rest, check_lines):
+    for check in (check_star, check_cell, check_touches, check_approach, check_creep, check_rest, check_lines):
         figures += check(t, bad)
     files['figures.csv'] = table(['what', 'value', 'unit'], [(n, f'{v:.3g}', u) for n, v, u in figures])
     files['faults.csv'] = table(['fault', 'shown_as', 'most_ms', 'seen_after_ms'], check_faults(t, bad))
     bad += wiring(rows(HERE / 'wiring.csv')) + built_in(values)
     files['core/tests/same.txt'] = '\n'.join(','.join(map(str, r)) for r in check_vectors(t, bad)) + '\n'
     files['star.svg'] = St.draw(t.q)
+    files |= St.drawings(t.q)
     wrong, sums = price(rows(HERE / 'price.csv'))
     bad += wrong
     files['README.md'] = written(files, sums)
@@ -882,6 +976,18 @@ def test(t):
 
         return run
 
+    def drawing(which, **new):
+        def run():
+            shapes, screws = drawn()
+            hit = [r for r in shapes if which(r)]
+            if not hit:
+                raise RuntimeError('this planted mistake changes nothing')
+            for r in hit:
+                r.update({k: str(v) for k, v in new.items()})
+            return cell_faults(t.q, shapes, screws)
+
+        return run
+
     few = lambda t, bad: check_touches(t, bad, 3)  # noqa: E731
     one = lambda name: lambda t, bad: check_faults(t, bad, name)  # noqa: E731
     cases = [
@@ -926,6 +1032,32 @@ def test(t):
         ),
         ('one conversion missing in the table for the Rust program', spoiled(lambda r: r[:2] != ('c', 1502))),
         ('one answer of the shake sensor missing in the table', spoiled(lambda r: r[0] != 'a' or r[1] > 20)),
+        ('stop of the hub 0.3 mm too deep', numbers(check_star, stop_mm=1.25)),
+        ('stop of the hub too high', numbers(check_star, stop_mm=0.6)),
+        ('ring so wide that it holds the gauges', numbers(check_star, grid_at_mm=14)),
+        (
+            'body turned with a deeper stop than calculated',
+            drawing(lambda r: r['what'] == 'cut' and r['r'] == '12.6' and float(r['z1']) > 1452, z0=1453.1),
+        ),
+        ('star drawn 1 mm higher', drawing(lambda r: r['name'] == 'Probe star', z0=1456.8, z1=1457.0)),
+        ('longer stylus', drawing(lambda r: r['name'] == 'Probe' and r['r'] == '1' and float(r['z1']) > 1490, z1=1504)),
+        (
+            'one hole for wires at another place',
+            drawing(lambda r: r['name'] == 'Probe body' and r['r'] == '0.8' and float(r['y0']) < 2395, x0=5359),
+        ),
+        ('strip at rest shifted by 2 mm', drawing(lambda r: r['name'] == 'Probe strip', x0=5361.2, x1=5366.2)),
+        ('board closer to the stem', drawing(lambda r: r['name'] == 'Probe board' and r['what'] == 'add', z1=1450.5)),
+        (
+            'ring left out of the drawing',
+            lambda: cell_faults(t.q, [r for r in drawn()[0] if r['name'] != 'Probe ring 2'], drawn()[1]),
+        ),
+        ('one screw of the rim less', lambda: cell_faults(t.q, drawn()[0], drawn()[1][1:])),
+        (
+            'stylus dearer in the list of the cell',
+            lambda: price([r | dict(each_USD='25') if 'stylus' in r['name'] else r for r in rows(HERE / 'price.csv')])[
+                0
+            ],
+        ),
         ('card dearer than in the list', lambda: price([r | dict(each_USD='35') for r in rows(HERE / 'price.csv')])[0]),
         ('cable without a screen beside a motor', numbers(few, hum_uV=100.0)),
     ]
