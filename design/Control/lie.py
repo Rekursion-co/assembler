@@ -154,9 +154,10 @@ def rim(P, cut, apart):
     ]
 
 
-def aside(faces, cut, apart, straight=0.08, sure=True):
+def aside(faces, cut, apart, straight=0.08, sure=True, out=0.0):
     """How far the cone has to go beside its played place, in the hand. cut: h, where it stands. along: directions of the edges that it follows there. hole: it goes into a hole.
     apart: how much farther from the face the middle of the cone runs than the ball stood.
+    out: how much farther than drawn the cone stays away from an edge that was touched. The ring sets the depth in a small hole, so nothing changes there.
     """
     P, lies = check(faces, straight, sure)
     h = cut['h']
@@ -165,8 +166,12 @@ def aside(faces, cut, apart, straight=0.08, sure=True):
     for mid, n, m, _ in inner:
         r = m - dot(n, at(lies, mid))
         x, y = x + r * n[0], y + r * n[1]
+    if inner and not cut.get('hole'):  # round the edge of a hole the cone runs inside
+        mid = inner[0][0]
+        far = math.dist(mid, h)
+        x, y = x - out * (h[0] - mid[0]) / far, y - out * (h[1] - mid[1]) / far
     for g in [] if inner else near(P, cut, apart):
-        n, r = g[0]['n'], sum(rest(q, lies) for q in g) / len(g)
+        n, r = g[0]['n'], sum(rest(q, lies) for q in g) / len(g) - out
         x, y = x - r * n[0], y - r * n[1]
     if math.hypot(x, y) > SHIFT:
         raise Beside(f'The part lies {math.hypot(x, y):.2f} mm beside its place in the hand: take it out and lay it against the stops of the tray')  # fmt: skip
@@ -257,7 +262,7 @@ def size(faces, n):
 
 # --- the proof: parts whose place is known ---
 class Part:
-    """A block with two holes that lies beside its place."""
+    """A block with a hole that lies beside its place."""
 
     def __init__(s, dice, much=1.0):
         r = lambda a: dice.uniform(-a, a) * much
@@ -432,6 +437,49 @@ def test():
             bad.append(f'not noticed: {what}')
         except Beside as e:
             if word not in str(e):
+                bad.append(f'{what}: {e}')
+
+    # the cone stays a little farther away from every edge that was touched, and a small hole stays as it is
+    n += 1
+    p = part(**big)
+    F, off = p.touches(), 0.0
+    for c, k, _ in p.cuts():
+        a, b = aside(F, c, 1.7), aside(F, c, 1.7, out=0.02)
+        r = [b[i] - a[i] for i in (0, 1)]
+        inside = math.dist(c['h'], p.hole[0]) < 5.0
+        way = [(c['h'][i] - p.hole[0][i]) / math.dist(c['h'], p.hole[0]) for i in (0, 1)]
+        off = max(off, abs(dot(r, way) + 0.02) if inside else abs(dot(r, k) - 0.02))
+    c = dict(h=p.hole[0], hole=True)
+    off = max(off, math.dist(aside(F, c, 1.7), aside(F, c, 1.7, out=0.02)))
+    if off > 1e-6:
+        bad.append(f'the cone does not stay 0.02 mm farther away: {off:.4f} mm')
+
+    # how high the arm has to stand where it sets the depth itself. low: mm that the part hangs lower than drawn, lean: and farther along per mm
+    def hung(low, lean, U=(-40.0, 40.0), burr=0.0):
+        return [([0.0, u], -low - lean * u - burr * (i == 0)) for i, u in enumerate(U)]
+
+    for low, lean, U, h, want in (
+        (0.2, 0.0, (-40.0, 40.0), [9.0, 30.0], 0.5), (-0.2, 0.0, (-40.0, 40.0), [9.0, 30.0], 0.1),
+        (0.1, 0.004, (-40.0, 40.0), [9.0, 30.0], 0.52), (0.1, -0.004, (-40.0, 40.0), [9.0, 30.0], 0.28), (0.0, 0.004, (0.0, 80.0), [9.0, -30.0], 0.18),
+        (0.1, 0.0, (5.0,), [9.0, 30.0], 0.4),
+        (0.1, 0.004, (-5.0, 5.0), [9.0, 30.0], 0.4),  # too near to each other for a slope: 0.01 mm of dirt would tilt the whole way
+    ):  # fmt: skip
+        n += 1
+        z = under(hung(low, lean, U), h, 0.3)
+        if abs(z - want) > 1e-6:
+            bad.append(f'a part {low:+} mm lower, {lean:+} per mm: the arm goes {z:+.4f} mm up and not {want:+}')
+    for what, L, word in (
+        ('nobody has touched the lower side', [], 'Nobody has touched'),
+        ('the part hangs 0.5 mm too low', hung(0.5, 0.0), 'too low'), ('the part hangs 1 mm too high', hung(-1.0, 0.0), 'too high'),
+        ('the part leans', hung(0.0, 0.006), 'hangs'), ('the part leans the other way', hung(0.0, -0.006), 'hangs'),
+        ('a burr below', hung(0.0, 0.0, (-40.0, 0.0, 40.0, 60.0), 0.4), 'hangs|flat'),
+    ):  # fmt: skip
+        n += 1
+        try:
+            under(L, [0.0, 0.0], 0.3)
+            bad.append(f'not noticed: {what}')
+        except Beside as e:
+            if not any(w in str(e) for w in word.split('|')):
                 bad.append(f'{what}: {e}')
     print(
         f'lie.py: {n} looks at made up parts, 4 of them at 300 sound ones each, wrong {len(bad)}',

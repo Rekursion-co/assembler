@@ -1337,7 +1337,8 @@ class Unit(R.Machine):
             s.latch = 'Nobody has measured a first piece, so nobody knows how exactly cutter and ball stand. Go on only with a test block, then measure it: python cellbench.py Gauge first'
             return to
         try:
-            x, y = lie.aside(s.faces, c, s.q['stand']['apart'], s.q['stand']['straight'], sure)
+            P = s.q['stand']  # the ring wears, and that only ever makes a chamfer wider: so a little less than drawn
+            x, y = lie.aside(s.faces, c, P['apart'], P['straight'], sure, P['wide'] - P['aim'] if sure else 0.0)
         except lie.Beside as e:
             s.latch = str(e)
             return to

@@ -687,6 +687,7 @@ def own(cell, name):
 def stand(t):
     """Where hand, ball and cone of the gauge cell stand, mm in the factory, from the drawing. With them the program knows which face it touches and which edge it follows.
     turn: x of the line round which the pads turn a part over. apart: how much farther from a face the middle of the cone runs than the ball stands.
+    wide: how wide the chamfer gets by the drawing. aim: how wide it shall be where the program knows the edge.
     """
     c, home = own('Gauge', 'cell'), {r['axis']: float(r['home']) for r in t.axes}
     if any(home.values()):
@@ -702,7 +703,7 @@ def stand(t):
         )
     v = t.values
     along = {r['axis']: r['how'] for r in t.how if r['how'] in how}  # one motor moves both
-    return dict(over=c.RING - c.TIP, round=c.BALL, along=along, hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4))  # fmt: skip
+    return dict(over=c.RING - c.TIP, round=c.BALL, along=along, hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4), wide=round(v['cone_mm'] - v['beside_mm'], 4), aim=v['aim_mm'])  # fmt: skip
 
 
 def sizes(t):
