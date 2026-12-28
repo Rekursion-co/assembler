@@ -30,7 +30,7 @@ order,(FX293X-100A-0200-L),catalogue,TE Connectivity,\1,"button load cell 200 lb
 order,(FX293X-(040B|100A)-(0010|0050)-L),catalogue,TE Connectivity,\1,"button load cell, 0.5 to 4.5 V, range in lb in the last group",,https://www.digikey.ie/en/products/detail/te-connectivity-measurement-specialties/FX293X-040B-0010-L/11205835,page,LCSC C3219927 for the 100 lb type,maker lead time 36 weeks: take stock
 order,M12-LENS,list,see list,M12 x 0.5 lens,focal length for each camera,Holders/holders.csv,,page,,the table of focal lengths comes with the camera package
 order,LED-BAR-(28|45),drawing,made here,LED-bar-\1,"circuit board with LEDs, ordered with the circuit boards, soldered here",Boards/LED-bar-\1,,page,,
-order,EE575,catalogue,E+E Elektronik,EE575-V2A2,"air speed probe, 0 to 5 V for 0 to 5 m/s, supply 19 to 29 V, cable 0.5 m",,https://www.epluse.com/fileadmin/data/product/ee575/datasheet_EE575.pdf,page,,"the type for 0 to 10 V would give the input module more than it bears"
+order,EE575,catalogue,E+E Elektronik,EE575-V2A2,"air speed probe, 0 to 5 V for 0 to 5 m/s, supply 19 to 29 V, cable 0.5 m",,https://www.epluse.com/fileadmin/data/product/ee575/datasheet_EE575.pdf,page,,the type for 0 to 10 V would give the input module more than it bears
 order,AS5600-14,drawing,made here,AS5600-14,"circuit board with AS5600 encoder chip, ordered with the circuit boards",Boards/AS5600-14,,page,,
 order,PLY17,standard,any timber merchant,EN 636-3 film-faced plywood F17,"film-faced form plywood, 2400 x 1200 x 17 mm",,,page,,
 order,(HTD 20-5M-25),standard,any to this standard,ISO 13050 pulley 20-5M-25,"pulley 20 teeth, 5 mm pitch, for 25 mm belt, two flanges, pilot bore",,https://uk.rs-online.com/web/p/belt-pulleys/2865663,search,,
@@ -122,7 +122,7 @@ central,Insulation tester.*,catalogue,UNI-T,UT501A,"insulation tester with test 
 central,Signal lamp red and green.*,catalogue,VXB,24 V two-layer signal tower with buzzer,"red over green, LED, 90 dB horn, 24 V",,https://vxb.com/products/industrial-signal-column-led-alarm-tower-light-wit,search,RS PRO 222-2443,
 central,Smoke alarm.*,catalogue,System Sensor,2012J,,,,page,,
 central,Fire extinguisher CO2.*,standard,any,AS/NZS 1841.6 extinguisher,"carbon dioxide, 2 kg, with wall bracket and sign",,,page,,
-central,Fire extinguisher for lithium.*,standard,any,EN 3-7 extinguisher with vermiculite (AVD),"at least 1 L, sold for lithium batteries",,,page,,
+central,Fire extinguisher for lithium.*,standard,any,EN 3-7 extinguisher with vermiculite (AVD),"at least 1 L, sold for lithium batteries",,,page,,No extinguisher in Australia is approved for lithium cells. The fire safety adviser decides whether this one stands beside the cells
 central,Cut-resistant gloves.*,standard,any,EN 388 gloves,"cut level D or higher, sizes 8 and 10, thin enough to hold a blade",,,page,,
 central,Nitrile gloves.*,standard,any,EN ISO 374-1 gloves,"nitrile, without powder, box of 100",,,page,,
 central,Safety glasses,standard,any,AS/NZS 1337.1 safety glasses,"medium impact, clear, 2 mm lens, fits over other glasses",,,page,,
@@ -144,6 +144,7 @@ fill,First fill: magnet wire.*,standard,any,"IEC 60317-0-1 magnet wire, class 18
 fill,First fill: crimp terminals.*,list,see list,terminals,"type of the harness, see the sheet of N07",Machines/N07/README.md,,page,,
 fill,First fill: filament.*,standard,any,ISO/ASTM 52900 filament 1.75 mm,"PETG and ASA, 1 kg spools, dry",,,page,,
 material,frame: (SHS|RHS) (\S+),standard,steel merchant,AS/NZS 1163 C350 hollow section,"\1 \2 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
+material,frame: flat (40x20),standard,steel merchant,AS/NZS 3679.1 grade 300 flat bar,"\1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,"If the merchant has none, take 50x20: same height and same price. Cut the ribs of these panels 20 mm shorter then. A panel gets 1.6 kg heavier for each metre of its two long sides"
 material,frame: flat (\S+),standard,steel merchant,AS/NZS 3679.1 grade 300 flat bar,"\1 mm, lengths and pieces in the list",Frame/light_cuts.csv,,page,,
 material,frame: sheet (\S+),standard,steel merchant,AS/NZS 1594 HA250 or EN 10025-2 S235 sheet,"\1 mm thick, cut to size, sizes in the list",Frame/light_cuts.csv,,page,,
 material,(aluminium cut to size),list,aluminium merchant,EN 485-2 EN AW-6082-T6 plate,"sawn blanks, thickness, width, length and pieces in the list, plate rows",Parts/cut_list.csv,,page,,

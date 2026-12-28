@@ -409,6 +409,10 @@ def design(m, units, q, axes):
 
 def wire(R, W, lab, pid, u, c, I):
     s, di, do, ai, ao, br, tc, en, eth, amps, n, what = CLASS[c]
+    bought = 'PSE541-M5' if lab.endswith('Vacuum level') else chosen_part('N02' if R.n[:3] == 'N02' else R.n, lab)
+    if c.startswith('analog'):
+        a = cores.analog(bought)
+        what = f"{a['what']}, {a['signal'].split(', ')[0]}" + (' each' if ai > 1 else '')
     to = None
     strong = c in ('fan', 'magnet', 'heater', 'pump', 'brake', 'unit', 'ohm')  # more than an output of 0.5 A can carry
     if c == 'heater':
@@ -432,7 +436,7 @@ def wire(R, W, lab, pid, u, c, I):
     W(
         kind=c,
         dev=lab,
-        bought='PSE541-M5' if lab.endswith('Vacuum level') else chosen_part(R.n.split('-')[0] if R.n[:3] == 'N02' else R.n, lab),
+        bought=bought,
         pid=pid,
         unit=u,
         sig=what,

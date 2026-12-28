@@ -347,7 +347,32 @@ pub fn supply(d: &Design, k: Work) -> Finding {
     )
     .worst(format!("spindle {spindle:.0} W, suction, air and motors {rest:.0} W"))
     .basis("16 A at 230 V, used to 80 %")
-    .note("Its heat is not in the model of the hall yet (finding F105)")
+    .note("Its heat is in physics.room")
+}
+
+/// The cut pushes the cutter one way and the table the other, so it stays inside the frame. What reaches the floor is the push of the masses
+/// that start and stop: half of the slab's own spring, a plate on a bed of springs.
+fn floor(c: &Cell, d: &Design) -> Finding {
+    let p = |n: &str| process(d, n);
+    let mut push = Worst::most();
+    for r in d
+        .rows("Mill/data/axes.csv")
+        .iter()
+        .filter(|r| !r["motor"].is_empty() && &r["motor"] != "none" && &r["kind"] == "slide")
+    {
+        let kg = c.load(&r["axis"]) + if ["Y", "Lift"].contains(&&r["axis"]) { 20.0 } else { 0.0 };
+        let n = kg * r.f("accel") / 1000.0;
+        push.see(n, format!("{} with {kg:.0} kg at {:.1} m/s²", &r["axis"], r.f("accel") / 1000.0));
+    }
+    let (bed, thick) = (p("soil_MN_m3") * 1e6, p("floor_mm") / 1000.0);
+    let stiff = p("floor_GPa") * 1e9 * thick.powi(3) / (12.0 * (1.0 - 0.2 * 0.2));
+    let long = (stiff / bed).powf(0.25); // m, over which the slab spreads a load
+    // a push starts suddenly, so the slab swings to twice its rest place
+    let um = 2.0 * push.v / (8.0 * bed * long * long) * 1e6;
+    most("milling.floor", "How far the floor moves under the mill when its heaviest axis starts", um, "µm", p("floor_um"))
+        .worst(format!("{:.0} N, {}", push.v, push.at))
+        .basis("Westergaard's plate on a bed of springs, load at one point, twice for a sudden push. Slab and soil of inputs/process.csv, assumed")
+        .note(format!("A paste printer {long:.1} m away or more feels less than half of it. Noise, and the floor of a real building: NO DATA until the first cell stands there"))
 }
 
 // --- the programs themselves
@@ -825,6 +850,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
     out.push(accuracy(d));
     out.extend(pallets(d));
     out.push(supply(d, CELL));
+    out.push(floor(&c, d));
     out.extend(programs(d, CELL));
     out.extend(super::pallet::run(d));
     out.extend(price(d));

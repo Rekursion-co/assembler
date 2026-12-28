@@ -67,7 +67,7 @@ python design/Control/test_calibrator.py    # twelve kinds of jobs, three pieces
 | A short circuit at one gate cassette switched off its neighbours | A faster fuse |
 | Force buttons got 24 V although they stand 5 V, and their table ended so early that they showed an overload at their own full force | Both corrected in the calibration program |
 | In one of ten possible ovens no recipe works | [Open](../planning/findings.csv). Trial P02 measures the oven |
-| The room gets 41 °C on a warm day without cooling | [Open](../planning/findings.csv). It needs 2 to 4 kW of cooling |
+| The room gets 41 °C on a warm day without cooling, and over 70 °C with all four cells at work | [Open](../planning/findings.csv). It needs 9 to 10 kW of cooling, 2 to 4 kW while the cells rest |
 
 ## What it cannot see
 

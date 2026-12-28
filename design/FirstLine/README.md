@@ -6,10 +6,10 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,554 lines, **US$144,893** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,550 lines, **US$144,558** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 102 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2027-06-24: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
-| Days on the clock | 24.4 in 19 of 20 simulated runs with 5 people, 19.6 without any fault |
+| Days on the clock | 24.6 in 19 of 20 simulated runs with 5 people, 19.6 without any fault |
 | Cables and cabinets | 109 and 97 hours of work, assumed minutes in design/inputs/first_hours.csv |
 
 ## From an empty hall to a running line
