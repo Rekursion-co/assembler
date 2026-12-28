@@ -41,6 +41,22 @@ The mouth in the back is no door. There the back wall of the mill cell closes th
 | Extractor for chips | every line | 5 | 18.1 | 11.7 to H-Finishing |
 | Extractor for chips | the first line | 1 | 6.4 | 6.4 to H-Stock-saw |
 
+## Room for the second line
+
+The first line does not have these machines. Whoever looks for a hall now should know that they need **13.8 x 6.8 m** together with the line.
+
+![The same plan with tray lift, axis cabinet and long mill](../../docs/media/floor-second.jpg)
+
+| What | x | y | Height | Keep free |
+|---|---|---|---:|---|
+| Tray lift | 996 to 1,595 | -862 to -81 | 2,525 | 1,000 mm on its front side: its door is in the front, a person puts a tray of 15 kg on the platform |
+| Axis cabinet | 1,630 to 2,430 | -385 to -85 | 1,200 | 1,400 mm on its front side: for tray lift, axis cell and the computer of the long mill. Its door is as wide as the cabinet. Left of the lift a hood of the guard is in the way |
+| Long mill | 7,805 to 9,554 | 1,406 to 4,950 | 1,440 | 1,300 mm on its left side: two sliding doors, and room for a hoist. Turned half round, x and y are the place of its zero point |
+| Long mill, service side | 7,805 to 9,554 | 1,406 to 4,950 | 1,440 | 800 mm on its right side: its cabinet and its chip bin |
+| Long mill, hatch | 8,095 to 8,795 | 1,406 to 1,526 | 955 | 3,000 mm on its front side: bars of 3 m go in here, on two roller stands |
+
+The axis cell takes no floor: it hangs over the crane of N18, and the tray lift passes the trays over the guard. The doors of the long mill look at the line, and the cells cabinet opens onto the same floor. Nobody works at that cabinet while the mill is being loaded.
+
 The hoses go up to 2.85 m, run above the frame and come down outside the guard. Lengths are calculated along the axes with 10 % more. The buying list has 45 m. [Fumes.md](Fumes.md) says what each hood needs.
 
 ## Before anybody drills the floor

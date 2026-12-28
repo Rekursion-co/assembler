@@ -19,6 +19,7 @@ import runtime as R, bus as B, ethercat, modules
 
 SITE = dict(
     ethercat_card='eth1',
+    ethercat_back='eth0',
     lines={str(i): f'/dev/serial/by-path/line{i}' for i in range(1, B.LINES + 1)},
     safety=dict(
         line=1,
@@ -33,7 +34,8 @@ SITE = dict(
     page=8080,
     installed=[],
     empty_rails=[],
-    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. empty_rails: mounting rails of these machines that are not there yet. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
+    empty_places=[],
+    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. empty_rails: mounting rails of these machines that are not there yet. empty_places: modules on their rails that are not there, as rail/slot, because no program reads them. ethercat_card and ethercat_back: the two network ports where the cable to the first drive and the cable from the last drive end. Without the second cable leave ethercat_back empty. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
 )
 CAM = ('name', 'machine', 'camera', 'computer', 'device', 'exposure')
 ALIVE = 0.3  # s without a sign of life from the program before the axes are braked
@@ -52,9 +54,15 @@ def empty_rails():
     return sorted({r['rail'] for r in B.rd(H / 'address.csv') if r['rail'] in waits and r['machine'] not in waits})
 
 
+def empty_places():
+    """Modules that the first line does without, because no program reads them."""
+    return [f"{r['rail']}/{r['slot']}" for r in B.rd(H.parent / 'FirstLine/Electrical/empty_modules.csv')]
+
+
 def on_the_rails(site):
-    """The modules that are there: rows of address.csv without those of the empty rails."""
-    return [r for r in modules.addresses() if r['rail'] not in site.get('empty_rails', ())]
+    """The modules that are there: rows of address.csv without those of the empty rails and places."""
+    gone, free = site.get('empty_rails', ()), site.get('empty_places', ())
+    return [r for r in modules.addresses() if r['rail'] not in gone and f"{r['rail']}/{r['slot']}" not in free]
 
 
 def on_the_cable(site):
@@ -91,7 +99,7 @@ def cell_sites():
 
 def first_site():
     """site.json as it is written for the first line, with a code for the page."""
-    return SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), empty_rails=empty_rails(), cells=cell_sites())  # fmt: skip
+    return SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), empty_rails=empty_rails(), empty_places=empty_places(), cells=cell_sites())  # fmt: skip
 
 
 def templates():
@@ -303,6 +311,11 @@ class Factory:
         s.line = line.Line(s.plant, pathlib.Path(journal).with_suffix('.line') if journal else None)
         s.page = screen.Screen(s.plant, s.line)
         s.port = s.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
+        s.gate = None
+        if chain and getattr(chain.master, 'ring', None):
+            import ring
+
+            s.gate = s.line.gate = s.page.gate = ring.Gate(chain, s.plant.j, untested=ring.proof(chain.master.names))
         s.over = False
         s.ticks = s.slow = 0
 
@@ -327,6 +340,7 @@ class Factory:
                 dt = max(dt, 0.001)
                 s.plant.tick(dt)
                 s.line.tick(dt)
+                s.gate and s.gate.tick()
                 s.page.tick()
                 s.ticks += 1
                 if s.gap() > max(0.02, 1.2 * told):
@@ -380,7 +394,7 @@ def real(site, tab, D, line=None):
         return None, lines
     facts = ethercat.listed()
     line = line or list(on_the_cable(site))
-    m = ethercat.Soem(site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False), ethercat.numbers(facts), ethercat.makes())  # fmt: skip
+    m = ethercat.Soem(site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False), ethercat.numbers(facts), ethercat.makes(), site.get('ethercat_back'))  # fmt: skip
     return ethercat.Chain(m, D, line, site.get('turned', ())), lines
 
 
@@ -392,7 +406,15 @@ def backup(to):
     n = 0
     for f in sorted(
         f
-        for g in ('site.json', 'cameras.csv', 'bench_*.json', 'learned/**/*', 'records/**/*', 'registers*.json')
+        for g in (
+            'site.json',
+            'cameras.csv',
+            'bench_*.json',
+            'learned/**/*',
+            'records/**/*',
+            'registers*.json',
+            'ring.json',
+        )
         for f in H.glob(g)
         if f.is_file() and f.name != 'bench_trials.json'
     ):
@@ -606,9 +628,9 @@ def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
     if hardware is None:
         F, can = cellbus.facts(cell), cellbus.can(cell)
         hw = cellbus.bench(cell).get('can', {})  # the bench test starts without it and reads it
-        ring = ethercat.Chain(ethercat.Soem(site['ethercat_card'], ethercat.layout(list(F)), F, True, site.get('read_back', False)), list(F), list(F), site.get('turned', ()), F)  # fmt: skip
+        chain = ethercat.Chain(ethercat.Soem(site['ethercat_card'], ethercat.layout(list(F)), F, True, site.get('read_back', False)), list(F), list(F), site.get('turned', ()), F)  # fmt: skip
         line = odrive.Line(odrive.Can(site['can']), [cellbus.motor(d, r, hw.get(d)) for d, r in can.items()]) if can else None  # fmt: skip
-        hardware = cellbus.Drives(ring, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
+        hardware = cellbus.Drives(chain, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
     more = {k: v for k, v in dict(table=table, maps=maps).items() if v is not None}
     bus = Live(cells.config([cell]), *hardware, cellbus.bench(cell) if cal is None else cal, **more)
     bus.begin()
@@ -633,7 +655,7 @@ def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=No
     f.line = f.shop
     f.page = screen.Screen(f.plant, cells={cell: panel.Panel(f.cell, f.shop, nc)})
     f.port = f.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
-    f.over, f.ticks, f.slow = False, 0, 0
+    f.over, f.ticks, f.slow, f.gate = False, 0, 0, None
     return f
 
 

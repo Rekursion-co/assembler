@@ -13,6 +13,8 @@ import types
 
 import cabinets
 import first_own
+import first_ring
+import leads
 import supply
 from first_places import CELLS, H, f, owner, rail_of, rd, say, table, there
 
@@ -206,6 +208,7 @@ def design(P):
     T['cables'] = cables(P, T)
     T['heat'] = heat(T)
     T['own_sensors'] = first_own.sensors(P)
+    T |= first_ring.tables(T)
     T['cells'] = cells()
     T['phases'] = sums(T)
     return T
@@ -326,10 +329,10 @@ def chains(late, T, units, have):
         prev = None
         for w in L:
             a, b = w['from_device'], w['to_device']
-            start = not any(x['to_device'] == a and x is not w for x in L)
+            start = a == leads.PC or not any(x['to_device'] == a and x is not w for x in L)
             if start:
                 prev = (a, w['from_terminal'])
-            ok = b[3:] in have if b.startswith('FB:') else b in (servo if 'servo' in use else units)
+            ok = b[3:] in have if b.startswith('FB:') else b == leads.PC or b in (servo if 'servo' in use else units)
             if not ok:
                 continue
             if (a, w['from_terminal']) != prev:

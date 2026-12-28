@@ -22,7 +22,7 @@ vacuum and air,control,vacuum pump|^drawing in README$|^VT307|^PSE541|^AKH06|^pr
 vacuum and air,order,^PSE541|^DPS|^PFYN|^10\.01|^2006|^614NHH|^GRM,
 cameras and light,order,^IMX|^82635|^CIL|^M2\d\d\dZH|^LED-BAR|^SQR|^43-790|^CE09,
 computers and network,order,^SC1|^RADXA,
-computers and network,control,^fanless|^USB (hub|active)|gigabit switch|port switch|^DC UPS,
+computers and network,control,^fanless|^UE306|^USB (hub|active)|gigabit switch|port switch|^DC UPS,
 "supplies, breakers, cabinets",control,^NDR|^RSP|^MCB|^RCD|^DC breaker|^EMC|^775|^isolator|^LC1|^AF09|^D1D40|^relay 4|^brake chopper|^filter fan,
 "supplies, breakers, cabinets",order,^CA2-,
 other small parts,control,^bar fridge|^mat ,

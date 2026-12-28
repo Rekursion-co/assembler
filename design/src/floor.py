@@ -18,6 +18,7 @@ INLET = 1000  # height of the inlet of an extractor, assumed
 SPARE = 1.1
 FUMES = ('N09', 'H-Polymer', 'C-Board-production', 'N06', 'N18', 'Solder bench', 'Glue bench')
 CHIPS = ('H-Stock-saw', 'H-Mill-drill', 'H-Turning', 'H-Finishing', 'N20')
+GUARD_HIGH = 2200  # what lies higher passes over the guard
 LONGEST = 10.0  # m of hose from a hood to its extractor, assumed in fumes.py
 
 
@@ -26,8 +27,16 @@ def rd(p):
         return list(csv.DictReader(f))
 
 
-def places():
-    """Name, low and high corner, side to keep free, how far, why, basis."""
+def extent(cell, below=GUARD_HIGH, only=''):
+    """Low and high corner of what a machine has below a height."""
+    q = [r for r in rd(f'{cell}/data/shapes.csv') if r['what'] == 'add' and float(r['z0']) < below and r['name'].startswith(only)]  # fmt: skip
+    return [min(float(r[k + e]) for r in q for e in '01') for k in 'xyz'], [
+        max(float(r[k + e]) for r in q for e in '01') for k in 'xyz'
+    ]
+
+
+def places(second=False):
+    """Name, low and high corner, side to keep free, how far, why, basis. second: with the machines of the second line."""
     out = []
 
     def add(name, x, y, w, d, high, side, free, why, basis):
@@ -54,9 +63,17 @@ def places():
             'src/electrical.py',
         )
     for r in rd('inputs/floor.csv'):
+        if r['needed_by'] == 'second line' and not second:
+            continue
+        size = [float(r[k] or 0) for k in ('x', 'y', 'wide', 'deep', 'high')]
+        if r['basis'].endswith('shapes.csv'):  # the machine says how large it is
+            lo, hi = extent(r['basis'].split('/')[0], only='Hatch' if 'hatch' in r['name'] else '')
+            # the long mill stands turned half round, its doors look at the line
+            turn = -1 if 'mill' in r['name'] else 1
+            size = [size[k] + turn * (lo[k] + hi[k]) / 2 for k in (0, 1)] + [hi[k] - lo[k] for k in (0, 1)] + [hi[2]]
         add(
             r['name'],
-            *(float(r[k]) for k in ('x', 'y', 'wide', 'deep', 'high')),
+            *size,
             r['free_side'],
             float(r['free_mm']),
             r['why'],
@@ -129,21 +146,31 @@ def hoses(P):
     return out
 
 
+def same(a, b):
+    """The long mill has free floor on three sides, so it stands in the list three times."""
+    return a['name'][:9] == b['name'][:9] == 'Long mill'
+
+
 def faults(P, D, G, hose):
     bad = []
     x0, x1, y0, y1 = guard.outline()
     walls = [((lo[0], lo[1]), (hi[0], hi[1])) for _, lo, hi in G]
     line = ((x0 - guard.T, y0 - guard.T), (x1 + guard.T, y1 + guard.T))
     for a, b in itertools.combinations(P, 2):
-        if meets((a['lo'], a['hi']), (b['lo'], b['hi'])):
+        if meets((a['lo'], a['hi']), (b['lo'], b['hi'])) and not same(a, b):
             bad.append(f"{a['name']} stands in {b['name']}")
+    if any(p['name'] == 'Axis cabinet' for p in P):
+        at = {r['key']: float(r['value']) for r in rd('inputs/cell_electric.csv') if r['cell'] == 'axis cabinet'}
+        p = next(p for p in P if p['name'] == 'Axis cabinet')
+        if any(abs((p['lo'][k] + p['hi'][k]) / 2 - at['cabinet_' + 'xy'[k]]) > 0.5 for k in (0, 1)):
+            bad.append('inputs/cell_electric.csv has another place for the axis cabinet')
     for a in P:
         if meets((a['lo'], a['hi']), line) or any(meets((a['lo'], a['hi']), w) for w in walls):
             bad.append(f"{a['name']} stands in the guard")
         if meets(a['keep'], line):
             bad.append(f"{a['name']}: its free floor lies in the guard")
         for b in P:
-            if a is not b and meets(a['keep'], (b['lo'], b['hi'])):
+            if a is not b and not same(a, b) and meets(a['keep'], (b['lo'], b['hi'])):
                 bad.append(f"{b['name']} stands on the floor that {a['name']} needs")
         for n, lo, hi, p in D:
             if meets((lo, hi), (a['lo'], a['hi'])) and p['z0'] < a['high']:
@@ -169,19 +196,34 @@ def hose_listed():
     )
 
 
-def table(P, D, hose):
+def around(P, D):
+    """Corners of the floor that everything needs together."""
+    low = [min(p['lo'][k] for p in P) for k in (0, 1)]
+    a = [min(low[k], *(p['keep'][0][k] for p in P), *(d[1][k] for d in D)) for k in (0, 1)]
+    b = [max(*(p['hi'][k] for p in P), *(p['keep'][1][k] for p in P), *(d[2][k] for d in D)) for k in (0, 1)]
+    return a, b
+
+
+def table(P, D, hose, Q):
     rows = [dict(what=p['name'], x0=round(p['lo'][0]), x1=round(p['hi'][0]), y0=round(p['lo'][1]), y1=round(p['hi'][1]), high=round(p['high']),
-                 free_x0=round(p['keep'][0][0]), free_x1=round(p['keep'][1][0]), free_y0=round(p['keep'][0][1]), free_y1=round(p['keep'][1][1]), basis=p['basis'], why=p['why']) for p in P]  # fmt: skip
+                 free_x0=round(p['keep'][0][0]), free_x1=round(p['keep'][1][0]), free_y0=round(p['keep'][0][1]), free_y1=round(p['keep'][1][1]), basis=p['basis'], why=p['why']) for p in P + Q]  # fmt: skip
     rows += [dict(what=n, x0='', x1='', y0='', y1='', high='', free_x0=round(lo[0]), free_x1=round(hi[0]), free_y0=round(lo[1]), free_y1=round(hi[1]), basis='src/guard.py', why='sweep of the door and room beside it') for n, lo, hi, _ in D]  # fmt: skip
     f = io.StringIO()
     w = csv.DictWriter(f, rows[0], lineterminator='\n')
     w.writeheader()
     w.writerows(rows)
-    a = [min(min(p['lo'][k], p['keep'][0][k]) for p in P) for k in (0, 1)]
-    b = [max(max(p['hi'][k], p['keep'][1][k]) for p in P) for k in (0, 1)]
-    a = [min(a[k], *(d[1][k] for d in D)) for k in (0, 1)]
-    b = [max(b[k], *(d[2][k] for d in D)) for k in (0, 1)]
+    a, b = around(P, D)
     size = [(b[k] - a[k]) / 1000 for k in (0, 1)]
+    side = lambda p: next(
+        s
+        for s, k, e in (('right', 0, 1), ('left', 0, 0), ('back', 1, 1), ('front', 1, 0))
+        if (p['keep'][0][k] == p['hi'][k] if e else p['keep'][1][k] == p['lo'][k])
+    )
+
+    def line(p):
+        far = max(p['keep'][1][k] - p['keep'][0][k] for k in ((0,) if side(p) in ('left', 'right') else (1,)))
+        return f"| {p['name']} | {p['lo'][0]:,.0f} to {p['hi'][0]:,.0f} | {p['lo'][1]:,.0f} to {p['hi'][1]:,.0f} | {p['high']:,.0f} | {far:,.0f} mm on its {side(p)} side: {p['why']} |"
+
     x0, x1, y0, y1 = guard.outline()
     md = [
         '# Floor plan',
@@ -198,16 +240,7 @@ def table(P, D, hose):
         '| What | x | y | Height | Keep free |',
         '|---|---|---|---:|---|',
     ]
-    side = lambda p: next(
-        s
-        for s, k, e in (('right', 0, 1), ('left', 0, 0), ('back', 1, 1), ('front', 1, 0))
-        if (p['keep'][0][k] == p['hi'][k] if e else p['keep'][1][k] == p['lo'][k])
-    )
-    for p in P:
-        far = max(p['keep'][1][k] - p['keep'][0][k] for k in ((0,) if side(p) in ('left', 'right') else (1,)))
-        md.append(
-            f"| {p['name']} | {p['lo'][0]:,.0f} to {p['hi'][0]:,.0f} | {p['lo'][1]:,.0f} to {p['hi'][1]:,.0f} | {p['high']:,.0f} | {far:,.0f} mm on its {side(p)} side: {p['why']} |"
-        )
+    md += [line(p) for p in P]
     md += ['', '## Doors of the guard', '', '| Door | Leads to | Free floor before it |', '|---|---|---|']
     to = dict(
         front='the front racks',
@@ -224,6 +257,14 @@ def table(P, D, hose):
            '## Hoses of the extractors', '', '| Extractor | For | Hoods | Hose, m | Longest way, m |', '|---|---|---:|---:|---|']  # fmt: skip
     for h in hose:
         md.append(f"| {h['extractor']} | {h['line']} | {h['hoods']} | {h['hose_m']} | {h['longest_m']} to {h['to']} |")
+    if Q:
+        c, d = around(P + Q, D)
+        more = [(d[k] - c[k]) / 1000 for k in (0, 1)]
+        md += ['', '## Room for the second line', '',
+               f'The first line does not have these machines. Whoever looks for a hall now should know that they need **{more[0]:.1f} x {more[1]:.1f} m** together with the line.', '',
+               '![The same plan with tray lift, axis cabinet and long mill](../../docs/media/floor-second.jpg)', '',
+               '| What | x | y | Height | Keep free |', '|---|---|---|---:|---|', *(line(p) for p in Q), '',
+               'The axis cell takes no floor: it hangs over the crane of N18, and the tray lift passes the trays over the guard. The doors of the long mill look at the line, and the cells cabinet opens onto the same floor. Nobody works at that cabinet while the mill is being loaded.']  # fmt: skip
     md += ['', f'The hoses go up to {TRUNK / 1000:.2f} m, run above the frame and come down outside the guard. Lengths are calculated along the axes with 10 % more. The buying list has {hose_listed():.0f} m. [Fumes.md](Fumes.md) says what each hood needs.', '',
            '## Before anybody drills the floor', '',
            '- An electrician confirms the free floor before the cabinets.',
@@ -269,6 +310,8 @@ def draw(P, D, G, a, b, path):
                 (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, 'door', ha='center', va='center', fontsize=8, color='#7a5d17'
             )
     for p in P:
+        if ',' in p['name']:  # only free floor on another side of a machine that is drawn already
+            continue
         rect(p['lo'], p['hi'], fc='#5b7f9f' if 'abinet' in p['name'] else '#a9bccd', ec='#24384a', lw=0.9)
         x, y = ((p['lo'][k] + p['hi'][k]) / 2 for k in (0, 1))
         tall = p['hi'][1] - p['lo'][1] > 1.8 * (p['hi'][0] - p['lo'][0])
@@ -299,9 +342,12 @@ def draw(P, D, G, a, b, path):
 
 def main(check):
     P, D, G = places(), doors(), guard.bodies()
+    both = places(second=True)
+    Q = both[len(P) :]
     hose = hoses(P)
     bad = faults(P, D, G, hose)
-    text, md, a, b = table(P, D, hose)
+    bad += [f'second line: {f}' for f in faults(both, D, G, hose) if f not in bad]
+    text, md, a, b = table(P, D, hose, Q)
     for path, new in (('data/floor.csv', text), ('Papers/Floor_plan.md', md)):
         f = H / path
         if check:
@@ -311,6 +357,7 @@ def main(check):
             f.write_text(new, encoding='utf-8', newline='\n')
     if not check:
         draw(P, D, G, a, b, H.parent / 'docs/media/floor.jpg')
+        draw(both, D, G, *around(both, D), H.parent / 'docs/media/floor-second.jpg')
     print(
         f'floor plan: {len(P)} places, {len(D)} doors, {(b[0] - a[0]) / 1000:.1f} x {(b[1] - a[1]) / 1000:.1f} m, hose',
         [(h['extractor'][14:], h['line'], h['hose_m'], h['longest_m'], h['to']) for h in hose],

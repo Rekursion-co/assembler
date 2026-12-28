@@ -3,6 +3,7 @@
 import collections as C
 
 import celldevices
+import leads
 
 SIGN = 'Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.'
 OPEN = {  # what a person still has to do, by cell
@@ -106,6 +107,11 @@ def buying(B):
         for (_, k, q), m in sorted(by.items()):
             line(cell, f'cable {k} x {q:g} mm2', m, 'm', round(0.30 + 0.35 * k * q, 2))
 
+    def network(cell, W):
+        n = C.Counter(leads.size(float(w['length_m'])) for w in W if 'LAN' in w['from_terminal'] + w['to_terminal'] or w['use'] == leads.RING)  # fmt: skip
+        for m, k in sorted(n.items()):
+            line(cell, f'network lead {m:g} m', k)
+
     for p in B['plans']:
         c = p.cell.name
         for item, k in sorted(C.Counter(d['item'] for d in p.cell.devices if d['added'] == 'yes' and d['usd'] != '').items()):  # fmt: skip
@@ -114,6 +120,7 @@ def buying(B):
         if k:
             line(c, 'small drive resistor 249 ohm', k, note='turns the 0 to 20 mA of the module into 0 to 5 V')
         cables(c, p.numbered)
+        network(c, p.numbered)
         moving(c, line)
         line(c, 'single wires and ends', 1)
         line(c, 'earth bar 24 screws', 1)
@@ -127,6 +134,7 @@ def buying(B):
     line(all_, 'earth bar 24 screws', 2)
     line(all_, 'single wires and ends', 1)
     cables(all_, B['common'].numbered)
+    network(all_, B['common'].numbered)
     return L
 
 

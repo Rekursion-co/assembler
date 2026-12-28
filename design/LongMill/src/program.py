@@ -24,7 +24,7 @@ BEHIND = 60.0
 BAR = 95.0  # highest bar whose ends are drilled, played
 NUT = 54.0  # from the axis of an angle head to the front of its collet nut
 AXIS = 48.0  # from the nose down to the drills of an angle head
-RISE = 25.0  # bars below a blank whose ends are drilled: the head must come below its hole
+RISE = 30.0  # a second strip below a blank whose ends are drilled: the head must come below its hole
 BARS = (1370.0, 3524.0)  # where blanks may stand whose ends are drilled
 OUT = 70.0  # way out of the rack: then the drills rise in front of its comb
 # the thickest, longest and shortest cutters go round the whole bed
@@ -238,6 +238,7 @@ def main():
         'Table plate 5',
         *(f'Table tube {i + 1}' for i in range(first, first + 3)),
         *(f'Tube end {i + 1}' for i in range(ends, ends + 6)),
+        *(f'Bed strip {i}' for i in range(27, 41)),
     ):
         p.do('lifted out by a person', 'pit', piece=q, act='fit', by=away)
     piece(name, piece='work', shape='work', x=640, y=845, high=400, low=400, kg=60)
@@ -277,12 +278,12 @@ def main():
     p = Program(name)
     sizes_of(name, piece, tools, chosen, heads)
     ready(p, chosen, heads)
-    for i in range(9):
-        piece(name, piece=f'pallet {i + 1}', shape='pallet', x=500, y=240, high=25, edge=7.8, groove=-108, kg=8.0)
-        piece(name, piece=f'work {i + 1}', shape='work', x=468, y=236, high=100, strip=32, low=72, kg=12)
-        y = WORK[2] + 130 + 262 * i
-        for q, z in (('pallet', TABLE), ('work', PLANE)):
-            p.stand(f'{q} {i + 1}', 0, y, z)
+    for i in range(8):  # pallets lie along the bed, on the strips, two beside each other
+        piece(name, piece=f'pallet {i + 1}', shape='work', x=240, y=500, high=25, low=25, kg=8.0)
+        piece(name, piece=f'work {i + 1}', shape='work', x=236, y=468, high=105, low=105, kg=12)
+        x, y = -220 + 264 * (i % 2), WORK[2] + 260 + 520 * (i // 2)
+        for q, z in (('pallet', TABLE + 20), ('work', TABLE + 50)):
+            p.stand(f'{q} {i + 1}', x, y, z)
     p.do('bridge to the back', 'load', p.z(ZUP) | p.x(0) | p.y(YS + m.AHEAD))
     p.do('door 1 opens', 'load', {'Door 1': 1660})
     p.do('door 1 closes', 'load', {'Door 1': 0})

@@ -1,5 +1,5 @@
 """The three cabinets: where every device sits, every wire with two named ends, numbers of the terminals, earth connections, heat, and the drawings made from these lists.
-Writes Electrical/Cabinets/layout.csv, connections.csv, terminals.csv, earth.csv, heat.csv and cabinets.pdf.
+Writes Electrical/Cabinets/layout.csv, connections.csv, leads.csv, terminals.csv, earth.csv, heat.csv and cabinets.pdf.
 python cabinets.py --check reads the drawings back and compares them with the lists.
 
 Wires between a cabinet and a machine rail stand in feeds.csv and in cores.csv of the machine, those of the safety circuit in Electrical/Safety/wiring.csv.
@@ -12,6 +12,8 @@ import math
 import pathlib
 import re
 import sys
+
+import leads
 
 H = pathlib.Path(__file__).resolve().parents[1]
 E = H / 'Electrical'
@@ -61,6 +63,8 @@ SIZE = {
     'mains filter': (110, 250, 90, 10, 10, 10, 'assumption'),
     'bar with 24 screws': (233, 25, 30, 5, 5, 0, 'Tesla NB-24, length 233 mm, rest assumption'),
     'small computer': (130, 140, 45, 10, 10, 15, 'assumption'),
+    'USB network adapter': (25, 70, 16, 10, 10, 1, 'assumption, held by a cable tie'),
+    'DDR-60G-12': (52.5, 90, 54.5, 10, 10, 5, 'Mean Well data sheet'),
     'network switch 16 ports': (100, 180, 30, 10, 10, 12, 'assumption'),
 }
 
@@ -190,6 +194,7 @@ def layout(W, fuse, strips, bars):
             ('A2', 'DIO8 module'),
             ('A3', 'RS485 port 8 lines'),
             *((f'Q:{n}', 'DC breaker 16 A') for n in warm),
+            ('G12', 'DDR-60G-12'),
         ],
         duct=SMALL,
     )
@@ -224,6 +229,8 @@ def layout(W, fuse, strips, bars):
         ]
     )
     f = SIZE['mains filter']
+    pc, a = next(i for i in p.items if i['device'] == 'PC1'), SIZE['USB network adapter']
+    p.items.append(dict(cabinet='power', device='N1', kind='USB network adapter', on='side wall', x=pc['x'] + pc['width'] + 20, y=pc['y'] + 30, width=a[0], height=a[1], depth=a[2]))  # fmt: skip
     p.items.append(
         dict(
             cabinet='power',
@@ -370,6 +377,10 @@ def connections(fuse):
         if f['feed'] == 'Computers and network':
             w(P, b_, i, *comb(P, 'X24C'), q, DC, f['carries'])
             for d in ('PC1', 'PC2', 'SW1', 'A3'):
+                if d in ('PC1', 'PC2'):  # such boxes take 12 V
+                    w(P, 'G12', '+Vo', d, '+', 1, DC, '12 V, through the plug of its own supply')
+                    w(P, d, '-', 'G12', '-Vo', 1, DZ, '12 V, through the plug of its own supply')
+                    continue
                 w(P, *comb(P, 'X24C'), d, '+', 1, DC, 'supply')
                 w(P, d, '-', *Z(), 1, DZ, 'supply')
             continue
@@ -419,7 +430,9 @@ def connections(fuse):
     for a, b in (('PC1', 'A3'),):
         w(P, a, 'USB1', b, 'USB', 'USB', 'cable', 'RS485 ports')
     for i, n in enumerate(('PC1', 'PC2', 'PC3')):
-        w(P, n, 'LAN1', 'SW1', i + 1, 'Cat 6', 'cable', 'network')
+        w(
+            P, 'N1' if n == 'PC1' else n, 'LAN' if n == 'PC1' else 'LAN1', 'SW1', i + 1, 'Cat 6', 'cable', 'network'
+        )  # both ports of PC1 belong to the drives
     for t in 'AB':
         w(P, 'A3', f'8{t}', 'A2', t, 0.25, 'white' if t == 'A' else 'brown', 'the safety state has a line of its own')
         for n in range(1, 8):
@@ -494,6 +507,11 @@ def connections(fuse):
             w(c, u, f'{PIN[a][1]} {a}DO1', f'KB{b}', f'IN{k}', 0.5, DC, 'the drive opens its brake itself')
             w(c, f'KB{b}', f'NO{k}', 'motor ' + m, 'brake +', 'cable', 'brake wire', 'in the motor cable')
             w(c, 'motor ' + m, 'brake -', *comb(c, 'XZ'), 'cable', 'brake wire', 'in the motor cable')
+    # at the end, so that the numbers of all other wires stay
+    w(last[0][:2], *last, leads.PC, 'LAN1', 'Cat 6', 'cable', leads.RING)
+    w(P, 'PC1', 'USB2', 'N1', 'USB', 'USB', 'cable', 'network of the house')
+    w(P, *comb(P, 'X24C'), 'G12', '+Vin', 1, DC, 'supply of the 12 V converter')
+    w(P, 'G12', '-Vin', *Z(), 1, DZ, 'supply of the 12 V converter')
     for c in pe:
         bars[c] += [f'PE{i + 1}' for i in range(math.ceil(pe[c] / 24))]
     order = sorted(strips.values(), key=lambda s: (s.cab, s.name))
@@ -780,6 +798,11 @@ def check():
         for r in rd('Safety/wiring.csv')
         if r['wire'] not in marks
     ]
+    way = leads.table(W, L)
+    if [{k: str(v) for k, v in r.items()} for r in way] != rd('Cabinets/leads.csv'):
+        bad.append('leads.csv does not belong to these lists')
+    have = {float(r['item'].split()[2]): float(r['quantity']) for r in rd('terminals_to_buy.csv') if r['item'].startswith('Network lead ')}  # fmt: skip
+    bad += leads.short(way, have)
     for b in bad[:20]:
         print('  ', b)
     print(
@@ -834,6 +857,7 @@ def main():
             for f in fuse
         ],
     )
+    save('leads.csv', leads.table(rd('Cabinets/connections.csv'), rd('Cabinets/layout.csv')))
     save('earth.csv', [dict(part=p, to=b, mm2=q, how=h) for p, b, q, h in R])
     save('heat.csv', heats)
     fill = ducts(cabs, W)

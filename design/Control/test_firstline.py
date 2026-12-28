@@ -8,7 +8,7 @@ import csv, json, pathlib, random, re, sys, time, types
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import ethercat, modbus, modules, recipes, registers, run, runtime as R, bus as B, simhw, standin
+import ethercat, modbus, modules, recipes, registers, ring, run, runtime as R, bus as B, simhw, simring, standin
 
 E = H.parent / 'FirstLine/Electrical'
 CFG = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
@@ -16,9 +16,17 @@ CFG = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
 
 
 def built():
-    """What stands in the first line by its own lists: rows of its drives, names of its rails."""
+    """What stands in the first line by its own lists: rows of its drives, its modules."""
     rd = lambda f: list(csv.DictReader(open(E / f, encoding='utf-8-sig', newline='')))
-    return rd('drives.csv'), {r['rail'] for r in rd('rails.csv')}
+    rails, free = {r['rail'] for r in rd('rails.csv')}, {(r['rail'], r['slot']) for r in rd('empty_modules.csv')}
+    return rd('drives.csv'), [
+        r for r in modules.addresses() if r['rail'] in rails and (r['rail'], r['slot']) not in free
+    ]
+
+
+LOAD = dict(
+    fc=3, form='int32 hi', places=[0, 2, 4, 6]
+)  # registers of the load cell module as registers.py would find them, made up
 
 
 class Line:
@@ -33,12 +41,13 @@ class Line:
             make={r['drive'].partition('.')[0]: r['board'] for r in D},
             rails=rails,
             silent=[],
+            open=set(),
         )
         change(q)
         s.q, s.t, s.next = q, 0.0, 0.0
         names = only or q.site['installed']
         cfg = dict(machines={m: dict(CFG['machines'][m], serve={}) for m in names}, interlocks=[p for p in CFG['interlocks'] if all(k in names for k in p)])  # fmt: skip
-        there = [r for r in modules.addresses() if r['rail'] in rails and r['machine'] in names]
+        there = [r for r in rails if r['machine'] in names]
         s.old = standin.time, ethercat.time, ethercat.threading
         standin.time = ethercat.time = types.SimpleNamespace(monotonic=lambda: s.t, sleep=lambda dt: None)
         ethercat.threading = types.SimpleNamespace(Thread=lambda target, args=(), daemon=True: types.SimpleNamespace(start=lambda: target(*args), is_alive=lambda: False, join=lambda *a: None))  # fmt: skip
@@ -47,14 +56,26 @@ class Line:
             w.port.setdefault(i, simhw.SimPort({}, random.Random(i), 0.0, 0.0))
         w.port[int(q.site['safety']['line'])].M[int(q.site['safety']['address'])] = simhw.switch(lambda: w.power)
         [setattr(w.M[k], 'silent', True) for k in q.silent]
-        standin.install(w, q.units, number=q.number, make=q.make)
+        s.used, s.wire = 0.0, simring.Wire(len(q.units), 'ethercat_back' in q.site)
+        s.wire.cut |= q.open
+        s.wire.look()
+        ring.sight = lambda card: s.wire.plugs()[card == q.site.get('ethercat_back')]
+        standin.install(w, q.units, number=q.number, make=q.make, wire=s.wire, spent=s._spent)
         tab = [r for r in run.on_the_rails(q.site) if r['machine'] in names]
         servo = [d for c in cfg['machines'].values() for a in c['axes'].values() if a['kind'] == 'servo' for d in a['drives']]  # fmt: skip
         s.chain, lines = run.real(q.site, tab, servo)
         lines = {i: modbus.Line(w.port[i]) for i in lines}  # the ports are open, now without waiting for each byte
-        s.bus = type('Counted', (B.Bus,), dict(step=lambda b, dt: [b._small(d) for d in b.small], now=property(lambda b: s.t, lambda b, v: None)))(cfg, tab, s.chain, lines, w.cal(), maps=registers.known() | dict(TC1=simhw.TC))  # fmt: skip
+        s.bus = type('Counted', (B.Bus,), dict(step=lambda b, dt: [b._small(d) for d in b.small], now=property(lambda b: s.t, lambda b, v: None)))(cfg, tab, s.chain, lines, w.cal(), maps=registers.known() | dict(TC1=simhw.TC, LC3=LOAD))  # fmt: skip
         run.safety_input(s.bus, q.site['safety'])
         s.plant = R.Plant(cfg, s.bus, None, {})
+        s.gate = ring.Gate(s.chain, s.plant.j, lambda: s.t) if s.chain and s.chain.master.ring else None
+
+    def _spent(s, sec):
+        s.used += sec
+
+    def pull(s, *cut):
+        s.wire.cut = set(cut)
+        s.wire.look()
 
     def __enter__(s):
         return s
@@ -66,13 +87,15 @@ class Line:
         """The program in rounds of 10 ms, the drives in rounds of 4 ms, each serial line twice in a round of the program."""
         end = s.t + sec
         while s.t < end:
+            s.used = 0.0
             s.chain and s.chain.cycle(s.t)
-            s.t += ethercat.CYCLE
+            s.t += max(ethercat.CYCLE, s.used)
             if s.t >= s.next:
                 s.next += 0.01
                 s.w.step(0.01)
                 [s.bus.poll_line(i) for i in s.bus.row for _ in range(2)]
                 s.plant.tick(0.01)
+                s.gate and s.gate.tick()
                 for m in s.plant.m.values():
                     m.release = bool(m.serving)  # the person presses the button
                 if until():
@@ -90,14 +113,17 @@ class Line:
                 return ''
         return '; '.join(f'{n}: {m.state} {m.latch or m.fault}' for n, m in s.plant.m.items() if m.state != 'READY')
 
-    def jobs(s, sec=12.0):
+    def jobs(s, sec=12.0, pulls=()):
         """All machines begin their job together. Short ones come to their end, the others have to go on without a fault: their whole lists run in test_hardware.py."""
         M = s.plant.m
         left = {n for n, m in M.items() if m.cfg['moves'].get(R.JOB)}
         begun = set()
         t0 = s.t
+        pulls = list(pulls)  # (s after the beginning, cables that are open from then on)
 
         def push():
+            while pulls and s.t - t0 > pulls[0][0]:
+                s.pull(*pulls.pop(0)[1])
             for n in list(left - begun):
                 if M[n].taken(R.JOB) and s.plant.ask(n, R.JOB):
                     begun.add(n)
@@ -125,13 +151,54 @@ def lists(bad):
     if want != have:
         bad.append(f'site.json expects other motors than the lists of the first line: {sorted(want ^ have)[:6]}')
     mine = {r['rail'] for r in run.on_the_rails(site) if r['machine'] in site['installed']}
-    if mine != {r['rail'] for r in modules.addresses() if r['rail'] in rails and r['machine'] in site['installed']}:
+    if mine != {r['rail'] for r in rails if r['machine'] in site['installed']}:
         bad.append('site.json expects other rails than the lists of the first line')
+    key = lambda L: {(r['rail'], r['slot'], r['module']) for r in L if r['machine'] in site['installed']}
+    if odd := key(run.on_the_rails(site)) ^ key(rails):
+        bad.append(f'site.json expects other modules than the lists of the first line: {sorted(odd)[:6]}')
     order = [n for _, n, *_ in run.cable_list(site)]
     wires = [r for r in csv.DictReader(open(E / 'connections.csv', encoding='utf-8-sig')) if r['use'] == 'EtherCAT from drive to drive' and re.match('IN|NET in', r['to_terminal'])]  # fmt: skip
     if order != [r['to_device'] for r in wires]:
         bad.append('the cable goes from drive to drive in another order than the program expects')
     return len(D), len(order), len(mine)
+
+
+PULLS = (
+    (2.0, (20,)),
+    (3.5, ()),
+    (5.0, (0,)),
+    (6.5, ()),
+    (8.0, (44,)),
+    (9.5, (31,)),
+    (10.5, ()),
+)  # one cable after the other while all machines work, two at once never
+
+
+def two_ways(x, bad):
+    """After the jobs: a second cable opens too. Only the machines between the two may stop, and they have to say why."""
+    M = x.plant.m
+    x.pull(12)
+    x.go(lambda: False, 4.0)
+    if any(m.state in ('FAULT', 'NEED_PERSON') for m in M.values()):
+        bad.append('one open cable stops a machine')
+    if x.chain.master.ring.cable(12) not in x.gate.blocked():
+        bad.append(f'one open cable: the page says {x.gate.blocked() or "nothing"}')
+    x.pull(12, 15)
+    x.go(lambda: False, 3.0)
+    cut = set(x.chain.master.names[12:15])
+    hit = {k for k, m in M.items() if any(d.partition('.')[0] in cut for a in m.cfg['axes'].values() if a['kind'] == 'servo' for d in a['drives'])}  # fmt: skip
+    down = {k: m.latch or m.fault for k, m in M.items() if m.state in ('FAULT', 'NEED_PERSON')}
+    if set(down) != hit:
+        bad.append(f'two open cables: these stop {sorted(down)}, and these hang between them {sorted(hit)}')
+    if not all('two cables are open' in str(v) for v in down.values()):
+        bad.append(f'two open cables: a machine says {[v for v in down.values() if "two cables" not in str(v)][:1]}')
+    if any(x.w.dr[d].st == 0x27 for d in x.w.dr if d.partition('.')[0] in cut):
+        bad.append('a motor without data still turns')
+    x.pull()
+    x.go(lambda: not x.chain.master.lost and not x.gate.blocked(), 20.0)
+    if x.chain.master.lost or x.gate.blocked():
+        bad.append('the drives do not come back after both cables are in again')
+    return len(hit)
 
 
 def unit(q, name):
@@ -152,28 +219,52 @@ WRONG = (
     ('numbers counted from 1 to 44', lambda q: q.number.update({ethercat.name_of(u): i + 1 for i, u in enumerate(q.units)}), 'stands where'),  # fmt: skip
     ('our own drive where an axis can fall', lambda q: q.make.update({NAME: 'D4'}), f'{NAME} should be a CL57E-4A, but our own D4'),  # fmt: skip
     ('a bought drive where ours should stand', lambda q: q.make.update({'D1-11': 'CL57E-4A'}), 'D1-11 should be a D4, but another drive'),  # fmt: skip
-    ('no drive answers', lambda q: q.units.clear(), '0 drives answer'),
+    ('no drive answers', lambda q: q.units.clear(), 'no drive answers'),
+    ('two cables are open', lambda q: q.open.update((5, 9)), 'No answer from'),
+    (
+        'one cable is open and there is no second way',
+        lambda q: (q.open.add(9), q.site.pop('ethercat_back')),
+        'No answer from',
+    ),
     ('site.json expects the whole study', lambda q: q.site.update(installed=[]), 'No answer from'),
     ('a machine that is not there', lambda q: q.site['installed'].append('H-Mill-drill'), 'No answer from'),
 )
 QUIET = (
     ('the empty rail is expected', lambda q: q.site.update(empty_rails=[]), 'N02'),
     ('a module is dead', lambda q: q.silent.append(('N04', '', '2')), 'N04'),
+    (
+        'the load cell module of the test cell is not there',
+        lambda q: q.silent.append(('E-Harness', '', '4')),
+        'E-Harness',
+    ),
+    ('a load cell module is expected that nobody buys', lambda q: q.site.update(empty_places=[]), 'N17'),
 )
 
 
 def main():
     t, bad = time.time(), []
     n = lists(bad)
+    hit = 0
     with Line() as x:
         if len(x.chain.master.units) != n[1]:
             bad.append(f'{len(x.chain.master.units)} drives on the cable')
         why = x.ready()
         why and bad.append(f'the first line does not get ready: {why}')
-        did, whole, more = (0, 0, []) if why else x.jobs()
+        did, whole, more = (0, 0, []) if why else x.jobs(pulls=PULLS)
         bad += more
+        hit = two_ways(x, bad)
         far = x.t
     seen = 0
+    with Line(
+        lambda q: q.site.pop('ethercat_back')
+    ) as x:  # the same without the second way: the test has to see that machines stop
+        x.ready()
+        x.pull(20)
+        x.go(lambda: False, 1.0)
+        if any('lost from the bus' in str(m.latch or m.fault) for m in x.plant.m.values()):
+            seen += 1
+        else:
+            bad.append('one way only: an open cable is not noticed')
     for what, change, words in WRONG:
         try:
             with Line(change, ['N04', 'N13']) if 'whole' not in what else Line(change, ['N04']):
@@ -200,10 +291,14 @@ def main():
         else:
             bad.append(f'{what}: not said, {L[:3]}')
     site = run.first_site()
+    asks = set()
     for m, L in run.missing(CFG, site, [], site['installed']).items():
         bad += [f'{m}: {w}' for w in L if 'can fall' in w or 'installed' in w]
-    total = len(WRONG) + len(QUIET) + 2
-    print(f'program on the first line: {len(run.first_line())} machines, {n[1]} drives with {n[0]} motors, {n[2]} rails, {did} jobs begun together and {whole} of them done, {far:.0f} s of calculated time | built wrong in {total} ways, noticed {seen} | {time.time() - t:.0f} s | wrong {len(bad)}', *bad, sep='\n   ' if bad else ' ')  # fmt: skip
+        asks |= {m for w in L if 'registers of the LC3' in w}
+    if asks != {'E-Harness'}:
+        bad.append(f'registers of a load cell module are asked for at {sorted(asks)}, only E-Harness has one')
+    total = len(WRONG) + len(QUIET) + 3
+    print(f'program on the first line: {len(run.first_line())} machines, {n[1]} drives with {n[0]} motors, {n[2]} rails, {did} jobs begun together and {whole} of them done, {far:.0f} s of calculated time | {sum(bool(c) for _, c in PULLS)} network cables pulled one after the other meanwhile, two at once stop {hit} machines | built wrong in {total} ways, noticed {seen} | {time.time() - t:.0f} s | wrong {len(bad)}', *bad, sep='\n   ' if bad else ' ')  # fmt: skip
     return bad
 
 

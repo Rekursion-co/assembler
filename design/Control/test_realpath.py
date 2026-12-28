@@ -30,6 +30,7 @@ def site(own):
         lines={str(i): f'line{i}' for i in range(1, 9)},
         safety=dict(line=own, address=60, channel=1),
         ethercat_card='none',
+        ethercat_back='',  # one cable only, as with a line that has no second one. ring.py and test_firstline.py try both
     )
 
 

@@ -66,6 +66,7 @@ flowchart TD
 | `runtime.py` | Moves, waits, stops, asks a person |
 | `actions.py`, `recipes.py` | When every output switches. Heating, cooling and waiting |
 | `ethercat.py`, `modbus.py`, `bus.py` | Motor drives and sensor modules |
+| `ring.py` | The second way to the drives: where a cable is open, whether new work may begin, and the test with a person |
 | `camera.py`, `vision.py`, `aims.py` | Pictures, their judgement and correction of position |
 | `bench.py` | Start-up test of one machine |
 | `cells.py`, `cellbus.py`, `build_cells.py` | The four cells that make motors, mill, turn and measure: their moves, their wires and channels, and the tables made for them |
@@ -78,7 +79,7 @@ flowchart TD
 
 The simulated drive was written by the author of the driver, and both made the same mistakes (finding F34). `standin.py` was therefore written from the manual, with the values from the factory. One real drive, one actuator and one module still have to prove both.
 
-All machines share one line of drives, one computer and one safety input. So a gap of more than 100 ms in the exchange with the drives stops all of them, and a shorter one stops none. [`START.md`](../design/Control/START.md#how-evenly-the-computer-has-to-run) says what each gap does and how to measure it.
+All machines share one line of drives, one computer and one safety input. The line of drives is a ring: it ends at the second port of the computer, so one open cable stops nothing ([START.md](../design/Control/START.md#two-ways-to-the-drives)). A gap of more than 100 ms in the exchange with the drives stops all of them, and a shorter one stops none. [`START.md`](../design/Control/START.md#how-evenly-the-computer-has-to-run) says what each gap does and how to measure it.
 
 **After any stop in the middle of a job nothing goes on by itself.** The program names each axis whose place it cannot know, and a person looks. Keep that rule when you change `runtime.py`. `test_recovery.py` watches it.
 

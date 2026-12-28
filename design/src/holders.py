@@ -357,7 +357,11 @@ def job(a):
             B = c - s / 2, c + s / 2
             gone = set(ids)
             if x['part_number'][:3] == 'IMX':  # what was drawn for its lens goes too, but not the other cameras
-                cams = {p['id'] for p in q['parts'] if any(nm(p['name']) == r_['camera'] for r_ in sight.table() if r_['machine'] == m)}
+                cams = {
+                    p['id']
+                    for p in q['parts']
+                    if any(nm(p['name']) == r_['camera'] for r_ in sight.table() if r_['machine'] == m)
+                }
                 gone |= sight.own(q, m, x['item']) - cams
             ob = np.array(
                 [v for p in q['parts'] if p['id'] not in gone for v in swept(q, p, g)]
@@ -433,7 +437,11 @@ def job(a):
                         add.append(min(links, key=lambda v: v[0])[1])
                     if np.any(hit) or not joined and not links:
                         r['result'] = 'NEEDS A HAND DESIGN'
-                        r['fixing'] = f'the mirror hits {ob[hit][0].round(1).tolist()}' if np.any(hit) else 'mirror seat not joined'
+                        r['fixing'] = (
+                            f'the mirror hits {ob[hit][0].round(1).tolist()}'
+                            if np.any(hit)
+                            else 'mirror seat not joined'
+                        )
                 if eye:
                     sc, got = (
                         sc + [('thread', np.array(p), a, d, 2.0, 4.5, 0.0) for p, a, d in eye[1]],

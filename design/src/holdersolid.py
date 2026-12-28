@@ -145,7 +145,12 @@ if SHEETS:
 
     with PdfPages(H / 'holders.pdf', metadata={'CreationDate': None, 'Title': 'Heads of our own sensors'}) as pdf:
         for title, m, r in SHEETS:
-            lines = [r['material'], f"Pieces in a line: {r['quantity']}", 'Fixing: ' + r['fixing'], *re.findall(r'.{1,70}(?:\s|$)', 'Holds: ' + r['hold'])]
+            lines = [
+                r['material'],
+                f"Pieces in a line: {r['quantity']}",
+                'Fixing: ' + r['fixing'],
+                *re.findall(r'.{1,70}(?:\s|$)', 'Holds: ' + r['hold']),
+            ]
             if 'slant' in S[r['no']]:
                 lines.append('Slope for a mirror of 12.5 x 12.5 x 2 mm, glued')
             drawsolid.sheet(pdf, m, title, lines)

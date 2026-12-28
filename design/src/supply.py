@@ -11,6 +11,7 @@ import pathlib
 
 H = pathlib.Path(__file__).resolve().parents[1]
 
+import leads
 from homeswitch import FAST
 
 SUPPLY_W = 480.0  # Mean Well NDR-480, 48 V or 24 V
@@ -562,7 +563,10 @@ def buying(circuits, feeds, heaters, wires, rails, motors, give_back):
             'metres, RS485 from rail to rail',
             'machines',
         ),
-        ('Network lead 5 m', 25, 'any', 'network lead Cat 6 5 m', '', 'cabinets and machines'),
+        *(
+            (f'Network lead {m:g} m', n, 'any', f'network lead Cat 6 {m:g} m', 'from drive to drive, in and between the cabinets: Cabinets/leads.csv' + ', and from the switch to rails and devices' * (m == 5), 'cabinets and machines')
+            for m, n in sorted((leads.buy(sorted({q['drive'].partition('.')[0] for q in motors})) + C.Counter({5: 2 * sum(w['cable'].startswith('Ethernet') for w in wires)})).items())
+        ),  # fmt: skip
         ('Cable tray 100 mm', 12, 'any', 'cable tray 100 mm', 'metres', 'over the line'),
         (
             'Ferrules, 0.25 to 6 mm2',

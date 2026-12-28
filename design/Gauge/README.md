@@ -89,10 +89,10 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 | | US$ |
 |---|---:|
 | The cell, with freight and 20 % reserve | 4,630 |
-| Pay that one line saves | 1,190, give or take 340 |
+| Pay that one line saves | 1,340, give or take 340 |
 | Cutters, brushes and filters for one line | 550 |
 
-**So it does not pay for itself with the first line. It needs about 7 lines.** The line is ready at about the same time (27.9 instead of 28.3 days, 19 of 20 times). An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
+**So it does not pay for itself with the first line. It needs about 6 lines.** The line is ready at about the same time (28.3 instead of 28.4 days, 19 of 20 times). An earlier count gave 1,370 jobs, 182 hours and US$6,030 for each line. It did not know which edges the cone can reach.
 
 What it is still good for:
 

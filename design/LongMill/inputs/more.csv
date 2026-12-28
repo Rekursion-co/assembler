@@ -10,9 +10,11 @@ bearings of the angle heads,32,7.56,own,"similar: Mean of Enduro 71803 LLB GBP 1
 collet nuts of the angle heads,16,10.88,own,"exact: ER16 mini nut, 45.00 PLN net. https://www.ebmia.pl/nakretki-er/11895-nakretka-stalowa-ner16mini.html seen 28 December 2026"
 collets of the angle heads,16,1.8,own,"similar: RobotDigg ER16 collet, US$1.80, seen in 3.175, 5 and 6.35 mm. Size of ours not given. A shop collet ER16 of 10 mm costs 29.28 PLN net. https://www.robotdigg.com/product/654/ER11,-ER16,-ER20-Collets seen 28 December 2026"
 bodies and cones of the angle heads,8,22.97,own,"similar: Sum for one: pull stud BT30 US$19.35 MariTool, 0.3 kg of aluminium at 48.9 PLN per kg and a pin, ebmia.pl. Steel bar and seals not in it. The pull stud is most of it; turned here it would cost far less. https://www.maritool.com/BT30-Pull-Studs seen 28 December 2026"
-strips and stops,1,354.9,own,"similar: 30 kg of aluminium 25 mm thick, plate 25x200x200 of 2.79 kg 136.48 PLN net. Metalxact asks EUR 14.12 per kg for bar 200x20. A metal merchant with whole bars will be cheaper, no page with a price found. https://www.ebmia.pl/formatki-aluminium/209899-formatka-aluminium-pa6-25x200x200.html seen 28 December 2026"
-wedge clamps,80,2.5,own,as in design/Mill/inputs/more.csv
-pallets of the mill cell,3,62,own,"more of them, so that small blanks are clamped beside the machine"
+second strips of the bed,16,8.2,own,"1.6 kg of aluminium each at the price of the first row. They go on the strips under bars whose ends are drilled, on up to 8 strips in a load. The 40 strips themselves are in data/parts.csv"
+blocks with two jaws,75,0.94,own,"like the bars of the pallets in design/Mill/inputs/more.csv, by weight: 0.09 kg of steel, tempering, two jaws, two flat screws M6x16, two screws M5. A load needs up to 65 (data/bed_clamps.csv)"
+fingers for thin plates,34,0.86,own,the same for 0.12 kg of steel and one screw M5. A load needs up to 32
+boards under the blanks,40,1.4,own,"guess: strips of hard plastic, 0.13 kg each at US$10 per kg. They wear, a drill goes 2 mm into them"
+pallets of the mill cell,6,62,own,"three on the bed and three that are loaded beside the machine, each with three bars"
 drive of the spindle,1,229,own,"ODrive Pro, as in design/Mill/inputs/more.csv"
 supply 48 V 1500 W of the spindle,1,400,own,as in design/Mill/inputs/more.csv
 supply 48 V 500 W of the suction,1,130,own,as in design/Mill/inputs/more.csv

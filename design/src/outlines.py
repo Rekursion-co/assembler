@@ -216,7 +216,9 @@ def outline(L, lev, stock, Z, up, steel, title, T):
         else:
             L_.append([A, z])
         u_ = v_
-    Q = []  # layers: upper end, lower end, what is part from here up, what is still there for the next tool, the same with thin rests
+    Q = (
+        []
+    )  # layers: upper end, lower end, what is part from here up, what is still there for the next tool, the same with thin rests
     for A, z in L_:
         if z > DEEP:
             if top >= DEEP - 0.5:
@@ -317,7 +319,9 @@ def outline(L, lev, stock, Z, up, steel, title, T):
                         else:
                             j = min(range(len(q) - 1), key=lambda u: math.dist(pos, q[u])) if pos else 0
                             if hits(q[j]):  # begin where nothing stands above
-                                j = min(range(len(q) - 1), key=lambda u: (hits(q[u]), math.dist(q[j], q[u])))  # noqa: B023
+                                j = min(
+                                    range(len(q) - 1), key=lambda u: (hits(q[u]), math.dist(q[j], q[u]))
+                                )  # noqa: B023
                             q = q[j:-1] + q[: j + 1]
                         way = math.dist(pos, q[0]) if pos else 1e9
                         near = way < 0.01 or way < 3 * d and area.covers(G.LineString([pos, q[0]]))
@@ -818,7 +822,10 @@ def cached(job):
                 job[2],
                 str(job[3]),
                 json.dumps(job[4]),
-                *((H / 'src' / f).read_text(encoding='utf-8') for f in ('outlines.py', 'programs.py', 'drawsolid.py', 'fastmoves.py')),
+                *(
+                    (H / 'src' / f).read_text(encoding='utf-8')
+                    for f in ('outlines.py', 'programs.py', 'drawsolid.py', 'fastmoves.py')
+                ),
             ]
         ).encode()
     ).hexdigest()[:32]
@@ -979,7 +986,8 @@ def main():
         n = int(os.environ.get('WORKERS', 14))  # each takes up to 2 GB
         tk = tempfile.mkdtemp()
         pr = [
-            subprocess.Popen([str(exe), '-B', '-W', 'ignore', __file__, f'-p{i}/{n}', *only, '--queue', tk]) for i in range(n)
+            subprocess.Popen([str(exe), '-B', '-W', 'ignore', __file__, f'-p{i}/{n}', *only, '--queue', tk])
+            for i in range(n)
         ]
         [q.wait() for q in pr]
         R = []

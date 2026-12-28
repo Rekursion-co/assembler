@@ -2839,17 +2839,17 @@ angle heads,45,store,stands ready,,make,head HT4,230 282 920
 angle heads,46,store,stands ready,,put,head HT4,base
 angle heads,47,store,stands ready,,make,head HT6,304 282 920
 angle heads,48,store,stands ready,,put,head HT6,base
-angle heads,49,store,stands ready,,make,work 1,-240 924 793
+angle heads,49,store,stands ready,,make,work 1,-240 924 798
 angle heads,50,store,stands ready,,put,work 1,base
-angle heads,51,store,stands ready,,make,work 2,240 924 793
+angle heads,51,store,stands ready,,make,work 2,240 924 798
 angle heads,52,store,stands ready,,put,work 2,base
-angle heads,53,store,stands ready,,make,work 3,-240 1596 793
+angle heads,53,store,stands ready,,make,work 3,-240 1596 798
 angle heads,54,store,stands ready,,put,work 3,base
-angle heads,55,store,stands ready,,make,work 4,240 1596 793
+angle heads,55,store,stands ready,,make,work 4,240 1596 798
 angle heads,56,store,stands ready,,put,work 4,base
-angle heads,57,store,stands ready,,make,work 5,-240 2268 793
+angle heads,57,store,stands ready,,make,work 5,-240 2268 798
 angle heads,58,store,stands ready,,put,work 5,base
-angle heads,59,store,stands ready,,make,work 6,240 2268 793
+angle heads,59,store,stands ready,,make,work 6,240 2268 798
 angle heads,60,store,stands ready,,put,work 6,base
 angle heads,61,rack,to the rack,Z=87,,,
 angle heads,62,rack,over the head,X=-214;Y=-1430,,,
@@ -2860,267 +2860,267 @@ angle heads,66,rack,changes hands,,put,head in the spindle HC,Z
 angle heads,67,rack,out of the fork,Y=-1360,,,
 angle heads,68,rack,up,Z=87,,,
 angle heads,69,ends,to the end of a bar,X=-294;Y=-1094,,,
-angle heads,70,ends,down,Z=-89,,,
+angle heads,70,ends,down,Z=-84,,,
 angle heads,71,ends,changes hands,,gone,head in the spindle HC,
-angle heads,72,ends,changes hands,,make,head at work HC,-294.000 618 841
+angle heads,72,ends,changes hands,,make,head at work HC,-294.000 618 846
 angle heads,73,ends,changes hands,,put,head at work HC,Z
 angle heads,74,ends,drills,Y=-1089,,,
 angle heads,75,ends,out,Y=-1094,,,
 angle heads,76,ends,changes hands,,gone,head at work HC,
-angle heads,77,ends,changes hands,,make,head in the spindle HC,-294.000 618 841
+angle heads,77,ends,changes hands,,make,head in the spindle HC,-294.000 618 846
 angle heads,78,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,79,ends,up,Z=87,,,
 angle heads,80,ends,to the end of a bar,X=-186;Y=-1094,,,
-angle heads,81,ends,down,Z=6,,,
+angle heads,81,ends,down,Z=11,,,
 angle heads,82,ends,changes hands,,gone,head in the spindle HC,
-angle heads,83,ends,changes hands,,make,head at work HC,-186.000 618 936
+angle heads,83,ends,changes hands,,make,head at work HC,-186.000 618 941
 angle heads,84,ends,changes hands,,put,head at work HC,Z
 angle heads,85,ends,drills,Y=-1089,,,
 angle heads,86,ends,out,Y=-1094,,,
 angle heads,87,ends,changes hands,,gone,head at work HC,
-angle heads,88,ends,changes hands,,make,head in the spindle HC,-186.000 618 936
+angle heads,88,ends,changes hands,,make,head in the spindle HC,-186.000 618 941
 angle heads,89,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,90,ends,up,Z=87,,,
 angle heads,91,ends,to the end of a bar,X=-294;Y=-482,,,
-angle heads,92,ends,down,Z=-89,,,
+angle heads,92,ends,down,Z=-84,,,
 angle heads,93,ends,changes hands,,gone,head in the spindle HC,
-angle heads,94,ends,changes hands,,make,head at work HC,-294.000 1230 841
+angle heads,94,ends,changes hands,,make,head at work HC,-294.000 1230 846
 angle heads,95,ends,changes hands,,put,head at work HC,Z
 angle heads,96,ends,drills,Y=-487,,,
 angle heads,97,ends,out,Y=-482,,,
 angle heads,98,ends,changes hands,,gone,head at work HC,
-angle heads,99,ends,changes hands,,make,head in the spindle HC,-294.000 1230 841
+angle heads,99,ends,changes hands,,make,head in the spindle HC,-294.000 1230 846
 angle heads,100,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,101,ends,up,Z=87,,,
 angle heads,102,ends,to the end of a bar,X=-186;Y=-482,,,
-angle heads,103,ends,down,Z=6,,,
+angle heads,103,ends,down,Z=11,,,
 angle heads,104,ends,changes hands,,gone,head in the spindle HC,
-angle heads,105,ends,changes hands,,make,head at work HC,-186.000 1230 936
+angle heads,105,ends,changes hands,,make,head at work HC,-186.000 1230 941
 angle heads,106,ends,changes hands,,put,head at work HC,Z
 angle heads,107,ends,drills,Y=-487,,,
 angle heads,108,ends,out,Y=-482,,,
 angle heads,109,ends,changes hands,,gone,head at work HC,
-angle heads,110,ends,changes hands,,make,head in the spindle HC,-186.000 1230 936
+angle heads,110,ends,changes hands,,make,head in the spindle HC,-186.000 1230 941
 angle heads,111,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,112,ends,up,Z=87,,,
 angle heads,113,ends,to the end of a bar,X=186;Y=-1094,,,
-angle heads,114,ends,down,Z=-89,,,
+angle heads,114,ends,down,Z=-84,,,
 angle heads,115,ends,changes hands,,gone,head in the spindle HC,
-angle heads,116,ends,changes hands,,make,head at work HC,186.000 618 841
+angle heads,116,ends,changes hands,,make,head at work HC,186.000 618 846
 angle heads,117,ends,changes hands,,put,head at work HC,Z
 angle heads,118,ends,drills,Y=-1089,,,
 angle heads,119,ends,out,Y=-1094,,,
 angle heads,120,ends,changes hands,,gone,head at work HC,
-angle heads,121,ends,changes hands,,make,head in the spindle HC,186.000 618 841
+angle heads,121,ends,changes hands,,make,head in the spindle HC,186.000 618 846
 angle heads,122,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,123,ends,up,Z=87,,,
 angle heads,124,ends,to the end of a bar,X=294;Y=-1094,,,
-angle heads,125,ends,down,Z=6,,,
+angle heads,125,ends,down,Z=11,,,
 angle heads,126,ends,changes hands,,gone,head in the spindle HC,
-angle heads,127,ends,changes hands,,make,head at work HC,294.000 618 936
+angle heads,127,ends,changes hands,,make,head at work HC,294.000 618 941
 angle heads,128,ends,changes hands,,put,head at work HC,Z
 angle heads,129,ends,drills,Y=-1089,,,
 angle heads,130,ends,out,Y=-1094,,,
 angle heads,131,ends,changes hands,,gone,head at work HC,
-angle heads,132,ends,changes hands,,make,head in the spindle HC,294.000 618 936
+angle heads,132,ends,changes hands,,make,head in the spindle HC,294.000 618 941
 angle heads,133,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,134,ends,up,Z=87,,,
 angle heads,135,ends,to the end of a bar,X=186;Y=-482,,,
-angle heads,136,ends,down,Z=-89,,,
+angle heads,136,ends,down,Z=-84,,,
 angle heads,137,ends,changes hands,,gone,head in the spindle HC,
-angle heads,138,ends,changes hands,,make,head at work HC,186.000 1230 841
+angle heads,138,ends,changes hands,,make,head at work HC,186.000 1230 846
 angle heads,139,ends,changes hands,,put,head at work HC,Z
 angle heads,140,ends,drills,Y=-487,,,
 angle heads,141,ends,out,Y=-482,,,
 angle heads,142,ends,changes hands,,gone,head at work HC,
-angle heads,143,ends,changes hands,,make,head in the spindle HC,186.000 1230 841
+angle heads,143,ends,changes hands,,make,head in the spindle HC,186.000 1230 846
 angle heads,144,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,145,ends,up,Z=87,,,
 angle heads,146,ends,to the end of a bar,X=294;Y=-482,,,
-angle heads,147,ends,down,Z=6,,,
+angle heads,147,ends,down,Z=11,,,
 angle heads,148,ends,changes hands,,gone,head in the spindle HC,
-angle heads,149,ends,changes hands,,make,head at work HC,294.000 1230 936
+angle heads,149,ends,changes hands,,make,head at work HC,294.000 1230 941
 angle heads,150,ends,changes hands,,put,head at work HC,Z
 angle heads,151,ends,drills,Y=-487,,,
 angle heads,152,ends,out,Y=-482,,,
 angle heads,153,ends,changes hands,,gone,head at work HC,
-angle heads,154,ends,changes hands,,make,head in the spindle HC,294.000 1230 936
+angle heads,154,ends,changes hands,,make,head in the spindle HC,294.000 1230 941
 angle heads,155,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,156,ends,up,Z=87,,,
 angle heads,157,ends,to the end of a bar,X=-294;Y=-422,,,
-angle heads,158,ends,down,Z=-89,,,
+angle heads,158,ends,down,Z=-84,,,
 angle heads,159,ends,changes hands,,gone,head in the spindle HC,
-angle heads,160,ends,changes hands,,make,head at work HC,-294.000 1290 841
+angle heads,160,ends,changes hands,,make,head at work HC,-294.000 1290 846
 angle heads,161,ends,changes hands,,put,head at work HC,Z
 angle heads,162,ends,drills,Y=-417,,,
 angle heads,163,ends,out,Y=-422,,,
 angle heads,164,ends,changes hands,,gone,head at work HC,
-angle heads,165,ends,changes hands,,make,head in the spindle HC,-294.000 1290 841
+angle heads,165,ends,changes hands,,make,head in the spindle HC,-294.000 1290 846
 angle heads,166,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,167,ends,up,Z=87,,,
 angle heads,168,ends,to the end of a bar,X=-186;Y=-422,,,
-angle heads,169,ends,down,Z=6,,,
+angle heads,169,ends,down,Z=11,,,
 angle heads,170,ends,changes hands,,gone,head in the spindle HC,
-angle heads,171,ends,changes hands,,make,head at work HC,-186.000 1290 936
+angle heads,171,ends,changes hands,,make,head at work HC,-186.000 1290 941
 angle heads,172,ends,changes hands,,put,head at work HC,Z
 angle heads,173,ends,drills,Y=-417,,,
 angle heads,174,ends,out,Y=-422,,,
 angle heads,175,ends,changes hands,,gone,head at work HC,
-angle heads,176,ends,changes hands,,make,head in the spindle HC,-186.000 1290 936
+angle heads,176,ends,changes hands,,make,head in the spindle HC,-186.000 1290 941
 angle heads,177,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,178,ends,up,Z=87,,,
 angle heads,179,ends,to the end of a bar,X=-294;Y=190,,,
-angle heads,180,ends,down,Z=-89,,,
+angle heads,180,ends,down,Z=-84,,,
 angle heads,181,ends,changes hands,,gone,head in the spindle HC,
-angle heads,182,ends,changes hands,,make,head at work HC,-294.000 1902 841
+angle heads,182,ends,changes hands,,make,head at work HC,-294.000 1902 846
 angle heads,183,ends,changes hands,,put,head at work HC,Z
 angle heads,184,ends,drills,Y=185,,,
 angle heads,185,ends,out,Y=190,,,
 angle heads,186,ends,changes hands,,gone,head at work HC,
-angle heads,187,ends,changes hands,,make,head in the spindle HC,-294.000 1902 841
+angle heads,187,ends,changes hands,,make,head in the spindle HC,-294.000 1902 846
 angle heads,188,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,189,ends,up,Z=87,,,
 angle heads,190,ends,to the end of a bar,X=-186;Y=190,,,
-angle heads,191,ends,down,Z=6,,,
+angle heads,191,ends,down,Z=11,,,
 angle heads,192,ends,changes hands,,gone,head in the spindle HC,
-angle heads,193,ends,changes hands,,make,head at work HC,-186.000 1902 936
+angle heads,193,ends,changes hands,,make,head at work HC,-186.000 1902 941
 angle heads,194,ends,changes hands,,put,head at work HC,Z
 angle heads,195,ends,drills,Y=185,,,
 angle heads,196,ends,out,Y=190,,,
 angle heads,197,ends,changes hands,,gone,head at work HC,
-angle heads,198,ends,changes hands,,make,head in the spindle HC,-186.000 1902 936
+angle heads,198,ends,changes hands,,make,head in the spindle HC,-186.000 1902 941
 angle heads,199,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,200,ends,up,Z=87,,,
 angle heads,201,ends,to the end of a bar,X=186;Y=-422,,,
-angle heads,202,ends,down,Z=-89,,,
+angle heads,202,ends,down,Z=-84,,,
 angle heads,203,ends,changes hands,,gone,head in the spindle HC,
-angle heads,204,ends,changes hands,,make,head at work HC,186.000 1290 841
+angle heads,204,ends,changes hands,,make,head at work HC,186.000 1290 846
 angle heads,205,ends,changes hands,,put,head at work HC,Z
 angle heads,206,ends,drills,Y=-417,,,
 angle heads,207,ends,out,Y=-422,,,
 angle heads,208,ends,changes hands,,gone,head at work HC,
-angle heads,209,ends,changes hands,,make,head in the spindle HC,186.000 1290 841
+angle heads,209,ends,changes hands,,make,head in the spindle HC,186.000 1290 846
 angle heads,210,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,211,ends,up,Z=87,,,
 angle heads,212,ends,to the end of a bar,X=294;Y=-422,,,
-angle heads,213,ends,down,Z=6,,,
+angle heads,213,ends,down,Z=11,,,
 angle heads,214,ends,changes hands,,gone,head in the spindle HC,
-angle heads,215,ends,changes hands,,make,head at work HC,294.000 1290 936
+angle heads,215,ends,changes hands,,make,head at work HC,294.000 1290 941
 angle heads,216,ends,changes hands,,put,head at work HC,Z
 angle heads,217,ends,drills,Y=-417,,,
 angle heads,218,ends,out,Y=-422,,,
 angle heads,219,ends,changes hands,,gone,head at work HC,
-angle heads,220,ends,changes hands,,make,head in the spindle HC,294.000 1290 936
+angle heads,220,ends,changes hands,,make,head in the spindle HC,294.000 1290 941
 angle heads,221,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,222,ends,up,Z=87,,,
 angle heads,223,ends,to the end of a bar,X=186;Y=190,,,
-angle heads,224,ends,down,Z=-89,,,
+angle heads,224,ends,down,Z=-84,,,
 angle heads,225,ends,changes hands,,gone,head in the spindle HC,
-angle heads,226,ends,changes hands,,make,head at work HC,186.000 1902 841
+angle heads,226,ends,changes hands,,make,head at work HC,186.000 1902 846
 angle heads,227,ends,changes hands,,put,head at work HC,Z
 angle heads,228,ends,drills,Y=185,,,
 angle heads,229,ends,out,Y=190,,,
 angle heads,230,ends,changes hands,,gone,head at work HC,
-angle heads,231,ends,changes hands,,make,head in the spindle HC,186.000 1902 841
+angle heads,231,ends,changes hands,,make,head in the spindle HC,186.000 1902 846
 angle heads,232,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,233,ends,up,Z=87,,,
 angle heads,234,ends,to the end of a bar,X=294;Y=190,,,
-angle heads,235,ends,down,Z=6,,,
+angle heads,235,ends,down,Z=11,,,
 angle heads,236,ends,changes hands,,gone,head in the spindle HC,
-angle heads,237,ends,changes hands,,make,head at work HC,294.000 1902 936
+angle heads,237,ends,changes hands,,make,head at work HC,294.000 1902 941
 angle heads,238,ends,changes hands,,put,head at work HC,Z
 angle heads,239,ends,drills,Y=185,,,
 angle heads,240,ends,out,Y=190,,,
 angle heads,241,ends,changes hands,,gone,head at work HC,
-angle heads,242,ends,changes hands,,make,head in the spindle HC,294.000 1902 936
+angle heads,242,ends,changes hands,,make,head in the spindle HC,294.000 1902 941
 angle heads,243,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,244,ends,up,Z=87,,,
 angle heads,245,ends,to the end of a bar,X=-294;Y=250,,,
-angle heads,246,ends,down,Z=-89,,,
+angle heads,246,ends,down,Z=-84,,,
 angle heads,247,ends,changes hands,,gone,head in the spindle HC,
-angle heads,248,ends,changes hands,,make,head at work HC,-294.000 1962 841
+angle heads,248,ends,changes hands,,make,head at work HC,-294.000 1962 846
 angle heads,249,ends,changes hands,,put,head at work HC,Z
 angle heads,250,ends,drills,Y=255,,,
 angle heads,251,ends,out,Y=250,,,
 angle heads,252,ends,changes hands,,gone,head at work HC,
-angle heads,253,ends,changes hands,,make,head in the spindle HC,-294.000 1962 841
+angle heads,253,ends,changes hands,,make,head in the spindle HC,-294.000 1962 846
 angle heads,254,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,255,ends,up,Z=87,,,
 angle heads,256,ends,to the end of a bar,X=-186;Y=250,,,
-angle heads,257,ends,down,Z=6,,,
+angle heads,257,ends,down,Z=11,,,
 angle heads,258,ends,changes hands,,gone,head in the spindle HC,
-angle heads,259,ends,changes hands,,make,head at work HC,-186.000 1962 936
+angle heads,259,ends,changes hands,,make,head at work HC,-186.000 1962 941
 angle heads,260,ends,changes hands,,put,head at work HC,Z
 angle heads,261,ends,drills,Y=255,,,
 angle heads,262,ends,out,Y=250,,,
 angle heads,263,ends,changes hands,,gone,head at work HC,
-angle heads,264,ends,changes hands,,make,head in the spindle HC,-186.000 1962 936
+angle heads,264,ends,changes hands,,make,head in the spindle HC,-186.000 1962 941
 angle heads,265,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,266,ends,up,Z=87,,,
 angle heads,267,ends,to the end of a bar,X=-294;Y=862,,,
-angle heads,268,ends,down,Z=-89,,,
+angle heads,268,ends,down,Z=-84,,,
 angle heads,269,ends,changes hands,,gone,head in the spindle HC,
-angle heads,270,ends,changes hands,,make,head at work HC,-294.000 2574 841
+angle heads,270,ends,changes hands,,make,head at work HC,-294.000 2574 846
 angle heads,271,ends,changes hands,,put,head at work HC,Z
 angle heads,272,ends,drills,Y=857,,,
 angle heads,273,ends,out,Y=862,,,
 angle heads,274,ends,changes hands,,gone,head at work HC,
-angle heads,275,ends,changes hands,,make,head in the spindle HC,-294.000 2574 841
+angle heads,275,ends,changes hands,,make,head in the spindle HC,-294.000 2574 846
 angle heads,276,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,277,ends,up,Z=87,,,
 angle heads,278,ends,to the end of a bar,X=-186;Y=862,,,
-angle heads,279,ends,down,Z=6,,,
+angle heads,279,ends,down,Z=11,,,
 angle heads,280,ends,changes hands,,gone,head in the spindle HC,
-angle heads,281,ends,changes hands,,make,head at work HC,-186.000 2574 936
+angle heads,281,ends,changes hands,,make,head at work HC,-186.000 2574 941
 angle heads,282,ends,changes hands,,put,head at work HC,Z
 angle heads,283,ends,drills,Y=857,,,
 angle heads,284,ends,out,Y=862,,,
 angle heads,285,ends,changes hands,,gone,head at work HC,
-angle heads,286,ends,changes hands,,make,head in the spindle HC,-186.000 2574 936
+angle heads,286,ends,changes hands,,make,head in the spindle HC,-186.000 2574 941
 angle heads,287,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,288,ends,up,Z=87,,,
 angle heads,289,ends,to the end of a bar,X=186;Y=250,,,
-angle heads,290,ends,down,Z=-89,,,
+angle heads,290,ends,down,Z=-84,,,
 angle heads,291,ends,changes hands,,gone,head in the spindle HC,
-angle heads,292,ends,changes hands,,make,head at work HC,186.000 1962 841
+angle heads,292,ends,changes hands,,make,head at work HC,186.000 1962 846
 angle heads,293,ends,changes hands,,put,head at work HC,Z
 angle heads,294,ends,drills,Y=255,,,
 angle heads,295,ends,out,Y=250,,,
 angle heads,296,ends,changes hands,,gone,head at work HC,
-angle heads,297,ends,changes hands,,make,head in the spindle HC,186.000 1962 841
+angle heads,297,ends,changes hands,,make,head in the spindle HC,186.000 1962 846
 angle heads,298,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,299,ends,up,Z=87,,,
 angle heads,300,ends,to the end of a bar,X=294;Y=250,,,
-angle heads,301,ends,down,Z=6,,,
+angle heads,301,ends,down,Z=11,,,
 angle heads,302,ends,changes hands,,gone,head in the spindle HC,
-angle heads,303,ends,changes hands,,make,head at work HC,294.000 1962 936
+angle heads,303,ends,changes hands,,make,head at work HC,294.000 1962 941
 angle heads,304,ends,changes hands,,put,head at work HC,Z
 angle heads,305,ends,drills,Y=255,,,
 angle heads,306,ends,out,Y=250,,,
 angle heads,307,ends,changes hands,,gone,head at work HC,
-angle heads,308,ends,changes hands,,make,head in the spindle HC,294.000 1962 936
+angle heads,308,ends,changes hands,,make,head in the spindle HC,294.000 1962 941
 angle heads,309,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,310,ends,up,Z=87,,,
 angle heads,311,ends,to the end of a bar,X=186;Y=862,,,
-angle heads,312,ends,down,Z=-89,,,
+angle heads,312,ends,down,Z=-84,,,
 angle heads,313,ends,changes hands,,gone,head in the spindle HC,
-angle heads,314,ends,changes hands,,make,head at work HC,186.000 2574 841
+angle heads,314,ends,changes hands,,make,head at work HC,186.000 2574 846
 angle heads,315,ends,changes hands,,put,head at work HC,Z
 angle heads,316,ends,drills,Y=857,,,
 angle heads,317,ends,out,Y=862,,,
 angle heads,318,ends,changes hands,,gone,head at work HC,
-angle heads,319,ends,changes hands,,make,head in the spindle HC,186.000 2574 841
+angle heads,319,ends,changes hands,,make,head in the spindle HC,186.000 2574 846
 angle heads,320,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,321,ends,up,Z=87,,,
 angle heads,322,ends,to the end of a bar,X=294;Y=862,,,
-angle heads,323,ends,down,Z=6,,,
+angle heads,323,ends,down,Z=11,,,
 angle heads,324,ends,changes hands,,gone,head in the spindle HC,
-angle heads,325,ends,changes hands,,make,head at work HC,294.000 2574 936
+angle heads,325,ends,changes hands,,make,head at work HC,294.000 2574 941
 angle heads,326,ends,changes hands,,put,head at work HC,Z
 angle heads,327,ends,drills,Y=857,,,
 angle heads,328,ends,out,Y=862,,,
 angle heads,329,ends,changes hands,,gone,head at work HC,
-angle heads,330,ends,changes hands,,make,head in the spindle HC,294.000 2574 936
+angle heads,330,ends,changes hands,,make,head in the spindle HC,294.000 2574 941
 angle heads,331,ends,changes hands,,put,head in the spindle HC,Z
 angle heads,332,ends,up,Z=87,,,
 angle heads,333,rack,to the rack,X=-214;Y=-1360,,,
@@ -3139,91 +3139,91 @@ angle heads,345,rack,changes hands,,put,head in the spindle H3.3,Z
 angle heads,346,rack,out of the fork,Y=-1360,,,
 angle heads,347,rack,up,Z=87,,,
 angle heads,348,ends,to the end of a bar,X=-294;Y=-1120,,,
-angle heads,349,ends,down,Z=-89,,,
+angle heads,349,ends,down,Z=-84,,,
 angle heads,350,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,351,ends,changes hands,,make,head at work H3.3,-294.000 592 841
+angle heads,351,ends,changes hands,,make,head at work H3.3,-294.000 592 846
 angle heads,352,ends,changes hands,,put,head at work H3.3,Z
 angle heads,353,ends,drills,Y=-1084,,,
 angle heads,354,ends,out,Y=-1120,,,
 angle heads,355,ends,changes hands,,gone,head at work H3.3,
-angle heads,356,ends,changes hands,,make,head in the spindle H3.3,-294.000 592 841
+angle heads,356,ends,changes hands,,make,head in the spindle H3.3,-294.000 592 846
 angle heads,357,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,358,ends,up,Z=87,,,
 angle heads,359,ends,to the end of a bar,X=-186;Y=-1120,,,
-angle heads,360,ends,down,Z=6,,,
+angle heads,360,ends,down,Z=11,,,
 angle heads,361,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,362,ends,changes hands,,make,head at work H3.3,-186.000 592 936
+angle heads,362,ends,changes hands,,make,head at work H3.3,-186.000 592 941
 angle heads,363,ends,changes hands,,put,head at work H3.3,Z
 angle heads,364,ends,drills,Y=-1084,,,
 angle heads,365,ends,out,Y=-1120,,,
 angle heads,366,ends,changes hands,,gone,head at work H3.3,
-angle heads,367,ends,changes hands,,make,head in the spindle H3.3,-186.000 592 936
+angle heads,367,ends,changes hands,,make,head in the spindle H3.3,-186.000 592 941
 angle heads,368,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,369,ends,up,Z=87,,,
 angle heads,370,ends,to the end of a bar,X=-294;Y=-456,,,
-angle heads,371,ends,down,Z=-89,,,
+angle heads,371,ends,down,Z=-84,,,
 angle heads,372,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,373,ends,changes hands,,make,head at work H3.3,-294.000 1256 841
+angle heads,373,ends,changes hands,,make,head at work H3.3,-294.000 1256 846
 angle heads,374,ends,changes hands,,put,head at work H3.3,Z
 angle heads,375,ends,drills,Y=-492,,,
 angle heads,376,ends,out,Y=-456,,,
 angle heads,377,ends,changes hands,,gone,head at work H3.3,
-angle heads,378,ends,changes hands,,make,head in the spindle H3.3,-294.000 1256 841
+angle heads,378,ends,changes hands,,make,head in the spindle H3.3,-294.000 1256 846
 angle heads,379,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,380,ends,up,Z=87,,,
 angle heads,381,ends,to the end of a bar,X=-186;Y=-456,,,
-angle heads,382,ends,down,Z=6,,,
+angle heads,382,ends,down,Z=11,,,
 angle heads,383,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,384,ends,changes hands,,make,head at work H3.3,-186.000 1256 936
+angle heads,384,ends,changes hands,,make,head at work H3.3,-186.000 1256 941
 angle heads,385,ends,changes hands,,put,head at work H3.3,Z
 angle heads,386,ends,drills,Y=-492,,,
 angle heads,387,ends,out,Y=-456,,,
 angle heads,388,ends,changes hands,,gone,head at work H3.3,
-angle heads,389,ends,changes hands,,make,head in the spindle H3.3,-186.000 1256 936
+angle heads,389,ends,changes hands,,make,head in the spindle H3.3,-186.000 1256 941
 angle heads,390,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,391,ends,up,Z=87,,,
 angle heads,392,ends,to the end of a bar,X=186;Y=224,,,
-angle heads,393,ends,down,Z=-89,,,
+angle heads,393,ends,down,Z=-84,,,
 angle heads,394,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,395,ends,changes hands,,make,head at work H3.3,186.000 1936 841
+angle heads,395,ends,changes hands,,make,head at work H3.3,186.000 1936 846
 angle heads,396,ends,changes hands,,put,head at work H3.3,Z
 angle heads,397,ends,drills,Y=260,,,
 angle heads,398,ends,out,Y=224,,,
 angle heads,399,ends,changes hands,,gone,head at work H3.3,
-angle heads,400,ends,changes hands,,make,head in the spindle H3.3,186.000 1936 841
+angle heads,400,ends,changes hands,,make,head in the spindle H3.3,186.000 1936 846
 angle heads,401,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,402,ends,up,Z=87,,,
 angle heads,403,ends,to the end of a bar,X=294;Y=224,,,
-angle heads,404,ends,down,Z=6,,,
+angle heads,404,ends,down,Z=11,,,
 angle heads,405,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,406,ends,changes hands,,make,head at work H3.3,294.000 1936 936
+angle heads,406,ends,changes hands,,make,head at work H3.3,294.000 1936 941
 angle heads,407,ends,changes hands,,put,head at work H3.3,Z
 angle heads,408,ends,drills,Y=260,,,
 angle heads,409,ends,out,Y=224,,,
 angle heads,410,ends,changes hands,,gone,head at work H3.3,
-angle heads,411,ends,changes hands,,make,head in the spindle H3.3,294.000 1936 936
+angle heads,411,ends,changes hands,,make,head in the spindle H3.3,294.000 1936 941
 angle heads,412,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,413,ends,up,Z=87,,,
 angle heads,414,ends,to the end of a bar,X=186;Y=888,,,
-angle heads,415,ends,down,Z=-89,,,
+angle heads,415,ends,down,Z=-84,,,
 angle heads,416,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,417,ends,changes hands,,make,head at work H3.3,186.000 2600 841
+angle heads,417,ends,changes hands,,make,head at work H3.3,186.000 2600 846
 angle heads,418,ends,changes hands,,put,head at work H3.3,Z
 angle heads,419,ends,drills,Y=852,,,
 angle heads,420,ends,out,Y=888,,,
 angle heads,421,ends,changes hands,,gone,head at work H3.3,
-angle heads,422,ends,changes hands,,make,head in the spindle H3.3,186.000 2600 841
+angle heads,422,ends,changes hands,,make,head in the spindle H3.3,186.000 2600 846
 angle heads,423,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,424,ends,up,Z=87,,,
 angle heads,425,ends,to the end of a bar,X=294;Y=888,,,
-angle heads,426,ends,down,Z=6,,,
+angle heads,426,ends,down,Z=11,,,
 angle heads,427,ends,changes hands,,gone,head in the spindle H3.3,
-angle heads,428,ends,changes hands,,make,head at work H3.3,294.000 2600 936
+angle heads,428,ends,changes hands,,make,head at work H3.3,294.000 2600 941
 angle heads,429,ends,changes hands,,put,head at work H3.3,Z
 angle heads,430,ends,drills,Y=852,,,
 angle heads,431,ends,out,Y=888,,,
 angle heads,432,ends,changes hands,,gone,head at work H3.3,
-angle heads,433,ends,changes hands,,make,head in the spindle H3.3,294.000 2600 936
+angle heads,433,ends,changes hands,,make,head in the spindle H3.3,294.000 2600 941
 angle heads,434,ends,changes hands,,put,head in the spindle H3.3,Z
 angle heads,435,ends,up,Z=87,,,
 angle heads,436,rack,to the rack,X=-140;Y=-1360,,,
@@ -3242,91 +3242,91 @@ angle heads,448,rack,changes hands,,put,head in the spindle H4.2,Z
 angle heads,449,rack,out of the fork,Y=-1360,,,
 angle heads,450,rack,up,Z=87,,,
 angle heads,451,ends,to the end of a bar,X=-294;Y=-1120,,,
-angle heads,452,ends,down,Z=-89,,,
+angle heads,452,ends,down,Z=-84,,,
 angle heads,453,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,454,ends,changes hands,,make,head at work H4.2,-294.000 592 841
+angle heads,454,ends,changes hands,,make,head at work H4.2,-294.000 592 846
 angle heads,455,ends,changes hands,,put,head at work H4.2,Z
 angle heads,456,ends,drills,Y=-1084,,,
 angle heads,457,ends,out,Y=-1120,,,
 angle heads,458,ends,changes hands,,gone,head at work H4.2,
-angle heads,459,ends,changes hands,,make,head in the spindle H4.2,-294.000 592 841
+angle heads,459,ends,changes hands,,make,head in the spindle H4.2,-294.000 592 846
 angle heads,460,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,461,ends,up,Z=87,,,
 angle heads,462,ends,to the end of a bar,X=-186;Y=-1120,,,
-angle heads,463,ends,down,Z=6,,,
+angle heads,463,ends,down,Z=11,,,
 angle heads,464,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,465,ends,changes hands,,make,head at work H4.2,-186.000 592 936
+angle heads,465,ends,changes hands,,make,head at work H4.2,-186.000 592 941
 angle heads,466,ends,changes hands,,put,head at work H4.2,Z
 angle heads,467,ends,drills,Y=-1084,,,
 angle heads,468,ends,out,Y=-1120,,,
 angle heads,469,ends,changes hands,,gone,head at work H4.2,
-angle heads,470,ends,changes hands,,make,head in the spindle H4.2,-186.000 592 936
+angle heads,470,ends,changes hands,,make,head in the spindle H4.2,-186.000 592 941
 angle heads,471,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,472,ends,up,Z=87,,,
 angle heads,473,ends,to the end of a bar,X=-294;Y=-456,,,
-angle heads,474,ends,down,Z=-89,,,
+angle heads,474,ends,down,Z=-84,,,
 angle heads,475,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,476,ends,changes hands,,make,head at work H4.2,-294.000 1256 841
+angle heads,476,ends,changes hands,,make,head at work H4.2,-294.000 1256 846
 angle heads,477,ends,changes hands,,put,head at work H4.2,Z
 angle heads,478,ends,drills,Y=-492,,,
 angle heads,479,ends,out,Y=-456,,,
 angle heads,480,ends,changes hands,,gone,head at work H4.2,
-angle heads,481,ends,changes hands,,make,head in the spindle H4.2,-294.000 1256 841
+angle heads,481,ends,changes hands,,make,head in the spindle H4.2,-294.000 1256 846
 angle heads,482,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,483,ends,up,Z=87,,,
 angle heads,484,ends,to the end of a bar,X=-186;Y=-456,,,
-angle heads,485,ends,down,Z=6,,,
+angle heads,485,ends,down,Z=11,,,
 angle heads,486,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,487,ends,changes hands,,make,head at work H4.2,-186.000 1256 936
+angle heads,487,ends,changes hands,,make,head at work H4.2,-186.000 1256 941
 angle heads,488,ends,changes hands,,put,head at work H4.2,Z
 angle heads,489,ends,drills,Y=-492,,,
 angle heads,490,ends,out,Y=-456,,,
 angle heads,491,ends,changes hands,,gone,head at work H4.2,
-angle heads,492,ends,changes hands,,make,head in the spindle H4.2,-186.000 1256 936
+angle heads,492,ends,changes hands,,make,head in the spindle H4.2,-186.000 1256 941
 angle heads,493,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,494,ends,up,Z=87,,,
 angle heads,495,ends,to the end of a bar,X=186;Y=224,,,
-angle heads,496,ends,down,Z=-89,,,
+angle heads,496,ends,down,Z=-84,,,
 angle heads,497,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,498,ends,changes hands,,make,head at work H4.2,186.000 1936 841
+angle heads,498,ends,changes hands,,make,head at work H4.2,186.000 1936 846
 angle heads,499,ends,changes hands,,put,head at work H4.2,Z
 angle heads,500,ends,drills,Y=260,,,
 angle heads,501,ends,out,Y=224,,,
 angle heads,502,ends,changes hands,,gone,head at work H4.2,
-angle heads,503,ends,changes hands,,make,head in the spindle H4.2,186.000 1936 841
+angle heads,503,ends,changes hands,,make,head in the spindle H4.2,186.000 1936 846
 angle heads,504,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,505,ends,up,Z=87,,,
 angle heads,506,ends,to the end of a bar,X=294;Y=224,,,
-angle heads,507,ends,down,Z=6,,,
+angle heads,507,ends,down,Z=11,,,
 angle heads,508,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,509,ends,changes hands,,make,head at work H4.2,294.000 1936 936
+angle heads,509,ends,changes hands,,make,head at work H4.2,294.000 1936 941
 angle heads,510,ends,changes hands,,put,head at work H4.2,Z
 angle heads,511,ends,drills,Y=260,,,
 angle heads,512,ends,out,Y=224,,,
 angle heads,513,ends,changes hands,,gone,head at work H4.2,
-angle heads,514,ends,changes hands,,make,head in the spindle H4.2,294.000 1936 936
+angle heads,514,ends,changes hands,,make,head in the spindle H4.2,294.000 1936 941
 angle heads,515,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,516,ends,up,Z=87,,,
 angle heads,517,ends,to the end of a bar,X=186;Y=888,,,
-angle heads,518,ends,down,Z=-89,,,
+angle heads,518,ends,down,Z=-84,,,
 angle heads,519,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,520,ends,changes hands,,make,head at work H4.2,186.000 2600 841
+angle heads,520,ends,changes hands,,make,head at work H4.2,186.000 2600 846
 angle heads,521,ends,changes hands,,put,head at work H4.2,Z
 angle heads,522,ends,drills,Y=852,,,
 angle heads,523,ends,out,Y=888,,,
 angle heads,524,ends,changes hands,,gone,head at work H4.2,
-angle heads,525,ends,changes hands,,make,head in the spindle H4.2,186.000 2600 841
+angle heads,525,ends,changes hands,,make,head in the spindle H4.2,186.000 2600 846
 angle heads,526,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,527,ends,up,Z=87,,,
 angle heads,528,ends,to the end of a bar,X=294;Y=888,,,
-angle heads,529,ends,down,Z=6,,,
+angle heads,529,ends,down,Z=11,,,
 angle heads,530,ends,changes hands,,gone,head in the spindle H4.2,
-angle heads,531,ends,changes hands,,make,head at work H4.2,294.000 2600 936
+angle heads,531,ends,changes hands,,make,head at work H4.2,294.000 2600 941
 angle heads,532,ends,changes hands,,put,head at work H4.2,Z
 angle heads,533,ends,drills,Y=852,,,
 angle heads,534,ends,out,Y=888,,,
 angle heads,535,ends,changes hands,,gone,head at work H4.2,
-angle heads,536,ends,changes hands,,make,head in the spindle H4.2,294.000 2600 936
+angle heads,536,ends,changes hands,,make,head in the spindle H4.2,294.000 2600 941
 angle heads,537,ends,changes hands,,put,head in the spindle H4.2,Z
 angle heads,538,ends,up,Z=87,,,
 angle heads,539,rack,to the rack,X=-66;Y=-1360,,,
@@ -3345,267 +3345,267 @@ angle heads,551,rack,changes hands,,put,head in the spindle H4.5,Z
 angle heads,552,rack,out of the fork,Y=-1360,,,
 angle heads,553,rack,up,Z=87,,,
 angle heads,554,ends,to the end of a bar,X=-294;Y=-1120,,,
-angle heads,555,ends,down,Z=-89,,,
+angle heads,555,ends,down,Z=-84,,,
 angle heads,556,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,557,ends,changes hands,,make,head at work H4.5,-294.000 592 841
+angle heads,557,ends,changes hands,,make,head at work H4.5,-294.000 592 846
 angle heads,558,ends,changes hands,,put,head at work H4.5,Z
 angle heads,559,ends,drills,Y=-1084,,,
 angle heads,560,ends,out,Y=-1120,,,
 angle heads,561,ends,changes hands,,gone,head at work H4.5,
-angle heads,562,ends,changes hands,,make,head in the spindle H4.5,-294.000 592 841
+angle heads,562,ends,changes hands,,make,head in the spindle H4.5,-294.000 592 846
 angle heads,563,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,564,ends,up,Z=87,,,
 angle heads,565,ends,to the end of a bar,X=-186;Y=-1120,,,
-angle heads,566,ends,down,Z=6,,,
+angle heads,566,ends,down,Z=11,,,
 angle heads,567,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,568,ends,changes hands,,make,head at work H4.5,-186.000 592 936
+angle heads,568,ends,changes hands,,make,head at work H4.5,-186.000 592 941
 angle heads,569,ends,changes hands,,put,head at work H4.5,Z
 angle heads,570,ends,drills,Y=-1084,,,
 angle heads,571,ends,out,Y=-1120,,,
 angle heads,572,ends,changes hands,,gone,head at work H4.5,
-angle heads,573,ends,changes hands,,make,head in the spindle H4.5,-186.000 592 936
+angle heads,573,ends,changes hands,,make,head in the spindle H4.5,-186.000 592 941
 angle heads,574,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,575,ends,up,Z=87,,,
 angle heads,576,ends,to the end of a bar,X=-294;Y=-456,,,
-angle heads,577,ends,down,Z=-89,,,
+angle heads,577,ends,down,Z=-84,,,
 angle heads,578,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,579,ends,changes hands,,make,head at work H4.5,-294.000 1256 841
+angle heads,579,ends,changes hands,,make,head at work H4.5,-294.000 1256 846
 angle heads,580,ends,changes hands,,put,head at work H4.5,Z
 angle heads,581,ends,drills,Y=-492,,,
 angle heads,582,ends,out,Y=-456,,,
 angle heads,583,ends,changes hands,,gone,head at work H4.5,
-angle heads,584,ends,changes hands,,make,head in the spindle H4.5,-294.000 1256 841
+angle heads,584,ends,changes hands,,make,head in the spindle H4.5,-294.000 1256 846
 angle heads,585,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,586,ends,up,Z=87,,,
 angle heads,587,ends,to the end of a bar,X=-186;Y=-456,,,
-angle heads,588,ends,down,Z=6,,,
+angle heads,588,ends,down,Z=11,,,
 angle heads,589,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,590,ends,changes hands,,make,head at work H4.5,-186.000 1256 936
+angle heads,590,ends,changes hands,,make,head at work H4.5,-186.000 1256 941
 angle heads,591,ends,changes hands,,put,head at work H4.5,Z
 angle heads,592,ends,drills,Y=-492,,,
 angle heads,593,ends,out,Y=-456,,,
 angle heads,594,ends,changes hands,,gone,head at work H4.5,
-angle heads,595,ends,changes hands,,make,head in the spindle H4.5,-186.000 1256 936
+angle heads,595,ends,changes hands,,make,head in the spindle H4.5,-186.000 1256 941
 angle heads,596,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,597,ends,up,Z=87,,,
 angle heads,598,ends,to the end of a bar,X=186;Y=-1120,,,
-angle heads,599,ends,down,Z=-89,,,
+angle heads,599,ends,down,Z=-84,,,
 angle heads,600,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,601,ends,changes hands,,make,head at work H4.5,186.000 592 841
+angle heads,601,ends,changes hands,,make,head at work H4.5,186.000 592 846
 angle heads,602,ends,changes hands,,put,head at work H4.5,Z
 angle heads,603,ends,drills,Y=-1084,,,
 angle heads,604,ends,out,Y=-1120,,,
 angle heads,605,ends,changes hands,,gone,head at work H4.5,
-angle heads,606,ends,changes hands,,make,head in the spindle H4.5,186.000 592 841
+angle heads,606,ends,changes hands,,make,head in the spindle H4.5,186.000 592 846
 angle heads,607,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,608,ends,up,Z=87,,,
 angle heads,609,ends,to the end of a bar,X=294;Y=-1120,,,
-angle heads,610,ends,down,Z=6,,,
+angle heads,610,ends,down,Z=11,,,
 angle heads,611,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,612,ends,changes hands,,make,head at work H4.5,294.000 592 936
+angle heads,612,ends,changes hands,,make,head at work H4.5,294.000 592 941
 angle heads,613,ends,changes hands,,put,head at work H4.5,Z
 angle heads,614,ends,drills,Y=-1084,,,
 angle heads,615,ends,out,Y=-1120,,,
 angle heads,616,ends,changes hands,,gone,head at work H4.5,
-angle heads,617,ends,changes hands,,make,head in the spindle H4.5,294.000 592 936
+angle heads,617,ends,changes hands,,make,head in the spindle H4.5,294.000 592 941
 angle heads,618,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,619,ends,up,Z=87,,,
 angle heads,620,ends,to the end of a bar,X=186;Y=-456,,,
-angle heads,621,ends,down,Z=-89,,,
+angle heads,621,ends,down,Z=-84,,,
 angle heads,622,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,623,ends,changes hands,,make,head at work H4.5,186.000 1256 841
+angle heads,623,ends,changes hands,,make,head at work H4.5,186.000 1256 846
 angle heads,624,ends,changes hands,,put,head at work H4.5,Z
 angle heads,625,ends,drills,Y=-492,,,
 angle heads,626,ends,out,Y=-456,,,
 angle heads,627,ends,changes hands,,gone,head at work H4.5,
-angle heads,628,ends,changes hands,,make,head in the spindle H4.5,186.000 1256 841
+angle heads,628,ends,changes hands,,make,head in the spindle H4.5,186.000 1256 846
 angle heads,629,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,630,ends,up,Z=87,,,
 angle heads,631,ends,to the end of a bar,X=294;Y=-456,,,
-angle heads,632,ends,down,Z=6,,,
+angle heads,632,ends,down,Z=11,,,
 angle heads,633,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,634,ends,changes hands,,make,head at work H4.5,294.000 1256 936
+angle heads,634,ends,changes hands,,make,head at work H4.5,294.000 1256 941
 angle heads,635,ends,changes hands,,put,head at work H4.5,Z
 angle heads,636,ends,drills,Y=-492,,,
 angle heads,637,ends,out,Y=-456,,,
 angle heads,638,ends,changes hands,,gone,head at work H4.5,
-angle heads,639,ends,changes hands,,make,head in the spindle H4.5,294.000 1256 936
+angle heads,639,ends,changes hands,,make,head in the spindle H4.5,294.000 1256 941
 angle heads,640,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,641,ends,up,Z=87,,,
 angle heads,642,ends,to the end of a bar,X=-294;Y=-448,,,
-angle heads,643,ends,down,Z=-89,,,
+angle heads,643,ends,down,Z=-84,,,
 angle heads,644,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,645,ends,changes hands,,make,head at work H4.5,-294.000 1264 841
+angle heads,645,ends,changes hands,,make,head at work H4.5,-294.000 1264 846
 angle heads,646,ends,changes hands,,put,head at work H4.5,Z
 angle heads,647,ends,drills,Y=-412,,,
 angle heads,648,ends,out,Y=-448,,,
 angle heads,649,ends,changes hands,,gone,head at work H4.5,
-angle heads,650,ends,changes hands,,make,head in the spindle H4.5,-294.000 1264 841
+angle heads,650,ends,changes hands,,make,head in the spindle H4.5,-294.000 1264 846
 angle heads,651,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,652,ends,up,Z=87,,,
 angle heads,653,ends,to the end of a bar,X=-186;Y=-448,,,
-angle heads,654,ends,down,Z=6,,,
+angle heads,654,ends,down,Z=11,,,
 angle heads,655,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,656,ends,changes hands,,make,head at work H4.5,-186.000 1264 936
+angle heads,656,ends,changes hands,,make,head at work H4.5,-186.000 1264 941
 angle heads,657,ends,changes hands,,put,head at work H4.5,Z
 angle heads,658,ends,drills,Y=-412,,,
 angle heads,659,ends,out,Y=-448,,,
 angle heads,660,ends,changes hands,,gone,head at work H4.5,
-angle heads,661,ends,changes hands,,make,head in the spindle H4.5,-186.000 1264 936
+angle heads,661,ends,changes hands,,make,head in the spindle H4.5,-186.000 1264 941
 angle heads,662,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,663,ends,up,Z=87,,,
 angle heads,664,ends,to the end of a bar,X=-294;Y=216,,,
-angle heads,665,ends,down,Z=-89,,,
+angle heads,665,ends,down,Z=-84,,,
 angle heads,666,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,667,ends,changes hands,,make,head at work H4.5,-294.000 1928 841
+angle heads,667,ends,changes hands,,make,head at work H4.5,-294.000 1928 846
 angle heads,668,ends,changes hands,,put,head at work H4.5,Z
 angle heads,669,ends,drills,Y=180,,,
 angle heads,670,ends,out,Y=216,,,
 angle heads,671,ends,changes hands,,gone,head at work H4.5,
-angle heads,672,ends,changes hands,,make,head in the spindle H4.5,-294.000 1928 841
+angle heads,672,ends,changes hands,,make,head in the spindle H4.5,-294.000 1928 846
 angle heads,673,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,674,ends,up,Z=87,,,
 angle heads,675,ends,to the end of a bar,X=-186;Y=216,,,
-angle heads,676,ends,down,Z=6,,,
+angle heads,676,ends,down,Z=11,,,
 angle heads,677,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,678,ends,changes hands,,make,head at work H4.5,-186.000 1928 936
+angle heads,678,ends,changes hands,,make,head at work H4.5,-186.000 1928 941
 angle heads,679,ends,changes hands,,put,head at work H4.5,Z
 angle heads,680,ends,drills,Y=180,,,
 angle heads,681,ends,out,Y=216,,,
 angle heads,682,ends,changes hands,,gone,head at work H4.5,
-angle heads,683,ends,changes hands,,make,head in the spindle H4.5,-186.000 1928 936
+angle heads,683,ends,changes hands,,make,head in the spindle H4.5,-186.000 1928 941
 angle heads,684,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,685,ends,up,Z=87,,,
 angle heads,686,ends,to the end of a bar,X=186;Y=-448,,,
-angle heads,687,ends,down,Z=-89,,,
+angle heads,687,ends,down,Z=-84,,,
 angle heads,688,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,689,ends,changes hands,,make,head at work H4.5,186.000 1264 841
+angle heads,689,ends,changes hands,,make,head at work H4.5,186.000 1264 846
 angle heads,690,ends,changes hands,,put,head at work H4.5,Z
 angle heads,691,ends,drills,Y=-412,,,
 angle heads,692,ends,out,Y=-448,,,
 angle heads,693,ends,changes hands,,gone,head at work H4.5,
-angle heads,694,ends,changes hands,,make,head in the spindle H4.5,186.000 1264 841
+angle heads,694,ends,changes hands,,make,head in the spindle H4.5,186.000 1264 846
 angle heads,695,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,696,ends,up,Z=87,,,
 angle heads,697,ends,to the end of a bar,X=294;Y=-448,,,
-angle heads,698,ends,down,Z=6,,,
+angle heads,698,ends,down,Z=11,,,
 angle heads,699,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,700,ends,changes hands,,make,head at work H4.5,294.000 1264 936
+angle heads,700,ends,changes hands,,make,head at work H4.5,294.000 1264 941
 angle heads,701,ends,changes hands,,put,head at work H4.5,Z
 angle heads,702,ends,drills,Y=-412,,,
 angle heads,703,ends,out,Y=-448,,,
 angle heads,704,ends,changes hands,,gone,head at work H4.5,
-angle heads,705,ends,changes hands,,make,head in the spindle H4.5,294.000 1264 936
+angle heads,705,ends,changes hands,,make,head in the spindle H4.5,294.000 1264 941
 angle heads,706,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,707,ends,up,Z=87,,,
 angle heads,708,ends,to the end of a bar,X=186;Y=216,,,
-angle heads,709,ends,down,Z=-89,,,
+angle heads,709,ends,down,Z=-84,,,
 angle heads,710,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,711,ends,changes hands,,make,head at work H4.5,186.000 1928 841
+angle heads,711,ends,changes hands,,make,head at work H4.5,186.000 1928 846
 angle heads,712,ends,changes hands,,put,head at work H4.5,Z
 angle heads,713,ends,drills,Y=180,,,
 angle heads,714,ends,out,Y=216,,,
 angle heads,715,ends,changes hands,,gone,head at work H4.5,
-angle heads,716,ends,changes hands,,make,head in the spindle H4.5,186.000 1928 841
+angle heads,716,ends,changes hands,,make,head in the spindle H4.5,186.000 1928 846
 angle heads,717,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,718,ends,up,Z=87,,,
 angle heads,719,ends,to the end of a bar,X=294;Y=216,,,
-angle heads,720,ends,down,Z=6,,,
+angle heads,720,ends,down,Z=11,,,
 angle heads,721,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,722,ends,changes hands,,make,head at work H4.5,294.000 1928 936
+angle heads,722,ends,changes hands,,make,head at work H4.5,294.000 1928 941
 angle heads,723,ends,changes hands,,put,head at work H4.5,Z
 angle heads,724,ends,drills,Y=180,,,
 angle heads,725,ends,out,Y=216,,,
 angle heads,726,ends,changes hands,,gone,head at work H4.5,
-angle heads,727,ends,changes hands,,make,head in the spindle H4.5,294.000 1928 936
+angle heads,727,ends,changes hands,,make,head in the spindle H4.5,294.000 1928 941
 angle heads,728,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,729,ends,up,Z=87,,,
 angle heads,730,ends,to the end of a bar,X=-294;Y=224,,,
-angle heads,731,ends,down,Z=-89,,,
+angle heads,731,ends,down,Z=-84,,,
 angle heads,732,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,733,ends,changes hands,,make,head at work H4.5,-294.000 1936 841
+angle heads,733,ends,changes hands,,make,head at work H4.5,-294.000 1936 846
 angle heads,734,ends,changes hands,,put,head at work H4.5,Z
 angle heads,735,ends,drills,Y=260,,,
 angle heads,736,ends,out,Y=224,,,
 angle heads,737,ends,changes hands,,gone,head at work H4.5,
-angle heads,738,ends,changes hands,,make,head in the spindle H4.5,-294.000 1936 841
+angle heads,738,ends,changes hands,,make,head in the spindle H4.5,-294.000 1936 846
 angle heads,739,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,740,ends,up,Z=87,,,
 angle heads,741,ends,to the end of a bar,X=-186;Y=224,,,
-angle heads,742,ends,down,Z=6,,,
+angle heads,742,ends,down,Z=11,,,
 angle heads,743,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,744,ends,changes hands,,make,head at work H4.5,-186.000 1936 936
+angle heads,744,ends,changes hands,,make,head at work H4.5,-186.000 1936 941
 angle heads,745,ends,changes hands,,put,head at work H4.5,Z
 angle heads,746,ends,drills,Y=260,,,
 angle heads,747,ends,out,Y=224,,,
 angle heads,748,ends,changes hands,,gone,head at work H4.5,
-angle heads,749,ends,changes hands,,make,head in the spindle H4.5,-186.000 1936 936
+angle heads,749,ends,changes hands,,make,head in the spindle H4.5,-186.000 1936 941
 angle heads,750,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,751,ends,up,Z=87,,,
 angle heads,752,ends,to the end of a bar,X=-294;Y=888,,,
-angle heads,753,ends,down,Z=-89,,,
+angle heads,753,ends,down,Z=-84,,,
 angle heads,754,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,755,ends,changes hands,,make,head at work H4.5,-294.000 2600 841
+angle heads,755,ends,changes hands,,make,head at work H4.5,-294.000 2600 846
 angle heads,756,ends,changes hands,,put,head at work H4.5,Z
 angle heads,757,ends,drills,Y=852,,,
 angle heads,758,ends,out,Y=888,,,
 angle heads,759,ends,changes hands,,gone,head at work H4.5,
-angle heads,760,ends,changes hands,,make,head in the spindle H4.5,-294.000 2600 841
+angle heads,760,ends,changes hands,,make,head in the spindle H4.5,-294.000 2600 846
 angle heads,761,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,762,ends,up,Z=87,,,
 angle heads,763,ends,to the end of a bar,X=-186;Y=888,,,
-angle heads,764,ends,down,Z=6,,,
+angle heads,764,ends,down,Z=11,,,
 angle heads,765,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,766,ends,changes hands,,make,head at work H4.5,-186.000 2600 936
+angle heads,766,ends,changes hands,,make,head at work H4.5,-186.000 2600 941
 angle heads,767,ends,changes hands,,put,head at work H4.5,Z
 angle heads,768,ends,drills,Y=852,,,
 angle heads,769,ends,out,Y=888,,,
 angle heads,770,ends,changes hands,,gone,head at work H4.5,
-angle heads,771,ends,changes hands,,make,head in the spindle H4.5,-186.000 2600 936
+angle heads,771,ends,changes hands,,make,head in the spindle H4.5,-186.000 2600 941
 angle heads,772,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,773,ends,up,Z=87,,,
 angle heads,774,ends,to the end of a bar,X=186;Y=224,,,
-angle heads,775,ends,down,Z=-89,,,
+angle heads,775,ends,down,Z=-84,,,
 angle heads,776,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,777,ends,changes hands,,make,head at work H4.5,186.000 1936 841
+angle heads,777,ends,changes hands,,make,head at work H4.5,186.000 1936 846
 angle heads,778,ends,changes hands,,put,head at work H4.5,Z
 angle heads,779,ends,drills,Y=260,,,
 angle heads,780,ends,out,Y=224,,,
 angle heads,781,ends,changes hands,,gone,head at work H4.5,
-angle heads,782,ends,changes hands,,make,head in the spindle H4.5,186.000 1936 841
+angle heads,782,ends,changes hands,,make,head in the spindle H4.5,186.000 1936 846
 angle heads,783,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,784,ends,up,Z=87,,,
 angle heads,785,ends,to the end of a bar,X=294;Y=224,,,
-angle heads,786,ends,down,Z=6,,,
+angle heads,786,ends,down,Z=11,,,
 angle heads,787,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,788,ends,changes hands,,make,head at work H4.5,294.000 1936 936
+angle heads,788,ends,changes hands,,make,head at work H4.5,294.000 1936 941
 angle heads,789,ends,changes hands,,put,head at work H4.5,Z
 angle heads,790,ends,drills,Y=260,,,
 angle heads,791,ends,out,Y=224,,,
 angle heads,792,ends,changes hands,,gone,head at work H4.5,
-angle heads,793,ends,changes hands,,make,head in the spindle H4.5,294.000 1936 936
+angle heads,793,ends,changes hands,,make,head in the spindle H4.5,294.000 1936 941
 angle heads,794,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,795,ends,up,Z=87,,,
 angle heads,796,ends,to the end of a bar,X=186;Y=888,,,
-angle heads,797,ends,down,Z=-89,,,
+angle heads,797,ends,down,Z=-84,,,
 angle heads,798,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,799,ends,changes hands,,make,head at work H4.5,186.000 2600 841
+angle heads,799,ends,changes hands,,make,head at work H4.5,186.000 2600 846
 angle heads,800,ends,changes hands,,put,head at work H4.5,Z
 angle heads,801,ends,drills,Y=852,,,
 angle heads,802,ends,out,Y=888,,,
 angle heads,803,ends,changes hands,,gone,head at work H4.5,
-angle heads,804,ends,changes hands,,make,head in the spindle H4.5,186.000 2600 841
+angle heads,804,ends,changes hands,,make,head in the spindle H4.5,186.000 2600 846
 angle heads,805,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,806,ends,up,Z=87,,,
 angle heads,807,ends,to the end of a bar,X=294;Y=888,,,
-angle heads,808,ends,down,Z=6,,,
+angle heads,808,ends,down,Z=11,,,
 angle heads,809,ends,changes hands,,gone,head in the spindle H4.5,
-angle heads,810,ends,changes hands,,make,head at work H4.5,294.000 2600 936
+angle heads,810,ends,changes hands,,make,head at work H4.5,294.000 2600 941
 angle heads,811,ends,changes hands,,put,head at work H4.5,Z
 angle heads,812,ends,drills,Y=852,,,
 angle heads,813,ends,out,Y=888,,,
 angle heads,814,ends,changes hands,,gone,head at work H4.5,
-angle heads,815,ends,changes hands,,make,head in the spindle H4.5,294.000 2600 936
+angle heads,815,ends,changes hands,,make,head in the spindle H4.5,294.000 2600 941
 angle heads,816,ends,changes hands,,put,head in the spindle H4.5,Z
 angle heads,817,ends,up,Z=87,,,
 angle heads,818,rack,to the rack,X=8;Y=-1360,,,
@@ -3624,91 +3624,91 @@ angle heads,830,rack,changes hands,,put,head in the spindle H5.5,Z
 angle heads,831,rack,out of the fork,Y=-1360,,,
 angle heads,832,rack,up,Z=87,,,
 angle heads,833,ends,to the end of a bar,X=-294;Y=-1120,,,
-angle heads,834,ends,down,Z=-89,,,
+angle heads,834,ends,down,Z=-84,,,
 angle heads,835,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,836,ends,changes hands,,make,head at work H5.5,-294.000 592 841
+angle heads,836,ends,changes hands,,make,head at work H5.5,-294.000 592 846
 angle heads,837,ends,changes hands,,put,head at work H5.5,Z
 angle heads,838,ends,drills,Y=-1084,,,
 angle heads,839,ends,out,Y=-1120,,,
 angle heads,840,ends,changes hands,,gone,head at work H5.5,
-angle heads,841,ends,changes hands,,make,head in the spindle H5.5,-294.000 592 841
+angle heads,841,ends,changes hands,,make,head in the spindle H5.5,-294.000 592 846
 angle heads,842,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,843,ends,up,Z=87,,,
 angle heads,844,ends,to the end of a bar,X=-186;Y=-1120,,,
-angle heads,845,ends,down,Z=6,,,
+angle heads,845,ends,down,Z=11,,,
 angle heads,846,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,847,ends,changes hands,,make,head at work H5.5,-186.000 592 936
+angle heads,847,ends,changes hands,,make,head at work H5.5,-186.000 592 941
 angle heads,848,ends,changes hands,,put,head at work H5.5,Z
 angle heads,849,ends,drills,Y=-1084,,,
 angle heads,850,ends,out,Y=-1120,,,
 angle heads,851,ends,changes hands,,gone,head at work H5.5,
-angle heads,852,ends,changes hands,,make,head in the spindle H5.5,-186.000 592 936
+angle heads,852,ends,changes hands,,make,head in the spindle H5.5,-186.000 592 941
 angle heads,853,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,854,ends,up,Z=87,,,
 angle heads,855,ends,to the end of a bar,X=-294;Y=-456,,,
-angle heads,856,ends,down,Z=-89,,,
+angle heads,856,ends,down,Z=-84,,,
 angle heads,857,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,858,ends,changes hands,,make,head at work H5.5,-294.000 1256 841
+angle heads,858,ends,changes hands,,make,head at work H5.5,-294.000 1256 846
 angle heads,859,ends,changes hands,,put,head at work H5.5,Z
 angle heads,860,ends,drills,Y=-492,,,
 angle heads,861,ends,out,Y=-456,,,
 angle heads,862,ends,changes hands,,gone,head at work H5.5,
-angle heads,863,ends,changes hands,,make,head in the spindle H5.5,-294.000 1256 841
+angle heads,863,ends,changes hands,,make,head in the spindle H5.5,-294.000 1256 846
 angle heads,864,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,865,ends,up,Z=87,,,
 angle heads,866,ends,to the end of a bar,X=-186;Y=-456,,,
-angle heads,867,ends,down,Z=6,,,
+angle heads,867,ends,down,Z=11,,,
 angle heads,868,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,869,ends,changes hands,,make,head at work H5.5,-186.000 1256 936
+angle heads,869,ends,changes hands,,make,head at work H5.5,-186.000 1256 941
 angle heads,870,ends,changes hands,,put,head at work H5.5,Z
 angle heads,871,ends,drills,Y=-492,,,
 angle heads,872,ends,out,Y=-456,,,
 angle heads,873,ends,changes hands,,gone,head at work H5.5,
-angle heads,874,ends,changes hands,,make,head in the spindle H5.5,-186.000 1256 936
+angle heads,874,ends,changes hands,,make,head in the spindle H5.5,-186.000 1256 941
 angle heads,875,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,876,ends,up,Z=87,,,
 angle heads,877,ends,to the end of a bar,X=186;Y=224,,,
-angle heads,878,ends,down,Z=-89,,,
+angle heads,878,ends,down,Z=-84,,,
 angle heads,879,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,880,ends,changes hands,,make,head at work H5.5,186.000 1936 841
+angle heads,880,ends,changes hands,,make,head at work H5.5,186.000 1936 846
 angle heads,881,ends,changes hands,,put,head at work H5.5,Z
 angle heads,882,ends,drills,Y=260,,,
 angle heads,883,ends,out,Y=224,,,
 angle heads,884,ends,changes hands,,gone,head at work H5.5,
-angle heads,885,ends,changes hands,,make,head in the spindle H5.5,186.000 1936 841
+angle heads,885,ends,changes hands,,make,head in the spindle H5.5,186.000 1936 846
 angle heads,886,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,887,ends,up,Z=87,,,
 angle heads,888,ends,to the end of a bar,X=294;Y=224,,,
-angle heads,889,ends,down,Z=6,,,
+angle heads,889,ends,down,Z=11,,,
 angle heads,890,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,891,ends,changes hands,,make,head at work H5.5,294.000 1936 936
+angle heads,891,ends,changes hands,,make,head at work H5.5,294.000 1936 941
 angle heads,892,ends,changes hands,,put,head at work H5.5,Z
 angle heads,893,ends,drills,Y=260,,,
 angle heads,894,ends,out,Y=224,,,
 angle heads,895,ends,changes hands,,gone,head at work H5.5,
-angle heads,896,ends,changes hands,,make,head in the spindle H5.5,294.000 1936 936
+angle heads,896,ends,changes hands,,make,head in the spindle H5.5,294.000 1936 941
 angle heads,897,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,898,ends,up,Z=87,,,
 angle heads,899,ends,to the end of a bar,X=186;Y=888,,,
-angle heads,900,ends,down,Z=-89,,,
+angle heads,900,ends,down,Z=-84,,,
 angle heads,901,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,902,ends,changes hands,,make,head at work H5.5,186.000 2600 841
+angle heads,902,ends,changes hands,,make,head at work H5.5,186.000 2600 846
 angle heads,903,ends,changes hands,,put,head at work H5.5,Z
 angle heads,904,ends,drills,Y=852,,,
 angle heads,905,ends,out,Y=888,,,
 angle heads,906,ends,changes hands,,gone,head at work H5.5,
-angle heads,907,ends,changes hands,,make,head in the spindle H5.5,186.000 2600 841
+angle heads,907,ends,changes hands,,make,head in the spindle H5.5,186.000 2600 846
 angle heads,908,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,909,ends,up,Z=87,,,
 angle heads,910,ends,to the end of a bar,X=294;Y=888,,,
-angle heads,911,ends,down,Z=6,,,
+angle heads,911,ends,down,Z=11,,,
 angle heads,912,ends,changes hands,,gone,head in the spindle H5.5,
-angle heads,913,ends,changes hands,,make,head at work H5.5,294.000 2600 936
+angle heads,913,ends,changes hands,,make,head at work H5.5,294.000 2600 941
 angle heads,914,ends,changes hands,,put,head at work H5.5,Z
 angle heads,915,ends,drills,Y=852,,,
 angle heads,916,ends,out,Y=888,,,
 angle heads,917,ends,changes hands,,gone,head at work H5.5,
-angle heads,918,ends,changes hands,,make,head in the spindle H5.5,294.000 2600 936
+angle heads,918,ends,changes hands,,make,head in the spindle H5.5,294.000 2600 941
 angle heads,919,ends,changes hands,,put,head in the spindle H5.5,Z
 angle heads,920,ends,up,Z=87,,,
 angle heads,921,rack,to the rack,X=82;Y=-1360,,,
@@ -3727,91 +3727,91 @@ angle heads,933,rack,changes hands,,put,head in the spindle H8,Z
 angle heads,934,rack,out of the fork,Y=-1360,,,
 angle heads,935,rack,up,Z=87,,,
 angle heads,936,ends,to the end of a bar,X=-294;Y=-1120,,,
-angle heads,937,ends,down,Z=-89,,,
+angle heads,937,ends,down,Z=-84,,,
 angle heads,938,ends,changes hands,,gone,head in the spindle H8,
-angle heads,939,ends,changes hands,,make,head at work H8,-294.000 592 841
+angle heads,939,ends,changes hands,,make,head at work H8,-294.000 592 846
 angle heads,940,ends,changes hands,,put,head at work H8,Z
 angle heads,941,ends,drills,Y=-1084,,,
 angle heads,942,ends,out,Y=-1120,,,
 angle heads,943,ends,changes hands,,gone,head at work H8,
-angle heads,944,ends,changes hands,,make,head in the spindle H8,-294.000 592 841
+angle heads,944,ends,changes hands,,make,head in the spindle H8,-294.000 592 846
 angle heads,945,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,946,ends,up,Z=87,,,
 angle heads,947,ends,to the end of a bar,X=-186;Y=-1120,,,
-angle heads,948,ends,down,Z=6,,,
+angle heads,948,ends,down,Z=11,,,
 angle heads,949,ends,changes hands,,gone,head in the spindle H8,
-angle heads,950,ends,changes hands,,make,head at work H8,-186.000 592 936
+angle heads,950,ends,changes hands,,make,head at work H8,-186.000 592 941
 angle heads,951,ends,changes hands,,put,head at work H8,Z
 angle heads,952,ends,drills,Y=-1084,,,
 angle heads,953,ends,out,Y=-1120,,,
 angle heads,954,ends,changes hands,,gone,head at work H8,
-angle heads,955,ends,changes hands,,make,head in the spindle H8,-186.000 592 936
+angle heads,955,ends,changes hands,,make,head in the spindle H8,-186.000 592 941
 angle heads,956,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,957,ends,up,Z=87,,,
 angle heads,958,ends,to the end of a bar,X=-294;Y=-456,,,
-angle heads,959,ends,down,Z=-89,,,
+angle heads,959,ends,down,Z=-84,,,
 angle heads,960,ends,changes hands,,gone,head in the spindle H8,
-angle heads,961,ends,changes hands,,make,head at work H8,-294.000 1256 841
+angle heads,961,ends,changes hands,,make,head at work H8,-294.000 1256 846
 angle heads,962,ends,changes hands,,put,head at work H8,Z
 angle heads,963,ends,drills,Y=-492,,,
 angle heads,964,ends,out,Y=-456,,,
 angle heads,965,ends,changes hands,,gone,head at work H8,
-angle heads,966,ends,changes hands,,make,head in the spindle H8,-294.000 1256 841
+angle heads,966,ends,changes hands,,make,head in the spindle H8,-294.000 1256 846
 angle heads,967,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,968,ends,up,Z=87,,,
 angle heads,969,ends,to the end of a bar,X=-186;Y=-456,,,
-angle heads,970,ends,down,Z=6,,,
+angle heads,970,ends,down,Z=11,,,
 angle heads,971,ends,changes hands,,gone,head in the spindle H8,
-angle heads,972,ends,changes hands,,make,head at work H8,-186.000 1256 936
+angle heads,972,ends,changes hands,,make,head at work H8,-186.000 1256 941
 angle heads,973,ends,changes hands,,put,head at work H8,Z
 angle heads,974,ends,drills,Y=-492,,,
 angle heads,975,ends,out,Y=-456,,,
 angle heads,976,ends,changes hands,,gone,head at work H8,
-angle heads,977,ends,changes hands,,make,head in the spindle H8,-186.000 1256 936
+angle heads,977,ends,changes hands,,make,head in the spindle H8,-186.000 1256 941
 angle heads,978,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,979,ends,up,Z=87,,,
 angle heads,980,ends,to the end of a bar,X=186;Y=224,,,
-angle heads,981,ends,down,Z=-89,,,
+angle heads,981,ends,down,Z=-84,,,
 angle heads,982,ends,changes hands,,gone,head in the spindle H8,
-angle heads,983,ends,changes hands,,make,head at work H8,186.000 1936 841
+angle heads,983,ends,changes hands,,make,head at work H8,186.000 1936 846
 angle heads,984,ends,changes hands,,put,head at work H8,Z
 angle heads,985,ends,drills,Y=260,,,
 angle heads,986,ends,out,Y=224,,,
 angle heads,987,ends,changes hands,,gone,head at work H8,
-angle heads,988,ends,changes hands,,make,head in the spindle H8,186.000 1936 841
+angle heads,988,ends,changes hands,,make,head in the spindle H8,186.000 1936 846
 angle heads,989,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,990,ends,up,Z=87,,,
 angle heads,991,ends,to the end of a bar,X=294;Y=224,,,
-angle heads,992,ends,down,Z=6,,,
+angle heads,992,ends,down,Z=11,,,
 angle heads,993,ends,changes hands,,gone,head in the spindle H8,
-angle heads,994,ends,changes hands,,make,head at work H8,294.000 1936 936
+angle heads,994,ends,changes hands,,make,head at work H8,294.000 1936 941
 angle heads,995,ends,changes hands,,put,head at work H8,Z
 angle heads,996,ends,drills,Y=260,,,
 angle heads,997,ends,out,Y=224,,,
 angle heads,998,ends,changes hands,,gone,head at work H8,
-angle heads,999,ends,changes hands,,make,head in the spindle H8,294.000 1936 936
+angle heads,999,ends,changes hands,,make,head in the spindle H8,294.000 1936 941
 angle heads,1000,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,1001,ends,up,Z=87,,,
 angle heads,1002,ends,to the end of a bar,X=186;Y=888,,,
-angle heads,1003,ends,down,Z=-89,,,
+angle heads,1003,ends,down,Z=-84,,,
 angle heads,1004,ends,changes hands,,gone,head in the spindle H8,
-angle heads,1005,ends,changes hands,,make,head at work H8,186.000 2600 841
+angle heads,1005,ends,changes hands,,make,head at work H8,186.000 2600 846
 angle heads,1006,ends,changes hands,,put,head at work H8,Z
 angle heads,1007,ends,drills,Y=852,,,
 angle heads,1008,ends,out,Y=888,,,
 angle heads,1009,ends,changes hands,,gone,head at work H8,
-angle heads,1010,ends,changes hands,,make,head in the spindle H8,186.000 2600 841
+angle heads,1010,ends,changes hands,,make,head in the spindle H8,186.000 2600 846
 angle heads,1011,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,1012,ends,up,Z=87,,,
 angle heads,1013,ends,to the end of a bar,X=294;Y=888,,,
-angle heads,1014,ends,down,Z=6,,,
+angle heads,1014,ends,down,Z=11,,,
 angle heads,1015,ends,changes hands,,gone,head in the spindle H8,
-angle heads,1016,ends,changes hands,,make,head at work H8,294.000 2600 936
+angle heads,1016,ends,changes hands,,make,head at work H8,294.000 2600 941
 angle heads,1017,ends,changes hands,,put,head at work H8,Z
 angle heads,1018,ends,drills,Y=852,,,
 angle heads,1019,ends,out,Y=888,,,
 angle heads,1020,ends,changes hands,,gone,head at work H8,
-angle heads,1021,ends,changes hands,,make,head in the spindle H8,294.000 2600 936
+angle heads,1021,ends,changes hands,,make,head in the spindle H8,294.000 2600 941
 angle heads,1022,ends,changes hands,,put,head in the spindle H8,Z
 angle heads,1023,ends,up,Z=87,,,
 angle heads,1024,rack,to the rack,X=156;Y=-1360,,,
@@ -3830,267 +3830,267 @@ angle heads,1036,rack,changes hands,,put,head in the spindle HT4,Z
 angle heads,1037,rack,out of the fork,Y=-1360,,,
 angle heads,1038,rack,up,Z=87,,,
 angle heads,1039,ends,to the end of a bar,X=-294;Y=-1100,,,
-angle heads,1040,ends,down,Z=-89,,,
+angle heads,1040,ends,down,Z=-84,,,
 angle heads,1041,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1042,ends,changes hands,,make,head at work HT4,-294.000 612 841
+angle heads,1042,ends,changes hands,,make,head at work HT4,-294.000 612 846
 angle heads,1043,ends,changes hands,,put,head at work HT4,Z
 angle heads,1044,ends,drills,Y=-1085,,,
 angle heads,1045,ends,out,Y=-1100,,,
 angle heads,1046,ends,changes hands,,gone,head at work HT4,
-angle heads,1047,ends,changes hands,,make,head in the spindle HT4,-294.000 612 841
+angle heads,1047,ends,changes hands,,make,head in the spindle HT4,-294.000 612 846
 angle heads,1048,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1049,ends,up,Z=87,,,
 angle heads,1050,ends,to the end of a bar,X=-186;Y=-1100,,,
-angle heads,1051,ends,down,Z=6,,,
+angle heads,1051,ends,down,Z=11,,,
 angle heads,1052,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1053,ends,changes hands,,make,head at work HT4,-186.000 612 936
+angle heads,1053,ends,changes hands,,make,head at work HT4,-186.000 612 941
 angle heads,1054,ends,changes hands,,put,head at work HT4,Z
 angle heads,1055,ends,drills,Y=-1085,,,
 angle heads,1056,ends,out,Y=-1100,,,
 angle heads,1057,ends,changes hands,,gone,head at work HT4,
-angle heads,1058,ends,changes hands,,make,head in the spindle HT4,-186.000 612 936
+angle heads,1058,ends,changes hands,,make,head in the spindle HT4,-186.000 612 941
 angle heads,1059,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1060,ends,up,Z=87,,,
 angle heads,1061,ends,to the end of a bar,X=-294;Y=-476,,,
-angle heads,1062,ends,down,Z=-89,,,
+angle heads,1062,ends,down,Z=-84,,,
 angle heads,1063,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1064,ends,changes hands,,make,head at work HT4,-294.000 1236 841
+angle heads,1064,ends,changes hands,,make,head at work HT4,-294.000 1236 846
 angle heads,1065,ends,changes hands,,put,head at work HT4,Z
 angle heads,1066,ends,drills,Y=-491,,,
 angle heads,1067,ends,out,Y=-476,,,
 angle heads,1068,ends,changes hands,,gone,head at work HT4,
-angle heads,1069,ends,changes hands,,make,head in the spindle HT4,-294.000 1236 841
+angle heads,1069,ends,changes hands,,make,head in the spindle HT4,-294.000 1236 846
 angle heads,1070,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1071,ends,up,Z=87,,,
 angle heads,1072,ends,to the end of a bar,X=-186;Y=-476,,,
-angle heads,1073,ends,down,Z=6,,,
+angle heads,1073,ends,down,Z=11,,,
 angle heads,1074,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1075,ends,changes hands,,make,head at work HT4,-186.000 1236 936
+angle heads,1075,ends,changes hands,,make,head at work HT4,-186.000 1236 941
 angle heads,1076,ends,changes hands,,put,head at work HT4,Z
 angle heads,1077,ends,drills,Y=-491,,,
 angle heads,1078,ends,out,Y=-476,,,
 angle heads,1079,ends,changes hands,,gone,head at work HT4,
-angle heads,1080,ends,changes hands,,make,head in the spindle HT4,-186.000 1236 936
+angle heads,1080,ends,changes hands,,make,head in the spindle HT4,-186.000 1236 941
 angle heads,1081,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1082,ends,up,Z=87,,,
 angle heads,1083,ends,to the end of a bar,X=186;Y=-1100,,,
-angle heads,1084,ends,down,Z=-89,,,
+angle heads,1084,ends,down,Z=-84,,,
 angle heads,1085,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1086,ends,changes hands,,make,head at work HT4,186.000 612 841
+angle heads,1086,ends,changes hands,,make,head at work HT4,186.000 612 846
 angle heads,1087,ends,changes hands,,put,head at work HT4,Z
 angle heads,1088,ends,drills,Y=-1085,,,
 angle heads,1089,ends,out,Y=-1100,,,
 angle heads,1090,ends,changes hands,,gone,head at work HT4,
-angle heads,1091,ends,changes hands,,make,head in the spindle HT4,186.000 612 841
+angle heads,1091,ends,changes hands,,make,head in the spindle HT4,186.000 612 846
 angle heads,1092,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1093,ends,up,Z=87,,,
 angle heads,1094,ends,to the end of a bar,X=294;Y=-1100,,,
-angle heads,1095,ends,down,Z=6,,,
+angle heads,1095,ends,down,Z=11,,,
 angle heads,1096,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1097,ends,changes hands,,make,head at work HT4,294.000 612 936
+angle heads,1097,ends,changes hands,,make,head at work HT4,294.000 612 941
 angle heads,1098,ends,changes hands,,put,head at work HT4,Z
 angle heads,1099,ends,drills,Y=-1085,,,
 angle heads,1100,ends,out,Y=-1100,,,
 angle heads,1101,ends,changes hands,,gone,head at work HT4,
-angle heads,1102,ends,changes hands,,make,head in the spindle HT4,294.000 612 936
+angle heads,1102,ends,changes hands,,make,head in the spindle HT4,294.000 612 941
 angle heads,1103,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1104,ends,up,Z=87,,,
 angle heads,1105,ends,to the end of a bar,X=186;Y=-476,,,
-angle heads,1106,ends,down,Z=-89,,,
+angle heads,1106,ends,down,Z=-84,,,
 angle heads,1107,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1108,ends,changes hands,,make,head at work HT4,186.000 1236 841
+angle heads,1108,ends,changes hands,,make,head at work HT4,186.000 1236 846
 angle heads,1109,ends,changes hands,,put,head at work HT4,Z
 angle heads,1110,ends,drills,Y=-491,,,
 angle heads,1111,ends,out,Y=-476,,,
 angle heads,1112,ends,changes hands,,gone,head at work HT4,
-angle heads,1113,ends,changes hands,,make,head in the spindle HT4,186.000 1236 841
+angle heads,1113,ends,changes hands,,make,head in the spindle HT4,186.000 1236 846
 angle heads,1114,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1115,ends,up,Z=87,,,
 angle heads,1116,ends,to the end of a bar,X=294;Y=-476,,,
-angle heads,1117,ends,down,Z=6,,,
+angle heads,1117,ends,down,Z=11,,,
 angle heads,1118,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1119,ends,changes hands,,make,head at work HT4,294.000 1236 936
+angle heads,1119,ends,changes hands,,make,head at work HT4,294.000 1236 941
 angle heads,1120,ends,changes hands,,put,head at work HT4,Z
 angle heads,1121,ends,drills,Y=-491,,,
 angle heads,1122,ends,out,Y=-476,,,
 angle heads,1123,ends,changes hands,,gone,head at work HT4,
-angle heads,1124,ends,changes hands,,make,head in the spindle HT4,294.000 1236 936
+angle heads,1124,ends,changes hands,,make,head in the spindle HT4,294.000 1236 941
 angle heads,1125,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1126,ends,up,Z=87,,,
 angle heads,1127,ends,to the end of a bar,X=-294;Y=-428,,,
-angle heads,1128,ends,down,Z=-89,,,
+angle heads,1128,ends,down,Z=-84,,,
 angle heads,1129,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1130,ends,changes hands,,make,head at work HT4,-294.000 1284 841
+angle heads,1130,ends,changes hands,,make,head at work HT4,-294.000 1284 846
 angle heads,1131,ends,changes hands,,put,head at work HT4,Z
 angle heads,1132,ends,drills,Y=-413,,,
 angle heads,1133,ends,out,Y=-428,,,
 angle heads,1134,ends,changes hands,,gone,head at work HT4,
-angle heads,1135,ends,changes hands,,make,head in the spindle HT4,-294.000 1284 841
+angle heads,1135,ends,changes hands,,make,head in the spindle HT4,-294.000 1284 846
 angle heads,1136,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1137,ends,up,Z=87,,,
 angle heads,1138,ends,to the end of a bar,X=-186;Y=-428,,,
-angle heads,1139,ends,down,Z=6,,,
+angle heads,1139,ends,down,Z=11,,,
 angle heads,1140,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1141,ends,changes hands,,make,head at work HT4,-186.000 1284 936
+angle heads,1141,ends,changes hands,,make,head at work HT4,-186.000 1284 941
 angle heads,1142,ends,changes hands,,put,head at work HT4,Z
 angle heads,1143,ends,drills,Y=-413,,,
 angle heads,1144,ends,out,Y=-428,,,
 angle heads,1145,ends,changes hands,,gone,head at work HT4,
-angle heads,1146,ends,changes hands,,make,head in the spindle HT4,-186.000 1284 936
+angle heads,1146,ends,changes hands,,make,head in the spindle HT4,-186.000 1284 941
 angle heads,1147,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1148,ends,up,Z=87,,,
 angle heads,1149,ends,to the end of a bar,X=-294;Y=196,,,
-angle heads,1150,ends,down,Z=-89,,,
+angle heads,1150,ends,down,Z=-84,,,
 angle heads,1151,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1152,ends,changes hands,,make,head at work HT4,-294.000 1908 841
+angle heads,1152,ends,changes hands,,make,head at work HT4,-294.000 1908 846
 angle heads,1153,ends,changes hands,,put,head at work HT4,Z
 angle heads,1154,ends,drills,Y=181,,,
 angle heads,1155,ends,out,Y=196,,,
 angle heads,1156,ends,changes hands,,gone,head at work HT4,
-angle heads,1157,ends,changes hands,,make,head in the spindle HT4,-294.000 1908 841
+angle heads,1157,ends,changes hands,,make,head in the spindle HT4,-294.000 1908 846
 angle heads,1158,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1159,ends,up,Z=87,,,
 angle heads,1160,ends,to the end of a bar,X=-186;Y=196,,,
-angle heads,1161,ends,down,Z=6,,,
+angle heads,1161,ends,down,Z=11,,,
 angle heads,1162,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1163,ends,changes hands,,make,head at work HT4,-186.000 1908 936
+angle heads,1163,ends,changes hands,,make,head at work HT4,-186.000 1908 941
 angle heads,1164,ends,changes hands,,put,head at work HT4,Z
 angle heads,1165,ends,drills,Y=181,,,
 angle heads,1166,ends,out,Y=196,,,
 angle heads,1167,ends,changes hands,,gone,head at work HT4,
-angle heads,1168,ends,changes hands,,make,head in the spindle HT4,-186.000 1908 936
+angle heads,1168,ends,changes hands,,make,head in the spindle HT4,-186.000 1908 941
 angle heads,1169,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1170,ends,up,Z=87,,,
 angle heads,1171,ends,to the end of a bar,X=186;Y=-428,,,
-angle heads,1172,ends,down,Z=-89,,,
+angle heads,1172,ends,down,Z=-84,,,
 angle heads,1173,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1174,ends,changes hands,,make,head at work HT4,186.000 1284 841
+angle heads,1174,ends,changes hands,,make,head at work HT4,186.000 1284 846
 angle heads,1175,ends,changes hands,,put,head at work HT4,Z
 angle heads,1176,ends,drills,Y=-413,,,
 angle heads,1177,ends,out,Y=-428,,,
 angle heads,1178,ends,changes hands,,gone,head at work HT4,
-angle heads,1179,ends,changes hands,,make,head in the spindle HT4,186.000 1284 841
+angle heads,1179,ends,changes hands,,make,head in the spindle HT4,186.000 1284 846
 angle heads,1180,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1181,ends,up,Z=87,,,
 angle heads,1182,ends,to the end of a bar,X=294;Y=-428,,,
-angle heads,1183,ends,down,Z=6,,,
+angle heads,1183,ends,down,Z=11,,,
 angle heads,1184,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1185,ends,changes hands,,make,head at work HT4,294.000 1284 936
+angle heads,1185,ends,changes hands,,make,head at work HT4,294.000 1284 941
 angle heads,1186,ends,changes hands,,put,head at work HT4,Z
 angle heads,1187,ends,drills,Y=-413,,,
 angle heads,1188,ends,out,Y=-428,,,
 angle heads,1189,ends,changes hands,,gone,head at work HT4,
-angle heads,1190,ends,changes hands,,make,head in the spindle HT4,294.000 1284 936
+angle heads,1190,ends,changes hands,,make,head in the spindle HT4,294.000 1284 941
 angle heads,1191,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1192,ends,up,Z=87,,,
 angle heads,1193,ends,to the end of a bar,X=186;Y=196,,,
-angle heads,1194,ends,down,Z=-89,,,
+angle heads,1194,ends,down,Z=-84,,,
 angle heads,1195,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1196,ends,changes hands,,make,head at work HT4,186.000 1908 841
+angle heads,1196,ends,changes hands,,make,head at work HT4,186.000 1908 846
 angle heads,1197,ends,changes hands,,put,head at work HT4,Z
 angle heads,1198,ends,drills,Y=181,,,
 angle heads,1199,ends,out,Y=196,,,
 angle heads,1200,ends,changes hands,,gone,head at work HT4,
-angle heads,1201,ends,changes hands,,make,head in the spindle HT4,186.000 1908 841
+angle heads,1201,ends,changes hands,,make,head in the spindle HT4,186.000 1908 846
 angle heads,1202,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1203,ends,up,Z=87,,,
 angle heads,1204,ends,to the end of a bar,X=294;Y=196,,,
-angle heads,1205,ends,down,Z=6,,,
+angle heads,1205,ends,down,Z=11,,,
 angle heads,1206,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1207,ends,changes hands,,make,head at work HT4,294.000 1908 936
+angle heads,1207,ends,changes hands,,make,head at work HT4,294.000 1908 941
 angle heads,1208,ends,changes hands,,put,head at work HT4,Z
 angle heads,1209,ends,drills,Y=181,,,
 angle heads,1210,ends,out,Y=196,,,
 angle heads,1211,ends,changes hands,,gone,head at work HT4,
-angle heads,1212,ends,changes hands,,make,head in the spindle HT4,294.000 1908 936
+angle heads,1212,ends,changes hands,,make,head in the spindle HT4,294.000 1908 941
 angle heads,1213,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1214,ends,up,Z=87,,,
 angle heads,1215,ends,to the end of a bar,X=-294;Y=244,,,
-angle heads,1216,ends,down,Z=-89,,,
+angle heads,1216,ends,down,Z=-84,,,
 angle heads,1217,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1218,ends,changes hands,,make,head at work HT4,-294.000 1956 841
+angle heads,1218,ends,changes hands,,make,head at work HT4,-294.000 1956 846
 angle heads,1219,ends,changes hands,,put,head at work HT4,Z
 angle heads,1220,ends,drills,Y=259,,,
 angle heads,1221,ends,out,Y=244,,,
 angle heads,1222,ends,changes hands,,gone,head at work HT4,
-angle heads,1223,ends,changes hands,,make,head in the spindle HT4,-294.000 1956 841
+angle heads,1223,ends,changes hands,,make,head in the spindle HT4,-294.000 1956 846
 angle heads,1224,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1225,ends,up,Z=87,,,
 angle heads,1226,ends,to the end of a bar,X=-186;Y=244,,,
-angle heads,1227,ends,down,Z=6,,,
+angle heads,1227,ends,down,Z=11,,,
 angle heads,1228,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1229,ends,changes hands,,make,head at work HT4,-186.000 1956 936
+angle heads,1229,ends,changes hands,,make,head at work HT4,-186.000 1956 941
 angle heads,1230,ends,changes hands,,put,head at work HT4,Z
 angle heads,1231,ends,drills,Y=259,,,
 angle heads,1232,ends,out,Y=244,,,
 angle heads,1233,ends,changes hands,,gone,head at work HT4,
-angle heads,1234,ends,changes hands,,make,head in the spindle HT4,-186.000 1956 936
+angle heads,1234,ends,changes hands,,make,head in the spindle HT4,-186.000 1956 941
 angle heads,1235,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1236,ends,up,Z=87,,,
 angle heads,1237,ends,to the end of a bar,X=-294;Y=868,,,
-angle heads,1238,ends,down,Z=-89,,,
+angle heads,1238,ends,down,Z=-84,,,
 angle heads,1239,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1240,ends,changes hands,,make,head at work HT4,-294.000 2580 841
+angle heads,1240,ends,changes hands,,make,head at work HT4,-294.000 2580 846
 angle heads,1241,ends,changes hands,,put,head at work HT4,Z
 angle heads,1242,ends,drills,Y=853,,,
 angle heads,1243,ends,out,Y=868,,,
 angle heads,1244,ends,changes hands,,gone,head at work HT4,
-angle heads,1245,ends,changes hands,,make,head in the spindle HT4,-294.000 2580 841
+angle heads,1245,ends,changes hands,,make,head in the spindle HT4,-294.000 2580 846
 angle heads,1246,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1247,ends,up,Z=87,,,
 angle heads,1248,ends,to the end of a bar,X=-186;Y=868,,,
-angle heads,1249,ends,down,Z=6,,,
+angle heads,1249,ends,down,Z=11,,,
 angle heads,1250,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1251,ends,changes hands,,make,head at work HT4,-186.000 2580 936
+angle heads,1251,ends,changes hands,,make,head at work HT4,-186.000 2580 941
 angle heads,1252,ends,changes hands,,put,head at work HT4,Z
 angle heads,1253,ends,drills,Y=853,,,
 angle heads,1254,ends,out,Y=868,,,
 angle heads,1255,ends,changes hands,,gone,head at work HT4,
-angle heads,1256,ends,changes hands,,make,head in the spindle HT4,-186.000 2580 936
+angle heads,1256,ends,changes hands,,make,head in the spindle HT4,-186.000 2580 941
 angle heads,1257,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1258,ends,up,Z=87,,,
 angle heads,1259,ends,to the end of a bar,X=186;Y=244,,,
-angle heads,1260,ends,down,Z=-89,,,
+angle heads,1260,ends,down,Z=-84,,,
 angle heads,1261,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1262,ends,changes hands,,make,head at work HT4,186.000 1956 841
+angle heads,1262,ends,changes hands,,make,head at work HT4,186.000 1956 846
 angle heads,1263,ends,changes hands,,put,head at work HT4,Z
 angle heads,1264,ends,drills,Y=259,,,
 angle heads,1265,ends,out,Y=244,,,
 angle heads,1266,ends,changes hands,,gone,head at work HT4,
-angle heads,1267,ends,changes hands,,make,head in the spindle HT4,186.000 1956 841
+angle heads,1267,ends,changes hands,,make,head in the spindle HT4,186.000 1956 846
 angle heads,1268,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1269,ends,up,Z=87,,,
 angle heads,1270,ends,to the end of a bar,X=294;Y=244,,,
-angle heads,1271,ends,down,Z=6,,,
+angle heads,1271,ends,down,Z=11,,,
 angle heads,1272,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1273,ends,changes hands,,make,head at work HT4,294.000 1956 936
+angle heads,1273,ends,changes hands,,make,head at work HT4,294.000 1956 941
 angle heads,1274,ends,changes hands,,put,head at work HT4,Z
 angle heads,1275,ends,drills,Y=259,,,
 angle heads,1276,ends,out,Y=244,,,
 angle heads,1277,ends,changes hands,,gone,head at work HT4,
-angle heads,1278,ends,changes hands,,make,head in the spindle HT4,294.000 1956 936
+angle heads,1278,ends,changes hands,,make,head in the spindle HT4,294.000 1956 941
 angle heads,1279,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1280,ends,up,Z=87,,,
 angle heads,1281,ends,to the end of a bar,X=186;Y=868,,,
-angle heads,1282,ends,down,Z=-89,,,
+angle heads,1282,ends,down,Z=-84,,,
 angle heads,1283,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1284,ends,changes hands,,make,head at work HT4,186.000 2580 841
+angle heads,1284,ends,changes hands,,make,head at work HT4,186.000 2580 846
 angle heads,1285,ends,changes hands,,put,head at work HT4,Z
 angle heads,1286,ends,drills,Y=853,,,
 angle heads,1287,ends,out,Y=868,,,
 angle heads,1288,ends,changes hands,,gone,head at work HT4,
-angle heads,1289,ends,changes hands,,make,head in the spindle HT4,186.000 2580 841
+angle heads,1289,ends,changes hands,,make,head in the spindle HT4,186.000 2580 846
 angle heads,1290,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1291,ends,up,Z=87,,,
 angle heads,1292,ends,to the end of a bar,X=294;Y=868,,,
-angle heads,1293,ends,down,Z=6,,,
+angle heads,1293,ends,down,Z=11,,,
 angle heads,1294,ends,changes hands,,gone,head in the spindle HT4,
-angle heads,1295,ends,changes hands,,make,head at work HT4,294.000 2580 936
+angle heads,1295,ends,changes hands,,make,head at work HT4,294.000 2580 941
 angle heads,1296,ends,changes hands,,put,head at work HT4,Z
 angle heads,1297,ends,drills,Y=853,,,
 angle heads,1298,ends,out,Y=868,,,
 angle heads,1299,ends,changes hands,,gone,head at work HT4,
-angle heads,1300,ends,changes hands,,make,head in the spindle HT4,294.000 2580 936
+angle heads,1300,ends,changes hands,,make,head in the spindle HT4,294.000 2580 941
 angle heads,1301,ends,changes hands,,put,head in the spindle HT4,Z
 angle heads,1302,ends,up,Z=87,,,
 angle heads,1303,rack,to the rack,X=230;Y=-1360,,,
@@ -4109,91 +4109,91 @@ angle heads,1315,rack,changes hands,,put,head in the spindle HT6,Z
 angle heads,1316,rack,out of the fork,Y=-1360,,,
 angle heads,1317,rack,up,Z=87,,,
 angle heads,1318,ends,to the end of a bar,X=-294;Y=-1104,,,
-angle heads,1319,ends,down,Z=-89,,,
+angle heads,1319,ends,down,Z=-84,,,
 angle heads,1320,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1321,ends,changes hands,,make,head at work HT6,-294.000 608 841
+angle heads,1321,ends,changes hands,,make,head at work HT6,-294.000 608 846
 angle heads,1322,ends,changes hands,,put,head at work HT6,Z
 angle heads,1323,ends,drills,Y=-1084,,,
 angle heads,1324,ends,out,Y=-1104,,,
 angle heads,1325,ends,changes hands,,gone,head at work HT6,
-angle heads,1326,ends,changes hands,,make,head in the spindle HT6,-294.000 608 841
+angle heads,1326,ends,changes hands,,make,head in the spindle HT6,-294.000 608 846
 angle heads,1327,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1328,ends,up,Z=87,,,
 angle heads,1329,ends,to the end of a bar,X=-186;Y=-1104,,,
-angle heads,1330,ends,down,Z=6,,,
+angle heads,1330,ends,down,Z=11,,,
 angle heads,1331,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1332,ends,changes hands,,make,head at work HT6,-186.000 608 936
+angle heads,1332,ends,changes hands,,make,head at work HT6,-186.000 608 941
 angle heads,1333,ends,changes hands,,put,head at work HT6,Z
 angle heads,1334,ends,drills,Y=-1084,,,
 angle heads,1335,ends,out,Y=-1104,,,
 angle heads,1336,ends,changes hands,,gone,head at work HT6,
-angle heads,1337,ends,changes hands,,make,head in the spindle HT6,-186.000 608 936
+angle heads,1337,ends,changes hands,,make,head in the spindle HT6,-186.000 608 941
 angle heads,1338,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1339,ends,up,Z=87,,,
 angle heads,1340,ends,to the end of a bar,X=-294;Y=-472,,,
-angle heads,1341,ends,down,Z=-89,,,
+angle heads,1341,ends,down,Z=-84,,,
 angle heads,1342,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1343,ends,changes hands,,make,head at work HT6,-294.000 1240 841
+angle heads,1343,ends,changes hands,,make,head at work HT6,-294.000 1240 846
 angle heads,1344,ends,changes hands,,put,head at work HT6,Z
 angle heads,1345,ends,drills,Y=-492,,,
 angle heads,1346,ends,out,Y=-472,,,
 angle heads,1347,ends,changes hands,,gone,head at work HT6,
-angle heads,1348,ends,changes hands,,make,head in the spindle HT6,-294.000 1240 841
+angle heads,1348,ends,changes hands,,make,head in the spindle HT6,-294.000 1240 846
 angle heads,1349,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1350,ends,up,Z=87,,,
 angle heads,1351,ends,to the end of a bar,X=-186;Y=-472,,,
-angle heads,1352,ends,down,Z=6,,,
+angle heads,1352,ends,down,Z=11,,,
 angle heads,1353,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1354,ends,changes hands,,make,head at work HT6,-186.000 1240 936
+angle heads,1354,ends,changes hands,,make,head at work HT6,-186.000 1240 941
 angle heads,1355,ends,changes hands,,put,head at work HT6,Z
 angle heads,1356,ends,drills,Y=-492,,,
 angle heads,1357,ends,out,Y=-472,,,
 angle heads,1358,ends,changes hands,,gone,head at work HT6,
-angle heads,1359,ends,changes hands,,make,head in the spindle HT6,-186.000 1240 936
+angle heads,1359,ends,changes hands,,make,head in the spindle HT6,-186.000 1240 941
 angle heads,1360,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1361,ends,up,Z=87,,,
 angle heads,1362,ends,to the end of a bar,X=186;Y=240,,,
-angle heads,1363,ends,down,Z=-89,,,
+angle heads,1363,ends,down,Z=-84,,,
 angle heads,1364,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1365,ends,changes hands,,make,head at work HT6,186.000 1952 841
+angle heads,1365,ends,changes hands,,make,head at work HT6,186.000 1952 846
 angle heads,1366,ends,changes hands,,put,head at work HT6,Z
 angle heads,1367,ends,drills,Y=260,,,
 angle heads,1368,ends,out,Y=240,,,
 angle heads,1369,ends,changes hands,,gone,head at work HT6,
-angle heads,1370,ends,changes hands,,make,head in the spindle HT6,186.000 1952 841
+angle heads,1370,ends,changes hands,,make,head in the spindle HT6,186.000 1952 846
 angle heads,1371,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1372,ends,up,Z=87,,,
 angle heads,1373,ends,to the end of a bar,X=294;Y=240,,,
-angle heads,1374,ends,down,Z=6,,,
+angle heads,1374,ends,down,Z=11,,,
 angle heads,1375,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1376,ends,changes hands,,make,head at work HT6,294.000 1952 936
+angle heads,1376,ends,changes hands,,make,head at work HT6,294.000 1952 941
 angle heads,1377,ends,changes hands,,put,head at work HT6,Z
 angle heads,1378,ends,drills,Y=260,,,
 angle heads,1379,ends,out,Y=240,,,
 angle heads,1380,ends,changes hands,,gone,head at work HT6,
-angle heads,1381,ends,changes hands,,make,head in the spindle HT6,294.000 1952 936
+angle heads,1381,ends,changes hands,,make,head in the spindle HT6,294.000 1952 941
 angle heads,1382,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1383,ends,up,Z=87,,,
 angle heads,1384,ends,to the end of a bar,X=186;Y=872,,,
-angle heads,1385,ends,down,Z=-89,,,
+angle heads,1385,ends,down,Z=-84,,,
 angle heads,1386,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1387,ends,changes hands,,make,head at work HT6,186.000 2584 841
+angle heads,1387,ends,changes hands,,make,head at work HT6,186.000 2584 846
 angle heads,1388,ends,changes hands,,put,head at work HT6,Z
 angle heads,1389,ends,drills,Y=852,,,
 angle heads,1390,ends,out,Y=872,,,
 angle heads,1391,ends,changes hands,,gone,head at work HT6,
-angle heads,1392,ends,changes hands,,make,head in the spindle HT6,186.000 2584 841
+angle heads,1392,ends,changes hands,,make,head in the spindle HT6,186.000 2584 846
 angle heads,1393,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1394,ends,up,Z=87,,,
 angle heads,1395,ends,to the end of a bar,X=294;Y=872,,,
-angle heads,1396,ends,down,Z=6,,,
+angle heads,1396,ends,down,Z=11,,,
 angle heads,1397,ends,changes hands,,gone,head in the spindle HT6,
-angle heads,1398,ends,changes hands,,make,head at work HT6,294.000 2584 936
+angle heads,1398,ends,changes hands,,make,head at work HT6,294.000 2584 941
 angle heads,1399,ends,changes hands,,put,head at work HT6,Z
 angle heads,1400,ends,drills,Y=852,,,
 angle heads,1401,ends,out,Y=872,,,
 angle heads,1402,ends,changes hands,,gone,head at work HT6,
-angle heads,1403,ends,changes hands,,make,head in the spindle HT6,294.000 2584 936
+angle heads,1403,ends,changes hands,,make,head in the spindle HT6,294.000 2584 941
 angle heads,1404,ends,changes hands,,put,head in the spindle HT6,Z
 angle heads,1405,ends,up,Z=87,,,
 angle heads,1406,rack,to the rack,X=304;Y=-1360,,,
@@ -4262,158 +4262,172 @@ tall blank,56,pit,lifted out by a person,,fit,Tube end 19,box 0 0 -90 1 1 -89
 tall blank,57,pit,lifted out by a person,,fit,Tube end 20,box 0 0 -90 1 1 -89
 tall blank,58,pit,lifted out by a person,,fit,Tube end 21,box 0 0 -90 1 1 -89
 tall blank,59,pit,lifted out by a person,,fit,Tube end 22,box 0 0 -90 1 1 -89
-tall blank,60,store,stands ready,,make,work,0 2490 480
-tall blank,61,store,stands ready,,put,work,base
-tall blank,62,change,spindle to the disc,Z=87,,,
-tall blank,63,change,bridge to the front,Y=-1287,,,
-tall blank,64,change,over the tool,Disc=30.481;X=-384.071,,,
-tall blank,65,change,down over the tool,Z=40,,,
-tall blank,66,change,changes hands,,gone,tool E10,
-tall blank,67,change,changes hands,,make,tool in the spindle E10,-384.071 425 970
-tall blank,68,change,changes hands,,put,tool in the spindle E10,Z
-tall blank,69,change,out of the clip,X=-304.071,,,
-tall blank,70,change,up,Z=87,,,
-tall blank,71,pit,over the tall blank,X=-320;Y=356,,,
-tall blank,72,pit,down to its edge,Z=11,,,
-tall blank,73,pit,up,Z=87,,,
-tall blank,74,pit,over the tall blank,X=310;Y=356,,,
-tall blank,75,pit,down to its edge,Z=11,,,
-tall blank,76,pit,up,Z=87,,,
-tall blank,77,pit,over the tall blank,X=310;Y=1200,,,
-tall blank,78,pit,down to its edge,Z=11,,,
-tall blank,79,pit,up,Z=87,,,
-tall blank,80,pit,over the tall blank,X=-320;Y=1200,,,
-tall blank,81,pit,down to its edge,Z=11,,,
-tall blank,82,pit,up,Z=87,,,
-tall blank,83,change,up,Z=87,,,
-tall blank,84,change,bridge to the front,Y=-1287,,,
-tall blank,85,change,beside the disc,X=-304.071;Disc=30.481,,,
-tall blank,86,change,down,Z=40,,,
-tall blank,87,change,into the clip,X=-384.071,,,
-tall blank,88,change,changes hands,,gone,tool in the spindle E10,
-tall blank,89,change,changes hands,,make,tool E10,-384.071 425 970
-tall blank,90,change,changes hands,,put,tool E10,Disc
-tall blank,91,change,up,Z=87,,,
-tall blank,92,change,spindle to the disc,Z=87,,,
-tall blank,93,change,bridge to the front,Y=-1287,,,
-tall blank,94,change,over the tool,Disc=7.981;X=-384.071,,,
-tall blank,95,change,down over the tool,Z=40,,,
-tall blank,96,change,changes hands,,gone,tool E10L,
-tall blank,97,change,changes hands,,make,tool in the spindle E10L,-384.071 425 970
-tall blank,98,change,changes hands,,put,tool in the spindle E10L,Z
-tall blank,99,change,out of the clip,X=-304.071,,,
-tall blank,100,change,up,Z=87,,,
-tall blank,101,pit,over the tall blank,X=-320;Y=356,,,
-tall blank,102,pit,down to its edge,Z=33,,,
-tall blank,103,pit,up,Z=87,,,
-tall blank,104,pit,over the tall blank,X=310;Y=356,,,
-tall blank,105,pit,down to its edge,Z=33,,,
-tall blank,106,pit,up,Z=87,,,
-tall blank,107,pit,over the tall blank,X=310;Y=1200,,,
-tall blank,108,pit,down to its edge,Z=33,,,
-tall blank,109,pit,up,Z=87,,,
-tall blank,110,pit,over the tall blank,X=-320;Y=1200,,,
-tall blank,111,pit,down to its edge,Z=33,,,
-tall blank,112,pit,up,Z=87,,,
-tall blank,113,change,up,Z=87,,,
-tall blank,114,change,bridge to the front,Y=-1287,,,
-tall blank,115,change,beside the disc,X=-304.071;Disc=7.981,,,
-tall blank,116,change,down,Z=40,,,
-tall blank,117,change,into the clip,X=-384.071,,,
-tall blank,118,change,changes hands,,gone,tool in the spindle E10L,
-tall blank,119,change,changes hands,,make,tool E10L,-384.071 425 970
-tall blank,120,change,changes hands,,put,tool E10L,Disc
-tall blank,121,change,up,Z=87,,,
-tall blank,122,change,spindle to the disc,Z=87,,,
-tall blank,123,change,bridge to the front,Y=-1287,,,
-tall blank,124,change,over the tool,Disc=300.481;X=-384.071,,,
-tall blank,125,change,down over the tool,Z=40,,,
-tall blank,126,change,changes hands,,gone,tool H10,
-tall blank,127,change,changes hands,,make,tool in the spindle H10,-384.071 425 970
-tall blank,128,change,changes hands,,put,tool in the spindle H10,Z
-tall blank,129,change,out of the clip,X=-304.071,,,
-tall blank,130,change,up,Z=87,,,
-tall blank,131,pit,over the tall blank,X=-320;Y=356,,,
-tall blank,132,pit,down to its edge,Z=11,,,
-tall blank,133,pit,up,Z=87,,,
-tall blank,134,pit,over the tall blank,X=310;Y=356,,,
-tall blank,135,pit,down to its edge,Z=11,,,
-tall blank,136,pit,up,Z=87,,,
-tall blank,137,pit,over the tall blank,X=310;Y=1200,,,
-tall blank,138,pit,down to its edge,Z=11,,,
-tall blank,139,pit,up,Z=87,,,
-tall blank,140,pit,over the tall blank,X=-320;Y=1200,,,
-tall blank,141,pit,down to its edge,Z=11,,,
-tall blank,142,pit,up,Z=87,,,
-tall blank,143,change,up,Z=87,,,
-tall blank,144,change,bridge to the front,Y=-1287,,,
-tall blank,145,change,beside the disc,X=-304.071;Disc=300.481,,,
-tall blank,146,change,down,Z=40,,,
-tall blank,147,change,into the clip,X=-384.071,,,
-tall blank,148,change,changes hands,,gone,tool in the spindle H10,
-tall blank,149,change,changes hands,,make,tool H10,-384.071 425 970
-tall blank,150,change,changes hands,,put,tool H10,Disc
-tall blank,151,change,up,Z=87,,,
-tall blank,152,change,spindle to the disc,Z=87,,,
-tall blank,153,change,bridge to the front,Y=-1287,,,
-tall blank,154,change,over the tool,Disc=210.481;X=-384.071,,,
-tall blank,155,change,down over the tool,Z=40,,,
-tall blank,156,change,changes hands,,gone,tool E6,
-tall blank,157,change,changes hands,,make,tool in the spindle E6,-384.071 425 970
-tall blank,158,change,changes hands,,put,tool in the spindle E6,Z
-tall blank,159,change,out of the clip,X=-304.071,,,
-tall blank,160,change,up,Z=87,,,
-tall blank,161,pit,over the tall blank,X=-320;Y=356,,,
-tall blank,162,pit,down to its edge,Z=5,,,
-tall blank,163,pit,up,Z=87,,,
-tall blank,164,pit,over the tall blank,X=310;Y=356,,,
-tall blank,165,pit,down to its edge,Z=5,,,
-tall blank,166,pit,up,Z=87,,,
-tall blank,167,pit,over the tall blank,X=310;Y=1200,,,
-tall blank,168,pit,down to its edge,Z=5,,,
-tall blank,169,pit,up,Z=87,,,
-tall blank,170,pit,over the tall blank,X=-320;Y=1200,,,
-tall blank,171,pit,down to its edge,Z=5,,,
-tall blank,172,pit,up,Z=87,,,
-tall blank,173,change,up,Z=87,,,
-tall blank,174,change,bridge to the front,Y=-1287,,,
-tall blank,175,change,beside the disc,X=-304.071;Disc=210.481,,,
-tall blank,176,change,down,Z=40,,,
-tall blank,177,change,into the clip,X=-384.071,,,
-tall blank,178,change,changes hands,,gone,tool in the spindle E6,
-tall blank,179,change,changes hands,,make,tool E6,-384.071 425 970
-tall blank,180,change,changes hands,,put,tool E6,Disc
-tall blank,181,change,up,Z=87,,,
-tall blank,182,change,spindle to the disc,Z=87,,,
-tall blank,183,change,bridge to the front,Y=-1287,,,
-tall blank,184,change,over the tool,Disc=52.981;X=-384.071,,,
-tall blank,185,change,down over the tool,Z=40,,,
-tall blank,186,change,changes hands,,gone,tool D2,
-tall blank,187,change,changes hands,,make,tool in the spindle D2,-384.071 425 970
-tall blank,188,change,changes hands,,put,tool in the spindle D2,Z
-tall blank,189,change,out of the clip,X=-304.071,,,
-tall blank,190,change,up,Z=87,,,
-tall blank,191,pit,over the tall blank,X=-320;Y=356,,,
-tall blank,192,pit,down to its edge,Z=11,,,
-tall blank,193,pit,up,Z=87,,,
-tall blank,194,pit,over the tall blank,X=310;Y=356,,,
-tall blank,195,pit,down to its edge,Z=11,,,
-tall blank,196,pit,up,Z=87,,,
-tall blank,197,pit,over the tall blank,X=310;Y=1200,,,
-tall blank,198,pit,down to its edge,Z=11,,,
-tall blank,199,pit,up,Z=87,,,
-tall blank,200,pit,over the tall blank,X=-320;Y=1200,,,
-tall blank,201,pit,down to its edge,Z=11,,,
-tall blank,202,pit,up,Z=87,,,
-tall blank,203,change,up,Z=87,,,
-tall blank,204,change,bridge to the front,Y=-1287,,,
-tall blank,205,change,beside the disc,X=-304.071;Disc=52.981,,,
-tall blank,206,change,down,Z=40,,,
-tall blank,207,change,into the clip,X=-384.071,,,
-tall blank,208,change,changes hands,,gone,tool in the spindle D2,
-tall blank,209,change,changes hands,,make,tool D2,-384.071 425 970
-tall blank,210,change,changes hands,,put,tool D2,Disc
-tall blank,211,change,up,Z=87,,,
+tall blank,60,pit,lifted out by a person,,fit,Bed strip 27,box 0 0 -90 1 1 -89
+tall blank,61,pit,lifted out by a person,,fit,Bed strip 28,box 0 0 -90 1 1 -89
+tall blank,62,pit,lifted out by a person,,fit,Bed strip 29,box 0 0 -90 1 1 -89
+tall blank,63,pit,lifted out by a person,,fit,Bed strip 30,box 0 0 -90 1 1 -89
+tall blank,64,pit,lifted out by a person,,fit,Bed strip 31,box 0 0 -90 1 1 -89
+tall blank,65,pit,lifted out by a person,,fit,Bed strip 32,box 0 0 -90 1 1 -89
+tall blank,66,pit,lifted out by a person,,fit,Bed strip 33,box 0 0 -90 1 1 -89
+tall blank,67,pit,lifted out by a person,,fit,Bed strip 34,box 0 0 -90 1 1 -89
+tall blank,68,pit,lifted out by a person,,fit,Bed strip 35,box 0 0 -90 1 1 -89
+tall blank,69,pit,lifted out by a person,,fit,Bed strip 36,box 0 0 -90 1 1 -89
+tall blank,70,pit,lifted out by a person,,fit,Bed strip 37,box 0 0 -90 1 1 -89
+tall blank,71,pit,lifted out by a person,,fit,Bed strip 38,box 0 0 -90 1 1 -89
+tall blank,72,pit,lifted out by a person,,fit,Bed strip 39,box 0 0 -90 1 1 -89
+tall blank,73,pit,lifted out by a person,,fit,Bed strip 40,box 0 0 -90 1 1 -89
+tall blank,74,store,stands ready,,make,work,0 2490 480
+tall blank,75,store,stands ready,,put,work,base
+tall blank,76,change,spindle to the disc,Z=87,,,
+tall blank,77,change,bridge to the front,Y=-1287,,,
+tall blank,78,change,over the tool,Disc=30.481;X=-384.071,,,
+tall blank,79,change,down over the tool,Z=40,,,
+tall blank,80,change,changes hands,,gone,tool E10,
+tall blank,81,change,changes hands,,make,tool in the spindle E10,-384.071 425 970
+tall blank,82,change,changes hands,,put,tool in the spindle E10,Z
+tall blank,83,change,out of the clip,X=-304.071,,,
+tall blank,84,change,up,Z=87,,,
+tall blank,85,pit,over the tall blank,X=-320;Y=356,,,
+tall blank,86,pit,down to its edge,Z=11,,,
+tall blank,87,pit,up,Z=87,,,
+tall blank,88,pit,over the tall blank,X=310;Y=356,,,
+tall blank,89,pit,down to its edge,Z=11,,,
+tall blank,90,pit,up,Z=87,,,
+tall blank,91,pit,over the tall blank,X=310;Y=1200,,,
+tall blank,92,pit,down to its edge,Z=11,,,
+tall blank,93,pit,up,Z=87,,,
+tall blank,94,pit,over the tall blank,X=-320;Y=1200,,,
+tall blank,95,pit,down to its edge,Z=11,,,
+tall blank,96,pit,up,Z=87,,,
+tall blank,97,change,up,Z=87,,,
+tall blank,98,change,bridge to the front,Y=-1287,,,
+tall blank,99,change,beside the disc,X=-304.071;Disc=30.481,,,
+tall blank,100,change,down,Z=40,,,
+tall blank,101,change,into the clip,X=-384.071,,,
+tall blank,102,change,changes hands,,gone,tool in the spindle E10,
+tall blank,103,change,changes hands,,make,tool E10,-384.071 425 970
+tall blank,104,change,changes hands,,put,tool E10,Disc
+tall blank,105,change,up,Z=87,,,
+tall blank,106,change,spindle to the disc,Z=87,,,
+tall blank,107,change,bridge to the front,Y=-1287,,,
+tall blank,108,change,over the tool,Disc=7.981;X=-384.071,,,
+tall blank,109,change,down over the tool,Z=40,,,
+tall blank,110,change,changes hands,,gone,tool E10L,
+tall blank,111,change,changes hands,,make,tool in the spindle E10L,-384.071 425 970
+tall blank,112,change,changes hands,,put,tool in the spindle E10L,Z
+tall blank,113,change,out of the clip,X=-304.071,,,
+tall blank,114,change,up,Z=87,,,
+tall blank,115,pit,over the tall blank,X=-320;Y=356,,,
+tall blank,116,pit,down to its edge,Z=33,,,
+tall blank,117,pit,up,Z=87,,,
+tall blank,118,pit,over the tall blank,X=310;Y=356,,,
+tall blank,119,pit,down to its edge,Z=33,,,
+tall blank,120,pit,up,Z=87,,,
+tall blank,121,pit,over the tall blank,X=310;Y=1200,,,
+tall blank,122,pit,down to its edge,Z=33,,,
+tall blank,123,pit,up,Z=87,,,
+tall blank,124,pit,over the tall blank,X=-320;Y=1200,,,
+tall blank,125,pit,down to its edge,Z=33,,,
+tall blank,126,pit,up,Z=87,,,
+tall blank,127,change,up,Z=87,,,
+tall blank,128,change,bridge to the front,Y=-1287,,,
+tall blank,129,change,beside the disc,X=-304.071;Disc=7.981,,,
+tall blank,130,change,down,Z=40,,,
+tall blank,131,change,into the clip,X=-384.071,,,
+tall blank,132,change,changes hands,,gone,tool in the spindle E10L,
+tall blank,133,change,changes hands,,make,tool E10L,-384.071 425 970
+tall blank,134,change,changes hands,,put,tool E10L,Disc
+tall blank,135,change,up,Z=87,,,
+tall blank,136,change,spindle to the disc,Z=87,,,
+tall blank,137,change,bridge to the front,Y=-1287,,,
+tall blank,138,change,over the tool,Disc=300.481;X=-384.071,,,
+tall blank,139,change,down over the tool,Z=40,,,
+tall blank,140,change,changes hands,,gone,tool H10,
+tall blank,141,change,changes hands,,make,tool in the spindle H10,-384.071 425 970
+tall blank,142,change,changes hands,,put,tool in the spindle H10,Z
+tall blank,143,change,out of the clip,X=-304.071,,,
+tall blank,144,change,up,Z=87,,,
+tall blank,145,pit,over the tall blank,X=-320;Y=356,,,
+tall blank,146,pit,down to its edge,Z=11,,,
+tall blank,147,pit,up,Z=87,,,
+tall blank,148,pit,over the tall blank,X=310;Y=356,,,
+tall blank,149,pit,down to its edge,Z=11,,,
+tall blank,150,pit,up,Z=87,,,
+tall blank,151,pit,over the tall blank,X=310;Y=1200,,,
+tall blank,152,pit,down to its edge,Z=11,,,
+tall blank,153,pit,up,Z=87,,,
+tall blank,154,pit,over the tall blank,X=-320;Y=1200,,,
+tall blank,155,pit,down to its edge,Z=11,,,
+tall blank,156,pit,up,Z=87,,,
+tall blank,157,change,up,Z=87,,,
+tall blank,158,change,bridge to the front,Y=-1287,,,
+tall blank,159,change,beside the disc,X=-304.071;Disc=300.481,,,
+tall blank,160,change,down,Z=40,,,
+tall blank,161,change,into the clip,X=-384.071,,,
+tall blank,162,change,changes hands,,gone,tool in the spindle H10,
+tall blank,163,change,changes hands,,make,tool H10,-384.071 425 970
+tall blank,164,change,changes hands,,put,tool H10,Disc
+tall blank,165,change,up,Z=87,,,
+tall blank,166,change,spindle to the disc,Z=87,,,
+tall blank,167,change,bridge to the front,Y=-1287,,,
+tall blank,168,change,over the tool,Disc=210.481;X=-384.071,,,
+tall blank,169,change,down over the tool,Z=40,,,
+tall blank,170,change,changes hands,,gone,tool E6,
+tall blank,171,change,changes hands,,make,tool in the spindle E6,-384.071 425 970
+tall blank,172,change,changes hands,,put,tool in the spindle E6,Z
+tall blank,173,change,out of the clip,X=-304.071,,,
+tall blank,174,change,up,Z=87,,,
+tall blank,175,pit,over the tall blank,X=-320;Y=356,,,
+tall blank,176,pit,down to its edge,Z=5,,,
+tall blank,177,pit,up,Z=87,,,
+tall blank,178,pit,over the tall blank,X=310;Y=356,,,
+tall blank,179,pit,down to its edge,Z=5,,,
+tall blank,180,pit,up,Z=87,,,
+tall blank,181,pit,over the tall blank,X=310;Y=1200,,,
+tall blank,182,pit,down to its edge,Z=5,,,
+tall blank,183,pit,up,Z=87,,,
+tall blank,184,pit,over the tall blank,X=-320;Y=1200,,,
+tall blank,185,pit,down to its edge,Z=5,,,
+tall blank,186,pit,up,Z=87,,,
+tall blank,187,change,up,Z=87,,,
+tall blank,188,change,bridge to the front,Y=-1287,,,
+tall blank,189,change,beside the disc,X=-304.071;Disc=210.481,,,
+tall blank,190,change,down,Z=40,,,
+tall blank,191,change,into the clip,X=-384.071,,,
+tall blank,192,change,changes hands,,gone,tool in the spindle E6,
+tall blank,193,change,changes hands,,make,tool E6,-384.071 425 970
+tall blank,194,change,changes hands,,put,tool E6,Disc
+tall blank,195,change,up,Z=87,,,
+tall blank,196,change,spindle to the disc,Z=87,,,
+tall blank,197,change,bridge to the front,Y=-1287,,,
+tall blank,198,change,over the tool,Disc=52.981;X=-384.071,,,
+tall blank,199,change,down over the tool,Z=40,,,
+tall blank,200,change,changes hands,,gone,tool D2,
+tall blank,201,change,changes hands,,make,tool in the spindle D2,-384.071 425 970
+tall blank,202,change,changes hands,,put,tool in the spindle D2,Z
+tall blank,203,change,out of the clip,X=-304.071,,,
+tall blank,204,change,up,Z=87,,,
+tall blank,205,pit,over the tall blank,X=-320;Y=356,,,
+tall blank,206,pit,down to its edge,Z=11,,,
+tall blank,207,pit,up,Z=87,,,
+tall blank,208,pit,over the tall blank,X=310;Y=356,,,
+tall blank,209,pit,down to its edge,Z=11,,,
+tall blank,210,pit,up,Z=87,,,
+tall blank,211,pit,over the tall blank,X=310;Y=1200,,,
+tall blank,212,pit,down to its edge,Z=11,,,
+tall blank,213,pit,up,Z=87,,,
+tall blank,214,pit,over the tall blank,X=-320;Y=1200,,,
+tall blank,215,pit,down to its edge,Z=11,,,
+tall blank,216,pit,up,Z=87,,,
+tall blank,217,change,up,Z=87,,,
+tall blank,218,change,bridge to the front,Y=-1287,,,
+tall blank,219,change,beside the disc,X=-304.071;Disc=52.981,,,
+tall blank,220,change,down,Z=40,,,
+tall blank,221,change,into the clip,X=-384.071,,,
+tall blank,222,change,changes hands,,gone,tool in the spindle D2,
+tall blank,223,change,changes hands,,make,tool D2,-384.071 425 970
+tall blank,224,change,changes hands,,put,tool D2,Disc
+tall blank,225,change,up,Z=87,,,
 long bar,1,store,stands ready,,make,tool E10,-365 1642 970
 long bar,2,store,stands ready,,put,tool E10,Disc
 long bar,3,store,stands ready,,make,tool E10L,-375.505 1694.81 970
@@ -4652,45 +4666,41 @@ loading,45,store,stands ready,,make,head HT4,230 282 920
 loading,46,store,stands ready,,put,head HT4,base
 loading,47,store,stands ready,,make,head HT6,304 282 920
 loading,48,store,stands ready,,put,head HT6,base
-loading,49,store,stands ready,,make,pallet 1,0 642 743
+loading,49,store,stands ready,,make,pallet 1,-220 772 763
 loading,50,store,stands ready,,put,pallet 1,base
-loading,51,store,stands ready,,make,work 1,0 642 768
+loading,51,store,stands ready,,make,work 1,-220 772 793
 loading,52,store,stands ready,,put,work 1,base
-loading,53,store,stands ready,,make,pallet 2,0 904 743
+loading,53,store,stands ready,,make,pallet 2,44 772 763
 loading,54,store,stands ready,,put,pallet 2,base
-loading,55,store,stands ready,,make,work 2,0 904 768
+loading,55,store,stands ready,,make,work 2,44 772 793
 loading,56,store,stands ready,,put,work 2,base
-loading,57,store,stands ready,,make,pallet 3,0 1166 743
+loading,57,store,stands ready,,make,pallet 3,-220 1292 763
 loading,58,store,stands ready,,put,pallet 3,base
-loading,59,store,stands ready,,make,work 3,0 1166 768
+loading,59,store,stands ready,,make,work 3,-220 1292 793
 loading,60,store,stands ready,,put,work 3,base
-loading,61,store,stands ready,,make,pallet 4,0 1428 743
+loading,61,store,stands ready,,make,pallet 4,44 1292 763
 loading,62,store,stands ready,,put,pallet 4,base
-loading,63,store,stands ready,,make,work 4,0 1428 768
+loading,63,store,stands ready,,make,work 4,44 1292 793
 loading,64,store,stands ready,,put,work 4,base
-loading,65,store,stands ready,,make,pallet 5,0 1690 743
+loading,65,store,stands ready,,make,pallet 5,-220 1812 763
 loading,66,store,stands ready,,put,pallet 5,base
-loading,67,store,stands ready,,make,work 5,0 1690 768
+loading,67,store,stands ready,,make,work 5,-220 1812 793
 loading,68,store,stands ready,,put,work 5,base
-loading,69,store,stands ready,,make,pallet 6,0 1952 743
+loading,69,store,stands ready,,make,pallet 6,44 1812 763
 loading,70,store,stands ready,,put,pallet 6,base
-loading,71,store,stands ready,,make,work 6,0 1952 768
+loading,71,store,stands ready,,make,work 6,44 1812 793
 loading,72,store,stands ready,,put,work 6,base
-loading,73,store,stands ready,,make,pallet 7,0 2214 743
+loading,73,store,stands ready,,make,pallet 7,-220 2332 763
 loading,74,store,stands ready,,put,pallet 7,base
-loading,75,store,stands ready,,make,work 7,0 2214 768
+loading,75,store,stands ready,,make,work 7,-220 2332 793
 loading,76,store,stands ready,,put,work 7,base
-loading,77,store,stands ready,,make,pallet 8,0 2476 743
+loading,77,store,stands ready,,make,pallet 8,44 2332 763
 loading,78,store,stands ready,,put,pallet 8,base
-loading,79,store,stands ready,,make,work 8,0 2476 768
+loading,79,store,stands ready,,make,work 8,44 2332 793
 loading,80,store,stands ready,,put,work 8,base
-loading,81,store,stands ready,,make,pallet 9,0 2738 743
-loading,82,store,stands ready,,put,pallet 9,base
-loading,83,store,stands ready,,make,work 9,0 2738 768
-loading,84,store,stands ready,,put,work 9,base
-loading,85,load,bridge to the back,Z=87;X=0;Y=1270,,,
-loading,86,load,door 1 opens,Door 1=1660,,,
-loading,87,load,door 1 closes,Door 1=0,,,
-loading,88,load,bridge to the front,Y=-1428,,,
-loading,89,load,door 2 opens,Door 2=-1660,,,
-loading,90,load,door 2 closes,Door 2=0,,,
+loading,81,load,bridge to the back,Z=87;X=0;Y=1270,,,
+loading,82,load,door 1 opens,Door 1=1660,,,
+loading,83,load,door 1 closes,Door 1=0,,,
+loading,84,load,bridge to the front,Y=-1428,,,
+loading,85,load,door 2 opens,Door 2=-1660,,,
+loading,86,load,door 2 closes,Door 2=0,,,

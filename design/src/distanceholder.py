@@ -16,8 +16,15 @@ from brackets import box, swept
 
 D = pathlib.Path(__file__).resolve().parents[1]
 E = D.parent / 'electronics'
-SLOT, NUT = 2.0, (7.0, 6.0)  # mm: way to each side (the slots are open at the ends of the plate), room for a nut and a key
-WIRE = (-4.6, 7.6), (3.0, 6.6), 6.0  # mm: the opening for the wires from the middle and from the base, electronics/tools_light/shell.py, and the room behind it
+SLOT, NUT = 2.0, (
+    7.0,
+    6.0,
+)  # mm: way to each side (the slots are open at the ends of the plate), room for a nut and a key
+WIRE = (
+    (-4.6, 7.6),
+    (3.0, 6.6),
+    6.0,
+)  # mm: the opening for the wires from the middle and from the base, electronics/tools_light/shell.py, and the room behind it
 
 
 def rd(p):
@@ -66,7 +73,11 @@ def one(todo, row, use):
     gap = abs(front[i] - M[i]) if mirror else 0.0
     group = next(p for p in q['parts'] if holders.nm(p['name']) == item)['group']
     drawn = aim.AIM[m, item][3]  # a part of the study that the sensor replaces
-    others = [p for p in q['parts'] if holders.nm(p['name']) != item and not (drawn and re.fullmatch(drawn, holders.nm(p['name'])))]
+    others = [
+        p
+        for p in q['parts']
+        if holders.nm(p['name']) != item and not (drawn and re.fullmatch(drawn, holders.nm(p['name'])))
+    ]
     near = [p for p in had if tuple(p['centre']) != tuple(c)]
     ob = np.array([v for p in others + near for v in swept(q, p, group)], float)
     hits = lambda lo, hi: np.any(np.all((lo + 0.3 < ob[:, 1]) & (hi - 0.3 > ob[:, 0]), 1))
@@ -87,7 +98,10 @@ def one(todo, row, use):
             why.append(f'{name}: no room for the sensor')
             continue
         (x0, x1), (z0, z1), deep = WIRE
-        ends = [centre + turn @ np.array([a_, -T['size'][1] / 2 - b_, d_ - T['size'][2] / 2]) for a_, b_, d_ in ((x0, 0, z0), (x1, deep, z1))]
+        ends = [
+            centre + turn @ np.array([a_, -T['size'][1] / 2 - b_, d_ - T['size'][2] / 2])
+            for a_, b_, d_ in ((x0, 0, z0), (x1, deep, z1))
+        ]
         if hits(np.minimum(*ends), np.maximum(*ends)):
             why.append(f'{name}: no room for the wires')
             continue
@@ -140,7 +154,12 @@ def one(todo, row, use):
             inside = lambda P: any(all(l[k] - 0.1 <= P[k] <= h[k] + 0.1 for k in range(3) if D_[k] == 0) for l, h in t)
             for P in q['poses'] or [{}]:
                 g = lambda n: np.array((P.get(n) or [0, 0, 0])[:3], float)
-                t += [(np.array(l) + g(p['group']) - g(group), np.array(h) + g(p['group']) - g(group)) for p in others if p['name'] == target for l, h in [box(p)]]
+                t += [
+                    (np.array(l) + g(p['group']) - g(group), np.array(h) + g(p['group']) - g(group))
+                    for p in others
+                    if p['name'] == target
+                    for l, h in [box(p)]
+                ]
             at = (M if mirror else front) + X * aside
             if not inside(at):
                 why.append(f'{name}: the light misses {target}')
@@ -159,7 +178,10 @@ def one(todo, row, use):
         s['slant'] = [[round(float(v), 3) for v in a] for a in s['slant']]
     screws = '2 screws M3 x 25 with nuts' if best[0][0] == -2 else '1 screw M3 x 25 with a nut, and glue on the plate,'
     hold = f"{screws} through slots of {2 * SLOT:g} mm, plate at {'+' if side > 0 else '-'}{'xyz'[thick]}"
-    return (dict(kind=kind, size=r['size'], fixing=r['fixing'], hold=hold, light=' '.join(f'{v:.1f}' for v in at)), s), []
+    return (
+        dict(kind=kind, size=r['size'], fixing=r['fixing'], hold=hold, light=' '.join(f'{v:.1f}' for v in at)),
+        s,
+    ), []
 
 
 def main(check):

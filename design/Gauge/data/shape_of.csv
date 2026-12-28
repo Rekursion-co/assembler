@@ -1241,8 +1241,6 @@ H-Assembly-jig_Y4_servo_guide120_saddle,Sedc6fcf,1,1,H-Assembly-jig,"PETG, print
 H-Assembly-jig_Y4_servo_guide120_slider_jaw120,S82d9220,1,1,H-Assembly-jig,S235 bright flat,51.3x39.3x12.5,,"its solid, 11.71 cm3 in the list"
 H-Assembly-jig_Z5_Z_servo_rack,S1f748b4,1,1,H-Assembly-jig,C45 bright,12x10x41,,"its solid, 0.039 kg in the list"
 H-Assembly-jig_Z5_Z_servo_rail,Sf4109a4,1,1,H-Assembly-jig,EN AW-6082-T6,20x8x65,,"its solid, 0.027 kg in the list"
-H076,,1,1,H-Assembly-jig,"nylon PA12, printed",,no drawing with a shape,
-H077,,1,1,H-Assembly-jig,"nylon PA12, printed",,no drawing with a shape,
 H078,Sb040f8f,1,1,H-Assembly-jig,EN AW-6082-T6,28x6x12,,"its solid, 1.4 cm3 in the list"
 H079,Sb040f8f,1,1,H-Assembly-jig,EN AW-6082-T6,28x6x12,,"its solid, 1.4 cm3 in the list"
 H080,,1,1,H-Assembly-jig,"nylon PA12, printed",,no drawing with a shape,
@@ -1254,6 +1252,8 @@ J136,Sb48f178,1,1,H-Assembly-jig,EN AW-6082-T6,20x137x6,,"its solid, 15.86 cm3 i
 J137,Sf289ced,1,1,H-Assembly-jig,EN AW-6082-T6,34x38x50,,"its solid, 31.32 cm3 in the list"
 J138,Seb0b54d,1,1,H-Assembly-jig,EN AW-6082-T6,56x89x66,,"its solid, 79.51 cm3 in the list"
 J139,S7be97be,1,1,H-Assembly-jig,EN AW-6082-T6,32x28x47,,"its solid, 26.93 cm3 in the list"
+T1-T1,,1,1,H-Assembly-jig,"nylon PA12 black, printed",,no drawing with a shape,
+T1-T2,,1,1,H-Assembly-jig,"nylon PA12 black, printed",,no drawing with a shape,
 units_H-Assembly-jig_R7_-25_body,S2b89ce4,1,1,H-Assembly-jig,EN AW-6082-T6,17.6x18.0x42.0,,"its solid, 9.49 cm3 in the list"
 units_H-Assembly-jig_R7_-25_end_washer,,1,1,H-Assembly-jig,S275JR,14.0x14.0x1.6,thinner than 3 mm,"its solid, 0.22 cm3 in the list"
 units_H-Assembly-jig_R7_-25_plate,S38c82fd,1,1,H-Assembly-jig,EN AW-6082-T6,165.5x61.5x8.0,,"its solid, 61.9 cm3 in the list"
@@ -1340,12 +1340,12 @@ H-Form-press_Z3_Z_drive_slider_pick,S56bda5b,1,1,H-Form-press,S235 bright flat,4
 H095,,1,1,H-Form-press,"nylon PA12, printed",,no drawing with a shape,
 H096,,1,1,H-Form-press,"nylon PA12, printed",,no drawing with a shape,
 H097,Sd2a8146,1,1,H-Form-press,EN AW-6082-T6,38x122x10,,"its solid, 44.22 cm3 in the list"
-H098,,1,1,H-Form-press,"nylon PA12, printed",,no drawing with a shape,
 J160,S9f3acee,1,1,H-Form-press,EN AW-6082-T6,6x82x25,,"its solid, 12.12 cm3 in the list"
 J161,Scbf1eb8,1,1,H-Form-press,EN AW-6082-T6,58x90x94,,"its solid, 86.17 cm3 in the list"
 J162,Sa3345ec,1,1,H-Form-press,EN AW-6082-T6,58x92x94,,"its solid, 86.87 cm3 in the list"
 J163,S760d7ed,1,1,H-Form-press,EN AW-6082-T6,40x35x40,,"its solid, 24.03 cm3 in the list"
 J164,S39694b3,1,1,H-Form-press,EN AW-6082-T6,48x35x100,,"its solid, 88.32 cm3 in the list"
+T1-T3,,1,1,H-Form-press,"nylon PA12 black, printed",,no drawing with a shape,
 units_H-Form-press_R4_hub,S187dbdc,1,1,H-Form-press,C45 bright,30.0x12.3x30.0,,"its solid, 6.65 cm3 in the list"
 units_H-Form-press_R4_plate,S14e612b,1,1,H-Form-press,S275JR,60.0x8.0x105.0,,"its solid, 37.48 cm3 in the list"
 H-Polymer_001,,1,1,H-Polymer,EN AW-6082-T6,610x580x398,"welded, its pieces are pulled by the seams",boxes and holes of its tables
@@ -1719,8 +1719,9 @@ feeds_N01_brake_plate_flange,S7fbea45,1,1,N01,S275JR,8.0x123.0x105.0,,"its solid
 feeds_N01_stub_shaft_bearing_plate,,1,1,N01,EN AW-6082-T6,92.0x53.4x14.0,no solid,"its solid, 31.22 cm3 in the list"
 feeds_N01_stub_shaft_distance_ring,,1,1,N01,C45 bright,26.0x26.0x5.0,no solid,"its solid, 1.07 cm3 in the list"
 feeds_N01_stub_shaft_stub_shaft,,1,1,N01,"C45 ground, h6",32.0x32.0x99.0,a sloped face,"its solid, 41.7 cm3 in the list"
-H125,,24,32,N02,"nylon PA12, printed",,no drawing with a shape,
-H126,,24,32,N02,"nylon PA12, printed",,no drawing with a shape,
+G1-G1,,24,32,N02,"nylon PA12 black, printed",,no drawing with a shape,
+G1-G2,,24,32,N02,"nylon PA12 black, printed",,no drawing with a shape,
+G1-G3,,24,32,N02,"nylon PA12 black, printed",,no drawing with a shape,
 H127,,24,32,N02,"nylon PA12, printed",,no drawing with a shape,
 H128,,24,32,N02,"nylon PA12, printed",,no drawing with a shape,
 H129,,24,32,N02,"nylon PA12, printed",,no drawing with a shape,
@@ -2812,7 +2813,6 @@ H194,S4a4ed1d,1,1,S-Reference-witness,EN AW-6082-T6,15x20x20,,"its solid, 5.16 c
 H195,S4a4ed1d,1,1,S-Reference-witness,EN AW-6082-T6,15x20x20,,"its solid, 5.16 cm3 in the list"
 H196,S4a4ed1d,1,1,S-Reference-witness,EN AW-6082-T6,15x20x20,,"its solid, 5.16 cm3 in the list"
 H197,,1,1,S-Reference-witness,"nylon PA12, printed",,no drawing with a shape,
-H198,,1,1,S-Reference-witness,"nylon PA12, printed",,no drawing with a shape,
 H199,,1,1,S-Reference-witness,"nylon PA12, printed",,no drawing with a shape,
 H200,,1,1,S-Reference-witness,"nylon PA12, printed",,no drawing with a shape,
 J481,,1,1,S-Reference-witness,EN AW-6082-T6,24x7x1,thinner than 3 mm,"its solid, 0.15 cm3 in the list"
@@ -2845,6 +2845,7 @@ S-Reference-witness_X1_Linear_motor_track_coupling_housing,,1,1,S-Reference-witn
 S-Reference-witness_X1_Linear_motor_track_fixed_block,Sa9dd08b,1,1,S-Reference-witness,EN AW-6082-T6,20x31x31,,"its solid, 0.04 kg in the list"
 S-Reference-witness_X1_Linear_motor_track_nut,S474ad3b,1,1,S-Reference-witness,EN AW-7075-T6,16x31x31,,"its solid, 0.03 kg in the list"
 S-Reference-witness_X1_Linear_motor_track_rail,Se12370c,1,1,S-Reference-witness,EN AW-6082-T6,97x20x8,,"its solid, 0.039 kg in the list"
+T1-T4,,1,1,S-Reference-witness,"nylon PA12 black, printed",,no drawing with a shape,
 feeds_S-Reference-witness_X1_bar_front,Sf887262,1,1,S-Reference-witness,EN AW-6082-T6,380.0x16.0x20.0,,"its solid, 116.81 cm3 in the list"
 feeds_S-Reference-witness_X1_bar_rear,Sf887262,1,1,S-Reference-witness,EN AW-6082-T6,380.0x16.0x20.0,,"its solid, 116.81 cm3 in the list"
 feeds_S-Reference-witness_X1_plate_front1,S26349b1,1,1,S-Reference-witness,S275JR,30.0x22.0x4.0,,"its solid, 2.34 cm3 in the list"

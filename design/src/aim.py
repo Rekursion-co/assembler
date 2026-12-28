@@ -10,7 +10,9 @@ import numpy as np, watches
 from brackets import swept, box
 
 nm = lambda s: re.sub(r' wall ?\d', '', s)
-HG = dict(body=(31, 44, 20), near=26, far=34)  # HG-C1030-P and our own T1: 25 mm deep, and 6 mm behind them for the wires
+HG = dict(
+    body=(31, 44, 20), near=26, far=34
+)  # HG-C1030-P and our own T1: 25 mm deep, and 6 mm behind them for the wires
 FINE = dict(body=(30, 46, 20), near=22, far=28)
 MIDL = dict(body=(25, 44, 20), near=40, far=60)
 LONG = dict(body=(25, 44, 20), near=70, far=130, best=85)

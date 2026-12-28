@@ -18,7 +18,7 @@ Both must end with `wrong 0`, and say that the machines stop in less than 0.5 s 
 
 | Step | How |
 |---|---|
-| Operating system | Linux with a real-time kernel (PREEMPT_RT). Two network cards: one only for the drives, one for everything else |
+| Operating system | Linux with a real-time kernel (PREEMPT_RT). Both network ports of the computer PC1 belong to the drives: LAN2 goes to the first one, LAN1 comes back from the last one. Everything else hangs on the network port N1 at its USB. `ip link` shows what Linux calls the ports: write LAN2 to `ethercat_card` and LAN1 to `ethercat_back` in `site.json` |
 | Packages | `python -m pip install pysoem==1.1.12 pyserial==3.5` and the ones from `requirements.txt` |
 | Right to use the network card | Run as root, or `sudo setcap cap_net_raw,cap_net_admin=ep $(readlink -f $(which python))` |
 | Settings | `python run.py --templates`, then fill in `site.json` and `cameras.csv` |
@@ -44,7 +44,32 @@ The 100 ms are how the chips of this bus are delivered, not a value from the man
 
 **Measure the gap before the first job.** Let the line stand ready for an hour, with the cameras and the page at work, and copy a big file meanwhile. End with Ctrl-C: the last line gives the longest gap. It should stay below 8 ms. While it runs, the program writes down each new longest gap above 20 ms with its time (`journalctl -u factory`).
 
-**All drives hang on one cable.** A drive that only falls out of operation stops its own machine and no other. A drive without supply, or a pulled cable, also cuts off all drives behind it, and their machines stop too. The page then names the first silent drive. Look there and not at the machine that complains.
+### Two ways to the drives
+
+The cable goes from the computer over all drives and back to its second port. The number of each network lead stands on both its ends and in [leads.csv](../FirstLine/Electrical/leads.csv) of the first line. All of this is simulated, nobody has pulled a real cable yet.
+
+| What happens | What stands still | What the page says |
+|---|---|---|
+| One lead is open, whichever, or a port of the computer dies | Nothing. The data reach the drives from both sides, in the same round | Number and both ends of the open lead, in yellow above all machines |
+| One drive loses its supply, or its network part dies | The machines of this drive | Its name |
+| A breaker of the motors opens | The machines on it. No other one: [dark.csv](../FirstLine/Electrical/dark.csv) has a line for each breaker and each drive | The drives that do not answer |
+| Two leads are open | All machines with a drive between the two | Both leads |
+| The computer stands still for more than 100 ms | All machines | The gap |
+
+A drive that only falls out of operation stops its own machine. The bought drives take the supply of their network from the 48 V, so they go dark with it. Our own drive D4 has 24 V that stay on.
+
+**After the first break the line has only one way left.** What runs is finished: the product in work, and each job that has begun. A new product or a single job waits until the lead is in again, or until a person presses *Go on without the second way*. That holds for 12 hours and for this one place. If another lead opens, the page asks again. A lead that loses its contact again and again for a moment is named too, that stops nothing.
+
+Drives that were cut off come back by themselves when the lead is in again. A drive that was without supply comes back when all machines are stopped.
+
+**Test it with a person before the first job, and again when the drives on the line have changed:**
+
+```sh
+python ring.py            # about ten minutes, the motors stay off
+python ring.py --test     # the same in the simulation, with planted faults
+```
+
+The program asks you to pull the last lead, the first one and any three between drives, to open a breaker, and to pull two leads at once. You type the number that stands on the lead, and the program compares it with the place that it has found. It passes when each place is named within 10 s, all other drives never miss the data for 100 ms, and all are back after the repair. The result stands in `ring.json`. Until then `run.py` says that nobody has tested the second way.
 
 ## 3. Give every module its address
 
@@ -70,7 +95,7 @@ The number is the place on the full line of the study, `../Electrical/drives.csv
 
 Switch the drives off and on again afterwards. `run.py` refuses to start when a drive is missing, too many or in the wrong place, and names it. It also refuses when our own drive D4 stands where the list has a bought one, or the other way round. The program cannot tell one bought drive from another: their numbers are not known yet.
 
-`installed` in `site.json` names the machines that stand there, and `empty_rails` the mounting rails that wait although their machine works (at first N02-D). `python run.py --templates` fills in both for the first line. Change them when you add a machine. A machine with an axis that can fall stays *not ready* when its drive is a D4 (finding F140).
+`installed` in `site.json` names the machines that stand there, `empty_rails` the mounting rails that wait although their machine works (at first N02-D), and `empty_places` the modules that nobody has bought because no program reads them (at first three load cell modules, [empty_modules.csv](../FirstLine/Electrical/empty_modules.csv)). `python run.py --templates` fills in all three for the first line. Change them when you add a machine. A machine with an axis that can fall stays *not ready* when its drive is a D4 (finding F140).
 
 ## 5. One machine on the bench
 
