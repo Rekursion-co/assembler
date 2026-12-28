@@ -5,12 +5,12 @@ python test_lists.py          lists that must be refused, chamfers without the r
 python test_lists.py FOLDER   runs the lists of this folder from start to end, up to 20 of them, without asking for their proof
 """
 
-import copy, csv, io, json, math, multiprocessing, pathlib, sys, tempfile, time
+import copy, csv, io, json, math, multiprocessing, pathlib, re, sys, tempfile, time
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, lie, partlists, shop, simcell
+import cellbench, cells, lie, partlists, shop, simcell
 import test_cells as T
 
 NAME = 'Smadeupa'
@@ -230,6 +230,19 @@ def one(lies=None, spec=SPEC, before=None, rig=None):
     return rig, why, far(rig.w.deep, 0.0), far(rig.w.offs, out)
 
 
+def measured(q):
+    """A cell that has done its first two jobs: the master rings with the slot, and the ground bar."""
+    rig = T.Rig('Gauge')
+    for w in q['work'][:2]:
+        rig.add(w[0], dict(list=w[1], par=w[2]))
+    rig.S.going = True
+    why = rig.run()
+    m = rig.cell.m['Gauge']
+    if why or not m.ring or not m.chart or not m.deep:
+        raise ValueError(f'the masters: {why or [r["results"] for r in rig.S.L]}')
+    return rig
+
+
 def raised():
     """Parts that hang higher, lower or askew, and programs that count wrongly, which have to spoil a chamfer."""
     table(made_up())
@@ -240,7 +253,7 @@ def raised():
     ):  # fmt: skip
         n += 1
         _, why, deep, off = one(lies)
-        if why or deep > 0.02 or off > 0.03:
+        if why or deep > 0.03 or off > 0.03:  # the ball touches where the arm runs a little higher than at the cutter
             bad.append(f'a part with {lies}: {why}, the cone cut {deep:.3f} mm too deep or not deep enough, {off:.3f} mm beside its place')  # fmt: skip
 
     def wrong(name, plant, lies, word='chamfer'):
@@ -340,15 +353,20 @@ def sizes():
             base[metal] = rig
         return copy.deepcopy(base[metal])
 
-    def run(what, size, word, *, ring=0.0, minutes=0.0, warm=(20.0, 20.0), par=None, metal='alu', kind='bore'):
+    def run(what, size, word, *, ring=0.0, minutes=0.0, warm=(20.0, 20.0), par=None, metal='alu', kind='bore', deeper=0.0, deep=0.0, hours=0.0, masters=True):  # fmt: skip
         nonlocal n
         n += 1
         rig = rig_at(metal)
+        rig.w.deeper = deeper
+        rig.B.cal['masters'] = simcell.MASTERS if masters else None
         m = rig.cell.m['Gauge']
         m.spec = m.spec | dict(par=m.spec['par'] | (par or {}))
         rig.w.size = size / 2  # on each side, and what the probe shows too much of everything
         rig.w.temp = dict(Part=warm[0], Master=warm[1])
-        m.ring = None if ring is None else dict(by=ring, at=now() - 60 * minutes)
+        m.ring = (
+            None if ring is None else dict(by=ring, at=now() - 60 * minutes) | (dict(typed=True) if masters else {})
+        )
+        m.deep = None if deep is None else dict(by=deep, at=now() - 3600 * hours)
         why = rig.run()
         r = next((r for r in rig.S.L[-1]['results'] if kind in r['what'] and '(I' in r['what']), None)
         got = why or ('nothing' if r is None else 'by hand' if 'hand' in r else 'good' if r['ok'] else 'bad')
@@ -371,9 +389,155 @@ def sizes():
     run('a warm part, a bad bore that looks good', 0.0065, 'bad', warm=(34.0, 13.0))
     run('a warm part of steel', 0.0065 + grows(30, 11.5e-6), 'good', warm=(30.0, 20.0), metal='steel')
     run('this part has no such size', 0.03, 'nothing', par=dict(sizes=DEPTH))
-    run('a size without a master', 0.0065, 'by hand', kind='depth')
-    run('a face of which nobody knows how straight the arm runs', 0.0065, 'by hand', kind='face')
+    run('nobody has typed what the certificates of the rings say', 0.0065, 'by hand', masters=False)
+    pocket = lambda what, deeper, word, **k: run(what, 0.0065, word, kind='depth', deeper=deeper, **k)
+    pocket('a pocket as deep as drawn', 0.0, 'good')
+    pocket('a pocket just inside its limits', 0.0185, 'by hand')
+    pocket('a pocket just outside its limits', -0.0215, 'by hand')
+    pocket('a pocket 5 um too deep', 0.025, 'bad')
+    pocket('a pocket 5 um too shallow', -0.025, 'bad')
+    pocket('the arm shows 10 um too much of every depth', 0.022, 'good', deep=0.01)
+    pocket('the arm shows 10 um too much, and the pocket is bad', 0.035, 'bad', deep=0.01)
+    pocket('nobody has measured the step in the plate', 0.0, 'by hand', deep=None)
+    pocket('the step was measured two days ago', 0.0, 'by hand', hours=48)
+    pocket('a warm part looks deeper than it is', 0.0215, 'good', warm=(35.0, 20.0))
     assert T_ == cells.load('Gauge')['sizes'][BORE]
+    return n, bad
+
+
+def flats():
+    """How flat a face is, with an arm that does not run straight: the ground bar has shown it before, in the same cell and by its own list."""
+    q, bad, n = table(made_up()), [], 0
+    rig = T.Rig('Gauge')
+    rig.w.arm, rig.w.wave = 0.02, 40.0
+    for w in q['work'][:2]:
+        rig.add(w[0], dict(list=w[1], par=w[2]))
+    rig.S.going = True
+    why = rig.run()
+    m = rig.cell.m['Gauge']
+    if why or not m.chart or not m.deep:
+        return 1, [f'the masters: {why or [r["results"] for r in rig.S.L]}']
+    again = copy.deepcopy(rig)
+    again.anew()
+    if not again.cell.m['Gauge'].chart or not again.cell.m['Gauge'].deep:
+        bad.append('after a new start of the program the masters are forgotten')
+    rig.w.tray = 1
+    rig.add('job', SPEC)
+    rig.S.going = True
+    keep, ends = lie.read, {}
+    last = int(made_up()[-1]['step']) - 3
+
+    def play(hollow):
+        """The cell with a part of this shape, near the end of its list. All its faces were touched."""
+        if hollow not in ends:
+            r_ = ends[hollow] = copy.deepcopy(rig)
+            r_.w.hollow, m = hollow, r_.cell.m['Gauge']
+            why = r_.run(until=lambda: r_.S.L[-1]['state'] == 'runs' and m.k < len(L := m.cfg['moves'][m.job]) and L[m.k]['step'] >= last)  # fmt: skip
+            bad.extend([f'a part with {hollow}: {why}'] if why else [])
+        return copy.deepcopy(ends[hollow])
+
+    def run(what, hollow, word, off, change=None, masters=True, played=(0.0, 0.0)):
+        """played: the shape of the part that was really touched. What the asked shape has more is added to the touches: a whole play for each would take minutes."""
+        nonlocal n
+        n += 1
+        r_ = play(played)
+        r_.B.cal['masters'] = simcell.MASTERS if masters else None
+        m = r_.cell.m['Gauge']
+        L = m.sized[FLAT]
+        for i, q in enumerate(L):
+            side = i >= len(L) / 2
+            L[i] = [*q[:2], q[2] + (hollow[side] - played[side]) * (1 - abs(q[4][1]) / 40.0), *q[3:]]
+        if change:
+            change(m)
+        why = r_.run()
+        lie.read = keep
+        r = next((r for r in r_.S.L[-1]['results'] if f'({FLAT})' in r['what']), None)
+        got = why or ('nothing' if r is None else 'by hand' if 'hand' in r else 'good' if r['ok'] else 'bad')
+        if got != word or r is None or off is not None and abs(r['off'] - off) > 0.0015:
+            bad.append(f'{what}: the cell says {got} and {r}, right is {word} and {off} mm')
+
+    true = lambda h: 0.825 * h  # of the hollow, what the five touched places show
+    side, both = (0.014, 0.0), (0.04, -0.04)
+    run('a part with one side hollow, and still good', side, 'good', true(0.014), played=side)
+    run('both sides are bad', both, 'bad', true(0.04), played=both)
+    run('a flat part', (0.0, 0.0), 'good', 0.0, played=side)
+    run('a part that is round and not hollow', (0.0, -0.014), 'good', true(0.014), played=side)
+    run('near the limit', (0.0235, 0.0), 'by hand', true(0.0235), played=side)
+    run('one side is bad', (0.0, 0.04), 'by hand', true(0.04), played=side)
+    hand = lambda what, change=None, **k: run(what, side, 'by hand', None, change, played=side, **k)
+    hand('nobody has measured with the ground bar', lambda m: setattr(m, 'chart', None))
+    hand('nobody has typed how flat the bar is', masters=False)
+    hand('the ground bar was measured 40 days ago', lambda m: m.chart.update(at=m.chart['at'] - 40 * 86400))
+    hand('it was touched beside the ground bar', lambda m: m.chart.update(Y=[m.chart['Y'][0][-4:], 0.0]))
+    hand('it was touched far aside of the ground bar', lambda m: m.chart.update(Y=[m.chart['Y'][0], 60.0]))
+    for what, wrong in (('has the wrong sign', lambda *a: -keep(*a)), ('is left out', lambda *a: 0.0)):
+        seen = len(bad)
+        run('planted', side, 'good', true(0.014), lambda m, w=wrong: setattr(lie, 'read', w), played=side)
+        if len(bad) > seen:
+            bad.pop()
+        else:
+            bad.append(f'planted: what the ground bar has shown {what}, and nothing shows it')
+    return n, bad
+
+
+def masters():
+    """The master rings, the slot and the ground bar: what a person types, and what the cell says when one of them is not right."""
+    q, bad, n = table(made_up()), [], 0
+    T_ = simcell.MASTERS
+    fair = T_['rings'] | {'on the left': 20.003, 'on the right': 20.005, 'slot': 7.0, 'micro': T_['micro'], 'bar': T_['bar']}  # fmt: skip
+    for what, more in (
+        ('', {}),
+        ('a certificate was read wrong', {'40': 40.12}),
+        ('the rings were mixed up', {'16': 24.9991, '25': 16.0014}),
+        ('a number was left out', {'slot': None}),
+        ('dirt beside the slot', {'on the left': 20.02}),
+        ('the slot was measured from the wrong side', {'slot': 13.0}),
+        ('a caliper and not a micrometer', {'micro': 0.02}),
+        ('a bar that is not ground', {'bar': 0.05}),
+        ('nobody knows how flat the bar is', {'bar': 0.0}),
+    ):
+        n += 1
+        has = {}
+        no = cellbench.masters(has, lambda kind, text, k: (fair | more)[k], q['stand'])  # noqa: B023
+        if bool(no) != bool(what) or bool(has) == bool(what):
+            bad.append(f'what a person types about the masters, {what or "all right"}: {no} {has}')
+        if not what and any(has['masters'][k] != T_[k] for k in T_):
+            bad.append(f'the masters were written down as {has}, right is {T_}')
+
+    def run(what, at, cal=None, change=None, when=None):
+        """One of the first two jobs of the list. change: something happens to the cell after this step."""
+        nonlocal n
+        n += 1
+        rig = T.Rig('Gauge')
+        rig.B.cal['masters'] = T_ | (cal or {})
+        rig.add(what, dict(list=q['work'][at][1], par=q['work'][at][2]))
+        rig.S.going, m = True, rig.cell.m['Gauge']
+        if change:
+            rig.run(until=lambda: m.job and m.k >= when)
+            change(rig)
+        return rig.run(), rig, m
+
+    why, rig, m = run('sound', 0)
+    if why or not m.ring or not m.deep or not all(r['ok'] for r in rig.S.L[0]['results']):
+        bad.append(f'the master rings: {why} {rig.S.L[0]}')
+    for k, v in (('16', 16.0074), ('25', 24.9931), ('40', 40.0072)):  # 6 um: a digit that was read wrong
+        why, rig, m = run('typed wrong', 0, dict(rings=T_['rings'] | {k: v}))
+        if m.ring or rig.S.L[0]['state'] != 'look' or 'certificates' not in rig.S.L[0]['why']:
+            bad.append(f'the certificate of ring {k} was typed 6 um wrong: {why or "nobody notices"}')
+    why, rig, m = run('the slot is deeper than anybody has typed', 0, dict(step=T_['step'] - 0.03))
+    if m.deep or rig.S.L[0]['state'] != 'look' or 'micrometer' not in rig.S.L[0]['why']:
+        bad.append(f'the slot is 0.03 mm deeper than typed: {why or "nobody notices"}')
+    why, rig, m = run('slips', 1, change=lambda rig: rig.w.lies.update(low=rig.w.lies['low'] + 0.008), when=40)
+    if 'moved in the jaws' not in why or m.chart:
+        bad.append(f'the ground bar slips by 0.008 mm: {why or "nobody notices"}')
+    n += 1
+    rig = T.Rig('Gauge')
+    rig.w.arm = 0.08
+    rig.add('bar', dict(list=q['work'][1][1], par=q['work'][1][2]))
+    rig.S.going = True
+    why = rig.run()
+    if rig.cell.m['Gauge'].chart or rig.S.L[0]['state'] != 'look' or 'from straight' not in rig.S.L[0]['why']:
+        bad.append(f'the arm runs 0.1 mm from straight: {why or "nobody notices"}')
     return n, bad
 
 
@@ -385,7 +549,7 @@ def queue():
     old = q['work']
     alu, steel = dict(metal='alu', part='a part'), dict(metal='steel', part='a part')
     q['work'] = [
-        *old[:2],
+        *old[:3],
         ['job 1', '', {}, 5.0, 5.0],
         ['job 2', NAME, steel, 5.0, 5.0],
         ['job 3', NAME, alu, 5.0, 5.0],
@@ -397,12 +561,18 @@ def queue():
         rig = T.Rig('Gauge')
         got = rig.S.first_line()
         L = [(r['name'], r['state']) for r in rig.S.L]
-        want = [('master rings', 'waits'), ('first piece', 'waits'), ('job 3', 'waits'), ('master rings', 'waits')]
+        want = [
+            ('master rings', 'waits'),
+            ('ground bar', 'waits'),
+            ('first piece', 'waits'),
+            ('job 3', 'waits'),
+            ('master rings', 'waits'),
+        ]
         want += [('job 4', 'waits'), ('job 6', 'waits'), ('job 5', 'refused'), ('job 1', 'refused'), ('job 2', 'waits')]  # fmt: skip
         if L != want:
             bad.append(f'the list has another order: {L}')
         why = {r['name']: r['why'] for r in rig.S.L if r['state'] == 'refused'}
-        if got['can'] != 7 or 'no list' not in why.get('job 1', '') or 'nobody has proved' not in why.get('job 5', ''):
+        if got['can'] != 8 or 'no list' not in why.get('job 1', '') or 'nobody has proved' not in why.get('job 5', ''):
             bad.append(f'the list says {got}, {why}')
         table(slim + made_up())
         rig, said = T.Rig('Gauge'), []
@@ -442,11 +612,25 @@ def real(folder, name):
         q['lists'].seen = {name: dict(sum=q['lists'].proof[name]['sum'], why='', narrow=False)}
         no = ' '.join(dict.fromkeys(r[9]['size'] for r in rows if 'size' in r[9]))
         par = dict(metal='steel' if name.endswith('s') else 'alu', part=name, sizes=no)
-        rig, why, deep, off = one(dict(simcell.LIES), dict(list=name, par=par), lambda rig: setattr(rig.w, 'tray', 2 if name.endswith('s') else 1))  # fmt: skip
+        want, mid = {}, lambda k: q['sizes'][k]['size'] + (q['sizes'][k]['low'] + q['sizes'][k]['high']) / 2
+        for r in rows:
+            if r[9].get('drawn'):
+                want.setdefault(q['sizes'][r[9]['size']]['kind'], {})[r[9]['size']] = mid(r[9]['size']) - r[9]['drawn']
+        mean = lambda k: sum(want[k].values()) / len(want[k]) if k in want else 0.0
+
+        def part(rig):
+            """In the middle of the limits of the plan, which is not always what the solid has."""
+            rig.w.tray = 2 if name.endswith('s') else 1
+            rig.w.size, rig.w.deeper = mean('bore') / 2, mean('depth')
+
+        rig, why, deep, off = one(dict(simcell.LIES), dict(list=name, par=par), part, measured(q))
     except ValueError as e:
         return 1, [f'{name}: {e}'], ''
     r = rig.S.L[-1]
-    return 1, [f'{name}: {why}'] if why or r['state'] != 'done' else [], f"{name}, {len(rows)} steps, {r['seconds'] / 60:.1f} minutes, depth {deep:.3f}, beside {off:.3f} mm. {r['why']}"  # fmt: skip
+    # sound parts: the cell judges all sizes of the plan itself, as far as the ground bar reaches
+    hand = [w for w in r['results'] if 'hand' in w and re.search(r'\(I\d+\)', w['what'])]
+    left = [w for w in hand if 'bar has not shown' not in w['why']]
+    return 1, [f"{name}: {why or r['why']}"] if why or r['state'] != 'done' or left else [], f"{name}, {len(rows)} steps, {r['seconds'] / 60:.1f} minutes, depth {deep:.3f}, beside {off:.3f} mm. {r['why']}"  # fmt: skip
 
 
 def work(job):
@@ -462,9 +646,16 @@ def main():
         L = sorted(p.stem for p in pathlib.Path(args[0]).glob('*.csv') if not p.stem.endswith('.pieces'))
         J = [('real', args[0], n) for n in L[:: max(1, len(L) // 20)]]
     else:
-        J = [('raised',), ('sizes',), ('joined', long), ('ways', long, 5), ('refused',), ('queue',)] + [
-            ('ways', True, 6)
-        ] * long
+        J = [
+            ('raised',),
+            ('sizes',),
+            ('flats',),
+            ('masters',),
+            ('joined', long),
+            ('ways', long, 5),
+            ('refused',),
+            ('queue',),
+        ] + [('ways', True, 6)] * long
     bad, n = [], 0
     with multiprocessing.get_context('spawn').Pool(3) as pool:
         for what, k, b, said, s in pool.imap_unordered(work, J):

@@ -844,6 +844,7 @@ def sequence(t, F, S, world):
         for n in re.findall(r'row (\d+) of screws', r['place'])
     }
     shut = {r['parts'] for r in F['open_points.csv'] if r['kind'] == 'no straight way in'}
+    there = {}  # part: the step after which it stands in the cell
     for n, r in enumerate(R, 1):
         say = lambda x: bad.append(f"sequence.csv step {r['step']} {r['part']}: {x}")
         if int(r['step']) != n:
@@ -881,6 +882,8 @@ def sequence(t, F, S, world):
                 for y in group:
                     team[y] = other
                 group = other
+        if 'the line' in group:
+            there.update((x, n) for x in group if x not in there)
         if (r['where'] == 'cell') != ('the line' in group):
             say(f"is at the {r['where']}, but it is not")
         if r['comes_from']:
@@ -928,6 +931,11 @@ def sequence(t, F, S, world):
         for x in filter(None, r['held_by'].split('; ')):
             hits = [q for q in t.held if f"{q['by']}: {q['how']}" == x and (q['part'] in names or q['by'] in names)]
             ties.update((q['part'], q['by'], q['how']) for q in hits)
+    for r in table(H / 'inputs/cell_order.csv'):
+        if fnmatch.fnmatchcase(t.name, r['cell']):
+            a, b = there.get(r['part'], 0), there.get(r['other'], 9**9)
+            if a <= b if r['rule'] == 'after' else a != b:
+                bad.append(f"sequence.csv: {r['part']} does not come {r['rule']} {r['other']}: {r['why']}")
     for p in t.items:
         if p.name not in team:
             bad.append(f'sequence.csv: {p.name} is never mounted')
@@ -1566,6 +1574,24 @@ def list_faults(t, F):
             q['comes_from'] = other.get(q['comes_from'], '')
 
     yield 'the parts come in from the wrong side', 'sequence', through
+
+    def hasty(F):
+        R = F['sequence.csv']
+        i, j = (next(n for n, r in enumerate(R) if r['part'] == x and r['where'] == 'cell') for x in after)
+        R.insert(j, R.pop(i))
+        for n, r in enumerate(R, 1):
+            r['step'] = str(n)
+
+    after = next(
+        (
+            (r['part'], r['other'])
+            for r in table(H / 'inputs/cell_order.csv')
+            if r['cell'] == t.name and r['rule'] == 'after'
+        ),
+        None,
+    )
+    if after:
+        yield 'a part goes in before the one that has to be there first', 'sequence', hasty
     yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'], tool='hex key 9')
 
     def blind(F):
