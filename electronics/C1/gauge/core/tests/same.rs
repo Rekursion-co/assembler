@@ -1,4 +1,4 @@
-//! The program and its twin `../program.py` have to agree on every number. `../chain.py` writes same.csv while it simulates a card with a touch from the side,
+//! The program and its twin `../program.py` have to agree on every number. `../chain.py` writes same.txt while it simulates a card with a touch from the side,
 //! a wild number, a broken wire, a push too far and silent sensors.
 
 use gauge_core::bus::{LONGEST, Then, frame};
@@ -10,7 +10,7 @@ fn bytes(hex: &str) -> Vec<u8> {
 
 #[test]
 fn the_same_numbers_as_the_simulation() {
-    let mut lines = include_str!("same.csv").lines();
+    let mut lines = include_str!("same.txt").lines();
     let v: Vec<i32> = lines.next().unwrap().split(',').skip(1).map(|x| x.parse().unwrap()).collect();
     let fixed = Constants {
         slope: std::array::from_fn(|a| std::array::from_fn(|k| v[3 * a + k])),

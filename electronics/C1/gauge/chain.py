@@ -1,7 +1,7 @@
 """The whole chain of the touch probe, calculated: ball, star of three arms, gauges, converter, program of the card, registers, driver of the control computer.
 
 The program of the card runs as its twin in program.py. The driver is the real one, design/Control/cellbus.py.
-python chain.py           works everything out and writes budget.csv, figures.csv, faults.csv, constants.csv, star.svg, core/tests/same.csv and the tables in README.md
+python chain.py           works everything out and writes budget.csv, figures.csv, faults.csv, constants.csv, star.svg, core/tests/same.txt and the tables in README.md
 python chain.py --check   says whether the saved files are old and whether every limit is met
 python chain.py --test    changes the program, the wiring and the probe in ways that are wrong. Each has to be noticed
 """
@@ -736,7 +736,7 @@ def work(t):
     files['figures.csv'] = table(['what', 'value', 'unit'], [(n, f'{v:.3g}', u) for n, v, u in figures])
     files['faults.csv'] = table(['fault', 'shown_as', 'most_ms', 'seen_after_ms'], check_faults(t, bad))
     bad += wiring(rows(HERE / 'wiring.csv'))
-    files['core/tests/same.csv'] = '\n'.join(','.join(map(str, r)) for r in vectors(t)) + '\n'
+    files['core/tests/same.txt'] = '\n'.join(','.join(map(str, r)) for r in vectors(t)) + '\n'
     files['star.svg'] = St.draw(t.q)
     wrong, sums = price(rows(HERE / 'price.csv'))
     bad += wrong
