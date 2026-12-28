@@ -301,6 +301,10 @@ def pieces(q, unit, lists):
         at = dict.fromkeys(A, 0.0)
         for r in q['lists'][name]:
             if r[7] == unit and r[3]:
+                for p in r[8]['points'][1:-1] if len(r) > 8 and r[8] and 'follow' in r[8] else ():
+                    new = at | dict(zip(r[8]['names'], p))
+                    out.append((tuple(at.values()), tuple(new.values())))
+                    at = new
                 new = at | {n: v for n, v in r[3].items() if n in A}
                 out.append((tuple(at.values()), tuple(new.values())))
                 at = new
@@ -391,6 +395,7 @@ class Maker:
         if row[1] != 'cutter' or not {'Gauge/X', 'Gauge/Y'} & row[3].keys() or 'Gauge/C' in row[3]:
             return None
         a, b = s.spot('cone', s.at), s.spot('cone', s.at | row[3])
+        first = lambda r: dict(zip(r[8]['names'], r[8]['points'][1])) if len(r) > 8 and r[8] else r[3]
         if row[2].startswith('hole '):
             return dict(h=b, hole=True)
         down = next((r for r in ahead[:1] if r[2].startswith('down ')), None)
@@ -400,7 +405,7 @@ class Maker:
         L = [(a, b)] if on[0] else []
         after = next((r for r in ahead if {'Gauge/X', 'Gauge/Y'} & r[3].keys()), None)
         if after and after[2].startswith('along'):
-            L.append((b, s.spot('cone', s.at | row[3] | after[3])))
+            L.append((b, s.spot('cone', s.at | row[3] | first(after))))
         T = [[round((q[i] - p[i]) / math.dist(p, q), 4) + 0.0 for i in (0, 1)] for p, q in L if math.dist(p, q) > 0.01]
         return (
             dict(h=b, along=T, **more) if L else None
@@ -607,6 +612,11 @@ class Maker:
                 m['low'] = s.spot('cone', s.at | to)
             if way:
                 m['way'] = way
+                if 'follow' in way:
+                    h = [s.spot('cone', s.at | dict(zip(way['names'], p))) for p in way['points']]
+                    to_ = [[round((b[i] - a[i]) / math.dist(a, b), 4) + 0.0 for i in (0, 1)] for a, b in zip(h, h[1:])]
+                    m['cuts'] = [dict(cut, h=p, along=to_[max(i - 1, 0) : i + 1]) for i, p in enumerate(h)]
+                    m['seconds'] = round(way_of(way).seconds, 3)
             elif 'feed' in m:
                 d = math.sqrt(sum((v - s.at[n]) ** 2 for n, v in to.items() if s.A[n]['unit'] == 'mm')) or max(abs(v - s.at[n]) for n, v in to.items())  # fmt: skip
                 m['seconds'] = max(m['seconds'], round(track.even_time(d, m['feed'], 400.0)[0], 3))
@@ -684,6 +694,7 @@ class Unit(R.Machine):
         s.lit = set()  # outputs that stay on only while the unit works
         s.tau = 0.0
         s.run = None  # the way that several axes go together just now
+        s.real = None  # the way along an edge, and the same way along the real edge
         s.re = None  # orders that come first after a stop
         s.re_new = True
         s.beam = None  # since when the head stands at this place with the beam on
@@ -833,6 +844,10 @@ class Unit(R.Machine):
     def way(s, m):
         """The way of a move. A milling program goes as much lower as the setter found the cutter shorter, a last cut as much deeper as the person measured too much."""
         w = m['way']
+        if 'follow' in w:
+            if s.real is None or s.real[0] is not w:  # after a new start of the program: the faces are in the record
+                s.real = w, w | dict(points=[list(s.follow(m, i).values()) for i in range(len(w['points']))])
+            return way_of(s.real[1])
         return way_of(w, -s.marks[-1] if w.get('zero') and s.marks else 0.0)
 
     def planned(s, job, k):
@@ -1319,37 +1334,44 @@ class Unit(R.Machine):
 
     def found(s, to, m):
         """The cutter follows the edge that the ball has found."""
-        c = m.get('cut')
-        if s.job == R.BY_HAND or not (c or 'low' in m):
+        if s.job == R.BY_HAND or not ('cut' in m or 'low' in m):
             return to
-        try:
-            if 'low' in m:  # the ring does not touch the part, so the arm sets how deep the cone cuts
-                z = lie.under(s.lows, m['low'], s.stand('high'), s.q['stand']['straight'])
-                to = to | {'Gauge/Z': round(s.planned(s.job, s.k + 1)['Gauge/Z'] + z, 4)}
-        except lie.Beside as e:
-            s.latch = str(e)
-            return to
-        if not c:
-            return to
-        sure = bool(getattr(s.bus, 'cal', {}).get('place'))
-        if not sure and not s.first:
+        if 'cut' in m and not getattr(s.bus, 'cal', {}).get('place') and not s.first:
             s.first = True
             s.latch = 'Nobody has measured a first piece, so nobody knows how exactly cutter and ball stand. Go on only with a test block, then measure it: python cellbench.py Gauge first'
             return to
         try:
-            P = s.q['stand']  # the ring wears, and that only ever makes a chamfer wider: so a little less than drawn
-            x, y = lie.aside(s.faces, c, P['apart'], P['straight'], sure, P['wide'] - P['aim'] if sure else 0.0)
+            if 'cuts' not in m:
+                return to | s.follow(m)
+            s.real = None  # the ball may have found more since then
+            return to | dict(zip(m['way']['names'], s.way(m).points[-1]))
         except lie.Beside as e:
             s.latch = str(e)
             return to
-        s.aside = max(s.aside, math.hypot(x, y))
-        if lie.blind(s.faces, c, s.q['stand']['apart']):
-            s.unseen.add(s.k)
-        x, y = lie.turn(x, y, s.goal['Gauge/C'])
-        cone = s.stand('cone')
-        # the cone stands still, so the hand goes the other way. Y counts against y of the room
-        at = {'Gauge/X': m['to']['Gauge/X'] - x + cone[0], 'Gauge/Y': m['to']['Gauge/Y'] + y + cone[1]}
-        return to | {n: round(v, 4) for n, v in at.items()}
+
+    def follow(s, m, i=None):
+        """Where the arm has to stand so that the cone meets the real edge. i: at this point of a way along it."""
+        P, to, c, low = s.q['stand'], m['to'], m.get('cut'), m.get('low')
+        plan = s.planned(s.job, s.k + 1)
+        if i is not None:
+            to = plan = dict(zip(m['way']['names'], m['way']['points'][i]))
+            c = m['cuts'][i]
+            low = low and c['h']
+        out = {n: to[n] for n in ('Gauge/X', 'Gauge/Y', 'Gauge/Z') if n in to}
+        if low:  # the ring does not touch the part, so the arm sets how deep the cone cuts
+            out['Gauge/Z'] = round(plan['Gauge/Z'] + lie.under(s.lows, low, s.stand('high'), P['straight']), 4)
+        if c:
+            sure = bool(getattr(s.bus, 'cal', {}).get('place'))
+            # the ring wears, and that only ever makes a chamfer wider: so a little less than drawn
+            x, y = lie.aside(s.faces, c, P['apart'], P['straight'], sure, P['wide'] - P['aim'] if sure else 0.0)
+            s.aside = max(s.aside, math.hypot(x, y))
+            if lie.blind(s.faces, c, P['apart']):
+                s.unseen.add(s.k)
+            x, y = lie.turn(x, y, s.goal['Gauge/C'])
+            cone = s.stand('cone')
+            # the cone stands still, so the hand goes the other way. Y counts against y of the room
+            out |= {'Gauge/X': round(to['Gauge/X'] - x + cone[0], 4), 'Gauge/Y': round(to['Gauge/Y'] + y + cone[1], 4)}
+        return out
 
     def _held(s, r, new):
         """The pads have had the part, and the jaws have it again."""
@@ -1618,7 +1640,13 @@ class Unit(R.Machine):
         if s.k == 0 and (s.spec or {}).get('route'):
             a = s.ways.snap(a, s.slack)
             b = a | {n: z for n, z in to.items() if n in a}
-        if 'way' in m:
+        if 'cuts' in m:
+            P = [a | dict(zip(m['way']['names'], p)) for p in m['way']['points']]
+            on = Ways(list(a), [(tuple(p.values()), tuple(q.values())) for p, q in zip(P, P[1:])])
+            tight = dict.fromkeys(a, TIGHT)
+            if on.snap(a, dict.fromkeys(a, lie.SHIFT + 0.4)) is None or not all(s.ways.free(p, q, tight) for p, q in zip(P, P[1:])):  # fmt: skip
+                return f"{m['what']}: this way was never played on the computer, the job must not run"
+        elif 'way' in m:
             box = [m['way']['room']] if 'room' in m['way'] else s.rooms
             if not box or not all(
                 inside(p, box) for p in (a, b, *(dict(zip(s.way(m).names, p)) for p in s.way(m).points))

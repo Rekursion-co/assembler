@@ -537,6 +537,12 @@ class World:
             off = math.hypot(v - v0 - x, u - u0 - y)
         elif m.moving:
             v1, u1 = s.from_hand('cone', m.planned(m.job, m.k + 1))
+            if 'cuts' in L[m.k]:  # one way of many pieces: the one on which it is just now
+                if not m.run:
+                    return
+                P, i = L[m.k]['way'], min(bisect.bisect(m.run.t, m.run.now), len(m.run.t) - 1)
+                a = [a | dict(zip(P['names'], p)) for p in P['points'][i - 1 : i + 1]]
+                (v0, u0), (v1, u1), a = s.from_hand('cone', a[0]), s.from_hand('cone', a[1]), a[0]
             x, y = s.moved(m.k, v, u, False)
             n = u1 - u0, v0 - v1  # square to the way, away from the part
             k = math.copysign(1 / math.hypot(*n), n[0] * (v0 + v1) + n[1] * (u0 + u1))
