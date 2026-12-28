@@ -48,22 +48,22 @@ W Tray code 2,XsensorsC,Tray code 2,2,0.34,3.9,,1 when the tray for turning alum
 W Coolant flow,XsensorsC,Coolant flow,2,0.34,3.3,,1 while coolant flows
 W Coolant level,XsensorsC,Coolant level,2,0.34,3.7,,1 while there is enough coolant
 W Turret pin sensor,XsensorsC,Turret pin sensor,3,0.34,4.6,,1 when the pin stands in its hole
-W Seal air,XvalvesC,Seal air,2,0.5,4.2,,open
+W Seal air,XvalvesC,Seal air,2,0.5,4.5,,open
 W Work light,XoutputsC,Work light,2,0.5,4.3,,light
 WB Hatch lock,XA,Hatch lock,5,0.5,4.0,,"Hatch lock, channel 1"
 WB Hatch 2 lock,XA,Hatch 2 lock,5,0.5,3.8,,"Hatch 2 lock, channel 1"
 WB Hatch 3 lock,XA,Hatch 3 lock,5,0.5,3.5,,"Hatch 3 lock, channel 1"
-WB Small wheel switch,XA,Small wheel switch,4,0.5,4.2,,"Small wheel switch, channel 1"
+WB Small wheel switch,XA,Small wheel switch,4,0.5,4.4,,"Small wheel switch, channel 1"
 WB Wheel speed sensor 1,A14,Wheel speed sensor 1,3,0.34,4.2,,Wheel speed sensor 1
 WB Wheel speed sensor 2,A14,Wheel speed sensor 2,3,0.34,4.2,,Wheel speed sensor 2
-WO Open button,XA,Open button,2,0.5,4.0,,open button not pressed
-WO Open button 2,XA,Open button 2,2,0.5,3.8,,open button not pressed
-WO Open button 3,XA,Open button 3,2,0.5,3.5,,open button not pressed
-WY Open button,XA,Open button,2,0.5,4.0,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WO Open button,XA,Open button,2,0.5,3.9,,open button not pressed
+WO Open button 2,XA,Open button 2,2,0.5,3.6,,open button not pressed
+WO Open button 3,XA,Open button 3,2,0.5,3.3,,open button not pressed
+WY Open button,XA,Open button,2,0.5,3.9,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
 WY Hatch lock,XA,Hatch lock,1,0.5,4.0,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch lock, alone in a cable with earthed screen"
-WY Open button 2,XA,Open button 2,2,0.5,3.8,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Open button 2,XA,Open button 2,2,0.5,3.6,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
 WY Hatch 2 lock,XA,Hatch 2 lock,1,0.5,3.8,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch 2 lock, alone in a cable with earthed screen"
-WY Open button 3,XA,Open button 3,2,0.5,3.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
+WY Open button 3,XA,Open button 3,2,0.5,3.3,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","current for the solenoids: contactors, button, two relays, then a cable of its own"
 WY Hatch 3 lock,XA,Hatch 3 lock,1,0.5,3.5,"yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock","solenoid of Hatch 3 lock, alone in a cable with earthed screen"
 WR,XA,Reset button,2,0.5,4.0,,reset
 WPE cell frame,cell frame,PE,1,6,1.3,,earth

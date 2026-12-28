@@ -304,8 +304,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 303,X1,11,M3,7,cabinet,blue,0.5,0.5,24,0.02,0.0,no,1 while water flows
 304,Xoutputs,2.2,Work light,+,W Work light,core 1,0.5,1.7,24,0.42,0.23,no,light
 305,Work light,-,M3,11,W Work light,core 2,0.5,1.7,24,0.42,0.23,no,light
-306,Xvalves,3.2,Air vent,+,W Air vent,core 1,0.5,1.5,24,0.13,0.06,yes,"open while both contactors are in, vents in a stop"
-307,Air vent,-,X0,11.1,W Air vent,core 2,0.5,1.5,24,0.13,0.06,yes,"open while both contactors are in, vents in a stop"
+306,Xvalves,3.2,Air vent,+,W Air vent,core 1,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
+307,Air vent,-,X0,11.1,W Air vent,core 2,0.5,1.6,24,0.13,0.07,yes,"open while both contactors are in, vents in a stop"
 308,A11,13,XA,25,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Pallet hatch lock, channel 1"
 309,XA,25,Pallet hatch lock,door 1,WB Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
 310,Pallet hatch lock,door 2,XA,26,WB Pallet hatch lock,core 2,0.5,4.9,24,0.12,0.2,yes,"Pallet hatch lock, channel 1"
@@ -323,10 +323,10 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 322,Chip hatch lock,bolt 2,XA,32,WB Chip hatch lock,core 4,0.5,5.5,24,0.12,0.22,yes,"Chip hatch lock, channel 2"
 323,XA,32,A11,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Chip hatch lock, channel 2"
 324,X24B,+,XA,33,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-325,XA,33,Open button,11,WO Open button,core 1,0.5,4.9,24,0.12,0.2,yes,open button not pressed
-326,Open button,12,XA,34,WO Open button,core 2,0.5,4.9,24,0.12,0.2,yes,open button not pressed
-327,XA,34,Open button 2,11,WO Open button 2,core 1,0.5,5.5,24,0.12,0.22,yes,open button not pressed
-328,Open button 2,12,XA,35,WO Open button 2,core 2,0.5,5.5,24,0.12,0.22,yes,open button not pressed
+325,XA,33,Open button,11,WO Open button,core 1,0.5,5.0,24,0.12,0.2,yes,open button not pressed
+326,Open button,12,XA,34,WO Open button,core 2,0.5,5.0,24,0.12,0.2,yes,open button not pressed
+327,XA,34,Open button 2,11,WO Open button 2,core 1,0.5,5.2,24,0.12,0.21,yes,open button not pressed
+328,Open button 2,12,XA,35,WO Open button 2,core 2,0.5,5.2,24,0.12,0.21,yes,open button not pressed
 329,XA,35,A13,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
 330,A11,5,K21,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K21
 331,K21,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K21
@@ -345,14 +345,14 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 344,K22,22,K23,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 345,K23,24,K24,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 346,K24,24,XA,36,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-347,XA,36,Open button,13,WY Open button,core 1,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-348,Open button,14,XA,37,WY Open button,core 2,0.5,4.9,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+347,XA,36,Open button,13,WY Open button,core 1,0.5,5.0,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+348,Open button,14,XA,37,WY Open button,core 2,0.5,5.0,24,0.12,0.2,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 349,XA,37,Pallet hatch lock,E1,WY Pallet hatch lock,core 1,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, alone in a cable with earthed screen"
 350,Pallet hatch lock,E2,XA,38,WB Pallet hatch lock,core 5,0.5,4.9,24,0.12,0.2,yes,"solenoid of Pallet hatch lock, zero"
 351,XA,38,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Pallet hatch lock, zero"
 352,XA,36,XA,39,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
-353,XA,39,Open button 2,13,WY Open button 2,core 1,0.5,5.5,24,0.12,0.22,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-354,Open button 2,14,XA,40,WY Open button 2,core 2,0.5,5.5,24,0.12,0.22,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+353,XA,39,Open button 2,13,WY Open button 2,core 1,0.5,5.2,24,0.12,0.21,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+354,Open button 2,14,XA,40,WY Open button 2,core 2,0.5,5.2,24,0.12,0.21,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 355,XA,40,Chip hatch lock,E1,WY Chip hatch lock,core 1,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, alone in a cable with earthed screen"
 356,Chip hatch lock,E2,XA,41,WB Chip hatch lock,core 5,0.5,5.5,24,0.12,0.22,yes,"solenoid of Chip hatch lock, zero"
 357,XA,41,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Chip hatch lock, zero"

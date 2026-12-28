@@ -117,8 +117,8 @@ no,name,group,make,material,size,kg,usd,note
 116,Ring nut bar 2,base,bar,S275,6x9.5x45.8,0.0205,,"two threads M3, black"
 117,Gland nut bar,base,bar,S275,6x42x12,0.0237,,"two threads M3, black"
 118,Gland nut bar 2,base,bar,S275,6x42x12,0.0237,,"two threads M3, black"
-119,Cable gland,base,print,POM-C,12x23x156,0.0555,,"black, two halves with 12 holes in their seam, the first one with 5 more. One cable in each, foam rubber round it"
-120,Cable gland 2,base,print,POM-C,12x23x156,0.0571,,"black, two halves with 12 holes in their seam, the first one with 5 more. One cable in each, foam rubber round it"
+119,Cable gland,base,print,POM-C,12x23x156,0.0549,,"black, two halves with 12 holes in their seam, the first one with 6 more. One cable in each, foam rubber round it"
+120,Cable gland 2,base,print,POM-C,12x23x156,0.0571,,"black, two halves with 12 holes in their seam, the first one with 6 more. One cable in each, foam rubber round it"
 121,Door leaf,door,sheet,EN AW-5754,256x3.1x164,0.1701,,slides up in front of the frame. Its folded upper edge closes the gap for the light. Matt black paint
 122,Door guide,base,print,POM-C,6x8x355,0.024,,black
 123,Door guide 2,base,print,POM-C,6x8x355,0.024,,black

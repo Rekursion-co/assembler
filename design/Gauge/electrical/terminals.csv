@@ -3,13 +3,13 @@ F1,1,cells cabinet,fuses of 24 V that stays on,93,24 V for drives
 F1,2,cells cabinet,fuses of 24 V that stays on,134 139,24 V for modules
 F1,3,cells cabinet,fuses of 24 V that stays on,202,24 V of Fan drive
 F1,4,cells cabinet,fuses of 24 V that stays on,214,24 V of Air pump motor drive
-F1,5,cells cabinet,fuses of 24 V that stays on,226,24 V for outputs
-F1,6,cells cabinet,fuses of 24 V that stays on,231,24 V for sensors
+F1,5,cells cabinet,fuses of 24 V that stays on,235,24 V for outputs
+F1,6,cells cabinet,fuses of 24 V that stays on,240,24 V for sensors
 F1,bar,cells cabinet,fuses of 24 V that stays on,91,24 V of G1
 F2,1,cells cabinet,fuses of 24 V that a stop cuts,43,24 V for brakes
 F2,2,cells cabinet,fuses of 24 V that a stop cuts,176,24 V of Cutter motor drive
 F2,3,cells cabinet,fuses of 24 V that a stop cuts,189,24 V of Brush motor drive
-F2,4,cells cabinet,fuses of 24 V that a stop cuts,242,24 V for valves
+F2,4,cells cabinet,fuses of 24 V that a stop cuts,226,24 V for valves
 F2,bar,cells cabinet,fuses of 24 V that a stop cuts,41,24 V of G2
 F3,1,cells cabinet,fuses of 48 V,26,48 V of U1
 F3,2,cells cabinet,fuses of 48 V,88,48 V of U2
@@ -59,13 +59,13 @@ X0C,6,cells cabinet,zero of 24 V in the cells cabinet,146 150,supply of M4
 X0C,7,cells cabinet,zero of 24 V in the cells cabinet,154 158,supply of M6
 X0C,8,cells cabinet,zero of 24 V in the cells cabinet,177 190,"24 V of Cutter motor drive, zero"
 X0C,9,cells cabinet,zero of 24 V in the cells cabinet,203 215,"24 V of Fan drive, zero"
-X1C,1,cells cabinet,signals from the field,238 239,C
-X1C,2,cells cabinet,signals from the field,248 249,1 above 1.5 bar
-X1C,3,cells cabinet,signals from the field,251 252,1 while the fan draws air through the cassette
-X1C,4,cells cabinet,signals from the field,254 255,1 when the cassette for aluminium is in
-X1C,5,cells cabinet,signals from the field,257 258,1 when the cassette for steel is in
-X1C,6,cells cabinet,signals from the field,264 265,C
-X1C,7,cells cabinet,signals from the field,267 268,C
+X1C,1,cells cabinet,signals from the field,247 248,C
+X1C,2,cells cabinet,signals from the field,252 253,1 above 1.5 bar
+X1C,3,cells cabinet,signals from the field,255 256,1 while the fan draws air through the cassette
+X1C,4,cells cabinet,signals from the field,258 259,1 when the cassette for aluminium is in
+X1C,5,cells cabinet,signals from the field,261 262,1 when the cassette for steel is in
+X1C,6,cells cabinet,signals from the field,268 269,C
+X1C,7,cells cabinet,signals from the field,271 272,C
 XA,75,cells cabinet,strip of the safety circuit,275 276,"Lock, channel 1"
 XA,76,cells cabinet,strip of the safety circuit,277 278,"Lock, channel 1"
 XA,77,cells cabinet,strip of the safety circuit,279 280,"Lock, channel 2"
@@ -97,12 +97,12 @@ Xmodules,1,cabinet,"24 V, group modules",139 141,24 V for modules
 XmodulesC,1,cells cabinet,"24 V, group modules",134 135,24 V for modules
 XmodulesC,2,cells cabinet,"24 V, group modules",145 149,supply of M4
 XmodulesC,3,cells cabinet,"24 V, group modules",153 157,supply of M6
-XoutputsC,1,cells cabinet,"24 V, group outputs",226 227,24 V for outputs
-XoutputsC,2,cells cabinet,"24 V, group outputs",240 273,run
-XsensorsC,1,cells cabinet,"24 V, group sensors",231 232,24 V for sensors
-XsensorsC,2,cells cabinet,"24 V, group sensors",234 237,1 while both contactors of the cell are closed
-XsensorsC,3,cells cabinet,"24 V, group sensors",247 250,1 above 1.5 bar
-XsensorsC,4,cells cabinet,"24 V, group sensors",253 256,1 when the cassette for aluminium is in
-XsensorsC,5,cells cabinet,"24 V, group sensors",263 266,C
-XvalvesC,1,cells cabinet,"24 V, group valves",242 243,24 V for valves
-XvalvesC,2,cells cabinet,"24 V, group valves",245,open
+XoutputsC,1,cells cabinet,"24 V, group outputs",235 236,24 V for outputs
+XoutputsC,2,cells cabinet,"24 V, group outputs",249 273,run
+XsensorsC,1,cells cabinet,"24 V, group sensors",240 241,24 V for sensors
+XsensorsC,2,cells cabinet,"24 V, group sensors",243 246,1 while both contactors of the cell are closed
+XsensorsC,3,cells cabinet,"24 V, group sensors",251 254,1 above 1.5 bar
+XsensorsC,4,cells cabinet,"24 V, group sensors",257 260,1 when the cassette for aluminium is in
+XsensorsC,5,cells cabinet,"24 V, group sensors",267 270,C
+XvalvesC,1,cells cabinet,"24 V, group valves",226 227,24 V for valves
+XvalvesC,2,cells cabinet,"24 V, group valves",229,open

@@ -807,6 +807,7 @@ def traps(c, d, east, front):
         bores.append(rod('x', 145, round(z + 4.3 + wide / 2, 1), wide / 2, 4639, 4652))
         z += 4.3 + wide
     bores += [rod('x', 134, 1082 + 24 * i, 2.5, 4639, 4652) for i in range(5)]  # thin cables without a plug
+    bores.append(rod('x', 134, 1067.5, 3.2, 4639, 4652))  # cable of a switch, it has no plug either
     bars = [
         c.add(
             'Gland nut bar',
@@ -826,7 +827,7 @@ def traps(c, d, east, front):
             'print',
             'POM-C',
             cut=[b for b in bores if y0 <= b[2] + b[7] and b[2] - b[7] <= y1],
-            note='black, two halves with 12 holes in their seam, the first one with 5 more. One cable in each, foam rubber round it',
+            note='black, two halves with 12 holes in their seam, the first one with 6 more. One cable in each, foam rubber round it',
         )
         for z, bar in zip((1057, 1203), bars):
             c.screw('M3', 16, (4651.5, (y0 + y1) / 2, z), (-1, 0, 0), [g, east, bar], sink=3)

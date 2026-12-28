@@ -44,13 +44,14 @@ All other cables come up in the nearest riser behind the shelf and run along the
 | 1093.6 | 7.0 | seam | WM Cut Y motor | 6.8 | 4 x 0.75 mm2 |
 | 1104.9 | 7.0 | seam | WM Feed motor | 6.8 | 4 x 0.75 mm2 |
 | 1116.2 | 7.0 | seam | WM Stacker motor | 6.8 | 4 x 0.75 mm2 |
-| 1127.2 | 6.4 | seam | W Stacker lift | 6.2 | 5 x 0.5 mm2 |
-| 1137.9 | 6.4 | seam | WE Cut X motor | 6.0 | 6 x 0.14 mm2 |
-| 1148.6 | 6.4 | seam | WE Cut Y motor | 6.0 | 6 x 0.14 mm2 |
-| 1159.3 | 6.4 | seam | WE Feed motor | 6.0 | 6 x 0.14 mm2 |
-| 1170.0 | 6.4 | seam | WE Stacker motor | 6.0 | 6 x 0.14 mm2 |
+| 1127.2 | 6.4 | seam | WE Cut X motor | 6.0 | 6 x 0.14 mm2 |
+| 1137.9 | 6.4 | seam | WE Cut Y motor | 6.0 | 6 x 0.14 mm2 |
+| 1148.6 | 6.4 | seam | WE Feed motor | 6.0 | 6 x 0.14 mm2 |
+| 1159.3 | 6.4 | seam | WE Stacker motor | 6.0 | 6 x 0.14 mm2 |
+| 1170.0 | 6.4 | seam | WB Laser cover switch | 5.7 | 4 x 0.5 mm2 |
 | 1180.7 | 6.4 | seam | WB Scrap drawer switch | 5.7 | 4 x 0.5 mm2 |
 | 1190.9 | 5.4 | seam | W Camera | 5.0 | USB |
+| 1067.5 | 6.4 | first | W Stacker lift | 6.2 | 5 x 0.5 mm2 |
 | 1082.0 | 5.0 | first | W Laser head | 4.8 | 3 x 0.34 mm2 |
 | 1106.0 | 5.0 | first | W Stacker turn home | 4.8 | 3 x 0.34 mm2 |
 | 1130.0 | 5.0 | first | W Stacker magnet | 4.8 | 2 x 0.75 mm2 |
@@ -97,4 +98,5 @@ These signals are not part of the safety circuit. The program reads them before 
 - The air tank stays under pressure in a stop, because it feeds two cells. Empty it at its drain before any work on the air.
 - The switch of the scrap drawer stands on a foot behind the drawer, its magnet 6 mm in front of it on the back of the drawer. The maker allows 8 mm for a sure contact, but the drawer is steel behind the magnet: try it. The switch does not see whether the front of the drawer is on it. Two screws hold the front and need a hex key: never run the laser without it.
 - The black hose of 8 mm for the cutting air, and the cables of camera and switches: take the outside of the bought ones before the cable gland is printed.
+- The switches at leaf and roof stand still, each with its magnet 6 mm above it. Both magnets sit on aluminium, but steel sheet is near: lift leaf and roof slowly and see the switch open before light can come out.
 - Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.

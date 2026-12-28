@@ -65,4 +65,6 @@ These signals are not part of the safety circuit. The program reads them before 
 - Turn the wheel by hand through one turn and look at both speed sensors: at least one of them has to see metal in every position. Set each 1.2 mm from the teeth.
 - Drive the wheel to 5 % above each limit on purpose, with the hatches locked, and see the power go.
 - The same as at the mill: one lock at each hatch, no second switch, and the radius actuator as its key.
+- The switch at the spindle sees only the magnet, not the wheel behind it. The magnet belongs into the cover of the small wheel for good, and this cover must not fit over the large wheel. Only the back of this cover is drawn.
+- Bend the nozzle by hand until the coolant meets the wheel just above the work. Then keep it as drawn, left of the wheel and with its long part level: when the spindle stands up, it passes the nozzle by only a few millimetres.
 - Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.
