@@ -222,8 +222,12 @@ def one(lies=None, spec=SPEC, before=None, rig=None):
     before and before(rig)
     rig.add('job', spec)
     why = rig.run() or rig.S.L[-1]['why'] * (rig.S.L[-1]['state'] == 'refused')
-    far = lambda q: max((abs(v) for x in q.values() for v in x), default=9.0)
-    return rig, why, far(rig.w.deep), far(rig.w.offs)
+    P = rig.cell.q['stand']
+    out = (
+        P['wide'] - P['aim']
+    )  # so much farther from a touched edge than drawn, on purpose. Where nobody has touched it stays as drawn
+    far = lambda q, more: max((max(-lo, hi - more) for lo, hi in q.values()), default=9.0)
+    return rig, why, far(rig.w.deep, 0.0), far(rig.w.offs, out)
 
 
 def raised():

@@ -1184,6 +1184,8 @@ def lying(part):
     """The cutter follows the real edge: parts that lie beside their place, both ways round, and programs that count wrongly, which have to spoil the chamfer here."""
     bad, n = [], 0
     aside, touched = lie.aside, cells.Maker.touched
+    P = cells.load('Gauge')['stand']
+    out = P['wide'] - P['aim']  # so much farther from a touched edge than drawn, on purpose
 
     def swapped(m, r, row):
         f = touched(m, r, row)
@@ -1196,7 +1198,7 @@ def lying(part):
         ):  # fmt: skip
             n += 1
             rig, why, (lo, hi) = piece(lies)
-            if why or max(-lo, hi) > 0.03:
+            if why or not out - 0.03 < lo <= hi < out + 0.03:
                 bad.append(f'Gauge, a part with {lies}: {why}, the cone ran {lo:+.3f} to {hi:+.3f} mm beside its place')
         return n, bad
     if part == 'first':
@@ -1222,10 +1224,10 @@ def lying(part):
             if (n_, round(c)) in name:
                 off.setdefault(name[n_, round(c)], sum(rig.w.offs[k]) / 2)
         told = dict(high=3.0 + simcell.HIGH, ball=got.get('ball beside its place'), shown=got.get('length'), length=0.0) | {k: round((0.3 - v) / 0.05) * 0.05 for k, v in off.items()}  # fmt: skip
-        out = cellbench.first(has, lambda kind, text, *more: told.get(more[0]) if more else None, 0.08, 3.0)
+        told_ = cellbench.first(has, lambda kind, text, *more: told.get(more[0]) if more else None, P)
         want = dict(ball=simcell.STAR, cone=simcell.CONE)
-        if why or out or any(abs(a - b) > 0.03 for k in want for a, b in zip(has['place'][k], want[k])):
-            bad.append(f'Gauge, first piece: {why} {out} found {has.get("place")}, it is {want}, told {told}')
+        if why or told_ or any(abs(a - b) > 0.03 for k in want for a, b in zip(has['place'][k], want[k])):
+            bad.append(f'Gauge, first piece: {why} {told_} found {has.get("place")}, it is {want}, told {told}')
         fair = dict(high=3.3, ball=0.0, shown=0.0, length=0.0) | dict.fromkeys(
             ('side near', 'side far', 'end near', 'end far'), 0.3
         )
@@ -1242,11 +1244,11 @@ def lying(part):
         ):  # fmt: skip
             n += 1
             old = {}
-            if not cellbench.first(old, lambda kind, text, *more_: (fair | more).get(more_[0]) if more_ else None, 0.08, 3.0) or old:  # fmt: skip # noqa: B023
+            if not cellbench.first(old, lambda kind, text, *more_: (fair | more).get(more_[0]) if more_ else None, P) or old:  # fmt: skip # noqa: B023
                 bad.append(f'Gauge, first piece, not noticed: {what}')
         rig.B.cal = rig.B.cal | has
         _, why, (lo, hi) = piece({}, rig=rig)
-        if why or max(-lo, hi) > 0.06:  # the loupe reads to 0.05 mm
+        if why or max(out - lo, hi - out) > 0.06:  # the loupe reads to 0.05 mm
             bad.append(f'Gauge, after the first piece: {why}, the cone ran {lo:+.3f} to {hi:+.3f} mm beside its place')
         return n, bad
     try:

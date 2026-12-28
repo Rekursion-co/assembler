@@ -146,7 +146,7 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 2. The cell stops before the first cut and says that nobody has measured a first piece. Press *Go on*.
 3. When it is done, note what the page says: length, and ball beside its place. Measure the length of the plate and four chamfers. Measure with a dial gauge on the tool plate how much higher than the ball the ring round the cone stands while nothing presses on it. Drawn are 3 mm, and the stop of its slide has to let it stand 0.1 to 0.5 mm higher: 0.3 is right.
 4. `python cellbench.py Gauge first` asks for these eight numbers and writes them down.
-5. Cut a second plate. All chamfers have to be 0.2 to 0.4 mm wide.
+5. Cut a second plate. All chamfers have to be 0.2 to 0.4 mm wide. The program now aims at 0.28 and not at the drawn 0.30, because the ring under the cone wears, and that only ever makes a chamfer wider.
 
 From then on the cutter follows the edges that the ball has found. A part that lies more than 0.6 mm or 0.3 degrees beside its place stops the job, and so does a ball that no longer stands where the first piece has found it. *Ways along edges that nobody has touched* in the results means that these chamfers went by the drawing: look at them.
 

@@ -649,15 +649,19 @@ class CellBench(bench.Bench):
 
 
 # --- the first piece of the gauge cell ---
-WIDE = 0.3  # mm, the chamfer of the drawing: cone_mm less beside_mm in design/Gauge/inputs/process.csv
 FAR = 0.4  # mm that cutter or ball may stand beside their places. More is no tolerance but a mistake
 
 
-def first(has, ask, straight, over):
+def first(has, ask, P):
     """What a person has measured at the first piece, and what the page says about it. Nothing moves here. The faults, empty when has['place'] is new.
     A cutter that stands beside its place makes the chamfer wider where the part looks to one side and narrower where it looks to the other.
     The ball touches both ends from the same side, so its error along Y shows as length. Along X the program sees it by itself.
+    P: what cells.json knows about the places of hand, ball and cutter.
     """
+    straight, over = P['straight'], P['over']
+    want = (
+        P['aim'] if has.get('place') else P['wide']
+    )  # a piece that was cut with known places is a little narrower on purpose
     ask('read_first', 'The part lies in the second tray, turned over. Turn it back so that its R is on the right again and its end near the R looks to you. All chamfers that are asked for now run round the side that lies below. Then Enter')  # fmt: skip
     say = 'How wide is the chamfer {}, seen along the lower side of the part? A measuring loupe, to 0.05 mm'
     q = {
@@ -676,9 +680,9 @@ def first(has, ask, straight, over):
     if None in q.values():
         return ['a number is missing: nothing was changed']
     w = {k: v for k, v in q.items() if k[:4] in ('side', 'end ')}
-    bad = [f'chamfer at the {k}: {v:g} mm. The cone does not reach there, or it cuts far too deep: look at its height and at its ring' for k, v in w.items() if not 0.0 < v < 2 * WIDE]  # fmt: skip
-    if not bad and abs(sum(w.values()) / 4 - WIDE) > 0.1 + abs(q['length'] - q['shown']) / 4:
-        bad.append(f'the chamfers are {sum(w.values()) / 4:.2f} mm wide on average and not {WIDE:g}: the ring under the cone stands at the wrong height')  # fmt: skip
+    bad = [f'chamfer at the {k}: {v:g} mm. The cone does not reach there, or it cuts far too deep: look at its height and at its ring' for k, v in w.items() if not 0.0 < v < 2 * want]  # fmt: skip
+    if not bad and abs(sum(w.values()) / 4 - want) > 0.1 + abs(q['length'] - q['shown']) / 4:
+        bad.append(f'the chamfers are {sum(w.values()) / 4:.2f} mm wide on average and not {want:g}: the ring under the cone stands at the wrong height')  # fmt: skip
     if abs(w['end near'] - w['end far']) > 2 * straight:
         bad.append('the chamfers of the two ends differ by more than the program can leave: measure again, or the part has moved in the jaws')  # fmt: skip
     high = round(q['high'] - over, 3)
@@ -689,7 +693,7 @@ def first(has, ask, straight, over):
     old = has.get('place') or dict(ball=(0.0, 0.0), cone=(0.0, 0.0))
     y = (q['length'] - q['shown']) / 2
     ball = old['ball'][0] + q['ball'], old['ball'][1] + y
-    cone = old['cone'][0] - (w['side near'] - w['side far']) / 2, old['cone'][1] + y + WIDE - (w['end near'] + w['end far']) / 2  # fmt: skip
+    cone = old['cone'][0] - (w['side near'] - w['side far']) / 2, old['cone'][1] + y + want - (w['end near'] + w['end far']) / 2  # fmt: skip
     if max(map(abs, ball + cone)) > FAR:
         return [f'ball {ball[0]:+.2f} {ball[1]:+.2f}, cutter {cone[0]:+.2f} {cone[1]:+.2f} mm beside their drawn places: that is too much, somebody has to set them']  # fmt: skip
     has['place'] = dict(ball=[round(v, 4) for v in ball], cone=[round(v, 4) for v in cone], high=high, at=STAMP())
@@ -1221,7 +1225,7 @@ def main():
     if a == ['Gauge', 'first']:
         f, has = H / 'bench_Gauge.json', cellbus.bench('Gauge')
         q = cells.load('Gauge')['stand']
-        bad = first(has, asking, q['straight'], q['over'])
+        bad = first(has, asking, q)
         if not bad:
             f.write_text(json.dumps(has, indent=1, ensure_ascii=False), encoding='utf-8')
         print(*(bad or [f"ball {has['place']['ball']}, cutter {has['place']['cone']} mm beside their drawn places. Cut a second piece and measure it again: all chamfers have to be 0.2 to 0.4 mm"]), sep='\n')  # fmt: skip
