@@ -274,7 +274,7 @@ class CellBus:
 # Springs under the work of the motor cell that stand under load (design/Motors). bends: N for each mm that press and screw give way, assumed until the bench test has found it.
 SPRING = dict(
     Press=dict(axis='press/Press Z', what='hot plate down', up='hot plate up', load=2400.0, rate=720.0, switch=0.25, stop=0.9, bends=20000.0, need=2500.0, top=3100.0),
-    Join=dict(axis='join/Join Z', what='pin down', up='pin up', load=456.0, rate=285.0, switch=0.2, stop=1.1, bends=5000.0, need=500.0, top=800.0),
+    Join=dict(axis='join/Join Z', what='pin down', up='pin up', load=456.0, rate=285.0, switch=0.2, stop=1.1, bends=5000.0, need=500.0, top=800.0, beside='join/Join X'),
 )  # fmt: skip
 
 
@@ -687,6 +687,13 @@ class World:
         z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']] if x[2] == q['what']), None) if L else None
         load = q['load'] * s.soft.get(k, 1.0)
         rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
+        if z is not None and 'beside' in q:
+            # pin, glue and driver hang on one head, and only the pin has springs. The glue ends 5 mm higher
+            rows = s.q['lists'][m.spec['list']]
+            i = next(i for i, x in enumerate(rows) if x[2] == q['what'])
+            over = next(x[3][q['beside']] for x in reversed(rows[:i]) if q['beside'] in x[3])
+            if abs(s.z(q['beside']) - over) > 1.0:
+                return rest, 0.0
         if z is None or 'stack' in s.gone:
             return rest, 0.0
         par, new = m.spec['par'], s.q['values']['sheet']

@@ -95,6 +95,7 @@ class Slave:
         return s.state
 
     def recover(s, t=500):
+        s.rude = s.rude or not s.quiet()
         if not s.gone:
             s.state = PREOP
         return not s.gone
@@ -126,6 +127,7 @@ def install(world, line, boot=lambda: 0.0, swapped=()):
 
     class Master:
         last = None
+        told = staticmethod(lambda names, gap: None)  # a drive let go by its own watchdog
 
         def __init__(s):
             s.slaves = [Slave(u, i + 1) for i, u in enumerate(line)]
@@ -175,6 +177,8 @@ def install(world, line, boot=lambda: 0.0, swapped=()):
             now = time.monotonic()
             for x in s.slaves:
                 if (x.gone or x.state == OP) and x.t is not None and now - x.t > WATCHDOG:
+                    if x.state == OP:
+                        s.told(x.names, now - x.t)
                     if not x.gone:
                         x.state = SAFEOP + ERROR
                     for n in x.names:  # without data the drive lets go by itself and shuts its brake

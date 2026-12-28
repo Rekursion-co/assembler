@@ -95,6 +95,8 @@ class Drives:
         s.lines = [x for x in lines if x]
         s.of = {k: x for x in s.lines for k in x.d}
         s.d = {k: x.d[k] for k, x in s.of.items()}
+        for x in s.lines:
+            x.clock = s.lines[0].clock
         s.bad = 0
 
     def cycle(s, now):

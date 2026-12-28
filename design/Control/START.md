@@ -28,6 +28,24 @@ Both must end with `wrong 0`, and say that the machines stop in less than 0.5 s 
 
 A program that starts by itself does not move anything. Every machine waits for *Reset* and *Start* from a person.
 
+### How evenly the computer has to run
+
+The program talks to all drives every 4 ms. This is what a longer gap does. The first three lines are calculated by `test_realpath.py`, with two machines at work on one line:
+
+| Gap | What happens |
+|---|---|
+| Up to 8 ms | Nothing. The moves stay on time |
+| 8 to 100 ms | No machine stops. All moves stand still for the gap and go on from there, so the job takes that much longer. A motor in a fast move gets a jolt. Whether a step motor keeps its steps then, only a real drive can show |
+| More than 100 ms | Every drive lets go by its own watchdog and the brakes shut. **All machines of the line stop**, say "nothing came to the drives for ... ms", and need *Reset* |
+| The program itself hangs for more than 0.3 s | All axes are braked, and every machine that was at work stops |
+| The safety input has not answered for 0.3 s | Counts as an emergency stop for all machines |
+
+The 100 ms are how the chips of this bus are delivered, not a value from the manual of the drives. Confirm them on the first drive: pull the cable of the computer while its motor holds an axis that cannot fall, and measure when it lets go.
+
+**Measure the gap before the first job.** Let the line stand ready for an hour, with the cameras and the page at work, and copy a big file meanwhile. End with Ctrl-C: the last line gives the longest gap. It should stay below 8 ms. While it runs, the program writes down each new longest gap above 20 ms with its time (`journalctl -u factory`).
+
+**All drives hang on one cable.** A drive that only falls out of operation stops its own machine and no other. A drive without supply, or a pulled cable, also cuts off all drives behind it, and their machines stop too. The page then names the first silent drive. Look there and not at the machine that complains.
+
 ## 3. Give every module its address
 
 All modules come with address 1 and 9600 baud. Connect one module alone, then:

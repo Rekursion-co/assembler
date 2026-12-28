@@ -263,10 +263,20 @@ class Factory:
         s.over = False
         s.ticks = s.slow = 0
 
+    def gap(s):
+        """The longest time between two exchanges with the drives since the start, in s."""
+        return max((x.worst for x in getattr(s.bus.chain, 'lines', [s.bus.chain]) if hasattr(x, 'worst')), default=0.0)
+
+    def gaps(s):
+        return (
+            f'longest gap between two rounds of the drives: {1000 * s.gap():.0f} ms. From 100 ms on all of them let go'
+        )
+
     def run(s, until=None):
         """The program's own round. Whatever goes wrong here, the axes are braked and the outputs switched off."""
         try:
             n = last = time.monotonic()
+            told = 0.0
             while not s.over and not (until and until()):
                 now = time.monotonic()
                 dt = min(now - last, 0.05)
@@ -276,6 +286,9 @@ class Factory:
                 s.line.tick(dt)
                 s.page.tick()
                 s.ticks += 1
+                if s.gap() > max(0.02, 1.2 * told):
+                    told = s.gap()
+                    print(f'{time.strftime("%Y-%m-%d %H:%M:%S")} {s.gaps()}', flush=True)
                 if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
                     s.bus.stuck = False
                     [
@@ -293,6 +306,7 @@ class Factory:
         except KeyboardInterrupt:
             pass
         finally:
+            print(s.gaps())
             keep = s.plant.holding()
             if keep:
                 print('still holding a piece, valve and pump stay on:', ', '.join(keep))

@@ -6,6 +6,7 @@ python track.py --test   checks speed, acceleration, corners and a stop on the w
 import bisect, math, sys
 
 HALT = 0.25  # s from full speed to rest
+LATE = 0.008  # s: two rounds of the drives. Farther the clock of the moves never goes in one round
 
 
 def even(u, r):
@@ -114,6 +115,18 @@ class Track:
 
     def over(s):
         return s.now >= s.seconds or s.stopping and s.rate <= 0
+
+
+class Clock:
+    """The time of the moves. When a round comes late, it goes on by two rounds and not by the whole gap: the axes wait for the program and do not jump after it."""
+
+    def __init__(s):
+        s.at = s.last = 0.0
+
+    def __call__(s, now):
+        s.at += min(max(now - s.last, 0.0), LATE)
+        s.last = now
+        return s.at
 
 
 def test():

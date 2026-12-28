@@ -11,6 +11,7 @@ python odrive.py --test    speeds, a thread that shares its clock with a slide, 
 """
 
 import collections as C, math, struct, sys
+import track
 
 sys.dont_write_bytecode = True
 
@@ -92,7 +93,7 @@ class Drive:
         s.known = s.known and v
 
     # --- one round ---
-    def out(s, now):
+    def out(s, now, pace):
         """Frames for this moment."""
         F = []
         put = lambda c, f='', *v: F.append((s.node << 5 | c, struct.pack('<' + f, *v), False))
@@ -138,7 +139,7 @@ class Drive:
             s.want = s.want and (s.goal > 0 or now - s.off_at < 0.3)
             s.behind = now if abs(s.v - s.vel) < 0.1 * s.top or old != s.v and now - s.since < 0.3 else s.behind
         else:
-            s.step(now)
+            s.step(pace)
             put(POS, 'fhh', s.target / COUNTS * s.sign, max(-32767, min(32767, round(s.v / COUNTS * SCALE * s.sign))), 0)  # fmt: skip
             s.behind = now if abs(s.target / COUNTS - s.raw) < 0.25 + 0.03 * abs(s.v) / COUNTS else s.behind
         if now - s.behind > 0.5 and s.said and now - s.since > 1.0:
@@ -154,8 +155,6 @@ class Drive:
 
     def step(s, now):
         """The next place of a move. The same plans as in ethercat.py."""
-        import track
-
         old, p = s.target, s.plan
         if p is None:
             s.v = 0.0
@@ -213,16 +212,17 @@ class Line:
         s.d = {d.name: d for d in drives}
         s.by = {d.node: d for d in drives}
         s.now, s.power, s.deaf, s.back = 0.0, True, 0, 0.0
+        s.clock, s.pace = track.Clock(), 0.0
         assert len(s.by) == len(s.d), 'two drives with one number'
 
     def cycle(s, now):
-        s.now = now
+        s.now, s.pace = now, s.clock(now)
         for i, data in s.port.recv():
             d = s.by.get(i >> 5)
             if d:
                 d.take(i & 31, data, now)
         for d in s.d.values():
-            for f in d.out(now):
+            for f in d.out(now, s.pace):
                 s.deaf = 0 if s.port.send(*f) else s.deaf + 1
 
     def supply(s, on):
@@ -272,7 +272,7 @@ class Line:
 
     def move(s, k, z, sec, dist, ramp=None):
         d = s.d[k]
-        d.plan = 'go' if ramp is None else 'even', d.target, z + d.home, s.now, max(sec, 0.02), ramp
+        d.plan = 'go' if ramp is None else 'even', d.target, z + d.home, s.pace, max(sec, 0.02), ramp
 
     def follow(s, k, way, i, per):
         d = s.d[k]
@@ -284,7 +284,7 @@ class Line:
         if d.plan and d.plan[0] == 'track':
             d.plan[1].stopping = True
         elif d.plan and d.plan[0] != 'stop':
-            d.plan = 'stop', d.target, d.v, s.now, 0.15
+            d.plan = 'stop', d.target, d.v, s.pace, 0.15
 
     moving = lambda s, k: bool(s.d[k].plan)
     position = lambda s, k: s.d[k].raw * COUNTS - s.d[k].home

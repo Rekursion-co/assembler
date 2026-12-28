@@ -78,6 +78,8 @@ flowchart TD
 
 The simulated drive was written by the author of the driver, and both made the same mistakes (finding F34). `standin.py` was therefore written from the manual, with the values from the factory. One real drive, one actuator and one module still have to prove both.
 
+All machines share one line of drives, one computer and one safety input. So a gap of more than 100 ms in the exchange with the drives stops all of them, and a shorter one stops none. [`START.md`](../design/Control/START.md#how-evenly-the-computer-has-to-run) says what each gap does and how to measure it.
+
 **After any stop in the middle of a job nothing goes on by itself.** The program names each axis whose place it cannot know, and a person looks. Keep that rule when you change `runtime.py`. `test_recovery.py` watches it.
 
 ## Checks and models

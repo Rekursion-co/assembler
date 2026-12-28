@@ -3,7 +3,7 @@ Two machines alone on the full line of 56 drives: first start, a job, a drive th
 new modules that get their address, and the bench test with a person who takes his time. What it cannot show: whether the real drives and modules behave as their manuals say.
 """
 
-import json, pathlib, random, sys, tempfile, threading, time, types
+import collections, json, pathlib, random, sys, tempfile, threading, time, types
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -12,6 +12,7 @@ import bench, bus as B, ethercat, modbus, run, simhw, standin
 
 CFG = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
 TAB = B.rd(H / 'address.csv')
+GAP = 0.08  # s between two exchanges that a computer at rest never needs. From 0.1 s on all drives let go
 
 
 def world(*M, seed=3):
@@ -32,16 +33,110 @@ def site(own):
     )
 
 
-def line_test(bad, say):
+class Trace:
+    """Writes down all the time what the threads do: rounds of the program, exchanges with the drives, questions on the serial lines, drives that let go, and which machine stopped with which words.
+    Kept in a file only when a look fails. slow: this many ms of delay are put into the exchange with the drives now and then, seed says where.
+    """
+
+    def __init__(s, slow=0, seed=1):
+        s.last, s.pause = None, 0.0  # start of the last exchange, longest gap that nobody planned
+        s.t0, s.L, s.slow, s.rng, s.on = time.monotonic(), collections.deque(maxlen=200000), slow / 1000, random.Random(seed), True  # fmt: skip
+
+    def note(s, kind, *a):
+        s.L.append((time.monotonic() - s.t0, kind, *a))
+
+    def watch(s, f, p):
+        whole, tick, cycle, states, C = f.bus.chain.master.exchange, f.plant.tick, f.bus.chain.cycle, {}, f.bus.chain
+
+        def cycles(now):
+            t = time.monotonic()
+            if s.last and C.power and not C.back:
+                s.pause = max(s.pause, t - s.last)
+            cycle(now)
+            s.last = None if C.young or C.back else t  # setting up the line takes its time
+
+        def exchange(B):
+            t = time.monotonic()
+            late = s.slow if s.slow and s.on and s.rng.random() < 1 / 120 else 0.0
+            before = s.rng.random() < 0.5
+            time.sleep(late if before else 0)
+            R, w = whole(B)
+            time.sleep(0 if before else late)
+            gone = [i + 1 for i, r in enumerate(R) if r is None]
+            s.note('exchange', round(1000 * (time.monotonic() - t), 1), round(1000 * late), w, gone if len(gone) < 9 else f'{len(gone)} drives')  # fmt: skip
+            return R, w
+
+        def rounds(dt):
+            t = time.monotonic()
+            tick(dt)
+            far = [(n, round(f.bus.demand(d) / a['per_mm'], 2), round(f.bus.position(d) / a['per_mm'], 2)) for m in f.plant.m.values() for n, a in m.cfg['axes'].items() if n in m.moving for d in a['drives']]  # fmt: skip
+            s.note('round', round(1000 * dt, 1), round(1000 * (time.monotonic() - t), 1), far)
+            for n, m in f.plant.m.items():
+                if states.get(n) != (q := (m.state, m.latch or m.fault)):
+                    states[n] = q
+                    s.note('machine', n, *q)
+
+        def asks(i, l, ask):
+            def one(addr, fc, *a):
+                t = time.monotonic()
+                try:
+                    return ask(addr, fc, *a)
+                except Exception as e:
+                    s.note('no answer', f'line {i}', addr, fc, f'{type(e).__name__} {e}')
+                    raise
+                finally:
+                    s.note('asked', f'line {i}', addr, round(1000 * (time.monotonic() - t), 1))
+
+            return one
+
+        f.bus.chain.master.exchange, f.plant.tick, f.bus.chain.cycle = exchange, rounds, cycles
+        for i, Q in f.bus.row.items():
+            for l in {id(q.line): q.line for q in Q}.values():
+                l.ask = asks(i, l, l.ask)
+        p.last.told = lambda names, gap: s.note('let go', names[0], f'{1000 * gap:.0f} ms without data')
+
+    def gaps(s, since=0.0):
+        """The longest time between two exchanges, two rounds and two answers of each line, in ms."""
+        old, far = {}, {}
+        for t, kind, *a in list(s.L):
+            k = f'{kind} {a[0]}' if kind == 'asked' else kind
+            if kind in ('exchange', 'round', 'asked') and t >= since:
+                far[k] = max(far.get(k, 0.0), t - old.get(k, t))
+                old[k] = t
+        return {k: round(1000 * v) for k, v in far.items()}
+
+    def keep(s, why):
+        f = pathlib.Path(tempfile.mkdtemp()) / 'trace.txt'
+        L = list(s.L)
+        f.write_text(why + '\n' + '\n'.join(f'{q[0]:9.4f} ' + ' '.join(map(str, q[1:])) for q in L), encoding='utf-8')
+        now = L[-1][0] if L else 0.0
+        first = next((q[2] for q in L if q[1] == 'let go'), None)  # of a whole line that lets go, one is enough here
+        print(f'      trace: {f}. Longest gaps of the last 5 s in ms: {s.gaps(now - 5)}')
+        [
+            print(f'      {q[0]:9.4f}', *q[1:])
+            for q in L
+            if q[1] in ('machine', 'let go', 'no answer')
+            and q[0] > now - 5
+            and not (q[1] == 'let go' and q[2] != first)
+        ][-12:]
+
+
+def line_test(bad, say, slow=0, seed=1):
     m = 'N04'
     c, w, own = world(m, 'N05')
     line = ethercat.layout(ethercat.listed())
     boot = [0.0]
     p, S = standin.install(w, line, lambda: boot[0])
     go = standin.turn(w)
-    ok = lambda v, t: v or (bad.append(t), say('wrong: ' + t, x.state, x.latch or x.fault, f.bus.err))
+    trace = Trace(slow, seed)
+    ok = lambda v, t: v or (
+        bad.append(t),
+        say('wrong: ' + t, *(f'| {q.name} {q.state} {q.latch or q.fault}' for q in (x, y)), f.bus.err),
+        trace.keep(t),
+    )
     f = run.Factory(c, site(own), [m, 'N05'], cal=w.cal(), learned={}, journal=tempfile.mkdtemp() + '/j', page=0)
     x, y = f.plant.m[m], f.plant.m['N05']
+    trace.watch(f, p)
     T = threading.Thread(target=f.run, daemon=True)
     T.start()
 
@@ -53,7 +148,7 @@ def line_test(bad, say):
             time.sleep(0.01)
         return False
 
-    def up(sec=4.0):
+    def up(sec=8.0):
         for state, order in (('STANDBY', 'reset'), ('READY', 'start')):
             [setattr(z, order, True) for z in (x, y) if z.state != 'READY']
             until(lambda: all(z.state in (state, 'READY') for z in (x, y)), sec)
@@ -71,6 +166,7 @@ def line_test(bad, say):
     far = [(d, w.place(d), f.bus.position(d) / w.per[d]['per_mm']) for d in D]
     ok(all(abs(a - b) < 1.0 for _, a, b in far), f'program and axis do not agree on the place: {far}')
     say('two machines on the full line, job runs')
+    ok(y.state == 'READY', 'a job of one machine stops another one')
     d = next(d for d in D if '.' in d)
     unit = next(s for s in p.last.slaves if d in s.names)
     t = time.monotonic()
@@ -92,6 +188,7 @@ def line_test(bad, say):
 
     def slow(now):  # the computer stands still for longer than the watchdog of the drives
         f.bus.chain.cycle = whole
+        trace.last = None  # planned
         time.sleep(0.3)
         whole(now)
 
@@ -138,6 +235,163 @@ def line_test(bad, say):
     except RuntimeError as e:
         if '3: 9' not in str(e):
             bad.append(f'swapped drives: {e}')
+    return trace.pause
+
+
+class Slowed:
+    """Two machines on the full line in calculated time: a delay is exactly as long as asked for, however busy this computer is.
+    takes: s that one exchange with the drives needs. While it is on its way the program goes on, as its threads do."""
+
+    def __init__(s, seed=3, takes=0.002):
+        import runtime
+
+        s.t, s.takes, s.late, s.next, s.busy = 0.0, takes, 0.0, 0.0, False
+        s.old = standin.time, ethercat.time, ethercat.threading
+        standin.time = ethercat.time = types.SimpleNamespace(monotonic=lambda: s.t, sleep=lambda dt: None)
+        ethercat.threading = types.SimpleNamespace(Thread=lambda target, args=(), daemon=True: types.SimpleNamespace(start=lambda: target(*args), is_alive=lambda: False, join=lambda *a: None))  # fmt: skip
+        c, w, own = world('N04', 'N05', seed=seed)
+        D = [d for m in c['machines'].values() for a in m['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
+        L = [
+            d for d in ethercat.listed() if d in D or d.startswith('D1-01')
+        ]  # and one drive of another machine before them
+        s.w, line = w, ethercat.layout(L)
+        s.p, _ = standin.install(w, line)
+        chain = ethercat.Chain(ethercat.Soem('none', line), D, L)
+        s.master, whole = chain.master, chain.master.exchange
+
+        def exchange(B):
+            s.on(max(-s.late, 0.0))
+            R = whole(B)
+            s.on(s.takes + max(s.late, 0.0))
+            s.late = 0.0
+            return R
+
+        chain.master.exchange = exchange
+        s.bus = type('Slow', (B.Bus,), dict(step=lambda b, dt: [b._small(d) for d in b.small], now=property(lambda b: s.t, lambda b, v: None)))(c, [r for r in TAB if r["machine"] in c["machines"]], chain, {i: modbus.Line(q) for i, q in w.port.items()}, w.cal(), lambda: w.power)  # fmt: skip
+        s.plant = runtime.Plant(s.bus.cfg, s.bus, None, {})
+        s.log, s.was = [], {}
+
+    def end(s):
+        standin.time, ethercat.time, ethercat.threading = s.old
+
+    def on(s, sec):
+        """Time goes by. The program and the serial lines go on in it."""
+        to = s.t + sec
+        while s.next <= to:
+            s.t = max(s.t, s.next)
+            s.next += 0.01
+            s.w.step(0.01)
+            [s.bus.poll_line(i) for i in s.bus.row for _ in range(2)]
+            s.plant.tick(0.01)
+            for n, m in s.plant.m.items():
+                if s.was.get(n) != (q := (m.state, m.latch or m.fault)):
+                    s.was[n] = q
+                    s.log.append((round(s.t, 3), n, *q))
+        s.t = to
+
+    def run(s, until, sec, late=lambda: 0.0):
+        """Rounds of 4 ms until it is so. late(): s that this exchange takes longer, below 0: before the drives have their data."""
+        end = s.t + sec
+        while s.t < end and not until():
+            t = s.t
+            s.late = late()
+            s.bus.chain.cycle(s.t)
+            s.on(max(0.0, t + ethercat.CYCLE - s.t))
+        return bool(until())
+
+
+def gap_test(bad, say):
+    """What a late exchange with the drives does to two machines on one line, both at work. The table in START.md, section 2, comes from here."""
+
+    def both(what, late=lambda r, t: 0.0, stops=(), words='', sec=99.0, before=lambda r: None):
+        r = Slowed()
+        try:
+            M = r.plant.m
+            for state, order in (('STANDBY', 'reset'), ('READY', 'start')):
+                [setattr(q, order, True) for q in M.values()]
+                if not r.run(lambda: all(q.state == state for q in M.values()), 9.0):
+                    return bad.append(f'{what}: not ready, {r.log[-2:]}')
+            asked = [r.plant.ask(n, 'nominal') for n in M]
+            r.log.clear()
+            before(r)
+            t0 = r.t
+            rest = [q for n, q in M.items() if n not in stops]
+            r.run(lambda: r.t - t0 > sec or rest and not any(q.job for q in rest), 99.0, lambda: late(r, r.t - t0))
+            if any(q.job for q in rest):
+                bad.append(f'{what}: {[q.name for q in rest if q.job]} did not come to the end of the job')
+            said = {n: w for _, n, _, w in reversed(r.log) if w}
+            if not all(asked) or set(said) != set(stops) or not all(words in w for w in said.values()):
+                bad.append(f'{what}: {said or "nothing stopped"}, asked {asked}')
+            if not stops:
+                far = [(d, r.w.place(d), r.bus.position(d) / r.w.per[d]['per_mm']) for d in r.bus.chain.d]
+                if any(abs(a - b) > 0.1 for _, a, b in far):
+                    bad.append(f'{what}: program and axis do not agree on the place at the end: {far}')
+            if any(x.rude for x in r.p.last.slaves):
+                bad.append(
+                    f'{what}: a drive was set up anew while motors were under power, which holds up the whole line'
+                )
+            return r.t - t0
+        finally:
+            r.end()
+
+    whole = both('no delay')
+    for ms, seed in ((5, 3), (20, 1), (90, 2)):
+        rng = random.Random(seed)
+        n = [0]
+
+        def late(r, t):
+            n[0] += (hit := rng.random() < 1 / 60)
+            return ms / 1000 * hit
+
+        took = both(f'delays of {ms} ms', late)
+        if took and whole and (took - whole > 0.05) != (ms > 5) or took and took - whole > n[0] * ms / 1000 + 0.1:
+            bad.append(f'{n[0]} delays of {ms} ms: {took:.2f} s instead of {whole:.2f} s')
+        say(f'{n[0]} delays of {ms} ms: nothing stops, {took or 0:.1f} s instead of {whole or 0:.1f} s')
+    once = lambda s: lambda r, t, n=[0]: s if t > 1.0 and not n[0] and not n.__setitem__(0, 1) else 0.0
+    both('one delay of 120 ms', once(0.12), ('N04', 'N05'), 'The computer or its network card stood still', 3.0)
+
+    twice = lambda r, t, n=[]: 0.0 if t < 1.0 or len(n) > 1 else n.append(t) or (0.07, -0.07)[len(n) - 1]
+    both(
+        'two delays of 70 ms, one behind the other',
+        twice,
+        ('N04', 'N05'),
+        'The computer or its network card stood still',
+        3.0,
+    )
+
+    def drop(cuts):
+        def f(r, t):
+            L = r.p.last.slaves
+            i = next(i for i, x in enumerate(L) if any((n or '').startswith('D1-10') for n in x.names))
+            for k, x in enumerate(L):
+                x.gone = 1.0 < t < 2.5 and (k == i or cuts and k > i)
+            return 0.0
+
+        return f
+
+    both(
+        'a drive of N04 falls out and comes back', drop(False), ('N04',), 'It comes back when all machines are stopped'
+    )
+    r = []
+    both('a drive of N04 cuts off those behind it', drop(True), ('N04', 'N05'), 'lost from the bus', 3.0, r.append)
+    if 'All drives from D1-10 on are silent' not in (r[0].plant.m['N05'].latch or r[0].plant.m['N05'].fault):
+        bad.append(f"N05 does not say which drive cut it off: {r[0].plant.m['N05'].latch}")
+    say('late exchanges, a lost drive, a cut line')
+
+
+def clock_test(bad):
+    """The slides of the lathe hang on one line and its work spindle on another. In a gap both have to wait for the same time, or the thread gets a step."""
+    import cellbus, odrive
+
+    ring = ethercat.Chain(types.SimpleNamespace(exchange=lambda B: ([], 0)), [])
+    can = odrive.Line(types.SimpleNamespace(recv=lambda: [], send=lambda *a: True), [])
+    both = cellbus.Drives(ring, can)
+    for now in (0.004, 0.008, 0.068, 0.072):
+        both.cycle(now)
+    if abs(ring.pace - 0.020) > 1e-9 or can.pace != ring.pace:
+        bad.append(
+            f'after a gap of 60 ms the slides are at {ring.pace:.3f} s and the spindle at {can.pace:.3f} s, both should be at 0.020'
+        )
 
 
 def person_test(bad, say):
@@ -262,8 +516,22 @@ def main():
     number_test(bad)
     say('modules numbered')
     round_test(bad)
+    clock_test(bad)
     say('late rounds')
-    line_test(bad, say)
+    gap_test(bad, say)
+    for k in range(
+        3
+    ):  # real time: a computer that is busy with something else makes gaps of its own, and says nothing about the program then
+        more = []
+        gap = line_test(more, say)
+        if not more or gap < GAP or k == 2:
+            break
+        say(f'this computer stood still for {1000 * gap:.0f} ms by itself. Once more')
+    if more and gap >= GAP:
+        more.append(
+            f'NOT JUDGED: this computer stood still for {1000 * gap:.0f} ms, three times out of three. Run it alone. When it stays so, the program itself makes the gap'
+        )
+    bad += more
     person_test(bad, say)
     print(
         f'way to real hardware through stand-ins: {time.monotonic() - t:.0f} s | wrong {len(bad)}',
