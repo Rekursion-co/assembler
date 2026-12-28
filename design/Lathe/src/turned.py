@@ -147,7 +147,7 @@ def blank(p):
     if not near:
         return D, True
     b = p.get('bar', 0)
-    if thick[0]['fit'] is None and 0 <= b - D <= 0.3:
+    if thick[0]['fit'] is None and 0 <= b - D <= (0.1 if D <= 6 else 0.2) + 1e-9:
         return b, True  # a general tolerance: the skin of the bar is good enough
     b = b if b >= D + 0.6 else next((x for x in BARS if x >= D + 0.6), None)
     if b is None or b > P['slug_mm']:

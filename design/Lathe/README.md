@@ -36,7 +36,7 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 
 | Question | Answer |
 |---|---|
-| What does it make for one line? | 96 screws, the ways of 50 linear units and 372 of 596 turned parts. For the first line 241 of 330 |
+| What does it make for one line? | 96 screws, the ways of 50 linear units and 373 of 598 turned parts. For the first line 241 of 330 |
 | How long does it take? | 14.7 days, day and night: 288 hours of grinding and 12 hours of turning. The line is planned for 28.3 days |
 | How long can a part be? | 662 mm. The longest screw has 638 mm |
 | Does anything collide? | No, in 331 moves |
@@ -68,7 +68,7 @@ The cell is part of the first line and is made before the other cells, because i
 
 ## What still comes from outside
 
-- **206 turned parts of a whole line**, 81 of the first one: 85 are too thick, 41 have holes, slots or flats beside the middle, 35 have a fit that the cell does not hold, and 45 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
+- **207 turned parts of a whole line**, 81 of the first one: 85 are too thick, 41 have holes, slots or flats beside the middle, 36 have a fit that the cell does not hold, and 45 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
 - **20 linear units and 9 ball screws** where load, wear or torque is too much for our own ones.
 - **Hardened round bar, wheels, bearings, collets, rails, the glass scale, drives.**
 - **Six round parts of the first cell.** It cannot turn its own. A workshop makes them for about US$45 each, a guess that the table counts.
