@@ -12,7 +12,7 @@ run wires python -B src/cellwires.py; run wiring python -B ../evals/cellwiring.p
 run safety python -B ../evals/cellsafety.py --write                                  # every single fault of the safety circuit
 run control python -B Control/build_cells.py; run ways python -B Control/build_cells.py --ways
 run sheets python -B src/cellsheets.py; run sheetcheck python -B src/cellsheetcheck.py # drawings, screws, order of assembly, points for the workshop
-run schedule python -B src/schedule.py; run late python -B src/late_additions.py          # the plan of the line, with the hours for the new shelves
+run schedule python -B src/schedule.py; run late python -B src/late_additions.py; run simulation "${FREECAD_PYTHON:-/c/Program Files/FreeCAD 26.3/bin/python.exe}" -B ../simulation/export.py   # the plan of the line, and the film of it. The film needs the solids of rebuild.sh
 run lathework python -B Lathe/src/work.py; run gaugework python -B Gauge/src/work.py; run millshop python -B Mill/src/shop.py
 run cost python -B src/cost.py; run buying python -B src/buying.py; run sourced python -B ../tools/sourced.py
 run plan cargo run --release --locked --manifest-path ../Cargo.toml -- price              # writes planning/price_plan.csv
