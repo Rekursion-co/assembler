@@ -736,12 +736,12 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 455,Back channel,cut,box,5025,41,1020,5193,44,1100,0,0
 455,Back channel,cut,box,5350,41,1020,5438,44,1100,0,0
 455,Back channel,cut,box,4665,56,1190,5880,59,1206,0,0
-456,Smoke duct,add,box,4800,6,455,4900,34,1262,0,0
+456,Smoke duct,add,box,4800,6,454,4900,34,1262,0,0
 456,Smoke duct,add,box,4800,34,1208,4852,105,1262,0,0
-456,Smoke duct,add,box,4800,34,455,4900,92,507,0,0
-456,Smoke duct,cut,box,4801,7,456,4899,33,1261,0,0
+456,Smoke duct,add,box,4800,34,454,4900,92,508,0,0
+456,Smoke duct,cut,box,4801,7,455,4899,33,1261,0,0
 456,Smoke duct,cut,box,4801,32,1209,4851,104,1261,0,0
-456,Smoke duct,cut,box,4801,32,456,4899,91,506,0,0
+456,Smoke duct,cut,box,4801,32,455,4899,91,507,0,0
 456,Smoke duct,cut,rod,4799,78,1235,4802,78,1235,25,0
 456,Smoke duct,cut,rod,4898,64,481,4901,64,481,25,0
 457,Smoke hose,add,rod,4638,78,1235,4801,78,1235,25,23.5
