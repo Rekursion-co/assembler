@@ -49,7 +49,10 @@ def keep_in(folder):
     KEEP = folder
 
 
-def text(paths):
+def text(paths, read=None):
+    """read: gives the text of a file of another version of the project, for added.py."""
+    if read:
+        return ''.join(read(p) for p in paths)
     return ''.join((HOME / p).read_text(encoding='utf-8-sig') for p in paths if (HOME / p).exists())
 
 
@@ -57,29 +60,26 @@ def digest(*parts):
     return hashlib.sha256('|'.join(parts).encode()).hexdigest()[:24]
 
 
-def cut(path, begin, end):
-    """A piece of a program, for what only needs that piece."""
-    return text([path]).split(begin)[1].split(end)[0]
+def pieces_of(read=None):
+    """Two pieces of programs of which planner and proof need only these: which sizes the cell takes, and how a part may lie."""
+    cut = lambda path, begin, end: text([path], read).split(begin)[1].split(end)[0]  # noqa: E731
+    return cut('src/work.py', '\ndef errors(', '\ndef kind('), cut('src/shapes.py', '\ndef lays(', '\ndef outside(')
 
 
-ERRORS = cut('src/work.py', '\ndef errors(', '\ndef kind(')  # they decide which sizes the cell takes
-LAYS = cut('src/shapes.py', '\ndef lays(', '\ndef outside(')
-
-
-def numbers_read(process):
+def numbers_read(process, read=None):
     """The lines of inputs/process.csv that planner or proof read. Times and prices are read by pace.py and work.py only."""
-    code = text(PLANNER + CELL[:1] + TESTS[:1]) + ERRORS + LAYS
+    code = text(PLANNER + CELL[:1] + TESTS[:1], read) + ''.join(pieces_of(read))
     return ';'.join(
         f'{q["name"]}={q["value"]}' for q in csv.DictReader(io.StringIO(process)) if f"'{q['name']}'" in code
     )
 
 
-def sums(process):
+def sums(process, read=None):
     """Of all that a plan hangs on, of all that a proof hangs on besides its list, and of both."""
-    read = numbers_read(process)
-    plan = digest(text(PLANNER), ERRORS, LAYS, read, text(CELL))
-    # the planted faults at the end of proof.py do not change what a proof says
-    proof = digest(read, text(CELL), *(q.split('\ndef put(')[0] for q in (text(TESTS[:1]), text(TESTS[1:]))), (HOME.parent / 'src/cellclash.py').read_text(encoding='utf8').split('\ndef test(')[0])  # fmt: skip
+    numbers = numbers_read(process, read)
+    plan = digest(text(PLANNER, read), *pieces_of(read), numbers, text(CELL, read))
+    # the planted faults at the end of proof.py and cellclash.py do not change what a proof says
+    proof = digest(numbers, text(CELL, read), *(q.split('\ndef put(')[0] for q in (text(TESTS[:1], read), text(TESTS[1:], read))), text(['../src/cellclash.py'], read).split('\ndef test(')[0])  # fmt: skip
     return plan, proof, digest(plan, proof)[:12]
 
 
@@ -88,8 +88,12 @@ sys.path.insert(1, str(HOME.parent / 'src'))
 STAGE = None
 
 
-def plan_name(key, form, sizes):
-    return f'{digest("plan 2", CODE, key, json.dumps(form), repr([(q.no, q.key) for q in sizes]))}.json'
+def plan_name(key, form, sizes, code=None):
+    return f'{digest("plan 2", code or CODE, key, json.dumps(form), repr([(q.no, q.key) for q in sizes]))}.json'
+
+
+def proof_name(q, form, test=None):
+    return f'{digest("proof 3", test or TEST, digest(json.dumps(q["rows"]), json.dumps(q["pieces"])), json.dumps(form))}.json'
 
 
 def planned(key):
@@ -136,7 +140,7 @@ def proved(key, q):
 
     form = plan.tables()[1][key[:-1]]
     sum_ = digest(json.dumps(q['rows']), json.dumps(q['pieces']))
-    p = KEEP / f'{digest("proof 3", TEST, sum_, json.dumps(form))}.json'
+    p = KEEP / proof_name(q, form)
     if p.exists():
         return json.loads(p.read_text(encoding='utf8'))
     STAGE = STAGE or proof.Stage()
