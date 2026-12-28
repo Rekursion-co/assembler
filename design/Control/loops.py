@@ -1,0 +1,109 @@
+"""Cables and hoses that bend beside a moving group of a cell, as boxes for any place of the axes.
+
+design/<Cell>/data/loops.csv says where each one is clamped and which shape it has. design/src/cellloops.py found them for the played programs.
+A way home or a turned part stands at places that no program had, so build_cells.py and design/Lathe/src/turned.py look at the loops once more.
+"""
+
+import csv, math, pathlib, sys
+
+import numpy as np
+
+D = pathlib.Path(__file__).resolve().parents[1]
+sys.path.append(str(D / 'src'))
+
+
+def rows(cell):
+    p = D / cell / 'data/loops.csv'
+    return list(csv.DictReader(open(p, encoding='utf-8-sig', newline=''))) if p.exists() else []
+
+
+class Loop:
+    """One bundle: two legs with a bend for a straight way, or a bow round an axis."""
+
+    def __init__(s, r, at):
+        """at: a point on the axis that the group turns round, or None."""
+        six = lambda t: np.array([float(v) for v in t.split()]).reshape(2, 3)
+        w = r['shape'].split()
+        s.name, s.group, s.on, s.axis = r['loop'], r['group'], r['carried_by'], r['axis']
+        s.low, s.high = float(r['low']), float(r['high'])
+        s.moving, s.still = six(r['clamp_moving']), six(r['clamp_still'])
+        s.kind, s.k, s.v, s.at = w[0], 'xyz'.index(w[1]), [float(v) for v in w[2 if w[0] == 'bow' else 3 :]], at
+
+    def boxes(s, own, on):
+        """own, on: how the group and the one that carries it stand now, each as (turn, shift). Boxes (low, high) as the carrier sees them."""
+        seen = lambda p: on[0].T @ (own[0] @ p + own[1] - on[1])
+        k = s.k
+        if s.kind == 'U':
+            up, reach, bend = s.v
+            a, f = s.moving.copy(), s.still
+            a[:, k] += seen(s.moving[0])[k] - s.moving[0][k]
+            front = int(up > 0)
+            p = (a[front][k] + f[front][k]) / 2 + up * reach
+            across = next((i for i in range(3) if i != k and abs(a[0][i] - f[0][i]) > bend), (k + 1) % 3)
+            end = p + up * (bend + (a[1][across] - a[0][across]) / 2)
+            out = []
+            for b in (a, f):
+                b = b.copy()
+                b[front][k] = p
+                out.append((b[0], b[1]))
+            lo, hi = np.minimum(a[0], f[0]), np.maximum(a[1], f[1])
+            lo[k], hi[k] = min(p, end), max(p, end)
+            return [*out, (lo, hi)]
+        start, span, r, z, thick = s.v
+        i, j = [q for q in range(3) if q != k]
+        sign = 1.0 if (i + 1) % 3 == j else -1.0
+
+        def spot(deg, r):
+            p = np.zeros(3)
+            p[i], p[j], p[k] = s.at[i] + r * math.cos(math.radians(deg)), s.at[j] + sign * r * math.sin(math.radians(deg)), z  # fmt: skip
+            return p
+
+        q = seen(spot(0.0, 100.0))
+        turned = math.degrees(math.atan2(sign * (q[j] - s.at[j]), q[i] - s.at[i]))
+        way = math.copysign(1.0, span)
+        bow = way * (
+            (abs(span) + way * turned - 48.0) % 360.0 + 48.0
+        )  # between 50 and 405 degrees, so only one turn fits
+        out = []
+        for n in range(41):
+            f = n / 40
+            p = spot(start + bow * f, r + (r * span / bow - r) * min(min(f, 1 - f) * 8, 1.0))
+            out.append((p - thick / 2, p + thick / 2))
+        return out
+
+
+class Look:
+    """Which cables touch something while the axes stand at a place. The shapes and the question are those of design/src/cellclash.py."""
+
+    def __init__(s, cell, table=None):
+        import cellclash
+
+        s.cc = cellclash
+        s.c = c = cellclash.Cell(cell)
+        at = {a.group: a.at for a in c.axes if a.turns}
+        s.L = [Loop(r, at.get(r['group'])) for r in (rows(cell) if table is None else table)]
+        s.around = [(r['of'], np.array([float(r[k]) for k in ('x0', 'y0', 'z0')]), np.array([float(r[k]) for k in ('x1', 'y1', 'z1')])) for r in c.T['around']]  # fmt: skip
+        s.seen = {}
+
+    def hits(s, place):
+        """place: axis -> where it stands. Pairs (cable, part)."""
+        c, cc = s.c, s.cc
+        at = [place[a.name] for a in c.axes]
+        key = tuple(round(v / 3) for v in at)
+        if key in s.seen:
+            return s.seen[key]
+        known, out = {}, []
+        poses = [c.pose(b.group, at, known) for b in c.parts]
+        B = [cc.bounds(p, b.lo, b.hi) for p, b in zip(poses, c.parts)]
+        lo, hi = np.array([b[0] for b in B]), np.array([b[1] for b in B])
+        for q in s.L:
+            on = c.pose(q.on, at, known)
+            for a, b in q.boxes(c.pose(q.group, at, known), on):
+                me = cc.Body(q.name, q.on, [cc.Shape('box', a, b)], [])
+                mlo, mhi = cc.bounds(on, me.lo, me.hi)
+                for i in np.where(((lo < mhi) & (hi > mlo)).all(1))[0]:
+                    if cc.clash(me, on, c.parts[i], poses[i]) is not None:
+                        out.append((q.name, c.parts[i].name))
+                out += [(q.name, n) for n, x, y in s.around if ((x < mhi - 0.12) & (y > mlo + 0.12)).all()]
+        s.seen[key] = out = sorted(set(out))
+        return out

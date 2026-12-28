@@ -44,6 +44,23 @@ These signals are not part of the safety circuit. The program reads them before 
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
+
+## Cables that move
+
+6 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
+
+| to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
+|---|---|---|---|---|---|---|---|
+| X | base | 1 | loop in spiral wrap | 60.0 | 540 | 3 mm of strap, side -y at 5531 2516 721 | 11 mm of strap, side -z at 5479 2691 685 |
+| Z | X | 1 | loop in spiral wrap | 60.0 | 336 | 22 mm of strap, side -x at 5657 2360 523 | 3 mm of strap, side +y at 5684 2489 522 |
+| Lift | base | 1 | chain 10 x 10, bend 38 | 38.0 | 313 | 11 mm of strap, side -y at 5890 2816 208 | 16 mm of strap, side +x at 5982 2830 343 |
+| Table | base | 10 | chain 18 x 50, bend 55 | 55.0 | 387 | 4 mm of strap, side -x at 5874 2402 294 | 22 mm of strap, side -z at 5907 2403 161 |
+| X | base | 12 | chain 35 x 50, bend 100 | 100.0 | 665 | 27 mm of strap, side -y at 5622 2600 822 | 29 mm of strap, side +z at 5571 2834 874 |
+| Z | X | 9 | loop in spiral wrap | 77.7 | 392 | 39 mm of strap, side +x at 5564 2320 680 | 15 mm of strap, side -x at 5519 2472 676 |
+
+A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
+
+
 ## Order of work
 
 1. Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.

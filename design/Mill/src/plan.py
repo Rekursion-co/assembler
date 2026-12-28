@@ -1,6 +1,6 @@
 """Packs every side of every part that the cell can mill on pallets. Writes data/pallets.csv, data/clamps.csv, data/parts_in_reach.csv and data/reach.csv.
 
-python design/Mill/src/plan.py. Needs data/work.csv of work.py, data/flanks.csv of flanks.py and data/proof.csv of `verify mill proof`.
+python design/Mill/src/plan.py. Needs data/work.csv of work.py, data/flanks.csv of flanks.py data/proof.csv of `verify mill proof` and data/drilled.csv of drillproof.py.
 A part belongs to the cell only if all its sides do. Each pallet holds one metal, because chips of steel and aluminium must not mix,
 and needs no more cutters than the disc holds.
 Places are counted from the left front corner of the pallet: u along its long side, v away from the aisle, in mm.
@@ -40,6 +40,7 @@ def write(name, rows):
 
 
 PROOF = {r['program']: r for r in table(HOME / 'data/proof.csv')}
+DRILLED = {r['program']: r for r in table(HOME / 'data/drilled.csv')}  # of drillproof.py
 FLANKS = {r['program']: r for r in table(HOME / 'data/flanks.csv')}
 P = {r['name']: float(r['value']) for r in table(HOME / 'inputs/process.csv')}
 B = {r['name']: float(r['value']) for r in table(HOME / 'inputs/pallet.csv')}
@@ -104,7 +105,8 @@ def why_not(r, out):
     if max(x, y) > ROOM[r['kind']][0] or min(x, y) > ROOM[r['kind']][1]:
         return 'too big'
     if float(r['seconds']) == 0:
-        return 'nothing to cut' if r['holes'] == '0' and not r['hand'] else 'no cutter reaches it'
+        # a side with holes by hand only never comes into the cell
+        return 'nothing to cut' if r['kind'] == 'holes' else 'no cutter reaches it'
     if any(z + out[q.split(':')[0]] > TALL for q in r['cutters'].split()):
         return 'cutter too long over so high a blank'
     if r['kind'] == 'outline':  # what the second reader saw, on a finer grid than work.py
@@ -113,6 +115,8 @@ def why_not(r, out):
             return 'its program failed the test'
         if float(saw['left_mm3']) > max(20, 0.03 * float(saw['cut_mm3'])):
             return 'metal stays behind'
+    elif r['program'] not in DRILLED or DRILLED[r['program']]['faults']:
+        return 'its program failed the test'
     if not places(r):
         return 'no place for the clamps'
     return ''
@@ -195,7 +199,10 @@ def main():
         r['why'] = why_not(r, out)
         of[r['program'].split('/')[0], r['part']].append(r)
     good, count = [], collections.Counter()
-    hours = collections.Counter()
+    hours, alone = (
+        collections.Counter(),
+        collections.Counter(),
+    )  # alone: holes by hand on sides that the cell never sees
     for key, rows in sorted(of.items()):
         bad = [r['why'] for r in rows if r['why'] not in ('', 'nothing to cut')]
         n = int(rows[0]['pieces'])
@@ -205,6 +212,7 @@ def main():
             continue
         for r in rows:
             if r['why']:
+                alone[key] += int(r['hand'].split(' ')[0]) if r['hand'] else 0
                 continue
             high = float(r['z']) + float(FLANKS[r['program']]['thicker'])
             kg = float(r['x']) * float(r['y']) * high * HEAVY[r['metal']]
@@ -238,7 +246,7 @@ def main():
             e[3] += int(s['hand'])
     write('clamps.csv', bars)
     write('pallets.csv', rows)
-    write('parts_in_reach.csv', [dict(source=k[0], part=k[1], pieces=int(of[k][0]['pieces']), sides=v[2], cell_s=round(v[0]), people_s=round(v[1]), holes_by_hand=v[3]) for k, v in sorted(each.items())])  # fmt: skip
+    write('parts_in_reach.csv', [dict(source=k[0], part=k[1], pieces=int(of[k][0]['pieces']), sides=v[2], cell_s=round(v[0]), people_s=round(v[1]), holes_by_hand=v[3] + alone[k] * int(of[k][0]['pieces'])) for k, v in sorted(each.items())])  # fmt: skip
     write('reach.csv', [dict(source=k[0], result=k[1], pieces=v) for k, v in sorted(count.items())])
     total = sum(r['cut_s'] + r['other_s'] for r in rows) / 3600
     print(len(good), 'blanks on', len(rows), 'pallets |', {k: round(v) for k, v in hours.items()}, 'h of cutting,', round(total), 'h with everything |',

@@ -1,5 +1,5 @@
 """The outlined parts that neither the mill cell nor the long mill finishes, as an order list for a shop with a wire: data/shop.csv.
-Every outlined part has to be in parts_in_reach.csv of one of the two mills or on this list. --check writes nothing and says what would change.
+Every outlined part has to be in parts_in_reach.csv of one of the two mills, on this list, or in inputs/used_mill.csv, which the first used mill makes. --check writes nothing and says what would change.
 """
 
 import csv, io, pathlib, re, sys
@@ -39,9 +39,12 @@ def main(check):
     # block, pieces and metal as the mill cell knows them
     size = {r['part']: r for r in rd('Mill/data/work.csv') if r['program'].startswith('Outlines/')}
     out, bad = [], []
+    used = {r['part'] for r in rd('Mill/inputs/used_mill.csv')}
+    known = {r['key'] for r in rd('Outlines/index.csv') if r['programs']}
+    bad += [f'inputs/used_mill.csv: {k} is not drawn, or a mill of ours makes it now' for k in sorted(used) if k in done or k not in known]  # fmt: skip
     for r in rd('Outlines/index.csv'):
         k = r['key']
-        if k in done or not r['programs'] and k not in size:
+        if k in done or k in used or not r['programs'] and k not in size:
             continue
         text = ' | '.join(said.get(k, []))
         how = [h for w, h in WHY if w in text]

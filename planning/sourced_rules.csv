@@ -9,7 +9,7 @@ cables and wiring,control,^CS-|^A6-\d|cable|wire |^ferrule|^ring lug|^P-clip|^sp
 linear units,order,^JKK60,
 rails and carriages,order,^MGN|^HG[HR],
 rails and carriages,slides,^rail |^carriage |^roller table,
-"screws, bearings, belts",order,^BSHD|^BPGF|ball screw to drawing|^BCUC|^C[DBCX][TLX](?!U-)|^HTD|^CXJH|^CXHG|^70\d\d CD|^60\d|^688|^CRBH|^CALB|^nut M|^retaining|^LC 0,
+"screws, bearings, belts",order,^BSHD|^BPGF|ball screw to drawing|^BCUC|^C[DBCX][TLX]([^U]|U[^-]|U?$)|^HTD|^CXJH|^CXHG|^70\d\d CD|^60\d|^688|^CRBH|^CALB|^nut M|^retaining|^LC 0,
 "gearheads, racks, pinions",order,^EG\d|^MGL17|^AB60|^TG40|^NMRV|^SSG|^SRFD|^SR1|^CCLU|^CALP,
 small actuators,order,^Actuonix|^EPG02|^ITS-,
 holding magnets,order,^1266|^Q-20,

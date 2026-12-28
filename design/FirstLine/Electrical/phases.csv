@@ -1,4 +1,4 @@
 phase,line_A,cells_A,together_A,breaker_of_the_building_A,state
 L1,13.6,14.4,28,32,with all cells
-L2,14.1,17.3,31.4,32,with all cells
-L3,11.7,16.2,27.9,32,with all cells
+L2,13.9,17.3,31.2,32,with all cells
+L3,11.9,16.2,28.1,32,with all cells

@@ -4,7 +4,7 @@ Made by `python tools/options.py`. Change [first_line.csv](../planning/first_lin
 
 The first line is built without these machines, because its first product needs none of them. Each one is fully drawn. You can add it when you order the line, or later: its place in the frame, its drawings and its wiring stay as they are.
 
-**Everything here is calculated. Nothing has been built.** Prices are for parts with freight and 20 % reserve, on top of US$143,869 for the first line.
+**Everything here is calculated. Nothing has been built.** Prices are for parts with freight and 20 % reserve, on top of US$144,379 for the first line.
 
 | Option | What it adds | Without it | Adds, US$ |
 |---|---|---|---:|
@@ -13,7 +13,7 @@ The first line is built without these machines, because its first product needs 
 | [Power module check](../design/Machines/E-Conversion/README.md) `E-Conversion` | Reads a power converter module and checks its core gap, polarity and insulation capacitance. | No machine test for a product with a converter | 859 |
 | [Distribution panel check](../design/Machines/E-Distribution/README.md) `E-Distribution` | Measures plug seats on a distribution panel and tests 120 pairs of connections. | A person tests such a panel with a meter | 956 |
 | [Battery module check](../design/Machines/E-Storage/README.md) `E-Storage` | Lifts a sealed battery module, reads it by light and checks isolation, output and telemetry. | No machine test for a product with a battery module | 796 |
-| [Recovery bench](../design/Machines/L-Recovery-bench/README.md) `L-Recovery-bench` | Weighs returned parts, reads their record and sorts them into use again or scrap. | A person sorts them with a scale | 905 |
+| [Recovery bench](../design/Machines/L-Recovery-bench/README.md) `L-Recovery-bench` | Weighs returned parts, reads their record and sorts them into use again or scrap. | A person sorts them with a scale | 904 |
 
 ## What comes with each one
 

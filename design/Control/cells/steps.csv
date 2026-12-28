@@ -1,0 +1,232 @@
+cell,unit,job,station,what,act,axis,if,when,do,name,value,low,high,most_s,say
+Gauge,,,start,,,,first,,person,,,,,,"Lay {part} on the first tray, empty the second tray, shut all four hatches"
+Gauge,,,start,,,,,,prove,Cassette code {code},1,,,,
+Gauge,,,start,,,,,,prove,Cassette code {other},0,,,,
+Gauge,,,start,,,,,,guard,Cassette code {code},1,,,,
+Gauge,,,start,,,,,,within,Part thermometer,,,,,
+Gauge,,,start,,,,,,within,Master thermometer,,,,,
+Gauge,,,start,,,,,,prove,Air pump motor turns,0,,,3,The air pump shows turns although it is off: somebody has to check its wire
+Gauge,,,start,,,,,,keep,Air pump motor run,Air pressure,,,,
+Gauge,,,start,,,,,,prove,Air pressure,1,,,,
+Gauge,,,start,,,,,,on,Fan run,,,,,
+Gauge,,,start,,,,,,within,Grip motor current,,-5,15,,The jaws press although they are open: look for something that is stuck between them
+Gauge,,,start,,,,,,within,Pad motor current,,-5,15,,The pads press although they are open: look for something that is stuck
+Gauge,,,,takes it from the first tray|takes the plate|jaws close,,Grip,,after,squeeze,Grip motor current,2,grip_N*0.8,,,
+Gauge,,,,takes it from the first tray|takes the plate|jaws close,,Grip,,after,guard,Grip motor current,,grip_N*0.4,,,The part has slipped out of the jaws: take it out by hand
+Gauge,,,,lets go,,,,before,free,Grip motor current,,,,,
+Gauge,,,,lets go,,,,after,within,Grip motor current,,-5,15,4,The jaws do not open: look for something that is stuck between them
+Gauge,,,turner,pads close,,,,after,squeeze,Pad motor current,3,60*0.8,,,
+Gauge,,,turner,pads close,,,,after,guard,Pad motor current,,60*0.4,,,The part has slipped out of the pads: take it out by hand
+Gauge,,,turner,pads open,,,,before,free,Pad motor current,,,,,
+Gauge,,,turner,pads open,,,,after,within,Pad motor current,,-5,15,4,The pads do not open: look for something that is stuck
+Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,on,Puff valve,,,,,
+Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,wait,the air cleans the part,puff_s,,,,
+Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,off,Puff valve,,,,,
+Gauge,,,probe,beside the ball|before the ball|over the ball,,,,after,within,Probe body,,-0.02,0.02,4,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken
+Gauge,,,probe,touches .*,,,,before,within,Shake sensor,,,,,
+Gauge,,,probe,touches .*,,,,after,wait,the arm comes to rest,settle_s,,,,
+Gauge,,,probe,touches .*,,,,after,touch,Probe body,0.4,0.05,0.9,,
+Gauge,,,probe,to the middle,,,,after,measure,bore,tol,,,,
+Gauge,,,cutter,over the cone|hole over the cone,,,,before,spin,Cutter motor speed,{rpm},,,,
+Gauge,,,cutter,over the cone|hole over the cone,,,,before,on,Cutter air valve,,,,,
+Gauge,,,cutter,along the .*,,,,before,feed,,{feed},,,,
+Gauge,,,load|probe|turner|brush,.*,,,,before,off,Cutter air valve,,,,,
+Gauge,,,load|probe|turner|brush,.*,,,,before,spin,Cutter motor speed,0,,,,
+Gauge,,,brush,behind the brush,,,,before,spin,Brush motor speed,1500,,,,
+Gauge,,,brush,down along the corner,,,,before,time,,{brush_s},,,,
+Gauge,,,load|probe|turner|cutter,.*,,,,before,spin,Brush motor speed,0,,,,
+Gauge,,,end,,,,,,off,Fan run,,,,,
+Lathe,,,start,,,,,,prove,Tray code {code},1,,,,
+Lathe,,,start,,,,,,prove,Tray code {other},0,,,,
+Lathe,,,start,,,,,,guard,Tray code {code},1,,,,
+Lathe,,,start,,,,,,prove,Coolant level,1,,,,
+Lathe,,,start,,,,,,guard,Coolant level,1,,,,
+Lathe,,,start,,,,,,prove,Turret pin sensor,1,,,,
+Lathe,,,start,,,,,,on,Seal air,,,,,
+Lathe,,,start,,,,,,on,Radiator fan run,,,,,
+Lathe,,,start,,,,,,within,Tail motor current,,-20,40,,The tail presses although it stands back: look for something that is stuck
+Lathe,,,load,wheel on the spindle|small wheel on,make,,wheel_change,before,person,,,,,,"Put the {wheel} on the spindle, tighten it and put its cover over it, then shut the hatches"
+Lathe,,,load,slim holder in the collet|beam in the collet,make,,,before,person,,,,,,"Put {holder} into the collet and tighten it, then shut the hatches"
+Lathe,,(?!turned ).*,load,bar through the hatch|bar in the collet|base with its ways on the beam,make,,,before,person,,,,,,"Put {work} into the machine and tighten it, then shut the hatches"
+Lathe,,,load,centre into the .*,,,,after,squeeze,Tail motor current,1,60,,,
+Lathe,,,load,centre into the .*,,,,after,guard,Tail motor current,,20,,,The centre does not press on the work any more: the work is loose. Look at it before anything turns
+Lathe,,,load,tail lets go,,,,before,free,Tail motor current,,,,,
+Lathe,,,load,tail lets go,,,,after,within,Tail motor current,,-20,40,,The centre sticks in the work: loosen it by hand
+Lathe,,,home,way home,,Tail,,before,free,Tail motor current,,,,,
+Lathe,,,home,way home,,Tail,,after,within,Tail motor current,,-20,40,,The centre sticks in the work: loosen it by hand
+Lathe,,,.*,,,Turret,,before,on,Turret lock,,,,,
+Lathe,,,.*,,,Turret,,before,prove,Turret pin sensor,0,,,,
+Lathe,,,.*,,,Turret,,after,off,Turret lock,,,,,
+Lathe,,,.*,,,Turret,,after,prove,Turret pin sensor,1,,,,
+Lathe,,,grind,to the .*|between the ways,,,,before,spin,Spindle motor,{wheel_rpm},,,,
+Lathe,,,grind,to the .*|between the ways,,,,before,on,Pump motor run,,,,,
+Lathe,,,grind,thread|seats|seat at the end,,C,,before,feed,,{grind_feed},,,,
+Lathe,,,grind,along the way,,,,before,feed,,way_ms*1000,,,,
+Lathe,,,grind,thread|seats|seat at the end,,C,,before,lift,X,-2,,,,
+Lathe,,,grind,along the way,,,,before,lift,X,6,,,,
+Lathe,,,dress,over the diamond|into the prism,,,,before,feed,,2,,,,
+Lathe,,,turn,turn to the work|drill to the work|bore to the work|thread to the work,,,,after,guard,Work motor current,,-1,14,,
+Lathe,,,turn,along the bar,,,,before,feed,,{turn_feed},,,,
+Lathe,,,turn,drills|bores,,,,before,feed,,{turn_feed},,,,
+Lathe,,,turn,along the bar|drills|bores,,,,before,on,Pump motor run,,,,,
+Lathe,,,load,all away|away,,,,before,spin,Spindle motor,0,,,,
+Lathe,,,load,all away|away,,,,before,off,Pump motor run,,,,,
+Lathe,,(?!turned ).*,load,taken out.*,gone,,,before,person,,,,,,"Take {work} out of the machine and measure it, then shut the hatches"
+Lathe,,turned .*,load,bar in the collet|other end into the collet|measured by hand|taken out,,,,before,person,,,,,,"{ask}. Then shut the hatches"
+Lathe,,turned .*,load,measured by hand,,,,before,typed,{of},{size},{size}-0.3,{size}+0.3,,"How many mm has {of}"
+Lathe,,turned .*,load,size at the end,,,,before,judged,{of},{size},{low},{high},,"How many mm has {of}"
+Lathe,,turned .*,turn,turns round.*|bores out.*|drills in|reams|countersinks,,,,before,on,Pump motor run,,,,,
+Lathe,,,end,,,,,,off,Radiator fan run,,,,,
+Mill,,,start,,,,,,prove,Bin code {code},1,,,,
+Mill,,,start,,,,,,prove,Bin code {other},0,,,,
+Mill,,,start,,,,,,guard,Bin code {code},1,,,,
+Mill,,,start,,,,,,prove,Filter thermostat,1,,,,
+Mill,,,start,,,,,,guard,Filter thermostat,1,,,,
+Mill,,,start,,,,,,prove,Air pressure,1,,,,
+Mill,,,start,,,,,,guard,Air pressure,1,,,180,
+Mill,,,start,,,,,,prove,Tool released,0,,,,
+Mill,,,start,,,,,,prove,Tool held,0,,,,A tool sits in the spindle although it should be empty: take it out by hand
+Mill,,,start,,,,,,prove,Pallet seated,0,,,,
+Mill,,,start,,,,,,within,Clamp motor current,,-100,400,,The clamp presses although it is open: look for chips
+Mill,,,start,,,,,,on,Radiator fan run,,,,,
+Mill,,,start,,,,,,on,Water pump run,,,,,
+Mill,,,start,,,,,,on,Air valves seal air,,,,,
+Mill,,,start,,,,,,spin,Suction motor,9000,,,,
+Mill,,,hatch,hatch opens,,,,before,person,,,,,,"Take the finished pallet out of the store and push {pallet} in. Shut the hatch"
+Mill,,,swap,pallet down on the pin,,,,after,prove,Pallet sensor,1,,,,
+Mill,,,swap,clamped,,,,before,prove,Pallet seated,1,,,,
+Mill,,,swap,clamped,,,,before,prove,Pallet sensor,0,,,,
+Mill,,,swap,clamped,,,,after,squeeze,Clamp motor current,0.3,clamp_N*0.9,,,
+Mill,,,swap,clamped,,,,after,guard,Clamp motor current,,clamp_N*0.6,,,The bars do not hold the pallet any more: stop and look at the clamp
+Mill,,,swap,clamped,,,,after,guard,Pallet seated,1,,,,
+Mill,,,swap,clamp opens,,,,before,free,Pallet seated,,,,,
+Mill,,,swap,clamp opens,,,,before,free,Clamp motor current,,,,,
+Mill,,,swap,clamp opens,,,,after,within,Clamp motor current,,-100,400,,The clamp does not open: look for chips
+Mill,,,swap,shelf lifts it off the pin,,,,before,prove,Pallet sensor,1,,,,The pallet did not come back to the store: look at arm and table
+Mill,,,change,down over the tool,,,,before,prove,Air pressure,1,,,,
+Mill,,,change,down over the tool,,,,before,on,Air valves drawbar,,,,,
+Mill,,,change,down over the tool,,,,before,prove,Tool held,0,,,,
+Mill,,,change,down over the tool,,,,before,on,Air valves cone air,,,,,
+Mill,,,change,down over the tool,,,,after,off,Air valves cone air,,,,,
+Mill,,,change,spindle clamps,gone,,,before,off,Air valves drawbar,,,,,
+Mill,,,change,spindle clamps,gone,,,before,prove,Tool held,1,,,,
+Mill,,,change,spindle clamps,gone,,,before,guard,Tool held,1,,,,The tool in the spindle is loose: keep the hatches shut until the spindle stands
+Mill,,,measure,touches it.*,,,,before,prove,Tool setter,0,,,,
+Mill,,,measure,touches it.*,,,,after,touch,Tool setter,1.5,,,,Cutter {cutter} does not touch the setter: it is broken or it is not in its holder. Take the pallet out and look at it
+Mill,,,measure,touches it again,,,,after,same,,0.05,,,,Cutter {cutter} got shorter while it worked: a tooth is broken. Look at the last blanks and change it
+Mill,,,mill,to the corner|cuts,,,,before,spin,Spindle motor,{rpm},,,,
+Mill,,,mill,to the corner|cuts,,,steel,before,on,Oil mist unit,,,,,
+Mill,,,mill,cuts,,,,before,lift,Z,5,,,,
+Mill,,,change|swap|store|hatch|measure,.*,,,,before,off,Oil mist unit,,,,,
+Mill,,,change|swap|store|hatch|measure,.*,,,,before,spin,Spindle motor,0,,,,
+Mill,,,change,spindle lets go,gone,,,before,free,Tool held,,,,,
+Mill,,,change,spindle lets go,gone,,,before,prove,Air pressure,1,,,,
+Mill,,,change,spindle lets go,gone,,,before,on,Air valves drawbar,,,,,
+Mill,,,change,spindle lets go,gone,,,before,prove,Tool held,0,,,,The spindle does not let the tool go: look at the drawbar
+Mill,,,end,,,,,,off,Air valves drawbar,,,,,
+Mill,,,end,,,,,,prove,Tool held,0,,,,A tool sits in the spindle although it should be empty: take it out by hand
+Mill,,,end,,,,,,spin,Suction motor,0,,,,
+Mill,,,end,,,,,,off,Water pump run,,,,,
+Mill,,,end,,,,,,off,Radiator fan run,,,,,
+Motors,hall,,start,,,,,,spin,Filter fan speed,2400,,,,
+Motors,hall,,start,,,,,,keep,Air pump motor,Air pressure,pump_on_bar,air_bar,,
+Motors,hall,,start,,,,,,within,Air pressure,,7.0,9.5,600,The air tank does not fill: look at the pump and for a leak. The mill lives from it too
+Motors,hall,,start,,,,,,guard,Air pressure,,5,9.5,30,The air tank gets empty although the pump runs or the pressure is too high: look at the pump and for a leak. The mill lives from it too
+Motors,hall,,start,,,,,,prove,Heaters are cut,0,,,,
+Motors,hall,,start,,,,,,guard,Heaters are cut,0,,,,
+Motors,hall,,start,,,,,,heat,Press heater,plate_C,,,,
+Motors,hall,,start,,,,,,heat,Oven heater,bond_C,,,,
+Motors,hall,,start,,,,,,"stay","air, suction and heat are there",,,,,
+Motors,hall,,end,,,,,,spin,Filter fan speed,0,,,,
+Motors,cut,,start,,,,,,prove,Suction switch,1,,,,
+Motors,cut,,start,,,,,,guard,Suction switch,1,,,,
+Motors,cut,,start,,,,,,prove,Laser source fault,0,,,,
+Motors,cut,,start,,,,,,guard,Laser source fault,0,,,,
+Motors,cut,,contour,cuts,,,,before,prove,Laser has mains,1,,,,
+Motors,cut,,contour,cuts,,,,before,guard,Laser has mains,1,,,,
+Motors,cut,,contour,cuts,,,,before,prove,Laser source ready,1,,,,
+Motors,cut,,contour,cuts,,,,before,prove,Strip sensor,1,,,,
+Motors,cut,,contour,cuts,,,,before,within,Laser head,,,,,
+Motors,cut,,contour,cuts,,,,before,within,Air pressure,,7.0,9.5,180,Less than 7 bar for three minutes and no cut starts below that: look at the pump and for a leak
+Motors,cut,,contour,cuts,,,,before,on,Air dryer and valves cutting air,,,,,
+Motors,cut,,contour,cuts,,,,before,dial,Laser source power,laser_W/800*10,,,,
+Motors,cut,,contour,cuts,,,,before,on,Laser source beam,,,,,
+Motors,cut,,contour,cuts,,,,before,guard,Laser head,,,,,
+Motors,cut,,contour,cuts,,,,before,guard,Air pressure,,6,9.5,1,The air went away during the cut: this sheet is scrap. Look at the pump and for a leak
+Motors,cut,,contour,cuts,,,,before,feed,,laser_W/(cut_energy*sheet*kerf),,,,
+Motors,cut,,cut,head away,,,,before,off,Laser source beam,,,,,
+Motors,cut,,cut,head away,,,,before,dial,Laser source power,0,,,,
+Motors,cut,,cut,head away,,,,before,off,Air dryer and valves cutting air,,,,,
+Motors,cut,,cut,head away,,,,before,free,Laser head,,,,,
+Motors,cut,,cut,head away,,,,before,free,Air pressure,,,,,
+Motors,cut,,cut,head away,,,,before,free,Laser has mains,,,,,
+Motors,cut,,cut,magnet down,,,,after,on,Stacker magnet,,,,,
+Motors,cut,,cut,magnet down,,,,after,wait,the magnet takes the sheet,0.3,,,,
+Motors,cut,,cut,sheet down on the .*,,,,after,touch,Stacker lift lag,0.6,0.15,,,
+Motors,cut,,cut,sheet down on the .*,,,,after,off,Stacker magnet,,,,,
+Motors,cut,,cut,sheet down on the .*,,,,after,wait,the magnet lets go,0.3,,,,
+Motors,cut,,cut,strip moves on,,,,after,prove,Strip sensor,1,,,,
+Motors,press,,start,,,,,,prove,Press thermostat,1,,,,
+Motors,press,,start,,,,,,guard,Press thermostat,1,,,,
+Motors,press,,start,,,,,,prove,Heaters are cut,0,,,,
+Motors,press,,start,,,,,,guard,Heaters are cut,0,,,,
+Motors,press,,start,,,,,,within,Press Z motor current,,-60,150,,The press shows a force although it is up: look for something that is stuck
+Motors,press,,press,hot plate down,,,,before,within,Press thermocouple,,plate_C-10,plate_C+15,900,The plates of the press do not come to their temperature: look at the heater
+Motors,press,,press,hot plate down,,,,before,guard,Press thermocouple,,plate_C-25,plate_C+20,,The plates of the press got too cold or too hot while a stack was in it: this stack is scrap
+Motors,press,,press,hot plate down,,,,after,squeeze,Press Z motor current,3,press_N*0.95,,,
+Motors,press,,press,hot plate down,,,,after,guard,Press Z motor current,,press_N*0.6,press_N*1.3,,The press loses its force: look at the stack
+Motors,press,,press,hot plate down,,,,after,wait,the stack bonds,{bond_s},,,,
+Motors,press,,press,hot plate up,,,,before,free,Press Z motor current,,,,,
+Motors,press,,press,hot plate up,,,,before,free,Press thermocouple,,,,,
+Motors,coat,,start,,,,,,prove,Oven thermostat,1,,,,
+Motors,coat,,start,,,,,,guard,Oven thermostat,1,,,,
+Motors,coat,,start,,,,,,prove,Heaters are cut,0,,,,
+Motors,coat,,start,,,,,,guard,Heaters are cut,0,,,,
+Motors,coat,,coat,cures,,,,before,within,Oven thermocouple,,bond_C-15,bond_C+15,900,The oven does not come to its temperature: look at the heater
+Motors,coat,,coat,cures,,,,before,guard,Oven thermocouple,,bond_C-30,bond_C+20,,The oven got too cold or too hot: the powder may not be hard. Look at this stack
+Motors,coat,,coat,cures,,,,before,wait,the powder cures,{cure_s},,,,
+Motors,grind,,start,,,,,,prove,Suction switch,1,,,,
+Motors,grind,,start,,,,,,guard,Suction switch,1,,,,
+Motors,grind,,grind,wheel in|wheel beside the rotor,,,,before,spin,Spindle motor speed,18000,,,,
+Motors,grind,,grind,along the bore,,,,before,turns,Grind C,{grind_turns},,,,
+Motors,grind,,grind,along the bore,,,,before,time,,{grind_s},,,,
+Motors,grind,,grind,wheel home,,,,after,spin,Spindle motor speed,0,,,,
+Motors,wind,,start,,,,,,prove,Wire sensor,0,,,,
+Motors,wind,,wind,needle over the bore,,,,before,dial,Wire brake,6,,,,
+Motors,wind,,wind,down through the slot,,,,before,guard,Wire sensor,1,,,,
+Motors,wind,,wind,needle back over the bore,,,,before,free,Wire sensor,,,,,
+Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,25,,,,
+Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,23,27,,
+Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,0,,,,
+Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,-1,2,,The wire cutter does not go back: look for a jam
+Motors,wind,,wind,needle up,,,,after,dial,Wire brake,0,,,,
+Motors,join,,start,,,,,,within,Join Z motor current,,-15,40,,The head of the joining place shows a force although it is up: look for something that is stuck
+Motors,join,,join,glue over the middle,,,,before,person,,,,,,"Put the rotor with its bearings and the second cap into the stator on the joining table, then shut the cell"
+Motors,join,,join,glue down,,,,after,on,Air dryer and valves glue air,,,,,
+Motors,join,,join,glue down,,,,after,wait,glue,1,,,,
+Motors,join,,join,glue down,,,,after,off,Air dryer and valves glue air,,,,,
+Motors,join,,join,pin down,,,,after,squeeze,Join Z motor current,3,bearing_N*0.95,,,
+Motors,join,,join,screws,,,,after,squeeze,Driver motor current,360,2,,,
+Motors,join,,join,driver up,,,,after,within,Driver motor current,,-0.2,0.4,,The driver shows a torque although it is free
+Motors,join,,join,head home,,,,after,wait,the glue sets,{glue_s},,,,
+Motors,test,,test,contacts,,,,after,squeeze,Contact drive lag,1.2,0.2,,,
+Motors,test,,test,contacts,,,,after,on,Leak test puts,,,,,
+Motors,test,,test,contacts,,,,after,wait,leak test,1,,,,
+Motors,test,,test,contacts,,,,after,verdict,Leak test current,0.02,,,,The winding touches the stack
+Motors,test,,test,contacts,,,,after,off,Leak test puts,,,,,
+Motors,test,,test,contacts,,,,after,within,Load cell,,-30,30,,The load cell shows a load with nothing on it: look at the coupling
+Motors,test,,test,runs,,,,before,time,,{test_s},,,,
+Motors,test,,test,runs,,,,before,watch,Load cell,,200,1800,,
+Motors,test,,test,contacts back,,,,after,within,Contact drive lag,,-0.05,0.1,,The contacts hang behind: look for something in their way
+Motors,hand,,,grip,,Runner finger 1,,after,squeeze,Hand drive lag,1.5,0.3,,,
+Motors,hand,,,grip,,Runner finger 1,,after,guard,Hand drive lag,,0.12,,,The piece has slipped out of the hand: take it out by hand
+Motors,hand,,,open,,Runner finger 1,,before,free,Hand drive lag,,,,,
+Motors,hand,,,open,,Runner finger 1,,after,within,Hand drive lag,,-0.05,0.1,,The fingers hang behind although they are open: look for something that is stuck
+Motors,hand,,coat,down,,,powder,before,on,Air dryer and valves powder air,,,,,
+Motors,hand,,coat,down,,,powder,after,wait,the powder sticks,dip_s,,,,
+Motors,hand,,coat,down,,,powder,after,off,Air dryer and valves powder air,,,,,
+Motors,hand,,port,hand waits,,,new_kind,before,person,,,,,,"Put the needle, the needle bar, the grinding wheels, the carriers and the sheet strip for {motor} into the stations, then shut the cell"
+Motors,hand,,port,lift,,,port_full,before,ask,,,,,,"Take the last motor out of the port"
+Motors,hand,,port,caps come from the port,make,,,before,ask,,,,,,"Lay a cap for {motor} into the port and take the last motor out"
+Motors,hand,,grind,rotor waits in the port,gone,,,before,person,,,,,,"Take the rotor out of the hand and lay it aside, then shut the cell"
+Motors,hand,,port,down,,,,before,prove,Cell may run,1,,,,

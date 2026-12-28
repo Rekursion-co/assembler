@@ -1,17 +1,15 @@
 """What the lathe cell does for one line, and what that saves. Writes data/work.csv and data/saving.csv.
 
-python design/Lathe/src/work.py [--quick: only the work, not the plan]. Half a minute. The work: threads, seats and ways of every linear unit and ball screw that becomes our own
-(design/Linear/data/choice.csv) and the turned parts that fit (design/Parts/lathe.csv). The saving in pay comes from the plan of the
-line with faults, 60 times with a used lathe and 60 times with the cell (design/src/schedule.py).
+python design/Lathe/src/work.py [--quick: only the work, not the plan]. Two minutes. The work: threads, seats and ways of every linear unit and ball screw that becomes our own
+(design/Linear/data/choice.csv) and the turned parts that the cell can make (data/turned.csv, run turned.py first). The saving in pay comes from the
+plan of the line with faults, 60 times with a used lathe and 60 times with the cell (design/src/schedule.py).
 """
 
 import concurrent.futures as cf
 import csv
 import math
 import pathlib
-import re
 import sys
-from collections import Counter
 
 sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
@@ -58,22 +56,17 @@ def ways(nominal):
 
 
 def turned():
-    """Turned parts: how many fit through the spindle, how many only from the front, and which do not fit."""
-    got, out = Counter(), []
-    first = {}
-    for r in rows('Parts/lathe.csv'):
-        first.setdefault(r['part'], r['what'])
-    for part, text in first.items():
-        v = [float(q) for q in re.findall(r'Ø(\d+(?:\.\d+)?)', text)] or [float(q) for q in re.findall(r'(\d+)x(\d+)', text)[0]][-1:]  # fmt: skip
-        d = max(v)
-        long = float(re.search(r'(\d+(?:\.\d+)?) long', text)[1])
-        if d <= P['bore_mm']:
-            got['through the spindle'] += 1
-        elif d <= P['slug_mm'] and long <= P['slug_long_mm']:
-            got['from the front'] += 1
-        else:
-            out.append((part, d, long))
-    return got, out
+    """Turned parts from data/turned.csv: one row for those that the cell makes, one for each reason why others go elsewhere.
+    pieces counts all machines of the line and the four cells, first_line only the machines that are built first."""
+    L = rows('Lathe/data/turned.csv')
+    n = lambda q, k='pieces': sum(int(r[k]) for r in q)
+    mean = lambda q, k: round(sum(int(r['pieces']) * float(r[k]) for r in q) / n(q), 2)
+    yes = [r for r in L if r['list']]
+    out = [dict(work='turned', what='parts of the line', size='up to 30', pieces=n(yes), cell_min=mean(yes, 'cell_min'), people_min=mean(yes, 'people_min'), first_line=n(yes, 'first_line'))]  # fmt: skip
+    for kind in sorted({r['kind'] for r in L} - {''}, key=lambda k: (-n([r for r in L if r['kind'] == k]), k)):
+        q = [r for r in L if r['kind'] == kind]
+        out.append(dict(work='outside', what=kind, pieces=n(q), cell_min=0, people_min=0, first_line=n(q, 'first_line')))  # fmt: skip
+    return out
 
 
 D = None
@@ -112,22 +105,19 @@ def main():
         if r['kind'] == 'unit':
             m, mm3 = ways(long)
             out.append(dict(work='ways', what=f"{r['axis']} {r['item']}", size='', long_mm=r['long_mm'], pieces=1, cell_min=round(m, 1), people_min=P['people_way_min'], steel_mm3=round(mm3)))  # fmt: skip
-    fit, thick = turned()
-    # the plan of the line counts more turned pieces than there are drawings: the small ones of the 16 transport units, all under 30 g.
-    # Heavier than 0.5 kg are 16 deck beams, which are only sawn since the frame became light, and 13 parts that do not fit
-    small = [r for r in rows('data/ops.csv') if r['station'] == 'TURN' and float(r['kg']) < 0.5]
-    each = sum(float(r['seconds']) for r in small) / len(small) / 60
-    out.append(dict(work='turned', what='parts of the line', size='up to 30', long_mm='', pieces=len(small) - len(thick), cell_min=round(each, 1), people_min=round(each * P['people_turned'], 1), steel_mm3=''))  # fmt: skip
-    out.append(dict(work='outside', what='parts thicker than 30 mm', size='', long_mm='', pieces=len(thick), cell_min=0, people_min=0, steel_mm3=''))  # fmt: skip
+    empty = dict.fromkeys(['work', 'what', 'size', 'long_mm', 'pieces', 'cell_min', 'people_min', 'steel_mm3', 'first_line'], '')  # fmt: skip
+    out = [empty | r for r in [*out, *turned()]]
     write('work.csv', out)
-    print(dict(fit), 'too thick:', len(thick), max(thick, key=lambda t: t[1]))
     for w in ('screw', 'ways', 'turned'):
         k = [r for r in out if r['work'] == w]
         print(w, sum(r['pieces'] for r in k), 'pieces', round(sum(r['pieces'] * r['cell_min'] for r in k) / 60, 1), 'h of the cell', round(sum(r['pieces'] * r['people_min'] for r in k) / 60, 1), 'h of people')  # fmt: skip
     if '--quick' in sys.argv:
         return
-    cases = [('used lathe, as planned', 0.5), ('lathe cell', P['people_turned'])]
-    with cf.ProcessPoolExecutor(8, initializer=init) as ex:
+    # the plan of the line has the minutes of a used lathe for each part. What a person does at the cell is a share of them
+    plan = [float(r['seconds']) / 60 for r in rows('data/ops.csv') if r['station'] == 'TURN' and float(r['kg']) < 0.5]
+    share = round(next(r['people_min'] for r in out if r['work'] == 'turned') * len(plan) / sum(plan), 2)
+    cases = [('used lathe, as planned', 0.5), ('lathe cell', share)]
+    with cf.ProcessPoolExecutor(3, initializer=init) as ex:
         got = list(ex.map(one, [(h, s) for _, h in cases for s in range(RUNS)], chunksize=5))
     save = []
     for i, (name, hand) in enumerate(cases):

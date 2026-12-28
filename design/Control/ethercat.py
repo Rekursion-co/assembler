@@ -10,6 +10,7 @@ and before the next job drives slowly over the home switch of the axis to correc
 """
 
 import csv, struct, math, pathlib, threading, time
+import track
 
 CYCLE = 0.004
 RX, TX = (
@@ -186,6 +187,26 @@ class Drive:
             s.plan = None
             s.target = float(s.raw)
             s.v = 0.0  # no jump when it is switched on
+        elif s.plan and s.plan[0] == 'track':  # one axis of a way that several share, see track.py
+            _, w, i, per, base = s.plan
+            old = s.target
+            s.target = w.place(w.run(now))[i] * per + base
+            s.back = s.target < old
+            s.v = (s.target - old) / CYCLE
+            if w.over():
+                s.plan = None
+                s.end = now
+                s.v = 0.0
+        elif s.plan and s.plan[0] == 'even':
+            _, a, z, t0, T, r = s.plan
+            s.back = z < a
+            old = s.target
+            s.target = a + (z - a) * track.even((now - t0) / T, r)
+            s.v = (s.target - old) / CYCLE
+            if now - t0 >= T:
+                s.plan = None
+                s.end = now
+                s.v = 0.0
         elif s.plan:
             k, a, z, t0, T = s.plan
             s.back = z < a if k == 'go' else z < 0
@@ -354,13 +375,22 @@ class Chain:
     def brake_set(s, k):
         return not s.enabled(k) and s.now - s.d[k].off_at > 0.1
 
-    def move(s, k, z, sec, dist):
+    def move(s, k, z, sec, dist, ramp=None):
+        """ramp: share of the time in which it speeds up. Between them the speed is even, as a wheel or a cutter needs it."""
         d = s.d[k]
-        d.plan = 'go', d.target, z + d.home, s.now, max(sec, 0.02)
+        go = d.target, z + d.home, s.now, max(sec, 0.02)
+        d.plan = ('go', *go) if ramp is None else ('even', *go, ramp)
+
+    def follow(s, k, way, i, per):
+        """This drive takes the axis i of a shared way."""
+        d = s.d[k]
+        d.plan = 'track', way, i, per, d.home
 
     def halt(s, k):
         d = s.d[k]
-        if d.plan and d.plan[0] == 'go':
+        if d.plan and d.plan[0] == 'track':
+            d.plan[1].stopping = True  # the shared clock slows down: all axes stay on their way
+        elif d.plan and d.plan[0] in ('go', 'even'):
             d.plan = 'stop', d.target, d.v, s.now, 0.15  # even braking within 0.15 s
 
     def moving(s, k):

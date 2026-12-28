@@ -137,7 +137,7 @@ def one(job):
     if at == 'end':
         sec, count, hand = end_holes(tools, metal)
     elif kind == 'holes':
-        sec, count, hand = mill.holes(tools, metal)
+        sec, count, hand = mill.holes(tools, metal, block)
     else:
         mill.place = lambda _: True
         got = mill.one((name, part, pieces, metal, text, write))
@@ -147,12 +147,22 @@ def one(job):
             lim = OWN['tall'] - max(OUT[q.split(':')[0]] for q in row['cutters'].split())
             free = block[2] <= lim
             row['held'] = 'clamps' if free and holds(row, False) else ''
-            if not row['held'] and block[2] <= lim + 25 - OWN['vice_high'] and min(block[:2]) <= 125 and holds(row, True):
+            if (
+                not row['held']
+                and block[2] <= lim + 25 - OWN['vice_high']
+                and min(block[:2]) <= 125
+                and holds(row, True)
+            ):
                 row['held'] = 'vice'
             if not row['held']:
                 row['hand'] = 'too slim to hold' if free else 'cutter too long over so high a blank'
         return row
-    row |= dict(holes=count, seconds=round(sum(sec.values()), 1), cutters=' '.join(f'{k}:{v:.1f}' for k, v in sec.items()), held='clamps')
+    row |= dict(
+        holes=count,
+        seconds=round(sum(sec.values()), 1),
+        cutters=' '.join(f'{k}:{v:.1f}' for k, v in sec.items()),
+        held='clamps',
+    )
     if hand:
         row['hand'] = f'{len(hand)} of {count}, {hand[0]}'
     if at == 'bed' and sec and block[2] + max(OUT[k] for k in sec) > OWN['tall'] + OWN['low_strip']:
