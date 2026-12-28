@@ -785,7 +785,7 @@ def wound(length, r, thick, side):
 def pocketed(cell, c, reach, rows=None):
     """Faults of the loose coils in round pockets, inputs/cell_coils.csv: too short a turn, too sharp a bend, no such pocket."""
     out = []
-    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['kind'] == 'rod']
+    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['shape'] == 'rod']
     for r in cc.rows('inputs', 'cell_coils.csv') if rows is None else rows:
         if r['cell'] != cell:
             continue
@@ -797,8 +797,8 @@ def pocketed(cell, c, reach, rows=None):
             continue
         k = int(np.argmax(np.abs(a.way)))
         o = [i for i in range(3) if i != k]
-        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '12'])
-        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['op'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
+        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '01'])
+        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['what'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
         if not any(R >= v['wall_r_mm'] - 0.05 and h >= v['high_mm'] - 0.05 for R, h in round_(r['pocket'], 'cut')):
             out.append(f'{say}: the part has no round pocket of {v["wall_r_mm"]:g} mm that is {v["high_mm"]:g} mm deep')
         if not any(abs(R - v['hub_r_mm']) < 0.05 for R, _ in round_(r['hub'], 'add')):

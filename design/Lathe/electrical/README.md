@@ -49,9 +49,9 @@ These signals are not part of the safety circuit. The program reads them before 
 | to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
 |---|---|---|---|---|---|---|---|
 | B | X | 5 | bow in spiral wrap | 42.9 | 177 | 124 mm of strap, side -x at 5019 208 1660 | 89 mm of strap, side +y at 4956 206 1650 |
-| Rest | Z | 1 | loop in spiral wrap | 36.1 | 236 | 4 mm of strap, side +x at 4978 648 1603 | 42 mm of strap, side +x at 4982 709 1545 |
+| Rest | Z | 1 | loop in spiral wrap | 36.1 | 236 | 43 mm of strap, side +z at 4968 678 1576 | 5 mm of strap, side +z at 5034 741 1564 |
 | X | Z | 17 | loop in spiral wrap | 51.1 | 330 | 55 mm of strap, side -x at 5080 303 1678 | 23 mm of strap, side -x at 5096 316 1576 |
-| Z | base | 24 | chain 35 x 75, bend 75 | 75.0 | 641 | 35 mm of strap, side -z at 5068 800 1597 | 5 mm of strap, side +y at 5213 857 1790 |
+| Z | base | 24 | chain 35 x 75, bend 75 | 75.0 | 641 | 34 mm of strap, side -z at 5069 769 1597 | 7 mm of strap, side +z at 5214 769 1819 |
 
 A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
 

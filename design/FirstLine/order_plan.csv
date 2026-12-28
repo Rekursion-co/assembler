@@ -26,21 +26,21 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"
 2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,420,37396,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
 2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,2,506,5,3,"assumed, ask in the quote",CS-5M and 5 m of two-pair cable from the; CS-3M and 3 m of two-pair cable from the
-2027-02-22,2027-03-27,,2027-03-25,33,Magnet steel and wire,China,P12 P13 P14 P15,,2,962,14,14,"assumed, ask in the quote","steel strip with bonding varnish, 0.35 m; enamelled copper wire"
-2027-02-22,2027-04-02,,2027-03-19,39,Small parts of our own motors,China,P12 P13 P14 P15,,68,2867,10,12,assumed. Single numbers are not chosen yet,electronics for motor M42B; electronics for motor M42; brake for motor M42B
+2027-02-22,2027-03-28,,2027-03-25,34,Magnet steel and wire,China,P12 P13 P14 P15,,2,962,14,14,"assumed, ask in the quote","steel strip with bonding varnish, 0.35 m; enamelled copper wire"
+2027-02-22,2027-04-03,,2027-03-19,40,Small parts of our own motors,China,P12 P13 P14 P15,,68,2867,10,12,assumed. Single numbers are not chosen yet,electronics for motor M42B; electronics for motor M42; brake for motor M42B
+2027-02-22,2027-02-27,,2027-03-20,5,No shop chosen,Australia,P12 P13 P14 P15,,17,256,21,5,"assumed: a week to find a shop, then its time","beam bender with mirror 25 mm; aluminium pipe 50 mm, flexible; safety valve 8.5 bar"
 2027-02-22,2027-02-28,,2027-03-19,6,JLCMC,China,P12 P13 P14 P15,,9,192,12,10,"assumed, ask in the quote",ball screw 1202; air dryer and valve set; coupling
 2027-02-22,2027-03-02,,2027-03-17,8,Leadshine and Lichuan,China,P12 P13 P14 P15,,3,619,10,10,"assumed, ask in the quote",CL57E-4A; 42CME08-BZ; 42CME06
-2027-02-22,2027-03-01,,2027-03-18,7,RobotDigg,China,P12 P13 P14 P15,,14,449,5,16,"assumed, ask in the quote",nut 1204; ball screw 1204; block MGN12C
-2027-02-22,2027-02-27,,2027-03-20,5,No shop chosen,Australia,P12 P13 P14 P15,,8,247,21,5,"assumed: a week to find a shop, then its time","beam bender with mirror 25 mm; aluminium pipe 50 mm, flexible; safety valve 8.5 bar"
+2027-02-22,2027-03-01,,2027-03-18,7,RobotDigg,China,P12 P13 P14 P15,,14,451,5,16,"assumed, ask in the quote",nut 1204; ball screw 1204; block MGN12C
 2027-02-22,2027-03-03,,2027-03-16,9,StepperOnline and OYO,China,P12 P13 P14 P15,,6,434,7,12,"assumed, ask in the quote",A6-EC400H2A1-M17; 17HS08-1004-ME1K; 57 mm 2 Nm with brake
 2027-02-22,2027-02-22,,2027-03-25,0,"Rails, HIWIN or equal",China,P12 P13 P14 P15,,2,533,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12
 2027-02-22,2027-02-24,,2027-03-23,2,Marketplaces in China,China,P12 P13 P14 P15,,2,501,10,16,"assumed, ask in the quote",laser cutting head; wire guide pulley
 2027-02-22,2027-03-12,,2027-03-07,18,Actuonix,Canada,P12 P13 P14 P15,,1,320,3,10,in stock on 24 December 2026; transport assumed,Actuonix L12-30-50-12-I
 2027-02-22,2027-03-08,,2027-03-11,14,Shops in the USA,USA,P12 P13 P14 P15,,9,939,7,10,"assumed, ask in the quote",laser signs and glasses; grinding wheels CBN; air pump head
-2027-02-22,2027-03-17,,2027-03-02,23,Shops in Australia,Australia,P12 P13 P14 P15,,76,6274,5,3,"assumed, ask in the quote",fibre laser 800 W; LC1D09BD; cells cabinet
+2027-02-22,2027-03-17,,2027-03-02,23,Shops in Australia,Australia,P12 P13 P14 P15,,80,6313,5,3,"assumed, ask in the quote",fibre laser 800 W; LC1D09BD; cells cabinet
 2027-02-22,2027-03-08,,2027-03-11,14,Shops in Europe,Europe,P12 P13 P14 P15,,5,206,7,10,"assumed, ask in the quote",wire brake; needle thrust ring AXK5070; ceramic fibre insulation
 2027-02-22,2027-03-05,,2027-03-14,11,Boards from a board maker,China,P12 P13 P14 P15,,1,5,10,7,"assumed, ask in the quote",spring contacts
-2027-02-22,2027-02-22,,2027-03-10,0,Metal merchant,Australia,P12 P13 P14 P15,,11,809,14,2,"assumed, ask in the quote","EN AW-6082, stock; S275, stock; EN AW-5754, stock"
+2027-02-22,2027-02-22,,2027-03-10,0,Metal merchant,Australia,P12 P13 P14 P15,,11,820,14,2,"assumed, ask in the quote","EN AW-6082, stock; S275, stock; EN AW-5754, stock"
 2027-02-22,2027-03-11,,2027-03-12,17,Waveshare,China,P12 P13 P14 P15,,5,159,5,10,"assumed, ask in the quote",DIO8; RS485 port 8 lines; RL8
 2027-02-22,2027-03-05,,2027-03-18,11,Shops in China,China,P12 P13 P14 P15,,4,362,5,16,"assumed, ask in the quote",small computer; LC3; small drive for a motor without brushes
 2027-02-22,2027-02-26,,2027-03-25,4,Makers in Europe,Europe,P12 P13 P14 P15,,13,3464,21,10,"assumed, ask in the quote",MI8O2; MV0; MOSAIC M1S
@@ -56,50 +56,50 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-02-23,2027-03-21,2027-01-25,2027-03-12,26,Waveshare,China,T13,2027-01-04,1,1126,5,10,"assumed, ask in the quote",IMX335-USB
 2027-02-23,2027-03-23,,2027-03-08,28,Actuonix,Canada,T7,2027-01-04,1,60,3,10,in stock on 24 December 2026; transport assumed,LAC
 2027-02-23,2027-03-28,,2027-03-03,33,Shops in Australia,Australia,T18,2027-01-04,3,407,5,3,"assumed, ask in the quote",AF09-30-01-11; LC1D25BD; Emergency stop buttons: emergency stop
-2027-03-05,2027-04-05,,2027-03-27,31,JLCMC,China,P16 P31 P33,,11,227,12,10,"assumed, ask in the quote",bearing 7001 pair; worm set 30:1; valve set
-2027-03-05,2027-04-06,,2027-03-26,32,RobotDigg,China,P16 P31 P33,,10,502,5,16,"assumed, ask in the quote",rail HGR20; block HGH20CA; rail HGR15
-2027-03-05,2027-04-10,,2027-03-22,36,Shops in the USA,USA,P16 P31 P33,,12,1061,7,10,"assumed, ask in the quote",lifting table at the hatch; ODrive Pro; drive 48 V 40 A
+2027-03-05,2027-04-06,,2027-03-27,32,JLCMC,China,P16 P31 P33,,11,227,12,10,"assumed, ask in the quote",bearing 7001 pair; worm set 30:1; valve set
+2027-03-05,2027-04-07,,2027-03-26,33,RobotDigg,China,P16 P31 P33,,10,502,5,16,"assumed, ask in the quote",rail HGR20; block HGH20CA; rail HGR15
+2027-03-05,2027-04-11,,2027-03-22,37,Shops in the USA,USA,P16 P31 P33,,12,1061,7,10,"assumed, ask in the quote",lifting table at the hatch; ODrive Pro; drive 48 V 40 A
 2027-03-05,2027-03-07,,2027-03-27,2,Small parts of our own motors,China,P16 P31 P33,,7,326,10,12,assumed. Single numbers are not chosen yet,material for our own motor M57; material for our own motor M42; material for our own motor M42B
-2027-03-05,2027-04-01,,2027-03-31,27,No shop chosen,Australia,P16 P31 P33,,6,398,21,5,"assumed: a week to find a shop, then its time",spindle shaft; radius actuator; felt strip
-2027-03-05,2027-04-10,,2027-03-22,36,Bearings from a trader,USA,P16 P31 P33,,2,561,7,10,"assumed, ask in the quote",bearing 7007 hybrid; bearing 7003 hybrid
-2027-03-05,2027-04-10,,2027-03-22,36,Boards from a board maker,China,P16 P31 P33,,1,5,10,7,"assumed, ask in the quote",angle sensor
-2027-03-05,2027-03-12,,2027-03-22,7,Shops in Europe,Europe,P16 P31 P33,,8,1858,7,10,"assumed, ask in the quote",tool holder ISO 20 ER16; hatch with lock; class D fire extinguisher
-2027-03-05,2027-04-08,,2027-03-24,34,StepperOnline and OYO,China,P16 P31 P33,,1,22,7,12,"assumed, ask in the quote",planetary gearbox 10:1
-2027-03-05,2027-04-19,,2027-03-13,45,Shops in Australia,Australia,P16 P31 P33,,46,1721,5,3,"assumed, ask in the quote",supply 48 V 1500 W; supply 48 V 500 W; cabinet flat
-2027-03-05,2027-03-13,,2027-03-21,8,Metal merchant,Australia,P16 P31 P33,,8,2429,14,2,"assumed, ask in the quote","first set of cutters; S275, stock; pallets"
-2027-03-05,2027-04-21,,2027-03-20,47,Waveshare,China,P16 P31 P33,,2,71,5,10,"assumed, ask in the quote",DIO8; AI8
-2027-03-05,2027-04-16,,2027-03-25,42,Leadshine and Lichuan,China,P16 P31 P33,,1,114,10,10,"assumed, ask in the quote",CL57E-4A
-2027-03-05,2027-04-05,,2027-04-05,31,Makers in Europe,Europe,P16 P31 P33,,2,129,21,10,"assumed, ask in the quote",inductive sensor PR08-2DP; filter fan 120 mm 24 V
-2027-03-05,2027-04-15,,2027-03-26,41,Shops in China,China,P16 P31 P33,,1,32,5,16,"assumed, ask in the quote",small drive for a motor without brushes
-2027-03-05,2027-04-19,,2027-03-22,45,Dealers in the USA and Canada,USA,P16 P31 P33,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
-2027-03-10,2027-04-19,,2027-03-27,40,Shops in Europe,Europe,P21 P22,,22,2373,7,10,"assumed, ask in the quote",diameter gauge; hatch with lock; collets ER40 and ER20
-2027-03-10,2027-04-15,,2027-03-31,36,RobotDigg,China,P21 P22,,14,314,5,16,"assumed, ask in the quote",block HGH20CA; rail HGR20; block HGH15CA
-2027-03-10,2027-04-19,,2027-03-27,40,Bearings from a trader,USA,P21 P22,,1,200,7,10,"assumed, ask in the quote",bearing 7010 P5
-2027-03-10,2027-04-19,,2027-03-27,40,Shops in the USA,USA,P21 P22,,17,1020,7,10,"assumed, ask in the quote",ODrive Pro; large wheels; ODrive S1
+2027-03-05,2027-04-02,,2027-03-31,28,No shop chosen,Australia,P16 P31 P33,,21,405,21,5,"assumed: a week to find a shop, then its time",spindle shaft; radius actuator; felt strip
+2027-03-05,2027-04-11,,2027-03-22,37,Bearings from a trader,USA,P16 P31 P33,,2,561,7,10,"assumed, ask in the quote",bearing 7007 hybrid; bearing 7003 hybrid
+2027-03-05,2027-04-11,,2027-03-22,37,Boards from a board maker,China,P16 P31 P33,,1,5,10,7,"assumed, ask in the quote",angle sensor
+2027-03-05,2027-03-12,,2027-03-22,7,Shops in Europe,Europe,P16 P31 P33,,9,1892,7,10,"assumed, ask in the quote",tool holder ISO 20 ER16; hatch with lock; class D fire extinguisher
+2027-03-05,2027-04-09,,2027-03-24,35,StepperOnline and OYO,China,P16 P31 P33,,1,22,7,12,"assumed, ask in the quote",planetary gearbox 10:1
+2027-03-05,2027-04-20,,2027-03-13,46,Shops in Australia,Australia,P16 P31 P33,,46,1721,5,3,"assumed, ask in the quote",supply 48 V 1500 W; supply 48 V 500 W; cabinet flat
+2027-03-05,2027-03-13,,2027-03-21,8,Metal merchant,Australia,P16 P31 P33,,8,2327,14,2,"assumed, ask in the quote","first set of cutters; S275, stock; pallets"
+2027-03-05,2027-04-25,,2027-03-20,51,Waveshare,China,P16 P31 P33,,2,71,5,10,"assumed, ask in the quote",DIO8; AI8
+2027-03-05,2027-04-20,,2027-03-25,46,Leadshine and Lichuan,China,P16 P31 P33,,1,114,10,10,"assumed, ask in the quote",CL57E-4A
+2027-03-05,2027-04-09,,2027-04-05,35,Makers in Europe,Europe,P16 P31 P33,,2,129,21,10,"assumed, ask in the quote",inductive sensor PR08-2DP; filter fan 120 mm 24 V
+2027-03-05,2027-04-19,,2027-03-26,45,Shops in China,China,P16 P31 P33,,1,32,5,16,"assumed, ask in the quote",small drive for a motor without brushes
+2027-03-05,2027-04-23,,2027-03-22,49,Dealers in the USA and Canada,USA,P16 P31 P33,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
+2027-03-10,2027-04-23,,2027-03-27,44,Shops in Europe,Europe,P21 P22,,23,2424,7,10,"assumed, ask in the quote",diameter gauge; hatch with lock; collets ER40 and ER20
+2027-03-10,2027-04-19,,2027-03-31,40,RobotDigg,China,P21 P22,,14,314,5,16,"assumed, ask in the quote",block HGH20CA; rail HGR20; block HGH15CA
+2027-03-10,2027-04-23,,2027-03-27,44,Bearings from a trader,USA,P21 P22,,1,200,7,10,"assumed, ask in the quote",bearing 7010 P5
+2027-03-10,2027-04-23,,2027-03-27,44,Shops in the USA,USA,P21 P22,,17,1020,7,10,"assumed, ask in the quote",ODrive Pro; large wheels; ODrive S1
 2027-03-10,2027-03-10,,2027-04-01,0,Small parts of our own motors,China,P21 P22,,7,245,10,12,assumed. Single numbers are not chosen yet,material for our own motor M42; material for our own motor M60F; material for our own motor M60S
-2027-03-10,2027-04-14,,2027-04-01,35,JLCMC,China,P21 P22,,3,215,12,10,"assumed, ask in the quote",bearing MR106; bearing 688; bearing 7001 pair
-2027-03-10,2027-04-28,,2027-03-18,49,Shops in Australia,Australia,P21 P22,,43,1184,5,3,"assumed, ask in the quote",supply 48 V 1000 W; D4; energy chain 35 mm high inside
-2027-03-10,2027-04-10,,2027-04-05,31,No shop chosen,Australia,P21 P22,,5,341,21,5,"assumed: a week to find a shop, then its time",round parts of the cell from a workshop; small wheels; radius actuator
-2027-03-10,2027-04-08,,2027-04-07,29,"Rails, HIWIN or equal",China,P21 P22,,2,20,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12
-2027-03-10,2027-04-17,,2027-03-29,38,StepperOnline and OYO,China,P21 P22,,1,22,7,12,"assumed, ask in the quote",planetary gearbox 10:1
-2027-03-10,2027-03-16,,2027-03-26,6,Metal merchant,Australia,P21 P22,,8,1295,14,2,"assumed, ask in the quote","steel, aluminium, plastic and screws for; S275, stock; EN AW-5754, stock"
-2027-03-10,2027-04-28,,2027-03-25,49,Waveshare,China,P21 P22,,3,81,5,10,"assumed, ask in the quote",RL8; AI8; DIO8
-2027-03-10,2027-04-22,,2027-03-31,43,Shops in China,China,P21 P22,,2,108,5,16,"assumed, ask in the quote",ENC2; small drive for a motor without brushes
-2027-03-10,2027-04-12,,2027-04-10,33,Makers in Europe,Europe,P21 P22,,4,265,21,10,"assumed, ask in the quote",coded magnetic switch 2 NC; inductive sensor PR08-2DP; inductive sensor for safe speed 1 kHz
-2027-03-10,2027-04-26,,2027-03-27,47,Dealers in the USA and Canada,USA,P21 P22,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
-2027-03-24,2027-05-07,,2027-04-10,44,Shops in Europe,Europe,P24 P25,,19,931,7,10,"assumed, ask in the quote",glass scale 1 m; guard lock; filter box
+2027-03-10,2027-04-18,,2027-04-01,39,JLCMC,China,P21 P22,,3,215,12,10,"assumed, ask in the quote",bearing MR106; bearing 688; bearing 7001 pair
+2027-03-10,2027-05-02,,2027-03-18,53,Shops in Australia,Australia,P21 P22,,43,1184,5,3,"assumed, ask in the quote",supply 48 V 1000 W; D4; energy chain 35 mm high inside
+2027-03-10,2027-04-14,,2027-04-05,35,No shop chosen,Australia,P21 P22,,14,344,21,5,"assumed: a week to find a shop, then its time",round parts of the cell from a workshop; small wheels; radius actuator
+2027-03-10,2027-04-12,,2027-04-07,33,"Rails, HIWIN or equal",China,P21 P22,,2,20,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12
+2027-03-10,2027-04-21,,2027-03-29,42,StepperOnline and OYO,China,P21 P22,,1,22,7,12,"assumed, ask in the quote",planetary gearbox 10:1
+2027-03-10,2027-03-16,,2027-03-26,6,Metal merchant,Australia,P21 P22,,8,1301,14,2,"assumed, ask in the quote","steel, aluminium, plastic and screws for; S275, stock; EN AW-5754, stock"
+2027-03-10,2027-05-03,,2027-03-25,54,Waveshare,China,P21 P22,,3,81,5,10,"assumed, ask in the quote",RL8; AI8; DIO8
+2027-03-10,2027-04-27,,2027-03-31,48,Shops in China,China,P21 P22,,2,108,5,16,"assumed, ask in the quote",ENC2; small drive for a motor without brushes
+2027-03-10,2027-04-17,,2027-04-10,38,Makers in Europe,Europe,P21 P22,,4,265,21,10,"assumed, ask in the quote",coded magnetic switch 2 NC; inductive sensor PR08-2DP; inductive sensor for safe speed 1 kHz
+2027-03-10,2027-05-01,,2027-03-27,52,Dealers in the USA and Canada,USA,P21 P22,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
+2027-03-24,2027-05-10,,2027-04-10,47,Shops in Europe,Europe,P24 P25,,19,931,7,10,"assumed, ask in the quote",glass scale 1 m; guard lock; filter box
 2027-03-24,2027-03-24,,2027-04-15,0,Small parts of our own motors,China,P24 P25,,7,197,10,12,assumed. Single numbers are not chosen yet,material for our own motor M36; material for our own motor M57; material for our own motor M42P
-2027-03-24,2027-05-03,,2027-04-14,40,RobotDigg,China,P24 P25,,15,289,5,16,"assumed, ask in the quote",block HGH15CA; ball screw 1210; block MGN12C
-2027-03-24,2027-05-02,,2027-04-15,39,JLCMC,China,P24 P25,,1,9,12,10,"assumed, ask in the quote",bearing 7001 pair
-2027-03-24,2027-05-07,,2027-04-10,44,Shops in the USA,USA,P24 P25,,7,241,7,10,"assumed, ask in the quote",air bottle and valves; PT1000 with transmitter 4 to 20 mA; acceleration sensor on a board
-2027-03-24,2027-04-26,,2027-04-21,33,"Rails, HIWIN or equal",China,P24 P25,,3,110,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12; rail MGN12 long
-2027-03-24,2027-05-16,,2027-04-01,53,Shops in Australia,Australia,P24 P25,,42,887,5,3,"assumed, ask in the quote",supply 48 V 500 W; valve 24 V 5 mm hose; stop button 2 NC
-2027-03-24,2027-05-09,,2027-04-08,46,Waveshare,China,P24 P25,,4,149,5,10,"assumed, ask in the quote",camera with ring light; DIO8; AI8
-2027-03-24,2027-04-28,,2027-04-19,35,No shop chosen,Australia,P24 P25,,3,2,21,5,"assumed: a week to find a shop, then its time",press-in stud M3x15; valve 24 V 5 mm hose; acceleration sensor on a board
+2027-03-24,2027-05-06,,2027-04-14,43,RobotDigg,China,P24 P25,,15,289,5,16,"assumed, ask in the quote",block HGH15CA; ball screw 1210; block MGN12C
+2027-03-24,2027-05-05,,2027-04-15,42,JLCMC,China,P24 P25,,1,9,12,10,"assumed, ask in the quote",bearing 7001 pair
+2027-03-24,2027-05-10,,2027-04-10,47,Shops in the USA,USA,P24 P25,,7,241,7,10,"assumed, ask in the quote",air bottle and valves; PT1000 with transmitter 4 to 20 mA; acceleration sensor on a board
+2027-03-24,2027-04-29,,2027-04-21,36,"Rails, HIWIN or equal",China,P24 P25,,3,110,14,14,"assumed, ask in the quote",block MGN12H; rail MGN12; rail MGN12 long
+2027-03-24,2027-05-19,,2027-04-01,56,Shops in Australia,Australia,P24 P25,,42,887,5,3,"assumed, ask in the quote",supply 48 V 500 W; valve 24 V 5 mm hose; stop button 2 NC
+2027-03-24,2027-05-12,,2027-04-08,49,Waveshare,China,P24 P25,,4,149,5,10,"assumed, ask in the quote",camera with ring light; DIO8; AI8
+2027-03-24,2027-05-01,,2027-04-19,38,No shop chosen,Australia,P24 P25,,9,17,21,5,"assumed: a week to find a shop, then its time",magnets under the control box; rivet nuts M4 and felt; press-in stud M3x15
 2027-03-24,2027-03-29,,2027-04-10,5,Boards from a board maker,China,P24 P25,,2,8,10,7,"assumed, ask in the quote",bridge board; contact board
-2027-03-24,2027-03-30,,2027-04-09,6,Metal merchant,Australia,P24 P25,,9,556,14,2,"assumed, ask in the quote","EN AW-6082, stock; EN AW-5754, stock; second tray set"
-2027-03-24,2027-05-03,,2027-04-14,40,Shops in China,China,P24 P25,,3,235,5,16,"assumed, ask in the quote",controller; ENC2; small drive for a motor without brushes
-2027-03-24,2027-05-13,,2027-04-13,50,Leadshine and Lichuan,China,P24 P25,,1,114,10,10,"assumed, ask in the quote",CL57E-4A
-2027-03-24,2027-05-02,,2027-04-24,39,Makers in Europe,Europe,P24 P25,,2,85,21,10,"assumed, ask in the quote",inductive sensor PR08-2DP; filter fan 120 mm 24 V
-2027-03-24,2027-05-16,,2027-04-10,53,Dealers in the USA and Canada,USA,P24 P25,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
-2027-03-29,2027-06-06,,2027-04-06,69,Shops in Australia,Australia,P32,,2,135,5,3,"assumed, ask in the quote",goBILDA 3501; goBILDA 3501
+2027-03-24,2027-03-30,,2027-04-09,6,Metal merchant,Australia,P24 P25,,9,555,14,2,"assumed, ask in the quote","EN AW-6082, stock; EN AW-5754, stock; second tray set"
+2027-03-24,2027-05-06,,2027-04-14,43,Shops in China,China,P24 P25,,3,235,5,16,"assumed, ask in the quote",controller; ENC2; small drive for a motor without brushes
+2027-03-24,2027-05-18,,2027-04-13,55,Leadshine and Lichuan,China,P24 P25,,1,114,10,10,"assumed, ask in the quote",CL57E-4A
+2027-03-24,2027-05-07,,2027-04-24,44,Makers in Europe,Europe,P24 P25,,2,85,21,10,"assumed, ask in the quote",inductive sensor PR08-2DP; filter fan 120 mm 24 V
+2027-03-24,2027-05-21,,2027-04-10,58,Dealers in the USA and Canada,USA,P24 P25,,1,88,7,10,"assumed, ask in the quote",stack light three colours 24 V
+2027-03-29,2027-06-13,,2027-04-06,76,Shops in Australia,Australia,P32,,2,135,5,3,"assumed, ask in the quote",goBILDA 3501; goBILDA 3501

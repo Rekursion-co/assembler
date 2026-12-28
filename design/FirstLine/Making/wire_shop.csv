@@ -16,7 +16,7 @@ H-Finger-jig_Y4_servo_rail_housing,H-Finger-jig_Y4_servo_rail_housing,H-Finger-j
 H109,H109_L-Dispatch-station_Journal_controller,L-Dispatch-station,1,EN AW-6082-T6,C1161,90x134x44,shop with a wire,deep narrow hole or slot: start hole and wire,Holders/holders.pdf
 H114,H114_L-Lot-gate_Receipt_controller,L-Lot-gate,1,EN AW-6082-T6,C1237,64x140x65,shop with a wire,deep narrow hole or slot: start hole and wire,Holders/holders.pdf
 J259,J259_N01_jaw_drive-1,N01,1,S275JR,C1735,58x62x130.5,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Stages/brackets.pdf
-feeds_N01_stub_shaft_stub_shaft,feeds_N01_stub_shaft_stub_shaft,N01,1,"C45 ground, h6",C0123,32x31.97x98,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
+feeds_N01_stub_shaft_stub_shaft,feeds_N01_stub_shaft_stub_shaft,N01,1,"C45 ground, h6",C0123,32x31.97x99,shop with a wire,corner that no cutter fills: wire,Units/feeds.pdf
 N04_Y5_Y_cam_box_housing,N04_Y5_Y_cam_box_housing,N04,1,EN AW-6082-T6,C0538,41.1x28x94,shop with a wire,"thread or hole at an awkward place: mill, then tap by hand",Slides/drawings.pdf
 N04_Y5_Y_cam_box_slider_camY,N04_Y5_Y_cam_box_slider_camY,N04,1,S235 bright flat,C1469,14x16.5x18.5,shop with a wire,corner that no cutter fills: wire,Slides/drawings.pdf
 own_N07_Y3_link,own_N07_Y3_link,N07,1,S275JR,C1600,119x24.5x11.6,shop with a wire,"thin part: wire it out of a thicker block, then no clamp has to hold it",Slides/drawings.pdf

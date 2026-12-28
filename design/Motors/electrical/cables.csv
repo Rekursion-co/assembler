@@ -17,7 +17,7 @@ W Grind Z home,Xbrakes,Grind Z home,2,0.34,2.1,,Grind Z home
 WM Wind Z motor,U1,Wind Z motor,6,0.75,5.7,"yes, on earth at the drive","motor cable of Wind Z motor, screened"
 WE Wind Z motor,U1,Wind Z motor encoder,6,0.14,2.2,"yes, on earth at the drive",encoder of Wind Z motor
 W Wind Z home,Xbrakes,Wind Z home,2,0.34,2.2,,Wind Z home
-WM Join Z motor,U1,Join Z motor,6,0.75,6.0,"yes, on earth at the drive","motor cable of Join Z motor, screened"
+WM Join Z motor,U1,Join Z motor,6,0.75,5.9,"yes, on earth at the drive","motor cable of Join Z motor, screened"
 WE Join Z motor,U1,Join Z motor encoder,6,0.14,2.4,"yes, on earth at the drive",encoder of Join Z motor
 W Join Z home,Xbrakes,Join Z home,2,0.34,2.4,,Join Z home
 WM Cut Y motor,U2,Cut Y motor,4,0.75,2.9,"yes, on earth at the drive","motor cable of Cut Y motor, screened"
@@ -34,14 +34,14 @@ WE Runner Z motor,U2,Runner Z motor encoder,6,0.14,3.0,"yes, on earth at the dri
 W U2,U2,KB,1,0.5,5.1,,the drive opens its brake itself
 W Runner Z home,Xbrakes,Runner Z home,2,0.34,3.0,,Runner Z home
 W G1 out,G1,F1,2,2.5,5.1,,24 V of G1
-WM Feed motor,U3,Feed motor,4,0.75,3.1,"yes, on earth at the drive","motor cable of Feed motor, screened"
-WE Feed motor,U3,Feed motor encoder,6,0.14,3.1,"yes, on earth at the drive",encoder of Feed motor
+WM Feed motor,U3,Feed motor,4,0.75,3.0,"yes, on earth at the drive","motor cable of Feed motor, screened"
+WE Feed motor,U3,Feed motor encoder,6,0.14,3.0,"yes, on earth at the drive",encoder of Feed motor
 WM Grind table motor,U3,Grind table motor,4,0.75,2.4,"yes, on earth at the drive","motor cable of Grind table motor, screened"
 WE Grind table motor,U3,Grind table motor encoder,6,0.14,2.4,"yes, on earth at the drive",encoder of Grind table motor
 W Grind C home,U3,Grind C home,3,0.34,2.4,,Grind C home
-WM Grind X motor,U3,Grind X motor,4,0.75,2.0,"yes, on earth at the drive","motor cable of Grind X motor, screened"
-WE Grind X motor,U3,Grind X motor encoder,6,0.14,2.0,"yes, on earth at the drive",encoder of Grind X motor
-W Grind X home,U3,Grind X home,2,0.34,2.0,,Grind X home
+WM Grind X motor,U3,Grind X motor,4,0.75,1.9,"yes, on earth at the drive","motor cable of Grind X motor, screened"
+WE Grind X motor,U3,Grind X motor encoder,6,0.14,1.9,"yes, on earth at the drive",encoder of Grind X motor
+W Grind X home,U3,Grind X home,2,0.34,1.9,,Grind X home
 WM Driver motor,U3,Driver motor,4,0.75,2.7,"yes, on earth at the drive","motor cable of Driver motor, screened"
 WE Driver motor,U3,Driver motor encoder,6,0.14,2.7,"yes, on earth at the drive",encoder of Driver motor
 WM Join table motor,U4,Join table motor,4,0.75,2.8,"yes, on earth at the drive","motor cable of Join table motor, screened"
@@ -110,7 +110,7 @@ W XoutputsC,XoutputsC,Cabinet fan,2,0.5,5.1,,run
 W Cabinet fan,Cabinet fan,M10,1,0.5,5.1,,run
 W Strip sensor,XsensorsC,Strip sensor,3,0.34,7.5,,1 while there is strip under the sensor
 W Wire sensor,XsensorsC,Wire sensor,3,0.34,5.8,,pulses while the wire runs over its pulley
-W Press thermostat,Press thermostat,M7,2,0.75,6.6,,1 while cooler than 250 C
+W Press thermostat,Press thermostat,M7,2,0.75,6.7,,1 while cooler than 250 C
 W Oven thermostat,Oven thermostat,M7,2,0.75,6.4,,1 while cooler than 250 C
 W Air pressure,XsensorsC,Air pressure,3,0.34,4.4,,"bar, 0 to 10"
 W Suction switch,XsensorsC,Suction switch,2,0.34,4.7,,1 while the filter fan draws air
