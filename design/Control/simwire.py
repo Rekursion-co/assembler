@@ -1,12 +1,14 @@
 """The cells on simulated hardware that speaks the real bytes: EtherCAT drives, ODrives on CAN and modules on RS485, with lost and spoilt answers.
 What happens in the cell comes from simcell.World. The program sees nothing of it but the frames.
 
-python simwire.py --test           each cell: power up, one short job of each kind, a stop, a power cut, and planted faults of drives, lines and settings
+python simwire.py --test           each cell: planted faults of drives, lines, modules and settings, then one job with faults in the middle, until it is finished. Of the motor cell only
+                                   the first sheet, until a hand has it. About four minutes with three processes
+python simwire.py --test --long    the motor cell until its motor is finished: about twelve minutes
 python simwire.py Gauge            one cell, with one line for each fault
 python simwire.py --live           the lathe cell as run.py starts it on real hardware: real time, a thread for each line, the page. A stop, a program that hangs, an orderly end
 Never yet run on real hardware."""
 
-import pathlib, random, sys, tempfile, threading, time
+import multiprocessing, pathlib, random, sys, tempfile, threading, time
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -264,6 +266,7 @@ class Rig(Hard, test_cells.Rig):
 
 
 # --- test ---
+FIRST = 560.0  # s of the motor cell until the first sheet is cut, lifted and taken over
 SHORT = dict(
     Gauge=('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1),
     Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
@@ -376,7 +379,7 @@ def stop(r, words, wait):
     return f'still under power: {on} {lit}' if on or lit else ''
 
 
-def trial(cell, show=False):
+def trial(cell, show=False, long=True):
     r = Rig(cell)
     bad, n = [], 0
 
@@ -408,10 +411,19 @@ def trial(cell, show=False):
             return n, bad, r
         if not fault(name, put, heal, words, 400.0):
             return n, bad, r
-    why = r.run()
-    show and print(f'  {r.B.now:7.1f} s  the job: {why or "finished"}')
+    end = FIRST if cell == 'Motors' and not long else 9e9
+    why = r.run(until=lambda: r.B.now > end)
+    show and print(f'  {r.B.now:7.1f} s  the job: {why or "fine"}')
+    if not why and end == 9e9 and r.S.count()['done'] != 1:
+        why = f'counted wrongly: {r.S.count()}'
     why and bad.append(f'{cell}, the job after all faults: {why}')
     return n, bad, r
+
+
+def both(job):
+    t = time.time()
+    n, bad, r = trial(*job)
+    return job[0], n, bad, r.B.now, time.time() - t
 
 
 class OwnTime(simhw.SimCan):
@@ -510,11 +522,16 @@ def main():
         print(__doc__)
         return 1
     bad, n = [], 0
-    for c in names or cells.CELLS:
-        t = time.time()
-        k, b, r = trial(c, bool(names))
+    long, show = '--long' in sys.argv, bool(names)
+    J = [(c, show, long) for c in names or cells.CELLS]
+    if show:
+        R = map(both, J)
+    else:
+        pool = multiprocessing.get_context('spawn').Pool(3)
+        R = pool.imap_unordered(both, J)
+    for c, k, b, cell_s, own in R:
         bad, n = bad + b, n + k
-        print(f'{c}: {k} faults of wires, drives and modules, wrong {len(b)}, {r.B.now:.0f} s of the cell in {time.time() - t:.0f} s', flush=True)  # fmt: skip
+        print(f'{c}: {k} faults of wires, drives and modules, wrong {len(b)}, {cell_s:.0f} s of the cell in {own:.0f} s', flush=True)  # fmt: skip
     print(f'simwire.py: {n} planted faults, wrong {len(bad)}', *bad, sep='\n  ')
     return 1 if bad else 0
 
