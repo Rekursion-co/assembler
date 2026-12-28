@@ -9,9 +9,11 @@ sheets      every made part on one page with the right number, material, mass an
 holes       the list has each hole of each screw and each bore once             cuts      stock is bigger than the part, enough mass, a maker that exists on the first day
 sequence    each part, screw and fixing once, nothing that comes later is needed, torque, tool, and the key is tried again with own geometry
 inspection  each fit has a line with the limits of ISO 286                       points    problems found again in another way have to be on the list
+fixings     every fixing in words is a screw of the cell, a hole that is drawn, a line in marked.csv or a text on the sheet. The room behind each marked hole is measured again, and
+            each seam in welds.csv
 """
 
-import collections as C, concurrent.futures as cf, csv, io, math, pathlib, re, sys
+import collections as C, concurrent.futures as cf, csv, fnmatch, io, math, pathlib, re, sys
 
 sys.dont_write_bytecode = True
 import fitz
@@ -20,6 +22,7 @@ import numpy as np
 H = pathlib.Path(__file__).resolve().parents[1]
 CELLS = 'Motors', 'Mill', 'Lathe', 'Gauge', 'Linear'
 FILES = 'open_points.csv', 'cut_list.csv', 'holes.csv', 'inspection.csv', 'sequence.csv'
+SOME = 'marked.csv', 'welds.csv'  # a cell without a weld has no such file
 FREE = {3: 3.4, 4: 4.5, 5: 5.5, 6: 6.6, 8: 9}  # ISO 273, medium
 CORE = {3: 2.5, 4: 3.3, 5: 4.2, 6: 5, 8: 6.8}
 HEADS = {3: 6.5, 4: 8, 5: 10, 6: 11, 8: 15}  # pocket for a cylinder head
@@ -990,21 +993,215 @@ def points(t, F):
     return bad
 
 
+NAMED = re.compile(
+    r'\bM\d+|\b(screws?|rivets?|anchors?|straps?|brackets?|angles?|hinge|pins?|pinned|key|clips?|clipped|thread|band)\b'
+)
+BLIND = {3: 0.5, 4: 0.7, 5: 0.8, 6: 1.0, 8: 1.25}  # pitch: the drill needs more depth than the thread
+SHEAR = {'EN': 88 / 1.732, 'S2': 233 / 1.732, 'C4': 233 / 1.732}  # MPa in a seam, src/welds.py
+
+
+def bare(x):
+    return re.sub(r'\s+', '', x).lower()
+
+
+def least_wall(o, a, k, at, box):
+    """Metal of o behind the face at `at`, looked at from the side where a lies, over the whole box: least depth, points behind it, share of the box where the two lie on each other."""
+    i, j = [v for v in range(3) if v != k]
+    U, V = np.meshgrid(
+        np.linspace(box[i][0] + 0.7, box[i][1] - 0.7, 23), np.linspace(box[j][0] + 0.7, box[j][1] - 0.7, 23)
+    )
+    P = np.zeros((U.size, 3))
+    P[:, i], P[:, j] = U.ravel(), V.ravel()
+    best = None
+    for w in (1, -1):
+        on = np.zeros(len(P), bool)
+        for e in (0.35, 1.4):
+            P[:, k] = at - w * e
+            on |= a.metal(P)
+        P[:, k] = at + w * 0.35
+        on &= o.metal(P)
+        if best is None or on.sum() > best[1].sum():
+            best = w, on
+    w, on = best
+    Q = P[on]
+    if not len(Q):
+        return 0.0, Q, 0.0
+    deep = np.full(len(Q), np.inf)
+    for e in np.arange(0.35, max(o.hi - o.lo) + 1, 0.25):
+        Q[:, k] = at + w * e
+        out = ~o.metal(Q) & np.isinf(deep)
+        deep[out] = e
+        if not np.isinf(deep).any():
+            break
+    Q[:, k] = at + w * deep
+    return float(deep.min()), np.concatenate([Q + np.eye(3)[k] * w * e for e in (0.4, 1.5, 3.0)]), float(on.mean())
+
+
+def fixings(t, F, S):
+    bad = []
+    rule = [r for r in table(H / 'inputs/cell_fixings.csv') if fnmatch.fnmatchcase(t.name, r['cell'])]
+    text = {q.name: bare(s.said) for s in S for q in s.group if q}
+    M, W = F['marked.csv'], F['welds.csv']
+    listed = [
+        set(r['parts'].split(' + '))
+        for r in F['open_points.csv']
+        if r['kind'] in ('fixing only in words', 'marked hole has no room', 'weld without a drawing')
+    ]
+    pairs = [set(b.names) for b in t.bolts]
+    for h in t.held:
+        a, b = t.by[h['part']], t.by.get(h['by'])
+        two = {a.name, h['by']}
+        R = [r for r in rule if fnmatch.fnmatchcase(a.name, r['part']) and fnmatch.fnmatchcase(h['by'], r['by'])]
+        if len(R) > 1:
+            bad.append(f"inputs/cell_fixings.csv: {len(R)} rows for {' + '.join(sorted(two))}")
+        if re.search('weld(?!ed nut)', h['how']) and b:
+            if not any({w['part_a'], w['part_b']} == two for w in W) and not any(q & two for q in listed):
+                bad.append(f'welds.csv: no seam between {a.name} and {b.name}')
+            continue
+        if not R and (not NAMED.search(h['how']) or b and a.make == b.make == 'buy' or 'cast in' in h['how']):
+            continue
+        if any(two <= q for q in pairs) or two in listed:
+            continue
+        if not R:
+            bad.append(
+                f"{a.name} on {h['by']}: \"{h['how']}\" is no screw of the cell, and no table says how it is made"
+            )
+        elif R[0]['way'] == 'none':
+            bad += [f'the sheet of {p.name} does not say how it is held on {(two - {p.name}).pop()}' for p in (a, b) if p and p.make != 'buy' and bare(h['how']) not in text.get(p.name, '')]  # fmt: skip
+        elif R[0]['way'] == 'holes':
+            m = int(R[0]['screw'][1:])
+            n = sum(1 for c in a.minus if c.round and c.axis is not None and near(2 * c.r, FREE[m]))
+            if n < int(R[0]['count']):
+                bad.append(f"{a.name}: {n} holes for {R[0]['screw']} are drawn, {R[0]['count']} are needed")
+            if R[0]['hole'] and not any(
+                r['marked_from'] == a.name and r['holes_in'] == R[0]['into'] and r['how_many'] == R[0]['count']
+                for r in M
+            ):
+                bad.append(f"marked.csv: nothing about the holes in {R[0]['into']} for {a.name}")
+        elif not any({r['marked_from'], r['holes_in']} == two for r in M):
+            bad.append(f"marked.csv: no line for {a.name} on {h['by']}")
+    for n, r in enumerate(M, 1):
+        say = lambda x: bad.append(f"marked.csv {r['no']} {r['marked_from']}: {x}")
+        m, o, a = int(r['screw'][1:]), t.by.get(r['holes_in']), t.by.get(r['marked_from'])
+        if int(r['no']) != n or a is None or not r['measure_after'] or int(r['how_many']) < 1:
+            say('wrong number, unknown part, or nothing to measure')
+            continue
+        q = next((q for q in F['sequence.csv'] if q['step'] == r['step']), None)
+        if q is None or not re.search(rf'marked\.csv, line (\d+ and )*{n}\b', q['note']):
+            say(f"step {r['step']} does not send anybody to this line")
+        if o is None:  # a panel of the line or the floor
+            want = {'rivet nut': {4: 6, 5: 7, 6: 9, 8: 11}, 'anchor': {8: 8, 10: 10}}.get(r['hole'], {}).get(m)
+            if want is None or not near(float(r['drill_mm']), want):
+                say(f"hole of {r['drill_mm']} mm for {r['hole']} {r['screw']}")
+            continue
+        if o.make != 'buy' and bare(f"{r['how_many']} holes {r['screw']} marked from {a.name}") not in text.get(
+            o.name, ''
+        ):
+            say(f'the sheet of {o.name} does not name these holes')
+        lo = o.edge()[0] if o.make != 'buy' else o.lo
+        f, g = re.match(rf'across ([xyz]) at ({NUM})', r['face']), re.findall(rf'([xyz]) ({NUM}) to ({NUM})', r['area'])
+        k = 'xyz'.index(f[1])
+        box = {'xyz'.index(v): (float(c) + lo['xyz'.index(v)], float(d) + lo['xyz'.index(v)]) for v, c, d in g}
+        wall, P, share = least_wall(o, a, k, lo[k] + float(f[2]), box)
+        if share < 0.05:
+            say(f'{a.name} does not lie on this face')
+            continue
+        if abs(wall - float(r['free_behind_mm'])) > 0.6:
+            say(f"{wall:.1f} mm of metal are behind the face, the list says {r['free_behind_mm']}")
+        steel = re.match(r'[SC]\d', o.material)
+        if r['hole'] == 'thread':
+            need = m if steel else 1.35 * m
+            if not near(float(r['drill_mm']), CORE[m]):
+                say(f"drill {r['drill_mm']} for a thread {r['screw']}")
+            if r['hole_deep_mm'] == 'through':
+                if wall < need - 0.3:
+                    say(f'{wall:.1f} mm of thread, {need:.1f} are needed')
+            elif (
+                float(r['thread_mm']) < need
+                or float(r['hole_deep_mm']) < float(r['thread_mm']) + 2 * BLIND[m]
+                or float(r['hole_deep_mm']) > wall - 0.7
+            ):
+                say(
+                    f"hole {r['hole_deep_mm']} deep, thread {r['thread_mm']}: {wall:.1f} mm of metal are there, {need:.1f} of thread are needed"
+                )
+        elif not near(float(r['drill_mm']), {4: 6, 5: 7, 6: 9, 8: 11}[m] if r['hole'] == 'rivet nut' else FREE[m]):
+            say(f"hole of {r['drill_mm']} mm for {r['screw']}")
+        if r['hole_deep_mm'] == 'through':
+            if len(r['behind']) < 8:
+                say('it comes out, and nobody says where')
+            hit = [p.name for p in t.items if p.make == 'buy' and re.search('bearing|^rail|^block|ball screw|spindle', p.material) and p is not a and np.all((p.lo < P.max(0)) & (p.hi > P.min(0))) and p.metal(P).any()]  # fmt: skip
+            if hit:
+                say(f'it comes out at {hit[0]}')
+        if r['torque_Nm'] != 'ask' and not near(float(r['torque_Nm']), NM['steel' if steel else 'alu'].get(m, -1)):
+            say(f"torque {r['torque_Nm']}")
+    for n, r in enumerate(W, 1):
+        say = lambda x: bad.append(f"welds.csv {r['no']} {r['part_a']} + {r['part_b']}: {x}")
+        a, b = t.by.get(r['part_a']), t.by.get(r['part_b'])
+        if (
+            a is None
+            or b is None
+            or not any({h['part'], h['by']} == {r['part_a'], r['part_b']} and 'weld' in h['how'] for h in t.held)
+        ):
+            say('the cell does not weld these two')
+            continue
+        most = 0.0
+        for e in a.plus:
+            for f in b.plus:
+                g = np.minimum(e.hi, f.hi) - np.maximum(e.lo, f.lo)
+                k = int(np.argmin(g))
+                if abs(g[k]) <= 0.6 and np.delete(g, k).min() > 0:
+                    most = max(most, 2 * float(np.delete(g, k).sum()))
+        if not 0 < float(r['length_mm']) <= most + 1.5:
+            say(f"seam of {r['length_mm']} mm, the two touch along {most:.0f}")
+        thin = min(float((e.hi - e.lo).min()) for p in (a, b) for e in p.plus if not e.round)
+        if not 0 < float(r['throat_mm']) <= 0.7 * thin + 0.05:
+            say(f"seam of {r['throat_mm']} mm on a wall of {thin:.1f}")
+        if abs(
+            float(r['holds_kN']) - float(r['length_mm']) * float(r['throat_mm']) * SHEAR[a.material[:2]] / 2000
+        ) > 0.06 + 0.01 * float(r['holds_kN']):
+            say(f"holds_kN {r['holds_kN']}")
+        if not (r['where'] and r['against_warping'] and r['filler'] and r['check']):
+            say('where, order, filler or check is missing')
+        for p in (a, b):
+            if f'welds.csv,line{n})' not in text.get(p.name, '') and not re.search(
+                rf'welds\.csv,line(s|\d|,|and|;)*{n}\b', text.get(p.name, '')
+            ):
+                say(f'the sheet of {p.name} does not name it')
+    for r in table(H / 'inputs/cell_sizes.csv'):
+        if r['cell'] == t.name:
+            P = [p for p in t.made if fnmatch.fnmatchcase(p.name, r['part'])]
+            if (
+                not P
+                or r['words']
+                and not any(
+                    r['words'] in p.note + ''.join(h['how'] for h in t.held if p.name in (h['part'], h['by']))
+                    for p in P
+                )
+            ):
+                bad.append(f"inputs/cell_sizes.csv: \"{r['words']}\" is not in the cell any more")
+            bad += [f"the sheet of {p.name} does not give the sizes for \"{r['words']}\"" for p in P if bare(r['sizes']) not in text.get(p.name, '')]  # fmt: skip
+    return bad
+
+
 def readme(t, F, S):
     bad = []
     x = F['README.md']
     W = C.Counter(r['weight'] for r in F['open_points.csv'])
     want = [f'**{W["1"]} points stop', f'- {W["2"]} points have', f'{W["3"]} are worth a look', f'{len(F["sequence.csv"])} steps to put {len(t.items)} parts', f'{len(F["inspection.csv"])} sizes to measure', f'{len(S)} sheets for {len(t.made)} parts', f'{len(F["open_points.csv"])} places', 'signed', 'Nothing has been built']  # fmt: skip
     bad += [f'README.md does not say "{w}"' for w in want if w not in x]
-    bad += [f'README.md: {f} is not linked' for f in (*FILES, 'drawings.pdf') if f'({f})' not in x]
-    if re.search('[\u2013\u2014]', x + ''.join(v for f in FILES for r in F[f] for v in r.values())):
+    bad += [
+        f'README.md: {f} is not linked'
+        for f in (*FILES, 'drawings.pdf', *(f for f in SOME if F[f]))
+        if f'({f})' not in x
+    ]
+    if re.search('[\u2013\u2014]', x + ''.join(v for f in (*FILES, *SOME) for r in F[f] for v in r.values())):
         bad.append('a long dash in a file')
     return bad
 
 
 def read(name):
     d = H / name / 'build'
-    F = {f: table(d / f) for f in FILES}
+    F = {f: table(d / f) if f in FILES or (d / f).exists() else [] for f in (*FILES, *SOME)}
     F['README.md'] = (d / 'README.md').read_text(encoding='utf-8')
     return F, (d / 'drawings.pdf').read_bytes()
 
@@ -1021,6 +1218,7 @@ def check(name):
         sequence=sequence(t, F, S, world),
         inspection=inspection(t, F, S),
         points=points(t, F),
+        fixings=fixings(t, F, S),
         readme=readme(t, F, S),
     )
     return G
@@ -1156,11 +1354,8 @@ def list_faults(t, F):
 
     def early(F):
         R = F['sequence.csv']
-        i = next(
-            i
-            for i, r in enumerate(R)
-            if i > 3 and r['screw_rows'] and R[i - 1]['part'] in r['fastened_to'].split(' + ')
-        )
+        near = [i for i, r in enumerate(R) if i > 3 and R[i - 1]['part'] in r['fastened_to'].split(' + ')]
+        i = next((i for i in near if R[i]['screw_rows']), near[0])
         R[i - 1], R[i] = {**R[i], 'step': R[i - 1]['step']}, {**R[i - 1], 'step': R[i]['step']}
 
     yield 'a part is mounted on one that comes later', 'sequence', early
@@ -1168,8 +1363,8 @@ def list_faults(t, F):
     yield 'a screw that nobody puts in', 'sequence', put(
         'sequence.csv', lambda r: ' ' in r['screw_rows'], screw_rows=lambda r: r['screw_rows'].rsplit(' ', 1)[0]
     )
-    yield 'the wrong torque', 'sequence', put('sequence.csv', lambda r: r['torque_Nm'] == '2.4', torque_Nm='4.8')
-    yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'] == 'hex key 3', tool='hex key 5')
+    yield 'the wrong torque', 'sequence', put('sequence.csv', lambda r: r['torque_Nm'], torque_Nm='9.9')
+    yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'], tool='hex key 9')
 
     def blind(F):
         r = next(r for r in F['open_points.csv'] if r['kind'] == 'no key reaches')
@@ -1186,7 +1381,10 @@ def list_faults(t, F):
         'inspection.csv', fit, upper_mm=more('upper_mm', 0.01)
     )
     yield 'a fit that nobody measures', 'inspection', drop('inspection.csv', fit)
-    yield 'a rail seat that nobody measures', 'inspection', drop('inspection.csv', lambda r: 'face under' in r['what'])
+    if any('face under' in r['what'] for r in F['inspection.csv']):
+        yield 'a rail seat that nobody measures', 'inspection', drop(
+            'inspection.csv', lambda r: 'face under' in r['what']
+        )
     known = 'rail holes do not match', 'thread too short', 'screw too long'
     if any(r['kind'] in known for r in F['open_points.csv']):
         yield 'a problem kept quiet', 'points', drop('open_points.csv', lambda r: r['kind'] in known)
@@ -1194,8 +1392,29 @@ def list_faults(t, F):
     if any(shut(r) for r in F['open_points.csv']):
         yield 'a clamp that cannot close, kept quiet', 'points', drop('open_points.csv', shut)
     yield 'an open point without a proposal', 'points', put('open_points.csv', lambda r: True, proposal='')
+    here = lambda f, find: any(find(r) for r in F[f])
+    ours = lambda r: r['holes_in'] in t.by
+    if here('marked.csv', ours):
+        yield 'a hole to mark that nobody lists', 'fixings', drop('marked.csv', ours)
+        yield 'too few holes to mark', 'fixings', put('marked.csv', ours, how_many=more('how_many', 1))
+        yield 'a wrong wall behind a marked hole', 'fixings', put(
+            'marked.csv', ours, free_behind_mm=more('free_behind_mm', 3)
+        )
+        yield 'a marked hole with the wrong drill', 'fixings', put('marked.csv', ours, drill_mm=more('drill_mm', 0.5))
+    blind_ = lambda r: ours(r) and r['hole'] == 'thread' and r['hole_deep_mm'] != 'through'
+    if here('marked.csv', blind_):
+        yield 'a marked hole that comes out', 'fixings', put(
+            'marked.csv', blind_, hole_deep_mm=lambda r: r['free_behind_mm']
+        )
+    out_ = lambda r: ours(r) and r['hole_deep_mm'] == 'through'
+    if here('marked.csv', out_):
+        yield 'nobody says where a marked hole comes out', 'fixings', put('marked.csv', out_, behind='')
+    if F['welds.csv']:
+        yield 'a seam that is missing', 'fixings', drop('welds.csv', lambda r: True)
+        yield 'a seam thicker than the wall allows', 'fixings', put('welds.csv', lambda r: True, throat_mm='15')
+        yield 'a seam longer than the two parts touch', 'fixings', put('welds.csv', lambda r: True, length_mm='99999')
     yield 'a wrong number in the README', 'readme', lambda F: F.update(
-        {'README.md': re.sub(r'\*\*(\d+) points', '**0 points', F['README.md'])}
+        {'README.md': re.sub(r'\*\*(\d+) points', lambda m: f'**{int(m[1]) + 7} points', F['README.md'])}
     )
 
 
@@ -1222,6 +1441,19 @@ def cell_faults():
         r['z1'] = str(float(r['z1']) + 1.5)
         return [mill]
 
+    def loose(T):
+        joined = [set(r['parts'].split(' + ')) for r in T['screws']]
+        r = next(
+            r
+            for r in T['held']
+            if not NAMED.search(r['how'])
+            and not any({r['part'], r['by']} <= q for q in joined)
+            and any(p['name'] == r['part'] and p['make'] != 'buy' for p in T['parts'])
+        )
+        r['how'] = 'two M9'
+        return [r['part']]
+
+    yield 'a new fixing in words only', loose, ('fixings',)
     yield 'a screw has moved by 2 mm', screw, ('sheets', 'holes')
     yield 'a new part has no sheet', part, ('sheets', 'cuts', 'sequence')
     yield 'a part has become 1.5 mm longer', longer, ('sheets',)
@@ -1234,7 +1466,7 @@ def test(name):
     W = World(t)
     group = dict(
         holes=lambda t, F: holes(t, F, S), cuts=lambda t, F: cuts(t, F, S), sequence=lambda t, F: sequence(t, F, S, W),
-        inspection=lambda t, F: inspection(t, F, S), points=points, readme=lambda t, F: readme(t, F, S),
+        inspection=lambda t, F: inspection(t, F, S), points=points, fixings=lambda t, F: fixings(t, F, S), readme=lambda t, F: readme(t, F, S),
     )  # fmt: skip
     before = {}
 
@@ -1290,7 +1522,7 @@ def main():
     todo = [a for a in sys.argv[1:] if not a.startswith('--')] or CELLS
     if '--test' in sys.argv:
         good = total = 0
-        with cf.ProcessPoolExecutor(min(3, len(todo))) as ex:
+        with cf.ProcessPoolExecutor(min(2, len(todo))) as ex:
             for name, L in zip(todo, ex.map(test, todo)):
                 print(f'{name}: {sum(bool(b) for _, b in L)} of {len(L)} planted faults noticed')
                 for what, b in L:
@@ -1299,7 +1531,7 @@ def main():
         print(f'planted faults noticed: {good} of {total}')
         return good != total
     n = 0
-    with cf.ProcessPoolExecutor(min(3, len(todo))) as ex:
+    with cf.ProcessPoolExecutor(min(2, len(todo))) as ex:
         out = list(ex.map(check, todo))
     for name, G in zip(todo, out):
         n += sum(map(len, G.values()))
