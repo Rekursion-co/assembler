@@ -55,28 +55,31 @@ cells cabinet,K43,relay 4 changeover,227.0,764,27,80,80
 cells cabinet,K44,relay 4 changeover,259.0,764,27,80,80
 cells cabinet,K45,relay 4 changeover,291.0,764,27,80,80
 cells cabinet,G0,NDR-240,30,553.8,63,125.2,113.5
-cells cabinet,Motors G1,NDR-120,98,553.8,40,125.2,113.5
-cells cabinet,Motors G2,NDR-240,143,553.8,63,125.2,113.5
-cells cabinet,Motors Press heater relay,electronic relay,211,553.8,45,100,90
-cells cabinet,Motors Oven heater relay,electronic relay,261,553.8,45,100,90
+cells cabinet,G12,converter,98,553.8,32,125,102
+cells cabinet,Motors G1,NDR-120,135,553.8,40,125.2,113.5
+cells cabinet,Motors G2,NDR-240,180,553.8,63,125.2,113.5
+cells cabinet,Motors Press heater relay,electronic relay,248,553.8,45,100,90
+cells cabinet,Motors Oven heater relay,electronic relay,298,553.8,45,100,90
 cells cabinet,Motors Heater contactor 1,AF09,323.0,769,45,86,77
 cells cabinet,Motors Heater contactor 2,AF09,373.0,769,45,86,77
 cells cabinet,Motors Q2,DC breaker 16 A,423.0,764,18,85,70
-cells cabinet,Mill G1,NDR-240,311,553.8,63,125.2,113.5
-cells cabinet,Mill G2,NDR-120,379,553.8,40,125.2,113.5
-cells cabinet,Lathe G1,NDR-240,424,553.8,63,125.2,113.5
-cells cabinet,Lathe G2,NDR-120,492,553.8,40,125.2,113.5
-cells cabinet,Gauge U2,D4,537,543.8,39,160,135
-cells cabinet,Gauge U1,CL57E-4A,581,543.8,39,148,94
+cells cabinet,Mill G1,NDR-240,348,553.8,63,125.2,113.5
+cells cabinet,Mill G2,NDR-120,416,553.8,40,125.2,113.5
+cells cabinet,Lathe G1,NDR-240,461,553.8,63,125.2,113.5
+cells cabinet,Lathe G2,NDR-120,529,553.8,40,125.2,113.5
+cells cabinet,Gauge U2,D4,574,543.8,39,160,135
+cells cabinet,Gauge U1,CL57E-4A,618,543.8,39,148,94
 cells cabinet,Gauge G3,UHP-500-48,30,250.8,81,233,31
-cells cabinet,Gauge G1,NDR-240,625,553.8,63,125.2,113.5
-cells cabinet,Gauge G2,NDR-120,116,260.8,40,125.2,113.5
-cells cabinet,Gauge Fan drive,small drive,161,245.8,76,118,35
-cells cabinet,Gauge Air pump motor drive,small drive,242,245.8,76,118,35
+cells cabinet,Gauge G1,NDR-240,116,260.8,63,125.2,113.5
+cells cabinet,Gauge G2,NDR-120,662,553.8,40,125.2,113.5
+cells cabinet,Gauge Cutter motor drive,small drive,184,245.8,76,118,35
+cells cabinet,Gauge Brush motor drive,small drive,265,245.8,76,118,35
+cells cabinet,Gauge Fan drive,small drive,346,245.8,76,118,35
+cells cabinet,Gauge Air pump motor drive,small drive,427,245.8,76,118,35
 cells cabinet,Gauge M4,module,446.0,764,71,91,60
 cells cabinet,Gauge M5,module,522.0,764,71,91,60
 cells cabinet,Gauge M6,module,598.0,764,71,91,60
-cells cabinet,Gauge M7,module,323,245.8,71,91,60
+cells cabinet,Gauge M7,module,508,245.8,71,91,60
 cells cabinet,F0:1,fuse terminal,30,144,8.2,62,57
 cells cabinet,F0:2,fuse terminal,38.2,144,8.2,62,57
 cells cabinet,F0:3,fuse terminal,46.4,144,8.2,62,57
@@ -326,25 +329,25 @@ cells cabinet,XA:94,terminal,659.2,74,5.2,45,45
 cells cabinet,XA:95,terminal,664.4,74,5.2,45,45
 cells cabinet,XA:96,terminal,669.6,74,5.2,45,45
 "cells cabinet, left wall",PC4,small computer,30,1000,130,140,45
-"cells cabinet, left wall",A20,RS485 port 8 lines,30,869,100,91,40
-"cells cabinet, left wall",Motors G4,UHP-1000-48,30,589,115,240,41
-"cells cabinet, left wall",Motors G3,UHP-500-48,30,311,81,233,31
-"cells cabinet, left wall",Motors Filter fan drive,small drive,116,306,76,118,35
-"cells cabinet, left wall",Motors M1,module,135,869,71,91,60
-"cells cabinet, left wall",Motors M2,module,30,180,71,91,60
-"cells cabinet, left wall",Motors M3,module,106,180,71,91,60
-"cells cabinet, left wall",Motors M7,module,30,54,71,91,60
-"cells cabinet, left wall",Motors M8,module,106,54,71,91,60
+"cells cabinet, left wall",H4,USB hub 4 ports,30,915,90,40,15
+"cells cabinet, left wall",N4,USB network adapter,125,915,70,25,16
+"cells cabinet, left wall",A20,RS485 port 8 lines,30,784,100,91,40
+"cells cabinet, left wall",Motors G4,UHP-1000-48,30,504,115,240,41
+"cells cabinet, left wall",Motors G3,UHP-500-48,30,226,81,233,31
+"cells cabinet, left wall",Motors Filter fan drive,small drive,116,221,76,118,35
+"cells cabinet, left wall",Motors M1,module,135,784,71,91,60
+"cells cabinet, left wall",Motors M2,module,30,95,71,91,60
+"cells cabinet, left wall",Motors M3,module,106,95,71,91,60
 "cells cabinet, left wall",Motors M9,bus terminal,165,995,12,60,45
-"cells cabinet, right wall",Motors M10,module,30,1054,71,91,60
-"cells cabinet, right wall",Motors KB,relay board 16,30,929,180,90,60
-"cells cabinet, right wall",Mill KB,relay board 4,106,1054,75,90,60
-"cells cabinet, right wall",Lathe G3,UHP-1000-48,30,649,115,240,41
-"cells cabinet, right wall",Lathe Radiator fan drive,small drive,30,491,76,118,35
-"cells cabinet, right wall",Lathe M2,module,111,491,71,91,60
-"cells cabinet, right wall",Lathe M3,module,30,365,71,91,60
-"cells cabinet, right wall",Lathe M4,module,106,365,71,91,60
-"cells cabinet, right wall",Lathe M5,module,30,239,71,91,60
-"cells cabinet, right wall",Gauge Cutter motor drive,small drive,30,86,76,118,35
-"cells cabinet, right wall",Gauge Brush motor drive,small drive,111,86,76,118,35
-"cells cabinet, right wall",Gauge M1,module,106,239,71,91,60
+"cells cabinet, right wall",Motors M7,module,30,1054,71,91,60
+"cells cabinet, right wall",Motors M8,module,106,1054,71,91,60
+"cells cabinet, right wall",Motors M10,module,30,928,71,91,60
+"cells cabinet, right wall",Motors KB,relay board 16,30,803,180,90,60
+"cells cabinet, right wall",Mill KB,relay board 4,106,928,75,90,60
+"cells cabinet, right wall",Lathe G3,UHP-1000-48,30,523,115,240,41
+"cells cabinet, right wall",Lathe Radiator fan drive,small drive,30,365,76,118,35
+"cells cabinet, right wall",Lathe M2,module,111,365,71,91,60
+"cells cabinet, right wall",Lathe M3,module,30,239,71,91,60
+"cells cabinet, right wall",Lathe M4,module,106,239,71,91,60
+"cells cabinet, right wall",Lathe M5,module,30,113,71,91,60
+"cells cabinet, right wall",Gauge M1,module,106,113,71,91,60

@@ -33,7 +33,10 @@ K45,tells the program that the Gauge cell may run,24,0.9,0.04,no,relay 4 changeo
 R4,residual current device of the Gauge cell,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
 R5,residual current device of the laser,230,0.0,0.0,no,residual current breaker,200210,19.38,exact
 G0,"safety circuit, computer and fans of this cabinet, stays on",230,0.0,0.0,no,supply 24 V 240 W,NDR-240-24,55.50,exact
-PC4,runs the four cells. Assumption: one for all. The gauge cell has its own screen in inputs/more.csv,24,20,0.85,no,small computer,RADXA-X4,265.99,similar
+PC4,"runs the four cells, a network port for the drives of each. Takes 12 V",12,20,1.7,no,small computer,item 3256810373303840,254.77,similar
+G12,supply of the computer,24,2.7,0.95,no,converter 24 V to 12 V,DDR-60G-12,31.94,similar
+H4,the computer has only four sockets,5,0.0,0.0,no,USB hub 4 ports,UH400,13.93,similar
+N4,"network of the house, for the pages of the cells",5,0.0,0.0,no,USB network adapter,UE306,13.17,similar
 A20,one line for the modules of each cell,24,2,0.1,no,RS485 port 8 lines,28214,35.99,exact
 cells cabinet fan 1,"in the door, blows through a filter",24,6,0.25,no,filter fan 120 mm 24 V,FK5522.024,41.71,exact
 cells cabinet fan 2,"in the door, blows through a filter",24,6,0.25,no,filter fan 120 mm 24 V,FK5522.024,41.71,exact

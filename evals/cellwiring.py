@@ -29,6 +29,7 @@ WAGO = 2  # wires in one terminal
 FILTER_A = 36
 RCD_MA, RCD_SHARE = 30, 0.35  # a residual current device may trip from half of its value on
 COPPER_W = 15
+D4_PLUG = 0.5  # mm2, the thickest wire for the contacts of our own drive: Molex 43030-0001
 num = lambda x: float(x) if x not in ('', None, 'cable') else 0.0
 STATES = {
     'Cell may run',
@@ -410,10 +411,11 @@ def check(T):
             mine = [e for _, w in allw for e in ends(w) if e[0] == n]
             if not any(whole.top(e) == whole.top(('X0C', 'bar')) for e in mine):
                 say(SHARED, f'{n} has no way back to zero')
-        if re.fullmatch(r'(A1\d|K\d\d|R\d|G0|PC4|A20)', n) and n not in placed:
+        if re.fullmatch(r'(A1\d|K\d\d|R\d|G0|G12|H4|N4|PC4|A20)', n) and n not in placed:
             say(SHARED, f'{n} stands in no cabinet')
-        if re.fullmatch(r'(A1\d|K\d\d|G0|PC4|A20|R\d)', n) and sum(n in (w['from_device'], w['to_device']) for _, w in allw) < 2:  # fmt: skip
+        if re.fullmatch(r'(A1\d|K\d\d|G0|G12|H4|N4|PC4|A20|R\d)', n) and sum(n in (w['from_device'], w['to_device']) for _, w in allw) < 2:  # fmt: skip
             say(SHARED, f'{n} is not connected')
+    bad += [f'{c}: {x}' for c, x in computer(T, allw)]
     clamps = sum(i['device'].startswith('X0C:') for i in T[SHARED]['layout'])
     ends_ = sum(e == 'X0C' for _, w in allw for e in (w['from_device'], w['to_device']))
     if ends_ > WAGO * clamps:
@@ -428,6 +430,40 @@ def check(T):
     if sum(num(h['loss_W']) for h in T[SHARED]['heat']) < sum(drives.values()) + COPPER_W:
         say(SHARED, 'the table of heat has less than the drives alone')
     return bad
+
+
+def computer(T, allw):
+    """Plugs of the computer and of our own drives. The program runs one line of drives for each cell, on a network card of its own."""
+    out = []
+    links = {(w['from_device'], w['from_terminal']): (c, w['to_device']) for c, w in allw if w['mm2'] == 'cable'}
+    ports = [k for k in links if k[0] == 'PC4' and k[1].startswith('LAN')]
+    for n, c in enumerate(CELLS, 1):
+        chain = {d['name'] for d in T[c]['devices'] if d['kind'] == 'drive' and re.fullmatch(r'U\d+', d['name']) and 'ODrive' not in d['item']}  # fmt: skip
+        hop = {w['from_device']: w['to_device'] for w in T[c]['wires'] if w['use'].startswith('EtherCAT')}
+        at, seen = links.get(('PC4', f'LAN {n}'), ('', ''))[1], []
+        while at and at not in seen:
+            seen.append(at)
+            at = hop.get(at)
+        if set(seen) != chain:
+            out.append((c, f'its network port {n} reaches {len(seen)} of its {len(chain)} drives'))
+    if len(ports) != len(CELLS):
+        out.append((SHARED, f'{len(ports)} lines of drives start at the computer'))
+    for d in ('PC4', 'H4'):  # both have four sockets
+        used = [w['from_terminal'] for _, w in allw if w['from_device'] == d and w['from_terminal'].startswith('USB ')]
+        if any(k > 1 for k in C.Counter(used).values()) or not set(used) <= {f'USB {i}' for i in range(1, 5)}:
+            out.append((SHARED, f'{d} has no socket for {sorted(used)}'))
+    for d in T[SHARED]['devices']:
+        for _, w in allw:
+            t = w['from_terminal'] if w['from_device'] == d['name'] else w['to_terminal'] if w['to_device'] == d['name'] else ''  # fmt: skip
+            if d['name'] in ('PC4', 'A20') and re.search(r'[+-]$', t) and num(w['volts']) != num(d['volts']):
+                out.append((SHARED, f'{d["name"]} takes {d["volts"]} V and wire {w["wire"]} has {w["volts"]}'))
+    for c in CELLS:
+        ours = {d['name'] for d in T[c]['devices'] if d['kind'] == 'drive' and d['item'] == 'D4'}
+        for w in T[c]['wires']:
+            for d, t in ((w['from_device'], w['from_terminal']), (w['to_device'], w['to_terminal'])):
+                if d in ours and w['mm2'] != 'cable' and t != 'housing' and num(w['mm2']) > D4_PLUG:
+                    out.append((c, f'wire {w["wire"]} of {w["mm2"]} mm2 does not go into the plug of {d}'))
+    return out
 
 
 def plants():
@@ -505,6 +541,13 @@ def plants():
         ('one more cable into the laser box', lambda T: T['Motors']['cables'].append(dict(next(r for r in T['Motors']['cables'] if r['cable'] == 'W Camera'), cable='W Camera 2'))),  # fmt: skip
         ('a hole of the gland that is not there', lambda T: T.update(shapes=[r for r in T['shapes'] if not (r['what'] == 'cut' and r['name'].startswith('Cable gland') and r['z0'] == T['gland'][0]['z'].removesuffix('.0'))])),  # fmt: skip
         ('a cabinet that gets too hot', lambda T: T[SHARED]['heat'][2].update(loss_W='600')),
+        ('two cells on one line of drives', put(wire('Mill', from_device='PC4', from_terminal='LAN 2'), from_device='Motors U7', from_terminal='OUT')),  # fmt: skip
+        ('a cell at the port of another', put(wire('Lathe', from_device='PC4', from_terminal='LAN 3'), from_terminal='LAN 1')),  # fmt: skip
+        ('a drive that no network reaches', put(wire('Motors', from_device='U3', from_terminal='OUT'), to_device='U5')),
+        ('24 V at the computer', put(wire(SHARED, to_device='PC4', to_terminal=r'12 V \+'), volts='24')),
+        ('a fifth USB socket', put(wire(SHARED, to_device='H4', to_terminal='USB'), from_terminal='USB 5')),
+        ('two devices in one USB socket', put(wire('Mill', from_device='PC4', from_terminal='USB 2'), from_terminal='USB 3')),  # fmt: skip
+        ('a wire that is too thick for the plug of our drive', put(wire('Mill', to_device='U2', to_terminal='SUPPLY 5'), mm2='0.75')),  # fmt: skip
         ('a controller that is not connected', lose(SHARED, lambda w: 'A20' in (w['from_device'], w['to_device']))),
     ]
 

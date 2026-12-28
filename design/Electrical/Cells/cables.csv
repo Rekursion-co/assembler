@@ -1,6 +1,7 @@
 cable,from,to,cores,mm2,length_m,screen,use
 W FC,power FC,XP,5,6,5.7,,"feed of the cells cabinet, cable 5 x 6 mm2"
 WPE cells cabinet,power PE,PEC,1,10,5.7,,earth of the cells cabinet
+WN cells cabinet,power SW1,N4,1,cable,5.7,"yes, on earth at the drive",network of the house
 WS Motors,XA,Motors Stop button,4,0.5,4.6,,"stop buttons, chain A"
 WS Mill,XA,Mill Stop button,4,0.5,4.9,,"stop buttons, chain A"
 WS Lathe,XA,Lathe Stop button,4,0.5,4.0,,"stop buttons, chain A"

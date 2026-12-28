@@ -86,10 +86,10 @@ Motors: Cell cabinet,Xlimits:2,terminal,442.0,4,5.2,45,45
 Motors: Cell cabinet,Xmodules:1,terminal,447.2,4,5.2,45,45
 Motors: Cell cabinet,Xmodules:2,terminal,452.4,4,5.2,45,45
 Motors: Cell cabinet,Xvalves:1,terminal,457.6,4,5.2,45,45
-cells cabinet,Motors G1,NDR-120,98,553.8,40,125.2,113.5
-cells cabinet,Motors G2,NDR-240,143,553.8,63,125.2,113.5
-cells cabinet,Motors Press heater relay,electronic relay,211,553.8,45,100,90
-cells cabinet,Motors Oven heater relay,electronic relay,261,553.8,45,100,90
+cells cabinet,Motors G1,NDR-120,135,553.8,40,125.2,113.5
+cells cabinet,Motors G2,NDR-240,180,553.8,63,125.2,113.5
+cells cabinet,Motors Press heater relay,electronic relay,248,553.8,45,100,90
+cells cabinet,Motors Oven heater relay,electronic relay,298,553.8,45,100,90
 cells cabinet,Motors Heater contactor 1,AF09,323.0,769,45,86,77
 cells cabinet,Motors Heater contactor 2,AF09,373.0,769,45,86,77
 cells cabinet,Motors Q2,DC breaker 16 A,423.0,764,18,85,70
@@ -138,14 +138,14 @@ cells cabinet,Motors XsensorsC:8,terminal,610.6,144,5.2,45,45
 cells cabinet,Motors XvalvesC:1,terminal,615.8,144,5.2,45,45
 cells cabinet,Motors XvalvesC:2,terminal,621.0,144,5.2,45,45
 cells cabinet,Motors XvalvesC:3,terminal,626.2,144,5.2,45,45
-"cells cabinet, left wall",Motors G4,UHP-1000-48,30,589,115,240,41
-"cells cabinet, left wall",Motors G3,UHP-500-48,30,311,81,233,31
-"cells cabinet, left wall",Motors Filter fan drive,small drive,116,306,76,118,35
-"cells cabinet, left wall",Motors M1,module,135,869,71,91,60
-"cells cabinet, left wall",Motors M2,module,30,180,71,91,60
-"cells cabinet, left wall",Motors M3,module,106,180,71,91,60
-"cells cabinet, left wall",Motors M7,module,30,54,71,91,60
-"cells cabinet, left wall",Motors M8,module,106,54,71,91,60
+"cells cabinet, left wall",Motors G4,UHP-1000-48,30,504,115,240,41
+"cells cabinet, left wall",Motors G3,UHP-500-48,30,226,81,233,31
+"cells cabinet, left wall",Motors Filter fan drive,small drive,116,221,76,118,35
+"cells cabinet, left wall",Motors M1,module,135,784,71,91,60
+"cells cabinet, left wall",Motors M2,module,30,95,71,91,60
+"cells cabinet, left wall",Motors M3,module,106,95,71,91,60
 "cells cabinet, left wall",Motors M9,bus terminal,165,995,12,60,45
-"cells cabinet, right wall",Motors M10,module,30,1054,71,91,60
-"cells cabinet, right wall",Motors KB,relay board 16,30,929,180,90,60
+"cells cabinet, right wall",Motors M7,module,30,1054,71,91,60
+"cells cabinet, right wall",Motors M8,module,106,1054,71,91,60
+"cells cabinet, right wall",Motors M10,module,30,928,71,91,60
+"cells cabinet, right wall",Motors KB,relay board 16,30,803,180,90,60
