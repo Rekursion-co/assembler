@@ -2,7 +2,7 @@
 and sizes of the inspection plan. design/Gauge/src/jobs.py writes real ones in the same form. Everything runs against simcell.py, nothing here has seen a real cell.
 
 python test_lists.py          lists that must be refused, chamfers without the ring, sizes, stops on the way. --long: many more stops
-python test_lists.py FOLDER   runs the lists of this folder from start to end, up to 20 of them, without asking for their proof
+python test_lists.py FOLDER   runs the lists of this folder from start to end, 20 of them or with --long all, without asking for their proof. About 5 s for each
 """
 
 import copy, csv, io, json, math, multiprocessing, pathlib, re, sys, tempfile, time
@@ -708,7 +708,7 @@ def main():
     long = '--long' in sys.argv
     if args:
         L = sorted(p.stem for p in pathlib.Path(args[0]).glob('*.csv') if not p.stem.endswith('.pieces'))
-        J = [('real', args[0], n) for n in L[:: max(1, len(L) // 20)]]
+        J = [('real', args[0], n) for n in L[:: 1 if long else max(1, len(L) // 20)]]
     else:
         J = [
             ('raised',),
