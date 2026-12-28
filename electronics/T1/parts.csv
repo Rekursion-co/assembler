@@ -31,7 +31,7 @@ optics,MIRROR,"front mirror 9 x 9 x 1 mm, protected aluminium",Edmund Optics,31-
 optics,SLIT,"foil 0.12 mm steel with a slit of 0.10 x 1.2 mm, 6 x 7 mm, cut by laser from the sheet of a stencil",NO DATA,,,1.0,14,2.0000,USD,28.00,guess,,2026-12-26,,,,no offer asked: 14 pieces on one sheet of a stencil maker,,,,,,
 print,CELL,"three blocks for slit, lenses and mirrors, black PETG, printed here",,,,1.0,14,0.0500,USD,0.70,guess,,2026-12-26,,,,3 g at US$0.0156 a gram (design/data/cost_lines.csv: printed holders),,,,,,
 print,COVER,"cover, base plate and adapter, black PETG, printed here",,,,1.0,14,0.1700,USD,2.38,guess,,2026-12-26,,,,11 g at the same price,,,,,,
-side,SCREW,two screws M3 x 25 and washers,,,,1.0,14,0.2000,USD,2.80,guess,,2026-12-26,,,,,,,,,,
+side,SCREW,"two screws M3 x 25, washers and nuts",,,,1.0,14,0.2000,USD,2.80,guess,,2026-12-26,,,,,,,,,,
 side,WIRE,"cable 4 x 0.25 mm2, 2 m",,,,2.0,28,0.4000,USD,11.20,guess,,2026-12-26,,,,for each metre,,,,,,
 bare,bare,"panel 160 x 120 x 2.0 mm, 4 layers, 10 sensors, milled gaps",JLCPCB,,,0.1429,2,2.0410,USD,4.08,similar,https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs,2026-12-26,,,,"price of 2024 for 100 boards of 100 x 100 mm, by area. For 2.0 mm, few boards and the milling: NO DATA",,,,,,
 assembly,assembly,"one side, 2454 joints",JLCPCB,,,1,14,8.5390,USD,119.55,similar,https://jlcpcb.com/help/article/pcb-assembly-price,2026-12-26,,,,price list of October 2026 for our count of joints and kinds,,,,,,
