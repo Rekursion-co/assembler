@@ -139,7 +139,7 @@ pub fn run(c: &Cell, d: &Design, show: usize) -> Vec<Finding> {
     let around = d.rows("Gauge/data/around.csv");
     let webs: Vec<(f64, f64)> = around
         .iter()
-        .filter(|r| (bar.lo[1] - r.f("y1")).abs() < 3.0 && r.f("z0") < bar.hi[2] && r.f("z1") > bar.hi[2])
+        .filter(|r| (0.0..12.0).contains(&(bar.hi[1] - r.f("y1"))) && r.f("z0") < bar.hi[2] && r.f("z1") > bar.hi[2])
         .map(|r| (r.f("x0"), r.f("x1")))
         .collect();
     let ymid = (bar.lo[1] + bar.hi[1]) / 2.0;
@@ -148,6 +148,10 @@ pub fn run(c: &Cell, d: &Design, show: usize) -> Vec<Finding> {
         let m = (r.lo[0] + r.hi[0]) / 2.0;
         let left = webs.iter().map(|w| w.1).filter(|x| *x < m).fold(f64::NEG_INFINITY, f64::max);
         let right = webs.iter().map(|w| w.0).filter(|x| *x > m).fold(f64::INFINITY, f64::min);
+        if !left.is_finite() || !right.is_finite() {
+            low.see(0.0, format!("no web of the frame beside {}", r.name));
+            continue;
+        }
         // height of the bar in the opening, and its hooks
         let tall = |x: f64| steps(bar.lo[2], bar.hi[2], 0.5).filter(|z| bar.solid([x, ymid, *z])).count() as f64 * 0.5;
         let body = steps(left, right, 1.0).map(tall).fold(f64::INFINITY, f64::min);
