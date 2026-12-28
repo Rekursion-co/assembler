@@ -17,7 +17,7 @@ N20,waits,replaced,mill cell,covers the table of H-Mill-drill and dries its chip
 S-Dry-exchange,waits,no user,,swaps sealed drying cassettes,,No machine takes such a cassette. The printer has a bag of drying agent,
 S-Service-cassette,waits,no user,,swaps plug-in service packs,,No machine has such a pack,
 Winding,waits,replaced,motor cell,hand station that winds coils on formers,winds without a person,The first sample of a new coil needs the cell,P14
-H-Turning,waits,replaced,lathe cell,"spacers up to 20 mm thick, 14 mm long",turned parts up to 30 mm thick and 662 mm long,The spacers share the lathe cell with 630 other turned parts,P21
+H-Turning,waits,replaced,lathe cell,"spacers up to 20 mm thick, 14 mm long",turned parts up to 30 mm thick and 662 mm long,The spacers share the lathe cell with 240 other turned parts of the first line. 81 more come from outside, most of them because they are too thick or have holes beside the middle,P21
 C-Dry-pattern-bench,option,cuts patterns into film. Nothing in the line or in the first product uses one,,,,Film comes cut from outside,
 C-Receiver-adapter,option,plugs a test connector into a cassette. The first product has none,,,,A person plugs it,
 E-Conversion,option,"tests power converters. The line buys its own with approval, and the first product has none",,,,No machine test for a product with a converter,
