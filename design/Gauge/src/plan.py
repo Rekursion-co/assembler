@@ -23,6 +23,7 @@ from shapely.ops import unary_union
 sys.dont_write_bytecode = True
 import pace  # noqa: E402
 import posed  # noqa: E402
+import same  # noqa: E402
 import shapes  # noqa: E402
 import work  # noqa: E402
 from cell import BALL, FLOOR, HOME, JAW, JW, OPEN, PAD, RB, RING, TIP, TRAY_IN, TRAY_OUT, WAY, XB, XC, XE, XP, XT, YB, YC, YP, ZB, ZT  # noqa: E402, E501  # fmt: skip
@@ -97,7 +98,7 @@ def contact(s, x0, y, w, low, high, way):
             on[own] = shapely.contains_xy(A, np.full(len(ys), x0 - way * 0.06), ys)
     for k, c, z, a, b, d in s.gaps:
         if k == 'x' and a - 0.1 < x0 - way * 0.06 < b + 0.1:
-            on &= np.hypot(ys[None, :] - c, zs[:, None] - z) > d / 2
+            on &= same.hypot(ys[None, :] - c, zs[:, None] - z) > d / 2
     return ys, zs, on
 
 
@@ -114,7 +115,7 @@ def beads(edges):
 
 def away(j, x, y):
     x0, y0, x1, y1 = j.bounds
-    return np.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(y0 - y, y - y1), 0))
+    return same.hypot(np.maximum(np.maximum(x0 - x, x - x1), 0), np.maximum(np.maximum(y0 - y, y - y1), 0))
 
 
 def under_jaws(g, E):
@@ -166,12 +167,12 @@ def grips(s, slim=False):
             if n * (zs[1] - zs[0] if len(zs) > 1 else top - high) < 10 or np.ptp(ys[both.any(0)]) < min(6.0, s.l / 2):
                 continue
             Z, Y = np.meshgrid(zs, ys, indexing='ij')
-            cy, cz = Y[both].mean(), Z[both].mean()
+            cy, cz = same.mean(Y[both]), same.mean(Z[both])
             rub = 2 * P['friction'] * P['grip_N']
-            has = rub * np.hypot(Y[both] - cy, Z[both] - cz).mean()
+            has = rub * same.mean(same.hypot(Y[both] - cy, Z[both] - cz))
             far = s.l / 2 + abs(cy)
             tilt = kg * 9.81 * abs(mid[1] - cy) + P['ring_N'] * far
-            use = math.hypot(tilt / has, (kg * (9.81 + P['accel_ms2']) + P['ring_N']) / rub)
+            use = same.hypot(tilt / has, (kg * (9.81 + P['accel_ms2']) + P['ring_N']) / rub)
             if use * LIMIT > 1:
                 continue
             out.append(Grip((x0 + x1) / 2, y, half, high, slim, 1 / use, n))
@@ -202,9 +203,9 @@ def held(s, x, z):
     if not OPEN - WAYPAD <= long <= OPEN:
         return None
     share = max(rear - mid[1], mid[1] - front) / long * kg * 9.81
-    away = math.hypot(x - mid[0], z - mid[2])
+    away = same.hypot(x - mid[0], z - mid[2])
     rub = P['friction'] * PRESS
-    if math.hypot(share / rub, kg * 9.81 * away / (rub * arm)) * LIMIT > 1:
+    if same.hypot(share / rub, kg * 9.81 * away / (rub * arm)) * LIMIT > 1:
         return None
     if far_from(s, x, z) > 88:  # the carriage of the back pad runs beside the part
         return None
@@ -214,7 +215,7 @@ def held(s, x, z):
             continue
         beyond = G.box(-1e3, end + 0.3, 1e3, 1e3) if out > 0 else G.box(-1e3, -1e3, 1e3, end - 0.3)
         A = [(a, b, q) for a, b, A in s.slabs if not (q := A.intersection(beyond)).is_empty]
-        near = min(math.hypot(max(q.bounds[0] - x, 0, x - q.bounds[2]) if q.geom_type == 'Polygon' else 0, max(a - z, 0, z - b)) for a, b, q in A)  # fmt: skip
+        near = min(same.hypot(max(q.bounds[0] - x, 0, x - q.bounds[2]) if q.geom_type == 'Polygon' else 0, max(a - z, 0, z - b)) for a, b, q in A)  # fmt: skip
         far = max(far_from(s, x, z, A), 0)
         if near < 9 or more > (deep if far < wide else 1.3):
             return None
@@ -223,7 +224,7 @@ def held(s, x, z):
 
 def far_from(s, x, z, slabs=None):
     return max(
-        math.hypot(v - x, h - z) for a, b, A in slabs or s.slabs for v in (A.bounds[0], A.bounds[2]) for h in (a, b)
+        same.hypot(v - x, h - z) for a, b, A in slabs or s.slabs for v in (A.bounds[0], A.bounds[2]) for h in (a, b)
     )
 
 
@@ -274,7 +275,7 @@ def ends(s, x, z):
     R, n = 7.0, 15
     q = (np.arange(n) + 0.5) / n * 2 * R - R
     X, Z = np.meshgrid(q, q, indexing='ij')
-    on = np.hypot(X, Z) < R
+    on = same.hypot(X, Z) < R
     out = []
     for way in (-1, 1):
         face = np.full(X.shape, np.nan)
@@ -289,15 +290,15 @@ def ends(s, x, z):
         face[~on] = np.nan
         for k, c, h, a, b, d in s.gaps:
             if k == 'y' and (a if way < 0 else -b) < (-s.l / 2 + 0.1):
-                face[np.hypot(X + x - c, Z + z - h) < d / 2] = np.nan
+                face[same.hypot(X + x - c, Z + z - h) < d / 2] = np.nan
         if np.isnan(face).all():
             return None
         y = np.nanmin(face) if way < 0 else np.nanmax(face)
         flat = np.abs(face - y) < 0.05
         area = flat.sum() * (2 * R / n) ** 2
-        if area < 12 or abs(X[flat].mean()) > 2.5 or abs(Z[flat].mean()) > 2.5:
+        if area < 12 or abs(same.mean(X[flat])) > 2.5 or abs(same.mean(Z[flat])) > 2.5:
             return None
-        out.append((y, np.hypot(X[flat], Z[flat]).mean()))
+        out.append((y, same.mean(same.hypot(X[flat], Z[flat]))))
     return out[0][0], out[1][0], min(out[0][1], out[1][1])
 
 
@@ -358,7 +359,7 @@ def pieces(mask):
 def lies_on(M, Q):
     """Is there enough of the face M over the ring to carry the part? Asked where only the ring sets the depth of the cut."""
     t = np.arange(24) * math.pi / 12
-    P = np.concatenate([np.c_[r * np.cos(t), r * np.sin(t)] for r in (5.9, 7.3, 8.7)])
+    P = np.concatenate([np.c_[r * same.cos(t), r * same.sin(t)] for r in (5.9, 7.3, 8.7)])
     return shapely.contains_xy(M, Q[:, None, 0] + P[:, 0], Q[:, None, 1] + P[:, 1]).mean(1) > 0.12
 
 
@@ -366,7 +367,7 @@ def beside(q, far):
     """All that lies this near to a way. In two halves, because the buffer of a line that closes on itself is sometimes filled."""
     n = len(q) // 2
     half = [G.LineString(v) if len(v) > 1 else G.Point(v[0]) for v in (q[: n + 1], q[n:]) if len(v)]
-    return unary_union([v.buffer(far) for v in half])
+    return unary_union([same.buffer(v, far) for v in half])
 
 
 def around(s, g, order, left, level=True):
@@ -393,7 +394,7 @@ def around(s, g, order, left, level=True):
                 ):
                     small.append((x, y, d, max(h, 0.0)))
             for x, y, d, h in small:
-                ring = E.intersection(G.Point(x, y).buffer(d / 2 + 0.1))
+                ring = E.intersection(same.buffer(G.Point(x, y), d / 2 + 0.1))
                 if ring.length < 0.5:
                     continue
                 Q = np.array([[x, y]])
@@ -403,10 +404,10 @@ def around(s, g, order, left, level=True):
                     A = arms(Q, g, c, (XE, YP))
                     if inside(A)[0] and not room().blocked(s, g, A, c, RING + h - z, soft=TOOL)[0]:
                         out.append(Run(z, h, c, Q, 'small'))
-                        E = posed.merged(posed.lines(E.difference(G.Point(x, y).buffer(d / 2 + 0.15))))
+                        E = posed.merged(posed.lines(E.difference(same.buffer(G.Point(x, y), d / 2 + 0.15))))
                         break
             if E.length >= 0.2:
-                rim = M.buffer(o, quad_segs=7).boundary
+                rim = same.buffer(M, o, quad_segs=7).boundary
                 for L in posed.lines(rim):
                     L = shapely.segmentize(L, STEP)
                     Q = np.asarray(L.coords)
@@ -453,7 +454,7 @@ def around(s, g, order, left, level=True):
 
 def ways(u, v):
     """Directions from a corner to the middle of the brush: square to its two walls, and between them."""
-    n = math.hypot(u[0] + v[0], u[1] + v[1])
+    n = same.hypot(u[0] + v[0], u[1] + v[1])
     return v, u, ((u[0] + v[0]) / n, (u[1] + v[1]) / n)
 
 
@@ -527,7 +528,7 @@ def wall(s, x, y, way, deep):
     along = y if way[0] else x
     for q, cc, z, a, b, d in s.gaps:
         up = abs(z - deep + BALL)
-        if q == k and a - 0.1 < at < b + 0.1 and math.hypot(cc - c, up) < d / 2 + 1.6:
+        if q == k and a - 0.1 < at < b + 0.1 and same.hypot(cc - c, up) < d / 2 + 1.6:
             return False
         # a hole that runs along the wall leaves it thin
         up = max(up - 1.0, 0.0)
@@ -586,8 +587,8 @@ def sides(s, g, way, order, many):
 def bare(s, h):
     """Where a hole has its own wall: the deepest stretch that no wider hole on the same line takes away. The lowest one counts."""
     x, y, a, b, d = h
-    cut = [q[2:4] for q in s.holes if q[4] > d + 0.01 and math.hypot(q[0] - x, q[1] - y) < 0.05]
-    cut += [sorted((q[2], q[2] + q[3] * (q[4] - q[5]) / 2)) for q in s.sinks if math.hypot(q[0] - x, q[1] - y) < 0.05]
+    cut = [q[2:4] for q in s.holes if q[4] > d + 0.01 and same.hypot(q[0] - x, q[1] - y) < 0.05]
+    cut += [sorted((q[2], q[2] + q[3] * (q[4] - q[5]) / 2)) for q in s.sinks if same.hypot(q[0] - x, q[1] - y) < 0.05]
     out = [(a, b)]
     for u, v in cut:
         out = [(p, q) for lo, hi in out for p, q in ((lo, min(hi, u)), (max(lo, v), hi)) if q - p > 0.05]
@@ -603,7 +604,7 @@ def round_wall(s, x, y, way, d, deep):
     k, c, at = ('x', far[1], far[0]) if way[0] else ('y', far[0], far[1])
     for q, cc, z, a, b, dia in s.gaps:
         side = c if q == k else at
-        if math.hypot(cc - side, z - deep + BALL) < dia / 2 + 1.2 and a - 0.1 < (at if q == k else c) < b + 0.1:
+        if same.hypot(cc - side, z - deep + BALL) < dia / 2 + 1.2 and a - 0.1 < (at if q == k else c) < b + 0.1:
             return False
     return True
 
@@ -645,16 +646,16 @@ def bores(s, g, order, wanted):
 def unders(s, g, order, many=1):
     """Places of the lower side for the ball, off all edges and holes."""
     A = s.slabs[0][2]
-    sunk = [G.Point(q[0], q[1]).buffer(q[4] / 2) for q in s.sinks if q[2] < 0.05 and q[3] > 0]
+    sunk = [same.buffer(G.Point(q[0], q[1]), q[4] / 2) for q in s.sinks if q[2] < 0.05 and q[3] > 0]
     for k, c, z, a, b, d in s.gaps:  # a hole that runs close over the lower side
         if z - d / 2 < 1:
             h = math.sqrt(max(d * d / 4 - (z - 1) ** 2, 0.0)) if z > 1 else d / 2
             sunk.append(G.box(c - h, a, c + h, b) if k == 'y' else G.box(a, c - h, b, c + h))
     if sunk:
         A = A.difference(unary_union(sunk))
-    M = A.buffer(-2.5)
+    M = same.buffer(A, -2.5)
     if M.is_empty:
-        M = A.buffer(-1.3)
+        M = same.buffer(A, -1.3)
     if M.is_empty:
         return []
     x0, y0, x1, y1 = M.bounds
@@ -672,7 +673,7 @@ def unders(s, g, order, many=1):
         if not len(good):
             continue
         if many == 1:
-            near = good[np.argmin(np.hypot(good[:, 0] - g.x, good[:, 1] - g.y))]
+            near = good[np.argmin(same.hypot(good[:, 0] - g.x, good[:, 1] - g.y))]
             return [(c, near)]
         good = good[np.argsort(good[:, 1])]
         pick = np.unique(np.linspace(0, len(good) - 1, many).round().astype(int))
@@ -694,13 +695,13 @@ def floors(s, g, order, line):
         i = next((i for i, q in enumerate(s.slabs) if abs(q[0] - b) < 0.03), None)
         if i is None:
             continue
-        M = s.slabs[i][2].intersection(G.Point(x, y).buffer(d / 2 - 1.15)).buffer(-0.35)
+        M = same.buffer(s.slabs[i][2].intersection(same.buffer(G.Point(x, y), d / 2 - 1.15)), -0.35)
         if M.is_empty:
             continue
-        within = [q[4] / 2 for q in s.holes if q[4] < d - 0.01 and math.hypot(q[0] - x, q[1] - y) < 0.05]
+        within = [q[4] / 2 for q in s.holes if q[4] < d - 0.01 and same.hypot(q[0] - x, q[1] - y) < 0.05]
         r = (d / 2 - 1.15 + max(within)) / 2 if within else d / 4
         t = np.arange(24) / 24 * 2 * math.pi
-        Q = np.stack([x + r * np.cos(t), y + r * np.sin(t)], 1)
+        Q = np.stack([x + r * same.cos(t), y + r * same.sin(t)], 1)
         Q = Q[shapely.contains_xy(M, Q[:, 0], Q[:, 1])]
         Q = Q[stem_free(s, Q, b - 0.35, g)] if len(Q) else Q
         for c in order:
@@ -712,7 +713,7 @@ def floors(s, g, order, line):
             face = [q[1] for q in unders(s, g, (c,), 2)]
             if ok.any() and face:
                 q = Q[ok]
-                far = q[np.argmax(np.hypot(*(q - q[0]).T))]
+                far = q[np.argmax(same.hypot(*(q - q[0]).T))]
                 return c, [(q[0], b), (far, b), (face[0], 0.0), (face[-1], 0.0)]
     return None, []
 
@@ -1015,7 +1016,9 @@ class Plan:
             p.enter('cutter', c)
             here = None
             while own:
-                r = min(own, key=lambda r: 0 if here is None else np.hypot(*(arms(r.Q[:1], g, c, (XE, YP))[0] - here)))
+                r = min(
+                    own, key=lambda r: 0 if here is None else same.hypot(*(arms(r.Q[:1], g, c, (XE, YP))[0] - here))
+                )
                 own.remove(r)
                 M = arms(r.Q, g, c, (XE, YP))
                 here = M[-1]
@@ -1045,7 +1048,7 @@ class Plan:
     def over(s):
         s.pads_hold(s.A, s.line)
         x, z, front, rear = s.line
-        wide = max(np.hypot(v - x, h - z) for a, b, A in s.A.slabs for v in A.bounds[::2] for h in (a, b))
+        wide = max(same.hypot(v - x, h - z) for a, b, A in s.A.slabs for v in A.bounds[::2] for h in (a, b))
         if ZT + wide > JAW - 3:  # a wide part would touch the open jaws while it turns, so the arm waits behind it
             y = PAD - front + s.A.l / 2 + JW + 8
             if y > ARM[3]:
@@ -1244,7 +1247,7 @@ class Size:
         if s.kind == 'bore':
             e = work.errors(float(s.size), long <= 160)
         else:
-            e = math.hypot(P['z_um' if s.kind == 'depth' else 'flat_um'], P['rough_um'], SAG * sag)
+            e = same.hypot(P['z_um' if s.kind == 'depth' else 'flat_um'], P['rough_um'], SAG * sag)
         return work.comes_back(s.wide, e)
 
     def good(s, part, g):

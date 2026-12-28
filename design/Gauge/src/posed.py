@@ -15,6 +15,7 @@ from shapely.affinity import affine_transform
 from shapely.ops import unary_union
 
 sys.dont_write_bytecode = True
+import same  # noqa: E402
 from cell import HOME, JAW, JW, XC, YC  # noqa: E402
 
 EPS = 0.02  # mm, two walls closer than this are one wall
@@ -24,8 +25,8 @@ DENSE = {'steel': 7.85e-6, 'aluminium': 2.7e-6, 'plastic': 1.4e-6}  # kg/mm3
 
 def circle(x, y, d):
     r = d / 2
-    n = max(6, math.ceil(math.pi / math.acos(1 - 0.012 / r) / 4)) if r > 0.02 else 6
-    return G.Point(x, y).buffer(r, n)
+    n = max(6, math.ceil(round(math.pi / math.acos(1 - 0.012 / r) / 4, 6))) if r > 0.02 else 6
+    return same.buffer(G.Point(x, y), r, n)
 
 
 def lines(g):
@@ -127,8 +128,8 @@ class Posed:
         for i, (a, _, A) in enumerate(s.slabs):
             E = A.boundary
             if i and s.slabs[i - 1][1] > a - 0.03:
-                E = E.difference(s.slabs[i - 1][2].buffer(EPS))
-            sunk = [G.Point(x, y).buffer(big / 2 + 0.05) for x, y, z, way, big, _ in s.sinks if way > 0 and abs(z - a) < 0.05]  # fmt: skip
+                E = E.difference(same.buffer(s.slabs[i - 1][2], EPS))
+            sunk = [same.buffer(G.Point(x, y), big / 2 + 0.05) for x, y, z, way, big, _ in s.sinks if way > 0 and abs(z - a) < 0.05]  # fmt: skip
             if sunk:
                 E = E.difference(unary_union(sunk))
             E = merged(lines(E))
@@ -148,7 +149,7 @@ class Posed:
                     d = np.roll(c, -1, 0) - c
                     d /= np.linalg.norm(d, axis=1)[:, None]
                     e = np.roll(d, 1, 0)
-                    turn = np.degrees(np.arctan2(e[:, 0] * d[:, 1] - e[:, 1] * d[:, 0], (e * d).sum(1)))
+                    turn = same.degrees(e[:, 0] * d[:, 1] - e[:, 1] * d[:, 0], (e * d).sum(1))
                     for i in np.flatnonzero(turn > SHARP):
                         # metal lies on the left of each side, so the way out is on its right
                         now[round(c[i][0], 1), round(c[i][1], 1)] = (*c[i], (e[i][1], -e[i][0]), (d[i][1], -d[i][0]))
@@ -174,7 +175,7 @@ class Posed:
                     full = 0
                     for i in range(12):
                         t = (i + 0.5) / 12 * 2 * math.pi
-                        side, h = c + r * math.cos(t), z + r * math.sin(t)
+                        side, h = c + r * same.cos(t), z + r * same.sin(t)
                         A = next((A for u, v, A in s.slabs if u < h < v), None)
                         if A is None:
                             continue
@@ -346,7 +347,7 @@ class Room:
             bad[hit] = True
 
         if held:
-            r = math.hypot(*(max(abs(v) for v in (part.w / 2 + abs(g.x), 0)), part.l / 2 + abs(g.y))) + side
+            r = same.hypot(*(max(abs(v) for v in (part.w / 2 + abs(g.x), 0)), part.l / 2 + abs(g.y))) + side
             near = s.use((*skip, *soft)) & (B[:, 5] > bottom - 0.3) & (B[:, 2] < bottom + part.t + lift + 0.3)
             near &= (B[:, 3] > ax - r) & (B[:, 0] < bx + r) & (B[:, 4] > ay - r) & (B[:, 1] < by + r)
             for i in np.flatnonzero(near):
@@ -392,7 +393,7 @@ class Room:
         R = shapely.hausdorff_distance(G.Point(g.x, g.y), U)
         for n, _, _, _, x0, y0, z0, x1, y1, z1 in s.still:
             if z1 > bottom + 0.2 and z0 < bottom + part.t:
-                d = math.hypot(max(x0 - at[0], 0, at[0] - x1), max(y0 - at[1], 0, at[1] - y1))
+                d = same.hypot(max(x0 - at[0], 0, at[0] - x1), max(y0 - at[1], 0, at[1] - y1))
                 if d < R + 1:
                     return n
         return ''
