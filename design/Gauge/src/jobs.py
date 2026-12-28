@@ -369,6 +369,7 @@ def play():
     """A second opinion on the hardest lists: the program that also plays the sample moves of the four cells."""
     import cellclash as cc
 
+    csv.field_size_limit(10**7)  # a round part is hundreds of boxes in one field
     read, cc.rows = cc.rows, lambda cell, name: read(cell, WORST.get(name, name))
     bad = 0
     for m in dict.fromkeys(r['motor'] for r in cc.rows('Gauge', 'data/moves.csv')):
