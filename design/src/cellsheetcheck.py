@@ -667,7 +667,9 @@ def cuts(t, F, S):
         p.kept = p.kept or p.volume()
         kg = p.kept * WEIGHT[p.material[:2]] * 1e-6
         done, buy = float(r['finished_kg']), float(r['buy_kg'])
-        if done > kg * 1.04 + 0.001 or done < kg * 0.6:
+        # the shapes know no holes for screws: in a sleeve they are half of it
+        lost = sum(math.pi / 4 * float(h['dia']) ** 2 * float(h['depth']) for h in F['holes.csv'] if h['part'] == p.name and h['kind'] != 'bore') * WEIGHT[p.material[:2]] * 1e-6  # fmt: skip
+        if done > kg * 1.04 + 0.001 or done < min(kg * 0.6, (kg - lost) * 0.95):
             say(f'finished mass {done}, the shapes give {kg:.3g} kg')
         if buy < done * len(P) * 0.999:
             say(f'{buy} kg to buy is less than the finished parts')
