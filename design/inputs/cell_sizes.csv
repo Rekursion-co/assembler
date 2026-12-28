@@ -1,6 +1,9 @@
 cell,part,words,sizes
 Linear,Eccentric stud*,M6 x 0.75,"Its upper 10 mm carry the thread M6 x 0.75-6g, with the axis 0.4 mm beside the axis of the lower stud. They are drawn 7 mm wide, the room that the thread sweeps when the stud is turned"
 Linear,Stud nut*,,"The hole is drawn 7 mm wide, the room that the stud sweeps. Make it as the thread says"
+Gauge,Gripper plate,the groove above leads the wires to the grip motor,"The groove for the wires is 7 wide and 5 deep, in two legs: the two pockets along x and y in the table"
+Gauge,Slip ring holder,its slot holds the still wires,"The slot for the wires is 6 wide and as high as the part, from its middle to the rim"
+Gauge,Wrist shaft,The groove below is milled together with the gripper plate,"The groove below is 7 wide and 5 deep, on the side of the long leg of the groove in the gripper plate. Slot for the key of the worm wheel: 5 P9 (-0.012/-0.042) wide, 3 +0.1/0 deep, 12 long with round ends, its middle 34 mm above the lower end"
 Mill,Shelf ledge*,the inner edge rounded,"The upper inner edge, along which the pallet slides in, is rounded with R1, and both ends with R3"
 Mill,Spindle nut,narrow gap of 0.5 mm against chips,"Its bore of 51 leaves 0.5 mm of air all round the nose of the shaft of 50. Four holes Ø4, 5 deep, in the lower face on a circle of 62 take the key"
 Mill,Suction wheel,Seven blades,"Seven blades 2.5 thick and 25 high, from Ø82 to Ø118. They lean back: 25 degrees between blade and circle inside, 40 degrees at the rim. As the wheel of the extractor, design/Extractor/src/cell.py"
