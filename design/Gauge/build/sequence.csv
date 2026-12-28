@@ -103,7 +103,7 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 102,cell,mount,X coupling,coupling,,X motor,,,,,,,,X motor: clamped on the shaft,the right,0.05,
 103,cell,mount,X bearing block,"drawings.pdf, page 11",,Bed,2 x M4x40,51 52,2.4,hex key 3,yes,long arm in the screw,,,the right,0.062,
 104,cell,press in,X bearing,bearing 7001 pair,,X bearing block + X screw,,,,,,,,X bearing block: pressed in; X bearing: shoulder and nut,the right,0.021,
-105,cell,mount,Key arm,"drawings.pdf, page 98",,Lock bar,6 x M3x8,421 422 423 424 425 426,1.2,hex key 2.5,yes,long arm in the screw,,,above,0.222,
+105,cell,mount,Key arm,"drawings.pdf, page 98",,Lock bar,6 x M3x8,421 422 423 424 425 426,1.2,hex key 2.5,yes,long arm in the screw,,,above,0.325,
 106,cell,press in,Key arm pin 2,dowel pin 4x10,,Key arm,,,,,,,,Key arm: pressed in,the front,0.001,
 107,cell,press in,Key arm pin,dowel pin 4x10,,Key arm,,,,,,,,Key arm: pressed in,the front,0.001,
 108,cell,solder on,Contact board 4,contact board,,Contact block 4,,,,,,,,Contact block 4: soldered to the six springs,above,0.002,
@@ -327,39 +327,45 @@ step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,
 326,cell,mount,Rivets front 2,blind rivet 3.2x6,,Housing front,,,,,,,,Housing front: closed in its holes,the front,0.0032,
 327,cell,mount,Rivets front,blind rivet 3.2x6,,Housing front,,,,,,,,Housing front: closed in its holes,the front,0.0032,
 328,cell,mount,Rivets back,blind rivet 3.2x6,,Housing back,,,,,,,,Housing back: closed in its holes,the back,0.0032,
-329,cell,mount,Lock nut bar 2,"drawings.pdf, page 97",,Housing front + Lock,,,,,,,,,above,0.0574,"only put in place, M5x60 hold it as soon as Lock spacer 2 is there"
-330,cell,mount,Lock spacer 2,"drawings.pdf, page 96",,Housing front + Lock + Lock nut bar 2,2 x M5x60,419 420,5.5,hex key 4,yes,long arm in the screw,,,above,0.0102,
-331,cell,mount,Input board,card C1,,Board spacer + Board spacer 2 + Board spacer 3 + Board spacer 4,4 x M3x5,355 357 359 361,1,hex key 2.5,yes,"short arm in the screw, long arm in the screw",,,above,0.12,
-332,cell,mount,Cutter air valve,valve 24 V 5 mm hose,,Tool plate,,,,,,,,Tool plate: two M3 through its body into the plate,above,0.06,"mark the holes of Cutter air valve from the part itself, take it off again, drill: marked.csv, line 7"
-333,cell,mount,Puff valve,valve 24 V 5 mm hose,,Tool plate,,,,,,,,Tool plate: two M3 through its body into the plate,above,0.06,"mark the holes of Puff valve from the part itself, take it off again, drill: marked.csv, line 6"
-334,cell,mount,Air pump,air pump head,,Tool plate,,,,,,,,Tool plate: on rubber,above,0.4,
-335,cell,mount,Tray out,"drawings.pdf, page 53",,Dock out,,,,,,,,"Dock out: slides in from the aisle, two pins 5 x 16 stop it in the slots of its rear edge",above,1.2,
-336,cell,mount,Tray in,"drawings.pdf, page 53",,Dock in,,,,,,,,"Dock in: slides in from the aisle, two pins 5 x 16 stop it in the slots of its rear edge",above,1.2,
-337,cell,mount,Hose clip 2,"drawings.pdf, page 81",,Tool plate rib 2 + Hose,1 x M3x16,363,1,hex key 2.5,yes,long arm in the screw,,Hose clip 2: pushed through its ring of 28.1 mm,the right,0.0076,
-338,cell,mount,Hose clip,"drawings.pdf, page 81",,Tool plate rib + Hose,1 x M3x16,362,1,hex key 2.5,yes,long arm in the screw,,Hose clip: pushed through its ring of 28.1 mm,the right,0.0076,
-339,cell,mount,Brush nozzle,"drawings.pdf, page 83",,Nozzle,,,,,,,,Nozzle: plugged in,above,0.243,
-340,cell,mount,Air pump motor,M36P,,Air pump,,,,,,,,Air pump: four M3,above,0.16,
-341,cell,mount,X bearing cover,"drawings.pdf, page 12",,X bearing block,4 x M3x10,53 54 55 56,1,hex key 2.5,yes,long arm in the screw,,,the right,0.0146,
-342,cell,mount,Brush collet,shaft collet,,Brush motor,,,,,,,,Brush motor: clamped on the shaft,above,0.03,
-343,cell,mount,Brush,nylon brush,,Brush collet,,,,,,,,Brush collet: screw from above,above,0.03,
-344,cell,mount,Probe cap,"drawings.pdf, page 60",,Probe stem,,,,,,,,Probe stem: Ø4 H7/h6 and a drop of retaining compound,above,0.0002,
-345,cell,mount,Probe,stylus M2 with a ball of 2 mm,,Probe stem,,,,,,,,"Probe stem: thread M2 x 0.4, 3.2 mm long",above,0.0006,
-346,cell,mount,X reading head,reading head,,Carriage,,,,,,,,,the right,0.05,"only put in place, M4x30 hold it as soon as X scale arm is there"
-347,cell,mount,X scale arm,"drawings.pdf, page 16",,Carriage + X reading head,2 x M4x30,83 84,2.4,hex key 3,yes,long arm in the screw,,,the right,0.0561,
-348,cell,mount,Cutter,cone cutter,,Cutter collet,,,,,,,,Cutter collet: clamped,above,0.01,
-349,cell,mount,Z block 3,block HGH15CA,,Z slide + Column rail 2,4 x M4x12,115 116 117 118,2.8,hex key 3,yes,long arm in the screw,,Column rail 2: runs on it,below,0.18,put these screws into their holes before Arm rib 2 is in place
-350,cell,mount,Z block 2,block HGH15CA,,Z slide + Column rail,4 x M4x12,111 112 113 114,2.8,hex key 3,yes,"long arm in the screw, short arm in the screw",,Column rail: runs on it,below,0.18,put these screws into their holes before Arm rib is in place
-351,cell,mount,Z block,block HGH15CA,,Z slide + Column rail,4 x M4x12,107 108 109 110,2.8,hex key 3,yes,long arm in the screw,,Column rail: runs on it,below,0.18,put these screws into their holes before Arm rib is in place
-352,cell,mount,Z nut,"drawings.pdf, page 22",,Z slide + Z screw,2 x M4x25,127 128,2.4,hex key 3,yes,short arm in the screw,,Z screw: runs on it,above,0.0586,
-353,cell,mount,Z belt 2,belt GT3 9 mm,,Z pulley,,,,,,,,Z pulley: runs on it,the front,0.01,
-354,cell,mount,Z belt,belt GT3 9 mm,,Z pulley,,,,,,,,Z pulley: runs on it,the front,0.01,
-355,cell,mount,Arm floor,"drawings.pdf, page 34",,Arm rib + Arm rib 2,6 x M3x16,219 220 221 230 231 232,1,hex key 2.5,yes,long arm in the screw,,,above,0.203,
-356,cell,mount,Arm cap,"drawings.pdf, page 33",,Arm rib + Arm rib 2,16 x M4x20,211 212 213 214 215 216 217 218 222 223 224 225 226 227 228 229,2.4,hex key 3,yes,long arm in the screw,,,below,1.08,
-357,cell,mount,Y scale foot 2,"drawings.pdf, page 36",,Y base plate,2 x M4x16,236 237,2.4,hex key 3,yes,long arm in the screw,,,above,0.0245,
-358,cell,mount,Y scale foot,"drawings.pdf, page 35",,Y base plate,2 x M4x16,233 234,2.4,hex key 3,yes,long arm in the screw,,,above,0.0245,
-359,cell,mount,Y scale,glass scale 370,,Y scale foot + Y scale foot 2,2 x M3x20,235 238,1,hex key 2.5,yes,long arm in the screw,,,above,0.35,
-360,cell,mount,Y head block,"drawings.pdf, page 37",,Y carriage,,,,,,,,,the front,0.0171,"only put in place, M4x30 hold it as soon as Y reading head is there"
-361,cell,mount,Y reading head,reading head,,Y carriage + Y head block,2 x M4x30,239 240,2.4,hex key 3,yes,long arm in the screw,,,the front,0.05,
-362,cell,mount,Camera,camera with ring light,,Wrist,,,,,,,,Wrist: two M3 into the wrist,the front,0.06,"mark the holes of Camera from the part itself, take it off again, drill: marked.csv, line 1"
-363,cell,mount,Jaw screw bearing,"drawings.pdf, page 43",,Gripper plate + Jaw screw,2 x M3x25,261 262,1,hex key 2.5,yes,long arm in the screw,,Jaw screw bearing: runs in it,the left,0.0026,
-364,cell,mount,Grip motor pulley,pulley GT3 20,,Grip motor,,,,,,,,Grip motor: clamped,the right,0.02,
+329,cell,mount,Cable bar,"drawings.pdf, page 100",,Housing back,2 x M3x10,431 432,1,hex key 2.5,yes,long arm in the screw,,,above,0.0367,
+330,cell,mount,Cable bar 2,"drawings.pdf, page 100",,Housing back,2 x M3x10,433 434,1,hex key 2.5,yes,long arm in the screw,,,above,0.0367,
+331,cell,mount,Lock nut bar 2,"drawings.pdf, page 97",,Housing front + Lock,,,,,,,,,above,0.0574,"only put in place, M5x60 hold it as soon as Lock spacer 2 is there"
+332,cell,mount,Lock spacer 2,"drawings.pdf, page 96",,Housing front + Lock + Lock nut bar 2,2 x M5x60,419 420,5.5,hex key 4,yes,long arm in the screw,,,above,0.0102,
+333,cell,mount,Input board,card C1,,Board spacer + Board spacer 2 + Board spacer 3 + Board spacer 4,4 x M3x5,355 357 359 361,1,hex key 2.5,yes,"short arm in the screw, long arm in the screw",,,above,0.12,
+334,cell,mount,Cutter air valve,valve 24 V 5 mm hose,,Tool plate,,,,,,,,Tool plate: two M3 through its body into the plate,above,0.06,"mark the holes of Cutter air valve from the part itself, take it off again, drill: marked.csv, line 7"
+335,cell,mount,Puff valve,valve 24 V 5 mm hose,,Tool plate,,,,,,,,Tool plate: two M3 through its body into the plate,above,0.06,"mark the holes of Puff valve from the part itself, take it off again, drill: marked.csv, line 6"
+336,cell,mount,Air pump,air pump head,,Tool plate,,,,,,,,Tool plate: on rubber,above,0.4,
+337,cell,mount,Tray out,"drawings.pdf, page 53",,Dock out,,,,,,,,"Dock out: slides in from the aisle, two pins 5 x 16 stop it in the slots of its rear edge",above,1.2,
+338,cell,mount,Tray in,"drawings.pdf, page 53",,Dock in,,,,,,,,"Dock in: slides in from the aisle, two pins 5 x 16 stop it in the slots of its rear edge",above,1.2,
+339,cell,mount,Hose clip 2,"drawings.pdf, page 81",,Tool plate rib 2 + Hose,1 x M3x16,363,1,hex key 2.5,yes,long arm in the screw,,Hose clip 2: pushed through its ring of 28.1 mm,the right,0.0076,
+340,cell,mount,Hose clip,"drawings.pdf, page 81",,Tool plate rib + Hose,1 x M3x16,362,1,hex key 2.5,yes,long arm in the screw,,Hose clip: pushed through its ring of 28.1 mm,the right,0.0076,
+341,cell,mount,Cable foam,foam strip 25x20,,Cable bar,,,,,,,,Cable bar: clamped between the two bars,above,0.004,
+342,cell,mount,Brush nozzle,"drawings.pdf, page 83",,Nozzle,,,,,,,,Nozzle: plugged in,above,0.243,
+343,cell,mount,Air pump motor,M36P,,Air pump,,,,,,,,Air pump: four M3,above,0.16,
+344,cell,mount,X bearing cover,"drawings.pdf, page 12",,X bearing block,4 x M3x10,53 54 55 56,1,hex key 2.5,yes,long arm in the screw,,,the right,0.0146,
+345,cell,mount,Cable foam 2,foam strip 25x20,,Cable foam,,,,,,,,Cable foam: clamped between the two bars,above,0.004,
+346,cell,mount,Brush collet,shaft collet,,Brush motor,,,,,,,,Brush motor: clamped on the shaft,above,0.03,
+347,cell,mount,Cable foam 3,foam strip 25x20,,Cable foam 2,,,,,,,,Cable foam 2: clamped between the two bars,the front,0.004,
+348,cell,mount,Brush,nylon brush,,Brush collet,,,,,,,,Brush collet: screw from above,above,0.03,
+349,cell,mount,Cable foam 4,foam strip 25x20,,Cable foam 3,,,,,,,,Cable foam 3: clamped between the two bars,the front,0.004,
+350,cell,mount,Probe cap,"drawings.pdf, page 60",,Probe stem,,,,,,,,Probe stem: Ø4 H7/h6 and a drop of retaining compound,above,0.0002,
+351,cell,mount,Probe,stylus M2 with a ball of 2 mm,,Probe stem,,,,,,,,"Probe stem: thread M2 x 0.4, 3.2 mm long",above,0.0006,
+352,cell,mount,X reading head,reading head,,Carriage,,,,,,,,,the right,0.05,"only put in place, M4x30 hold it as soon as X scale arm is there"
+353,cell,mount,X scale arm,"drawings.pdf, page 16",,Carriage + X reading head,2 x M4x30,83 84,2.4,hex key 3,yes,long arm in the screw,,,the right,0.0561,
+354,cell,mount,Cutter,cone cutter,,Cutter collet,,,,,,,,Cutter collet: clamped,above,0.01,
+355,cell,mount,Z block 3,block HGH15CA,,Z slide + Column rail 2,4 x M4x12,115 116 117 118,2.8,hex key 3,yes,long arm in the screw,,Column rail 2: runs on it,below,0.18,put these screws into their holes before Arm rib 2 is in place
+356,cell,mount,Z block 2,block HGH15CA,,Z slide + Column rail,4 x M4x12,111 112 113 114,2.8,hex key 3,yes,"long arm in the screw, short arm in the screw",,Column rail: runs on it,below,0.18,put these screws into their holes before Arm rib is in place
+357,cell,mount,Z block,block HGH15CA,,Z slide + Column rail,4 x M4x12,107 108 109 110,2.8,hex key 3,yes,long arm in the screw,,Column rail: runs on it,below,0.18,put these screws into their holes before Arm rib is in place
+358,cell,mount,Z nut,"drawings.pdf, page 22",,Z slide + Z screw,2 x M4x25,127 128,2.4,hex key 3,yes,short arm in the screw,,Z screw: runs on it,above,0.0586,
+359,cell,mount,Z belt 2,belt GT3 9 mm,,Z pulley,,,,,,,,Z pulley: runs on it,the front,0.01,
+360,cell,mount,Z belt,belt GT3 9 mm,,Z pulley,,,,,,,,Z pulley: runs on it,the front,0.01,
+361,cell,mount,Arm floor,"drawings.pdf, page 34",,Arm rib + Arm rib 2,6 x M3x16,219 220 221 230 231 232,1,hex key 2.5,yes,long arm in the screw,,,above,0.203,
+362,cell,mount,Arm cap,"drawings.pdf, page 33",,Arm rib + Arm rib 2,16 x M4x20,211 212 213 214 215 216 217 218 222 223 224 225 226 227 228 229,2.4,hex key 3,yes,long arm in the screw,,,below,1.08,
+363,cell,mount,Y scale foot 2,"drawings.pdf, page 36",,Y base plate,2 x M4x16,236 237,2.4,hex key 3,yes,long arm in the screw,,,above,0.0245,
+364,cell,mount,Y scale foot,"drawings.pdf, page 35",,Y base plate,2 x M4x16,233 234,2.4,hex key 3,yes,long arm in the screw,,,above,0.0245,
+365,cell,mount,Y scale,glass scale 370,,Y scale foot + Y scale foot 2,2 x M3x20,235 238,1,hex key 2.5,yes,long arm in the screw,,,above,0.35,
+366,cell,mount,Y head block,"drawings.pdf, page 37",,Y carriage,,,,,,,,,the front,0.0171,"only put in place, M4x30 hold it as soon as Y reading head is there"
+367,cell,mount,Y reading head,reading head,,Y carriage + Y head block,2 x M4x30,239 240,2.4,hex key 3,yes,long arm in the screw,,,the front,0.05,
+368,cell,mount,Camera,camera with ring light,,Wrist,,,,,,,,Wrist: two M3 into the wrist,the front,0.06,"mark the holes of Camera from the part itself, take it off again, drill: marked.csv, line 1"
+369,cell,mount,Jaw screw bearing,"drawings.pdf, page 43",,Gripper plate + Jaw screw,2 x M3x25,261 262,1,hex key 2.5,yes,long arm in the screw,,Jaw screw bearing: runs in it,the left,0.0026,
+370,cell,mount,Grip motor pulley,pulley GT3 20,,Grip motor,,,,,,,,Grip motor: clamped,the right,0.02,

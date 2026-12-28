@@ -62,7 +62,7 @@ LA060,60,Pan,1,EN AW-5754-H22,sheet,2,228,1106,"area of all its walls and 5 % fo
 LA061,61,Pan foot + Pan foot 2,2,EN AW-6082-T6,flat,20,24,47,"sawn to size, 0/+0.5, finished size 18 x 24 x 47",0.05182,0.1218,workshop outside: milling,mill cell,
 LA062,62,Coolant tank,1,EN AW-5754-H22,sheet,70,210,680,cut to size,1.296,26.69,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 LA063,63,Filter bracket,1,EN AW-6082-T6,plate,50,120,420,"sawn to size, 0/+0.5, finished size 48 x 120 x 420",1.189,6.804,workshop outside: milling,mill cell,
-LA064,64,Housing left,1,EN AW-5754-H22,sheet,2,450,856,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",1.958,2.057,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
+LA064,64,Housing left,1,EN AW-5754-H22,sheet,16,436,816,cut to size,1.926,15.2,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 LA065,65,Housing right,1,EN AW-5754-H22,sheet,2,450,856,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",1.958,2.057,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 LA066,66,Housing back,1,EN AW-5754-H22,sheet,1.5,450,1592,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",2.732,2.869,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 LA067,67,Housing roof,1,EN AW-5754-H22,sheet,1.5,833,1560,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",4.955,5.204,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
@@ -74,3 +74,4 @@ LA072,72,Hatch lock plate + Hatch lock plate 2 + Hatch lock plate 3,3,EN AW-5754
 LA073,73,Hatch key bar + Hatch key bar 2 + Hatch key bar 3,3,EN AW-6082-T6,flat,10,20,40,"sawn to size, 0/+0.5",0.02091,0.0648,workshop outside: milling,mill cell,
 LA074,74,Housing filter cover,1,EN AW-5754-H22,sheet,2,138,382,"area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them",0.2677,0.2815,workshop outside: laser cutting and folding,workshop outside: laser cutting and folding,
 LA075,75,Filter cover bar + Filter cover bar 2,2,EN AW-6082-T6,flat,8,16,132,"sawn to size, 0/+0.5",0.04506,0.09124,workshop outside: milling,mill cell,
+LA076,76,Cable bar + Cable bar 2,2,EN AW-6082-T6,flat,10,20,68,"sawn to size, 0/+0.5",0.03645,0.07344,workshop outside: milling,mill cell,
