@@ -651,8 +651,12 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
     let mut v: Vec<f64> = (0..100_000)
         .map(|_| {
             let mut flat = |a: f64| (2.0 * dice.roll() - 1.0) * a;
-            let off =
-                flat(g("find_mm")) + flat(g("first_mm")) + flat(g("sides_mm")) + flat(g("path_mm")) + flat(lever) + flat(g("runout_mm"));
+            let off = flat(g("find_mm"))
+                + flat(g("first_mm"))
+                + flat(g("sides_mm"))
+                + flat(g("path_mm"))
+                + flat(lever)
+                + flat(g("runout_mm"));
             g("cone_mm") - g("beside_mm") + off - side + (flat(0.5) + 0.5) * g("ring_worn_mm")
         })
         .collect();
