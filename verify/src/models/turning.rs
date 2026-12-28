@@ -380,7 +380,9 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     let ys = [mid("Rail seat")[1], bed[1], mid("Rail seat 2")[1], slide_p[1].max(mid("Rail seat 2")[1] + 20.0)];
     let car: Vec<usize> = ys.iter().map(|y| node([plate[0], *y, plate[2]])).collect();
     let slide = node(slide_p);
-    let house = node(x("Turret housing"));
+    // the housing holds the disc between its two bearings. Its own middle would move with every ear for a screw
+    let seat: P3 = std::array::from_fn(|i| (x("Turret bearing")[i] + x("Turret bearing 2")[i]) / 2.0);
+    let house = node(seat);
     let back = node(x("Turret bearing 2"));
     let disc = node(x("Turret disc"));
     let (rim, tip) = match bore {
@@ -444,7 +446,7 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     g.spring(Some(car[3]), slide, m(x("X nut")), k6(0.0, spring::DRIVE_X, 0.0));
     g.tag = "turret";
     let (a, r) = (spring::SEAT.0 * soft, spring::SEAT.1 * soft);
-    g.spring(Some(slide), house, m(x("Turret housing")), [a, a, a, r, r, r]);
+    g.spring(Some(slide), house, m(seat), [a, a, a, r, r, r]);
     let t = spring::TURRET;
     g.spring(Some(house), back, m(x("Turret bearing 2")), k6(t, t, t));
     g.spring(Some(house), disc, m(x("Turret bearing")), k6(t, t, t));
