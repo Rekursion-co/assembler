@@ -446,6 +446,8 @@ Gauge Probe body,cell,1,0,aluminium,38 x 14.3,,,,,,,,thicker than 30 mm,too thic
 Gauge Probe cover,cell,1,0,aluminium,38 x 4.5,,,,,,,,thicker than 30 mm,too thick
 Gauge Probe stem,cell,1,0,steel,7 x 26.5,,,,,,,,"a flat, a slot or a cross hole","holes, slots or flats beside the middle"
 Gauge Probe cap,cell,1,0,POM,12 x 1.5,,,,,,,,"only 0.6 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Gauge Spring seat,cell,1,0,POM,4.8 x 3.7,turned 4.8 x 3.7 03cb49,6,"turning tool, drill 3.2",,,1.33,4.5,,
+Gauge Stop cover,cell,1,0,POM,6 x 3,,,,,,,,"Ø6 h6 allows 4.0 um either way, the cell keeps 6.3 um",a fit that the cell does not hold
 Gauge Ring holder,cell,1,0,aluminium,26 x 38.5,,,,,,,,"a bore of 18 mm, 40.5 mm deep: the boring bar would chatter",too long or deep for its thickness
 Gauge Ring,cell,1,0,POM,26 x 8,turned 26 x 8 bb2984,28.0,"turning tool, drill 10, boring bar 8",,,2.31,5.0,,
 Gauge Turner shaft,cell,1,0,steel,16 x 70,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold

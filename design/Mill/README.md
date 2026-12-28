@@ -68,7 +68,7 @@ Why not wedges in T-slots, the usual way? In a finite element model, slots every
 
 | Question | Answer, all simulated |
 |---|---|
-| Does every blank find a place? | Yes, 4,217 blanks on 285 pallets, with 1,018 rows. The old plan had 329 pallets and left no room for clamps between the rows |
+| Does every blank find a place? | Yes, 4,216 blanks on 285 pallets, with 1,018 rows. The old plan had 329 pallets and left no room for clamps between the rows |
 | What did not fit? | 106 pieces. Most are thin plates or have holes so close to two edges that a tool would touch a bar |
 | Is it strong enough? | Each clamp pushes with 4,000 N. The weakest part is the side of a 2 mm thin blank, 1.27 times stronger than needed, then the grooves and the jaw, 1.3 times |
 | Can one full row tip its bar? | No. The screws hold 1.5 times more, also while the next row is empty |

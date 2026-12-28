@@ -1362,6 +1362,10 @@ class Unit(R.Machine):
         """How far ball or cone stands beside its drawn place, as X and Y count. The first piece has shown it."""
         return (getattr(s.bus, 'cal', {}).get('place') or {}).get(tool, (0.0, 0.0))
 
+    def over(s, n, a, m, pair):
+        """A cut that follows the real edge, at the very end of an axis. The carriages have 2 mm of air there, and the ways are free as far as the program corrects them."""
+        return lie.SHIFT if 'cut' in m and n in ('Gauge/X', 'Gauge/Y') else super().over(n, a, m, pair)
+
     def found(s, to, m):
         """The cutter follows the edge that the ball has found."""
         if s.job == R.BY_HAND or not ('cut' in m or 'low' in m):

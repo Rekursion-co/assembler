@@ -703,7 +703,6 @@ Outlines/H-Turning_Z4_Guided_electric_lift_rail_h_xp.nc,0,21.9,99
 Outlines/H-Turning_Z4_Guided_electric_lift_rail_h_yn.nc,0,99,9.3
 Outlines/H-Turning_Z4_Guided_electric_lift_rail_h_yp.nc,0,9.3,99
 Outlines/H-Turning_Z4_Guided_electric_lift_rail_o_yn.nc,1,8.5,8.5
-Outlines/H003_A-Datum-press_Load_cell_o_xn.nc,0,33,33
 Outlines/H005_A-Lead-comb_Electric_gripper_L_o_xp.nc,4,8.9,8.9
 Outlines/H006_A-Lead-comb_Electric_gripper_R_o_xn.nc,2,8.3,8.3
 Outlines/H011_A-Regrip-cradle_nest-1_sense_o_xn.nc,2,8.3,8.3
@@ -3055,8 +3054,8 @@ Outlines/feeds_N01_brake_plate_flange_h_xp.nc,0,99,99
 Outlines/feeds_N01_brake_plate_flange_o_xn.nc,3,16,16
 Outlines/feeds_N01_stub_shaft_stub_shaft_h_xn.nc,0,31.4,99
 Outlines/feeds_N01_stub_shaft_stub_shaft_h_xp.nc,0,31.7,99
-Outlines/feeds_N01_stub_shaft_stub_shaft_o_zn.nc,20,43,43
-Outlines/feeds_N01_stub_shaft_stub_shaft_o_zp.nc,20,43,43
+Outlines/feeds_N01_stub_shaft_stub_shaft_o_zn.nc,20,44,44
+Outlines/feeds_N01_stub_shaft_stub_shaft_o_zp.nc,20,44,44
 Outlines/feeds_N07_F12_a_cheek_h_xn.nc,0,99,99
 Outlines/feeds_N07_F12_a_cheek_o_xp.nc,8,18,18
 Outlines/feeds_N07_F12_a_foot_h_xp.nc,0,99,99
