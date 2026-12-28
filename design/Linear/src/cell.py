@@ -106,9 +106,12 @@ def build(nominal=LONG):
         'Shim', g, rod('x', 0, ZS, 8, 44, 45, 6.6), 'turn', AL, note='ground until the bearings run without play'
     )
     c.hold(shim, lid, 'pressed on the outer ring by the lid')
-    for y in (-11, 11):
-        for z in (ZS - 10, ZS + 10):
-            c.screw('M3', 8, (47, y, z), (-1, 0, 0), [lid, b], sink=1.4)
+    for y, z in (
+        (0, ZS - 11),
+        (-11, ZS + 10),
+        (11, ZS + 10),
+    ):  # the lower head stands between two wheels, the upper ones enter the carriage
+        c.screw('M3', 8, (47, y, z), (-1, 0, 0), [lid, b], sink=0)
     e = c.add('End block', g, box(x1, x1 + 18, -30, 30, 8, 44.5), 'mill', AL,
               cut=[rod('x', 0, ZS, 8, x1 + 5, x1 + 19), rod('x', 0, ZS, 5.6, x1 - 1, x1 + 6)])  # fmt: skip
     for y in (-22, 22):
@@ -117,7 +120,11 @@ def build(nominal=LONG):
     c.hold(p, e, 'pressed in')
     # carriage
     g, m = 'carriage', FIRST + CAR / 2
-    cut = [rod('x', 0, ZS, 5.7, m - 36, m + 36), rod('x', 0, ZS, 8, m - 14.5, m + 14.5)]
+    # Bored from the end at the motor, because nothing reaches a chamber that is closed at both ends
+    cut = [rod('x', 0, ZS, 5.7, m - 36, m + 36), rod('x', 0, ZS, 8, m - 36, m + 14.5)]
+    cut += [
+        rod('x', d, ZS + 10, 3.5, m - 36, m - 32.5) for d in (-11, 11)
+    ]  # for the heads of the bearing lid at the start of the travel
     cut += [rod('z', m + a, d, 2.1, 34, 45) for a in (-15, 15) for d in (-15, 15)]
     for a in (-XW, XW):
         cut += [rod('z', m + a, -YW, 2.5, 18, 32), rod('z', m + a, YW, 3.5, 18, 45), rod('z', m + a, YW, 6.5, 38, 45)]

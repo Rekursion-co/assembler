@@ -8,7 +8,7 @@ U1,housing,PE,1,2.5,0.5,38,terminal of the device
 U2,housing,PE,2,2.5,0.5,106,terminal of the device
 U3,housing,PE,3,2.5,0.5,164,terminal of the device
 cell frame,M6,PE,4,6,1.6,364,"ring lug M6 and toothed washer, paint taken off"
-cell frame 2,M6,PE,5,6,2.8,365,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,5,6,2.9,365,"ring lug M6 and toothed washer, paint taken off"
 Cabinet door,lug,PE,6,6,1.1,366,"ring lug M6 and toothed washer, paint taken off"
 Cabinet foot,lug,PE,7,6,1.0,367,"ring lug M6 and toothed washer, paint taken off"
 Chip bin,lug,PE,8,6,1.2,368,"ring lug M6 and toothed washer, paint taken off"

@@ -148,6 +148,7 @@ Supply tray,floor,on four rubber feet
 Air inlet foot,Supply tray,two M5 from below
 Air inlet,Air inlet foot,two M5
 Air hose,Air inlet,plugged in
+Air vent,Air vent foot,two M4 through its body
 Water tank,Supply tray,four M4
 Radiator,Water tank,two brackets
 Radiator shroud,Radiator,four M4
@@ -157,7 +158,14 @@ Air valves,Bed,on the side of the bed
 Oil mist unit,Supply tray,two M4
 Chip rack,floor,two anchors M8
 Chip bin,Chip rack,slides on it
+Chip inlet,Chip rack,welded
+Chip bin flap,Chip bin,"hangs on two wire rings at its upper edge, the air pushes it open"
+Chip bin lid,Chip bin,lies in it with its edge
+Chip bin guide,Chip bin lid,spot welded
+Chip bin slide,Chip bin guide,"slides in it, under the felt"
+Chip bin strap,Chip bin slide,two rivets
 Suction case,Chip rack,four M5
+Chip bin felt,Suction case,glued
 Suction filter,Suction case,slides in from the hatch
 Suction inlet,Suction case,"six rivets, sealed"
 Suction motor plate,Suction case,four angles
@@ -175,6 +183,12 @@ Housing back left,floor,"on the frame of the line, behind an opening of the guar
 Housing back right,floor,"on the frame of the line, behind an opening of the guard"
 Housing back low,floor,"on the frame of the line, behind an opening of the guard"
 Housing back high,floor,"on the frame of the line, behind an opening of the guard"
-Pallet hatch,Housing back high,hinge and lock with interlock
-Chip hatch,Housing back left,hinge and lock with interlock
+Pallet hatch,Housing back high,hinge above
+Pallet lock plate,Housing back low,welded
+Pallet lock key pin,Pallet key arm,pressed in
+Pallet lock key pin 2,Pallet key arm,pressed in
+Chip hatch,Housing back left,hinge at its left edge
+Chip lock plate,Housing back left,welded
+Chip lock key pin,Chip key bar,pressed in
+Chip lock key pin 2,Chip key bar,pressed in
 Cabinet door,Housing back left,four screws with a slot

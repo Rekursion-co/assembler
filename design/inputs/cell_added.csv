@@ -8,8 +8,8 @@ cell,name,kind,axis,near,item,volts,watts,amps,signals,safe_state,safety,why
 *,Cabinet fan,fan,,control,filter fan 120 mm 24 V,24,6,0.25,"do:run",off,no,takes the heat of drives and supplies away
 Motors,Strip sensor,limit,,Feed roll,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while there is strip under the sensor",,no,the feed must not run without strip
 Motors,Wire sensor,limit,,Wire guide,inductive sensor PR08-2DP,24,0.3,0.013,"di:pulses while the wire runs over its pulley",,no,a broken wire would spoil a stator without anybody seeing it
-Motors,Door leaf switch,lock,,Door leaf,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,the laser box is open to the line when the leaf is up
-Motors,Laser cover switch,lock,,Roof,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,"the roof of the box comes off for cleaning. IEC 60825-1 asks for a safety interlock at such a cover"
+Motors,Door leaf switch,lock,,Door leaf switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,the laser box is open to the line when the leaf is up
+Motors,Laser cover switch,lock,,Laser cover switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,"the roof of the box comes off for cleaning. IEC 60825-1 asks for a safety interlock at such a cover"
 Motors,Scrap drawer switch,lock,,Drawer floor,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,"the scrap drawer comes out through the front wall and leaves an open hole into the laser box. The switch stands behind the drawer on the deck, its magnet on the back of the drawer: in front there is no room for it between the feed walls"
 Motors,Laser isolator,button,,Laser source,isolator 2 pole 20 A lockable,230,0,0,none,off and locked,yes,keeps the laser off until the laser safety officer has signed. Takes a padlock
 Motors,Laser lamp,lamp,,Roof,lamp yellow 230 V,230,2,0.01,mains,lit while the laser has mains,no,"hangs on the same two wires as the laser source, so it cannot lie"
@@ -18,12 +18,12 @@ Motors,Press thermostat,thermometer,,Press thermocouple,thermostat with manual r
 Motors,Oven thermostat,thermometer,,Oven thermocouple,thermostat with manual reset 250 C,24,0,0.5,"di:1 while cooler than 250 C",open: heaters off,yes,second limit of the oven
 Motors,Air pressure,pressure switch,,Air tank,pressure sensor 0 to 10 bar,24,0.5,0.02,"ai:bar, 0 to 10",,no,"feeds two cells: no cut starts below 7.0 bar, the pump runs between 7.4 and 8.0"
 Motors,Suction switch,pressure switch,,Filter box,pressure switch 20-200 Pa,24,0,0.01,"di:1 while the filter fan draws air",0: no cut and no grinding,no,fumes of the laser and grinding dust. A fan that stands is seen by nobody
-Motors,Leak test,probe,,Contact drive,resistors of the leak test,48,0.1,0.01,"rl:puts 48 V over 100 kohm on the winding;ai:current to earth, mA",no voltage at the contacts,no,"finds a winding that touches the stack. It cannot find weak insulation: samples by hand with the 250 V tester of the line, as in design/Papers/Insulation_test.md"
+Motors,Leak test,probe,,Leak test,resistors of the leak test,48,0.1,0.01,"rl:puts 48 V over 100 kohm on the winding;ai:current to earth, mA",no voltage at the contacts,no,"finds a winding that touches the stack. It cannot find weak insulation: samples by hand with the 250 V tester of the line, as in design/Papers/Insulation_test.md"
 Motors,Motor under test,motor,,Contact drive,,48,30,1.4,"step",no current,no,a free channel of a drive turns the new motor in its nest
-Mill,Open button,button,,Pallet hatch,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,"asks for a stop and then opens the lock of the hatch beside it while it is held. Each hatch has its own: else all locks would open together, and every hatch would have to be opened once before the next start"
-Mill,Open button 2,button,,Chip hatch,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for the chip hatch
+Mill,Open button,button,,Pallet lock,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,"asks for a stop and then opens the lock of the hatch beside it while it is held. Each hatch has its own: else all locks would open together, and every hatch would have to be opened once before the next start"
+Mill,Open button 2,button,,Chip lock,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for the chip hatch
 Mill,Air pressure,pressure switch,,Air valves,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 above 6 bar on the side of the mill",0: no start and no tool change,no,the air comes through a hose from the motor cell. The tool comes out only above 6 bar. No buffer tank: only the hose holds air
-Mill,Air vent,valve,,Air valves,valve 3/2 G1/4 24 V,24,3,0.13,"switched","shut and vented: the hose side stays full, the side of the mill is empty",yes,"a stop takes the air from the valves of the mill, but not from the motor cell"
+Mill,Air vent,valve,,Air vent,valve 3/2 G1/4 24 V,24,3,0.13,"switched","shut and vented: the hose side stays full, the side of the mill is empty",yes,"a stop takes the air from the valves of the mill, but not from the motor cell"
 Mill,Suction switch,pressure switch,,Suction filter,pressure switch 20-200 Pa,24,0,0.01,"di:1 while air flows through the filter",0: no cut,no,finding F112: the suction keeps the dust thin
 Mill,Filter thermostat,thermometer,,Suction filter,thermostat 70 C,24,0,0.01,"di:1 while the filter is cooler than 70 C",open: stop of spindle and suction,no,a spark in the filter. The fan must not feed a fire
 Mill,Bin code 1,limit,,Chip bin,micro switch SS-01GL,24,0,0.01,"di:1 when the bin for aluminium stands in",,no,"finding F112: a bin for each metal. A tab at the bin works one of two switches"
@@ -35,31 +35,31 @@ Mill,Pallet seated,limit,,Table wall,micro switch SS-01GL,24,0,0.01,"di:1 when t
 Mill,Spindle water,pressure switch,,Water pump,flow switch 1 l/min,24,0,0.01,"di:1 while water flows",0: the spindle stops,no,the winding would burn without water
 Mill,Spindle brake resistor,other,,control,brake resistor of an ODrive,48,20,0.4,none,cold,no,"the spindle gives back 505 J in 2 s. The supply cannot take it"
 Mill,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
-Lathe,Open button,button,,Hatch,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock of the hatch beside it while it is held. Each hatch has its own
-Lathe,Open button 2,button,,Hatch 2,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for hatch 2
-Lathe,Open button 3,button,,Hatch 3,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for hatch 3
+Lathe,Open button,button,,Hatch lock,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock of the hatch beside it while it is held. Each hatch has its own
+Lathe,Open button 2,button,,Hatch lock 2,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for hatch 2
+Lathe,Open button 3,button,,Hatch lock 3,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,the same for hatch 3
 Lathe,Wheel speed sensor 1,encoder,,Grinding spindle,inductive sensor for safe speed 1 kHz,24,0.3,0.013,safety,no pulses: counts as a fault,yes,"sees a disc with two teeth on the wheel shaft. The speed module compares both sensors"
 Lathe,Wheel speed sensor 2,encoder,,Grinding spindle,inductive sensor for safe speed 1 kHz,24,0.3,0.013,safety,no pulses: counts as a fault,yes,the second channel
-Lathe,Small wheel switch,lock,,Grinding spindle,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: the limit of the large wheel counts,yes,"the small wheel may turn at 16000 rpm, the large one bursts there. Its magnet sits in the cover of the small wheel"
+Lathe,Small wheel switch,lock,,Small wheel switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: the limit of the large wheel counts,yes,"the small wheel may turn at 16000 rpm, the large one bursts there. Its magnet sits in the cover of the small wheel"
 Lathe,Tray code 1,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for grinding steel stands in",,no,"finding F145: aluminium and steel dust must not meet"
 Lathe,Tray code 2,limit,,Tray,micro switch SS-01GL,24,0,0.01,"di:1 when the tray for turning aluminium stands in",,no,"both 0: no tray. Both 1: a fault"
 Lathe,Coolant flow,pressure switch,,Pump head,flow switch 1 l/min,24,0,0.01,"di:1 while coolant flows",0: no grinding,no,dry grinding burns the steel
 Lathe,Coolant level,limit,,Coolant tank,float switch,24,0,0.01,"di:1 while there is enough coolant",,no,the pump must not run dry
 Lathe,Turret pin sensor,limit,,Turret lock,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 when the pin stands in its hole",0: no cut,no,the turret is held by this pin
-Lathe,Seal air,valve,,Spindle cap,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"0.1 bar keeps coolant out of the spindle. The files name no source of this air: a hose from the motor cell"
+Lathe,Seal air,valve,,Cross slide,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"0.1 bar keeps coolant out of the spindle. The files name no source of this air: a hose from the motor cell. The valve stands on the cross slide, only its hose goes to the spindle"
 Lathe,Wheel brake resistor,other,,control,brake resistor of an ODrive,48,10,0.2,none,cold,no,"the wheel gives back 180 J in 2 s. The supply cannot take it"
 Lathe,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
 Gauge,Open button,button,,front,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock while it is held
-Gauge,Puff valve,valve,,Air pump,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"in inputs/more.csv: air bottle and valves"
-Gauge,Cutter air valve,valve,,Air pump,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"in inputs/more.csv: air bottle and valves"
+Gauge,Puff valve,valve,,Puff valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"in inputs/more.csv: air bottle and valves"
+Gauge,Cutter air valve,valve,,Cutter air valve,valve 24 V 5 mm hose,24,1,0.04,"do:open",shut,no,"in inputs/more.csv: air bottle and valves"
 Gauge,Air pressure,pressure switch,,Air pump,pressure switch 0 to 10 bar with contact,24,0,0.01,"di:1 above 1.5 bar",,no,the pump of the bottle runs until it closes
 Gauge,Suction switch,pressure switch,,Filter box,pressure switch 20-200 Pa,24,0,0.01,"di:1 while the fan draws air through the cassette",0: cutter and brush stop,no,finding F149: no edge is broken without suction
 Gauge,Cassette code 1,limit,,Filter box,micro switch SS-01GL,24,0,0.01,"di:1 when the cassette for aluminium is in",,no,"finding F149: a pin at each cassette works one of two switches"
 Gauge,Cassette code 2,limit,,Filter box,micro switch SS-01GL,24,0,0.01,"di:1 when the cassette for steel is in",,no,"both 0: no cassette. Both 1: a fault"
-Gauge,Wrist angle sensor,encoder,,Wrist wheel,encoder 14 bit on its board,5,0.2,0.05,"enc:turn of the wrist, deg",,no,axes.csv: angle sensor on the wheel
+Gauge,Wrist angle sensor,encoder,,Wrist,encoder 14 bit on its board,5,0.2,0.05,"enc:turn of the wrist, deg",,no,axes.csv: angle sensor on the wheel
 Gauge,Part thermometer,thermometer,,Tray in,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,"warm_K in inputs/process.csv counts on two sensors"
 Gauge,Master thermometer,thermometer,,Probe body,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,the second one
-Gauge,Shake sensor,probe,,Probe body,acceleration sensor on a board,5,0.05,0.01,"own:mm/s2",,no,"quiet_mms2 in inputs/process.csv: the cell measures only while the shelf is quiet"
+Gauge,Shake sensor,probe,,Shake sensor,acceleration sensor on a board,5,0.05,0.01,"own:mm/s2",,no,"quiet_mms2 in inputs/process.csv: the cell measures only while the shelf is quiet"
 Gauge,Work light,lamp,,Housing roof,LED strip 24 V,24,10,0.42,"do:light",dark,no,window in the hatch
 Motors,Laser limit resistor,other,,Laser source,two resistors of 374 ohm,10,0.1,0.02,none,,no,"both between the power input of the source and its zero. The output gives 20 mA at most: that is 3.74 V or 299 W of 800 W, whatever the program says. If one breaks off, 598 W are possible"
 Motors,Press heater relay,other,,control,electronic relay 100 V 40 A,48,8,8.4,"do:heat, on and off every two seconds",off,no,"sets the heat of the four press heaters. The contactors only stop it"

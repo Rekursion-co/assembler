@@ -45,7 +45,7 @@ press_steel,2600,N/mm2,"cutting pressure of plain steel at 0.08 mm of feed"
 press_alu,900,N/mm2,"the same for aluminium 6082"
 speed_steel,120,m/min,carbide in plain steel
 speed_alu,250,m/min,carbide in aluminium
-unit_people_min,60,min,"a person puts one linear unit together: 40 parts, 22 screws, nut cast, preload set. Guess, trial P21 measures it"
+unit_people_min,60,min,"a person puts one linear unit together: 40 parts, 21 screws, nut cast, preload set. Guess, trial P21 measures it"
 unit_mill_min,35,min,"base, blocks and carriage of one unit in the mill cell. Guess"
 nut_people_min,20,min,"a person casts the nut of one loose screw and fits it. Guess"
 outside_usd,45,US$,"a turned part too thick for the cell, from a workshop outside. Guess"

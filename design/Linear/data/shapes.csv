@@ -54,7 +54,9 @@ no,name,what,shape,x0,y0,z0,x1,y1,z1,r,inner
 13,Carriage,add,box,48,-22,18.6,118,22,44.5,0,0
 13,Carriage,add,box,69,-13,11,97,13,18.6,0,0
 13,Carriage,cut,rod,47,0,23,119,0,23,5.7,0
-13,Carriage,cut,rod,68.5,0,23,97.5,0,23,8,0
+13,Carriage,cut,rod,47,0,23,97.5,0,23,8,0
+13,Carriage,cut,rod,47,-11,33,50.5,-11,33,3.5,0
+13,Carriage,cut,rod,47,11,33,50.5,11,33,3.5,0
 13,Carriage,cut,rod,68,-15,34,68,-15,45,2.1,0
 13,Carriage,cut,rod,68,15,34,68,15,45,2.1,0
 13,Carriage,cut,rod,98,-15,34,98,-15,45,2.1,0

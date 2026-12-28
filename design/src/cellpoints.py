@@ -22,9 +22,10 @@ SHAPE = re.compile(
 ISO4762 = 5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100
 CLAMPED = re.compile(r'\bclamped( round| on the shafts?| in its bore)?$')  # the friction of a bore holds it
 RING = np.radians(np.arange(0, 360, 15) + 2)
+FINE = np.radians(np.arange(0, 360, 0.5))  # finds a slit of 1 mm
 
 
-def ring(k, c, r, t):
+def ring(k, c, r, t, RING=RING):
     """Points on a circle of radius r round the axis k through c, at the height t."""
     i, j = [v for v in range(3) if v != k]
     P = np.zeros((len(RING), 3))
@@ -407,7 +408,7 @@ def look(cell, R, free, why, solid):
                 blind.append(
                     len(way) > 0 and p.has(np.concatenate([ring(h.k, h.c, h.d / 2 - 0.3, v) for v in way])).any()
                 )
-            if all(blind):
+            if all(blind) and not h.near.startswith('groove'):  # a groove is turned from inside
                 add(
                     'bore closed at both ends',
                     [p.name],
@@ -421,7 +422,7 @@ def look(cell, R, free, why, solid):
                 steps = np.arange(h.a + 0.5, h.b, 1.0)
                 if not any(q.has(ring(h.k, h.c, h.d / 2 - 1, v)).all() for v in steps):  # it is not in this bore
                     continue
-                if all(p.has(ring(h.k, h.c, h.d / 2 + 0.3, v)).all() for v in steps):
+                if all(p.has(ring(h.k, h.c, h.d / 2 + 0.3, v, FINE)).all() for v in steps):
                     add(
                         'clamp without a slit',
                         [p.name, other],
@@ -593,6 +594,19 @@ def apart(a, b):
     return abs(a.c[k] - b.c[k]) - (a.d + b.d) / 2
 
 
+def drilled(p, q, k, side):
+    """Has a drill along k taken this corner of the pocket away?"""
+    at = {v: (q['lo'] if s < 0 else q['hi'])[v] for v, s in side.items()}
+    return any(
+        c.rod
+        and c.k == k
+        and math.hypot(*(c.c[v] - at[v] for v in at)) < c.r - 0.05
+        and c.lo[k] < q['lo'][k] + 0.1
+        and c.hi[k] > q['hi'][k] - 0.1
+        for c in p.cut
+    )
+
+
 def pocket(cell, p, q, add):
     """Which way a cutter gets into it, and how round its corners may be."""
     size = q['hi'] - q['lo']
@@ -621,6 +635,7 @@ def pocket(cell, p, q, add):
     for k, w in wide:
         i, j = [v for v in range(3) if v != k]
         corners = [(s, t) for s in (-1, 1) for t in (-1, 1) if q['wall'][i, s] >= 0.3 and q['wall'][j, t] >= 0.3]
+        corners = [c for c in corners if not drilled(p, q, k, {i: c[0], j: c[1]})]
         deep = size[k] if corners else 0
         if best is None or deep < best[0]:
             best = deep, k, w, corners

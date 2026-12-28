@@ -19,82 +19,92 @@ M5,25,5495.0,2423.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M5,25,5495.0,2521.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M5,25,5495.0,2619.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
 M5,25,5495.0,2717.0,1403.0,0 0 1,5,Tool plate + Tool plate rib 2
-M4,20,4765.0,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,4891.5,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5018.0,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5144.5,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5271.0,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5397.5,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5524.0,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5650.5,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5777.0,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,5903.5,2775.0,1526.0,0 0 -1,9,Bed rail + Rail seat + Bed
-M4,20,4765.0,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,4891.5,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5018.0,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5144.5,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5271.0,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5397.5,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5524.0,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5650.5,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5777.0,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M4,20,5903.5,2915.0,1526.0,0 0 -1,9,Bed rail 2 + Rail seat 2 + Bed
-M6,16,4704.0,2812.0,1455.0,1 0 0,8,X motor plate + Bed web left
-M6,16,4704.0,2812.0,1485.0,1 0 0,8,X motor plate + Bed web left
-M6,16,4704.0,2878.0,1455.0,1 0 0,8,X motor plate + Bed web left
-M6,16,4704.0,2878.0,1485.0,1 0 0,8,X motor plate + Bed web left
-M5,20,4716.0,2821.43,1497.43,-1 0 0,2,X motor plate + X motor
-M5,20,4716.0,2821.43,1544.57,-1 0 0,2,X motor plate + X motor
-M5,20,4716.0,2868.57,1497.43,-1 0 0,2,X motor plate + X motor
-M5,20,4716.0,2868.57,1544.57,-1 0 0,2,X motor plate + X motor
-M4,40,4752.0,2825.0,1537.0,0 0 -1,0,X bearing block + Bed
-M4,40,4752.0,2865.0,1537.0,0 0 -1,0,X bearing block + Bed
-M4,40,5922.0,2825.0,1537.0,0 0 -1,0,X bearing block 2 + Bed
-M4,40,5922.0,2865.0,1537.0,0 0 -1,0,X bearing block 2 + Bed
-M4,12,5282.0,2762.0,1553.0,0 0 -1,6,Carriage + Carriage block
-M4,12,5282.0,2788.0,1553.0,0 0 -1,6,Carriage + Carriage block
-M4,12,5308.0,2762.0,1553.0,0 0 -1,6,Carriage + Carriage block
-M4,12,5308.0,2788.0,1553.0,0 0 -1,6,Carriage + Carriage block
-M4,12,5402.0,2762.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
-M4,12,5402.0,2788.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
-M4,12,5428.0,2762.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
-M4,12,5428.0,2788.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
-M4,12,5282.0,2902.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
-M4,12,5282.0,2928.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
-M4,12,5308.0,2902.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
-M4,12,5308.0,2928.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
-M4,12,5402.0,2902.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
-M4,12,5402.0,2928.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
-M4,12,5428.0,2902.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
-M4,12,5428.0,2928.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
-M4,20,5351.0,2826.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,20,5377.0,2826.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,20,5351.0,2864.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,20,5377.0,2864.0,1553.0,0 0 -1,6,Carriage + X nut housing
-M4,16,5335.0,2830.0,1521.0,1 0 0,0.0,X nut + X nut housing
-M4,16,5335.0,2860.0,1521.0,1 0 0,0.0,X nut + X nut housing
-M6,30,5285.0,2795.0,1539.0,0 0 1,2,Carriage + Column
-M6,30,5310.0,2795.0,1539.0,0 0 1,2,Carriage + Column
-M6,30,5400.0,2795.0,1539.0,0 0 1,2,Carriage + Column
-M6,30,5425.0,2795.0,1539.0,0 0 1,2,Carriage + Column
+M4,16,4767.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,4887.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5007.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5127.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5247.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5367.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5427.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5547.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5667.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5787.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,5907.5,2770.0,1526.0,0 0 -1,5.3,Bed rail + Rail seat
+M4,16,4767.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,4887.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5007.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5127.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5247.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5367.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5427.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5547.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5667.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5787.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M4,16,5907.5,2920.0,1526.0,0 0 -1,5.3,Bed rail 2 + Rail seat 2
+M6,16,4704.0,2845.0,1455.0,1 0 0,8,X motor plate + Bed web left
+M6,16,4704.0,2845.0,1485.0,1 0 0,8,X motor plate + Bed web left
+M6,16,4704.0,2911.0,1455.0,1 0 0,8,X motor plate + Bed web left
+M6,16,4704.0,2911.0,1485.0,1 0 0,8,X motor plate + Bed web left
+M5,16,4716.0,2854.43,1497.43,-1 0 0,5,X motor plate + X motor
+M5,16,4716.0,2854.43,1544.57,-1 0 0,5,X motor plate + X motor
+M5,16,4716.0,2901.57,1497.43,-1 0 0,5,X motor plate + X motor
+M5,16,4716.0,2901.57,1544.57,-1 0 0,5,X motor plate + X motor
+M4,40,4752.0,2852.0,1537.0,0 0 -1,0,X bearing block + Bed
+M4,40,4752.0,2904.0,1537.0,0 0 -1,0,X bearing block + Bed
+M3,10,4767.0,2859.5,1515.0,-1 0 0,3,X bearing cover + X bearing block
+M3,10,4767.0,2859.5,1527.0,-1 0 0,3,X bearing cover + X bearing block
+M3,10,4767.0,2896.5,1515.0,-1 0 0,3,X bearing cover + X bearing block
+M3,10,4767.0,2896.5,1527.0,-1 0 0,3,X bearing cover + X bearing block
+M4,40,5922.0,2852.0,1537.0,0 0 -1,0,X bearing block 2 + Bed
+M4,40,5922.0,2904.0,1537.0,0 0 -1,0,X bearing block 2 + Bed
+M4,12,5282.0,2757.0,1553.0,0 0 -1,6,Carriage + Carriage block
+M4,12,5282.0,2783.0,1553.0,0 0 -1,6,Carriage + Carriage block
+M4,12,5308.0,2757.0,1553.0,0 0 -1,6,Carriage + Carriage block
+M4,12,5308.0,2783.0,1553.0,0 0 -1,6,Carriage + Carriage block
+M4,12,5402.0,2757.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
+M4,12,5402.0,2783.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
+M4,12,5428.0,2757.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
+M4,12,5428.0,2783.0,1553.0,0 0 -1,6,Carriage + Carriage block 2
+M4,12,5282.0,2907.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
+M4,12,5282.0,2933.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
+M4,12,5308.0,2907.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
+M4,12,5308.0,2933.0,1553.0,0 0 -1,6,Carriage + Carriage block 3
+M4,12,5402.0,2907.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
+M4,12,5402.0,2933.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
+M4,12,5428.0,2907.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
+M4,12,5428.0,2933.0,1553.0,0 0 -1,6,Carriage + Carriage block 4
+M4,20,5351.0,2861.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M4,20,5377.0,2861.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M4,20,5351.0,2895.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M4,20,5377.0,2895.0,1553.0,0 0 -1,6,Carriage + X nut housing
+M4,16,5335.0,2863.0,1521.0,1 0 0,0.0,X nut + X nut housing
+M4,16,5335.0,2893.0,1521.0,1 0 0,0.0,X nut + X nut housing
+M4,30,4802.75,2805.9,1528.0,0 0 -1,1,X scale + Bed
+M4,30,5862.75,2805.9,1528.0,0 0 -1,1,X scale + Bed
+M4,30,5321.0,2842.9,1553.0,0 0 -1,6,Carriage + X scale arm + X reading head
+M4,30,5389.0,2842.9,1553.0,0 0 -1,6,Carriage + X scale arm + X reading head
+M6,30,5289.0,2798.0,1539.0,0 0 1,6,Carriage + Column
+M6,30,5320.0,2798.0,1539.0,0 0 1,6,Carriage + Column
+M6,30,5390.0,2798.0,1539.0,0 0 1,6,Carriage + Column
+M6,30,5421.0,2798.0,1539.0,0 0 1,6,Carriage + Column
 M6,30,5289.0,2785.0,1600.0,0 1 0,7,Column + Column rib
 M6,30,5289.0,2785.0,1690.0,0 1 0,7,Column + Column rib
 M6,30,5289.0,2785.0,1780.0,0 1 0,7,Column + Column rib
-M6,30,5289.0,2900.0,1539.0,0 0 1,2,Carriage + Column rib
-M4,25,5300.0,2770.0,1576.0,0 1 0,9,Column rail + Column
-M4,25,5300.0,2770.0,1631.0,0 1 0,9,Column rail + Column
-M4,25,5300.0,2770.0,1686.0,0 1 0,9,Column rail + Column
-M4,25,5300.0,2770.0,1741.0,0 1 0,9,Column rail + Column
-M4,25,5300.0,2770.0,1796.0,0 1 0,9,Column rail + Column
+M6,30,5289.0,2880.0,1539.0,0 0 1,6,Carriage + Column rib
+M4,25,5300.0,2770.0,1566.0,0 1 0,5.3,Column rail + Column
+M4,25,5300.0,2770.0,1626.0,0 1 0,5.3,Column rail + Column
+M4,25,5300.0,2770.0,1686.0,0 1 0,5.3,Column rail + Column
+M4,25,5300.0,2770.0,1746.0,0 1 0,5.3,Column rail + Column
+M4,25,5300.0,2770.0,1806.0,0 1 0,5.3,Column rail + Column
 M6,30,5421.0,2785.0,1600.0,0 1 0,7,Column + Column rib 2
 M6,30,5421.0,2785.0,1690.0,0 1 0,7,Column + Column rib 2
 M6,30,5421.0,2785.0,1780.0,0 1 0,7,Column + Column rib 2
-M6,30,5421.0,2900.0,1539.0,0 0 1,2,Carriage + Column rib 2
-M4,25,5410.0,2770.0,1576.0,0 1 0,9,Column rail 2 + Column
-M4,25,5410.0,2770.0,1631.0,0 1 0,9,Column rail 2 + Column
-M4,25,5410.0,2770.0,1686.0,0 1 0,9,Column rail 2 + Column
-M4,25,5410.0,2770.0,1741.0,0 1 0,9,Column rail 2 + Column
-M4,25,5410.0,2770.0,1796.0,0 1 0,9,Column rail 2 + Column
+M6,30,5421.0,2880.0,1539.0,0 0 1,6,Carriage + Column rib 2
+M4,25,5410.0,2770.0,1566.0,0 1 0,5.3,Column rail 2 + Column
+M4,25,5410.0,2770.0,1626.0,0 1 0,5.3,Column rail 2 + Column
+M4,25,5410.0,2770.0,1686.0,0 1 0,5.3,Column rail 2 + Column
+M4,25,5410.0,2770.0,1746.0,0 1 0,5.3,Column rail 2 + Column
+M4,25,5410.0,2770.0,1806.0,0 1 0,5.3,Column rail 2 + Column
 M4,12,5287.0,2745.0,1707.0,0 1 0,5,Z slide + Z block
 M4,12,5287.0,2745.0,1733.0,0 1 0,5,Z slide + Z block
 M4,12,5313.0,2745.0,1707.0,0 1 0,5,Z slide + Z block
@@ -123,104 +133,124 @@ M3,10,5339.5,2811.5,1573.0,0 0 1,0,Z motor plate + Z motor
 M3,10,5339.5,2842.5,1573.0,0 0 1,0,Z motor plate + Z motor
 M3,10,5370.5,2811.5,1573.0,0 0 1,0,Z motor plate + Z motor
 M3,10,5370.5,2842.5,1573.0,0 0 1,0,Z motor plate + Z motor
-M5,25,5339.0,2620.0,1776.0,0 0 -1,5,Y base plate + Y bearing block
-M5,25,5371.0,2620.0,1776.0,0 0 -1,5,Y base plate + Y bearing block
-M5,25,5339.0,2181.0,1776.0,0 0 -1,5,Y base plate + Y bearing block 2
-M5,25,5371.0,2181.0,1776.0,0 0 -1,5,Y base plate + Y bearing block 2
-M4,20,5338.85,2654.0,1776.0,0 0 -1,4,Y base plate + Y motor plate
-M4,20,5371.15,2654.0,1776.0,0 0 -1,4,Y base plate + Y motor plate
+M5,25,5338.5,2620.0,1776.0,0 0 -1,5,Y base plate + Y bearing block
+M5,25,5371.5,2620.0,1776.0,0 0 -1,5,Y base plate + Y bearing block
+M5,25,5338.5,2181.0,1776.0,0 0 -1,5,Y base plate + Y bearing block 2
+M5,25,5371.5,2181.0,1776.0,0 0 -1,5,Y base plate + Y bearing block 2
+M4,20,5338.85,2653.4,1776.0,0 0 -1,4,Y base plate + Y motor plate
+M4,20,5371.15,2653.4,1776.0,0 0 -1,4,Y base plate + Y motor plate
 M3,12,5339.5,2650.0,1733.0,0 1 0,0.0,Y motor plate + Y motor
 M3,12,5370.5,2650.0,1733.0,0 1 0,0.0,Y motor plate + Y motor
+M3,10,5317.0,2605.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
 M4,20,5317.0,2599.0,1776.0,0 0 -1,4,Y base plate + Y rail bar
-M3,10,5317.0,2593.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
-M4,20,5317.0,2516.4,1776.0,0 0 -1,4,Y base plate + Y rail bar
-M3,10,5317.0,2522.4,1738.0,0 0 1,4.5,Y rail + Y rail bar
-M4,20,5317.0,2433.8,1776.0,0 0 -1,4,Y base plate + Y rail bar
-M3,10,5317.0,2439.8,1738.0,0 0 1,4.5,Y rail + Y rail bar
-M4,20,5317.0,2351.2,1776.0,0 0 -1,4,Y base plate + Y rail bar
-M3,10,5317.0,2357.2,1738.0,0 0 1,4.5,Y rail + Y rail bar
-M4,20,5317.0,2268.6,1776.0,0 0 -1,4,Y base plate + Y rail bar
-M3,10,5317.0,2274.6,1738.0,0 0 1,4.5,Y rail + Y rail bar
+M3,10,5317.0,2530.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
+M4,20,5317.0,2536.0,1776.0,0 0 -1,4,Y base plate + Y rail bar
+M3,10,5317.0,2455.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
+M4,20,5317.0,2461.0,1776.0,0 0 -1,4,Y base plate + Y rail bar
+M3,10,5317.0,2405.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
+M4,20,5317.0,2411.0,1776.0,0 0 -1,4,Y base plate + Y rail bar
+M3,10,5317.0,2330.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
+M4,20,5317.0,2336.0,1776.0,0 0 -1,4,Y base plate + Y rail bar
+M3,10,5317.0,2255.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
+M4,20,5317.0,2261.0,1776.0,0 0 -1,4,Y base plate + Y rail bar
+M3,10,5317.0,2180.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
 M4,20,5317.0,2186.0,1776.0,0 0 -1,4,Y base plate + Y rail bar
-M3,10,5317.0,2192.0,1738.0,0 0 1,4.5,Y rail + Y rail bar
 M3,10,5307.0,2593.0,1723.0,0 0 1,3.4,Y carriage + Y block
+M3,10,5327.0,2593.0,1723.0,0 0 1,3.4,Y carriage + Y block
+M3,10,5307.0,2573.0,1723.0,0 0 1,3.4,Y carriage + Y block
 M3,10,5327.0,2573.0,1723.0,0 0 1,3.4,Y carriage + Y block
 M3,10,5307.0,2547.0,1723.0,0 0 1,3.4,Y carriage + Y block 2
+M3,10,5327.0,2547.0,1723.0,0 0 1,3.4,Y carriage + Y block 2
+M3,10,5307.0,2527.0,1723.0,0 0 1,3.4,Y carriage + Y block 2
 M3,10,5327.0,2527.0,1723.0,0 0 1,3.4,Y carriage + Y block 2
+M3,10,5393.0,2605.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
 M4,20,5393.0,2599.0,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
-M3,10,5393.0,2593.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
-M4,20,5393.0,2516.4,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
-M3,10,5393.0,2522.4,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
-M4,20,5393.0,2433.8,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
-M3,10,5393.0,2439.8,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
-M4,20,5393.0,2351.2,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
-M3,10,5393.0,2357.2,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
-M4,20,5393.0,2268.6,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
-M3,10,5393.0,2274.6,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
+M3,10,5393.0,2530.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
+M4,20,5393.0,2536.0,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
+M3,10,5393.0,2455.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
+M4,20,5393.0,2461.0,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
+M3,10,5393.0,2405.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
+M4,20,5393.0,2411.0,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
+M3,10,5393.0,2330.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
+M4,20,5393.0,2336.0,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
+M3,10,5393.0,2255.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
+M4,20,5393.0,2261.0,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
+M3,10,5393.0,2180.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
 M4,20,5393.0,2186.0,1776.0,0 0 -1,4,Y base plate + Y rail bar 2
-M3,10,5393.0,2192.0,1738.0,0 0 1,4.5,Y rail 2 + Y rail bar 2
 M3,10,5383.0,2593.0,1723.0,0 0 1,3.4,Y carriage + Y block 3
+M3,10,5403.0,2593.0,1723.0,0 0 1,3.4,Y carriage + Y block 3
+M3,10,5383.0,2573.0,1723.0,0 0 1,3.4,Y carriage + Y block 3
 M3,10,5403.0,2573.0,1723.0,0 0 1,3.4,Y carriage + Y block 3
 M3,10,5383.0,2547.0,1723.0,0 0 1,3.4,Y carriage + Y block 4
+M3,10,5403.0,2547.0,1723.0,0 0 1,3.4,Y carriage + Y block 4
+M3,10,5383.0,2527.0,1723.0,0 0 1,3.4,Y carriage + Y block 4
 M3,10,5403.0,2527.0,1723.0,0 0 1,3.4,Y carriage + Y block 4
-M5,16,5339.0,2581.0,1748.5,0 -1 0,0.0,Y nut + Y nut housing
+M4,16,5339.0,2581.0,1748.5,0 -1 0,0.0,Y nut + Y nut housing
 M4,16,5339.0,2567.0,1723.0,0 0 1,4,Y carriage + Y nut housing
 M4,16,5339.0,2549.0,1723.0,0 0 1,4,Y carriage + Y nut housing
-M5,16,5371.0,2581.0,1748.5,0 -1 0,0.0,Y nut + Y nut housing
+M4,16,5371.0,2581.0,1748.5,0 -1 0,0.0,Y nut + Y nut housing
 M4,16,5371.0,2567.0,1723.0,0 0 1,4,Y carriage + Y nut housing
 M4,16,5371.0,2549.0,1723.0,0 0 1,4,Y carriage + Y nut housing
 M5,30,5306.0,2757.0,1697.0,0 -1 0,5,Z slide + Arm rib
 M5,30,5306.0,2757.0,1752.0,0 -1 0,5,Z slide + Arm rib
 M5,30,5306.0,2757.0,1806.0,0 -1 0,5,Z slide + Arm rib
-M4,30,5306.0,2200.0,1764.0,0 0 1,2,Y base plate + Arm rib
-M4,30,5306.0,2286.0,1764.0,0 0 1,2,Y base plate + Arm rib
-M4,30,5306.0,2372.0,1764.0,0 0 1,2,Y base plate + Arm rib
-M4,30,5306.0,2458.0,1764.0,0 0 1,2,Y base plate + Arm rib
-M4,30,5306.0,2544.0,1764.0,0 0 1,2,Y base plate + Arm rib
-M4,30,5306.0,2630.0,1764.0,0 0 1,2,Y base plate + Arm rib
+M4,30,5306.0,2200.0,1764.0,0 0 1,4,Y base plate + Arm rib
+M4,30,5306.0,2286.0,1764.0,0 0 1,4,Y base plate + Arm rib
+M4,30,5306.0,2372.0,1764.0,0 0 1,4,Y base plate + Arm rib
+M4,30,5306.0,2458.0,1764.0,0 0 1,4,Y base plate + Arm rib
+M4,30,5306.0,2544.0,1764.0,0 0 1,4,Y base plate + Arm rib
+M4,30,5306.0,2630.0,1764.0,0 0 1,4,Y base plate + Arm rib
 M5,30,5404.0,2757.0,1697.0,0 -1 0,5,Z slide + Arm rib 2
 M5,30,5404.0,2757.0,1752.0,0 -1 0,5,Z slide + Arm rib 2
 M5,30,5404.0,2757.0,1806.0,0 -1 0,5,Z slide + Arm rib 2
-M4,30,5404.0,2200.0,1764.0,0 0 1,2,Y base plate + Arm rib 2
-M4,30,5404.0,2286.0,1764.0,0 0 1,2,Y base plate + Arm rib 2
-M4,30,5404.0,2372.0,1764.0,0 0 1,2,Y base plate + Arm rib 2
-M4,30,5404.0,2458.0,1764.0,0 0 1,2,Y base plate + Arm rib 2
-M4,30,5404.0,2544.0,1764.0,0 0 1,2,Y base plate + Arm rib 2
-M4,30,5404.0,2630.0,1764.0,0 0 1,2,Y base plate + Arm rib 2
-M4,20,5301.0,2195.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M4,20,5301.0,2270.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M4,20,5301.0,2345.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M4,20,5301.0,2420.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M4,20,5301.0,2495.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M4,20,5301.0,2570.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M4,20,5301.0,2645.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M4,20,5301.0,2720.0,1812.0,1 0 0,2,Arm rib + Arm cap
-M3,16,5301.0,2600.0,1779.0,1 0 0,2,Arm rib + Arm floor
-M3,16,5301.0,2650.0,1779.0,1 0 0,2,Arm rib + Arm floor
-M3,16,5301.0,2690.0,1779.0,1 0 0,2,Arm rib + Arm floor
-M4,20,5409.0,2195.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M4,20,5409.0,2270.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M4,20,5409.0,2345.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M4,20,5409.0,2420.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M4,20,5409.0,2495.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M4,20,5409.0,2570.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M4,20,5409.0,2645.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M4,20,5409.0,2720.0,1812.0,-1 0 0,2,Arm rib 2 + Arm cap
-M3,16,5409.0,2600.0,1779.0,-1 0 0,2,Arm rib 2 + Arm floor
-M3,16,5409.0,2650.0,1779.0,-1 0 0,2,Arm rib 2 + Arm floor
-M3,16,5409.0,2690.0,1779.0,-1 0 0,2,Arm rib 2 + Arm floor
-M5,25,5308.0,2522.0,1733.0,0 0 -1,5,Y carriage + Wrist
-M5,25,5308.0,2560.0,1733.0,0 0 -1,5,Y carriage + Wrist
-M5,25,5402.0,2522.0,1733.0,0 0 -1,5,Y carriage + Wrist
-M5,25,5402.0,2560.0,1733.0,0 0 -1,5,Y carriage + Wrist
-M3,12,5243.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
-M3,12,5268.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
-M3,12,5293.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
-M3,12,5318.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
-M3,12,5392.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
-M3,12,5417.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
-M3,12,5442.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
-M3,12,5467.0,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M4,30,5404.0,2200.0,1764.0,0 0 1,4,Y base plate + Arm rib 2
+M4,30,5404.0,2286.0,1764.0,0 0 1,4,Y base plate + Arm rib 2
+M4,30,5404.0,2372.0,1764.0,0 0 1,4,Y base plate + Arm rib 2
+M4,30,5404.0,2458.0,1764.0,0 0 1,4,Y base plate + Arm rib 2
+M4,30,5404.0,2544.0,1764.0,0 0 1,4,Y base plate + Arm rib 2
+M4,30,5404.0,2630.0,1764.0,0 0 1,4,Y base plate + Arm rib 2
+M4,20,5301.0,2195.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M4,20,5301.0,2270.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M4,20,5301.0,2345.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M4,20,5301.0,2420.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M4,20,5301.0,2495.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M4,20,5301.0,2570.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M4,20,5301.0,2645.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M4,20,5301.0,2720.0,1811.5,1 0 0,2,Arm rib + Arm cap
+M3,16,5301.0,2600.0,1779.8,1 0 0,2,Arm rib + Arm floor
+M3,16,5301.0,2650.0,1779.8,1 0 0,2,Arm rib + Arm floor
+M3,16,5301.0,2690.0,1779.8,1 0 0,2,Arm rib + Arm floor
+M4,20,5409.0,2195.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M4,20,5409.0,2270.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M4,20,5409.0,2345.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M4,20,5409.0,2420.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M4,20,5409.0,2495.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M4,20,5409.0,2570.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M4,20,5409.0,2645.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M4,20,5409.0,2720.0,1811.5,-1 0 0,2,Arm rib 2 + Arm cap
+M3,16,5409.0,2600.0,1779.8,-1 0 0,2,Arm rib 2 + Arm floor
+M3,16,5409.0,2650.0,1779.8,-1 0 0,2,Arm rib 2 + Arm floor
+M3,16,5409.0,2690.0,1779.8,-1 0 0,2,Arm rib 2 + Arm floor
+M4,16,5417.0,2181.0,1770.0,-1 0 0,4,Y scale foot + Y base plate
+M4,16,5417.0,2192.0,1770.0,-1 0 0,4,Y scale foot + Y base plate
+M3,20,5433.0,2172.5,1748.5,-1 0 0,3,Y scale + Y scale foot
+M4,16,5417.0,2608.0,1770.0,-1 0 0,4,Y scale foot 2 + Y base plate
+M4,16,5417.0,2619.0,1770.0,-1 0 0,4,Y scale foot 2 + Y base plate
+M3,20,5433.0,2627.5,1748.5,-1 0 0,3,Y scale + Y scale foot 2
+M4,30,5432.0,2532.0,1728.4,-1 0 0,0.0,Y reading head + Y head block + Y carriage
+M4,30,5432.0,2588.0,1728.4,-1 0 0,0.0,Y reading head + Y head block + Y carriage
+M5,45,5308.0,2560.0,1681.0,0 0 1,5,Wrist + Y carriage
+M5,45,5402.0,2560.0,1681.0,0 0 1,5,Wrist + Y carriage
+M5,45,5317.0,2519.5,1681.0,0 0 1,5,Wrist + Y carriage
+M5,45,5393.0,2519.5,1681.0,0 0 1,5,Wrist + Y carriage
+M3,12,5242.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,12,5267.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,12,5292.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,12,5317.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,12,5392.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,12,5417.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,12,5442.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
+M3,12,5467.5,2560.0,1661.0,0 0 1,4.5,Jaw rail + Gripper plate
 M3,16,5480.0,2547.0,1674.0,-1 0 0,2,Grip motor plate + Gripper plate
 M3,16,5480.0,2567.0,1674.0,-1 0 0,2,Grip motor plate + Gripper plate
 M3,8,5480.0,2570.5,1715.5,-1 0 0,0,Grip motor plate + Grip motor
@@ -229,14 +259,14 @@ M3,10,5444.35,2550.0,1646.0,0 0 1,3.4,Jaw carrier + Jaw block
 M3,10,5444.35,2570.0,1646.0,0 0 1,3.4,Jaw carrier + Jaw block
 M3,10,5459.35,2550.0,1646.0,0 0 1,3.4,Jaw carrier + Jaw block
 M3,10,5459.35,2570.0,1646.0,0 0 1,3.4,Jaw carrier + Jaw block
-M4,16,5443.0,2555.5,1656.0,0 0 -1,4,Jaw carrier + Jaw
-M4,16,5443.0,2564.5,1656.0,0 0 -1,4,Jaw carrier + Jaw
+M4,12,5455.9,2550.0,1639.0,-1 0 0,2.5,Jaw carrier + Jaw
+M4,12,5455.9,2574.0,1639.0,-1 0 0,2.5,Jaw carrier + Jaw
 M3,10,5250.65,2550.0,1646.0,0 0 1,3.4,Jaw carrier 2 + Jaw block 2
 M3,10,5250.65,2570.0,1646.0,0 0 1,3.4,Jaw carrier 2 + Jaw block 2
 M3,10,5265.65,2550.0,1646.0,0 0 1,3.4,Jaw carrier 2 + Jaw block 2
 M3,10,5265.65,2570.0,1646.0,0 0 1,3.4,Jaw carrier 2 + Jaw block 2
-M4,16,5267.0,2555.5,1656.0,0 0 -1,4,Jaw carrier 2 + Jaw 2
-M4,16,5267.0,2564.5,1656.0,0 0 -1,4,Jaw carrier 2 + Jaw 2
+M4,12,5254.1,2550.0,1639.0,1 0 0,2.5,Jaw carrier 2 + Jaw 2
+M4,12,5254.1,2574.0,1639.0,1 0 0,2.5,Jaw carrier 2 + Jaw 2
 M5,25,4813.5,2180.0,1439.0,0 0 -1,5,Dock in + Dock leg in
 M5,25,4913.5,2180.0,1439.0,0 0 -1,5,Dock in + Dock leg in
 M5,25,4813.5,2652.0,1439.0,0 0 -1,5,Dock in + Dock leg in 2
@@ -250,14 +280,20 @@ M5,25,5445.0,2410.0,1403.0,0 0 1,5,Tool plate + Master stand
 M5,25,5445.0,2510.0,1403.0,0 0 1,5,Tool plate + Master stand
 M5,20,5510.0,2465.0,1403.0,0 0 1,5,Tool plate + Cutter stand
 M5,20,5550.0,2465.0,1403.0,0 0 1,5,Tool plate + Cutter stand
-M3,12,5530.0,2431.0,1430.0,0 1 0,4.5,Cutter rail + Cutter stand
-M3,12,5530.0,2431.0,1470.0,0 1 0,4.5,Cutter rail + Cutter stand
-M3,10,5520.0,2418.0,1440.85,0 1 0,3.4,Cutter holder + Cutter block
-M3,10,5540.0,2418.0,1440.85,0 1 0,3.4,Cutter holder + Cutter block
-M3,12,5517.5,2387.5,1460.0,0 0 -1,0,Cutter holder + Cutter motor
-M3,12,5542.5,2387.5,1460.0,0 0 -1,0,Cutter holder + Cutter motor
-M4,20,5619.4,2184.4,1403.0,0 0 1,4,Tool plate + Brush stand
-M4,20,5660.6,2225.6,1403.0,0 0 1,4,Tool plate + Brush stand
+M3,12,5530.0,2431.0,1421.0,0 1 0,4.5,Cutter rail + Cutter stand
+M3,12,5530.0,2431.0,1471.0,0 1 0,4.5,Cutter rail + Cutter stand
+M3,8,5520.0,2418.0,1433.5,0 1 0,3.4,Cutter holder + Cutter block
+M3,8,5520.0,2418.0,1448.5,0 1 0,3.4,Cutter holder + Cutter block
+M3,8,5540.0,2418.0,1433.5,0 1 0,3.4,Cutter holder + Cutter block
+M3,8,5540.0,2418.0,1448.5,0 1 0,3.4,Cutter holder + Cutter block
+M3,10,5517.5,2387.5,1460.0,0 0 -1,3,Cutter holder + Cutter motor
+M3,10,5542.5,2387.5,1460.0,0 0 -1,3,Cutter holder + Cutter motor
+M4,20,5618.6,2183.6,1403.0,0 0 1,4,Tool plate + Brush stand
+M4,20,5661.4,2226.4,1403.0,0 0 1,4,Tool plate + Brush stand
+M3,10,5627.5,2192.5,1452.0,0 0 -1,3,Brush stand + Brush motor
+M3,10,5627.5,2217.5,1452.0,0 0 -1,3,Brush stand + Brush motor
+M3,10,5652.5,2192.5,1452.0,0 0 -1,3,Brush stand + Brush motor
+M3,10,5652.5,2217.5,1452.0,0 0 -1,3,Brush stand + Brush motor
 M6,25,5787.0,2197.0,1403.0,0 0 1,6,Tool plate + Turner block
 M6,25,5817.0,2197.0,1403.0,0 0 1,6,Tool plate + Turner block
 M4,16,5784.0,2169.0,1440.0,0 1 0,4,Turner plate + Turner block
@@ -274,54 +310,94 @@ M5,25,5930.0,2415.0,1403.0,0 0 1,5,Tool plate + Side wall
 M5,25,5930.0,2515.0,1403.0,0 0 1,5,Tool plate + Side wall
 M5,25,5930.0,2615.0,1403.0,0 0 1,5,Tool plate + Side wall
 M5,25,5930.0,2715.0,1403.0,0 0 1,5,Tool plate + Side wall
-M3,12,5916.0,2222.0,1525.0,1 0 0,4.5,Pad rail + Side wall
-M3,12,5916.0,2307.0,1525.0,1 0 0,4.5,Pad rail + Side wall
-M3,12,5916.0,2392.0,1525.0,1 0 0,4.5,Pad rail + Side wall
-M3,12,5916.0,2477.0,1525.0,1 0 0,4.5,Pad rail + Side wall
-M3,12,5916.0,2562.0,1525.0,1 0 0,4.5,Pad rail + Side wall
-M3,12,5916.0,2647.0,1525.0,1 0 0,4.5,Pad rail + Side wall
-M3,12,5916.0,2732.0,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2227.5,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2302.5,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2377.5,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2452.5,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2502.5,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2577.5,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2652.5,1525.0,1 0 0,4.5,Pad rail + Side wall
+M3,12,5916.0,2727.5,1525.0,1 0 0,4.5,Pad rail + Side wall
 M3,10,5900.0,2708.7,1515.0,1 0 0,4,Pad carriage + Pad block
 M3,10,5900.0,2708.7,1535.0,1 0 0,4,Pad carriage + Pad block
 M3,10,5900.0,2728.7,1515.0,1 0 0,4,Pad carriage + Pad block
 M3,10,5900.0,2728.7,1535.0,1 0 0,4,Pad carriage + Pad block
 M4,25,5911.0,2736.2,1494.0,-1 0 0,2,Pad carriage + Pad arm
 M4,25,5911.0,2736.2,1504.0,-1 0 0,2,Pad carriage + Pad arm
-M4,25,5936.0,2218.0,1441.0,-1 0 0,3,Side wall + Pad screw block
-M4,25,5936.0,2218.0,1459.0,-1 0 0,3,Side wall + Pad screw block
-M4,25,5936.0,2736.0,1441.0,-1 0 0,3,Side wall + Pad screw block 2
-M4,25,5936.0,2736.0,1459.0,-1 0 0,3,Side wall + Pad screw block 2
+M4,20,5936.0,2218.5,1441.0,-1 0 0,3,Side wall + Pad screw block
+M4,20,5936.0,2218.5,1459.0,-1 0 0,3,Side wall + Pad screw block
+M4,20,5936.0,2736.5,1441.0,-1 0 0,3,Side wall + Pad screw block 2
+M4,20,5936.0,2736.5,1459.0,-1 0 0,3,Side wall + Pad screw block 2
+M3,8,5886.5,2190.0,1434.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,8,5886.5,2190.0,1465.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,8,5917.5,2190.0,1434.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,8,5917.5,2190.0,1465.5,0 -1 0,3,Pad motor plate + Pad motor
+M3,16,5390.0,2676.5,1455.0,0 0 -1,0,Hose clip + Tool plate rib
+M3,16,5495.0,2676.5,1455.0,0 0 -1,0,Hose clip 2 + Tool plate rib 2
+M5,12,4741.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin
+M5,12,4986.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 2
+M5,12,5231.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 3
+M5,12,5476.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 4
+M5,12,5721.0,2152.0,1412.0,0 -1 0,0.0,Housing front + Lock bar pin 5
+M3,12,4813.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4813.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge + Hatch + Hinge plate
+M3,12,4845.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4845.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge + Hatch + Hinge plate
+M3,12,4881.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4881.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge + Hatch + Hinge plate
+M3,12,4913.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge + Hinge strip + Housing front + Hinge bar
+M3,12,4913.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge + Hatch + Hinge plate
 M4,10,4791.5,2153.5,1430.0,0 -1 0,1.5,Hatch + Hatch rail
 M4,10,4839.5,2153.5,1433.0,0 -1 0,1.5,Hatch + Hatch rail
 M4,10,4887.5,2153.5,1433.0,0 -1 0,1.5,Hatch + Hatch rail
 M4,10,4935.5,2153.5,1430.0,0 -1 0,1.5,Hatch + Hatch rail
-M3,10,4859.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block
-M3,10,4899.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block
+M3,12,5058.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5058.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
+M3,12,5090.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5090.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
+M3,12,5126.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5126.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
+M3,12,5158.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 2 + Hinge strip 2 + Housing front + Hinge bar 2
+M3,12,5158.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 2 + Hatch 2 + Hinge plate 2
 M4,10,5036.5,2153.5,1430.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
 M4,10,5084.5,2153.5,1433.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
 M4,10,5132.5,2153.5,1433.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
 M4,10,5180.5,2153.5,1430.0,0 -1 0,1.5,Hatch 2 + Hatch rail 2
-M3,10,5104.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 2
-M3,10,5144.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 2
+M3,12,5303.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5303.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
+M3,12,5335.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5335.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
+M3,12,5371.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5371.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
+M3,12,5403.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 3 + Hinge strip 3 + Housing front + Hinge bar 3
+M3,12,5403.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 3 + Hatch 3 + Hinge plate 3
 M4,10,5281.5,2153.5,1430.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
 M4,10,5329.5,2153.5,1433.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
 M4,10,5377.5,2153.5,1433.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
 M4,10,5425.5,2153.5,1430.0,0 -1 0,1.5,Hatch 3 + Hatch rail 3
-M3,10,5349.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 3
-M3,10,5389.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 3
+M3,12,5548.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 4 + Hinge strip 4 + Housing front + Hinge bar 4
+M3,12,5548.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 4 + Hatch 4 + Hinge plate 4
+M3,12,5580.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 4 + Hinge strip 4 + Housing front + Hinge bar 4
+M3,12,5580.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 4 + Hatch 4 + Hinge plate 4
+M3,12,5616.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 4 + Hinge strip 4 + Housing front + Hinge bar 4
+M3,12,5616.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 4 + Hatch 4 + Hinge plate 4
+M3,12,5648.5,2146.5,1807.0,0 1 0,0.0,Hatch hinge 4 + Hinge strip 4 + Housing front + Hinge bar 4
+M3,12,5648.5,2146.5,1794.5,0 1 0,0.0,Hatch hinge 4 + Hatch 4 + Hinge plate 4
 M4,10,5526.5,2153.5,1430.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
 M4,10,5574.5,2153.5,1433.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
 M4,10,5622.5,2153.5,1433.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
 M4,10,5670.5,2153.5,1430.0,0 -1 0,1.5,Hatch 4 + Hatch rail 4
-M3,10,5594.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 4
-M3,10,5634.5,2150.0,1414.0,0 1 0,0.0,Housing front + Contact block 4
-M5,55,4645.0,2150.0,1546.6,0 1 0,0.0,Housing front + Lock spacer + Lock + Lock nut bar
-M5,55,4675.0,2150.0,1546.6,0 1 0,0.0,Housing front + Lock spacer + Lock + Lock nut bar
-M5,55,4645.0,2150.0,1690.6,0 1 0,0.0,Housing front + Lock spacer 2 + Lock + Lock nut bar 2
-M5,55,4675.0,2150.0,1690.6,0 1 0,0.0,Housing front + Lock spacer 2 + Lock + Lock nut bar 2
-M4,8,4667.0,2149.2,1391.0,0 -1 0,2.9,Key arm + Lock bar
-M4,8,4667.0,2149.2,1400.5,0 -1 0,2.9,Key arm + Lock bar
-M4,8,4693.0,2149.2,1391.0,0 -1 0,2.9,Key arm + Lock bar
-M4,8,4693.0,2149.2,1400.5,0 -1 0,2.9,Key arm + Lock bar
-M4,16,4686.5,2144.2,1523.0,0 1 0,0.0,Key arm + Key carrier
-M4,16,4695.5,2144.2,1523.0,0 1 0,0.0,Key arm + Key carrier
+M5,60,4645.0,2150.0,1546.6,0 1 0,0.0,Housing front + Lock spacer + Lock + Lock nut bar
+M5,60,4675.0,2150.0,1546.6,0 1 0,0.0,Housing front + Lock spacer + Lock + Lock nut bar
+M5,60,4645.0,2150.0,1690.6,0 1 0,0.0,Housing front + Lock spacer 2 + Lock + Lock nut bar 2
+M5,60,4675.0,2150.0,1690.6,0 1 0,0.0,Housing front + Lock spacer 2 + Lock + Lock nut bar 2
+M3,8,4669.0,2138.0,1391.3,0 1 0,3,Lock bar + Key arm
+M3,8,4669.0,2138.0,1400.2,0 1 0,3,Lock bar + Key arm
+M3,8,4683.0,2138.0,1391.3,0 1 0,3,Lock bar + Key arm
+M3,8,4683.0,2138.0,1400.2,0 1 0,3,Lock bar + Key arm
+M3,8,4697.0,2138.0,1391.3,0 1 0,3,Lock bar + Key arm
+M3,8,4697.0,2138.0,1400.2,0 1 0,3,Lock bar + Key arm
+M3,20,4687.5,2187.0,1519.5,0 -1 0,22,Key carrier + Key arm
+M3,20,4697.2,2187.0,1524.5,0 -1 0,22,Key carrier + Key arm
+M4,12,4705.0,2178.5,1510.8,0 0 1,0.0,Lock key + Key carrier
+M4,12,4715.0,2178.5,1510.8,0 0 1,0.0,Lock key + Key carrier

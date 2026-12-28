@@ -52,7 +52,7 @@ scale_um,0.4,um,"one sigma, error of the glass scale within its lines of 20 um"
 pitch_urad,2,urad,"one sigma, tilt of the carriage that is not the same as with the master. Guess, trial P24"
 yaw_urad,2,urad,"the same for the carriage along the cell"
 lever_y_mm,200,mm,from the glass scale of the arm down to the ball
-lever_x_mm,430,mm,from the glass scale at the bed to the ball
+lever_x_mm,420,mm,"from the lines of the glass scale between the rails, y about 2820, to the ball at y 2400"
 rough_um,0.5,um,"one sigma of one touch by the roughness Ra 0.8 of a seat"
 drift_um,0.15,um,"one sigma for one minute between master and part"
 minutes,3,min,"from the master to the part, on average"

@@ -250,8 +250,19 @@ class Joint:
         s.firm = bool(how and FIRM.search(how))
 
 
+def clamped(held, name):
+    """What a part holds in its bore by a clamp."""
+    pairs = [(r['part'], r['by']) for r in held if 'clamped' in r['how'] and name in (r['part'], r['by'])]
+    return [a if b == name else b for a, b in pairs]
+
+
 def joints(cell, R):
-    J = [Joint(sorted({R.no[n] for n in q.names}), screw=q) for q in cell.screws]
+    J = []
+    for q in cell.screws:
+        P = {R.no[n] for n in q.names}
+        if len(P) == 1:  # it closes a slit, and that is worth something as soon as the round part is in the bore
+            P |= {R.no[n] for n in clamped(cell.held, q.names[0]) if n in R.no}
+        J.append(Joint(sorted(P), screw=q))
     for r in cell.held:
         J.append(Joint([R.no[r['part']], R.no.get(r['by'], GROUND)], how=r['how'], by=r['by']))
     return J

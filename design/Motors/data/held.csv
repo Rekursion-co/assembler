@@ -32,7 +32,7 @@ Cut X nut,Cut X ball screw,runs on it
 Head mirror,Laser head,four M4 into the flange on top of the head
 Collimator,Collimator seat,clamped by its cap
 Laser fibre,Collimator,plug of the maker
-Stacker hub,Stacker motor,clamped on the shaft
+Stacker hub,Stacker motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Stacker slide block,Stacker lift clamp,two M3 from the side
 Stacker slide rail,Stacker slide block,slides in the block
 West wall,Cut deck,folded edge with M3 every 80 mm
@@ -51,10 +51,13 @@ Door guide 2,Door frame,M3 every 60 mm
 Door leaf,Door guide 2,slides in the guide
 Door motor,Door frame,"clamp with two M3, a cord drum of 10 mm lifts the leaf"
 Camera,East wall,two M3
+Door magnet bar,Door leaf,"epoxy glue: behind the leaf 2 mm are free, no head of a screw has room"
 Press deck,shelf,"four M6 into the shelf panel, Frame/light.csv"
 Press Z coupling,Press Z motor,clamped on the shaft
 Press Z bearing,Press Z bearing block,pressed in
+Press Z bearing ring,Press Z bearing block,snaps into its groove
 Press Z bearing 2,Press Z bearing block 2,pressed in
+Press Z bearing ring 2,Press Z bearing block 2,snaps into its groove
 Press Z ball screw,Press Z bearing 2,shoulder and nut
 Press Z block,Press Z rail,runs on it
 Press Z block 2,Press Z rail,runs on it
@@ -94,7 +97,7 @@ Grind Z block 3,Grind Z rail 2,runs on it
 Grind Z block 4,Grind Z rail 2,runs on it
 Grind Z nut,Grind Z ball screw,runs on it
 Grind thrust ring,Grind table,lies on the table
-Grind disc,Grind table motor,clamped on the shaft
+Grind disc,Grind table motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Grind X coupling,Grind X motor,clamped on the shaft
 Grind X bearing,Grind X bearing block,pressed in
 Grind X bearing 2,Grind X bearing block 2,pressed in
@@ -119,7 +122,7 @@ Wind Z block 3,Wind Z rail 2,runs on it
 Wind Z block 4,Wind Z rail 2,runs on it
 Wind Z nut,Wind Z ball screw,runs on it
 Wind thrust ring,Wind table,lies on the table
-Wind disc,Wind table motor,clamped on the shaft
+Wind disc,Wind table motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Wind X coupling,Wind X motor,clamped on the shaft
 Wind X bearing,Wind X bearing block,pressed in
 Wind X bearing 2,Wind X bearing block 2,pressed in
@@ -147,7 +150,7 @@ Join Z block 3,Join Z rail 2,runs on it
 Join Z block 4,Join Z rail 2,runs on it
 Join Z nut,Join Z ball screw,runs on it
 Join thrust ring,Join table,lies on the table
-Join disc,Join table motor,clamped on the shaft
+Join disc,Join table motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Join X coupling,Join X motor,clamped on the shaft
 Join X bearing,Join X bearing block,pressed in
 Join X bearing 2,Join X bearing block 2,pressed in
@@ -180,21 +183,17 @@ Runner Z block 2,Runner Z rail,runs on it
 Runner Z block 3,Runner Z rail 2,runs on it
 Runner Z block 4,Runner Z rail 2,runs on it
 Runner Z nut,Runner Z ball screw,runs on it
-Runner gusset,Runner Z base plate,three M4 from the side into the column
-Runner gusset 2,Runner Z base plate,three M4 from the side into the column
 Shoulder bearing,Shoulder plate,clamp ring with four M3
 Shoulder motor,Shoulder gearbox,four M3 of the gearbox
 Arm,Shoulder bearing,shaft of the gearbox clamped in the hub
-Palm,Wrist motor,clamped on the shaft
+Palm,Wrist motor,"glued on the shaft with retaining compound, 250 °C take it off"
 Hand block,Hand rail,runs on it
-Finger,Finger foot,two M3 from above before the block is fitted
 Hand block 2,Hand rail,runs on it
-Finger 2,Finger foot 2,two M3 from above before the block is fitted
 Port tray,shelf,two pins
 Floor plate,floor,on six rubber feet
-Cell cabinet,Cabinet frame,eight M6 from the sides
+Cell cabinet,Cabinet frame,four M6 from the side
+Cell cabinet,Cabinet frame 2,four M6 from the side
 Laser source,Floor plate,four M5 from below
-Cabinet frame,Floor plate,eight M6
 Filter box,Floor plate,four M6
 Filter fan,Filter box,four M4
 Air pump cradle,Floor plate,on four rubber feet

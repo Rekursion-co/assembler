@@ -39,26 +39,26 @@ wire,cabinet,from_device,from_terminal,to_device,to_terminal,mm2,colour,use,chan
 38,power,FB:D1-F3,N,FB:D1-F4,N,2.5,light blue,comb bar,
 39,power,FB:D1-F4,1,FB:P-H1,1,2.5,black,comb bar,
 40,power,FB:D1-F4,N,FB:P-H1,N,2.5,light blue,comb bar,
-41,power,K2,2/T1,R3,1,6,black,behind both contactors,the study has it on L3
-42,power,Z1,N',R3,N,6,light blue,neutral,
-43,power,R3,2,FB:D2-F1,1,2.5,black,comb bar,
-44,power,R3,N',FB:D2-F1,N,2.5,light blue,comb bar,
-47,power,FB:D2-F1,1,FB:D2-F3,1,2.5,black,comb bar,the study has FB:D2-F2 between them
-48,power,FB:D2-F1,N,FB:D2-F3,N,2.5,light blue,comb bar,the study has FB:D2-F2 between them
-49,power,FB:D2-F3,1,FB:D2-F4,1,2.5,black,comb bar,
-50,power,FB:D2-F3,N,FB:D2-F4,N,2.5,light blue,comb bar,
-53,power,K2,6/T3,R4,1,6,black,behind both contactors,the study has it on L1
-54,power,Z1,N',R4,N,6,light blue,neutral,
-55,power,R4,2,FB:P-S1,1,2.5,black,comb bar,
-56,power,R4,N',FB:P-S1,N,2.5,light blue,comb bar,
-57,power,FB:P-S1,1,FB:P-S2,1,2.5,black,comb bar,
-58,power,FB:P-S1,N,FB:P-S2,N,2.5,light blue,comb bar,
-59,power,FB:P-S2,1,FB:P-S3,1,2.5,black,comb bar,
-60,power,FB:P-S2,N,FB:P-S3,N,2.5,light blue,comb bar,
-61,power,FB:P-S3,1,FB:P-S4,1,2.5,black,comb bar,
-62,power,FB:P-S3,N,FB:P-S4,N,2.5,light blue,comb bar,
-63,power,FB:P-S4,1,FB:P-O1,1,2.5,black,comb bar,
-64,power,FB:P-S4,N,FB:P-O1,N,2.5,light blue,comb bar,
+41,power,FB:P-H1,1,FB:P-O1,1,2.5,black,comb bar,
+42,power,FB:P-H1,N,FB:P-O1,N,2.5,light blue,comb bar,
+43,power,K2,2/T1,R3,1,6,black,behind both contactors,the study has it on L3
+44,power,Z1,N',R3,N,6,light blue,neutral,
+45,power,R3,2,FB:D2-F1,1,2.5,black,comb bar,
+46,power,R3,N',FB:D2-F1,N,2.5,light blue,comb bar,
+49,power,FB:D2-F1,1,FB:D2-F3,1,2.5,black,comb bar,the study has FB:D2-F2 between them
+50,power,FB:D2-F1,N,FB:D2-F3,N,2.5,light blue,comb bar,the study has FB:D2-F2 between them
+51,power,FB:D2-F3,1,FB:D2-F4,1,2.5,black,comb bar,
+52,power,FB:D2-F3,N,FB:D2-F4,N,2.5,light blue,comb bar,
+55,power,K2,6/T3,R4,1,6,black,behind both contactors,the study has it on L1
+56,power,Z1,N',R4,N,6,light blue,neutral,
+57,power,R4,2,FB:P-S1,1,2.5,black,comb bar,
+58,power,R4,N',FB:P-S1,N,2.5,light blue,comb bar,
+59,power,FB:P-S1,1,FB:P-S2,1,2.5,black,comb bar,
+60,power,FB:P-S1,N,FB:P-S2,N,2.5,light blue,comb bar,
+61,power,FB:P-S2,1,FB:P-S3,1,2.5,black,comb bar,
+62,power,FB:P-S2,N,FB:P-S3,N,2.5,light blue,comb bar,
+63,power,FB:P-S3,1,FB:P-S4,1,2.5,black,comb bar,
+64,power,FB:P-S3,N,FB:P-S4,N,2.5,light blue,comb bar,
 65,power,K2,6/T3,R5,1,6,black,behind both contactors,
 66,power,Z1,N',R5,N,6,light blue,neutral,
 67,power,R5,2,FB:D1-S1,1,2.5,black,comb bar,
