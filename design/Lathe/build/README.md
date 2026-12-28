@@ -8,12 +8,12 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 129 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 61 made parts, 239 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 56 sheets for 61 parts, equal parts share one (56 pages) |
-| 4 | [holes.csv](holes.csv) | The 422 holes and bores to make, and 184 that the bought parts must have |
-| 5 | [inspection.csv](inspection.csv) | 57 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 164 steps to put 152 parts together, with screws, torque and key |
+| 1 | [open_points.csv](open_points.csv) | 77 places that do not work yet or need a decision, each with a proposal |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 79 made parts, 255 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 70 sheets for 79 parts, equal parts share one (70 pages) |
+| 4 | [holes.csv](holes.csv) | The 608 holes and bores to make, and 232 that the bought parts must have |
+| 5 | [inspection.csv](inspection.csv) | 77 sizes to measure, with limits and tool |
+| 6 | [sequence.csv](sequence.csv) | 210 steps to put 188 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 
@@ -29,10 +29,10 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 
 ## Still open
 
-- **39 points stop the making or the assembly** (weight 1): head hits a neighbour (14), screw too long (11), no key reaches (4), bore closed at both ends (3), rail holes do not match (2), bearing can creep along its bore (1), hole breaks out (1), part falls apart (1), screw does not go in (1), two holes meet (1).
-- 65 points have to be settled before parts are ordered (weight 2), 25 are worth a look (weight 3).
-- In 4 steps of the sequence a key does not reach all screws.
-- 39 fixings exist in words only, such as "two M4". Their holes are on no sheet.
+- **0 points stop the making or the assembly** (weight 1).
+- 55 points have to be settled before parts are ordered (weight 2), 22 are worth a look (weight 3).
+- A key reaches every screw in the order of the sequence.
+- 38 fixings exist in words only, such as "two M4". Their holes are on no sheet.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.
 - Not covered: cables, hoses, wiring, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.
 - A competent person has to check and sign the sheets, the fits and the torque values.
