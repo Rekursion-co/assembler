@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use serde_json::Value;
 
-use crate::judge::{Finding, Worst, missing, most, none};
+use crate::judge::{Finding, Worst, missing, most, none, round};
 use crate::table::{Design, Row, array, axis, floats, found, num, numbers, re, text};
 
 type Pair = (String, String);
@@ -65,6 +65,27 @@ fn bores(d: &Design) -> Finding {
         .collect();
     none("making.bores", "Milled parts with a fit that no program finishes to size", "parts", &bad, 3)
         .basis("H6 and H7 need a reamer or boring head")
+}
+
+/// The cover of a screw end has to press on the two bearings and not on the block, so their pocket is a little less deep than both.
+fn pairs(d: &Design) -> Finding {
+    let size = re(r"pocket ([\d.]+) H6 x ([\d.]+) mm.*0\.05 mm less deep");
+    let milled: BTreeMap<String, String> =
+        d.rows("Outlines/index.csv").iter().map(|r| (r["key"].into(), r["note"].into())).collect();
+    let (mut n, mut bad) = (0, vec![]);
+    for r in d.rows("Stages/stageparts.csv").iter() {
+        let Some(m) = size.captures(&r["note"]) else { continue };
+        n += 1;
+        let deep = format!("0.05 less deep than both, {} in the program", round(num(&m[2]) - 0.05, 2));
+        if !milled.get(&r["name"]).is_some_and(|q| q.contains(&deep)) {
+            bad.push(r["name"].to_string());
+        }
+    }
+    if n == 0 {
+        bad.push("no pocket found".into());
+    }
+    none("making.pairs", "Pockets for two bearings that are milled as deep as both", "parts", &bad, 3)
+        .basis(format!("{n} pockets: notes of Stages/stageparts.csv against Outlines/index.csv"))
 }
 
 fn tapping(d: &Design) -> Vec<Finding> {
@@ -759,7 +780,7 @@ fn held_parts(d: &Design) -> Finding {
 }
 
 pub fn run(d: &Design) -> Vec<Finding> {
-    let mut out = vec![grip(d), bores(d)];
+    let mut out = vec![grip(d), bores(d), pairs(d)];
     out.extend(tapping(d));
     out.extend([drawings(d), drawn(d), screw_ends(d), finish(d), cut_list(d), lathe_steps(d), inspection(d)]);
     out.extend([frame_lists(d), travel(d), double_threads(d), held_parts(d), plate_screws(d), way_in(d)]);

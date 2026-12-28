@@ -28,7 +28,7 @@ HEAD = ('cell', 'item', 'needed', 'unit', 'bought_by', 'bought', 'used_at')
 KINDS = {
     'retaining compound': (r'retaining compound', r'retaining compound'),
     'thread lock': (r'thread lock', r'thread lock'),
-    'epoxy': (r'\bepoxy\b(?! powder)', r'epoxy'),
+    'epoxy': (r'\bepoxy\b(?! powder)', r'epoxy|glue and steel sheet for the probe'),
     'glue': (
         r'\bglued?\b(?! (on the shaft )?with (retaining|thread|epoxy))|soft glue',
         r'glue|epoxy|silicone|retaining',

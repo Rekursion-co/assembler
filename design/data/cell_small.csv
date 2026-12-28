@@ -67,11 +67,12 @@ Lathe,spindle nut M50 x 1.5,1,pieces,Lathe,1,Work spindle
 Lathe,nut M20 x 1,1,pieces,Lathe,1,Wheel shaft
 Lathe,nut M12 x 1 with a locking ring,1,pieces,Lathe,1,Z screw
 Lathe,nut M10 x 1 with a locking ring,1,pieces,Lathe,1,X screw
-Gauge,"retaining compound 638, 10 ml",0.8,ml,Motors,1,"Wrist wheel, Gripper plate, Wrist pin (2)"
-Gauge,"thread lock 222, low strength, 10 ml",0.1,ml,Motors,1,"Probe, Ring holder"
+Gauge,"retaining compound 638, 10 ml",1,ml,Motors,1,"Wrist wheel, Gripper plate, Wrist pin (2), Probe cap"
+Gauge,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Ring holder
 Gauge,"thread lock 270, high strength, 10 ml",0.1,ml,Motors,1,Lock bar knob
 Gauge,"black silicone for 260 °C, 95 ml",1,ml,Motors,1,Wrist slip ring
 Gauge,"epoxy with steel, 283 g",6,g,Motors,1,"Slip ring holder, Shake sensor, Bridge board (4)"
+Gauge,glue and steel sheet for the probe,0.4,sets,Gauge,1,"Probe hub plate (2), Probe gauges"
 Gauge,"contact glue, 30 ml",6,ml,Gauge,1,"Jaw pad (2), Front pad, Back pad face"
 Gauge,"tin solder, 50 g",2,g,Gauge,1,Contact board (4)
 Gauge,rivet nuts M4 and felt,1,sets,Gauge,1,"Housing left, Housing right, Housing back, Housing front"
@@ -95,7 +96,6 @@ Mill,"black silicone for 260 °C, 95 ml",6,ml,Motors,1,"Cylinder wall, Cylinder 
 Lathe,"coolant concentrate, 1 l",0.32,l,Lathe,1,Coolant tank
 Lathe,spring of the tail centre,1,pieces,Lathe,1,Tail centre
 Lathe,bearing 688 pair of the tail idler,1,pieces,Lathe,1,Tail idler
-Gauge,spring of the cutter block,1,pieces,Gauge,1,Cutter block
 Gauge,plain bush of the wrist worm,1,pieces,Gauge,1,Wrist worm
 Gauge,retaining ring of the back pad,1,pieces,Gauge,1,Back pad
 Gauge,set screw M5x16,1,pieces,Gauge,1,Lock bar knob

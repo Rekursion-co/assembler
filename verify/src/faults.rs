@@ -961,6 +961,12 @@ pub fn list() -> Vec<Fault> {
         "making.travel",
     );
     plant("bar that stands too high", "Programs/index.csv", first(any, set("height_mm", "2436")), "making.travel");
+    plant(
+        "bearing pocket milled as deep as both bearings",
+        "Outlines/index.csv",
+        first(|r| r["note"].contains("11.95 in the program"), swap("note", "11.95", "12")),
+        "making.pairs",
+    );
     let spacer = |r: &Row| r["thread_part"].contains(" with J");
     plant(
         "thread cut through the spacer plate too",
