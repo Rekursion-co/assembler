@@ -90,6 +90,11 @@ def counted():
             reach += [dict(kind='job', name=i, cell_s='', hand_s=round(hand[i], 1), takes='no', minutes='', part=r['part'], list='') for i in ids]  # fmt: skip
             continue
         lines = [asked[i] for i in r['inspected'].split()]
+        if odd := [q['no'] for q in lines if 'before milling' in q['what']]:
+            # these say how far a face of a frame lies from the mill, so nothing that hangs in jaws can answer them
+            raise SystemExit(
+                f'{r["part"]}: {", ".join(odd)} are no sizes of the finished part. The planner must not take them'
+            )
         minutes = sum(float(q['minutes']) for q in lines)
         again = sum(comes_back(*limits(q, r)) for q in lines) * P['people_again_s']
         cell = float(r['cell_s']) + PICTURES * P['look_s'] + P['puff_s']

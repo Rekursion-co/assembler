@@ -1,7 +1,7 @@
 //! The gauge cell of design/Gauge: bodies and moves, grip, chamfers, stiffness, a virtual measuring run against the
 //! tolerances of the inspection plan, dust, time and price.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::PI;
 
 use super::beams::{ALUMINIUM, Grid, P3, Section};
@@ -585,6 +585,12 @@ struct Taken {
 
 fn plan(d: &Design, error: &dyn Fn(&str, f64, bool) -> f64) -> Taken {
     let parts = listed(d);
+    let reach = d.rows("Gauge/data/parts_in_reach.csv");
+    let taken: BTreeSet<&str> =
+        reach.iter().filter(|r| &r["kind"] == "job" && &r["takes"] == "yes").map(|r| &r["part"]).collect();
+    let jobs = d.rows("Gauge/data/jobs.csv");
+    let ours: BTreeSet<&str> =
+        jobs.iter().filter(|r| taken.contains(&r["part"])).flat_map(|r| r["inspected"].split_whitespace()).collect();
     let mut out = Taken { minutes: 0.0, lines: 0, all: 0.0, back: 0.0, wrong: Worst::most() };
     for r in d.rows("Parts/inspection.csv").iter() {
         let min = r.f("minutes");
@@ -595,7 +601,12 @@ fn plan(d: &Design, error: &dyn Fn(&str, f64, bool) -> f64) -> Taken {
         let Some((s, _)) = parts.get(name).or(parts.get(short)) else { continue };
         let wide = (r.f("upper_mm") - r.f("lower_mm")) * 1000.0;
         let dia = r.f("size");
-        if what.is_empty() || !s.fits(d) || wide <= 0.0 || (what == "bore" && dia < p(d, "ball_least_mm")) {
+        if !ours.contains(&r["no"])
+            || what.is_empty()
+            || !s.fits(d)
+            || wide <= 0.0
+            || (what == "bore" && dia < p(d, "ball_least_mm"))
+        {
             continue;
         }
         let e = error(what, dia, s.mm[0] <= 160.0);
@@ -711,7 +722,7 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
             .basis("the cell passes only what is inside the limits by 1.5 sigma"),
         least("gauging.lines", "Share of the minutes of the inspection plan that the cell takes over", round(100.0 * t.minutes / t.all, 1), "%", 30.0)
             .worst(format!("{} lines, {:.1} of {:.1} h", t.lines, t.minutes / 60.0, t.all / 60.0))
-            .basis("size of the part, kind of the size, and fewer than 12 % of good ones back"),
+            .basis("sizes that a list of moves touches on a part that the cell takes, and fewer than 12 % of good ones back"),
         least(
             "gauging.twice",
             "What is left of that if the cell measures twice as badly as calculated",

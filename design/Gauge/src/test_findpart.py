@@ -1,4 +1,4 @@
-"""Tries findpart.py on drawn pictures. python design/Gauge/src/test_findpart.py [parts]
+"""Tries findpart.py on drawn pictures. python design/Gauge/src/test_findpart.py [49 [--share 1/2]] | --test. 49: every 49th kind of real part
 
 The camera that draws has its own numbers: tilted by one degree as in Control/test_aims.py, beside its place, zoom 2 % off, lens error of 12 % in the
 corner. The finder learns them from a drawn plate of dots and from one part that the jaws have put down. The metal is uneven and has a glare from the
@@ -252,11 +252,14 @@ def main():
     if '--test' in sys.argv:
         return cases(cam)
     every = int(sys.argv[1]) if len(sys.argv) > 1 else 97
+    share, of = map(int, sys.argv[sys.argv.index('--share') + 1].split('/')) if '--share' in sys.argv else (1, 1)
     takes = {r['part'] for r in shapes.rd('Gauge/data/jobs.csv') if r['takes'] != 'no'}
-    names = [v[0] for v in plan.equal_parts().values() if v[0] in takes][5::every]
+    names = [v[0] for v in plan.equal_parts().values() if v[0] in takes][5::every][share - 1 :: of]
     far, no = real(names, cam, 7)
     wrong = [q for q in far if q[0] > 1 or q[1] > 1]
     print(f'{len(names)} real parts: {len(far)} found, {len(no)} refused, {len(wrong)} answered wrongly {wrong}')
+    if not names:
+        raise SystemExit('no part in this share')
     if far:
         print(
             f'farthest off: {max(q[0] for q in far if q not in wrong):.3f} mm, {max(q[1] for q in far if q not in wrong):.3f} degrees'
