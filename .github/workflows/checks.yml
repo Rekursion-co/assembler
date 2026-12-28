@@ -236,7 +236,7 @@ jobs:
         run: |
           mkdir -p ../bin
           tools=$(rustc --print sysroot)/lib/rustlib/x86_64-unknown-linux-gnu/bin
-          for p in c1 c1test; do
+          for p in c1 c1gauge c1test; do
             "$tools/llvm-objcopy" -O binary target/thumbv6m-none-eabi/release/$p ../bin/$p.bin
           done
           ls -l ../bin
