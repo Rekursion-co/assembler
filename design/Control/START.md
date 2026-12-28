@@ -124,6 +124,7 @@ python simwire.py --live         # the lathe cell in real time, started as on re
 | *Go*, *Pause the list* | The next job starts by itself, or not |
 | *Done here* | You have done what the page asked for. Needed again after each visit |
 | *Go on*, *Drop this job* | After a stop. A dropped job is scrap: the page says what to take out, then the axes go home over ways that were played before |
+| *A new coil is in* | Only the motor cell. Asks again how thick the sheet is before the next one is cut |
 | *It is good*, *Scrap*, *Make it again* | For a piece that the program cannot judge, for example after a power cut in its last second |
 
 **When the page asks you to open a hatch:** press *Open* at the cell, wait until the lock may open, press it again, hold it and pull. At the gauge cell one bar holds all four hatches: push it 30 mm back. Afterwards shut everything, slide the bar home, press the blue button at the cell and *Done here* on the page.
@@ -136,12 +137,16 @@ python simwire.py --live         # the lathe cell in real time, started as on re
 
 **Turned parts:** the page asks for the bar and its length, and says when to turn it round. Before the last cut of a fit it asks for a size. Measure with the micrometer, type the number into the field and press *Done here*. The last cut takes the rest off. A size that cannot be right is not taken.
 
+**The sheet of the motor cell:** when a coil is threaded the page asks for its thickness, 0.32 to 0.38 mm for a sheet of 0.35. Measure with a micrometer at three places, type the middle value and write it on the coil. The program takes as many sheets as make the height of the stack, and the press looks for the stack there. 0.01 mm too much or too little is enough to stop the press at a high stack. If you change the coil and the page did not ask for it, press *A new coil is in*.
+
+**Once a month, at the motor cell:** lay a force gauge with a block of the height of a stack under the press, and then under the joining head. The press has to show about 2,600 N when its switch comes, the joining head about 510 N. Less than 2,400 N or 470 N: change the springs. The program cannot see this, because the switch comes at the same place when a spring has broken or grown tired. Write the numbers down with the date.
+
 **Before the first power,** what `run.py` names:
 
 1. EtherCAT drives: give each its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
 2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
 3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
-4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. Put a block of known height under the press, note how far it goes on until the switch comes, and measure the force there with a gauge. Do that again every few months: nothing shows a spring that has grown tired.
+4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. Put a block of known height under the press, note how far it goes on until the switch comes, and measure the force there with a gauge. The program subtracts the way and never looks further than 0.4 mm and 1 % of the stack beside the height that it expects.
 5. Input board of the gauge probe: does not exist yet. `cellbus.py` says at `OWN` what it has to answer.
 6. Everything that was found goes into `bench_<Cell>.json`, see `cellbus.bench`. A program that leads through this does not exist yet.
 

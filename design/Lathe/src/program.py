@@ -1,11 +1,12 @@
 """Writes the moves of the lathe cell: data/moves.csv, data/pieces.csv and data/around.csv.
 
 python design/Lathe/src/program.py [--check]. The checks in verify/ play these moves and look for collisions and for moves beyond
-the end of an axis. Played: the longest and the shortest screw from the bar, the ways of the longest and the shortest unit, short
-parts from a bar with every tool of the turret, and the dressing of both wheels.
+the end of an axis. Played: the longest, the shortest and the steepest screw from the bar, the ways of the longest and the shortest
+unit, short parts from a bar with every tool of the turret, and the dressing of both wheels.
 """
 
 import csv
+import math
 import sys
 
 import numpy as np
@@ -237,10 +238,17 @@ def surroundings():
 def main():
     rows = [r for r in csv.DictReader(open(LINEAR / 'data/choice.csv', encoding='utf8')) if r['own'] == 'yes' and r['kind'] == 'unit']  # fmt: skip
     sizes = sorted({float(r['rail_mm']) for r in rows})
+    read = lambda n: list(csv.DictReader(open(LINEAR / n, encoding='utf8')))  # noqa: E731
+    deep = next(float(r['value']) for r in read('inputs/unit.csv') if r['name'] == 'thread_deep')
+    tilt = lambda d, lead: -round(math.degrees(math.atan(lead / math.pi / (d - deep))), 1)  # noqa: E731
+    screws = [(float(r['long_mm']), *map(float, r['size'].split(' x '))) for r in read('data/bill.csv')]
+    short_ = min(screws, key=lambda s: (s[0], tilt(*s[1:])))
+    steep = min(screws, key=lambda s: (tilt(*s[1:]), -s[0]))
     all_ = [
         shaft('longest screw', sizes[-1] + 22 + 16, 10, -19.2),
         shaft('longest screw, worn wheel', sizes[-1] + 22 + 16, 10, -4.0, WORN),
-        shaft('shortest screw', 90.0, 8, -4.6),
+        shaft('shortest screw', short_[0], short_[1], tilt(*short_[1:])),  # the tail goes nowhere further left
+        shaft('steepest screw', steep[0], steep[1], tilt(*steep[1:])),  # and the wheel tilts nowhere further
         ways('ways of the longest unit', sizes[-1]),
         ways('ways of the shortest unit', sizes[0]),
         short('short part, thick', 26, 90.0),

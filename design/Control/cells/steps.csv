@@ -146,6 +146,7 @@ Motors,cut,,contour,cuts,,,,before,prove,Laser has mains,1,,,,
 Motors,cut,,contour,cuts,,,,before,guard,Laser has mains,1,,,,
 Motors,cut,,contour,cuts,,,,before,prove,Laser source ready,1,,,,
 Motors,cut,,contour,cuts,,,,before,prove,Strip sensor,1,,,,
+Motors,cut,,contour,cuts,,,,before,coil,Strip sensor,sheet,sheet*0.915,sheet*1.085,,"Measure the sheet of the coil that is in now with a micrometer at three places, type the middle value, and write it on the coil"
 Motors,cut,,contour,cuts,,,,before,within,Laser head,,,,,
 Motors,cut,,contour,cuts,,,,before,within,Air pressure,,7.0,9.5,180,Less than 7 bar for three minutes and no cut starts below that: look at the pump and for a leak
 Motors,cut,,contour,cuts,,,,before,on,Air dryer and valves cutting air,,,,,
@@ -166,6 +167,8 @@ Motors,cut,,cut,sheet down on the .*,,,,after,touch,Stacker lift lag,0.6,0.15,,,
 Motors,cut,,cut,sheet down on the .*,,,,after,off,Stacker magnet,,,,,
 Motors,cut,,cut,sheet down on the .*,,,,after,wait,the magnet lets go,0.3,,,,
 Motors,cut,,cut,strip moves on,,,,after,prove,Strip sensor,1,,,,
+Motors,cut,,cut,strip moves on,,,,after,coil,Strip sensor,sheet,sheet*0.915,sheet*1.085,,"Measure the sheet of the coil that is in now with a micrometer at three places, type the middle value, and write it on the coil"
+Motors,cut,,cut,stator stack is complete,make,,,before,count,sheets,,,,,
 Motors,press,,start,,,,,,prove,Press thermostat,1,,,,
 Motors,press,,start,,,,,,guard,Press thermostat,1,,,,
 Motors,press,,start,,,,,,prove,Heaters are cut,0,,,,
@@ -174,9 +177,9 @@ Motors,press,,start,,,,,,prove,Press spring switch,0,,,,
 Motors,press,,start,,,,,,guard,Press spring switch,0,,,,
 Motors,press,,press,hot plate down,,,,before,within,Press thermocouple,,plate_C-10,plate_C+15,900,The plates of the press do not come to their temperature: look at the heater
 Motors,press,,press,hot plate down,,,,before,guard,Press thermocouple,,plate_C-25,plate_C+20,,The plates of the press got too cold or too hot while a stack was in it: this stack is scrap
-Motors,press,,press,hot plate down,,,,,short,,0.5,,,,
+Motors,press,,press,hot plate down,,,,,short,,0.5+0.01*high,,,,
 Motors,press,,press,hot plate down,,,,after,free,Press spring switch,,,,,
-Motors,press,,press,hot plate down,,,,after,press,Press spring switch,0.4,,0.1,,
+Motors,press,,press,hot plate down,,,,after,press,Press spring switch,0.25,0.4+0.01*high,0.1,,
 Motors,press,,press,hot plate down,,,,after,guard,Press spring switch,1,,,,The press loses its force: look at the stack
 Motors,press,,press,hot plate down,,,,after,wait,the stack bonds,{bond_s},,,,
 Motors,press,,press,hot plate up,,,,before,free,Press spring switch,,,,,
@@ -213,7 +216,7 @@ Motors,join,,join,glue down,,,,after,wait,glue,1,,,,
 Motors,join,,join,glue down,,,,after,off,Air dryer and valves glue air,,,,,
 Motors,join,,join,pin down,,,,,short,,0.5,,,,
 Motors,join,,join,pin down,,,,after,free,Join spring switch,,,,,
-Motors,join,,join,pin down,,,,after,press,Join spring switch,0.4,,0.1,,
+Motors,join,,join,pin down,,,,after,press,Join spring switch,0.2,0.4,0.1,,
 Motors,join,,join,pin up,,,,after,prove,Join spring switch,0,,,,
 Motors,join,,join,pin up,,,,after,guard,Join spring switch,0,,,,
 Motors,join,,join,screws,,,,after,squeeze,Driver motor current,360,2,,,
@@ -236,6 +239,7 @@ Motors,hand,,coat,down,,,powder,before,on,Air dryer and valves powder air,,,,,
 Motors,hand,,coat,down,,,powder,after,wait,the powder sticks,dip_s,,,,
 Motors,hand,,coat,down,,,powder,after,off,Air dryer and valves powder air,,,,,
 Motors,hand,,port,hand waits,,,new_kind,before,person,,,,,,"Put the needle, the needle bar, the grinding wheels, the carriers and the sheet strip for {motor} into the stations, then shut the cell"
+Motors,hand,,port,hand waits,,,,before,coil,Strip sensor,sheet,sheet*0.915,sheet*1.085,,"Measure the sheet of the coil that is in now with a micrometer at three places, type the middle value, and write it on the coil"
 Motors,hand,,port,lift,,,port_full,before,ask,,,,,,"Take the last motor out of the port"
 Motors,hand,,port,caps come from the port,make,,,before,ask,,,,,,"Lay a cap for {motor} into the port and take the last motor out"
 Motors,hand,,grind,rotor waits in the port,gone,,,before,person,,,,,,"Take the rotor out of the hand and lay it aside, then shut the cell"

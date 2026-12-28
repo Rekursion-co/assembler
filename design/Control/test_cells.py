@@ -12,11 +12,11 @@ import copy, csv, json, math, multiprocessing, pathlib, random, re, sys, tempfil
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import build_cells, cells, jobs, runtime as R, shop, simcell
+import build_cells, cells, jobs, panel, runtime as R, shop, simcell
 
 DT = 0.05
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
-SMALL = dict(sheets=2, turns=1, grind_bore=8, grind_rotor=8)
+SMALL = dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)
 NC = """(TEST PLATE)
 (OUTLINE, BLOCK 100 X 60 X 20)
 G17 G21 G40 G49 G80 G90
@@ -178,7 +178,8 @@ class Rig:
         s.B.cfg = cfg
         s.P = simcell.Plant(cfg, s.B, j)
         simcell.join(s.P, s.B)
-        s.cell = cells.Cell(s.name, s.P)
+        coil, s.cell = s.cell.coil, cells.Cell(s.name, s.P)
+        s.cell.coil = coil  # the list of jobs has written it down at once
         s.K = {s.name: s.cell}
         s.man.plant = s.P
         old, s.S = s.S, shop.shop(s.cell)
@@ -856,11 +857,17 @@ def more_motors(film):
         soft = lambda v: lambda rig: rig.w.soft.update({k: v})
         out = [
             (f'something 2 mm high lies on the {where}', high(2.0), t, n),
-            (f'the work on the {where} is 0.35 mm too low', high(-0.35), t, n),
+            (f'the work on the {where} is 0.6 mm too low', high(-0.6), t, n),
             (f'nothing lies on the {where}', lambda rig: rig.w.gone.add('stack'), t, n),
             (f'the springs under the {where} have lost their load', soft(0.0), t, n),
         ]
         return out + [(f'the springs under the {where} carry only half', soft(0.5), t, n)]
+
+    def typed(rig):
+        """A stack in its real height: 27.2 mm. 71 sheets of 0.352 mm lie there, because somebody has typed 0.372."""
+        r = rig.S.L[0]
+        r['spec']['par']['high'], r['results'][0]['high'] = 27.2, round(71 * (0.372 + 0.0146), 3)
+        rig.w.laid[0] = {i: 0.352 for i in range(71)}
 
     def freeze(rig):
         """The drives of the head get no new places any more and do not say so: no lag, no fault."""
@@ -890,6 +897,12 @@ def more_motors(film):
             lambda rig: rig.w.stuck.update({'Oven heater relay': True}),
             film.end * 0.5,
             ['Oven'],
+        ),
+        (
+            'the sheet was typed 0.02 mm too thick',
+            typed,
+            used('Press spring switch', ('press',)) - 20.0,
+            ['Press spring switch'],
         ),
         *springs('Press', 'press'),
         *springs('Join', 'joining table'),
@@ -1038,6 +1051,55 @@ def faults(film, share=1, shift=0):
     return len(F), out
 
 
+def coils(long):
+    """The coil ends in the middle of a stack, a person threads another one, which is thicker or thinner, and types what the micrometer shows. The stack has to get its height all the same, and the press has to meet it there."""
+    bad, n = [], 0
+    par = next(w[2] for w in cells.load('Motors')['work'] if w[1] == 'M42B') | SMALL | dict(sheets=6, high=2.19)
+    for after, mm in ((0, 0.33), (1, 0.375), (4, 0.325), (6, 0.37)) if long else ((1, 0.375), (4, 0.325)):
+        n += 1
+        rig = Rig('Motors')
+        cut, w = rig.cell.m['cut'], rig.w
+        rig.add('job', dict(list='M42B', par=par))
+        rig.S.going = True
+        got = lambda: {q['what']: q for q in rig.S.L[0]['results'] if 'high' in q}  # noqa: B023
+        why = rig.run(until=lambda: cut.job and len(w.laid.get(0, ())) >= after and cut.moving)  # noqa: B023
+        w.gone.add('strip')
+        said = why or rig.run()
+        if 'the coil is empty' not in said or rig.cell.coil is not None:
+            bad.append(f'the coil ends after {after} sheets: {said}, sheet {rig.cell.coil}')
+            continue
+        w.gone.discard('strip')
+        w.coil = mm
+        why = ('' if rig.go_on() is True else 'does not go on') or rig.run(until=lambda: 'stator stack' in got())
+        real = sum(w.laid[0].values()) + len(w.laid[0]) * 0.35 * (1 / 0.96 - 1)
+        high = got().get('stator stack', {}).get('high', 0.0)
+        if why or abs(high - real) > 0.05 or abs(real - par['high']) > 0.25 or abs(rig.cell.coil - mm) > 0.003:
+            bad.append(f'the coil ends after {after} sheets, the next one has {mm} mm: {why}, sheets {w.laid[0]}, {real:.2f} mm high, measured {high}')  # fmt: skip
+    rig = Rig('Motors')  # the page: nothing goes on without the thickness, and a slip of the finger is not taken
+    p, M = panel.Panel(rig.cell, rig.S), rig.cell.m.values()
+    rig.add('job', dict(list='M42B', par=par))
+    rig.S.going, old, rig.w.typed = True, rig.w.typed, lambda m: 0.5
+    rig.run(until=lambda: any(m.number for m in M))
+    for _ in range(100):
+        rig.tick()
+    asks = [m for m in M if m.number]
+    if not asks or rig.cell.m['cut'].job or 'micrometer' not in ' '.join(p.view()['say']) or 'cannot be right' not in p.do('cell done', 0.5) or p.do('cell done', 0.36):  # fmt: skip
+        bad.append('the page does not ask for the sheet of the coil, or takes any number')
+    rig.run(until=lambda: rig.cell.m['cut'].job)
+    if p.view()['strip'] != dict(mm=0.36) or p.do('cell strip') or rig.cell.coil is not None:
+        bad.append(f"the page does not know the coil: {p.view()['strip']}")
+    rig.w.typed = old
+    if rig.run(until=lambda: len(rig.w.laid.get(0, ())) > 1) or not rig.cell.coil or abs(rig.cell.coil - 0.352) > 0.003:
+        bad.append(f'after the button for a new coil nobody is asked for its sheet: {rig.cell.coil}')
+    q = cells.load('Motors')  # and by counting: every motor with every coil that the page takes
+    for key, p in {w[1]: w[2] for w in q['work']}.items():
+        for i in range(320, 381):
+            off = sum(jobs.sheets(q, p | dict(sheet=[[0, i / 1000]]))) - p['high']
+            if abs(off) > 0.2:
+                bad.append(f'{key} with sheets of {i / 1000} mm: {off:+.2f} mm')
+    return n, bad
+
+
 # --- the queue ---
 def queue(cell):
     """Counts, refuses what was never played, and keeps its list over a new start."""
@@ -1089,6 +1151,8 @@ def work(job):
             n += film.kinds['home by hand']
         out['n'], out['text'] = n, dict(stops='stops', drops='dropped jobs').get(kind, 'new starts between two records')
         out['bad'] += bad
+    elif what == 'coils':
+        out['n'], out['bad'] = coils(long)
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -1129,7 +1193,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
-    J += [(c, 'queue', long, bool(show)) for c in names]
+    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names)
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -1143,6 +1207,8 @@ def main():
                 print(f"Motors{r['what'][4:]} in its real size, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'].startswith('several'):
                 print(f"Motors, three motors in the list: {r['n']} {r['text']}, {len(r['bad'])} wrong ({r['s']:.0f} s)")
+            elif r['what'] == 'coils':
+                print(f"Motors: {r['n']} coils that end in a stack, {len(r['bad'])} wrong ({r['s']:.0f} s)")
             elif r['what'] == 'queue':
                 print(f"{r['cell']}: the list of work {r['text']}")
             else:

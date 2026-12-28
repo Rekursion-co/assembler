@@ -15,7 +15,7 @@ import csv, importlib, io, json, math, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, loops as cable, turn
+import cells, jobs, loops as cable, turn
 
 D = H.parent
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
@@ -498,7 +498,7 @@ def motors(t):
         f = lambda k: float(r[k])
         core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')))  # fmt: skip
     played = {r['motor'] for r in t.moves}
-    out = []
+    out, top = [], {}
     for r in rd(p / 'replaces.csv'):
         if not r['made'] or r['first_line'] == 'buy':
             continue
@@ -516,8 +516,13 @@ def motors(t):
         grind = [
             round(2 * math.pi * c[k] * c['stack'] * P['grind_stock'] / P['grind_mm3_s'], 1) for k in ('bore', 'rotor')
         ]
-        par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * 0.96 / P['sheet']), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
+        par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * jobs.FILL / P['sheet']), high=round(c['stack'], 3), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
+        top.setdefault(key, set()).update(round(to(q['to'])['Press Z'] + c['stack'], 2) for q in t.moves if q['motor'] in (key, key + 'B') and q['what'] == 'hot plate down')  # fmt: skip
         out += [[f"{r['made']} {i + 1} for {r['bought']}", key, par, 0, 0] for i in range(int(r['pieces']))]
+    if (
+        len(set().union(*top.values())) > 1
+    ):  # the program looks for the force where the stack of step_motors.csv and magnet_motors.csv ends
+        t.wrong(f'the press goes down to another height than the stack has: {top}')
     return out
 
 
@@ -578,7 +583,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'keep', 'free', 'verdict', 'watch') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'verdict', 'watch') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
@@ -694,6 +699,7 @@ def build(t):
         signals=sig,
         heaters=heaters(t),
         values=t.values | (mill(t) | dict(apart=apart(t)) if t.cell == 'Mill' else {}),
+        coil=next((r['name'] for r in t.steps if r['do'] == 'coil'), ''),
         rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | bars | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
         played=sorted(first),

@@ -26,6 +26,7 @@ ACTS = (
     'cell seen',
     'cell drop',
     'cell done',
+    'cell strip',
     'list go',
     'list pause',
     'list again',
@@ -58,6 +59,7 @@ class Panel:
             units=[dict(name=m.unit, state=w, say=t, job=(m.job or '').split(' ', 1)[-1]) for m, w, t in U],
             list=s.S.count(),
             going=s.S.going,
+            strip=dict(mm=s.cell.coil) if s.cell.q.get('coil') else None,
             types=any(m.number for m in s.cell.m.values()),
             now=[row(r) for r in s.S.run()],
             said=s.S.words(),
@@ -117,6 +119,8 @@ class Panel:
             return s.S.drop(x)
         elif a == 'cell done':
             return s.cell.done(x)
+        elif a == 'cell strip':
+            s.cell.thread(None)
         elif a in ('list go', 'list pause'):
             s.S.going = a == 'list go'
         elif a == 'list again':

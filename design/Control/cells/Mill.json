@@ -76,6 +76,7 @@
 "corner_y":90.0,
 "apart":["Mill/Lift","Mill/Arm"]
 },
+"coil":"",
 "rules":[
 {"station":"start","do":"prove","name":"Bin code {code}","value":"1"},
 {"station":"start","do":"prove","name":"Bin code {other}","value":"0"},

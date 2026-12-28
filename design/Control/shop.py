@@ -34,7 +34,10 @@ def fits(q, spec):
 
 def part(q, spec, c):
     A = q['units'][c['unit']]
-    return dict(list=spec['list'], rows=[c['a'], c['b']], par=spec.get('par', {}), at={n: z for n, z in jobs.pose(q, spec['list'], c['a']).items() if n in A})  # fmt: skip
+    par = spec.get('par', {})
+    if c['unit'] == 'press':
+        par = par | dict(piece=jobs.lies(q, spec['list'], c['a'], 'press') + ' stack')
+    return dict(list=spec['list'], rows=[c['a'], c['b']], par=par, at={n: z for n, z in jobs.pose(q, spec['list'], c['a']).items() if n in A})  # fmt: skip
 
 
 def first_line(q, nc=None):
@@ -83,10 +86,13 @@ class Shop:
                     r = json.loads(l)
                 except ValueError:
                     continue  # a line cut short by a power cut
-                if r['nr'] < len(s.L):
+                if 'coil' in r:
+                    s.cell.coil = r['coil']
+                elif r['nr'] < len(s.L):
                     s.L[r['nr']].update(r)
                 elif r['nr'] == len(s.L) and 'spec' in r:
                     s.L.append(r)
+        s.cell.keep = lambda mm: s.keep(dict(coil=mm))
         s.found()
 
     def found(s):
@@ -439,6 +445,16 @@ class Flow(Shop):
             new_kind=i == 0 and s.last != r['spec']['list'],
             port_full=c is jobs.phases(q, r['spec']['list'])[-1] and s.port,
         )
+        got = {k['what']: k['high'] for k in r['results'] if 'high' in k}
+        if 'high' in par and i == 0 and par['new_kind']:
+            s.cell.thread(None)  # another motor has another strip
+        if 'high' in par and c['unit'] == 'cut' and s.cell.coil:
+            par['sheet'] = [[0, s.cell.coil]]
+        if 'high' in par and c['unit'] in ('press', 'join'):
+            if 'sheets' not in got:
+                return 'nobody knows how high this stack is, because the thickness of its sheets was not typed: drop this job'
+            high = got.get('stator stack', got['sheets']) if c['unit'] == 'join' else got['sheets']
+            par['tall'] = round(high - par['high'], 3)
         spec |= dict(par=par, nr=r['nr'], chunk=i, near=sorted(c['at']) if c['unit'] == 'hand' else [])
         return s.begin(m, f"{r['nr']}.{i} {r['spec']['list']}", spec)
 
