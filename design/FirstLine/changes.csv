@@ -1273,7 +1273,7 @@ Rail boards R1,own boards,"relay for the oven fan, spacers and screws of the boa
 "Our own sensors, and N22 that calibrates them",order,ILD1220-50,-1,-502.24,-687.06,our own gap sensor T1
 "Our own sensors, and N22 that calibrates them",own boards,gap sensor T1,4,437.54,598.55,
 "Our own sensors, and N22 that calibrates them",order,EX-19B-PN,-24,-622.37,-851.40,our own light gate G1
-"Our own sensors, and N22 that calibrates them",own boards,light gate G1,48,272.17,372.33,
+"Our own sensors, and N22 that calibrates them",own boards,light gate G1,48,277.63,379.80,
 "Our own sensors, and N22 that calibrates them",bench N22,plate and bar of the bench N22,1,73.18,87.82,
 "Our own sensors, and N22 that calibrates them",bench N22,rail MGN12 300 mm with carriage MGN12H,1,24.00,32.83,
 "Our own sensors, and N22 that calibrates them",bench N22,rail MGN12 100 mm,1,8.50,11.63,

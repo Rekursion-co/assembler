@@ -1,6 +1,6 @@
-"""Plays the safety circuit of the four cells with every single fault: each wire broken, each contact welded or dead, each contactor, relay or output stuck, each core shorted to 24 V, any two cores of one cable together, each speed sensor dead.
+"""Plays the safety circuit of each cell with every single fault: each wire broken, each contact welded or dead, each contactor, relay or output stuck, each core shorted to 24 V, any two cores of one cable together, each speed sensor dead.
 
-Reads only design/Electrical/Cells and design/<cell>/electrical: wires.csv, contacts.csv, logic.csv, and the times in design/inputs/cell_electric.csv. No code of the design. Each fault is put in before the
+Reads only design/<cell>/electrical and the folder of its set, design/Electrical/Cells for the four cells of the line: wires.csv, contacts.csv, logic.csv, and the times in design/inputs/cell_electric.csv. No code of the design. Each fault is put in before the
 start and again while the cell runs. Then somebody presses a stop button, the line stops, a hatch is forced or opened, the wheel turns too fast, and later somebody tries to start again. With any one fault:
 
 1. power goes in time after a stop button, a forced hatch, a stop of the line or a wheel that is too fast
@@ -11,6 +11,7 @@ start and again while the cell runs. Then somebody presses a stop button, the li
 6. the laser loses its mains within 0.3 s when leaf, cover or scrap drawer opens, and never has mains while one of them is open
 7. the heaters lose their mains when a zone gets too hot, whatever part hangs
 8. a contact that hangs at one switch of the laser box is not forgotten when somebody opens and shuts another one
+9. the tray lift has no power while the shutter of the axis cell is open, and the lock of its door gets no current then
 
 A key that breaks off inside its lock is not among the faults: one lock for one hatch cannot see that, a person has to accept it (EN ISO 14119).
 
@@ -31,7 +32,11 @@ import sys
 
 D = pathlib.Path(__file__).resolve().parents[1] / 'design'
 rd = lambda p: list(csv.DictReader(open(D / p, encoding='utf-8-sig', newline='')))
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+SETS = {
+    'Electrical/Cells': ('Motors', 'Mill', 'Lathe', 'Gauge'),
+    'Electrical/AxisCabinet': ('Lift',),
+}  # what shares a controller
+CELLS = tuple(c for s in SETS.values() for c in s)
 RELAY_S = 0.05  # pull in and drop out
 EXTRA_S = 0.6  # filter, bus of the controller (44 ms, manual) and contactors, rounded up
 BEAM_S = 0.3
@@ -93,7 +98,9 @@ class Circuit:
 
     def __init__(s, name):
         s.name = name
-        a, b = 'Electrical/Cells/', f'{name}/electrical/'
+        folder, s.set = next((k, v) for k, v in SETS.items() if name in v)
+        a, b = f'{folder}/', f'{name}/electrical/'
+        s.modules = [d['name'] for d in rd(a + 'devices.csv') if d['name'] in MODULES]
         W = [r for p in (a, b) for r in rd(p + 'wires.csv') if r['safety'] == 'yes']
         heat = [r for r in W if 'temperature controllers' in r['use'] or 'thermostats' in r['use'] or r['use'] == 'coil']  # fmt: skip
         vent = [r for r in W if 'vents in a stop' in r['use']]
@@ -134,6 +141,8 @@ class Circuit:
         s.boards = sorted(b for b in by if b.startswith('Contact board'))
         s.leaf = sorted(b for b in by if 'leaf' in b)
         s.cover = sorted(b for b in by if 'cover' in b or 'drawer' in b)
+        s.shutter = sorted(b for b in by if 'Shutter' in b)
+        s.line = any(r[0] == 'LINE' for r in s.logic)
         # what each input must see: taken from the healthy circuit at rest, this is what the program of the controller is told
         n = Net(s.wires)(frozenset(((d, a), (d, b)) for d, a, b, rest, w in s.contacts if rest))
         s.tests = {p: set(v & TESTS) for p, v in n.items()}
@@ -217,7 +226,7 @@ class Plant:
 
     def bits(s, n):
         """The controller reads its inputs, works through its table once and sets its outputs."""
-        if not all(s.has(n, (m, '1')) and '0' in n.get((m, '4'), ()) for m in MODULES):
+        if not all(s.has(n, (m, '1')) and '0' in n.get((m, '4'), ()) for m in s.c.modules):
             s.v.clear()
             s.mem.clear()
             s.out.clear()
@@ -409,7 +418,7 @@ def play(c, p, fault, demand):
     p.settle(p.t + 2.1)
     still, t0 = p.power, p.t
     most = c.coast + EXTRA_S
-    if kind in ('stop', 'force'):
+    if kind in ('stop', 'force', 'shutter', 'shutter hold'):
         p.hand[d] = True
     elif kind == 'line':  # its contactors open 1.5 s after K5
         p.hand['line'] = True
@@ -431,6 +440,19 @@ def play(c, p, fault, demand):
     elif p.power:
         out.append((1, 'power stays on') if kind not in ('open', 'hold') else (8, 'the cell does not stop'))
     opened = True
+    if kind.startswith('shutter'):  # nobody touches the blue button here
+        t1 = p.t
+        p.hand[button] = kind == 'shutter hold'
+        p.settle(t1 + c.coast + c.wait + c.down + 3)
+        if p.since(1, t1 + 0.01):
+            out.append((9, 'power while the shutter is open'))
+        if p.since(3, t0):
+            out.append((9, 'the lock opens while the shutter is open'))
+        p.hand = {}
+        p.settle(p.t + 2)
+        if kind == 'shutter hold':
+            start(p)
+        return finish(c, p, out, t0), p.power
     if kind in ('open', 'hold'):
         p.settle(t0 + c.coast + c.wait + c.down + 3)
         p.hand[button] = True
@@ -509,7 +531,10 @@ def finish(c, p, out, t0):
 
 
 def demands(c):
-    D_ = [('stop', f'{c.name} Stop button'), ('stop', f'{CELLS[(CELLS.index(c.name) + 1) % 4]} Stop button'), ('line', '')]  # fmt: skip
+    D_ = [('stop', f'{c.name} Stop button')]
+    D_ += [('stop', f'{c.set[(c.set.index(c.name) + 1) % len(c.set)]} Stop button')] if len(c.set) > 1 else []
+    D_ += [('line', '')] if c.line else []
+    D_ += [(k, x) for x in c.shutter for k in ('shutter', 'shutter hold')]
     D_ += [('force', x) for x in c.locks + c.boards + c.cover]
     D_ += [('leaf', x) for x in c.leaf]
     if c.locks:
@@ -526,7 +551,7 @@ def faults(c):
     F += [('contact', ((d, a, b), v)) for d, a, b, rest, by in c.contacts for v in (True, False)]
     F += [('sensor', (d, False)) for d in sorted({w[2] for w in c.wires if w[3] == 'out'})]
     F += [('broken', i) for i in range(len(c.wires))]
-    strip = lambda d: d in ('XA', 'X0C') or d in PLUS or d in MODULES
+    strip = lambda d: d in ('XA', 'X0C') or d in PLUS or d in c.modules
     for i, w in enumerate(c.wires):
         if c.cables[i] != 'cabinet' and 'power X0' not in w:
             core = (w[2], w[3]) if strip(w[0]) else (w[0], w[1])
@@ -571,14 +596,14 @@ def check(c, short=False, part=0, parts=1):
                 out, after = play(c, p, f, d)
                 runs += 1
                 again += bool(after)
-                if f[0] == 'stuck' and d[0] != ('line' if f[1][0] in c.unlock else 'leaf'):
+                if f[0] == 'stuck' and d[0] not in (('line', 'shutter') if f[1][0] in c.unlock else ('leaf',)):
                     blue += bool(
                         after
-                    )  # the leaf does not switch the contactors of the cell, and the line starts it without the button
+                    )  # the leaf does not switch the contactors of the cell, and line and shutter start it without the button
                 if d[0] == 'line' and after and f[0] == 'contact' and f[1][0][0].startswith('power') and f[1][1]:
                     broken[f'5: {f[1][0][0]} hangs and the cell starts again'] += 1
                 for no, text in set(out):
-                    (broken if no < 8 else notes)[f'{no}: {text} ({d[0]} {d[1]})' if no < 8 else text] += 1
+                    (broken if no != 8 else notes)[f'{no}: {text} ({d[0]} {d[1]})' if no != 8 else text] += 1
         if f[0] == 'stuck' and f[1][1] and f[1][0] in c.power + c.unlock + c.beam and blue:
             broken[f'5: {f[1][0]} does not drop out and the cell starts again'] += 1
         for other in forgotten(c, f, two):
@@ -725,6 +750,11 @@ def wrong():
         ('no wait and no standstill before the lock', 'Lathe', both(logic('L_FREE', inputs='L_STILL L_ASK L_GOOD'), logic('L_STILL', value='5'))),  # fmt: skip
         ('one hatch of the gauge cell bridged', 'Gauge', closed('Contact board 3')),
         ('second channel of the hatches bridged', 'Gauge', lambda c: (c.wires.append(('A12', '16', 'A12', '24')), c.cables.append('cabinet'), c.numbers.append('bridge'))),  # fmt: skip
+        ('the lift does not ask the shutter', 'Lift', logic('T_RUN', inputs='T_RST ES')),
+        ('the door of the lift opens while the shutter is open', 'Lift', logic('T_FREE', inputs='T_STILL T_ASK T_GOOD')),
+        ('the lift goes on with an open door', 'Lift', closed('Axis lift door lock')),
+        ('no feedback of the contactors of the lift', 'Lift', logic('T_KF', value='999')),
+        ('one contact of the shutter does not count', 'Lift', closed('Shutter switch')),
         ('one speed sensor feeds both inputs', 'Lathe', lambda c: c.wires.__setitem__(slice(None), [w if w[:2] != ('A14', '11') else ('A14', '11', 'Wheel speed sensor 1', 'out') for w in c.wires])),  # fmt: skip
     ]
 

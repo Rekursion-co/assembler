@@ -1,0 +1,15 @@
+name,block,inputs,value,unit,meaning
+T_AXISLIFTDOOR,E-GATE,A10:19 A10:20,3,ms filter,hatch shut (door contact) and bolt in (lock contact)
+T_SHUTTER,E-GATE,A10:21 A10:22,3,ms filter,finding F169: it stands at the shutter of the axis cell
+T_OK,AND,ES T_AXISLIFTDOOR A10:24,,,nothing speaks against a start
+T_RST,USER RESTART MONITORED,T_OK A10:23,,,the blue button was pressed and let go after that
+T_RUN,AND,T_RST T_SHUTTER,,,the cell may run
+T_POWER,DELAY falling edge,T_RUN,0.5,s,the drives brake under control before power goes
+T_KF,OSSD DOUBLE,A10:5 A10:6 T_POWER A10:7,0.3,s external K delay,"outputs of K61 and K62, their mirror contacts on terminal 7. The value is its ERROR OUT"
+T_OFF,NOT,T_POWER,,,
+T_STILL,DELAY rising edge,T_OFF,2.0,s,longer than anything runs down without a brake
+T_ASK,NOT,A10:24,,,the open button is held
+T_GOOD,NOT,T_KF,,,both contactors have really opened
+T_FREE,AND,T_STILL T_ASK T_GOOD T_SHUTTER,,,the locks may get current
+T_UF,OSSD DOUBLE,A10:9 A10:10 T_FREE A10:11,0.3,s external K delay,outputs of K63 and K64
+T_ST,STATUS,A10:12 T_RUN,,,"relay K65. It drops at once, so the program stops the axes while power is still on"

@@ -37,3 +37,4 @@ name:Gauge,,probe,24,1,0.05,"ai:diameter against the master, um","",no,"two smal
 name:Probe body,,probe,3.3,0.06,0.02,"own:three directions, um","",no,"own probe: four pairs of strain gauges of 350 ohm at 3.3 V, electronics/C1/gauge"
 name:(Pallet|Chip) hatch,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4 at the hatch, 6.7 W from the data sheet of the maker"
 spring contacts,,other,48,0,1.4,none,no current,no,"join the motor in the nest to its drive, to the load test and to the leak test"
+name:Axis lift door,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4 at the door of the lift, 6.7 W from the data sheet of the maker"

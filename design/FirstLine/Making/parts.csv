@@ -1252,8 +1252,8 @@ J136,H-Assembly-jig,1,EN AW-6082-T6,C0192,Stages/brackets.pdf,,,,,,
 J137,H-Assembly-jig,1,EN AW-6082-T6,C1059,Stages/brackets.pdf,,,,,,
 J138,H-Assembly-jig,1,EN AW-6082-T6,C1244,Stages/brackets.pdf,,,,,,
 J139,H-Assembly-jig,1,EN AW-6082-T6,C0955,Stages/brackets.pdf,,,,,,
-T1-T1,H-Assembly-jig,1,"nylon PA12 black, printed",,../electronics/T1/holders/T1_H-Assembly-jig_gap_sensor-120.stl,,,,,,
-T1-T2,H-Assembly-jig,1,"nylon PA12 black, printed",,../electronics/T1/holders/T2_H-Assembly-jig_gap_sensor120.stl,,,,,,
+T1-T1,H-Assembly-jig,1,"nylon PA12 black, printed",,../electronics/T1/holders/holders.pdf,,,,,,
+T1-T2,H-Assembly-jig,1,"nylon PA12 black, printed",,../electronics/T1/holders/holders.pdf,,,,,,
 units_H-Assembly-jig_R7_-25_body,H-Assembly-jig,1,EN AW-6082-T6,C0371,Units/units.pdf,,,,,,I0414
 units_H-Assembly-jig_R7_-25_end_washer,H-Assembly-jig,1,S275JR,C1638,Units/units.pdf,,yes,,,,
 units_H-Assembly-jig_R7_-25_plate,H-Assembly-jig,1,EN AW-6082-T6,C0841,Units/units.pdf,,,,,,
@@ -1345,7 +1345,7 @@ J161,H-Form-press,1,EN AW-6082-T6,C1251,Stages/brackets.pdf,,,,,,
 J162,H-Form-press,1,EN AW-6082-T6,C1250,Stages/brackets.pdf,,,,,,
 J163,H-Form-press,1,EN AW-6082-T6,C1026,Stages/brackets.pdf,,,,,,
 J164,H-Form-press,1,EN AW-6082-T6,C0561,Stages/brackets.pdf,,,,,,
-T1-T3,H-Form-press,1,"nylon PA12 black, printed",,../electronics/T1/holders/T3_H-Form-press_Thickness_laser.stl,,,,,,
+T1-T3,H-Form-press,1,"nylon PA12 black, printed",,../electronics/T1/holders/holders.pdf,,,,,,
 units_H-Form-press_R4_hub,H-Form-press,1,C45 bright,C0031,Units/units.pdf,,yes,,,,I0420
 units_H-Form-press_R4_plate,H-Form-press,1,S275JR,C1591,Units/units.pdf,,,,,,
 H-Polymer_001,H-Polymer,1,EN AW-6082-T6,C0190*2 C0618 C0711 C0737,Parts/weldments.pdf,001_zn 001_zn_2,,yes,yes,96,I0934 I0935 I0936 I0937 I0938
@@ -1719,9 +1719,9 @@ feeds_N01_brake_plate_flange,N01,1,S275JR,C1689,Units/feeds.pdf,,,,,,
 feeds_N01_stub_shaft_bearing_plate,N01,1,EN AW-6082-T6,C0450,Units/feeds.pdf,,,,,,
 feeds_N01_stub_shaft_distance_ring,N01,1,C45 bright,C0061,Units/feeds.pdf,,yes,,,,
 feeds_N01_stub_shaft_stub_shaft,N01,1,"C45 ground, h6",C0123,Units/feeds.pdf,,yes,,,,I0474 I0678
-G1-G1,N02,24,"nylon PA12 black, printed",,../electronics/G1/holders/G1_N02_Beam_sender.stl,,,,,,
-G1-G2,N02,24,"nylon PA12 black, printed",,../electronics/G1/holders/G2_N02_Beam_receiver.stl,,,,,,
-G1-G3,N02,24,"nylon PA12 black, printed",,../electronics/G1/holders/G3_N02_Beam_receiver.stl,,,,,,
+G1-G1,N02,24,"nylon PA12 black, printed",,../electronics/G1/holders/holders.pdf,,,,,,
+G1-G2,N02,24,"nylon PA12 black, printed",,../electronics/G1/holders/holders.pdf,,,,,,
+G1-G3,N02,24,"nylon PA12 black, printed",,../electronics/G1/holders/holders.pdf,,,,,,
 H127,N02,24,"nylon PA12, printed",,Holders/holders.pdf,,,,,,
 H128,N02,24,"nylon PA12, printed",,Holders/holders.pdf,,,,,,
 H129,N02,24,"nylon PA12, printed",,Holders/holders.pdf,,,,,,
@@ -2845,7 +2845,7 @@ S-Reference-witness_X1_Linear_motor_track_coupling_housing,S-Reference-witness,1
 S-Reference-witness_X1_Linear_motor_track_fixed_block,S-Reference-witness,1,EN AW-6082-T6,C0946,Stages/drives.pdf,,,,,,I0136 I0795
 S-Reference-witness_X1_Linear_motor_track_nut,S-Reference-witness,1,EN AW-7075-T6,C1307,Stages/drives.pdf,,,,,,
 S-Reference-witness_X1_Linear_motor_track_rail,S-Reference-witness,1,EN AW-6082-T6,C0222,Stages/drives.pdf,,,,,,I0348
-T1-T4,S-Reference-witness,1,"nylon PA12 black, printed",,../electronics/T1/holders/T4_S-Reference-witness_Optical_comparator.stl,,,,,,
+T1-T4,S-Reference-witness,1,"nylon PA12 black, printed",,../electronics/T1/holders/holders.pdf,,,,,,
 feeds_S-Reference-witness_X1_bar_front,S-Reference-witness,1,EN AW-6082-T6,C0346,Units/feeds.pdf,,,,,,I0353
 feeds_S-Reference-witness_X1_bar_rear,S-Reference-witness,1,EN AW-6082-T6,C0346,Units/feeds.pdf,,,,,,I0354
 feeds_S-Reference-witness_X1_plate_front1,S-Reference-witness,1,S275JR,C1650,Units/feeds.pdf,,,,,,

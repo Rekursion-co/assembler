@@ -99,3 +99,11 @@ Lathe,bearing 688 pair of the tail idler,1,pieces,Lathe,1,Tail idler
 Gauge,plain bush of the wrist worm,1,pieces,Gauge,1,Wrist worm
 Gauge,retaining ring of the back pad,1,pieces,Gauge,1,Back pad
 Gauge,set screw M5x16,1,pieces,Gauge,1,Lock bar knob
+Lift,"thread lock 222, low strength, 10 ml",0.05,ml,Motors,1,Axis lift ball
+Lift,"grease, 400 g",10,g,Motors,1,Axis lift screw
+Lift,stud anchor M10x90,8,pieces,Lift,8,"Axis lift foot, Axis lift post foot (4)"
+Lift,wide washer M6,43,pieces,Lift,45,"Axis lift wall out, Axis lift wall left, Axis lift wall right, Axis lift roof"
+Lift,washer M6,8,pieces,Lift,8,Axis lift post (2)
+Lift,rivet nut M6 for the guard,2,pieces,Lift,2,Axis lift post (2)
+Lift,"shim rings 5 x 10, 0.1 to 1 mm, a set",1,sets,Lift,1,Axis lift shim (8)
+Lift,"steel foil 0.1 mm, 100 x 300",0.9,sheets,Lift,1,"Axis lift shoe (8), Axis lift foot"

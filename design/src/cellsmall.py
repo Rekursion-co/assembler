@@ -1,4 +1,4 @@
-"""Small things of the four cells: glue, grease, felt, keys, pins, O-rings, lock nuts and the like. Does all that a joint needs stand on the order list?
+"""Small things of the cells: glue, grease, felt, keys, pins, O-rings, lock nuts and the like. Does all that a joint needs stand on the order list?
 
     python design/src/cellsmall.py           writes data/cell_small.csv: what is needed, where, how much, and who buys it
     python design/src/cellsmall.py --check   the table is up to date, each word has a line and enough of it is bought
@@ -19,9 +19,11 @@ import pathlib
 import re
 import sys
 
+import cellsets
+
 H = pathlib.Path(__file__).resolve().parents[1]
 OUT = H / 'data/cell_small.csv'
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+CELLS = cellsets.ALL
 HEAD = ('cell', 'item', 'needed', 'unit', 'bought_by', 'bought', 'used_at')
 
 # kind of small thing: the words that ask for it, and what a line for it may be called
@@ -209,7 +211,7 @@ def main():
     else:
         OUT.write_bytes(new.encode())
     print(*bad, sep='\n', end='\n' if bad else '')
-    print(f'{len(X["small"])} rules, {new.count(chr(10)) - 1} small things in four cells, {len(bad)} open')
+    print(f'{len(X["small"])} rules, {new.count(chr(10)) - 1} small things in {len(CELLS)} cells, {len(bad)} open')
     return bool(bad)
 
 

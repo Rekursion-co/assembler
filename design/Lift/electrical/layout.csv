@@ -1,0 +1,20 @@
+cabinet,device,kind,x,y,width,height,depth
+axis cabinet,Lift U1,CL57E-4A,135,543.8,39,148,94
+axis cabinet,Lift G1,NDR-120,179,553.8,40,125.2,113.5
+axis cabinet,Lift G2,NDR-120,224,553.8,40,125.2,113.5
+axis cabinet,Lift F1:1,fuse terminal,54.6,144,8.2,62,57
+axis cabinet,Lift F1:2,fuse terminal,62.8,144,8.2,62,57
+axis cabinet,Lift F2:1,fuse terminal,71.0,144,8.2,62,57
+axis cabinet,Lift F3:1,fuse terminal,79.2,144,8.2,62,57
+axis cabinet,Lift F3:zero 1,terminal,87.4,144,5.2,45,45
+axis cabinet,Lift X1C:1,terminal,92.6,144,5.2,45,45
+axis cabinet,Lift X1C:2,terminal,97.8,144,5.2,45,45
+axis cabinet,Lift XbrakesC:1,terminal,103.0,144,5.2,45,45
+axis cabinet,Lift XbrakesC:2,terminal,108.2,144,5.2,45,45
+axis cabinet,Lift XmodulesC:1,terminal,113.4,144,5.2,45,45
+axis cabinet,Lift XsensorsC:1,terminal,118.6,144,5.2,45,45
+axis cabinet,Lift XsensorsC:2,terminal,123.8,144,5.2,45,45
+axis cabinet,Lift XsensorsC:3,terminal,129.0,144,5.2,45,45
+"axis cabinet, left wall",Lift G3,UHP-500-48,30,596,81,233,31
+"axis cabinet, left wall",Lift M1,module,135,869,71,91,60
+"axis cabinet, left wall",Lift KB,relay board 4,116,591,75,90,60

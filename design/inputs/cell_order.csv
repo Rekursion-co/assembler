@@ -2,3 +2,11 @@ cell,part,rule,other,why
 Gauge,Cutter motor,with,Cutter holder,"its screws and its shaft go in from below, there is no room for that once the holder is in the cell"
 Gauge,Cutter holder,after,Lift spring,"the spring and its seat stand on the foot first, then the slide comes down over them on its rail"
 Gauge,Nozzle,after,Cutter holder,"the slide comes from above on its rail, past the place of the nozzle"
+Lift,Axis lift head block,after,Axis lift motor bracket,all welding on the mast is done before a bearing comes near it
+Lift,Axis lift coupling,after,Axis lift catch nut,"both nuts go on the screw from below, before anything stands under it"
+Lift,Axis lift home,after,Axis lift foot,no sensor is near while the mast is welded
+Lift,Axis lift nut,with,Axis lift screw,"goes on from the lower end, before the coupling stands there"
+Lift,Axis lift catch nut,with,Axis lift screw,"goes on from the lower end, before the coupling stands there"
+Lift,Axis lift nut housing,with,Axis lift nut,"both are closed round the screw. Order on the screw from above: housing, bronze nut, catch nut"
+Lift,Axis lift head,after,Axis lift catch nut,"under the lower end of the screw there are 17 mm of room, too few for a nut"
+Lift,Axis lift head block,after,Axis lift home bracket,"all welding on the mast is done before a bearing comes near it"

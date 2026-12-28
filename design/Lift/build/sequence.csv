@@ -1,0 +1,155 @@
+step,where,do,part,item,with_parts,fastened_to,screws,screw_rows,torque_Nm,tool,key_reaches,key_way,in_the_way,held_by,comes_from,kg,note
+1,bench,lay down,Axis lift post,"drawings.pdf, page 24",,,,,,,,,,,,4.45,
+2,bench,weld on,Axis lift rail,"drawings.pdf, page 32",,Axis lift post,,,,,,,,Axis lift post: welded all round,above,1.22,"welds.csv, line 23"
+3,bench,weld on,Axis lift post 3,"drawings.pdf, page 28",,Axis lift rail,,,,,,,,Axis lift post 3: welded all round,above,4.45,"welds.csv, line 24"
+4,bench,weld on,Axis lift rail 5,"drawings.pdf, page 35",,Axis lift post 3,,,,,,,,Axis lift post 3: welded all round,above,0.938,"welds.csv, line 31"
+5,bench,weld on,Axis lift post 4,"drawings.pdf, page 30",,Axis lift rail 5,,,,,,,,Axis lift post 4: welded all round,above,4.45,"welds.csv, line 32"
+6,bench,weld on,Axis lift post foot 4,"drawings.pdf, page 31",,Axis lift post 4,,,,,,,,Axis lift post foot 4: welded all round,the front,0.226,"mark the holes of Axis lift post foot 4 from the part itself, take it off again, drill: marked.csv, line 5. welds.csv, line 22"
+7,bench,weld on,Axis lift post foot 3,"drawings.pdf, page 29",,Axis lift post 3,,,,,,,,Axis lift post foot 3: welded all round,the front,0.226,"mark the holes of Axis lift post foot 3 from the part itself, take it off again, drill: marked.csv, line 4. welds.csv, line 21"
+8,bench,weld on,Axis lift rail 2,"drawings.pdf, page 33",,Axis lift post 4,,,,,,,,Axis lift post 4: welded all round,above,1.22,"welds.csv, line 26"
+9,bench,weld on,Axis lift post 2,"drawings.pdf, page 26",,Axis lift rail 2,,,,,,,,Axis lift post 2: welded all round,above,4.45,"welds.csv, line 25"
+10,bench,weld on,Axis lift post foot 2,"drawings.pdf, page 27",,Axis lift post 2,,,,,,,,Axis lift post foot 2: welded all round,the front,0.226,"mark the holes of Axis lift post foot 2 from the part itself, take it off again, drill: marked.csv, line 3. welds.csv, line 20"
+11,bench,weld on,Axis lift post foot,"drawings.pdf, page 25",,Axis lift post,,,,,,,,Axis lift post foot: welded all round,the front,0.226,"mark the holes of Axis lift post foot from the part itself, take it off again, drill: marked.csv, line 2. welds.csv, line 19"
+12,bench,weld on,Axis lift rail 4,"drawings.pdf, page 35",,Axis lift post 3 + Axis lift post 4,,,,,,,,Axis lift post 3: welded all round; Axis lift post 4: welded all round,above,0.938,"welds.csv, line 29 and 30"
+13,bench,weld on,Axis lift rail 3,"drawings.pdf, page 34",,Axis lift post 3 + Axis lift post 4,,,,,,,,Axis lift post 3: welded all round; Axis lift post 4: welded all round,above,0.938,"welds.csv, line 27 and 28"
+14,bench,weld on,Axis lift rail 6,"drawings.pdf, page 36",,Axis lift rail 4 + Axis lift rail 5,,,,,,,,Axis lift rail 4: welded all round; Axis lift rail 5: welded all round,the front,0.539,"welds.csv, line 33 and 34"
+15,bench,weld on,Axis lift door lock plate,"drawings.pdf, page 47",,Axis lift rail 6,,,,,,,,Axis lift rail 6: welded,the front,0.482,"welds.csv, line 35"
+16,bench,rivet on,Axis lift wall foot,"drawings.pdf, page 40",,Axis lift post + Axis lift post 2,,,,,,,,Axis lift post: 2 blind rivets 3.2 x 8; Axis lift post 2: 2 blind rivets 3.2 x 8,above,0.41,
+17,bench,rivet on,Axis lift wall in,"drawings.pdf, page 41",,Axis lift post + Axis lift post 2,,,,,,,,Axis lift post: 4 blind rivets 3.2 x 8; Axis lift post 2: 4 blind rivets 3.2 x 8,above,1.94,
+18,bench,mount,Axis lift foot rivets 2,blind rivet 3.2x8,,Axis lift wall foot,,,,,,,,Axis lift wall foot: closed in its holes,the back,0.0018,
+19,bench,mount,Axis lift foot rivets,blind rivet 3.2x8,,Axis lift wall foot,,,,,,,,Axis lift wall foot: closed in its holes,the back,0.0018,
+20,bench,rivet on,Axis lift mouth,"drawings.pdf, page 42",,Axis lift wall in,,,,,,,,Axis lift wall in: 4 blind rivets 3.2 x 6; Axis lift wall in: 3 blind rivets 3.2 x 6,above,0.775,
+21,cell,mount the group,Axis lift post,"drawings.pdf, page 24",Axis lift post foot + Axis lift post 2 + Axis lift post foot 2 + Axis lift post 3 + Axis lift post foot 3 + Axis lift post 4 + Axis lift post foot 4 + Axis lift rail + Axis lift rail 2 + Axis lift rail 3 + Axis lift rail 4 + Axis lift rail 5 + Axis lift rail 6 + Axis lift wall foot + Axis lift foot rivets + Axis lift foot rivets 2 + Axis lift wall in + Axis lift mouth + Axis lift door lock plate,floor,,,,,,,,"floor: one anchor M10; floor: on the guard of the line: one screw M6 x 40 through the post into the thread M6 of a rivet nut in the top tube of the guard, washers in the gap",the front,28.1,"heavy, two people or a hoist. mark the holes of Axis lift post foot from the part itself, take it off again, drill: marked.csv, line 2. mark the holes of Axis lift post foot 2 from the part itself, take it off again, drill: marked.csv, line 3. mark the holes of Axis lift post foot 3 from the part itself, take it off again, drill: marked.csv, line 4. mark the holes of Axis lift post foot 4 from the part itself, take it off again, drill: marked.csv, line 5"
+22,cell,mount,Axis lift head nut 2,rivet nut M6,,Axis lift rail 2,,,,,,,,Axis lift rail 2: squeezed into its hole of 9 mm,below,0.006,
+23,cell,mount,Axis lift head nut,rivet nut M6,,Axis lift rail 2,,,,,,,,Axis lift rail 2: squeezed into its hole of 9 mm,below,0.006,
+24,bench,lay down,Axis lift head,"drawings.pdf, page 3",,,,,,,,,,,,1.26,
+25,bench,weld on,Axis lift mast,"drawings.pdf, page 2",,Axis lift head,,,,,,,,Axis lift mast: welded all round,the front,18,"heavy, two people or a hoist. welds.csv, line 2"
+26,bench,weld on,Axis lift motor bracket,"drawings.pdf, page 4",,Axis lift mast,,,,,,,,Axis lift mast: welded,above,0.225,"welds.csv, line 3"
+27,bench,weld on,Axis lift home bracket,"drawings.pdf, page 5",,Axis lift mast,,,,,,,,Axis lift mast: welded,above,0.118,"welds.csv, line 4"
+28,bench,lay down,Axis lift head block,"drawings.pdf, page 20",,,,,,,,,,,,0.141,
+29,bench,press in,Axis lift head bearing,bearing 7001 pair,,Axis lift head block,,,,,,,,"Axis lift head block: pressed in, the pair back to back",above,0.021,
+30,bench,mount the group,Axis lift head block,"drawings.pdf, page 20",Axis lift head bearing,Axis lift head,4 x M5x25,23 24 25 26,4.8,hex key 4,yes,long arm in the screw,,,the front,0.162,
+31,bench,lay down,Axis lift screw,"drawings.pdf, page 21",,,,,,,,,,,,3.44,
+32,bench,mount,Axis lift catch nut,catch nut M16,,Axis lift screw,,,,,,,,Axis lift screw: runs on its thread M16,above,0.033,
+33,bench,mount the group,Axis lift screw,"drawings.pdf, page 21",Axis lift catch nut,Axis lift head bearing,,,,,,,,Axis lift head bearing: the nut above pulls its shoulder against them,below,3.48,
+34,bench,weld on,Axis lift foot,"drawings.pdf, page 1",,Axis lift mast,,,,,,,,Axis lift foot: welded all round,the front,6.61,"mark the holes of Axis lift foot from the part itself, take it off again, drill: marked.csv, line 1. welds.csv, line 1"
+35,bench,press in,Axis lift head bearing 2,bearing 7001 pair,,Axis lift head block + Axis lift screw,,,,,,,,"Axis lift head block: pressed in, the pair back to back; Axis lift head bearing 2: the nut above pulls its shoulder against them",above,0.021,
+36,bench,mount,Axis lift bearing ring,retaining ring 28,,Axis lift head block,,,,,,,,Axis lift head block: snaps into its groove,,0.002,"no straight way in along x, y or z: Axis lift head block in the way, turn or tilt it"
+37,bench,mount,Axis lift nut,"drawings.pdf, page 23",,Axis lift screw,,,,,,,,Axis lift screw: runs on its thread M16,above,0.0639,
+38,bench,lay down,Axis lift slide back,"drawings.pdf, page 7",,,,,,,,,,,,1.06,
+39,bench,mount,Axis lift nut housing,"drawings.pdf, page 22",,Axis lift slide back,4 x M5x25,31 32 33 34,4.8,hex key 4,yes,long arm in the screw,,,above,0.509,
+40,bench,mount,Axis lift shoe 6,"drawings.pdf, page 12",,Axis lift slide back,,,,,,,,"Axis lift slide back: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the left,0.0215,
+41,bench,mount,Axis lift shoe 8,"drawings.pdf, page 12",,Axis lift slide back,,,,,,,,"Axis lift slide back: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the left,0.0215,
+42,bench,mount the group,Axis lift slide back,"drawings.pdf, page 7",Axis lift shoe 6 + Axis lift shoe 8 + Axis lift nut housing,Axis lift nut + Axis lift catch nut,,,,,,,,"Axis lift nut housing: stands in a slot 24.2 wide with 0.1 mm play, the step above it rests on the nut; Axis lift nut housing: stands in the same slot with 0.1 mm play and cannot turn",above,1.61,
+43,cell,mount the group,Axis lift head,"drawings.pdf, page 3",Axis lift foot + Axis lift mast + Axis lift motor bracket + Axis lift home bracket + Axis lift slide back + Axis lift shoe 6 + Axis lift shoe 8 + Axis lift head block + Axis lift head bearing + Axis lift head bearing 2 + Axis lift bearing ring + Axis lift screw + Axis lift nut housing + Axis lift nut + Axis lift catch nut,Axis lift head nut + Axis lift head nut 2 + floor,2 x M6x20,35 36,8.2,hex key 5,yes,long arm in the screw,,floor: four anchors M10,the right,31.5,"heavy, two people or a hoist. mark the holes of Axis lift foot from the part itself, take it off again, drill: marked.csv, line 1"
+44,bench,lay down,Axis lift slide right,"drawings.pdf, page 10",,,,,,,,,,,,1.25,
+45,bench,mount,Axis lift shoe 3,"drawings.pdf, page 9",,Axis lift slide right,,,,,,,,"Axis lift slide right: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the back,0.0215,
+46,bench,mount,Axis lift shoe 4,"drawings.pdf, page 9",,Axis lift slide right,,,,,,,,"Axis lift slide right: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the back,0.0215,
+47,cell,mount the group,Axis lift slide right,"drawings.pdf, page 10",Axis lift shoe 3 + Axis lift shoe 4,Axis lift slide back,3 x M5x25,10 11 12,4.8,hex key 4,yes,long arm in the screw,,,above,1.29,
+48,bench,lay down,Axis lift slide left,"drawings.pdf, page 8",,,,,,,,,,,,1.25,
+49,bench,mount,Axis lift shoe,"drawings.pdf, page 9",,Axis lift slide left,,,,,,,,"Axis lift slide left: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the front,0.0215,
+50,bench,mount,Axis lift shoe 2,"drawings.pdf, page 9",,Axis lift slide left,,,,,,,,"Axis lift slide left: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the front,0.0215,
+51,cell,mount the group,Axis lift slide left,"drawings.pdf, page 8",Axis lift shoe + Axis lift shoe 2,Axis lift slide back,3 x M5x25,4 5 6,4.8,hex key 4,yes,long arm in the screw,,,above,1.29,
+52,bench,lay down,Axis lift slide front,"drawings.pdf, page 6",,,,,,,,,,,,1.06,
+53,bench,weld on,Axis lift beam,"drawings.pdf, page 13",,Axis lift slide front,,,,,,,,Axis lift slide front: welded,above,0.786,"welds.csv, line 5"
+54,bench,weld on,Axis lift arm 4,"drawings.pdf, page 16",,Axis lift beam,,,,,,,,Axis lift beam: welded,above,0.325,"welds.csv, line 9"
+55,bench,weld on,Axis lift arm 3,"drawings.pdf, page 15",,Axis lift beam,,,,,,,,Axis lift beam: welded,above,0.325,"welds.csv, line 8"
+56,bench,weld on,Axis lift arm 2,"drawings.pdf, page 15",,Axis lift beam,,,,,,,,Axis lift beam: welded,above,0.325,"welds.csv, line 7"
+57,bench,weld on,Axis lift arm,"drawings.pdf, page 15",,Axis lift beam,,,,,,,,Axis lift beam: welded,above,0.325,"welds.csv, line 6"
+58,bench,weld on,Axis lift side guide,"drawings.pdf, page 17",,Axis lift arm + Axis lift arm 2 + Axis lift arm 3 + Axis lift arm 4,,,,,,,,Axis lift arm: welded; Axis lift arm 2: welded; Axis lift arm 3: welded; Axis lift arm 4: welded,above,0.439,"welds.csv, line 10 and 11 and 12 and 13"
+59,bench,weld on,Axis lift ball stop,"drawings.pdf, page 19",,Axis lift arm 4,,,,,,,,Axis lift arm 4: welded,above,0.0882,"welds.csv, line 18"
+60,bench,weld on,Axis lift side guide 2,"drawings.pdf, page 18",,Axis lift arm + Axis lift arm 2 + Axis lift arm 3 + Axis lift arm 4,,,,,,,,Axis lift arm: welded; Axis lift arm 2: welded; Axis lift arm 3: welded; Axis lift arm 4: welded,above,0.256,"welds.csv, line 14 and 15 and 16 and 17"
+61,bench,mount,Axis lift shoe 5,"drawings.pdf, page 12",,Axis lift slide front,,,,,,,,"Axis lift slide front: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the right,0.0215,
+62,bench,mount,Axis lift shoe 7,"drawings.pdf, page 12",,Axis lift slide front,,,,,,,,"Axis lift slide front: lies with 0.1 mm play in a pocket 3 mm deep, the mast keeps it in. Foil under it sets 0.1 mm to the mast",the right,0.0215,
+63,cell,mount the group,Axis lift slide front,"drawings.pdf, page 6",Axis lift shoe 5 + Axis lift shoe 7 + Axis lift beam + Axis lift arm + Axis lift arm 2 + Axis lift arm 3 + Axis lift arm 4 + Axis lift side guide + Axis lift side guide 2 + Axis lift ball stop,Axis lift slide left + Axis lift slide right,6 x M5x25,1 2 3 7 8 9,4.8,hex key 4,yes,long arm in the screw,,,above,3.97,
+64,cell,mount,Axis lift wall nut 2,rivet nut M6,,Axis lift post 2,,,,,,,,Axis lift post 2: squeezed into its hole of 9 mm,the right,0.006,
+65,cell,mount,Axis lift wall nut,rivet nut M6,,Axis lift post,,,,,,,,Axis lift post: squeezed into its hole of 9 mm,the left,0.006,
+66,cell,mount,Axis lift wall nut 8,rivet nut M6,,Axis lift post 2,,,,,,,,Axis lift post 2: squeezed into its hole of 9 mm,the right,0.006,
+67,cell,mount,Axis lift wall nut 7,rivet nut M6,,Axis lift post,,,,,,,,Axis lift post: squeezed into its hole of 9 mm,the left,0.006,
+68,cell,mount,Axis lift wall nut 14,rivet nut M6,,Axis lift post 2,,,,,,,,Axis lift post 2: squeezed into its hole of 9 mm,the right,0.006,
+69,cell,mount,Axis lift wall nut 13,rivet nut M6,,Axis lift post,,,,,,,,Axis lift post: squeezed into its hole of 9 mm,the left,0.006,
+70,cell,mount,Axis lift wall nut 20,rivet nut M6,,Axis lift post 2,,,,,,,,Axis lift post 2: squeezed into its hole of 9 mm,the right,0.006,
+71,cell,mount,Axis lift wall nut 19,rivet nut M6,,Axis lift post,,,,,,,,Axis lift post: squeezed into its hole of 9 mm,the left,0.006,
+72,cell,mount,Axis lift wall nut 26,rivet nut M6,,Axis lift post 2,,,,,,,,Axis lift post 2: squeezed into its hole of 9 mm,the right,0.006,
+73,cell,mount,Axis lift wall nut 25,rivet nut M6,,Axis lift post,,,,,,,,Axis lift post: squeezed into its hole of 9 mm,the left,0.006,
+74,cell,mount,Axis lift wall nut 32,rivet nut M6,,Axis lift post 2,,,,,,,,Axis lift post 2: squeezed into its hole of 9 mm,the right,0.006,
+75,cell,mount,Axis lift wall nut 31,rivet nut M6,,Axis lift post,,,,,,,,Axis lift post: squeezed into its hole of 9 mm,the left,0.006,
+76,cell,mount,Axis lift wall nut 4,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the right,0.006,
+77,cell,mount,Axis lift wall nut 10,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the right,0.006,
+78,cell,mount,Axis lift wall nut 16,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the right,0.006,
+79,cell,mount,Axis lift wall nut 22,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the right,0.006,
+80,cell,mount,Axis lift wall nut 28,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the right,0.006,
+81,cell,mount,Axis lift wall nut 34,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the right,0.006,
+82,cell,mount,Axis lift wall right,"drawings.pdf, page 38",,Axis lift wall nut 2 + Axis lift wall nut 4 + Axis lift wall nut 8 + Axis lift wall nut 10 + Axis lift wall nut 14 + Axis lift wall nut 16 + Axis lift wall nut 20 + Axis lift wall nut 22 + Axis lift wall nut 26 + Axis lift wall nut 28 + Axis lift wall nut 32 + Axis lift wall nut 34,12 x M6x20,38 40 44 46 50 52 56 58 62 64 68 70,8.2,hex key 5,yes,long arm in the screw,,,above,10.9,
+83,cell,mount,Axis lift wall nut 3,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the left,0.006,
+84,cell,mount,Axis lift wall nut 9,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the left,0.006,
+85,cell,mount,Axis lift wall nut 15,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the left,0.006,
+86,cell,mount,Axis lift wall nut 21,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the left,0.006,
+87,cell,mount,Axis lift wall nut 27,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the left,0.006,
+88,cell,mount,Axis lift wall nut 33,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the left,0.006,
+89,cell,mount,Axis lift wall left,"drawings.pdf, page 38",,Axis lift wall nut + Axis lift wall nut 3 + Axis lift wall nut 7 + Axis lift wall nut 9 + Axis lift wall nut 13 + Axis lift wall nut 15 + Axis lift wall nut 19 + Axis lift wall nut 21 + Axis lift wall nut 25 + Axis lift wall nut 27 + Axis lift wall nut 31 + Axis lift wall nut 33,12 x M6x20,37 39 43 45 49 51 55 57 61 63 67 69,8.2,hex key 5,yes,long arm in the screw,,,above,10.9,
+90,cell,mount,Axis lift wall nut 6,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the front,0.006,
+91,cell,mount,Axis lift wall nut 5,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the front,0.006,
+92,cell,mount,Axis lift wall nut 12,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the front,0.006,
+93,cell,mount,Axis lift wall nut 11,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the front,0.006,
+94,cell,mount,Axis lift wall nut 18,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the front,0.006,
+95,cell,mount,Axis lift wall nut 17,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the front,0.006,
+96,cell,mount,Axis lift wall nut 24,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the front,0.006,
+97,cell,mount,Axis lift wall nut 23,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the front,0.006,
+98,cell,mount,Axis lift wall nut 30,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the front,0.006,
+99,cell,mount,Axis lift wall nut 29,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the front,0.006,
+100,cell,mount,Axis lift wall rivets 2,blind rivet 3.2x8,,Axis lift wall in,,,,,,,,Axis lift wall in: closed in its holes,the back,0.0036,
+101,cell,mount,Axis lift wall rivets,blind rivet 3.2x8,,Axis lift wall in,,,,,,,,Axis lift wall in: closed in its holes,the back,0.0036,
+102,cell,mount,Axis lift wall nut 36,rivet nut M6,,Axis lift post 4,,,,,,,,Axis lift post 4: squeezed into its hole of 9 mm,the front,0.006,
+103,cell,mount,Axis lift wall nut 35,rivet nut M6,,Axis lift post 3,,,,,,,,Axis lift post 3: squeezed into its hole of 9 mm,the front,0.006,
+104,cell,mount,Axis lift wall nut 40,rivet nut M6,,Axis lift rail 2,,,,,,,,Axis lift rail 2: squeezed into its hole of 9 mm,above,0.006,
+105,cell,mount,Axis lift wall nut 39,rivet nut M6,,Axis lift rail,,,,,,,,Axis lift rail: squeezed into its hole of 9 mm,above,0.006,
+106,cell,mount,Axis lift wall nut 38,rivet nut M6,,Axis lift rail 2,,,,,,,,Axis lift rail 2: squeezed into its hole of 9 mm,above,0.006,
+107,cell,mount,Axis lift wall nut 37,rivet nut M6,,Axis lift rail,,,,,,,,Axis lift rail: squeezed into its hole of 9 mm,above,0.006,
+108,cell,mount,Axis lift door lock,guard lock body,,Axis lift door lock plate,4 x M5x45,86 87 88 89,5.5,hex key 4,yes,long arm in the screw,,,the front,0.484,
+109,cell,mount,Axis lift wall out,"drawings.pdf, page 37",,Axis lift wall nut 5 + Axis lift wall nut 6 + Axis lift wall nut 11 + Axis lift wall nut 12 + Axis lift wall nut 17 + Axis lift wall nut 18 + Axis lift wall nut 23 + Axis lift wall nut 24 + Axis lift wall nut 29 + Axis lift wall nut 30 + Axis lift wall nut 35 + Axis lift wall nut 36,12 x M6x20,41 42 47 48 53 54 59 60 65 66 71 72,8.2,hex key 5,yes,long arm in the screw,,,above,8.37,
+110,cell,mount,Axis lift coupling,coupling,,Axis lift screw,,,,,,,,Axis lift coupling: clamped on the shaft,below,0.05,
+111,cell,mount,Axis lift motor,M57B,,Axis lift motor bracket + Axis lift coupling,4 x M5x16,27 28 29 30,4.8,hex key 4,yes,long arm in the screw,,Axis lift motor: clamped on the shaft,below,1.75,
+112,cell,mount,Axis lift home,inductive sensor M8,,Axis lift home bracket,,,,,,,,"Axis lift home bracket: stands in a slot of 8.4 in the sheet, its own two nuts, 13 across flats, hold it there",above,0.05,
+113,cell,mount,Axis lift mouth rivets,blind rivet 3.2x6,,Axis lift mouth,,,,,,,,Axis lift mouth: closed in its holes,the back,0.0032,
+114,cell,mount,Axis lift mouth rivets 2,blind rivet 3.2x6,,Axis lift mouth,,,,,,,,Axis lift mouth: closed in its holes,the back,0.0024,
+115,cell,mount,Axis lift wall nut 41,rivet nut M6,,Axis lift rail 3,,,,,,,,Axis lift rail 3: squeezed into its hole of 9 mm,above,0.006,
+116,cell,mount,Axis lift roof,"drawings.pdf, page 39",,Axis lift wall nut 37 + Axis lift wall nut 38 + Axis lift wall nut 39 + Axis lift wall nut 40 + Axis lift wall nut 41,5 x M6x20,73 74 75 76 77,8.2,hex key 5,yes,long arm in the screw,,,above,2.61,
+117,cell,rivet on,Axis lift mouth lid,"drawings.pdf, page 43",,Axis lift mouth,,,,,,,,Axis lift mouth: 3 blind rivets 3.2 x 6,above,0.673,
+118,bench,lay down,Axis lift door,"drawings.pdf, page 44",,,,,,,,,,,,0.548,
+119,bench,lay down,Axis lift door hinge,hatch hinge,,,,,,,,,,,,0.05,
+120,bench,mount,Axis lift door hinge leaf,S275,,Axis lift door hinge,,,,,,,,Axis lift door hinge: turns on the wire of the hinge,above,0.02,
+121,bench,mount the group,Axis lift door hinge,hatch hinge,Axis lift door hinge leaf,Axis lift door,,,,,,,,,above,0.07,"only put in place, M3x16 hold it as soon as Axis lift wall out and Axis lift hinge bar is there"
+122,bench,mount,Axis lift hinge plate,"drawings.pdf, page 46",,Axis lift door + Axis lift door hinge leaf,4 x M3x16,79 81 83 85,1,hex key 2.5,yes,long arm in the screw,,,above,0.0259,
+123,bench,lay down,Axis lift door handle,"drawings.pdf, page 48",,,,,,,,,,,,0.0646,
+124,bench,press in,Axis lift door lock key pin 2,dowel pin 3x16,,Axis lift door handle,,,,,,,,Axis lift door handle: pressed in,the back,0.0009,
+125,bench,press in,Axis lift door lock key pin,dowel pin 3x16,,Axis lift door handle,,,,,,,,Axis lift door handle: pressed in,the back,0.0009,
+126,bench,mount the group,Axis lift door handle,"drawings.pdf, page 48",Axis lift door lock key pin + Axis lift door lock key pin 2,Axis lift door,,,,,,,,,the front,0.0664,"only put in place, M4x20 hold it as soon as Axis lift door lock key is there"
+127,bench,mount,Axis lift door lock key,radius actuator,,Axis lift door + Axis lift door handle,2 x M4x20,90 91,2.4,hex key 3,yes,long arm in the screw,,,the back,0.04,
+128,cell,mount the group,Axis lift door,"drawings.pdf, page 44",Axis lift hinge plate + Axis lift door hinge + Axis lift door hinge leaf + Axis lift door handle + Axis lift door lock key + Axis lift door lock key pin + Axis lift door lock key pin 2,Axis lift wall out,,,,,,,,,the front,0.75,"only put in place, M3x16 hold it as soon as Axis lift hinge bar is there"
+129,cell,mount,Axis lift hinge bar,"drawings.pdf, page 45",,Axis lift wall out + Axis lift door hinge,4 x M3x16,78 80 82 84,1,hex key 2.5,yes,long arm in the screw,,,the back,0.0259,
+130,cell,mount,Axis lift lid rivets 2,blind rivet 3.2x6,,Axis lift mouth lid,,,,,,,,Axis lift mouth lid: closed in its holes,the right,0.0024,
+131,cell,mount,Axis lift lid rivets,blind rivet 3.2x6,,Axis lift mouth lid,,,,,,,,Axis lift mouth lid: closed in its holes,the left,0.0024,
+132,cell,mount,Axis lift screw nut,nut M12 x 1,,Axis lift screw,,,,,,,,"Axis lift screw: turned on its thread M12 x 1 until the pair has no play, its ring locks it",above,0.012,
+133,cell,mount,Axis lift gap switch,inductive sensor M8,,Axis lift nut housing,,,,,,,,"Axis lift nut housing: turned into the thread M8 x 1 until 1 mm is left to the catch nut, its nut holds it",the front,0.05,
+134,cell,mount,Axis lift home flag,"drawings.pdf, page 11",,Axis lift slide right,2 x M3x8,13 14,1,hex key 2.5,yes,long arm in the screw,,,above,0.0251,
+135,cell,mount,Axis lift strip nut 8,rivet nut M5 long,,Axis lift arm 4,,,,,,,,Axis lift arm 4: squeezed into its hole of 7 mm,above,0.004,
+136,cell,mount,Axis lift strip nut 7,rivet nut M5 long,,Axis lift arm 4,,,,,,,,Axis lift arm 4: squeezed into its hole of 7 mm,above,0.004,
+137,cell,mount,Axis lift strip nut 6,rivet nut M5 long,,Axis lift arm 3,,,,,,,,Axis lift arm 3: squeezed into its hole of 7 mm,above,0.004,
+138,cell,mount,Axis lift strip nut 5,rivet nut M5 long,,Axis lift arm 3,,,,,,,,Axis lift arm 3: squeezed into its hole of 7 mm,above,0.004,
+139,cell,mount,Axis lift strip nut 4,rivet nut M5 long,,Axis lift arm 2,,,,,,,,Axis lift arm 2: squeezed into its hole of 7 mm,above,0.004,
+140,cell,mount,Axis lift strip nut 3,rivet nut M5 long,,Axis lift arm 2,,,,,,,,Axis lift arm 2: squeezed into its hole of 7 mm,above,0.004,
+141,cell,mount,Axis lift strip nut 2,rivet nut M5 long,,Axis lift arm,,,,,,,,Axis lift arm: squeezed into its hole of 7 mm,above,0.004,
+142,cell,mount,Axis lift strip nut,rivet nut M5 long,,Axis lift arm,,,,,,,,Axis lift arm: squeezed into its hole of 7 mm,above,0.004,
+143,cell,mount,Axis lift tray sensor,inductive sensor M8,,Axis lift ball stop,,,,,,,,"Axis lift ball stop: turned into the thread M8 x 1, 1.5 mm under the tray, its nut holds it",below,0.05,
+144,cell,mount,Axis lift ball,spring plunger M6,,Axis lift ball stop,,,,,,,,"Axis lift ball stop: turned into the thread M6 until the ball stands 1 mm above the strips, thread lock of low strength",above,0.004,
+145,cell,mount,Axis lift shim 8,shim ring 5x10x1,,Axis lift strip nut 8,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip 2 is there"
+146,cell,mount,Axis lift shim 6,shim ring 5x10x1,,Axis lift strip nut 6,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip 2 is there"
+147,cell,mount,Axis lift shim 4,shim ring 5x10x1,,Axis lift strip nut 4,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip 2 is there"
+148,cell,mount,Axis lift shim 2,shim ring 5x10x1,,Axis lift strip nut 2,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip 2 is there"
+149,cell,mount,Axis lift strip 2,"drawings.pdf, page 14",,Axis lift shim 2 + Axis lift strip nut 2 + Axis lift shim 4 + Axis lift strip nut 4 + Axis lift shim 6 + Axis lift strip nut 6 + Axis lift shim 8 + Axis lift strip nut 8,4 x M5x16,16 18 20 22,4.8,hex key 4,yes,long arm in the screw,,Axis lift strip 2: one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell,above,0.232,
+150,cell,mount,Axis lift shim 7,shim ring 5x10x1,,Axis lift strip nut 7,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip is there"
+151,cell,mount,Axis lift shim 5,shim ring 5x10x1,,Axis lift strip nut 5,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip is there"
+152,cell,mount,Axis lift shim 3,shim ring 5x10x1,,Axis lift strip nut 3,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip is there"
+153,cell,mount,Axis lift shim,shim ring 5x10x1,,Axis lift strip nut,,,,,,,,,above,0.0005,"only put in place, M5x16 hold it as soon as Axis lift strip is there"
+154,cell,mount,Axis lift strip,"drawings.pdf, page 14",,Axis lift shim + Axis lift strip nut + Axis lift shim 3 + Axis lift strip nut 3 + Axis lift shim 5 + Axis lift strip nut 5 + Axis lift shim 7 + Axis lift strip nut 7,4 x M5x16,15 17 19 21,4.8,hex key 4,yes,long arm in the screw,,Axis lift strip: one of the shim rings of 0.1 to 1 mm that set both strips level with those of the cell,above,0.232,

@@ -115,3 +115,19 @@ Motors,Filter fan,Filter box,marked,nut,4,M4,Filter box,,,"the inside of the fil
 Motors,Door magnet bar,Door leaf,none,glue,,,,,,,
 Motors,* spring switch,* spring switch bracket,none,fit,,,,,,,
 Motors,Load plunger,Torque disc,none,thread,,,,,,,"hang 1 kg on a lever of 100 mm at the nest, pulling with the clock seen from above: 16.6 N within 2 %, and 0 N within 0.3 after it"
+Lift,* screw nut,* screw,none,thread,,,,,,,
+Lift,* ball,* ball stop,none,thread,,,,,,,
+Lift,* tray sensor,* ball stop,none,thread,,,,,,,
+Lift,* gap switch,* nut housing,none,thread,,,,,,,
+Lift,Axis lift nut,* screw,none,thread,,,,,,,
+Lift,Axis lift foot,floor,holes,anchor,4,M10,,,,,"the mast stands upright within 1 mm over its height in both directions, thin sheet under the foot if not"
+Lift,* post foot*,floor,holes,anchor,1,M10,,,,,"the posts stand upright within 2 mm over their height, 11 mm of air to the guard"
+Lift,* post,floor,none,thread,,,,,,,
+Lift,* post 2,floor,none,thread,,,,,,,
+Lift,* wall in,* post,holes,rivet,4,,,,,,
+Lift,* wall in,* post 2,holes,rivet,4,,,,,,
+Lift,* wall foot,* post,holes,rivet,2,,,,,,
+Lift,* wall foot,* post 2,holes,rivet,2,,,,,,
+Lift,* mouth,* wall in,holes,rivet,7,,,,,,
+Lift,* mouth lid,* mouth,holes,rivet,6,,,,,,
+Lift,* catch nut,* screw,none,thread,,,,,,,

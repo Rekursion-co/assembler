@@ -1,0 +1,2 @@
+loop,group,carried_by,kind,axis,low,high,bend_mm,length_mm,cables,what,clamp_moving,strap_moving,clamp_still,strap_still,shape,state
+Loop of Axis lift,Axis lift,base,"chain 10 x 10, bend 38",Axis lift,0.0,1525.0,38.0,942,2,"W Axis lift gap switch, W Axis lift tray sensor",1016.3 -717.8 853.6 1033.3 -702.8 873.6,"7 mm of strap, side +x at 1037 -710 868",1016.3 -793.8 1616.1 1033.3 -778.8 1636.1,"4 mm of strap, side -y at 1022 -796 1626",U z y -1 391.2 38.0,free

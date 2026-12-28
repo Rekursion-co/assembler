@@ -21,6 +21,7 @@ KEY = {
     5: (4, 74, 29),
     6: (5, 85, 33),
     8: (6, 96, 38),
+    10: (8, 108, 44),
 }  # ISO 2936: across flats, long arm, short arm
 BLADE, HANDLE, GRIPS = (
     100,

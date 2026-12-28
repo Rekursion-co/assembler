@@ -21,15 +21,14 @@ SHARED = {  # drawings of parts that do not stand on the sheets of their machine
 
 @functools.lru_cache(maxsize=None)
 def heads():
-    """The heads of our own sensors in the first line: number -> its row, with the holder it replaces and its file for the printer."""
+    """The heads of our own sensors in the first line: number -> its row, with the holder it replaces and its sheet."""
     ours = {(r['place'], r['item']) for r in table('../planning/first_sensors.csv') if r['first_line'] == 'ours'}
     out = {}
     for k in ('G1', 'T1'):
         for r in table(f'../electronics/{k}/holders/holders.csv'):
             item = 'Beam sender and receiver' if r['machine'] == 'N02' else r['item']
             if (r['machine'], item) in ours:
-                name = re.sub(r'[^\w-]', '_', f"{r['no']}_{r['machine']}_{r['item']}", flags=re.A)
-                out[f"{k}-{r['no']}"] = {**r, 'file': f'../electronics/{k}/holders/{name}.stl'}
+                out[f"{k}-{r['no']}"] = {**r, 'file': f'../electronics/{k}/holders/holders.pdf'}
     return out
 
 

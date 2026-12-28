@@ -10,8 +10,8 @@ A small board that looks for light it sends itself. A sender and a receiver make
 |---|---|
 | Needed for one line | 74 boards: 34 senders, 34 receivers, 6 that look at a surface. Made as 3 panels with 84 |
 | Price of what they replace | US$1,006 |
-| Price of one board | US$5.00 from a board house, US$3.57 made here. A pair needs two |
-| Saving in one line | US$587 with boards from a board house, US$706 made here |
+| Price of one board | US$5.10 from a board house, US$3.67 made here. A pair needs two |
+| Saving in one line | US$578 with boards from a board house, US$698 made here |
 | Share of the price that is a guess | 13 %. Another 30 % is the price of a similar thing |
 
 N21, N22, freight, tax and the hours of people are not in it. The lines are in [savings.csv](savings.csv) and [parts.csv](parts.csv).

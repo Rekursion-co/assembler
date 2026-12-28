@@ -21,7 +21,9 @@ import shapely.geometry as G
 H = pathlib.Path(__file__).resolve().parents[1]
 FOIL = 0.05  # mm, half as thick as the thinnest rest that counts
 _a = np.arange(96) * math.tau / 96
-DISC = np.concatenate([np.stack([np.cos(_a), np.sin(_a)], 1) * k for k in (0.999, 0.93, 0.8, 0.5)] + [np.zeros((1, 2))])  # points to look at
+DISC = np.concatenate(
+    [np.stack([np.cos(_a), np.sin(_a)], 1) * k for k in (0.999, 0.93, 0.8, 0.5)] + [np.zeros((1, 2))]
+)  # points to look at
 
 
 def tools(text):
@@ -118,7 +120,11 @@ def test():
         ('sideways while low', head + wide + 'T2 M6\nG0 X10. Y10.\nG0 Z-3.9\nG0 X10. Y20.\nG0 Z5.\n'),
     ]
     out = [f'{n}: {faults(t)}' for n, t in ok if faults(t)] + [f'{n}: not noticed' for n, t in wrong if not faults(t)]
-    print('\n'.join(out + [f'fast moves: planted faults noticed: {sum(bool(faults(t)) for _, t in wrong)} of {len(wrong)}']))
+    print(
+        '\n'.join(
+            out + [f'fast moves: planted faults noticed: {sum(bool(faults(t)) for _, t in wrong)} of {len(wrong)}']
+        )
+    )
     return bool(out)
 
 
