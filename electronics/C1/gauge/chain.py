@@ -12,6 +12,7 @@ import json
 import math
 import pathlib
 import random
+import struct
 import sys
 import types
 
@@ -231,6 +232,28 @@ def cellbus_board(m):
         if isinstance(c, type) and hasattr(c, '_board'):
             return c._board
     raise SystemExit('design/Control/cellbus.py has no reader for the card any more')
+
+
+class Port:
+    """The line between the real driver and the simulated card. Keeps the last question and answer."""
+
+    def __init__(s, bench):
+        s.b, s.q, s.a, s.left = bench, b'', b'', b''
+
+    def flush(s):
+        s.left = b''
+
+    def write(s, q):
+        import modbus
+
+        at, n = struct.unpack('>HH', q[2:6])
+        a = bytes([q[0], q[1], 2 * n]) + struct.pack(f'>{n}H', *s.b.card.words()[at : at + n])
+        s.q, s.a = q, a + modbus.crc(a)
+        s.left = s.a
+
+    def read(s, n):
+        r, s.left = s.left[:n], s.left[n:]
+        return r
 
 
 def push(b, way, a, ms):
@@ -498,7 +521,9 @@ def wiring(W):
 
 def vectors(t):
     """Three runs of the program, conversion by conversion, for the test of the Rust program."""
-    q, out = t.q, []
+    import modbus
+
+    out = []
     slope, cubic = CONST
     out.append(('constants', *[v for r in slope for v in r], *cubic, 111, -222, 333, 2560))
     b = Bench(t, seed=21, only_probe=False, kept=[111, -222, 333])
@@ -522,7 +547,8 @@ def vectors(t):
 
     b.card.probe.converted, b.card.shake.answer, b.card.wrist.pulse = converted, answer, beat
     was = b.card.tick
-    count = [0]
+    count, port = [0], Port(b)
+    line = modbus.Line(port)
 
     def tick(now):
         was(now)
@@ -530,6 +556,9 @@ def vectors(t):
         count[0] += 1
         if count[0] % 25 == 0:
             out.append(('w', *b.card.words(), *b.card.probe.zero))
+            if line.words(b.card.c.address, 4, 0, 9) != b.card.words()[:9]:  # asked as cellbus.py does
+                raise SystemExit('the driver reads other numbers than the card has sent')
+            out.append(('q', port.q.hex(), port.a.hex()))
 
     b.card.tick = tick
     b.shake = 5.0

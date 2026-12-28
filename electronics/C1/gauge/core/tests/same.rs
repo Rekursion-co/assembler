@@ -1,6 +1,7 @@
 //! The program and its twin `../program.py` have to agree on every number. `../chain.py` writes same.csv while it simulates a card with a touch from the side,
 //! a wild number, a broken wire, a push too far and silent sensors.
 
+use gauge_core::bus::{LONGEST, Then, frame};
 use gauge_core::{Card, Constants, WORDS, shake::Talk};
 
 fn bytes(hex: &str) -> Vec<u8> {
@@ -48,6 +49,12 @@ fn the_same_numbers_as_the_simulation() {
                 assert_eq!(c.probe.zero.to_vec(), (WORDS + 1..WORDS + 4).map(n).collect::<Vec<_>>(), "line {i}: zero");
                 faults.iter_mut().zip([9, 12, 13]).for_each(|(f, k)| *f |= want[k]);
                 looked += 1;
+            }
+            // question of the real driver of the control program, and the answer that it has accepted
+            "q" => {
+                let mut out = [0; LONGEST];
+                assert_eq!(frame(&mut c, &bytes(f[1]), &mut out), Then::Answer(f[2].len() / 2), "line {i}");
+                assert_eq!(out[..f[2].len() / 2], bytes(f[2]), "line {i}: answer");
             }
             other => panic!("line {i}: {other}"),
         }
