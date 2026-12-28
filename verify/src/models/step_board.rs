@@ -69,7 +69,7 @@ fn heat(d: &Design) -> Vec<Finding> {
     // a motor stands still with all current in one winding: four of the eight transistors get everything
     let stands = |a: f64| (2.0 * RDS * a * a + 0.9 * a * 4.0 * DEAD * PWM + 4.0 * QRR * 48.0 * PWM) / 4.0;
     let one = stands(steady);
-    let burst = guards(d).most as f64; // A: for one second, the press of N07
+    let burst = (guards(d).most as f64 * 1000.0).round() / 1000.0; // A: for one second, the press of N07
     let bears = 1.0 - (hot - 70.0).max(0.0) / 85.0; // W: 1 W up to 70 C, nothing at 155 C, usual for such resistors
     let driver = 2.0 * QG * 12.0 * PWM + 12.0 * 0.5e-3;
     vec![

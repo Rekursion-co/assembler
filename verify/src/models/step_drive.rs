@@ -30,7 +30,7 @@ pub(super) fn henry(kind: &str) -> f64 {
 pub(super) fn setting(kind: &str) -> (u32, bool) {
     match kind {
         "CS-42" => (2500, true),
-        "CS-42S" => (2000, true),
+        "CS-42S" => (2200, true),
         "CS-42P" => (1000, true),
         "CS-57" => (5000, true),
         "CS-57S" => (5600, true), // the press of N07
@@ -64,6 +64,7 @@ pub(super) fn guards(d: &Design) -> Guards {
         hum: get("hum"),
         soft: get("soft"),
         most: get("most"),
+        hold: get("hold"),
     }
 }
 
@@ -147,6 +148,8 @@ impl Move {
 struct Begun {
     ready: [f64; 4],
     moved: [f64; 4],
+    /// Brakes that let go of their rotor.
+    let_go: [bool; 4],
 }
 
 /// Settings as the control program sends them, then power on and enable.
@@ -175,6 +178,7 @@ fn start(axes: &[&Axis], change: impl Fn(&mut Rig)) -> (Rig, Begun) {
 fn enable(rig: &mut Rig, n: usize) -> Begun {
     let (from, mut ready) = (rig.t, [f64::NAN; 4]);
     let (places, mut moved) = (rig.motors.each_ref().map(|m| m.q), [0.0f64; 4]);
+    let mut let_go = [false; 4];
     let given_up = |rig: &Rig| rig.t > from + 0.1 && (0..n).all(|k| rig.status(k).0 & 0x6F == 0x08);
     while rig.t < from + 3.0 && ready[..n].iter().any(|t| t.is_nan()) && !given_up(rig) {
         for k in 0..n {
@@ -197,10 +201,11 @@ fn enable(rig: &mut Rig, n: usize) -> Begun {
             rig.period();
             for k in 0..n {
                 moved[k] = moved[k].max((rig.motors[k].q - places[k]).abs());
+                let_go[k] |= rig.motors[k].brake > 0.0 && rig.motors[k].grip < 0.5;
             }
         }
     }
-    Begun { ready, moved }
+    Begun { ready, moved, let_go }
 }
 
 #[derive(Clone, Debug)]
@@ -598,7 +603,8 @@ fn blind(all: &[Axis]) -> Vec<Finding> {
     let faults = [Wires::PlugOut, Wires::HalfDead, Wires::Crossed, Wires::OutLater];
     let jobs: Vec<(Wires, usize, f64, Vec<&Axis>)> = (faults.iter())
         .flat_map(|w| (0..10).flat_map(|p| [0.3, 1.0].map(|play| (*w, p, play))))
-        .flat_map(|(w, p, play)| fours(&heavy).into_iter().map(move |v| (w, p, play, v)))
+        // three on a board: the first two see a motor that stands still, the third one a motor that proves at the same time
+        .flat_map(|(w, p, play)| heavy.chunks(3).map(move |v| (w, p, play, v.to_vec())).collect::<Vec<_>>())
         .collect();
     let mut drop = Worst::most();
     let (mut bad, mut n) = (vec![], 0);
@@ -631,7 +637,7 @@ fn blind(all: &[Axis]) -> Vec<Finding> {
         rig.wait(0.1);
         let each = four.iter().enumerate().map(|(k, a)| {
             let way = a.m.mm(begun.moved[k]);
-            let right = good && begun.ready[k].is_nan() && rig.status(k).2 == 0x7305;
+            let right = good && begun.ready[k].is_nan() && !begun.let_go[k] && rig.status(k).2 == 0x7305;
             (format!("{}, {w:?}, {p}, play {play}", a.m.axis), way, right)
         });
         each.collect::<Vec<_>>()
@@ -656,7 +662,7 @@ fn blind(all: &[Axis]) -> Vec<Finding> {
         .basis(format!("{SIM}. The brake has play of 0.3 or 1 degree, assumed. Limit: FOLLOW of Control/runtime.py")),
         none(
             "step_drive.blind_start",
-            "Such starts that do not end with the fault for the encoder and a shut brake",
+            "Such starts in which a brake opens, or that do not end with the fault for the encoder",
             "starts",
             &bad,
             6,
@@ -664,6 +670,41 @@ fn blind(all: &[Axis]) -> Vec<Finding> {
         .basis(SIM)
         .note(format!("{n} starts: plug out, one signal dead, encoders crossed, plug pulled between two starts")),
     ]
+}
+
+/// The encoder of another motor can pass the proof by chance. Then the brake opens although nothing counts, and the field has to hold the axis.
+fn chance(all: &[Axis]) -> Finding {
+    let heavy = hanging(all);
+    let jobs: Vec<(usize, Vec<&Axis>)> = (0..20).flat_map(|p| fours(&heavy).into_iter().map(move |v| (p, v))).collect();
+    let mut drop = Worst::most();
+    for found in side_by_side(jobs, |(p, four)| {
+        let (mut rig, begun) = start(&four, |r| {
+            put(r, (p as f64 + 0.3) / 20.0);
+            r.motors.iter_mut().for_each(|m| m.pulled = Some(m.count()));
+            r.board.axis.iter_mut().for_each(|a| a.motor.guards.proof = 0.0);
+        });
+        let from = rig.motors.each_ref().map(|m| m.q);
+        rig.wait(0.3);
+        let each = four.iter().enumerate().map(|(k, a)| {
+            let later = (rig.motors[k].q - from[k]).abs();
+            (format!("{}, {p}", a.m.axis), a.m.mm(begun.moved[k] + later))
+        });
+        each.collect::<Vec<_>>()
+    }) {
+        for (at, way) in found {
+            drop.see(way, at);
+        }
+    }
+    most(
+        "step_drive.chance_drop",
+        "Encoder of another motor that has passed the proof by chance: how far a hanging axis moves before its brake is shut again",
+        drop.value(),
+        "mm",
+        1.5,
+    )
+    .worst(drop.at.clone())
+    .basis(format!("{SIM}. Limit: FOLLOW of Control/runtime.py"))
+    .note("about 1 of 1,500 starts in which two motors with crossed encoders prove them at the same moment, calculated")
 }
 
 /// The brakes of the motors that we buy are not measured. Hanging axes have to start with any play and strength, and a second time too.
@@ -1113,6 +1154,9 @@ pub fn run(d: &Design) -> Vec<Finding> {
     if look(&["blind_drop", "blind_start"]) {
         out.extend(blind(&all));
     }
+    if look(&["chance_drop"]) {
+        out.push(chance(&all));
+    }
     if look(&["any_brake"]) {
         out.extend(brakes(&all));
     }
@@ -1144,6 +1188,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
         ("hum", table.hum, firm.hum),
         ("soft", table.soft, firm.soft),
         ("most", table.most, firm.most),
+        ("hold", table.hold, firm.hold),
     ]
     .iter()
     .filter(|(_, a, b)| a != b)

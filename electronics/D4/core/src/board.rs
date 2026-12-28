@@ -215,9 +215,12 @@ impl Board {
             }
         }
         let mut out = Outputs { clamp: self.clamp, ..Default::default() };
-        // one motor after the other proves its encoder, so two encoders in the wrong plugs do not pass for each other
-        let busy = self.axis.iter().position(|a| a.motor.proving().1);
-        let turn = busy.or(self.axis.iter().position(|a| a.motor.proving().0));
+        // motors with neighbouring plugs never prove their encoders at the same time: motors 1 and 3, then 2 and 4. An encoder in the plug of its
+        // neighbour stands still then
+        let any = |odd: usize, what: fn((bool, bool)) -> bool| {
+            self.axis.iter().skip(odd).step_by(2).any(|a| what(a.motor.proving()))
+        };
+        let odd = any(1, |p| p.1) || !any(0, |p| p.1) && !any(0, |p| p.0);
         for (k, a) in self.axis.iter_mut().enumerate() {
             if i.trip[k] && a.state != State::Fault {
                 a.drop_dead(error::SHORT);
@@ -228,7 +231,7 @@ impl Board {
                 count: i.count[k],
                 bus: i.bus,
                 free: false,
-                turn: turn == Some(k),
+                turn: (k % 2 == 1) == odd,
             };
             out.axis[k] = a.fast(s, self.volts);
         }

@@ -781,7 +781,8 @@ pub fn list() -> Vec<Fault> {
         "step_drive.start_drop",
     );
     for (name, row, value, check) in [
-        ("brake of a hanging axis opens without a proof of the encoder", "proof", "0", "step_drive.blind_drop"),
+        ("brake of a hanging axis opens without a proof of the encoder", "proof", "0", "step_drive.blind_start"),
+        ("field lets go of the rotor when a start fails with an open brake", "hold", "0", "step_drive.chance_drop"),
         ("rotor may run away from the field while its brake opens", "astray", "9", "step_drive.backwards"),
         ("learning push of the step drive without its stop", "stop", "0", "step_drive.belt_lag"),
         ("step drive that hums and does not get softer", "hum", "9", "step_drive.belt_hum"),

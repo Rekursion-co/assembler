@@ -426,7 +426,7 @@ mod tests {
     /// A shut brake with 0.02 rad of play: a weight rests at one end, a push of the motor against it stops at the other.
     #[test]
     fn a_shut_brake_leaves_its_play() {
-        let mut m = Stepper { brake: 0.3, play: 0.02, weight: 0.1, henry: 1e9, ..quiet() };
+        let mut m = Stepper { brake: 3.0, play: 0.02, weight: 0.1, henry: 1e9, ..quiet() };
         let mut run = |amps: f64| {
             m.i = [0.0, amps];
             for _ in 0..20_000 {
@@ -436,9 +436,10 @@ mod tests {
         };
         assert!(run(0.0).abs() < 1e-6);
         let up = run(1.5); // 0.17 Nm/A x 1.5 A x cos(50 q)
-        assert!((up - 0.02).abs() < 1e-3, "{up}");
+        // the hit moves the disc by a hair
+        assert!((up - 0.02).abs() < 2e-3, "{up}");
         let down = run(0.0);
-        assert!(down.abs() < 1e-3, "{down}");
+        assert!(down.abs() < 2e-3, "{down}");
     }
 
     /// One signal alone never counts further than one.

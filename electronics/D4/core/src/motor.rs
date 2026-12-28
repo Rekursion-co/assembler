@@ -5,8 +5,8 @@
 //! 2. Which way does the encoder count, and where does the rotor stand? A field pulls the rotor, turns forth until the encoder has seen it, and
 //!    back. Friction holds the rotor behind the field once on each side, so the middle is right.
 //!    An axis with a brake may hang, so its brake opens only when the encoder is proved (`prove`). A shut brake leaves the rotor a little
-//!    play. The motor pushes shortly at eight angles of the field, and the encoder has to count forth at one half of them and back at the
-//!    other. This also shows the angle of the rotor. When the brake opens, the field already stands where the rotor is, and leans against
+//!    play. The motor pushes shortly at eight angles of the field, again and again, and the encoder has to count forth at one half of them
+//!    and back at the other. This also shows the angle of the rotor. When the brake opens, the field already stands where the rotor is, and leans against
 //!    every fast movement (`lean`).
 //! 3. How far does the load pull the rotor away from the field? The same place with less current.
 //! 4. How fast does one ampere speed up the axis? A push and a stop, three times.
@@ -59,19 +59,36 @@ pub struct Guards {
     pub soft: f32,
     /// Largest current across the rotor, A. The channel carries it for one second.
     pub most: f32,
+    /// Above 0: if a start fails after the brake has opened, the field holds the rotor until the brake has shut again.
+    pub hold: f32,
 }
 
-pub const GUARDS: Guards = Guards { proof: 2.0, astray: 0.15, stop: 0.4, hum: 0.2, soft: 53.0, most: 5.6 };
+pub const GUARDS: Guards = Guards { proof: 2.0, astray: 0.25, stop: 0.4, hum: 0.2, soft: 52.0, most: 5.6, hold: 1.0 };
 
-/// Angles of the field at which the proof pushes, in one round.
+/// Angles of the field at which the proof pushes. Every eight pushes use each angle once, in an order from the dice.
 const PUSHES: usize = 8;
-/// In a push the current grows for so long to its full value, stays there, and then the rotor may fall back.
-const GROWS: u32 = ms(10);
-const STAYS: u32 = ms(2);
+/// In a push the current grows for so long to its full value, stays there, and then the rotor may fall back until it has been at rest for
+/// `CALM`, at most until `LAST`.
+const GROWS: u32 = ms(8);
+const STAYS: u32 = ms(6);
 const FALLS: u32 = ms(6);
-/// Two rounds, one after the other, have to find the rotor at the same angle, periods. If they do not, more follow, up to this many.
-const ALIKE: f32 = 0.07;
-const ROUNDS: u8 = 5;
+const CALM: u32 = ms(4);
+const LAST: u32 = ms(30);
+/// These pushes are short, so they may take more than the set current: a sheet gives the torque of a motor with its rated current in both
+/// windings, which is 1.41 times the rated current across the rotor. That moves an axis with much friction too.
+const HARDER: f32 = 1.4;
+/// Every push that moves the rotor is an arrow in the direction of the field, turned round if the rotor went back. The arrows of the own motor
+/// point to one side, those of a foreign one anywhere. The square of their sum over the sum of their squares stays below 9 by chance, but
+/// for about 1 of 1,500 proofs in which another motor moves this encoder at the same moment. Without any moving motor there is no arrow at all.
+const SURE: f32 = 9.0;
+/// Not before so many arrows, and no more pushes than this.
+const ARROWS: u8 = 8;
+const TRIES: u8 = 56;
+/// A stop after a learning push lasts until the axis rests, at most so many times as long as the push. A weight of more than half the torque of
+/// the motor speeds up a push downwards and slows down its stop, so the stop takes three times as long.
+const STOPS: f32 = 4.0;
+/// With a weight above this share of the current, the stop ends as soon as the rotor turns round.
+const HANGS: f32 = 0.2;
 /// A brake that slips lets the rotor go this far, periods. Then it is no brake.
 const SLIPS: f32 = 0.75;
 /// The rotor has to go along when the field turns further than the place where it was first seen to move, periods.
@@ -80,6 +97,8 @@ const FOLLOWS: f32 = 0.05;
 /// Softest control of an axis that hums, and the time in which it gets there, s.
 const SOFTEST: f32 = 0.3;
 const SOFTER: f32 = 0.05;
+/// A hum lasts. One swing after a move does not count.
+const LOUD: u32 = ms(100);
 /// While it learns, a push is no hum, ms.
 const CALMS: u32 = ms(12);
 /// What one motor may give back to the supply when that starts to rise above `soft`, and 3 V higher, W. Four times the smaller figure is less
@@ -228,16 +247,22 @@ pub struct Motor {
     side: [f32; 4],
     // proof of the encoder
     pub guards: Guards,
-    tries: [Try; PUSHES],
-    /// Pushes done in this round, the angle of the next one and the step to the one after it, in eighths of a turn.
-    done: usize,
-    eighth: usize,
-    stride: usize,
-    /// Place at the start of the push, and whether it is over.
+    /// Eighths of a turn of the field in the order of the next pushes, and how many pushes are done.
+    order: [u8; PUSHES],
+    done: u8,
+    /// Place at the start of the push, and whether it is over. Then: the last count, and since when it has not changed.
     stood: Option<f32>,
     over: bool,
-    /// Angle that the last round found.
-    found: Option<f32>,
+    seen_at: i32,
+    quiet: u32,
+    /// Current at which the last push moved the rotor, below 0 if it went back. 0: it did not move.
+    moved: f32,
+    /// Sum of the arrows, sum of their squares, their number.
+    arrow: [f32; 2],
+    squares: f32,
+    arrows: u8,
+    /// Pushes after which the rotor fell back: angle of the field seen from its place at the start of the proof, and current.
+    fell: [(f32, f32); PUSHES],
     /// Angle of the field in which the rotor stood when its brake opened, turns.
     zero: f32,
     /// How far the field stands ahead of it, so that the current already carries the weight.
@@ -246,11 +271,14 @@ pub struct Motor {
     pub dice: u32,
     /// Swing of the field and place of the rotor when it was first seen to go along.
     took: Option<(f32, f32)>,
+    /// A start that failed with an open brake: place of the rotor, periods, and angle of the field that holds it, turns.
     mark: f32,
+    held: f32,
     // hum
     ease: f32,
     mid: f32,
     hum: f32,
+    loud: u32,
     pub trouble: Option<Trouble>,
 }
 
@@ -258,15 +286,6 @@ impl Default for Motor {
     fn default() -> Self {
         Self::new()
     }
-}
-
-/// One push of the proof: angle of the field seen from the rotor at its start, and the current at which the rotor moved, below 0 if it went back.
-/// 0: it did not move. `back`: it fell back when the current was gone, so a weight pulls there.
-#[derive(Clone, Copy, Debug)]
-struct Try {
-    at: f32,
-    amps: f32,
-    back: bool,
 }
 
 /// Angle of the field for a count, turns from 0 to 1, without the offset.
@@ -330,21 +349,27 @@ impl Motor {
             sums: [0.0; 10],
             side: [0.0; 4],
             guards: GUARDS,
-            tries: [Try { at: 0.0, amps: 0.0, back: false }; PUSHES],
+            order: [0; PUSHES],
             done: 0,
-            eighth: 0,
-            stride: 1,
             stood: None,
             over: false,
-            found: None,
+            seen_at: 0,
+            quiet: 0,
+            moved: 0.0,
+            arrow: [0.0; 2],
+            squares: 0.0,
+            arrows: 0,
+            fell: [(0.0, 0.0); PUSHES],
             zero: 0.0,
             ahead: 0.0,
             dice: 1,
             took: None,
             mark: 0.0,
+            held: 0.0,
             ease: 1.0,
             mid: 0.0,
             hum: 0.0,
+            loud: 0,
             trouble: None,
         }
     }
@@ -368,7 +393,7 @@ impl Motor {
     }
 
     /// Both windings shorted: the rotor turns against its own current. That holds nothing, but a load goes down slowly until its brake has shut.
-    /// A rotor that the field holds although its encoder counts backwards stays in the field.
+    /// A rotor that the field holds although its encoder counts backwards or not at all stays in the field.
     pub fn short(&mut self) {
         if self.phase != Phase::Grab {
             self.go(Phase::Short);
@@ -519,108 +544,135 @@ impl Motor {
     /// The encoder counts backwards, so the rotor stood opposite to the field, and it is `n` periods on the other side of where it seems to be.
     /// The field goes there and holds it until the brake has shut.
     fn grab(&mut self, s: &Sense, n: f32, full: f32) -> Power {
+        self.freeze(Trouble::Backwards, self.zero + 0.5 - n, s, n, full)
+    }
+
+    /// The brake is open and the start has failed. The field stands still at this angle and holds the rotor until the brake has shut.
+    fn freeze(&mut self, why: Trouble, angle: f32, s: &Sense, n: f32, full: f32) -> Power {
         self.go(Phase::Grab);
-        self.trouble = Some(Trouble::Backwards);
-        self.mark = n;
-        self.current(s, self.zero + 0.5 - n, 0.0, full, 0.0)
+        self.trouble = Some(why);
+        (self.mark, self.held) = (n, angle);
+        self.current(s, angle, 0.0, full, 0.0)
     }
 
     /// Starts the proof of the encoder.
     fn look(&mut self, s: &Sense) {
         self.go(Phase::Prove);
         self.from = s.count;
-        (self.round, self.found) = (0, None);
         (self.sum_d, self.sum_q) = (0.0, 0.0);
+        (self.done, self.stood, self.over) = (0, None, false);
+        (self.arrow, self.squares, self.arrows) = ([0.0; 2], 0.0, 0);
+        self.fell = [(0.0, 0.0); PUSHES];
         self.shuffle();
     }
 
-    /// The pushes of the next round come in another order.
-    fn shuffle(&mut self) {
+    fn roll(&mut self, sides: usize) -> usize {
         self.dice = self.dice.wrapping_mul(1_103_515_245).wrapping_add(12_345);
-        (self.eighth, self.stride) = ((self.dice >> 16) as usize % PUSHES, 1 + 2 * ((self.dice >> 20) as usize % 4));
-        (self.done, self.stood, self.over) = (0, None, false);
+        (self.dice >> 16) as usize % sides
+    }
+
+    /// The next eight pushes come in another order.
+    fn shuffle(&mut self) {
+        self.order = core::array::from_fn(|k| k as u8);
+        for k in (1..PUSHES).rev() {
+            let other = self.roll(k + 1);
+            self.order.swap(k, other);
+        }
     }
 
     /// The brake is shut and stays shut until this has passed. It leaves the rotor a little play.
     ///
     /// The field stands at one of eight angles and the current grows until the counts move by two. Then it is gone at once, so a brake that slips
-    /// lets a load down by a hair only. The rotor goes forth where the field is ahead of it and back where the field is behind. So the angles that
-    /// move it forth lie in one half of the period and the others in the other half, and their middle shows where the rotor stands. A plug that is
-    /// out, a broken wire, two wires that touch or a dead encoder give no count, or one forth and back. An encoder of another motor stands still,
-    /// because only this one moves. A motor of another board that starts at the same moment pushes in another order.
-    /// What it cannot see is whether the encoder counts backwards: that looks like a rotor half a period further.
+    /// lets a load down by a hair only. The rotor goes forth where the field is ahead of it and back where the field is behind. So the sum of all
+    /// pushes shows where the rotor stands. A plug that is out, a broken wire, two wires that touch or a dead encoder give no count, or one forth
+    /// and back. An encoder of a motor that is not in its own proof stands still. One that is in its proof too moves without any order (`SURE`).
+    /// What this cannot see is whether the encoder counts backwards: that looks like a rotor half a period further.
     fn prove(&mut self, s: &Sense, set: &Setting, full: f32, turns: f32) -> Power {
+        let hard = (HARDER * set.peak).min(self.guards.most);
         let x = s.count.wrapping_sub(self.from) as f32;
         if abs(x) * turns > SLIPS {
             return self.refuse(Trouble::Slipped, s, set);
         }
         let stood = *self.stood.get_or_insert(x);
-        let at = self.eighth as f32 / PUSHES as f32;
+        let at = self.order[self.done as usize % PUSHES] as f32 / PUSHES as f32;
         let mut i = 0.0;
         if !self.over {
-            i = full * (self.tick as f32 / GROWS as f32).min(1.0);
-            let moved = abs(x - stood) >= self.guards.proof;
-            if moved || self.tick >= GROWS + STAYS {
-                let amps = if !moved {
+            i = hard * (self.tick as f32 / GROWS as f32).min(1.0);
+            let went = abs(x - stood) >= self.guards.proof;
+            if went || self.tick >= GROWS + STAYS {
+                self.moved = if !went {
                     0.0
                 } else if x > stood {
                     i
                 } else {
                     -i
                 };
-                self.tries[self.done] = Try { at: at - stood * turns, amps, back: false };
                 (self.over, self.tick, i) = (true, 0, 0.0);
+                (self.seen_at, self.quiet) = (s.count, 0);
             }
-        } else if self.tick >= FALLS {
-            self.tries[self.done].back = abs(x - stood) < 1.5;
-            (self.over, self.stood, self.tick) = (false, None, 0);
-            self.eighth = (self.eighth + self.stride) % PUSHES;
-            self.done += 1;
-            if self.done == PUSHES {
-                self.round += 1;
-                let now = self.judge();
-                if let (Some(a), Some(b)) = (now, self.found)
-                    && abs(wrap(a - b)) <= ALIKE
-                {
-                    let mean = b + 0.5 * wrap(a - b);
-                    self.ahead = self.weight(mean, full);
-                    self.zero = wrap(mean + x * turns);
+        } else {
+            self.quiet = if s.count == self.seen_at { self.quiet + 1 } else { 0 };
+            self.seen_at = s.count;
+            if self.tick >= FALLS && self.quiet >= CALM || self.tick >= LAST {
+                self.arrow(at - stood * turns, hard, abs(x - stood) < 1.5);
+                (self.over, self.stood, self.tick) = (false, None, 0);
+                self.done += 1;
+                let [c, d] = self.arrow;
+                if self.arrows >= ARROWS && c * c + d * d >= SURE * self.squares {
+                    let rotor = atan2(d, c) - 0.25;
+                    self.ahead = self.weight(rotor, full);
+                    self.zero = wrap(rotor + x * turns);
                     return self.proved(s, set, full, turns);
                 }
-                self.found = now;
-                if self.round >= ROUNDS {
+                if self.done >= TRIES {
                     return self.refuse(Trouble::Silent, s, set);
                 }
-                self.shuffle();
+                if self.done as usize % PUSHES == 0 {
+                    self.shuffle();
+                }
             }
         }
         self.current(s, at, 0.0, i, 0.0)
     }
 
-    /// Where the rotor stands, from one round of pushes. The less current one of them took, the more it counts.
-    fn judge(&self) -> Option<f32> {
-        let moved = || self.tries.iter().filter(|t| t.amps != 0.0);
-        let (mut c, mut d) = (0.0, 0.0);
-        for t in moved() {
-            let (sn, cs) = sin_cos(t.at);
-            (c, d) = (c + cs / t.amps, d + sn / t.amps);
+    /// Adds the push that is over. The less current it took, the more it counts, up to three times.
+    fn arrow(&mut self, at: f32, hard: f32, back: bool) {
+        if self.moved == 0.0 {
+            return;
         }
-        let rotor = atan2(d, c) - 0.25;
-        let fits = |t: &Try| t.amps * sin_cos(t.at - rotor).0 > -0.1 * abs(t.amps);
-        (moved().count() >= 2 && moved().all(fits)).then_some(rotor)
+        let long = (hard / abs(self.moved)).min(3.0);
+        let way = if self.moved > 0.0 { long } else { -long };
+        let (sn, cs) = sin_cos(at);
+        self.arrow = [self.arrow[0] + way * cs, self.arrow[1] + way * sn];
+        self.squares += long * long;
+        self.arrows += 1;
+        if back {
+            // the ones with the least current stay
+            let weakest = |f: &(f32, f32)| if f.1 == 0.0 { f32::MAX } else { abs(f.1) };
+            let mut worst = 0;
+            for k in 1..PUSHES {
+                if weakest(&self.fell[k]) > weakest(&self.fell[worst]) {
+                    worst = k;
+                }
+            }
+            if abs(self.moved) < weakest(&self.fell[worst]) {
+                self.fell[worst] = (at, self.moved);
+            }
+        }
     }
 
     /// How far the field has to stand ahead of the rotor to carry the weight, turns. A weight shows where the rotor falls back after a push.
     fn weight(&self, rotor: f32, full: f32) -> f32 {
         let (mut least, mut way) = (f32::MAX, 0.0);
-        for t in self.tries.iter().filter(|t| t.back && t.amps != 0.0) {
-            let takes = abs(t.amps * sin_cos(t.at - rotor).0);
+        for &(at, amps) in self.fell.iter().filter(|f| f.1 != 0.0) {
+            let takes = abs(amps * sin_cos(at - rotor).0);
             if takes < least {
-                (least, way) = (takes, if t.amps > 0.0 { 1.0 } else { -1.0 });
+                (least, way) = (takes, if amps > 0.0 { 1.0 } else { -1.0 });
             }
         }
         let r = (least / full).min(0.7);
-        way * (r + r * r * r / 6.0) * core::f32::consts::FRAC_1_PI * 0.5
+        // the push had to overcome friction and inertia too, so half of it counts
+        0.5 * way * (r + r * r * r / 6.0) * core::f32::consts::FRAC_1_PI * 0.5
     }
 
     /// The encoder is proved and the rotor stands at `zero`. The brake may open.
@@ -706,7 +758,7 @@ impl Motor {
                     self.go(Phase::Short);
                     return self.shorted(s, set);
                 }
-                self.current(s, self.zero + 0.5 - self.mark, 0.0, full, 0.0)
+                self.current(s, self.held, 0.0, full, 0.0)
             }
             Phase::Side | Phase::Settle if set.open => {
                 if t >= ms(80) && s.free {
@@ -770,7 +822,13 @@ impl Motor {
                     }
                     match self.took {
                         None if n > 0.3 => self.took = Some((self.swing, n)),
-                        None if t >= ms(300) => return self.refuse(Trouble::Silent, s, set),
+                        // it never saw the rotor move: the encoder of another motor has passed the proof by chance
+                        None if t >= ms(300) => {
+                            if self.guards.hold <= 0.0 {
+                                return self.refuse(Trouble::Silent, s, set);
+                            }
+                            return self.freeze(Trouble::Silent, self.zero + self.ahead, s, n, full);
+                        }
                         Some((swing, place)) if self.swing >= (swing + FURTHER).min(1.0) => {
                             if n - place < FOLLOWS && swing < 0.9 {
                                 return self.grab(s, n, full);
@@ -901,7 +959,10 @@ impl Motor {
         let z = self.iq - self.mid;
         self.hum += (z * z - self.hum) * T * 100.0;
         let most = self.guards.hum * set.peak;
-        if self.hum > most * most {
+        // speeding up a heavy axis looks like a hum, so only an axis that should stand is heard
+        let stands = self.phase == Phase::Rest || abs(self.rv) < 1.0;
+        self.loud = if stands && self.hum > most * most { self.loud + 1 } else { 0 };
+        if self.loud > LOUD {
             self.ease = (self.ease * (1.0 - T / SOFTER)).max(SOFTEST);
         }
     }
@@ -1047,7 +1108,9 @@ impl Motor {
             return self.torque(s, set, turns, i);
         }
         let stop = self.tick as f32 * T;
-        if way * self.v <= 0.0 && stop >= self.guards.stop * self.swing || stop >= self.swing || self.tick >= ms(100) {
+        // a weight that hangs turns the rotor by itself, and more current that way would only speed it up
+        let long = stop >= self.guards.stop * self.swing || abs(self.load) > HANGS * set.peak;
+        if way * self.v <= 0.0 && long || stop >= STOPS * self.swing || self.tick >= ms(100) {
             let [b, w] = fit(&self.sums, &self.side);
             let b = if b > 0.0 { (b * 1e6).clamp(3e3, 3e7) } else { 1e5 };
             // the first push only serves to see the speed better in the next two

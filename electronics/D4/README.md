@@ -53,11 +53,32 @@ Sockets with 3.0 mm pitch for the crimped terminal 43030. The dot stands at pin 
 | | |
 |---|---|
 | Supply of the motors | 48 V, at most 50 V. The braking resistor begins at 52.5 V, all bridges go off at 60 V, parts stand 100 V |
-| Current of a motor | 4 A for as long as you like, 5 A for about a second |
+| Current of a motor | 4 A for as long as you like, 5 A for 1.7 seconds, 5.6 A for one second. Only the press of N07 gets 5.6 A |
 | All four motors | fuse of 8 A |
 | Motor without an encoder | object 2301h = 1. It runs with a turning field and cannot notice lost steps. Simulated with the NEMA 8 motor of N08 at 0.6 A |
 | Air | up to 45 °C, moving. Above 95 °C on the board all motors stop |
 | Network cable | the parts between cable and board stand 50 V. The shield of the cable goes to the cabinet, not to the board |
+
+## How a hanging axis starts
+
+The brake stays shut until the drive has seen the encoder count its own motor. This costs no part, it is only program:
+
+1. A shut brake leaves the rotor a little play. The motor pushes for about 10 ms at eight angles of its field, again and again in another order. The encoder has to count at least 2 steps forth at the angles of one half and back at the others. When enough pushes agree, at least 8 that moved the rotor, the angle of the rotor is known too. This takes about 0.4 s.
+2. Motors 1 and 3 of a board do this together, then motors 2 and 4. So encoders in neighbouring plugs do not pass for each other.
+3. Then the brake opens. The field already stands where the rotor is, a little ahead for the weight, and leans against every fast movement.
+4. If the rotor leaves the field by a quarter of a period, the encoder counts backwards. If it never counts at all, the encoder belongs to another motor. In both cases the field holds the rotor until the brake has shut, and the drive reports 7305h.
+
+| What is wrong | What happens |
+|---|---|
+| Plug of the encoder out, one wire broken, two wires that touch, dead encoder | 7305h, the brake stays shut |
+| Encoder of another motor that stands still | 7305h, the brake stays shut |
+| Encoder of another motor that proves its own at the same moment: plug 1 with 3, 2 with 4, or a motor of another board | 7305h. By chance about 1 of 1,500 starts passes this step, calculated. Then the brake opens, the field holds the axis until the brake has shut again, and 7305h follows |
+| Encoder that counts backwards | 7305h after less than half a period. The first step cannot see this, because it looks like a rotor half a period further |
+| Brake without play | 7305h, the brake stays shut |
+| Brake that slips | the axis moves by a few counts, then 7305h |
+| Plug pulled out while the axis stands still and is held | seen only when the load moves, see step_drive.encoder_out |
+
+[guards.csv](guards.csv) has the numbers of these protections. `verify` takes them from there, takes one after the other away and looks whether that is noticed.
 
 ## The network needs a vendor ID
 
@@ -77,9 +98,10 @@ A board stands upright at the place of a bought drive, on four spacers M3 on an 
 2. Load `d4test` through pads 14 to 16 with the [load card](load_card.csv) and compare its values with [tests.csv](tests.csv). N21 does this alone.
 3. Load `d4`. The uppermost of the four lamps stays dark: steady is a fault of a motor, fast blinking a dead memory. The first start writes the memory of the network chip.
 4. One network cable, no motor: the control computer must see one device with vendor 0 and product 0x44340001.
-5. 48 V from a supply with a limit of 1 A and one motor on the table without a load. Enable it at 500 mA. It turns by a few hundredths of a turn, finds its field and holds. A fault 7305h here means that the encoder counts backwards: swap A and B. Turn the shaft a little by hand and enable it again, twenty times: it has to find its field from every place. Then write 1 to 2403h, *there is a brake*, and do the same twenty times: now it starts in the way of an axis that can fall (finding F140).
-6. Go on with the 12 steps of [step_drive_test.csv](../../design/Papers/step_drive_test.csv). One thing is different in step 6: the common wire of a home switch goes to pin 4 of its ENC plug, which has 24 V, and not to 0 V.
-7. Then one machine at a time, and **no axis that hangs before one has started 100 times on a bench** and never moved by more than 1.5 mm (F140). Put something soft below it: what keeps it from falling has only been simulated. Keep the bought drive, it is the way back.
+5. Measure each cable of a motor before its plug goes in: less than 5 ohm from A+ to A- and from B+ to B-, and more than 1 Mohm between A and B and from each of them to the housing (F123). Then 48 V from a supply with a limit of 1 A and one motor on the table without a load. Enable it at 500 mA. It turns by a few hundredths of a turn, finds its field and holds. A fault 7305h here means that the encoder counts backwards: swap A and B. Turn the shaft a little by hand and enable it again, twenty times: it has to find its field from every place.
+6. Now a motor with a brake, still without a load. With the brake shut turn the shaft forth and back by hand and read 6064h: the play has to be at least 2 counts, 0.2 degrees. Write 1 to 2403h, *there is a brake*, and enable it twenty times, each time from another place. Then once each with the encoder plug out, with the encoder of a second motor, with A+ cut off, and with A and B changed over: 7305h every time. In the first three the brake must not click.
+7. Go on with the 12 steps of [step_drive_test.csv](../../design/Papers/step_drive_test.csv). One thing is different in step 6: the common wire of a home switch goes to pin 4 of its ENC plug, which has 24 V, and not to 0 V.
+8. Then one machine at a time, and **no axis that hangs before one has started 100 times on a bench** and never moved by more than 1.5 mm (F140). Put something soft below it: what keeps it from falling has only been simulated. Keep the bought drive, it is the way back.
 
 Caps for the nozzle sit on the ten sockets. Take them off after soldering. Their height is not in the drawing of the maker, 2 mm are assumed: measure one before N21 places the first.
 
@@ -87,11 +109,11 @@ Caps for the nozzle sit on the ten sockets. Take them off after soldering. Their
 
 `verify` holds these results, see [step_board.rs](../../verify/src/models/step_board.rs) and [step_drive.rs](../../verify/src/models/step_drive.rs).
 
-- **What keeps a hanging axis from falling when it is switched on has only been simulated (F140).** The rotor may stand opposite to the first field. When the brake opens, the load then turns it to the next place where it can rest. Before, it could swing on from there, and the axis fell by up to 3.0 mm. Now the field leans against every fast movement while the brake opens, which takes the swing out. If the rotor still goes further than one period, the drive shuts the brake and shorts the motor, so the load goes down slowly until the brake holds. In the simulation nine hanging axes started from 12 places each, with the loads of the tables and with 18 changes: weight up to 2 times, friction from 0.3 to 2 times, inertia from 0.6 to 10 times, a brake that opens in 2 to 160 ms. None failed, and the furthest movement was 0.42 mm. No axis that hangs may run on a D4 before the test with 100 starts.
-- **All this needs the encoder.** If its plug is out when a hanging axis is switched on, the drive sees the fall only after about half a second. Simulated: up to 32 mm. Check the plug before each first start.
-- **An axis on a very soft belt can follow badly after some starts (F141).** On such a belt the rotor swings by itself while the drive tries to learn how heavy the axis is. **Four equal heavy axes that brake together can switch the board off (F142).**
-- **Too little torque in reserve on two axes.** Z5 of N07 has 1.37 times what its press work needs at 300 rpm, X1 of H-Finishing has 1.42 times at 2,292 rpm. The aim is 1.5. The supply sets this limit, so the bought drive at 48 V has it too.
-- **A short right at the motor plug can kill a transistor:** 265 A by calculation where the part stands 140 A. A short behind 1 m of cable stays at 56 A.
+- **What keeps a hanging axis from falling when it is switched on has only been simulated (F140, F173).** See [How a hanging axis starts](#how-a-hanging-axis-starts). No axis that hangs may run on a D4 before the test with 100 starts.
+- **Nobody has measured how much play the brakes of the motors have.** The proof of the encoder needs at least 0.2 degrees. A brake without play does not let anything fall, but its axis does not start.
+- **Four equal heavy axes that brake together** give back more than the braking resistor takes (F142). Above 52 V of supply the motors give less back, so set the supply to 50 V at most. With a broken braking resistor the board still switches off.
+- **Too little torque in reserve on one axis.** X1 of H-Finishing has 1.42 times what its work needs at 2,292 rpm by the curve of the data sheet. The aim is 1.5. There the voltage is the limit, so the bought drive at 48 V has it too.
+- **A short right at the motor plug can kill a transistor:** 265 A by calculation where the part stands 140 A (F123). A short behind 1 m of cable stays at 56 A. A faster switch-off does not help: with 0.1 instead of 0.5 microseconds it is still 172 A. A choke of 2.2 uH in each of the 16 wires would bring it below 90 A, for US$1.60 a board and a new layout of all four channels. A transistor costs US$0.15, so this waits for the next version of the board. Until then, measure each motor plug first, see step 5.
 - **The time that the processor needs is not known.** The program for the chip has been checked by the compiler, but never linked, loaded or run. 40 µs are there for each period.
 - The makers do not say how many millihenry the motors have, how much current their brakes take, and whether their encoders drive pairs. The simulation assumes 1.7 to 4.5 mH.
 - For 10 kinds of parts the data sheet does not say that they stand 260 °C. They are marked NO DATA in [parts.csv](parts.csv).
@@ -106,6 +128,7 @@ Caps for the nozzle sit on the ten sockets. Take them off after soldering. Their
 | `circuit.py`, `tracks.json` | parts, nets, copper laid by hand, tracks |
 | [made/](made) | Gerber X2, holes, paste, places of the parts, list of nets, results of the board check |
 | [field.csv](field.csv) | use of the test pads |
+| [guards.csv](guards.csv) | what protects load and board, with its numbers |
 | [big.csv](big.csv), [tests.csv](tests.csv), [loader.json](loader.json), [load_card.csv](load_card.csv) | what N21 needs |
 | `shop.csv` | what the shop says about each part: price steps, stock, mass |
 | `core/` | the program without the chip: network, objects, control. Tested on a computer with the list of orders that the control program sends (`orders.py`) |
