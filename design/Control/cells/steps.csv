@@ -1,6 +1,6 @@
 cell,unit,job,station,what,act,axis,if,when,do,name,value,low,high,most_s,say
-Gauge,,(?!plate with).*,start,,,,first,,person,,,,,,"Lay {part} on the first tray, empty the second tray, shut all four hatches"
-Gauge,,plate with .*,start,,,,first,,person,,,,,,"Lay the plate with the master rings on its stand, shut all four hatches"
+Gauge,,(?!plate with).*,start,,,,first,,person,,,,,,"The {jaws} jaws have to be on the arm. Lay {part} on the first tray, empty the second tray, shut all four hatches"
+Gauge,,plate with .*,start,,,,first,,person,,,,,,"The {jaws} jaws have to be on the arm. Lay the plate with the master rings on its stand, shut all four hatches"
 Gauge,,,start,,,,,,scales,,,,,,
 Gauge,,,start,,,,,,prove,Cassette code {code},1,,,,
 Gauge,,,start,,,,,,prove,Cassette code {other},0,,,,

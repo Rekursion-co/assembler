@@ -525,16 +525,22 @@ def work(t, units):
             ['master rings', 'plate with the master rings', dict(metal='alu'), 3.5, 2.0],
             ['first piece', 'largest part', dict(metal='alu', part=plate), 13.0, 15.0],
         ]
+        # what it is, how it lies, and its list of moves, which partlists.py looks for
+        part = {
+            r['part']: (r['list'], dict(part=f"{r['part']} (axes of its drawing: {r['lies']} to the right, to the back and up)", metal='steel' if r['list'].endswith('s') else 'alu', **(dict(sizes=r['inspected']) if r.get('inspected') else {})))
+            for r in (rd(p / 'jobs.csv') if (p / 'jobs.csv').exists() else ())
+            if r['list']
+        }  # fmt: skip
         return own_ + [
+            # jobs of the kind "plan" are the sizes that a person measures. They are part of the job of each part now
             [
                 f"{r['kind']} {r['name']}",
-                '',
-                {},
+                *part.get(r.get('part'), ('', {})),
                 round(float(r['cell_s'] or 0) / 60, 1),
                 round(float(r['hand_s'] or 0) / 60, 1),
             ]
             for r in rd(p / 'parts_in_reach.csv')
-            if r['takes'] == 'yes'
+            if r['takes'] == 'yes' and r['kind'] == 'job'
         ]
     if t.cell == 'Motors':
         return motors(t)
@@ -678,20 +684,37 @@ def own(cell, name):
     return importlib.import_module(name)
 
 
-def place(t):
+def stand(t):
     """Where hand, ball and cone of the gauge cell stand, mm in the factory, from the drawing. With them the program knows which face it touches and which edge it follows.
     turn: x of the line round which the pads turn a part over. apart: how much farther from a face the middle of the cone runs than the ball stands.
     """
     c, home = own('Gauge', 'cell'), {r['axis']: float(r['home']) for r in t.axes}
-    if any(home[n] for n in 'XYC'):
-        t.wrong('the gauge cell has another home than 0 on X, Y or C: lie.py counts from there')
+    if any(home.values()):
+        t.wrong('an axis of the gauge cell has another home than 0: lie.py and partlists.py count from there')
     how = {r['axis']: float(r['creep']) for r in t.how}
     if min(how['X'], how['Y']) < lie.SHIFT:
         t.wrong(
             f'the cutter may go {lie.SHIFT} mm beside its place, but the ways of X and Y are only looked at with {min(how["X"], how["Y"])} mm'
         )
+    if how['Z'] < lie.LOW:
+        t.wrong(
+            f'the arm may go {lie.LOW} mm beside its height, but the ways of Z are only looked at with {how["Z"]} mm'
+        )
     v = t.values
-    return dict(hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4))  # fmt: skip
+    along = {r['axis']: r['how'] for r in t.how if r['how'] in how}  # one motor moves both
+    return dict(over=c.RING - c.TIP, round=c.BALL, along=along, hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4))  # fmt: skip
+
+
+def sizes(t):
+    """The lines of the inspection plan that the gauge cell can touch. sure: one sigma of the cell without what changes since the master rings, mm."""
+    w, drift = own('Gauge', 'work'), t.values['drift_um'] * t.values['minutes']
+    out = {}
+    for r in rd(D / 'Parts/inspection.csv'):
+        k = w.kind(r['tool'])
+        if k == 'bore' and not re.fullmatch(r'[\d.]+', r['size']) or k not in ('bore', 'depth', 'flat'):
+            continue  # two bores in line have no size of their own
+        out[r['no']] = dict(kind=k, what=r['what'], size=float(r['size'] or 0), low=float(r['lower_mm'] or 0), high=float(r['upper_mm'] or 0), sure=round(math.sqrt(max(w.errors(float(r['size']), s) for s in (True, False)) ** 2 - drift**2) / 1000, 5) if k == 'bore' else 0.0, **(dict(wrong=r['if_wrong']) if k == 'bore' else {}))  # fmt: skip
+    return out
 
 
 def mill(t):
@@ -784,7 +807,7 @@ def build(t):
         lists=lists,
         work=W,
         **plans,
-        **(dict(place=place(t)) if t.cell == 'Gauge' else {}),
+        **(dict(stand=stand(t), sizes=sizes(t)) if t.cell == 'Gauge' else {}),
     )
 
 
@@ -839,6 +862,7 @@ def test():
         ('nobody takes the zero of the glass scales', 'Gauge', lambda t: drop(t.steps, do='scales')),
         ('a rule for a list that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(job='bowl with .*')),
         ('the cutter may go farther aside than its ways are free', 'Gauge', lambda t: row(t.how, axis='X').update(creep='0.3')),
+        ('the arm may go farther up than its ways are free', 'Gauge', lambda t: row(t.how, axis='Z').update(creep='0.3')),
         ('the hand counts from another place', 'Gauge', lambda t: row(t.axes, axis='Y').update(home='5')),
         ('a rule for a unit that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(unit='Gouge')),
         ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update(channel='6')),
