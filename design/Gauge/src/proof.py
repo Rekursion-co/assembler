@@ -39,7 +39,20 @@ MUST = {  # pairs that touch on purpose, by their whole names. The part is looke
     ('Grip belt', 'Grip motor pulley'), ('Turner belt', 'Turner wheel'), ('Turner belt', 'Turner pulley'), ('Z belt 2', 'Z pulley'), ('Z belt 2', 'Z motor pulley'),
     ('Grip belt 2', 'Jaw pulley'), ('Grip belt 2', 'Grip motor pulley'), ('Turner belt 2', 'Turner wheel'), ('Turner belt 2', 'Turner pulley'),
 }  # fmt: skip
-TOOLS = 'Cutter', 'Ring', 'Brush', 'Probe', 'Front pad', 'Back pad face', 'Jaw pad', 'Jaw pad 2', 'Tray in', 'Tray out'
+TOOLS = (
+    'Cutter',
+    'Ring',
+    'Brush',
+    'Probe',
+    'Probe stem',
+    'Probe cap',
+    'Front pad',
+    'Back pad face',
+    'Jaw pad',
+    'Jaw pad 2',
+    'Tray in',
+    'Tray out',
+)
 HOLD = {'C': ('Jaw pad', 'Jaw pad 2'), 'Turn': ('Front pad', 'Back pad face')}
 
 

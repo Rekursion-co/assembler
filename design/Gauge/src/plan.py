@@ -43,11 +43,21 @@ RAISED = (0.0, 0.9, 1.7, 2.2)  # mm between the ring and the part, for narrow ho
 STEP = 1.0  # mm between two places that are looked at along an edge
 LIMIT = 1.25  # friction over load. verify/src/models/gauging.rs and proof.py ask for 1.2, and count the metal a little differently
 PRESS = 60.0  # N of the pads, from the axis Pad in cell.py
-STEM = 17.0  # mm, below the ball the stem is thin only over this length
 SAG = 0.05  # share of the sag by its own weight that is not known, when a slim part hangs in the jaws. Assumption
 SPACE = {'X': (float(AXES['X']['low']), float(AXES['X']['high'])), 'Y': (float(AXES['Y']['low']), float(AXES['Y']['high']))}  # fmt: skip
 ARM = (XC + SPACE['X'][0], XC + SPACE['X'][1], YC - SPACE['Y'][1], YC - SPACE['Y'][0])  # where the arm can stand
 TOOL = {'Cutter', 'Ring'}  # they touch the part on purpose, and are looked at apart
+PROBE = {
+    'Probe',
+    'Probe stem',
+    'Probe cap',
+}  # what goes into a hole with the ball. The body below them is too wide for that
+# from the top of the ball down: (from, to, radius) of all that carries it
+STEPS = sorted((TIP - float(r['z1']), TIP - float(r['z0']), float(r['r'])) for r in shapes.table(HOME / 'data/shapes.csv') if r['name'] in PROBE and r['what'] == 'add')[1:]  # fmt: skip
+STEM = min(a for a, _, r in STEPS if r > BALL)  # mm, over this length it is thinner than the ball
+COVER = next(
+    (TIP - float(r['z1']), float(r['r'])) for r in shapes.table(HOME / 'data/shapes.csv') if r['name'] == 'Probe cover'
+)
 
 
 class No(Exception):
@@ -489,7 +499,7 @@ def stem_free(s, Q, deep, g, touch=0.0):
     than its radius the wall may be."""
     pts = shapely.points(Q)
     ok = np.ones(len(Q), bool)
-    for lo, hi, r in ((deep - 2 * BALL, deep + 0.3, BALL - touch - 0.01), (deep - STEM, deep - BALL, 0.9), (deep - 37, deep - STEM, 2.2), (deep - 90, deep - 37, 20.5)):  # fmt: skip
+    for lo, hi, r in ((deep - 2 * BALL, deep + 0.3, BALL - touch - 0.01), (deep - 90, deep - COVER[0], COVER[1] + 1.5), *((deep - b, deep - a, r + 0.2) for a, b, r in STEPS)):  # fmt: skip
         if hi <= 0:
             continue
         U = s.under(max(lo, -1), hi)
@@ -556,7 +566,7 @@ def sides(s, g, way, order, many):
             M = [arms(f, g, c, (XP, YP)) for f in far]
             can = q & inside(M[0]) & inside(M[1])
             for m in M:
-                can[can] = ~room().blocked(s, g, m[can], c, TIP - deep, soft={'Probe'})
+                can[can] = ~room().blocked(s, g, m[can], c, TIP - deep, soft=PROBE)
             own = np.flatnonzero(can)
             fine = lambda i: wall(s, x[i], y[i], way, deep)  # noqa: E731, B023
             if many == 1:
@@ -623,7 +633,7 @@ def bores(s, g, order, wanted):
                 if not all(round_wall(s, x, y, (f * w[0], f * w[1]), d, deep) for f in (-1, 1)):
                     continue
                 M = arms(Q, g, c, (XP, YP))
-                if inside(M).all() and not room().blocked(s, g, M, c, TIP - deep, soft={'Probe'}).any():
+                if inside(M).all() and not room().blocked(s, g, M, c, TIP - deep, soft=PROBE).any():
                     out.append((n, c, (x, y), e, deep))
                     done = True
                     break
@@ -657,7 +667,7 @@ def unders(s, g, order, many=1):
     for c in order:
         A = arms(Q, g, c, (XP, YP))
         ok = inside(A)
-        ok[ok] = ~room().blocked(s, g, A[ok], c, TIP, soft={'Probe'})
+        ok[ok] = ~room().blocked(s, g, A[ok], c, TIP, soft=PROBE)
         good = Q[ok]
         if not len(good):
             continue
@@ -698,7 +708,7 @@ def floors(s, g, order, line):
                 break
             A = arms(Q, g, c, (XP, YP))
             ok = inside(A)
-            ok[ok] = ~room().blocked(s, g, A[ok], c, TIP - b, soft={'Probe'})
+            ok[ok] = ~room().blocked(s, g, A[ok], c, TIP - b, soft=PROBE)
             face = [q[1] for q in unders(s, g, (c,), 2)]
             if ok.any() and face:
                 q = Q[ok]
