@@ -77,6 +77,7 @@ class Line:
         s.P, s.T = plant, rows or table()
         s.path = pathlib.Path(path) if path else None
         s.unit, s.st, s.log = '', {}, []
+        s.gate = None  # ring.Gate, when a second cable leads to the drives
         s.away = sorted({r['machine'] for r in s.T if r['machine'] and r['machine'] not in plant.m})
         for m in plant.m.values():
             m.waits = m.cfg.get('waits', {})
@@ -116,6 +117,8 @@ class Line:
             return f'{s.unit} is not finished'
         if not re.fullmatch(r'[\w-]{1,20}', unit or ''):
             return 'the number of the product is missing'
+        if s.gate and (why := s.gate.blocked()):
+            return why
         s.unit = unit
         s.st = {r['step']: dict(state='wait', times=0, why='') for r in s.T}
         s._keep()

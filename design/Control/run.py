@@ -19,6 +19,7 @@ import runtime as R, bus as B, ethercat, modules
 
 SITE = dict(
     ethercat_card='eth1',
+    ethercat_back='eth0',
     lines={str(i): f'/dev/serial/by-path/line{i}' for i in range(1, B.LINES + 1)},
     safety=dict(
         line=1,
@@ -303,6 +304,11 @@ class Factory:
         s.line = line.Line(s.plant, pathlib.Path(journal).with_suffix('.line') if journal else None)
         s.page = screen.Screen(s.plant, s.line)
         s.port = s.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
+        s.gate = None
+        if chain and getattr(chain.master, 'ring', None):
+            import ring
+
+            s.gate = s.line.gate = s.page.gate = ring.Gate(chain, s.plant.j)
         s.over = False
         s.ticks = s.slow = 0
 
@@ -327,6 +333,7 @@ class Factory:
                 dt = max(dt, 0.001)
                 s.plant.tick(dt)
                 s.line.tick(dt)
+                s.gate and s.gate.tick()
                 s.page.tick()
                 s.ticks += 1
                 if s.gap() > max(0.02, 1.2 * told):
@@ -380,7 +387,7 @@ def real(site, tab, D, line=None):
         return None, lines
     facts = ethercat.listed()
     line = line or list(on_the_cable(site))
-    m = ethercat.Soem(site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False), ethercat.numbers(facts), ethercat.makes())  # fmt: skip
+    m = ethercat.Soem(site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False), ethercat.numbers(facts), ethercat.makes(), site.get('ethercat_back'))  # fmt: skip
     return ethercat.Chain(m, D, line, site.get('turned', ())), lines
 
 
@@ -606,9 +613,9 @@ def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
     if hardware is None:
         F, can = cellbus.facts(cell), cellbus.can(cell)
         hw = cellbus.bench(cell).get('can', {})  # the bench test starts without it and reads it
-        ring = ethercat.Chain(ethercat.Soem(site['ethercat_card'], ethercat.layout(list(F)), F, True, site.get('read_back', False)), list(F), list(F), site.get('turned', ()), F)  # fmt: skip
+        chain = ethercat.Chain(ethercat.Soem(site['ethercat_card'], ethercat.layout(list(F)), F, True, site.get('read_back', False)), list(F), list(F), site.get('turned', ()), F)  # fmt: skip
         line = odrive.Line(odrive.Can(site['can']), [cellbus.motor(d, r, hw.get(d)) for d, r in can.items()]) if can else None  # fmt: skip
-        hardware = cellbus.Drives(ring, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
+        hardware = cellbus.Drives(chain, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
     more = {k: v for k, v in dict(table=table, maps=maps).items() if v is not None}
     bus = Live(cells.config([cell]), *hardware, cellbus.bench(cell) if cal is None else cal, **more)
     bus.begin()
@@ -633,7 +640,7 @@ def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=No
     f.line = f.shop
     f.page = screen.Screen(f.plant, cells={cell: panel.Panel(f.cell, f.shop, nc)})
     f.port = f.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
-    f.over, f.ticks, f.slow = False, 0, 0
+    f.over, f.ticks, f.slow, f.gate = False, 0, 0, None
     return f
 
 
