@@ -6,10 +6,10 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,456 lines, **US$143,879** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| To order | 1,474 lines, **US$143,986** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
 | Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 100 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2027-06-23: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
-| Days on the clock | 24.7 in 19 of 20 simulated runs with 5 people, 19.7 without any fault |
+| Days on the clock | 24.4 in 19 of 20 simulated runs with 5 people, 19.7 without any fault |
 | Cables and cabinets | 109 and 97 hours of work, assumed minutes in design/inputs/first_hours.csv |
 
 ## From an empty hall to a running line
@@ -17,7 +17,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 | Step | What | Files | Who | Proven before the next step |
 |---|---|---|---|---|
 | 1 | Prepare the hall: floor, mains supply, way out for the fumes | [Floor plan](../Papers/Floor_plan.md), [Papers/Electrician](../Papers/Electrician/README.md), [Fumes](../Papers/Fumes.md) | manager, licensed electrician | The electrician has signed that the supply of the building is enough for the line and the four cells. The consultant has read the hazards |
-| 2 | Send the quotes, order the trial pieces and the long lines on 2027-01-04 | [trial_order.csv](trial_order.csv), [order.csv](order.csv), [order_plan.csv](order_plan.csv) | manager | Every shop has answered. 101 lines say "ask": the question to send stands in the column open |
+| 2 | Send the quotes, order the trial pieces and the long lines on 2027-01-04 | [trial_order.csv](trial_order.csv), [order.csv](order.csv), [order_plan.csv](order_plan.csv) | manager | Every shop has answered. 118 lines say "ask": the question to send stands in the column open |
 | 3 | Make the trials (P16, P21, P23, P24, P25, P31, P32, P33 need the used mills of step 4), then order the rest by 2027-02-23 | [trials.csv](../Papers/trials.csv), [trials of the cells](Plan/trials.csv), [order_dates.csv](order_dates.csv) | technician | Each trial has passed. The parts of a cell are ordered when its own trials have passed. If a trial fails, buy the part of the study instead: `changes.csv` names it |
 | 4 | Set up the used mills, saw and welder (2027-02-22) | [order.csv](order.csv), group workshop-buy | machinist | One test part from each machine measures as drawn. A machinist has reviewed the milling programs (F04), which are held back until then |
 | 5 | Build the motor cell first. It cannot make its own motors, so its first ones are bought | [Plan/before.csv](Plan/before.csv), [Motors](../Motors/README.md), [sheets](../Motors/build/README.md), [wiring](../Motors/electrical/README.md) | machinist, assembler, electrician | A motor from the cell passes trial P15 again, laser safety signed (F107) |
@@ -35,7 +35,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 - **Empty places.** 25 places in the frame stay empty. The guard is closed all round, so nothing else has to be closed there.
 - **Too late from the maker.** 1 x FX293X-100A-0200-L: the delivery times put them after the start of the clock, and the days above do not wait for them. Take them from the stock of a dealer, or make our own (F127).
-- **The trials come before the cells.** 59 lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P33, for about US$3,707. US$2,030 of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: Motors 2027-02-22, Mill 2027-03-05, Lathe 2027-03-10, Gauge 2027-03-24. Who sets `cells_before_trials` in design/inputs/first_hours.csv to yes orders the cells on 2027-01-11: the clock then starts on 2027-06-07 and not on 2027-06-28, but a trial that fails costs parts that nobody needs. The owner decides.
+- **The trials come before the cells.** 67 lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P33, for about US$3,750. US$2,030 of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: Motors 2027-02-22, Mill 2027-03-05, Lathe 2027-03-10, Gauge 2027-03-24. Who sets `cells_before_trials` in design/inputs/first_hours.csv to yes orders the cells on 2027-01-11: the clock then starts on 2027-06-07 and not on 2027-06-28, but a trial that fails costs parts that nobody needs. The owner decides.
 - **Parts that leave the workshop.** No cutter of ours finishes 35 parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill. 1 of them is plastic, which no wire cuts: the mill cell cuts it and a person squares its corners. Nobody has quoted yet.
 - **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, [the list of the whole line](../Parts/to_order.csv) has a used one.
 - **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.

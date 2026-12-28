@@ -144,13 +144,22 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 
 1. Give the job *master rings*, then *first piece*: a plate of aluminium of the size that the page names. Write an R on its right long side, near the end that looks to you.
 2. The cell stops before the first cut and says that nobody has measured a first piece. Press *Go on*.
-3. When it is done, note what the page says: length, and ball beside its place. Measure the length of the plate and four chamfers.
-4. `python cellbench.py Gauge first` asks for these seven numbers and writes them down.
-5. Cut a second plate. All chamfers have to be 0.2 to 0.4 mm wide.
+3. When it is done, note what the page says: length, and ball beside its place. Measure the length of the plate and four chamfers. Measure with a dial gauge on the tool plate how much higher than the ball the ring round the cone stands while nothing presses on it. Drawn are 3 mm, and the stop of its slide has to let it stand 0.1 to 0.5 mm higher: 0.3 is right.
+4. `python cellbench.py Gauge first` asks for these eight numbers and writes them down.
+5. Cut a second plate. All chamfers have to be 0.2 to 0.4 mm wide. The program now aims at 0.28 and not at the drawn 0.30, because the ring under the cone wears, and that only ever makes a chamfer wider.
 
 From then on the cutter follows the edges that the ball has found. A part that lies more than 0.6 mm or 0.3 degrees beside its place stops the job, and so does a ball that no longer stands where the first piece has found it. *Ways along edges that nobody has touched* in the results means that these chamfers went by the drawing: look at them.
 
-**Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings counts.
+**Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings counts. What the probe shows drifts, so the list also puts this job before every part with a bore of the inspection plan.
+
+**Real parts in the gauge cell** need their own lists of moves. They are too many for the repository. Once on the control computer, and again after every change of the cell:
+
+1. `python design/Gauge/src/jobs.py --lists` writes them into `design/Gauge/lists`.
+2. `python design/Control/partlists.py` looks at all of them, says how many jobs may run and why the others may not. Then start the program anew.
+
+A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables of the cell are still those of the proof. The page says how the part has to lie and which jaws have to be on the arm: a few small parts need the narrow ones, and no sensor sees which ones are on.
+
+**Sizes of the inspection plan:** a bore passes, or is scrap, only when it is farther from its limit than the cell can be wrong. For all others the list says *measure by hand* and what the cell has found. Depths and flat faces are always for a person: the cell has no master for a depth, and nobody has measured yet how straight its arm runs.
 
 **Once a month, at the motor cell:** lay a force gauge with a block of the height of a stack under the press, and then under the joining head. The press has to show about 2,600 N when its switch comes, the joining head about 510 N. Less than 2,400 N or 470 N: change the springs. The program cannot see this, because the switch comes at the same place when a spring has broken or grown tired. Write the numbers down with the date.
 

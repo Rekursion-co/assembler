@@ -15,6 +15,8 @@ DONE = ('done', 'scrap', 'refused', 'skipped')
 def fits(q, spec):
     """'' or why this job must not run: only what was played on the computer, or lies between two played lists."""
     name = spec['list']
+    if q['cell'] == 'Gauge' and name not in q['played']:
+        return q['lists'].why(name)  # partlists.py has looked at it
     if name not in q['lists'] and not (name == 'mill' and spec.get('par', {}).get('pallets')):
         return 'its moves have not gone through the collision check yet'
     if name in q['lists'] and name not in q['played'] and name not in q.get('turned', ()):  # those were all played
@@ -63,7 +65,17 @@ def first_line(q, nc=None):
     metal = {}
     for w in W:
         metal.setdefault(w[2].get('metal', ''), len(metal))
-    L = sorted(W, key=lambda w: (metal[w[2].get('metal', '')], first[key(w)]))
+    tight = q['lists'].narrow if q['cell'] == 'Gauge' else lambda n: False
+    L = sorted(W, key=lambda w: (metal[w[2].get('metal', '')], tight(w[1]), first[key(w)]))
+    if (
+        q['cell'] == 'Gauge'
+    ):  # what the probe shows drifts, so a bore of the inspection plan wants the master rings just before
+        rings, L_ = next(w for w in W if w[1].startswith('plate with')), L
+        L = [w for w in L_ if w[1] in q['played']]
+        for w in L_:
+            if w not in L[:2]:
+                bore = any(q['sizes'][n]['kind'] == 'bore' for n in w[2].get('sizes', '').split() if n in q['sizes'])
+                L += [rings, w] if bore and not q['lists'].why(w[1]) else [w]
     return [(name, dict(list=l, par=par), minutes) for name, l, par, minutes, _ in L]
 
 
@@ -214,7 +226,7 @@ class Shop:
                 s.set(
                     r,
                     'scrap' if bad else 'done',
-                    '; '.join(q.get('why') or f"{q['what']} is {q['off']:+.3f} mm off" for q in bad),
+                    '; '.join(q.get('why') or f"{q['what']} is {q['off']:+.3f} mm off" for q in bad or [q for q in r['results'] if 'hand' in q]),  # fmt: skip
                 )
             return
         r = s.next()

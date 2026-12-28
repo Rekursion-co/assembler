@@ -13,7 +13,7 @@ import ast, csv, functools, json, math, operator, pathlib, re, sys, time, collec
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, jobs, lie, track, turn
+import runtime as R, jobs, lie, partlists, track, turn
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
@@ -34,6 +34,7 @@ QUICK = 0.04  # s to stop an axis that comes slowly to the ball of the probe
 SILENT = 0.1  # s without a new reading of the probe while a part comes to it: 16 rounds of its board
 LEAVES = 1.0  # mm after which the ball has to be free when the way begins at a face
 RESTS = 0.3  # s until the mean of the probe holds nothing of the last step, electronics/C1/gauge
+GROWS = dict(alu=23.0e-6, steel=11.5e-6)  # 1/K, as design/Gauge/src/work.py counts. The master rings are of steel
 APART = 0.1  # mm between a glass scale and its motor: more than the errors of a screw
 WHOLE = ('person', 'ask', 'stay')  # orders that wait for somebody and have no time limit
 
@@ -82,12 +83,19 @@ class Lists(dict):
         return s[n] if n in s else other
 
 
-@functools.lru_cache(None)
 def load(cell, folder=None):
+    """The file of a cell, one copy for all who ask."""
+    return _load(cell, folder)
+
+
+@functools.lru_cache(None)
+def _load(cell, folder):
     q = Table(json.loads((pathlib.Path(folder or H / 'cells') / f'{cell}.json').read_text(encoding='utf-8')))
     q['ways'] = {}
     if 'turned' in q:
         q['lists'] = Lists(q['lists'], q)
+    if cell == 'Gauge':
+        q['lists'] = partlists.Lists(q)
     return q
 
 
@@ -348,7 +356,7 @@ class Maker:
     """Turns rows of a played list into the moves and orders of one unit."""
 
     def __init__(s, q, unit, name, par):
-        s.q, s.unit, s.par, s.base = q, unit, par, par
+        s.q, s.unit, s.name, s.par, s.base = q, unit, name, par, par
         s.sig, s.A = q['signals'], q['units'][unit]
         s.val = q['values'] | {k: v for k, v in par.items() if isinstance(v, (int, float))}
         s.rules = [
@@ -359,7 +367,11 @@ class Maker:
         s.moves, s.orders, s.names = [], C.defaultdict(list), []
         s.is_on, s.speed = set(), {}
         s.at = dict.fromkeys(s.A, 0.0)
-        s.place = q.get('place')
+        s.place = q.get('stand')
+        s.own, s.raised = (
+            {},
+            0.0,
+        )  # what only this row says. mm that the part stays over the ring until it goes up again
         s.mid, s.pads = (
             None,
             None,
@@ -381,13 +393,18 @@ class Maker:
         a, b = s.spot('cone', s.at), s.spot('cone', s.at | row[3])
         if row[2].startswith('hole '):
             return dict(h=b, hole=True)
+        down = next((r for r in ahead[:1] if r[2].startswith('down ')), None)
+        up = s.raised or down and len(down) > 9 and down[9].get('raised', 0.0)
+        more = dict(raised=up) if up else {}
         on = [row[2].startswith('along')]
         L = [(a, b)] if on[0] else []
         after = next((r for r in ahead if {'Gauge/X', 'Gauge/Y'} & r[3].keys()), None)
         if after and after[2].startswith('along'):
             L.append((b, s.spot('cone', s.at | row[3] | after[3])))
         T = [[round((q[i] - p[i]) / math.dist(p, q), 4) + 0.0 for i in (0, 1)] for p, q in L if math.dist(p, q) > 0.01]
-        return dict(h=b, along=T) if T else None
+        return (
+            dict(h=b, along=T, **more) if L else None
+        )  # a way that is too short to have a direction still goes with the part
 
     def touched(s, r, row):
         """Which face of the part comes to the ball."""
@@ -483,6 +500,10 @@ class Maker:
                 out['dent'] = s.val['dent_down' if n.endswith('/Z') else 'dent_side']
             if q['kind'] == 'ib' and s.place and (f := s.touched(out, s.now)):
                 out['face'] = f
+            if q['kind'] == 'ib' and s.place and s.now[2] == 'touches the lower side':
+                out['below'] = s.spot('ball', s.at)
+            if 'size' in s.own:
+                out['size'] = [s.own['size'], s.now[2].split()[-1], s.own['drawn']]
             return [out]
         if d == 'feel':  # held: the way begins where the ball still touches the face before
             held = any(o['do'] == 'touch' for o in s.orders[len(s.moves)])
@@ -503,6 +524,8 @@ class Maker:
             return [dict(do=d, what=X, value=v, low=lo, high=hi, judge=False, say=s.say(r, q), most=9e9)]
         if d == 'count':
             return [dict(do=d, what=X)]
+        if d == 'measure' and s.place and s.name not in s.q['played']:
+            return []  # its touches know their size, see _sizes(). Other holes only say where the part is
         if d in ('measure', 'verdict', 'same', 'ring'):
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
@@ -526,11 +549,13 @@ class Maker:
 
     def row(s, row, ahead=()):
         """One played row: orders before it, the move, orders after it. ahead: the next ones. row[8]: a way of several pieces. row[9]: names that hold only for this row."""
-        s.par = s.base | {k: fill(v, s.base) if isinstance(v, str) else v for k, v in ((len(row) > 9 and row[9]) or {}).items()}  # fmt: skip
+        s.own = (len(row) > 9 and row[9]) or {}
+        s.par = s.base | {k: fill(v, s.base) if isinstance(v, str) else v for k, v in s.own.items()}
         fit = [r for r in s.rules if r.get('station') not in ('start', 'end') and s.fit(r, row)]
         s.now, s.on_ring = row, row[2].endswith('the ring')
         cut = None
         if s.place:
+            s.raised = s.own.get('raised', s.raised if row[2].startswith('along') else 0.0)
             cut = s.cut(row, ahead)
             if row[2] == 'over the ball':
                 s.mid = s.spot('ball', s.at | row[3])
@@ -567,6 +592,9 @@ class Maker:
                 to[n] -= math.copysign(v, to[n] - s.at[n])
             else:
                 m[r['do']] = v
+        if s.place and 'feed' in s.own:  # the planner knows better what the tool meets on this way
+            m['feed'] = s.own['feed']
+            m.pop('time', None)
         both = {'Gauge/X', 'Gauge/Y'} if s.place and {'Gauge/X', 'Gauge/Y'} & to.keys() else set()
         to |= {
             n: s.at[n] for n in both if n not in to
@@ -575,6 +603,8 @@ class Maker:
             to = {n: v for n, v in to.items() if n in both or abs(v - s.at[n]) > 1e-6 or s.A[n].get('feed')}
         if to:
             m |= dict(to=to, seconds=s.seconds(to)) | (dict(cut=cut) if cut else {})
+            if s.raised:
+                m['low'] = s.spot('cone', s.at | to)
             if way:
                 m['way'] = way
             elif 'feed' in m:
@@ -606,6 +636,10 @@ def make(q, unit, spec):
     L = jobs.rows(q, unit, spec)
     for i, r in enumerate(L):
         m.row(r, L[i + 1 : i + 4])
+    if any(
+        'low' in r for r in m.moves
+    ):  # before the first move: later the part would hang in the jaws and nobody could finish it
+        m.orders[0].insert(0, dict(do='height', what='ring over the ball'))
     edges and m.edge('end')
     return m.done()
 
@@ -680,6 +714,10 @@ class Unit(R.Machine):
         )  # how far behind its drawn place the fixed pad puts the end of a part. The last part has shown it
         s.aside = 0.0  # mm that the cutter went beside its played way at most
         s.first = False  # a person knows that this is a first piece
+        s.lows, s.sized = (
+            [],
+            {},
+        )  # what the ball has found below in this grip, and all touches for a size of the inspection plan
         s.unseen = set()  # ways of the cutter along an edge that nobody has touched
         s.astray(r)
         s.j = Notes(journal, s)
@@ -690,6 +728,7 @@ class Unit(R.Machine):
             s.tau, s.swing = r.get('tau', 0.0), r.get('swing')
             s.marks, s.results, s.base = r.get('marks', []), r.get('results', []), r.get('base', {})
             s.faces, s.front, s.unseen = r.get('faces', []), r.get('front'), set(r.get('unseen', ()))
+            s.lows, s.sized = r.get('lows', []), r.get('sized', {})
             s.acted = s.k
             s.hold = 'the program was started anew in the middle of this job'
             s.cut = True
@@ -764,7 +803,7 @@ class Unit(R.Machine):
         if spec.get('home') or 'at' in spec:
             s.trail = None  # the job begins where the unit stands
         s.guards, s.regs, s.marks, s.results = {}, {}, [], []
-        s.faces, s.front, s.first, s.unseen = [], None, False, set()
+        s.faces, s.front, s.first, s.unseen, s.lows, s.sized = [], None, False, set(), [], {}
         s.tau, s.run, s.re, s.lifted = 0.0, None, None, None
         s.nominal = s.wants = None
         return ''
@@ -782,6 +821,8 @@ class Unit(R.Machine):
             swing=s.swing,
             **(dict(base=s.base) if s.base else {}),
             **(dict(faces=s.faces, front=s.front, unseen=sorted(s.unseen)) if s.faces else {}),
+            **(dict(lows=s.lows) if s.lows else {}),
+            **(dict(sized=s.sized) if s.sized else {}),
             **s.known(),
         )
 
@@ -1188,6 +1229,12 @@ class Unit(R.Machine):
                     s.faces = lie.add(s.faces, f)
                     if s.front and not f['hole'] and lie.like(f['n'], s.front):
                         s.pad = f['got']
+                if 'below' in r:  # the same place again replaces what was found there before
+                    s.lows = [q_ for q_ in s.lows if math.dist(q_[0], r['below']) > 0.05] + [[r['below'], round(q['got'], 4)]]  # fmt: skip
+                if 'size' in r:
+                    no, what, drawn = r['size']
+                    L = s.sized.setdefault(no, [])
+                    L[:] = [t for t in L if t[0] != s.k] + [[s.k, what, round(q['got'], 5), drawn, r.get('below')]]
             elif hit:
                 q['got'] = r['way'] * (z - z0) - (0.0 if isinstance(v, bool) or s.sig[r['what']]['kind'] == 'lag' else v)  # fmt: skip
                 s.marks.append(round(q['got'], 4))
@@ -1273,7 +1320,16 @@ class Unit(R.Machine):
     def found(s, to, m):
         """The cutter follows the edge that the ball has found."""
         c = m.get('cut')
-        if not c or s.job == R.BY_HAND:
+        if s.job == R.BY_HAND or not (c or 'low' in m):
+            return to
+        try:
+            if 'low' in m:  # the ring does not touch the part, so the arm sets how deep the cone cuts
+                z = lie.under(s.lows, m['low'], s.stand('high'), s.q['stand']['straight'])
+                to = to | {'Gauge/Z': round(s.planned(s.job, s.k + 1)['Gauge/Z'] + z, 4)}
+        except lie.Beside as e:
+            s.latch = str(e)
+            return to
+        if not c:
             return to
         sure = bool(getattr(s.bus, 'cal', {}).get('place'))
         if not sure and not s.first:
@@ -1281,12 +1337,13 @@ class Unit(R.Machine):
             s.latch = 'Nobody has measured a first piece, so nobody knows how exactly cutter and ball stand. Go on only with a test block, then measure it: python cellbench.py Gauge first'
             return to
         try:
-            x, y = lie.aside(s.faces, c, s.q['place']['apart'], s.q['place']['straight'], sure)
+            P = s.q['stand']  # the ring wears, and that only ever makes a chamfer wider: so a little less than drawn
+            x, y = lie.aside(s.faces, c, P['apart'], P['straight'], sure, P['wide'] - P['aim'] if sure else 0.0)
         except lie.Beside as e:
             s.latch = str(e)
             return to
         s.aside = max(s.aside, math.hypot(x, y))
-        if lie.blind(s.faces, c, s.q['place']['apart']):
+        if lie.blind(s.faces, c, s.q['stand']['apart']):
             s.unseen.add(s.k)
         x, y = lie.turn(x, y, s.goal['Gauge/C'])
         cone = s.stand('cone')
@@ -1296,9 +1353,17 @@ class Unit(R.Machine):
 
     def _held(s, r, new):
         """The pads have had the part, and the jaws have it again."""
-        s.faces = lie.regrip(s.faces, r['a'], r['b'], s.q['place']['turn'] if r['over'] else None, s.pad)
+        s.faces = lie.regrip(s.faces, r['a'], r['b'], s.q['stand']['turn'] if r['over'] else None, s.pad)
         s.front = [round(v, 3) + 0.0 for v in lie.turn(0.0, -1.0, -r['b'][2])]
+        s.lows = []
         return True
+
+    def _height(s, r, new):
+        """This list cuts where the ring does not touch. The first piece has to say how high the cone stands over the ball."""
+        if 'high' in (getattr(s.bus, 'cal', {}).get('place') or {}):
+            return True
+        s.latch = 'This part has edges that are cut without the ring, and nobody has measured how high the ring stands over the ball: drop this job, then python cellbench.py Gauge first'
+        return False
 
     def _sizes(s, r, new):
         """What the ball has found besides the bores, for the record: how much wider and longer than drawn the part is, and how far the ball stands beside its place."""
@@ -1310,7 +1375,56 @@ class Unit(R.Machine):
             v = round(v, 4) + 0.0
             s.results.append(dict(what=k, off=v, ok=True))
             s.j.note(machine=s.name, job=s.job, step=s.k, check=k, value=v, ok=True)
+        for q in s.judged():
+            s.results.append(q)
+            s.j.note(machine=s.name, job=s.job, step=s.k, check=q['what'], value=q['off'], ok=q['ok'], hand='hand' in q)
         return True
+
+    def judged(s):
+        """Every size of the inspection plan that the ball was sent to. Good and bad only count when the size is farther from its limit than the cell can be wrong. All others are for a person."""
+        T, v, out = s.q['sizes'], s.q['values'], []
+        own = [T[n] for n in s.spec.get('par', {}).get('sizes', '').split() if n in T]
+        held = sorted(int(k) for k, L in s.cfg['recipe'][s.job].items() if any(r['do'] == 'held' for r in L))
+        warm = [s.sees(n) for n in ('Part thermometer', 'Master thermometer')]
+        for no in s.sized:
+            q = T[no]
+            if q not in own:
+                continue  # another part with the same list has this size, this one has not
+            what, L = f"{q['what'].split(':')[0]} ({no})", s.sized[no]
+            low, high = q['size'] + q['low'], q['size'] + q['high']
+            err = by = None
+            if q['kind'] == 'bore':
+                d = L[0][3] + 2 * sum(t[2] for t in L) / len(L)
+                by = 'nobody has measured the master rings'
+                if (
+                    s.ring and None not in warm
+                ):  # what is known of the ring counts, so what changes slowly and what grows with the room falls out
+                    d -= s.ring['by'] + q['size'] * (GROWS[s.metal] * (warm[0] - 20) - GROWS['steel'] * (warm[1] - 20))
+                    by = 'it is too near to its limit for the cell'
+                    err = v['guard'] * math.hypot(q['sure'], v['drift_um'] / 1000 * (time.time() - s.ring['at']) / 60)
+            elif q['kind'] == 'depth':
+                at = {k: [t[2] for t in L if t[1] == k] for k in ('floor', 'side')}
+                d = L[0][3] + sum(at['floor']) / len(at['floor']) - sum(at['side']) / len(at['side'])
+                by = 'the cell has no master for a depth yet'
+            else:  # both faces were touched, each in its own grip. Nobody knows which of them carries the rail
+                G = C.defaultdict(list)
+                for t in L:
+                    G[sum(k <= t[0] for k in held)].append((t[4], t[2]))
+                d = max(lie.bent(P) for P in G.values())
+                low, by = 0.0, 'nobody has measured how straight the arm runs'
+            r = dict(what=what, off=round(d - q['size'], 4), ok=True)
+            if err is not None and low + err <= d <= high - err:
+                pass
+            elif err is not None and not low - err < d < high + err:
+                r |= dict(ok=False, why=f"{what} has {d:.3f} mm, good is {low:.3f} to {high:.3f}. {q['wrong']}")
+            else:
+                r |= dict(hand=True, why=f'measure by hand: {what}, the cell finds {d:.3f} mm. {by[0].upper()}{by[1:]}')
+            out.append(r)
+        return out
+
+    @property
+    def metal(s):
+        return 'steel' if (s.spec or {}).get('par', {}).get('metal') == 'steel' else 'alu'
 
     def _measure(s, r, new):
         """The last two touches of a bore. Both go the same amount too far when the bore is too large."""

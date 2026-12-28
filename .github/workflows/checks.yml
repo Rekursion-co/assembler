@@ -97,6 +97,7 @@ jobs:
       matrix:
         check:
           - Control/test_cells.py
+          - Control/test_lists.py
           - Control/simwire.py --test
           - Control/simwire.py --live
           - Control/build_cells.py --ways

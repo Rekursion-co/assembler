@@ -70,6 +70,7 @@ flowchart TD
 | `bench.py` | Start-up test of one machine |
 | `cells.py`, `cellbus.py`, `build_cells.py` | The four cells that make motors, mill, turn and measure: their moves, their wires and channels, and the tables made for them |
 | `lie.py` | How a part lies in the hand of the gauge cell, from the touches of the ball. The cutter follows the real edge |
+| `partlists.py` | Lists of moves for the real parts of the gauge cell, which are made on the control computer. Only a list runs that was proved with the tables of today |
 | `cellbench.py` | First start of a cell. It leads a person through safety, axes, inputs, outputs, forces and drives, and writes down what it finds. After the first piece of the gauge cell it learns where ball and cutter stand |
 | `screen.py` | Page for the operator |
 | `sim.py`, `simhw.py`, `eyes.py` | Simulated machines, drives and pictures |

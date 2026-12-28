@@ -18,6 +18,7 @@ def params(q, spec):
         p.setdefault('part', spec['list'])
         p.setdefault('first', True)
         p.setdefault('tol', 0.02)
+        p['jaws'] = 'narrow' if q['lists'].narrow(spec['list']) else 'wide'
         p.update(code=1 if metal == 'alu' else 2, other=2 if metal == 'alu' else 1)
         p.update(rpm=v[f'rpm_{metal}'], feed=v[f'feed_{metal}'], brush_s=v['brush_s'] * (v['brush_steel_x'] if metal == 'steel' else 1))  # fmt: skip
     if cell == 'Lathe':
