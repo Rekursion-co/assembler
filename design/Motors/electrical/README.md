@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-146 devices, 671 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+149 devices, 682 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -19,9 +19,9 @@ In front of them stands FB10, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 ## Cabinet
 
-Cell cabinet: 69 W of heat, 33.2 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cell cabinet: 61 W of heat, 32.8 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
-These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M7, M8, M9, Oven heater relay, Q2.
+These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M7, M8, M9, Oven heater relay, Press heater relay, Q2.
 
 ## Safety circuit
 

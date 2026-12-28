@@ -89,7 +89,7 @@ WE Spindle motor,Spindle motor drive,Spindle motor,5,0.14,2.2,"yes, on earth at 
 WS Spindle motor drive,M2,Spindle motor drive,3,0.5,5.1,,"speed, 0 to 5 V, over 249 ohm: 20 mA give 5 V"
 W Wire brake,Wire brake,X1C,2,0.34,5.6,,"pull, 0 to 20 mA"
 W Cutter drive,XsensorsC,Cutter drive,7,0.5,6.1,,"place, 4 to 20 mA"
-W Load cell,M8,Load cell,4,0.25,6.3,,g
+W Load cell,5 V converter,Load cell,3,0.34,6.4,,"N, 0.5 to 4.5 V for 0 to 44.5 N"
 W Leak test,Spring contacts,Leak test,3,0.75,6.3,,current from the winding to the stack
 W F3,F3,M3,1,0.75,5.1,,puts 48 V over 100 kohm on the winding
 W Contact drive,XsensorsC,Contact drive,7,0.5,6.2,,"place, 4 to 20 mA"
@@ -106,7 +106,7 @@ W Xoutputs,F1,XoutputsC,2,0.75,5.1,,24 V for outputs
 W Stack light,XoutputsC,Stack light,4,0.5,7.3,,"red, stopped by a fault"
 W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.1,,C
 W Cabinet thermometer,Cabinet thermometer,X1C,1,0.34,5.1,,C
-W XoutputsC,XoutputsC,Cabinet fan,2,0.5,5.1,,run
+W XoutputsC,XoutputsC,Cabinet fan,1,0.5,5.1,,run
 W Cabinet fan,Cabinet fan,M10,1,0.5,5.1,,run
 W Strip sensor,XsensorsC,Strip sensor,3,0.34,7.5,,1 while there is strip under the sensor
 W Wire sensor,XsensorsC,Wire sensor,3,0.34,5.8,,pulses while the wire runs over its pulley
@@ -114,8 +114,10 @@ W Press thermostat,Press thermostat,M7,2,0.75,6.7,,1 while cooler than 250 C
 W Oven thermostat,Oven thermostat,M7,2,0.75,6.4,,1 while cooler than 250 C
 W Air pressure,XsensorsC,Air pressure,3,0.34,4.4,,"bar, 0 to 10"
 W Suction switch,XsensorsC,Suction switch,2,0.34,4.7,,1 while the filter fan draws air
-W Press heater relay,Press heater relay,M10,1,0.5,5.1,,"heat, on and off every two seconds"
-W48 Press,G4,Q1,2,4,5.1,,Press heaters
+W Press spring switch,XsensorsC,Press spring switch,3,0.34,6.7,,1 while the springs under the press give 2.6 kN or more
+W Join spring switch,XsensorsC,Join spring switch,3,0.34,6.0,,1 while the press pin pushes with 0.5 kN or more
+W48 Press,G4,Q1,3,4,5.1,,Press heaters
+W Press heater relay,Press heater relay,X48P,1,2.5,5.1,,"Press heaters, link"
 W Heater,X48P,Heater,2,1.5,2.4,,"Press heaters, silicone and glass, 250 C"
 W Heater 2,X48P,Heater 2,2,1.5,2.4,,"Press heaters, silicone and glass, 250 C"
 W Heater 3,X48P,Heater 3,2,1.5,2.6,,"Press heaters, silicone and glass, 250 C"
