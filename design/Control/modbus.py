@@ -105,6 +105,7 @@ class Module:
         s.set = None
         s.mA = [0.0] * 8
         s.short = set()
+        s.fast = set()  # like short, but off within half a second: the beam of a laser
         s.renewed = {}
         s.pulse = []
         s.sent = None
@@ -129,25 +130,26 @@ class Module:
                 s.start()
                 s.sent = None
             if s.kind in ('DIO8', 'RL8', 'RL16'):
-                want = [v and i not in s.short for i, v in enumerate(s.out)]
+                held = s.short | s.fast
+                want = [v and i not in held for i, v in enumerate(s.out)]
                 while s.pulse:
                     s.line.coil(s.addr, 0x200 + s.pulse[0], 5)
                     s.pulse.pop(0)
                     s.n = 1  # half a second, for magnets that lock and let go. The next reading back waits until it is over
-                for i in s.short:  # dangerous when forgotten: on for 3 s, renewed each second
-                    if s.out[i] and now - s.renewed.get(i, -9.0) >= RENEW:
-                        s.line.coil(s.addr, 0x200 + i, HOLD)
+                for i in held:  # dangerous when forgotten: on for 3 s, renewed each second
+                    if s.out[i] and now - s.renewed.get(i, -9.0) >= (0.15 if i in s.fast else RENEW):
+                        s.line.coil(s.addr, 0x200 + i, 5 if i in s.fast else HOLD)
                         s.renewed[i] = now
                     if not s.out[i] and i in s.renewed:
                         s.line.coil(s.addr, i, 0)
                         del s.renewed[i]
                 for i, v in enumerate(want):
-                    if i not in s.short and v != s.set[i]:
+                    if i not in held and v != s.set[i]:
                         s.line.coil(s.addr, i, 0xFF00 if v else 0)
                         s.set[i] = v
                 if s.n % 20 == 19 and [
-                    v for i, v in enumerate(s.line.bits(s.addr, 1, 0, len(s.out))) if i not in s.short
-                ] != [v for i, v in enumerate(want) if i not in s.short]:
+                    v for i, v in enumerate(s.line.bits(s.addr, 1, 0, len(s.out))) if i not in held
+                ] != [v for i, v in enumerate(want) if i not in held]:
                     s.set = [None] * len(s.out)  # it was off in between: say everything again
                 if s.kind != 'RL16':
                     s.di = s.line.bits(s.addr, 2, 0, 8)

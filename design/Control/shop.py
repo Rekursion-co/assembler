@@ -1,0 +1,517 @@
+"""The list of work of each cell: takes one job after the other, gives it to the units, counts pieces, scrap and time. Kept on the disk like the list of the line.
+
+Gauge, Lathe and Mill have one unit each and do one job at a time. In the motor cell several motors are on the way at once: each goes through the pieces of its played list
+(jobs.phases). A piece starts when its unit is free, when everything before it is finished, and when all stations that it touches are free or already hold this motor.
+Before a motor takes a station the list looks whether all motors on the way can still be finished one after the other. If not it waits. So they never block each other.
+"""
+
+import json, pathlib, collections as C
+
+import cells, jobs
+
+DONE = ('done', 'scrap', 'refused', 'skipped')
+
+
+def fits(q, spec):
+    """'' or why this job must not run: only what was played on the computer, or lies between two played lists."""
+    name = spec['list']
+    if name not in q['lists'] and not (name == 'mill' and spec.get('par', {}).get('pallets')):
+        return 'its moves have not gone through the collision check yet'
+    if name in q['lists'] and name not in q['played']:
+        why = cells.between(q, name)
+        if why:
+            return why
+    try:
+        if q['cell'] == 'Motors':
+            for c in jobs.phases(q, name):
+                cells.make(q, c['unit'], part(q, spec, c))
+        else:
+            cells.make(q, next(iter(q['units'])), spec)
+    except (ValueError, KeyError, OSError, StopIteration, IndexError) as e:
+        return str(e) if isinstance(e, (ValueError, OSError)) else f'{type(e).__name__}: {e}'
+    return ''
+
+
+def part(q, spec, c):
+    A = q['units'][c['unit']]
+    return dict(list=spec['list'], rows=[c['a'], c['b']], par=spec.get('par', {}), at={n: z for n, z in jobs.pose(q, spec['list'], c['a']).items() if n in A})  # fmt: skip
+
+
+def first_line(q, nc=None):
+    """The work of this cell for the first line, in the order in which it is done: [(name, spec, minutes)].
+    One metal after the other, because each has its own tray for dust or chips, and the same size again and again, because then no tool changes.
+    nc: folder of the milling programs. They are not in the repository, finding F04."""
+    W = q['work']
+    if q['cell'] == 'Mill':  # one filling of the store has three pallets of one metal
+        out, new = [], None
+        for name, _, par, minutes, _ in W:
+            if new is None or new['metal'] != par['metal'] or len(new['pallets']) == 3:
+                new = dict(metal=par['metal'], pallets=[], nc=str(nc) if nc else '')
+                out.append([[], dict(list='mill', pieces=0, par=new), 0.0])
+            new['pallets'].append(dict(name=name, cutters=par['cutters'], programs=par['programs']))
+            out[-1][0].append(name)
+            out[-1][1]['pieces'] += 1
+            out[-1][2] += minutes
+        return [(', '.join(n), spec, round(m, 1)) for n, spec, m in out]
+    first = {}
+    key = lambda w: (w[2].get('metal', ''), w[2].get('wheel', ''), w[2].get('d', w[1]), w[2].get('lead', 0))
+    for w in W:
+        first.setdefault(key(w), len(first))
+    metal = {}
+    for w in W:
+        metal.setdefault(w[2].get('metal', ''), len(metal))
+    L = sorted(W, key=lambda w: (metal[w[2].get('metal', '')], first[key(w)]))
+    return [(name, dict(list=l, par=par), minutes) for name, l, par, minutes, _ in L]
+
+
+def shop(cell, path=None):
+    return (Flow if cell.q['cell'] == 'Motors' else Shop)(cell, path)
+
+
+class Shop:
+    def __init__(s, cell, path=None):
+        s.cell, s.plant = cell, cell.plant
+        s.path = pathlib.Path(path) if path else None
+        s.L = []
+        s.going = False  # a person starts the list
+        s.now = s.saved = 0.0
+        s.home = None  # units that have to go home after a dropped job
+        s.said = ''
+        if s.path and s.path.exists():
+            for l in s.path.read_text(encoding='utf-8').splitlines():
+                try:
+                    r = json.loads(l)
+                except ValueError:
+                    continue  # a line cut short by a power cut
+                if r['nr'] < len(s.L):
+                    s.L[r['nr']].update(r)
+                elif r['nr'] == len(s.L) and 'spec' in r:
+                    s.L.append(r)
+        s.found()
+
+    def found(s):
+        """After a new start: the units know from their own records what they were doing."""
+        m = next(iter(s.cell.m.values()))
+        for r in s.L:
+            has = m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')
+            if r['state'] == 'waits' and has:
+                s.set(r, 'runs')
+            elif r['state'] == 'runs' and not m.job and s.ended(m, r['nr']):
+                m.results = m.ended['results']  # finished: the next round counts it
+            elif r['state'] == 'runs' and not has:
+                s.set(r, 'look', 'the program stopped just when this job began or ended: look whether the piece is finished, then press Done or Again')  # fmt: skip
+
+    def ended(s, m, nr, chunk=None):
+        q = m.ended or {}
+        return (q.get('nr'), q.get('chunk')) == (nr, chunk)
+
+    # --- the list ---
+    def keep(s, r):
+        if s.path:
+            with open(s.path, 'a', encoding='utf-8', newline='\n') as f:
+                f.write(json.dumps(r) + '\n')
+
+    def add(s, name, spec, minutes=0.0, why=None):
+        """'' or why this job cannot be made."""
+        why = fits(s.cell.q, spec) if why is None else why
+        r = dict(nr=len(s.L), name=name, spec=spec, state='refused' if why else 'waits', why=why, minutes=minutes, seconds=0.0, results=[])  # fmt: skip
+        s.L.append(r)
+        s.keep(r)
+        return why
+
+    def set(s, r, state, why=''):
+        r.update(state=state, why=why)
+        s.keep(
+            {k: r[k] for k in ('nr', 'state', 'why', 'seconds', 'results')}
+            | ({'chunks': r['chunks']} if 'chunks' in r else {})
+        )
+
+    def first_line(s, nc=None):
+        """Puts the work of the first line on the list. Jobs that cannot run yet are refused with the reason, so nobody waits for them."""
+        seen, n = {}, C.Counter()
+        for name, spec, minutes in first_line(s.cell.q, nc):
+            k = json.dumps(spec, sort_keys=True)
+            if k not in seen:
+                none = s.cell.q['cell'] == 'Mill' and not nc
+                seen[k] = 'the milling programs are not here: name their folder (finding F04)' if none else None
+                seen[k] = seen[k] or fits(s.cell.q, spec)
+            s.add(name, spec, minutes, seen[k])
+            n[seen[k]] += spec.get('pieces', 1)
+        return dict(can=n.pop('', 0), cannot=sum(n.values()), why=dict(n.most_common(4)))
+
+    def again(s, nr):
+        """The same piece once more, for example after scrap."""
+        r = s.L[nr]
+        if r['state'] == 'look':
+            s.set(r, 'scrap', 'made again')
+        return s.add(r['name'] + ' again', r['spec'], r['minutes'])
+
+    def skip(s, nr):
+        if s.L[nr]['state'] == 'waits':
+            s.set(s.L[nr], 'skipped')
+
+    def finished(s, nr, good=True):
+        """A person has looked at a piece that the program could not judge."""
+        if s.L[nr]['state'] == 'look':
+            s.set(s.L[nr], 'done' if good else 'scrap')
+
+    def run(s):
+        return [r for r in s.L if r['state'] == 'runs']
+
+    def next(s):
+        return next((r for r in s.L if r['state'] == 'waits'), None)
+
+    def count(s):
+        n = C.Counter()
+        for r in s.L:
+            n[r['state']] += r['spec'].get('pieces', 1)
+        return dict(
+            done=n['done'],
+            scrap=n['scrap'],
+            left=n['waits'] + n['runs'],
+            look=n['look'],
+            refused=n['refused'],
+            hours=round(sum(r['seconds'] for r in s.L) / 3600, 2),
+            planned_h=round(sum(r['minutes'] for r in s.L if r['state'] == 'waits') / 60, 1),
+        )
+
+    # --- the work ---
+    def free(s, m):
+        return m.state == 'READY' and not m.job and not m.hand and not m.check and not s.cell.visit
+
+    def begin(s, m, name, spec):
+        """Gives a job to a unit. '' or why not."""
+        try:
+            why = m.give(name, spec)
+        except (ValueError, OSError, KeyError) as e:
+            return str(e)
+        if why or not s.plant.ask(m.name, name):
+            return why or 'the unit does not take the job: look at its page'
+        if 'nr' in spec:  # in the record before the list says that it runs: a job without a record has never begun
+            m.j.put(machine=m.name, job=m.job, step=0, at=dict(m.goal))
+        return ''
+
+    def tick(s, dt):
+        s.now += dt
+        m = next(iter(s.cell.m.values()))
+        r = next(iter(s.run()), None)
+        if s.home:
+            return s.go_home()
+        if r:
+            if m.state == 'RUN' or s.cell.visit:
+                r['seconds'] = round(r['seconds'] + dt, 3)
+            r['results'] = list(m.results)
+            if m.job is None and not s.ended(m, r['nr']):
+                return s.off(r)
+            if m.job is None and m.state == 'READY':
+                bad = [q for q in r['results'] if not q['ok']]
+                s.set(
+                    r,
+                    'scrap' if bad else 'done',
+                    '; '.join(q.get('why') or f"{q['what']} is {q['off']:+.3f} mm off" for q in bad),
+                )
+            return
+        r = s.next()
+        if s.going and r and s.free(m):
+            why = s.begin(m, f"{r['nr']} {r['name']}", r['spec'] | dict(nr=r['nr']))
+            if why:
+                s.set(r, 'refused', why)
+            else:
+                s.set(r, 'runs')
+
+    def drop(s, nr=None):
+        """The job on the way becomes scrap. '' or why not now."""
+        r = s.L[nr] if nr is not None else s.hit()
+        if r is None or r['state'] != 'runs':
+            return 'nothing to drop'
+        M = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr']]
+        if any(m.state in ('RUN', 'STOPPING') for m in M):
+            return 'press Stop first'
+        s.cell.visit = None
+        if 'hall' in s.cell.m:
+            s.cell.m['hall'].hold = ''  # air and heat hold no piece: nothing to look at
+        old = (
+            s.home['places'] + ' and ' if s.home and not s.home['asked'] else ''
+        )  # nobody has taken out the pieces of the one before
+        s.home = dict(nr=r['nr'], units=[m.unit for m in M], asked=False, places=old + s.places(r))
+        for m in M:
+            m.re, m.run, m.tau = None, None, 0.0
+            m.drop()
+            m.guards = {}
+        s.set(r, 'scrap', 'dropped by a person')
+        return ''
+
+    def hit(s):
+        """The job that has to be dropped when nobody names one: the one whose unit stands at an unknown place, or the first one."""
+        nr = next((m.spec['nr'] for m in s.cell.m.values() if m.stray and m.spec and 'nr' in m.spec), None)
+        return next((r for r in s.run() if r['nr'] == nr), next(iter(s.run()), None))
+
+    def stays(s, m):
+        """This unit does not go home after a dropped job, because it holds a piece of another one."""
+        return False
+
+    def off(s, r):
+        """A unit no longer has its job, and it did not finish it: somebody has taken it over in hand mode. Without this look the step would count as done."""
+        s.going = False
+        s.drop(r['nr'])
+
+    def places(s, r):
+        return s.cell.name
+
+    def go_home(s):
+        """After a dropped job: a person takes the pieces out, then each unit goes home over ways that were played."""
+        h = s.home
+        M = [s.cell.m[u] for u in h['units']]
+        first = s.cell.m.get('hand') or next(iter(s.cell.m.values()))
+        if not h['asked']:
+            if s.cell.visited(
+                first,
+                dict(
+                    say=f"Take the work, loose pieces and tools of the dropped job out of: {h['places']}. Shut the hatches"
+                ),
+            ):
+                h['asked'] = True
+            return
+        for m in M:
+            if s.cell.visit or m.hand or m.stray:
+                return
+            nr = (m.spec or {}).get('nr') if m.job else None
+            if s.stays(m) or nr not in (None, h['nr']):  # it stands in the work of another motor and waits for Go on
+                continue
+            if m.job or m.state != 'READY':
+                return
+            if all(abs(z) < 0.1 for n, z in m.goal.items() if not s.cell.q['units'][m.unit][n].get('feed')):
+                continue
+            spec = m.way_home()
+            why = 'no played way leads home from here' if spec is None else s.begin(m, 'way home', spec)
+            if why:
+                s.said = f'{m.name}: {why}. Bring its axes home in hand mode'
+            return
+        s.home, s.said = None, ''
+
+    def words(s):
+        """What the list does now, in one sentence."""
+        if s.said:
+            return s.said
+        if s.home:
+            return 'goes home after a dropped job'
+        look = [r for r in s.L if r['state'] == 'look']
+        if look:
+            return f"{look[0]['name']}: {look[0]['why']}"
+        R_, n = s.run(), s.next()
+        if R_:
+            return ', '.join(r['name'] for r in R_)
+        return (
+            'the list is finished'
+            if not n
+            else f"next: {n['name']}" + ('' if s.going else '. Press Go to start the list')
+        )
+
+
+class Flow(Shop):
+    """Several motors at once in the motor cell."""
+
+    MOST = 4  # motors on the way
+
+    def found(s):
+        s.port = False  # a finished motor lies in the port
+        s.works = C.Counter()  # seconds that each unit worked
+        for r in s.L:
+            has = [m for m in s.cell.m.values() if m.job and (m.spec or {}).get('nr') == r['nr'] and not m.spec.get('home')]  # fmt: skip
+            if r['state'] == 'waits' and has:
+                r.update(state='runs', chunks={})
+            if r['state'] == 'runs':
+                for m in has:
+                    r['chunks'][str(m.spec['chunk'])] = 'runs'
+                for k, v in r['chunks'].items():
+                    m = s.cell.m[jobs.phases(s.cell.q, r['spec']['list'])[int(k)]['unit']]
+                    if v == 'runs' and not (m.job and m.spec.get('nr') == r['nr'] and m.spec.get('chunk') == int(k)):
+                        if not s.ended(m, r['nr'], int(k)):  # neither begun nor finished: must not happen
+                            r['results'].append(dict(what=k, off=0.0, ok=False, why='the record has a gap: nobody knows whether every step of this motor was done'))  # fmt: skip
+                        else:
+                            r['results'] += m.ended['results']
+                        r['chunks'][k] = 'done'  # its unit has finished it, only this list did not hear of it any more
+                s.port = s.port or r.get('port', False)
+        s.last = next((r['spec']['list'] for r in reversed(s.L) if r.get('chunks', {}).get('0') == 'done'), '')
+
+    def places(s, r):
+        L = jobs.phases(s.cell.q, r['spec']['list'])
+        return (
+            ', '.join(sorted(q for q, nr in s.claims().items() if nr == r['nr'])) + ' and the hand' if L else 'the cell'
+        )
+
+    def claims(s, more=None, over=False):
+        """Station -> motor that has a piece there. more: chunks that are counted as started, (nr, chunk). over: as it will be when everything that works now has ended."""
+        out = {}
+        for r in s.run():
+            L = jobs.phases(s.cell.q, r['spec']['list'])
+            seen = [int(k) for k in r['chunks']] + ([more[1]] if more and more[0] == r['nr'] else [])
+            for i in sorted(seen):
+                for q in L[i]['at']:
+                    out[q] = r['nr']
+                if L[i].get('full'):
+                    j = next(j for j in range(i + 1, len(L)) if L[j]['unit'] == 'hand')
+                    out |= {q: r['nr'] for q in L[j]['at'] if j not in seen}
+                if over or r['chunks'].get(str(i)) == 'done':
+                    for q in L[i]['free']:
+                        if out.get(q) == r['nr'] and not any(
+                            k > i and q in L[k]['at'] and q not in L[k]['free'] for k in seen
+                        ):
+                            out.pop(q, None)
+        return out
+
+    def safe(s, nr, i):
+        """Can all motors on the way still be finished one after the other when this piece starts now? What works already has all its stations and ends by itself, so the moment after it counts."""
+        held = s.claims((nr, i), over=True)
+        left = {}
+        for r in s.run():
+            L = jobs.phases(s.cell.q, r['spec']['list'])
+            left[r['nr']] = {
+                q for k, c in enumerate(L) if str(k) not in r['chunks'] and (r['nr'], k) != (nr, i) for q in c['at']
+            }
+        while left:
+            ok = next((n for n, need in left.items() if all(held.get(q, n) == n for q in need)), None)
+            if ok is None:
+                return False
+            del left[ok]
+            held = {q: n for q, n in held.items() if n != ok}
+        return True
+
+    def stays(s, m):
+        return s.must() is not None if m.unit == 'hand' else m.unit in s.claims()
+
+    def touched(s):
+        """Stations into which the hand reaches now."""
+        h = s.cell.m['hand']
+        return set(h.spec.get('near', ())) if h.job and h.spec else set()
+
+    def ready(s, r, i, c, held):
+        """May this piece of this motor start now?"""
+        q, m = s.cell.q, s.cell.m[c['unit']]
+        if not s.free(m) or any(r['chunks'].get(str(k)) != 'done' for k in c['after']):
+            return False
+        L = jobs.phases(q, r['spec']['list'])
+        need = set(c['at'])
+        if c.get('full'):  # the hand will still hold the piece: the trip after it has to be possible too
+            j = next(j for j in range(i + 1, len(L)) if L[j]['unit'] == 'hand')
+            need |= L[j]['at']
+            if any(r['chunks'].get(str(k)) != 'done' for k in L[j]['after'] if k < i):
+                return False
+        if any(held.get(p, r['nr']) != r['nr'] for p in need):
+            return False
+        hand = s.cell.m['hand']
+        if c['unit'] == 'hand':
+            must = s.must()
+            if must and must != (r['nr'], i):
+                return False
+            at = jobs.pose(q, r['spec']['list'], c['a'])
+            for p in c['at']:
+                u = s.cell.m.get(p)
+                if u and (u.job or any(cells.away(u, n, z, at[n]) for n, z in u.goal.items() if n in at)):
+                    return False
+        elif c['unit'] in s.touched() or hand.job and hand.spec and hand.spec.get('home'):
+            return False
+        return s.safe(r['nr'], i)
+
+    def must(s):
+        """The trip that has to come next, because the hand still holds the piece of the one before."""
+        for r in s.run():
+            L = jobs.phases(s.cell.q, r['spec']['list'])
+            for i, c in enumerate(L):
+                if c['next'] and str(i) not in r['chunks'] and any(L[k].get('full') and str(k) in r['chunks'] for k in c['after'] if L[k]['unit'] == 'hand' and k == max(k for k in c['after'] if L[k]['unit'] == 'hand')):  # fmt: skip
+                    return r['nr'], i
+        return None
+
+    def start(s, r, i, c):
+        q, m = s.cell.q, s.cell.m[c['unit']]
+        spec = part(q, r['spec'], c)
+        A = q['units'][c['unit']]
+        still = {n for n, a in A.items() if a.get('feed') or a.get('turns') == 'free'}
+        go = {n: z for n, z in m.goal.items() if n not in still}
+        if any(abs(z - spec['at'][n]) > A[n]['creep'] + 0.05 for n, z in go.items()):
+            w = cells.ways(q, c['unit'], r['spec']['list'])
+            here = w.snap({n: go[n] for n in w.names}, {n: A[n]['creep'] for n in w.names})
+            way = w.route(here, {n: spec['at'][n] for n in w.names})
+            if way is None:
+                return f'no played way from where it stands to the start of row {c["a"] + 1}'
+            spec |= dict(route=way, at={n: 0.0 if n in still else z for n, z in m.goal.items()})
+        par = spec['par'] | dict(
+            new_kind=i == 0 and s.last != r['spec']['list'],
+            port_full=c is jobs.phases(q, r['spec']['list'])[-1] and s.port,
+        )
+        spec |= dict(par=par, nr=r['nr'], chunk=i, near=sorted(c['at']) if c['unit'] == 'hand' else [])
+        return s.begin(m, f"{r['nr']}.{i} {r['spec']['list']}", spec)
+
+    def tick(s, dt):
+        s.now += dt
+        q, M = s.cell.q, s.cell.m
+        for u, m in M.items():
+            if m.state == 'RUN' and u != 'hall':
+                s.works[u] += dt
+        for r in s.run():
+            r['seconds'] = round(r['seconds'] + dt, 3)
+            L = jobs.phases(q, r['spec']['list'])
+            for k, v in list(r['chunks'].items()):
+                m = M[L[int(k)]['unit']]
+                if v == 'runs' and m.job is None and not s.ended(m, r['nr'], int(k)):
+                    if not any(q.state in ('RUN', 'STOPPING') for q in M.values() if q.job and q.unit != 'hall'):
+                        s.off(r)
+                    s.going = False
+                    break
+                if v == 'runs' and m.job is None and m.state == 'READY':
+                    r['chunks'][k] = 'done'
+                    r['results'] += m.results
+                    if k == '0':  # the tools and the strip for this kind of motor are in the stations now
+                        s.last = r['spec']['list']
+                    if L[int(k)]['unit'] == 'hand' and 'port' in L[int(k)]['at']:
+                        s.port = r['port'] = int(k) == len(L) - 1
+                    s.set(r, 'runs')
+            if len(r['chunks']) == len(L) and all(v == 'done' for v in r['chunks'].values()):
+                bad = [w for w in r['results'] if not w['ok']]
+                s.set(r, 'scrap' if bad else 'done', '; '.join(w['why'] for w in bad))
+        hall = M['hall']
+        busy = bool(s.run()) or s.going and s.next() is not None or bool(s.home)
+        s.cell.over = not busy
+        if busy and s.free(hall):
+            s.begin(hall, 'air and suction', dict(list=q['played'][0], par={}))
+        if s.home:
+            s.cell.over = False
+            return s.go_home()
+        if s.cell.visit or s.cell.wanted or not s.cell.staying(hall):
+            return
+        held = s.claims()
+        for r in s.run():
+            L = jobs.phases(q, r['spec']['list'])
+            for i, c in enumerate(L):
+                if str(i) in r['chunks'] or not s.ready(r, i, c, held):
+                    continue
+                why = s.start(r, i, c)
+                if why:
+                    s.said = f"{M[c['unit']].name}: {why}"
+                    s.going = False
+                    return
+                s.said = ''
+                r['chunks'][str(i)] = 'runs'
+                s.set(r, 'runs')
+                held = s.claims()
+        n, on = s.next(), s.run()
+        if s.going and n and len(on) < s.MOST and all(r['spec']['list'] == n['spec']['list'] for r in on):
+            if on and '1' not in on[-1]['chunks']:
+                return
+            n['chunks'] = {}
+            n['state'] = 'runs'
+            L = jobs.phases(q, n['spec']['list'])
+            if s.ready(n, 0, L[0], s.claims()) and not s.start(n, 0, L[0]):
+                n['chunks']['0'] = 'runs'
+                s.set(n, 'runs')
+            else:
+                n['state'] = 'waits'
+
+    def drop(s, nr=None):
+        why = super().drop(nr)
+        if not why:
+            s.home['units'] = [
+                'hand',
+                *(u for u in s.cell.m if u not in ('hand', 'hall')),
+            ]  # first the hand, so that no station moves round it
+        return why
