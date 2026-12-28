@@ -412,7 +412,7 @@ pub struct Axis {
     pub high: f64,
     home: f64,
     pub speed: f64,
-    accel: f64,
+    pub accel: f64,
     pub row: Row,
 }
 
@@ -594,7 +594,7 @@ impl Cell {
     }
 
     /// Values of a line such as `Wind Z=12;Wind X=3`, by the number of the axis.
-    fn values(&self, text: &str) -> Vec<(usize, f64)> {
+    pub fn values(&self, text: &str) -> Vec<(usize, f64)> {
         text.split(';').filter_map(|q| q.split_once('=')).map(|(k, v)| (self.axis(k), num(v))).collect()
     }
 }
