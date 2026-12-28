@@ -83,7 +83,9 @@ def faults(L, S, R, part):
                 continue
             volts = {RAILS[r['rail_terminal']] for r in rows if r['rail_terminal'] in RAILS}
             if not volts or any(not float(s['volts_from']) <= v <= float(s['volts_to']) for v in volts):
-                bad.append((m, 'supply', f"{d}: {sorted(volts)} V, the part takes {s['volts_from']} to {s['volts_to']} V"))
+                bad.append(
+                    (m, 'supply', f"{d}: {sorted(volts)} V, the part takes {s['volts_from']} to {s['volts_to']} V")
+                )
             wired = sum(r['device_terminal'] != 'cut off' for r in rows)
             if wired != int(s['wires']) * len(chans):
                 bad.append((m, 'wires', f"{d}: {wired} wires for {len(chans)} signals, the part has {s['wires']} each"))
@@ -95,10 +97,18 @@ def faults(L, S, R, part):
                 t = next((t for t in term if t['slot'] == slot and int(t['channel']) == ch), None)
                 want = {'voltage': ('0 to 5 V', 'jumper off', 0), 'current': ('4 to 20 mA', 'jumper on', 3)}[s['input']]
                 if not t or t['setting'] != f'{want[0]}, {want[1]}':
-                    bad.append((m, 'setting', f"{d}: {a} is set to {t and t['setting']!r}, the part gives {s['signal']}"))
+                    bad.append(
+                        (m, 'setting', f"{d}: {a} is set to {t and t['setting']!r}, the part gives {s['signal']}")
+                    )
                 got = R.get((m, u, slot))
                 if not got or got[ch - 1] != want[2]:
-                    bad.append((m, 'range', f'{d}: the program reads {a} with range {got and got[ch - 1]}, the part needs {want[2]}'))
+                    bad.append(
+                        (
+                            m,
+                            'range',
+                            f'{d}: the program reads {a} with range {got and got[ch - 1]}, the part needs {want[2]}',
+                        )
+                    )
     return bad, n
 
 
@@ -109,9 +119,14 @@ def copies(S):
         s = next((s for s in S if r['part_number'].startswith(s['part'])), None)
         if not s:
             continue
-        v = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', r['supply'].split('(')[-1] if '(' in r['supply'] else r['supply'])]
+        v = [
+            float(x)
+            for x in re.findall(r'\d+(?:\.\d+)?', r['supply'].split('(')[-1] if '(' in r['supply'] else r['supply'])
+        ]
         if v and not (abs(min(v) - float(s['volts_from'])) < 0.6 and abs(max(v) - float(s['volts_to'])) < 0.6):
-            bad.append((r['part_number'], 'two copies', f"supply {r['supply']} against {s['volts_from']} to {s['volts_to']} V"))
+            bad.append(
+                (r['part_number'], 'two copies', f"supply {r['supply']} against {s['volts_from']} to {s['volts_to']} V")
+            )
         first = ' '.join(re.findall(r'[\d.]+|mA|V', s['signal'])[:3])
         if first not in ' '.join(re.findall(r'[\d.]+|mA|V', r['output'].replace('-', ' '))):
             bad.append((r['part_number'], 'two copies', f"signal {r['output']} against {s['signal']}"))
@@ -154,7 +169,9 @@ def test(L, S, part):
     def lose(m, a, b):
         def change(X, _):
             c = X[m, ''][0]
-            c.remove(next(r for r in c if r['wire'] == 'rail' and r['device_terminal'] == a and r['rail_terminal'] == b))
+            c.remove(
+                next(r for r in c if r['wire'] == 'rail' and r['device_terminal'] == a and r['rail_terminal'] == b)
+            )
 
         return change
 
@@ -168,15 +185,35 @@ def test(L, S, part):
                 at[m, r['device']] = t[1]
     plant('a 5 V button on 24 V', core('A-Datum-press', 'Load cell', '+', rail_terminal='24L+'), 'supply')
     plant('a 24 V vacuum sensor on 5 V', core('N08', 'Vacuum level', '+', rail_terminal='5V'), 'supply')
-    plant('two vacuum sensors on 5 V', core('S-Utility-witness', 'Vacuum gauge and flow meter', '1 +', rail_terminal='5V'), 'supply')
+    plant(
+        'two vacuum sensors on 5 V',
+        core('S-Utility-witness', 'Vacuum gauge and flow meter', '1 +', rail_terminal='5V'),
+        'supply',
+    )
     plant('a small actuator on 24 V', core('N16', 'N16/F8a Pressure servo', '+', rail_terminal='24L+'), 'supply')
     plant('no 5 V converter', lose('A-Datum-press', 'G5:out+', '5V'), 'no converter')
     plant('no 12 V converter', lose('N16', 'G12:out+', '12V'), 'no converter')
     plant('minus of an input left open', lose('N08', '0V', at['N08', 'Vacuum level'] + '-'), 'open input')
-    plant('the signal of a force sensor on the minus of its input', core('N03', 'loadCell', 'out', rail_terminal=at['N03', 'loadCell'] + '-'), 'open input')
-    plant('a two-wire sensor with a third wire', core('N10', 'vision IR', 'cut off', device_terminal='-', rail_terminal='0V'), 'wires')
-    plant('the jumper of a pressure servo set to current', term('N16', 'N16/F8a Pressure servo position', '4 to 20 mA, jumper on'), 'setting')
-    plant('the program reads a pressure servo as a current', term('N16', 'N16/F8a Pressure servo position', '4 to 20 mA, jumper on'), 'range')
+    plant(
+        'the signal of a force sensor on the minus of its input',
+        core('N03', 'loadCell', 'out', rail_terminal=at['N03', 'loadCell'] + '-'),
+        'open input',
+    )
+    plant(
+        'a two-wire sensor with a third wire',
+        core('N10', 'vision IR', 'cut off', device_terminal='-', rail_terminal='0V'),
+        'wires',
+    )
+    plant(
+        'the jumper of a pressure servo set to current',
+        term('N16', 'N16/F8a Pressure servo position', '4 to 20 mA, jumper on'),
+        'setting',
+    )
+    plant(
+        'the program reads a pressure servo as a current',
+        term('N16', 'N16/F8a Pressure servo position', '4 to 20 mA, jumper on'),
+        'range',
+    )
     plant('the program reads a current as a voltage', term('N10', 'vision IR', '0 to 5 V, jumper off'), 'range')
     plant('a jumper that nobody wrote down', term('N09', 'Extract flow monitor', ''), 'setting')
     plant('a data sheet copied with 5 V', sheet('PSE541', volts_from='5', volts_to='5'), 'two copies')

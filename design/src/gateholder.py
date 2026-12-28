@@ -20,7 +20,12 @@ CLEAR, SIDE, TIE = (
     (3.0, 1.2),
 )  # mm: air round the board, side walls, width and depth of the groove for a cable tie
 WIRES = 2.5  # mm behind the board, as in light_gate.rs
-HOOD, BORE, WALL, FIT = 15.0, 5.0, 1.2, 0.15  # mm: length of the hood, its square opening, its walls, room round the head
+HOOD, BORE, WALL, FIT = (
+    15.0,
+    5.0,
+    1.2,
+    0.15,
+)  # mm: length of the hood, its square opening, its walls, room round the head
 MACHINE, HEADS = 'N02', (('Beam sender', 'H126', 1, 'S'), ('Beam receiver', 'H125', -1, 'R'))
 
 
@@ -90,13 +95,22 @@ def main(check):
         (y0, z0), (y1, z1) = light.values()
         if abs(y0 - y1) > 0.05 or abs(z0 - z1) > 0.05:
             bad.append(f'the light of the sender passes the eye by {y0 - y1:.2f} and {z0 - z1:.2f} mm')
-    if 'G2' in shapes:  # the hood is a cap over the receiver's head, above the groove of the upper cable tie. It goes on last
+    if (
+        'G2' in shapes
+    ):  # the hood is a cap over the receiver's head, above the groove of the upper cable tie. It goes on last
         a = shapes['G2']['add'][0]
         lo, hi = np.array(a[:3]), np.array(a[3:])
         y, z = light['R']
         low = max(c[5] for c in shapes['G2']['cut'] if c[5] - c[2] == TIE[0]) + 0.4
         cap = [lo[0] - FIT - WALL, lo[1] - FIT - WALL, low, hi[0] + FIT + WALL, hi[1] + FIT + WALL, hi[2] + FIT + WALL]
-        tube = [lo[0] - HOOD, y - BORE / 2 - WALL, z - BORE / 2 - WALL, cap[0] + 0.5, y + BORE / 2 + WALL, z + BORE / 2 + WALL]
+        tube = [
+            lo[0] - HOOD,
+            y - BORE / 2 - WALL,
+            z - BORE / 2 - WALL,
+            cap[0] + 0.5,
+            y + BORE / 2 + WALL,
+            z + BORE / 2 + WALL,
+        ]
         inside = [lo[0] - FIT, lo[1] - FIT, low - 1, hi[0] + FIT, hi[1] + FIT, hi[2] + FIT]
         eye = [lo[0] - HOOD - 1, y - BORE / 2, z - BORE / 2, lo[0], y + BORE / 2, z + BORE / 2]
         for box in (cap, tube):
@@ -106,7 +120,9 @@ def main(check):
                     if np.all(b0 + 0.2 < v) and np.all(u < b1 - 0.2):
                         bad.append(f"the hood meets {p['name']}")
         flat = lambda b: [round(float(v), 3) for v in b]
-        shapes['G3'] = dict(add=[flat(cap), flat(tube)], cut=[flat(inside), flat(eye)], holes=[], body=shapes['G2']['add'][0])
+        shapes['G3'] = dict(
+            add=[flat(cap), flat(tube)], cut=[flat(inside), flat(eye)], holes=[], body=shapes['G2']['add'][0]
+        )
         rows.append(
             dict(
                 rows[-1],

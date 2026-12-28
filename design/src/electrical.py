@@ -725,14 +725,22 @@ def finish(a):
         for t in w['chans']:
             if t[3] == 'ai':
                 k = w.get('kind', '')
-                sets[t[1], t[2]] = '0 to 5 V, jumper off' if k.startswith('relays') else cores.setting(w['bought'] if k else 'L12-')
+                sets[t[1], t[2]] = (
+                    '0 to 5 V, jumper off' if k.startswith('relays') else cores.setting(w['bought'] if k else 'L12-')
+                )
     for name, rr in (
         ('wires', rows),
         ('cores', core),
         (
             'terminals',
             [
-                dict(slot=i, terminal=t['type'], channel=c, use=l, setting=sets.get((i, c), '') if t['type'] == 'AI8' else '')
+                dict(
+                    slot=i,
+                    terminal=t['type'],
+                    channel=c,
+                    use=l,
+                    setting=sets.get((i, c), '') if t['type'] == 'AI8' else '',
+                )
                 for i, t in enumerate(d['rail'].t)
                 for c, l in sorted(t['used'].items())
             ],
