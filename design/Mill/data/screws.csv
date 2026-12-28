@@ -207,6 +207,9 @@ M3,12,5572.0,2392.3,211.2,-1 0 0,0,Arm motor plate + Arm motor
 M3,12,5572.0,2392.3,242.2,-1 0 0,0,Arm motor plate + Arm motor
 M3,12,5572.0,2423.3,211.2,-1 0 0,0,Arm motor plate + Arm motor
 M3,12,5572.0,2423.3,242.2,-1 0 0,0,Arm motor plate + Arm motor
+M4,30,5565.0,2380.5,180.0,0 0 1,5,Table plate + Arm motor plate
+M4,30,5565.0,2436.0,180.0,0 0 1,5,Table plate + Arm motor plate
+M4,20,5619.0,2450.5,269.0,-1 0 0,4,Arm
 M5,20,5305.0,2392.0,160.0,0 0 -1,0,Setter post + Bed
 M3,20,5331.0,2386.0,304.0,0 0 -1,2,Tool setter + Setter post
 M3,20,5331.0,2398.0,304.0,0 0 -1,2,Tool setter + Setter post
@@ -218,8 +221,10 @@ M4,20,5129.655,2306.655,600.0,0 0 1,0,Disc arm + Disc gearbox
 M4,20,5129.655,2337.345,600.0,0 0 1,0,Disc arm + Disc gearbox
 M4,20,5160.345,2306.655,600.0,0 0 1,0,Disc arm + Disc gearbox
 M4,20,5160.345,2337.345,600.0,0 0 1,0,Disc arm + Disc gearbox
-M5,25,5134.0,2322.0,474.0,0 0 1,3,Tool disc + Disc hub
-M5,25,5156.0,2322.0,474.0,0 0 1,3,Tool disc + Disc hub
+M5,25,5136.0,2313.0,474.0,0 0 1,3,Tool disc + Disc hub
+M5,25,5136.0,2331.0,474.0,0 0 1,3,Tool disc + Disc hub
+M5,25,5154.0,2313.0,474.0,0 0 1,3,Tool disc + Disc hub
+M5,25,5154.0,2331.0,474.0,0 0 1,3,Tool disc + Disc hub
 M5,70,5289.0,2757.0,572.0,0 -1 0,0,Store post + Post spacer + Beam
 M5,70,5289.0,2757.0,600.0,0 -1 0,0,Store post + Post spacer + Beam
 M4,16,5329.0,2732.0,60.0,-1 0 0,5.3,Store rail + Store post
@@ -310,12 +315,55 @@ M5,25,5348.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5348.0,2933.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5864.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side 2
 M5,25,5864.0,2933.0,442.0,0 0 -1,1,Store yoke + Store side 2
+M5,12,4945.0,2183.0,10.0,0 0 1,0.0,Supply tray + Air inlet foot
+M5,12,5025.0,2183.0,10.0,0 0 1,0.0,Supply tray + Air inlet foot
 M5,16,5071.0,2197.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
 M5,16,5071.0,2253.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
+M4,10,4945.0,2428.0,10.0,0 0 1,0.0,Supply tray + Tank insert
+M4,10,4945.0,2535.0,10.0,0 0 1,0.0,Supply tray + Tank insert 2
+M4,10,5019.0,2428.0,10.0,0 0 1,0.0,Supply tray + Tank insert 3
+M4,10,5019.0,2535.0,10.0,0 0 1,0.0,Supply tray + Tank insert 4
+M4,8,4929.5,2402.0,20.0,0 1 0,0.0,Radiator bracket + Tank insert 5
+M3,8,4929.5,2402.0,73.5,0 1 0,0.0,Radiator bracket + Radiator
+M4,8,5034.5,2402.0,20.0,0 1 0,0.0,Radiator bracket 2 + Tank insert 6
+M3,8,5034.5,2402.0,73.5,0 1 0,0.0,Radiator bracket 2 + Radiator
+M3,10,4929.5,2436.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,10,4929.5,2436.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,10,5034.5,2436.0,73.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,10,5034.5,2436.0,178.5,0 -1 0,0.0,Radiator shroud + Radiator
+M3,8,4982.0,2458.0,140.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,8,4982.0,2458.0,112.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,8,4996.0,2458.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M3,8,4968.0,2458.0,126.0,0 1 0,0.0,Radiator shroud + Radiator fan
+M5,16,4936.0,2700.0,582.0,0 1 0,0.0,Chip rack + Suction nut
+M5,16,4936.0,2700.0,730.0,0 1 0,0.0,Chip rack + Suction nut 2
+M5,16,5138.0,2700.0,582.0,0 1 0,0.0,Chip rack + Suction nut 3
+M5,16,5138.0,2700.0,730.0,0 1 0,0.0,Chip rack + Suction nut 4
+M4,10,4920.0,2809.0,596.0,1 0 0,0.0,Suction case + Suction motor plate
+M4,10,4920.0,2809.0,716.0,1 0 0,0.0,Suction case + Suction motor plate
+M4,10,5154.0,2809.0,596.0,-1 0 0,0.0,Suction case + Suction motor plate
+M4,10,5154.0,2809.0,716.0,-1 0 0,0.0,Suction case + Suction motor plate
 M4,12,5021.4,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5021.4,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5052.6,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5052.6,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
+M5,16,5037.0,2834.0,656.0,0 -1 0,0.0,Suction washer + Suction motor
+M4,10,5391.0,2950.0,440.0,0 1 0,0.0,Housing back high + Hinge bar
+M4,10,5481.0,2950.0,440.0,0 1 0,0.0,Housing back high + Hinge bar
+M3,8,5386.0,2962.0,440.0,0 -1 0,0.0,Hatch hinge + Hinge bar
+M3,12,5386.0,2962.0,426.5,0 -1 0,0.0,Hatch hinge leaf + Pallet hatch + Hinge nut
+M3,8,5436.0,2962.0,440.0,0 -1 0,0.0,Hatch hinge + Hinge bar
+M3,12,5436.0,2962.0,426.5,0 -1 0,0.0,Hatch hinge leaf + Pallet hatch + Hinge nut 2
+M3,8,5486.0,2962.0,440.0,0 -1 0,0.0,Hatch hinge + Hinge bar
+M3,12,5486.0,2962.0,426.5,0 -1 0,0.0,Hatch hinge leaf + Pallet hatch + Hinge nut 3
+M4,10,5731.0,2950.0,440.0,0 1 0,0.0,Housing back high + Hinge bar 2
+M4,10,5821.0,2950.0,440.0,0 1 0,0.0,Housing back high + Hinge bar 2
+M3,8,5726.0,2962.0,440.0,0 -1 0,0.0,Hatch hinge 2 + Hinge bar 2
+M3,12,5726.0,2962.0,426.5,0 -1 0,0.0,Hatch hinge leaf 2 + Pallet hatch + Hinge nut 4
+M3,8,5776.0,2962.0,440.0,0 -1 0,0.0,Hatch hinge 2 + Hinge bar 2
+M3,12,5776.0,2962.0,426.5,0 -1 0,0.0,Hatch hinge leaf 2 + Pallet hatch + Hinge nut 5
+M3,8,5826.0,2962.0,440.0,0 -1 0,0.0,Hatch hinge 2 + Hinge bar 2
+M3,12,5826.0,2962.0,426.5,0 -1 0,0.0,Hatch hinge leaf 2 + Pallet hatch + Hinge nut 6
 M5,45,5784.3,2964.0,239.0,0 0 -1,0.0,Pallet lock + Pallet lock plate
 M5,45,5784.3,2994.0,239.0,0 0 -1,0.0,Pallet lock + Pallet lock plate
 M5,45,5640.3,2964.0,239.0,0 0 -1,0.0,Pallet lock + Pallet lock plate
@@ -324,9 +372,19 @@ M4,12,5606.0,3011.0,206.5,0 1 0,0.0,Pallet lock key + Pallet key arm
 M4,12,5606.0,3011.0,236.5,0 1 0,0.0,Pallet lock key + Pallet key arm
 M4,16,5592.0,2954.0,278.0,0 1 0,0.0,Pallet hatch + Pallet key arm
 M4,16,5620.0,2954.0,278.0,0 1 0,0.0,Pallet hatch + Pallet key arm
+M4,12,4930.0,2950.0,755.0,0 1 0,0.0,Housing back left + Pivot block
+M4,16,4930.0,2954.0,731.5,0 1 0,0.0,Chip hatch + Pivot ear
+M4,12,4940.0,2950.0,755.0,0 1 0,0.0,Housing back left + Pivot block
+M4,16,4940.0,2954.0,731.5,0 1 0,0.0,Chip hatch + Pivot ear
+M4,12,4930.0,2950.0,23.0,0 1 0,0.0,Housing back left + Pivot block 2
+M4,16,4930.0,2954.0,46.5,0 1 0,0.0,Chip hatch + Pivot ear 2
+M4,12,4940.0,2950.0,23.0,0 1 0,0.0,Housing back left + Pivot block 2
+M4,16,4940.0,2954.0,46.5,0 1 0,0.0,Chip hatch + Pivot ear 2
 M5,45,5218.0,2901.5,567.3,-1 0 0,0.0,Chip lock + Chip lock plate
 M5,45,5218.0,2931.5,567.3,-1 0 0,0.0,Chip lock + Chip lock plate
 M5,45,5218.0,2901.5,423.3,-1 0 0,0.0,Chip lock + Chip lock plate
 M5,45,5218.0,2931.5,423.3,-1 0 0,0.0,Chip lock + Chip lock plate
 M4,20,5185.5,2948.0,389.0,0 1 0,0.0,Chip lock key + Chip hatch + Chip key bar
 M4,20,5215.5,2948.0,389.0,0 1 0,0.0,Chip lock key + Chip hatch + Chip key bar
+M4,10,4836.0,2955.0,66.0,0 -1 0,0.0,Cabinet door + Door nut
+M4,10,4876.0,2955.0,66.0,0 -1 0,0.0,Cabinet door + Door nut 2

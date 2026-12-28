@@ -846,6 +846,7 @@ def readme(cell, G, T, pages):
     no = [r for r in T['sequence.csv'] if r['key_reaches'] not in ('', 'yes')]
     kinds = C.Counter(r['kind'] for r in T['open_points.csv'] if str(r['weight']) == '1')
     words = [r for r in T['open_points.csv'] if r['kind'] == 'fixing only in words']
+    asked = sum(r['kind'].startswith('question for a') for r in T['open_points.csv'])
     L = [
         '# Building '
         + ('our own linear unit' if cell.name in cp.UNITS else f'the {cell.name.lower().rstrip("s")} cell'),
@@ -897,7 +898,12 @@ def readme(cell, G, T, pages):
         f'- **{W["1"]} points stop the making or the assembly** (weight 1)'
         + (': ' + ', '.join(f'{k} ({n})' for k, n in kinds.most_common()) if kinds else '')
         + '.',
-        f'- {W["2"]} points have to be settled before parts are ordered (weight 2), {W["3"]} are worth a look (weight 3).',
+        f'- {W["2"]} points have to be settled before parts are ordered (weight 2), {W["3"]} are worth a look (weight 3).'
+        + (
+            f' {asked} of weight 2 are questions that only a maker, a trial or a signature can answer, each with whom to ask.'
+            if asked
+            else ''
+        ),
         (
             f'- In {len(no)} steps of the sequence a key does not reach all screws.'
             if no
@@ -938,7 +944,7 @@ FILES = (
     'sequence.csv',
     'README.md',
 )
-OURS = ('cell_fixings', 'cell_sizes', 'cell_welds')  # tables for all cells: only the rows of this cell count
+OURS = ('cell_fixings', 'cell_sizes', 'cell_welds', 'cell_questions')  # tables for all cells: only the rows of this cell count
 FROM = ('parts', 'shapes', 'screws', 'held', 'around')
 CODE = (
     'cellsheets',
@@ -993,7 +999,7 @@ def one(name):
     for n, m in made.items():
         drilled = sum(math.pi / 4 * h.d**2 * (h.b - h.a) for h in cell.by[n].holes)
         solid[n] = dict(pieces=F[m]['pieces'], volume=F[m]['volume'] + drilled)
-    points = pt.look(cell, R, free, why, solid, fix)
+    points = pt.look(cell, R, free, why, solid, fix) + fix.reach(steps, R) + cellfix.questions(cell)
     doc, page, table, kg = fitz.open(), {}, {}, {}
     for Q in G:
         p, f = Q[0], F[Q[0].name]

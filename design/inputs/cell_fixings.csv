@@ -2,3 +2,29 @@ cell,part,by,way,hole,count,screw,holes_in,into,free,behind,measure
 Linear,Base,floor,holes,,6,M5,,,,,
 Linear,Stud*,Carriage,none,thread,,,,,,,
 Linear,Stud nut*,Eccentric stud*,none,thread,,,,,,,
+Mill,Leg *,Bed,none,glue,,,,,,,
+Mill,Spindle nut,Spindle,none,thread,,,,,,,
+Mill,Cylinder lid,Spindle,none,thread,,,,,,,
+Mill,Spindle connections,Spindle,none,clip,,,,,,,
+Mill,Clamp cam*,Clamp shaft*,none,pin,,,,,,,
+Mill,Clamp bar*,Clamp pin*,none,pin,,,,,,,
+Mill,Clamp worm wheel*,Clamp shaft*,none,key,,,,,,,
+Mill,Arm worm wheel,Arm shaft,none,key,,,,,,,
+Mill,Arm,Arm shaft,none,key,,,,,,,
+Mill,Disc hub,Disc gearbox,none,fit,,,,,,,
+Mill,Hub set screw*,Disc hub,none,thread,,,,,,,
+Mill,Suction lid,Suction case,none,snap,,,,,,,
+Mill,Suction wheel,Suction motor,none,glue,,,,,,,
+Mill,Water pump,Water tank,marked,insert,2,M4,,,,,"no hum in the tank with the pump running, no drop under it after an hour"
+Mill,Oil mist unit,Supply tray,marked,thread,2,M4,,,,"free air, the tray stands on rubber feet of 10 mm: cut the screws flush",stands upright within 2 mm over its height
+Mill,Air inlet,Air inlet foot,marked,thread,2,M5,,,,the supply tray. The screws end 1 mm above it,the ball valve turns its full quarter without touching anything
+Mill,Air vent,Air vent foot,marked,thread,2,M4,,,,,"air leaves it within a second after the stop, no hiss while it is on"
+Mill,Suction drive,Suction motor plate,marked,thread,4,M3,,,,,a film of paste all over the plate of the drive when it is taken off once
+Mill,Post foot*,floor,holes,anchor,2,M8,,,,,"the rails stand upright within 0.1 over 600 mm, and parallel to each other"
+Mill,Chip rack,floor,holes,anchor,2,M8,,,,,the bin slides in and out by itself
+Mill,Cabinet foot,floor,holes,anchor,4,M8,,,,,the cabinet rolls out and in without a push at its end
+Mill,Suction case,Suction inlet,holes,rivet,6,,,,,,
+Mill,Suction outlet,Suction case,holes,rivet,8,,,,,,
+Mill,Chip bin slide,Chip bin strap,holes,rivet,2,,,,,,
+Mill,Cabinet door,Door tongue*,holes,rivet,2,,,,,,
+Mill,Clip screws*,Tool disc,none,thread,,,,,,,

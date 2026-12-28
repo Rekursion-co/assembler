@@ -1,14 +1,16 @@
 """What holds a part when no list of screws says it, the sizes that the shapes of a cell cannot show, and the welds. Read by cellsheets.py and cellpoints.py.
 
 inputs/cell_fixings.csv sorts every fixing that stands in the cell in words only into one of three ways. A real screw or pin of the cell needs no row.
-  holes    the holes are drawn in the shape of the part, the other half of the joint belongs to the line (a shelf panel, the floor)
+  holes    the holes are drawn in the shape of the part. The other half of the joint belongs to the line, a shelf panel or the floor, and it is worked out here what the
+           screw meets there: the end bar of the panel takes a thread, its thin sheet a rivet nut. Or it is a row of blind rivets through two sheets
   marked   a bought part whose holes nobody has published: put it in its place, mark, drill. The room for the hole is measured here over the whole face where the two
            touch, so it is safe wherever the maker has put the holes
   none     no screw at all: a fit, a pin, glue, a magnet, a hook, a belt. The words of the cell say which, with their sizes, and they go on the sheets of both parts
+inputs/cell_questions.csv has what is left after that: questions that a maker, a trial or a signature has to answer.
 inputs/cell_sizes.csv has the sizes behind words such as "groove" or "blades", inputs/cell_welds.csv the seams. A row may name several parts with * and ?.
 """
 
-import collections as C, fnmatch, math, re, sys
+import collections as C, fnmatch, json, math, re, sys
 
 sys.dont_write_bytecode = True
 import numpy as np
@@ -22,6 +24,11 @@ RIVET_NUT = {
     6: (9.0, 15.5),
     8: (11.0, 18.0),
 }  # hole, length behind the sheet: common flat head steel type (assumption)
+INSERT = {
+    3: (4.0, 5.7, 0.5),
+    4: (5.6, 8.1, 1.0),
+    5: (6.4, 9.5, 1.8),
+}  # brass insert for plastic, melted in: hole, length, Nm. Common type, assumption
 SEAM = {'EN': 88.0, 'S2': 233.0, 'C4': 233.0}  # MPa beside a seam, from welds.py
 FILLER = {'EN': '5356', 'S2': 'G3Si1', 'C4': 'G3Si1'}
 HOLE = {
@@ -29,6 +36,7 @@ HOLE = {
     'clear': 'through hole in the made part, the thread is in the bought part',
     'nut': 'through hole with washer and lock nut',
     'rivet nut': 'rivet nut',
+    'insert': 'brass insert, melted in',
 }
 
 
@@ -45,6 +53,60 @@ HOLDS = {  # what has to stand in the words of a fixing without a screw
     'snap': r'snap',
     'cast': r'epoxy|resin|mm',
 }
+
+
+RIM = 40.0  # the bar at each end of a shelf panel
+THICK = 22.0  # of a shelf panel
+LENGTHS = {
+    4: (8, 10, 12, 16, 20, 25, 30, 35, 40),
+    5: (10, 12, 16, 20, 25, 30, 35, 40),
+    6: (12, 16, 20, 25, 30, 35, 40, 45, 50),
+}  # ISO 4762
+
+
+def length(Q, M, hole, kind):
+    """Shortest usual screw that does it: from the seat of its head in the part through the thread behind."""
+    if hole == 'anchor':
+        return ''
+    deep = [q.b - q.a for _, q in Q]
+    if kind == 'from below':  # through the end bar, or through the thin sheet, and a washer
+        clamp, least, most = Q[0][1].clamp + 1, 1.35 * M, min(deep) - 1
+    else:
+        clamp = max(deep)
+        least, most = (1.35 * M, 18.0) if hole == 'thread' else (2 + 1.2 * M, 2 + RIVET_NUT[M][1])
+    L = [v for v in LENGTHS[M] if least <= v - clamp <= most]
+    if not L:
+        sys.exit(f'no usual length of M{M} for {N(clamp)} mm under its head')
+    return N(L[0])
+
+
+def all_panels():
+    """Every shelf panel: x, y, height of its upper side, size along x and y, number, middle of its ribs along x. As lightparts.py builds it."""
+    if not PANELS:
+        light = {r['id']: r['now'] for r in cp.rd('Frame/light.csv')}
+        for r in json.loads((cp.H / 'data/frame_source.json').read_text()):
+            if r[0].startswith('Shelf panel'):
+                m = int(re.search(r'(\d) ribs', light[str(r[9])])[1])
+                ribs = [r[1] + r[4] * (q + 1) / (m + 1) for q in range(m)]
+                PANELS.append((r[1], r[2], r[3] + r[6], r[4], r[5], r[9], ribs))
+    return PANELS
+
+
+def panel(x, y, top):
+    """The shelf panel under a point: its number, from and to along y, middle of its ribs along x, from and to along x."""
+    for x0, y0, z, a, b, i, ribs in all_panels():
+        if abs(z - top) < 4 and x0 <= x <= x0 + a and y0 <= y <= y0 + b:
+            return i, y0, y0 + b, ribs, (x0, x0 + a)
+    sys.exit(f'no shelf panel at x {x:.0f} y {y:.0f} z {top:.0f}')
+
+
+PANELS = []
+
+
+def co_key(M):
+    import cellorder
+
+    return cellorder.KEY[M]
 
 
 def rows(file, cell):
@@ -140,19 +202,152 @@ class Fixings:
     def fail(s, a, b, what, do):
         s.bad.append(dict(kind='marked hole has no room', parts=[a, b], what=what, do=do, weight=1, count=1, place=''))
 
+    def bores(s, p, d, axis=None):
+        """Middle of every bore of this width that goes right through one wall of the part."""
+        L = {(q.k, *np.round(q.c, 2)[[v for v in range(3) if v != q.k]]): q for q in p.bores if abs(q.d - d) < 0.02}
+        return [q for q in L.values() if axis is None or q.k == axis]
+
     def drawn(s, h, r):
-        """The part must have so many holes of this width as the row says."""
-        p, M = s.cell.by[h['part']], int(r['screw'][1:])
-        n = sum(1 for q in p.bores if abs(q.d - cp.CLEAR[M]) < 0.02)
-        if n < int(r['count']):
-            s.bad.append(dict(kind='fixing only in words', parts=[p.name, h['by']], what=f"{n} holes Ø{N(cp.CLEAR[M])} are drawn, {r['count']} are needed", do='Draw them in the cell', weight=2, count=1, place=''))  # fmt: skip
-        if r['hole'] == 'rivet nut':
-            d, behind = RIVET_NUT[M]
-            s.marked.append(dict(part=p.name, holes_in=r['into'], marked_from=p.name, count=int(r['count']), screw=r['screw'], hole='rivet nut', drill=d, thread='', deep='through', free=r['free'], behind=r['behind'], nm=cp.torque(M, 'EN'), measure=r['measure'], after=p.name))  # fmt: skip
-            if float(r['free']) < behind:
-                s.fail(p.name, h['by'], f"a rivet nut {r['screw']} needs {N(behind)} mm behind the sheet, {r['free']} are free", 'Take a smaller one')  # fmt: skip
-        elif r['hole'] == 'anchor':
-            s.marked.append(dict(part=p.name, holes_in=r['into'], marked_from=p.name, count=int(r['count']), screw=r['screw'], hole='anchor', drill=float(M), thread='', deep=r['free'], free=r['free'], behind=r['behind'], nm='', measure=r['measure'], after=p.name))  # fmt: skip
+        """The part must have so many holes of this width as the row says. For the shelf it is worked out where each one meets the panel."""
+        p, n, kind = s.cell.by[h['part']], int(r['count']), r['hole']
+        if kind == 'rivet':
+            o = s.cell.by[h['by']]
+            # both sheets have the same cut, a bought strap as well. Two walls of a box may have their rivets in one line
+            A, B = ({(q.k, *(round(float(v), 1) for v in (q.min + q.max) / 2)) for q in m.cut if q.rod and not q.lean and abs(q.r - 1.65) < 0.01} for m in (p, o))  # fmt: skip
+            if len(A & B) != n:
+                s.short(p, h['by'], len(A & B), 'Ø3.3 in both sheets', n)
+            return
+        M = int(r['screw'][1:])
+        d = cp.DRILL[M] if kind == 'from below' else cp.CLEAR[M]
+        L = s.bores(p, d, {'': None, 'rear bar': 1}.get(kind, 2))
+        if len(L) != n:
+            s.short(p, h['by'], len(L), f'Ø{N(d)}', n)
+        G = C.OrderedDict()
+        for q in L if kind else ():
+            place = f"x {N(q.c[0])} y {N(q.c[1])}"
+            if kind == 'anchor':
+                G.setdefault(
+                    ('floor slab', 'anchor', float(M), '60', '', 'concrete, 100 mm at least (assumption)'), []
+                ).append((place, q))
+                continue
+            if (
+                kind == 'rear bar'
+            ):  # from behind into the edge of the panel, whose upper side lies at most 22 mm above the hole
+                top = min((z for _, _, z, *_ in all_panels() if 0 < z - q.c[2] < THICK), default=0)
+                i, y0, y1, ribs, wide = panel(q.c[0], RIM + 1, top)
+                near = min(q.c[2] - top + THICK, top - q.c[2], q.c[0] - wide[0], wide[1] - q.c[0])
+                if near < 1.5 * M or abs(q.b - y0) > 0.3:
+                    s.fail(p.name, h['by'], f'the hole at {place} z {N(q.c[2])} does not lie on the rear edge of shelf panel {i}, or too near to its rim', 'Move it')  # fmt: skip
+                G.setdefault((f'shelf panel {i}', 'thread', cp.DRILL[M], N(1.5 * M + cp.LEAD[M] + 1), N(1.5 * M + 1), 'the bar in the rear edge of the panel, 40 mm of steel'), []).append((f"x {N(q.c[0])} z {N(q.c[2])}", q))  # fmt: skip
+                continue
+            i, y0, y1, ribs, wide = panel(q.c[0], q.c[1], p.lo[2])
+            solid = y0 + RIM > q.c[1] or q.c[1] > y1 - RIM  # over the end bar
+            head = {4: 9, 5: 10, 6: 12}[M] / 2 if kind == 'from below' else RIVET_NUT[M][0] / 2 + 1
+            near = min(
+                [abs(q.c[0] - v) - 2.5 for v in ribs] + [abs(q.c[1] - v) for v in (y0 + RIM, y1 - RIM)]
+                if not solid
+                else [min(abs(q.c[1] - v) for v in (y0 + RIM, y1 - RIM)) + head - 0.5 * M - 2]
+            )
+            edge = min(q.c[0] - wide[0], wide[1] - q.c[0], q.c[1] - y0, y1 - q.c[1])
+            if near < head or edge < head:
+                s.fail(
+                    p.name,
+                    h['by'],
+                    f'the hole at {place} meets a rib or the edge of shelf panel {i}, {N(min(near, edge))} mm are free',
+                    'Move it',
+                )
+            what = f'shelf panel {i}'
+            if kind == 'from below':
+                q.clamp = THICK if solid else 2.0
+                G.setdefault(
+                    (what, 'clear', cp.CLEAR[M], 'through', '', 'open air under the panel, the head sits there'), []
+                ).append((place, q))
+            elif solid:
+                G.setdefault(
+                    (
+                        what,
+                        'thread',
+                        cp.DRILL[M],
+                        N(1.5 * M + cp.LEAD[M] + 1),
+                        N(1.5 * M + 1),
+                        'end bar, 20 mm of steel',
+                    ),
+                    [],
+                ).append((place, q))
+            else:
+                G.setdefault(
+                    (
+                        what,
+                        'rivet nut',
+                        RIVET_NUT[M][0],
+                        'through',
+                        '',
+                        'under the sheet of 2 mm, between the ribs, 20 mm are free',
+                    ),
+                    [],
+                ).append((place, q))
+        for (what, hole, drill, deep, thread, behind), Q in G.items():
+            free = {'thread': '40' if kind == 'rear bar' else '20', 'anchor': '100'}.get(hole, '20')
+            long = length(Q, M, hole, kind)
+            if hole == 'thread':  # one mm deeper than the screw goes, and never less than usual
+                t = max(1.5 * M, float(long) - min(q.b - q.a for _, q in Q)) + 1
+                thread, deep = N(t), N(t + cp.LEAD[M])
+            s.marked.append(dict(long=long, rear=kind == 'rear bar', part=p.name, holes_in=what, marked_from=p.name, count=len(Q), screw=r['screw'], hole=hole, drill=drill, thread=thread, deep=deep, free=free, behind=behind, nm=(cp.torque(M, 'S275') if hole == 'thread' else cp.torque(M, 'EN')) if hole != 'anchor' else None, measure=r['measure'], after=p.name, places='; '.join(t for t, _ in Q), pts=[q for _, q in Q], below=kind == 'from below', M=M))  # fmt: skip
+        if kind == 'rivet nut' and RIVET_NUT[M][1] > 20:
+            s.fail(p.name, h['by'], f'a rivet nut {r["screw"]} is longer than the ribs are high', 'Take a smaller one')
+
+    def short(s, p, by, n, what, need):
+        s.bad.append(dict(kind='fixing only in words', parts=[p.name, by], what=f'{n} holes {what} are drawn, {need} are needed', do='Draw them in the cell', weight=2, count=1, place=''))  # fmt: skip
+
+    def reach(s, steps, R):
+        """Can the screws into the shelf and the floor be turned when the part is put in its place? A straight driver, or a hex key of ISO 2936 with 60 degrees to turn."""
+        out = []
+        at = {R.P[q].name: t for t in steps for q in t['parts']}
+        disc = [(e, np.radians(np.arange(0, 360, 20 if e else 360))) for e in (1.0, 0.5, 0.0)]
+
+        def column(q, rad, z0, z1):
+            Z = np.arange(z0, z1, 1.5)
+            return np.concatenate([np.column_stack([np.tile(q.c[0] + e * rad * np.cos(g), len(Z)), np.tile(q.c[1] + e * rad * np.sin(g), len(Z)), np.repeat(Z, len(g))]) for e, g in disc])  # fmt: skip
+
+        for r in s.marked:
+            t = at.get(r['part'])
+            if 'pts' not in r or r['below'] or t is None:
+                continue
+            if r['rear']:  # a straight driver from behind, through the hole in the outer wall
+                here = [p for i, p in enumerate(R.P) if getattr(p, 'add', None) and (i in t['parts'] or t['there'] >> i & 1)]  # fmt: skip
+                for q in r['pts']:
+                    Y = np.arange(q.a - 0.2, q.a - 110, -1.5)
+                    P = np.concatenate([np.column_stack([np.repeat(q.c[0] + e * math.cos(w), len(Y)), Y, np.repeat(q.c[2] + e * math.sin(w), len(Y))]) for e in (0.0, cp.HEAD[r['M']] / 2 + 0.3) for w in np.radians(range(0, 360, 30))])  # fmt: skip
+                    stop = [p.name for p in here if np.all((p.lo < P.max(0)) & (p.hi > P.min(0))) and p.has(P).any()]
+                    if stop:
+                        out.append(dict(kind='no key reaches', parts=[r['part'], *stop[:3]], what=f"the {r['screw']} at x {N(q.c[0])} z {N(q.c[2])} into {r['holes_in']}: {' and '.join(stop[:3])} in the way of the driver", do='Make the hole in the outer wall wider or move it', weight=1, count=1, place=''))  # fmt: skip
+                continue
+            here = [
+                p for i, p in enumerate(R.P) if getattr(p, 'add', None) and (i in t['parts'] or t['there'] >> i & 1)
+            ]
+
+            def hit(P):
+                lo, hi = P.min(0), P.max(0)
+                return [p.name for p in here if np.all((p.lo < hi) & (p.hi > lo)) and p.has(P).any()]
+
+            flat, long, short = co_key(r['M'])
+            for q in r['pts']:
+                top = q.b + 0.2  # the head stands on the part or in its pocket
+                rad = cp.HEAD[r['M']] / 2 + 0.3
+                stop = hit(column(q, rad, top, top + r['M']))
+                found = not stop and not hit(np.concatenate([column(q, 0.7 * flat + 0.5, top + r['M'], top + 100), column(q, 14.0, top + 104, top + 200)]))  # fmt: skip
+                for down, arm in ((short, long), (long, short)):
+                    if found or stop:
+                        break
+                    z = top + 0.6 * r['M'] + down
+                    if hit(column(q, 0.6 * flat + 0.3, top + r['M'], z)):
+                        continue
+                    free = [not hit(np.column_stack([q.c[0] + E * math.cos(w), q.c[1] + E * math.sin(w), z + V])) for w in np.radians(np.arange(0, 360, 10)) for E, V in [np.meshgrid(np.arange(2.0, arm, 1.5), (-0.6 * flat, 0.0, 0.6 * flat))] for E, V in [(E.ravel(), V.ravel())]]  # fmt: skip
+                    found = any(all(free[(i + k) % 36] for k in range(7)) for i in range(36))
+                if not found:
+                    way = stop or hit(column(q, rad, top, top + 100)) or ['its neighbours']
+                    out.append(dict(kind='no key reaches', parts=[r['part'], *way[:3]], what=f"the {r['screw']} at x {N(q.c[0])} y {N(q.c[1])} into {r['holes_in']}: {' and '.join(way[:3])} in the way of driver and hex key", do='Move the hole to a free place', weight=1, count=1, place=''))  # fmt: skip
+        return out
 
     def mark(s, h, r):
         a, b = s.cell.by[h['part']], s.cell.by.get(h['by'])
@@ -172,7 +367,13 @@ class Fixings:
         wall, stop = q['least'], [n for n in q['behind'] if n != bought.name]
         out = dict(part=bought.name, holes_in=made.name, marked_from=bought.name, count=int(r['count']), screw=r['screw'], hole=r['hole'], free=N(wall), nm=cp.torque(M, made.material), measure=r['measure'], after=a.name, room=q)  # fmt: skip
         hit = [n for n in stop if re.search(r'bearing|rail |block |ball screw|spindle', s.cell.by[n].material)]
-        if r['hole'] == 'thread':
+        if r['hole'] == 'insert':
+            drill, long, nm = INSERT[M]
+            if wall < long + 2:
+                s.fail(a.name, b.name, f"an insert {r['screw']} needs {N(long + 2)} mm of plastic, there are {N(wall)} mm", 'Make it thicker')  # fmt: skip
+                return
+            out.update(drill=drill, thread='', deep=N(long + 1), behind='plastic', nm=nm)
+        elif r['hole'] == 'thread':
             deep = need + 1 + cp.LEAD[M]  # the thread is one mm longer than the screw needs it
             if wall >= deep + 1:
                 out.update(drill=cp.DRILL[M], thread=N(need + 1), deep=N(deep), behind='metal')
@@ -195,7 +396,7 @@ class Fixings:
         for i, r in enumerate(s.marked, 1):
             if r['holes_in'] == p.name:
                 t = f"{r['count']} holes {r['screw']} marked from {r['part']}: "
-                t += {'thread': f"drill {N(r['drill'])}, " + ('through' if r['deep'] == 'through' else f"{r['deep']} deep, thread {r['thread']}"), 'clear': f"Ø{N(r['drill'])} through", 'nut': f"Ø{N(r['drill'])} through, lock nut", 'rivet nut': f"Ø{N(r['drill'])} through, rivet nut"}[r['hole']]  # fmt: skip
+                t += {'thread': f"drill {N(r['drill'])}, " + ('through' if r['deep'] == 'through' else f"{r['deep']} deep, thread {r['thread']}"), 'clear': f"Ø{N(r['drill'])} through", 'nut': f"Ø{N(r['drill'])} through, lock nut", 'insert': f"Ø{N(r['drill'])}, {r['deep']} deep, brass insert melted in", 'rivet nut': f"Ø{N(r['drill'])} through, rivet nut"}[r['hole']]  # fmt: skip
                 out.append(t + f' (marked.csv, line {i})')
         for r in s.sizes:
             if fnmatch.fnmatchcase(p.name, r['part']):
@@ -223,17 +424,36 @@ class Fixings:
             out.append(
                 dict(
                     no=i, step=at.get(r['after'], ''), marked_from=r['marked_from'], bought='yes' if r['marked_from'] in s.cell.by and s.cell.by[r['marked_from']].bought else 'no', holes_in=r['holes_in'], how_many=r['count'],
-                    screw=r['screw'], hole=r['hole'], drill_mm=N(float(r['drill'])), hole_deep_mm=r['deep'], thread_mm=r['thread'], free_behind_mm=r['free'], behind=r['behind'], torque_Nm='ask' if r['nm'] is None else r['nm'],
-                    face=f"across {'xyz'[q['k']]} at {N(q['x'] - o.org[q['k']])}" if q else '', area=near, holes_already_there=len(q['holes']) if q else '', measure_after=r['measure'],
+                    screw=r['screw'], long_mm=r.get('long', ''), hole=r['hole'], drill_mm=N(float(r['drill'])), hole_deep_mm=r['deep'], thread_mm=r['thread'], free_behind_mm=r['free'], behind=r['behind'], torque_Nm='ask' if r['nm'] is None else r['nm'],
+                    face=r['places'] if 'places' in r else f"across {'xyz'[q['k']]} at {N(q['x'] - o.org[q['k']])}" if q else '', area=near, holes_already_there=len(q['holes']) if q else '', measure_after=r['measure'],
                 )
             )  # fmt: skip
         return out
 
 
+def questions(cell):
+    """What only a maker, a trial or a signature can answer, from inputs/cell_questions.csv: with whom to ask, and what the drawings take for granted until then."""
+    out = []
+    for r in rows('cell_questions', cell.name):
+        P = r['parts'].split(' + ')
+        lost = [p for p in P if p not in cell.by]
+        if lost or r['kind'] not in ('maker', 'trial', 'signature') or not (r['question'] and r['whom'] and r['until']):
+            sys.exit(f"inputs/cell_questions.csv, {cell.name}, {r['parts']}: " + (f'no part {lost[0]}' if lost else 'something is missing'))  # fmt: skip
+        out.append(dict(kind=f"question for a {r['kind']}", parts=P, what=r['question'].rstrip('.'), do=f"Ask: {r['whom']}. Until then: {r['until']}", weight=2, count=1, place=''))  # fmt: skip
+    return out
+
+
 def seam(a, b, sides):
     """Length of a fillet between two parts that touch: all round the face, along its two long sides, or along one of them."""
     F = face(a, b, 0.6)
-    if F is None:
+    if F is None:  # a plate in the end of a tube, or a duct in the hole of a sheet: all round it
+        for p, o in ((a, b), (b, a)):
+            for q in o.cut:
+                for e in p.add:
+                    gap = [max(abs(e.min[v] - q.min[v]), abs(e.max[v] - q.max[v])) for v in range(3)]
+                    v, w = sorted(range(3), key=lambda v: gap[v])[:2]
+                    if gap[w] <= 0.6 and np.all(np.minimum(e.max, q.max) > np.maximum(e.min, q.min)):
+                        return 2 * float(e.size[v] + e.size[w])
         return None
     k, w, x, lo, hi = F
     s = sorted(float(hi[v] - lo[v]) for v in range(3) if v != k)
