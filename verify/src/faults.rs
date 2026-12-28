@@ -2298,7 +2298,7 @@ fn areas(share: Option<(usize, usize)>) -> Vec<String> {
     let Some((k, n)) = share else { return vec![] };
     let mut count: BTreeMap<String, usize> = BTreeMap::new();
     for f in list().iter().chain(&shapes()) {
-        *count.entry(f.notices.split('.').next().unwrap().into()).or_default() += 1;
+        *count.entry(models::area_name(f.notices).into()).or_default() += 1;
     }
     let mut big: Vec<(String, usize)> = count.into_iter().collect();
     big.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
@@ -2319,7 +2319,7 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
     sound.extend(shapes_too.map(|c| (c.id.into(), c.finding(&(c.run)(d)))));
     let mut all = list();
     all.extend(shapes());
-    all.retain(|f| areas.is_empty() || areas.iter().any(|a| f.notices.split('.').next() == Some(a.as_str())));
+    all.retain(|f| areas.is_empty() || areas.iter().any(|a| models::area_name(f.notices) == a));
     let next = std::sync::atomic::AtomicUsize::new(0);
     let one = |f: &Fault| {
         let clock = std::time::Instant::now();
@@ -2331,13 +2331,12 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
                 .find(|r| r.id == f.notices)
                 .expect("a result with that name"),
         };
-        Caught {
-            name: f.name,
-            notices: f.notices,
-            before: sound[f.notices].clone(),
-            after,
-            seconds: clock.elapsed().as_secs_f64(),
+        let seconds = clock.elapsed().as_secs_f64();
+        if seconds > 60.0 {
+            println!("  {seconds:.0} s  {}: {}", f.notices, f.name);
         }
+        let before = sound.get(f.notices).unwrap_or_else(|| panic!("no result {}", f.notices)).clone();
+        Caught { name: f.name, notices: f.notices, before, after, seconds }
     };
     let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
     let mut got: Vec<(usize, Caught)> = std::thread::scope(|s| {
@@ -2362,9 +2361,9 @@ mod tests {
 
     #[test]
     fn every_fault_is_in_one_share() {
-        let all: Vec<String> = (1..=3).flat_map(|k| areas(Some((k, 3)))).collect();
+        let all: Vec<String> = (1..=4).flat_map(|k| areas(Some((k, 4)))).collect();
         for f in list().iter().chain(&shapes()) {
-            let area = f.notices.split('.').next().unwrap();
+            let area = models::area_name(f.notices);
             assert_eq!(all.iter().filter(|a| *a == area).count(), 1, "{area}");
         }
     }
