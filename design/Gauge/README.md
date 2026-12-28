@@ -74,7 +74,7 @@ Other limits would help little. Tools for plastics would let in about 170 pieces
 | How long does it take for one line? | 129 hours, or 6.5 days, day and night. The line is planned for 28.3 days |
 | How much hand work falls away? | 33 of about 350 hours for edges and measuring |
 | How much of the measuring does it take over? | 226 of 1,092 lines of the inspection plan, a fifth of the minutes. The goal was 30 %, so it is missed |
-| Does anything collide? | No. 1,725 lists for real parts with 713,713 moves were checked. A second program played ten of the hardest again |
+| Does anything collide? | No. 1,725 lists for real parts with 716,089 moves were checked. A second program played ten of the hardest again |
 | Does the camera find a part? | In 28 of 36 drawn trays, at most 0.04 mm and 0.07 degrees off. It gave the other 8 to a person and took no part for another one |
 | How wide is a chamfer? | 0.14 to 0.49 mm in 998 of 1,000 places. 0.1 to 0.5 are allowed |
 | How exact is a bore of 22 mm? | 1.9 µm, 19 of 20 times |
@@ -139,7 +139,7 @@ Rails, ball screws, bearings, a glass scale, a camera, a [master plate](masterpl
 | `src/program.py` | The moves with sample parts and with the master rings |
 | `src/shapes.py` | The true shape of the parts that the line makes |
 | `src/plan.py`, `src/posed.py` | Plan the moves for one part from its shape and its list of sizes |
-| `src/steady.py` | Rounds sines, distances and round outlines, so that the planner makes the same list on each computer |
+| `src/steady.py` | Rounds sines and distances and brings outlines into one form, so that another computer plans the same list. `src/test_steady.py` imitates such a computer |
 | `src/proof.py` | Plays a list again and looks for collisions, wrong edges, a loose grip and wrong touches |
 | `src/pace.py` | How long a list takes, with the rules of the control program |
 | `src/jobs.py` | Plans and proves all parts, and writes the lists |
