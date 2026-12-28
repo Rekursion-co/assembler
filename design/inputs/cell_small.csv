@@ -1,7 +1,7 @@
 cell,words,item,each,unit,holds,from,note
 Motors,retaining compound,"retaining compound 638, 10 ml",0.15,ml,10,,
 Motors,which has thread lock,"thread lock 243, middle strength, 10 ml",0.05,ml,10,,
-Motors,^Door magnet bar.*(epoxy|glue on the knot)|^Wind riser magnet.*epoxy|^Load pad.*epoxy,"epoxy with steel, 283 g",4,g,283,,
+Motors,^Door magnet bar.*(epoxy|glue on the knot)|^Wind riser magnet.*epoxy|^Load pad.*epoxy|^Wire eye.*glued,"epoxy with steel, 283 g",4,g,283,,
 Motors,stands on a felt disc,felt disc 40x3,1,pieces,1,,
 Motors,^Coil disc.*felt,felt disc 20x2,1,pieces,1,,
 Motors,^Slit .*(Groove for the felt|felt 5 x 5|wool felt),felt 5x5x67,0,pieces,1,,drawn as parts

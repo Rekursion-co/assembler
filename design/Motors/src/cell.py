@@ -1449,6 +1449,7 @@ def wind(c):
     c.screw('M3', 20, (x - 5, 395, 1252), (0, 0, 1), [top, stem])
     c.screw('M3', 12, (x - 14, 395, 1280), (1, 0, 0), [g, stem])
     c.hold(g, stem, 'turns on the shank of its M3, which has thread lock')
+    wire_leaf(c, x, br)
     # cutter for the end of the wire
     post = c.add('Cutter post', 'base', [box(x + 58, x + 76, Y - 9, Y + 9, DECK, 1010), box(x + 73, x + 81, Y - 9, 475, 996, 1028)], 'mill', AL)  # fmt: skip
     c.screw('M5', 25, (x + 67, Y, FLOOR), (0, 0, 1), [d, post], sink=5)
@@ -1464,6 +1465,51 @@ def wind(c):
         note='holds and cuts the wire',
     )
     c.screw('M3', 25, (x + 62, Y, 1030), (0, 0, -1), [kn, post], sink=2)
+
+
+def wire_leaf(c, x, brake):
+    """A leaf spring with an eye for the wire just behind the brake, and the switch that sees that the wire pulls.
+
+    From the brake to the pulley the wire goes round the eye by 25 to 45 degrees, so a third of its pull bends the leaf sideways. 55 mm long, 10 wide and
+    0.4 thick, it gives way by 1 mm for 0.2 N. The thinnest wire pulls with 1.4 N and moves the leaf by 2 mm in front of the switch.
+    """
+    side, y, z = x - 54, 231.0, 1225.0  # outer face of the cheek, middle of the leaf, height of the eye
+    a = side - 12
+    block = c.add('Wire leaf block', 'base', box(a + 0.4, side, y - 7, y + 7, 1150, 1170), 'mill', AL)
+    leaf = c.add(
+        'Wire leaf',
+        'base',
+        [box(a, a + 0.4, y - 5, y + 5, 1150, 1244), box(a - 10, a + 0.4, y + 4.6, y + 5, 1217, 1233)],
+        'sheet',
+        'spring steel',
+        cut=rod('y', a - 5, z, 2.55, y + 4, y + 6),
+        note='bent once, only where the tab with the eye begins',
+    )
+    for h in (1155, 1165):
+        c.screw('M3', 20, (a, y, h), (1, 0, 0), [leaf, block, 'Wind cheek'])
+    eye = c.buy(
+        'Wire eye',
+        'base',
+        [rod('y', a - 5, z, 2.5, y + 3, y + 6.6, 1), rod('y', a - 5, z, 3.5, y + 3, y + 4.6, 1)],
+        'ceramic wire eye',
+    )
+    c.hold(eye, leaf, 'glued into its hole')
+    face = a + 0.4 + 3.2
+    c.names['Wind cheek']['cut'].append(rod('x', y, 1236, 4.2, side - 1, side + 13))
+    s = c.add(
+        'Wire pull switch',
+        'base',
+        [
+            rod('x', y, 1236, 4, face, face + 30),
+            rod('x', y, 1236, 7.5, side - 3.5, side),
+            rod('x', y, 1236, 7.5, side + 12, side + 15.5),
+        ],
+        'buy',
+        'inductive sensor M8',
+        kg=0.02,
+        note='PR08-2DP, its price stands with the wiring. Hang 100 g on the wire behind the brake and turn the nuts until its lamp just lights. Without a weight it must be dark',
+    )
+    c.hold(s, 'Wind cheek', 'stands in Ø8.4 in the cheek, its own two nuts, 13 across flats, hold it there')
 
 
 def join(c):
@@ -1536,6 +1582,80 @@ def join(c):
     s = c.buy('Glue syringe', 'Join tool', rod('z', g, Y, 8, 1210, 1300), 'syringe 10 ml')
     c.screw('M3', 30, (g - 14, Y + 23, 1256), (0, -1, 0), [top], sink=5)  # closes the slit
     c.hold(s, top, 'clamped in its bore')
+    force_block(c, d)
+
+
+BLOCK = (AT['join'], 528.0, 967.0)  # here the force block stands on its post
+BLOCK_HALF, BLOCK_HIGH = 28.2, 35.5  # as wide as the M57, so the hand holds it like a motor
+
+
+def force_block(c, d):
+    """A block with springs of a known force. The hand puts it under the press and under the pin of the joining head once a month.
+
+    The springs under the press and in the head may break or settle, and their switches do not show that. The block gives way by 2.07 mm under the 2.6 kN of the
+    press and by 2.03 mm under the 513 N of the pin, by the sums of Almen and Laszlo. Under half the force it is 0.9 mm. So the height at which the switch
+    comes shows the force. The same disc springs as there: four stacks carry the block, the fifth one in the middle carries only its pin.
+    """
+    x, y, z = BLOCK
+    g, h, top = 'carrier block', BLOCK_HALF, z + BLOCK_HIGH
+    post = c.add('Force block post', 'base', box(x - 27, x + 27, y - 12, y + 12, DECK, z), 'mill', AL)
+    for dx in (-9, 9):
+        c.screw('M5', 25, (x + dx, y, FLOOR), (0, 0, 1), [d, post], sink=5)
+    foot = c.add('Force block foot', g, box(x - h, x + h, y - h, y + h, z, z + 8), 'mill', AL)
+    for dx in (-22, 22):
+        q = c.buy('Force block pin', 'base', rod('z', x + dx, y, 2, z - 7, z + 5), 'dowel pin 4x12')
+        c.names[post]['cut'].append(rod('z', x + dx, y, 2, z - 8, z + 1))
+        c.names[foot]['cut'].append(rod('z', x + dx, y, 2.15, z - 1, z + 5.5))
+        c.hold(q, post, 'pressed in, 7 mm deep')
+    rest, bore = (
+        z + 24.9,
+        z + 22.65,
+    )  # the head hangs here under the washers of its screws, and the bores for the springs end here
+    head = c.add(
+        'Force block head',
+        g,
+        box(x - h, x + h, y - h, y + h, z + 11, top),
+        'mill',
+        AL,
+        cut=[rod('z', x, y, 10.5, z + 10, z + 23.7), rod('z', x, y, 8.1, z + 23, top + 1)],
+        note='3 mm of air to the foot. All five bores alike within 0.02',
+    )
+    for dx in (-16, 16):
+        for dy in (-16, 16):
+            a, b = x + dx, y + dy
+            c.names[head]['cut'] += [
+                rod('z', a, b, 10.5, z + 10, bore),
+                rod('z', a, b, 3.6, bore - 1, top),
+                rod('z', a, b, 5.5, rest, top + 1),
+            ]
+            low = c.buy('Force block washer', g, rod('z', a, b, 10, z + 8, z + 10, 5.25), 'hard washer M10')
+            q = c.buy('Force block spring', g, rod('z', a, b, 10, z + 10, bore - 2, 5.1), 'disc springs 20x10.2x0.8, 8 pieces', note='turned about one by one, a wide rim at both ends. A thin film of grease')  # fmt: skip
+            up = c.buy('Force block washer', g, rod('z', a, b, 10, bore - 2, bore, 5.25), 'hard washer M10')
+            s = c.add('Force block sleeve', g, [rod('z', a, b, 5, z + 8, z + 19.2), rod('z', a, b, 3.5, z + 19.2, rest)], 'bar', 'C45', note='all four alike within 0.02. The head slides on it')  # fmt: skip
+            c.hold(low, foot, 'lies on it')
+            c.hold(q, low, 'lies on it')
+            c.hold(up, q, 'lies on it')
+            c.hold(head, up, 'the springs carry it')
+            cap = c.buy('Force block cap', g, rod('z', a, b, 5, rest, rest + 1), 'hard washer M5')
+            c.screw('M5', 25, (a, b, rest + 1), (0, 0, -1), [cap, s, foot])
+    low = c.buy('Force block washer', g, rod('z', x, y, 10, z + 8, z + 10, 5.25), 'hard washer M10')
+    q = c.buy('Force block spring', g, rod('z', x, y, 10, z + 10, z + 20.7, 5.1), 'disc springs 20x10.2x0.8, 8 pieces', note='turned about one by one, a wide rim at both ends. A thin film of grease')  # fmt: skip
+    pin = c.add(
+        'Force block plunger',
+        g,
+        [
+            rod('z', x, y, 5, z + 11.5, z + 20.7),
+            rod('z', x, y, 10, z + 20.7, z + 23.65),
+            rod('z', x, y, 8, z + 23.65, top - 0.05),
+        ],
+        'bar',
+        'C45',
+        note='ends 0.05 to 0.1 mm below the upper face of the head',
+    )
+    c.hold(low, foot, 'lies on it')
+    c.hold(q, low, 'lies on it')
+    c.hold(pin, q, 'its spring presses it up against the head')
+    c.hold(foot, post, 'stands on two pins Ø4')
 
 
 def spring_pin(c, a, top):
@@ -2119,6 +2239,9 @@ def floor(c):
     c.hold(dr, t, 'at its lowest place')
     v = c.buy('Air dryer and valves', 'base', box(5740, 5860, 450, 560, 60, 260), 'air dryer and valve set')
     c.hold(v, p, 'on a small stand')
+    for n, y in (('Powder air switch', 480), ('Glue air switch', 530)):
+        s = c.add(n, 'base', box(5786.5, 5813.5, y - 13.5, y + 13.5, 260, 325), 'buy', 'pressure switch G1/4', kg=0.1, note='in a tee behind its valve and before its throttle, set to 2 bar. Its price stands with the wiring. Its size is an assumption')  # fmt: skip
+        c.hold(s, v, 'screwed into its tee G1/4')
     b = c.buy(
         'Air branch',
         'base',

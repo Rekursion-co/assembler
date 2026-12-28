@@ -638,6 +638,8 @@ M5,25,5408.0,172.0,915.0,0 0 1,5,Wind deck + Spool pin
 M4,20,5366.0,160.0,1225.0,-1 0 0,0.0,Wind cheek + Wire brake
 M3,20,5403.0,395.0,1252.0,0 0 1,0.0,Needle arm + Wire guide post
 M3,12,5394.0,395.0,1280.0,1 0 0,0.0,Wire guide + Wire guide post
+M3,20,5342.0,231.0,1155.0,1 0 0,0.0,Wire leaf + Wire leaf block + Wind cheek
+M3,20,5342.0,231.0,1165.0,1 0 0,0.0,Wire leaf + Wire leaf block + Wind cheek
 M5,25,5475.0,430.0,915.0,0 0 1,5,Wind deck + Cutter post
 M3,8,5489.0,450.0,1019.0,-1 0 0,3,Cutter post + Cutter drive
 M3,8,5489.0,467.0,1019.0,-1 0 0,3,Cutter post + Cutter drive
@@ -774,6 +776,12 @@ M4,10,5593.0,386.0,1265.0,0 0 -1,0.0,Join spring switch bracket + Joiner plate
 M3,16,5618.0,430.0,1250.0,0 0 1,0.0,Joiner plate + Driver gearbox
 M3,16,5644.0,430.0,1250.0,0 0 1,0.0,Joiner plate + Driver gearbox
 M3,30,5532.0,453.0,1256.0,0 -1 0,5,Joiner plate
+M5,25,5601.0,528.0,915.0,0 0 1,5,Join deck + Force block post
+M5,25,5619.0,528.0,915.0,0 0 1,5,Join deck + Force block post
+M5,25,5594.0,512.0,992.9,0 0 -1,0.0,Force block cap + Force block sleeve + Force block foot
+M5,25,5594.0,544.0,992.9,0 0 -1,0.0,Force block cap 2 + Force block sleeve 2 + Force block foot
+M5,25,5626.0,512.0,992.9,0 0 -1,0.0,Force block cap 3 + Force block sleeve 3 + Force block foot
+M5,25,5626.0,544.0,992.9,0 0 -1,0.0,Force block cap 4 + Force block sleeve 4 + Force block foot
 M5,25,5748.0,394.0,915.0,0 0 1,5,Test deck + Test wall
 M4,16,5748.0,418.0,1012.0,0 0 -1,4,Load plate + Test wall
 M4,50,5748.0,397.6,1042.0,0 0 -1,4,Test upper wall + Load plate + Test wall
