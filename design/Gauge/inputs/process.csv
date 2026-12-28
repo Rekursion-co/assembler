@@ -79,6 +79,6 @@ batch,14,pieces,parts on a tray. From the sizes: 1 large or 40 small ones
 least_s,60,s,"the cell takes a part only if it saves a person this much. With all parts that fit, it works twice as long, saves the same pay, and the line waits for it"
 people_again_s,180,s,a person measures one size again by hand
 usd_h,34,US$/h,"wage of a helper, design/src/schedule.py"
-quiet_mms2,8,mm/s2,"the cell measures only while a sensor on the tool plate sees less than this. A hard start of a neighbour shakes the shelf ten times as much, for a second or two"
+quiet_mms2,9,mm/s2,"the cell measures only while a sensor on the tool plate sees less than this. A hard start of a neighbour shakes the shelf ten times as much, for a second or two"
 hatch_pull_N,1000,N,"a person pulls hard at a locked hatch with both hands. Assumption"
 bar_push_N,500,N,"a person pushes the locked bar at its knob. Assumption"

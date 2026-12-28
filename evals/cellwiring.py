@@ -64,6 +64,9 @@ def load():
     return T
 
 
+WALLS = ('West wall', 'East wall', 'Back wall', 'Front wall', 'Feed side wall', 'Press side wall', 'Door frame', 'Roof')
+
+
 def boxes(rows):
     out = {}
     for r in rows:
@@ -71,6 +74,15 @@ def boxes(rows):
             lo, hi = out.setdefault(r['name'], ([9e9] * 3, [-9e9] * 3))
             for i, k in enumerate('xyz'):
                 lo[i], hi[i] = min(lo[i], num(r[k + '0'])), max(hi[i], num(r[k + '1']))
+    return out
+
+
+def flat(rows):
+    """The walls of the laser box as flat sheets: the first shape of each, without its folded edges."""
+    out = {}
+    for r in rows:
+        if r['what'] == 'add' and r['name'] in WALLS:
+            out.setdefault(r['name'], tuple([num(r[k + e]) for k in 'xyz'] for e in '01'))
     return out
 
 
@@ -85,7 +97,7 @@ def round_cable(r):
 
 def gland(T, say):
     """Which cables go into the laser box, taken from the places of their devices, and whether each has a hole."""
-    B = boxes(T['shapes'])
+    B = boxes(T['shapes']) | flat(T['shapes'])
     dev = {d['name']: d for d in T['Motors']['devices']}
 
     def inside(name):

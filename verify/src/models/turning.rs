@@ -380,7 +380,9 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     let ys = [mid("Rail seat")[1], bed[1], mid("Rail seat 2")[1], slide_p[1].max(mid("Rail seat 2")[1] + 20.0)];
     let car: Vec<usize> = ys.iter().map(|y| node([plate[0], *y, plate[2]])).collect();
     let slide = node(slide_p);
-    let house = node(x("Turret housing"));
+    // the housing holds the disc between its two bearings. Its own middle would move with every ear for a screw
+    let seat: P3 = std::array::from_fn(|i| (x("Turret bearing")[i] + x("Turret bearing 2")[i]) / 2.0);
+    let house = node(seat);
     let back = node(x("Turret bearing 2"));
     let disc = node(x("Turret disc"));
     let (rim, tip) = match bore {
@@ -444,7 +446,7 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     g.spring(Some(car[3]), slide, m(x("X nut")), k6(0.0, spring::DRIVE_X, 0.0));
     g.tag = "turret";
     let (a, r) = (spring::SEAT.0 * soft, spring::SEAT.1 * soft);
-    g.spring(Some(slide), house, m(x("Turret housing")), [a, a, a, r, r, r]);
+    g.spring(Some(slide), house, m(seat), [a, a, a, r, r, r]);
     let t = spring::TURRET;
     g.spring(Some(house), back, m(x("Turret bearing 2")), k6(t, t, t));
     g.spring(Some(house), disc, m(x("Turret bearing")), k6(t, t, t));
@@ -723,17 +725,13 @@ fn safety(c: &Cell, d: &Design) -> Vec<Finding> {
     let kg = PI * r * r * 0.01 * 2200.0;
     // the worst: a third of the wheel flies off with all of its energy, at 1.2 times the speed
     let energy = kg / 3.0 * (g("wheel_ms") * 1.2).powi(2) / 2.0;
-    let thick = |n: &str, i: usize| {
-        let b = c.bounds(n);
-        b.1[i] - b.0[i]
-    };
     let mut low = Worst::least();
     for (name, i, mpa) in
         [("Housing front", 1, 190.0), ("Housing roof", 2, 190.0), ("Housing back", 1, 190.0), ("Hatch", 1, 60.0)]
     {
         low.see(
-            stops(thick(name, i), mpa, r * 1000.0) / energy,
-            format!("{name}, {:.1} mm against {energy:.0} J", thick(name, i)),
+            stops(c.thick(name, i), mpa, r * 1000.0) / energy,
+            format!("{name}, {:.1} mm against {energy:.0} J", c.thick(name, i)),
         );
     }
     let tray = c.bounds("Tray");
