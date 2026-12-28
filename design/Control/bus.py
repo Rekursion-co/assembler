@@ -357,8 +357,12 @@ class Bus:
         if h['ask'] is not None:
             h.update(at=h['ask'], ask=None)
 
-    def halt(s, k):
-        s.chain.halt(k) if s.servo(k) else s.state[k].update(plan=None) if k in s.small else s.hand[k].update(ask=None)
+    def halt(s, k, *sec):
+        (
+            s.chain.halt(k, *sec)
+            if s.servo(k)
+            else s.state[k].update(plan=None) if k in s.small else s.hand[k].update(ask=None)
+        )
 
     def standstill(s, k):
         """Not moving, and every sensor of the machine has been read since."""

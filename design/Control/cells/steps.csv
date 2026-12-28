@@ -1,5 +1,6 @@
 cell,unit,job,station,what,act,axis,if,when,do,name,value,low,high,most_s,say
 Gauge,,,start,,,,first,,person,,,,,,"Lay {part} on the first tray, empty the second tray, shut all four hatches"
+Gauge,,,start,,,,,,scales,,,,,,
 Gauge,,,start,,,,,,prove,Cassette code {code},1,,,,
 Gauge,,,start,,,,,,prove,Cassette code {other},0,,,,
 Gauge,,,start,,,,,,guard,Cassette code {code},1,,,,
@@ -23,10 +24,15 @@ Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,on,Puff valve
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,wait,the air cleans the part,puff_s,,,,
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,off,Puff valve,,,,,
 Gauge,,,probe,beside the ball|before the ball|over the ball,,,,after,within,Probe body,,-0.02,0.02,4,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken
+Gauge,,,load|probe|cutter|brush|turner,down|between the pads|down on the ring|into the hole,,,,before,angle,Wrist angle sensor,0.5,,,,
+Gauge,,,probe,down|touches .*,,,,before,feed,,8,,,,
+Gauge,,,probe,down,,,,before,feel,Probe body,0,0.05,0.9,,The part comes down on the ball: it hangs wrong between the jaws or it is another part. Take it out and look at the ball
 Gauge,,,probe,touches .*,,,,before,within,Shake sensor,,,,,
+Gauge,,,probe,touches .*,,,,before,feel,Probe body,0.4,0.05,0.9,,The part stands closer than it may: look how it lies between the jaws
 Gauge,,,probe,touches .*,,,,after,wait,the arm comes to rest,settle_s,,,,
 Gauge,,,probe,touches .*,,,,after,touch,Probe body,0.4,0.05,0.9,,
-Gauge,,,probe,to the middle,,,,after,measure,bore,tol,,,,
+Gauge,,(?!plate with).*,probe,to the middle,,,,after,measure,bore,tol,,,,
+Gauge,,plate with .*,probe,to the middle,,,,after,ring,ring,tol,,,,
 Gauge,,,cutter,over the cone|hole over the cone,,,,before,spin,Cutter motor speed,{rpm},,,,
 Gauge,,,cutter,over the cone|hole over the cone,,,,before,on,Cutter air valve,,,,,
 Gauge,,,cutter,along the .*,,,,before,feed,,{feed},,,,

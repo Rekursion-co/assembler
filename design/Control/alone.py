@@ -17,6 +17,10 @@ PUSH = {
     'Join Z': 'Press pin',
 }  # axes with springs and what they press with. They need their whole way on the bench
 
+ALL = {
+    'Gauge': ['C'],
+}  # the wrist: its sensor is read at each of its places
+
 
 def block(cell):
     """Axis with springs -> how high a block would have to be that it touches at home. It stands where the work stands."""
@@ -48,12 +52,16 @@ def ranges(cell):
 
     for k, a in enumerate(c.axes):
         end, why = [], []
+        step = 2 * STEP if a.name in ALL.get(cell, ()) else STEP
         base = set(meets(k, 0.0))  # nothing, or what stands in each other all the time and is told by another check
         for way in (-1, 1):
-            top = min(9e9 if a.name in PUSH else FAR, a.high - home[k] if way > 0 else home[k] - a.low)
+            top = min(
+                9e9 if a.name in PUSH or a.name in ALL.get(cell, ()) else FAR,
+                a.high - home[k] if way > 0 else home[k] - a.low,
+            )
             z, stop = 0.0, ''
             while z < top - 1e-6:
-                new = min(z + STEP, top)
+                new = min(z + step, top)
                 hit = [h for h in meets(k, way * new) if h not in base]
                 if hit:
                     stop = hit[0]
