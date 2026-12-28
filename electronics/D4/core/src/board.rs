@@ -160,8 +160,14 @@ pub enum Abort {
 
 impl Board {
     pub const fn new(identity: Identity) -> Self {
+        let mut axis = [Axis::new(), Axis::new(), Axis::new(), Axis::new()];
+        // the pushes that prove an encoder come in another order on every board
+        axis[0].motor.dice = identity.serial.wrapping_mul(4);
+        axis[1].motor.dice = identity.serial.wrapping_mul(4).wrapping_add(1);
+        axis[2].motor.dice = identity.serial.wrapping_mul(4).wrapping_add(2);
+        axis[3].motor.dice = identity.serial.wrapping_mul(4).wrapping_add(3);
         Board {
-            axis: [Axis::new(), Axis::new(), Axis::new(), Axis::new()],
+            axis,
             now: Inputs {
                 amp: [[0.0; 2]; AXES],
                 count: [0; AXES],
@@ -209,11 +215,21 @@ impl Board {
             }
         }
         let mut out = Outputs { clamp: self.clamp, ..Default::default() };
+        // one motor after the other proves its encoder, so two encoders in the wrong plugs do not pass for each other
+        let busy = self.axis.iter().position(|a| a.motor.proving().1);
+        let turn = busy.or(self.axis.iter().position(|a| a.motor.proving().0));
         for (k, a) in self.axis.iter_mut().enumerate() {
             if i.trip[k] && a.state != State::Fault {
                 a.drop_dead(error::SHORT);
             }
-            let s = Sense { a: i.amp[k][0], b: i.amp[k][1], count: i.count[k], bus: i.bus, free: false };
+            let s = Sense {
+                a: i.amp[k][0],
+                b: i.amp[k][1],
+                count: i.count[k],
+                bus: i.bus,
+                free: false,
+                turn: turn == Some(k),
+            };
             out.axis[k] = a.fast(s, self.volts);
         }
         out
@@ -417,7 +433,7 @@ impl Board {
                 a.motor.known &= r.is_err(); // the angle of the field was learned with the old number
                 r
             }
-            (0x2303, 0) => word(|t| &mut t.milliamp, 100, 5600), // more than 5 A is cut down to 5 A
+            (0x2303, 0) => word(|t| &mut t.milliamp, 100, 5600), // `Guards::most` cuts it too
             (0x230D, 0) => word(|t| &mut t.lag, 40, 65_535),
             (0x2403, 0) => word(|t| &mut t.brake, 0, 1),
             (0x2404, 0) => word(|t| &mut t.opens, 0, 1000),

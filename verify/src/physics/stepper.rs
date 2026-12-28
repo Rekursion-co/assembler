@@ -8,7 +8,8 @@
 //! mechanics    J dw/dt = M - weight - friction - brake
 //! bridge       u = d U - 2 t_dead f U sign(i) - 2 R_on i
 //!
-//! The load is rigid, or it hangs on a spring with a little damping.
+//! The load is rigid, or it hangs on a spring with a little damping. The shut brake leaves the rotor some play: inside of it the rotor is free,
+//! at each end it takes the disc of the brake along if it pushes harder than the brake holds.
 
 use std::f64::consts::TAU;
 
@@ -59,10 +60,15 @@ pub struct Stepper {
     pub from: f64,
     pub detent: f64,
     pub brake: f64, // holding torque of the brake, 0: none
+    /// Angle by which the rotor can turn while the brake is shut, and where its disc stands: the middle of this angle.
+    pub play: f64,
+    pub disc: Option<f64>,
     /// Counts for one turn. Below 0 the encoder counts backwards.
     pub counts: f64,
     /// The cable of the encoder is out since this count.
     pub pulled: Option<i32>,
+    /// One of the two signals of the encoder never changes: a broken wire, or two that touch.
+    pub half: bool,
     pub wired: bool,
     /// Something blocks the shaft.
     pub blocked: bool,
@@ -103,8 +109,11 @@ impl Default for Stepper {
             from: 0.0,
             detent: 0.01,
             brake: 0.0,
+            play: 0.0,
+            disc: None,
             counts: 4000.0,
             pulled: None,
+            half: false,
             wired: true,
             blocked: false,
             skew: 0.3,
@@ -127,7 +136,10 @@ impl Default for Stepper {
 
 impl Stepper {
     pub fn count(&self) -> i32 {
-        self.pulled.unwrap_or((self.start + (self.q / TAU * self.counts).floor() as i64) as i32)
+        let count = (self.start + (self.q / TAU * self.counts).floor() as i64) as i32;
+        // with one signal alone the counter goes up at one edge and down at the next
+        let seen = if self.half { self.start as i32 + matches!(count.rem_euclid(4), 1 | 2) as i32 } else { count };
+        self.pulled.unwrap_or(seen)
     }
 
     /// Current taken from the supply. u: the wanted parts of the supply, None: all transistors are off.
@@ -171,22 +183,32 @@ impl Stepper {
             let slow = h / j * r;
             if after.abs() <= slow { 0.0 } else { after - slow * after.signum() }
         };
+        // the load rests at one end of the play. Where the rotor does not push against an end, the brake does nothing
+        let half = 0.5 * self.play;
+        let disc =
+            *self.disc.get_or_insert(self.q + half * if self.weight == 0.0 { 0.0 } else { self.weight.signum() });
+        let held = |w: f64, m: f64, j: f64, r: f64| {
+            let free = rub(w, m, j, r);
+            let ends = self.q - disc >= half - 1e-9 && free > 0.0 || self.q - disc <= 1e-9 - half && free < 0.0;
+            if brake == 0.0 || self.play > 0.0 && !ends { free } else { rub(w, m, j, r + brake) }
+        };
         match self.spring {
             None => {
-                self.w = rub(self.w, push - self.weight, self.j, self.drag + work + brake);
+                self.w = held(self.w, push - self.weight, self.j, self.drag + work);
                 self.load = [self.q, self.w];
             }
             Some([j, stiff, damp]) => {
                 let pull = stiff * (self.q - self.load[0]) + damp * (self.w - self.load[1]);
                 self.load[1] = rub(self.load[1], pull - self.weight, j, self.drag + work);
                 self.load[0] += self.load[1] * h;
-                self.w = rub(self.w, push - pull, self.j, brake);
+                self.w = held(self.w, push - pull, self.j, 0.0);
             }
         }
         if self.blocked {
             self.w = 0.0;
         }
         self.q += self.w * h;
+        self.disc = Some(disc.clamp(self.q - half, self.q + half));
         self.taken += taken * volts * h;
         taken
     }
@@ -218,6 +240,8 @@ pub struct Rig {
     pub aux: f64,
     /// Error of the current measurement: share of the value, and A at zero.
     pub wrong: [[(f64, f64); 2]; AXES],
+    /// The motor whose encoder each channel counts.
+    pub encoder: [usize; AXES],
     pub targets: [f64; AXES],
     pub words: [u16; AXES],
     /// The control program sends process data.
@@ -250,6 +274,7 @@ impl Rig {
             out: Outputs::default(),
             aux: 24.0,
             wrong: [[(0.015, 0.02), (-0.015, -0.02)]; AXES],
+            encoder: std::array::from_fn(|k| k),
             targets: [0.0; AXES],
             words: [0; AXES],
             line: true,
@@ -291,7 +316,7 @@ impl Rig {
         let seen = |v: f64, (share, zero): (f64, f64)| ((v * (1.0 + share) + zero) / STEP).round() * STEP;
         let i = Inputs {
             amp: std::array::from_fn(|k| std::array::from_fn(|n| seen(self.motors[k].i[n], self.wrong[k][n]) as f32)),
-            count: std::array::from_fn(|k| self.motors[k].count()),
+            count: std::array::from_fn(|k| self.motors[self.encoder[k]].count()),
             trip: [false; AXES],
             bus: self.feed.volts as f32,
             aux: self.aux as f32,
@@ -396,5 +421,36 @@ mod tests {
         };
         assert!(run(0.2).abs() < 1e-9);
         assert!(run(0.4) < -1.0);
+    }
+
+    /// A shut brake with 0.02 rad of play: a weight rests at one end, a push of the motor against it stops at the other.
+    #[test]
+    fn a_shut_brake_leaves_its_play() {
+        let mut m = Stepper { brake: 0.3, play: 0.02, weight: 0.1, henry: 1e9, ..quiet() };
+        let mut run = |amps: f64| {
+            m.i = [0.0, amps];
+            for _ in 0..20_000 {
+                m.step(5e-6, 48.0, Some([0.0, 0.0]), false);
+            }
+            m.q
+        };
+        assert!(run(0.0).abs() < 1e-6);
+        let up = run(1.5); // 0.17 Nm/A x 1.5 A x cos(50 q)
+        assert!((up - 0.02).abs() < 1e-3, "{up}");
+        let down = run(0.0);
+        assert!(down.abs() < 1e-3, "{down}");
+    }
+
+    /// One signal alone never counts further than one.
+    #[test]
+    fn half_an_encoder_counts_one_forth_and_back() {
+        let mut m = Stepper { half: true, start: 0, ..quiet() };
+        let seen: std::collections::BTreeSet<i32> = (0..400)
+            .map(|k| {
+                m.q = k as f64 * 1e-3;
+                m.count()
+            })
+            .collect();
+        assert_eq!(seen.into_iter().collect::<Vec<_>>(), [0, 1]);
     }
 }

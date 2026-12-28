@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::f64::consts::TAU;
 
 use super::gerber;
-use super::step_drive::{Axis, axes, henry, setting};
+use super::step_drive::{Axis, axes, guards, henry, setting};
 use crate::judge::{Finding, Worst, least, missing, most, none};
 use crate::table::Design;
 
@@ -67,7 +67,10 @@ fn heat(d: &Design) -> Vec<Finding> {
     let full = base + 4.0 * (c + s);
     let hot = AIR + full * BOARD;
     // a motor stands still with all current in one winding: four of the eight transistors get everything
-    let one = (2.0 * RDS * steady * steady + 0.9 * steady * 4.0 * DEAD * PWM + 4.0 * QRR * 48.0 * PWM) / 4.0;
+    let stands = |a: f64| (2.0 * RDS * a * a + 0.9 * a * 4.0 * DEAD * PWM + 4.0 * QRR * 48.0 * PWM) / 4.0;
+    let one = stands(steady);
+    let burst = guards(d).most as f64; // A: for one second, the press of N07
+    let bears = 1.0 - (hot - 70.0).max(0.0) / 85.0; // W: 1 W up to 70 C, nothing at 155 C, usual for such resistors
     let driver = 2.0 * QG * 12.0 * PWM + 12.0 * 0.5e-3;
     vec![
         most("step_board.board_C", "Warmest board with the motors that hang on it, each with its working current", warm.value(), "C", 85.0)
@@ -76,10 +79,17 @@ fn heat(d: &Design) -> Vec<Finding> {
             .note(format!("all {} boards together {all:.0} W. Efficiency of the regulators assumed: 80 %", boards.len())),
         most("step_board.board_full_C", "Board with 4 A in all four motors for ever, the most that the firmware allows", hot, "C", 95.0)
             .basis("as board_C. Limit: the firmware switches off at 95 C")
-            .note(format!("{full:.1} W. The control program sets at most 5 A for a motor of 57 mm, and the firmware lets that pass for about a second")),
+            .note(format!("{full:.1} W. The control program sets 5 A for a motor of 57 mm and 5.6 A for the press of N07. The firmware lets {burst} A pass for one second")),
         most("step_board.fet_C", "Hottest transistor of a bridge: motor stands with 4 A in one winding, board at its warmest", hot + one * FET_JA, "C", 150.0)
             .basis("AGM18N10AP: 65 K/W on 25 x 25 mm of copper, at most 150 C")
             .note(format!("{one:.2} W in each of four transistors")),
+        most("step_board.burst_fet_C", "The same with the largest current of the firmware, as if it stayed. It lasts one second", hot + stands(burst) * FET_JA, "C", 150.0)
+            .basis("as fet_C. The copper needs many seconds to warm up")
+            .note(format!("{:.2} W in each of four transistors at {burst} A", stands(burst))),
+        most("step_board.burst_shunt", "Loss of a shunt with the largest current of the firmware against what it bears on a hot board", 0.5 * SHUNT * burst * burst / bears, "", 1.0)
+            .basis("I2 R x half of the time. HoYLR1206: 1 W at 70 C, less above, nothing at 155 C, usual for its kind"),
+        most("step_board.plug_A", "Current in a contact of the motor plug that lasts: 4 A at rest, or the largest current while the motor turns, rms", steady.max(burst / 2f64.sqrt()), "A", 5.0)
+            .basis("sockets of 3.0 mm pitch with the terminal 43030: listed with 5 A for each contact. The maker allows up to 8.5 A with thick wire and few contacts"),
         most("step_board.shunt_load", "Loss of a shunt against its rating", 0.5 * SHUNT * steady * steady / 1.0, "of 1 W", 0.5).basis("I2 R x half of the time. HoYLR1206: 1 W at 70 C, derated by half"),
         most("step_board.driver_C", "Gate driver", hot + driver * 160.0, "C", 125.0).basis("2 Qg V f and 0.5 mA at 12 V; SO8 160 K/W, usual value, not in the data sheet"),
         most("step_board.ldo_C", "Regulator for 3.3 V", hot + ldo * 60.0, "C", 125.0)
@@ -117,7 +127,7 @@ fn voltage(all: &[Axis]) -> Vec<Finding> {
     let mut spare = Worst::least();
     let mut by_sheet = Worst::least();
     for a in all.iter().filter(|a| a.work > 0.0) {
-        let amps = setting(&a.m.kind).0 as f64 / 1000.0;
+        let amps = (setting(&a.m.kind).0 as f64 / 1000.0).min(a.guards.most as f64);
         let volts = DUTY * 48.0 * 0.98 - amps * 2.0 * (0.022 + SHUNT);
         let get = reach(a, a.work_rpm, amps, volts);
         let text = format!("{} {} at {:.0} rpm: {get:.3} Nm for {:.3} Nm", a.m.axis, a.m.kind, a.work_rpm, a.work);
@@ -409,7 +419,7 @@ mod tests {
         let found = run(&Design::here());
         found.iter().for_each(|f| println!("{}  {} | {}", f.line(), f.worst, f.note));
         let not = |s: Status| found.iter().filter(|f| f.status == s).map(|f| f.id.as_str()).collect::<Vec<_>>();
-        assert_eq!(not(Status::Fail), ["step_board.torque_top", "step_board.torque_sheet", "step_board.short_plug"]);
+        assert_eq!(not(Status::Fail), ["step_board.torque_sheet", "step_board.short_plug"]);
         assert_eq!(
             not(Status::NoData),
             ["step_board.oven_unknown", "step_board.vendor_id", "step_board.encoder_type", "step_board.brake_amps"]

@@ -1,0 +1,29 @@
+name: step drive, long
+# The long simulations of the board D4: hundreds of starts of hanging axes, soft belts from 100 places, 750 groups of four equal axes.
+# Only when its program or its simulation changes, or by hand
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - electronics/D4/core/**
+      - electronics/D4/guards.csv
+      - verify/src/models/step_drive.rs
+      - verify/src/physics/stepper.rs
+      - .github/workflows/step_drive.yml
+permissions:
+  contents: read
+concurrency:
+  group: step-drive-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [hanging_axes_start, soft_belts_follow, four_equal_axes]
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --release --locked -p verify --lib -- --ignored --nocapture ${{ matrix.test }}
