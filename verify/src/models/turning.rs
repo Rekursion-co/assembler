@@ -723,17 +723,13 @@ fn safety(c: &Cell, d: &Design) -> Vec<Finding> {
     let kg = PI * r * r * 0.01 * 2200.0;
     // the worst: a third of the wheel flies off with all of its energy, at 1.2 times the speed
     let energy = kg / 3.0 * (g("wheel_ms") * 1.2).powi(2) / 2.0;
-    let thick = |n: &str, i: usize| {
-        let b = c.bounds(n);
-        b.1[i] - b.0[i]
-    };
     let mut low = Worst::least();
     for (name, i, mpa) in
         [("Housing front", 1, 190.0), ("Housing roof", 2, 190.0), ("Housing back", 1, 190.0), ("Hatch", 1, 60.0)]
     {
         low.see(
-            stops(thick(name, i), mpa, r * 1000.0) / energy,
-            format!("{name}, {:.1} mm against {energy:.0} J", thick(name, i)),
+            stops(c.thick(name, i), mpa, r * 1000.0) / energy,
+            format!("{name}, {:.1} mm against {energy:.0} J", c.thick(name, i)),
         );
     }
     let tray = c.bounds("Tray");
