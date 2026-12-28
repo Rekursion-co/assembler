@@ -1,25 +1,25 @@
 date,what,needs
 2026-12-28,Ask for quotes with Papers/Quotes,permission to send them
 2027-01-04,"Order the trial pieces of Papers/trials.csv by air, and the lines with a long delivery time","12 suppliers for the trials. trial_order.csv has every piece, those of P12 to P33 as well"
-2027-01-11,Order everything that waits for no trial,"634 lines, about US$75,674, and used machines and tools for about US$52,473"
+2027-01-11,Order everything that waits for no trial,"634 lines, about US$76,698, and used machines and tools for about US$52,473"
 2027-01-16,"Last day for the lines from China that wait for no trial: ordered later, they leave after the holiday",column before_the_holiday of Parts/order_plan.csv gives the day of each supplier
 2027-01-30,Factories in China stop,"30 January to 25 February taken; the guides differ, ask each maker"
 2027-02-06,Chinese New Year,public holiday 5 to 13 February 2027
 2027-02-08,Electrician checks Papers/Electrician and the building supply,licence
 2027-02-09,"Trials start, every quick trial piece is here","a bench, two people for two weeks"
-2027-02-22,Order the rest of the cell Motors,"trials P12 P13 P14 P15 have passed. 67 lines, about US$7,380"
-2027-02-23,Main order of everything that waited for a trial,"78 lines, about US$8,182"
+2027-02-22,Order the rest of the cell Motors,"trials P12 P13 P14 P15 have passed. 72 lines, about US$7,391"
+2027-02-23,Main order of everything that waited for a trial,"78 lines, about US$8,284"
 2027-02-24,"Workshop machines tested, one part each",machines in place and connected
 2027-02-25,Factories in China work again,orders of the weeks between wait in line until now
 2027-03-03,Consultant starts on Papers/hazards.csv and the safety concept,contract
-2027-03-05,Order the rest of the cell Mill,"trials P16 P31 P33 have passed. 57 lines, about US$7,275"
-2027-03-10,Order the rest of the cell Lathe,"trials P21 P22 have passed. 69 lines, about US$4,867"
-2027-03-24,Order the rest of the cell Gauge,"trials P24 P25 have passed. 61 lines, about US$2,335"
+2027-03-05,Order the rest of the cell Mill,"trials P16 P31 P33 have passed. 64 lines, about US$7,291"
+2027-03-10,Order the rest of the cell Lathe,"trials P21 P22 have passed. 75 lines, about US$4,922"
+2027-03-24,Order the rest of the cell Gauge,"trials P24 P25 have passed. 68 lines, about US$2,364"
 2027-04-05,"Goods-in: count, measure the first piece of each kind",all deliveries
 2027-04-30,The cell Motors is proven and works,"a motor from the cell passes trial P15 again, laser safety signed (F107)"
 2027-05-03,Earliest start of the clock if only the goods counted,all deliveries counted and measured
 2027-05-24,The cell Mill is proven and works,"trials P17 and P18, hatch lock and stop circuit signed (F113)"
 2027-05-28,The cell Lathe is proven and works,"a unit and a screw from the cell pass trials P21 and P22 again, hatch in the safety circuit (F144)"
-2027-06-16,The cell Gauge is proven and works,"a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)"
+2027-06-17,The cell Gauge is proven and works,"a ring and a plate pass trials P24 and P25 again in the cell, hatches in the safety circuit (F148)"
 2027-06-21,The clock of the line starts,the last task before it is: Units
 2027-09-27,Start of the 30 days if the maker has to make those lines,TE load cells from the maker 2027-09-20
