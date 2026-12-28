@@ -1,9 +1,9 @@
 """What the gauge cell does for one line, and what that saves. Writes data/parts_in_reach.csv, data/work.csv and data/saving.csv.
 
-python design/Gauge/src/work.py [--quick: only the work, not the plan] [--check]. Two minutes. The work is counted from data/jobs.csv, where every
+python design/Gauge/src/work.py [--quick: only the work, not the plan] [--check] [--procs 3]. Ten minutes. The work is counted from data/jobs.csv, where every
 made part of today has been planned and proved. The cell takes a part if that saves a person at least a minute: edges, the short look and the sizes
 of the inspection plan together, less what people still do for it. Parts of the cells and of the linear unit do not count, they are made before this cell
-stands. The saving comes from the plan of the line with faults, 60 times by hand and 60 times with the cell.
+stands. The saving comes from the plan of the line with faults, 240 times by hand and 240 times with the cell.
 """
 
 import concurrent.futures as cf
@@ -17,7 +17,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 DESIGN = HOME.parent
 sys.path.insert(0, str(DESIGN / 'src'))
-RUNS = 60
+RUNS = 240  # the cell saves so little that 60 plans with other faults differ by more than that
 PICTURES = 3  # of the tray for one part: findpart.py looks at the whole tray, then from above the part
 
 
@@ -179,13 +179,17 @@ def main():
     if '--quick' in sys.argv:
         return
     cases = [('by hand, as planned', False), ('gauge cell', True)]
-    with cf.ProcessPoolExecutor(3, initializer=init, initargs=(people / cell,)) as ex:
+    procs = int(sys.argv[sys.argv.index('--procs') + 1]) if '--procs' in sys.argv else 3
+    with cf.ProcessPoolExecutor(procs, initializer=init, initargs=(people / cell,)) as ex:
         got = list(ex.map(one, [(c, s) for _, c in cases for s in range(RUNS)], chunksize=5))
     save = []
+    # both cases meet the same faults in the same run, so the differences tell how sure the saving is
+    less = [a[3] - b[3] for a, b in zip(got, got[RUNS:])]
+    unsure = math.sqrt(sum((v - sum(less) / RUNS) ** 2 for v in less) / (RUNS - 1) / RUNS)
     for i, (name, _) in enumerate(cases):
         v = got[i * RUNS : (i + 1) * RUNS]
         mean = lambda k: sum(x[k] for x in v) / RUNS  # noqa: E731, B023
-        save.append(dict(case=name, runs=RUNS, days_p95=round(sorted(x[0] for x in v)[int(0.95 * RUNS)], 1), machinist_h=round(mean(1)), helper_h=round(mean(2)), pay_usd=round(mean(3)), cell_days=round(mean(4), 1)))  # fmt: skip
+        save.append(dict(case=name, runs=RUNS, days_p95=round(sorted(x[0] for x in v)[int(0.95 * RUNS)], 1), machinist_h=round(mean(1)), helper_h=round(mean(2)), pay_usd=round(mean(3)), cell_days=round(mean(4), 1), saves_usd=round(sum(less) / RUNS) if i else '', plus_minus_usd=round(unsure) if i else ''))  # fmt: skip
         print(save[-1])
     write('saving.csv', save)
 
