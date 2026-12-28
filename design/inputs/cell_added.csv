@@ -71,3 +71,11 @@ Motors,12 V converter,supply,,control,converter 24 V to 12 V,24,0,0.35,none,off,
 Motors,Press spring switch,limit,,Press spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the springs under the press give 2.6 kN or more",,no,"no drive of the cell can tell the force of the press"
 Motors,Join spring switch,limit,,Join spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the press pin pushes with 0.5 kN or more",,no,"no drive of the cell can tell the force of the press pin"
 Motors,5 V converter,supply,,control,converter 24 V to 5 V,24,0,0.02,none,off,no,"for the button that weighs the torque in the nest. Its signal is a share of these 5 V, so weigh it again after the converter was changed"
+Lift,Stop button,button,,front,stop button 2 NC,24,0,0.01,safety,pressed: all cells of the axis cabinet stop,yes,"a person at the door of the lift must be able to stop it. Its plate has to say that it stops the lift and the axis cell and not the line"
+Lift,Stack light,none,,,,,,,,,,the light of the axis cell above says what both want
+Lift,Cabinet thermometer,none,,,,,,,,,,"the lift has no cabinet of its own"
+Lift,Cabinet fan,none,,,,,,,,,,"the lift has no cabinet of its own"
+Lift,Open button,button,,Axis lift door lock,open button 1 NC and 1 NO,24,0.5,0.02,safety,,yes,asks for a stop and then opens the lock of the door beside it while it is held
+Lift,Shutter switch,lock,,at 1200 -76 2440,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: the lift has no power,yes,"finding F169: it stands at the shutter of the axis cell. While the shutter is open the cell pulls or pushes a tray, then the lift has no power and its door stays locked"
+Lift,Axis lift tray sensor,limit,,Axis lift tray sensor,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the steel pad in the floor of a tray lies above it",0: the lift does not go up,no,a tray that lies crooked or not at all
+Lift,Axis lift gap switch,limit,,Axis lift gap switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the catch nut stands far enough below the bronze nut",0: the lift does not start and wants a new bronze nut,no,"finding F169: the bronze wears. When 1.5 mm are gone this signal goes, long before the steel nut carries"

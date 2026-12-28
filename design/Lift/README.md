@@ -29,26 +29,31 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 - **The thread holds itself.** Its angle is 2.5 degrees. Even with the lowest friction in the tables it holds 2.7 times as well as it must.
 - **The motor has a brake.** It closes without current.
 - **A steel nut waits under the bronze nut.** If the bronze wears away, the slide drops by 4 mm onto the steel one. A switch sees the gap get smaller before that.
-- **The door opens only at the bottom.** Its lock is a switch with contacts that open by force and cut the motor off.
+- **The lift moves only while its door is locked.** The lock and the bolt in it each open a contact of their own, and two contactors in series cut motor and brake. Two seconds after that the lock lets the door go.
+- **It also stands while the shutter of the axis cell is open.** Then the cell pulls or pushes a tray. The lock of the door gets no current in that time.
 
 ## What the simulation shows
 
 | Question | Answer |
 |---|---|
-| Does anything collide, with the guard, the frame, the shaft or the axis cell? | No |
-| How level does a full tray arrive? | Within 0.35 mm. 0.5 mm are allowed |
+| Does anything collide, with the guard, the frame, the shaft or the axis cell? | No, in 1,180 positions |
+| Does a finger, a hand or an arm reach what moves, with the door shut? | No, through no gap ([data/reach.csv](data/reach.csv), lengths of ISO 13857) |
+| How level does a full tray arrive? | Within 0.33 mm. 0.5 mm are allowed |
+| Does the mast sway? | Its slowest swing is 10 Hz. The rod turns five times a second, so at least 7.5 Hz are wanted |
 | Is the motor strong enough? | 2.2 times, also if it is one of the weaker ones |
-| Can an arm reach from the door into the cell? | No. The way is 1.8 times as long as an arm |
+| Can an arm reach from the open door into the cell? | No. The way is 1.8 times as long as an arm |
+| Does a single fault in the circuit let it move with an open door? | No, in 1,320 played stories with 159 faults |
 | Does it fall over if somebody leans on it? | No, 6.7 times as much is needed |
 | How long does a trip take? | 2.5 minutes |
-| What does it cost? | About US$610, with own parts at the price of their material. The price of the axis cell counts US$620 for it |
+| What does it cost? | About US$640, with own parts at the price of their material. The wiring costs US$740 more, and the cabinet that it shares with the axis cell US$1,660 with a computer of its own ([buying list](../Electrical/AxisCabinet/buying.csv)). A goal was US$500 for the lift alone: missed |
 
 ## What is not known yet
 
-- **The safety circuit is a proposal.** Somebody who may judge machines has to sign the lock, the brake and the way from the door to the cell (F169).
+- **The safety circuit is a proposal.** Somebody who may judge machines has to sign the lock, the brake and the way from the door to the cell (F169). The door has one lock and no second switch.
 - **The friction of the thread is from tables.** Grease and shaking change it. It has to be measured with the real rod (F170).
-- **A threaded rod is not as straight as a ground screw.** The model counts it as straight. The nut has 0.1 mm of room to follow it.
-- There are no drawings with tolerances, no wiring and no control program.
+- **A threaded rod is not as straight as a ground screw.** The model counts it as straight. The nut has 0.1 mm of room to follow it. The rod is 2,201 mm long, cut from one of 2,440 mm.
+- The floor has to hold eight anchors M10. Nobody has looked at the concrete.
+- There is no control program yet.
 - A person still needs a working platform with a rail to repair the cell up there.
 
 ## The files
@@ -59,5 +64,9 @@ The last long places that are free in the Assembler lie high up, between 1.9 and
 | `src/program.py` | Plays one trip and lists the guard, the frame and the axis cell around it |
 | `src/draw.py` | Draws the picture |
 | `inputs/` | Place, prices and the values that the checks use, with their sources |
+| [`build/`](build/README.md) | Sheets with tolerances, cut list, order of assembly, measuring list and open points for a workshop |
+| [`electrical/`](electrical/README.md) | Devices, wires, terminals, safety circuit, tests before the first start |
+
+The programs that make and check them are the same as for the cells of the line: `design/src/cellsheets.py`, `cellsheetcheck.py`, `cellclash.py`, `cellreach.py`, `cellwires.py`, `cellloops.py`, `evals/cellwiring.py` and `evals/cellsafety.py`, each with the name `Lift`.
 
 The checks are in [`verify/src/models/lifting.rs`](../../verify/src/models/lifting.rs). `verify lift` prints them.

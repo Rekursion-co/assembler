@@ -5,10 +5,9 @@ Breakers, contactors, 24 V supplies and the safety circuit go into the cells cab
 
 import re
 
-import cellsafe
+import cellsets
 from cabinets import DEEP, FAN_M3H, INSIDE_C, PLATE, ROOM_C, SIZE
 
-CF = 'cells cabinet'
 MARGIN = 15  # mm between the wall of a cell cabinet and its plate. Assumption
 WALL = 10  # mm lost in depth for sheet, plate and door
 SIDE = 30  # mm for the duct at the side
@@ -120,20 +119,22 @@ class Shelves:
 
 
 def plate(cell):
-    n = next(n for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.box)
+    n = next((n for n in ('Cell cabinet', 'Cabinet', 'Control box') if n in cell.box), None)
+    if not n:
+        return None  # all its devices stand in the cabinet of its set
     lo, hi = cell.box[n]
     a, b, c = (hi[i] - lo[i] for i in range(3))
     m = MARGIN if c > 200 else 5  # a small box: the boards stand on its floor
     return n, max(a, b) - 2 * m, c - 2 * m, min(a, b) - WALL
 
 
-def big():
-    return Shelves(CF, PLATE[0], PLATE[1], DEEP, keep=3 * 70)
+def big(set_=cellsets.CELLS):
+    return Shelves(set_.cabinet, PLATE[0], PLATE[1], DEEP, keep=3 * 70)
 
 
-def arrange(cells, front):
-    """front: {cell: part beside its buttons}. Returns {cell: {device: 'cabinet' or CF or point}} and the shelves by name."""
-    big_ = big()
+def arrange(cells, front, set_=cellsets.CELLS):
+    """front: {cell: part beside its buttons}. Returns {cell: {device: 'cabinet' or CF or point}} and the shelves by name. CF is the cabinet of the set."""
+    CF, big_ = set_.cabinet, big(set_)
     # flat things go to the two side walls, which are 300 mm deep, as in the power cabinet
     walls = [Shelves(f'{CF}, {x} wall', 250, PLATE[1], 100, duct=25) for x in ('left', 'right')]
     out, shelves = {}, {CF: big_} | {s.name: s for s in walls}
@@ -143,10 +144,10 @@ def arrange(cells, front):
         ways = [k, k + ' lying'] if k + ' lying' in SIZES else [k]
         return any(s.put(n, w) for w in ways for s in ([*walls, big_] if flat else [big_, *walls]))
 
-    big_.put('XP', 'breaker C50 3P+N')  # as large as the four clamps of the feed
+    big_.put('XP', 'breaker C50 3P+N' if set_.line else 'breaker 1P+N')  # as large as the clamps of the feed
     big_.put('FB00', 'breaker 1P+N')
     big_.put('R0', 'residual current breaker')
-    for n, c in enumerate(cells, 1):
+    for n, c in zip(set_.numbers, cells):
         big_.put(f'FB{n}0', 'breaker 1P+N')
         big_.put(f'R{n}', 'residual current breaker')
         k = sum(d['kind'] == 'supply' and float(d['volts']) == 230 or 'servo' in d['item'] and d['kind'] == 'drive' for d in cells[c].devices)  # fmt: skip
@@ -155,26 +156,31 @@ def arrange(cells, front):
         if 'Laser source' in {d['name'] for d in cells[c].devices}:
             big_.put('FB50', 'breaker 1P+N')
             big_.put('R5', 'residual current breaker')
-    for n, c in enumerate(cells, 1):
+    for n, c in zip(set_.numbers, cells):
         laser = 'Laser source' in {d['name'] for d in cells[c].devices}
         for i in (1, 2, 3, 4) if laser else (1, 2):
             big_.put(f'K{n}{i}', 'LC1D09BD')
-    for m, _ in cellsafe.MODULES:
+    for m, _ in set_.modules:
         big_.put(m, 'MOSAIC M1S')
-    for n, c in enumerate(cells, 1):
+    for n, c in zip(set_.numbers, cells):
         laser = 'Laser source' in {d['name'] for d in cells[c].devices}
         for i in (5,) if laser else (3, 4, 5):
             big_.put(f'K{n}{i}', 'relay 4 changeover')
     big_.put('G0', 'NDR-240')
-    cf('PC4', 'small computer')
-    cf('G12', 'converter')
-    cf('H4', 'USB hub 4 ports')
-    cf('N4', 'USB network adapter')
-    cf('A20', 'RS485 port 8 lines')
+    if set_.host == set_.cabinet:
+        cf(set_.computer, 'small computer')
+        cf('G12', 'converter')
+        if set_.line:
+            cf('H4', 'USB hub 4 ports')
+            cf('N4', 'USB network adapter')
+        cf('A20', 'RS485 port 8 lines')
     for c, cell in cells.items():
-        name, w, h, deep = plate(cell)
-        own = Shelves(f'{c}: {name}', w, h, deep, keep=70 if h > 200 else 0)
-        shelves[own.name] = own
+        box, own = plate(cell), None
+        if box:
+            name, w, h, deep = box
+            own = Shelves(f'{c}: {name}', w, h, deep, keep=70 if h > 200 else 0)
+            shelves[own.name] = own
+        here = 'cabinet' if own else CF
         at = {}
         things = [(d['name'], kind_of(d)) for d in cell.devices]
         if any(d['kind'] == 'heater' for d in cell.devices):
@@ -183,9 +189,9 @@ def arrange(cells, front):
         # first the drives and the 48 V supplies: their cables are the thick ones
         order = lambda t: (0 if t[1] in ('CL57E-4A', 'D4', 'A6-EC servo drive') else 1 if t[1].startswith(('UHP', 'ODrive')) else 2, -SIZES[t[1]][1] - SIZES[t[1]][3])  # fmt: skip
         for n, k in sorted((t for t in things if t[1]), key=order):
-            if mains(k) or not own.put(n, k):
+            if not own or mains(k) or not own.put(n, k):
                 if not cf(f'{c} {n}', k):
-                    raise SystemExit(f'{c}: no room for {n} ({k}) in the cells cabinet')
+                    raise SystemExit(f'{c}: no room for {n} ({k}) in the {CF}')
                 at[n] = CF
             else:
                 at[n] = 'cabinet'
@@ -195,7 +201,7 @@ def arrange(cells, front):
                 continue
             near = d['near']
             if near == 'control' or d['kind'] == 'module':
-                at[n] = 'cabinet'
+                at[n] = here
                 continue
             if near == 'front':
                 near = front[c]
@@ -204,10 +210,10 @@ def arrange(cells, front):
                 raise SystemExit(f'{c}: "{n}" stands near "{near}", and data/shapes.csv has no such part')
             at[n] = p
         for f in ('F1', 'F2', 'F3'):  # fuse terminals stand on the rows of the terminals
-            at[f] = 'cabinet' if h > 200 else CF
+            at[f] = 'cabinet' if own and h > 200 else CF
         lo, hi = (min(b[0][i] for b in cell.box.values()) for i in range(3)), (max(b[1][i] for b in cell.box.values()) for i in range(3))  # fmt: skip
         lo, hi = tuple(lo), tuple(hi)
-        at |= {'cell frame': tuple(lo), 'cell frame 2': (hi[0], hi[1], lo[2]), 'PE': 'cabinet', 'PEC': CF}
+        at |= {'cell frame': tuple(lo), 'cell frame 2': (hi[0], hi[1], lo[2]), 'PE': here, 'PEC': CF}
         out[c] = at
     return out, shelves
 

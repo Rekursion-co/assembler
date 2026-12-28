@@ -13,7 +13,6 @@ import pathlib
 import re
 
 H = pathlib.Path(__file__).resolve().parents[1]
-CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 
 # bought parts that never have a wire
@@ -110,7 +109,9 @@ class Cell:
         s.devices, s.modules, s.channels = [], [], []
 
     def place(s, near):
-        """Middle of the first part whose name begins like this."""
+        """Middle of the first part whose name begins like this, or a point 'at x y z' for a device that stands on another cell."""
+        if near.startswith('at '):
+            return tuple(float(v) for v in near.split()[1:])
         for n, p in s.at.items():
             if n == near or n.startswith(near):
                 return p
@@ -119,7 +120,7 @@ class Cell:
 
 def motor_axis(cell, part):
     n = part['name']
-    own = OWNER[cell.name]
+    own = OWNER.get(cell.name, {})
     if n in own:
         return own[n]
     base = re.sub(r' (motor|lift|drive)( \d+)?$', '', n)
@@ -137,11 +138,16 @@ def rows(cell):
     """[(name, item row or added row, part or None, axis)]"""
     items = rd('inputs/cell_items.csv')
     added = [r for r in rd('inputs/cell_added.csv') if r['cell'] in ('*', cell.name)]
+    # a line of the cell itself takes the place of the line for all cells, and the kind none says that this cell has no such device
+    mine = {r['name'] for r in added if r['cell'] != '*'}
+    added = [r for r in added if r['kind'] != 'none' and (r['cell'] != '*' or r['name'] not in mine)]
     known = {p['name'] for p in cell.parts}
     out, strange, drawn = [], [], {}
     for p in cell.parts:
         named = [i for i in items if i['match'].startswith('name:') and re.fullmatch(i['match'][5:], p['name'])]
         if p['make'] != 'buy' and not named:  # a sensor of our own is known by its body
+            continue
+        if drawn_home(cell, p['name']):  # comes with its motor
             continue
         own = [r for r in added if r['name'] == p['name']]
         hit = named or [
@@ -172,6 +178,11 @@ def rows(cell):
         if r['name'] not in known or r['name'] in drawn:
             out.append((r['name'], r, drawn.get(r['name']), r['axis']))
     return out
+
+
+def drawn_home(cell, name):
+    """The sensor of a home place that the drawings of the cell have as a part."""
+    return name.endswith(' home') and name[:-5] in cell.axes and any(p['name'] == name for p in cell.parts)
 
 
 def lock_body(cell, r, name):
@@ -291,12 +302,12 @@ def build(name):
                 add(**{**d, 'name': name_ + ' brake', 'kind': 'brake', 'volts': 24, 'watts': BRAKE_W, 'amps': BRAKE_W / 24, 'driven_by': f'{u}.{c} {kind} brake', 'signal': 'opens with the enable of the drive, out', 'safe_state': 'shut by a spring without current', 'safety': 'yes', 'note': 'its 24 V goes through both contactors of the cell', 'item': 'in the motor'})  # fmt: skip
             last = [t[0] for t in motors if t[3] == axis]
             if ax and axis not in ENDLESS.get(name, ()):
-                turn = ax['kind'] == 'turn'
+                turn = ax['kind'] == 'turn' or drawn_home(cell, axis + ' home')
                 it = 'inductive sensor PR08-2DP' if turn else 'micro switch SS-01GL'
                 p = prices[it]
                 add(name=axis + ' home' + (f' {last.index(name_) + 1}' if len(last) > 1 else ''), kind='home switch', axis=axis, volts=24, watts=0.3 if turn else 0, amps=0.013 if turn else 0.01,
-                    driven_by=f'{u}.{c} {kind} home', signal='24 V at the home place, in, read by the drive', safety='no', added='yes', item=it, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near=name_,
-                    note='turning axis: a sensor without contact' if turn else 'lever switch at one end of the slide')  # fmt: skip
+                    driven_by=f'{u}.{c} {kind} home', signal='24 V at the home place, in, read by the drive', safety='no', added='yes', item=it, part_number=p['part_number'], usd=p['usd'], price_basis=p['basis'], near=axis + ' home' if drawn_home(cell, axis + ' home') else name_,
+                    note='turning axis: a sensor without contact' if ax['kind'] == 'turn' else 'the drawn sensor without contact' if turn else 'lever switch at one end of the slide')  # fmt: skip
             continue
         if s == 'servo':
             extra += 1

@@ -1,4 +1,4 @@
-"""Room for the cables and hoses that run to moving parts of the four cells. python cellloops.py [Cell ...] [--say | --check | --test]
+"""Room for the cables and hoses that run to moving parts of the cells. python cellloops.py [Cell ...] [--say | --check | --test]
 python cellloops.py Cell --only=GROUP,GROUP --say looks for new loops of these groups and leaves all others where they are
 
 Every group that moves and carries a device gets a loop from a clamp on it to a clamp on the group that carries it. The
@@ -26,10 +26,11 @@ from concurrent.futures import ProcessPoolExecutor
 sys.dont_write_bytecode = True
 import cables
 import cellclash as cc
+import cellsets
 import numpy as np
 
 HOME = pathlib.Path(__file__).resolve().parents[1]
-CELLS = 'Motors', 'Mill', 'Lathe', 'Gauge'
+CELLS = cellsets.ALL
 START = time.time()
 THIN = 14.0  # mm, a bundle up to this size may be tied to a bought body, a thicker one needs a screw in an own part
 PIECE = 24.0  # mm, bodies that turn are cut into pieces of this size
