@@ -1,0 +1,10 @@
+over_mm,to_mm,slot_mm,square_mm,round_mm,part
+0,4,2,2,2,fingertip
+4,6,10,5,5,fingertip
+6,8,20,15,5,finger up to the knuckle
+8,10,80,25,20,finger up to the knuckle
+10,12,100,80,80,hand
+12,20,120,120,120,hand
+20,30,850,120,120,arm up to the shoulder
+30,40,850,200,120,arm up to the shoulder
+40,120,850,850,850,arm up to the shoulder
