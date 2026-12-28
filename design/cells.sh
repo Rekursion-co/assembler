@@ -4,7 +4,7 @@ cd "$(dirname "$0")"; export OPENBLAS_NUM_THREADS=1; L="${1:-$(mktemp -d)}"; mkd
 run() { n=$1; shift; a=$SECONDS; "$@" > "$L/$n.log" 2>&1; r=$?; echo "$r $n $((SECONDS-a))s | $(tail -1 "$L/$n.log" | cut -c1-150)"; [ $r = 0 ] || echo "$n" >> "$L/failed"; }
 run around python -B Motors/src/around.py                                            # what stands beside the motor cell
 run pallet python -B Mill/src/pallet.py
-for c in Motors Mill Lathe Gauge; do run "$c-moves" python -B $c/src/program.py; done # parts, screws and axes of the cell, then its moves
+for c in Motors Mill Lathe Gauge; do run "$c" python -B $c/src/cell.py; run "$c-moves" python -B $c/src/program.py; done # parts, screws and axes of the cell, then its moves
 run frame python -B src/lightframe.py                                                # shelves for the weights of today
 run turned python -B Lathe/src/turned.py                                             # a list of moves for each turned part, those of the cells too
 run loops python -B src/cellloops.py --check                                         # room for the cables that move. A fault: python -B src/cellloops.py CELL "--only=GROUP" --say

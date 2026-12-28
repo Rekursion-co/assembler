@@ -385,12 +385,17 @@ C-Dry-pattern-bench 008,machine,1,0,POM,70 x 160,,,,,,,,thicker than 30 mm,too t
 L-Recovery-bench 015,machine,1,0,POM,72 x 70,,,,,,,,thicker than 30 mm,too thick
 E-Winder 026,machine,1,0,POM,84 x 4,,,,,,,,thicker than 30 mm,too thick
 Motors Coil pin,cell,1,0,steel,16 x 92,turned 16 x 92 e1e2a3,18.0,turning tool,Ø16,,8.27,5.5,,
-Motors Press roll,cell,1,0,steel,20.8 x 98,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Motors Brake shoe,cell,1,0,aluminium,19.6 x 7,turned 19.6 x 7 8dc1eb,22,"turning tool, flat drill 10, boring bar 8",,,1.98,5.0,,
+Motors Brake shoe 2,cell,1,0,aluminium,19.6 x 7,turned 19.6 x 7 8dc1eb,22,"turning tool, flat drill 10, boring bar 8",,,1.98,5.0,,
+Motors Feed roll,cell,1,0,steel,19 x 105,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Motors Press roll,cell,1,0,steel,19 x 88,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Motors Straightener roll,cell,3,0,steel,12 x 88,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 Motors Stacker hub,cell,1,0,aluminium,28 x 16,,,,,,,,4 holes beside the middle or across,"holes, slots or flats beside the middle"
 Motors Stacker rod,cell,1,0,steel,10 x 107,turned 10 x 107 85bc24,10.0,"turning tool, drill 3.3",,2 x M4,2.07,6.0,,
 Motors Rotor nest,cell,1,0,aluminium,44 x 78,,,,,,,,thicker than 30 mm,too thick
 Motors Stator nest,cell,1,0,aluminium,80 x 78,,,,,,,,thicker than 30 mm,too thick
 Motors Door drum,cell,1,0,aluminium,12 x 9,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Motors Press spring sleeve,cell,4,0,steel,10 x 15.3,turned 10 x 15.3 70ff42,10.0,"turning tool, drill 6.6",,,1.48,3.5,,
 Motors Powder pot,cell,1,0,aluminium,110 x 93,,,,,,,,thicker than 30 mm,too thick
 Motors Oven floor,cell,1,0,steel,86.8 x 6,,,,,,,,thicker than 30 mm,too thick
 Motors Grind disc,cell,2,0,steel,90 x 9,,,,,,,,thicker than 30 mm,too thick
@@ -399,8 +404,12 @@ Motors Quill,cell,1,0,steel,8 x 122,,,,,,,,"Ø8 h6 allows 4.5 um either way, the
 Motors Wind disc,cell,1,0,steel,90 x 9,,,,,,,,thicker than 30 mm,too thick
 Motors Wind riser,cell,1,0,aluminium,88 x 16,,,,,,,,thicker than 30 mm,too thick
 Motors Spool pin,cell,1,0,steel,16 x 223,,,,,,,,"too thin for its length: it gives way by 86 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
-Motors Press pin,cell,1,0,steel,16 x 45,turned 16 x 45 ff8fc9,16.0,"turning tool, drill 4.2",,1 x M5,1.93,4.5,,
+Motors Press pin,cell,1,0,steel,25 x 57,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Motors Pin stop ring,cell,1,0,steel,25 x 9.68,turned 25 x 9.68 aad07a,25.0,"turning tool, drill 8, boring bar 6",,,7.2,5.0,,
+Motors Pin cap,cell,1,0,steel,28 x 9,turned 28 x 9 3eb750,28.0,"turning tool, drill 6.6, boring bar 4",,,3.69,5.0,,
 Motors Torque sleeve,cell,4,0,aluminium,8 x 12.3,turned 8 x 12.3 c32c52,8.0,"turning tool, drill 5.5",,,1.28,3.5,,
+Motors Load pad,cell,1,0,steel,8 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Motors Wrist hub,cell,1,0,aluminium,12 x 7.2,turned 12 x 7.2 fded8a,12.0,"turning tool, drill 5.1",,,1.31,4.5,,
 Mill Spindle,cell,1,0,steel,80 x 300,,,,,,,,thicker than 30 mm,too thick
 Mill Spindle nut,cell,1,0,steel,72 x 4.9,,,,,,,,thicker than 30 mm,too thick
 Mill Spindle spacer inner,cell,1,0,steel,40 x 17,,,,,,,,thicker than 30 mm,too thick
@@ -433,7 +442,10 @@ Lathe Snout,cell,1,0,steel,40 x 289,,,,,,,,thicker than 30 mm,too thick
 Lathe Idler pin,cell,1,0,steel,8 x 32,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 Gauge Wrist shaft,cell,1,0,steel,25 x 53,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
 Gauge Probe stand,cell,1,0,aluminium,40 x 25,,,,,,,,thicker than 30 mm,too thick
-Gauge Probe,cell,1,0,steel,4 x 42,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Gauge Probe body,cell,1,0,aluminium,38 x 14.3,,,,,,,,thicker than 30 mm,too thick
+Gauge Probe cover,cell,1,0,aluminium,38 x 4.5,,,,,,,,thicker than 30 mm,too thick
+Gauge Probe stem,cell,1,0,steel,7 x 26.5,,,,,,,,"a flat, a slot or a cross hole","holes, slots or flats beside the middle"
+Gauge Probe cap,cell,1,0,POM,12 x 1.5,,,,,,,,"only 0.6 mm to hold it for the other side, 2 are needed",too short or thin to hold
 Gauge Ring holder,cell,1,0,aluminium,26 x 38.5,,,,,,,,"a bore of 18 mm, 40.5 mm deep: the boring bar would chatter",too long or deep for its thickness
 Gauge Ring,cell,1,0,POM,26 x 8,turned 26 x 8 bb2984,28.0,"turning tool, drill 10, boring bar 8",,,2.31,5.0,,
 Gauge Turner shaft,cell,1,0,steel,16 x 70,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold

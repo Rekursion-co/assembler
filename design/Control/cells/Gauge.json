@@ -65,6 +65,7 @@
 "edge_low_mm":0.1,
 "edge_high_mm":0.5,
 "find_mm":0.03,
+"first_mm":0.04,
 "sides_mm":0.05,
 "path_mm":0.03,
 "angle_deg":0.02,
@@ -125,7 +126,7 @@
 "quiet_mms2":9.0,
 "hatch_pull_N":1000.0,
 "bar_push_N":500.0,
-"dent_side":4.93e-05,
+"dent_side":4.44e-05,
 "dent_down":0.00045
 },
 "coil":"",
