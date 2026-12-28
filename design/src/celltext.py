@@ -87,6 +87,8 @@ def moving(cell, line):
         if r['cell'] == cell and r['outside_mm']:
             thick = '4 mm2' in r['why']
             line(cell, 'soft wire silicone 4 mm2' if thick else 'soft cable silicone, thin', (3 if thick else 1) * float(r['length_m']), 'm', note=r['cable'] + ': ' + r['why'])  # fmt: skip
+            if thick:
+                line(cell, 'plug and socket, 3 wires 40 A', 1, note=r['cable'])
 
 
 def buying(B):
@@ -217,6 +219,7 @@ def cell(B, p, n):
         T += ['- Heaters: the limit of the temperature controllers opens one contactor, two thermostats with a reset by hand open the other.']  # fmt: skip
     if p.ducts:
         T += gland(p)
+    T += loops(c)
     if c == 'Lathe':
         T += [f'- Wheel: limit {s("large_rpm_max"):g} 1/min, and {s("small_rpm_max"):g} 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.']  # fmt: skip
     if c == 'Gauge':
@@ -252,6 +255,19 @@ def cell(B, p, n):
     T += ['', '## Still open', ''] + ['- ' + x for x in OPEN[c]]
     T += ['- Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.', '']  # fmt: skip
     return '\n'.join(T)
+
+
+def loops(c):
+    """The cables that go to moving parts, from data/loops.csv and inputs/cell_leads.csv."""
+    L = celldevices.rd(f'{c}/data/loops.csv')
+    T = ['', '## Cables that move', '', f'{len(L)} bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.', '']  # fmt: skip
+    T += table([(r['group'], r['carried_by'], r['cables'], r['kind'], r['bend_mm'], r['length_mm'], r['strap_moving'], r['strap_still']) for r in L], ('to', 'from', 'cables', 'as', 'bend, mm', 'length, mm', 'strap that moves', 'strap that stands'))  # fmt: skip
+    T += ['', 'A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.', '']  # fmt: skip
+    soft = [r for r in celldevices.rd('inputs/cell_leads.csv') if r['cell'] == c]
+    if soft:
+        T += ['Some ends are softer than the rest of their cable, or go through a slip ring:', '']
+        T += [f'- {r["cable"]}: {r["why"]}.' for r in soft]
+    return T
 
 
 def gland(p):

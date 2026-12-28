@@ -1268,10 +1268,14 @@ def test(c):
     tail = c.add(
         'Contact tail',
         'contacts',
-        box(x - 8, x + 8, 316, 364, 1096.5, 1098.5),
+        [
+            box(x - 8, x + 8, 354, 364, 1096, 1097.5),
+            box(x - 8, x + 8, 354, 355.5, 1097.5, 1103),
+            box(x - 8, x + 8, 316, 355.5, 1103, 1104.5),
+        ],
         'sheet',
-        AL,
-        note='carries the cable of the contacts back over the drive, away from the motor',
+        'EN AW-5754',
+        note='bent twice. Carries the cable of the contacts back over the drive, away from the motor',
     )
     c.hold(tail, s, 'one M3 into the block from above, and glue')
     c.axis(
