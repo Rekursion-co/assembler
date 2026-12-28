@@ -89,7 +89,12 @@ class Look:
             on = np.array([i for i, b in enumerate(c.parts) if b.group == g])
             lo, hi = np.array([c.parts[i].lo for i in on]), np.array([c.parts[i].hi for i in on])
             s.of[g] = on, (lo + hi) / 2, (hi - lo) / 2
-        s.seen = {}
+        s.seen, s.met = {}, {}
+
+    def chain(s, group):
+        """Numbers of the axes that carry this group."""
+        i = s.c.carries.get(group)
+        return frozenset() if i is None else s.chain(s.c.axes[i].on) | {i}
 
     def hits(s, place):
         """place: axis -> where it stands. Pairs (cable, part)."""
@@ -104,15 +109,23 @@ class Look:
             R, q = c.pose(g, at, known)
             m, e = m @ R.T + q, e @ np.abs(R).T
             lo[on], hi[on] = m - e, m + e
-        for q in s.L:
+        for n, q in enumerate(s.L):
             on = c.pose(q.on, at, known)
-            for a, b in q.boxes(c.pose(q.group, at, known), on):
-                me = cc.Body(q.name, q.on, [cc.Shape('box', a, b)], [])
+            all_ = [cc.Body(q.name, q.on, [cc.Shape('box', a, b)], []) for a, b in q.boxes(c.pose(q.group, at, known), on)]  # fmt: skip
+            own = {i for i, a in enumerate(c.axes) if a.group == q.group}  # it bends the cable
+            maybe = set()
+            for me in all_:
                 mlo, mhi = cc.bounds(on, me.lo, me.hi)
-                for i in np.where(((lo < mhi) & (hi > mlo)).all(1))[0]:
-                    if cc.clash(me, on, c.parts[i], c.pose(c.parts[i].group, at, known)) is not None:
-                        out.append((q.name, c.parts[i].name))
+                maybe |= {int(i) for i in np.where(((lo < mhi) & (hi > mlo)).all(1))[0]}
                 near = ((s.fixed[0] < mhi - 0.12) & (s.fixed[1] > mlo + 0.12)).all(1)
                 out += [(q.name, s.around[i]) for i in np.where(near)[0]]
+            for i in maybe:
+                b = c.parts[i]
+                turns = own | (s.chain(q.on) ^ s.chain(b.group))  # what carries both changes nothing between them
+                k = n, i, *(at[j] for j in sorted(turns))
+                if k not in s.met:
+                    s.met[k] = any(cc.clash(me, on, b, c.pose(b.group, at, known)) is not None for me in all_)
+                if s.met[k]:
+                    out.append((q.name, b.name))
         s.seen[key] = out = sorted(set(out))
         return out
