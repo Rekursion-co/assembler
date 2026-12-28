@@ -346,7 +346,7 @@
 ["job 2915","S73d3a91s",{"part":"A-Datum-press_011 (axes of its drawing: +x +y +z to the right, to the back and up)","metal":"steel"},10.1,4.3],
 ["job 2899","S7642379s",{"part":"A-Datum-press_013 (axes of its drawing: +x +y +z to the right, to the back and up)","metal":"steel"},8.5,2.1],
 ["job 2895","Sb70a639s",{"part":"A-Datum-press_015 (axes of its drawing: +x +y +z to the right, to the back and up)","metal":"steel"},8.1,2.1],
-["job 2923","S092cdd6s",{"part":"A-Datum-press_021 (axes of its drawing: +z +x +y to the right, to the back and up)","metal":"steel"},7.8,2.0],
+["job 2923","Sdd9ce9es",{"part":"A-Datum-press_021 (axes of its drawing: +z +x +y to the right, to the back and up)","metal":"steel"},7.8,2.0],
 ["job X11","S90f812ea",{"part":"A-Datum-press_Y2_Linear_motor_fixed_block (axes of its drawing: -x +z +y to the right, to the back and up)","metal":"alu","sizes":"I0001 I0713"},8.0,1.5],
 ["job X12","Sbdbd19fa",{"part":"A-Datum-press_Y2_Linear_motor_free_block (axes of its drawing: -x +z +y to the right, to the back and up)","metal":"alu","sizes":"I0002"},7.1,1.5],
 ["job X15","S2a778f8s",{"part":"A-Datum-press_Y2_Linear_motor_rail (axes of its drawing: +x +y +z to the right, to the back and up)","metal":"steel","sizes":"I0268"},14.3,1.5],
