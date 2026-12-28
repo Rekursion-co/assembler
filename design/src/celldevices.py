@@ -23,7 +23,8 @@ DEAD = re.compile(
     r'|collet|bronze|shaft|boring|drill|fixed centre|diamond|pump head|coolant filter|cone cutter|nylon brush|hose|strip$|polycarbonate|C45|needle|lead screw|check valve|shut-off valve'
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
-    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$)',
+    r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
+    r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
 )
 STEP = {  # motor: current at 48 V in the winding, ohm of both windings, W of iron at 1,000 rpm, all from Motors/data/made.csv
@@ -81,6 +82,9 @@ def number(x):
     return float(x) if x else 0.0
 
 
+WALLS = ('West wall', 'East wall', 'Back wall', 'Front wall', 'Feed side wall', 'Press side wall', 'Door frame', 'Roof')
+
+
 class Cell:
     def __init__(s, name):
         s.name = name
@@ -91,6 +95,8 @@ class Cell:
         for r in rd(f'{name}/data/shapes.csv'):
             if r['what'] != 'add':
                 continue
+            if r['name'] in box and r['name'] in WALLS:
+                continue  # the folded edges reach into the box, the wall stands where its sheet stands
             lo, hi = box.setdefault(r['name'], ([9e9] * 3, [-9e9] * 3))
             for i, k in enumerate('xyz'):
                 lo[i] = min(lo[i], float(r[k + '0']))

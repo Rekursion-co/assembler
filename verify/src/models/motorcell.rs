@@ -569,6 +569,13 @@ impl Cell {
         (p.lo, p.hi)
     }
 
+    /// Thickness of a sheet along one direction. Its first shape is the flat sheet, the folded edges come after it.
+    pub fn thick(&self, name: &str, i: usize) -> f64 {
+        let p = self.parts.iter().find(|p| p.name == name).unwrap_or_else(|| panic!("no part {name}"));
+        let (lo, hi) = p.add[0].bounds();
+        hi[i] - lo[i]
+    }
+
     /// What hangs on an axis, kg.
     pub fn load(&self, group: &str) -> f64 {
         let own: f64 = self.parts.iter().filter(|p| p.group == group).map(|p| p.kg).sum();
