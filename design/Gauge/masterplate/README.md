@@ -27,7 +27,7 @@ The three thicknesses at the slot are measured by a person with an outside micro
 - It lies loose on the *Master stand*, by its own weight. Nothing clamps it: the arm lifts it away and brings it back. A hard start of a neighbour shakes the shelf with 90 mm/s², and the plate would slide from about 1470 mm/s² on (friction 0.15 is an assumption).
 - UP looks up, FRONT looks to the front wall. The 40 mm bore is then in front and the slot on the right, at the back.
 - Plate and stand are both 140 mm long. **Lay it so that both ends are flush**: push a straight block against the front end. The same width stands over on both sides. Across, the jaws bring it to the middle.
-- Along its length nobody corrects it. If the plate lies beside its place, the ball touches the bores beside their middle, and they look too small:
+- If the plate lies beside its place, the ball goes through the bores beside their middle and finds a chord. It is shorter than the bore by:
 
 | Beside its place by | 0.05 mm | 0.1 mm | 0.15 mm | 0.2 mm |
 |---|---:|---:|---:|---:|
@@ -35,7 +35,7 @@ The three thicknesses at the slot are measured by a person with an outside micro
 | Bore 25 | 0.2 µm | 0.9 µm | 2.0 µm | 3.5 µm |
 | Bore 16 | 0.4 µm | 1.4 µm | 3.2 µm | 5.7 µm |
 
-The program does not take this off yet, as far as we have read it. From about 0.17 mm on it says that the rings do not agree. Below that nobody notices.
+The control program takes that into account: the touches along the plate say how far beside the middle those across it go, and the other way round. Lay it well all the same. The ball looks for a wall only 0.4 mm beside its place.
 
 ## Rust and care
 

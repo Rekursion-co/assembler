@@ -203,8 +203,6 @@ def readme(q):
     import cellbench
 
     alike = cellbench.cells.ALIKE * 1000
-    # from here on the smallest bore looks so much smaller at 90 degrees than all others at 0 that the program sees it
-    least = next(e / 100 for e in range(1, 100) if chord(q, min(d for *_, d in q['bores']), e / 100) > alike)
     o, B = q['own'], sorted(q['bores'])
     off = (0.05, 0.1, 0.15, 0.2)
     head = ' | '.join(f'{F(d)} mm' for d in off)
@@ -238,13 +236,13 @@ The three thicknesses at the slot are measured by a person with an outside micro
 - It lies loose on the *Master stand*, by its own weight. Nothing clamps it: the arm lifts it away and brings it back. A hard start of a neighbour shakes the shelf with {F(o['shaken_mms2'])} mm/s², and the plate would slide from about {F(round(o['rubs'] * 9810, -1))} mm/s² on (friction {F(o['rubs'])} is an assumption).
 - UP looks up, FRONT looks to the front wall. The {F(B[0][2])} mm bore is then in front and the slot on the right, at the back.
 - Plate and stand are both {F(q['long'])} mm long. **Lay it so that both ends are flush**: push a straight block against the front end. The same width stands over on both sides. Across, the jaws bring it to the middle.
-- Along its length nobody corrects it. If the plate lies beside its place, the ball touches the bores beside their middle, and they look too small:
+- If the plate lies beside its place, the ball goes through the bores beside their middle and finds a chord. It is shorter than the bore by:
 
 | Beside its place by | {head} |
 |---|{'---:|' * len(off)}
 {body}
 
-The program does not take this off yet, as far as we have read it. From about {F(least)} mm on it says that the rings do not agree. Below that nobody notices.
+The control program takes that into account: the touches along the plate say how far beside the middle those across it go, and the other way round. Lay it well all the same. The ball looks for a wall only 0.4 mm beside its place.
 
 ## Rust and care
 
