@@ -1,40 +1,40 @@
 wire,device,core,colour,device_terminal,rail_terminal,use
-W004,Grade scale,1,brown,button 1 +,5V,supply 5 V
-W004,Grade scale,2,blue,button 1 -,0V,supply
-W004,Grade scale,3,white,button 1 out,M2:AI1,measured value
-W004,Grade scale,4,green,button 2 +,5V,supply 5 V
-W004,Grade scale,5,yellow,button 2 -,0V,supply
-W004,Grade scale,6,grey,button 2 out,M2:AI2,measured value
-W004,Grade scale,7,pink,button 3 +,5V,supply 5 V
-W004,Grade scale,8,red,button 3 -,0V,supply
-W004,Grade scale,9,black,button 3 out,M2:AI3,measured value
-W005,Reuse scale,1,brown,button 1 +,5V,supply 5 V
-W005,Reuse scale,2,blue,button 1 -,0V,supply
-W005,Reuse scale,3,white,button 1 out,M2:AI4,measured value
-W005,Reuse scale,4,green,button 2 +,5V,supply 5 V
-W005,Reuse scale,5,yellow,button 2 -,0V,supply
-W005,Reuse scale,6,grey,button 2 out,M2:AI5,measured value
-W005,Reuse scale,7,pink,button 3 +,5V,supply 5 V
-W005,Reuse scale,8,red,button 3 -,0V,supply
-W005,Reuse scale,9,black,button 3 out,M2:AI6,measured value
-W006,6061 scale,1,brown,button 1 +,5V,supply 5 V
-W006,6061 scale,2,blue,button 1 -,0V,supply
-W006,6061 scale,3,white,button 1 out,M2:AI7,measured value
-W006,6061 scale,4,green,button 2 +,5V,supply 5 V
-W006,6061 scale,5,yellow,button 2 -,0V,supply
-W006,6061 scale,6,grey,button 2 out,M2:AI8,measured value
-W006,6061 scale,7,pink,button 3 +,5V,supply 5 V
-W006,6061 scale,8,red,button 3 -,0V,supply
-W006,6061 scale,9,black,button 3 out,M3:AI1,measured value
+W004,Grade scale,1,brown,1 +,5V,supply 5 V
+W004,Grade scale,2,blue,1 -,0V,supply
+W004,Grade scale,3,white,1 out,M2:AI1+,0.5 to 4.5 V
+W004,Grade scale,4,green,2 +,5V,supply 5 V
+W004,Grade scale,5,yellow,2 -,0V,supply
+W004,Grade scale,6,grey,2 out,M2:AI2+,0.5 to 4.5 V
+W004,Grade scale,7,pink,3 +,5V,supply 5 V
+W004,Grade scale,8,red,3 -,0V,supply
+W004,Grade scale,9,black,3 out,M2:AI3+,0.5 to 4.5 V
+W005,Reuse scale,1,brown,1 +,5V,supply 5 V
+W005,Reuse scale,2,blue,1 -,0V,supply
+W005,Reuse scale,3,white,1 out,M2:AI4+,0.5 to 4.5 V
+W005,Reuse scale,4,green,2 +,5V,supply 5 V
+W005,Reuse scale,5,yellow,2 -,0V,supply
+W005,Reuse scale,6,grey,2 out,M2:AI5+,0.5 to 4.5 V
+W005,Reuse scale,7,pink,3 +,5V,supply 5 V
+W005,Reuse scale,8,red,3 -,0V,supply
+W005,Reuse scale,9,black,3 out,M2:AI6+,0.5 to 4.5 V
+W006,6061 scale,1,brown,1 +,5V,supply 5 V
+W006,6061 scale,2,blue,1 -,0V,supply
+W006,6061 scale,3,white,1 out,M2:AI7+,0.5 to 4.5 V
+W006,6061 scale,4,green,2 +,5V,supply 5 V
+W006,6061 scale,5,yellow,2 -,0V,supply
+W006,6061 scale,6,grey,2 out,M2:AI8+,0.5 to 4.5 V
+W006,6061 scale,7,pink,3 +,5V,supply 5 V
+W006,6061 scale,8,red,3 -,0V,supply
+W006,6061 scale,9,black,3 out,M3:AI1+,0.5 to 4.5 V
 W008,Latching magnet,1,white,+1,M4:RL1,"load, plus from the relay"
 W008,Latching magnet,2,green,+2,M4:RL2,"load, plus from the relay"
 W008,Latching magnet,3,blue,-,0V,load
 W008,Latching magnet,4,brown,switch +,24L+,supply of the switch
 W008,Latching magnet,5,yellow,out,M4:DI9,signal
-W009,Flux sensor,1,brown,+,24L+,supply
+W009,Flux sensor,1,brown,+,5V,supply 5 V
 W009,Flux sensor,2,blue,-,0V,supply
-W009,Flux sensor,3,white,signal +,M3:AI2+,4 to 20 mA
-W009,Flux sensor,4,green,signal -,M3:AI2-,4 to 20 mA
+W009,Flux sensor,3,white,out,M3:AI2+,0 to 5 V
+W009,Flux sensor,4,green,cut off,X:PE,"spare, at the rail on earth"
 rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
 rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
 rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
@@ -53,9 +53,19 @@ rail,on the rail,15,white-blue,0V,M4:-,supply of the module
 rail,on the rail,16,white,M3:A,M4:A,"RS485, twisted pair from module to module"
 rail,on the rail,17,brown,M3:B,M4:B,"RS485, twisted pair from module to module"
 rail,on the rail,18,white-blue,0V,M4:COM,"common of the inputs, so that 24 V counts as on"
-rail,on the rail,19,blue,24S+,M4:COM1,common contact for Latching magnet
-rail,on the rail,20,blue,24S+,M4:COM2,common contact for Latching magnet
-rail,on the rail,21,blue,24L+,G5:in+,24 to 5 V converter 5 W
-rail,on the rail,22,white-blue,0V,G5:in-,24 to 5 V converter 5 W
-rail,on the rail,23,blue,G5:out+,5V,24 to 5 V converter 5 W
-rail,on the rail,24,white-blue,G5:out-,0V,24 to 5 V converter 5 W
+rail,on the rail,19,white-blue,0V,M2:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,20,white-blue,0V,M2:AI2-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,21,white-blue,0V,M2:AI3-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,22,white-blue,0V,M2:AI4-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,23,white-blue,0V,M2:AI5-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,24,white-blue,0V,M2:AI6-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,25,white-blue,0V,M2:AI7-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,26,white-blue,0V,M2:AI8-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,27,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,28,blue,24S+,M4:COM1,common contact for Latching magnet
+rail,on the rail,29,blue,24S+,M4:COM2,common contact for Latching magnet
+rail,on the rail,30,white-blue,0V,M3:AI2-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,31,blue,24L+,G5:in+,24 to 5 V converter 5 W
+rail,on the rail,32,white-blue,0V,G5:in-,24 to 5 V converter 5 W
+rail,on the rail,33,blue,G5:out+,5V,24 to 5 V converter 5 W
+rail,on the rail,34,white-blue,G5:out-,0V,24 to 5 V converter 5 W

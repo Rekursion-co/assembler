@@ -31,12 +31,12 @@ board.each_here_USD,15.44,USD,the same board made here: parts and bare board onl
 r1.parts_USD,907.98,USD,parts of all boards,parts.csv
 r1.bare_USD,136.74,USD,all bare boards,parts.csv
 r1.assembly_USD,361.76,USD,"assembly by a board house, four orders",https://jlcpcb.com/help/article/pcb-assembly-price
-r1.cable_USD,53.51,USD,2472 crimped terminals and 443 plugs,use.csv
+r1.cable_USD,53.45,USD,2467 crimped terminals and 443 plugs,use.csv
 r1.other_USD,89.00,USD,"relay for the oven fan, spacers and screws",parts.csv
-r1.all_first_factory_USD,1549.00,USD,"R1 for all 59 rails, boards from a board house",sum
-r1.all_made_here_USD,1187.24,USD,"R1 for all 59 rails, boards made here",sum
-saving.first_factory_USD,5159.96,USD,"saving of one factory, boards from a board house",difference
-saving.made_here_USD,5521.72,USD,"saving of one factory, boards made here",difference
+r1.all_first_factory_USD,1548.94,USD,"R1 for all 59 rails, boards from a board house",sum
+r1.all_made_here_USD,1187.18,USD,"R1 for all 59 rails, boards made here",sum
+saving.first_factory_USD,5160.02,USD,"saving of one factory, boards from a board house",difference
+saving.made_here_USD,5521.78,USD,"saving of one factory, boards made here",difference
 share.exact,62.1,%,of the money for R1 (first factory) rests on prices of the kind: exact,parts.csv
 share.similar,33.6,%,of the money for R1 (first factory) rests on prices of the kind: similar,parts.csv
 share.guess,4.3,%,of the money for R1 (first factory) rests on prices of the kind: guess,parts.csv

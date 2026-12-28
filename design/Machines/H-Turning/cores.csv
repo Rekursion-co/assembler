@@ -3,8 +3,8 @@ W001,exhaust watch,1,brown,+,24L+,supply
 W001,exhaust watch,2,white,out,M2:DI1,signal
 W005,Optical gauge,1,brown,+,24L+,supply
 W005,Optical gauge,2,blue,-,0V,supply
-W005,Optical gauge,3,white,signal +,M3:AI1+,4 to 20 mA
-W005,Optical gauge,4,green,signal -,M3:AI1-,4 to 20 mA
+W005,Optical gauge,3,white,signal +,M3:AI1+,0 to 5 V
+W005,Optical gauge,4,green,signal -,M3:AI1-,0 to 5 V
 rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
 rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
 rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics

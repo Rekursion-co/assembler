@@ -162,3 +162,4 @@ firstline,quick,python,src/firstline.py --check,plan,Do the lists of the first l
 firstline_bad,standard,python,src/firstline.py --test,plan,Does the check of these lists notice its planted mistakes?,Only the mistakes that we thought of
 options,quick,python,../tools/options.py --check,plan,Does the page of the options have the prices and the reasons of the tables?,Only that it is the newest
 fastmoves_bad,quick,python,src/fastmoves.py --test,making,Does the exact reader notice a milling program that moves fast into metal?,"Small planted programs. The real ones are held back, outlines.py plays each one when it writes it"
+sensorwires,quick,python,src/sensorwires.py --test,control,"Does every analog sensor hang on the voltage that it bears, and are the jumper of its input and the range in the control program right for its signal?",The data sheets were copied by hand. Whether the sensor in the box is the type on the order

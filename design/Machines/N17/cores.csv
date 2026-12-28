@@ -20,12 +20,12 @@ W005,N17/Z3 Inner leaf winch end switches,4,yellow,cut off,X:PE,"spare, at the r
 W006,N17/Z4a Guided lift,1,brown,+,12V,supply 12 V
 W006,N17/Z4a Guided lift,2,blue,-,0V,supply
 W006,N17/Z4a Guided lift,3,white,position reference,M3:AO1,wanted position
-W006,N17/Z4a Guided lift,4,green,position,M4:AI1,measured position
+W006,N17/Z4a Guided lift,4,green,position,M4:AI1+,measured position
 W006,N17/Z4a Guided lift,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W007,N17/Z4b Guided lift,1,brown,+,12V,supply 12 V
 W007,N17/Z4b Guided lift,2,blue,-,0V,supply
 W007,N17/Z4b Guided lift,3,white,position reference,M3:AO2,wanted position
-W007,N17/Z4b Guided lift,4,green,position,M4:AI2,measured position
+W007,N17/Z4b Guided lift,4,green,position,M4:AI2+,measured position
 W007,N17/Z4b Guided lift,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W010,Scale,1,white,E+,M5:CH1 E+,load cell
 W010,Scale,2,brown,E-,M5:CH1 E-,load cell
@@ -56,8 +56,8 @@ W016,Vacuum valve,4,green,out,M6:DI1,signal
 W016,Vacuum valve,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W017,Vacuum level,1,brown,+,24L+,supply
 W017,Vacuum level,2,blue,-,0V,supply
-W017,Vacuum level,3,white,signal +,M4:AI3+,4 to 20 mA
-W017,Vacuum level,4,green,signal -,M4:AI3-,4 to 20 mA
+W017,Vacuum level,3,white,out,M4:AI3+,1 to 5 V
+W017,Vacuum level,4,green,cut off,X:PE,"spare, at the rail on earth"
 rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
 rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
 rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
@@ -92,9 +92,12 @@ rail,on the rail,31,blue,24S+,M2:COM3,common contact for N17/Z2 Outer leaf winch
 rail,on the rail,32,blue,24S+,M2:COM4,common contact for N17/Z3 Inner leaf winch
 rail,on the rail,33,blue,24S+,M2:COM5,common contact for N17/Z3 Inner leaf winch
 rail,on the rail,34,blue,24S+,M2:COM6,common contact for N17/Z3 Inner leaf winch
-rail,on the rail,35,blue,24L+,M2:COM7,common contact for Vacuum pump
-rail,on the rail,36,blue,24L+,M2:COM8,common contact for Vacuum pump 2
-rail,on the rail,37,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,38,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,39,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,40,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,35,white-blue,0V,M4:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,36,white-blue,0V,M4:AI2-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,37,blue,24L+,M2:COM7,common contact for Vacuum pump
+rail,on the rail,38,blue,24L+,M2:COM8,common contact for Vacuum pump 2
+rail,on the rail,39,white-blue,0V,M4:AI3-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,40,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,41,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,42,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,43,white-blue,G12:out-,0V,24 to 12 V converter 60 W

@@ -2,10 +2,10 @@ wire,device,core,colour,device_terminal,rail_terminal,use
 W006,N09/F4 Heater fan,1,brown,L,M2:RL1,230 V
 W006,N09/F4 Heater fan,2,blue,N,X:N,230 V
 W006,N09/F4 Heater fan,3,green-yellow,PE,X:PE,earth
-W009,Extract flow monitor,1,brown,+,24L+,supply
-W009,Extract flow monitor,2,blue,-,0V,supply
-W009,Extract flow monitor,3,white,signal +,M3:AI1+,4 to 20 mA
-W009,Extract flow monitor,4,green,signal -,M3:AI1-,4 to 20 mA
+W009,Extract flow monitor,1,brown,+ (white),24L+,supply
+W009,Extract flow monitor,2,blue,- (brown),0V,supply
+W009,Extract flow monitor,3,white,out (green),M3:AI1+,0 to 5 V
+W009,Extract flow monitor,4,green,cut off,X:PE,"spare, at the rail on earth"
 W010,Filtered cooling inlet,1,white,+,M2:RL2,"load, plus from the relay"
 W010,Filtered cooling inlet,2,blue,-,0V,load
 W010,Filtered cooling inlet,3,brown,switch +,24L+,supply of the switch
@@ -67,5 +67,6 @@ rail,on the rail,22,brown,M4:B,M5:B,"RS485, twisted pair from module to module"
 rail,on the rail,23,white-blue,0V,M5:COM,"common of the inputs, so that 24 V counts as on"
 rail,on the rail,24,white-blue,0V,M5:GND,zero of the outputs
 rail,on the rail,25,black,P-O1:L,M2:COM1,common contact for N09/F4 Heater fan
-rail,on the rail,26,blue,24S+,M2:COM2,common contact for Filtered cooling inlet
-rail,on the rail,27,blue,24L+,M2:COM3,common contact for Oven heater
+rail,on the rail,26,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,27,blue,24S+,M2:COM2,common contact for Filtered cooling inlet
+rail,on the rail,28,blue,24L+,M2:COM3,common contact for Oven heater

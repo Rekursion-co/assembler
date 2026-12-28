@@ -92,12 +92,10 @@ def lay(R, plugs_of):
             p = b.net(net, (), 0.15 * len(chain))
             b.rows.append((p, 'rail', 'module that stays, first of a chain', net, net, 'supply', '', '', '', ''))
 
-    use = uses(R.name)
+    use = uses(R.name, 'setting')
 
-    def loop(
-        o,
-    ):  # a sensor with 4 to 20 mA, picked by the same words as in bus.py. It needs one of the four inputs with a shunt
-        return o[1] == 'AI' and bool(re.search('pressure|vision IR', use.get((o[0], o[2]), ''), re.I))
+    def loop(o):  # a sensor with 4 to 20 mA, by the wire list, as in bus.py. It needs one of the four inputs with a shunt
+        return o[1] == 'AI' and use.get((o[0], o[2]), '').startswith('4 to 20 mA')
 
     def rank(e):
         kinds = {o[1] for c in e['cores'] if (o := R.old(c['old']))}
@@ -270,10 +268,10 @@ def half(b, side, near):
     return p
 
 
-def uses(rail):
-    """What each channel of the old modules works, in the words of design/Machines. The control program picks its dangerous outputs by them."""
+def uses(rail, what='use'):
+    """What each channel of the old modules works, in the words of design/Machines. The control program picks its dangerous outputs by them. setting: what an analog input is set to."""
     p = rails.D / 'Machines' / (f'N02/terminals_{rail[-1]}.csv' if rail.startswith('N02') else f'{rail}/terminals.csv')
-    return {(int(t['slot']), int(t['channel'])): t['use'] for t in rails.rd(p)}
+    return {(int(t['slot']), int(t['channel'])): t[what] for t in rails.rd(p)}
 
 
 def watch(b):

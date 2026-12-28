@@ -1,14 +1,14 @@
-slot,terminal,channel,use
-0,FEED2,1,Logic and sensors
-0,FEED2,2,Switched loads
-1,BUS,1,line in and out
-1,BUS,2,telecentric
-1,BUS,3,edge reader
-1,BUS,4,vision
-2,AO8,1,C-Dry-pattern-bench/Z2a clamp slide-110 setpoint
-2,AO8,2,C-Dry-pattern-bench/Z2b clamp slide100 setpoint
-2,AO8,3,C-Dry-pattern-bench/Z3 depth servo setpoint
-3,AI8,1,C-Dry-pattern-bench/Z2a clamp slide-110 position
-3,AI8,2,C-Dry-pattern-bench/Z2b clamp slide100 position
-3,AI8,3,C-Dry-pattern-bench/Z3 depth servo position
-3,AI8,4,web encoder
+slot,terminal,channel,use,setting
+0,FEED2,1,Logic and sensors,
+0,FEED2,2,Switched loads,
+1,BUS,1,line in and out,
+1,BUS,2,telecentric,
+1,BUS,3,edge reader,
+1,BUS,4,vision,
+2,AO8,1,C-Dry-pattern-bench/Z2a clamp slide-110 setpoint,
+2,AO8,2,C-Dry-pattern-bench/Z2b clamp slide100 setpoint,
+2,AO8,3,C-Dry-pattern-bench/Z3 depth servo setpoint,
+3,AI8,1,C-Dry-pattern-bench/Z2a clamp slide-110 position,"0 to 5 V, jumper off"
+3,AI8,2,C-Dry-pattern-bench/Z2b clamp slide100 position,"0 to 5 V, jumper off"
+3,AI8,3,C-Dry-pattern-bench/Z3 depth servo position,"0 to 5 V, jumper off"
+3,AI8,4,web encoder,"0 to 5 V, jumper off"

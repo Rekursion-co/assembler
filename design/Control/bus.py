@@ -107,12 +107,12 @@ class Bus:
 
         maps = registers.known() if maps is None else maps
         s.quick = set()
-        T = {}
+        T, A = {}, {}
         for m in cfg['machines']:
             for f in sorted((B / 'Machines' / m).glob('terminals*.csv')):
-                T.update(
-                    {(m, f.stem[-1] if '_' in f.stem else '', t['slot'], int(t['channel'])): t['use'] for t in rd(f)}
-                )
+                for t in rd(f):
+                    k = m, f.stem[-1] if '_' in f.stem else '', t['slot'], int(t['channel'])
+                    T[k], A[k] = t['use'], t['setting']
         for r in table:
             if r['machine'] not in cfg['machines']:
                 continue
@@ -130,8 +130,8 @@ class Bus:
             }  # outputs are channels 9 to 16 of DIO8, 1 to 8 of RL8
             if r['module'] == 'AI8':
                 q.range = [
-                    3 if re.search('pressure|vision IR', q.uses.get(c, ''), re.I) else 0 for c in range(1, 9)
-                ]  # 3: 4 to 20 mA, read in uA. 0: 0 to 5 V, read in mV
+                    3 if A.get((r['machine'], u, r['slot'], c), '').startswith('4 to 20 mA') else 0 for c in range(1, 9)
+                ]  # 3: 4 to 20 mA, read in uA. 0: 0 to 5 V, read in mV. The wire list says it, src/cores.py
             if r['module'] in maps:
                 q.map = dict(maps[r['module']])
             s.mod[r['machine'], u, r['slot']] = q

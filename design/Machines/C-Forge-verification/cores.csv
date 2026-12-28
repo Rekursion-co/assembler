@@ -2,7 +2,7 @@ wire,device,core,colour,device_terminal,rail_terminal,use
 W004,C-Forge-verification/Z3 Z guided drive,1,brown,+,12V,supply 12 V
 W004,C-Forge-verification/Z3 Z guided drive,2,blue,-,0V,supply
 W004,C-Forge-verification/Z3 Z guided drive,3,white,position reference,M2:AO1,wanted position
-W004,C-Forge-verification/Z3 Z guided drive,4,green,position,M3:AI1,measured position
+W004,C-Forge-verification/Z3 Z guided drive,4,green,position,M3:AI1+,measured position
 W004,C-Forge-verification/Z3 Z guided drive,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W005,pattern driver,1,brown,+,24L+,supply
 W005,pattern driver,2,blue,-,0V,supply
@@ -24,8 +24,8 @@ W007,force cell,5,grey,S+,M6:CH1 S+,load cell
 W007,force cell,6,pink,S-,M6:CH1 S-,load cell
 W009,depth gauge,1,brown,+,24L+,supply
 W009,depth gauge,2,blue,-,0V,supply
-W009,depth gauge,3,white,signal +,M3:AI2+,4 to 20 mA
-W009,depth gauge,4,green,signal -,M3:AI2-,4 to 20 mA
+W009,depth gauge,3,white,signal +,M3:AI2+,0 to 5 V
+W009,depth gauge,4,green,signal -,M3:AI2-,0 to 5 V
 rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
 rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
 rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
@@ -51,7 +51,8 @@ rail,on the rail,22,blue,24L+,M6:+,supply of the module
 rail,on the rail,23,white-blue,0V,M6:-,supply of the module
 rail,on the rail,24,white,M4:A,M6:A,"RS485, twisted pair from module to module"
 rail,on the rail,25,brown,M4:B,M6:B,"RS485, twisted pair from module to module"
-rail,on the rail,26,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,27,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,28,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,29,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,26,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,27,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,28,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,29,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,30,white-blue,G12:out-,0V,24 to 12 V converter 60 W
