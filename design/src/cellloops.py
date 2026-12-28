@@ -774,6 +774,49 @@ def lines(cell, a, done, reach, again=''):
     return out
 
 
+def wound(length, r, thick, side):
+    """Radians that a bundle covers when it lies in layers on a hub (side 1) or along a wall (side -1) of radius r."""
+    a = length / (r + side * thick / 2)
+    for _ in range(60):  # each further layer lies one thickness farther from the hub or the wall
+        a = length / (r + side * (thick / 2 + max(0.0, a / 2 / math.pi - 1) / 2 * thick))
+    return a
+
+
+def pocketed(cell, c, reach, rows=None):
+    """Faults of the loose coils in round pockets, inputs/cell_coils.csv: too short a turn, too sharp a bend, no such pocket."""
+    out = []
+    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['kind'] == 'rod']
+    for r in cc.rows('inputs', 'cell_coils.csv') if rows is None else rows:
+        if r['cell'] != cell:
+            continue
+        say = f'{cell}: {r["cable"]} in the pocket of {r["pocket"]}'
+        a = next((a for a in c.axes if a.group == r['group']), None)
+        v = {k: float(r[k]) for k in ('hub_r_mm', 'wall_r_mm', 'high_mm', 'bundle_mm', 'bend_mm', 'length_mm')}
+        if not a or not a.turns:
+            out.append(f'{say}: {r["group"]} does not turn')
+            continue
+        k = int(np.argmax(np.abs(a.way)))
+        o = [i for i in range(3) if i != k]
+        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '12'])
+        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['op'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
+        if not any(R >= v['wall_r_mm'] - 0.05 and h >= v['high_mm'] - 0.05 for R, h in round_(r['pocket'], 'cut')):
+            out.append(f'{say}: the part has no round pocket of {v["wall_r_mm"]:g} mm that is {v["high_mm"]:g} mm deep')
+        if not any(abs(R - v['hub_r_mm']) < 0.05 for R, _ in round_(r['hub'], 'add')):
+            out.append(f'{say}: {r["hub"]} is no hub of {v["hub_r_mm"]:g} mm')
+        tight = wound(v['length_mm'], v['hub_r_mm'], v['bundle_mm'], 1)
+        loose = wound(v['length_mm'], v['wall_r_mm'], v['bundle_mm'], -1)
+        turn = reach[a.group][1] - reach[a.group][0]
+        if math.degrees(tight - loose) < turn + 5:
+            out.append(f'{say}: it follows {math.degrees(tight - loose):.0f} degrees, the programs turn by {turn:.0f}')
+        if v['hub_r_mm'] + v['bundle_mm'] / 2 < v['bend_mm']:
+            out.append(f'{say}: it is bent to {v["hub_r_mm"] + v["bundle_mm"] / 2:.1f} mm and needs {v["bend_mm"]:g}')
+        if v['bundle_mm'] > v['high_mm'] - 0.5:
+            out.append(f'{say}: the bundle jams in the height of the pocket')
+        if math.ceil(tight / 2 / math.pi) * v['bundle_mm'] > v['wall_r_mm'] - v['hub_r_mm'] - 1:
+            out.append(f'{say}: its layers fill the pocket')
+    return out
+
+
 def faults(cell, c, need, R, reach):
     """What data/loops.csv does not say any more: cables without a loop, too sharp bends, ways that got longer."""
     out = []
@@ -790,7 +833,7 @@ def faults(cell, c, need, R, reach):
             if float(r['low']) > reach[g][0] + 0.1 or float(r['high']) < reach[g][1] - 0.1:
                 out.append(f'{cell} {g}: {r["loop"]} follows {r["low"]} to {r["high"]}, the programs go from {reach[g][0]:.1f} to {reach[g][1]:.1f}')  # fmt: skip
     out += [f'{cell}: {r["loop"]} has no group with cables' for r in R if r['group'] not in need]
-    return out
+    return out + pocketed(cell, c, reach)
 
 
 def tables(cell):
@@ -812,7 +855,17 @@ def test(cell):
         'a longer way': (need, R, reach | {g: (reach[g][0] - 9, reach[g][1])}),
         'a group that carries nothing now': ({k: v for k, v in need.items() if k != g}, R, reach),
     }
-    return [f'{cell}: planted fault not found: {n}' for n, (a, b, d) in planted.items() if not faults(cell, c, a, b, d)]
+    out = [f'{cell}: planted fault not found: {n}' for n, (a, b, d) in planted.items() if not faults(cell, c, a, b, d)]
+    for r in [r for r in cc.rows('inputs', 'cell_coils.csv') if r['cell'] == cell]:
+        wrong = {
+            'a coil that is too short': dict(length_mm=float(r['length_mm']) * 0.8),
+            'a coil of stiffer wire': dict(bend_mm=float(r['bend_mm']) * 1.5),
+            'a coil of thicker wire': dict(bundle_mm=float(r['bundle_mm']) * 2),
+            'a wider pocket than the part has': dict(wall_r_mm=float(r['wall_r_mm']) + 1),
+            'another hub': dict(hub_r_mm=float(r['hub_r_mm']) - 1),
+        }
+        out += [f'{cell}: planted fault not found: {n}' for n, q in wrong.items() if not pocketed(cell, c, reach, [r | q])]  # fmt: skip
+    return out
 
 
 def main():
