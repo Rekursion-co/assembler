@@ -10,8 +10,8 @@ P31,Clamp twenty blanks against the clock,Mill,before the cells,P16,6,203.85,202
 P21,Build our own linear unit,Lathe,before the cells,W1,6,688.23,2027-01-30,2027-03-05,2027-03-09,157,7912,2027-03-10,"a grinding shop makes ways, screw and wheels, as the trial allows while the lathe cell does not exist. A used mill makes the carriage. Assumption"
 P23,Wear out a cast nut,Lathe,before the cells,P21,1,30.00,2027-01-12,2027-03-10,2027-03-24,0,0,,"336 hours day and night with a look each day. It decides the plastic of the nuts and not the cell, so no order waits for it, but the clock does"
 P32,Try a bought lead screw with a cast nut,,before the cells,W1,11,325.02,2027-02-01,2027-03-11,2027-03-26,2,135,2027-03-29,"a used mill makes the blocks. Lead, whipping, then 336 hours day and night. The other bought screws wait for it"
-P24,Measure one ring 25 times,Gauge,before the cells,W1,11,441.36,2027-01-30,2027-03-15,2027-03-18,147,4192,2027-03-24,"the probe is clamped to a used mill. 25 readings, a pause, 25 readings. Assumption"
-P25,Break edges with cone and ring,Gauge,before the cells,W1,3,74.65,2027-01-21,2027-03-19,2027-03-23,147,4192,2027-03-24,"plates sawn and milled in the workshop, then moved by hand along the cone. Assumption"
+P24,Measure one ring 25 times,Gauge,before the cells,W1,11,441.36,2027-01-30,2027-03-15,2027-03-18,146,4097,2027-03-24,"the probe is clamped to a used mill. 25 readings, a pause, 25 readings. Assumption"
+P25,Break edges with cone and ring,Gauge,before the cells,W1,3,74.65,2027-01-21,2027-03-19,2027-03-23,146,4097,2027-03-24,"plates sawn and milled in the workshop, then moved by hand along the cone. Assumption"
 P17,Hit the mill cell with a hammer that measures,Mill,with the finished cell,,0,0,,,,0,0,,hits the cutters of the finished cell
 P18,Mill and measure ten parts of the line,Mill,with the finished cell,,0,0,,,,0,0,,mills ten parts in the finished cell
 P19,Run and measure the first own fan,Motors,with the finished cell,,0,0,,,,0,0,,"the motor cell makes the motor M60F of this fan. Until it has passed, the bought extractors stay"

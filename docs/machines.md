@@ -71,7 +71,7 @@ Make and test wiring, coils, motors and power modules.
 | [E-Drive](../design/Machines/E-Drive/README.md) Motor drive check | Plugs a motor drive in, reads its serial number, runs its encoder and checks that it isolates. | 37 | 2 | E1 | F132 |
 | [E-Harness](../design/Machines/E-Harness/README.md) Cable harness check | Pulls a finished lead out of its slot, tests one path at 2 A and proves the grip of both terminals. | 35 | 3 | E1 | F45 |
 | [E-Linear](../design/Machines/E-Linear/README.md) Linear motor check | Puts a winding into a linear motor, moves it under load and compares position with a scale. | 25 | 3 | E1 |  |
-| [E-Metrology](../design/Machines/E-Metrology/README.md) Rotation gauge | Turns a motor pack slowly and measures its run-out with distance sensors. | 28 | 3 | E1 | F130, F133 |
+| [E-Metrology](../design/Machines/E-Metrology/README.md) Rotation gauge | Turns a motor pack slowly and measures its run-out with distance sensors. | 28 | 3 | E1 | F130 |
 | [E-Rotary](../design/Machines/E-Rotary/README.md) Rotary motor check | Seats a rotary motor, turns it and samples field, gap and brake at each pole. | 40 | 3 | E1 |  |
 | [E-Storage](../design/Machines/E-Storage/README.md) Battery module check | Lifts a sealed battery module, reads it by light and checks isolation, output and telemetry. | 34 | 3 | E1 |  |
 | [E-Winder](../design/Machines/E-Winder/README.md) Coil winder | Winds copper wire on a carrier, secures both ends and cuts the lead. | 31 | 6 | E1 |  |
@@ -105,6 +105,6 @@ Keep everything comparable: gauges, dry air and service packs.
 | Machine | What it does | Parts | Axes | Level | Findings |
 |---|---|---:|---:|---|---|
 | [S-Dry-exchange](../design/Machines/S-Dry-exchange/README.md) Dry air cassette | Swaps a sealed drying cassette without letting room air in. | 30 | 3 | E1 | F132 |
-| [S-Reference-witness](../design/Machines/S-Reference-witness/README.md) Reference gauge | Carries the known sizes and weights that all other machines are compared with. | 37 | 1 | E1 | F130, F133, F183 |
+| [S-Reference-witness](../design/Machines/S-Reference-witness/README.md) Reference gauge | Carries the known sizes and weights that all other machines are compared with. | 37 | 1 | E1 | F130, F183 |
 | [S-Service-cassette](../design/Machines/S-Service-cassette/README.md) Service cassette | Swaps a machine's plug-in service pack and checks that serial number and version match. | 24 | 3 | E1 | F132 |
 | [S-Utility-witness](../design/Machines/S-Utility-witness/README.md) Supply gauge | Docks at a machine and checks its power, data, air and earth against a reference. | 37 | 1 | E1 |  |

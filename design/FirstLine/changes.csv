@@ -766,7 +766,6 @@ Gauge cell,cell Gauge,second tray set,1,60.00,79.56,
 Gauge cell,cell Gauge,step drive D4,1,38.97,51.67,
 Gauge cell,cell Gauge,step drive CL57E-4A,1,113.59,150.62,
 Gauge cell,cell Gauge,drives of cutter and brush,2,30.00,39.78,
-Gauge cell,cell Gauge,controller,1,95.00,125.97,
 Gauge cell,cell Gauge,input board,1,70.98,94.12,
 Gauge cell,cell Gauge,supply 48 V 240 W,1,75.45,100.05,
 Gauge cell,cell Gauge,stop relay and locks,1,159.00,210.83,
@@ -1408,7 +1407,7 @@ correction: terminals of the rails that wait taken away twice,central,"Rails, du
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,M2508ZH02,-7,-55.93,-76.51,"only for C-Dry-pattern-bench, C-Receiver-adapter, E-Storage, H-Finishing, N05, S-Dry-exchange, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,M2512ZH03,-1,-12.99,-17.77,only for N06
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,CIL083-F2.8-M12A650,-1,-19.00,-25.99,only for N05
-"correction: small parts, belts, holders and bands that only a waiting place needs",order,54015,-8,-120.00,-164.16,"only for C-Forge-verification, E-Metrology, H-Datum-fixture"
+"correction: small parts, belts, holders and bands that only a waiting place needs",order,43-790,-8,-228.00,-311.90,"only for C-Forge-verification, E-Metrology, H-Datum-fixture"
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,S19-501,-26,-32.03,-43.81,"only for C-Receiver-adapter, E-Distribution"
 "correction: whole bars, whole pieces",order,CALB-C2-JQ-1.0-500-GA,1.621,15.12,20.69,"whole bars, cut for the places that work only"
 "correction: whole bars, whole pieces",order,CALB-C2-JQ-1.0-1000-GA,-0.793,-14.80,-20.25,"whole bars, cut for the places that work only"
@@ -1461,7 +1460,7 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-1.33,-6.09,-7.31,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,ceramic,-0.027,-2.59,-3.11,only for Winding
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,copper,-4.269,-160.42,-192.50,only for Winding
-"correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2374.34,-37.04,-44.45,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
+"correction: small parts, belts, holders and bands that only a waiting place needs",material,printed holders,-2377.57,-37.09,-44.51,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Conversion, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, N20, S-Dry-exchange, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-139.638,-669.90,-803.88,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Offline-controls, C-Receiver-adapter, E-Distribution, E-Linear, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,aluminium bar,-15.88,-76.18,-91.42,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
 "correction: small parts, belts, holders and bands that only a waiting place needs",material,steel,-24.899,-113.96,-136.75,"only for A-Regrip-cradle, C-Dry-pattern-bench, C-Forge-verification, C-Receiver-adapter, E-Conversion, E-Metrology, E-Rotary, E-Storage, E-Winder, H-Datum-fixture, H-Mill-drill, H-Turning, N06, N15, N20, S-Service-cassette"
@@ -1673,6 +1672,7 @@ correction: every line in cents: the price list has whole dollars,order,DYHW-108
 correction: every line in cents: the price list has whole dollars,order,DYHW-108-H3.5-20kg,0,-0.38,-0.52,cents
 correction: every line in cents: the price list has whole dollars,order,EE072,0,0.23,0.31,cents
 correction: every line in cents: the price list has whole dollars,order,EE575,0,-0.45,-0.61,cents
+correction: every line in cents: the price list has whole dollars,order,43-790,0,0.50,0.68,cents
 correction: every line in cents: the price list has whole dollars,order,1-VY41-3/350,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,order,HGH25CA,0,-0.18,-0.25,cents
 correction: every line in cents: the price list has whole dollars,order,HGR-25-R1260-C,0,0.05,0.07,cents
@@ -2165,7 +2165,7 @@ correction: every line in cents: the price list has whole dollars,material,ISO 7
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x6,0,0.31,0.37,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M4x8,0,0.08,0.09,cents
 correction: every line in cents: the price list has whole dollars,material,ISO 7380-1 M5x16,0,-0.22,-0.27,cents
-correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.30,-0.36,cents
+correction: every line in cents: the price list has whole dollars,material,printed holders,0,-0.18,-0.21,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,0.10,0.12,cents
 correction: every line in cents: the price list has whole dollars,material,aluminium bar,0,-0.07,-0.09,cents
 correction: every line in cents: the price list has whole dollars,material,steel,0,0.21,0.25,cents

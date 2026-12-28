@@ -1,7 +1,7 @@
 date,what,needs
 2026-12-28,Ask for quotes with Papers/Quotes,permission to send them
 2027-01-04,"Order the trial pieces of Papers/trials.csv by air, and the lines with a long delivery time","12 suppliers for the trials. trial_order.csv has every piece, those of P12 to P33 as well"
-2027-01-11,Order everything that waits for no trial,"630 lines, about US$75,580, and used machines and tools for about US$52,473"
+2027-01-11,Order everything that waits for no trial,"630 lines, about US$75,648, and used machines and tools for about US$52,473"
 2027-01-16,"Last day for the lines from China that wait for no trial: ordered later, they leave after the holiday",column before_the_holiday of Parts/order_plan.csv gives the day of each supplier
 2027-01-30,Factories in China stop,"30 January to 25 February taken; the guides differ, ask each maker"
 2027-02-06,Chinese New Year,public holiday 5 to 13 February 2027
@@ -14,7 +14,7 @@ date,what,needs
 2027-03-05,Consultant starts on Papers/hazards.csv and the safety concept,contract
 2027-03-05,Order the rest of the cell Mill,"trials P16 P31 P33 have passed. 103 lines, about US$7,354"
 2027-03-10,Order the rest of the cell Lathe,"trials P21 P22 have passed. 100 lines, about US$5,067"
-2027-03-24,Order the rest of the cell Gauge,"trials P24 P25 have passed. 96 lines, about US$2,624"
+2027-03-24,Order the rest of the cell Gauge,"trials P24 P25 have passed. 95 lines, about US$2,529"
 2027-04-05,"Goods-in: count, measure the first piece of each kind",all deliveries
 2027-05-03,Earliest start of the clock if only the goods counted,all deliveries counted and measured
 2027-05-04,The cell Motors is proven and works,"a motor from the cell passes trial P15 again, laser safety signed (F107)"
