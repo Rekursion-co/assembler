@@ -1,841 +1,1079 @@
 no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,screw_row,use
-1,2,Bed,2,make,238,300,51.9,-y,3.3,6,yes,thread,M4,6,,105,Glass scale
-2,2,Bed,2,make,1098,300,51.9,-y,3.3,6,yes,thread,M4,6,,106,Glass scale
-3,15,Rail seat,6,make,20,20,20,-z,4.2,14.1,no,thread,M5,12.5,,1,Bed rail
-4,15,Rail seat,6,make,80,20,20,-z,4.2,14.1,no,thread,M5,12.5,,2,Bed rail
-5,15,Rail seat,6,make,140,20,20,-z,4.2,14.1,no,thread,M5,12.5,,3,Bed rail
-6,15,Rail seat,6,make,200,20,20,-z,4.2,14.1,no,thread,M5,12.5,,4,Bed rail
-7,15,Rail seat,6,make,260,20,20,-z,4.2,14.1,no,thread,M5,12.5,,5,Bed rail
-8,15,Rail seat,6,make,320,20,20,-z,4.2,14.1,no,thread,M5,12.5,,6,Bed rail
-9,15,Rail seat,6,make,380,20,20,-z,4.2,14.1,no,thread,M5,12.5,,7,Bed rail
-10,15,Rail seat,6,make,440,20,20,-z,4.2,14.1,no,thread,M5,12.5,,8,Bed rail
-11,15,Rail seat,6,make,500,20,20,-z,4.2,14.1,no,thread,M5,12.5,,9,Bed rail
-12,15,Rail seat,6,make,560,20,20,-z,4.2,14.1,no,thread,M5,12.5,,10,Bed rail
-13,15,Rail seat,6,make,620,20,20,-z,4.2,14.1,no,thread,M5,12.5,,11,Bed rail
-14,15,Rail seat,6,make,680,20,20,-z,4.2,14.1,no,thread,M5,12.5,,12,Bed rail
-15,15,Rail seat,6,make,740,20,20,-z,4.2,14.1,no,thread,M5,12.5,,13,Bed rail
-16,15,Rail seat,6,make,800,20,20,-z,4.2,14.1,no,thread,M5,12.5,,14,Bed rail
-17,15,Rail seat,6,make,860,20,20,-z,4.2,14.1,no,thread,M5,12.5,,15,Bed rail
-18,15,Rail seat,6,make,920,20,20,-z,4.2,14.1,no,thread,M5,12.5,,16,Bed rail
-19,15,Rail seat,6,make,980,20,20,-z,4.2,14.1,no,thread,M5,12.5,,17,Bed rail
-20,15,Rail seat,6,make,1040,20,20,-z,4.2,14.1,no,thread,M5,12.5,,18,Bed rail
-21,15,Rail seat,6,make,1100,20,20,-z,4.2,14.1,no,thread,M5,12.5,,19,Bed rail
-22,16,Bed rail,,"bought, must have it",20,10,8.5,-z,5.5,8.5,yes,clearance,,,,1,Rail seat
-23,16,Bed rail,,"bought, must have it",20,10,17.5,-z,10,9,no,counterbore,,,,1,Rail seat
-24,16,Bed rail,,"bought, must have it",80,10,8.5,-z,5.5,8.5,yes,clearance,,,,2,Rail seat
-25,16,Bed rail,,"bought, must have it",80,10,17.5,-z,10,9,no,counterbore,,,,2,Rail seat
-26,16,Bed rail,,"bought, must have it",140,10,8.5,-z,5.5,8.5,yes,clearance,,,,3,Rail seat
-27,16,Bed rail,,"bought, must have it",140,10,17.5,-z,10,9,no,counterbore,,,,3,Rail seat
-28,16,Bed rail,,"bought, must have it",200,10,8.5,-z,5.5,8.5,yes,clearance,,,,4,Rail seat
-29,16,Bed rail,,"bought, must have it",200,10,17.5,-z,10,9,no,counterbore,,,,4,Rail seat
-30,16,Bed rail,,"bought, must have it",260,10,8.5,-z,5.5,8.5,yes,clearance,,,,5,Rail seat
-31,16,Bed rail,,"bought, must have it",260,10,17.5,-z,10,9,no,counterbore,,,,5,Rail seat
-32,16,Bed rail,,"bought, must have it",320,10,8.5,-z,5.5,8.5,yes,clearance,,,,6,Rail seat
-33,16,Bed rail,,"bought, must have it",320,10,17.5,-z,10,9,no,counterbore,,,,6,Rail seat
-34,16,Bed rail,,"bought, must have it",380,10,8.5,-z,5.5,8.5,yes,clearance,,,,7,Rail seat
-35,16,Bed rail,,"bought, must have it",380,10,17.5,-z,10,9,no,counterbore,,,,7,Rail seat
-36,16,Bed rail,,"bought, must have it",440,10,8.5,-z,5.5,8.5,yes,clearance,,,,8,Rail seat
-37,16,Bed rail,,"bought, must have it",440,10,17.5,-z,10,9,no,counterbore,,,,8,Rail seat
-38,16,Bed rail,,"bought, must have it",500,10,8.5,-z,5.5,8.5,yes,clearance,,,,9,Rail seat
-39,16,Bed rail,,"bought, must have it",500,10,17.5,-z,10,9,no,counterbore,,,,9,Rail seat
-40,16,Bed rail,,"bought, must have it",560,10,8.5,-z,5.5,8.5,yes,clearance,,,,10,Rail seat
-41,16,Bed rail,,"bought, must have it",560,10,17.5,-z,10,9,no,counterbore,,,,10,Rail seat
-42,16,Bed rail,,"bought, must have it",620,10,8.5,-z,5.5,8.5,yes,clearance,,,,11,Rail seat
-43,16,Bed rail,,"bought, must have it",620,10,17.5,-z,10,9,no,counterbore,,,,11,Rail seat
-44,16,Bed rail,,"bought, must have it",680,10,8.5,-z,5.5,8.5,yes,clearance,,,,12,Rail seat
-45,16,Bed rail,,"bought, must have it",680,10,17.5,-z,10,9,no,counterbore,,,,12,Rail seat
-46,16,Bed rail,,"bought, must have it",740,10,8.5,-z,5.5,8.5,yes,clearance,,,,13,Rail seat
-47,16,Bed rail,,"bought, must have it",740,10,17.5,-z,10,9,no,counterbore,,,,13,Rail seat
-48,16,Bed rail,,"bought, must have it",800,10,8.5,-z,5.5,8.5,yes,clearance,,,,14,Rail seat
-49,16,Bed rail,,"bought, must have it",800,10,17.5,-z,10,9,no,counterbore,,,,14,Rail seat
-50,16,Bed rail,,"bought, must have it",860,10,8.5,-z,5.5,8.5,yes,clearance,,,,15,Rail seat
-51,16,Bed rail,,"bought, must have it",860,10,17.5,-z,10,9,no,counterbore,,,,15,Rail seat
-52,16,Bed rail,,"bought, must have it",920,10,8.5,-z,5.5,8.5,yes,clearance,,,,16,Rail seat
-53,16,Bed rail,,"bought, must have it",920,10,17.5,-z,10,9,no,counterbore,,,,16,Rail seat
-54,16,Bed rail,,"bought, must have it",980,10,8.5,-z,5.5,8.5,yes,clearance,,,,17,Rail seat
-55,16,Bed rail,,"bought, must have it",980,10,17.5,-z,10,9,no,counterbore,,,,17,Rail seat
-56,16,Bed rail,,"bought, must have it",1040,10,8.5,-z,5.5,8.5,yes,clearance,,,,18,Rail seat
-57,16,Bed rail,,"bought, must have it",1040,10,17.5,-z,10,9,no,counterbore,,,,18,Rail seat
-58,16,Bed rail,,"bought, must have it",1100,10,8.5,-z,5.5,8.5,yes,clearance,,,,19,Rail seat
-59,16,Bed rail,,"bought, must have it",1100,10,17.5,-z,10,9,no,counterbore,,,,19,Rail seat
-60,17,Rail seat 2,6,make,20,20,20,-z,4.2,14.1,no,thread,M5,12.5,,20,Bed rail 2
-61,17,Rail seat 2,6,make,80,20,20,-z,4.2,14.1,no,thread,M5,12.5,,21,Bed rail 2
-62,17,Rail seat 2,6,make,140,20,20,-z,4.2,14.1,no,thread,M5,12.5,,22,Bed rail 2
-63,17,Rail seat 2,6,make,200,20,20,-z,4.2,14.1,no,thread,M5,12.5,,23,Bed rail 2
-64,17,Rail seat 2,6,make,260,20,20,-z,4.2,14.1,no,thread,M5,12.5,,24,Bed rail 2
-65,17,Rail seat 2,6,make,320,20,20,-z,4.2,14.1,no,thread,M5,12.5,,25,Bed rail 2
-66,17,Rail seat 2,6,make,380,20,20,-z,4.2,14.1,no,thread,M5,12.5,,26,Bed rail 2
-67,17,Rail seat 2,6,make,440,20,20,-z,4.2,14.1,no,thread,M5,12.5,,27,Bed rail 2
-68,17,Rail seat 2,6,make,500,20,20,-z,4.2,14.1,no,thread,M5,12.5,,28,Bed rail 2
-69,17,Rail seat 2,6,make,560,20,20,-z,4.2,14.1,no,thread,M5,12.5,,29,Bed rail 2
-70,17,Rail seat 2,6,make,620,20,20,-z,4.2,14.1,no,thread,M5,12.5,,30,Bed rail 2
-71,17,Rail seat 2,6,make,680,20,20,-z,4.2,14.1,no,thread,M5,12.5,,31,Bed rail 2
-72,17,Rail seat 2,6,make,740,20,20,-z,4.2,14.1,no,thread,M5,12.5,,32,Bed rail 2
-73,17,Rail seat 2,6,make,800,20,20,-z,4.2,14.1,no,thread,M5,12.5,,33,Bed rail 2
-74,17,Rail seat 2,6,make,860,20,20,-z,4.2,14.1,no,thread,M5,12.5,,34,Bed rail 2
-75,17,Rail seat 2,6,make,920,20,20,-z,4.2,14.1,no,thread,M5,12.5,,35,Bed rail 2
-76,17,Rail seat 2,6,make,980,20,20,-z,4.2,14.1,no,thread,M5,12.5,,36,Bed rail 2
-77,17,Rail seat 2,6,make,1040,20,20,-z,4.2,14.1,no,thread,M5,12.5,,37,Bed rail 2
-78,17,Rail seat 2,6,make,1100,20,20,-z,4.2,14.1,no,thread,M5,12.5,,38,Bed rail 2
-79,18,Bed rail 2,,"bought, must have it",20,10,8.5,-z,5.5,8.5,yes,clearance,,,,20,Rail seat 2
-80,18,Bed rail 2,,"bought, must have it",20,10,17.5,-z,10,9,no,counterbore,,,,20,Rail seat 2
-81,18,Bed rail 2,,"bought, must have it",80,10,8.5,-z,5.5,8.5,yes,clearance,,,,21,Rail seat 2
-82,18,Bed rail 2,,"bought, must have it",80,10,17.5,-z,10,9,no,counterbore,,,,21,Rail seat 2
-83,18,Bed rail 2,,"bought, must have it",140,10,8.5,-z,5.5,8.5,yes,clearance,,,,22,Rail seat 2
-84,18,Bed rail 2,,"bought, must have it",140,10,17.5,-z,10,9,no,counterbore,,,,22,Rail seat 2
-85,18,Bed rail 2,,"bought, must have it",200,10,8.5,-z,5.5,8.5,yes,clearance,,,,23,Rail seat 2
-86,18,Bed rail 2,,"bought, must have it",200,10,17.5,-z,10,9,no,counterbore,,,,23,Rail seat 2
-87,18,Bed rail 2,,"bought, must have it",260,10,8.5,-z,5.5,8.5,yes,clearance,,,,24,Rail seat 2
-88,18,Bed rail 2,,"bought, must have it",260,10,17.5,-z,10,9,no,counterbore,,,,24,Rail seat 2
-89,18,Bed rail 2,,"bought, must have it",320,10,8.5,-z,5.5,8.5,yes,clearance,,,,25,Rail seat 2
-90,18,Bed rail 2,,"bought, must have it",320,10,17.5,-z,10,9,no,counterbore,,,,25,Rail seat 2
-91,18,Bed rail 2,,"bought, must have it",380,10,8.5,-z,5.5,8.5,yes,clearance,,,,26,Rail seat 2
-92,18,Bed rail 2,,"bought, must have it",380,10,17.5,-z,10,9,no,counterbore,,,,26,Rail seat 2
-93,18,Bed rail 2,,"bought, must have it",440,10,8.5,-z,5.5,8.5,yes,clearance,,,,27,Rail seat 2
-94,18,Bed rail 2,,"bought, must have it",440,10,17.5,-z,10,9,no,counterbore,,,,27,Rail seat 2
-95,18,Bed rail 2,,"bought, must have it",500,10,8.5,-z,5.5,8.5,yes,clearance,,,,28,Rail seat 2
-96,18,Bed rail 2,,"bought, must have it",500,10,17.5,-z,10,9,no,counterbore,,,,28,Rail seat 2
-97,18,Bed rail 2,,"bought, must have it",560,10,8.5,-z,5.5,8.5,yes,clearance,,,,29,Rail seat 2
-98,18,Bed rail 2,,"bought, must have it",560,10,17.5,-z,10,9,no,counterbore,,,,29,Rail seat 2
-99,18,Bed rail 2,,"bought, must have it",620,10,8.5,-z,5.5,8.5,yes,clearance,,,,30,Rail seat 2
-100,18,Bed rail 2,,"bought, must have it",620,10,17.5,-z,10,9,no,counterbore,,,,30,Rail seat 2
-101,18,Bed rail 2,,"bought, must have it",680,10,8.5,-z,5.5,8.5,yes,clearance,,,,31,Rail seat 2
-102,18,Bed rail 2,,"bought, must have it",680,10,17.5,-z,10,9,no,counterbore,,,,31,Rail seat 2
-103,18,Bed rail 2,,"bought, must have it",740,10,8.5,-z,5.5,8.5,yes,clearance,,,,32,Rail seat 2
-104,18,Bed rail 2,,"bought, must have it",740,10,17.5,-z,10,9,no,counterbore,,,,32,Rail seat 2
-105,18,Bed rail 2,,"bought, must have it",800,10,8.5,-z,5.5,8.5,yes,clearance,,,,33,Rail seat 2
-106,18,Bed rail 2,,"bought, must have it",800,10,17.5,-z,10,9,no,counterbore,,,,33,Rail seat 2
-107,18,Bed rail 2,,"bought, must have it",860,10,8.5,-z,5.5,8.5,yes,clearance,,,,34,Rail seat 2
-108,18,Bed rail 2,,"bought, must have it",860,10,17.5,-z,10,9,no,counterbore,,,,34,Rail seat 2
-109,18,Bed rail 2,,"bought, must have it",920,10,8.5,-z,5.5,8.5,yes,clearance,,,,35,Rail seat 2
-110,18,Bed rail 2,,"bought, must have it",920,10,17.5,-z,10,9,no,counterbore,,,,35,Rail seat 2
-111,18,Bed rail 2,,"bought, must have it",980,10,8.5,-z,5.5,8.5,yes,clearance,,,,36,Rail seat 2
-112,18,Bed rail 2,,"bought, must have it",980,10,17.5,-z,10,9,no,counterbore,,,,36,Rail seat 2
-113,18,Bed rail 2,,"bought, must have it",1040,10,8.5,-z,5.5,8.5,yes,clearance,,,,37,Rail seat 2
-114,18,Bed rail 2,,"bought, must have it",1040,10,17.5,-z,10,9,no,counterbore,,,,37,Rail seat 2
-115,18,Bed rail 2,,"bought, must have it",1100,10,8.5,-z,5.5,8.5,yes,clearance,,,,38,Rail seat 2
-116,18,Bed rail 2,,"bought, must have it",1100,10,17.5,-z,10,9,no,counterbore,,,,38,Rail seat 2
-117,19,End plate,7,make,12,70,82,-x,4.2,12,yes,thread,M5,12,,232,Belt bracket
-118,19,End plate,7,make,12,100,82,-x,4.2,12,yes,thread,M5,12,,233,Belt bracket
-119,19,End plate,7,make,12,118,28,-x,5,12,yes,thread,M6,12,,71,Z drive block
-120,19,End plate,7,make,12,118,74,-x,5,12,yes,thread,M6,12,,72,Z drive block
-121,19,End plate,7,make,12,182,28,-x,5,12,yes,thread,M6,12,,73,Z drive block
-122,19,End plate,7,make,12,182,74,-x,5,12,yes,thread,M6,12,,74,Z drive block
-123,20,Screw seat,8,make,0,26,25,+x,18,9,no,bore,,,,,
-124,20,Screw seat,8,make,9,26,25,+x,28,27,no,bore,,,N7,,Z end bearing
-125,21,Head seat,9,make,50,23,15,-z,5,14,no,thread,M6,12,,39,Head base
-126,21,Head seat,9,make,50,127,15,-z,5,14,no,thread,M6,12,,40,Head base
-127,21,Head seat,9,make,100,23,15,-z,5,14,no,thread,M6,12,,41,Head base
-128,21,Head seat,9,make,100,127,15,-z,5,14,no,thread,M6,12,,42,Head base
-129,22,Head base,10,make,14,20,0,+z,11,6,no,counterbore,,,,47,Head plate rear
-130,22,Head base,10,make,14,20,6,+z,6.6,9,yes,clearance,,,,47,Head plate rear
-131,22,Head base,10,make,14,50,0,+z,11,6,no,counterbore,,,,48,Head plate rear
-132,22,Head base,10,make,14,50,6,+z,6.6,9,yes,clearance,,,,48,Head plate rear
-133,22,Head base,10,make,14,90,0,+z,11,6,no,counterbore,,,,49,Head plate rear
-134,22,Head base,10,make,14,90,6,+z,6.6,9,yes,clearance,,,,49,Head plate rear
-135,22,Head base,10,make,14,120,0,+z,11,6,no,counterbore,,,,50,Head plate rear
-136,22,Head base,10,make,14,120,6,+z,6.6,9,yes,clearance,,,,50,Head plate rear
-137,22,Head base,10,make,45,18,9,-z,6.6,9,yes,clearance,,,,39,Head seat
-138,22,Head base,10,make,45,18,15,-z,11,6,no,counterbore,,,,39,Head seat
-139,22,Head base,10,make,45,122,9,-z,6.6,9,yes,clearance,,,,40,Head seat
-140,22,Head base,10,make,45,122,15,-z,11,6,no,counterbore,,,,40,Head seat
-141,22,Head base,10,make,95,18,9,-z,6.6,9,yes,clearance,,,,41,Head seat
-142,22,Head base,10,make,95,18,15,-z,11,6,no,counterbore,,,,41,Head seat
-143,22,Head base,10,make,95,122,9,-z,6.6,9,yes,clearance,,,,42,Head seat
-144,22,Head base,10,make,95,122,15,-z,11,6,no,counterbore,,,,42,Head seat
-145,22,Head base,10,make,127,20,0,+z,11,6,no,counterbore,,,,43,Head plate front
-146,22,Head base,10,make,127,20,6,+z,6.6,9,yes,clearance,,,,43,Head plate front
-147,22,Head base,10,make,127,50,0,+z,11,6,no,counterbore,,,,44,Head plate front
-148,22,Head base,10,make,127,50,6,+z,6.6,9,yes,clearance,,,,44,Head plate front
-149,22,Head base,10,make,127,90,0,+z,11,6,no,counterbore,,,,45,Head plate front
-150,22,Head base,10,make,127,90,6,+z,6.6,9,yes,clearance,,,,45,Head plate front
-151,22,Head base,10,make,127,120,0,+z,11,6,no,counterbore,,,,46,Head plate front
-152,22,Head base,10,make,127,120,6,+z,6.6,9,yes,clearance,,,,46,Head plate front
-153,23,Head plate front,11,make,0,70,114,+x,66,2,no,bore,,,,,
-154,23,Head plate front,11,make,2,70,114,+x,80,34,no,bore,,,H6,,Work spindle bearing
-155,23,Head plate front,11,make,31,5,29,-x,4.5,31,yes,clearance,,,,51,Head side
-156,23,Head plate front,11,make,36,5,29,-x,8,5,no,counterbore,,,,51,Head side
-157,23,Head plate front,11,make,31,5,84,-x,4.5,31,yes,clearance,,,,53,Head side
-158,23,Head plate front,11,make,36,5,84,-x,8,5,no,counterbore,,,,53,Head side
-159,23,Head plate front,11,make,31,5,154,-x,4.5,31,yes,clearance,,,,55,Head side
-160,23,Head plate front,11,make,36,5,154,-x,8,5,no,counterbore,,,,55,Head side
-161,23,Head plate front,11,make,31,135,29,-x,4.5,31,yes,clearance,,,,57,Head side 2
-162,23,Head plate front,11,make,36,135,29,-x,8,5,no,counterbore,,,,57,Head side 2
-163,23,Head plate front,11,make,31,135,84,-x,4.5,31,yes,clearance,,,,59,Head side 2
-164,23,Head plate front,11,make,36,135,84,-x,8,5,no,counterbore,,,,59,Head side 2
-165,23,Head plate front,11,make,31,135,154,-x,4.5,31,yes,clearance,,,,61,Head side 2
-166,23,Head plate front,11,make,36,135,154,-x,8,5,no,counterbore,,,,61,Head side 2
-167,23,Head plate front,11,make,18,20,0,+z,5,34,no,thread,M6,32,,43,Head base
-168,23,Head plate front,11,make,18,50,0,+z,5,34,no,thread,M6,32,,44,Head base
-169,23,Head plate front,11,make,18,90,0,+z,5,34,no,thread,M6,32,,45,Head base
-170,23,Head plate front,11,make,18,120,0,+z,5,34,no,thread,M6,32,,46,Head base
-171,24,Head plate rear,12,make,0,5,29,+x,8,2,no,counterbore,,,,52,Head side
-172,24,Head plate rear,12,make,2,5,29,+x,4.5,26,yes,clearance,,,,52,Head side
-173,24,Head plate rear,12,make,0,5,84,+x,8,2,no,counterbore,,,,54,Head side
-174,24,Head plate rear,12,make,2,5,84,+x,4.5,26,yes,clearance,,,,54,Head side
-175,24,Head plate rear,12,make,0,5,154,+x,8,2,no,counterbore,,,,56,Head side
-176,24,Head plate rear,12,make,2,5,154,+x,4.5,26,yes,clearance,,,,56,Head side
-177,24,Head plate rear,12,make,0,54.4,197.8,+x,8,1,no,counterbore,,,,63,Work motor
-178,24,Head plate rear,12,make,1,54.4,197.8,+x,4.5,7,yes,clearance,,,,63,Work motor
-179,24,Head plate rear,12,make,0,54.4,229,+x,8,1,no,counterbore,,,,64,Work motor
-180,24,Head plate rear,12,make,1,54.4,229,+x,4.5,7,yes,clearance,,,,64,Work motor
-181,24,Head plate rear,12,make,0,85.6,197.8,+x,8,1,no,counterbore,,,,65,Work motor
-182,24,Head plate rear,12,make,1,85.6,197.8,+x,4.5,7,yes,clearance,,,,65,Work motor
-183,24,Head plate rear,12,make,0,85.6,229,+x,8,1,no,counterbore,,,,66,Work motor
-184,24,Head plate rear,12,make,1,85.6,229,+x,4.5,7,yes,clearance,,,,66,Work motor
-185,24,Head plate rear,12,make,0,135,29,+x,8,2,no,counterbore,,,,58,Head side 2
-186,24,Head plate rear,12,make,2,135,29,+x,4.5,26,yes,clearance,,,,58,Head side 2
-187,24,Head plate rear,12,make,0,135,84,+x,8,2,no,counterbore,,,,60,Head side 2
-188,24,Head plate rear,12,make,2,135,84,+x,4.5,26,yes,clearance,,,,60,Head side 2
-189,24,Head plate rear,12,make,0,135,154,+x,8,2,no,counterbore,,,,62,Head side 2
-190,24,Head plate rear,12,make,2,135,154,+x,4.5,26,yes,clearance,,,,62,Head side 2
-191,24,Head plate rear,12,make,0,70,114,+x,66,7,no,bore,,,,,
-192,24,Head plate rear,12,make,0,70,213.4,+x,24,8,no,bore,,,,,the collar of Work motor goes in
-193,24,Head plate rear,12,make,7,70,114,+x,80,21,no,bore,,,N7,,Work spindle bearing 3
-194,24,Head plate rear,12,make,14,20,0,+z,5,34,no,thread,M6,32,,47,Head base
-195,24,Head plate rear,12,make,14,50,0,+z,5,34,no,thread,M6,32,,48,Head base
-196,24,Head plate rear,12,make,14,90,0,+z,5,34,no,thread,M6,32,,49,Head base
-197,24,Head plate rear,12,make,14,120,0,+z,5,34,no,thread,M6,32,,50,Head base
-198,25,Head side,13,make,0,5,29,+x,3.3,16.4,no,thread,M4,15,,52,Head plate rear
-199,25,Head side,13,make,0,5,84,+x,3.3,16.4,no,thread,M4,15,,54,Head plate rear
-200,25,Head side,13,make,0,5,154,+x,3.3,16.4,no,thread,M4,15,,56,Head plate rear
-201,25,Head side,13,make,81,5,29,-x,3.3,16.4,no,thread,M4,15,,51,Head plate front
-202,25,Head side,13,make,81,5,84,-x,3.3,16.4,no,thread,M4,15,,53,Head plate front
-203,25,Head side,13,make,81,5,154,-x,3.3,16.4,no,thread,M4,15,,55,Head plate front
-204,26,Head side 2,13,make,0,5,29,+x,3.3,16.4,no,thread,M4,15,,58,Head plate rear
-205,26,Head side 2,13,make,0,5,84,+x,3.3,16.4,no,thread,M4,15,,60,Head plate rear
-206,26,Head side 2,13,make,0,5,154,+x,3.3,16.4,no,thread,M4,15,,62,Head plate rear
-207,26,Head side 2,13,make,81,5,29,-x,3.3,16.4,no,thread,M4,15,,57,Head plate front
-208,26,Head side 2,13,make,81,5,84,-x,3.3,16.4,no,thread,M4,15,,59,Head plate front
-209,26,Head side 2,13,make,81,5,154,-x,3.3,16.4,no,thread,M4,15,,61,Head plate front
-210,27,Work spindle,14,make,0,32,32,+x,27,210,yes,bore,,,,,
-211,33,Work motor,,"bought, must have it",38,14.2,14.2,+x,3.3,5,no,thread,M4,5,,63,Head plate rear
-212,33,Work motor,,"bought, must have it",38,14.2,45.4,+x,3.3,5,no,thread,M4,5,,64,Head plate rear
-213,33,Work motor,,"bought, must have it",38,45.4,14.2,+x,3.3,5,no,thread,M4,5,,65,Head plate rear
-214,33,Work motor,,"bought, must have it",38,45.4,45.4,+x,3.3,5,no,thread,M4,5,,66,Head plate rear
-215,36,Z drive block,15,make,0,26.5,96,+x,2.5,10,no,thread,M3,9,,79,Z bearing cover
-216,36,Z drive block,15,make,0,26.5,126,+x,2.5,10,no,thread,M3,9,,80,Z bearing cover
-217,36,Z drive block,15,make,0,53.5,96,+x,2.5,10,no,thread,M3,9,,81,Z bearing cover
-218,36,Z drive block,15,make,0,53.5,126,+x,2.5,10,no,thread,M3,9,,82,Z bearing cover
-219,36,Z drive block,15,make,0,40,111,+x,28,16.5,no,bore,,,H6,,Z bearing
-220,36,Z drive block,15,make,16.5,40,111,+x,24,5.5,no,bore,,,,,
-221,36,Z drive block,15,make,20,8,14,-x,6.6,20,yes,clearance,,,,71,End plate
-222,36,Z drive block,15,make,20,8,60,-x,6.6,20,yes,clearance,,,,72,End plate
-223,36,Z drive block,15,make,20,72,14,-x,6.6,20,yes,clearance,,,,73,End plate
-224,36,Z drive block,15,make,20,72,60,-x,6.6,20,yes,clearance,,,,74,End plate
-225,36,Z drive block,15,make,54,6.5,91,-x,4.2,14.6,no,thread,M5,13,,67,Z motor plate
-226,36,Z drive block,15,make,54,6.5,131,-x,4.2,14.6,no,thread,M5,13,,68,Z motor plate
-227,36,Z drive block,15,make,54,73.5,91,-x,4.2,14.6,no,thread,M5,13,,69,Z motor plate
-228,36,Z drive block,15,make,54,73.5,131,-x,4.2,14.6,no,thread,M5,13,,70,Z motor plate
-229,37,Z motor plate,16,make,0,14.43,8.43,+x,10,5,no,counterbore,,,,75,Z motor
-230,37,Z motor plate,16,make,5,14.43,8.43,+x,5.5,3,yes,clearance,,,,75,Z motor
-231,37,Z motor plate,16,make,0,14.43,55.57,+x,10,5,no,counterbore,,,,76,Z motor
-232,37,Z motor plate,16,make,5,14.43,55.57,+x,5.5,3,yes,clearance,,,,76,Z motor
-233,37,Z motor plate,16,make,0,61.57,8.43,+x,10,5,no,counterbore,,,,77,Z motor
-234,37,Z motor plate,16,make,5,61.57,8.43,+x,5.5,3,yes,clearance,,,,77,Z motor
-235,37,Z motor plate,16,make,0,61.57,55.57,+x,10,5,no,counterbore,,,,78,Z motor
-236,37,Z motor plate,16,make,5,61.57,55.57,+x,5.5,3,yes,clearance,,,,78,Z motor
-237,37,Z motor plate,16,make,0,38,32,+x,38.4,8,yes,bore,,,,,the collar of Z motor goes in
-238,37,Z motor plate,16,make,8,4.5,12,-x,5.5,8,yes,clearance,,,,67,Z drive block
-239,37,Z motor plate,16,make,8,4.5,52,-x,5.5,8,yes,clearance,,,,68,Z drive block
-240,37,Z motor plate,16,make,8,71.5,12,-x,5.5,8,yes,clearance,,,,69,Z drive block
-241,37,Z motor plate,16,make,8,71.5,52,-x,5.5,8,yes,clearance,,,,70,Z drive block
-242,38,Z motor,,"bought, must have it",20,4.63,4.63,+x,4.2,7,no,thread,M5,7,,75,Z motor plate
-243,38,Z motor,,"bought, must have it",20,4.63,51.77,+x,4.2,7,no,thread,M5,7,,76,Z motor plate
-244,38,Z motor,,"bought, must have it",20,51.77,4.63,+x,4.2,7,no,thread,M5,7,,77,Z motor plate
-245,38,Z motor,,"bought, must have it",20,51.77,51.77,+x,4.2,7,no,thread,M5,7,,78,Z motor plate
-246,43,Z bearing cover,17,make,0,6.5,5,+x,6.5,3,no,counterbore,,,,79,Z drive block
-247,43,Z bearing cover,17,make,3,6.5,5,+x,3.4,2,yes,clearance,,,,79,Z drive block
-248,43,Z bearing cover,17,make,0,6.5,35,+x,6.5,3,no,counterbore,,,,80,Z drive block
-249,43,Z bearing cover,17,make,3,6.5,35,+x,3.4,2,yes,clearance,,,,80,Z drive block
-250,43,Z bearing cover,17,make,0,33.5,5,+x,6.5,3,no,counterbore,,,,81,Z drive block
-251,43,Z bearing cover,17,make,3,33.5,5,+x,3.4,2,yes,clearance,,,,81,Z drive block
-252,43,Z bearing cover,17,make,0,33.5,35,+x,6.5,3,no,counterbore,,,,82,Z drive block
-253,43,Z bearing cover,17,make,3,33.5,35,+x,3.4,2,yes,clearance,,,,82,Z drive block
-254,43,Z bearing cover,17,make,0,20,20,+x,24,5.5,yes,bore,,,,,
-255,45,Carriage,18,make,21,29,14.2,-z,5.5,14.2,yes,clearance,,,,83,Z block
-256,45,Carriage,18,make,21,29,20,-z,10,5.8,no,counterbore,,,,83,Z block
-257,45,Carriage,18,make,21,61,14.2,-z,5.5,14.2,yes,clearance,,,,84,Z block
-258,45,Carriage,18,make,21,61,20,-z,10,5.8,no,counterbore,,,,84,Z block
-259,45,Carriage,18,make,21,279,14.2,-z,5.5,14.2,yes,clearance,,,,91,Z block 3
-260,45,Carriage,18,make,21,279,20,-z,10,5.8,no,counterbore,,,,91,Z block 3
-261,45,Carriage,18,make,21,311,14.2,-z,5.5,14.2,yes,clearance,,,,92,Z block 3
-262,45,Carriage,18,make,21,311,20,-z,10,5.8,no,counterbore,,,,92,Z block 3
-263,45,Carriage,18,make,44,80,20,-z,3.3,8.7,no,thread,M4,7.3,,111,Cross rail
-264,45,Carriage,18,make,44,140,20,-z,3.3,8.7,no,thread,M4,7.3,,112,Cross rail
-265,45,Carriage,18,make,44,200,20,-z,3.3,8.7,no,thread,M4,7.3,,113,Cross rail
-266,45,Carriage,18,make,44,260,20,-z,3.3,8.7,no,thread,M4,7.3,,114,Cross rail
-267,45,Carriage,18,make,44,320,20,-z,3.3,8.7,no,thread,M4,7.3,,115,Cross rail
-268,45,Carriage,18,make,44,380,20,-z,3.3,8.7,no,thread,M4,7.3,,116,Cross rail
-269,45,Carriage,18,make,44,440,20,-z,3.3,8.7,no,thread,M4,7.3,,117,Cross rail
-270,45,Carriage,18,make,57,29,14.2,-z,5.5,14.2,yes,clearance,,,,85,Z block
-271,45,Carriage,18,make,57,29,20,-z,10,5.8,no,counterbore,,,,85,Z block
-272,45,Carriage,18,make,57,61,14.2,-z,5.5,14.2,yes,clearance,,,,86,Z block
-273,45,Carriage,18,make,57,61,20,-z,10,5.8,no,counterbore,,,,86,Z block
-274,45,Carriage,18,make,57,279,14.2,-z,5.5,14.2,yes,clearance,,,,93,Z block 3
-275,45,Carriage,18,make,57,279,20,-z,10,5.8,no,counterbore,,,,93,Z block 3
-276,45,Carriage,18,make,57,311,14.2,-z,5.5,14.2,yes,clearance,,,,94,Z block 3
-277,45,Carriage,18,make,57,311,20,-z,10,5.8,no,counterbore,,,,94,Z block 3
-278,45,Carriage,18,make,96,37.2,0,+z,8,1,no,counterbore,,,,145,X motor plate
-279,45,Carriage,18,make,96,37.2,1,+z,4.5,5,yes,clearance,,,,145,X motor plate
-280,45,Carriage,18,make,97,79,0,+z,8,2,no,counterbore,,,,147,X bearing housing
-281,45,Carriage,18,make,97,79,2,+z,4.5,18,yes,clearance,,,,147,X bearing housing
-282,45,Carriage,18,make,112,150,14,-z,5.5,14,yes,clearance,,,,99,Z nut housing
-283,45,Carriage,18,make,112,150,20,-z,10,6,no,counterbore,,,,99,Z nut housing
-284,45,Carriage,18,make,112,190,14,-z,5.5,14,yes,clearance,,,,100,Z nut housing
-285,45,Carriage,18,make,112,190,20,-z,10,6,no,counterbore,,,,100,Z nut housing
-286,45,Carriage,18,make,116,347,12,-z,4.5,12,yes,clearance,,,,109,Scale arm
-287,45,Carriage,18,make,116,347,20,-z,8,8,no,counterbore,,,,109,Scale arm
-288,45,Carriage,18,make,131,79,0,+z,8,2,no,counterbore,,,,148,X bearing housing
-289,45,Carriage,18,make,131,79,2,+z,4.5,18,yes,clearance,,,,148,X bearing housing
-290,45,Carriage,18,make,132,37.2,0,+z,8,1,no,counterbore,,,,146,X motor plate
-291,45,Carriage,18,make,132,37.2,1,+z,4.5,5,yes,clearance,,,,146,X motor plate
-292,45,Carriage,18,make,132,150,14,-z,5.5,14,yes,clearance,,,,101,Z nut housing
-293,45,Carriage,18,make,132,150,20,-z,10,6,no,counterbore,,,,101,Z nut housing
-294,45,Carriage,18,make,132,190,14,-z,5.5,14,yes,clearance,,,,102,Z nut housing
-295,45,Carriage,18,make,132,190,20,-z,10,6,no,counterbore,,,,102,Z nut housing
-296,45,Carriage,18,make,171,29,14.2,-z,5.5,14.2,yes,clearance,,,,87,Z block 2
-297,45,Carriage,18,make,171,29,20,-z,10,5.8,no,counterbore,,,,87,Z block 2
-298,45,Carriage,18,make,171,61,14.2,-z,5.5,14.2,yes,clearance,,,,88,Z block 2
-299,45,Carriage,18,make,171,61,20,-z,10,5.8,no,counterbore,,,,88,Z block 2
-300,45,Carriage,18,make,171,279,14.2,-z,5.5,14.2,yes,clearance,,,,95,Z block 4
-301,45,Carriage,18,make,171,279,20,-z,10,5.8,no,counterbore,,,,95,Z block 4
-302,45,Carriage,18,make,171,311,14.2,-z,5.5,14.2,yes,clearance,,,,96,Z block 4
-303,45,Carriage,18,make,171,311,20,-z,10,5.8,no,counterbore,,,,96,Z block 4
-304,45,Carriage,18,make,174,347,12,-z,4.5,12,yes,clearance,,,,110,Scale arm
-305,45,Carriage,18,make,174,347,20,-z,8,8,no,counterbore,,,,110,Scale arm
-306,45,Carriage,18,make,195,365,0,+z,5,13,no,thread,M6,11,,197,Rest arm
-307,45,Carriage,18,make,195,405,0,+z,5,13,no,thread,M6,11,,198,Rest arm
-308,45,Carriage,18,make,195,455,0,+z,5,13,no,thread,M6,11,,199,Rest arm
-309,45,Carriage,18,make,204,80,20,-z,3.3,8.7,no,thread,M4,7.3,,126,Cross rail 2
-310,45,Carriage,18,make,204,140,20,-z,3.3,8.7,no,thread,M4,7.3,,127,Cross rail 2
-311,45,Carriage,18,make,204,200,20,-z,3.3,8.7,no,thread,M4,7.3,,128,Cross rail 2
-312,45,Carriage,18,make,204,260,20,-z,3.3,8.7,no,thread,M4,7.3,,129,Cross rail 2
-313,45,Carriage,18,make,204,320,20,-z,3.3,8.7,no,thread,M4,7.3,,130,Cross rail 2
-314,45,Carriage,18,make,204,380,20,-z,3.3,8.7,no,thread,M4,7.3,,131,Cross rail 2
-315,45,Carriage,18,make,204,440,20,-z,3.3,8.7,no,thread,M4,7.3,,132,Cross rail 2
-316,45,Carriage,18,make,207,29,14.2,-z,5.5,14.2,yes,clearance,,,,89,Z block 2
-317,45,Carriage,18,make,207,29,20,-z,10,5.8,no,counterbore,,,,89,Z block 2
-318,45,Carriage,18,make,207,61,14.2,-z,5.5,14.2,yes,clearance,,,,90,Z block 2
-319,45,Carriage,18,make,207,61,20,-z,10,5.8,no,counterbore,,,,90,Z block 2
-320,45,Carriage,18,make,207,279,14.2,-z,5.5,14.2,yes,clearance,,,,97,Z block 4
-321,45,Carriage,18,make,207,279,20,-z,10,5.8,no,counterbore,,,,97,Z block 4
-322,45,Carriage,18,make,207,311,14.2,-z,5.5,14.2,yes,clearance,,,,98,Z block 4
-323,45,Carriage,18,make,207,311,20,-z,10,5.8,no,counterbore,,,,98,Z block 4
-324,46,Z block,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,83,Carriage
-325,46,Z block,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,84,Carriage
-326,46,Z block,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,85,Carriage
-327,46,Z block,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,86,Carriage
-328,47,Z block 2,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,87,Carriage
-329,47,Z block 2,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,88,Carriage
-330,47,Z block 2,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,89,Carriage
-331,47,Z block 2,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,90,Carriage
-332,48,Z block 3,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,91,Carriage
-333,48,Z block 3,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,92,Carriage
-334,48,Z block 3,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,93,Carriage
-335,48,Z block 3,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,94,Carriage
-336,49,Z block 4,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,95,Carriage
-337,49,Z block 4,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,96,Carriage
-338,49,Z block 4,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,97,Carriage
-339,49,Z block 4,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,98,Carriage
-340,50,Z nut housing,19,make,0,26,22,+x,28.4,36,yes,bore,,,,,"free for Z nut, 0.4 play"
-341,50,Z nut housing,19,make,36,7,22,-x,4.2,22.6,no,thread,M5,21,,103,Z nut
-342,50,Z nut housing,19,make,36,45,22,-x,4.2,22.6,no,thread,M5,21,,104,Z nut
-343,50,Z nut housing,19,make,8,6,47,-z,4.2,18.6,no,thread,M5,17,,99,Carriage
-344,50,Z nut housing,19,make,8,46,47,-z,4.2,18.6,no,thread,M5,17,,100,Carriage
-345,50,Z nut housing,19,make,28,6,47,-z,4.2,18.6,no,thread,M5,17,,101,Carriage
-346,50,Z nut housing,19,make,28,46,47,-z,4.2,18.6,no,thread,M5,17,,102,Carriage
-347,51,Z nut,,"bought, must have it",41,5,20,-x,5.5,5,yes,clearance,,,,103,Z nut housing
-348,51,Z nut,,"bought, must have it",46,5,20,-x,10,5,no,counterbore,,,,103,Z nut housing
-349,51,Z nut,,"bought, must have it",41,43,20,-x,5.5,5,yes,clearance,,,,104,Z nut housing
-350,51,Z nut,,"bought, must have it",46,43,20,-x,10,5,no,counterbore,,,,104,Z nut housing
-351,52,Glass scale,,"bought, must have it",8,24,15.9,-y,4.5,24,yes,clearance,,,,105,Bed
-352,52,Glass scale,,"bought, must have it",8,25,15.9,-y,8,1,no,counterbore,,,,105,Bed
-353,52,Glass scale,,"bought, must have it",868,24,15.9,-y,4.5,24,yes,clearance,,,,106,Bed
-354,52,Glass scale,,"bought, must have it",868,25,15.9,-y,8,1,no,counterbore,,,,106,Bed
-355,53,Reading head,,"bought, must have it",7,21,15.4,-y,3.3,12,no,thread,M4,12,,107,Scale arm
-356,53,Reading head,,"bought, must have it",75,21,15.4,-y,3.3,12,no,thread,M4,12,,108,Scale arm
-357,54,Scale arm,20,make,7,4,12.9,-y,4.5,4,yes,clearance,,,,107,Reading head
-358,54,Scale arm,20,make,7,8,12.9,-y,8,4,no,counterbore,,,,107,Reading head
-359,54,Scale arm,20,make,75,4,12.9,-y,4.5,4,yes,clearance,,,,108,Reading head
-360,54,Scale arm,20,make,75,8,12.9,-y,8,4,no,counterbore,,,,108,Reading head
-361,54,Scale arm,20,make,10,4,74,-z,3.3,15.4,no,thread,M4,14,,109,Carriage
-362,54,Scale arm,20,make,68,4,74,-z,3.3,15.4,no,thread,M4,14,,110,Carriage
-363,55,Cross slide,21,make,6,18,11.5,-z,4.5,11.5,yes,clearance,,,,118,Cross block
-364,55,Cross slide,21,make,6,18,16,-z,8,4.5,no,counterbore,,,,118,Cross block
-365,55,Cross slide,21,make,6,44,11.5,-z,4.5,11.5,yes,clearance,,,,119,Cross block
-366,55,Cross slide,21,make,6,44,16,-z,8,4.5,no,counterbore,,,,119,Cross block
-367,55,Cross slide,21,make,6,122,11.5,-z,4.5,11.5,yes,clearance,,,,122,Cross block 2
-368,55,Cross slide,21,make,6,122,16,-z,8,4.5,no,counterbore,,,,122,Cross block 2
-369,55,Cross slide,21,make,6,148,11.5,-z,4.5,11.5,yes,clearance,,,,123,Cross block 2
-370,55,Cross slide,21,make,6,148,16,-z,8,4.5,no,counterbore,,,,123,Cross block 2
-371,55,Cross slide,21,make,20,141,0,+z,10,5,no,counterbore,,,,181,Turret housing
-372,55,Cross slide,21,make,20,141,5,+z,5.5,11,yes,clearance,,,,181,Turret housing
-373,55,Cross slide,21,make,20,158,0,+z,10,5,no,counterbore,,,,182,Turret housing
-374,55,Cross slide,21,make,20,158,5,+z,5.5,11,yes,clearance,,,,182,Turret housing
-375,55,Cross slide,21,make,21,131.5,0,+z,8,4,no,counterbore,,,,191,Turret motor plate
-376,55,Cross slide,21,make,21,131.5,4,+z,4.5,12,yes,clearance,,,,191,Turret motor plate
-377,55,Cross slide,21,make,32,18,11.5,-z,4.5,11.5,yes,clearance,,,,120,Cross block
-378,55,Cross slide,21,make,32,18,16,-z,8,4.5,no,counterbore,,,,120,Cross block
-379,55,Cross slide,21,make,32,44,11.5,-z,4.5,11.5,yes,clearance,,,,121,Cross block
-380,55,Cross slide,21,make,32,44,16,-z,8,4.5,no,counterbore,,,,121,Cross block
-381,55,Cross slide,21,make,32,122,11.5,-z,4.5,11.5,yes,clearance,,,,124,Cross block 2
-382,55,Cross slide,21,make,32,122,16,-z,8,4.5,no,counterbore,,,,124,Cross block 2
-383,55,Cross slide,21,make,32,148,11.5,-z,4.5,11.5,yes,clearance,,,,125,Cross block 2
-384,55,Cross slide,21,make,32,148,16,-z,8,4.5,no,counterbore,,,,125,Cross block 2
-385,55,Cross slide,21,make,53,131.5,0,+z,8,4,no,counterbore,,,,192,Turret motor plate
-386,55,Cross slide,21,make,53,131.5,4,+z,4.5,12,yes,clearance,,,,192,Turret motor plate
-387,55,Cross slide,21,make,65.5,127,0,+z,10,5,no,counterbore,,,,183,Turret housing
-388,55,Cross slide,21,make,65.5,127,5,+z,5.5,11,yes,clearance,,,,183,Turret housing
-389,55,Cross slide,21,make,65.5,141,0,+z,10,5,no,counterbore,,,,184,Turret housing
-390,55,Cross slide,21,make,65.5,141,5,+z,5.5,11,yes,clearance,,,,184,Turret housing
-391,55,Cross slide,21,make,73,62,0,+z,4.2,16,yes,thread,M5,16,,149,X nut housing
-392,55,Cross slide,21,make,73,72.5,0,+z,4.2,16,yes,thread,M5,16,,150,X nut housing
-393,55,Cross slide,21,make,86,76,0,+z,11,6,no,counterbore,,,,155,Tilt housing
-394,55,Cross slide,21,make,86,76,6,+z,6.6,10,yes,clearance,,,,155,Tilt housing
-395,55,Cross slide,21,make,86,142,0,+z,11,6,no,counterbore,,,,156,Tilt housing
-396,55,Cross slide,21,make,86,142,6,+z,6.6,10,yes,clearance,,,,156,Tilt housing
-397,55,Cross slide,21,make,105,62,0,+z,4.2,16,yes,thread,M5,16,,151,X nut housing
-398,55,Cross slide,21,make,105,72.5,0,+z,4.2,16,yes,thread,M5,16,,152,X nut housing
-399,55,Cross slide,21,make,152,76,0,+z,11,6,no,counterbore,,,,157,Tilt housing
-400,55,Cross slide,21,make,152,76,6,+z,6.6,10,yes,clearance,,,,157,Tilt housing
-401,55,Cross slide,21,make,152,142,0,+z,11,6,no,counterbore,,,,158,Tilt housing
-402,55,Cross slide,21,make,152,142,6,+z,6.6,10,yes,clearance,,,,158,Tilt housing
-403,55,Cross slide,21,make,166,18,11.5,-z,4.5,11.5,yes,clearance,,,,133,Cross block 3
-404,55,Cross slide,21,make,166,18,16,-z,8,4.5,no,counterbore,,,,133,Cross block 3
-405,55,Cross slide,21,make,166,44,11.5,-z,4.5,11.5,yes,clearance,,,,134,Cross block 3
-406,55,Cross slide,21,make,166,44,16,-z,8,4.5,no,counterbore,,,,134,Cross block 3
-407,55,Cross slide,21,make,166,122,11.5,-z,4.5,11.5,yes,clearance,,,,137,Cross block 4
-408,55,Cross slide,21,make,166,122,16,-z,8,4.5,no,counterbore,,,,137,Cross block 4
-409,55,Cross slide,21,make,166,148,11.5,-z,4.5,11.5,yes,clearance,,,,138,Cross block 4
-410,55,Cross slide,21,make,166,148,16,-z,8,4.5,no,counterbore,,,,138,Cross block 4
-411,55,Cross slide,21,make,192,18,11.5,-z,4.5,11.5,yes,clearance,,,,135,Cross block 3
-412,55,Cross slide,21,make,192,18,16,-z,8,4.5,no,counterbore,,,,135,Cross block 3
-413,55,Cross slide,21,make,192,44,11.5,-z,4.5,11.5,yes,clearance,,,,136,Cross block 3
-414,55,Cross slide,21,make,192,44,16,-z,8,4.5,no,counterbore,,,,136,Cross block 3
-415,55,Cross slide,21,make,192,122,11.5,-z,4.5,11.5,yes,clearance,,,,139,Cross block 4
-416,55,Cross slide,21,make,192,122,16,-z,8,4.5,no,counterbore,,,,139,Cross block 4
-417,55,Cross slide,21,make,192,148,11.5,-z,4.5,11.5,yes,clearance,,,,140,Cross block 4
-418,55,Cross slide,21,make,192,148,16,-z,8,4.5,no,counterbore,,,,140,Cross block 4
-419,56,Cross rail,,"bought, must have it",7.5,27,9.7,-z,4.5,9.7,yes,clearance,,,,111,Carriage
-420,56,Cross rail,,"bought, must have it",7.5,27,15,-z,8,5.3,no,counterbore,,,,111,Carriage
-421,56,Cross rail,,"bought, must have it",7.5,87,9.7,-z,4.5,9.7,yes,clearance,,,,112,Carriage
-422,56,Cross rail,,"bought, must have it",7.5,87,15,-z,8,5.3,no,counterbore,,,,112,Carriage
-423,56,Cross rail,,"bought, must have it",7.5,147,9.7,-z,4.5,9.7,yes,clearance,,,,113,Carriage
-424,56,Cross rail,,"bought, must have it",7.5,147,15,-z,8,5.3,no,counterbore,,,,113,Carriage
-425,56,Cross rail,,"bought, must have it",7.5,207,9.7,-z,4.5,9.7,yes,clearance,,,,114,Carriage
-426,56,Cross rail,,"bought, must have it",7.5,207,15,-z,8,5.3,no,counterbore,,,,114,Carriage
-427,56,Cross rail,,"bought, must have it",7.5,267,9.7,-z,4.5,9.7,yes,clearance,,,,115,Carriage
-428,56,Cross rail,,"bought, must have it",7.5,267,15,-z,8,5.3,no,counterbore,,,,115,Carriage
-429,56,Cross rail,,"bought, must have it",7.5,327,9.7,-z,4.5,9.7,yes,clearance,,,,116,Carriage
-430,56,Cross rail,,"bought, must have it",7.5,327,15,-z,8,5.3,no,counterbore,,,,116,Carriage
-431,56,Cross rail,,"bought, must have it",7.5,387,9.7,-z,4.5,9.7,yes,clearance,,,,117,Carriage
-432,56,Cross rail,,"bought, must have it",7.5,387,15,-z,8,5.3,no,counterbore,,,,117,Carriage
-433,57,Cross block,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,118,Cross slide
-434,57,Cross block,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,119,Cross slide
-435,57,Cross block,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,120,Cross slide
-436,57,Cross block,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,121,Cross slide
-437,58,Cross block 2,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,122,Cross slide
-438,58,Cross block 2,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,123,Cross slide
-439,58,Cross block 2,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,124,Cross slide
-440,58,Cross block 2,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,125,Cross slide
-441,59,Cross rail 2,,"bought, must have it",7.5,27,9.7,-z,4.5,9.7,yes,clearance,,,,126,Carriage
-442,59,Cross rail 2,,"bought, must have it",7.5,27,15,-z,8,5.3,no,counterbore,,,,126,Carriage
-443,59,Cross rail 2,,"bought, must have it",7.5,87,9.7,-z,4.5,9.7,yes,clearance,,,,127,Carriage
-444,59,Cross rail 2,,"bought, must have it",7.5,87,15,-z,8,5.3,no,counterbore,,,,127,Carriage
-445,59,Cross rail 2,,"bought, must have it",7.5,147,9.7,-z,4.5,9.7,yes,clearance,,,,128,Carriage
-446,59,Cross rail 2,,"bought, must have it",7.5,147,15,-z,8,5.3,no,counterbore,,,,128,Carriage
-447,59,Cross rail 2,,"bought, must have it",7.5,207,9.7,-z,4.5,9.7,yes,clearance,,,,129,Carriage
-448,59,Cross rail 2,,"bought, must have it",7.5,207,15,-z,8,5.3,no,counterbore,,,,129,Carriage
-449,59,Cross rail 2,,"bought, must have it",7.5,267,9.7,-z,4.5,9.7,yes,clearance,,,,130,Carriage
-450,59,Cross rail 2,,"bought, must have it",7.5,267,15,-z,8,5.3,no,counterbore,,,,130,Carriage
-451,59,Cross rail 2,,"bought, must have it",7.5,327,9.7,-z,4.5,9.7,yes,clearance,,,,131,Carriage
-452,59,Cross rail 2,,"bought, must have it",7.5,327,15,-z,8,5.3,no,counterbore,,,,131,Carriage
-453,59,Cross rail 2,,"bought, must have it",7.5,387,9.7,-z,4.5,9.7,yes,clearance,,,,132,Carriage
-454,59,Cross rail 2,,"bought, must have it",7.5,387,15,-z,8,5.3,no,counterbore,,,,132,Carriage
-455,60,Cross block 3,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,133,Cross slide
-456,60,Cross block 3,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,134,Cross slide
-457,60,Cross block 3,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,135,Cross slide
-458,60,Cross block 3,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,136,Cross slide
-459,61,Cross block 4,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,137,Cross slide
-460,61,Cross block 4,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,138,Cross slide
-461,61,Cross block 4,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,139,Cross slide
-462,61,Cross block 4,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,140,Cross slide
-463,62,X motor,,"bought, must have it",5.7,51,5.7,-y,2.5,4.2,no,thread,M3,4.2,,141,X motor plate
-464,62,X motor,,"bought, must have it",5.7,51,36.7,-y,2.5,4.2,no,thread,M3,4.2,,142,X motor plate
-465,62,X motor,,"bought, must have it",36.7,51,5.7,-y,2.5,4.2,no,thread,M3,4.2,,143,X motor plate
-466,62,X motor,,"bought, must have it",36.7,51,36.7,-y,2.5,4.2,no,thread,M3,4.2,,144,X motor plate
-467,63,X motor plate,22,make,6.5,5.8,12.5,-y,3.4,5.8,yes,clearance,,,,141,X motor
-468,63,X motor plate,22,make,6.5,8,12.5,-y,6.5,2.2,no,counterbore,,,,141,X motor
-469,63,X motor plate,22,make,6.5,5.8,43.5,-y,3.4,5.8,yes,clearance,,,,142,X motor
-470,63,X motor plate,22,make,6.5,8,43.5,-y,6.5,2.2,no,counterbore,,,,142,X motor
-471,63,X motor plate,22,make,22,0,28,+y,22.4,8,yes,bore,,,,,the collar of X motor goes in
-472,63,X motor plate,22,make,37.5,5.8,12.5,-y,3.4,5.8,yes,clearance,,,,143,X motor
-473,63,X motor plate,22,make,37.5,8,12.5,-y,6.5,2.2,no,counterbore,,,,143,X motor
-474,63,X motor plate,22,make,37.5,5.8,43.5,-y,3.4,5.8,yes,clearance,,,,144,X motor
-475,63,X motor plate,22,make,37.5,8,43.5,-y,6.5,2.2,no,counterbore,,,,144,X motor
-476,63,X motor plate,22,make,4,3.2,0,+z,3.3,9.4,no,thread,M4,8,,145,Carriage
-477,63,X motor plate,22,make,40,3.2,0,+z,3.3,9.4,no,thread,M4,8,,146,Carriage
-478,64,X bearing housing,23,make,24,0,14,+y,10,2,no,bore,,,,,"free for X screw, 2 play"
-479,64,X bearing housing,23,make,24,2,14,+y,16,14,no,bore,,,N7,,X bearing
-480,64,X bearing housing,23,make,7,8,0,+z,3.3,9.4,no,thread,M4,8,,147,Carriage
-481,64,X bearing housing,23,make,41,8,0,+z,3.3,9.4,no,thread,M4,8,,148,Carriage
-482,68,X nut housing,24,make,7.5,32,4,-y,3.3,10.4,no,thread,M4,9,,153,X nut
-483,68,X nut housing,24,make,23,0,12,+y,22.4,32,yes,bore,,,,,"free for X nut, 0.4 play"
-484,68,X nut housing,24,make,38.5,32,4,-y,3.3,10.4,no,thread,M4,9,,154,X nut
-485,68,X nut housing,24,make,7,6,0,+z,10,5,no,counterbore,,,,149,Cross slide
-486,68,X nut housing,24,make,7,6,5,+z,5.5,21,yes,clearance,,,,149,Cross slide
-487,68,X nut housing,24,make,7,16.5,0,+z,10,5,no,counterbore,,,,150,Cross slide
-488,68,X nut housing,24,make,7,16.5,5,+z,5.5,21,yes,clearance,,,,150,Cross slide
-489,68,X nut housing,24,make,39,6,0,+z,10,5,no,counterbore,,,,151,Cross slide
-490,68,X nut housing,24,make,39,6,5,+z,5.5,21,yes,clearance,,,,151,Cross slide
-491,68,X nut housing,24,make,39,16.5,0,+z,10,5,no,counterbore,,,,152,Cross slide
-492,68,X nut housing,24,make,39,16.5,5,+z,5.5,21,yes,clearance,,,,152,Cross slide
-493,69,X nut,,"bought, must have it",4.5,45,4,-y,4.5,8,yes,clearance,,,,153,X nut housing
-494,69,X nut,,"bought, must have it",35.5,45,4,-y,4.5,8,yes,clearance,,,,154,X nut housing
-495,70,Tilt housing,25,make,90,10,12,-x,3.3,12.4,no,thread,M4,11,,159,Tilt motor plate
-496,70,Tilt housing,25,make,90,10,38,-x,3.3,12.4,no,thread,M4,11,,160,Tilt motor plate
-497,70,Tilt housing,25,make,90,10,64,-x,3.3,12.4,no,thread,M4,11,,161,Tilt motor plate
-498,70,Tilt housing,25,make,45,0,30,+y,47,13,no,bore,,,N7,,Tilt bearing
-499,70,Tilt housing,25,make,45,13,30,+y,30,68,no,bore,,,,,
-500,70,Tilt housing,25,make,45,81,30,+y,47,13,no,bore,,,N7,,Tilt bearing 2
-501,70,Tilt housing,25,make,6,85.5,72,-z,3.3,12.4,no,thread,M4,11,,166,Nozzle holder
-502,70,Tilt housing,25,make,12,16,0,+z,5,18,no,thread,M6,16,,155,Cross slide
-503,70,Tilt housing,25,make,12,82,0,+z,5,18,no,thread,M6,16,,156,Cross slide
-504,70,Tilt housing,25,make,16,85.5,72,-z,3.3,12.4,no,thread,M4,11,,167,Nozzle holder
-505,70,Tilt housing,25,make,78,16,0,+z,5,18,no,thread,M6,16,,157,Cross slide
-506,70,Tilt housing,25,make,78,82,0,+z,5,18,no,thread,M6,16,,158,Cross slide
-507,71,Tilt shaft,26,make,12.5,122,12.5,-y,6.8,21.5,no,thread,M8,19,,168,Spindle arm
-508,75,Tilt motor plate,27,make,0,7.5,42.7,+x,6.5,3,no,counterbore,,,,162,Tilt motor
-509,75,Tilt motor plate,27,make,3,7.5,42.7,+x,3.4,5,yes,clearance,,,,162,Tilt motor
-510,75,Tilt motor plate,27,make,0,7.5,73.7,+x,6.5,3,no,counterbore,,,,163,Tilt motor
-511,75,Tilt motor plate,27,make,3,7.5,73.7,+x,3.4,5,yes,clearance,,,,163,Tilt motor
-512,75,Tilt motor plate,27,make,0,38.5,42.7,+x,6.5,3,no,counterbore,,,,164,Tilt motor
-513,75,Tilt motor plate,27,make,3,38.5,42.7,+x,3.4,5,yes,clearance,,,,164,Tilt motor
-514,75,Tilt motor plate,27,make,0,38.5,73.7,+x,6.5,3,no,counterbore,,,,165,Tilt motor
-515,75,Tilt motor plate,27,make,3,38.5,73.7,+x,3.4,5,yes,clearance,,,,165,Tilt motor
-516,75,Tilt motor plate,27,make,0,23,58.2,+x,22.4,8,yes,bore,,,,,the collar of Tilt motor goes in
-517,75,Tilt motor plate,27,make,6,51,11,-x,4.5,6,yes,clearance,,,,159,Tilt housing
-518,75,Tilt motor plate,27,make,8,51,11,-x,8,2,no,counterbore,,,,159,Tilt housing
-519,75,Tilt motor plate,27,make,6,51,37,-x,4.5,6,yes,clearance,,,,160,Tilt housing
-520,75,Tilt motor plate,27,make,8,51,37,-x,8,2,no,counterbore,,,,160,Tilt housing
-521,75,Tilt motor plate,27,make,6,51,63,-x,4.5,6,yes,clearance,,,,161,Tilt housing
-522,75,Tilt motor plate,27,make,8,51,63,-x,8,2,no,counterbore,,,,161,Tilt housing
-523,76,Tilt motor,,"bought, must have it",21,5.7,5.7,+x,2.5,5,no,thread,M3,5,,162,Tilt motor plate
-524,76,Tilt motor,,"bought, must have it",21,5.7,36.7,+x,2.5,5,no,thread,M3,5,,163,Tilt motor plate
-525,76,Tilt motor,,"bought, must have it",21,36.7,5.7,+x,2.5,5,no,thread,M3,5,,164,Tilt motor plate
-526,76,Tilt motor,,"bought, must have it",21,36.7,36.7,+x,2.5,5,no,thread,M3,5,,165,Tilt motor plate
-527,78,Nozzle holder,28,make,8,0,20,+y,8,17,yes,bore,,,,,
-528,78,Nozzle holder,28,make,31,8.5,6,-z,4.5,6,yes,clearance,,,,166,Tilt housing
-529,78,Nozzle holder,28,make,31,8.5,10,-z,8,4,no,counterbore,,,,166,Tilt housing
-530,78,Nozzle holder,28,make,41,8.5,6,-z,4.5,6,yes,clearance,,,,167,Tilt housing
-531,78,Nozzle holder,28,make,41,8.5,10,-z,8,4,no,counterbore,,,,167,Tilt housing
-532,80,Spindle arm,29,make,27,7,27,-y,9,7,yes,clearance,,,,168,Tilt shaft
-533,80,Spindle arm,29,make,27,13,27,-y,15,6,no,counterbore,,,,168,Tilt shaft
-534,80,Spindle arm,29,make,97,0,8,+y,6.6,13,yes,clearance,,,,169,Spindle clamp
-535,80,Spindle arm,29,make,97,0,57,+y,6.6,13,yes,clearance,,,,170,Spindle clamp
-536,80,Spindle arm,29,make,151,0,8,+y,6.6,13,yes,clearance,,,,173,Spindle clamp 2
-537,80,Spindle arm,29,make,151,0,57,+y,6.6,13,yes,clearance,,,,174,Spindle clamp 2
-538,80,Spindle arm,29,make,143.5,6.5,67,-z,3.3,10.4,no,thread,M4,9,,177,Cable arm
-539,80,Spindle arm,29,make,158.5,6.5,67,-z,3.3,10.4,no,thread,M4,9,,178,Cable arm
-540,81,Grinding spindle,30,make,0,37,37,+x,26,3,no,bore,,,,,"free for Wheel shaft, 1 play"
-541,81,Grinding spindle,30,make,3,37,37,+x,42,25.9,no,bore,,,H6,,Wheel bearing
-542,81,Grinding spindle,30,make,28.9,37,37,+x,60,73,no,bore,,,,,"free for Spindle motor, 0.4 play"
-543,81,Grinding spindle,30,make,101.9,37,37,+x,62,12.55,no,bore,,,N7,,Spindle rear plate
-544,81,Grinding spindle,30,make,114.45,37,37,+x,62,8.1,no,bore,,,N7,,Spindle rear plate
-545,81,Grinding spindle,30,make,122.55,37,37,+x,62,7.45,no,bore,,,N7,,Spindle rear plate
-546,81,Grinding spindle,30,make,118.5,17.2,17.2,0 -0.7071 -0.7071,8,12,yes,bore,,,H7,,Wheel speed sensor 1
-547,81,Grinding spindle,30,make,118.5,17.2,56.8,0 -0.7071 0.7071,8,12,yes,bore,,,H7,,Wheel speed sensor 2
-548,82,Spindle clamp,31,make,0,21,38,+x,3.3,11.4,no,thread,M4,10,,179,Small wheel switch
-549,82,Spindle clamp,31,make,0,21,60,+x,3.3,11.4,no,thread,M4,10,,180,Small wheel switch
-550,82,Spindle clamp,31,make,0,79,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
-551,82,Spindle clamp,31,make,12,0,29,+y,5,20,no,thread,M6,18,,169,Spindle arm
-552,82,Spindle clamp,31,make,12,0,78,+y,5,20,no,thread,M6,18,,170,Spindle arm
-553,82,Spindle clamp,31,make,12,79,6.5,-y,5,18,no,thread,M6,16,,171,Spindle strap
-554,82,Spindle clamp,31,make,12,79,89.5,-y,5,18,no,thread,M6,16,,172,Spindle strap
-555,83,Spindle strap,32,make,0,-0.2,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
-556,83,Spindle strap,32,make,12,34.8,6.5,-y,6.6,34.8,yes,clearance,,,,171,Spindle clamp
-557,83,Spindle strap,32,make,12,40.8,6.5,-y,11,6,no,counterbore,,,,171,Spindle clamp
-558,83,Spindle strap,32,make,12,34.8,89.5,-y,6.6,34.8,yes,clearance,,,,172,Spindle clamp
-559,83,Spindle strap,32,make,12,40.8,89.5,-y,11,6,no,counterbore,,,,172,Spindle clamp
-560,84,Spindle clamp 2,33,make,0,79,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
-561,84,Spindle clamp 2,33,make,12,0,29,+y,5,20,no,thread,M6,18,,173,Spindle arm
-562,84,Spindle clamp 2,33,make,12,0,78,+y,5,20,no,thread,M6,18,,174,Spindle arm
-563,84,Spindle clamp 2,33,make,12,79,6.5,-y,5,18,no,thread,M6,16,,175,Spindle strap 2
-564,84,Spindle clamp 2,33,make,12,79,89.5,-y,5,18,no,thread,M6,16,,176,Spindle strap 2
-565,85,Spindle strap 2,32,make,0,-0.2,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
-566,85,Spindle strap 2,32,make,12,34.8,6.5,-y,6.6,34.8,yes,clearance,,,,175,Spindle clamp 2
-567,85,Spindle strap 2,32,make,12,40.8,6.5,-y,11,6,no,counterbore,,,,175,Spindle clamp 2
-568,85,Spindle strap 2,32,make,12,34.8,89.5,-y,6.6,34.8,yes,clearance,,,,176,Spindle clamp 2
-569,85,Spindle strap 2,32,make,12,40.8,89.5,-y,11,6,no,counterbore,,,,176,Spindle clamp 2
-570,91,Spindle rear plate,35,make,0,31,31,+x,32,11,no,bore,,,G7,,Spindle rear bearing
-571,91,Spindle rear plate,35,make,11,31,31,+x,24,0.5,no,bore,,,,,
-572,91,Spindle rear plate,35,make,11.5,31,31,+x,52,0.95,no,bore,,,,,
-573,91,Spindle rear plate,35,make,12.45,31,31,+x,52,8.1,no,bore,,,,,
-574,91,Spindle rear plate,35,make,20.55,31,31,+x,52,0.95,no,bore,,,,,
-575,91,Spindle rear plate,35,make,16.5,14.03,14.03,0 -0.7071 -0.7071,8,9,yes,bore,,,H7,,Wheel speed sensor 1
-576,91,Spindle rear plate,35,make,16.5,14.03,47.97,0 -0.7071 0.7071,8,9,yes,bore,,,H7,,Wheel speed sensor 2
-577,93,Speed disc,36,make,0,18.03,22,+x,12,8,yes,bore,,,N7,,Wheel shaft
-578,97,Cable arm,38,make,4.5,178.5,12,-z,4.5,12,yes,clearance,,,,177,Spindle arm
-579,97,Cable arm,38,make,19.5,178.5,12,-z,4.5,12,yes,clearance,,,,178,Spindle arm
-580,98,Small wheel switch,,"bought, must have it",0,19,7,+x,8,6,no,counterbore,,,,179,Spindle clamp
-581,98,Small wheel switch,,"bought, must have it",6,19,7,+x,4.5,7,yes,clearance,,,,179,Spindle clamp
-582,98,Small wheel switch,,"bought, must have it",0,19,29,+x,8,6,no,counterbore,,,,180,Spindle clamp
-583,98,Small wheel switch,,"bought, must have it",6,19,29,+x,4.5,7,yes,clearance,,,,180,Spindle clamp
-584,99,Turret housing,39,make,0,18,8,+x,3.3,8.4,no,thread,M4,7,,185,Turret front plate
-585,99,Turret housing,39,make,0,18,48,+x,3.3,8.4,no,thread,M4,7,,186,Turret front plate
-586,99,Turret housing,39,make,0,66,8,+x,3.3,8.4,no,thread,M4,7,,187,Turret front plate
-587,99,Turret housing,39,make,0,66,48,+x,3.3,8.4,no,thread,M4,7,,188,Turret front plate
-588,99,Turret housing,39,make,0,42,30,+x,42,7,no,bore,,,N7,,Turret bearing
-589,99,Turret housing,39,make,7,42,30,+x,22,8,no,bore,,,,,"free for Turret shaft, 2 play"
-590,99,Turret housing,39,make,15,42,30,+x,46,4,no,bore,,,,,
-591,99,Turret housing,39,make,19,42,30,+x,46,1.5,no,bore,,,,,
-592,99,Turret housing,39,make,20.5,42,30,+x,46,5,no,bore,,,,,"free for Turret wheel, 2 play"
-593,99,Turret housing,39,make,25.5,42,30,+x,46,9.5,no,bore,,,,,"free for Turret wheel, 2 play"
-594,99,Turret housing,39,make,35,42,30,+x,48,15,no,bore,,,N7,,Turret bearing seat
-595,99,Turret housing,39,make,50,42,30,+x,48,13,no,bore,,,,,
-596,99,Turret housing,39,make,50,66,4.5,-x,2.5,10,no,thread,M3,9,,189,Slip ring tab
-597,99,Turret housing,39,make,50,66,55.5,-x,2.5,10,no,thread,M3,9,,190,Slip ring tab
-598,99,Turret housing,39,make,11,20,0,+z,4.2,16.6,no,thread,M5,15,,181,Cross slide
-599,99,Turret housing,39,make,11,37,0,+z,4.2,16.6,no,thread,M5,15,,182,Cross slide
-600,99,Turret housing,39,make,23,27,0,+z,5,9,no,bore,,,,,
-601,99,Turret housing,39,make,23,27,9,+z,5,5,no,bore,,,,,
-602,99,Turret housing,39,make,23,27,41,+z,5,10,no,bore,,,,,
-603,99,Turret housing,39,make,23,27,51,+z,5,0.5,no,bore,,,,,
-604,99,Turret housing,39,make,56.5,6,0,+z,4.2,11.6,no,thread,M5,10,,183,Cross slide
-605,99,Turret housing,39,make,56.5,20,0,+z,4.2,11.6,no,thread,M5,10,,184,Cross slide
-606,100,Turret bearing seat,40,make,0,24,24,+x,34,3,no,bore,,,,,
-607,100,Turret bearing seat,40,make,3,24,24,+x,42,12,no,bore,,,N7,,Turret bearing 2
-608,101,Turret front plate,41,make,0,21,8,+x,8,2,no,counterbore,,,,185,Turret housing
-609,101,Turret front plate,41,make,2,21,8,+x,4.5,4,yes,clearance,,,,185,Turret housing
-610,101,Turret front plate,41,make,0,21,48,+x,8,2,no,counterbore,,,,186,Turret housing
-611,101,Turret front plate,41,make,2,21,48,+x,4.5,4,yes,clearance,,,,186,Turret housing
-612,101,Turret front plate,41,make,0,69,8,+x,8,2,no,counterbore,,,,187,Turret housing
-613,101,Turret front plate,41,make,2,69,8,+x,4.5,4,yes,clearance,,,,187,Turret housing
-614,101,Turret front plate,41,make,0,69,48,+x,8,2,no,counterbore,,,,188,Turret housing
-615,101,Turret front plate,41,make,2,69,48,+x,4.5,4,yes,clearance,,,,188,Turret housing
-616,101,Turret front plate,41,make,0,45,30,+x,42,6,yes,bore,,,H7,,Turret bearing
-617,103,Turret disc,42,make,0,10,60,+x,11,40,yes,bore,,,H7,,Tool drill
-618,103,Turret disc,42,make,0,35,103.3,+x,11,40,yes,bore,,,H7,,Tool bore
-619,103,Turret disc,42,make,6,60,60,+x,6,4,no,bore,,,,,
-620,103,Turret disc,42,make,10,60,60,+x,6,30,no,bore,,,,,
-621,103,Turret disc,42,make,8,80,94.64,0 0.5 0.866,12,40,no,bore,,,H7,,Tool turn
-622,103,Turret disc,42,make,8,40,25.36,0 -0.5 -0.866,12,40,no,bore,,,H7,,Tool thread
-623,103,Turret disc,42,make,8,81,23.63,0 0.5 -0.866,12,34,no,bore,,,H7,,Touch probe
-624,103,Turret disc,42,make,8,60,60,0 0.5 -0.866,4,42,yes,bore,,,,,
-625,104,Turret shaft,43,make,0,10,10,+x,6,56.2,no,bore,,,,,
-626,104,Turret shaft,43,make,56.2,10,10,+x,12.3,17.2,no,bore,,,,,"free for Turret slip ring, 0.3 play"
-627,106,Slip ring tab,44,make,0,6,30,+x,44,15,no,bore,,,,,
-628,106,Slip ring tab,44,make,15,6,30,+x,7,2,no,bore,,,,,
-629,106,Slip ring tab,44,make,17,30,4.5,-x,3.4,17,yes,clearance,,,,189,Turret housing
-630,106,Slip ring tab,44,make,17,30,55.5,-x,3.4,17,yes,clearance,,,,190,Turret housing
-631,112,Turret motor plate,45,make,6.5,4,43.7,-y,3.4,4,yes,clearance,,,,193,Turret motor
-632,112,Turret motor plate,45,make,6.5,7,43.7,-y,6.5,3,no,counterbore,,,,193,Turret motor
-633,112,Turret motor plate,45,make,6.5,4,74.7,-y,3.4,4,yes,clearance,,,,194,Turret motor
-634,112,Turret motor plate,45,make,6.5,7,74.7,-y,6.5,3,no,counterbore,,,,194,Turret motor
-635,112,Turret motor plate,45,make,22,0,59.2,+y,22.4,7,yes,bore,,,,,the collar of Turret motor goes in
-636,112,Turret motor plate,45,make,37.5,4,43.7,-y,3.4,4,yes,clearance,,,,195,Turret motor
-637,112,Turret motor plate,45,make,37.5,7,43.7,-y,6.5,3,no,counterbore,,,,195,Turret motor
-638,112,Turret motor plate,45,make,37.5,4,74.7,-y,3.4,4,yes,clearance,,,,196,Turret motor
-639,112,Turret motor plate,45,make,37.5,7,74.7,-y,6.5,3,no,counterbore,,,,196,Turret motor
-640,112,Turret motor plate,45,make,6,3.5,0,+z,3.3,15.4,no,thread,M4,14,,191,Cross slide
-641,112,Turret motor plate,45,make,38,3.5,0,+z,3.3,15.4,no,thread,M4,14,,192,Cross slide
-642,113,Turret motor,,"bought, must have it",5.7,51,5.7,-y,2.5,6,no,thread,M3,6,,193,Turret motor plate
-643,113,Turret motor,,"bought, must have it",5.7,51,36.7,-y,2.5,6,no,thread,M3,6,,194,Turret motor plate
-644,113,Turret motor,,"bought, must have it",36.7,51,5.7,-y,2.5,6,no,thread,M3,6,,195,Turret motor plate
-645,113,Turret motor,,"bought, must have it",36.7,51,36.7,-y,2.5,6,no,thread,M3,6,,196,Turret motor plate
-646,121,Rest arm,46,make,5,20,0,+z,6.6,20,yes,clearance,,,,197,Carriage
-647,121,Rest arm,46,make,5,60,0,+z,6.6,20,yes,clearance,,,,198,Carriage
-648,121,Rest arm,46,make,5,110,0,+z,6.6,20,yes,clearance,,,,199,Carriage
-649,121,Rest arm,46,make,18,250,20,-z,4.2,18.6,no,thread,M5,17,,200,Rest base
-650,121,Rest arm,46,make,18,310,20,-z,4.2,18.6,no,thread,M5,17,,201,Rest base
-651,121,Rest arm,46,make,18,370,20,-z,4.2,18.6,no,thread,M5,17,,202,Rest base
-652,122,Rest base,47,make,24,0,6.5,+y,2.5,12,no,thread,M3,11,,218,Rest motor plate
-653,122,Rest base,47,make,76,0,6.5,+y,2.5,12,no,thread,M3,11,,219,Rest motor plate
-654,122,Rest base,47,make,14,15,14,-z,2.5,8.5,no,thread,M3,7.5,,203,Rest rail
-655,122,Rest base,47,make,14,40,14,-z,2.5,8.5,no,thread,M3,7.5,,204,Rest rail
-656,122,Rest base,47,make,14,65,14,-z,2.5,8.5,no,thread,M3,7.5,,205,Rest rail
-657,122,Rest base,47,make,14,90,14,-z,2.5,8.5,no,thread,M3,7.5,,206,Rest rail
-658,122,Rest base,47,make,14,115,14,-z,2.5,8.5,no,thread,M3,7.5,,207,Rest rail
-659,122,Rest base,47,make,14,140,14,-z,2.5,8.5,no,thread,M3,7.5,,208,Rest rail
-660,122,Rest base,47,make,14,165,14,-z,2.5,8.5,no,thread,M3,7.5,,209,Rest rail
-661,122,Rest base,47,make,84,15,9,-z,5.5,9,yes,clearance,,,,200,Rest arm
-662,122,Rest base,47,make,84,15,14,-z,10,5,no,counterbore,,,,200,Rest arm
-663,122,Rest base,47,make,84,75,9,-z,5.5,9,yes,clearance,,,,201,Rest arm
-664,122,Rest base,47,make,84,75,14,-z,10,5,no,counterbore,,,,201,Rest arm
-665,122,Rest base,47,make,84,135,9,-z,5.5,9,yes,clearance,,,,202,Rest arm
-666,122,Rest base,47,make,84,135,14,-z,10,5,no,counterbore,,,,202,Rest arm
-667,123,Rest rail,,"bought, must have it",6,14,3.5,-z,3.4,3.5,yes,clearance,,,,203,Rest base
-668,123,Rest rail,,"bought, must have it",6,14,8,-z,6.5,4.5,no,counterbore,,,,203,Rest base
-669,123,Rest rail,,"bought, must have it",6,39,3.5,-z,3.4,3.5,yes,clearance,,,,204,Rest base
-670,123,Rest rail,,"bought, must have it",6,39,8,-z,6.5,4.5,no,counterbore,,,,204,Rest base
-671,123,Rest rail,,"bought, must have it",6,64,3.5,-z,3.4,3.5,yes,clearance,,,,205,Rest base
-672,123,Rest rail,,"bought, must have it",6,64,8,-z,6.5,4.5,no,counterbore,,,,205,Rest base
-673,123,Rest rail,,"bought, must have it",6,89,3.5,-z,3.4,3.5,yes,clearance,,,,206,Rest base
-674,123,Rest rail,,"bought, must have it",6,89,8,-z,6.5,4.5,no,counterbore,,,,206,Rest base
-675,123,Rest rail,,"bought, must have it",6,114,3.5,-z,3.4,3.5,yes,clearance,,,,207,Rest base
-676,123,Rest rail,,"bought, must have it",6,114,8,-z,6.5,4.5,no,counterbore,,,,207,Rest base
-677,123,Rest rail,,"bought, must have it",6,139,3.5,-z,3.4,3.5,yes,clearance,,,,208,Rest base
-678,123,Rest rail,,"bought, must have it",6,139,8,-z,6.5,4.5,no,counterbore,,,,208,Rest base
-679,123,Rest rail,,"bought, must have it",6,164,3.5,-z,3.4,3.5,yes,clearance,,,,209,Rest base
-680,123,Rest rail,,"bought, must have it",6,164,8,-z,6.5,4.5,no,counterbore,,,,209,Rest base
-681,124,Rest block,,"bought, must have it",3.5,12.7,10,-z,2.5,3.4,no,thread,M3,3.4,,210,Rest slide
-682,124,Rest block,,"bought, must have it",3.5,32.7,10,-z,2.5,3.4,no,thread,M3,3.4,,211,Rest slide
-683,124,Rest block,,"bought, must have it",23.5,12.7,10,-z,2.5,3.4,no,thread,M3,3.4,,212,Rest slide
-684,124,Rest block,,"bought, must have it",23.5,32.7,10,-z,2.5,3.4,no,thread,M3,3.4,,213,Rest slide
-685,125,Rest slide,48,make,20.5,16,55,-y,4.5,16,yes,clearance,,,,214,Rest fork
-686,125,Rest slide,48,make,20.5,16,73,-y,4.5,16,yes,clearance,,,,215,Rest fork
-687,125,Rest slide,48,make,4.5,28.7,6.6,-z,3.4,6.6,yes,clearance,,,,210,Rest block
-688,125,Rest slide,48,make,4.5,28.7,10,-z,6.5,3.4,no,counterbore,,,,210,Rest block
-689,125,Rest slide,48,make,4.5,48.7,6.6,-z,3.4,6.6,yes,clearance,,,,211,Rest block
-690,125,Rest slide,48,make,4.5,48.7,10,-z,6.5,3.4,no,counterbore,,,,211,Rest block
-691,125,Rest slide,48,make,24.5,28.7,6.6,-z,3.4,6.6,yes,clearance,,,,212,Rest block
-692,125,Rest slide,48,make,24.5,28.7,10,-z,6.5,3.4,no,counterbore,,,,212,Rest block
-693,125,Rest slide,48,make,24.5,48.7,6.6,-z,3.4,6.6,yes,clearance,,,,213,Rest block
-694,125,Rest slide,48,make,24.5,48.7,10,-z,6.5,3.4,no,counterbore,,,,213,Rest block
-695,125,Rest slide,48,make,57,34,6,-z,3.4,6,yes,clearance,,,,216,Rest nut
-696,125,Rest slide,48,make,57,34,10,-z,6.5,4,no,counterbore,,,,216,Rest nut
-697,125,Rest slide,48,make,57,50,6,-z,3.4,6,yes,clearance,,,,217,Rest nut
-698,125,Rest slide,48,make,57,50,10,-z,6.5,4,no,counterbore,,,,217,Rest nut
-699,126,Rest fork,49,make,8,83,6,-y,3.3,16.4,no,thread,M4,15,,214,Rest slide
-700,126,Rest fork,49,make,8,83,24,-y,3.3,16.4,no,thread,M4,15,,215,Rest slide
-701,127,Rest nut,50,make,9,0,6,+y,8.2,28,yes,bore,,,,,"free for Rest screw, 0.2 play"
-702,127,Rest nut,50,make,15.5,4,12,-z,2.5,12,yes,thread,M3,12,,216,Rest slide
-703,127,Rest nut,50,make,15.5,20,12,-z,2.5,12,yes,thread,M3,12,,217,Rest slide
-704,128,Rest motor plate,51,make,4,0,6,+y,3.4,6,yes,clearance,,,,218,Rest base
-705,128,Rest motor plate,51,make,14.5,3,5,-y,3.4,3,yes,clearance,,,,220,Rest motor
-706,128,Rest motor plate,51,make,14.5,6,5,-y,6.5,3,no,counterbore,,,,220,Rest motor
-707,128,Rest motor plate,51,make,14.5,3,36,-y,3.4,3,yes,clearance,,,,221,Rest motor
-708,128,Rest motor plate,51,make,14.5,6,36,-y,6.5,3,no,counterbore,,,,221,Rest motor
-709,128,Rest motor plate,51,make,30,0,20.5,+y,22.4,6,yes,bore,,,,,the collar of Rest motor goes in
-710,128,Rest motor plate,51,make,45.5,3,5,-y,3.4,3,yes,clearance,,,,222,Rest motor
-711,128,Rest motor plate,51,make,45.5,6,5,-y,6.5,3,no,counterbore,,,,222,Rest motor
-712,128,Rest motor plate,51,make,45.5,3,36,-y,3.4,3,yes,clearance,,,,223,Rest motor
-713,128,Rest motor plate,51,make,45.5,6,36,-y,6.5,3,no,counterbore,,,,223,Rest motor
-714,128,Rest motor plate,51,make,56,0,6,+y,3.4,6,yes,clearance,,,,219,Rest base
-715,129,Rest motor,,"bought, must have it",5.7,24,5.7,-y,2.5,5,no,thread,M3,5,,220,Rest motor plate
-716,129,Rest motor,,"bought, must have it",5.7,24,36.7,-y,2.5,5,no,thread,M3,5,,221,Rest motor plate
-717,129,Rest motor,,"bought, must have it",36.7,24,5.7,-y,2.5,5,no,thread,M3,5,,222,Rest motor plate
-718,129,Rest motor,,"bought, must have it",36.7,24,36.7,-y,2.5,5,no,thread,M3,5,,223,Rest motor plate
-719,133,Tail plate,52,make,32,14,14.2,-z,5.5,14.2,yes,clearance,,,,224,Tail block
-720,133,Tail plate,52,make,32,14,20,-z,10,5.8,no,counterbore,,,,224,Tail block
-721,133,Tail plate,52,make,32,46,14.2,-z,5.5,14.2,yes,clearance,,,,225,Tail block
-722,133,Tail plate,52,make,32,46,20,-z,10,5.8,no,counterbore,,,,225,Tail block
-723,133,Tail plate,52,make,32,264,14.2,-z,5.5,14.2,yes,clearance,,,,228,Tail block 2
-724,133,Tail plate,52,make,32,264,20,-z,10,5.8,no,counterbore,,,,228,Tail block 2
-725,133,Tail plate,52,make,32,296,14.2,-z,5.5,14.2,yes,clearance,,,,229,Tail block 2
-726,133,Tail plate,52,make,32,296,20,-z,10,5.8,no,counterbore,,,,229,Tail block 2
-727,133,Tail plate,52,make,38,110,12,-z,4.5,12,yes,clearance,,,,240,Belt clamp
-728,133,Tail plate,52,make,38,110,20,-z,8,8,no,counterbore,,,,240,Belt clamp
-729,133,Tail plate,52,make,62,110,12,-z,4.5,12,yes,clearance,,,,241,Belt clamp
-730,133,Tail plate,52,make,62,110,20,-z,8,8,no,counterbore,,,,241,Belt clamp
-731,133,Tail plate,52,make,68,14,14.2,-z,5.5,14.2,yes,clearance,,,,226,Tail block
-732,133,Tail plate,52,make,68,14,20,-z,10,5.8,no,counterbore,,,,226,Tail block
-733,133,Tail plate,52,make,68,46,14.2,-z,5.5,14.2,yes,clearance,,,,227,Tail block
-734,133,Tail plate,52,make,68,46,20,-z,10,5.8,no,counterbore,,,,227,Tail block
-735,133,Tail plate,52,make,68,264,14.2,-z,5.5,14.2,yes,clearance,,,,230,Tail block 2
-736,133,Tail plate,52,make,68,264,20,-z,10,5.8,no,counterbore,,,,230,Tail block 2
-737,133,Tail plate,52,make,68,296,14.2,-z,5.5,14.2,yes,clearance,,,,231,Tail block 2
-738,133,Tail plate,52,make,68,296,20,-z,10,5.8,no,counterbore,,,,231,Tail block 2
-739,134,Tail block,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,224,Tail plate
-740,134,Tail block,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,225,Tail plate
-741,134,Tail block,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,226,Tail plate
-742,134,Tail block,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,227,Tail plate
-743,135,Tail block 2,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,228,Tail plate
-744,135,Tail block 2,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,229,Tail plate
-745,135,Tail block 2,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,230,Tail plate
-746,135,Tail block 2,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,231,Tail plate
-747,136,Tail body,53,make,0,310,74,+x,40,6,no,bore,,,H7,,Snout
-748,136,Tail body,53,make,94,310,74,+x,40,6,no,bore,,,H7,,Snout
-749,137,Tail filling,54,make,0,310,68,+x,40,88,yes,bore,,,H7,,Snout
-750,138,Snout,55,make,0,20,20,+x,18,289,yes,bore,,,G7,,Tail centre
-751,140,Dresser holder,56,make,0,46,58,+x,40,14,yes,bore,,,H7,,Snout
-752,142,Belt bracket,57,make,5,9,28,-x,5.5,5,yes,clearance,,,,232,End plate
-753,142,Belt bracket,57,make,10,9,28,-x,10,5,no,counterbore,,,,232,End plate
-754,142,Belt bracket,57,make,5,39,28,-x,5.5,5,yes,clearance,,,,233,End plate
-755,142,Belt bracket,57,make,10,39,28,-x,10,5,no,counterbore,,,,233,End plate
-756,142,Belt bracket,57,make,17.5,8.5,46,-z,3.4,8,yes,clearance,,,,234,Tail gearbox
-757,142,Belt bracket,57,make,17.5,39.5,46,-z,3.4,8,yes,clearance,,,,235,Tail gearbox
-758,142,Belt bracket,57,make,33,24,38,+z,22.4,8,no,bore,,,,,the collar of Tail gearbox goes in
-759,142,Belt bracket,57,make,48.5,8.5,46,-z,3.4,8,yes,clearance,,,,236,Tail gearbox
-760,142,Belt bracket,57,make,48.5,39.5,46,-z,3.4,8,yes,clearance,,,,237,Tail gearbox
-761,143,Tail gearbox,,"bought, must have it",5.7,5.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,234,Belt bracket
-762,143,Tail gearbox,,"bought, must have it",5.7,36.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,235,Belt bracket
-763,143,Tail gearbox,,"bought, must have it",36.7,5.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,236,Belt bracket
-764,143,Tail gearbox,,"bought, must have it",36.7,36.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,237,Belt bracket
-765,150,Belt clamp,59,make,8,0,20,+y,3.4,2.9,yes,clearance,,,,238,
-766,150,Belt clamp,59,make,8,5,20,+y,2.5,9,no,thread,M3,8,,238,
-767,150,Belt clamp,59,make,32,0,20,+y,3.4,2.9,yes,clearance,,,,239,
-768,150,Belt clamp,59,make,32,5,20,+y,2.5,9,no,thread,M3,8,,239,
-769,150,Belt clamp,59,make,8,11,47.5,-z,3.3,20.4,no,thread,M4,19,,240,Tail plate
-770,150,Belt clamp,59,make,32,11,47.5,-z,3.3,20.4,no,thread,M4,19,,241,Tail plate
-771,155,Coolant filter,,"bought, must have it",40,0,275,+y,5,12,no,thread,M6,12,,242,Filter bracket
-772,155,Coolant filter,,"bought, must have it",90,0,275,+y,5,12,no,thread,M6,12,,243,Filter bracket
-773,156,Filter bracket,62,make,35,0,397,+y,6.6,8,yes,clearance,,,,242,Coolant filter
-774,156,Filter bracket,62,make,85,0,397,+y,6.6,8,yes,clearance,,,,243,Coolant filter
-775,164,Housing front,66,make,1328.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,262,Housing filter cover and Filter cover bar
-776,164,Housing front,66,make,1328.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,265,Housing filter cover and Filter cover bar 2
-777,164,Housing front,66,make,1378.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,263,Housing filter cover and Filter cover bar
-778,164,Housing front,66,make,1378.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,266,Housing filter cover and Filter cover bar 2
-779,164,Housing front,66,make,1428.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,264,Housing filter cover and Filter cover bar
-780,164,Housing front,66,make,1428.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,267,Housing filter cover and Filter cover bar 2
-781,165,Hatch,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,248,Hatch lock key and Hatch key bar
-782,165,Hatch,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,249,Hatch lock key and Hatch key bar
-783,166,Hatch lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,246,Hatch lock plate
-784,166,Hatch lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,247,Hatch lock plate
-785,166,Hatch lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,244,Hatch lock plate
-786,166,Hatch lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,245,Hatch lock plate
-787,167,Hatch lock plate,67,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,246,Hatch lock
-788,167,Hatch lock plate,67,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,247,Hatch lock
-789,167,Hatch lock plate,67,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,244,Hatch lock
-790,167,Hatch lock plate,67,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,245,Hatch lock
-791,168,Hatch key bar,68,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,248,Hatch lock key and Hatch
-792,168,Hatch key bar,68,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,249,Hatch lock key and Hatch
-793,168,Hatch key bar,68,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin
-794,168,Hatch key bar,68,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 2
-795,169,Hatch lock key,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,248,Hatch and Hatch key bar
-796,169,Hatch lock key,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,249,Hatch and Hatch key bar
-797,172,Hatch 2,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,254,Hatch lock key 2 and Hatch key bar 2
-798,172,Hatch 2,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,255,Hatch lock key 2 and Hatch key bar 2
-799,173,Hatch lock 2,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,252,Hatch lock plate 2
-800,173,Hatch lock 2,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,253,Hatch lock plate 2
-801,173,Hatch lock 2,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,250,Hatch lock plate 2
-802,173,Hatch lock 2,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,251,Hatch lock plate 2
-803,174,Hatch lock plate 2,67,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,252,Hatch lock 2
-804,174,Hatch lock plate 2,67,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,253,Hatch lock 2
-805,174,Hatch lock plate 2,67,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,250,Hatch lock 2
-806,174,Hatch lock plate 2,67,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,251,Hatch lock 2
-807,175,Hatch key bar 2,68,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,254,Hatch lock key 2 and Hatch 2
-808,175,Hatch key bar 2,68,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,255,Hatch lock key 2 and Hatch 2
-809,175,Hatch key bar 2,68,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 3
-810,175,Hatch key bar 2,68,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 4
-811,176,Hatch lock key 2,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,254,Hatch 2 and Hatch key bar 2
-812,176,Hatch lock key 2,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,255,Hatch 2 and Hatch key bar 2
-813,179,Hatch 3,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,260,Hatch lock key 3 and Hatch key bar 3
-814,179,Hatch 3,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,261,Hatch lock key 3 and Hatch key bar 3
-815,180,Hatch lock 3,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,258,Hatch lock plate 3
-816,180,Hatch lock 3,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,259,Hatch lock plate 3
-817,180,Hatch lock 3,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,256,Hatch lock plate 3
-818,180,Hatch lock 3,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,257,Hatch lock plate 3
-819,181,Hatch lock plate 3,67,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,258,Hatch lock 3
-820,181,Hatch lock plate 3,67,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,259,Hatch lock 3
-821,181,Hatch lock plate 3,67,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,256,Hatch lock 3
-822,181,Hatch lock plate 3,67,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,257,Hatch lock 3
-823,182,Hatch key bar 3,68,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,260,Hatch lock key 3 and Hatch 3
-824,182,Hatch key bar 3,68,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,261,Hatch lock key 3 and Hatch 3
-825,182,Hatch key bar 3,68,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 5
-826,182,Hatch key bar 3,68,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 6
-827,183,Hatch lock key 3,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,260,Hatch 3 and Hatch key bar 3
-828,183,Hatch lock key 3,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,261,Hatch 3 and Hatch key bar 3
-829,186,Housing filter cover,69,make,19,2,12,-y,4.5,2,yes,clearance,,,,262,Housing front and Filter cover bar
-830,186,Housing filter cover,69,make,19,2,352,-y,4.5,2,yes,clearance,,,,265,Housing front and Filter cover bar 2
-831,186,Housing filter cover,69,make,69,2,12,-y,4.5,2,yes,clearance,,,,263,Housing front and Filter cover bar
-832,186,Housing filter cover,69,make,69,2,352,-y,4.5,2,yes,clearance,,,,266,Housing front and Filter cover bar 2
-833,186,Housing filter cover,69,make,119,2,12,-y,4.5,2,yes,clearance,,,,264,Housing front and Filter cover bar
-834,186,Housing filter cover,69,make,119,2,352,-y,4.5,2,yes,clearance,,,,267,Housing front and Filter cover bar 2
-835,187,Filter cover bar,70,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,262,Housing filter cover and Housing front
-836,187,Filter cover bar,70,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,263,Housing filter cover and Housing front
-837,187,Filter cover bar,70,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,264,Housing filter cover and Housing front
-838,188,Filter cover bar 2,70,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,265,Housing filter cover and Housing front
-839,188,Filter cover bar 2,70,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,266,Housing filter cover and Housing front
-840,188,Filter cover bar 2,70,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,267,Housing filter cover and Housing front
+1,1,Tray,1,make,0,12,52,+x,3.3,2,no,bore,,,H7,,Rivets tray
+2,1,Tray,1,make,0,735,52,+x,3.3,2,no,bore,,,H7,,Rivets tray
+3,1,Tray,1,make,0,790,52,+x,3.3,2,no,bore,,,H7,,Rivets tray
+4,1,Tray,1,make,1498,60,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+5,1,Tray,1,make,1498,260,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+6,1,Tray,1,make,1498,460,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+7,1,Tray,1,make,1498,630,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+8,1,Tray,1,make,1498,780,52,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+9,1,Tray,1,make,116,823,52,-y,4.5,2,yes,clearance,,,,255,Front nut
+10,1,Tray,1,make,156,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+11,1,Tray,1,make,206,823,52,-y,4.5,2,yes,clearance,,,,256,Front nut 2
+12,1,Tray,1,make,361,823,52,-y,4.5,2,yes,clearance,,,,257,Front nut 3
+13,1,Tray,1,make,406,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+14,1,Tray,1,make,606,823,52,-y,4.5,2,yes,clearance,,,,258,Front nut 4
+15,1,Tray,1,make,656,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+16,1,Tray,1,make,851,823,52,-y,4.5,2,yes,clearance,,,,259,Front nut 5
+17,1,Tray,1,make,906,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+18,1,Tray,1,make,1116,823,52,-y,4.5,2,yes,clearance,,,,260,Front nut 6
+19,1,Tray,1,make,1156,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+20,1,Tray,1,make,1386,0,52,+y,3.3,2,no,bore,,,H7,,Rivets tray 3
+21,1,Tray,1,make,1386,823,52,-y,4.5,2,yes,clearance,,,,261,Front nut 7
+22,1,Tray,1,make,1342.5,685,0,+z,6,2,no,bore,,,N7,,Filter stud
+23,1,Tray,1,make,1422.5,685,0,+z,6,2,no,bore,,,N7,,Filter stud 2
+24,2,Bed,2,make,238,300,51.9,-y,3.3,6,yes,thread,M4,6,,105,Glass scale
+25,2,Bed,2,make,280,300,23,-y,3.3,6,yes,thread,M4,6,,249,Pan foot
+26,2,Bed,2,make,1098,300,51.9,-y,3.3,6,yes,thread,M4,6,,106,Glass scale
+27,2,Bed,2,make,1180,300,23,-y,3.3,6,yes,thread,M4,6,,251,Pan foot 2
+28,2,Bed,2,make,40,35,0,+z,10,6,no,bore,M10,6,,,Foot
+29,2,Bed,2,make,40,265,0,+z,10,6,no,bore,M10,6,,,Foot 2
+30,2,Bed,2,make,172,85,94,+z,6,6,no,bore,M6,6,,,Idler pin
+31,2,Bed,2,make,370,35,0,+z,10,6,no,bore,M10,6,,,Foot 3
+32,2,Bed,2,make,370,265,0,+z,10,6,no,bore,M10,6,,,Foot 4
+33,2,Bed,2,make,677,35,0,+z,10,6,no,bore,M10,6,,,Foot 5
+34,2,Bed,2,make,677,265,0,+z,10,6,no,bore,M10,6,,,Foot 6
+35,2,Bed,2,make,1087,35,0,+z,10,6,no,bore,M10,6,,,Foot 7
+36,2,Bed,2,make,1087,265,0,+z,10,6,no,bore,M10,6,,,Foot 8
+37,4,Console,4,make,90,225,0,+z,10,6,no,bore,M10,6,,,Foot 9
+38,15,Rail seat,6,make,20,20,20,-z,4.2,14.1,no,thread,M5,12.5,,1,Bed rail
+39,15,Rail seat,6,make,80,20,20,-z,4.2,14.1,no,thread,M5,12.5,,2,Bed rail
+40,15,Rail seat,6,make,140,20,20,-z,4.2,14.1,no,thread,M5,12.5,,3,Bed rail
+41,15,Rail seat,6,make,200,20,20,-z,4.2,14.1,no,thread,M5,12.5,,4,Bed rail
+42,15,Rail seat,6,make,260,20,20,-z,4.2,14.1,no,thread,M5,12.5,,5,Bed rail
+43,15,Rail seat,6,make,320,20,20,-z,4.2,14.1,no,thread,M5,12.5,,6,Bed rail
+44,15,Rail seat,6,make,380,20,20,-z,4.2,14.1,no,thread,M5,12.5,,7,Bed rail
+45,15,Rail seat,6,make,440,20,20,-z,4.2,14.1,no,thread,M5,12.5,,8,Bed rail
+46,15,Rail seat,6,make,500,20,20,-z,4.2,14.1,no,thread,M5,12.5,,9,Bed rail
+47,15,Rail seat,6,make,560,20,20,-z,4.2,14.1,no,thread,M5,12.5,,10,Bed rail
+48,15,Rail seat,6,make,620,20,20,-z,4.2,14.1,no,thread,M5,12.5,,11,Bed rail
+49,15,Rail seat,6,make,680,20,20,-z,4.2,14.1,no,thread,M5,12.5,,12,Bed rail
+50,15,Rail seat,6,make,740,20,20,-z,4.2,14.1,no,thread,M5,12.5,,13,Bed rail
+51,15,Rail seat,6,make,800,20,20,-z,4.2,14.1,no,thread,M5,12.5,,14,Bed rail
+52,15,Rail seat,6,make,860,20,20,-z,4.2,14.1,no,thread,M5,12.5,,15,Bed rail
+53,15,Rail seat,6,make,920,20,20,-z,4.2,14.1,no,thread,M5,12.5,,16,Bed rail
+54,15,Rail seat,6,make,980,20,20,-z,4.2,14.1,no,thread,M5,12.5,,17,Bed rail
+55,15,Rail seat,6,make,1040,20,20,-z,4.2,14.1,no,thread,M5,12.5,,18,Bed rail
+56,15,Rail seat,6,make,1100,20,20,-z,4.2,14.1,no,thread,M5,12.5,,19,Bed rail
+57,16,Bed rail,,"bought, must have it",20,10,8.5,-z,5.5,8.5,yes,clearance,,,,1,Rail seat
+58,16,Bed rail,,"bought, must have it",20,10,17.5,-z,10,9,no,counterbore,,,,1,Rail seat
+59,16,Bed rail,,"bought, must have it",80,10,8.5,-z,5.5,8.5,yes,clearance,,,,2,Rail seat
+60,16,Bed rail,,"bought, must have it",80,10,17.5,-z,10,9,no,counterbore,,,,2,Rail seat
+61,16,Bed rail,,"bought, must have it",140,10,8.5,-z,5.5,8.5,yes,clearance,,,,3,Rail seat
+62,16,Bed rail,,"bought, must have it",140,10,17.5,-z,10,9,no,counterbore,,,,3,Rail seat
+63,16,Bed rail,,"bought, must have it",200,10,8.5,-z,5.5,8.5,yes,clearance,,,,4,Rail seat
+64,16,Bed rail,,"bought, must have it",200,10,17.5,-z,10,9,no,counterbore,,,,4,Rail seat
+65,16,Bed rail,,"bought, must have it",260,10,8.5,-z,5.5,8.5,yes,clearance,,,,5,Rail seat
+66,16,Bed rail,,"bought, must have it",260,10,17.5,-z,10,9,no,counterbore,,,,5,Rail seat
+67,16,Bed rail,,"bought, must have it",320,10,8.5,-z,5.5,8.5,yes,clearance,,,,6,Rail seat
+68,16,Bed rail,,"bought, must have it",320,10,17.5,-z,10,9,no,counterbore,,,,6,Rail seat
+69,16,Bed rail,,"bought, must have it",380,10,8.5,-z,5.5,8.5,yes,clearance,,,,7,Rail seat
+70,16,Bed rail,,"bought, must have it",380,10,17.5,-z,10,9,no,counterbore,,,,7,Rail seat
+71,16,Bed rail,,"bought, must have it",440,10,8.5,-z,5.5,8.5,yes,clearance,,,,8,Rail seat
+72,16,Bed rail,,"bought, must have it",440,10,17.5,-z,10,9,no,counterbore,,,,8,Rail seat
+73,16,Bed rail,,"bought, must have it",500,10,8.5,-z,5.5,8.5,yes,clearance,,,,9,Rail seat
+74,16,Bed rail,,"bought, must have it",500,10,17.5,-z,10,9,no,counterbore,,,,9,Rail seat
+75,16,Bed rail,,"bought, must have it",560,10,8.5,-z,5.5,8.5,yes,clearance,,,,10,Rail seat
+76,16,Bed rail,,"bought, must have it",560,10,17.5,-z,10,9,no,counterbore,,,,10,Rail seat
+77,16,Bed rail,,"bought, must have it",620,10,8.5,-z,5.5,8.5,yes,clearance,,,,11,Rail seat
+78,16,Bed rail,,"bought, must have it",620,10,17.5,-z,10,9,no,counterbore,,,,11,Rail seat
+79,16,Bed rail,,"bought, must have it",680,10,8.5,-z,5.5,8.5,yes,clearance,,,,12,Rail seat
+80,16,Bed rail,,"bought, must have it",680,10,17.5,-z,10,9,no,counterbore,,,,12,Rail seat
+81,16,Bed rail,,"bought, must have it",740,10,8.5,-z,5.5,8.5,yes,clearance,,,,13,Rail seat
+82,16,Bed rail,,"bought, must have it",740,10,17.5,-z,10,9,no,counterbore,,,,13,Rail seat
+83,16,Bed rail,,"bought, must have it",800,10,8.5,-z,5.5,8.5,yes,clearance,,,,14,Rail seat
+84,16,Bed rail,,"bought, must have it",800,10,17.5,-z,10,9,no,counterbore,,,,14,Rail seat
+85,16,Bed rail,,"bought, must have it",860,10,8.5,-z,5.5,8.5,yes,clearance,,,,15,Rail seat
+86,16,Bed rail,,"bought, must have it",860,10,17.5,-z,10,9,no,counterbore,,,,15,Rail seat
+87,16,Bed rail,,"bought, must have it",920,10,8.5,-z,5.5,8.5,yes,clearance,,,,16,Rail seat
+88,16,Bed rail,,"bought, must have it",920,10,17.5,-z,10,9,no,counterbore,,,,16,Rail seat
+89,16,Bed rail,,"bought, must have it",980,10,8.5,-z,5.5,8.5,yes,clearance,,,,17,Rail seat
+90,16,Bed rail,,"bought, must have it",980,10,17.5,-z,10,9,no,counterbore,,,,17,Rail seat
+91,16,Bed rail,,"bought, must have it",1040,10,8.5,-z,5.5,8.5,yes,clearance,,,,18,Rail seat
+92,16,Bed rail,,"bought, must have it",1040,10,17.5,-z,10,9,no,counterbore,,,,18,Rail seat
+93,16,Bed rail,,"bought, must have it",1100,10,8.5,-z,5.5,8.5,yes,clearance,,,,19,Rail seat
+94,16,Bed rail,,"bought, must have it",1100,10,17.5,-z,10,9,no,counterbore,,,,19,Rail seat
+95,17,Rail seat 2,6,make,20,20,20,-z,4.2,14.1,no,thread,M5,12.5,,20,Bed rail 2
+96,17,Rail seat 2,6,make,80,20,20,-z,4.2,14.1,no,thread,M5,12.5,,21,Bed rail 2
+97,17,Rail seat 2,6,make,140,20,20,-z,4.2,14.1,no,thread,M5,12.5,,22,Bed rail 2
+98,17,Rail seat 2,6,make,200,20,20,-z,4.2,14.1,no,thread,M5,12.5,,23,Bed rail 2
+99,17,Rail seat 2,6,make,260,20,20,-z,4.2,14.1,no,thread,M5,12.5,,24,Bed rail 2
+100,17,Rail seat 2,6,make,320,20,20,-z,4.2,14.1,no,thread,M5,12.5,,25,Bed rail 2
+101,17,Rail seat 2,6,make,380,20,20,-z,4.2,14.1,no,thread,M5,12.5,,26,Bed rail 2
+102,17,Rail seat 2,6,make,440,20,20,-z,4.2,14.1,no,thread,M5,12.5,,27,Bed rail 2
+103,17,Rail seat 2,6,make,500,20,20,-z,4.2,14.1,no,thread,M5,12.5,,28,Bed rail 2
+104,17,Rail seat 2,6,make,560,20,20,-z,4.2,14.1,no,thread,M5,12.5,,29,Bed rail 2
+105,17,Rail seat 2,6,make,620,20,20,-z,4.2,14.1,no,thread,M5,12.5,,30,Bed rail 2
+106,17,Rail seat 2,6,make,680,20,20,-z,4.2,14.1,no,thread,M5,12.5,,31,Bed rail 2
+107,17,Rail seat 2,6,make,740,20,20,-z,4.2,14.1,no,thread,M5,12.5,,32,Bed rail 2
+108,17,Rail seat 2,6,make,800,20,20,-z,4.2,14.1,no,thread,M5,12.5,,33,Bed rail 2
+109,17,Rail seat 2,6,make,860,20,20,-z,4.2,14.1,no,thread,M5,12.5,,34,Bed rail 2
+110,17,Rail seat 2,6,make,920,20,20,-z,4.2,14.1,no,thread,M5,12.5,,35,Bed rail 2
+111,17,Rail seat 2,6,make,980,20,20,-z,4.2,14.1,no,thread,M5,12.5,,36,Bed rail 2
+112,17,Rail seat 2,6,make,1040,20,20,-z,4.2,14.1,no,thread,M5,12.5,,37,Bed rail 2
+113,17,Rail seat 2,6,make,1100,20,20,-z,4.2,14.1,no,thread,M5,12.5,,38,Bed rail 2
+114,18,Bed rail 2,,"bought, must have it",20,10,8.5,-z,5.5,8.5,yes,clearance,,,,20,Rail seat 2
+115,18,Bed rail 2,,"bought, must have it",20,10,17.5,-z,10,9,no,counterbore,,,,20,Rail seat 2
+116,18,Bed rail 2,,"bought, must have it",80,10,8.5,-z,5.5,8.5,yes,clearance,,,,21,Rail seat 2
+117,18,Bed rail 2,,"bought, must have it",80,10,17.5,-z,10,9,no,counterbore,,,,21,Rail seat 2
+118,18,Bed rail 2,,"bought, must have it",140,10,8.5,-z,5.5,8.5,yes,clearance,,,,22,Rail seat 2
+119,18,Bed rail 2,,"bought, must have it",140,10,17.5,-z,10,9,no,counterbore,,,,22,Rail seat 2
+120,18,Bed rail 2,,"bought, must have it",200,10,8.5,-z,5.5,8.5,yes,clearance,,,,23,Rail seat 2
+121,18,Bed rail 2,,"bought, must have it",200,10,17.5,-z,10,9,no,counterbore,,,,23,Rail seat 2
+122,18,Bed rail 2,,"bought, must have it",260,10,8.5,-z,5.5,8.5,yes,clearance,,,,24,Rail seat 2
+123,18,Bed rail 2,,"bought, must have it",260,10,17.5,-z,10,9,no,counterbore,,,,24,Rail seat 2
+124,18,Bed rail 2,,"bought, must have it",320,10,8.5,-z,5.5,8.5,yes,clearance,,,,25,Rail seat 2
+125,18,Bed rail 2,,"bought, must have it",320,10,17.5,-z,10,9,no,counterbore,,,,25,Rail seat 2
+126,18,Bed rail 2,,"bought, must have it",380,10,8.5,-z,5.5,8.5,yes,clearance,,,,26,Rail seat 2
+127,18,Bed rail 2,,"bought, must have it",380,10,17.5,-z,10,9,no,counterbore,,,,26,Rail seat 2
+128,18,Bed rail 2,,"bought, must have it",440,10,8.5,-z,5.5,8.5,yes,clearance,,,,27,Rail seat 2
+129,18,Bed rail 2,,"bought, must have it",440,10,17.5,-z,10,9,no,counterbore,,,,27,Rail seat 2
+130,18,Bed rail 2,,"bought, must have it",500,10,8.5,-z,5.5,8.5,yes,clearance,,,,28,Rail seat 2
+131,18,Bed rail 2,,"bought, must have it",500,10,17.5,-z,10,9,no,counterbore,,,,28,Rail seat 2
+132,18,Bed rail 2,,"bought, must have it",560,10,8.5,-z,5.5,8.5,yes,clearance,,,,29,Rail seat 2
+133,18,Bed rail 2,,"bought, must have it",560,10,17.5,-z,10,9,no,counterbore,,,,29,Rail seat 2
+134,18,Bed rail 2,,"bought, must have it",620,10,8.5,-z,5.5,8.5,yes,clearance,,,,30,Rail seat 2
+135,18,Bed rail 2,,"bought, must have it",620,10,17.5,-z,10,9,no,counterbore,,,,30,Rail seat 2
+136,18,Bed rail 2,,"bought, must have it",680,10,8.5,-z,5.5,8.5,yes,clearance,,,,31,Rail seat 2
+137,18,Bed rail 2,,"bought, must have it",680,10,17.5,-z,10,9,no,counterbore,,,,31,Rail seat 2
+138,18,Bed rail 2,,"bought, must have it",740,10,8.5,-z,5.5,8.5,yes,clearance,,,,32,Rail seat 2
+139,18,Bed rail 2,,"bought, must have it",740,10,17.5,-z,10,9,no,counterbore,,,,32,Rail seat 2
+140,18,Bed rail 2,,"bought, must have it",800,10,8.5,-z,5.5,8.5,yes,clearance,,,,33,Rail seat 2
+141,18,Bed rail 2,,"bought, must have it",800,10,17.5,-z,10,9,no,counterbore,,,,33,Rail seat 2
+142,18,Bed rail 2,,"bought, must have it",860,10,8.5,-z,5.5,8.5,yes,clearance,,,,34,Rail seat 2
+143,18,Bed rail 2,,"bought, must have it",860,10,17.5,-z,10,9,no,counterbore,,,,34,Rail seat 2
+144,18,Bed rail 2,,"bought, must have it",920,10,8.5,-z,5.5,8.5,yes,clearance,,,,35,Rail seat 2
+145,18,Bed rail 2,,"bought, must have it",920,10,17.5,-z,10,9,no,counterbore,,,,35,Rail seat 2
+146,18,Bed rail 2,,"bought, must have it",980,10,8.5,-z,5.5,8.5,yes,clearance,,,,36,Rail seat 2
+147,18,Bed rail 2,,"bought, must have it",980,10,17.5,-z,10,9,no,counterbore,,,,36,Rail seat 2
+148,18,Bed rail 2,,"bought, must have it",1040,10,8.5,-z,5.5,8.5,yes,clearance,,,,37,Rail seat 2
+149,18,Bed rail 2,,"bought, must have it",1040,10,17.5,-z,10,9,no,counterbore,,,,37,Rail seat 2
+150,18,Bed rail 2,,"bought, must have it",1100,10,8.5,-z,5.5,8.5,yes,clearance,,,,38,Rail seat 2
+151,18,Bed rail 2,,"bought, must have it",1100,10,17.5,-z,10,9,no,counterbore,,,,38,Rail seat 2
+152,19,End plate,7,make,12,70,82,-x,4.2,12,yes,thread,M5,12,,239,Belt bracket
+153,19,End plate,7,make,12,100,82,-x,4.2,12,yes,thread,M5,12,,240,Belt bracket
+154,19,End plate,7,make,12,118,28,-x,5,12,yes,thread,M6,12,,71,Z drive block
+155,19,End plate,7,make,12,118,74,-x,5,12,yes,thread,M6,12,,72,Z drive block
+156,19,End plate,7,make,12,182,28,-x,5,12,yes,thread,M6,12,,73,Z drive block
+157,19,End plate,7,make,12,182,74,-x,5,12,yes,thread,M6,12,,74,Z drive block
+158,20,Screw seat,8,make,0,26,25,+x,18,9,no,bore,,,,,
+159,20,Screw seat,8,make,9,26,25,+x,28,27,no,bore,,,N7,,Z end bearing
+160,21,Head seat,9,make,50,23,15,-z,5,14,no,thread,M6,12,,39,Head base
+161,21,Head seat,9,make,50,127,15,-z,5,14,no,thread,M6,12,,40,Head base
+162,21,Head seat,9,make,100,23,15,-z,5,14,no,thread,M6,12,,41,Head base
+163,21,Head seat,9,make,100,127,15,-z,5,14,no,thread,M6,12,,42,Head base
+164,22,Head base,10,make,14,20,0,+z,11,6,no,counterbore,,,,47,Head plate rear
+165,22,Head base,10,make,14,20,6,+z,6.6,9,yes,clearance,,,,47,Head plate rear
+166,22,Head base,10,make,14,50,0,+z,11,6,no,counterbore,,,,48,Head plate rear
+167,22,Head base,10,make,14,50,6,+z,6.6,9,yes,clearance,,,,48,Head plate rear
+168,22,Head base,10,make,14,90,0,+z,11,6,no,counterbore,,,,49,Head plate rear
+169,22,Head base,10,make,14,90,6,+z,6.6,9,yes,clearance,,,,49,Head plate rear
+170,22,Head base,10,make,14,120,0,+z,11,6,no,counterbore,,,,50,Head plate rear
+171,22,Head base,10,make,14,120,6,+z,6.6,9,yes,clearance,,,,50,Head plate rear
+172,22,Head base,10,make,45,18,9,-z,6.6,9,yes,clearance,,,,39,Head seat
+173,22,Head base,10,make,45,18,15,-z,11,6,no,counterbore,,,,39,Head seat
+174,22,Head base,10,make,45,122,9,-z,6.6,9,yes,clearance,,,,40,Head seat
+175,22,Head base,10,make,45,122,15,-z,11,6,no,counterbore,,,,40,Head seat
+176,22,Head base,10,make,95,18,9,-z,6.6,9,yes,clearance,,,,41,Head seat
+177,22,Head base,10,make,95,18,15,-z,11,6,no,counterbore,,,,41,Head seat
+178,22,Head base,10,make,95,122,9,-z,6.6,9,yes,clearance,,,,42,Head seat
+179,22,Head base,10,make,95,122,15,-z,11,6,no,counterbore,,,,42,Head seat
+180,22,Head base,10,make,127,20,0,+z,11,6,no,counterbore,,,,43,Head plate front
+181,22,Head base,10,make,127,20,6,+z,6.6,9,yes,clearance,,,,43,Head plate front
+182,22,Head base,10,make,127,50,0,+z,11,6,no,counterbore,,,,44,Head plate front
+183,22,Head base,10,make,127,50,6,+z,6.6,9,yes,clearance,,,,44,Head plate front
+184,22,Head base,10,make,127,90,0,+z,11,6,no,counterbore,,,,45,Head plate front
+185,22,Head base,10,make,127,90,6,+z,6.6,9,yes,clearance,,,,45,Head plate front
+186,22,Head base,10,make,127,120,0,+z,11,6,no,counterbore,,,,46,Head plate front
+187,22,Head base,10,make,127,120,6,+z,6.6,9,yes,clearance,,,,46,Head plate front
+188,23,Head plate front,11,make,0,70,114,+x,66,2,no,bore,,,,,
+189,23,Head plate front,11,make,2,70,114,+x,80,34,no,bore,,,H6,,Work spindle bearing
+190,23,Head plate front,11,make,31,5,29,-x,4.5,31,yes,clearance,,,,51,Head side
+191,23,Head plate front,11,make,36,5,29,-x,8,5,no,counterbore,,,,51,Head side
+192,23,Head plate front,11,make,31,5,84,-x,4.5,31,yes,clearance,,,,53,Head side
+193,23,Head plate front,11,make,36,5,84,-x,8,5,no,counterbore,,,,53,Head side
+194,23,Head plate front,11,make,31,5,154,-x,4.5,31,yes,clearance,,,,55,Head side
+195,23,Head plate front,11,make,36,5,154,-x,8,5,no,counterbore,,,,55,Head side
+196,23,Head plate front,11,make,31,135,29,-x,4.5,31,yes,clearance,,,,57,Head side 2
+197,23,Head plate front,11,make,36,135,29,-x,8,5,no,counterbore,,,,57,Head side 2
+198,23,Head plate front,11,make,31,135,84,-x,4.5,31,yes,clearance,,,,59,Head side 2
+199,23,Head plate front,11,make,36,135,84,-x,8,5,no,counterbore,,,,59,Head side 2
+200,23,Head plate front,11,make,31,135,154,-x,4.5,31,yes,clearance,,,,61,Head side 2
+201,23,Head plate front,11,make,36,135,154,-x,8,5,no,counterbore,,,,61,Head side 2
+202,23,Head plate front,11,make,18,20,0,+z,5,34,no,thread,M6,32,,43,Head base
+203,23,Head plate front,11,make,18,50,0,+z,5,34,no,thread,M6,32,,44,Head base
+204,23,Head plate front,11,make,18,90,0,+z,5,34,no,thread,M6,32,,45,Head base
+205,23,Head plate front,11,make,18,120,0,+z,5,34,no,thread,M6,32,,46,Head base
+206,24,Head plate rear,12,make,0,5,29,+x,8,2,no,counterbore,,,,52,Head side
+207,24,Head plate rear,12,make,2,5,29,+x,4.5,26,yes,clearance,,,,52,Head side
+208,24,Head plate rear,12,make,0,5,84,+x,8,2,no,counterbore,,,,54,Head side
+209,24,Head plate rear,12,make,2,5,84,+x,4.5,26,yes,clearance,,,,54,Head side
+210,24,Head plate rear,12,make,0,5,154,+x,8,2,no,counterbore,,,,56,Head side
+211,24,Head plate rear,12,make,2,5,154,+x,4.5,26,yes,clearance,,,,56,Head side
+212,24,Head plate rear,12,make,0,54.4,197.8,+x,8,1,no,counterbore,,,,63,Work motor
+213,24,Head plate rear,12,make,1,54.4,197.8,+x,4.5,7,yes,clearance,,,,63,Work motor
+214,24,Head plate rear,12,make,0,54.4,229,+x,8,1,no,counterbore,,,,64,Work motor
+215,24,Head plate rear,12,make,1,54.4,229,+x,4.5,7,yes,clearance,,,,64,Work motor
+216,24,Head plate rear,12,make,0,85.6,197.8,+x,8,1,no,counterbore,,,,65,Work motor
+217,24,Head plate rear,12,make,1,85.6,197.8,+x,4.5,7,yes,clearance,,,,65,Work motor
+218,24,Head plate rear,12,make,0,85.6,229,+x,8,1,no,counterbore,,,,66,Work motor
+219,24,Head plate rear,12,make,1,85.6,229,+x,4.5,7,yes,clearance,,,,66,Work motor
+220,24,Head plate rear,12,make,0,135,29,+x,8,2,no,counterbore,,,,58,Head side 2
+221,24,Head plate rear,12,make,2,135,29,+x,4.5,26,yes,clearance,,,,58,Head side 2
+222,24,Head plate rear,12,make,0,135,84,+x,8,2,no,counterbore,,,,60,Head side 2
+223,24,Head plate rear,12,make,2,135,84,+x,4.5,26,yes,clearance,,,,60,Head side 2
+224,24,Head plate rear,12,make,0,135,154,+x,8,2,no,counterbore,,,,62,Head side 2
+225,24,Head plate rear,12,make,2,135,154,+x,4.5,26,yes,clearance,,,,62,Head side 2
+226,24,Head plate rear,12,make,0,70,114,+x,66,7,no,bore,,,,,
+227,24,Head plate rear,12,make,0,70,213.4,+x,24,8,no,bore,,,,,the collar of Work motor goes in
+228,24,Head plate rear,12,make,7,70,114,+x,80,21,no,bore,,,N7,,Work spindle bearing 3
+229,24,Head plate rear,12,make,14,20,0,+z,5,34,no,thread,M6,32,,47,Head base
+230,24,Head plate rear,12,make,14,50,0,+z,5,34,no,thread,M6,32,,48,Head base
+231,24,Head plate rear,12,make,14,90,0,+z,5,34,no,thread,M6,32,,49,Head base
+232,24,Head plate rear,12,make,14,120,0,+z,5,34,no,thread,M6,32,,50,Head base
+233,25,Head side,13,make,0,5,29,+x,3.3,16.4,no,thread,M4,15,,52,Head plate rear
+234,25,Head side,13,make,0,5,84,+x,3.3,16.4,no,thread,M4,15,,54,Head plate rear
+235,25,Head side,13,make,0,5,154,+x,3.3,16.4,no,thread,M4,15,,56,Head plate rear
+236,25,Head side,13,make,81,5,29,-x,3.3,16.4,no,thread,M4,15,,51,Head plate front
+237,25,Head side,13,make,81,5,84,-x,3.3,16.4,no,thread,M4,15,,53,Head plate front
+238,25,Head side,13,make,81,5,154,-x,3.3,16.4,no,thread,M4,15,,55,Head plate front
+239,26,Head side 2,13,make,0,5,29,+x,3.3,16.4,no,thread,M4,15,,58,Head plate rear
+240,26,Head side 2,13,make,0,5,84,+x,3.3,16.4,no,thread,M4,15,,60,Head plate rear
+241,26,Head side 2,13,make,0,5,154,+x,3.3,16.4,no,thread,M4,15,,62,Head plate rear
+242,26,Head side 2,13,make,81,5,29,-x,3.3,16.4,no,thread,M4,15,,57,Head plate front
+243,26,Head side 2,13,make,81,5,84,-x,3.3,16.4,no,thread,M4,15,,59,Head plate front
+244,26,Head side 2,13,make,81,5,154,-x,3.3,16.4,no,thread,M4,15,,61,Head plate front
+245,27,Work spindle,14,make,0,32,32,+x,27,224,yes,bore,,,,,
+246,33,Work motor,,"bought, must have it",38,14.2,14.2,+x,3.3,5,no,thread,M4,5,,63,Head plate rear
+247,33,Work motor,,"bought, must have it",38,14.2,45.4,+x,3.3,5,no,thread,M4,5,,64,Head plate rear
+248,33,Work motor,,"bought, must have it",38,45.4,14.2,+x,3.3,5,no,thread,M4,5,,65,Head plate rear
+249,33,Work motor,,"bought, must have it",38,45.4,45.4,+x,3.3,5,no,thread,M4,5,,66,Head plate rear
+250,36,Z drive block,15,make,0,26.5,96,+x,2.5,10,no,thread,M3,9,,79,Z bearing cover
+251,36,Z drive block,15,make,0,26.5,126,+x,2.5,10,no,thread,M3,9,,80,Z bearing cover
+252,36,Z drive block,15,make,0,53.5,96,+x,2.5,10,no,thread,M3,9,,81,Z bearing cover
+253,36,Z drive block,15,make,0,53.5,126,+x,2.5,10,no,thread,M3,9,,82,Z bearing cover
+254,36,Z drive block,15,make,0,40,111,+x,28,16.5,no,bore,,,H6,,Z bearing
+255,36,Z drive block,15,make,16.5,40,111,+x,24,5.5,no,bore,,,,,
+256,36,Z drive block,15,make,20,8,14,-x,6.6,20,yes,clearance,,,,71,End plate
+257,36,Z drive block,15,make,20,8,60,-x,6.6,20,yes,clearance,,,,72,End plate
+258,36,Z drive block,15,make,20,72,14,-x,6.6,20,yes,clearance,,,,73,End plate
+259,36,Z drive block,15,make,20,72,60,-x,6.6,20,yes,clearance,,,,74,End plate
+260,36,Z drive block,15,make,54,6.5,91,-x,4.2,14.6,no,thread,M5,13,,67,Z motor plate
+261,36,Z drive block,15,make,54,6.5,131,-x,4.2,14.6,no,thread,M5,13,,68,Z motor plate
+262,36,Z drive block,15,make,54,73.5,91,-x,4.2,14.6,no,thread,M5,13,,69,Z motor plate
+263,36,Z drive block,15,make,54,73.5,131,-x,4.2,14.6,no,thread,M5,13,,70,Z motor plate
+264,37,Z motor plate,16,make,0,14.43,8.43,+x,10,5,no,counterbore,,,,75,Z motor
+265,37,Z motor plate,16,make,5,14.43,8.43,+x,5.5,3,yes,clearance,,,,75,Z motor
+266,37,Z motor plate,16,make,0,14.43,55.57,+x,10,5,no,counterbore,,,,76,Z motor
+267,37,Z motor plate,16,make,5,14.43,55.57,+x,5.5,3,yes,clearance,,,,76,Z motor
+268,37,Z motor plate,16,make,0,61.57,8.43,+x,10,5,no,counterbore,,,,77,Z motor
+269,37,Z motor plate,16,make,5,61.57,8.43,+x,5.5,3,yes,clearance,,,,77,Z motor
+270,37,Z motor plate,16,make,0,61.57,55.57,+x,10,5,no,counterbore,,,,78,Z motor
+271,37,Z motor plate,16,make,5,61.57,55.57,+x,5.5,3,yes,clearance,,,,78,Z motor
+272,37,Z motor plate,16,make,0,38,32,+x,38.4,8,yes,bore,,,,,the collar of Z motor goes in
+273,37,Z motor plate,16,make,8,4.5,12,-x,5.5,8,yes,clearance,,,,67,Z drive block
+274,37,Z motor plate,16,make,8,4.5,52,-x,5.5,8,yes,clearance,,,,68,Z drive block
+275,37,Z motor plate,16,make,8,71.5,12,-x,5.5,8,yes,clearance,,,,69,Z drive block
+276,37,Z motor plate,16,make,8,71.5,52,-x,5.5,8,yes,clearance,,,,70,Z drive block
+277,38,Z motor,,"bought, must have it",20,4.63,4.63,+x,4.2,7,no,thread,M5,7,,75,Z motor plate
+278,38,Z motor,,"bought, must have it",20,4.63,51.77,+x,4.2,7,no,thread,M5,7,,76,Z motor plate
+279,38,Z motor,,"bought, must have it",20,51.77,4.63,+x,4.2,7,no,thread,M5,7,,77,Z motor plate
+280,38,Z motor,,"bought, must have it",20,51.77,51.77,+x,4.2,7,no,thread,M5,7,,78,Z motor plate
+281,43,Z bearing cover,17,make,0,6.5,5,+x,6.5,3,no,counterbore,,,,79,Z drive block
+282,43,Z bearing cover,17,make,3,6.5,5,+x,3.4,2,yes,clearance,,,,79,Z drive block
+283,43,Z bearing cover,17,make,0,6.5,35,+x,6.5,3,no,counterbore,,,,80,Z drive block
+284,43,Z bearing cover,17,make,3,6.5,35,+x,3.4,2,yes,clearance,,,,80,Z drive block
+285,43,Z bearing cover,17,make,0,33.5,5,+x,6.5,3,no,counterbore,,,,81,Z drive block
+286,43,Z bearing cover,17,make,3,33.5,5,+x,3.4,2,yes,clearance,,,,81,Z drive block
+287,43,Z bearing cover,17,make,0,33.5,35,+x,6.5,3,no,counterbore,,,,82,Z drive block
+288,43,Z bearing cover,17,make,3,33.5,35,+x,3.4,2,yes,clearance,,,,82,Z drive block
+289,43,Z bearing cover,17,make,0,20,20,+x,24,5.5,yes,bore,,,,,
+290,45,Carriage,18,make,19,29,14.2,-z,5.5,14.2,yes,clearance,,,,83,Z block
+291,45,Carriage,18,make,19,29,20,-z,10,5.8,no,counterbore,,,,83,Z block
+292,45,Carriage,18,make,19,61,14.2,-z,5.5,14.2,yes,clearance,,,,84,Z block
+293,45,Carriage,18,make,19,61,20,-z,10,5.8,no,counterbore,,,,84,Z block
+294,45,Carriage,18,make,19,279,14.2,-z,5.5,14.2,yes,clearance,,,,91,Z block 3
+295,45,Carriage,18,make,19,279,20,-z,10,5.8,no,counterbore,,,,91,Z block 3
+296,45,Carriage,18,make,19,311,14.2,-z,5.5,14.2,yes,clearance,,,,92,Z block 3
+297,45,Carriage,18,make,19,311,20,-z,10,5.8,no,counterbore,,,,92,Z block 3
+298,45,Carriage,18,make,42,80,20,-z,3.3,8.7,no,thread,M4,7.3,,111,Cross rail
+299,45,Carriage,18,make,42,140,20,-z,3.3,8.7,no,thread,M4,7.3,,112,Cross rail
+300,45,Carriage,18,make,42,200,20,-z,3.3,8.7,no,thread,M4,7.3,,113,Cross rail
+301,45,Carriage,18,make,42,260,20,-z,3.3,8.7,no,thread,M4,7.3,,114,Cross rail
+302,45,Carriage,18,make,42,320,20,-z,3.3,8.7,no,thread,M4,7.3,,115,Cross rail
+303,45,Carriage,18,make,42,380,20,-z,3.3,8.7,no,thread,M4,7.3,,116,Cross rail
+304,45,Carriage,18,make,42,440,20,-z,3.3,8.7,no,thread,M4,7.3,,117,Cross rail
+305,45,Carriage,18,make,55,29,14.2,-z,5.5,14.2,yes,clearance,,,,85,Z block
+306,45,Carriage,18,make,55,29,20,-z,10,5.8,no,counterbore,,,,85,Z block
+307,45,Carriage,18,make,55,61,14.2,-z,5.5,14.2,yes,clearance,,,,86,Z block
+308,45,Carriage,18,make,55,61,20,-z,10,5.8,no,counterbore,,,,86,Z block
+309,45,Carriage,18,make,55,279,14.2,-z,5.5,14.2,yes,clearance,,,,93,Z block 3
+310,45,Carriage,18,make,55,279,20,-z,10,5.8,no,counterbore,,,,93,Z block 3
+311,45,Carriage,18,make,55,311,14.2,-z,5.5,14.2,yes,clearance,,,,94,Z block 3
+312,45,Carriage,18,make,55,311,20,-z,10,5.8,no,counterbore,,,,94,Z block 3
+313,45,Carriage,18,make,94,37.2,0,+z,8,1,no,counterbore,,,,145,X motor plate
+314,45,Carriage,18,make,94,37.2,1,+z,4.5,5,yes,clearance,,,,145,X motor plate
+315,45,Carriage,18,make,95,79,0,+z,8,2,no,counterbore,,,,147,X bearing housing
+316,45,Carriage,18,make,95,79,2,+z,4.5,18,yes,clearance,,,,147,X bearing housing
+317,45,Carriage,18,make,110,150,14,-z,5.5,14,yes,clearance,,,,99,Z nut housing
+318,45,Carriage,18,make,110,150,20,-z,10,6,no,counterbore,,,,99,Z nut housing
+319,45,Carriage,18,make,110,190,14,-z,5.5,14,yes,clearance,,,,100,Z nut housing
+320,45,Carriage,18,make,110,190,20,-z,10,6,no,counterbore,,,,100,Z nut housing
+321,45,Carriage,18,make,114,347,12,-z,4.5,12,yes,clearance,,,,109,Scale arm
+322,45,Carriage,18,make,114,347,20,-z,8,8,no,counterbore,,,,109,Scale arm
+323,45,Carriage,18,make,129,79,0,+z,8,2,no,counterbore,,,,148,X bearing housing
+324,45,Carriage,18,make,129,79,2,+z,4.5,18,yes,clearance,,,,148,X bearing housing
+325,45,Carriage,18,make,130,37.2,0,+z,8,1,no,counterbore,,,,146,X motor plate
+326,45,Carriage,18,make,130,37.2,1,+z,4.5,5,yes,clearance,,,,146,X motor plate
+327,45,Carriage,18,make,130,150,14,-z,5.5,14,yes,clearance,,,,101,Z nut housing
+328,45,Carriage,18,make,130,150,20,-z,10,6,no,counterbore,,,,101,Z nut housing
+329,45,Carriage,18,make,130,190,14,-z,5.5,14,yes,clearance,,,,102,Z nut housing
+330,45,Carriage,18,make,130,190,20,-z,10,6,no,counterbore,,,,102,Z nut housing
+331,45,Carriage,18,make,169,29,14.2,-z,5.5,14.2,yes,clearance,,,,87,Z block 2
+332,45,Carriage,18,make,169,29,20,-z,10,5.8,no,counterbore,,,,87,Z block 2
+333,45,Carriage,18,make,169,61,14.2,-z,5.5,14.2,yes,clearance,,,,88,Z block 2
+334,45,Carriage,18,make,169,61,20,-z,10,5.8,no,counterbore,,,,88,Z block 2
+335,45,Carriage,18,make,169,279,14.2,-z,5.5,14.2,yes,clearance,,,,95,Z block 4
+336,45,Carriage,18,make,169,279,20,-z,10,5.8,no,counterbore,,,,95,Z block 4
+337,45,Carriage,18,make,169,311,14.2,-z,5.5,14.2,yes,clearance,,,,96,Z block 4
+338,45,Carriage,18,make,169,311,20,-z,10,5.8,no,counterbore,,,,96,Z block 4
+339,45,Carriage,18,make,172,347,12,-z,4.5,12,yes,clearance,,,,110,Scale arm
+340,45,Carriage,18,make,172,347,20,-z,8,8,no,counterbore,,,,110,Scale arm
+341,45,Carriage,18,make,193,365,0,+z,5,13,no,thread,M6,11,,201,Rest arm
+342,45,Carriage,18,make,193,405,0,+z,5,13,no,thread,M6,11,,202,Rest arm
+343,45,Carriage,18,make,193,455,0,+z,5,13,no,thread,M6,11,,203,Rest arm
+344,45,Carriage,18,make,202,80,20,-z,3.3,8.7,no,thread,M4,7.3,,126,Cross rail 2
+345,45,Carriage,18,make,202,140,20,-z,3.3,8.7,no,thread,M4,7.3,,127,Cross rail 2
+346,45,Carriage,18,make,202,200,20,-z,3.3,8.7,no,thread,M4,7.3,,128,Cross rail 2
+347,45,Carriage,18,make,202,260,20,-z,3.3,8.7,no,thread,M4,7.3,,129,Cross rail 2
+348,45,Carriage,18,make,202,320,20,-z,3.3,8.7,no,thread,M4,7.3,,130,Cross rail 2
+349,45,Carriage,18,make,202,380,20,-z,3.3,8.7,no,thread,M4,7.3,,131,Cross rail 2
+350,45,Carriage,18,make,202,440,20,-z,3.3,8.7,no,thread,M4,7.3,,132,Cross rail 2
+351,45,Carriage,18,make,205,29,14.2,-z,5.5,14.2,yes,clearance,,,,89,Z block 2
+352,45,Carriage,18,make,205,29,20,-z,10,5.8,no,counterbore,,,,89,Z block 2
+353,45,Carriage,18,make,205,61,14.2,-z,5.5,14.2,yes,clearance,,,,90,Z block 2
+354,45,Carriage,18,make,205,61,20,-z,10,5.8,no,counterbore,,,,90,Z block 2
+355,45,Carriage,18,make,205,279,14.2,-z,5.5,14.2,yes,clearance,,,,97,Z block 4
+356,45,Carriage,18,make,205,279,20,-z,10,5.8,no,counterbore,,,,97,Z block 4
+357,45,Carriage,18,make,205,311,14.2,-z,5.5,14.2,yes,clearance,,,,98,Z block 4
+358,45,Carriage,18,make,205,311,20,-z,10,5.8,no,counterbore,,,,98,Z block 4
+359,46,Z block,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,83,Carriage
+360,46,Z block,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,84,Carriage
+361,46,Z block,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,85,Carriage
+362,46,Z block,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,86,Carriage
+363,47,Z block 2,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,87,Carriage
+364,47,Z block 2,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,88,Carriage
+365,47,Z block 2,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,89,Carriage
+366,47,Z block 2,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,90,Carriage
+367,48,Z block 3,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,91,Carriage
+368,48,Z block 3,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,92,Carriage
+369,48,Z block 3,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,93,Carriage
+370,48,Z block 3,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,94,Carriage
+371,49,Z block 4,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,95,Carriage
+372,49,Z block 4,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,96,Carriage
+373,49,Z block 4,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,97,Carriage
+374,49,Z block 4,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,98,Carriage
+375,50,Z nut housing,19,make,0,26,22,+x,28.4,36,yes,bore,,,,,"free for Z nut, 0.4 play"
+376,50,Z nut housing,19,make,36,7,22,-x,4.2,22.6,no,thread,M5,21,,103,Z nut
+377,50,Z nut housing,19,make,36,45,22,-x,4.2,22.6,no,thread,M5,21,,104,Z nut
+378,50,Z nut housing,19,make,8,6,47,-z,4.2,18.6,no,thread,M5,17,,99,Carriage
+379,50,Z nut housing,19,make,8,46,47,-z,4.2,18.6,no,thread,M5,17,,100,Carriage
+380,50,Z nut housing,19,make,28,6,47,-z,4.2,18.6,no,thread,M5,17,,101,Carriage
+381,50,Z nut housing,19,make,28,46,47,-z,4.2,18.6,no,thread,M5,17,,102,Carriage
+382,51,Z nut,,"bought, must have it",41,5,20,-x,5.5,5,yes,clearance,,,,103,Z nut housing
+383,51,Z nut,,"bought, must have it",46,5,20,-x,10,5,no,counterbore,,,,103,Z nut housing
+384,51,Z nut,,"bought, must have it",41,43,20,-x,5.5,5,yes,clearance,,,,104,Z nut housing
+385,51,Z nut,,"bought, must have it",46,43,20,-x,10,5,no,counterbore,,,,104,Z nut housing
+386,52,Glass scale,,"bought, must have it",8,24,15.9,-y,4.5,24,yes,clearance,,,,105,Bed
+387,52,Glass scale,,"bought, must have it",8,25,15.9,-y,8,1,no,counterbore,,,,105,Bed
+388,52,Glass scale,,"bought, must have it",868,24,15.9,-y,4.5,24,yes,clearance,,,,106,Bed
+389,52,Glass scale,,"bought, must have it",868,25,15.9,-y,8,1,no,counterbore,,,,106,Bed
+390,53,Reading head,,"bought, must have it",7,21,15.4,-y,3.3,12,no,thread,M4,12,,107,Scale arm
+391,53,Reading head,,"bought, must have it",75,21,15.4,-y,3.3,12,no,thread,M4,12,,108,Scale arm
+392,54,Scale arm,20,make,7,4,12.9,-y,4.5,4,yes,clearance,,,,107,Reading head
+393,54,Scale arm,20,make,7,8,12.9,-y,8,4,no,counterbore,,,,107,Reading head
+394,54,Scale arm,20,make,75,4,12.9,-y,4.5,4,yes,clearance,,,,108,Reading head
+395,54,Scale arm,20,make,75,8,12.9,-y,8,4,no,counterbore,,,,108,Reading head
+396,54,Scale arm,20,make,10,4,74,-z,3.3,15.4,no,thread,M4,14,,109,Carriage
+397,54,Scale arm,20,make,68,4,74,-z,3.3,15.4,no,thread,M4,14,,110,Carriage
+398,55,Cross slide,21,make,6,18,11.5,-z,4.5,11.5,yes,clearance,,,,118,Cross block
+399,55,Cross slide,21,make,6,18,16,-z,8,4.5,no,counterbore,,,,118,Cross block
+400,55,Cross slide,21,make,6,44,11.5,-z,4.5,11.5,yes,clearance,,,,119,Cross block
+401,55,Cross slide,21,make,6,44,16,-z,8,4.5,no,counterbore,,,,119,Cross block
+402,55,Cross slide,21,make,6,122,11.5,-z,4.5,11.5,yes,clearance,,,,122,Cross block 2
+403,55,Cross slide,21,make,6,122,16,-z,8,4.5,no,counterbore,,,,122,Cross block 2
+404,55,Cross slide,21,make,6,148,11.5,-z,4.5,11.5,yes,clearance,,,,123,Cross block 2
+405,55,Cross slide,21,make,6,148,16,-z,8,4.5,no,counterbore,,,,123,Cross block 2
+406,55,Cross slide,21,make,20,141,0,+z,10,5,no,counterbore,,,,181,Turret housing
+407,55,Cross slide,21,make,20,141,5,+z,5.5,11,yes,clearance,,,,181,Turret housing
+408,55,Cross slide,21,make,20,158,0,+z,10,5,no,counterbore,,,,182,Turret housing
+409,55,Cross slide,21,make,20,158,5,+z,5.5,11,yes,clearance,,,,182,Turret housing
+410,55,Cross slide,21,make,21,131.5,0,+z,8,4,no,counterbore,,,,195,Turret motor plate
+411,55,Cross slide,21,make,21,131.5,4,+z,4.5,12,yes,clearance,,,,195,Turret motor plate
+412,55,Cross slide,21,make,32,18,11.5,-z,4.5,11.5,yes,clearance,,,,120,Cross block
+413,55,Cross slide,21,make,32,18,16,-z,8,4.5,no,counterbore,,,,120,Cross block
+414,55,Cross slide,21,make,32,44,11.5,-z,4.5,11.5,yes,clearance,,,,121,Cross block
+415,55,Cross slide,21,make,32,44,16,-z,8,4.5,no,counterbore,,,,121,Cross block
+416,55,Cross slide,21,make,32,122,11.5,-z,4.5,11.5,yes,clearance,,,,124,Cross block 2
+417,55,Cross slide,21,make,32,122,16,-z,8,4.5,no,counterbore,,,,124,Cross block 2
+418,55,Cross slide,21,make,32,148,11.5,-z,4.5,11.5,yes,clearance,,,,125,Cross block 2
+419,55,Cross slide,21,make,32,148,16,-z,8,4.5,no,counterbore,,,,125,Cross block 2
+420,55,Cross slide,21,make,53,131.5,0,+z,8,4,no,counterbore,,,,196,Turret motor plate
+421,55,Cross slide,21,make,53,131.5,4,+z,4.5,12,yes,clearance,,,,196,Turret motor plate
+422,55,Cross slide,21,make,65.5,127,0,+z,10,5,no,counterbore,,,,183,Turret housing
+423,55,Cross slide,21,make,65.5,127,5,+z,5.5,11,yes,clearance,,,,183,Turret housing
+424,55,Cross slide,21,make,65.5,141,0,+z,10,5,no,counterbore,,,,184,Turret housing
+425,55,Cross slide,21,make,65.5,141,5,+z,5.5,11,yes,clearance,,,,184,Turret housing
+426,55,Cross slide,21,make,73,62,0,+z,4.2,16,yes,thread,M5,16,,149,X nut housing
+427,55,Cross slide,21,make,73,72.5,0,+z,4.2,16,yes,thread,M5,16,,150,X nut housing
+428,55,Cross slide,21,make,86,76,0,+z,11,6,no,counterbore,,,,155,Tilt housing
+429,55,Cross slide,21,make,86,76,6,+z,6.6,10,yes,clearance,,,,155,Tilt housing
+430,55,Cross slide,21,make,86,142,0,+z,11,6,no,counterbore,,,,156,Tilt housing
+431,55,Cross slide,21,make,86,142,6,+z,6.6,10,yes,clearance,,,,156,Tilt housing
+432,55,Cross slide,21,make,105,62,0,+z,4.2,16,yes,thread,M5,16,,151,X nut housing
+433,55,Cross slide,21,make,105,72.5,0,+z,4.2,16,yes,thread,M5,16,,152,X nut housing
+434,55,Cross slide,21,make,152,76,0,+z,11,6,no,counterbore,,,,157,Tilt housing
+435,55,Cross slide,21,make,152,76,6,+z,6.6,10,yes,clearance,,,,157,Tilt housing
+436,55,Cross slide,21,make,152,142,0,+z,11,6,no,counterbore,,,,158,Tilt housing
+437,55,Cross slide,21,make,152,142,6,+z,6.6,10,yes,clearance,,,,158,Tilt housing
+438,55,Cross slide,21,make,166,18,11.5,-z,4.5,11.5,yes,clearance,,,,133,Cross block 3
+439,55,Cross slide,21,make,166,18,16,-z,8,4.5,no,counterbore,,,,133,Cross block 3
+440,55,Cross slide,21,make,166,44,11.5,-z,4.5,11.5,yes,clearance,,,,134,Cross block 3
+441,55,Cross slide,21,make,166,44,16,-z,8,4.5,no,counterbore,,,,134,Cross block 3
+442,55,Cross slide,21,make,166,122,11.5,-z,4.5,11.5,yes,clearance,,,,137,Cross block 4
+443,55,Cross slide,21,make,166,122,16,-z,8,4.5,no,counterbore,,,,137,Cross block 4
+444,55,Cross slide,21,make,166,148,11.5,-z,4.5,11.5,yes,clearance,,,,138,Cross block 4
+445,55,Cross slide,21,make,166,148,16,-z,8,4.5,no,counterbore,,,,138,Cross block 4
+446,55,Cross slide,21,make,192,18,11.5,-z,4.5,11.5,yes,clearance,,,,135,Cross block 3
+447,55,Cross slide,21,make,192,18,16,-z,8,4.5,no,counterbore,,,,135,Cross block 3
+448,55,Cross slide,21,make,192,44,11.5,-z,4.5,11.5,yes,clearance,,,,136,Cross block 3
+449,55,Cross slide,21,make,192,44,16,-z,8,4.5,no,counterbore,,,,136,Cross block 3
+450,55,Cross slide,21,make,192,122,11.5,-z,4.5,11.5,yes,clearance,,,,139,Cross block 4
+451,55,Cross slide,21,make,192,122,16,-z,8,4.5,no,counterbore,,,,139,Cross block 4
+452,55,Cross slide,21,make,192,148,11.5,-z,4.5,11.5,yes,clearance,,,,140,Cross block 4
+453,55,Cross slide,21,make,192,148,16,-z,8,4.5,no,counterbore,,,,140,Cross block 4
+454,56,Cross rail,,"bought, must have it",7.5,27,9.7,-z,4.5,9.7,yes,clearance,,,,111,Carriage
+455,56,Cross rail,,"bought, must have it",7.5,27,15,-z,8,5.3,no,counterbore,,,,111,Carriage
+456,56,Cross rail,,"bought, must have it",7.5,87,9.7,-z,4.5,9.7,yes,clearance,,,,112,Carriage
+457,56,Cross rail,,"bought, must have it",7.5,87,15,-z,8,5.3,no,counterbore,,,,112,Carriage
+458,56,Cross rail,,"bought, must have it",7.5,147,9.7,-z,4.5,9.7,yes,clearance,,,,113,Carriage
+459,56,Cross rail,,"bought, must have it",7.5,147,15,-z,8,5.3,no,counterbore,,,,113,Carriage
+460,56,Cross rail,,"bought, must have it",7.5,207,9.7,-z,4.5,9.7,yes,clearance,,,,114,Carriage
+461,56,Cross rail,,"bought, must have it",7.5,207,15,-z,8,5.3,no,counterbore,,,,114,Carriage
+462,56,Cross rail,,"bought, must have it",7.5,267,9.7,-z,4.5,9.7,yes,clearance,,,,115,Carriage
+463,56,Cross rail,,"bought, must have it",7.5,267,15,-z,8,5.3,no,counterbore,,,,115,Carriage
+464,56,Cross rail,,"bought, must have it",7.5,327,9.7,-z,4.5,9.7,yes,clearance,,,,116,Carriage
+465,56,Cross rail,,"bought, must have it",7.5,327,15,-z,8,5.3,no,counterbore,,,,116,Carriage
+466,56,Cross rail,,"bought, must have it",7.5,387,9.7,-z,4.5,9.7,yes,clearance,,,,117,Carriage
+467,56,Cross rail,,"bought, must have it",7.5,387,15,-z,8,5.3,no,counterbore,,,,117,Carriage
+468,57,Cross block,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,118,Cross slide
+469,57,Cross block,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,119,Cross slide
+470,57,Cross block,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,120,Cross slide
+471,57,Cross block,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,121,Cross slide
+472,58,Cross block 2,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,122,Cross slide
+473,58,Cross block 2,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,123,Cross slide
+474,58,Cross block 2,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,124,Cross slide
+475,58,Cross block 2,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,125,Cross slide
+476,59,Cross rail 2,,"bought, must have it",7.5,27,9.7,-z,4.5,9.7,yes,clearance,,,,126,Carriage
+477,59,Cross rail 2,,"bought, must have it",7.5,27,15,-z,8,5.3,no,counterbore,,,,126,Carriage
+478,59,Cross rail 2,,"bought, must have it",7.5,87,9.7,-z,4.5,9.7,yes,clearance,,,,127,Carriage
+479,59,Cross rail 2,,"bought, must have it",7.5,87,15,-z,8,5.3,no,counterbore,,,,127,Carriage
+480,59,Cross rail 2,,"bought, must have it",7.5,147,9.7,-z,4.5,9.7,yes,clearance,,,,128,Carriage
+481,59,Cross rail 2,,"bought, must have it",7.5,147,15,-z,8,5.3,no,counterbore,,,,128,Carriage
+482,59,Cross rail 2,,"bought, must have it",7.5,207,9.7,-z,4.5,9.7,yes,clearance,,,,129,Carriage
+483,59,Cross rail 2,,"bought, must have it",7.5,207,15,-z,8,5.3,no,counterbore,,,,129,Carriage
+484,59,Cross rail 2,,"bought, must have it",7.5,267,9.7,-z,4.5,9.7,yes,clearance,,,,130,Carriage
+485,59,Cross rail 2,,"bought, must have it",7.5,267,15,-z,8,5.3,no,counterbore,,,,130,Carriage
+486,59,Cross rail 2,,"bought, must have it",7.5,327,9.7,-z,4.5,9.7,yes,clearance,,,,131,Carriage
+487,59,Cross rail 2,,"bought, must have it",7.5,327,15,-z,8,5.3,no,counterbore,,,,131,Carriage
+488,59,Cross rail 2,,"bought, must have it",7.5,387,9.7,-z,4.5,9.7,yes,clearance,,,,132,Carriage
+489,59,Cross rail 2,,"bought, must have it",7.5,387,15,-z,8,5.3,no,counterbore,,,,132,Carriage
+490,60,Cross block 3,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,133,Cross slide
+491,60,Cross block 3,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,134,Cross slide
+492,60,Cross block 3,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,135,Cross slide
+493,60,Cross block 3,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,136,Cross slide
+494,61,Cross block 4,,"bought, must have it",4,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,137,Cross slide
+495,61,Cross block 4,,"bought, must have it",4,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,138,Cross slide
+496,61,Cross block 4,,"bought, must have it",30,17.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,139,Cross slide
+497,61,Cross block 4,,"bought, must have it",30,43.7,23.7,-z,3.3,4.5,no,thread,M4,4.5,,140,Cross slide
+498,62,X motor,,"bought, must have it",5.7,51,5.7,-y,2.5,4.2,no,thread,M3,4.2,,141,X motor plate
+499,62,X motor,,"bought, must have it",5.7,51,36.7,-y,2.5,4.2,no,thread,M3,4.2,,142,X motor plate
+500,62,X motor,,"bought, must have it",36.7,51,5.7,-y,2.5,4.2,no,thread,M3,4.2,,143,X motor plate
+501,62,X motor,,"bought, must have it",36.7,51,36.7,-y,2.5,4.2,no,thread,M3,4.2,,144,X motor plate
+502,63,X motor plate,22,make,6.5,5.8,12.5,-y,3.4,5.8,yes,clearance,,,,141,X motor
+503,63,X motor plate,22,make,6.5,8,12.5,-y,6.5,2.2,no,counterbore,,,,141,X motor
+504,63,X motor plate,22,make,6.5,5.8,43.5,-y,3.4,5.8,yes,clearance,,,,142,X motor
+505,63,X motor plate,22,make,6.5,8,43.5,-y,6.5,2.2,no,counterbore,,,,142,X motor
+506,63,X motor plate,22,make,22,0,28,+y,22.4,8,yes,bore,,,,,the collar of X motor goes in
+507,63,X motor plate,22,make,37.5,5.8,12.5,-y,3.4,5.8,yes,clearance,,,,143,X motor
+508,63,X motor plate,22,make,37.5,8,12.5,-y,6.5,2.2,no,counterbore,,,,143,X motor
+509,63,X motor plate,22,make,37.5,5.8,43.5,-y,3.4,5.8,yes,clearance,,,,144,X motor
+510,63,X motor plate,22,make,37.5,8,43.5,-y,6.5,2.2,no,counterbore,,,,144,X motor
+511,63,X motor plate,22,make,4,3.2,0,+z,3.3,9.4,no,thread,M4,8,,145,Carriage
+512,63,X motor plate,22,make,40,3.2,0,+z,3.3,9.4,no,thread,M4,8,,146,Carriage
+513,64,X bearing housing,23,make,24,0,14,+y,10,2,no,bore,,,,,"free for X screw, 2 play"
+514,64,X bearing housing,23,make,24,2,14,+y,16,14,no,bore,,,N7,,X bearing
+515,64,X bearing housing,23,make,7,8,0,+z,3.3,9.4,no,thread,M4,8,,147,Carriage
+516,64,X bearing housing,23,make,41,8,0,+z,3.3,9.4,no,thread,M4,8,,148,Carriage
+517,68,X nut housing,24,make,7.5,32,4,-y,3.3,10.4,no,thread,M4,9,,153,X nut
+518,68,X nut housing,24,make,23,0,12,+y,22.4,32,yes,bore,,,,,"free for X nut, 0.4 play"
+519,68,X nut housing,24,make,38.5,32,4,-y,3.3,10.4,no,thread,M4,9,,154,X nut
+520,68,X nut housing,24,make,7,6,0,+z,10,5,no,counterbore,,,,149,Cross slide
+521,68,X nut housing,24,make,7,6,5,+z,5.5,21,yes,clearance,,,,149,Cross slide
+522,68,X nut housing,24,make,7,16.5,0,+z,10,5,no,counterbore,,,,150,Cross slide
+523,68,X nut housing,24,make,7,16.5,5,+z,5.5,21,yes,clearance,,,,150,Cross slide
+524,68,X nut housing,24,make,39,6,0,+z,10,5,no,counterbore,,,,151,Cross slide
+525,68,X nut housing,24,make,39,6,5,+z,5.5,21,yes,clearance,,,,151,Cross slide
+526,68,X nut housing,24,make,39,16.5,0,+z,10,5,no,counterbore,,,,152,Cross slide
+527,68,X nut housing,24,make,39,16.5,5,+z,5.5,21,yes,clearance,,,,152,Cross slide
+528,69,X nut,,"bought, must have it",4.5,45,4,-y,4.5,8,yes,clearance,,,,153,X nut housing
+529,69,X nut,,"bought, must have it",35.5,45,4,-y,4.5,8,yes,clearance,,,,154,X nut housing
+530,70,Tilt housing,25,make,90,10,12,-x,3.3,12.4,no,thread,M4,11,,159,Tilt motor plate
+531,70,Tilt housing,25,make,90,10,38,-x,3.3,12.4,no,thread,M4,11,,160,Tilt motor plate
+532,70,Tilt housing,25,make,90,10,64,-x,3.3,12.4,no,thread,M4,11,,161,Tilt motor plate
+533,70,Tilt housing,25,make,45,0,30,+y,47,13,no,bore,,,N7,,Tilt bearing
+534,70,Tilt housing,25,make,45,13,30,+y,30,68,no,bore,,,,,
+535,70,Tilt housing,25,make,45,81,30,+y,47,13,no,bore,,,N7,,Tilt bearing 2
+536,70,Tilt housing,25,make,6,85.5,72,-z,3.3,12.4,no,thread,M4,11,,166,Nozzle holder
+537,70,Tilt housing,25,make,12,16,0,+z,5,18,no,thread,M6,16,,155,Cross slide
+538,70,Tilt housing,25,make,12,82,0,+z,5,18,no,thread,M6,16,,156,Cross slide
+539,70,Tilt housing,25,make,16,85.5,72,-z,3.3,12.4,no,thread,M4,11,,167,Nozzle holder
+540,70,Tilt housing,25,make,78,16,0,+z,5,18,no,thread,M6,16,,157,Cross slide
+541,70,Tilt housing,25,make,78,82,0,+z,5,18,no,thread,M6,16,,158,Cross slide
+542,71,Tilt shaft,26,make,12.5,122,12.5,-y,6.8,21.5,no,thread,M8,19,,168,Spindle arm
+543,75,Tilt motor plate,27,make,0,7.5,42.7,+x,6.5,3,no,counterbore,,,,162,Tilt motor
+544,75,Tilt motor plate,27,make,3,7.5,42.7,+x,3.4,5,yes,clearance,,,,162,Tilt motor
+545,75,Tilt motor plate,27,make,0,7.5,73.7,+x,6.5,3,no,counterbore,,,,163,Tilt motor
+546,75,Tilt motor plate,27,make,3,7.5,73.7,+x,3.4,5,yes,clearance,,,,163,Tilt motor
+547,75,Tilt motor plate,27,make,0,38.5,42.7,+x,6.5,3,no,counterbore,,,,164,Tilt motor
+548,75,Tilt motor plate,27,make,3,38.5,42.7,+x,3.4,5,yes,clearance,,,,164,Tilt motor
+549,75,Tilt motor plate,27,make,0,38.5,73.7,+x,6.5,3,no,counterbore,,,,165,Tilt motor
+550,75,Tilt motor plate,27,make,3,38.5,73.7,+x,3.4,5,yes,clearance,,,,165,Tilt motor
+551,75,Tilt motor plate,27,make,0,23,58.2,+x,22.4,8,yes,bore,,,,,the collar of Tilt motor goes in
+552,75,Tilt motor plate,27,make,6,51,11,-x,4.5,6,yes,clearance,,,,159,Tilt housing
+553,75,Tilt motor plate,27,make,8,51,11,-x,8,2,no,counterbore,,,,159,Tilt housing
+554,75,Tilt motor plate,27,make,6,51,37,-x,4.5,6,yes,clearance,,,,160,Tilt housing
+555,75,Tilt motor plate,27,make,8,51,37,-x,8,2,no,counterbore,,,,160,Tilt housing
+556,75,Tilt motor plate,27,make,6,51,63,-x,4.5,6,yes,clearance,,,,161,Tilt housing
+557,75,Tilt motor plate,27,make,8,51,63,-x,8,2,no,counterbore,,,,161,Tilt housing
+558,76,Tilt motor,,"bought, must have it",21,5.7,5.7,+x,2.5,5,no,thread,M3,5,,162,Tilt motor plate
+559,76,Tilt motor,,"bought, must have it",21,5.7,36.7,+x,2.5,5,no,thread,M3,5,,163,Tilt motor plate
+560,76,Tilt motor,,"bought, must have it",21,36.7,5.7,+x,2.5,5,no,thread,M3,5,,164,Tilt motor plate
+561,76,Tilt motor,,"bought, must have it",21,36.7,36.7,+x,2.5,5,no,thread,M3,5,,165,Tilt motor plate
+562,78,Nozzle holder,28,make,10,0,20,+y,11.8,12,no,bore,,,,,
+563,78,Nozzle holder,28,make,10,12,20,+y,8,2.5,no,bore,,,,,
+564,78,Nozzle holder,28,make,10,14.5,20,+y,13.7,10.5,no,bore,NPT 1/4,10.5,,,Coolant nozzle
+565,78,Nozzle holder,28,make,33,16.5,6,-z,4.5,6,yes,clearance,,,,166,Tilt housing
+566,78,Nozzle holder,28,make,33,16.5,10,-z,8,4,no,counterbore,,,,166,Tilt housing
+567,78,Nozzle holder,28,make,43,16.5,6,-z,4.5,6,yes,clearance,,,,167,Tilt housing
+568,78,Nozzle holder,28,make,43,16.5,10,-z,8,4,no,counterbore,,,,167,Tilt housing
+569,80,Spindle arm,29,make,27,7,27,-y,9,7,yes,clearance,,,,168,Tilt shaft
+570,80,Spindle arm,29,make,27,13,27,-y,15,6,no,counterbore,,,,168,Tilt shaft
+571,80,Spindle arm,29,make,97,0,8,+y,6.6,13,yes,clearance,,,,169,Spindle clamp
+572,80,Spindle arm,29,make,97,0,57,+y,6.6,13,yes,clearance,,,,170,Spindle clamp
+573,80,Spindle arm,29,make,151,0,8,+y,6.6,13,yes,clearance,,,,173,Spindle clamp 2
+574,80,Spindle arm,29,make,151,0,57,+y,6.6,13,yes,clearance,,,,174,Spindle clamp 2
+575,80,Spindle arm,29,make,143.5,6.5,67,-z,3.3,10.4,no,thread,M4,9,,177,Cable arm
+576,80,Spindle arm,29,make,158.5,6.5,67,-z,3.3,10.4,no,thread,M4,9,,178,Cable arm
+577,81,Grinding spindle,30,make,0,37,37,+x,26,3,no,bore,,,,,"free for Wheel shaft, 1 play"
+578,81,Grinding spindle,30,make,3,37,37,+x,42,25.9,no,bore,,,H6,,Wheel bearing
+579,81,Grinding spindle,30,make,28.9,37,37,+x,60,73,no,bore,,,,,"free for Spindle motor, 0.4 play"
+580,81,Grinding spindle,30,make,101.9,37,37,+x,62,12.55,no,bore,,,N7,,Spindle rear plate
+581,81,Grinding spindle,30,make,114.45,37,37,+x,62,8.1,no,bore,,,N7,,Spindle rear plate
+582,81,Grinding spindle,30,make,122.55,37,37,+x,62,0.95,no,bore,,,N7,,Spindle rear plate
+583,81,Grinding spindle,30,make,123.5,37,37,+x,65,6.5,no,bore,M65 x 1,6.5,,,Spindle cap
+584,81,Grinding spindle,30,make,118.5,17.2,17.2,0 -0.7071 -0.7071,8,12,yes,bore,,,H7,,Wheel speed sensor 1
+585,81,Grinding spindle,30,make,118.5,17.2,56.8,0 -0.7071 0.7071,8,12,yes,bore,,,H7,,Wheel speed sensor 2
+586,82,Spindle clamp,31,make,0,21,38,+x,3.3,11.4,no,thread,M4,10,,179,Small wheel switch
+587,82,Spindle clamp,31,make,0,21,60,+x,3.3,11.4,no,thread,M4,10,,180,Small wheel switch
+588,82,Spindle clamp,31,make,0,79,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
+589,82,Spindle clamp,31,make,12,0,29,+y,5,20,no,thread,M6,18,,169,Spindle arm
+590,82,Spindle clamp,31,make,12,0,78,+y,5,20,no,thread,M6,18,,170,Spindle arm
+591,82,Spindle clamp,31,make,12,79,6.5,-y,5,18,no,thread,M6,16,,171,Spindle strap
+592,82,Spindle clamp,31,make,12,79,89.5,-y,5,18,no,thread,M6,16,,172,Spindle strap
+593,83,Spindle strap,32,make,0,-0.2,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
+594,83,Spindle strap,32,make,12,34.8,6.5,-y,6.6,34.8,yes,clearance,,,,171,Spindle clamp
+595,83,Spindle strap,32,make,12,40.8,6.5,-y,11,6,no,counterbore,,,,171,Spindle clamp
+596,83,Spindle strap,32,make,12,34.8,89.5,-y,6.6,34.8,yes,clearance,,,,172,Spindle clamp
+597,83,Spindle strap,32,make,12,40.8,89.5,-y,11,6,no,counterbore,,,,172,Spindle clamp
+598,84,Spindle clamp 2,33,make,0,79,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
+599,84,Spindle clamp 2,33,make,12,0,29,+y,5,20,no,thread,M6,18,,173,Spindle arm
+600,84,Spindle clamp 2,33,make,12,0,78,+y,5,20,no,thread,M6,18,,174,Spindle arm
+601,84,Spindle clamp 2,33,make,12,79,6.5,-y,5,18,no,thread,M6,16,,175,Spindle strap 2
+602,84,Spindle clamp 2,33,make,12,79,89.5,-y,5,18,no,thread,M6,16,,176,Spindle strap 2
+603,85,Spindle strap 2,32,make,0,-0.2,48,+x,74,24,yes,bore,,,H7,,Grinding spindle
+604,85,Spindle strap 2,32,make,12,34.8,6.5,-y,6.6,34.8,yes,clearance,,,,175,Spindle clamp 2
+605,85,Spindle strap 2,32,make,12,40.8,6.5,-y,11,6,no,counterbore,,,,175,Spindle clamp 2
+606,85,Spindle strap 2,32,make,12,34.8,89.5,-y,6.6,34.8,yes,clearance,,,,176,Spindle clamp 2
+607,85,Spindle strap 2,32,make,12,40.8,89.5,-y,11,6,no,counterbore,,,,176,Spindle clamp 2
+608,91,Spindle rear plate,35,make,0,31,31,+x,32,11,no,bore,,,G7,,Spindle rear bearing
+609,91,Spindle rear plate,35,make,11,31,31,+x,24,0.5,no,bore,,,,,
+610,91,Spindle rear plate,35,make,11.5,31,31,+x,52,0.95,no,bore,,,,,
+611,91,Spindle rear plate,35,make,12.45,31,31,+x,52,8.1,no,bore,,,,,
+612,91,Spindle rear plate,35,make,20.55,31,31,+x,52,0.95,no,bore,,,,,
+613,91,Spindle rear plate,35,make,16.5,14.03,14.03,0 -0.7071 -0.7071,8,9,yes,bore,,,H7,,Wheel speed sensor 1
+614,91,Spindle rear plate,35,make,16.5,14.03,47.97,0 -0.7071 0.7071,8,9,yes,bore,,,H7,,Wheel speed sensor 2
+615,93,Speed disc,36,make,0,18.03,22,+x,12,8,yes,bore,,,N7,,Wheel shaft
+616,97,Cable arm,38,make,4.5,178.5,12,-z,4.5,12,yes,clearance,,,,177,Spindle arm
+617,97,Cable arm,38,make,19.5,178.5,12,-z,4.5,12,yes,clearance,,,,178,Spindle arm
+618,98,Small wheel switch,,"bought, must have it",0,19,7,+x,8,6,no,counterbore,,,,179,Spindle clamp
+619,98,Small wheel switch,,"bought, must have it",6,19,7,+x,4.5,7,yes,clearance,,,,179,Spindle clamp
+620,98,Small wheel switch,,"bought, must have it",0,19,29,+x,8,6,no,counterbore,,,,180,Spindle clamp
+621,98,Small wheel switch,,"bought, must have it",6,19,29,+x,4.5,7,yes,clearance,,,,180,Spindle clamp
+622,99,Turret housing,39,make,0,18,8,+x,3.3,8.4,no,thread,M4,7,,185,Turret front plate
+623,99,Turret housing,39,make,0,18,48,+x,3.3,8.4,no,thread,M4,7,,186,Turret front plate
+624,99,Turret housing,39,make,0,66,8,+x,3.3,8.4,no,thread,M4,7,,187,Turret front plate
+625,99,Turret housing,39,make,0,66,48,+x,3.3,8.4,no,thread,M4,7,,188,Turret front plate
+626,99,Turret housing,39,make,0,42,30,+x,42,7,no,bore,,,N7,,Turret bearing
+627,99,Turret housing,39,make,7,42,30,+x,22,8,no,bore,,,,,"free for Turret shaft, 2 play"
+628,99,Turret housing,39,make,15,42,30,+x,46,4,no,bore,,,,,
+629,99,Turret housing,39,make,19,42,30,+x,46,1.5,no,bore,,,,,
+630,99,Turret housing,39,make,20.5,42,30,+x,46,5,no,bore,,,,,"free for Turret wheel, 2 play"
+631,99,Turret housing,39,make,25.5,42,30,+x,46,9.5,no,bore,,,,,"free for Turret wheel, 2 play"
+632,99,Turret housing,39,make,35,42,30,+x,48,15,no,bore,,,N7,,Turret bearing seat
+633,99,Turret housing,39,make,50,42,30,+x,48,13,no,bore,,,,,
+634,99,Turret housing,39,make,50,66,4.5,-x,2.5,10,no,thread,M3,9,,193,Slip ring tab
+635,99,Turret housing,39,make,50,66,55.5,-x,2.5,10,no,thread,M3,9,,194,Slip ring tab
+636,99,Turret housing,39,make,11,20,0,+z,4.2,16.6,no,thread,M5,15,,181,Cross slide
+637,99,Turret housing,39,make,11,37,0,+z,4.2,16.6,no,thread,M5,15,,182,Cross slide
+638,99,Turret housing,39,make,23,27,0,+z,5,9,no,bore,,,,,
+639,99,Turret housing,39,make,23,27,9,+z,5,5,no,bore,,,,,
+640,99,Turret housing,39,make,23,27,41,+z,5,10,no,bore,,,,,
+641,99,Turret housing,39,make,23,27,51,+z,5,0.5,no,bore,,,,,
+642,99,Turret housing,39,make,56.5,6,0,+z,4.2,11.6,no,thread,M5,10,,183,Cross slide
+643,99,Turret housing,39,make,56.5,20,0,+z,4.2,11.6,no,thread,M5,10,,184,Cross slide
+644,100,Turret bearing seat,40,make,0,24,24,+x,34,3,no,bore,,,,,
+645,100,Turret bearing seat,40,make,3,24,24,+x,42,12,no,bore,,,N7,,Turret bearing 2
+646,101,Turret front plate,41,make,0,21,8,+x,8,2,no,counterbore,,,,185,Turret housing
+647,101,Turret front plate,41,make,2,21,8,+x,4.5,4,yes,clearance,,,,185,Turret housing
+648,101,Turret front plate,41,make,0,21,48,+x,8,2,no,counterbore,,,,186,Turret housing
+649,101,Turret front plate,41,make,2,21,48,+x,4.5,4,yes,clearance,,,,186,Turret housing
+650,101,Turret front plate,41,make,0,69,8,+x,8,2,no,counterbore,,,,187,Turret housing
+651,101,Turret front plate,41,make,2,69,8,+x,4.5,4,yes,clearance,,,,187,Turret housing
+652,101,Turret front plate,41,make,0,69,48,+x,8,2,no,counterbore,,,,188,Turret housing
+653,101,Turret front plate,41,make,2,69,48,+x,4.5,4,yes,clearance,,,,188,Turret housing
+654,101,Turret front plate,41,make,0,45,30,+x,42,6,yes,bore,,,H7,,Turret bearing
+655,103,Turret disc,42,make,0,32.5,12.37,+x,5,4.95,no,bore,M5,4.95,,,Set screw 8
+656,103,Turret disc,42,make,4.95,32.5,12.37,+x,5,0.05,no,bore,,,,,
+657,103,Turret disc,42,make,0,37,20.16,+x,5,4.95,no,bore,M5,4.95,,,Set screw 7
+658,103,Turret disc,42,make,4.95,37,20.16,+x,5,0.05,no,bore,,,,,
+659,103,Turret disc,42,make,0,83,99.84,+x,5,4.95,no,bore,M5,4.95,,,Set screw
+660,103,Turret disc,42,make,4.95,83,99.84,+x,5,0.05,no,bore,,,,,
+661,103,Turret disc,42,make,0,85,16.7,+x,5,4.95,no,bore,M5,4.95,,,Set screw 9
+662,103,Turret disc,42,make,4.95,85,16.7,+x,5,0.05,no,bore,,,,,
+663,103,Turret disc,42,make,0,87.5,107.63,+x,5,4.95,no,bore,M5,4.95,,,Set screw 2
+664,103,Turret disc,42,make,4.95,87.5,107.63,+x,5,0.05,no,bore,,,,,
+665,103,Turret disc,42,make,0,10,60,+x,11,8,no,bore,,,H7,,Tool drill
+666,103,Turret disc,42,make,8,10,60,+x,11,4,no,bore,,,H7,,Tool drill
+667,103,Turret disc,42,make,12,10,60,+x,11,16,no,bore,,,H7,,Tool drill
+668,103,Turret disc,42,make,28,10,60,+x,11,4,no,bore,,,H7,,Tool drill
+669,103,Turret disc,42,make,32,10,60,+x,11,8,no,bore,,,H7,,Tool drill
+670,103,Turret disc,42,make,0,35,103.3,+x,11,8,no,bore,,,H7,,Tool bore
+671,103,Turret disc,42,make,8,35,103.3,+x,11,4,no,bore,,,H7,,Tool bore
+672,103,Turret disc,42,make,12,35,103.3,+x,11,16,no,bore,,,H7,,Tool bore
+673,103,Turret disc,42,make,28,35,103.3,+x,11,4,no,bore,,,H7,,Tool bore
+674,103,Turret disc,42,make,32,35,103.3,+x,11,8,no,bore,,,H7,,Tool bore
+675,103,Turret disc,42,make,6,60,60,+x,6,3,no,bore,,,,,
+676,103,Turret disc,42,make,9,60,60,+x,6,3,no,bore,,,,,
+677,103,Turret disc,42,make,12,60,60,+x,6,1,no,bore,,,,,
+678,103,Turret disc,42,make,13,60,60,+x,6,18,no,bore,,,,,
+679,103,Turret disc,42,make,31,60,60,+x,42,8.5,no,bore,,,H7,,Turret shaft
+680,103,Turret disc,42,make,31,49.04,49.04,-x,4.2,11.1,no,thread,M5,9.5,,191,Turret shaft
+681,103,Turret disc,42,make,31,49.04,70.96,-x,4.2,11.1,no,thread,M5,9.5,,190,Turret shaft
+682,103,Turret disc,42,make,31,70.96,49.04,-x,4.2,11.1,no,thread,M5,9.5,,192,Turret shaft
+683,103,Turret disc,42,make,31,70.96,70.96,-x,4.2,11.1,no,thread,M5,9.5,,189,Turret shaft
+684,103,Turret disc,42,make,39.5,60,60,+x,84,0.5,no,bore,,,,,
+685,103,Turret disc,42,make,10,0.1,60,+y,4,4.35,no,bore,M4,4.35,,,Set screw 5
+686,103,Turret disc,42,make,10,4.45,60,+y,4,0.05,no,bore,,,,,
+687,103,Turret disc,42,make,30,0.1,60,+y,4,4.35,no,bore,M4,4.35,,,Set screw 6
+688,103,Turret disc,42,make,30,4.45,60,+y,4,0.05,no,bore,,,,,
+689,103,Turret disc,42,make,11,80,94.64,0 0.5 0.866,12,40,no,bore,,,H7,,Tool turn
+690,103,Turret disc,42,make,10,30.05,111.88,0 0.5 -0.8661,4,4.4,no,bore,,,H7,,Set screw 3
+691,103,Turret disc,42,make,30,30.05,111.88,0 0.5 -0.8661,4,4.4,no,bore,,,H7,,Set screw 4
+692,103,Turret disc,42,make,11,40,25.36,0 -0.5 -0.866,12,40,no,bore,,,H7,,Tool thread
+693,103,Turret disc,42,make,11,81,23.63,0 0.5 -0.866,12,34,no,bore,,,H7,,Touch probe
+694,103,Turret disc,42,make,11,60,60,0 0.5 -0.866,4,42,yes,bore,,,,,
+695,104,Turret shaft,43,make,3.5,10.04,10.04,-x,5.5,3.5,yes,clearance,,,,191,Turret disc
+696,104,Turret shaft,43,make,8.5,10.04,10.04,-x,10,5,no,counterbore,,,,191,Turret disc
+697,104,Turret shaft,43,make,3.5,10.04,31.96,-x,5.5,3.5,yes,clearance,,,,190,Turret disc
+698,104,Turret shaft,43,make,8.5,10.04,31.96,-x,10,5,no,counterbore,,,,190,Turret disc
+699,104,Turret shaft,43,make,3.5,31.96,10.04,-x,5.5,3.5,yes,clearance,,,,192,Turret disc
+700,104,Turret shaft,43,make,8.5,31.96,10.04,-x,10,5,no,counterbore,,,,192,Turret disc
+701,104,Turret shaft,43,make,3.5,31.96,31.96,-x,5.5,3.5,yes,clearance,,,,189,Turret disc
+702,104,Turret shaft,43,make,8.5,31.96,31.96,-x,10,5,no,counterbore,,,,189,Turret disc
+703,104,Turret shaft,43,make,0,21,21,+x,6,65.2,no,bore,,,,,
+704,104,Turret shaft,43,make,65.2,21,21,+x,12.3,17.2,no,bore,,,,,"free for Turret slip ring, 0.3 play"
+705,106,Slip ring tab,44,make,0,6,30,+x,44,15,no,bore,,,,,
+706,106,Slip ring tab,44,make,15,6,30,+x,7,2,no,bore,,,,,
+707,106,Slip ring tab,44,make,17,30,4.5,-x,3.4,17,yes,clearance,,,,193,Turret housing
+708,106,Slip ring tab,44,make,17,30,55.5,-x,3.4,17,yes,clearance,,,,194,Turret housing
+709,112,Turret motor plate,45,make,6.5,4,43.7,-y,3.4,4,yes,clearance,,,,197,Turret motor
+710,112,Turret motor plate,45,make,6.5,7,43.7,-y,6.5,3,no,counterbore,,,,197,Turret motor
+711,112,Turret motor plate,45,make,6.5,4,74.7,-y,3.4,4,yes,clearance,,,,198,Turret motor
+712,112,Turret motor plate,45,make,6.5,7,74.7,-y,6.5,3,no,counterbore,,,,198,Turret motor
+713,112,Turret motor plate,45,make,22,0,59.2,+y,22.4,7,yes,bore,,,,,the collar of Turret motor goes in
+714,112,Turret motor plate,45,make,37.5,4,43.7,-y,3.4,4,yes,clearance,,,,199,Turret motor
+715,112,Turret motor plate,45,make,37.5,7,43.7,-y,6.5,3,no,counterbore,,,,199,Turret motor
+716,112,Turret motor plate,45,make,37.5,4,74.7,-y,3.4,4,yes,clearance,,,,200,Turret motor
+717,112,Turret motor plate,45,make,37.5,7,74.7,-y,6.5,3,no,counterbore,,,,200,Turret motor
+718,112,Turret motor plate,45,make,6,3.5,0,+z,3.3,15.4,no,thread,M4,14,,195,Cross slide
+719,112,Turret motor plate,45,make,38,3.5,0,+z,3.3,15.4,no,thread,M4,14,,196,Cross slide
+720,113,Turret motor,,"bought, must have it",5.7,51,5.7,-y,2.5,6,no,thread,M3,6,,197,Turret motor plate
+721,113,Turret motor,,"bought, must have it",5.7,51,36.7,-y,2.5,6,no,thread,M3,6,,198,Turret motor plate
+722,113,Turret motor,,"bought, must have it",36.7,51,5.7,-y,2.5,6,no,thread,M3,6,,199,Turret motor plate
+723,113,Turret motor,,"bought, must have it",36.7,51,36.7,-y,2.5,6,no,thread,M3,6,,200,Turret motor plate
+724,130,Rest arm,46,make,5,20,0,+z,6.6,20,yes,clearance,,,,201,Carriage
+725,130,Rest arm,46,make,5,60,0,+z,6.6,20,yes,clearance,,,,202,Carriage
+726,130,Rest arm,46,make,5,110,0,+z,6.6,20,yes,clearance,,,,203,Carriage
+727,130,Rest arm,46,make,18,250,20,-z,4.2,18.6,no,thread,M5,17,,204,Rest base
+728,130,Rest arm,46,make,18,310,20,-z,4.2,18.6,no,thread,M5,17,,205,Rest base
+729,130,Rest arm,46,make,18,370,20,-z,4.2,18.6,no,thread,M5,17,,206,Rest base
+730,131,Rest base,47,make,24,0,6.5,+y,2.5,12,no,thread,M3,11,,222,Rest motor plate
+731,131,Rest base,47,make,76,0,6.5,+y,2.5,12,no,thread,M3,11,,223,Rest motor plate
+732,131,Rest base,47,make,14,15,14,-z,2.5,8.5,no,thread,M3,7.5,,207,Rest rail
+733,131,Rest base,47,make,14,40,14,-z,2.5,8.5,no,thread,M3,7.5,,208,Rest rail
+734,131,Rest base,47,make,14,65,14,-z,2.5,8.5,no,thread,M3,7.5,,209,Rest rail
+735,131,Rest base,47,make,14,90,14,-z,2.5,8.5,no,thread,M3,7.5,,210,Rest rail
+736,131,Rest base,47,make,14,115,14,-z,2.5,8.5,no,thread,M3,7.5,,211,Rest rail
+737,131,Rest base,47,make,14,140,14,-z,2.5,8.5,no,thread,M3,7.5,,212,Rest rail
+738,131,Rest base,47,make,14,165,14,-z,2.5,8.5,no,thread,M3,7.5,,213,Rest rail
+739,131,Rest base,47,make,84,15,9,-z,5.5,9,yes,clearance,,,,204,Rest arm
+740,131,Rest base,47,make,84,15,14,-z,10,5,no,counterbore,,,,204,Rest arm
+741,131,Rest base,47,make,84,75,9,-z,5.5,9,yes,clearance,,,,205,Rest arm
+742,131,Rest base,47,make,84,75,14,-z,10,5,no,counterbore,,,,205,Rest arm
+743,131,Rest base,47,make,84,135,9,-z,5.5,9,yes,clearance,,,,206,Rest arm
+744,131,Rest base,47,make,84,135,14,-z,10,5,no,counterbore,,,,206,Rest arm
+745,132,Rest rail,,"bought, must have it",6,14,3.5,-z,3.4,3.5,yes,clearance,,,,207,Rest base
+746,132,Rest rail,,"bought, must have it",6,14,8,-z,6.5,4.5,no,counterbore,,,,207,Rest base
+747,132,Rest rail,,"bought, must have it",6,39,3.5,-z,3.4,3.5,yes,clearance,,,,208,Rest base
+748,132,Rest rail,,"bought, must have it",6,39,8,-z,6.5,4.5,no,counterbore,,,,208,Rest base
+749,132,Rest rail,,"bought, must have it",6,64,3.5,-z,3.4,3.5,yes,clearance,,,,209,Rest base
+750,132,Rest rail,,"bought, must have it",6,64,8,-z,6.5,4.5,no,counterbore,,,,209,Rest base
+751,132,Rest rail,,"bought, must have it",6,89,3.5,-z,3.4,3.5,yes,clearance,,,,210,Rest base
+752,132,Rest rail,,"bought, must have it",6,89,8,-z,6.5,4.5,no,counterbore,,,,210,Rest base
+753,132,Rest rail,,"bought, must have it",6,114,3.5,-z,3.4,3.5,yes,clearance,,,,211,Rest base
+754,132,Rest rail,,"bought, must have it",6,114,8,-z,6.5,4.5,no,counterbore,,,,211,Rest base
+755,132,Rest rail,,"bought, must have it",6,139,3.5,-z,3.4,3.5,yes,clearance,,,,212,Rest base
+756,132,Rest rail,,"bought, must have it",6,139,8,-z,6.5,4.5,no,counterbore,,,,212,Rest base
+757,132,Rest rail,,"bought, must have it",6,164,3.5,-z,3.4,3.5,yes,clearance,,,,213,Rest base
+758,132,Rest rail,,"bought, must have it",6,164,8,-z,6.5,4.5,no,counterbore,,,,213,Rest base
+759,133,Rest block,,"bought, must have it",3.5,12.7,10,-z,2.5,3.4,no,thread,M3,3.4,,214,Rest slide
+760,133,Rest block,,"bought, must have it",3.5,32.7,10,-z,2.5,3.4,no,thread,M3,3.4,,215,Rest slide
+761,133,Rest block,,"bought, must have it",23.5,12.7,10,-z,2.5,3.4,no,thread,M3,3.4,,216,Rest slide
+762,133,Rest block,,"bought, must have it",23.5,32.7,10,-z,2.5,3.4,no,thread,M3,3.4,,217,Rest slide
+763,134,Rest slide,48,make,28,8,47,-x,3.3,11.9,no,thread,M4,10.5,,228,Gauge
+764,134,Rest slide,48,make,28,8,64,-x,3.3,11.9,no,thread,M4,10.5,,229,Gauge
+765,134,Rest slide,48,make,20.5,16,55,-y,4.5,16,yes,clearance,,,,218,Rest fork
+766,134,Rest slide,48,make,20.5,16,73,-y,4.5,16,yes,clearance,,,,219,Rest fork
+767,134,Rest slide,48,make,4.5,28.7,6.6,-z,3.4,6.6,yes,clearance,,,,214,Rest block
+768,134,Rest slide,48,make,4.5,28.7,10,-z,6.5,3.4,no,counterbore,,,,214,Rest block
+769,134,Rest slide,48,make,4.5,48.7,6.6,-z,3.4,6.6,yes,clearance,,,,215,Rest block
+770,134,Rest slide,48,make,4.5,48.7,10,-z,6.5,3.4,no,counterbore,,,,215,Rest block
+771,134,Rest slide,48,make,24.5,28.7,6.6,-z,3.4,6.6,yes,clearance,,,,216,Rest block
+772,134,Rest slide,48,make,24.5,28.7,10,-z,6.5,3.4,no,counterbore,,,,216,Rest block
+773,134,Rest slide,48,make,24.5,48.7,6.6,-z,3.4,6.6,yes,clearance,,,,217,Rest block
+774,134,Rest slide,48,make,24.5,48.7,10,-z,6.5,3.4,no,counterbore,,,,217,Rest block
+775,134,Rest slide,48,make,57,34,6,-z,3.4,6,yes,clearance,,,,220,Rest nut
+776,134,Rest slide,48,make,57,34,10,-z,6.5,4,no,counterbore,,,,220,Rest nut
+777,134,Rest slide,48,make,57,50,6,-z,3.4,6,yes,clearance,,,,221,Rest nut
+778,134,Rest slide,48,make,57,50,10,-z,6.5,4,no,counterbore,,,,221,Rest nut
+779,135,Rest fork,49,make,8,83,6,-y,3.3,16.4,no,thread,M4,15,,218,Rest slide
+780,135,Rest fork,49,make,8,83,24,-y,3.3,16.4,no,thread,M4,15,,219,Rest slide
+781,136,Rest nut,50,make,9,0,6,+y,8.2,28,yes,bore,,,,,"free for Rest screw, 0.2 play"
+782,136,Rest nut,50,make,15.5,4,12,-z,2.5,12,yes,thread,M3,12,,220,Rest slide
+783,136,Rest nut,50,make,15.5,20,12,-z,2.5,12,yes,thread,M3,12,,221,Rest slide
+784,137,Rest motor plate,51,make,4,0,6,+y,3.4,6,yes,clearance,,,,222,Rest base
+785,137,Rest motor plate,51,make,14.5,3,5,-y,3.4,3,yes,clearance,,,,224,Rest motor
+786,137,Rest motor plate,51,make,14.5,6,5,-y,6.5,3,no,counterbore,,,,224,Rest motor
+787,137,Rest motor plate,51,make,14.5,3,36,-y,3.4,3,yes,clearance,,,,225,Rest motor
+788,137,Rest motor plate,51,make,14.5,6,36,-y,6.5,3,no,counterbore,,,,225,Rest motor
+789,137,Rest motor plate,51,make,30,0,20.5,+y,22.4,6,yes,bore,,,,,the collar of Rest motor goes in
+790,137,Rest motor plate,51,make,45.5,3,5,-y,3.4,3,yes,clearance,,,,226,Rest motor
+791,137,Rest motor plate,51,make,45.5,6,5,-y,6.5,3,no,counterbore,,,,226,Rest motor
+792,137,Rest motor plate,51,make,45.5,3,36,-y,3.4,3,yes,clearance,,,,227,Rest motor
+793,137,Rest motor plate,51,make,45.5,6,36,-y,6.5,3,no,counterbore,,,,227,Rest motor
+794,137,Rest motor plate,51,make,56,0,6,+y,3.4,6,yes,clearance,,,,223,Rest base
+795,138,Rest motor,,"bought, must have it",5.7,24,5.7,-y,2.5,5,no,thread,M3,5,,224,Rest motor plate
+796,138,Rest motor,,"bought, must have it",5.7,24,36.7,-y,2.5,5,no,thread,M3,5,,225,Rest motor plate
+797,138,Rest motor,,"bought, must have it",36.7,24,5.7,-y,2.5,5,no,thread,M3,5,,226,Rest motor plate
+798,138,Rest motor,,"bought, must have it",36.7,24,36.7,-y,2.5,5,no,thread,M3,5,,227,Rest motor plate
+799,141,Gauge,,"bought, must have it",10.5,92,6,-x,4.5,10.5,yes,clearance,,,,228,Rest slide
+800,141,Gauge,,"bought, must have it",14.5,92,6,-x,8,4,no,counterbore,,,,228,Rest slide
+801,141,Gauge,,"bought, must have it",10.5,92,23,-x,4.5,10.5,yes,clearance,,,,229,Rest slide
+802,141,Gauge,,"bought, must have it",14.5,92,23,-x,8,4,no,counterbore,,,,229,Rest slide
+803,142,Tail plate,52,make,32,14,14.2,-z,5.5,14.2,yes,clearance,,,,230,Tail block
+804,142,Tail plate,52,make,32,14,20,-z,10,5.8,no,counterbore,,,,230,Tail block
+805,142,Tail plate,52,make,32,46,14.2,-z,5.5,14.2,yes,clearance,,,,231,Tail block
+806,142,Tail plate,52,make,32,46,20,-z,10,5.8,no,counterbore,,,,231,Tail block
+807,142,Tail plate,52,make,32,264,14.2,-z,5.5,14.2,yes,clearance,,,,234,Tail block 2
+808,142,Tail plate,52,make,32,264,20,-z,10,5.8,no,counterbore,,,,234,Tail block 2
+809,142,Tail plate,52,make,32,296,14.2,-z,5.5,14.2,yes,clearance,,,,235,Tail block 2
+810,142,Tail plate,52,make,32,296,20,-z,10,5.8,no,counterbore,,,,235,Tail block 2
+811,142,Tail plate,52,make,38,110,12,-z,4.5,12,yes,clearance,,,,247,Belt clamp
+812,142,Tail plate,52,make,38,110,20,-z,8,8,no,counterbore,,,,247,Belt clamp
+813,142,Tail plate,52,make,62,110,12,-z,4.5,12,yes,clearance,,,,248,Belt clamp
+814,142,Tail plate,52,make,62,110,20,-z,8,8,no,counterbore,,,,248,Belt clamp
+815,142,Tail plate,52,make,68,14,14.2,-z,5.5,14.2,yes,clearance,,,,232,Tail block
+816,142,Tail plate,52,make,68,14,20,-z,10,5.8,no,counterbore,,,,232,Tail block
+817,142,Tail plate,52,make,68,46,14.2,-z,5.5,14.2,yes,clearance,,,,233,Tail block
+818,142,Tail plate,52,make,68,46,20,-z,10,5.8,no,counterbore,,,,233,Tail block
+819,142,Tail plate,52,make,68,264,14.2,-z,5.5,14.2,yes,clearance,,,,236,Tail block 2
+820,142,Tail plate,52,make,68,264,20,-z,10,5.8,no,counterbore,,,,236,Tail block 2
+821,142,Tail plate,52,make,68,296,14.2,-z,5.5,14.2,yes,clearance,,,,237,Tail block 2
+822,142,Tail plate,52,make,68,296,20,-z,10,5.8,no,counterbore,,,,237,Tail block 2
+823,143,Tail block,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,230,Tail plate
+824,143,Tail block,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,231,Tail plate
+825,143,Tail block,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,232,Tail plate
+826,143,Tail block,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,233,Tail plate
+827,144,Tail block 2,,"bought, must have it",20.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,234,Tail plate
+828,144,Tail block 2,,"bought, must have it",20.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,235,Tail plate
+829,144,Tail block 2,,"bought, must have it",56.75,6,25.4,-z,4.2,5.8,no,thread,M5,5.8,,236,Tail plate
+830,144,Tail block 2,,"bought, must have it",56.75,38,25.4,-z,4.2,5.8,no,thread,M5,5.8,,237,Tail plate
+831,145,Tail body,53,make,0,310,74,+x,40,6,no,bore,,,H7,,Snout
+832,145,Tail body,53,make,94,310,74,+x,40,6,no,bore,,,H7,,Snout
+833,146,Tail filling,54,make,0,310,68,+x,40,88,yes,bore,,,H7,,Snout
+834,147,Snout,55,make,0,20,20,+x,18,289,yes,bore,,,G7,,Tail centre
+835,147,Snout,55,make,24,20,0,+z,4.2,9.6,no,thread,M5,8,,238,Dresser holder
+836,149,Dresser holder,56,make,0,46,58,+x,40,14,yes,bore,,,H7,,Snout
+837,149,Dresser holder,56,make,7,0,5,+y,6,12.5,no,bore,M6,12.5,,,Diamond
+838,149,Dresser holder,56,make,7,46,0,+z,10,5,no,counterbore,,,,238,Snout
+839,149,Dresser holder,56,make,7,46,5,+z,5.5,32.98,yes,clearance,,,,238,Snout
+840,151,Belt bracket,57,make,5,9,28,-x,5.5,5,yes,clearance,,,,239,End plate
+841,151,Belt bracket,57,make,10,9,28,-x,10,5,no,counterbore,,,,239,End plate
+842,151,Belt bracket,57,make,5,39,28,-x,5.5,5,yes,clearance,,,,240,End plate
+843,151,Belt bracket,57,make,10,39,28,-x,10,5,no,counterbore,,,,240,End plate
+844,151,Belt bracket,57,make,17.5,8.5,46,-z,3.4,8,yes,clearance,,,,241,Tail gearbox
+845,151,Belt bracket,57,make,17.5,39.5,46,-z,3.4,8,yes,clearance,,,,242,Tail gearbox
+846,151,Belt bracket,57,make,33,24,38,+z,22.4,8,no,bore,,,,,the collar of Tail gearbox goes in
+847,151,Belt bracket,57,make,48.5,8.5,46,-z,3.4,8,yes,clearance,,,,243,Tail gearbox
+848,151,Belt bracket,57,make,48.5,39.5,46,-z,3.4,8,yes,clearance,,,,244,Tail gearbox
+849,152,Tail gearbox,,"bought, must have it",5.7,5.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,241,Belt bracket
+850,152,Tail gearbox,,"bought, must have it",5.7,36.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,242,Belt bracket
+851,152,Tail gearbox,,"bought, must have it",36.7,5.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,243,Belt bracket
+852,152,Tail gearbox,,"bought, must have it",36.7,36.7,47.9,-z,2.5,3.9,no,thread,M3,3.9,,244,Belt bracket
+853,159,Belt clamp,59,make,8,0,20,+y,3.4,2.9,yes,clearance,,,,245,
+854,159,Belt clamp,59,make,8,5,20,+y,2.5,9,no,thread,M3,8,,245,
+855,159,Belt clamp,59,make,32,0,20,+y,3.4,2.9,yes,clearance,,,,246,
+856,159,Belt clamp,59,make,32,5,20,+y,2.5,9,no,thread,M3,8,,246,
+857,159,Belt clamp,59,make,8,11,47.5,-z,3.3,20.4,no,thread,M4,19,,247,Tail plate
+858,159,Belt clamp,59,make,32,11,47.5,-z,3.3,20.4,no,thread,M4,19,,248,Tail plate
+859,160,Pan,60,make,94,9,2,-z,4.5,2,yes,clearance,,,,250,Pan foot
+860,160,Pan,60,make,994,9,2,-z,4.5,2,yes,clearance,,,,252,Pan foot 2
+861,161,Pan foot,61,make,8,39,9,-y,4.5,39,yes,clearance,,,,249,Bed
+862,161,Pan foot,61,make,8,47,9,-y,8,8,no,counterbore,,,,249,Bed
+863,161,Pan foot,61,make,18,36,18,-z,3.3,10.4,no,thread,M4,9,,250,Pan
+864,162,Pan foot 2,61,make,8,39,9,-y,4.5,39,yes,clearance,,,,251,Bed
+865,162,Pan foot 2,61,make,8,47,9,-y,8,8,no,counterbore,,,,251,Bed
+866,162,Pan foot 2,61,make,18,36,18,-z,3.3,10.4,no,thread,M4,9,,252,Pan
+867,166,Coolant filter,,"bought, must have it",40,0,275,+y,5,12,no,thread,M6,12,,253,Filter bracket
+868,166,Coolant filter,,"bought, must have it",90,0,275,+y,5,12,no,thread,M6,12,,254,Filter bracket
+869,167,Filter bracket,63,make,35,0,401,+y,6.6,8,yes,clearance,,,,253,Coolant filter
+870,167,Filter bracket,63,make,85,0,401,+y,6.6,8,yes,clearance,,,,254,Coolant filter
+871,167,Filter bracket,63,make,20,28,0,+z,6.6,8,no,bore,,,,,"free for Filter stud, 0.6 play"
+872,167,Filter bracket,63,make,100,28,0,+z,6.6,8,no,bore,,,,,"free for Filter stud 2, 0.6 play"
+873,175,Housing left,64,make,0,8.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray
+874,175,Housing left,64,make,0,731.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray
+875,175,Housing left,64,make,0,786.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray
+876,175,Housing left,64,make,0,7.5,84,+x,3.3,2,no,bore,,,H7,,Rivets back
+877,175,Housing left,64,make,0,7.5,189,+x,3.3,2,no,bore,,,H7,,Rivets back
+878,175,Housing left,64,make,0,7.5,294,+x,3.3,2,no,bore,,,H7,,Rivets back
+879,175,Housing left,64,make,0,7.5,399,+x,3.3,2,no,bore,,,H7,,Rivets back
+880,176,Housing right,65,make,14,7.5,84,+x,3.3,2,no,bore,,,H7,,Rivets back 2
+881,176,Housing right,65,make,14,7.5,189,+x,3.3,2,no,bore,,,H7,,Rivets back 2
+882,176,Housing right,65,make,14,7.5,294,+x,3.3,2,no,bore,,,H7,,Rivets back 2
+883,176,Housing right,65,make,14,7.5,399,+x,3.3,2,no,bore,,,H7,,Rivets back 2
+884,176,Housing right,65,make,14,56.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+885,176,Housing right,65,make,14,256.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+886,176,Housing right,65,make,14,456.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+887,176,Housing right,65,make,14,626.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+888,176,Housing right,65,make,14,776.5,50,+x,3.3,2,no,bore,,,H7,,Rivets tray 2
+889,177,Housing back,66,make,2,9,84,+x,3.3,1.5,no,bore,,,H7,,Rivets back
+890,177,Housing back,66,make,2,9,189,+x,3.3,1.5,no,bore,,,H7,,Rivets back
+891,177,Housing back,66,make,2,9,294,+x,3.3,1.5,no,bore,,,H7,,Rivets back
+892,177,Housing back,66,make,2,9,399,+x,3.3,1.5,no,bore,,,H7,,Rivets back
+893,177,Housing back,66,make,1492.5,9,84,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
+894,177,Housing back,66,make,1492.5,9,189,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
+895,177,Housing back,66,make,1492.5,9,294,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
+896,177,Housing back,66,make,1492.5,9,399,+x,3.3,1.5,no,bore,,,H7,,Rivets back 2
+897,177,Housing back,66,make,154,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
+898,177,Housing back,66,make,404,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
+899,177,Housing back,66,make,654,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
+900,177,Housing back,66,make,904,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
+901,177,Housing back,66,make,1154,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
+902,177,Housing back,66,make,1384,0,50,+y,3.3,1.5,no,bore,,,H7,,Rivets tray 3
+903,178,Housing roof,67,make,114,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 8
+904,178,Housing roof,67,make,214,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 9
+905,178,Housing roof,67,make,1114,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 10
+906,178,Housing roof,67,make,1214,816,6,+y,6,1.5,no,bore,,,H7,,Front nut 11
+907,179,Housing front,68,make,114,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut
+908,179,Housing front,68,make,114,1.5,428,-y,4.5,1.5,yes,clearance,,,,262,Front nut 8
+909,179,Housing front,68,make,204,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 2
+910,179,Housing front,68,make,214,1.5,428,-y,4.5,1.5,yes,clearance,,,,263,Front nut 9
+911,179,Housing front,68,make,359,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 3
+912,179,Housing front,68,make,369.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,266,Hatch hinge and Hinge strip and Hinge bar
+913,179,Housing front,68,make,401.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,268,Hatch hinge and Hinge strip and Hinge bar
+914,179,Housing front,68,make,437.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,270,Hatch hinge and Hinge strip and Hinge bar
+915,179,Housing front,68,make,469.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,272,Hatch hinge and Hinge strip and Hinge bar
+916,179,Housing front,68,make,604,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 4
+917,179,Housing front,68,make,614.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,280,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+918,179,Housing front,68,make,646.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,282,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+919,179,Housing front,68,make,682.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,284,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+920,179,Housing front,68,make,714.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,286,Hatch hinge 2 and Hinge strip 2 and Hinge bar 2
+921,179,Housing front,68,make,849,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 5
+922,179,Housing front,68,make,859.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,294,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+923,179,Housing front,68,make,891.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,296,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+924,179,Housing front,68,make,927.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,298,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+925,179,Housing front,68,make,959.5,1.5,421,-y,3.4,1.5,yes,clearance,,,,300,Hatch hinge 3 and Hinge strip 3 and Hinge bar 3
+926,179,Housing front,68,make,1114,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 6
+927,179,Housing front,68,make,1114,1.5,428,-y,4.5,1.5,yes,clearance,,,,264,Front nut 10
+928,179,Housing front,68,make,1214,1.5,428,-y,4.5,1.5,yes,clearance,,,,265,Front nut 11
+929,179,Housing front,68,make,1330.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,308,Housing filter cover and Filter cover bar
+930,179,Housing front,68,make,1330.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,311,Housing filter cover and Filter cover bar 2
+931,179,Housing front,68,make,1380.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,309,Housing filter cover and Filter cover bar
+932,179,Housing front,68,make,1380.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,312,Housing filter cover and Filter cover bar 2
+933,179,Housing front,68,make,1384,0,50,+y,6,1.5,yes,bore,,,H7,,Front nut 7
+934,179,Housing front,68,make,1430.5,1.5,82,-y,4.5,1.5,yes,clearance,,,,310,Housing filter cover and Filter cover bar
+935,179,Housing front,68,make,1430.5,1.5,422,-y,4.5,1.5,yes,clearance,,,,313,Housing filter cover and Filter cover bar 2
+936,180,Front nut,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,255,Tray
+937,181,Front nut 2,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,256,Tray
+938,182,Front nut 3,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,257,Tray
+939,183,Front nut 4,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,258,Tray
+940,184,Front nut 5,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,259,Tray
+941,185,Front nut 6,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,260,Tray
+942,186,Front nut 7,,"bought, must have it",3,10,3,-y,3.3,8,no,thread,M4,8,,261,Tray
+943,187,Front nut 8,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,262,Housing front
+944,188,Front nut 9,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,263,Housing front
+945,189,Front nut 10,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,264,Housing front
+946,190,Front nut 11,,"bought, must have it",3,10,3,-y,3.3,8.5,no,thread,M4,8.5,,265,Housing front
+947,191,Hatch,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,278,Hatch lock key and Hatch key bar
+948,191,Hatch,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,279,Hatch lock key and Hatch key bar
+949,191,Hatch,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,267,Hatch hinge and Hinge plate
+950,191,Hatch,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,269,Hatch hinge and Hinge plate
+951,191,Hatch,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,271,Hatch hinge and Hinge plate
+952,191,Hatch,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,273,Hatch hinge and Hinge plate
+953,192,Hatch hinge,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,267,Hatch and Hinge plate
+954,192,Hatch hinge,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,266,Hinge strip and Housing front and Hinge bar
+955,192,Hatch hinge,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,269,Hatch and Hinge plate
+956,192,Hatch hinge,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,268,Hinge strip and Housing front and Hinge bar
+957,192,Hatch hinge,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,271,Hatch and Hinge plate
+958,192,Hatch hinge,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,270,Hinge strip and Housing front and Hinge bar
+959,192,Hatch hinge,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,273,Hatch and Hinge plate
+960,192,Hatch hinge,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,272,Hinge strip and Housing front and Hinge bar
+961,193,Hinge strip,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,266,Hatch hinge and Housing front and Hinge bar
+962,193,Hinge strip,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,268,Hatch hinge and Housing front and Hinge bar
+963,193,Hinge strip,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,270,Hatch hinge and Housing front and Hinge bar
+964,193,Hinge strip,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,272,Hatch hinge and Housing front and Hinge bar
+965,194,Hinge bar,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,266,Hatch hinge and Hinge strip and Housing front
+966,194,Hinge bar,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,268,Hatch hinge and Hinge strip and Housing front
+967,194,Hinge bar,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,270,Hatch hinge and Hinge strip and Housing front
+968,194,Hinge bar,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,272,Hatch hinge and Hinge strip and Housing front
+969,195,Hinge plate,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,267,Hatch hinge and Hatch
+970,195,Hinge plate,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,269,Hatch hinge and Hatch
+971,195,Hinge plate,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,271,Hatch hinge and Hatch
+972,195,Hinge plate,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,273,Hatch hinge and Hatch
+973,196,Hatch lock,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,276,Hatch lock plate
+974,196,Hatch lock,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,277,Hatch lock plate
+975,196,Hatch lock,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,274,Hatch lock plate
+976,196,Hatch lock,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,275,Hatch lock plate
+977,197,Hatch lock plate,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,276,Hatch lock
+978,197,Hatch lock plate,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,277,Hatch lock
+979,197,Hatch lock plate,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,274,Hatch lock
+980,197,Hatch lock plate,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,275,Hatch lock
+981,198,Hatch key bar,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,278,Hatch lock key and Hatch
+982,198,Hatch key bar,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,279,Hatch lock key and Hatch
+983,198,Hatch key bar,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin
+984,198,Hatch key bar,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 2
+985,199,Hatch lock key,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,278,Hatch and Hatch key bar
+986,199,Hatch lock key,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,279,Hatch and Hatch key bar
+987,202,Hatch 2,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,292,Hatch lock key 2 and Hatch key bar 2
+988,202,Hatch 2,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,293,Hatch lock key 2 and Hatch key bar 2
+989,202,Hatch 2,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,281,Hatch hinge 2 and Hinge plate 2
+990,202,Hatch 2,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,283,Hatch hinge 2 and Hinge plate 2
+991,202,Hatch 2,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,285,Hatch hinge 2 and Hinge plate 2
+992,202,Hatch 2,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,287,Hatch hinge 2 and Hinge plate 2
+993,203,Hatch hinge 2,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,281,Hatch 2 and Hinge plate 2
+994,203,Hatch hinge 2,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,280,Hinge strip 2 and Housing front and Hinge bar 2
+995,203,Hatch hinge 2,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,283,Hatch 2 and Hinge plate 2
+996,203,Hatch hinge 2,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,282,Hinge strip 2 and Housing front and Hinge bar 2
+997,203,Hatch hinge 2,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,285,Hatch 2 and Hinge plate 2
+998,203,Hatch hinge 2,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,284,Hinge strip 2 and Housing front and Hinge bar 2
+999,203,Hatch hinge 2,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,287,Hatch 2 and Hinge plate 2
+1000,203,Hatch hinge 2,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,286,Hinge strip 2 and Housing front and Hinge bar 2
+1001,204,Hinge strip 2,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,280,Hatch hinge 2 and Housing front and Hinge bar 2
+1002,204,Hinge strip 2,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,282,Hatch hinge 2 and Housing front and Hinge bar 2
+1003,204,Hinge strip 2,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,284,Hatch hinge 2 and Housing front and Hinge bar 2
+1004,204,Hinge strip 2,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,286,Hatch hinge 2 and Housing front and Hinge bar 2
+1005,205,Hinge bar 2,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,280,Hatch hinge 2 and Hinge strip 2 and Housing front
+1006,205,Hinge bar 2,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,282,Hatch hinge 2 and Hinge strip 2 and Housing front
+1007,205,Hinge bar 2,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,284,Hatch hinge 2 and Hinge strip 2 and Housing front
+1008,205,Hinge bar 2,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,286,Hatch hinge 2 and Hinge strip 2 and Housing front
+1009,206,Hinge plate 2,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,281,Hatch hinge 2 and Hatch 2
+1010,206,Hinge plate 2,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,283,Hatch hinge 2 and Hatch 2
+1011,206,Hinge plate 2,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,285,Hatch hinge 2 and Hatch 2
+1012,206,Hinge plate 2,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,287,Hatch hinge 2 and Hatch 2
+1013,207,Hatch lock 2,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,290,Hatch lock plate 2
+1014,207,Hatch lock 2,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,291,Hatch lock plate 2
+1015,207,Hatch lock 2,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,288,Hatch lock plate 2
+1016,207,Hatch lock 2,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,289,Hatch lock plate 2
+1017,208,Hatch lock plate 2,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,290,Hatch lock 2
+1018,208,Hatch lock plate 2,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,291,Hatch lock 2
+1019,208,Hatch lock plate 2,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,288,Hatch lock 2
+1020,208,Hatch lock plate 2,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,289,Hatch lock 2
+1021,209,Hatch key bar 2,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,292,Hatch lock key 2 and Hatch 2
+1022,209,Hatch key bar 2,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,293,Hatch lock key 2 and Hatch 2
+1023,209,Hatch key bar 2,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 3
+1024,209,Hatch key bar 2,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 4
+1025,210,Hatch lock key 2,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,292,Hatch 2 and Hatch key bar 2
+1026,210,Hatch lock key 2,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,293,Hatch 2 and Hatch key bar 2
+1027,213,Hatch 3,,"bought, must have it",25.8,0,21,+y,4.5,5,yes,clearance,,,,306,Hatch lock key 3 and Hatch key bar 3
+1028,213,Hatch 3,,"bought, must have it",25.8,0,51,+y,4.5,5,yes,clearance,,,,307,Hatch lock key 3 and Hatch key bar 3
+1029,213,Hatch 3,,"bought, must have it",33,5,344,-y,3.4,5,yes,clearance,,,,295,Hatch hinge 3 and Hinge plate 3
+1030,213,Hatch 3,,"bought, must have it",65,5,344,-y,3.4,5,yes,clearance,,,,297,Hatch hinge 3 and Hinge plate 3
+1031,213,Hatch 3,,"bought, must have it",101,5,344,-y,3.4,5,yes,clearance,,,,299,Hatch hinge 3 and Hinge plate 3
+1032,213,Hatch 3,,"bought, must have it",133,5,344,-y,3.4,5,yes,clearance,,,,301,Hatch hinge 3 and Hinge plate 3
+1033,214,Hatch hinge 3,,"bought, must have it",10,2,3.75,-y,3.4,2,yes,clearance,,,,295,Hatch 3 and Hinge plate 3
+1034,214,Hatch hinge 3,,"bought, must have it",10,2,16.25,-y,3.4,2,yes,clearance,,,,294,Hinge strip 3 and Housing front and Hinge bar 3
+1035,214,Hatch hinge 3,,"bought, must have it",42,2,3.75,-y,3.4,2,yes,clearance,,,,297,Hatch 3 and Hinge plate 3
+1036,214,Hatch hinge 3,,"bought, must have it",42,2,16.25,-y,3.4,2,yes,clearance,,,,296,Hinge strip 3 and Housing front and Hinge bar 3
+1037,214,Hatch hinge 3,,"bought, must have it",78,2,3.75,-y,3.4,2,yes,clearance,,,,299,Hatch 3 and Hinge plate 3
+1038,214,Hatch hinge 3,,"bought, must have it",78,2,16.25,-y,3.4,2,yes,clearance,,,,298,Hinge strip 3 and Housing front and Hinge bar 3
+1039,214,Hatch hinge 3,,"bought, must have it",110,2,3.75,-y,3.4,2,yes,clearance,,,,301,Hatch 3 and Hinge plate 3
+1040,214,Hatch hinge 3,,"bought, must have it",110,2,16.25,-y,3.4,2,yes,clearance,,,,300,Hinge strip 3 and Housing front and Hinge bar 3
+1041,215,Hinge strip 3,69,make,10,1.5,5,-y,3.4,1.5,yes,clearance,,,,294,Hatch hinge 3 and Housing front and Hinge bar 3
+1042,215,Hinge strip 3,69,make,42,1.5,5,-y,3.4,1.5,yes,clearance,,,,296,Hatch hinge 3 and Housing front and Hinge bar 3
+1043,215,Hinge strip 3,69,make,78,1.5,5,-y,3.4,1.5,yes,clearance,,,,298,Hatch hinge 3 and Housing front and Hinge bar 3
+1044,215,Hinge strip 3,69,make,110,1.5,5,-y,3.4,1.5,yes,clearance,,,,300,Hatch hinge 3 and Housing front and Hinge bar 3
+1045,216,Hinge bar 3,70,make,10,8,5,-y,2.5,8,yes,thread,M3,8,,294,Hatch hinge 3 and Hinge strip 3 and Housing front
+1046,216,Hinge bar 3,70,make,42,8,5,-y,2.5,8,yes,thread,M3,8,,296,Hatch hinge 3 and Hinge strip 3 and Housing front
+1047,216,Hinge bar 3,70,make,78,8,5,-y,2.5,8,yes,thread,M3,8,,298,Hatch hinge 3 and Hinge strip 3 and Housing front
+1048,216,Hinge bar 3,70,make,110,8,5,-y,2.5,8,yes,thread,M3,8,,300,Hatch hinge 3 and Hinge strip 3 and Housing front
+1049,217,Hinge plate 3,71,make,10,6,5,-y,2.5,6,yes,thread,M3,6,,295,Hatch hinge 3 and Hatch 3
+1050,217,Hinge plate 3,71,make,42,6,5,-y,2.5,6,yes,thread,M3,6,,297,Hatch hinge 3 and Hatch 3
+1051,217,Hinge plate 3,71,make,78,6,5,-y,2.5,6,yes,thread,M3,6,,299,Hatch hinge 3 and Hatch 3
+1052,217,Hinge plate 3,71,make,110,6,5,-y,2.5,6,yes,thread,M3,6,,301,Hatch hinge 3 and Hatch 3
+1053,218,Hatch lock 3,,"bought, must have it",42.6,6,44,-z,5.5,35,yes,clearance,,,,304,Hatch lock plate 3
+1054,218,Hatch lock 3,,"bought, must have it",42.6,36,44,-z,5.5,35,yes,clearance,,,,305,Hatch lock plate 3
+1055,218,Hatch lock 3,,"bought, must have it",186.6,6,44,-z,5.5,35,yes,clearance,,,,302,Hatch lock plate 3
+1056,218,Hatch lock 3,,"bought, must have it",186.6,36,44,-z,5.5,35,yes,clearance,,,,303,Hatch lock plate 3
+1057,219,Hatch lock plate 3,72,make,5.6,6,69,-z,4.2,12.6,no,thread,M5,11,,304,Hatch lock 3
+1058,219,Hatch lock plate 3,72,make,5.6,36,69,-z,4.2,12.6,no,thread,M5,11,,305,Hatch lock 3
+1059,219,Hatch lock plate 3,72,make,149.6,6,69,-z,4.2,12.6,no,thread,M5,11,,302,Hatch lock 3
+1060,219,Hatch lock plate 3,72,make,149.6,36,69,-z,4.2,12.6,no,thread,M5,11,,303,Hatch lock 3
+1061,220,Hatch key bar 3,73,make,10,0,5,+y,3.3,10,yes,thread,M4,10,,306,Hatch lock key 3 and Hatch 3
+1062,220,Hatch key bar 3,73,make,10,0,35,+y,3.3,10,yes,thread,M4,10,,307,Hatch lock key 3 and Hatch 3
+1063,220,Hatch key bar 3,73,make,10,0,11.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 5
+1064,220,Hatch key bar 3,73,make,10,0,28.5,+y,3,6.1,no,bore,,,N7,,Hatch lock key pin 6
+1065,221,Hatch lock key 3,,"bought, must have it",10,42.9,5,+y,4.5,6,yes,clearance,,,,306,Hatch 3 and Hatch key bar 3
+1066,221,Hatch lock key 3,,"bought, must have it",10,42.9,35,+y,4.5,6,yes,clearance,,,,307,Hatch 3 and Hatch key bar 3
+1067,229,Housing filter cover,74,make,19,2,12,-y,4.5,2,yes,clearance,,,,308,Housing front and Filter cover bar
+1068,229,Housing filter cover,74,make,19,2,352,-y,4.5,2,yes,clearance,,,,311,Housing front and Filter cover bar 2
+1069,229,Housing filter cover,74,make,69,2,12,-y,4.5,2,yes,clearance,,,,309,Housing front and Filter cover bar
+1070,229,Housing filter cover,74,make,69,2,352,-y,4.5,2,yes,clearance,,,,312,Housing front and Filter cover bar 2
+1071,229,Housing filter cover,74,make,119,2,12,-y,4.5,2,yes,clearance,,,,310,Housing front and Filter cover bar
+1072,229,Housing filter cover,74,make,119,2,352,-y,4.5,2,yes,clearance,,,,313,Housing front and Filter cover bar 2
+1073,230,Filter cover bar,75,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,308,Housing filter cover and Housing front
+1074,230,Filter cover bar,75,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,309,Housing filter cover and Housing front
+1075,230,Filter cover bar,75,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,310,Housing filter cover and Housing front
+1076,231,Filter cover bar 2,75,make,16,8,8,-y,3.3,8,yes,thread,M4,8,,311,Housing filter cover and Housing front
+1077,231,Filter cover bar 2,75,make,66,8,8,-y,3.3,8,yes,thread,M4,8,,312,Housing filter cover and Housing front
+1078,231,Filter cover bar 2,75,make,116,8,8,-y,3.3,8,yes,thread,M4,8,,313,Housing filter cover and Housing front
