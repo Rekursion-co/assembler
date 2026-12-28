@@ -379,7 +379,7 @@ def design(m, units, q, axes):
         ([('24 to 12 V converter 60 W', 53)] if I['12 V'] else [])
         + (
             [('24 to 5 V converter 5 W', 18)]
-            if any((c_ := chosen_part(q['name'], d)).startswith(('FX29', 'AS5600', 'DRV5055')) for d, _ in dev)
+            if any('5V' in (a, b) for w in wires for a, b, _ in cores.of(w, OFF))
             else []
         )
         + [(r['product'], watches.RAIL) for r in watches.ducts(q['name'])]
@@ -409,6 +409,10 @@ def design(m, units, q, axes):
 
 def wire(R, W, lab, pid, u, c, I):
     s, di, do, ai, ao, br, tc, en, eth, amps, n, what = CLASS[c]
+    bought = 'PSE541-M5' if lab.endswith('Vacuum level') else chosen_part('N02' if R.n[:3] == 'N02' else R.n, lab)
+    if c.startswith('analog'):
+        a = cores.analog(bought)
+        what = f"{a['what']}, {a['signal'].split(', ')[0]}" + (' each' if ai > 1 else '')
     to = None
     strong = c in ('fan', 'magnet', 'heater', 'pump', 'brake', 'unit', 'ohm')  # more than an output of 0.5 A can carry
     if c == 'heater':
@@ -432,6 +436,7 @@ def wire(R, W, lab, pid, u, c, I):
     W(
         kind=c,
         dev=lab,
+        bought=bought,
         pid=pid,
         unit=u,
         sig=what,
@@ -715,13 +720,19 @@ def finish(a):
         for k, (a, b, u) in enumerate(cores.rail([t['type'] for t in d['rail'].t], d['wires'], OFF, d['extra']), 1)
     ]
     s = '' if not m.startswith('N02') else '_' + m[-1]
+    sets = {}  # what each analog input is set to
+    for w in d['wires']:
+        for t in w['chans']:
+            if t[3] == 'ai':
+                k = w.get('kind', '')
+                sets[t[1], t[2]] = '0 to 5 V, jumper off' if k.startswith('relays') else cores.setting(w['bought'] if k else 'L12-')
     for name, rr in (
         ('wires', rows),
         ('cores', core),
         (
             'terminals',
             [
-                dict(slot=i, terminal=t['type'], channel=c, use=l)
+                dict(slot=i, terminal=t['type'], channel=c, use=l, setting=sets.get((i, c), '') if t['type'] == 'AI8' else '')
                 for i, t in enumerate(d['rail'].t)
                 for c, l in sorted(t['used'].items())
             ],

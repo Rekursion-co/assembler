@@ -7,7 +7,7 @@ W005,N09/Z3b Servo wedge liftR,14,"motor and encoder cable, with brake wires, an
 W006,N09/F4 Heater fan,39,"230 V from the relay, after the main contactor",RL8,2,1,power,3,0.75,1.13,230,0.2,0.01
 W007,Inspection objectiveL,11,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,2,signal,0,0.25,0.97,24,0.02,0.01
 W008,Inspection objectiveR,23,"camera: USB cable to the hub in the row, or ribbon cable to the small computer next to it",BUS,1,3,signal,0,0.25,1.11,24,0.02,0.01
-W009,Extract flow monitor,40,"transmitter, 4 to 20 mA",AI8,3,1,shielded signal,4,0.25,0.92,24,0.05,0.03
+W009,Extract flow monitor,40,"air speed probe, 0 to 5 V",AI8,3,1,shielded signal,4,0.25,0.92,24,0.05,0.03
 W010,Filtered cooling inlet,41,fan or blower with speed signal,RL8,2,2,power,4,0.75,1.05,24,0.8,0.18
 W011,Part eye,W1,"sensor or switch, 24 V PNP, three wires",RL8,2,10,signal,3,0.25,1.09,24,0.02,0.01
 W012,Oven heater,,"heater through two contactors in series, two sensors for the controller. A third sensor belongs to the limit relay (this channel switches the coils of both contactors. The heater line runs through their contacts and through an electronic relay, which the output ""power switch"" turns on and off every two seconds. The leads of the thermocouples run to the rail uncut: in copper wire they would measure the wrong temperature)",RL8,2,3,power,2,2.5,0.78,48,15.625,0.4

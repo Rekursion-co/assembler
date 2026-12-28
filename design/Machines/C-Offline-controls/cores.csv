@@ -10,10 +10,10 @@ W005,Controller1,4,green,cut off,X:PE,"spare, at the rail on earth"
 W006,Seat detector,1,brown,+,24L+,supply
 W006,Seat detector,2,blue,-,0V,supply
 W006,Seat detector,3,black,out,M3:DI1,signal
-W007,Flux probe,1,brown,+,24L+,supply
+W007,Flux probe,1,brown,+,5V,supply 5 V
 W007,Flux probe,2,blue,-,0V,supply
-W007,Flux probe,3,white,signal +,M4:AI1+,4 to 20 mA
-W007,Flux probe,4,green,signal -,M4:AI1-,4 to 20 mA
+W007,Flux probe,3,white,out,M4:AI1+,0 to 5 V
+W007,Flux probe,4,green,cut off,X:PE,"spare, at the rail on earth"
 W008,Reader,1,brown,+,24L+,load
 W008,Reader,2,white,-,M3:DO9,"load, zero from the output"
 W009,Switch magnet,1,white,+1,M5:RL1,"load, plus from the relay"
@@ -43,9 +43,10 @@ rail,on the rail,19,white-blue,0V,M5:-,supply of the module
 rail,on the rail,20,white,M4:A,M5:A,"RS485, twisted pair from module to module"
 rail,on the rail,21,brown,M4:B,M5:B,"RS485, twisted pair from module to module"
 rail,on the rail,22,white-blue,0V,M5:COM,"common of the inputs, so that 24 V counts as on"
-rail,on the rail,23,blue,24S+,M5:COM1,common contact for Switch magnet
-rail,on the rail,24,blue,24S+,M5:COM2,common contact for Switch magnet
-rail,on the rail,25,blue,24L+,G5:in+,24 to 5 V converter 5 W
-rail,on the rail,26,white-blue,0V,G5:in-,24 to 5 V converter 5 W
-rail,on the rail,27,blue,G5:out+,5V,24 to 5 V converter 5 W
-rail,on the rail,28,white-blue,G5:out-,0V,24 to 5 V converter 5 W
+rail,on the rail,23,white-blue,0V,M4:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,24,blue,24S+,M5:COM1,common contact for Switch magnet
+rail,on the rail,25,blue,24S+,M5:COM2,common contact for Switch magnet
+rail,on the rail,26,blue,24L+,G5:in+,24 to 5 V converter 5 W
+rail,on the rail,27,white-blue,0V,G5:in-,24 to 5 V converter 5 W
+rail,on the rail,28,blue,G5:out+,5V,24 to 5 V converter 5 W
+rail,on the rail,29,white-blue,G5:out-,0V,24 to 5 V converter 5 W

@@ -2,7 +2,7 @@ wire,device,core,colour,device_terminal,rail_terminal,use
 W001,A-Service-holder/X1 parallel servo,1,brown,+,12V,supply 12 V
 W001,A-Service-holder/X1 parallel servo,2,blue,-,0V,supply
 W001,A-Service-holder/X1 parallel servo,3,white,position reference,M2:AO1,wanted position
-W001,A-Service-holder/X1 parallel servo,4,green,position,M3:AI1,measured position
+W001,A-Service-holder/X1 parallel servo,4,green,position,M3:AI1+,measured position
 W001,A-Service-holder/X1 parallel servo,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W006,load stopold-1,1,brown,+,24L+,supply
 W006,load stopold-1,2,blue,-,0V,supply
@@ -35,7 +35,8 @@ rail,on the rail,16,white,M3:A,M4:A,"RS485, twisted pair from module to module"
 rail,on the rail,17,brown,M3:B,M4:B,"RS485, twisted pair from module to module"
 rail,on the rail,18,white-blue,0V,M4:COM,"common of the inputs, so that 24 V counts as on"
 rail,on the rail,19,white-blue,0V,M4:GND,zero of the outputs
-rail,on the rail,20,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,21,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,22,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,23,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,20,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,21,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,22,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,23,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,24,white-blue,G12:out-,0V,24 to 12 V converter 60 W

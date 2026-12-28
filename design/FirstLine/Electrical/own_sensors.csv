@@ -6,8 +6,8 @@ H-Assembly-jig,gap sensor120,T1,W009,1,24 V,H-Assembly-jig,1,J10,6,
 H-Assembly-jig,gap sensor120,T1,W009,2,0 V,H-Assembly-jig,1,J10,7,
 H-Assembly-jig,gap sensor120,T1,W009,3,0 to 5 V,H-Assembly-jig,1,J10,8,the program reads this input in mV. The terminal 4 to 20 mA of the sensor stays free
 H-Form-press,Thickness laser,T1,W006,1,24 V,H-Form-press,1,J10,1,
-H-Form-press,Thickness laser,T1,W006,2,0 V,H-Form-press,1,J10,2,
-H-Form-press,Thickness laser,T1,W006,3,0 to 5 V,H-Form-press,1,J10,3,the program reads this input in mV. The terminal 4 to 20 mA of the sensor stays free
+H-Form-press,Thickness laser,T1,W006,2,0 V,H-Form-press,1,J10,7,
+H-Form-press,Thickness laser,T1,W006,3,0 to 5 V,H-Form-press,1,J10,8,the program reads this input in mV. The terminal 4 to 20 mA of the sensor stays free
 N02,N02-41 Beam sender,G1,W008,1,24 V,N02-A,1,J16,4,
 N02,N02-41 Beam sender,G1,W008,2,0 V,N02-A,1,J16,5,
 N02,N02-41 Beam sender,G1,W008,3,none,N02-A,1,J16,6,a sender has no output: insulate this core at both ends
@@ -152,6 +152,6 @@ N02,N02-12 Beam sender,G1,W071,3,none,N02-C,3,J17,9,a sender has no output: insu
 N02,N02-12 Beam receiver,G1,W072,1,24 V,N02-C,3,J17,10,
 N02,N02-12 Beam receiver,G1,W072,2,0 V,N02-C,3,J17,11,
 N02,N02-12 Beam receiver,G1,W072,3,OUT,N02-C,3,J17,12,
-S-Reference-witness,Optical comparator,T1,W008,2,0 V,S-Reference-witness,1,J9,2,
-S-Reference-witness,Optical comparator,T1,W008,3,0 to 5 V,S-Reference-witness,1,J9,3,the program reads this input in mV. The terminal 4 to 20 mA of the sensor stays free
-S-Reference-witness,Optical comparator,T1,W008,1,24 V,S-Reference-witness,1,J9,5,
+S-Reference-witness,Optical comparator,T1,W008,2,0 V,S-Reference-witness,1,J10,2,
+S-Reference-witness,Optical comparator,T1,W008,1,24 V,S-Reference-witness,1,J10,6,
+S-Reference-witness,Optical comparator,T1,W008,3,0 to 5 V,S-Reference-witness,1,J10,8,the program reads this input in mV. The terminal 4 to 20 mA of the sensor stays free

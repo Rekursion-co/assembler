@@ -2,7 +2,7 @@ wire,device,core,colour,device_terminal,rail_terminal,use
 W001,E-Storage/X1 Insulation slide,1,brown,+,12V,supply 12 V
 W001,E-Storage/X1 Insulation slide,2,blue,-,0V,supply
 W001,E-Storage/X1 Insulation slide,3,white,position reference,M2:AO1,wanted position
-W001,E-Storage/X1 Insulation slide,4,green,position,M3:AI1,measured position
+W001,E-Storage/X1 Insulation slide,4,green,position,M3:AI1+,measured position
 W001,E-Storage/X1 Insulation slide,5,yellow,cut off,X:PE,"spare, at the rail on earth"
 W004,Seat sensor plate,1,brown,+,24L+,supply
 W004,Seat sensor plate,2,blue,-,0V,supply
@@ -44,11 +44,12 @@ rail,on the rail,21,white-blue,0V,M5:-,supply of the module
 rail,on the rail,22,white,M4:A,M5:A,"RS485, twisted pair from module to module"
 rail,on the rail,23,brown,M4:B,M5:B,"RS485, twisted pair from module to module"
 rail,on the rail,24,white-blue,0V,M5:COM,"common of the inputs, so that 24 V counts as on"
-rail,on the rail,25,blue,24S+,M5:COM1,common contact for Latching magnet-1
-rail,on the rail,26,blue,24S+,M5:COM2,common contact for Latching magnet-1
-rail,on the rail,27,blue,24S+,M5:COM3,common contact for Latching magnet1
-rail,on the rail,28,blue,24S+,M5:COM4,common contact for Latching magnet1
-rail,on the rail,29,blue,24S+,G12:in+,24 to 12 V converter 60 W
-rail,on the rail,30,white-blue,0V,G12:in-,24 to 12 V converter 60 W
-rail,on the rail,31,blue,G12:out+,12V,24 to 12 V converter 60 W
-rail,on the rail,32,white-blue,G12:out-,0V,24 to 12 V converter 60 W
+rail,on the rail,25,white-blue,0V,M3:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,26,blue,24S+,M5:COM1,common contact for Latching magnet-1
+rail,on the rail,27,blue,24S+,M5:COM2,common contact for Latching magnet-1
+rail,on the rail,28,blue,24S+,M5:COM3,common contact for Latching magnet1
+rail,on the rail,29,blue,24S+,M5:COM4,common contact for Latching magnet1
+rail,on the rail,30,blue,24S+,G12:in+,24 to 12 V converter 60 W
+rail,on the rail,31,white-blue,0V,G12:in-,24 to 12 V converter 60 W
+rail,on the rail,32,blue,G12:out+,12V,24 to 12 V converter 60 W
+rail,on the rail,33,white-blue,G12:out-,0V,24 to 12 V converter 60 W

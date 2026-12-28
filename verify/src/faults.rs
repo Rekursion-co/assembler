@@ -1390,6 +1390,7 @@ pub fn list() -> Vec<Fault> {
     plant("a spindle with half of the power", process, value("spindle_W", 0.5), "milling.spindle_W");
     plant("a worm that rubs twice as much", process, value("worm_eff", 0.5), "milling.clamp");
     plant("a spindle for two circuits on one", process, value("spindle_W", 1.5), "milling.power");
+    plant("a floor of a third of the thickness", process, value("floor_mm", 0.33), "milling.floor");
     plant("the axes of the mill start ten times as hard", axes, every(times("accel", 10.0)), "milling.axes");
     plant(
         "a tool disc that turns ten times slower",

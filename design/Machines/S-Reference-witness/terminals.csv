@@ -1,11 +1,11 @@
-slot,terminal,channel,use
-0,FEED2,1,Logic and sensors
-0,FEED2,2,Switched loads
-1,BUS,1,line in and out
-1,BUS,2,Climate recorder
-2,AI8,1,Vibration pickup
-2,AI8,2,Balance-100
-2,AI8,3,Balance100
-2,AI8,4,Balance0
-2,AI8,5,Optical comparator
-3,ENC2,1,Readhead
+slot,terminal,channel,use,setting
+0,FEED2,1,Logic and sensors,
+0,FEED2,2,Switched loads,
+1,BUS,1,line in and out,
+1,BUS,2,Climate recorder,
+2,AI8,1,Vibration pickup,"4 to 20 mA, jumper on"
+2,AI8,2,Balance-100,"0 to 5 V, jumper off"
+2,AI8,3,Balance100,"0 to 5 V, jumper off"
+2,AI8,4,Balance0,"0 to 5 V, jumper off"
+2,AI8,5,Optical comparator,"4 to 20 mA, jumper on"
+3,ENC2,1,Readhead,

@@ -1,22 +1,22 @@
 wire,device,core,colour,device_terminal,rail_terminal,use
 W002,Base peak integrator,1,brown,+,24L+,supply
 W002,Base peak integrator,2,blue,-,0V,supply
-W002,Base peak integrator,3,white,signal +,M2:AI1+,4 to 20 mA
-W002,Base peak integrator,4,green,signal -,M2:AI1-,4 to 20 mA
+W002,Base peak integrator,3,white,out,M2:AI1+,"0 to 10 V, halved to 0 to 5 V by two resistors of 10 k 0.1 % at the terminal"
+W002,Base peak integrator,4,green,cut off,X:PE,"spare, at the rail on earth"
 W003,Process peak integrator,1,brown,+,24L+,supply
 W003,Process peak integrator,2,blue,-,0V,supply
-W003,Process peak integrator,3,white,signal +,M2:AI2+,4 to 20 mA
-W003,Process peak integrator,4,green,signal -,M2:AI2-,4 to 20 mA
+W003,Process peak integrator,3,white,out,M2:AI2+,"0 to 10 V, halved to 0 to 5 V by two resistors of 10 k 0.1 % at the terminal"
+W003,Process peak integrator,4,green,cut off,X:PE,"spare, at the rail on earth"
 W004,Service peak integrator,1,brown,+,24L+,supply
 W004,Service peak integrator,2,blue,-,0V,supply
-W004,Service peak integrator,3,white,signal +,M2:AI3+,4 to 20 mA
-W004,Service peak integrator,4,green,signal -,M2:AI3-,4 to 20 mA
-W005,Vacuum gauge and flow meter,1,brown,button 1 +,5V,supply 5 V
-W005,Vacuum gauge and flow meter,2,blue,button 1 -,0V,supply
-W005,Vacuum gauge and flow meter,3,white,button 1 out,M2:AI4,measured value
-W005,Vacuum gauge and flow meter,4,green,button 2 +,5V,supply 5 V
-W005,Vacuum gauge and flow meter,5,yellow,button 2 -,0V,supply
-W005,Vacuum gauge and flow meter,6,grey,button 2 out,M2:AI5,measured value
+W004,Service peak integrator,3,white,out,M2:AI3+,"0 to 10 V, halved to 0 to 5 V by two resistors of 10 k 0.1 % at the terminal"
+W004,Service peak integrator,4,green,cut off,X:PE,"spare, at the rail on earth"
+W005,Vacuum gauge and flow meter,1,brown,1 +,24L+,supply
+W005,Vacuum gauge and flow meter,2,blue,1 -,0V,supply
+W005,Vacuum gauge and flow meter,3,white,1 out,M2:AI4+,1 to 5 V
+W005,Vacuum gauge and flow meter,4,green,2 +,24L+,supply
+W005,Vacuum gauge and flow meter,5,yellow,2 -,0V,supply
+W005,Vacuum gauge and flow meter,6,grey,2 out,M2:AI5+,1 to 5 V
 W006,Dry state recorder,1,brown,+,24L+,supply
 W006,Dry state recorder,2,blue,-,0V,supply
 W006,Dry state recorder,3,white,cut off,X:PE,"spare, at the rail on earth"
@@ -25,10 +25,10 @@ W007,Journal RTC,1,brown,+,24L+,supply
 W007,Journal RTC,2,blue,-,0V,supply
 W007,Journal RTC,3,white,cut off,X:PE,"spare, at the rail on earth"
 W007,Journal RTC,4,green,cut off,X:PE,"spare, at the rail on earth"
-W008,Luminance eye,1,brown,+,24L+,supply
-W008,Luminance eye,2,blue,-,0V,supply
-W008,Luminance eye,3,white,signal +,M2:AI6+,4 to 20 mA
-W008,Luminance eye,4,green,signal -,M2:AI6-,4 to 20 mA
+W008,Luminance eye,1,brown,+ (1),24L+,supply
+W008,Luminance eye,2,white,out (2),M2:AI6+,"4 to 20 mA, supply and signal on the same two wires"
+W008,Luminance eye,3,green,cut off,X:PE,"spare, at the rail on earth"
+W008,Luminance eye,4,yellow,cut off,X:PE,"spare, at the rail on earth"
 rail,on the rail,1,blue,X1:1,24L+,plus of the electronics from the power cabinet
 rail,on the rail,2,blue,X1:3,24S+,"plus of the loads from the power cabinet, opened by a stop"
 rail,on the rail,3,white-blue,X1:2,0V,zero of the electronics
@@ -40,3 +40,9 @@ rail,on the rail,8,white,X:A,M2:A,"RS485, twisted pair from module to module"
 rail,on the rail,9,brown,X:B,M2:B,"RS485, twisted pair from module to module"
 rail,on the rail,10,blue,24L+,M3:+,supply of the module
 rail,on the rail,11,white-blue,0V,M3:-,supply of the module
+rail,on the rail,12,white-blue,0V,M2:AI1-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,13,white-blue,0V,M2:AI2-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,14,white-blue,0V,M2:AI3-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,15,white-blue,0V,M2:AI4-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,16,white-blue,0V,M2:AI5-,zero of this input: its sensor gives the signal against 0 V
+rail,on the rail,17,white-blue,0V,M2:AI6-,zero of this input: its sensor gives the signal against 0 V
