@@ -3,6 +3,7 @@
 python cellbench.py CELL               all parts, on the wires that site.json names. Never yet done on hardware
 python cellbench.py CELL safety force  only these parts again, for example after a repair. What the others have found is kept
 python cellbench.py Gauge first        after the first piece: a person has measured it, and the program learns where cutter and ball really stand
+python cellbench.py Gauge masters      types in what the papers of the master rings and of the ground bar say, and how deep the slot in the plate is
 python cellbench.py --test [Cell]      on simulated drives and modules: sound cells pass, planted faults are found. About a minute and a half with three processes
 
 The program asks, a person looks, measures and answers. It never believes itself: how far something moved, whether it turned and what a gauge shows comes from the person.
@@ -700,9 +701,34 @@ def first(has, ask, P):
     return []
 
 
+def masters(has, ask, P):
+    """What the cell measures itself with: a person reads it off the papers, and measures the slot in the plate once. Nothing moves here. The faults, empty when has['masters'] is new."""
+    Q = {f'{d:g}': ask('paper', f'The certificate of the ring of {d:g} mm: which size in mm at 20 degrees, with all its digits?', f'{d:g}') for *_, d in P['rings']}  # fmt: skip
+    say = 'The plate and the micrometer have lain side by side for an hour. How thick is the plate {}, in mm to 0.001?'
+    beside = [ask('paper', say.format(f'beside its slot, {w}'), w) for w in ('on the left', 'on the right')]
+    inside = ask('paper', say.format('in the slot'), 'slot')
+    micro = ask('paper', 'How many mm can this micrometer be wrong, by its paper?', 'micro')
+    bar = ask('paper', 'The paper of the ground bar: how many mm is its narrow side from flat?', 'bar')
+    if None in (*Q.values(), *beside, inside, micro, bar):
+        return ['a number is missing: nothing was changed']
+    step = round(sum(beside) / 2 - inside, 4)
+    bad = [f'the ring of {k} mm cannot have {v:g} mm: read its certificate again' for k, v in Q.items() if abs(v - float(k)) > 0.01]  # fmt: skip
+    if abs(beside[0] - beside[1]) > 0.005:
+        bad.append(f'the plate is {abs(beside[0] - beside[1]):.3f} mm thicker on one side of its slot: wipe it and measure again. If it stays so, the plate has to be ground')  # fmt: skip
+    if abs(step - P['step']) > 0.1:
+        bad.append(f"the slot is {step:g} mm deep and not {P['step']:g}: the cell looks for its floor there")
+    if not 0 < micro <= 0.004:
+        bad.append(f'a micrometer that can be {micro:g} mm wrong is not good enough: 0.004 at most')
+    if not 0 < bar <= 0.01:
+        bad.append(f'a bar that is {bar:g} mm from flat is not good enough: 0.01 at most, and none has 0')
+    if not bad:
+        has['masters'] = dict(rings=Q, step=step, micro=micro, bar=bar, at=STAMP())
+    return bad
+
+
 # --- a real person and real wires ---
 YES = 'dead', 'confirm', 'works', 'plug'
-NUMBER = 'piece', 'volts', 'mark', 'moved', 'where', 'read', 'load', 'level', 'gap', 'gauge', 'block'
+NUMBER = 'piece', 'paper', 'volts', 'mark', 'moved', 'where', 'read', 'load', 'level', 'gap', 'gauge', 'block'
 
 
 def asking(kind, text, *more):
@@ -1222,12 +1248,15 @@ def main():
     a = sys.argv[1:]
     if '--test' in a:
         return test([c for c in cells.CELLS if c in a] or cells.CELLS)
-    if a == ['Gauge', 'first']:
+    if a in (['Gauge', 'first'], ['Gauge', 'masters']):
         f, has = H / 'bench_Gauge.json', cellbus.bench('Gauge')
         q = cells.load('Gauge')['stand']
-        bad = first(has, asking, q)
+        bad = (first if a[1] == 'first' else masters)(has, asking, q)
         if not bad:
             f.write_text(json.dumps(has, indent=1, ensure_ascii=False), encoding='utf-8')
+        if a[1] == 'masters':
+            print(*(bad or ['written down. Start the program anew, then do the jobs master rings and ground bar']), sep='\n')  # fmt: skip
+            return 1 if bad else 0
         print(*(bad or [f"ball {has['place']['ball']}, cutter {has['place']['cone']} mm beside their drawn places. Cut a second piece and measure it again: all chamfers have to be 0.2 to 0.4 mm"]), sep='\n')  # fmt: skip
         return 1 if bad else 0
     if not a or a[0] not in cells.CELLS or any(p not in PARTS for p in a[1:]):
