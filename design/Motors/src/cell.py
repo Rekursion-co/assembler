@@ -949,10 +949,7 @@ def press(c):
         for dy in (-33, 33):
             c.screw('M4', 45, (x + dx, Y + dy, 1216), (0, 0, -1), [beam, iso, hot], sink=4)
     # lower side
-    foot = c.add('Press pedestal', 'base', box(x - 40, x + 40, Y - 40, Y + 40, DECK, 976), 'mill', AL)
-    for dx in (-30, 30):
-        for dy in (-30, 30):
-            c.screw('M5', 25, (x + dx, Y + dy, FLOOR), (0, 0, 1), [d, foot], sink=5)
+    foot = spring_foot(c, x, d)
     iso = c.add('Lower insulation', 'base', box(x - 40, x + 40, Y - 40, Y + 40, 976, 984), 'mill', 'GPO-3')
     low = c.add(
         'Lower hot plate',
@@ -976,6 +973,91 @@ def press(c):
     lc = c.buy('Press thermocouple', 'base', rod('x', Y, 992, 1.5, x + 20, x + 60), 'thermocouple')
     c.names[low]['cut'].append(rod('x', Y, 992, 1.6, x + 20, x + 41))
     c.hold(lc, low, '20 mm deep in its bore of 3.2, silicone for 250 °C')
+
+
+def spring_foot(c, x, d):
+    """Pedestal on four stacks of disc springs, and the switch that says that the press force is reached.
+
+    No drive of the cell can tell the force of the press, so the springs give it: 20 x 10.2 x 0.8 DIN 2093, by the sums of Almen and Laszlo 600 N at
+    0.31 mm. Eight in a row are pressed together by 2.5 mm and give 2.4 kN together, 2.6 kN after 0.28 mm more and 3.0 kN after 0.8 mm.
+    There the pedestal lies on the deck, with 75 % of the way of each spring used, which is the most that they stand for long.
+    """
+    air, web, hard, long = (
+        0.8,
+        3.0,
+        2.0,
+        8.3,
+    )  # gap, deck left above the screw heads, thickness of a washer, height of a stack
+    top = DECK + 2 * hard + long  # end of the bores in the pedestal
+    foot = c.add(
+        'Press pedestal',
+        'base',
+        box(x - 40, x + 40, Y - 40, Y + 40, DECK + air, 976),
+        'mill',
+        AL,
+        note='stands on springs with 0.8 mm of air above the deck. All four bores alike within 0.02. Put it together upside down: washers, springs and sleeves into the bores, the deck on top, then the four screws',
+    )
+    for dx in (-26, 26):
+        for dy in (-26, 26):
+            a, b = x + dx, Y + dy
+            c.names[d]['cut'] += [rod('z', a, b, 5.15, FLOOR - 1, DECK + 1), rod('z', a, b, 9.5, FLOOR - 1, DECK - web)]
+            c.names[foot]['cut'].append(rod('z', a, b, 10.5, DECK, top))
+            low = c.buy('Press spring washer', 'base', rod('z', a, b, 10, DECK, DECK + hard, 5.25), 'hard washer M10')
+            q = c.buy('Press spring', 'base', rod('z', a, b, 10, DECK + hard, top - hard, 5.1), 'disc springs 20x10.2x0.8, 8 pieces', note='turned about one by one, a wide rim at both ends. A thin film of grease')  # fmt: skip
+            up = c.buy('Press spring washer', 'base', rod('z', a, b, 10, top - hard, top, 5.25), 'hard washer M10')
+            sleeve = c.add('Press spring sleeve', 'base', rod('z', a, b, 5, DECK - web, top), 'bar', 'C45', note='all four alike within 0.02. Its length sets the force: weigh each stack at 8.3 mm, 600 N within 60, and correct with shim rings')  # fmt: skip
+            wide = c.buy('Press head washer', 'base', rod('z', a, b, 9, DECK - web - 1.6, DECK - web), 'wide washer M6')
+            c.hold(low, d, 'lies on it')
+            c.hold(q, low, 'lies on it')
+            c.hold(up, q, 'lies on it')
+            c.hold(foot, up, 'the springs carry it')
+            c.hold(wide, d, 'the springs pull it up against the deck. It moves down by 0.8 mm at most')
+            c.screw('M6', 30, (a, b, DECK - web - 1.6), (0, 0, 1), [wide, sleeve, foot])
+    flag = c.add('Press flag', 'base', [box(x + 40, x + 42, Y - 10, Y + 10, 958, 976), box(x + 42, x + 62, Y - 10, Y + 10, 974, 976)], 'sheet', 'S275', note='bent once. Its lip goes down with the pedestal')  # fmt: skip
+    for dy in (-6, 6):
+        c.screw('M3', 8, (x + 42, Y + dy, 965), (-1, 0, 0), [flag, foot])
+    e = x + 54
+    hang = c.add(
+        'Press spring switch bracket',
+        'base',
+        [box(e + 16, e + 36, Y - 12, Y + 12, DECK, DECK + 3), box(e + 13, e + 16, Y - 12, Y + 12, DECK, 957), box(e - 9, e + 13, Y - 12, Y + 12, 954, 957)],
+        'sheet',
+        'EN AW-5754',
+        cut=rod('z', e, Y, 4.2, 953, 958),
+        note='bent twice',
+    )  # fmt: skip
+    for dy in (-7, 7):
+        c.screw('M4', 10, (e + 26, Y + dy, DECK + 3), (0, 0, -1), [hang, d])
+    eye = near_switch(
+        c,
+        'Press spring switch',
+        'base',
+        e,
+        Y,
+        971.7,
+        -1,
+        954,
+        957,
+        'lay strips of 0.55 mm under the pedestal and press it down on them: then its lamp must just light',
+    )
+    c.hold(eye, hang, 'stands in Ø8.4 in the sheet, its own two nuts, 13 across flats, hold it there')
+    return foot
+
+
+def near_switch(c, name, group, x, y, face, way, low, high, note):
+    """Switch that sees steel without contact, upright in a sheet. Sizes of the maker: M8x1, 30 long, nuts 13 across flats and 3.5 thick.
+    face: where it looks from. way: from the face to its cable. low, high: both sides of the sheet that holds it."""
+    body = rod('z', x, y, 4, *sorted((face, face + way * 30)))
+    nuts = [rod('z', x, y, 7.5, low - 3.5, low), rod('z', x, y, 7.5, high, high + 3.5)]
+    return c.add(
+        name,
+        group,
+        [body, *nuts],
+        'buy',
+        'inductive sensor M8',
+        kg=0.02,
+        note=f'PR08-2DP, its price stands with the wiring. {note[0].upper()}{note[1:]}',
+    )
 
 
 CARRIERS = [4898.0, 4938.0, 4978.0, 5018.0]
@@ -1258,12 +1340,16 @@ def join(c):
         box(g - 20, b + 23, front + 10, Y + 23, 1250, 1262),
         'mill',
         AL,
-        cut=[rod('z', b, Y, 6, 1249, 1263), rod('z', g, Y, 8.1, 1249, 1263), box(g - 21, g, Y - 1, Y + 1, 1249, 1263)],
+        cut=[
+            rod('z', b, Y, 6, 1249, 1263),
+            rod('z', g, Y, 8.1, 1249, 1263),
+            box(g - 21, g, Y - 1, Y + 1, 1249, 1263),
+            rod('z', a, Y, 6, 1249, 1263),
+        ],
     )
     for dx in (-12, 12):
         c.screw('M4', 25, (xm + dx, front, 1256), (0, 1, 0), [arm, top], sink=2)
-    pin = c.add('Press pin', 'Join tool', rod('z', a, Y, 8, 1205, 1250), 'bar', 'C45')
-    c.screw('M5', 25, (a, Y, 1262), (0, 0, -1), [top, pin], sink=5)
+    spring_pin(c, a, top)
     gear = c.buy('Driver gearbox', 'Join tool', rod('z', b, Y, 20.5, 1262, 1300), 'planetary gearbox 10:1')
     for dx in (-13, 13):
         c.screw('M3', 16, (b + dx, Y, 1250), (0, 0, 1), [top, gear])
@@ -1294,6 +1380,62 @@ def join(c):
     c.hold(s, top, 'clamped in its bore')
 
 
+def spring_pin(c, a, top):
+    """Press pin on six disc springs, and the switch that says that it presses with 0.5 kN.
+
+    The same springs as under the press: 456 N at 0.22 mm each, 513 N after 0.2 mm more of the pin. After 1.1 mm the stop ring touches the plate.
+    """
+    low = 1250 - 2 * 2.0 - 6.78  # upper side of the shoulder
+    pin = c.add('Press pin', 'Join tool', [rod('z', a, Y, 8, 1205, low - 6), rod('z', a, Y, 12.5, low - 6, low), rod('z', a, Y, 5, low, 1262)], 'bar', 'C45',
+                note='22.78 within 0.02 from the rim that carries the springs to the upper end: this sets their force. A film of grease on the stem')  # fmt: skip
+    bush = c.buy('Pin bush', 'Join tool', rod('z', a, Y, 6, 1250, 1262, 5), 'plain bush 10x12x12')
+    c.hold(bush, top, 'pressed in, 12 H7')
+    ring = c.buy('Pin spring washer', 'Join tool', rod('z', a, Y, 10, low, low + 2, 5.25), 'hard washer M10')
+    q = c.buy('Pin spring', 'Join tool', rod('z', a, Y, 10, low + 2, 1248, 5.1), 'disc springs 20x10.2x0.8, 6 pieces', note='turned about one by one, a wide rim at both ends')  # fmt: skip
+    up = c.buy('Pin spring washer', 'Join tool', rod('z', a, Y, 10, 1248, 1250, 5.25), 'hard washer M10')
+    stop = c.add('Pin stop ring', 'Join tool', rod('z', a, Y, 12.5, low, 1248.9, 10.5), 'bar', 'C45', note='1.1 mm of air to the plate, so the springs never go flat')  # fmt: skip
+    cap = c.add(
+        'Pin cap',
+        'Join tool',
+        rod('z', a, Y, 14, 1262, 1271),
+        'bar',
+        'C45',
+        note='flat within 0.05, the switch looks at its rim',
+    )
+    c.screw('M6', 16, (a, Y, 1271), (0, 0, -1), [cap, pin], sink=6)
+    c.hold(ring, pin, 'lies on its shoulder')
+    c.hold(q, ring, 'lies on it')
+    c.hold(up, q, 'lies on it')
+    c.hold(up, top, 'the springs press it against the plate')
+    c.hold(stop, pin, 'lies on its shoulder')
+    c.hold(cap, top, 'the springs pull it down on the plate')
+    b = Y - 9.5
+    hang = c.add(
+        'Join spring switch bracket',
+        'Join tool',
+        [box(a - 12, a + 12, 376, 397, 1262, 1265), box(a - 12, a + 12, 397, 400, 1262, 1289), box(a - 12, a + 12, 400, 429, 1286, 1289)],
+        'sheet',
+        'EN AW-5754',
+        cut=rod('z', a, b, 4.2, 1285, 1290),
+        note='bent twice',
+    )  # fmt: skip
+    for dx in (-7, 7):
+        c.screw('M4', 10, (a + dx, 386, 1265), (0, 0, -1), [hang, top])
+    eye = near_switch(
+        c,
+        'Join spring switch',
+        'Join tool',
+        a,
+        b,
+        1273.2,
+        1,
+        1286,
+        1289,
+        'lay strips of 0.9 mm between stop ring and plate and press the pin up against them: then its lamp must just light',
+    )
+    c.hold(eye, hang, 'stands in Ø8.4 in the sheet, its own two nuts, 13 across flats, hold it there')
+
+
 def test(c):
     """Turns every motor against a load, sets its encoder and measures it."""
     x = AT['test']
@@ -1321,17 +1463,17 @@ def test(c):
             c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, w], sink=5)
             c.screw('M4', 16, ((x0 + x1) / 2, Y + (y - Y) / 3, 1012), (0, 0, -1), [pl, w], sink=4)
             c.screw('M4', 50, ((x0 + x1) / 2, Y + (y - Y) * 0.9, 1042), (0, 0, -1), [w2, pl, w], sink=4)
-    # The torque of a motor on the nest goes through the load motor. So this one may turn by a degree, and a load cell 59 mm beside its shaft stops it
+    # The torque of a motor on the nest goes through the load motor. So this one may turn by a degree, and a load button 59 mm beside its shaft stops it: 16.9 N for each Nm
     ring = c.buy('Torque ring', 'base', rod('z', x, Y, 26, 1012, 1016, 17.5), 'needle thrust ring AXK3552')
     c.hold(ring, pl, 'lies on it')
     td = c.add(
         'Torque disc',
         'base',
-        [box(x - 30, x + 30, Y - 32, Y + 32, 1016, 1024), box(x + 6.4, x + 14.4, 358, 400, 1016, 1024), box(x + 6.4, x + 14.4, 358, 383, 1003, 1016)],
+        [box(x - 30, x + 30, Y - 32, Y + 32, 1016, 1024), box(x + 6.4, x + 18.4, 358, 400, 1016, 1024), box(x + 6.4, x + 18.4, 358, 383, 1003, 1016)],
         'mill',
         AL,
-        cut=rod('z', x, Y, 11, 1015, 1025),
-        note='carries the load motor and turns by a degree at most. Its arm presses on the load cell',
+        cut=[rod('z', x, Y, 11, 1015, 1025), rod('x', 371, 1009.5, 5, x + 5, x + 19)],
+        note='carries the load motor and turns by a degree at most. Its arm presses on the load button. It feels only a load motor that is pushed with the clock, seen from above',
     )  # fmt: skip
     c.hold(td, ring, 'lies on it, the weight of the motor holds it down')
     for sx in (-23.57, 23.57):
@@ -1372,17 +1514,44 @@ def test(c):
             c.screw(
                 'M4', 16, (x + sx, Y + sy, 1050), (0, 0, -1), [top, f'Test upper wall{"" if sx < 0 else " 2"}'], sink=4
             )
+    # an ear beside the drive on top, another one for the seat of the load button
+    post = c.add('Contact post', 'base', [box(x - 12, x + 12, 270, 300, DECK, 1078), box(x - 15.5, x - 7.5, 270, 300, 1055, 1096), box(x - 18, x - 8, 270, 332, 990, 1024)], 'mill', AL)  # fmt: skip
+    seat = c.add(
+        'Load seat',
+        'base',
+        [box(x - 8, x, 302, 383.5, 997.5, 1024), box(x, x + 5.8, 358, 383.5, 1020.5, 1024)],
+        'mill',
+        'C45',
+        cut=[rod('x', 371, 1009.5, 9.93, x - 3, x + 1), box(x - 3, x + 1, 332, 362, 1006, 1013)],
+        note='floor of the round pocket flat within 0.01. Its lip stops the arm after 0.6 mm, before the button gets more than 75 N',
+    )
+    for y in (310, 324):
+        c.screw('M5', 12, (x, y, 1010), (-1, 0, 0), [seat, post], sink=3)
     lc = c.buy(
         'Load cell',
         'base',
-        box(x - 6.35, x + 6.35, 304, 384, 1003, 1015.7),
-        'load cell 5 kg',
-        note='measures the torque of the motor on the nest. 80 mm long is an assumption. It is bent sideways, so its screws lie across',
+        [rod('x', 371, 1009.5, 9.85, x - 3, x + 1.95), rod('x', 371, 1009.5, 3, x + 1.95, x + 2.45)],
+        'load cell FX293X-040B-0010-L',
+        note='button for 44.5 N, measures the torque of the motor on the nest. Its flat wire of 40 mm lies in the slot towards the post, its plug is tied to the post',
     )
-    # an ear beside the drive on top, another one beside the load cell
-    post = c.add('Contact post', 'base', [box(x - 12, x + 12, 270, 300, DECK, 1078), box(x - 15.5, x - 7.5, 270, 300, 1055, 1096), box(x - 16.4, x - 6.4, 288, 332, 990, 1024)], 'mill', AL)  # fmt: skip
-    c.hold(lc, post, 'two M5 of its fixed end')
-    c.hold(lc, td, 'two M4 of its free end')
+    c.hold(lc, seat, 'in its round pocket on thin double-sided tape, as the maker says')
+    pad = c.add(
+        'Load pad',
+        'base',
+        rod('x', 371, 1009.5, 4, x + 2.45, x + 4.45),
+        'bar',
+        'C45',
+        note='hardened. Both faces flat and parallel within 0.01',
+    )
+    c.hold(pad, lc, 'on the middle of the button with a thin drop of epoxy, so that the ball does not dent the button')
+    ball = c.buy(
+        'Load plunger',
+        'base',
+        [rod('x', 371, 1009.5, 5, x + 6.4, x + 25.4), rod('x', 371, 1009.5, 2.8, x + 4.45, x + 6.4)],
+        'spring plunger M10',
+        note='GN 615-M10-KS with the blue coating. Its ball gives way at 57 N, more than the button measures and less than half of what it stands',
+    )
+    c.hold(ball, td, 'thread M10, turned in until the button reads 1 N')
     c.screw('M5', 25, (x - 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
     c.screw('M5', 25, (x + 6, 285, FLOOR), (0, 0, 1), [d, post], sink=5)
     t = c.add(
@@ -1435,6 +1604,9 @@ def test(c):
         accel=100,
         eff=0.25,
     )
+
+
+COIL = 17.5  # radius of the pocket in the arm end for the wires of the hand
 
 
 def runner(c):
@@ -1570,7 +1742,10 @@ def runner(c):
             box(x + 24, tip - 44, PIVOT - 11, PIVOT + 11, a0 + 4, a0 + 30),
             rod('z', x, PIVOT, 4.05, a0 + 26, a0 + 41),
             box(x + 18.4, x + 37, PIVOT - 16, PIVOT + 16, a0 + 29, a0 + 30),
+            box(tip - 68, tip - 52, PIVOT - 2.5, PIVOT + 2.5, a0 - 1, a0 + 5),
+            *(rod('z', tip - 78, PIVOT + dy, 1.5, a0 - 1, a0 + 5) for dy in (-5, 5)),
         ],
+        note='the wires of the hand come up through the long hole in its floor, a cable tie through the two small holes behind it holds them. Break the edges there',
     )
     for a in range(0, 360, 60):  # from below, deep in the hub, which carries the inner ring only
         dx, dy = 14 * math.cos(math.radians(a)), 14 * math.sin(math.radians(a))
@@ -1582,7 +1757,13 @@ def runner(c):
         box(tip - 48, tip + 23, PIVOT - 22, PIVOT + 22, a0 - 8, a0),
         'mill',
         AL,
-        cut=rod('z', tip, PIVOT, 11.1, a0 - 9, a0 + 1),
+        # The wires of the hand lie as a loose coil in the pocket. It ends 1.2 mm in front of the head pockets of the motor screws
+        cut=[
+            rod('z', tip, PIVOT, 11.1, a0 - 9, a0 + 1),
+            rod('z', tip, PIVOT, COIL, a0 - 9, a0 - 2.3),
+            box(tip - 49, tip - 14, PIVOT - 1.8, PIVOT + 1.8, a0 - 9, a0 - 4.4),
+        ],
+        note='the round pocket below takes the coil of the seven wires of the hand, they leave it straight towards the arm. Break all edges there',
     )
     for dy in (-9, 9):
         c.screw('M4', 16, (tip - 40, PIVOT + dy, a0 - 8), (0, 0, 1), [end, arm], sink=2)
@@ -1625,9 +1806,23 @@ def runner(c):
         box(tip - 52, tip + 52, PIVOT - 12, PIVOT + 28, h - 8, h),
         'mill',
         AL,
-        cut=rod('z', tip, PIVOT, 2.55, h - 9, h + 1),
+        cut=[
+            rod('z', tip, PIVOT, 2.55, h - 9, h + 1),
+            rod('z', tip, PIVOT + 8.2, 1.8, h - 4.2, h + 1),
+            box(tip - 1.8, tip + 1.8, PIVOT + 6, PIVOT + 29, h - 9, h - 4.2),
+        ],
+        note='the wires go down through the small hole and then above the drive to its side. Break the edges, a drop of silicone in the hole holds the wires',
     )
     c.hold(palm, w, 'glued on the shaft with retaining compound, 250 °C take it off')
+    hub = c.add('Wrist hub', 'hand', rod('z', tip, PIVOT, 6, h, h + 7.2), 'turn', AL,
+                cut=rod('z', tip, PIVOT, 2.55, h - 1, h + 8),
+                note='seven silicone wires in a thin sleeve, 3 mm together, lie round it as a loose coil: 120 mm from the small hole of the palm to the way out of the round pocket, seen from above with the clock from the hub outwards. Both ends stand 585 degrees of winding apart in the middle of the turn. Break both edges')  # fmt: skip
+    c.hold(
+        hub,
+        w,
+        'glued on the shaft with retaining compound together with the palm. Coil the wires with the wrist in the middle of its turn (-45 degrees), half full: 1.6 turns from the hole of the palm to the way out of the pocket. Then turn by hand to both ends before closing',
+    )
+    c.hold(hub, palm, 'lies on it')
     c.axis(
         'Runner wrist',
         'hand',

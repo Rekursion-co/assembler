@@ -785,20 +785,23 @@ def wound(length, r, thick, side):
 def pocketed(cell, c, reach, rows=None):
     """Faults of the loose coils in round pockets, inputs/cell_coils.csv: too short a turn, too sharp a bend, no such pocket."""
     out = []
-    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['kind'] == 'rod']
+    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['shape'] == 'rod']
     for r in cc.rows('inputs', 'cell_coils.csv') if rows is None else rows:
         if r['cell'] != cell:
             continue
         say = f'{cell}: {r["cable"]} in the pocket of {r["pocket"]}'
         a = next((a for a in c.axes if a.group == r['group']), None)
-        v = {k: float(r[k]) for k in ('hub_r_mm', 'wall_r_mm', 'high_mm', 'bundle_mm', 'bend_mm', 'length_mm')}
+        v = {
+            k: float(r[k])
+            for k in ('hub_r_mm', 'wall_r_mm', 'high_mm', 'bundle_mm', 'bend_mm', 'length_mm', 'ends_deg')
+        }
         if not a or not a.turns:
             out.append(f'{say}: {r["group"]} does not turn')
             continue
         k = int(np.argmax(np.abs(a.way)))
         o = [i for i in range(3) if i != k]
-        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '12'])
-        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['op'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
+        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '01'])
+        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['what'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
         if not any(R >= v['wall_r_mm'] - 0.05 and h >= v['high_mm'] - 0.05 for R, h in round_(r['pocket'], 'cut')):
             out.append(f'{say}: the part has no round pocket of {v["wall_r_mm"]:g} mm that is {v["high_mm"]:g} mm deep')
         if not any(abs(R - v['hub_r_mm']) < 0.05 for R, _ in round_(r['hub'], 'add')):
@@ -808,6 +811,9 @@ def pocketed(cell, c, reach, rows=None):
         turn = reach[a.group][1] - reach[a.group][0]
         if math.degrees(tight - loose) < turn + 5:
             out.append(f'{say}: it follows {math.degrees(tight - loose):.0f} degrees, the programs turn by {turn:.0f}')
+        low, high = (v['ends_deg'] + q for q in reach[a.group])  # its ends are holes, so it cannot choose its winding
+        if low < math.degrees(loose) + 5 or high > math.degrees(tight) - 5:
+            out.append(f'{say}: its ends ask for {low:.0f} to {high:.0f} degrees of winding, it has room for {math.degrees(loose):.0f} to {math.degrees(tight):.0f}')  # fmt: skip
         if v['hub_r_mm'] + v['bundle_mm'] / 2 < v['bend_mm']:
             out.append(f'{say}: it is bent to {v["hub_r_mm"] + v["bundle_mm"] / 2:.1f} mm and needs {v["bend_mm"]:g}')
         if v['bundle_mm'] > v['high_mm'] - 0.5:
@@ -863,6 +869,8 @@ def test(cell):
             'a coil of thicker wire': dict(bundle_mm=float(r['bundle_mm']) * 2),
             'a wider pocket than the part has': dict(wall_r_mm=float(r['wall_r_mm']) + 1),
             'another hub': dict(hub_r_mm=float(r['hub_r_mm']) - 1),
+            'an end a quarter turn further': dict(ends_deg=float(r['ends_deg']) + 90),
+            'the length for other ends': dict(length_mm=float(r['length_mm']) + 20),
         }
         out += [f'{cell}: planted fault not found: {n}' for n, q in wrong.items() if not pocketed(cell, c, reach, [r | q])]  # fmt: skip
     return out
