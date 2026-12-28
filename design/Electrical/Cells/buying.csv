@@ -65,6 +65,13 @@ Motors,cable 1 x 6 mm2,cable 1 x 6 mm2,23.1,m,2.4,55.44,guess,"0.30 a metre and 
 Motors,cable 3 x 2.5 mm2,cable 3 x 2.5 mm2,12.4,m,2.92,36.3,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 2 x 4 mm2,cable 2 x 4 mm2,11.2,m,3.1,34.78,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 10 mm2,cable 1 x 10 mm2,5.6,m,3.8,21.32,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
+Motors,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.1,m,1.5,0.15,guess,"cut from sheet by the mill cell, holes for M4","2 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Stacker magnet: two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A"
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Spring contacts: eight soft silicone wires of 0.08 mm2, they carry signals of a test"
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.6,m,4,2.4,guess,not looked up,W Hand drive: seven soft silicone wires of 0.25 mm2 in one jacket
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Wire sensor: soft silicone, signals only"
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Leak test: three soft silicone wires of 0.14 mm2 for 600 V. The test drives less than 1 mA, the rest of its way is the usual cable"
 Motors,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
 Motors,earth bar 24 screws,NB-24,1,pieces,11.63,11.63,exact,design/data/cost_lines.csv,
 Mill,AI8,25821,1,pieces,24.99,24.99,exact,design/data/cost_lines.csv,
@@ -115,6 +122,11 @@ Mill,cable 1 x 6 mm2,cable 1 x 6 mm2,15.2,m,2.4,36.43,guess,"0.30 a metre and 0.
 Mill,cable 3 x 2.5 mm2,cable 3 x 2.5 mm2,5.7,m,2.92,16.7,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Mill,cable 1 x 10 mm2,cable 1 x 10 mm2,5.7,m,3.8,21.74,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Mill,cable 3 x 6 mm2,cable 3 x 6 mm2,1.9,m,6.6,12.34,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Mill,energy chain 10 mm high inside,nylon chain 10 x 20 with two ends,1,pieces of 1 m,16.47,16.47,similar,"AUD 27.95 with 10 % tax for 1 m. https://www.roadtechmarine.com.au/nylon-drag-chain-10x20x1000mm/p/HP1362, read in a search result, seen 28 December 2026","Lift: 10 x 10 mm inside, bend 38 mm, 313 mm long"
+Mill,energy chain 18 mm high inside,nylon chain 18 mm high inside with two ends,1,pieces of 1 m,14.27,14.27,similar,"the price of 25 x 38: AUD 24.21 with 10 % tax for 1 m. https://www.amazon.com.au/Chain-Cable-Carrier-Flexible-Bridge/dp/B087JWJ9MJ, read in a search result, seen 28 December 2026","Table: 18 x 50 mm inside, bend 55 mm, 387 mm long"
+Mill,energy chain 35 mm high inside,"2700 series, 35 mm high inside, 1008 mm",1,pieces of 1 m,69.03,69.03,similar,"2700.10.075.0, wider than ours, price for 10 pieces. https://www.tme.com/us/en-us/details/2700.10.075.0/cable-chains/igus/, read in a search result, seen 28 December 2026","X: 35 x 50 mm inside, bend 100 mm, 665 mm long"
+Mill,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
+Mill,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.6,m,1.5,0.84,guess,"cut from sheet by the mill cell, holes for M4","12 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
 Mill,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
 Mill,earth bar 24 screws,NB-24,1,pieces,11.63,11.63,exact,design/data/cost_lines.csv,
 Lathe,AI8,25821,1,pieces,24.99,24.99,exact,design/data/cost_lines.csv,
@@ -164,6 +176,11 @@ Lathe,cable 1 x 10 mm2,cable 1 x 10 mm2,5.5,m,3.8,20.9,guess,"0.30 a metre and 0
 Lathe,cable 2 x 6 mm2,cable 2 x 6 mm2,5.5,m,4.5,24.75,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Lathe,cable 4 x 4 mm2,cable 4 x 4 mm2,5.5,m,5.9,32.45,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Lathe,cable 3 x 6 mm2,cable 3 x 6 mm2,1.7,m,6.6,10.89,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Lathe,energy chain 35 mm high inside,"2700 series, 35 mm high inside, 1008 mm",1,pieces of 1 m,69.03,69.03,similar,"2700.10.075.0, wider than ours, price for 10 pieces. https://www.tme.com/us/en-us/details/2700.10.075.0/cable-chains/igus/, read in a search result, seen 28 December 2026","Z: 35 x 75 mm inside, bend 75 mm, 641 mm long"
+Lathe,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
+Lathe,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.6,m,1.5,0.93,guess,"cut from sheet by the mill cell, holes for M4","8 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
+Lathe,soft wire silicone 4 mm2,"12 AWG, 680 x 0.08 mm, silicone, 600 V, 200 C, 4.5 mm",1.8,m,3.15,5.67,similar,"GBP 2.48 a metre. https://www.switchelectronics.co.uk/black-silicone-lead-wire-12awg-680-0-08mm-price-per-metre, read in a search result, seen 28 December 2026","WM Spindle motor: plug on the cross slide, from there three single wires of 4 mm2 with soft silicone, 4.5 mm each, under one braid. They carry 31 A over 0.6 m with 7 W of heat"
+Lathe,"plug and socket, 3 wires 40 A","three poles, 40 A, 60 V, with a bracket",1,pieces,12,12.0,guess,not looked up,WM Spindle motor
 Lathe,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
 Lathe,earth bar 24 screws,NB-24,1,pieces,11.63,11.63,exact,design/data/cost_lines.csv,
 Gauge,AI8,25821,1,pieces,24.99,24.99,exact,design/data/cost_lines.csv,
@@ -212,6 +229,10 @@ Gauge,cable 4 x 0.75 mm2,cable 4 x 0.75 mm2,25.0,m,1.35,33.71,guess,"0.30 a metr
 Gauge,cable 6 x 0.75 mm2,cable 6 x 0.75 mm2,4.6,m,1.87,8.64,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 1 x 6 mm2,cable 1 x 6 mm2,13.4,m,2.4,32.21,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 1 x 10 mm2,cable 1 x 10 mm2,5.0,m,3.8,18.81,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Gauge,energy chain 18 mm high inside,nylon chain 18 mm high inside with two ends,1,pieces of 1 m,14.27,14.27,similar,"the price of 25 x 38: AUD 24.21 with 10 % tax for 1 m. https://www.amazon.com.au/Chain-Cable-Carrier-Flexible-Bridge/dp/B087JWJ9MJ, read in a search result, seen 28 December 2026","Y: 18 x 37 mm inside, bend 55 mm, 397 mm long"
+Gauge,energy chain 25 mm high inside,nylon chain 25 mm high inside with two ends,1,pieces of 1 m,29.4,29.4,similar,"25 x 50 with two ends: AUD 49.89 with 10 % tax for 1 m. https://www.makerstore.com.au/product/hard-dragchain-25x50/, read in a search result, seen 28 December 2026","X: 25 x 57 mm inside, bend 75 mm, 765 mm long"
+Gauge,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
+Gauge,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.4,m,1.5,0.67,guess,"cut from sheet by the mill cell, holes for M4","6 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
 Gauge,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
 Gauge,earth bar 24 screws,NB-24,1,pieces,11.63,11.63,exact,design/data/cost_lines.csv,
 all four,LC1D09BD,LC1D09BD,10,pieces,70.06,700.6,similar,"EUR 78.02 with 19 % tax at https://www.buerklin.com/en/Contactor-LC1D09BD/p/06N4418 read in a search result, seen 28 December 2026",

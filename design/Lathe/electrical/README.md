@@ -41,6 +41,25 @@ These signals are not part of the safety circuit. The program reads them before 
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
 
+
+## Cables that move
+
+4 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
+
+| to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
+|---|---|---|---|---|---|---|---|
+| B | X | 5 | bow in spiral wrap | 42.9 | 177 | 124 mm of strap, side -x at 5019 208 1660 | 89 mm of strap, side +y at 4956 206 1650 |
+| Rest | Z | 1 | loop in spiral wrap | 36.1 | 236 | 4 mm of strap, side +x at 4978 648 1603 | 42 mm of strap, side +x at 4982 709 1545 |
+| X | Z | 17 | loop in spiral wrap | 51.1 | 330 | 55 mm of strap, side -x at 5080 303 1678 | 23 mm of strap, side -x at 5096 316 1576 |
+| Z | base | 24 | chain 35 x 75, bend 75 | 75.0 | 641 | 35 mm of strap, side -z at 5068 800 1597 | 5 mm of strap, side +y at 5213 857 1790 |
+
+A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
+
+Some ends are softer than the rest of their cable, or go through a slip ring:
+
+- WM Spindle motor: plug on the cross slide, from there three single wires of 4 mm2 with soft silicone, 4.5 mm each, under one braid. They carry 31 A over 0.6 m with 7 W of heat.
+- W Touch probe: two of the six wires of the slip ring in the turret shaft lead on to the probe.
+
 ## Order of work
 
 1. Earth first: [earth.csv](earth.csv). Measure every part to the bar, less than 0.1 ohm.
