@@ -241,12 +241,20 @@ def wrist(c, car):
         (38, -40.5),
     ):  # from below, because the wrist hides the screws of the blocks
         c.screw('M5', 45, (XC + a, YC + d, lo), (0, 0, 1), [h, car], sink=5)
-    s = c.add('Wrist shaft', m, rod('z', XC, YC, 12.5, 1669, hi - 1, 5), 'turn', HARD, note='hollow, for the wires of the gripper')  # fmt: skip
+    # The gripper turns by 280 degrees and no loop of cable has room. A slip ring sits in the shaft from above, its turning wires leave below
+    # through a groove in the gripper plate, its still ones through a groove on the underside of the carriage
+    s = c.add('Wrist shaft', m, rod('z', XC, YC, 12.5, 1669, hi - 1, 5), 'turn', HARD, cut=[rod('z', XC, YC, 6.15, hi - 21.2, hi), box(XC - 3.5, XC + 3.5, YC, YC + 13, 1674, 1679)],
+              note='hollow, for the wires of the gripper. Measure the slip ring before its bore is turned. The groove below is milled together with the gripper plate')  # fmt: skip
+    ring = c.buy('Wrist slip ring', m, rod('z', XC, YC, 6, hi - 21, hi - 1), 'slip ring 12 wires', note='four wires of the grip motor, six of its encoder, two of the home switch')  # fmt: skip
+    c.hold(ring, s, 'a drop of soft glue, so that it can be pulled out')
+    c.names[car]['cut'] += [rod('z', XC, YC, 9, hi - 1, hi + 5), box(XC - 4, XC + 4, YC, YC + 47, hi - 1, hi + 5)]
+    q = c.add('Slip ring holder', g, rod('z', XC, YC, 8.9, hi, hi + 4.9), 'print', 'PETG', cut=[rod('z', XC, YC, 3, hi - 1, hi + 5), box(XC - 3, XC + 3, YC, YC + 10, hi - 1, hi + 5)], note='its slot holds the still wires, so that this half of the slip ring does not turn')  # fmt: skip
+    c.hold(q, car, 'pressed into the round pocket under it, with a drop of glue')
     for z in (lo + 2.5, hi - 13):
         b = bearing(c, 'Wrist bearing', g, rod('z', XC, YC, 23.5, z, z + 12, 12.5), 'bearing 6005', h)
         c.hold(s, b, 'runs in it')
     w = c.buy('Wrist wheel', m, rod('z', XC, YC, 21, zw - 6.4, zw + 6.4, 12.5), 'worm set 40:1')
-    c.hold(w, s, 'key and glue')
+    c.hold(w, s, 'key 5 x 5 and glue. The bore of the slip ring leaves no metal for a deeper groove')
     yw = YC + 29
     mo = c.buy('Wrist motor', g, [box(XC + 54, XC + 78, yw - 21.15, yw + 21.15, zw - 21.15, zw + 19.9), rod('x', yw, zw, 2.5, XC + 34, XC + 54)], 'M42P')  # fmt: skip
     c.hold(mo, h, 'four M3 through a sprung plate')
@@ -254,13 +262,13 @@ def wrist(c, car):
     c.hold(v, mo, 'clamped on the shaft, the far end runs in a bush')
     cam = c.buy('Camera', g, [box(XC - 16, XC + 16, YC - 74, YC - 46, 1692, 1722), rod('z', XC, YC - 60, 8, 1684, 1692)], 'camera with ring light')  # fmt: skip
     c.hold(cam, h, 'two M3')
-    c.axis('C', m, g, 'turn', (0, 0, 1), (XC, YC, 0), -95, 185, 0, 'M42P', 9, 'turns the gripper, angle sensor on the wheel. Its cables set the ends', gear=40.0, speed=90, accel=400, eff=0.5)  # fmt: skip
+    c.axis('C', m, g, 'turn', (0, 0, 1), (XC, YC, 0), -95, 185, 0, 'M42P', 9, 'turns the gripper, angle sensor on the wheel. A slip ring takes its wires', gear=40.0, speed=90, accel=400, eff=0.5)  # fmt: skip
 
 
 def gripper(c):
     """Two jaws on one screw with a left and a right thread. They open to 162 mm."""
     m, z1, z0 = 'C', 1679.0, 1669.0
-    p = c.add('Gripper plate', m, box(XC - 121, XC + 121, YC - 18, YC + 38, z0, z1), 'mill', AL, cut=[rod('z', XC, YC, 12.5, z0 - 1, z1 + 1)])  # fmt: skip
+    p = c.add('Gripper plate', m, box(XC - 121, XC + 121, YC - 18, YC + 38, z0, z1), 'mill', AL, cut=[rod('z', XC, YC, 12.5, z0 - 1, z1 + 1), box(XC - 3.5, XC + 3.5, YC + 11, YC + 20, 1674, z1 + 1), box(XC - 3.5, XC + 97, YC + 13, YC + 20, 1674, z1 + 1)], note='the groove above leads the wires to the grip motor')  # fmt: skip
     c.hold(p, 'Wrist shaft', 'pressed on, glued and two pins')
     r = c.buy('Jaw rail', m, box(XC - 118, XC + 118, YC - 6, YC + 6, z0 - 8, z0), 'rail MGN12')
     for u in raster(236, 25, 25):
@@ -471,6 +479,11 @@ def supply(c, t):
     m = c.buy('Air pump motor', g, rod('x', 2640, 1440, 18, 5300, 5327), 'M36P')
     c.hold(k, t, 'on rubber')
     c.hold(m, k, 'four M3')
+    for n, x in (('Puff valve', 5228), ('Cutter air valve', 5253)):
+        v = c.add(n, g, box(x, x + 15, 2545, 2590, PLATE, PLATE + 50), 'buy', 'valve 24 V 5 mm hose', kg=0.06, note='its price stands with the wiring. Its size is an assumption, the drawing of the maker has not been seen')  # fmt: skip
+        c.hold(v, t, 'two M3 through its body')
+    v = c.add('Shake sensor', g, box(XP - 58, XP - 34, YP - 12, YP + 12, PLATE, PLATE + 10), 'buy', 'acceleration sensor on a board', kg=0.01, note='beside the probe, its price stands with the wiring. Its size of 24 x 24 mm with a cover is an assumption')  # fmt: skip
+    c.hold(v, t, 'glued flat on the plate: on a soft stand it would feel itself')
     lo, hi = 1386, 1822
     doors = [(4777, 4950), (5022, 5195), (5267, 5440), (5512, 5685)]
     for n, s in (('left', box(4616, 4617.5, 2152, 2950, lo, hi)), ('right', box(5942, 5943.5, 2152, 2950, lo, hi)), ('back', box(4617.5, 5942, 2950, 2951.5, lo, hi)),

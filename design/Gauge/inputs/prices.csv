@@ -58,3 +58,4 @@ dowel pin 4x10,0.1,0.001,guess,"ISO 8734, hardened, sold in bags. No price seen,
 dowel pin 3x10,0.1,0.0006,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
 press-in stud M3x15,0.2,0.001,guess,"stud with a flush head for sheet from 1 mm, aluminium. Hole 3 mm, its middle at least 5.6 mm from an edge: ask the maker. No price seen, assumption"
 nut M3,0.03,0.0004,guess,"ISO 7089 washer and self locking nut. No price seen, assumption"
+slip ring 12 wires,24.95,0.012,exact,"Adafruit 1195, SRC012C-12: 12 mm across, 20 mm long, 12 wires, 2 A. https://www.adafruit.com/product/1195 read in a search result, seen 28 December 2026. One shop writes 17 mm long: measure the part before the bore is turned. Its weight is an assumption"

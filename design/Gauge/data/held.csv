@@ -48,11 +48,13 @@ Y block 2,Y rail,runs on it
 Y block 3,Y rail 2,runs on it
 Y block 4,Y rail 2,runs on it
 Y nut,Y ball screw,runs on it
+Wrist slip ring,Wrist shaft,"a drop of soft glue, so that it can be pulled out"
+Slip ring holder,Y carriage,"pressed into the round pocket under it, with a drop of glue"
 Wrist bearing,Wrist,pressed in
 Wrist shaft,Wrist bearing,runs in it
 Wrist bearing 2,Wrist,pressed in
 Wrist shaft,Wrist bearing 2,runs in it
-Wrist wheel,Wrist shaft,key and glue
+Wrist wheel,Wrist shaft,key 5 x 5 and glue. The bore of the slip ring leaves no metal for a deeper groove
 Wrist motor,Wrist,four M3 through a sprung plate
 Wrist worm,Wrist motor,"clamped on the shaft, the far end runs in a bush"
 Camera,Wrist,two M3
@@ -115,6 +117,9 @@ Nozzle,Hose,plugged in
 Brush nozzle,Nozzle,plugged in
 Air pump,Tool plate,on rubber
 Air pump motor,Air pump,four M3
+Puff valve,Tool plate,two M3 through its body
+Cutter air valve,Tool plate,two M3 through its body
+Shake sensor,Tool plate,glued flat on the plate: on a soft stand it would feel itself
 Housing left,shelf,rivets and a felt edge
 Housing right,shelf,rivets and a felt edge
 Housing back,shelf,rivets and a felt edge
