@@ -62,6 +62,7 @@
 "cone_mm":3.0,
 "beside_mm":2.7,
 "edge_mm":0.3,
+"aim_mm":0.28,
 "edge_low_mm":0.1,
 "edge_high_mm":0.5,
 "find_mm":0.03,
