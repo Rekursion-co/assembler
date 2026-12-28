@@ -36,7 +36,7 @@ AMP = {
     'CS-42S': 2000,
     'CS-42P': 1000,
     'CS-57': 5000,
-    'CS-57S': 5000,
+    'CS-57S': 5600,  # 1.5 times the torque of the press of N07. Its windings may take 7.1 A together
     'CS-20H': 600,
     '17LS13': 400,
     '17HS19E': 1000,
