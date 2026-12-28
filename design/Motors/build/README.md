@@ -8,12 +8,12 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 122 places that do not work yet or need a decision, each with a proposal |
-| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 250 made parts, 213 kg to buy, and who makes them |
-| 3 | [drawings.pdf](drawings.pdf) | 187 sheets for 250 parts, equal parts share one (187 pages) |
+| 1 | [open_points.csv](open_points.csv) | 123 places that do not work yet or need a decision, each with a proposal |
+| 2 | [cut_list.csv](cut_list.csv) | Raw stock for 251 made parts, 213 kg to buy, and who makes them |
+| 3 | [drawings.pdf](drawings.pdf) | 188 sheets for 251 parts, equal parts share one (188 pages) |
 | 4 | [holes.csv](holes.csv) | The 2,163 holes and bores to make, and 466 that the bought parts must have |
 | 5 | [inspection.csv](inspection.csv) | 97 sizes to measure, with limits and tool |
-| 6 | [sequence.csv](sequence.csv) | 514 steps to put 457 parts together, with screws, torque and key |
+| 6 | [sequence.csv](sequence.csv) | 516 steps to put 458 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
 
@@ -30,9 +30,9 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 83 points have to be settled before parts are ordered (weight 2), 39 are worth a look (weight 3).
+- 84 points have to be settled before parts are ordered (weight 2), 39 are worth a look (weight 3).
 - A key reaches every screw in the order of the sequence.
-- 67 fixings exist in words only, such as "two M4". Their holes are on no sheet.
+- 68 fixings exist in words only, such as "two M4". Their holes are on no sheet.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.
 - Not covered: cables, hoses, wiring, paint, the bend radius of sheet parts, the shape of moulds, and whether a screw is strong enough.
 - A competent person has to check and sign the sheets, the fits and the torque values.
