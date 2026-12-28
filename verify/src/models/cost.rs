@@ -323,7 +323,7 @@ fn steps(full: &Design, d: &Design) -> Vec<Step> {
     let circuits = wiring(d);
     let waits = first_line::places(full, "waits");
     let less = bought(&first_line::without(full, &waits));
-    let [lathe, old, material] = turning::cost(d);
+    let [lathe, away, material] = turning::cost(d);
     let step = |state, what: &str, usd, needs: &str| Step { state, what: what.into(), usd, needs: needs.into() };
     let mut out = vec![
         step(
@@ -347,7 +347,12 @@ fn steps(full: &Design, d: &Design) -> Vec<Step> {
         step("planned", "Motor cell, and the motors that it makes", motormaking::more(d), "trials P12 to P15"),
         step("planned", "Mill cell", milling::cost(d).0, "trials P16 to P18"),
         step("planned", "Gauge cell", gauging::cost(d).0, "trials P24 and P25"),
-        step("planned", "Lathe cell with our own linear units and screws", lathe + material - old, "trials P21 to P23"),
+        step(
+            "planned",
+            "Lathe cell with our own linear units and screws",
+            lathe + material - away,
+            "trials P21 to P23",
+        ),
         step(
             "planned",
             "Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",

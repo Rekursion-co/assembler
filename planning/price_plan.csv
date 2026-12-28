@@ -2,26 +2,26 @@ state,what,change_USD,line_USD,needs
 planned,"Everything bought, every place of the study, no cell",157958,157958,prices of data/cost_lines.csv confirmed
 planned,"19 places wait whose job a cell does, or that nothing uses",-27830,130127,planning/first_line.csv: the proof of whoever takes over
 planned,6 options that only other products need are left out,-7163,122964,docs/options.md: what each one adds and costs
-planned,"Motor cell, and the motors that it makes",4309,127273,trials P12 to P15
-planned,Mill cell,11897,139170,trials P16 to P18
-planned,Gauge cell,4522,143692,trials P24 and P25
-planned,Lathe cell with our own linear units and screws,5203,148895,trials P21 to P23
-planned,"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",12017,160912,design/Electrical/Cells: an electrician reads the circuits
-planned,Rail boards R1,-4781,156130,"findings F124, F126 and F139"
-planned,"Step drives D4 where no axis can fall, 17 of 41",-1606,154524,"findings F123, F124, F125 and F126"
-planned,"Our own sensors, and N22 that calibrates them",-723,153801,findings F127 to F135
-planned,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,152139,"trials P23 and P32: wear of the nut, error of the thread"
-planned,Wires of the motor brakes from the reel,-299,151840,planning/swaps.csv
-planned,"Not needed in the first line: two motor supplies, one test bench and a computer that was a spare twice",-893,150947,a new list of circuits for the first line
-planned,The same safety controller and a smaller mains filter,-584,150363,planning/swaps.csv
-planned,Twelve load cells that no program reads,-634,149728,"finding F183: seats like the one of A-Datum-press, before anything is weighed"
-planned,Plates and sills on the floor on which nobody stands,-1751,147978,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
-proof first,"Step drives D4 for the other 24, and no more brake relays and choppers",-2983,144994,findings F140 and F173: an axis can fall. Also F141 and F142
-proof first,Step drives D4 for the last 4 drives of the cells,-379,144615,findings F140 and F173
-option,Dry pattern bench (C-Dry-pattern-bench),884,145499,docs/options.md
-option,Receiver test adapter (C-Receiver-adapter),662,145277,docs/options.md
-option,Power module check (E-Conversion),859,145474,docs/options.md
-option,Distribution panel check (E-Distribution),956,145571,docs/options.md
-option,Battery module check (E-Storage),796,145411,docs/options.md
-option,Recovery bench (L-Recovery-bench),904,145519,docs/options.md
-open,Axis cell with its share of the tray lift,4549,149164,decided for the second line. Trials P29 and P30
+planned,"Motor cell, and the motors that it makes",4345,127309,trials P12 to P15
+planned,Mill cell,11897,139207,trials P16 to P18
+planned,Gauge cell,4522,143729,trials P24 and P25
+planned,Lathe cell with our own linear units and screws,5203,148932,trials P21 to P23
+planned,"Cabinets, wires and safety circuit of the four cells, part by part in place of lump sums",12087,161019,design/Electrical/Cells: an electrician reads the circuits
+planned,Rail boards R1,-4781,156237,"findings F124, F126 and F139"
+planned,"Step drives D4 where no axis can fall, 17 of 41",-1606,154631,"findings F123, F124, F125 and F126"
+planned,"Our own sensors, and N22 that calibrates them",-723,153908,findings F127 to F135
+planned,Bought lead screws with our own cast nuts take the place of nine long ball screws,-1662,152246,"trials P23 and P32: wear of the nut, error of the thread"
+planned,Wires of the motor brakes from the reel,-299,151947,planning/swaps.csv
+planned,"Not needed in the first line: two motor supplies, one test bench and a computer that was a spare twice",-893,151054,a new list of circuits for the first line
+planned,The same safety controller and a smaller mains filter,-584,150470,planning/swaps.csv
+planned,Twelve load cells that no program reads,-634,149835,"finding F183: seats like the one of A-Datum-press, before anything is weighed"
+planned,Plates and sills on the floor on which nobody stands,-1751,148085,design/FirstLine/Frame/loose.csv: an option that stands on the floor brings its plates
+proof first,"Step drives D4 for the other 24, and no more brake relays and choppers",-2983,145101,findings F140 and F173: an axis can fall. Also F141 and F142
+proof first,Step drives D4 for the last 4 drives of the cells,-379,144722,findings F140 and F173
+option,Dry pattern bench (C-Dry-pattern-bench),884,145606,docs/options.md
+option,Receiver test adapter (C-Receiver-adapter),662,145384,docs/options.md
+option,Power module check (E-Conversion),859,145581,docs/options.md
+option,Distribution panel check (E-Distribution),956,145678,docs/options.md
+option,Battery module check (E-Storage),796,145518,docs/options.md
+option,Recovery bench (L-Recovery-bench),904,145626,docs/options.md
+open,Axis cell with its share of the tray lift,4549,149271,decided for the second line. Trials P29 and P30

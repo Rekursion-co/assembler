@@ -944,7 +944,12 @@ FILES = (
     'sequence.csv',
     'README.md',
 )
-OURS = ('cell_fixings', 'cell_sizes', 'cell_welds', 'cell_questions')  # tables for all cells: only the rows of this cell count
+OURS = (
+    'cell_fixings',
+    'cell_sizes',
+    'cell_welds',
+    'cell_questions',
+)  # tables for all cells: only the rows of this cell count
 FROM = ('parts', 'shapes', 'screws', 'held', 'around')
 CODE = (
     'cellsheets',

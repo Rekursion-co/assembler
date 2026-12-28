@@ -15,8 +15,7 @@ H = pathlib.Path(__file__).resolve().parents[1] / F
 i, n = int(sys.argv[1]), int(sys.argv[2])
 S = json.loads((H / 'shapes.json').read_text())
 R = {
-    r['no']: r
-    for r in csv.DictReader(open(H / ('adapters.csv' if F == 'Stages' else 'holders.csv'), encoding='utf-8'))
+    r['no']: r for r in csv.DictReader(open(H / ('adapters.csv' if F == 'Stages' else 'holders.csv'), encoding='utf-8'))
 }
 out = []
 
