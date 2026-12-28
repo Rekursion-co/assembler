@@ -1,13 +1,1 @@
 no,weight,kind,parts,count,what,proposal,place
-L001,3,no straight way in,Eccentric stud,1,"cannot move in along x, y or z: Carriage in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L002,3,no straight way in,Eccentric stud 2,1,"cannot move in along x, y or z: Carriage in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L003,3,no straight way in,Spacer,1,"cannot move in along x, y or z: Wheel bearing 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L004,3,no straight way in,Spacer 2,1,"cannot move in along x, y or z: Wheel bearing 4 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L005,3,no straight way in,Spacer 3,1,"cannot move in along x, y or z: Wheel bearing 6 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L006,3,no straight way in,Spacer 4,1,"cannot move in along x, y or z: Wheel bearing 8 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L007,3,no straight way in,Stud,1,"cannot move in along x, y or z: Carriage in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L008,3,no straight way in,Stud 2,1,"cannot move in along x, y or z: Carriage in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L009,3,no straight way in,Wheel,1,"cannot move in along x, y or z: Way left and Stud in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L010,3,no straight way in,Wheel 2,1,"cannot move in along x, y or z: Eccentric stud in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L011,3,no straight way in,Wheel 3,1,"cannot move in along x, y or z: Stud 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-L012,3,no straight way in,Wheel 4,1,"cannot move in along x, y or z: Eccentric stud 2 in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
