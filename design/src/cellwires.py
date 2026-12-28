@@ -34,6 +34,9 @@ NAMES = {
     'PE': 'earth bar in the cabinet of the cell',
     'X48Z': 'zero of the heaters',
 }
+SCREENED = {
+    f"W {r['cable']}": r['terminal'] for r in cellcircuit.BOARD if r['wire'] == 'screen' and r['cable'] != 'bus'
+}
 
 
 def text(rows, head=None):
@@ -184,7 +187,7 @@ def strip_name(d):
     if d.startswith('F'):
         return {'F1': 'fuses of 24 V that stays on', 'F2': 'fuses of 24 V that a stop cuts', 'F3': 'fuses of 48 V', 'F0': 'fuses of G0'}[d]  # fmt: skip
     base = d[:-1] if d.endswith('C') else d
-    return {'X0': 'zero of 24 V', 'X1': 'signals from the field', 'X12': '12 V', 'X12Z': 'zero of 12 V', 'XAGND': 'zero of the analog outputs'}.get(base) or '24 V, group ' + base[1:] if not base.startswith('X48') else '48 V behind the heater relay'  # fmt: skip
+    return {'X0': 'zero of 24 V', 'X1': 'signals from the field', 'X12': '12 V', 'X12Z': 'zero of 12 V', 'XAGND': 'zero of the analog outputs', 'XB': 'wire B of the bus, because the input board has one terminal for it'}.get(base) or '24 V, group ' + base[1:] if not base.startswith('X48') else '48 V behind the heater relay'  # fmt: skip
 
 
 def number_wires(W, start=1):
@@ -204,6 +207,8 @@ def cables(W):
             r['screen'] = 'yes, and it is on earth in the cells cabinet: a hurt core blows the fuse and opens no lock'
         elif w['cable'].startswith(('WM ', 'WE ', 'W bus', 'W CAN', 'W laser signals', 'WN ')):
             r['screen'] = 'yes, on earth at the drive'
+        elif w['cable'] in SCREENED:
+            r['screen'] = f"yes, on earth at terminal {SCREENED[w['cable']]} of the input board only"
     return [{('from' if k == 'from_' else k): v for k, v in r.items()} for r in out.values()]
 
 

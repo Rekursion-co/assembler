@@ -30,16 +30,17 @@ G028,3,no straight way in,Rivets roof,1,"cannot move in along x, y or z: Housing
 G029,3,no straight way in,Rivets roof 2,1,"cannot move in along x, y or z: Housing roof in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
 G030,3,no straight way in,Rivets roof 3,1,"cannot move in along x, y or z: Housing back and Housing roof in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
 G031,3,no straight way in,Rivets roof 4,1,"cannot move in along x, y or z: Housing roof and Housing front in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G032,3,no straight way in,Turner belt,1,"cannot move in along x, y or z: Turner wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G033,3,no straight way in,Turner belt 2,1,"cannot move in along x, y or z: Turner wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G034,3,no straight way in,Turner pulley,1,"cannot move in along x, y or z: Turner motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G035,3,no straight way in,Turner wheel,1,"cannot move in along x, y or z: Turner shaft in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G036,3,no straight way in,Wrist wheel,1,"cannot move in along x, y or z: Y carriage and Wrist bearing 2 and Wrist worm in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G037,3,no straight way in,Wrist worm,1,"cannot move in along x, y or z: Wrist motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G038,3,no straight way in,Y motor,1,"cannot move in along x, y or z: Y motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G039,3,no straight way in,Z motor pulley,1,"cannot move in along x, y or z: Z motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G040,3,no straight way in,Z pulley,1,"cannot move in along x, y or z: Z screw in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
-G041,3,screw too long,Hatch + Hatch rail,2,"M4x10 sticks out 1 mm behind Hatch rail, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 365 of screws.csv; M4x10, row 366 of screws.csv"
-G042,3,screw too long,Hatch 2 + Hatch rail 2,2,"M4x10 sticks out 1 mm behind Hatch rail 2, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 377 of screws.csv; M4x10, row 378 of screws.csv"
-G043,3,screw too long,Hatch 3 + Hatch rail 3,2,"M4x10 sticks out 1 mm behind Hatch rail 3, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 389 of screws.csv; M4x10, row 390 of screws.csv"
-G044,3,screw too long,Hatch 4 + Hatch rail 4,2,"M4x10 sticks out 1 mm behind Hatch rail 4, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 401 of screws.csv; M4x10, row 402 of screws.csv"
+G032,3,no straight way in,Rivets terminal rail,1,"cannot move in along x, y or z: Control box in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G033,3,no straight way in,Turner belt,1,"cannot move in along x, y or z: Turner wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G034,3,no straight way in,Turner belt 2,1,"cannot move in along x, y or z: Turner wheel in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G035,3,no straight way in,Turner pulley,1,"cannot move in along x, y or z: Turner motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G036,3,no straight way in,Turner wheel,1,"cannot move in along x, y or z: Turner shaft in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G037,3,no straight way in,Wrist wheel,1,"cannot move in along x, y or z: Y carriage and Wrist bearing 2 and Wrist worm in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G038,3,no straight way in,Wrist worm,1,"cannot move in along x, y or z: Wrist motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G039,3,no straight way in,Y motor,1,"cannot move in along x, y or z: Y motor plate in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G040,3,no straight way in,Z motor pulley,1,"cannot move in along x, y or z: Z motor in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G041,3,no straight way in,Z pulley,1,"cannot move in along x, y or z: Z screw in the way","Try it with the solids, tilted or turned. If it does not go, split one of the parts",
+G042,3,screw too long,Hatch + Hatch rail,2,"M4x10 sticks out 1 mm behind Hatch rail, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 378 of screws.csv; M4x10, row 379 of screws.csv"
+G043,3,screw too long,Hatch 2 + Hatch rail 2,2,"M4x10 sticks out 1 mm behind Hatch rail 2, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 390 of screws.csv; M4x10, row 391 of screws.csv"
+G044,3,screw too long,Hatch 3 + Hatch rail 3,2,"M4x10 sticks out 1 mm behind Hatch rail 3, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 402 of screws.csv; M4x10, row 403 of screws.csv"
+G045,3,screw too long,Hatch 4 + Hatch rail 4,2,"M4x10 sticks out 1 mm behind Hatch rail 4, into its own hollow","Take a shorter one, or leave it, nothing is in its way","M4x10, row 414 of screws.csv; M4x10, row 415 of screws.csv"

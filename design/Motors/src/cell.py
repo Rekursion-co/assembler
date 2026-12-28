@@ -5,13 +5,14 @@ python design/Motors/src/cell.py writes data/parts.csv, shapes.csv, screws.csv, 
 
 import math
 
-from kit import Cell, Place, box, raster, rod
+from kit import Cell, Place, box, raster, rod, table
 
 Y = 430.0  # every work piece stands on this line
 FLOOR = 915.0  # top of the shelf
 DECK = 927.0  # top of the base plates
 WIND = 1016.0  # here the stator stands while it is wound, the needle passes below it
 NEST = 1000.0  # where the work pieces stand
+FEED_ACCEL = 3000.0  # degrees/s2 of the feed roll, that is 0.5 m/s2 of the strip
 TOP = 1355.0  # the next shelf begins at 1362
 ARM = 380.0  # mm, length of the runner's arm
 PIVOT = 770.0  # y of its shoulder
@@ -156,7 +157,7 @@ def cut(c):
     # coil on a pin between two cheeks
     coil = c.buy('Strip coil', 'coil', rod('x', 690, 1190, 150, x - 31, x + 31, 75), 'strip coil')
     hub = c.add('Coil hub', 'coil', [rod('x', 690, 1190, 74.8, x - 31, x + 31, 9)], 'print', 'PETG', kg=0.35)
-    c.hold(coil, hub, 'pushed on the hub, two discs beside it')
+    c.hold(coil, hub, 'pushed on the hub, between two discs')
     pin = c.add(
         'Coil pin',
         'base',
@@ -173,7 +174,10 @@ def cut(c):
             box(x0, x1, 650, 730, DECK, 1215),
             'mill',
             AL,
-            cut=[rod('x', 690, 1190, 8, x0 - 1, x1 + 1)],
+            cut=[
+                rod('x', 690, 1190, 8, x0 - 1, x1 + 1),
+                rod('x', 690, 1145, 10, *((4356, 4365) if x0 < x else (4435, 4444))),
+            ],
         )
         c.screw('M5', 25, ((x0 + x1) / 2, 665, FLOOR), (0, 0, 1), [d, cheek], sink=5)
         c.screw('M5', 25, ((x0 + x1) / 2, 715, FLOOR), (0, 0, 1), [d, cheek], sink=5)
@@ -182,6 +186,8 @@ def cut(c):
             q = c.buy('Coil pin screw', 'base', rod('z', (x0 + x1) / 2, 690, 2, 1198, 1210), 'set screw M4x12')
             c.names[cheek]['cut'].append(rod('z', (x0 + x1) / 2, 690, 2, 1190, 1216))
             c.hold(q, cheek, 'thread M4, presses on a flat of the pin')
+    for s in (-1, 1):
+        coil_brake(c, x, s, hub, f'Coil cheek{" 2" if s > 0 else ""}')
     c.axis(
         'Coil',
         'coil',
@@ -194,9 +200,9 @@ def cut(c):
         0,
         'none',
         360,
-        'pulled by the strip, a felt brake keeps it tight',
-        speed=40,
-        accel=100,
+        'pulled by the strip, two felt shoes keep it tight',
+        speed=120,
+        accel=400,
     )
     # feed
     strip = c.buy(
@@ -207,73 +213,15 @@ def cut(c):
         kg=0.1,
         note='the skeleton is cut into pieces behind the table',
     )
-    c.hold(strip, 'Feed roll', 'pinched')
-    for x0, x1 in ((4352, 4362), (4438, 4448)):
-        w = c.add(
-            'Feed wall',
-            'base',
-            box(x0, x1, 500, 595, DECK, 1080),
-            'mill',
-            AL,
-            cut=[
-                rod('x', 520, 1030, 5, x0 - 1, x1 + 1),
-                rod('x', 520, 1050, 5, x0 - 1, x1 + 1),
-                *([] if x0 < x else [box(4437, 4442.9, 499, 601, 949, 961)]),
-            ],
-            note='' if x0 < x else 'groove for the earth spring of the drawer and its wire',
-        )
-        if x0 > x:  # the front of the drawer passes 0.5 mm beside the wall
-            q = c.add('Drawer earth spring', 'base', [box(4442.6, 4442.9, 503, 523, 950, 960), box(4437.7, 4442.6, 503, 503.3, 951, 959), box(4437.5, 4437.8, 498, 503, 951, 959)],
-                      'sheet', 'bronze', note='strip 0.3 mm, hard, bent. Its tongue presses on the bare edge of the drawer front')  # fmt: skip
-            k = c.add('Drawer spring plate', 'base', box(4441.1, 4442.6, 510, 523, 950, 960), 'sheet', 'EN AW-5754', note='the ring terminal of the wire lies between plate and strip')  # fmt: skip
-            c.screw('M3', 6, (4441.1, 517, 955), (1, 0, 0), [k, q, w])
-        c.screw('M5', 25, ((x0 + x1) / 2, 515, FLOOR), (0, 0, 1), [d, w], sink=5)
-        c.screw('M5', 25, ((x0 + x1) / 2, 585, FLOOR), (0, 0, 1), [d, w], sink=5)
-    rolls = c.buy(
-        'Feed roll', 'rolls', [rod('x', 520, 1030, 9.5, 4364, 4436), rod('x', 520, 1030, 4.9, 4348, 4460)], 'feed rolls'
-    )
-    upper = c.add(
-        'Press roll',
-        'base',
-        [
-            rod('x', 520, 1050, 9.9, 4364, 4436),
-            rod('x', 520, 1050, 4.9, 4350, 4448),
-            rod('x', 520, 1050, 10.4, 4362.3, 4368),
-            rod('x', 520, 1050, 10.4, 4432, 4437.7),
-        ],
-        'bar',
-        'C45',
-        note='turns in its place, springs press it down. Its two collars close the gap beside the strip for the light',
-    )
-    for x0, x1 in ((4362.2, 4363.9), (4436.1, 4437.8)):
-        s = c.add('Light washer', 'rolls', rod('x', 520, 1030, 9.4, x0, x1, 5), 'print', 'POM-C', note='black')
-        c.hold(s, rolls, 'pushed on the shaft')
-    s = c.add(
-        'Light disc',
-        'rolls',
-        rod('x', 520, 1030, 14, 4451, 4452.7, 5),
-        'print',
-        'POM-C',
-        note='black, covers the hole of the shaft in the wall',
-    )
-    c.hold(s, rolls, 'pushed on the shaft')
-    c.hold(rolls, 'Feed wall', 'in two bearings')
-    c.hold(upper, 'Feed wall', 'in two bearings in slots')
-    st = c.buy(
-        'Straightener',
-        'base',
-        [box(4362, 4438, 545, 595, 1010, 1036), box(4362, 4438, 545, 595, 1044, 1070)],
-        'straightener rolls',
-    )
-    c.screw('M4', 16, (4352, 570, 1022), (1, 0, 0), ['Feed wall', st], sink=4)
-    c.screw('M4', 16, (4448, 570, 1022), (-1, 0, 0), ['Feed wall 2', st], sink=4)
+    feed(c, d, strip)
     mb = c.add(
         'Feed motor plate',
         'base',
         box(4464, 4472, 497, 560, DECK, 999),
         'mill',
         AL,
-        cut=rod('x', 520, 972, 11.1, 4463, 4473),
+        cut=rod('x', 520, 971.1, 12.6, 4463, 4473),
+        note='its four holes for the motor are long, to pull the belt tight',
     )
     foot = c.add('Feed motor foot', 'base', box(4472, 4490, 497, 560, DECK, 945), 'mill', AL)
     c.screw('M4', 20, (4464, 503, 936), (1, 0, 0), [mb, foot], sink=4)
@@ -283,18 +231,20 @@ def cut(c):
     m = c.buy(
         'Feed motor',
         'base',
-        [box(4472, 4523.2, 498.85, 541.15, 950.85, 993.15), rod('x', 520, 972, 2.5, 4453, 4472)],
+        [box(4472, 4523.2, 498.85, 541.15, 949.95, 992.25), rod('x', 520, 971.1, 2.5, 4453, 4472)],
         'M42',
     )
     for y in (504.5, 535.5):
-        for z in (956.5, 987.5):
-            c.screw('M3', 12, (4464, y, z), (1, 0, 0), [mb, m])
+        strip = c.add('Motor strip', 'base', box(4460, 4464, y - 5, y + 5, 949, 993.2), 'bar', 'S275', note='covers two long holes, the screws press on it')  # fmt: skip
+        for z in (955.6, 986.6):
+            c.screw('M3', 16, (4460, y, z), (1, 0, 0), [strip, mb, m])
     k = c.buy(
         'Feed belt',
         'base',
-        box(4453, 4461, 511, 529, 963, 1039),
+        box(4453, 4461, 512, 528, 963.1, 1038.1),
         'belt drive set GT2',
-        cut=[rod('x', 520, 1030, 5, 4452, 4462), rod('x', 520, 972, 2.55, 4452, 4462)],
+        cut=[rod('x', 520, 1030.1, 4, 4452, 4462), rod('x', 520, 971.1, 2.55, 4452, 4462)],
+        note='belt 158 long, two pulleys with 20 teeth, bores 8 and 5',
     )
     c.hold(k, m, 'two pulleys, clamped on the shafts')
     c.axis(
@@ -303,15 +253,15 @@ def cut(c):
         'base',
         'turn',
         (1, 0, 0),
-        (0, 520, 1030),
+        (0, 520, 1030.1),
         -1e6,
         1e6,
         0,
         'M42',
         360,
-        'one turn feeds 59.7 mm of strip',
+        'one turn feeds 59.7 mm of strip. A slow start: the coil of 24 kg hangs on it',
         speed=1200,
-        accel=12000,
+        accel=FEED_ACCEL,
     )
     # table
     grid = c.add(
@@ -363,7 +313,15 @@ def cut(c):
     for y in (120, 205, 290, 370):
         for dx in (-27, 27):
             c.screw('M3', 6, (x + dx, y, 937), (0, 0, -1), [tray, plate])
-    front = c.add('Drawer front', 'base', box(4362.5, 4437.5, 493.7, 505.7, 927.5, 1003), 'mill', AL)
+    front = c.add('Drawer front', 'base', box(4362.5, 4437.5, 493.7, 505.7, 927.5, 1003), 'mill', AL, cut=box(4361, 4439, 497, 502, 927, 928.9), note='Groove for the felt')  # fmt: skip
+    q = c.buy(
+        'Drawer felt',
+        'base',
+        box(4362.5, 4437.5, 497, 502, 927, 928.9),
+        'felt 5x2x75',
+        note='wool, black. It slides on the deck and closes the slit under the front',
+    )
+    c.hold(q, front, 'glued in its groove')
     for dx in (-22, 22):
         c.screw('M4', 20, (x + dx, 505.7, 932), (0, -1, 0), [front, plate], sink=4)
     # The switch stands behind the drawer, its magnet on the back of it. Sizes of the maker: 36 x 26 x 13, holes 22 mm apart, 19 mm from one edge
@@ -618,13 +576,13 @@ def cut(c):
         for a0 in (-0.6, 0.6):
             c.screw('M5', 25, (nx + r0 * a0, ny, FLOOR), (0, 0, 1), [d, n], sink=5)
     # Light-tight walls. The coil and the feed stand outside, the strip comes in through a slit. Every corner has a folded edge with rivets, whose heads
-    # lie outside where a rivet gun has room. The roof is the only part that comes off: it slides out towards the aisle, because the next shelf leaves 6 mm
-    note = 'matt black paint with soot inside, closes the light of the laser in'
+    # lie outside where a rivet gun has room. The roof slides under the fold of the back wall before corner wall and door are on: the next shelf leaves only 6 mm
+    note = 'matt black paint with soot inside, closes the light of the laser in. Black silicone in each corner and along the lower edge'
     wall = lambda n, s, cut=(): c.add(n, 'base', s, 'sheet', 'S275', cut=cut, note=note)
-    w1 = wall('West wall', [box(4332, 4333.5, 43, 493.5, FLOOR, 1354), box(4333.5, 4345.5, 44.5, 46, 928, 1352), box(4333.5, 4345.5, 490.5, 492, 928, 1314)])  # fmt: skip
+    w1 = wall('West wall', [box(4332, 4333.5, 43, 493.5, FLOOR, 1354), box(4333.5, 4345.5, 44.5, 46, DECK, 1354), box(4333.5, 4345.5, 490.5, 492, DECK, 1314)])  # fmt: skip
     w2 = wall(
         'East wall',
-        [box(4638, 4639.5, 43, 525, FLOOR, 1354), box(4626, 4638, 44.5, 46, 928, 1352), box(4639.5, 4651.5, 523.5, 525, 928, 1342)],
+        [box(4638, 4639.5, 43, 525, FLOOR, 1354), box(4626, 4638, 44.5, 46, DECK, 1354), box(4639.5, 4651.5, 523.5, 525, DECK, 1342)],
         cut=[
             rod('x', by, bz, 18, 4637, 4641),
             rod('x', 78, 1235, 25.3, 4637, 4641),
@@ -644,7 +602,7 @@ def cut(c):
     )
     w6 = wall(
         'Feed side wall',
-        [box(4449, 4450.5, 490.5, 602.5, DECK, 1354), box(4437, 4449, 490.5, 492, 1070, 1352), box(4450.5, 4462.5, 494, 600, DECK, 928.5)],
+        [box(4449, 4450.5, 490.5, 602.5, DECK, 1354), box(4437, 4449, 490.5, 492, DECK, 1354), box(4450.5, 4462.5, 494, 600, DECK, 928.5)],
         cut=rod('x', 520, 1030, 6, 4448, 4452),
     )  # fmt: skip
     w7 = wall('Corner wall', [box(4638, 4700, 525, 526.5, DECK, 1354), box(4641, 4675, 526.5, 539, DECK, 928.5), box(4641, 4698, 526.5, 538, 1352.4, 1353.9)])  # fmt: skip
@@ -656,24 +614,27 @@ def cut(c):
         [
             box(4330.5, 4641, 44.6, 525, 1354, 1355.5),
             box(4447.5, 4703, 525, 605.5, 1354, 1355.5),
-            box(4330.5, 4332, 44.6, 495, 1343, 1354),
-            box(4639.5, 4641, 44.6, 522.5, 1343, 1354),
+            box(4330.5, 4332, 41.5, 495, 1343, 1354),
+            box(4639.5, 4641, 41.5, 522.5, 1343, 1354),
             box(4332, 4447.5, 493.5, 495, 1338, 1354),
-            box(4334, 4372, 493.5, 495, 1306, 1338),
+            box(
+                4330.5, 4372, 493.5, 495, 1306, 1338
+            ),  # covers the notch of the front wall and grips round the end of the west wall
+            box(4330.5, 4332, 480, 495, 1306, 1343),
             box(4447.5, 4449, 493.5, 605.5, 1343, 1354),
             box(4701.5, 4703, 528, 605.5, 1343, 1354),
             box(4449, 4701.5, 604, 605.5, 1338, 1354),
         ],
         'sheet',
         'S275',
-        cut=[box(4329, 4447.4, 495, 526, 1337, 1356), box(4641, 4670, 603.9, 606, 1330, 1356)],
-        note='matt black paint with soot inside. Its folded edges reach 11 mm over the walls. It comes off for cleaning, a switch in the safety circuit knows it',
+        cut=[box(4329, 4447.4, 495, 526, 1337, 1356), box(4644.5, 4666.5, 603.9, 606, 1330, 1356)],
+        note='matt black paint with soot inside. Its folded edges reach 11 mm over the walls. It goes on before corner wall and door frame and comes off after them, with the deck on a bench. A switch in the safety circuit knows whether it is there',
     )
     zs = (950, 1050, 1150, 1250)
     c.rivets('Rivets', 'base', w3, w1, 'y', [(4339.5, z) for z in (*zs, 1335)], 43, 1, 3)
     c.rivets('Rivets', 'base', w3, w2, 'y', [(4632, z) for z in (*zs, 1335)], 43, 1, 3)
     c.rivets('Rivets', 'base', w5, w1, 'y', [(4339.5, z) for z in (*zs, 1300)], 493.5, -1, 3)
-    c.rivets('Rivets', 'base', w6, w5, 'y', [(4443, z) for z in (1090, 1170, 1250, 1325)], 490.5, 1, 3)
+    c.rivets('Rivets', 'base', w6, w5, 'y', [(4443, z) for z in (975, 1090, 1170, 1250, 1325)], 490.5, 1, 3)
     c.rivets('Rivets', 'base', w2, w7, 'y', [(4646, z) for z in (*zs, 1330)], 523.5, 1, 3)
     c.rivets('Rivets', 'base', w8, w7, 'y', [(4694, z) for z in (*zs, 1330)], 523.5, 1, 3)
     for y in (70, 150, 230, 310, 390, 470):
@@ -703,7 +664,7 @@ def cut(c):
     c.hold(w4, w3, 'pushed under its folded edge')
     # a bar in each corner beside the door takes the threads of guide, frame and side wall. The sheets alone are too thin for one
     for x0, x1, side, sx, px_ in ((4441, 4449, w6, -1, 4444), (4701.5, 4709, w8, 1, 4706)):
-        q = c.add('Corner bar', 'base', box(x0, x1, 595.5, 602.5, 929, 1341), 'bar', 'S275', note='black')
+        q = c.add('Corner bar', 'base', box(x0, x1, 595.5, 602.5, 929, 1342.8), 'bar', 'S275', note='black')
         for z in (960, 1035, 1125, 1215, 1305):
             c.screw('M3', 6, (4450.5 if sx < 0 else 4700, 599, z), (sx, 0, 0), [side, q])
         c.screw('M3', 8, (px_, 604, 945), (0, -1, 0), [w9, q])
@@ -790,6 +751,190 @@ def cut(c):
         c.screw('M4', 10, (4341, 78 + d, 1355.5), (0, 0, -1), [w4, bar2])
 
 
+def coil_brake(c, x, s, hub, cheek):
+    """Disc beside the coil and the felt shoe that rubs on it. s: -1 left, +1 right.
+
+    When the strip stops, the coil of 24 kg must stop with it: 1.1 Nm at 0.5 m/s2. The hub on its pin gives 0.6 of it, the shoes the rest.
+    """
+    at = lambda p, q: (x + s * p, x + s * q) if s > 0 else (x + s * q, x + s * p)
+    disc = c.add(
+        'Coil disc',
+        'coil',
+        rod('x', 690, 1190, 110, *at(31, 33), 9),
+        'sheet',
+        'EN AW-5754',
+        cut=[rod('x', 690 + 50 * dy, 1190 + 50 * dz, 2.1, *at(30, 34)) for dy, dz in PINS],
+        note='comes off without a tool when a new coil goes on',
+    )
+    for dy, dz in PINS:
+        q = c.buy('Disc pin', 'coil', rod('x', 690 + 50 * dy, 1190 + 50 * dz, 2, *at(20.8, 32.8)), 'dowel pin 4x12')
+        c.names[hub]['cut'].append(rod('x', 690 + 50 * dy, 1190 + 50 * dz, 2, *at(20.5, 31.5)))
+        c.hold(q, hub, 'pressed in')
+    c.hold(disc, hub, 'hangs on three pins Ø4 x 12')
+    shoe = c.add(
+        'Brake shoe',
+        'base',
+        rod('x', 690, 1145, 9.8, *at(35, 42)),
+        'bar',
+        AL,
+        cut=rod('x', 690, 1145, 5.5, *at(37, 43)),
+        note='slides easily in the cheek',
+    )
+    felt = c.buy('Brake felt', 'base', rod('x', 690, 1145, 9.8, *at(33, 35)), 'felt disc 20x2')
+    q = c.buy('Brake spring', 'base', rod('x', 690, 1145, 5, *at(37, 44), 3.9), 'compression spring 1.1x10x10')
+    c.hold(shoe, cheek, 'stands in its bore, the spring presses it against the disc')
+    c.hold(felt, shoe, 'glued on')
+    c.hold(disc, felt, 'the felt presses it against the hub and brakes it')
+    c.hold(q, cheek, 'stands in the bore behind the shoe, 7 long: 25 N')
+
+
+PINS = (0.0, 1.0), (-0.866, -0.5), (0.866, -0.5)
+
+
+def feed_sums():
+    """Pull of the strip, grip of the rolls, torque and bending. The numbers that go in stand in inputs/process.csv."""
+    p = {r['name']: float(r['value']) for r in table('inputs/process.csv') if r['name'].startswith('feed_')}
+    out, inside, radius, start = 0.150, 0.075, 0.0095, math.radians(FEED_ACCEL) * 0.0095  # m, m/s2
+    inertia = p['feed_coil_kg'] / 2 * (out**2 + inside**2)
+    pull = inertia * start / out**2  # to start the full coil
+    pull += p['feed_coil_kg'] * 9.81 * p['feed_hub_friction'] * 0.009 / out  # hub on its pin
+    pull += 2 * p['feed_brake_N'] * p['feed_felt_friction'] * 0.045 / out  # two shoes
+    stop = inertia * start / out  # Nm that the coil needs to stop with the strip
+    stops = (
+        p['feed_coil_kg'] * 9.81 * p['feed_hub_friction'] * 0.009
+        + 2 * p['feed_brake_N'] * p['feed_felt_friction'] * 0.045
+    )
+    pull += p['feed_straighten_N'] + 2 * p['feed_light_felt_N'] * p['feed_felt_friction']
+    press = 2 * p['feed_spring_N']
+    grip = press * p['feed_grip']  # the feed roll alone drives, the press roll turns with the strip
+    turn = pull * radius + 2 * press * 0.002 * 0.004  # Nm, four bearings
+    bend = 5 * press * 83**3 / (384 * 210000 * math.pi / 64 * 19**4)  # mm, one roll between its bearings
+    return dict(pull=pull, grip=grip, margin=grip / pull, turn=turn, bend=bend, stop=stop, stops=stops, press=press)
+
+
+def feed(c, d, strip):
+    """Feed roll and press roll, the rolls that make the strip straight, and what presses and holds them.
+
+    The strip must be pulled with 21 N. Two springs of 221 N press the rolls together, and with friction of 0.12 between
+    oiled steel the driven roll pulls 53 N before it slips. The strip only bends straight at the end of a coil: outside, at a
+    radius of 150 mm, the coil is not yet bent for good, inside, at 75 mm, a sheet stays 0.5 mm hollow. It is hollow above,
+    so the roll in the middle stands below. Three rolls are enough for that, and one of them is set by hand.
+    """
+    sums = feed_sums()
+    assert sums['margin'] > 2 and sums['stops'] > sums['stop'] and sums['bend'] < 0.01, sums
+    walls = []
+    # y, z, does its bearing stand in a slot that is open above?
+    places = [(520, 1030.1, None), (520, 1049.5, 1048.8), (547, 1046, None), (562, 1033.6, None), (577, 1046, 1043.3)]
+    for s in (-1, 1):
+        at = lambda p, q: (4400 + s * p, 4400 + s * q) if s > 0 else (4400 + s * q, 4400 + s * p)
+        x0, x1 = at(38, 48)
+        cut = []
+        for y, z, low in places:
+            cut += [rod('x', y, low or z, 8, *at(37, 44.5)), rod('x', y, z, 5.5, *at(37, 49))]
+            if low:
+                cut.append(box(*at(37, 44.5), y - 8, y + 8, low, 1081))
+        cut.append(rod('z', 4400 + s * 41.8, 520, 5.3, 1078.5, 1081))  # the washer of the spring moves in it
+        w = c.add(
+            'Feed wall',
+            'base',
+            box(x0, x1, 500, 595, DECK, 1080),
+            'mill',
+            AL,
+            cut=[*cut, *([] if s < 0 else [box(4437, 4442.9, 499, 601, 949, 961)])],
+            note='' if s < 0 else 'groove for the earth spring of the drawer and its wire',
+        )
+        walls.append(w)
+        if s > 0:  # the front of the drawer passes 0.5 mm beside the wall
+            q = c.add('Drawer earth spring', 'base', [box(4442.6, 4442.9, 503, 523, 950, 960), box(4437.7, 4442.6, 503, 503.3, 951, 959), box(4437.5, 4437.8, 498, 503, 951, 959)],
+                      'sheet', 'bronze', note='strip 0.3 mm, hard, bent. Its tongue presses on the bare edge of the drawer front')  # fmt: skip
+            k = c.add('Drawer spring plate', 'base', box(4441.1, 4442.6, 510, 523, 950, 960), 'sheet', 'EN AW-5754', note='the ring terminal of the wire lies between plate and strip')  # fmt: skip
+            c.screw('M3', 6, (4441.1, 517, 955), (1, 0, 0), [k, q, w])
+        for y in (515, 585):
+            c.screw('M5', 25, ((x0 + x1) / 2, y, FLOOR), (0, 0, 1), [d, w], sink=5)
+    turned = lambda name, group, y, z, r, end, note: c.add(
+        name,
+        group,
+        [
+            rod('x', y, z, r, 4364, 4436),
+            *(rod('x', y, z, 5.2, *q) for q in ((4360.8, 4364), (4436, 4439.2))),
+            *(rod('x', y, z, 4, *q) for q in ((4356, 4360.8), (4439.2, end))),
+        ],
+        'bar',
+        'C45',
+        note=note,
+    )
+    low = turned('Feed roll', 'rolls', 520, 1030.1, 9.5, 4461, 'round within 0.01, ground or turned fine, never polished: it pulls the strip')  # fmt: skip
+    high = turned('Press roll', 'base', 520, 1049.5, 9.5, 4444, 'turns with the strip, round within 0.01')
+    line = [turned('Straightener roll', 'base', y, z, 6, 4444, 'turns with the strip') for y, z, _ in places[2:]]
+    c.hold(strip, low, f'pinched between the two rolls with {sums["press"]:.0f} N')
+    for roll, (y, z, slot), name in zip(
+        [low, high, *line], places, ['Feed bearing'] * 2 + ['Straightener bearing'] * 3
+    ):
+        for s, w in zip((-1, 1), walls):
+            a, b = sorted((4400 + s * 39.3, 4400 + s * 44.3))
+            q = c.buy(name, 'base', rod('x', y, z, 8, a, b, 4), 'bearing 688')
+            c.hold(q, roll, 'pressed on its end, 8 k5')
+            c.hold(q, w, 'slides up and down in its slot, 16 H8' if slot else 'stands in its bore, 16 H7')
+    s = c.add(
+        'Light disc',
+        'rolls',
+        rod('x', 520, 1030.1, 14, 4451, 4452.7, 4),
+        'print',
+        'POM-C',
+        note='black, covers the hole of the shaft in the wall',
+    )
+    c.hold(s, low, 'pushed on the shaft')
+    for s, w in zip((-1, 1), walls):
+        side = lambda p, q: tuple(sorted((4400 + s * p, 4400 + s * q)))
+        mid, spring = 4400 + s * 43, 4400 + s * 41.8
+        shoe = c.add('Press shoe', 'base', box(*side(38.1, 44.3), 512.1, 527.9, 1057.5, 1079.5), 'mill', 'C45')
+        ring = c.buy('Press shoe washer', 'base', rod('z', spring, 520, 5, 1079.5, 1080.5, 2.65), 'hard washer M5')
+        q = c.buy(
+            'Feed spring', 'base', rod('z', spring, 520, 5, 1080.5, 1099.5, 2.5), 'die spring 10x5x25 extra heavy'
+        )
+        cap = c.add(
+            'Feed spring cap',
+            'base',
+            box(*side(34.6, 48.6), 499, 541, 1080, 1105),
+            'mill',
+            AL,
+            cut=rod('z', spring, 520, 5.3, 1079, 1099.5),
+            note='stands on the wall, so the springs are always pressed to 19 long',
+        )
+        for y in (505.5, 534.5):
+            c.screw('M4', 20, (mid, y, 1105), (0, 0, -1), [cap, w], sink=13)
+        c.hold(shoe, 'Feed bearing 3' if s < 0 else 'Feed bearing 4', 'lies on it, in the slot of the wall')
+        c.hold(ring, shoe, 'lies on it')
+        c.hold(q, cap, 'stands in its bore, pressed by 6 mm: 221 N')
+        shoe = c.add('Straightener shoe', 'base', box(*side(38.1, 44.3), 569.1, 584.9, 1054, 1076), 'mill', 'C45')
+        cap = c.add('Straightener cap', 'base', box(*side(37, 48), 558.5, 595, 1080, 1092), 'mill', AL)
+        for y in (563.5, 590):
+            c.screw('M4', 16, (mid, y, 1092), (0, 0, -1), [cap, w], sink=5)
+        here = 4400 + s * 41.5
+        q = c.buy('Straightener screw', 'base', rod('z', here, 577, 3, 1076, 1101), 'set screw M6x25', note='drawn at the height where the strip runs straight. 1.5 turns down for the end of a coil')  # fmt: skip
+        c.names[cap]['cut'].append(rod('z', here, 577, 3, 1079, 1093))
+        nut = c.buy('Straightener nut', 'base', rod('z', here, 577, 5, 1092, 1097, 3), 'nut M6')
+        c.hold(
+            shoe, 'Straightener bearing 5' if s < 0 else 'Straightener bearing 6', 'lies on it, in the slot of the wall'
+        )
+        c.hold(q, cap, 'thread M6, its end stands on the shoe')
+        c.hold(nut, q, 'thread M6, locks it on the cap')
+    bar = c.add(
+        'Strip sensor bar',
+        'base',
+        box(4362, 4438, 530, 544, 1058, 1068),
+        'mill',
+        AL,
+        cut=rod('z', 4400, 536.5, 4.2, 1057, 1069),
+        note='also holds the two walls apart',
+    )
+    for s, w in zip((-1, 1), walls):
+        for y in (533.5, 540.5):
+            c.screw('M3', 16, (4400 + s * 48, y, 1063), (-s, 0, 0), [w, bar], sink=4)
+    eye = near_switch(c, 'Strip sensor', 'base', 4400, 536.5, 1041.5, 1, 1058, 1068, 'its face 1.5 mm above the strip')
+    c.hold(eye, bar, 'stands in Ø8.4 in the bar, its own two nuts, 13 across flats, hold it there')
+
+
 def pair(c, switch, magnet, at, along, foot, g, moves):
     """Coded switch lying on its foot, and its magnet 6 mm above it. Sizes of the maker: 36 x 26 x 13, holes 22 mm apart, 19 mm from one edge."""
     x, y, z = at
@@ -827,15 +972,15 @@ def traps(c, d, east, front, corner, side):
     """What keeps the light in where strip, pipes, cables and fibre go through the walls."""
     lips = [box(4352, 4366.5, 493.5, 499.7, 1010, 1041), box(4433.5, 4448, 493.5, 499.7, 1010, 1041)]
     lips += [box(4362.3, 4366.5, 499.7, 519, 1010, 1041), box(4433.5, 4437.7, 499.7, 519, 1010, 1041)]
-    rolls = [rod('x', 520, 1030, 10, 4350, 4450), rod('x', 520, 1050, 10.9, 4350, 4450)]
+    rolls = [rod('x', 520, 1030.1, 10, 4350, 4450), rod('x', 520, 1049.5, 10, 4350, 4450)]
     low = c.add(
         'Slit block',
         'base',
         [box(4366.5, 4433.5, 493.5, 519, 1010, 1038.9), *lips],
         'mill',
         AL,
-        cut=rolls,
-        note='matt black paint, black anodising shines at 1080 nm. The strip runs through 2 mm of air to the rolls, which close the way',
+        cut=[*rolls, box(4364, 4436, 503.5, 508.5, 1035.6, 1042)],
+        note='matt black paint, black anodising shines at 1080 nm. Groove for the felt',
     )
     up = c.add(
         'Slit cover',
@@ -843,9 +988,22 @@ def traps(c, d, east, front, corner, side):
         [box(4352, 4448, 493.5, 499.7, 1041, 1066), box(4362.3, 4437.7, 499.7, 520, 1041, 1066)],
         'mill',
         AL,
-        cut=rolls[1],
-        note='matt black paint',
+        cut=[rolls[1], box(4364, 4436, 503.5, 508.5, 1040, 1044.4)],
+        note='matt black paint. Groove for the felt',
     )
+    felts = [
+        ('Slit felt', low, [box(4366.5, 4433.5, 503.5, 508.5, 1035.6, 1039.6)]),
+        ('Slit felt', up, [box(4366.5, 4433.5, 503.5, 508.5, 1040, 1044.4), *(box(x0, x1, 503.5, 508.5, 1039.6, 1040) for x0, x1 in ((4366.5, 4369), (4431, 4433.5)))]),
+    ]  # fmt: skip
+    for name, body, shape in felts:
+        q = c.buy(
+            name,
+            'base',
+            shape,
+            'felt 5x5x67',
+            note='wool, black. Cut it so that it stands 0.5 mm higher than drawn: the two press on each other and on the strip and close the way of the light',
+        )
+        c.hold(q, body, 'glued in its groove')
     for b, z in ((low, 1022), (up, 1058)):
         for x in (4380, 4420):
             c.screw('M3', 12, (x, 492, z), (0, 1, 0), [front, b])
@@ -1282,7 +1440,7 @@ def wind(c):
     pin = c.add('Spool pin', 'base', rod('z', x, 172, 8, DECK, 1150), 'bar', 'C45')
     c.screw('M5', 25, (x, 172, FLOOR), (0, 0, 1), [d, pin], sink=5)
     for z in (972, 1059):
-        f = c.add('Spool felt', 'base', rod('z', x, 172, 20, z, z + 3, 8.05), 'print', 'PETG')
+        f = c.buy('Spool felt', 'base', rod('z', x, 172, 20, z, z + 3, 8.05), 'felt disc 40x3')
         c.hold(f, pin, 'clamp ring under it')
     br = c.buy('Wire brake', 'base', box(x - 86, x - 54, 130, 200, 1200, 1250), 'wire brake')
     c.screw('M4', 20, (x - 42, 160, 1225), (-1, 0, 0), ['Wind cheek', br])

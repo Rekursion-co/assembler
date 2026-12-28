@@ -7,7 +7,7 @@
 sheets      every made part on one page with the right number, material, mass and size. Every screw hole, thread, bore and slot in the table at its place, with a red cross on the
             drawing, and no line in the table that the cell does not know. The outline is drawn where the shapes have their edge, in all three views. No text beside the page
 holes       the list has each hole of each screw and each bore once             cuts      stock is bigger than the part, enough mass, a maker that exists on the first day
-sequence    each part, screw and fixing once, nothing that comes later is needed, torque, tool, and the key is tried again with own geometry
+sequence    each part, screw and fixing once, nothing that comes later is needed, torque, tool, the key and the way in of each part are tried again with own geometry
 inspection  each fit has a line with the limits of ISO 286                       points    problems found again in another way have to be on the list
 fixings     every fixing in words is a screw of the cell, a hole that is drawn, a line in marked.csv or a text on the sheet. The room behind each marked hole is measured again, and
             each seam in welds.csv
@@ -718,7 +718,7 @@ class World:
     """Tries the key on a screw while certain parts are there."""
 
     def __init__(s, t):
-        s.t, s.memo = t, {}
+        s.t, s.memo, s.roads, s.dots = t, {}, {}, {}
         s.lo, s.hi = np.array([p.lo for p in t.items]), np.array([p.hi for p in t.items])
         s.walls = np.array(t.walls) if t.walls else np.zeros((0, 6))
 
@@ -758,6 +758,78 @@ class World:
         return out
 
 
+SIDES = {
+    'the right': (0, 1),
+    'the left': (0, -1),
+    'the back': (1, 1),
+    'the front': (1, -1),
+    'above': (2, 1),
+    'below': (2, -1),
+}
+
+
+def dots(p):
+    """Points in the metal of a part: a grid in each block, rings at the skin and at the bore of each round."""
+    out, rivet = [], p.material.startswith('blind rivet')
+    for q in p.plus:
+        if rivet and 2 < q.r < 3:  # its closed end, there is none while it goes in
+            continue
+        if q.round:
+            e = np.cross(q.v, [1.0, 0, 0] if abs(q.v[0]) < 0.9 else [0, 1.0, 0])
+            e /= np.linalg.norm(e)
+            f, g = np.cross(q.v, e), np.arange(18) * math.pi / 9
+            ring = np.cos(g)[:, None] * e + np.sin(g)[:, None] * f
+            way = np.linspace(0.25, q.len - 0.25, 5) if q.len > 0.6 else [q.len / 2]
+            out += [q.a + q.v * w + ring * k for w in way for k in {q.r - 0.25, (q.r + q.inner) / 2, q.inner + 0.25}]
+        else:
+            g = [
+                np.linspace(a + 0.25, b - 0.25, int(np.clip((b - a) / 5, 2, 12))) if b - a > 0.6 else [(a + b) / 2]
+                for a, b in zip(q.lo, q.hi)
+            ]
+            out.append(np.array(np.meshgrid(*g, indexing='ij')).reshape(3, -1).T)
+    P = np.concatenate(out)
+    return P[p.metal(P, 0.1)]
+
+
+def road(world, names, there, side):
+    """Parts that are met when a group comes straight in from one side, tried by its own geometry in steps of 0.7 mm."""
+    key = frozenset(names), frozenset(there), side
+    if key not in world.roads:
+        k, w = SIDES[side]
+        t, hit = world.t, set()
+        for n in names:
+            p = t.by[n]
+            if n not in world.dots:
+                world.dots[n] = dots(p)
+            P = world.dots[n]
+            if not len(P):
+                continue
+            a, b = P.min(0), P.max(0)
+            o = [i for i in range(3) if i != k]
+            for m in there:
+                q = t.by.get(m)
+                if q is None or m in hit or (q.lo[o] > b[o]).any() or (q.hi[o] < a[o]).any():
+                    continue
+                Q = P[((P[:, o] > q.lo[o]) & (P[:, o] < q.hi[o])).all(1)]
+                if not len(Q):
+                    continue
+                # only the part of the road on which the two can meet. It ends where the group is out by its own length
+                far = p.hi[k] - p.lo[k] + 2
+                near = (
+                    sorted(((q.lo[k] - Q[:, k].max()) * w, (q.hi[k] - Q[:, k].min()) * w))
+                    if w > 0
+                    else sorted(((Q[:, k].min() - q.hi[k]), (Q[:, k].max() - q.lo[k])))
+                )
+                for go in np.arange(max(0.5, near[0]), min(far, near[1]) + 0.1, 0.7):
+                    M = Q.copy()
+                    M[:, k] += w * go
+                    if q.metal(M, 0.15).any():
+                        hit.add(m)
+                        break
+        world.roads[key] = hit
+    return world.roads[key]
+
+
 def sequence(t, F, S, world):
     bad = []
     R = F['sequence.csv']
@@ -771,6 +843,7 @@ def sequence(t, F, S, world):
         if r['kind'] == 'no key reaches'
         for n in re.findall(r'row (\d+) of screws', r['place'])
     }
+    shut = {r['parts'] for r in F['open_points.csv'] if r['kind'] == 'no straight way in'}
     for n, r in enumerate(R, 1):
         say = lambda x: bad.append(f"sequence.csv step {r['step']} {r['part']}: {x}")
         if int(r['step']) != n:
@@ -810,6 +883,12 @@ def sequence(t, F, S, world):
                 group = other
         if (r['where'] == 'cell') != ('the line' in group):
             say(f"is at the {r['where']}, but it is not")
+        if r['comes_from']:
+            hit = road(world, names, group - set(names), r['comes_from'])
+            if hit:
+                say(f"cannot come from {r['comes_from']}, {' and '.join(sorted(hit)[:4])} in the way")
+        elif r['do'] != 'lay down' and r['part'] not in shut:
+            say('no way in is named, and open_points.csv does not say so')
         rows = [int(x) for x in r['screw_rows'].split()]
         screws.update(rows)
         nm, tools, free, text = set(), set(), 0, C.Counter()
@@ -1480,6 +1559,13 @@ def list_faults(t, F):
         'sequence.csv', lambda r: ' ' in r['screw_rows'], screw_rows=lambda r: r['screw_rows'].rsplit(' ', 1)[0]
     )
     yield 'the wrong torque', 'sequence', put('sequence.csv', lambda r: r['torque_Nm'], torque_Nm='9.9')
+    other = {a: next(b for b, (k, w) in SIDES.items() if (k, -w) == SIDES[a]) for a in SIDES}
+
+    def through(F):
+        for q in F['sequence.csv']:
+            q['comes_from'] = other.get(q['comes_from'], '')
+
+    yield 'the parts come in from the wrong side', 'sequence', through
     yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'], tool='hex key 9')
 
     def blind(F):
@@ -1514,7 +1600,8 @@ def list_faults(t, F):
         yield 'a question that names nobody to ask', 'points', put(
             'open_points.csv', lambda r: r['kind'].startswith('question for a'), proposal='Ask somebody'
         )
-    yield 'an open point without a proposal', 'points', put('open_points.csv', lambda r: True, proposal='')
+    if F['open_points.csv']:
+        yield 'an open point without a proposal', 'points', put('open_points.csv', lambda r: True, proposal='')
     here = lambda f, find: any(find(r) for r in F[f])
     ours = lambda r: r['holes_in'] in t.by
     if here('marked.csv', ours):

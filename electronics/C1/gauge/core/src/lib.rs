@@ -44,8 +44,8 @@ impl Default for Constants {
     /// As calculated for the probe on paper, `../constants.csv`. Good enough to see it move, and register 2 says that it is not sound.
     fn default() -> Self {
         Constants {
-            slope: [[45898, -96776, 50877], [85248, -2875, -82373], [-16536, -16536, -16536]],
-            cubic: [-251416, -250119, -4947817],
+            slope: [[49547, -104468, 54921], [92024, -3103, -88921], [-16536, -16536, -16536]],
+            cubic: [-215663, -214711, -4947817],
             zero: [0; 3],
             floor: 2560,
             address: ADDRESS,

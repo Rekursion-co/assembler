@@ -6,6 +6,7 @@ still: a cone that breaks edges, a brush, and a probe that measures. A clamp wit
 Steel webs of the frame stand every 245 mm at the aisle. Everything that goes in or out passes the 173 mm between two of them.
 """
 
+import csv
 import math
 import pathlib
 import sys
@@ -28,6 +29,8 @@ XP, YP, TIP = 5355.0, 2400.0, 1499.0  # probe: its ball, lower than the cutter s
 XM, YM, ZM = 5445.0, 2460.0, 1440.0  # plate with the master rings, its lower side
 XE, RING, CONE = 5530.0, 1502.0, 1505.0  # cutter for edges: x, the ring that touches the part, the point of the cone
 BALL = 1.0  # radius of the ball
+with open(HOME.parents[1] / 'electronics/C1/gauge/inputs.csv', encoding='utf-8') as f:
+    STAR = {r['name']: float(r['value']) for r in csv.DictReader(f)}  # sizes with which the probe is calculated
 XB, YB, ZB, RB = 5640.0, 2205.0, (1471.0, 1483.0), 30.0  # brush
 XT, ZT, PAD = 5802.0, 1505.0, 2228.0  # line round which a part is turned over, and the front pad
 OPEN = 496.0  # way between the pads when they are open
@@ -363,25 +366,68 @@ def trays(c):
             c.hold(c.buy('Tray pin', g, rod('z', x + a, 2666.5, 2.5, 1431, 1444), 'dowel pin 5x16'), d, 'pressed in')
 
 
+def probe(c, t):
+    """Our own touch probe. A star of thin spring steel lies between two rings, its hub between two plates, and the stem stands on the hub.
+
+    Star, rings, plates, strip and board have outlines that boxes and bars cannot show. They are drawn as the room that they take, and the shop
+    cuts them from electronics/C1/gauge/parts/*.dxf. electronics/C1/gauge/chain.py compares this drawing with the sizes that it calculates with.
+    """
+    g, q = 'base', STAR
+    z, half, p, r = q['star_z_mm'], q['arm_thick_mm'] / 2, q['plate_mm'], q['body_r_mm']
+    # lower side of the lower ring, upper side of the upper one. The plates of the hub are as high
+    low, top = z - half - p, z + half + p
+    floor, end = low - q['stop_mm'], 1462.0
+    roof = floor - 4.85  # of the lower room. The board hangs under it, and the strip under the board
+    hang = roof - 1.6
+    at = lambda u, v, deg: (u * math.cos(math.radians(deg)) - v * math.sin(math.radians(deg)), u * math.sin(math.radians(deg)) + v * math.cos(math.radians(deg)))  # noqa: E731  # fmt: skip
+    bar = lambda a, b, *size: rod('z', XP + a, YP + b, *size)  # noqa: E731
+    arms = [q['arm_first_deg'] + 120 * k for k in range(3)]
+    s = c.add('Probe stand', g, rod('z', XP, YP, 20, PLATE, 1440), 'turn', AL)
+    c.screw('M6', 25, (XP, YP, 1403), (0, 0, 1), [t, s], sink=6)
+    cut = [bar(0, 0, 12.6, floor, low + 1), bar(0, 0, 4.2, roof - 1, floor + 1), bar(0, 0, 12.6, 1439, roof)]
+    cut += [bar(*at(9.0, 2.2, a), 0.8, roof - 1, floor + 1) for a in arms]  # wires of the gauges
+    # the passage is lower than the cable is thick, so the stand holds it: no pull reaches the board
+    cut.append(box(XP - r - 1, XP - 10, YP - 2.7, YP + 2.7, 1439, 1444.6))
+    body = c.add('Probe body', g, bar(0, 0, r, 1440, low), 'turn', AL, cut=cut, note='the upper recess is the stop of the star: turn it in one go with the seat of the ring, 0.95 +0/-0.05 deep. The passage below is 4.6 high and the cable 4.9 to 5.2 mm thick, so the stand holds it')  # fmt: skip
+    flat = 'electronics/C1/gauge/parts/'
+    below = c.buy('Probe ring', g, bar(0, 0, r, low, z - half, 12), 'ring of the probe', note=f'cut from {flat}ring.dxf')  # fmt: skip
+    star = c.buy('Probe star', g, [bar(0, 0, r, z - half, z + half, 12), bar(0, 0, 10.5, z - half, z + half, 1.6)], 'star of the probe', note=f'cut from {flat}star.dxf')  # fmt: skip
+    above = c.buy('Probe ring', g, bar(0, 0, r, z + half, top, 12), 'ring of the probe', note=f'cut from {flat}ring.dxf')  # fmt: skip
+    lid = c.add('Probe cover', g, bar(0, 0, r, top, end), 'turn', AL, cut=[bar(0, 0, 11.3, top - 1, top + 1.4), bar(0, 0, 2.6, top, end + 1)])  # fmt: skip
+    for beside, long, last in ((q['screw_beside_deg'], 10, [body]), (60, 25, [body, s])):
+        for a in arms:
+            u, v = at(q['screw_r_mm'], 0, a + beside)
+            c.screw('M3', long, (XP + u, YP + v, end), (0, 0, -1), [lid, above, star, below, *last], sink=3)
+    stem = c.add('Probe stem', g, [bar(0, 0, 1.5, low - 2.8, top), bar(0, 0, 3.5, top, top + 0.8), bar(0, 0, 2, top + 0.8, 1478)], 'turn', HARD,
+                 cut=[bar(0, 0, 1, 1474, 1479), *(box(XP + d * 1.6, XP + d * 3, YP - 3, YP + 3, 1467, 1471) for d in (-1, 1))], note='two flats for a spanner of 3.2 mm: hold it there when the stylus is screwed in, or the star takes the torque')  # fmt: skip
+    for a, b in ((low, z - half), (z + half, top)):
+        h = c.buy('Probe hub plate', g, bar(0, 0, 10.5, a, b, 1.6), 'hub plate of the probe', note=f'cut from {flat}hub.dxf')  # fmt: skip
+        c.hold(h, star, 'glued with epoxy of two parts, edge on edge with the lugs of the star')
+    c.hold(stem, h, 'its collar of 7 mm stands on it and the nut below pulls it down')
+    n = c.buy('Probe nut', g, bar(0, 0, 3, low - 2.4, low, 1.5), 'nut M3')
+    c.hold(n, stem, 'thread M3')
+    k = c.buy('Probe', g, [bar(0, 0, 1, 1474.8, 1478), bar(0, 0, 1.5, 1478, 1484), bar(0, 0, 0.7, 1484, TIP - 1.5), bar(0, 0, BALL, TIP - 1.5, TIP)], 'stylus M2 with a ball of 2 mm')  # fmt: skip
+    c.hold(k, stem, 'thread M2 x 0.4, 3.2 mm long')
+    # it stands on the stem, so chips and drops fall beside the hole of the cover. The hub may go down by the way to its stop
+    k = c.add('Probe cap', g, bar(0, 0, 6, end + 1.2, end + 2.7), 'turn', POM, cut=bar(0, 0, 2, end, end + 4))
+    c.hold(k, stem, 'Ø4 H7/h6 and a drop of retaining compound')
+    m = c.buy('Probe board', g, bar(0, 0, 12.2, hang, roof), 'board of the probe', cut=[box(XP + 3.6, XP + 9.8, YP - 2.6, YP + 13, hang - 1, roof + 1), *(bar(*at(9.0, 2.2, a), 0.8, hang - 1, roof + 1) for a in arms)], note=f'cut and milled from {flat}board.dxf')  # fmt: skip
+    x, wide = q['rest_x_mm'], q['arm_wide_mm'] / 2
+    rest = c.buy('Probe strip', g, box(XP + x - wide, XP + x + wide, YP + q['rest_from_mm'], YP + q['rest_to_mm'], hang - 2 * half, hang), 'strip of the probe', note=f'cut from {flat}strip.dxf, out of the sheet of the star')  # fmt: skip
+    c.screw('M3', 6, (XP + x, YP + q['rest_screw_mm'], hang - 2 * half), (0, 0, 1), [rest, m, body])
+    c.screw('M3', 6, (XP - 2.5, YP + 8.8, hang), (0, 0, 1), [m, body])
+    # a disc for each gauge of 7.1 x 4.5 mm, on top and below
+    spots = [(*at(q['grid_at_mm'] - q['arm_back_mm'], q['arm_beside_mm'], a), z) for a in arms]
+    spots.append((x, q['rest_to_mm'] - 3.8, hang - half))
+    e = c.buy('Probe gauges', g, [bar(a, b, 2.2, h + w * half, h + w * (half + 0.1)) for a, b, h in spots for w in (1, -1)], 'eight strain gauges')  # fmt: skip
+    for o in (star, rest):
+        c.hold(e, o, 'glued with cyanoacrylate for strain gauges, on both sides at the same place')
+
+
 def tools(c, t):
     """Probe, stand of the master rings, cutter on a sprung slide and brush."""
     g = 'base'
-    s = c.add('Probe stand', g, rod('z', XP, YP, 20, PLATE, 1440), 'turn', AL)
-    c.screw('M6', 25, (XP, YP, 1403), (0, 0, 1), [t, s], sink=6)
-    b = c.add('Probe body', g, rod('z', XP, YP, 19, 1440, 1462), 'buy', ST, item='own strain gauge probe', kg=0.12,
-              note='own body: a star of three thin arms with strain gauges carries the stem')  # fmt: skip
-    for a in (90, 210, 330):  # in the rim, outside of the star
-        c.screw(
-            'M3',
-            25,
-            (XP + 15.5 * math.cos(math.radians(a)), YP + 15.5 * math.sin(math.radians(a)), 1462),
-            (0, 0, -1),
-            [b, s],
-            sink=4,
-        )
-    c.names[b]['cut'].append(rod('z', XP, YP, 1.5, 1456.5, 1463))
-    q = c.add('Probe', g, [rod('z', XP, YP, 1.5, 1457, 1462), rod('z', XP, YP, 2, 1462, 1482), rod('z', XP, YP, 0.75, 1482, TIP - 1.5), rod('z', XP, YP, BALL, TIP - 1.5, TIP)], 'turn', HARD, note='stem of hard metal with a ruby ball of 2 mm')  # fmt: skip
-    c.hold(q, b, 'thread M3, 5 mm long, and a drop of thread lock of low strength')
+    probe(c, t)
     r = c.add('Master stand', g, box(XM - 20, XM + 20, YM - 70, YM + 70, PLATE, ZM), 'mill', AL)
     for y in (-50, 50):
         c.screw('M5', 25, (XM, YM + y, 1403), (0, 0, 1), [t, r], sink=5)
@@ -508,8 +554,18 @@ def supply(c, t):
     a = c.buy('Fan', g, [rod('y', x0 + 69, 1445, 54, 2332, 2344), rod('y', x0 + 69, 1445, 18, 2344, 2371)], 'M36F')
     c.hold(f, 'shelf', 'stands on it, slides out')
     c.hold(a, f, 'printed shroud')
-    b = c.buy('Control box', g, box(x0, x1, 2385, 2715, 1390, 1500), 'control box', note='input board and terminals. The drives stand in the cells cabinet')  # fmt: skip
+    b = c.buy('Control box', g, box(x0, x1, 2385, 2715, 1390, 1500), 'control box', cut=box(x0 + 1.5, x1 - 1.5, 2386.5, 2713.5, 1391.5, 1501), note='input board and terminals, its lid is not drawn. The drives stand in the cells cabinet')  # fmt: skip
     c.hold(b, 'shelf', 'four rubber-coated magnets 22 x 6 under it, 40 N each, on the steel sheet')
+    # the card lies flat. Its lower edge with the terminals of the probe looks along +x, its right edge with the others along +y
+    x, y, z = x0 + 64, 2560, 1403.5
+    e = c.buy('Input board', g, [box(x - 60, x + 60, y - 80, y + 80, z, z + 1.6), box(x - 50, x + 50, y - 80, y + 80, z + 1.6, z + 15), box(x - 60, x + 60, y - 70, y + 70, z + 1.6, z + 15)], 'card C1', note='electronics/C1/gauge, its price stands in inputs/more.csv')  # fmt: skip
+    for u, v in ((-76, 55.5), (75.8, 55.8), (-75.8, -55.8), (75.8, -55.8)):  # its holes, electronics/C1
+        i = c.buy('Board spacer', g, rod('z', x - v, y + u, 2.75, 1391.5, z), 'board spacer M3x12')
+        c.screw('M3', 5, (x - v, y + u, 1390), (0, 0, 1), [b, i])
+        c.screw('M3', 5, (x - v, y + u, z + 1.6), (0, 0, -1), [e, i])
+    a, d = x0 + 1.5, (y - 80, y + 40)  # rail of 35 x 7.5, sheet of 1 mm
+    i = c.buy('Terminal rail', g, box(a, a + 7.5, *d, 1450, 1485), 'terminal rail', cut=[box(a + 1, a + 9, *d, 1455, 1480), *(box(a - 1, a + 6.5, *d, z, z + 4) for z in (1450, 1481))])  # fmt: skip
+    c.rivets('Rivets terminal rail', g, b, i, 'x', [(y - 65, 1467.5), (y + 25, 1467.5)], x0, 1, 2.5)
     h = c.buy('Hose', g, [rod('x', 2700, 1461, 14, x1, 5588), rod('y', 5574, 1461, 14, 2470, 2700)], 'hose 28 mm')
     c.hold(h, f, 'plugged in')
     for i, x in enumerate((5385, 5490)):
@@ -540,7 +596,7 @@ def supply(c, t):
                    box(5942 - e, 5942, 2152, 2152 + t, lo + 20, hi - 20), box(5942 - e, 5942, 2950 - t, 2950, lo + 20, hi - 20)], [(5951.5, y) for y in (2200, 2560, 2900)]),
         'back': ([box(4617.5, 5942, 2950, 2951.5, lo, hi), box(4640, 4710, 2950 - e, 2950, lo, lo + t), box(4640, 5920, 2950 - e, 2950, hi - t, hi)], [(4655, 2942), (4695, 2942)]),
         'roof': ([box(4616, 5943.5, 2152, 2951.5, hi, hi + t)], []),
-        'front': ([box(4616, 5943.5, 2150, 2152, lo, hi), box(4640, 5920, 2152, 2152 + e, lo, lo + t), box(4640, 5920, 2152, 2152 + e, hi - t, hi)], [(x, 2160) for x in (4668, 4990, 5230, 5476, 5724, 5880)]),
+        'front': ([box(4616, 5943.5, 2150, 2152, lo, hi), box(4640, 5920, 2152, 2152 + e, lo, lo + t), box(4640, 5920, 2152, 2152 + e, hi - t, hi)], [(x, 2160) for x in (4785, 4990, 5230, 5476, 5724, 5880)]),
     }  # fmt: skip
     for n, (s, feet) in walls.items():
         q = c.add(f'Housing {n}', g, s, 'sheet', SHEET, cut=openings(doors) if n == 'front' else [])

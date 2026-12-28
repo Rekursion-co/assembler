@@ -1,13 +1,13 @@
 register,name,value,unit
-0x0600,slope_x1,45898,nm for 65536 steps
-0x0602,slope_x2,-96776,nm for 65536 steps
-0x0604,slope_x3,50877,nm for 65536 steps
-0x0606,slope_y1,85248,nm for 65536 steps
-0x0608,slope_y2,-2875,nm for 65536 steps
-0x060A,slope_y3,-82373,nm for 65536 steps
+0x0600,slope_x1,49547,nm for 65536 steps
+0x0602,slope_x2,-104468,nm for 65536 steps
+0x0604,slope_x3,54921,nm for 65536 steps
+0x0606,slope_y1,92024,nm for 65536 steps
+0x0608,slope_y2,-3103,nm for 65536 steps
+0x060A,slope_y3,-88921,nm for 65536 steps
 0x060C,slope_z1,-16536,nm for 65536 steps
 0x060E,slope_z2,-16536,nm for 65536 steps
 0x0610,slope_z3,-16536,nm for 65536 steps
-0x0612,bend_x,-251416,nm3 / 2^64
-0x0614,bend_y,-250119,nm3 / 2^64
+0x0612,bend_x,-215663,nm3 / 2^64
+0x0614,bend_y,-214711,nm3 / 2^64
 0x0616,bend_z,-4947817,nm3 / 2^64

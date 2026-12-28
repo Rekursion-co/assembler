@@ -8,16 +8,26 @@ M5,25,4357.0,585.0,915.0,0 0 1,5,Cut deck + Feed wall
 M3,6,4441.1,517.0,955.0,1 0 0,0.0,Drawer spring plate + Drawer earth spring + Feed wall 2
 M5,25,4443.0,515.0,915.0,0 0 1,5,Cut deck + Feed wall 2
 M5,25,4443.0,585.0,915.0,0 0 1,5,Cut deck + Feed wall 2
-M4,16,4352.0,570.0,1022.0,1 0 0,4,Feed wall + Straightener
-M4,16,4448.0,570.0,1022.0,-1 0 0,4,Feed wall 2 + Straightener
+M4,20,4357.0,505.5,1105.0,0 0 -1,13,Feed spring cap + Feed wall
+M4,20,4357.0,534.5,1105.0,0 0 -1,13,Feed spring cap + Feed wall
+M4,16,4357.0,563.5,1092.0,0 0 -1,5,Straightener cap + Feed wall
+M4,16,4357.0,590.0,1092.0,0 0 -1,5,Straightener cap + Feed wall
+M4,20,4443.0,505.5,1105.0,0 0 -1,13,Feed spring cap 2 + Feed wall 2
+M4,20,4443.0,534.5,1105.0,0 0 -1,13,Feed spring cap 2 + Feed wall 2
+M4,16,4443.0,563.5,1092.0,0 0 -1,5,Straightener cap 2 + Feed wall 2
+M4,16,4443.0,590.0,1092.0,0 0 -1,5,Straightener cap 2 + Feed wall 2
+M3,16,4352.0,533.5,1063.0,1 0 0,4,Feed wall + Strip sensor bar
+M3,16,4352.0,540.5,1063.0,1 0 0,4,Feed wall + Strip sensor bar
+M3,16,4448.0,533.5,1063.0,-1 0 0,4,Feed wall 2 + Strip sensor bar
+M3,16,4448.0,540.5,1063.0,-1 0 0,4,Feed wall 2 + Strip sensor bar
 M4,20,4464.0,503.0,936.0,1 0 0,4,Feed motor plate + Feed motor foot
 M4,20,4464.0,554.0,936.0,1 0 0,4,Feed motor plate + Feed motor foot
 M5,20,4481.0,518.0,915.0,0 0 1,5,Cut deck + Feed motor foot
 M5,20,4481.0,538.0,915.0,0 0 1,5,Cut deck + Feed motor foot
-M3,12,4464.0,504.5,956.5,1 0 0,0.0,Feed motor plate + Feed motor
-M3,12,4464.0,504.5,987.5,1 0 0,0.0,Feed motor plate + Feed motor
-M3,12,4464.0,535.5,956.5,1 0 0,0.0,Feed motor plate + Feed motor
-M3,12,4464.0,535.5,987.5,1 0 0,0.0,Feed motor plate + Feed motor
+M3,16,4460.0,504.5,955.6,1 0 0,0.0,Motor strip + Feed motor plate + Feed motor
+M3,16,4460.0,504.5,986.6,1 0 0,0.0,Motor strip + Feed motor plate + Feed motor
+M3,16,4460.0,535.5,955.6,1 0 0,0.0,Motor strip 2 + Feed motor plate + Feed motor
+M3,16,4460.0,535.5,986.6,1 0 0,0.0,Motor strip 2 + Feed motor plate + Feed motor
 M5,25,4356.0,392.0,915.0,0 0 1,5,Cut deck + Cut table wall
 M5,25,4356.0,468.0,915.0,0 0 1,5,Cut deck + Cut table wall
 M3,16,4350.0,410.0,1034.0,1 0 0,2,Cut table wall + Cut grid
