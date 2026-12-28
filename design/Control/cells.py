@@ -22,6 +22,10 @@ BESIDE = (
 )
 TIGHT = 0.12  # mm or degrees: so far may a place be from the played one
 STILL = 1.2  # s without a pulse: it stands
+BEAM, STANDS = (
+    'Laser source beam',
+    1.0,
+)  # s that the beam may stay at one place: laserbox.stop counts with beam_stays_s of process.csv
 BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
 WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
 LIFT_S = 0.6
@@ -502,6 +506,7 @@ class Unit(R.Machine):
         s.run = None  # the way that several axes go together just now
         s.re = None  # orders that come first after a stop
         s.re_new = True
+        s.beam = None  # since when the head stands at this place with the beam on
         s.swing = None  # the axis that was on its way over its home switch when the unit stopped
         s.lifted = None
         s.marks = []
@@ -712,6 +717,19 @@ class Unit(R.Machine):
         f = super().fault_now()
         if f or s.state != 'RUN' or s.latch:
             return f
+        if BEAM in s.lit:
+            at = [
+                s.bus.position(a['drives'][0]) / a['per_mm']
+                for a in s.cfg['axes'].values()
+                if a['unit'] == 'mm' and a['kind'] == 'servo'
+            ]
+            if s.beam is None or any(abs(x - y) > 0.05 for x, y in zip(at, s.beam[1])):
+                s.beam = [s.t, at]
+            if s.t - s.beam[0] > STANDS:
+                s.latch = 'The laser is on but its head stands still. Look whether the axes of the cut are free, and whether the floor of the scrap drawer is damaged'
+                return s.latch
+        else:
+            s.beam = None
         for n, g in s.guards.items():
             good = s.good(g, s.sees(n))  # looks in any case: pulses are counted from the first moment on
             if good or s.t < g['from']:

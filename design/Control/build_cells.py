@@ -34,6 +34,7 @@ class Tables:
         s.values = {r['name']: float(r['value']) for r in rd(p / 'inputs/process.csv')}
         s.devices = rd(p / 'electrical/devices.csv')
         s.channels = rd(p / 'electrical/channels.csv')
+        s.wires = rd(p / 'electrical/wires.csv')
         own = lambda f: [r for r in rd(H / 'cells' / f) if r['cell'] in (cell, '*')]
         s.how, s.signals, s.steps, s.links, s.left = map(own, ('axes.csv', 'signals.csv', 'steps.csv', 'links.csv', 'left.csv'))  # fmt: skip
         s.said = []
@@ -121,8 +122,8 @@ def axes(t):
 def span(c):
     """What the module shows for this channel. Words of channels.csv. Only 4 to 20 mA shows a broken wire. Where the list names no range, 4 to 20 mA is assumed."""
     s = c['signal']
-    if '0 to 10 V' in s:
-        return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: 20 mA over 500 ohm
+    if re.search(r'\b0 to \d+ V\b', s):
+        return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: a resistor makes the volts from 0 to 20 mA
     return 'mA' if s.endswith(' mA') and '4 to 20' not in s else '4-20'
 
 
@@ -163,6 +164,17 @@ def signals(t):
             q['proof'] = r['proof'].split(';')
         if r['kind'] in ('ai', 'dial'):
             q['range'] = span(ch[n])
+            top = re.search(r'\b0 to (\d+) V\b', ch[n]['signal'])
+            if (
+                r['kind'] == 'dial' and top and n != 'Laser source power'
+            ):  # the whole speed at 20 mA, because of the resistor in the wire list
+                w = [
+                    x['use']
+                    for x in t.wires
+                    if (x['from_device'], x['from_terminal']) == (ch[n]['module'], ch[n]['channel'])
+                ]
+                if not any(f'20 mA give {top[1]} V' in x for x in w):
+                    t.wrong(f'signal {n}: wires.csv does not say that 20 mA give {top[1]} V')
         out[n] = q
     if 'Laser source power' in out:  # a resistor turns the current of the output into volts: 20 mA are not 10 V there
         q, d = out['Laser source power'], dev.get('Laser limit resistor', {}).get('note', '')
@@ -171,6 +183,10 @@ def signals(t):
             t.wrong('devices.csv does not say how many volts the limit resistor of the laser gives')
         elif abs(q['full'] - float(top[1])) > 0.005 or t.values['laser_W'] > 1.005 * float(top[2]):
             t.wrong(f"laser: 20 mA are {top[1]} V and {top[2]} W, cells/signals.csv says {q['full']} V, process.csv wants {t.values['laser_W']:g} W")  # fmt: skip
+    if t.cell == 'Motors' and t.values['beam_stays_s'] < 2.0:
+        t.wrong(
+            'process.csv wants a beam that stands still noticed sooner than cells.py does it (1 s, and the round of the module)'
+        )
     left = {r['channel'] for r in t.left}
     for n in ch:
         if n not in out and n not in left and ch[n]['device'] not in axis:
@@ -617,6 +633,7 @@ def test():
         ('the laser set to 500 W', 'Motors', lambda t: t.values.update(laser_W=500.0)),
         ('the resistor of the laser changed', 'Motors', lambda t: row(t.devices, name='Laser limit resistor').update(note=row(t.devices, name='Laser limit resistor')['note'].replace('3.74 V', '5.6 V'))),
         ('the resistor of the laser left out', 'Motors', lambda t: drop(t.devices, name='Laser limit resistor')),
+        ('the resistor of a speed signal left out', 'Gauge', lambda t: [x.update(use='speed') for x in t.wires if x['from_device'] == 'M4']),
         ('two units in one step', 'Motors', lambda t: next(r for r in t.moves if r['to'].startswith('Press Z')).update(to='Press Z=5;Grind Z=5')),
         ('a list that moves an unknown axis', 'Gauge', lambda t: t.moves[-1].update(to='Q=5')),
     ]  # fmt: skip

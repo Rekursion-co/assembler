@@ -108,9 +108,20 @@
 "release_l":1.2,
 "release_s":60.0,
 "seal_l_min":2.0,
-"tank_l":5.0,
+"tank_l":11.0,
 "pump_on_bar":7.4,
-"release_bar":6.0
+"release_bar":6.0,
+"laser_full_W":800.0,
+"class1_mW":1.95,
+"black_share":0.15,
+"metal_share":0.6,
+"metal_takes":0.6,
+"beam_stays_s":10.0,
+"fibre_bend_mm":200.0,
+"plug_mm":75.0,
+"stage_tilt_mrad":0.1,
+"door_air_m_s":0.2,
+"scrap_fill":0.15
 },
 "rules":[
 {"unit":"hall","station":"start","do":"spin","name":"Filter fan speed","value":"2400"},

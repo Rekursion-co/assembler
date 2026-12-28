@@ -782,9 +782,21 @@ def more_motors(film):
     def empty(rig):
         rig.w.stuck['Air pressure'] = 6.5
 
+    def freeze(rig):
+        """The drives of the head get no new places any more and do not say so: no lag, no fault."""
+        D, old = [rig.w.axis[a]['drives'][0] for a in ('cut/Cut X', 'cut/Cut Y')], rig.B.move
+
+        def move(k, z, *a):
+            old(k, z, *a)
+            if k in D and rig.w.on('Laser source beam'):
+                rig.B.d[k]['plan'] = ('go', rig.B.d[k]['dem'], rig.B.d[k]['dem'], rig.B.now, 500.0, None)
+
+        rig.B.move = move
+
     return [
         ('only 6.5 bar before a cut', empty, used('Laser head', ('within',)), ['Less than 7 bar']),
         ('the air goes away during the cut', lambda rig: setattr(rig.w, 'leak', 2.0), beam, ['Air pressure']),
+        ('the head stands still with the beam on', freeze, beam - 0.2, ['The laser is on but its head stands still']),
         ('the power of the laser is set too high', power, beam - 0.2, ['300 W']),
         ('the heater of the press is open', lambda rig: rig.w.dead.add('Press heater relay'), 45.0, ['Press heater']),
         (

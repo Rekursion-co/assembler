@@ -12,7 +12,7 @@ import bus as B, cells, registers
 from modbus import Module
 
 DANGER = r'heater|pump|motor|laser|valve|magnet|leak|mist|lock|fan'  # goes off by itself when the program no longer renews it
-BEAM = 'Laser source beam'  # within half a second, because the head stands still by then
+BEAM = cells.BEAM  # within half a second, because the head stands still by then
 
 
 def channels(cell):
@@ -213,7 +213,7 @@ def walk(cell, table=channels):
             u._dial(dict(what=k, value=0.0, say=''), True)
             turn(4)
         elif s['kind'] == 'ai':
-            volt = '0 to 10 V' in real[tuple(s['at'])]['signal']
+            volt = s['range'] == 'volt'
             volt_mA = s['range'] == 'mA'  # mV at 1 kohm
             m.a[c - 1] = 2500 if volt else 1000 if volt_mA else 14000
             turn(4)
