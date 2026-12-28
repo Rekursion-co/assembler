@@ -50,7 +50,7 @@ Stand, body, cover and cap are turned by a workshop. The stem of 8 mm steel fits
 5. Solder the wires and the cable to the pads of the board. The words are in `star.py`, `PADS`. Cut the screen back and cover it.
 6. Lay the cable into the passage and screw the body on its stand with three M3x25. The stand presses on the cable: that is its strain relief.
 7. Glue the cap on the stem, then screw in the stylus. Hold the stem at its two flats, or the star takes the torque.
-8. Push the ball down by hand until it stops, and let go. Register 9 has to stay 0.
+8. Push the ball down by hand until it stops, and let go. Register 9 may show "too far" and has to come back to 0.
 
 ## How it measures
 
