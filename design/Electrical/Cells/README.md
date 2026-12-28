@@ -11,7 +11,7 @@ Its place is an assumption: outside the right end of the guard, middle at x 6250
 | phase | line, A | cells at their limit, A | sum, A | sum with the cells at usual work, A |
 |---|---|---|---|---|
 | L1 | 16.1 | 14.4 | 30.5 | 27.1 |
-| L2 | 13.9 | 17.3 | 31.2 | 26.3 |
+| L2 | 13.9 | 17.3 | 31.2 | 26.4 |
 | L3 | 15.3 | 16.2 | 31.5 | 21.5 |
 
 Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3, supply of the safety circuit on L1.
@@ -49,7 +49,7 @@ Which number belongs to which side is a proposal, in the order front, back, left
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| cells cabinet | 424 | 2 | 39.0 | 45 |
+| cells cabinet | 425 | 2 | 39.0 | 45 |
 | Motors: Cell cabinet | 61 | 1 | 32.8 | 45 |
 | Mill: Cabinet | 235 | 1 | 40.3 | 45 |
 | Lathe: Cabinet | 126 | 1 | 35.9 | 45 |
@@ -61,11 +61,11 @@ The cells cabinet has 2 fans of 55 m³/h.
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 3,316 | 1,528 | 1,788 |
-| Mill | 2,269 | 1,554 | 714 |
-| Lathe | 2,140 | 1,438 | 703 |
+| Motors | 3,401 | 1,528 | 1,873 |
+| Mill | 2,313 | 1,554 | 758 |
+| Lathe | 2,168 | 1,438 | 730 |
 | Gauge | 1,573 | 631 | 942 |
-| all four | 5,063 | 0 | 5,063 |
-| **sum** | **14,360** | 5,151 | **9,209** |
+| all four | 5,069 | 0 | 5,069 |
+| **sum** | **14,523** | 5,151 | **9,372** |
 
-[buying.csv](buying.csv) has every line. 17 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.
+[buying.csv](buying.csv) has every line. 18 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

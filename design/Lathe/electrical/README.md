@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-66 devices, 336 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+67 devices, 339 wires, 10 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -33,6 +33,7 @@ These signals are not part of the safety circuit. The program reads them before 
 
 | signal | without it | what it tells |
 |---|---|---|
+| Seal air switch | the wheel does not start | 1 while the seal air is there in front of its throttle |
 | Power is on | no axis is enabled | 1 while both contactors of the cell are closed |
 | Tray code 1 | no start | 1 when the tray for grinding steel stands in |
 | Tray code 2 | no start | 1 when the tray for turning aluminium stands in |

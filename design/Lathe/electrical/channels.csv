@@ -6,15 +6,16 @@ M3,RL8,RS485 line 3,3,1,out,rl,Turret lock,pin out
 M3,RL8,RS485 line 3,3,9,in,di,Touch probe,touched
 M3,RL8,RS485 line 3,3,10,in,di,Pump motor,turns
 M3,RL8,RS485 line 3,3,11,in,di,Radiator fan,turns
-M3,RL8,RS485 line 3,3,12,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-M3,RL8,RS485 line 3,3,13,in,di,Power is on,1 while both contactors of the cell are closed
-M3,RL8,RS485 line 3,3,14,in,di,Tray code 1,1 when the tray for grinding steel stands in
-M3,RL8,RS485 line 3,3,15,in,di,Tray code 2,1 when the tray for turning aluminium stands in
-M3,RL8,RS485 line 3,3,16,in,di,Coolant flow,1 while coolant flows
+M3,RL8,RS485 line 3,3,12,in,di,Seal air switch,1 while the seal air is there in front of its throttle
+M3,RL8,RS485 line 3,3,13,in,di,Cell may run,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+M3,RL8,RS485 line 3,3,14,in,di,Power is on,1 while both contactors of the cell are closed
+M3,RL8,RS485 line 3,3,15,in,di,Tray code 1,1 when the tray for grinding steel stands in
+M3,RL8,RS485 line 3,3,16,in,di,Tray code 2,1 when the tray for turning aluminium stands in
 M4,AI8,RS485 line 3,4,1,in,ai,Gauge,"diameter against the master, um"
 M4,AI8,RS485 line 3,4,2,in,ai,Cabinet thermometer,C
-M5,DIO8,RS485 line 3,5,1,in,di,Coolant level,1 while there is enough coolant
-M5,DIO8,RS485 line 3,5,2,in,di,Turret pin sensor,1 when the pin stands in its hole
+M5,DIO8,RS485 line 3,5,1,in,di,Coolant flow,1 while coolant flows
+M5,DIO8,RS485 line 3,5,2,in,di,Coolant level,1 while there is enough coolant
+M5,DIO8,RS485 line 3,5,3,in,di,Turret pin sensor,1 when the pin stands in its hole
 M5,DIO8,RS485 line 3,5,9,out,do,Pump motor,run
 M5,DIO8,RS485 line 3,5,10,out,do,Radiator fan,run
 M5,DIO8,RS485 line 3,5,11,out,do,Stack light,"red, stopped by a fault"

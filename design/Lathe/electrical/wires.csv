@@ -170,8 +170,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 169,XvalvesC,1.2,M3,1 COM,cabinet,blue,0.75,0.8,24,1.5,0.26,no,pin out
 170,M3,1 NO,Turret lock,+,W Turret lock,core 1,0.75,4.6,24,1.5,1.49,no,pin out
 171,Turret lock,-,X0C,4.1,W Turret lock,core 2,0.75,4.6,24,1.5,1.49,no,pin out
-172,F1,3,XsensorsC,1.1,W Xsensors,core 1,0.75,5.0,24,0.44,0.48,no,24 V for sensors
-173,X0,4.2,X0C,4.2,W Xsensors,core 2,0.75,5.0,24,0.44,0.48,no,zero for sensors
+172,F1,3,XsensorsC,1.1,W Xsensors,core 1,0.75,5.0,24,0.46,0.5,no,24 V for sensors
+173,X0,4.2,X0C,4.2,W Xsensors,core 2,0.75,5.0,24,0.46,0.5,no,zero for sensors
 174,XsensorsC,1.2,Touch probe,1,W Touch probe,core 1,0.34,4.5,24,0.02,0.04,no,touched
 175,Touch probe,2,X1C,1,W Touch probe,core 2,0.34,4.5,24,0.02,0.04,no,touched
 176,X1C,1,M3,9,cabinet,blue,0.5,0.8,24,0.02,0.01,no,touched
@@ -203,135 +203,138 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 202,Radiator fan drive,H3,Radiator fan,H3,WE Radiator fan,core 5,0.14,3.1,5,0.02,0.35,no,angle of Radiator fan
 203,Radiator fan drive,PG,M3,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,turns
 204,M5,10,Radiator fan drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
-205,F1,6,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,0.97,1.05,no,24 V for outputs
-206,X0,6.1,X0C,5.2,W Xoutputs,core 2,0.75,5.0,24,0.97,1.05,no,zero for outputs
-207,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
-208,Stack light,red,M5,11,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
-209,Stack light,yellow,M5,12,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
-210,Stack light,green,M5,13,W Stack light,core 4,0.5,4.0,24,0.2,0.26,no,"green, works"
-211,XsensorsC,2.2,K35,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-212,K35,14,M3,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-213,XsensorsC,3.1,K31,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-214,K31,14,K32,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-215,K32,14,M3,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-216,XsensorsC,3.2,Cabinet thermometer,+,W XsensorsC,core 1,0.34,5.0,24,0.02,0.05,no,C
-217,Cabinet thermometer,out,X1C,3,W Cabinet thermometer,core 1,0.34,5.0,24,0.02,0.05,no,C
-218,X1C,3,M4,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
-219,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,5.0,24,0.25,0.41,no,run
-220,Cabinet fan,-,M5,14,W Cabinet fan,core 1,0.5,5.0,24,0.25,0.41,no,run
-221,XsensorsC,4.1,Tray code 1,1,W Tray code 1,core 1,0.34,3.9,24,0.02,0.04,no,1 when the tray for grinding steel stands in
-222,Tray code 1,2,X1C,4,W Tray code 1,core 2,0.34,3.9,24,0.02,0.04,no,1 when the tray for grinding steel stands in
-223,X1C,4,M3,14,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the tray for grinding steel stands in
-224,XsensorsC,4.2,Tray code 2,1,W Tray code 2,core 1,0.34,3.9,24,0.02,0.04,no,1 when the tray for turning aluminium stands in
-225,Tray code 2,2,X1C,5,W Tray code 2,core 2,0.34,3.9,24,0.02,0.04,no,1 when the tray for turning aluminium stands in
-226,X1C,5,M3,15,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the tray for turning aluminium stands in
-227,XsensorsC,5.1,Coolant flow,1,W Coolant flow,core 1,0.34,3.3,24,0.02,0.03,no,1 while coolant flows
-228,Coolant flow,2,X1C,6,W Coolant flow,core 2,0.34,3.3,24,0.02,0.03,no,1 while coolant flows
-229,X1C,6,M3,16,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while coolant flows
-230,XsensorsC,5.2,Coolant level,1,W Coolant level,core 1,0.34,3.7,24,0.02,0.04,no,1 while there is enough coolant
-231,Coolant level,2,X1C,7,W Coolant level,core 2,0.34,3.7,24,0.02,0.04,no,1 while there is enough coolant
-232,X1C,7,M5,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while there is enough coolant
-233,XsensorsC,6.1,Turret pin sensor,+,W Turret pin sensor,core 1,0.34,4.6,24,0.02,0.04,no,1 when the pin stands in its hole
-234,Turret pin sensor,-,X0C,6.1,W Turret pin sensor,core 2,0.34,4.6,24,0.02,0.04,no,1 when the pin stands in its hole
-235,Turret pin sensor,out,X1C,8,W Turret pin sensor,core 3,0.34,4.6,24,0.02,0.04,no,1 when the pin stands in its hole
-236,X1C,8,M5,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the pin stands in its hole
-237,XvalvesC,2.1,Seal air,+,W Seal air,core 1,0.5,4.5,24,0.04,0.06,no,open
-238,Seal air,-,M5,15,W Seal air,core 2,0.5,4.5,24,0.04,0.06,no,open
-239,XoutputsC,2.2,Work light,+,W Work light,core 1,0.5,4.3,24,0.42,0.59,no,light
-240,Work light,-,M5,16,W Work light,core 2,0.5,4.3,24,0.42,0.59,no,light
-241,A11,13,XA,44,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
-242,XA,44,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
-243,Hatch lock,door 2,XA,45,WB Hatch lock,core 2,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
-244,XA,45,A11,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
-245,A11,14,XA,46,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
-246,XA,46,Hatch lock,bolt 1,WB Hatch lock,core 3,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
-247,Hatch lock,bolt 2,XA,47,WB Hatch lock,core 4,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
-248,XA,47,A11,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
-249,A11,15,XA,48,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
-250,XA,48,Hatch 2 lock,door 1,WB Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
-251,Hatch 2 lock,door 2,XA,49,WB Hatch 2 lock,core 2,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
-252,XA,49,A11,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
-253,A11,16,XA,50,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
-254,XA,50,Hatch 2 lock,bolt 1,WB Hatch 2 lock,core 3,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
-255,Hatch 2 lock,bolt 2,XA,51,WB Hatch 2 lock,core 4,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
-256,XA,51,A11,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
-257,A12,13,XA,52,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
-258,XA,52,Hatch 3 lock,door 1,WB Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
-259,Hatch 3 lock,door 2,XA,53,WB Hatch 3 lock,core 2,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
-260,XA,53,A12,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
-261,A12,14,XA,54,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
-262,XA,54,Hatch 3 lock,bolt 1,WB Hatch 3 lock,core 3,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
-263,Hatch 3 lock,bolt 2,XA,55,WB Hatch 3 lock,core 4,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
-264,XA,55,A12,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
-265,A12,15,XA,56,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
-266,XA,56,Small wheel switch,11,WB Small wheel switch,core 1,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 1"
-267,Small wheel switch,12,XA,57,WB Small wheel switch,core 2,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 1"
-268,XA,57,A12,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
-269,A12,16,XA,58,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
-270,XA,58,Small wheel switch,21,WB Small wheel switch,core 3,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 2"
-271,Small wheel switch,22,XA,59,WB Small wheel switch,core 4,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 2"
-272,XA,59,A12,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
-273,A14,5,Wheel speed sensor 1,+,WB Wheel speed sensor 1,core 1,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
-274,A14,6,Wheel speed sensor 1,-,WB Wheel speed sensor 1,core 2,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
-275,A14,7,Wheel speed sensor 1,out,WB Wheel speed sensor 1,core 3,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
-276,A14,9,Wheel speed sensor 2,+,WB Wheel speed sensor 2,core 1,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
-277,A14,10,Wheel speed sensor 2,-,WB Wheel speed sensor 2,core 2,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
-278,A14,11,Wheel speed sensor 2,out,WB Wheel speed sensor 2,core 3,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
-279,X24B,+,XA,60,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-280,XA,60,Open button,11,WO Open button,core 1,0.5,3.9,24,0.12,0.16,yes,open button not pressed
-281,Open button,12,XA,61,WO Open button,core 2,0.5,3.9,24,0.12,0.16,yes,open button not pressed
-282,XA,61,Open button 2,11,WO Open button 2,core 1,0.5,3.6,24,0.12,0.15,yes,open button not pressed
-283,Open button 2,12,XA,62,WO Open button 2,core 2,0.5,3.6,24,0.12,0.15,yes,open button not pressed
-284,XA,62,Open button 3,11,WO Open button 3,core 1,0.5,3.3,24,0.12,0.13,yes,open button not pressed
-285,Open button 3,12,XA,63,WO Open button 3,core 2,0.5,3.3,24,0.12,0.13,yes,open button not pressed
-286,XA,63,A13,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-287,A12,5,K31,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K31
-288,K31,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K31
-289,A12,6,K32,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K32
-290,K32,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K32
-291,X24B,+,K31,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-292,K31,22,K32,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-293,K32,22,A12,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
-294,A12,9,K33,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K33
-295,K33,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K33
-296,A12,10,K34,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K34
-297,K34,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K34
-298,X24B,+,K33,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-299,K33,12,K34,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-300,K34,12,A12,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
-301,K32,22,K33,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-302,K33,24,K34,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-303,K34,24,XA,64,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-304,XA,64,Open button,13,WY Open button,core 1,0.5,3.9,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-305,Open button,14,XA,65,WY Open button,core 2,0.5,3.9,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-306,XA,65,Hatch lock,E1,WY Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, alone in a cable with earthed screen"
-307,Hatch lock,E2,XA,66,WB Hatch lock,core 5,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, zero"
-308,XA,66,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch lock, zero"
-309,XA,64,XA,67,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
-310,XA,67,Open button 2,13,WY Open button 2,core 1,0.5,3.6,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-311,Open button 2,14,XA,68,WY Open button 2,core 2,0.5,3.6,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-312,XA,68,Hatch 2 lock,E1,WY Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, alone in a cable with earthed screen"
-313,Hatch 2 lock,E2,XA,69,WB Hatch 2 lock,core 5,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, zero"
-314,XA,69,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 2 lock, zero"
-315,XA,67,XA,70,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
-316,XA,70,Open button 3,13,WY Open button 3,core 1,0.5,3.3,24,0.12,0.13,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-317,Open button 3,14,XA,71,WY Open button 3,core 2,0.5,3.3,24,0.12,0.13,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-318,XA,71,Hatch 3 lock,E1,WY Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, alone in a cable with earthed screen"
-319,Hatch 3 lock,E2,XA,72,WB Hatch 3 lock,core 5,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, zero"
-320,XA,72,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 3 lock, zero"
-321,A11,12,K35,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-322,K35,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
-323,K34,12,XA,73,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-324,XA,73,Reset button,13,WR,core 1,0.5,4.0,24,0.12,0.16,yes,reset
-325,Reset button,14,XA,74,WR,core 2,0.5,4.0,24,0.12,0.16,yes,reset
-326,XA,74,A13,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-327,cell frame,M6,PE,3,WPE cell frame,green-yellow,6,1.3,0,0.0,,no,earth
-328,cell frame 2,M6,PE,4,WPE cell frame 2,green-yellow,6,3.1,0,0.0,,no,earth
-329,Housing back,lug,PE,5,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
-330,Housing front,lug,PE,6,WPE Housing front,green-yellow,6,2.0,0,0.0,,no,earth
-331,Housing left,lug,PE,7,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
-332,Housing right,lug,PE,8,WPE Housing right,green-yellow,6,2.4,0,0.0,,no,earth
-333,Housing roof,lug,PE,9,WPE Housing roof,green-yellow,6,1.8,0,0.0,,no,earth
-334,PE,main,PEC,main 3,WPE cell,green-yellow,10,5.0,0,0.0,,no,earth of the cell
-335,PC4,LAN 3,U1,IN,WN U1,core 1,cable,5.0,5,0.0,,no,EtherCAT from drive to drive
-336,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive
+205,XsensorsC,2.2,Seal air switch,1,W Seal air switch,core 1,0.34,4.6,24,0.02,0.04,no,1 while the seal air is there in front of its throttle
+206,Seal air switch,2,X1C,3,W Seal air switch,core 2,0.34,4.6,24,0.02,0.04,no,1 while the seal air is there in front of its throttle
+207,X1C,3,M3,12,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the seal air is there in front of its throttle
+208,F1,6,XoutputsC,1.1,W Xoutputs,core 1,0.75,5.0,24,0.97,1.05,no,24 V for outputs
+209,X0,6.1,X0C,5.2,W Xoutputs,core 2,0.75,5.0,24,0.97,1.05,no,zero for outputs
+210,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
+211,Stack light,red,M5,11,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
+212,Stack light,yellow,M5,12,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
+213,Stack light,green,M5,13,W Stack light,core 4,0.5,4.0,24,0.2,0.26,no,"green, works"
+214,XsensorsC,3.1,K35,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+215,K35,14,M3,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+216,XsensorsC,3.2,K31,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+217,K31,14,K32,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+218,K32,14,M3,14,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+219,XsensorsC,4.1,Cabinet thermometer,+,W XsensorsC,core 1,0.34,5.0,24,0.02,0.05,no,C
+220,Cabinet thermometer,out,X1C,4,W Cabinet thermometer,core 1,0.34,5.0,24,0.02,0.05,no,C
+221,X1C,4,M4,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
+222,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,5.0,24,0.25,0.41,no,run
+223,Cabinet fan,-,M5,14,W Cabinet fan,core 1,0.5,5.0,24,0.25,0.41,no,run
+224,XsensorsC,4.2,Tray code 1,1,W Tray code 1,core 1,0.34,3.9,24,0.02,0.04,no,1 when the tray for grinding steel stands in
+225,Tray code 1,2,X1C,5,W Tray code 1,core 2,0.34,3.9,24,0.02,0.04,no,1 when the tray for grinding steel stands in
+226,X1C,5,M3,15,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the tray for grinding steel stands in
+227,XsensorsC,5.1,Tray code 2,1,W Tray code 2,core 1,0.34,3.9,24,0.02,0.04,no,1 when the tray for turning aluminium stands in
+228,Tray code 2,2,X1C,6,W Tray code 2,core 2,0.34,3.9,24,0.02,0.04,no,1 when the tray for turning aluminium stands in
+229,X1C,6,M3,16,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the tray for turning aluminium stands in
+230,XsensorsC,5.2,Coolant flow,1,W Coolant flow,core 1,0.34,3.3,24,0.02,0.03,no,1 while coolant flows
+231,Coolant flow,2,X1C,7,W Coolant flow,core 2,0.34,3.3,24,0.02,0.03,no,1 while coolant flows
+232,X1C,7,M5,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while coolant flows
+233,XsensorsC,6.1,Coolant level,1,W Coolant level,core 1,0.34,3.7,24,0.02,0.04,no,1 while there is enough coolant
+234,Coolant level,2,X1C,8,W Coolant level,core 2,0.34,3.7,24,0.02,0.04,no,1 while there is enough coolant
+235,X1C,8,M5,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while there is enough coolant
+236,XsensorsC,6.2,Turret pin sensor,+,W Turret pin sensor,core 1,0.34,4.6,24,0.02,0.04,no,1 when the pin stands in its hole
+237,Turret pin sensor,-,X0C,6.1,W Turret pin sensor,core 2,0.34,4.6,24,0.02,0.04,no,1 when the pin stands in its hole
+238,Turret pin sensor,out,X1C,9,W Turret pin sensor,core 3,0.34,4.6,24,0.02,0.04,no,1 when the pin stands in its hole
+239,X1C,9,M5,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the pin stands in its hole
+240,XvalvesC,2.1,Seal air,+,W Seal air,core 1,0.5,4.5,24,0.04,0.06,no,open
+241,Seal air,-,M5,15,W Seal air,core 2,0.5,4.5,24,0.04,0.06,no,open
+242,XoutputsC,2.2,Work light,+,W Work light,core 1,0.5,4.3,24,0.42,0.59,no,light
+243,Work light,-,M5,16,W Work light,core 2,0.5,4.3,24,0.42,0.59,no,light
+244,A11,13,XA,44,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
+245,XA,44,Hatch lock,door 1,WB Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
+246,Hatch lock,door 2,XA,45,WB Hatch lock,core 2,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 1"
+247,XA,45,A11,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 1"
+248,A11,14,XA,46,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
+249,XA,46,Hatch lock,bolt 1,WB Hatch lock,core 3,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
+250,Hatch lock,bolt 2,XA,47,WB Hatch lock,core 4,0.5,4.0,24,0.12,0.16,yes,"Hatch lock, channel 2"
+251,XA,47,A11,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch lock, channel 2"
+252,A11,15,XA,48,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
+253,XA,48,Hatch 2 lock,door 1,WB Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
+254,Hatch 2 lock,door 2,XA,49,WB Hatch 2 lock,core 2,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 1"
+255,XA,49,A11,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 1"
+256,A11,16,XA,50,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
+257,XA,50,Hatch 2 lock,bolt 1,WB Hatch 2 lock,core 3,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
+258,Hatch 2 lock,bolt 2,XA,51,WB Hatch 2 lock,core 4,0.5,3.8,24,0.12,0.15,yes,"Hatch 2 lock, channel 2"
+259,XA,51,A11,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 2 lock, channel 2"
+260,A12,13,XA,52,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
+261,XA,52,Hatch 3 lock,door 1,WB Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
+262,Hatch 3 lock,door 2,XA,53,WB Hatch 3 lock,core 2,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 1"
+263,XA,53,A12,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 1"
+264,A12,14,XA,54,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
+265,XA,54,Hatch 3 lock,bolt 1,WB Hatch 3 lock,core 3,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
+266,Hatch 3 lock,bolt 2,XA,55,WB Hatch 3 lock,core 4,0.5,3.5,24,0.12,0.14,yes,"Hatch 3 lock, channel 2"
+267,XA,55,A12,18,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Hatch 3 lock, channel 2"
+268,A12,15,XA,56,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
+269,XA,56,Small wheel switch,11,WB Small wheel switch,core 1,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 1"
+270,Small wheel switch,12,XA,57,WB Small wheel switch,core 2,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 1"
+271,XA,57,A12,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 1"
+272,A12,16,XA,58,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
+273,XA,58,Small wheel switch,21,WB Small wheel switch,core 3,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 2"
+274,Small wheel switch,22,XA,59,WB Small wheel switch,core 4,0.5,4.4,24,0.12,0.18,yes,"Small wheel switch, channel 2"
+275,XA,59,A12,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Small wheel switch, channel 2"
+276,A14,5,Wheel speed sensor 1,+,WB Wheel speed sensor 1,core 1,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
+277,A14,6,Wheel speed sensor 1,-,WB Wheel speed sensor 1,core 2,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
+278,A14,7,Wheel speed sensor 1,out,WB Wheel speed sensor 1,core 3,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 1
+279,A14,9,Wheel speed sensor 2,+,WB Wheel speed sensor 2,core 1,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
+280,A14,10,Wheel speed sensor 2,-,WB Wheel speed sensor 2,core 2,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
+281,A14,11,Wheel speed sensor 2,out,WB Wheel speed sensor 2,core 3,0.34,4.2,24,0.09,0.17,yes,Wheel speed sensor 2
+282,X24B,+,XA,60,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+283,XA,60,Open button,11,WO Open button,core 1,0.5,3.9,24,0.12,0.16,yes,open button not pressed
+284,Open button,12,XA,61,WO Open button,core 2,0.5,3.9,24,0.12,0.16,yes,open button not pressed
+285,XA,61,Open button 2,11,WO Open button 2,core 1,0.5,3.6,24,0.12,0.15,yes,open button not pressed
+286,Open button 2,12,XA,62,WO Open button 2,core 2,0.5,3.6,24,0.12,0.15,yes,open button not pressed
+287,XA,62,Open button 3,11,WO Open button 3,core 1,0.5,3.3,24,0.12,0.13,yes,open button not pressed
+288,Open button 3,12,XA,63,WO Open button 3,core 2,0.5,3.3,24,0.12,0.13,yes,open button not pressed
+289,XA,63,A13,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
+290,A12,5,K31,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K31
+291,K31,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K31
+292,A12,6,K32,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K32
+293,K32,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K32
+294,X24B,+,K31,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+295,K31,22,K32,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+296,K32,22,A12,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both contactors open
+297,A12,9,K33,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K33
+298,K33,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K33
+299,A12,10,K34,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K34
+300,K34,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K34
+301,X24B,+,K33,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+302,K33,12,K34,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+303,K34,12,A12,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
+304,K32,22,K33,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+305,K33,24,K34,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+306,K34,24,XA,64,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+307,XA,64,Open button,13,WY Open button,core 1,0.5,3.9,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+308,Open button,14,XA,65,WY Open button,core 2,0.5,3.9,24,0.12,0.16,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+309,XA,65,Hatch lock,E1,WY Hatch lock,core 1,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, alone in a cable with earthed screen"
+310,Hatch lock,E2,XA,66,WB Hatch lock,core 5,0.5,4.0,24,0.12,0.16,yes,"solenoid of Hatch lock, zero"
+311,XA,66,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch lock, zero"
+312,XA,64,XA,67,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
+313,XA,67,Open button 2,13,WY Open button 2,core 1,0.5,3.6,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+314,Open button 2,14,XA,68,WY Open button 2,core 2,0.5,3.6,24,0.12,0.15,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+315,XA,68,Hatch 2 lock,E1,WY Hatch 2 lock,core 1,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, alone in a cable with earthed screen"
+316,Hatch 2 lock,E2,XA,69,WB Hatch 2 lock,core 5,0.5,3.8,24,0.12,0.15,yes,"solenoid of Hatch 2 lock, zero"
+317,XA,69,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 2 lock, zero"
+318,XA,67,XA,70,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,jumper between two terminals
+319,XA,70,Open button 3,13,WY Open button 3,core 1,0.5,3.3,24,0.12,0.13,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+320,Open button 3,14,XA,71,WY Open button 3,core 2,0.5,3.3,24,0.12,0.13,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+321,XA,71,Hatch 3 lock,E1,WY Hatch 3 lock,core 1,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, alone in a cable with earthed screen"
+322,Hatch 3 lock,E2,XA,72,WB Hatch 3 lock,core 5,0.5,3.5,24,0.12,0.14,yes,"solenoid of Hatch 3 lock, zero"
+323,XA,72,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Hatch 3 lock, zero"
+324,A11,12,K35,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+325,K35,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
+326,K34,12,XA,73,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+327,XA,73,Reset button,13,WR,core 1,0.5,4.0,24,0.12,0.16,yes,reset
+328,Reset button,14,XA,74,WR,core 2,0.5,4.0,24,0.12,0.16,yes,reset
+329,XA,74,A13,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
+330,cell frame,M6,PE,3,WPE cell frame,green-yellow,6,1.3,0,0.0,,no,earth
+331,cell frame 2,M6,PE,4,WPE cell frame 2,green-yellow,6,3.1,0,0.0,,no,earth
+332,Housing back,lug,PE,5,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
+333,Housing front,lug,PE,6,WPE Housing front,green-yellow,6,2.0,0,0.0,,no,earth
+334,Housing left,lug,PE,7,WPE Housing left,green-yellow,6,0.7,0,0.0,,no,earth
+335,Housing right,lug,PE,8,WPE Housing right,green-yellow,6,2.4,0,0.0,,no,earth
+336,Housing roof,lug,PE,9,WPE Housing roof,green-yellow,6,1.8,0,0.0,,no,earth
+337,PE,main,PEC,main 3,WPE cell,green-yellow,10,5.0,0,0.0,,no,earth of the cell
+338,PC4,LAN 3,U1,IN,WN U1,core 1,cable,5.0,5,0.0,,no,EtherCAT from drive to drive
+339,U1,OUT,U2,IN,cabinet,cable,cable,0.5,5,0.0,,no,EtherCAT from drive to drive

@@ -37,6 +37,7 @@ WS Pump motor drive,Pump motor drive,M3,2,0.5,5.0,,turns
 W Radiator fan drive,F1,Radiator fan drive,2,0.75,5.0,,24 V of Radiator fan drive
 WM Radiator fan,Radiator fan drive,Radiator fan,3,0.75,3.1,"yes, on earth at the drive",motor cable of Radiator fan
 WE Radiator fan,Radiator fan drive,Radiator fan,5,0.14,3.1,"yes, on earth at the drive",angle of Radiator fan
+W Seal air switch,XsensorsC,Seal air switch,2,0.34,4.6,,1 while the seal air is there in front of its throttle
 W Xoutputs,F1,XoutputsC,2,0.75,5.0,,24 V for outputs
 W Stack light,XoutputsC,Stack light,4,0.5,4.0,,"red, stopped by a fault"
 W XsensorsC,XsensorsC,Cabinet thermometer,1,0.34,5.0,,C

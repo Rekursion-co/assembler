@@ -495,17 +495,14 @@ def wire_signal(p, d, m, typ, k, kind, text):
         if n.startswith('Stacker lift'):
             return p.sig(n, 'place out', end, text)
         if n == 'Leak test':
-            p.w(
-                ('Spring contacts', 'stack'),
-                (n, 'stack'),
-                '',
-                'current from the winding to the stack',
-                SMALL,
-                48,
-                0.001,
-            )
-            p.w((n, '+ out'), ('Spring contacts', 'winding'), '', '48 V over 100 kohm on the winding', SMALL, 48, 0.001)
-            return p.sig(n, 'current', end, text)
+            # out over both windings and back over both contacts of the stack: a good reading proves every wire and every pin
+            at = 'Spring contacts'
+            p.w((n, '+ out'), (at, 'winding'), '', '48 V over 100 kohm on A+', SMALL, 48, 0.001)
+            p.w((at, 'winding back'), (n, 'back'), '', 'from B-, behind both windings', SMALL, 48, 0.001)
+            p.w((n, 'stack out'), (at, 'stack back'), '', 'lower end of the divider to the stack', SMALL, 24, 0.001)
+            p.w((at, 'stack'), (n, '0 V'), '', 'from the stack to zero', SMALL, 24, 0.001)
+            p.w((n, '0 V'), p.tooth('X0', where), '', 'zero of the leak test', SMALL, 24, 0.001)
+            return p.sig(n, 'volts', end, text)
         if num(d['volts']) == 5:  # it stands 5.25 V at most
             for x in '+-':
                 p.w(('5 V converter', f'out {x}'), (n, x), '', text, SMALL, 5, 0.02)

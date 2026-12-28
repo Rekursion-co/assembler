@@ -5,10 +5,10 @@ Gauge,WM Grip motor,Wrist,,,0.4,"four of the twelve wires of the slip ring in th
 Gauge,WE Grip motor,Wrist,,,0.4,six of the twelve wires of the same slip ring
 Gauge,W Grip home,Wrist,,,0.4,the last two wires of the same slip ring
 Motors,W Stacker magnet,,3.2,14,0.4,"two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A"
-Motors,W Spring contacts,,4.5,20,0.4,"eight soft silicone wires of 0.08 mm2, they carry signals of a test"
+Motors,W Spring contacts,,4.5,20,0.4,"six soft silicone wires of 0.08 mm2: the four of the motor, and two of the leak test. They carry signals of a test"
 Motors,W Hand drive,Arm end,4,18,0.8,"seven soft silicone wires, two of 0.14 mm2 and five of 0.08 mm2, in one jacket. In the arm end they lie as a loose coil, cell_coils.csv"
 Motors,W Runner wrist home,,2.6,12,0.6,three soft silicone wires of 0.08 mm2 in one jacket
 Motors,WE Wrist motor,,4,18,0.6,"six soft silicone wires of 0.08 mm2 in one jacket, two and two twisted"
 Motors,WM Wrist motor,,4,18,0.6,"four soft silicone wires of 0.25 mm2 in one jacket. The motor takes 1.4 A"
 Motors,W Wire sensor,,3.2,14,0.4,"soft silicone, signals only"
-Motors,W Leak test,Spring contacts,3.5,16,0.4,"three soft silicone wires of 0.14 mm2 for 600 V. The test drives less than 1 mA, the rest of its way is the usual cable"
+Motors,W Leak test,Spring contacts,3.5,16,0.4,"two soft silicone wires of 0.14 mm2 for 600 V, from the contact B- and from the stack. The test drives less than 1 mA, the rest of its way is the usual cable"

@@ -2,13 +2,13 @@ strip,terminal,stands_in,what,wires,use
 F1,1,cabinet,fuses of 24 V that stays on,189,24 V for drives
 F1,2,cabinet,fuses of 24 V that stays on,386 400,24 V for modules
 F1,3,cabinet,fuses of 24 V that stays on,423,24 V for sensors
-F1,4,cabinet,fuses of 24 V that stays on,522,24 V for outputs
+F1,4,cabinet,fuses of 24 V that stays on,531,24 V for outputs
 F1,bar,cabinet,fuses of 24 V that stays on,187,24 V of G1
 F2,1,cabinet,fuses of 24 V that a stop cuts,73,24 V for brakes
-F2,2,cabinet,fuses of 24 V that a stop cuts,435 612,24 V for valves
+F2,2,cabinet,fuses of 24 V that a stop cuts,435 625,24 V for valves
 F2,3,cabinet,fuses of 24 V that a stop cuts,445,24 V of Spindle motor drive
-F2,4,cabinet,fuses of 24 V that a stop cuts,503,24 V of Filter fan drive
-F2,5,cabinet,fuses of 24 V that a stop cuts,603,24 V for limits
+F2,4,cabinet,fuses of 24 V that a stop cuts,506,24 V of Filter fan drive
+F2,5,cabinet,fuses of 24 V that a stop cuts,616,24 V for limits
 F2,bar,cabinet,fuses of 24 V that a stop cuts,71,24 V of G2
 F3,1,cabinet,fuses of 48 V,56,48 V of U1
 F3,2,cabinet,fuses of 48 V,126,48 V of U2
@@ -16,7 +16,7 @@ F3,3,cabinet,fuses of 48 V,182 184,48 V of U3
 F3,4,cabinet,fuses of 48 V,238 240,48 V of U4
 F3,5,cabinet,fuses of 48 V,285 287,48 V of U5
 F3,6,cabinet,fuses of 48 V,343 345,48 V of U6
-F3,7,cabinet,fuses of 48 V,476,puts 48 V over 100 kohm on the winding
+F3,7,cabinet,fuses of 48 V,479,puts 48 V over 100 kohm on the winding
 F3,bar,cabinet,fuses of 48 V,54,48 V of G3
 F3,zero 1,cabinet,fuses of 48 V,57,"48 V of U1, zero"
 F3,zero 2,cabinet,fuses of 48 V,127,"48 V of U2, zero"
@@ -31,23 +31,23 @@ PE,3,cabinet,earth bar in the cabinet of the cell,186,earth
 PE,4,cabinet,earth bar in the cabinet of the cell,242,earth
 PE,5,cabinet,earth bar in the cabinet of the cell,289,earth
 PE,6,cabinet,earth bar in the cabinet of the cell,347,earth
-PE,7,cabinet,earth bar in the cabinet of the cell,674,earth
-PE,8,cabinet,earth bar in the cabinet of the cell,675,earth
-PE,9,cabinet,earth bar in the cabinet of the cell,676,earth
-PE,10,cabinet,earth bar in the cabinet of the cell,677,earth
-PE,11,cabinet,earth bar in the cabinet of the cell,678,earth
-PE,12,cabinet,earth bar in the cabinet of the cell,679,earth
-PE,13,cabinet,earth bar in the cabinet of the cell,680,earth
-PE,14,cabinet,earth bar in the cabinet of the cell,681,earth
-PE,15,cabinet,earth bar in the cabinet of the cell,682,earth
-PE,main,cabinet,earth bar in the cabinet of the cell,683,earth of the cell
+PE,7,cabinet,earth bar in the cabinet of the cell,687,earth
+PE,8,cabinet,earth bar in the cabinet of the cell,688,earth
+PE,9,cabinet,earth bar in the cabinet of the cell,689,earth
+PE,10,cabinet,earth bar in the cabinet of the cell,690,earth
+PE,11,cabinet,earth bar in the cabinet of the cell,691,earth
+PE,12,cabinet,earth bar in the cabinet of the cell,692,earth
+PE,13,cabinet,earth bar in the cabinet of the cell,693,earth
+PE,14,cabinet,earth bar in the cabinet of the cell,694,earth
+PE,15,cabinet,earth bar in the cabinet of the cell,695,earth
+PE,main,cabinet,earth bar in the cabinet of the cell,696,earth of the cell
 PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
 PEC,4,cells cabinet,earth bar in the cells cabinet,32,earth
 PEC,U7,cells cabinet,earth bar in the cells cabinet,37,mains of U7
 PEC,laser,cells cabinet,earth bar in the cells cabinet,48,mains of the laser source
-PEC,main 1,cells cabinet,earth bar in the cells cabinet,683,earth of the cell
+PEC,main 1,cells cabinet,earth bar in the cells cabinet,696,earth of the cell
 X0,1,cabinet,zero of 24 V,59 60,inputs see 24 V as on
 X0,2,cabinet,zero of 24 V,72 75,zero of G2
 X0,3,cabinet,zero of 24 V,78 93,brake of Press Z motor
@@ -59,27 +59,28 @@ X0,8,cabinet,zero of 24 V,292 350,zero of 24 V
 X0,9,cabinet,zero of 24 V,387 402,zero for modules
 X0,10,cabinet,zero of 24 V,406 424,supply of M6
 X0,11,cabinet,zero of 24 V,436 446,zero for valves
-X0,12,cabinet,zero of 24 V,504 523,"24 V of Filter fan drive, zero"
-X0,13,cabinet,zero of 24 V,614 626,converter for 12 V
-X0,14,cabinet,zero of 24 V,627,converter for 5 V
-X0C,0,cells cabinet,zero of 24 V in the cells cabinet,655 657 662 664 669,coil K11
+X0,12,cabinet,zero of 24 V,507 532,"24 V of Filter fan drive, zero"
+X0,13,cabinet,zero of 24 V,627 639,converter for 12 V
+X0,14,cabinet,zero of 24 V,640,converter for 5 V
+X0C,0,cells cabinet,zero of 24 V in the cells cabinet,668 670 675 677 682,coil K11
 X0C,1,cells cabinet,zero of 24 V in the cells cabinet,387 389,zero for modules
 X0C,2,cells cabinet,zero of 24 V in the cells cabinet,393 397,supply of M2
 X0C,3,cells cabinet,zero of 24 V in the cells cabinet,410 414,supply of M7
 X0C,4,cells cabinet,zero of 24 V in the cells cabinet,420 424,supply of M10
 X0C,5,cells cabinet,zero of 24 V in the cells cabinet,426 436,"distance to the sheet, 0 to 10 V"
 X0C,6,cells cabinet,zero of 24 V in the cells cabinet,439 462,hold
-X0C,7,cells cabinet,zero of 24 V in the cells cabinet,479 486,"place, 4 to 20 mA"
-X0C,8,cells cabinet,zero of 24 V in the cells cabinet,523 539,zero for outputs
-X0C,9,cells cabinet,zero of 24 V in the cells cabinet,543 552,pulses while the wire runs over its pulley
-X0C,10,cells cabinet,zero of 24 V in the cells cabinet,566 570,1 while the springs under the press give 2.6 kN or more
-X0C,11,cells cabinet,zero of 24 V in the cells cabinet,610 611,coil
-X12,1,cabinet,12 V,615 616,12 V of the small lift
-X12,2,cabinet,12 V,619 621,12 V of the small lift
-X12,3,cabinet,12 V,623,12 V of the small lift
-X12Z,1,cabinet,zero of 12 V,617 618,12 V of the small lift
-X12Z,2,cabinet,zero of 12 V,620 622,12 V of the small lift
-X12Z,3,cabinet,zero of 12 V,624,12 V of the small lift
+X0C,7,cells cabinet,zero of 24 V in the cells cabinet,476 482,zero of the leak test
+X0C,8,cells cabinet,zero of 24 V in the cells cabinet,489 532,"place, 4 to 20 mA"
+X0C,9,cells cabinet,zero of 24 V in the cells cabinet,548 552,1 while there is strip under the sensor
+X0C,10,cells cabinet,zero of 24 V in the cells cabinet,561 575,"bar, 0 to 10"
+X0C,11,cells cabinet,zero of 24 V in the cells cabinet,579 583,1 while the press pin pushes with 0.5 kN or more
+X0C,12,cells cabinet,zero of 24 V in the cells cabinet,623 624,coil
+X12,1,cabinet,12 V,628 629,12 V of the small lift
+X12,2,cabinet,12 V,632 634,12 V of the small lift
+X12,3,cabinet,12 V,636,12 V of the small lift
+X12Z,1,cabinet,zero of 12 V,630 631,12 V of the small lift
+X12Z,2,cabinet,zero of 12 V,633 635,12 V of the small lift
+X12Z,3,cabinet,zero of 12 V,637,12 V of the small lift
 X1C,1,cells cabinet,signals from the field,427 428,"distance to the sheet, 0 to 10 V, half of 0 to 10 V over two resistors of 10 kohm"
 X1C,2,cells cabinet,signals from the field,429 430,"place, 4 to 20 mA"
 X1C,3,cells cabinet,signals from the field,431 432,"place, 4 to 20 mA"
@@ -87,57 +88,60 @@ X1C,4,cells cabinet,signals from the field,458 459,"pull, 0 to 20 mA"
 X1C,5,cells cabinet,signals from the field,463 464,"place, 4 to 20 mA"
 X1C,6,cells cabinet,signals from the field,465 466,"place, 4 to 20 mA"
 X1C,7,cells cabinet,signals from the field,470 471,"N, 0.5 to 4.5 V for 0 to 44.5 N"
-X1C,8,cells cabinet,signals from the field,474 475,"current to earth, mA"
-X1C,9,cells cabinet,signals from the field,480 481,"place, 4 to 20 mA"
-X1C,10,cells cabinet,signals from the field,482 483,"place, 4 to 20 mA"
-X1C,11,cells cabinet,signals from the field,487 488,"place, 4 to 20 mA"
-X1C,12,cells cabinet,signals from the field,489 490,"place, 4 to 20 mA"
-X1C,13,cells cabinet,signals from the field,492 493,"power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
-X1C,14,cells cabinet,signals from the field,495 496,ready
-X1C,15,cells cabinet,signals from the field,497 498,fault
-X1C,16,cells cabinet,signals from the field,499 500,beam asked
-X1C,17,cells cabinet,signals from the field,534 535,C
-X1C,18,cells cabinet,signals from the field,540 541,1 while there is strip under the sensor
-X1C,19,cells cabinet,signals from the field,544 545,pulses while the wire runs over its pulley
-X1C,20,cells cabinet,signals from the field,553 554,"bar, 0 to 10"
-X1C,21,cells cabinet,signals from the field,556 557,1 while the filter fan draws air
-X1C,22,cells cabinet,signals from the field,567 568,1 while the springs under the press give 2.6 kN or more
-X1C,23,cells cabinet,signals from the field,571 572,1 while the press pin pushes with 0.5 kN or more
-X48O,1,cabinet,48 V behind the heater relay,590 591,"Oven heaters, link"
-X48O,2,cabinet,48 V behind the heater relay,593 593,"Oven heaters, link"
-X48O,3,cabinet,48 V behind the heater relay,594 596,"Oven heaters, silicone and glass, 250 C"
-X48O,4,cabinet,48 V behind the heater relay,596 597,"Oven heaters, link"
-X48O,5,cabinet,48 V behind the heater relay,599 599,"Oven heaters, link"
-X48O,6,cabinet,48 V behind the heater relay,600,"Oven heaters, silicone and glass, 250 C"
-X48P,1,cabinet,48 V behind the heater relay,575 576,"Press heaters, link"
-X48P,2,cabinet,48 V behind the heater relay,578 578,"Press heaters, link"
-X48P,3,cabinet,48 V behind the heater relay,579 581,"Press heaters, silicone and glass, 250 C"
-X48P,4,cabinet,48 V behind the heater relay,581 582,"Press heaters, link"
-X48P,5,cabinet,48 V behind the heater relay,584 584,"Press heaters, link"
-X48P,6,cabinet,48 V behind the heater relay,585,"Press heaters, silicone and glass, 250 C"
-X48Z,1,cabinet,zero of the heaters,577 580,"Press heaters, silicone and glass, 250 C"
-X48Z,2,cabinet,zero of the heaters,583 586,"Press heaters, silicone and glass, 250 C"
-X48Z,3,cabinet,zero of the heaters,587 592,"Press heaters, zero"
-X48Z,4,cabinet,zero of the heaters,595 598,"Oven heaters, silicone and glass, 250 C"
-X48Z,5,cabinet,zero of the heaters,601 602,"Oven heaters, silicone and glass, 250 C"
-XA,11,cells cabinet,strip of the safety circuit,630 631,"Scrap drawer switch, channel 1"
-XA,12,cells cabinet,strip of the safety circuit,632 633,"Scrap drawer switch, channel 1"
-XA,13,cells cabinet,strip of the safety circuit,634 635,"Scrap drawer switch, channel 2"
-XA,14,cells cabinet,strip of the safety circuit,636 637,"Scrap drawer switch, channel 2"
-XA,15,cells cabinet,strip of the safety circuit,638 639,"Door leaf switch, channel 1"
-XA,16,cells cabinet,strip of the safety circuit,640 641,"Door leaf switch, channel 1"
-XA,17,cells cabinet,strip of the safety circuit,642 643,"Door leaf switch, channel 2"
-XA,18,cells cabinet,strip of the safety circuit,644 645,"Door leaf switch, channel 2"
-XA,19,cells cabinet,strip of the safety circuit,646 647,"Laser cover switch, channel 1"
-XA,20,cells cabinet,strip of the safety circuit,648 649,"Laser cover switch, channel 1"
-XA,21,cells cabinet,strip of the safety circuit,650 651,"Laser cover switch, channel 2"
-XA,22,cells cabinet,strip of the safety circuit,652 653,"Laser cover switch, channel 2"
-XA,23,cells cabinet,strip of the safety circuit,670 671,reset
-XA,24,cells cabinet,strip of the safety circuit,672 673,reset
+X1C,8,cells cabinet,signals from the field,477 478,"volts behind both windings, 0 to 50 V"
+X1C,9,cells cabinet,signals from the field,483 484,"place, 4 to 20 mA"
+X1C,10,cells cabinet,signals from the field,485 486,"place, 4 to 20 mA"
+X1C,11,cells cabinet,signals from the field,490 491,"place, 4 to 20 mA"
+X1C,12,cells cabinet,signals from the field,492 493,"place, 4 to 20 mA"
+X1C,13,cells cabinet,signals from the field,495 496,"power, 0 to 10 V, never above 38 %, 20 mA through 187 ohm at the source are 3.74 V"
+X1C,14,cells cabinet,signals from the field,498 499,ready
+X1C,15,cells cabinet,signals from the field,500 501,fault
+X1C,16,cells cabinet,signals from the field,502 503,beam asked
+X1C,17,cells cabinet,signals from the field,526 527,1 while the powder pot has more than 2 bar in front of its throttle
+X1C,18,cells cabinet,signals from the field,529 530,1 while the syringe of the glue has more than 2 bar
+X1C,19,cells cabinet,signals from the field,543 544,C
+X1C,20,cells cabinet,signals from the field,549 550,1 while there is strip under the sensor
+X1C,21,cells cabinet,signals from the field,553 554,pulses while the wire runs over its pulley
+X1C,22,cells cabinet,signals from the field,562 563,"bar, 0 to 10"
+X1C,23,cells cabinet,signals from the field,565 566,1 while the filter fan draws air
+X1C,24,cells cabinet,signals from the field,576 577,1 while the springs under the press give 2.6 kN or more
+X1C,25,cells cabinet,signals from the field,580 581,1 while the press pin pushes with 0.5 kN or more
+X1C,26,cells cabinet,signals from the field,584 585,1 while the wire behind its brake pulls with more than 1 N
+X48O,1,cabinet,48 V behind the heater relay,603 604,"Oven heaters, link"
+X48O,2,cabinet,48 V behind the heater relay,606 606,"Oven heaters, link"
+X48O,3,cabinet,48 V behind the heater relay,607 609,"Oven heaters, silicone and glass, 250 C"
+X48O,4,cabinet,48 V behind the heater relay,609 610,"Oven heaters, link"
+X48O,5,cabinet,48 V behind the heater relay,612 612,"Oven heaters, link"
+X48O,6,cabinet,48 V behind the heater relay,613,"Oven heaters, silicone and glass, 250 C"
+X48P,1,cabinet,48 V behind the heater relay,588 589,"Press heaters, link"
+X48P,2,cabinet,48 V behind the heater relay,591 591,"Press heaters, link"
+X48P,3,cabinet,48 V behind the heater relay,592 594,"Press heaters, silicone and glass, 250 C"
+X48P,4,cabinet,48 V behind the heater relay,594 595,"Press heaters, link"
+X48P,5,cabinet,48 V behind the heater relay,597 597,"Press heaters, link"
+X48P,6,cabinet,48 V behind the heater relay,598,"Press heaters, silicone and glass, 250 C"
+X48Z,1,cabinet,zero of the heaters,590 593,"Press heaters, silicone and glass, 250 C"
+X48Z,2,cabinet,zero of the heaters,596 599,"Press heaters, silicone and glass, 250 C"
+X48Z,3,cabinet,zero of the heaters,600 605,"Press heaters, zero"
+X48Z,4,cabinet,zero of the heaters,608 611,"Oven heaters, silicone and glass, 250 C"
+X48Z,5,cabinet,zero of the heaters,614 615,"Oven heaters, silicone and glass, 250 C"
+XA,11,cells cabinet,strip of the safety circuit,643 644,"Scrap drawer switch, channel 1"
+XA,12,cells cabinet,strip of the safety circuit,645 646,"Scrap drawer switch, channel 1"
+XA,13,cells cabinet,strip of the safety circuit,647 648,"Scrap drawer switch, channel 2"
+XA,14,cells cabinet,strip of the safety circuit,649 650,"Scrap drawer switch, channel 2"
+XA,15,cells cabinet,strip of the safety circuit,651 652,"Door leaf switch, channel 1"
+XA,16,cells cabinet,strip of the safety circuit,653 654,"Door leaf switch, channel 1"
+XA,17,cells cabinet,strip of the safety circuit,655 656,"Door leaf switch, channel 2"
+XA,18,cells cabinet,strip of the safety circuit,657 658,"Door leaf switch, channel 2"
+XA,19,cells cabinet,strip of the safety circuit,659 660,"Laser cover switch, channel 1"
+XA,20,cells cabinet,strip of the safety circuit,661 662,"Laser cover switch, channel 1"
+XA,21,cells cabinet,strip of the safety circuit,663 664,"Laser cover switch, channel 2"
+XA,22,cells cabinet,strip of the safety circuit,665 666,"Laser cover switch, channel 2"
+XA,23,cells cabinet,strip of the safety circuit,683 684,reset
+XA,24,cells cabinet,strip of the safety circuit,685 686,reset
 XAGNDC,1,cells cabinet,zero of the analog outputs,433 434,zero of the analog outputs
 XAGNDC,2,cells cabinet,zero of the analog outputs,460 467,"pull, 0 to 20 mA"
-XAGNDC,3,cells cabinet,zero of the analog outputs,484 491,"place, 4 to 20 mA"
-XAGNDC,4,cells cabinet,zero of the analog outputs,494,"power, 0 to 10 V, never above 38 %"
+XAGNDC,3,cells cabinet,zero of the analog outputs,487 494,"place, 4 to 20 mA"
+XAGNDC,4,cells cabinet,zero of the analog outputs,497,"power, 0 to 10 V, never above 38 %"
 Xbrakes,1,cabinet,"24 V, group brakes",73 74,24 V for brakes
 Xbrakes,2,cabinet,"24 V, group brakes",79 94,Press Z home
 Xbrakes,3,cabinet,"24 V, group brakes",109 124,Wind Z home
@@ -148,26 +152,28 @@ Xbrakes,7,cabinet,"24 V, group brakes",291 349,"brakes and home switches, off in
 Xdrives,1,cabinet,"24 V, group drives",189 190,24 V for drives
 Xdrives,2,cabinet,"24 V, group drives",243 290,"electronics of the drive, stays on"
 Xdrives,3,cabinet,"24 V, group drives",348,"electronics of the drive, stays on"
-Xlimits,1,cabinet,"24 V, group limits",603 604,24 V for limits
-Xlimits,2,cabinet,"24 V, group limits",607,thermostats that a person resets
+Xlimits,1,cabinet,"24 V, group limits",616 617,24 V for limits
+Xlimits,2,cabinet,"24 V, group limits",620,thermostats that a person resets
 Xmodules,1,cabinet,"24 V, group modules",400 401,24 V for modules
-Xmodules,2,cabinet,"24 V, group modules",405 625,supply of M6
+Xmodules,2,cabinet,"24 V, group modules",405 638,supply of M6
 XmodulesC,1,cells cabinet,"24 V, group modules",386 388,24 V for modules
 XmodulesC,2,cells cabinet,"24 V, group modules",392 396,supply of M2
 XmodulesC,3,cells cabinet,"24 V, group modules",409 413,supply of M7
 XmodulesC,4,cells cabinet,"24 V, group modules",419,supply of M10
-XoutputsC,1,cells cabinet,"24 V, group outputs",522 524,24 V for outputs
-XoutputsC,2,cells cabinet,"24 V, group outputs",536 558,run
-XoutputsC,3,cells cabinet,"24 V, group outputs",560,"heat, on and off every two seconds"
+XoutputsC,1,cells cabinet,"24 V, group outputs",531 533,24 V for outputs
+XoutputsC,2,cells cabinet,"24 V, group outputs",545 567,run
+XoutputsC,3,cells cabinet,"24 V, group outputs",569,"heat, on and off every two seconds"
 XsensorsC,1,cells cabinet,"24 V, group sensors",423 425,24 V for sensors
-XsensorsC,2,cells cabinet,"24 V, group sensors",461 478,"place, 4 to 20 mA"
-XsensorsC,3,cells cabinet,"24 V, group sensors",485 528,"place, 4 to 20 mA"
-XsensorsC,4,cells cabinet,"24 V, group sensors",530 533,1 while both contactors of the cell are closed
-XsensorsC,5,cells cabinet,"24 V, group sensors",538 542,1 while there is strip under the sensor
-XsensorsC,6,cells cabinet,"24 V, group sensors",546 551,1 while both laser contactors are closed
-XsensorsC,7,cells cabinet,"24 V, group sensors",555 562,1 while the filter fan draws air
-XsensorsC,8,cells cabinet,"24 V, group sensors",565 569,1 while the springs under the press give 2.6 kN or more
-Xvalves,1,cabinet,"24 V, group valves",612 613,24 V for valves
+XsensorsC,2,cells cabinet,"24 V, group sensors",461 481,"place, 4 to 20 mA"
+XsensorsC,3,cells cabinet,"24 V, group sensors",488 525,"place, 4 to 20 mA"
+XsensorsC,4,cells cabinet,"24 V, group sensors",528 537,1 while the syringe of the glue has more than 2 bar
+XsensorsC,5,cells cabinet,"24 V, group sensors",539 542,1 while both contactors of the cell are closed
+XsensorsC,6,cells cabinet,"24 V, group sensors",547 551,1 while there is strip under the sensor
+XsensorsC,7,cells cabinet,"24 V, group sensors",555 560,1 while both laser contactors are closed
+XsensorsC,8,cells cabinet,"24 V, group sensors",564 571,1 while the filter fan draws air
+XsensorsC,9,cells cabinet,"24 V, group sensors",574 578,1 while the springs under the press give 2.6 kN or more
+XsensorsC,10,cells cabinet,"24 V, group sensors",582,1 while the wire behind its brake pulls with more than 1 N
+Xvalves,1,cabinet,"24 V, group valves",625 626,24 V for valves
 XvalvesC,1,cells cabinet,"24 V, group valves",435 437,24 V for valves
-XvalvesC,2,cells cabinet,"24 V, group valves",516 518,open
-XvalvesC,3,cells cabinet,"24 V, group valves",520,open
+XvalvesC,2,cells cabinet,"24 V, group valves",519 521,open
+XvalvesC,3,cells cabinet,"24 V, group valves",523,open
