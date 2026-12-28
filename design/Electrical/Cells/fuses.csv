@@ -1,4 +1,4 @@
 fuse,block,kind,amps,load_A,feeds,supply
 F0:1,F0,blade fuse,5.0,3.48,"safety controller, coils of contactors and relays",G0
 F0:2,F0,blade fuse,2.0,1.09,"contacts, feedback, solenoids of one cell",G0
-F0:3,F0,blade fuse,2.0,1.45,"computer, bus and fans",G0
+F0:3,F0,blade fuse,2.0,1.55,"computer, bus and fans",G0

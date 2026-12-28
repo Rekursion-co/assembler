@@ -79,7 +79,10 @@ def shared_devices(R, cells, prices):
         add(f'R{n}', 'residual current breaker', f'residual current device of the {c} cell', 230)
     add('R5', 'residual current breaker', 'residual current device of the laser', 230)
     add('G0', 'supply 24 V 240 W', 'safety circuit, computer and fans of this cabinet, stays on', 230)
-    add('PC4', 'small computer', 'runs the four cells. Assumption: one for all. The gauge cell has its own screen in inputs/more.csv', watts=20, amps=0.85)  # fmt: skip
+    add('PC4', 'small computer', 'runs the four cells, a network port for the drives of each. Takes 12 V', 12, watts=20, amps=1.7)  # fmt: skip
+    add('G12', 'converter 24 V to 12 V', 'supply of the computer', watts=2.7, amps=0.95)
+    add('H4', 'USB hub 4 ports', 'the computer has only four sockets', 5)
+    add('N4', 'USB network adapter', 'network of the house, for the pages of the cells', 5)
     add('A20', 'RS485 port 8 lines', 'one line for the modules of each cell', watts=2, amps=0.1)
     for i in (1, 2):
         add(f'cells cabinet fan {i}', 'filter fan 120 mm 24 V', 'in the door, blows through a filter', watts=6, amps=0.25)  # fmt: skip
@@ -121,7 +124,7 @@ def shared_wires(R, cells, at, setting, devices, needs, low):
     amps = lambda ok: sum(d['amps'] for d in devices if ok(d))
     coils = amps(lambda d: d['name'][0] == 'K' or d['name'] in dict(cellsafe.MODULES))
     locks = max(len(R['out'][c]['locks']) for c in cells) * 0.33 + 0.1
-    rest = amps(lambda d: d['name'] in ('PC4', 'A20') or 'fan' in d['name'])
+    rest = amps(lambda d: d['name'] in ('G12', 'A20') or 'fan' in d['name'])
     total = coils + locks + rest
     p.w(('G0', '+V'), ('F0', 'bar'), DC, '24 V of G0', 2.5, 24, total)
     p.w(('G0', '-V'), ZERO, DZ, 'zero of G0', 2.5, 24, total)
@@ -130,11 +133,17 @@ def shared_wires(R, cells, at, setting, devices, needs, low):
         p.home[x] = cellcabinet.CF
         p.fuses.append(dict(fuse=f'F0:{i}', block='F0', kind='blade fuse', amps=f, load_A=round(a, 2), feeds=what, supply='G0'))  # fmt: skip
         p.w(('F0', i), (x, '+'), DC, f'24 V for {what}', 1.0, 24, a)
-    for d in ('PC4', 'A20', 'cells cabinet fan 1', 'cells cabinet fan 2'):
+    for d in ('G12', 'A20', 'cells cabinet fan 1', 'cells cabinet fan 2'):
         a = next(q['amps'] for q in devices if q['name'] == d)
-        p.w(('X24K', '+'), (d, '+'), DC, f'supply of {d}', 1.0, 24, a)
-        p.w((d, '-'), ZERO, DZ, f'supply of {d}', 1.0, 24, a)
-    p.w(('PC4', 'USB 9'), ('A20', 'USB'), 'cable', 'RS485 ports', 'cable', 5)
+        t = 'in ' * (d == 'G12')
+        p.w(('X24K', '+'), (d, t + '+'), DC, f'supply of {d}', 1.0, 24, a)
+        p.w((d, t + '-'), ZERO, DZ, f'supply of {d}', 1.0, 24, a)
+    for x in '+-':
+        p.w(('G12', 'out ' + x), ('PC4', '12 V ' + x), DC if x == '+' else DZ, 'supply of the computer, over a cable with its plug', 1.0, 12, 1.7)  # fmt: skip
+    p.w(('PC4', 'USB 1'), ('A20', 'USB'), 'cable', 'RS485 ports', 'cable', 5)
+    p.w(('PC4', 'USB 4'), ('H4', 'USB'), 'cable', 'cameras and the network of the house', 'cable', 5)
+    p.w(('H4', 'USB 3'), ('N4', 'USB'), 'cable', 'network of the house', 'cable', 5)
+    p.w(('power SW1', '4'), ('N4', 'LAN'), 'cable', 'network of the house', 'cable', 5, cable='WN cells cabinet')
     for a, i, b, j, cable, mm2, use in R['wires']['']:
         p.w((a, i), (b, j), DZ if 'X0C' in (a, b) else DC, use, mm2, 24, 0.25 * mm2, cable=cable, safety='yes')
     return p, total * 24
@@ -252,10 +261,9 @@ def build_all():
     cells = {c: celldevices.build(c) for c in celldevices.CELLS}
     at, shelves = cellcabinet.arrange(cells, {c: S[c, 'front'] for c in cells})
     R = cellsafe.design(cells, setting)
-    plans, last = [], ('PC4', 'LAN2', cellcabinet.CF)
+    plans = []
     for n, (c, cell) in enumerate(cells.items(), 1):
-        p, last = cellcircuit.build(cell, n, dict(at[c]), setting, R['wires'][c], last)
-        plans.append(p)
+        plans.append(cellcircuit.build(cell, n, dict(at[c]), setting, R['wires'][c]))
     shared = shared_devices(R, cells, prices)
     line = C.Counter()
     for r in celldevices.rd('Electrical/circuits.csv'):
@@ -269,7 +277,7 @@ def build_all():
     low = min(full, key=full.get)  # the supply of the safety circuit goes where there is most room
     own = {k: full[k] - line[k] + (G0_A if k == low else 0) for k in full}
     sp, g0 = shared_wires(R, cells, at, setting, shared, list(own.values()), low)
-    return dict(cells=cells, at=at, shelves=shelves, safe=R, plans=plans, shared=shared, line=line, circuits=circuits, full=full, usual=usual, own=own, common=sp, g0=g0, setting=setting, S=S, prices=prices, last=last, low=low)  # fmt: skip
+    return dict(cells=cells, at=at, shelves=shelves, safe=R, plans=plans, shared=shared, line=line, circuits=circuits, full=full, usual=usual, own=own, common=sp, g0=g0, setting=setting, S=S, prices=prices, low=low)  # fmt: skip
 
 
 def layout(B):

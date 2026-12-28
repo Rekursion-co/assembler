@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-149 devices, 682 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+149 devices, 690 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -42,16 +42,16 @@ All other cables come up in the nearest riser behind the shelf and run along the
 | 1070.4 | 8.2 | seam | air hose of the cutting head | 8.0 | black, from the valve for the cutting air |
 | 1082.3 | 7.0 | seam | WM Cut X motor | 6.8 | 4 x 0.75 mm2 |
 | 1093.6 | 7.0 | seam | WM Cut Y motor | 6.8 | 4 x 0.75 mm2 |
-| 1104.9 | 7.0 | seam | WM Feed motor | 6.8 | 4 x 0.75 mm2 |
-| 1116.2 | 7.0 | seam | WM Stacker motor | 6.8 | 4 x 0.75 mm2 |
-| 1127.2 | 6.4 | seam | WE Cut X motor | 6.0 | 6 x 0.14 mm2 |
-| 1137.9 | 6.4 | seam | WE Cut Y motor | 6.0 | 6 x 0.14 mm2 |
-| 1148.6 | 6.4 | seam | WE Feed motor | 6.0 | 6 x 0.14 mm2 |
-| 1159.3 | 6.4 | seam | WE Stacker motor | 6.0 | 6 x 0.14 mm2 |
-| 1170.0 | 6.4 | seam | WB Laser cover switch | 5.7 | 4 x 0.5 mm2 |
-| 1180.7 | 6.4 | seam | WB Scrap drawer switch | 5.7 | 4 x 0.5 mm2 |
+| 1104.9 | 7.0 | seam | WB Laser cover switch | 5.7 | 4 x 0.5 mm2 |
+| 1116.2 | 7.0 | seam | WB Scrap drawer switch | 5.7 | 4 x 0.5 mm2 |
+| 1127.2 | 6.4 | seam | WM Stacker motor | 6.3 | 4 x 0.5 mm2 |
+| 1137.9 | 6.4 | seam | W Stacker lift | 6.2 | 5 x 0.5 mm2 |
+| 1148.6 | 6.4 | seam | WE Cut X motor | 6.0 | 6 x 0.14 mm2 |
+| 1159.3 | 6.4 | seam | WE Cut Y motor | 6.0 | 6 x 0.14 mm2 |
+| 1170.0 | 6.4 | seam | WE Feed motor | 6.0 | 6 x 0.14 mm2 |
+| 1180.7 | 6.4 | seam | WE Stacker motor | 6.0 | 6 x 0.14 mm2 |
 | 1190.9 | 5.4 | seam | W Camera | 5.0 | USB |
-| 1067.5 | 6.4 | first | W Stacker lift | 6.2 | 5 x 0.5 mm2 |
+| 1067.5 | 6.4 | first | WM Feed motor | 6.3 | 4 x 0.5 mm2 |
 | 1082.0 | 5.0 | first | W Laser head | 4.8 | 3 x 0.34 mm2 |
 | 1106.0 | 5.0 | first | W Stacker turn home | 4.8 | 3 x 0.34 mm2 |
 | 1130.0 | 5.0 | first | W Stacker magnet | 4.8 | 2 x 0.75 mm2 |

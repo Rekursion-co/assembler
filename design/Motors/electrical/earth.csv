@@ -8,21 +8,21 @@ Laser isolator,PE,PEC,laser,2.5,5.6,48,terminal of the device
 Laser isolator,PE,Laser source,PE,2.5,0.6,51,terminal of the device
 U1,housing,PE,1,2.5,0.5,58,terminal of the device
 U2,housing,PE,2,2.5,0.5,128,terminal of the device
-U3,housing,PE,3,2.5,0.5,184,terminal of the device
-U4,housing,PE,4,2.5,0.5,238,terminal of the device
-U5,housing,PE,5,2.5,0.5,283,terminal of the device
-U6,housing,PE,6,2.5,0.5,339,terminal of the device
-U7,PE,Air pump motor,PE,0.75,1.8,372,terminal of the device
-cell frame,M6,PE,7,6,2.2,666,"ring lug M6 and toothed washer, paint taken off"
-cell frame 2,M6,PE,8,6,2.6,667,"ring lug M6 and toothed washer, paint taken off"
-Air tank,lug,PE,9,6,2.0,668,"ring lug M6 and toothed washer, paint taken off"
-Back channel,lug,PE,10,6,2.1,669,"ring lug M6 and toothed washer, paint taken off"
-Drawer front,spring,PE,11,6,3.5,670,"bronze spring on a feed wall that presses on the bare edge of the drawer front. The wire ends at the spring, so the drawer comes out without a wire"
-Riser,lug,PE,12,6,2.0,671,"ring lug M6 and toothed washer, paint taken off"
-Riser 2,lug,PE,13,6,2.3,672,"ring lug M6 and toothed washer, paint taken off"
-Roof,lug,PE,14,6,2.7,673,"ring lug M6 and toothed washer, paint taken off"
-Smoke duct,lug,PE,15,6,1.6,674,"ring lug M6 and toothed washer, paint taken off"
-PEC,main 1,PE,main,10,5.1,675,terminal of the device
+U3,housing,PE,3,2.5,0.5,186,terminal of the device
+U4,housing,PE,4,2.5,0.5,242,terminal of the device
+U5,housing,PE,5,2.5,0.5,289,terminal of the device
+U6,housing,PE,6,2.5,0.5,347,terminal of the device
+U7,PE,Air pump motor,PE,0.75,1.8,380,terminal of the device
+cell frame,M6,PE,7,6,2.2,674,"ring lug M6 and toothed washer, paint taken off"
+cell frame 2,M6,PE,8,6,2.6,675,"ring lug M6 and toothed washer, paint taken off"
+Air tank,lug,PE,9,6,2.0,676,"ring lug M6 and toothed washer, paint taken off"
+Back channel,lug,PE,10,6,2.1,677,"ring lug M6 and toothed washer, paint taken off"
+Drawer front,spring,PE,11,6,3.5,678,"bronze spring on a feed wall that presses on the bare edge of the drawer front. The wire ends at the spring, so the drawer comes out without a wire"
+Riser,lug,PE,12,6,2.0,679,"ring lug M6 and toothed washer, paint taken off"
+Riser 2,lug,PE,13,6,2.3,680,"ring lug M6 and toothed washer, paint taken off"
+Roof,lug,PE,14,6,2.7,681,"ring lug M6 and toothed washer, paint taken off"
+Smoke duct,lug,PE,15,6,1.6,682,"ring lug M6 and toothed washer, paint taken off"
+PEC,main 1,PE,main,10,5.1,683,terminal of the device
 door of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 mounting plate of the cabinet,housing,PE,door strap,6,0.3,,flat strap from the door to the plate
 every other metal part of the cell,its screws,cell frame,,,,,toothed washers. Measure: less than 0.1 ohm to the bar

@@ -83,6 +83,6 @@ Mill: Cabinet,Xsensors:8,terminal,406.2,4,5.2,45,45
 Mill: Cabinet,Xvalves:1,terminal,411.4,4,5.2,45,45
 Mill: Cabinet,Xvalves:2,terminal,416.6,4,5.2,45,45
 Mill: Cabinet,Xvalves:3,terminal,421.8,4,5.2,45,45
-cells cabinet,Mill G1,NDR-240,311,553.8,63,125.2,113.5
-cells cabinet,Mill G2,NDR-120,379,553.8,40,125.2,113.5
-"cells cabinet, right wall",Mill KB,relay board 4,106,1054,75,90,60
+cells cabinet,Mill G1,NDR-240,348,553.8,63,125.2,113.5
+cells cabinet,Mill G2,NDR-120,416,553.8,40,125.2,113.5
+"cells cabinet, right wall",Mill KB,relay board 4,106,928,75,90,60

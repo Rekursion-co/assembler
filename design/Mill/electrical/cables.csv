@@ -19,19 +19,19 @@ WM Lift motor 2,U1,Lift motor 2,6,0.75,4.0,"yes, on earth at the drive","motor c
 WE Lift motor 2,U1,Lift motor 2 encoder,6,0.14,2.3,"yes, on earth at the drive",encoder of Lift motor 2
 W Lift home 2,Xbrakes,Lift home 2,2,0.34,2.3,,Lift home 2
 W G1 out,G1,F1,2,2.5,5.2,,24 V of G1
-WM X motor,U2,X motor,4,0.75,1.0,"yes, on earth at the drive","motor cable of X motor, screened"
+WM X motor,U2,X motor,4,0.5,1.0,"yes, on earth at the drive","motor cable of X motor, screened"
 WE X motor,U2,X motor encoder,6,0.14,1.0,"yes, on earth at the drive",encoder of X motor
 W X home,U2,X home,2,0.34,1.0,,X home
-WM Clamp motor,U2,Clamp motor,4,0.75,1.6,"yes, on earth at the drive","motor cable of Clamp motor, screened"
+WM Clamp motor,U2,Clamp motor,4,0.5,1.6,"yes, on earth at the drive","motor cable of Clamp motor, screened"
 WE Clamp motor,U2,Clamp motor encoder,6,0.14,1.6,"yes, on earth at the drive",encoder of Clamp motor
 W Clamp home 1,U2,Clamp home 1,2,0.34,1.6,,Clamp home 1
-WM Clamp motor 2,U2,Clamp motor 2,4,0.75,2.0,"yes, on earth at the drive","motor cable of Clamp motor 2, screened"
+WM Clamp motor 2,U2,Clamp motor 2,4,0.5,2.0,"yes, on earth at the drive","motor cable of Clamp motor 2, screened"
 WE Clamp motor 2,U2,Clamp motor 2 encoder,6,0.14,2.0,"yes, on earth at the drive",encoder of Clamp motor 2
 W Clamp home 2,U2,Clamp home 2,2,0.34,2.0,,Clamp home 2
-WM Disc motor,U2,Disc motor,4,0.75,1.4,"yes, on earth at the drive","motor cable of Disc motor, screened"
+WM Disc motor,U2,Disc motor,4,0.5,1.4,"yes, on earth at the drive","motor cable of Disc motor, screened"
 WE Disc motor,U2,Disc motor encoder,6,0.14,1.4,"yes, on earth at the drive",encoder of Disc motor
 W Disc home,U2,Disc home,3,0.34,1.4,,Disc home
-WM Y motor,U3,Y motor,4,0.75,2.1,"yes, on earth at the drive","motor cable of Y motor, screened"
+WM Y motor,U3,Y motor,4,0.5,2.1,"yes, on earth at the drive","motor cable of Y motor, screened"
 WE Y motor,U3,Y motor encoder,6,0.14,2.1,"yes, on earth at the drive",encoder of Y motor
 W Y home,U3,Y home,2,0.34,2.1,,Y home
 WM Spindle motor,U4,Spindle motor,3,6,1.7,"yes, on earth at the drive","motor cable of Spindle motor, screened"
@@ -81,4 +81,4 @@ WPE Housing left,Housing left,PE,1,6,0.7,,earth
 WPE Housing right,Housing right,PE,1,6,1.9,,earth
 WPE Housing roof,Housing roof,PE,1,6,1.7,,earth
 WPE cell,PE,PEC,1,10,5.2,,earth of the cell
-WN U1,Motors U7,U1,1,cable,3.5,"yes, on earth at the drive",EtherCAT from drive to drive
+WN U1,PC4,U1,1,cable,5.2,"yes, on earth at the drive",EtherCAT from drive to drive
