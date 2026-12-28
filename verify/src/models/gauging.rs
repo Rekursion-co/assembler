@@ -644,7 +644,7 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
     let um = |w: usize| shake[w] * quiet * 1e6;
     let hz = slow.value().unwrap_or(f64::NAN);
 
-    // chamfer: 3 mm of cone, the edge 2.7 mm beside its middle
+    // chamfer: 3 mm of cone, the edge 2.7 mm beside its middle, and what the first piece shifts it
     let mut dice = Dice::new(11);
     let side = cut(d, true).1 * gives[0].max(gives[1]) * 1000.0;
     let lever = g("long2_mm") / 2.0 * g("angle_deg").to_radians();
@@ -657,7 +657,8 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
                 + flat(g("path_mm"))
                 + flat(lever)
                 + flat(g("runout_mm"));
-            g("cone_mm") - g("beside_mm") + off - side + (flat(0.5) + 0.5) * g("ring_worn_mm")
+            g("cone_mm") - g("beside_mm") + g("aim_mm") - g("edge_mm") + off - side
+                + (flat(0.5) + 0.5) * g("ring_worn_mm")
         })
         .collect();
     v.sort_by(f64::total_cmp);

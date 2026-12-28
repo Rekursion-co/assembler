@@ -2,7 +2,7 @@
 "cell":"Motors",
 "units":{
 "hall":{},
-"cut":{"cut/Stacker lift":{"drives":["Motors/Stacker lift"],"kind":"small","unit":"mm","home":0.0,"per_mm":100.0,"limits":[0.0,58.0],"v":60.0,"a":1000.0,"creep":1.0,"stroke":58.0,"speed":60.0,"inpos":0.35},"cut/Cut Y":{"drives":["Motors-U2.3"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[0.0,124.0],"v":80.0,"a":4000.0,"creep":0.0,"edge":1.5},"cut/Cut X":{"drives":["Motors-U2.2"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[-32.0,32.0],"v":80.0,"a":4000.0,"creep":0.0,"edge":1.5},"cut/Stacker turn":{"drives":["Motors-U5.3"],"kind":"servo","unit":"degree","home":-33.18,"per_mm":11.11111,"limits":[-5.02,71.38],"v":240.0,"a":1200.0,"creep":0.0,"edge":1.5},"cut/Door":{"drives":["Motors-U2.4"],"kind":"servo","unit":"mm","home":0.0,"per_mm":159.36255,"limits":[-0.02,160.02],"v":150.0,"a":500.0,"creep":0.0,"edge":1.5},"cut/Cut feed":{"drives":["Motors-U3.2"],"kind":"servo","unit":"degree","home":0.0,"per_mm":11.11111,"limits":[-1000000000.0,1000000000.0],"v":1200.0,"a":12000.0,"creep":0.0,"feed":true}},
+"cut":{"cut/Stacker lift":{"drives":["Motors/Stacker lift"],"kind":"small","unit":"mm","home":0.0,"per_mm":100.0,"limits":[0.0,58.0],"v":60.0,"a":1000.0,"creep":1.0,"stroke":58.0,"speed":60.0,"inpos":0.35},"cut/Cut Y":{"drives":["Motors-U2.3"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[0.0,124.0],"v":80.0,"a":4000.0,"creep":0.0,"edge":1.5},"cut/Cut X":{"drives":["Motors-U2.2"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[-32.0,32.0],"v":80.0,"a":4000.0,"creep":0.0,"edge":1.5},"cut/Stacker turn":{"drives":["Motors-U5.3"],"kind":"servo","unit":"degree","home":-33.18,"per_mm":11.11111,"limits":[-5.02,71.38],"v":240.0,"a":1200.0,"creep":0.0,"edge":1.5},"cut/Door":{"drives":["Motors-U2.4"],"kind":"servo","unit":"mm","home":0.0,"per_mm":159.36255,"limits":[-0.02,160.02],"v":150.0,"a":500.0,"creep":0.0,"edge":1.5},"cut/Cut feed":{"drives":["Motors-U3.2"],"kind":"servo","unit":"degree","home":0.0,"per_mm":11.11111,"limits":[-1000000000.0,1000000000.0],"v":1200.0,"a":3000.0,"creep":0.0,"feed":true}},
 "press":{"press/Press Z":{"drives":["Motors-U1.1"],"kind":"servo","unit":"mm","home":0.0,"per_mm":2000.0,"limits":[0.0,158.0],"v":40.0,"a":300.0,"creep":4.0,"edge":1.5}},
 "grind":{"grind/Grind Z":{"drives":["Motors-U1.2"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[0.0,180.0],"v":100.0,"a":500.0,"creep":0.0,"edge":1.5},"grind/Grind X":{"drives":["Motors-U3.3"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[0.0,35.0],"v":100.0,"a":500.0,"creep":0.0,"edge":1.5},"grind/Grind C":{"drives":["Motors-U3.4"],"kind":"servo","unit":"degree","home":0.0,"per_mm":11.11111,"limits":[-1000000000.0,1000000000.0],"v":720.0,"a":3600.0,"creep":0.0,"round":true,"turns":"whole","edge":1.5}},
 "wind":{"wind/Wind Z":{"drives":["Motors-U1.3"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[0.0,183.6],"v":100.0,"a":500.0,"creep":0.0,"edge":1.5},"wind/Wind X":{"drives":["Motors-U5.4"],"kind":"servo","unit":"mm","home":0.0,"per_mm":1000.0,"limits":[0.0,22.8],"v":100.0,"a":500.0,"creep":0.0,"edge":1.5},"wind/Wind C":{"drives":["Motors-U6.1"],"kind":"servo","unit":"degree","home":0.0,"per_mm":11.11111,"limits":[-360.02,360.02],"v":720.0,"a":3600.0,"creep":0.0,"edge":1.5}},
@@ -121,7 +121,15 @@
 "plug_mm":75.0,
 "stage_tilt_mrad":0.1,
 "door_air_m_s":0.2,
-"scrap_fill":0.15
+"scrap_fill":0.15,
+"feed_coil_kg":24.0,
+"feed_grip":0.12,
+"feed_hub_friction":0.3,
+"feed_felt_friction":0.22,
+"feed_brake_N":25.0,
+"feed_straighten_N":3.0,
+"feed_light_felt_N":6.0,
+"feed_spring_N":221.0
 },
 "coil":"Strip sensor",
 "rules":[
