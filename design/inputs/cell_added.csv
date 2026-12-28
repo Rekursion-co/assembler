@@ -68,3 +68,6 @@ Motors,Heaters are cut,other,,control,,24,0,0.01,"di:1 while both heater contact
 Motors,Heater contactor 1,other,,control,contactor for the heaters,24,2,0.09,heatsafe,open,yes,"its coil hangs on the limit contacts of the two temperature controllers"
 Motors,Heater contactor 2,other,,control,contactor for the heaters,24,2,0.09,heatsafe,open,yes,"its coil hangs on the two thermostats that a person has to reset"
 Motors,12 V converter,supply,,control,converter 24 V to 12 V,24,0,0.35,none,off,no,"for the small lift of the stacker"
+Motors,Press spring switch,limit,,Press spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the springs under the press give 2.6 kN or more",,no,"no drive of the cell can tell the force of the press"
+Motors,Join spring switch,limit,,Join spring switch,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while the press pin pushes with 0.5 kN or more",,no,"no drive of the cell can tell the force of the press pin"
+Motors,5 V converter,supply,,control,converter 24 V to 5 V,24,0,0.02,none,off,no,"for the button that weighs the torque in the nest. Its signal is a share of these 5 V, so weigh it again after the converter was changed"

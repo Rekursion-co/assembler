@@ -352,10 +352,14 @@ M4,45,4739.0,397.0,1216.0,0 0 -1,4,Press beam + Press insulation + Upper hot pla
 M4,45,4739.0,463.0,1216.0,0 0 -1,4,Press beam + Press insulation + Upper hot plate
 M4,45,4805.0,397.0,1216.0,0 0 -1,4,Press beam + Press insulation + Upper hot plate
 M4,45,4805.0,463.0,1216.0,0 0 -1,4,Press beam + Press insulation + Upper hot plate
-M5,25,4742.0,400.0,915.0,0 0 1,5,Press deck + Press pedestal
-M5,25,4742.0,460.0,915.0,0 0 1,5,Press deck + Press pedestal
-M5,25,4802.0,400.0,915.0,0 0 1,5,Press deck + Press pedestal
-M5,25,4802.0,460.0,915.0,0 0 1,5,Press deck + Press pedestal
+M6,30,4746.0,404.0,922.4,0 0 1,0.0,Press head washer + Press spring sleeve + Press pedestal
+M6,30,4746.0,456.0,922.4,0 0 1,0.0,Press head washer 2 + Press spring sleeve 2 + Press pedestal
+M6,30,4798.0,404.0,922.4,0 0 1,0.0,Press head washer 3 + Press spring sleeve 3 + Press pedestal
+M6,30,4798.0,456.0,922.4,0 0 1,0.0,Press head washer 4 + Press spring sleeve 4 + Press pedestal
+M3,8,4814.0,424.0,965.0,-1 0 0,0.0,Press flag + Press pedestal
+M3,8,4814.0,436.0,965.0,-1 0 0,0.0,Press flag + Press pedestal
+M4,10,4852.0,423.0,930.0,0 0 -1,0.0,Press spring switch bracket + Press deck
+M4,10,4852.0,437.0,930.0,0 0 -1,0.0,Press spring switch bracket + Press deck
 M4,30,4739.0,397.0,1000.0,0 0 -1,4.2,Lower hot plate + Lower insulation + Press pedestal
 M4,30,4739.0,463.0,1000.0,0 0 -1,4.2,Lower hot plate + Lower insulation + Press pedestal
 M4,30,4805.0,397.0,1000.0,0 0 -1,4.2,Lower hot plate + Lower insulation + Press pedestal
@@ -754,7 +758,9 @@ M4,16,5604.0,356.0,1146.0,0 -1 0,4,Joiner back + Join X carriage
 M4,16,5604.0,356.0,1214.0,0 -1 0,4,Joiner back + Join X carriage
 M4,25,5578.0,346.0,1256.0,0 1 0,2,Joiner back + Joiner plate
 M4,25,5602.0,346.0,1256.0,0 1 0,2,Joiner back + Joiner plate
-M5,25,5586.0,430.0,1262.0,0 0 -1,5,Joiner plate + Press pin
+M6,16,5586.0,430.0,1271.0,0 0 -1,6,Pin cap + Press pin
+M4,10,5579.0,386.0,1265.0,0 0 -1,0.0,Join spring switch bracket + Joiner plate
+M4,10,5593.0,386.0,1265.0,0 0 -1,0.0,Join spring switch bracket + Joiner plate
 M3,16,5618.0,430.0,1250.0,0 0 1,0.0,Joiner plate + Driver gearbox
 M3,16,5644.0,430.0,1250.0,0 0 1,0.0,Joiner plate + Driver gearbox
 M3,30,5532.0,453.0,1256.0,0 -1 0,5,Joiner plate
@@ -778,6 +784,8 @@ M4,16,5748.0,410.0,1050.0,0 0 -1,4,Test nest + Test upper wall
 M4,16,5748.0,450.0,1050.0,0 0 -1,4,Test nest + Test upper wall
 M4,16,5826.0,410.0,1050.0,0 0 -1,4,Test nest + Test upper wall 2
 M4,16,5826.0,450.0,1050.0,0 0 -1,4,Test nest + Test upper wall 2
+M5,12,5787.0,310.0,1010.0,-1 0 0,3,Load seat + Contact post
+M5,12,5787.0,324.0,1010.0,-1 0 0,3,Load seat + Contact post
 M5,25,5781.0,285.0,915.0,0 0 1,5,Test deck + Contact post
 M5,25,5793.0,285.0,915.0,0 0 1,5,Test deck + Contact post
 M3,20,5814.0,285.0,1005.0,-1 0 0,3,Leak test + Contact post
