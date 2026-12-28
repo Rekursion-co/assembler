@@ -22,6 +22,9 @@ ROOM = 25.0
 class CellBus:
     def __init__(s, cfg, seed=1, dt=0.02):
         s.cfg, s.now, s.rng = cfg, 0.0, random.Random(seed)
+        s.cal = dict(
+            give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()}
+        )
         s.d, s.ref = {}, {}
         s.w = {}
         s.at = {}
@@ -212,6 +215,8 @@ class CellBus:
             return w.wire[n]
         v = w.shown(n)
         full = q['full']
+        if q.get('range') == 'button':
+            return 500 + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
             return v / full * 5000 if q['range'] == 'volt' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
@@ -232,6 +237,14 @@ class CellBus:
         n = next((n for n, q in s.w[d['cell']].q['signals'].items() if q['at'] == ['drive', k]), None)
         w = s.w[d['cell']]
         return w.stuck[n] if n in w.stuck else abs(d['dem'] - s.position(k)) / d['per']
+
+
+# Springs under the work of the motor cell that stand under load (design/Motors). bends: N for each mm that press and screw give way, assumed until the bench test has found it.
+SHORT = 0.5  # mm that the move stops before the work, cells/steps.csv
+SPRING = dict(
+    Press=dict(axis='press/Press Z', what='hot plate down', up='hot plate up', load=2400.0, rate=720.0, switch=0.25, stop=0.9, bends=20000.0, need=2500.0, top=3100.0),
+    Join=dict(axis='join/Join Z', what='pin down', up='pin up', load=456.0, rate=285.0, switch=0.2, stop=1.1, bends=5000.0, need=500.0, top=800.0),
+)  # fmt: skip
 
 
 class World:
@@ -262,6 +275,11 @@ class World:
         s.slow = 1.0  # tests: share of the warming time
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
+        s.soft, s.thick, s.most = (
+            {},
+            0.0,
+            {},
+        )  # springs: share of their load. mm that the work is higher than on the drawing. largest force
         s.harm = ''  # what would have spoiled a part or a tool, seen from the machine and not from the program
         s.was = s.slow_s = s.dry_s = 0.0
 
@@ -311,6 +329,7 @@ class World:
             )
             s.bar = max(0.0, s.bar)
             s._sheet(dt)
+            s._pressed()
             for n, T in s.hot.items():
                 P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
@@ -422,6 +441,36 @@ class World:
         if n == 'test/Test contacts' and w == 'contacts' and 'part' not in s.gone:
             return z + 0.05, 1
         return None
+
+    def springs(s, k):
+        """(how far the springs under this work have given way in mm, force in N). They stand under load, so nothing gives way before that load, only the press bends a little."""
+        q = SPRING[k]
+        m = s.m(q['axis'])
+        L = m.cfg['moves'].get(m.job) or ()
+        z = next((x['to'][q['axis']] for x in L if x['what'].endswith(q['what']) and q['axis'] in x['to']), None)
+        load = q['load'] * s.soft.get(k, 1.0)
+        rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
+        if z is None or 'stack' in s.gone:
+            return rest, 0.0
+        x = max(0.0, s.z(q['axis']) - z - SHORT + s.thick)
+        p = min(max((q['bends'] * x - load) / (q['bends'] + q['rate']), rest), q['stop'])
+        return p, max(q['bends'] * (x - p), 0.0)
+
+    def _pressed(s):
+        """A stack or a joint that never felt its force, or too much of it, is scrap."""
+        for k, q in SPRING.items():
+            m = s.m(q['axis']) if s.plant and s.unit.get(q['axis']) in s.plant.m else None
+            L = m.cfg['moves'].get(m.job) or () if m else ()
+            x = L[m.k] if m and m.k < len(L) else {}
+            w = (
+                x['what'] if x and q['axis'] in m.moving and m.moving[q['axis']] == x['to'].get(q['axis']) else ''
+            )  # and not a step of the order that presses
+            if w.endswith(q['up']) and s.most.get(k) is not None:
+                F = s.most.pop(k)
+                if not q['need'] <= F <= q['top']:
+                    s.harm = s.harm or f'{k}: went up after {F:.0f} N'
+            elif w.endswith(q['what']) or s.most.get(k) is not None:
+                s.most[k] = max(s.most.get(k) or 0.0, s.springs(k)[1])
 
     def held(s):
         """The fingers stand at a piece: after a grip until they open."""
@@ -566,10 +615,9 @@ class World:
             return s.hot[n.split()[0] + ' heater'] < 250
         if n == 'Heaters are cut':
             return not s.power()
-        if n == 'Press Z motor current':
-            return s.beyond('press/Press Z', 'hot plate down', 0.5) * 1500 if 'part' not in s.gone else 0.0
-        if n == 'Join Z motor current':
-            return s.beyond('join/Join Z', 'pin down', 0.5) * 400 if 'part' not in s.gone else 0.0
+        if n.endswith(' spring switch'):
+            k = n.split()[0]
+            return s.springs(k)[0] >= SPRING[k]['switch']
         if n == 'Driver motor current':
             return s.beyond('join/Join driver', 'screws', 30) * 0.02 if 'screw' not in s.gone else 0.0
         if n == 'Cutter drive place':
@@ -580,7 +628,7 @@ class World:
             m = s.m('test/Test load')
             L = m.cfg['moves'].get(m.job, ())
             run = m.moving and m.k < len(L) and L[m.k]['what'].endswith('runs')
-            return 900.0 if run and 'torque' not in s.gone else 0.0
+            return 8.8 if run and 'torque' not in s.gone else 0.0
         return 0.0
 
 

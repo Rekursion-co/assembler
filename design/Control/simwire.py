@@ -17,9 +17,6 @@ import cellbus, cells, ethercat, modbus, odrive, shop, simcell, simhw, test_cell
 
 DROPS = 0.04  # s until the contactors have fallen
 SOFT = 20.0  # counts that a step motor gives way under all its torque: a quarter of a wave of its 50 teeth, 1.8 degrees. A drive that corrects its place may show less, or nothing
-LC3 = dict(
-    fc=3, form='int32 hi', places=[0, 2, 4, 6], zero=[7000.0] * 4, one=[100.0] * 4, unit=1.0
-)  # made up, as registers.py would find it
 VERSION = {
     'Lathe-U3': (5, 1, 0),
     'Lathe-U4': (4, 4, 58),
@@ -96,10 +93,11 @@ class Hard:
             D = cellbus.can(cell)
             lines.append(odrive.Line(s.line, [cellbus.motor(d, r, VERSION[d]) for d, r in D.items()]))
         s.chain = cellbus.Drives(*lines)
-        s.maps = cellbus.maps_of(cell) | dict(LC3=LC3)
+        s.maps = cellbus.maps_of(cell)
         s.cal = dict(
             edge={d: a['edge'] + s.shift[d] for d, a in s.per.items() if 'edge' in a and d in s.dr},
             small={d: cellbus.fitted(a) for d, a in s.per.items() if d in s.act},
+            give=s.B.cal['give'],
             load={d: dict(zero=0.0, full=1000.0 if s.fact[d].get('torque') else SOFT) for d in s.force if d in s.dr},
         )  # fmt: skip
 
@@ -136,13 +134,13 @@ class Hard:
         if r and f"{s.name}/{r['device']}" in s.act:
             return round(s.act[f"{s.name}/{r['device']}"])
         if (k, c) not in s.sig:
-            return 0 if kind == 'LC3' else 4000
+            return 4000
         n, q = s.sig[k, c]
         if n in w.wire:
             return w.wire[n]
         v, full = w.shown(n), q['full']
-        if kind == 'LC3':
-            return 100 * v + 7000
+        if q.get('range') == 'button':
+            return 500 + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
             return v / full * 5000 if q['range'] == 'volt' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000

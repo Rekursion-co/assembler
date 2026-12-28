@@ -643,6 +643,11 @@ BLIND = [
         'Air dryer and valves glue air has no effect',
         'NOTHING: a joint without glue passes. A person has to look, or the camera',
     ),
+    (
+        'Motors',
+        'the springs under the (press|joining table) carry only half',
+        'NOTHING: their switch comes at the same place, only a little sooner. Somebody has to put a force gauge under the press from time to time',
+    ),
     ('Motors', 'Wire brake has no effect', 'NOTHING: the wire lies loose. No sensor for its pull is there'),
     (
         'Motors',
@@ -683,7 +688,7 @@ def plan(film):
 
     def first(n, wrong):
         """The first order that sees a value that does not fit. A guard counts from its beginning."""
-        return next((t for t, _, do, what, r in film.used if what == n and do in ('prove', 'guard', 'within', 'squeeze', 'touch', 'verdict') and wrong(do, r)), None)  # fmt: skip
+        return next((t for t, _, do, what, r in film.used if what == n and do in ('prove', 'guard', 'within', 'squeeze', 'press', 'touch', 'verdict') and wrong(do, r)), None)  # fmt: skip
 
     def add(name, plant, t, *words):
         out.append((name, plant, t, words))
@@ -698,7 +703,11 @@ def plan(film):
         if k in ('di', 'turns'):
             for v in (0, 1):
                 t = first(
-                    n, lambda do, r: do in ('prove', 'guard') and bool(r['want']) != bool(v) or do == 'touch' and not v
+                    n,
+                    lambda do, r: do in ('prove', 'guard')
+                    and bool(r['want']) != bool(v)
+                    or do in ('touch', 'press')
+                    and not v,
                 )
                 if (
                     t is None
@@ -840,6 +849,19 @@ def more_motors(film):
     def empty(rig):
         rig.w.stuck['Air pressure'] = 6.5
 
+    def springs(k, where):
+        # before the plate or the pin comes down, and the thickness while it is on its way
+        t, n = used(f'{k} spring switch', ('press',)) - 6.0, [f'{k} spring switch']
+        high = lambda mm: lambda rig: setattr(rig.w, 'thick', mm)
+        soft = lambda v: lambda rig: rig.w.soft.update({k: v})
+        out = [
+            (f'something 2 mm high lies on the {where}', high(2.0), t, n),
+            (f'the work on the {where} is 0.35 mm too low', high(-0.35), t, n),
+            (f'nothing lies on the {where}', lambda rig: rig.w.gone.add('stack'), t, n),
+            (f'the springs under the {where} have lost their load', soft(0.0), t, n),
+        ]
+        return out + [(f'the springs under the {where} carry only half', soft(0.5), t, n)]
+
     def freeze(rig):
         """The drives of the head get no new places any more and do not say so: no lag, no fault."""
         D, old = [rig.w.axis[a]['drives'][0] for a in ('cut/Cut X', 'cut/Cut Y')], rig.B.move
@@ -869,6 +891,8 @@ def more_motors(film):
             film.end * 0.5,
             ['Oven'],
         ),
+        *springs('Press', 'press'),
+        *springs('Join', 'joining table'),
     ]
 
 

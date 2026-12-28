@@ -1,0 +1,4 @@
+cell,module,type,bus,address,channel,direction,kind,device,signal,reason
+Motors,M7,DIO8,RS485 line 1,7,6,in,di,Press spring switch,1 when the springs under the press have given way by 0.25 mm,the drawings of the motor cell bring the springs and their switch
+Motors,M7,DIO8,RS485 line 1,7,7,in,di,Join spring switch,1 when the springs under the joining table have given way by 0.2 mm,the drawings of the motor cell bring the springs and their switch
+Motors,M8,AI8,RS485 line 1,8,1,in,ai,Load cell,"force, 0.5 to 4.5 V",a button that sends volts takes the place of the load cell with a module whose registers nobody knows

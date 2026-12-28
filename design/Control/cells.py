@@ -8,7 +8,7 @@ Data: cells/<Cell>.json, written by build_cells.py. Nothing about a cell stands 
 Never yet run on hardware. Tests: test_cells.py with the simulated hardware of simcell.py.
 """
 
-import ast, functools, json, math, operator, pathlib, re, sys, collections as C
+import ast, csv, functools, json, math, operator, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -31,6 +31,21 @@ BLINK = 0.15  # s: a watched signal may be wrong for so long before it counts
 WIRE = 3600.0, 20800.0  # uA: outside of these the wire of an analog sensor is broken or shorted
 LIFT_S = 0.6
 WHOLE = ('person', 'ask', 'stay')  # orders that wait for somebody and have no time limit
+
+
+rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
+
+
+def coming(cell):
+    """Channels that the program already uses and the wire list does not have yet, with the reason. A cell with one of them does not start on hardware."""
+    return [r for r in rd(H / 'cells/coming.csv') if r['cell'] == cell]
+
+
+def channels(cell):
+    """The wire list of a cell with what is still to come. A device of coming.csv takes the place of the one with the same name."""
+    new = coming(cell)
+    old = rd(H.parent / cell / 'electrical/channels.csv')
+    return [r for r in old if r['device'] not in {q['device'] for q in new}] + [{k: q[k] for k in old[0]} for q in new]
 
 
 class Table(dict):
@@ -321,7 +336,7 @@ def between(q, name):
 
 
 # --- from played rows to moves and orders ---
-CHANGE = ('feed', 'time', 'turns', 'lift')
+CHANGE = ('feed', 'time', 'turns', 'lift', 'short')
 
 
 class Maker:
@@ -421,6 +436,10 @@ class Maker:
             n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
             a, b = s.moved[n]
             return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, reach=v, low=lo, high=hi, say=s.say(r, q))]
+        if d == 'press':
+            n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
+            a, b = s.moved[n]
+            return [dict(do=d, what=X, axis=n, way=1 if b > a else -1, short=s.held_back, reach=v, more=hi, say=s.say(r, q), early=s.say(dict(name=X), q, 0))]  # fmt: skip
         if d in ('measure', 'verdict', 'same'):
             return [dict(do=d, what=X, value=v, say=s.say(r, q))]
         if d == 'wait':
@@ -467,6 +486,12 @@ class Maker:
                 to[n] = s.at[n] + 360.0 * v
             elif r['do'] == 'lift':
                 m['lift'] = [n, v]
+            elif (
+                r['do'] == 'short'
+            ):  # stops so far before the played place. The rest is for the order that feels its way
+                n = max(s.moved, key=lambda n: abs(s.moved[n][1] - s.moved[n][0]))
+                to[n] -= math.copysign(v, to[n] - s.at[n])
+                s.held_back = v
             else:
                 m[r['do']] = v
         if way is None:
@@ -733,6 +758,10 @@ class Unit(R.Machine):
             q.get('range') == 'volt'
         ):  # mV, 0 to 5 V for the whole range. A broken wire shows 0, so the lowest good value has to be higher
             return u / 5000 * full if u < 5400 else None
+        if (
+            q.get('range') == 'button'
+        ):  # a force button with its own amplifier: 0.5 V without a load, 4.5 V at its full range
+            return (u - 500) / 4000 * full if 300 <= u <= 4700 else None
         if q.get('range') == 'mA':
             return u / 1000  # mV at the resistor of 1 kohm
         if not WIRE[0] <= u <= WIRE[1]:
@@ -949,6 +978,37 @@ class Unit(R.Machine):
         s.seek = True
         return False
 
+    def _press(s, r, new):
+        """Presses on springs that stand under load: slowly on until their switch comes, then a little further. Where that has to happen is counted from the place where the work begins.
+        So a missing sheet and something that lies in between are noticed. give: how far the press itself bends until then, from the bench test.
+        """
+        n = r['axis']
+        if new and not s.moving:
+            a = s.cfg['axes'][n]
+            at = round(s.bus.position(a['drives'][0]) / a['per_mm'], 3)
+            if s.re or abs(at - s.goal[n]) > 0.1:
+                s.goal[n] = at
+        z, on = s.goal[n], s.sees(r['what'])
+        give = getattr(s.bus, 'cal', {}).get('give', {}).get(r['what'], 0.0)
+        far = r['way'] * (z - s.planned(s.job, s.k)[n]) - r['short'] - give
+        if s.nominal is None:
+            s.nominal = dict(got=None)
+            if on and s.re is None:
+                return s.fail(dict(r, say=r['early']))
+            if on:
+                return True  # after a stop: the screw and the brake have kept the springs down
+        q = s.nominal
+        if q['got'] is None and on:
+            q['got'] = far
+            s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=round(far, 3), ok=True)
+        end = r['reach'] if q['got'] is None else min(q['got'] + r['more'], r['reach'] + r['more'])
+        if far < end - 1e-6:
+            step = 0.03 if q['got'] is None else r['more']
+            s._go({n: z + r['way'] * min(step, end - far)}, 0.2)
+            s.seek = True
+            return False
+        return True if on else s.fail(r)
+
     def _measure(s, r, new):
         """The last two touches of a bore. Both go the same amount too far when the bore is too large."""
         if len(s.marks) >= 2:
@@ -1009,7 +1069,7 @@ class Unit(R.Machine):
                     dial[r['what']] = r['value']
                 elif r['do'] == 'guard':
                     guard[r['what']] = r
-                elif r['do'] == 'squeeze':
+                elif r['do'] in ('squeeze', 'press'):
                     s.pressed[r['what']] = r
                 elif r['do'] == 'free':
                     guard.pop(r['what'], None)

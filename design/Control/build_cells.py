@@ -15,7 +15,7 @@ import csv, importlib, io, json, math, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import loops as cable, turn
+import cells, loops as cable, turn
 
 D = H.parent
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
@@ -36,7 +36,8 @@ class Tables:
         s.moves = rd(p / 'data/moves.csv')
         s.values = {r['name']: float(r['value']) for r in rd(p / 'inputs/process.csv')}
         s.devices = rd(p / 'electrical/devices.csv')
-        s.channels = rd(p / 'electrical/channels.csv')
+        s.channels = cells.channels(cell)
+        s.coming, s.listed = cells.coming(cell), rd(p / 'electrical/channels.csv')
         s.wires = rd(p / 'electrical/wires.csv')
         own = lambda f: [r for r in rd(H / 'cells' / f) if r['cell'] in (cell, '*')]
         s.how, s.signals, s.steps, s.links, s.left = map(own, ('axes.csv', 'signals.csv', 'steps.csv', 'links.csv', 'left.csv'))  # fmt: skip
@@ -140,6 +141,8 @@ def axes(t):
 def span(c):
     """What the module shows for this channel. Words of channels.csv. Only 4 to 20 mA shows a broken wire. Where the list names no range, 4 to 20 mA is assumed."""
     s = c['signal']
+    if '0.5 to 4.5 V' in s:
+        return 'button'  # in: a force button. Outside of these volts its wire is broken
     if re.search(r'\b0 to \d+ V\b', s):
         return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: a resistor makes the volts from 0 to 20 mA
     return 'mA' if s.endswith(' mA') and '4 to 20' not in s else '4-20'
@@ -205,6 +208,14 @@ def signals(t):
         t.wrong(
             'process.csv wants a beam that stands still noticed sooner than cells.py does it (1 s, and the round of the module)'
         )
+    have = {(r['device'], r['type'], r['kind']) for r in t.listed}
+    for r in t.coming:
+        if (r['device'], r['type'], r['kind']) in have:
+            t.wrong(f"the wire list has {r['device']} now: take it out of cells/coming.csv")
+    taken = C.Counter((r['module'], r['channel'], r['direction']) for r in t.channels)
+    for k, v in taken.items():
+        if v > 1:
+            t.wrong(f'two devices hang on channel {k[1]} of {k[0]}')
     left = {r['channel'] for r in t.left}
     for n in ch:
         if n not in out and n not in left and ch[n]['device'] not in axis:
@@ -567,7 +578,7 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'keep', 'free', 'verdict', 'watch') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'keep', 'free', 'verdict', 'watch') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
@@ -716,6 +727,8 @@ def test():
     drop = lambda L, **k: L.remove(row(L, **k))
     F = [
         ('a signal gets another name in the wiring', 'Gauge', lambda t: row(t.channels, device='Suction switch').update(device='Air switch')),
+        ('the wire list has caught up with coming.csv', 'Motors', lambda t: t.listed.extend(dict(r) for r in t.coming)),
+        ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update(channel='6')),
         ('an output is wired where an input should be', 'Mill', lambda t: row(t.channels, device='Tool setter').update(kind='do')),
         ('a channel that nobody uses and nobody explains', 'Lathe', lambda t: drop(t.left, channel='Touch probe')),
         ('a reason for a channel that is not there', 'Gauge', lambda t: row(t.left, channel='Camera').update(channel='Kamera')),
