@@ -190,7 +190,7 @@ class Reach:
         """Rivets go in last and hold their two sheets together from then on. Their closed ends do not pass the holes again."""
         head = next(q for q in p.add if q.r > 3)
         stem = next(q for q in p.add if q.r < 2)
-        s.rivets[i] = stem.k, 1 if head.c[stem.k] > stem.c[stem.k] else -1
+        s.rivets[i] = [(stem.k, 1 if head.c[stem.k] > stem.c[stem.k] else -1), 0]  # side of the heads, its own sheets
         o = [v for v in range(3) if v != stem.k]
         for j, b in enumerate(s.P):
             if (
@@ -207,6 +207,7 @@ class Reach:
                 )
             ):
                 continue
+            s.rivets[i][1] |= 1 << j
             for d in WAYS:
                 s.stop[i][d] |= 1 << j
                 s.stop[j][d] |= 1 << i
@@ -412,8 +413,10 @@ def order(cell):
     why = {}  # screw that no key reaches: the parts in its way, and what keeps those from coming later
 
     def way_out(g, rest):
-        if len(g) == 1 and g[0] in R.rivets:  # drilled open from the side of the heads
-            return R.rivets[g[0]]
+        if len(g) == 1 and g[0] in R.rivets:
+            # drilled open from the side of the heads, if nothing but its own sheets is there
+            d, sheets = R.rivets[g[0]]
+            return None if R.stop[g[0]][d] & rest & ~sheets else d
         return next((d for d in WAYS if not any(R.stop[i][d] & rest for i in g)), None)
 
     def strands(g, G, of, J, met, m):
