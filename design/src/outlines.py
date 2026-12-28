@@ -504,6 +504,13 @@ def one(job):
         fill = []
         rows = []
         bores = []
+        pair = (
+            given if isinstance(given, tuple) else None
+        )  # pocket for two bearings: size, depth in the solid, depth to mill
+        if pair:
+            note.append(
+                f'pocket dia {f(pair[0])}: measure the two bearings first and mill it 0.05 less deep than both, {f(pair[2])} in the program'
+            )
         for k, *p, d, dep, thr in hs:
             k = 'xyz'.index(k)
             ends = [  # fits on the same line that close this bore on both sides: no outline can reach it
@@ -532,6 +539,11 @@ def one(job):
             n[k] = 1
             fill.append(Part.makeCylinder(d / 2 + 0.01, dep, V(*q), V(*n)))
             real, pin = seat(d) or d if d > P.BORE else CORE.get(d, PIN.get(d, d)), d in PIN
+            held = (
+                pair and not thr and (real, round(dep, 2)) == pair[:2]
+            )  # the cover has to press on the bearings, not on the block
+            if held:
+                dep, pair = pair[2], None
             M = None if pin or d > P.BORE else TAP.get(real)
             rows.append(
                 dict(
@@ -555,6 +567,8 @@ def one(job):
                     joint=f'{key} {d}',
                 )
             )
+        if pair:
+            bad.append(f'no pocket dia {f(pair[0])} x {f(pair[1])} for the two bearings')
         S = s.fuse(fill) if fill else s
         S = S.common(Part.makeBox(*L3))
         S = S.removeSplitter()
@@ -826,12 +840,13 @@ def jobs():
         )
     for r in rd(H / 'Stages/stageparts.csv'):
         if r['role'] not in SKIP:
+            m = re.search(r'pocket ([\d.]+) H6 x ([\d.]+) mm.*0\.05 mm less deep', r['note'])
             J.append(
                 (
                     r['name'],
                     f"Stages/made/{r['name']}.step",
                     'S275J' if 'steel' in r['note'][:14] else 'EN AW',
-                    None,
+                    (float(m[1]), float(m[2]), round(float(m[2]) - 0.05, 2)) if m else None,
                     [],
                 )
             )
