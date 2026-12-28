@@ -1,0 +1,4 @@
+cell,part,by,way,hole,count,screw,holes_in,into,free,behind,measure
+Linear,Base,floor,holes,,6,M5,,,,,
+Linear,Stud*,Carriage,none,thread,,,,,,,
+Linear,Stud nut*,Eccentric stud*,none,thread,,,,,,,

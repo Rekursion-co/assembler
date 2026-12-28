@@ -8,11 +8,11 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 121 places that do not work yet or need a decision, each with a proposal |
+| 1 | [open_points.csv](open_points.csv) | 120 places that do not work yet or need a decision, each with a proposal |
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 123 made parts, 1,114 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 106 sheets for 123 parts, equal parts share one (107 pages) |
 | 4 | [holes.csv](holes.csv) | The 769 holes and bores to make, and 294 that the bought parts must have |
-| 5 | [inspection.csv](inspection.csv) | 65 sizes to measure, with limits and tool |
+| 5 | [inspection.csv](inspection.csv) | 64 sizes to measure, with limits and tool |
 | 6 | [sequence.csv](sequence.csv) | 280 steps to put 251 parts together, with screws, torque and key |
 
 All places are measured in mm from the lowest corner of the part, as it stands in the cell: x along the aisle, y across it, z up.
@@ -30,7 +30,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 86 points have to be settled before parts are ordered (weight 2), 35 are worth a look (weight 3).
+- 85 points have to be settled before parts are ordered (weight 2), 35 are worth a look (weight 3).
 - A key reaches every screw in the order of the sequence.
 - 56 fixings exist in words only, such as "two M4". Their holes are on no sheet.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.

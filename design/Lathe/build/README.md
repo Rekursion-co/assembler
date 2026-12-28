@@ -8,7 +8,7 @@ All files here are written by `python design/src/cellsheets.py` and read back by
 
 | | File | What it is for |
 |---:|---|---|
-| 1 | [open_points.csv](open_points.csv) | 77 places that do not work yet or need a decision, each with a proposal |
+| 1 | [open_points.csv](open_points.csv) | 76 places that do not work yet or need a decision, each with a proposal |
 | 2 | [cut_list.csv](cut_list.csv) | Raw stock for 79 made parts, 255 kg to buy, and who makes them |
 | 3 | [drawings.pdf](drawings.pdf) | 70 sheets for 79 parts, equal parts share one (70 pages) |
 | 4 | [holes.csv](holes.csv) | The 608 holes and bores to make, and 232 that the bought parts must have |
@@ -30,7 +30,7 @@ All places are measured in mm from the lowest corner of the part, as it stands i
 ## Still open
 
 - **0 points stop the making or the assembly** (weight 1).
-- 55 points have to be settled before parts are ordered (weight 2), 22 are worth a look (weight 3).
+- 54 points have to be settled before parts are ordered (weight 2), 22 are worth a look (weight 3).
 - A key reaches every screw in the order of the sequence.
 - 38 fixings exist in words only, such as "two M4". Their holes are on no sheet.
 - Threads in bought parts are taken from the screws. Compare them with the maker's sheet before ordering.

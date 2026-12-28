@@ -7,58 +7,58 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 6,1,Base,1,make,37,7,5,+z,5.5,3,yes,clearance,,,,15,Motor block
 7,1,Base,1,make,37,53,0,+z,10,5,no,counterbore,,,,16,Motor block
 8,1,Base,1,make,37,53,5,+z,5.5,3,yes,clearance,,,,16,Motor block
-9,1,Base,1,make,55,2.4,0,+z,6.5,3.4,no,counterbore,,,,1,Way left
-10,1,Base,1,make,55,2.4,3.4,+z,3.4,4.6,yes,clearance,,,,1,Way left
-11,1,Base,1,make,55,57.6,0,+z,6.5,3.4,no,counterbore,,,,7,Way right
-12,1,Base,1,make,55,57.6,3.4,+z,3.4,4.6,yes,clearance,,,,7,Way right
+9,1,Base,1,make,55,2.5,0,+z,6.5,3.4,no,counterbore,,,,1,Way left
+10,1,Base,1,make,55,2.5,3.4,+z,3.4,4.6,yes,clearance,,,,1,Way left
+11,1,Base,1,make,55,57.5,0,+z,6.5,3.4,no,counterbore,,,,7,Way right
+12,1,Base,1,make,55,57.5,3.4,+z,3.4,4.6,yes,clearance,,,,7,Way right
 13,1,Base,1,make,85,15,0,+z,5.5,2.8,no,bore,,,,,
 14,1,Base,1,make,85,15,2.8,+z,9.5,5.2,no,bore,,,,,
 15,1,Base,1,make,85,45,0,+z,5.5,2.8,no,bore,,,,,
 16,1,Base,1,make,85,45,2.8,+z,9.5,5.2,no,bore,,,,,
-17,1,Base,1,make,108.6,2.4,0,+z,6.5,3.4,no,counterbore,,,,2,Way left
-18,1,Base,1,make,108.6,2.4,3.4,+z,3.4,4.6,yes,clearance,,,,2,Way left
-19,1,Base,1,make,108.6,57.6,0,+z,6.5,3.4,no,counterbore,,,,8,Way right
-20,1,Base,1,make,108.6,57.6,3.4,+z,3.4,4.6,yes,clearance,,,,8,Way right
-21,1,Base,1,make,162.2,2.4,0,+z,6.5,3.4,no,counterbore,,,,3,Way left
-22,1,Base,1,make,162.2,2.4,3.4,+z,3.4,4.6,yes,clearance,,,,3,Way left
-23,1,Base,1,make,162.2,57.6,0,+z,6.5,3.4,no,counterbore,,,,9,Way right
-24,1,Base,1,make,162.2,57.6,3.4,+z,3.4,4.6,yes,clearance,,,,9,Way right
+17,1,Base,1,make,108.6,2.5,0,+z,6.5,3.4,no,counterbore,,,,2,Way left
+18,1,Base,1,make,108.6,2.5,3.4,+z,3.4,4.6,yes,clearance,,,,2,Way left
+19,1,Base,1,make,108.6,57.5,0,+z,6.5,3.4,no,counterbore,,,,8,Way right
+20,1,Base,1,make,108.6,57.5,3.4,+z,3.4,4.6,yes,clearance,,,,8,Way right
+21,1,Base,1,make,162.2,2.5,0,+z,6.5,3.4,no,counterbore,,,,3,Way left
+22,1,Base,1,make,162.2,2.5,3.4,+z,3.4,4.6,yes,clearance,,,,3,Way left
+23,1,Base,1,make,162.2,57.5,0,+z,6.5,3.4,no,counterbore,,,,9,Way right
+24,1,Base,1,make,162.2,57.5,3.4,+z,3.4,4.6,yes,clearance,,,,9,Way right
 25,1,Base,1,make,185,15,0,+z,5.5,2.8,no,bore,,,,,
 26,1,Base,1,make,185,15,2.8,+z,9.5,5.2,no,bore,,,,,
 27,1,Base,1,make,185,45,0,+z,5.5,2.8,no,bore,,,,,
 28,1,Base,1,make,185,45,2.8,+z,9.5,5.2,no,bore,,,,,
-29,1,Base,1,make,215.8,2.4,0,+z,6.5,3.4,no,counterbore,,,,4,Way left
-30,1,Base,1,make,215.8,2.4,3.4,+z,3.4,4.6,yes,clearance,,,,4,Way left
-31,1,Base,1,make,215.8,57.6,0,+z,6.5,3.4,no,counterbore,,,,10,Way right
-32,1,Base,1,make,215.8,57.6,3.4,+z,3.4,4.6,yes,clearance,,,,10,Way right
-33,1,Base,1,make,269.4,2.4,0,+z,6.5,3.4,no,counterbore,,,,5,Way left
-34,1,Base,1,make,269.4,2.4,3.4,+z,3.4,4.6,yes,clearance,,,,5,Way left
-35,1,Base,1,make,269.4,57.6,0,+z,6.5,3.4,no,counterbore,,,,11,Way right
-36,1,Base,1,make,269.4,57.6,3.4,+z,3.4,4.6,yes,clearance,,,,11,Way right
+29,1,Base,1,make,215.8,2.5,0,+z,6.5,3.4,no,counterbore,,,,4,Way left
+30,1,Base,1,make,215.8,2.5,3.4,+z,3.4,4.6,yes,clearance,,,,4,Way left
+31,1,Base,1,make,215.8,57.5,0,+z,6.5,3.4,no,counterbore,,,,10,Way right
+32,1,Base,1,make,215.8,57.5,3.4,+z,3.4,4.6,yes,clearance,,,,10,Way right
+33,1,Base,1,make,269.4,2.5,0,+z,6.5,3.4,no,counterbore,,,,5,Way left
+34,1,Base,1,make,269.4,2.5,3.4,+z,3.4,4.6,yes,clearance,,,,5,Way left
+35,1,Base,1,make,269.4,57.5,0,+z,6.5,3.4,no,counterbore,,,,11,Way right
+36,1,Base,1,make,269.4,57.5,3.4,+z,3.4,4.6,yes,clearance,,,,11,Way right
 37,1,Base,1,make,285,15,0,+z,5.5,2.8,no,bore,,,,,
 38,1,Base,1,make,285,15,2.8,+z,9.5,5.2,no,bore,,,,,
 39,1,Base,1,make,285,45,0,+z,5.5,2.8,no,bore,,,,,
 40,1,Base,1,make,285,45,2.8,+z,9.5,5.2,no,bore,,,,,
-41,1,Base,1,make,323,2.4,0,+z,6.5,3.4,no,counterbore,,,,6,Way left
-42,1,Base,1,make,323,2.4,3.4,+z,3.4,4.6,yes,clearance,,,,6,Way left
-43,1,Base,1,make,323,57.6,0,+z,6.5,3.4,no,counterbore,,,,12,Way right
-44,1,Base,1,make,323,57.6,3.4,+z,3.4,4.6,yes,clearance,,,,12,Way right
+41,1,Base,1,make,323,2.5,0,+z,6.5,3.4,no,counterbore,,,,6,Way left
+42,1,Base,1,make,323,2.5,3.4,+z,3.4,4.6,yes,clearance,,,,6,Way left
+43,1,Base,1,make,323,57.5,0,+z,6.5,3.4,no,counterbore,,,,12,Way right
+44,1,Base,1,make,323,57.5,3.4,+z,3.4,4.6,yes,clearance,,,,12,Way right
 45,1,Base,1,make,340,8,0,+z,10,5,no,counterbore,,,,20,End block
 46,1,Base,1,make,340,8,5,+z,5.5,3,yes,clearance,,,,20,End block
 47,1,Base,1,make,340,52,0,+z,10,5,no,counterbore,,,,21,End block
 48,1,Base,1,make,340,52,5,+z,5.5,3,yes,clearance,,,,21,End block
-49,2,Way left,2,make,8,2.4,0,+z,2.5,10,yes,thread,M3,10,,1,Base
-50,2,Way left,2,make,61.6,2.4,0,+z,2.5,10,yes,thread,M3,10,,2,Base
-51,2,Way left,2,make,115.2,2.4,0,+z,2.5,10,yes,thread,M3,10,,3,Base
-52,2,Way left,2,make,168.8,2.4,0,+z,2.5,10,yes,thread,M3,10,,4,Base
-53,2,Way left,2,make,222.4,2.4,0,+z,2.5,10,yes,thread,M3,10,,5,Base
-54,2,Way left,2,make,276,2.4,0,+z,2.5,10,yes,thread,M3,10,,6,Base
-55,3,Way right,3,make,8,5.1,0,+z,2.5,10,yes,thread,M3,10,,7,Base
-56,3,Way right,3,make,61.6,5.1,0,+z,2.5,10,yes,thread,M3,10,,8,Base
-57,3,Way right,3,make,115.2,5.1,0,+z,2.5,10,yes,thread,M3,10,,9,Base
-58,3,Way right,3,make,168.8,5.1,0,+z,2.5,10,yes,thread,M3,10,,10,Base
-59,3,Way right,3,make,222.4,5.1,0,+z,2.5,10,yes,thread,M3,10,,11,Base
-60,3,Way right,3,make,276,5.1,0,+z,2.5,10,yes,thread,M3,10,,12,Base
+49,2,Way left,2,make,8,2.5,0,+z,2.5,10,yes,thread,M3,10,,1,Base
+50,2,Way left,2,make,61.6,2.5,0,+z,2.5,10,yes,thread,M3,10,,2,Base
+51,2,Way left,2,make,115.2,2.5,0,+z,2.5,10,yes,thread,M3,10,,3,Base
+52,2,Way left,2,make,168.8,2.5,0,+z,2.5,10,yes,thread,M3,10,,4,Base
+53,2,Way left,2,make,222.4,2.5,0,+z,2.5,10,yes,thread,M3,10,,5,Base
+54,2,Way left,2,make,276,2.5,0,+z,2.5,10,yes,thread,M3,10,,6,Base
+55,3,Way right,3,make,8,5,0,+z,2.5,10,yes,thread,M3,10,,7,Base
+56,3,Way right,3,make,61.6,5,0,+z,2.5,10,yes,thread,M3,10,,8,Base
+57,3,Way right,3,make,115.2,5,0,+z,2.5,10,yes,thread,M3,10,,9,Base
+58,3,Way right,3,make,168.8,5,0,+z,2.5,10,yes,thread,M3,10,,10,Base
+59,3,Way right,3,make,222.4,5,0,+z,2.5,10,yes,thread,M3,10,,11,Base
+60,3,Way right,3,make,276,5,0,+z,2.5,10,yes,thread,M3,10,,12,Base
 61,4,Motor block,4,make,0,30,15,+x,28,33,no,bore,,,,,
 62,4,Motor block,4,make,33,30,15,+x,13,1,no,bore,,,,,groove for Ring
 63,4,Motor block,4,make,34,30,15,+x,16,11,no,bore,,,N7,,Screw bearing
@@ -84,14 +84,14 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 83,13,Carriage,9,make,21,22,12,+x,16,28,no,bore,,,,,Nut
 84,13,Carriage,9,make,49,22,12,+x,16,0.5,no,bore,,,,,Nut
 85,13,Carriage,9,make,49.5,22,12,+x,11.4,20.5,no,bore,,,,,"free for Screw, 1.4 play"
-86,13,Carriage,9,make,10,7,7.6,+z,5,13.4,no,bore,,,H7,,Stud
+86,13,Carriage,9,make,10,7,7.6,+z,5,13.4,no,bore,M5,13.4,,,Stud
 87,13,Carriage,9,make,10,37,7.6,+z,7,19.4,no,bore,,,H7,,Eccentric stud
 88,13,Carriage,9,make,10,37,27,+z,13,6.5,no,bore,,,,,"free for Stud nut, 2 play"
 89,13,Carriage,9,make,20,7,23,+z,4.2,10.5,no,bore,,,,,
 90,13,Carriage,9,make,20,37,23,+z,4.2,10.5,no,bore,,,,,
 91,13,Carriage,9,make,50,7,23,+z,4.2,10.5,no,bore,,,,,
 92,13,Carriage,9,make,50,37,23,+z,4.2,10.5,no,bore,,,,,
-93,13,Carriage,9,make,60,7,7.6,+z,5,13.4,no,bore,,,H7,,Stud 2
+93,13,Carriage,9,make,60,7,7.6,+z,5,13.4,no,bore,M5,13.4,,,Stud 2
 94,13,Carriage,9,make,60,37,7.6,+z,7,19.4,no,bore,,,H7,,Eccentric stud 2
 95,13,Carriage,9,make,60,37,27,+z,13,6.5,no,bore,,,,,"free for Stud nut 2, 2 play"
 96,14,Nut,10,make,0,8,8,+x,10,29,yes,bore,,,G7,,Screw
@@ -119,7 +119,7 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 118,21,Wheel 2,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 4
 119,21,Wheel 2,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 4
 120,24,Spacer 2,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Eccentric stud
-121,25,Stud nut,15,make,5.5,5.5,0,+z,7,3,yes,bore,,,H7,,Eccentric stud
+121,25,Stud nut,15,make,5.5,5.5,0,+z,7,3,yes,bore,M6 x 0.75,3,,,Eccentric stud
 122,27,Wheel 3,12,make,9.5,9.5,0,+z,10,1.9,no,bore,,,N7,,Wheel bearing 5
 123,27,Wheel 3,12,make,9.5,9.5,1.9,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
 124,27,Wheel 3,12,make,9.5,9.5,2.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 5
@@ -144,4 +144,4 @@ no,part_no,part,page,who,x,y,z,way,dia,depth,through,kind,thread,thread_mm,fit,s
 143,32,Wheel 4,12,make,9.5,9.5,7.4,+z,10,0.5,no,bore,,,N7,,Wheel bearing 8
 144,32,Wheel 4,12,make,9.5,9.5,7.9,+z,10,1.9,no,bore,,,N7,,Wheel bearing 8
 145,35,Spacer 4,13,make,4,4,0,+z,6,2.2,yes,bore,,,H7,,Eccentric stud 2
-146,36,Stud nut 2,15,make,5.5,5.5,0,+z,7,3,yes,bore,,,H7,,Eccentric stud 2
+146,36,Stud nut 2,15,make,5.5,5.5,0,+z,7,3,yes,bore,M6 x 0.75,3,,,Eccentric stud 2

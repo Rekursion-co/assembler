@@ -41,7 +41,10 @@ def way(c, base, name, s, x0, x1):
         x = x0 + 8 + (x1 - x0 - 16) * k / (n - 1)
         if min(abs(x - h) for h in range(85, int(LONG) + 35, 100)) < 9:
             x += 11  # beside the screw that holds the unit
-        c.screw('M3', 12, (x, s * 27.6, 0), (0, 0, 1), [base, w], sink=3.4)
+        c.screw('M3', 12, (x, s * 27.5, 0), (0, 0, 1), [base, w], sink=3.4)
+        c.names[base]['cut'].append(
+            box(x - 3.25, x + 3.25, *sorted((s * 27.5, s * 32)), -1, 3.4)
+        )  # the pocket is a slot from the side
     return w
 
 
@@ -66,10 +69,10 @@ def wheel(c, car, x, s, turned):
     c.hold(t, m, 'pushed on')
     if turned:
         n = c.add('Stud nut', g, rod('z', x, y, 5.5, 38, 41, 3.5), 'turn', HARD)
-        c.hold(n, m, 'thread')
+        c.hold(n, m, 'thread M6 x 0.75, turned until the preload is right, then a drop of thread lock of low strength')
         c.hold(m, car, 'clamped by its nut')
     else:
-        c.hold(m, car, 'thread M5, 12 mm deep')
+        c.hold(m, car, 'thread M5, 12 mm deep, 3 Nm and thread lock of medium strength')
 
 
 def build(nominal=LONG):
