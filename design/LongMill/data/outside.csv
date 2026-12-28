@@ -1,22 +1,22 @@
 counted,taken_by,what,jobs,hours_there
 timed programs only,mill cell,drilled parts,284,7.7
-timed programs only,mill cell,jobs of the study,1094,62.5
-timed programs only,mill cell,outlined parts,1150,276.1
-timed programs only,long mill,drilled parts,169,41.2
-timed programs only,long mill,jobs of the study,949,158.9
-timed programs only,long mill,outlined parts,199,319.6
-timed programs only,neither,drilled parts,118,7.2
-timed programs only,neither,jobs of the study,873,174.6
-timed programs only,neither,outlined parts,466,158.0
-timed programs only,neither,welded bases,84,64.1
-and jobs without a program,mill cell,drilled parts,284,7.6
-and jobs without a program,mill cell,jobs of the study,1535,155.2
-and jobs without a program,mill cell,outlined parts,1543,407.1
-and jobs without a program,long mill,drilled parts,169,46.1
-and jobs without a program,long mill,jobs of the study,1204,247.2
-and jobs without a program,long mill,outlined parts,200,300.8
-and jobs without a program,long mill,welded bases,48,66.7
-and jobs without a program,neither,drilled parts,118,7.3
-and jobs without a program,neither,jobs of the study,187,15.5
-and jobs without a program,neither,outlined parts,67,67.3
-and jobs without a program,neither,welded bases,36,26.2
+timed programs only,mill cell,jobs of the study,1100,56.3
+timed programs only,mill cell,outlined parts,1147,282.9
+timed programs only,long mill,drilled parts,178,42.1
+timed programs only,long mill,jobs of the study,982,164.8
+timed programs only,long mill,outlined parts,211,346.0
+timed programs only,neither,drilled parts,109,5.2
+timed programs only,neither,jobs of the study,825,145.6
+timed programs only,neither,outlined parts,452,145.6
+timed programs only,neither,welded bases,80,62.8
+and jobs without a program,mill cell,drilled parts,284,7.8
+and jobs without a program,mill cell,jobs of the study,1542,162.3
+and jobs without a program,mill cell,outlined parts,1538,372.3
+and jobs without a program,long mill,drilled parts,178,46.8
+and jobs without a program,long mill,jobs of the study,1249,252.9
+and jobs without a program,long mill,outlined parts,205,310.7
+and jobs without a program,long mill,welded bases,80,136.2
+and jobs without a program,neither,drilled parts,109,5.2
+and jobs without a program,neither,jobs of the study,145,8.7
+and jobs without a program,neither,outlined parts,62,68.1
+and jobs without a program,neither,welded bases,4,2.5

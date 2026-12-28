@@ -32,10 +32,10 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 
 | Question | Answer |
 |---|---|
-| How many parts can it make? | 1,141 pieces, on top of the 1,889 of the mill cell. 65 are left. Tubes of the frame count here, which have holes but no program |
-| How long does it take for one line? | 20 days, day and night, if one machine does it all. 335 hours of that are cutting. Jobs that have no program yet come on top, so a line needs two machines |
-| Does anything collide? | No, in 4,672 moves with every cutter, the largest blanks, all angle heads and a bar of 3 m |
-| Do its programs cut the right shape? | Yes, in all 241 outline programs of the plan, checked by a second reader. The drilling programs are only timed, not converted |
+| How many parts can it make? | 1,146 pieces, on top of the 1,890 of the mill cell. 64 are left. Tubes of the frame count here, which have holes but no program |
+| How long does it take for one line? | 20 days, day and night, if one machine does it all. 347 hours of that are cutting. Jobs that have no program yet come on top, so a line needs two machines |
+| Does anything collide? | No, in 4,695 moves with every cutter, the largest blanks, all angle heads and a bar of 3 m |
+| Do its programs cut the right shape? | Yes, in all 241 outline programs of the plan, checked by a second reader. The drilling programs are only timed. The converter of the mill cell writes and proves such programs, but has not run for this mill yet |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping. At its softest place 2.2 N push the cutter aside by a thousandth of a millimetre |
 | How exact is it? | Inside the general tolerance (ISO 2768-m), with little reserve on the smallest sizes. Errors over 2 m are only estimated |
 | What does it cost? | About US$21,600 with freight and 20 % reserve |
@@ -46,16 +46,16 @@ Calculated with the plan of the whole line, 60 times each, with breakdowns and s
 
 | Machines | Days, 19 times of 20 | Machinist | Pay |
 |---|---|---|---|
-| Three used mills, as planned today | 28.3 | 494 h | US$195,200 |
-| Mill cell and two used mills | 26.8 | 447 h | US$188,700 |
-| Mill cell, long mill and one used mill | 27.8 | 480 h | US$192,100 |
-| Mill cell and long mill | 39.7 | 257 h | US$239,700 |
-| **Two mill cells and two long mills** | 26.5 | 148 h | US$185,000 |
+| Three used mills, as planned today | 27.8 | 497 h | US$195,800 |
+| Mill cell and two used mills | 27.3 | 451 h | US$189,300 |
+| Mill cell, long mill and one used mill | 27.9 | 476 h | US$193,500 |
+| Mill cell and long mill | 39.6 | 259 h | US$245,600 |
+| **Two mill cells and two long mills** | 27.3 | 148 h | US$186,300 |
 
 - **In the second row the pay is a little lower than on the page of the mill cell.** Here the cell also takes small jobs without a program, as in the rows below it.
 - **One of each is not enough.** Without a used mill it takes two mill cells and two long mills.
 - **Pay hardly changes.** The machinist only comes by day, but more helpers load the machines. That is tight: the lathe alone runs for about 135 hours, and the same person sets up the mills.
-- **291 parts still come from a milling shop**, about 70 hours of work or US$5,300 for each line (guess: US$75 an hour). They are too wide, or have slots that no cutter reaches ([F158](../../planning/findings.csv)).
+- **285 parts still come from a milling shop**, about 70 hours of work or US$5,300 for each line (guess: US$75 an hour). They are too wide, or have slots that no cutter reaches ([F158](../../planning/findings.csv)).
 - **The table still counts a used lathe.** The [lathe cell](../Lathe/README.md) is drawn to replace that one. With it a workshop would need no used machine tool any more.
 - **With gauge cell and axis cell as well**, pay falls to US$175,400, and six people are ready after 27.5 days. Table: [all_cells.csv](../data/all_cells.csv). The lathe cell is still missing in that sum.
 - **The first line keeps its used mills.** Somebody has to make the first long mill, and trials P26 to P28 must pass before anybody relies on it.

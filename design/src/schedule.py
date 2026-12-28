@@ -592,7 +592,7 @@ def run(D, cfg, seed=0, log=None):
         if (j, pos[j]) in rank:
             return rank[j, pos[j]]
         d = jobs[j][1][pos[j]][1]
-        own = [v for k, v in ((k, getattr(d, LIGHT[k], None)) for k in LIGHT if k in cap) if v]
+        own = [v for k, v in ((k, getattr(d, LIGHT[k], None)) for k in LIGHT if k in cap) if v is not None]
         rank[j, pos[j]] = r = 0 if not own else 1 if min(own) > 2 * d else 2
         return r
 
@@ -605,7 +605,7 @@ def run(D, cfg, seed=0, log=None):
         wait = queue['MILL' if k in LIGHT else k]
         while free[k] and wait:
             if k in LIGHT:
-                q = min((q for q in wait if in_light(q[1], k)), default=None)
+                q = min((q for q in wait if in_light(q[1], k) is not None), default=None)
             elif k == 'MILL' and cfg.get('light'):
                 # the used mill does what own mills cannot do or do slowly
                 q = min(wait, key=lambda q: (by_own(q[1]), q))
