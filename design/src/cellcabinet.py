@@ -30,7 +30,15 @@ SIZES = SIZE | {
     'AF09': (45, 86, 77, 10, 10, 2, 'ABB data sheet'),
     'electronic relay': (45, 100, 90, 20, 20, 9, 'assumption, with its heat sink'),
     'module': (71, 91, 60, 5, 5, 2, 'assumption, as DIO8 module'),
-    'input board': (100, 80, 30, 5, 5, 1, 'assumption'),
+    'input board': (
+        160,
+        30,
+        120,
+        5,
+        5,
+        1,
+        'electronics/C1, flat on spacers of 12 mm, its parts up to 14 mm high. The rail of the terminals is on the wall above it',
+    ),
     'temperature controller': (48, 48, 90, 5, 5, 2, 'usual size'),
     'relay board 4': (75, 90, 60, 5, 5, 2, 'assumption'),
     'converter': (32, 125, 102, 20, 20, 1, 'usual size of a 60 W converter'),
@@ -94,8 +102,10 @@ class Shelves:
     def terminals(s, names):
         """Terminals and fuse terminals, [(name, kind)], on rows of 70 mm at the bottom. Returns how many found no room."""
         x, y = s.side, s.keep - 66
-        if not s.keep and s.rows:  # small box: beside the boards
-            x, y = s.rows[-1]['x'], 10
+        if not s.keep and s.rows:  # small box: on its wall above a board that lies flat, or beside the boards
+            high = SIZES['terminal'][1]
+            low = next((i for i in s.items if i['y'] + i['height'] + 15 + high <= s.height), None)
+            x, y = (low['x'], low['y'] + low['height'] + 15) if low else (s.rows[-1]['x'], 10)
         for i, (n, kind) in enumerate(names):
             w, h, d = SIZES[kind][:3]
             if x + w > s.width - s.side:

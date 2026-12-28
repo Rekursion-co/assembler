@@ -36,7 +36,7 @@ P21,own units,bearing MR106,8
 P21,own units,bearing 688,3
 P21,own units,retaining ring 8,1
 P21,order,JKK60-5-C-300-A1-F0,1
-P24,cell Gauge,own strain gauge probe|glass scale 370|plate with master rings,1
+P24,cell Gauge,eight strain gauges|stylus M2 with a ball of 2 mm|star of the probe|strip of the probe|ring of the probe|hub plate of the probe|board of the probe|card C1|input board|glue and steel sheet for the probe|glass scale 370|plate with master rings,1
 P25,cell Gauge,cone cutter,1
 P31,cell Mill,pallets,1
 P31,cell Mill,bars with clamps,4

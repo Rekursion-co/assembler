@@ -34,6 +34,6 @@ filter box|filter panel,,other,,,,none,"",no,"no wire of its own. Its suction is
 cabinet.*|control box,,other,,,,none,"",no,"holds the electric parts"
 name:Touch probe,,probe,24,0.5,0.02,"di:touched","",no,"own probe in a milled body on the turret, a contact that opens"
 name:Gauge,,probe,24,1,0.05,"ai:diameter against the master, um","",no,"two small inductive probes in an own body, with their amplifier"
-name:Probe body,,probe,5,0.2,0.05,"own:three directions, um","",no,"own probe: three thin arms with strain gauges"
+name:Probe body,,probe,3.3,0.06,0.02,"own:three directions, um","",no,"own probe: four pairs of strain gauges of 350 ohm at 3.3 V, electronics/C1/gauge"
 name:(Pallet|Chip) hatch,lock,lock,24,6.7,0.28,lock,"locked by a spring without current",yes,"guard locking switch SLC-F-024-11/11-R4 at the hatch, 6.7 W from the data sheet of the maker"
 spring contacts,,other,48,0,1.4,none,no current,no,"join the motor in the nest to its drive, to the load test and to the leak test"
