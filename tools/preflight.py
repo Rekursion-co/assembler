@@ -83,6 +83,7 @@ def files():
 
 def file_rules():
     bad = []
+    csv.field_size_limit(10**7)  # a round part of the gauge cell is hundreds of boxes in one field
     words = (
         [w.strip().lower() for w in PRIVATE.read_text(encoding='utf-8').splitlines() if w.strip()]
         if PRIVATE.exists()
