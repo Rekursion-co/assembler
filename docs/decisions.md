@@ -4,6 +4,7 @@ Newest first. Change a decision with a new line and never by editing an old one.
 
 | Date | Decision | Why | Revisit when |
 |---|---|---|---|
+| 2026-12-29 | The long mill stands right of the line with its doors towards it, the axis cabinet right of the tray lift | The hall grows from 11.3 to 13.8 m and not in depth. Pallets of the mill cell have a short way. Left of the lift a hood of the guard is in the way | A real hall has another shape |
 | 2026-12-29 | Each of the four cells has a network port and a line of drives of its own. One fanless computer with four ports runs them | On a shared line two programs would both want to command it, and one pulled plug would stop all four cells | A computer with four real network ports is no longer sold |
 | 2026-12-29 | Every sensor holder is drawn for the sensor that is ordered, with 6 mm for its wires, and each mirror gets a slope of 45 degrees | Eight holders had the size of another make, and no mirror fitted into its seat | The first printed holder does not fit |
 | 2026-12-29 | Our own distance sensor gets its own head at each place and no adapter | It is known where its light leaves. Of the bought one nobody publishes it | A bought sensor has to take its place |
