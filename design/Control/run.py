@@ -541,9 +541,9 @@ def test():
     return bad
 
 
-def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=None, page=None, nc=None):
-    """One cell on its own wires, with the threads and the page of the line. site: its part of site.json, under cells. hardware: (Drives, lines) for the test."""
-    import cellbus, cells, modbus, odrive, panel, screen, shop
+def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
+    """The bus of one cell with its threads, as soon as its modules answer. site: its part of site.json, under cells. hardware: (Drives, lines) for the test."""
+    import cellbus, cells, modbus, odrive
     import ethercat
 
     class Live(Alive, cellbus.Wires):
@@ -551,20 +551,28 @@ def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=No
 
     if hardware is None:
         F, can = cellbus.facts(cell), cellbus.can(cell)
-        hw = cellbus.bench(cell).get('can', {})
+        hw = cellbus.bench(cell).get('can', {})  # the bench test starts without it and reads it
         ring = ethercat.Chain(ethercat.Soem(site['ethercat_card'], ethercat.layout(list(F)), F, True, site.get('read_back', False)), list(F), list(F), site.get('turned', ()), F)  # fmt: skip
-        line = odrive.Line(odrive.Can(site['can']), [cellbus.motor(d, r, hw[d]) for d, r in can.items()]) if can else None  # fmt: skip
+        line = odrive.Line(odrive.Can(site['can']), [cellbus.motor(d, r, hw.get(d)) for d, r in can.items()]) if can else None  # fmt: skip
         hardware = cellbus.Drives(ring, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
-    f = Factory.__new__(Factory)
-    f.cfg = cells.config([cell])
     more = {k: v for k, v in dict(table=table, maps=maps).items() if v is not None}
-    f.bus = Live(f.cfg, *hardware, cellbus.bench(cell) if cal is None else cal, **more)
-    f.bus.begin()
+    bus = Live(cells.config([cell]), *hardware, cellbus.bench(cell) if cal is None else cal, **more)
+    bus.begin()
     t = time.monotonic()
-    while time.monotonic() - t < 8.0 and any(q.seen < 0 for q in f.bus.mod.values()):
-        f.bus.step(R.TICK)
-        f.bus.safety()
+    while time.monotonic() - t < 8.0 and any(q.seen < 0 for q in bus.mod.values()):
+        bus.step(R.TICK)
+        bus.safety()
         time.sleep(0.01)  # every module has to answer first. The drives do when their contactors are shut
+    return bus
+
+
+def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=None, page=None, nc=None):
+    """One cell on its own wires, with the threads and the page of the line."""
+    import cells, panel, screen, shop
+
+    f = Factory.__new__(Factory)
+    f.bus = wires(cell, site, hardware, cal, table, maps)
+    f.cfg = f.bus.cfg
     f.plant = R.Plant(f.cfg, f.bus, journal, live=True)
     f.cell = cells.Cell(cell, f.plant)
     f.shop = shop.shop(f.cell, pathlib.Path(journal).with_suffix('.list') if journal else None)

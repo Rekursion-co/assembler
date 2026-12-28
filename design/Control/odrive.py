@@ -73,6 +73,7 @@ class Drive:
         s.want = False  # under power
         s.seen = s.fresh = -9.0  # last heartbeat, last place
         s.known = False  # it has said who it is and has its limits
+        s.heard = None  # version that it says it is
         s.state, s.bits, s.why, s.wrong = 0, 0, 0, ''
         s.raw = s.vel = s.amp = 0.0  # turns, turns/s, A
         s.home, s.per, s.at = 0.0, 1.0, 0.0  # counts, as in ethercat.py
@@ -183,6 +184,7 @@ class Drive:
             s.bits, s.state = struct.unpack('<IB', d[:5])
             s.seen = now
         elif c == VERSION and len(d) >= 4 and not s.known:
+            s.heard = tuple(d[1:4])
             if d[0] != 2:
                 s.wrong = f'it speaks version {d[0]} of the protocol and not 2'
             elif s.hw and tuple(d[1:4]) != tuple(s.hw):

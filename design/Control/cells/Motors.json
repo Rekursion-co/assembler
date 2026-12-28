@@ -44,7 +44,7 @@
 "Oven heater relay":{"kind":"do","at":["Motors","M10",12],"stop":"off"},
 "Press thermocouple":{"kind":"heat","at":["Motors","M5",1],"full":400.0,"most_s":900.0,"say":"The plates of the press are too hot or too cold"},
 "Oven thermocouple":{"kind":"heat","at":["Motors","M6",1],"full":400.0,"most_s":900.0,"say":"The oven is too hot or too cold"},
-"Press spring switch":{"kind":"di","at":["Motors","M7",6],"most_s":2.0,"say":"The press does not reach its force: the stack is missing or too low","say_off":"The press shows a force before it may: look for something that lies on the stack or for a switch that is stuck"},
+"Press spring switch":{"kind":"di","at":["Motors","M7",6],"full":2580.0,"most_s":2.0,"say":"The press does not reach its force: the stack is missing or too low","say_off":"The press shows a force before it may: look for something that lies on the stack or for a switch that is stuck"},
 "Spindle motor speed":{"kind":"dial","at":["Motors","M2",2],"full":24000.0,"most_s":10.0,"enable":"Spindle motor run","stop":"off","proof":["Spindle motor pulses"],"range":"volt"},
 "Spindle motor run":{"kind":"do","at":["Motors","M7",9],"stop":"off"},
 "Spindle motor pulses":{"kind":"turns","at":["Motors","M3",9],"rests":0.0,"most_s":10.0,"say":"The grinding wheel does not turn: look for a jam","say_off":"The grinding wheel still turns although it is off: wait and call somebody if it does not stop"},
@@ -52,7 +52,7 @@
 "Wire sensor":{"kind":"turns","at":["Motors","M3",16],"most_s":3.0,"say":"The wire does not run: it is torn or the spool is empty. This stator is scrap","say_off":"The wire runs although the needle stands"},
 "Cutter drive place out":{"kind":"dial","at":["Motors","M2",4],"full":30.0,"stop":"off","range":"4-20"},
 "Cutter drive place":{"kind":"ai","at":["Motors","M1",3],"full":30.0,"most_s":4.0,"say":"The wire cutter does not reach its place: look for a jam","say_off":"The wire cutter does not go back: look for a jam","range":"4-20"},
-"Join spring switch":{"kind":"di","at":["Motors","M7",7],"most_s":2.0,"say":"The pin does not reach its force: a part is missing under it","say_off":"The joining place shows a force before it may: look for something that lies on the motor or for a switch that is stuck"},
+"Join spring switch":{"kind":"di","at":["Motors","M7",7],"full":513.0,"most_s":2.0,"say":"The pin does not reach its force: a part is missing under it","say_off":"The joining place shows a force before it may: look for something that lies on the motor or for a switch that is stuck"},
 "Driver motor current":{"kind":"current","at":["drive","Motors-U3.1"],"full":3.0,"most_s":8.0,"say":"A screw is missing or does not bite: look at the motor on the table","say_off":"The driver shows a torque although it is free"},
 "Contact drive lag":{"kind":"lag","at":["drive","Motors/Contact drive"],"full":2.0,"most_s":3.0,"say":"The contacts do not touch the plug of the motor: the motor lies wrong","say_off":"The contacts hang behind: look for something in their way"},
 "Leak test puts":{"kind":"do","at":["Motors","M3",2],"stop":"off"},
@@ -629,5 +629,35 @@
 ["M57 1 for motor cell M57","M57",{"motor":"M57","metal":"steel","sheets":144,"high":52.4,"slots":8,"turns":33,"bond_s":1209,"grind_bore":611.4,"grind_rotor":609.1},0,0],
 ["M60 1 for motor cell M60","M60",{"motor":"M60","metal":"steel","sheets":123,"high":45.0,"slots":12,"turns":24,"bond_s":970,"grind_bore":460.9,"grind_rotor":344.9},0,0],
 ["M57B 1 for tray lift M57B","M57B",{"motor":"M57B","metal":"steel","sheets":144,"high":52.4,"slots":8,"turns":33,"bond_s":1209,"grind_bore":611.4,"grind_rotor":609.1},0,0]
-]
+],
+"alone":{
+"cut/Cut feed":[-26.0,26.0],
+"cut/Cut Y":[0.0,26.0],
+"cut/Cut X":[-26.0,26.0],
+"cut/Stacker turn":[-6.82,26.0],
+"cut/Stacker lift":[0.0,26.0],
+"cut/Door":[0.0,26.0],
+"press/Press Z":[0.0,158.0],
+"grind/Grind Z":[0.0,26.0],
+"grind/Grind C":[-26.0,26.0],
+"grind/Grind X":[0.0,26.0],
+"wind/Wind Z":[0.0,26.0],
+"wind/Wind C":[-26.0,26.0],
+"wind/Wind X":[0.0,26.0],
+"join/Join Z":[0.0,190.0],
+"join/Join C":[-26.0,26.0],
+"join/Join X":[0.0,26.0],
+"join/Join driver":[-26.0,26.0],
+"test/Test load":[-26.0,26.0],
+"test/Test contacts":[0.0,26.0],
+"hand/Runner X":[-26.0,26.0],
+"hand/Runner Z":[0.0,26.0],
+"hand/Runner arm":[-10.6,26.0],
+"hand/Runner wrist":[-26.0,26.0],
+"hand/Runner finger 1":[-22.0,12.0]
+},
+"block":{
+"Press spring switch":["press/Press Z",164.0],
+"Join spring switch":["join/Join Z",205.0]
+}
 }

@@ -32,6 +32,8 @@ class Bench:
         s.t = 0.0
         s.hands = 0
 
+    span = 0.0, FULL  # what a small drive tells at both ends of its stroke
+    slack = 0.0  # mm that an axis may want beyond the stroke of its small drive
     skip = False
     trials = False  # also run the lists that are for the computer only
     live = False  # True with a real person: the question gets a thread of its own
@@ -100,7 +102,7 @@ class Bench:
         u = a['per_mm']
         C_ = s.bus.cal.setdefault('small', {})
         st = s.bus.state[d]
-        C_[d] = dict(zero=0.0, sign=1.0, stroke=S, lo=0.0, hi=FULL)
+        C_[d] = dict(zero=0.0, sign=1.0, stroke=S, lo=s.span[0], hi=s.span[1])
         st.update(plan=None, target=None)
         s.wait(0.5)
         x = s.bus.position(d) / u
@@ -121,7 +123,7 @@ class Bench:
         st.update(plan=None, target=None)
         lo, hi = a['limits']
         e = [C_[d]['zero'] + sg * v for v in (lo, hi)]
-        if min(e) < 0 or max(e) > S:
+        if min(e) < -s.slack or max(e) > S + s.slack:
             s.fault(
                 n, f'{d}: the axis needs {min(e):.1f} to {max(e):.1f} mm of a stroke of {S:g}: fit it further along'
             )

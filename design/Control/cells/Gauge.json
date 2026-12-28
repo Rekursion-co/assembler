@@ -1602,5 +1602,17 @@
 ["plan S-Dry-exchange","",{},0.0,0.0],
 ["plan S-Reference-witness","",{},0.0,0.0],
 ["plan S-Service-cassette","",{},0.0,0.0]
-]
+],
+"alone":{
+"Gauge/X":[-26.0,26.0],
+"Gauge/Z":[-26.0,0.0],
+"Gauge/Y":[-4.0,26.0],
+"Gauge/C":[-26.0,26.0],
+"Gauge/Grip":[0.0,26.0],
+"Gauge/Turn":[0.0,26.0],
+"Gauge/Pad":[0.0,26.0]
+},
+"block":{
+
+}
 }
