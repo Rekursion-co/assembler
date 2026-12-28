@@ -527,7 +527,7 @@ def hatches(c, g, front, doors):
     for m in middle:
         h = c.buy('Hatch', g, box(m - 83, m + 83, 2148.5, 2153.5, 1425.5, 1799.5), 'hatch sheet')
         # the front lies 1.5 mm behind the hatch, a strip fills that. Bars inside carry the threads: front and hatch are too soft or thin
-        s = c.buy('Hatch hinge', g, box(m - 60, m + 60, 2146.5, 2148.5, 1790, 1812), 'hatch hinge')
+        s = c.buy('Hatch hinge', g, box(m - 60, m + 60, 2146.5, 2148.5, 1790.75, 1810.75), 'hatch hinge')
         q = c.add('Hinge strip', g, box(m - 60, m + 60, 2148.5, 2150, 1802, 1812), 'sheet', SHEET)
         i = c.add('Hinge bar', g, box(m - 60, m + 60, 2152, 2160, 1802, 1812), 'bar', AL)
         o = c.add('Hinge plate', g, box(m - 60, m + 60, 2153.5, 2159.5, 1789.5, 1799), 'bar', AL)
