@@ -12,7 +12,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-05,,2027-02-11,53,Makers in Europe,Europe,,,33,2749,21,10,"assumed, ask in the quote","ITS-LS2924B-D-24VDC; brake chopper 48 V, 100 W resistor; D1D40"
 2027-01-11,2027-01-11,2027-01-16,2027-02-08,0,"Rails, HIWIN or equal",China,,,15,903,14,14,"assumed, ask in the quote",HGR-25-R1260-C; HGH25CA; roller table VRU2080
 2027-01-11,2027-01-17,2027-01-18,2027-02-02,6,JLCMC,China,,,63,869,12,10,"assumed, ask in the quote",HGR15 rail 2100 mm; CXJH-C-D25-d5-e8; CBTH-AH1-S3M100-20-d5
-2027-01-11,2027-03-15,2027-01-25,2027-02-01,63,Shops in China,China,,,7,872,5,16,"assumed, ask in the quote","fanless N100, 2 x i226-V; DPS-301; pressure switch 20-200 Pa"
+2027-01-11,2027-03-15,2027-01-25,2027-02-01,63,Shops in China,China,,,7,866,5,16,"assumed, ask in the quote","fanless N100, 2 x i226-V; DPS-301; pressure switch 20-200 Pa"
 2027-01-11,2027-01-18,2027-01-25,2027-02-01,7,RobotDigg,China,,,1,24,5,16,"assumed, ask in the quote",rail MGN12 300 mm with carriage MGN12H
 2027-01-11,2027-01-20,2027-01-23,2027-01-30,9,StepperOnline and OYO,China,,,3,228,7,12,"assumed, ask in the quote",NMRV040-15-B14; AB60-G5-D14; EG17-G5
 2027-01-11,2027-01-20,2027-01-23,2027-01-30,9,StepperOnline and OYO,China,,,1,37,7,12,"assumed, ask in the quote",17LS13-0404E-300G
@@ -25,7 +25,7 @@ order_on,latest_order,before_the_holiday,arrives,spare_days,supplier,origin,wait
 2027-01-11,2027-03-20,,2027-01-27,68,Local work,Australia,,,6,1319,14,2,"assumed, ask in the quote","Paint and oil for the steel; Clear anodising; crimp die and punch for the terminal, on"
 2027-01-11,2027-01-23,,2027-01-27,12,Metal merchant,Australia,,,3,195,14,2,"assumed, ask in the quote","relay for the oven fan, spacers and scre; plate and bar of the bench N22; crimped terminals and plugs for the boar"
 2027-01-11,2027-03-21,2027-01-25,2027-01-26,69,Waveshare,China,,,3,102,5,10,"assumed, ask in the quote","Modbus RTU Relay 16CH; USB to 8 x RS485, isolated; extra input and output module"
-2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,420,37396,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
+2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,421,37452,5,3,"assumed, ask in the quote","Tool holders BT40 with collets; Surface plate, height gauge, indicators,; Closed guard round the line"
 2027-01-11,2027-01-31,,2027-01-19,20,Shops in Australia,Australia,,,2,506,5,3,"assumed, ask in the quote",CS-5M and 5 m of two-pair cable from the; CS-3M and 3 m of two-pair cable from the
 2027-02-22,2027-03-29,,2027-03-25,35,Magnet steel and wire,China,P12 P13 P14 P15,,2,962,14,14,"assumed, ask in the quote","steel strip with bonding varnish, 0.35 m; enamelled copper wire"
 2027-02-22,2027-04-04,,2027-03-19,41,Small parts of our own motors,China,P12 P13 P14 P15,,68,2867,10,12,assumed. Single numbers are not chosen yet,electronics for motor M42B; electronics for motor M42; brake for motor M42B

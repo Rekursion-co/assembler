@@ -76,8 +76,9 @@ F12,7,N07 switched,1.0,P-S4,rail N07,0.75
 F12,8,N13 switched,1.0,P-S4,rail N13,0.75
 F12,9,N17 switched,3.0,P-S4,rail N17,0.75
 F12,10,D2 brakes 2,5.0,P-S4,relay board 2 in D2,1.0
-F12,11,D2 brakes 4,3.0,P-S4,relay board 4 in D2,0.75
 F13,1,Safety circuit,2.0,battery unit,power cabinet,0.75
 F13,2,Door locks and lamps,2.0,battery unit,power cabinet,0.75
 F13,3,Computers and network,3.0,battery unit,power cabinet,0.75
 F13,4,Cabinet fans,2.0,battery unit,power cabinet,0.75
+F6,10,D1 own drives,2,P-L3,own drives in D1,0.75
+F6,11,D2 own drives,2,P-L3,own drives in D2,0.75

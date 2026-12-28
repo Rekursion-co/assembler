@@ -3,7 +3,7 @@ site.json is the one that run.py --templates writes. The drives, their numbers a
 All machines are switched on together and begin a job. Then the line is built wrong in many ways, and the program has to say what is wrong. Everything runs in calculated time through the stand-ins of standin.py.
 """
 
-import csv, json, pathlib, random, sys, time, types
+import csv, json, pathlib, random, re, sys, time, types
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -128,7 +128,7 @@ def lists(bad):
     if mine != {r['rail'] for r in modules.addresses() if r['rail'] in rails and r['machine'] in site['installed']}:
         bad.append('site.json expects other rails than the lists of the first line')
     order = [n for _, n, *_ in run.cable_list(site)]
-    wires = [r for r in csv.DictReader(open(E / 'connections.csv', encoding='utf-8-sig')) if r['use'] == 'EtherCAT from drive to drive' and r['to_terminal'] == 'IN']  # fmt: skip
+    wires = [r for r in csv.DictReader(open(E / 'connections.csv', encoding='utf-8-sig')) if r['use'] == 'EtherCAT from drive to drive' and re.match('IN|NET in', r['to_terminal'])]  # fmt: skip
     if order != [r['to_device'] for r in wires]:
         bad.append('the cable goes from drive to drive in another order than the program expects')
     return len(D), len(order), len(mine)

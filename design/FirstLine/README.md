@@ -6,8 +6,8 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 
 | | |
 |---|---|
-| To order | 1,553 lines, **US$144,827** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
-| Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 100 places in the cabinets are empty |
+| To order | 1,554 lines, **US$144,893** with freight, spares and reserve. [price.csv](price.csv) explains every difference from the price plan |
+| Motors on drives | 132, on 7 supplies of 48 V. The numbers of the whole line stay, so 102 places in the cabinets are empty |
 | Before the clock | 2027-02-01 to 2027-06-24: trials, workshop, cells, motors, cabinets. The goods alone would allow 2027-05-03 |
 | Days on the clock | 24.4 in 19 of 20 simulated runs with 5 people, 19.6 without any fault |
 | Cables and cabinets | 109 and 97 hours of work, assumed minutes in design/inputs/first_hours.csv |
@@ -38,6 +38,7 @@ All lists for the 33 places that work and the four cells, and for nothing else. 
 - **The trials come before the cells.** 67 lines of [trial_order.csv](trial_order.csv) are the pieces of the trials P12 to P33, for about US$3,750. US$2,030 of that is only for the trials and stands outside the price plan. The rest of each cell is ordered when its trials have passed: Motors 2027-02-22, Mill 2027-03-05, Lathe 2027-03-10, Gauge 2027-03-24. Who sets `cells_before_trials` in design/inputs/first_hours.csv to yes orders the cells on 2027-01-11: the clock then starts on 2027-06-07 and not on 2027-06-28, but a trial that fails costs parts that nobody needs. The owner decides.
 - **Parts that leave the workshop.** No cutter of ours finishes 35 parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill. 1 of them is plastic, which no wire cuts: the mill cell cuts it and a person squares its corners. Nobody has quoted yet.
 - **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, [the list of the whole line](../Parts/to_order.csv) has a used one.
+- **Our own boards have other plugs than the bought ones.** 17 drives are our D4: [connections.csv](Electrical/connections.csv) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.
 - **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.
 - **Circuits of the cells.** They stand in [cells.csv](Electrical/cells.csv), with a cabinet of their own.
 - **An option more?** `python design/src/firstline.py --with E-Storage --out ../with-storage` writes the same lists with it.

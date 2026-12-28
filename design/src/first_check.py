@@ -11,6 +11,7 @@ import buying
 import first_frame
 import first_make
 import first_order
+import first_plugs
 import first_wire
 from first_make import trace
 from first_places import CELLS, H, Places, f, owner, table
@@ -204,7 +205,11 @@ def wired(P, X, B):
     bad += [f'connections.csv: two wires have the number {n} in {c}' for c, n in twice]
     wires = {(w['cabinet'], w[k]) for w in E('connections') for k in ('from_device', 'to_device')}
     for (c, d), r in place.items():
-        if r['state'] == 'in place' and r['kind'] in ('NDR-480', 'CL57E', 'A6') and (c, d) not in wires:
+        if (
+            r['state'] == 'in place'
+            and r['kind'] in ('NDR-480', 'CL57E-4A', 'D4', 'A6-EC servo drive')
+            and (c, d) not in wires
+        ):
             bad.append(f'connections.csv: no wire to {d} in {c}')
     return bad
 
@@ -218,9 +223,14 @@ def counted(P, X, B):
             n[k[:4]] += v
         return n
 
+    ours = {
+        r['drive'].partition('.')[0] for r in X['Electrical/drives.csv'] if r['board'] == 'D4'
+    }  # cabinets.py knows only the bought drive: plugs() counts the wires of ours
+    names = {f'{k} ' + r[c] for r in X['Electrical/drives.csv'] if r['drive'].partition('.')[0] in ours for k, c in (('motor', 'motor_label'), ('home switch', 'axis'))}  # fmt: skip
+    theirs = lambda a, b, use: not {a, b} & (ours | names | {'XB', 'XK'}) and 'own drives' not in use
     if not hasattr(B, 'second'):
-        B.second = bare(first_wire.kinds(first_wire.by_rule(B.T), False))
-    here = bare(first_wire.kinds(X['Electrical/connections.csv']))
+        B.second = bare(first_wire.kinds([w for w in first_wire.by_rule(B.T) if theirs(w[1], w[3], w[7])], False))
+    here = bare(first_wire.kinds([w for w in X['Electrical/connections.csv'] if theirs(w['from_device'], w['to_device'], w['use'])]))  # fmt: skip
     block = lambda k: 'F#' in k[1:3]  # with fresh numbers the fuses fill fewer blocks, here they keep their ways
     bad = [f'connections.csv: {here[k]} wires from {k[1]} to {k[2]} in {k[0]}, by the rule {B.second[k]}' for k in sorted(set(here) | set(B.second)) if here[k] != B.second[k] and not block(k)]  # fmt: skip
     used = {r['block'] for r in X['Electrical/terminals.csv']}
@@ -503,7 +513,21 @@ def trialled(P, X, B):
     return bad
 
 
-RULES = (money, buyable, numbers, complete, nobody_who_waits, wired, counted, loads, frame, days, making, trialled)
+RULES = (
+    money,
+    buyable,
+    numbers,
+    complete,
+    nobody_who_waits,
+    wired,
+    counted,
+    first_plugs.plugs,
+    loads,
+    frame,
+    days,
+    making,
+    trialled,
+)
 
 
 def errors(P, X, B):
@@ -669,6 +693,7 @@ def plant(P, X, B, build):
         ('a sequence that is not there', lambda Y: put(Y, 'Making/machines.csv', dict(sequence='Machines/N07/nowhere.csv'), place='^N07$')),  # fmt: skip
         ('a milling program by its file', lambda Y: put(Y, 'Making/parts.csv', dict(programs='001_zn.nc'), programs='.')),  # fmt: skip
         ('an axis of our own is lost', lambda Y: Y['Making/own_units.csv'].pop()),
+        *first_plugs.faults(put, drop),
     ]
     blind = []
     for name, fault in F:

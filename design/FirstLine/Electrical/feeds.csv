@@ -70,12 +70,11 @@ S-Reference-witness switched,P-S2,rail S-Reference-witness,loads that a stop swi
 S-Utility-witness logic,P-L1,rail S-Utility-witness,electronics,24,2.11,3.0,blade fuse,0.75,4.9,2.24
 S-Utility-witness switched,P-S2,rail S-Utility-witness,loads that a stop switches off,24,0.0,1.0,blade fuse,0.75,4.9,0.0
 D1 brakes 1,P-S1,relay board 1 in D1,14 brakes,24,3.5,5.0,blade fuse,1.0,5.0,2.84
-D1 brakes 2,P-S2,relay board 2 in D1,14 brakes,24,3.5,5.0,blade fuse,1.0,5.0,2.84
-D1 brakes 3,P-S3,relay board 3 in D1,11 brakes,24,2.75,4.0,blade fuse,0.75,5.0,2.98
+D1 brakes 2,P-S2,relay board 2 in D1,"11 brakes, and 5 brakes and 28 home switches of our own drives",24,4.28,5.0,blade fuse,1.0,5.0,3.48
+D1 brakes 3,P-S3,relay board 3 in D1,9 brakes,24,2.25,4.0,blade fuse,0.75,5.0,2.44
 D2 brakes 1,P-S3,relay board 1 in D2,7 brakes,24,1.75,5.0,blade fuse,1.0,5.0,1.42
-D2 brakes 2,P-S4,relay board 2 in D2,8 brakes,24,2,5.0,blade fuse,1.0,5.0,1.62
-D2 brakes 3,P-S1,relay board 3 in D2,11 brakes,24,2.75,5.0,blade fuse,1.0,5.0,2.23
-D2 brakes 4,P-S4,relay board 4 in D2,2 brakes,24,0.5,3.0,blade fuse,0.75,5.0,0.54
+D2 brakes 2,P-S4,relay board 2 in D2,"4 brakes, and 8 brakes and 19 home switches of our own drives",24,3.19,5.0,blade fuse,1.0,5.0,2.59
+D2 brakes 3,P-S1,relay board 3 in D2,9 brakes,24,2.25,5.0,blade fuse,1.0,5.0,1.83
 Battery unit,P-L1,power cabinet,the four feeds below and 1 A to charge,24,5.75,7.5,blade fuse,2.5,1.0,0.37
 Safety circuit,battery unit,power cabinet,"safety controller, its contactors and relays, one door lock of 12 W and the horns",24,1.6,2.0,blade fuse,0.75,1.0,0.35
 Door locks and lamps,battery unit,power cabinet,"three lamp towers, smoke alarms, input module, receivers in the three door locks",24,1.15,2.0,blade fuse,0.75,1.0,0.25
@@ -83,3 +82,5 @@ Computers and network,battery unit,power cabinet,"two computers, network switch,
 Cabinet fans,battery unit,power cabinet,six fans,24,1.5,2.0,blade fuse,0.75,1.0,0.33
 N09 Oven heater,P-H1,rail N09,heater,48,15.62,16.0,"breaker, DC",2.5,7.2,3.66
 H-Polymer Heated chuck strips,P-H1,rail H-Polymer,heater,48,3.06,6.0,"breaker, DC",2.5,5.8,0.58
+D1 own drives,P-L3,own drives in D1,electronics of 8 step drives D4,24,1.2,2,blade fuse,0.75,5,1.3
+D2 own drives,P-L3,own drives in D2,electronics of 9 step drives D4,24,1.35,2,blade fuse,0.75,5,1.46

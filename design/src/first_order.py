@@ -13,6 +13,7 @@ import math
 import re
 
 import buying
+import first_own
 import first_wire
 import slidein
 from first_places import CELLS, H, STATIONS, cost_lines, f, owner, rail_of, rust, say, split, table, there
@@ -831,6 +832,8 @@ def correct(B, U, V, T):
     i = find('central', KITS[1])
     n = f(next(o['quantity'] for o in rows_of()[i] if o['item'].endswith('rail terminals'))) - cabinet_terminals(T)
     B.put('cabinets', ('line', i), 0, -n * each_terminal(S), READY, f'{say(n)} rail terminals fewer in the cabinets')
+    ends = first_own.feed_terminals([r['rail'] for r in table('Electrical/rails.csv') if B.P.rail(r['rail'])])
+    B.add('cabinets', 4 * len(ends), each_terminal(S), READY, who=names(C.Counter(owner(x) for x in ends)), group='own boards', item='rail terminals for the feed of the boards R1', what='four on each rail: the feed cable has 0.75 mm2, the plug of R1 takes at most 0.5', how='standard', maker='any to this standard', part_number='IEC 60947-7-1 rail terminal 2.5 mm2', specification='2 wires, 5.2 mm wide, grey', price_is='similar')  # fmt: skip
     # 5 whole pieces
     for key, r in B.rows.items():
         if r['counted'] != 'yes' or r['unit'] not in ('pieces', 'sets', 'piece') or r['item'].startswith(EARLY):
