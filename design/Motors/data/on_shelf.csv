@@ -3,23 +3,67 @@ Cut deck,4485.8,412.3,6.4365
 Strip coil,4400.0,690.0,17.4
 Coil hub,4400.0,690.0,0.35
 Coil pin,4400.0,690.0,0.1452
-Coil cheek,4359.0,690.0,0.6167
+Coil cheek,4359.0,690.0,0.6099
 Coil pin screw,4359.0,690.0,0.0008
-Coil cheek 2,4441.0,690.0,0.6167
+Coil cheek 2,4441.0,690.0,0.6099
+Coil disc,4368.0,690.0,0.2014
+Disc pin,4373.2,690.0,0.0012
+Disc pin 2,4373.2,646.7,0.0012
+Disc pin 3,4373.2,733.3,0.0012
+Brake shoe,4361.5,690.0,0.0044
+Brake felt,4366.0,690.0,0.0003
+Brake spring,4359.5,690.0,0.001
+Coil disc 2,4432.0,690.0,0.2014
+Disc pin 4,4426.8,690.0,0.0012
+Disc pin 5,4426.8,646.7,0.0012
+Disc pin 6,4426.8,733.3,0.0012
+Brake shoe 2,4438.5,690.0,0.0044
+Brake felt 2,4434.0,690.0,0.0003
+Brake spring 2,4440.5,690.0,0.001
 Strip,4400.0,400.0,0.1
-Feed wall,4357.0,547.5,0.3882
-Feed wall 2,4443.0,547.5,0.3731
+Feed wall,4357.0,547.5,0.3426
+Feed wall 2,4443.0,547.5,0.3275
 Drawer earth spring,4440.2,510.5,0.0007
 Drawer spring plate,4441.9,516.5,0.0005
-Feed roll,4404.0,520.0,0.7
-Press roll,4399.0,520.0,0.2625
-Light washer,4363.0,520.0,0.0005
-Light washer 2,4437.0,520.0,0.0005
-Light disc,4451.9,520.0,0.0013
-Straightener,4400.0,570.0,0.9
-Feed motor plate,4468.0,528.5,0.0896
+Feed roll,4408.5,520.0,0.175
+Press roll,4400.0,520.0,0.1683
+Straightener roll,4400.0,547.0,0.072
+Straightener roll 2,4400.0,562.0,0.072
+Straightener roll 3,4400.0,577.0,0.072
+Feed bearing,4358.2,520.0,0.0036
+Feed bearing 2,4441.8,520.0,0.0036
+Feed bearing 3,4358.2,520.0,0.0036
+Feed bearing 4,4441.8,520.0,0.0036
+Straightener bearing,4358.2,547.0,0.0036
+Straightener bearing 2,4441.8,547.0,0.0036
+Straightener bearing 3,4358.2,562.0,0.0036
+Straightener bearing 4,4441.8,562.0,0.0036
+Straightener bearing 5,4358.2,577.0,0.0036
+Straightener bearing 6,4441.8,577.0,0.0036
+Light disc,4451.9,520.0,0.0014
+Press shoe,4358.8,520.0,0.0169
+Press shoe washer,4358.2,520.0,0.0004
+Feed spring,4358.2,520.0,0.006
+Feed spring cap,4358.4,520.0,0.035
+Straightener shoe,4358.8,577.0,0.0169
+Straightener cap,4357.5,576.8,0.013
+Straightener screw,4358.5,577.0,0.004
+Straightener nut,4358.5,577.0,0.0025
+Press shoe 2,4441.2,520.0,0.0169
+Press shoe washer 2,4441.8,520.0,0.0004
+Feed spring 2,4441.8,520.0,0.006
+Feed spring cap 2,4441.6,520.0,0.035
+Straightener shoe 2,4441.2,577.0,0.0169
+Straightener cap 2,4442.5,576.8,0.013
+Straightener screw 2,4441.5,577.0,0.004
+Straightener nut 2,4441.5,577.0,0.0025
+Strip sensor bar,4400.0,537.0,0.0272
+Strip sensor,4400.0,536.5,0.02
+Feed motor plate,4468.0,528.5,0.0872
 Feed motor foot,4481.0,528.5,0.0551
 Feed motor,4488.1,520.0,0.37
+Motor strip,4462.0,504.5,0.0139
+Motor strip 2,4462.0,535.5,0.0139
 Feed belt,4457.0,520.0,0.05
 Cut grid,4400.0,430.0,0.2004
 Cut table wall,4356.0,430.0,0.3642
@@ -27,7 +71,8 @@ Cut table wall 2,4444.0,430.0,0.3642
 Cut funnel,4400.0,430.0,0.0685
 Drawer floor,4400.0,296.9,0.5783
 Scrap drawer,4400.0,294.0,0.3223
-Drawer front,4400.0,499.7,0.1835
+Drawer front,4400.0,499.7,0.182
+Drawer felt,4400.0,499.5,0.0002
 Drawer switch foot,4400.0,63.0,0.0393
 Scrap drawer switch,4400.0,74.5,0.1
 Scrap drawer magnet,4400.0,93.5,0.03
@@ -98,19 +143,19 @@ Stacker rod,4485.0,455.3,0.066
 Stacker magnet,4485.0,455.3,0.35
 Rotor nest,4485.0,455.0,0.3202
 Stator nest,4570.0,430.0,1.0586
-West wall,4338.8,268.2,2.4432
-East wall,4638.8,284.0,2.3654
+West wall,4338.8,268.2,2.4438
+East wall,4638.8,284.0,2.366
 Back wall,4485.8,49.0,1.6228
 Front wall,4391.2,499.5,0.4819
-Feed side wall,4449.8,546.5,0.6144
+Feed side wall,4449.8,546.5,0.6349
 Corner wall,4669.0,532.0,0.3245
 Press side wall,4694.8,563.0,0.4604
 Door frame,4575.0,609.2,0.6257
-Roof,4516.8,325.1,1.6915
+Roof,4516.8,323.5,1.7024
 Rivets,4339.5,45.5,0.004
 Rivets 2,4632.0,45.5,0.004
 Rivets 3,4339.5,491.0,0.004
-Rivets 4,4443.0,493.0,0.0032
+Rivets 4,4443.0,493.0,0.004
 Rivets 5,4646.0,526.0,0.004
 Rivets 6,4694.0,526.0,0.004
 Roof nut,4385.0,488.5,0.002
@@ -118,10 +163,12 @@ Roof nut 2,4430.0,488.5,0.002
 Roof nut 3,4470.0,599.0,0.002
 Roof nut 4,4550.0,599.0,0.002
 Roof nut 5,4625.0,599.0,0.002
-Corner bar,4445.0,599.0,0.1811
-Corner bar 2,4705.2,599.0,0.1698
-Slit block,4400.0,506.2,0.1248
-Slit cover,4400.0,506.8,0.0972
+Corner bar,4445.0,599.0,0.1819
+Corner bar 2,4705.2,599.0,0.1705
+Slit block,4400.0,506.2,0.1201
+Slit cover,4400.0,506.8,0.1009
+Slit felt,4400.0,506.0,0.0005
+Slit felt 2,4400.0,506.0,0.0005
 Deck filler,4672.6,565.6,0.154
 Light hood,4613.0,116.0,0.8455
 Rivets 7,4637.0,119.0,0.0056
@@ -354,8 +401,8 @@ Wind riser magnet 2,5408.0,465.0,0.004
 Wire spool,5408.0,172.0,0.8
 Wire spool 2,5408.0,172.0,0.8
 Spool pin,5408.0,172.0,0.352
-Spool felt,5408.0,172.0,0.004
-Spool felt 2,5408.0,172.0,0.004
+Spool felt,5408.0,172.0,0.0008
+Spool felt 2,5408.0,172.0,0.0008
 Wire brake,5338.0,165.0,0.35
 Wire guide,5397.0,395.0,0.01
 Wire guide post,5403.0,395.0,0.0043

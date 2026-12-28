@@ -1,17 +1,63 @@
 part,by,how
 Cut deck,shelf,"5 M6 into the shelf panel, Frame/light.csv"
-Strip coil,Coil hub,"pushed on the hub, two discs beside it"
+Strip coil,Coil hub,"pushed on the hub, between two discs"
 Coil hub,Coil pin,"turns on the pin, its bore of 18 leaves 1 mm of play all round"
 Coil pin,Coil cheek,"lies in the bore, Ø16 H8/h9"
 Coil pin screw,Coil cheek,"thread M4, presses on a flat of the pin"
 Coil pin,Coil cheek 2,"lies in the bore, Ø16 H8/h9"
-Strip,Feed roll,pinched
-Light washer,Feed roll,pushed on the shaft
-Light washer 2,Feed roll,pushed on the shaft
+Disc pin,Coil hub,pressed in
+Disc pin 2,Coil hub,pressed in
+Disc pin 3,Coil hub,pressed in
+Coil disc,Coil hub,hangs on three pins Ø4 x 12
+Brake shoe,Coil cheek,"stands in its bore, the spring presses it against the disc"
+Brake felt,Brake shoe,glued on
+Coil disc,Brake felt,the felt presses it against the hub and brakes it
+Brake spring,Coil cheek,"stands in the bore behind the shoe, 7 long: 25 N"
+Disc pin 4,Coil hub,pressed in
+Disc pin 5,Coil hub,pressed in
+Disc pin 6,Coil hub,pressed in
+Coil disc 2,Coil hub,hangs on three pins Ø4 x 12
+Brake shoe 2,Coil cheek 2,"stands in its bore, the spring presses it against the disc"
+Brake felt 2,Brake shoe 2,glued on
+Coil disc 2,Brake felt 2,the felt presses it against the hub and brakes it
+Brake spring 2,Coil cheek 2,"stands in the bore behind the shoe, 7 long: 25 N"
+Strip,Feed roll,pinched between the two rolls with 442 N
+Feed bearing,Feed roll,"pressed on its end, 8 k5"
+Feed bearing,Feed wall,"stands in its bore, 16 H7"
+Feed bearing 2,Feed roll,"pressed on its end, 8 k5"
+Feed bearing 2,Feed wall 2,"stands in its bore, 16 H7"
+Feed bearing 3,Press roll,"pressed on its end, 8 k5"
+Feed bearing 3,Feed wall,"slides up and down in its slot, 16 H8"
+Feed bearing 4,Press roll,"pressed on its end, 8 k5"
+Feed bearing 4,Feed wall 2,"slides up and down in its slot, 16 H8"
+Straightener bearing,Straightener roll,"pressed on its end, 8 k5"
+Straightener bearing,Feed wall,"stands in its bore, 16 H7"
+Straightener bearing 2,Straightener roll,"pressed on its end, 8 k5"
+Straightener bearing 2,Feed wall 2,"stands in its bore, 16 H7"
+Straightener bearing 3,Straightener roll 2,"pressed on its end, 8 k5"
+Straightener bearing 3,Feed wall,"stands in its bore, 16 H7"
+Straightener bearing 4,Straightener roll 2,"pressed on its end, 8 k5"
+Straightener bearing 4,Feed wall 2,"stands in its bore, 16 H7"
+Straightener bearing 5,Straightener roll 3,"pressed on its end, 8 k5"
+Straightener bearing 5,Feed wall,"slides up and down in its slot, 16 H8"
+Straightener bearing 6,Straightener roll 3,"pressed on its end, 8 k5"
+Straightener bearing 6,Feed wall 2,"slides up and down in its slot, 16 H8"
 Light disc,Feed roll,pushed on the shaft
-Feed roll,Feed wall,in two bearings
-Press roll,Feed wall,in two bearings in slots
+Press shoe,Feed bearing 3,"lies on it, in the slot of the wall"
+Press shoe washer,Press shoe,lies on it
+Feed spring,Feed spring cap,"stands in its bore, pressed by 6 mm: 221 N"
+Straightener shoe,Straightener bearing 5,"lies on it, in the slot of the wall"
+Straightener screw,Straightener cap,"thread M6, its end stands on the shoe"
+Straightener nut,Straightener screw,"thread M6, locks it on the cap"
+Press shoe 2,Feed bearing 4,"lies on it, in the slot of the wall"
+Press shoe washer 2,Press shoe 2,lies on it
+Feed spring 2,Feed spring cap 2,"stands in its bore, pressed by 6 mm: 221 N"
+Straightener shoe 2,Straightener bearing 6,"lies on it, in the slot of the wall"
+Straightener screw 2,Straightener cap 2,"thread M6, its end stands on the shoe"
+Straightener nut 2,Straightener screw 2,"thread M6, locks it on the cap"
+Strip sensor,Strip sensor bar,"stands in Ø8.4 in the bar, its own two nuts, 13 across flats, hold it there"
 Feed belt,Feed motor,"two pulleys, clamped on the shafts"
+Drawer felt,Drawer front,glued in its groove
 Drawer floor,Cut deck,slides on it between the walls of the table
 Drawer front,Front wall,"two magnets hold it shut, a switch in the safety circuit knows it"
 Cut Y coupling,Cut Y motor,clamped on the shaft
@@ -40,7 +86,7 @@ Back wall,East wall,5 blind rivets 3.2 x 6
 Rivets 3,Front wall,closed in its holes
 Front wall,West wall,5 blind rivets 3.2 x 6
 Rivets 4,Feed side wall,closed in its holes
-Feed side wall,Front wall,4 blind rivets 3.2 x 6
+Feed side wall,Front wall,5 blind rivets 3.2 x 6
 Rivets 5,East wall,closed in its holes
 East wall,Corner wall,5 blind rivets 3.2 x 6
 Rivets 6,Press side wall,closed in its holes
@@ -54,6 +100,8 @@ Roof,West wall,lies on its upper edge
 Roof,East wall,lies on its upper edge
 Roof,Corner wall,lies on its upper edge
 Roof,Back wall,pushed under its folded edge
+Slit felt,Slit block,glued in its groove
+Slit felt 2,Slit cover,glued in its groove
 Deck filler,shelf,two M5 into the shelf panel
 Rivets 7,East wall,closed in its holes
 East wall,Light hood,7 blind rivets 3.2 x 6

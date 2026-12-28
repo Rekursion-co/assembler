@@ -6,7 +6,7 @@ cell,name,kind,axis,near,item,volts,watts,amps,signals,safe_state,safety,why
 *,Power is on,other,,control,,24,0,0.01,di:1 while both contactors of the cell are closed,0: no axis is enabled,no,"closed contacts of both contactors in series"
 *,Cabinet thermometer,thermometer,,control,PT1000 with transmitter 4 to 20 mA,24,0,0.01,"ai:C",,no,the cabinet is small and warm
 *,Cabinet fan,fan,,control,filter fan 120 mm 24 V,24,6,0.25,"do:run",off,no,takes the heat of drives and supplies away
-Motors,Strip sensor,limit,,Feed roll,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while there is strip under the sensor",,no,the feed must not run without strip
+Motors,Strip sensor,limit,,Strip sensor,inductive sensor PR08-2DP,24,0.3,0.013,"di:1 while there is strip under the sensor",,no,the feed must not run without strip
 Motors,Wire sensor,limit,,Wire guide,inductive sensor PR08-2DP,24,0.3,0.013,"di:pulses while the wire runs over its pulley",,no,a broken wire would spoil a stator without anybody seeing it
 Motors,Door leaf switch,lock,,Door leaf switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,the laser box is open to the line when the leaf is up
 Motors,Laser cover switch,lock,,Laser cover switch,coded magnetic switch 2 NC,24,0.2,0.01,safety,open: mains of the laser off,yes,"the roof of the box comes off for cleaning. IEC 60825-1 asks for a safety interlock at such a cover"

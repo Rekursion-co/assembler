@@ -83,8 +83,9 @@ class Shape:
         if s.rod:
             s.long = float(np.linalg.norm(L))
             s.d = L / s.long
-            if not s.lean:
-                s.k = int(np.argmax(L))
+            if not s.lean:  # some are written from the far end to the near one
+                s.k = int(np.argmax(np.abs(L)))
+                s.lo, s.hi = np.minimum(s.lo, s.hi), np.maximum(s.lo, s.hi)
         e = s.r * np.sqrt(np.maximum(0, 1 - s.d**2)) if s.rod else np.zeros(3)
         s.min, s.max = np.minimum(s.lo, s.hi) - e, np.maximum(s.lo, s.hi) + e
         s.size = s.max - s.min
