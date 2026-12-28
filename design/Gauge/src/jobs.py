@@ -1,11 +1,12 @@
 """What the gauge cell can do for every made part of the line. Writes data/jobs.csv and data/proved.csv.
 
-python design/Gauge/src/jobs.py [--procs 2] [--every 97] [--fresh] [--no-proof] [--check] [--play] [--lists [folder [part ...]]] [--test]. Every different
+python design/Gauge/src/jobs.py [--procs 2] [--every 97] [--fresh] [--no-proof] [--check [--share 1/3]] [--play] [--lists [folder [part ...]]] [--test]. Every different
 part gets its list of moves from plan.py, and proof.py replays the list over the true shape. That is some hours of one processor for the whole line.
 What was found is kept outside the project under the content of the shape, the tables of the cell and the programs, so a second run only repeats what has
 changed. Times in inputs/process.csv change no move, so they do not count there. --every takes each n-th list by name, a sample that nobody has
 chosen, --fresh forgets what was kept. --check says whether the saved tables are those of today, without proving again. The hardest lists are saved in
 data/worst_moves.csv and data/worst_pieces.csv, and --play sends them through design/src/cellclash.py too.
+--share lets several computers check, each one its part.
 
 --lists writes the lists for the control program into design/Gauge/lists or another folder, two files for each: <list>.csv has the columns of data/moves.csv,
 feed, the mm/s on a way that cuts, size, the line of design/Parts/inspection.csv for which a touch is made, and raised, the mm that the part stays over
@@ -45,8 +46,16 @@ TESTS = 'src/proof.py', 'data/loops.csv'
 
 
 def keep_in(folder):
+    """The start of each helper process."""
     global KEEP
     KEEP = folder
+    # On Linux a helper gets the search path that the first process has by now, with the other cells in front. Every cell has a file cell.py
+    sys.path.insert(0, str(HOME / 'src'))
+
+
+def save(path, what):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(what), encoding='utf8')
 
 
 def text(paths, read=None):
@@ -123,7 +132,7 @@ def planned(key):
                    under=round(float(sum(e.length for _, e in q.left)), 1), note='; '.join(q.why), sizes=[list(v.key) for v in q.done_sizes],
                    touches=q.p.touches, holes=len(q.felt), regrips=q.regrips, rows=q.p.rows, pieces=q.p.sizes, meant={str(k): ' '.join(v.no for v in L) for k, L in q.p.meant.items()}, raised={str(k): v for k, v in q.p.raised.items()})  # fmt: skip
     out['cpu'] = round(time.process_time() - began, 1)
-    p.write_text(json.dumps(out), encoding='utf8')
+    save(p, out)
     return out
 
 
@@ -150,7 +159,7 @@ def proved(key, q):
     except Exception:
         return dict(bad=['FAULT ' + traceback.format_exc().splitlines()[-1]], places=0, sum=sum_[:12], cpu=0)
     out |= dict(sum=sum_[:12], cpu=round(time.process_time() - began, 1))
-    p.write_text(json.dumps(out), encoding='utf8')
+    save(p, out)
     return out
 
 
@@ -299,6 +308,14 @@ def test():
     return good < len(noticed) or fine < len(sound)
 
 
+def key_of(r):
+    """The name of the list for a part of data/shape_of.csv, empty if it cannot have one."""
+    import plan
+
+    metal = plan.metal_of(r['material'])
+    return r['shape'] + metal[0] if r['shape'] and metal else ''
+
+
 def rows(found):
     """data/jobs.csv from what was found."""
     import pace
@@ -307,8 +324,7 @@ def rows(found):
     h, study, added = by_hand()
     out = []
     for n, r in plan.tables()[0].items():
-        metal = plan.metal_of(r['material'])
-        key = r['shape'] + metal[0] if r['shape'] and metal else ''
+        key = key_of(r)
         hand = sum(h[i] for i in study[n]) / len(study[n]) if study.get(n) else added
         q = found.get(key)
         asked = plan.sizes_of(n)
@@ -365,30 +381,50 @@ def worst(found, tests):
     return list(dict.fromkeys(min(good, key=lambda k: (f(k), k)) for f in hard.values()))
 
 
-def play():
-    """A second opinion on the hardest lists: the program that also plays the sample moves of the four cells."""
+def played(motor):
+    """One list of data/worst_moves.csv in design/src/cellclash.py."""
     import cellclash as cc
 
     csv.field_size_limit(10**7)  # a round part is hundreds of boxes in one field
-    read, cc.rows = cc.rows, lambda cell, name: read(cell, WORST.get(name, name))
+    read = cc.rows
+    cc.rows = lambda cell, name: read(cell, WORST.get(name, name))
+    try:
+        p = cc.Play(cc.Cell('Gauge'), motor, False)
+    finally:
+        cc.rows = read
+    return motor, p.poses, [f'{a} ({b})' for a, b in p.hits.items()] + sorted(p.beyond)
+
+
+def play(procs):
+    """A second opinion on the hardest lists: the program that also plays the sample moves of the four cells."""
+    rows_ = table(HOME / WORST['data/moves.csv'])
+    long = C.Counter(r['motor'] for r in rows_)
     bad = 0
-    for m in dict.fromkeys(r['motor'] for r in cc.rows('Gauge', 'data/moves.csv')):
-        p = cc.Play(cc.Cell('Gauge'), m, False)
-        said = [f'{a} ({b})' for a, b in p.hits.items()] + sorted(p.beyond)
-        bad += bool(said)
-        print(f'{m}: {p.poses} positions, {said or "nothing meets"}', flush=True)
-    return bad
+    with cf.ProcessPoolExecutor(procs, initializer=keep_in, initargs=(KEEP,)) as pool:
+        for motor, poses, said in pool.map(played, sorted(long, key=lambda m: -long[m])):
+            bad += bool(said)
+            print(f'{motor}: {poses} positions, {said or "nothing meets"}', flush=True)
+    print(f'{len(long)} hard lists played, {bad} of them meet something')
+    return bool(bad or not long)
+
+
+def told(old, found, good):
+    """The answer of --check."""
+    know = {r['list']: r for r in table(PROVED)}
+    gone = [k for k in good if refused(know.get(k), *files(found[k]))]
+    print(f'{len(found)} different parts planned again, {len(good)} have moves. data/jobs.csv is {"old" if old else "the one of today"}. Lists that are not proved: {len(gone)}')  # fmt: skip
+    return bool(old or gone)
 
 
 def main():
-    if '--play' in sys.argv:
-        return play()
     if '--test' in sys.argv:
         return test()
     import plan
 
     arg = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d  # noqa: E731
     global KEEP
+    if '--play' in sys.argv:
+        return play(arg('--procs', 2))
     if '--fresh' in sys.argv:
         KEEP = pathlib.Path(tempfile.mkdtemp())
     KEEP.mkdir(exist_ok=True)
@@ -404,6 +440,10 @@ def main():
     if '--check' in sys.argv:
         proof = False
     keys = keys[::every]
+    share, of = map(int, sys.argv[sys.argv.index('--share') + 1].split('/')) if '--share' in sys.argv else (1, 1)
+    if not 1 <= share <= of or of > 1 and '--check' not in sys.argv:
+        raise SystemExit('--share 2/3 is the second of three shares, and only for --check')
+    keys = keys[share - 1 :: of]
     began, found, tests = time.time(), {}, {}
     with cf.ProcessPoolExecutor(arg('--procs', 2), initializer=keep_in, initargs=(KEEP,)) as pool:
         for i, (key, q, r) in enumerate(pool.map(one, [(k, proof) for k in keys], chunksize=4)):
@@ -421,6 +461,12 @@ def main():
     if every > 1:
         return bool(proof and wrong)
     out = rows(found)
+    if of > 1:  # parts whose list belongs to another share are looked at there
+        mine = {n for n, r in plan.tables()[0].items() if (k := key_of(r)) in found or not k}
+        old = [r for r in table(JOBS) if r['part'] in mine] != [
+            {k: str(v) for k, v in r.items()} for r in out if r['part'] in mine
+        ]
+        return told(old, found, good)
     for what, col in (('pieces of the first line', 'pieces'), ('pieces of the whole line', 'line')):
         n = C.Counter()
         for r in out:
@@ -432,11 +478,7 @@ def main():
         dict(C.Counter(r['takes'] for r in out if r['place'].startswith('cell'))),
     )
     if '--check' in sys.argv:
-        old = table(JOBS) != [{k: str(v) for k, v in r.items()} for r in out]
-        know = {r['list']: r for r in table(PROVED)}
-        gone = [k for k in good if refused(know.get(k), *files(found[k]))]
-        print(f'data/jobs.csv is {"old" if old else "the one of today"}. Lists that are not proved: {len(gone)}')
-        return bool(old or gone)
+        return told(table(JOBS) != [{k: str(v) for k, v in r.items()} for r in out], found, good)
     write(JOBS, out)
     if proof:
         write(PROVED, [dict(list=k, sum=sum_of(*files(found[k])), tables=TABLES, moves=len(found[k]['rows']), places=t['places'], edges_mm=t.get('edges', ''), cone_mm=t.get('cone', ''), brush_mm=t.get('brush', ''), narrow=t.get('narrow', ''), wide=t.get('wide', ''), friction=t.get('friction', ''), faults='; '.join(t['bad'])) for k in good for t in [tests[k]]])  # fmt: skip
