@@ -40,11 +40,11 @@ One hand on a rail carries the pieces. A person refills material and changes nee
 |---|---|
 | Do own motors move every axis? | Yes, but the hardest one (N07/Z5) has little reserve: 1.04 times the need in one of twenty bad cases |
 | Does the line run with them? | The control program finished every machine list and one whole product in the simulated factory |
-| Does anything in the cell collide? | No, in 8,516 moves for ten motors, with the other stations at work |
+| Does anything in the cell collide? | No, in 11,069 moves for thirteen motors, with the other stations at work |
 | How long does one set take? | 14.3 days with 8 % scrap. The goal is 27 days |
-| Does light of the laser get out? | About 0.01 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams and black paint, so it has to be measured |
+| Does light of the laser get out? | About 0.05 mW by calculation, even if the source gives its full 800 W. The limit for eyes (class 1) is 1.95 mW. That counts on closed seams, felt at the rolls and black paint, so it has to be measured |
 | Is a fast motor strong enough for a fan and a spindle? | Yes, with 7 % of current to spare in the hardest cut of the spindle and 18 % at the strongest fan |
-| What does it cost? | The cell costs about US$12,600 before freight and reserve, US$6,000 of it for the laser. In the first line its motors save US$6,400 of bought parts, so it pays for itself after about two lines |
+| What does it cost? | The cell costs about US$9,100 before freight and reserve, US$2,500 of it for laser and cutting head. In the first line its motors save US$5,700 of bought parts, so it pays for itself after about 1.6 lines. The goal was 1.5 |
 | Does the line stay below its price limit? | Yes, because other machines wait for the second line. [Every step](../../planning/price_plan.csv). The maker of the laser has not answered yet ([F109](../../planning/findings.csv)) |
 
 The magnetic model is within 10 % of a published motor and within 6 % of a field calculation with Elmer ([proof/](proof)).

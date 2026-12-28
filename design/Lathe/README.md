@@ -68,7 +68,7 @@ The cell is part of the first line and is made before the other cells, because i
 
 ## What still comes from outside
 
-- **197 turned parts of a whole line**, 81 of the first one: 83 are too thick, 40 have holes, slots or flats beside the middle, 29 have a fit that the cell does not hold, and 44 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
+- **206 turned parts of a whole line**, 81 of the first one: 85 are too thick, 41 have holes, slots or flats beside the middle, 35 have a fit that the cell does not hold, and 45 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
 - **20 linear units and 9 ball screws** where load, wear or torque is too much for our own ones.
 - **Hardened round bar, wheels, bearings, collets, rails, the glass scale, drives.**
 - **Six round parts of the first cell.** It cannot turn its own. A workshop makes them for about US$45 each, a guess that the table counts.
