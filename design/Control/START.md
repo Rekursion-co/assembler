@@ -140,8 +140,8 @@ python simwire.py --live         # the lathe cell in real time, started as on re
 
 1. EtherCAT drives: give each its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
 2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
-3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets 115.2 kbit/s, change register 2000h to 4 afterwards.
-4. Load cell module LC3: its registers are not published. `python registers.py LC3 PORT ADDRESS` finds them with a known weight.
+3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
+4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. Put a block of known height under the press, note how far it goes on until the switch comes, and measure the force there with a gauge. Do that again every few months: nothing shows a spring that has grown tired.
 5. Input board of the gauge probe: does not exist yet. `cellbus.py` says at `OWN` what it has to answer.
 6. Everything that was found goes into `bench_<Cell>.json`, see `cellbus.bench`. A program that leads through this does not exist yet.
 

@@ -170,13 +170,18 @@ Motors,press,,start,,,,,,prove,Press thermostat,1,,,,
 Motors,press,,start,,,,,,guard,Press thermostat,1,,,,
 Motors,press,,start,,,,,,prove,Heaters are cut,0,,,,
 Motors,press,,start,,,,,,guard,Heaters are cut,0,,,,
-Motors,press,,start,,,,,,within,Press Z motor current,,-60,150,,The press shows a force although it is up: look for something that is stuck
+Motors,press,,start,,,,,,prove,Press spring switch,0,,,,
+Motors,press,,start,,,,,,guard,Press spring switch,0,,,,
 Motors,press,,press,hot plate down,,,,before,within,Press thermocouple,,plate_C-10,plate_C+15,900,The plates of the press do not come to their temperature: look at the heater
 Motors,press,,press,hot plate down,,,,before,guard,Press thermocouple,,plate_C-25,plate_C+20,,The plates of the press got too cold or too hot while a stack was in it: this stack is scrap
-Motors,press,,press,hot plate down,,,,after,squeeze,Press Z motor current,3,press_N*0.95,,,
-Motors,press,,press,hot plate down,,,,after,guard,Press Z motor current,,press_N*0.6,press_N*1.3,,The press loses its force: look at the stack
+Motors,press,,press,hot plate down,,,,,short,,0.5,,,,
+Motors,press,,press,hot plate down,,,,after,free,Press spring switch,,,,,
+Motors,press,,press,hot plate down,,,,after,press,Press spring switch,0.4,,0.1,,
+Motors,press,,press,hot plate down,,,,after,guard,Press spring switch,1,,,,The press loses its force: look at the stack
 Motors,press,,press,hot plate down,,,,after,wait,the stack bonds,{bond_s},,,,
-Motors,press,,press,hot plate up,,,,before,free,Press Z motor current,,,,,
+Motors,press,,press,hot plate up,,,,before,free,Press spring switch,,,,,
+Motors,press,,press,hot plate up,,,,after,prove,Press spring switch,0,,,,
+Motors,press,,press,hot plate up,,,,after,guard,Press spring switch,0,,,,
 Motors,press,,press,hot plate up,,,,before,free,Press thermocouple,,,,,
 Motors,coat,,start,,,,,,prove,Oven thermostat,1,,,,
 Motors,coat,,start,,,,,,guard,Oven thermostat,1,,,,
@@ -200,12 +205,17 @@ Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,23,27,,
 Motors,wind,,wind,needle up,,,,after,dial,Cutter drive place out,0,,,,
 Motors,wind,,wind,needle up,,,,after,within,Cutter drive place,,-1,2,,The wire cutter does not go back: look for a jam
 Motors,wind,,wind,needle up,,,,after,dial,Wire brake,0,,,,
-Motors,join,,start,,,,,,within,Join Z motor current,,-15,40,,The head of the joining place shows a force although it is up: look for something that is stuck
+Motors,join,,start,,,,,,prove,Join spring switch,0,,,,
+Motors,join,,start,,,,,,guard,Join spring switch,0,,,,
 Motors,join,,join,glue over the middle,,,,before,person,,,,,,"Put the rotor with its bearings and the second cap into the stator on the joining table, then shut the cell"
 Motors,join,,join,glue down,,,,after,on,Air dryer and valves glue air,,,,,
 Motors,join,,join,glue down,,,,after,wait,glue,1,,,,
 Motors,join,,join,glue down,,,,after,off,Air dryer and valves glue air,,,,,
-Motors,join,,join,pin down,,,,after,squeeze,Join Z motor current,3,bearing_N*0.95,,,
+Motors,join,,join,pin down,,,,,short,,0.5,,,,
+Motors,join,,join,pin down,,,,after,free,Join spring switch,,,,,
+Motors,join,,join,pin down,,,,after,press,Join spring switch,0.4,,0.1,,
+Motors,join,,join,pin up,,,,after,prove,Join spring switch,0,,,,
+Motors,join,,join,pin up,,,,after,guard,Join spring switch,0,,,,
 Motors,join,,join,screws,,,,after,squeeze,Driver motor current,360,2,,,
 Motors,join,,join,driver up,,,,after,within,Driver motor current,,-0.2,0.4,,The driver shows a torque although it is free
 Motors,join,,join,head home,,,,after,wait,the glue sets,{glue_s},,,,
@@ -214,9 +224,9 @@ Motors,test,,test,contacts,,,,after,on,Leak test puts,,,,,
 Motors,test,,test,contacts,,,,after,wait,leak test,1,,,,
 Motors,test,,test,contacts,,,,after,verdict,Leak test current,0.02,,,,The winding touches the stack
 Motors,test,,test,contacts,,,,after,off,Leak test puts,,,,,
-Motors,test,,test,contacts,,,,after,within,Load cell,,-30,30,,The load cell shows a load with nothing on it: look at the coupling
+Motors,test,,test,contacts,,,,after,within,Load cell,,-0.6,0.6,,The load cell shows a load with nothing on it: look at the coupling
 Motors,test,,test,runs,,,,before,time,,{test_s},,,,
-Motors,test,,test,runs,,,,before,watch,Load cell,,200,1800,,
+Motors,test,,test,runs,,,,before,watch,Load cell,,2,17.7,,
 Motors,test,,test,contacts back,,,,after,within,Contact drive lag,,-0.05,0.1,,The contacts hang behind: look for something in their way
 Motors,hand,,,grip,,Runner finger 1,,after,squeeze,Hand drive lag,1.5,0.3,,,
 Motors,hand,,,grip,,Runner finger 1,,after,guard,Hand drive lag,,0.12,,,The piece has slipped out of the hand: take it out by hand
