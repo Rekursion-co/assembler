@@ -3,7 +3,7 @@ Two machines alone on the full line of 56 drives: first start, a job, a drive th
 new modules that get their address, and the bench test with a person who takes his time. What it cannot show: whether the real drives and modules behave as their manuals say.
 """
 
-import json, pathlib, random, sys, tempfile, threading, time
+import json, pathlib, random, sys, tempfile, threading, time, types
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -234,12 +234,35 @@ def number_test(bad):
         bad.append('two modules with one address, or the address of the safety input given away')
 
 
+def round_test(bad):
+    """An axis at 300 mm/s that runs 15 ms behind is sound, also when a round came late and the next one follows at once. One that stands still is not."""
+    import runtime as R
+
+    place = lambda t: 1000 * t * t if t < 0.15 else 22.5 + 300 * (t - 0.15)  # mm, with a ramp of 2000 mm/s2
+    for way, rounds in (('even', [0.01]), ('late', [0.019, 0.001]), ('very late', [0.05, 0.001, 0.001, 0.008])):
+        for stuck in (False, True):
+            m = R.Machine.__new__(R.Machine)
+            m.cfg = dict(axes={'A': dict(drives=['d'], per_mm=400.0)})
+            m.moving, m.held, m.hand, m.refs, m.was, m.looked_at, t, seen = {'A': 0.0}, [], False, False, {}, set(), 0.0, None  # fmt: skip
+            for k in range(60):
+                m.dt = rounds[k % len(rounds)]
+                t += m.dt if m.dt > 0.002 else 0.0  # the drives get a new place only every few milliseconds
+                at = 0.0 if stuck else place(max(0.0, t - 0.015))
+                m.bus = types.SimpleNamespace(error=lambda d: '', demand=lambda d: place(t) * 400, position=lambda d: at * 400)  # fmt: skip
+                if m.fault_now() and seen is None:
+                    seen = t
+            if stuck != (seen is not None) or stuck and seen > 0.12:
+                bad.append(f'rounds {way}, axis {"stuck" if stuck else "sound"}: lag reported {"never" if seen is None else f"after {seen:.3f} s"}')  # fmt: skip
+
+
 def main():
     bad = []
     t = time.monotonic()
     say = lambda *x: print(f'   {time.monotonic() - t:5.1f} s', *x, flush=True)
     number_test(bad)
     say('modules numbered')
+    round_test(bad)
+    say('late rounds')
     line_test(bad, say)
     person_test(bad, say)
     print(

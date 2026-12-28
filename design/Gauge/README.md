@@ -121,11 +121,12 @@ Rails, ball screws, bearings, a glass scale, a camera, a [master plate](masterpl
 
 - **It can hurt people.** The arm pushes harder than 100 N and the cone turns with 9,000 rpm. One lock with a bar holds all four hatches, and springs at each hatch tell whether it is shut. The [circuit](electrical/README.md) stops the cell with every single fault that we played. The boards and springs are our own and have no approval, so a safety person has to accept them. If not, bought switches take their place, about US$87 each ([F148](../../planning/findings.csv)).
 - **It can burn.** Fine aluminium with steel dust burns very hot. Cassettes and brushes are separate, and a pin tells which cassette is in. Nobody who may judge it has looked at that (F149).
-- **It may measure worse than calculated.** The probe is our own and does not exist yet. Its error, the friction of the pads and the tilt of the arm are assumptions (F150).
+- **It may measure worse than calculated.** The probe is our own. It is drawn down to its board and its program, but nobody has built one (F187). Its error, the friction of the pads and the tilt of the arm are assumptions (F150).
 - **The lists of moves are only as good as the drawings.** In them each part is exactly as drawn, and nothing bends or slips. The planner and its proof have the same author. The first piece of each kind needs a person beside the stop button.
 - **The camera has only seen drawn pictures.** Real metal shines and is dirty. Two parts that differ only in a hidden hole look the same to it.
 - Drawings and lists for a workshop are in [build](build/README.md), the wiring is in [electrical](electrical/README.md). They are calculated, not signed. Start with [open_points.csv](build/open_points.csv). Many prices are guesses.
 - Three hatches are reached from the floor of the aisle, the fourth from the bay of the lift N01.
+- **The stop of the cutter has to be set by hand.** It decides how high the ring stands when no part is there: 87.1 to 87.5 mm above the tool plate. Push the slide down by about 16 mm until the stop screw grips, set it with a hex key of 2.5 mm and lock its nut. Then 215 g on the ring must press it down, and 120 g must not. If 215 g do not, take a shim out from under the spring.
 - Trial P24 measures one ring 25 times, P25 moves plates by hand along the same cone. Until both pass, the plan keeps the people.
 
 ## Files
