@@ -10,7 +10,7 @@ from cell import HOME, XB, XE, XP, XT, YB, YP
 spec = importlib.util.spec_from_file_location('scenes', HOME.parent / 'Lathe/src/draw.py')
 scenes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(scenes)  # it reads the tables of the folder in which this script lies
-scenes.HIDE = ('housing', 'hatch', 'hose', 'side wall')
+scenes.HIDE = ('housing', 'hatch', 'hinge', 'hose', 'side wall')
 scenes.COLOUR = {'part': scenes.WORK, 'master plate': scenes.STONE}
 
 
