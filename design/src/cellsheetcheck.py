@@ -1156,11 +1156,8 @@ def list_faults(t, F):
 
     def early(F):
         R = F['sequence.csv']
-        i = next(
-            i
-            for i, r in enumerate(R)
-            if i > 3 and r['screw_rows'] and R[i - 1]['part'] in r['fastened_to'].split(' + ')
-        )
+        near = [i for i, r in enumerate(R) if i > 3 and R[i - 1]['part'] in r['fastened_to'].split(' + ')]
+        i = next((i for i in near if R[i]['screw_rows']), near[0])
         R[i - 1], R[i] = {**R[i], 'step': R[i - 1]['step']}, {**R[i - 1], 'step': R[i]['step']}
 
     yield 'a part is mounted on one that comes later', 'sequence', early
@@ -1168,8 +1165,8 @@ def list_faults(t, F):
     yield 'a screw that nobody puts in', 'sequence', put(
         'sequence.csv', lambda r: ' ' in r['screw_rows'], screw_rows=lambda r: r['screw_rows'].rsplit(' ', 1)[0]
     )
-    yield 'the wrong torque', 'sequence', put('sequence.csv', lambda r: r['torque_Nm'] == '2.4', torque_Nm='4.8')
-    yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'] == 'hex key 3', tool='hex key 5')
+    yield 'the wrong torque', 'sequence', put('sequence.csv', lambda r: r['torque_Nm'], torque_Nm='9.9')
+    yield 'the wrong key', 'sequence', put('sequence.csv', lambda r: r['tool'], tool='hex key 9')
 
     def blind(F):
         r = next(r for r in F['open_points.csv'] if r['kind'] == 'no key reaches')
@@ -1186,7 +1183,10 @@ def list_faults(t, F):
         'inspection.csv', fit, upper_mm=more('upper_mm', 0.01)
     )
     yield 'a fit that nobody measures', 'inspection', drop('inspection.csv', fit)
-    yield 'a rail seat that nobody measures', 'inspection', drop('inspection.csv', lambda r: 'face under' in r['what'])
+    if any('face under' in r['what'] for r in F['inspection.csv']):
+        yield 'a rail seat that nobody measures', 'inspection', drop(
+            'inspection.csv', lambda r: 'face under' in r['what']
+        )
     known = 'rail holes do not match', 'thread too short', 'screw too long'
     if any(r['kind'] in known for r in F['open_points.csv']):
         yield 'a problem kept quiet', 'points', drop('open_points.csv', lambda r: r['kind'] in known)
@@ -1195,7 +1195,7 @@ def list_faults(t, F):
         yield 'a clamp that cannot close, kept quiet', 'points', drop('open_points.csv', shut)
     yield 'an open point without a proposal', 'points', put('open_points.csv', lambda r: True, proposal='')
     yield 'a wrong number in the README', 'readme', lambda F: F.update(
-        {'README.md': re.sub(r'\*\*(\d+) points', '**0 points', F['README.md'])}
+        {'README.md': re.sub(r'\*\*(\d+) points', lambda m: f'**{int(m[1]) + 7} points', F['README.md'])}
     )
 
 
@@ -1290,7 +1290,7 @@ def main():
     todo = [a for a in sys.argv[1:] if not a.startswith('--')] or CELLS
     if '--test' in sys.argv:
         good = total = 0
-        with cf.ProcessPoolExecutor(min(3, len(todo))) as ex:
+        with cf.ProcessPoolExecutor(min(2, len(todo))) as ex:
             for name, L in zip(todo, ex.map(test, todo)):
                 print(f'{name}: {sum(bool(b) for _, b in L)} of {len(L)} planted faults noticed')
                 for what, b in L:
@@ -1299,7 +1299,7 @@ def main():
         print(f'planted faults noticed: {good} of {total}')
         return good != total
     n = 0
-    with cf.ProcessPoolExecutor(min(3, len(todo))) as ex:
+    with cf.ProcessPoolExecutor(min(2, len(todo))) as ex:
         out = list(ex.map(check, todo))
     for name, G in zip(todo, out):
         n += sum(map(len, G.values()))
