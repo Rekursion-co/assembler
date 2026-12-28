@@ -28,7 +28,7 @@
 "Air dryer and valves cutting air":{"kind":"do","at":["Motors","M7",12],"stop":"off"},
 "Air dryer and valves powder air":{"kind":"do","at":["Motors","M7",13],"stop":"off"},
 "Air dryer and valves glue air":{"kind":"do","at":["Motors","M7",14],"stop":"off"},
-"Air pump motor":{"kind":"spindle","at":["drive","Motors-U7.1"],"full":3000.0,"most_s":10.0,"stop":"off","say":"The air pump does not come to its speed: look at the pump and its drive","say_off":"The air pump still turns although it is off"},
+"Air pump motor":{"kind":"spindle","at":["drive","Motors-U7"],"full":3000.0,"most_s":10.0,"stop":"off","say":"The air pump does not come to its speed: look at the pump and its drive","say_off":"The air pump still turns although it is off"},
 "Air pressure":{"kind":"ai","at":["Motors","M1",8],"full":10.0,"low":7.0,"high":9.5,"most_s":180.0,"say":"The air tank has too little air or too much: look at the pump and for a leak. The mill lives from it too","range":"4-20"},
 "Filter fan speed":{"kind":"dial","at":["Motors","M2",8],"full":3000.0,"most_s":8.0,"enable":"Filter fan run","stop":"off","proof":["Filter fan pulses","Suction switch"],"range":"volt"},
 "Filter fan run":{"kind":"do","at":["Motors","M7",11],"stop":"off"},

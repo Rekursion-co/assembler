@@ -60,7 +60,7 @@ def drive_of(cell, d):
     if re.fullmatch(r'U\d+\.\d', a[0]):
         return f'{cell}-{a[0]}', 'servo'
     if re.fullmatch(r'U\d+', a[0]):
-        return f'{cell}-{a[0]}.1', 'servo'
+        return f'{cell}-{a[0]}', 'servo'
     return f"{cell}/{d['name']}", 'small'
 
 
@@ -313,6 +313,7 @@ class Bodies:
 
         s.np = np
         s.t = t
+        s.known = {}
         s.A = {a['axis']: a for a in t.axes}
         s.of = {a['group']: a for a in t.axes}
         part = {r['name']: r['group'] for r in rd(D / t.cell / 'data/parts.csv')}
@@ -332,6 +333,15 @@ class Bodies:
         for r in rd(D / t.cell / 'data/around.csv'):
             s.box.append((r['of'], 'base', np.array([float(r[k]) for k in ('x0', 'y0', 'z0')]), np.array([float(r[k]) for k in ('x1', 'y1', 'z1')])))  # fmt: skip
 
+        group = np.array([g for _, g, *_ in s.box])
+        s.sets = {}  # group -> numbers of its boxes, their middles and half sizes
+        for g in dict.fromkeys(group):
+            on = np.where(group == g)[0]
+            a, b = np.array([s.box[i][2] for i in on]), np.array([s.box[i][3] for i in on])
+            s.sets[g] = on, (a + b) / 2, (b - a) / 2
+        s.moves = np.where(group != 'base')[0]
+        s.other = group[s.moves, None] != group[None, :]
+
     def pose(s, g, at):
         np = s.np
         a = s.of.get(g)
@@ -350,23 +360,23 @@ class Bodies:
 
     def touching(s, at):
         """Pairs of parts whose boxes overlap here."""
+        key = tuple(round(v, 2) for v in at.values())
+        if key not in s.known:
+            s.known[key] = s._touching(at)
+        return s.known[key]
+
+    def _touching(s, at):
         np = s.np
-        P = {g: s.pose(g, at) for g in {b[1] for b in s.box}}
-        lo, hi = [], []
-        for _, g, a, b in s.box:
-            R, q = P[g]
-            m, e = (a + b) / 2, (b - a) / 2
-            m, e = R @ m + q, abs(R) @ e
-            lo.append(m - e)
-            hi.append(m + e)
-        lo, hi = np.array(lo), np.array(hi)
-        out = set()
-        for i, (n, g, *_) in enumerate(s.box):
-            if g == 'base':
-                continue
-            j = np.where((lo[i] < hi - 0.05).all(1) & (lo < hi[i] - 0.05).all(1))[0]
-            out |= {(n, s.box[k][0]) for k in j if s.box[k][1] != g}
-        return out
+        lo, hi = np.empty((len(s.box), 3)), np.empty((len(s.box), 3))
+        for g, (on, m, e) in s.sets.items():
+            R, q = s.pose(g, at)
+            m, e = m @ R.T + q, e @ abs(R).T
+            lo[on], hi[on] = m - e, m + e
+        A = s.moves
+        near = s.other.copy()
+        for k in range(3):
+            near &= (lo[A, None, k] < hi[None, :, k] - 0.05) & (lo[None, :, k] < hi[A, None, k] - 0.05)
+        return {(s.box[A[i]][0], s.box[j][0]) for i, j in np.argwhere(near)}
 
     def way(s, a, b, base):
         """Pairs that come together on the way from a to b and are not together at a place that was played."""
@@ -506,7 +516,7 @@ def lathe(t, units):
     out, t.more = [], {}
     P = sums.P
     for i, r in enumerate(rd(D / 'Lathe/data/work.csv')):
-        if r['work'] in ('turned', 'outside'):  # one line for each kind there, one for each part in turned.csv
+        if r['work'] in ('turned', 'outside', 'laser'):  # one line for each kind there, one for each part in turned.csv
             continue
         n = int(float(r['pieces'] or 1))
         if r['work'] == 'screw':
@@ -741,7 +751,24 @@ def test():
         t.said or miss.append(name)
         if '-v' in sys.argv:
             print(f'{name}: {t.said[:1]}')
-    print(f'build_cells.py: {len(F) - len(miss)} of {len(F)} planted mistakes noticed', *miss)
+    G = [  # the cables that --ways looks at, while all axes stand at home
+        ('a cable with a longer bend', 'Gauge', 'Loop of X', lambda w: [*w[:4], str(float(w[4]) + 300), w[5]]),
+        (
+            'a cable round an axis 100 mm nearer to its motor',
+            'Lathe',
+            'Loop of B',
+            lambda w: [*w[:5], str(float(w[5]) + 100), w[6]],
+        ),
+    ]
+    for name, c, loop, f in G:
+        t = Tables(c)
+        home = {a['axis']: float(a['home']) for a in t.axes}
+        sound = cable.Look(c, t.loops).hits(home)
+        r = row(t.loops, loop=loop)
+        r['shape'] = ' '.join(f(r['shape'].split()))
+        if sound or not cable.Look(c, t.loops).hits(home):
+            miss.append(name)
+    print(f'build_cells.py: {len(F) + len(G) - len(miss)} of {len(F) + len(G)} planted mistakes noticed', *miss)
     return 1 if miss else 0
 
 

@@ -406,30 +406,31 @@ Mill Spindle back plate,cell,1,0,steel,68.9 x 28.5,,,,,,,,thicker than 30 mm,too
 Mill Drawbar,cell,1,0,steel,28 x 180,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
 Mill Cylinder floor,cell,1,0,aluminium,72 x 34,,,,,,,,thicker than 30 mm,too thick
 Mill Cylinder wall,cell,1,0,aluminium,72 x 30,,,,,,,,thicker than 30 mm,too thick
-Mill Cylinder lid,cell,1,0,aluminium,72 x 20,,,,,,,,thicker than 30 mm,too thick
+Mill Cylinder lid,cell,1,0,aluminium,75 x 20,,,,,,,,thicker than 30 mm,too thick
 Mill Piston,cell,1,0,aluminium,67.8 x 29,,,,,,,,thicker than 30 mm,too thick
 Mill Piston 2,cell,1,0,aluminium,67.8 x 31.8,,,,,,,,thicker than 30 mm,too thick
-Mill Clamp shaft,cell,2,0,steel,20 x 209,,,,,,,,"too thin for its length: it gives way by 31 um under the last cut, and a centre hole for the tail is not on the drawing",too long or deep for its thickness
-Mill Clamp cam,cell,4,0,steel,21.6 x 10,,,,,,,,it turns round two lines,"two centre lines, or a thread that only a note names"
-Mill Arm shaft,cell,1,0,steel,16 x 92,turned 16 x 92 24f856,18.0,turning tool,Ø16,,7.55,5.5,,
+Mill Clamp shaft,cell,2,0,steel,20 x 209,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
+Mill Clamp cam,cell,4,0,steel,21.6 x 10,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole; it turns round two lines","holes, slots or flats beside the middle"
+Mill Arm shaft,cell,1,0,steel,16 x 90,turned 16 x 90 e2d86d,18.0,turning tool,Ø16,,7.35,5.5,,
 Mill Disc hub,cell,1,0,aluminium,34 x 112,,,,,,,,thicker than 30 mm,too thick
 Mill Chip inlet,cell,1,0,steel,38 x 56.5,,,,,,,,thicker than 30 mm,too thick
-Lathe Work spindle,cell,1,0,steel,64 x 210,,,,,,,,thicker than 30 mm,too thick
+Mill Suction washer,cell,1,0,steel,22 x 2,,,,,,,,"only 1.0 mm to hold it for the other side, 2 are needed",too short or thin to hold
+Lathe Work spindle,cell,1,0,steel,64 x 224,,,,,,,,thicker than 30 mm,too thick
 Lathe Tilt shaft,cell,1,0,steel,25 x 122,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
 Lathe Grinding spindle,cell,1,0,steel,74 x 130,,,,,,,,thicker than 30 mm,too thick
 Lathe Wheel shaft,cell,1,0,steel,25 x 137.5,,,,,,,,a thread that only its note names,"two centre lines, or a thread that only a note names"
 Lathe Spindle rear plate,cell,1,0,steel,62 x 21.5,,,,,,,,thicker than 30 mm,too thick
 Lathe Speed disc,cell,1,0,steel,44 x 8,,,,,,,,thicker than 30 mm,too thick
-Lathe Spindle cap,cell,1,0,aluminium,61.8 x 6.5,,,,,,,,thicker than 30 mm,too thick
+Lathe Spindle cap,cell,1,0,aluminium,64.8 x 6.5,,,,,,,,thicker than 30 mm,too thick
 Lathe Turret bearing seat,cell,1,0,aluminium,48 x 15,,,,,,,,thicker than 30 mm,too thick
 Lathe Turret disc,cell,1,0,steel,120 x 40,,,,,,,,thicker than 30 mm,too thick
-Lathe Turret shaft,cell,1,0,steel,20 x 73.4,turned 20 x 73.4 cd7cb2,22.0,"turning tool, drill 6, flat drill 8, boring bar 6",Ø20,,8.3,7.0,,
+Lathe Turret shaft,cell,1,0,steel,42 x 82.4,,,,,,,,thicker than 30 mm,too thick
 Lathe Snout,cell,1,0,steel,40 x 289,,,,,,,,thicker than 30 mm,too thick
-Lathe Idler pin,cell,1,0,steel,8 x 26,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
-Gauge Wrist shaft,cell,1,0,steel,25 x 53,,,,,,,,"a flat, a slot or a cross hole","holes, slots or flats beside the middle"
+Lathe Idler pin,cell,1,0,steel,8 x 32,,,,,,,,"Ø8 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
+Gauge Wrist shaft,cell,1,0,steel,25 x 53,,,,,,,,"2 holes beside the middle or across; a flat, a slot or a cross hole","holes, slots or flats beside the middle"
 Gauge Probe stand,cell,1,0,aluminium,40 x 25,,,,,,,,thicker than 30 mm,too thick
-Gauge Probe,cell,1,0,steel,4 x 37,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
-Gauge Ring holder,cell,1,0,aluminium,26 x 34,,,,,,,,"a bore of 18 mm, 36 mm deep: the boring bar would chatter",too long or deep for its thickness
+Gauge Probe,cell,1,0,steel,4 x 42,,,,,,,,"a groove between two shoulders, no tool of the turret gets in",a groove
+Gauge Ring holder,cell,1,0,aluminium,26 x 38.5,,,,,,,,"a bore of 18 mm, 40.5 mm deep: the boring bar would chatter",too long or deep for its thickness
 Gauge Ring,cell,1,0,POM,26 x 8,turned 26 x 8 bb2984,28.0,"turning tool, drill 10, boring bar 8",,,2.31,5.0,,
 Gauge Turner shaft,cell,1,0,steel,16 x 70,,,,,,,,"Ø10 h6 allows 4.5 um either way, the cell keeps 5.2 um",a fit that the cell does not hold
 Gauge Front pad,cell,2,0,rubber,14 x 2,,,,,,,,rubber is not turned in the cell,rubber or laminate

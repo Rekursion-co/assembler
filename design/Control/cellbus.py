@@ -1,4 +1,5 @@
-"""The cells on real wires: joins the modules of their RS485 lines and their small drives into the bus that cells.py asks for. The channels come from electrical/channels.csv of each cell.
+"""The cells on real wires: joins drives, CAN line, RS485 modules and small actuators into the bus that cells.py asks for. One program runs one cell, because each cell has its own contactors.
+The channels come from electrical/channels.csv of each cell, the drives from its devices.csv, the motors on the CAN line from cells/can.csv.
 python cellbus.py            says for each cell what is still missing before the program can run it on hardware. Never yet run on real hardware
 python cellbus.py --test     every signal goes through real frames to a made-up module and back. Planted mix-ups of wires and addresses have to be noticed
 """
@@ -8,34 +9,133 @@ import csv, json, pathlib, random, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import bus as B, cells, registers
-from modbus import Module
+import bus as B, cells, ethercat, odrive, registers
+from modbus import FAST, Module
 
 DANGER = r'heater|pump|motor|laser|valve|magnet|leak|mist|lock|fan'  # goes off by itself when the program no longer renews it
 BEAM = cells.BEAM  # within half a second, because the head stands still by then
+
+
+OWN = {
+    # our own input board of the gauge cell, function 4 from register 0: 4942h, version, state bits, probe x, y and z in 0.1 um, shaking in 0.1 mm/s2, angle of the wrist
+    # in 0.01 degree, counter of its readings. The board and its program do not exist yet, this list is what they have to answer
+    'IB': dict(fc=4, form='int16', places=list(range(9))),
+}
+IB_MARK, IB_VERSION = 0x4942, 1
+AMPS = 20.0  # A. The current of a motor on the CAN line is known, all others have to be measured
 
 
 def channels(cell):
     return B.rd(H.parent / cell / 'electrical/channels.csv')
 
 
-class Wires(B.Bus):
-    """Bus of one or more cells. chain: the servo drives, or None. lines: number -> modbus.Line."""
+def devices(cell):
+    return B.rd(H.parent / cell / 'electrical/devices.csv')
 
-    def __init__(s, cfg, chain, lines, cal=None, safe=lambda: True, maps=None, table=channels):
-        s.cfg, s.chain, s.safe_in, s.lines = cfg, chain, safe, lines
+
+def can(cell):
+    """Motors on the CAN line: name of the drive as the program calls it -> row of cells/can.csv."""
+    dev = {d['name']: d for d in devices(cell)}
+    return {f"{cell}-{dev[r['device']]['driven_by'].split()[0]}": r for r in B.rd(H / 'cells/can.csv') if r['cell'] == cell}  # fmt: skip
+
+
+def motor(name, r, hw=None):
+    """One motor of the CAN line from its row of cells/can.csv."""
+    v = lambda k: float(r[k] or 4.0)
+    return odrive.Drive(name, int(r['node']), r['task'], v('top_rps'), v('most_A'), v('up_s'), v('down_s'), hw)
+
+
+def facts(cell, q=None):
+    """What each EtherCAT drive of the cell has to be told, from devices.csv: motor, its current, brake, and whether the program needs its torque."""
+    q = q or cells.load(cell)
+    push = {s['at'][1] for s in q['signals'].values() if s['kind'] == 'current'}
+    spin = {s['at'][1] for s in q['signals'].values() if s['kind'] == 'spindle' and s['at'][0] == 'drive'}
+    out = {}
+    for d in devices(cell):
+        a = d['driven_by'].split()
+        if d['kind'] != 'motor' or not a or 'ODrive' in d['driven_by'] or not re.fullmatch(r'U\d+(\.\d)?', a[0]):
+            continue
+        n = f'{cell}-{a[0]}'
+        r = dict(
+            motor=d['item'], mA=round(1000 * float(d['amps'])), brake='yes' if 'brake' in d['safe_state'] else 'no'
+        )
+        if n in spin:
+            r['task'] = 'speed'
+        if n in push and a[1] == 'D4':
+            r['torque'] = True
+        out[n] = r
+    return out
+
+
+def baud(cell, line):
+    """All modules of a line speak at one speed. The temperature controller knows nothing above 38,400."""
+    slow = any(r['type'] == 'TC1' and r['bus'] == f'RS485 line {line}' for r in channels(cell))
+    return registers.TK4S['most_baud'] if slow else FAST
+
+
+def maps_of(cell):
+    """Registers of the modules that are not from the usual maker: found on the bench, or printed by their maker."""
+    out = dict(OWN)
+    if any(d['part_number'].startswith('TK4S') for d in devices(cell)):
+        out['TC1'] = registers.TK4S['map']
+    return out | registers.known()
+
+
+def fitted(a):
+    """A small drive as the drawing has it: its rod comes out along the longer side of its way, and the way fills its stroke. The bench test finds the real numbers."""
+    lo, hi = a['limits']
+    out = hi > -lo
+    return dict(zero=max(-lo if out else hi, 0.0), sign=1.0 if out else -1.0, stroke=a['stroke'], lo=4000.0, hi=20000.0)
+
+
+class Drives:
+    """Both kinds of drives as one: the EtherCAT line, and the motors on the CAN line. The CAN line runs in the same round, so a slide and the work spindle keep to one clock."""
+
+    def __init__(s, *lines):
+        s.lines = [x for x in lines if x]
+        s.of = {k: x for x in s.lines for k in x.d}
+        s.d = {k: x.d[k] for k, x in s.of.items()}
+        s.bad = 0
+
+    def cycle(s, now):
+        for x in s.lines:
+            x.cycle(now)
+
+    def supply(s, on):
+        for x in s.lines:
+            x.supply(on)
+
+    def __getattr__(s, name):
+        if name.startswith('_'):
+            raise AttributeError(name)
+        return lambda k, *a, **b: getattr(s.of[k], name)(k, *a, **b)
+
+
+class Wires(B.Bus):
+    """Bus of a cell. chain: Drives, an EtherCAT line, or None. lines: number -> modbus.Line. safe: only for tests, otherwise the two signals of the safety relay count."""
+
+    def __init__(s, cfg, chain, lines, cal=None, safe=None, maps=None, table=channels):
+        s.cfg, s.chain, s.lines = cfg, chain, lines
+        s.safe_in = safe or s._safe
         s.cal = cal or {}
         s.now = s.t_ec = 0.0
         s.mod, s.by, s.row = {}, C.defaultdict(list), C.defaultdict(list)
         s.next, s.turn, s.quick, s.hand, s.ref = C.Counter(), C.Counter(), set(), {}, {}
-        s.done_at, s.unknown, s.small = C.defaultdict(float), [], {}
-        maps = registers.known() if maps is None else maps
+        s.done_at, s.unknown, s.small, s.full, s.can, s.turns = C.defaultdict(float), [], {}, {}, {}, []
         names = {}  # small drive -> its two channels
+        s.gate = []
         for cell in dict.fromkeys(c['cell'] for c in cfg['machines'].values()):
-            sig = {tuple(q['at']): (n, q) for n, q in cells.load(cell)['signals'].items()}
+            known = maps_of(cell) if maps is None else maps
+            q_ = cells.load(cell)
+            sig = {tuple(q['at']): (n, q) for n, q in q_['signals'].items()}
             for r in table(cell):
                 at = cell, r['module'], int(r['channel'])
-                if r['type'] not in B.KNOWN and r['type'] not in maps:
+                n, g = sig.get(at, (r['device'], {}))
+                s.full[at] = g.get('full', 1.0)
+                if r['type'] == 'CAN':
+                    s.can[at] = next(k for k, w in can(cell).items() if w['device'] == r['device'])
+                    continue
+                if r['type'] not in B.KNOWN and r['type'] not in known:
                     s.unknown.append(r)
                     continue
                 q = s.mod.get((cell, '', r['module']))
@@ -44,11 +144,10 @@ class Wires(B.Bus):
                     q = Module(lines[line], int(r['address']), r['type'], f"{cell} {r['module']} {r['type']}")
                     q.uses = {}
                     q.range = [3] * 8 if r['type'] == 'AI8' else None  # 3: 4 to 20 mA in uA. 0: 0 to 5 V in mV
-                    q.map = dict(maps[r['type']]) if r['type'] in maps else None
+                    q.map = dict(known[r['type']]) if r['type'] in known else None
                     s.mod[cell, '', r['module']] = q
                     s.row[line].append(q)
                     s.by[cell].append(q)
-                n, g = sig.get(at, (r['device'], {}))
                 q.uses[at[2]] = n
                 if r['type'] == 'AI8' and g.get('range', '4-20') != '4-20':
                     q.range[at[2] - 1] = 0
@@ -57,16 +156,29 @@ class Wires(B.Bus):
                     (q.fast if n == BEAM else q.short).add(i)
                 if r['signal'].startswith('place'):
                     names.setdefault(f"{cell}/{r['device']}", {})['setpoint' if r['direction'] == 'out' else 'position'] = (r['module'], at[2], r['type'])  # fmt: skip
+                if n in ('Cell may run', 'Power is on') or r['type'] == 'IB':
+                    s.quick.add(q)  # asked every second time on its line
+                if n in ('Cell may run', 'Power is on'):
+                    s.gate.append(at)
+            s.turns += [g['at'][1] if g['at'][0] == 'drive' else s.can[tuple(g['at'])] for g in q_['signals'].values() if g['kind'] == 'spindle' and (g['at'][0] == 'drive' or tuple(g['at']) in s.can)]  # fmt: skip
+        s.turns = [k for k in s.turns if chain and k in chain.d]
         for u, c in cfg['machines'].items():
             s.by[u] = s.by[c['cell']]
             for n, a in c['axes'].items():
                 for d in a['drives']:
                     if a['kind'] == 'small':
                         s.small[d] = dict(machine=u, axis=n, how='follow', w=names[d])
-                    elif chain and 'edge' in a:
-                        s.ref[d] = s.cal.get('edge', {}).get(d, a['edge']) * a['per_mm']
-                        chain.place(d, 0.0, s.ref[d], a['per_mm'])
+                    elif chain:
+                        if a.get('feed') or a.get('turns'):
+                            chain.d[d].free, chain.d[d].per = a.get('turns') or 'feed', a['per_mm']
+                        if 'edge' in a:
+                            s.ref[d] = s.cal.get('edge', {}).get(d, a['edge']) * a['per_mm']
+                            chain.place(d, 0.0, s.ref[d], a['per_mm'])
         s.state = {d: dict(target=None, plan=None, v=0.0) for d in s.small}
+
+    def _safe(s):
+        """The relay lets the cell run and its contactors are shut. An old answer counts as no."""
+        return bool(s.gate) and all(s.read(a) and s.now - s.mod[s._at(a)].seen < 0.3 for a in s.gate)
 
     def _at(s, a):
         return a[0].split()[0], '', str(a[1])  # a heater hangs on the unit, its module on the cell
@@ -78,8 +190,7 @@ class Wires(B.Bus):
 
     def _cal(s, d):
         a = s.cfg['machines'][s.small[d]['machine']]['axes'][s.small[d]['axis']]
-        far = max(a['limits'], key=abs)
-        return s.cal.get('small', {}).get(d, dict(zero=0.0, sign=1.0 if far > 0 else -1.0, stroke=a['stroke'], lo=4000.0, hi=20000.0))  # fmt: skip
+        return s.cal.get('small', {}).get(d) or fitted(a)
 
     def write(s, a, v):
         q = s.mod[s._at(a)]
@@ -89,46 +200,112 @@ class Wires(B.Bus):
         q = s.mod[s._at(a)]
         return q.di[(a[2] - 1) % 8] and not q.lost
 
+    def reads(s, a):
+        """How often this input has been read."""
+        return s.mod[s._at(a)].n
+
     def dial(s, a, mA):
         s.mod[s._at(a)].mA[a[2] - 1] = mA
 
+    def _board(s, q, a):
+        """A reading of our own board. None: it says itself that this sensor is not sound, or it repeats an old reading."""
+        w = [int(v) & 0xFFFF for v in q.val]
+        if len(w) < 9 or w[0] != IB_MARK or w[1] != IB_VERSION:
+            return None
+        if w[8] != getattr(q, 'count', None):
+            q.count, q.moved = w[8], s.now
+        if s.now - q.moved > 0.5 or not w[2] >> [0, 1, 2][a[2] - 1] & 1:
+            return None
+        x, y, z = q.val[3:6]
+        return ((x * x + y * y + z * z) ** 0.5 / 1e4, q.val[6] / 10, (w[7]) / 100)[a[2] - 1]
+
     def level(s, a):
+        """uA of a 4 to 20 mA signal, or mV. Modules that send numbers are shown the same way."""
         q = s.mod[s._at(a)]
-        return q.an[a[2] - 1] if not q.lost else 0
+        if q.lost:
+            return 0
+        if q.kind == 'IB':
+            v = s._board(q, a)
+        elif q.map:
+            v = (q.val[a[2] - 1] - q.map['zero'][a[2] - 1]) / q.map['one'][a[2] - 1] * q.map['unit']
+        else:
+            return q.an[a[2] - 1]
+        return 0 if v is None else 4000 + 16000 * v / s.full[a[0].split()[0], str(a[1]), a[2]]
 
     def temp(s, a):
+        """Degrees C. Far too hot stands for: nobody knows. The controller shows 30000 and more, or -30000, when its sensor is open or outside its range."""
         q, c = s.mod[s._at(a)], a[2]
-        return (q.val[c - 1] - q.map['zero'][c - 1]) / q.map['one'][c - 1] * q.map['unit'] if not q.lost else 9999.0
+        if q.lost or abs(q.val[c - 1]) >= 30000:
+            return 9999.0
+        return (q.val[c - 1] - q.map['zero'][c - 1]) / q.map['one'][c - 1] * q.map['unit']
 
     def lag(s, k):
-        """How far a small drive hangs behind what it was told, in mm."""
-        w = s.small[k]
+        """How far a small drive hangs behind what it was told, in mm. After a move it holds the place that it reached, and what was missing to its goal is the lag."""
+        w, st = s.small[k], s.state[k]
         a = s.cfg['machines'][w['machine']]['axes'][w['axis']]
-        t = s.state[k]['target']
+        t = st['target'] if st['plan'] or st.get('goal') is None else st['goal']
         return abs(t - s._pos(k)) / a['per_mm'] if t is not None else 0.0
+
+    # --- motors that keep a speed ---
+    def _motor(s, a):
+        return a[1] if a[0] == 'drive' else s.can[a]
+
+    def spin(s, a, rpm):
+        k = s._motor(a)
+        if rpm and s.chain.error(k):
+            s.chain.clear(k)  # somebody has looked at it and started the job again
+        s.chain.spin(k, rpm / 60)
+
+    def speed(s, a):
+        v = s.chain.speed(s._motor(a))
+        return None if v is None else v * 60
+
+    def load(s, k):
+        """Share of the largest value of this signal. None before the bench test has found what the drive shows without a load and with a known one."""
+        v = s.chain.load(k)
+        if k in s.can.values() or isinstance(s.chain.d[k], odrive.Drive):
+            return None if v is None else v / AMPS
+        c = s.cal.get('load', {}).get(k)
+        return None if v is None or c is None else (v - c['zero']) / c['full']
+
+    def error(s, k):
+        e = super().error(k)
+        return e or next((f'{n}: {s.chain.error(n)}' for n in s.turns if s.chain.error(n)), '')
+
+    def clear(s, k):
+        super().clear(k)
+        [s.chain.clear(n) for n in s.turns if s.chain.error(n)]
 
 
 # --- what is missing ---
-def lacks(cell):
-    """Everything that the program needs from the hardware of this cell and cannot reach yet. Sentences."""
+def bench(cell):
+    """What the bench test of this cell has found: edge (home switches), small (small drives), load (what a drive shows without and with a known force), can (version of each ODrive), and what a person has done or read off, each with a name and a date: numbered, passed, signed, ib (version of the board of the probe), laser (answer of its maker)."""
+    f = H / f'bench_{cell}.json'  # belongs to one cell that somebody has built, never in the repository
+    return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+
+
+def lacks(cell, has=None, known=None):
+    """Everything that the program needs from the hardware of this cell and cannot reach yet. Sentences. Each of them keeps the cell from starting."""
     q, out = cells.load(cell), []
-    dev = B.rd(H.parent / cell / 'electrical/devices.csv')
-    known = registers.known()
     used = {r['name'] for r in q['rules'] if 'name' in r}
     kind = lambda k: [n for n, s in q['signals'].items() if s['kind'] == k]
     say = lambda L, t: L and out.append(f"{', '.join(L)}: {t}")
-    say([d['axis'] for d in dev if d['axis'] and 'ODrive' in d['driven_by']], 'the axis hangs on an ODrive with CAN. No program for it exists')  # fmt: skip
-    say([n for n in kind('spindle') if q['signals'][n]['at'][0] != 'drive'], 'speed over CAN. No program for it exists')
-    say([n for n in kind('spindle') if q['signals'][n]['at'][0] == 'drive'], 'an EtherCAT drive has to keep a speed. ethercat.py only moves to places')  # fmt: skip
-    say(kind('current'), 'the drive does not send its current yet (ethercat.py, list of process data)')
-    say(kind('ib'), 'the own board of the probe has no program yet')
-    say(sorted({r['type'] + ' ' + r['module'] for r in channels(cell) if r['type'] in ('TC1', 'LC3') and r['type'] not in known}), 'its registers are not known: registers.py finds them on the bench')  # fmt: skip
-    if any('laser' in n.lower() for n in used):
+    has, known, F = has or bench(cell), known or maps_of(cell), facts(cell, q)
+    if kind('ib') and 'ib' not in has:
+        say(kind('ib'), 'the input board of the probe exists only as an entry of the parts list. It has no circuit, no board and no program in electronics/. cellbus.py says what it has to answer')  # fmt: skip
+    say(sorted({r['type'] + ' ' + r['module'] for r in channels(cell) if r['type'] == 'LC3' and 'LC3' not in known}), 'the listing names neither maker nor registers. Ask the seller for the Modbus list, or find them on the bench: python registers.py LC3 PORT ADDRESS')  # fmt: skip
+    push = [n for n in kind('current') if q['signals'][n]['at'][1] not in {k for k in can(cell)} and q['signals'][n]['at'][1] not in has.get('load', {})]  # fmt: skip
+    say([n for n in push if F[q['signals'][n]['at'][1]].get('torque')], 'the drive sends its torque. The bench test has to find how much that is in N, with a force gauge')  # fmt: skip
+    say([n for n in push if not F[q['signals'][n]['at'][1]].get('torque')], 'this drive does not know its torque, only how far the motor hangs behind: 20 counts of 4000 at most, and perhaps nothing while it stands. Whether that follows the force has to be seen on the bench, with a force gauge. If not, the motor has to move to a D4, which sends its torque')  # fmt: skip
+    say([k for k in can(cell) if k not in has.get('can', {})], 'ODrive: node number and settings have to be stored, see odrive.py, and its version noted')  # fmt: skip
+    if any('laser' in n.lower() for n in used) and 'laser' not in has:
         out.append('Laser source: its maker has to confirm the inputs and 300 W without a break (F109)')
-    drives = sorted({d for u in q['units'].values() for a in u.values() if a['kind'] == 'servo' for d in a['drives']})
-    out.append(f'{len(drives)} EtherCAT drives: nobody has numbered them and set their parameters')
-    if not (H / 'cells' / f'{cell}.bench.json').exists():
-        out.append('no bench test: direction and home switch of each axis, stretch of each small drive, each input and output once by hand')  # fmt: skip
+    if not has.get('numbered'):
+        out.append(f'{len(F)} motors on EtherCAT drives: nobody has numbered the drives on their line')
+    if not has.get('passed'):
+        out.append('no bench test: this program does not lead through it yet, so a person has to do it and write the results by hand. Direction and home switch of each axis, stretch of each small drive, each input and output once by hand')  # fmt: skip
+    if not has.get('signed'):
+        out.append('nobody has signed the tests of its hatches, its emergency stop and its contactors')
     return out
 
 
@@ -139,7 +316,9 @@ def main():
         L = lacks(c)
         print(f'{c}: not ready for hardware, {len(L)} things are missing')
         [print('  ', t) for t in L]
-    print('All of it runs on simulated hardware: python simcell.py Gauge')
+    print(
+        'All of it runs on simulated hardware: python simcell.py Gauge. With the real frames of all drives and modules: python simwire.py --test'
+    )
     return 0
 
 
@@ -155,7 +334,7 @@ def rig(cell, table=channels):
         if r['type'] in B.KNOWN:
             M[int(r['bus'].split()[-1])].setdefault(int(r['address']), simhw.SimModule(r['type']))
     lines = {i: modbus.Line(simhw.SimPort(m, rng)) for i, m in M.items()}
-    b = Wires(cfg, None, lines, maps={}, table=table)
+    b = Wires(cfg, None, lines, safe=lambda: True, maps={}, table=table)
     sim = {(cell, r['module']): M[int(r['bus'].split()[-1])][int(r['address'])] for r in channels(cell) if r['type'] in B.KNOWN}  # fmt: skip
     for m in sim.values():
         m.now = lambda: b.now
@@ -229,15 +408,15 @@ def walk(cell, table=channels):
         out = next(x for x in real.values() if x['device'] == d.split('/')[1] and x['direction'] == 'out')
         back = next(x for x in real.values() if x['device'] == d.split('/')[1] and x['direction'] == 'in')
         mo, mi = sim[cell, out['module']], sim[cell, back['module']]
-        far = max(a['limits'], key=abs) / 3
-        mi.a[int(back['channel']) - 1] = 4000
+        mi.a[int(back['channel']) - 1] = round(4000 + 16000 * fitted(a)['zero'] / a['stroke'])  # it stands at home
         turn(20)
-        b.move(d, far * a['per_mm'], 0.5, 0.0)
-        for _ in range(400):
-            mi.a[int(back['channel']) - 1] = max(mo.hold[int(out['channel']) - 1], 4000)
-            b.step(0.02, 8)
-        x = b.position(d) / a['per_mm']
-        abs(x - far) < 0.5 and b.standstill(d) and b.lag(d) < 0.1 or bad.append(f'{d}: stands at {x:.2f} and not at {far:.2f}')  # fmt: skip
+        for far in (0.9 * z for z in a['limits'] if abs(z) > 1):
+            b.move(d, far * a['per_mm'], 0.5, 0.0)
+            for _ in range(400):
+                mi.a[int(back['channel']) - 1] = max(mo.hold[int(out['channel']) - 1], 4000)
+                b.step(0.02, 8)
+            x = b.position(d) / a['per_mm']
+            abs(x - far) < 0.5 and b.standstill(d) and b.lag(d) < 0.1 or bad.append(f'{d}: stands at {x:.2f} and not at {far:.2f}')  # fmt: skip
     return n, bad
 
 
@@ -266,8 +445,28 @@ def hang(cell):
     return max(off.get(k, 99.0) for k in D), off.get(BEAM, 0.0)
 
 
-def test():
+def doors():
+    """A cell starts only when nothing is missing. Each thing that is taken away has to be named."""
     bad, n = [], 0
+    for c in cells.CELLS:
+        push = {s['at'][1] for s in cells.load(c)['signals'].values() if s['kind'] == 'current'} - set(can(c))
+        all_ = dict(load=dict.fromkeys(push, 1), can=dict.fromkeys(can(c), 1), ib=1, laser=1, numbered=1, passed=1, signed=1)  # fmt: skip
+        known = maps_of(c) | dict(LC3=1)
+        if lacks(c, all_, known):
+            bad.append(f'{c}: does not start although nothing is missing: {lacks(c, all_, known)}')
+        less = [dict(all_, load={k: 1 for k in push if k != x}) for x in push] + [dict(all_, can={k: 1 for k in can(c) if k != x}) for x in can(c)]  # fmt: skip
+        less += [{k: v for k, v in all_.items() if k != x} for x in ('numbered', 'passed', 'signed', *(['ib'] if c == 'Gauge' else ['laser'] if c == 'Motors' else []))]  # fmt: skip
+        n += len(less)
+        bad += [f'{c}: starts, or names {lacks(c, q, known)}' for q in less if len(lacks(c, q, known)) != 1]
+    n += 1
+    if len(lacks('Motors', dict(load=dict.fromkeys(('Motors-U3.1', 'Motors-U1.1'), 1)), maps_of('Motors'))) < 4:
+        bad.append('Motors: starts without the registers of its load cell')
+    print(f'cells that lack something: {n - len(bad)} of {n} kept from starting')
+    return bad
+
+
+def test():
+    bad, n = doors(), 0
     for c in cells.CELLS:
         k, w = walk(c)
         n += k

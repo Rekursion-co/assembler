@@ -380,7 +380,9 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     let ys = [mid("Rail seat")[1], bed[1], mid("Rail seat 2")[1], slide_p[1].max(mid("Rail seat 2")[1] + 20.0)];
     let car: Vec<usize> = ys.iter().map(|y| node([plate[0], *y, plate[2]])).collect();
     let slide = node(slide_p);
-    let house = node(x("Turret housing"));
+    // the housing holds the disc between its two bearings. Its own middle would move with every ear for a screw
+    let seat: P3 = std::array::from_fn(|i| (x("Turret bearing")[i] + x("Turret bearing 2")[i]) / 2.0);
+    let house = node(seat);
     let back = node(x("Turret bearing 2"));
     let disc = node(x("Turret disc"));
     let (rim, tip) = match bore {
@@ -444,7 +446,7 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     g.spring(Some(car[3]), slide, m(x("X nut")), k6(0.0, spring::DRIVE_X, 0.0));
     g.tag = "turret";
     let (a, r) = (spring::SEAT.0 * soft, spring::SEAT.1 * soft);
-    g.spring(Some(slide), house, m(x("Turret housing")), [a, a, a, r, r, r]);
+    g.spring(Some(slide), house, m(seat), [a, a, a, r, r, r]);
     let t = spring::TURRET;
     g.spring(Some(house), back, m(x("Turret bearing 2")), k6(t, t, t));
     g.spring(Some(house), disc, m(x("Turret bearing")), k6(t, t, t));
@@ -486,7 +488,17 @@ fn frame(c: &Cell, dia: f64, stick: f64, metal: Metal, bore: Option<f64>, soft: 
     hang(&mut g, "X", &[slide, house], [dz, dx, 0.0]);
     hang(&mut g, "B", &[slide], [dz, dx, 0.0]);
     hang(&mut g, "Turret", &[disc], [dz, dx, 0.0]);
-    hang(&mut g, "C", &[sf, sr], [0.0; 3]);
+    // what turns with the spindle rests on both bearings by the law of the lever. On the nearer one alone, 7 mm more of
+    // spindle would move 2.5 kg from one bearing to the other
+    for q in c.parts.iter().filter(|q| q.group == "C") {
+        let p: P3 = m(std::array::from_fn(|i| (q.lo[i] + q.hi[i]) / 2.0));
+        let share = ((p[0] - g.at[sr][0]) / (g.at[sf][0] - g.at[sr][0])).clamp(0.0, 1.0);
+        let size = std::array::from_fn(|i| (q.hi[i] - q.lo[i]) / 1000.0);
+        for (on, part) in [(sf, share), (sr, 1.0 - share)] {
+            let place = [g.at[on][0], p[1], p[2]];
+            g.mass(on, place, q.kg * part, size);
+        }
+    }
     let tail = g.at[beds[3]];
     g.mass(beds[3], [tail[0], tail[1], tail[2] + 0.15], c.load("Tail"), [0.3, 0.35, 0.15]);
     Lathe { grid: g, tool: tip, work }
@@ -898,8 +910,9 @@ fn price(d: &Design) -> Vec<Finding> {
         .iter()
         .find(|l| &l["what"] == "assembler" || &l["name"] == "assembler")
         .map_or(f64::NAN, |l| l.f("each_USD"));
-    let outside =
-        list.iter().filter(|r| &r["work"] == "outside").map(|r| r.f("pieces")).sum::<f64>() * g("outside_usd") * whole;
+    // turned parts that the first line needs and the cell cannot make. The used lathe would make them
+    let away: f64 = list.iter().filter(|r| &r["work"] == "outside").map(|r| r.f("first_line")).sum();
+    let outside = away * g("outside_usd") * whole;
     let cases = d.rows("Lathe/data/saving.csv");
     let paid = |n: &str| cases.iter().find(|r| r["case"].starts_with(n)).map_or(f64::NAN, |r| r.f("pay_usd"));
     let each = bought - material - hours * pay + paid("used") - paid("lathe") - outside;
@@ -911,8 +924,8 @@ fn price(d: &Design) -> Vec<Finding> {
             .basis("Linear/data/bill.csv and data/parts.csv, with freight and 20 % reserve")
             .note("Counts in the price of the parts of a line (finding F111). Work is in turning.saving"),
         least("turning.saving", "What the first line saves over the price of the cell, with all pay", round((each + lathe) / cell, 2), "x", 1.0)
-            .worst(format!("US${each:.0} for each line after {hours:.0} h of people, US${lathe:.0} for the used lathe, against US${cell:.0}"))
-            .basis("pay for putting units together, grinding and parts from outside is taken off"),
+            .worst(format!("US${each:.0} for each line after {hours:.0} h of people, US${lathe:.0} for the used lathe, {away:.0} parts from outside for US${outside:.0}, against US${cell:.0}"))
+            .basis("pay for putting units together and grinding is taken off, and US$45 for each turned part that the cell cannot make, a guess"),
         most("turning.count", "Axes that are chosen but not in the bill, or the other way", (used - whole_bill).abs(), "axes", 0.0)
             .basis("Linear/data/choice.csv against Linear/data/bill.csv"),
     ]

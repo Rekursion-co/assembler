@@ -1,0 +1,540 @@
+"""The cells on simulated hardware that speaks the real bytes: EtherCAT drives, ODrives on CAN and modules on RS485, with lost and spoilt answers.
+What happens in the cell comes from simcell.World. The program sees nothing of it but the frames.
+
+python simwire.py --test           each cell: planted faults of drives, lines, modules and settings, then one job with faults in the middle, until it is finished. Of the motor cell only
+                                   the first sheet, until a hand has it. About four minutes with three processes
+python simwire.py --test --long    the motor cell until its motor is finished: about twelve minutes
+python simwire.py Gauge            one cell, with one line for each fault
+python simwire.py --live           the lathe cell as run.py starts it on real hardware: real time, a thread for each line, the page. A stop, a program that hangs, an orderly end
+Never yet run on real hardware."""
+
+import multiprocessing, pathlib, random, sys, tempfile, threading, time
+
+sys.dont_write_bytecode = True
+H = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(H))
+import cellbus, cells, ethercat, modbus, odrive, shop, simcell, simhw, test_cells
+
+DROPS = 0.04  # s until the contactors have fallen
+SOFT = 20.0  # counts that a step motor gives way under all its torque: a quarter of a wave of its 50 teeth, 1.8 degrees. A drive that corrects its place may show less, or nothing
+LC3 = dict(
+    fc=3, form='int32 hi', places=[0, 2, 4, 6], zero=[7000.0] * 4, one=[100.0] * 4, unit=1.0
+)  # made up, as registers.py would find it
+VERSION = {
+    'Lathe-U3': (5, 1, 0),
+    'Lathe-U4': (4, 4, 58),
+    'Mill-U4': (4, 4, 58),
+    'Mill-U5': (5, 1, 0),
+}  # made up. The bench test reads the real ones
+
+
+class Shadow(simcell.CellBus):
+    """The bus of simcell.py as a picture of the cell: its places come from the simulated drives and not from a program."""
+
+    def step(s, dt):
+        s.now += dt
+        for w in s.w.values():
+            w.step(dt)
+
+
+class Hard:
+    """Drives, modules and lines of one cell, and what happens in it."""
+
+    def __init__(s, cell, seed=1, short=0.02, drop=0.002, spoil=0.002, table=cellbus.channels):
+        s.name, s.rng, s.bus = cell, random.Random(seed), None
+        s.cfg = cfg = cells.config([cell], short)
+        s.B = Shadow(cfg, seed)
+        s.w = s.B.w[cell]
+        s.q = s.w.q
+        s.fact = cellbus.facts(cell, s.q)
+        s.fell, s.was = 0.0, False
+        s.per, s.axis = {}, {}
+        for u, c in cfg['machines'].items():
+            for n, a in c['axes'].items():
+                for d in a['drives']:
+                    s.per[d], s.axis[d] = a, n
+        s.dr, s.can, s.act = {}, {}, {}
+        s.shift = {d: s.rng.uniform(-0.2, 0.2) * min(1.0, abs(a.get('edge', 1.5)) / 1.5) for d, a in s.per.items()}
+        for d, f in s.fact.items():
+            a = s.per.get(d)
+            free = a is None or a.get('feed') or a['limits'][1] > 1e6
+            x = s.dr[d] = simhw.SimDrive((-9e12, 9e12) if free else [(v + e) * a['per_mm'] for v, e in zip(a['limits'], (-3, 3))])  # fmt: skip
+            x.mode, x.soft = 9 if f.get('task') == 'speed' else 8, SOFT if not f.get('torque') else 0.0
+            if a and 'edge' in a:
+                x.sw = lambda d=d: s.switch(d)
+        for d, r in cellbus.can(cell).items():
+            s.can[d] = simhw.SimODrive(int(r['node']), VERSION[d], scale=100, inertia=4.0)
+        s.force = {q['at'][1]: (n, q['full']) for n, q in s.q['signals'].items() if q['kind'] == 'current'}
+        s.press = {
+            d: 0.0 for d in s.dr if d in s.force
+        }  # force of a motor in 0.1 % of the largest one, new in every round of the modules
+        for d in s.press:
+            s.dr[d].push = lambda d=d: s.press[d]
+        for d, a in s.per.items():
+            if a['kind'] == 'small':
+                s.act[d] = 4000 + 16000 * cellbus.fitted(a)['zero'] / a['stroke']  # uA of its answer
+        s.M = {}
+        P = {}
+        for r in table(cell):
+            if r['type'] in ('CAN', 'USB', 'BUS'):
+                continue
+            k = r['module']
+            if k not in s.M:
+                m = s.M[k] = simhw.SimModule(r['type'])
+                m.now = lambda: s.B.now
+                m.inp, m.ana = (lambda i, k=k: s.inp(k, i)), (lambda i, k=k: s.ana(k, i))
+                P.setdefault(int(r['bus'].split()[-1]), {})[int(r['address'])] = m
+        s.R = {(r['module'], int(r['channel'])): r for r in cellbus.channels(cell)}  # how it is really wired
+        s.sig = {tuple(q['at'][1:]): (n, q) for n, q in s.q['signals'].items() if q['at'][0] == cell}
+        s.hot = {tuple(h[k]): n for n, h in s.q['heaters'].items() for k in ('power',)}
+        s.port = {i: simhw.SimPort(m, s.rng, drop, spoil, cellbus.baud(cell, i)) for i, m in P.items()}
+        s.master = simhw.SimMaster(s.dr, [d for d, f in s.fact.items() if f.get('torque')])
+        s.line = simhw.SimCan(s.can.values())
+        chain = ethercat.Chain(s.master, list(s.dr), facts=s.fact)
+        lines = [chain]
+        if s.can:
+            D = cellbus.can(cell)
+            lines.append(odrive.Line(s.line, [cellbus.motor(d, r, VERSION[d]) for d, r in D.items()]))
+        s.chain = cellbus.Drives(*lines)
+        s.maps = cellbus.maps_of(cell) | dict(LC3=LC3)
+        s.cal = dict(
+            edge={d: a['edge'] + s.shift[d] for d, a in s.per.items() if 'edge' in a and d in s.dr},
+            small={d: cellbus.fitted(a) for d, a in s.per.items() if d in s.act},
+            load={d: dict(zero=0.0, full=1000.0 if s.fact[d].get('torque') else SOFT) for d in s.force if d in s.dr},
+        )  # fmt: skip
+
+    # --- what the wires show ---
+    def switch(s, d):
+        """The home switch. A round axis has a flag of half a turn that comes by every time."""
+        a = s.per[d]
+        z, e = s.dr[d].p / a['per_mm'], a['edge'] + s.shift[d]
+        if s.w.blind(s.axis[d]):
+            return False
+        return ((z - e) * (1 if e > 0 else -1)) % 360 >= 180 if a.get('round') else z * (1 if e > 0 else -1) < abs(e)
+
+    def inp(s, k, i):
+        if s.w.plant is None:
+            return False
+        for c in (i + 1, i + 9):
+            r = s.R.get((k, c))
+            if r and r['direction'] == 'in' and r['kind'] == 'di' and (k, c) in s.sig:
+                return bool(s.w.shown(s.sig[k, c][0]))
+        return False
+
+    def ana(s, k, i):
+        if s.w.plant is None:
+            return 4000
+        c = i + 1
+        kind = s.M[k].kind
+        w = s.w
+        if kind == 'TC1':
+            n = next(n for n, h in s.q['heaters'].items() if h['sensors'][0] == [k, c])
+            return w.wire[n] if n in w.wire else round(10 * w.hot[n])
+        if kind == 'IB':
+            return w.shown(s.sig[k, c][0]) if (k, c) in s.sig else 0.0
+        r = s.R.get((k, c))
+        if r and f"{s.name}/{r['device']}" in s.act:
+            return round(s.act[f"{s.name}/{r['device']}"])
+        if (k, c) not in s.sig:
+            return 0 if kind == 'LC3' else 4000
+        n, q = s.sig[k, c]
+        if n in w.wire:
+            return w.wire[n]
+        v, full = w.shown(n), q['full']
+        if kind == 'LC3':
+            return 100 * v + 7000
+        if q.get('range', '4-20') != '4-20':
+            return v / full * 5000 if q['range'] == 'volt' else v * 1000
+        return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
+
+    # --- the cell itself ---
+    def world(s, dt):
+        w = s.w
+        now = w.power()
+        s.fell = 0.0 if now else s.fell + dt
+        on = s.was if not now and s.fell < DROPS else now
+        if on != s.was:
+            s.was = on
+            for x in [*s.dr.values(), *s.can.values()]:
+                x.cut(not on)
+        for d, x in s.dr.items():
+            a = s.per.get(d)
+            if a:
+                y = s.B.d[d]
+                y['p'], y['plan'] = x.p, s.bus.chain.of[d].d[d].plan
+        for d in s.press:
+            s.press[d] = 1000 * w.shown(s.force[d][0]) / s.force[d][1]
+        for d, x in s.can.items():
+            if d in s.per:
+                s.B.d[d]['p'], s.B.d[d]['plan'] = x.x * odrive.COUNTS, s.bus.chain.d[d].plan
+        for d, uA in s.act.items():  # follows its setpoint, unless something stands in its way
+            a, y = s.per[d], s.B.d[d]
+            slot, c, _ = s.bus.small[d]['w']['setpoint']
+            to = s.M[slot].hold[c - 1]
+            way = a['limits']  # it fills the stroke, and the rod comes out along the longer side
+            sg = 1.0 if way[1] > -way[0] else -1.0
+            home = max(-way[0] if sg > 0 else way[1], 0.0)
+            z = y['p'] / a['per_mm']
+            if on and to >= 3900 and not y['stuck']:
+                goal = ((to - 4000) / 16000 * a['stroke'] - home) * sg
+                z += max(-1.3 * a['speed'] * dt, min(1.3 * a['speed'] * dt, goal - z))
+                stop = w.stop(s.axis[d])
+                if stop:
+                    z = min(z, stop[0]) if stop[1] > 0 else max(z, stop[0])
+            y['p'], y['plan'] = z * a['per_mm'], s.bus.state[d]['plan']
+            s.act[d] = 4000 + 16000 * (z * sg + home) / a['stroke']
+        for (k, c), (n, q) in s.sig.items():
+            if q['kind'] == 'do':
+                m = s.M[k]
+                m.tick()
+                w.put(n, m.coil[c - (9 if m.kind == 'DIO8' else 1)])
+            elif q['kind'] == 'dial':
+                uA = s.M[k].hold[c - 1]
+                w.set[n] = (max(uA - 4000, 0) / 16000 if q['range'] == '4-20' else uA / 20000) * q['full']
+        for (k, c), n in s.hot.items():
+            m = s.M[k]
+            m.tick()
+            w.put(f'{n} relay', m.coil[c - (9 if m.kind == 'DIO8' else 1)])
+        s.B.step(dt)
+        for n, q in s.q['signals'].items():  # the wheels turn as their drives turn them
+            if q['kind'] == 'spindle':
+                d = s.bus._motor(tuple(q['at']))
+                w.rpm[n] = 60 * (s.can[d].v if d in s.can else s.dr[d].v / ethercat.TURNS)
+
+
+class Rig(Hard, test_cells.Rig):
+    """The cell with its program, all in one thread and in simulated time."""
+
+    def __init__(s, cell, journal=None, **k):
+        Hard.__init__(s, cell, **k)
+        cfg = s.cfg
+        s.bus = b = cellbus.Wires(
+            cfg,
+            s.chain,
+            {i: modbus.Line(p) for i, p in s.port.items()},
+            s.cal,
+            maps=s.maps,
+            table=k.get('table', cellbus.channels),
+        )
+        s.free = dict.fromkeys(s.port, 0.0)  # when each line has finished its last question
+        s.old = {}  # module -> longest time without an answer, output -> longest time without being renewed
+
+        def step(dt, asks=None):
+            s.world(dt)
+            b.now += dt
+            while b.t_ec < b.now - 1e-9:
+                b.t_ec += ethercat.CYCLE
+                s.line.step(ethercat.CYCLE)
+                b.chain.cycle(b.t_ec)
+            for d in b.small:
+                b._small(d)
+            for i in b.row:
+                while s.free[i] < b.now:
+                    u = s.port[i].used
+                    b.poll_line(i)
+                    s.free[i] = max(s.free[i], b.now - dt) + s.port[i].used - u + 0.0005
+                for q in b.row[i]:
+                    if b.now > 3.0 and q.seen > 0:
+                        s.old[q.name] = max(s.old.get(q.name, 0.0), b.now - q.seen)
+                    for j in q.fast:
+                        if q.out[j] and j in q.renewed:
+                            s.old['beam'] = max(s.old.get('beam', 0.0), b.now - q.renewed[j])
+
+        b.step = step
+        s.P = P_ = simcell.R.Plant(cfg, b, journal)
+        s.w.plant = P_
+        s.cell = cells.Cell(cell, P_)
+        s.K = {cell: s.cell}
+        s.man = simcell.Person(P_, s.B)
+        s.S = shop.shop(s.cell)
+        s.seen, s.last, s.used, s.moves = [], {}, [], []
+        assert s.go_on() is True, s.bad()
+
+    # --- a person ---
+    def tick(s, dt=0.02):
+        s.P.tick(dt)
+        s.S.tick(dt)
+        s.man.tick(s.cell)
+
+    def go(s, sec, until=None):
+        t = s.B.now
+        while s.B.now - t < sec:
+            s.tick()
+            if until and until():
+                return True
+        return not until
+
+
+# --- test ---
+FIRST = 560.0  # s of the motor cell until the first sheet is cut, lifted and taken over
+SHORT = dict(
+    Gauge=('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1),
+    Lathe=('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1),
+    Mill=('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2),  # fmt: skip
+    Motors=('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545) | test_cells.SMALL), 1),  # fmt: skip
+)
+
+
+def standing(r):
+    """Faults of wires, drives and modules while the cell stands: (name, plant, heal, one of these words has to be in the sentence)."""
+    out = []
+    put = lambda x, a, v: lambda: setattr(x, a, v)
+    for slot, m in r.M.items():
+        if (r.name, '', slot) not in r.bus.mod:
+            continue  # cells/left.csv says why no step uses it
+        out.append((f'{slot} {m.kind} does not answer', put(m, 'silent', True), put(m, 'silent', False), [f'{slot} {m.kind}']))  # fmt: skip
+    kinds = {}  # one motor of each kind
+    for d, f in r.fact.items():
+        kinds.setdefault((f.get('task'), f.get('torque'), f['mA']), d)
+    for d in kinds.values():
+        x, n = r.dr[d], [d.split('.')[0], r.axis.get(d, d).split('/')[-1]]  # up to four motors hang on one drive
+        out.append((f'the cable of {d} is out', put(x, 'lost', True), put(x, 'lost', False), n))
+        out.append((f'{d} reports a short circuit', put(x, 'err', 0x2310), lambda: None, n))
+    for d, x in r.can.items():
+        n = [d, r.axis.get(d, d).split('/')[-1]]
+        out.append((f'the CAN plug of {d} is out', put(x, 'dark', True), put(x, 'dark', False), n))
+        out.append((f'{d} reports a fault', lambda x=x: x.fault(0x10), lambda: None, n))
+    for k, m in r.M.items():
+        if m.kind == 'TC1':
+
+            def coarse(m=m, k=k):  # somebody has changed it at its keys while the program was off
+                m.digits = 0
+                r.bus.mod[r.name, '', k].map.pop('asked', None)
+
+            out.append((f'{k} TC1 shows whole degrees', coarse, put(m, 'digits', 1), ['digits behind the point']))
+    out.append(('the mains fail', put(r.w, 'mains', False), put(r.w, 'mains', True), ['contactor', 'safety']))
+    return out
+
+
+def working(r):
+    """Faults during the job, in the order in which they can happen: (name, when, plant, heal, words)."""
+    rpm = r.w.rpm
+    put = lambda x, a, v: lambda: setattr(x, a, v)
+    runs = lambda n, v: lambda: rpm[n] > v
+
+    inside = lambda: not r.cell.visit and any(
+        m.moving for m in r.cell.m.values()
+    )  # nobody at the hatch, and something moves
+
+    if r.name == 'Lathe':
+        a, b = r.can['Lathe-U4'], r.can['Lathe-U3']
+        return [
+            ('the wheel is blocked', runs('Spindle motor', 500), put(a, 'stuck', True), put(a, 'stuck', False), ['Lathe-U4', 'Spindle motor']),  # fmt: skip
+            ('the wheel turns too slowly', runs('Spindle motor', 500), put(a, 'gain', 0.6), put(a, 'gain', 1.0), ['Lathe-U4', 'Spindle motor']),  # fmt: skip
+            ('the work motor is blocked', lambda: abs(b.v) > 1, put(b, 'stuck', True), put(b, 'stuck', False), ['Lathe-U3', 'C']),  # fmt: skip
+        ]
+    if r.name == 'Mill':
+        a, b = r.can['Mill-U5'], r.can['Mill-U4']
+        return [
+            ('the fan of the suction is blocked', runs('Suction motor', 5000), put(a, 'stuck', True), put(a, 'stuck', False), ['Mill-U5', 'Suction']),  # fmt: skip
+            ('the spindle turns too fast', runs('Spindle motor', 3000), put(b, 'gain', 1.4), put(b, 'gain', 1.0), ['Mill-U4', 'Spindle motor']),  # fmt: skip
+        ]
+    if r.name == 'Gauge':
+        m = next(m for m in r.M.values() if m.kind == 'IB')
+        return [
+            ('the input board repeats an old reading', inside, put(m, 'frozen', True), put(m, 'frozen', False), ['Probe', 'Shake', 'probe']),  # fmt: skip
+            ('the input board says that its probe is not sound', inside, put(m, 'sound', 6), put(m, 'sound', 7), ['Probe', 'probe']),  # fmt: skip
+        ]
+    x = r.dr['Motors-U7']
+    heat = lambda n: lambda: r.w.hot[n] > 30
+    wire = lambda n, v: (lambda: r.w.wire.__setitem__(n, v), lambda: r.w.wire.pop(n))
+    return [
+        ('the air pump is jammed', runs('Air pump motor', 1000), put(x, 'jam', True), put(x, 'jam', False), ['air pump', 'Air pump']),  # fmt: skip
+        (
+            'the thermocouple of the press is broken',
+            heat('Press heater'),
+            *wire('Press heater', 31000),
+            ['Press heater'],
+        ),
+        (
+            'the thermocouple of the oven is outside its range',
+            heat('Oven heater'),
+            *wire('Oven heater', -30000),
+            ['Oven heater'],
+        ),
+    ]
+
+
+def stop(r, words, wait):
+    """'' when the cell stands without power and has said one of these words."""
+    t = r.B.now
+    while (
+        not r.bad() and (r.w.power() or r.cell.visit) and r.B.now - t < wait
+    ):  # a person at the open hatch is no fault
+        r.tick()
+    said = r.bad()
+    r.go(3.0)
+    said = said or r.bad() or '; '.join(' '.join(m.words()) for m in r.cell.m.values())
+    if not any(x in said for x in words):
+        return f'the sentence does not name it: {said[:200]}'
+    m = [m for m in r.cell.m.values() if m.latch or m.fault or not r.w.power()]
+    on = [
+        d
+        for q in m
+        for a in q.cfg['axes'].values()
+        for d in a['drives']
+        if (r.bus.enabled(d) if d in r.bus.chain.d else r.bus.state[d]['plan'])
+    ]  # a small drive only stops, its screw holds
+    lit = [k for q in m for k in q.lit if r.cell.q['signals'][k].get('stop') == 'off']
+    return f'still under power: {on} {lit}' if on or lit else ''
+
+
+def trial(cell, show=False, long=True):
+    r = Rig(cell)
+    bad, n = [], 0
+
+    def fault(name, put, heal, words, wait):
+        put()
+        why = stop(r, words, wait)
+        show and print(f'  {r.B.now:7.1f} s  {name}: {why or "noticed"}', flush=True)
+        heal()
+        r.w.mains = True
+        if not why and r.go_on() is not True:
+            why = f'does not go on afterwards: {r.bad()}'
+        why and bad.append(f'{cell}, {name}: {why}')
+        return not why
+
+    for name, put, heal, words in standing(r):
+        n += 1
+        if not fault(name, put, heal, words, 10.0):
+            return n, bad, r
+    name, spec, r.w.tray = SHORT[cell]
+    r.add(name, spec)
+    r.S.going = True
+    if cell == 'Motors':
+        r.w.bar = 5.0
+    for name, when, put, heal, words in working(r):
+        n += 1
+        why = r.run(until=when)
+        if why or not (r.S.run() or r.S.next()):
+            bad.append(f'{cell}, {name}: the job ended before: {why}')
+            return n, bad, r
+        if not fault(name, put, heal, words, 400.0):
+            return n, bad, r
+    end = FIRST if cell == 'Motors' and not long else 9e9
+    why = r.run(until=lambda: r.B.now > end)
+    show and print(f'  {r.B.now:7.1f} s  the job: {why or "fine"}')
+    if not why and end == 9e9 and r.S.count()['done'] != 1:
+        why = f'counted wrongly: {r.S.count()}'
+    why and bad.append(f'{cell}, the job after all faults: {why}')
+    return n, bad, r
+
+
+def both(job):
+    t = time.time()
+    n, bad, r = trial(*job)
+    return job[0], n, bad, r.B.now, time.time() - t
+
+
+class OwnTime(simhw.SimCan):
+    """The CAN line in real time: whoever listens finds the frames since the last time."""
+
+    def recv(s):
+        s.step(ethercat.CYCLE)
+        return super().recv()
+
+
+def live(cell='Lathe', show=False):
+    """What run.works does with the wires. Everything is real but the hardware."""
+    import run
+
+    h, bad = Hard(cell), []
+    h.line.__class__ = OwnTime
+    folder = pathlib.Path(tempfile.mkdtemp(prefix='cells-'))
+    lines = {i: modbus.Line(p) for i, p in h.port.items()}
+    go = [True]
+
+    def world():
+        t = time.monotonic()
+        while go[0]:
+            time.sleep(0.01)
+            n = time.monotonic()
+            if h.bus:
+                h.world(n - t)
+            t = n
+
+    f = run.works(cell, {}, (h.chain, lines), h.cal, None, h.maps, folder / 'records', 0)
+    h.bus, h.w.plant = f.bus, f.plant
+    threading.Thread(target=world, daemon=True).start()
+    man, hang = simcell.Person(f.plant, h.B), [0.0]
+    old = f.plant.tick
+
+    def tick(dt):
+        if hang[0]:
+            z, hang[0] = hang[0], 0.0
+            time.sleep(z)
+        old(dt)
+        man.tick(f.cell)
+
+    f.plant.tick = tick
+    T = threading.Thread(target=f.run, daemon=True)
+    T.start()
+    m = f.cell.m[next(iter(f.cell.m))]
+    t0 = time.monotonic()
+
+    def until(g, sec, text):
+        t = time.monotonic()
+        show and print(f'  {t - t0:5.1f} s  waits: {text}? {m.state} {m.latch or m.fault}', flush=True)
+        while time.monotonic() - t < sec:
+            if g():
+                return True
+            time.sleep(0.05)
+        bad.append(f'{text}: {m.state} {m.words()} {f.bus.err}')
+
+    ask = lambda a, x=None: f.page.q.put((cell, a, x))
+    wheel = next((x for d, x in h.can.items() if cellbus.can(cell)[d]['task'] == 'speed'), None)
+
+    def up():
+        h.w.ok = h.w.shut = True
+        until(lambda: f.bus.read((cell, *f.cell.q['signals']['Cell may run']['at'][1:])), 5.0, 'the relay is not seen')
+        ask('cell reset')
+        until(lambda: m.state in ('STANDBY', 'READY'), 9.0, 'no reset')
+        ask('cell start')
+        until(lambda: m.state == 'READY', 6.0, 'does not get ready')
+
+    up()
+    name, spec, h.w.tray = SHORT[cell]
+    f.shop.add(name, spec)
+    ask('list go')
+    until(lambda: wheel.v > 50 and m.job, 90.0, 'the wheel does not turn')
+    hang[0] = 0.6
+    until(lambda: m.latch and wheel.state == odrive.IDLE, 3.0, 'the program hung and nothing stopped')
+    if 'stood still' not in (m.latch or ''):
+        bad.append(f'the sentence does not say that the program hung: {m.latch}')
+    up()
+    ask('cell go on')
+    until(lambda: m.state == 'RUN' and wheel.v > 50, 40.0, 'does not go on')
+    f.over = True
+    T.join(20.0)
+    lit = [(k, i) for k, x in h.M.items() if x.kind in ('DIO8', 'RL8') for i, v in enumerate(x.coil) if v]
+    if T.is_alive() or lit or wheel.state != odrive.IDLE or any(x.st == 0x27 for x in h.dr.values()):
+        bad.append(f'after the end something is still on: {lit}')
+    go[0] = False
+    print(f'{cell} as on real hardware: {time.monotonic() - t0:.0f} s, {f.ticks} rounds of the program, {f.slow} late, {f.bus.late} late rounds of the drives, wrong {len(bad)}', *bad, sep='\n  ')  # fmt: skip
+    return 1 if bad else 0
+
+
+def main():
+    if '--live' in sys.argv:
+        return live(show='-v' in sys.argv)
+    names = [c for c in cells.CELLS if c in sys.argv]
+    if '--test' not in sys.argv and not names:
+        print(__doc__)
+        return 1
+    bad, n = [], 0
+    long, show = '--long' in sys.argv, bool(names)
+    J = [(c, show, long) for c in names or cells.CELLS]
+    if show:
+        R = map(both, J)
+    else:
+        pool = multiprocessing.get_context('spawn').Pool(3)
+        R = pool.imap_unordered(both, J)
+    for c, k, b, cell_s, own in R:
+        bad, n = bad + b, n + k
+        print(f'{c}: {k} faults of wires, drives and modules, wrong {len(b)}, {cell_s:.0f} s of the cell in {own:.0f} s', flush=True)  # fmt: skip
+    print(f'simwire.py: {n} planted faults, wrong {len(bad)}', *bad, sep='\n  ')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

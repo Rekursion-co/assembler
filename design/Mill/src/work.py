@@ -504,7 +504,7 @@ def rings(wide, dia, core):
     free = core / 2 if core >= dia else 0.0
     while not out or out[-1][0] < last - 0.001:
         r = min(last, free if free else 0.45 * dia)
-        out.append((r, min(1.0, (r + dia / 2 - free) / dia) if free else 1.0))
+        out.append((r, min(1.0, max(0.05, (r + dia / 2 - free) / dia)) if free else 1.0))
         free = r + dia / 2
     return out
 

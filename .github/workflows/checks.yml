@@ -74,6 +74,28 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo build --release --locked
       - run: cargo run --release --locked -- run --only faults
+  cells:
+    # The long checks of the four cells. In evals/registry.csv they stand on the tier full, which nothing else here runs. They need no Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - Control/test_cells.py
+          - Control/simwire.py --test
+          - Control/simwire.py --live
+          - Control/build_cells.py --ways
+          - Lathe/src/turned.py --check
+          - Lathe/src/turned.py --test
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -B design/${{ matrix.check }}
   rail-board:
     # The only place where the program of the board R1 is built for its chip. Nobody has run it on a chip yet
     runs-on: ubuntu-latest

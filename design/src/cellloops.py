@@ -111,35 +111,58 @@ def boxes(b):
     return todo
 
 
+class Pile:
+    """Collects very many boxes inside lo to hi and gives the space that they fill as few boxes, on a grid, always a little too large."""
+
+    def __init__(s, lo, hi, cell=3.0):
+        s.lo, s.hi, s.cell = lo, hi, max(cell, (np.prod(hi - lo) / 8e6) ** (1 / 3))
+        s.n = np.ceil((hi - lo) / s.cell).astype(int) + 1
+        s.sums, s.new, s.many = None, [], 0
+
+    def add(s, B):
+        s.new.append(B[((B[:, 0] < s.hi) & (B[:, 1] > s.lo)).all(1)])
+        s.many += len(s.new[-1])
+        if s.many > 1e6:
+            s.count()
+
+    def count(s):
+        """Adds the waiting boxes to the grid as steps, so that a sum over all three axes gives how many boxes fill a cell."""
+        B, n = np.concatenate([np.empty((0, 2, 3)), *s.new]), s.n
+        s.new, s.many = [], 0
+        a = np.clip(np.floor((B[:, 0] - s.lo) / s.cell + 0.02), 0, n - 1).astype(np.int64)
+        b = np.clip(np.ceil((B[:, 1] - s.lo) / s.cell - 0.02), 0, n - 1).astype(np.int64)
+        s.sums = np.zeros(int(np.prod(n)), np.int64) if s.sums is None else s.sums
+        for c in itertools.product((0, 1), repeat=3):
+            i, j, k = (np.where(c[d], b[:, d], a[:, d]) for d in range(3))
+            s.sums += (-1) ** sum(c) * np.bincount((i * n[1] + j) * n[2] + k, minlength=len(s.sums))
+
+    def boxes(s):
+        if s.sums is None and s.many < 200:
+            return np.concatenate([np.empty((0, 2, 3)), *s.new])
+        s.count()
+        full = s.sums.reshape(s.n).cumsum(0).cumsum(1).cumsum(2) > 0
+        edge = np.diff(np.pad(full, ((0, 0), (0, 0), (1, 1))).astype(np.int8), axis=2)
+        x, y, z0 = np.nonzero(edge == 1)
+        z1 = np.nonzero(edge == -1)[2]
+        R = np.stack([x, y, z0, x + 1, y + 1, z1], 1)
+        for d in (1, 0):  # rows that end where the next one begins become one box
+            same = [i for i in range(6) if i % 3 != d]
+            R = R[np.lexsort((R[:, d], *(R[:, i] for i in same)))]
+            new = np.ones(len(R), bool)
+            new[1:] = (R[1:, same] != R[:-1, same]).any(1) | (R[1:, d] != R[:-1, d + 3])
+            first = np.flatnonzero(new)
+            last = np.append(first[1:], len(R)) - 1
+            end = R[last, d + 3]
+            R = R[first]
+            R[:, d + 3] = end
+        return np.stack([s.lo + R[:, :3] * s.cell, s.lo + R[:, 3:] * s.cell], 1)
+
+
 def few(B, lo, hi, cell=3.0):
-    """The space of many boxes inside lo to hi as few boxes, on a grid, always a little too large."""
-    B = B[((B[:, 0] < hi) & (B[:, 1] > lo)).all(1)]
-    if len(B) < 200:
-        return B
-    cell = max(cell, (np.prod(hi - lo) / 8e6) ** (1 / 3))
-    n = np.ceil((hi - lo) / cell).astype(int) + 1
-    a = np.clip(np.floor((B[:, 0] - lo) / cell + 0.02), 0, n - 1).astype(np.int64)
-    b = np.clip(np.ceil((B[:, 1] - lo) / cell - 0.02), 0, n - 1).astype(np.int64)
-    sums = np.zeros(int(np.prod(n)), np.int64)
-    for c in itertools.product((0, 1), repeat=3):
-        i, j, k = (np.where(c[d], b[:, d], a[:, d]) for d in range(3))
-        sums += (-1) ** sum(c) * np.bincount((i * n[1] + j) * n[2] + k, minlength=len(sums))
-    full = sums.reshape(n).cumsum(0).cumsum(1).cumsum(2) > 0
-    edge = np.diff(np.pad(full, ((0, 0), (0, 0), (1, 1))).astype(np.int8), axis=2)
-    x, y, z0 = np.nonzero(edge == 1)
-    z1 = np.nonzero(edge == -1)[2]
-    R = np.stack([x, y, z0, x + 1, y + 1, z1], 1)
-    for d in (1, 0):  # rows that end where the next one begins become one box
-        same = [i for i in range(6) if i % 3 != d]
-        R = R[np.lexsort((R[:, d], *(R[:, i] for i in same)))]
-        new = np.ones(len(R), bool)
-        new[1:] = (R[1:, same] != R[:-1, same]).any(1) | (R[1:, d] != R[:-1, d + 3])
-        first = np.flatnonzero(new)
-        last = np.append(first[1:], len(R)) - 1
-        end = R[last, d + 3]
-        R = R[first]
-        R[:, d + 3] = end
-    return np.stack([lo + R[:, :3] * cell, lo + R[:, 3:] * cell], 1)
+    """The space of many boxes inside lo to hi as few boxes."""
+    p = Pile(lo, hi, cell)
+    p.add(B)
+    return p.boxes()
 
 
 class Watch(cc.Play):
@@ -198,28 +221,59 @@ class Seen:
         for b in c.parts:
             s.solid[b.group] += boxes(b)
 
+    def pose(s, g, at, n):
+        """The same as pose of cellclash, for n positions at once. at: axis: values."""
+        M, T = np.broadcast_to(np.eye(3), (n, 3, 3)), np.zeros((n, 3))
+        way = []
+        while (i := s.c.carries.get(g)) is not None:
+            way.append(i)
+            g = s.c.axes[i].on
+        for i in reversed(way):
+            x, v = s.c.axes[i], at.get(i, np.zeros(n))
+            w = np.asarray(x.way, float)
+            if x.turns:
+                r = np.radians(v)[:, None, None]
+                k = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
+                m = np.eye(3) * np.cos(r) + k * np.sin(r) + np.outer(w, w) * (1 - np.cos(r))
+                move = np.asarray(x.at, float) - m @ np.asarray(x.at, float)
+            else:
+                m, move = np.broadcast_to(np.eye(3), (n, 3, 3)), v[:, None] * w
+            M, T = M @ m, (M @ move[:, :, None])[:, :, 0] + T
+        return M, T
+
     def poses(s, h, g, ways):
         """Matrices and ways of group g seen from h, at both ends of every step."""
-        out = []
-        for ends in zip(*[iter([tuple(x[e] for x in w) for w in sorted(ways) for e in (0, 1)])] * 2):
-            two = []
-            for values in ends:
-                at = [0.0] * len(s.c.axes)
-                for i, v in zip(s.between[h, g], values):
-                    at[i] = v
-                m, t = s.c.pose(h, at)
-                M, T = s.c.pose(g, at)
-                two.append((m.T @ M, m.T @ (T - t)))
-            out.append(two)
-        return np.array([[q[0] for q in two] for two in out]), np.array([[q[1] for q in two] for two in out])
+        W = np.array(sorted(ways), float).reshape(len(ways), -1, 2)
+        ends = []
+        for e in (0, 1):
+            at = {i: W[:, j, e] for j, i in enumerate(s.between[h, g])}
+            (m, t), (M, T) = s.pose(h, at, len(W)), s.pose(g, at, len(W))
+            back = np.swapaxes(m, 1, 2)
+            ends.append((back @ M, (back @ (T - t)[:, :, None])[:, :, 0]))
+        return tuple(np.stack([q[i] for q in ends], 1) for i in (0, 1))
 
     def swept(s, B, M, T):
         """Boxes B in the space of each step: n x steps boxes."""
         B = np.asarray(B, float).reshape(-1, 2, 3)
         mid, half = B.mean(1), (B[:, 1] - B[:, 0]) / 2
-        c = np.einsum('seij,bj->sebi', M, mid) + T[:, :, None]
-        e = np.einsum('seij,bj->sebi', np.abs(M), half)
+        c = np.swapaxes(M @ mid.T, 2, 3) + T[:, :, None]
+        e = np.swapaxes(np.abs(M) @ half.T, 2, 3)
         return np.stack([(c - e).min(1), (c + e).max(1)], 2).reshape(-1, 2, 3)
+
+    def passing(s, B, M, T, lo, hi):
+        """The same as swept, but only the boxes that come between lo and hi. Most lie far away and are sorted out by the ball round them."""
+        mid, half = B.mean(1), (B[:, 1] - B[:, 0]) / 2
+        ball = np.sqrt((half**2).sum(1))
+        out = []
+        for m, t in zip(M, T):
+            c = np.swapaxes(m @ mid.T, 1, 2) + t[:, None]
+            a, b = c.min(0) - ball[:, None], c.max(0) + ball[:, None]
+            i = np.flatnonzero(((a < hi) & (b > lo)).all(1))
+            if len(i):
+                c, e = c[:, i], np.swapaxes(np.abs(m) @ half[i].T, 1, 2)
+                q = np.stack([(c - e).min(0), (c + e).max(0)], 1)
+                out.append(q[((q[:, 0] < hi) & (q[:, 1] > lo)).all(1)])
+        return np.concatenate([np.empty((0, 2, 3)), *out])
 
     def group(s, h, g, B, near=None):
         """Boxes of g seen from h in all recorded steps. near is needed for groups that turn against h."""
@@ -228,12 +282,14 @@ class Seen:
             return B
         if (h, g) not in s.known:
             s.known[h, g] = s.poses(h, g, s.ways[h, g])
-        return s.turned(B, *s.known[h, g], near)
+        return s.turned(B, *s.known[h, g], near).boxes()
 
-    def turned(s, B, M, T, near):
+    def turned(s, B, M, T, near, pile=None):
         """The same as swept, but what turns is cut into small pieces first. Else a long plate becomes a huge box."""
         same = (np.abs(M[:, 0] - M[:, 1]).max((1, 2)) < 1e-9) & (np.isin(np.abs(M[:, 0]).round(9), (0, 1)).all((1, 2)))
-        out = [s.swept(B, M[same], T[same])] if same.any() else []
+        pile = pile or Pile(*near)
+        if same.any():
+            pile.add(s.swept(B, M[same], T[same]))
         M, T = M[~same], T[~same]
         if len(M):
             lo, hi = near
@@ -252,11 +308,8 @@ class Seen:
                 small.append(np.stack([np.stack([u[d][i[:, d] + e] for d in range(3)], 1) for e in (0, 1)], 1))
             B = np.concatenate([np.empty((0, 2, 3)), *small])
             for i in range(0, len(M), 20):  # in portions, only what lies near
-                q = s.swept(B, M[i : i + 20], T[i : i + 20])
-                out.append(q[((q[:, 0] < hi) & (q[:, 1] > lo)).all(1)])
-                if sum(map(len, out)) > 2e6:  # too many to keep one by one
-                    out = [few(np.concatenate(out), lo, hi)]
-        return np.concatenate([np.empty((0, 2, 3)), *out])
+                pile.add(s.passing(B, M[i : i + 20], T[i : i + 20], lo, hi))
+        return pile
 
     def see(s, h, but=(), near=None, only=None):
         """near: only what lies between these two corners. but, only: groups."""
@@ -280,8 +333,11 @@ class Seen:
         lo, hi = near
         clip = lambda B: B[((B[:, 0] < hi) & (B[:, 1] > lo)).all(1)]
         still = [B for g, B in s.known[h][0] if ok(g)]
-        goes = [few(clip(s.turned(B, M, T, near)), lo, hi) for g, B, M, T in s.known[h][1] if ok(g)]
-        goes = few(np.concatenate([np.empty((0, 2, 3)), *goes]), lo, hi)
+        pile = Pile(lo, hi)
+        for g, B, M, T in s.known[h][1]:
+            if ok(g):
+                s.turned(B, M, T, near, pile)
+        goes = pile.boxes()
         more = [s.group(h, g, B, near) for g, B in s.loops if ok(g)]
         return clip(np.concatenate([np.unique(np.concatenate([np.empty((0, 2, 3)), *still]), axis=0), goes, *more]))
 
@@ -718,6 +774,49 @@ def lines(cell, a, done, reach, again=''):
     return out
 
 
+def wound(length, r, thick, side):
+    """Radians that a bundle covers when it lies in layers on a hub (side 1) or along a wall (side -1) of radius r."""
+    a = length / (r + side * thick / 2)
+    for _ in range(60):  # each further layer lies one thickness farther from the hub or the wall
+        a = length / (r + side * (thick / 2 + max(0.0, a / 2 / math.pi - 1) / 2 * thick))
+    return a
+
+
+def pocketed(cell, c, reach, rows=None):
+    """Faults of the loose coils in round pockets, inputs/cell_coils.csv: too short a turn, too sharp a bend, no such pocket."""
+    out = []
+    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['kind'] == 'rod']
+    for r in cc.rows('inputs', 'cell_coils.csv') if rows is None else rows:
+        if r['cell'] != cell:
+            continue
+        say = f'{cell}: {r["cable"]} in the pocket of {r["pocket"]}'
+        a = next((a for a in c.axes if a.group == r['group']), None)
+        v = {k: float(r[k]) for k in ('hub_r_mm', 'wall_r_mm', 'high_mm', 'bundle_mm', 'bend_mm', 'length_mm')}
+        if not a or not a.turns:
+            out.append(f'{say}: {r["group"]} does not turn')
+            continue
+        k = int(np.argmax(np.abs(a.way)))
+        o = [i for i in range(3) if i != k]
+        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '12'])
+        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['op'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
+        if not any(R >= v['wall_r_mm'] - 0.05 and h >= v['high_mm'] - 0.05 for R, h in round_(r['pocket'], 'cut')):
+            out.append(f'{say}: the part has no round pocket of {v["wall_r_mm"]:g} mm that is {v["high_mm"]:g} mm deep')
+        if not any(abs(R - v['hub_r_mm']) < 0.05 for R, _ in round_(r['hub'], 'add')):
+            out.append(f'{say}: {r["hub"]} is no hub of {v["hub_r_mm"]:g} mm')
+        tight = wound(v['length_mm'], v['hub_r_mm'], v['bundle_mm'], 1)
+        loose = wound(v['length_mm'], v['wall_r_mm'], v['bundle_mm'], -1)
+        turn = reach[a.group][1] - reach[a.group][0]
+        if math.degrees(tight - loose) < turn + 5:
+            out.append(f'{say}: it follows {math.degrees(tight - loose):.0f} degrees, the programs turn by {turn:.0f}')
+        if v['hub_r_mm'] + v['bundle_mm'] / 2 < v['bend_mm']:
+            out.append(f'{say}: it is bent to {v["hub_r_mm"] + v["bundle_mm"] / 2:.1f} mm and needs {v["bend_mm"]:g}')
+        if v['bundle_mm'] > v['high_mm'] - 0.5:
+            out.append(f'{say}: the bundle jams in the height of the pocket')
+        if math.ceil(tight / 2 / math.pi) * v['bundle_mm'] > v['wall_r_mm'] - v['hub_r_mm'] - 1:
+            out.append(f'{say}: its layers fill the pocket')
+    return out
+
+
 def faults(cell, c, need, R, reach):
     """What data/loops.csv does not say any more: cables without a loop, too sharp bends, ways that got longer."""
     out = []
@@ -734,7 +833,7 @@ def faults(cell, c, need, R, reach):
             if float(r['low']) > reach[g][0] + 0.1 or float(r['high']) < reach[g][1] - 0.1:
                 out.append(f'{cell} {g}: {r["loop"]} follows {r["low"]} to {r["high"]}, the programs go from {reach[g][0]:.1f} to {reach[g][1]:.1f}')  # fmt: skip
     out += [f'{cell}: {r["loop"]} has no group with cables' for r in R if r['group'] not in need]
-    return out
+    return out + pocketed(cell, c, reach)
 
 
 def tables(cell):
@@ -756,7 +855,17 @@ def test(cell):
         'a longer way': (need, R, reach | {g: (reach[g][0] - 9, reach[g][1])}),
         'a group that carries nothing now': ({k: v for k, v in need.items() if k != g}, R, reach),
     }
-    return [f'{cell}: planted fault not found: {n}' for n, (a, b, d) in planted.items() if not faults(cell, c, a, b, d)]
+    out = [f'{cell}: planted fault not found: {n}' for n, (a, b, d) in planted.items() if not faults(cell, c, a, b, d)]
+    for r in [r for r in cc.rows('inputs', 'cell_coils.csv') if r['cell'] == cell]:
+        wrong = {
+            'a coil that is too short': dict(length_mm=float(r['length_mm']) * 0.8),
+            'a coil of stiffer wire': dict(bend_mm=float(r['bend_mm']) * 1.5),
+            'a coil of thicker wire': dict(bundle_mm=float(r['bundle_mm']) * 2),
+            'a wider pocket than the part has': dict(wall_r_mm=float(r['wall_r_mm']) + 1),
+            'another hub': dict(hub_r_mm=float(r['hub_r_mm']) - 1),
+        }
+        out += [f'{cell}: planted fault not found: {n}' for n, q in wrong.items() if not pocketed(cell, c, reach, [r | q])]  # fmt: skip
+    return out
 
 
 def main():
