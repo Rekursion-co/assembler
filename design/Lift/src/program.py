@@ -65,17 +65,32 @@ def surroundings(places):
         around.NEAR = np.array(near, float)
         around.main()
         rows += table('data/around.csv')
-        rows += [dict(of='axis cell', **b) for b in axis_cell()] if r['serves'].startswith('design/Axis') else []
+        rows += axis_cell() if r['serves'].startswith('design/Axis') else []
         rows += [dict(of='guard', x0=a, y0=b, z0=c, x1=d, y1=e, z1=f) for a, b, c, d, e, f in guard(r)]
     write('data/around.csv', rows)
 
 
 def axis_cell():
-    """Fixed bodies of the axis cell that reach out of the line: the arms and strips that take the tray over."""
+    """What of the axis cell reaches out of the line: the arms and strips that take the tray over, and the car that fetches it on the last piece of its way."""
+    sys.path.insert(0, str(HOME.parent / 'src'))
+    from cellreach import six, solid
+
     path = HOME.parent / 'Axis/data'
-    fixed = {q['no'] for q in table(path / 'parts.csv') if q['group'] == 'base'}
+    group = {q['no']: q['group'] for q in table(path / 'parts.csv')}
+    far = -min(float(q['low']) for q in table(path / 'axes.csv') if q['axis'] == 'Pull')
     keys = ('x0', 'y0', 'z0', 'x1', 'y1', 'z1')
-    return [{k: q[k] for k in keys} for q in table(path / 'shapes.csv') if q['no'] in fixed and q['shape'] == 'box' and q['what'] == 'add' and float(q['y0']) < 0]  # fmt: skip
+    rows = []
+    shapes = table(path / 'shapes.csv')
+    for name, of in (('Housing front', 'axis cell'), ('Shutter', 'axis cell shutter')):  # the shaft ends before them
+        b = solid(*([six(q) for q in shapes if q['name'] == name and q['what'] == w] for w in ('add', 'cut')))
+        rows += [dict(of=of) | dict(zip(keys, (f'{x:g}' for x in q.ravel()))) for q in b]
+    for q in shapes:
+        if q['shape'] == 'box' and q['what'] == 'add' and (group[q['no']] == 'base' and float(q['y0']) < 0 or group[q['no']] == 'Pull'):  # fmt: skip
+            b = dict(of='axis cell') | {k: q[k] for k in keys}
+            if group[q['no']] == 'Pull':  # it comes over the tray only when the lift stands still: inputs/may_touch.csv
+                b |= dict(of='axis cell car', y0=float(q['y0']) - far, y1=float(q['y1']) - far)
+            rows.append(b)
+    return rows
 
 
 def guard(r):

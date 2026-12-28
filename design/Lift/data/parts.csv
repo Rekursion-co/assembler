@@ -1,5 +1,5 @@
 no,name,group,make,material,size,kg,usd,note
-1,Axis lift foot,base,bar,S275,290x300x10,6.7997,,
+1,Axis lift foot,base,bar,S275,282x300x10,6.6113,,
 2,Axis lift mast,base,bar,S275,80x80x2478,17.9739,,tube 80 x 80 x 3
 3,Axis lift head,base,mill,S275,175x80x12,1.2566,,
 4,Axis lift motor bracket,base,mill,S275,74x64x8,0.2247,,
@@ -74,10 +74,10 @@ no,name,group,make,material,size,kg,usd,note
 73,Axis lift rail 6,base,bar,S275,25x25x305,0.5387,,tube 25 x 25 x 2.5
 74,Axis lift head nut,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
 75,Axis lift head nut 2,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
-76,Axis lift wall out,base,sheet,plywood,599x9x2495,8.2908,,a wide washer M6 under every head
-77,Axis lift wall left,base,sheet,plywood,9x741x2495,10.8155,,a wide washer M6 under every head
-78,Axis lift wall right,base,sheet,plywood,9x741x2495,10.8155,,a wide washer M6 under every head
-79,Axis lift roof,base,sheet,plywood,599x750x9,2.6281,,a wide washer M6 under every head
+76,Axis lift wall out,base,sheet,plywood,599x9x2517,8.3679,,a wide washer M6 under every head
+77,Axis lift wall left,base,sheet,plywood,9x741x2517,10.9108,,a wide washer M6 under every head
+78,Axis lift wall right,base,sheet,plywood,9x741x2517,10.9108,,a wide washer M6 under every head
+79,Axis lift roof,base,sheet,plywood,599x750x9,2.6085,,a wide washer M6 under every head
 80,Axis lift wall nut,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
 81,Axis lift wall nut 2,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
 82,Axis lift wall nut 3,base,buy,rivet nut M6,15.5x8.8x8.8,0.006,0.0467,
@@ -119,17 +119,26 @@ no,name,group,make,material,size,kg,usd,note
 118,Axis lift wall nut 39,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
 119,Axis lift wall nut 40,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
 120,Axis lift wall nut 41,base,buy,rivet nut M6,8.8x8.8x15.5,0.006,0.0467,
-121,Axis lift wall in,base,sheet,S275,581x1.5x355,1.9614,,
-122,Axis lift wall rivets,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
-123,Axis lift wall rivets 2,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
-124,Axis lift door,Axis lift door,sheet,polycarbonate,366x6x208,0.5481,,
-125,Axis lift hinge bar,base,bar,EN AW-6082,10x8x120,0.0259,,
-126,Axis lift hinge plate,Axis lift door,bar,EN AW-6082,10x8x120,0.0259,,
-127,Axis lift door hinge,base,buy,hatch hinge,10.3x2x120,0.05,16.95,
-128,Axis lift door hinge leaf,Axis lift door,buy,S275,9.8x2x120,0.02,,the other leaf of the same hinge
-129,Axis lift door lock,base,buy,guard lock body,44x42x192,0.484,161.09,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-130,Axis lift door lock plate,base,mill,S275,17x42x160,0.482,,one piece or welded from three
-131,Axis lift door handle,Axis lift door,mill,EN AW-6082,40x30x20,0.0646,,
-132,Axis lift door lock key,Axis lift door,buy,radius actuator,40x49.4x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-133,Axis lift door lock key pin,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-134,Axis lift door lock key pin 2,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+121,Axis lift wall foot,base,sheet,S275,581x1.5x60,0.4105,,
+122,Axis lift foot rivets,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
+123,Axis lift foot rivets 2,base,buy,blind rivet 3.2x8,6.4x8x38.4,0.0018,0.06,2 pieces
+124,Axis lift wall in,base,sheet,S275,581x1.5x355,1.9416,,
+125,Axis lift wall rivets,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
+126,Axis lift wall rivets 2,base,buy,blind rivet 3.2x8,6.4x8x276.4,0.0036,0.12,4 pieces
+127,Axis lift mouth,base,sheet,S275,350x120x228,0.7748,,
+128,Axis lift mouth rivets,base,buy,blind rivet 3.2x6,276.4x6.5x6.4,0.0032,0.12,4 pieces
+129,Axis lift mouth rivets 2,base,buy,blind rivet 3.2x6,6.4x6.5x106.4,0.0024,0.09,3 pieces
+130,Axis lift mouth lid,base,sheet,S275,334x168x59,0.673,,
+131,Axis lift lid rivets,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
+132,Axis lift lid rivets 2,base,buy,blind rivet 3.2x6,6x96.4x6.4,0.0024,0.09,3 pieces
+133,Axis lift door,Axis lift door,sheet,polycarbonate,366x6x208,0.5481,,
+134,Axis lift hinge bar,base,bar,EN AW-6082,10x8x120,0.0259,,
+135,Axis lift hinge plate,Axis lift door,bar,EN AW-6082,10x8x120,0.0259,,
+136,Axis lift door hinge,base,buy,hatch hinge,10.3x2x120,0.05,16.95,
+137,Axis lift door hinge leaf,Axis lift door,buy,S275,9.8x2x120,0.02,,the other leaf of the same hinge
+138,Axis lift door lock,base,buy,guard lock body,44x42x192,0.484,161.09,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+139,Axis lift door lock plate,base,mill,S275,17x42x160,0.482,,one piece or welded from three
+140,Axis lift door handle,Axis lift door,mill,EN AW-6082,40x30x20,0.0646,,
+141,Axis lift door lock key,Axis lift door,buy,radius actuator,40x49.4x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+142,Axis lift door lock key pin,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+143,Axis lift door lock key pin 2,Axis lift door,buy,dowel pin 3x16,3x16x3,0.0009,0.1,

@@ -121,6 +121,6 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 120,Reset button,14,XA,20,WR,core 2,0.5,3.3,24,0.12,0.13,yes,reset
 121,XA,20,A10,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 122,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,4.2,0,0.0,,no,earth
-123,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,4.3,0,0.0,,no,earth
+123,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,4.4,0,0.0,,no,earth
 124,PE,main,PEC,main 6,cabinet,green-yellow,10,0.8,0,0.0,,no,earth of the cell
 125,Gauge U2,OUT,U1,IN,WN U1,core 1,cable,9.7,5,0.0,,no,EtherCAT from drive to drive

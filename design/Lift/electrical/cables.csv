@@ -11,5 +11,5 @@ WO Open button,XA,Open button,4,0.5,3.5,,open button not pressed
 WY Axis lift door lock,XA,Axis lift door lock,1,0.5,3.3,"yes, and it is on earth in the axis cabinet: a hurt core blows the fuse and opens no lock","solenoid of Axis lift door lock, alone in a cable with earthed screen"
 WR,XA,Reset button,2,0.5,3.3,,reset
 WPE cell frame,cell frame,PE,1,6,4.2,,earth
-WPE cell frame 2,cell frame 2,PE,1,6,4.3,,earth
+WPE cell frame 2,cell frame 2,PE,1,6,4.4,,earth
 WN U1,Gauge U2,U1,1,cable,9.7,"yes, on earth at the drive",EtherCAT from drive to drive

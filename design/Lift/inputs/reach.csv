@@ -1,0 +1,11 @@
+case,kind,what,box,why
+*,housing,shaft,996 -832 0 1595 -82 2534,what a person stands outside of
+*,housing,mouth,1029 -82 2383 1364 41.5 2594,the tunnel between the shaft and the axis cell
+*,housing,lid,1029 -131 2534 1364 -82 2594,the part of the tunnel over the roof
+*,wall,axis cell,388 41.5 2326 1844 860 2800,"its hatches are locked while its hook, its shutter or the lift move"
+shut and moving,danger,group Axis lift,,"presses with more than 1 kN, 10 mm each second"
+shut and moving,danger,Axis lift screw,,turns
+shut and moving,danger,Axis lift coupling,,turns
+shut and moving,danger,car of the axis cell,1184 -112 2440 1250 40 2571,fetches the tray with 15 kg behind it
+door open without power,open,Axis lift door*,,the lock lets it open only when the contactors have dropped
+door open without power,danger,way into the axis cell,1036 -84 2393 1356 -82 2517,the hook of the cell may still move behind its shutter

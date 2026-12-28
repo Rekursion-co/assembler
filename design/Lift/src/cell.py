@@ -28,6 +28,9 @@ SEAT = LOW - 13.0  # upper face of the arms: strip of 12 mm and a shim of 1 mm
 RIVET_NUT = 15.5  # length of a rivet nut M6
 LOCK = 217.0  # v of the seat of the door lock, it stands upright between the way of the tray and this
 TUBE = 25.0  # side of the tubes of the shaft, their walls are 2.5 mm thick
+GAP = 8.0  # between the walls and the floor. A finger gets 20 mm deep through it (ISO 13857), an arm through 30 mm
+CAR = (-20.0, 64.0)  # v of the car that fetches a tray for the axis cell. It comes 30 mm into the shaft, above the tray
+FRONT = -130.0  # u where the mouth of the shaft ends, 2 mm before the housing of the axis cell
 
 
 def place(r):
@@ -81,8 +84,8 @@ def mast(d, mid, top):
     """Tube that carries the lift, with its foot, the plate at its head and the bracket of the motor."""
     c, p, g = d.c, d.p, 'base'
     v0, v1 = MAST
-    foot = d.add('foot', g, p.box(mid - 150, mid + 150, v0 - 110, v1 + 100, 0, 10), 'bar', ST,
-                 cut=[p.rod('w', mid + a, b, 5.5, -1, 11) for a in (-125, 125) for b in (v0 - 85, v1 + 80)])  # fmt: skip
+    foot = d.add('foot', g, p.box(mid - 150, mid + 150, v0 - 110, v1 + 92, 0, 10), 'bar', ST,
+                 cut=[p.rod('w', mid + a, b, 5.5, -1, 11) for a in (-125, 125) for b in (v0 - 85, v1 + 70)])  # fmt: skip
     c.hold(foot, 'floor', 'four anchors M10')
     m = d.tube('mast', g, (mid - 40, mid + 40, v0, v1, 10, top), 'w', 3, ST, note='tube 80 x 80 x 3')
     c.hold(m, foot, 'welded all round')
@@ -263,10 +266,13 @@ def shaft(d, long, up, high, head, top):
     door = (-154.0, LOCK - 5, gate[0] + 1, gate[1] - 1)
     hole = p.box(a1 - WALL - 1, a1 + 1, door[0] - 1, door[1] + 1, *gate)
     walls = {
-        'wall out': (p.box(a1 - WALL, a1, b0, b1, 30, zt), [hole]),
-        'wall left': (p.box(a0, a1 - WALL, b0, vl, 30, zt), []),
-        'wall right': (p.box(a0, a1 - WALL, b1 - WALL, b1, 30, zt), []),
-        'roof': (p.box(a0, a1, b0, b1, zt, zt + WALL), []),
+        'wall out': (p.box(a1 - WALL, a1, b0, b1, GAP, zt), [hole]),
+        'wall left': (p.box(a0, a1 - WALL, b0, vl, GAP, zt), []),
+        'wall right': (p.box(a0, a1 - WALL, b1 - WALL, b1, GAP, zt), []),
+        'roof': (
+            p.box(a0, a1, b0, b1, zt, zt + WALL),
+            [p.box(a0 - 1, a0 + 40, *CAR, zt - 1, zt + 10)] if zt > 2200 else [],
+        ),
     }
     walls = {
         k: d.add(k, g, b, 'sheet', PLY, cut=q, note='a wide washer M6 under every head') for k, (b, q) in walls.items()
@@ -289,17 +295,47 @@ def shaft(d, long, up, high, head, top):
         fix('roof', rails['left'], (u, vl + half, zt), '-w')
         fix('roof', rails['right'], (u, vr + half, zt), '-w')
     fix('roof', rails['top'], (uo + half, (vl + vr + TUBE) / 2, zt), '-w')
+    axis = p.to[0][0]
+    riveted = lambda name, a, b, points, at, grip: c.rivets(f'{n} {name}', g, a, b, 'xyz'[axis], [tuple(q[j] for j in range(3) if j != axis) for q in points], points[0][axis], p.to[0][1], grip)  # noqa: E731  # fmt: skip
+    # the guard of the line ends 30 mm above the floor. This strip closes the shaft there
+    k = d.add('wall foot', g, p.box(a0, a0 + 1.5, vl, vr + TUBE, GAP, GAP + 60), 'sheet', ST)
+    for s, v in (('left', vl + half), ('right', vr + half)):
+        riveted('foot rivets', k, posts['in', s], [p.point(a0, v, w) for w in (GAP + 14, GAP + 46)], a0, 4)
     if zt > 2200:  # the guard is the inner wall. Above it a sheet closes the shaft
-        k = d.add('wall in', g, p.box(a0, a0 + 1.5, vl, vr + TUBE, 2170, zt), 'sheet', ST, cut=[p.box(a0 - 1, a0 + 2, -160, 160, up - 32, up + high + 12)])  # fmt: skip
+        k = d.add('wall in', g, p.box(a0, a0 + 1.5, vl, vr + TUBE, 2170, zt), 'sheet', ST, cut=[p.box(a0 - 1, a0 + 2, -160, 160, up - 32, up + high + 12), p.box(a0 - 1, a0 + 2, *CAR, up + high, zt + 1)])  # fmt: skip
         for s, v in (('left', vl + half), ('right', vr + half)):
-            points = [p.point(a0, v, w) for w in (2230, 2320, 2410, zt - 25)]
-            axis = p.to[0][0]
-            c.rivets(f'{n} wall rivets', g, k, posts['in', s], 'xyz'[axis], [tuple(q[j] for j in range(3) if j != axis) for q in points], points[0][axis], p.to[0][1], 4)  # fmt: skip
+            riveted('wall rivets', k, posts['in', s], [p.point(a0, v, w) for w in (2230, 2320, 2410, zt - 25)], a0, 4)
         for s, v in (('left', vl + half), ('right', vr + half)):
             d.cut(posts['in', s], p.rod('u', v, 2187, 3.3, ui - 1, ui + TUBE + 1))
             d.cut(k, p.rod('u', v, 2187, 3.3, a0 - 1, ui))
             c.hold(posts['in', s], 'floor', 'on the guard of the line: one screw M6 x 40 through the post into the thread M6 of a rivet nut in the top tube of the guard, washers in the gap')  # fmt: skip
+        mouth(d, a0, k, up, zt, riveted)
     return posts, rails, walls, door, a1
+
+
+def mouth(d, a0, wall, up, zt, riveted):
+    """A short tunnel of sheet between the shaft and the axis cell: a trough below and a lid over it. Nobody reaches past it to the tray or to the car that fetches it."""
+    c, p, g = d.c, d.p, 'base'
+    t, low, high, side = (
+        1.0,
+        up - 41.0,
+        up + 167.0,
+        166.0,
+    )  # the arms of the cell lie 28 mm under the tray, its car ends 146 mm above
+    trough = d.add('mouth', g, [p.box(FRONT, a0, -side, side, low, low + t), p.box(a0 - t, a0, -side, side, low - 20, low), p.box(a0 - t, a0, side, side + 18, low, zt)]
+                   + [p.box(FRONT, a0, *sorted((s * side, s * (side - t))), low + t, high) for s in (-1, 1)], 'sheet', ST)  # fmt: skip
+    riveted('mouth rivets', trough, wall, [p.point(a0 - t, v, low - 10) for v in (-135, -45, 45, 135)], a0 - t, 2.5)
+    riveted(
+        'mouth rivets', trough, wall, [p.point(a0 - t, side + 10, w) for w in (up - 20, up + 30, up + 80)], a0 - t, 2.5
+    )
+    b = a0 + 48.0  # over the roof the lid ends behind the cut for the car
+    wide = side + t
+    lid = d.add('mouth lid', g, [p.box(FRONT, b, -wide, wide, high, high + t), p.box(b - t, b, -wide, wide, zt + WALL, high)]
+                + [q for s in (-1, 1) for q in (p.box(a0, b - t, *sorted((s * side, s * wide)), zt + WALL, high), p.box(FRONT, a0, *sorted((s * side, s * wide)), high - 20, high))], 'sheet', ST)  # fmt: skip
+    k = p.to[1][0]
+    for s in (-1, 1):
+        q = [p.point(u, s * wide, high - 10) for u in (FRONT + 15, FRONT + 60, a0 - 15)]
+        c.rivets(f'{d.n} lid rivets', g, lid, trough, 'xyz'[k], [tuple(x[j] for j in range(3) if j != k) for x in q], q[0][k], -s * p.to[1][1], 2)  # fmt: skip
 
 
 def door(d, rails, wall, b, a1):

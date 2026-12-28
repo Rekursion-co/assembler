@@ -35,7 +35,7 @@ The axis cabinet has 1 fan(s) of 55 m³/h.
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Lift | 750 | 6 | 744 |
+| Lift | 750 | 6 | 745 |
 | all | 1,336 | 0 | 1,336 |
 | **sum** | **2,086** | 6 | **2,080** |
 
