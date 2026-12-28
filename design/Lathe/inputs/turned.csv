@@ -1,11 +1,11 @@
 name,value,unit,basis
-calm_mm,0.62,mm,"depth without chatter in plain steel, verify/results.csv turning.chatter, steel 26 x 90"
+calm_mm,0.54,mm,"depth without chatter in plain steel, verify/results.csv turning.chatter, steel 26 x 90"
 calm_give,4.85,N/um,"stiffness between tool and work in that case: bar 19 and machine 6.5, one behind the other. A softer part gets less depth in the same share"
 machine_give,6.5,N/um,"tool against work without the bar, from 5 um at 7 N of turning.give, steel 6 x 20, less the bend of that bar"
 reserve,1.4,x,"calm depth over the depth that is used, as in verify"
 give_um,10,um,"change of diameter by the force of the last cut that is allowed, as in verify"
 bar_carbide,600000,N/mm2,"boring bars of carbide"
-bar_calm_mm,0.32,mm,"depth without chatter in steel of the boring bar of 8 mm, free by 35 mm, verify/results.csv turning.bore. Thinner bars stand out less, so that they are as stiff"
+bar_calm_mm,0.34,mm,"depth without chatter in steel of the boring bar of 8 mm, free by 35 mm, verify/results.csv turning.bore. Thinner bars stand out less, so that they are as stiff"
 press_soft,1200,N/mm2,"cutting pressure of brass, bronze and copper. Book value, guess"
 press_pom,200,N/mm2,"cutting pressure of POM. Guess"
 speed_soft,120,m/min,"brass, bronze and copper. Guess"

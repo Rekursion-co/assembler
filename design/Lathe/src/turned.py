@@ -538,7 +538,8 @@ class Work:
             z = (np.arange(i, k) + 0.5) * GRID - s.shift
             r = np.clip(a[1] + (b[1] - a[1]) * (z - a[0]) / (b[0] - a[0]), 0.0, None)
             on = (way * (R[i:k] - r) > 1e-6) & (s.out[i:k] > s.inn[i:k] + 1e-9)
-            over = way * (R[i:k] - r) * on
+            # the depth counts across the way of the tool: a chamfer of 0.45 mm in one go is a cut of 0.32 mm
+            over = way * (R[i:k] - r) * on * abs(b[0] - a[0]) / math.dist(a, b)
             # a ring that is only as wide as the last cut leaves on a shoulder is a thin chip, however high it stands
             chip = max((min(over[u:v].max(), GRID * (v - u)) for u, v in rings(over > o['cut'] + 0.02)), default=min(float(over.max()), o['cut']) if on.any() else 0.0)  # fmt: skip
         else:  # across: as thick as the steel stands to the free end
@@ -550,7 +551,7 @@ class Work:
             on = (way * (R[i:k] - r) > 1e-6) & (s.out[i:k] > s.inn[i:k] + 1e-9)
             off = np.flatnonzero(~on)
             thick = GRID * (len(on) - 1 - (off[-1] if len(off) else -1)) if on.any() and on[-1] else 0.0
-            chip = min(thick, float((way * (R[i:k] - r)).max()))
+            chip = min(thick * abs(b[1] - a[1]) / math.dist(a, b), float((way * (R[i:k] - r)).max()))
         if on.any():
             s.rules(chip, o, fast, spins)
             R[i:k] = np.where(on, r, R[i:k])

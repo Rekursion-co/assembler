@@ -37,7 +37,7 @@ gauge_mm,0.001,mm,"two probes against a master of the same size, one sigma 0.000
 scale_mm,0.005,mm,"glass scale, plus or minus over its length of 1 m, as makers write"
 angle_deg,0.25,deg,"angle of the work: sensor of the motor and belt 4:1, plus or minus. Guess"
 warm_K,3,K,"bar against bed while one thread is ground, plus or minus. The coolant runs over both"
-cut_steel_mm,0.4,mm,depth of cut when steel is turned
+cut_steel_mm,0.36,mm,depth of cut when steel is turned
 cut_alu_mm,1.0,mm,depth of cut when aluminium is turned
 feed_mm,0.08,mm,for each turn
 press_steel,2600,N/mm2,"cutting pressure of plain steel at 0.08 mm of feed"

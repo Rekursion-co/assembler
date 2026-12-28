@@ -145,14 +145,14 @@ ways,S-Service-cassette/Y2 PlugDrive,,150,1,10.6,8.0,458,
 screw,S-Service-cassette/Z3 BrakeLift,10 x 10,108,1,84.1,5.0,2369,
 screw,S-Utility-witness/Y1 Encoder belt axis,10 x 5,200,1,134.2,5.0,4246,
 ways,S-Utility-witness/Y1 Encoder belt axis,,200,1,12.6,8.0,629,
-turned,parts of the line,up to 30,,360,1.92,4.81,,241
-outside,too thick,,,82,0,0,,18
+turned,parts of the line,up to 30,,364,1.97,4.79,,241
+outside,too thick,,,83,0,0,,18
 outside,"holes, slots or flats beside the middle",,,40,0,0,,24
 outside,a fit that the cell does not hold,,,29,0,0,,22
 laser,"flat, for the laser",,,18,0,0,,8
 outside,too short or thin to hold,,,13,0,0,,7
+outside,a groove,,,12,0,0,,5
 outside,rubber or laminate,,,12,0,0,,2
-outside,a groove,,,11,0,0,,5
 outside,too long or deep for its thickness,,,5,0,0,,2
 outside,"two centre lines, or a thread that only a note names",,,2,0,0,,0
 outside,needs a sixth tool,,,1,0,0,,1
