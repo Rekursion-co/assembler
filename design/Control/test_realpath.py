@@ -124,9 +124,9 @@ class Trace:
 def line_test(bad, say, slow=0, seed=1):
     m = 'N04'
     c, w, own = world(m, 'N05')
-    line = ethercat.layout(ethercat.listed())
+    line = ethercat.layout(run.on_the_cable({}))
     boot = [0.0]
-    p, S = standin.install(w, line, lambda: boot[0])
+    p, S = standin.install(w, line, lambda: boot[0], number=ethercat.numbers(), make=ethercat.makes())
     go = standin.turn(w)
     trace = Trace(slow, seed)
     ok = lambda v, t: v or (
@@ -233,7 +233,7 @@ def line_test(bad, say, slow=0, seed=1):
         ethercat.Soem('none', line)
         bad.append('two swapped drives are not noticed')
     except RuntimeError as e:
-        if '3: 9' not in str(e):
+        if 'number 9 (D1-09) stands where number 3 (D1-03)' not in str(e):
             bad.append(f'swapped drives: {e}')
     return trace.pause
 

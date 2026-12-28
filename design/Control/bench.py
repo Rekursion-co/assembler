@@ -597,10 +597,10 @@ def real(m, card, port, line=False, ask=asking, save=True, **k):
 
     cfg = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
     cfg = dict(machines={m: cfg['machines'][m]}, interlocks=[])
-    T = [r for r in bus.rd(H / 'address.csv') if r['machine'] == m]
     D = [d for a in cfg['machines'][m]['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
     f = H / 'site.json'
     site = dict(run.SITE, **(json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}))
+    T = [r for r in run.on_the_rails(site) if r['machine'] == m]
     site['ethercat_card'] = card
     n = {int(r['line']) for r in T}
     site['lines'] = dict(site['lines'], **{str(i): port for i in n})

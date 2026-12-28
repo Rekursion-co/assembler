@@ -46,6 +46,10 @@ STEP_DRIVE = (
     'CL57E-4A'  # what stands in the cabinets. 'EST60X2' (two motors) is the second source, see Papers/Step_drive.md
 )
 PLACES = {'CL57E-4A': 4, 'EST60X2': 2}  # motors on one step drive
+OURS = (
+    0,
+    0x44340001,
+)  # maker and product that our own step drive D4 gives, electronics/D4/esi.py. The numbers of the bought drives are not known yet
 SLIP = 0.5  # mm or degrees: a home switch met further from its place than this means lost steps
 
 
@@ -71,6 +75,29 @@ def listed():
 
     more = modules.rows(modules.present(), 'drives')
     return {r['drive']: r for r in [*csv.DictReader(open(f, encoding='utf-8-sig', newline='')), *more]}
+
+
+def numbers(every=None):
+    """The number that each drive carries in its memory: its place on the full line of the study, 1 for the first. A shorter line leaves numbers out, so a machine that is added later changes none."""
+    return {next(filter(None, u)).partition('.')[0]: i + 1 for i, u in enumerate(layout(every or listed()))}
+
+
+def name_of(unit):
+    return next(filter(None, unit)).partition('.')[0]
+
+
+def makes():
+    """Which drive really stands at each place: the bought one or our own D4. From the lists of the first line, because the study knows only the bought one."""
+    f = pathlib.Path(__file__).resolve().parents[1] / 'FirstLine/Electrical/drives.csv'
+    return {r['drive'].partition('.')[0]: r['board'] for r in csv.DictReader(open(f, encoding='utf-8-sig', newline=''))}
+
+
+def hangs(names):
+    """Axes of these motors that can fall. A brake alone says nothing: a level axis has one too, so that a hand cannot push it."""
+    f = pathlib.Path(__file__).resolve().parents[1] / 'data/axes.csv'
+    up = {r['axis'] for r in csv.DictReader(open(f, encoding='utf-8-sig', newline='')) if r['dir'] == 'z'}
+    L = listed()
+    return sorted({L[n]['axis'] for n in names if n in L and L[n]['axis'] in up})
 
 
 def step_cl57e(must, may, o, r):
@@ -516,10 +543,11 @@ class Chain:
 
 class Soem:
     """The real master: pysoem on Linux with a real-time kernel. units: every drive on the wire in its order.
-    Each drive has to carry its place on the line, 1 for the first, as its second address in its memory. SOEM's eepromtool writes it. So two swapped cables are found before anything moves.
+    Each drive has to carry its number as its second address in its memory. SOEM's eepromtool writes it. So two swapped cables are found before anything moves.
+    number: name of a drive -> its number. Without it, its place on this line, 1 for the first. make: name -> the drive that has to stand there, as far as somebody knows it.
     """
 
-    def __init__(s, card, units, facts=None, numbered=True, read_back=False):
+    def __init__(s, card, units, facts=None, numbered=True, read_back=False, number=None, make=None):
         import pysoem as p
 
         s.p = p
@@ -531,6 +559,9 @@ class Soem:
         s.quiet = lambda: True
         s.m.open(card)
         s.units, s.facts, s.numbered = units, facts if facts is not None else listed(), numbered
+        s.names = [name_of(u) for u in units]
+        s.number = [(number or {}).get(n, i + 1) for i, n in enumerate(s.names)]
+        s.make = make or {}
         s.read_back = read_back  # for the first test of a drive: costs some seconds at each start
         s.notes = []
         s.lost = set()
@@ -552,13 +583,13 @@ class Soem:
             try:
                 must(a, b, v, k)
             except Exception as e:
-                s.notes.append(f'drive {i + 1} does not take {a:04X}h: {e}')
+                s.notes.append(f'{s.names[i]} does not take {a:04X}h: {e}')
 
         setup(must, may, s.units[i], s.facts)
         if s.read_back:
             odd = [f'{a:04X}h:{b:02d}' for (a, b), z in sent.items() if bytes(x.sdo_read(a, b))[: len(z)] != z]
             if odd:
-                raise RuntimeError(f'drive {i + 1} did not keep ' + ', '.join(odd))
+                raise RuntimeError(f'{s.names[i]} did not keep ' + ', '.join(odd))
 
     def restart(s):
         """Sets the whole line up: at the start and each time the drives got their power back."""
@@ -571,19 +602,23 @@ class Soem:
         s.m.write_state()
         n = s.m.config_init()
         s.n = n
+        there = [int.from_bytes(x.eeprom_read(4)[:2], 'little') for x in s.m.slaves] if s.numbered and n > 0 else []
         if n != len(s.units):
-            raise RuntimeError(f'{max(n, 0)} drives answer, {len(s.units)} are on the line')
-        if s.numbered:
-            wrong = {}
-            for i, x in enumerate(s.m.slaves):
-                a = int.from_bytes(x.eeprom_read(4)[:2], 'little')
-                if a != i + 1:
-                    wrong[i + 1] = a
-            if wrong:
-                raise RuntimeError(
-                    'drives in the wrong place or without a number (place: number): '
-                    + ', '.join(f'{k}: {v}' for k, v in list(wrong.items())[:8])
-                )
+            raise RuntimeError(f'{max(n, 0)} drives answer, {len(s.units)} belong on the line' + s._differ(there))
+        wrong = [(i, a) for i, a in enumerate(there) if a != s.number[i]]
+        if wrong:
+            who = dict(zip(s.number, s.names))
+            raise RuntimeError(
+                'drives in the wrong place or without a number: '
+                + ', '.join(f'number {a}{f" ({who.get(a)})" * (a in who)} stands where number {s.number[i]} ({s.names[i]}) belongs' for i, a in wrong[:8])
+            )  # fmt: skip
+        odd = [
+            f'{m} should be a {s.make[m]}, but {"our own D4" if ours else "another drive"} stands there'
+            for m, x in zip(s.names, s.m.slaves)
+            if m in s.make and (ours := (x.man, x.id) == OURS) != (s.make[m] == 'D4')
+        ]
+        if odd:
+            raise RuntimeError('wrong kind of drive: ' + ', '.join(odd[:8]))
         for i, x in enumerate(s.m.slaves):
             x.config_func = lambda pos, i=i: s._setup(i)
         s.m.config_map()
@@ -602,8 +637,19 @@ class Soem:
         s.m.read_state()
         raise RuntimeError(
             'not every drive went into operation: '
-            + ', '.join(str(i + 1) for i, x in enumerate(s.m.slaves) if x.state != p.OP_STATE)
+            + ', '.join(s.names[i] for i, x in enumerate(s.m.slaves) if x.state != p.OP_STATE)
         )
+
+    def _differ(s, there):
+        """The numbers that answer against those that belong here. Drives without a number say 0."""
+        if not there:
+            return ''
+        who = dict(zip(s.number, s.names))
+        lost = [who[a] for a in s.number if a not in there]
+        more = [str(a) for a in there if a not in who]
+        return f'. No answer from {", ".join(lost[:8])}' * bool(
+            lost
+        ) + f'. Not on the list: number {", ".join(more[:8])}' * bool(more)
 
     def exchange(s, B):
         for x, b in zip(s.m.slaves, B):
@@ -642,5 +688,5 @@ class Soem:
                     else:
                         x.reconfig(500)
             except Exception as e:
-                s.notes.append(f'drive {i + 1} does not come back: {e}')
+                s.notes.append(f'{s.names[i]} does not come back: {e}')
                 del s.notes[:-50]

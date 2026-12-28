@@ -604,15 +604,12 @@ def rail_boards(B):
 def step_drives(B):
     """Our own step drive D4, only where no axis of the drive can fall."""
     P, S = B.P, savings('D4')
-    up = {r['axis'] for r in table('data/axes.csv') if r['dir'] == 'z'}
-    falls, who = C.defaultdict(bool), C.defaultdict(set)
+    kind, who = first_wire.makes(P), C.defaultdict(set)
     for r in table('Electrical/drives.csv'):
-        if r['motor'].startswith('CS-') and not P.waits(owner(r['machine'])):
-            u = r['drive'].rsplit('.', 1)[0]
-            falls[u] |= r['axis'] in up
-            who[u].add(owner(r['machine']))
-    safe = sorted(u for u, x in falls.items() if not x)
-    B.d4, B.falls = safe, sorted(u for u, x in falls.items() if x)
+        if '.' in r['drive'] and not P.waits(owner(r['machine'])):
+            who[r['drive'].partition('.')[0]].add(owner(r['machine']))
+    safe = sorted(u for u, k in kind.items() if k == 'D4')
+    B.d4, B.falls = safe, sorted(u for u, k in kind.items() if k == 'CL57E-4A')
     i = find('control', 'CL57E-4A')
     each = val(S, 'd4.first_factory_USD') / val(S, 'boards.all')
     B.put('D4', ('line', i), -len(safe), -len(safe) * f(cost_lines()[i]['each_USD']), READY, 'our own drive D4: ' + ', '.join(safe))  # fmt: skip

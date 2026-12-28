@@ -38,6 +38,20 @@ def fullest():
     return max(w.values())
 
 
+def makes(P):
+    """{drive: what stands there}. Our own step drive D4 only where no axis of the drive can fall, finding F140. first_order.py buys them by this list."""
+    up = {r['axis'] for r in table('data/axes.csv') if r['dir'] == 'z'}
+    falls = C.defaultdict(bool)
+    out = {}
+    for r in table('Electrical/drives.csv'):
+        if P.waits(owner(r['machine'])):
+            continue
+        u, _, k = r['drive'].partition('.')
+        falls[u] |= r['axis'] in up
+        out[u] = 'A6-EC' if not k else 'CL57E-4A' if falls[u] or not r['motor'].startswith('CS-') else 'D4'
+    return out
+
+
 def groups(P):
     """{supply of the study: supply of the first line}. Whole groups of drives go together, and no motor changes its cabinet.
     First as few supplies as possible, then room for all options, then as few drives as possible on another supply."""
@@ -92,12 +106,19 @@ def phases(circuits):
 
 def design(P):
     """All tables of the electric side: a dictionary of lists."""
-    D, new = [], groups(P)
+    D, new, kind = [], groups(P), makes(P)
     for r in rd('Electrical/drives.csv'):
         if not P.rail(owner(r['machine'])):
             continue
         b = new.get(r['breaker'], r['breaker'])
-        D.append(r | dict(breaker=b, breaker_of_the_study=r['breaker'] if b != r['breaker'] else ''))
+        D.append(
+            r
+            | dict(
+                breaker=b,
+                breaker_of_the_study=r['breaker'] if b != r['breaker'] else '',
+                board=kind[r['drive'].partition('.')[0]],
+            )
+        )
     rails = [r for r in rd('Electrical/rails.csv') if P.rail(r['rail'])]
     here = {r['rail'] for r in rails}
     # brakes keep their relay: the study counts them through each cabinet

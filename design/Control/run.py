@@ -15,7 +15,7 @@ import csv, json, pathlib, secrets, sys, threading, time, traceback, collections
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, bus as B, modules
+import runtime as R, bus as B, ethercat, modules
 
 SITE = dict(
     ethercat_card='eth1',
@@ -32,7 +32,8 @@ SITE = dict(
     records='records/journal.jsonl',
     page=8080,
     installed=[],
-    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
+    empty_rails=[],
+    note='installed: names of the machines whose drives and modules are connected now. Empty = all. At first the machines of the first line, see planning/first_line.csv. empty_rails: mounting rails of these machines that are not there yet. turned: names of the drives whose motor runs the wrong way. numbered: every drive carries its place on the line in its memory. vision: computers that the cameras hang on',
 )
 CAM = ('name', 'machine', 'camera', 'computer', 'device', 'exposure')
 ALIVE = 0.3  # s without a sign of life from the program before the axes are braked
@@ -43,6 +44,34 @@ def first_line():
     """Machines of the first line. planning/first_line.csv names the places that wait for the second one, and the options that can be added."""
     waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] in ('waits', 'option')}
     return [m for m in json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines'] if m not in waits]
+
+
+def empty_rails():
+    """Rails that wait although their machine works: N02 has a group of docks less at first."""
+    waits = {r['place'] for r in B.rd(H.parents[1] / 'planning/first_line.csv') if r['state'] in ('waits', 'option')}
+    return sorted({r['rail'] for r in B.rd(H / 'address.csv') if r['rail'] in waits and r['machine'] not in waits})
+
+
+def on_the_rails(site):
+    """The modules that are there: rows of address.csv without those of the empty rails."""
+    return [r for r in modules.addresses() if r['rail'] not in site.get('empty_rails', ())]
+
+
+def on_the_cable(site):
+    """{motor: row of the drive list} of the machines that stand here. Only their drives answer: the first line has fewer than the study."""
+    here, more = site.get('installed'), set(site.get('modules', {}))
+    study = set(json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines'])
+    return {n: r for n, r in ethercat.listed().items() if r['machine'] in (more | set(here or study))}
+
+
+def cable_list(site):
+    """The drives in the order of the cable: place, name, number for its memory, kind, machines. For the person who numbers them."""
+    L, no, kind = on_the_cable(site), ethercat.numbers(), ethercat.makes()
+    out = []
+    for i, u in enumerate(ethercat.layout(L)):
+        n = ethercat.name_of(u)
+        out.append((i + 1, n, no[n], kind.get(n, 'not in the lists of the first line'), ' '.join(sorted({L[d]['machine'] for d in u if d}))))  # fmt: skip
+    return out
 
 
 def cell_sites():
@@ -60,16 +89,16 @@ def cell_sites():
     return out
 
 
-def templates():
-    import eyes
+def first_site():
+    """site.json as it is written for the first line, with a code for the page."""
+    return SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), empty_rails=empty_rails(), cells=cell_sites())  # fmt: skip
 
+
+def templates():
     for f, make in (
         (
             H / 'site.json',
-            lambda f: f.write_text(
-                json.dumps(SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), cells=cell_sites()), indent=1),  # fmt: skip
-                encoding='utf-8',
-            ),
+            lambda f: f.write_text(json.dumps(first_site(), indent=1), encoding='utf-8'),
         ),
         (H / 'cameras.csv', cams),
     ):
@@ -83,9 +112,11 @@ def templates():
 def cams(f):
     import eyes, vision
 
-    K = sorted({(m, c) for m, c, _ in vision.table()})
     s = H / 'site.json'
-    pc = list((json.loads(s.read_text(encoding='utf-8')) if s.exists() else SITE)['vision'])
+    site = json.loads(s.read_text(encoding='utf-8')) if s.exists() else SITE
+    here = site.get('installed')
+    K = sorted({(m, c) for m, c, _ in vision.table() if not here or m in here})
+    pc = list(site['vision'])
     n = -(-len(K) // len(pc))
     with open(f, 'w', newline='', encoding='utf-8') as g:
         w = csv.writer(g, lineterminator='\n')
@@ -101,10 +132,22 @@ def missing(cfg, site, rows, only=()):
     taught = eyes.missing()
     blind = aims.untaught(cfg)
     known = registers.known()
-    tab = modules.addresses()
+    tab = on_the_rails(site)
+    cable, kind = on_the_cable(site), ethercat.makes()
     for m, c in cfg['machines'].items():
         if only and m not in only:
             continue
+        mine = [d for a in c['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
+        if any(d not in cable for d in mine):
+            out[m].append(
+                'it does not stand under "installed" in site.json, so its drives are not expected on the cable'
+            )
+        out[m] += [
+            f'{a} can fall, and {d.partition(".")[0]} is our own drive D4: a CL57E-4A has to stand there (finding F140)'
+            for d in mine
+            if kind.get(d.partition('.')[0]) == 'D4'
+            for a in ethercat.hangs([d])
+        ]
         f = H / f'bench_{m}.json'
         if not f.exists():
             out[m].append('no bench test yet: python bench.py ' + m)
@@ -238,7 +281,7 @@ class Factory:
             machines={m: cfg['machines'][m] for m in names},
             interlocks=[p for p in cfg['interlocks'] if all(q in names for q in p)],
         )
-        tab = [r for r in modules.addresses() if r['machine'] in names]
+        tab = [r for r in on_the_rails(site) if r['machine'] in names]
         D = [d for m in names for a in cfg['machines'][m]['axes'].values() if a['kind'] == 'servo' for d in a['drives']]
         chain, lines = hardware or real(site, tab, D)
         c0, l0 = merge(names)
@@ -329,17 +372,15 @@ def safety_input(bus, q):
 
 def real(site, tab, D, line=None):
     """Opens the real buses. line: the drives on the wire, when they are not all of the factory (bench)."""
-    import modbus, ethercat
+    import modbus
 
     need = {int(r['line']) for r in tab} | {int(site['safety']['line'])}
     lines = {i: modbus.serial_line(site['lines'][str(i)]) for i in need}
     if not D:
         return None, lines
     facts = ethercat.listed()
-    line = line or list(facts)
-    m = ethercat.Soem(
-        site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False)
-    )
+    line = line or list(on_the_cable(site))
+    m = ethercat.Soem(site['ethercat_card'], ethercat.layout(line), facts, site.get('numbered', True), site.get('read_back', False), ethercat.numbers(facts), ethercat.makes())  # fmt: skip
     return ethercat.Chain(m, D, line, site.get('turned', ())), lines
 
 
@@ -365,7 +406,7 @@ def backup(to):
 
 def test():
     """Three machines in real time through the page: start, a job each, emergency stop, a hanging program, an unplugged adapter, orderly end."""
-    import random, urllib.request, tempfile, simhw, ethercat, modbus
+    import random, urllib.request, tempfile, simhw, modbus
 
     cfg = json.loads((H / 'plant.json').read_text(encoding='utf-8'))
     names = ['N04', 'N13', 'H-Datum-fixture']
@@ -558,7 +599,6 @@ def test():
 def wires(cell, site, hardware=None, cal=None, table=None, maps=None):
     """The bus of one cell with its threads, as soon as its modules answer. site: its part of site.json, under cells. hardware: (Drives, lines) for the test."""
     import cellbus, cells, modbus, odrive
-    import ethercat
 
     class Live(Alive, cellbus.Wires):
         pass
@@ -629,6 +669,12 @@ def main():
         return 0
     if '--test' in sys.argv:
         return 1 if test() else 0
+    if '--drives' in sys.argv:
+        s = H / 'site.json'
+        site = json.loads(s.read_text(encoding='utf-8')) if s.exists() else first_site()
+        print('place on the cable, drive, number for its memory, kind, machines')
+        [print(f'{p:4} {n} {a:4}  {k:10} {m}') for p, n, a, k, m in cable_list(site)]
+        return 0
     if '--backup' in sys.argv:
         return backup(sys.argv[sys.argv.index('--backup') + 1])
     if {*only} & {'Motors', 'Mill', 'Lathe', 'Gauge'}:
