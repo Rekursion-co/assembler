@@ -279,26 +279,26 @@ class Wires(B.Bus):
 
 # --- what is missing ---
 def bench(cell):
-    """What the bench test of this cell has found: edge (home switches), small (small drives), load (what a drive shows without and with a known force), can (version of each ODrive), and what a person has done: numbered, passed, signed."""
+    """What the bench test of this cell has found: edge (home switches), small (small drives), load (what a drive shows without and with a known force), can (version of each ODrive), and what a person has done or read off, each with a name and a date: numbered, passed, signed, ib (version of the board of the probe), laser (answer of its maker)."""
     f = H / f'bench_{cell}.json'  # belongs to one cell that somebody has built, never in the repository
     return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
 
 
-def lacks(cell):
+def lacks(cell, has=None, known=None):
     """Everything that the program needs from the hardware of this cell and cannot reach yet. Sentences. Each of them keeps the cell from starting."""
     q, out = cells.load(cell), []
     used = {r['name'] for r in q['rules'] if 'name' in r}
     kind = lambda k: [n for n, s in q['signals'].items() if s['kind'] == k]
     say = lambda L, t: L and out.append(f"{', '.join(L)}: {t}")
-    has, known, F = bench(cell), maps_of(cell), facts(cell, q)
-    if kind('ib'):
+    has, known, F = has or bench(cell), known or maps_of(cell), facts(cell, q)
+    if kind('ib') and 'ib' not in has:
         say(kind('ib'), 'the input board of the probe exists only as an entry of the parts list. It has no circuit, no board and no program in electronics/. cellbus.py says what it has to answer')  # fmt: skip
     say(sorted({r['type'] + ' ' + r['module'] for r in channels(cell) if r['type'] == 'LC3' and 'LC3' not in known}), 'the listing names neither maker nor registers. Ask the seller for the Modbus list, or find them on the bench: python registers.py LC3 PORT ADDRESS')  # fmt: skip
     push = [n for n in kind('current') if q['signals'][n]['at'][1] not in {k for k in can(cell)} and q['signals'][n]['at'][1] not in has.get('load', {})]  # fmt: skip
     say([n for n in push if F[q['signals'][n]['at'][1]].get('torque')], 'the drive sends its torque. The bench test has to find how much that is in N, with a force gauge')  # fmt: skip
     say([n for n in push if not F[q['signals'][n]['at'][1]].get('torque')], 'this drive does not know its torque, only how far the motor hangs behind: 20 counts of 4000 at most, and perhaps nothing while it stands. Whether that follows the force has to be seen on the bench, with a force gauge. If not, the motor has to move to a D4, which sends its torque')  # fmt: skip
     say([k for k in can(cell) if k not in has.get('can', {})], 'ODrive: node number and settings have to be stored, see odrive.py, and its version noted')  # fmt: skip
-    if any('laser' in n.lower() for n in used):
+    if any('laser' in n.lower() for n in used) and 'laser' not in has:
         out.append('Laser source: its maker has to confirm the inputs and 300 W without a break (F109)')
     if not has.get('numbered'):
         out.append(f'{len(F)} motors on EtherCAT drives: nobody has numbered the drives on their line')
@@ -445,8 +445,28 @@ def hang(cell):
     return max(off.get(k, 99.0) for k in D), off.get(BEAM, 0.0)
 
 
-def test():
+def doors():
+    """A cell starts only when nothing is missing. Each thing that is taken away has to be named."""
     bad, n = [], 0
+    for c in cells.CELLS:
+        push = {s['at'][1] for s in cells.load(c)['signals'].values() if s['kind'] == 'current'} - set(can(c))
+        all_ = dict(load=dict.fromkeys(push, 1), can=dict.fromkeys(can(c), 1), ib=1, laser=1, numbered=1, passed=1, signed=1)  # fmt: skip
+        known = maps_of(c) | dict(LC3=1)
+        if lacks(c, all_, known):
+            bad.append(f'{c}: does not start although nothing is missing: {lacks(c, all_, known)}')
+        less = [dict(all_, load={k: 1 for k in push if k != x}) for x in push] + [dict(all_, can={k: 1 for k in can(c) if k != x}) for x in can(c)]  # fmt: skip
+        less += [{k: v for k, v in all_.items() if k != x} for x in ('numbered', 'passed', 'signed', *(['ib'] if c == 'Gauge' else ['laser'] if c == 'Motors' else []))]  # fmt: skip
+        n += len(less)
+        bad += [f'{c}: starts, or names {lacks(c, q, known)}' for q in less if len(lacks(c, q, known)) != 1]
+    n += 1
+    if len(lacks('Motors', dict(load=dict.fromkeys(('Motors-U3.1', 'Motors-U1.1'), 1)), maps_of('Motors'))) < 4:
+        bad.append('Motors: starts without the registers of its load cell')
+    print(f'cells that lack something: {n - len(bad)} of {n} kept from starting')
+    return bad
+
+
+def test():
+    bad, n = doors(), 0
     for c in cells.CELLS:
         k, w = walk(c)
         n += k
