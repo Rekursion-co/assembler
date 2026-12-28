@@ -72,7 +72,13 @@ def small():
     for a, b in ((1.0, 1.5), (1.5, 2.0), (2.0, 2.5), (2.5, 3.0)):
         for u in (-1, 1):
             out.append(p(ZC + min(u * a, u * b), ZC + max(u * a, u * b), SMALL - 3 + a - 0.05))
-    return out + [p(ZC - 4.8, ZC - 3, SMALL), p(ZC + 3, ZC + 4.8, SMALL)]
+    out += [p(ZC - 4.8, ZC - 3, SMALL), p(ZC + 3, ZC + 4.8, SMALL)]
+    # the back of its cover with the magnet for the switch at the spindle, which allows 16,000 turns a minute
+    back = [
+        box(PX - 19, PX + 17, PY - 77, PY - 24, ZC + 21, ZC + 23),
+        box(PX - 19, PX + 17, PY - 77, PY - 51, ZC + 23, ZC + 39),
+    ]
+    return out + back
 
 
 def prism(x0, x1):
@@ -150,7 +156,7 @@ def ways(name, nominal):
     # small wheel: drawn upright, so it is put on while the spindle is upright
     p.do('spindle upright', 'load', {'B': -90.0})
     q = [w for w in small()]
-    p.sizes.append(dict(motor=name, piece='small wheel', shape='bodies', bodies='|'.join(shift(shift(w, BACK), -200.0, 0) for w in q), kg=0.05))  # fmt: skip
+    p.sizes.append(dict(motor=name, piece='small wheel', shape='bodies', bodies='|'.join(shift(shift(w, BACK), -200.0, 0) for w in q), kg=0.1))  # fmt: skip
     p.do('small wheel on', 'load', piece='small wheel', act='make', by='0 0 0')
     p.do('small wheel on', 'load', piece='small wheel', act='put', by='B')
     gap = way1 + 19.5  # behind the ways there is room for the wheel, the end block comes here later

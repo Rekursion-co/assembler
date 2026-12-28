@@ -217,6 +217,13 @@ def tilt(c, slide):
             c.screw('M3', 10, (PX + 45, yw + a, zw + d), (1, 0, 0), [b, mo], sink=3)
     k = c.buy('Tilt worm', m, rod('x', yw, zw, 6.5, PX - 20, PX + 42, 2.5), 'worm of the set')
     c.hold(k, mo, 'pinned on the shaft')
+    # The nozzle stands here and not on the spindle: the wheel sits on the axis of the tilt, so the place where it cuts never moves
+    k = c.add('Nozzle holder', m, [box(PX - 70, PX - 23, 369, 386, ZC + 42, ZC + 52), box(PX - 70, PX - 54, 369, 386, ZC + 52, ZC + 72)], 'mill', AL, cut=[rod('y', PX - 62, ZC + 62, 4, 368, 387)], note='a thread NPT 1/4 for the nozzle in front, one G1/4 for the hose behind')  # fmt: skip
+    for a in (-39, -29):
+        c.screw('M4', 16, (PX + a, 377.5, ZC + 52), (0, 0, -1), [k, h], sink=4)
+    way = [(PX - 62, 386, ZC + 62), (PX - 62, 528, ZC + 62), (PX - 32, 549, ZC + 44), (PX - 15, 554, ZC + 25)]
+    q = c.buy('Coolant nozzle', m, [('rod', *a, *b, r, 0) for a, b, r in zip(way, way[1:], (7.5, 7.5, 4))], 'segment hose', note='plastic segments that stay as a person bends them. Drawn as it must stand: above the work and left of the wheel')  # fmt: skip
+    c.hold(q, k, 'thread NPT 1/4')
     # arm: a plate behind the wheel that carries the spindle in two clamps beside it
     arm = c.add('Spindle arm', g, [rod('y', PX, ZC, 27, y1 + 2, PY - 79), box(PX, PX + 146, y1 + 2, PY - 79, ZC - 26, ZC + 40)], 'mill', ST, note='plate 13 mm')  # fmt: skip
     c.screw('M8', 25, (PX, PY - 79, ZC), (0, -1, 0), [arm, s], sink=6)
@@ -255,6 +262,7 @@ def spindle(c, arm):
         for d in (-41.5, 41.5):
             c.screw('M6', 50, (PX + (a + b) / 2, PY + 41, ZC + d), (0, -1, 0), [t, q], sink=6)
         c.hold(body, q, 'clamped round')
+        front = q if a == 58 else front
     s = c.add('Wheel shaft', g, [r(8, 9, 24), r(12.5, 24, 27), r(10, 27, 56), r(10.2, 56, 124), r(7.5, 124, 137), r(6, 137, 146.5)], 'turn', HARD, note='turned and ground on the cell itself, end with a cone 1:10 and thread M10 inside')  # fmt: skip
     for a in (27.5, 40):
         p = c.buy('Wheel bearing', g, r(21, a, a + 12, 10), 'bearing 7004 P5')
@@ -279,6 +287,13 @@ def spindle(c, arm):
         'Spindle cap', g, r(30.9, 147.5, 154), 'mill', AL, note='angle sensor, cable, 0.1 bar of air against coolant'
     )
     c.hold(k, body, 'thread M62 x 1')
+    # The cables of the spindle leave on this bar past the tilt motor. Behind it they have room for a bow round the axis of the tilt
+    k = c.add('Cable arm', g, [box(PX + 112, PX + 136, 216, PY - 79, ZC + 44, ZC + 52), box(PX + 112, PX + 136, PY - 92, PY - 79, ZC + 40, ZC + 44)], 'mill', AL, note='the cables of the spindle are tied to it')  # fmt: skip
+    for a in (116.5, 131.5):  # beside the screw M6 of the clamp that lies across below
+        c.screw('M4', 20, (PX + a, PY - 85.5, ZC + 52), (0, 0, -1), [k, arm], sink=0)
+    eye = c.add('Small wheel switch', g, box(PX + 45, PX + 58, 403, 429, 1643, 1679), 'buy', 'coded magnetic switch', kg=0.1, note='MPC-114105, its price stands with the wiring. Its magnet sits in the cover of the small wheel, 6 mm in front of it')  # fmt: skip
+    for z in (1650, 1672):
+        c.screw('M4', 16, (PX + 45, 422, z), (1, 0, 0), [eye, front], sink=6)
 
 
 def turret(c, slide):
@@ -290,7 +305,7 @@ def turret(c, slide):
               cut=[rod('x', y, ZC, 21, PX - 117, PX - 103), rod('x', y, ZC, 23, PX - 95, PX - 74), rod('x', y, ZC, 24, PX - 75, PX - 46), rod('x', y, ZC, 11, PX - 104, PX - 94), box(PX - 91, PX - 75, y - 29, y + 29, ZC + 21.5, ZC + 25), rod('z', PX - 87, y - 15, 2.5, SLIDE + 15, ZC + 25)])  # fmt: skip
     for a, d, long in ((-99, -22, 25), (-99, -5, 25), (-53.5, -36, 20), (-53.5, -22, 20)):
         c.screw('M5', long, (PX + a, y + d, SLIDE), (0, 0, 1), [slide, h], sink=5)
-    seat = c.add('Turret bearing seat', m, rod('x', y, ZC, 24, PX - 75, PX - 60), 'turn', AL, cut=[rod('x', y, ZC, 21, PX - 72, PX - 59), rod('x', y, ZC, 17, PX - 76, PX - 59)])  # fmt: skip
+    seat = c.add('Turret bearing seat', m, rod('x', y, ZC, 24, PX - 75, PX - 60), 'turn', AL, cut=[rod('x', y, ZC, 21, PX - 72, PX - 59), rod('x', y, ZC, 17, PX - 76, PX - 59)], kg=0.021)  # fmt: skip
     c.hold(seat, h, 'pressed in')
     f = c.add('Turret front plate', m, box(PX - 116, PX - 110, y - 45, y + 45, SLIDE + 16, ZC + 37.5), 'mill', ST, cut=[rod('x', y, ZC, 21, PX - 117, PX - 109)])  # fmt: skip
     for a in (-24, 24):
@@ -304,8 +319,17 @@ def turret(c, slide):
     )
     c.hold(q, f, 'glued into flat holes, then faced in one clamping')
     d_ = c.add('Turret disc', g, rod('x', y, ZC, RING, x - 20, x + 20), 'mill', ST, cut=[box(x - 21, x + 21, y + FLAT, y + RING + 1, ZC - RING - 1, ZC + RING + 1)], note='84 mm of its middle is relieved behind. The ring outside runs on four pads', kg=2.0)  # fmt: skip
-    s = c.add('Turret shaft', g, rod('x', y, ZC, 10, x + 20, PX - 46.6), 'turn', HARD)
+    end = PX - 46.6
+    s = c.add('Turret shaft', g, rod('x', y, ZC, 10, x + 20, end), 'turn', HARD, cut=[rod('x', y, ZC, 3, x + 19, end), rod('x', y, ZC, 6.15, end - 17.2, end + 1)], note='the wires of the touch probe run through it. Measure the slip ring before its bore is turned')  # fmt: skip
     c.hold(d_, s, 'one piece with a flange, four M5')
+    c.names[d_]['cut'].append(rod('x', y, ZC, 3, x - 14, x + 21))
+    ring = c.buy('Turret slip ring', g, rod('x', y, ZC, 6, end - 17, end), 'slip ring 6 wires', note='the disc turns by 300 degrees and no loop of cable has room')  # fmt: skip
+    c.hold(ring, s, 'a drop of soft glue, so that it can be pulled out')
+    tab = c.add('Slip ring tab', m, [box(PX - 60, PX - 43, y + 20.5, y + 28, ZC - 30, ZC + 30), box(PX - 45, PX - 43, y - 6, y + 28, ZC - 8, ZC + 12)], 'mill', AL,
+                cut=[rod('x', y, ZC, 22, PX - 61, PX - 45), rod('x', y, ZC, 3.5, PX - 46, PX - 42), box(PX - 46, PX - 42, y - 3.5, y + 3.5, ZC - 9, ZC)],
+                kg=0.023, note='holds the still half of the slip ring. Its wires leave downwards, because the spindle arm passes 3 mm away above the middle when the spindle stands upright')  # fmt: skip
+    for d in (-25.5, 25.5):
+        c.screw('M3', 25, (PX - 43, y + 24, ZC + d), (-1, 0, 0), [tab, h], sink=0)
     q = c.buy('Turret springs', g, rod('x', y, ZC, 20, PX - 60, PX - 52.6, 10.2), 'disc springs 20', note='three of 40 x 20.4 x 1.5, one against the other. Each gives way by 0.2 mm under 800 N, calculated after DIN 2092')  # fmt: skip
     c.hold(q, s, 'pushed on, 800 N')
     q = c.buy('Turret nut', g, rod('x', y, ZC, 14, PX - 52.6, PX - 46.6, 10), 'shaft nut M20')
@@ -347,9 +371,12 @@ def turret(c, slide):
         elif name == 'probe':
             a, b = at(42, -12), at(REACH - 4, -12)
             q = c.add('Touch probe', g, [('rod', *a, *b, 6, 0), ('rod', *b, *at(REACH, -12), 1.5, 0)], 'buy', AL, item='touch probe', kg=0.05, note='for turned parts')  # fmt: skip
-            c.names[d_]['cut'].append(('rod', *a, *b, 6.05, 0))
+            c.names[d_]['cut'] += [
+                ('rod', *a, *b, 6.05, 0),
+                ('rod', x - 12, y, ZC, *a, 2, 0),
+            ]  # its wires go to the middle
             c.hold(q, d_, 'one M4')
-    c.axis('Turret', g, m, 'turn', (1, 0, 0), (0, y, ZC), -185, 125, 0, 'M42', 9.0, 'six places. The free one faces the work while the wheel is at work. Its cables set the ends', eff=0.35, speed=60, accel=120)  # fmt: skip
+    c.axis('Turret', g, m, 'turn', (1, 0, 0), (0, y, ZC), -185, 125, 0, 'M42', 9.0, 'six places. The free one faces the work while the wheel is at work. A slip ring takes the wires of the probe', eff=0.35, speed=60, accel=120)  # fmt: skip
 
 
 def rest(c, car):

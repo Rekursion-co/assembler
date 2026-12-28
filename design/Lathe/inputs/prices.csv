@@ -64,3 +64,5 @@ inductive sensor M8,0,0.05,exact,"Its price stands with the wiring, design/input
 reading head,0,0.05,similar,comes with the glass scale
 dowel pin 3x16,0.1,0.0009,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
 radius actuator,7.6,0.04,guess,"Bernstein ACR-1, 3911742398, for hatches that swing with 150 mm and more. The straight ACS-1 is made for 800 mm and more (catalogue of a dealer, 2021, read in a search result). Its price and its drawing have not been seen: the price of the ACS-1 is counted, and its weight is an assumption"
+slip ring 6 wires,17.5,0.008,exact,"Adafruit 775, SRC012C-6: 12 mm across, about 17 mm long, 6 wires, 2 A. https://www.adafruit.com/products/775 read in a search result, seen 28 December 2026. The exact length and the shape of its end are not known: measure the part before the bore is turned. Its weight is an assumption"
+segment hose,10.55,0.05,exact,"Loc-Line kit 40413: 330 mm of hose for 1/4 inch, ends NPT 1/4 and 1/8, three nozzles, up to 3.4 bar. https://www.mscdirect.com/product/details/09777012 read in a search result, seen 28 December 2026. Its outside of 15 mm in the drawing and its weight are assumptions"

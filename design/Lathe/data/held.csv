@@ -61,6 +61,7 @@ Tilt bearing 2,Tilt housing,pressed in
 Tilt shaft,Tilt bearing 2,runs in it
 Tilt wheel,Tilt shaft,key
 Tilt worm,Tilt motor,pinned on the shaft
+Coolant nozzle,Nozzle holder,thread NPT 1/4
 Spindle arm,Tilt shaft,cone and screw M8
 Grinding spindle,Spindle clamp,clamped round
 Grinding spindle,Spindle clamp 2,clamped round
@@ -79,6 +80,7 @@ Spindle cap,Grinding spindle,thread M62 x 1
 Turret bearing seat,Turret housing,pressed in
 Turret pads,Turret front plate,"glued into flat holes, then faced in one clamping"
 Turret disc,Turret shaft,"one piece with a flange, four M5"
+Turret slip ring,Turret shaft,"a drop of soft glue, so that it can be pulled out"
 Turret springs,Turret shaft,"pushed on, 800 N"
 Turret nut,Turret shaft,thread M20 x 1
 Turret bearing,Turret housing,pressed in

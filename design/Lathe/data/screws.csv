@@ -164,6 +164,8 @@ M3,10,5045.0,258.5,1673.7,1 0 0,3,Tilt motor plate + Tilt motor
 M3,10,5045.0,258.5,1704.7,1 0 0,3,Tilt motor plate + Tilt motor
 M3,10,5045.0,289.5,1673.7,1 0 0,3,Tilt motor plate + Tilt motor
 M3,10,5045.0,289.5,1704.7,1 0 0,3,Tilt motor plate + Tilt motor
+M4,16,4961.0,377.5,1712.0,0 0 -1,4,Nozzle holder + Tilt housing
+M4,16,4971.0,377.5,1712.0,0 0 -1,4,Nozzle holder + Tilt housing
 M8,25,5000.0,401.0,1660.0,0 -1 0,6,Spindle arm + Tilt shaft
 M6,30,5070.0,388.0,1641.0,0 1 0,0,Spindle arm + Spindle clamp
 M6,30,5070.0,388.0,1690.0,0 1 0,0,Spindle arm + Spindle clamp
@@ -173,6 +175,10 @@ M6,30,5124.0,388.0,1641.0,0 1 0,0,Spindle arm + Spindle clamp 2
 M6,30,5124.0,388.0,1690.0,0 1 0,0,Spindle arm + Spindle clamp 2
 M6,50,5124.0,521.0,1618.5,0 -1 0,6,Spindle strap 2 + Spindle clamp 2
 M6,50,5124.0,521.0,1701.5,0 -1 0,6,Spindle strap 2 + Spindle clamp 2
+M4,20,5116.5,394.5,1712.0,0 0 -1,0,Cable arm + Spindle arm
+M4,20,5131.5,394.5,1712.0,0 0 -1,0,Cable arm + Spindle arm
+M4,16,5045.0,422.0,1650.0,1 0 0,6,Small wheel switch + Spindle clamp
+M4,16,5045.0,422.0,1672.0,1 0 0,6,Small wheel switch + Spindle clamp
 M5,25,4901.0,373.0,1614.0,0 0 1,5,Cross slide + Turret housing
 M5,25,4901.0,390.0,1614.0,0 0 1,5,Cross slide + Turret housing
 M5,20,4946.5,359.0,1614.0,0 0 1,5,Cross slide + Turret housing
@@ -181,6 +187,8 @@ M4,10,4884.0,371.0,1638.0,1 0 0,2,Turret front plate + Turret housing
 M4,10,4884.0,371.0,1678.0,1 0 0,2,Turret front plate + Turret housing
 M4,10,4884.0,419.0,1638.0,1 0 0,2,Turret front plate + Turret housing
 M4,10,4884.0,419.0,1678.0,1 0 0,2,Turret front plate + Turret housing
+M3,25,4957.0,419.0,1634.5,-1 0 0,0,Slip ring tab + Turret housing
+M3,25,4957.0,419.0,1685.5,-1 0 0,0,Slip ring tab + Turret housing
 M4,25,4902.0,363.5,1614.0,0 0 1,4,Cross slide + Turret motor plate
 M4,25,4934.0,363.5,1614.0,0 0 1,4,Cross slide + Turret motor plate
 M3,10,4902.5,367.0,1673.7,0 -1 0,3,Turret motor plate + Turret motor
