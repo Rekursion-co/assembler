@@ -29,27 +29,27 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 28,U1,housing,PEC,4,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
 29,U1,13 DICOM,X0C,1.1,cabinet,white-blue,1.0,0.8,24,0.0,,no,inputs see 24 V as on
 30,U1,11 DOCOM,X0C,1.2,cabinet,white-blue,1.0,0.8,24,0.0,,no,zero of the brake outputs
-31,U1,MOTOR 1 A+,Axis lift motor,A+,WM Axis lift motor,core 1,0.75,4.0,48,3.95,1.71,no,"motor cable of Axis lift motor, screened"
-32,U1,MOTOR 1 A-,Axis lift motor,A-,WM Axis lift motor,core 2,0.75,4.0,48,3.95,1.71,no,"motor cable of Axis lift motor, screened"
-33,U1,MOTOR 1 B+,Axis lift motor,B+,WM Axis lift motor,core 3,0.75,4.0,48,3.95,1.71,no,"motor cable of Axis lift motor, screened"
-34,U1,MOTOR 1 B-,Axis lift motor,B-,WM Axis lift motor,core 4,0.75,4.0,48,3.95,1.71,no,"motor cable of Axis lift motor, screened"
-35,U1,ENC 1 5 V,Axis lift motor encoder,5 V,WE Axis lift motor,core 1,0.14,4.0,5,0.06,1.34,no,encoder of Axis lift motor
-36,U1,ENC 1 0 V,Axis lift motor encoder,0 V,WE Axis lift motor,core 2,0.14,4.0,5,0.06,1.34,no,encoder of Axis lift motor
-37,U1,ENC 1 A+,Axis lift motor encoder,A+,WE Axis lift motor,core 3,0.14,4.0,5,0.06,1.34,no,encoder of Axis lift motor
-38,U1,ENC 1 A-,Axis lift motor encoder,A-,WE Axis lift motor,core 4,0.14,4.0,5,0.06,1.34,no,encoder of Axis lift motor
-39,U1,ENC 1 B+,Axis lift motor encoder,B+,WE Axis lift motor,core 5,0.14,4.0,5,0.06,1.34,no,encoder of Axis lift motor
-40,U1,ENC 1 B-,Axis lift motor encoder,B-,WE Axis lift motor,core 6,0.14,4.0,5,0.06,1.34,no,encoder of Axis lift motor
+31,U1,MOTOR 1 A+,Axis lift motor,A+,WM Axis lift motor,core 1,0.75,3.5,48,3.95,1.5,no,"motor cable of Axis lift motor, screened"
+32,U1,MOTOR 1 A-,Axis lift motor,A-,WM Axis lift motor,core 2,0.75,3.5,48,3.95,1.5,no,"motor cable of Axis lift motor, screened"
+33,U1,MOTOR 1 B+,Axis lift motor,B+,WM Axis lift motor,core 3,0.75,3.5,48,3.95,1.5,no,"motor cable of Axis lift motor, screened"
+34,U1,MOTOR 1 B-,Axis lift motor,B-,WM Axis lift motor,core 4,0.75,3.5,48,3.95,1.5,no,"motor cable of Axis lift motor, screened"
+35,U1,ENC 1 5 V,Axis lift motor encoder,5 V,WE Axis lift motor,core 1,0.14,3.5,5,0.06,1.17,no,encoder of Axis lift motor
+36,U1,ENC 1 0 V,Axis lift motor encoder,0 V,WE Axis lift motor,core 2,0.14,3.5,5,0.06,1.17,no,encoder of Axis lift motor
+37,U1,ENC 1 A+,Axis lift motor encoder,A+,WE Axis lift motor,core 3,0.14,3.5,5,0.06,1.17,no,encoder of Axis lift motor
+38,U1,ENC 1 A-,Axis lift motor encoder,A-,WE Axis lift motor,core 4,0.14,3.5,5,0.06,1.17,no,encoder of Axis lift motor
+39,U1,ENC 1 B+,Axis lift motor encoder,B+,WE Axis lift motor,core 5,0.14,3.5,5,0.06,1.17,no,encoder of Axis lift motor
+40,U1,ENC 1 B-,Axis lift motor encoder,B-,WE Axis lift motor,core 6,0.14,3.5,5,0.06,1.17,no,encoder of Axis lift motor
 41,G2,+V,F2,bar,cabinet,blue,2.5,0.8,24,0.25,0.01,no,24 V of G2
 42,G2,-V,X0C,2.1,cabinet,white-blue,2.5,0.8,24,0.25,0.01,no,zero of G2
 43,F2,1,XbrakesC,1.1,cabinet,blue,0.75,0.8,24,0.27,0.05,no,24 V for brakes
 44,XbrakesC,1.2,KB,24V,cabinet,blue,1.0,0.8,24,0.27,0.04,no,"relay board, off in a stop"
 45,KB,0V,X0C,2.2,cabinet,white-blue,1.0,0.8,24,0.27,0.04,no,relay board
 46,U1,7 1DO1,KB,IN1,cabinet,blue,0.5,0.8,24,0.0,,no,the drive opens its brake itself
-47,KB,NO1,Axis lift motor brake,+,WM Axis lift motor,core 5,0.5,4.0,24,0.25,0.33,no,brake of Axis lift motor
-48,Axis lift motor brake,-,X0C,3.1,WM Axis lift motor,core 6,0.5,4.0,24,0.25,0.33,no,brake of Axis lift motor
-49,XbrakesC,2.1,Axis lift home,+,W Axis lift home,core 1,0.34,3.7,24,0.02,0.04,no,Axis lift home
-50,Axis lift home,out,U1,1 1DI1,W Axis lift home,core 2,0.34,3.7,24,0.02,0.04,no,Axis lift home
-51,Axis lift home,-,X0C,3.2,W Axis lift home,core 3,0.34,3.7,24,0.02,0.04,no,Axis lift home
+47,KB,NO1,Axis lift motor brake,+,WM Axis lift motor,core 5,0.5,3.5,24,0.25,0.28,no,brake of Axis lift motor
+48,Axis lift motor brake,-,X0C,3.1,WM Axis lift motor,core 6,0.5,3.5,24,0.25,0.28,no,brake of Axis lift motor
+49,XbrakesC,2.1,Axis lift home,+,W Axis lift home,core 1,0.34,3.3,24,0.02,0.03,no,Axis lift home
+50,Axis lift home,out,U1,1 1DI1,W Axis lift home,core 2,0.34,3.3,24,0.02,0.03,no,Axis lift home
+51,Axis lift home,-,X0C,3.2,W Axis lift home,core 3,0.34,3.3,24,0.02,0.03,no,Axis lift home
 52,G1,+V,F1,bar,cabinet,blue,2.5,0.8,24,0.58,0.03,no,24 V of G1
 53,G1,-V,X0C,4.1,cabinet,white-blue,2.5,0.8,24,0.58,0.03,no,zero of G1
 54,F1,1,XmodulesC,1.1,cabinet,blue,0.75,0.8,24,0.15,0.03,no,24 V for modules
@@ -63,33 +63,33 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 62,XsensorsC,2.1,K61,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
 63,K61,14,K62,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
 64,K62,14,M1,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-65,XsensorsC,2.2,Axis lift tray sensor,+,W Axis lift tray sensor,core 1,0.34,3.3,24,0.02,0.03,no,1 while the steel pad in the floor of a tray lies above it
-66,Axis lift tray sensor,-,X0C,5.1,W Axis lift tray sensor,core 2,0.34,3.3,24,0.02,0.03,no,1 while the steel pad in the floor of a tray lies above it
-67,Axis lift tray sensor,out,X1C,1,W Axis lift tray sensor,core 3,0.34,3.3,24,0.02,0.03,no,1 while the steel pad in the floor of a tray lies above it
+65,XsensorsC,2.2,Axis lift tray sensor,+,W Axis lift tray sensor,core 1,0.34,3.5,24,0.02,0.03,no,1 while the steel pad in the floor of a tray lies above it
+66,Axis lift tray sensor,-,X0C,5.1,W Axis lift tray sensor,core 2,0.34,3.5,24,0.02,0.03,no,1 while the steel pad in the floor of a tray lies above it
+67,Axis lift tray sensor,out,X1C,1,W Axis lift tray sensor,core 3,0.34,3.5,24,0.02,0.03,no,1 while the steel pad in the floor of a tray lies above it
 68,X1C,1,M1,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the steel pad in the floor of a tray lies above it
-69,XsensorsC,3.1,Axis lift gap switch,+,W Axis lift gap switch,core 1,0.34,3.5,24,0.02,0.03,no,1 while the catch nut stands far enough below the bronze nut
-70,Axis lift gap switch,-,X0C,5.2,W Axis lift gap switch,core 2,0.34,3.5,24,0.02,0.03,no,1 while the catch nut stands far enough below the bronze nut
-71,Axis lift gap switch,out,X1C,2,W Axis lift gap switch,core 3,0.34,3.5,24,0.02,0.03,no,1 while the catch nut stands far enough below the bronze nut
+69,XsensorsC,3.1,Axis lift gap switch,+,W Axis lift gap switch,core 1,0.34,3.0,24,0.02,0.03,no,1 while the catch nut stands far enough below the bronze nut
+70,Axis lift gap switch,-,X0C,5.2,W Axis lift gap switch,core 2,0.34,3.0,24,0.02,0.03,no,1 while the catch nut stands far enough below the bronze nut
+71,Axis lift gap switch,out,X1C,2,W Axis lift gap switch,core 3,0.34,3.0,24,0.02,0.03,no,1 while the catch nut stands far enough below the bronze nut
 72,X1C,2,M1,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the catch nut stands far enough below the bronze nut
 73,A10,15,XA,5,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Axis lift door lock, channel 1"
-74,XA,5,Axis lift door lock,door 1,WB Axis lift door lock,core 1,0.5,3.3,24,0.12,0.13,yes,"Axis lift door lock, channel 1"
-75,Axis lift door lock,door 2,XA,6,WB Axis lift door lock,core 2,0.5,3.3,24,0.12,0.13,yes,"Axis lift door lock, channel 1"
+74,XA,5,Axis lift door lock,door 1,WB Axis lift door lock,core 1,0.5,3.5,24,0.12,0.14,yes,"Axis lift door lock, channel 1"
+75,Axis lift door lock,door 2,XA,6,WB Axis lift door lock,core 2,0.5,3.5,24,0.12,0.14,yes,"Axis lift door lock, channel 1"
 76,XA,6,A10,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Axis lift door lock, channel 1"
 77,A10,16,XA,7,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Axis lift door lock, channel 2"
-78,XA,7,Axis lift door lock,bolt 1,WB Axis lift door lock,core 3,0.5,3.3,24,0.12,0.13,yes,"Axis lift door lock, channel 2"
-79,Axis lift door lock,bolt 2,XA,8,WB Axis lift door lock,core 4,0.5,3.3,24,0.12,0.13,yes,"Axis lift door lock, channel 2"
+78,XA,7,Axis lift door lock,bolt 1,WB Axis lift door lock,core 3,0.5,3.5,24,0.12,0.14,yes,"Axis lift door lock, channel 2"
+79,Axis lift door lock,bolt 2,XA,8,WB Axis lift door lock,core 4,0.5,3.5,24,0.12,0.14,yes,"Axis lift door lock, channel 2"
 80,XA,8,A10,20,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Axis lift door lock, channel 2"
 81,A10,13,XA,9,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Shutter switch, channel 1"
-82,XA,9,Shutter switch,11,WB Shutter switch,core 1,0.5,3.6,24,0.12,0.15,yes,"Shutter switch, channel 1"
-83,Shutter switch,12,XA,10,WB Shutter switch,core 2,0.5,3.6,24,0.12,0.15,yes,"Shutter switch, channel 1"
+82,XA,9,Shutter switch,11,WB Shutter switch,core 1,0.5,3.8,24,0.12,0.15,yes,"Shutter switch, channel 1"
+83,Shutter switch,12,XA,10,WB Shutter switch,core 2,0.5,3.8,24,0.12,0.15,yes,"Shutter switch, channel 1"
 84,XA,10,A10,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Shutter switch, channel 1"
 85,A10,14,XA,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Shutter switch, channel 2"
-86,XA,11,Shutter switch,21,WB Shutter switch,core 3,0.5,3.6,24,0.12,0.15,yes,"Shutter switch, channel 2"
-87,Shutter switch,22,XA,12,WB Shutter switch,core 4,0.5,3.6,24,0.12,0.15,yes,"Shutter switch, channel 2"
+86,XA,11,Shutter switch,21,WB Shutter switch,core 3,0.5,3.8,24,0.12,0.15,yes,"Shutter switch, channel 2"
+87,Shutter switch,22,XA,12,WB Shutter switch,core 4,0.5,3.8,24,0.12,0.15,yes,"Shutter switch, channel 2"
 88,XA,12,A10,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Shutter switch, channel 2"
 89,X24B,+,XA,13,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
-90,XA,13,Open button,11,WO Open button,core 1,0.5,3.5,24,0.12,0.14,yes,open button not pressed
-91,Open button,12,XA,14,WO Open button,core 2,0.5,3.5,24,0.12,0.14,yes,open button not pressed
+90,XA,13,Open button,11,WO Open button,core 1,0.5,3.3,24,0.12,0.13,yes,open button not pressed
+91,Open button,12,XA,14,WO Open button,core 2,0.5,3.3,24,0.12,0.13,yes,open button not pressed
 92,XA,14,A10,24,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,open button not pressed
 93,A10,5,K61,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,coil K61
 94,K61,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,coil K61
@@ -106,21 +106,21 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 105,K63,12,K64,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
 106,K64,12,A10,11,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,both lock relays dropped out
 107,K62,22,XA,15,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-108,XA,15,Open button,13,WO Open button,core 3,0.5,3.5,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-109,Open button,14,XA,16,WO Open button,core 4,0.5,3.5,24,0.12,0.14,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+108,XA,15,Open button,13,WO Open button,core 3,0.5,3.3,24,0.12,0.13,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
+109,Open button,14,XA,16,WO Open button,core 4,0.5,3.3,24,0.12,0.13,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 110,XA,16,K63,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 111,K63,24,K64,21,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
 112,K64,24,XA,17,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"current for the solenoids: contactors, button, two relays, then a cable of its own"
-113,XA,17,Axis lift door lock,E1,WY Axis lift door lock,core 1,0.5,3.3,24,0.12,0.13,yes,"solenoid of Axis lift door lock, alone in a cable with earthed screen"
-114,Axis lift door lock,E2,XA,18,WB Axis lift door lock,core 5,0.5,3.3,24,0.12,0.13,yes,"solenoid of Axis lift door lock, zero"
+113,XA,17,Axis lift door lock,E1,WY Axis lift door lock,core 1,0.5,3.5,24,0.12,0.14,yes,"solenoid of Axis lift door lock, alone in a cable with earthed screen"
+114,Axis lift door lock,E2,XA,18,WB Axis lift door lock,core 5,0.5,3.5,24,0.12,0.14,yes,"solenoid of Axis lift door lock, zero"
 115,XA,18,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"solenoid of Axis lift door lock, zero"
 116,A10,12,K65,A1,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
 117,K65,A2,X0C,0,cabinet,white-blue,1.0,0.8,24,0.25,0.03,yes,"the cell may run, for the program"
 118,K64,12,XA,19,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-119,XA,19,Reset button,13,WR,core 1,0.5,3.3,24,0.12,0.13,yes,reset
-120,Reset button,14,XA,20,WR,core 2,0.5,3.3,24,0.12,0.13,yes,reset
+119,XA,19,Reset button,13,WR,core 1,0.5,3.5,24,0.12,0.14,yes,reset
+120,Reset button,14,XA,20,WR,core 2,0.5,3.5,24,0.12,0.14,yes,reset
 121,XA,20,A10,23,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
-122,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,4.2,0,0.0,,no,earth
-123,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,4.4,0,0.0,,no,earth
+122,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,4.8,0,0.0,,no,earth
+123,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,3.8,0,0.0,,no,earth
 124,PE,main,PEC,main 6,cabinet,green-yellow,10,0.8,0,0.0,,no,earth of the cell
 125,PC5,LAN 1,U1,IN,cabinet,cable,cable,0.8,5,0.0,,no,EtherCAT from drive to drive
