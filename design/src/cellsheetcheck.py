@@ -180,7 +180,10 @@ class Item:
             for k, c, a, b, d in holes:
                 o = [i for i in range(3) if i != k]
                 out |= (P[:, k] > a) & (P[:, k] < b) & (np.hypot(P[:, o[0]] - c[o[0]], P[:, o[1]] - c[o[1]]) < d / 2)
-            whole += v * float(np.mean((~out) / np.maximum(times, 1)))
+            part = float(np.mean((~out) / np.maximum(times, 1)))
+            if n < 1e6 and 0 < part < 0.1:  # thin walls: few of the points hit metal
+                return s.volume(holes, 20 * n)
+            whole += v * part
         return whole
 
 
@@ -218,7 +221,9 @@ class Tables:
 
     def follow(s, b):
         """Where the middle line of a screw runs in the metal of its parts: holes it needs, in the world."""
-        T = np.arange(-1.0, b.sink + b.long + 60, 0.02)
+        T = (
+            np.arange(-1.0, b.sink + b.long + 60, 0.02) + 0.0073
+        )  # never just on the face where two bodies of one part touch
         P = b.at + np.outer(T, b.way)
         b.span = {}
         reach = -1.0
