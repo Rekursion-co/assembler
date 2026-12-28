@@ -573,7 +573,9 @@ class World:
                 P, i = L[m.k]['way'], min(bisect.bisect(m.run.t, m.run.now), len(m.run.t) - 1)
                 a = [a | dict(zip(P['names'], p)) for p in P['points'][i - 1 : i + 1]]
                 (v0, u0), (v1, u1), a = s.from_hand('cone', a[0]), s.from_hand('cone', a[1]), a[0]
-            x, y = s.moved(m.k, v, u, False)
+            # the rim of a hole lies where the hole is, and does not go out with the sides of a part that is too wide
+            inside = any(q['hole'] and math.dist((v0, u0), q['hole']) < math.dist(q['h'], q['hole']) for q in m.faces)
+            x, y = s.moved(m.k, v, u, inside)
             n = u1 - u0, v0 - v1  # square to the way, away from the part
             if math.hypot(*n) < 1e-6:
                 return  # a row that goes nowhere

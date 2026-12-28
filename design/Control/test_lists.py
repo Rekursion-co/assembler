@@ -689,6 +689,8 @@ def real(folder, name):
     except ValueError as e:
         return 1, [f'{name}: {e}'], ''
     r = rig.S.L[-1]
+    if not why and (deep > 0.05 or off > 0.1):
+        why = f'the cone cuts {deep:.3f} mm too deep or not deep enough, or {off:.3f} mm beside its place'
     # sound parts: the cell judges all sizes of the plan itself, as far as the ground bar reaches
     hand = [w for w in r['results'] if 'hand' in w and re.search(r'\(I\d+\)', w['what'])]
     left = [w for w in hand if 'bar has not shown' not in w['why']]

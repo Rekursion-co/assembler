@@ -11,6 +11,10 @@ import math, random, sys
 
 SHIFT = 0.6  # mm, so far beside its played place the arm may go: up to there the ways are free, creep of X and Y in cells/axes.csv
 TILT = 0.3  # degrees that a part may stand askew between the jaws. More means that something lies between. Assumption
+STANDS, STEP = (
+    math.radians(0.1),
+    0.02,
+)  # one sigma: how far a part stands askew in clean jaws, and mm that one of its faces lies beside where it should. Assumptions
 MOVED = 0.05  # mm, more says that the ball no longer stands where the first piece has found it
 FAR = 100.0  # mm: at this distance the angle weighs as much as the shift
 LOW = 0.6  # mm, the same for the height of the arm where no ring sets the depth of the cut
@@ -68,20 +72,24 @@ def sides(P):
 
 
 def holes(P):
-    """(middle, direction, how far the middle lies beside its place in this direction, how far from the middle the ball stood) of each hole that was touched on two opposite sides."""
-    out = []
+    """(middle, direction, how far the middle lies beside its place in this direction, how far from the middle the ball stood) of each hole that was touched on two opposite sides.
+    A bore and a smaller hole behind it have the same middle: each of them counts for itself."""
+    out, half = [], lambda q: math.dist(q['h'], q['hole'])
     for i, a in enumerate(P):
         for b in P[:i]:
-            if a['hole'] and b['hole'] and like(a['hole'], b['hole'], 1.0) and like(a['n'], [-v for v in b['n']]):
-                out.append((a['hole'], a['n'], (b['got'] - a['got']) / 2, math.dist(a['h'], a['hole'])))
+            if a['hole'] and b['hole'] and like(a['hole'], b['hole'], 1.0) and like(a['n'], [-v for v in b['n']]) and abs(half(a) - half(b)) < 0.3:  # fmt: skip
+                out.append((a['hole'], a['n'], (b['got'] - a['got']) / 2, half(a)))
     return out
 
 
 def fit(P):
-    """(across, along, angle in radians) of the whole part, least squares. The outside decides, holes only help where it says nothing. What no touch says stays zero."""
+    """(across, along, angle in radians) of the whole part, least squares. The outside decides, holes only help where it says nothing. What no touch says stays zero.
+    Touches near each other show an angle that is not there when one of the two faces lies a little beside the other. So an angle has to be worth more than what is likely anyway.
+    """
     row = lambda h, n: (-n[0], -n[1], (n[0] * h[1] - n[1] * h[0]) / FAR)
     L = [(row(q['h'], q['n']), q['got']) for q in P if q['hole'] is None]
     L += [([0.01 * v for v in row(h, n)], -0.01 * m) for h, n, m, _ in holes(P)]
+    L += [((0.0, 0.0, STEP / STANDS / FAR), 0.0)]
     M = [[sum(a[i] * a[j] for a, _ in L) + (1e-7 if i == j else 0.0) for j in range(3)] + [sum(a[i] * g for a, g in L)] for i in range(3)]  # fmt: skip
     for i in range(3):
         k = max(range(i, 3), key=lambda k: abs(M[k][i]))
@@ -185,10 +193,11 @@ def aside(faces, cut, apart, straight=0.08, sure=True, out=0.0):
     P, lies = check(faces, straight, sure)
     h = cut['h']
     x, y = at(lies, h)
-    inner = rim(P, cut, apart)
-    for mid, n, m, _ in inner:
-        r = m - dot(n, at(lies, mid))
-        x, y = x + r * n[0], y + r * n[1]
+    inner, own = rim(P, cut, apart), (0.0, 0.0)
+    for mid, n, m, _ in inner:  # a bore and the hole behind it say the same thing: it counts once
+        r = m - dot(n, at(lies, mid)) - dot(n, own)
+        own = own[0] + r * n[0], own[1] + r * n[1]
+    x, y = x + own[0], y + own[1]
     if inner and not cut.get('hole'):  # round the edge of a hole the cone runs inside
         mid = inner[0][0]
         far = math.dist(mid, h)
@@ -307,6 +316,11 @@ def regrip(faces, a, b, line, pad):
         L = [q['got'] for q in Q if q['hole'] is None and like(q['n'], front)]
         y = ((sum(L) / len(L) if L else 0.0) - pad) / front[1]
     return [q | dict(c=None, got=round(q['got'] - dot(q['n'], at((x, y, w), q['h'])), 4)) for q in Q]
+
+
+def carry(faces, front, by):
+    """The end at the fixed pad lies this much farther back than what was carried over from the grip before has counted with. So all of that lies there too, also a hole that nobody touches again."""
+    return [q | dict(got=round(q['got'] + by * dot(q['n'], front), 4)) if q['c'] is None else q for q in faces]
 
 
 def size(faces, n):
@@ -436,8 +450,36 @@ def test():
         ('an edge after the pads', d),
     ):
         n += 1
-        if v > 0.003:
+        if v > 0.01:  # a true angle counts a little less than it is, see fit()
             bad.append(f'{what} is found {v:.4f} mm beside its place')
+
+    # a bore with a smaller hole behind it, which has the same middle and lies 0.05 mm beside its place
+    p = part(hole=[[3.0, -4.0], [0.0, 0.05]])
+    m, d = p.hole[0], at(p.lies, p.hole[0])[1] + 0.05
+    two = lambda F: [*F, *(dict(h=[m[0], m[1] - 2.5 * k], n=[0, k], hole=m, c=0.0, got=-k * d) for k in (-1, 1))]
+    edge = dict(h=[m[0], m[1] + 3.3], along=[[1.0, 0.0]])  # the cone inside, round the edge of the wider one
+    for what, v in (
+        ('the smaller hole', deep(two(p.touches()), p)),
+        ('the edge of the bore', abs(aside(two(p.touches()), edge, 1.7)[1] - at(p.lies, edge['h'])[1] - 0.05)),
+    ):
+        n += 1
+        if v > 0.01:
+            bad.append(f'a bore with a hole behind it: {what} is found {v:.4f} mm beside its place')
+    # 9 mm between two touches of a stepped side, one step 0.05 mm beside the other: no crooked part, and no way that goes askew
+    n += 1
+    g = lambda v, u, k, got: dict(h=[v, u], n=k, hole=None, c=0.0, got=got)
+    tiny = [g(-4.2, -15.0, [-1, 0], 0.061), g(0.6, -6.0, [-1, 0], 0.107), g(6.9, -10.0, [1, 0], -0.109), g(3.1, -18.0, [0, -1], -0.039)]  # fmt: skip
+    w = check(tiny, 0.08, True)[1][2]
+    if abs(math.degrees(w)) > 0.1:
+        bad.append(f'a short part with a step looks {math.degrees(w):+.2f} degrees askew')
+    # the pad stands 0.05 mm beside where the last part has shown it: what was carried over goes along when the end is touched
+    n += 1
+    p = part(lies=(0.0, 0.0, 0.0), hole=[[3.0, -4.0], [0.0, 0.0]])
+    F, front = held(p.touches(), False, 0.0), [0.0, -1.0]
+    F = carry(F, front, 0.05)
+    v = next(q[2] for q in holes(F)) - p.more[0, -1]
+    if abs(v - 0.05) > 0.002 or any(q['c'] is not None for q in F):
+        bad.append(f'after the pads a hole is taken to lie {v:+.3f} mm along, right is +0.050')
 
     # mistakes of the program: the cone would run beside the edge, so they must not pass
     big = dict(
@@ -463,7 +505,7 @@ def test():
         n += 1
         if v() < 0.04:
             bad.append(f'not noticed: {what}, {v():.3f} mm')
-    if worst(H, q) > 0.003:
+    if worst(H, q) > 0.01:
         bad.append(f'the planted part itself is found {worst(H, q):.4f} mm beside its place')
 
     # parts that lie too far off, both ways round: a person has to look

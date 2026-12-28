@@ -1267,9 +1267,11 @@ class Unit(R.Machine):
                 s.marks.append(round(q['got'], 5))
                 if 'face' in r:
                     f = r['face'] | dict(got=round(q['got'] - r['way'] * s.stand('ball')['XY'.index(r['axis'][-1])], 4))
+                    if (
+                        s.front and not f['hole'] and lie.like(f['n'], s.front)
+                    ):  # the pad does not stand where the last part has shown it
+                        s.faces, s.pad = lie.carry(s.faces, s.front, f['got'] - s.pad), f['got']
                     s.faces = lie.add(s.faces, f)
-                    if s.front and not f['hole'] and lie.like(f['n'], s.front):
-                        s.pad = f['got']
                 if 'below' in r:  # the same place again replaces what was found there before
                     s.lows = [q_ for q_ in s.lows if math.dist(q_[0], r['below']) > 0.05] + [[r['below'], round(q['got'], 4)]]  # fmt: skip
                 if 'size' in r:
