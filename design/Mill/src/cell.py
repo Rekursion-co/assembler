@@ -901,6 +901,12 @@ def supply(c, bed):
     c.hold(i, k, 'two M5')
     h = c.buy('Air hose', g, rod('x', 2165, 64, 4, 4790, 4930), 'air hose 10 m', note='from the tank of the motor cell, with the cables over the frame')  # fmt: skip
     c.hold(h, i, 'plugged in')
+    # a stop shuts it and lets the air out behind it. It stands between inlet and valves
+    k = c.add('Air vent foot', g, box(5056, 5086, 2185, 2265, 14, 40), 'mill', AL)
+    for y in (2197, 2253):
+        c.screw('M5', 16, (5071, y, 10), (0, 0, 1), [tray, k])
+    e = c.add('Air vent', g, box(5060, 5082, 2170, 2290, 40, 102), 'buy', 'valve 3/2 G1/4 24 V', kg=0.3, note='its price stands with the wiring. Its size of 22 x 120 x 62 mm is an assumption, the drawing of the maker has not been seen')  # fmt: skip
+    c.hold(e, k, 'two M4 through its body')
     cooler(c, g, tray)
     v = c.buy('Air valves', g, box(5110, 5160, 2160, 2400, 60, 200), 'valve set')
     c.hold(v, bed, 'on the side of the bed')

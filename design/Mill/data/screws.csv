@@ -310,6 +310,8 @@ M5,25,5348.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5348.0,2933.0,442.0,0 0 -1,1,Store yoke + Store side
 M5,25,5864.0,2915.0,442.0,0 0 -1,1,Store yoke + Store side 2
 M5,25,5864.0,2933.0,442.0,0 0 -1,1,Store yoke + Store side 2
+M5,16,5071.0,2197.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
+M5,16,5071.0,2253.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
 M4,12,5021.4,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5021.4,2813.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,5052.6,2813.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor

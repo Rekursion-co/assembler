@@ -208,6 +208,7 @@ Supply tray,floor,on four rubber feet
 Air inlet foot,Supply tray,two M5 from below
 Air inlet,Air inlet foot,two M5
 Air hose,Air inlet,plugged in
+Air vent,Air vent foot,two M4 through its body
 Water tank,Supply tray,four M4
 Radiator,Water tank,two brackets
 Radiator shroud,Radiator,four M4

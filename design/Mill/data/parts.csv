@@ -198,53 +198,55 @@ no,name,group,make,material,size,kg,usd,note
 197,Air inlet,base,buy,air inlet set,110x50x80,0.4,16.25,"ball valve to lock, check valve, pressure regulator"
 198,Air inlet foot,base,mill,EN AW-6082,114x54x10,0.1662,,
 199,Air hose,base,buy,air hose 10 m,140x8x8,0.4,34.17,"from the tank of the motor cell, with the cables over the frame"
-200,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
-201,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
-202,Radiator shroud,base,print,PETG,120x30x120,0.0,,
-203,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
-204,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
-205,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
-206,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
-207,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, on two rails, comes out through its own hatch"
-208,Chip rack,base,sheet,S275,242x244x730,11.0395,,
-209,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
-210,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,falls shut when the air stops
-211,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,
-212,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide
-213,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. Pulled back by 29 mm it covers the slot
-214,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
-215,Suction case,base,sheet,S275,234x233x180,3.0203,,
-216,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
-217,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
-218,Suction inlet,base,print,PETG,230x14x176,0.1483,,
-219,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
-220,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
-221,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
-222,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
-223,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
-224,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
-225,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
-226,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
-227,Housing left,base,sheet,S275,1.5x777x780,7.1354,,sheet 1.5 mm with a felt edge
-228,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
-229,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
-230,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
-231,Housing back left,base,sheet,S275,552x3x780,4.0796,,
-232,Housing back right,base,sheet,S275,36x3x780,0.6613,,
-233,Housing back low,base,sheet,S275,512x3x260,3.135,,
-234,Housing back high,base,sheet,S275,512x3x360,4.3407,,
-235,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,171.9,
-236,Pallet lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-237,Pallet lock plate,base,mill,S275,154.7x47x17,0.5223,,one piece or welded from three
-238,Pallet key arm,Hatch,mill,EN AW-6082,40x65x89,0.1996,,
-239,Pallet lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-240,Pallet lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-241,Pallet lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
-242,Chip hatch,base,buy,polycarbonate,312x6x714,1.6039,171.9,
-243,Chip lock,base,buy,guard lock body,44x42x192,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
-244,Chip lock plate,base,mill,S275,17x54.5x154.7,0.5961,,one piece or welded from three
-245,Chip key bar,base,mill,EN AW-6082,40x10x20,0.0214,,
-246,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
-247,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-248,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-249,Cabinet door,base,sheet,S275,115x2x708,1.2783,,
+200,Air vent foot,base,mill,EN AW-6082,30x80x26,0.1685,,
+201,Air vent,base,buy,valve 3/2 G1/4 24 V,22x120x62,0.3,,"its price stands with the wiring. Its size of 22 x 120 x 62 mm is an assumption, the drawing of the maker has not been seen"
+202,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
+203,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
+204,Radiator shroud,base,print,PETG,120x30x120,0.0,,
+205,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
+206,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
+207,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
+208,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
+209,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, on two rails, comes out through its own hatch"
+210,Chip rack,base,sheet,S275,242x244x730,11.0395,,
+211,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
+212,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,falls shut when the air stops
+213,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,
+214,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide
+215,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. Pulled back by 29 mm it covers the slot
+216,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
+217,Suction case,base,sheet,S275,234x233x180,3.0203,,
+218,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
+219,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
+220,Suction inlet,base,print,PETG,230x14x176,0.1483,,
+221,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
+222,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
+223,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
+224,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
+225,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
+226,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
+227,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
+228,Housing front,base,sheet,S275,1192x1.5x780,10.9479,,sheet 1.5 mm with a felt edge
+229,Housing left,base,sheet,S275,1.5x777x780,7.1354,,sheet 1.5 mm with a felt edge
+230,Housing right,base,sheet,S275,1.5x779x780,7.1547,,sheet 1.5 mm with a felt edge
+231,Housing roof,base,sheet,S275,1101x744x1.5,9.6454,,sheet 1.5 mm with a felt edge
+232,Housing low roof,base,sheet,S275,91x777x1.5,0.8326,,sheet 1.5 mm with a felt edge
+233,Housing back left,base,sheet,S275,552x3x780,4.0796,,
+234,Housing back right,base,sheet,S275,36x3x780,0.6613,,
+235,Housing back low,base,sheet,S275,512x3x260,3.135,,
+236,Housing back high,base,sheet,S275,512x3x360,4.3407,,
+237,Pallet hatch,Hatch,buy,polycarbonate,514.5x6x168,0.6223,171.9,
+238,Pallet lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+239,Pallet lock plate,base,mill,S275,154.7x47x17,0.5223,,one piece or welded from three
+240,Pallet key arm,Hatch,mill,EN AW-6082,40x65x89,0.1996,,
+241,Pallet lock key,Hatch,buy,radius actuator,20x49.4x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+242,Pallet lock key pin,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+243,Pallet lock key pin 2,Hatch,buy,dowel pin 3x10,3x10x3,0.0006,0.1,
+244,Chip hatch,base,buy,polycarbonate,312x6x714,1.6039,171.9,
+245,Chip lock,base,buy,guard lock body,44x42x192,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
+246,Chip lock plate,base,mill,S275,17x54.5x154.7,0.5961,,one piece or welded from three
+247,Chip key bar,base,mill,EN AW-6082,40x10x20,0.0214,,
+248,Chip lock key,base,buy,radius actuator,40x48.9x20,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+249,Chip lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+250,Chip lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
+251,Cabinet door,base,sheet,S275,115x2x708,1.2783,,

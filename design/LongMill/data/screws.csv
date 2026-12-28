@@ -437,6 +437,8 @@ M5,18,319.0,372.0,728.0,0 0 -1,0,Rack upright 2 + Front tube
 M5,18,-301.5,376.0,728.0,0 0 -1,0,Setter post + Front tube
 M3,20,-304.0,419.0,784.0,0 0 -1,2,Tool setter + Setter post
 M3,20,-304.0,431.0,784.0,0 0 -1,2,Tool setter + Setter post
+M5,16,-825.0,1517.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
+M5,16,-825.0,1573.0,10.0,0 0 1,0.0,Supply tray + Air vent foot
 M4,12,-874.6,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,-874.6,2133.0,671.6,0 -1 0,2.5,Suction motor plate + Suction motor
 M4,12,-843.4,2133.0,640.4,0 -1 0,2.5,Suction motor plate + Suction motor
