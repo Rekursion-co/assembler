@@ -76,3 +76,36 @@ Mill,Suction outlet,Suction case,holes,rivet,8,,,,,,
 Mill,Chip bin slide,Chip bin strap,holes,rivet,2,,,,,,
 Mill,Cabinet door,Door tongue*,holes,rivet,2,,,,,,
 Mill,Clip screws*,Tool disc,none,thread,,,,,,,
+Motors,Cut deck,shelf,holes,shelf,5,M6,,,,,"flat within 0.1 over its length, shims under it if not"
+Motors,Press deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
+Motors,Coat deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
+Motors,Grind deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
+Motors,Wind deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
+Motors,Join deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
+Motors,Test deck,shelf,holes,shelf,4,M6,,,,,"the table or tower stands upright within 0.1 over 200 mm, shims under the deck if not"
+Motors,Deck filler,shelf,holes,shelf,2,M5,,,,,"level with the decks beside it within 0.3, no light under the walls"
+Motors,Port tray,shelf,holes,shelf,2,M5,,,,,"teach the first and the last place of the tray, they lie within 0.5 of the drawing"
+Motors,Runner beam,shelf,holes,shelf,7,M6,,,,,"straight within 0.1 over its length and parallel to the decks, before the rails go on"
+Motors,Riser*,shelf,holes,rear bar,3,M4,,,,,"no edge touches a cable, plugs in all three holes"
+Motors,Smoke duct,shelf,holes,rear bar,3,M4,,,,,"no draught at the plugs with the fan running"
+Motors,Back wall,West wall,holes,rivet,5,,,,,,
+Motors,Back wall,East wall,holes,rivet,5,,,,,,
+Motors,Front wall,West wall,holes,rivet,5,,,,,,
+Motors,Feed side wall,Front wall,holes,rivet,4,,,,,,
+Motors,East wall,Corner wall,holes,rivet,5,,,,,,
+Motors,Press side wall,Corner wall,holes,rivet,5,,,,,,
+Motors,East wall,Light hood,holes,rivet,7,,,,,,
+Motors,Coil hub,Coil pin,none,fit,,,,,,,
+Motors,Coil pin,Coil cheek*,none,fit,,,,,,,
+Motors,Coil pin screw,Coil cheek,none,thread,,,,,,,
+Motors,Heater screw*,* hot plate,none,thread,,,,,,,
+Motors,Wind riser,Wind disc,none,pin,,,,,,,
+Motors,Camera,Camera foot,marked,thread,2,M3,,,,,"both nests lie in the picture, then teach the camera"
+Motors,Load cell,Contact post,marked,clear,2,M5,Contact post,,,free air beside the post,"the arm of the torque disc lies on the cell without a gap and without pressing: 0 g within 5 g"
+Motors,Load cell,Torque disc,marked,clear,2,M4,Torque disc,,,free air beside the arm,"hang 1 kg on a lever of 100 mm at the nest and read 0.98 Nm within 2 %, in both directions"
+Motors,Cell cabinet,Cabinet frame*,marked,nut,4,M6,Cell cabinet,,,"the inside of the cabinet, beside its mounting plate. A sealing washer under each nut","the door of the cabinet opens and shuts by itself, no light through the holes"
+Motors,Laser source,Floor plate,marked,clear,4,M5,,,,"20 mm of free air under the plate, which stands on rubber feet",100 mm are free in front of both of its fans
+Motors,Filter box,Floor plate,marked,thread,4,M5,,,,"20 mm of free air under the plate, which stands on rubber feet",no smoke at the seams with the fan running
+Motors,Air pump head,Air pump cradle,marked,thread,4,M5,,,,,"the shaft turns by hand, no hum of the plate with the pump running"
+Motors,Filter fan,Filter box,marked,nut,4,M4,Filter box,,,"the inside of the filter box, above the filter. Take the cartridge out first","no smoke at the joint, the wheel turns free"
+Motors,Door magnet bar,Door leaf,none,glue,,,,,,,
