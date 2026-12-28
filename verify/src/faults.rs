@@ -59,6 +59,17 @@ pub(crate) fn is(column: &'static str, value: &'static str) -> impl Fn(&Row) -> 
     move |r| &r[column] == value
 }
 
+/// Moves a whole cable loop of a cell, both clamps at once.
+fn shifted(by: [f64; 3]) -> impl Fn(&mut Row) {
+    move |r| {
+        for clamp in ["clamp_moving", "clamp_still"] {
+            let at: Vec<String> =
+                r[clamp].split_whitespace().enumerate().map(|(i, v)| (num(v) + by[i % 3]).to_string()).collect();
+            r.set(clamp, at.join(" "));
+        }
+    }
+}
+
 pub(crate) fn any(_: &Row) -> bool {
     true
 }
@@ -1171,6 +1182,12 @@ pub fn list() -> Vec<Fault> {
         "motorcell.collisions",
     );
     plant(
+        "the cables of the press hang 60 mm lower",
+        "Motors/data/loops.csv",
+        first(is("group", "Press head"), shifted([0.0, 0.0, -60.0])),
+        "motorcell.collisions",
+    );
+    plant(
         "the belt of the arm ends early",
         axes,
         first(is("axis", "Runner X"), more("high", -200.0)),
@@ -1673,6 +1690,12 @@ fn lathe() -> Vec<Fault> {
     plant("screws of the lathe cell 6 mm shorter", screws, every(more("long", -6.0)), "turning.screws");
     plant("nobody screws the turret on", screws, keep(|r| !r["parts"].contains("Turret housing")), "turning.loose");
     plant("the rest stays at the bar", moves, to("Rest=124", "Rest=0"), "turning.collisions");
+    plant(
+        "the bow of cables behind the wheel turns the other way",
+        "Lathe/data/loops.csv",
+        first(is("group", "B"), |r| r.set("shape", r["shape"].replacen("180 180", "180 -180", 1))),
+        "turning.collisions",
+    );
     plant("the bed of the lathe ends early", axes, first(is("axis", "Z"), more("low", 40.0)), "turning.reach");
     plant("a lathe cell half as heavy again", "Lathe/data/on_shelf.csv", every(times("kg", 1.5)), "turning.shelf");
     let bill = "Linear/data/bill.csv";
