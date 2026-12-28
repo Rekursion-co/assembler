@@ -926,7 +926,7 @@
 ["job 653","S29d14bcs",{"part":"C-Forge-verification_027 (axes of its drawing: +x +y +z to the right, to the back and up)","metal":"steel"},7.9,2.2],
 ["job 2952","S095122ds",{"part":"C-Offline-controls_010 (axes of its drawing: -y +x +z to the right, to the back and up)","metal":"steel"},7.5,2.2],
 ["job 2958","S40d981fa",{"part":"C-Offline-controls_014 (axes of its drawing: +z +x +y to the right, to the back and up)","metal":"alu"},7.3,2.2],
-["job 2959","Sd4556das",{"part":"C-Offline-controls_015 (axes of its drawing: +z +x +y to the right, to the back and up)","metal":"steel"},8.2,2.1],
+["job 2959","Sd4556das",{"part":"C-Offline-controls_015 (axes of its drawing: -x +z +y to the right, to the back and up)","metal":"steel"},8.3,2.1],
 ["job 2966","S62ed421a",{"part":"C-Offline-controls_016 (axes of its drawing: +y +z +x to the right, to the back and up)","metal":"alu"},6.1,1.9],
 ["job 2943","Sf8f3422s",{"part":"C-Offline-controls_020 (axes of its drawing: +x +y +z to the right, to the back and up)","metal":"steel"},8.2,2.0],
 ["job 2947","Sd41d670s",{"part":"C-Offline-controls_021 (axes of its drawing: +x +y +z to the right, to the back and up)","metal":"steel"},7.3,2.2],

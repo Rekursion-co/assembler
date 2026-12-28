@@ -839,7 +839,7 @@ job,X556,497.0,90.0,no,,C-Passive-scanner_Z6_Load_servo3_housing,S3380f58a
 job,X557,446.0,90.0,no,,C-Passive-scanner_Z6_Load_servo3_lug,S9345f2cs
 job,X558,,90.0,no,,C-Passive-scanner_Z6_Load_servo3_saddle,
 job,X559,,90.0,no,,H042,
-job,X560,451.0,90.0,no,,J067,S8c20fb0a
+job,X560,427.0,90.0,no,,J067,S8c20fb0a
 job,X561,456.0,90.0,no,,J068,S781ac36a
 job,X562,536.0,90.0,no,,J069,S03729dfa
 job,X563,464.0,90.0,no,,J070,Sa16a78ca
@@ -976,8 +976,8 @@ job,X1102,395.0,90.0,no,,H-Assembly-jig_Z5_Z_servo_rack,S1f748b4s
 job,X1103,482.0,90.0,yes,,H-Assembly-jig_Z5_Z_servo_rail,Sf4109a4a
 job,X1104,,90.0,no,,H076,
 job,X1105,,90.0,no,,H077,
-job,X1106,403.0,90.0,no,,H078,Sb040f8fa
-job,X1110,403.0,90.0,no,,H079,Sb040f8fa
+job,X1106,404.0,90.0,no,,H078,Sb040f8fa
+job,X1110,404.0,90.0,no,,H079,Sb040f8fa
 job,X1111,,90.0,no,,H080,
 job,X1112,,90.0,no,,H081,
 job,X1094,498.0,90.0,no,,J133,S2fd34ffa
@@ -1165,7 +1165,7 @@ job,X1556,,90.0,no,,H-Stock-saw_Y2_Lock_screw-177_centring_ring,
 job,X1557,,90.0,no,,H-Stock-saw_Y2_Lock_screw-177_coupling_housing,
 job,X1558,514.0,90.0,yes,,H-Stock-saw_Y2_Lock_screw-177_fixed_block,S69ab1eca
 job,X1559,402.0,90.0,no,,H-Stock-saw_Y2_Lock_screw-177_nut,S4c7acb1a
-job,X1560,453.0,90.0,yes,,H-Stock-saw_Y2_Lock_screw-177_rail,S6f5f279a
+job,X1560,452.0,90.0,yes,,H-Stock-saw_Y2_Lock_screw-177_rail,S6f5f279a
 job,X1561,,90.0,no,,H-Stock-saw_Y2_Lock_screw-234_centring_ring,
 job,X1562,,90.0,no,,H-Stock-saw_Y2_Lock_screw-234_coupling_housing,
 job,X1563,514.0,90.0,yes,,H-Stock-saw_Y2_Lock_screw-234_fixed_block,S2c90124a
@@ -1249,7 +1249,7 @@ job,1091,,339.7,no,,L-Issue-rack_020,
 job,1061,,409.2,no,,L-Issue-rack_021,
 job,X1731,,90.0,no,,L-Issue-rack_Z3_braked_Z_track_belt_cover,
 job,X1727,462.0,90.0,yes,,L-Issue-rack_Z3_braked_Z_track_fixed_block,Sc8ef324a
-job,X1728,503.0,90.0,no,,L-Issue-rack_Z3_braked_Z_track_motor_plate,Sa30fc6aa
+job,X1728,504.0,90.0,no,,L-Issue-rack_Z3_braked_Z_track_motor_plate,Sa30fc6aa
 job,X1729,402.0,90.0,no,,L-Issue-rack_Z3_braked_Z_track_nut,S781f202a
 job,X1759,,90.0,no,,H113,
 job,X1760,,90.0,no,,H114,
@@ -2275,7 +2275,7 @@ job,X3038,,90.0,no,,H156,
 job,X3039,,90.0,no,,H157,
 job,X3040,,90.0,no,,H158,
 job,X3041,,90.0,no,,H159,
-job,X3042,477.0,90.0,no,,J366,S123a2f5a
+job,X3042,476.0,90.0,no,,J366,S123a2f5a
 job,X3043,361.0,90.0,no,,J367,Sac42dfea
 job,X3044,428.0,90.0,no,,J368,Sf4dc42fa
 job,X3045,286.0,90.0,no,,J369,S1631d2da
@@ -2313,7 +2313,7 @@ job,5685,387.0,123.1,yes,,N10_031,Sd418f89a
 job,5684,385.0,136.9,yes,,N10_032,S9f7600da
 job,5682,385.0,136.9,yes,,N10_033,S9f7600da
 job,X3057,540.0,90.0,no,,N10_X1_force_gripper_housing,Sdd571fba
-job,X3065,462.0,90.0,no,,N10_X1_force_gripper_keeper_jaw-1_2,Sb39663fs
+job,X3065,432.0,90.0,no,,N10_X1_force_gripper_keeper_jaw-1_2,Sb39663fs
 job,X3066,445.0,90.0,no,,N10_X1_force_gripper_keeper_jaw1_2,S3a5e466s
 job,X3067,,90.0,no,,N10_X1_force_gripper_lever,
 job,X3068,,90.0,no,,N10_X1_force_gripper_saddle,
@@ -2354,7 +2354,7 @@ job,X3142,582.0,90.0,yes,,N11_X1_X_servo_rail_motor_plate,S088d122a
 job,X3143,,90.0,no,,N11_X1_X_servo_rail_pulley_shaft,
 job,X3144,,90.0,no,,N11_Z3_Z_servo_guide_belt_cover,
 job,X3145,463.0,90.0,yes,,N11_Z3_Z_servo_guide_fixed_block,Sd789f26a
-job,X3147,507.0,90.0,no,,N11_Z3_Z_servo_guide_motor_plate,S091158ba
+job,X3147,508.0,90.0,no,,N11_Z3_Z_servo_guide_motor_plate,S091158ba
 job,X3148,402.0,90.0,no,,N11_Z3_Z_servo_guide_nut,S3c93d78a
 job,X3149,473.0,90.0,yes,,N11_Z3_Z_servo_guide_rail,S7ea01ffa
 job,X3150,475.0,90.0,no,,feeds_N11_Y2_a_bed,S3d374b8a
@@ -2521,7 +2521,7 @@ job,X3405,,90.0,no,,J439,
 job,X3406,462.0,90.0,no,,J440,S6562bf3a
 job,X3407,,90.0,no,,J441,
 job,X3408,359.0,90.0,no,,J503,Sf8ea9b6a
-job,X3409,382.0,90.0,no,,J504,Sb00a70aa
+job,X3409,383.0,90.0,no,,J504,Sb00a70aa
 job,2400,457.0,141.3,yes,,N16_006,S673ab35a
 job,2412,,77.9,no,,N16_007,
 job,2413,,65.9,no,,N16_008,
@@ -2794,7 +2794,7 @@ job,X3831,402.0,90.0,no,,N18_Z4_Cross_wedge1_nut,S781f202a
 job,X3832,405.0,90.0,yes,,N18_Z4_Cross_wedge1_rail,Sffe01f2a
 job,X3833,,90.0,no,,N18_Z5_Origin_wedge-1_belt_cover,
 job,X3834,475.0,90.0,yes,,N18_Z5_Origin_wedge-1_fixed_block,S86605f4a
-job,X3835,522.0,90.0,no,,N18_Z5_Origin_wedge-1_motor_plate,Sedcccf8a
+job,X3835,523.0,90.0,no,,N18_Z5_Origin_wedge-1_motor_plate,Sedcccf8a
 job,X3836,402.0,90.0,no,,N18_Z5_Origin_wedge-1_nut,S1bae113a
 job,X3837,480.0,90.0,yes,,N18_Z5_Origin_wedge-1_rail,S63403eda
 job,X3838,,90.0,no,,N18_Z5_Origin_wedge1_belt_cover,
@@ -3027,7 +3027,7 @@ job,X709,,90.0,no,,J090,
 job,X710,591.0,90.0,no,,J091,S7a2c23ba
 job,X711,457.0,90.0,no,,J092,See82b46a
 job,X712,,90.0,no,,J093,
-job,X713,524.0,90.0,no,,J094,Se8000c1a
+job,X713,556.0,90.0,no,,J094,Se8000c1a
 job,X855,498.0,90.0,no,,J106,S0e2c072a
 job,X856,538.0,90.0,no,,J107,S2436f5ea
 job,X857,443.0,90.0,no,,J108,S8725e00a
@@ -3172,7 +3172,7 @@ job,X2617,,90.0,no,,N06_X1_Closing_slide-1_saddle,
 job,X990,562.0,90.0,no,,E-Storage_X1_Insulation_slide_housing,S711e94ba
 job,X991,,90.0,no,,E-Storage_X1_Insulation_slide_keeper_guard_1,
 job,X992,,90.0,no,,E-Storage_X1_Insulation_slide_keeper_guard_2,
-job,X993,540.0,90.0,no,,E-Storage_X1_Insulation_slide_slider_guard,Sdec0636s
+job,X993,534.0,90.0,no,,E-Storage_X1_Insulation_slide_slider_guard,Sdec0636s
 job,X2618,416.0,90.0,no,,N06_X1_Closing_slide1_housing,Sed66e2ca
 job,X2619,484.0,90.0,no,,N06_X1_Closing_slide1_arm,S1b273e0a
 job,X2620,417.0,90.0,no,,N06_X1_Closing_slide1_slider_jaw1,S53a0a7es
@@ -3586,7 +3586,7 @@ job,2972,,128.4,no,,C-Offline-controls_008,
 job,2951,,136.0,no,,C-Offline-controls_009,
 job,2952,452.0,131.2,yes,,C-Offline-controls_010,S095122ds
 job,2958,439.0,129.5,yes,,C-Offline-controls_014,S40d981fa
-job,2959,495.0,128.8,yes,,C-Offline-controls_015,Sd4556das
+job,2959,498.0,128.8,yes,,C-Offline-controls_015,Sd4556das
 job,2966,364.0,113.0,yes,,C-Offline-controls_016,S62ed421a
 job,2943,492.0,118.8,yes,,C-Offline-controls_020,Sf8f3422s
 job,2947,436.0,130.8,yes,,C-Offline-controls_021,Sd41d670s
@@ -3739,7 +3739,7 @@ job,3214,,80.7,no,,E-Winder_025,
 job,3219,,200.9,no,,E-Winder_026,
 job,3200,472.0,119.3,no,,E-Winder_027,Sb92e82ea
 job,3218,,109.3,no,,E-Winder_029,
-job,3198,540.0,266.2,yes,,E-Winder_030,S66fc044a
+job,3198,539.0,266.2,yes,,E-Winder_030,S66fc044a
 job,1014,,370.1,no,,H-Datum-fixture_001,
 job,1016,385.0,119.0,yes,,H-Datum-fixture_005,S78bdfc6a
 job,1023,385.0,131.0,yes,,H-Datum-fixture_006,Sbf6dee2a
