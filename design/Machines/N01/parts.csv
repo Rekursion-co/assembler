@@ -33,19 +33,19 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 032,deck,7,MAKE,EN AW-6082-T651,480x200x8,2.0736,"clear anodise 10 um, mask bores",loose tool or test piece,135.9,16
 033,guided catch-1,17,MAKE,EN AW-6082-T651,12x148x150,0.7193,"clear anodise 10 um, mask bores",mechanical,444.4,17
 034,guided catch1,43,MAKE,EN AW-6082-T651,12x148x150,0.7193,"clear anodise 10 um, mask bores",mechanical,110.0,19
-035,Sole plate,B001,MAKE,EN AW-6082-T651,1216x1097x10,36.0167,"clear anodise 10 um, mask bores",loose tool or test piece,338.5,86
+035,Sole plate,B001,MAKE,EN AW-6082-T651,1216x1097x10,36.0167,"clear anodise 10 um, mask bores",loose tool or test piece,338.5,88
 036,Land 34 keeper toe-11,B006,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,214.8,2
 037,Land 34 keeper toe-11,B007,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,197.2,2
 038,Land 39 keeper toe11,B008,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,338.5,2
 039,Land 39 keeper toe11,B009,MAKE,EN AW-6082-T651,29.24x12x250,0.2368,"clear anodise 10 um, mask bores",loose tool or test piece,268.2,2
-040,truck body 1,1a 1b 1c 1d,MAKE,EN AW-6082-T651,800x800x54,92.8868,"clear anodise 10 um, mask bores",mechanical,5952.6,34
+040,truck body 1,1a 1b 1c 1d,MAKE,EN AW-6082-T651,800x800x54,92.8868,"clear anodise 10 um, mask bores",mechanical,5952.6,38
 041,blade-1 body 3,29a 29b 29c,MAKE,S275JR,40x716.5x14,2.5853,zinc phosphate and oil,mechanical,110.0,8
 042,blade1 body 3,55a 55b 55c,MAKE,S275JR,40x668.5x14,2.4105,zinc phosphate and oil,mechanical,110.0,8
 043,Floor rail 1,A1,BUY,profile rail,1210x23x5.5,0.4592,none,loose tool or test piece,110.0,0
 044,Floor rail 2,A2,BUY,profile rail,1210x23x5.5,0.4592,none,loose tool or test piece,110.0,0
 045,Rail bar 1,A17,MAKE,S275JR,1210x40x10,3.7994,zinc phosphate and oil,loose tool or test piece,110.0,24
 046,Rail bar 2,A18,MAKE,S275JR,1210x40x10,3.7994,zinc phosphate and oil,loose tool or test piece,110.0,24
-047,Travel rack,A3,BUY,gear rack,1005x25x20,1.508,none,loose tool or test piece,110.0,0
+047,Travel rack,A3,BUY,gear rack,1005x24x24,1.7372,none,loose tool or test piece,110.0,0
 048,Stop lug,A4,MAKE,S275JR,30x60x32,0.4522,zinc phosphate and oil,mechanical,110.0,2
 049,Fork drive plate,A20,MAKE,EN AW-6082-T651,100x100x10,0.27,"clear anodise 10 um, mask bores",mechanical,110.0,4
 050,Gearbox pad,A35,MAKE,EN AW-6082-T651,96x100x5,0.1296,"clear anodise 10 um, mask bores",mechanical,35.0,6

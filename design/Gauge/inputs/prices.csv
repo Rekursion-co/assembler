@@ -34,8 +34,8 @@ screw 8 x 2 left and right,25,0.09,similar,"RobotDigg LS0802-300Bi, Tr8x2 left a
 pulley GT3 50,2.9,0.05,similar,"RobotDigg pulley 50 teeth, 2 mm pitch, US$2.90. The list says 25.5 mm round, the drawing has 31.8 mm. https://www.robotdigg.com/product/1626/50-tooth-2GT-timing-pulley seen 28 December 2026"
 belt GT3 6 mm,1.2,0.01,similar,"RobotDigg open belt GT2 6 mm, 10 m for US$12.00. One metre for each line taken, length not in the batch. https://www.robotdigg.com/product/10/Open-Ended-6mm-Width-GT2-Belt seen 28 December 2026"
 bearing 6000,1.12,0.02,exact,"FLT 6000 2RS, 4.62 PLN net. https://www.ebmia.pl/lozyska-kulkowe-zwykle/80434-lozysko-kulkowe-zwykle-6000-2rs-flt-10x26x8.html seen 28 December 2026"
-glass scale 1 m,215,0.8,similar,"SINO KA300 with 1 um in 670 to 1,020 mm, listed from US$68 for the shortest, price of the longest not seen: https://www.ebay.de/itm/164499941851 read in a search result, seen 28 December 2026. An open tape that fits the drawing is dearer: Renishaw RTLC20 A-9715-0100, 1,000 mm, US$489 without its reading head"
-glass scale 370,111,0.5,exact,"SINO KA300, 1 um, TTL 5 V, US$111.00 for lengths up to 520 mm. The one of 5 um for US$146.01 is not good enough: gauging counts on 0.4 um inside the lines. https://www.ebay.de/itm/165669950079 read in a search result, seen 28 December 2026"
+glass scale 1 m,215,0.8,similar,"drawn is the KA300-970, 1,076 mm long. SINO KA300 with 1 um in 670 to 1,020 mm, listed from US$68 for the shortest, price of the longest not seen: https://www.ebay.de/itm/164499941851 read in a search result, seen 28 December 2026."
+glass scale 370,111,0.35,similar,"drawn is the slim SINO KA200-360, 16 x 16 mm, 1 um. Its price has not been seen, KA200-220 costs US$66. Counted is SINO KA300, 1 um, TTL 5 V, US$111.00 for lengths up to 520 mm. The one of 5 um for US$146.01 is not good enough: gauging counts on 0.4 um inside the lines. https://www.ebay.de/itm/165669950079 read in a search result, seen 28 December 2026"
 reading head,0,0.05,similar,comes with the line glass scale 370. https://www.walmart.com/ip/High-PrecisionLinear-Scale-5micron-Linear-Encoder-400mm-Optical-Linear-Ruler/6862164406 seen 28 December 2026
 camera with ring light,59,0.06,similar,"US$49 for the cameras of the line, design/data/cost_lines.csv, and a ring of light diodes"
 own strain gauge probe,48.91,0.12,similar,"Sum: four gauges BF350-3AA EUR 1.88 each with 25.5 % tax, partco.fi, and an HX711 board with 24 bits US$11.50, sparkfun.com, read in a search result; stylus M2 with a ruby ball of 2 mm US$31.00, shop.hexagonmi.com, read in a search result. Not US$15 as in the . https://www.partco.fi/en/electronic-components/sensors/strain-gauges/19333-bf350-3aa.html seen 28 December 2026"
@@ -52,5 +52,10 @@ guard lock,153.6,0.484,similar,"Bernstein SLC-F-024-11/11-R4, 6018200001, locked
 lock key,7.6,0.03,exact,"Bernstein ACS-1, 3911742390, EUR 7.10 without tax, automation24 seen 28 December 2026"
 ball knob 20,1.99,0.02,exact,"DIN 319, 20 mm, M5. https://www.zoro.com/jw-winco-ball-knobs-319-ku-20-m5-e-ms/i/G711800378/"
 spring contact,0.21,0.0002,exact,"probe P75-E2, gold, 3 A, US$20.46 for 100. https://www.ebay.com/itm/123820576082 seen 28 December 2026"
-bridge board,1,0.002,similar,"small board with two layers and gold, own drawing. Board houses ask about US$2 for five and US$5 for the gold, twenty pieces are ordered"
-contact board,1,0.002,similar,the same order
+bridge board,1,0.002,guess,"own board, design/Gauge/bridge. One piece of laminate FR-4 100 x 70 mm for all eight, cut by the mill cell, then a tin bath. A board house asks about US$2 for five and US$5 for the gold"
+contact board,1,0.002,guess,"own board, design/Gauge/bridge, out of the same piece"
+dowel pin 4x10,0.1,0.001,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
+dowel pin 3x10,0.1,0.0006,guess,"ISO 8734, hardened, sold in bags. No price seen, assumption"
+press-in stud M3x15,0.2,0.001,guess,"stud with a flush head for sheet from 1 mm, aluminium. Hole 3 mm, its middle at least 5.6 mm from an edge: ask the maker. No price seen, assumption"
+nut M3,0.03,0.0004,guess,"ISO 7089 washer and self locking nut. No price seen, assumption"
+slip ring 12 wires,24.95,0.012,exact,"Adafruit 1195, SRC012C-12: 12 mm across, 20 mm long, 12 wires, 2 A. https://www.adafruit.com/product/1195 read in a search result, seen 28 December 2026. One shop writes 17 mm long: measure the part before the bore is turned. Its weight is an assumption"

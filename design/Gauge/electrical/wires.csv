@@ -22,8 +22,8 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 21,FB43,2,G3,L,cabinet,black,1.5,0.8,230,2.29,0.02,no,mains of G3
 22,FB43,N',G3,N,cabinet,light blue,1.5,0.8,230,2.29,0.02,no,mains of G3
 23,G3,PE,PEC,3,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-24,G3,+V,F3,bar,cabinet,black,4.0,0.8,48,2.12,0.03,no,48 V of G3
-25,G3,-V,F3,zero bar,cabinet,black,4.0,0.8,48,2.12,0.03,no,zero of G3
+24,G3,+V,F3,bar,cabinet,black,4.0,0.8,48,2.1,0.03,no,48 V of G3
+25,G3,-V,F3,zero bar,cabinet,black,4.0,0.8,48,2.1,0.03,no,zero of G3
 26,F3,1,U1,VDC,cabinet,black,0.75,0.8,48,5.0,0.43,no,48 V of U1
 27,F3,zero 1,U1,GND,cabinet,black,0.75,0.8,48,5.0,0.43,no,"48 V of U1, zero"
 28,U1,housing,PEC,4,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
@@ -95,18 +95,18 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 94,XdrivesC,1.2,U2,SUPPLY 5,cabinet,blue,1.0,0.8,24,0.15,0.02,no,"electronics of the drive, stays on"
 95,XbrakesC,4.1,U2,SUPPLY 2,cabinet,blue,1.0,0.8,24,0.3,0.04,no,"brakes and home switches, off in a stop"
 96,U2,SUPPLY 8,X0C,4.2,cabinet,white-blue,1.0,0.8,24,0.45,0.06,no,zero of 24 V
-97,U2,MOTOR 2 A+,X motor,A+,WM X motor,core 1,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-98,U2,MOTOR 2 A-,X motor,A-,WM X motor,core 2,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-99,U2,MOTOR 2 B+,X motor,B+,WM X motor,core 3,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-100,U2,MOTOR 2 B-,X motor,B-,WM X motor,core 4,0.75,4.8,48,3.95,2.05,no,"motor cable of X motor, screened"
-101,U2,ENC 2 5 V,X motor encoder,5 V,WE X motor,core 1,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-102,U2,ENC 2 0 V,X motor encoder,0 V,WE X motor,core 2,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-103,U2,ENC 2 A+,X motor encoder,A+,WE X motor,core 3,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-104,U2,ENC 2 A-,X motor encoder,A-,WE X motor,core 4,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-105,U2,ENC 2 B+,X motor encoder,B+,WE X motor,core 5,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-106,U2,ENC 2 B-,X motor encoder,B-,WE X motor,core 6,0.14,4.8,5,0.06,1.6,no,encoder of X motor
-107,U2,ENC 2 24 V,X home,1,W X home,core 1,0.34,4.8,24,0.02,0.05,no,X home
-108,X home,2,U2,ENC 2 home,W X home,core 2,0.34,4.8,24,0.02,0.05,no,X home
+97,U2,MOTOR 2 A+,X motor,A+,WM X motor,core 1,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+98,U2,MOTOR 2 A-,X motor,A-,WM X motor,core 2,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+99,U2,MOTOR 2 B+,X motor,B+,WM X motor,core 3,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+100,U2,MOTOR 2 B-,X motor,B-,WM X motor,core 4,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+101,U2,ENC 2 5 V,X motor encoder,5 V,WE X motor,core 1,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+102,U2,ENC 2 0 V,X motor encoder,0 V,WE X motor,core 2,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+103,U2,ENC 2 A+,X motor encoder,A+,WE X motor,core 3,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+104,U2,ENC 2 A-,X motor encoder,A-,WE X motor,core 4,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+105,U2,ENC 2 B+,X motor encoder,B+,WE X motor,core 5,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+106,U2,ENC 2 B-,X motor encoder,B-,WE X motor,core 6,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+107,U2,ENC 2 24 V,X home,1,W X home,core 1,0.34,4.9,24,0.02,0.05,no,X home
+108,X home,2,U2,ENC 2 home,W X home,core 2,0.34,4.9,24,0.02,0.05,no,X home
 109,U2,MOTOR 3 A+,Y motor,A+,WM Y motor,core 1,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
 110,U2,MOTOR 3 A-,Y motor,A-,WM Y motor,core 2,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
 111,U2,MOTOR 3 B+,Y motor,B+,WM Y motor,core 3,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
@@ -159,16 +159,16 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 158,M7,-,X0C,7.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M7
 159,M6,A,M7,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 4, address 7"
 160,M6,B,M7,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 4, address 7"
-161,M1,1 5 V,X scale,5 V,W X scale,core 1,0.14,4.2,5,0.05,1.17,no,um
-162,M1,1 0 V,X scale,0 V,W X scale,core 2,0.14,4.2,5,0.05,1.17,no,um
-163,M1,1 A,X scale,A,W X scale,core 3,0.14,4.2,5,0.05,1.17,no,um
-164,M1,1 B,X scale,B,W X scale,core 4,0.14,4.2,5,0.05,1.17,no,um
-165,M1,1 Z,X scale,Z,W X scale,core 5,0.14,4.2,5,0.05,1.17,no,um
-166,M1,2 5 V,Y scale,5 V,W Y scale,core 1,0.14,3.9,5,0.05,1.09,no,um
-167,M1,2 0 V,Y scale,0 V,W Y scale,core 2,0.14,3.9,5,0.05,1.09,no,um
-168,M1,2 A,Y scale,A,W Y scale,core 3,0.14,3.9,5,0.05,1.09,no,um
-169,M1,2 B,Y scale,B,W Y scale,core 4,0.14,3.9,5,0.05,1.09,no,um
-170,M1,2 Z,Y scale,Z,W Y scale,core 5,0.14,3.9,5,0.05,1.09,no,um
+161,M1,1 5 V,X scale,5 V,W X scale,core 1,0.14,4.1,5,0.05,1.14,no,um
+162,M1,1 0 V,X scale,0 V,W X scale,core 2,0.14,4.1,5,0.05,1.14,no,um
+163,M1,1 A,X scale,A,W X scale,core 3,0.14,4.1,5,0.05,1.14,no,um
+164,M1,1 B,X scale,B,W X scale,core 4,0.14,4.1,5,0.05,1.14,no,um
+165,M1,1 Z,X scale,Z,W X scale,core 5,0.14,4.1,5,0.05,1.14,no,um
+166,M1,2 5 V,Y scale,5 V,W Y scale,core 1,0.14,3.8,5,0.05,1.06,no,um
+167,M1,2 0 V,Y scale,0 V,W Y scale,core 2,0.14,3.8,5,0.05,1.06,no,um
+168,M1,2 A,Y scale,A,W Y scale,core 3,0.14,3.8,5,0.05,1.06,no,um
+169,M1,2 B,Y scale,B,W Y scale,core 4,0.14,3.8,5,0.05,1.06,no,um
+170,M1,2 Z,Y scale,Z,W Y scale,core 5,0.14,3.8,5,0.05,1.06,no,um
 171,PC4,USB 41,Camera,USB,W Camera,core 1,cable,4.0,5,0.0,,no,picture
 172,M3,1 5 V,Probe body,5 V,W Probe body,core 1,0.14,1.5,5,0.05,0.42,no,"three directions, um"
 173,M3,1 0 V,Probe body,0 V,W Probe body,core 2,0.14,1.5,5,0.05,0.42,no,"three directions, um"
@@ -224,55 +224,55 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 223,Air pump motor drive,H3,Air pump motor,H3,WE Air pump motor,core 5,0.14,3.9,5,0.02,0.43,no,angle of Air pump motor
 224,M5,12,Air pump motor drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 225,Air pump motor drive,PG,M5,4,cabinet,blue,0.5,0.8,24,0.02,0.01,no,turns
-226,F1,5,XoutputsC,1.1,cabinet,blue,0.75,0.8,24,0.97,0.17,no,24 V for outputs
-227,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
-228,Stack light,red,M5,13,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
-229,Stack light,yellow,M5,14,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
-230,Stack light,green,M5,15,W Stack light,core 4,0.5,4.0,24,0.2,0.26,no,"green, works"
-231,F1,6,XsensorsC,1.1,cabinet,blue,0.75,0.8,24,0.48,0.08,no,24 V for sensors
-232,XsensorsC,1.2,K45,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-233,K45,14,M5,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
-234,XsensorsC,2.1,K41,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-235,K41,14,K42,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-236,K42,14,M5,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
-237,XsensorsC,2.2,Cabinet thermometer,+,W XsensorsC,core 1,0.34,4.5,24,0.02,0.04,no,C
-238,Cabinet thermometer,out,X1C,1,W Cabinet thermometer,core 1,0.34,4.5,24,0.02,0.04,no,C
-239,X1C,1,M6,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
-240,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,4.5,24,0.25,0.37,no,run
-241,Cabinet fan,-,M5,16,W Cabinet fan,core 1,0.5,4.5,24,0.25,0.37,no,run
-242,F2,4,XvalvesC,1.1,cabinet,blue,0.75,0.8,24,0.13,0.02,no,24 V for valves
-243,XvalvesC,1.2,Puff valve,+,W Puff valve,core 1,0.5,3.9,24,0.04,0.05,no,open
-244,Puff valve,-,M7,9,W Puff valve,core 2,0.5,3.9,24,0.04,0.05,no,open
-245,XvalvesC,2.1,Cutter air valve,+,W Cutter air valve,core 1,0.5,3.9,24,0.04,0.05,no,open
-246,Cutter air valve,-,M7,10,W Cutter air valve,core 2,0.5,3.9,24,0.04,0.05,no,open
-247,XsensorsC,3.1,Air pressure,1,W Air pressure,core 1,0.34,3.9,24,0.02,0.04,no,1 above 1.5 bar
-248,Air pressure,2,X1C,2,W Air pressure,core 2,0.34,3.9,24,0.02,0.04,no,1 above 1.5 bar
-249,X1C,2,M5,7,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 above 1.5 bar
-250,XsensorsC,3.2,Suction switch,1,W Suction switch,core 1,0.34,4.1,24,0.02,0.04,no,1 while the fan draws air through the cassette
-251,Suction switch,2,X1C,3,W Suction switch,core 2,0.34,4.1,24,0.02,0.04,no,1 while the fan draws air through the cassette
-252,X1C,3,M5,8,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the fan draws air through the cassette
-253,XsensorsC,4.1,Cassette code 1,1,W Cassette code 1,core 1,0.34,4.1,24,0.02,0.04,no,1 when the cassette for aluminium is in
-254,Cassette code 1,2,X1C,4,W Cassette code 1,core 2,0.34,4.1,24,0.02,0.04,no,1 when the cassette for aluminium is in
-255,X1C,4,M7,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the cassette for aluminium is in
-256,XsensorsC,4.2,Cassette code 2,1,W Cassette code 2,core 1,0.34,4.1,24,0.02,0.04,no,1 when the cassette for steel is in
-257,Cassette code 2,2,X1C,5,W Cassette code 2,core 2,0.34,4.1,24,0.02,0.04,no,1 when the cassette for steel is in
-258,X1C,5,M7,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the cassette for steel is in
-259,M3,2 5 V,Wrist angle sensor,5 V,W Wrist angle sensor,core 1,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
-260,M3,2 0 V,Wrist angle sensor,0 V,W Wrist angle sensor,core 2,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
-261,M3,2 data,Wrist angle sensor,data,W Wrist angle sensor,core 3,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
-262,M3,2 clock,Wrist angle sensor,clock,W Wrist angle sensor,core 4,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
-263,XsensorsC,5.1,Part thermometer,+,W Part thermometer,core 1,0.34,4.1,24,0.02,0.04,no,C
-264,Part thermometer,out,X1C,6,W Part thermometer,core 2,0.34,4.1,24,0.02,0.04,no,C
-265,X1C,6,M6,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
-266,XsensorsC,5.2,Master thermometer,+,W Master thermometer,core 1,0.34,3.6,24,0.02,0.03,no,C
-267,Master thermometer,out,X1C,7,W Master thermometer,core 2,0.34,3.6,24,0.02,0.03,no,C
-268,X1C,7,M6,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
-269,M3,3 5 V,Shake sensor,5 V,W Shake sensor,core 1,0.14,1.5,5,0.05,0.42,no,mm/s2
-270,M3,3 0 V,Shake sensor,0 V,W Shake sensor,core 2,0.14,1.5,5,0.05,0.42,no,mm/s2
-271,M3,3 data,Shake sensor,data,W Shake sensor,core 3,0.14,1.5,5,0.05,0.42,no,mm/s2
-272,M3,3 clock,Shake sensor,clock,W Shake sensor,core 4,0.14,1.5,5,0.05,0.42,no,mm/s2
+226,F2,4,XvalvesC,1.1,cabinet,blue,0.75,0.8,24,0.13,0.02,no,24 V for valves
+227,XvalvesC,1.2,Puff valve,+,W Puff valve,core 1,0.5,3.9,24,0.04,0.05,no,open
+228,Puff valve,-,M5,13,W Puff valve,core 2,0.5,3.9,24,0.04,0.05,no,open
+229,XvalvesC,2.1,Cutter air valve,+,W Cutter air valve,core 1,0.5,3.9,24,0.04,0.05,no,open
+230,Cutter air valve,-,M5,14,W Cutter air valve,core 2,0.5,3.9,24,0.04,0.05,no,open
+231,M3,2 5 V,Shake sensor,5 V,W Shake sensor,core 1,0.14,1.5,5,0.05,0.42,no,mm/s2
+232,M3,2 0 V,Shake sensor,0 V,W Shake sensor,core 2,0.14,1.5,5,0.05,0.42,no,mm/s2
+233,M3,2 data,Shake sensor,data,W Shake sensor,core 3,0.14,1.5,5,0.05,0.42,no,mm/s2
+234,M3,2 clock,Shake sensor,clock,W Shake sensor,core 4,0.14,1.5,5,0.05,0.42,no,mm/s2
+235,F1,5,XoutputsC,1.1,cabinet,blue,0.75,0.8,24,0.97,0.17,no,24 V for outputs
+236,XoutputsC,1.2,Stack light,+,W Stack light,core 1,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
+237,Stack light,red,M5,15,W Stack light,core 2,0.5,4.0,24,0.2,0.26,no,"red, stopped by a fault"
+238,Stack light,yellow,M5,16,W Stack light,core 3,0.5,4.0,24,0.2,0.26,no,"yellow, wants a person"
+239,Stack light,green,M6,9,W Stack light,core 4,0.5,4.0,24,0.2,0.26,no,"green, works"
+240,F1,6,XsensorsC,1.1,cabinet,blue,0.75,0.8,24,0.48,0.08,no,24 V for sensors
+241,XsensorsC,1.2,K45,11,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+242,K45,14,M5,5,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"1 while the safety controller lets the cell run. At 0 the program stops all axes at once, power goes 1.5 s later"
+243,XsensorsC,2.1,K41,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+244,K41,14,K42,13,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+245,K42,14,M5,6,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while both contactors of the cell are closed
+246,XsensorsC,2.2,Cabinet thermometer,+,W XsensorsC,core 1,0.34,4.5,24,0.02,0.04,no,C
+247,Cabinet thermometer,out,X1C,1,W Cabinet thermometer,core 1,0.34,4.5,24,0.02,0.04,no,C
+248,X1C,1,M7,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
+249,XoutputsC,2.1,Cabinet fan,+,W XoutputsC,core 1,0.5,4.5,24,0.25,0.37,no,run
+250,Cabinet fan,-,M6,10,W Cabinet fan,core 1,0.5,4.5,24,0.25,0.37,no,run
+251,XsensorsC,3.1,Air pressure,1,W Air pressure,core 1,0.34,3.9,24,0.02,0.04,no,1 above 1.5 bar
+252,Air pressure,2,X1C,2,W Air pressure,core 2,0.34,3.9,24,0.02,0.04,no,1 above 1.5 bar
+253,X1C,2,M5,7,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 above 1.5 bar
+254,XsensorsC,3.2,Suction switch,1,W Suction switch,core 1,0.34,4.1,24,0.02,0.04,no,1 while the fan draws air through the cassette
+255,Suction switch,2,X1C,3,W Suction switch,core 2,0.34,4.1,24,0.02,0.04,no,1 while the fan draws air through the cassette
+256,X1C,3,M5,8,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 while the fan draws air through the cassette
+257,XsensorsC,4.1,Cassette code 1,1,W Cassette code 1,core 1,0.34,4.1,24,0.02,0.04,no,1 when the cassette for aluminium is in
+258,Cassette code 1,2,X1C,4,W Cassette code 1,core 2,0.34,4.1,24,0.02,0.04,no,1 when the cassette for aluminium is in
+259,X1C,4,M6,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the cassette for aluminium is in
+260,XsensorsC,4.2,Cassette code 2,1,W Cassette code 2,core 1,0.34,4.1,24,0.02,0.04,no,1 when the cassette for steel is in
+261,Cassette code 2,2,X1C,5,W Cassette code 2,core 2,0.34,4.1,24,0.02,0.04,no,1 when the cassette for steel is in
+262,X1C,5,M6,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,1 when the cassette for steel is in
+263,M3,3 5 V,Wrist angle sensor,5 V,W Wrist angle sensor,core 1,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
+264,M3,3 0 V,Wrist angle sensor,0 V,W Wrist angle sensor,core 2,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
+265,M3,3 data,Wrist angle sensor,data,W Wrist angle sensor,core 3,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
+266,M3,3 clock,Wrist angle sensor,clock,W Wrist angle sensor,core 4,0.14,1.6,5,0.05,0.45,no,"turn of the wrist, deg"
+267,XsensorsC,5.1,Part thermometer,+,W Part thermometer,core 1,0.34,4.1,24,0.02,0.04,no,C
+268,Part thermometer,out,X1C,6,W Part thermometer,core 2,0.34,4.1,24,0.02,0.04,no,C
+269,X1C,6,M7,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
+270,XsensorsC,5.2,Master thermometer,+,W Master thermometer,core 1,0.34,3.6,24,0.02,0.03,no,C
+271,Master thermometer,out,X1C,7,W Master thermometer,core 2,0.34,3.6,24,0.02,0.03,no,C
+272,X1C,7,M7,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,C
 273,XoutputsC,2.2,Work light,+,W Work light,core 1,0.5,4.2,24,0.42,0.57,no,light
-274,Work light,-,M7,11,W Work light,core 2,0.5,4.2,24,0.42,0.57,no,light
+274,Work light,-,M6,11,W Work light,core 2,0.5,4.2,24,0.42,0.57,no,light
 275,A12,13,XA,75,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,"Lock, channel 1"
 276,XA,75,Lock,door 1,WB Lock,core 1,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 1"
 277,Lock,door 2,XA,76,WB Lock,core 2,0.5,3.4,24,0.12,0.14,yes,"Lock, channel 1"
@@ -336,10 +336,10 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 335,XA,96,A13,22,cabinet,blue,1.0,0.8,24,0.25,0.03,yes,reset
 336,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,1.2,0,0.0,,no,earth
 337,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,2.5,0,0.0,,no,earth
-338,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.8,0,0.0,,no,earth
+338,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
 339,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,1.9,0,0.0,,no,earth
 340,Housing left,lug,PE,5,WPE Housing left,green-yellow,6,0.9,0,0.0,,no,earth
-341,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.2,0,0.0,,no,earth
+341,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.1,0,0.0,,no,earth
 342,Housing roof,lug,PE,7,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth
 343,PE,main,PEC,main 4,WPE cell,green-yellow,10,4.5,0,0.0,,no,earth of the cell
 344,Lathe U2,OUT,U1,IN,WN U1,core 1,cable,5.0,5,0.0,,no,EtherCAT from drive to drive

@@ -1,0 +1,11 @@
+cell,cable,ends_at,outside_mm,bend_mm,length_m,why
+Lathe,WM Spindle motor,,10,35,0.6,"plug on the cross slide, from there three single wires of 4 mm2 with soft silicone, 4.5 mm each, under one braid. They carry 31 A over 0.6 m with 7 W of heat"
+Lathe,W Touch probe,Slip ring tab,,,0.15,two of the six wires of the slip ring in the turret shaft lead on to the probe
+Gauge,WM Grip motor,Wrist,,,0.4,"four of the twelve wires of the slip ring in the wrist shaft lead on to the motor, 1.4 A each"
+Gauge,WE Grip motor,Wrist,,,0.4,six of the twelve wires of the same slip ring
+Gauge,W Grip home,Wrist,,,0.4,the last two wires of the same slip ring
+Motors,W Stacker magnet,,3.2,14,0.4,"two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A"
+Motors,W Spring contacts,,4.5,20,0.4,"eight soft silicone wires of 0.08 mm2, they carry signals of a test"
+Motors,W Hand drive,,5.5,25,0.6,seven soft silicone wires of 0.25 mm2 in one jacket
+Motors,W Wire sensor,,3.2,14,0.4,"soft silicone, signals only"
+Motors,W Leak test,Spring contacts,3.5,16,0.4,"three soft silicone wires of 0.14 mm2 for 600 V. The test drives less than 1 mA, the rest of its way is the usual cable"

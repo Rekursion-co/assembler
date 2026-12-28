@@ -17,267 +17,278 @@ no,name,group,make,material,size,kg,usd,note
 16,Foot rib right,Bridge,sheet,S275,12x160x139,1.6071,,"plate 12 mm, keeps the foot from bending in front of the leg"
 17,Beam,Bridge,bar,S275,950x150x250,46.9487,,"tube 250 x 150 x 8 with a welded plate of 12 mm at its left end, as in the mill cell but 128 mm longer"
 18,Beam filling,Bridge,cast,mineral,938x134x234,67.1472,,
-19,Tie rod,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
-20,Tie rod 2,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
-21,Tie rod 3,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
-22,Tie rod 4,Bridge,buy,tie rod M16,26x26x447,1.2,2.846,
+19,Tie rod,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
+20,Tie rod 2,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
+21,Tie rod 3,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
+22,Tie rod 4,Bridge,buy,tie rod M16,26x26x447,1.2,27.71,
 23,X rail,Bridge,buy,rail HGR20,922x17.5x20,1.9918,28,
 24,X rail 2,Bridge,buy,rail HGR20,922x17.5x20,1.9918,28,
 25,Chain arm,Bridge,mill,EN AW-6082,143x60x163,0.3862,,
 26,X cable chain,Bridge,buy,cable chain 1 m,810x65x70,0.5,14.5,
-27,X drive block,Bridge,mill,EN AW-6082,56x108x64,0.3409,,
-28,X motor,Bridge,buy,M57,93x56.4x56.4,1.2,31.9,
-29,X coupling,Bridge,buy,coupling,24x25x25,0.05,2.286,
-30,X screw,Bridge,buy,ball screw 1610,953x16x16,1.4475,29,
-31,X bearing,Bridge,buy,bearing 7001 pair,9x28x28,0.021,9,
-32,X bearing 2,Bridge,buy,bearing 7001 pair,9x28x28,0.021,9,
-33,X end block,Bridge,mill,EN AW-6082,14x39x96,0.0742,,
-34,X end bearing,Bridge,buy,bearing 6001,8x28x28,0.02,0.45,
-35,X carriage,X,mill,S275,188x25x386,13.1305,,
-36,X block,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
-37,X block 2,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
-38,X block 3,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
-39,X block 4,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
-40,X carriage top,X,mill,EN AW-6082,100x85x15,0.3286,,
-41,X gusset,X,mill,EN AW-6082,12x57x16,0.0295,,
-42,X gusset 2,X,mill,EN AW-6082,12x57x16,0.0295,,
-43,X nut housing,X,mill,EN AW-6082,48x41x60,0.2367,,
-44,X nut,X,buy,nut 1610,57x40x48,0.25,0,
-45,Z slide,Z,mill,EN AW-6082,104x20x222,1.2468,,
-46,Z rail,X,buy,rail HGR15,15x15x384,0.56,24,
-47,Z block,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
-48,Z block 2,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
-49,Z rail 2,X,buy,rail HGR15,15x15x384,0.56,24,
-50,Z block 3,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
-51,Z block 4,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
-52,Z screw,X,buy,ball screw 1204,12x12x276,0.2,13,
-53,Z bearing housing,X,mill,EN AW-6082,33x27.5x35,0.0535,,
-54,Z bearing,X,buy,bearing 7000 pair,26x26x16,0.019,2.182,
-55,Z nut bracket,Z,mill,EN AW-6082,40x27x20,0.037,,
-56,Z nut,Z,buy,nut 1204,40x24x45,0.13,0,
-57,Z motor,X,buy,M42B,42.4x42.4x108,0.55,19.7,
-58,Z pulley,X,buy,pulley GT3 24,24x24x11,0.02,2.1,
-59,Z pulley 2,X,buy,pulley GT3 24,24x24x11,0.02,2.1,
-60,Z belt,X,buy,belt GT3 9 mm,24x49x9,0.01,0.8,
-61,Spindle,Z,mill,C45,80x80x300,3.083,,"housing, bearing seats ground in one clamping after the sleeve is in"
-62,Spindle nut,Z,mill,C45,72x72x4.9,0.078,,"thread M72 x 1.5, holds the bearings, narrow gap of 0.5 mm against chips"
-63,Spindle shaft,Z,buy,C45,50x50x202,0.6581,380,"turns. Hardened, ground to a drawing with its cone ISO 20"
-64,Spindle bearing,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
-65,Spindle bearing 2,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
-66,Spindle bearing 3,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
-67,Spindle spacer inner,Z,mill,C45,40x40x17,0.0378,,both ground to one length
-68,Spindle spacer outer,Z,mill,C45,62x62x17,0.0624,,both ground to one length
-69,Spindle spacer front,Z,sheet,S275,62x62x0.5,0.0018,,
-70,Water sleeve,Z,mill,EN AW-6082,68.9x68.9x65,0.1631,,"groove of 8 x 2.5 mm in 7 turns for the water, two O-rings"
-71,Spindle motor,Z,buy,M60S,59.6x59.6x64,0.96,46.8,"stack and winding, cast in filled epoxy inside the sleeve"
-72,Spindle magnets,Z,buy,magnet,26.7x26.7x45,0.0754,0,"eight blocks 9 x 3 x 45 mm, glued on the flats, wound round with 0.3 mm of glass fibre"
-73,Spindle back plate,Z,mill,C45,68.9x68.9x28.5,0.6189,,
-74,Spindle rear bearing,Z,buy,bearing 7003 hybrid,34.8x34.8x10,0.03,84.68,
-75,Spindle rear bearing 2,Z,buy,bearing 7003 hybrid,34.8x34.8x10,0.03,84.68,
-76,Spindle sensor,Z,buy,GPO-3,12x4.5x6,0.0006,4.889,reads a magnet ring on the shaft
-77,Disc springs,Z,buy,disc springs,28x28x43,0.13,3.365,
-78,Drawbar,Z,mill,C45,28x28x180,0.0914,,pulls the stud of the holder with a gripper of four fingers
-79,Cylinder floor,Z,mill,EN AW-6082,72x72x34,0.1298,,
-80,Cylinder wall,Z,mill,EN AW-6082,72x72x30,0.1071,,
-81,Cylinder lid,Z,mill,EN AW-6082,72x72x20,0.2199,,connections for air
-82,Piston,Z,mill,EN AW-6082,67.8x67.8x29,0.1314,,"1 mm away from the drawbar while the spindle turns, a light spring lifts it"
-83,Piston 2,Z,mill,EN AW-6082,67.8x67.8x31.8,0.1338,,"1 mm away from the drawbar while the spindle turns, a light spring lifts it"
-84,Spindle connections,Z,mill,EN AW-6082,23x17.4x42,0.0454,,"water in and out, plug of the motor and of the sensor"
-85,Spindle clamp,Z,mill,EN AW-6082,100x100x35,0.8607,,
-86,Spindle clamp 2,Z,mill,EN AW-6082,100x100x35,0.8607,,
-87,Chip nozzle,Z,buy,suction nozzle,19x50x42,0.1,5.353,
-88,Disc arm,Bridge,mill,EN AW-6082,61x408x115,1.0683,,
-89,Disc gearbox,Bridge,buy,planetary gearbox 10:1,42x42x74,0.25,22.17,
-90,Disc motor,Bridge,buy,M42,42.4x42.4x51.2,0.375,15,
-91,Disc hub,Disc,turn,EN AW-6082,34x34x112,0.2594,,
-92,Tool disc,Disc,mill,EN AW-6082,248x248x12,1.5651,,"two halves, 124 x 248"
-93,Tool clip,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-94,Tool clip 2,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-95,Tool clip 3,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-96,Tool clip 4,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-97,Tool clip 5,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-98,Tool clip 6,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-99,Tool clip 7,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-100,Tool clip 8,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-101,Tool clip 9,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-102,Tool clip 10,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-103,Tool clip 11,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-104,Tool clip 12,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-105,Tool clip 13,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-106,Tool clip 14,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-107,Tool clip 15,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-108,Tool clip 16,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
-109,Head stop,Z,mill,S275,36x23x44,0.2405,,hole 8 mm for the pin of an angle head
-110,Side beam left,base,bar,S275,100x3080x200,135.3968,,"tube 200 x 100 x 10. Its rail seat is set level with the jig N13, on epoxy"
-111,Side beam filling left,base,cast,mineral,80x3064x180,101.4797,,"sand, gravel and epoxy resin. The threads for rails and tubes are plugged while it sets"
-112,Beam cap,base,sheet,S275,80x8x180,0.9043,,
-113,Beam cap 2,base,sheet,S275,80x8x180,0.9043,,
-114,Y rail seat left,base,bar,S275,40x3064x12,11.5452,,flat bar 40 x 12
-115,Y rail left,base,buy,rail HGR20 3 m,20x3060x17.5,6.6,93.14,
-116,Y drive block left,base,mill,EN AW-6082,72x82x80,0.623,,
-117,Y motor left,base,buy,M57,56.4x93x56.4,1.2,31.9,
-118,Y coupling left,base,buy,coupling 8 to 15,30x36x30,0.09,4.4,
-119,Y screw left,base,buy,ball screw 2525 3 m,25x2976x25,10.2,392.2,
-120,Y bearing,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
-121,Y bearing 2,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
-122,Y end block left,base,mill,EN AW-6082,66x24x50,0.1515,,
-123,Y end bearing,base,buy,bearing 6202,35x11x35,0.045,2.03,
-124,End stop,base,bar,S275,20x10x62,0.0973,,
-125,Stop pad,base,buy,rubber pad,16x3x16,0.01,0.75,
-126,End stop 2,base,bar,S275,20x10x62,0.0973,,
-127,Stop pad 2,base,buy,rubber pad,16x4.5x16,0.01,0.75,
-128,Post,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-129,Post plate,base,sheet,S275,120x120x12,1.3565,,
-130,Levelling foot,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-131,Post 2,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-132,Post plate 2,base,sheet,S275,120x120x12,1.3565,,
-133,Levelling foot 2,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-134,Post 3,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-135,Post plate 3,base,sheet,S275,120x120x12,1.3565,,
-136,Levelling foot 3,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-137,Post 4,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-138,Post plate 4,base,sheet,S275,120x120x12,1.3565,,
-139,Levelling foot 4,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-140,Post 5,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-141,Post plate 5,base,sheet,S275,120x120x12,1.3565,,
-142,Levelling foot 5,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-143,Lower bar,base,bar,S275,50x820x50,4.7376,,tube 50 x 50 x 4
-144,Lower bar 2,base,bar,S275,50x830x50,4.7954,,tube 50 x 50 x 4
-145,Lower bar 3,base,bar,S275,50x480x50,2.7732,,tube 50 x 50 x 4
-146,Lower bar 4,base,bar,S275,50x440x50,2.5421,,tube 50 x 50 x 4
-147,Side beam right,base,bar,S275,100x3080x200,135.3968,,"tube 200 x 100 x 10. Its rail seat is set level with the jig N13, on epoxy"
-148,Side beam filling right,base,cast,mineral,80x3064x180,101.4797,,"sand, gravel and epoxy resin. The threads for rails and tubes are plugged while it sets"
-149,Beam cap 3,base,sheet,S275,80x8x180,0.9043,,
-150,Beam cap 4,base,sheet,S275,80x8x180,0.9043,,
-151,Y rail seat right,base,bar,S275,40x3064x12,11.5452,,flat bar 40 x 12
-152,Y rail right,base,buy,rail HGR20 3 m,20x3060x17.5,6.6,93.14,
-153,Y drive block right,base,mill,EN AW-6082,72x82x80,0.623,,
-154,Y motor right,base,buy,M57,56.4x93x56.4,1.2,31.9,
-155,Y coupling right,base,buy,coupling 8 to 15,30x36x30,0.09,4.4,
-156,Y screw right,base,buy,ball screw 2525 3 m,25x2976x25,10.2,392.2,
-157,Y bearing 3,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
-158,Y bearing 4,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
-159,Y end block right,base,mill,EN AW-6082,66x24x50,0.1515,,
-160,Y end bearing 2,base,buy,bearing 6202,35x11x35,0.045,2.03,
-161,End stop 3,base,bar,S275,20x10x62,0.0973,,
-162,Stop pad 3,base,buy,rubber pad,16x3x16,0.01,0.75,
-163,End stop 4,base,bar,S275,20x10x62,0.0973,,
-164,Stop pad 4,base,buy,rubber pad,16x4.5x16,0.01,0.75,
-165,Post 6,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-166,Post plate 6,base,sheet,S275,120x120x12,1.3565,,
-167,Levelling foot 6,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-168,Post 7,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-169,Post plate 7,base,sheet,S275,120x120x12,1.3565,,
-170,Levelling foot 7,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-171,Post 8,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-172,Post plate 8,base,sheet,S275,120x120x12,1.3565,,
-173,Levelling foot 8,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-174,Post 9,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-175,Post plate 9,base,sheet,S275,120x120x12,1.3565,,
-176,Levelling foot 9,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-177,Post 10,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
-178,Post plate 10,base,sheet,S275,120x120x12,1.3565,,
-179,Levelling foot 10,base,buy,levelling foot M16,60x60x18,0.3,6.92,
-180,Lower bar 5,base,bar,S275,50x820x50,4.7376,,tube 50 x 50 x 4
-181,Lower bar 6,base,bar,S275,50x830x50,4.7954,,tube 50 x 50 x 4
-182,Lower bar 7,base,bar,S275,50x480x50,2.7732,,tube 50 x 50 x 4
-183,Lower bar 8,base,bar,S275,50x440x50,2.5421,,tube 50 x 50 x 4
-184,Lower cross bar,base,bar,S275,758x50x50,4.3794,,
-185,Lower cross bar 2,base,bar,S275,758x50x50,4.3794,,
-186,Lower cross bar 3,base,bar,S275,758x50x50,4.3794,,
-187,Lower cross bar 4,base,bar,S275,758x50x50,4.3794,,
-188,Lower cross bar 5,base,bar,S275,758x50x50,4.3794,,
-189,Pit tube,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks stand on these two, on loose bars and spacers of 50 and 100 mm"
-190,Pit tube 2,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks stand on these two, on loose bars and spacers of 50 and 100 mm"
-191,Front tube,base,bar,S275,738x80x80,13.3478,,
-192,Tube end,base,mill,S275,10x140x80,0.8792,,
-193,Tube end 2,base,mill,S275,10x140x80,0.8792,,
-194,Table tube,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-195,Tube end 3,base,mill,S275,10x140x80,0.8792,,
-196,Tube end 4,base,mill,S275,10x140x80,0.8792,,
-197,Table tube 2,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-198,Tube end 5,base,mill,S275,10x140x80,0.8792,,
-199,Tube end 6,base,mill,S275,10x140x80,0.8792,,
-200,Table tube 3,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-201,Tube end 7,base,mill,S275,10x140x80,0.8792,,
-202,Tube end 8,base,mill,S275,10x140x80,0.8792,,
-203,Table tube 4,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-204,Tube end 9,base,mill,S275,10x140x80,0.8792,,
-205,Tube end 10,base,mill,S275,10x140x80,0.8792,,
-206,Table tube 5,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-207,Tube end 11,base,mill,S275,10x140x80,0.8792,,
-208,Tube end 12,base,mill,S275,10x140x80,0.8792,,
-209,Table tube 6,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-210,Tube end 13,base,mill,S275,10x140x80,0.8792,,
-211,Tube end 14,base,mill,S275,10x140x80,0.8792,,
-212,Table tube 7,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-213,Tube end 15,base,mill,S275,10x140x80,0.8792,,
-214,Tube end 16,base,mill,S275,10x140x80,0.8792,,
-215,Table tube 8,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-216,Tube end 17,base,mill,S275,10x140x80,0.8792,,
-217,Tube end 18,base,mill,S275,10x140x80,0.8792,,
-218,Table tube 9,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-219,Tube end 19,base,mill,S275,10x140x80,0.8792,,
-220,Tube end 20,base,mill,S275,10x140x80,0.8792,,
-221,Table tube 10,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
-222,Tube end 21,base,mill,S275,10x140x80,0.8792,,
-223,Tube end 22,base,mill,S275,10x140x80,0.8792,,
-224,Table plate,base,mill,EN AW-6082,630x519x25,22.0705,,threads M8 every 40 mm. The mill faces its own table when everything is screwed down
-225,Table plate 2,base,mill,EN AW-6082,630x519x25,22.0705,,threads M8 every 40 mm. The mill faces its own table when everything is screwed down
-226,Table plate 3,base,mill,EN AW-6082,630x519x25,22.0705,,threads M8 every 40 mm. The mill faces its own table when everything is screwed down
-227,Table plate 4,base,mill,EN AW-6082,630x437x25,18.5834,,"threads M8 every 40 mm. The mill faces its own table when everything is screwed down, lifts out for tall blanks"
-228,Table plate 5,base,mill,EN AW-6082,630x421x25,17.903,,"threads M8 every 40 mm. The mill faces its own table when everything is screwed down, lifts out for tall blanks"
-229,Chip wall,base,sheet,S275,1.5x2420x102,2.9065,,folded at its foot
-230,Chip wall 2,base,sheet,S275,1.5x2420x102,2.9065,,folded at its foot
-231,Chip tray,base,sheet,S275,740x814x60,6.1661,,
-232,Chip tray 2,base,sheet,S275,740x826x60,6.247,,
-233,Chip tray 3,base,sheet,S275,740x476x60,3.8896,,
-234,Chip tray 4,base,sheet,S275,740x436x60,3.6202,,
-235,Rack comb,base,mill,EN AW-6082,598x85x8,0.6376,,each fork holds an angle head in the grooves of its body
-236,Rack upright,base,mill,EN AW-6082,37x157x166,0.8595,,
-237,Rack upright 2,base,mill,EN AW-6082,37x157x166,0.8595,,
-238,Setter post,base,mill,EN AW-6082,11x72x54,0.0449,,
-239,Tool setter,base,buy,tool setter,11x18x18,0.05,79.99,
-240,Supply tray,base,sheet,S275,248x410x4,3.1928,,
-241,Air inlet,base,buy,air inlet set,110x50x80,0.4,16.25,"ball valve to lock, check valve, pressure regulator"
-242,Air inlet foot,base,mill,EN AW-6082,114x54x10,0.1662,,
-243,Air hose,base,buy,air hose 10 m,140x8x8,0.4,10,"from the tank of the motor cell, with the cables over the frame"
-244,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
-245,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
-246,Radiator shroud,base,print,PETG,120x30x120,0.0,,
-247,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
-248,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
-249,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
-250,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
-251,Chip bin,base,sheet,S275,234x233x520,4.217,,"28 litres, on two rails, comes out through its own hatch"
-252,Chip rack,base,sheet,S275,242x244x730,11.1018,,
-253,Suction case,base,sheet,S275,234x233x180,3.0203,,
-254,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
-255,Suction inlet,base,print,PETG,230x14x176,0.1483,,
-256,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
-257,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
-258,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
-259,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
-260,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
-261,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
-262,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
-263,House post,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-264,House post 2,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-265,House post 3,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-266,House post 4,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-267,House beam,base,bar,S275,40x3420x40,11.9201,,
-268,House post 5,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-269,House post 6,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
-270,House beam 2,base,bar,S275,40x3420x40,11.9201,,
-271,House cross beam,base,bar,S275,1260x40x40,4.3916,,
-272,House cross beam 2,base,bar,S275,1260x40x40,4.3916,,
-273,Housing left,base,sheet,S275,1.5x3420x1048.5,42.2236,,"sheet 1.5 mm, felt at the edges"
-274,Housing front,base,sheet,S275,1260x1.5x1050,15.5783,,"sheet 1.5 mm, felt at the edges"
-275,Housing back,base,sheet,S275,1260x1.5x1050,13.9216,,"sheet 1.5 mm, felt at the edges"
-276,Housing roof,base,sheet,S275,1260x3420x1.5,50.7408,,"sheet 1.5 mm, felt at the edges"
-277,Housing sill,base,sheet,S275,1.5x3420x270,10.873,,"sheet 1.5 mm, felt at the edges"
-278,Hatch,base,buy,hatch with lock,700x120x240,6.0,277.5,
-279,Door rail,base,bar,S275,40x3420x50,9.2354,,the doors roll on it
-280,Door 1,Door 1,buy,door with lock,12x1720x670,11.0,304.7,
-281,Door 2,Door 2,buy,door with lock,12x1720x670,11.0,304.7,
-282,Y cable chain,base,buy,cable chain 3 m,90x2800x110,1.6,43.5,
+27,X drive block,Bridge,mill,EN AW-6082,45x110x74,0.3727,,
+28,X motor plate,Bridge,mill,EN AW-6082,8x74x74,0.0933,,
+29,X motor,Bridge,buy,M57,93x56.4x56.4,1.2,31.9,
+30,X coupling,Bridge,buy,coupling,24x25x25,0.05,2.286,
+31,X screw,Bridge,buy,ball screw 1610,955x16x16,1.4475,29,
+32,X bearing,Bridge,buy,bearing 7001 pair,8x28x28,0.021,9,
+33,X bearing 2,Bridge,buy,bearing 7001 pair,8x28x28,0.021,9,
+34,X bearing cover,Bridge,mill,EN AW-6082,5.5x38.5x40,0.0149,,its collar presses on the outer ring. Skim the flange until 0.02 to 0.05 mm of air stay under it
+35,X end block,Bridge,mill,EN AW-6082,14x39x96,0.0605,,
+36,X end bearing,Bridge,buy,bearing 6001,8x28x28,0.02,0.45,
+37,X carriage,X,mill,S275,188x25x386,13.1265,,
+38,X block,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
+39,X block 2,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
+40,X block 3,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
+41,X block 4,X,buy,block HGH20CA,77.5x25.4x44,0.3,12,
+42,X carriage top,X,mill,EN AW-6082,100x85x15,0.3286,,
+43,X gusset,X,mill,EN AW-6082,12x57x16,0.0295,,
+44,X gusset 2,X,mill,EN AW-6082,12x57x16,0.0295,,
+45,X nut housing,X,mill,EN AW-6082,48x41x60,0.2367,,
+46,X nut,X,buy,nut 1610,57x40x48,0.25,0,
+47,Z slide,Z,mill,EN AW-6082,104x20x222,1.2468,,
+48,Z rail,X,buy,rail HGR15,15x15x384,0.56,24,
+49,Z block,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
+50,Z block 2,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
+51,Z rail 2,X,buy,rail HGR15,15x15x384,0.56,24,
+52,Z block 3,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
+53,Z block 4,Z,buy,block HGH15CA,34x23.7x61.4,0.18,11.8,
+54,Z screw,X,buy,ball screw 1204,12x12x276,0.2,13,
+55,Z bearing housing,X,mill,EN AW-6082,33x27.5x35,0.0535,,
+56,Z bearing,X,buy,bearing 7000 pair,26x26x16,0.019,2.182,
+57,Z nut bracket,Z,mill,EN AW-6082,40x27x20,0.037,,
+58,Z nut,Z,buy,nut 1204,40x24x45,0.13,0,
+59,Z motor,X,buy,M42B,42.4x42.4x108,0.55,19.7,
+60,Z pulley,X,buy,pulley GT3 24,24x24x11,0.02,2.1,
+61,Z pulley 2,X,buy,pulley GT3 24,24x24x11,0.02,2.1,
+62,Z belt,X,buy,belt GT3 9 mm,24x49x9,0.01,0.8,
+63,Spindle,Z,mill,C45,80x80x300,3.083,,"housing, bearing seats ground in one clamping after the sleeve is in"
+64,Spindle nut,Z,mill,C45,72x72x4.9,0.078,,"thread M72 x 1.5, holds the bearings, narrow gap of 0.5 mm against chips"
+65,Spindle shaft,Z,buy,C45,50x50x202,0.6581,380,"turns. Hardened, ground to a drawing with its cone ISO 20"
+66,Spindle bearing,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
+67,Spindle bearing 2,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
+68,Spindle bearing 3,Z,buy,bearing 7007 hybrid,62x62x14,0.14,130.7,
+69,Spindle spacer inner,Z,mill,C45,40x40x17,0.0378,,both ground to one length
+70,Spindle spacer outer,Z,mill,C45,62x62x17,0.0624,,both ground to one length
+71,Spindle spacer front,Z,sheet,S275,62x62x0.5,0.0018,,
+72,Water sleeve,Z,mill,EN AW-6082,68.9x68.9x65,0.1631,,"groove of 8 x 2.5 mm in 7 turns for the water, two O-rings"
+73,Spindle motor,Z,buy,M60S,59.6x59.6x64,0.96,46.8,"stack and winding, cast in filled epoxy inside the sleeve"
+74,Spindle magnets,Z,buy,magnet,26.7x26.7x45,0.0754,0,"eight blocks 9 x 3 x 45 mm, glued on the flats, wound round with 0.3 mm of glass fibre"
+75,Spindle back plate,Z,mill,C45,68.9x68.9x28.5,0.6189,,
+76,Spindle rear bearing,Z,buy,bearing 7003 hybrid,34.8x34.8x10,0.03,84.68,
+77,Spindle rear bearing 2,Z,buy,bearing 7003 hybrid,34.8x34.8x10,0.03,84.68,
+78,Spindle sensor,Z,buy,GPO-3,12x4.5x6,0.0006,4.889,reads a magnet ring on the shaft
+79,Disc springs,Z,buy,disc springs,28x28x43,0.13,3.365,
+80,Drawbar,Z,mill,C45,28x28x180,0.0914,,pulls the stud of the holder with a gripper of four fingers
+81,Cylinder floor,Z,mill,EN AW-6082,72x72x34,0.1298,,
+82,Cylinder wall,Z,mill,EN AW-6082,72x72x30,0.1071,,
+83,Cylinder lid,Z,mill,EN AW-6082,72x72x20,0.2199,,connections for air
+84,Piston,Z,mill,EN AW-6082,67.8x67.8x29,0.1314,,"1 mm away from the drawbar while the spindle turns, a light spring lifts it"
+85,Piston 2,Z,mill,EN AW-6082,67.8x67.8x31.8,0.1338,,"1 mm away from the drawbar while the spindle turns, a light spring lifts it"
+86,Spindle connections,Z,mill,EN AW-6082,23x17.4x42,0.0454,,"water in and out, plug of the motor and of the sensor"
+87,Spindle clamp,Z,mill,EN AW-6082,100x112x35,0.8722,,
+88,Spindle clamp 2,Z,mill,EN AW-6082,100x112x35,0.8722,,
+89,Chip nozzle,Z,buy,suction nozzle,19x50x42,0.1,5.353,
+90,Disc arm,Bridge,mill,EN AW-6082,61x408x115,1.0683,,
+91,Disc gearbox,Bridge,buy,planetary gearbox 10:1,42x42x74,0.25,22.17,
+92,Disc motor,Bridge,buy,M42,42.4x42.4x51.2,0.375,15,
+93,Disc hub,Disc,turn,EN AW-6082,34x34x112,0.2594,,
+94,Tool disc,Disc,mill,EN AW-6082,248x248x12,1.5651,,"two halves, 124 x 248"
+95,Tool clip,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+96,Tool clip 2,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+97,Tool clip 3,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+98,Tool clip 4,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+99,Tool clip 5,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+100,Tool clip 6,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+101,Tool clip 7,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+102,Tool clip 8,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+103,Tool clip 9,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+104,Tool clip 10,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+105,Tool clip 11,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+106,Tool clip 12,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+107,Tool clip 13,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+108,Tool clip 14,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+109,Tool clip 15,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+110,Tool clip 16,Disc,buy,tool clip ISO 20,40x40x10,0.02,6,
+111,Head stop,Z,mill,S275,36x23x44,0.2405,,hole 8 mm for the pin of an angle head
+112,Side beam left,base,bar,S275,100x3080x200,135.3968,,"tube 200 x 100 x 10. Its rail seat is set level with the jig N13, on epoxy"
+113,Side beam filling left,base,cast,mineral,80x3064x180,101.4797,,"sand, gravel and epoxy resin. The threads for rails and tubes are plugged while it sets"
+114,Beam cap,base,sheet,S275,80x8x180,0.9043,,
+115,Beam cap 2,base,sheet,S275,80x8x180,0.9043,,
+116,Y rail seat left,base,bar,S275,40x3064x12,11.5452,,flat bar 40 x 12
+117,Y rail left,base,buy,rail HGR20 3 m,20x3060x17.5,6.6,93.14,
+118,Y drive block left,base,mill,EN AW-6082,72x82x80,0.623,,
+119,Y motor left,base,buy,M57,56.4x93x56.4,1.2,31.9,
+120,Y coupling left,base,buy,coupling 8 to 15,30x36x30,0.09,4.4,
+121,Y screw left,base,buy,ball screw 2525 3 m,25x2976x25,10.2,392.2,
+122,Y bearing,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
+123,Y bearing 2,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
+124,Y end block left,base,mill,EN AW-6082,66x24x50,0.1515,,
+125,Y end bearing,base,buy,bearing 6202,35x11x35,0.045,2.03,
+126,End stop,base,bar,S275,20x10x62,0.0973,,
+127,Stop pad,base,buy,rubber pad,16x3x16,0.01,0.75,
+128,End stop 2,base,bar,S275,20x10x62,0.0973,,
+129,Stop pad 2,base,buy,rubber pad,16x4.5x16,0.01,0.75,
+130,Post,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+131,Post plate,base,sheet,S275,120x120x12,1.3565,,
+132,Levelling foot,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+133,Post 2,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+134,Post plate 2,base,sheet,S275,120x120x12,1.3565,,
+135,Levelling foot 2,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+136,Post 3,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+137,Post plate 3,base,sheet,S275,120x120x12,1.3565,,
+138,Levelling foot 3,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+139,Post 4,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+140,Post plate 4,base,sheet,S275,120x120x12,1.3565,,
+141,Levelling foot 4,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+142,Post 5,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+143,Post plate 5,base,sheet,S275,120x120x12,1.3565,,
+144,Levelling foot 5,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+145,Lower bar,base,bar,S275,50x820x50,4.7376,,tube 50 x 50 x 4
+146,Lower bar 2,base,bar,S275,50x830x50,4.7954,,tube 50 x 50 x 4
+147,Lower bar 3,base,bar,S275,50x480x50,2.7732,,tube 50 x 50 x 4
+148,Lower bar 4,base,bar,S275,50x440x50,2.5421,,tube 50 x 50 x 4
+149,Side beam right,base,bar,S275,100x3080x200,135.3968,,"tube 200 x 100 x 10. Its rail seat is set level with the jig N13, on epoxy"
+150,Side beam filling right,base,cast,mineral,80x3064x180,101.4797,,"sand, gravel and epoxy resin. The threads for rails and tubes are plugged while it sets"
+151,Beam cap 3,base,sheet,S275,80x8x180,0.9043,,
+152,Beam cap 4,base,sheet,S275,80x8x180,0.9043,,
+153,Y rail seat right,base,bar,S275,40x3064x12,11.5452,,flat bar 40 x 12
+154,Y rail right,base,buy,rail HGR20 3 m,20x3060x17.5,6.6,93.14,
+155,Y drive block right,base,mill,EN AW-6082,72x82x80,0.623,,
+156,Y motor right,base,buy,M57,56.4x93x56.4,1.2,31.9,
+157,Y coupling right,base,buy,coupling 8 to 15,30x36x30,0.09,4.4,
+158,Y screw right,base,buy,ball screw 2525 3 m,25x2976x25,10.2,392.2,
+159,Y bearing 3,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
+160,Y bearing 4,base,buy,bearing 7203 pair,40x12x40,0.065,4.35,
+161,Y end block right,base,mill,EN AW-6082,66x24x50,0.1515,,
+162,Y end bearing 2,base,buy,bearing 6202,35x11x35,0.045,2.03,
+163,End stop 3,base,bar,S275,20x10x62,0.0973,,
+164,Stop pad 3,base,buy,rubber pad,16x3x16,0.01,0.75,
+165,End stop 4,base,bar,S275,20x10x62,0.0973,,
+166,Stop pad 4,base,buy,rubber pad,16x4.5x16,0.01,0.75,
+167,Post 6,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+168,Post plate 6,base,sheet,S275,120x120x12,1.3565,,
+169,Levelling foot 6,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+170,Post 7,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+171,Post plate 7,base,sheet,S275,120x120x12,1.3565,,
+172,Levelling foot 7,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+173,Post 8,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+174,Post plate 8,base,sheet,S275,120x120x12,1.3565,,
+175,Levelling foot 8,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+176,Post 9,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+177,Post plate 9,base,sheet,S275,120x120x12,1.3565,,
+178,Levelling foot 9,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+179,Post 10,base,bar,S275,100x100x456,6.8012,,tube 100 x 100 x 5
+180,Post plate 10,base,sheet,S275,120x120x12,1.3565,,
+181,Levelling foot 10,base,buy,levelling foot M16,60x60x18,0.3,6.92,
+182,Lower bar 5,base,bar,S275,50x820x50,4.7376,,tube 50 x 50 x 4
+183,Lower bar 6,base,bar,S275,50x830x50,4.7954,,tube 50 x 50 x 4
+184,Lower bar 7,base,bar,S275,50x480x50,2.7732,,tube 50 x 50 x 4
+185,Lower bar 8,base,bar,S275,50x440x50,2.5421,,tube 50 x 50 x 4
+186,Lower cross bar,base,bar,S275,758x50x50,4.3794,,
+187,Lower cross bar 2,base,bar,S275,758x50x50,4.3794,,
+188,Lower cross bar 3,base,bar,S275,758x50x50,4.3794,,
+189,Lower cross bar 4,base,bar,S275,758x50x50,4.3794,,
+190,Lower cross bar 5,base,bar,S275,758x50x50,4.3794,,
+191,Pit tube,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks stand on these two, on loose bars and spacers of 50 and 100 mm"
+192,Pit tube 2,base,bar,S275,758x80x80,10.5677,,"tube 80 x 80 x 6. Tall blanks stand on these two, on loose bars and spacers of 50 and 100 mm"
+193,Front tube,base,bar,S275,738x80x80,13.3478,,
+194,Tube end,base,mill,S275,10x140x80,0.8792,,
+195,Tube end 2,base,mill,S275,10x140x80,0.8792,,
+196,Table tube,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+197,Tube end 3,base,mill,S275,10x140x80,0.8792,,
+198,Tube end 4,base,mill,S275,10x140x80,0.8792,,
+199,Table tube 2,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+200,Tube end 5,base,mill,S275,10x140x80,0.8792,,
+201,Tube end 6,base,mill,S275,10x140x80,0.8792,,
+202,Table tube 3,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+203,Tube end 7,base,mill,S275,10x140x80,0.8792,,
+204,Tube end 8,base,mill,S275,10x140x80,0.8792,,
+205,Table tube 4,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+206,Tube end 9,base,mill,S275,10x140x80,0.8792,,
+207,Tube end 10,base,mill,S275,10x140x80,0.8792,,
+208,Table tube 5,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+209,Tube end 11,base,mill,S275,10x140x80,0.8792,,
+210,Tube end 12,base,mill,S275,10x140x80,0.8792,,
+211,Table tube 6,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+212,Tube end 13,base,mill,S275,10x140x80,0.8792,,
+213,Tube end 14,base,mill,S275,10x140x80,0.8792,,
+214,Table tube 7,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+215,Tube end 15,base,mill,S275,10x140x80,0.8792,,
+216,Tube end 16,base,mill,S275,10x140x80,0.8792,,
+217,Table tube 8,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+218,Tube end 17,base,mill,S275,10x140x80,0.8792,,
+219,Tube end 18,base,mill,S275,10x140x80,0.8792,,
+220,Table tube 9,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+221,Tube end 19,base,mill,S275,10x140x80,0.8792,,
+222,Tube end 20,base,mill,S275,10x140x80,0.8792,,
+223,Table tube 10,base,bar,S275,738x80x80,13.3478,,tube 80 x 80 x 8. The last three lift out with the last two plates
+224,Tube end 21,base,mill,S275,10x140x80,0.8792,,
+225,Tube end 22,base,mill,S275,10x140x80,0.8792,,
+226,Table plate,base,mill,EN AW-6082,630x519x25,22.0705,,threads M8 every 40 mm. The mill faces its own table when everything is screwed down
+227,Table plate 2,base,mill,EN AW-6082,630x519x25,22.0705,,threads M8 every 40 mm. The mill faces its own table when everything is screwed down
+228,Table plate 3,base,mill,EN AW-6082,630x519x25,22.0705,,threads M8 every 40 mm. The mill faces its own table when everything is screwed down
+229,Table plate 4,base,mill,EN AW-6082,630x437x25,18.5834,,"threads M8 every 40 mm. The mill faces its own table when everything is screwed down, lifts out for tall blanks"
+230,Table plate 5,base,mill,EN AW-6082,630x421x25,17.903,,"threads M8 every 40 mm. The mill faces its own table when everything is screwed down, lifts out for tall blanks"
+231,Chip wall,base,sheet,S275,1.5x2420x102,2.9065,,folded at its foot
+232,Chip wall 2,base,sheet,S275,1.5x2420x102,2.9065,,folded at its foot
+233,Chip tray,base,sheet,S275,740x814x60,6.1661,,
+234,Chip tray 2,base,sheet,S275,740x826x60,6.247,,
+235,Chip tray 3,base,sheet,S275,740x476x60,3.8896,,
+236,Chip tray 4,base,sheet,S275,740x436x60,3.6202,,
+237,Rack comb,base,mill,EN AW-6082,598x85x8,0.6376,,each fork holds an angle head in the grooves of its body
+238,Rack upright,base,mill,EN AW-6082,37x157x166,0.8595,,
+239,Rack upright 2,base,mill,EN AW-6082,37x157x166,0.8595,,
+240,Setter post,base,mill,EN AW-6082,11x72x54,0.0449,,
+241,Tool setter,base,buy,tool setter,11x18x18,0.05,79.99,
+242,Supply tray,base,sheet,S275,248x410x4,3.1928,,
+243,Air inlet,base,buy,air inlet set,110x50x80,0.4,16.25,"ball valve to lock, check valve, pressure regulator"
+244,Air inlet foot,base,mill,EN AW-6082,114x54x10,0.1662,,
+245,Air hose,base,buy,air hose 10 m,140x8x8,0.4,34.17,"from the tank of the motor cell, with the cables over the frame"
+246,Air vent foot,base,mill,EN AW-6082,30x80x26,0.1685,,
+247,Air vent,base,buy,valve 3/2 G1/4 24 V,22x120x62,0.3,,"its price stands with the wiring. Its size of 22 x 120 x 62 mm is an assumption, the drawing of the maker has not been seen"
+248,Water tank,base,print,PETG,120x150x44,0.1455,,0.6 litres of water with inhibitor
+249,Radiator,base,buy,radiator 120 mm,120x28x128,0.5,28.88,
+250,Radiator shroud,base,print,PETG,120x30x120,0.0,,
+251,Radiator fan,base,buy,M36F,108x49x108,0.12,20.3,"wheel of 108 mm, printed"
+252,Water pump,base,buy,M36P,40x57x40,0.16,25.7,"head with diaphragm, 1 litre a minute"
+253,Air valves,base,buy,valve set,50x240x140,0.6,32.13,
+254,Oil mist unit,base,buy,oil mist unit,110x140x160,0.8,69.95,
+255,Chip bin,base,sheet,S275,234x233x520,4.2019,,"28 litres, on two rails, comes out through its own hatch"
+256,Chip rack,base,sheet,S275,242x244x730,11.0395,,
+257,Chip inlet,base,turn,S275,38x56.5x38,0.0763,,tube 38 x 1.5 for the hose. The bin only touches it
+258,Chip bin flap,base,sheet,S275,48x1x48,0.0181,,falls shut when the air stops
+259,Chip bin lid,base,sheet,S275,234x233x16.5,0.695,,
+260,Chip bin guide,base,sheet,S275,234x73x1.5,0.0212,,its two teeth at the back stop the slide
+261,Chip bin slide,base,sheet,S275,227x70x38,0.1949,,drawn open. Pulled back by 29 mm it covers the slot
+262,Chip bin strap,base,buy,strap loop,30x2x85,0.02,1,
+263,Suction case,base,sheet,S275,234x233x180,3.0203,,
+264,Chip bin felt,base,buy,felt strip,232x70x3,0.02,2,seals the lid of the bin
+265,Suction filter,base,buy,filter panel,230x35x176,0.8,81.27,with a wire mesh against sparks in front
+266,Suction inlet,base,print,PETG,230x14x176,0.1483,,
+267,Suction motor plate,base,mill,EN AW-6082,230x8x176,0.8646,,the air of the wheel sweeps it and cools motor and drive
+268,Suction motor,base,buy,M60F,59.6x104x59.6,0.97,50.5,
+269,Suction wheel,base,mill,EN AW-6082,118x39x118,0.24,,"turns. Seven blades, drawn as rods. Milled like the wheel of design/Extractor, balanced to G6.3"
+270,Suction drive,base,buy,drive 48 V 40 A,50x16x66,0.05,149,
+271,Suction outlet,base,sheet,S275,124x135x42,0.3836,,leads the air out of the cell at its back
+272,Cabinet,base,buy,cabinet flat,112x728x700,14.0,112,
+273,Cabinet foot,base,sheet,S275,108x708x70,42.017,,
+274,House post,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+275,House post 2,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+276,House post 3,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+277,House post 4,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+278,House beam,base,bar,S275,40x3420x40,11.9201,,
+279,House post 5,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+280,House post 6,base,bar,S275,40x40x1400,4.8796,,tube 40 x 40 x 3
+281,House beam 2,base,bar,S275,40x3420x40,11.9201,,
+282,House cross beam,base,bar,S275,1260x40x40,4.3916,,
+283,House cross beam 2,base,bar,S275,1260x40x40,4.3916,,
+284,Housing left,base,sheet,S275,1.5x3420x1048.5,42.2236,,"sheet 1.5 mm, felt at the edges"
+285,Housing front,base,sheet,S275,1260x1.5x1050,15.5783,,"sheet 1.5 mm, felt at the edges"
+286,Housing back,base,sheet,S275,1260x1.5x1050,13.9216,,"sheet 1.5 mm, felt at the edges"
+287,Housing roof,base,sheet,S275,1260x3420x1.5,50.7408,,"sheet 1.5 mm, felt at the edges"
+288,Housing sill,base,sheet,S275,1.5x3420x270,10.873,,"sheet 1.5 mm, felt at the edges"
+289,Hatch,base,buy,hatch with lock,700x120x240,6.0,277.5,
+290,Door rail,base,bar,S275,40x3420x50,9.2354,,the doors roll on it
+291,Door 1,Door 1,buy,door with lock,12x1720x670,11.0,304.7,
+292,Door 2,Door 2,buy,door with lock,12x1720x670,11.0,304.7,
+293,Y cable chain,base,buy,cable chain 3 m,90x2800x110,1.6,43.5,

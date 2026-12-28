@@ -403,6 +403,9 @@ def flat(p):
     grow = {(k, w): 0.0 for k in range(3) for w in (0, 1)}
     for q in p.add:
         k = int(np.argmin(q.size))
+        if k == n:  # an edge folded over by less than its own thickness looks like a flat strip
+            k = min((v for v in range(3) if v != n), key=lambda v: q.size[v])
+            k = k if q.size[k] < 4 else n
         if q is not base and k != n:
             w = int(q.c[k] > base.c[k])
             grow[k, w] = max(grow[k, w], float(q.size[n]))
@@ -454,6 +457,9 @@ def cut_list(cell, G, page, kg):
             form, work = 'sheet', (
                 'flat size, the workshop corrects it for its bend radius' if min(p.size) > t + 0.1 else 'cut to size'
             )
+            if t * w * ln * dens < 1.02 * kg[p.name]:  # several ducts in one part have no single flat size
+                ln = math.ceil(1.05 * kg[p.name] / (t * w * dens))
+                work = 'area of all its walls and 5 % for waste, the workshop divides it into pieces and folds them'
             buy = t * w * ln * dens
             first = 'workshop outside: laser cutting and folding'
             later = (
@@ -795,7 +801,8 @@ def readme(cell, G, T, pages):
     kinds = C.Counter(r['kind'] for r in T['open_points.csv'] if str(r['weight']) == '1')
     words = [r for r in T['open_points.csv'] if r['kind'] == 'fixing only in words']
     L = [
-        f'# Building the {cell.name.lower().rstrip("s")} cell',
+        '# Building '
+        + ('our own linear unit' if cell.name in cp.UNITS else f'the {cell.name.lower().rstrip("s")} cell'),
         '',
         'Drawings and tables for a workshop, calculated from the tables in [../data](../data). **Nothing has been built, and no competent person has signed a sheet.** '
         'Do not order parts before the open points of weight 1 are closed.',
@@ -952,7 +959,7 @@ def one(name):
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
-    todo = [a for a in sys.argv[1:] if not a.startswith('--')] or list(cp.CELLS)
+    todo = [a for a in sys.argv[1:] if not a.startswith('--')] or [*cp.CELLS, *cp.UNITS]
     if '--check' in sys.argv:
         old = []
         for name in todo:

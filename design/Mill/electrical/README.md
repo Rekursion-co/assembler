@@ -64,6 +64,7 @@ These signals are not part of the safety circuit. The program reads them before 
 
 - Measure the run-down of the spindle from 24,000 rpm without its drive. The hatches stay locked for twice the calculated time.
 - The spindle gives its energy back in a brake resistor. Its size is an assumption.
-- Each hatch has one lock and nothing else that sees it. If the key of the lock breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to each hatch (EN ISO 14119). Fix the key with screws that need a special tool.
+- Each hatch has one lock and nothing else that sees it. If the key of the lock breaks off inside, both channels stay closed over an open hatch. The person who signs has to accept this for one lock, or a second switch comes to each hatch (EN ISO 14119).
+- The hatches swing, so their keys have to be the radius actuator ACR-1. The straight ACS-1 is made for 800 mm and more, and the pallet hatch turns at 200 mm. Ask the maker for a drawing of the ACR-1 before the keys are set: its body and its holes in our drawings are an assumption. Use screws that only turn one way, then drill the two holes for the pins.
 - A stop empties the air of the mill behind its valve. The hose from the motor cell stays full: shut and lock the ball valve of the inlet set before any work on the air.
 - Parts with the basis "guess" or "similar" in [devices.csv](devices.csv) have no final part number. Terminal names of small drives, valves and sensors are plain names, the numbers stand in the leaflets.

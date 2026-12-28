@@ -60,7 +60,7 @@ fn pinions(d: &Design) -> Finding {
         let share = if &x["dir"] == "z" { 1.0 } else { 0.15 };
         let must = (x.f("force_N") + weight * share) / x.f("motors").max(1.0);
         let push = must.max(r.f("load")); // the parts list must not claim less than the weight and the process need
-        let part = if &r["role"] == "rack and pinion" { "SSG2-25E20" } else { &r["part_number"] };
+        let part = if &r["role"] == "rack and pinion" { "CCLU-C2-E-2.0-25-B20-B-P20" } else { &r["part_number"] };
         let load = rating.get(part).filter(|v| **v > 0.0).map_or(9.9, |v| push / v);
         n += 1;
         over += (load > 1.0) as i32;

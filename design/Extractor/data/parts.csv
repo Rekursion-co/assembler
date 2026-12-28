@@ -8,9 +8,9 @@ no,name,group,make,material,size,kg,usd,note
 7,Filter cartridge,base,buy,filter cartridge,200x200x316,0.9,35,
 8,Filter seal,base,buy,EPDM,200x200x4,0.0851,1.35,
 9,Filter plate,base,sheet,S275,200x200x3,0.7398,,closes the cartridge below
-10,Filter arm,base,bar,S275,40.1x20x6,0.0362,,
+10,Filter arm,base,bar,S275,40.1x20x6,0.037,,
 11,Filter rod,base,bar,S275,6x6x340,0.0755,,threaded rod M6 with a nut below
-12,Filter arm 2,base,bar,S275,40.1x20x6,0.0362,,
+12,Filter arm 2,base,bar,S275,40.1x20x6,0.037,,
 13,Filter rod 2,base,bar,S275,6x6x340,0.0755,,threaded rod M6 with a nut below
 14,Inlet ring,base,print,PETG,150x150x17,0.0797,,"rounded inside, reaches 5 mm into the wheel"
 15,Box wall left,base,sheet,S275,2x300x80,0.3768,,

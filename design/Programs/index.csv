@@ -15,9 +15,10 @@ A-Datum-press/011_zp.nc,A-Datum-press,011,Sled,z+,100x120x16,4,3.1,1 of 1,17x17,
 A-Datum-press/013_zn.nc,A-Datum-press,013,Jaw carriage-1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/015_zn.nc,A-Datum-press,015,Jaw carriage1,z-,40x24x24,2,2.0,1 of 1,26x14,24,stepped block: outline first
 A-Datum-press/016_zp.nc,A-Datum-press,016,Socket,z+,30x30x12,4,2.1,1 of 1,17x17,12,
+A-Datum-press/018_zn.nc,A-Datum-press,018,Exchange nose,z-,14x14x16,1,1.3,1 of 1,0x0,16,
 ,A-Datum-press,018,Exchange nose,z+,14x14x16,0,0.0,1 of 1,0x0,16,stud dia 5 by hand or on the lathe
 A-Datum-press/021_yp.nc,A-Datum-press,021,Driven slide,y+,36x36x30,6,6.4,1 of 1,21x19,36,
-A-Datum-press/021_zp.nc,A-Datum-press,021,Driven slide,z+,36x36x30,1,1.7,1 of 1,0x0,30,
+A-Datum-press/021_zp.nc,A-Datum-press,021,Driven slide,z+,36x36x30,4,3.2,1 of 1,21x21,30,
 A-Datum-press/022_zn.nc,A-Datum-press,022,Post-1,z-,36x36x236,3,8.4,1 of 1,15x15,236,
 A-Datum-press/023_zn.nc,A-Datum-press,023,Post1,z-,36x36x236,2,2.0,1 of 1,15x15,236,
 A-Datum-press/025_yn.nc,A-Datum-press,025,Bridge,y-,370x76x32,2,2.2,1 of 1,24x0,76,
@@ -896,7 +897,7 @@ N01/038_zp.nc,N01,038,Land 39 keeper toe11,z+,29.24x12x250,2,1.6,1 of 1,19x0,250
 N01/039_zp.nc,N01,039,Land 39 keeper toe11,z+,29.24x12x250,2,1.6,1 of 1,19x0,250,
 N01/040_zn.nc,N01,040,truck body 1,z-,800x800x54,9,6.3,1 of 2,635x292,54,stepped block: outline first
 N01/040_zn_2.nc,N01,040,truck body 1,z-,800x800x54,9,6.3,2 of 2,635x342,54,"stepped block: outline first; zero in a hole of an earlier set-up, part turned by 180 degrees"
-N01/040_zp.nc,N01,040,truck body 1,z+,800x800x54,16,10.3,1 of 1,732x123,54,stepped block: outline first
+N01/040_zp.nc,N01,040,truck body 1,z+,800x800x54,20,11.8,1 of 1,732x298,54,stepped block: outline first
 N01/041_xn.nc,N01,041,blade-1 body 3,x-,40x716.5x14,3,2.9,1 of 1,694x1,40,stepped block: outline first
 N01/041_xp.nc,N01,041,blade-1 body 3,x+,40x716.5x14,3,2.9,1 of 1,694x1,40,stepped block: outline first
 N01/041_zn.nc,N01,041,blade-1 body 3,z-,40x716.5x14,2,2.2,1 of 1,192x0,14,stepped block: outline first
@@ -1922,8 +1923,8 @@ Frame/677_yn.nc,Frame,677,Nose web 572.0,y-,72x5x491,2,2.1,1 of 1,0x61,5,
 Frame/678_yn.nc,Frame,678,Nose web 573.0,y-,72x5x491,2,2.1,1 of 1,0x61,5,
 Frame/679_yn.nc,Frame,679,Nose web 574.0,y-,72x5x491,2,2.1,1 of 1,0x61,5,
 Frame/680_yn.nc,Frame,680,Nose web 575.0,y-,72x5x491,1,1.7,1 of 1,0x0,5,
-Frame/681_yn.nc,Frame,681,Nose web 576.0,y-,72x5x491,4,2.8,1 of 1,469x61,5,
-Frame/682_yn.nc,Frame,682,Nose web 577.0,y-,72x5x491,2,2.1,1 of 1,469x0,5,
+Frame/681_yn.nc,Frame,681,Nose web 576.0,y-,72x5x491,2,2.1,1 of 1,0x61,5,
+Frame/682_yn.nc,Frame,682,Nose web 577.0,y-,72x5x491,1,1.7,1 of 1,0x0,5,
 Frame/683_yn.nc,Frame,683,Nose web 578.0,y-,72x5x491,2,2.1,1 of 1,0x59,5,
 Frame/684_yn.nc,Frame,684,Nose web 579.0,y-,72x5x491,4,2.8,1 of 1,469x61,5,
 Frame/685_yn.nc,Frame,685,Nose web 580.0,y-,72x5x491,4,2.8,1 of 1,469x61,5,
@@ -1946,8 +1947,8 @@ Frame/702_yp.nc,Frame,702,Nose web 597.0,y+,72x5x491,2,2.1,1 of 1,0x61,5,
 Frame/703_yp.nc,Frame,703,Nose web 598.0,y+,72x5x491,2,2.1,1 of 1,0x61,5,
 Frame/704_yp.nc,Frame,704,Nose web 599.0,y+,72x5x491,2,2.1,1 of 1,0x61,5,
 Frame/705_yp.nc,Frame,705,Nose web 600.0,y+,72x5x491,1,1.7,1 of 1,0x0,5,
-Frame/706_yp.nc,Frame,706,Nose web 601.0,y+,72x5x491,4,2.8,1 of 1,469x61,5,
-Frame/707_yp.nc,Frame,707,Nose web 602.0,y+,72x5x491,2,2.1,1 of 1,469x0,5,
+Frame/706_yp.nc,Frame,706,Nose web 601.0,y+,72x5x491,2,2.1,1 of 1,0x61,5,
+Frame/707_yp.nc,Frame,707,Nose web 602.0,y+,72x5x491,1,1.7,1 of 1,0x0,5,
 Frame/708_yp.nc,Frame,708,Nose web 603.0,y+,72x5x491,2,2.1,1 of 1,0x59,5,
 Frame/709_yp.nc,Frame,709,Nose web 604.0,y+,72x5x491,4,2.8,1 of 1,469x61,5,
 Frame/710_yp.nc,Frame,710,Nose web 605.0,y+,72x5x491,4,2.8,1 of 1,469x61,5,

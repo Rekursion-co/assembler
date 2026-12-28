@@ -18,6 +18,7 @@ ball screw 1204,13,0.3,similar,"RobotDigg 1204 with machined ends and anti-backl
 nut 1204,12,0.13,similar,"one price for this part in every cell. Seen as well: US$2.4, The nut comes with the screw. 10 nuts for 8 screws: 2 extra 1204ABN at US$12 = US$24 over 10. https://www.robotdigg.com/product/219 seen 28 December 2026"
 bearing 7001 B,1.446,0.021,similar,JLCMC 7001AC-P5 US$1.4455. Contact angle AC (25 degree) and not B (40 degree): check the press force. https://jlcmc.com/product/b/C15/BR10128/angular-contact-ball-bearing seen 28 December 2026
 bearing 6001,0.45,0.02,exact,RobotDigg 6001-2RS US$0.45. JLCMC 6001DDU US$0.197. https://www.robotdigg.com/product/428 seen 28 December 2026
+retaining ring 28,0.1,0.002,guess,"DIN 472, 28 x 1.2, for the bore of a bearing 6001 or 7001"
 bearing 608,0.1489,0.012,exact,JLCMC 608ZZ US$0.149. https://jlcmc.com/product/b/C15/BR8364/deep-groove-ball-bearing-double-side-with-dust-cover seen 28 December 2026
 crossed roller ring RU42,22.63,0.09,exact,JLCMC RU42UUCC0P5 US$22.63. https://jlcmc.com/product/b/C15/BR8493/crossed-roller-bearings seen 28 December 2026
 needle thrust ring AXK5070,7.563,0.03,exact,"AXK5070 cage GBP 3.54 + two washers AS5070 at GBP 1.19, ex VAT, budget brand. https://www.simplybearings.co.uk/products/axk5070-eu seen 28 December 2026"

@@ -68,7 +68,12 @@ def bar(r, a, b, u, v, w, step=0.8):  # sheets of 1 mm must not slip between two
     p = np.cross(d, e)
     p /= np.linalg.norm(p)
     q = np.cross(d, p)
-    turns = [np.zeros(3)] + [r * (math.cos(g) * p + math.sin(g) * q) for g in np.arange(6) * math.pi / 3]
+    rings = (
+        [(r, 6)] if r < 5 else [(r, 24), (r / 2, 12)]
+    )  # a ball screw of 12 mm slips between six points round a handle
+    turns = [np.zeros(3)] + [
+        c * (math.cos(g) * p + math.sin(g) * q) for c, m in rings for g in np.arange(m) * 2 * math.pi / m
+    ]
     line = a + (b - a) * np.linspace(0, 1, n)[:, None]
     P = np.concatenate([line + t for t in turns])
     return P[:, :1] * u + P[:, 1:2] * v + P[:, 2:] * w
@@ -250,8 +255,19 @@ class Joint:
         s.firm = bool(how and FIRM.search(how))
 
 
+def clamped(held, name):
+    """What a part holds in its bore by a clamp."""
+    pairs = [(r['part'], r['by']) for r in held if 'clamped' in r['how'] and name in (r['part'], r['by'])]
+    return [a if b == name else b for a, b in pairs]
+
+
 def joints(cell, R):
-    J = [Joint(sorted({R.no[n] for n in q.names}), screw=q) for q in cell.screws]
+    J = []
+    for q in cell.screws:
+        P = {R.no[n] for n in q.names}
+        if len(P) == 1:  # it closes a slit, and that is worth something as soon as the round part is in the bore
+            P |= {R.no[n] for n in clamped(cell.held, q.names[0]) if n in R.no}
+        J.append(Joint(sorted(P), screw=q))
     for r in cell.held:
         J.append(Joint([R.no[r['part']], R.no.get(r['by'], GROUND)], how=r['how'], by=r['by']))
     return J
@@ -326,6 +342,23 @@ def needed(G, of, J):
     return out, set(num)
 
 
+def adrift(G, of, J, met):
+    """Groups that nothing holds any more once a part of their screws is off. Those that are screwed to each other stay together: a bench is their place."""
+    out = []
+    left = {id(g): g for g in G if id(g) not in met}
+    while left:
+        todo = [left.pop(next(iter(left)))]
+        g = []
+        while todo:
+            a = todo.pop()
+            g += a
+            for j in J:
+                if any(of[i] is a for i in j.parts):
+                    todo += [left.pop(id(of[i])) for i in j.parts if id(of[i]) in left]
+        out.append(sorted(g))
+    return out
+
+
 def order(cell):
     """The steps, first to last. Each: parts that come (the first one names them), where, the joints that are made, the way in, screws that no key reaches."""
     R = Reach(cell)
@@ -335,6 +368,21 @@ def order(cell):
     deep = depth(len(R.P), J)
     kg = [0.0] + [p.listed_kg for p in cell.parts]
     why = {}  # screw that no key reaches: the parts in its way, and what keeps those from coming later
+
+    def way_out(g, rest):
+        ways = ((2, 1), (1, -1), (0, 1), (0, -1), (1, 1), (2, -1))
+        return next((d for d in ways if not any(R.stop[i][d] & rest for i in g)), None)
+
+    def strands(g, G, of, J, met, m):
+        """Would something hang loose and shut in once this is off? A hatch behind a bar needs its hinge until the bar is gone."""
+        if id(g) not in met:
+            return False
+        G, J = [h for h in G if h is not g], [j for j in J if not any(of[i] is g for i in j.parts)]
+        m &= ~sum(1 << i for i in g)
+        for h in adrift(G, of, J, needed(G, of, J)[1]):
+            if any(id(of[i]) in met for i in h) and way_out(h, m & ~sum(1 << i for i in h)) is None:
+                return True
+        return False
 
     def take(S, base, J, bench):
         """Takes S apart down to the base. Returns the steps in the order of building."""
@@ -372,20 +420,11 @@ def order(cell):
                 continue
             G.sort(key=lambda g: base not in g)
             stay, met = needed(G, of, live)
-            best = None
-            for g in G[1:]:
-                if id(g) in stay and id(g) in met:
-                    continue
+            picks = []
+            for g in [g for g in G[1:] if id(g) in met and id(g) not in stay] + adrift(G, of, live, met):
                 gm = sum(1 << i for i in g)
                 rest = m & ~gm
-                way = next(
-                    (
-                        d
-                        for d in ((2, 1), (1, -1), (0, 1), (0, -1), (1, 1), (2, -1))
-                        if not any(R.stop[i][d] & rest for i in g)
-                    ),
-                    None,
-                )
+                way = way_out(g, rest)
                 # what carries another part comes off after it: nobody balances a bed on one foot out of nine
                 under = any(
                     abs(R.P[q].lo[2] - R.P[i].hi[2]) < 1.0
@@ -397,16 +436,19 @@ def order(cell):
                 )
                 score = (
                     under,
-                    way is None,
+                    way is None and id(of[g[0]]) in met,
+                    id(of[g[0]]) in met,  # what nothing holds yet is put in place just before the part that holds it
                     len(g) > 1,
                     -min(deep[i] for i in g),
                     len(g),
                     -max(R.P[i].lo[2] for i in g),
                     min(g),
                 )
-                if best is None or score < best[0]:
-                    best = score, g, way
-            _, g, way = best
+                picks.append((score, g, way))
+            picks.sort(key=lambda c: c[0])
+            _, g, way = next(
+                (c for c in picks if c[0][:2] == picks[0][0][:2] and not strands(c[1], G, of, live, met, m)), picks[0]
+            )
             cross = [j for j in live if any(i in g for i in j.parts) and any(i not in g for i in j.parts)]
             head = max(g, key=lambda i: (sum(i in j.parts for j in live), kg[i], -i))
             what = dict(head=head, parts=sorted(g), joints=cross, way=way, bench=bench, base=base)

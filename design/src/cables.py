@@ -163,6 +163,8 @@ def strap(E, own, O, along, most=None, screw=12.0):
     gap_ = np.maximum(B[:, 0] - E[1], E[0] - B[:, 1])
     B = B[(np.maximum(gap_, 0).sum(1) <= most) & ((gap_ > 0.1 - screw).sum(1) <= 2)]
     B = B[np.argsort(np.maximum(np.maximum(B[:, 0] - E[1], E[0] - B[:, 1]), 0).sum(1))][:12]  # the nearest ones
+    if not len(B):
+        return None
     own = list(B)
     O = O[np.all((O[:, 0] < E[1] + most + screw) & (O[:, 1] > E[0] - most - screw), axis=1)]
     for b in own:

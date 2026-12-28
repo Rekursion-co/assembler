@@ -1,6 +1,6 @@
 place,what,count,drawings,light_parts,circuit,parts,screws,sequence,steps,assembly_h,pieces_made,programs
-frame,"frame, floor, crane and guard",1,Frame/drawings.pdf,Frame/light_drawings.pdf,,Frame/parts.csv,Frame/screws.csv,Frame/sequence.csv,857,,817,395
-A-Datum-press,Datum press,1,Machines/A-Datum-press/drawings.pdf,,Machines/A-Datum-press/schematic.pdf,Machines/A-Datum-press/parts.csv,Machines/A-Datum-press/screws.csv,Machines/A-Datum-press/sequence.csv,26,3.16,49,24
+frame,"frame, floor, crane and guard",1,Frame/drawings.pdf,Frame/light_drawings.pdf,,Frame/parts.csv,Frame/screws.csv,Frame/sequence.csv,859,,817,395
+A-Datum-press,Datum press,1,Machines/A-Datum-press/drawings.pdf,,Machines/A-Datum-press/schematic.pdf,Machines/A-Datum-press/parts.csv,Machines/A-Datum-press/screws.csv,Machines/A-Datum-press/sequence.csv,26,3.16,52,25
 A-Lead-comb,Lead comb,1,Machines/A-Lead-comb/drawings.pdf,,Machines/A-Lead-comb/schematic.pdf,Machines/A-Lead-comb/parts.csv,Machines/A-Lead-comb/screws.csv,Machines/A-Lead-comb/sequence.csv,39,3.85,69,27
 A-Service-holder,Service holder,1,Machines/A-Service-holder/drawings.pdf,,Machines/A-Service-holder/schematic.pdf,Machines/A-Service-holder/parts.csv,Machines/A-Service-holder/screws.csv,Machines/A-Service-holder/sequence.csv,42,4.17,56,23
 C-Board-production,Board carrier transfer,1,Machines/C-Board-production/drawings.pdf,,Machines/C-Board-production/schematic.pdf,Machines/C-Board-production/parts.csv,Machines/C-Board-production/screws.csv,Machines/C-Board-production/sequence.csv,29,3.45,51,32
@@ -15,7 +15,7 @@ H-Stock-saw,Stock saw,1,Machines/H-Stock-saw/drawings.pdf,,Machines/H-Stock-saw/
 L-Dispatch-station,Dispatch station,1,Machines/L-Dispatch-station/drawings.pdf,,Machines/L-Dispatch-station/schematic.pdf,Machines/L-Dispatch-station/parts.csv,Machines/L-Dispatch-station/screws.csv,Machines/L-Dispatch-station/sequence.csv,26,2.77,27,23
 L-Issue-rack,Issue rack,1,Machines/L-Issue-rack/drawings.pdf,,Machines/L-Issue-rack/schematic.pdf,Machines/L-Issue-rack/parts.csv,Machines/L-Issue-rack/screws.csv,Machines/L-Issue-rack/sequence.csv,18,3.42,34,23
 L-Lot-gate,Lot gate,1,Machines/L-Lot-gate/drawings.pdf,,Machines/L-Lot-gate/schematic.pdf,Machines/L-Lot-gate/parts.csv,Machines/L-Lot-gate/screws.csv,Machines/L-Lot-gate/sequence.csv,20,3.14,17,18
-N01,Lift and shuttle,1,Machines/N01/drawings.pdf,,Machines/N01/schematic.pdf,Machines/N01/parts.csv,Machines/N01/screws.csv,Machines/N01/sequence.csv,91,6.12,129,94
+N01,Lift and shuttle,1,Machines/N01/drawings.pdf,,Machines/N01/schematic.pdf,Machines/N01/parts.csv,Machines/N01/screws.csv,Machines/N01/sequence.csv,91,6.12,131,94
 N02,Dock bay,24,Machines/N02/drawings.pdf,,Machines/N02/schematic_A.pdf Machines/N02/schematic_B.pdf Machines/N02/schematic_C.pdf,Machines/N02/parts.csv,Machines/N02/screws.csv,Machines/N02/sequence.csv,28,56.4,696,23
 N03,Sheet feeder,1,Machines/N03/drawings.pdf,,Machines/N03/schematic.pdf,Machines/N03/parts.csv,Machines/N03/screws.csv,Machines/N03/sequence.csv,26,3.41,38,30
 N04,Sheet aligner,1,Machines/N04/drawings.pdf,,Machines/N04/schematic.pdf,Machines/N04/parts.csv,Machines/N04/screws.csv,Machines/N04/sequence.csv,30,3.59,53,31

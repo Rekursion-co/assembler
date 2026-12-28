@@ -114,12 +114,17 @@ pub fn run(d: &Design, areas: &[String]) -> Vec<Finding> {
     })
 }
 
-/// The model that gives a result. motion.gearhead_speed is worked out with the tolerances, the room for the rail boards in a model of its own.
-pub fn area_of(id: &str) -> Model {
-    let area = match id {
+/// Name of the model that gives a result. motion.gearhead_speed is worked out with the tolerances, the room for the rail boards in a model of its own.
+pub fn area_name(id: &str) -> &str {
+    match id {
         "motion.gearhead_speed" => "tolerance",
         "rail_board.room" => "rail_room",
         _ => id.split('.').next().unwrap(),
-    };
+    }
+}
+
+/// The model that gives a result.
+pub fn area_of(id: &str) -> Model {
+    let area = area_name(id);
     ALL.iter().find(|(a, _)| *a == area).unwrap_or_else(|| panic!("no model for {id}")).1
 }

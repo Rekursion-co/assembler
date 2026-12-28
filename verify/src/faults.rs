@@ -59,6 +59,17 @@ pub(crate) fn is(column: &'static str, value: &'static str) -> impl Fn(&Row) -> 
     move |r| &r[column] == value
 }
 
+/// Moves a whole cable loop of a cell, both clamps at once.
+fn shifted(by: [f64; 3]) -> impl Fn(&mut Row) {
+    move |r| {
+        for clamp in ["clamp_moving", "clamp_still"] {
+            let at: Vec<String> =
+                r[clamp].split_whitespace().enumerate().map(|(i, v)| (num(v) + by[i % 3]).to_string()).collect();
+            r.set(clamp, at.join(" "));
+        }
+    }
+}
+
 pub(crate) fn any(_: &Row) -> bool {
     true
 }
@@ -740,6 +751,18 @@ pub fn list() -> Vec<Fault> {
         "gearboxes.load",
     );
     plant(
+        "the old rack, 1 mm higher, on the seat of the new one",
+        "inputs/racks.csv",
+        every(set("pitch_line_mm", "20.9")),
+        "gearboxes.mesh",
+    );
+    plant(
+        "threads for a rack with other holes",
+        "inputs/racks.csv",
+        every(set("hole_pitch_mm", "180")),
+        "gearboxes.rack",
+    );
+    plant(
         "a gearbox for a short shaft",
         "inputs/gearboxes.csv",
         first(is("name", "MGL17-G5"), set("shaft_to_mm", "10.5")),
@@ -1156,6 +1179,12 @@ pub fn list() -> Vec<Fault> {
             let to = r["to"].replace("Door=160", "Door=0");
             r.set("to", to);
         }),
+        "motorcell.collisions",
+    );
+    plant(
+        "the cables of the press hang 60 mm lower",
+        "Motors/data/loops.csv",
+        first(is("group", "Press head"), shifted([0.0, 0.0, -60.0])),
         "motorcell.collisions",
     );
     plant(
@@ -1661,6 +1690,12 @@ fn lathe() -> Vec<Fault> {
     plant("screws of the lathe cell 6 mm shorter", screws, every(more("long", -6.0)), "turning.screws");
     plant("nobody screws the turret on", screws, keep(|r| !r["parts"].contains("Turret housing")), "turning.loose");
     plant("the rest stays at the bar", moves, to("Rest=124", "Rest=0"), "turning.collisions");
+    plant(
+        "the bow of cables behind the wheel turns the other way",
+        "Lathe/data/loops.csv",
+        first(is("group", "B"), |r| r.set("shape", r["shape"].replacen("180 180", "180 -180", 1))),
+        "turning.collisions",
+    );
     plant("the bed of the lathe ends early", axes, first(is("axis", "Z"), more("low", 40.0)), "turning.reach");
     plant("a lathe cell half as heavy again", "Lathe/data/on_shelf.csv", every(times("kg", 1.5)), "turning.shelf");
     let bill = "Linear/data/bill.csv";
@@ -2298,7 +2333,7 @@ fn areas(share: Option<(usize, usize)>) -> Vec<String> {
     let Some((k, n)) = share else { return vec![] };
     let mut count: BTreeMap<String, usize> = BTreeMap::new();
     for f in list().iter().chain(&shapes()) {
-        *count.entry(f.notices.split('.').next().unwrap().into()).or_default() += 1;
+        *count.entry(models::area_name(f.notices).into()).or_default() += 1;
     }
     let mut big: Vec<(String, usize)> = count.into_iter().collect();
     big.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
@@ -2319,7 +2354,7 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
     sound.extend(shapes_too.map(|c| (c.id.into(), c.finding(&(c.run)(d)))));
     let mut all = list();
     all.extend(shapes());
-    all.retain(|f| areas.is_empty() || areas.iter().any(|a| f.notices.split('.').next() == Some(a.as_str())));
+    all.retain(|f| areas.is_empty() || areas.iter().any(|a| models::area_name(f.notices) == a));
     let next = std::sync::atomic::AtomicUsize::new(0);
     let one = |f: &Fault| {
         let clock = std::time::Instant::now();
@@ -2331,13 +2366,12 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
                 .find(|r| r.id == f.notices)
                 .expect("a result with that name"),
         };
-        Caught {
-            name: f.name,
-            notices: f.notices,
-            before: sound[f.notices].clone(),
-            after,
-            seconds: clock.elapsed().as_secs_f64(),
+        let seconds = clock.elapsed().as_secs_f64();
+        if seconds > 60.0 {
+            println!("  {seconds:.0} s  {}: {}", f.notices, f.name);
         }
+        let before = sound.get(f.notices).unwrap_or_else(|| panic!("no result {}", f.notices)).clone();
+        Caught { name: f.name, notices: f.notices, before, after, seconds }
     };
     let workers = std::thread::available_parallelism().map_or(2, |n| n.get().min(8));
     let mut got: Vec<(usize, Caught)> = std::thread::scope(|s| {
@@ -2362,9 +2396,9 @@ mod tests {
 
     #[test]
     fn every_fault_is_in_one_share() {
-        let all: Vec<String> = (1..=3).flat_map(|k| areas(Some((k, 3)))).collect();
+        let all: Vec<String> = (1..=4).flat_map(|k| areas(Some((k, 4)))).collect();
         for f in list().iter().chain(&shapes()) {
-            let area = f.notices.split('.').next().unwrap();
+            let area = models::area_name(f.notices);
             assert_eq!(all.iter().filter(|a| *a == area).count(), 1, "{area}");
         }
     }

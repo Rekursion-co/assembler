@@ -1,0 +1,6 @@
+board,pieces,wide_mm,high_mm,thick_mm,material,holes,gaps_m
+bridge_1,1,38.0,9.5,1.6,"FR-4, 35 um copper on one side",0,0.155
+bridge_2,1,38.0,9.5,1.6,"FR-4, 35 um copper on one side",0,0.191
+bridge_3,1,38.0,9.5,1.6,"FR-4, 35 um copper on one side",0,0.191
+bridge_4,1,38.0,9.5,1.6,"FR-4, 35 um copper on one side",0,0.167
+contact,4,36.0,12.0,1.6,"FR-4, 35 um copper on one side",12,0.2

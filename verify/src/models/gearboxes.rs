@@ -2,13 +2,71 @@
 
 use crate::judge::{Finding, Worst, least, most, none, round};
 use crate::models::motion::G;
-use crate::table::{Design, found, num};
+use crate::table::{Design, array, floats, found, num, text};
 
 const SHAFT: f64 = 24.0; // mm, shaft of the 42 mm step motor in front of its flange, inputs/gearboxes.csv says what a gearbox takes
 const RATED: f64 = 0.56; // Nm of the motors CS-42 and CS-42S up to 1,000 rpm
 const DRAG: f64 = 20.0; // N, cables, seals and contacts
 const RACK: f64 = 0.96; // pinion and rack, greased
+const MESH: &str = "Gap between the pitch lines of the travel gear of N01 and its rack";
 const PRESSURE: f64 = 20.0; // degrees, pressure angle of the teeth
+
+/// The travel gear of N01 and its rack: how far the pitch circle stands from the pitch line, and do the threads in the sole plate meet the holes of the rack?
+fn travel(d: &Design) -> Vec<Finding> {
+    let parts = d.json("data/source.json");
+    let part = |name: &str| {
+        let p = array(&parts["N01"]["parts"]).iter().find(|p| text(&p["name"]) == name);
+        let p = p.unwrap_or_else(|| panic!("no {name} in N01"));
+        (floats(&p["centre"]), floats(&p["size"]))
+    };
+    let chosen = d.rows("Parts/choice.csv");
+    let bought = |item: &str| {
+        let r = chosen.iter().find(|r| &r["machine"] == "N01" && &r["item"] == item);
+        r.unwrap_or_else(|| panic!("no choice for {item}"))["part_number"].to_string()
+    };
+    let (racks, gears) = (d.rows("inputs/racks.csv"), d.rows("inputs/pinions.csv"));
+    let (rack_name, gear_name) = (bought("Travel rack"), bought("Travel pinion"));
+    let rack = racks.iter().find(|r| r["name"] == rack_name);
+    let gear = gears.iter().find(|r| r["part_number"] == gear_name);
+    let (Some(rack), Some(gear)) = (rack, gear) else {
+        return vec![most("gearboxes.mesh", MESH, None, "mm", 0.2).note("no sizes of rack or gear")];
+    };
+    let ((rc, rs), (pc, _)) = (part("Travel rack"), part("Travel pinion"));
+    let back = rc[1] - rs[1] / 2.0;
+    let radius = gear.f("module") * gear.f("teeth") / 2.0;
+    let gap = pc[1] - (back + rack.f("pitch_line_mm")) - radius;
+    let mut bad: Vec<String> = vec![];
+    if gap < 0.02 {
+        bad.push(format!("the teeth press on each other, {gap:.2} mm"));
+    }
+    if gear.f("module") != rack.f("module") {
+        bad.push("rack and gear have another module".into());
+    }
+    for (i, k) in [(0, "length_mm"), (1, "high_mm"), (2, "width_mm")] {
+        if (rs[i] - rack.f(k)).abs() > 0.1 {
+            bad.push(format!("the rack is drawn with {} and has {} mm", rs[i], &rack[k]));
+        }
+    }
+    let start = rc[0] - rs[0] / 2.0 + rack.f("first_hole_mm");
+    let holes = d.rows("Units/feeds_holes.csv");
+    let threads: Vec<_> =
+        holes.iter().filter(|h| &h["machine"] == "N01" && h["what"].ends_with("travel rack")).collect();
+    for i in 0..rack.f("holes") as usize {
+        let at = [start + i as f64 * rack.f("hole_pitch_mm"), back + rack.f("hole_over_back_mm")];
+        // a screw M6 in a hole of 7 mm has 0.5 mm to each side
+        if !threads.iter().any(|h| (h.f("x") - at[0]).hypot(h.f("y") - at[1]) < 0.4) {
+            bad.push(format!("no thread below hole {} of the rack", i + 1));
+        }
+    }
+    vec![
+        most("gearboxes.mesh", MESH, round(gap.abs(), 3), "mm", 0.2)
+            .worst(format!("{gear_name} on {rack_name}"))
+            .basis("pitch circle and pitch line of the makers' sheets, places of the design")
+            .note("0.1 mm is drawn. It gives the teeth 0.07 mm of play"),
+        none("gearboxes.rack", "Faults where the travel rack of N01 sits", "faults", &bad, 4)
+            .basis("inputs/racks.csv against the boxes and threads of the design"),
+    ]
+}
 
 pub fn run(d: &Design) -> Vec<Finding> {
     let boxes = d.rows("inputs/gearboxes.csv");
@@ -55,7 +113,8 @@ pub fn run(d: &Design) -> Vec<Finding> {
             bad.push(format!("{axis}: {} takes a shaft of {from} to {to} mm", &b["name"]));
         }
     }
-    vec![
+    let mut out = travel(d);
+    out.extend([
         most("gearboxes.play", "Play of a gearbox at its rack over the play the axis may have", play.value(), "x", 1.0)
             .worst(play.at)
             .basis("play of the maker without load, at the pitch circle of the pinion, inputs/gear_play.csv")
@@ -77,5 +136,6 @@ pub fn run(d: &Design) -> Vec<Finding> {
             4,
         )
         .basis("shaft of 24 mm, range of the maker; a bored plate only for a front whose drawing was read"),
-    ]
+    ]);
+    out
 }

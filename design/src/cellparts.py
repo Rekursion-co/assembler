@@ -14,6 +14,7 @@ import fits
 
 H = pathlib.Path(__file__).resolve().parents[1]
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
+UNITS = ('Linear',)  # our own linear unit, two cells of the first line stand on it
 rd = lambda p: list(csv.DictReader(open(H / p, encoding='utf-8-sig', newline='')))
 N = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if abs(v) > 0.004 else '0'
 
@@ -38,8 +39,8 @@ LENGTHS[8] = (12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100)
 LEAD[8] = 2.5
 SOFT = ('PETG', 'POM', 'PTFE', 'GPO', 'polyurethane')  # a thread in it does not last
 DENSITY = {  # g/cm3
-    'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
-    'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
+    'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'bronze': 8.8, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
+    'plastic with PTFE': 1.6, 'felt': 0.3, 'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
 }  # fmt: skip
 CUT = ('mill', 'bar', 'turn')  # made by taking metal away
 WORDS = {'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'eight': 8, 'ten': 10}
@@ -231,6 +232,8 @@ class Cell:
             for p in P:
                 L = [sorted(((a - q.at[q.k]) * q.w, (b - q.at[q.k]) * q.w)) for a, b in p.spans(q.at, q.k)]
                 q.spans.append([v for v in sorted(L) if v[1] > 0.05 and v[0] < tip - 0.05])
+            if len(P) == 1:  # it closes a slit: the head on one side of it, the thread on the other
+                P, q.spans = P * 2, [q.spans[0][:1], q.spans[0][1:]]
             q.bite = q.head = q.gap = None
             if not q.spans[0]:
                 s.point('screw beside its part', [P[0].name], f'{q.text} does not meet it', 'Move the screw', 1)
@@ -261,7 +264,7 @@ class Cell:
                     else:
                         s.hole('thread', p, q, on(a), on(a + deep), DRILL[q.M], thread=need)
                     prev = q.spans[i - 1]
-                    q.gap = a - prev[-1][1] if prev else None
+                    q.gap = a - prev[-1][1] if prev and len(q.names) > 1 else None
 
     def hole(s, kind, p, q, a, b, d, **k):
         h = Hole(kind, p, q.k, q.w, q.at, a, b, d, q.M, q, **k)
@@ -326,6 +329,8 @@ class Cell:
             return 2 * r, '', ''
         (gap, _), m, ro = best
         how = s.how(p.name, m.name)
+        if hollow and 'retaining ring' in m.material:  # DIN 472: H12 for the groove, the ring springs into it
+            return 2 * r, ' +0.2/0', f'groove for {m.name}'
         if gap > 0.06:
             # a small play is lost if both sizes may be wrong by the general tolerance
             limit = '' if gap > 0.3 else ' +0.1/0' if hollow else ' 0/-0.1'

@@ -1,10 +1,10 @@
 group_of_the_study,breaker_now,what
 D1-F1,D1-F1,stays
-D1-F4,D1-F1,"its supply is left out, its drives hang on the other one"
 D1-F2,D1-F2,stays
 D1-F3,D1-F3,stays
+D1-F4,D1-F4,stays
 D2-F1,D2-F1,stays
 D2-F2,D2-F1,"its supply is left out, its drives hang on the other one"
-D2-F3,D2-F5,"its supply is left out, its drives hang on the other one"
-D2-F5,D2-F5,stays
+D2-F3,D2-F3,stays
 D2-F4,D2-F4,stays
+D2-F5,D2-F4,"its supply is left out, its drives hang on the other one"

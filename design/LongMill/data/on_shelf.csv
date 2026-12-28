@@ -3,13 +3,15 @@ Beam filling,-19.0,1940.0,67.1472
 X rail,-17.0,1856.2,1.9918
 X rail 2,-17.0,1856.2,1.9918
 X cable chain,-20.0,1977.5,0.5
-X drive block,-510.0,1866.0,0.3409
-X motor,-566.5,1844.0,1.2
-X coupling,-516.0,1844.0,0.05
-X screw,-41.5,1844.0,1.4475
-X bearing,-497.0,1844.0,0.021
-X bearing 2,-487.0,1844.0,0.021
-X end block,429.0,1845.5,0.0742
+X drive block,-509.5,1867.0,0.3727
+X motor plate,-536.0,1849.0,0.0933
+X motor,-568.5,1844.0,1.2
+X coupling,-518.0,1844.0,0.05
+X screw,-42.5,1844.0,1.4475
+X bearing,-499.5,1844.0,0.021
+X bearing 2,-491.5,1844.0,0.021
+X bearing cover,-484.8,1845.2,0.0149
+X end block,429.0,1845.5,0.0605
 X end bearing,429.0,1844.0,0.02
 X block 3,-55.0,1847.7,0.3
 X block 4,55.0,1847.7,0.3
@@ -56,8 +58,8 @@ Cylinder lid,0.0,1712.0,0.2199
 Piston,0.0,1712.0,0.1314
 Piston 2,0.0,1712.0,0.1338
 Spindle connections,0.0,1668.7,0.0454
-Spindle clamp,0.0,1712.0,0.8607
-Spindle clamp 2,0.0,1712.0,0.8607
+Spindle clamp,0.0,1706.0,0.8722
+Spindle clamp 2,0.0,1706.0,0.8722
 Chip nozzle,50.5,1712.0,0.1
 Disc arm,-509.5,1806.0,1.0683
 Disc gearbox,-503.0,1642.0,0.25
