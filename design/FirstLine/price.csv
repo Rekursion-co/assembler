@@ -22,7 +22,7 @@ correction,"Bought motors, units and screws taken away with the freight share of
 correction,Terminals of the rails that wait taken away twice,,204.34,204.34,1,line by line in changes.csv
 correction,"Small parts, belts, holders and bands that only a waiting place needs",,-3129.54,-3129.54,141,line by line in changes.csv
 correction,"Whole bars, whole pieces",,294.82,294.82,74,line by line in changes.csv
-correction,Control parts counted again for the circuits of the first line,,-1146.92,-1146.92,37,line by line in changes.csv
+correction,Control parts counted again for the circuits of the first line,,-1081.29,-1081.29,39,line by line in changes.csv
 correction,Every line in cents: the price list has whole dollars,,10.97,10.97,792,line by line in changes.csv
 correction,What no list of the study has: plugs and whole reels for the motor cables of 10 m,,70.28,70.28,7,line by line in changes.csv
-sum,To order: order.csv,149033,144827.28,-4205.72,,"with freight, spares and reserve, in US$"
+sum,To order: order.csv,149033,144892.90,-4140.10,,"with freight, spares and reserve, in US$"

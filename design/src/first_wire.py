@@ -2,7 +2,8 @@
 
 The study wired every place, and its numbers stay: a drive, a terminal, a fuse or a wire has here the number that it has in design/Electrical. What nobody needs yet
 stays an empty place in the cabinet. So an option is wired later without touching what is there.
-Only two things change. Fewer 48 V supplies feed the drives, because three quarters of the motors are gone from some of them, and two groups of breakers go to
+Our own boards have other plugs than the bought ones of the study: first_own.py writes their wires.
+Besides that only two things change. Fewer 48 V supplies feed the drives, because three quarters of the motors are gone from some of them, and two groups of breakers go to
 another phase. The rules for that come from supply.py and cabinets.py."""
 
 import collections as C
@@ -11,6 +12,7 @@ import re
 import types
 
 import cabinets
+import first_own
 import supply
 from first_places import CELLS, H, f, owner, rail_of, rd, say, table, there
 
@@ -36,6 +38,20 @@ def fullest():
         if '.' in r['drive']:
             w[r['breaker']] += f(r['watts'])
     return max(w.values())
+
+
+def makes(P):
+    """{drive: what stands there}. Our own step drive D4 only where no axis of the drive can fall, finding F140. first_order.py buys them by this list."""
+    up = {r['axis'] for r in table('data/axes.csv') if r['dir'] == 'z'}
+    falls = C.defaultdict(bool)
+    out = {}
+    for r in table('Electrical/drives.csv'):
+        if P.waits(owner(r['machine'])):
+            continue
+        u, _, k = r['drive'].partition('.')
+        falls[u] |= r['axis'] in up
+        out[u] = 'A6-EC' if not k else 'CL57E-4A' if falls[u] or not r['motor'].startswith('CS-') else 'D4'
+    return out
 
 
 def groups(P):
@@ -92,13 +108,20 @@ def phases(circuits):
 
 def design(P):
     """All tables of the electric side: a dictionary of lists."""
-    D, new = [], groups(P)
+    D, new, kind = [], groups(P), makes(P)
     for r in rd('Electrical/drives.csv'):
         if not P.rail(owner(r['machine'])):
             continue
         b = new.get(r['breaker'], r['breaker'])
-        D.append(r | dict(breaker=b, breaker_of_the_study=r['breaker'] if b != r['breaker'] else ''))
-    rails = [r for r in rd('Electrical/rails.csv') if P.rail(r['rail'])]
+        D.append(
+            r
+            | dict(
+                breaker=b,
+                breaker_of_the_study=r['breaker'] if b != r['breaker'] else '',
+                board=kind[r['drive'].partition('.')[0]],
+            )
+        )
+    rails = [r | dict(own_board=first_own.on_rail(r['rail'])) for r in rd('Electrical/rails.csv') if P.rail(r['rail'])]
     here = {r['rail'] for r in rails}
     # brakes keep their relay: the study counts them through each cabinet
     relay, n = {}, C.Counter()
@@ -107,6 +130,8 @@ def design(P):
             c = r['drive'][:2]
             relay[r['drive']] = (c, n[c] // RELAYS + 1, n[c] % RELAYS + 1)
             n[c] += 1
+    ours = {u for u, k in kind.items() if k == 'D4'}  # they open their brakes themselves
+    relay = {d: k for d, k in relay.items() if d.partition('.')[0] not in ours}
     used = C.Counter(relay[r['drive']][:2] for r in D if r['drive'] in relay)
     feeds = []
     for r in rd('Electrical/feeds.csv'):
@@ -122,6 +147,8 @@ def design(P):
             drop = 100 * 2 * f(r['length_m']) * 0.0195 * amps / f(r['cable_mm2']) / f(r['volts'])
             r |= dict(carries=f'{k} brakes', load_A=round(amps, 2), drop_pct=round(drop, 2))
         feeds.append(r)
+    T = dict(drives=D, make=kind, own=first_own.units(P, kind))
+    first_own.feeds(P, T, feeds)
     # circuits: what is left on each supply
     circuits = []
     on = C.defaultdict(list)
@@ -152,6 +179,8 @@ def design(P):
             m = sum(q['goes_to'].startswith('rail') for q in on[k])
             b = sum(q['goes_to'].startswith('relay') for q in on[k])
             more = ' and the battery unit' if any(q['feed'] == 'Battery unit' for q in on[k]) else ''
+            d = sum(q['goes_to'].startswith('own drives') for q in on[k])
+            more += f' and the own drives in {d} cabinets' * bool(d)
             what = 'electronics' if k.startswith('P-L') else 'switched loads'
             r['feeds'] = f"{what} of {m} rails{f' and {b} brake boards' if b else ''}{more}, {a:.1f} A"
         elif k == 'P-O1' and 'N09' not in here:
@@ -163,18 +192,20 @@ def design(P):
         r['phase_of_the_study'] = r['phase'] if p != r['phase'] else ''
         r['phase'] = p
     heaters = [r for r in rd('Electrical/heaters.csv') if r['machine'] in here]
-    T = dict(drives=D, rails=rails, feeds=feeds, circuits=circuits, heaters=heaters, relay=relay, groups=new)
-    T['connections'] = connections(P, T)
+    T |= dict(rails=rails, feeds=feeds, circuits=circuits, heaters=heaters, relay=relay, groups=new)
+    T['connections'] = sorted(first_own.wires(P, T, connections(P, T)), key=lambda w: int(w['wire']))
     T['layout'], T['empty'] = layout(P, T)
+    first_own.places(T, T['layout'])
     ends = {(w['from_device'], w['from_terminal']) for w in T['connections']} | {
         (w['to_device'], w['to_terminal']) for w in T['connections']
     }
     alive = {r['feed'] for r in feeds}
-    T['terminals'] = [r for r in rd('Electrical/Cabinets/terminals.csv') if r['feed'] in alive]
+    T['terminals'] = [r for r in rd('Electrical/Cabinets/terminals.csv') if r['feed'] in alive] + first_own.terminals(T)
     T['ends'] = ends
     T['earth'] = earth(P, T)
     T['cables'] = cables(P, T)
     T['heat'] = heat(T)
+    T['own_sensors'] = first_own.sensors(P)
     T['cells'] = cells()
     T['phases'] = sums(T)
     return T
@@ -407,7 +438,10 @@ def cables(P, T):
 
 def heat(T):
     """Warmth in the cabinets, by the rule of cabinets.py."""
-    cabs = [types.SimpleNamespace(name=c, items=[r for r in T['layout'] if r['cabinet'] == c and r['state'] == 'in place']) for c in ('D1', 'D2', 'power')]  # fmt: skip
+    like = lambda r: (
+        r | dict(kind='CL57E-4A') if r['kind'] == 'D4' else r
+    )  # ours loses a little less, electronics/D4/cabinet.csv. Not counted
+    cabs = [types.SimpleNamespace(name=c, items=[like(r) for r in T['layout'] if r['cabinet'] == c and r['state'] == 'in place']) for c in ('D1', 'D2', 'power')]  # fmt: skip
     return with_tables(T, lambda: cabinets.heat(cabs))
 
 
@@ -424,7 +458,7 @@ def with_tables(T, work):
 
 def by_rule(T):
     """The wires as cabinets.py would draw them with fresh numbers: a second way to count them."""
-    fuse = [r for r in T['feeds'] if r['protection'] == 'blade fuse']
+    fuse = [r for r in T['feeds'] if r['protection'] == 'blade fuse' and not r['goes_to'].startswith('own drives')]
     fuse.sort(key=lambda r: ('~' if r['starts_at'] == 'battery unit' else '') + r['starts_at'])
     return with_tables(T, lambda: cabinets.connections(fuse)[0])
 

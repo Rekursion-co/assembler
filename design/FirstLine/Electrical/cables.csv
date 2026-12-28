@@ -301,47 +301,48 @@ C299,power cable 4 x 0.75 mm2,P-L1 and P-S2,rail N19,8.3,electronics and loads t
 C300,power cable 4 x 0.75 mm2,P-L3 and P-S2,rail S-Reference-witness,3.5,electronics and loads that a stop switches off,S-Reference-witness,
 C301,power cable 4 x 0.75 mm2,P-L1 and P-S2,rail S-Utility-witness,4.9,electronics and loads that a stop switches off,S-Utility-witness,
 C302,power cable 2 x 1 mm2,P-S1,relay board 1 in D1,5,14 brakes,cabinets,
-C303,power cable 2 x 1 mm2,P-S2,relay board 2 in D1,5,14 brakes,cabinets,
-C304,power cable 2 x 0.75 mm2,P-S3,relay board 3 in D1,5,11 brakes,cabinets,
+C303,power cable 2 x 1 mm2,P-S2,relay board 2 in D1,5,"11 brakes, and 5 brakes and 28 home switches of our own drives",cabinets,
+C304,power cable 2 x 0.75 mm2,P-S3,relay board 3 in D1,5,9 brakes,cabinets,
 C305,power cable 2 x 1 mm2,P-S3,relay board 1 in D2,5,7 brakes,cabinets,
-C306,power cable 2 x 1 mm2,P-S4,relay board 2 in D2,5,8 brakes,cabinets,
-C307,power cable 2 x 1 mm2,P-S1,relay board 3 in D2,5,11 brakes,cabinets,
-C308,power cable 2 x 0.75 mm2,P-S4,relay board 4 in D2,5,2 brakes,cabinets,
-C309,mains cable 3 x 1.5 mm2,power FB:D1-F1,D1 XM,5,230 V for D1-F1,cabinets,
-C310,mains cable 3 x 1.5 mm2,power FB:D1-F2,D1 XM,5,230 V for D1-F2,cabinets,
-C311,mains cable 3 x 1.5 mm2,power FB:D1-F3,D1 XM,5,230 V for D1-F3,cabinets,
-C312,mains cable 3 x 1.5 mm2,power FB:D1-F4,D1 XM,5,230 V for D1-F4,cabinets,
-C313,mains cable 3 x 1.5 mm2,power FB:D2-F1,D2 XM,5,230 V for D2-F1,cabinets,
-C314,mains cable 3 x 1.5 mm2,power FB:D2-F3,D2 XM,5,230 V for D2-F3,cabinets,
-C315,mains cable 3 x 1.5 mm2,power FB:D2-F4,D2 XM,5,230 V for D2-F4,cabinets,
-C316,mains cable 3 x 1.5 mm2,power FB:D1-S1,D1 XM,5,230 V for D1-S1,cabinets,
-C317,mains cable 3 x 1.5 mm2,power FB:D2-S1,D2 XM,5,230 V for D2-S1,cabinets,
-C318,mains cable 3 x 1.5 mm2,power FB:P-O1,rail N09,7.2,230 V for the oven fan,N09,
-C319,shielded signal cable 6 x 0.25 mm2,power cabinet,B1,8,safety circuit WB1,doors and buttons,"length assumed, as in supply.py"
-C320,shielded signal cable 6 x 0.25 mm2,power cabinet,B2,8,safety circuit WB2,doors and buttons,"length assumed, as in supply.py"
-C321,shielded signal cable 6 x 0.25 mm2,power cabinet,B3,8,safety circuit WB3,doors and buttons,"length assumed, as in supply.py"
-C322,control cable 4 x 0.22 mm2,power cabinet,F1,8,safety circuit WF1,doors and buttons,"length assumed, as in supply.py"
-C323,control cable 4 x 0.22 mm2,power cabinet,F2,8,safety circuit WF2,doors and buttons,"length assumed, as in supply.py"
-C324,control cable 4 x 0.22 mm2,power cabinet,F3,8,safety circuit WF3,doors and buttons,"length assumed, as in supply.py"
-C325,control cable 4 x 0.22 mm2,power cabinet,F4,8,safety circuit WF4,doors and buttons,"length assumed, as in supply.py"
-C326,control cable 4 x 0.22 mm2,power cabinet,H1,8,safety circuit WH1,doors and buttons,"length assumed, as in supply.py"
-C327,control cable 4 x 0.22 mm2,power cabinet,H2,8,safety circuit WH2,doors and buttons,"length assumed, as in supply.py"
-C328,control cable 4 x 0.22 mm2,power cabinet,H3,8,safety circuit WH3,doors and buttons,"length assumed, as in supply.py"
-C329,control cable 4 x 0.22 mm2,power cabinet,OA1,8,safety circuit WOA1,doors and buttons,"length assumed, as in supply.py"
-C330,control cable 4 x 0.22 mm2,power cabinet,OA2,8,safety circuit WOA2,doors and buttons,"length assumed, as in supply.py"
-C331,control cable 4 x 0.22 mm2,power cabinet,OA3,8,safety circuit WOA3,doors and buttons,"length assumed, as in supply.py"
-C332,control cable 4 x 0.22 mm2,power cabinet,OI1,8,safety circuit WOI1,doors and buttons,"length assumed, as in supply.py"
-C333,control cable 4 x 0.22 mm2,power cabinet,OI2,8,safety circuit WOI2,doors and buttons,"length assumed, as in supply.py"
-C334,control cable 4 x 0.22 mm2,power cabinet,OI3,8,safety circuit WOI3,doors and buttons,"length assumed, as in supply.py"
-C335,control cable 4 x 0.22 mm2,power cabinet,R1,8,safety circuit WR1,doors and buttons,"length assumed, as in supply.py"
-C336,control cable 4 x 0.22 mm2,power cabinet,R2,8,safety circuit WR2,doors and buttons,"length assumed, as in supply.py"
-C337,control cable 4 x 0.22 mm2,power cabinet,R3,8,safety circuit WR3,doors and buttons,"length assumed, as in supply.py"
-C338,control cable 4 x 0.22 mm2,power cabinet,S1,8,safety circuit WS1,doors and buttons,"length assumed, as in supply.py"
-C339,control cable 4 x 0.22 mm2,power cabinet,S2,8,safety circuit WS2,doors and buttons,"length assumed, as in supply.py"
-C340,control cable 4 x 0.22 mm2,power cabinet,S3,8,safety circuit WS3,doors and buttons,"length assumed, as in supply.py"
-C341,control cable 4 x 0.22 mm2,power cabinet,S4,8,safety circuit WS4,doors and buttons,"length assumed, as in supply.py"
-C342,control cable 4 x 0.22 mm2,power cabinet,S5,8,safety circuit WS5,doors and buttons,"length assumed, as in supply.py"
-C343,control cable 4 x 0.22 mm2,power cabinet,S6,8,safety circuit WS6,doors and buttons,"length assumed, as in supply.py"
-C344,shielded signal cable 4 x 0.25 mm2,power cabinet,B1,8,safety circuit WY1,doors and buttons,"length assumed, as in supply.py"
-C345,shielded signal cable 4 x 0.25 mm2,power cabinet,B2,8,safety circuit WY2,doors and buttons,"length assumed, as in supply.py"
-C346,shielded signal cable 4 x 0.25 mm2,power cabinet,B3,8,safety circuit WY3,doors and buttons,"length assumed, as in supply.py"
+C306,power cable 2 x 1 mm2,P-S4,relay board 2 in D2,5,"4 brakes, and 8 brakes and 19 home switches of our own drives",cabinets,
+C307,power cable 2 x 1 mm2,P-S1,relay board 3 in D2,5,9 brakes,cabinets,
+C308,power cable 2 x 0.75 mm2,P-L3,own drives in D1,5,electronics of 8 step drives D4,cabinets,
+C309,power cable 2 x 0.75 mm2,P-L3,own drives in D2,5,electronics of 9 step drives D4,cabinets,
+C310,mains cable 3 x 1.5 mm2,power FB:D1-F1,D1 XM,5,230 V for D1-F1,cabinets,
+C311,mains cable 3 x 1.5 mm2,power FB:D1-F2,D1 XM,5,230 V for D1-F2,cabinets,
+C312,mains cable 3 x 1.5 mm2,power FB:D1-F3,D1 XM,5,230 V for D1-F3,cabinets,
+C313,mains cable 3 x 1.5 mm2,power FB:D1-F4,D1 XM,5,230 V for D1-F4,cabinets,
+C314,mains cable 3 x 1.5 mm2,power FB:D2-F1,D2 XM,5,230 V for D2-F1,cabinets,
+C315,mains cable 3 x 1.5 mm2,power FB:D2-F3,D2 XM,5,230 V for D2-F3,cabinets,
+C316,mains cable 3 x 1.5 mm2,power FB:D2-F4,D2 XM,5,230 V for D2-F4,cabinets,
+C317,mains cable 3 x 1.5 mm2,power FB:D1-S1,D1 XM,5,230 V for D1-S1,cabinets,
+C318,mains cable 3 x 1.5 mm2,power FB:D2-S1,D2 XM,5,230 V for D2-S1,cabinets,
+C319,mains cable 3 x 1.5 mm2,power FB:P-O1,rail N09,7.2,230 V for the oven fan,N09,
+C320,shielded signal cable 6 x 0.25 mm2,power cabinet,B1,8,safety circuit WB1,doors and buttons,"length assumed, as in supply.py"
+C321,shielded signal cable 6 x 0.25 mm2,power cabinet,B2,8,safety circuit WB2,doors and buttons,"length assumed, as in supply.py"
+C322,shielded signal cable 6 x 0.25 mm2,power cabinet,B3,8,safety circuit WB3,doors and buttons,"length assumed, as in supply.py"
+C323,control cable 4 x 0.22 mm2,power cabinet,F1,8,safety circuit WF1,doors and buttons,"length assumed, as in supply.py"
+C324,control cable 4 x 0.22 mm2,power cabinet,F2,8,safety circuit WF2,doors and buttons,"length assumed, as in supply.py"
+C325,control cable 4 x 0.22 mm2,power cabinet,F3,8,safety circuit WF3,doors and buttons,"length assumed, as in supply.py"
+C326,control cable 4 x 0.22 mm2,power cabinet,F4,8,safety circuit WF4,doors and buttons,"length assumed, as in supply.py"
+C327,control cable 4 x 0.22 mm2,power cabinet,H1,8,safety circuit WH1,doors and buttons,"length assumed, as in supply.py"
+C328,control cable 4 x 0.22 mm2,power cabinet,H2,8,safety circuit WH2,doors and buttons,"length assumed, as in supply.py"
+C329,control cable 4 x 0.22 mm2,power cabinet,H3,8,safety circuit WH3,doors and buttons,"length assumed, as in supply.py"
+C330,control cable 4 x 0.22 mm2,power cabinet,OA1,8,safety circuit WOA1,doors and buttons,"length assumed, as in supply.py"
+C331,control cable 4 x 0.22 mm2,power cabinet,OA2,8,safety circuit WOA2,doors and buttons,"length assumed, as in supply.py"
+C332,control cable 4 x 0.22 mm2,power cabinet,OA3,8,safety circuit WOA3,doors and buttons,"length assumed, as in supply.py"
+C333,control cable 4 x 0.22 mm2,power cabinet,OI1,8,safety circuit WOI1,doors and buttons,"length assumed, as in supply.py"
+C334,control cable 4 x 0.22 mm2,power cabinet,OI2,8,safety circuit WOI2,doors and buttons,"length assumed, as in supply.py"
+C335,control cable 4 x 0.22 mm2,power cabinet,OI3,8,safety circuit WOI3,doors and buttons,"length assumed, as in supply.py"
+C336,control cable 4 x 0.22 mm2,power cabinet,R1,8,safety circuit WR1,doors and buttons,"length assumed, as in supply.py"
+C337,control cable 4 x 0.22 mm2,power cabinet,R2,8,safety circuit WR2,doors and buttons,"length assumed, as in supply.py"
+C338,control cable 4 x 0.22 mm2,power cabinet,R3,8,safety circuit WR3,doors and buttons,"length assumed, as in supply.py"
+C339,control cable 4 x 0.22 mm2,power cabinet,S1,8,safety circuit WS1,doors and buttons,"length assumed, as in supply.py"
+C340,control cable 4 x 0.22 mm2,power cabinet,S2,8,safety circuit WS2,doors and buttons,"length assumed, as in supply.py"
+C341,control cable 4 x 0.22 mm2,power cabinet,S3,8,safety circuit WS3,doors and buttons,"length assumed, as in supply.py"
+C342,control cable 4 x 0.22 mm2,power cabinet,S4,8,safety circuit WS4,doors and buttons,"length assumed, as in supply.py"
+C343,control cable 4 x 0.22 mm2,power cabinet,S5,8,safety circuit WS5,doors and buttons,"length assumed, as in supply.py"
+C344,control cable 4 x 0.22 mm2,power cabinet,S6,8,safety circuit WS6,doors and buttons,"length assumed, as in supply.py"
+C345,shielded signal cable 4 x 0.25 mm2,power cabinet,B1,8,safety circuit WY1,doors and buttons,"length assumed, as in supply.py"
+C346,shielded signal cable 4 x 0.25 mm2,power cabinet,B2,8,safety circuit WY2,doors and buttons,"length assumed, as in supply.py"
+C347,shielded signal cable 4 x 0.25 mm2,power cabinet,B3,8,safety circuit WY3,doors and buttons,"length assumed, as in supply.py"

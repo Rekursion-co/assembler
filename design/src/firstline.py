@@ -184,7 +184,7 @@ def build(P, out=HOME, days=True):
     X['order_plan.csv'] = G
     X['order_dates.csv'] = dates
     X['trial_order.csv'] = first_order.trial_order(R)
-    for k in ('circuits', 'groups', 'feeds', 'drives', 'rails', 'heaters', 'layout', 'empty', 'connections', 'terminals', 'earth', 'cables', 'heat', 'cells', 'phases'):  # fmt: skip
+    for k in ('circuits', 'groups', 'feeds', 'drives', 'rails', 'heaters', 'layout', 'empty', 'connections', 'terminals', 'earth', 'cables', 'own_sensors', 'heat', 'cells', 'phases'):  # fmt: skip
         v = T[k]
         if k == 'groups':
             v = [dict(group_of_the_study=a, breaker_now=b, what='stays' if a == b else 'its supply is left out, its drives hang on the other one') for a, b in v.items()]  # fmt: skip
@@ -313,6 +313,7 @@ def readme(P, X, fact, out):
         way,
         f"- **Parts that leave the workshop.** No cutter of ours finishes {len(wire)} parts: [wire_shop.csv](Making/wire_shop.csv) says which go to a shop with a wire and which on the first used mill.{plastic} Nobody has quoted yet.",  # fmt: skip
         '- **No used lathe.** The lathe cell takes its place. If trial P21 or P22 fails, ' + up('the list of the whole line', 'design/Parts/to_order.csv') + ' has a used one.',  # fmt: skip
+        f"- **Our own boards have other plugs than the bought ones.** {sum(r['kind'] == 'D4' for r in X['Electrical/layout.csv'])} drives are our D4: [connections.csv]({'Electrical/connections.csv'}) names plug and pins, and says so in the last column. The rails carry our R1 ([rails.csv](Electrical/rails.csv)), and [own_sensors.csv](Electrical/own_sensors.csv) says where each core of our gap sensors and light gates goes. `--check` compares every end with the board that is bought.",  # fmt: skip
         '- **Paths in the lists.** A path with `./` starts in this folder, every other one in `design/`.',
         '- **Circuits of the cells.** ' + ('They stand in [cells.csv](Electrical/cells.csv), with a cabinet of their own.' if not any(r['state'].startswith('open') for r in X['Electrical/cells.csv']) else 'Not there yet for every cell: [cells.csv](Electrical/cells.csv) says which are open.'),  # fmt: skip
         '- **An option more?** `python design/src/firstline.py --with E-Storage --out ../with-storage` writes the same lists with it.',  # fmt: skip

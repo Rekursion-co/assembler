@@ -51,8 +51,11 @@ class Slave:
     rude = False  # set up anew while motors were under power: the real package holds up the program for that time
     quiet = staticmethod(lambda: True)
 
-    def __init__(s, names, place):
+    def __init__(s, names, place, make=None):
         s.names, s.place = names, place  # place: the number written into its memory
+        s.man, s.id = (
+            (0, 0x44340001) if make == 'D4' else (0x4C49, 0x0057)
+        )  # our own drive gives the first pair. The second one is made up
         s.state = INIT
         s.config_func = None
         s.output = b''
@@ -110,8 +113,9 @@ class Slave:
         ]
 
 
-def install(world, line, boot=lambda: 0.0, swapped=()):
-    """world: simhw.World. line: names of the motors of every drive in the order of the cable. boot: s that the drives need after power. swapped: two places exchanged."""
+def install(world, line, boot=lambda: 0.0, swapped=(), number=None, make=None):
+    """world: simhw.World. line: names of the motors of every drive in the order of the cable. boot: s that the drives need after power. swapped: two places exchanged.
+    number and make: name of a drive -> what stands in its memory, and what it is."""
     p = types.ModuleType('pysoem')
     p.NONE_STATE, p.INIT_STATE, p.PREOP_STATE, p.SAFEOP_STATE, p.OP_STATE, p.STATE_ERROR, p.STATE_ACK = (
         0,
@@ -130,7 +134,8 @@ def install(world, line, boot=lambda: 0.0, swapped=()):
         told = staticmethod(lambda names, gap: None)  # a drive let go by its own watchdog
 
         def __init__(s):
-            s.slaves = [Slave(u, i + 1) for i, u in enumerate(line)]
+            no = lambda i, u: (number or {}).get(next(filter(None, u)).partition('.')[0], 0 if number else i + 1)
+            s.slaves = [Slave(u, no(i, u), (make or {}).get(next(filter(None, u)).partition('.')[0])) for i, u in enumerate(line)]  # fmt: skip
             for a, b in [swapped] if swapped else ():
                 s.slaves[a - 1], s.slaves[b - 1] = s.slaves[b - 1], s.slaves[a - 1]
             s.state = INIT

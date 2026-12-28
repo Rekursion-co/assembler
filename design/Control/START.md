@@ -59,13 +59,18 @@ Write rail and slot on the module. The load cell and temperature modules (LC3, T
 
 ## 4. Give every drive its place
 
-The drives carry their place on the cable in their memory, 1 for the first. SOEM comes with a tool for that:
+Each drive carries a number in its memory. `python run.py --drives` lists the drives in the order of the cable, with place, name, number, kind and machines. SOEM comes with a tool that writes the number:
 
 ```sh
-eepromtool eth1 1 -walias 1      # first drive on the cable gets number 1
+eepromtool eth1 1 -walias 1       # place on the cable, then the number from the list
+eepromtool eth1 24 -walias 26     # the first line has no D1-24 and no D1-25, so its 24th drive is D1-26 with number 26
 ```
 
-Switch the drives off and on again afterwards. `run.py` refuses to start if two drives are swapped, and names the places. The order is that of the drive names in `../Electrical/drives.csv`: D1-01, D1-02 and so on.
+The number is the place on the full line of the study, `../Electrical/drives.csv`. The first line has 44 drives of 56, so numbers are left out. When a machine is added later, no other drive changes its number.
+
+Switch the drives off and on again afterwards. `run.py` refuses to start when a drive is missing, too many or in the wrong place, and names it. It also refuses when our own drive D4 stands where the list has a bought one, or the other way round. The program cannot tell one bought drive from another: their numbers are not known yet.
+
+`installed` in `site.json` names the machines that stand there, and `empty_rails` the mounting rails that wait although their machine works (at first N02-D). `python run.py --templates` fills in both for the first line. Change them when you add a machine. A machine with an axis that can fall stays *not ready* when its drive is a D4 (finding F140).
 
 ## 5. One machine on the bench
 

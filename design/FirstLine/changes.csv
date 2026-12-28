@@ -1413,17 +1413,18 @@ correction: terminals of the rails that wait taken away twice,central,"Rails, du
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,P2RFZ-08-E,-1,-7.58,-10.37,only for N15
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,CE09777,-1,-3.17,-4.34,only for N05
 "correction: small parts, belts, holders and bands that only a waiting place needs",order,LED-BAR-28,-6,-35.01,-47.89,"only for C-Offline-controls, C-Receiver-adapter, E-Distribution, N05, S-Dry-exchange, S-Service-cassette"
+correction: control parts counted again for the circuits of the first line,control,"16 channel relay board, 24 V",-1,-5.71,-7.81,supply.py gives 6 for the places that work
 correction: control parts counted again for the circuits of the first line,control,"USB hub 7 ports, 12 V",-3,-95.48,-130.61,supply.py gives 4 for the places that work
 correction: control parts counted again for the circuits of the first line,control,USB active extension 5 m,-3,-30.17,-41.27,supply.py gives 4 for the places that work
 correction: control parts counted again for the circuits of the first line,control,"brake chopper 48 V, 100 W resistor",-1,-141.33,-193.34,"supply.py gives 2 for the places that work: one for each motor supply with a load that gives energy back, see stopping.csv"
 correction: control parts counted again for the circuits of the first line,control,DC breaker 16 A,-2,-17.78,-24.32,supply.py gives 7 for the places that work: one for each motor group
 correction: control parts counted again for the circuits of the first line,control,MCB C10 1P+N,-2,-11.51,-15.75,supply.py gives 16 for the places that work: one before each supply and one for the oven fan
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 1 A,-55,-14.39,-19.69,supply.py gives 65 for the places that work: one spare for two
-correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 2 A,-9,-3.08,-4.21,supply.py gives 15 for the places that work: one spare for two
-correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-4,-1.37,-1.87,supply.py gives 20 for the places that work: one spare for two
+correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 2 A,-6,-2.05,-2.81,supply.py gives 18 for the places that work: one spare for two
+correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 3 A,-6,-2.05,-2.81,supply.py gives 18 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 5 A,-1,-0.34,-0.47,supply.py gives 11 for the places that work: one spare for two
 correction: control parts counted again for the circuits of the first line,control,blade fuse ATO 7.5 A,-2,-0.74,-1.01,supply.py gives 6 for the places that work: one spare for two
-correction: control parts counted again for the circuits of the first line,control,power cable 2 x 0.75 mm2,-19,-13.88,-18.98,"supply.py gives 73 for the places that work: metres, 10 % spare, 31 runs"
+correction: control parts counted again for the circuits of the first line,control,power cable 2 x 0.75 mm2,-13,-9.49,-12.99,"supply.py gives 79 for the places that work: metres, 10 % spare, 32 runs"
 correction: control parts counted again for the circuits of the first line,control,power cable 2 x 2.5 mm2,-9,-15.26,-20.87,"supply.py gives 41 for the places that work: metres, 10 % spare, 6 runs"
 correction: control parts counted again for the circuits of the first line,control,power cable 4 x 0.75 mm2,-3.11,-2.92,-4.00,"supply.py gives 218 for the places that work: metres, 10 % spare, 46 runs"
 correction: control parts counted again for the circuits of the first line,control,power cable 4 x 1 mm2,-7,-26.00,-35.57,"supply.py gives 7 for the places that work: metres, 10 % spare, 1 runs"
@@ -1577,7 +1578,8 @@ correction: control parts counted again for the circuits of the first line,contr
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,washer M5,-3,-0.01,-0.01,"only for E-Conversion, N20"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,band clamp 12 mm,-3,-14.82,-20.27,"only for N06, N15"
 "correction: small parts, belts, holders and bands that only a waiting place needs",slides,toughened epoxy,-3.7,-160.95,-220.18,"only for C-Forge-verification, C-Offline-controls, E-Distribution, E-Linear, E-Metrology, E-Rotary, H-Datum-fixture, H-Finishing, H-Mill-drill, H-Turning, L-Recovery-bench, N05, N06, N15, S-Dry-exchange, S-Service-cassette"
-correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-21.99,-30.08,53 rail terminals fewer in the cabinets
+correction: control parts counted again for the circuits of the first line,central,"Rails, ducts and terminals of the three cabinets",0,-24.48,-33.49,59 rail terminals fewer in the cabinets
+correction: control parts counted again for the circuits of the first line,own boards,rail terminals for the feed of the boards R1,124,51.45,70.38,
 "correction: whole bars, whole pieces",order,MGNR-09-R1200-H-M,0.46,7.06,9.66,whole pieces
 "correction: whole bars, whole pieces",order,SR1-500,0.78,44.30,60.60,whole pieces
 "correction: whole bars, whole pieces",order,EX-19B-PN,0.5,12.97,17.74,whole pieces
