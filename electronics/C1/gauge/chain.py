@@ -585,8 +585,7 @@ def vectors(t):
         talk(now, data)
 
     def beat(now, period, high):
-        if int(b.ms) < 3000:
-            out.append(('p', now, period, high))
+        out.append(('p', now, period, high))
         pulse(now, period, high)
 
     b.card.probe.converted, b.card.shake.answer, b.card.wrist.pulse = converted, answer, beat
@@ -621,6 +620,42 @@ def vectors(t):
     b.fault.clear()
     b.run(900)
     return out
+
+
+def replay(lines):
+    """Gives a fresh card nothing but the table, as core/tests/same.rs does. What the simulation has fed in and not written down shows here."""
+    wrong, faults, first = [], [0, 0, 0], lines[0]
+    c = P.Card(P.Constants([first[1:4], first[4:7], first[7:10]], first[10:13], first[13:16], first[16]))
+    for i, (kind, *v) in enumerate(lines[1:]):
+        if kind == 'c':
+            if c.probe.ask() != tuple(v[2:]):
+                wrong.append(f'line {i}: asks for {c.probe.ask()}')
+            c.probe.converted(*v[:2])
+        elif kind == 'a':
+            if c.shake.next(v[0]) is None:
+                wrong.append(f'line {i}: nothing to ask')
+            c.shake.answer(v[0], bytes.fromhex(v[1][1:]) if v[1] else None)
+        elif kind == 'p':
+            c.wrist.pulse(*v)
+        elif kind == 't':
+            c.tick(*v)
+        elif kind == 'w':
+            if [*c.words(), *c.probe.zero] != v:
+                wrong.append(f'line {i}: registers {c.words()}, and the table has {v[: P.WORDS]}')
+            faults = [a | v[k] for a, k in zip(faults, (9, 12, 13))]
+        elif struct.unpack('>9H', bytes.fromhex(v[1])[3:21]) != tuple(c.words()[:9]):
+            wrong.append(f'line {i}: answer')
+    # open wire, too far and silent have to be in it, or the comparison would prove little
+    if faults[0] & 7 != 7 or not faults[1] & 1 or not faults[2] & 1:
+        wrong.append(f'the table does not show every fault: {faults}')
+    return wrong
+
+
+def check_vectors(t, bad, spoil=lambda v: v):
+    V = spoil(vectors(t))
+    wrong = replay(V)
+    bad += [f'core/tests/same.txt: {w}' for w in wrong[:10]]
+    return V
 
 
 PROCESS = {r['name']: float(r['value']) for r in rows(ROOT / 'design/Gauge/inputs/process.csv')}
@@ -746,7 +781,7 @@ def work(t):
     files['figures.csv'] = table(['what', 'value', 'unit'], [(n, f'{v:.3g}', u) for n, v, u in figures])
     files['faults.csv'] = table(['fault', 'shown_as', 'most_ms', 'seen_after_ms'], check_faults(t, bad))
     bad += wiring(rows(HERE / 'wiring.csv')) + built_in(values)
-    files['core/tests/same.txt'] = '\n'.join(','.join(map(str, r)) for r in vectors(t)) + '\n'
+    files['core/tests/same.txt'] = '\n'.join(','.join(map(str, r)) for r in check_vectors(t, bad)) + '\n'
     files['star.svg'] = St.draw(t.q)
     wrong, sums = price(rows(HERE / 'price.csv'))
     bad += wrong
@@ -839,6 +874,14 @@ def test(t):
 
         return new
 
+    def spoiled(keep):
+        def run():
+            bad = []
+            check_vectors(t, bad, lambda V: [r for r in V if keep(r)])
+            return bad
+
+        return run
+
     few = lambda t, bad: check_touches(t, bad, 3)  # noqa: E731
     one = lambda name: lambda t, bad: check_faults(t, bad, name)  # noqa: E731
     cases = [
@@ -877,6 +920,12 @@ def test(t):
         ('star with arms of 0.5 mm', lambda: thick(t.q)),
         ('arms closer to the stem', numbers(check_star, arm_beside_mm=5.0)),
         ('old constants in the Rust program', lambda: built_in([v + 1 for r in good[0] for v in r] + good[1])),
+        (
+            'pulses after 3 s not written into the table for the Rust program',
+            spoiled(lambda r: r[0] != 'p' or r[1] < 3000),
+        ),
+        ('one conversion missing in the table for the Rust program', spoiled(lambda r: r[:2] != ('c', 1502))),
+        ('one answer of the shake sensor missing in the table', spoiled(lambda r: r[0] != 'a' or r[1] > 20)),
         ('card dearer than in the list', lambda: price([r | dict(each_USD='35') for r in rows(HERE / 'price.csv')])[0]),
         ('cable without a screen beside a motor', numbers(few, hum_uV=100.0)),
     ]

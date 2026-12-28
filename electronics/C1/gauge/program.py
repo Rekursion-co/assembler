@@ -5,6 +5,7 @@ Only whole numbers, and every division rounds down, so both have to agree to the
 
 VERSION = 1
 MARK = 0x4942
+WORDS = 22  # registers that the card shows
 ROUNDS = 32  # of the three arms in one mean: 0.2 s
 BETWEEN = 8  # rounds from one look at a wire to the next
 JUMP = 5_000  # nm: two rounds in a row so far from the mean, and the mean begins again

@@ -21,15 +21,20 @@ fn the_same_numbers_as_the_simulation() {
         known: true,
     };
     let mut c = Card::new(Some(fixed));
-    let (mut looked, mut faults) = (0, [0u16; 3]);
+    let (mut looked, mut faults, mut wrong) = (0, [0u16; 3], Vec::new());
+    let mut same = |i: usize, what: &str, mine: Vec<i64>, table: Vec<i64>| {
+        if mine != table {
+            wrong.push(format!("line {i}: {what}\n  here  {mine:?}\n  table {table:?}"));
+        }
+    };
     for (i, l) in lines.enumerate() {
         let f: Vec<&str> = l.split(',').collect();
         let n = |k: usize| f[k].parse::<i64>().unwrap();
         match f[0] {
             "c" => {
                 let ask = c.probe.ask();
-                let mine = [ask.registers[0].into(), ask.registers[1].into(), i64::from(ask.rest)];
-                assert_eq!(mine, [n(3), n(4), n(5)], "line {i}");
+                let mine = vec![ask.registers[0].into(), ask.registers[1].into(), i64::from(ask.rest)];
+                same(i, "next conversion", mine, vec![n(3), n(4), n(5)]);
                 c.converted(n(1) as u32, n(2) as i32);
             }
             "a" => {
@@ -44,21 +49,28 @@ fn the_same_numbers_as_the_simulation() {
             "p" => c.wrist.pulse(n(1) as u32, n(2) as u32, n(3) as u32),
             "t" => c.tick(n(1) as u32),
             "w" => {
-                let want: Vec<u16> = (1..=WORDS).map(|k| n(k) as u16).collect();
-                assert_eq!(c.words().to_vec(), want, "line {i}: registers");
-                assert_eq!(c.probe.zero.to_vec(), (WORDS + 1..WORDS + 4).map(n).collect::<Vec<_>>(), "line {i}: zero");
-                faults.iter_mut().zip([9, 12, 13]).for_each(|(f, k)| *f |= want[k]);
+                let words = c.words();
+                same(i, "registers", words.map(i64::from).to_vec(), (1..=WORDS).map(n).collect());
+                same(i, "zero", c.probe.zero.to_vec(), (WORDS + 1..WORDS + 4).map(n).collect());
+                faults.iter_mut().zip([9, 12, 13]).for_each(|(f, k)| *f |= words[k]);
                 looked += 1;
             }
             // question of the real driver of the control program, and the answer that it has accepted
             "q" => {
                 let mut out = [0; LONGEST];
                 assert_eq!(frame(&mut c, &bytes(f[1]), &mut out), Then::Answer(f[2].len() / 2), "line {i}");
-                assert_eq!(out[..f[2].len() / 2], bytes(f[2]), "line {i}: answer");
+                let whole = |b: &[u8]| b.iter().map(|x| i64::from(*x)).collect();
+                same(i, "answer", whole(&out[..f[2].len() / 2]), whole(&bytes(f[2])));
             }
             other => panic!("line {i}: {other}"),
         }
     }
+    assert!(
+        wrong.is_empty(),
+        "{} differences, the first ten:\n{}",
+        wrong.len(),
+        wrong[..wrong.len().min(10)].join("\n")
+    );
     assert!(looked > 50, "only {looked} looks at the registers");
     // open wire, too far and silent were in it, or the comparison would prove little
     assert_eq!(faults[0] & 0b111, 0b111);
