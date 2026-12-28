@@ -518,11 +518,21 @@ def work(t, units):
         ]
     if t.cell == 'Gauge':
         # what the cell measures itself with stands in front. Nobody wants it as a piece
-        c = own('Gauge', 'cell')
+        c, B_ = own('Gauge', 'cell'), own('Gauge', 'program').BAR
         plate = f'the first piece, a plate of aluminium of {c.LONG:g} x {c.WIDE:g} x {c.THICK:g} mm with its three holes. Write R on its right long side, near the end that looks to you'
         # minutes of the cell as simulated, those of a person are an assumption. The rings make no chips, so any tray will do
         own_ = [
             ['master rings', 'plate with the master rings', dict(metal='alu'), 3.5, 2.0],
+            [
+                'ground bar',
+                'ground bar',
+                dict(
+                    metal='alu',
+                    part=f'the ground bar of {B_[0]:g} mm, on its narrow side and with its number to the wall,',
+                ),
+                10.0,
+                5.0,
+            ],
             ['first piece', 'largest part', dict(metal='alu', part=plate), 13.0, 15.0],
         ]
         # what it is, how it lies, and its list of moves, which partlists.py looks for
@@ -701,9 +711,10 @@ def stand(t):
         t.wrong(
             f'the arm may go {lie.LOW} mm beside its height, but the ways of Z are only looked at with {how["Z"]} mm'
         )
-    v = t.values
+    v, G = t.values, own('Gauge', 'program')
+    g = [G.masters(), G.bar()]  # what the cell measures itself with
     along = {r['axis']: r['how'] for r in t.how if r['how'] in how}  # one motor moves both
-    return dict(over=c.RING - c.TIP, round=c.BALL, along=along, hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4), wide=round(v['cone_mm'] - v['beside_mm'], 4), aim=v['aim_mm'])  # fmt: skip
+    return dict(over=c.RING - c.TIP, round=c.BALL, along=along, hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4), masters=[p.name for p in g], rings=[[v_, u, d] for u, v_, d in g[0].holes], step=G.STEP, wide=round(v['cone_mm'] - v['beside_mm'], 4), aim=v['aim_mm'])  # fmt: skip
 
 
 def sizes(t):
@@ -714,7 +725,7 @@ def sizes(t):
         k = w.kind(r['tool'])
         if k == 'bore' and not re.fullmatch(r'[\d.]+', r['size']) or k not in ('bore', 'depth', 'flat'):
             continue  # two bores in line have no size of their own
-        out[r['no']] = dict(kind=k, what=r['what'], size=float(r['size'] or 0), low=float(r['lower_mm'] or 0), high=float(r['upper_mm'] or 0), sure=round(math.sqrt(max(w.errors(float(r['size']), s) for s in (True, False)) ** 2 - drift**2) / 1000, 5) if k == 'bore' else 0.0, **(dict(wrong=r['if_wrong']) if k == 'bore' else {}))  # fmt: skip
+        out[r['no']] = dict(kind=k, what=r['what'], size=float(r['size'] or 0), low=float(r['lower_mm'] or 0), high=float(r['upper_mm'] or 0), sure=round(math.sqrt(max(w.errors(float(r['size']), s) for s in (True, False)) ** 2 - drift**2) / 1000, 5) if k == 'bore' else round(math.hypot(t.values['z_um' if k == 'depth' else 'flat_um'], t.values['rough_um']) / 1000, 5), wrong=r['if_wrong'])  # fmt: skip
     return out
 
 

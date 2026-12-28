@@ -8,7 +8,7 @@ Faults are planted here: a stuck signal, a blocked axis, a dead fan, an empty tr
 Not exact physics: times and stiffness are chosen near what the tables say, so that every order has something to wait for.
 """
 
-import bisect, json, math, pathlib, random, re, sys, collections as C
+import bisect, copy, json, math, pathlib, random, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
@@ -20,6 +20,8 @@ STAR, CONE = (0.03, -0.02), (
     0.05,
 )  # mm along X and Y that ball and cone of the gauge cell stand beside their drawn places
 CLOSES = re.compile('takes (it from|the plate)|jaws close')  # moves of the jaws of the gauge cell onto a part
+# what the certificates and the micrometer say about the masters of the gauge cell, and it is true here
+MASTERS = dict(rings={'40': 40.0012, '25': 24.9991, '16': 16.0014}, step=13.004, micro=0.001, bar=0.004)
 HIGH = 0.3  # mm that the ring stands higher over the ball than drawn while nothing presses on it: its stop
 LIES = dict(across=0.08, along=-0.06, askew=0.0004, wide=0.05, long=-0.04, hole=0.03, pad=0.05, low=0.12, tilt=0.0004)
 LAG = 0.012  # s that a drive runs behind
@@ -41,6 +43,7 @@ class CellBus:
             give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()},
             angle={'Wrist angle sensor': [[c, round(wrist(c), 2)] for c in (-90, 0, 90, 180)]},
             place=dict(ball=list(STAR), cone=list(CONE), high=HIGH),
+            masters=copy.deepcopy(MASTERS),
         )
         s.d, s.ref = {}, {}
         s.w = {}
@@ -322,6 +325,12 @@ class World:
             {},
         )  # step -> how much less deep than it should the cone has cut, mm: (least, most). mm over the ring by step, as the list says
         s.temp = dict(Part=21.0, Master=21.0)
+        s.arm, s.wave = (
+            0.012,
+            60.0,
+        )  # mm that the slides of the arm run from straight, up and down, and how long their waves are
+        s.hollow = 0.0, 0.0  # mm that a part is hollow at the side that lies below at first, and at the other one
+        s.deeper = 0.0  # mm that the floors of a part lie deeper than drawn
         s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
@@ -469,10 +478,15 @@ class World:
                     n = max(L[j]['to'], key=lambda n: abs(b[n] - a[n]))
                     way = 1 if b[n] > a[n] else -1
                     d = (way, 0) if n[-1] == 'X' else (0, -way)
+                    h = s.from_hand('ball', b)
                     if n == 'Gauge/Z':
-                        F.append((n, b[n] - s.up(s.from_hand('ball', b)[1]), way, None))
+                        F.append((n, b[n] - s.below(m, j, h, b, w.endswith('floor')), way, None))
                         continue
-                    e = 0.0 if w.endswith('ring') else s.behind(j, 'ball', b, d, w.endswith('hole'))
+                    if w.endswith('ring'):
+                        r = min(s.q['stand']['rings'], key=lambda q: math.dist(q[:2], h))[2]
+                        e = (MASTERS['rings'][f'{r:g}'] - r) / 2
+                    else:
+                        e = s.behind(j, 'ball', b, d, w.endswith('hole'))
                     F.append((n, b[n] + way * e, way, w.endswith('ring')))
                 elif w == 'probe: down':
                     F.append(('Gauge/Z', b['Gauge/Z'], -1, False))
@@ -487,6 +501,14 @@ class World:
                 v = way * (s.true(n) - z) - (s.star[n[-1]] * way + s.size)
             out = max(out, (v, n[-1]))
         return out
+
+    def below(s, m, j, h, at, floor):
+        """mm that the arm goes farther down than drawn until the ball meets this place: how the part hangs, how high its lower side or its floor lies there, and how high the arm runs."""
+        y = s.up(h[1]) + s.arm * (math.sin(at['Gauge/Y'] / s.wave) + 0.7 * math.cos(at['Gauge/X'] / s.wave / 1.25))
+        if m.spec['list'] in s.q['stand']['masters']:  # both are flat, and only the plate has a floor
+            return y + (MASTERS['step'] - s.q['stand']['step']) * floor
+        turned = any(q['what'] == 'turner: jaws close' for q in m.cfg['moves'][m.job][:j])
+        return y + s.hollow[turned] * (1 - min(abs(h[1]) / 40.0, 1.0)) + s.deeper * floor
 
     def up(s, u):
         """mm that the lower side of the real part lies higher than drawn, so far along the hand."""

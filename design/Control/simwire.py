@@ -102,6 +102,7 @@ class Hard:
             give=s.B.cal['give'],
             angle=s.B.cal['angle'],
             place=s.B.cal['place'],
+            masters=s.B.cal['masters'],
             load={d: dict(zero=0.0, full=1000.0 if s.fact[d].get('torque') else SOFT) for d in s.force if d in s.dr},
         )  # fmt: skip
 

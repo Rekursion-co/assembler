@@ -196,6 +196,16 @@ def bent(lows):
     return max(r) - min(r)
 
 
+def plane(lows):
+    """How far the places of one face lie from a plane, the highest to the lowest. However the part hangs, a flat face has 0."""
+    import numpy as np
+
+    A = np.array([[1.0, *q] for q, _ in lows])
+    g = np.array([g for _, g in lows])
+    left = g - A @ np.linalg.lstsq(A, g, rcond=None)[0]
+    return float(left.max() - left.min())
+
+
 def level(lows):
     """(mean, slope along the part, where the mean lies) of what the ball has found at the lower side."""
     m, U = sum(g for _, g in lows) / len(lows), [q[1] for q, _ in lows]
@@ -203,6 +213,28 @@ def level(lows):
     if max(U) - min(U) < SPAN:
         return m, 0.0, u
     return m, sum((q[1] - u) * (g - m) for q, g in lows) / sum((v - u) ** 2 for v in U), u
+
+
+def chart(points):
+    """How far a face or the arm lies from a straight line. points: (place, what the ball has found there). [[place, mm]], by place, the mean where it was twice."""
+    at = {}
+    for z, g in points:
+        at.setdefault(next((k for k in at if abs(k - z) < 0.05), z), []).append(g)
+    L = [(z, sum(g) / len(g)) for z, g in sorted(at.items())]
+    if len(L) < 3:
+        raise Beside(f'{len(L)} places do not show how straight something is')
+    m, u = sum(g for _, g in L) / len(L), sum(z for z, _ in L) / len(L)
+    slope = sum((z - u) * (g - m) for z, g in L) / sum((z - u) ** 2 for z, _ in L)
+    return [[round(z, 3), round(g - m - slope * (z - u), 5)] for z, g in L]
+
+
+def read(chart_, z, more=10.0):
+    """What a chart shows at this place, straight between two of its points and a little beyond its ends. None: farther outside."""
+    if not chart_[0][0] - more <= z <= chart_[-1][0] + more:
+        return None
+    i = min(max(sum(z > q[0] for q in chart_), 1), len(chart_) - 1)
+    (a, p), (b, q) = chart_[i - 1], chart_[i]
+    return p + (q - p) * (z - a) / (b - a)
 
 
 def under(lows, h, high, straight=0.08):
