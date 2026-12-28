@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|---|
 | FB41 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L3 | 1.16 | 0.71 | C10 | R4 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB42 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L3 | 0.58 | 0.47 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
-| FB43 | UHP-500-48: step motors, goes off in a stop | L3 | 2.29 | 0.46 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
+| FB43 | UHP-500-48: step motors, goes off in a stop | L3 | 2.29 | 0.47 | C10 | R4 | 1.5 mm², 0.8 m | K41 and K42 in series |
 
 In front of them stands FB40, C16. Everything is 230 V, 50 Hz, in the [cells cabinet](../../Electrical/Cells). Residual devices: 30 mA, type A.
 
@@ -72,7 +72,7 @@ These signals are not part of the safety circuit. The program reads them before 
 | to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
 |---|---|---|---|---|---|---|---|
 | X | base | 15 | chain 25 x 57, bend 75 | 75.0 | 765 | 48 mm of strap, side +y at 5253 2916 1613 | 38 mm of strap, side +y at 5211 2931 1763 |
-| Y | Z | 8 | chain 18 x 37, bend 55 | 55.0 | 397 | 16 mm of strap, side -z at 5287 2524 1731 | 122 mm of strap, side +z at 5232 2364 1789 |
+| Y | Z | 8 | chain 18 x 37, bend 55 | 55.0 | 397 | 16 mm of strap, side -z at 5288 2561 1731 | 122 mm of strap, side +z at 5233 2401 1790 |
 | Z | X | 12 | loop in spiral wrap | 51.1 | 285 | 33 mm of strap, side +x at 5285 2713 1700 | 7 mm of strap, side +x at 5272 2800 1634 |
 
 A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.

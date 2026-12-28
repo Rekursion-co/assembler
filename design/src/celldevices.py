@@ -204,7 +204,10 @@ def build(name):
     level = [t for t in motors if t not in hang]
     level.sort(key=lambda t: t[0])
     bought = -(-len(hang) // 4)
-    order = hang + level
+    # only the D4 tells its torque, so a motor whose force the program wants to see does not fill up a bought drive
+    force = {r['signal'].removesuffix(' current') for r in rd('Control/cells/signals.csv') if r['cell'] == name and r['kind'] == 'current'}  # fmt: skip
+    fill = [t for t in level if t[0] not in force][: 4 * bought - len(hang)]
+    order = hang + fill + [t for t in level if t not in fill]
     unit = {}
     for n, t in enumerate(order[: 4 * bought]):
         unit[t[0]] = (f'U{n // 4 + 1}', n % 4 + 1, 'CL57E-4A')

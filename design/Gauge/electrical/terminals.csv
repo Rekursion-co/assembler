@@ -1,21 +1,21 @@
 strip,terminal,stands_in,what,wires,use
-F1,1,cells cabinet,fuses of 24 V that stays on,93,24 V for drives
+F1,1,cells cabinet,fuses of 24 V that stays on,94,24 V for drives
 F1,2,cells cabinet,fuses of 24 V that stays on,134 139,24 V for modules
 F1,3,cells cabinet,fuses of 24 V that stays on,202,24 V of Fan drive
 F1,4,cells cabinet,fuses of 24 V that stays on,214,24 V of Air pump motor drive
 F1,5,cells cabinet,fuses of 24 V that stays on,235,24 V for outputs
 F1,6,cells cabinet,fuses of 24 V that stays on,240,24 V for sensors
-F1,bar,cells cabinet,fuses of 24 V that stays on,91,24 V of G1
+F1,bar,cells cabinet,fuses of 24 V that stays on,92,24 V of G1
 F2,1,cells cabinet,fuses of 24 V that a stop cuts,43,24 V for brakes
 F2,2,cells cabinet,fuses of 24 V that a stop cuts,176,24 V of Cutter motor drive
 F2,3,cells cabinet,fuses of 24 V that a stop cuts,189,24 V of Brush motor drive
 F2,4,cells cabinet,fuses of 24 V that a stop cuts,226,24 V for valves
 F2,bar,cells cabinet,fuses of 24 V that a stop cuts,41,24 V of G2
 F3,1,cells cabinet,fuses of 48 V,26,48 V of U1
-F3,2,cells cabinet,fuses of 48 V,88,48 V of U2
+F3,2,cells cabinet,fuses of 48 V,89,48 V of U2
 F3,bar,cells cabinet,fuses of 48 V,24,48 V of G3
 F3,zero 1,cells cabinet,fuses of 48 V,27,"48 V of U1, zero"
-F3,zero 2,cells cabinet,fuses of 48 V,89,"48 V of U2, zero"
+F3,zero 2,cells cabinet,fuses of 48 V,90,"48 V of U2, zero"
 F3,zero bar,cells cabinet,fuses of 48 V,25,zero of G3
 PE,1,cabinet,earth bar in the cabinet of the cell,336,earth
 PE,2,cabinet,earth bar in the cabinet of the cell,337,earth
@@ -29,20 +29,20 @@ PEC,1,cells cabinet,earth bar in the cells cabinet,13,earth
 PEC,2,cells cabinet,earth bar in the cells cabinet,18,earth
 PEC,3,cells cabinet,earth bar in the cells cabinet,23,earth
 PEC,4,cells cabinet,earth bar in the cells cabinet,28,earth
-PEC,5,cells cabinet,earth bar in the cells cabinet,90,earth
+PEC,5,cells cabinet,earth bar in the cells cabinet,91,earth
 PEC,main 4,cells cabinet,earth bar in the cells cabinet,343,earth of the cell
-X home,1,cabinet,"24 V, group  home",107,X home
-X home,2,cabinet,"24 V, group  home",108,X home
-X motor,A+,cabinet,"24 V, group  motor",97,"motor cable of X motor, screened"
-X motor,A-,cabinet,"24 V, group  motor",98,"motor cable of X motor, screened"
-X motor,B+,cabinet,"24 V, group  motor",99,"motor cable of X motor, screened"
-X motor,B-,cabinet,"24 V, group  motor",100,"motor cable of X motor, screened"
-X motor encoder,0 V,cabinet,"24 V, group  motor encoder",102,encoder of X motor
-X motor encoder,5 V,cabinet,"24 V, group  motor encoder",101,encoder of X motor
-X motor encoder,A+,cabinet,"24 V, group  motor encoder",103,encoder of X motor
-X motor encoder,A-,cabinet,"24 V, group  motor encoder",104,encoder of X motor
-X motor encoder,B+,cabinet,"24 V, group  motor encoder",105,encoder of X motor
-X motor encoder,B-,cabinet,"24 V, group  motor encoder",106,encoder of X motor
+X home,1,cabinet,"24 V, group  home",44,X home
+X home,2,cabinet,"24 V, group  home",45,X home
+X motor,A+,cabinet,"24 V, group  motor",31,"motor cable of X motor, screened"
+X motor,A-,cabinet,"24 V, group  motor",32,"motor cable of X motor, screened"
+X motor,B+,cabinet,"24 V, group  motor",33,"motor cable of X motor, screened"
+X motor,B-,cabinet,"24 V, group  motor",34,"motor cable of X motor, screened"
+X motor encoder,0 V,cabinet,"24 V, group  motor encoder",36,encoder of X motor
+X motor encoder,5 V,cabinet,"24 V, group  motor encoder",35,encoder of X motor
+X motor encoder,A+,cabinet,"24 V, group  motor encoder",37,encoder of X motor
+X motor encoder,A-,cabinet,"24 V, group  motor encoder",38,encoder of X motor
+X motor encoder,B+,cabinet,"24 V, group  motor encoder",39,encoder of X motor
+X motor encoder,B-,cabinet,"24 V, group  motor encoder",40,encoder of X motor
 X scale,0 V,cabinet,"24 V, group  scale",162,um
 X scale,5 V,cabinet,"24 V, group  scale",161,um
 X scale,A,cabinet,"24 V, group  scale",163,um
@@ -51,14 +51,15 @@ X scale,Z,cabinet,"24 V, group  scale",165,um
 X0,1,cabinet,zero of 24 V,140 142,zero for modules
 X0C,0,cells cabinet,zero of 24 V in the cells cabinet,308 310 315 317 329 331,coil K41
 X0C,1,cells cabinet,zero of 24 V in the cells cabinet,29 30,inputs see 24 V as on
-X0C,2,cells cabinet,zero of 24 V in the cells cabinet,42 45,zero of G2
-X0C,3,cells cabinet,zero of 24 V in the cells cabinet,48 75,brake of Z motor
-X0C,4,cells cabinet,zero of 24 V in the cells cabinet,92 96,zero of G1
-X0C,5,cells cabinet,zero of 24 V in the cells cabinet,136 140,supply of M1
-X0C,6,cells cabinet,zero of 24 V in the cells cabinet,146 150,supply of M4
-X0C,7,cells cabinet,zero of 24 V in the cells cabinet,154 158,supply of M6
-X0C,8,cells cabinet,zero of 24 V in the cells cabinet,177 190,"24 V of Cutter motor drive, zero"
-X0C,9,cells cabinet,zero of 24 V in the cells cabinet,203 215,"24 V of Fan drive, zero"
+X0C,2,cells cabinet,zero of 24 V in the cells cabinet,42 57,zero of G2
+X0C,3,cells cabinet,zero of 24 V in the cells cabinet,60 75,brake of Z motor
+X0C,4,cells cabinet,zero of 24 V in the cells cabinet,88 93,Turn home
+X0C,5,cells cabinet,zero of 24 V in the cells cabinet,97 136,zero of 24 V
+X0C,6,cells cabinet,zero of 24 V in the cells cabinet,140 146,zero for modules
+X0C,7,cells cabinet,zero of 24 V in the cells cabinet,150 154,supply of M5
+X0C,8,cells cabinet,zero of 24 V in the cells cabinet,158 177,supply of M7
+X0C,9,cells cabinet,zero of 24 V in the cells cabinet,190 203,"24 V of Brush motor drive, zero"
+X0C,10,cells cabinet,zero of 24 V in the cells cabinet,215,"24 V of Air pump motor drive, zero"
 X1C,1,cells cabinet,signals from the field,247 248,C
 X1C,2,cells cabinet,signals from the field,252 253,1 above 1.5 bar
 X1C,3,cells cabinet,signals from the field,255 256,1 while the fan draws air through the cassette
@@ -89,10 +90,10 @@ XA,94,cells cabinet,strip of the safety circuit,328 329,"solenoid of Lock, zero"
 XA,95,cells cabinet,strip of the safety circuit,332 333,reset
 XA,96,cells cabinet,strip of the safety circuit,334 335,reset
 XbrakesC,1,cells cabinet,"24 V, group brakes",43 44,24 V for brakes
-XbrakesC,2,cells cabinet,"24 V, group brakes",49 61,Z home
-XbrakesC,3,cells cabinet,"24 V, group brakes",73 86,Turn home
-XbrakesC,4,cells cabinet,"24 V, group brakes",95,"brakes and home switches, off in a stop"
-XdrivesC,1,cells cabinet,"24 V, group drives",93 94,24 V for drives
+XbrakesC,2,cells cabinet,"24 V, group brakes",56 61,"relay board, off in a stop"
+XbrakesC,3,cells cabinet,"24 V, group brakes",73 86,C home
+XbrakesC,4,cells cabinet,"24 V, group brakes",96,"brakes and home switches, off in a stop"
+XdrivesC,1,cells cabinet,"24 V, group drives",94 95,24 V for drives
 Xmodules,1,cabinet,"24 V, group modules",139 141,24 V for modules
 XmodulesC,1,cells cabinet,"24 V, group modules",134 135,24 V for modules
 XmodulesC,2,cells cabinet,"24 V, group modules",145 149,supply of M4
