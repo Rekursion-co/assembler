@@ -356,7 +356,9 @@ def one_cell(shape, table):
         c = [float(h[q]) for q in 'xyz']
         a, b = (i for i in range(3) if i != k)
         holes.append((k, c[a], c[b], *sorted((c[k], c[k] + way * float(h['depth']))), float(h['dia'])))
-    got = drawn([q[:4] for q in add], [q[:4] for q in cut], holes)
+    # a cell draws the room of a bore a little wider than the bore that is made. The size to make counts, or the ball would stop before the wall
+    made = lambda q: next((h[5] / 2 for h in holes if q[0] == h[0] and abs(2 * q[3] - h[5]) < 0.11 and math.dist([(q[1][i] + q[2][i]) / 2 - lo[i] for i in range(3) if i != q[0]], h[1:3]) < 0.06), q[3])  # noqa: E501, E731  # fmt: skip
+    got = drawn([q[:4] for q in add], [q[:3] + (q[3] if q[0] == 'box' else made(q),) for q in map(tuple, cut)], holes)
     if isinstance(got, Body):
         # the tables name a bore twice, once as a shape and once as a hole to make
         seen = []
