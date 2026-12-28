@@ -63,7 +63,7 @@ flip_s,34,s,"pads take the part, turn it and give it back, from the played moves
 fetch_s,42,s,"out of the first tray and into the second, and the ways between the tools, from the played moves"
 puff_s,6,s,air before measuring
 look_s,3,s,picture from above that finds the part in the tray
-master_um,0.5,um,"one sigma of a master ring with a certificate. Rings of class 4H of ISO 286 are sold with 1 um at two sigma"
+master_um,0.5,um,"one sigma of a bore of the master plate with a certificate that says 1 um or less at two sigma, see ../masterplate. Laboratories offer that for setting rings. For this plate nobody has been asked"
 probe_um,0.25,um,"one sigma of one touch. Makers of strain gauge probes name 0.25 um at two sigma. Ours is not built yet. Trial P24"
 scale_um,0.4,um,"one sigma, error of the glass scale within its lines of 20 um"
 pitch_urad,2,urad,"one sigma, tilt of the carriage that is not the same as with the master. Guess, trial P24"

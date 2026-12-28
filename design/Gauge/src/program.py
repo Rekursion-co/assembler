@@ -368,7 +368,7 @@ def masters():
     """The plate with the rings is a part like any other: gripped by the same jaws, measured at the same place.
     A slot in its side is the master for depths: as deep as the seats of the bearings, so the arm goes the same way there.
     """
-    p = Program('plate with the master rings', 140, 60, 20, 10, [(-50, 0, 40), (0, 0, 25), (40, 0, 16)], 1.1)
+    p = Program('plate with the master rings', 140, 60, 20, 10, [(-43, 0, 40), (0, 0, 25), (40, 0, 16)], 1.1)
     p.what = 'master plate'
     p.do('home', 'load', {'X': 0.0, 'Y': 100.0, 'Z': 0.0, 'C': 0.0, 'Pad': 0.0, 'Turn': 0.0})
     u, v, d = NOTCH
