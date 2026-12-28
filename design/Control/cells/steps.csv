@@ -1,5 +1,6 @@
 cell,unit,job,station,what,act,axis,if,when,do,name,value,low,high,most_s,say
-Gauge,,,start,,,,first,,person,,,,,,"Lay {part} on the first tray, empty the second tray, shut all four hatches"
+Gauge,,(?!plate with).*,start,,,,first,,person,,,,,,"Lay {part} on the first tray, empty the second tray, shut all four hatches"
+Gauge,,plate with .*,start,,,,first,,person,,,,,,"Lay the plate with the master rings on its stand, shut all four hatches"
 Gauge,,,start,,,,,,scales,,,,,,
 Gauge,,,start,,,,,,prove,Cassette code {code},1,,,,
 Gauge,,,start,,,,,,prove,Cassette code {other},0,,,,
@@ -33,6 +34,7 @@ Gauge,,,probe,touches .*,,,,after,wait,the arm comes to rest,settle_s,,,,
 Gauge,,,probe,touches .*,,,,after,touch,Probe body,0.4,0.05,0.9,,
 Gauge,,(?!plate with).*,probe,to the middle,,,,after,measure,bore,tol,,,,
 Gauge,,plate with .*,probe,to the middle,,,,after,ring,ring,tol,,,,
+Gauge,,,turner,jaws close,,,,after,held,,,,,,
 Gauge,,,cutter,over the cone|hole over the cone,,,,before,spin,Cutter motor speed,{rpm},,,,
 Gauge,,,cutter,over the cone|hole over the cone,,,,before,on,Cutter air valve,,,,,
 Gauge,,,cutter,along the .*,,,,before,feed,,{feed},,,,
@@ -42,6 +44,7 @@ Gauge,,,brush,behind the brush,,,,before,spin,Brush motor speed,1500,,,,
 Gauge,,,brush,down along the corner,,,,before,time,,{brush_s},,,,
 Gauge,,,load|probe|turner|cutter,.*,,,,before,spin,Brush motor speed,0,,,,
 Gauge,,,end,,,,,,off,Fan run,,,,,
+Gauge,,(?!plate with).*,end,,,,,,sizes,,,,,,
 Lathe,,,start,,,,,,prove,Tray code {code},1,,,,
 Lathe,,,start,,,,,,prove,Tray code {other},0,,,,
 Lathe,,,start,,,,,,guard,Tray code {code},1,,,,

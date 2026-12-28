@@ -101,6 +101,7 @@ class Hard:
             small={d: cellbus.fitted(a) for d, a in s.per.items() if d in s.act},
             give=s.B.cal['give'],
             angle=s.B.cal['angle'],
+            place=s.B.cal['place'],
             load={d: dict(zero=0.0, full=1000.0 if s.fact[d].get('torque') else SOFT) for d in s.force if d in s.dr},
         )  # fmt: skip
 

@@ -130,7 +130,8 @@
 },
 "coil":"",
 "rules":[
-{"station":"start","if":"first","do":"person","say":"Lay {part} on the first tray, empty the second tray, shut all four hatches"},
+{"job":"(?!plate with).*","station":"start","if":"first","do":"person","say":"Lay {part} on the first tray, empty the second tray, shut all four hatches"},
+{"job":"plate with .*","station":"start","if":"first","do":"person","say":"Lay the plate with the master rings on its stand, shut all four hatches"},
 {"station":"start","do":"scales"},
 {"station":"start","do":"prove","name":"Cassette code {code}","value":"1"},
 {"station":"start","do":"prove","name":"Cassette code {other}","value":"0"},
@@ -164,6 +165,7 @@
 {"station":"probe","what":"touches .*","when":"after","do":"touch","name":"Probe body","value":"0.4","low":"0.05","high":"0.9"},
 {"job":"(?!plate with).*","station":"probe","what":"to the middle","when":"after","do":"measure","name":"bore","value":"tol"},
 {"job":"plate with .*","station":"probe","what":"to the middle","when":"after","do":"ring","name":"ring","value":"tol"},
+{"station":"turner","what":"jaws close","when":"after","do":"held"},
 {"station":"cutter","what":"over the cone|hole over the cone","when":"before","do":"spin","name":"Cutter motor speed","value":"{rpm}"},
 {"station":"cutter","what":"over the cone|hole over the cone","when":"before","do":"on","name":"Cutter air valve"},
 {"station":"cutter","what":"along the .*","when":"before","do":"feed","value":"{feed}"},
@@ -172,7 +174,8 @@
 {"station":"brush","what":"behind the brush","when":"before","do":"spin","name":"Brush motor speed","value":"1500"},
 {"station":"brush","what":"down along the corner","when":"before","do":"time","value":"{brush_s}"},
 {"station":"load|probe|turner|cutter","what":".*","when":"before","do":"spin","name":"Brush motor speed","value":"0"},
-{"station":"end","do":"off","name":"Fan run"}
+{"station":"end","do":"off","name":"Fan run"},
+{"job":"(?!plate with).*","station":"end","do":"sizes"}
 ],
 "links":[
 [".*",{"Gauge/Z":0.0}],
@@ -191,6 +194,8 @@
 "plate with the master rings":[[1,"load","home",{"Gauge/X":0.0,"Gauge/Y":100.0,"Gauge/Z":0.0,"Gauge/C":0.0,"Gauge/Pad":0.0,"Gauge/Turn":0.0},"","","","Gauge"],[2,"load","lies on its stand",{},"make","master plate","0 0 0","Gauge"],[3,"load","lies on its stand",{},"put","master plate","base","Gauge"],[4,"probe","over the part",{"Gauge/X":90.0,"Gauge/Y":100.0,"Gauge/Grip":46.0,"Gauge/C":0.0},"","","","Gauge"],[5,"probe","down",{"Gauge/Z":-125.0},"","","","Gauge"],[6,"probe","takes the plate",{"Gauge/Grip":51.0},"","","","Gauge"],[7,"probe","takes the plate",{},"put","master plate","C","Gauge"],[8,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[9,"probe","away from the wall",{"Gauge/Y":120.0},"","","","Gauge"],[10,"probe","turns the plate",{"Gauge/C":0.0},"","","","Gauge"],[11,"probe","over the ball",{"Gauge/X":0.0,"Gauge/Y":110.0},"","","","Gauge"],[12,"probe","down",{"Gauge/Z":-80.0},"","","","Gauge"],[13,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":129.0},"","","","Gauge"],[14,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":91.0},"","","","Gauge"],[15,"probe","to the middle",{"Gauge/X":0.0,"Gauge/Y":110.0},"","","","Gauge"],[16,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[17,"probe","over the ball",{"Gauge/X":0.0,"Gauge/Y":160.0},"","","","Gauge"],[18,"probe","down",{"Gauge/Z":-80.0},"","","","Gauge"],[19,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":171.5},"","","","Gauge"],[20,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":148.5},"","","","Gauge"],[21,"probe","to the middle",{"Gauge/X":0.0,"Gauge/Y":160.0},"","","","Gauge"],[22,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[23,"probe","over the ball",{"Gauge/X":0.0,"Gauge/Y":200.0},"","","","Gauge"],[24,"probe","down",{"Gauge/Z":-80.0},"","","","Gauge"],[25,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":207.0},"","","","Gauge"],[26,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":193.0},"","","","Gauge"],[27,"probe","to the middle",{"Gauge/X":0.0,"Gauge/Y":200.0},"","","","Gauge"],[28,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[29,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[30,"probe","away from the wall",{"Gauge/Y":120.0},"","","","Gauge"],[31,"probe","turns the plate",{"Gauge/C":90.0},"","","","Gauge"],[32,"probe","over the ball",{"Gauge/X":-50.0,"Gauge/Y":160.0},"","","","Gauge"],[33,"probe","down",{"Gauge/Z":-80.0},"","","","Gauge"],[34,"probe","touches the ring",{"Gauge/X":-50.0,"Gauge/Y":179.0},"","","","Gauge"],[35,"probe","touches the ring",{"Gauge/X":-50.0,"Gauge/Y":141.0},"","","","Gauge"],[36,"probe","to the middle",{"Gauge/X":-50.0,"Gauge/Y":160.0},"","","","Gauge"],[37,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[38,"probe","over the ball",{"Gauge/X":0.0,"Gauge/Y":160.0},"","","","Gauge"],[39,"probe","down",{"Gauge/Z":-80.0},"","","","Gauge"],[40,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":171.5},"","","","Gauge"],[41,"probe","touches the ring",{"Gauge/X":0.0,"Gauge/Y":148.5},"","","","Gauge"],[42,"probe","to the middle",{"Gauge/X":0.0,"Gauge/Y":160.0},"","","","Gauge"],[43,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[44,"probe","over the ball",{"Gauge/X":40.0,"Gauge/Y":160.0},"","","","Gauge"],[45,"probe","down",{"Gauge/Z":-80.0},"","","","Gauge"],[46,"probe","touches the ring",{"Gauge/X":40.0,"Gauge/Y":167.0},"","","","Gauge"],[47,"probe","touches the ring",{"Gauge/X":40.0,"Gauge/Y":153.0},"","","","Gauge"],[48,"probe","to the middle",{"Gauge/X":40.0,"Gauge/Y":160.0},"","","","Gauge"],[49,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"],[50,"probe","away from the wall",{"Gauge/Y":120.0},"","","","Gauge"],[51,"probe","turns the plate",{"Gauge/C":0.0},"","","","Gauge"],[52,"probe","over its stand",{"Gauge/X":90.0,"Gauge/Y":100.0},"","","","Gauge"],[53,"probe","down",{"Gauge/Z":-125.0},"","","","Gauge"],[54,"probe","lies on its stand",{},"put","master plate","base","Gauge"],[55,"probe","lets go",{"Gauge/Grip":46.0},"","","","Gauge"],[56,"probe","up",{"Gauge/Z":-56.0},"","","","Gauge"]]
 },
 "work":[
+["master rings","plate with the master rings",{"metal":"alu"},3.5,2.0],
+["first piece","largest part",{"metal":"alu","part":"the first piece, a plate of aluminium of 320 x 160 x 60 mm with its three holes. Write R on its right long side, near the end that looks to you"},13.0,15.0],
 ["job 22","",{},7.6,5.1],
 ["job 23","",{},7.6,4.6],
 ["job 24","",{},7.6,4.6],
@@ -1614,6 +1619,14 @@
 ["plan S-Reference-witness","",{},0.0,0.0],
 ["plan S-Service-cassette","",{},0.0,0.0]
 ],
+"place":{
+"hand":[5355.0,2560.0],
+"ball":[5355.0,2400.0],
+"cone":[5530.0,2400.0],
+"turn":5802.0,
+"apart":1.7,
+"straight":0.08
+},
 "alone":{
 "Gauge/X":[-26.0,26.0],
 "Gauge/Z":[-26.0,0.0],

@@ -1002,6 +1002,10 @@ class Machine:
                 [s.bus.correct(d, by * a['per_mm']) for d in a['drives']]
                 s.goal[n] = round(s.goal[n] - by, 3)
 
+    def found(s, to, m):
+        """A cell that has touched its part goes to where the part really is."""
+        return to
+
     def _run(s, seq):
         if s.refs is None and s.job != BY_HAND:
             s.phase = 0
@@ -1092,6 +1096,9 @@ class Machine:
             pair = s.aim.axes()  # axes that go to a measured or taught place, or come back from one
             to = {n: s.aim.target(n, plan, s.k) for n in [*m['to'], *(n for n in pair if n not in m['to'])]}
             to = {n: z for n, z in to.items() if n in m['to'] or abs(z - s.goal[n]) > s._near(n)}
+            to = s.found(to, m)
+            if s.latch:
+                return
             for n, z in to.items():
                 a = s.cfg['axes'][n]
                 lo, hi = a['limits']

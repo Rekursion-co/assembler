@@ -211,7 +211,9 @@ class SimModule:
         if fc == 3 and s.kind == 'ENC2' and a + n <= 4:  # made up: its maker has not published a list of its registers
             v = [x for i in range(2) for x in struct.unpack('>HH', struct.pack('>i', round(s.ana(i))))]
             return fc, struct.pack(f'>B{n}H', 2 * n, *v[a : a + n])
-        if fc == 3 and s.kind == 'LC3' and a + n <= 8:  # made up: nobody knows its real registers yet
+        if (
+            fc == 3 and s.kind == 'LC3' and a + n <= 8
+        ):  # made up: nobody knows its real registers yet. Load cells of the 56 machines, no cell has this module
             v = [x for i in range(4) for x in struct.unpack('>HH', struct.pack('>i', round(s.ana(i))))]
             return fc, struct.pack(f'>B{n}H', 2 * n, *v[a : a + n])
         if fc == 4 and s.kind == 'TC1' and a + n <= 2:

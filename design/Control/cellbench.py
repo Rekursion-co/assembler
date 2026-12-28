@@ -2,6 +2,7 @@
 
 python cellbench.py CELL               all parts, on the wires that site.json names. Never yet done on hardware
 python cellbench.py CELL safety force  only these parts again, for example after a repair. What the others have found is kept
+python cellbench.py Gauge first        after the first piece: a person has measured it, and the program learns where cutter and ball really stand
 python cellbench.py --test [Cell]      on simulated drives and modules: sound cells pass, planted faults are found. About a minute and a half with three processes
 
 The program asks, a person looks, measures and answers. It never believes itself: how far something moved, whether it turned and what a gauge shows comes from the person.
@@ -647,9 +648,53 @@ class CellBench(bench.Bench):
             s.has['laser'] = who
 
 
+# --- the first piece of the gauge cell ---
+WIDE = 0.3  # mm, the chamfer of the drawing: cone_mm less beside_mm in design/Gauge/inputs/process.csv
+FAR = 0.4  # mm that cutter or ball may stand beside their places. More is no tolerance but a mistake
+
+
+def first(has, ask, straight):
+    """What a person has measured at the first piece, and what the page says about it. Nothing moves here. The faults, empty when has['place'] is new.
+    A cutter that stands beside its place makes the chamfer wider where the part looks to one side and narrower where it looks to the other.
+    The ball touches both ends from the same side, so its error along Y shows as length. Along X the program sees it by itself.
+    """
+    ask('read_first', 'The part lies in the second tray, turned over. Turn it back so that its R is on the right again and its end near the R looks to you. All chamfers that are asked for now run round the side that lies below. Then Enter')  # fmt: skip
+    say = 'How wide is the chamfer {}, seen along the lower side of the part? A measuring loupe, to 0.05 mm'
+    q = {
+        k: ask('piece', text, k)
+        for k, text in (
+            ('ball', 'The page says about this part: ball beside its place. How many mm, with its sign?'),
+            ('shown', 'The page says about this part: length. How many mm, with its sign?'),
+            ('length', 'Measure its length with a micrometer or a caliper of 0.01 mm. How many mm longer than drawn is it? Shorter: with minus'),
+            ('side near', say.format('at the long side with the R, in the last 50 mm of the end that looks to you')),
+            ('side far', say.format('at the long side with the R, in the last 50 mm of the other end')),
+            ('end near', say.format('at the end that looks to you')),
+            ('end far', say.format('at the other end')),
+        )
+    }  # fmt: skip
+    if None in q.values():
+        return ['a number is missing: nothing was changed']
+    w = {k: v for k, v in q.items() if k[:4] in ('side', 'end ')}
+    bad = [f'chamfer at the {k}: {v:g} mm. The cone does not reach there, or it cuts far too deep: look at its height and at its ring' for k, v in w.items() if not 0.0 < v < 2 * WIDE]  # fmt: skip
+    if not bad and abs(sum(w.values()) / 4 - WIDE) > 0.1 + abs(q['length'] - q['shown']) / 4:
+        bad.append(f'the chamfers are {sum(w.values()) / 4:.2f} mm wide on average and not {WIDE:g}: the ring under the cone stands at the wrong height')  # fmt: skip
+    if abs(w['end near'] - w['end far']) > 2 * straight:
+        bad.append('the chamfers of the two ends differ by more than the program can leave: measure again, or the part has moved in the jaws')  # fmt: skip
+    if bad:
+        return bad
+    old = has.get('place') or dict(ball=(0.0, 0.0), cone=(0.0, 0.0))
+    y = (q['length'] - q['shown']) / 2
+    ball = old['ball'][0] + q['ball'], old['ball'][1] + y
+    cone = old['cone'][0] - (w['side near'] - w['side far']) / 2, old['cone'][1] + y + WIDE - (w['end near'] + w['end far']) / 2  # fmt: skip
+    if max(map(abs, ball + cone)) > FAR:
+        return [f'ball {ball[0]:+.2f} {ball[1]:+.2f}, cutter {cone[0]:+.2f} {cone[1]:+.2f} mm beside their drawn places: that is too much, somebody has to set them']  # fmt: skip
+    has['place'] = dict(ball=[round(v, 4) for v in ball], cone=[round(v, 4) for v in cone], at=STAMP())
+    return []
+
+
 # --- a real person and real wires ---
 YES = 'dead', 'confirm', 'works', 'plug'
-NUMBER = 'volts', 'mark', 'moved', 'where', 'read', 'load', 'level', 'gap', 'gauge', 'block'
+NUMBER = 'piece', 'volts', 'mark', 'moved', 'where', 'read', 'load', 'level', 'gap', 'gauge', 'block'
 
 
 def asking(kind, text, *more):
@@ -1169,6 +1214,13 @@ def main():
     a = sys.argv[1:]
     if '--test' in a:
         return test([c for c in cells.CELLS if c in a] or cells.CELLS)
+    if a == ['Gauge', 'first']:
+        f, has = H / 'bench_Gauge.json', cellbus.bench('Gauge')
+        bad = first(has, asking, cells.load('Gauge')['place']['straight'])
+        if not bad:
+            f.write_text(json.dumps(has, indent=1, ensure_ascii=False), encoding='utf-8')
+        print(*(bad or [f"ball {has['place']['ball']}, cutter {has['place']['cone']} mm beside their drawn places. Cut a second piece and measure it again: all chamfers have to be 0.2 to 0.4 mm"]), sep='\n')  # fmt: skip
+        return 1 if bad else 0
     if not a or a[0] not in cells.CELLS or any(p not in PARTS for p in a[1:]):
         print(__doc__, 'Cells: ' + ', '.join(cells.CELLS), 'Parts: ' + ', '.join(PARTS), sep='\n')
         return 1

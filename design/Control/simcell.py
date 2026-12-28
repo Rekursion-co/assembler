@@ -15,6 +15,11 @@ H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
 import cells, jobs, runtime as R, track, turn
 
+STAR, CONE = (0.03, -0.02), (
+    -0.04,
+    0.05,
+)  # mm along X and Y that ball and cone of the gauge cell stand beside their drawn places
+LIES = dict(across=0.08, along=-0.06, askew=0.0004, wide=0.05, long=-0.04, hole=0.03, pad=0.05)
 LAG = 0.012  # s that a drive runs behind
 ROOM = 25.0
 DELAY = (
@@ -33,6 +38,7 @@ class CellBus:
         s.cal = dict(
             give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()},
             angle={'Wrist angle sensor': [[c, round(wrist(c), 2)] for c in (-90, 0, 90, 180)]},
+            place=dict(ball=list(STAR), cone=list(CONE)),
         )
         s.d, s.ref = {}, {}
         s.w = {}
@@ -294,7 +300,7 @@ class World:
         s.filled = {}
         s.tool = None
         s.hangs = s.table = False
-        s.e = 0.03
+        s.star, s.cone = dict(zip('XY', STAR)), dict(zip('XY', CONE))
         s.size = 0.0
         s.hang = None  # mm before its end at which a way down puts the part on the ball of the probe
         s.felt = C.deque([(-9.0, 0.0)], 50)  # when the push at the ball has changed, and to what
@@ -304,6 +310,11 @@ class World:
         s.wrist = 0.0  # degrees that the wheel of the wrist has slipped
         s.slid = C.defaultdict(float)  # mm that an axis has slipped behind its motor
         s.faces = None, []
+        # how the part lies in the hand: across, along (mm), askew (radians), wide, long (mm more than drawn), hole (mm that its holes stand off along it).
+        # pad: how far the fixed pad stands behind its place
+        s.lies = C.defaultdict(float, LIES)
+        s.sides = {}  # step -> direction in the hand to which the edge that is cut there looks, angle of the wrist
+        s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
@@ -448,7 +459,10 @@ class World:
                 a, b = (m.planned(m.job, j), m.planned(m.job, j + 1)) if w.startswith('probe: ') else ({}, {})
                 if w.startswith('probe: touches'):
                     n = max(L[j]['to'], key=lambda n: abs(b[n] - a[n]))
-                    F.append((n, b[n], 1 if b[n] > a[n] else -1, w.endswith('ring')))
+                    way = 1 if b[n] > a[n] else -1
+                    d = (way, 0) if n[-1] == 'X' else (0, -way)
+                    e = 0.0 if w.endswith('ring') else s.behind(j, 'ball', b, d, w.endswith('hole'))
+                    F.append((n, b[n] + way * e, way, w.endswith('ring')))
                 elif w == 'probe: down':
                     F.append(('Gauge/Z', b['Gauge/Z'], -1, False))
             s.faces = (id(L), i), F
@@ -457,9 +471,53 @@ class World:
             if n == 'Gauge/Z':
                 v = 0.0 if s.hang is None else s.hang - abs(s.z(n) - z)
             else:
-                v = way * (s.true(n) - z) - (s.e * way + s.size)
+                v = way * (s.true(n) - z) - (s.star[n[-1]] * way + s.size)
             out = max(out, (v, n[-1]))
         return out
+
+    def from_hand(s, tool, at):
+        """Place of a tool of the bench in the hand (across, along), and the angle of the hand."""
+        P, c = s.q['place'], math.radians(at['Gauge/C'])
+        x, y = P[tool][0] - P['hand'][0] - at['Gauge/X'], P[tool][1] - P['hand'][1] + at['Gauge/Y']
+        return x * math.cos(c) + y * math.sin(c), y * math.cos(c) - x * math.sin(c)
+
+    def moved(s, j, v, u, hole):
+        """How far this point of the part lies beside its drawn place at step j. The jaws keep the middle, the pads put the end to where they stand."""
+        m, L = s.m('Gauge/X'), s.lies
+        again = [q['what'] for q in m.cfg['moves'][m.job][:j]]
+        dv, du = L['across'], L['long'] / 2 + L['pad'] if 'turner: jaws close' in again else L['along']
+        grow = (0.0, L['hole']) if hole else (L['wide'] / 2 * math.copysign(1, v), L['long'] / 2 * math.copysign(1, u))
+        return dv - L['askew'] * u + grow[0], du + L['askew'] * v + grow[1]
+
+    def behind(s, j, tool, at, d, hole):
+        """How much later the face that looks along d in the room comes to the ball."""
+        c = math.radians(at['Gauge/C'])
+        x, y = s.moved(j, *s.from_hand(tool, at), hole)
+        return -(x * (d[0] * math.cos(c) + d[1] * math.sin(c)) + y * (d[1] * math.cos(c) - d[0] * math.sin(c)))
+
+    def _cone(s, m, L):
+        """How far the cone runs beside its place at the edge of the real part."""
+        w = L[m.k]['what'] if m.moving and m.k < len(L) else L[m.k - 1]['what'] if m.k else ''
+        if m.state != 'RUN' or not w.startswith(('cutter: along', 'cutter: into the hole')):
+            return
+        a = m.planned(m.job, m.k)
+        real = {n: s.true(n) - s.cone[n[-1]] for n in ('Gauge/X', 'Gauge/Y')} | {'Gauge/C': s.z('Gauge/C')}
+        (v, u), (v0, u0) = s.from_hand('cone', real), s.from_hand('cone', a)
+        if w.endswith('hole'):
+            x, y = s.moved(m.k, v0, u0, True)
+            off = math.hypot(v - v0 - x, u - u0 - y)
+        elif m.moving:
+            v1, u1 = s.from_hand('cone', m.planned(m.job, m.k + 1))
+            x, y = s.moved(m.k, v, u, False)
+            off = math.copysign(v - v0 - x, (v - v0 - x) * v0) if abs(u1 - u0) > abs(v1 - v0) else math.copysign(u - u0 - y, (u - u0 - y) * u0)  # fmt: skip
+            s.sides[m.k] = (math.copysign(1, v0), 0.0) if abs(u1 - u0) > abs(v1 - v0) else (0.0, math.copysign(1, u0)), a['Gauge/C']  # fmt: skip
+        else:
+            return
+        k = m.k if m.moving else m.k - 1
+        lo, hi = s.offs.get(k, (off, off))
+        s.offs[k] = min(lo, off), max(hi, off)
+        if abs(off) > 0.15:  # of 0.3 mm
+            s.harm = s.harm or f'the chamfer is spoiled: the cone runs {off:+.2f} mm beside its place at the edge'
 
     def _probe(s):
         v, n = s.push()
@@ -472,6 +530,8 @@ class World:
             s.harm = s.harm or f'the star of the probe is broken: pushed {v:.2f} mm along {n}'
         m = s.m('Gauge/X')
         L = m.cfg['moves'].get(m.job) or ()
+        if L and m.job != R.BY_HAND:
+            s._cone(m, L)
         if abs(s.wrist) > 2 and m.moving and m.k < len(L) and L[m.k]['what'] == 'load: down':
             s.harm = s.harm or 'the jaws hit the part, because the wrist stands askew'
 

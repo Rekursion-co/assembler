@@ -140,6 +140,18 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 
 **The sheet of the motor cell:** when a coil is threaded the page asks for its thickness, 0.32 to 0.38 mm for a sheet of 0.35. Measure with a micrometer at three places, type the middle value and write it on the coil. The program takes as many sheets as make the height of the stack, and the press looks for the stack there. 0.01 mm too much or too little is enough to stop the press at a high stack. If you change the coil and the page did not ask for it, press *A new coil is in*.
 
+**The first piece of the gauge cell:** ball and cutter never stand exactly where the drawing has them. Do this after the bench test, and again after every work on the probe or on the cutter:
+
+1. Give the job *master rings*, then *first piece*: a plate of aluminium of the size that the page names. Write an R on its right long side, near the end that looks to you.
+2. The cell stops before the first cut and says that nobody has measured a first piece. Press *Go on*.
+3. When it is done, note what the page says: length, and ball beside its place. Measure the length of the plate and four chamfers.
+4. `python cellbench.py Gauge first` asks for these seven numbers and writes them down.
+5. Cut a second plate. All chamfers have to be 0.2 to 0.4 mm wide.
+
+From then on the cutter follows the edges that the ball has found. A part that lies more than 0.6 mm or 0.3 degrees beside its place stops the job, and so does a ball that no longer stands where the first piece has found it. *Ways along edges that nobody has touched* in the results means that these chamfers went by the drawing: look at them.
+
+**Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings counts.
+
 **Once a month, at the motor cell:** lay a force gauge with a block of the height of a stack under the press, and then under the joining head. The press has to show about 2,600 N when its switch comes, the joining head about 510 N. Less than 2,400 N or 470 N: change the springs. The program cannot see this, because the switch comes at the same place when a spring has broken or grown tired. Write the numbers down with the date.
 
 **Before the first power,** what `run.py` names:
@@ -148,7 +160,7 @@ python cellbench.py --test       # the bench test below on simulated cells: soun
 2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
 3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
 4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. The bench test measures how far the press goes on until the switch comes. The program subtracts that way and never looks further than 0.4 mm and 1 % of the stack beside the height that it expects.
-5. Input board of the gauge probe: the card C1 with the program c1gauge. `../../electronics/C1/gauge/README.md` says how to set it up. It is simulated, nobody has built it. The glass scales of the gauge cell hang on a counter whose maker has not published its registers: ask him, or find them with `python registers.py`.
+5. Input board of the gauge probe: the card C1 with the program c1gauge. `../../electronics/C1/gauge/README.md` says how to set it up. It is simulated, nobody has built it. The glass scales of the gauge cell and of the lathe hang on a counter (ENC2, see `../<Cell>/electrical/devices.csv`) whose registers are not published: ask the maker before you order it. If you have it already, find them with `python registers.py`. Without them the gauge cell does not start.
 6. The bench test of the cell. It asks one question after the other, and writes what it finds into `bench_<Cell>.json`:
 
 ```sh

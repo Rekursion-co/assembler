@@ -15,7 +15,7 @@ import csv, importlib, io, json, math, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, jobs, loops as cable, turn
+import cells, jobs, lie, loops as cable, turn
 
 D = H.parent
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
@@ -517,7 +517,15 @@ def work(t, units):
             for r in rd(p / 'pallets.csv')
         ]
     if t.cell == 'Gauge':
-        return [
+        # what the cell measures itself with stands in front. Nobody wants it as a piece
+        c = own('Gauge', 'cell')
+        plate = f'the first piece, a plate of aluminium of {c.LONG:g} x {c.WIDE:g} x {c.THICK:g} mm with its three holes. Write R on its right long side, near the end that looks to you'
+        # minutes of the cell as simulated, those of a person are an assumption. The rings make no chips, so any tray will do
+        own_ = [
+            ['master rings', 'plate with the master rings', dict(metal='alu'), 3.5, 2.0],
+            ['first piece', 'largest part', dict(metal='alu', part=plate), 13.0, 15.0],
+        ]
+        return own_ + [
             [
                 f"{r['kind']} {r['name']}",
                 '',
@@ -670,6 +678,22 @@ def own(cell, name):
     return importlib.import_module(name)
 
 
+def place(t):
+    """Where hand, ball and cone of the gauge cell stand, mm in the factory, from the drawing. With them the program knows which face it touches and which edge it follows.
+    turn: x of the line round which the pads turn a part over. apart: how much farther from a face the middle of the cone runs than the ball stands.
+    """
+    c, home = own('Gauge', 'cell'), {r['axis']: float(r['home']) for r in t.axes}
+    if any(home[n] for n in 'XYC'):
+        t.wrong('the gauge cell has another home than 0 on X, Y or C: lie.py counts from there')
+    how = {r['axis']: float(r['creep']) for r in rd(H / 'cells/axes.csv') if r['cell'] == 'Gauge'}
+    if min(how['X'], how['Y']) < lie.SHIFT:
+        t.wrong(
+            f'the cutter may go {lie.SHIFT} mm beside its place, but the ways of X and Y are only looked at with {min(how["X"], how["Y"])} mm'
+        )
+    v = t.values
+    return dict(hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4))  # fmt: skip
+
+
 def mill(t):
     """Where a milling program has its corner, and for each cutter how far it reaches and where it meets the setter."""
     g = own('Mill', 'program')
@@ -760,6 +784,7 @@ def build(t):
         lists=lists,
         work=W,
         **plans,
+        **(dict(place=place(t)) if t.cell == 'Gauge' else {}),
     )
 
 

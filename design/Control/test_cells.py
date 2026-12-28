@@ -12,7 +12,7 @@ import copy, csv, json, math, multiprocessing, pathlib, random, re, sys, tempfil
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import build_cells, cells, jobs, panel, runtime as R, shop, simcell
+import build_cells, cellbench, cells, jobs, lie, panel, runtime as R, shop, simcell
 
 DT = 0.05
 rd = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig', newline='')))
@@ -1165,6 +1165,123 @@ def coils(long):
     return n, bad
 
 
+# --- how the part lies in the hand of the gauge cell ---
+LIE = dict(across=0.0, along=0.0, askew=0.0, wide=0.0, long=0.0, hole=0.0, pad=0.0)
+
+
+def piece(lies, name='bearing block', rig=None, metal='alu'):
+    """(rig, '' or why it stopped, least and most mm that the cone ran farther from an edge than it should)."""
+    rig = rig or Rig('Gauge')
+    rig.w.lies.update(LIE | lies)
+    rig.w.offs, rig.w.sides, rig.S.going = {}, {}, True
+    rig.add('job', dict(list=name, par=dict(metal=metal)))
+    why = rig.run()
+    O = [v for q in rig.w.offs.values() for v in q] or [9.0]
+    return rig, why, (min(O), max(O))
+
+
+def lying(part):
+    """The cutter follows the real edge: parts that lie beside their place, both ways round, and programs that count wrongly, which have to spoil the chamfer here."""
+    bad, n = [], 0
+    aside, touched = lie.aside, cells.Maker.touched
+
+    def swapped(m, r, row):
+        f = touched(m, r, row)
+        return f and f | dict(h=[-f['h'][0], f['h'][1]], n=[-f['n'][0], f['n'][1]])
+
+    if part == 'sound':
+        for lies in (
+            dict(across=0.2, long=0.2), dict(across=-0.2, wide=-0.1), dict(along=0.25, askew=0.001), dict(along=-0.25, askew=-0.001),
+            dict(wide=0.3, hole=-0.1), dict(long=-0.3, hole=0.1),
+        ):  # fmt: skip
+            n += 1
+            rig, why, (lo, hi) = piece(lies)
+            if why or max(-lo, hi) > 0.03:
+                bad.append(f'Gauge, a part with {lies}: {why}, the cone ran {lo:+.3f} to {hi:+.3f} mm beside its place')
+        return n, bad
+    if part == 'first':
+        # nobody knows yet where cutter and ball stand. The cell stops before the first cut, a person lets it go on, measures the piece, and the next one is right
+        n += 3
+        rig, has = Rig('Gauge'), {}
+        rig.B.cal = rig.B.cal | dict(place=None)
+        _, why, _ = piece({}, 'largest part', rig)
+        if 'first piece' not in why:
+            bad.append(f'Gauge, without a first piece: {why or "it cuts"}')
+        rig.go_on()
+        why = rig.run()
+        got = {q['what']: q['off'] for q in rig.S.L[-1]['results']}
+        name, off = {
+            ((1, 0), 0): 'side near',
+            ((1, 0), 180): 'side far',
+            ((0, -1), 0): 'end near',
+            ((0, 1), 180): 'end far',
+        }, {}
+        for k, (n_, c) in sorted(
+            rig.w.sides.items()
+        ):  # the first four of them run round the side that lay below at the start
+            if (n_, round(c)) in name:
+                off.setdefault(name[n_, round(c)], sum(rig.w.offs[k]) / 2)
+        told = dict(ball=got.get('ball beside its place'), shown=got.get('length'), length=0.0) | {k: round((0.3 - v) / 0.05) * 0.05 for k, v in off.items()}  # fmt: skip
+        out = cellbench.first(has, lambda kind, text, *more: told.get(more[0]) if more else None, 0.08)
+        want = dict(ball=simcell.STAR, cone=simcell.CONE)
+        if why or out or any(abs(a - b) > 0.03 for k in want for a, b in zip(has['place'][k], want[k])):
+            bad.append(f'Gauge, first piece: {why} {out} found {has.get("place")}, it is {want}, told {told}')
+        fair = dict(ball=0.0, shown=0.0, length=0.0) | dict.fromkeys(
+            ('side near', 'side far', 'end near', 'end far'), 0.3
+        )
+        for what, more in (
+            ('a chamfer is missing', {'side far': 0.0}),
+            ('a chamfer is twice as wide', {'end near': 0.65}),
+            ('all chamfers are too wide', dict.fromkeys(('side near', 'side far', 'end near', 'end far'), 0.5)),
+            ('one end was measured at the wrong edge', {'end far': 0.55}),
+            ('the length was read 1 mm wrong', {'length': 1.0}),
+            ('the ball stands half a millimetre off', {'ball': 0.5}),
+            ('a number was left out', {'ball': None}),
+        ):  # fmt: skip
+            n += 1
+            old = {}
+            if not cellbench.first(old, lambda kind, text, *more_: (fair | more).get(more_[0]) if more_ else None, 0.08) or old:  # fmt: skip # noqa: B023
+                bad.append(f'Gauge, first piece, not noticed: {what}')
+        rig.B.cal = rig.B.cal | has
+        _, why, (lo, hi) = piece({}, rig=rig)
+        if why or max(-lo, hi) > 0.06:  # the loupe reads to 0.05 mm
+            bad.append(f'Gauge, after the first piece: {why}, the cone ran {lo:+.3f} to {hi:+.3f} mm beside its place')
+        return n, bad
+    try:
+        for what, plant in (
+            ('the correction has the wrong sign', lambda: setattr(lie, 'aside', lambda *a, **k: tuple(-v for v in aside(*a, **k)))),
+            ('nobody corrects anything', lambda: setattr(lie, 'aside', lambda *a, **k: (0.0, 0.0))),
+            ('left and right are swapped', lambda: setattr(cells.Maker, 'touched', swapped)),
+        ):  # fmt: skip
+            for k in (1, -1):
+                n += 1
+                plant()
+                _, why, _ = piece(dict(across=0.17 * k, wide=0.16))
+                lie.aside, cells.Maker.touched = aside, touched
+                if 'chamfer' not in why:
+                    bad.append(
+                        f'Gauge, planted: {what}, the part lies {0.17 * k:+} mm across: {why or "nobody notices"}'
+                    )
+        for lies, word in (
+            (dict(across=0.6), 'Probe body'), (dict(across=-0.6), 'Probe body'), (dict(along=0.6), 'Probe body'), (dict(along=-0.6), 'closer'),
+            (dict(askew=0.0075), 'askew'), (dict(askew=-0.0075), 'askew'),
+        ):  # fmt: skip
+            n += 1
+            _, why, _ = piece(lies)
+            if word not in why:
+                bad.append(f'Gauge, a part with {lies}: {why or "nobody notices"}')
+        n += 2
+        for k in (1, -1):  # somebody has knocked against the probe since the first piece
+            rig = Rig('Gauge')
+            rig.w.star['X'] += 0.08 * k
+            _, why, _ = piece({}, rig=rig)
+            if 'ball no longer' not in why:
+                bad.append(f'Gauge, the ball stands {0.08 * k:+} mm farther along X: {why or "nobody notices"}')
+    finally:
+        lie.aside, cells.Maker.touched = aside, touched
+    return n, bad
+
+
 def ball():
     """What the probe measures in the gauge cell against where the faces really are, with a screw that is 0.012 mm wrong. Then each thing that makes it exact is left out once, and the error has to show."""
     bad, n = [], 0
@@ -1176,7 +1293,8 @@ def ball():
         out = touch(s, r, new)
         w = s.bus.w['Gauge']
         if len(s.marks) > had and s.sig[r['what']]['kind'] == 'ib':
-            worst[0] = max(worst[0], abs(s.marks[-1] - w.e * r['way'] - w.size))
+            w.lies.clear()  # here only the probe counts
+            worst[0] = max(worst[0], abs(s.marks[-1] - w.star[r['axis'][-1]] * r['way'] - w.size))
         return out
 
     def run(name, metal='alu', size=0.0, rig=None):
@@ -1317,6 +1435,8 @@ def work(job):
         out['n'], out['bad'] = coils(long)
     elif what == 'ball':
         out['n'], out['bad'] = ball()
+    elif what.startswith('lying'):
+        out['n'], out['bad'] = lying(what[6:])
     elif what == 'queue':
         n, out['bad'] = queue(cell)
         out['n'], out['text'] = 1, str(n)
@@ -1357,7 +1477,7 @@ def main():
         J += [('Motors', f'runs {l}', long, bool(show)) for l in cells.load('Motors')['played']]
         J += [('Motors', f'full {l}', long, bool(show)) for l in dict.fromkeys(w[1] for w in cells.load('Motors')['work']) if l in cells.load('Motors')['played']]  # fmt: skip
         J += [('Motors', f'several {k}', long, bool(show)) for k in ('stops', 'drops', 'edges')]
-    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names) + [('Gauge', 'ball', long, bool(show))] * ('Gauge' in names)  # fmt: skip
+    J += [(c, 'queue', long, bool(show)) for c in names] + [('Motors', 'coils', long, bool(show))] * ('Motors' in names) + [('Gauge', k, long, bool(show)) for k in ('ball', 'lying sound', 'lying first', 'lying wrong') if 'Gauge' in names]  # fmt: skip
     bad, none, seen = [], C.defaultdict(list), C.defaultdict(set)
     total, blind = 0, set()
     with multiprocessing.get_context('spawn').Pool(3) as pool:
@@ -1377,6 +1497,8 @@ def main():
                 print(
                     f"Gauge: {r['n']} looks at how exactly the probe measures, {len(r['bad'])} wrong ({r['s']:.0f} s)"
                 )
+            elif r['what'].startswith('lying'):
+                print(f"Gauge, parts beside their place, {r['what'][6:]}: {r['n']} looks at the chamfers, {len(r['bad'])} wrong ({r['s']:.0f} s)")  # fmt: skip
             elif r['what'] == 'queue':
                 print(f"{r['cell']}: the list of work {r['text']}")
             else:
