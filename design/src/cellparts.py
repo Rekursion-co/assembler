@@ -287,7 +287,10 @@ class Cell:
 
     def touch(s, p, k, c, r, lo, hi):
         """From and to where a round face of radius r has metal on its outside, and the share of the turn that has it."""
-        z = sorted({v for q in p.add + p.cut for v in (q.min[k], q.max[k]) if lo < v < hi} | {lo, hi})
+        ends = {v for q in p.add + p.cut for v in (q.min[k], q.max[k])}
+        # a pin across a ring only meets metal between the inner and the outer face of the ring
+        ends |= {q.c[k] + v for q in p.add if q.rod and q.inner and q.k != k and not q.lean for v in (-q.inner, q.inner)}
+        z = sorted({v for v in ends if lo < v < hi} | {lo, hi})
         out = []
         i, j = [q for q in range(3) if q != k]
         g = np.radians(np.arange(0, 360, 10) + 3)

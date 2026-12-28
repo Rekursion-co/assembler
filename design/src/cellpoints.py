@@ -148,7 +148,8 @@ def look(cell, R, free, why, solid, fix):
                 3 if hollow else 2,
                 name,
             )
-        if not P[0].bought and q.under < max(1.5, 0.4 * q.M) - 0.01 < P[0].size[q.k]:
+        folded = P[0].make == 'sheet' and q.sink < 0.01  # the head lies on the sheet itself
+        if not P[0].bought and not folded and q.under < max(1.5, 0.4 * q.M) - 0.01 < P[0].size[q.k]:
             add(
                 'too little under the head',
                 q.names,
