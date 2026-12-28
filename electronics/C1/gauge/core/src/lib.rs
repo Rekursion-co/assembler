@@ -28,7 +28,23 @@ pub const WORDS: usize = 22;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Constants {
     /// nm along x, y and z for 65536 steps of each arm
-    pub slope: [[45898, -96776, 50877], [85248, -2875, -82373], [-16536, -16536, -16536]],
+    pub slope: [[i32; 3]; 3],
+    /// how the line bends, nm3 / 2^64
+    pub cubic: [i32; 3],
+    /// steps of each arm with a free ball
+    pub zero: [i32; 3],
+    /// own noise of the shake sensor, square of its steps
+    pub floor: u16,
+    pub address: u16,
+    /// false: the flash was empty and these are the calculated ones
+    pub known: bool,
+}
+
+impl Default for Constants {
+    /// As calculated for the probe on paper, `../constants.csv`. Good enough to see it move, and register 2 says that it is not sound.
+    fn default() -> Self {
+        Constants {
+            slope: [[45898, -96776, 50877], [85248, -2875, -82373], [-16536, -16536, -16536]],
             cubic: [-251416, -250119, -4947817],
             zero: [0; 3],
             floor: 2560,
