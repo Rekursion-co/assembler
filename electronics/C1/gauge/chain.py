@@ -1,7 +1,7 @@
 """The whole chain of the touch probe, calculated: ball, star of three arms, gauges, converter, program of the card, registers, driver of the control computer.
 
 The program of the card runs as its twin in program.py. The driver is the real one, design/Control/cellbus.py.
-python chain.py           works everything out and writes budget.csv, faults.csv, constants.csv, star.svg and core/tests/*.csv
+python chain.py           works everything out and writes budget.csv, figures.csv, faults.csv, constants.csv, star.svg, core/tests/same.csv and the tables in README.md
 python chain.py --check   says whether the saved files are old and whether every limit is met
 python chain.py --test    changes the program, the wiring and the probe in ways that are wrong. Each has to be noticed
 """
@@ -519,6 +519,40 @@ def wiring(W):
     return bad
 
 
+def price(P_):
+    """The price list against that of the card."""
+    card = next(float(r['value']) for r in rows(HERE.parent / 'price.csv') if r['name'] == 'board.each_USD')
+    bad = [] if abs(float(P_[0]['each_USD']) - card) < 0.005 else [f'price.csv: the card costs US${card} now']
+    return bad, {
+        g: sum(float(r['count']) * float(r['each_USD']) for r in P_ if r['group'] == g) for g in ('card', 'probe')
+    }
+
+
+def written(files, sums):
+    """README.md with its three tables put in anew."""
+    text = (HERE / 'README.md').read_text(encoding='utf-8')
+    get = lambda n: list(csv.reader(io.StringIO(files[n])))[1:]  # noqa: E731
+    B = {(a, n): v for a, n, v in get('budget.csv')}
+    names = list(dict.fromkeys(n for _, n in B))
+    parts = {
+        'budget': ['| Part of the error | from the side, um | straight down, um |', '|---|---|---|']
+        + [f'| {n} | {B["side", n]} | {B["down", n]} |' for n in names],
+        'figures': ['| Calculated or simulated | |', '|---|---|']
+        + [f'| {n} | {v} {u} |' for n, v, u in get('figures.csv')],
+        'faults': ['| Planted fault | Shown as | Seen after |', '|---|---|---|']
+        + [f'| {n} | {r} | {s} ms |' for n, r, _, s in get('faults.csv')],
+        'price': ['| | US$ |', '|---|---|']
+        + [
+            f'| the card, its splice and the better cable | {sums["card"]:.2f} |',
+            f'| the probe | {sums["probe"]:.2f} |',
+        ],
+    }
+    for n, lines in parts.items():
+        a, b = text.index(f'<!-- {n} -->') + len(f'<!-- {n} -->'), text.index(f'<!-- end of {n} -->')
+        text = text[:a] + '\n' + '\n'.join(lines) + '\n' + text[b:]
+    return text
+
+
 def vectors(t):
     """Three runs of the program, conversion by conversion, for the test of the Rust program."""
     import modbus
@@ -704,6 +738,9 @@ def work(t):
     bad += wiring(rows(HERE / 'wiring.csv'))
     files['core/tests/same.csv'] = '\n'.join(','.join(map(str, r)) for r in vectors(t)) + '\n'
     files['star.svg'] = St.draw(t.q)
+    wrong, sums = price(rows(HERE / 'price.csv'))
+    bad += wrong
+    files['README.md'] = written(files, sums)
     return bad, files
 
 
@@ -829,6 +866,7 @@ def test(t):
         ('glue that forgets nothing', numbers(check_budget, creep_part=0.002)),
         ('star with arms of 0.5 mm', lambda: thick(t.q)),
         ('arms closer to the stem', numbers(check_star, arm_beside_mm=5.0)),
+        ('card dearer than in the list', lambda: price([r | dict(each_USD='35') for r in rows(HERE / 'price.csv')])[0]),
         ('cable without a screen beside a motor', numbers(few, hum_uV=100.0)),
     ]
     found = 0

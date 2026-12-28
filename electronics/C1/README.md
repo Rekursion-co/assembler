@@ -8,7 +8,7 @@ One board of 160 x 120 mm for the nest of the module N22. It feeds one sensor, t
 
 | | |
 |---|---|
-| Needed | one for each N22 |
+| Needed | one for each N22. The same card with another program is the [input board of the gauge cell](gauge/README.md) |
 | Price | US$70.98 as one of two from a board house, US$17.66 made here (parts and bare board) |
 
 Of the first price US$53 is the fee of the board house for two boards. The lines are in [price.csv](price.csv) and [parts.csv](parts.csv). The two reference cells and the scale are not in it.
@@ -80,5 +80,6 @@ Numbers of two registers have their high half first and are written whole.
 | [made/](made) | Gerber X2, holes, paste, places, nets, results of the board check |
 | [field.csv](field.csv), [big.csv](big.csv), [tests.csv](tests.csv), [loader.json](loader.json), [load_card.csv](load_card.csv) | what N21 needs |
 | `core/` | the program without the chip, tested on a computer |
-| `chip/` | the thin part that knows the chip: `c1` for work, `c1test` for N21. CI builds it |
+| `chip/` | the thin part that knows the chip: `c1` for work, `c1gauge` for the gauge cell, `c1test` for N21. CI builds it |
+| [gauge/](gauge/README.md) | C1 as the input board of the gauge cell: wiring, program, simulation, setting up |
 | [../tools_coil](../tools_coil) | tracks, checks, files, lists, test plan |
