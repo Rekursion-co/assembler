@@ -4,6 +4,7 @@ Every group that moves and carries a device gets a loop from a clamp on it to a 
 shape is a U loop that rolls for a straight way and a bow or a coil round the axis for a turn. In small steps over the whole
 way, both legs and the bend have to stay clear of all bodies, work pieces and the factory beside the cell. What moves with the
 group is looked at where it stands at that moment, all else in every position of every program. Long ways get an energy chain.
+Several groups are worked out at once. A result that lies in the way of an earlier loop is worked out again after it.
 Writes data/loops.csv of each cell, which takes half an hour. The models in verify/ then play every program again with these
 loops in place. --check looks whether each cable that moves still has its loop, --test plants faults in the lists.
 """
@@ -13,8 +14,11 @@ import csv
 import io
 import itertools
 import math
+import os
 import pathlib
+import pickle
 import sys
+import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor
 
@@ -39,6 +43,8 @@ CHAINS = [
     (18, 37, 23, 49, (38, 48, 55)), (18, 50, 23, 62, (38, 48, 55)), (25, 38, 35, 54, (55, 75)), (25, 57, 35, 73, (55, 75)),
     (35, 50, 51, 65, (75, 100)), (35, 75, 51, 90, (75, 100)), (35, 100, 51, 115, (75, 100)),
 ]  # fmt: skip
+FIRST = {'Motors': ('contacts',)}  # groups with a single place, before the others take it
+HANDS = 4  # programs that search at the same time
 KEYS = 'loop group carried_by kind axis low high bend_mm length_mm cables what clamp_moving strap_moving clamp_still strap_still shape state'.split()
 
 
@@ -173,11 +179,11 @@ def watched(job):
 class Seen:
     """Everything as boxes, seen from a group in all recorded positions."""
 
-    def __init__(s, cell, c, H, pool):
+    def __init__(s, cell, c, H, pool, known=None):
         motors = list(dict.fromkeys(r['motor'] for r in cc.rows(cell, 'data/moves.csv')))
         busy = (False, True) if cc.rows(cell, 'data/busy.csv') else (False,)
         s.c, s.ways, s.held, s.known, s.loops = c, {}, {}, {}, []
-        for ways, held in pool.map(watched, [(cell, m, b, H) for m in motors for b in busy]):
+        for ways, held in known or pool.map(watched, [(cell, m, b, H) for m in motors for b in busy]):
             for k, v in ways.items():
                 s.ways.setdefault(k, set()).update(v)
             for k, (b, own, by) in held.items():
@@ -587,65 +593,129 @@ def played(cell, c):
     return {a.group: (max(a.low, ends[i][0] - ROOM), min(a.high, ends[i][1] + ROOM)) for i, a in enumerate(c.axes)}
 
 
-def plan(cell, pool, first=(), eye=None):
+def lay(eye, a, L, make, ends):
+    """The bundles of one group with their places, as the loops in eye.loops allow it."""
+    # one bundle if it fits. Else the thick ones apart from the thin ones, then in halves
+    cut = next((i for i in range(1, len(L)) if L[i][2] > 1.4 * L[i - 1][2]), len(L) // 2)
+    big = [q for q in L if q[1] > 20]
+    rest = [q for q in L if q[1] <= 20]
+    ways = [[L]] if not big else [[rest, big]]
+    if len(L) > 1:
+        ways += [[L[:cut], L[cut:]], [L[::2], L[1::2]], [L[::3], L[1::3], L[2::3]]][: 3 if len(L) > 2 else 1]
+    done, before = [], len(eye.loops)
+    for W in ways:
+        got = []
+        for part in W:
+            kind, r = place(a, part, eye, make, *ends)
+            if kind:
+                eye.loops.append((a.on, list(r['rooms'])))
+            got.append((part, kind, r))
+        del eye.loops[before:]
+        if all(k for _, k, _ in got):
+            return got
+        done = got if len(got) == 1 else done or got
+    return done
+
+
+def base(cell, eye=None, pool=None, known=None):
+    """What a search needs to know of a cell."""
     c = cc.Cell(cell)
     need = riders(cell, c)
     up = {a.group: a for a in c.axes}
     H = sorted({up[g].on for g in need} | set(need) | {'base'})
-    eye = eye or Seen(cell, c, H, pool)
-    eye.loops = []
+    eye = eye or Seen(cell, c, H, pool, known)
     parts = lambda g: [q for b in c.parts if b.group == g and c.make[b.name] != 'buy' for q in boxes(b)]
     make = {g: [np.array(q) for q in parts(g) or eye.solid[g]] for g in H}
-    reach = played(cell, c)
+    return c, need, up, eye, make, played(cell, c)
+
+
+def ready(cell, path):
+    """Start of a searching program: the recorded ways come from a file."""
+    global MINE
+    with open(path, 'rb') as f:
+        MINE = base(cell, known=[pickle.load(f)])
+
+
+def searched(job):
+    g, loops = job
+    c, need, up, eye, make, reach = MINE
+    eye.loops = list(loops)
+    return lay(eye, up[g], need[g], make, reach[g])
+
+
+def crossed(eye, a, done, loops):
+    """Whether loops that were laid later come into the room or the straps of these bundles."""
+    for _, kind, r in done:
+        if not kind:
+            return True
+        y, z = (np.asarray(r[x][2], float).reshape(-1, 2, 3) for x in ('strap_still', 'strap_moving'))
+        for h, B in (a.on, np.concatenate([np.array(r['rooms'], float).reshape(-1, 2, 3), y])), (a.group, z):
+            near = B[:, 0].min(0) - 1, B[:, 1].max(0) + 1
+            for g, X in loops:
+                q = eye.group(h, g, X, near)
+                if (
+                    (np.minimum(q[:, None, 1], B[None, :, 1]) - np.maximum(q[:, None, 0], B[None, :, 0]) > 0)
+                    .all(2)
+                    .any()
+                ):
+                    return True
+    return False
+
+
+def plan(cell, pool, first=None, eye=None):
+    first = FIRST.get(cell, ()) if first is None else first
+    c, need, up, eye, make, reach = base(cell, eye, pool)
+    eye.loops = []
     way = lambda g: 0 if up[g].turns else reach[g][1] - reach[g][0]
-    out = []
-    for g in sorted(need, key=lambda g: (g not in first, -way(g), g)):
-        a, L = up[g], need[g]
-        # one bundle if it fits. Else the thick ones apart from the thin ones, then in halves
-        cut = next((i for i in range(1, len(L)) if L[i][2] > 1.4 * L[i - 1][2]), len(L) // 2)
-        big = [q for q in L if q[1] > 20]
-        rest = [q for q in L if q[1] <= 20]
-        ways = [[L]] if not big else [[rest, big]]
-        if len(L) > 1:
-            ways += [[L[:cut], L[cut:]], [L[::2], L[1::2]], [L[::3], L[1::3], L[2::3]]][: 3 if len(L) > 2 else 1]
-        done = []
-        for W in ways:
-            got = []
-            for part in W:
-                kind, r = place(a, part, eye, make, *reach[g])
-                if kind:
-                    eye.loops.append((a.on, list(r['rooms'])))
-                got.append((part, kind, r))
-            if all(k for _, k, _ in got):
-                done = got
-                break
-            for _, k, _ in got:
-                if k:
-                    eye.loops.pop()
-            done = done or got[:1] if len(got) == 1 else done or got
-        if '--say' in sys.argv:
-            print(f'  {time.time() - START:5.0f} s  {cell} {g} on {a.on}:', '; '.join(f'{len(p)} cables {k or r}' for p, k, r in done), flush=True)  # fmt: skip
-        for n, (part, kind, r) in enumerate(done):
-            row = dict(loop=f'Loop {n + 1} of {g}' if n else f'Loop of {g}', group=g, carried_by=a.on, axis=a.name, cables=len(part), what=', '.join(q[0] for q in part), low=round(reach[g][0], 1), high=round(reach[g][1], 1), bend_mm=round(max(q[2] for q in part), 1))  # fmt: skip
-            if not kind:
-                row['state'] = 'OPEN: ' + r
-                out.append(row)
-                continue
-            spot = lambda x, E: f'{r[x][0]:.0f} mm of strap, side {"-+"[r[x][3] > 0]}{"xyz"[r[x][1]]} at ' + ' '.join(f'{v:.0f}' for v in np.array(E).mean(0))  # fmt: skip
-            row.update(
-                kind=kind, bend_mm=round(float(r['bend']), 1), length_mm=r['length'],
-                clamp_moving=' '.join(f'{v:.1f}' for v in r['moving'].ravel()), clamp_still=' '.join(f'{v:.1f}' for v in r['still'].ravel()),
-                strap_moving=spot('strap_moving', r['strap_moving'][2]), strap_still=spot('strap_still', r['strap_still'][2]),
-                shape=r['shape'], rooms=np.round(np.array(r['rooms'], float), 1),
-            )  # fmt: skip
-            row['state'] = 'free'
-            out.append(row)
+    order = sorted(need, key=lambda g: (g not in first, -way(g), g))
+    out, asked = [], {}
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, 'ways.pkl')
+        with open(path, 'wb') as f:
+            pickle.dump((eye.ways, eye.held), f)
+        with ProcessPoolExecutor(HANDS, initializer=ready, initargs=(cell, path)) as hands:
+            for g in order:
+                a, L = up[g], need[g]
+                if g not in asked and g not in first:  # all others at once, with the loops that lie already
+                    asked = {q: (hands.submit(searched, (q, list(eye.loops))), len(eye.loops)) for q in order if q not in first}  # fmt: skip
+                again = ''
+                if g in asked:
+                    done, n = asked[g][0].result(), asked[g][1]
+                    if crossed(eye, a, done, eye.loops[n:]) and len(eye.loops) > n:
+                        done, again = hands.submit(searched, (g, list(eye.loops))).result(), ', worked out again'
+                else:
+                    done = hands.submit(searched, (g, list(eye.loops))).result()
+                eye.loops += [(a.on, list(r['rooms'])) for _, k, r in done if k]
+                out += lines(cell, a, done, reach[g], again)
     shut = sorted({r['group'] for r in out if r['state'].startswith('OPEN')})
-    if shut and not first:  # another loop may stand in the only place of this one
-        again = plan(cell, pool, shut, eye)
-        if len({r['group'] for r in again if r['state'].startswith('OPEN')}) < len(shut):
-            return again
+    if set(shut) - set(first):  # another loop may stand in the only place of this one
+        more = plan(cell, pool, (*first, *(g for g in shut if g not in first)), eye)
+        if len({r['group'] for r in more if r['state'].startswith('OPEN')}) < len(shut):
+            return more
     return sorted(out, key=lambda r: r['loop'])
+
+
+def lines(cell, a, done, reach, again=''):
+    """Rows of data/loops.csv for the bundles of one group."""
+    g, out = a.group, []
+    if '--say' in sys.argv:
+        print(f'  {time.time() - START:5.0f} s  {cell} {g} on {a.on}:', '; '.join(f'{len(p)} cables {k or r}' for p, k, r in done) + again, flush=True)  # fmt: skip
+    for n, (part, kind, r) in enumerate(done):
+        row = dict(loop=f'Loop {n + 1} of {g}' if n else f'Loop of {g}', group=g, carried_by=a.on, axis=a.name, cables=len(part), what=', '.join(q[0] for q in part), low=round(reach[0], 1), high=round(reach[1], 1), bend_mm=round(max(q[2] for q in part), 1))  # fmt: skip
+        if not kind:
+            row['state'] = 'OPEN: ' + r
+            out.append(row)
+            continue
+        spot = lambda x, E: f'{r[x][0]:.0f} mm of strap, side {"-+"[r[x][3] > 0]}{"xyz"[r[x][1]]} at ' + ' '.join(f'{v:.0f}' for v in np.array(E).mean(0))  # fmt: skip
+        row.update(
+            kind=kind, bend_mm=round(float(r['bend']), 1), length_mm=r['length'],
+            clamp_moving=' '.join(f'{v:.1f}' for v in r['moving'].ravel()), clamp_still=' '.join(f'{v:.1f}' for v in r['still'].ravel()),
+            strap_moving=spot('strap_moving', r['strap_moving'][2]), strap_still=spot('strap_still', r['strap_still'][2]),
+            shape=r['shape'], rooms=np.round(np.array(r['rooms'], float), 1),
+        )  # fmt: skip
+        row['state'] = 'free'
+        out.append(row)
+    return out
 
 
 def faults(cell, c, need, R, reach):
