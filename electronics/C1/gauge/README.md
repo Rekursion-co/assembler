@@ -26,7 +26,7 @@ The sizes are assumptions of this folder, in [inputs.csv](inputs.csv): spring st
 - **The arms do not point at the stem.** They pass it at 7 mm. Arms that point at the stem can be 10 mm long and have to stretch when the ball is pushed down: 34 N at 0.4 mm instead of 3 N, and the steel reaches its limit at 0.46 mm. With arms beside the stem the hub turns a little instead.
 - Star and rim are one sheet. The rim lies between two rings of 1.5 mm, held by six screws M3. The hub is glued between two plates of the same thickness.
 - Two more gauges sit on a strip of the same sheet that is held at one end only (dashed). Nothing bends it. It lies in the body, 9 mm below the star.
-- **The floor of the body is the stop.** It ends every push straight down at 0.95 mm. There the steel reaches 1000 N/mm2. From the side a corner of the hub meets the same floor when the ball has gone 3.8 mm.
+- **The floor of the body is the stop.** It ends every push straight down at 0.95 mm. There the steel reaches 1000 N/mm2. The control program allows 0.9 mm. From the side a corner of the hub meets the same floor when the ball has gone 3.8 mm.
 - The arms do not touch the cover above them. Chips and drops fall on a cap of 12 mm that turns with the stem, 1.2 mm above the cover. **It keeps splashes off, it is not tight.**
 
 ## Making the probe
@@ -117,7 +117,7 @@ The card is not the limit, the glue is. That line is an assumption of 0.02 % of 
 
 ### Is it fast enough?
 
-The last 3 mm before a touch are slow. When a part stands too close, the ball meets it at up to 12 mm/s, and the axis needs 0.25 mm to stop. The card shows the touch in time. **But today nobody looks at it on the way:** the control program reads the probe only after the move has ended. A part that hangs 1 mm too low would press the ball down by 1.4 mm. The stop saves the star from 0.95 mm on, not the stylus.
+The last 3 mm before a touch are slow. When a part stands too close, the ball meets it at up to 12 mm/s, and the axis needs 0.25 mm to stop. The card shows the touch in time, and the control program watches it on every way to a part (`design/Control`): the axis stops at once. Simulated with real frames, a part that hangs too low pushes the ball by 0.67 mm at most. Without that watching 1 mm too low would press it down by 1.4 mm and break the star.
 
 ## Wiring
 
