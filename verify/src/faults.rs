@@ -1909,7 +1909,7 @@ fn gauge() -> Vec<Fault> {
         every(times("cell_s", 0.9)),
         "gauging.list",
     );
-    plant("a gauge cell that stands still most of the time", process, value("ready", 0.3), "gauging.time");
+    plant("a gauge cell that stands still most of the time", process, value("ready", 0.2), "gauging.time");
     plant(
         "rings, drives and control at twice the price",
         "Gauge/inputs/more.csv",

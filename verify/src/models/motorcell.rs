@@ -412,7 +412,7 @@ pub struct Axis {
     pub high: f64,
     home: f64,
     pub speed: f64,
-    accel: f64,
+    pub accel: f64,
     pub row: Row,
 }
 
@@ -594,7 +594,7 @@ impl Cell {
     }
 
     /// Values of a line such as `Wind Z=12;Wind X=3`, by the number of the axis.
-    fn values(&self, text: &str) -> Vec<(usize, f64)> {
+    pub fn values(&self, text: &str) -> Vec<(usize, f64)> {
         text.split(';').filter_map(|q| q.split_once('=')).map(|(k, v)| (self.axis(k), num(v))).collect()
     }
 }
@@ -605,8 +605,13 @@ fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
-    let fits =
-        |n: &str, rule: &str| rule == "*" || n == rule || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '));
+    // a name stands for all names that begin with it, with = before it for this one body only
+    let fits = |n: &str, rule: &str| {
+        rule == "*"
+            || n == rule
+            || rule.strip_prefix('=') == Some(n)
+            || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '))
+    };
     list.iter().any(|(p, q)| (fits(a, p) && fits(b, q)) || (fits(b, p) && fits(a, q)))
 }
 

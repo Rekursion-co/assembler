@@ -5,13 +5,14 @@ run() { n=$1; shift; a=$SECONDS; "$@" > "$L/$n.log" 2>&1; r=$?; echo "$r $n $((S
 run around python -B Motors/src/around.py                                            # what stands beside the motor cell
 run pallet python -B Mill/src/pallet.py
 for c in Motors Mill Lathe Gauge; do run "$c" python -B $c/src/cell.py; run "$c-moves" python -B $c/src/program.py; done # parts, screws and axes of the cell, then its moves
-run frame python -B src/lightframe.py                                                # shelves for the weights of today
+run frame python -B src/frame.py --draw; run modes python -B src/framemodes.py; run cutlist python -B src/cutlist.py   # shelves for the weights of today, and how they shake
 run turned python -B Lathe/src/turned.py                                             # a list of moves for each turned part, those of the cells too
 run loops python -B src/cellloops.py --check                                         # room for the cables that move. A fault: python -B src/cellloops.py CELL "--only=GROUP" --say
 run wires python -B src/cellwires.py; run wiring python -B ../evals/cellwiring.py     # devices, wires, terminals, cabinet
 run safety python -B ../evals/cellsafety.py --write                                  # every single fault of the safety circuit
 run control python -B Control/build_cells.py; run ways python -B Control/build_cells.py --ways
 run sheets python -B src/cellsheets.py; run sheetcheck python -B src/cellsheetcheck.py # drawings, screws, order of assembly, points for the workshop
+run schedule python -B src/schedule.py; run late python -B src/late_additions.py; run simulation "${FREECAD_PYTHON:-/c/Program Files/FreeCAD 26.3/bin/python.exe}" -B ../simulation/export.py   # the plan of the line, and the film of it. The film needs the solids of rebuild.sh
 run lathework python -B Lathe/src/work.py; run gaugework python -B Gauge/src/work.py; run millshop python -B Mill/src/shop.py
 run cost python -B src/cost.py; run buying python -B src/buying.py; run sourced python -B ../tools/sourced.py
 run plan cargo run --release --locked --manifest-path ../Cargo.toml -- price              # writes planning/price_plan.csv
