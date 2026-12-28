@@ -87,9 +87,7 @@ def counted():
             ids, more[:n] = more[:n], []
         ids = ids[:n]
         if r['takes'] == 'no':
-            reach += [
-                dict(kind='job', name=i, cell_s='', hand_s=round(hand[i], 1), takes='no', minutes='') for i in ids
-            ]
+            reach += [dict(kind='job', name=i, cell_s='', hand_s=round(hand[i], 1), takes='no', minutes='', part=r['part'], list='') for i in ids]  # fmt: skip
             continue
         lines = [asked[i] for i in r['inspected'].split()]
         minutes = sum(float(q['minutes']) for q in lines)
@@ -107,6 +105,8 @@ def counted():
                 hand_s=round(hand[i], 1),
                 takes='yes' if takes else 'no',
                 minutes='',
+                part=r['part'],
+                list=r['list'],
             )
             for i in ids
         ]
@@ -158,11 +158,10 @@ def write(name, out):
 def main():
     reach, sums, sizes = counted()
     for m in sorted({q[0] for q in sizes}):
-        reach.append(dict(kind='plan', name=m, cell_s='', hand_s='', takes='yes', minutes=round(sum(q[1] for q in sizes if q[0] == m), 1)))  # fmt: skip
+        reach.append(dict(kind='plan', name=m, cell_s='', hand_s='', takes='yes', minutes=round(sum(q[1] for q in sizes if q[0] == m), 1), part='', list=''))  # fmt: skip
     n, k = sums['pieces'], len(sizes)
-    ring = (
-        P['touch_s'] * P['touches']
-    )  # its part of a visit to the rings. The touches of the part itself are in its list
+    # its part of a visit to the rings. The touches of the part itself are in its list
+    ring = (P['touch_s'] + P['settle_s'] + P['read_s']) * P['touches']
     out = [
         dict(work='jobs of the plan', pieces=n, cell_s=round(sums['cell'] / n, 2), people_s=round(sums['people'] / n, 1), by_hand_s=round(sums['hand'] / n, 1)),  # fmt: skip
         dict(work='sizes of the inspection plan', pieces=k, cell_s=round(ring, 1), people_s=round(sum(q[2] for q in sizes) / k * P['people_again_s'], 1), by_hand_s=round(60 * sum(q[1] for q in sizes) / k, 1)),  # fmt: skip
