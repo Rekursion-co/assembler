@@ -16,6 +16,8 @@
 //! | PA9, PA10, PA12 | RS485, as on R1 |
 #![no_std]
 
+pub mod gauge;
+
 use core::cell::UnsafeCell;
 use core::ptr::{read_volatile, write_volatile};
 
@@ -167,12 +169,16 @@ pub struct Converters {
 const ROUND: [u8; 4] = [0x01, 0x35, 0x01, 0x41];
 
 impl Converters {
-    pub fn new(p: &Peripherals) -> Converters {
-        // 4 MHz, eight bits, highest first. Data change with the rising edge and are taken at the falling one: mode 1
+    /// 4 MHz, eight bits, highest first. Data change with the rising edge and are taken at the falling one: mode 1.
+    fn speak(p: &Peripherals) {
         p.SPI1.cr2().write(|w| unsafe { w.ds().bits(7).frxth().set_bit() });
         p.SPI1.cr1().write(|w| unsafe {
             w.cpha().set_bit().mstr().set_bit().br().bits(3).ssm().set_bit().ssi().set_bit().spe().set_bit()
         });
+    }
+
+    pub fn new(p: &Peripherals) -> Converters {
+        Converters::speak(p);
         for i in 0..2 {
             Converters::talk(p, i, &mut [0x06]); // reset, then 50 us of rest
             cortex_m::asm::delay(CLOCK / 1_000_000 * 60);
@@ -318,16 +324,20 @@ pub mod store {
     const PAGE: u32 = 63;
     pub const AT: u32 = 0x0800_0000 + PAGE * 2048;
     const LEN: usize = 12;
+    const MARK: u32 = 0x4331_4331;
 
-    fn sum(w: &[u32]) -> u32 {
-        w.iter().fold(0x4331_4331, |s, v| s.rotate_left(5) ^ v)
+    fn sum(mark: u32, w: &[u32]) -> u32 {
+        w.iter().fold(mark, |s, v| s.rotate_left(5) ^ v)
+    }
+
+    /// N numbers, the last one is their check number. Each program has a `mark` of its own, so it never takes the constants of another one.
+    pub(crate) fn numbers<const N: usize>(mark: u32) -> Option<[u32; N]> {
+        let w: [u32; N] = core::array::from_fn(|k| unsafe { read_volatile((AT + 4 * k as u32) as *const u32) });
+        (sum(mark, &w[..N - 1]) == w[N - 1]).then_some(w)
     }
 
     pub fn read() -> Option<Constants> {
-        let w: [u32; LEN] = core::array::from_fn(|k| unsafe { read_volatile((AT + 4 * k as u32) as *const u32) });
-        if sum(&w[..LEN - 1]) != w[LEN - 1] {
-            return None;
-        }
+        let w = numbers::<LEN>(MARK)?;
         let v = w.map(|x| x as i32);
         Some(Constants {
             cell: [(v[0], v[1]), (v[2], v[3])],
@@ -338,13 +348,18 @@ pub mod store {
         })
     }
 
-    /// Takes about 25 ms. The processor stands still meanwhile, the scale goes on counting.
     pub fn write(p: &Peripherals, c: &Constants) {
         let [a, b] = c.cell;
         let v = [a.0, a.1, b.0, b.1, c.out.0, c.out.1, c.ring.0, c.ring.1, c.bridge[0], c.bridge[1], c.address.into()];
         let mut w = [0u32; LEN];
         w.iter_mut().zip(v).for_each(|(w, v)| *w = v as u32);
-        w[LEN - 1] = sum(&w[..LEN - 1]);
+        keep(p, MARK, w);
+    }
+
+    /// N has to be even. Takes about 25 ms. The processor stands still meanwhile, the timers go on.
+    pub(crate) fn keep<const N: usize>(p: &Peripherals, mark: u32, mut w: [u32; N]) {
+        const { assert!(N % 2 == 0) };
+        w[N - 1] = sum(mark, &w[..N - 1]);
         let f = &p.FLASH;
         f.keyr().write(|x| unsafe { x.bits(0x4567_0123) });
         f.keyr().write(|x| unsafe { x.bits(0xCDEF_89AB) });

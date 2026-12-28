@@ -1,0 +1,7 @@
+group,name,count,each_USD,basis
+card,"card C1, one of two from a board house",1,70.98,"../price.csv, board.each_USD. The other one goes to N22, or stays as a spare"
+card,"splice with three levers, WAGO 221-413",1,0.57,"0.573 for one at delcity.net, seen in a search result 28 December 2026. The page does not name its currency"
+card,"cable 6 x 0.14 mm2 with a screen instead of 4 x 0.14 without, more for 1.5 m",1,1.50,"EUR 1.42 net a metre from 5 m, TKD 0500351 at tme.eu, seen in a search result 28 December 2026, less what the drawn cable costs. Rounded"
+probe,strain gauge BF350-3AA,8,1.60,"EUR 1.88 with tax at partco.fi, as in design/Gauge/inputs/prices.csv. Six on the arms and two that nothing bends"
+probe,stylus M2 with a ruby ball of 2 mm,1,31.00,"as in design/Gauge/inputs/prices.csv"
+probe,"share of a sheet of spring steel 1.4310, 0.2 mm",1,0.50,"Assumption. A set of five sheets 100 x 500 mm, 0.3 mm thick, costs CHF 46.80 net at sfs.ch, seen in a search result 28 December 2026. 0.2 mm was not looked up"

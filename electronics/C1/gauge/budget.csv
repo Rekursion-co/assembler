@@ -1,0 +1,21 @@
+push,part,um_one_sigma
+side,noise of the converter,0.057
+side,50 Hz from the cable,0.015
+side,drift of the zero of the converter,0.000
+side,drift of its gain,0.000
+side,warm joints of copper and constantan,0.059
+side,foil and glue remember the last push,0.080
+side,line that is not straight,0.004
+side,steps of 0.1 um in the register,0.029
+side,card alone,0.088
+side,together,0.119
+down,noise of the converter,0.014
+down,50 Hz from the cable,0.004
+down,drift of the zero of the converter,0.022
+down,drift of its gain,0.000
+down,warm joints of copper and constantan,0.014
+down,foil and glue remember the last push,0.080
+down,line that is not straight,0.015
+down,steps of 0.1 um in the register,0.029
+down,card alone,0.044
+down,together,0.091

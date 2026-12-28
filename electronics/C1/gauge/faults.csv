@@ -1,0 +1,23 @@
+fault,shown_as,most_ms,seen_after_ms
+wire of arm 1 broken,open wire,300,21
+wire of arm 2 broken,open wire,300,70
+wire of arm 3 broken,open wire,300,119
+wire of the pair at rest broken,open wire,300,169
+supply wire of the probe broken,open wire,300,21
+return wire of the probe broken,open wire,300,21
+one gauge torn,open wire,300,70
+ball pushed too far from the side,too far,300,254
+ball pushed too far straight down,too far,300,200
+converter silent,silent,100,52
+converter repeats its numbers,stuck,200,135
+"star bent by 0.08 mm, seen at the next start",zero wandered,1500,5
+no constants in the memory,no constants,10,5
+shake sensor does not answer,silent,700,102
+"shake sensor of another kind, seen at the next start",other sensor,1500,5
+shake sensor stands still,silent,700,102
+shake sensor repeats its numbers,stuck,100,42
+shake sensor hangs loose,tilted,1200,391
+wire of the wrist sensor broken,silent,40,21
+magnet of the wrist gone,sensor says error,20,5
+pulses of the wrist sensor too short,wrong length,20,5
+program stands still,counter,700,503
