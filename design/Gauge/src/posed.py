@@ -57,10 +57,12 @@ def rectangular(A):
 
 class Posed:
     """slabs: (from, to, area without its upright holes). holes: upright ones (x, y, from, to, d). cross: holes along x or y
-    (axis, where across, height, from, to, d). sinks: upright countersinks (x, y, height, way up or down, wide, d)."""
+    (axis, where across, height, from, to, d). sinks: upright countersinks (x, y, height, way up or down, wide, d). aside: countersinks
+    in the side walls, as wide as at their mouth, in the form of cross."""
 
-    def __init__(s, size, raw, holes, cross, sinks, metal):
+    def __init__(s, size, raw, holes, cross, sinks, metal, aside=()):
         s.size, s.raw, s.holes, s.cross, s.sinks, s.metal = size, raw, holes, cross, sinks, metal
+        s.aside, s.gaps = list(aside), [*cross, *aside]
         s.w, s.l, s.t = size
         ends = sorted({round(v, 3) for a, b, _ in raw for v in (a, b)} | {round(v, 3) for h in holes for v in h[2:4] if 0 < v < s.t})  # fmt: skip
         ends = [v for i, v in enumerate(ends) if i == 0 or v - ends[i - 1] > 0.02]
@@ -86,13 +88,15 @@ class Posed:
         """The same part after the pads have turned it over about y."""
         flip = lambda A: affine_transform(A, [-1, 0, 0, 1, 0, 0])  # noqa: E731
         t = s.t
+        over = lambda L: [(k, -c if k == 'y' else c, t - z, *((-b, -a) if k == 'x' else (a, b)), d) for k, c, z, a, b, d in L]  # noqa: E731, E501  # fmt: skip
         return Posed(
             s.size,
             [(t - b, t - a, flip(A)) for a, b, A in reversed(s.raw)],
             [(-x, y, t - b, t - a, d) for x, y, a, b, d in s.holes],
-            [(k, -c if k == 'y' else c, t - z, *((-b, -a) if k == 'x' else (a, b)), d) for k, c, z, a, b, d in s.cross],
+            over(s.cross),
             [(-x, y, t - z, -way, big, d) for x, y, z, way, big, d in s.sinks],
             s.metal,
+            over(s.aside),
         )
 
     def volume(s):
@@ -160,11 +164,12 @@ class Posed:
         out = 0.0
         for k, c, z, a, b, d in s.cross:
             same = [q for q in s.cross if q[0] == k and abs(c - q[1]) + abs(z - q[2]) < 0.05]
+            sunk = [q for q in s.aside if q[0] == k and abs(c - q[1]) + abs(z - q[2]) < 0.05]
             for end in sorted({v for q in same for v in q[3:5] if a <= v <= b}):
                 for way in (-1, 1):
                     # there is metal on one side of the rim and none on the other
                     p, r = end - way * 0.1, d / 2 + 0.1
-                    if not a < p < b or any(q[5] > d and q[3] < p < q[4] for q in same):
+                    if not a < p < b or any(q[5] > d and q[3] < p < q[4] for q in same + sunk):
                         continue
                     full = 0
                     for i in range(12):
@@ -216,7 +221,7 @@ def pose(b, up, across, metal):
             if not boxes:
                 return None
             raw.append((u, v, unary_union([shapely.normalize(q.buffer(0)) for q in boxes])))
-    holes, cross, sinks = [], [], []
+    holes, cross, sinks, aside = [], [], [], []
     ab = lambda q: [n for n in range(3) if n != q]  # noqa: E731
     for q, x, y, u, v, d in b.holes:
         at = dict(zip(ab(q), (x, y)))
@@ -230,7 +235,10 @@ def pose(b, up, across, metal):
         at = dict(zip(ab(q), (x, y)))
         if q == k:
             sinks.append((X(at[i]), Y(at[j]), z, way, big, d))
-    out = Posed(size, raw, holes, cross, sinks, metal)
+        else:
+            run, c = (X, Y(at[j])) if q == i else (Y, X(at[i]))
+            aside.append(('x' if q == i else 'y', c, at[k], *sorted((run(z), run(z + way * (big - d) / 2))), big))
+    out = Posed(size, raw, holes, cross, sinks, metal, aside)
     out.lies = f'{"+" if sign > 0 else "-"}{"xyz"[i]} +{"xyz"[j]} +{"xyz"[k]}'
     return out
 

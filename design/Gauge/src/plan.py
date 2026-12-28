@@ -84,7 +84,7 @@ def contact(s, x0, y, w, low, high, way):
         own = (a <= zs) & (zs < b)
         if own.any():
             on[own] = shapely.contains_xy(A, np.full(len(ys), x0 - way * 0.06), ys)
-    for k, c, z, a, b, d in s.cross:
+    for k, c, z, a, b, d in s.gaps:
         if k == 'x' and a - 0.1 < x0 - way * 0.06 < b + 0.1:
             on &= np.hypot(ys[None, :] - c, zs[:, None] - z) > d / 2
     return ys, zs, on
@@ -276,7 +276,7 @@ def ends(s, x, z):
                 if not L.is_empty:
                     face[i, rows] = L.bounds[1] if way < 0 else L.bounds[3]
         face[~on] = np.nan
-        for k, c, h, a, b, d in s.cross:
+        for k, c, h, a, b, d in s.gaps:
             if k == 'y' and (a if way < 0 else -b) < (-s.l / 2 + 0.1):
                 face[np.hypot(X + x - c, Z + z - h) < d / 2] = np.nan
         if np.isnan(face).all():
@@ -514,7 +514,7 @@ def wall(s, x, y, way, deep):
     k, c = ('x', y) if way[0] else ('y', x)
     at = x if way[0] else y
     along = y if way[0] else x
-    for q, cc, z, a, b, d in s.cross:
+    for q, cc, z, a, b, d in s.gaps:
         up = abs(z - deep + BALL)
         if q == k and a - 0.1 < at < b + 0.1 and math.hypot(cc - c, up) < d / 2 + 1.6:
             return False
@@ -590,7 +590,7 @@ def round_wall(s, x, y, way, d, deep):
     if not A or not all(shapely.contains_xy(M, *far) and not shapely.contains_xy(M, *near) for M in A):
         return False
     k, c, at = ('x', far[1], far[0]) if way[0] else ('y', far[0], far[1])
-    for q, cc, z, a, b, dia in s.cross:
+    for q, cc, z, a, b, dia in s.gaps:
         side = c if q == k else at
         if math.hypot(cc - side, z - deep + BALL) < dia / 2 + 1.2 and a - 0.1 < (at if q == k else c) < b + 0.1:
             return False
@@ -635,7 +635,7 @@ def unders(s, g, order, many=1):
     """Places of the lower side for the ball, off all edges and holes."""
     A = s.slabs[0][2]
     sunk = [G.Point(q[0], q[1]).buffer(q[4] / 2) for q in s.sinks if q[2] < 0.05 and q[3] > 0]
-    for k, c, z, a, b, d in s.cross:  # a hole that runs close over the lower side
+    for k, c, z, a, b, d in s.gaps:  # a hole that runs close over the lower side
         if z - d / 2 < 1:
             h = math.sqrt(max(d * d / 4 - (z - 1) ** 2, 0.0)) if z > 1 else d / 2
             sunk.append(G.box(c - h, a, c + h, b) if k == 'y' else G.box(a, c - h, b, c + h))

@@ -77,7 +77,8 @@ def planned(key):
     except plan.No as e:
         out = dict(key=key, why=str(e))
     except Exception:
-        out = dict(key=key, why='FAULT ' + traceback.format_exc().splitlines()[-1], where=traceback.format_exc())
+        # not kept: a full memory is no fault of the list
+        return dict(key=key, why='FAULT ' + traceback.format_exc().splitlines()[-1], cpu=0)
     else:
         side = q.A.rims()
         up = sum(c[3] - c[2] for c in q.corners)
@@ -111,7 +112,7 @@ def proved(key, q):
     try:
         out = numbers(proof.Replay(STAGE, q['rows'], q['pieces'], proof.Solid(form), q['lies'], q['metal']))
     except Exception:
-        out = dict(bad=['FAULT ' + traceback.format_exc()[-600:]], places=0)
+        return dict(bad=['FAULT ' + traceback.format_exc().splitlines()[-1]], places=0, sum=sum_[:12], cpu=0)
     out |= dict(sum=sum_[:12], cpu=round(time.process_time() - began, 1))
     p.write_text(json.dumps(out), encoding='utf8')
     return out

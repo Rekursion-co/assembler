@@ -53,13 +53,28 @@ P = {r['name']: float(r['value']) for r in rd('Gauge/inputs/process.csv')}
 # --- a body: layers along the axis k, and holes. Everything from the lowest corner
 
 
+def whole(holes, sinks):
+    """The cone of a countersink ends a little before the bore begins, because its angle is not quite 90 degrees. Such a skin is no metal."""
+    out = list(holes)
+    for k, x, y, at, way, big, small in sinks:
+        own = sorted((h for h in out if h[0] == k and abs(h[1] - x) + abs(h[2] - y) < 0.03 and abs(h[5] - small) < 0.03), key=lambda h: h[3])  # fmt: skip
+        for a, b in zip(own, own[1:]):
+            if 0 < b[3] - a[4] < 0.3 and a[4] - 0.3 < at + way * (big - small) / 2 < b[3] + 0.3:
+                i = out.index(a)
+                out[i] = (*a[:4], b[4], a[5])
+                out.remove(b)
+                break
+    return out
+
+
 class Body:
     """size: x y z. k: the axis along which it is a stack. layers: (from, to, area in the two other axes, the lower axis first).
     holes: (axis, a, b, from, to, diameter). sinks: (axis, a, b, face, way into the metal, diameter at the face, diameter of the hole).
     """
 
     def __init__(s, size, k, layers, holes, sinks=()):
-        s.size, s.k, s.layers, s.holes, s.sinks = size, k, layers, holes, list(sinks)
+        s.size, s.k, s.layers, s.sinks = size, k, layers, list(sinks)
+        s.holes = whole(holes, s.sinks)
 
     def volume(s):
         """mm3. Holes that cross each other are counted once by cutting them layer by layer."""
