@@ -103,11 +103,11 @@ Rails, ball screws, bearings, a glass scale, a camera, a [master plate](masterpl
 | [inputs/process.csv](inputs/process.csv) | Every assumption about gripping, cutting and measuring, with its reason. Change these |
 | [inputs/](inputs) | Prices, and which parts may touch |
 | `src/cell.py` | Parts, screws and axes of the cell |
-| `src/program.py` | The moves with six parts, with the master plate and with the ground bar |
-| [masterplate/](masterplate/README.md) | Sheet, sizes to measure and care of the plate that every bore and depth is compared with |
+| `src/program.py` | The moves with six parts and with the master rings |
 | `src/work.py` | What the cell does for one line, how long it takes, and 60 plans of the line with and without it |
 | `src/draw.py` | The pictures |
 | [data/](data) | Generated, do not change |
+| [masterplate/](masterplate/README.md) | Sheet, sizes to measure and care of the plate that every bore and depth is compared with |
 
 ```sh
 python design/Gauge/src/cell.py                # parts, screws, axes
