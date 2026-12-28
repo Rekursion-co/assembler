@@ -25,7 +25,7 @@ Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,on,Puff valve
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,wait,the air cleans the part,puff_s,,,,
 Gauge,,,probe,clear of walls and pads|away from the wall,,,,before,off,Puff valve,,,,,
 Gauge,,,probe,beside the ball|before the ball|over the ball,,,,after,within,Probe body,,-0.02,0.02,4,The probe shows a touch with nothing at the ball: clean the ball. If it stays the probe is broken
-Gauge,,,load|probe|cutter|brush|turner,down|between the pads|down on the ring|into the hole,,,,before,angle,Wrist angle sensor,0.5,,,,
+Gauge,,,load|probe|cutter|brush|turner,down|between the pads|down on the ring|down beside the edge|into the hole,,,,before,angle,Wrist angle sensor,0.5,,,,
 Gauge,,,probe,down|touches .*,,,,before,feed,,8,,,,
 Gauge,,,probe,down,,,,before,feel,Probe body,0,0.05,0.9,,The part comes down on the ball: it hangs wrong between the jaws or it is another part. Take it out and look at the ball
 Gauge,,,probe,touches .*,,,,before,within,Shake sensor,,,,,

@@ -1678,7 +1678,7 @@ def advice(f):
         return f'The drive of {n} has a fault: look at its cable and switch the cell off and on ({f})'
     if 'sides are' in f:
         return f'The two sides of {n} do not stand level: set them straight in hand mode ({f})'
-    if '°C' in f or 'warm' in f:
+    if ('°C' in f or 'warm' in f) and 'The room' not in f:
         return f'{n}: the heater or its sensor is broken, call somebody ({f})'
     return f
 

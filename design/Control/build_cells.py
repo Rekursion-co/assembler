@@ -685,7 +685,7 @@ def place(t):
     c, home = own('Gauge', 'cell'), {r['axis']: float(r['home']) for r in t.axes}
     if any(home[n] for n in 'XYC'):
         t.wrong('the gauge cell has another home than 0 on X, Y or C: lie.py counts from there')
-    how = {r['axis']: float(r['creep']) for r in rd(H / 'cells/axes.csv') if r['cell'] == 'Gauge'}
+    how = {r['axis']: float(r['creep']) for r in t.how}
     if min(how['X'], how['Y']) < lie.SHIFT:
         t.wrong(
             f'the cutter may go {lie.SHIFT} mm beside its place, but the ways of X and Y are only looked at with {min(how["X"], how["Y"])} mm'
@@ -838,6 +838,8 @@ def test():
         ('a glass scale without an axis', 'Gauge', lambda t: row(t.signals, signal='Y scale').update(axis='')),
         ('nobody takes the zero of the glass scales', 'Gauge', lambda t: drop(t.steps, do='scales')),
         ('a rule for a list that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(job='bowl with .*')),
+        ('the cutter may go farther aside than its ways are free', 'Gauge', lambda t: row(t.how, axis='X').update(creep='0.3')),
+        ('the hand counts from another place', 'Gauge', lambda t: row(t.axes, axis='Y').update(home='5')),
         ('a rule for a unit that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(unit='Gouge')),
         ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update(channel='6')),
         ('an output is wired where an input should be', 'Mill', lambda t: row(t.channels, device='Tool setter').update(kind='do')),
