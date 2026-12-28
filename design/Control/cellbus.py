@@ -81,6 +81,13 @@ def maps_of(cell):
     return out | registers.known()
 
 
+def fitted(a):
+    """A small drive as the drawing has it: its rod comes out along the longer side of its way, and the way fills its stroke. The bench test finds the real numbers."""
+    lo, hi = a['limits']
+    out = hi > -lo
+    return dict(zero=max(-lo if out else hi, 0.0), sign=1.0 if out else -1.0, stroke=a['stroke'], lo=4000.0, hi=20000.0)
+
+
 class Drives:
     """Both kinds of drives as one: the EtherCAT line, and the motors on the CAN line. The CAN line runs in the same round, so a slide and the work spindle keep to one clock."""
 
@@ -183,8 +190,7 @@ class Wires(B.Bus):
 
     def _cal(s, d):
         a = s.cfg['machines'][s.small[d]['machine']]['axes'][s.small[d]['axis']]
-        far = max(a['limits'], key=abs)
-        return s.cal.get('small', {}).get(d, dict(zero=0.0, sign=1.0 if far > 0 else -1.0, stroke=a['stroke'], lo=4000.0, hi=20000.0))  # fmt: skip
+        return s.cal.get('small', {}).get(d) or fitted(a)
 
     def write(s, a, v):
         q = s.mod[s._at(a)]
@@ -227,8 +233,11 @@ class Wires(B.Bus):
         return 0 if v is None else 4000 + 16000 * v / s.full[a[0].split()[0], str(a[1]), a[2]]
 
     def temp(s, a):
+        """Degrees C. Far too hot stands for: nobody knows. The controller shows 30000 and more, or -30000, when its sensor is open or outside its range."""
         q, c = s.mod[s._at(a)], a[2]
-        return (q.val[c - 1] - q.map['zero'][c - 1]) / q.map['one'][c - 1] * q.map['unit'] if not q.lost else 9999.0
+        if q.lost or abs(q.val[c - 1]) >= 30000:
+            return 9999.0
+        return (q.val[c - 1] - q.map['zero'][c - 1]) / q.map['one'][c - 1] * q.map['unit']
 
     def lag(s, k):
         """How far a small drive hangs behind what it was told, in mm. After a move it holds the place that it reached, and what was missing to its goal is the lag."""
@@ -270,8 +279,8 @@ class Wires(B.Bus):
 
 # --- what is missing ---
 def bench(cell):
-    """What the bench test of this cell has found: edge (home switches), small (small drives), load (what a drive shows without and with a known force), can (version of each ODrive)."""
-    f = H / 'cells' / f'{cell}.bench.json'
+    """What the bench test of this cell has found: edge (home switches), small (small drives), load (what a drive shows without and with a known force), can (version of each ODrive), and what a person has done: numbered, passed, signed."""
+    f = H / f'bench_{cell}.json'  # belongs to one cell that somebody has built, never in the repository
     return json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
 
 
@@ -287,14 +296,16 @@ def lacks(cell):
     say(sorted({r['type'] + ' ' + r['module'] for r in channels(cell) if r['type'] == 'LC3' and 'LC3' not in known}), 'the listing names neither maker nor registers. Ask the seller for the Modbus list, or find them on the bench: python registers.py LC3 PORT ADDRESS')  # fmt: skip
     push = [n for n in kind('current') if q['signals'][n]['at'][1] not in {k for k in can(cell)} and q['signals'][n]['at'][1] not in has.get('load', {})]  # fmt: skip
     say([n for n in push if F[q['signals'][n]['at'][1]].get('torque')], 'the drive sends its torque. The bench test has to find how much that is in N, with a force gauge')  # fmt: skip
-    say([n for n in push if not F[q['signals'][n]['at'][1]].get('torque')], 'this drive does not know its torque, only how far the motor hangs behind. Whether that follows the force has to be seen on the bench, with a force gauge. If not, the axis needs a D4 or a load cell')  # fmt: skip
+    say([n for n in push if not F[q['signals'][n]['at'][1]].get('torque')], 'this drive does not know its torque, only how far the motor hangs behind: 20 counts of 4000 at most, and perhaps nothing while it stands. Whether that follows the force has to be seen on the bench, with a force gauge. If not, the motor has to move to a D4, which sends its torque')  # fmt: skip
     say([k for k in can(cell) if k not in has.get('can', {})], 'ODrive: node number and settings have to be stored, see odrive.py, and its version noted')  # fmt: skip
     if any('laser' in n.lower() for n in used):
         out.append('Laser source: its maker has to confirm the inputs and 300 W without a break (F109)')
     if not has.get('numbered'):
         out.append(f'{len(F)} motors on EtherCAT drives: nobody has numbered the drives on their line')
     if not has.get('passed'):
-        out.append('no bench test: direction and home switch of each axis, stretch of each small drive, each input and output once by hand')  # fmt: skip
+        out.append('no bench test: this program does not lead through it yet, so a person has to do it and write the results by hand. Direction and home switch of each axis, stretch of each small drive, each input and output once by hand')  # fmt: skip
+    if not has.get('signed'):
+        out.append('nobody has signed the tests of its hatches, its emergency stop and its contactors')
     return out
 
 
@@ -397,15 +408,15 @@ def walk(cell, table=channels):
         out = next(x for x in real.values() if x['device'] == d.split('/')[1] and x['direction'] == 'out')
         back = next(x for x in real.values() if x['device'] == d.split('/')[1] and x['direction'] == 'in')
         mo, mi = sim[cell, out['module']], sim[cell, back['module']]
-        far = max(a['limits'], key=abs) / 3
-        mi.a[int(back['channel']) - 1] = 4000
+        mi.a[int(back['channel']) - 1] = round(4000 + 16000 * fitted(a)['zero'] / a['stroke'])  # it stands at home
         turn(20)
-        b.move(d, far * a['per_mm'], 0.5, 0.0)
-        for _ in range(400):
-            mi.a[int(back['channel']) - 1] = max(mo.hold[int(out['channel']) - 1], 4000)
-            b.step(0.02, 8)
-        x = b.position(d) / a['per_mm']
-        abs(x - far) < 0.5 and b.standstill(d) and b.lag(d) < 0.1 or bad.append(f'{d}: stands at {x:.2f} and not at {far:.2f}')  # fmt: skip
+        for far in (0.9 * z for z in a['limits'] if abs(z) > 1):
+            b.move(d, far * a['per_mm'], 0.5, 0.0)
+            for _ in range(400):
+                mi.a[int(back['channel']) - 1] = max(mo.hold[int(out['channel']) - 1], 4000)
+                b.step(0.02, 8)
+            x = b.position(d) / a['per_mm']
+            abs(x - far) < 0.5 and b.standstill(d) and b.lag(d) < 0.1 or bad.append(f'{d}: stands at {x:.2f} and not at {far:.2f}')  # fmt: skip
     return n, bad
 
 

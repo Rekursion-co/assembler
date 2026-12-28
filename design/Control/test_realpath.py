@@ -204,8 +204,8 @@ class New:
                     r = bytes([q[0], 3, 2, 0, s.addr])
                 elif q[1] == 6 and a == 0x4000:
                     s.addr = v
-                elif q[1] == 6 and a == 0x2000 and v == modbus.BAUD:
-                    s.baud = modbus.FAST
+                elif q[1] == 6 and a == 0x2000 and v in (3, 5):  # the numbers of the maker, written here on their own
+                    s.baud = 38400 if v == 3 else 115200
                 else:
                     return
                 p.buf = r + modbus.crc(r)
@@ -224,6 +224,11 @@ def number_test(bad):
             t = modbus.number(q.port, k + 20)
             if (q.addr, q.baud) != (k + 20, modbus.FAST) or again and 'already' not in t:
                 bad.append(f'numbering a module: {t}, now {q.addr} at {q.baud}')
+    for half in (False, True):  # the line of the motor cell, with its slow temperature controllers
+        q = New(half)
+        t = modbus.number(q.port, 7, 38400), modbus.number(q.port, 7, 38400)
+        if (q.addr, q.baud) != (7, 38400) or 'already' not in t[1]:
+            bad.append(f'numbering a module of a slow line: {t}, now {q.addr} at {q.baud}')
     old = [(r['rail'], r['slot'], r['line'], r['address']) for r in TAB]
     if len({(l, a) for _, _, l, a in old}) != len(old) or any(a == '60' for *_, a in old):
         bad.append('two modules with one address, or the address of the safety input given away')

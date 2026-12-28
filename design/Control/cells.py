@@ -1285,6 +1285,12 @@ def advice(f):
         return f'{n} is blocked or its motor is too weak: look what is in its way ({f})'
     if 'home switch' in f or 'away from where' in f:
         return f'{n} does not find its home switch: look at the switch and at the place of the axis ({f})'
+    m = re.search(r'reports (\w+ M\d+ \w+): (.*)', f)
+    if (
+        m
+    ):  # every signal of the cell hangs on its modules, so all units stop, and the drive that is named has nothing to do with it
+        does = 'does not answer: look at its plug, its 24 V and the wire of its line' if 'not answer' in m[2] else m[2]
+        return f'The terminal module {m[1]} {does}'
     if 'reports' in f:
         return f'The drive of {n} has a fault: look at its cable and switch the cell off and on ({f})'
     if 'sides are' in f:

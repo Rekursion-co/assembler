@@ -320,6 +320,7 @@ class Chain:
         s.bad = 0
         s.power = True
         s.back = 0.0
+        s.young = 0  # rounds since the line was set up anew in which a drive may still be silent: the program looks in between two rounds
         s.why = ''
         s.blank = struct.pack(RX, 0, 0)
         s.long = [LONG + 2 * says(u, facts) for u in s.units]
@@ -340,10 +341,12 @@ class Chain:
                 s.back = now - BOOT + AGAIN
                 return
             s.back = 0.0
+            s.young = 3
             s.why = ''
             return  # setting up took time: the next round starts with a fresh clock
         R, wkc = s.master.exchange([b''.join(s.d[n].out(now) if n else s.blank for n in u) for u in s.units])
         s.rounds += 1
+        s.young = max(s.young - 1, 0)
         s.bad = 0 if wkc == 3 * len(s.units) else s.bad + 1
         for u, r, k in zip(s.units, R, s.long):
             for i, n in enumerate(u):
@@ -474,7 +477,7 @@ class Chain:
             if not s.power
             else (
                 (f'waiting for the drives: {s.why}' if s.why else '')
-                if s.back
+                if s.back or s.young
                 else (
                     f'lost its place by {d.slip:.1f}'
                     if d.slip

@@ -142,12 +142,8 @@ class SimModule:
         s.ana = lambda i: 0
         s.silent = False
         s.now = lambda: 0.0
-        s.digits, s.sound, s.count, s.frozen = (
-            1,
-            7,
-            0,
-            False,
-        )  # of the temperature controller, and of our own input board
+        s.digits = 1  # of the temperature controller
+        s.sound, s.count, s.frozen = 7, 0, False  # of our own input board
 
     def tick(s):
         for i, u in enumerate(s.until):
@@ -310,17 +306,22 @@ def switch(on):
     return m
 
 
-class SimPort:
-    """One line with its modules. drop and spoil: share of answers that vanish or arrive wrong."""
+TURN = 0.005  # s until a module begins to answer. Assumption, only the maker of the TK4S gives it: 5 ms at least
 
-    def __init__(s, M, rng, drop=0.0, spoil=0.0):
+
+class SimPort:
+    """One line with its modules. drop and spoil: share of answers that vanish or arrive wrong. used: seconds that the line was busy."""
+
+    def __init__(s, M, rng, drop=0.0, spoil=0.0, baud=115200):
         s.M, s.rng, s.drop, s.spoil, s.buf = M, rng, drop, spoil, b''
+        s.char, s.used, s.wait = 11 / baud, 0.0, 0.02 if baud > 50000 else 0.03
 
     def flush(s):
         s.buf = b''
 
     def write(s, q):
         assert crc(q[:-2]) == q[-2:]
+        s.used += (len(q) + 7) * s.char + TURN  # with 3.5 characters of silence before and after
         m = s.M.get(q[0])
         if m is None or m.silent or s.rng.random() < s.drop:
             return
@@ -334,6 +335,7 @@ class SimPort:
 
     def read(s, n):
         r, s.buf = s.buf[:n], s.buf[n:]
+        s.used += len(r) * s.char if len(r) == n else s.wait  # modbus.Port waits so long for the rest
         return r
 
 

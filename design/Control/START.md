@@ -108,13 +108,15 @@ The page is at `http://<control computer>:8080`. It offers *nominal* and the way
 
 ## 8. The four cells beside the line
 
-The motor, mill, lathe and gauge cell run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it.
+The motor, mill, lathe and gauge cell run with the same program, from a list of work. It has only run on simulated hardware: `python run.py Gauge` says what is still missing before a cell can get power from it, and starts the cell when nothing is missing. One program runs one cell, because each cell has its own contactors.
 
 ```sh
 python simcell.py Gauge          # the page of the cell with simulated hardware, ten times faster than real
 python simcell.py Mill --once    # the same without the page, prints what happens
 python test_cells.py             # about two minutes: jobs, stops, planted faults. --long takes about 45
 python cellbus.py --test         # every wire of the lists through made-up modules
+python simwire.py --test         # a short job of each cell with the real frames of drives, CAN line and modules, and faults of all of them
+python simwire.py --live         # the lathe cell in real time, started as on real hardware
 ```
 
 | On the page | What it does |
@@ -131,6 +133,17 @@ python cellbus.py --test         # every wire of the lists through made-up modul
 **When the whole computer goes out in the middle of a move,** nobody knows where that axis stands. The page then does not take a *Yes*. Press *Drop this job*, take the pieces out, switch on hand mode of the unit that the page names, bring the axis to its home mark with the buttons, press *It stands on its home mark*, bring the other axes home and end hand mode. After a power cut at the drives alone the program still sees where they stop, and the job goes on.
 
 **A job is refused** when its moves have not gone through the collision check. The list on the page says how many, and why. After a change of the tables of a cell: `python build_cells.py`.
+
+**Turned parts:** the page asks for the bar and its length, and says when to turn it round. Before the last cut of a fit it asks for a size. Measure with the micrometer, type the number into the field and press *Done here*. The last cut takes the rest off. A size that cannot be right is not taken.
+
+**Before the first power,** what `run.py` names:
+
+1. EtherCAT drives: give each its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
+2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
+3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets 115.2 kbit/s, change register 2000h to 4 afterwards.
+4. Load cell module LC3: its registers are not published. `python registers.py LC3 PORT ADDRESS` finds them with a known weight.
+5. Input board of the gauge probe: does not exist yet. `cellbus.py` says at `OWN` what it has to answer.
+6. Everything that was found goes into `bench_<Cell>.json`, see `cellbus.bench`. A program that leads through this does not exist yet.
 
 **Milling programs** are not in the repository (finding F04). Name their folder when the list is filled: `shop.first_line('path/to/programs')`.
 

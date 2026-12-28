@@ -3,7 +3,7 @@ python run.py --templates            writes site.json and cameras.csv to be fill
 python run.py --check [M1,M2]        says for every machine what is still missing before it may run
 python run.py --backup FOLDER        copies settings, bench tests, learned pictures and records
 python run.py --validation           for the person who tests the safety of the line (V1 to V10). Needs the first group of signatures, see release.py
-python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge): says what is still missing before it can run on hardware, see cellbus.py
+python run.py Gauge                  a cell beside the line (Motors, Mill, Lathe, Gauge): says what is still missing before it can run on hardware, see cellbus.py. Runs it when nothing is missing
 python run.py [M1,M2]                runs the named machines, or all that are ready. A machine that has not passed its bench test, or has something left to be taught, is left out
 python run.py --test                 the whole program against simulated hardware in real time, with stops, lost cables and a program that hangs
 The first start, step by step: START.md
@@ -45,6 +45,21 @@ def first_line():
     return [m for m in json.loads((H / 'plant.json').read_text(encoding='utf-8'))['machines'] if m not in waits]
 
 
+def cell_sites():
+    """Network card, CAN adapter and serial ports of each cell, to be filled in. A cell may have a computer of its own: then only its part counts there."""
+    import cellbus, cells
+
+    out = {}
+    for i, c in enumerate(cells.CELLS):
+        on = sorted({r['bus'].split()[-1] for r in cellbus.channels(c) if r['bus'].startswith('RS485')})
+        out[c] = dict(ethercat_card=f'eth{i + 2}', lines={n: f'/dev/serial/by-path/{c}-line{n}' for n in on}, page=8081 + i)  # fmt: skip
+        if cellbus.can(c):
+            out[c]['can'] = f'can{i}'
+        if c == 'Mill':
+            out[c]['nc'] = ''  # folder of the milling programs
+    return out
+
+
 def templates():
     import eyes
 
@@ -52,7 +67,7 @@ def templates():
         (
             H / 'site.json',
             lambda f: f.write_text(
-                json.dumps(SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line()), indent=1),
+                json.dumps(SITE | dict(page_code=f'{secrets.randbelow(10**8):08d}', installed=first_line(), cells=cell_sites()), indent=1),  # fmt: skip
                 encoding='utf-8',
             ),
         ),
@@ -256,8 +271,9 @@ class Factory:
                 now = time.monotonic()
                 dt = min(now - last, 0.05)
                 last = now
-                s.plant.tick(max(dt, 0.001))
-                s.line.tick()
+                dt = max(dt, 0.001)
+                s.plant.tick(dt)
+                s.line.tick(dt)
                 s.page.tick()
                 s.ticks += 1
                 if s.bus.stuck:  # it hung for a moment: the axes were braked, so every running machine reports it
@@ -525,6 +541,64 @@ def test():
     return bad
 
 
+def works(cell, site, hardware=None, cal=None, table=None, maps=None, journal=None, page=None, nc=None):
+    """One cell on its own wires, with the threads and the page of the line. site: its part of site.json, under cells. hardware: (Drives, lines) for the test."""
+    import cellbus, cells, modbus, odrive, panel, screen, shop
+    import ethercat
+
+    class Live(Alive, cellbus.Wires):
+        pass
+
+    if hardware is None:
+        F, can = cellbus.facts(cell), cellbus.can(cell)
+        hw = cellbus.bench(cell).get('can', {})
+        ring = ethercat.Chain(ethercat.Soem(site['ethercat_card'], ethercat.layout(list(F)), F, True, site.get('read_back', False)), list(F), list(F), site.get('turned', ()), F)  # fmt: skip
+        line = odrive.Line(odrive.Can(site['can']), [cellbus.motor(d, r, hw[d]) for d, r in can.items()]) if can else None  # fmt: skip
+        hardware = cellbus.Drives(ring, line), {int(i): modbus.serial_line(p, cellbus.baud(cell, int(i))) for i, p in site['lines'].items()}  # fmt: skip
+    f = Factory.__new__(Factory)
+    f.cfg = cells.config([cell])
+    more = {k: v for k, v in dict(table=table, maps=maps).items() if v is not None}
+    f.bus = Live(f.cfg, *hardware, cellbus.bench(cell) if cal is None else cal, **more)
+    f.bus.begin()
+    t = time.monotonic()
+    while time.monotonic() - t < 8.0 and any(q.seen < 0 for q in f.bus.mod.values()):
+        f.bus.step(R.TICK)
+        f.bus.safety()
+        time.sleep(0.01)  # every module has to answer first. The drives do when their contactors are shut
+    f.plant = R.Plant(f.cfg, f.bus, journal, live=True)
+    f.cell = cells.Cell(cell, f.plant)
+    f.shop = shop.shop(f.cell, pathlib.Path(journal).with_suffix('.list') if journal else None)
+    f.line = f.shop
+    f.page = screen.Screen(f.plant, cells={cell: panel.Panel(f.cell, f.shop, nc)})
+    f.port = f.page.serve(page if page is not None else site['page'], code=site.get('page_code', ''))
+    f.over, f.ticks, f.slow = False, 0, 0
+    return f
+
+
+def cell(names):
+    """Starts one cell, or says what keeps it from starting."""
+    import cellbus, cells
+
+    if len(names) != 1 or names[0] not in cells.CELLS:
+        print('one cell for each program: ' + ', '.join(cells.CELLS))
+        return 1
+    c = names[0]
+    left = cellbus.lacks(c)
+    sites = json.loads((H / 'site.json').read_text(encoding='utf-8')) if (H / 'site.json').exists() else {}
+    if c not in sites.get('cells', {}):
+        left.append('site.json does not name its network card, CAN adapter and serial ports: python run.py --templates')
+    if left:
+        print(f'{c}: NOT READY, {len(left)} things are missing', *left, sep='\n   ')
+        return 1
+    site = sites['cells'][c] | dict(page_code=sites.get('page_code', ''))
+    J = H / f'records/{c}.jsonl'
+    J.parent.mkdir(parents=True, exist_ok=True)
+    f = works(c, site, journal=J, nc=site.get('nc'))
+    print(f'{c} runs. Page: port {f.port}')
+    f.run()
+    return 0
+
+
 def main():
     a = [x for x in sys.argv[1:] if not x.startswith('-')]
     only = a[0].split(',') if a else []
@@ -536,10 +610,7 @@ def main():
     if '--backup' in sys.argv:
         return backup(sys.argv[sys.argv.index('--backup') + 1])
     if {*only} & {'Motors', 'Mill', 'Lathe', 'Gauge'}:
-        import cellbus
-
-        cellbus.main()
-        return 1  # until cellbus.lacks() is empty no cell gets power from this program
+        return cell(only)
     if not (H / 'site.json').exists() or not (H / 'cameras.csv').exists():
         print('first: python run.py --templates, then fill in site.json and cameras.csv')
         return 1

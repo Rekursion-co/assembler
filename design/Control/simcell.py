@@ -239,6 +239,7 @@ class World:
 
     def __init__(s, bus, name, q):
         s.bus, s.name, s.q = bus, name, q
+        s.plant = None
         s.axis, s.unit = {}, {}
         s.out, s.when, s.set = {}, {}, C.defaultdict(float)
         s.rpm = C.defaultdict(float)
