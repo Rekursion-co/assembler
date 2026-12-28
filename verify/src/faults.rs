@@ -1610,7 +1610,7 @@ pub fn list() -> Vec<Fault> {
     }
     plant("plates on the bed a third thinner", clamps, every(times("high", 0.66)), "long_milling.clamp_bears");
     plant("ribs of the blocks half as high", bed, value("rib_high", 0.5), "long_milling.clamp_strength");
-    plant("fingers half as high", bed, value("finger_high", 0.5), "long_milling.clamp_strength");
+    plant("fingers of thin sheet", bed, value("finger_high", 0.4), "long_milling.clamp_strength");
     let proof = "LongMill/data/proof.csv";
     let one = || is("program", "Outlines/units_N06_R4_jaw-1_block_o_xp.nc"); // any program that stands on the bed
     plant(

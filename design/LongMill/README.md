@@ -18,7 +18,7 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 | Cable maker | About US$410 a line, if cable is bought cheaply | Rejected |
 | Assembly cell | 31 hours of a person for one line | Rejected |
 
-**It does not save money.** Two mill cells and two long mills cost about US$68,100, the three used mills that they replace US$49,900. What they bring is independence: no search for used machines, and every later workshop can be equipped with parts from the first one.
+**It does not save money.** Two mill cells and two long mills cost about US$66,800, the three used mills that they replace US$49,900. What they bring is independence: no search for used machines, and every later workshop can be equipped with parts from the first one.
 
 ## How it works
 
@@ -39,7 +39,7 @@ We compared it with other modules. The table is in [module_choice.csv](../../pla
 | Do its programs cut the right shape? | Yes, in all 241 outline programs of the plan, checked by a second reader. The drilling programs are only timed. The converter of the mill cell writes and proves such programs, but has not run for this mill yet |
 | Does it chatter? | Not in the model, also with 15 % less stiffness and less damping. At its softest place 2.2 N push the cutter aside by a thousandth of a millimetre |
 | How exact is it? | Inside the general tolerance (ISO 2768-m), with little reserve on the smallest sizes. Errors over 2 m are only estimated |
-| What does it cost? | About US$21,600 with freight and 20 % reserve |
+| What does it cost? | About US$21,300 with freight and 20 % reserve |
 
 ### A line without used mills
 

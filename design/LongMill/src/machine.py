@@ -215,7 +215,7 @@ def bed(c):
     half, top = size['strip_wide'] / 2, TABLE + size['strip_high']
     for i in range(int(size['strips'])):
         y = WORK[2] + size['first'] + size['strip_each'] * i
-        plate = 1 + max(k for k, (y0, _, _) in enumerate(PLATES) if y0 < y - half / 2)
+        plate = 1 + max(k for k, (y0, _, _) in enumerate(PLATES) if y0 < y)
         for k in (0, 1):
             x0 = size['left'] + k * size['strip_long']
             q = c.add('Bed strip', g, box(x0 + 0.1, x0 + size['strip_long'] - 0.1, y - half, y + half, TABLE, top), 'mill', AL,
