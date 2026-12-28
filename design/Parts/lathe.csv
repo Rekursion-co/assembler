@@ -1145,6 +1145,12 @@ feeds_N17_scale_guide_pin_2,3,Line 1: Ø14 from 0 to 5 stays as the bar comes
 feeds_N17_scale_guide_pin_2,4,"Turn line 2: Ø5.9 from 5 to 28, about 2000 rpm"
 feeds_N17_scale_guide_pin_2,5,"Turn the part round, soft jaws on Ø5.9, run-out 0.02 at most. Face to 28"
 feeds_N17_scale_guide_pin_2,6,"Drill and tap line 3: M4-6H, thread 7.5 long, drill 3.3 from 0 to 8"
+feeds_A-Datum-press_cell_seat_plunger,1,"Saw round bar Ø20, 8.45 long. steel C45"
+feeds_A-Datum-press_cell_seat_plunger,2,Clamp with the end z = 0 outwards. Face it
+feeds_A-Datum-press_cell_seat_plunger,3,"Turn line 2: Ø19.6 from 3.45 to 5.45, about 1950 rpm"
+feeds_A-Datum-press_cell_seat_plunger,4,"Turn line 1: Ø11.98 from 0 to 3.45, about 2000 rpm"
+feeds_A-Datum-press_cell_seat_plunger,5,"Drill and tap line 3: M5-6H, thread 3.7 long, drill 4.2 from 0 to 4.2"
+feeds_A-Datum-press_cell_seat_plunger,6,"Turn the part round, soft jaws on Ø11.98, run-out 0.02 at most. Face to 5.45"
 feeds_N09_F4_well,1,"Saw round bar Ø80, 29 long. stainless steel 1 mm"
 feeds_N09_F4_well,2,Clamp with the end z = 26 outwards. Face it
 feeds_N09_F4_well,3,Line 1: Ø80 from 0 to 26 stays as the bar comes
@@ -1247,10 +1253,16 @@ feeds_N15_returnsocket_face,5,Drill line 4: Ø8 from 0 to 35
 feeds_N15_returnsocket_face,6,"Turn the part round, soft jaws on M12x1-6g, thread outside, 26 long, run-out 0.02 at most. Face to 35"
 feeds_N15_returnsocket_face,7,Turn line 1: Ø13.6 from 0 to 1.5
 feeds_N15_returnsocket_face,8,Drill and bore line 5: Ø18.4 from 0 to 1.5
-feeds_N01_stub_shaft_stub_shaft,1,"Ground rod Ø32. Cut 99 long, face both ends to 98, chamfer 0.5. Do not turn the outside: line 2"
-feeds_N01_stub_shaft_stub_shaft,2,Turn line 1: Ø20 h6 (0/-0.013) from 0 to 68
-feeds_N01_stub_shaft_stub_shaft,3,"Centre, then line 5: Ø14 H7 (+0.018/0), open at the side from 62 to 98"
-feeds_N01_stub_shaft_stub_shaft,4,"Then at the mill: line 3, 4"
+feeds_N01_stub_shaft_stub_shaft,1,"Ground rod Ø32. Cut 100 long, face both ends to 99, chamfer 0.5. Do not turn the outside: line 3"
+feeds_N01_stub_shaft_stub_shaft,2,Turn line 1: Ø20 h6 (0/-0.013) from 0 to 55
+feeds_N01_stub_shaft_stub_shaft,3,Turn line 2: Ø26 from 55 to 69
+feeds_N01_stub_shaft_stub_shaft,4,"Centre, then line 6: Ø14 H7 (+0.018/0), open at the side from 63 to 99"
+feeds_N01_stub_shaft_stub_shaft,5,"Then at the mill: line 4, 5"
+feeds_N01_stub_shaft_distance_ring,1,"Saw round bar Ø28, 8 long. steel"
+feeds_N01_stub_shaft_distance_ring,2,Clamp with the end z = 5 outwards. Face it
+feeds_N01_stub_shaft_distance_ring,3,"Turn line 1: Ø26 from 0 to 5, about 1470 rpm"
+feeds_N01_stub_shaft_distance_ring,4,Drill and bore line 2: Ø20.1 from 0 to 5
+feeds_N01_stub_shaft_distance_ring,5,"Turn the part round, soft jaws on the outside, run-out 0.02 at most. Face to 5"
 feeds_reducing_bush_bush,1,"Take steel tube 5x0.5, cut 13 long. Face both ends to 12. Break the edges. line 1: Ø5, with a slit from 0 to 12; line 2: Ø4, open at the side from 0 to 12"
 own_N17_Z4_pin_R,1,"Ground rod Ø8. Cut 45 long, face both ends to 44, chamfer 0.5. Do not turn the outside: line 1"
 own_N17_Z4_pin_R,2,"Centre, then line 2: M4-6H, thread 9.5 long, drill 3.3 from 0 to 10"

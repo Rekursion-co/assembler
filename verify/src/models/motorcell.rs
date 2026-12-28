@@ -194,11 +194,6 @@ impl Part {
         Part { name: name.into(), group: group.into(), add, cut, lo, hi, kg }
     }
 
-    /// Room of a loop of cables and no body.
-    pub fn is_loop(&self) -> bool {
-        self.name.starts_with("Loop ")
-    }
-
     pub fn solid(&self, p: P3) -> bool {
         self.has(p, 0.0)
     }
@@ -301,6 +296,111 @@ fn clash(a: &Part, pa: &Pose, b: &Part, pb: &Pose) -> Option<P3> {
     None
 }
 
+/// A bundle of cables between two groups that move against each other. design/src/cellloops.py finds its place.
+struct Loop {
+    name: String,
+    group: usize,
+    on: usize,
+    moving: (P3, P3), // clamp on the group, in the drawn place
+    still: (P3, P3),  // clamp on the group that carries it
+    shape: Way,
+}
+
+enum Way {
+    /// Two legs along axis `k` and a bend at their end. `reach`: from the middle of both clamps to the bend.
+    U { k: usize, up: f64, reach: f64, bend: f64 },
+    /// Round axis `k`, from the still clamp at `start` over `span` degrees, both in the drawn place.
+    Bow { k: usize, at: P3, start: f64, span: f64, r: f64, z: f64, thick: f64 },
+}
+
+impl Loop {
+    fn read(c: &Cell, r: &Row) -> Option<Loop> {
+        let word: Vec<&str> = r["shape"].split_whitespace().collect();
+        let n = |i: usize| word[i].parse::<f64>().expect("a number in the shape of a loop");
+        let k = "xyz".find(*word.get(1)?)?;
+        let six = |text: &str| {
+            let v: Vec<f64> = text.split_whitespace().map(|x| x.parse().expect("a clamp of six numbers")).collect();
+            ([v[0], v[1], v[2]], [v[3], v[4], v[5]])
+        };
+        let shape = match word[0] {
+            "U" => Way::U { k, up: n(3), reach: n(4), bend: n(5) },
+            _ => {
+                let at = c.axes[c.groups[c.group(&r["group"])].axis?].at;
+                Way::Bow { k, at, start: n(2), span: n(3), r: n(4), z: n(5), thick: n(6) }
+            }
+        };
+        let (moving, still) = (six(&r["clamp_moving"]), six(&r["clamp_still"]));
+        Some(Loop {
+            name: r["loop"].into(),
+            group: c.group(&r["group"]),
+            on: c.group(&r["carried_by"]),
+            moving,
+            still,
+            shape,
+        })
+    }
+
+    /// The bundle as boxes in the frame of the group that carries it.
+    fn shapes(&self, poses: &[Pose]) -> Vec<Shape> {
+        let (own, on) = (&poses[self.group], &poses[self.on]);
+        let seen = |p: P3| on.back(own.out(p));
+        match self.shape {
+            Way::U { k, up, reach, bend } => {
+                let by = seen(self.moving.0)[k] - self.moving.0[k];
+                let (mut a, f) = (self.moving, self.still);
+                a.0[k] += by;
+                a.1[k] += by;
+                let front = |b: &(P3, P3)| if up > 0.0 { b.1[k] } else { b.0[k] };
+                let p = (front(&a) + front(&f)) / 2.0 + up * reach;
+                let across = (0..3).find(|i| *i != k && (a.0[*i] - f.0[*i]).abs() > bend).unwrap_or((k + 1) % 3);
+                let end = p + up * (bend + (a.1[across] - a.0[across]) / 2.0);
+                let to = |b: &(P3, P3)| {
+                    let mut b = *b;
+                    if up > 0.0 {
+                        b.1[k] = p
+                    } else {
+                        b.0[k] = p
+                    }
+                    Shape::Box { lo: b.0, hi: b.1 }
+                };
+                let mut lo: P3 = std::array::from_fn(|i| a.0[i].min(f.0[i]));
+                let mut hi: P3 = std::array::from_fn(|i| a.1[i].max(f.1[i]));
+                (lo[k], hi[k]) = (p.min(end), p.max(end));
+                vec![to(&a), to(&f), Shape::Box { lo, hi }]
+            }
+            Way::Bow { k, at, start, span, r, z, thick } => {
+                let [i, j] = if k == 0 {
+                    [1, 2]
+                } else if k == 1 {
+                    [0, 2]
+                } else {
+                    [0, 1]
+                };
+                let sign = if (i + 1) % 3 == j { 1.0 } else { -1.0 };
+                let spot = |deg: f64, r: f64| {
+                    let mut p = [0.0; 3];
+                    (p[i], p[j], p[k]) =
+                        (at[i] + r * deg.to_radians().cos(), at[j] + sign * r * deg.to_radians().sin(), z);
+                    p
+                };
+                // how far the group has turned, from a point on it
+                let q = seen(spot(0.0, 100.0));
+                let turned = (sign * (q[j] - at[j])).atan2(q[i] - at[i]).to_degrees();
+                // the finder keeps every bow between 50 and 405 degrees, so only one turn fits
+                let bow = span.signum() * ((span.abs() + span.signum() * turned - 48.0).rem_euclid(360.0) + 48.0);
+                (0..=40)
+                    .map(|n| {
+                        let f = n as f64 / 40.0;
+                        let ease = (f.min(1.0 - f) * 8.0).min(1.0);
+                        let p = spot(start + bow * f, r + (r * span / bow - r) * ease);
+                        Shape::Box { lo: p.map(|v| v - thick / 2.0), hi: p.map(|v| v + thick / 2.0) }
+                    })
+                    .collect()
+            }
+        }
+    }
+}
+
 pub struct Axis {
     pub name: String,
     group: String,
@@ -358,23 +458,12 @@ impl Cell {
             let s = shapes.entry(r["no"].into()).or_default();
             if &r["what"] == "add" { s.0.push(Shape::read(r)) } else { s.1.push(Shape::read(r)) }
         }
-        let mut parts: Vec<Part> = (d.rows(&format!("{folder}/data/parts.csv")).iter())
+        let parts: Vec<Part> = (d.rows(&format!("{folder}/data/parts.csv")).iter())
             .map(|r| {
                 let (add, cut) = shapes.remove(&r["no"]).unwrap_or_else(|| panic!("{} has no shape", &r["name"]));
                 Part::new(&r["name"], &r["group"], add, cut, r.f("kg"))
             })
             .collect();
-        // the room of each loop of cables is a body of the group that carries it. Only what it leads to may enter
-        for r in d.rows_if(&format!("{folder}/data/loops.csv")).iter().flat_map(|t| t.iter()) {
-            let rooms = d.rows(&format!("{folder}/data/loop_rooms.csv"));
-            let add: Vec<Shape> = (rooms.iter())
-                .filter(|q| q["loop"] == r["loop"])
-                .map(|q| Shape::Box { lo: [q.f("x0"), q.f("y0"), q.f("z0")], hi: [q.f("x1"), q.f("y1"), q.f("z1")] })
-                .collect();
-            if !add.is_empty() {
-                parts.push(Part::new(&r["loop"], &r["carried_by"], add, vec![], 0.0));
-            }
-        }
         let axes: Vec<Axis> = (d.rows(&format!("{folder}/data/axes.csv")).iter())
             .map(|r| Axis {
                 name: r["axis"].into(),
@@ -505,13 +594,7 @@ impl Cell {
 
 /// Bodies that are meant to share a place, with the reason.
 fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
-    let mut list: Vec<(String, String)> =
-        d.rows(&c.table("inputs/may_touch.csv")).iter().map(|r| (r["a"].into(), r["b"].into())).collect();
-    for r in d.rows_if(&c.table("data/loops.csv")).iter().flat_map(|t| t.iter()) {
-        let own = c.parts.iter().filter(|p| p.group == r["group"] && !p.is_loop());
-        list.extend(own.map(|p| (r["loop"].to_string(), p.name.clone())));
-    }
-    list
+    d.rows(&c.table("inputs/may_touch.csv")).iter().map(|r| (r["a"].into(), r["b"].into())).collect()
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
@@ -644,8 +727,7 @@ pub fn loose(c: &Cell, d: &Design) -> Vec<String> {
         }
         i += 1;
     }
-    let mut bad: Vec<String> =
-        c.parts.iter().filter(|p| !seen.contains(&p.name) && !p.is_loop()).map(|p| p.name.clone()).collect();
+    let mut bad: Vec<String> = c.parts.iter().filter(|p| !seen.contains(&p.name)).map(|p| p.name.clone()).collect();
     bad.extend(
         seen.iter().skip(2).filter(|n| !c.parts.iter().any(|p| &p.name == *n)).map(|n| format!("{n} is no part")),
     );
@@ -683,6 +765,7 @@ struct Stage<'a> {
     around: Part2,
     list: Vec<(String, String)>,
     pieces: BTreeMap<String, Piece>,
+    loops: Vec<Loop>,
     last: Vec<Pose>,
     seen: Seen,
 }
@@ -723,6 +806,9 @@ fn play(c: &Cell, d: &Design, motor: &str, busy: bool) -> Seen {
         around: Part2 { parts: bodies, lo, hi },
         list: may(c, d),
         pieces: BTreeMap::new(),
+        loops: (d.rows_if(&c.table("data/loops.csv")).iter().flat_map(|t| t.iter()))
+            .filter_map(|r| Loop::read(c, r))
+            .collect(),
         last: vec![],
         seen: Seen::default(),
     };
@@ -810,6 +896,9 @@ impl Stage<'_> {
         let shown: Vec<usize> = (0..c.groups.len())
             .filter(|g| !c.groups[*g].parts.is_empty() && !self.pieces.contains_key(&c.groups[*g].name))
             .collect();
+        let bundles: Vec<Part> = (self.loops.iter())
+            .map(|q| Part::new(&q.name, &c.groups[q.on].name, q.shapes(&poses), vec![], 0.0))
+            .collect();
         let mut sets: Vec<Together> = (shown.iter())
             .map(|&g| {
                 let (q, p) = (&c.groups[g], poses[g]);
@@ -821,6 +910,12 @@ impl Stage<'_> {
             let p = poses[q.on].after(&q.own);
             let moved = self.last.get(q.on) != Some(&poses[q.on]);
             sets.push((vec![&q.part], p, q.on, moved, p.bounds(q.part.lo, q.part.hi)));
+        }
+        for (i, (q, part)) in self.loops.iter().zip(&bundles).enumerate() {
+            let moved = [q.group, q.on].iter().any(|g| self.last.get(*g) != Some(&poses[*g]));
+            // a number of its own, so that it is compared with both of its groups as well
+            let p = poses[q.on];
+            sets.push((vec![part], p, c.groups.len() + i, moved, p.bounds(part.lo, part.hi)));
         }
         let mut found: Vec<(String, String, P3)> = vec![];
         for (i, (these, pa, ga, _, all)) in sets.iter().enumerate().filter(|s| s.1.3) {

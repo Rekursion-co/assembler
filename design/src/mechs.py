@@ -30,6 +30,7 @@ PINION = {
     )
     for r in rd(H / 'inputs/pinions.csv')
 }  # part number: force in N at the pitch circle that the tooth root and the tooth flank take, page of the maker
+HARD = 'CCLU-C2-C-1.0-20-B8-B-P8'  # hardened and ground
 GEAR = {
     r['axis']: r['gearbox'] for r in rd(H / 'inputs/gear_play.csv')
 }  # small gearbox of the rack drives, by the play that the axis may have
@@ -594,25 +595,21 @@ def main():
                         src('CALB-C2-JQ-1.0-500-GA'),
                     )
                     hard = load > 0.9 * PINION['CCLD-S1W-DF-1.0-20-B10-B10'][1]
-                    assert not hard or small and load < PINION['SSG1-20'][1], (x['axis'], load, pn)
-                    pin = 'SSG1-20' if hard else 'CCLD-S1W-DF-1.0-20-B10-B10'
+                    assert not hard or small and load < PINION[HARD][1], (x['axis'], load, pn)
+                    pin = HARD if hard else 'CCLD-S1W-DF-1.0-20-B10-B10'
                     add(
                         x,
                         it,
                         'pinion',
-                        'KHK' if hard else 'JLCMC',
+                        'JLCMC',
                         pin,
                         1,
-                        (
-                            '20 teeth hardened and ground, 6 mm bore, to be bored to 8 mm'
-                            if hard
-                            else '20 teeth, 10 mm bore'
-                        ),
+                        ('20 teeth hardened and ground, 8 mm bore' if hard else '20 teeth, 10 mm bore'),
                         load,
                         PINION[pin][0],
                         PINION[pin][2] if hard else src(pin),
                         note=(
-                            'tooth flank rated 1.94 Nm (194 N). Only the teeth are hard. Bore it to 8H7, cut the hub from 10 to 5 mm, thread M3 in the middle of the hub. It goes on the shaft of the gearbox (8 mm, 21.5 mm long, with a keyway) without a bush: teeth 3 to 11 mm from the gearbox so that they lie on the rack, hub outwards. Retaining compound, and the set screw M3x5 with its tip in the keyway. Grease it'
+                            'tooth flank rated 1.94 Nm (194 N). Only the teeth are hard. Cut the hub from 10 to 5 mm, thread M3 in the middle of the hub. It goes on the shaft of the gearbox (8 mm, 21.5 mm long, with a keyway) without a bush: teeth 3 to 11 mm from the gearbox so that they lie on the rack, hub outwards. Retaining compound, and the set screw M3x5 with its tip in the keyway. Grease it'
                             if hard
                             else 'tooth bending 5.75 Nm. The maker rates the soft tooth flank at 0.33 Nm (33 N) for continuous running: grease it, look at it every month'
                         ),

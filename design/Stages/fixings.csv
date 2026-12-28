@@ -2151,14 +2151,14 @@ S-Dry-exchange,S-Dry-exchange/X2,exit slide,body,unit of exit slide,J478,5,z,1,1
 S-Dry-exchange,S-Dry-exchange/X2,exit slide,body,unit of exit slide,J478,5,z,1,1110.0,2331.0,723.65,5.0,0.0,6.0,10,0.0,6.0,27.0,maker's base holes
 S-Dry-exchange,S-Dry-exchange/X2,exit slide,machine,J478,exit leg,4,x,-1,1210.0,2338.0,649.65,8.0,0.0,5.9,12,0.0,4.5,13.3,new
 S-Dry-exchange,S-Dry-exchange/X2,exit slide,machine,J478,exit leg,4,x,-1,1210.0,2342.0,663.65,10.0,13.5,7.9,16,0.0,6.5,13.3,new
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.1,maker's threads
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,885.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,915.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,885.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
-S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,915.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.1,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.3,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2020.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.3,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,885.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.3,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,direct,Magnet carriage,carriage of Brake linear motor Y,5,z,-1,915.0,2050.0,562.0,10.0,0.0,8.0,16,0.0,8.0,54.3,maker's threads
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,885.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.5,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J479,5,z,-1,915.0,2035.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.5,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,885.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.5,maker's base holes
+S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,body,unit of Brake linear motor Y,J480,5,z,-1,915.0,2435.0,517.5,5.0,0.0,8.0,10,0.0,8.0,25.5,maker's base holes
 S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,888.5,2394.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.1,new
 S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,911.5,2417.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.1,new
 S-Dry-exchange,S-Dry-exchange/Y3,Brake linear motor Y,piece,J479,J480,5,z,1,888.5,2417.5,474.0,8.0,0.0,10.1,16,0.0,8.5,44.1,new

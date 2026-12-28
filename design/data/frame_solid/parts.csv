@@ -51,8 +51,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 050,Shelf panel,49,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,12
 051,Shelf panel,50,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,28
 052,Shelf panel,51,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,24
-053,Shelf panel,52,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,30
-054,Shelf panel,53,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,12
+053,Shelf panel,52,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,28
+054,Shelf panel,53,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,28
 055,Shelf panel,54,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,30
 056,Shelf panel,55,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,32
 057,Shelf panel,56,MAKE,EN AW-6082-T651,196x828x22,9.6399,"clear anodise 10 um, mask bores",mechanical,300.0,16
@@ -66,8 +66,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 065,Shelf panel,64,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,24
 066,Shelf panel,65,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,28
 067,Shelf panel,66,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,24
-068,Shelf panel,67,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,30
-069,Shelf panel,68,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,12
+068,Shelf panel,67,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,28
+069,Shelf panel,68,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,28
 070,Shelf panel,69,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,30
 071,Shelf panel,70,MAKE,EN AW-6082-T651,410x828x22,20.1651,"clear anodise 10 um, mask bores",mechanical,300.0,32
 072,Shelf panel,71,MAKE,EN AW-6082-T651,196x828x22,9.6399,"clear anodise 10 um, mask bores",mechanical,300.0,16
@@ -155,7 +155,7 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 154,Deck beam,153,MAKE,S275JR,96x2928x100,220.6541,zinc phosphate and oil,mechanical,4100.0,56
 155,Deck beam,154,MAKE,S275JR,96x2928x100,220.6541,zinc phosphate and oil,mechanical,4100.0,64
 156,Deck beam,155,MAKE,S275JR,96x2928x100,220.6541,zinc phosphate and oil,mechanical,4100.0,76
-157,Deck beam,156,MAKE,S275JR,96x2928x100,220.6541,zinc phosphate and oil,mechanical,4100.0,28
+157,Deck beam,156,MAKE,S275JR,96x2928x100,220.6541,zinc phosphate and oil,mechanical,4100.0,64
 158,Deck beam,157,MAKE,S275JR,96x2928x100,220.6541,zinc phosphate and oil,mechanical,4100.0,42
 159,Roof tie,158,MAKE,S275JR,32x2992x40,30.0636,zinc phosphate and oil,mechanical,4100.0,8
 160,Roof tie,159,MAKE,S275JR,32x2992x40,30.0636,zinc phosphate and oil,mechanical,4100.0,8
@@ -679,8 +679,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 678,Nose web 573.0,744,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 679,Nose web 574.0,745,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 680,Nose web 575.0,746,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
-681,Nose web 576.0,747,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
-682,Nose web 577.0,748,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+681,Nose web 576.0,747,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+682,Nose web 577.0,748,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 683,Nose web 578.0,749,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 684,Nose web 579.0,750,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
 685,Nose web 580.0,751,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
@@ -704,8 +704,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 703,Nose web 598.0,769,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,50.0,2
 704,Nose web 599.0,770,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 705,Nose web 600.0,771,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
-706,Nose web 601.0,772,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
-707,Nose web 602.0,773,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
+706,Nose web 601.0,772,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
+707,Nose web 602.0,773,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 708,Nose web 603.0,774,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,2
 709,Nose web 604.0,775,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
 710,Nose web 605.0,776,MAKE,S275JR,72x5x491,1.3876,zinc phosphate and oil,mechanical,150.0,4
@@ -823,6 +823,8 @@ no,name,ids,make,grade,size,kg,finish,role,load,holes
 822,Walkway panel 6,905,BUY,purchased,646x626x30,13.7656,none,mechanical,300.0,0
 823,Walkway panel 7,906,BUY,purchased,1286x626x30,27.4034,none,mechanical,300.0,0
 824,Walkway panel 8,907,BUY,purchased,1286x626x30,27.4034,none,mechanical,300.0,0
-825,Walkway panel 9,908,BUY,purchased,812x626x30,17.3029,none,mechanical,300.0,0
-826,Walkway panel 10,909,BUY,purchased,812x626x30,17.3029,none,mechanical,300.0,0
-827,Floor slab,B001,MAKE,S275JR,6964x3992x150,0.0,zinc phosphate and oil,mechanical,4025.0,0
+825,Walkway panel 9,908,BUY,purchased,766x626x30,16.3227,none,mechanical,300.0,0
+826,Walkway panel 10,909,BUY,purchased,766x626x30,16.3227,none,mechanical,300.0,0
+827,Walkway panel 11,910,BUY,purchased,460x626x30,9.8022,none,mechanical,300.0,0
+828,Walkway panel 12,911,BUY,purchased,460x626x30,9.8022,none,mechanical,300.0,0
+829,Floor slab,B001,MAKE,S275JR,6964x3992x150,0.0,zinc phosphate and oil,mechanical,4025.0,0
