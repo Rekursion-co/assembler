@@ -117,6 +117,7 @@ python test_cells.py             # about two minutes: jobs, stops, planted fault
 python cellbus.py --test         # every wire of the lists through made-up modules
 python simwire.py --test         # a short job of each cell with the real frames of drives, CAN line and modules, and faults of all of them
 python simwire.py --live         # the lathe cell in real time, started as on real hardware
+python cellbench.py --test       # the bench test below on simulated cells: sound ones pass, planted faults are found
 ```
 
 | On the page | What it does |
@@ -124,6 +125,7 @@ python simwire.py --live         # the lathe cell in real time, started as on re
 | *Go*, *Pause the list* | The next job starts by itself, or not |
 | *Done here* | You have done what the page asked for. Needed again after each visit |
 | *Go on*, *Drop this job* | After a stop. A dropped job is scrap: the page says what to take out, then the axes go home over ways that were played before |
+| *A new coil is in* | Only the motor cell. Asks again how thick the sheet is before the next one is cut |
 | *It is good*, *Scrap*, *Make it again* | For a piece that the program cannot judge, for example after a power cut in its last second |
 
 **When the page asks you to open a hatch:** press *Open* at the cell, wait until the lock may open, press it again, hold it and pull. At the gauge cell one bar holds all four hatches: push it 30 mm back. Afterwards shut everything, slide the bar home, press the blue button at the cell and *Done here* on the page.
@@ -136,14 +138,60 @@ python simwire.py --live         # the lathe cell in real time, started as on re
 
 **Turned parts:** the page asks for the bar and its length, and says when to turn it round. Before the last cut of a fit it asks for a size. Measure with the micrometer, type the number into the field and press *Done here*. The last cut takes the rest off. A size that cannot be right is not taken.
 
+**The sheet of the motor cell:** when a coil is threaded the page asks for its thickness, 0.32 to 0.38 mm for a sheet of 0.35. Measure with a micrometer at three places, type the middle value and write it on the coil. The program takes as many sheets as make the height of the stack, and the press looks for the stack there. 0.01 mm too much or too little is enough to stop the press at a high stack. If you change the coil and the page did not ask for it, press *A new coil is in*.
+
+**The first piece of the gauge cell:** ball and cutter never stand exactly where the drawing has them. Do this after the bench test, and again after every work on the probe or on the cutter:
+
+1. Give the job *master rings*, then *first piece*: a plate of aluminium of the size that the page names. Write an R on its right long side, near the end that looks to you.
+2. The cell stops before the first cut and says that nobody has measured a first piece. Press *Go on*.
+3. When it is done, note what the page says: length, and ball beside its place. Measure the length of the plate and four chamfers. Measure with a dial gauge on the tool plate how much higher than the ball the ring round the cone stands while nothing presses on it. Drawn are 3 mm, and the stop of its slide has to let it stand 0.1 to 0.5 mm higher: 0.3 is right.
+4. `python cellbench.py Gauge first` asks for these eight numbers and writes them down.
+5. Cut a second plate. All chamfers have to be 0.2 to 0.4 mm wide. The program now aims at 0.28 and not at the drawn 0.30, because the ring under the cone wears, and that only ever makes a chamfer wider.
+
+From then on the cutter follows the edges that the ball has found. A part that lies more than 0.6 mm or 0.3 degrees beside its place stops the job, and so does a ball that no longer stands where the first piece has found it. *Ways along edges that nobody has touched* in the results means that these chamfers went by the drawing: look at them.
+
+**Every day, at the gauge cell:** the job *master rings* before the first part. Only the difference to the rings counts. What the probe shows drifts, so the list also puts this job before every part with a bore of the inspection plan.
+
+**Real parts in the gauge cell** need their own lists of moves. They are too many for the repository. Once on the control computer, and again after every change of the cell:
+
+1. `python design/Gauge/src/jobs.py --lists` writes them into `design/Gauge/lists`.
+2. `python design/Control/partlists.py` looks at all of them, says how many jobs may run and why the others may not. Then start the program anew.
+
+A list only runs if `design/Gauge/data/proved.csv` knows its sum and the tables of the cell are still those of the proof. The page says how the part has to lie and which jaws have to be on the arm: a few small parts need the narrow ones, and no sensor sees which ones are on.
+
+**Sizes of the inspection plan:** a bore passes, or is scrap, only when it is farther from its limit than the cell can be wrong. For all others the list says *measure by hand* and what the cell has found. Depths and flat faces are always for a person: the cell has no master for a depth, and nobody has measured yet how straight its arm runs.
+
+**Once a month, at the motor cell:** lay a force gauge with a block of the height of a stack under the press, and then under the joining head. The press has to show about 2,600 N when its switch comes, the joining head about 510 N. Less than 2,400 N or 470 N: change the springs. The program cannot see this, because the switch comes at the same place when a spring has broken or grown tired. Write the numbers down with the date.
+
 **Before the first power,** what `run.py` names:
 
 1. EtherCAT drives: give each its number in the order of `../<Cell>/electrical/devices.csv`, as in the line. A D4 with four motors has one number.
 2. ODrive (mill spindle and its suction, work and wheel spindle of the lathe): a USB cable and the program of the maker. Node number from `cells/can.csv`, 1 Mbit/s, heartbeat 100 ms, encoder estimates 4 ms, currents 20 ms, `input_vel_scale` 100, watchdog 0.25 s, data of motor, encoder and brake resistor. Without the watchdog a motor runs on when the cable breaks, and the program cannot see whether it is set: pull the CAN plug once at low speed and look.
-3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets 115.2 kbit/s, change register 2000h to 4 afterwards.
-4. Load cell module LC3: its registers are not published. `python registers.py LC3 PORT ADDRESS` finds them with a known weight.
-5. Input board of the gauge probe: does not exist yet. `cellbus.py` says at `OWN` what it has to answer.
-6. Everything that was found goes into `bench_<Cell>.json`, see `cellbus.bench`. A program that leads through this does not exist yet.
+3. Temperature controllers TC1 of the motor cell: at their keys the address of `channels.csv`, 38.4 kbit/s, no parity, one stop bit, sensor K, one digit behind the point. They know nothing faster, so all other modules on that line run at 38.4 kbit/s too: `python modbus.py --number` sets that by itself.
+4. Press and joining place of the motor cell: their step motors cannot tell a force. Springs under load give it, and a switch says that they have given way. The bench test measures how far the press goes on until the switch comes. The program subtracts that way and never looks further than 0.4 mm and 1 % of the stack beside the height that it expects.
+5. Input board of the gauge probe: the card C1 with the program c1gauge. `../../electronics/C1/gauge/README.md` says how to set it up. It is simulated, nobody has built it. The glass scales of the gauge cell and of the lathe hang on a counter (ENC2, see `../<Cell>/electrical/devices.csv`) whose registers are not published: ask the maker before you order it. If you have it already, find them with `python registers.py`. Without them the gauge cell does not start.
+6. The bench test of the cell. It asks one question after the other, and writes what it finds into `bench_<Cell>.json`:
+
+```sh
+python cellbench.py Lathe               # everything: 110 to 170 questions, so plan a day for each cell
+python cellbench.py Lathe axes force    # only these parts again, for example after a repair
+```
+
+You need a multimeter, a calliper, a thermometer, force gauges for the forces in `cells/signals.csv` (a quarter of the value is enough, but all of it for the two springs of the motor cell), a torque gauge for 1 Nm, a small voltage source, and blocks to lay under the press. The cell has to be empty: no parts, no tools, no bar.
+
+| Part | What you do |
+|---|---|
+| `modules`, `supplies` | Press the blue button, measure each supply |
+| `safety` | Press the stop button, then open one hatch after the other. After each one the power has to stay away until the blue button is pressed. Then type your name. This is the test of the program and does not replace the one that a safety specialist signs |
+| `axes` | Bring each axis to its home mark by hand and say how far it stands from there. The program moves it 2 mm, then 20 mm, and asks where it stands. It only goes where the drawing has nothing in the way with all other axes at home |
+| `small`, `inputs`, `readings`, `outputs`, `spindles` | Look, measure, hold a target in front of a sensor, answer |
+| `heaters` | Nothing. Stay there |
+| `force`, `give` | Put the gauge where the page of the program says and read it |
+| `odrives` | Pull the CAN plug of each while it turns slowly |
+| `scales` | Nothing. The gauge cell turns its wrist through all its places: keep your hands out |
+| `board`, `laser` | Push the ball of the probe by 0.5 mm, never by more than 0.9: its star breaks. Type who of the maker of the laser has confirmed its inputs |
+
+The first four parts have to be right before the others start. The beam of the laser is never switched on: that belongs to the first cut, with the instructions of its maker.
 
 **Milling programs** are not in the repository (finding F04). Name their folder when the list is filled: `shop.first_line('path/to/programs')`.
 

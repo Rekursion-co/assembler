@@ -8,20 +8,40 @@ Faults are planted here: a stuck signal, a blocked axis, a dead fan, an empty tr
 Not exact physics: times and stiffness are chosen near what the tables say, so that every order has something to wait for.
 """
 
-import bisect, json, math, pathlib, random, sys, collections as C
+import bisect, json, math, pathlib, random, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, runtime as R, track, turn
+import cells, jobs, runtime as R, track, turn
 
+STAR, CONE = (0.03, -0.02), (
+    -0.04,
+    0.05,
+)  # mm along X and Y that ball and cone of the gauge cell stand beside their drawn places
+CLOSES = re.compile('takes (it from|the plate)|jaws close')  # moves of the jaws of the gauge cell onto a part
+HIGH = 0.3  # mm that the ring stands higher over the ball than drawn while nothing presses on it: its stop
+LIES = dict(across=0.08, along=-0.06, askew=0.0004, wide=0.05, long=-0.04, hole=0.03, pad=0.05, low=0.12, tilt=0.0004)
 LAG = 0.012  # s that a drive runs behind
 ROOM = 25.0
+DELAY = (
+    0.03  # s from a touch until the program can read it: 12 ms of the board, the rest is the line, electronics/C1/gauge
+)
+
+
+def wrist(c):
+    """What the sensor on the wheel of the wrist shows at the angle c. Its magnet sits anyhow, the sensor counts the other way round and is not quite even."""
+    return (211.3 - c + 0.5 * math.sin(math.radians(c + 30))) % 360
 
 
 class CellBus:
     def __init__(s, cfg, seed=1, dt=0.02):
         s.cfg, s.now, s.rng = cfg, 0.0, random.Random(seed)
+        s.cal = dict(
+            give={f'{k} spring switch': (q['load'] + q['rate'] * q['switch']) / q['bends'] for k, q in SPRING.items()},
+            angle={'Wrist angle sensor': [[c, round(wrist(c), 2)] for c in (-90, 0, 90, 180)]},
+            place=dict(ball=list(STAR), cone=list(CONE), high=HIGH),
+        )
         s.d, s.ref = {}, {}
         s.w = {}
         s.at = {}
@@ -148,12 +168,24 @@ class CellBus:
     def follow(s, k, way, i, per):
         s.d[k]['plan'] = 'track', way, i, per
 
-    def halt(s, k):
+    def halt(s, k, *sec):
         d = s.d[k]
         if d['plan'] and d['plan'][0] == 'track':
             d['plan'][1].stopping = True
         else:
             d['plan'] = None
+
+    # --- the board of the probe and the glass scales ---
+    def still(s, a):
+        w = s.w[s.at[a][0]]
+        return w.frozen is not None or s.now - DELAY - w.calm > 0.2
+
+    def silent(s, a):
+        w = s.w[s.at[a][0]]
+        return 0.02 if w.frozen is None else s.now - w.frozen[0]
+
+    def length(s, a):
+        return s.read(a)
 
     def correct(s, k, by):
         d = s.d[k]
@@ -212,6 +244,8 @@ class CellBus:
             return w.wire[n]
         v = w.shown(n)
         full = q['full']
+        if q.get('range') == 'button':
+            return 500 + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
             return v / full * 5000 if q['range'] == 'volt' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
@@ -234,6 +268,13 @@ class CellBus:
         return w.stuck[n] if n in w.stuck else abs(d['dem'] - s.position(k)) / d['per']
 
 
+# Springs under the work of the motor cell that stand under load (design/Motors). bends: N for each mm that press and screw give way, assumed until the bench test has found it.
+SPRING = dict(
+    Press=dict(axis='press/Press Z', what='hot plate down', up='hot plate up', load=2400.0, rate=720.0, switch=0.25, stop=0.9, bends=20000.0, need=2500.0, top=3100.0),
+    Join=dict(axis='join/Join Z', what='pin down', up='pin up', load=456.0, rate=285.0, switch=0.2, stop=1.1, bends=5000.0, need=500.0, top=800.0),
+)  # fmt: skip
+
+
 class World:
     """What happens in one cell: air, suction, speeds, parts, tools, people."""
 
@@ -245,6 +286,10 @@ class World:
         s.rpm = C.defaultdict(float)
         s.hot = {}
         s.stuck, s.wire, s.dead = {}, {}, set()  # signal -> value, signal -> uA, outputs without effect
+        s.coil, s.laid = (
+            0.352,
+            {},
+        )  # mm, the real sheet of the coil that is in. The sheets that lie in the stack of each motor
         s.cut = [0.0, 0.0]  # seconds along the outline of a sheet, and seconds of them with beam and air
         s.sheet = False  # a sheet hangs at the magnet
         s.slip = {}  # spindle -> share of the speed that it really reaches
@@ -257,11 +302,35 @@ class World:
         s.filled = {}
         s.tool = None
         s.hangs = s.table = False
-        s.e = 0.03
+        s.star, s.cone = dict(zip('XY', STAR)), dict(zip('XY', CONE))
         s.size = 0.0
+        s.high = HIGH
+        s.hang = None  # mm before its end at which a way down puts the part on the ball of the probe
+        s.felt = C.deque([(-9.0, 0.0)], 50)  # when the push at the ball has changed, and to what
+        s.calm = -9.0  # since when it is the same
+        s.pushed = 0.0  # the farthest of all
+        s.frozen = None  # since when the board of the probe says the same, and what
+        s.wrist = 0.0  # degrees that the wheel of the wrist has slipped
+        s.slid = C.defaultdict(float)  # mm that an axis has slipped behind its motor
+        s.faces = None, []
+        # how the part lies in the hand: across, along (mm), askew (radians), wide, long (mm more than drawn), hole (mm that its holes stand off along it).
+        # pad: how far the fixed pad stands behind its place. low: mm that its lower side lies higher than drawn, tilt: and so much more for each mm along the hand
+        s.lies = C.defaultdict(float, LIES)
+        s.sides = {}  # step -> direction in the hand to which the edge that is cut there looks, angle of the wrist
+        s.deep, s.over = {}, (
+            None,
+            {},
+        )  # step -> how much less deep than it should the cone has cut, mm: (least, most). mm over the ring by step, as the list says
+        s.temp = dict(Part=21.0, Master=21.0)
+        s.offs = {}  # step -> how much farther from the edge the cone has run than it should, mm: (least, most)
         s.slow = 1.0  # tests: share of the warming time
         s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
         s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
+        s.soft, s.thick, s.most = (
+            {},
+            0.0,
+            {},
+        )  # springs: share of their load. mm that the work is higher than on the drawing. largest force
         s.harm = ''  # what would have spoiled a part or a tool, seen from the machine and not from the program
         s.was = s.slow_s = s.dry_s = 0.0
 
@@ -300,6 +369,8 @@ class World:
                 want *= s.slip.get(n, 1.0)
                 up = q['full'] * (1.0 if n == 'Laser source power' else dt / 4)  # light needs no time
                 s.rpm[n] += max(-up, min(up, want - s.rpm[n]))
+        if s.name == 'Gauge' and s.plant:
+            s._probe()
         if s.name == 'Gauge':
             s.bar = min(s.bar + (0.25 * dt if s.on('Air pump motor run') else 0.0), 2.5)
             s.bar = max(0.0, s.bar - (0.05 * dt if s.on('Puff valve') else 0.0) - s.leak * dt)
@@ -311,6 +382,7 @@ class World:
             )
             s.bar = max(0.0, s.bar)
             s._sheet(dt)
+            s._pressed()
             for n, T in s.hot.items():
                 P = 400.0 if (s.on(f'{n} relay') or f'{n} relay' in s.stuck) and s.power() else 0.0
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
@@ -335,6 +407,8 @@ class World:
             s.sheet = s.sheet or s.on('Stacker magnet', 0.2) and s.cut[1] > 0.9 * s.cut[0] > 0 and 'sheet' not in s.gone
         elif w == 'stacker over the strip':
             s.sheet = False
+        elif w == 'magnet up' and s.sheet and s.last('cut/Stacker lift')[0].endswith('stators'):
+            s.laid.setdefault(m.spec.get('nr'), {})[m.k] = s.coil
 
     def _bar(s, dt):
         """A turned part: chips only with coolant and a bar that turns. The place of the slide in a last cut decides what the part has in the end."""
@@ -364,12 +438,163 @@ class World:
     def typed(s, m):
         """What an honest person reads from the micrometer."""
         r, dice = m.number, s.bus.rng
+        if r['do'] == 'coil':
+            return round(s.coil + dice.uniform(-0.002, 0.002), 3)
         if not r['judge']:
             s.err = dice.uniform(-0.05, 0.05)
             return round(r['value'] + 2 * s.err + dice.uniform(-0.002, 0.002), 3)
         cuts = [v for (job, _), v in sorted(s.cuts.items(), key=lambda q: q[0][1]) if job == m.job]
         err, by = cuts[r['cut']] if r['cut'] >= 0 else (0.0, 0.0)
         return round(r['value'] + 2 * (err - by) + dice.uniform(-0.002, 0.002), 3)
+
+    # the probe of the gauge cell
+    def true(s, n):
+        """Where the slide is. Its screw is not perfect, so that differs from what the motor knows."""
+        z = s.z(n)
+        return z + 0.012 * math.sin(z / 37.0) + s.slid[n]
+
+    def push(s):
+        """(mm, axis along which) the ball is pushed now."""
+        m = s.m('Gauge/X')
+        L = m.cfg['moves'].get(m.job) or ()
+        i = m.k
+        if not L or m.job == R.BY_HAND:
+            return 0.0, 'X'
+        if s.faces[0] != (id(L), i):
+            F = []
+            for j in (i, i - 1):
+                w = L[j]['what'] if 0 <= j < len(L) else ''
+                a, b = (m.planned(m.job, j), m.planned(m.job, j + 1)) if w.startswith('probe: ') else ({}, {})
+                if w.startswith('probe: touches'):
+                    n = max(L[j]['to'], key=lambda n: abs(b[n] - a[n]))
+                    way = 1 if b[n] > a[n] else -1
+                    d = (way, 0) if n[-1] == 'X' else (0, -way)
+                    if n == 'Gauge/Z':
+                        F.append((n, b[n] - s.up(s.from_hand('ball', b)[1]), way, None))
+                        continue
+                    e = 0.0 if w.endswith('ring') else s.behind(j, 'ball', b, d, w.endswith('hole'))
+                    F.append((n, b[n] + way * e, way, w.endswith('ring')))
+                elif w == 'probe: down':
+                    F.append(('Gauge/Z', b['Gauge/Z'], -1, False))
+            s.faces = (id(L), i), F
+        out = 0.0, 'X'
+        for n, z, way, ring in s.faces[1]:
+            if ring is None:  # the lower side or a floor comes down on it
+                v = z - s.z(n)
+            elif n == 'Gauge/Z':
+                v = 0.0 if s.hang is None else s.hang - abs(s.z(n) - z)
+            else:
+                v = way * (s.true(n) - z) - (s.star[n[-1]] * way + s.size)
+            out = max(out, (v, n[-1]))
+        return out
+
+    def up(s, u):
+        """mm that the lower side of the real part lies higher than drawn, so far along the hand."""
+        return s.lies['low'] + s.lies['tilt'] * u
+
+    def ringless(s, m, k):
+        """mm that the list wants between the ring and the part at the step of now. Read from the list and not from what the program has made of it."""
+        L = m.cfg['moves'].get(m.job) or ()
+        if s.over[0] != id(L):
+            by, out = 0.0, {}
+            for r in s.q['lists'][m.spec['list']]:
+                by = ((r[9] if len(r) > 9 else {}).get('raised', 0.0) if r[1] != 'cutter' or not r[2].startswith('along') else by)  # fmt: skip
+                out[r[0]] = by
+            s.over = id(L), out
+        return s.over[1].get(L[k].get('step'), 0.0)
+
+    def from_hand(s, tool, at):
+        """Place of a tool of the bench in the hand (across, along), and the angle of the hand."""
+        P, c = s.q['stand'], math.radians(at['Gauge/C'])
+        x, y = P[tool][0] - P['hand'][0] - at['Gauge/X'], P[tool][1] - P['hand'][1] + at['Gauge/Y']
+        return x * math.cos(c) + y * math.sin(c), y * math.cos(c) - x * math.sin(c)
+
+    def moved(s, j, v, u, hole):
+        """How far this point of the part lies beside its drawn place at step j. The jaws keep the middle, the pads put the end to where they stand."""
+        m, L = s.m('Gauge/X'), s.lies
+        again = [q['what'] for q in m.cfg['moves'][m.job][:j]]
+        dv, du = L['across'], L['long'] / 2 + L['pad'] if 'turner: jaws close' in again else L['along']
+        grow = (0.0, L['hole']) if hole else (L['wide'] / 2 * math.copysign(1, v), L['long'] / 2 * math.copysign(1, u))
+        return dv - L['askew'] * u + grow[0], du + L['askew'] * v + grow[1]
+
+    def behind(s, j, tool, at, d, hole):
+        """How much later the face that looks along d in the room comes to the ball."""
+        c = math.radians(at['Gauge/C'])
+        x, y = s.moved(j, *s.from_hand(tool, at), hole)
+        return -(x * (d[0] * math.cos(c) + d[1] * math.sin(c)) + y * (d[1] * math.cos(c) - d[0] * math.sin(c)))
+
+    def _cone(s, m, L):
+        """How far the cone runs beside its place at the edge of the real part."""
+        w = L[m.k]['what'] if m.moving and m.k < len(L) else L[m.k - 1]['what'] if m.k else ''
+        if m.state != 'RUN' or not w.startswith(('cutter: along', 'cutter: into the hole')):
+            return
+        a = m.planned(m.job, m.k)
+        real = {n: s.true(n) - s.cone[n[-1]] for n in ('Gauge/X', 'Gauge/Y')} | {'Gauge/C': s.z('Gauge/C')}
+        (v, u), (v0, u0) = s.from_hand('cone', real), s.from_hand('cone', a)
+        if w.endswith('hole'):
+            if m.moving:
+                return  # it still comes down
+            x, y = s.moved(m.k, v0, u0, True)
+            off = math.hypot(v - v0 - x, u - u0 - y)
+        elif m.moving:
+            v1, u1 = s.from_hand('cone', m.planned(m.job, m.k + 1))
+            if 'cuts' in L[m.k]:  # one way of many pieces: the one on which it is just now
+                if not m.run:
+                    return
+                P, i = L[m.k]['way'], min(bisect.bisect(m.run.t, m.run.now), len(m.run.t) - 1)
+                a = [a | dict(zip(P['names'], p)) for p in P['points'][i - 1 : i + 1]]
+                (v0, u0), (v1, u1), a = s.from_hand('cone', a[0]), s.from_hand('cone', a[1]), a[0]
+            x, y = s.moved(m.k, v, u, False)
+            n = u1 - u0, v0 - v1  # square to the way, away from the part
+            if math.hypot(*n) < 1e-6:
+                return  # a row that goes nowhere
+            k = math.copysign(1 / math.hypot(*n), n[0] * (v0 + v1) + n[1] * (u0 + u1))
+            off = k * ((v - v0 - x) * n[0] + (u - u0 - y) * n[1])
+            s.sides[m.k] = tuple(round(k * q, 3) + 0.0 for q in n), a['Gauge/C']
+        else:
+            return
+        k = m.k if m.moving else m.k - 1
+        less = s.z('Gauge/Z') - a['Gauge/Z'] + s.up(u) - s.high
+        less = less if s.ringless(m, k) else max(less, 0.0)  # the ring goes along with the part, as far as its stop
+        lo, hi = s.deep.get(k, (less, less))
+        s.deep[k] = min(lo, less), max(hi, less)
+        if abs(less) > 0.15:
+            s.harm = s.harm or f'the chamfer is spoiled: the cone cuts {-less:+.2f} mm too deep'
+        lo, hi = s.offs.get(k, (off, off))
+        s.offs[k] = min(lo, off), max(hi, off)
+        if abs(off) > 0.15:  # of 0.3 mm
+            s.harm = s.harm or f'the chamfer is spoiled: the cone runs {off:+.2f} mm beside its place at the edge'
+
+    def _probe(s):
+        v, n = s.push()
+        v = max(v, 0.0)
+        s.pushed = max(s.pushed, v)
+        if abs(v - s.felt[-1][1]) > 1e-5:
+            s.felt.append((s.bus.now, v))
+            s.calm = s.bus.now
+        if v > (0.953 if n == 'Z' else 1.25):  # electronics/C1/gauge: there its steel gives way
+            s.harm = s.harm or f'the star of the probe is broken: pushed {v:.2f} mm along {n}'
+        m = s.m('Gauge/X')
+        L = m.cfg['moves'].get(m.job) or ()
+        if L and m.job != R.BY_HAND:
+            s._cone(m, L)
+        if abs(s.wrist) > 2 and m.moving and m.k < len(L) and L[m.k]['what'] == 'load: down':
+            s.harm = s.harm or 'the jaws hit the part, because the wrist stands askew'
+
+    def ball(s, late):
+        """What the board shows: a little late, and just after a step its mean still holds the step."""
+        if s.frozen is not None:
+            return s.frozen[1]
+        t = s.bus.now - late
+        v, old, since = next(((v, s.felt[i - 1][1] if i else v, t0) for i, (t0, v) in reversed([*enumerate(s.felt)]) if t0 <= t), (0.0, 0.0, 0.0))  # fmt: skip
+        m = s.m('Gauge/X')
+        alu = (m.spec or {}).get('par', {}).get('metal') != 'steel' and not any(ring for *_, ring in s.faces[1])
+        dent = 0.00045 if any(n == 'Gauge/Z' for n, *_ in s.faces[1]) else 0.0000493
+        v -= dent if alu and v > dent else 0.0
+        return max(v + max(-0.0035, min(0.0035, old - v)) * math.exp(-(t - since) / 0.055), 0.0)
+
+    def freeze(s):
+        s.frozen = s.bus.now, s.ball(DELAY)
 
     def _tool(s):
         """The clip gives its tool to the spindle when the drawbar comes up there, and takes it back when it goes down."""
@@ -423,6 +648,38 @@ class World:
             return z + 0.05, 1
         return None
 
+    def springs(s, k):
+        """(how far the springs under this work have given way in mm, force in N). They stand under load, so nothing gives way before that load, only the press bends a little."""
+        q = SPRING[k]
+        m = s.m(q['axis'])
+        L = m.cfg['moves'].get(m.job) or ()
+        z = next((x[3][q['axis']] for x in s.q['lists'][m.spec['list']] if x[2] == q['what']), None) if L else None
+        load = q['load'] * s.soft.get(k, 1.0)
+        rest = 0.0 if load else 0.3  # a stack of springs without load stands lower
+        if z is None or 'stack' in s.gone:
+            return rest, 0.0
+        par, new = m.spec['par'], s.q['values']['sheet']
+        high = sum(t + new / jobs.FILL - new for t in s.laid.get(m.spec.get('nr'), {}).values())
+        x = max(0.0, s.z(q['axis']) - z + high - par['high'] + s.thick)
+        p = min(max((q['bends'] * x - load) / (q['bends'] + q['rate']), rest), q['stop'])
+        return p, max(q['bends'] * (x - p), 0.0)
+
+    def _pressed(s):
+        """A stack or a joint that never felt its force, or too much of it, is scrap."""
+        for k, q in SPRING.items():
+            m = s.m(q['axis']) if s.plant and s.unit.get(q['axis']) in s.plant.m else None
+            L = m.cfg['moves'].get(m.job) or () if m else ()
+            x = L[m.k] if m and m.k < len(L) else {}
+            w = (
+                x['what'] if x and q['axis'] in m.moving and m.moving[q['axis']] == x['to'].get(q['axis']) else ''
+            )  # and not a step of the order that presses
+            if w.endswith(q['up']) and s.most.get(k) is not None:
+                F = s.most.pop(k)
+                if not q['need'] <= F <= q['top']:
+                    s.harm = s.harm or f'{k}: went up after {F:.0f} N'
+            elif w.endswith(q['what']) or s.most.get(k) is not None:
+                s.most[k] = max(s.most.get(k) or 0.0, s.springs(k)[1])
+
     def held(s):
         """The fingers stand at a piece: after a grip until they open."""
         m = s.m('hand/Runner finger 1')
@@ -475,20 +732,23 @@ class World:
         if n.startswith('Cassette code'):
             return s.tray == int(n[-1])
         if n == 'Probe body':
-            for a in ('Gauge/X', 'Gauge/Y'):
-                w, z, way = s.last(a)
-                m = s.m(a)
-                if w.startswith('touches') and a in m.cfg['moves'][m.job][m.k - 1]['to']:
-                    return s.beyond(a, 'touches', s.e * way + s.size) + s.bus.rng.uniform(0, 0.001)
-            return 0.0
+            return s.ball(DELAY) + s.bus.rng.uniform(0, 0.0001)
+        if n == 'Wrist angle sensor':
+            return wrist(s.z('Gauge/C') + s.wrist)
+        if n.endswith(' scale'):
+            return 41.7 + s.true(f'Gauge/{n[0]}')
         if n == 'Shake sensor':
             return 1.5
         if n.endswith('thermometer'):
-            return 21.0
+            return s.temp[n.split()[0]]
         if n == 'Grip motor current':
-            L = s.m('Gauge/Grip')
-            G = max((q['to'].get('Gauge/Grip', 0) for q in L.cfg['moves'].get(L.job, ()) if 'way home' not in q['what']), default=0)  # fmt: skip
-            return 0.0 if 'part' in s.gone or not G else max(0.0, s.z('Gauge/Grip') - G - 0.3) * 80
+            m = s.m('Gauge/Grip')
+            L = [(j, q['to']['Gauge/Grip']) for j, q in enumerate(m.cfg['moves'].get(m.job, ())) if CLOSES.search(q['what']) and 'Gauge/Grip' in q['to']]  # fmt: skip
+            if 'part' in s.gone or not L:
+                return 0.0
+            # where the faces of the part are in this grip. Turned over it may be held at a narrower place
+            G = next((z for j, z in reversed(L) if j <= m.k), L[0][1])
+            return max(0.0, s.z('Gauge/Grip') - G - 0.3) * 80
         if n == 'Pad motor current':
             L = s.m('Gauge/Pad')
             G = max((q['to'].get('Gauge/Pad', 0) for q in L.cfg['moves'].get(L.job, ())), default=0)
@@ -566,10 +826,9 @@ class World:
             return s.hot[n.split()[0] + ' heater'] < 250
         if n == 'Heaters are cut':
             return not s.power()
-        if n == 'Press Z motor current':
-            return s.beyond('press/Press Z', 'hot plate down', 0.5) * 1500 if 'part' not in s.gone else 0.0
-        if n == 'Join Z motor current':
-            return s.beyond('join/Join Z', 'pin down', 0.5) * 400 if 'part' not in s.gone else 0.0
+        if n.endswith(' spring switch'):
+            k = n.split()[0]
+            return s.springs(k)[0] >= SPRING[k]['switch']
         if n == 'Driver motor current':
             return s.beyond('join/Join driver', 'screws', 30) * 0.02 if 'screw' not in s.gone else 0.0
         if n == 'Cutter drive place':
@@ -580,7 +839,7 @@ class World:
             m = s.m('test/Test load')
             L = m.cfg['moves'].get(m.job, ())
             run = m.moving and m.k < len(L) and L[m.k]['what'].endswith('runs')
-            return 900.0 if run and 'torque' not in s.gone else 0.0
+            return 8.8 if run and 'torque' not in s.gone else 0.0
         return 0.0
 
 
@@ -683,7 +942,7 @@ def demo(cell):
         return [('three pallets without material', dict(list='mill', pieces=3, par=dict(metal='alu', rpm=6000, pallets=L)))]  # fmt: skip
     if cell == 'Motors':
         w = next(w for w in q['work'] if w[1] == 'M42B')
-        return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, turns=1, grind_bore=8, grind_rotor=8)))]
+        return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, high=0.73, turns=1, grind_bore=8, grind_rotor=8)))]
     out = [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
     turned = [(w[0], dict(list=w[1], par=w[2])) for w in q['work'] if w[1] in q.get('turned', ())]
     return out + turned[:2]

@@ -49,8 +49,8 @@ Which number belongs to which side is a proposal, in the order front, back, left
 
 | cabinet | loss, W | fans | °C inside at 30 °C outside | limit, °C |
 |---|---|---|---|---|
-| cells cabinet | 413 | 2 | 38.8 | 45 |
-| Motors: Cell cabinet | 69 | 1 | 33.2 | 45 |
+| cells cabinet | 422 | 2 | 39.0 | 45 |
+| Motors: Cell cabinet | 61 | 1 | 32.8 | 45 |
 | Mill: Cabinet | 235 | 1 | 40.3 | 45 |
 | Lathe: Cabinet | 126 | 1 | 35.9 | 45 |
 | Gauge: Control box | 3 | 0 | 33.9 | 45 |
@@ -61,11 +61,11 @@ The cells cabinet has 2 fans of 55 m³/h.
 
 | for | new list, US$ | takes the place of, US$ | more than before, US$ |
 |---|---|---|---|
-| Motors | 3,215 | 1,528 | 1,687 |
+| Motors | 3,304 | 1,528 | 1,776 |
 | Mill | 2,253 | 1,554 | 699 |
 | Lathe | 2,138 | 1,438 | 700 |
-| Gauge | 1,536 | 593 | 943 |
-| all four | 4,995 | 0 | 4,995 |
-| **sum** | **14,137** | 5,114 | **9,024** |
+| Gauge | 1,572 | 631 | 941 |
+| all four | 5,000 | 0 | 5,000 |
+| **sum** | **14,267** | 5,151 | **9,115** |
 
 [buying.csv](buying.csv) has every line. 18 % of the sum is guessed. Freight and tax are not in it. [replaces.csv](replaces.csv) names the lines of the cells that fall away, with their sums.

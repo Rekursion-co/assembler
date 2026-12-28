@@ -2,7 +2,7 @@
 
 > Everything here is calculated and drawn, nothing is built. It does not replace a licensed electrician, a laser safety officer or the person who signs the hazard list.
 
-146 devices, 671 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
+149 devices, 682 wires, 18 fuses. All tables and the [drawing](schematic.pdf) come from `python design/src/cellwires.py`. Do not change them by hand: change design/inputs/cell_*.csv or the parts of the cell and run it again.
 
 ## Feed
 
@@ -19,9 +19,9 @@ In front of them stands FB10, C16. Everything is 230 V, 50 Hz, in the [cells cab
 
 ## Cabinet
 
-Cell cabinet: 69 W of heat, 33.2 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
+Cell cabinet: 61 W of heat, 32.8 °C inside at 30 °C in the room with 1 fan(s). Limit 45 °C.
 
-These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M7, M8, M9, Oven heater relay, Q2.
+These found no room there and stand in the cells cabinet: Filter fan drive, G1, G2, G3, G4, Heater contactor 1, Heater contactor 2, KB, M1, M10, M2, M3, M7, M8, M9, Oven heater relay, Press heater relay, Q2.
 
 ## Safety circuit
 
@@ -71,6 +71,42 @@ These signals are not part of the safety circuit. The program reads them before 
 | Suction switch | no cut and no grinding | 1 while the filter fan draws air |
 
 [logic.csv](logic.csv) is the program of the controller for this cell, [contacts.csv](contacts.csv) every contact, [faults.csv](faults.csv) what each single fault does.
+
+
+## Cables that move
+
+15 bundles bend while the cell works. `python design/src/cellloops.py` found a place for each of them that nothing enters in any program, and the models in verify/ play every program again with them in place. [loops.csv](../data/loops.csv) has every size.
+
+| to | from | cables | as | bend, mm | length, mm | strap that moves | strap that stands |
+|---|---|---|---|---|---|---|---|
+| Cut bridge | base | 5 | loop in spiral wrap | 51.1 | 282 | 5 mm of strap, side +z at 4470 161 1202 | 5 mm of strap, side -x at 4457 223 1087 |
+| Cut head | Cut bridge | 2 | loop in spiral wrap | 40.0 | 218 | 0 mm of strap, side +z at 4393 306 1236 | 30 mm of strap, side -z at 4393 213 1214 |
+| Grind head | base | 5 | loop in spiral wrap | 51.1 | 310 | 10 mm of strap, side +y at 5146 288 1228 | 6 mm of strap, side +x at 5155 170 1142 |
+| Grind tool | Grind head | 2 | loop in spiral wrap | 46.2 | 232 | 50 mm of strap, side +y at 5214 346 1324 | 24 mm of strap, side -y at 5240 319 1241 |
+| Join head | base | 6 | loop in spiral wrap | 51.1 | 313 | 8 mm of strap, side +y at 5677 289 1184 | 2 mm of strap, side -x at 5665 171 1092 |
+| Join tool | Join head | 3 | loop in spiral wrap | 51.1 | 252 | 6 mm of strap, side +y at 5584 343 1246 | 123 mm of strap, side -y at 5616 319 1292 |
+| Press head | base | 2 | loop in spiral wrap | 41.8 | 270 | 2 mm of strap, side +x at 4717 339 1190 | 2 mm of strap, side +x at 4717 258 1115 |
+| Stacker | base | 2 | bow in spiral wrap | 46.8 | 218 | 3 mm of strap, side +z at 4485 357 1080 | 20 mm of strap, side +y at 4485 259 1072 |
+| Stacker lift | Stacker | 1 | loop in spiral wrap | 14.0 | 147 | 6 mm of strap, side -x at 4500 455 1186 | 6 mm of strap, side -x at 4500 427 1140 |
+| Wind head | base | 4 | loop in spiral wrap | 51.1 | 312 | 6 mm of strap, side +y at 5480 290 1184 | 10 mm of strap, side -x at 5467 177 1092 |
+| Wind tool | Wind head | 1 | loop in spiral wrap | 14.0 | 115 | 4 mm of strap, side +y at 5410 344 1244 | 12 mm of strap, side -z at 5421 309 1232 |
+| arm | runner lift | 4 | bow in spiral wrap | 18.0 | 109 | 59 mm of strap, side +z at 4732 779 1182 | 29 mm of strap, side +x at 4713 780 1146 |
+| contacts | base | 2 | loop in spiral wrap | 20.0 | 157 | 30 mm of strap, side -x at 5795 326 1117 | 8 mm of strap, side -x at 5799 338 1084 |
+| runner | base | 10 | chain 25 x 38, bend 75 | 75.0 | 760 | 18 mm of strap, side +y at 4761 763 963 | 17 mm of strap, side -z at 5198 582 922 |
+| runner lift | runner | 7 | loop in spiral wrap | 51.1 | 295 | 20 mm of strap, side -y at 4654 821 1220 | 117 mm of strap, side +y at 4603 854 1149 |
+
+A strap is a strip of aluminium of 20 x 2 mm that is bent to its place, with two screws M4: hold it there, mark the holes, drill 3.3 mm and cut M4. A thin bundle beside a bought body is tied to a glued base. The length goes from clamp to clamp, leave it as it is: a longer loop hangs into the way of something. Move each axis by hand from end to end before the first start.
+
+Some ends are softer than the rest of their cable, or go through a slip ring:
+
+- W Stacker magnet: two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A.
+- W Spring contacts: eight soft silicone wires of 0.08 mm2, they carry signals of a test.
+- W Hand drive: seven soft silicone wires, two of 0.14 mm2 and five of 0.08 mm2, in one jacket. In the arm end they lie as a loose coil, cell_coils.csv.
+- W Runner wrist home: three soft silicone wires of 0.08 mm2 in one jacket.
+- WE Wrist motor: six soft silicone wires of 0.08 mm2 in one jacket, two and two twisted.
+- WM Wrist motor: four soft silicone wires of 0.25 mm2 in one jacket. The motor takes 1.4 A.
+- W Wire sensor: soft silicone, signals only.
+- W Leak test: three soft silicone wires of 0.14 mm2 for 600 V. The test drives less than 1 mA, the rest of its way is the usual cable.
 
 ## Order of work
 

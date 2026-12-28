@@ -82,7 +82,14 @@ Dock leg out 2,shelf,two M5x16 with washers from below
 Tray out,Dock out,"slides in from the aisle, two pins 5 x 16 stop it in the slots of its rear edge"
 Tray pin 3,Dock out,pressed in
 Tray pin 4,Dock out,pressed in
-Probe,Probe body,"thread M3, 5 mm long, and a drop of thread lock of low strength"
+Probe hub plate,Probe star,"glued with epoxy of two parts, edge on edge with the lugs of the star"
+Probe hub plate 2,Probe star,"glued with epoxy of two parts, edge on edge with the lugs of the star"
+Probe stem,Probe hub plate 2,its collar of 7 mm stands on it and the nut below pulls it down
+Probe nut,Probe stem,thread M3
+Probe,Probe stem,"thread M2 x 0.4, 3.2 mm long"
+Probe cap,Probe stem,Ø4 H7/h6 and a drop of retaining compound
+Probe gauges,Probe star,"glued with cyanoacrylate for strain gauges, on both sides at the same place"
+Probe gauges,Probe strip,"glued with cyanoacrylate for strain gauges, on both sides at the same place"
 Cutter block,Cutter rail,runs on it. The lift spring pushes it up to the head of the stop screw
 Stop foot,Tool plate,"stands on it, the weight of the slide keeps it down. The rail behind it keeps it from turning"
 Stop nut,Stop foot,"thread M3, locks the stop screw on it. Flat spanner 5.5, at most 3.5 mm thick, from the front"
@@ -120,6 +127,8 @@ Pad coupling,Pad motor,clamped
 Filter box,shelf,"stands on it, slides out"
 Fan,Filter box,printed shroud
 Control box,shelf,"four rubber-coated magnets 22 x 6 under it, 40 N each, on the steel sheet"
+Rivets terminal rail,Control box,closed in its holes
+Control box,Terminal rail,2 blind rivets 3.2 x 6
 Hose,Filter box,plugged in
 Hose,Hose clip,pushed through its ring of 28.1 mm
 Hose,Hose clip 2,pushed through its ring of 28.1 mm

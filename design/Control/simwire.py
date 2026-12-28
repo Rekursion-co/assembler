@@ -17,9 +17,6 @@ import cellbus, cells, ethercat, modbus, odrive, shop, simcell, simhw, test_cell
 
 DROPS = 0.04  # s until the contactors have fallen
 SOFT = 20.0  # counts that a step motor gives way under all its torque: a quarter of a wave of its 50 teeth, 1.8 degrees. A drive that corrects its place may show less, or nothing
-LC3 = dict(
-    fc=3, form='int32 hi', places=[0, 2, 4, 6], zero=[7000.0] * 4, one=[100.0] * 4, unit=1.0
-)  # made up, as registers.py would find it
 VERSION = {
     'Lathe-U3': (5, 1, 0),
     'Lathe-U4': (4, 4, 58),
@@ -83,6 +80,8 @@ class Hard:
                 m = s.M[k] = simhw.SimModule(r['type'])
                 m.now = lambda: s.B.now
                 m.inp, m.ana = (lambda i, k=k: s.inp(k, i)), (lambda i, k=k: s.ana(k, i))
+                if m.kind == 'IB':
+                    m.board = s.board
                 P.setdefault(int(r['bus'].split()[-1]), {})[int(r['address'])] = m
         s.R = {(r['module'], int(r['channel'])): r for r in cellbus.channels(cell)}  # how it is really wired
         s.sig = {tuple(q['at'][1:]): (n, q) for n, q in s.q['signals'].items() if q['at'][0] == cell}
@@ -96,10 +95,13 @@ class Hard:
             D = cellbus.can(cell)
             lines.append(odrive.Line(s.line, [cellbus.motor(d, r, VERSION[d]) for d, r in D.items()]))
         s.chain = cellbus.Drives(*lines)
-        s.maps = cellbus.maps_of(cell) | dict(LC3=LC3)
+        s.maps = dict(ENC2=dict(fc=3, form='int32 hi', places=[0, 2], zero=[0.0, 0.0], one=[1e4, 1e4], unit=10.0)) | cellbus.maps_of(cell)  # fmt: skip
         s.cal = dict(
             edge={d: a['edge'] + s.shift[d] for d, a in s.per.items() if 'edge' in a and d in s.dr},
             small={d: cellbus.fitted(a) for d, a in s.per.items() if d in s.act},
+            give=s.B.cal['give'],
+            angle=s.B.cal['angle'],
+            place=s.B.cal['place'],
             load={d: dict(zero=0.0, full=1000.0 if s.fact[d].get('torque') else SOFT) for d in s.force if d in s.dr},
         )  # fmt: skip
 
@@ -130,22 +132,39 @@ class Hard:
         if kind == 'TC1':
             n = next(n for n, h in s.q['heaters'].items() if h['sensors'][0] == [k, c])
             return w.wire[n] if n in w.wire else round(10 * w.hot[n])
-        if kind == 'IB':
-            return w.shown(s.sig[k, c][0]) if (k, c) in s.sig else 0.0
+        if kind == 'ENC2':
+            return 1000 * w.shown(s.sig[k, c][0]) if (k, c) in s.sig else 0.0  # steps of 1 um
         r = s.R.get((k, c))
         if r and f"{s.name}/{r['device']}" in s.act:
             return round(s.act[f"{s.name}/{r['device']}"])
         if (k, c) not in s.sig:
-            return 0 if kind == 'LC3' else 4000
+            return 4000
         n, q = s.sig[k, c]
         if n in w.wire:
             return w.wire[n]
         v, full = w.shown(n), q['full']
-        if kind == 'LC3':
-            return 100 * v + 7000
+        if q.get('range') == 'button':
+            return 500 + 4000 * v / full
         if q.get('range', '4-20') != '4-20':
             return v / full * 5000 if q['range'] == 'volt' else v * 1000
         return 12000 + v / full * 8000 if q.get('low', 0) <= -0.2 * full else 4000 + v / full * 16000
+
+    def board(s):
+        """The card C1 with the program c1gauge, electronics/C1/gauge: it knows of a touch after 12 ms."""
+        w = s.w
+        if w.plant is None:
+            return 0, 0, 0, 15, 0, 8 + 32
+        v, n = w.ball(0.012) if 'Probe body' not in w.stuck else w.stuck['Probe body'], w.push()[1]
+        x, y, z = (round(1e4 * v * (n == a) * (-1 if a == 'Z' else 1)) for a in 'XYZ')
+        still = s.B.now - 0.012 - w.calm > 0.2
+        return (
+            x,
+            y,
+            z,
+            round(10 * w.shown('Shake sensor')),
+            round(100 * w.shown('Wrist angle sensor')) % 36000,
+            8 * still + 16 * (v >= 0.05) + 32,
+        )
 
     # --- the cell itself ---
     def world(s, dt):
@@ -201,20 +220,16 @@ class Hard:
                 d = s.bus._motor(tuple(q['at']))
                 w.rpm[n] = 60 * (s.can[d].v if d in s.can else s.dr[d].v / ethercat.TURNS)
 
-
-class Rig(Hard, test_cells.Rig):
-    """The cell with its program, all in one thread and in simulated time."""
-
-    def __init__(s, cell, journal=None, **k):
-        Hard.__init__(s, cell, **k)
-        cfg = s.cfg
+    # --- the bus of the program ---
+    def connect(s, cal=None, table=cellbus.channels, cycle=ethercat.CYCLE):
+        """All in one thread and in simulated time. cal: what the bench test has found, or nothing yet. cycle: longer than real only where no motor turns, to save time."""
         s.bus = b = cellbus.Wires(
-            cfg,
+            s.cfg,
             s.chain,
             {i: modbus.Line(p) for i, p in s.port.items()},
-            s.cal,
+            s.cal if cal is None else cal,
             maps=s.maps,
-            table=k.get('table', cellbus.channels),
+            table=table,
         )
         s.free = dict.fromkeys(s.port, 0.0)  # when each line has finished its last question
         s.old = {}  # module -> longest time without an answer, output -> longest time without being renewed
@@ -223,8 +238,8 @@ class Rig(Hard, test_cells.Rig):
             s.world(dt)
             b.now += dt
             while b.t_ec < b.now - 1e-9:
-                b.t_ec += ethercat.CYCLE
-                s.line.step(ethercat.CYCLE)
+                b.t_ec += cycle
+                s.line.step(cycle)
                 b.chain.cycle(b.t_ec)
             for d in b.small:
                 b._small(d)
@@ -241,6 +256,16 @@ class Rig(Hard, test_cells.Rig):
                             s.old['beam'] = max(s.old.get('beam', 0.0), b.now - q.renewed[j])
 
         b.step = step
+        return b
+
+
+class Rig(Hard, test_cells.Rig):
+    """The cell with its program, all in one thread and in simulated time."""
+
+    def __init__(s, cell, journal=None, **k):
+        Hard.__init__(s, cell, **k)
+        s.connect(table=k.get('table', cellbus.channels))
+        cfg, b = s.cfg, s.bus
         s.P = P_ = simcell.R.Plant(cfg, b, journal)
         s.w.plant = P_
         s.cell = cells.Cell(cell, P_)
@@ -330,11 +355,17 @@ def working(r):
             ('the spindle turns too fast', runs('Spindle motor', 3000), put(b, 'gain', 1.4), put(b, 'gain', 1.0), ['Mill-U4', 'Spindle motor']),  # fmt: skip
         ]
     if r.name == 'Gauge':
-        m = next(m for m in r.M.values() if m.kind == 'IB')
+        m, w, g = next(m for m in r.M.values() if m.kind == 'IB'), r.w, r.cell.m['Gauge']
+        comes = lambda rest: lambda: g.moving and any(q['do'] == 'feel' and q['rest'] == rest for q in g.guards.values())  # fmt: skip
         return [
-            ('the input board repeats an old reading', inside, put(m, 'frozen', True), put(m, 'frozen', False), ['Probe', 'Shake', 'probe']),  # fmt: skip
-            ('the input board says that its probe is not sound', inside, put(m, 'sound', 6), put(m, 'sound', 7), ['Probe', 'probe']),  # fmt: skip
-        ]
+            ('the wrist has slipped by 5 degrees', inside, put(w, 'wrist', 5.0), put(w, 'wrist', 0.0), ['The wrist']),
+            ('a part comes down on the ball in the middle of its way', comes(0.0), put(w, 'hang', 10.0), put(w, 'hang', None), ['comes down on the ball']),
+            ('a part stands 1 mm too close', comes(0.4), put(w, 'size', -1.0), put(w, 'size', 0.0), ['stands closer']),
+            ('the input board hangs while a part comes to the ball', comes(0.0), put(m, 'frozen', True), put(m, 'frozen', False), ['no new reading']),
+            ('the glass scale of Y stands still', comes(0.0), lambda: w.stuck.update({'Y scale': 0.0}), lambda: w.stuck.clear(), ['Y scale']),
+            ('the input board repeats an old reading', inside, put(m, 'frozen', True), put(m, 'frozen', False), ['Probe', 'Shake', 'probe']),
+            ('the input board says that its probe is not sound', inside, put(m, 'sound', 6), put(m, 'sound', 7), ['Probe', 'probe']),
+        ]  # fmt: skip
     x = r.dr['Motors-U7']
     heat = lambda n: lambda: r.w.hot[n] > 30
     wire = lambda n, v: (lambda: r.w.wire.__setitem__(n, v), lambda: r.w.wire.pop(n))
@@ -411,6 +442,10 @@ def trial(cell, show=False, long=True):
             return n, bad, r
         if not fault(name, put, heal, words, 400.0):
             return n, bad, r
+    if cell == 'Gauge':
+        show and print(f'  the ball was pushed by {r.w.pushed:.2f} mm at most')
+        if not 0.3 < r.w.pushed < 0.9:
+            bad.append(f'Gauge: the ball was pushed by {r.w.pushed:.2f} mm')
     end = FIRST if cell == 'Motors' and not long else 9e9
     why = r.run(until=lambda: r.B.now > end)
     show and print(f'  {r.B.now:7.1f} s  the job: {why or "fine"}')

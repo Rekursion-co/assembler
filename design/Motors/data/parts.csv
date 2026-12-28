@@ -1,6 +1,6 @@
 no,name,group,make,material,size,kg,usd,note
 1,Cut deck,base,mill,EN AW-6082,304.3x735.4x12,6.4365,,
-2,Strip coil,coil,buy,strip coil,62x300x300,17.4,0,
+2,Strip coil,coil,buy,strip coil,62x300x300,24.0,0,
 3,Coil hub,coil,print,PETG,62x149.6x149.6,0.35,,
 4,Coil pin,base,bar,C45,92x16x16,0.1452,,"flat of the pin upwards, for the point of its screw"
 5,Coil cheek,base,mill,EN AW-6082,10x80x288,0.6099,,

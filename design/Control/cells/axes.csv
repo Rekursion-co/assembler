@@ -1,5 +1,5 @@
 cell,unit,axis,how,round,creep,reason
-Gauge,Gauge,Z,drive,no,0.3,lifts first when the axes look for home
+Gauge,Gauge,Z,drive,no,0.6,"lifts first when the axes look for home. Goes with the lower side of the part where no ring sets the depth of a chamfer"
 Gauge,Gauge,X,drive,no,0.6,the ball touches with it
 Gauge,Gauge,Y,drive,no,0.6,the ball touches with it
 Gauge,Gauge,C,drive,no,0,

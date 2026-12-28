@@ -36,14 +36,14 @@ The large wheel is dressed to one narrow rib. The same rib grinds the thread, th
 
 | Question | Answer |
 |---|---|
-| What does it make for one line? | 96 screws, the ways of 50 linear units and 360 of 573 turned parts. For the first line 241 of 330 |
+| What does it make for one line? | 96 screws, the ways of 50 linear units and 372 of 596 turned parts. For the first line 241 of 330 |
 | How long does it take? | 14.7 days, day and night: 288 hours of grinding and 12 hours of turning. The line is planned for 28.3 days |
 | How long can a part be? | 662 mm. The longest screw has 638 mm |
 | Does anything collide? | No, in 331 moves |
 | How exact is a bearing seat? | 2.7 µm either way, 4.5 are allowed |
 | How exact is a screw? | 25 µm over 300 mm, 50 are allowed |
 | Does grinding soften the hard steel? | No. The heat does as much as one hour at 173 °C, 250 are allowed |
-| Does it chatter? | Not in the model. Steel stays calm up to 0.62 mm of depth, the cell takes 0.4 mm |
+| Does it chatter? | Not in the model. Steel stays calm up to 0.54 mm of depth, the cell takes 0.36 mm |
 | Does a burst wheel stay inside? | The wall takes 4 times its energy by a textbook formula. That is no proof, see below |
 | Does the shelf hold it? | Yes, with twice as many ribs in the panels below its feet |
 | Does it shake the line? | About as hard as the service cassette and the motor cell do. Its slides start slowly for that reason |
@@ -68,7 +68,7 @@ The cell is part of the first line and is made before the other cells, because i
 
 ## What still comes from outside
 
-- **195 turned parts of a whole line**, 81 of the first one: 82 are too thick, 40 have holes, slots or flats beside the middle, 29 have a fit that the cell does not hold, and 44 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
+- **197 turned parts of a whole line**, 81 of the first one: 83 are too thick, 40 have holes, slots or flats beside the middle, 29 have a fit that the cell does not hold, and 44 have other reasons. [turned.csv](data/turned.csv) names the reason for each. 18 more are flat, and the laser cuts them.
 - **20 linear units and 9 ball screws** where load, wear or torque is too much for our own ones.
 - **Hardened round bar, wheels, bearings, collets, rails, the glass scale, drives.**
 - **Six round parts of the first cell.** It cannot turn its own. A workshop makes them for about US$45 each, a guess that the table counts.

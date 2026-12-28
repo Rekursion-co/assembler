@@ -24,6 +24,7 @@ dependencies = [
  "c1-core",
  "cortex-m",
  "cortex-m-rt",
+ "gauge-core",
  "r1-chip",
  "sense",
 ]
@@ -102,6 +103,14 @@ name = "embedded-hal"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "361a90feb7004eca4019fb28352a9465666b24f840f5c3cddf0ff13920590b89"
+
+[[package]]
+name = "gauge-core"
+version = "0.1.0"
+dependencies = [
+ "c1-core",
+ "sense",
+]
 
 [[package]]
 name = "nb"

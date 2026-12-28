@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 use std::f64::consts::PI;
 
 use super::beams::{ALUMINIUM, Grid, P3, Section};
-use super::motorcell::{Cell, margins, shapes, tell, timing};
+use super::motorcell::{Cell, margins, shapes, tell};
 use crate::judge::{Finding, Worst, least, most, round};
 use crate::physics::values::Dice;
 use crate::table::{Design, Row, num, numbers};
@@ -89,17 +89,13 @@ fn shelf(c: &Cell, d: &Design) -> Finding {
 struct Size {
     mm: [f64; 3],
     kg: f64,
-    steel: bool,
 }
 
 impl Size {
-    fn new(mut mm: Vec<f64>, kg: f64, material: &str) -> Option<Size> {
+    fn new(mut mm: Vec<f64>, kg: f64) -> Option<Size> {
         mm.truncate(3);
         mm.sort_by(|a, b| b.total_cmp(a));
-        let steel = !["EN AW", "aluminium", "POM", "PETG", "nylon", "G10", "poly", "NBR", "acetal", "CW"]
-            .iter()
-            .any(|m| material.contains(m));
-        (mm.len() == 3).then(|| Size { mm: [mm[0], mm[1], mm[2]], kg, steel })
+        (mm.len() == 3).then(|| Size { mm: [mm[0], mm[1], mm[2]], kg })
     }
 
     fn fits(&self, d: &Design) -> bool {
@@ -130,8 +126,7 @@ fn listed(d: &Design) -> BTreeMap<String, (Size, f64)> {
         let a = r.f("thickness_or_diameter_mm");
         let or = |v: f64| if v > 0.0 { v } else { a };
         let n = r.f("pieces").max(1.0);
-        let Some(s) = Size::new(vec![a, or(r.f("width_mm")), or(r.f("length_mm"))], r.f("kg") / n, &r["material"])
-        else {
+        let Some(s) = Size::new(vec![a, or(r.f("width_mm")), or(r.f("length_mm"))], r.f("kg") / n) else {
             continue;
         };
         for name in r["for"].split(';') {
@@ -146,7 +141,7 @@ fn jobs(d: &Design) -> Vec<(String, Size)> {
     (d.rows("study/R51/parts/jobs.csv").iter())
         .filter(|r| &r["route"] != "supplier")
         .filter_map(|r| {
-            let s = Size::new(numbers(&r["cargo_mm"], &['x']), r.f("piece_kg"), &r["material"])?;
+            let s = Size::new(numbers(&r["cargo_mm"], &['x']), r.f("piece_kg"))?;
             Some((r["i"].to_string(), s))
         })
         .collect()
@@ -644,16 +639,21 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
     let um = |w: usize| shake[w] * quiet * 1e6;
     let hz = slow.value().unwrap_or(f64::NAN);
 
-    // chamfer: 3 mm of cone, the edge 2.7 mm beside its middle
+    // chamfer: 3 mm of cone, the edge 2.7 mm beside its middle, and what the first piece shifts it
     let mut dice = Dice::new(11);
     let side = cut(d, true).1 * gives[0].max(gives[1]) * 1000.0;
     let lever = g("long2_mm") / 2.0 * g("angle_deg").to_radians();
     let mut v: Vec<f64> = (0..100_000)
         .map(|_| {
             let mut flat = |a: f64| (2.0 * dice.roll() - 1.0) * a;
-            let off =
-                flat(g("find_mm")) + flat(g("sides_mm")) + flat(g("path_mm")) + flat(lever) + flat(g("runout_mm"));
-            g("cone_mm") - g("beside_mm") + off - side + (flat(0.5) + 0.5) * g("ring_worn_mm")
+            let off = flat(g("find_mm"))
+                + flat(g("first_mm"))
+                + flat(g("sides_mm"))
+                + flat(g("path_mm"))
+                + flat(lever)
+                + flat(g("runout_mm"));
+            g("cone_mm") - g("beside_mm") + g("aim_mm") - g("edge_mm") + off - side
+                + (flat(0.5) + 0.5) * g("ring_worn_mm")
         })
         .collect();
     v.sort_by(f64::total_cmp);
@@ -682,7 +682,7 @@ fn accuracy(c: &Cell, d: &Design) -> Vec<Finding> {
     vec![
         least("gauging.edge_low", "Smallest chamfer, 999 of 1000 are wider", round(v[100], 2), "mm", g("edge_low_mm"))
             .worst(format!("the cut pushes the arm {:.0} um aside", side * 1000.0))
-            .basis("touches, straightness of the edge, path, angle, wear of the ring and runout, 100,000 draws"),
+            .basis("touches, first piece, straightness of the edge, path, angle, wear of the ring and runout, 100,000 draws"),
         most("gauging.edge_high", "Widest chamfer, 999 of 1000 are smaller", round(v[99_899], 2), "mm", g("edge_high_mm"))
             .basis("the same draws. The drawings ask for 0.3 mm"),
         most(
@@ -808,80 +808,114 @@ pub fn cost(d: &Design) -> (f64, f64) {
     ((parts + sum("cell")) * whole, sum("line") * whole)
 }
 
-/// Seconds for one part: fetch, look, air, two sides, corners, turning over, ten touches.
-fn seconds(d: &Design, s: &Size, holes: f64) -> f64 {
-    let g = |n: &str| p(d, n);
-    let [l, w, t] = s.mm;
-    let (feed, brush) = if s.steel { (g("feed_steel"), g("brush_steel_x")) } else { (g("feed_alu"), 1.0) };
-    let face = 4.0 * g("side_s") + 2.0 * (l + w) / feed + holes * g("hole_s");
-    let thin = if t < g("thin_below_mm") { 4.0 * g("regrip_s") } else { 0.0 };
-    let far = if l > g("long_mm") { g("half_s") } else { 0.0 };
-    far + g("fetch_s")
-        + g("look_s")
-        + g("puff_s")
-        + g("flip_s")
-        + 2.0 * face
-        + thin
-        + 4.0 * (g("brush_s") * brush + g("side_s"))
-        + 10.0 * g("touch_s")
+/// Which part of the list each job of the plan is: its number in the study, and the name in data/jobs.csv.
+fn names(d: &Design) -> BTreeMap<String, String> {
+    let mut own: BTreeMap<(String, String), String> = BTreeMap::new();
+    let files = d.of_machines(r"^parts\.csv$").into_iter().chain([("SYSTEM".into(), "Frame/parts.csv".into())]);
+    for (machine, file) in files {
+        for r in d.rows(&file).iter() {
+            for id in r["ids"].split_whitespace() {
+                let short = if machine == "SYSTEM" { "Frame" } else { &machine };
+                own.insert((machine.clone(), id.to_string()), format!("{short}_{}", &r["no"]));
+            }
+        }
+    }
+    (d.rows("study/R51/parts/jobs.csv").iter())
+        .filter_map(|r| {
+            let id = r["part"].rsplit('/').next()?.trim();
+            let find = |id: &str| own.get(&(r["module"].to_string(), id.to_string()));
+            let name = find(id).or_else(|| find(id.split('#').next()?))?;
+            Some((r["i"].to_string(), name.clone()))
+        })
+        .collect()
 }
 
-/// Holes of a part of the machines, on average.
-fn holes(d: &Design) -> f64 {
-    let mut made: Vec<f64> = vec![];
-    for (_, file) in d.of_machines(r"^parts\.csv$") {
-        made.extend(d.rows(&file).iter().filter(|r| &r["make"] == "MAKE").map(|r| r.f("holes")));
+/// Seconds that a list of moves takes at least: every way with the soft start of the control program, cuts at their feed, a rest at each touch.
+/// What the program waits for between two steps comes on top.
+fn shortest(c: &Cell, d: &Design, list: &[&Row], steel: bool) -> f64 {
+    const SHARE: f64 = 0.9; // of speed and start in axes.csv that the control program uses
+    const FEEL: f64 = 8.0; // mm/s, down beside the ball and towards it
+    let g = |n: &str| p(d, n);
+    let edge = if steel { g("feed_steel") } else { g("feed_alu") };
+    let (rest, least, next, hole) = (g("settle_s") + g("read_s"), g("row_s"), g("next_s"), g("feed_hole"));
+    let mut at = c.home();
+    let (mut sum, mut last) = (0.0, "");
+    for r in list {
+        let what = &r["what"];
+        let to = c.values(&r["to"]);
+        let ways: Vec<(usize, f64)> = to.iter().map(|(k, v)| (*k, (v - at[*k]).abs())).collect();
+        to.iter().for_each(|(k, v)| at[*k] = *v);
+        if what.starts_with("touches") {
+            sum += rest;
+        }
+        if ways.iter().all(|w| w.1 == 0.0) {
+            continue;
+        }
+        let far = ways.iter().filter(|w| ["X", "Y", "Z"].contains(&c.axes[w.0].name.as_str()));
+        let far = far.map(|w| w.1 * w.1).sum::<f64>().sqrt();
+        if what == "along the edge" {
+            sum += far / edge + if last == what { 0.0 } else { next };
+        } else {
+            let soft = |(k, way): &(usize, f64)| {
+                let a = &c.axes[*k];
+                (1.875 * way / (SHARE * a.speed)).max((5.7735 * way / (SHARE * a.accel)).sqrt())
+            };
+            let slow = match what {
+                w if &r["station"] == "probe" && (w.starts_with("down") || w.starts_with("touches")) => far / FEEL,
+                "into the hole" => far / hole,
+                _ => 0.0,
+            };
+            sum += ways.iter().map(soft).fold(least.max(slow), f64::max) + next;
+        }
+        last = what;
     }
-    made.iter().sum::<f64>() / made.len() as f64
+    sum
 }
 
 fn work(c: &Cell, d: &Design) -> Vec<Finding> {
     let g = |n: &str| p(d, n);
+    let parts = d.rows("Gauge/data/jobs.csv");
     let mut slow = Worst::most();
-    let moves = d.rows("Gauge/data/moves.csv");
-    for r in d.rows("Gauge/data/pieces.csv").iter().filter(|r| &r["piece"] == "part") {
-        let v: Vec<Vec<f64>> = (r["bodies"].split('|')).map(|b| b.split(' ').skip(1).map(num).collect()).collect();
-        let span = |i: usize| {
-            v.iter().map(|b| b[i + 3]).fold(f64::MIN, f64::max) - v.iter().map(|b| b[i]).fold(f64::MAX, f64::min)
-        };
-        let Some(s) = Size::new(vec![span(0), span(1), span(2)], r.f("kg"), "EN AW") else { continue };
-        let touches = moves.iter().filter(|m| m["motor"] == r["motor"] && m["what"].starts_with("touches")).count();
-        let rest = touches as f64 * (g("settle_s") + g("read_s")) + g("look_s") + g("puff_s");
-        let played = timing(c, d, &r["motor"]).values().sum::<f64>() + rest;
-        // every part is played with at most three holes
-        let count = if v.len() > 6 {
-            3.0
-        } else if v.len() > 1 {
-            2.0
-        } else {
-            0.0
-        };
-        let told = seconds(d, &s, count);
-        slow.see(played / told, format!("{}: {played:.0} s with every rest, {told:.0} s in the list", &r["motor"]));
+    let moves = d.rows("Gauge/data/worst_moves.csv");
+    let mut hard: Vec<&str> = moves.iter().map(|m| &m["motor"]).collect();
+    hard.dedup();
+    for name in hard {
+        let told = parts.iter().find(|r| &r["list"] == name).map_or(f64::NAN, |r| r.f("cell_s"));
+        let list: Vec<&Row> = moves.iter().filter(|m| &m["motor"] == name).collect();
+        let played = shortest(c, d, &list, name.ends_with('s'));
+        slow.see(played / told, format!("{name}: at least {played:.0} s, {told:.0} s in the list"));
     }
-    let list = d.rows("Gauge/data/work.csv");
-    let row = |n: &str| list.iter().find(|r| &r["work"] == n);
-    let mean = holes(d);
-    let (mut n, mut s) = (0.0, 0.0);
-    let known = d.rows("Gauge/data/parts_in_reach.csv");
-    let hand: BTreeMap<&str, &Row> = known.iter().filter(|r| &r["kind"] == "job").map(|r| (&r["name"], r)).collect();
-    let people = g("people_s") + g("people_batch_s") / g("batch");
-    let (mut fit, mut wrong) = (0, 0);
-    for (name, j) in jobs(d).iter().filter(|j| j.1.fits(d)) {
-        fit += 1;
-        let Some(r) = hand.get(name.as_str()) else {
-            wrong += 1;
+
+    // every job that the cell takes, found again in the list of the parts
+    let known: BTreeMap<&str, &Row> = parts.iter().map(|r| (&r["part"], r)).collect();
+    let name = names(d);
+    let extra = 3.0 * g("look_s") + g("puff_s");
+    let (mut n, mut s, mut wrong) = (0.0, 0.0, vec![]);
+    let mut pieces: BTreeMap<&str, f64> = BTreeMap::new();
+    for r in d.rows("Gauge/data/parts_in_reach.csv").iter().filter(|r| &r["kind"] == "job" && &r["takes"] == "yes") {
+        n += 1.0;
+        // the small added parts of the plan have a number, but no name in the study
+        let Some(part) = name.get(&r["name"]) else {
+            s += r.f("cell_s");
             continue;
         };
-        let takes = r.f("hand_s") - people >= g("least_s");
-        wrong += usize::from(takes != (&r["takes"] == "yes"));
-        if takes {
-            n += 1.0;
-            s += seconds(d, j, mean);
+        let Some(row) = known.get(part.as_str()).filter(|q| &q["takes"] != "no") else {
+            wrong.push(format!("{part} has no list of moves"));
+            continue;
+        };
+        let time = row.f("cell_s") + extra;
+        s += time;
+        let count = pieces.entry(&row["part"]).or_default();
+        *count += 1.0;
+        if (time - r.f("cell_s")).abs() > 0.06 || *count > row.f("line") {
+            wrong.push(format!("{part}: {time:.0} s, {count} pieces"));
         }
     }
-    let told = row("jobs of the plan").map_or((0.0, 0.0), |r| (r.f("pieces"), r.f("pieces") * r.f("cell_s")));
-    let off = 100.0 * (wrong as f64 / fit as f64 + (told.0 / n - 1.0).abs() + (told.1 / s - 1.0).abs());
+    let list = d.rows("Gauge/data/work.csv");
+    let told = (list.iter().find(|r| &r["work"] == "jobs of the plan"))
+        .map_or((0.0, 0.0), |r| (r.f("pieces"), r.f("pieces") * r.f("cell_s")));
+    let off = 100.0 * (wrong.len() as f64 / n + (told.0 / n - 1.0).abs() + (told.1 / s - 1.0).abs());
+    let first = wrong.first().map_or(String::new(), |w| format!(", {w}"));
     let all: f64 = list.iter().map(|r| r.f("pieces") * r.f("cell_s")).sum();
     let days = all / 3600.0 / 24.0 / g("ready");
     let cases = d.rows("Gauge/data/saving.csv");
@@ -893,13 +927,13 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
     vec![
         most(
             "gauging.pace",
-            "Time of the played moves over the time in the work list",
+            "Shortest time of the hardest lists, played again, over the time in the list of the parts",
             slow.value().map(|v| round(v, 2)),
             "x",
             1.0,
         )
         .worst(slow.at)
-        .basis("data/moves.csv with speeds and starts of data/axes.csv, and a rest at each touch"),
+        .basis("data/worst_moves.csv with soft starts, the feeds of the cuts and a rest at each touch. What the control program waits for comes on top"),
         most(
             "gauging.list",
             "Difference between the work list and the same work counted again",
@@ -907,8 +941,8 @@ fn work(c: &Cell, d: &Design) -> Vec<Finding> {
             "%",
             1.0,
         )
-        .worst(format!("{n:.0} of {fit} jobs that fit, {:.0} h", s / 3600.0))
-        .basis("study/R51/parts/jobs.csv against data/work.csv. Taken: jobs that save a person at least a minute"),
+        .worst(format!("{n:.0} jobs, {:.0} h{first}", s / 3600.0))
+        .basis("each job by the name of its part in data/jobs.csv, against data/work.csv"),
         most("gauging.time", "Days that the cell works for one line", round(days, 1), "days", line)
             .worst(format!("{:.0} h of work, ready {:.0} % of the time", all / 3600.0, 100.0 * g("ready")))
             .basis("limit: days in which a line is built, 19 times of 20, data/saving.csv"),

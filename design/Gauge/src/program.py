@@ -131,6 +131,7 @@ class Program:
         side = TIP - min(
             8.0, self.thick * 0.7, self.grip - 1 if self.long < 48 else 9.0
         )  # the ball stays under the jaws
+        near = 1.0 if self.wide > 157 else NEAR  # a wide part would reach over the holder of the ring
         for angle in (0.0, 180.0):
             self.enter(h, angle)
             for v in (-1, 1):
@@ -140,10 +141,10 @@ class Program:
                     s = -1 if angle == 180 else 1
                     away = s * v * self.over  # side of the part on which the ball stands, along x
                     go = lambda gap: {'X': self.at(XP, YP, u, v * self.wide / 2)['X'] - away * (BALL + gap), 'Y': self.at(XP, YP, u)['Y']}  # noqa: B023, E731  # fmt: skip
-                    self.do('beside the ball', h, go(NEAR))
+                    self.do('beside the ball', h, go(near))
                     self.do('down', h, self.level(side))
                     self.do('touches a side', h, go(0))
-                    self.do('back', h, go(NEAR))
+                    self.do('back', h, go(near))
                     self.up(h)
             # the end that looks to the aisle: the part stands behind the ball
             u = -self.long / 2 if angle == 0 else self.long / 2

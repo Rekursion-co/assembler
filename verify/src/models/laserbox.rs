@@ -13,6 +13,9 @@ use crate::table::{Design, num};
 
 const RAYS: usize = 400_000;
 const BOUNCES: usize = 24;
+/// Rays that are only followed to the first wall and to the next place. What leaves so early is still bright: one such ray of
+/// 400 000 would already be 1 mW, so they need a count of their own.
+const SHORT: usize = 4_000_000;
 /// What counts as inside: the box and its traps, x0 x1 y0 y1 z0 z1. The rays that leave all of them have come out.
 const ROOMS: [[f64; 6]; 9] = [
     [4332.0, 4639.5, 43.0, 493.5, 915.0, 1355.5],
@@ -77,15 +80,16 @@ fn light(d: &Design, c: &Cell) -> (f64, String, usize) {
         .collect();
     // the head stands in the middle of the sheet, the stacking arm beside it
     let at = c.stand(&[("Cut Y", 90.0), ("Stacker turn", 0.0)]);
-    let one = |seed: u64| -> (f64, usize, (f64, P3)) {
+    // rays, and the walls from which on their light counts and at which they end
+    let one = |seed: u64, rays: usize, from: usize, to: usize| -> (f64, usize, (f64, P3)) {
         let (mut dice, mut sum, mut count, mut worst) = (Dice(seed), 0.0, 0, (0.0, [0.0; 3]));
-        for _ in 0..RAYS / 8 {
+        for _ in 0..rays / 8 {
             let up = dice.roll() < 0.5;
             // from the line that the laser cuts, to all sides of the sheet
             let mut o: P3 = [4372.0 + 56.0 * dice.roll(), 402.0 + 56.0 * dice.roll(), if up { 1040.2 } else { 1039.3 }];
             let mut way = dice.matt([0.0, 0.0, if up { 1.0 } else { -1.0 }]);
             let mut left = 1.0;
-            for _ in 0..BOUNCES {
+            for wall in 0..to {
                 let hit = c.first(&at, o, way, &near);
                 let t = hit.map_or(3000.0, |h| h.0);
                 // the shelf closes the box below, no part of the cell
@@ -97,7 +101,10 @@ fn light(d: &Design, c: &Cell) -> (f64, String, usize) {
                 let t = if on_shelf { shelf } else { t };
                 let q = along(o, way, t);
                 if !inside(q) {
-                    sum += left;
+                    if wall < from {
+                        break;
+                    }
+                    sum += left / rays as f64;
                     count += 1;
                     if left > worst.0 {
                         let steps = (1..400).map(|i| along(o, way, t * i as f64 / 400.0));
@@ -121,13 +128,20 @@ fn light(d: &Design, c: &Cell) -> (f64, String, usize) {
     };
     let all: Vec<_> = std::thread::scope(|s| {
         let one = &one;
-        let runs: Vec<_> = (0..8u64).map(|i| s.spawn(move || one(0x9E37_79B9_7F4A_7C15 ^ ((i + 1) * 7919)))).collect();
-        runs.into_iter().map(|r| r.join().unwrap()).collect()
+        let runs: Vec<_> = (0..8u64)
+            .map(|i| {
+                s.spawn(move || {
+                    let seed = 0x9E37_79B9_7F4A_7C15 ^ ((i + 1) * 7919);
+                    [one(seed, RAYS, 2, BOUNCES), one(seed.rotate_left(17), SHORT, 0, 2)]
+                })
+            })
+            .collect();
+        runs.into_iter().flat_map(|r| r.join().unwrap()).collect()
     });
     let sum: f64 = all.iter().map(|a| a.0).sum();
     let count = all.iter().map(|a| a.1).sum();
     let w = all.iter().map(|a| a.2).fold((0.0, [0.0; 3]), |a, b| if b.0 > a.0 { b } else { a });
-    (sum / RAYS as f64, format!("most at x {:.0}, y {:.0}, z {:.0}", w.1[0], w.1[1], w.1[2]), count)
+    (sum, format!("most at x {:.0}, y {:.0}, z {:.0}", w.1[0], w.1[1], w.1[2]), count)
 }
 
 /// From mirror to mirror: what stands off its line, and what stands in the beam.
@@ -239,7 +253,7 @@ pub fn run(d: &Design) -> Vec<Finding> {
         out.push(
             most("laserbox.light", "Light of the laser that comes out of its closed box", share * watts * 1e3, "mW", p("class1_mW") / 10.0)
                 .worst(at)
-                .basis(format!("{RAYS} rays from the cut, {count} come out with what the walls leave of them. The source at its full {watts:.0} W and no sheet that takes any of it. The limit is a tenth of class 1 after IEC 60825-1 at 1080 nm"))
+                .basis(format!("{RAYS} rays from the cut and {SHORT} up to their second wall, {count} come out with what the walls leave of them. The source at its full {watts:.0} W and no sheet that takes any of it. The limit is a tenth of class 1 after IEC 60825-1 at 1080 nm"))
                 .note("Matt paint that sends back 15 %. Flat sheets that touch by calculation may gape in the shop: a laser safety officer measures at every seam before anybody works beside it"),
         );
     }

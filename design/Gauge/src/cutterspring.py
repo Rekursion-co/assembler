@@ -27,7 +27,16 @@ SLIDE = [
     'Ring',
     'Stop cover',
 ]
-NEW = ['Stop foot', 'Stop nut', 'Spring shim', 'Spring shim 2', 'Spring seat', 'Lift spring', 'Stop screw', 'Stop cover']
+NEW = [
+    'Stop foot',
+    'Stop nut',
+    'Spring shim',
+    'Spring shim 2',
+    'Spring seat',
+    'Lift spring',
+    'Stop screw',
+    'Stop cover',
+]
 ROOF = ['Cutter stand', 'Cutter holder', 'Cutter block']  # the new parts lie under these or inside them
 SCREWS = [(8, 4), (10, 2)]  # M3, length and pieces, that move with the slide
 STEEL = 7.85e-6  # kg/mm3
@@ -101,16 +110,16 @@ def look(p, kg, shapes):
     weight += 9.81 * STEEL * sum(n * math.pi * (2.75**2 * 3 + 1.5**2 * long) for long, n in SCREWS)
     drawn = lid - collar['z1']  # length of the spring as drawn
     ask(abs(drawn - (spring['z1'] - spring['z0'])) < 0.01, 'the spring is drawn longer or shorter than its room')
-    ask(abs(head['z0'] - rim - p['stop_mm']) < 0.01, f'the stop is drawn at {head["z0"] - rim:.2f} mm')
+    ask(abs(head['z0'] - rim - p['ring_up_mm']) < 0.01, f'the stop is drawn at {head["z0"] - rim:.2f} mm')
     down = bottom - max(s['z1'] for s in shims)  # the holder meets the shims
 
     table = []
     places = [
-        ('stop at its highest place', p['stop_most_mm']),
-        ('stop as set', p['stop_mm']),
-        ('stop at its lowest place', p['stop_least_mm']),
+        ('stop at its highest place', p['ring_up_most_mm']),
+        ('stop as set', p['ring_up_mm']),
+        ('stop at its lowest place', p['ring_up_least_mm']),
         ('as drawn, the ring touches a part', 0.0),
-        ('end of the way that is asked for', p['stop_mm'] - p['follow_mm']),
+        ('end of the way that is asked for', p['ring_up_mm'] - p['ring_way_mm']),
         ('holder on the shims', -down),
         ('ring touches a part, both shims out', 0.0),
     ]
@@ -134,17 +143,17 @@ def look(p, kg, shapes):
         )
         if 'shims out' in what:
             ask(most <= p['ring_most_N'], f'{what}: a strong spring still presses the ring with {most:.2f} N')
-        elif h >= p['stop_mm'] - p['follow_mm'] - 1e-6:
+        elif h >= p['ring_up_mm'] - p['ring_way_mm'] - 1e-6:
             ask(least >= p['ring_least_N'], f'{what}: a weak spring presses the ring with {least:.2f} N')
         ask(long - p['lift_solid_mm'] > 3, f'{what}: the spring is {long:.1f} mm long and flat at {p["lift_solid_mm"]}')
         ask(force < 0.8 * p['lift_solid_N'], f'{what}: {force:.1f} N, flat it takes {p["lift_solid_N"]} N')
-    asked = [r['ring_N'] for r in table[:-1] if r['ring_mm'] >= p['stop_mm'] - p['follow_mm'] - 1e-6]
+    asked = [r['ring_N'] for r in table[:-1] if r['ring_mm'] >= p['ring_up_mm'] - p['ring_way_mm'] - 1e-6]
     here = next(r['ring_N'] for r in table if r['ring_mm'] == 0)
     ask(abs(here - p['ring_N']) < 0.1, f'the ring presses with {here:.2f} N and not with {p["ring_N"]:g} N')
     ask(
         max(asked) - min(asked) < 0.25 * p['ring_N'], f'the force changes by {max(asked) - min(asked):.2f} N on its way'
     )
-    ask(down > p['follow_mm'] - p['stop_mm'] + 0.2, f'the slide can go down by {down:.2f} mm only')
+    ask(down > p['ring_way_mm'] - p['ring_up_mm'] + 0.2, f'the slide can go down by {down:.2f} mm only')
 
     ask(
         2 * chamber['r'] >= p['lift_bore_mm'],
@@ -154,14 +163,14 @@ def look(p, kg, shapes):
     ask(neck['r'] < spring['r'] - 0.3, 'the spring slips through the neck of the bore')
     ask(head['r'] > neck['r'] + 0.5, 'the head of the screw slips through the neck of the bore')
     ask(chamber['r'] - collar['r'] < 0.15, 'chips fall between seat and bore')
-    deep = collar['z1'] - thick - bottom - p['stop_most_mm']
+    deep = collar['z1'] - thick - bottom - p['ring_up_most_mm']
     ask(deep >= 1 - 1e-6, 'without shims the seat leaves the bore, chips come to the spring')
     ask(bottom - foot >= 3.8, f'{bottom - foot:.1f} mm of room for a spanner of 3.5 mm')
-    for h in (p['stop_least_mm'], p['stop_most_mm']):
-        tip = stem['z0'] + h - p['stop_mm']
+    for h in (p['ring_up_least_mm'], p['ring_up_most_mm']):
+        tip = stem['z0'] + h - p['ring_up_mm']
         ask(tip - plate > 0.3, f'stop at {h}: the screw stands on the tool plate')
         ask(foot - tip >= 2.5, f'stop at {h}: only {foot - tip:.1f} mm of thread in the foot')
-    gap = low('Stop cover') - (head['z1'] + p['stop_most_mm'] - p['stop_mm']) - down
+    gap = low('Stop cover') - (head['z1'] + p['ring_up_most_mm'] - p['ring_up_mm']) - down
     ask(gap >= 0.3, f'the head of the screw comes within {gap:.1f} mm of the cover')
 
     for n in NEW:

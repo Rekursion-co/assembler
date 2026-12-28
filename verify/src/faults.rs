@@ -1,7 +1,7 @@
 //! Plants faults in the tables of the design and proves that the models notice them. A check that never fails proves nothing.
 
 use std::collections::BTreeMap;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use serde_json::{Value, json};
 
@@ -1844,7 +1844,7 @@ fn gauge() -> Vec<Fault> {
         "a hook of the hatch bar that stands 20 mm beside its place",
         shapes,
         every(|r| {
-            if &r["name"] == "Lock bar" && r.f("z1") == 1418.0 && r.f("x0") > 5400.0 && r.f("x0") < 5440.0 {
+            if &r["name"] == "Lock bar" && r.f("z1") == 1418.0 && r.f("x0") > 5390.0 && r.f("x0") < 5440.0 {
                 more("x0", 20.0)(r);
                 more("x1", 20.0)(r);
             }
@@ -1909,7 +1909,7 @@ fn gauge() -> Vec<Fault> {
         every(times("cell_s", 0.9)),
         "gauging.list",
     );
-    plant("a gauge cell that stands still most of the time", process, value("ready", 0.3), "gauging.time");
+    plant("a gauge cell that stands still most of the time", process, value("ready", 0.2), "gauging.time");
     plant(
         "rings, drives and control at twice the price",
         "Gauge/inputs/more.csv",
@@ -2321,7 +2321,11 @@ pub fn run(d: &Design) -> Vec<Caught> {
         let (k, n) = s.split_once('/').expect("FAULT_SHARE is like 2/3");
         (k.parse::<usize>().expect("a number"), n.parse::<usize>().expect("a number"))
     });
-    let got = run_some(d, &areas(share));
+    let areas = areas(share);
+    if !areas.is_empty() {
+        println!("  areas: {}", areas.join(" "));
+    }
+    let got = run_some(d, &areas);
     let mut slow: Vec<&Caught> = got.iter().collect();
     slow.sort_by(|a, b| b.seconds.total_cmp(&a.seconds));
     slow.iter().take(12).for_each(|c| println!("  {:.0} s  {}: {}", c.seconds, c.notices, c.name));
@@ -2356,8 +2360,10 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
     all.extend(shapes());
     all.retain(|f| areas.is_empty() || areas.iter().any(|a| models::area_name(f.notices) == a));
     let next = std::sync::atomic::AtomicUsize::new(0);
-    let one = |f: &Fault| {
+    let (doing, over) = (Mutex::new(BTreeMap::new()), std::sync::atomic::AtomicBool::new(false));
+    let one = |i: usize, f: &Fault| {
         let clock = std::time::Instant::now();
+        doing.lock().unwrap().insert(i, clock);
         let bad = d.with(f.table, f.change.clone()).only(f.notices);
         let after = match geometry::find(f.notices) {
             Some(c) => c.finding(&(c.run)(&bad)),
@@ -2367,6 +2373,7 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
                 .expect("a result with that name"),
         };
         let seconds = clock.elapsed().as_secs_f64();
+        doing.lock().unwrap().remove(&i);
         if seconds > 60.0 {
             println!("  {seconds:.0} s  {}: {}", f.notices, f.name);
         }
@@ -2380,11 +2387,30 @@ pub fn run_some(d: &Design, areas: &[String]) -> Vec<Caught> {
             loop {
                 let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                 let Some(f) = all.get(i) else { return mine };
-                mine.push((i, one(f)));
+                mine.push((i, one(i, f)));
             }
         };
+        // a job that is cut off would not say which fault it waited for
+        s.spawn(|| {
+            for second in 1.. {
+                std::thread::sleep(std::time::Duration::from_secs(1));
+                if over.load(std::sync::atomic::Ordering::Relaxed) {
+                    break;
+                }
+                if second % 120 == 0 {
+                    let started = next.load(std::sync::atomic::Ordering::Relaxed).min(all.len());
+                    println!("  after {second} s: {started} of {} begun", all.len());
+                    for (i, clock) in doing.lock().unwrap().iter().filter(|(_, c)| c.elapsed().as_secs() > 60) {
+                        println!("    {} s so far  {}: {}", clock.elapsed().as_secs(), all[*i].notices, all[*i].name);
+                    }
+                }
+            }
+        });
         let running: Vec<_> = (0..workers).map(|_| s.spawn(work)).collect();
-        running.into_iter().flat_map(|t| t.join().unwrap()).collect()
+        // a worker that broke down must not leave the one above waiting, so its error comes after the word that all is over
+        let done: Vec<_> = running.into_iter().map(|t| t.join()).collect();
+        over.store(true, std::sync::atomic::Ordering::Relaxed);
+        done.into_iter().flat_map(|t| t.unwrap()).collect()
     });
     got.sort_by_key(|x| x.0);
     got.into_iter().map(|x| x.1).collect()

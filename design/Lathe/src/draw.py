@@ -11,7 +11,7 @@ import sys
 import numpy as np
 from cell import HOME, YC
 
-HIDE = ('housing', 'hatch', 'cabinet', 'tray', 'glass scale', 'pan')
+HIDE = ('housing', 'hatch', 'hinge', 'cabinet', 'tray', 'glass scale', 'pan')
 STEEL, WORK, STONE = (0.55, 0.57, 0.62), (0.95, 0.72, 0.30), (0.80, 0.42, 0.36)
 COLOUR = {'large wheel': STONE, 'small wheel': STONE, 'bar': WORK, 'base plate': WORK}
 

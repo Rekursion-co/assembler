@@ -412,7 +412,7 @@ pub struct Axis {
     pub high: f64,
     home: f64,
     pub speed: f64,
-    accel: f64,
+    pub accel: f64,
     pub row: Row,
 }
 
@@ -594,7 +594,7 @@ impl Cell {
     }
 
     /// Values of a line such as `Wind Z=12;Wind X=3`, by the number of the axis.
-    fn values(&self, text: &str) -> Vec<(usize, f64)> {
+    pub fn values(&self, text: &str) -> Vec<(usize, f64)> {
         text.split(';').filter_map(|q| q.split_once('=')).map(|(k, v)| (self.axis(k), num(v))).collect()
     }
 }
@@ -605,8 +605,13 @@ fn may(c: &Cell, d: &Design) -> Vec<(String, String)> {
 }
 
 fn allowed(list: &[(String, String)], a: &str, b: &str) -> bool {
-    let fits =
-        |n: &str, rule: &str| rule == "*" || n == rule || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '));
+    // a name stands for all names that begin with it, with = before it for this one body only
+    let fits = |n: &str, rule: &str| {
+        rule == "*"
+            || n == rule
+            || rule.strip_prefix('=') == Some(n)
+            || n.strip_prefix(rule).is_some_and(|x| x.starts_with(' '))
+    };
     list.iter().any(|(p, q)| (fits(a, p) && fits(b, q)) || (fits(b, p) && fits(a, q)))
 }
 
@@ -1184,7 +1189,7 @@ pub fn process(d: &Design, name: &str) -> f64 {
 /// Torque that the hardest move of each axis needs over what an unlucky motor of our own gives.
 fn drives(c: &Cell, d: &Design) -> Vec<Finding> {
     let extra: HashMap<&str, f64> = // process force in N, or torque in Nm at the axis
-        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.12), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
+        [("Press Z", process(d, "press_N")), ("Join Z", process(d, "bearing_N")), ("Grind Z", 20.0), ("Wind Z", 8.0), ("Join driver", 2.0), ("Grind spindle", 0.012), ("Cut feed", 0.203), ("Runner finger 1", 30.0), ("Test contacts", 15.0), ("Stacker lift", 6.0)].into();
     let heaviest = d.rows("Motors/data/pieces.csv").iter().map(|r| r.f("kg")).fold(0.0, f64::max);
     let mut slip = Worst::least();
     let low = margins(c, d, &|a| {

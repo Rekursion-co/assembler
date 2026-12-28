@@ -503,8 +503,8 @@ def main():
                 w.writerow(
                     [
                         n,
-                        '; '.join(b) or 'no',
-                        '; '.join(o),
+                        '; '.join(sorted(b)) or 'no',
+                        '; '.join(sorted(o)),
                         (
                             'at once, the line does not start'
                             if not runs

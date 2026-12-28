@@ -34,7 +34,7 @@ collimator of the laser cutting head,0,0.5,similar,"Part of the laser cutting he
 beam delivery,0,0.6,similar,The fibre with QBH plug is part of the source. Quantity 0. https://www.wavetopsign.com/products/wavetopsign-max-mfsc-300w-single-module-cw-fiber-laser-source-220v-fiber-laser-module-for-3d-printing-laser-marking-machine seen 28 December 2026
 protective window set,40,0.05,similar,Cloudray JGS1 windows US$4 to 16 each by size; ten at the lowest price. Quantity 0. https://www.cloudraylaser.com/products/cloudray-hc-jgs1-fused-silica-fiber-laser-protective-windows seen 28 December 2026
 electromagnet 60 mm,67.64,0.35,exact,"APW EM237-24-212, 60 mm, 24 V, 86 kg hold, US$67.64. The pulse that takes the magnetism away is a matter of the driver. https://apwcompany.com/products/em237-24-212-round-electromagnet-2-37-inch-dia-24-volts-dc-holding-190-lbs seen 28 December 2026"
-strip coil,0,17.4,material,see inputs/material.csv
+strip coil,0,24,material,see inputs/material.csv
 wire spool,0,0.8,material,DIN 80
 heater cartridge,1.5,0.03,similar,"RobotDigg CHeater10D80L, 10 x 80 mm, 150 W but 110 V, US$1.50. No 24 V 100 W cartridge of 10 x 60 mm found; 24 V 50/65 W 6 mm costs US$0.95 (product/1997); RS PRO 60 mm 100 W 120 V GBP 14.77. https://www.robotdigg.com/product/556 seen 28 December 2026"
 thermocouple,2.4,0.01,similar,RobotDigg type K probe KTC-05M3 US$2.40 (KTC-10M6 US$1.00). https://www.robotdigg.com/product/58 seen 28 December 2026

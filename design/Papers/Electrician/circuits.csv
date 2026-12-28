@@ -18,7 +18,7 @@ P-S2,power,switched loads of 33 rails and brake boards,"24 DC, supply on 230 AC"
 P-S3,power,switched loads of 12 rails and brake boards,"24 DC, supply on 230 AC",,L1,C10,R4,30 mA,behind both,,
 P-S4,power,switched loads of 11 rails and brake boards,"24 DC, supply on 230 AC",,L1,C10,R4,30 mA,behind both,,
 P-H1,power,heaters,"48 DC, supply on 230 AC",,L2,C10,R2,30 mA,behind both,,
-P-O1,power,"fan in the oven N09, over its relay","230 DC, supply on 230 AC",,L2,C10,R2,30 mA,behind both,,
+P-O1,power,"fan in the oven N09, over its relay","230 DC, supply on 230 AC",,L1,C10,R4,30 mA,behind both,,
 A-Datum-press logic,rail A-Datum-press,"electronics, 0.75 mm2, 6.4 m",24 DC from P-L3,15,,blade fuse 1.0 A,,,,,
 A-Datum-press switched,rail A-Datum-press,"loads that a stop switches off, 0.75 mm2, 6.4 m",24 DC from P-S2,19,,blade fuse 1.0 A,,,,,
 A-Lead-comb logic,rail A-Lead-comb,"electronics, 0.75 mm2, 5.1 m",24 DC from P-L2,25,,blade fuse 2.0 A,,,,,

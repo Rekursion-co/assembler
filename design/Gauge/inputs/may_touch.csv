@@ -7,15 +7,15 @@ Grip belt,Jaw pulley,runs on it
 Grip belt,Grip motor pulley,runs on it
 Turner belt,Turner wheel,runs on it
 Turner belt,Turner pulley,runs on it
-Cutter,part,the cone cuts the edge
-Ring,part,slides on the part
-Brush,part,the bristles bend
+=Cutter,part,the cone cuts the edge
+=Ring,part,slides on the part
+=Brush,part,the bristles bend
 Jaw pad,part,the pads hold it
 Jaw pad,master plate,the pads hold it
 Front pad,part,holds it
 Back pad face,part,holds it
-Probe,part,the ball touches
-Probe,master plate,the ball touches
+=Probe,part,the ball touches
+=Probe,master plate,the ball touches
 Tray in,part,the part lies on it
 Tray out,part,the part lies on it
 Master stand,master plate,lies on it

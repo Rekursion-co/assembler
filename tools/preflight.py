@@ -270,7 +270,9 @@ def main():
     ap.add_argument('--files', action='store_true')
     ap.add_argument('--full', action='store_true')
     ap.add_argument(
-        '--no-checks', action='store_true', help='for GitHub, where two other jobs run the checks at the same time'
+        '--no-checks',
+        action='store_true',
+        help='for GitHub, where other jobs run the checks and the Rust tests at the same time',
     )
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
@@ -300,8 +302,8 @@ def main():
             step('Rust: hints of clippy', cargo('clippy', '--release', '--locked', '--quiet', '--', '-D', 'warnings'))
         )
         good.append(step('Rust: build', cargo('build', '--release', '--locked')))
-        good.append(step('Rust: tests of the checks', cargo('test', '--release', '--locked', '--quiet')))
         if not a.no_checks:
+            good.append(step('Rust: tests of the checks', cargo('test', '--release', '--locked', '--quiet')))
             good.append(
                 step(
                     'checks, models and planted faults against the accepted state',

@@ -15,7 +15,7 @@ import csv, importlib, io, json, math, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import loops as cable, turn
+import cells, jobs, lie, loops as cable, turn
 
 D = H.parent
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
@@ -36,14 +36,15 @@ class Tables:
         s.moves = rd(p / 'data/moves.csv')
         s.values = {r['name']: float(r['value']) for r in rd(p / 'inputs/process.csv')}
         s.devices = rd(p / 'electrical/devices.csv')
-        s.channels = rd(p / 'electrical/channels.csv')
+        s.channels = cells.channels(cell)
+        s.coming, s.listed = cells.coming(cell), rd(p / 'electrical/channels.csv')
         s.wires = rd(p / 'electrical/wires.csv')
         own = lambda f: [r for r in rd(H / 'cells' / f) if r['cell'] in (cell, '*')]
         s.how, s.signals, s.steps, s.links, s.left = map(own, ('axes.csv', 'signals.csv', 'steps.csv', 'links.csv', 'left.csv'))  # fmt: skip
         f = p / 'data/turned.json'  # parts from the bar: their moves are made when they are needed, see turn.py
         s.turned = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
         s.loops = cable.rows(cell)
-        s.said = []
+        s.said, s.top = [], set()  # top: how far the hot plate goes down plus how high the stack is, for each motor
 
     def wrong(s, t):
         s.said.append(f'{s.cell}: {t}')
@@ -140,6 +141,8 @@ def axes(t):
 def span(c):
     """What the module shows for this channel. Words of channels.csv. Only 4 to 20 mA shows a broken wire. Where the list names no range, 4 to 20 mA is assumed."""
     s = c['signal']
+    if '0.5 to 4.5 V' in s:
+        return 'button'  # in: a force button. Outside of these volts its wire is broken
     if re.search(r'\b0 to \d+ V\b', s):
         return 'volt'  # in: halved by two resistors, the module reads 0 to 5 V. out: a resistor makes the volts from 0 to 20 mA
     return 'mA' if s.endswith(' mA') and '4 to 20' not in s else '4-20'
@@ -163,7 +166,17 @@ def signals(t):
         elif n in ch:
             c = ch[n]
             q['at'] = [t.cell, c['module'], int(c['channel'])]
-            fits = dict(di='di', turns='di', do='do rl', dial='ao', ai='ai br', ib='own', spindle='can', heat='tc')
+            fits = dict(
+                di='di',
+                turns='di',
+                do='do rl',
+                dial='ao',
+                ai='ai br',
+                ib='own enc',
+                spindle='can',
+                heat='tc',
+                scale='ttl',
+            )
             if c['kind'] not in fits[r['kind']].split() and not (r['kind'] == 'di' and c['kind'] == 'di'):
                 t.wrong(f"signal {n} is {r['kind']} in cells/signals.csv and {c['kind']} in channels.csv")
         elif r['kind'] == 'spindle' and n in dev:
@@ -180,6 +193,13 @@ def signals(t):
                 q[k] = r[k]
         if r['proof']:
             q['proof'] = r['proof'].split(';')
+        if r['axis']:
+            unit = next((h['unit'] for h in t.how if h['axis'] == r['axis']), None)
+            if unit is None:
+                t.wrong(f"signal {n}: no axis {r['axis']}")
+            q['axis'] = f"{unit}/{r['axis']}"
+        elif r['kind'] == 'scale':
+            t.wrong(f'signal {n}: cells/signals.csv does not say which axis it measures')
         if r['kind'] in ('ai', 'dial'):
             q['range'] = span(ch[n])
             top = re.search(r'\b0 to (\d+) V\b', ch[n]['signal'])
@@ -205,6 +225,15 @@ def signals(t):
         t.wrong(
             'process.csv wants a beam that stands still noticed sooner than cells.py does it (1 s, and the round of the module)'
         )
+    star(t, out)
+    have = {(r['device'], r['type'], r['kind']) for r in t.listed}
+    for r in t.coming:
+        if (r['device'], r['type'], r['kind']) in have:
+            t.wrong(f"the wire list has {r['device']} now: take it out of cells/coming.csv")
+    taken = C.Counter((r['module'], r['channel'], r['direction']) for r in t.channels)
+    for k, v in taken.items():
+        if v > 1:
+            t.wrong(f'two devices hang on channel {k[1]} of {k[0]}')
     left = {r['channel'] for r in t.left}
     for n in ch:
         if n not in out and n not in left and ch[n]['device'] not in axis:
@@ -217,6 +246,35 @@ def signals(t):
             if p not in out:
                 t.wrong(f'signal {n} is proved by {p}, which does not exist')
     return out
+
+
+def star(t, sig):
+    """What the star of the probe can stand and how much more the ball dents aluminium, as electronics/C1/gauge has calculated it. The rules have to stay within it."""
+    P = [n for n, q in sig.items() if q['kind'] == 'ib' and q['full'] < 10]
+    if not P:
+        return
+    F = {r['what']: float(r['value']) for r in rd(H.parents[1] / 'electronics/C1/gauge/figures.csv')}
+    t.values['dent_side'] = F['push from the side, dent in aluminium less dent in the steel ring'] / 1000
+    t.values['dent_down'] = F['push straight down, dent in aluminium less dent in the steel ring'] / 1000
+    most, late = (
+        F['push straight down at which the steel reaches its limit'],
+        F['card, line and program together'] / 1000,
+    )
+    for r in t.steps:
+        if r['do'] in ('feel', 'touch') and r['name'] in P and float(r['high']) > most - 0.04:
+            t.wrong(f"rule {r['what']}: {r['high']} mm are too much for the star of the probe, it stands {most} mm")
+        if r['do'] == 'feel':
+            v = next((float(x['value']) for x in t.steps if x['do'] == 'feed' and x['station'] == r['station'] and re.fullmatch(x['what'], r['what'].split('|')[0].replace('.*', 'it'))), 99.0)  # fmt: skip
+            push = (
+                float(r['low']) + v * (late + 0.02) + v * cells.QUICK / 2
+            )  # one round of the line may have to be asked again
+            if push > most:
+                t.wrong(
+                    f"rule {r['what']}: at {v:g} mm/s the ball is pushed by {push:.2f} mm before the axis stands, and its star stands {most} mm"
+                )
+    for n in P:
+        if sig[n]['high'] > most - 0.04:
+            t.wrong(f"signal {n}: {sig[n]['high']} mm are too much for the star of the probe, it stands {most} mm")
 
 
 def heaters(t):
@@ -459,16 +517,30 @@ def work(t, units):
             for r in rd(p / 'pallets.csv')
         ]
     if t.cell == 'Gauge':
-        return [
+        # what the cell measures itself with stands in front. Nobody wants it as a piece
+        c = own('Gauge', 'cell')
+        plate = f'the first piece, a plate of aluminium of {c.LONG:g} x {c.WIDE:g} x {c.THICK:g} mm with its three holes. Write R on its right long side, near the end that looks to you'
+        # minutes of the cell as simulated, those of a person are an assumption. The rings make no chips, so any tray will do
+        own_ = [
+            ['master rings', 'plate with the master rings', dict(metal='alu'), 3.5, 2.0],
+            ['first piece', 'largest part', dict(metal='alu', part=plate), 13.0, 15.0],
+        ]
+        # what it is, how it lies, and its list of moves, which partlists.py looks for
+        part = {
+            r['part']: (r['list'], dict(part=f"{r['part']} (axes of its drawing: {r['lies']} to the right, to the back and up)", metal='steel' if r['list'].endswith('s') else 'alu', **(dict(sizes=r['inspected']) if r.get('inspected') else {})))
+            for r in (rd(p / 'jobs.csv') if (p / 'jobs.csv').exists() else ())
+            if r['list']
+        }  # fmt: skip
+        return own_ + [
+            # jobs of the kind "plan" are the sizes that a person measures. They are part of the job of each part now
             [
                 f"{r['kind']} {r['name']}",
-                '',
-                {},
+                *part.get(r.get('part'), ('', {})),
                 round(float(r['cell_s'] or 0) / 60, 1),
                 round(float(r['hand_s'] or 0) / 60, 1),
             ]
             for r in rd(p / 'parts_in_reach.csv')
-            if r['takes'] == 'yes'
+            if r['takes'] == 'yes' and r['kind'] == 'job'
         ]
     if t.cell == 'Motors':
         return motors(t)
@@ -487,7 +559,7 @@ def motors(t):
         f = lambda k: float(r[k])
         core[r['motor']] = dict(stack=f('stack'), bore=f('bore'), rotor=f('flat') - f('magnet'), slots=int(f('slots')), turns=int(f('turns')))  # fmt: skip
     played = {r['motor'] for r in t.moves}
-    out = []
+    out, top = [], {}
     for r in rd(p / 'replaces.csv'):
         if not r['made'] or r['first_line'] == 'buy':
             continue
@@ -505,8 +577,14 @@ def motors(t):
         grind = [
             round(2 * math.pi * c[k] * c['stack'] * P['grind_stock'] / P['grind_mm3_s'], 1) for k in ('bore', 'rotor')
         ]
-        par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * 0.96 / P['sheet']), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
+        par = dict(motor=r['made'], metal='steel', sheets=round(c['stack'] * jobs.FILL / P['sheet']), high=round(c['stack'], 3), slots=c['slots'], turns=c['turns'], bond_s=round(through + P['bond_hold_s']), grind_bore=grind[0], grind_rotor=grind[1])  # fmt: skip
+        top.setdefault(key, set()).update(round(to(q['to'])['Press Z'] + c['stack'], 2) for q in t.moves if q['motor'] in (key, key + 'B') and q['what'] == 'hot plate down')  # fmt: skip
         out += [[f"{r['made']} {i + 1} for {r['bought']}", key, par, 0, 0] for i in range(int(r['pieces']))]
+    if (
+        len(set().union(*top.values())) > 1
+    ):  # the program looks for the force where the stack of step_motors.csv and magnet_motors.csv ends
+        t.wrong(f'the press goes down to another height than the stack has: {top}')
+    t.top = set().union(*top.values())
     return out
 
 
@@ -567,12 +645,16 @@ def rules(t, sig, units, lists):
     for r in t.steps:
         n, d = r['name'], r['do']
         n0 = re.sub(r'\{\w+\}', '1', n)
-        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'keep', 'free', 'verdict', 'watch') and n0 not in sig:  # fmt: skip
+        if d in ('prove', 'guard', 'within', 'on', 'off', 'spin', 'dial', 'touch', 'squeeze', 'press', 'coil', 'keep', 'free', 'verdict', 'watch', 'feel', 'angle') and n0 not in sig:  # fmt: skip
             t.wrong(f"rule {r['station']} | {r['what']}: no signal {n}")
         if d in ('turns', 'lift') and n not in A or d == 'heat' and n not in heaters(t):
             t.wrong(f"rule {r['station']} | {r['what']}: no axis or heater {n}")
         if r['axis'] and r['axis'] not in A:
             t.wrong(f"rule {r['station']} | {r['what']}: no axis {r['axis']}")
+        if r['unit'] and r['unit'] not in units:
+            t.wrong(f"rule {r['station']} | {r['what']}: no unit {r['unit']}")
+        if r['job'] and not any(re.fullmatch(r['job'], n) for n in lists):
+            t.wrong(f"rule {r['station']} | {r['what']}: no list {r['job']}")
         if r['station'] not in ('start', 'end') and r['what'] not in ('cuts', 'touches it again'):
             if not any(
                 fit(r['station'], q[1]) and fit(r['what'], q[2]) and fit(r['act'], q[4]) and (not r['axis'] or any(k.endswith('/' + r['axis']) for k in q[3]))  # fmt: skip
@@ -581,10 +663,12 @@ def rules(t, sig, units, lists):
             ):
                 t.wrong(f"rule {r['station']} | {r['what']} | {r['do']} {n} fits no played step")
         keep.append({k: v for k, v in r.items() if v and k != 'cell'})
+    if any(q['kind'] == 'scale' for q in sig.values()) and not any(r['do'] == 'scales' for r in t.steps):
+        t.wrong('the glass scales are read, and no rule takes their zero at home')
     used = ' '.join(r['name'] + ' ' + r['value'] for r in t.steps) + ' '.join(' '.join(q.get('proof', ())) + ' ' + q.get('enable', '') for q in sig.values())  # fmt: skip
     for n in sig:
         base = re.sub(r'\d$', '', n)
-        if n not in used and base not in used and not any(r['signal'] == n and r['cell'] == '*' for r in t.signals) and sig[n]['kind'] != 'heat':  # fmt: skip
+        if n not in used and base not in used and not any(r['signal'] == n and r['cell'] == '*' for r in t.signals) and sig[n]['kind'] not in ('heat', 'scale'):  # fmt: skip
             if not any(l['channel'] == n for l in t.left):
                 t.wrong(f'signal {n} is used by no rule')
     return keep
@@ -598,6 +682,40 @@ def own(cell, name):
         for n in ('program', 'work', 'cell', 'kit', 'plan', 'pallet'):
             sys.modules.pop(n, None)
     return importlib.import_module(name)
+
+
+def stand(t):
+    """Where hand, ball and cone of the gauge cell stand, mm in the factory, from the drawing. With them the program knows which face it touches and which edge it follows.
+    turn: x of the line round which the pads turn a part over. apart: how much farther from a face the middle of the cone runs than the ball stands.
+    wide: how wide the chamfer gets by the drawing. aim: how wide it shall be where the program knows the edge.
+    """
+    c, home = own('Gauge', 'cell'), {r['axis']: float(r['home']) for r in t.axes}
+    if any(home.values()):
+        t.wrong('an axis of the gauge cell has another home than 0: lie.py and partlists.py count from there')
+    how = {r['axis']: float(r['creep']) for r in t.how}
+    if min(how['X'], how['Y']) < lie.SHIFT:
+        t.wrong(
+            f'the cutter may go {lie.SHIFT} mm beside its place, but the ways of X and Y are only looked at with {min(how["X"], how["Y"])} mm'
+        )
+    if how['Z'] < lie.LOW:
+        t.wrong(
+            f'the arm may go {lie.LOW} mm beside its height, but the ways of Z are only looked at with {how["Z"]} mm'
+        )
+    v = t.values
+    along = {r['axis']: r['how'] for r in t.how if r['how'] in how}  # one motor moves both
+    return dict(over=c.RING - c.TIP, round=c.BALL, along=along, hand=[c.XC, c.YC], ball=[c.XP, c.YP], cone=[c.XE, c.YP], turn=c.XT, apart=round(v['beside_mm'] - c.BALL, 4), straight=round(v['sides_mm'] + v['find_mm'], 4), wide=round(v['cone_mm'] - v['beside_mm'], 4), aim=v['aim_mm'])  # fmt: skip
+
+
+def sizes(t):
+    """The lines of the inspection plan that the gauge cell can touch. sure: one sigma of the cell without what changes since the master rings, mm."""
+    w, drift = own('Gauge', 'work'), t.values['drift_um'] * t.values['minutes']
+    out = {}
+    for r in rd(D / 'Parts/inspection.csv'):
+        k = w.kind(r['tool'])
+        if k == 'bore' and not re.fullmatch(r'[\d.]+', r['size']) or k not in ('bore', 'depth', 'flat'):
+            continue  # two bores in line have no size of their own
+        out[r['no']] = dict(kind=k, what=r['what'], size=float(r['size'] or 0), low=float(r['lower_mm'] or 0), high=float(r['upper_mm'] or 0), sure=round(math.sqrt(max(w.errors(float(r['size']), s) for s in (True, False)) ** 2 - drift**2) / 1000, 5) if k == 'bore' else 0.0, **(dict(wrong=r['if_wrong']) if k == 'bore' else {}))  # fmt: skip
+    return out
 
 
 def mill(t):
@@ -683,12 +801,32 @@ def build(t):
         signals=sig,
         heaters=heaters(t),
         values=t.values | (mill(t) | dict(apart=apart(t)) if t.cell == 'Mill' else {}),
+        coil=next((r['name'] for r in t.steps if r['do'] == 'coil'), ''),
         rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | bars | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
         played=sorted(first),
         lists=lists,
         work=W,
         **plans,
+        **(dict(stand=stand(t), sizes=sizes(t)) if t.cell == 'Gauge' else {}),
+    )
+
+
+def bench(t, q):
+    """What only cellbench.py needs: how far each axis may go alone, and the height at which the axes with springs touch."""
+    import alone
+
+    name = {n.split('/')[1]: n for u in q['units'].values() for n in u}
+    far, high = alone.ranges(t.cell), alone.block(t.cell)
+    presses = {r['name']: next(k for L in q['lists'].values() for m in L if m[2].split(': ')[-1] == r['what'] for k in m[3]) for r in q['rules'] if r['do'] == 'press'}  # fmt: skip
+    for n in presses.values():
+        if n.split('/')[1] not in high:
+            t.wrong(f'{n}: alone.py does not know what this axis presses with')
+    if t.top and {high.get('Press Z')} != t.top:
+        t.wrong(f"the drawing has {high['Press Z']} mm under the hot plate, the moves say {t.top}")
+    return dict(
+        alone={name[n]: v[:2] for n, v in far.items() if n in name},  # the coil of the strip turns by hand
+        block={k: [n, high.get(n.split('/')[1], 0.0)] for k, n in presses.items()},
     )
 
 
@@ -716,6 +854,19 @@ def test():
     drop = lambda L, **k: L.remove(row(L, **k))
     F = [
         ('a signal gets another name in the wiring', 'Gauge', lambda t: row(t.channels, device='Suction switch').update(device='Air switch')),
+        ('the wire list has caught up with coming.csv', 'Motors', lambda t: t.coming.append(dict(t.listed[0]))),
+        ('the ball may be pushed farther than its star stands', 'Gauge', lambda t: row(t.steps, do='touch', name='Probe body').update(high='1.2')),
+        ('the signal of the probe allows too much', 'Gauge', lambda t: row(t.signals, signal='Probe body').update(high='1.2')),
+        ('a part comes to the ball faster than it can stop', 'Gauge', lambda t: next(r for r in t.steps if r['do'] == 'feed' and r['station'] == 'probe').update(value='20')),
+        ('nobody slows a part before the ball', 'Gauge', lambda t: t.steps.remove(next(r for r in t.steps if r['do'] == 'feed' and r['station'] == 'probe'))),
+        ('a glass scale without an axis', 'Gauge', lambda t: row(t.signals, signal='Y scale').update(axis='')),
+        ('nobody takes the zero of the glass scales', 'Gauge', lambda t: drop(t.steps, do='scales')),
+        ('a rule for a list that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(job='bowl with .*')),
+        ('the cutter may go farther aside than its ways are free', 'Gauge', lambda t: row(t.how, axis='X').update(creep='0.3')),
+        ('the arm may go farther up than its ways are free', 'Gauge', lambda t: row(t.how, axis='Z').update(creep='0.3')),
+        ('the hand counts from another place', 'Gauge', lambda t: row(t.axes, axis='Y').update(home='5')),
+        ('a rule for a unit that does not exist', 'Gauge', lambda t: row(t.steps, do='ring').update(unit='Gouge')),
+        ('two devices on one channel', 'Motors', lambda t: row(t.channels, device='Join spring switch').update(channel='6')),
         ('an output is wired where an input should be', 'Mill', lambda t: row(t.channels, device='Tool setter').update(kind='do')),
         ('a channel that nobody uses and nobody explains', 'Lathe', lambda t: drop(t.left, channel='Touch probe')),
         ('a reason for a channel that is not there', 'Gauge', lambda t: row(t.left, channel='Camera').update(channel='Kamera')),
@@ -779,6 +930,7 @@ def main():
     for c in CELLS:
         t = Tables(c)
         q = build(t)
+        q |= bench(t, q)
         s = text(q)
         bad += t.said
         p = H / 'cells' / f'{c}.json'

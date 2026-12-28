@@ -143,7 +143,19 @@ class SimModule:
         s.silent = False
         s.now = lambda: 0.0
         s.digits = 1  # of the temperature controller
-        s.sound, s.count, s.frozen = 7, 0, False  # of our own input board
+        s.sound, s.frozen, s.kept = (
+            7,
+            False,
+            None,
+        )  # of our own input board: which sensors are sound, and whether it repeats its last answer
+        s.board = lambda: (
+            0,
+            0,
+            round(1e4 * s.ana(0)),
+            round(10 * s.ana(1)),
+            round(100 * s.ana(2)),
+            8 + 32,
+        )  # x, y, z, shaking, angle, bits 3 to 5
 
     def tick(s):
         for i, u in enumerate(s.until):
@@ -185,10 +197,23 @@ class SimModule:
             v = v if abs(v) >= 30000 else v if s.digits else round(v / 10)
             return fc, struct.pack(f'>B{n}h', 2 * n, *[v, s.digits, 0, 0, 0, 0, 0, 0][a - 0x3E8 : a - 0x3E8 + n])
         if fc == 4 and s.kind == 'IB' and a + n <= 9:
-            s.count += not s.frozen
-            v = [0x4942, 1, s.sound, 0, 0, round(1e4 * s.ana(0)), round(10 * s.ana(1)), round(100 * s.ana(2)), s.count % 30000]  # fmt: skip
-            return fc, struct.pack(f'>B{n}h', 2 * n, *v[a : a + n])
-        if fc == 3 and s.kind == 'LC3' and a + n <= 8:  # made up: nobody knows its real registers yet
+            if not s.frozen or s.kept is None:
+                *V, bits = s.board()
+                s.kept = [
+                    0x4942,
+                    1,
+                    s.sound | bits,
+                    *V,
+                    int(s.now() * 165 + 0.5) % 30000,
+                ]  # 165 rounds of its three arms a second
+            v = s.kept
+            return fc, struct.pack(f'>B{n}H', 2 * n, *(x & 0xFFFF for x in v[a : a + n]))
+        if fc == 3 and s.kind == 'ENC2' and a + n <= 4:  # made up: its maker has not published a list of its registers
+            v = [x for i in range(2) for x in struct.unpack('>HH', struct.pack('>i', round(s.ana(i))))]
+            return fc, struct.pack(f'>B{n}H', 2 * n, *v[a : a + n])
+        if (
+            fc == 3 and s.kind == 'LC3' and a + n <= 8
+        ):  # made up: nobody knows its real registers yet. Load cells of the 56 machines, no cell has this module
             v = [x for i in range(4) for x in struct.unpack('>HH', struct.pack('>i', round(s.ana(i))))]
             return fc, struct.pack(f'>B{n}H', 2 * n, *v[a : a + n])
         if fc == 4 and s.kind == 'TC1' and a + n <= 2:

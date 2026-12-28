@@ -20,10 +20,10 @@ lift_solid_mm,9.5,mm,"its length when it is flat, same page"
 lift_solid_N,8.51,N,"its force when it is flat, same page"
 lift_bore_mm,4.78,mm,"smallest bore for it, same page"
 lift_spread,0.1,x,"its rate is this much higher or lower than named. Assumption, so the ring is weighed and shims are taken out"
-stop_mm,0.3,mm,"the ring stands this much higher than drawn when no part lies on it"
-stop_least_mm,0.1,mm,"lowest place of the stop: less and a part that comes a little high is not touched"
-stop_most_mm,0.5,mm,"highest place of the stop"
-follow_mm,1,mm,"way down from the stop over which the ring has to press"
+ring_up_mm,0.3,mm,"the ring stands this much higher than drawn when no part lies on it"
+ring_up_least_mm,0.1,mm,"lowest place of the stop: less and a part that comes a little high is not touched"
+ring_up_most_mm,0.5,mm,"highest place of the stop"
+ring_way_mm,1,mm,"way down from the stop over which the ring has to press"
 accel_ms2,0.3,m/s2,hardest start of an axis
 touch_ms2,0.05,m/s2,"stop before the ball touches: the last 3 mm go slowly"
 thin_below_mm,5,mm,"thinner parts are gripped so low that the cone would meet the jaws. They are gripped at two places on each side"
@@ -31,9 +31,11 @@ regrip_s,26,s,"pads hold the part while the jaws move along it, from the played 
 cone_mm,3,mm,"height of the cone above the ring, 90 degrees"
 beside_mm,2.7,mm,the middle of the cone runs this far beside the edge
 edge_mm,0.3,mm,"what the drawings ask for: edges broken 0.3"
+aim_mm,0.28,mm,"what the program aims at after the first piece: the ring wears and only ever makes a chamfer wider"
 edge_low_mm,0.1,mm,"smallest that still counts as broken. ISO 2768-m has no line below 0.5 mm, this is our own limit"
 edge_high_mm,0.5,mm,largest that is accepted
 find_mm,0.03,mm,"where the edge is: the ball touches each side twice, the edge between is taken as straight. Plus or minus"
+first_mm,0.04,mm,"what the first piece leaves of the places of ball and cutter: four chamfers read with a loupe to 0.05 mm, cellbench.py Gauge first. Plus or minus, calculated"
 sides_mm,0.05,mm,"how far a sawn or milled edge is from straight between two touches. Plus or minus"
 path_mm,0.03,mm,"two axes that move together, plus or minus"
 angle_deg,0.02,deg,"angle of the wrist, corrected with the two touches of each side. Plus or minus"
@@ -42,6 +44,7 @@ runout_mm,0.02,mm,cone in its collet
 teeth,2,pieces,edges of the cutter
 feed_alu,20,mm/s,along the edge
 feed_steel,8,mm/s,along the edge
+feed_hole,3.5,mm/s,"straight into a hole over the cone, about 2 s for the usual 7 mm. Assumption"
 rpm_alu,9000,1/min,"own motor M36, 160 m/min at the edge"
 rpm_steel,4500,1/min,"80 m/min for carbide in plain steel"
 press_alu,1500,N/mm2,"cutting pressure of 6082 for very thin chips, twice the usual value"
@@ -49,8 +52,10 @@ press_steel,4200,N/mm2,"the same for plain steel"
 brush_s,4,s,for one upright corner
 brush_steel_x,2,x,twice as slow for steel
 settle_s,1,s,the arm comes to rest before each touch
-read_s,0.2,s,time over which the probe is read
-touch_s,6.4,s,"one touch with its way there and back, from the played moves"
+read_s,0.3,s,"time over which the probe is read, from the simulated cell of the control program"
+row_s,0.3,s,"shortest time that the control program gives one move, also a very short one. Rows along one edge are joined to one way"
+next_s,0.07,s,"from the end of one move to the start of the next, from the simulated cell of the control program"
+touch_s,6.6,s,"one touch with its way there and back, without the rest and the reading. With settle_s and read_s 7.9 s, from the simulated cell of the control program with real waiting times"
 hole_s,5,s,"one hole over the cone, there and back"
 side_s,5,s,"one edge over the cone, there and back, without the way along it"
 half_s,60,s,"a part over 320 mm: two more turns and four more sides, from the played moves"

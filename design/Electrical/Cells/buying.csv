@@ -1,12 +1,11 @@
 cell,item,part_number,quantity,unit,usd_each,usd,basis,source,note
 Motors,A6-EC servo drive,part of A6-EC400H2A1-M17,1,pieces,0,0.0,exact,comes with the motor of the pump,
-Motors,AI8,25821,1,pieces,24.99,24.99,exact,design/data/cost_lines.csv,
+Motors,AI8,25821,2,pieces,24.99,49.98,exact,design/data/cost_lines.csv,
 Motors,AO8,26419,1,pieces,18.97,18.97,exact,"Modbus RTU Analog Output 8CH, 0 to 20 mA. The number 26211 is its sister (B) with 0 to 10 V: that one would lift the limit of the laser, which counts on 20 mA. https://www.waveshare.com/modbus-rtu-analog-output-8ch.htm seen 28 December 2026",
 Motors,BUS,IEC 60947-7-1 rail terminal 2.5 mm2,1,pieces,2.14,2.14,exact,"two push-in terminals, 4 wires each. design/data/cost_lines.csv. https://au.rs-online.com/web/p/din-rail-terminal-blocks/6879436 read in a search result, seen 28 December 2026",
 Motors,CL57E-4A,CL57E-4A,2,pieces,113.59,227.18,similar,design/data/cost_lines.csv. Four motors each,
 Motors,D4,electronics/D4,4,pieces,38.97,155.88,similar,"electronics/D4/README.md, from a board house. Four motors each",
 Motors,DIO8,26244,2,pieces,22.87,45.74,exact,design/data/cost_lines.csv. The board R1 can take its place,
-Motors,LC3,item 1005012638609861,1,pieces,57.95,57.95,similar,"4 load cells, RS485. design/data/cost_lines.csv. https://www.aliexpress.com/item/1005012638609861.html read in a search result, seen 28 December 2026",
 Motors,PT1000 with transmitter 4 to 20 mA,3290 + SBW PT100 0 to 100 C,1,pieces,17.23,17.23,similar,"sensor of 4 x 30 mm on 1 m of cable US$11.95 https://www.adafruit.com/products/3290 and transmitter 4 to 20 mA, two for US$10.55 https://www.ebay.com/itm/286700465474 read in a search result, seen 28 December 2026. It is a PT100, because the cheap transmitter is made for that: the module sees the same current. One of a known maker costs about US$90, without the sensor",
 Motors,RL8,Modbus RTU Relay (D),1,pieces,33.29,33.29,exact,design/data/cost_lines.csv,
 Motors,TC1,TK4S-T4RN,2,pieces,80.91,161.82,exact,"48 x 48 mm, type K, relay, alarm, RS485. design/data/cost_lines.csv. https://www.xonelec.com/mpn/autonics/tk4st4rn read in a search result, seen 28 December 2026",
@@ -14,9 +13,10 @@ Motors,USB,port of the computer,1,pieces,0,0.0,exact,no part of its own,
 Motors,coded magnetic switch 2 NC,MPC-114105,3,pieces,114,342.0,exact,"2 NC and 1 NO, 24 V, cable 2 m, with its magnet. https://cdn.automationdirect.com/static/specs/idemnccodedmagss.pdf read in a search result, seen 28 December 2026",
 Motors,contactor for the heaters,AF09-30-01-11,2,pieces,37.12,74.24,exact,design/data/cost_lines.csv,
 Motors,converter 24 V to 12 V,DDR-60G-12,1,pieces,31.94,31.94,similar,design/data/cost_lines.csv,
+Motors,converter 24 V to 5 V,DDR-15G-5,1,pieces,18.76,18.76,similar,design/data/cost_lines.csv,
 Motors,electronic relay 100 V 40 A,D1D40,2,pieces,83.05,166.1,exact,design/data/cost_lines.csv,
 Motors,filter fan 120 mm 24 V,FK5522.024,1,pieces,41.71,41.71,exact,design/data/cost_lines.csv. https://elit.ee/product@FK5522.024.html seen 24 December 2026,
-Motors,inductive sensor PR08-2DP,PR08-2DP,8,pieces,21.87,174.96,exact,design/data/cost_lines.csv,
+Motors,inductive sensor PR08-2DP,PR08-2DP,10,pieces,21.87,218.7,exact,design/data/cost_lines.csv,
 Motors,isolator 2 pole 20 A lockable,CPRSD220,1,pieces,17.00,17.0,exact,"2 poles, 20 A, IP65, red and yellow handle that takes a padlock. GBP 15.99 with 20 % tax. https://www.screwfix.com/p/british-general-cprsd220-20a-2-pole-rotary-isolator-no/866XF read in a search result, seen 28 December 2026",
 Motors,lamp yellow 230 V,763-7952,1,pieces,5.18,5.18,exact,"22 mm, LED, yellow, 230 V AC, IP65. EUR 4.85 without tax. Schneider XB5AVM5 is orange. https://ie.rs-online.com/web/p/products/7637952 read in a search result, seen 28 December 2026",
 Motors,micro switch SS-01GL,SS-01GL,12,pieces,2.18,26.16,exact,design/data/cost_lines.csv,
@@ -39,37 +39,42 @@ Motors,cable 1 x 0.34 mm2,cable 1 x 0.34 mm2,11.2,m,0.42,4.71,guess,"0.30 a metr
 Motors,cable 2 x 0.22 mm2,cable 2 x 0.22 mm2,5.4,m,0.45,2.43,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 0.5 mm2,cable 1 x 0.5 mm2,16.8,m,0.47,7.91,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 2 x 0.25 mm2,cable 2 x 0.25 mm2,6.2,m,0.47,2.9,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 2 x 0.34 mm2,cable 2 x 0.34 mm2,45.2,m,0.54,24.41,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 2 x 0.34 mm2,cable 2 x 0.34 mm2,45.1,m,0.54,24.35,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 5 x 0.14 mm2,cable 5 x 0.14 mm2,7.3,m,0.55,3.99,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 0.75 mm2,cable 1 x 0.75 mm2,18.3,m,0.56,10.23,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 6 x 0.14 mm2,cable 6 x 0.14 mm2,61.0,m,0.59,36.02,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 6 x 0.14 mm2,cable 6 x 0.14 mm2,60.8,m,0.59,35.89,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 1 mm2,cable 1 x 1 mm2,11.2,m,0.65,7.29,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 2 x 0.5 mm2,cable 2 x 0.5 mm2,28.2,m,0.65,18.3,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 4 x 0.25 mm2,cable 4 x 0.25 mm2,12.5,m,0.65,8.15,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 3 x 0.34 mm2,cable 3 x 0.34 mm2,44.9,m,0.66,29.62,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 2 x 0.75 mm2,cable 2 x 0.75 mm2,50.2,m,0.82,41.13,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 2 x 0.5 mm2,cable 2 x 0.5 mm2,22.6,m,0.65,14.66,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 4 x 0.25 mm2,cable 4 x 0.25 mm2,5.6,m,0.65,3.65,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 3 x 0.34 mm2,cable 3 x 0.34 mm2,65.9,m,0.66,43.49,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 2 x 0.75 mm2,cable 2 x 0.75 mm2,50.3,m,0.82,41.22,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 3 x 0.5 mm2,cable 3 x 0.5 mm2,5.6,m,0.82,4.6,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 5 x 0.34 mm2,cable 5 x 0.34 mm2,6.2,m,0.9,5.54,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 4 x 0.5 mm2,cable 4 x 0.5 mm2,36.7,m,1.0,36.74,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 3 x 0.75 mm2,cable 3 x 0.75 mm2,14.2,m,1.09,15.47,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 1 x 2.5 mm2,cable 1 x 2.5 mm2,5.6,m,1.18,6.62,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 1 x 2.5 mm2,cable 1 x 2.5 mm2,11.2,m,1.18,13.24,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 5 x 0.5 mm2,cable 5 x 0.5 mm2,7.8,m,1.18,9.22,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 2 x 1.5 mm2,cable 2 x 1.5 mm2,28.8,m,1.35,38.91,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 4 x 0.75 mm2,cable 4 x 0.75 mm2,52.7,m,1.35,71.13,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 4 x 0.75 mm2,cable 4 x 0.75 mm2,52.5,m,1.35,70.83,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 7 x 0.5 mm2,cable 7 x 0.5 mm2,20.7,m,1.52,31.43,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 5 x 0.75 mm2,cable 5 x 0.75 mm2,0.9,m,1.61,1.42,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 4 mm2,cable 1 x 4 mm2,5.6,m,1.7,9.54,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 6 x 0.75 mm2,cable 6 x 0.75 mm2,34.4,m,1.87,64.38,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 6 x 0.75 mm2,cable 6 x 0.75 mm2,34.3,m,1.87,64.18,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 2 x 2.5 mm2,cable 2 x 2.5 mm2,11.2,m,2.05,23.0,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 6 mm2,cable 1 x 6 mm2,23.1,m,2.4,55.44,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 3 x 2.5 mm2,cable 3 x 2.5 mm2,12.4,m,2.92,36.3,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Motors,cable 2 x 4 mm2,cable 2 x 4 mm2,11.2,m,3.1,34.78,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 2 x 4 mm2,cable 2 x 4 mm2,5.6,m,3.1,17.39,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Motors,cable 1 x 10 mm2,cable 1 x 10 mm2,5.6,m,3.8,21.32,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,cable 3 x 4 mm2,cable 3 x 4 mm2,5.6,m,4.5,25.25,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Motors,energy chain 25 mm high inside,nylon chain 25 mm high inside with two ends,1,pieces of 1 m,29.4,29.4,similar,"25 x 50 with two ends: AUD 49.89 with 10 % tax for 1 m. https://www.makerstore.com.au/product/hard-dragchain-25x50/, read in a search result, seen 28 December 2026","runner: 25 x 38 mm inside, bend 75 mm, 760 mm long"
 Motors,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
-Motors,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.1,m,1.5,0.15,guess,"cut from sheet by the mill cell, holes for M4","2 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
+Motors,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",1.5,m,1.5,2.31,guess,"cut from sheet by the mill cell, holes for M4","30 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
 Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Stacker magnet: two soft silicone wires of 0.25 mm2 in one jacket, the magnet takes 0.5 A"
 Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Spring contacts: eight soft silicone wires of 0.08 mm2, they carry signals of a test"
-Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.6,m,4,2.4,guess,not looked up,W Hand drive: seven soft silicone wires of 0.25 mm2 in one jacket
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.8,m,4,3.2,guess,not looked up,"W Hand drive: seven soft silicone wires, two of 0.14 mm2 and five of 0.08 mm2, in one jacket. In the arm end they lie as a loose coil, cell_coils.csv"
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.6,m,4,2.4,guess,not looked up,W Runner wrist home: three soft silicone wires of 0.08 mm2 in one jacket
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.6,m,4,2.4,guess,not looked up,"WE Wrist motor: six soft silicone wires of 0.08 mm2 in one jacket, two and two twisted"
+Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.6,m,4,2.4,guess,not looked up,WM Wrist motor: four soft silicone wires of 0.25 mm2 in one jacket. The motor takes 1.4 A
 Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Wire sensor: soft silicone, signals only"
 Motors,"soft cable silicone, thin","soft silicone wires in one jacket, cores and size in the note",0.4,m,4,1.6,guess,not looked up,"W Leak test: three soft silicone wires of 0.14 mm2 for 600 V. The test drives less than 1 mA, the rest of its way is the usual cable"
 Motors,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
@@ -126,7 +131,7 @@ Mill,energy chain 10 mm high inside,nylon chain 10 x 20 with two ends,1,pieces o
 Mill,energy chain 18 mm high inside,nylon chain 18 mm high inside with two ends,1,pieces of 1 m,14.27,14.27,similar,"the price of 25 x 38: AUD 24.21 with 10 % tax for 1 m. https://www.amazon.com.au/Chain-Cable-Carrier-Flexible-Bridge/dp/B087JWJ9MJ, read in a search result, seen 28 December 2026","Table: 18 x 50 mm inside, bend 55 mm, 387 mm long"
 Mill,energy chain 35 mm high inside,"2700 series, 35 mm high inside, 1008 mm",1,pieces of 1 m,69.03,69.03,similar,"2700.10.075.0, wider than ours, price for 10 pieces. https://www.tme.com/us/en-us/details/2700.10.075.0/cable-chains/igus/, read in a search result, seen 28 December 2026","X: 35 x 50 mm inside, bend 100 mm, 665 mm long"
 Mill,spiral wrap 10 m,026-7983,1,pieces,8.8,8.8,exact,"polyethylene, for bundles of 15 to 50 mm, 10 m. GBP 6.93 without tax. https://uk.rs-online.com/web/p/cable-spiral-wrapping/0267983, read in a search result, seen 28 December 2026",
-Mill,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.6,m,1.5,0.84,guess,"cut from sheet by the mill cell, holes for M4","12 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
+Mill,strap 20 x 2 mm,"EN AW-5754, 20 x 2 mm, bent here",0.6,m,1.5,0.83,guess,"cut from sheet by the mill cell, holes for M4","12 straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each"
 Mill,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,
 Mill,earth bar 24 screws,NB-24,1,pieces,11.63,11.63,exact,design/data/cost_lines.csv,
 Lathe,AI8,25821,1,pieces,24.99,24.99,exact,design/data/cost_lines.csv,
@@ -189,7 +194,7 @@ Gauge,CL57E-4A,CL57E-4A,1,pieces,113.59,113.59,similar,design/data/cost_lines.cs
 Gauge,D4,electronics/D4,1,pieces,38.97,38.97,similar,"electronics/D4/README.md, from a board house. Four motors each",
 Gauge,DIO8,26244,2,pieces,22.87,45.74,exact,design/data/cost_lines.csv. The board R1 can take its place,
 Gauge,ENC2,WJ168,1,pieces,75.99,75.99,similar,"counter for A and B signals, RS485. design/data/cost_lines.csv. https://www.made-in-china.com/video-channel/wjsignal_qRbpsBgJJGWQ_Advanced-Encoder-Signal-Input-Module-for-Modbus-RTU-Conversion-Compact-Modbus-RTU-Module.html read in a search result, seen 28 December 2026",
-Gauge,IB,input board of design/Gauge/inputs/more.csv,1,pieces,35,35.0,similar,"sensors, probe, scales, two temperatures, acceleration",
+Gauge,IB,electronics/C1 with the program of electronics/C1/gauge,1,pieces,70.98,70.98,similar,"one of two from a board house, electronics/C1/price.csv",
 Gauge,LED strip 24 V,LBL500 24 WW O 300,1,pieces,17.15,17.15,similar,"500 x 16 mm, aluminium profile with a cover, 24 V. GBP 16.13 with 20 % tax. https://pro.maplin.co.uk/products/idec-500mm-x-16mm-24vdc-warm-white-aluminium-led-strip-light-lbl500-24-ww-o-300 read in a search result, seen 28 December 2026",
 Gauge,PT1000 with transmitter 4 to 20 mA,3290 + SBW PT100 0 to 100 C,3,pieces,17.23,51.69,similar,"sensor of 4 x 30 mm on 1 m of cable US$11.95 https://www.adafruit.com/products/3290 and transmitter 4 to 20 mA, two for US$10.55 https://www.ebay.com/itm/286700465474 read in a search result, seen 28 December 2026. It is a PT100, because the cheap transmitter is made for that: the module sees the same current. One of a known maker costs about US$90, without the sensor",
 Gauge,USB,port of the computer,1,pieces,0,0.0,exact,no part of its own,
@@ -213,10 +218,10 @@ Gauge,valve 24 V 5 mm hose,V114-5G,2,pieces,31.29,62.58,exact,"design/inputs/pri
 Gauge,small drive resistor 249 ohm,MRS25000C2490FCT00,2,pieces,0.2,0.4,guess,"0.6 W, 1 %. The drive BLD70B takes 0 to 5 V as its speed, so 249 ohm and not 500. The number follows the pattern of the maker, its page was not opened",turns the 0 to 20 mA of the module into 0 to 5 V
 Gauge,cable 1 x 0.34 mm2,cable 1 x 0.34 mm2,9.9,m,0.42,4.16,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 1 x 0.5 mm2,cable 1 x 0.5 mm2,18.6,m,0.47,8.74,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Gauge,cable 4 x 0.14 mm2,cable 4 x 0.14 mm2,5.1,m,0.5,2.53,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Gauge,cable 4 x 0.14 mm2,cable 4 x 0.14 mm2,3.4,m,0.5,1.71,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 2 x 0.34 mm2,cable 2 x 0.34 mm2,48.2,m,0.54,26.02,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 5 x 0.14 mm2,cable 5 x 0.14 mm2,24.8,m,0.55,13.61,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Gauge,cable 6 x 0.14 mm2,cable 6 x 0.14 mm2,29.6,m,0.59,17.46,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Gauge,cable 6 x 0.14 mm2,cable 6 x 0.14 mm2,31.2,m,0.59,18.43,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 1 x 1 mm2,cable 1 x 1 mm2,9.9,m,0.65,6.44,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 2 x 0.5 mm2,cable 2 x 0.5 mm2,17.6,m,0.65,11.44,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 4 x 0.25 mm2,cable 4 x 0.25 mm2,5.0,m,0.65,3.22,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
@@ -227,7 +232,7 @@ Gauge,cable 3 x 0.75 mm2,cable 3 x 0.75 mm2,16.1,m,1.09,17.51,guess,"0.30 a metr
 Gauge,cable 5 x 0.5 mm2,cable 5 x 0.5 mm2,3.7,m,1.18,4.41,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 4 x 0.75 mm2,cable 4 x 0.75 mm2,25.0,m,1.35,33.71,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 6 x 0.75 mm2,cable 6 x 0.75 mm2,4.6,m,1.87,8.64,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
-Gauge,cable 1 x 6 mm2,cable 1 x 6 mm2,13.4,m,2.4,32.21,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
+Gauge,cable 1 x 6 mm2,cable 1 x 6 mm2,13.3,m,2.4,31.94,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,cable 1 x 10 mm2,cable 1 x 10 mm2,5.0,m,3.8,18.81,guess,"0.30 a metre and 0.35 for each core and mm2, fits the cables of the line within a half",
 Gauge,energy chain 18 mm high inside,nylon chain 18 mm high inside with two ends,1,pieces of 1 m,14.27,14.27,similar,"the price of 25 x 38: AUD 24.21 with 10 % tax for 1 m. https://www.amazon.com.au/Chain-Cable-Carrier-Flexible-Bridge/dp/B087JWJ9MJ, read in a search result, seen 28 December 2026","Y: 18 x 37 mm inside, bend 55 mm, 397 mm long"
 Gauge,energy chain 25 mm high inside,nylon chain 25 mm high inside with two ends,1,pieces of 1 m,29.4,29.4,similar,"25 x 50 with two ends: AUD 49.89 with 10 % tax for 1 m. https://www.makerstore.com.au/product/hard-dragchain-25x50/, read in a search result, seen 28 December 2026","X: 25 x 57 mm inside, bend 75 mm, 765 mm long"
@@ -250,7 +255,7 @@ all four,small computer,RADXA-X4,1,pieces,265.99,265.99,similar,"8 GB. Memory be
 all four,supply 24 V 240 W,NDR-240-24,1,pieces,55.50,55.5,exact,for one piece. https://www.masterelectronics.com/en/mean-well/ndr24024-48253671.html seen 28 December 2026,
 all four,residual current breaker,200210,1,pieces,19.38,19.38,exact,"2 poles, 40 A, 30 mA, type A, 6 kA. design/data/cost_lines.csv. https://www.schnap.com.au/rcd-2-pole-40a-6ka-30ma-type-a-high-immunity-chint-200210.html seen 24 December 2026",R0 of the supply G0
 all four,breaker 1P+N,NXB-63 1P+N,22,pieces,5.76,126.72,exact,design/data/cost_lines.csv. https://www.chintglobal.com/au/en/products/low-voltage/iec/final-power-distribution/nxb-63.html seen 24 December 2026,one for each circuit and one in front of each cell
-all four,terminal,"terminal 2.5 mm2, two wires",388,pieces,0.6,232.8,guess,not looked up,
+all four,terminal,"terminal 2.5 mm2, two wires",396,pieces,0.6,237.6,guess,not looked up,
 all four,fuse terminal,terminal for a blade fuse with its fuse,52,pieces,5,260.0,guess,not looked up,
 all four,earth bar 24 screws,NB-24,2,pieces,11.63,23.26,exact,design/data/cost_lines.csv,
 all four,single wires and ends,"wires, ends, labels, ducts and rails of one cabinet",1,pieces,60,60.0,guess,not looked up,

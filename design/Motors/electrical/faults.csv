@@ -34,6 +34,10 @@ power K5 contact 41-44 always closed,no,,when this part is used next
 power K5 contact 41-44 always open,no,,at the next start
 power K2 contact 13-14 always closed,no,,when this part is used next
 power K2 contact 13-14 always open,no,,at the next start
+Scrap drawer switch contact 11-12 always closed,no,,when this part is used next
+Scrap drawer switch contact 11-12 always open,no,,at the next start
+Scrap drawer switch contact 21-22 always closed,no,,when this part is used next
+Scrap drawer switch contact 21-22 always open,no,,at the next start
 Door leaf switch contact 11-12 always closed,no,,when this part is used next
 Door leaf switch contact 11-12 always open,no,,at the next start
 Door leaf switch contact 21-22 always closed,no,,when this part is used next
@@ -42,10 +46,6 @@ Laser cover switch contact 11-12 always closed,no,,when this part is used next
 Laser cover switch contact 11-12 always open,no,,at the next start
 Laser cover switch contact 21-22 always closed,no,,when this part is used next
 Laser cover switch contact 21-22 always open,no,,at the next start
-Scrap drawer switch contact 11-12 always closed,no,,when this part is used next
-Scrap drawer switch contact 11-12 always open,no,,at the next start
-Scrap drawer switch contact 21-22 always closed,no,,when this part is used next
-Scrap drawer switch contact 21-22 always open,no,,at the next start
 K11 contact 13-14 always closed,no,,only by the yearly test of every contact
 K11 contact 13-14 always open,no,,only by the yearly test of every contact
 K11 contact 21-22 always closed,no,,only by the yearly test of every contact
@@ -104,50 +104,50 @@ Reset button contact 13-14 always open,no,,when this part is used next
 "wire 70 broken, power K5:44 to A10:19",no,,at the next start
 "wire 71 broken, power K2:14 to A10:20",no,,at the next start
 "wire 72 broken, power X0:0 to X0C:0",no,,at the next start
-"wire 611 broken, A10:13 to XA:11",no,,at the next start
-"wire 612 broken, XA:11 to Door leaf switch:11",no,,at the next start
-"wire 613 broken, Door leaf switch:12 to XA:12",no,,at the next start
-"wire 614 broken, XA:12 to A10:21",no,,at the next start
-"wire 615 broken, A10:14 to XA:13",no,,at the next start
-"wire 616 broken, XA:13 to Door leaf switch:21",no,,at the next start
-"wire 617 broken, Door leaf switch:22 to XA:14",no,,at the next start
-"wire 618 broken, XA:14 to A10:22",no,,at the next start
-"wire 619 broken, A10:15 to XA:15",no,,at the next start
-"wire 620 broken, XA:15 to Laser cover switch:11",no,,at the next start
-"wire 621 broken, Laser cover switch:12 to XA:16",no,,at the next start
-"wire 622 broken, XA:16 to A10:23",no,,at the next start
-"wire 623 broken, A10:16 to XA:17",no,,at the next start
-"wire 624 broken, XA:17 to Laser cover switch:21",no,,at the next start
-"wire 625 broken, Laser cover switch:22 to XA:18",no,,at the next start
-"wire 626 broken, XA:18 to A10:24",no,,at the next start
-"wire 627 broken, A15:9 to XA:19",no,,at the next start
-"wire 628 broken, XA:19 to Scrap drawer switch:11",no,,at the next start
-"wire 629 broken, Scrap drawer switch:12 to XA:20",no,,at the next start
-"wire 630 broken, XA:20 to A15:5",no,,at the next start
-"wire 631 broken, A15:10 to XA:21",no,,at the next start
-"wire 632 broken, XA:21 to Scrap drawer switch:21",no,,at the next start
-"wire 633 broken, Scrap drawer switch:22 to XA:22",no,,at the next start
-"wire 634 broken, XA:22 to A15:6",no,,at the next start
-"wire 635 broken, A10:5 to K11:A1",no,,at the next start
-"wire 636 broken, K11:A2 to X0C:0",no,,at the next start
-"wire 637 broken, A10:6 to K12:A1",no,,at the next start
-"wire 638 broken, K12:A2 to X0C:0",no,,at the next start
-"wire 639 broken, X24B:+ to K11:21",no,,when this part is used next
-"wire 640 broken, K11:22 to K12:21",no,,when this part is used next
-"wire 641 broken, K12:22 to A10:7",no,,when this part is used next
-"wire 642 broken, A10:9 to K13:A1",no,,at the next start
-"wire 643 broken, K13:A2 to X0C:0",no,,at the next start
-"wire 644 broken, A10:10 to K14:A1",no,,at the next start
-"wire 645 broken, K14:A2 to X0C:0",no,,at the next start
-"wire 646 broken, X24B:+ to K13:21",no,,at the next start
-"wire 647 broken, K13:22 to K14:21",no,,at the next start
-"wire 648 broken, K14:22 to A10:11",no,,at the next start
-"wire 649 broken, A10:12 to K15:A1",no,,only by the yearly test of every contact
-"wire 650 broken, K15:A2 to X0C:0",no,,only by the yearly test of every contact
-"wire 651 broken, X24B:+ to XA:23",no,,when this part is used next
-"wire 652 broken, XA:23 to Reset button:13",no,,when this part is used next
-"wire 653 broken, Reset button:14 to XA:24",no,,when this part is used next
-"wire 654 broken, XA:24 to A13:17",no,,when this part is used next
+"wire 622 broken, A15:9 to XA:11",no,,at the next start
+"wire 623 broken, XA:11 to Scrap drawer switch:11",no,,at the next start
+"wire 624 broken, Scrap drawer switch:12 to XA:12",no,,at the next start
+"wire 625 broken, XA:12 to A15:5",no,,at the next start
+"wire 626 broken, A15:10 to XA:13",no,,at the next start
+"wire 627 broken, XA:13 to Scrap drawer switch:21",no,,at the next start
+"wire 628 broken, Scrap drawer switch:22 to XA:14",no,,at the next start
+"wire 629 broken, XA:14 to A15:6",no,,at the next start
+"wire 630 broken, A10:13 to XA:15",no,,at the next start
+"wire 631 broken, XA:15 to Door leaf switch:11",no,,at the next start
+"wire 632 broken, Door leaf switch:12 to XA:16",no,,at the next start
+"wire 633 broken, XA:16 to A10:21",no,,at the next start
+"wire 634 broken, A10:14 to XA:17",no,,at the next start
+"wire 635 broken, XA:17 to Door leaf switch:21",no,,at the next start
+"wire 636 broken, Door leaf switch:22 to XA:18",no,,at the next start
+"wire 637 broken, XA:18 to A10:22",no,,at the next start
+"wire 638 broken, A10:15 to XA:19",no,,at the next start
+"wire 639 broken, XA:19 to Laser cover switch:11",no,,at the next start
+"wire 640 broken, Laser cover switch:12 to XA:20",no,,at the next start
+"wire 641 broken, XA:20 to A10:23",no,,at the next start
+"wire 642 broken, A10:16 to XA:21",no,,at the next start
+"wire 643 broken, XA:21 to Laser cover switch:21",no,,at the next start
+"wire 644 broken, Laser cover switch:22 to XA:22",no,,at the next start
+"wire 645 broken, XA:22 to A10:24",no,,at the next start
+"wire 646 broken, A10:5 to K11:A1",no,,at the next start
+"wire 647 broken, K11:A2 to X0C:0",no,,at the next start
+"wire 648 broken, A10:6 to K12:A1",no,,at the next start
+"wire 649 broken, K12:A2 to X0C:0",no,,at the next start
+"wire 650 broken, X24B:+ to K11:21",no,,when this part is used next
+"wire 651 broken, K11:22 to K12:21",no,,when this part is used next
+"wire 652 broken, K12:22 to A10:7",no,,when this part is used next
+"wire 653 broken, A10:9 to K13:A1",no,,at the next start
+"wire 654 broken, K13:A2 to X0C:0",no,,at the next start
+"wire 655 broken, A10:10 to K14:A1",no,,at the next start
+"wire 656 broken, K14:A2 to X0C:0",no,,at the next start
+"wire 657 broken, X24B:+ to K13:21",no,,at the next start
+"wire 658 broken, K13:22 to K14:21",no,,at the next start
+"wire 659 broken, K14:22 to A10:11",no,,at the next start
+"wire 660 broken, A10:12 to K15:A1",no,,only by the yearly test of every contact
+"wire 661 broken, K15:A2 to X0C:0",no,,only by the yearly test of every contact
+"wire 662 broken, X24B:+ to XA:23",no,,when this part is used next
+"wire 663 broken, XA:23 to Reset button:13",no,,when this part is used next
+"wire 664 broken, Reset button:14 to XA:24",no,,when this part is used next
+"wire 665 broken, XA:24 to A13:17",no,,when this part is used next
 Motors Stop button:11 touches X24B:+ (24 V),no,,at the next start
 Motors Stop button:12 touches X24B:+ (24 V),no,,at the next start
 Mill Stop button:11 touches X24B:+ (24 V),no,,at the next start
@@ -167,6 +167,10 @@ Gauge Stop button:22 touches X24B:+ (24 V),no,,at the next start
 power K5:41 touches X24B:+ (24 V),no,,only by the yearly test of every contact
 power K5:44 touches X24B:+ (24 V),no,,when this part is used next
 power K2:14 touches X24B:+ (24 V),no,,when this part is used next
+Scrap drawer switch:11 touches X24B:+ (24 V),no,,at the next start
+Scrap drawer switch:12 touches X24B:+ (24 V),no,,at the next start
+Scrap drawer switch:21 touches X24B:+ (24 V),no,,at the next start
+Scrap drawer switch:22 touches X24B:+ (24 V),no,,at the next start
 Door leaf switch:11 touches X24B:+ (24 V),no,,at the next start
 Door leaf switch:12 touches X24B:+ (24 V),no,,at the next start
 Door leaf switch:21 touches X24B:+ (24 V),no,,at the next start
@@ -175,10 +179,6 @@ Laser cover switch:11 touches X24B:+ (24 V),no,,at the next start
 Laser cover switch:12 touches X24B:+ (24 V),no,,at the next start
 Laser cover switch:21 touches X24B:+ (24 V),no,,at the next start
 Laser cover switch:22 touches X24B:+ (24 V),no,,at the next start
-Scrap drawer switch:11 touches X24B:+ (24 V),no,,at the next start
-Scrap drawer switch:12 touches X24B:+ (24 V),no,,at the next start
-Scrap drawer switch:21 touches X24B:+ (24 V),no,,at the next start
-Scrap drawer switch:22 touches X24B:+ (24 V),no,,at the next start
 Reset button:13 touches X24B:+ (24 V),no,,only by the yearly test of every contact
 Reset button:14 touches X24B:+ (24 V),no,,when this part is used next
 Door leaf switch:11 touches Door leaf switch:12,no,,when this part is used next
