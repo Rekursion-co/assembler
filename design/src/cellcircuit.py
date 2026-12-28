@@ -462,6 +462,10 @@ def wire_signal(p, d, m, typ, k, kind, text):
             )
             p.w((n, '+ out'), ('Spring contacts', 'winding'), '', '48 V over 100 kohm on the winding', SMALL, 48, 0.001)
             return p.sig(n, 'current', end, text)
+        if num(d['volts']) == 5:  # it stands 5.25 V at most
+            for x in '+-':
+                p.w(('5 V converter', f'out {x}'), (n, x), '', text, SMALL, 5, 0.02)
+            return p.sig(n, 'out', end, text)
         p.w(p.plus('sensors', where), (n, '+'), '', text, SMALL, 24, max(a, 0.02))
         if num(d['watts']) >= 0.5:
             p.w((n, '-'), p.tooth('X0', where), '', text, SMALL, 24, max(a, 0.02))
@@ -550,7 +554,7 @@ def heaters(p):
 
 
 def extras(p):
-    """12 V converter, stacker, resistor of the laser, network."""
+    """Converters for 12 V and 5 V, stacker, resistor of the laser, network."""
     D = p.dev
     if '12 V converter' in D:
         c = '12 V converter'
@@ -562,6 +566,11 @@ def extras(p):
                     if not p.count[k]:
                         p.w((c, f'out {x}'), p.tooth(k, p.place(c)), BK, '12 V of the small lift', 0.75, 12, 0.5)
                     p.w(p.tooth(k, p.place(c)), (d['name'], x), '', '12 V of the small lift', 0.5, 12, num(d['amps']))
+    if '5 V converter' in D:
+        c = '5 V converter'
+        p.w(p.plus('modules', p.place(c)), (c, 'in +'), DC, 'converter for 5 V', 0.75, 24, 0.02)
+        for x in ('in -', 'out -'):  # one zero with the module that reads the signal
+            p.w((c, x), p.tooth('X0', p.place(c)), DZ, 'converter for 5 V', 0.75, 24, 0.02)
     if 'Laser limit resistor' in D:
         for x, t in (('1', 'power in'), ('2', 'signal zero')):
             p.w(('Laser limit resistor', x), ('Laser source', t), '', 'in the plug of the source: 20 mA give 3.74 V', 0.34, 5, 0.02, cable='plug')  # fmt: skip

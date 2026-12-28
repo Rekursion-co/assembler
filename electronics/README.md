@@ -17,7 +17,7 @@ Five more belong to the module [N22](../design/Modules/N22/README.md), which cal
 | [G1 light gate](G1/README.md) | light barriers in pairs, and gates that look at a surface | 74 for 40 places |
 | [I1 metal switch](I1/README.md) | proximity switches | 27 |
 | [F1 force button](F1/README.md) | load buttons of 44 to 890 N | 35 |
-| [C1 calibrator card](C1/README.md) | nothing, it measures and calibrates in N22 | 1 |
+| [C1 calibrator card](C1/README.md) | nothing, it measures and calibrates in N22. A second one reads the [probe of the gauge cell](C1/gauge/README.md) | 2 |
 
 R1 and D4 make the parts of one full line about US$12,600 cheaper, freight and reserve included. [price_with_boards.csv](../planning/price_with_boards.csv) has the sum with and without N21. The first line buys its boards assembled, because N21 comes after it. Later lines get them from the line before, which saves another US$900. Our own sensors save US$4,700 more, with the whole N22 paid from it.
 

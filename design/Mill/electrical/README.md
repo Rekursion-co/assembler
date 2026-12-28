@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|---|---|---|
 | FB21 | NDR-240-24: electronics, sensors, lamps, fans and pumps, stays on | L1 | 1.16 | 0.68 | C10 | R2 | 1.5 mm², 0.8 m | none, stays on in a stop |
 | FB22 | NDR-120-24: brakes, valves and small motors, goes off in a stop | L1 | 0.58 | 0.16 | C10 | R2 | 1.5 mm², 0.8 m | K21 and K22 in series |
-| FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.83 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
+| FB23 | UHP-500-48: step motors, goes off in a stop | L1 | 2.29 | 0.84 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 | FB24 | UHP-1500-48: Spindle motor, goes off in a stop | L1 | 6.86 | 6.41 | C16 | R2 | 2.5 mm², 5.2 m | K21 and K22 in series |
 | FB25 | UHP-500-48: Suction motor, goes off in a stop | L1 | 2.29 | 2.29 | C10 | R2 | 1.5 mm², 5.2 m | K21 and K22 in series |
 
@@ -53,7 +53,7 @@ These signals are not part of the safety circuit. The program reads them before 
 |---|---|---|---|---|---|---|---|
 | X | base | 1 | loop in spiral wrap | 60.0 | 540 | 3 mm of strap, side -y at 5531 2516 721 | 11 mm of strap, side -z at 5479 2691 685 |
 | Z | X | 1 | loop in spiral wrap | 60.0 | 336 | 22 mm of strap, side -x at 5657 2360 523 | 3 mm of strap, side +y at 5684 2489 522 |
-| Lift | base | 1 | chain 10 x 10, bend 38 | 38.0 | 313 | 11 mm of strap, side -y at 5890 2816 208 | 16 mm of strap, side +x at 5982 2830 343 |
+| Lift | base | 1 | chain 10 x 10, bend 38 | 38.0 | 313 | 10 mm of strap, side +x at 5337 2858 267 | 8 mm of strap, side +y at 5323 2946 401 |
 | Table | base | 10 | chain 18 x 50, bend 55 | 55.0 | 387 | 4 mm of strap, side -x at 5874 2402 294 | 22 mm of strap, side -z at 5907 2403 161 |
 | X | base | 12 | chain 35 x 50, bend 100 | 100.0 | 665 | 27 mm of strap, side -y at 5622 2600 822 | 29 mm of strap, side +z at 5571 2834 874 |
 | Z | X | 9 | loop in spiral wrap | 77.7 | 392 | 39 mm of strap, side +x at 5564 2320 680 | 15 mm of strap, side -x at 5519 2472 676 |

@@ -180,7 +180,30 @@ Press beam,4772.0,406.5,0.7681
 Press foot plate,4772.0,349.0,0.2551
 Press insulation,4772.0,430.0,0.0947
 Upper hot plate,4772.0,430.0,0.7052
-Press pedestal,4772.0,430.0,0.8467
+Press pedestal,4772.0,430.0,0.8329
+Press spring washer,4746.0,404.0,0.0036
+Press spring,4746.0,404.0,0.0117
+Press spring washer 2,4746.0,404.0,0.0036
+Press spring sleeve,4746.0,404.0,0.0094
+Press head washer,4746.0,404.0,0.003
+Press spring washer 3,4746.0,456.0,0.0036
+Press spring 2,4746.0,456.0,0.0117
+Press spring washer 4,4746.0,456.0,0.0036
+Press spring sleeve 2,4746.0,456.0,0.0094
+Press head washer 2,4746.0,456.0,0.003
+Press spring washer 5,4798.0,404.0,0.0036
+Press spring 3,4798.0,404.0,0.0117
+Press spring washer 6,4798.0,404.0,0.0036
+Press spring sleeve 3,4798.0,404.0,0.0094
+Press head washer 3,4798.0,404.0,0.003
+Press spring washer 7,4798.0,456.0,0.0036
+Press spring 4,4798.0,456.0,0.0117
+Press spring washer 8,4798.0,456.0,0.0036
+Press spring sleeve 4,4798.0,456.0,0.0094
+Press head washer 4,4798.0,456.0,0.003
+Press flag,4823.0,430.0,0.0119
+Press spring switch bracket,4839.5,430.0,0.0132
+Press spring switch,4826.0,430.0,0.02
 Lower insulation,4772.0,430.0,0.0947
 Lower hot plate,4772.0,430.0,0.7052
 Heater,4772.0,410.0,0.03
@@ -388,8 +411,16 @@ Join X block 2,5590.0,331.0,0.034
 Join X nut housing,5596.0,321.8,0.0597
 Join X nut,5593.0,320.5,0.13
 Joiner back,5590.0,351.0,0.1382
-Joiner plate,5590.0,404.5,0.3906
-Press pin,5586.0,430.0,0.071
+Joiner plate,5590.0,404.5,0.387
+Press pin,5586.0,430.0,0.0817
+Pin bush,5586.0,430.0,0.003
+Pin spring washer,5586.0,430.0,0.0036
+Pin spring,5586.0,430.0,0.0088
+Pin spring washer 2,5586.0,430.0,0.0036
+Pin stop ring,5586.0,430.0,0.011
+Pin cap,5586.0,430.0,0.0435
+Join spring switch bracket,5586.0,402.5,0.0142
+Join spring switch,5586.0,420.5,0.02
 Driver gearbox,5631.0,430.0,0.25
 Driver motor,5631.0,430.0,0.37
 Driver bit,5631.0,430.0,0.02
@@ -402,15 +433,18 @@ Test upper wall,5748.0,430.0,0.0875
 Test wall 2,5826.0,430.0,0.2245
 Test upper wall 2,5826.0,430.0,0.0875
 Torque ring,5787.0,430.0,0.02
-Torque disc,5787.0,410.0,0.088
+Torque disc,5787.0,410.0,0.0922
 Torque sleeve,5763.4,406.4,0.0017
 Torque sleeve 2,5763.4,453.6,0.0017
 Torque sleeve 3,5810.6,406.4,0.0017
 Torque sleeve 4,5810.6,453.6,0.0017
 Load coupling,5787.0,430.0,0.05
 Test nest,5787.0,430.0,0.1492
-Load cell,5787.0,344.0,0.03
-Contact post,5784.8,301.0,0.3605
+Contact post,5784.0,301.0,0.377
+Load seat,5785.9,342.8,0.1234
+Load cell,5786.7,371.0,0.003
+Load pad,5790.4,371.0,0.0008
+Load plunger,5801.9,371.0,0.007
 Leak test,5806.5,285.0,0.02
 Contact drive,5787.0,311.0,0.06
 Contact block,5787.0,359.0,0.0037
@@ -458,10 +492,11 @@ Shoulder plate,4720.0,767.0,0.1259
 Shoulder bearing,4720.0,770.0,0.29
 Shoulder gearbox,4720.0,770.0,0.25
 Shoulder motor,4720.0,770.0,0.37
-Arm,4888.8,770.0,0.4741
-Arm end,5087.5,770.0,0.0591
+Arm,4888.8,770.0,0.4729
+Arm end,5087.5,770.0,0.0431
 Wrist motor,5100.0,770.0,0.16
-Palm,5100.0,778.0,0.0894
+Palm,5100.0,778.0,0.0885
+Wrist hub,5100.0,770.0,0.0018
 Hand rail,5100.0,770.0,0.04
 Hand drive,5100.0,789.5,0.06
 Hand block,5063.6,770.0,0.016

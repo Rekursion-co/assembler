@@ -681,9 +681,21 @@ def cell_seat():
         'Guides the plunger and holds it when the ram goes up. The heads sit 0.2 mm deep, so that a screw M3x16 takes 3.4 mm of thread in the slide.',
     )
     m.may |= {('plunger', 'cell'), ('plunger', 'cover')}
-    m.may |= {(p, '# Load cell') for p in ('housing', 'cell', 'plunger', 'cover')}  # they stand where the block of the study was
+    m.may |= {
+        (p, '# Load cell') for p in ('housing', 'cell', 'plunger', 'cover')
+    }  # they stand where the block of the study was
     m.screws['M3x16 countersunk'] += 3
-    [m.hole('Driven slide', 'z', (*p, 648.0), 2.5, 3.9, 'M3 thread, 3.5 deep, seat of the load cell. Not deeper: a counterbore passes above') for p in S3]
+    [
+        m.hole(
+            'Driven slide',
+            'z',
+            (*p, 648.0),
+            2.5,
+            3.9,
+            'M3 thread, 3.5 deep, seat of the load cell. Not deeper: a counterbore passes above',
+        )
+        for p in S3
+    ]
     m.hole(
         'Exchange nose',
         'z',

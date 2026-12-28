@@ -1,4 +1,5 @@
 """Room for the cables and hoses that run to moving parts of the four cells. python cellloops.py [Cell ...] [--say | --check | --test]
+python cellloops.py Cell --only=GROUP,GROUP --say looks for new loops of these groups and leaves all others where they are
 
 Every group that moves and carries a device gets a loop from a clamp on it to a clamp on the group that carries it. The
 shape is a U loop that rolls for a straight way and a bow or a coil round the axis for a turn. In small steps over the whole
@@ -718,10 +719,30 @@ def crossed(eye, a, done, loops):
     return False
 
 
-def plan(cell, pool, first=None, eye=None):
+def kept(cell, c, only):
+    """The rows of data/loops.csv whose groups are not searched again, and the room that each takes on its whole way."""
+    sys.path.append(str(HOME / 'Control'))
+    import loops
+
+    R = [r for r in cc.rows(cell, 'data/loops.csv') if r['group'] not in only]
+    room = []
+    for r in R:
+        i = next(i for i, a in enumerate(c.axes) if a.group == r['group'])
+        q, B = loops.Loop(r, c.axes[i].at if c.axes[i].turns else None), []
+        for v in np.linspace(q.low, q.high, 41):
+            at = [*c.home[:i], v, *c.home[i + 1 :]]
+            B.append(q.boxes(c.pose(q.group, at), c.pose(q.on, at)))
+        B = np.array(B)
+        B = np.stack([B[:, :, 0].min(0), B[:, :, 1].max(0)], 1) if q.kind == 'U' else B.reshape(-1, 2, 3)
+        room.append((q.on, list(B if q.kind == 'U' else few(B, B[:, 0].min(0), B[:, 1].max(0), 4.0))))
+    return R, room
+
+
+def plan(cell, pool, first=None, eye=None, only=()):
     first = FIRST.get(cell, ()) if first is None else first
     c, need, up, eye, make, reach = base(cell, eye, pool)
-    eye.loops = []
+    stay, eye.loops = kept(cell, c, only) if only else ([], [])
+    need = {g: L for g, L in need.items() if not only or g in only}
     way = lambda g: 0 if up[g].turns else reach[g][1] - reach[g][0]
     order = sorted(need, key=lambda g: (g not in first, -way(g), g))
     out, asked = [], {}
@@ -744,11 +765,11 @@ def plan(cell, pool, first=None, eye=None):
                 eye.loops += [(a.on, list(r['rooms'])) for _, k, r in done if k]
                 out += lines(cell, a, done, reach[g], again)
     shut = sorted({r['group'] for r in out if r['state'].startswith('OPEN')})
-    if set(shut) - set(first):  # another loop may stand in the only place of this one
+    if set(shut) - set(first) and not only:  # another loop may stand in the only place of this one
         more = plan(cell, pool, (*first, *(g for g in shut if g not in first)), eye)
         if len({r['group'] for r in more if r['state'].startswith('OPEN')}) < len(shut):
             return more
-    return sorted(out, key=lambda r: r['loop'])
+    return sorted([*stay, *out], key=lambda r: r['loop'])
 
 
 def lines(cell, a, done, reach, again=''):
@@ -785,20 +806,23 @@ def wound(length, r, thick, side):
 def pocketed(cell, c, reach, rows=None):
     """Faults of the loose coils in round pockets, inputs/cell_coils.csv: too short a turn, too sharp a bend, no such pocket."""
     out = []
-    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['kind'] == 'rod']
+    shapes = [r for r in cc.rows(cell, 'data/shapes.csv') if r['shape'] == 'rod']
     for r in cc.rows('inputs', 'cell_coils.csv') if rows is None else rows:
         if r['cell'] != cell:
             continue
         say = f'{cell}: {r["cable"]} in the pocket of {r["pocket"]}'
         a = next((a for a in c.axes if a.group == r['group']), None)
-        v = {k: float(r[k]) for k in ('hub_r_mm', 'wall_r_mm', 'high_mm', 'bundle_mm', 'bend_mm', 'length_mm')}
+        v = {
+            k: float(r[k])
+            for k in ('hub_r_mm', 'wall_r_mm', 'high_mm', 'bundle_mm', 'bend_mm', 'length_mm', 'ends_deg')
+        }
         if not a or not a.turns:
             out.append(f'{say}: {r["group"]} does not turn')
             continue
         k = int(np.argmax(np.abs(a.way)))
         o = [i for i in range(3) if i != k]
-        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '12'])
-        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['op'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
+        end = lambda q: np.array([[float(q[x + n]) for x in 'xyz'] for n in '01'])
+        round_ = lambda name, op: [(float(q['r']), abs(end(q)[1][k] - end(q)[0][k])) for q in shapes if q['name'] == name and q['what'] == op and np.abs(end(q)[:, o] - np.array(a.at, float)[o]).max() < 0.1]  # fmt: skip
         if not any(R >= v['wall_r_mm'] - 0.05 and h >= v['high_mm'] - 0.05 for R, h in round_(r['pocket'], 'cut')):
             out.append(f'{say}: the part has no round pocket of {v["wall_r_mm"]:g} mm that is {v["high_mm"]:g} mm deep')
         if not any(abs(R - v['hub_r_mm']) < 0.05 for R, _ in round_(r['hub'], 'add')):
@@ -808,6 +832,9 @@ def pocketed(cell, c, reach, rows=None):
         turn = reach[a.group][1] - reach[a.group][0]
         if math.degrees(tight - loose) < turn + 5:
             out.append(f'{say}: it follows {math.degrees(tight - loose):.0f} degrees, the programs turn by {turn:.0f}')
+        low, high = (v['ends_deg'] + q for q in reach[a.group])  # its ends are holes, so it cannot choose its winding
+        if low < math.degrees(loose) + 5 or high > math.degrees(tight) - 5:
+            out.append(f'{say}: its ends ask for {low:.0f} to {high:.0f} degrees of winding, it has room for {math.degrees(loose):.0f} to {math.degrees(tight):.0f}')  # fmt: skip
         if v['hub_r_mm'] + v['bundle_mm'] / 2 < v['bend_mm']:
             out.append(f'{say}: it is bent to {v["hub_r_mm"] + v["bundle_mm"] / 2:.1f} mm and needs {v["bend_mm"]:g}')
         if v['bundle_mm'] > v['high_mm'] - 0.5:
@@ -863,6 +890,8 @@ def test(cell):
             'a coil of thicker wire': dict(bundle_mm=float(r['bundle_mm']) * 2),
             'a wider pocket than the part has': dict(wall_r_mm=float(r['wall_r_mm']) + 1),
             'another hub': dict(hub_r_mm=float(r['hub_r_mm']) - 1),
+            'an end a quarter turn further': dict(ends_deg=float(r['ends_deg']) + 90),
+            'the length for other ends': dict(length_mm=float(r['length_mm']) + 20),
         }
         out += [f'{cell}: planted fault not found: {n}' for n, q in wrong.items() if not pocketed(cell, c, reach, [r | q])]  # fmt: skip
     return out
@@ -878,7 +907,7 @@ def main():
     bad = 0
     with ProcessPoolExecutor(3) as pool:
         for cell in names:
-            R = plan(cell, pool)
+            R = plan(cell, pool, only=next((a[7:].split(',') for a in sys.argv if a.startswith('--only=')), ()))
             shut = [r for r in R if r['state'] != 'free']
             print(f'{cell}: {len(R)} bundles that move, {len(R) - len(shut)} have room', flush=True)
             for r in shut:

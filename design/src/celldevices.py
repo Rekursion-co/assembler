@@ -24,6 +24,7 @@ DEAD = re.compile(
     r'|small buffer|air buffer|drive 48 V 40 A|bar with|knob|hatch$|hatch without'
     r'|beam bender|collimator|beam delivery|safety valve|drain valve|aluminium pipe'
     r'|retaining ring|slip ring|strap loop|dowel pin|press-in stud|air inlet set|air branch|hatch sheet|hatch hinge|lock key|bridge board|spring contact$|guard lock body|radius actuator|coded magnet$'
+    r'|hard washer|wide washer|plain bush|spring plunger'
     r'|set screw|blind rivet|rivet nut|magnet \d|screw M\d|band clip|brass insert|clinch stud|^S275$|^PETG$)',
     re.I,
 )
@@ -65,6 +66,7 @@ MODULE = {  # kind of signal: module, first channel, number of channels. The sam
     'do': (('DIO8', 9, 8),),
     'rl': (('RL8', 1, 8),),
     'ai': (('AI8', 1, 8),),
+    'av': (('AI8', 1, 8),),  # sends volts. It gets a module of its own, whose inputs are set to 0 to 5 V
     'ao': (('AO8', 1, 8),),
     'br': (('LC3', 1, 4),),
     'tc': (('TC1', 1, 1),),
@@ -75,7 +77,7 @@ MODULE = {  # kind of signal: module, first channel, number of channels. The sam
     'enc': (('IB', 1, 16),),
     'ttl': (('ENC2', 1, 2),),
 }
-IN = {'di', 'ai', 'br', 'tc', 'usb', 'own', 'enc', 'ttl', 'ser'}
+IN = {'di', 'ai', 'av', 'br', 'tc', 'usb', 'own', 'enc', 'ttl', 'ser'}
 
 
 def number(x):
@@ -135,7 +137,7 @@ def rows(cell):
     items = rd('inputs/cell_items.csv')
     added = [r for r in rd('inputs/cell_added.csv') if r['cell'] in ('*', cell.name)]
     known = {p['name'] for p in cell.parts}
-    out, strange = [], []
+    out, strange, drawn = [], [], {}
     for p in cell.parts:
         if p['make'] != 'buy':
             continue
@@ -144,6 +146,9 @@ def rows(cell):
         hit = named or [
             i for i in items if not i['match'].startswith('name:') and re.fullmatch(i['match'], p['material'])
         ]
+        if own and own[0]['kind'] == 'limit':  # it keeps the place of its row, so that a new switch moves no channel
+            drawn[p['name']] = p
+            continue
         if own:  # the drawings have it now
             out.append((p['name'], own[0], p, own[0]['axis']))
             continue
@@ -163,8 +168,8 @@ def rows(cell):
             f'{cell.name}: bought parts that no table knows: {", ".join(strange)}. Say in design/inputs/cell_items.csv what they need, or in celldevices.py that they have no wire'
         )
     for r in added:
-        if r['name'] not in known:
-            out.append((r['name'], r, None, r['axis']))
+        if r['name'] not in known or r['name'] in drawn:
+            out.append((r['name'], r, drawn.get(r['name']), r['axis']))
     return out
 
 
@@ -219,7 +224,10 @@ def build(name):
     D = []
 
     def chan(kind, text, device):
+        volts, kind = kind == 'av', 'ai' if kind == 'av' else kind
         for i, m in enumerate(mods):
+            if m['volts'] != volts:
+                continue
             for typ, first, n in MODULE[kind]:
                 if m['type'] == typ:
                     k = next((c for c in range(first, first + n) if c not in m['used']), None)
@@ -227,7 +235,7 @@ def build(name):
                         m['used'][k] = (device, kind, text)
                         return f'M{i + 1} {typ} {k}'
         typ, first, n = MODULE[kind][0]
-        mods.append(dict(type=typ, used={first: (device, kind, text)}))
+        mods.append(dict(type=typ, used={first: (device, kind, text)}, volts=volts))
         return f'M{len(mods)} {typ} {first}'
 
     def add(**k):

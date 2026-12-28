@@ -1,0 +1,28 @@
+what,value,unit
+"push from the side, force",0.107,N
+"push straight down, force",2.95,N
+"push from the side, dent in aluminium less dent in the steel ring",0.0493,um
+"push straight down, dent in aluminium less dent in the steel ring",0.45,um
+push straight down at which the steel reaches its limit,0.953,mm
+smallest slit of the star,0.603,mm
+arms reach from the middle,16.9,mm
+"simulated touches, x, one sigma",0.108,um
+"simulated touches, x, largest error against the true push",0.5,um
+"simulated touches, y, one sigma",0.105,um
+"simulated touches, y, largest error against the true push",0.499,um
+"simulated touches, down, one sigma",0.0859,um
+"simulated touches, down, largest error against the true push",1,um
+speed at which the ball can meet a part,12.2,mm/s
+card shows a touch of 0.05 mm after,11.8,ms
+"card, line and program together",41.8,ms
+way to stop,0.25,mm
+push until the axis rests,0.812,mm
+"search in steps of 0.05 mm, error at once after the step",3.53,um
+"search in steps of 0.05 mm, error 0.1 s after the step",0.555,um
+"search in steps of 0.05 mm, error 0.3 s after the step",0.194,um
+left of a drift of 0.4 um a minute,0.016,um
+"light touch of 4 um for 5 s, error",0.015,um
+shaking of 0 mm/s2 is shown as,0,mm/s2
+shaking of 3 mm/s2 is shown as,3.1,mm/s2
+shaking of 8 mm/s2 is shown as,8.2,mm/s2
+shaking of 20 mm/s2 is shown as,20.2,mm/s2
