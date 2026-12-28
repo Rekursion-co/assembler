@@ -83,8 +83,8 @@ These signals are not part of the safety circuit. The program reads them before 
 | Cut head | Cut bridge | 2 | loop in spiral wrap | 40.0 | 218 | 0 mm of strap, side +z at 4393 306 1236 | 30 mm of strap, side -z at 4393 213 1214 |
 | Grind head | base | 5 | loop in spiral wrap | 51.1 | 310 | 10 mm of strap, side +y at 5146 288 1228 | 6 mm of strap, side +x at 5155 170 1142 |
 | Grind tool | Grind head | 2 | loop in spiral wrap | 46.2 | 232 | 50 mm of strap, side +y at 5214 346 1324 | 24 mm of strap, side -y at 5240 319 1241 |
-| Join head | base | 5 | loop in spiral wrap | 51.1 | 313 | 10 mm of strap, side +y at 5540 288 1216 | 5 mm of strap, side +x at 5554 171 1124 |
-| Join tool | Join head | 2 | loop in spiral wrap | 51.1 | 252 | 32 mm of strap, side -z at 5646 379 1278 | 77 mm of strap, side -z at 5680 281 1260 |
+| Join head | base | 6 | loop in spiral wrap | 51.1 | 313 | 8 mm of strap, side +y at 5677 289 1184 | 2 mm of strap, side -x at 5665 171 1092 |
+| Join tool | Join head | 3 | loop in spiral wrap | 51.1 | 252 | 6 mm of strap, side +y at 5584 343 1246 | 123 mm of strap, side -y at 5616 319 1292 |
 | Press head | base | 2 | loop in spiral wrap | 41.8 | 270 | 2 mm of strap, side +x at 4717 339 1190 | 2 mm of strap, side +x at 4717 258 1115 |
 | Stacker | base | 2 | bow in spiral wrap | 46.8 | 218 | 3 mm of strap, side +z at 4485 357 1080 | 20 mm of strap, side +y at 4485 259 1072 |
 | Stacker lift | Stacker | 1 | loop in spiral wrap | 14.0 | 147 | 6 mm of strap, side -x at 4500 455 1186 | 6 mm of strap, side -x at 4500 427 1140 |

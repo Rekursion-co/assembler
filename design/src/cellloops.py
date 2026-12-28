@@ -1,4 +1,5 @@
 """Room for the cables and hoses that run to moving parts of the four cells. python cellloops.py [Cell ...] [--say | --check | --test]
+python cellloops.py Cell --only=GROUP,GROUP --say looks for new loops of these groups and leaves all others where they are
 
 Every group that moves and carries a device gets a loop from a clamp on it to a clamp on the group that carries it. The
 shape is a U loop that rolls for a straight way and a bow or a coil round the axis for a turn. In small steps over the whole
@@ -718,10 +719,30 @@ def crossed(eye, a, done, loops):
     return False
 
 
-def plan(cell, pool, first=None, eye=None):
+def kept(cell, c, only):
+    """The rows of data/loops.csv whose groups are not searched again, and the room that each takes on its whole way."""
+    sys.path.append(str(HOME / 'Control'))
+    import loops
+
+    R = [r for r in cc.rows(cell, 'data/loops.csv') if r['group'] not in only]
+    room = []
+    for r in R:
+        i = next(i for i, a in enumerate(c.axes) if a.group == r['group'])
+        q, B = loops.Loop(r, c.axes[i].at if c.axes[i].turns else None), []
+        for v in np.linspace(q.low, q.high, 41):
+            at = [*c.home[:i], v, *c.home[i + 1 :]]
+            B.append(q.boxes(c.pose(q.group, at), c.pose(q.on, at)))
+        B = np.array(B)
+        B = np.stack([B[:, :, 0].min(0), B[:, :, 1].max(0)], 1) if q.kind == 'U' else B.reshape(-1, 2, 3)
+        room.append((q.on, list(B if q.kind == 'U' else few(B, B[:, 0].min(0), B[:, 1].max(0), 4.0))))
+    return R, room
+
+
+def plan(cell, pool, first=None, eye=None, only=()):
     first = FIRST.get(cell, ()) if first is None else first
     c, need, up, eye, make, reach = base(cell, eye, pool)
-    eye.loops = []
+    stay, eye.loops = kept(cell, c, only) if only else ([], [])
+    need = {g: L for g, L in need.items() if not only or g in only}
     way = lambda g: 0 if up[g].turns else reach[g][1] - reach[g][0]
     order = sorted(need, key=lambda g: (g not in first, -way(g), g))
     out, asked = [], {}
@@ -744,11 +765,11 @@ def plan(cell, pool, first=None, eye=None):
                 eye.loops += [(a.on, list(r['rooms'])) for _, k, r in done if k]
                 out += lines(cell, a, done, reach[g], again)
     shut = sorted({r['group'] for r in out if r['state'].startswith('OPEN')})
-    if set(shut) - set(first):  # another loop may stand in the only place of this one
+    if set(shut) - set(first) and not only:  # another loop may stand in the only place of this one
         more = plan(cell, pool, (*first, *(g for g in shut if g not in first)), eye)
         if len({r['group'] for r in more if r['state'].startswith('OPEN')}) < len(shut):
             return more
-    return sorted(out, key=lambda r: r['loop'])
+    return sorted([*stay, *out], key=lambda r: r['loop'])
 
 
 def lines(cell, a, done, reach, again=''):
@@ -886,7 +907,7 @@ def main():
     bad = 0
     with ProcessPoolExecutor(3) as pool:
         for cell in names:
-            R = plan(cell, pool)
+            R = plan(cell, pool, only=next((a[7:].split(',') for a in sys.argv if a.startswith('--only=')), ()))
             shut = [r for r in R if r['state'] != 'free']
             print(f'{cell}: {len(R)} bundles that move, {len(R) - len(shut)} have room', flush=True)
             for r in shut:
