@@ -47,7 +47,8 @@ Coordinates are in mm in the space of the machine: x along the aisle, y into the
 ```sh
 # 1  edit a file in inputs/, Parts/ or src/
 # 2  regenerate. All of it takes about 40 minutes and needs FreeCAD
-bash design/rebuild.sh
+bash design/rebuild.sh   # the machines of the line
+bash design/cells.sh     # the cells, the order lists and the price
 # 3  check
 python tools/preflight.py --full
 ```
