@@ -36,6 +36,8 @@ class Track:
     """names: axes. points: places of all axes. feeds: speed along each piece, in units of the way.
     way: how the length of a piece is measured (default: the straight line over all axes)."""
 
+    halt = HALT  # s from full speed to rest
+
     def __init__(s, names, points, feeds, accel, corner=0.02, way=None):
         s.names = list(names)
         P, F = [tuple(points[0])], []
@@ -104,7 +106,7 @@ class Track:
             s.last = clock
         dt, s.last = clock - s.last, clock
         if dt > 0:
-            to = s.rate + (-dt if s.stopping else dt) / HALT
+            to = s.rate + (-dt if s.stopping else dt) / s.halt
             to = min(max(to, 0.0), 1.0)
             s.now = min(s.now + dt * (s.rate + to) / 2, s.seconds)
             s.rate = to

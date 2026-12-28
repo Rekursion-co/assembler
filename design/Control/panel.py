@@ -4,7 +4,7 @@ A cell has several units, for example the hand, the press and the winder of the 
 A button here never opens a hatch and never switches power on: that is done at the cell, by its wired buttons.
 """
 
-import collections as C
+import math, collections as C
 
 ORDER = (  # the first one that fits any unit is the state of the cell
     'fault',
@@ -58,6 +58,7 @@ class Panel:
             units=[dict(name=m.unit, state=w, say=t, job=(m.job or '').split(' ', 1)[-1]) for m, w, t in U],
             list=s.S.count(),
             going=s.S.going,
+            types=any(m.number for m in s.cell.m.values()),
             now=[row(r) for r in s.S.run()],
             said=s.S.words(),
             next=[row(r) for r in L if r['state'] == 'waits'][:3],
@@ -77,6 +78,8 @@ class Panel:
             state = s.S.L[x]['state']
             fits = {'list skip': ('waits',), 'list again': ('scrap', 'done', 'look', 'skipped')}.get(a, ('look',))
             return '' if state in fits else f'this job is on the list as: {state}'
+        if a == 'cell done' and x is not None and (isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x)):  # fmt: skip
+            return 'a size is a number in mm'
         if a == 'cell drop':
             if not s.S.run():
                 return 'nothing to drop'
@@ -113,7 +116,7 @@ class Panel:
             s.S.going = False
             return s.S.drop(x)
         elif a == 'cell done':
-            s.cell.done()
+            return s.cell.done(x)
         elif a in ('list go', 'list pause'):
             s.S.going = a == 'list go'
         elif a == 'list again':

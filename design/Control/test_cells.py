@@ -155,11 +155,11 @@ class Rig:
         return ''
 
     def bad(s):
-        """The sentence of the first unit that stopped by itself."""
+        """The sentence of the first unit that stopped by itself, or what the machine did that would have spoiled something."""
         for m in s.cell.m.values():
             if m.state in ('FAULT', 'NEED_PERSON') and (m.latch or m.fault) or m.latch:
                 return f'{m.name}: {m.words()[1] if m.state in ("FAULT", "NEED_PERSON") else cells.advice(m.latch)}'  # fmt: skip
-        return ''
+        return s.w.harm
 
     def out(s):
         """The whole computer goes out at once, also in the middle of a move: the drives hear nothing any more and stop where they are."""
@@ -274,6 +274,21 @@ def folder():
     return d
 
 
+def hardest(q):
+    """Lists of turned parts, the ones with the most fits, tools and ways first."""
+    ops = lambda p: [o for s in p['sides'] for o in s['ops']]
+    rank = lambda n: (sum(bool(o.get('fit')) for o in ops(q['turned'][n])), len(ops(q['turned'][n])), len(q['turned'][n]['check']))  # fmt: skip
+    return sorted(q['turned'], key=rank, reverse=True)
+
+
+def bar(q, name):
+    """One turned part: (name, job, tray)."""
+    par = next((w[2] for w in q['work'] if w[1] == name), None)
+    if par is None:  # no part of the first line has this list
+        par = dict(metal='steel' if ' steel ' in q['turned'][name]['sides'][0]['ask'] else 'alu')
+    return name, dict(list=name, par=par), 1 if par['metal'] == 'steel' else 2
+
+
 def kinds(cell, long):
     """(name, spec, tray): every kind of job of a cell."""
     q = cells.load(cell)
@@ -288,7 +303,7 @@ def kinds(cell, long):
         for name, key, par, *_ in q['work']:
             if par.get('passes') and key not in q['played']:
                 real.setdefault(key.split()[0], (f'real {key}', dict(list=key, par=par | dict(passes=6)), 1))
-        return [(l, dict(list=l, par=dict(metal='alu' if l.startswith('short part') else 'steel')), 2 if l.startswith('short part') else 1) for l in L] + list(real.values())  # fmt: skip
+        return [(l, dict(list=l, par=dict(metal='alu' if l.startswith('short part') else 'steel')), 2 if l.startswith('short part') else 1) for l in L] + list(real.values()) + [bar(q, n) for n in hardest(q)[: None if long else 5]]  # fmt: skip
     if cell == 'Mill':
         B = list(jobs.blocks(q)['tool'])
         d = str(folder())
@@ -306,6 +321,9 @@ def kinds(cell, long):
 def covered(rig, spec, P):
     """'' or the first played place that the drives did not reach in its order. In the motor cell each piece of the list keeps its order, the pieces of different units overlap."""
     q, name = rig.cell.q, spec['list']
+    if name in q.get('turned', ()):
+        at = {n: 0.0 for u in q['units'].values() for n in u}
+        P = {name: [at := at | r[3] for r in q['lists'][name]]}
     if name not in P:
         return ''
     slots = spec['par'].get('slots', 1)
@@ -907,7 +925,42 @@ def more_lathe(film):
             rig.w.gone.add('coolant')
 
         out.append(('no coolant, and its level switch stuck at 1', dry, t, ['Coolant flow']))
-    return out
+    t = [t for t, _, do, x, r in film.used if do == 'typed' and not r['judge']]
+    if not t:
+        return out
+
+    def recipe(change):
+        def f(rig):
+            m = rig.cell.m['Lathe']
+            old = m.fit
+
+            def fit(*a):
+                old(*a)
+                m.cfg['recipe'] = {j: {k: list(filter(change, L)) for k, L in q.items()} for j, q in m.cfg['recipe'].items()}  # fmt: skip
+
+            m.fit = fit
+
+        return f
+
+    def misread(rig):
+        old = rig.w.typed
+        rig.w.typed = lambda m: old(m) + (0.05 if not m.number['judge'] else 0.0)
+
+    def other_way(rig):
+        m, old = rig.cell.m['Lathe'], cells.Unit.way
+        m.way = lambda w: old(m, w) if not m.marks or not w['way'].get('zero') else cells.way_of(w['way'], m.marks[-1])
+
+    def still(rig):
+        old, D = rig.B.follow, rig.w.axis['Lathe/C']['drives']
+        rig.B.follow = lambda k, *a: None if k in D else old(k, *a)
+
+    return out + [
+        ('the person reads 0.05 mm too much', misread, 0.0, ['good is']),
+        ('the last cut is corrected the wrong way', other_way, 0.0, ['good is']),
+        ('the list forgets the pump', recipe(lambda r: r['what'] not in ('Pump motor run', 'Pump motor turns', 'Coolant flow')), 0.0, ['cuts without coolant']),  # fmt: skip
+        ('the list takes the measured size for nothing', recipe(lambda r: r['do'] != 'typed' or r['judge']), 0.0, ['good is']),  # fmt: skip
+        ('the program forgets to turn the bar', still, 0.0, ['the bar does not turn']),
+    ]
 
 
 MORE = dict(Motors=more_motors, Mill=more_mill, Lathe=more_lathe, Gauge=tray('Cassette code'))
@@ -981,11 +1034,13 @@ def queue(cell):
 
 
 # --- all together ---
+LATHE = cells.load('Lathe')
 FILM = dict(
     Gauge=[('bearing block', dict(list='bearing block', par=dict(metal='alu')), 1, 2.0)],
     Lathe=[
         ('longest screw', dict(list='longest screw', par=dict(metal='steel')), 1, 2.0),
         ('short part, thick', dict(list='short part, thick', par=dict(metal='alu')), 2, 2.0),
+        (*bar(LATHE, hardest(LATHE)[0]), 2.0),
     ],
     Mill=[('one pallet', dict(list='mill', par=dict(metal='steel', rpm=6000, pallets=[dict(name='pallet 1', dry=True, cutters=['E10', 'D3.3'])])), 2, 2.0)],  # fmt: skip
     Motors=[('M42B', dict(list='M42B', par=dict(motor='M42B', metal='steel', slots=8, bond_s=545) | SMALL), 1, 12.0)],

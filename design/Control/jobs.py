@@ -21,8 +21,11 @@ def params(q, spec):
         p.update(code=1 if metal == 'alu' else 2, other=2 if metal == 'alu' else 1)
         p.update(rpm=v[f'rpm_{metal}'], feed=v[f'feed_{metal}'], brush_s=v['brush_s'] * (v['brush_steel_x'] if metal == 'steel' else 1))  # fmt: skip
     if cell == 'Lathe':
-        grind = not spec['list'].startswith('short part')
-        p.update(code=1 if grind else 2, other=2 if grind else 1)
+        turned = spec['list'].startswith(
+            ('short part', 'turned ')
+        )  # bars. The rest is ground, and that is always steel
+        code = 2 if turned and (metal != 'steel' or spec['list'].startswith('short part')) else 1
+        p.update(code=code, other=3 - code)
         ways = spec['list'].startswith('ways')
         d = 'worn wheel' in spec['list'] and v['wheel_worn_mm'] or v['wheel_mm']
         p.setdefault('wheel', 'small wheel' if ways else 'large wheel')
@@ -60,11 +63,18 @@ def rows(q, unit, spec):
 
 
 def home(q, unit, name):
-    return [[0, 'home', 'way home', dict(to), '', '', '', unit] for job, to in q['links'] if name not in q['played'] or re.fullmatch(job, name)]  # fmt: skip
+    return [[0, 'home', 'way home', dict(to), '', '', '', unit] for job, to in q['links'] if linked(q, job, name)]
+
+
+def linked(q, job, name):
+    """Does this line of links.csv belong to the list? A list that was not played goes home like all others. One of a turned part ends at home by itself."""
+    return name not in q.get('turned', ()) and (name not in q['played'] or bool(re.fullmatch(job, name)))
 
 
 def lathe(q, unit, spec):
     """Real screws need hundreds of passes: the two played ones are repeated, each a little deeper, and the bar turns by the lead."""
+    if spec['list'] in q.get('turned', ()):
+        return q['lists'][spec['list']]
     n = spec.get('par', {}).get('passes')
     L = [list(r) for r in q['lists'][spec['list']]]
     if not n:
@@ -428,6 +438,10 @@ def rooms(q, unit, spec):
     out = []
     L = q['lists'].get(spec['list'], ())
     A = [n for n, a in q['units'][unit].items() if not a.get('round') and not a.get('feed')]
+    if spec.get('home') and spec['list'] in q.get(
+        'turned', ()
+    ):  # out of the work, over the way that turned.py has checked
+        return [(*r[8]['room'], r[3]) for r in L if r[8]]
     if q['cell'] == 'Lathe' and spec.get('par', {}).get('passes'):
         at, box = dict.fromkeys(A, 0.0), []
         for i, r in enumerate(L):
