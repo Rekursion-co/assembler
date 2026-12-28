@@ -1,0 +1,1408 @@
+load,what,held,x,y,wide,long,high,strips,loose
+1,Programs/N01/005_xn.nc,block,0,0,100.0,2436.0,60.0,40 640 1240 1720 2320,0
+1,Programs/N01/005_xn_2.nc,block,120,0,100.0,2436.0,60.0,40 640 1240 1720 2320,0
+1,Programs/N01/005_xn_3.nc,block,240,0,100.0,2436.0,60.0,40 640 1240 1720 2320,0
+1,Programs/N01/007_xp.nc,block,360,0,100.0,2436.0,60.0,40 640 1240 1720 2320,0
+1,Programs/N01/007_xp_2.nc,block,480,0,100.0,2436.0,60.0,40 640 1240 1720 2320,0
+1,Programs/N14/023_zp.nc,block,600,0,40.0,860.0,5.0,40 760,1
+2,Programs/N01/007_xp_3.nc,block,0,0,100.0,2436.0,60.0,40 640 1240 1720 2320,0
+2,Programs/Frame/180_zn.nc,block,120,0,440.0,1630.0,20.0,40 760 1600,0
+2,Programs/N14/028_zn.nc,block,584,0,40.0,860.0,5.0,40 280,1
+2,Programs/N14/027_zn.nc,block,648,0,5.0,860.0,50.0,40 760,0
+3,Programs/Frame/180_zn_2.nc,block,0,0,440.0,1630.0,20.0,40 880 1600,0
+3,Outlines/feeds_N18_F6_0a_side_free_o_xn.nc,block,464,0,49.27,810.0,13.0,40 760,0
+3,Outlines/feeds_N18_F6_0a_side_motor_o_xp.nc,block,536,0,49.27,810.0,13.0,40 760,0
+3,Programs/N16/033_zp.nc,block,0,1644,434.0,770.0,18.0,1720 2320,0
+3,Outlines/feeds_N18_X1_bar_front_1_h_zn.nc,block,608,0,25.0,770.0,19.0,40 640,0
+3,Outlines/feeds_N18_X1_bar_front_1_h_zp.nc,block,456,1644,25.0,770.0,19.0,1720 2320,0
+3,Outlines/feeds_N18_X1_bar_front_2_h_zn.nc,block,504,1644,25.0,770.0,19.0,1720 2320,0
+3,Outlines/feeds_N18_X1_bar_front_2_h_zp.nc,block,552,1644,25.0,770.0,19.0,1720 2320,0
+3,Outlines/feeds_N18_X1_bar_rear_1_h_zn.nc,block,600,1644,25.0,770.0,19.0,1720 2320,0
+3,Programs/N20/009_zn.nc,block,648,1644,5.0,350.0,2.0,1720 1960,2
+4,Programs/Frame/181_zn.nc,block,0,0,440.0,1630.0,20.0,40 760 1600,0
+4,Outlines/feeds_N18_F6_0b_side_free_o_xp.nc,block,464,0,49.27,810.0,13.0,40 760,0
+4,Outlines/feeds_N18_F6_0b_side_motor_o_xn.nc,block,536,0,49.27,810.0,13.0,40 760,0
+4,Programs/H-Finishing/018_zn.nc,block,0,1644,402.0,770.0,10.0,1720 2320,0
+4,Outlines/feeds_N18_X1_bar_rear_1_h_zp.nc,block,608,0,25.0,770.0,19.0,40 640,0
+4,Outlines/feeds_N18_X1_bar_rear_2_h_zn.nc,block,424,1644,25.0,770.0,19.0,1720 2320,0
+4,Outlines/feeds_N18_X1_bar_rear_2_h_zp.nc,block,472,1644,25.0,770.0,19.0,1720 2320,0
+4,Outlines/feeds_N17_X1_bar_front_h_zn.nc,block,520,1644,25.0,765.0,19.0,1720 2320,0
+4,Outlines/feeds_N17_X1_bar_front_h_zp.nc,block,568,1644,25.0,765.0,19.0,1720 2320,0
+4,Outlines/feeds_N17_X1_bar_rear_h_zn.nc,block,616,1644,25.0,765.0,19.0,1720 2320,0
+5,Programs/Frame/181_zn_2.nc,block,0,0,440.0,1630.0,20.0,40 880 1600,0
+5,Outlines/feeds_N17_X1_bar_rear_h_zp.nc,block,464,0,25.0,765.0,19.0,40 640,0
+5,Programs/N04/001_zn.nc,block,0,1644,600.0,760.0,8.0,1720 2320,0
+5,Outlines/feeds_N17_X1_cover_h_zp.nc,block,512,0,70.0,757.0,41.0,40 640,0
+5,Outlines/feeds_N18_F6_0a_bed_h_xn.nc,block,608,0,10.0,735.95,26.0,40 640,0
+5,Outlines/feeds_N18_F6_0a_bed_h_xp.nc,block,640,0,10.0,735.95,26.0,40 640,0
+5,Outlines/feeds_N18_F6_0b_bed_h_xn.nc,block,624,1644,10.0,735.95,26.0,1720 2320,0
+6,Programs/Frame/183_zn.nc,block,0,0,440.0,1630.0,20.0,40 760 1600,0
+6,Programs/N04/001_zn_2.nc,block,0,1644,600.0,760.0,8.0,2080 2320,0
+6,Outlines/feeds_N17_X1_cover_o_zp.nc,block,464,0,70.0,757.0,50.0,40 640,0
+6,Outlines/feeds_N18_F6_0b_bed_h_xp.nc,block,560,0,10.0,735.95,26.0,40 640,0
+6,Outlines/J363_N09_Servo_wedge_liftR_h_zn.nc,block,592,0,59.0,546.0,26.5,40 520,0
+6,Programs/N20/020_zn.nc,block,624,1644,10.0,524.0,4.0,1840 1960,2
+7,Programs/Frame/183_zn_2.nc,block,0,0,440.0,1630.0,20.0,40 880 1600,0
+7,Programs/N04/001_zp.nc,block,0,1644,600.0,760.0,8.0,1720 2320,0
+7,Programs/S-Dry-exchange/004_zn.nc,block,464,24,170.0,580.0,4.0,160 400,1
+7,Programs/N18/034_zn.nc,block,624,1644,20.0,580.0,76.0,1720 2200,0
+8,Programs/Frame/184_zn.nc,block,0,0,440.0,1630.0,20.0,40 760 1600,0
+8,Programs/L-Issue-rack/001_zn.nc,block,0,1644,500.0,760.0,7.0,1720 2320,0
+8,Programs/N01/089_zn.nc,block,464,0,174.0,756.0,12.0,40 640,0
+8,Programs/N12/022_zn.nc,block,520,1644,120.0,740.0,15.0,1720 2320,0
+9,Programs/Frame/184_zn_2.nc,block,0,0,440.0,1630.0,20.0,40 1000 1600,0
+9,Programs/L-Issue-rack/001_zn_2.nc,block,0,1644,500.0,760.0,7.0,2080 2320,0
+9,Outlines/feeds_N18_F6_1b_side_motor_o_xn.nc,block,464,0,49.27,580.0,13.0,40 520,0
+9,Outlines/J338_N08_draw_servo_h_zn.nc,block,536,0,77.25,567.0,89.0,40 520,0
+9,Outlines/J338_N08_draw_servo_h_zp.nc,block,520,1644,77.25,567.0,89.0,1720 2080,0
+9,Outlines/J424_N16_Y_linear_motor_L_h_zn.nc,block,632,0,14.0,471.9,2.0,40 400,2
+9,Programs/N20/010_zn.nc,block,616,1644,5.0,350.0,2.0,1720 1960,2
+9,Programs/N10/028_zn.nc,block,640,1687,15.0,48.0,116.0,1720,0
+10,Programs/N05/040_zn.nc,block,0,0,242.0,1602.0,10.0,40 760 1480,0
+10,Programs/N05/040_zn_2.nc,block,264,0,242.0,1602.0,10.0,40 1000 1480,0
+10,Programs/N07/041_zn_2.nc,block,0,1616,585.0,822.0,10.0,1720 2320,0
+10,Outlines/J338_N08_draw_servo_h_xn.nc,block,528,0,89.0,567.0,77.25,40 520,0
+10,Programs/N13/006_yp.nc,block,608,1616,30.0,520.0,120.0,1720 2080,0
+10,Outlines/feeds_N18_F6_1a_bed_h_xn.nc,block,640,0,10.0,505.95,26.0,40 400,0
+11,Programs/N05/039_zn.nc,block,0,0,230.0,1170.0,12.0,40 1120,0
+11,Programs/N05/039_zn_2.nc,block,256,0,230.0,1170.0,12.0,40 1120,0
+11,Programs/N18/002_zn.nc,block,0,1184,620.0,1055.0,8.0,1240 2200,0
+11,Programs/N14/027_yn.nc,block,512,0,50.0,860.0,5.0,40 760,1
+11,Programs/N14/023_zn.nc,block,584,0,40.0,860.0,5.0,160 760,1
+11,Outlines/feeds_N18_F6_1a_bed_h_xp.nc,block,640,1184,10.0,505.95,26.0,1240 1600,0
+11,Outlines/J136_H-Assembly-jig_linear_motor_h_zn.nc,block,0,2253,20.0,136.9,6.0,2320,2
+11,Outlines/J181_H-Mill-drill_Braked_servo_Z_h_yn.nc,block,40,2253,20.0,121.9,2.0,2320,2
+11,Outlines/J165_H-Mill-drill_X_servo_way-1_h_zn.nc,block,80,2253,20.0,120.9,2.0,2320,2
+11,Outlines/J169_H-Mill-drill_X_servo_way1_h_zn.nc,block,120,2253,20.0,120.9,2.0,2320,2
+11,Outlines/J387_N14_X_motor_h_xn.nc,block,160,2253,98.0,111.0,124.0,2320,0
+11,Programs/N01/050_zn.nc,block,280,2257,96.0,100.0,5.0,2320,0
+11,Outlines/J028_C-Board-production_X_guide_motor_h_xn.nc,block,400,2253,76.0,96.0,114.0,2320,0
+11,Programs/H-Form-press/040_zn.nc,block,496,2253,47.6,84.0,116.0,2320,0
+11,Programs/H-Form-press/041_zn.nc,block,568,2253,47.6,84.0,116.0,2320,0
+11,Programs/N10/029_zn.nc,block,640,2287,15.0,48.0,116.0,2320,0
+12,Programs/N18/002_zn_2.nc,block,0,0,620.0,1055.0,8.0,160 1000,0
+12,Programs/N13/033_zn.nc,block,0,1069,632.0,932.0,10.0,1120 1960,0
+12,Programs/N12/022_yn.nc,block,640,0,15.0,740.0,120.0,40 640,0
+12,Programs/Jigs/J17_zn.nc,block,0,2015,340.0,405.0,20.0,2080 2320,0
+12,Programs/H-Turning/025_zn.nc,block,360,2015,282.0,362.0,10.0,2080 2320,0
+13,Programs/N13/033_zn_2.nc,block,0,0,632.0,932.0,10.0,160 880,0
+13,Programs/N13/001_zn.nc,block,0,946,620.0,920.0,10.0,1000 1840,0
+13,Programs/E-Winder/001_zn.nc,block,0,1880,460.0,560.0,10.0,1960 2320,0
+13,Outlines/J479_S-Dry-exchange_Brake_linear_motor_Y_h_zn.nc,block,480,1880,82.0,558.0,51.5,1960 2320,0
+13,Outlines/J033_C-Board-production_Brake_lift_stage-1_h_zn.nc,block,584,1880,66.25,550.25,35.05,1960 2320,0
+13,Outlines/feeds_N18_F6_1b_bed_h_xn.nc,block,640,946,10.0,505.95,26.0,1000 1360,0
+14,Programs/N13/001_zn_2.nc,block,0,0,620.0,920.0,10.0,160 880,0
+14,Programs/H-Mill-drill/030_zn.nc,block,0,934,592.0,912.0,10.0,1000 1720,0
+14,Programs/Jigs/J08_zn.nc,block,0,1860,398.0,580.0,20.0,1960 2320,0
+14,Programs/S-Dry-exchange/004_zp.nc,block,424,1860,170.0,580.0,4.0,1960 2320,2
+14,Programs/N18/036_zn.nc,block,616,934,20.0,580.0,76.0,1000 1480,0
+14,Outlines/feeds_N18_F6_1b_bed_h_xp.nc,block,640,0,10.0,505.95,26.0,40 400,0
+14,Outlines/J151_H-Finishing_Servo_way-1_h_zn.nc,block,616,1860,38.75,501.5,60.0,1960 2320,0
+15,Programs/H-Mill-drill/030_zn_2.nc,block,0,0,592.0,912.0,10.0,160 880,0
+15,Programs/H-Mill-drill/001_zn.nc,block,0,926,580.0,900.0,12.0,1000 1720,0
+15,Programs/N06/001_zn.nc,block,0,1840,470.0,600.0,10.0,1960 2320,0
+15,Outlines/J479_S-Dry-exchange_Brake_linear_motor_Y_h_zp.nc,block,496,1840,82.0,558.0,51.5,1960 2320,0
+15,Programs/A-Datum-press/002_zn.nc,block,616,0,20.0,501.0,80.0,40 400,0
+15,Programs/N08/007_zn.nc,block,600,926,14.0,450.0,114.0,1000 1360,0
+15,Programs/N08/008_zn.nc,block,640,926,14.0,450.0,114.0,1000 1360,0
+15,Programs/N04/008_zn.nc,block,600,1840,10.0,370.0,108.0,1960 2080,0
+15,Programs/N04/009_zn.nc,block,632,1840,10.0,370.0,108.0,1960 2080,0
+16,Programs/H-Mill-drill/001_zn_2.nc,block,0,0,580.0,900.0,12.0,160 760,0
+16,Programs/H-Mill-drill/001_zp.nc,block,0,914,580.0,900.0,12.0,1000 1720,0
+16,Programs/N03/028_zn.nc,block,0,1828,462.0,612.0,10.0,1960 2320,0
+16,Programs/H-Form-press/019_xp.nc,block,488,1828,160.0,550.0,45.0,1960 2320,0
+16,Outlines/J107_E-Linear_F240_X_motor_rail_h_zp.nc,block,600,107,48.0,68.0,130.0,160,0
+16,Programs/A-Regrip-cradle/022_yp.nc,block,600,959,28.0,56.0,117.0,1000,0
+17,Programs/N08/001_zn.nc,block,0,0,600.0,880.0,8.0,40 760,0
+17,Programs/N08/001_zn_2.nc,block,0,894,600.0,880.0,8.0,1600 1720,0
+17,Programs/H-Assembly-jig/034_zn.nc,block,0,1788,502.0,652.0,10.0,1840 2320,0
+17,Outlines/J037_C-Board-production_Brake_lift_stage1_h_zn.nc,block,528,1788,66.0,550.0,35.05,1840 2320,0
+17,Programs/H-Mill-drill/013_yn.nc,block,624,115,20.0,180.0,130.0,160 280,0
+17,Programs/H-Mill-drill/013_yp.nc,block,624,955,20.0,180.0,130.0,1000 1120,0
+17,Programs/H-Form-press/027_xn.nc,block,616,1805,25.0,50.0,125.0,1840,0
+18,Programs/N08/001_zp.nc,block,0,0,600.0,880.0,8.0,40 760,0
+18,Programs/N17/024_zn.nc,block,0,894,262.0,862.0,10.0,1000 1720,0
+18,Programs/N17/024_zp.nc,block,288,894,262.0,862.0,10.0,1000 1720,0
+18,Outlines/feeds_N18_F6_0a_side_free_h_xn.nc,block,576,894,49.27,810.0,5.0,1000 1600,2
+18,Programs/C-Passive-scanner/001_zn_2.nc,block,0,1770,600.0,640.0,8.0,2080 2320,0
+18,Programs/E-Storage/009_zn.nc,block,624,5,22.0,50.0,120.0,40,0
+18,Programs/A-Regrip-cradle/033_zn.nc,block,624,1807,28.56,48.0,116.0,1840,0
+19,Programs/N17/021_yp.nc,block,0,0,370.0,850.0,5.0,40 760,1
+19,Programs/N17/022_yn.nc,block,0,864,370.0,850.0,5.0,880 1600,1
+19,Programs/N17/001_zn.nc,block,392,0,250.0,850.0,5.0,40 760,1
+19,Programs/N17/025_zn.nc,block,392,864,250.0,850.0,5.0,1000 1600,1
+19,Programs/H-Stock-saw/027_zn.nc,block,0,1728,602.0,712.0,10.0,1840 2320,0
+19,Programs/L-Issue-rack/005_yn.nc,block,624,1728,23.0,360.0,120.0,1840 1960,0
+20,Outlines/N17_025_o_zp.nc,block,0,0,250.0,850.0,13.0,40 760,0
+20,Programs/N12/032_zn.nc,block,272,0,312.0,846.0,10.0,40 760,0
+20,Programs/N07/041_zn.nc,block,0,864,585.0,822.0,10.0,880 1600,0
+20,Programs/E-Storage/028_zn.nc,block,0,1700,432.0,732.0,10.0,1720 2320,0
+20,Outlines/feeds_N18_F6_1a_side_motor_o_xp.nc,block,456,1700,49.27,580.0,13.0,1720 2200,0
+20,Outlines/feeds_N18_F6_1b_side_free_o_xp.nc,block,528,1700,49.27,580.0,13.0,1720 2200,0
+20,Outlines/feeds_N17_F5_a_side_free_h_yn.nc,block,608,0,44.27,520.0,5.0,40 400,1
+20,Outlines/feeds_N17_F5_a_side_motor_h_yn.nc,block,608,864,44.27,520.0,5.0,880 1360,0
+20,Outlines/feeds_N17_F5_b_side_free_h_yn.nc,block,600,1700,44.27,520.0,5.0,1720 2200,0
+21,Programs/C-Passive-scanner/036_zn.nc,block,0,0,652.0,819.5,10.0,40 760,0
+21,Programs/C-Passive-scanner/036_zn_2.nc,block,0,833.5,652.0,819.5,10.0,880 1600,0
+21,Programs/N04/030_zn.nc,block,0,1667,612.0,772.0,10.0,1720 2320,0
+21,Programs/N10/030_zn.nc,block,632,1687,15.0,48.0,116.0,1720,0
+22,Programs/N09/038_zn.nc,block,0,0,652.0,819.5,10.0,40 760,0
+22,Programs/N09/038_zn_2.nc,block,0,833.5,652.0,819.5,10.0,880 1600,0
+22,Programs/N04/030_zn_2.nc,block,0,1667,612.0,772.0,10.0,1720 2320,0
+22,Programs/N10/031_zn.nc,block,632,1687,15.0,48.0,116.0,1720,0
+23,Programs/H-Form-press/037_zn.nc,block,0,0,422.0,812.0,10.0,40 760,0
+23,Programs/N07/001_zn.nc,block,0,826,570.0,810.0,8.0,880 1600,0
+23,Outlines/feeds_N18_F6_0b_side_motor_h_xn.nc,block,448,0,49.27,810.0,5.0,40 760,0
+23,Programs/L-Issue-rack/021_zn.nc,block,0,1650,512.0,772.0,10.0,1720 2320,0
+23,Outlines/feeds_N18_F6_1a_side_motor_h_xn.nc,block,520,0,49.27,580.0,5.0,40 520,0
+23,Outlines/feeds_N18_F6_1b_side_motor_h_xn.nc,block,592,0,49.27,580.0,5.0,40 520,0
+23,Outlines/J037_C-Board-production_Brake_lift_stage1_h_zp.nc,block,536,1650,66.0,550.0,35.05,1720 2080,0
+23,Outlines/J363_N09_Servo_wedge_liftR_h_zp.nc,block,592,826,59.0,546.0,26.5,880 1240,0
+23,Programs/A-Regrip-cradle/034_zn.nc,block,624,1687,28.56,48.0,116.0,1720,0
+24,Programs/N07/001_zn_2.nc,block,0,0,570.0,810.0,8.0,520 760,0
+24,Programs/N07/001_zp.nc,block,0,824,570.0,810.0,8.0,880 1600,0
+24,Outlines/feeds_N18_F6_0a_side_motor_h_xn.nc,block,592,0,49.27,810.0,5.0,40 760,0
+24,Outlines/feeds_N18_F6_0b_side_free_h_xn.nc,block,592,824,49.27,810.0,5.0,880 1600,0
+24,Programs/N16/033_zn.nc,block,0,1648,434.0,770.0,18.0,1720 2320,0
+24,Outlines/feeds_N17_X1_cover_o_zn.nc,block,456,1648,70.0,757.0,50.0,1720 2320,0
+24,Outlines/feeds_N18_F6_1a_side_free_h_xn.nc,block,552,1648,49.27,580.0,5.0,1720 2200,1
+24,Programs/A-Regrip-cradle/035_zn.nc,block,624,1687,28.56,48.0,116.0,1720,0
+25,Programs/C-Board-production/022_zn.nc,block,0,0,512.0,809.5,10.0,40 760,0
+25,Programs/C-Board-production/022_zn_2.nc,block,0,823.5,512.0,809.5,10.0,880 1600,0
+25,Programs/L-Issue-rack/021_zn_2.nc,block,0,1647,512.0,772.0,10.0,1720 2320,0
+25,Outlines/J151_H-Finishing_Servo_way-1_o_xn.nc,block,536,0,60.0,501.5,46.75,40 400,0
+25,Outlines/J151_H-Finishing_Servo_way-1_o_xp.nc,block,536,823.5,60.0,501.5,46.75,880 1240,0
+25,Outlines/J218_H-Stock-saw_Linear_motor_guide_h_xp.nc,block,536,1647,105.0,471.5,73.25,1720 2080,0
+25,Programs/A-Service-holder/036_zn.nc,block,616,7,37.4,48.0,116.0,40,0
+25,Programs/A-Service-holder/037_zn.nc,block,616,846.5,37.4,48.0,116.0,880,0
+26,Programs/N06/023_zn.nc,block,0,0,482.0,807.0,10.0,40 760,0
+26,Programs/N10/027_zn.nc,block,0,821,352.0,799.5,10.0,880 1600,0
+26,Programs/A-Regrip-cradle/032_zn.nc,block,0,1634.5,432.0,799.0,10.0,1720 2320,0
+26,Programs/A-Service-holder/035_zn.nc,block,376,821,232.0,757.0,10.0,880 1480,0
+26,Outlines/feeds_N17_X1_slide_h_zn.nc,block,504,0,140.0,755.0,28.0,40 640,0
+26,Programs/N01/011_zn.nc,block,456,1634.5,160.0,586.0,40.0,1720 2200,0
+26,Programs/C-Board-production/023_zn.nc,block,632,847,12.0,48.0,116.0,880,0
+26,Programs/C-Board-production/024_zn.nc,block,640,1686.5,12.0,48.0,116.0,1720,0
+27,Programs/L-Issue-rack/001_zp.nc,block,0,0,500.0,760.0,7.0,160 640,1
+27,Programs/L-Issue-rack/001_zp_2.nc,block,0,774,500.0,760.0,7.0,880 1480,0
+27,Programs/N12/005_zn.nc,block,0,1548,300.0,760.0,6.0,1600 2200,1
+27,Programs/A-Service-holder/035_zp.nc,block,320,1548,232.0,757.0,10.0,1600 2200,0
+27,Outlines/feeds_N17_F5_b_side_free_o_yn.nc,block,520,0,44.27,520.0,13.0,40 400,1
+27,Outlines/feeds_N17_F5_b_side_motor_o_yp.nc,block,520,774,44.27,520.0,13.0,880 1240,0
+27,Outlines/J151_H-Finishing_Servo_way-1_h_xp.nc,block,584,0,60.0,501.5,38.75,40 400,0
+27,Outlines/H112_L-Issue-rack_scale_o_yn.nc,block,576,1548,20.0,360.0,120.0,1600 1840,0
+27,Outlines/J416_N16_X_drive_L_h_zn.nc,finger,632,774,20.0,351.45,1.0,880 1000,1
+27,Programs/A-Service-holder/039_zn.nc,block,616,1567,37.4,48.0,116.0,1600,0
+28,Outlines/N01_089_o_zp.nc,block,0,0,174.0,756.0,20.0,40 640,0
+28,Outlines/feeds_N17_X1_slide_o_zn.nc,block,200,0,140.0,755.0,36.0,40 640,0
+28,Outlines/feeds_N17_X1_slide_o_zp.nc,block,360,0,140.0,755.0,36.0,40 640,0
+28,Programs/N19/036_zp.nc,block,0,770,597.0,722.0,10.0,880 1360,0
+28,Programs/N19/036_zp_2.nc,block,0,1506,597.0,722.0,10.0,1600 2080,0
+28,Outlines/feeds_N18_F6_1a_side_free_o_xn.nc,block,520,0,49.27,580.0,13.0,40 520,0
+28,Outlines/feeds_N18_F6_1b_side_free_h_xn.nc,block,592,0,49.27,580.0,5.0,40 520,0
+28,Outlines/H145_N06_Load_cell-1_o_yn.nc,block,0,2255,10.0,80.0,115.0,2320,0
+28,Outlines/H146_N06_Load_cell1_o_yn.nc,block,32,2255,10.0,80.0,115.0,2320,0
+28,Programs/L-Dispatch-station/023_zn.nc,block,64,2287,48.0,48.0,116.0,2320,0
+28,Programs/L-Dispatch-station/024_zn.nc,block,136,2287,48.0,48.0,116.0,2320,0
+28,Programs/L-Dispatch-station/025_zn.nc,block,208,2287,48.0,48.0,116.0,2320,0
+28,Programs/L-Dispatch-station/026_zn.nc,block,280,2287,48.0,48.0,116.0,2320,0
+28,Programs/N14/035_zn.nc,block,352,2287,48.0,48.0,116.0,2320,0
+28,Programs/N14/036_zn.nc,block,424,2287,48.0,48.0,116.0,2320,0
+28,Programs/N14/037_zn.nc,block,496,2287,48.0,48.0,116.0,2320,0
+28,Programs/N14/038_zn.nc,block,568,2287,48.0,48.0,116.0,2320,0
+28,Programs/E-Storage/029_zn.nc,block,616,847,34.0,48.0,116.0,880,0
+28,Programs/E-Storage/030_zn.nc,block,616,1567,34.0,48.0,116.0,1600,0
+28,Programs/C-Board-production/025_zn.nc,block,640,2287,12.0,48.0,116.0,2320,0
+29,Programs/H-Stock-saw/027_zn_2.nc,block,0,0,602.0,712.0,10.0,160 640,0
+29,Programs/E-Distribution/054_zn.nc,block,0,726,332.0,712.0,10.0,760 1360,0
+29,Programs/N19/035_zn.nc,block,352,726,206.0,710.0,18.0,760 1360,0
+29,Programs/L-Recovery-bench/028_zn.nc,block,0,1452,617.0,702.0,10.0,1480 2080,0
+29,Outlines/feeds_N17_F5_b_side_motor_h_yn.nc,block,584,726,44.27,520.0,5.0,760 1120,0
+29,Programs/Jigs/J24_zn.nc,block,0,2168,250.0,260.0,20.0,2200 2320,0
+29,Programs/S-Reference-witness/026_xp.nc,finger,312,2168,252.0,258.0,4.0,2200 2320,1
+29,Programs/A-Regrip-cradle/036_zn.nc,block,624,7,28.56,48.0,116.0,40,0
+29,Programs/C-Board-production/026_zn.nc,block,640,1452,12.0,48.0,116.0,1480,0
+29,Programs/C-Passive-scanner/037_zn.nc,block,632,2168,12.0,48.0,116.0,2200,0
+30,Programs/L-Recovery-bench/028_zn_2.nc,block,0,0,617.0,702.0,10.0,160 640,0
+30,Programs/L-Issue-rack/020_zn.nc,block,0,716,231.0,700.0,62.0,760 1360,0
+30,Programs/E-Rotary/039_zn.nc,block,256,716,252.0,678.0,10.0,760 1360,0
+30,Programs/C-Passive-scanner/001_zn.nc,block,0,1430,600.0,640.0,8.0,1480 1960,0
+30,Outlines/J033_C-Board-production_Brake_lift_stage-1_h_zp.nc,block,528,716,66.25,550.25,35.05,760 1240,0
+30,Programs/C-Forge-verification/029_zn.nc,block,0,2084,342.0,352.0,10.0,2200 2320,0
+30,Outlines/J419_N16_X_drive_R_h_zn.nc,finger,408,2084,20.0,351.45,1.0,2200 2320,2
+30,Outlines/J387_N14_X_motor_h_zp.nc,block,496,2091,98.0,124.0,111.0,2200,0
+30,Programs/A-Service-holder/038_zn.nc,block,616,727,37.4,48.0,116.0,760,0
+30,Programs/E-Storage/031_zn.nc,block,616,2167,34.0,48.0,116.0,2200,0
+30,Programs/E-Distribution/055_zn.nc,block,624,1447,27.2,48.0,116.0,1480,0
+30,Programs/C-Passive-scanner/038_zn.nc,block,640,7,12.0,48.0,116.0,40,0
+31,Programs/H-Assembly-jig/001_zn.nc,block,0,0,490.0,640.0,10.0,40 520,0
+31,Programs/H-Assembly-jig/001_zp.nc,block,0,654,490.0,640.0,10.0,760 1240,0
+31,Programs/Jigs/J13_zn.nc,block,0,1308,339.0,640.0,20.0,1360 1840,0
+31,Programs/E-Metrology/025_zn.nc,block,360,1308,260.0,638.0,10.0,1360 1840,0
+31,Programs/N13/006_zn.nc,block,512,0,120.0,520.0,30.0,40 400,0
+31,Programs/H-Assembly-jig/035_zn.nc,block,512,654,90.0,520.0,10.0,760 1120,0
+31,Programs/E-Linear/023_zn.nc,block,0,1962,312.0,468.0,10.0,2080 2320,0
+31,Programs/E-Linear/023_zp.nc,block,336,1962,312.0,468.0,10.0,2080 2320,0
+31,Programs/E-Distribution/056_zn.nc,block,624,727,27.2,48.0,116.0,760,0
+31,Programs/C-Passive-scanner/039_zn.nc,block,640,1327,12.0,48.0,116.0,1360,0
+32,Programs/Jigs/J14_zn.nc,block,0,0,339.0,640.0,20.0,40 520,0
+32,Programs/E-Metrology/025_zp.nc,block,360,0,260.0,638.0,10.0,40 520,0
+32,Programs/L-Lot-gate/017_zn.nc,block,0,654,236.0,632.0,10.0,760 1240,0
+32,Programs/L-Lot-gate/017_zp.nc,block,256,654,236.0,632.0,10.0,760 1240,0
+32,Programs/H-Polymer/028_zn.nc,block,0,1300,592.0,622.0,10.0,1360 1840,0
+32,Programs/Frame/001_zn.nc,finger,0,1936,242.0,502.0,3.0,2080 2320,1
+32,Programs/Frame/001_zp.nc,finger,304,1936,242.0,502.0,3.0,1960 2200,1
+32,Programs/L-Lot-gate/016_zn.nc,block,512,712,52.0,300.0,6.0,760 880,0
+32,Outlines/J409_N15_guided_cam_drive_h_zp.nc,block,584,694,71.0,81.0,123.0,760,0
+32,Programs/S-Utility-witness/034_zn.nc,block,608,1936,46.92,48.0,116.0,1960,0
+32,Programs/E-Storage/032_zn.nc,block,616,1327,34.0,48.0,116.0,1360,0
+32,Programs/C-Passive-scanner/040_zn.nc,block,640,7,12.0,48.0,116.0,40,0
+33,Programs/H-Polymer/028_zn_2.nc,block,0,0,592.0,622.0,10.0,160 520,0
+33,Programs/N18/001_zn.nc,block,0,636,540.0,620.0,8.0,760 1240,0
+33,Programs/N18/001_zn_2.nc,block,0,1270,540.0,620.0,8.0,1360 1840,0
+33,Programs/H-Datum-fixture/030_zn.nc,block,0,1904,482.0,532.0,10.0,1960 2320,0
+33,Programs/H-Form-press/038_zn.nc,block,560,727,47.6,48.0,116.0,760,0
+33,Programs/H-Form-press/039_zn.nc,block,560,1327,47.6,48.0,116.0,1360,0
+33,Programs/S-Utility-witness/035_zn.nc,block,504,1927,46.92,48.0,116.0,1960,0
+33,Programs/S-Utility-witness/036_zn.nc,block,576,1927,46.92,48.0,116.0,1960,0
+33,Programs/E-Distribution/057_zn.nc,block,616,7,27.2,48.0,116.0,40,0
+33,Programs/N08/056_zn.nc,block,632,727,12.0,48.0,116.0,760,0
+33,Programs/N08/057_zn.nc,block,632,1327,12.0,48.0,116.0,1360,0
+34,Programs/N20/023_zn.nc,block,0,0,536.0,618.0,10.0,40 520,0
+34,Programs/N20/023_zn_2.nc,block,0,632,536.0,618.0,10.0,880 1120,0
+34,Programs/N20/023_zp.nc,block,0,1264,536.0,618.0,10.0,1360 1840,0
+34,Programs/N16/044_zn.nc,block,0,1896,320.0,540.0,8.0,1960 2320,0
+34,Programs/N09/049_zn.nc,block,344,1896,248.0,540.0,14.0,1960 2320,0
+34,Programs/E-Metrology/026_zn.nc,block,560,5,50.0,50.0,116.0,40,0
+34,Programs/E-Rotary/040_zn.nc,block,560,725,50.0,50.0,116.0,760,0
+34,Programs/E-Linear/024_zn.nc,block,560,1327,48.0,48.0,116.0,1360,0
+34,Programs/E-Distribution/058_zn.nc,block,616,1927,27.2,48.0,116.0,1960,0
+34,Programs/N08/058_zn.nc,block,632,7,12.0,48.0,116.0,40,0
+34,Programs/N08/059_zn.nc,block,632,727,12.0,48.0,116.0,760,0
+34,Programs/N09/039_zn.nc,block,632,1327,12.0,48.0,116.0,1360,0
+35,Programs/S-Service-cassette/024_zn.nc,block,0,0,432.0,612.0,10.0,40 520,0
+35,Programs/N15/039_zn.nc,block,0,626,412.0,609.0,10.0,760 1120,0
+35,Programs/Jigs/J25_zn.nc,block,0,1249,300.0,600.0,20.0,1360 1720,0
+35,Programs/Jigs/J06_zn.nc,block,320,1249,275.0,600.0,20.0,1360 1720,0
+35,Programs/S-Utility-witness/033_zn.nc,block,0,1863,472.0,577.0,10.0,1960 2320,0
+35,Programs/L-Dispatch-station/022_zn.nc,block,456,0,196.0,565.0,10.0,40 520,0
+35,Programs/N18/005_zn.nc,block,432,626,220.0,540.0,16.0,760 1120,0
+35,Programs/E-Linear/025_zn.nc,block,496,1927,48.0,48.0,116.0,1960,0
+35,Programs/S-Utility-witness/037_zn.nc,block,568,1927,46.92,48.0,116.0,1960,0
+35,Programs/N09/040_zn.nc,block,616,1327,12.0,48.0,116.0,1360,0
+35,Programs/N09/041_zn.nc,block,640,1927,12.0,48.0,116.0,1960,0
+36,Programs/S-Dry-exchange/030_zn.nc,block,0,0,452.0,592.0,10.0,40 520,0
+36,Programs/Jigs/J09_zn.nc,block,0,606,398.0,580.0,20.0,640 1120,0
+36,Programs/H-Polymer/027_zn.nc,block,0,1200,360.0,580.0,6.0,1240 1720,0
+36,Programs/E-Conversion/034_zn.nc,block,0,1794,303.0,580.0,10.0,1840 2320,0
+36,Programs/Jigs/J22_zn.nc,block,384,1200,240.0,580.0,20.0,1240 1720,0
+36,Programs/Jigs/J23_zn.nc,block,328,1794,240.0,580.0,20.0,1840 2320,0
+36,Outlines/own_N16_R7_plate_h_zp.nc,block,424,606,230.0,540.0,13.0,640 1120,0
+36,Programs/N04/002_xp.nc,block,472,0,62.0,530.0,50.0,40 400,0
+36,Programs/N04/002_zn.nc,block,560,0,50.0,530.0,62.0,40 400,0
+36,Outlines/feeds_N18_F7_a_side_motor_h_xn.nc,block,592,1794,44.27,220.0,5.0,1840 1960,0
+36,Programs/N09/042_zn.nc,block,632,7,12.0,48.0,116.0,40,0
+37,Programs/A-Lead-comb/036_zn.nc,block,0,0,432.0,574.0,10.0,40 520,0
+37,Programs/E-Winder/031_zn.nc,block,0,588,472.0,572.0,10.0,640 1120,0
+37,Programs/Jigs/J18_zn.nc,block,0,1174,340.0,550.0,20.0,1240 1600,0
+37,Programs/N16/044_zp.nc,block,0,1738,320.0,540.0,8.0,1960 2200,0
+37,Outlines/own_N16_R7_plate_h_zn.nc,block,360,1174,230.0,540.0,13.0,1240 1600,0
+37,Programs/N16/049_zn.nc,block,344,1738,230.0,540.0,14.0,1840 2200,0
+37,Outlines/feeds_N17_scale_deck_h_zn.nc,block,456,0,192.0,520.0,10.0,40 400,0
+37,Outlines/J378_N10_guided_lift-1_h_zn.nc,block,496,588,74.0,80.0,121.8,640,0
+37,Programs/N06/024_zn.nc,block,592,607,40.8,48.0,116.0,640,0
+37,Programs/N06/025_zn.nc,block,600,1807,40.8,48.0,116.0,1840,0
+37,Programs/N06/026_zn.nc,block,0,2292,40.8,48.0,116.0,2320,0
+37,Programs/N06/027_zn.nc,block,64,2292,40.8,48.0,116.0,2320,0
+37,Programs/N10/032_zn.nc,block,128,2292,40.0,48.0,116.0,2320,0
+37,Programs/N10/033_zn.nc,block,192,2292,40.0,48.0,116.0,2320,0
+37,Programs/N16/036_zn.nc,block,616,1207,12.0,48.0,116.0,1240,0
+37,Programs/N16/037_zn.nc,block,256,2292,12.0,48.0,116.0,2320,0
+37,Programs/N16/038_zn.nc,block,288,2292,12.0,48.0,116.0,2320,0
+37,Programs/N16/039_zn.nc,block,320,2292,12.0,48.0,116.0,2320,0
+37,Programs/A-Regrip-cradle/037_zn.nc,block,352,2292,44.0,44.0,116.0,2320,0
+37,Programs/E-Conversion/035_zn.nc,block,416,2292,29.24,43.52,116.0,2320,0
+37,Programs/E-Conversion/036_zn.nc,block,464,2292,29.24,43.52,116.0,2320,0
+37,Programs/E-Conversion/037_zn.nc,block,512,2292,29.24,43.52,116.0,2320,0
+37,Programs/E-Conversion/038_zn.nc,block,560,2292,29.24,43.52,116.0,2320,0
+37,Programs/C-Board-production/027_zn.nc,block,608,2304,12.0,30.75,119.0,2320,0
+37,Programs/C-Board-production/028_zn.nc,block,640,2304,12.0,30.75,119.0,2320,0
+38,Outlines/J338_N08_draw_servo_o_xn.nc,block,0,0,89.0,567.0,93.25,40 520,0
+38,Outlines/J338_N08_draw_servo_o_xp.nc,block,112,0,89.0,567.0,93.25,40 520,0
+38,Outlines/J479_S-Dry-exchange_Brake_linear_motor_Y_o_zn.nc,block,224,0,82.0,558.0,52.5,40 520,0
+38,Outlines/J479_S-Dry-exchange_Brake_linear_motor_Y_o_xn.nc,block,328,0,51.5,558.0,99.0,40 520,0
+38,Outlines/J479_S-Dry-exchange_Brake_linear_motor_Y_o_xp.nc,block,400,0,51.5,558.0,99.0,40 520,0
+38,Outlines/J033_C-Board-production_Brake_lift_stage-1_o_zn.nc,block,472,0,66.25,550.25,43.05,40 520,0
+38,Outlines/J033_C-Board-production_Brake_lift_stage-1_o_zp.nc,block,0,581,66.25,550.25,43.05,640 1000,0
+38,Outlines/J037_C-Board-production_Brake_lift_stage1_o_zn.nc,block,88,581,66.0,550.0,43.05,640 1000,0
+38,Outlines/J037_C-Board-production_Brake_lift_stage1_o_zp.nc,block,176,581,66.0,550.0,43.05,640 1000,0
+38,Outlines/J363_N09_Servo_wedge_liftR_o_zn.nc,block,264,581,59.0,546.0,34.5,640 1000,0
+38,Outlines/J363_N09_Servo_wedge_liftR_o_zp.nc,block,344,581,59.0,546.0,34.5,640 1000,0
+38,Outlines/N09_049_o_zp.nc,block,0,1145.25,248.0,540.0,22.0,1240 1600,0
+38,Outlines/N16_049_o_zp.nc,block,272,1145.25,230.0,540.0,22.0,1240 1600,0
+38,Outlines/own_N16_R7_plate_o_zn.nc,block,0,1699.25,230.0,540.0,21.0,1720 2200,0
+38,Outlines/own_N16_R7_plate_o_zp.nc,block,256,1699.25,230.0,540.0,21.0,1720 2200,0
+38,Programs/N18/005_zp.nc,block,424,581,220.0,540.0,16.0,640 1000,0
+38,Outlines/feeds_N17_F5_a_side_free_o_yp.nc,block,528,1145.25,44.27,520.0,13.0,1240 1600,0
+38,Outlines/feeds_N17_F5_a_side_motor_o_yn.nc,block,512,1699.25,44.27,520.0,13.0,1720 2200,0
+38,Outlines/J115_E-Metrology_Y_servo_rail_o_zn.nc,block,0,2253.25,90.0,143.0,92.0,2320,0
+38,Outlines/J115_E-Metrology_Y_servo_rail_o_xn.nc,block,112,2253.25,76.0,143.0,108.0,2320,0
+38,Outlines/J475_S-Dry-exchange_entry_slide_o_zn.nc,block,208,2253.25,63.0,142.5,117.0,2320,0
+38,Outlines/J478_S-Dry-exchange_exit_slide_o_zn.nc,block,296,2253.25,63.0,142.5,117.0,2320,0
+38,Outlines/J017_A-Regrip-cradle_Z_braked_screw_o_xp.nc,block,384,2253.25,58.75,142.0,101.75,2320,0
+38,Outlines/J251_L-Recovery-bench_Y_guided_belt_o_yn.nc,block,464,2253.25,96.0,139.25,92.88,2320,0
+38,Outlines/J444_N18_Lift_drive_inner_o_xp.nc,block,560,0,38.0,108.0,101.0,40,0
+38,Programs/C-Board-production/029_zn.nc,block,624,24,12.0,30.75,119.0,40,0
+38,Programs/C-Board-production/030_zn.nc,block,592,1224.25,12.0,30.75,119.0,1240,0
+38,Programs/C-Passive-scanner/041_zn.nc,block,624,1224.25,12.0,30.75,119.0,1240,0
+38,Programs/C-Passive-scanner/042_zn.nc,block,576,1704.25,12.0,30.75,119.0,1720,0
+38,Programs/C-Passive-scanner/043_zn.nc,block,608,1704.25,12.0,30.75,119.0,1720,0
+38,Programs/C-Passive-scanner/044_zn.nc,block,640,1704.25,12.0,30.75,119.0,1720,0
+38,Programs/N08/060_zn.nc,block,584,2304.25,12.0,30.75,119.0,2320,0
+38,Programs/N08/061_zn.nc,block,616,2304.25,12.0,30.75,119.0,2320,0
+39,Programs/C-Offline-controls/026_zn.nc,block,0,0,392.0,532.0,10.0,40 400,0
+39,Programs/Jigs/J02_zn.nc,block,0,546,328.0,530.0,20.0,640 1000,0
+39,Programs/E-Harness/030_zn.nc,block,0,1090,452.0,517.0,10.0,1120 1480,0
+39,Programs/A-Datum-press/027_zn.nc,block,0,1621,392.0,517.0,10.0,1720 2080,0
+39,Programs/Jigs/J10_zn.nc,block,352,546,250.0,510.0,20.0,640 1000,0
+39,Outlines/J218_H-Stock-saw_Linear_motor_guide_o_xn.nc,block,416,0,105.0,471.5,88.25,40 400,0
+39,Outlines/J218_H-Stock-saw_Linear_motor_guide_o_xp.nc,block,472,1090,105.0,471.5,88.25,1120 1480,0
+39,Programs/S-Reference-witness/027_xn.nc,finger,0,2152,252.0,258.0,4.0,2200 2320,1
+39,Outlines/J098_E-Drive_Brake_screw_stage_h_yn.nc,block,544,13,28.0,42.0,113.0,40,0
+39,Outlines/J129_E-Storage_Braked_screw_Z_h_zn.nc,block,592,17,38.0,38.0,111.55,40,0
+39,Programs/N08/062_zn.nc,block,624,624,12.0,30.75,119.0,640,0
+39,Programs/N08/063_zn.nc,block,600,1104,12.0,30.75,119.0,1120,0
+39,Programs/N09/043_zn.nc,block,632,1104,12.0,30.75,119.0,1120,0
+39,Programs/N09/044_zn.nc,block,416,1704,12.0,30.75,119.0,1720,0
+39,Programs/N09/045_zn.nc,block,448,1704,12.0,30.75,119.0,1720,0
+39,Programs/N09/046_zn.nc,block,480,1704,12.0,30.75,119.0,1720,0
+39,Programs/N16/040_zn.nc,block,512,1704,12.0,30.75,119.0,1720,0
+39,Programs/N16/041_zn.nc,block,544,1704,12.0,30.75,119.0,1720,0
+39,Programs/N16/042_zn.nc,block,576,1704,12.0,30.75,119.0,1720,0
+39,Programs/N16/043_zn.nc,block,608,1704,12.0,30.75,119.0,1720,0
+40,Programs/E-Drive/026_zn.nc,block,0,0,472.0,512.0,10.0,40 400,0
+40,Programs/A-Datum-press/001_zn.nc,block,0,526,380.0,505.0,14.0,640 1000,0
+40,Programs/Frame/002_zn.nc,finger,0,1045,242.0,502.0,3.0,1120 1480,2
+40,Programs/Frame/002_zp.nc,finger,304,1045,242.0,502.0,3.0,1120 1480,2
+40,Programs/Frame/003_zn.nc,finger,0,1561,242.0,502.0,3.0,1600 1960,1
+40,Programs/Frame/004_zn.nc,finger,304,1561,242.0,502.0,3.0,1600 1960,1
+40,Programs/Frame/793_zn.nc,block,400,526,242.0,502.0,10.0,640 1000,0
+40,Programs/H-Turning/021_yn.nc,block,0,2077,328.0,340.0,5.0,2200 2320,1
+40,Programs/H-Turning/019_xp.nc,block,352,2077,245.0,340.0,5.0,2200 2320,1
+40,Programs/L-Dispatch-station/012_xn.nc,block,496,0,6.0,335.0,120.0,40 280,0
+40,Programs/A-Lead-comb/038_zn.nc,block,528,7,34.0,48.0,110.0,40,0
+40,Programs/A-Lead-comb/039_zn.nc,block,584,7,34.0,48.0,110.0,40,0
+40,Programs/A-Lead-comb/040_zn.nc,block,608,1087,34.0,48.0,110.0,1120,0
+40,Programs/E-Harness/031_zn.nc,block,608,1567,34.0,48.0,110.0,1600,0
+40,Programs/E-Harness/032_zn.nc,block,616,2167,34.0,48.0,110.0,2200,0
+40,Programs/N14/031_zn.nc,block,640,7,12.0,48.0,108.0,40,0
+41,Programs/Frame/004_zp.nc,finger,0,0,242.0,502.0,3.0,40 280,1
+41,Programs/Frame/005_zn.nc,finger,304,0,242.0,502.0,3.0,40 400,1
+41,Programs/Frame/005_zp.nc,finger,0,519,242.0,502.0,3.0,760 1000,0
+41,Programs/Frame/006_zn.nc,finger,304,516,242.0,502.0,3.0,640 880,0
+41,Programs/Frame/007_zn.nc,finger,0,1035,242.0,502.0,3.0,1120 1480,2
+41,Programs/Frame/007_zp.nc,finger,304,1035,242.0,502.0,3.0,1120 1480,2
+41,Programs/Frame/008_zn.nc,finger,0,1551,242.0,502.0,3.0,1600 1960,1
+41,Programs/Frame/008_zp.nc,finger,304,1551,242.0,502.0,3.0,1600 1960,1
+41,Programs/H-Turning/020_xn.nc,block,0,2067,245.0,340.0,5.0,2200 2320,1
+42,Programs/Frame/009_zn.nc,finger,0,0,242.0,502.0,3.0,40 400,1
+42,Programs/Frame/010_zn.nc,finger,304,0,242.0,502.0,3.0,40 400,1
+42,Programs/Frame/010_zp.nc,finger,0,519,242.0,502.0,3.0,760 1000,0
+42,Programs/Frame/011_zn.nc,finger,304,516,242.0,502.0,3.0,640 880,0
+42,Programs/Frame/011_zp.nc,finger,0,1035,242.0,502.0,3.0,1120 1480,2
+42,Programs/Frame/012_zn.nc,finger,304,1035,242.0,502.0,3.0,1120 1480,2
+42,Programs/Frame/013_zn.nc,finger,0,1551,242.0,502.0,3.0,1600 1960,1
+42,Programs/Frame/013_zp.nc,finger,304,1551,242.0,502.0,3.0,1600 1960,1
+43,Programs/Frame/014_zn.nc,finger,0,0,242.0,502.0,3.0,40 400,1
+43,Programs/Frame/014_zp.nc,finger,304,0,242.0,502.0,3.0,40 280,1
+43,Programs/Frame/015_zn.nc,finger,0,516,242.0,502.0,3.0,640 880,0
+43,Programs/Frame/016_zn.nc,finger,304,516,242.0,502.0,3.0,640 880,0
+43,Programs/Frame/016_zp.nc,finger,0,1032,242.0,502.0,3.0,1120 1480,1
+43,Programs/Frame/017_zn.nc,finger,304,1032,242.0,502.0,3.0,1120 1480,1
+43,Programs/Frame/017_zp.nc,finger,0,1548,242.0,502.0,3.0,1600 1960,1
+43,Programs/Frame/018_zn.nc,finger,304,1548,242.0,502.0,3.0,1600 1960,1
+44,Programs/Frame/019_zn.nc,finger,0,0,242.0,502.0,3.0,40 400,1
+44,Programs/Frame/019_zp.nc,finger,304,0,242.0,502.0,3.0,40 280,1
+44,Programs/Frame/020_zn.nc,finger,0,516,242.0,502.0,3.0,640 880,0
+44,Programs/Frame/020_zp.nc,finger,0,1032,242.0,502.0,3.0,1120 1480,1
+44,Programs/Frame/021_zn.nc,finger,304,516,242.0,502.0,3.0,640 880,0
+44,Programs/Frame/022_zn.nc,finger,304,1032,242.0,502.0,3.0,1120 1480,1
+44,Programs/Frame/022_zp.nc,finger,0,1548,242.0,502.0,3.0,1600 1960,1
+44,Programs/Frame/023_zn.nc,finger,304,1548,242.0,502.0,3.0,1600 1960,1
+45,Programs/Frame/023_zp.nc,finger,0,0,242.0,502.0,3.0,40 280,1
+45,Programs/Frame/024_zn.nc,finger,304,0,242.0,502.0,3.0,40 400,1
+45,Programs/Frame/793_zp.nc,block,0,516,242.0,502.0,10.0,640 1000,0
+45,Programs/Frame/794_zn.nc,block,264,516,242.0,502.0,10.0,640 1000,0
+45,Programs/Frame/794_zp.nc,block,0,1032,242.0,502.0,10.0,1120 1480,0
+45,Programs/Frame/795_zn.nc,block,264,1032,242.0,502.0,10.0,1120 1480,0
+45,Programs/Frame/795_zp.nc,block,0,1548,242.0,502.0,10.0,1600 1960,0
+45,Programs/Frame/796_zn.nc,block,264,1548,242.0,502.0,10.0,1600 1960,0
+45,Programs/E-Rotary/014_zn.nc,finger,0,2113,108.0,108.0,2.0,2200,1
+45,Programs/E-Rotary/016_zn.nc,finger,176,2113,108.0,108.0,2.0,2200,1
+45,Programs/E-Harness/033_zn.nc,block,608,7,34.0,48.0,110.0,40,0
+45,Programs/E-Harness/034_zn.nc,block,528,607,34.0,48.0,110.0,640,0
+45,Programs/N14/032_zn.nc,block,584,607,12.0,48.0,108.0,640,0
+45,Programs/N14/033_zn.nc,block,616,607,12.0,48.0,108.0,640,0
+45,Programs/N14/034_zn.nc,block,528,1087,12.0,48.0,108.0,1120,0
+45,Programs/N14/026_yp.nc,block,560,1095,10.0,40.0,106.0,1120,0
+45,Outlines/N04_X2_X_cam_box_housing_h_zn.nc,block,592,1098,24.0,37.1,94.0,1120,0
+45,Outlines/N04_X2_X_cam_box_housing_h_zp.nc,block,528,1578,24.0,37.1,94.0,1600,0
+46,Programs/Frame/796_zp.nc,block,0,0,242.0,502.0,10.0,40 400,0
+46,Programs/Frame/797_zn.nc,block,264,0,242.0,502.0,10.0,40 400,0
+46,Programs/Frame/797_zp.nc,block,0,516,242.0,502.0,10.0,640 1000,0
+46,Programs/Frame/798_zn.nc,block,264,516,242.0,502.0,10.0,640 1000,0
+46,Programs/Frame/798_zp.nc,block,0,1032,242.0,502.0,10.0,1120 1480,0
+46,Programs/Frame/799_zn.nc,block,264,1032,242.0,502.0,10.0,1120 1480,0
+46,Programs/Frame/799_zp.nc,block,0,1548,242.0,502.0,10.0,1600 1960,0
+46,Programs/Frame/800_zn.nc,block,264,1548,242.0,502.0,10.0,1600 1960,0
+47,Programs/Frame/800_zp.nc,block,0,0,242.0,502.0,10.0,40 400,0
+47,Programs/Frame/801_zn.nc,block,264,0,242.0,502.0,10.0,40 400,0
+47,Programs/Frame/801_zp.nc,block,0,516,242.0,502.0,10.0,640 1000,0
+47,Programs/Frame/802_zn.nc,block,264,516,242.0,502.0,10.0,640 1000,0
+47,Programs/Frame/802_zp.nc,block,0,1032,242.0,502.0,10.0,1120 1480,0
+47,Programs/Frame/803_zn.nc,block,264,1032,242.0,502.0,10.0,1120 1480,0
+47,Programs/Frame/803_zp.nc,block,0,1548,242.0,502.0,10.0,1600 1960,0
+47,Programs/Frame/804_zn.nc,block,264,1548,242.0,502.0,10.0,1600 1960,0
+48,Programs/Frame/804_zp.nc,block,0,0,242.0,502.0,10.0,40 400,0
+48,Programs/Frame/805_zn.nc,block,264,0,242.0,502.0,10.0,40 400,0
+48,Programs/Frame/805_zp.nc,block,0,516,242.0,502.0,10.0,640 1000,0
+48,Programs/Frame/806_zn.nc,block,264,516,242.0,502.0,10.0,640 1000,0
+48,Programs/Frame/806_zp.nc,block,0,1032,242.0,502.0,10.0,1120 1480,0
+48,Programs/Frame/807_zn.nc,block,264,1032,242.0,502.0,10.0,1120 1480,0
+48,Programs/Frame/807_zp.nc,block,0,1548,242.0,502.0,10.0,1600 1960,0
+48,Programs/Frame/808_zn.nc,block,264,1548,242.0,502.0,10.0,1600 1960,0
+49,Programs/Frame/808_zp.nc,block,0,0,242.0,502.0,10.0,40 400,0
+49,Programs/Frame/809_zn.nc,block,264,0,242.0,502.0,10.0,40 400,0
+49,Programs/Frame/809_zp.nc,block,0,516,242.0,502.0,10.0,640 1000,0
+49,Programs/Frame/810_zn.nc,block,264,516,242.0,502.0,10.0,640 1000,0
+49,Programs/Frame/810_zp.nc,block,0,1032,242.0,502.0,10.0,1120 1480,0
+49,Programs/Frame/811_zn.nc,block,264,1032,242.0,502.0,10.0,1120 1480,0
+49,Programs/Frame/811_zp.nc,block,0,1548,242.0,502.0,10.0,1600 1960,0
+49,Programs/Frame/812_zn.nc,block,264,1548,242.0,502.0,10.0,1600 1960,0
+50,Programs/Frame/812_zp.nc,block,0,0,242.0,502.0,10.0,40 400,0
+50,Programs/Frame/813_zn.nc,block,264,0,242.0,502.0,10.0,40 400,0
+50,Programs/Frame/813_zp.nc,block,0,516,242.0,502.0,10.0,640 1000,0
+50,Programs/Frame/814_zn.nc,block,264,516,242.0,502.0,10.0,640 1000,0
+50,Programs/Frame/814_zp.nc,block,0,1032,242.0,502.0,10.0,1120 1480,0
+50,Programs/Frame/815_zn.nc,block,264,1032,242.0,502.0,10.0,1120 1480,0
+50,Programs/Frame/815_zp.nc,block,0,1548,242.0,502.0,10.0,1600 1960,0
+50,Programs/Frame/816_zn.nc,block,264,1548,242.0,502.0,10.0,1600 1960,0
+51,Programs/Frame/816_zp.nc,block,0,0,242.0,502.0,10.0,40 400,0
+51,Programs/N02/029_zn.nc,block,264,0,242.0,502.0,10.0,40 400,0
+51,Programs/E-Drive/001_zn.nc,block,0,516,460.0,500.0,10.0,640 1000,0
+51,Programs/Jigs/J01_zn.nc,block,0,1030,285.0,500.0,20.0,1120 1480,0
+51,pallet 1,block,304,1030,240.0,500.0,100.0,1120 1480,0
+51,pallet 11,block,0,1544,240.0,500.0,69.0,1600 1960,0
+51,pallet 139,block,264,1544,240.0,500.0,131.0,1600 1960,0
+51,Programs/A-Datum-press/003_zn.nc,block,528,0,100.0,380.0,102.0,40 280,0
+51,Programs/E-Winder/002_zn.nc,block,480,516,20.0,360.0,90.0,640 760,0
+51,Programs/E-Winder/003_zn.nc,block,520,516,20.0,360.0,90.0,640 760,0
+51,Programs/C-Forge-verification/001_zn.nc,block,0,2058,330.0,340.0,12.0,2080 2320,0
+51,Programs/C-Receiver-adapter/025_zn.nc,block,352,2058,282.0,292.0,10.0,2080 2320,0
+51,Outlines/feeds_N11_Y2_a_side_free_h_xn.nc,block,560,516,42.08,260.0,4.0,640 760,0
+51,Outlines/feeds_N11_Y2_b_side_free_h_xn.nc,block,568,1115,42.08,260.0,4.0,1240 1360,0
+51,Programs/N11/007_zn.nc,block,624,535,10.0,240.0,100.0,640 760,0
+51,Programs/N11/008_zn.nc,block,632,1030,10.0,240.0,100.0,1120 1240,0
+51,Programs/N07/008_zn.nc,block,528,1544,28.0,230.0,100.0,1600 1720,0
+51,Outlines/feeds_N18_F7_b_side_motor_h_xn.nc,block,576,1544,44.27,220.0,5.0,1600 1720,0
+51,Programs/N05/004_zn.nc,block,640,1544,14.0,100.0,110.0,1600,0
+52,pallet 10,block,0,0,240.0,500.0,57.0,40 400,0
+52,pallet 12,block,0,514,240.0,500.0,125.0,640 880,0
+52,pallet 14,block,264,514,240.0,500.0,133.0,640 880,0
+52,Programs/H-Mill-drill/002_zp.nc,block,264,0,375.0,490.0,30.0,40 400,0
+52,Programs/C-Dry-pattern-bench/032_zn.nc,block,0,1028,362.0,452.0,10.0,1120 1360,0
+52,Programs/H-Turning/022_yp.nc,block,0,1494,328.0,340.0,5.0,1600 1720,2
+52,Programs/H-Turning/008_zn.nc,block,528,545,56.0,110.0,128.0,640,0
+52,Outlines/J472_N19_Cascade_0_0_h_zn.nc,block,608,623,28.0,32.0,115.0,640,0
+53,pallet 13,block,0,60,240.0,500.0,133.0,160 520,0
+53,pallet 15,block,264,60,240.0,500.0,133.0,160 520,0
+53,pallet 2,block,0,574,240.0,500.0,35.0,640 1000,0
+53,Programs/Jigs/J04_zn.nc,block,264,574,355.0,450.0,20.0,640 1000,0
+53,Programs/Jigs/J05_zn.nc,block,0,1088,355.0,450.0,20.0,1120 1480,0
+53,Programs/S-Reference-witness/028_zn.nc,block,376,1088,260.0,420.0,4.0,1120 1480,0
+53,Programs/S-Reference-witness/024_yp.nc,block,0,1552,258.0,420.0,4.0,1600 1840,0
+53,Programs/S-Reference-witness/025_yn.nc,block,280,1552,258.0,420.0,4.0,1600 1840,0
+53,Programs/Jigs/J16_zn.nc,block,0,1986,340.0,405.0,20.0,2080 2320,0
+53,Programs/E-Drive/025_zn.nc,block,360,1986,286.0,400.0,6.0,2080 2320,0
+54,pallet 140,block,0,60,240.0,500.0,125.0,160 520,0
+54,pallet 145,block,264,0,240.0,500.0,65.0,40 400,0
+54,pallet 17,block,0,574,240.0,500.0,131.0,640 1000,0
+54,Outlines/J218_H-Stock-saw_Linear_motor_guide_h_zp.nc,block,528,0,73.25,471.5,105.0,40 400,0
+54,Programs/N11/024_zn.nc,block,264,574,377.0,432.0,10.0,640 880,0
+54,Programs/H-Polymer/025_yn.nc,block,0,1088,354.0,390.0,6.0,1120 1360,1
+54,Programs/C-Forge-verification/001_zp.nc,block,0,1492,330.0,340.0,12.0,1600 1720,0
+55,pallet 141,block,0,0,240.0,500.0,83.0,40 400,0
+56,pallet 143,block,0,0,240.0,500.0,80.0,40 400,0
+56,pallet 144,block,0,514,240.0,500.0,131.0,640 880,0
+56,Programs/S-Reference-witness/029_zp.nc,block,264,0,272.0,492.0,10.0,40 400,0
+57,pallet 146,block,0,0,240.0,500.0,78.0,40 400,0
+57,pallet 19,block,0,514,240.0,500.0,121.0,640 880,0
+57,pallet 33,block,264,0,240.0,500.0,82.55,40 400,0
+58,pallet 148,block,0,60,240.0,500.0,132.9,160 520,0
+58,pallet 29,block,264,60,240.0,500.0,125.0,160 520,0
+58,pallet 47,block,0,574,240.0,500.0,128.25,640 1000,0
+58,Programs/S-Utility-witness/001_zn.nc,block,264,577,360.0,460.0,7.0,640 1000,0
+59,pallet 149,block,0,60,240.0,500.0,131.0,160 520,0
+60,pallet 151,block,0,60,240.0,500.0,133.0,160 520,0
+60,pallet 18,block,264,60,240.0,500.0,122.0,160 520,0
+60,pallet 21,block,0,574,240.0,500.0,128.0,640 1000,0
+60,Programs/E-Harness/001_zn.nc,block,264,574,340.0,440.0,10.0,640 880,0
+60,Programs/A-Lead-comb/001_zn.nc,block,0,1088,340.0,420.0,10.0,1120 1480,0
+61,pallet 153,block,0,60,240.0,500.0,133.0,160 520,0
+62,pallet 16,block,0,0,240.0,500.0,97.0,40 400,0
+62,pallet 30,block,0,514,240.0,500.0,125.0,640 880,0
+62,pallet 5,block,264,0,240.0,500.0,81.0,40 400,0
+63,pallet 20,block,0,0,240.0,500.0,81.0,40 400,0
+63,pallet 25,block,264,0,240.0,500.0,95.75,40 400,0
+63,pallet 32,block,0,514,240.0,500.0,94.55,640 880,0
+64,pallet 22,block,0,60,240.0,500.0,128.0,160 520,0
+64,pallet 3,block,264,0,240.0,500.0,97.0,40 400,0
+65,pallet 23,block,0,60,240.0,500.0,126.0,160 520,0
+65,pallet 34,block,264,60,240.0,500.0,129.0,160 520,0
+65,pallet 37,block,0,574,240.0,500.0,105.5,640 1000,0
+66,pallet 24,block,0,0,240.0,500.0,97.0,40 400,0
+66,pallet 31,block,0,514,240.0,500.0,125.0,640 880,0
+66,pallet 9,block,264,514,240.0,500.0,129.0,640 880,0
+67,pallet 26,block,0,0,240.0,500.0,95.75,40 400,0
+67,pallet 39,block,264,0,240.0,500.0,107.0,40 400,0
+67,pallet 8,block,0,514,240.0,500.0,118.5,640 880,0
+68,pallet 27,block,0,60,240.0,500.0,125.0,160 520,0
+68,Programs/N09/007_zn.nc,block,264,0,24.0,210.0,92.0,40 160,0
+68,Programs/N09/008_zn.nc,block,312,0,24.0,210.0,92.0,40 160,0
+68,Programs/N03/002_zn.nc,block,360,0,160.0,200.0,100.0,40 160,0
+68,Programs/E-Linear/022_xn.nc,block,544,0,30.0,195.0,110.0,40 160,0
+68,Programs/E-Linear/022_xp.nc,block,600,0,30.0,195.0,110.0,40 160,0
+68,Programs/H-Form-press/003_zn.nc,block,0,600,135.0,175.0,90.0,640 760,0
+68,Programs/C-Dry-pattern-bench/006_zn.nc,block,160,615,100.0,160.0,102.0,640 760,0
+68,Programs/E-Storage/002_zn.nc,block,280,574,80.0,130.0,96.0,640,0
+68,Programs/E-Drive/027_zn.nc,block,384,574,42.0,130.0,88.0,640,0
+68,Programs/S-Service-cassette/003_zn.nc,block,448,574,20.0,108.0,96.0,640,0
+68,Programs/N05/005_zn.nc,block,488,574,14.0,100.0,110.0,640,0
+68,Programs/H-Polymer/002_zn.nc,block,528,574,85.0,85.0,90.0,640,0
+68,Programs/C-Offline-controls/004_zn.nc,block,0,815,70.0,80.0,100.0,880,0
+68,Programs/H-Finger-jig/002_zn.nc,block,632,585,20.0,70.0,106.0,640,0
+68,Programs/H-Finger-jig/003_zn.nc,block,96,825,20.0,70.0,106.0,880,0
+68,Programs/A-Datum-press/006_zn.nc,block,136,831,30.0,64.0,104.0,880,0
+68,Programs/A-Datum-press/007_zn.nc,block,192,831,30.0,64.0,104.0,880,0
+68,Programs/A-Lead-comb/041_zn.nc,block,248,847,44.0,48.0,110.0,880,0
+68,Programs/A-Lead-comb/042_zn.nc,block,312,847,44.0,48.0,110.0,880,0
+68,Programs/A-Lead-comb/037_zn.nc,block,376,847,34.0,48.0,110.0,880,0
+68,Programs/E-Storage/033_zn.nc,block,432,855,10.0,40.0,106.0,880,0
+68,Programs/E-Storage/034_zn.nc,block,464,855,10.0,40.0,106.0,880,0
+68,Programs/N08/005_zn.nc,block,496,859,26.0,36.0,91.0,880,0
+69,pallet 36,block,0,60,240.0,500.0,129.0,160 520,0
+69,pallet 38,block,264,0,240.0,500.0,107.0,40 400,0
+69,pallet 41,block,0,574,240.0,500.0,111.5,640 1000,0
+70,pallet 4,block,0,60,240.0,500.0,130.0,160 520,0
+70,pallet 6,block,264,60,240.0,500.0,125.31,160 520,0
+70,pallet 7,block,0,574,240.0,500.0,99.0,640 1000,0
+70,Programs/N02/001_zn.nc,block,264,574,230.0,490.0,8.0,640 1000,0
+71,pallet 40,block,0,0,240.0,500.0,105.5,40 400,0
+71,pallet 43,block,264,0,240.0,500.0,107.0,40 400,0
+72,pallet 42,block,0,60,240.0,500.0,133.0,160 520,0
+73,pallet 44,block,0,0,240.0,500.0,111.0,40 400,0
+74,pallet 45,block,0,0,240.0,500.0,118.0,40 400,0
+75,pallet 46,block,0,0,240.0,500.0,104.0,40 400,0
+76,pallet 48,block,0,60,240.0,500.0,135.0,160 520,0
+76,Outlines/N16_F8_Pressure_servo_housing_h_zp.nc,block,264,7,44.0,48.0,100.0,40,0
+77,pallet 49,block,0,60,240.0,500.0,135.0,160 520,0
+78,Outlines/A-Datum-press_003_o_zn.nc,block,0,0,100.0,380.0,120.0,40 280,0
+78,Outlines/A-Datum-press_003_o_zp.nc,block,120,0,100.0,380.0,120.0,40 280,0
+78,Outlines/J020_A-Service-holder_braked_Y_feed_o_xn.nc,block,240,0,60.0,182.0,120.0,40 160,0
+78,Outlines/L-Dispatch-station_004_o_zp.nc,block,320,25,144.0,150.0,108.0,40 160,0
+78,Outlines/J251_L-Recovery-bench_Y_guided_belt_o_yp.nc,block,488,0,96.0,139.25,92.88,40,0
+78,Outlines/J387_N14_X_motor_o_yp.nc,block,0,411,111.0,124.0,118.0,520,0
+78,Outlines/J378_N10_guided_lift-1_o_xn.nc,block,136,413,74.0,121.8,96.0,520,0
+78,Outlines/J378_N10_guided_lift-1_o_xp.nc,block,232,413,74.0,121.8,96.0,520,0
+78,Outlines/J028_C-Board-production_X_guide_motor_o_yn.nc,block,328,421,96.0,114.0,92.0,520,0
+78,Outlines/J028_C-Board-production_X_guide_motor_o_yp.nc,block,448,421,96.0,114.0,92.0,520,0
+78,Outlines/J447_N18_Lift_drive_outer_o_xp.nc,block,0,549,38.0,108.0,101.0,640,0
+78,Outlines/J152_H-Finishing_Servo_way-1_o_yn.nc,block,64,561,77.5,94.0,101.0,640,0
+78,Outlines/J152_H-Finishing_Servo_way-1_o_yp.nc,block,160,561,77.5,94.0,101.0,640,0
+78,Outlines/J114_E-Metrology_Y_servo_rail_o_xn.nc,block,256,561,68.0,94.0,108.0,640,0
+78,Outlines/J114_E-Metrology_Y_servo_rail_o_xp.nc,block,344,561,68.0,94.0,108.0,640,0
+78,Outlines/J014_A-Regrip-cradle_Y_belt_servo_o_yp.nc,block,432,561,66.5,94.0,104.0,640,0
+78,Outlines/J087_E-Distribution_Servo_guide_-135_o_yn.nc,block,520,561,66.5,94.0,113.0,640,0
+78,Outlines/J090_E-Distribution_Servo_guide_105_o_yn.nc,block,0,681,66.5,94.0,113.0,760,0
+78,Outlines/J241_L-Issue-rack_Y_linear_motor_guide310_o_yp.nc,block,88,681,66.5,94.0,108.0,760,0
+78,Outlines/J161_H-Form-press_Servo_track_o_yn.nc,block,176,681,57.55,94.0,108.0,760,0
+78,Outlines/J247_L-Lot-gate_Servo_linear_guide_o_xn.nc,block,256,682,69.0,93.0,95.0,760,0
+78,Outlines/J162_H-Form-press_Servo_track_o_zp.nc,block,344,683,57.55,92.0,113.0,760,0
+78,Outlines/J027_C-Board-production_X_guide_motor_o_yn.nc,block,424,685,82.0,90.0,99.0,760,0
+78,Outlines/J027_C-Board-production_X_guide_motor_o_yp.nc,block,0,805,82.0,90.0,99.0,880,0
+78,Outlines/J249_L-Recovery-bench_X_belt_axis_o_xp.nc,block,528,693,58.5,82.0,113.0,760,0
+78,Outlines/J111_E-Linear_braked_Z_slide_o_zn.nc,block,104,817,67.0,78.0,101.3,880,0
+78,Outlines/J244_L-Issue-rack_braked_Z_track_o_zn.nc,block,192,821,47.0,74.0,105.55,880,0
+79,Programs/Frame/159_zn.holes,block,0,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/159_zn.holes,block,64,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/160_zn.holes,block,128,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/160_zn.holes,block,192,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/161_zn.holes,block,256,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/161_zn.holes,block,320,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/162_zn.holes,block,384,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/162_zn.holes,block,448,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/163_zn.holes,block,512,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/Frame/163_zn.holes,block,576,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+79,Programs/N11/009_zn.nc,block,640,0,12.0,198.0,100.0,40 160,0
+80,Programs/Frame/164_zn.holes,block,0,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/164_zn.holes,block,64,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/165_zn.holes,block,128,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/165_zn.holes,block,192,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/166_zn.holes,block,256,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/166_zn.holes,block,320,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/167_zn.holes,block,384,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/167_zn.holes,block,448,0,40.0,2992.0,40.0,40 640 1240 1720 2320,0
+80,Programs/Frame/151_xn.holes,block,512,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+80,Outlines/N06_Y2_Y_belt_way-1_rail_h_zn.nc,block,632,0,8.0,636.8,32.0,40 520,0
+81,Programs/Frame/151_xn.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+81,Programs/Frame/151_zn.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+81,Programs/Frame/151_zn.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+81,Programs/Frame/152_xn.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+81,Programs/Frame/152_xn.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+81,Programs/Frame/025_yn.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+82,Programs/Frame/152_xp.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+82,Programs/Frame/152_xp.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+82,Programs/Frame/152_zn.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+82,Programs/Frame/152_zn.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+82,Programs/Frame/153_xn.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+82,Programs/Frame/025_yn.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+83,Programs/Frame/153_xn.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+83,Programs/Frame/153_xp.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+83,Programs/Frame/153_xp.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+83,Programs/Frame/153_zn.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+83,Programs/Frame/153_zn.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+83,Programs/Frame/025_yp.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+84,Programs/Frame/154_xn.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+84,Programs/Frame/154_xn.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+84,Programs/Frame/154_xp.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+84,Programs/Frame/154_xp.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+84,Programs/Frame/154_zn.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+84,Programs/Frame/025_yp.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+85,Programs/Frame/154_zn.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+85,Programs/Frame/155_xn.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+85,Programs/Frame/155_xn.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+85,Programs/Frame/155_xp.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+85,Programs/Frame/155_xp.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+85,Programs/Frame/026_yn.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+86,Programs/Frame/155_zn.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+86,Programs/Frame/155_zn.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+86,Programs/Frame/156_xn.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+86,Programs/Frame/156_xn.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+86,Programs/Frame/156_xp.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+86,Programs/Frame/026_yn.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+87,Programs/Frame/156_xp.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+87,Programs/Frame/156_zn.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+87,Programs/Frame/156_zn.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+87,Programs/Frame/157_xn.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+87,Programs/Frame/157_xn.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+87,Programs/Frame/026_yp.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+88,Programs/Frame/157_xp.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+88,Programs/Frame/157_xp.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+88,Programs/Frame/157_zn.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+88,Programs/Frame/157_zn.holes,block,360,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+88,Programs/Frame/158_xp.holes,block,480,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+88,Programs/Frame/026_yp.holes,block,600,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+89,Programs/Frame/158_xp.holes,block,0,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+89,Programs/Frame/158_zn.holes,block,120,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+89,Programs/Frame/158_zn.holes,block,240,0,100.0,2928.0,100.0,40 640 1240 1720 2320,0
+89,Programs/Frame/027_yn.holes,block,360,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+89,Programs/Frame/027_yn.holes,block,416,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+89,Programs/Frame/027_yp.holes,block,472,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+89,Programs/Frame/027_yp.holes,block,528,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+89,Programs/Frame/028_yn.holes,block,584,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+89,Programs/N01/041_xn.nc,block,640,0,14.0,716.5,40.0,40 640,0
+90,Programs/Frame/028_yn.holes,block,0,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/028_yp.holes,block,56,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/028_yp.holes,block,112,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/029_yn.holes,block,168,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/029_yn.holes,block,224,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/029_yp.holes,block,280,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/029_yp.holes,block,336,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/030_yp.holes,block,392,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/030_yp.holes,block,448,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/031_yn.holes,block,504,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/031_yn.holes,block,560,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+90,Programs/Frame/031_yp.holes,block,616,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/031_yp.holes,block,0,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/032_yp.holes,block,56,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/032_yp.holes,block,112,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/033_yp.holes,block,168,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/033_yp.holes,block,224,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/034_yn.holes,block,280,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/034_yn.holes,block,336,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/035_yn.holes,block,392,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/035_yn.holes,block,448,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/036_yn.holes,block,504,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/036_yn.holes,block,560,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+91,Programs/Frame/037_yn.holes,block,616,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/037_yn.holes,block,0,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/038_yn.holes,block,56,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/038_yn.holes,block,112,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/039_yn.holes,block,168,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/039_yn.holes,block,224,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/040_yn.holes,block,280,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/040_yn.holes,block,336,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/041_yn.holes,block,392,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/041_yn.holes,block,448,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/042_yn.holes,block,504,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/042_yn.holes,block,560,0,30.0,2760.0,30.0,40 640 1240 1720 2320,0
+92,Programs/Frame/172_zn_2.nc,block,616,0,36.0,1630.0,100.0,40 760 1600,0
+93,Programs/Frame/169_xp.nc,block,0,0,100.0,1630.0,36.0,40 760 1600,0
+93,Programs/Frame/169_xp_2.nc,block,120,0,100.0,1630.0,36.0,40 760 1600,0
+93,Programs/Frame/170_xp.nc,block,240,0,100.0,1630.0,26.0,40 760 1600,0
+93,Programs/Frame/170_xp_2.nc,block,360,0,100.0,1630.0,26.0,40 1000 1600,0
+93,Programs/Frame/172_xp.nc,block,480,0,100.0,1630.0,36.0,40 760 1600,0
+93,Programs/Frame/169_zn.nc,block,600,0,36.0,1630.0,100.0,40 760 1600,0
+93,Programs/Frame/393_yp.holes,block,0,1644,100.0,793.0,50.0,1720 2320,0
+93,Programs/Frame/394_yn.holes,block,120,1644,100.0,793.0,50.0,1720 2320,0
+93,Programs/Frame/395_yp.holes,block,240,1644,100.0,793.0,50.0,1720 2320,0
+93,Programs/Frame/396_yn.holes,block,360,1644,100.0,793.0,50.0,1720 2320,0
+93,Programs/Frame/397_yp.holes,block,480,1644,100.0,793.0,50.0,1720 2320,0
+93,Programs/Frame/168_yn.nc,block,600,1644,26.0,790.0,4.0,1720 2320,2
+93,Programs/N06/013_zn.nc,block,648,1705,7.0,30.0,135.0,1720,0
+94,Programs/Frame/172_xp_2.nc,block,0,0,100.0,1630.0,36.0,40 760 1600,0
+94,Programs/Frame/173_xp.nc,block,120,0,100.0,1630.0,26.0,40 760 1600,0
+94,Programs/Frame/173_xp_2.nc,block,240,0,100.0,1630.0,26.0,40 1000 1600,0
+94,Programs/Frame/175_xp.nc,block,360,0,100.0,1630.0,36.0,40 760 1600,0
+94,Programs/Frame/175_xp_2.nc,block,480,0,100.0,1630.0,36.0,40 760 1600,0
+94,Programs/Frame/169_zn_2.nc,block,600,0,36.0,1630.0,100.0,40 760 1600,0
+94,Programs/Frame/398_yn.holes,block,0,1644,100.0,793.0,50.0,1720 2320,0
+94,Programs/Frame/399_yp.holes,block,120,1644,100.0,793.0,50.0,1720 2320,0
+94,Programs/Frame/400_yn.holes,block,240,1644,100.0,793.0,50.0,1720 2320,0
+94,Programs/Frame/401_yp.holes,block,360,1644,100.0,793.0,50.0,1720 2320,0
+94,Programs/Frame/402_yn.holes,block,480,1644,100.0,793.0,50.0,1720 2320,0
+94,Programs/Frame/171_yn.nc,block,600,1644,26.0,790.0,4.0,1720 2320,2
+94,Programs/N06/014_zn.nc,block,648,1705,7.0,30.0,135.0,1720,0
+95,Programs/Frame/176_xp.nc,block,0,0,100.0,1630.0,26.0,40 760 1600,0
+95,Programs/Frame/176_xp_2.nc,block,120,0,100.0,1630.0,26.0,40 1000 1600,0
+95,Programs/Frame/178_xp.nc,block,240,0,100.0,1630.0,36.0,40 760 1600,0
+95,Programs/Frame/178_xp_2.nc,block,360,0,100.0,1630.0,36.0,40 760 1600,0
+95,Programs/Frame/179_xp.nc,block,480,0,100.0,1630.0,26.0,40 760 1600,0
+95,Programs/Frame/172_zn.nc,block,600,0,36.0,1630.0,100.0,40 760 1600,0
+95,Programs/Frame/403_yp.holes,block,0,1644,100.0,793.0,50.0,1720 2320,0
+95,Programs/Frame/404_yn.holes,block,120,1644,100.0,793.0,50.0,1720 2320,0
+95,Programs/Frame/405_yp.holes,block,240,1644,100.0,793.0,50.0,1720 2320,0
+95,Programs/Frame/406_yn.holes,block,360,1644,100.0,793.0,50.0,1720 2320,0
+95,Programs/Frame/407_yp.holes,block,480,1644,100.0,793.0,50.0,1720 2320,0
+95,Programs/Frame/174_yn.nc,block,600,1644,26.0,790.0,4.0,1720 2320,2
+96,Programs/Frame/179_xp_2.nc,block,0,0,100.0,1630.0,26.0,40 1000 1600,0
+96,Programs/Frame/175_zn.nc,block,120,0,36.0,1630.0,100.0,40 760 1600,0
+96,Programs/Frame/175_zn_2.nc,block,176,0,36.0,1630.0,100.0,40 760 1600,0
+96,Programs/Frame/179_zn.nc,block,232,0,26.0,1630.0,100.0,40 760 1600,0
+96,Programs/Frame/179_zn_2.nc,block,280,0,26.0,1630.0,100.0,40 760 1600,0
+96,Programs/N01/045_zn.nc,block,328,0,40.0,1210.0,10.0,40 520 1120,0
+96,Programs/N01/045_zn_2.nc,block,392,0,40.0,1210.0,10.0,400 760 1120,0
+96,Programs/N01/046_zn.nc,block,456,0,40.0,1210.0,10.0,40 520 1120,0
+96,Programs/N01/046_zn_2.nc,block,520,0,40.0,1210.0,10.0,400 760 1120,0
+96,Programs/Frame/412_zn.holes,block,584,0,50.0,1190.0,100.0,40 1120,0
+96,Programs/Frame/408_yn.holes,block,0,1644,100.0,793.0,50.0,1720 2320,0
+96,Programs/Frame/177_yn.nc,block,120,1644,26.0,790.0,4.0,1720 2320,2
+96,Outlines/N17_026_o_zp.nc,block,168,1644,120.0,740.0,26.0,1720 2320,0
+96,Outlines/N01_041_o_zp.nc,block,312,1644,40.0,716.5,22.0,1720 2320,0
+96,Programs/N01/041_zn.nc,block,376,1644,40.0,716.5,14.0,1720 2320,0
+96,Programs/Frame/413_zn.holes,block,440,1644,50.0,670.0,100.0,1720 2200,0
+96,Programs/Frame/420_zn.holes,block,512,1644,50.0,670.0,100.0,1720 2200,0
+96,Programs/Frame/427_zn.holes,block,584,1644,50.0,670.0,100.0,1720 2200,0
+97,Programs/Frame/419_zn.holes,block,0,0,50.0,1190.0,100.0,40 1120,0
+97,Programs/Frame/426_zn.holes,block,72,0,50.0,1190.0,100.0,40 1120,0
+97,Programs/Frame/433_zn.holes,block,144,0,50.0,1190.0,100.0,40 1120,0
+97,Programs/Frame/415_yp.holes,block,216,0,100.0,1100.0,50.0,40 1000,0
+97,Programs/Frame/436_yn.holes,block,336,0,100.0,1100.0,50.0,40 1000,0
+97,Programs/Frame/415_zn.holes,block,456,0,50.0,1100.0,100.0,40 1000,0
+97,Programs/Frame/422_zn.holes,block,528,0,50.0,1100.0,100.0,40 1000,0
+97,Programs/Frame/429_zn.holes,block,600,0,50.0,1100.0,100.0,40 1000,0
+97,Programs/Frame/436_zn.holes,block,0,1204,50.0,1100.0,100.0,1240 2200,0
+97,Programs/Frame/043_zn.holes,block,72,1204,410.0,828.0,22.0,1240 1960,0
+97,Programs/N17/026_zp.nc,block,504,1204,120.0,740.0,26.0,1240 1840,0
+98,Programs/Frame/044_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+98,Programs/Frame/045_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+98,Programs/Frame/057_zn.holes,block,432,0,196.0,828.0,22.0,40 760,0
+98,Programs/Frame/072_zn.holes,block,432,842,196.0,828.0,22.0,880 1600,0
+98,Outlines/N01_042_o_zp.nc,block,0,1684,40.0,668.5,22.0,1720 2320,0
+98,Programs/N18/035_zn.nc,block,64,1684,245.0,620.0,8.0,1720 2200,0
+98,Programs/N12/027_zn.nc,block,328,1684,150.0,600.0,77.0,1720 2200,0
+98,Outlines/feeds_S-Service-cassette_Y1_bar_L_h_zn.nc,block,504,1684,30.0,600.0,20.0,1720 2200,0
+98,Outlines/feeds_S-Service-cassette_Y1_bar_L_h_zp.nc,block,560,1684,30.0,600.0,20.0,1720 2200,0
+98,Outlines/feeds_S-Service-cassette_Y1_bar_R_h_zn.nc,block,616,1684,30.0,600.0,20.0,1720 2200,0
+99,Programs/Frame/046_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+99,Programs/Frame/047_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+99,Outlines/feeds_S-Service-cassette_Y1_bar_R_h_zp.nc,block,432,0,30.0,600.0,20.0,40 520,0
+99,Outlines/N14_Y2_408_linear_motor_rail_h_zp.nc,block,488,0,20.0,596.9,8.0,40 520,0
+99,Outlines/N14_Y2_408_linear_motor_rail_o_zn.nc,block,528,0,20.0,596.9,9.0,40 520,0
+99,Outlines/feeds_A-Regrip-cradle_Y4_bar_h_zn.nc,block,568,0,30.0,580.0,15.0,40 520,0
+99,Outlines/N16_Y3_Y_linear_motor_R_rail_h_zp.nc,block,432,842,32.0,501.8,8.0,880 1240,1
+99,pallet 100,block,0,1684,240.0,500.0,100.0,1720 2080,0
+99,pallet 101,block,264,1684,240.0,500.0,100.0,1720 2080,0
+99,Programs/Frame/731_yp.nc,block,488,842,72.0,469.0,5.0,880 1240,0
+99,Programs/Frame/739_yp.nc,block,528,1684,72.0,469.0,5.0,1720 2080,0
+99,Programs/N13/010_zn.nc,block,584,842,60.0,80.0,5.0,880,0
+99,Outlines/N15_X1_locking_gripper_slider_feed_h_xp.nc,block,624,116,11.5,59.4,125.0,160,0
+100,Programs/Frame/048_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+100,Programs/Frame/049_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+100,pallet 102,block,0,1684,240.0,500.0,100.0,1720 2080,0
+100,pallet 103,block,264,1684,240.0,500.0,100.0,1720 2080,0
+100,Programs/Frame/741_yp.nc,block,432,0,72.0,469.0,5.0,40 400,0
+101,Programs/Frame/050_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+101,Programs/Frame/051_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+101,pallet 104,block,0,1684,240.0,500.0,100.0,1720 2080,0
+101,pallet 105,block,264,1684,240.0,500.0,100.0,1720 2080,0
+102,Programs/Frame/052_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+102,Programs/Frame/053_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+102,pallet 106,block,0,1684,240.0,500.0,100.0,1720 2080,0
+102,pallet 107,block,264,1684,240.0,500.0,100.0,1720 2080,0
+103,Programs/Frame/054_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+103,Programs/Frame/055_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+103,pallet 108,block,0,1684,240.0,500.0,100.0,1720 2080,0
+103,pallet 109,block,264,1684,240.0,500.0,100.0,1720 2080,0
+104,Programs/Frame/056_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+104,Programs/Frame/058_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+104,pallet 110,block,0,1684,240.0,500.0,100.0,1720 2080,0
+104,pallet 111,block,264,1684,240.0,500.0,100.0,1720 2080,0
+105,Programs/Frame/059_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+105,Programs/Frame/060_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+105,pallet 112,block,0,1684,240.0,500.0,100.0,1720 2080,0
+105,pallet 113,block,264,1684,240.0,500.0,100.0,1720 2080,0
+106,Programs/Frame/061_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+106,Programs/Frame/062_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+106,pallet 114,block,0,1684,240.0,500.0,100.0,1720 2080,0
+106,pallet 115,block,264,1684,240.0,500.0,100.0,1720 2080,0
+107,Programs/Frame/063_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+107,Programs/Frame/064_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+107,pallet 116,block,0,1684,240.0,500.0,100.0,1720 2080,0
+107,pallet 117,block,264,1684,240.0,500.0,100.0,1720 2080,0
+108,Programs/Frame/065_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+108,Programs/Frame/066_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+108,pallet 118,block,0,1684,240.0,500.0,100.0,1720 2080,0
+108,pallet 119,block,264,1684,240.0,500.0,100.0,1720 2080,0
+109,Programs/Frame/067_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+109,Programs/Frame/068_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+109,pallet 120,block,0,1684,240.0,500.0,100.0,1720 2080,0
+109,pallet 121,block,264,1684,240.0,500.0,100.0,1720 2080,0
+110,Programs/Frame/069_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+110,Programs/Frame/070_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+110,pallet 122,block,0,1684,240.0,500.0,100.0,1720 2080,0
+110,pallet 123,block,264,1684,240.0,500.0,100.0,1720 2080,0
+111,Programs/Frame/071_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+111,Programs/Frame/103_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+111,Programs/N17/026_yn.nc,block,432,0,26.0,740.0,120.0,40 640,0
+111,Programs/N17/026_yp.nc,block,480,0,26.0,740.0,120.0,40 640,0
+111,Programs/N01/041_xp.nc,block,528,0,14.0,716.5,40.0,40 640,0
+111,Programs/Frame/434_zn.holes,block,568,0,50.0,670.0,100.0,40 640,0
+111,Programs/N01/042_zn.nc,block,432,842,40.0,668.5,14.0,880 1480,0
+111,Programs/N01/042_xn.nc,block,640,0,14.0,668.5,40.0,40 640,0
+111,Programs/N01/042_xp.nc,block,496,842,14.0,668.5,40.0,880 1480,0
+111,Programs/Frame/409_zn.holes,block,536,842,50.0,660.0,100.0,880 1480,0
+111,Programs/Frame/410_zn.holes,block,0,1684,50.0,660.0,100.0,1720 2320,0
+111,Programs/Frame/423_zn.holes,block,72,1684,50.0,660.0,100.0,1720 2320,0
+111,Programs/Frame/424_zn.holes,block,144,1684,50.0,660.0,100.0,1720 2320,0
+111,Programs/Frame/430_zn.holes,block,216,1684,50.0,660.0,100.0,1720 2320,0
+111,Outlines/N06_Y2_Y_belt_way-1_rail_h_xn.nc,block,608,842,32.0,636.8,8.0,880 1360,1
+111,Outlines/N06_Y2_Y_belt_way1_rail_h_xp.nc,block,288,1684,32.0,636.8,8.0,1720 2200,0
+111,Outlines/N06_Y2_Y_belt_way-1_rail_h_zp.nc,block,344,1684,8.0,636.8,32.0,1720 2200,0
+111,Outlines/N06_Y2_Y_belt_way1_rail_h_zp.nc,block,376,1684,8.0,636.8,32.0,1720 2200,0
+111,Outlines/N14_Y2_-408_linear_motor_rail_h_zn.nc,block,408,1684,27.0,633.4,8.0,1720 2200,1
+111,Programs/N18/051_zn.nc,block,456,1684,190.0,620.0,8.0,1720 2200,0
+112,Programs/Frame/112_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+112,Programs/Frame/127_zn.holes,block,0,842,410.0,828.0,22.0,880 1600,0
+112,Programs/N18/052_zn.nc,block,0,1684,580.0,620.0,8.0,1720 2200,0
+112,Outlines/N14_Y2_408_linear_motor_rail_h_zn.nc,block,432,0,20.0,596.9,8.0,40 520,0
+112,Outlines/feeds_A-Regrip-cradle_Y4_bar_h_zp.nc,block,472,0,30.0,580.0,15.0,40 520,0
+112,Programs/Frame/411_zn.holes,block,528,0,50.0,550.0,100.0,40 520,0
+112,Programs/Frame/418_zn.holes,block,600,0,50.0,550.0,100.0,40 520,0
+112,Programs/Frame/425_zn.holes,block,432,842,50.0,550.0,100.0,880 1360,0
+112,Programs/Frame/432_zn.holes,block,504,842,50.0,550.0,100.0,880 1360,0
+112,Programs/L-Recovery-bench/024_zp.nc,block,576,851,20.0,44.0,118.0,880,0
+113,Programs/Frame/136_zn.holes,block,0,0,410.0,828.0,22.0,40 760,0
+113,Programs/N18/052_zn_2.nc,block,0,842,580.0,620.0,8.0,880 1360,0
+113,Outlines/N16_Y3_Y_linear_motor_R_rail_h_zn.nc,block,432,0,32.0,501.8,8.0,40 400,1
+113,pallet 124,block,0,1476,240.0,500.0,100.0,1600 1960,0
+113,pallet 125,block,264,1476,240.0,500.0,100.0,1600 1960,0
+113,Programs/Frame/187_zn.holes,block,0,1990,430.0,440.0,5.0,2080 2320,0
+113,Programs/N03/027_zn.nc,block,488,19,28.0,36.0,118.0,40,0
+114,pallet 126,block,0,0,240.0,500.0,100.0,40 400,0
+114,pallet 127,block,264,0,240.0,500.0,100.0,40 400,0
+114,pallet 128,block,0,514,240.0,500.0,100.0,640 880,0
+114,Programs/Frame/199_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+114,Programs/Frame/202_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+114,Programs/Frame/205_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+114,Programs/N09/010_zn.nc,block,264,514,232.0,356.0,12.0,640 760,0
+114,Programs/N18/018_xn.nc,block,528,3,35.0,200.0,3.0,40 160,0
+115,pallet 129,block,0,0,240.0,500.0,100.0,40 400,0
+115,pallet 130,block,264,0,240.0,500.0,100.0,40 400,0
+115,pallet 131,block,0,514,240.0,500.0,100.0,640 880,0
+115,Programs/Frame/208_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+115,Programs/Frame/211_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+115,Programs/Frame/214_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+116,pallet 132,block,0,0,240.0,500.0,100.0,40 400,0
+116,pallet 133,block,264,0,240.0,500.0,100.0,40 400,0
+116,pallet 134,block,0,514,240.0,500.0,100.0,640 880,0
+116,Programs/Frame/217_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+116,Programs/Frame/220_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+116,Programs/Frame/223_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+117,pallet 135,block,0,0,240.0,500.0,100.0,40 400,0
+117,pallet 136,block,264,0,240.0,500.0,100.0,40 400,0
+117,pallet 137,block,0,514,240.0,500.0,100.0,640 880,0
+117,Programs/Frame/226_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+117,Programs/Frame/229_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+117,Programs/Frame/232_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+118,pallet 138,block,0,60,240.0,500.0,125.0,160 520,0
+118,pallet 142,block,264,60,240.0,500.0,131.0,160 520,0
+118,pallet 147,block,0,574,240.0,500.0,130.0,640 1000,0
+118,Programs/Frame/190_zn.holes,block,0,1088,430.0,440.0,5.0,1120 1480,0
+118,Programs/Frame/193_zn.holes,block,0,1542,430.0,440.0,5.0,1600 1960,0
+118,Programs/Frame/196_zn.holes,block,0,1996,430.0,440.0,5.0,2080 2320,1
+118,Programs/C-Board-production/007_zp.nc,block,264,574,232.0,356.0,12.0,640 880,0
+119,pallet 150,block,0,0,240.0,500.0,61.0,40 400,0
+119,pallet 152,block,264,0,240.0,500.0,65.0,40 400,0
+119,pallet 28,block,0,514,240.0,500.0,73.0,640 880,0
+119,Programs/C-Board-production/007_zn.nc,block,264,514,232.0,356.0,12.0,640 760,0
+120,pallet 35,block,0,0,240.0,500.0,45.0,40 400,0
+120,pallet 50,block,264,0,240.0,500.0,110.0,40 400,0
+120,pallet 51,block,0,514,240.0,500.0,100.0,640 880,0
+120,Programs/Frame/235_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+120,Programs/Frame/238_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+120,Programs/Frame/241_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+120,Programs/C-Passive-scanner/004_zn.nc,block,264,514,232.0,356.0,12.0,640 760,0
+121,pallet 52,block,0,0,240.0,500.0,100.0,40 400,0
+121,pallet 53,block,264,0,240.0,500.0,100.0,40 400,0
+121,pallet 54,block,0,514,240.0,500.0,100.0,640 880,0
+121,Programs/Frame/244_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+121,Programs/Frame/247_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+121,Programs/Frame/250_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+122,pallet 55,block,0,0,240.0,500.0,100.0,40 400,0
+122,pallet 56,block,264,0,240.0,500.0,100.0,40 400,0
+122,pallet 57,block,0,514,240.0,500.0,100.0,640 880,0
+122,Programs/Frame/253_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+122,Programs/Frame/256_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+122,Programs/Frame/259_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+123,pallet 58,block,0,0,240.0,500.0,100.0,40 400,0
+123,pallet 59,block,264,0,240.0,500.0,100.0,40 400,0
+123,pallet 60,block,0,514,240.0,500.0,100.0,640 880,0
+123,Programs/Frame/262_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+123,Programs/Frame/265_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+123,Programs/Frame/268_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+124,pallet 61,block,0,0,240.0,500.0,100.0,40 400,0
+124,pallet 62,block,264,0,240.0,500.0,100.0,40 400,0
+124,pallet 63,block,0,514,240.0,500.0,100.0,640 880,0
+124,Programs/Frame/271_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+124,Programs/Frame/274_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+124,Programs/Frame/277_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+125,pallet 64,block,0,0,240.0,500.0,100.0,40 400,0
+125,pallet 65,block,264,0,240.0,500.0,100.0,40 400,0
+125,pallet 66,block,0,514,240.0,500.0,100.0,640 880,0
+125,Programs/Frame/280_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+125,Programs/Frame/283_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+125,Programs/Frame/286_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+126,pallet 67,block,0,0,240.0,500.0,100.0,40 400,0
+126,pallet 68,block,264,0,240.0,500.0,100.0,40 400,0
+126,pallet 69,block,0,514,240.0,500.0,100.0,640 880,0
+126,Programs/Frame/289_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+126,Programs/Frame/292_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+126,Programs/Frame/295_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+127,pallet 70,block,0,0,240.0,500.0,100.0,40 400,0
+127,pallet 71,block,264,0,240.0,500.0,100.0,40 400,0
+127,pallet 72,block,0,514,240.0,500.0,100.0,640 880,0
+127,Programs/Frame/298_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+127,Programs/Frame/301_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+127,Programs/Frame/304_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+128,pallet 73,block,0,0,240.0,500.0,100.0,40 400,0
+128,pallet 74,block,264,0,240.0,500.0,100.0,40 400,0
+128,pallet 75,block,0,514,240.0,500.0,100.0,640 880,0
+128,Programs/Frame/307_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+128,Programs/Frame/310_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+128,Programs/Frame/313_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+129,pallet 76,block,0,0,240.0,500.0,100.0,40 400,0
+129,pallet 77,block,264,0,240.0,500.0,100.0,40 400,0
+129,pallet 78,block,0,514,240.0,500.0,100.0,640 880,0
+129,Programs/Frame/316_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+129,Programs/Frame/319_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+129,Programs/Frame/322_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+130,pallet 79,block,0,0,240.0,500.0,100.0,40 400,0
+130,pallet 80,block,264,0,240.0,500.0,100.0,40 400,0
+130,pallet 81,block,0,514,240.0,500.0,100.0,640 880,0
+130,Programs/Frame/325_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+130,Programs/Frame/328_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+130,Programs/Frame/331_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+131,pallet 82,block,0,0,240.0,500.0,100.0,40 400,0
+131,pallet 83,block,264,0,240.0,500.0,100.0,40 400,0
+131,pallet 84,block,0,514,240.0,500.0,100.0,640 880,0
+131,Programs/Frame/334_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+131,Programs/Frame/337_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+131,Programs/Frame/340_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+132,pallet 85,block,0,0,240.0,500.0,100.0,40 400,0
+132,pallet 86,block,264,0,240.0,500.0,100.0,40 400,0
+132,pallet 87,block,0,514,240.0,500.0,100.0,640 880,0
+132,Programs/Frame/343_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+132,Programs/Frame/346_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+132,Programs/Frame/349_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+133,pallet 88,block,0,0,240.0,500.0,100.0,40 400,0
+133,pallet 89,block,264,0,240.0,500.0,100.0,40 400,0
+133,pallet 90,block,0,514,240.0,500.0,100.0,640 880,0
+133,Programs/Frame/352_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+133,Programs/Frame/355_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+133,Programs/Frame/358_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+134,pallet 91,block,0,0,240.0,500.0,100.0,40 400,0
+134,pallet 92,block,264,0,240.0,500.0,100.0,40 400,0
+134,pallet 93,block,0,514,240.0,500.0,100.0,640 880,0
+134,Programs/Frame/361_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+134,Programs/Frame/364_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+134,Programs/Frame/367_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+135,pallet 94,block,0,0,240.0,500.0,100.0,40 400,0
+135,pallet 95,block,264,0,240.0,500.0,100.0,40 400,0
+135,pallet 96,block,0,514,240.0,500.0,100.0,640 880,0
+135,Programs/Frame/370_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+135,Programs/Frame/373_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+135,Programs/Frame/376_zn.holes,block,0,1936,430.0,440.0,5.0,1960 2320,0
+136,pallet 97,block,0,0,240.0,500.0,100.0,40 400,0
+136,pallet 98,block,264,0,240.0,500.0,100.0,40 400,0
+136,pallet 99,block,0,514,240.0,500.0,100.0,640 880,0
+136,Programs/Frame/379_zn.holes,block,0,1028,430.0,440.0,5.0,1120 1360,0
+136,Programs/Frame/382_zn.holes,block,0,1482,430.0,440.0,5.0,1600 1840,1
+137,Programs/N05/041_zp.nc,vice,0,0,150.0,330.0,4.0,,0
+137,Outlines/E-Storage_X1_Insulation_slide_housing_o_xn.nc,vice,216,0,125.0,330.0,65.0,,0
+138,Outlines/E-Storage_X1_Insulation_slide_housing_o_xp.nc,vice,0,0,125.0,330.0,65.0,,0
+138,Outlines/H-Assembly-jig_X1_end_guide_housing_o_xp.nc,vice,192,0,125.0,330.0,56.0,,0
+139,Outlines/H-Finger-jig_X1_return_actuator-1_housing_h_zn.nc,vice,0,0,125.0,330.0,45.0,,0
+139,Outlines/H-Finger-jig_X2_return_actuator1_housing_h_zn.nc,vice,192,0,125.0,330.0,45.0,,0
+140,Outlines/H-Finger-jig_X2_return_actuator1_housing_o_xp.nc,vice,0,0,125.0,330.0,34.0,,0
+140,Outlines/J041_C-Dry-pattern-bench_linear_stage_o_xp.nc,vice,192,0,125.0,330.0,48.38,,0
+141,Outlines/J048_C-Forge-verification_Y_servo_-145_o_xp.nc,vice,0,0,125.0,330.0,42.0,,0
+141,Outlines/J064_C-Offline-controls_Braked_vertical_guide_o_zp.nc,vice,192,0,125.0,330.0,48.38,,0
+142,Outlines/J134_H-Assembly-jig_linear_motor_h_xn.nc,vice,0,0,125.0,330.0,5.0,,0
+142,Outlines/J285_N03_brakedZ_o_xp.nc,vice,192,0,125.0,330.0,53.0,,0
+143,Outlines/J285_N03_brakedZ_o_yp.nc,vice,0,0,125.0,330.0,48.0,,0
+143,Outlines/J296_N04_encoded_belt_brake_h_xn.nc,vice,192,0,125.0,330.0,4.0,,0
+144,Outlines/J309_N06_Y_belt_way-1_o_zp.nc,vice,0,0,125.0,330.0,75.0,,0
+144,Outlines/J407_N15_belt_axis_o_xn.nc,vice,192,0,125.0,330.0,99.5,,0
+145,Outlines/J493_S-Service-cassette_BrakeLift_h_zn.nc,vice,0,0,125.0,330.0,4.55,,0
+145,Outlines/N04_X2_X_cam_box_housing_o_zn.nc,vice,192,0,125.0,330.0,94.0,,0
+146,Outlines/N08_Z4_Z_servo_housing_o_zp.nc,vice,0,0,125.0,330.0,110.0,,0
+146,Outlines/N13_X1_Index_actuator_housing_o_xn.nc,vice,192,0,125.0,330.0,56.0,,0
+147,Outlines/N13_X1_Index_actuator_housing_o_xp.nc,vice,0,0,125.0,330.0,56.0,,0
+147,Outlines/N13_X1_Index_actuator_housing_o_zn.nc,vice,192,0,125.0,330.0,40.0,,0
+148,Outlines/N16_F8_Pressure_servo_housing_o_zp.nc,vice,0,0,125.0,330.0,100.0,,0
+148,Outlines/N19_Z4_Cascade_0_0_rail_h_zn.nc,vice,0,344,125.0,330.0,120.9,,0
+149,Outlines/feeds_N17_X1_belt_clamp_h_zp.nc,vice,0,0,125.0,330.0,5.4,,0
+149,Outlines/units_A-Service-holder_R7_jaw-1_body_o_zp.nc,vice,192,0,125.0,330.0,51.0,,0
+150,Outlines/units_A-Service-holder_R7_jaw1_body_o_zp.nc,vice,0,0,125.0,330.0,51.0,,0
+150,Programs/C-Board-production/008_xn.nc,vice,0,344,125.0,330.0,132.0,,0
+151,Programs/C-Board-production/008_xp.nc,vice,0,60,125.0,330.0,132.0,,0
+151,Programs/C-Board-production/009_xn.nc,vice,192,60,125.0,330.0,132.0,,0
+152,Programs/C-Board-production/009_xp.nc,vice,0,60,125.0,330.0,132.0,,0
+152,Programs/C-Passive-scanner/005_xn.nc,vice,192,60,125.0,330.0,132.0,,0
+153,Programs/C-Passive-scanner/005_xp.nc,vice,0,60,125.0,330.0,132.0,,0
+153,Programs/C-Passive-scanner/006_xn.nc,vice,192,60,125.0,330.0,132.0,,0
+154,Programs/C-Passive-scanner/006_xp.nc,vice,0,60,125.0,330.0,132.0,,0
+154,Programs/C-Receiver-adapter/007_zn.nc,vice,192,0,125.0,330.0,24.0,,0
+155,Programs/E-Drive/020_zn.nc,vice,0,60,125.0,330.0,132.0,,0
+155,Programs/H-Mill-drill/014_yp.nc,vice,192,60,125.0,330.0,130.0,,0
+156,Programs/H-Mill-drill/015_yp.nc,vice,0,60,125.0,330.0,130.0,,0
+156,Programs/H-Mill-drill/016_yp.nc,vice,192,60,125.0,330.0,130.0,,0
+157,Programs/H-Mill-drill/017_yp.nc,vice,0,60,125.0,330.0,130.0,,0
+157,Programs/H-Mill-drill/018_yp.nc,vice,192,60,125.0,330.0,130.0,,0
+158,Programs/L-Dispatch-station/006_xn.nc,vice,0,60,125.0,330.0,128.0,,0
+158,Programs/L-Dispatch-station/006_xp.nc,vice,192,60,125.0,330.0,128.0,,0
+159,Programs/L-Dispatch-station/007_xn.nc,vice,0,60,125.0,330.0,128.0,,0
+159,Programs/L-Dispatch-station/007_xp.nc,vice,192,60,125.0,330.0,128.0,,0
+160,Programs/N08/021_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+160,Programs/N08/021_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+161,Programs/N08/022_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+161,Programs/N08/022_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+162,Programs/N09/011_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+162,Programs/N09/011_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+163,Programs/N09/012_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+163,Programs/N09/012_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+164,Programs/N10/020_zp.nc,vice,0,0,125.0,330.0,5.0,,0
+164,Programs/N10/021_zp.nc,vice,192,0,125.0,330.0,5.0,,0
+165,Programs/N10/025_zp.nc,vice,0,0,125.0,330.0,5.0,,0
+165,Programs/N11/025_zp.nc,vice,192,0,125.0,330.0,68.0,,0
+166,Programs/N16/013_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+166,Programs/N16/013_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+167,Programs/N16/014_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+167,Programs/N16/014_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+168,Programs/N18/041_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+168,Programs/N18/041_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+169,Programs/N18/042_xn.nc,vice,0,60,125.0,330.0,132.0,,0
+169,Programs/N18/042_xp.nc,vice,192,60,125.0,330.0,132.0,,0
+170,Outlines/J227_H-Turning_Guided_electric_lift_h_xp.nc,vice,0,0,125.0,330.0,18.0,,0
+170,Outlines/own_N16_R7_strap_1_h_zn.nc,vice,192,0,125.0,330.0,4.2,,0
+171,Outlines/own_N16_R7_strap_2_h_zn.nc,vice,0,0,125.0,330.0,4.2,,0
+171,Programs/C-Offline-controls/010_zn.nc,vice,192,0,125.0,330.0,4.0,,0
+172,Programs/E-Linear/004_zn.nc,vice,0,0,125.0,330.0,5.0,,0
+172,Programs/E-Storage/018_zn.nc,vice,192,0,125.0,330.0,6.0,,0
+173,Programs/E-Storage/019_zn.nc,vice,0,0,125.0,330.0,6.0,,0
+173,Programs/H-Polymer/019_zp.nc,vice,192,0,125.0,330.0,120.0,,0
+174,Programs/N03/026_zn.nc,vice,0,0,125.0,330.0,117.0,,0
+174,Programs/N04/018_zn.nc,vice,192,0,125.0,330.0,4.0,,0
+175,Programs/N04/019_zn.nc,vice,0,0,125.0,330.0,4.0,,0
+175,Programs/N04/020_zn.nc,vice,192,0,125.0,330.0,4.0,,0
+176,Programs/N15/011_yp.nc,vice,0,0,125.0,330.0,4.5,,0
+176,Programs/S-Service-cassette/012_zn.nc,vice,192,0,125.0,330.0,6.0,,0
+177,Programs/N04/027_zn.nc+Programs/N04/027_zp.nc,block,0,0,60.0,390.0,40.0,102 342,0
+177,Programs/N19/001_zn.nc+Programs/N19/001_zp.nc,block,80,0,350.0,342.0,40.0,102 222,0
+177,Programs/N19/002_zn.nc+Programs/N19/002_zp.nc,block,0,582,350.0,342.0,40.0,702 822,0
+177,Programs/N07/039_zn.nc+Programs/N07/039_zp.nc,block,456,0,70.0,342.0,46.0,102 222,0
+177,Programs/L-Issue-rack/014_zn.nc,block,552,0,40.0,338.0,40.0,102 222,0
+177,Programs/L-Issue-rack/015_zn.nc+Programs/L-Issue-rack/015_zp.nc,block,376,582,40.0,338.0,40.0,702 822,0
+177,Programs/L-Issue-rack/016_zn.nc+Programs/L-Issue-rack/016_zp.nc,block,440,582,40.0,338.0,40.0,702 822,0
+177,Programs/L-Issue-rack/017_zn.nc+Programs/L-Issue-rack/017_zp.nc,block,504,582,40.0,338.0,40.0,702 822,0
+177,Programs/N03/029_xn.nc+Programs/N03/029_xp.nc,block,0,1116,45.0,334.0,38.0,1182 1422,0
+177,Programs/L-Lot-gate/008_yn.nc,block,64,1116,105.0,330.0,6.0,1182 1422,0
+177,Programs/N08/049_zn.nc+Programs/N08/049_zp.nc,block,192,1116,40.0,310.0,40.0,1182 1302,0
+177,Programs/N08/050_zn.nc+Programs/N08/050_zp.nc,block,256,1116,40.0,310.0,40.0,1182 1302,0
+177,Programs/N08/051_zn.nc+Programs/N08/051_zp.nc,block,320,1116,40.0,310.0,40.0,1182 1302,0
+177,Programs/N08/052_zn.nc+Programs/N08/052_zp.nc,block,384,1116,40.0,310.0,40.0,1182 1302,0
+177,Outlines/J276_N01_linear_motor1_h_yn.nc,block,448,1116,48.5,309.0,18.0,1182 1302,0
+177,Programs/N14/003_zn.nc,block,520,1116,60.0,294.0,56.0,1182 1302,0
+177,Programs/A-Lead-comb/043_xn.nc+Programs/A-Lead-comb/043_xp.nc,block,568,582,32.0,284.0,14.0,702 822,0
+178,Programs/S-Service-cassette/019_xn.nc+Programs/S-Service-cassette/019_xp.nc,block,0,0,120.0,300.0,20.0,102 222,0
+178,Programs/N14/039_zn.nc+Programs/N14/039_zp.nc,block,144,0,48.0,294.0,32.0,102 222,0
+178,Programs/N14/040_zn.nc+Programs/N14/040_zp.nc,block,216,0,48.0,294.0,32.0,102 222,0
+178,Programs/N14/041_zn.nc+Programs/N14/041_zp.nc,block,288,0,48.0,294.0,32.0,102 222,0
+178,Programs/N14/042_zn.nc+Programs/N14/042_zp.nc,block,360,0,48.0,294.0,32.0,102 222,0
+178,Programs/N04/029_yn.nc,block,432,0,40.0,290.0,12.0,102 222,0
+178,Programs/E-Harness/035_xn.nc+Programs/E-Harness/035_xp.nc,block,496,0,32.0,284.0,14.0,102 222,0
+178,Programs/N01/036_zp.nc,block,552,0,29.24,250.0,12.0,102 222,0
+178,Programs/N01/037_zp.nc,block,0,492,29.24,250.0,12.0,582 702,0
+178,Programs/N01/038_zp.nc,block,48,492,29.24,250.0,12.0,582 702,0
+178,Programs/N01/039_zp.nc,block,96,492,29.24,250.0,12.0,582 702,0
+178,Programs/N09/049_xn.nc+Programs/N09/049_xp.nc,block,0,949,540.0,248.0,14.0,1062 1182,0
+178,Programs/N09/035_zn.nc,block,144,492,25.0,245.0,18.0,582 702,0
+178,Programs/N16/028_yp.nc+Programs/N16/028_zn.nc,block,192,492,179.88,240.0,20.0,582 702,0
+178,Programs/N16/029_yp.nc+Programs/N16/029_zn.nc,block,392,492,179.88,240.0,20.0,582 702,0
+178,Programs/N04/026_zn.nc+Programs/N04/026_zp.nc,block,0,1389,100.0,240.0,35.0,1422 1542,0
+178,Programs/S-Utility-witness/003_yp.nc,block,120,1389,90.0,240.0,16.0,1422 1542,0
+178,Programs/N19/041_zp.nc,block,560,963,39.1,234.0,32.3,1062 1182,0
+178,Programs/N19/042_zp.nc,block,232,1389,39.1,234.0,32.3,1422 1542,0
+178,Programs/N19/043_zp.nc,block,296,1389,39.1,234.0,32.3,1422 1542,0
+178,Programs/N19/044_zp.nc,block,360,1389,39.1,234.0,32.3,1422 1542,0
+178,Programs/N10/024_yn.nc,block,424,1389,20.0,224.0,18.0,1422 1542,0
+178,Outlines/J141_H-Datum-fixture_Servo_rail_h_yn.nc,block,464,1389,110.0,223.0,48.0,1422 1542,0
+179,Programs/N16/049_xn.nc+Programs/N16/049_xp.nc,block,0,7,540.0,230.0,14.0,102 222,0
+179,Programs/E-Winder/030_zn.nc,block,0,429,60.0,220.0,45.0,462 582,0
+179,Programs/N19/037_zp.nc,block,80,429,48.0,217.0,12.0,462 582,0
+179,Programs/N19/038_zp.nc,block,152,429,48.0,217.0,12.0,462 582,0
+179,Programs/N19/039_zp.nc,block,224,429,48.0,217.0,12.0,462 582,0
+179,Programs/N19/040_zp.nc,block,296,429,48.0,217.0,12.0,462 582,0
+179,Programs/N08/002_yp.nc,block,368,429,192.0,211.0,15.0,462 582,0
+179,Outlines/feeds_N08_F6_grooved_plate_h_xn.nc+Outlines/feeds_N08_F6_grooved_plate_h_xp.nc,block,0,885,160.0,192.0,14.5,942 1062,0
+179,Programs/C-Dry-pattern-bench/007_xp.nc,block,184,887,210.0,190.0,10.0,942 1062,0
+179,Programs/N02/013_xn.nc+Programs/N02/013_xp.nc,block,560,51,28.0,186.0,12.0,102 222,0
+179,Programs/N01/023_yn.nc+Programs/N01/023_yp.nc,block,416,893,86.0,184.0,28.0,942 1062,0
+179,Programs/N04/011_yn.nc,block,0,1269,230.0,183.0,6.0,1302 1422,0
+179,Outlines/J335_N07_shear_drive_h_zp.nc,block,256,1269,102.1,182.0,40.0,1302 1422,0
+179,Programs/H-Mill-drill/013_xn.nc+Programs/H-Mill-drill/013_xp.nc,block,384,1269,130.0,180.0,20.0,1302 1422,0
+179,Outlines/H170_N15_feed_NC_valve_h_zn.nc+Outlines/H170_N15_feed_NC_valve_h_zp.nc,block,528,897,48.0,180.0,28.0,942 1062,0
+179,Outlines/H172_N15_return_NC_valve_h_zn.nc+Outlines/H172_N15_return_NC_valve_h_zp.nc,block,536,1269,48.0,180.0,28.0,1302 1422,0
+180,Programs/N08/003_yp.nc,block,0,61,192.0,176.0,75.0,102 222,0
+180,Programs/C-Passive-scanner/012_zn.nc,block,216,67,110.0,170.0,30.0,102 222,0
+180,Programs/C-Passive-scanner/013_zn.nc,block,352,67,110.0,170.0,30.0,102 222,0
+180,Outlines/J220_H-Stock-saw_Z_screw_column_h_zp.nc,block,488,67,85.75,170.0,71.5,102 222,0
+180,Outlines/N01_X2_jaw_drive-1_rail_h_xp.nc,block,0,429,20.0,169.9,8.0,462 582,0
+180,Programs/H-Mill-drill/005_yn.nc+Programs/H-Mill-drill/005_yp.nc,block,40,429,430.0,168.0,12.0,462 582,0
+180,Programs/H-Mill-drill/008_yn.nc,block,0,790.9,266.0,168.0,20.0,822 942,0
+180,Programs/H-Form-press/019_zn.nc,block,0,1156.9,550.0,160.0,45.0,1182 1302,0
+180,Programs/C-Dry-pattern-bench/008_xn.nc+Programs/C-Dry-pattern-bench/008_xp.nc,block,496,437,70.0,160.0,70.0,462 582,0
+180,Programs/C-Dry-pattern-bench/027_xn.nc+Programs/C-Dry-pattern-bench/027_xp.nc,block,288,796.9,60.0,160.0,60.0,822 942,0
+180,Programs/E-Storage/023_xn.nc,block,368,796.9,60.0,160.0,16.0,822 942,0
+180,Outlines/J494_S-Service-cassette_BrakeLift_h_zn.nc,block,448,803.9,48.0,153.0,44.0,822 942,0
+180,Outlines/C-Forge-verification_Y2_Y_servo_-145_rail_h_yp.nc,block,520,805.9,20.0,150.9,8.0,822 942,0
+180,Outlines/C-Forge-verification_Y2_Y_servo_115_rail_h_yn.nc+Outlines/C-Forge-verification_Y2_Y_servo_115_rail_h_yp.nc,block,560,805.9,20.0,150.9,8.0,822 942,0
+180,Outlines/C-Dry-pattern-bench_Z2_clamp_slide-110_housing_h_zn.nc+Outlines/C-Dry-pattern-bench_Z2_clamp_slide-110_housing_h_zp.nc,block,576,1166.9,18.0,150.0,10.0,1182 1302,0
+181,Programs/H-Mill-drill/031_yn.nc+Programs/H-Mill-drill/031_yp.nc,block,0,85,101.0,152.0,72.0,102 222,0
+181,Programs/N01/033_zn.nc,block,120,87,148.0,150.0,12.0,102 222,0
+181,Programs/N01/034_zn.nc,block,288,87,148.0,150.0,12.0,102 222,0
+181,Outlines/C-Dry-pattern-bench_Z2_clamp_slide100_housing_h_zn.nc+Outlines/C-Dry-pattern-bench_Z2_clamp_slide100_housing_h_zp.nc,block,456,87,18.0,150.0,10.0,102 222,0
+181,Programs/N07/042_zp.nc,block,496,0,60.0,148.0,30.0,102,0
+181,Outlines/H-Turning_Z4_Guided_electric_lift_rail_h_zp.nc,block,576,0,20.0,146.9,8.0,102,0
+181,Outlines/J475_S-Dry-exchange_entry_slide_h_xn.nc,block,0,429,97.0,142.5,63.0,462,0
+181,Outlines/J478_S-Dry-exchange_exit_slide_h_xn.nc,block,120,429,97.0,142.5,63.0,462,0
+181,Programs/H-Form-press/020_yp.nc,block,240,429,91.0,142.0,31.0,462,0
+181,Outlines/J017_A-Regrip-cradle_Z_braked_screw_h_zn.nc+Outlines/J017_A-Regrip-cradle_Z_braked_screw_h_zp.nc,block,352,429,84.75,142.0,58.75,462,0
+181,Outlines/N19_Z3_Cascade_1_0_rail_h_zn.nc,block,456,429,20.0,141.9,8.0,462,0
+181,Programs/H-Form-press/035_yp.nc,block,0,763.5,180.0,140.0,30.0,822,0
+181,Programs/L-Lot-gate/007_xn.nc,block,496,429,50.0,140.0,6.0,462,0
+181,Outlines/J239_L-Issue-rack_Y_linear_motor_guide-350_h_yn.nc,block,200,763.5,84.0,138.0,48.0,822,0
+181,Outlines/J367_N10_servo_rail-1_h_yn.nc,block,304,763.5,70.1,136.95,60.0,822,0
+181,Outlines/C-Dry-pattern-bench_X1_linear_stage_rail_h_xn.nc,block,568,429,20.0,136.9,8.0,462,0
+181,Outlines/C-Offline-controls_Z2_Braked_vertical_guide_rail_h_zn.nc,block,400,763.5,20.0,136.9,8.0,822,0
+181,Programs/N05/009_zn.nc,block,0,1095.5,320.0,136.0,14.0,1182,0
+182,Programs/Frame/025_zn.holes,block,0,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/026_zn.holes,block,56,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/027_zn.holes,block,112,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/028_zn.holes,block,168,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/029_zn.holes,block,224,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/030_zn.holes,block,280,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/031_zn.holes,block,336,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/032_zn.holes,block,392,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/033_zn.holes,block,448,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/034_zn.holes,block,504,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+182,Programs/Frame/035_zn.holes,block,560,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/036_zn.holes,block,0,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/037_zn.holes,block,56,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/038_zn.holes,block,112,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/039_zn.holes,block,168,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/040_zn.holes,block,224,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/041_zn.holes,block,280,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/042_zn.holes,block,336,0,30.0,2760.0,30.0,102 702 1302 1782 2382,0
+183,Programs/Frame/412_xn.holes+Programs/Frame/412_xp.holes,block,392,0,100.0,1190.0,50.0,102 1062,0
+183,Outlines/N16_Y3_Y_linear_motor_R_rail_h_yn.nc,block,512,0,32.0,501.8,8.0,102 462,0
+183,Outlines/feeds_N17_X1_post_front_1_h_zn.nc+Outlines/feeds_N17_X1_post_front_1_h_zp.nc,block,568,0,30.0,370.0,10.0,102 342,0
+184,Programs/Frame/419_xn.holes+Programs/Frame/419_xp.holes,block,0,0,100.0,1190.0,50.0,102 1062,0
+184,Programs/Frame/426_xn.holes+Programs/Frame/426_xp.holes,block,120,0,100.0,1190.0,50.0,102 1062,0
+184,Programs/Frame/433_xn.holes+Programs/Frame/433_xp.holes,block,240,0,100.0,1190.0,50.0,102 1062,0
+184,Programs/Frame/415_xn.holes+Programs/Frame/415_xp.holes,block,360,0,100.0,1100.0,50.0,102 1062,0
+184,Programs/Frame/422_xn.holes+Programs/Frame/422_xp.holes,block,480,0,100.0,1100.0,50.0,102 1062,0
+184,Programs/Frame/413_xn.holes+Programs/Frame/413_xp.holes,block,0,1382,100.0,670.0,50.0,1422 2022,0
+184,Programs/Frame/420_xn.holes+Programs/Frame/420_xp.holes,block,120,1382,100.0,670.0,50.0,1422 2022,0
+184,Programs/Frame/427_xn.holes+Programs/Frame/427_xp.holes,block,240,1382,100.0,670.0,50.0,1422 2022,0
+184,Programs/Frame/434_xn.holes+Programs/Frame/434_xp.holes,block,360,1382,100.0,670.0,50.0,1422 2022,0
+184,Programs/Frame/409_xn.holes+Programs/Frame/409_xp.holes,block,480,1382,100.0,660.0,50.0,1422 2022,0
+185,Programs/Frame/429_xn.holes+Programs/Frame/429_xp.holes,block,0,0,100.0,1100.0,50.0,102 1062,0
+185,Programs/Frame/436_xn.holes+Programs/Frame/436_xp.holes,block,120,0,100.0,1100.0,50.0,102 1062,0
+185,Programs/Frame/043_yp.holes,block,0,1292,410.0,828.0,22.0,1422 2022,0
+185,Programs/Frame/057_yn.holes+Programs/Frame/057_yp.holes,block,240,0,196.0,828.0,22.0,102 702,0
+185,Programs/Frame/393_zn.holes,block,456,0,100.0,793.0,50.0,102 702,0
+185,Programs/Frame/394_zn.holes,block,432,1292,100.0,793.0,50.0,1422 2022,0
+185,Outlines/feeds_N17_X1_post_front_2_h_zn.nc+Outlines/feeds_N17_X1_post_front_2_h_zp.nc,block,552,1292,30.0,370.0,10.0,1422 1542,0
+185,Outlines/N07_Y2_Y_servo_rail_second_stage_rail_h_yp.nc,block,576,0,20.0,354.4,8.0,102 222,0
+186,Programs/Frame/044_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+186,Programs/Frame/046_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+186,Programs/Frame/395_zn.holes,block,432,0,100.0,793.0,50.0,102 702,0
+186,Programs/Frame/396_zn.holes,block,432,1020,100.0,793.0,50.0,1062 1782,0
+186,Outlines/feeds_N17_X1_post_rear_1_h_zn.nc+Outlines/feeds_N17_X1_post_rear_1_h_zp.nc,block,552,0,30.0,370.0,10.0,102 342,0
+186,Outlines/feeds_N17_X1_post_rear_2_h_zn.nc+Outlines/feeds_N17_X1_post_rear_2_h_zp.nc,block,552,1020,30.0,370.0,10.0,1062 1302,0
+187,Programs/Frame/048_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+187,Programs/Frame/051_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+187,Programs/Frame/397_zn.holes,block,432,0,100.0,793.0,50.0,102 702,0
+187,Programs/Frame/398_zn.holes,block,432,1020,100.0,793.0,50.0,1062 1782,0
+187,Outlines/H-Polymer_Y2_transfer_drive-1_second_stage_rail_h_yn.nc+Outlines/H-Polymer_Y2_transfer_drive-1_second_stage_rail_h_yp.nc,block,552,0,20.0,331.9,8.0,102 222,0
+187,Outlines/H-Polymer_Y2_transfer_drive1_second_stage_rail_h_yn.nc+Outlines/H-Polymer_Y2_transfer_drive1_second_stage_rail_h_yp.nc,block,552,1020,20.0,331.9,8.0,1062 1302,0
+188,Programs/Frame/053_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+188,Programs/Frame/054_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+188,Programs/Frame/399_zn.holes,block,432,0,100.0,793.0,50.0,102 702,0
+188,Programs/Frame/400_zn.holes,block,432,1020,100.0,793.0,50.0,1062 1782,0
+188,Programs/C-Board-production/006_yn.nc,block,552,0,16.0,326.0,12.0,102 222,0
+188,Programs/A-Datum-press/022_zn.nc,block,552,1020,36.0,236.0,36.0,1062 1182,0
+189,Programs/Frame/055_yn.holes+Programs/Frame/055_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+189,Programs/Frame/056_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+189,Programs/Frame/401_zn.holes,block,432,0,100.0,793.0,50.0,102 702,0
+189,Programs/Frame/402_zn.holes,block,432,1020,100.0,793.0,50.0,1062 1782,0
+189,Programs/A-Datum-press/023_zn.nc,block,552,1,36.0,236.0,36.0,102 222,0
+189,Programs/N06/011_yp.nc,block,552,1022,40.0,175.0,20.0,1062 1182,0
+190,Programs/Frame/058_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+190,Programs/Frame/059_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+190,Programs/Frame/403_zn.holes,block,432,0,100.0,793.0,50.0,102 702,0
+190,Programs/Frame/404_zn.holes,block,432,1020,100.0,793.0,50.0,1062 1782,0
+190,Programs/H-Form-press/005_yn.nc,block,552,84,36.0,153.0,10.0,102 222,0
+190,Programs/N07/027_zn.nc,block,552,1020,44.0,137.0,36.0,1062,0
+191,Programs/Frame/061_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+191,Programs/Frame/063_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+191,Programs/Frame/405_zn.holes,block,432,0,100.0,793.0,50.0,102 702,0
+191,Programs/Frame/406_zn.holes,block,432,1020,100.0,793.0,50.0,1062 1782,0
+191,Programs/N07/029_zn.nc,block,552,0,44.0,137.0,36.0,102,0
+192,Programs/Frame/066_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+192,Programs/Frame/068_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+192,Programs/Frame/407_zn.holes,block,432,0,100.0,793.0,50.0,102 702,0
+192,Programs/Frame/408_zn.holes,block,432,1020,100.0,793.0,50.0,1062 1782,0
+193,Programs/Frame/069_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+193,Programs/Frame/070_yn.holes+Programs/Frame/070_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+193,Programs/Frame/410_xn.holes+Programs/Frame/410_xp.holes,block,432,0,100.0,660.0,50.0,102 582,0
+193,Programs/Frame/416_xn.holes+Programs/Frame/416_xp.holes,block,432,1020,100.0,660.0,50.0,1062 1662,0
+194,Programs/Frame/071_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+194,Programs/Frame/073_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+194,Programs/Frame/417_xn.holes+Programs/Frame/417_xp.holes,block,432,0,100.0,660.0,50.0,102 582,0
+194,Programs/Frame/423_xn.holes+Programs/Frame/423_xp.holes,block,432,1020,100.0,660.0,50.0,1062 1662,0
+195,Programs/Frame/074_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+195,Programs/Frame/075_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+195,Programs/Frame/424_xn.holes+Programs/Frame/424_xp.holes,block,432,0,100.0,660.0,50.0,102 582,0
+195,Programs/Frame/430_xn.holes+Programs/Frame/430_xp.holes,block,432,1020,100.0,660.0,50.0,1062 1662,0
+196,Programs/Frame/076_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+196,Programs/Frame/078_yn.holes+Programs/Frame/078_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+196,Programs/Frame/431_xn.holes+Programs/Frame/431_xp.holes,block,432,0,100.0,660.0,50.0,102 582,0
+196,Programs/Frame/411_xn.holes+Programs/Frame/411_xp.holes,block,432,1020,100.0,550.0,50.0,1062 1542,0
+197,Programs/Frame/079_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+197,Programs/Frame/080_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+197,Programs/Frame/418_xn.holes+Programs/Frame/418_xp.holes,block,432,0,100.0,550.0,50.0,102 462,0
+197,Programs/Frame/425_xn.holes+Programs/Frame/425_xp.holes,block,432,1020,100.0,550.0,50.0,1062 1542,0
+198,Programs/Frame/081_yn.holes+Programs/Frame/081_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+198,Programs/Frame/082_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+198,Programs/Frame/432_xn.holes+Programs/Frame/432_xp.holes,block,432,0,100.0,550.0,50.0,102 462,0
+198,Programs/Frame/414_xn.holes+Programs/Frame/414_xp.holes,block,432,1020,100.0,330.0,50.0,1062 1302,0
+199,Programs/Frame/083_yn.holes+Programs/Frame/083_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+199,Programs/Frame/084_yn.holes+Programs/Frame/084_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+199,Programs/Frame/421_xn.holes+Programs/Frame/421_xp.holes,block,432,0,100.0,330.0,50.0,102 222,0
+199,Programs/Frame/428_xn.holes+Programs/Frame/428_xp.holes,block,432,1020,100.0,330.0,50.0,1062 1302,0
+200,Programs/Frame/085_yn.holes+Programs/Frame/085_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+200,Programs/Frame/086_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+200,Programs/Frame/435_xn.holes+Programs/Frame/435_xp.holes,block,432,0,100.0,330.0,50.0,102 222,0
+200,Programs/N18/016_yn.nc,block,432,1020,85.0,200.0,6.0,1062 1182,0
+201,Programs/Frame/088_yn.holes+Programs/Frame/088_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+201,Programs/Frame/089_yn.holes+Programs/Frame/089_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+201,Programs/A-Datum-press/005_yn.nc,block,432,87,100.0,150.0,20.0,102 222,0
+201,Outlines/J265_N01_jaw_drive1_h_zp.nc,block,432,1020,106.0,135.5,40.0,1062,0
+202,Programs/Frame/090_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+202,Programs/Frame/091_yn.holes+Programs/Frame/091_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+203,Programs/Frame/092_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+203,Programs/Frame/093_yn.holes+Programs/Frame/093_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+204,Programs/Frame/094_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+204,Programs/Frame/095_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+205,Programs/Frame/096_yn.holes+Programs/Frame/096_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+205,Programs/Frame/097_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+206,Programs/Frame/098_yn.holes+Programs/Frame/098_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+206,Programs/Frame/099_yn.holes+Programs/Frame/099_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+207,Programs/Frame/100_yn.holes+Programs/Frame/100_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+207,Programs/Frame/101_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+208,Programs/Frame/103_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+208,Programs/Frame/104_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+209,Programs/Frame/105_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+209,Programs/Frame/106_yn.holes+Programs/Frame/106_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+210,Programs/Frame/107_yn.holes+Programs/Frame/107_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+210,Programs/Frame/108_yn.holes+Programs/Frame/108_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+211,Programs/Frame/109_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+211,Programs/Frame/110_yn.holes+Programs/Frame/110_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+212,Programs/Frame/112_yn.holes+Programs/Frame/112_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+212,Programs/Frame/113_yn.holes+Programs/Frame/113_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+213,Programs/Frame/114_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+213,Programs/Frame/115_yn.holes+Programs/Frame/115_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+214,Programs/Frame/116_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+214,Programs/Frame/117_yn.holes+Programs/Frame/117_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+215,Programs/Frame/118_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+215,Programs/Frame/119_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+216,Programs/Frame/120_yn.holes+Programs/Frame/120_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+216,Programs/Frame/121_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+217,Programs/Frame/122_yn.holes+Programs/Frame/122_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+217,Programs/Frame/123_yn.holes+Programs/Frame/123_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+218,Programs/Frame/124_yn.holes+Programs/Frame/124_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+218,Programs/Frame/125_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+219,Programs/Frame/127_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+219,Programs/Frame/128_yn.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+220,Programs/Frame/129_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+220,Programs/Frame/130_yn.holes+Programs/Frame/130_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+221,Programs/Frame/131_yn.holes+Programs/Frame/131_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+221,Programs/Frame/132_yn.holes+Programs/Frame/132_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+222,Programs/Frame/133_yn.holes,block,0,0,410.0,828.0,22.0,102 702,0
+222,Programs/Frame/134_yn.holes+Programs/Frame/134_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+223,Programs/Frame/136_yn.holes+Programs/Frame/136_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+223,Programs/Frame/137_yn.holes+Programs/Frame/137_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+224,Programs/Frame/138_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+224,Programs/Frame/139_yn.holes+Programs/Frame/139_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+225,Programs/Frame/140_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+225,Programs/Frame/141_yn.holes+Programs/Frame/141_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+226,Programs/Frame/142_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+226,Programs/Frame/143_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+227,Programs/Frame/144_yn.holes+Programs/Frame/144_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+227,Programs/Frame/145_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+228,Programs/Frame/146_yn.holes+Programs/Frame/146_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+228,Programs/Frame/147_yn.holes+Programs/Frame/147_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+229,Programs/Frame/148_yn.holes+Programs/Frame/148_yp.holes,block,0,0,410.0,828.0,22.0,102 702,0
+229,Programs/Frame/149_yp.holes,block,0,1020,410.0,828.0,22.0,1062 1782,0
+230,Programs/Frame/111_yn.holes+Programs/Frame/111_yp.holes,block,0,0,408.0,828.0,22.0,102 702,0
+230,Programs/Frame/135_yn.holes+Programs/Frame/135_yp.holes,block,0,1020,408.0,828.0,22.0,1062 1782,0
+231,Programs/Frame/072_yn.holes+Programs/Frame/072_yp.holes,block,0,0,196.0,828.0,22.0,102 702,0
+231,Programs/Frame/087_yn.holes+Programs/Frame/087_yp.holes,block,216,0,196.0,828.0,22.0,102 702,0
+231,Programs/Frame/102_yn.holes+Programs/Frame/102_yp.holes,block,0,1020,196.0,828.0,22.0,1062 1782,0
+231,Programs/Frame/126_yn.holes+Programs/Frame/126_yp.holes,block,216,1020,196.0,828.0,22.0,1062 1782,0
+232,Programs/Frame/150_yn.holes+Programs/Frame/150_yp.holes,block,0,0,196.0,828.0,22.0,102 702,0
+232,Programs/C-Board-production/007_yn.nc,block,216,0,232.0,356.0,12.0,102 222,0
+232,Programs/N09/010_xp.nc,block,0,1020,356.0,232.0,12.0,1062 1182,0

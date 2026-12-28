@@ -1241,8 +1241,6 @@ H-Assembly-jig_Y4_servo_guide120_saddle,,,H-Assembly-jig,1,1,21.2x24.0x21.0,no,"
 H-Assembly-jig_Y4_servo_guide120_slider_jaw120,S82d9220s,-y +x +z,H-Assembly-jig,1,1,51.3x39.3x12.5,partly,"27 mm of rims of holes in its sides, 135 mm of edges in corners, slots and beside steps, 31 mm of upright corners",643,193,0,0,,429,90.0,27.0
 H-Assembly-jig_Z5_Z_servo_rack,S1f748b4s,-x +z +y,H-Assembly-jig,1,1,12x10x41,yes,,252,0,0,0,,380,90.0,0
 H-Assembly-jig_Z5_Z_servo_rail,Sf4109a4a,-x +z +y,H-Assembly-jig,1,1,20x8x65,yes,,458,0,1,0,I0294,466,90.0,0
-H076,,,H-Assembly-jig,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H077,,,H-Assembly-jig,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H078,Sb040f8fa,+z +x +y,H-Assembly-jig,1,1,28x6x12,partly,"38 mm of edges in corners, slots and beside steps, 9 mm of upright corners",322,47,0,0,,389,90.0,13.1
 H079,Sb040f8fa,+z +x +y,H-Assembly-jig,1,1,28x6x12,partly,"38 mm of edges in corners, slots and beside steps, 9 mm of upright corners",322,47,0,0,,389,90.0,13.1
 H080,,,H-Assembly-jig,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
@@ -1254,6 +1252,8 @@ J136,Sb48f178a,+x +y +z,H-Assembly-jig,1,1,20x137x6,yes,,790,0,0,0,,428,90.0,0
 J137,Sf289ceda,+y +z +x,H-Assembly-jig,1,1,34x38x50,partly,"106 mm of rims of holes in its sides, 139 mm of edges in corners, slots and beside steps, 30 mm of upright corners",812,274,0,0,,500,90.0,30.4
 J138,Seb0b54da,+y +z +x,H-Assembly-jig,1,1,56x89x66,partly,"69 mm of rims of holes in its sides, 555 mm of edges in corners, slots and beside steps, 148 mm of upright corners, no flat ends for the pads, so only one side",1300,773,0,0,,317,90.0,53.5
 J139,S7be97bea,-x +z +y,H-Assembly-jig,1,1,32x28x47,partly,"55 mm of edges in corners, slots and beside steps",623,55,0,0,,512,90.0,8.0
+T1-T1,,,H-Assembly-jig,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
+T1-T2,,,H-Assembly-jig,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 units_H-Assembly-jig_R7_-25_body,S2b89ce4a,+x +y +z,H-Assembly-jig,1,1,17.6x18.0x42.0,partly,"29 mm of edges in corners, slots and beside steps",426,29,1,0,I0414,410,90.0,6.1
 units_H-Assembly-jig_R7_-25_end_washer,,,H-Assembly-jig,1,1,14.0x14.0x1.6,no,thinner than 3 mm,,,0,0,,,90.0,
 units_H-Assembly-jig_R7_-25_plate,,,H-Assembly-jig,1,1,165.5x61.5x8.0,no,"no flat wall for the ball on one of its long sides, so the cell cannot find its edges",,,0,0,,,90.0,
@@ -1340,12 +1340,12 @@ H-Form-press_Z3_Z_drive_slider_pick,S56bda5bs,-y +x +z,H-Form-press,1,1,44.4x32.
 H095,,,H-Form-press,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H096,,,H-Form-press,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H097,Sd2a8146a,-z +y +x,H-Form-press,1,1,38x122x10,yes,,731,2,0,0,,387,90.0,0
-H098,,,H-Form-press,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J160,S9f3aceea,-z +y +x,H-Form-press,1,1,6x82x25,yes,,521,0,0,0,,384,90.0,0
 J161,Scbf1eb8a,+y +z +x,H-Form-press,1,1,58x90x94,partly,"702 mm of edges in corners, slots and beside steps, 151 mm of upright corners, no flat ends for the pads, so only one side",1432,853,0,0,,335,90.0,53.6
 J162,Sa3345eca,+y +z +x,H-Form-press,1,1,58x92x94,partly,"758 mm of edges in corners, slots and beside steps, 183 mm of upright corners, no flat ends for the pads, so only one side",1538,941,0,0,,355,90.0,55.1
 J163,S760d7eda,-x +z +y,H-Form-press,1,1,40x35x40,partly,"117 mm of edges in corners, slots and beside steps",746,117,0,0,,506,90.0,14.1
 J164,S39694b3a,-x +z +y,H-Form-press,1,1,48x35x100,partly,"132 mm of rims of holes in its sides, 241 mm of edges in corners, slots and beside steps, 55 mm of upright corners",1192,428,0,0,,458,90.0,32.3
+T1-T3,,,H-Form-press,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 units_H-Form-press_R4_hub,,,H-Form-press,1,1,30.0x12.3x30.0,no,no two flat sides for the jaws,,,1,1,,,90.0,
 units_H-Form-press_R4_plate,S14e612bs,-x +z +y,H-Form-press,1,1,60.0x8.0x105.0,yes,,1106,0,0,0,,545,90.0,0
 H-Polymer_001,,,H-Polymer,1,1,610x580x398,no,"welded, its pieces are pulled by the seams",,,0,0,,,218.0,
@@ -1719,8 +1719,9 @@ feeds_N01_brake_plate_flange,S7fbea45s,-z +y +x,N01,1,1,8.0x123.0x105.0,yes,,126
 feeds_N01_stub_shaft_bearing_plate,,,N01,1,1,92.0x53.4x14.0,no,no solid,,,0,0,,,90.0,
 feeds_N01_stub_shaft_distance_ring,,,N01,1,1,26.0x26.0x5.0,no,no solid,,,0,0,,,90.0,
 feeds_N01_stub_shaft_stub_shaft,,,N01,1,1,32.0x32.0x99.0,no,a sloped face,,,2,2,,,90.0,
-H125,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
-H126,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
+G1-G1,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
+G1-G2,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
+G1-G3,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H127,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H128,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
 H129,,,N02,24,32,,no,no drawing with a shape,,,0,0,,,90.0,
@@ -2812,7 +2813,6 @@ H194,S4a4ed1da,+x +y +z,S-Reference-witness,1,1,15x20x20,partly,"14 mm of edges 
 H195,S4a4ed1da,+x +y +z,S-Reference-witness,1,1,15x20x20,partly,"14 mm of edges in corners, slots and beside steps",272,14,0,0,,372,90.0,4.7
 H196,S4a4ed1da,+x +y +z,S-Reference-witness,1,1,15x20x20,partly,"14 mm of edges in corners, slots and beside steps",272,14,0,0,,372,90.0,4.7
 H197,,,S-Reference-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
-H198,,,S-Reference-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H199,,,S-Reference-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 H200,,,S-Reference-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 J481,,,S-Reference-witness,1,1,24x7x1,no,thinner than 3 mm,,,0,0,,,90.0,
@@ -2845,6 +2845,7 @@ S-Reference-witness_X1_Linear_motor_track_coupling_housing,,,S-Reference-witness
 S-Reference-witness_X1_Linear_motor_track_fixed_block,Sa9dd08ba,+y +z +x,S-Reference-witness,1,1,20x31x31,partly,"26 mm of rims of holes in its sides, 38 mm of edges in corners, slots and beside steps, 56 mm of upright corners",583,120,2,0,I0136 I0795,477,90.0,18.5
 S-Reference-witness_X1_Linear_motor_track_nut,S474ad3ba,+y +z +x,S-Reference-witness,1,1,16x31x31,partly,21 mm of rims of holes in its sides,479,21,0,0,,387,90.0,4.0
 S-Reference-witness_X1_Linear_motor_track_rail,Se12370ca,-y +x +z,S-Reference-witness,1,1,97x20x8,yes,,677,0,1,0,I0348,505,90.0,0
+T1-T4,,,S-Reference-witness,1,1,,no,no drawing with a shape,,,0,0,,,90.0,
 feeds_S-Reference-witness_X1_bar_front,Sf887262a,-y +x +z,S-Reference-witness,1,1,380.0x16.0x20.0,partly,"85 mm of edges in corners, slots and beside steps",2105,85,1,0,I0353,690,90.0,3.6
 feeds_S-Reference-witness_X1_bar_rear,Sf887262a,-y +x +z,S-Reference-witness,1,1,380.0x16.0x20.0,partly,"85 mm of edges in corners, slots and beside steps",2105,85,1,0,I0354,690,90.0,3.6
 feeds_S-Reference-witness_X1_plate_front1,S26349b1s,-y +x +z,S-Reference-witness,1,1,30.0x22.0x4.0,yes,,351,1,0,0,,429,90.0,0

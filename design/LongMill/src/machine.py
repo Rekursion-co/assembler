@@ -210,6 +210,18 @@ def bed(c):
             name = ['Table tube' if i == 0 else f'Table tube {i + 1}' for i in range(len(TUBES))][TUBES.index(q)]
             for x in (-280, -95, 95, 280):
                 c.screw('M5', 25, (x, y, TABLE), (0, 0, -1), [t, name], sink=8)
+    # strips across the bed, a slice of a pallet of the mill cell each: they carry the blanks and the blocks with the jaws. See src/bed.py
+    size = {r['name']: float(r['value']) for r in kit.table(HOME / 'inputs/bed.csv')}
+    half, top = size['strip_wide'] / 2, TABLE + size['strip_high']
+    for i in range(int(size['strips'])):
+        y = WORK[2] + size['first'] + size['strip_each'] * i
+        plate = 1 + max(k for k, (y0, _, _) in enumerate(PLATES) if y0 < y)
+        for k in (0, 1):
+            x0 = size['left'] + k * size['strip_long']
+            q = c.add('Bed strip', g, box(x0 + 0.1, x0 + size['strip_long'] - 0.1, y - half, y + half, TABLE, top), 'mill', AL,
+                      note=f'grooves and threads M5 every {size["raster"]:g} mm on both sides, not drawn. Two pins of 5 mm bring it back to its place')  # fmt: skip
+            for x in (80, 200, 320) if k == 0 else (40, 160, 280):
+                c.screw('M8', 30, (x0 + x, y, top), (0, 0, -1), [q, 'Table plate' if plate == 1 else f'Table plate {plate}'], sink=8.5)  # fmt: skip
     for x in (-384.5, 344.0):
         q = c.add('Chip wall', g, box(x, x + 1.5, 1182, 3602, 238, 340), 'sheet', ST, note='folded at its foot')
         c.hold(q, 'Table tube', 'two screws M4 in every second tube')

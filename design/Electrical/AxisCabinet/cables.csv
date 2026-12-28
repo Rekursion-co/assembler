@@ -1,5 +1,5 @@
 cable,from,to,cores,mm2,length_m,screen,use
-W feed,mains plug,Mains switch,3,2.5,4.9,,feed of the axis cabinet from a socket of its own
-WPE axis cabinet,power PE,PEC,1,10,9.6,,earth of the axis cabinet
-WN axis cabinet,power SW1,PC5,1,cable,9.6,"yes, on earth at the drive",network of the house
-WS Lift,XA,Lift Stop button,4,0.5,3.3,,"stop buttons, chain A"
+W feed,mains plug,Mains switch,3,2.5,2.5,,feed of the axis cabinet from a socket of its own
+WPE axis cabinet,power PE,PEC,1,10,8.0,,earth of the axis cabinet
+WN axis cabinet,power SW1,PC5,1,cable,8.0,"yes, on earth at the drive",network of the house
+WS Lift,XA,Lift Stop button,4,0.5,3.5,,"stop buttons, chain A"
