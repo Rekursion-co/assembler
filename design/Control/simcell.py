@@ -8,12 +8,12 @@ Faults are planted here: a stuck signal, a blocked axis, a dead fan, an empty tr
 Not exact physics: times and stiffness are chosen near what the tables say, so that every order has something to wait for.
 """
 
-import json, math, pathlib, random, sys, collections as C
+import bisect, json, math, pathlib, random, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import cells, runtime as R, track
+import cells, runtime as R, track, turn
 
 LAG = 0.012  # s that a drive runs behind
 ROOM = 25.0
@@ -259,6 +259,10 @@ class World:
         s.e = 0.03
         s.size = 0.0
         s.slow = 1.0  # tests: share of the warming time
+        s.err = 0.03  # mm that the turning tool stands farther out than anybody thinks
+        s.cuts = {}  # last cut of a fit -> (that error, how much deeper the slide went than on the drawing)
+        s.harm = ''  # what would have spoiled a part or a tool, seen from the machine and not from the program
+        s.was = s.slow_s = s.dry_s = 0.0
 
     # helpers
     def m(s, n):
@@ -311,6 +315,8 @@ class World:
                 s.hot[n] += dt * (P - 1.1 * (T - ROOM)) / (700.0 * s.slow)
         if s.name == 'Mill':
             s._tool()
+        if s.name == 'Lathe':
+            s._bar(dt)
 
     def _sheet(s, dt):
         """A sheet comes free only when beam and air went along its whole outline, and moves only with the magnet."""
@@ -328,6 +334,41 @@ class World:
             s.sheet = s.sheet or s.on('Stacker magnet', 0.2) and s.cut[1] > 0.9 * s.cut[0] > 0 and 'sheet' not in s.gone
         elif w == 'stacker over the strip':
             s.sheet = False
+
+    def _bar(s, dt):
+        """A turned part: chips only with coolant and a bar that turns. The place of the slide in a last cut decides what the part has in the end."""
+        m = s.plant.m.get('Lathe') if s.plant else None
+        C, was = s.z('Lathe/C'), s.was
+        s.was = C
+        w = getattr(m, 'run', None)
+        L = m.cfg['moves'].get(m.job) or () if m else ()
+        if w is None or m.state != 'RUN' or not m.moving or m.k >= len(L) or 'spin' not in L[m.k].get('way', ()):
+            return
+        way, t = L[m.k]['way'], w.now
+        i = max(bisect.bisect_right(w.t, t) - 1, 0)
+        if i < len(w.leg) and w.leg[i][1] < 0.9 * turn.RAPID and w.rate == 1.0 and max(1.0, w.UP) < t < w.seconds - 1.0:
+            s.dry_s = 0.0 if s.shown('Coolant flow') else s.dry_s + dt
+            if s.dry_s > 0.3:
+                s.harm = s.harm or f"{L[m.k]['what']}: cuts without coolant"
+            s.slow_s = s.slow_s + dt if abs(C - was) < 0.8 * w.fast * dt else 0.0
+            if s.slow_s > 0.3:  # the drive itself says so sooner, by its lag
+                s.harm = s.harm or f"{L[m.k]['what']}: cuts and the bar does not turn"
+        if 'zero' in way:
+            P = way['points']
+            (z0, x), (z1, _) = max(((a, b) for a, b in zip(P[3:-3], P[4:-3]) if abs(a[1] - b[1]) < 1e-6), key=lambda q: abs(q[1][0] - q[0][0]))  # fmt: skip
+            by = s.z('Lathe/X') - x
+            if abs(s.z('Lathe/Z') - (z0 + z1) / 2) < abs(z1 - z0) / 3 and abs(by) < 0.25:
+                s.cuts[m.job, m.k] = s.err, by
+
+    def typed(s, m):
+        """What an honest person reads from the micrometer."""
+        r, dice = m.number, s.bus.rng
+        if not r['judge']:
+            s.err = dice.uniform(-0.05, 0.05)
+            return round(r['value'] + 2 * s.err + dice.uniform(-0.002, 0.002), 3)
+        cuts = [v for (job, _), v in sorted(s.cuts.items(), key=lambda q: q[0][1]) if job == m.job]
+        err, by = cuts[r['cut']] if r['cut'] >= 0 else (0.0, 0.0)
+        return round(r['value'] + 2 * (err - by) + dice.uniform(-0.002, 0.002), 3)
 
     def _tool(s):
         """The clip gives its tool to the spindle when the drawbar comes up there, and takes it back when it goes down."""
@@ -596,7 +637,7 @@ class Person:
             cell.done()
         elif ask:
             s.said += [m.at_wait for m in cell.m.values() if m.at_wait]
-            cell.done()
+            cell.done(next((w.typed(m) for m in cell.m.values() if m.number), None))
 
 
 def world(names, short=0.02, journal=None, folder=None, dt=0.02, seed=1, cells_=None):
@@ -642,7 +683,9 @@ def demo(cell):
     if cell == 'Motors':
         w = next(w for w in q['work'] if w[1] == 'M42B')
         return [(w[0], dict(list='M42B', par=w[2] | dict(sheets=2, turns=1, grind_bore=8, grind_rotor=8)))]
-    return [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
+    out = [(l, dict(list=l, par=dict(metal='alu' if cell == 'Gauge' or l.startswith('short part') else 'steel'))) for l in q['played'][:3]]  # fmt: skip
+    turned = [(w[0], dict(list=w[1], par=w[2])) for w in q['work'] if w[1] in q.get('turned', ())]
+    return out + turned[:2]
 
 
 def main():

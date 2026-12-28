@@ -17,7 +17,7 @@ def fits(q, spec):
     name = spec['list']
     if name not in q['lists'] and not (name == 'mill' and spec.get('par', {}).get('pallets')):
         return 'its moves have not gone through the collision check yet'
-    if name in q['lists'] and name not in q['played']:
+    if name in q['lists'] and name not in q['played'] and name not in q.get('turned', ()):  # those were all played
         why = cells.between(q, name)
         if why:
             return why

@@ -13,7 +13,7 @@ import ast, functools, json, math, operator, pathlib, re, sys, collections as C
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
-import runtime as R, jobs, track
+import runtime as R, jobs, track, turn
 
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 PACE = 0.9  # share of the speed and acceleration of axes.csv that a move may take
@@ -39,10 +39,34 @@ class Table(dict):
         return s
 
 
+class Lists(dict):
+    """The lists of a cell. The one of a turned part is made from its short plan when somebody asks for it."""
+
+    def __init__(s, L, q):
+        super().__init__(L)
+        s.q = q
+
+    def __contains__(s, n):
+        return super().__contains__(n) or n in s.q['turned']
+
+    def __missing__(s, n):
+        plan = s.q['turned'][n]
+        L = turn.rows(s.q['place'], plan)
+        if turn.sign(L) != plan['sign']:
+            raise ValueError('the moves of this part are not the ones that were checked: run design/Lathe/src/turned.py and build_cells.py')  # fmt: skip
+        s[n] = L
+        return L
+
+    def get(s, n, other=None):
+        return s[n] if n in s else other
+
+
 @functools.lru_cache(None)
 def load(cell, folder=None):
     q = Table(json.loads((pathlib.Path(folder or H / 'cells') / f'{cell}.json').read_text(encoding='utf-8')))
     q['ways'] = {}
+    if 'turned' in q:
+        q['lists'] = Lists(q['lists'], q)
     return q
 
 
@@ -252,7 +276,7 @@ def pieces(q, unit, lists):
                 out.append((tuple(at.values()), tuple(new.values())))
                 at = new
         for job, to in q['links']:
-            if re.fullmatch(job, name) or name not in q['played']:
+            if jobs.linked(q, job, name):
                 new = at | {n: v for n, v in to.items() if n in A}
                 out.append((tuple(at.values()), tuple(new.values())))
                 at = new
@@ -348,7 +372,7 @@ class Maker:
         """One rule of steps.csv as orders for the unit."""
         d, X = r['do'], fill(r.get('name', ''), s.par)
         v = calc(fill(r['value'], s.par), s.val) if 'value' in r and d != 'keep' else None
-        lo, hi = (calc(r[k], s.val) if k in r else None for k in ('low', 'high'))
+        lo, hi = (calc(fill(r[k], s.par), s.val) if k in r else None for k in ('low', 'high'))
         q = s.sig.get(X, {})
         most = float(r['most_s']) if 'most_s' in r else q.get('most_s', 5.0)
         if d == 'on':
@@ -402,6 +426,8 @@ class Maker:
             return [dict(do=d, what=X, value=v)]
         if d == 'heat':
             return [dict(do=d, what=X, value=v, rate=1.5, most=1800.0)]
+        if d in ('typed', 'judged'):
+            return [dict(do='typed', what=X, value=v, low=lo, high=hi, judge=d == 'judged', cut=s.par.get('cut', -1), say=s.say(r, q), most=9e9)]  # fmt: skip
         if d in WHOLE:
             return [dict(do=d, what=X, say=s.say(r, q), most=9e9)]
         raise ValueError(f'unknown rule {d}')
@@ -417,7 +443,7 @@ class Maker:
 
     def row(s, row):
         """One played row: orders before it, the move, orders after it. row[8]: a way of several pieces. row[9]: names that hold only for this row."""
-        s.par = s.base | (row[9] if len(row) > 9 and row[9] else {})
+        s.par = s.base | {k: fill(v, s.base) if isinstance(v, str) else v for k, v in ((len(row) > 9 and row[9]) or {}).items()}  # fmt: skip
         fit = [r for r in s.rules if r.get('station') not in ('start', 'end') and s.fit(r, row)]
         for r in fit:
             if r.get('when') == 'before' and r['do'] not in CHANGE:
@@ -510,6 +536,7 @@ class Unit(R.Machine):
         s.swing = None  # the axis that was on its way over its home switch when the unit stopped
         s.lifted = None
         s.marks = []
+        s.wants = s.typed = None  # the size that a person has to type, and what was typed
         s.results = []
         s.began = 0.0
         s.nominal = None
@@ -607,7 +634,7 @@ class Unit(R.Machine):
             s.trail = None  # the job begins where the unit stands
         s.guards, s.regs, s.marks, s.results = {}, {}, [], []
         s.tau, s.run, s.re, s.lifted = 0.0, None, None, None
-        s.nominal = None
+        s.nominal = s.wants = None
         return ''
 
     def keeps_(s):
@@ -624,7 +651,7 @@ class Unit(R.Machine):
         )
 
     def way(s, m):
-        """The way of a move. A milling program goes as much lower as the setter found the cutter shorter."""
+        """The way of a move. A milling program goes as much lower as the setter found the cutter shorter, a last cut as much deeper as the person measured too much."""
         w = m['way']
         return way_of(w, -s.marks[-1] if w.get('zero') and s.marks else 0.0)
 
@@ -647,6 +674,12 @@ class Unit(R.Machine):
         L = s.cfg['moves'].get((s.trail or [''])[0]) or ()
         m = L[s.trail[1]] if s.trail and s.trail[1] < len(L) else {}
         cut = [(*m['way']['room'], at | dict(zip(m['way']['names'], m['way']['points'][0])))] if 'room' in m.get('way', ()) else []  # fmt: skip
+        if 'out' in m.get('way', ()) and inside(at, cut):  # a turning tool: out of the bore or off the work, then back
+            p = at
+            for to in m['way']['out']:
+                go += [p | to] if any(abs(p[n] - z) > 0.004 for n, z in to.items()) else []
+                p = p | to
+            cut = []
         for lo, hi, node in [*cut, *s.rooms]:  # out of the work first, then to the place where the played list came in
             if off and inside(at, [(lo, hi)]):
                 go = [p for p in ({**at, off: node[off]}, node) if any(abs(p[n] - at[n]) > 0.004 for n in p)]
@@ -817,6 +850,29 @@ class Unit(R.Machine):
             return True
         return False
 
+    @property
+    def number(s):
+        """The order that waits for a size just now."""
+        return s.wants if s.wants and s.at_wait == s.wants['say'] else None
+
+    def _typed(s, r, new):
+        """A person types what he has measured. What a cut left too much is taken off by the next one, or the size at the end is judged."""
+        s.since = 0.0
+        if s.number is not r:
+            s.at_wait, s.release, s.wants, s.typed = r['say'], False, r, None
+            return False
+        if not s.release or s.typed is None:
+            return False
+        v, s.wants, s.at_wait, s.release = s.typed, None, '', False
+        ok = not r['judge'] or r['low'] <= v <= r['high']
+        if r['judge']:
+            why = f"{r['what']} has {v:.3f} mm, good is {r['low']:.3f} to {r['high']:.3f}"
+            s.results.append(dict(what=r['what'], off=round(v - r['value'], 4), ok=ok, why=why))
+        else:
+            s.marks.append(round((r['value'] - v) / 2, 4))
+        s.j.note(machine=s.name, job=s.job, step=s.k, check=r['what'], value=v, ok=ok)
+        return True
+
     def _person(s, r, new):
         return s.cell.visited(s, r)
 
@@ -923,7 +979,10 @@ class Unit(R.Machine):
         to = {n: z for n, z in r['to'].items() if abs(z - s.goal[n]) > 0.004}
         if not to:
             return True
-        s._go(to, LIFT_S)
+        A = s.cfg['axes']
+        far = {n: abs(z - s.goal[n]) for n, z in to.items()}
+        sec = [max(1.875 * d / (PACE * A[n]['v']), math.sqrt(5.7735 * d / (PACE * A[n]['a']))) for n, d in far.items()]
+        s._go(to, max(LIFT_S, *sec))
         s.seek = True
         return False
 
@@ -976,6 +1035,14 @@ class Unit(R.Machine):
         L = s.cfg['moves'].get(s.job) or []
         m = L[s.k] if s.k < len(L) else {}
         off, back = [], []
+        if 'spin' in m.get(
+            'way', ()
+        ):  # nobody starts a bar with the tool in it: out of the work, and the whole way once more
+            start = dict(zip(m['way']['names'], m['way']['points'][0]))
+            s.tau = 0.0
+            if any(abs(s.goal[n] - z) > 0.004 for n, z in start.items()):
+                off = [dict(do='join', what='', to=p) for p in m['way']['out']]
+            return [*first, *off, *put, *turn, *proof, *watch] or None
         inside = s.tau > 0 or any(abs(s.goal[n] - s.planned(s.job, s.k)[n]) > 0.004 for n in m.get('to', ()))
         if m.get('lift') and dial and inside:
             n, by = m['lift']
@@ -1074,6 +1141,11 @@ class Unit(R.Machine):
             w = s.way(m)
             w.begin(s.tau)
             s.run = w
+            if 'spin' in m['way']:  # its angle does not matter: it counts from zero for each way
+                n = m['way']['spin'][0]
+                [s.bus.correct(d, s.goal[n] * s.cfg['axes'][n]['per_mm']) for d in s.cfg['axes'][n]['drives']]
+                s.goal[n] = 0.0
+                s.moving = s.moving | {n: w.turned(w.seconds)}
             s.limit = 1.5 * (w.seconds - w.now) + 10.0
             for i, n in enumerate(w.names):
                 a = s.cfg['axes'][n]
@@ -1168,7 +1240,7 @@ class Unit(R.Machine):
                 else '. Then press the blue button at the cell and Done here'
             )
         if s.at_wait:
-            return 'waiting for a person', s.at_wait + '. Then press Done here'
+            return 'waiting for a person', s.at_wait + ('. Type it, then press Done here' if s.number else '. Then press Done here')  # fmt: skip
         if s.state == 'SAFE_OFF':
             n = 'Cell may run' if not s.sees('Cell may run') else 'Power is on'
             return 'off', s.sig[n]['say'] if not (s.sees('Cell may run') and s.sees('Power is on')) else 'Press Reset'
@@ -1230,7 +1302,11 @@ def way_of(w, by=0.0):
             P = [*P[:2], *((*p[:i], min(p[i] + by, top), *p[i + 1 :]) for p in P[2:-2]), *P[-2:]]
         if len(_WAYS) > 50:
             _WAYS.clear()
-        _WAYS[k] = track.Track(w['names'], P, w['feeds'], w['accel'], w.get('corner', 0.02)), w
+        _WAYS[k] = (
+            turn.Turning(w, by)
+            if 'spin' in w
+            else track.Track(w['names'], P, w['feeds'], w['accel'], w.get('corner', 0.02))
+        ), w
     return _WAYS[k][0]
 
 
@@ -1320,14 +1396,23 @@ class Cell:
             m.latch = 'No hatch was opened, or the safety controller did not notice it: press Open at the cell. If it was open somebody has to check the switches'
         return False
 
-    def done(s):
-        """The person has pressed Done on the page."""
+    def done(s, x=None):
+        """The person has pressed Done on the page. x: the size that was asked for. '' or why it is not taken."""
+        why = ''
         for m in s.m.values():
+            r = m.number
+            if r:
+                lo, hi = (r['value'] - 2, r['value'] + 2) if r['judge'] else (r['low'], r['high'])
+                if x is None or not lo <= x <= hi:
+                    why = 'Type the size first' if x is None else f'{x:g} mm cannot be right, {lo:.2f} to {hi:.2f} is possible: measure again. If it is right, press Stop and Drop this job'  # fmt: skip
+                    continue
+                m.typed = x
             if m.at_wait:
                 m.release = True
         if s.visit:
             s.visit['unit'].release = True
             s.visit['done'] = s.visit['opened']
+        return why
 
     def before(s, m, safe):
         v = s.visit

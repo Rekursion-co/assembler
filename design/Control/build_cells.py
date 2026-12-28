@@ -2,10 +2,10 @@
 
 python build_cells.py            writes the files
 python build_cells.py --check    says whether a saved file is old
-python build_cells.py --ways     tries the ways home of links.csv with a box round every part, one minute
+python build_cells.py --ways     tries the ways home of links.csv with a box round every part, and the cables that move at every place of the turned parts, two minutes
 python build_cells.py --test     plants faults in the tables, each has to be noticed
 
-Sources: design/<Cell>/data/axes.csv, moves.csv, work.csv or pallets.csv, inputs/process.csv, electrical/devices.csv and channels.csv.
+Sources: design/<Cell>/data/axes.csv, moves.csv, loops.csv (cables that move with an axis and how far they reach), work.csv, turned.csv and turned.json or pallets.csv, inputs/process.csv, electrical/devices.csv and channels.csv.
 Tables for people, in cells/: axes.csv (which program unit moves an axis), signals.csv (what a signal has to show and what to say when it does not),
 steps.csv (what is switched and proved at which played step), links.csv (the way home after a list), left.csv (channels that no step uses, with the reason).
 """
@@ -14,6 +14,9 @@ import csv, importlib, io, json, math, pathlib, re, sys, collections as C
 
 sys.dont_write_bytecode = True
 H = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(H))
+import loops as cable, turn
+
 D = H.parent
 CELLS = ('Motors', 'Mill', 'Lathe', 'Gauge')
 STEPMOTOR, SPINDLE = 4000, 8192  # counts of one turn: step motor with 1000 lines, motor on an ODrive
@@ -37,6 +40,9 @@ class Tables:
         s.wires = rd(p / 'electrical/wires.csv')
         own = lambda f: [r for r in rd(H / 'cells' / f) if r['cell'] in (cell, '*')]
         s.how, s.signals, s.steps, s.links, s.left = map(own, ('axes.csv', 'signals.csv', 'steps.csv', 'links.csv', 'left.csv'))  # fmt: skip
+        f = p / 'data/turned.json'  # parts from the bar: their moves are made when they are needed, see turn.py
+        s.turned = json.loads(f.read_text(encoding='utf-8')) if f.exists() else None
+        s.loops = cable.rows(cell)
         s.said = []
 
     def wrong(s, t):
@@ -75,6 +81,13 @@ def axes(t):
     """Unit -> axis -> configuration, in the order in which the axes look for their home switches."""
     A = {r['axis']: r for r in t.axes}
     how = {r['axis']: r for r in t.how}
+    reach = {}  # axis -> how far all its cables go
+    for r in t.loops:
+        n, a, b = r['axis'], float(r['low']), float(r['high'])
+        if n not in A:
+            t.wrong(f"{r['loop']} of loops.csv hangs on an axis {n} that the cell does not have")
+        lo, hi = reach.get(n, (-9e9, 9e9))
+        reach[n] = max(lo, a), min(hi, b)
     for n in A.keys() - how.keys():
         t.wrong(f'cells/axes.csv does not say who moves {n}')
     for n in how.keys() - A.keys():
@@ -96,6 +109,9 @@ def axes(t):
         counts = 100.0 * float(a['per_turn']) if kind == 'small' else SPINDLE if motors[0]['driven_by'].startswith('U3 ODrive') else STEPMOTOR  # fmt: skip
         c['per_mm'] = round(counts / float(a['per_turn']), 5)
         c['limits'] = [z(lo - 0.02), z(hi + 0.02)]
+        if r['axis'] in reach:  # no hand and no list may pull at a cable
+            a_, b_ = (v - home for v in reach[r['axis']])
+            c['limits'] = [max(c['limits'][0], z(a_)), min(c['limits'][1], z(b_))]
         c['v'], c['a'] = float(a['speed']), float(a['accel'])
         c['creep'] = float(r['creep'])
         if kind == 'small':
@@ -110,6 +126,8 @@ def axes(t):
                 c['limits'] = [-1e9, 1e9]  # it goes on turning during the work, much further than it was played
         elif r['round'] == 'feed':
             c.update(feed=True, limits=[-1e9, 1e9])
+        if r['axis'] in reach and c['limits'][1] > 1e6:
+            t.wrong(f"axis {r['axis']} may turn without an end, but a cable is tied to it")
         if switch:
             e = EDGE if hi >= 2.5 or hi >= -lo else -EDGE
             c['edge'] = e if max(hi, -lo) >= 3.5 else math.copysign(1.0, e)
@@ -262,6 +280,21 @@ def played(t, units, moves=None):
     return out
 
 
+def inside(t, units, lists):
+    """Every place of every list lies where the axis and its cables end. That holds for the played ones, the ones made from a plan, and the ways home."""
+    A = {n: q for u in units.values() for n, q in u.items() if q}
+    seen = set()
+    for job, L in lists.items():
+        for r in L:
+            w = r[8] if len(r) > 8 else None
+            for q in (r[3], *(w['room'] if w else ())):
+                for n, v in q.items():
+                    lo, hi = A[n]['limits'] if n in A else (-9e9, 9e9)
+                    if not lo - 0.001 <= v <= hi + 0.001 and (job, n) not in seen:
+                        seen.add((job, n))
+                        t.wrong(f'{job} step {r[0]}: {n} goes to {v:g}, but the axis or its cable ends at {lo:g} and {hi:g}')  # fmt: skip
+
+
 def links(t):
     out = []
     for r in t.links:
@@ -374,6 +407,38 @@ def try_links(t):
     return out
 
 
+def try_loops(t, q):
+    """The cables that move, at every place of the ways home and of the parts whose moves are made from a plan. The played lists are looked at by cellloops.py and verify/."""
+    A = {f"{r['unit']}/{r['axis']}": r['axis'] for r in t.how}
+    home = {a['axis']: float(a['home']) for a in t.axes}
+    real = lambda p: {A[n]: v + home[A[n]] for n, v in p.items()}
+    see = cable.Look(t.cell, t.loops)
+    out = {}
+
+    def go(job, at, new):
+        n = max(1, math.ceil(max(abs(new[k] - at[k]) for k in at) / 6.0))
+        for i in range(1, n + 1):
+            for a, b in see.hits({k: at[k] + (new[k] - at[k]) * i / n for k in at}):
+                out.setdefault((a, b), job)
+        return new
+
+    for job, L in q['lists'].items():
+        at = dict(home)
+        [at.update(real(r[3])) for r in L]
+        for pat, to_ in q['links']:
+            if re.fullmatch(pat, job):
+                at = go(f'{job}, way home', at, at | real(to_))
+    if t.turned:
+        for job, L in turned(t)[1].items():
+            at = dict(home)
+            for r in L:
+                w = r[8]
+                for p in w['points'] if w else [r[3]]:
+                    p = {n: v for n, v in zip(w['names'], p)} if w else p
+                    at = go(job, at, at | real(p))
+    return [f'{job}: {a} and {b}' for (a, b), job in out.items()]
+
+
 # --- the work ---
 def work(t, units):
     """What the first line needs from this cell: [name, list, parameters, minutes of the cell, minutes of a person]."""
@@ -441,6 +506,8 @@ def lathe(t, units):
     out, t.more = [], {}
     P = sums.P
     for i, r in enumerate(rd(D / 'Lathe/data/work.csv')):
+        if r['work'] in ('turned', 'outside'):  # one line for each kind there, one for each part in turned.csv
+            continue
         n = int(float(r['pieces'] or 1))
         if r['work'] == 'screw':
             d, lead = (float(v) for v in r['size'].split(' x '))
@@ -457,10 +524,28 @@ def lathe(t, units):
                 t.more[key] = program.ways(key, nominal)
             par = dict(metal='steel', wheel='small wheel', long=nominal, work=f'the base plate of {nominal:g} mm', holder='the beam', passes=sums.passes(P['way_left_mm'], P['way_ae_mm']))  # fmt: skip
         else:
-            key, par = '', {}
+            t.wrong(f"work.csv has work that nobody plans: {r['work']}")
+            continue
         out += [[f"{r['work']} {r['what']} {r['size']}".strip() + (f' ({k + 1})' if n > 1 else ''), key, par, float(r['cell_min'] or 0), float(r['people_min'] or 0)] for k in range(n)]  # fmt: skip
     t.more = {k: v.rows for k, v in t.more.items()}
+    for r in rd(D / 'Lathe/data/turned.csv'):
+        if r['list'] and r['list'] not in t.turned['lists']:
+            t.wrong(f"{r['part']} has the list {r['list']}, which is not in turned.json")
+        elif r['list']:
+            par = dict(metal='steel' if r['material'] == 'steel' else 'alu', work=f"the part {r['part']}")
+            out += [[f"turned {r['part']}" + (f' ({k + 1})' if k else ''), r['list'], par, float(r['cell_min']), float(r['people_min'])] for k in range(int(r['first_line']))]  # fmt: skip
     return out
+
+
+def turned(t):
+    """The short plans of the turned parts, and the rows that they make. Only what turned.py has played may stay."""
+    if not t.turned:
+        return {}, {}
+    rows_ = {n: turn.rows(t.turned['place'], p) for n, p in t.turned['lists'].items()}
+    old = [n for n, L in rows_.items() if turn.sign(L) != t.turned['lists'][n]['sign']]
+    if old:
+        t.wrong(f'the moves of {len(old)} turned parts are not the ones that were checked, for example {old[0]}: run design/Lathe/src/turned.py')  # fmt: skip
+    return dict(place=t.turned['place'], turned=t.turned['lists']), rows_
 
 
 # --- all together ---
@@ -580,17 +665,20 @@ def build(t):
     if getattr(t, 'more', None):
         lists |= {k: v for k, v in played(t, u, [r for L in t.more.values() for r in L]).items()}
     first = {r['motor'] for r in t.moves}
+    plans, bars = turned(t)
+    inside(t, u, lists | bars | {f'way home {pat}': [[0, '', '', to_]] for pat, to_ in links(t)})
     return dict(
         cell=t.cell,
         units=u,
         signals=sig,
         heaters=heaters(t),
         values=t.values | (mill(t) | dict(apart=apart(t)) if t.cell == 'Mill' else {}),
-        rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
+        rules=rules(t, sig, u, {k: v for k, v in lists.items() if k in first} | bars | {'way home': [[0, 'home', 'way home', to, ''] for _, to in links(t)]}),  # fmt: skip
         links=links(t),
         played=sorted(first),
         lists=lists,
         work=W,
+        **plans,
     )
 
 
@@ -634,6 +722,11 @@ def test():
         ('the resistor of the laser changed', 'Motors', lambda t: row(t.devices, name='Laser limit resistor').update(note=row(t.devices, name='Laser limit resistor')['note'].replace('3.74 V', '5.6 V'))),
         ('the resistor of the laser left out', 'Motors', lambda t: drop(t.devices, name='Laser limit resistor')),
         ('the resistor of a speed signal left out', 'Gauge', lambda t: [x.update(use='speed') for x in t.wires if x['from_device'] == 'M4']),
+        ('a turned part with another feed than the one that was checked', 'Lathe', lambda t: next(iter(t.turned['lists'].values()))['sides'][0]['ops'][0].update(feed=9.0)),
+        ('a turned part whose list is missing', 'Lathe', lambda t: t.turned['lists'].pop(next(iter(t.turned['lists'])))),
+        ('a cable that is too short for a turned part', 'Lathe', lambda t: row(t.loops, axis='X').update(low='-40.0')),
+        ('a cable that is too short for the way home', 'Gauge', lambda t: row(t.loops, axis='X').update(low='-300.0')),
+        ('a cable on an axis that does not exist', 'Mill', lambda t: row(t.loops, axis='X').update(axis='XX')),
         ('two units in one step', 'Motors', lambda t: next(r for r in t.moves if r['to'].startswith('Press Z')).update(to='Press Z=5;Grind Z=5')),
         ('a list that moves an unknown axis', 'Gauge', lambda t: t.moves[-1].update(to='Q=5')),
     ]  # fmt: skip
@@ -658,7 +751,8 @@ def main():
     bad = []
     for c in CELLS:
         t = Tables(c)
-        s = text(build(t))
+        q = build(t)
+        s = text(q)
         bad += t.said
         p = H / 'cells' / f'{c}.json'
         if '--check' in sys.argv:
@@ -669,6 +763,8 @@ def main():
             print(f'cells/{c}.json {len(s) / 1000:.0f} kB')
         if '--ways' in sys.argv and t.links:
             bad += [f'{c}: the way home touches: {h}' for h in try_links(t)]
+        if '--ways' in sys.argv and t.loops:
+            bad += [f'{c}: a cable touches: {h}' for h in try_loops(t, q)]
     print(*(bad or ['build_cells.py: all fine']), sep='\n')
     return 1 if bad else 0
 
