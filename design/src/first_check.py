@@ -28,7 +28,8 @@ def money(P, X, B):
     bad, R = [], X['price.csv']
     if not P.extra:
         for r in R:
-            if r['kind'] == 'step of the plan' and abs(f(r['difference_USD'])) > 1:
+            # the plan rounds to a dollar, the lists round each price to a cent before they count the pieces
+            if r['kind'] == 'step of the plan' and abs(f(r['difference_USD'])) > max(1, 2e-4 * abs(f(r['plan_USD']))):
                 bad.append(f"price.csv: {r['step']} is {r['here_USD']} and not {r['plan_USD']}")
         n = sum(r['state'] == 'planned' for r in table('../planning/price_plan.csv'))
         if sum(r['kind'] == 'step of the plan' for r in R) != n:
