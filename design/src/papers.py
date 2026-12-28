@@ -770,7 +770,8 @@ def trials():
             need, rpm = f(w['torque_Nm']) * 1.5, f(w['motor_rpm'])
             how = f'Lift a weight that needs {need:.2f} Nm at {rpm:.0f} rpm for 30 min (1.5 times the worst use, {w["axis"]})'
             slow = re.search(r'at ([\d.]+) mm/s over the last [\d.]+ mm, ([\d.]+) mm/s on the way', w['note'])
-            if slow:  # a press: force and highest speed never come together, and the drive gives this torque for one second only
+            # a press: force and highest speed never come together, and the drive gives this torque for one second only
+            if slow:
                 press = rpm * f(slow[1]) / f(slow[2])
                 how = f'Lift a weight that needs {need:.2f} Nm off its base by two turns at {press:.0f} rpm and let it down at once at {rpm:.0f} rpm, every 4 s for 30 min (1.5 times the worst use, {w["axis"]}, which has its force only at {press:.0f} rpm)'
             add(
