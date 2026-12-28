@@ -248,6 +248,8 @@ class Seen:
             for i in range(0, len(M), 20):  # in portions, only what lies near
                 q = s.swept(B, M[i : i + 20], T[i : i + 20])
                 out.append(q[((q[:, 0] < hi) & (q[:, 1] > lo)).all(1)])
+                if sum(map(len, out)) > 2e6:  # too many to keep one by one
+                    out = [few(np.concatenate(out), lo, hi)]
         return np.concatenate([np.empty((0, 2, 3)), *out])
 
     def see(s, h, but=(), near=None, only=None):
@@ -350,7 +352,7 @@ def roll(k, low, high, see_g, see_h, apart, mine, P, H, R, W, Q, most, post):
     M = Cells(mine, lo - far, hi + far)
     la, ha = lo - far + shift * low, hi + far + shift * high
     A = Cells(apart, la, ha)
-    screw = 8.0
+    screw = 8.0 if W > THIN else min(8.0, 0.9 * W)  # a thin bundle is tied to a glued base
     grid = max(8.0, (np.prod(hi - lo) / 2e5) ** (1 / 3))
     found, passed = [], [0, 0, 0]
     for a in [i for i in range(3) if i != k]:
@@ -425,7 +427,7 @@ def bow_points(k, c, s, start, way, span, r0, z, b, n):
 def bow(k, c, low, high, see_g, see_h, apart, mine, P, H, R, W, most, post):
     """A coil of less than one turn: the bundle lies in a bow round the axis, and the bow closes or opens as the group turns."""
     o = [i for i in range(3) if i != k]
-    screw = 8.0
+    screw = 8.0 if W > THIN else min(8.0, 0.9 * W)  # a thin bundle is tied to a glued base
     lo, hi = P[:, 0].min(0) - 90, P[:, 1].max(0) + 90
     far = max(np.abs(np.concatenate([(lo - c)[o], (hi - c)[o]])).max(), 2.2 * R + 60)
     wide = max(far, 4.5 * R + W)  # an open bow stands farther out than its clamps

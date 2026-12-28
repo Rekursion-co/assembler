@@ -166,6 +166,7 @@ Load coupling,Load motor,clamped on the shaft
 Load cell,Test upper wall 2,two M3
 Contact drive,Contact post,clamp with two M3
 Spring contacts,Contact drive,on the rod of the drive
+Contact tail,Spring contacts,"one M3 into the block from above, and glue"
 Runner beam,shelf,M6 every 200 mm into the shelf panels
 Runner block,Runner rail,runs on it
 Runner block 2,Runner rail,runs on it

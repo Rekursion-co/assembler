@@ -1265,6 +1265,15 @@ def test(c):
     c.hold(a, post, 'clamp with two M3')
     s = c.buy('Spring contacts', 'contacts', box(x - 8, x + 8, 354, 366, 1078, 1096), 'spring contacts')
     c.hold(s, a, 'on the rod of the drive')
+    tail = c.add(
+        'Contact tail',
+        'contacts',
+        box(x - 8, x + 8, 316, 364, 1096.5, 1098.5),
+        'sheet',
+        AL,
+        note='carries the cable of the contacts back over the drive, away from the motor',
+    )
+    c.hold(tail, s, 'one M3 into the block from above, and glue')
     c.axis(
         'Test contacts',
         'contacts',
