@@ -307,7 +307,7 @@ no,name,group,make,material,size,kg,usd,note
 306,Lock nut bar,base,mill,S275,42x14.5x12,0.0574,,two threads M5
 307,Lock spacer 2,base,mill,EN AW-6082,42x9x10,0.0102,,
 308,Lock nut bar 2,base,mill,S275,42x14.5x12,0.0574,,two threads M5
-309,Key arm,base,mill,S275,40x5x142,0.222,,drill it for its pins together with the bar
+309,Key arm,base,mill,S275,92x5x148,0.3253,,drill it for its pins together with the bar
 310,Key arm pin,base,buy,dowel pin 4x10,4x10x4,0.001,0.1,
 311,Key arm pin 2,base,buy,dowel pin 4x10,4x10x4,0.001,0.1,
 312,Key carrier,base,mill,EN AW-6082,39x37.8x16.2,0.0468,,"all screws of the key, its carrier and its arm get heads that only turn one way. Drill it for the pins when the key is set"
@@ -322,3 +322,9 @@ no,name,group,make,material,size,kg,usd,note
 321,Rivets front 2,base,buy,blind rivet 3.2x6,6.4x7.5x362.4,0.0032,0.12,4 pieces
 322,Rivets roof 3,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces
 323,Rivets roof 4,base,buy,blind rivet 3.2x6,1246.4x6.4x7,0.0056,0.21,7 pieces
+324,Cable bar,base,bar,EN AW-6082,68x20x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+325,Cable bar 2,base,bar,EN AW-6082,68x20x10,0.0367,,"The upper one comes off: lay the cables between the strips of foam, then screw it on again"
+326,Cable foam,base,buy,foam strip 25x20,60x20x25,0.004,0.6,
+327,Cable foam 2,base,buy,foam strip 25x20,60x20x25,0.004,0.6,
+328,Cable foam 3,base,buy,foam strip 25x20,60x20x25,0.004,0.6,
+329,Cable foam 4,base,buy,foam strip 25x20,60x20x25,0.004,0.6,

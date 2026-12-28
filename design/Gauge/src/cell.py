@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME.parent / 'Motors/src'))
 import kit  # noqa: E402
-from kit import Cell, Place, block, box, raster, rod, write  # noqa: E402
+from kit import Cell, Place, block, box, cable_entry, raster, rod, write  # noqa: E402
 
 kit.HOME = HOME
 kit.DENSITY.update({'polyurethane': 1.2, 'polycarbonate': 1.2})
@@ -798,7 +798,8 @@ def hatches(c, g, front, doors):
             c.screw('M5', 60, (LOCK + x, 2150, h), (0, 1, 0), [front, s, lock, n])
     # Nobody may take the key off its bar and leave it in the lock. So its screws have heads that a usual tool does not turn, those of
     # the carrier cannot be reached from outside, and two pins stand beside the screws of the arm and of the key
-    arm = c.add('Key arm', g, box(4660, 4700, y1 + 0.2, 2149.2, 1388, 1530), 'mill', ST, cut=[rod('y', x, h, 2, 2143, 2150) for x, h in pinned], note='drill it for its pins together with the bar')  # fmt: skip
+    # Its upper end covers the slot in the front, locked and open, or a finger would reach the gripper through it
+    arm = c.add('Key arm', g, [box(4660, 4700, y1 + 0.2, 2149.2, 1388, 1536), box(4646, 4738, y1 + 0.2, 2149.2, 1510, 1536)], 'mill', ST, cut=[rod('y', x, h, 2, 2143, 2150) for x, h in pinned], note='drill it for its pins together with the bar')  # fmt: skip
     for x in (4669, 4683, 4697):
         for h in (1391.3, 1400.2):
             c.screw('M3', 8, (x, y0, h), (0, 1, 0), [bar, arm], sink=3)
@@ -827,6 +828,8 @@ def build():
     tools(c, t)
     turner(c, t)
     supply(c, t)
+    # between two webs of the frame, over the motor of X. Nobody gets there from the aisle
+    cable_entry(c, 'Housing back', Place((4664, 2951.5, 1606), '+x', '+z', '+y'), 60, 4, 1.5)
     return c
 
 

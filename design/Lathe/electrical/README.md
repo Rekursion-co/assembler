@@ -25,6 +25,10 @@ These found no room there and stand in the cells cabinet: G1, G2, G3, M2, M3, M4
 - What stops the cell: stop button, the line (its doors, stop buttons, smoke), a hatch, a wheel that turns too fast. The program stops the axes at once. 3 s later `K31` and `K32` cut motors, brakes, valves.
 - Open: press the open button beside the hatch. The cell stops. 60 s after the contactors have dropped the lock can get current: press the button again, hold it and pull. Then the hatch has to be opened and shut once, or the blue button does nothing.
 - Start: only with the blue button, after the hatch is shut and nobody presses a stop button. When the line stopped the cell, the reset at the door of the line is enough.
+
+### Cables into the housing
+
+All cables and hoses from outside come in through one opening of 60 mm width, from below into the cabinet, and from its right side through the left wall of the housing. Take the upper bar off, lay the cables in layers between the strips of foam, and screw the bar on again: the foam closes round them. No hand gets as far as this opening, and chips and coolant stay inside.
 - Wheel: limit 4400 1/min, and 17600 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.
 
 ### What the program has to ask

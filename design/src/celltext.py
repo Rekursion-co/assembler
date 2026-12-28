@@ -223,6 +223,7 @@ def cell(B, p, n):
         T += ['- Heaters: the limit of the temperature controllers opens one contactor, two thermostats with a reset by hand open the other.']  # fmt: skip
     if p.ducts:
         T += gland(p)
+    T += entry(p.cell)
     if c == 'Lathe':
         T += [f'- Wheel: limit {s("large_rpm_max"):g} 1/min, and {s("small_rpm_max"):g} 1/min only while both contacts of the switch at the cover of the small wheel are closed. Too fast: power goes at once. The hatches open only when both sensors see standstill.']  # fmt: skip
     if c == 'Gauge':
@@ -284,6 +285,24 @@ def gland(p):
         *table([(r['z'], r['hole_mm'], r['half'], r['cable'], r['outside_mm'], r['what']) for r in p.gland], ('z of the hole, mm', 'hole, mm', 'where', 'cable', 'outside, mm', 'what')),  # fmt: skip
         '',
         f'{p.spare or "No"} hole is free. The outsides are calculated from cores and cross-sections. [gland.csv](gland.csv) is the same table.',
+    ]
+
+
+THROUGH = {  # which wall has the opening for the cables, and what stands behind it
+    'Mill': 'in the left wall of the housing, into the foot of the cabinet. From there they go up through its floor, with a loop of 700 mm so that it can roll out, and through the other side of the foot to the machine',
+    'Lathe': 'from below into the cabinet, and from its right side through the left wall of the housing',
+    'Gauge': 'in the back wall of the housing, at its left end over the motor of X',
+}
+
+
+def entry(cell):
+    if 'Cable bar' not in cell.at:
+        return []
+    return [
+        '',
+        '### Cables into the housing',
+        '',
+        f'All cables and hoses from outside come in through one opening of 60 mm width, {THROUGH[cell.name]}. Take the upper bar off, lay the cables in layers between the strips of foam, and screw the bar on again: the foam closes round them. No hand gets as far as this opening, and chips and coolant stay inside.',
     ]
 
 

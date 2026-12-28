@@ -15,7 +15,7 @@ sys.dont_write_bytecode = True
 HOME = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HOME.parent / 'Motors/src'))
 import kit  # noqa: E402
-from kit import Cell, Place, block, box, hatch_lock, rod, table, write  # noqa: E402
+from kit import Cell, Place, block, box, cable_entry, hatch_lock, rod, table, write  # noqa: E402
 
 kit.HOME = HOME
 kit.DENSITY.update({'mineral': 2.3, 'magnet': 7.5, 'rubber': 1.2, 'polycarbonate': 1.2})
@@ -632,7 +632,7 @@ def supply(c, tray):
         g,
         box(4330, 4442, 60, 760, 1400, 1800),
         'cabinet flat',
-        note='drives, bus, supplies 48 V, stop relay',
+        note='drives, bus, supplies 48 V, stop relay. Cut an opening of 60 x 100 mm into its right side, in line with the one in the housing, with a rubber edge. All cables from outside come up into it from below',
     )
     c.hold(cab, 'shelf', 'two feet, clamped to the frame')
     # The shelf above leaves 7 mm over the roof. So the roof slides in from the aisle on the folded edges of three walls, and the front with its four screws holds it
@@ -745,6 +745,8 @@ def build():
     rest(c, car)
     tail(c, end)
     supply(c, tray)
+    # from the cabinet, behind the head and over the coolant
+    cable_entry(c, 'Housing left', Place((4448, 105, 1740), '+y', '+z', '+x'), 60, 4, 2)
     return c
 
 
