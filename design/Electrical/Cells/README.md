@@ -10,8 +10,8 @@ Its place is an assumption: outside the right end of the guard, middle at x 6250
 
 | phase | line, A | cells at their limit, A | sum, A | sum with the cells at usual work, A |
 |---|---|---|---|---|
-| L1 | 15.9 | 14.4 | 30.3 | 26.9 |
-| L2 | 14.1 | 17.3 | 31.4 | 26.5 |
+| L1 | 16.1 | 14.4 | 30.5 | 27.1 |
+| L2 | 13.9 | 17.3 | 31.2 | 26.3 |
 | L3 | 15.3 | 16.2 | 31.5 | 21.5 |
 
 Who hangs where: Motors on L2, laser on L3, Mill on L1, Lathe on L2, Gauge on L3, supply of the safety circuit on L1.

@@ -16,4 +16,4 @@ P-S2,24 V 480 W,power,"switched loads of 17 rails and 1 brake boards, 15.9 A",52
 P-S3,24 V 480 W,power,"switched loads of 8 rails and 2 brake boards, 16.4 A",522,2.27,2,C10,behind both,L3,R4,L1
 P-S4,24 V 480 W,power,"switched loads of 4 rails and 2 brake boards, 6.0 A",522,2.27,2,C10,behind both,L3,R4,L1
 P-H1,48 V 1000 W,power,heaters,1111,4.83,2,C10,behind both,L2,R2,
-P-O1,230 V oven fan,power,"fan in the oven N09, over its relay",46,0.2,0.5,C10,behind both,L2,R2,
+P-O1,230 V oven fan,power,"fan in the oven N09, over its relay",46,0.2,0.5,C10,behind both,L3,R4,L1

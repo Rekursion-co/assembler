@@ -66,6 +66,29 @@ def balance(B):
     return [*B['circuits'], *B['common'].circuits]
 
 
+def moving(cell, line):
+    """Chains, straps and soft leads of the cables that go to moving parts: data/loops.csv of src/cellloops.py."""
+    loops = celldevices.rd(f'{cell}/data/loops.csv')
+    chains = C.defaultdict(list)
+    for r in loops:
+        if r['kind'].startswith('chain'):
+            size, bend = r['kind'][6:].split(', bend ')
+            chains[f'energy chain {size.split(" x ")[0]} mm high inside'].append(
+                f'{r["group"]}: {size} mm inside, bend {bend} mm, {r["length_mm"]} mm long'
+            )
+    for item, notes in sorted(chains.items()):
+        line(cell, item, len(notes), 'pieces of 1 m', note='; '.join(notes))
+    if any('spiral' in r['kind'] for r in loops):
+        line(cell, 'spiral wrap 10 m', 1)
+    straps = [float(r[k].split(' ')[0]) for r in loops for k in ('strap_moving', 'strap_still') if r[k]]
+    if straps:  # and 30 mm that lie flat on the part, for two screws
+        line(cell, 'strap 20 x 2 mm', sum(v + 30 for v in straps) / 1000, 'm', note=f'{len(straps)} straps, lengths and places in data/loops.csv, with two screws M4 and a tie of 5 mm each')  # fmt: skip
+    for r in celldevices.rd('inputs/cell_leads.csv'):
+        if r['cell'] == cell and r['outside_mm']:
+            thick = '4 mm2' in r['why']
+            line(cell, 'soft wire silicone 4 mm2' if thick else 'soft cable silicone, thin', (3 if thick else 1) * float(r['length_m']), 'm', note=r['cable'] + ': ' + r['why'])  # fmt: skip
+
+
 def buying(B):
     """Everything that the electric design adds to the lists of the cells. usd is the sum of the line."""
     P, L = B['prices'], []
@@ -89,6 +112,7 @@ def buying(B):
         if k:
             line(c, 'small drive resistor 249 ohm', k, note='turns the 0 to 20 mA of the module into 0 to 5 V')
         cables(c, p.numbered)
+        moving(c, line)
         line(c, 'single wires and ends', 1)
         line(c, 'earth bar 24 screws', 1)
     for item, k in sorted(C.Counter(d['item'] for d in B['shared']).items()):
