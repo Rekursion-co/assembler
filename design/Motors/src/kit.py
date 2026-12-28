@@ -12,7 +12,7 @@ HOME = pathlib.Path(__file__).resolve().parents[1]
 # g/cm³
 DENSITY = {
     'EN AW-6082': 2.70, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41,
-    'GPO-3': 1.85, 'EN AW-5754': 2.67, 'glass wool': 0.12, 'polycarbonate': 1.2, 'PTFE': 2.2,
+    'GPO-3': 1.85, 'EN AW-5754': 2.67, 'glass wool': 0.12, 'polycarbonate': 1.2, 'PTFE': 2.2, 'bronze': 8.8,
 }  # fmt: skip
 
 
@@ -137,7 +137,7 @@ class Place:
 
 
 def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far, bar):
-    """Lock of a hatch that swings, with its key. The price of both stands with the hatch.
+    """Lock of a hatch that swings, with its key. The price of the lock stands with the hatch.
 
     place: u along the lock from its cable end to its head, v out of its mouth towards the key, w away from its plate. far: v of the face that carries
     the key. bar: (name, shapes, long) of the part that takes the threads of the key. hatch: the part between key and bar, or nothing.
@@ -159,8 +159,8 @@ def hatch_lock(c, name, place, group, plate, wall, material, hatch, moving, far,
     k = c.add(title, moving, shapes, 'mill', 'EN AW-6082', cut=holes)
     if hatch:
         c.names[hatch]['cut'] += [r('v', key, w, 1.5, far - 7, far + 6.1) for w in pins]
-    e = c.add(f'{name} key', moving, [b(key - 3, key + 3, -11.4, far - 6, high - 4.85, high + 4.85), b(key - 10, key + 10, far - 6, far, high - 20, high + 20)],
-              'buy', 'radius actuator', cut=holes, kg=0.04, note='ACR-1, in the price of the hatch. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set')  # fmt: skip
+    e = c.buy(f'{name} key', moving, [b(key - 3, key + 3, -11.4, far - 6, high - 4.85, high + 4.85), b(key - 10, key + 10, far - 6, far, high - 20, high + 20)],
+              'radius actuator', cut=holes, note='ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set')  # fmt: skip
     for w in (high - 15, high + 15):
         c.screw('M4', long, place.point(key, far - 6, w), place.way('v'), [e, *([hatch] if hatch else []), k])
     for w in pins:

@@ -5,6 +5,7 @@ M5,25,4441.0,665.0,915.0,0 0 1,5,Cut deck + Coil cheek 2
 M5,25,4441.0,715.0,915.0,0 0 1,5,Cut deck + Coil cheek 2
 M5,25,4357.0,515.0,915.0,0 0 1,5,Cut deck + Feed wall
 M5,25,4357.0,585.0,915.0,0 0 1,5,Cut deck + Feed wall
+M3,6,4441.1,517.0,955.0,1 0 0,0.0,Drawer spring plate + Drawer earth spring + Feed wall 2
 M5,25,4443.0,515.0,915.0,0 0 1,5,Cut deck + Feed wall 2
 M5,25,4443.0,585.0,915.0,0 0 1,5,Cut deck + Feed wall 2
 M4,16,4352.0,570.0,1022.0,1 0 0,4,Feed wall + Straightener
@@ -27,6 +28,12 @@ M3,16,4450.0,410.0,1034.0,-1 0 0,2,Cut table wall 2 + Cut grid
 M3,16,4450.0,450.0,1034.0,-1 0 0,2,Cut table wall 2 + Cut grid
 M4,20,4378.0,505.7,932.0,0 -1 0,4,Drawer front + Drawer floor
 M4,20,4422.0,505.7,932.0,0 -1 0,4,Drawer front + Drawer floor
+M5,25,4379.0,63.0,915.0,0 0 1,5,Cut deck + Drawer switch foot
+M5,25,4421.0,63.0,915.0,0 0 1,5,Cut deck + Drawer switch foot
+M4,16,4389.0,81.0,948.0,0 -1 0,6,Scrap drawer switch + Drawer switch foot
+M4,16,4389.0,87.0,948.0,0 1 0,6,Scrap drawer magnet + Scrap drawer + Drawer magnet bar
+M4,16,4411.0,81.0,948.0,0 -1 0,6,Scrap drawer switch + Drawer switch foot
+M4,16,4411.0,87.0,948.0,0 1 0,6,Scrap drawer magnet + Scrap drawer + Drawer magnet bar
 M4,16,4388.0,493.7,956.0,0 1 0,4,Drawer front + Drawer handle
 M4,16,4412.0,493.7,956.0,0 1 0,4,Drawer front + Drawer handle
 M5,25,4383.5,107.0,1152.0,0 0 1,5,Cut Y base plate + Cut Y bearing block

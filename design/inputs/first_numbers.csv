@@ -95,7 +95,7 @@ Lathe,drill sleeve,C12 ER11M L100,,,
 Lathe,fixed centre,3900-5056,,,cone MT1 and not a round shank of 12 mm
 Lathe,glass scale,KA300 with 1 um and 770 mm,,,"state 1 µm in the order, the page also sells 5 µm"
 Lathe,hard bar for a first try,product/920,,,
-Lathe,hatch with lock,SLC-F-024-11/11-R4 + ACR-1 + LM-16112-006,,,"ask: Please quote the safety switch SLC-F-024-11/11-R4 (6018200001, locked by a spring) with the radius actuator ACR-1 (3911742398). Please send a drawing of the actuator with all sizes, the places of its holes and how far it swings"
+Lathe,hatch with lock,SLC-F-024-11/11-R4 + LM-16112-006,,,the shops show the magnet type SLC-M: ask for the spring type 6018200001
 Lathe,large wheels,,,,"ask: Please quote seven grinding wheels, shape 1, 150 x 10 mm with a bore of 20 or 32 mm, sintered aluminium oxide, grit 120, hardness J, vitrified bond, for 40 m/s, for hardened steel of 60 HRC. Price for one and for seven, smallest order and time?"
 Lathe,lock solenoid,MQ8-Z45B,,,the pin is made here
 Lathe,magnet,,,,part of our own motor M60: in the price of its material
@@ -109,6 +109,7 @@ Lathe,pulley GT3 24,product/171,,,HTD 3M
 Lathe,pulley GT3 80,80-3GT09-2A x 8MM,,,"GT2 profile with 3 mm pitch, as the small pulley and the belt of the work. The bore of 8 mm is turned out to 50 mm here"
 Lathe,pump head,7059327,,,a whole pump: ask for the head alone
 Lathe,radiator 120 mm,1148833,,,
+Lathe,radius actuator,ACR-1 + 3911742398,,,"ask: Please quote five radius actuators ACR-1 (3911742398) for the safety switch SLC-F-024-11/11-R4 (6018200001). Please send a drawing with all sizes and the places of the holes, say how far the blade swings, and confirm the smallest radius of 150 mm"
 Lathe,rail HGR15,HGR15,,,length from the drawing
 Lathe,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
 Lathe,round parts of the cell from a workshop,,,,"ask: Please quote six turned parts of C45 to our drawings, one of each: work spindle 64 x 210 mm with a bore of 27 mm, snout 40 x 284 mm with a bore of 18 mm, two shafts of 25 mm, 122 and 130 mm long, shaft 20 x 73 mm, pin 8 x 26 mm. We grind the bearing seats ourselves: please leave 0.3 mm there. Price for each and time?"
@@ -145,7 +146,7 @@ Mill,coupling small,CXGA,,,bores from the drawing
 Mill,disc springs,ATKK,,,"28 mm, 1.5 mm thick"
 Mill,drive 48 V 40 A,ODrive S1,,https://shop.odriverobotics.com/products/odrive-s1,"the shop refuses programs, open the page by hand"
 Mill,filter panel,6.907-662,,,frame and spark mesh are made here
-Mill,hatch with lock,SLC-F-024-11/11-R4 + ACR-1,,,"ask: Please quote the safety switch SLC-F-024-11/11-R4 (6018200001, locked by a spring) with the radius actuator ACR-1 (3911742398). Please send a drawing of the actuator with all sizes, the places of its holes and how far it swings"
+Mill,hatch with lock,SLC-F-024-11/11-R4,,,the shops show the magnet type SLC-M: ask for the spring type 6018200001. The frame of the hatch is not in this price
 Mill,levelling foot M16,DABC,,,
 Mill,lifting table at the hatch,DJYYSJPTCCS4IXENHV0,,,the rollers on it are not chosen
 Mill,magnet,,,,part of our own motor M60: in the price of its material
@@ -157,6 +158,7 @@ Mill,pin screws of the bars,ISO 4028 M6x12 45H,,,boxes of 100 or 500
 Mill,planetary gearbox 10:1,TQMG17,,,the link shows the type with 15 arc minutes: ask for the one with 30
 Mill,pulley GT3 24,product/171,,,HTD 3M
 Mill,radiator 120 mm,672498,,,
+Mill,radius actuator,ACR-1 + 3911742398,,,"ask: Please quote five radius actuators ACR-1 (3911742398) for the safety switch SLC-F-024-11/11-R4 (6018200001). Please send a drawing with all sizes and the places of the holes, say how far the blade swings, and confirm the smallest radius of 150 mm"
 Mill,rail HGR15,HGR15,,,length from the drawing
 Mill,rail HGR20,HGR20,,https://www.robotdigg.com/product/1122,length from the drawing
 Mill,screws and pins,M6x35,,,sizes and pieces in the screw list of the cell

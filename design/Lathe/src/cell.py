@@ -349,7 +349,7 @@ def turret(c, slide):
             q = c.add('Touch probe', g, [('rod', *a, *b, 6, 0), ('rod', *b, *at(REACH, -12), 1.5, 0)], 'buy', AL, item='touch probe', kg=0.05, note='for turned parts')  # fmt: skip
             c.names[d_]['cut'].append(('rod', *a, *b, 6.05, 0))
             c.hold(q, d_, 'one M4')
-    c.axis('Turret', g, m, 'turn', (1, 0, 0), (0, y, ZC), -360, 360, 0, 'M42', 9.0, 'six places. The free one faces the work while the wheel is at work', eff=0.35, speed=60, accel=120)  # fmt: skip
+    c.axis('Turret', g, m, 'turn', (1, 0, 0), (0, y, ZC), -185, 125, 0, 'M42', 9.0, 'six places. The free one faces the work while the wheel is at work. Its cables set the ends', eff=0.35, speed=60, accel=120)  # fmt: skip
 
 
 def rest(c, car):

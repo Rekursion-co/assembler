@@ -254,7 +254,7 @@ def wrist(c, car):
     c.hold(v, mo, 'clamped on the shaft, the far end runs in a bush')
     cam = c.buy('Camera', g, [box(XC - 16, XC + 16, YC - 74, YC - 46, 1692, 1722), rod('z', XC, YC - 60, 8, 1684, 1692)], 'camera with ring light')  # fmt: skip
     c.hold(cam, h, 'two M3')
-    c.axis('C', m, g, 'turn', (0, 0, 1), (XC, YC, 0), -200, 200, 0, 'M42P', 9, 'turns the gripper, angle sensor on the wheel', gear=40.0, speed=90, accel=400, eff=0.5)  # fmt: skip
+    c.axis('C', m, g, 'turn', (0, 0, 1), (XC, YC, 0), -95, 185, 0, 'M42P', 9, 'turns the gripper, angle sensor on the wheel. Its cables set the ends', gear=40.0, speed=90, accel=400, eff=0.5)  # fmt: skip
 
 
 def gripper(c):

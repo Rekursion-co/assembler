@@ -23,6 +23,6 @@ Test contacts,contacts,base,slide,0 1 0,0 0 0,0,46,0,A15,0.5,8,100,1.0,no,0.25,p
 Runner X,runner,base,slide,1 0 0,0 0 0,-50,1010,743.5,M42,60,800,1500,1.0,no,0.92,"belt GT3, pulley with 20 teeth",6.337
 Runner Z,runner lift,runner,slide,0 0 -1,0 0 0,-0.0,150.0,0,M42B,4.0,100.0,500.0,1.0,yes,0.9,lifts the arm,2.718
 Runner arm,arm,runner lift,turn,0 0 1,4720 770 0,-180,0,-169.4,M42,36,120,240,10,no,0.85,"drawn along the aisle, turns over the stations",0.937
-Runner wrist,hand,arm,turn,0 0 1,5100 770 0,-400,400,-10.6,M42P,360,360,1500,1.0,no,1.0,keeps the hand square to the stations,0.3
+Runner wrist,hand,arm,turn,0 0 1,5100 770 0,-175,85,-10.6,M42P,360,360,1500,1.0,no,1.0,keeps the hand square to the stations,0.3
 Runner finger 1,finger 1,hand,slide,-1 0 0,0 0 0,-22,12,0,A15,0.5,16,200,1.0,no,0.25,both fingers on one drive with a pinion,0.055
 Runner finger 2,finger 2,hand,slide,1 0 0,0 0 0,-22,12,0,A15,0.5,16,200,1.0,no,0.25,both fingers on one drive with a pinion,0.055

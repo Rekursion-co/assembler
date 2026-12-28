@@ -191,8 +191,18 @@ def cut(c):
             box(x0, x1, 500, 600, DECK, 1080),
             'mill',
             AL,
-            cut=[rod('x', 520, 1030, 5, x0 - 1, x1 + 1), rod('x', 520, 1050, 5, x0 - 1, x1 + 1)],
+            cut=[
+                rod('x', 520, 1030, 5, x0 - 1, x1 + 1),
+                rod('x', 520, 1050, 5, x0 - 1, x1 + 1),
+                *([] if x0 < x else [box(4437, 4442.9, 499, 601, 949, 961)]),
+            ],
+            note='' if x0 < x else 'groove for the earth spring of the drawer and its wire',
         )
+        if x0 > x:  # the front of the drawer passes 0.5 mm beside the wall
+            q = c.add('Drawer earth spring', 'base', [box(4442.6, 4442.9, 503, 523, 950, 960), box(4437.7, 4442.6, 503, 503.3, 951, 959), box(4437.5, 4437.8, 498, 503, 951, 959)],
+                      'sheet', 'bronze', note='strip 0.3 mm, hard, bent. Its tongue presses on the bare edge of the drawer front')  # fmt: skip
+            k = c.add('Drawer spring plate', 'base', box(4441.1, 4442.6, 510, 523, 950, 960), 'sheet', 'EN AW-5754', note='the ring terminal of the wire lies between plate and strip')  # fmt: skip
+            c.screw('M3', 6, (4441.1, 517, 955), (1, 0, 0), [k, q, w])
         c.screw('M5', 25, ((x0 + x1) / 2, 515, FLOOR), (0, 0, 1), [d, w], sink=5)
         c.screw('M5', 25, ((x0 + x1) / 2, 585, FLOOR), (0, 0, 1), [d, w], sink=5)
     rolls = c.buy(
@@ -327,6 +337,16 @@ def cut(c):
     front = c.add('Drawer front', 'base', box(4362.5, 4437.5, 493.7, 505.7, 927.5, 1003), 'mill', AL)
     for dx in (-22, 22):
         c.screw('M4', 20, (x + dx, 505.7, 932), (0, -1, 0), [front, plate], sink=4)
+    # The switch stands behind the drawer, its magnet on the back of it. Sizes of the maker: 36 x 26 x 13, holes 22 mm apart, 19 mm from one edge
+    foot = c.add('Drawer switch foot', 'base', box(4374, 4426, 58, 68, DECK, 955), 'mill', AL)
+    eye = c.add('Scrap drawer switch', 'base', box(4382, 4418, 68, 81, 929, 955), 'buy', 'coded magnetic switch', kg=0.1, note='MPC-114105, its price stands with the wiring')  # fmt: skip
+    mag = c.add('Scrap drawer magnet', 'base', box(4382, 4418, 87, 100, 929, 955), 'buy', 'coded magnet', kg=0.03, note='comes with the switch, 6 mm in front of it')  # fmt: skip
+    nut = c.add('Drawer magnet bar', 'base', box(4380, 4420, 101, 109, 940, 956), 'bar', AL, note='inside the drawer')
+    for dx in (-21, 21):
+        c.screw('M5', 25, (x + dx, 63, FLOOR), (0, 0, 1), [d, foot], sink=5)
+    for dx in (-11, 11):
+        c.screw('M4', 16, (x + dx, 81, 948), (0, -1, 0), [eye, foot], sink=6)
+        c.screw('M4', 16, (x + dx, 87, 948), (0, 1, 0), [mag, tray, nut], sink=6)
     grip = c.add('Drawer handle', 'base', box(4380, 4420, 505.7, 525, 950, 962), 'print', 'POM-C', note='black')
     for dx in (-12, 12):
         c.screw('M4', 16, (x + dx, 493.7, 956), (0, 1, 0), [front, grip], sink=4)
@@ -1369,8 +1389,8 @@ def runner(c):
         'turn',
         (0, 0, 1),
         (tip, PIVOT, 0),
-        -400,
-        400,
+        -175,  # the programs need -170 to 80, and the cables have to follow
+        85,
         -10.6,
         'M42P',
         360,

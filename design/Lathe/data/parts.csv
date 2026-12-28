@@ -157,25 +157,25 @@ no,name,group,make,material,size,kg,usd,note
 156,Housing back,base,sheet,EN AW-5754,1492x1.5x436,2.6053,,sheet
 157,Housing roof,base,sheet,EN AW-5754,1492x814x1.5,4.864,,sheet
 158,Housing front,base,sheet,EN AW-5754,1492x1.5x436,1.7001,,"sheet, holds the pieces of a burst wheel"
-159,Hatch,base,buy,hatch with lock,166x5x364,0.6,170.9,
+159,Hatch,base,buy,hatch with lock,166x5x364,0.6,163.3,
 160,Hatch lock,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
 161,Hatch lock plate,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
 162,Hatch key bar,base,mill,EN AW-6082,20x10x40,0.0214,,
-163,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,,"ACR-1, in the price of the hatch. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+163,Hatch lock key,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
 164,Hatch lock key pin,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
 165,Hatch lock key pin 2,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-166,Hatch 2,base,buy,hatch with lock,166x5x364,0.6,170.9,
+166,Hatch 2,base,buy,hatch with lock,166x5x364,0.6,163.3,
 167,Hatch lock 2,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
 168,Hatch lock plate 2,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
 169,Hatch key bar 2,base,mill,EN AW-6082,20x10x40,0.0214,,
-170,Hatch lock key 2,base,buy,radius actuator,20x48.9x40,0.04,,"ACR-1, in the price of the hatch. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+170,Hatch lock key 2,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
 171,Hatch lock key pin 3,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
 172,Hatch lock key pin 4,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
-173,Hatch 3,base,buy,hatch with lock,166x5x364,0.6,170.9,
+173,Hatch 3,base,buy,hatch with lock,166x5x364,0.6,163.3,
 174,Hatch lock 3,base,buy,guard lock body,192x42x44,0.484,,"SLC-F-024-11/11-R4, in the price of the hatch. A spring locks it, 24 V open it"
 175,Hatch lock plate 3,base,mill,EN AW-5754,155x60.5x69,0.3717,,one piece or welded from three
 176,Hatch key bar 3,base,mill,EN AW-6082,20x10x40,0.0214,,
-177,Hatch lock key 3,base,buy,radius actuator,20x48.9x40,0.04,,"ACR-1, in the price of the hatch. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
+177,Hatch lock key 3,base,buy,radius actuator,20x48.9x40,0.04,7.6,"ACR-1. Take the places of its screws from the part itself. The screws get heads that only turn one way, the holes for the pins are drilled when it is set"
 178,Hatch lock key pin 5,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
 179,Hatch lock key pin 6,base,buy,dowel pin 3x16,3x16x3,0.0009,0.1,
 180,Housing filter cover,base,sheet,EN AW-5754,138x2x364,0.2682,,its screws stay in it

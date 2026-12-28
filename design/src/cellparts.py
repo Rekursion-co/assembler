@@ -39,7 +39,7 @@ LENGTHS[8] = (12, 16, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100)
 LEAD[8] = 2.5
 SOFT = ('PETG', 'POM', 'PTFE', 'GPO', 'polyurethane')  # a thread in it does not last
 DENSITY = {  # g/cm3
-    'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
+    'EN AW-6082': 2.70, 'EN AW-5754': 2.67, 'S275': 7.85, 'C45': 7.85, 'brass': 8.5, 'bronze': 8.8, 'copper': 8.9, 'PETG': 1.27, 'POM-C': 1.41, 'GPO-3': 1.85,
     'plastic with PTFE': 1.6, 'felt': 0.3, 'PTFE': 2.2, 'mineral': 2.3, 'polyurethane': 1.2, 'polycarbonate': 1.2,
 }  # fmt: skip
 CUT = ('mill', 'bar', 'turn')  # made by taking metal away

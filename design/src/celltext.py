@@ -14,7 +14,7 @@ OPEN = {  # what a person still has to do, by cell
         'The grinding wheel of this cell has no lock of its own. Measure its run-down without a drive: it has to stand before the doors of the line open.',
         'Heater cartridges for 48 V are not on the shelf anywhere, see [the motor cell](../README.md).',
         'The air tank stays under pressure in a stop, because it feeds two cells. Empty it at its drain before any work on the air.',
-        'The switch of the scrap drawer has no screws in the drawings yet. Its place: on the deck behind the drawer, x 4382 to 4418, y 68 to 81, z 929 to 955, the magnet on the back of the drawer, 6 mm in front of it. The maker allows 8 mm for a sure contact, but the drawer is steel behind the magnet: try it. The front of the drawer sits on two screws that the switch does not see: they need a head for a special tool.',
+        'The switch of the scrap drawer stands on a foot behind the drawer, its magnet 6 mm in front of it on the back of the drawer. The maker allows 8 mm for a sure contact, but the drawer is steel behind the magnet: try it. The switch does not see whether the front of the drawer is on it. Two screws hold the front and need a hex key: never run the laser without it.',
         'The black hose of 8 mm for the cutting air, and the cables of camera and switches: take the outside of the bought ones before the cable gland is printed.',
     ),
     'Mill': (

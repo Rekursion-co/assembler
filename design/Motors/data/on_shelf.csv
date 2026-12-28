@@ -7,7 +7,9 @@ Coil cheek,4359.0,690.0,0.6167
 Coil cheek 2,4441.0,690.0,0.6167
 Strip,4400.0,400.0,0.1
 Feed wall,4357.0,550.0,0.4089
-Feed wall 2,4443.0,550.0,0.4089
+Feed wall 2,4443.0,550.0,0.393
+Drawer earth spring,4440.2,510.5,0.0007
+Drawer spring plate,4441.9,516.5,0.0005
 Feed roll,4404.0,520.0,0.7
 Press roll,4399.0,520.0,0.2625
 Light washer,4363.0,520.0,0.0005
@@ -25,6 +27,10 @@ Cut funnel,4400.0,430.0,0.0685
 Drawer floor,4400.0,296.9,0.5783
 Scrap drawer,4400.0,294.0,0.4419
 Drawer front,4400.0,499.7,0.1835
+Drawer switch foot,4400.0,63.0,0.0393
+Scrap drawer switch,4400.0,74.5,0.1
+Scrap drawer magnet,4400.0,93.5,0.03
+Drawer magnet bar,4400.0,105.0,0.0138
 Drawer handle,4400.0,515.4,0.0131
 Cut Y base plate,4400.0,187.0,0.8258
 Cut Y motor,4400.0,67.0,0.16
