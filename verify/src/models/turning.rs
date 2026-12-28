@@ -910,8 +910,9 @@ fn price(d: &Design) -> Vec<Finding> {
         .iter()
         .find(|l| &l["what"] == "assembler" || &l["name"] == "assembler")
         .map_or(f64::NAN, |l| l.f("each_USD"));
-    let outside =
-        list.iter().filter(|r| &r["work"] == "outside").map(|r| r.f("pieces")).sum::<f64>() * g("outside_usd") * whole;
+    // turned parts that the first line needs and the cell cannot make. The used lathe would make them
+    let away: f64 = list.iter().filter(|r| &r["work"] == "outside").map(|r| r.f("first_line")).sum();
+    let outside = away * g("outside_usd") * whole;
     let cases = d.rows("Lathe/data/saving.csv");
     let paid = |n: &str| cases.iter().find(|r| r["case"].starts_with(n)).map_or(f64::NAN, |r| r.f("pay_usd"));
     let each = bought - material - hours * pay + paid("used") - paid("lathe") - outside;
@@ -923,8 +924,8 @@ fn price(d: &Design) -> Vec<Finding> {
             .basis("Linear/data/bill.csv and data/parts.csv, with freight and 20 % reserve")
             .note("Counts in the price of the parts of a line (finding F111). Work is in turning.saving"),
         least("turning.saving", "What the first line saves over the price of the cell, with all pay", round((each + lathe) / cell, 2), "x", 1.0)
-            .worst(format!("US${each:.0} for each line after {hours:.0} h of people, US${lathe:.0} for the used lathe, against US${cell:.0}"))
-            .basis("pay for putting units together, grinding and parts from outside is taken off"),
+            .worst(format!("US${each:.0} for each line after {hours:.0} h of people, US${lathe:.0} for the used lathe, {away:.0} parts from outside for US${outside:.0}, against US${cell:.0}"))
+            .basis("pay for putting units together and grinding is taken off, and US$45 for each turned part that the cell cannot make, a guess"),
         most("turning.count", "Axes that are chosen but not in the bill, or the other way", (used - whole_bill).abs(), "axes", 0.0)
             .basis("Linear/data/choice.csv against Linear/data/bill.csv"),
     ]

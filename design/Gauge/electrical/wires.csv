@@ -22,141 +22,141 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 21,FB43,2,G3,L,cabinet,black,1.5,0.8,230,2.29,0.02,no,mains of G3
 22,FB43,N',G3,N,cabinet,light blue,1.5,0.8,230,2.29,0.02,no,mains of G3
 23,G3,PE,PEC,3,cabinet,green-yellow,1.5,0.8,0,0.0,,no,earth
-24,G3,+V,F3,bar,cabinet,black,4.0,0.8,48,2.1,0.03,no,48 V of G3
-25,G3,-V,F3,zero bar,cabinet,black,4.0,0.8,48,2.1,0.03,no,zero of G3
+24,G3,+V,F3,bar,cabinet,black,4.0,0.8,48,2.12,0.03,no,48 V of G3
+25,G3,-V,F3,zero bar,cabinet,black,4.0,0.8,48,2.12,0.03,no,zero of G3
 26,F3,1,U1,VDC,cabinet,black,0.75,0.8,48,5.0,0.43,no,48 V of U1
 27,F3,zero 1,U1,GND,cabinet,black,0.75,0.8,48,5.0,0.43,no,"48 V of U1, zero"
 28,U1,housing,PEC,4,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
 29,U1,13 DICOM,X0C,1.1,cabinet,white-blue,1.0,0.8,24,0.0,,no,inputs see 24 V as on
 30,U1,11 DOCOM,X0C,1.2,cabinet,white-blue,1.0,0.8,24,0.0,,no,zero of the brake outputs
-31,U1,MOTOR 1 A+,Z motor,A+,WM Z motor,core 1,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
-32,U1,MOTOR 1 A-,Z motor,A-,WM Z motor,core 2,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
-33,U1,MOTOR 1 B+,Z motor,B+,WM Z motor,core 3,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
-34,U1,MOTOR 1 B-,Z motor,B-,WM Z motor,core 4,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
-35,U1,ENC 1 5 V,Z motor encoder,5 V,WE Z motor,core 1,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
-36,U1,ENC 1 0 V,Z motor encoder,0 V,WE Z motor,core 2,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
-37,U1,ENC 1 A+,Z motor encoder,A+,WE Z motor,core 3,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
-38,U1,ENC 1 A-,Z motor encoder,A-,WE Z motor,core 4,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
-39,U1,ENC 1 B+,Z motor encoder,B+,WE Z motor,core 5,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
-40,U1,ENC 1 B-,Z motor encoder,B-,WE Z motor,core 6,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
+31,U1,MOTOR 4 A+,X motor,A+,WM X motor,core 1,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+32,U1,MOTOR 4 A-,X motor,A-,WM X motor,core 2,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+33,U1,MOTOR 4 B+,X motor,B+,WM X motor,core 3,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+34,U1,MOTOR 4 B-,X motor,B-,WM X motor,core 4,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
+35,U1,ENC 4 5 V,X motor encoder,5 V,WE X motor,core 1,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+36,U1,ENC 4 0 V,X motor encoder,0 V,WE X motor,core 2,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+37,U1,ENC 4 A+,X motor encoder,A+,WE X motor,core 3,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+38,U1,ENC 4 A-,X motor encoder,A-,WE X motor,core 4,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+39,U1,ENC 4 B+,X motor encoder,B+,WE X motor,core 5,0.14,4.9,5,0.06,1.64,no,encoder of X motor
+40,U1,ENC 4 B-,X motor encoder,B-,WE X motor,core 6,0.14,4.9,5,0.06,1.64,no,encoder of X motor
 41,G2,+V,F2,bar,cabinet,blue,2.5,0.8,24,4.08,0.21,no,24 V of G2
 42,G2,-V,X0C,2.1,cabinet,white-blue,2.5,0.8,24,4.08,0.21,no,zero of G2
 43,F2,1,XbrakesC,1.1,cabinet,blue,0.75,0.8,24,0.39,0.07,no,24 V for brakes
-44,XbrakesC,1.2,KB,24V,W XbrakesC,core 1,1.0,4.5,24,0.39,0.29,no,"relay board, off in a stop"
-45,KB,0V,X0C,2.2,W KB,core 1,1.0,4.5,24,0.39,0.29,no,relay board
-46,U1,7 1DO1,KB,IN1,W U1,core 1,0.5,4.5,24,0.0,,no,the drive opens its brake itself
-47,KB,NO1,Z motor brake,+,WM Z motor,core 5,0.5,1.8,24,0.25,0.15,no,brake of Z motor
-48,Z motor brake,-,X0C,3.1,WM Z motor,core 6,0.5,4.2,24,0.25,0.34,no,brake of Z motor
-49,XbrakesC,2.1,Z home,1,W Z home,core 1,0.34,4.2,24,0.02,0.04,no,Z home
-50,Z home,2,U1,1 1DI1,W Z home,core 2,0.34,4.2,24,0.02,0.04,no,Z home
-51,U1,MOTOR 2 A+,Grip motor,A+,WM Grip motor,core 1,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
-52,U1,MOTOR 2 A-,Grip motor,A-,WM Grip motor,core 2,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
-53,U1,MOTOR 2 B+,Grip motor,B+,WM Grip motor,core 3,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
-54,U1,MOTOR 2 B-,Grip motor,B-,WM Grip motor,core 4,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
-55,U1,ENC 2 5 V,Grip motor encoder,5 V,WE Grip motor,core 1,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
-56,U1,ENC 2 0 V,Grip motor encoder,0 V,WE Grip motor,core 2,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
-57,U1,ENC 2 A+,Grip motor encoder,A+,WE Grip motor,core 3,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
-58,U1,ENC 2 A-,Grip motor encoder,A-,WE Grip motor,core 4,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
-59,U1,ENC 2 B+,Grip motor encoder,B+,WE Grip motor,core 5,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
-60,U1,ENC 2 B-,Grip motor encoder,B-,WE Grip motor,core 6,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
-61,XbrakesC,2.2,Grip home,1,W Grip home,core 1,0.34,3.9,24,0.02,0.04,no,Grip home
-62,Grip home,2,U1,2 2DI1,W Grip home,core 2,0.34,3.9,24,0.02,0.04,no,Grip home
-63,U1,MOTOR 4 A+,Turner motor,A+,WM Turner motor,core 1,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
-64,U1,MOTOR 4 A-,Turner motor,A-,WM Turner motor,core 2,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
-65,U1,MOTOR 4 B+,Turner motor,B+,WM Turner motor,core 3,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
-66,U1,MOTOR 4 B-,Turner motor,B-,WM Turner motor,core 4,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
-67,U1,ENC 4 5 V,Turner motor encoder,5 V,WE Turner motor,core 1,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
-68,U1,ENC 4 0 V,Turner motor encoder,0 V,WE Turner motor,core 2,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
-69,U1,ENC 4 A+,Turner motor encoder,A+,WE Turner motor,core 3,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
-70,U1,ENC 4 A-,Turner motor encoder,A-,WE Turner motor,core 4,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
-71,U1,ENC 4 B+,Turner motor encoder,B+,WE Turner motor,core 5,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
-72,U1,ENC 4 B-,Turner motor encoder,B-,WE Turner motor,core 6,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
-73,XbrakesC,3.1,Turn home,+,W Turn home,core 1,0.34,3.0,24,0.02,0.03,no,Turn home
-74,Turn home,out,U1,16 4DI1,W Turn home,core 2,0.34,3.0,24,0.02,0.03,no,Turn home
-75,Turn home,-,X0C,3.2,W Turn home,core 3,0.34,3.0,24,0.02,0.03,no,Turn home
-76,U1,MOTOR 3 A+,Pad motor,A+,WM Pad motor,core 1,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
-77,U1,MOTOR 3 A-,Pad motor,A-,WM Pad motor,core 2,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
-78,U1,MOTOR 3 B+,Pad motor,B+,WM Pad motor,core 3,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
-79,U1,MOTOR 3 B-,Pad motor,B-,WM Pad motor,core 4,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
-80,U1,ENC 3 5 V,Pad motor encoder,5 V,WE Pad motor,core 1,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
-81,U1,ENC 3 0 V,Pad motor encoder,0 V,WE Pad motor,core 2,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
-82,U1,ENC 3 A+,Pad motor encoder,A+,WE Pad motor,core 3,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
-83,U1,ENC 3 A-,Pad motor encoder,A-,WE Pad motor,core 4,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
-84,U1,ENC 3 B+,Pad motor encoder,B+,WE Pad motor,core 5,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
-85,U1,ENC 3 B-,Pad motor encoder,B-,WE Pad motor,core 6,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
-86,XbrakesC,3.2,Pad home,1,W Pad home,core 1,0.34,2.7,24,0.02,0.03,no,Pad home
-87,Pad home,2,U1,15 3DI1,W Pad home,core 2,0.34,2.7,24,0.02,0.03,no,Pad home
-88,F3,2,U2,SUPPLY 3 and 4,cabinet,black,0.75,0.8,48,5.0,0.43,no,48 V of U2
-89,F3,zero 2,U2,SUPPLY 6 and 7,cabinet,black,0.75,0.8,48,5.0,0.43,no,"48 V of U2, zero"
-90,U2,housing,PEC,5,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
-91,G1,+V,F1,bar,cabinet,blue,2.5,0.8,24,6.08,0.32,no,24 V of G1
-92,G1,-V,X0C,4.1,cabinet,white-blue,2.5,0.8,24,6.08,0.32,no,zero of G1
-93,F1,1,XdrivesC,1.1,cabinet,blue,0.75,0.8,24,0.15,0.03,no,24 V for drives
-94,XdrivesC,1.2,U2,SUPPLY 5,cabinet,blue,1.0,0.8,24,0.15,0.02,no,"electronics of the drive, stays on"
-95,XbrakesC,4.1,U2,SUPPLY 2,cabinet,blue,1.0,0.8,24,0.3,0.04,no,"brakes and home switches, off in a stop"
-96,U2,SUPPLY 8,X0C,4.2,cabinet,white-blue,1.0,0.8,24,0.45,0.06,no,zero of 24 V
-97,U2,MOTOR 2 A+,X motor,A+,WM X motor,core 1,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
-98,U2,MOTOR 2 A-,X motor,A-,WM X motor,core 2,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
-99,U2,MOTOR 2 B+,X motor,B+,WM X motor,core 3,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
-100,U2,MOTOR 2 B-,X motor,B-,WM X motor,core 4,0.75,4.9,48,3.95,2.1,no,"motor cable of X motor, screened"
-101,U2,ENC 2 5 V,X motor encoder,5 V,WE X motor,core 1,0.14,4.9,5,0.06,1.64,no,encoder of X motor
-102,U2,ENC 2 0 V,X motor encoder,0 V,WE X motor,core 2,0.14,4.9,5,0.06,1.64,no,encoder of X motor
-103,U2,ENC 2 A+,X motor encoder,A+,WE X motor,core 3,0.14,4.9,5,0.06,1.64,no,encoder of X motor
-104,U2,ENC 2 A-,X motor encoder,A-,WE X motor,core 4,0.14,4.9,5,0.06,1.64,no,encoder of X motor
-105,U2,ENC 2 B+,X motor encoder,B+,WE X motor,core 5,0.14,4.9,5,0.06,1.64,no,encoder of X motor
-106,U2,ENC 2 B-,X motor encoder,B-,WE X motor,core 6,0.14,4.9,5,0.06,1.64,no,encoder of X motor
-107,U2,ENC 2 24 V,X home,1,W X home,core 1,0.34,4.9,24,0.02,0.05,no,X home
-108,X home,2,U2,ENC 2 home,W X home,core 2,0.34,4.9,24,0.02,0.05,no,X home
-109,U2,MOTOR 3 A+,Y motor,A+,WM Y motor,core 1,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
-110,U2,MOTOR 3 A-,Y motor,A-,WM Y motor,core 2,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
-111,U2,MOTOR 3 B+,Y motor,B+,WM Y motor,core 3,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
-112,U2,MOTOR 3 B-,Y motor,B-,WM Y motor,core 4,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
-113,U2,ENC 3 5 V,Y motor encoder,5 V,WE Y motor,core 1,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
-114,U2,ENC 3 0 V,Y motor encoder,0 V,WE Y motor,core 2,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
-115,U2,ENC 3 A+,Y motor encoder,A+,WE Y motor,core 3,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
-116,U2,ENC 3 A-,Y motor encoder,A-,WE Y motor,core 4,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
-117,U2,ENC 3 B+,Y motor encoder,B+,WE Y motor,core 5,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
-118,U2,ENC 3 B-,Y motor encoder,B-,WE Y motor,core 6,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
-119,U2,ENC 3 24 V,Y home,1,W Y home,core 1,0.34,4.2,24,0.02,0.04,no,Y home
-120,Y home,2,U2,ENC 3 home,W Y home,core 2,0.34,4.2,24,0.02,0.04,no,Y home
-121,U2,MOTOR 1 A+,Wrist motor,A+,WM Wrist motor,core 1,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
-122,U2,MOTOR 1 A-,Wrist motor,A-,WM Wrist motor,core 2,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
-123,U2,MOTOR 1 B+,Wrist motor,B+,WM Wrist motor,core 3,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
-124,U2,MOTOR 1 B-,Wrist motor,B-,WM Wrist motor,core 4,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
-125,U2,ENC 1 5 V,Wrist motor encoder,5 V,WE Wrist motor,core 1,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
-126,U2,ENC 1 0 V,Wrist motor encoder,0 V,WE Wrist motor,core 2,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
-127,U2,ENC 1 A+,Wrist motor encoder,A+,WE Wrist motor,core 3,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
-128,U2,ENC 1 A-,Wrist motor encoder,A-,WE Wrist motor,core 4,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
-129,U2,ENC 1 B+,Wrist motor encoder,B+,WE Wrist motor,core 5,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
-130,U2,ENC 1 B-,Wrist motor encoder,B-,WE Wrist motor,core 6,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
-131,U2,ENC 1 24 V,C home,+,W C home,core 1,0.34,4.0,24,0.02,0.04,no,C home
-132,C home,out,U2,ENC 1 home,W C home,core 2,0.34,4.0,24,0.02,0.04,no,C home
-133,C home,-,U2,ENC 1 0 V,W C home,core 3,0.34,4.0,24,0.02,0.04,no,C home
+44,XbrakesC,1.2,X home,1,W X home,core 1,0.34,4.9,24,0.02,0.05,no,X home
+45,X home,2,U1,16 4DI1,W X home,core 2,0.34,4.9,24,0.02,0.05,no,X home
+46,U1,MOTOR 1 A+,Z motor,A+,WM Z motor,core 1,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
+47,U1,MOTOR 1 A-,Z motor,A-,WM Z motor,core 2,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
+48,U1,MOTOR 1 B+,Z motor,B+,WM Z motor,core 3,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
+49,U1,MOTOR 1 B-,Z motor,B-,WM Z motor,core 4,0.75,4.2,48,3.0,1.36,no,"motor cable of Z motor, screened"
+50,U1,ENC 1 5 V,Z motor encoder,5 V,WE Z motor,core 1,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
+51,U1,ENC 1 0 V,Z motor encoder,0 V,WE Z motor,core 2,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
+52,U1,ENC 1 A+,Z motor encoder,A+,WE Z motor,core 3,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
+53,U1,ENC 1 A-,Z motor encoder,A-,WE Z motor,core 4,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
+54,U1,ENC 1 B+,Z motor encoder,B+,WE Z motor,core 5,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
+55,U1,ENC 1 B-,Z motor encoder,B-,WE Z motor,core 6,0.14,4.2,5,0.06,1.4,no,encoder of Z motor
+56,XbrakesC,2.1,KB,24V,W XbrakesC,core 1,1.0,4.5,24,0.39,0.29,no,"relay board, off in a stop"
+57,KB,0V,X0C,2.2,W KB,core 1,1.0,4.5,24,0.39,0.29,no,relay board
+58,U1,7 1DO1,KB,IN1,W U1,core 1,0.5,4.5,24,0.0,,no,the drive opens its brake itself
+59,KB,NO1,Z motor brake,+,WM Z motor,core 5,0.5,1.8,24,0.25,0.15,no,brake of Z motor
+60,Z motor brake,-,X0C,3.1,WM Z motor,core 6,0.5,4.2,24,0.25,0.34,no,brake of Z motor
+61,XbrakesC,2.2,Z home,1,W Z home,core 1,0.34,4.2,24,0.02,0.04,no,Z home
+62,Z home,2,U1,1 1DI1,W Z home,core 2,0.34,4.2,24,0.02,0.04,no,Z home
+63,U1,MOTOR 3 A+,Wrist motor,A+,WM Wrist motor,core 1,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
+64,U1,MOTOR 3 A-,Wrist motor,A-,WM Wrist motor,core 2,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
+65,U1,MOTOR 3 B+,Wrist motor,B+,WM Wrist motor,core 3,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
+66,U1,MOTOR 3 B-,Wrist motor,B-,WM Wrist motor,core 4,0.75,4.0,48,1.4,0.61,no,"motor cable of Wrist motor, screened"
+67,U1,ENC 3 5 V,Wrist motor encoder,5 V,WE Wrist motor,core 1,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
+68,U1,ENC 3 0 V,Wrist motor encoder,0 V,WE Wrist motor,core 2,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
+69,U1,ENC 3 A+,Wrist motor encoder,A+,WE Wrist motor,core 3,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
+70,U1,ENC 3 A-,Wrist motor encoder,A-,WE Wrist motor,core 4,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
+71,U1,ENC 3 B+,Wrist motor encoder,B+,WE Wrist motor,core 5,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
+72,U1,ENC 3 B-,Wrist motor encoder,B-,WE Wrist motor,core 6,0.14,4.0,5,0.06,1.34,no,encoder of Wrist motor
+73,XbrakesC,3.1,C home,+,W C home,core 1,0.34,4.0,24,0.02,0.04,no,C home
+74,C home,out,U1,15 3DI1,W C home,core 2,0.34,4.0,24,0.02,0.04,no,C home
+75,C home,-,X0C,3.2,W C home,core 3,0.34,4.0,24,0.02,0.04,no,C home
+76,U1,MOTOR 2 A+,Turner motor,A+,WM Turner motor,core 1,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
+77,U1,MOTOR 2 A-,Turner motor,A-,WM Turner motor,core 2,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
+78,U1,MOTOR 2 B+,Turner motor,B+,WM Turner motor,core 3,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
+79,U1,MOTOR 2 B-,Turner motor,B-,WM Turner motor,core 4,0.75,3.0,48,3.0,0.97,no,"motor cable of Turner motor, screened"
+80,U1,ENC 2 5 V,Turner motor encoder,5 V,WE Turner motor,core 1,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
+81,U1,ENC 2 0 V,Turner motor encoder,0 V,WE Turner motor,core 2,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
+82,U1,ENC 2 A+,Turner motor encoder,A+,WE Turner motor,core 3,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
+83,U1,ENC 2 A-,Turner motor encoder,A-,WE Turner motor,core 4,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
+84,U1,ENC 2 B+,Turner motor encoder,B+,WE Turner motor,core 5,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
+85,U1,ENC 2 B-,Turner motor encoder,B-,WE Turner motor,core 6,0.14,3.0,5,0.06,1.0,no,encoder of Turner motor
+86,XbrakesC,3.2,Turn home,+,W Turn home,core 1,0.34,3.0,24,0.02,0.03,no,Turn home
+87,Turn home,out,U1,2 2DI1,W Turn home,core 2,0.34,3.0,24,0.02,0.03,no,Turn home
+88,Turn home,-,X0C,4.1,W Turn home,core 3,0.34,3.0,24,0.02,0.03,no,Turn home
+89,F3,2,U2,SUPPLY 3 and 4,cabinet,black,0.75,0.8,48,5.0,0.43,no,48 V of U2
+90,F3,zero 2,U2,SUPPLY 6 and 7,cabinet,black,0.75,0.8,48,5.0,0.43,no,"48 V of U2, zero"
+91,U2,housing,PEC,5,cabinet,green-yellow,2.5,0.8,0,0.0,,no,earth
+92,G1,+V,F1,bar,cabinet,blue,2.5,0.8,24,6.08,0.32,no,24 V of G1
+93,G1,-V,X0C,4.2,cabinet,white-blue,2.5,0.8,24,6.08,0.32,no,zero of G1
+94,F1,1,XdrivesC,1.1,cabinet,blue,0.75,0.8,24,0.15,0.03,no,24 V for drives
+95,XdrivesC,1.2,U2,SUPPLY 5,cabinet,blue,1.0,0.8,24,0.15,0.02,no,"electronics of the drive, stays on"
+96,XbrakesC,4.1,U2,SUPPLY 2,cabinet,blue,1.0,0.8,24,0.3,0.04,no,"brakes and home switches, off in a stop"
+97,U2,SUPPLY 8,X0C,5.1,cabinet,white-blue,1.0,0.8,24,0.45,0.06,no,zero of 24 V
+98,U2,MOTOR 3 A+,Y motor,A+,WM Y motor,core 1,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
+99,U2,MOTOR 3 A-,Y motor,A-,WM Y motor,core 2,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
+100,U2,MOTOR 3 B+,Y motor,B+,WM Y motor,core 3,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
+101,U2,MOTOR 3 B-,Y motor,B-,WM Y motor,core 4,0.75,4.2,48,3.0,1.36,no,"motor cable of Y motor, screened"
+102,U2,ENC 3 5 V,Y motor encoder,5 V,WE Y motor,core 1,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
+103,U2,ENC 3 0 V,Y motor encoder,0 V,WE Y motor,core 2,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
+104,U2,ENC 3 A+,Y motor encoder,A+,WE Y motor,core 3,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
+105,U2,ENC 3 A-,Y motor encoder,A-,WE Y motor,core 4,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
+106,U2,ENC 3 B+,Y motor encoder,B+,WE Y motor,core 5,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
+107,U2,ENC 3 B-,Y motor encoder,B-,WE Y motor,core 6,0.14,4.2,5,0.06,1.4,no,encoder of Y motor
+108,U2,ENC 3 24 V,Y home,1,W Y home,core 1,0.34,4.2,24,0.02,0.04,no,Y home
+109,Y home,2,U2,ENC 3 home,W Y home,core 2,0.34,4.2,24,0.02,0.04,no,Y home
+110,U2,MOTOR 1 A+,Grip motor,A+,WM Grip motor,core 1,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
+111,U2,MOTOR 1 A-,Grip motor,A-,WM Grip motor,core 2,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
+112,U2,MOTOR 1 B+,Grip motor,B+,WM Grip motor,core 3,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
+113,U2,MOTOR 1 B-,Grip motor,B-,WM Grip motor,core 4,0.75,3.9,48,1.4,0.59,no,"motor cable of Grip motor, screened"
+114,U2,ENC 1 5 V,Grip motor encoder,5 V,WE Grip motor,core 1,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
+115,U2,ENC 1 0 V,Grip motor encoder,0 V,WE Grip motor,core 2,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
+116,U2,ENC 1 A+,Grip motor encoder,A+,WE Grip motor,core 3,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
+117,U2,ENC 1 A-,Grip motor encoder,A-,WE Grip motor,core 4,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
+118,U2,ENC 1 B+,Grip motor encoder,B+,WE Grip motor,core 5,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
+119,U2,ENC 1 B-,Grip motor encoder,B-,WE Grip motor,core 6,0.14,3.9,5,0.06,1.3,no,encoder of Grip motor
+120,U2,ENC 1 24 V,Grip home,1,W Grip home,core 1,0.34,3.9,24,0.02,0.04,no,Grip home
+121,Grip home,2,U2,ENC 1 home,W Grip home,core 2,0.34,3.9,24,0.02,0.04,no,Grip home
+122,U2,MOTOR 2 A+,Pad motor,A+,WM Pad motor,core 1,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
+123,U2,MOTOR 2 A-,Pad motor,A-,WM Pad motor,core 2,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
+124,U2,MOTOR 2 B+,Pad motor,B+,WM Pad motor,core 3,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
+125,U2,MOTOR 2 B-,Pad motor,B-,WM Pad motor,core 4,0.75,2.7,48,1.4,0.41,no,"motor cable of Pad motor, screened"
+126,U2,ENC 2 5 V,Pad motor encoder,5 V,WE Pad motor,core 1,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
+127,U2,ENC 2 0 V,Pad motor encoder,0 V,WE Pad motor,core 2,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
+128,U2,ENC 2 A+,Pad motor encoder,A+,WE Pad motor,core 3,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
+129,U2,ENC 2 A-,Pad motor encoder,A-,WE Pad motor,core 4,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
+130,U2,ENC 2 B+,Pad motor encoder,B+,WE Pad motor,core 5,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
+131,U2,ENC 2 B-,Pad motor encoder,B-,WE Pad motor,core 6,0.14,2.7,5,0.06,0.9,no,encoder of Pad motor
+132,U2,ENC 2 24 V,Pad home,1,W Pad home,core 1,0.34,2.7,24,0.02,0.03,no,Pad home
+133,Pad home,2,U2,ENC 2 home,W Pad home,core 2,0.34,2.7,24,0.02,0.03,no,Pad home
 134,F1,2,XmodulesC,1.1,cabinet,blue,0.75,0.8,24,0.75,0.13,no,24 V for modules
 135,XmodulesC,1.2,M1,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M1
-136,M1,-,X0C,5.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M1
+136,M1,-,X0C,5.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M1
 137,A20,4A,M1,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 4, address 1"
 138,A20,4B,M1,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 4, address 1"
 139,F1,2,Xmodules,1.1,W Xmodules,core 1,0.75,4.5,24,0.75,0.73,no,24 V for modules
-140,X0C,5.2,X0,1.1,W Xmodules,core 2,0.75,4.5,24,0.75,0.73,no,zero for modules
+140,X0C,6.1,X0,1.1,W Xmodules,core 2,0.75,4.5,24,0.75,0.73,no,zero for modules
 141,Xmodules,1.2,M3,+,cabinet,blue,0.75,0.5,24,0.1,0.01,no,supply of M3
 142,M3,-,X0,1.2,cabinet,white-blue,0.75,0.5,24,0.1,0.01,no,supply of M3
 143,M1,A,M3,A,W bus,core 1,0.25,4.5,5,0.0,,no,"RS485 line 4, address 3"
 144,M1,B,M3,B,W bus,core 2,0.25,4.5,5,0.0,,no,"RS485 line 4, address 3"
 145,XmodulesC,2.1,M4,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M4
-146,M4,-,X0C,6.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M4
+146,M4,-,X0C,6.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M4
 147,M3,A,M4,A,W bus,core 3,0.25,4.5,5,0.0,,no,"RS485 line 4, address 4"
 148,M3,B,M4,B,W bus,core 4,0.25,4.5,5,0.0,,no,"RS485 line 4, address 4"
 149,XmodulesC,2.2,M5,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M5
-150,M5,-,X0C,6.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M5
+150,M5,-,X0C,7.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M5
 151,M4,A,M5,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 4, address 5"
 152,M4,B,M5,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 4, address 5"
 153,XmodulesC,3.1,M6,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M6
-154,M6,-,X0C,7.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M6
+154,M6,-,X0C,7.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M6
 155,M5,A,M6,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 4, address 6"
 156,M5,B,M6,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 4, address 6"
 157,XmodulesC,3.2,M7,+,cabinet,blue,0.75,0.8,24,0.1,0.02,no,supply of M7
-158,M7,-,X0C,7.2,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M7
+158,M7,-,X0C,8.1,cabinet,white-blue,0.75,0.8,24,0.1,0.02,no,supply of M7
 159,M6,A,M7,A,cabinet,white,0.25,0.8,5,0.0,,no,"RS485 line 4, address 7"
 160,M6,B,M7,B,cabinet,brown,0.25,0.8,5,0.0,,no,"RS485 line 4, address 7"
 161,M1,1 5 V,X scale,5 V,W X scale,core 1,0.14,4.1,5,0.05,1.14,no,um
@@ -175,7 +175,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 174,M3,1 data,Probe body,data,W Probe body,core 3,0.14,1.5,5,0.05,0.42,no,"three directions, um"
 175,M3,1 clock,Probe body,clock,W Probe body,core 4,0.14,1.5,5,0.05,0.42,no,"three directions, um"
 176,F2,2,Cutter motor drive,+,cabinet,blue,0.75,0.8,24,2.4,0.42,no,24 V of Cutter motor drive
-177,Cutter motor drive,-,X0C,8.1,cabinet,white-blue,0.75,0.8,24,2.4,0.42,no,"24 V of Cutter motor drive, zero"
+177,Cutter motor drive,-,X0C,8.2,cabinet,white-blue,0.75,0.8,24,2.4,0.42,no,"24 V of Cutter motor drive, zero"
 178,Cutter motor drive,U,Cutter motor,U,WM Cutter motor,core 1,0.75,3.4,24,2.4,1.77,no,motor cable of Cutter motor
 179,Cutter motor drive,V,Cutter motor,V,WM Cutter motor,core 2,0.75,3.4,24,2.4,1.77,no,motor cable of Cutter motor
 180,Cutter motor drive,W,Cutter motor,W,WM Cutter motor,core 3,0.75,3.4,24,2.4,1.77,no,motor cable of Cutter motor
@@ -188,7 +188,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 187,M5,9,Cutter motor drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 188,Cutter motor drive,PG,M5,1,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pulses, 1 for each turn"
 189,F2,3,Brush motor drive,+,cabinet,blue,0.75,0.8,24,2.4,0.42,no,24 V of Brush motor drive
-190,Brush motor drive,-,X0C,8.2,cabinet,white-blue,0.75,0.8,24,2.4,0.42,no,"24 V of Brush motor drive, zero"
+190,Brush motor drive,-,X0C,9.1,cabinet,white-blue,0.75,0.8,24,2.4,0.42,no,"24 V of Brush motor drive, zero"
 191,Brush motor drive,U,Brush motor,U,WM Brush motor,core 1,0.75,3.0,24,2.4,1.56,no,motor cable of Brush motor
 192,Brush motor drive,V,Brush motor,V,WM Brush motor,core 2,0.75,3.0,24,2.4,1.56,no,motor cable of Brush motor
 193,Brush motor drive,W,Brush motor,W,WM Brush motor,core 3,0.75,3.0,24,2.4,1.56,no,motor cable of Brush motor
@@ -201,7 +201,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 200,M5,10,Brush motor drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 201,Brush motor drive,PG,M5,2,cabinet,blue,0.5,0.8,24,0.02,0.01,no,"pulses, 1 for each turn"
 202,F1,3,Fan drive,+,cabinet,blue,0.75,0.8,24,1.4,0.24,no,24 V of Fan drive
-203,Fan drive,-,X0C,9.1,cabinet,white-blue,0.75,0.8,24,1.4,0.24,no,"24 V of Fan drive, zero"
+203,Fan drive,-,X0C,9.2,cabinet,white-blue,0.75,0.8,24,1.4,0.24,no,"24 V of Fan drive, zero"
 204,Fan drive,U,Fan,U,WM Fan,core 1,0.75,4.3,24,1.4,1.3,no,motor cable of Fan
 205,Fan drive,V,Fan,V,WM Fan,core 2,0.75,4.3,24,1.4,1.3,no,motor cable of Fan
 206,Fan drive,W,Fan,W,WM Fan,core 3,0.75,4.3,24,1.4,1.3,no,motor cable of Fan
@@ -213,7 +213,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 212,M5,11,Fan drive,EN,cabinet,blue,0.5,0.8,24,0.02,0.01,no,run
 213,Fan drive,PG,M5,3,cabinet,blue,0.5,0.8,24,0.02,0.01,no,turns
 214,F1,4,Air pump motor drive,+,cabinet,blue,0.75,0.8,24,1.6,0.28,no,24 V of Air pump motor drive
-215,Air pump motor drive,-,X0C,9.2,cabinet,white-blue,0.75,0.8,24,1.6,0.28,no,"24 V of Air pump motor drive, zero"
+215,Air pump motor drive,-,X0C,10.1,cabinet,white-blue,0.75,0.8,24,1.6,0.28,no,"24 V of Air pump motor drive, zero"
 216,Air pump motor drive,U,Air pump motor,U,WM Air pump motor,core 1,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump motor
 217,Air pump motor drive,V,Air pump motor,V,WM Air pump motor,core 2,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump motor
 218,Air pump motor drive,W,Air pump motor,W,WM Air pump motor,core 3,0.75,3.9,24,1.6,1.35,no,motor cable of Air pump motor
@@ -337,7 +337,7 @@ wire,from_device,from_terminal,to_device,to_terminal,cable,colour,mm2,length_m,v
 336,cell frame,M6,PE,1,WPE cell frame,green-yellow,6,1.2,0,0.0,,no,earth
 337,cell frame 2,M6,PE,2,WPE cell frame 2,green-yellow,6,2.5,0,0.0,,no,earth
 338,Housing back,lug,PE,3,WPE Housing back,green-yellow,6,1.9,0,0.0,,no,earth
-339,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,1.9,0,0.0,,no,earth
+339,Housing front,lug,PE,4,WPE Housing front,green-yellow,6,1.8,0,0.0,,no,earth
 340,Housing left,lug,PE,5,WPE Housing left,green-yellow,6,0.9,0,0.0,,no,earth
 341,Housing right,lug,PE,6,WPE Housing right,green-yellow,6,2.1,0,0.0,,no,earth
 342,Housing roof,lug,PE,7,WPE Housing roof,green-yellow,6,1.7,0,0.0,,no,earth

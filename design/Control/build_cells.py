@@ -516,7 +516,7 @@ def lathe(t, units):
     out, t.more = [], {}
     P = sums.P
     for i, r in enumerate(rd(D / 'Lathe/data/work.csv')):
-        if r['work'] in ('turned', 'outside'):  # one line for each kind there, one for each part in turned.csv
+        if r['work'] in ('turned', 'outside', 'laser'):  # one line for each kind there, one for each part in turned.csv
             continue
         n = int(float(r['pieces'] or 1))
         if r['work'] == 'screw':

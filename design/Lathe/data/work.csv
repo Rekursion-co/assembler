@@ -149,7 +149,7 @@ turned,parts of the line,up to 30,,360,1.92,4.81,,241
 outside,too thick,,,82,0,0,,18
 outside,"holes, slots or flats beside the middle",,,40,0,0,,24
 outside,a fit that the cell does not hold,,,29,0,0,,22
-outside,"flat, for the laser",,,18,0,0,,8
+laser,"flat, for the laser",,,18,0,0,,8
 outside,too short or thin to hold,,,13,0,0,,7
 outside,rubber or laminate,,,12,0,0,,2
 outside,a groove,,,11,0,0,,5
