@@ -109,7 +109,7 @@ class Bus:
         s.quick = set()
         T = {}
         for m in cfg['machines']:
-            for f in (B / 'Machines' / m).glob('terminals*.csv'):
+            for f in sorted((B / 'Machines' / m).glob('terminals*.csv')):
                 T.update(
                     {(m, f.stem[-1] if '_' in f.stem else '', t['slot'], int(t['channel'])): t['use'] for t in rd(f)}
                 )

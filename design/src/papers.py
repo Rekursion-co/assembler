@@ -228,7 +228,7 @@ def risks():
     heavy = sorted(
         (
             (f(r['kg']), pathlib.Path(p).parent.name, r['name'])
-            for p in [*glob.glob(str(H / 'Machines/*/parts.csv')), str(H / 'Frame/parts.csv')]
+            for p in [*sorted(glob.glob(str(H / 'Machines/*/parts.csv'))), str(H / 'Frame/parts.csv')]
             for r in csv.DictReader(open(p, encoding='utf-8'))
             if f(r['kg']) > 16
         ),
